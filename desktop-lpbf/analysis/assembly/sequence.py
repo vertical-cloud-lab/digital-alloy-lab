@@ -43,6 +43,9 @@ UP, DN = (0.0, 0.0, 1.0), (0.0, 0.0, -1.0)
 # (tensile-bars.md §10.4). The grasps and the bit below that read machine z under the chamber follow them
 _RISE = _MP.FRAME_RISE
 _DROD = _MP.ROD_L - 91.0
+# D8 (2026-12-09): the zero-point clamps hang 44 mm lower (lpbf_low.NSE z0 -165, was -121) so B3 passes over their plates, and
+# every module's arm plates go down with them (run 22's first pass took M29's and M30's arms 44 mm above their plates)
+_DZP = -44.0
 # round 10: where F18 leaves the recoater's carriage group (mm along +x from its park at x -106): the middle, the tending robot's
 # blade-cartridge position (analysis/robot/ops.py job_blade), so F26 puts the cartridge in by its fin as that job takes it out
 RECOATER_MID = 106.0
@@ -178,12 +181,13 @@ def steps(module="M50"):
     # and would meet the upright nest's posts), with its pin already screwed in on the bench: the pin's Ø20 head stands on the side of
     # the plate that faces the clamp, so it can't go in from above (run 5's first pass). Arm A holds each by its plate, 20 mm short
     # of the pin, across the plate's 24 mm: the automatic grasp took the plate near the hanger, where a fingertip met the rod end.
+    # D8 (2026-12-09): the grasps follow the arms' plates 44 mm down (_DZP); at -113 they held the part where nothing of it is
     a(P("M29", "Right zero-point arm with its clamping pin (SPC mini 20 class, screwed in on the bench) onto the flange's ear at 50 deg; "
         "its screws into the ear are not drawn", [f"Zero-point arms {m} #1", f"Zero-point clamping pins {m} #1"], "body", "body_inv",
-        [(0, 0, 0), (0, 0, -60)], grasp=dict(point=(80.2, 42.5, -113.0), z=UP, x=(0.124, 0.992, 0.0), width=24.0)))
+        [(0, 0, 0), (0, 0, -60)], grasp=dict(point=(80.2, 42.5, -113.0 + _DZP), z=UP, x=(0.124, 0.992, 0.0), width=24.0)))
     a(P("M30", "Left zero-point arm with its clamping pin onto the flange's ear at 135 deg", [f"Zero-point arms {m} #2",
         f"Zero-point clamping pins {m} #2"], "body", "body_inv", [(0, 0, 0), (0, 0, -60)],
-        grasp=dict(point=(-89.2, -10.6, -113.0), z=UP, x=(0.768, -0.640, 0.0), width=24.0)))
+        grasp=dict(point=(-89.2, -10.6, -113.0 + _DZP), z=UP, x=(0.768, -0.640, 0.0), width=24.0)))
     # =========================================================== chapter 4a: the chamber, upside down on Fixture C
     # chamber-construction.md (landed 2026-11-20 22:58 UTC): a through-frame and a bolted 20 mm floor plate with a second 3.53 mm cord.
     # Floor plate face up on Fixture P (a pedestal on the floor, so the arms reach under its edges), its cord rolled in, the frame

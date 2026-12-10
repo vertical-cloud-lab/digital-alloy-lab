@@ -314,7 +314,8 @@ with B3 and the L reservoir 318, with the M50C 327, with L75 327 and with S25 32
     or module up with 1,524 N inside its rectangular O-ring (733 N on the Ø96 bore), and the case puts that load on the
     rebate's ceiling. Pass.
 
-**What stays open.**
+**What stays open.** [D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) closed three of these: B3's
+plate by the robot, the window's strength and a B3 campaign's procedure (which is now the fallback).
 
 - **B3's plate by the robot.** It needs fingers that grip it across its 51 mm. Until then a person takes each B3 plate
   out, so a B3 build ends with someone at the machine.

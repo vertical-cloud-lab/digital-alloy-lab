@@ -49,13 +49,54 @@ JUMP = math.radians(20.0)      # a bigger joint step between frames is a branch 
 PLAN_ITERS = int(os.environ.get("ASM_PLAN_ITERS", "1500"))
 SCREW_PLAN_ITERS = int(os.environ.get("ASM_SCREW_PLAN_ITERS", "500"))
 # run 10: more planner iterations where run 9 found no approach for one screw (C00d 17 of 18, F06 7 of 8)
-SCREW_ITERS_STEP = {"C00d": 2000, "F06": 2000}
+SCREW_ITERS_STEP = {"C00d": 2000, "F06": 2000, "F03": 2000}   # D8: F03's held-part screws (F04's), now that all four posts go in
 CUR_STEP = [""]
 T0 = time.time()
 
 
 def log(*a):
     print(f"[{time.time() - T0:7.1f} s]", *a, flush=True)
+
+
+# D8 (2026-12-09): a carry pose. The planner starts a step from the arm's park pose, with the tool over the arm's own tool stand.
+# A 305 mm bit extension (C15) or a 511 mm optics post held by its top (F03) reaches into the stand there (runs 18-21: "end pose
+# in collision" at the start, on both arms). Such a step now starts from the first of these offsets from park (degrees: shoulder,
+# elbow, wrist 1) where the arm, its tool and what it holds are CARRY_CLEAR mm clear of everything: the arm lifts the tool out of
+# the stand (or the part off its pick) to it. That lift is not checked, as the cap and tool changes at the stand are not.
+CARRY_OFFSETS = [(0, -20, 0), (0, -40, 0), (10, -20, 0), (10, -40, 0), (20, -20, 0), (0, -60, 0), (20, -40, 0), (0, -20, 30),
+                 (0, -40, 30), (0, -20, -30), (0, -40, -30), (30, -20, 0), (30, -40, 0), (0, -60, 30), (20, -60, 0), (0, -80, 0)]
+CARRY_CLEAR = 10.0
+
+
+def carry_q(run, n, close, allow=frozenset(), exclude=()):
+    """D8: the carry pose for arm n, or None when the arm is not at park or park is clear with what it now carries."""
+    a = run.arm(n)
+    park = np.asarray(a.park_q(), float)
+    q_now = np.asarray(run.q[n], float)
+    if np.abs(q_now - park).max() > 1e-6:
+        return None
+    chk = K.checker(run.cl, n, exclude)
+    try:
+        if not chk.collisions(park, close, allow, first=True):
+            return None
+        for d in CARRY_OFFSETS:
+            q = park + np.radians([0.0, d[0], d[1], d[2], 0.0, 0.0])
+            if chk.collisions(q, close, allow, first=True):
+                continue
+            a.place(q, close)
+            rob = Group(list(a.grip.values()) + list(a.caps.values()) + ([a.held[0]] if a.held else []) +
+                        [a.links["wrist3"], a.links["wrist2"], a.links["wrist1"], a.links["forearm"]])
+            dmin, _, y = C.group_distance(rob, chk.sc.world, margin=CARRY_CLEAR + 5.0)
+            if y is not None and dmin < CARRY_CLEAR and ("held", y.name) not in allow and ("tool", y.name) not in allow:
+                continue
+            log(f"   arm {n}: carry pose (park + shoulder {d[0]}, elbow {d[1]}, wrist 1 {d[2]} deg): park puts what it carries in the "
+                f"tool stand")
+            run.carried = getattr(run, "carried", {})
+            run.carried[n] = d
+            return q
+        return None
+    finally:
+        a.place(q_now, close)
 
 
 def unit(v):
@@ -190,6 +231,10 @@ class Run:
 
     def set_tool(self, n, tool, long_bit=None, tip_d=None):
         a = self.arm(n)
+        if getattr(self, "carried", {}).get(n) is not None and (tool != a.tool_name or float(long_bit or 0.0) == 0.0):
+            # D8: the arm went to the carry pose with a long bit; the tool change at the stand starts from park again
+            self.carried[n] = None
+            self.q[n] = a.park_q()
         if tool == "gripper+caps":
             caps, _ = TL.mesh("ring_caps")
             a.set_tool("gripper", caps=dict(name="ring caps", meshes=caps, grasp_z=31.9, inner_x=23.0, color="#d9b23a"))
@@ -267,8 +312,13 @@ class Run:
         return dict(ok=ok, qs=qs, hit=hit, at=at, min_d=None if md == math.inf else round(float(md), 1), with_=mw)
 
     def plan_to(self, n, q_goal, close, allow=frozenset(), exclude=()):
+        qc = carry_q(self, n, close, allow, exclude)          # D8: park is blocked by what the arm carries
+        if qc is not None:
+            self.q[n] = qc
         chk = K.checker(self.cl, n, exclude)
         path, info = chk.plan(self.q[n], q_goal, close, allow=allow, iters=PLAN_ITERS)
+        if qc is not None:
+            info = dict(info, carry=True)
         return path, info
 
     def snapshot(self, sid, n=None):
@@ -775,6 +825,21 @@ def retreat(run, n, dist=60.0, near=(), names=(), seat=None):
 def go_park(run, n):
     a = run.arm(n)
     a.release()
+    goal = a.park_q()
+    if K.checker(run.cl, n).collisions(goal, a.close, frozenset(), first=True):
+        # D8: the long bit still on the nutrunner would hang in the tool stand at park: end at the carry pose (the bit comes off at
+        # the stand, not checked)
+        q_save = run.q[n]
+        run.q[n] = goal
+        qc = carry_q(run, n, a.close)
+        run.q[n] = q_save
+        a.place(run.q[n], a.close)
+        if qc is not None:
+            path, info = run.plan_to(n, qc, a.close)
+            CM.park(run, n, path)
+            run.q[n] = qc if path is not None else a.park_q()
+            a.place(run.q[n])
+            return path is not None
     path, info = run.plan_to(n, a.park_q(), a.close)
     CM.park(run, n, path)
     if path is not None:
@@ -1037,13 +1102,20 @@ def drive_screw(run, i, phase, actor, long_bit=None, state=None, torque=None, fo
                 fr = run.follow(actor, Ts, 0.0, allow, exclude=[i], dist_every=99)
                 if fr["ok"]:
                     drive_ok = True
-                    if n_plans >= 1:
+                    # D8: on the steps that get more iterations, up to three rolls per dock get an approach plan (one elsewhere):
+                    # in run 22's first pass F06's sixth screw found no way in on the first roll that drove clear, from the
+                    # pose the fifth screw's retreat left, where it had passed from the single-step test's
+                    if n_plans >= (3 if CUR_STEP[0] in SCREW_ITERS_STEP else 1):
                         continue
                     n_plans += 1
                     a.place(run.q[actor])
                     chk = K.checker(cl, actor, [i])
                     if chk.collisions(run.q[actor], 0.0, allow, first=True):
                         run.q[actor] = a.park_q()          # the last retreat left the arm touching something: start from park
+                    qc = carry_q(run, actor, 0.0, allow, exclude=[i])     # D8: the long bit hangs in the tool stand at park
+                    if qc is not None:
+                        run.q[actor] = qc
+                    a.place(run.q[actor])
                     # 1) straight from where the arm is (the previous screw's retreat), else 2) a taught-style approach: from a
                     # pre-approach pose 60 mm back along the screw axis (and, for the angle head, slid 220 mm out along the
                     # tool body, from under the plate), a checked Cartesian move in, and a plan only to the pre-approach pose
@@ -1055,21 +1127,27 @@ def drive_screw(run, i, phase, actor, long_bit=None, state=None, torque=None, fo
                         path_q, info = None, dict(reason="direct approach clips the hole's edge")
                     if path_q is None:
                         T_s = Ts[0]
-                        pre = [T_s @ Tm(p=(0, 0, -60.0 * k / 4)) for k in range(5)]
-                        if tool == "nutrunner_angle":
-                            fl = T_s @ inv(a.tcp_local())
-                            dz = fl[:3, 2]
-                            pre += [Tm(p=-dz * 220.0 * k / 8) @ pre[-1] for k in range(1, 9)]
-                        fr_in = run.follow(actor, pre[::-1], 0.0, allow, exclude=[i], dist_every=99,
-                                           seeds=[fr["qs"][0]])
-                        if fr_in["ok"]:
-                            a.place(run.q[actor])
-                            path_q, info = chk.plan(run.q[actor], fr_in["qs"][0], 0.0, allow=allow,
-                                                   iters=SCREW_ITERS_STEP.get(CUR_STEP[0], SCREW_PLAN_ITERS))
-                            if path_q is not None:
-                                info = dict(info, via="pre-approach")
-                        else:
-                            info = dict(reason=f"no clear way in to the hole's mouth ({fr_in['hit']})")
+                        pre0 = [T_s @ Tm(p=(0, 0, -60.0 * k / 4)) for k in range(5)]
+                        # D8 (2026-12-09): the angle head slides 220 mm out along its body, from under the plate; where that has
+                        # no IK (F06's sixth screw since the base plate is 140 mm lower, runs 18-21), the pre-approach is a pose
+                        # still under the plate, 150 or 100 mm out, and the planner finds the way to it
+                        for slide in ((220.0, 150.0, 100.0) if tool == "nutrunner_angle" else (0.0,)):
+                            pre = list(pre0)
+                            if tool == "nutrunner_angle":
+                                fl = T_s @ inv(a.tcp_local())
+                                dz = fl[:3, 2]
+                                pre += [Tm(p=-dz * slide * k / 8) @ pre[-1] for k in range(1, 9)]
+                            fr_in = run.follow(actor, pre[::-1], 0.0, allow, exclude=[i], dist_every=99,
+                                               seeds=[fr["qs"][0]])
+                            if fr_in["ok"]:
+                                a.place(run.q[actor])
+                                path_q, info = chk.plan(run.q[actor], fr_in["qs"][0], 0.0, allow=allow,
+                                                       iters=SCREW_ITERS_STEP.get(CUR_STEP[0], SCREW_PLAN_ITERS))
+                                if path_q is not None:
+                                    info = dict(info, via="pre-approach", slide=slide)
+                                    break
+                            else:
+                                info = dict(reason=f"no clear way in to the hole's mouth ({fr_in['hit']})")
                     if path_q is not None:
                         best = dict(ok=True, dock=dk, roll=roll, qs=fr["qs"], planned=info.get("planned"), path=path_q, off=off,
                                     pre_qs=fr_in["qs"] if info.get("via") == "pre-approach" else None, allow=allow)
