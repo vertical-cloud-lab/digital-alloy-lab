@@ -6,6 +6,9 @@
   Cartridge heaters Ø6 x 20, 24 V 50 W (LulzBot KT-CP0013, 215 mm leads): the sheath and the two leads.
   AS568 O-rings (rod seals -112, face seals -030 / -031): torus of the standard's ID and cross-section.
   ISO 7380 button and ISO 4762 socket head screws: head diameter and height from the standards' tables.
+  Ruland CL-8-A one-piece clamp collar (FT-0's rod collar, MK-17): bore 1/2 in., OD 1-1/8 in., width 13/32 in., #8-32
+      clamp screw, 1.281 in. clearance diameter (the screw head's swing), 2024 aluminum (distributor listing, Zoro
+      G2321821, 2026-12-10; Ruland's own page returns 403 here). Slit width and the screw's place and length estimated.
 """
 from __future__ import annotations
 
@@ -82,3 +85,22 @@ def screw(kind, size, head_at, axis, length):
     head = cq.Solid.makeCylinder(dk / 2, k, V(0, 0, -k), V(0, 0, 1))
     shank = cq.Solid.makeCylinder(d / 2 * 0.95, length, V(0, 0, 0), V(0, 0, 1))
     return _place(head.fuse(shank), head_at, axis)
+
+
+CL8A = dict(bore=12.7, od=28.575, w=10.319, swing_d=32.537, screw_d=4.166, head_d=6.858, head_k=4.166, slit=1.0)
+
+
+def clamp_collar(p0, g=CL8A):
+    """a one-piece clamp collar on a vertical shaft: bottom face at p0 on the shaft's axis, the slit toward +y, the
+    clamp screw along x across it, its head's outer corner on the catalog's clearance (swing) circle"""
+    ro, ri, w = g["od"] / 2, g["bore"] / 2, g["w"]
+    ring = cq.Solid.makeCylinder(ro, w, V(0, 0, 0), V(0, 0, 1)).cut(
+        cq.Solid.makeCylinder(ri, w + 2, V(0, 0, -1), V(0, 0, 1)))
+    ring = ring.cut(cq.Solid.makeBox(g["slit"], ro + 1, w + 2, V(-g["slit"] / 2, 0, -1)))
+    ys, hr = (ri + ro) / 2, g["head_d"] / 2
+    x_out = math.sqrt(max((g["swing_d"] / 2) ** 2 - (ys + hr) ** 2, 0.0))
+    x_in = x_out - g["head_k"]
+    ring = ring.cut(cq.Solid.makeCylinder(hr + 0.4, ro, V(x_in, ys, w / 2), V(1, 0, 0)))       # the head's c'bore
+    head = cq.Solid.makeCylinder(hr, g["head_k"], V(x_in, ys, w / 2), V(1, 0, 0))
+    shank = cq.Solid.makeCylinder(g["screw_d"] / 2 * 0.95, x_in + 6.0, V(-6.0, ys, w / 2), V(1, 0, 0))
+    return ring.fuse(head).fuse(shank).clean().translate(V(*p0))

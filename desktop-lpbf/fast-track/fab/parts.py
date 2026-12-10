@@ -1126,11 +1126,15 @@ def mk07():
 
 def mk17_buy():
     pc = Piece("MK-17", "MK-17", "FT-0 rod collar (buy)", material="aluminium clamp collar", qty=1, route="buy",
-               state="FT-0", stock="Ruland MCL-8-A class one-piece clamp collar, 1/2 in. bore (1-1/8 in. OD x 13/32 in.)",
-               stock_pn="Ruland MCL-8-A (dimensions as recalled: check Ruland's page; list price not read)")
+               state="FT-0", stock="Ruland CL-8-A one-piece clamp collar, 2024 aluminum, 1/2 in. bore, 1-1/8 in. OD x 13/32 "
+                                   "in., #8-32 clamp screw, 1.281 in. clearance diameter",
+               stock_pn="Ruland CL-8-A (distributor listing, Zoro G2321821, read 2026-12-10; Ruland's page returns 403 "
+                        "to the runner; price not recorded)")
     pc.solid = ring(mm(1.125) / 2, mm(0.5) / 2, 0, mm(13 / 32))
     pc.buy = "a stock 1/2 in. bore clamp collar does the job of the model's 30 x 10 split collar"
-    pc.changes += ["bought instead of made: the model's Ø30 x 10 split collar is a catalogue part"]
+    pc.changes += ["bought instead of made: the model's Ø30 x 10 split collar is a catalogue part",
+                   "#349: Ruland CL-8-A, not MCL-8-A: Ruland's M prefix is its metric range, and MCL-8-A is the 8 mm bore "
+                   "collar (Ø18 x 9, M3), which won't go on the 1/2 in. rod. The sizes given here were CL-8-A's"]
     return pc
 
 

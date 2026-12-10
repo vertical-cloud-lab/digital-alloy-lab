@@ -9,8 +9,8 @@ hands its part list to `mp_model.upgrade()`, which swaps them in, in every state
 Ø25 beds, FT-1V, and the Thorlabs variant), keeping each part's name so the checks still find it.
 
 [`FIDELITY.md`](FIDELITY.md) grades every part (A vendor CAD, B dimensioned drawing, C scaled photos, D envelope, and
-M for a made part drawn from `fab/parts.py`), with the source, the date it was read, and how each D resumes. Four parts
-are still D: the 48 V plug, the vibration motor's cable, the heater and TC lead bundle, and FT-0's rod collar.
+M for a made part drawn from `fab/parts.py`), with the source, the date it was read, and how each D resumes. One part
+is still D: the heater and TC lead bundle, whose wire and thermocouples (parts.csv H3) are not chosen yet.
 
 | File | What it is |
 |---|---|
@@ -59,7 +59,12 @@ longer.
    drawing and STEP), so the bracket's M3 x 10 bottoms out; the arm's x 12 and x 8 and the clamp's M2 x 5 and x 4 ran
    past their threads. Now M3 x 6, M3 x 10, M3 x 6 button and M2 x 3 button (fab's notes updated).
 9. **The vibration motor's weight would cut 1.3 mm into the arm**: a 4 mm saddle under the motor (not yet in fab).
-10. **The Macor standoffs are Ø7.94, not Ø6.35** (5/16 in. rod, parts.csv H4b).
+   Its cable is now a real one, Kabeltronik's PURtronic Highflex 2 x 0.14 (Ø3.0): the loop is R 30 (its 10 x OD
+   moving) and the fixed bends R 18 (its 6 x OD; the tube before had 5 x OD). Alpha Wire's Ø4.01 pair would need a
+   R 40 loop, more than the Ø40 hopper leaves (R 33.9).
+10. **The Macor standoffs are Ø7.94, not Ø6.35** (5/16 in. rod, parts.csv H4b). **FT-0's rod collar was the wrong
+    part number:** fab bought a Ruland MCL-8-A, Ruland's 8 mm metric collar, for the 1/2 in. rod. It is now the CL-8-A
+    (1/2 in. bore, Ø28.6 x 10.3, #8-32), drawn with its clamp screw.
 11. **The X-VSR20A's base has M6 holes at three corners of its 50 mm square only** (STEP): MK-15b's fourth tap gets
     no screw. Left as is; three M6 hold a 1.5 kg lift.
 12. **In FT-1V the stage cables share the KF-25 feedthrough with the heater and TC leads**: the cables keep 6 mm off
@@ -96,7 +101,7 @@ contacts it always had). `mp_checks.py`: every fastener in its hole, every cable
   position from `MP.M8_GLAND_XZ` (two places).
 - `cad/ft_checks.py`: adds `mp_model.JOINTS` to its designed contacts, and leaves the vibration motor's rolling loop
   out of the rigid python-fcl sweep (the loop is not rigid; the exact sweep rebuilds it at each step).
-- `fab/parts.py` and `fab/out/dxf/` (MK-08a, MK-08b, MK-12, MK-12b), `fab/out/pieces.json`: items 3 to 8 and 13.
+- `fab/parts.py` and `fab/out/dxf/` (MK-08a, MK-08b, MK-12, MK-12b), `fab/out/pieces.json`: items 3 to 8, 10 (MK-17's part number) and 13.
   The CAM, G-code, drawings and hours of MK-08a/b/c/d/e/f, MK-12, MK-12b, MK-25 and MK-28a/b/c/d/e need fab's
   pipeline re-run (FreeCAD is not on this runner).
 - `parts.csv`: M1e (the chain's plugs and cables), M3 (the motor's part number, ties and screws).

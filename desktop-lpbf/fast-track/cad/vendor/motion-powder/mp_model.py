@@ -47,7 +47,11 @@ R_FIXED = 25.0                     # the M8 cordset's bends (>= 5 x 4.5 mm)
 # heater and TC leads (ft_model ends those at x -85, Ø6): the two cables enter its face at these (dx, dz) from its
 # centre, clear of the leads and of each other, all within 8.3 mm of the centre
 CUBE_FT_OFFSETS = dict(m8=(-6.0, 0.0), motor=(-3.0, -6.0))
-MOTOR_CABLE_D = 3.0                # the vibration motor's 2-core cable (2 x 0.25 mm2 high-flex PUR, est.)
+# the vibration motor's cable: Kabeltronik PURtronic Highflex 2 x 0.14 mm2 (212021400), Ø3.0 PUR over TPE-E cores,
+# bend radius 6 x OD fixed and 10 x OD moving, -20 to +80 C moving (Kabeltronik's data sheet via Conrad 486521, read
+# 2026-12-10). 0.14 mm2 at 128 ohm/km: the motor's 450 mA drops 0.07 V over 0.6 m and back
+MOTOR_CABLE_D = 3.0
+MOTOR_CABLE_R = dict(fixed=6.0, moving=10.0)       # least bend radius, x OD
 # the recoater's screws: (thread, head, length under the head, what it clamps (mm), thread it goes into (mm), where).
 # Lengths chosen so each ends inside its thread (mp_checks.screw_checks); #349 found the first choices bottomed out.
 SCREWS = dict(
@@ -299,10 +303,12 @@ def _piston(R, c):
     # the chain cordset from the box arrives on "M8 female (next)" through a field-wireable M8 male plug
     fp, ex2, a2 = Z.m8_field_male(W(nxt["root"]), Wd(nxt["axis"]), seat=1.0)
     c["vsr_next_exit"] = (ex2, a2)
-    # the 48 V supply's 2-pin plug in the terminal block (5.0 mm pitch, est. 10 x 12 x 15), cable to the bench
+    # the 48 V supply's 2-pin plug in the terminal block, drawn as a Phoenix MSTB 2,5/ 2-ST-5,08 (Z.MSTB_PLUG: 18.3
+    # along the wires, 10.16 across, 15 high, M3 screws on top); cable to the bench
     t0 = W(tb["mouth"])
-    tbp = cq.Solid.makeBox(10.2, 15.0, 12.0, V(t0.x - 5.1, t0.y, t0.z - 6.0))
-    pw_, r_p, _ = Z.cable([V(t0.x, t0.y + 15.0, t0.z), V(t0.x, y_dn, t0.z), V(t0.x, y_dn, zb + 2.5),
+    pl_, pw_w, ph_ = Z.MSTB_PLUG
+    tbp = cq.Solid.makeBox(pw_w, pl_, ph_, V(t0.x - pw_w / 2, t0.y, t0.z - ph_ / 2))
+    pw_, r_p, _ = Z.cable([V(t0.x, t0.y + pl_, t0.z), V(t0.x, y_dn, t0.z), V(t0.x, y_dn, zb + 2.5),
                            V(t0.x, y_dn, zb + 2.5) + away], 5.0, 25.0)
     c["vsr_cables"] = dict(usb_rmin=round(r_u, 1), power_rmin=round(r_p, 1))
     R.swap("X-VSR20A M8 cable", _comp([pl, usb]), "the old cable left the knob; now the X-USBDC's plug on the "
@@ -444,14 +450,15 @@ def motor_loop(hx, c, yr, z0):
     rc = M.rc_of(c["state"])
     x_lo, x_hi = rc["x0"] - rc["travel"] / 2, rc["x0"] + rc["travel"] / 2
     D_ = MOTOR_CABLE_D
-    Rl = 10.0 * D_
-    yl = max(yr - 9.0, c["motor"]["term"].y + 2 * 5 * D_ + 1.0)   # the loop's plane: behind the upright, over the
-    #                                            shield, and far enough behind the motor's tabs for a 5 x OD bend
+    Rl = MOTOR_CABLE_R["moving"] * D_
+    Rs = MOTOR_CABLE_R["fixed"] * D_
+    yl = max(yr - 9.0, c["motor"]["term"].y + 2 * Rs + 1.0)      # the loop's plane: behind the upright, over the
+    #                                            shield, and far enough behind the motor's tabs for a fixed bend
     z_shield = z0 + 29.9 + 0.0                   # MK-12's top (fab: 29.9 over the deck)
     z_low = z_shield + D_ / 2 + 0.2
     z_up = z_low + 2 * Rl
     x_f = x_lo - 10.0                            # the fixed clamp, left of the bracket's leftmost position
-    gap = 5.0 * D_ + 5.0                         # the U's tangent x at least this far right of the bracket's corner
+    gap = Rs + 5.0                               # the U's tangent x at least this far right of the bracket's corner
     lc = (x_hi + gap) * 2 - x_f - x_hi           # legs' sum less the U: the U's tangent at x_hi + gap when hx = x_hi
     x_u = (x_f + hx + lc) / 2                    # a rolling loop's U moves at half the carriage's speed
     m = c["motor"]
@@ -464,7 +471,7 @@ def motor_loop(hx, c, yr, z0):
         fx, fy, fz = -88.0, yc + P["cube_in"] / 2 - 4, L["cube_c"] - 60
         fx, fz = fx + CUBE_FT_OFFSETS["motor"][0], fz + CUBE_FT_OFFSETS["motor"][1]
         tgt = [V(x_f, yl, fz), V(x_f, fy - 60.0, fz), V(fx, fy - 15.0, fz), V(fx, fy, fz)]
-    if t0.z - z_up < 2 * 5 * D_:                 # too little drop for two fixed bends: the upper leg at the tabs' z
+    if t0.z - z_up < 2 * Rs:                     # too little drop for two fixed bends: the upper leg at the tabs' z
         z_up = t0.z
         Rl = (z_up - z_low) / 2
         pts = [t0, V(hx, yl, z_up), V(x_u + Rl, yl, z_up), V(x_u + Rl, yl, z_low), V(x_f, yl, z_low)] + tgt
@@ -473,9 +480,10 @@ def motor_loop(hx, c, yr, z0):
         pts = [t0, V(hx, yl, t0.z), V(hx, yl, z_up), V(x_u + Rl, yl, z_up), V(x_u + Rl, yl, z_low),
                V(x_f, yl, z_low)] + tgt
         iu = 2
-    radii = [5 * D_] * (len(pts) - 2)
+    radii = [Rs] * (len(pts) - 2)
     radii[iu] = radii[iu + 1] = Rl               # the U
-    info = dict(R_loop=Rl, need=10 * D_, x_u=x_u, x_f=x_f, z_low=z_low, z_up=z_up, yl=yl, lc=lc, radii=radii)
+    info = dict(R_loop=Rl, need=MOTOR_CABLE_R["moving"] * D_, need_fixed=Rs, x_u=x_u, x_f=x_f, z_low=z_low, z_up=z_up,
+                yl=yl, lc=lc, radii=radii)
     return pts, info
 
 
@@ -489,8 +497,8 @@ def _motor_cable(R, c, yr, z0):
     c["motor_cable"] = info
     # group "recoater": ft_checks.recoater_sweep rebuilds it at each hopper position (its loop rolls; the rigid fcl
     # sweep leaves it out)
-    R.add("Vibration motor cable, 2 x 0.25 mm2 high-flex PUR, rolling loop (M3)", cab, M.C["cable"], "M3", "recoater",
-          "recoater", why=f"loop R {info['R_loop']:.0f} (10 x OD), least bend {rmin:.1f}, {length:.0f} mm")
+    R.add("Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)", cab, M.C["cable"], "M3",
+          "recoater", "recoater", why=f"loop R {info['R_loop']:.0f} (10 x OD), least bend {rmin:.1f}, {length:.0f} mm")
 
 
 # --------------------------------------------------------------------------------------------------
@@ -628,4 +636,9 @@ def _bed(R, c):
     if c["state"] == "FT-0":
         R.swap("FT-0 lead terminal bracket", _piece("mk17_bracket", "MK-17b").solid.translate(V(0, 0, L["gland_bot"])),
                "fab's bent-sheet bracket (MK-17b)")
+        pc_ = R.find("FT-0 rod collar")
+        if pc_ is not None:
+            b_ = pc_.shape.BoundingBox()
+            R.swap("FT-0 rod collar", MPT.clamp_collar((0.0, 0.0, b_.zmin)), "Ruland CL-8-A (1/2 in. bore, Ø28.6 x 10.3, "
+                   "#8-32 screw) for the model's Ø30 x 10 split collar; fab named MCL-8-A, Ruland's 8 mm collar")
     c["gland_z0"] = g0

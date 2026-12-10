@@ -186,10 +186,11 @@ def cable_checks(states=(("FT-1", "t3"), ("FT-1", "d40"), ("FT-1V", None))):
             mc, m8 = c.get("motor_cable", {}), c.get("m8_cable", {})
             out.append(dict(state=state, bed=bed, hx=round(hx, 2), loop_R=round(mc.get("r_loop_used", 0) or 0, 2),
                             loop_need=mc.get("need"), motor_least=round(mc.get("rmin", 0), 2),
-                            motor_fixed_need=5 * MP.MOTOR_CABLE_D, motor_len=round(mc.get("length", 0)),
+                            motor_fixed_need=MP.MOTOR_CABLE_R["fixed"] * MP.MOTOR_CABLE_D, motor_len=round(mc.get("length", 0)),
                             m8_least=round(m8.get("rmin", 0), 2), m8_need=m8.get("need"),
                             ok=(mc.get("r_loop_used", 0) or 0) >= mc.get("need", 1e9) - 0.05
-                            and mc.get("rmin", 0) >= 5 * MP.MOTOR_CABLE_D - 0.05 and m8.get("rmin", 0) >= m8.get("need", 1e9)))
+                            and mc.get("rmin", 0) >= MP.MOTOR_CABLE_R["fixed"] * MP.MOTOR_CABLE_D - 0.05
+                            and m8.get("rmin", 0) >= m8.get("need", 1e9)))
             if hx == rc["x0"]:          # the fixed cables at the X-VSR20A and outside the box (5 x OD)
                 vc, mo = c.get("vsr_cables", {}), c.get("m8_out", {})
                 for what, r_, d_ in (("X-USBDC cable (Ø4.5)", vc.get("usb_rmin"), 4.5),

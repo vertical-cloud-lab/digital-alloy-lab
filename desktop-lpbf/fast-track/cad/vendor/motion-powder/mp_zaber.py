@@ -321,6 +321,11 @@ def m8_plug(base, axis, female=True, seat=1.0):
     return sh, front + a * L, a
 
 
+# the 48 V supply's plug in the stage's "2-pin 5 mm pitch" terminal block (Zaber's drawing names no maker): drawn as
+# Phoenix Contact's MSTB 2,5/ 2-ST-5,08 (1757019): length 18.3 along the wires, width 10.16, height 15 (product PDF
+# 2018-11-22 via Rapid 52-3934, read 2026-12-10); the 5.0 mm MSTB 2,5/ 2-ST (1754449) is 18.2 x 10 x 15
+MSTB_PLUG = (18.3, 10.16, 15.0)
+
 # --------------------------------------------------------------------------------------------------
 # field-wireable M8 male (Murrelektronik 7000-08611-0000000: M8 male 0 deg, A-coded, 4-pole, screw terminals,
 # 0.14-0.5 mm2, cable Ø2.5-5, 60 V DC / 4 A, IP67; product PDF v2024-05-14 via Rapid 05-5228, read 2026-12-10): 45 long,
