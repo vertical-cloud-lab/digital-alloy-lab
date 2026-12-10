@@ -20,10 +20,11 @@ simulates the hopper the same day; §5 compares the two.
 - **Only the ends are uneven.** From a primed tube, the flow takes about a turn to come up: a 7 mm start-up on the
   bridge's orientation (L4), and an 11 mm run-out from the afterflow. The bridge follows the start-up, and the tube
   stops 0.2 s early.
-- **The cord's heap levels the line but barely mixes it.** The heap ahead of the cord evens out lumps within
-  10–20 mm of travel, yet its parcels wander only ~1.7 mm sideways in 120 mm, and 16 % of the line spills round the
-  cord's ends (heap push, H0). At a dose of 1.3 the line as laid feeds 99.2 % of FT-1T3's blanks; with the start-up
-  followed it feeds all of them. Runs at ten times the contact stiffness level and mix the same (H0b, H4).
+- **The cord's heap levels the line but barely mixes it.** The heap ahead of the cord evens out a lump in about its
+  own length of travel per e-fold (12–24 mm lumps), yet its parcels wander only ~1.7 mm sideways in 120 mm, and 16 %
+  of the line spills round the cord's ends (heap push, H0). At a dose of 1.3 the line as laid feeds 99.2 % of FT-1T3's
+  blanks; with the start-up followed it feeds all of them. At ten times the contact stiffness the heap levels and
+  mixes the same (H0b, H4).
 - **The layer is the cord's.** One pass at an 80 µm gap gives packing 0.23, 68 % coverage and < 1 % holes for a
   free-flowing lot (Γ 0.2), but 0.13, 41 % and 18 % for a cohesive one (Γ 1). That is what the HSS blade gives at
   the same gap. The pile in front of the cord moves it by a few percent, the gap by more: 55 % coverage at 60 µm,
@@ -38,7 +39,8 @@ simulates the hopper the same day; §5 compares the two.
 
 Nothing here has been built or weighed. The DEM is coarse-grained ×11, dry in the tube and the heap (cohesive in the
 real-size strip), and over-predicts the rig tube's measured rate by a quarter. Its heap push loses a third of the
-heap's parcels under the cord's foot, so its mixing and spill numbers are for the parcels that stay (§2.4).
+heap's parcels under the cord's foot, so its mixing and spill numbers are for the parcels that stay; with a 0.3 mm
+gap it loses none and mixes the same (H5, §2.4).
 
 ## 1. The concept
 
@@ -274,7 +276,7 @@ Four models, each answering what the one before can't hold:
 | model | what it is | answers |
 |---|---|---|
 | the auger twin ([`dem/doser_dem.py`](analysis/doser-line/dem/doser_dem.py)) | powder-doser's LIGGGHTS twin (PR #180: its geometry generator vendored, its contact model) with AlSi10Mg parcels ×11, the tube spinning; in `line` mode a deck moving under the exit at the bridge's speed | mg/rev and its pulses (§2.1); mass per mm along the line, CV, start-up and run-out (§2.2) |
-| the heap push ([`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py)) | the line the twin laid, as it landed, pushed at 40 mm/s by the 57 mm Ø3 cord at gap 0: 120 mm at 0.2 MPa (H0), 60 mm at 2 MPa (H4) | how far the cord mixes the heap sideways (D_y), how much spills past its ends, and how far two powders laid side by side blur (§2.4) |
+| the heap push ([`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py)) | the line the twin laid, as it landed, or a synthetic one with a sine, pushed at 40 mm/s by the 57 mm Ø3 cord at gap 0 (H0, H0b, H1, H4, H6), or with a 0.3 mm gap so it lays a layer (H5) | how far the cord mixes the heap sideways (D_y), how much spills past its ends, and how far two powders laid side by side blur (§2.4) |
 | the cord strip ([`dem/spread_cord.py`](analysis/doser-line/dem/spread_cord.py)) | the repo's real-size spreading strip (`analysis/powder/dem_spread.py`: 20–63 µm in six bins, 0.4 mm wide, periodic) with its blade swapped for the Ø3 silicone cord | packing, coverage and holes in the layer under the cord, and what a short-fed stretch does (§2.3) |
 | the plate map ([`plate_map.py`](analysis/doser-line/plate_map.py)) | the heap along the cord, consumed row by row as the layer is laid (part at full density, loose powder at 0.5), mixing sideways with the DEM's D_y, lost past the cord's ends | thickness and feed map over the whole plate, and the dose factor that feeds it (§2.5) |
 
@@ -454,12 +456,14 @@ S1, S6), and at Γ 1 with 80 µm (S4, bottom).*
 
 [`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py) takes a line as it landed and pushes it with the cord: a
 57 mm Ø3 cylinder, meshed in 1 mm lengths. The cord starts 2 mm behind the line and pushes it 120 mm at 40 mm/s. Its
-gap is 0, so the heap keeps its mass: no layer is laid, and the run measures only what the push does to the heap.
-There are two lines:
+gap is 0 (except in H5), so the heap keeps its mass: no layer is laid, and the run measures only what the push does
+to the heap.
+The lines:
 
 - **H0, synthetic:** 13.1 mg/mm with a 50 % sine of 12 mm wavelength along y, its parcels on a lattice so none
-  overlap. It measures how fast the heap levels a lump.
-- **H4:** the line that L4 laid.
+  overlap. It measures how fast the heap levels a lump. H0b repeats it at 2 MPa, and H6 at a 24 mm wavelength.
+- **H1:** the line the rig's tube laid (L1), with its surges 17.6 mm apart.
+- **H4 and H5:** the line that L4 laid, at gap 0 and with a 0.3 mm gap.
 
 What H0 shows:
 
@@ -468,9 +472,11 @@ What H0 shows:
   0.39 mm²/mm if read as diffusion), after which it stays at 3–6 %, the twin's floor. The line tube's own surges
   (λ 5 mm, nil in the line already) don't matter. The rig tube's real line levels the same way (H1: L1's line, its
   surges 17.6 mm apart at 45 %). Its lumps are 26 % where the blanks start (14 mm of travel) and 9 % 20 mm later,
-  then stay at a 6–8 % floor: D 0.49 over the decay. So the leveling acts like diffusion with D ≈ 0.4 mm²/mm from
-  λ 12 to 18 mm. Even the rig's lumpy line would even out on the plate, but its first ~20 mm of blanks would be fed
-  from a heap still 10–25 % uneven.
+  then stay at a 6–8 % floor: D 0.49 over the decay. A 24 mm sine (H6) falls from 0.38 to 0.10 over 40 mm of travel: D
+  0.59. So the leveling is not quite diffusion: the fitted D rises with the wavelength (0.39, 0.49 and 0.59 mm²/mm at
+  λ 12, 17.6 and 24 mm), and the e-fold length (9.5, 16 and 25 mm) grows as λ^1.4, close to one wavelength of travel
+  per e-fold. The plate map's D 0.39 (§2.5) is the low end for lumps 12 mm and longer. Even the rig's lumpy line would
+  even out on the plate, but its first ~20 mm of blanks would be fed from a heap still 10–25 % uneven.
 - **Its parcels hardly mix.** Each parcel's own sideways wander grows as D ≈ 0.013 mm²/mm (σ ≈ 1.7 mm over the
   stroke). Split the line at y = 0 between two powders: 1 mm into the other side its share is 20–27 %, 2 mm in it is
   4–7 %, and 4 mm in there is none. That is set in the first 20 mm, as the cord gathers the line into a heap, and
@@ -484,7 +490,7 @@ What H0 shows:
   the cord and the floor and squeezes them through the floor. Over the stroke 44 % of the mass leaves the box this
   way (79 % of the smallest parcels, 1 % of the largest), most of it in the first 40 mm. The real powder can't go
   through the plate, though its fines do pass under a 40 µm gap into the layer. The numbers above are for the parcels
-  that stay.
+  that stay. With a 0.3 mm gap (H5, below) none are lost.
 
 H4 pushes L4's own line 60 mm, at 2 MPa: ten times H0's contact stiffness. It loses as much (33 % by 60 mm, against
 35 % in H0), so the loss is not the soft contact. At gap 0 the cord overruns parcels jammed at its foot and crushes them
@@ -498,6 +504,16 @@ down to a 3–4 % floor), its parcels wander the same over those 40 mm (D 0.0075
 to 40 mm of travel), and it splits two powders the same (23 % of the other powder 1 mm in, 4 % 2 mm in, none 4 mm
 in). So the leveling, the mixing and the loss are all independent of the contact's stiffness.
 
+**H5 gives the cord a gap** of 0.3 mm, about one parcel, on L4's line at 0.2 MPa, so the heap lays a layer instead of
+jamming ([`dem/layer_map.py`](analysis/doser-line/dem/layer_map.py)). Nothing is lost through the floor, which
+confirms that the third lost at gap 0 is the overrun, not the powder. At this coarse grain the gap passes ~0.2 mg/mm²,
+two to four times what a real 40 µm layer takes, so the heap is used up by 60 mm of travel: read where the mass goes,
+not how far it lasts. Across the plate the layer is even to the twin's counting noise (CV 9 % in 2 mm bins over the
+blanks, against ~7.5 % noise), and thinner only past the blanks, where the line's ends taper and the heap runs out
+first. 6 % of the mass goes past the cord's ends (16 % in H0, whose heap had the whole stroke to spread). Two powders
+split at y = 0 by where they landed share the layer as they shared the heap: 10 % of the other powder 1 mm in, 3 % 2
+mm in, none 4 mm in. The parcels in the layer sit 1.5 mm (s.d.) to the side of where they landed.
+
 ![H0: a sine on the line, pushed](analysis/doser-line/out/anim_H0_sine.gif)
 
 *H0 (E4): parcels colored by where they were laid along the line, the cord in red. The colors stay in their bands
@@ -507,8 +523,14 @@ while the heap's profile below flattens; the trails at y ±29 are the powder tha
 
 *Left: the line's pulsing at the surge spacing, at the exit and in the line, for each tube, with the line tube's model
 (exit modulation × landing blur × the heap's leveling) after 0, 60 and 120 mm of push. Right: H0's sine as the cord
-pushes it, at 0.2 MPa (H0) and at 2 MPa (H0b), and the rig tube's surges in L1's line (H1); the dashed curves are
-the leveling fits, the dotted ones what the parcels' own diffusion alone would do.*
+pushes it, at 0.2 MPa (H0) and at 2 MPa (H0b), the rig tube's surges in L1's line (H1), and a 24 mm sine (H6); the
+dashed curves are the leveling fits, the dotted ones what the parcels' own diffusion alone would do.*
+
+![H5: the layer behind the cord](analysis/doser-line/out/dem_layer_H5_gap.png)
+
+*H5, L4's line pushed with a 0.3 mm gap: where each parcel came to rest, colored by the side of y = 0 it landed on
+(left), and the layer's mass along the travel over the blanks (middle) and across the plate over the first 50 mm
+(right, the blanks shaded). Gray lines: the blanks' edges; dashed: the cord's ends.*
 
 ### 2.5 The whole plate
 
@@ -835,7 +857,6 @@ From `desktop-lpbf/analysis/doser-line/` unless noted.
 - **Any GPU run.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole stroke, the heap
   push at CG 4 and the line tube at CG 4. They are written for BYU's ORC and have not run. On an ORC login node:
   `bash orc/orc_doser.sh setup`, then `smoke`, then `submit`.
-<!-- H5_NOTDONE -->
 - **Cohesion in the tube and the heap.** The twin runs dry. A cohesive lot (Γ 1) would slow the start-up and change
   the heap's leveling. Add `"gamma_real": 1.0` to a copy of `dem/cases/L4_micro_primed_along.json`, then
   `cd dem && /tmp/venv/bin/python doser_dem.py run cases/<copy>.json --np 2`.
