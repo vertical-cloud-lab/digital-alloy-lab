@@ -155,7 +155,8 @@ def main(argv=None):
     s.add_argument("--no-vent", action="store_true")
     s.add_argument("--fault", action="append", help=f"NAME@T or NAME@layerK; names: {', '.join(FAULTS)}")
     s.add_argument("--envelope", default=None, help="a signed envelope (JSON): the recipe is checked against it")
-    s.add_argument("--mode", type=int, default=0, help="closed-loop mode 0-2 (needs --envelope; no planner here)")
+    s.add_argument("--mode", type=int, default=0, choices=(0, 1, 2),
+                   help="closed-loop mode 0-2 (needs --envelope; no planner here)")
     s.set_defaults(fn=cmd_simulate)
     e = sub.add_parser("envelope", help="write a starting closed-loop envelope from the recipe")
     e.add_argument("--program", default=None)
@@ -163,7 +164,7 @@ def main(argv=None):
     e.add_argument("--margin", type=float, default=0.10, help="power and speed bands: the recipe +- this fraction")
     e.add_argument("--actions", default="", help="comma list of power,speed,remelt,dwell,respread,skip_part")
     e.add_argument("--max-dwell", type=float, default=0.0, help="the longest extra dwell a planner may add, s")
-    e.add_argument("--max-mode", type=int, default=0)
+    e.add_argument("--max-mode", type=int, default=0, choices=(0, 1, 2, 3))
     e.add_argument("--out", default="envelope.json")
     e.set_defaults(fn=cmd_envelope)
     i = sub.add_parser("info")

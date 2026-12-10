@@ -496,30 +496,43 @@ the modes are tried first: it is cheaper, and the laser is the used one.
   - **The envelope** (closed-loop.md §4.2) holds, per region (a part of the scan program, hatch or contour), a power
     band in watts and a speed band. It also sets the most re-melts per layer and per part, the longest extra dwell, the
     actions a planner may propose (power, speed, re-melt, dwell, a second spread, skipping a part), the sensors each
-    action needs, and the highest mode allowed. It is saved with its sha256 and the signer's name, and a file whose
-    hash doesn't match is refused. `python -m ftctl envelope` drafts one from the recipe, ±10 %, for a person to edit
-    and sign.
+    action needs, and the highest mode allowed. It is saved with its sha256 and the signer's name. A file without a
+    hash, or whose hash doesn't match, is refused, and so is any number in it that isn't finite.
+    `python -m ftctl envelope` drafts one from the recipe, ±10 %, for a person to edit and sign.
   - **Narrowed, never widened.** During the build the supervisor takes only an envelope inside the current one. The
     new one is chained to the old by its hash, and if the new one allows a lower mode, the mode drops. A wider one
-    raises `EnvelopeError`, and so does a mode above the envelope's.
-  - **Before anything moves,** the whole recipe is checked against the envelope. A recipe outside it stops the build
-    with fault ENVELOPE before the first layer.
+    raises `EnvelopeError`, and so does a mode outside 0 to the envelope's maximum. "Wider" is judged per part and
+    kind as the checks look them up, so a `*` key can't widen a part that had a tighter key of its own.
+  - **Before anything moves,** the whole recipe is checked against the envelope, before the purge, the heaters and
+    arming, and the check goes to `/control`. A recipe outside it stops the build with fault ENVELOPE.
   - **At each layer**, after the spread, the planner's proposals are checked in order, with the per-layer totals
     counted as they pass:
     - **mode 0:** each is logged and none is applied;
-    - **mode 1:** each one inside the envelope is put to a person (`decide`) with the build held;
-    - **mode 2:** each one inside the envelope is applied without asking. One outside it is refused, and the build
-      holds and prompts. Nothing outside the envelope is applied in any mode.
+    - **mode 1:** each one inside the envelope is put to a person (`decide`) with the build held. The supervisor
+      keeps polling (O2, the interlocks, temperatures) while it waits, so `decide` must not block: it returns True,
+      False, or None for no answer yet. Anything but True is a rejection, and so is no answer in `decide_timeout_s`
+      (600 s).
+    - **mode 2:** each one inside the envelope is applied without asking. If any is outside, none for that layer is
+      applied: the build holds `closed_loop_hold_s` (30 s) and prompts, then runs the layer on the recipe unless a
+      person stops it. Nothing outside the envelope is applied in any mode.
+    - **What is checked is what is released.** The planner gets a copy of the layer, and the supervisor keeps frozen
+      copies of the proposals (a planner can send them as JSON dicts). A proposal for another layer, a kind other than
+      hatch or contour, or a value that isn't a finite number is refused.
     - **A sensor an action depends on that stops reporting** refuses that action.
-    - **The list is then checked again,** recipe and changes together. If any vector is outside its band, the list
-      is not released (fault ENVELOPE).
+    - **The list is then checked again,** recipe and changes together. If any vector is outside its band, is neither
+      hatch nor contour, or has a power or speed that isn't a finite number, the list is not released (fault
+      ENVELOPE). `Laser.analog_V` also refuses a NaN power, which it used to turn into full power.
   - **What's still missing:**
     - the planner itself (the analysis that turns MON1 and MON4 data into proposals);
     - the HMI for a person's answers, which are a callback for now;
     - mode 3's in-layer box (MON10).
 
-  `tests/test_envelope.py` covers this in 11 cases: the hash, narrowing, the checks, each mode, a second spread with a
-  re-melt and a dwell, a recipe outside the envelope, and the `/control` group.
+  `tests/test_envelope.py` covers this in 18 cases: the hash, narrowing, the checks, each mode, a second spread with a
+  re-melt and a dwell, a recipe outside the envelope, and the `/control` group. Seven of them, and stricter versions of
+  four, came from a review on 2026-12-10 that found ways around the rules: a missing hash, a `*` key that widened a
+  part, NaN powers and dwells, a proposal changed after its check, a negative mode, a mode-1 wait that stopped
+  polling, a mode-2 hold of 0 s, and a recipe check that came after the purge. Each of these eleven fails on the code
+  before the fix.
 - **Mode 3: a small FPGA box** between the RTC4's ANALOG OUT1 and the laser's power input. The RTC4 can't do it alone:
   10-bit outputs, no automatic laser control, no analog input. It can branch its list on digital inputs
   (`list_jump_cond`), which the box can use to skip or repeat a vector. The box is MON10 in the CAD

@@ -12,12 +12,16 @@ are plain records, so a planner on the scan PC can send them as JSON.
 Regions are keyed "part/kind": the part's name in the scan program's meta ("*" for any part) and "hatch", "contour"
 or "*". The most specific key wins: "part/kind", "part/*", "*/kind", "*/*". A vector in no region is outside the
 envelope.
+
+Every number is checked to be finite: NaN compares False with everything, so a NaN power would otherwise pass a band
+check (and `Laser.analog_V` would turn it into full power).
 """
 from __future__ import annotations
 
 import dataclasses
 import hashlib
 import json
+import math
 import pathlib
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
@@ -35,6 +39,19 @@ class EnvelopeError(ValueError):
     """An envelope that cannot be used: a bad file, a wrong hash, or a change that widens it."""
 
 
+def _finite(x) -> Optional[float]:
+    """x as a float if it is a real, finite number (not a bool, a string or NaN), else None."""
+    if isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, float, np.integer, np.floating)):
+        return None
+    x = float(x)
+    return x if math.isfinite(x) else None
+
+
+def _count(x) -> bool:
+    """x is a whole number >= 0 (an int, not a bool)."""
+    return isinstance(x, (int, np.integer)) and not isinstance(x, (bool, np.bool_)) and x >= 0
+
+
 @dataclass(frozen=True)
 class Region:
     P_W: Tuple[float, float]                      # absolute power band, W
@@ -42,11 +59,12 @@ class Region:
     max_remelts: int = 0                          # re-melt passes of this region per layer
 
     def __post_init__(self):
-        for name, (lo, hi) in (("P_W", self.P_W), ("v_mm_s", self.v_mm_s)):
-            if not (0.0 <= lo <= hi):
-                raise EnvelopeError(f"{name} band {lo}..{hi} is not a band")
-        if self.max_remelts < 0:
-            raise EnvelopeError("max_remelts < 0")
+        for name, band in (("P_W", self.P_W), ("v_mm_s", self.v_mm_s)):
+            lo, hi = (_finite(b) for b in band) if len(band) == 2 else (None, None)
+            if lo is None or hi is None or not 0.0 <= lo <= hi:
+                raise EnvelopeError(f"{name} band {band} is not a band of finite numbers >= 0")
+        if not _count(self.max_remelts):
+            raise EnvelopeError(f"max_remelts {self.max_remelts!r} is not a whole number >= 0")
 
 
 @dataclass(frozen=True)
@@ -65,8 +83,13 @@ class Envelope:
         bad = [a for a in self.actions if a not in ACTIONS]
         if bad:
             raise EnvelopeError(f"unknown actions {bad}; known: {ACTIONS}")
-        if not 0 <= self.max_mode <= MAX_MODE:
-            raise EnvelopeError(f"max_mode {self.max_mode} not in 0..{MAX_MODE}")
+        if not _count(self.max_mode) or self.max_mode > MAX_MODE:
+            raise EnvelopeError(f"max_mode {self.max_mode!r} not in 0..{MAX_MODE}")
+        if not _count(self.max_remelts_per_layer):
+            raise EnvelopeError(f"max_remelts_per_layer {self.max_remelts_per_layer!r} is not a whole number >= 0")
+        d = _finite(self.max_extra_dwell_s)
+        if d is None or d < 0:
+            raise EnvelopeError(f"max_extra_dwell_s {self.max_extra_dwell_s!r} is not a finite time >= 0")
         if not self.regions:
             raise EnvelopeError("no regions")
         for k in self.regions:
@@ -112,10 +135,15 @@ class Envelope:
     @classmethod
     def load(cls, path, expect_sha256: Optional[str] = None) -> "Envelope":
         d = json.loads(pathlib.Path(path).read_text())
+        if not isinstance(d, dict):
+            raise EnvelopeError(f"{path}: not an envelope")
         stored = d.pop("sha256", None)
+        if not isinstance(stored, str) or len(stored) != 64:
+            raise EnvelopeError(f"{path}: no sha256 (`save` writes the hash of the content; a file without one is "
+                                "refused)")
         env = cls.from_dict(d)
         h = env.digest()
-        if stored is not None and stored != h:
+        if stored != h:
             raise EnvelopeError(f"{path}: its sha256 {stored[:12]} does not match its content ({h[:12]})")
         if expect_sha256 is not None and expect_sha256 != h:
             raise EnvelopeError(f"{path}: sha256 {h[:12]}, expected {expect_sha256[:12]}")
@@ -125,23 +153,32 @@ class Envelope:
 
     # ---------------------------------------------------------------- narrowing
     def widenings(self, new: "Envelope") -> List[str]:
-        """What `new` allows that this envelope does not (empty: `new` is the same or narrower)."""
+        """What `new` allows that this envelope does not (empty: `new` is the same or narrower).
+
+        Compared per (part, kind) as the checks look them up, not per key: a part either envelope names, and any other
+        part (which only the "*" keys reach), each as hatch and as contour. A wildcard key in `new` can otherwise
+        cover a part that this envelope bounds more tightly with its own key."""
         out = []
-        for k, r in new.regions.items():
-            old = self.regions.get(k) or self._lookup(*k.split("/"))
-            if old is None:
-                out.append(f"region {k} is new")
-                continue
-            if r.P_W[0] < old.P_W[0] or r.P_W[1] > old.P_W[1]:
-                out.append(f"{k}: power {r.P_W[0]:g}-{r.P_W[1]:g} W outside {old.P_W[0]:g}-{old.P_W[1]:g}")
-            if r.v_mm_s[0] < old.v_mm_s[0] or r.v_mm_s[1] > old.v_mm_s[1]:
-                out.append(f"{k}: speed {r.v_mm_s[0]:g}-{r.v_mm_s[1]:g} mm/s outside "
-                           f"{old.v_mm_s[0]:g}-{old.v_mm_s[1]:g}")
-            if r.max_remelts > old.max_remelts:
-                out.append(f"{k}: {r.max_remelts} re-melts > {old.max_remelts}")
+        parts = sorted({k.partition("/")[0] for k in (*self.regions, *new.regions)} - {"*"})
+        for part in parts + [""]:                        # "" matches no part's own key: any other part
+            for kd in KINDS:
+                r, old = new._lookup(part, kd), self._lookup(part, kd)
+                k = f"{part or 'any other part'}/{kd}"
+                if r is None:
+                    continue                             # in no region now: nothing of it is allowed
+                if old is None:
+                    out.append(f"{k}: in a region now, in none before")
+                    continue
+                if r.P_W[0] < old.P_W[0] or r.P_W[1] > old.P_W[1]:
+                    out.append(f"{k}: power {r.P_W[0]:g}-{r.P_W[1]:g} W outside {old.P_W[0]:g}-{old.P_W[1]:g}")
+                if r.v_mm_s[0] < old.v_mm_s[0] or r.v_mm_s[1] > old.v_mm_s[1]:
+                    out.append(f"{k}: speed {r.v_mm_s[0]:g}-{r.v_mm_s[1]:g} mm/s outside "
+                               f"{old.v_mm_s[0]:g}-{old.v_mm_s[1]:g}")
+                if r.max_remelts > old.max_remelts:
+                    out.append(f"{k}: {r.max_remelts} re-melts > {old.max_remelts}")
         if new.max_remelts_per_layer > self.max_remelts_per_layer:
             out.append(f"re-melts per layer {new.max_remelts_per_layer} > {self.max_remelts_per_layer}")
-        if new.max_extra_dwell_s > self.max_extra_dwell_s:
+        if not new.max_extra_dwell_s <= self.max_extra_dwell_s:         # NaN is refused in __post_init__ too
             out.append(f"extra dwell {new.max_extra_dwell_s:g} s > {self.max_extra_dwell_s:g} s")
         extra = sorted(set(new.actions) - set(self.actions))
         if extra:
@@ -173,9 +210,17 @@ class Envelope:
         return self._lookup(part, kind)
 
     def check_layer(self, layer: Layer, part_names: Sequence[str]) -> List[str]:
-        """Every vector of the list as it would be released (the recipe and any changes) inside its region's bands."""
+        """Every vector of the list as it would be released (the recipe and any changes) inside its region's bands.
+        A vector that is neither hatch nor contour, belongs to no part, or has a power or speed that is not a finite
+        number is outside the envelope."""
         out = []
+        odd = sorted({int(x) for x in np.unique(layer.kind)} - {0, 1})
+        if odd:
+            out.append(f"layer {layer.index}: vector kinds {odd} are neither hatch (0) nor contour (1)")
         for pi in np.unique(layer.part):
+            if not 0 <= int(pi) < len(part_names):
+                out.append(f"layer {layer.index}: part index {int(pi)} is not in the program")
+                continue
             name = part_names[int(pi)]
             for kd in (0, 1):
                 m = (layer.part == pi) & (layer.kind == kd)
@@ -186,12 +231,15 @@ class Envelope:
                 if r is None:
                     out.append(f"{where}: no region in the envelope")
                     continue
-                P, v = layer.power_W[m], layer.speed_mm_s[m]
-                if P.min() < r.P_W[0] - 1e-9 or P.max() > r.P_W[1] + 1e-9:
-                    out.append(f"{where}: power {P.min():g}-{P.max():g} W outside {r.P_W[0]:g}-{r.P_W[1]:g}")
-                if v.min() < r.v_mm_s[0] - 1e-9 or v.max() > r.v_mm_s[1] + 1e-9:
-                    out.append(f"{where}: speed {v.min():g}-{v.max():g} mm/s outside "
-                               f"{r.v_mm_s[0]:g}-{r.v_mm_s[1]:g}")
+                for what, x, (lo, hi), unit in (("power", layer.power_W[m], r.P_W, "W"),
+                                                ("speed", layer.speed_mm_s[m], r.v_mm_s, "mm/s")):
+                    x = np.asarray(x, dtype=float)
+                    nan = ~np.isfinite(x)
+                    if (nan | (x < lo - 1e-9) | (x > hi + 1e-9)).any():
+                        ok = x[~nan]
+                        got = f"{ok.min():g}-{ok.max():g} {unit}" if ok.size else "no number"
+                        out.append(f"{where}: {what} {got}" + (f" and {int(nan.sum())} not a number" if nan.any()
+                                                                else "") + f" outside {lo:g}-{hi:g}")
         return out
 
     def check_program(self, prog: ScanProgram, layers: Optional[Iterable[int]] = None) -> List[str]:
@@ -211,9 +259,16 @@ class Envelope:
         out: Dict[int, List[str]] = {}
         remelts_total, dwell_total = 0, 0.0
         remelts_part: Dict[str, int] = {}
-        present = {part_names[int(i)] for i in np.unique(layer.part)}
+        present = {part_names[int(i)] for i in np.unique(layer.part) if 0 <= int(i) < len(part_names)}
         for i, p in enumerate(props):
+            if not (isinstance(p.action, str) and all(x is None or isinstance(x, str) for x in (p.part, p.kind))):
+                out[i] = [f"action, part and kind must be text: {p.action!r}, {p.part!r}, {p.kind!r}"]
+                continue
             why = []
+            if not _count(p.layer) or int(p.layer) != int(layer.index):
+                why.append(f"proposed for layer {p.layer!r}, not layer {layer.index}")
+            if p.kind not in (None, "*") + KINDS:
+                why.append(f"kind {p.kind!r}: use 'hatch', 'contour' or none for both")
             if p.action not in self.actions:
                 why.append(f"action '{p.action}' not allowed")
             missing = [s for s in self.sensors.get(p.action, ()) if not sensors_ok.get(s, False)]
@@ -223,21 +278,23 @@ class Envelope:
                 if p.part is None or p.part not in present:
                     why.append(f"part {p.part!r} is not in layer {layer.index}")
             if p.action in ("power", "speed"):
-                kinds = KINDS if p.kind in (None, "*") else (p.kind,)
+                x = _finite(p.value)
+                kinds = KINDS if p.kind in (None, "*") else tuple(k for k in KINDS if k == p.kind)
                 for kd in kinds:
                     r = self._lookup(p.part or "*", kd)
                     if r is None:
                         why.append(f"{p.part}/{kd}: no region")
                         continue
                     lo, hi = r.P_W if p.action == "power" else r.v_mm_s
-                    if p.value is None or not (lo <= p.value <= hi):
+                    if x is None or not (lo <= x <= hi):
                         unit = "W" if p.action == "power" else "mm/s"
-                        why.append(f"{p.part}/{kd}: {p.value} {unit} outside {lo:g}-{hi:g}")
+                        why.append(f"{p.part}/{kd}: {p.value!r} {unit} outside {lo:g}-{hi:g}")
             if p.action == "remelt":
-                n = int(p.value or 0)
+                x = _finite(p.value)
+                n = int(x) if x is not None and x == int(x) and x >= 1 else 0
                 r = self._lookup(p.part or "*", "hatch")
                 if n < 1:
-                    why.append("a re-melt needs value >= 1")
+                    why.append(f"a re-melt needs a whole number of passes >= 1, not {p.value!r}")
                 if r is None or remelts_part.get(p.part, 0) + n > r.max_remelts:
                     why.append(f"{p.part}: {remelts_part.get(p.part, 0) + n} re-melts > "
                                f"{0 if r is None else r.max_remelts}")
@@ -247,20 +304,22 @@ class Envelope:
                     remelts_total += n
                     remelts_part[p.part] = remelts_part.get(p.part, 0) + n
             if p.action == "dwell":
-                d = float(p.value or 0.0)
-                if d <= 0 or dwell_total + d > self.max_extra_dwell_s:
+                d = _finite(p.value)
+                if d is None or d <= 0:
+                    why.append(f"extra dwell {p.value!r} is not a number of seconds > 0")
+                elif dwell_total + d > self.max_extra_dwell_s:
                     why.append(f"extra dwell {dwell_total + d:g} s > {self.max_extra_dwell_s:g} s")
-                elif not why:
+                if not why:
                     dwell_total += d
             out[i] = why
         return out
 
 
-@dataclass
+@dataclass(frozen=True)
 class Proposal:
     """A planner's proposal for the next layer. action: power | speed (value: W or mm/s, for `part`'s `kind` vectors,
     kind None for both) | remelt (value: passes over `part`'s hatch) | dwell (value: extra seconds) | respread |
-    skip_part."""
+    skip_part. Frozen: what was checked is what is applied (a `decide` callback cannot change it in between)."""
     layer: int
     action: str
     part: Optional[str] = None
@@ -271,6 +330,26 @@ class Proposal:
 
     def to_dict(self) -> dict:
         return dataclasses.asdict(self)
+
+    @classmethod
+    def of(cls, x) -> "Proposal":
+        """The supervisor's own copy of what a planner sent: a Proposal, or its dict (as sent over JSON)."""
+        if isinstance(x, dict):
+            x = cls(**{f.name: x[f.name] for f in dataclasses.fields(cls) if f.name in x})
+        if not isinstance(x, Proposal):
+            raise TypeError(f"a planner sent {type(x).__name__}, not a Proposal")
+        return cls(**dataclasses.asdict(x))
+
+    @property
+    def target(self) -> str:
+        """The part, and the kind if it names one, as the envelope's keys write them ("S/hatch")."""
+        return f"{self.part or ''}/{self.kind}" if self.kind else (self.part or "")
+
+
+def copy_layer(layer: Layer) -> Layer:
+    """A copy a planner can be handed: changing it changes nothing the supervisor releases."""
+    return Layer(layer.index, layer.z_mm, layer.segs.copy(), layer.power_W.copy(), layer.speed_mm_s.copy(),
+                 layer.kind.copy(), layer.part.copy())
 
 
 def part_names(prog: ScanProgram) -> List[str]:

@@ -9,10 +9,12 @@ Layer loop (study 3.3: scan, return the hopper over the scanned layer, lower the
   LOG -> DWELL while the plate is above setpoint + dwell_band_K -> next layer
 
 Closed-loop modes (README §12): 0 open-loop (proposals are logged, nothing is applied), 1 supervised (each proposal
-inside the envelope goes to a person, with the build held; `decide` answers), 2 layer to layer (inside the envelope:
-applied without asking; outside: refused, and the build holds for a person). Mode 3's in-layer correction is the
-MON10 box's; at the layer boundary it acts as mode 2. Nothing outside the envelope is ever applied, and the envelope
-can only be narrowed. Every proposal, answer, change, mode change and envelope goes to the build file's /control.
+inside the envelope goes to a person, with the build held; `decide` answers, and the supervisor keeps polling while it
+waits), 2 layer to layer (inside the envelope: applied without asking; if any is outside, none is applied, and the
+build holds `closed_loop_hold_s` for a person to stop it, then runs the layer on the recipe). Mode 3's in-layer
+correction is the MON10 box's; at the layer boundary it acts as mode 2. Nothing outside the envelope is ever applied,
+and the envelope can only be narrowed. Every proposal, answer, change, mode change and envelope goes to the build
+file's /control.
 """
 from __future__ import annotations
 
@@ -22,7 +24,7 @@ from typing import Callable, Dict, Iterable, Optional
 
 from .clock import Clock
 from .config import Config
-from .envelope import Envelope, EnvelopeError, Proposal, apply, part_names
+from .envelope import MAX_MODE, Envelope, EnvelopeError, Proposal, apply, copy_layer, part_names
 from .faults import Code, Fault
 from .hw.interfaces import Machine
 from .logger import BuildLog
@@ -47,8 +49,9 @@ class Supervisor:
     def __init__(self, machine: Machine, cfg: Config, program: ScanProgram, log: BuildLog, clock: Clock,
                  operator: Optional[Callable[[str], None]] = None, envelope: Optional[Envelope] = None,
                  planner: Optional[Callable[[int, object, dict], Iterable[Proposal]]] = None, mode: int = 0,
-                 decide: Optional[Callable[[Proposal], bool]] = None,
-                 sensors: Optional[Callable[[], Dict[str, bool]]] = None):
+                 decide: Optional[Callable[[Proposal], Optional[bool]]] = None,
+                 sensors: Optional[Callable[[], Dict[str, bool]]] = None,
+                 closed_loop_hold_s: float = 30.0, decide_timeout_s: float = 600.0):
         self.m = machine
         self.cfg = cfg
         self.prog = program
@@ -80,11 +83,17 @@ class Supervisor:
         # closed loop (README §12): open-loop unless an envelope is signed and a person turns a mode on
         self.envelope: Optional[Envelope] = None
         self.planner = planner
+        # decide(p): True accepts, False rejects, None means no answer yet (asked again while the supervisor polls).
+        # It must not block. Anything but True is a rejection.
         self.decide = decide or (lambda p: False)               # no person on the line: nothing is accepted
         self.sensors = sensors or (lambda: {})
+        self.closed_loop_hold_s = float(closed_loop_hold_s)     # mode 2: a person's window to stop after a refusal
+        self.decide_timeout_s = float(decide_timeout_s)         # mode 1: unanswered this long is a rejection
         self.names = part_names(program)
         self.mode = 0
+        self._recipe_checked = None
         self.log.control_attrs["envelopes"] = "[]"
+        self.log.control_attrs["mode"] = "0"
         if envelope is not None:
             self.set_envelope(envelope)
         if mode:
@@ -365,6 +374,8 @@ class Supervisor:
 
     def set_mode(self, mode: int, why: str = "") -> None:
         """A person turns a mode on or off (one at a time). Turning one off never stops the build."""
+        if isinstance(mode, bool) or not isinstance(mode, int) or not 0 <= mode <= MAX_MODE:
+            raise EnvelopeError(f"mode {mode!r}: use 0-{MAX_MODE}")
         if mode and self.envelope is None:
             raise EnvelopeError("closed-loop modes need a signed envelope")
         if self.envelope is not None and mode > self.envelope.max_mode:
@@ -373,42 +384,69 @@ class Supervisor:
         self.log.control_attrs["mode"] = str(self.mode)
         self.log.control_record(-1, "mode", value=self.mode, text=why)
 
+    def _ask(self, p: Proposal):
+        """Mode 1: a person's answer to one proposal, polling (O2, interlocks, temperatures) while waiting. Returns
+        (accepted, text). Only True accepts; no answer within decide_timeout_s, or a stop request, rejects."""
+        t_end = self.clock.now() + self.decide_timeout_s
+        while True:
+            self.poll()
+            if self.stop_request:
+                return False, "rejected: stop requested"
+            ans = self.decide(p)
+            if ans is not None:
+                break
+            if self.clock.now() >= t_end:
+                return False, f"rejected: no answer in {self.decide_timeout_s:.0f} s"
+            self.clock.sleep(0.5)
+        if ans is True:
+            return True, "accepted"
+        return False, "rejected" if ans is False else f"rejected (the answer {ans!r} is not True)"
+
     def release(self, k: int, layer):
         """The layer's list as it will be released, after the planner's proposals and the envelope check. Returns
         (layer, extras) with extras the accepted dwell and second spread."""
         if self.envelope is None and self.planner is None:
             return layer, dict(dwell_s=0.0, respread=False)
-        props = list(self.planner(k, layer, dict(self.snap))) if self.planner is not None else []
+        props = ([Proposal.of(p) for p in self.planner(k, copy_layer(layer), dict(self.snap))]
+                 if self.planner is not None else [])           # the planner gets a copy; we keep frozen copies
         accepted = []
         if props:
             why = (self.envelope.check_proposals(props, layer, self.names, self.sensors())
                    if self.envelope is not None else {i: ["no envelope"] for i in range(len(props))})
-            held = False
-            for i, p in enumerate(props):
-                self.log.control_record(k, "proposal", p.action, p.part, p.value, p.note, kind_=p.kind,
+            for p in props:
+                self.log.control_record(k, "proposal", p.action, p.target, p.value, p.note, kind_=p.kind,
                                         source=p.source)
-                if self.mode == 0:
-                    self.log.control_record(k, "not applied", p.action, p.part, p.value, "mode 0 (open-loop)")
-                    continue
-                if why[i]:
-                    self.log.control_record(k, "refused", p.action, p.part, p.value, "; ".join(why[i]))
-                    if self.mode >= 2 and not held:
-                        held = True
-                        self.sm.go(S.HOLD, f"layer {k}: a proposal outside the envelope")
-                        self.log.event("prompt", "CLOSED_LOOP", f"layer {k}: {p.action} on {p.part} refused "
-                                       f"({'; '.join(why[i])}); the layer runs on the recipe unless you stop")
-                        self.operator("CLOSED_LOOP")
-                    continue
-                if self.mode == 1:
-                    if not held:
-                        held = True
-                        self.sm.go(S.HOLD, f"layer {k}: proposals for a person")
-                    ok = bool(self.decide(p))
-                    self.log.control_record(k, "answer", p.action, p.part, p.value, "accepted" if ok else "rejected")
-                    if not ok:
+            refused = [i for i in range(len(props)) if why[i]]
+            if self.mode == 0:
+                for p in props:
+                    self.log.control_record(k, "not applied", p.action, p.target, p.value, "mode 0 (open-loop)")
+            elif refused and self.mode >= 2:
+                for i, p in enumerate(props):
+                    self.log.control_record(k, "refused" if why[i] else "not applied", p.action, p.target, p.value,
+                                            "; ".join(why[i]) or "another proposal was refused: the recipe runs")
+                p = props[refused[0]]
+                self.sm.go(S.HOLD, f"layer {k}: a proposal outside the envelope")
+                self.log.event("prompt", "CLOSED_LOOP", f"layer {k}: {p.action} on {p.target} refused "
+                               f"({'; '.join(why[refused[0]])}); nothing proposed for this layer is applied, and it "
+                               f"runs on the recipe in {self.closed_loop_hold_s:.0f} s unless you stop")
+                self.operator("CLOSED_LOOP")
+                self.wait_until(lambda: self.stop_request is not None, self.closed_loop_hold_s, poll=0.5)
+            else:
+                held = False
+                for i, p in enumerate(props):
+                    if why[i]:
+                        self.log.control_record(k, "refused", p.action, p.target, p.value, "; ".join(why[i]))
                         continue
-                accepted.append(p)
-                self.log.control_record(k, "applied", p.action, p.part, p.value, f"mode {self.mode}")
+                    if self.mode == 1:
+                        if not held:
+                            held = True
+                            self.sm.go(S.HOLD, f"layer {k}: proposals for a person")
+                        ok, text = self._ask(p)
+                        self.log.control_record(k, "answer", p.action, p.target, p.value, text)
+                        if not ok:
+                            continue
+                    accepted.append(p)
+                    self.log.control_record(k, "applied", p.action, p.target, p.value, f"mode {self.mode}")
             if self.stop_request:
                 raise Fault(Code.OPERATOR_STOP, f"stop during layer {k}'s closed-loop hold", self.clock.now())
         new, extras = apply(layer, accepted, self.names) if accepted else (layer, dict(dwell_s=0.0, respread=False))
@@ -429,11 +467,7 @@ class Supervisor:
             self.m.block.run(True)
             self.log.event("heaters", "BLOCK_OFFSET", f"block at {th.setpoint_C + th.block_offset_K:.0f} C during the build")
         layers = list(layers)
-        if self.envelope is not None:                      # the recipe itself, before anything moves
-            bad = self.envelope.check_program(self.prog, layers)
-            if bad:
-                raise Fault(Code.ENVELOPE, "the recipe is outside the signed envelope: " + "; ".join(bad[:4]),
-                            self.clock.now())
+        self.check_recipe(layers)                          # run() did this before the purge; again if called alone
         for k in layers:
             if self.stop_request == "graceful":
                 raise Fault(Code.OPERATOR_STOP, "graceful stop between layers", self.clock.now())
@@ -599,12 +633,29 @@ class Supervisor:
     def request_stop(self, graceful: bool = True) -> None:
         self.stop_request = "graceful" if graceful else "abort"
 
+    def check_recipe(self, layers) -> None:
+        """The recipe itself against the signed envelope, every layer to be built: run() does it before the purge,
+        so a recipe outside the envelope stops the build before anything moves or heats."""
+        if self.envelope is None:
+            return
+        key = (self.envelope.digest(), tuple(layers))
+        if self._recipe_checked == key:
+            return
+        bad = self.envelope.check_program(self.prog, layers)
+        self.log.control_record(-1, "recipe check", value=len(key[1]),
+                                text="; ".join(bad[:4]) if bad else "the recipe is inside the envelope")
+        if bad:
+            raise Fault(Code.ENVELOPE, "the recipe is outside the signed envelope: " + "; ".join(bad[:4]),
+                        self.clock.now())
+        self._recipe_checked = key
+
     # ------------------------------------------------------------------ the whole run
     def run(self, layers: Optional[Iterable[int]] = None, startup: bool = True, finish: bool = True) -> dict:
         layers = list(range(self.prog.n_layers) if layers is None else layers)
         t0 = self.clock.now()
         try:
             self.connect()
+            self.check_recipe(layers)                      # before the purge, the heaters and arming
             if startup:
                 self.startup()
             t_b = self.clock.now()
