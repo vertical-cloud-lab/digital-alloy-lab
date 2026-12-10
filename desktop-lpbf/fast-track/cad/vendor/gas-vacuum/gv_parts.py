@@ -383,10 +383,12 @@ def union_tee(s=0.75, Ax=41.0, flats=27.0, E=15.8):
     return GP(f"union_tee_{s:g}", {"fitting": sol}, {"fitting": SS}, ports, hexes)
 
 
-def tube_reducer(nut=0.5, stub=0.75, A=53.8, hex_af=22.2, stub_L=25.0, E=10.4):
+def tube_reducer(nut=0.5, stub=0.75, A=53.8, hex_af=22.2, stub_L=None, E=10.4):
     """Brennan N2406-08-12 (1/2 in. nut end x 3/4 in. tube stub; Swagelok SS-810-R-12): the nut's back face at z 0
     ('nut', facing -z), the stub's end at z A ('stub', facing +z; it goes into a 3/4 in. port to that port's tube
-    stop)."""
+    stop). The stub reaches the stop with the body 1 mm clear of the port's nut (stub_L = the port's D + 1; drawn
+    shorter, the body sat inside the nut and no backup wrench fit, gv_checks.py)."""
+    stub_L = TUBE[stub]["D"] + 1.0 if stub_L is None else stub_L
     t = TUBE[nut]
     n, h = _nut_end(nut, 0.0, +1)
     z_stub = A - stub_L
@@ -898,7 +900,7 @@ src("swagelok_r_c", vendor="Swagelok", pn="SS-400-R-6; SS-810-C, SS-600-C", grad
 
 def tube_reducer_small(nut=0.25, stub=0.375, A=40.6, hex_af=12.7, E=4.8):
     """Swagelok SS-400-R-6: the nut's back face at z 0 ('nut', facing -z), the 3/8 in. stub's end at z A ('stub')."""
-    return tube_reducer(nut=nut, stub=stub, A=A, hex_af=hex_af, stub_L=round(0.9 * TUBE[stub]["D"], 1), E=E)
+    return tube_reducer(nut=nut, stub=stub, A=A, hex_af=hex_af, E=E)
 
 
 CAP_A = {0.25: 23.4, 0.375: 25.7, 0.5: 30.7, 0.75: 32.3}
