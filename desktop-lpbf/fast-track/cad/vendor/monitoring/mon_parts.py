@@ -172,7 +172,8 @@ SOURCES = {
     "mcwhl7": _tl("MCWHL7", "mcwhl7-e0w.step", "heat sink Ø30.5 x 50 with an SM1 internal thread 6 deep at the front, "
                   "back cap Ø25 to 56.5, board Ø22 to 58.1, contacts to 60.3; cable strain relief Ø9.5 at z 30.25-39.75 "
                   "out 34.9 from the axis", "MON2, MON3", origin="DEU"),
-    "acl2520u": _tl("ACL2520U", "ctn002255-e0w.step", "Ø25.0 x 12.0 aspheric condenser, f 20.1", "MON2, MON3",
+    "acl2520u": _tl("ACL2520U", "ctn002255-e0w.step", "Ø25.0 x 12.0 aspheric condenser, f 20.1; dropped (it "
+                    "collimated the LED to a Ø22 beam, 0-39 % of the field: out/optics.json)", "MON2, MON3",
                     origin="CHN"),
     "ledd1b": _tl("LEDD1B", "20947-E0W.step", "base plate 93 x 60 x 6, body 78 x 60 x 47, knob to 66.5 above the "
                   "base, BNC, LED output and 15 V jack on the +x face", "MON2, MON3", origin="USA (KPS201 supply: GBR)"),
@@ -276,11 +277,6 @@ def ac254(z0=0.0):
     return _zc(12.7, z0, z0 + 9.3)
 
 
-def acl2520u(z0=0.0):
-    """ACL2520U aspheric condenser: Ø25.0 x 12.0, its 2.0 edge and the asphere's dome (flat side at z0)."""
-    return _zc(12.5, z0, z0 + 2.0).fuse(cq.Solid.makeCone(12.5, 6.0, 10.0, V(0, 0, z0 + 2.0), V(0, 0, 1)))
-
-
 def p500k(z0=0.0):
     """P500K mounted pinhole: Ø25.4 x 2.54 (the Ø500 µm hole at its center, a Ø9.5 recess)."""
     return _zc(12.7, z0, z0 + 2.54).cut(_zc(4.78, z0 - 1, z0 + 1.3))
@@ -380,24 +376,6 @@ def c_lens(model="M0814-MP2"):
     return body
 
 
-FILTER_ADAPTER = dict(male_l=3.0, body_l=8.0)
-
-
-def mk20d_filter_adapter(model="M0814-MP2"):
-    """MK-20d (new): lens filter adapter, 6061 black anodized. A male thread for the lens's filter thread (M30.5 x 0.5
-    on the M0814-MP2, M37 x 0.5 on the 16 mm, M27 x 0.5 on the M2514-MP2) and an SM1 internal thread holding a
-    FESH1000 against its seat with an SM1RR. Local z = 0 at its front, the male thread at its back, z body_l..
-    body_l+male_l. Returns (adapter, FESH1000 with its ring)."""
-    fd = LENS[model]["filt"][0]
-    bl, ml = FILTER_ADAPTER["body_l"], FILTER_ADAPTER["male_l"]
-    od = max(SM1["thread"] + 5.0, fd + 3.0)
-    body = _ztube(od / 2, SM1["thread"] / 2, 0.0, bl - 1.5)
-    lip = _ztube(od / 2, 10.6, bl - 1.5, bl)                                  # the filter's seat, Ø21.2 clear
-    male = _ztube(fd / 2 - 0.15, 10.6, bl, bl + ml)
-    filt = _fuse([filter_25(bl - 1.5 - 3.5), sm1rr(bl - 1.5 - 3.5 - SM1["ring_t"])])
-    return _fuse([body, lip, male]), filt
-
-
 def mk20_wedge(deg, z_mean=5.0):
     """MK-20c Scheimpflug wedge (fab/parts.py mk20_parts): Ø38 turned 6061, C-mount female on the lens side (z = 0)
     and a male CS-mount thread on the camera side, its camera face tilted +deg about local x through (0, 0, z_mean)
@@ -413,33 +391,58 @@ def mk20_wedge(deg, z_mean=5.0):
     return _fuse([w, male])
 
 
-MK19 = dict(od=50.0, h=7.0, ap=20.0, seat=(25.6, 4.1), screws_r=21.5, win=(25.4, 3.0), slide=(25.4, 1.0),
-            groove=(28.6, 34.6, 1.3))
+MK19 = dict(win=(25.4, 3.0), slide=(25.4, 1.0))       # the port's window over its cover slide (fab/parts.py MK-19)
+# MK-19b (new, replaces MK-19's flat ring at the camera port): a Ø50 x 6 flange on the enclosure's outside face and a
+# Ø36 boss bored along the port's axis. The flat ring's Ø20 aperture under a level window clipped the FT-1T3 field's far
+# corners (8 mm lens, 36.6 deg off vertical: vendor/monitoring/out/optics.json); this bore is Ø23 along the axis, and
+# the window, cover slide and FESH1000 sit square to it. Face groove for an AS568-028 (the bore's footprint on the face
+# reaches r 14.3 at 36.6 deg, into the -026's groove); 4 x M3 at r 21.5 as MK-19, so the door's holes don't move.
+MK19B = dict(d=50.0, plate_t=6.0, boss_r=18.0, bore=23.0, seat=25.6, seat_l=4.1, thread_l=7.0, zmin=1.5,
+             screws_r=21.5, groove=(31.5, 37.5, 1.3))
 
 
-def mk19_ring(ap=None):
-    """MK-19 port ring (fab/parts.py mk19_ring): Ø50 x 7 on the enclosure's outside face (z = 0), a Ø20 aperture under
-    a Ø25.6 x 4.1 seat holding a Ø25.4 x 3 fused-silica window over a 1.0 cover slide, an AS568-026 face groove and
-    4 x M3 at r 21.5."""
-    H = MK19["h"]
-    ap = MK19["ap"] if ap is None else ap
-    r = _zc(MK19["od"] / 2, 0.0, H).cut(_zc(ap / 2, -1, H + 1)).cut(_zc(MK19["seat"][0] / 2, H - MK19["seat"][1], H + 1))
-    gi, go, gd = MK19["groove"]
-    r = r.cut(_ztube(go / 2, gi / 2, -0.1, gd))
+def mk19b_stations(tilt_deg):
+    """MK-19b's seat floor and end face along its axis from the enclosure's outside face (the axis's crossing): the
+    seat's low rim 1.5 above the face."""
+    e = math.radians(tilt_deg)
+    s_w = (MK19B["zmin"] + MK19B["seat"] / 2 * math.sin(e)) / math.cos(e)
+    return s_w, s_w + MK19B["seat_l"] + MK19B["thread_l"]
+
+
+def mk19b_port_block(tilt_deg):
+    """MK-19b camera port block, 6061 black anodized: local z = 0 on the enclosure's outside face, +z out, the axis
+    (0, sin t, cos t) through the origin (+y: the axis's lean). A Ø23 bore along the axis; a Ø25.6 seat (the SM1
+    thread's minor diameter) 4.1 deep for the 1.0 cover slide and the Ø25.4 x 3 fused-silica window (RTV at the
+    window's top edge, as MK-19); then an SM1 internal thread 7 long holding a Thorlabs FESH1000 on the window with an
+    SM1RR, so the port itself blocks 1070 nm (OD > 5) with or without the camera on it. Returns (block, the slide and
+    window, the FESH1000 with its SM1RR, s_w, s_end, axis): stations along the axis, the axis local."""
+    e = math.radians(tilt_deg)
+    a = (0.0, math.sin(e), math.cos(e))
+    up = (0.0, 1.0, 0.0)
+    s_w, s_end = mk19b_stations(tilt_deg)
+    t = MK19B["plate_t"]
+
+    def ax_cyl(r, s0, s1):
+        return place(_zc(r, s0, s1), (0.0, 0.0, 0.0), a, up)
+
+    boss = ax_cyl(MK19B["boss_r"], -40.0, s_end).cut(_box(-60, 60, -60, 60, -90, 0.0))
+    blk = _zc(MK19B["d"] / 2, 0.0, t).fuse(boss)
+    blk = blk.cut(ax_cyl(MK19B["bore"] / 2, -40.0, s_end + 1))
+    blk = blk.cut(ax_cyl(MK19B["seat"] / 2, s_w, s_end + 1))
+    blk = blk.cut(ax_cyl(SM1["thread"] / 2, s_w + MK19B["seat_l"], s_end + 1))
+    gi, go, gd = MK19B["groove"]
+    blk = blk.cut(_ztube(go / 2, gi / 2, -0.1, gd))
     for k in range(4):
-        a = math.radians(45 + 90 * k)
-        r = r.cut(_zc(1.7, -1, H + 1, MK19["screws_r"] * math.cos(a), MK19["screws_r"] * math.sin(a)))
-    return r
+        q = math.radians(45 + 90 * k)
+        x, y = MK19B["screws_r"] * math.cos(q), MK19B["screws_r"] * math.sin(q)
+        blk = blk.cut(_zc(1.7, -1, t + 1, x, y))
+        blk = blk.cut(_zc(3.0, t - 3.0, t + 40, x, y))          # c'bores for the M3 heads, open above through the boss
+    s_f = s_w + MK19["slide"][1] + MK19["win"][1]
+    glass = ax_cyl(MK19["win"][0] / 2, s_w, s_f)
+    filt = place(_fuse([filter_25(s_f, 3.5), sm1rr(s_f + 3.5)]), (0.0, 0.0, 0.0), a, up)
+    return blk, glass, filt, s_w, s_end, a
 
 
-def mk19_glass():
-    """The cover slide and the window in MK-19's seat."""
-    H = MK19["h"]
-    z0 = H - MK19["seat"][1]
-    return _zc(MK19["win"][0] / 2, z0, z0 + MK19["slide"][1] + MK19["win"][1])
-
-
-# Thorlabs metric post hardware: TR posts (Ø12.7), the SWC/M swivel clamp, the AP25E6M adapter; the camera's foot
 POST = dict(d=12.7, stud_d=4.0, stud=5.0, tap=10.5)      # TR50/M measured: Ø12.68 x 50.0, M4 stud 5 out, M6 tap 10.5 deep
 TR_LENGTHS = (20.0, 30.0, 40.0, 50.0, 75.0)                # TR20/M ... TR75/M
 SWC = dict(half=15.75, depth=15.75, pivot_to_bore=12.6, bore_x=7.9, bore_d=12.76, zA=(-13.6, 17.4), zB=(-13.6, 13.6))
@@ -518,23 +521,31 @@ def ledd1b():
     return _fuse(parts).translate(V(0, 0, 6.0))
 
 
-MK21 = dict(w=46.0, plate_t=6.0, boss_r=18.0, bore=22.0, seat=(25.6, 4.1), thread_l=8.0, screws=17.0,
+MK21 = dict(w=46.0, plate_t=6.0, boss_r=18.0, bore=22.0, seat=(25.6, 4.1), thread_l=11.5, screws=17.0,
             groove=(28.6, 34.6, 1.3))
+LIGHT_CPL_IN = 5.0                     # the SM1T2's length in MK-21a's thread
+
+
+def mk21a_stations(el_deg):
+    """MK-21a's seat floor and end face along the light's axis from the wall's outside face (the axis's crossing)."""
+    e = math.radians(el_deg)
+    s_w = (MK21["plate_t"] + MK21["seat"][0] / 2 * math.sin(e)) / math.cos(e) + 0.5   # the seat's floor clear of the
+    return s_w, s_w + MK21["seat"][1] + MK21["thread_l"]                              # plate's top
 
 
 def mk21a_light_block(el_deg):
     """MK-21a (new): light-port block, 6061. It sits on the wall's outside face (local z = 0 on that face, +z out, +y
     up the wall): a 46 x 46 x 6 plate, face-sealed by an AS568-026 O-ring round the wall's hole and held by 4 x M3 at
     (+-17, +-17), and a Ø36 boss along the light's axis (out of the wall and up at el_deg, through the origin). In
-    the boss: the Ø22 light bore, a Ø25.6 x 4.1 seat for the Ø25.4 x 3 window (and 1.0 cover slide) square to the
-    axis, and an SM1 internal thread 8 deep at its end face. Returns (block, window, s_end, axis): the end face's
-    distance along the axis and the axis's unit vector, both local."""
+    the boss: the Ø22 light bore, a Ø25.6 x 4.1 seat (the SM1 thread's minor diameter) for the Ø25.4 x 3 window over
+    a 1.0 cover slide, square to the axis, then an SM1 internal thread 11.5 long: a FESH1000 on the window under an
+    SM1RR (so the port blocks 1070 nm by itself when the LED is off it), and the LED's SM1T2. Returns (block, window,
+    FESH1000 with its SM1RR, s_end, axis): the end face's distance along the axis and the axis's unit vector, local."""
     e = math.radians(el_deg)
     a = (0.0, math.sin(e), math.cos(e))
     w, t = MK21["w"] / 2, MK21["plate_t"]
     rs = MK21["seat"][0] / 2
-    s_w = (t + rs * math.sin(e)) / math.cos(e) + 0.5                  # the seat's floor, clear of the plate's top
-    s_end = s_w + MK21["seat"][1] + 2.0 + MK21["thread_l"]
+    s_w, s_end = mk21a_stations(el_deg)
     up = (0.0, 1.0, 0.0)
 
     def ax_cyl(r, s0, s1):
@@ -545,32 +556,29 @@ def mk21a_light_block(el_deg):
     blk = plate.fuse(boss)
     blk = blk.cut(ax_cyl(MK21["bore"] / 2, -40.0, s_end + 1))
     blk = blk.cut(ax_cyl(rs, s_w, s_end + 1))
-    blk = blk.cut(ax_cyl(SM1["thread"] / 2, s_end - MK21["thread_l"], s_end + 1))
+    blk = blk.cut(ax_cyl(SM1["thread"] / 2, s_w + MK21["seat"][1], s_end + 1))
     gi, go, gd = MK21["groove"]
     blk = blk.cut(_ztube(go / 2, gi / 2, -0.1, gd))
     for sx in (-1, 1):
         for sy in (-1, 1):
             blk = blk.cut(_zc(1.7, -1, t + 1, sx * MK21["screws"], sy * MK21["screws"]))
             blk = blk.cut(_zc(3.0, t - 3.0, t + 40, sx * MK21["screws"], sy * MK21["screws"]))   # c'bores for the heads
-    win = ax_cyl(MK19["win"][0] / 2, s_w, s_w + MK19["slide"][1] + MK19["win"][1])
-    return blk, win, s_end, a
+    s_f = s_w + MK19["slide"][1] + MK19["win"][1]
+    win = ax_cyl(MK19["win"][0] / 2, s_w, s_f)
+    filt = place(_fuse([filter_25(s_f, 3.5), sm1rr(s_f + 3.5)]), (0.0, 0.0, 0.0), a, up)
+    return blk, win, filt, s_end, a
 
 
 def light_stack(s0):
-    """The raking light along its axis (local z; z = s0 at the MK-21a's end face): an SM1L10 (male end in the block)
-    with the ACL2520U between two SM1RRs, flat side toward the LED; an SM1T2 whose lock rings sit against the tube's
-    end and the LED's face; the MCWHL7. Returns ({name: shape} local, the LED emitter's z)."""
-    tube = sm1_tube(SM1L["SM1L10"], "start").translate(V(0, 0, s0))
-    s_t = s0 + SM1L["SM1L10"]                                   # the tube's back end
+    """The raking light along its axis (local z; z = s0 at the MK-21a's end face): an SM1T2 5 deep in the block's
+    thread, one of its lock rings against the block's end face and the MCWHL7 threaded on against that ring (4.9 into
+    its 6 mm thread; the other ring left off). No condenser: the bare LED's cone fills the field through the Ø22 bore
+    (vendor/monitoring/out/optics.json), where the ACL2520U collimated it to a Ø22 beam. Returns ({name: shape}
+    local, the LED emitter's z)."""
     rt = SM1T2["ring_t"]
-    cpl = sm1t2((3.56, 3.56 + rt)).translate(V(0, 0, s_t - 3.56))
-    s_led = s_t + 2 * rt                                        # the LED's front face, against the second lock ring
-    led = mcwhl7().translate(V(0, 0, s_led))
-    z_em = s_led + MCW["emitter_z"]
-    z_l = z_em - 14.6 - 12.0                                    # condenser: flat face 14.6 (its BFL) from the emitter
-    lens = acl2520u(0.0).rotate(V(0, 0, 6), V(1, 0, 6), 180).translate(V(0, 0, z_l))
-    rings = _comp([sm1rr(z_l - SM1["ring_t"]), sm1rr(z_l + 12.0)])
-    return dict(tube=tube, coupler=cpl, led=led, lens=lens, rings=rings), z_em
+    cpl = sm1t2((LIGHT_CPL_IN,)).translate(V(0, 0, s0 - LIGHT_CPL_IN))
+    led = mcwhl7().translate(V(0, 0, s0 + rt))
+    return dict(coupler=cpl, led=led), s0 + rt + MCW["emitter_z"]
 
 
 # --------------------------------------------------------------------------------------------------
@@ -868,40 +876,58 @@ def lens_for(f_mm):
     return LENS_BY_F[float(f_mm)]
 
 
+def port_axis(cam):
+    """MK-19b's axis: cam['port_u'] where camera_geometry gives it (the box's port is bored for the FT-1T3 view, so
+    the Ø40 and Ø25 views look a few degrees off its axis), else the camera's own axis u."""
+    return _unit(tuple(cam.get("port_u", cam["u"])))
+
+
 def camera_stack(cam, model=None):
-    """The camera's stations along its axis u from the port's outside face W (s = 0): the filter adapter's front, the
-    lens's front face, its flange, the wedge's camera face on the axis (the CS reference), the sensor, and the
-    entrance pupil (est.: LENS[...]['pupil'] behind the lens's front face)."""
+    """The camera's stations along its axis u from W (s = 0, where u crosses the enclosure's outside face): MK-19b's
+    seat floor and end face (along the port's axis), the lens's front face (1.5 clear of the block's end face, more
+    when u is off the port's axis), its flange, the wedge's camera face on the axis (the CS reference), the sensor,
+    and the entrance pupil (est.: LENS[...]['pupil'] behind the lens's front face)."""
     model = model or lens_for(cam["f_mm"])
-    t = math.radians(cam["tilt_deg"])
     d = LENS[model]
-    fd = d["filt"][0]
-    r_front = max(SM1["thread"] + 5.0, fd + 3.0) / 2
-    s_a = (MK19["h"] + 1.5 + r_front * math.sin(t)) / math.cos(t)         # adapter's front clear of the ring's top
-    s_l = s_a + FILTER_ADAPTER["body_l"]
+    u, pu = _unit(tuple(cam["u"])), port_axis(cam)
+    tilt_p = math.degrees(math.acos(max(-1.0, min(1.0, pu[2]))))
+    s_w, s_end = mk19b_stations(tilt_p)
+    dl = math.acos(max(-1.0, min(1.0, _dot(u, pu))))
+    r_lens = max(dia for _, dia in d["segs"]) / 2
+    s_l = s_end / math.cos(dl) + 1.5 + r_lens * math.tan(dl)
     s_fl = s_l + c_lens_length(model)
     s_cam = s_fl + 5.0
-    return dict(model=model, s_adapter=s_a, s_lens=s_l, s_flange=s_fl, s_camera=s_cam, s_sensor=s_cam + HQ["cs_ffd"],
-                s_pupil=s_l + d["pupil"], r_front=r_front)
+    return dict(model=model, port_tilt_deg=tilt_p, off_port_deg=math.degrees(dl), s_window=s_w, s_port_end=s_end,
+                s_lens=s_l, s_flange=s_fl, s_camera=s_cam, s_sensor=s_cam + HQ["cs_ffd"], s_pupil=s_l + d["pupil"])
+
+
+def camera_port(cam):
+    """MK-19b with its glass and filter in ft_model's frame: (block, slide and window, FESH1000 and SM1RR), on the
+    enclosure's outside face at W, its axis the port's (local y: the axis's horizontal lean)."""
+    W, pu = tuple(cam["W"]), port_axis(cam)
+    h = _unit((pu[0], pu[1], 0.0))
+    xw = _cross(h, (0.0, 0.0, 1.0))
+    tilt_p = math.degrees(math.acos(max(-1.0, min(1.0, pu[2]))))
+    blk, glass, filt, _, _, _ = mk19b_port_block(tilt_p)
+    return tuple(place_xz(x_, W, xw, (0.0, 0.0, 1.0)) for x_ in (blk, glass, filt))
 
 
 def camera_parts(cam, s_clamp=15.0, L_arm=30.0):
-    """MON1 in ft_model's frame from camera_geometry()'s W (the port's outside face at the axis), u, tilt, focal length
-    and Scheimpflug angle: the MK-19 ring and its glass on the face, the MK-20d adapter with the FESH1000, the lens,
-    the MK-20c wedge, the HQ camera tilted by the Scheimpflug angle, and its post: the MK-20a foot on the face, a
-    TRxx/M post, the SWC/M swivel clamp (pivot along the camera's horizontal x), a TR30/M arm and the AP25E6M into
-    the camera's tripod mount."""
+    """MON1 in ft_model's frame from camera_geometry()'s W (where the axis crosses the enclosure's outside face), u,
+    tilt, focal length and Scheimpflug angle (and port_u, MK-19b's axis): the MK-19b block on the face with its
+    window, cover slide and FESH1000, the lens, the MK-20c wedge, the HQ camera tilted by the Scheimpflug angle, and
+    its post: the MK-20a foot on the face, a TRxx/M post, the SWC/M swivel clamp (pivot along the camera's horizontal
+    x), a TR30/M arm and the AP25E6M into the camera's tripod mount."""
     W, u = tuple(cam["W"]), tuple(cam["u"])
     st = camera_stack(cam)
     model = st["model"]
     xl, yl, _ = frame(u)
-    rows = [("Camera port ring with a Ø1 in. window and cover slide (MK-19)", mk19_ring().translate(V(*W)), "alu",
-             "MK-19", 1.0),
-            ("Camera port window, Ø25.4 x 3 fused silica, over a 1.0 cover slide", mk19_glass().translate(V(*W)), "glass",
-             "MK-19", 0.5)]
-    ad, filt = mk20d_filter_adapter(model)
-    rows.append(("Layer camera filter adapter with FESH1000 and SM1RR (MK-20d)",
-                 place(_comp([ad, filt]), along(W, u, st["s_adapter"]), u), "alu_dark", "MK-20", 1.0))
+    blk, glass, filt = camera_port(cam)
+    rows = [(f"Camera port ring: MK-19b block bored {st['port_tilt_deg']:.1f} deg off vertical (MK-19)", blk,
+             "alu_dark", "MK-19", 1.0),
+            ("Camera port window, Ø25.4 x 3 fused silica, over a 1.0 cover slide", glass, "glass", "MK-19", 0.5),
+            ("Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)", filt, "black", "MON1",
+             1.0)]
     rows.append((f"Layer camera lens: {LENS_NAME[model]} (MON1)", place(c_lens(model), along(W, u, st["s_lens"]), u),
                  "black", "MON1", 1.0))
     sch = cam["scheimpflug_deg"]
@@ -939,26 +965,30 @@ def camera_parts(cam, s_clamp=15.0, L_arm=30.0):
 
 def light_parts(key, lg, wall_t):
     """MON2 / MON3 in ft_model's frame: the MK-21a block on the wall's outside face where the light's axis crosses it,
-    the window in its boss, the SM1L10 with the ACL2520U and the SM1T2, and the MCWHL7. lg: light_geometry()'s row
-    (port_in 1 mm inside the wall's inner face; u from the plate center out to the light; n the wall: '-x' or '-y')."""
+    the window and FESH1000 in its boss, the SM1T2 and the MCWHL7. lg: light_geometry()'s row (port_in 1 mm inside the
+    wall's inner face; u from the plate center out to the light; n the wall: '-x' or '-y')."""
     n = (-1.0, 0.0, 0.0) if lg["n"] == "-x" else (0.0, -1.0, 0.0)
     p, u = tuple(lg["port_in"]), tuple(lg["u"])
     O = along(p, u, (wall_t + 1.0) / _dot(u, n))           # the axis on the wall's outside face
     el = lg["el"]
-    blk, win, s_end, a_loc = mk21a_light_block(el)
+    blk, win, filt, s_end, a_loc = mk21a_light_block(el)
     xw = _cross((0.0, 0.0, 1.0), n)                         # wall frame: local y up, local z = n
 
     def pw(s):
         return place_xz(s, O, xw, n)
 
     side = "-x" if key == "MON2" else "-y"
+    # the window and filter rows keep the block's name: the sight lines skip them, and they swing with the cube's door
     rows = [(f"Light port ring and window (MK-21, {key})", pw(blk), "alu", "MK-21", 1.0),
-            (f"Light port window, Ø25.4 x 3 fused silica ({key})", pw(win), "glass", "MK-21", 0.5)]
+            (f"Light port ring and window (MK-21, {key}): the window, Ø25.4 x 3 fused silica", pw(win), "glass",
+             "MK-21", 0.5),
+            (f"Light port ring and window (MK-21, {key}): Thorlabs FESH1000 short-pass with an SM1RR", pw(filt),
+             "black", key, 1.0)]
     stack, z_em = light_stack(s_end)
     e = math.radians(el)
     ax_up = (0.0, math.cos(e), -math.sin(e))
-    st = _comp([place(stack[k_], (0.0, 0.0, 0.0), a_loc, ax_up) for k_ in ("tube", "coupler", "lens", "rings")])
-    rows.append((f"Raking light from {side}, {el:.0f} deg: SM1L10 with ACL2520U, SM1T2 ({key})", pw(st), "thor", key, 1.0))
+    rows.append((f"Raking light from {side}, {el:.0f} deg: SM1T2 coupler ({key})",
+                 pw(place(stack["coupler"], (0.0, 0.0, 0.0), a_loc, ax_up)), "thor", key, 1.0))
     rows.append((f"Raking light from {side}, {el:.0f} deg: Thorlabs MCWHL7 LED ({key})",
                  pw(place(stack["led"], (0.0, 0.0, 0.0), a_loc, ax_up)), "alu_dark", key, 1.0))
     return rows, dict(O=O, s_end=s_end, z_emitter=z_em, emitter=along(O, u, z_em))
@@ -1012,8 +1042,5 @@ def light_emitter(lg, wall_t):
     n = (-1.0, 0.0, 0.0) if lg["n"] == "-x" else (0.0, -1.0, 0.0)
     u = tuple(lg["u"])
     O = along(tuple(lg["port_in"]), u, (wall_t + 1.0) / _dot(u, n))
-    e = math.radians(lg["el"])
-    rs = MK21["seat"][0] / 2
-    s_w = (MK21["plate_t"] + rs * math.sin(e)) / math.cos(e) + 0.5
-    s_end = s_w + MK21["seat"][1] + 2.0 + MK21["thread_l"]
-    return along(O, u, s_end + SM1L["SM1L10"] + 2 * SM1T2["ring_t"] + MCW["emitter_z"])
+    _, s_end = mk21a_stations(lg["el"])
+    return along(O, u, s_end + SM1T2["ring_t"] + MCW["emitter_z"])

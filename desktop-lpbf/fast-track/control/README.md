@@ -261,6 +261,7 @@ available fault current.
 | REC | 5 | photodiode, AE, laser power monitor, BUSY, the recorder |
 | PC | 4 | laser RS-232, Zaber chain, back-reflection status, the spare laser inputs handled over RS-232 |
 | POWER | 4 | laser mains, scan head ±15 V, Zaber supply |
+| CL | 8 | reserved for closed-loop control (§12): the terminal block, the enable relay, its key and watchdog, the RTC4's class bits and branch input, the photodiode's buffered split |
 
 **Pi 5 pin map** (BCM; MCC HATs use GPIO 8-11, 12, 13 and 26):
 - outputs, through a ULN2803A into 24 V DIN relays: ARGON 17, ARGON_LOW 27, VENT 22, TRACE_SAMPLE 23, VIBRATOR 24,
@@ -271,6 +272,12 @@ available fault current.
 The camera is the Pi HQ camera, which has no external trigger input (the Global Shutter camera has one). Layer images
 are taken in software after each spread and scan, when the bed is still.
 
+**Kept free for closed-loop control** (§12; rows CL-01 to CL-08 in `io-list.csv`):
+- ANALOG OUT1 and the gate (LASERON) run through a terminal block on their way to the laser. The MON10 box and its
+  enable relay go in at that block, without re-cabling.
+- 4 bits of the RTC4's 8-bit output port are reserved for vector-class bits, and 1 digital input for a list branch.
+- The coaxial photodiode's output (MON4) is split through a buffer, to the box as well as the PicoScope 4824A.
+
 ## 5. Arrival checks for the laser interface
 
 IPG's public YLR-series user guide ([24-pin generation](https://manualedistruzioni.it/ipg/measuring-instrument/ylr-series/user-manual/20cai),
@@ -280,13 +287,17 @@ MODULATION INPUT and RESET connectors instead, so the guide gives the functions 
 | Function | The guide says (known) | Measure on this unit |
 |---|---|---|
 | Interlock | two loops (pins 1-4, 2-3), potential-free contacts rated > 1 A / 24 VDC, < 500 ms response, Cat 3 PL d; one loop open: both must open before a restart | which INTERLOCK pins pair up (continuity, unpowered); each pair's open-circuit voltage and closed-loop current (powered, key off); that the two loops share no conductor; isolation to chassis |
-| Gate (modulation) | 5-24 V CMOS, 6 mA sink, 20 µs, ≤ 50 kHz | connector type (likely BNC), input impedance, the threshold with a 0-5 V square wave from a function generator, the response at 1, 10 and 50 kHz with the beam in the dump (S2) |
-| Analog power | 1-10 V = 10-100 %, 1 mA, 100 µs; needs EEC | whether this unit has an analog input at all, or takes its power only over RS-232; its pins; power against voltage with the calorimetric check |
+| Gate (modulation) | 5-24 V CMOS, 6 mA sink, 20 µs, ≤ 50 kHz | connector type (likely BNC), input impedance, the threshold with a 0-5 V square wave from a function generator, the response at 1, 10 and 50 kHz with the beam in the dump (S2); the response to duty-cycle steps (§12) |
+| Analog power | 1-10 V = 10-100 %, 1 mA, 100 µs; needs EEC | whether this unit has an analog input at all, or takes its power only over RS-232; its pins; power against voltage with the calorimetric check; the 10-90 % step response, timed with a fast photodiode into the dump (NIST measured 50-60 µs on a YLR-1000-SM; the 2007 YLR-SM sheet lists the YLR-500-SM at only 0-5 kHz modulation) |
 | Serial | RS-232, 57,600 8N1, CR-terminated (EMON, EMOFF, STA, RERR ...) | the port and baud rate (try 57,600, then 9600-115,200); `RFV`, `RSN`, `RET` (hours), `RMEC`, `STA`, decoded |
 | Status outputs | Error/Ready, PS Active, Emission ON: 24 V, 100 mA source | which exist; their voltage, to size the opto inputs and lamps |
 | Back reflection | STA bit 3, emission stops | the bit on the first `STA`; whether protection is fitted: ask IPG with the serial number |
 | Mains | 200-240 V 1-phase (label: 10 A) | inlet type; inrush at first power-up with a peak-hold clamp meter |
 | Cooling | YLR 400 W comes air- or water-cooled (datasheet rev 2/26) | fans and vents, or water fittings; if water, a chiller and circuit C |
+
+**For closed-loop control** (§12): if this unit has no analog power input, the in-layer mode acts on the gate instead,
+by duty-cycle modulation at up to the guide's 50 kHz, as Politecnico di Milano did per vector. Power over RS-232 states
+no latency and is too slow for in-layer control. Both step responses are measured inside the return window.
 
 **Order of work:**
 1. Unpowered continuity and isolation.
@@ -399,6 +410,8 @@ worker puts the scan-head plate's first modes at 13-30 Hz as drawn.
 | the trace cell's response time and the sample flow at +5-10 mbar | a step from argon to a calibration gas; a flowmeter on the sample line |
 | the McMaster 8077K237 valve's coil power (behind McMaster's login) | its label (ASCO's equivalent: 10.6 W) |
 | inrush of the laser and the supplies together | a peak-hold clamp meter at first power-up |
+| the analog input's and the gate's step responses (closed-loop mode 3) | a fast photodiode into the dump, in the return window (§5) |
+| whether FT-1 with closed-loop software falls under ECCN 2B910 | BYU's export control office: PR 266's question 8 ([`export-control-closed-loop.md`](../../drafts/export-control-closed-loop.md)), before MON10 is ordered |
 
 ## 10. Parts this adds or changes (for `parts.csv`)
 
@@ -435,3 +448,54 @@ Prices as read on 2026-11-27 (by the lead or by the research for this folder); "
   dwell numbers scale with them.
 - Part numbers marked "part to choose" in `io-list.csv` (E-stop, key switch, temperature switches, relay and input
   boards) were not priced.
+
+## 12. Closed-loop capability (2026-12-09)
+
+Sterling reversed PR 266's decision against closed-loop control on 2026-12-09: once the right sensors are in, the
+software is to be able to change the laser power, the scan path or the settings during a build in response to them.
+PR 266's [`closed-loop.md`](../../monitoring/closed-loop.md) is the plan; its §7 says what applies to FT-1. FT-1 is where
+the modes are tried first: it is cheaper, and the laser is the used one.
+
+**The modes** (closed-loop.md §1). Open-loop stays the default.
+
+| Mode | What it may change | When | Who decides |
+|---|---|---|---|
+| 0. Open-loop | nothing: it logs, flags, holds or stops | n/a | a person, after any hold |
+| 1. Supervised | proposes the next layer's power or speed in a region, a re-melt, a longer dwell, a second spread, skipping a coupon | at a layer boundary, with the build held | a person accepts or rejects each |
+| 2. Layer to layer | the same, applied without asking when inside the envelope; outside it, a mode-1 proposal and a hold | each layer boundary | the envelope a person signed before the build |
+| 3. Within a layer | laser power along the path, a bounded correction to the recipe's; optionally a planned list branch (skip or repeat a vector) | while lasing | the envelope and the enable key |
+
+**The interlocks a person controls** (closed-loop.md §4.3):
+- **The laser safety chain, unchanged** (§2). No closed-loop part can close, bypass or reset it.
+- **The closed-loop enable key switch.** The laser's power input is wired to the RTC4's ANALOG OUT1 through the
+  normally closed contacts of the enable relay (a Finder 40.52, 24 V coil, on MON10's front-end board). The box's
+  output is connected only while the key is in, the watchdog is healthy and the supervisor has enabled mode 3. With
+  the relay unpowered, the recipe goes to the laser: open-loop is the fail-safe.
+- **A hardware power ceiling:** an analog clamp on the box's output, set with a locked trimmer.
+- **The watchdog:** the box's heartbeat. If it stops, or the correction sits at its limit too long, the relay drops
+  to the recipe path and the supervisor holds at the next layer. A process function, not a safety function.
+- **The envelope**, signed before the build and checked by the Pi supervisor (a different computer from the one that
+  proposes). It can be narrowed or dropped to open-loop during a build, never widened.
+
+**What FT-1 needs for each mode:**
+- **Modes 1 and 2: no new hardware.** `ftctl` already writes each layer's list. It gains an envelope check before it
+  releases the next layer, and a `/control` record of every proposal, answer and change (not written yet; §11).
+- **Mode 3: a small FPGA box** between the RTC4's ANALOG OUT1 and the laser's power input. The RTC4 can't do it alone:
+  10-bit outputs, no automatic laser control, no analog input. It can branch its list on digital inputs
+  (`list_jump_cond`), which the box can use to skip or repeat a vector. The box is MON10 in the CAD
+  ([`cad/vendor/monitoring/`](../cad/vendor/monitoring/), issue 353): a Red Pitaya STEMlab 125-14 Gen 2 (route A in
+  closed-loop.md §3.3), our front-end board with the 0-10 V stage, the clamp, the watchdog and the enable relay, and
+  the key switch, in a Hammond 1590E on the PicoScope. About $1,000 for the board and its stage plus about $500 of
+  enable hardware (estimates; parts.csv MON10, an option at qty 0, as PR 266's T6).
+- **Its inputs:** MON4's coaxial photodiode for mode 3 (through the buffered split, §4) and the layer camera (MON1) for
+  mode 2. A second photodiode band (two-color) needs a dichroic in MON4's SM1 tube; optional.
+- **If the laser has no analog input** (§5), the box acts on the gate by duty-cycle modulation instead.
+
+**Order of work** (closed-loop.md §4.4): replay on recorded builds, offline; mode 1 on development builds; mode 2 with
+a narrow envelope on coupons; mode 3 into the beam dump on a power meter, then single tracks, then coupons. A person
+turns on each step after reading the logs of the one before.
+
+**Export control:** FT-1 has a laser (ECCN 2B910.a) and an argon purge (b). Its coaxial photodiode may count under c.3
+as a "radiometer"; the office decides. With closed-loop software (d), FT-1 would meet 2B910 too. Send PR 266's
+question 8 ([`export-control-closed-loop.md`](../../drafts/export-control-closed-loop.md); closed-loop.md §6) before
+MON10 is ordered. Nobody has been contacted.

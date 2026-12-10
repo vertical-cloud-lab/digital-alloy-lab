@@ -633,6 +633,8 @@ def camera_geometry(state, bed=None):
     sch = math.degrees(math.atan(m * math.tan(math.radians(tilt))))
     out = dict(W=W, u=u, tilt_deg=tilt, dist_mm=dist, f_mm=f, m=m, um_px_across=px,
                um_px_along=px / math.cos(math.radians(tilt)), field_mm=(6.287 / m, 4.712 / m), scheimpflug_deg=sch)
+    out["port_u"] = u if state == "FT-1V" or b == "t3" else camera_geometry("FT-1", "t3")["u"]   # MK-19b's axis: the
+    #                                                               box's port is bored for the T3 view (issue 353)
     out["pupil_s"] = MP.camera_stack(out)["s_pupil"]                # the real lens's entrance pupil along u (issue 353)
     return out
 
@@ -1647,9 +1649,9 @@ def _add_light(add, key, lg, has_box):
 
 
 def _add_camera(add, state, cam, has_box, L):
-    """Camera port (MK-19) on the box door or the cube top plate, the camera along its line of sight (MK-20d filter
-    adapter, lens, MK-20c wedge, HQ camera) and its post (MK-20a foot, TR post, SWC/M swivel clamp, TR30/M arm,
-    AP25E6M): vendor/monitoring/mon_parts.py (issue 353)."""
+    """Camera port (MK-19b block with its window and FESH1000) on the box door or the cube top plate, the camera along
+    its line of sight (lens, MK-20c wedge, HQ camera) and its post (MK-20a foot, TR post, SWC/M swivel clamp, TR30/M
+    arm, AP25E6M): vendor/monitoring/mon_parts.py (issue 353)."""
     rows, _ = MP.camera_parts(cam)
     for nm, sh, ck, pid, op in rows:
         add(nm, sh, C[ck], pid, "monitoring", opacity=op)

@@ -9,11 +9,20 @@ by BYU's LSO or EHS". Those steps need people. This folder makes them a morning'
 
 **Status:** nothing here has been sent. BYU's laser-safety and radiation-safety pages redirect to a BYU sign-in, and so
 do their archived copies. So the forms themselves are not known; this folder holds the content any such form asks for.
+The office that runs laser safety and its public contact route are known (§1, read 2026-12-09).
 
-**Who sends them:** the requests below are for whoever Sterling names on day 0. Sending them needs a BYU account and
-a person; an agent can't do it.
+**Who sends them:** whoever Sterling names, from a BYU account, to the offices below (§1 for laser safety). Sending
+them needs a person; an agent can't do it.
 
 ## 1. BYU's laser safety program (the LSO's office)
+
+**To:** BYU Risk Management and Safety (RMS), which runs BYU's Laser Safety program
+([risk.byu.edu/ehs/shp/laser-safety](https://risk.byu.edu/ehs/shp/laser-safety); the program page asks for a BYU
+sign-in). RMS's public [Who should I contact?](https://risk.byu.edu/training-matrix/who-should-i-contact) page lists a
+program manager for laser safety, with laboratory, radiation and reproductive-health safety, in RMS's Academic and
+Laboratory Safety office. RMS's public route: its [contact page](https://risk.byu.edu/about/contact-us), the main line
+801-422-4468 and risk_mgmt@byu.edu; after hours, campus dispatch relays questions to RMS. Read on 2026-12-09 from BYU's
+network (PR 266's `drafts/pr294-changes.md` §1). Nobody has been contacted.
 
 **Send:**
 - the machine's description;
@@ -55,13 +64,20 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 
 ## 2. EHS and the Fire Marshal's office: aluminium powder and argon
 
+EHS has already approved the lab's aluminum work (Sterling, 2026-12-09). So this request asks EHS to confirm that the
+approval covers FT-1's powder steps and the dust hazard analysis below, rather than for a first review.
+
 **Send:** the powder plan, from the study's §3.7 and PR 266's [`safety.md`](../../safety.md) §5 and §7:
 - AlSi10Mg first, then 6061 and 7075;
 - a small inventory, loaded in a glovebox;
 - the box and stages bonded to ground;
 - the HEPA element bagged out under argon;
 - a Class D extinguisher;
-- a respirator when the lid is opened after a build.
+- a respirator when the lid is opened after a build;
+- a vacuum listed for aluminum dust;
+- fines kept under argon in small, labeled, bonded containers until passivated (PR 266's
+  [`powder-spec.md`](../../powder-spec.md) §6, [`safety.md`](../../safety.md) §7.4);
+- the powder held to PR 266's powder specification (20–63 µm; FT-1's first lots set its provisional numbers).
 
 **Argon:**
 - the machine holds ~24 L of gas;
@@ -71,7 +87,10 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 - a room O₂-deficiency monitor (Macurco OX-6), and the exhaust to the building exhaust.
 
 **Ask:**
-- for a dust hazard analysis and which edition of NFPA 484/652/660 applies;
+- to confirm the dust hazard analysis under NFPA 660 (2025; NFPA 484 is now its Chapter 22): Chapter 7 for the
+  analysis, Chapter 22 for metals, 22.15 for AM;
+- whether the lab's powder reaches 5 lb, which means notifying the local emergency response agency and keeping a
+  written emergency plan (NFPA 660 22.10.1.1);
 - whether a UL 2011 field evaluation is needed;
 - for the powder storage limits;
 - for the respirator program and fit testing;
@@ -91,6 +110,7 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 | To | Ask | Why |
 |---|---|---|
 | The laser's eBay seller, and IPG with the serial number | Does this unit have back-reflection protection or a back-reflection sensor? What are its hours? Does a test log exist? Which collimator does it have, and what is its beam diameter? | Edison's top risk (study §6.1), `../process/` |
+| The laser's eBay seller | A photo of the rating label: which country made the unit? Does it have an analog power input, or only RS-232? | no PRC-made laser, new or used (PR 266's [`decisions.md`](../../decisions.md) item 3); closed-loop control needs the analog input (`../control/README.md` §5, §12) |
 | The hurrySCAN 25's seller | Does the head's correction table or calibration sheet come with it? Is it water-cooled, and is the aperture as listed? | `../control/README.md` §6 |
 | The RTC4's seller | Does the card come with its driver package and any `.ctb` files? | `../control/README.md` §6. SCANLAB's public RTC4 package (2023-11-02) already has the 64-bit DLL and the x64 driver |
 | SCANLAB | correXion for this head and lens, from a burned grid | study README §3.2 |
@@ -111,3 +131,13 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 **Ask:**
 - for their Class 4 SOP and their dust hazard analysis, as templates;
 - whether their Concept Laser M2 takes a reduced-build-volume insert (alternative G in the study's §2).
+
+## 6. BYU's export control office (before FT-1's closed-loop hardware is ordered)
+
+**Send:** PR 266's question 8 in [`export-control-closed-loop.md`](../../drafts/export-control-closed-loop.md), with
+[`closed-loop.md`](../../monitoring/closed-loop.md) §6 and §7. FT-1 has a laser (ECCN 2B910.a) and an argon purge (b: an
+inert gas atmosphere); its coaxial photodiode may count under c.3 as a "radiometer"; with closed-loop software (d) it
+would meet 2B910 too (`../control/README.md` §12).
+
+**Ask:** whether FT-1 with modes 1–3 falls under 2B910, and what that means for who may work on it and what may be
+published. Send it before MON10 (`../parts.csv`) is ordered. Nobody has been contacted.
