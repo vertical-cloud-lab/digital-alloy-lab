@@ -126,8 +126,13 @@ def heap_decay(name):
         tr = np.array([x["travel_mm"] for x in rows])
         am = np.array([x["amp"] for x in rows])
         floor = float(np.median(am[tr > 0.5 * tr.max()]))
-        below = np.where(am < floor)[0]
-        n_fit = int(below[0]) if len(below) else len(am)    # from the start until it first reaches the floor
+        # from the start until it first comes within 1.5x of the floor (or, if that leaves under 3 points, reaches it)
+        n_fit = len(am)
+        for lim in (1.5 * floor, floor):
+            below = np.where(am < lim)[0]
+            n_fit = int(below[0]) if len(below) else len(am)
+            if n_fit >= 3:
+                break
         fit = (np.arange(len(am)) < n_fit) & (tr > 0)
         if fit.sum() >= 3:
             sl = np.polyfit(tr[fit], np.log(am[fit]), 1)[0]
@@ -211,7 +216,7 @@ def main():
                            color="0.4", lw=0.8, label=f"parcels' own diffusion, D {h['D_y_local']:.3f} mm²/mm")
     c.set_xlabel("cord travel (mm)")
     c.set_ylabel("amplitude of the sine / mean")
-    c.set_title("A sine on the line, pushed by the cord", fontsize=10)
+    c.set_title("Lumps on the line (a sine, or the rig tube's surges), pushed by the cord", fontsize=10)
     c.legend(fontsize=7)
     c.grid(alpha=0.3)
     fig.tight_layout()

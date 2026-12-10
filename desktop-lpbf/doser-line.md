@@ -450,8 +450,11 @@ What H0 shows:
 - **The heap levels lumps fast.** The sine's amplitude falls from 0.5 as laid to 0.19 after the settle and the first
   4 mm, and to 0.04–0.07 after 15–20 mm of travel. That is an e-fold every ~10 mm at λ 12 mm (a leveling D of
   0.39 mm²/mm if read as diffusion), after which it stays at 3–6 %, the twin's floor. The line tube's own surges
-  (λ 5 mm, nil in the line already) don't matter. Even the rig tube's 17.6 mm lumps (45 % in L1's line) would be down
-  to ~27 % where the blanks start and ~10 % 20 mm in.
+  (λ 5 mm, nil in the line already) don't matter. The rig tube's real line levels the same way (H1: L1's line, its
+  surges 17.6 mm apart at 45 %). Its lumps are 26 % where the blanks start (14 mm of travel) and 9 % 20 mm later,
+  then stay at a 6–8 % floor: D 0.49 over the decay. So the leveling acts like diffusion with D ≈ 0.4 mm²/mm from
+  λ 12 to 18 mm. Even the rig's lumpy line would even out on the plate, but its first ~20 mm of blanks would be fed
+  from a heap still 10–25 % uneven.
 - **Its parcels hardly mix.** Each parcel's own sideways wander grows as D ≈ 0.013 mm²/mm (σ ≈ 1.7 mm over the
   stroke). Split the line at y = 0 between two powders: 1 mm into the other side its share is 20–27 %, 2 mm in it is
   4–7 %, and 4 mm in there is none. That is set in the first 20 mm, as the cord gathers the line into a heap, and
@@ -487,8 +490,8 @@ while the heap's profile below flattens; the trails at y ±29 are the powder tha
 
 *Left: the line's pulsing at the surge spacing, at the exit and in the line, for each tube, with the line tube's model
 (exit modulation × landing blur × the heap's leveling) after 0, 60 and 120 mm of push. Right: H0's sine as the cord
-pushes it, at 0.2 MPa (H0) and at 2 MPa (H0b); the dashed curves are the leveling fits, the dotted ones what the
-parcels' own diffusion alone would do.*
+pushes it, at 0.2 MPa (H0) and at 2 MPa (H0b), and the rig tube's surges in L1's line (H1); the dashed curves are
+the leveling fits, the dotted ones what the parcels' own diffusion alone would do.*
 
 ### 2.5 The whole plate
 
