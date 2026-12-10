@@ -89,8 +89,28 @@ def main():
     print(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024:.0f} MB", flush=True)
 
 
+_PL = []
+
+
+def plotter():
+    """The render window, opened once per process before any planning: a display that goes away while a chapter
+    plans for minutes then no longer matters (chapter 3 lost its X display three times when it opened late)."""
+    if not _PL:
+        import pyvista as pv
+        pv.OFF_SCREEN = True
+        pl = pv.Plotter(off_screen=True, window_size=(E.W3, E.H3), lighting="three lights")
+        pl.set_background("#f7f9fb", top="#dce5ee")
+        pl.enable_anti_aliasing("fxaa")
+        pl.enable_depth_peeling(number_of_peels=3)
+        pl.render()
+        _PL.append(pl)
+    return _PL[0]
+
+
 def one(a):
     t_start = time.time()
+    if not a.plan and os.environ.get("FT_V2_EARLY_GL"):
+        plotter()
     s = ST.build(a.chapter)
     tl = s.tl
     T = tl.t
@@ -131,10 +151,15 @@ def render(s, d, nfr, stills=0, every=1):
     tl = s.tl
     for f in d.glob("*.jpg"):
         f.unlink()
-    pl = pv.Plotter(off_screen=True, window_size=(E.W3, E.H3), lighting="three lights")
-    pl.set_background("#f7f9fb", top="#dce5ee")
-    pl.enable_anti_aliasing("fxaa")
-    pl.enable_depth_peeling(number_of_peels=3)
+    if os.environ.get("FT_V2_EARLY_GL"):
+        pl = plotter()
+        if hasattr(pl, "clear_actors"):
+            pl.clear_actors()
+    else:
+        pl = pv.Plotter(off_screen=True, window_size=(E.W3, E.H3), lighting="three lights")
+        pl.set_background("#f7f9fb", top="#dce5ee")
+        pl.enable_anti_aliasing("fxaa")
+        pl.enable_depth_peeling(number_of_peels=3)
     acts, edges = {}, {}
     for n, a in tl.actors.items():
         pd = polydata(a.V, a.F)

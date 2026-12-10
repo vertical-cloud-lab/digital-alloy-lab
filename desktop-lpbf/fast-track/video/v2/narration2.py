@@ -1,7 +1,7 @@
 """Narration for the v2 progression video (#363): one passage per chapter, written from the same files the picture uses
 (orders/out/stages.csv and boxes.csv for dates, counts and money; the story's own numbers for the rest), spoken by
 Kokoro-82M (kokoro-onnx, voice af_heart, speed 0.96: the open local voice the lab's SOP and flywheel videos use, not a
-clone of anyone), each passage levelled, the track normalised to -16 LUFS, and heard back with faster-whisper.
+clone of anyone), each passage leveled, the track normalized to -16 LUFS, and heard back with faster-whisper.
 
     /tmp/venv/bin/python narration2.py tts      # /tmp/ft-video2/narr/chN.wav and out/narration.json (text, seconds)
     /tmp/venv/bin/python narration2.py mix      # out/narration.wav: each passage at its chapter's start (compose.json)
@@ -71,8 +71,9 @@ def passages():
             f"{ch.get('PO', 0)} purchase orders, and the lab's own PC. The chart gives each vendor's lead time and "
             f"transit, and which arrivals hold up which stage. The boxes arrive on their days, each with its cost and "
             f"the running total."),
-        1: (f"S1, the optics bench, starts on {say_date(D(s1['start']))}. Its boxes are unpacked, and every part goes "
-            f"in along a path checked every two millimeters against what is already there. Then the guide laser traces "
+        1: (f"S1, the optics bench, starts on {say_date(D(s1['start']))}. Its boxes are unpacked, and each part goes in "
+            f"along a path checked every two millimeters against what is already there; a part with no clear path "
+            f"fades in, and the panel says so. Then the guide laser traces "
             f"the scanner's field on the target. S1's checks are done on {say_date(D(s1['milestone_date']))}."),
         2: (f"S2 closes a stainless box round the beam: the window stack, the beam tube and the interlocks. Then four "
             f"hundred watts goes through the window into the water-cooled dump, with the box interlocked. Full power "
@@ -128,17 +129,21 @@ def tts():
     SCR.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     k = Kokoro(*KOKORO)
-    info = {}
+    only = {int(x) for x in sys.argv[2:]}                      # tts 1 3: redo those passages, keep the rest
+    old = json.loads((OUT / "narration.json").read_text()) if only and (OUT / "narration.json").exists() else {}
+    info = {int(n): v for n, v in old.items()}
     for n, text in passages().items():
+        if only and n not in only:
+            continue
         y, sr = k.create(spoken(text), voice=VOICE, speed=SPEED, lang="en-us")
         assert sr == SR
         y = np.asarray(y, np.float32)
         rms = float(np.sqrt(np.mean(y ** 2)) + 1e-9)
-        y = y * (10 ** (-18.0 / 20) / rms)                      # each passage levelled to -18 dB RMS
+        y = y * (10 ** (-18.0 / 20) / rms)                      # each passage leveled to -18 dB RMS
         sf.write(str(SCR / f"ch{n}.wav"), y, SR)
         info[n] = dict(text=text, spoken=spoken(text), seconds=round(len(y) / SR, 2))
         print(f"ch{n}: {len(y) / SR:.1f} s", flush=True)
-    (OUT / "narration.json").write_text(json.dumps(info, indent=1) + "\n")
+    (OUT / "narration.json").write_text(json.dumps({str(n): info[n] for n in sorted(info)}, indent=1) + "\n")
 
 
 def mix():

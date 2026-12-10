@@ -6,7 +6,7 @@ while planning (/tmp/ft-video2/v2-joints.json), and the report counts how often 
 Audit of every drawn frame of the fast-track video for interpenetration (the method of PR 266's scene_audit.py).
 
 render.py records, for every image it draws, each actor's drawn state (shown or not, translation, per-axis scale, the
-fibre's blended vertices) and the solid effects (the coupons). This replays the recording and checks everything that moves
+fiber's blended vertices) and the solid effects (the coupons). This replays the recording and checks everything that moves
 against everything drawn that is solid and at least 30 % opaque in the model (OPAQUE; a part faded for a cutaway view still
 counts): python-fcl BVH collision on the drawn triangles, the mover shrunk 0.3 mm, the translational penetration depth
 over 26 directions on the 1.5 mm ladder, containment by winding numbers (collide.py). A pair deeper than 1.5 mm is a
@@ -45,8 +45,8 @@ ALLOWED = [
      "the hose's clamp end is drawn over its KF-25 port's flange (the model's hose ends in the flange)"),
     (r"^KF-25 pump hose", r"^Rotary-vane pump", 15.0,
      "the hose's other end is drawn down into the pump's inlet on its top face"),
-    (r"^Process fibre", r"^IPG YLR-400", 3.5,
-     "the fibre's laser end starts 3 mm inside the laser envelope's top face, where the fibre leaves the laser (the model)"),
+    (r"^Process fib(er|re)", r"^IPG YLR-400", 3.5,
+     "the fiber's laser end starts 3 mm inside the laser envelope's top face, where the fiber leaves the laser (the model)"),
 ]
 
 
@@ -57,11 +57,14 @@ def joints():
     global _J
     if _J is None:
         _J = {}
-        p = S.SCRATCH / "v2-joints.json"
-        for j in (json.loads(p.read_text()) if p.exists() else []):
+        js = []
+        for p in sorted(S.SCRATCH.glob("v2-joints*.json")):
+            js += json.loads(p.read_text())
+        for j in js:
             dep = C.DEEP if j["depth_mm"] == "contained" else float(j["depth_mm"])
             k = frozenset((j["a"], j["b"]))
-            _J[k] = max(_J.get(k, 0.0), dep + 0.01)
+            # the planner allowed d + 2 + 0.15 d (its depth ladder is coarser than this audit's); the same margin here
+            _J[k] = max(_J.get(k, 0.0), dep + 2.0 + 0.15 * dep if dep < C.DEEP else dep + 0.01)
     return _J
 
 
@@ -86,7 +89,7 @@ def stream(path):
 
 def placed(meshes, name, st, cache, latest):
     """(Geom, translation, geometry key) of an actor as drawn: its mesh (or blended mesh), scaled about its own z0,
-    translated. A blended (fibre) or scaled (lift column) mesh changes from frame to frame, so only the newest one per actor
+    translated. A blended (fiber) or scaled (lift column) mesh changes from frame to frame, so only the newest one per actor
     is kept (keeping them all ran a 2 GB cap out on chapter 2); the key, not id(), identifies the geometry in the depth
     cache."""
     m = meshes[name]
@@ -178,26 +181,35 @@ def run(ch):
                     h["frames"] += 1
                     h["worst"] = max(h["worst"], dep)
                 if dep > lim:
-                    v = viol.setdefault(pair, dict(worst=0.0, frame=n, frames=[], labels=(la, lb), lim=lim))
+                    v = viol.setdefault(pair, dict(worst=0.0, frame=n, frames=[], labels=(la, lb), lim=lim, moving=0))
+                    # both drawn at their places in the model (a part fading in, or the frame it seats): the model's
+                    # own overlap, not a part passing through another on its way
+                    v["moving"] += int(not (np.allclose(ta, 0.0, atol=0.01) and np.allclose(tb, 0.0, atol=0.01)))
                     v["frames"].append(n)
                     if dep > v["worst"]:
                         v["worst"], v["frame"] = dep, n
                     rigid_rel.setdefault(pair, set()).add(rel)
-    rows, rigid = [], []
+    rows, rigid, rest = [], [], []
     for pair, v in sorted(viol.items(), key=lambda kv: -kv[1]["worst"]):
         r = dict(a=v["labels"][0], b=v["labels"][1], worst_mm=round(v["worst"], 1) if v["worst"] < C.DEEP else ">100",
-                 worst_frame=v["frame"], frames=len(v["frames"]), first=v["frames"][0], last=v["frames"][-1])
-        (rigid if len(rigid_rel[pair]) == 1 and _both_move_together(pair, seen) else rows).append(r)
+                 worst_frame=v["frame"], frames=len(v["frames"]), first=v["frames"][0], last=v["frames"][-1],
+                 frames_moving=v["moving"])
+        if v["moving"] == 0:
+            rest.append(r)
+        else:
+            (rigid if len(rigid_rel[pair]) == 1 and _both_move_together(pair, seen) else rows).append(r)
     out = dict(chapter=ch, frames_checked=frames, movers=len(movers), threshold_mm=C.DEPTH_MM, opaque_min=OPAQUE,
                violations=len(rows), worst_mm=rows[0]["worst_mm"] if rows else 0.0, pairs=rows[:60], rigid_pairs=rigid[:40],
+               at_rest_overlaps=rest[:60],
                allowed=[dict(reason=k, pairs=sorted(h["pairs"])[:6], pair_frames=h["frames"], worst_mm=round(h["worst"], 1))
                         for k, h in allow_hits.items()],
                seconds=round(time.time() - t0, 1))
     print(f"ch{ch}: {frames} drawn frames, {len(movers)} movers, {len(rows)} violating pairs "
-          f"(worst {out['worst_mm']}), {len(rigid)} rigid, {out['seconds']} s", flush=True)
-    for r in rows[:12]:
-        print(f"   {r['worst_mm']!s:>6} mm  {r['a'][:45]}  x  {r['b'][:45]}  frames {r['frames']} ({r['first']}-{r['last']})",
-              flush=True)
+          f"(worst {out['worst_mm']}), {len(rigid)} rigid, {len(rest)} at rest, {out['seconds']} s", flush=True)
+    for tag, lst in (("", rows), ("at rest ", rest)):
+        for r in lst[:12]:
+            print(f"   {tag}{r['worst_mm']!s:>6} mm  {r['a'][:45]}  x  {r['b'][:45]}  frames {r['frames']} "
+                  f"({r['first']}-{r['last']}), moving in {r['frames_moving']}", flush=True)
     return out
 
 

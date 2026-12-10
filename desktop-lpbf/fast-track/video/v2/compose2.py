@@ -309,8 +309,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     mp4 = OUT / "fast-track-progression-v2.mp4"
     ff = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(E.FPS), "-i", "-",
-          "-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("CRF", "24"), "-pix_fmt", "yuv420p",
-          "-threads", "2", "-movflags", "+faststart", str(mp4)]
+          "-c:v", "libx264", "-preset", os.environ.get("PRESET", "medium"), "-crf", os.environ.get("CRF", "24"),
+          "-pix_fmt", "yuv420p", "-threads", os.environ.get("THREADS", "2"), "-movflags", "+faststart", str(mp4)]
     p = subprocess.Popen(ff, stdin=subprocess.PIPE)
     k = 0
     chap_txt, starts = [], []

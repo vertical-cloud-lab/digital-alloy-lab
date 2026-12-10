@@ -28,6 +28,7 @@ import os
 import pickle
 import re
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -47,9 +48,10 @@ import scene as S  # noqa: E402
 M = S.model()
 P = M.P
 ORD = FT / "orders" / "out"
-JOINTS = S.SCRATCH / "v2-joints.json"
-FADES = S.SCRATCH / "v2-fades.json"
+JOINTS = S.SCRATCH / f"v2-joints-{os.getpid()}.json"       # one file per render process (audit2 reads them all)
+FADES = S.SCRATCH / f"v2-fades-{os.getpid()}.json"
 STAGGER = 0.30                       # s between the starts of parts coming in together
+BUDGET = float(os.environ.get("FT_V2_BUDGET", "0") or 0)  # s of path planning a chapter; past it, groups fade in (0: none)
 SWAP = False                         # re-ordering blocked groups: too slow on this model (O(n^2) re-plans)
 E.HAND_V, E.HAND_A = 1500.0, 6000.0  # parts carried in at 1.5 m/s (a time-lapse of the assembly; round 1: 0.8 m/s)
 LAYER = 0.030
@@ -399,6 +401,10 @@ def plan2(world, group, prefs=None):
 _JOINTS, _FADES = [], []
 
 
+def _why_short(why):
+    return "(not planned: time budget)" if str(why).startswith("budget") else "(no clear path)"
+
+
 def _flush():
     JOINTS.write_text(json.dumps(_JOINTS, indent=0))
     FADES.write_text(json.dumps(_FADES, indent=0))
@@ -408,6 +414,7 @@ def _flush():
 class Story:
     def __init__(self, num, title, a, b, state_title=None, boxes_present=(), extra_actors=None, room=True, person=None):
         self.num, self.a, self.b = num, a, b
+        self._t_start = time.time()
         acts, present, self.Am, self.Bm = {}, set(), {}, {}
         ma = meshes(a) if a else {}
         mb = meshes(b) if b else {}
@@ -607,7 +614,7 @@ class Story:
             a_ = tl.actors[n]
             if a_.solid:
                 tl.world.put(n, a_.V, a_.F)
-        tl.overlay("adding", ("fading in (no clear path)", self._label(g)), t0, t0 + dur + 0.5)
+        tl.overlay("adding", ("fading in " + _why_short(why), self._label(g)), t0, t0 + dur + 0.5)
         tl.notes.append(dict(t=round(t0, 2), what="fade in", names=g, how="fade", why=why, seconds=dur))
         _FADES.append(dict(chapter=self.num, t=round(t0, 2), parts=[tl.actors[n].label for n in g], why=why))
         return t0 + dur
@@ -634,6 +641,8 @@ class Story:
             return [(0.0, 0.0, PL.FAR), (0.0, 0.0, 0.0)], None
         self._put(sol)
         self._joint_ok(sol)
+        if BUDGET and time.time() - self._t_start > BUDGET:
+            return None, f"budget: not planned (the chapter's {BUDGET:.0f} s planning budget was spent)"
         try:
             how, way = plan2(tl.world, sol, prefs=prefs)
             return way, None
@@ -749,7 +758,7 @@ class Story:
                 tl.world.drop(n)
             elif a_.solid:
                 tl.world.put(n, a_.V, a_.F)
-        tl.overlay("adding", (("fading out" if out else "fading in") + " (no clear path)", self._label(g)), t0,
+        tl.overlay("adding", (("fading out " if out else "fading in ") + _why_short(why), self._label(g)), t0,
                    t0 + dur + 0.5)
         tl.notes.append(dict(t=round(t0, 2), what="fade out" if out else "fade in", names=g, how="fade", why=why,
                              seconds=dur))
