@@ -1,0 +1,36 @@
+{
+ "open": {
+  "rms_error_pct": 8.163944630028846,
+  "p01_dose_over_need": 1.031802006520937,
+  "worst_dose_over_need": 0.9848266838220506,
+  "build_powder_g": 178.0686046279233,
+  "cv_layer_to_layer_pct": 4.592490554557866
+ },
+ "loop": {
+  "rms_error_pct": 3.062334520799418,
+  "p01_dose_over_need": 1.1797534346187308,
+  "worst_dose_over_need": 1.127889757028641,
+  "build_powder_g": 187.08259086310647,
+  "cv_layer_to_layer_pct": 3.059344910809667
+ },
+ "cumulative": {
+  "rms_error_pct": 4.57135051750334,
+  "p01_dose_over_need": 1.1218800622241323,
+  "worst_dose_over_need": 1.019040187888217,
+  "build_powder_g": 187.27081213858523,
+  "cv_layer_to_layer_pct": 4.564424384649048
+ },
+ "assumptions": {
+  "n_layers": 275,
+  "target_mg": 681.0,
+  "need_mg": 524.0,
+  "q_cal": 50.3,
+  "cal_err": 0.05,
+  "cv_rev": 0.1,
+  "sigma_lc_mg": 6.7,
+  "gain": 0.3,
+  "refill_layer": 145,
+  "fill_drift": -0.1,
+  "wander": 0.04
+ }
+}

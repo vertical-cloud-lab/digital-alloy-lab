@@ -1,0 +1,25 @@
+{
+ "name": "T3_smoke",
+ "mode": "line",
+ "cg": 11.0,
+ "gamma_real": 0.0,
+ "rpm": 120,
+ "incline_deg": 22.5,
+ "dt": 1.8256230681646734e-05,
+ "wall_min": 1.325445048014323,
+ "d_parcel_mm": [
+  0.288146049246708,
+  0.40549097742243295,
+  0.5701670192190338
+ ],
+ "n_init": 2761,
+ "per_rev_mg": [],
+ "whole_run_mg_per_rev": 22.019008038639015,
+ "after_first_quarter_mg_per_rev": null,
+ "quarter_block_se_mg_per_rev": null,
+ "afterflow_mg": 1.937822910685945,
+ "line_total_mg": 14.914264129903248,
+ "line_n": 213,
+ "v_mm_s": 20.0,
+ "line_mg_per_mm_nominal": 2.2019008038639014
+}

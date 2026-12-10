@@ -16,7 +16,9 @@ Modes
   line    the same auger, fixed in space, spinning over a horizontal deck `deck_h_mm` below the exit centre that moves
           along the line at the gantry's speed (a conveyor wall, LIGGGHTS surface_vel). In the doser's frame this is
           the doser traversing a fixed deck; the powder that lands is the line. A virtual disk under the exit logs the
-          exit flux without removing anything.
+          exit flux without removing anything. With `prime_revs` > 0 the tube first spins that many turns (a line that
+          is thrown away), stops for `pause_s` while the deck carries that line off (then deleted), and only then lays
+          the measured line: the start-up of a tube that has run before, as every line but a build's first.
 
 Usage
   python doser_dem.py run  cases/<name>.json  [--np 1]      # writes /tmp/doserline/<name>/, runs LIGGGHTS
@@ -83,6 +85,8 @@ DEFAULTS = {
     "after_s": 0.5,             # deck keeps moving this long after the auger stops (run-out)
     "deck_x_mm": (-14.0, 10.0), # deck extent across the line (world X, + is up the tube's tilt)
     "wiggle": None,             # optional [amp_y_mm, amp_z_mm, period_s] vibration of the auger mesh
+    "prime_revs": 0.0,          # line mode: turns before the measured line (0 = start from the fresh fill)
+    "pause_s": 1.0,             # stop between the priming turns and the line
 }
 
 
@@ -262,9 +266,11 @@ def build(cfg):
 
     R = P.bore_r + 1.0
     run_s = cfg["revs"] * 60.0 / cfg["rpm"]
+    prime_s = cfg.get("prime_revs", 0.0) * 60.0 / cfg["rpm"]
+    pre_s = prime_s + (cfg.get("pause_s", 0.0) if prime_s > 0 else 0.0)     # before the measured spin
     if line:
         h = cfg["deck_h_mm"]
-        L = cfg["v_mm_s"] * (run_s + cfg["after_s"]) + 12.0
+        L = cfg["v_mm_s"] * (pre_s + run_s + cfg["after_s"]) + 12.0
         yt_rng = (-R - 2.0, L)
         dtri = deck_triangles(a, h, cfg["deck_x_mm"], yt_rng)
         write_mesh(os.path.join(wd, "deck.vtk"), dtri, "deck")
@@ -359,6 +365,15 @@ def build(cfg):
     if cfg.get("wiggle"):
         ay, az, pw = cfg["wiggle"]
         A(f"fix wig all move/mesh mesh auger wiggle amplitude 0. {ay * 1e-3:.4e} {az * 1e-3:.4e} period {pw:.6e}")
+    if line and prime_s > 0:
+        A(f"fix spin0 all move/mesh mesh auger rotate origin 0. 0. 0. axis 0. 0. 1. period {period:.6f}")
+        A("print \"PHASE prime start t=${t}\"")
+        A(f"run {steps(prime_s)}")
+        A("unfix spin0")
+        A(f"run {steps(cfg['pause_s'])}")
+        # the priming line, carried > 25 mm down the deck, is thrown away (the tube's parcels are within |y_t| < R)
+        A(f"region far block INF INF {25e-3:.4e} INF INF INF units box")
+        A("delete_atoms region far")
     A(f"fix spin all move/mesh mesh auger rotate origin 0. 0. 0. axis 0. 0. 1. period {period:.6f}")
     A("print \"PHASE rotate start t=${t}\"")
     A(f"run {steps(run_s)}")
@@ -373,6 +388,7 @@ def build(cfg):
         f.write("\n".join(L_) + "\n")
     meta = dict(cfg=cfg, geometry=P.__dict__, dt=dt, n_init=int(len(pts)), d_parcel_mm=d_mm.tolist(),
                 d_real_um=dreal.tolist(), mass_frac=fr.tolist(), gamma_cg=gamma_cg, period_s=period, run_s=run_s,
+                t_main0=cfg["settle_s"] + pre_s,
                 parcel_mass_mg=(RHO * math.pi / 6 * (d_mm * 1e-3) ** 3 * 1e6).tolist(), box_mm=list(box))
     with open(os.path.join(wd, "case.json"), "w") as f:
         json.dump(meta, f, indent=1)
@@ -405,11 +421,18 @@ def load_outflow(wd):
 
 
 def read_dump(path):
+    """The last snapshot in a LIGGGHTS custom dump (final.txt holds two: 'run 1' writes steps 0 and 1)."""
     with open(path) as f:
         lines = f.readlines()
-    i = next(k for k, ln in enumerate(lines) if ln.startswith("ITEM: ATOMS"))
+    i = max(k for k, ln in enumerate(lines) if ln.startswith("ITEM: ATOMS"))
     cols = lines[i].split()[2:]
-    A = np.array([list(map(float, ln.split())) for ln in lines[i + 1:] if ln.strip()])
+    rows = []
+    for ln in lines[i + 1:]:
+        if ln.startswith("ITEM:"):
+            break
+        if ln.strip():
+            rows.append(list(map(float, ln.split())))
+    A = np.array(rows)
     return {c: A[:, k] for k, c in enumerate(cols)}
 
 
@@ -419,7 +442,7 @@ def post(name):
     cfg = meta["cfg"]
     O = load_outflow(wd)
     t, m = O[:, 0], O[:, 1] * 1e6                        # mg
-    t0 = cfg["settle_s"]
+    t0 = meta.get("t_main0", cfg["settle_s"])
     T = meta["period_s"]
     run_s = meta["run_s"]
     res = dict(name=name, mode=cfg["mode"], cg=cfg["cg"], gamma_real=cfg["gamma_real"], rpm=cfg["rpm"],
@@ -459,8 +482,13 @@ def post(name):
         r = D["radius"] * 1e3
         mass = RHO * 4 / 3 * math.pi * (r * 1e-3) ** 3 * 1e6   # mg
         h = cfg["deck_h_mm"]
-        on = Pw[:, 2] < -h + 8.0                          # landed (below the exit region, on the deck)
-        on &= Pw[:, 2] > -h - 1.0
+        # still in the tube: above the counting disk and inside the funnel's or the bore's radius
+        G = meta["geometry"]
+        zt, rt = Pt[:, 2], np.hypot(Pt[:, 0], Pt[:, 1])
+        rf = np.where(zt < G["funnel_h"], G["exit_r"] + (G["funnel_top_r"] - G["exit_r"]) * np.clip(zt, 0, None) / G["funnel_h"],
+                      G["bore_r"])
+        in_tube = (zt > -0.3) & (rt < rf + 0.3)
+        on = (Pw[:, 2] < -h + 8.0) & (Pw[:, 2] > -h - 1.0) & ~in_tube   # landed on the deck
         yl = D["y"][on] * 1e3                             # along the line (twin y = position on the moving deck)
         v = cfg["v_mm_s"]
         # a parcel at deck position y left the exit about (y / v) after the deck started: line coordinate s = y

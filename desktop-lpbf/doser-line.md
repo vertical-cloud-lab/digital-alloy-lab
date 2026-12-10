@@ -211,7 +211,47 @@ the line tube's 50 mg/rev would put a surge every 25 / 9.7 / 5.8 mm. M50 and L75
 scales with the flight's pocket, (bore² − core²) × pitch, so a Ø6 bore, Ø2 core and 3 mm pitch gives ~11 mg/rev, a
 surge every 2–6 mm on all three. The reservoirs' NFC tags move to the tubes.
 
-<!-- DEM -->
+## 2. DEM of the line, from the auger to the layer
+
+Four models, each answering what the one before can't hold:
+
+| model | what it is | answers |
+|---|---|---|
+| the auger twin ([`dem/doser_dem.py`](analysis/doser-line/dem/doser_dem.py)) | powder-doser's LIGGGHTS twin (PR #180: its geometry generator vendored, its contact model) with AlSi10Mg parcels ×11, the tube spinning; in `line` mode a deck moving under the exit at the bridge's speed | mg/rev and its pulses (§2.1); mass per mm along the line, CV, start-up and run-out (§2.2) |
+| the heap push ([`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py)) | the line the twin laid, as it landed, pushed 120 mm at 40 mm/s by the 57 mm Ø3 cord, at gap 0 | how far the cord mixes the heap sideways (D_y), how much spills past its ends, and how far two powders laid side by side blur (§2.4) |
+| the cord strip ([`dem/spread_cord.py`](analysis/doser-line/dem/spread_cord.py)) | the repo's real-size spreading strip (`analysis/powder/dem_spread.py`: 20–63 µm in six bins, 0.4 mm wide, periodic) with its blade swapped for the Ø3 silicone cord | packing, coverage and holes in the layer under the cord, and what a short-fed stretch does (§2.3) |
+| the plate map ([`plate_map.py`](analysis/doser-line/plate_map.py)) | the heap along the cord, consumed row by row as the layer is laid (part at full density, loose powder at 0.5), mixing sideways with the DEM's D_y, lost past the cord's ends | thickness and feed map over the whole plate, and the dose factor that feeds it (§2.5) |
+
+### 2.1 Powder model and the auger's outflow
+
+The contact model is the twin's: Hertz–Mindlin with tangential history, EPSD2 rolling resistance (μ_r 0.1) and the
+softened modulus (0.2 MPa), with AlSi10Mg's density (2,680 kg/m³), e 0.6, μ 0.5 powder on powder, 0.4 on the tube
+and 0.5 on the deck. The powder is the repo's AlSi10Mg (`powder-spreading.md`): log-normal, D50 36 µm, σ_ln 0.36,
+cut to 20–63 µm, in three mass bins (26.2 / 36.9 / 51.8 µm, mass fractions 0.29 / 0.43 / 0.28), each parcel 11×
+the real particle (0.29 / 0.41 / 0.57 mm). Coarse-graining by 11 is what lets a 21 mm tube with 18,000 parcels run
+on one core: ~1.8 simulated seconds in 22 minutes. The runs here are dry (no cohesion); the rig's measured flow, which
+the calibration matches, includes whatever cohesion the real powder has.
+
+Coarse-graining has one trap here, at the exit. The rig's exit is an annulus 1.07 mm wide between the Ø3 hole and
+the core's conical tip: ~30 real D50 across, but only 1.9–3.7 parcels, so parcels arch where the real powder doesn't.
+The twin as drawn (A1) gives 192 ± 42 mg/rev; with the tip cut 1 mm short (A2), which opens the annulus to ~6 parcels,
+it gives **236 ± 53 mg/rev against the 231 measured** at 22.5° and 60 rpm. So A2 is the coarse-grained equivalent
+of the rig, and the line tube's exit is drawn ≥ 6 parcels across (Ø2.5 = 6 D50-parcels, ~70 real D50).
+
+| case | tube | rpm | mg/rev after the first quarter turn (± s.e.) | real powder across the exit | parcels across |
+|---|---|---|---|---|---|
+| A1 | rig, as drawn (Ø21, tip in the Ø3 exit) | 60 | 192 ± 42 | 30 D50 | 1.9–3.7 |
+| A2 | rig, tip 1 mm short | 60 | 236 ± 53 (measured: 231) | — | ~6 |
+| M1 | line tube (Ø10, 2 starts, Ø2.5 exit) | 120 | 50 ± 7 | 70 D50 | 6.2 |
+| M2 | line tube at CG 8 (refinement) | 120 | <!-- M2 --> | 70 D50 | 8.5 |
+
+![Calibration](analysis/doser-line/out/dem_calibration.png)
+
+*Mass out of the exit against revolutions, and the rate in 5 ms windows: the rig's one surge per turn (as the rig
+shows) and the line tube's steadier, smaller flow.*
+
+<!-- DEM2 -->
+
 
 ## 3. What a line makes possible that a hopper can't
 
