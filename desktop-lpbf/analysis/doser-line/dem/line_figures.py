@@ -119,10 +119,60 @@ def line_stats(n):
     xw, zw = z["xw"][sel], z["zw"][sel] + cfg["deck_h_mm"]
     res["ridge_width_mm_p05_p95"] = [float(np.percentile(xw, 5)), float(np.percentile(xw, 95))]
     res["ridge_height_mm_p99"] = float(np.percentile(zw, 99))
+    tp = landing_scatter(n, meta, cfg)
+    if tp:
+        res["landing"] = tp
     json.dump(res, open(os.path.join(OUT, f"{n}_line.json"), "w"), indent=1)
     np.savez(os.path.join(OUT, f"{n}_profile.npz"), y_mm=yc, mg_per_mm=mg, steady=np.array(y_steady),
              y_start=y_start, y_stop=y_stop)
     return res, (yc, mg, y_steady, f, sp, xw, zw, y_start, y_stop)
+
+
+def landing_scatter(n, meta, cfg):
+    """Where each parcel lands against when it left the exit (E2: how sharp a switch from one powder to another is in
+    the line itself). exitlog.txt lists the parcels in the order they crossed the counting disk; matching its running
+    mass to outflow.txt's (time, mass) gives each crossing's time to the log's 5 ms. On the moving deck a parcel that
+    left at t_e ends up near y = v (t_end - t_e); the spread of y about that is the line's own blur of a switch."""
+    wd = os.path.join(dd.WORK, n)
+    fx = os.path.join(wd, "exitlog.txt")
+    if not os.path.exists(fx):
+        return None
+    E = np.loadtxt(fx, comments="#", ndmin=2)
+    if len(E) < 50:
+        return None
+    ids, d = E[:, 0].astype(int), E[:, 1]
+    m = dd.RHO * np.pi / 6 * d ** 3                     # kg
+    O = dd.load_outflow(wd)
+    cum = np.cumsum(m)
+    t_e = np.interp(cum, O[:, 1], O[:, 0])
+    D = dd.read_dump(os.path.join(wd, "final.txt"))
+    pos = {int(i): k for k, i in enumerate(D["id"])}
+    v = cfg["v_mm_s"]
+    t_end = meta.get("t_main0", cfg["settle_s"]) + meta["run_s"] + cfg["after_s"]
+    t_main0 = meta.get("t_main0", cfg["settle_s"])
+    keep = [(k, pos[i]) for k, i in enumerate(ids) if i in pos and t_e[k] >= t_main0]
+    if len(keep) < 50:
+        return None
+    ke, kd = np.array(keep).T
+    y = D["y"][kd] * 1e3
+    z = D["z"][kd] * 1e3
+    off = y - v * (t_end - t_e[ke])
+    w = m[ke]
+    mu = float(np.average(off, weights=w))
+    sd = float(np.sqrt(np.average((off - mu) ** 2, weights=w)))
+    p05, p95 = np.percentile(off - mu, [5, 95])
+    # a switch from powder A to B at the middle of the line: B's share within +-1 and +-2 mm of where it should start
+    t_sw = t_main0 + 0.5 * meta["run_s"]
+    y_sw = v * (t_end - t_sw) + mu
+    isB = t_e[ke] >= t_sw
+    out = dict(n_matched=int(len(ke)), offset_mean_mm=mu, offset_sd_mm=sd, offset_p05_p95_mm=[float(p05), float(p95)],
+               fall_mm_at_v=float(-mu))
+    for half in (1.0, 2.0, 4.0):
+        a = (y > y_sw + half)                           # on A's side (larger y = earlier)
+        b = (y < y_sw - half)
+        out[f"B_in_A_beyond_{half:g}mm"] = float(w[a & isB].sum() / max(w[a].sum(), 1e-30))
+        out[f"A_in_B_beyond_{half:g}mm"] = float(w[b & ~isB].sum() / max(w[b].sum(), 1e-30))
+    return out
 
 
 def line(names):

@@ -332,7 +332,7 @@ def build(cfg):
     A("fix pdd all particledistribution/discrete/massbased 49979687 3 " + " ".join(f"pts{b + 1} {fr[b]:.6f}" for b in range(3)))
     A("fix integr all nve/sphere")
     if line:
-        A("fix mf all massflow/mesh mesh outlet vec_side 0. 0. -1. count once")
+        A("fix mf all massflow/mesh mesh outlet vec_side 0. 0. -1. count once file exitlog.txt")   # id, d, x, v at crossing
     else:
         A("fix mf all massflow/mesh mesh outlet vec_side 0. 0. -1. count once delete_atoms yes")
     A("variable t equal time\nvariable mout equal f_mf[1]\nvariable nout equal f_mf[2]\nvariable natoms equal atoms")

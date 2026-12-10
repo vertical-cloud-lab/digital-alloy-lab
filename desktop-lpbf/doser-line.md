@@ -290,3 +290,25 @@ What it takes:
   small batches suit it: a blank at 40 µm takes ~60 g of its own powder for an 11 mm build at D 1.3.
 
 <!-- VERDICT -->
+
+## 6. Reproducing it
+
+On the runner (Ubuntu 24.04): LIGGGHTS-PUBLIC 3.8 from apt (`liggghts`), and a venv at `/tmp/venv` with numpy,
+scipy, matplotlib, mujoco, cadquery and pyvista. From `desktop-lpbf/analysis/doser-line/`:
+
+```bash
+/tmp/venv/bin/python line_budget.py                    # out/budget.md, .json, budget_speed_margin.png
+/tmp/venv/bin/python gantry_mujoco.py                  # out/gantry.json, gantry.png
+/tmp/venv/bin/python closed_loop.py                    # out/closed_loop.json, closed_loop.png
+xvfb-run -a -s "-screen 0 1600x1200x24" /tmp/venv/bin/python cad/doser_line_cad.py   # STEP/STL, renders, clearances
+cd dem
+/tmp/venv/bin/python doser_dem.py run cases/A2_rig_tip1_cg11.json     # one case (writes /tmp/doserline/<case>/)
+/tmp/venv/bin/python queue.py plan_runner.json                       # the rest, two heavy jobs at a time
+/tmp/venv/bin/python line_figures.py calib A1_rig_cg11 A2_rig_tip1_cg11 M3_micro2s_long
+/tmp/venv/bin/python line_figures.py line L1_rig_line L2_micro_line L3_micro_primed
+/tmp/venv/bin/python heap_push.py post H2_micro && /tmp/venv/bin/python animate.py H2_micro
+/tmp/venv/bin/python spread_cord.py table
+cd .. && /tmp/venv/bin/python plate_map.py --profile out/dem/L3_micro_primed_profile.npz --D <D_y> --dose 1.3
+```
+
+The GPU cases for ORC are in [`analysis/doser-line/orc/`](analysis/doser-line/orc/README.md).
