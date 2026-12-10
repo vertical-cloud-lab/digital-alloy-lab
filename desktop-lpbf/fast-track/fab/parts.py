@@ -1130,11 +1130,15 @@ def mk07():
 
 def mk17_buy():
     pc = Piece("MK-17", "MK-17", "FT-0 rod collar (buy)", material="aluminium clamp collar", qty=1, route="buy",
-               state="FT-0", stock="Ruland MCL-8-A class one-piece clamp collar, 1/2 in. bore (1-1/8 in. OD x 13/32 in.)",
-               stock_pn="Ruland MCL-8-A (dimensions as recalled: check Ruland's page; list price not read)")
+               state="FT-0", stock="Ruland CL-8-A one-piece clamp collar, 2024 aluminum, 1/2 in. bore, 1-1/8 in. OD x 13/32 "
+                                   "in., #8-32 clamp screw, 1.281 in. clearance diameter",
+               stock_pn="Ruland CL-8-A (distributor listing, Zoro G2321821, read 2026-12-10; Ruland's page returns 403 "
+                        "to the runner; price not recorded)")
     pc.solid = ring(mm(1.125) / 2, mm(0.5) / 2, 0, mm(13 / 32))
     pc.buy = "a stock 1/2 in. bore clamp collar does the job of the model's 30 x 10 split collar"
-    pc.changes += ["bought instead of made: the model's Ø30 x 10 split collar is a catalogue part"]
+    pc.changes += ["bought instead of made: the model's Ø30 x 10 split collar is a catalogue part",
+                   "#349: Ruland CL-8-A, not MCL-8-A: Ruland's M prefix is its metric range, and MCL-8-A is the 8 mm bore "
+                   "collar (Ø18 x 9, M3), which won't go on the 1/2 in. rod. The sizes given here were CL-8-A's"]
     return pc
 
 
@@ -1193,28 +1197,37 @@ def mk08_hopper():
                       dict(line="flange +y", angle=90.0, inside_r=SHEET_T, allowance=round(bend_allowance(90), 3))]
         ba90 = bend_allowance(90)
         # flat outline (u along y, v up the wall; v < 0 = lip). End walls unfold sideways (u beyond +-hw/2).
+        # #349: each wall's flat between its end bends is the inside length less the bends' inside radii (A: hw - 2r)
+        # and, for B, less A's two end walls too (hw - 2r - 2t), so A folds to hw inside and B's flanges nest in it
+        # (folded at r = t in cad/vendor/motion-powder/mp_sheet.py; fab's first patterns used hw for both)
+        r_in = SHEET_T
+        hwf = hw - 2 * r_in if ends else hw - 2 * r_in - 2 * SHEET_T
         pts = []
         v_lip = -(bend_allowance(lip_ang) + lip_len - SHEET_T)
         if ends:
             e = hl - 2 * SHEET_T          # end wall width
-            u0, u1 = -hw / 2 - ba90 - e, hw / 2 + ba90 + e
-            pts = [(-hw / 2, v_lip), (hw / 2, v_lip), (hw / 2, 0.0), (u1, 0.0), (u1, h_wall), (u0, h_wall), (u0, 0.0),
-                   (-hw / 2, 0.0)]
+            u0, u1 = -hwf / 2 - ba90 - e, hwf / 2 + ba90 + e
+            pts = [(-hwf / 2, v_lip), (hwf / 2, v_lip), (hwf / 2, 0.0), (u1, 0.0), (u1, h_wall), (u0, h_wall), (u0, 0.0),
+                   (-hwf / 2, 0.0)]
         else:
-            u0, u1 = -hw / 2 - ba90 - 4.2, hw / 2 + ba90 + 4.2
-            pts = [(-hw / 2, v_lip), (hw / 2, v_lip), (hw / 2, 2.0), (u1, 2.0), (u1, h_wall), (u0, h_wall), (u0, 2.0),
-                   (-hw / 2, 2.0)]
+            u0, u1 = -hwf / 2 - ba90 - 4.2, hwf / 2 + ba90 + 4.2
+            pts = [(-hwf / 2, v_lip), (hwf / 2, v_lip), (hwf / 2, 2.0), (u1, 2.0), (u1, h_wall), (u0, h_wall), (u0, 2.0),
+                   (-hwf / 2, 2.0)]
         holes = []
         if ends:
-            # arm screws on the +y end wall (2 x 3.4) and rivet holes on both end walls (2 x 2.5 each)
-            ue = hw / 2 + ba90 + e / 2
+            # arm screws on the +y end wall (2 x 3.4) and rivet holes on both end walls (2 x 2.5 each). #349: the arm
+            # screws r toward A (onto the arm's M3 at x +-4 once bent), the rivets 4.08 from the free edge (over B's
+            # flange holes, 2.5 from its bend)
+            ue = hwf / 2 + ba90 + e / 2 - r_in
             holes += [(ue - 4.0, h_wall - 4.0, 3.4), (ue + 4.0, h_wall - 4.0, 3.4)]
-            for uu in (-(hw / 2 + ba90 + e - 2.5), hw / 2 + ba90 + e - 2.5):
-                holes += [(uu, 8.0, 2.5), (uu, h_wall - 10.0, 2.5)]
-            holes += [(-15.0, 3.0, 2.4), (15.0, 3.0, 2.4)]        # cord-clamp screws (M2) near the wall's bottom
+            for uu in (-(hwf / 2 + ba90 + e - 4.08), hwf / 2 + ba90 + e - 4.08):
+                holes += [(uu, 8.0, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: upper pair 2 lower, under the arm
+            # cord-clamp screws (M2) near the wall's bottom; #349: at +-12 (were +-15), where their heads clear the
+            # Ø25 outlet insert (MK-29), whose blocks start at |y| 15
+            holes += [(-12.0, 3.0, 2.4), (12.0, 3.0, 2.4)]
         else:
-            for uu in (-(hw / 2 + ba90 + 2.5), hw / 2 + ba90 + 2.5):
-                holes += [(uu, 8.0, 2.5), (uu, h_wall - 10.0, 2.5)]
+            for uu in (-(hwf / 2 + ba90 + 2.5), hwf / 2 + ba90 + 2.5):
+                holes += [(uu, 8.0, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: with A's
         pc.sheet = dict(thickness=SHEET_T, k_factor=K_FACTOR, outline=[[round(a, 3), round(b, 3)] for a, b in pts],
                         holes=[[round(a, 3), round(b, 3), d] for a, b, d in holes], bends=bends,
                         note="end walls (A) trimmed to the funnel at "
@@ -1223,7 +1236,14 @@ def mk08_hopper():
         pc.tol += ["bend angles +-1 deg; slot 3.0 +-0.3 after riveting (shim to set)"]
         pc.changes += ["the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B "
                        "with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the "
-                       "funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)"]
+                       "funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)",
+                       "#349: flat pattern corrected after folding it at r = t: the wall's flat %.2f between the end "
+                       "bends (was %.0f, which folds to %.2f inside)%s" % (
+                           hwf, hw, hw + 2 * r_in, "; arm-screw holes 0.79 toward A, rivet holes 4.08 from the free "
+                           "edge (were 2.5: 1.58 off B's); the upper rivet pair 2 lower (h_wall - 12): its heads stood "
+                           "0.4 into the arm; the clamp's M2 holes at +-12 (were +-15: the heads under the Ø25 insert)"
+                           if ends else "; B's flanges now nest inside A's end walls (they landed on "
+                           "them); the upper rivet holes 2 lower with A's")]
         pc.finish = "as supplied (2B); deburr the slot edges"
         pcs.append(pc)
     return pcs
@@ -1233,19 +1253,24 @@ def mk08_clamp():
     hl, hw, hh = P["hopper"]
     pc = Piece("MK-08c", "MK-08", "Cord clamp", material="6061-T6511", qty=1, route="CNC mill", state="FT-1",
                stock="6061 bar 1/4 x 1/2 in. sawn 50 long", stock_pn="6061 bar 1/4 x 1/2 in. (PN not read)",
-               blank=blank_box(-2.0, 4.35, -25.0, 25.0, -1.5, 11.2),
+               blank=blank_box(-2.0, 4.35, -25.0, 25.0, -1.5, 13.7),
                pos="part x 0 = face against hopper wall A; z 0 = blade plane (powder plane)")
-    # part frame: x from -4 (outer) to 0 (wall side), z 1.5..10.5 (lowered 1.5 so the groove holds the cord centre)
-    pc.solid = box(0, 4.0, -hw / 2, hw / 2, 1.5, 10.5)
+    # part frame: x from -4 (outer) to 0 (wall side), z 1.5..13.0 (lowered 1.5 so the groove holds the cord centre;
+    # #349: up to 13 so its M2 meet wall A's holes at z 9, 3 above the lip's bend line)
+    pc.solid = box(0, 4.0, -hw / 2, hw / 2, 1.5, 13.0)
     pc.pocket("cord slot 3.2 x 1.6 along y", box(0.4, 3.6, -hw / 2 - 1, hw / 2 + 1, 1.0, 3.1), (2.0, 0, 3.1),
               axis="+z", tool=5, kind="pocket", note="the cord sits half in it, bonded with RTV")
-    pc.hole("A", "tap", "M2", [(0.0, sy, 6.0) for sy in (-15.0, 15.0)], axis="+x", depth=3.5, thread="3",
-            note="M2 x 5 through hopper wall A")
-    pc.setup("+Z", face=(2, 10.5), outline=(3, 1.2), label="top up: face, outline")
+    pc.hole("A", "tap", "M2", [(0.0, sy, 9.0) for sy in (-12.0, 12.0)], axis="+x", depth=3.5, thread="3",
+            note="M2 x 3 button head through hopper wall A from inside (2.2 into the thread; #349: x 5 bottomed "
+                 "out and would reach the clamp's outer face)")
+    pc.setup("+Z", face=(2, 13.0), outline=(3, 1.2), label="top up: face, outline")
     pc.setup("-Z", face=(2, -1.5), label="bottom up: face, cord groove")
     pc.setup("-X", label="wall face up: 2 x M2")
     pc.changes += ["clamp lowered 1.5 mm (z 1.5..10.5) with a 3.2 x 1.6 slot underneath, so the cord's centre stays "
-                   "at the blade plane + 1.5", "added: 2 x M2 to wall A"]
+                   "at the blade plane + 1.5", "added: 2 x M2 to wall A",
+                   "#349: the M2 at z 9.0 (were 6.0: 3 mm under wall A's holes, which sit 3 above the lip's bend line "
+                   "at z 6), and the clamp 2.5 taller (to z 13) to keep land over them; at y +-12 (were +-15), where "
+                   "the heads inside the hopper clear the Ø25 outlet insert (MK-29)"]
     return pc
 
 
@@ -1253,7 +1278,8 @@ def mk08_arm(which="box"):
     """the Ø40 hopper's arm: on FT-1's X-LSM150B (y 106, the box: MK-08d) or FT-1V's X-LSM100B (y 82: MK-08f)"""
     hl, hw, hh = P["hopper"]
     yr = RC150["y"] if which == "box" else P["rc_y"]
-    y0, y1 = hw / 2, yr - 14.0                  # ft_model: the arm runs from the hopper's end wall to the upright's back
+    y0, y1 = hw / 2 + SHEET_T, yr - 14.0        # from the end wall's outside face (#349: was hw/2, its inside) to the
+    #                                             upright's back
     pc = Piece("MK-08d" if which == "box" else "MK-08f", "MK-08",
                "Hopper arm, Ø40 (%s, %.0f long)" % ("X-LSM150B" if which == "box" else "cube's X-LSM100B", y1 - y0),
                material="6061-T6511", qty=1, route="CNC mill", state="FT-1" if which == "box" else "FT-1V",
@@ -1262,9 +1288,11 @@ def mk08_arm(which="box"):
                pos="part (x, y) = hopper frame; z 0 = arm underside (powder plane + %.0f)" % (hh - 8))
     pc.solid = box(-8, 8, y0, y1, 0, 8)
     pc.hole("A", "cbore", "M3", [(0.0, y1 - 4.0, 8.0)], through=True,
-            note="to the bracket's notch")
+            note="to the bracket's notch: M3 x 10 SHCS (4.6 under the head, 5.4 into the bracket's 6 of thread; #349: "
+                 "x 12 bottomed out)")
     pc.hole("C", "tap", "M3", [(sx, y0, 4.0) for sx in (-4.0, 4.0)], axis="+y", depth=8.0, thread="6",
-            note="hopper end wall")
+            note="hopper end wall: M3 x 6 button heads from inside the hopper (5.2 into the thread; #349: x 8 "
+                 "bottomed out)")
     pc.setup("+Z", face=(2, 8.0), outline=(2, -0.3), label="top up: face, outline through (on parallels, tabs "
                                                              "kept by 0.3 skin), c'bores")
     pc.setup("-Z", face=(2, 0.0), label="bottom up: face to 8.0")
@@ -1310,7 +1338,9 @@ def mk08_bracket():
     car = [(x, yr + y) for (x, y) in VEN.LSM["car_m3"] if abs(x) == 15.0 and y in (-5.0, 15.0)]
     pc.hole("B", "cbore", "M3", [(x, y, z_car + 6.0) for x, y in car], through=True, cbore_tool=9,
             note="to the X-LSM100B carriage's M3 taps (Zaber STEP: ft_vendor.LSM car_m3), heads 0.4 under the foot top: "
-                 "the shield clears the foot by 2 mm. Long-reach c'bore (61 mm under the upright's top)")
+                 "the shield clears the foot by 2 mm. Long-reach c'bore (61 mm under the upright's top). M3 x 6 SHCS, no "
+                 "longer: 2.6 under the head, 3.4 into the carriage's top plate, which is 3.7 thick on a solid block "
+                 "(#349: Zaber's drawing and STEP)")
     pc.setup("+X", face=(2, 20.0), outline=(2, 0.0), label="L profile up (x up): face, outline of the L to x 0",
              hold="bar in the vise, 22 mm out")
     pc.setup("-X", face=(2, 20.0), outline=(2, -0.5), label="flip: face to 40.0 wide, the rest of the outline (20.5)",
@@ -1779,7 +1809,10 @@ def mk12(which="box"):
                pos="part (x, y) = world (x, y); part z 0 = deck top")
     z_top = P["rc_h"] + 8.0                         # ft_model: shield underside 8 over the carriage top (2 over the foot)
     top = box(x0, x1, y0, y1, z_top, z_top + t)
-    top = top.cut(slot_xy(sx0, sx1, yr - 24.0, yr - 12.0, z_top - 1, z_top + 2))
+    # #349: square ends (the full-round ends narrowed the slot where the bracket's corners arrive at full travel) and
+    # 14 wide (yr - 24 .. yr - 10): the bracket's foot-to-upright fillet (R6.5) rises through this plane to y yr - 12.2
+    sly0, sly1 = yr - 24.0, yr - 10.0
+    top = top.cut(box(sx0, sx1, sly0, sly1, z_top - 1, z_top + 2))
     skirt = box(x0, x1, y0 - 1.0, y0 - 1.0 + t, 0, z_top + t)
     foot = box(x0, x1, y0 - 11.0, y0 - 1.0, 0, t)
     s_ = top.fuse(skirt).fuse(foot)
@@ -1792,17 +1825,20 @@ def mk12(which="box"):
     v_top = (y1 - y0) - t
     v_sk = h_sk - 2 * t
     pts = [(0, 0), (W, 0), (W, v_top + ba + v_sk + ba + 10.0 - t), (0, v_top + ba + v_sk + ba + 10.0 - t)]
-    slot_v = (y1 - (yr - 12.0)) - t / 2
+    slot_v = (y1 - sly1) - t / 2
     pc.sheet = dict(thickness=t, k_factor=K_FACTOR, outline=[[round(a, 3), round(b, 3)] for a, b in pts],
-                    slot=dict(u0=sx0 - x0, u1=sx1 - x0, v0=slot_v, v1=slot_v + 12.0),
+                    slot=dict(u0=sx0 - x0, u1=sx1 - x0, v0=slot_v, v1=slot_v + (sly1 - sly0), ends="square"),
                     holes=[[x - x0, v_top + ba + v_sk + ba + 5.0, 3.4] for x in feet],
                     bends=[dict(line="top/skirt", v=round(v_top + ba / 2, 3), angle=90.0, inside_r=t,
                                 allowance=round(ba, 3)),
                            dict(line="skirt/foot", v=round(v_top + ba + v_sk + ba / 2, 3), angle=90.0, inside_r=t,
                                 allowance=round(ba, 3))])
-    pc.tol += ["bends +-1 deg; slot 12 +-0.3 wide; holes +-0.2"]
+    pc.tol += ["bends +-1 deg; slot 14 +-0.3 wide; holes +-0.2"]
     pc.changes += ["v2: %.0f x 50 top with a %.1f x 12 slot, a %.0f mm skirt (ft_model)" % (W, sx1 - sx0, h_sk),
-                   "added: a 10 mm foot along the skirt with 3 x 3.4 holes to the deck (M3)", "slot ends full round (R6)"]
+                   "added: a 10 mm foot along the skirt with 3 x 3.4 holes to the deck (M3)", "slot ends full round (R6)",
+                   "#349: the slot 14 wide (to yr - 10) with square ends: swept against fab's real bracket (MK-08e / "
+                   "MK-28e), its R6.5 foot fillet rises through the shield to yr - 12.2 (0.14 clear of the old edge) and "
+                   "its corners reached the R6 ends at full travel (0.6 mm3)"]
     if box_:
         pc.changes += ["FT-1T3: for the X-LSM150B at y %.0f: %.1f mm longer than the cube's, the slot %.1f mm longer "
                        "(ft_model)" % (yr, 2 * ext, 2 * ext)]
@@ -2337,6 +2373,9 @@ def mk24():
     return [pc, mac]
 
 
+HP_RELIEF = (1.5, 5.0)       # #349: MK-25's relief along its +x end's underside (x in, z up), clear of MK-30
+
+
 def mk25():
     """the T3 heater plate, 112 x 51 R4.9 x 24 6061: part (x, y) = world, z 0 = the plate's underside"""
     cx, cy = T3["c"]
@@ -2375,8 +2414,17 @@ def mk25():
             note="Ø4 x 8 dowel pins (m6): drill 3.9, ream 4.0 H7 by hand, pins pressed in, 3 mm proud")
     pc.hole("E", "tap", "M3", [(sx0, cy - pw / 2, 5.0)], axis="+y", depth=round((sy0 - SOCKET_D / 2) - (cy - pw / 2) + 1.0, 2), thread="to the socket",
             note="M3 x 12 dog-point set screw into a 2.5 hole in the rod (as MK-04)")
-    pc.setup("-Z", face=(2, 0.7), label="bottom up: face, socket, heater and TC holes, c'bores, five lead grooves",
-             hold="vise on the bar's sides")
+    # #349: at the end of a 15 mm build (pz -15) the plate's underside is 4 mm below the block's, and its +x end ran
+    # 0.7 mm into MK-30's inner wall (x 55.3; 125 mm3, exact boolean): a 1.5 x 5 relief along that end clears it by 0.8
+    rx, rz = cx + pl / 2 - HP_RELIEF[0], HP_RELIEF[1]
+    pc.cut(box(rx, cx + pl / 2 + 1.0, cy - pw / 2 - 1.0, cy + pw / 2 + 1.0, -1.0, rz))
+    xr = rx + T.TOOLS[3]["d"] / 2
+    pc.features.append(dict(kind="custom_gcode", name="relief along the +x end's underside, %.1f x %.0f (clears MK-30)"
+                            % HP_RELIEF, axis="+z", tool=3,
+                            gcode=groove_gcode((xr, -(cy - pw / 2 - 8.0)), (xr, -(cy + pw / 2 + 8.0)), T.TOOLS[3]["d"],
+                                               0.0, -rz, 3)))
+    pc.setup("-Z", face=(2, 0.7), label="bottom up: face, socket, heater and TC holes, c'bores, five lead grooves, "
+             "the +x end's relief", hold="vise on the bar's sides")
     pc.setup("+Z", face=(2, H), outline=(2, -0.3), label="top up: face to 24.0, dowel holes, outline through",
              hold="screwed down through holes C to a fixture plate")
     pc.setup("-Y", label="front face up: the rod's set-screw tap", hold="vise on the x ends")
@@ -2395,7 +2443,10 @@ def mk25():
                    "2.0 (ft_model 1.6)",
                    "4 x M3 c'bored (ft_model 6 deep; here the ISO 4762 3.4) and 2 x Ø4 dowel holes, 5 deep, pins pressed",
                    "the rope groove goes round the outline 3 mm into the side: a keyseat cutter, not in the tool library, "
-                   "so it is a hand-programmed step (estimate), not in the CAM model"]
+                   "so it is a hand-programmed step (estimate), not in the CAM model",
+                   "#349: a %.1f x %.0f relief along the +x end's underside, one 1/4 in. pass per 0.5 mm from the bottom: "
+                   "at the end of a 15 mm build the plate's end ran 0.7 mm into MK-30's inner wall (125 mm3); now 0.8 "
+                   "clear" % HP_RELIEF]
     pc.finish = "6061 as machined; top face Ra 1.6"
     return pc
 
@@ -2695,6 +2746,9 @@ def mk28():
         lip_ang = math.degrees(math.atan2(hl / 2 - xs_, vz - zsl))
         h_wall = hh - vz
         ba90 = bend_allowance(90)
+        r_in = SHEET_T                               # #349: as MK-08: the walls' flats less the end bends' radii
+        hw_full = hw
+        hw = hw_full - 2 * r_in if ends else hw_full - 2 * r_in - 2 * SHEET_T
         bends = [dict(line="V lip", angle=round(lip_ang, 1), inside_r=SHEET_T, allowance=round(bend_allowance(lip_ang), 3))]
         bends += [dict(line=("end" if ends else "flange") + " %sy" % sg, angle=90.0, inside_r=SHEET_T,
                        allowance=round(ba90, 3)) for sg in ("-", "+")]
@@ -2705,15 +2759,15 @@ def mk28():
             e = hl - 2 * SHEET_T                     # end wall width, between the two walls
             ub = hw / 2 + ba90
             dz = vz - zsl                            # the V's height
-            wa = hl / 2 - xs_ - SHEET_T              # where A's lip meets the slit, from A's inside face
-            wb = e - wa
+            wa = hl / 2 - xs_ - SHEET_T - r_in       # where A's lip meets the slit, from the end bend's end (#349: - r)
+            wb = e - (hl / 2 - xs_ - SHEET_T) - r_in
             u0, u1 = -ub - e, ub + e
             pts = [(-hw / 2, v_lip), (hw / 2, v_lip), (hw / 2, 0.0), (ub, 0.0), (ub + wa, -dz), (ub + wb, -dz),
                    (u1, 0.0), (u1, h_wall), (u0, h_wall), (u0, 0.0), (-ub - wb, -dz), (-ub - wa, -dz), (-ub, 0.0),
                    (-hw / 2, 0.0)]
-            ue = ub + e / 2
+            ue = ub + e / 2 - r_in                   # #349: onto the arm's M3 once bent
             holes += [(ue - 4.0, h_wall - 4.0, 3.4), (ue + 4.0, h_wall - 4.0, 3.4)]
-            for uu in (-(ub + e - 2.5), ub + e - 2.5):
+            for uu in (-(ub + e - 4.08), ub + e - 4.08):  # #349: over B's flange holes (were 2.5: 1.58 off)
                 holes += [(uu, 8.0, 2.5), (uu, h_wall - 10.0, 2.5)]
             holes += [(-20.0, zcs - vz, 2.4), (20.0, zcs - vz, 2.4)]          # cord-clamp screws (M2)
             note = ("end walls with the V's trapezoid in the flat pattern (its slanted edges meet the lips inside: seal "
@@ -2736,6 +2790,12 @@ def mk28():
         if ends:
             pc.changes += ["the end walls' V parts are in the flat pattern (MK-08a trims its 4 mm funnel at assembly; "
                            "this V is 29 mm tall)", "2 x M2 holes for the cord clamp at z %.0f" % zcs]
+        pc.changes += ["#349: flat pattern corrected after folding it at r = t: the wall's flat %.2f between the end bends "
+                       "(was %.0f, which folds to %.2f inside)%s" % (
+                           hw, hw_full, hw_full + 2 * r_in, "; the V trapezoids and arm-screw holes 0.79 toward A, rivet "
+                           "holes 4.08 from the free edge (were 2.5: 1.58 off B's)" if ends else "; B's flanges now "
+                           "nest inside A's end walls (they landed on them)")]
+        hw = hw_full
         pc.finish = "as supplied (2B); deburr the slit edges"
         out.append(pc)
     # ---- cord clamp ----
@@ -2752,7 +2812,8 @@ def mk28():
     pc.pocket("cord slot 3.2 x 1.6 along y", box(xc_ - 1.6, xc_ + 1.6, -hw / 2 - 1, hw / 2 + 1, 1.0, 3.1), (xc_, 0, 3.1),
               axis="+z", tool=5, kind="pocket", note="the cord sits half in it, bonded with RTV")
     pc.hole("A", "tap", "M2", [(xw, sy, zcs) for sy in (-20.0, 20.0)], axis="-x", depth=3.0, thread="2.5",
-            note="M2 x 4 button heads through wall A from inside the hopper (as MK-08c)")
+            note="M2 x 3 button heads through wall A from inside the hopper (2.2 into the 2.5 thread; #349: x 4 "
+                 "bottomed out)")
     pc.setup("-X", face=(2, -(xw - 4.0)), outline=(2, -xw - 0.3), label="outer face up: face to 4.0, outline",
              hold="vise on the bar's z edges, on parallels")
     pc.setup("+X", face=(2, xw), label="wall face up: face to 4.00, 2 x M2", hold="vise on the outline")
@@ -2765,16 +2826,17 @@ def mk28():
     # ---- arm ----
     yr = RC150["y"]
     hy = T3["c"][1]
-    y0, y1 = hy + hw / 2, yr - 14.0
+    y0, y1 = hy + hw / 2 + SHEET_T, yr - 14.0     # #349: from the end wall's outside face (was its inside)
     pc = Piece("MK-28d", "MK-28", "T3 hopper arm (%.0f long)" % (y1 - y0), material="6061-T6511", qty=1,
                route="CNC mill", state="FT-1T3", stock="6061 bar 3/8 x 3/4 in. sawn %.0f long" % (y1 - y0 + 4),
                stock_pn="6061 bar 3/8 x 3/4 in. (PN not read)",
                blank=blank_box(-9.53, 9.53, y0 - 2, y1 + 2, -0.76, 8.77),
                pos="part (x, y) = hopper frame x, world y; z 0 = arm underside (powder plane + %.0f)" % (hh - 8))
     pc.solid = box(-8, 8, y0, y1, 0, 8)
-    pc.hole("A", "cbore", "M3", [(0.0, y1 - 4.0, 8.0)], through=True, note="to the bracket's notch")
+    pc.hole("A", "cbore", "M3", [(0.0, y1 - 4.0, 8.0)], through=True,
+            note="to the bracket's notch: M3 x 10 SHCS (4.6 under the head, 5.4 into the bracket's 6 of thread)")
     pc.hole("C", "tap", "M3", [(sx, y0, 4.0) for sx in (-4.0, 4.0)], axis="+y", depth=8.0, thread="6",
-            note="hopper end wall")
+            note="hopper end wall: M3 x 6 button heads from inside the hopper (5.2 into the thread)")
     pc.setup("+Z", face=(2, 8.0), outline=(2, -0.3), label="top up: face, outline through, c'bore")
     pc.setup("-Z", face=(2, 0.0), label="bottom up: face to 8.0")
     pc.setup("-Y", label="hopper end up (vise): 2 x M3")
@@ -2806,7 +2868,8 @@ def mk28():
     car = [(x, yr + y) for (x, y) in VEN.LSM150["car_m3"] if abs(x) == 15.0 and y in (5.0, 15.0)]
     pc.hole("B", "cbore", "M3", [(x, y, z_car + 6.0) for x, y in car], through=True,
             note="to the X-LSM150B carriage's M3 taps (Zaber STEP), the two rows 19-29 mm behind the upright, so the "
-                 "holder passes beside the %.0f mm upright" % H)
+                 "holder passes beside the %.0f mm upright. M3 x 6 SHCS, no longer: 2.6 under the head, 3.4 into the "
+                 "carriage's top plate, which is 3.7 thick on a solid block (#349: Zaber's drawing and STEP)" % H)
     pc.setup("+X", face=(2, 20.0), outline=(2, 0.0), label="L profile up (x up): face, outline of the L to x 0",
              hold="bar in the vise, 22 mm out")
     pc.setup("-X", face=(2, 20.0), outline=(2, -0.5), label="flip: face to 40.0 wide, the rest of the outline (20.5)",
@@ -3027,7 +3090,11 @@ def export_dxf(pc, path):
     msp.add_lwpolyline([tuple(q) for q in s["outline"]], close=True)
     for x, y, d in s.get("holes", []):
         msp.add_circle((x, y), d / 2)
-    if s.get("slot"):
+    if s.get("slot") and s["slot"].get("ends") == "square":
+        sl = s["slot"]
+        msp.add_lwpolyline([(sl["u0"], sl["v0"]), (sl["u1"], sl["v0"]), (sl["u1"], sl["v1"]), (sl["u0"], sl["v1"])],
+                           close=True)
+    elif s.get("slot"):
         sl = s["slot"]
         r = (sl["v1"] - sl["v0"]) / 2
         msp.add_line((sl["u0"] + r, sl["v0"]), (sl["u1"] - r, sl["v0"]))

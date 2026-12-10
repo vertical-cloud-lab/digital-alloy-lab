@@ -191,7 +191,7 @@ JOINTS = [
     ("Dump water lines", "Dump banjos", "hoses on the banjos' barbs"),
     ("Flowmeter", "Dump water lines", "flowmeter in the return line"),
     ("Thermocouple tees", "Dump water lines", "tees in the lines"),
-]
+] + __import__("mp_model").JOINTS          # #349: the stages', piston's and recoater's real parts (vendor/motion-powder)
 
 
 def joint(a, b):
@@ -542,7 +542,7 @@ def mesh_sweeps(state):
     half = rc["travel"] / 2
     ref = M.build(state, hx=rc["x0"], pz=0.0)
     statics = [p for p in ref if p.group != "recoater"]
-    movers = [p for p in ref if p.group == "recoater"]
+    movers = [p for p in ref if p.group == "recoater" and "rolling loop" not in p.name]   # #349: not rigid
     poses = [(dx, np.eye(3), np.array([dx, 0.0, 0.0])) for dx in np.arange(-half, half + 1e-6, 2.5)]
     skip_r = lambda m, s: ("cord" in m.name and ("Well block" in s.name or "Substrate" in s.name))  # noqa: E731
     rows, hits = fcl_sweep(statics, movers, poses, "recoater", skip_r)

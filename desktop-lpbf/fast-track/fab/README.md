@@ -753,7 +753,7 @@ programmed, rapids at 25.4 m/min), times the quantity. Full columns are in [`out
 | MK-15b | Piston-stage riser | FT-1 | CNC mill | 5/8 in. 6061 plate (15.88), 126 x 86, faced to 15.0 | 2 / 0 | 4.0 / 4.8 | 1.7 | **3.7** | 5.2 |
 | MK-15c | Rod clamp (split) | FT-1 | CNC mill + saw slit | 6061 bar 1-1/4 in. square (31.75) sawn 28 long | 3 / 0 | 6.1 / 9.3 | 2.2 | **5.1** | 7.5 |
 | MK-16 | Overflow cup | FT-0 | CNC mill | 6061 bar 1/2 x 2 in. (12.7 x 50.8) sawn 25 long | 2 / 0 | 1.1 / 1.4 | 1.6 | **3.5** | 5.0 |
-| MK-17 | FT-0 rod collar (buy) | FT-0 | buy | Ruland MCL-8-A class one-piece clamp collar, 1/2 in. bore (1-1/8 in. OD x 13/32 in.) | 0 / 0 | 0.0 / 0.0 | 0.0 | **0.1** | 0.1 |
+| MK-17 | FT-0 rod collar (buy) | FT-0 | buy | Ruland CL-8-A one-piece clamp collar, 2024 aluminum, 1/2 in. bore, 1-1/8 in. OD x 13/32 in., #8-32 clamp screw, 1.281 in. clearance diameter | 0 / 0 | 0.0 / 0.0 | 0.0 | **0.1** | 0.1 |
 | MK-18a | Guide-laser target stand | S1 | CNC mill | 6061 square bar 2-1/2 in. (63.5) sawn 55 long | 2 / 0 | 3.2 / 5.1 | 1.7 | **3.7** | 5.2 |
 | MK-18b | Target plate 80 x 80 x 1/8 in., black anodised (x2) | S1 | sheet: laser-cut (SendCutSend) or bandsaw + mill; anodise outside | 1/8 in. 6061 sheet (SendCutSend stock) | 0 / 0 | 0.0 / 0.0 | 0.8 | **0.8** | 0.9 |
 | **All** | 35 pieces | | | | 63 / 15 | 205 / 295 | 67.6 | **140.0** | 214.1 |
@@ -1201,7 +1201,7 @@ sheet. Which of them v2 took is in [CAD v2](#cad-v2-commit-e6efa1c-what-changes-
 | MK-18 | target plate 3.0 → 3.18 mm (1/8 in.), stand 51.6 → 51.4 | stock size |
 | MK-10 | lens collar 32 → 31.75 tall | 1-1/4 in. plate |
 | MK-01 | keep 10 mm (faced 1/2 in. plate), or `deck_t` = 9.525 for 3/8 in. plate | 3/8 in. can go to SendCutSend |
-| MK-17 | buy a 1/2 in. clamp collar (Ruland MCL-8-A class, 1-1/8 in. OD × 13/32 in.; recalled, not read) | catalogue part |
+| MK-17 | buy a 1/2 in. clamp collar (Ruland CL-8-A, 1-1/8 in. OD × 13/32 in., #8-32; #349: the MCL-8-A named before is Ruland's 8 mm collar) | catalogue part |
 
 ## Not done, and what is uncertain
 
