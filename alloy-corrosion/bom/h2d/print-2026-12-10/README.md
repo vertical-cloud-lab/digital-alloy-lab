@@ -108,4 +108,51 @@ The plate at 22:09:28: the four supports' bases at the centre, a few strings, an
 PETG hanging at the left of the toolhead. From the camera it can't be told whether the carriers were
 still on their bases.
 
-AFTER
+## The second try, restarted at the printer
+
+**At about 22:10:35 someone started the same file again** from the printer or Bambu Handy, after
+clearing the plate (this run didn't). It ran the same prep: homing 22:10:45, foreign object
+detection, filament change 22:12, flow calibration 22:15, nozzle cleaning 22:18, bed leveling 22:19,
+vibration compensation 22:20. Layer 1 came at 22:22:32, layer 20 at 22:31:29, layer 39 at 22:38:52
+(with no alert this time) and layer 50 at 22:42:44.
+
+| Layer 13, 22:29:03 | Layer 34, 22:36:59, zoomed |
+| --- | --- |
+| ![](second-layer13-222903Z.jpg) | ![](second-layer34-zoom.jpg) |
+
+Up to layer 34 the parts looked compact, and no curls landed on the plate.
+[`second-layers50-51-zoom.jpg`](second-layers50-51-zoom.jpg) has six frames from 22:43:00 to 22:43:22, with
+the plug-down pair in front and the legs-down pair's tree supports behind them, under the toolhead.
+
+**It was cancelled at about 22:45:15, on layer 57 (z 5.7),** by Ben at the printer, not by this run,
+because the legs-down pair weren't staying on the plate (below). Studio showed no alert before it.
+
+![The plate at 22:45:23, after the second cancel](second-cancel-224523Z.jpg)
+
+![Zoomed](second-cancel-zoom.jpg)
+
+The plate at 22:45:23 (someone's hand was at the door, so the strip on the right is pixelated): the
+plug-down pair, in front, look whole, with flanges and legs. The legs-down pair sit in their tree supports,
+which look tilted, as if they came loose. A tangle of PETG string hangs from the nozzle and a loop of it
+lies on the plate.
+
+## What this run learned
+
+- **Both tries strung a lot, and the first clumped the nozzle at z 3.9.** With tree supports this file
+  retracts about four times as often per layer as the carriers without supports, and the legs-down
+  pair's trees keep that up to z 7.3. The all-plug-down supported file retracts as often up to z 2.8,
+  then about as often as with no supports.
+- **The legs-down carriers don't stay on the plate.** Ben
+  [cancelled the second try](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7603086311)
+  "because the two heads with the legs touching the plate were not staying on the plate (the connection
+  point was too small)": about 4 mm² of leg tip per carrier. He asked for all four legs up (plug on the
+  bed), which is [`../carrier-v2/h2d-carrier-v2-supports-0.2.gcode.3mf`](../carrier-v2/h2d-carrier-v2-supports-0.2.gcode.3mf),
+  in a new `@claude-print` run.
+- Ideas if the plug-down file clumps too, none of them tested: carriers without supports (v2 was drawn
+  to print that way); normal rather than tree supports; the 0.4 mm nozzle; a dried spool.
+
+## After this run
+
+The watch ended at 22:45 UTC, with the second cancel. Studio was logged out and closed on the runner, and its config
+folder (which holds the printers' LAN access codes) and caches were deleted. The screen recording was
+deleted without being published: its login stretch shows the account's e-mail.

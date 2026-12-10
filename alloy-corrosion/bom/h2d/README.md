@@ -31,7 +31,9 @@ sleeve's end and round them under the flange
 ([`supports-2-legs-down.png`](carrier-v2/supports-2-legs-down.png),
 [`plate-supports-2-legs-down.json`](carrier-v2/plate-supports-2-legs-down.json)). That file,
 [`h2d-carrier-v2-supports-2-legs-down-0.2.gcode.3mf`](carrier-v2/h2d-carrier-v2-supports-2-legs-down-0.2.gcode.3mf)
-(45 min, 1.28 g), was printed on 10 Dec: [`print-2026-12-10/`](print-2026-12-10/README.md).
+(45 min, 1.28 g), was tried twice on 10 Dec and cancelled both times: the nozzle clumped at z 3.9 on the
+first try, and on the second the legs-down pair didn't stay on the plate. Print all four plug-down
+instead ([`print-2026-12-10/`](print-2026-12-10/README.md)).
 
 **Re-sliced 2026-12-01 for Bambu PETG Basic,** in the `@claude-print` run that sent it
 ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300408945)):
