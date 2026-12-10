@@ -152,7 +152,9 @@ SOURCES = {
                             "1-32 UN x 4, a 0.6 rear lip, M30.5 x 0.5 filter thread, front aperture Ø21.5, two lock "
                             "screws"),
     "lens_16mm": dict(mon="MON1", vendor="Raspberry Pi", pn="SC0123 (16 mm telephoto, C-mount)", grade="C",
-                      src="sellers' figures for the Raspberry Pi 16 mm lens (Ø39 x 50, 37 mm filter thread); the rings "
+                      src="Raspberry Pi's documentation (high-quality-camera.adoc, 'Recommended lenses', commit "
+                          "187b6b9f60b2: φ39 x 50, C mount, back focal length 17.53, F1.4-F16, made by CGL "
+                          "Electronics) and sellers' 37 mm filter thread; the rings "
                           "placed from the maker's product photo and its lens guide RP-008197 (front barrel, focus "
                           "ring with its lock screw, aperture ring next to the camera with its lock screw; no "
                           "dimensions), scaled from the Ø39",
@@ -698,7 +700,9 @@ def st1xy_s():
 
 
 PDA = dict(x=(-24.77, 25.0), y=(-25.0, 34.32), t=22.48, boss=(26.0, 2.1), sm05=13.6, det=0.8, edge=2.0,
-           adapter=(30.48, 7.4), conn_z=13.1, knob_z=13.2)        # the BNC's and power jack's axes 13.1 behind the boss
+           adapter=(30.48, 7.4), conn_z=13.1, knob_z=13.2, knob=(9.48, 2.71))   # the BNC's and power jack's axes 13.1
+#                         behind the boss; the gain knob Ø9.48, 2.71 proud of the side (the STEP's solid 80; the
+#                         switch's shaft, solid 127, ends 2.2 out, which the first draw took for the knob)
 
 
 def pda36a2():
@@ -720,7 +724,7 @@ def pda36a2():
     zc = PDA["conn_z"]
     bnc = _cyl(4.8, (7.6, y1, zc), (0, 1, 0), 11.6).fuse(_cyl(6.25, (7.6, y1 + 5.0, zc), (0, 1, 0), 2.0))
     pwr = _cyl(5.7, (-8.1, y1, zc), (0, 1, 0), 8.5)
-    knob = _cyl(4.6, (x0, -11.4, PDA["knob_z"]), (-1, 0, 0), 2.2)
+    knob = _cyl(PDA["knob"][0] / 2, (x0, -11.4, PDA["knob_z"]), (-1, 0, 0), PDA["knob"][1])
     die = _box(-1.8, 1.8, -1.8, 1.8, PDA["det"], PDA["det"] + 0.5)
     return _fuse([h, boss, bnc, pwr, knob, die])
 

@@ -67,28 +67,37 @@ on emissivity, if the emissivity is gray between the two. The parts are chosen a
 **The constraint:** the PDA36A2 is 3 mm off the gantry's −x diagonal brace, so the straight run can't get longer.
 The cube belongs in the collimated space, after the FESH1000 and before the doublet. The straight path would then
 carry the 880-900 nm band to the present detector, with the FBH880-40 in place of the FBH700-40. The 700 nm band
-would turn 90° to its own doublet, pinhole and detector. The first thing to check is whether the cube fits in place of
-part of the SM1L15 without making the run longer.
+would turn 90° to its own doublet, pinhole and detector. **It doesn't fit as the branch stands** (checked
+2026-12-10). The collimated space runs from MK-22a's face to the doublet, 8 to 22.4 mm from the block, and the two
+filters and their rings fill it. The space after the doublet holds 12.4 mm of converging beam. The CM1-DCH is 38.1 mm
+along the axis (its STEP), so the run would grow by about 25 to 38 mm, into the brace.
 
-**Resume:** in `photodiode_branch()`, cut the SM1L15 at the cube (CM1-DCH STEP 23383-e0w, staged) and add the side
-arm. Run `optics_check.py` for each band's field on the plate; both pinholes have to see the same field, so align them
-to the same spot. Then run `ft_checks.py S1 S2 FT-0 FT-1 FT-1V`, because MON4 is fitted from S1.
+**Resume:** choose one of two layouts.
+- (a) Turn the present arm 90° at the cube, so the detector leaves by a side port. Check the space toward +z first,
+  over the mirror block.
+- (b) Move the gantry's −x diagonal brace. The frame is shared, so the merge session would have to agree.
+
+Then build it in `photodiode_branch()` (CM1-DCH STEP 23383-e0w, staged). Run `optics_check.py` for each band's
+field on the plate; both pinholes have to see the same field, so align them to the same spot. Then run
+`ft_checks.py S1 S2 FT-0 FT-1 FT-1V`, because MON4 is fitted from S1.
 
 ## E2: an optical-tomography filter slider (not done)
 
 This is a layer-long exposure in the near IR through the layer camera, to record each layer's heat as a map.
 - **The HQ camera's IR filter.** It has one, about 1.1 mm thick. Raspberry Pi's documentation
   ([`ir-filter.adoc`](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/accessories/camera/ir-filter.adoc))
-  says removing it can't be undone and voids the warranty. A band at 880 or 900 nm therefore needs a second HQ
-  camera with the filter removed, or a camera without one.
+  says removing it can't be undone and voids the warranty. A band at 880 or 900 nm needs the filter out, on this
+  camera or a second one. With it out, the layer images also take in 700-1000 nm, but the white LEDs put out little
+  there, so the same camera could do both.
 - **The port's FESH1000 stays.** It is the port's laser block, and it passes up to 1000 nm.
 - **The slider.** It goes between MK-19b and the lens. A Thorlabs ELL9K (SM1-threaded, four positions, with its
   interface board, $428.67, DEU, in stock overseas; the two-position ELL6K is discontinued) would let the Pi switch
-  between the open position, for layer images, and an FBH880-40, for OT, each layer.
+  between the open position, for layer images, and an FBH880-40, for OT, each layer. Its bar slides sideways
+  through its four positions, so it needs clear room across the port as well as along the camera's axis.
 
 **Resume:** fetch the ELL9K's STEP and compare its thickness with the gap between MK-19b's boss and the lens front
-(`camera_stack()`'s `s_lens`). Any extra length moves the camera and its post. Then run the sight lines and the door swing
-(`ft_checks.py FT-0 FT-1 FT-1V`).
+(`camera_stack()`'s `s_lens`). Any extra length moves the camera and its post. Then run the sight lines and the
+door swing (`ft_checks.py FT-0 FT-1 FT-1V`).
 
 ## The camera's distance, with the real pupils (for the merge session)
 
