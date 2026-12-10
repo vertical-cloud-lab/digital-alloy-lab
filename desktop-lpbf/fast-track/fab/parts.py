@@ -1213,11 +1213,13 @@ def mk08_hopper():
             ue = hwf / 2 + ba90 + e / 2 - r_in
             holes += [(ue - 4.0, h_wall - 4.0, 3.4), (ue + 4.0, h_wall - 4.0, 3.4)]
             for uu in (-(hwf / 2 + ba90 + e - 4.08), hwf / 2 + ba90 + e - 4.08):
-                holes += [(uu, 8.0, 2.5), (uu, h_wall - 10.0, 2.5)]
-            holes += [(-15.0, 3.0, 2.4), (15.0, 3.0, 2.4)]        # cord-clamp screws (M2) near the wall's bottom
+                holes += [(uu, 8.0, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: upper pair 2 lower, under the arm
+            # cord-clamp screws (M2) near the wall's bottom; #349: at +-12 (were +-15), where their heads clear the
+            # Ø25 outlet insert (MK-29), whose blocks start at |y| 15
+            holes += [(-12.0, 3.0, 2.4), (12.0, 3.0, 2.4)]
         else:
             for uu in (-(hwf / 2 + ba90 + 2.5), hwf / 2 + ba90 + 2.5):
-                holes += [(uu, 8.0, 2.5), (uu, h_wall - 10.0, 2.5)]
+                holes += [(uu, 8.0, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: with A's
         pc.sheet = dict(thickness=SHEET_T, k_factor=K_FACTOR, outline=[[round(a, 3), round(b, 3)] for a, b in pts],
                         holes=[[round(a, 3), round(b, 3), d] for a, b, d in holes], bends=bends,
                         note="end walls (A) trimmed to the funnel at "
@@ -1230,8 +1232,10 @@ def mk08_hopper():
                        "#349: flat pattern corrected after folding it at r = t: the wall's flat %.2f between the end "
                        "bends (was %.0f, which folds to %.2f inside)%s" % (
                            hwf, hw, hw + 2 * r_in, "; arm-screw holes 0.79 toward A, rivet holes 4.08 from the free "
-                           "edge (were 2.5: 1.58 off B's)" if ends else "; B's flanges now nest inside A's end walls "
-                           "(they landed on them)")]
+                           "edge (were 2.5: 1.58 off B's); the upper rivet pair 2 lower (h_wall - 12): its heads stood "
+                           "0.4 into the arm; the clamp's M2 holes at +-12 (were +-15: the heads under the Ø25 insert)"
+                           if ends else "; B's flanges now nest inside A's end walls (they landed on "
+                           "them); the upper rivet holes 2 lower with A's")]
         pc.finish = "as supplied (2B); deburr the slot edges"
         pcs.append(pc)
     return pcs
@@ -1248,7 +1252,7 @@ def mk08_clamp():
     pc.solid = box(0, 4.0, -hw / 2, hw / 2, 1.5, 13.0)
     pc.pocket("cord slot 3.2 x 1.6 along y", box(0.4, 3.6, -hw / 2 - 1, hw / 2 + 1, 1.0, 3.1), (2.0, 0, 3.1),
               axis="+z", tool=5, kind="pocket", note="the cord sits half in it, bonded with RTV")
-    pc.hole("A", "tap", "M2", [(0.0, sy, 9.0) for sy in (-15.0, 15.0)], axis="+x", depth=3.5, thread="3",
+    pc.hole("A", "tap", "M2", [(0.0, sy, 9.0) for sy in (-12.0, 12.0)], axis="+x", depth=3.5, thread="3",
             note="M2 x 5 through hopper wall A")
     pc.setup("+Z", face=(2, 13.0), outline=(3, 1.2), label="top up: face, outline")
     pc.setup("-Z", face=(2, -1.5), label="bottom up: face, cord groove")
@@ -1256,7 +1260,8 @@ def mk08_clamp():
     pc.changes += ["clamp lowered 1.5 mm (z 1.5..10.5) with a 3.2 x 1.6 slot underneath, so the cord's centre stays "
                    "at the blade plane + 1.5", "added: 2 x M2 to wall A",
                    "#349: the M2 at z 9.0 (were 6.0: 3 mm under wall A's holes, which sit 3 above the lip's bend line "
-                   "at z 6), and the clamp 2.5 taller (to z 13) to keep land over them"]
+                   "at z 6), and the clamp 2.5 taller (to z 13) to keep land over them; at y +-12 (were +-15), where "
+                   "the heads inside the hopper clear the Ø25 outlet insert (MK-29)"]
     return pc
 
 

@@ -603,8 +603,8 @@
    "loop_need": 30.0,
    "motor_least": 15.0,
    "motor_fixed_need": 15.0,
-   "motor_len": 414,
-   "m8_least": 25.0,
+   "motor_len": 411,
+   "m8_least": 24.89,
    "m8_need": 22.5,
    "ok": true
   },
@@ -616,8 +616,8 @@
    "loop_need": 30.0,
    "motor_least": 15.0,
    "motor_fixed_need": 15.0,
-   "motor_len": 414,
-   "m8_least": 25.0,
+   "motor_len": 411,
+   "m8_least": 24.89,
    "m8_need": 22.5,
    "ok": true
   },
@@ -629,11 +629,77 @@
    "loop_need": 30.0,
    "motor_least": 15.0,
    "motor_fixed_need": 15.0,
-   "motor_len": 414,
-   "m8_least": 25.0,
+   "motor_len": 411,
+   "m8_least": 24.89,
    "m8_need": 22.5,
    "ok": true
   }
  ],
- "run_s": 30.4
+ "fixed_cables": [
+  {
+   "state": "FT-1",
+   "bed": "t3",
+   "cable": "X-USBDC cable (\u00d84.5)",
+   "least": 25.0,
+   "need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "t3",
+   "cable": "48 V cable (\u00d85)",
+   "least": 25.0,
+   "need": 25.0,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "t3",
+   "cable": "cordset outside the box (\u00d84.5)",
+   "least": 25.0,
+   "need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "cable": "X-USBDC cable (\u00d84.5)",
+   "least": 25.0,
+   "need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "cable": "48 V cable (\u00d85)",
+   "least": 25.0,
+   "need": 25.0,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "cable": "cordset outside the box (\u00d84.5)",
+   "least": 25.0,
+   "need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1V",
+   "bed": null,
+   "cable": "X-USBDC cable (\u00d84.5)",
+   "least": 25.0,
+   "need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1V",
+   "bed": null,
+   "cable": "48 V cable (\u00d85)",
+   "least": 25.0,
+   "need": 25.0,
+   "ok": true
+  }
+ ],
+ "run_s": 40.6
 }

@@ -19178,7 +19178,7 @@
    "notes": [],
    "changes": [
     "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)",
-    "#349: flat pattern corrected after folding it at r = t: the wall's flat 44.42 between the end bends (was 46, which folds to 47.58 inside); arm-screw holes 0.79 toward A, rivet holes 4.08 from the free edge (were 2.5: 1.58 off B's)"
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 44.42 between the end bends (was 46, which folds to 47.58 inside); arm-screw holes 0.79 toward A, rivet holes 4.08 from the free edge (were 2.5: 1.58 off B's); the upper rivet pair 2 lower (h_wall - 12): its heads stood 0.4 into the arm; the clamp's M2 holes at +-12 (were +-15: the heads under the \u00d825 insert)"
    ],
    "finish": "as supplied (2B); deburr the slot edges",
    "sheet": {
@@ -19236,7 +19236,7 @@
      ],
      [
       -38.337,
-      19.0,
+      17.0,
       2.5
      ],
      [
@@ -19246,16 +19246,16 @@
      ],
      [
       38.337,
-      19.0,
+      17.0,
       2.5
      ],
      [
-      -15.0,
+      -12.0,
       3.0,
       2.4
      ],
      [
-      15.0,
+      12.0,
       3.0,
       2.4
      ]
@@ -19324,7 +19324,7 @@
    "notes": [],
    "changes": [
     "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)",
-    "#349: flat pattern corrected after folding it at r = t: the wall's flat 42.84 between the end bends (was 46, which folds to 47.58 inside); B's flanges now nest inside A's end walls (they landed on them)"
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 42.84 between the end bends (was 46, which folds to 47.58 inside); B's flanges now nest inside A's end walls (they landed on them); the upper rivet holes 2 lower with A's"
    ],
    "finish": "as supplied (2B); deburr the slot edges",
    "sheet": {
@@ -19372,7 +19372,7 @@
      ],
      [
       -25.707,
-      19.0,
+      17.0,
       2.5
      ],
      [
@@ -19382,7 +19382,7 @@
      ],
      [
       25.707,
-      19.0,
+      17.0,
       2.5
      ]
     ],
@@ -19467,12 +19467,12 @@
      "pts": [
       [
        0.0,
-       -15.0,
+       -12.0,
        9.0
       ],
       [
        0.0,
-       15.0,
+       12.0,
        9.0
       ]
      ],
@@ -19493,12 +19493,12 @@
      "pts": [
       [
        0.0,
-       -15.0,
+       -12.0,
        9.0
       ],
       [
        0.0,
-       15.0,
+       12.0,
        9.0
       ]
      ]
@@ -19552,7 +19552,7 @@
    "changes": [
     "clamp lowered 1.5 mm (z 1.5..10.5) with a 3.2 x 1.6 slot underneath, so the cord's centre stays at the blade plane + 1.5",
     "added: 2 x M2 to wall A",
-    "#349: the M2 at z 9.0 (were 6.0: 3 mm under wall A's holes, which sit 3 above the lip's bend line at z 6), and the clamp 2.5 taller (to z 13) to keep land over them"
+    "#349: the M2 at z 9.0 (were 6.0: 3 mm under wall A's holes, which sit 3 above the lip's bend line at z 6), and the clamp 2.5 taller (to z 13) to keep land over them; at y +-12 (were +-15), where the heads inside the hopper clear the \u00d825 outlet insert (MK-29)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,

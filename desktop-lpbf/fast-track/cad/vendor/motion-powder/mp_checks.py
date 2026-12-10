@@ -146,14 +146,18 @@ def hole_checks():
                 cl = [pc for pc in F.mk28() if pc.pid == "MK-28c"][0]
                 arm = [pc for pc in F.mk28() if pc.pid == "MK-28d"][0]
                 cl_pts = [(p[1], p[2]) for h in cl.holes if h["id"] == "A" for p in h["pts"]]
-                wall_pts = [(yy, d["vz"] + 6.0) for yy in (-20.0, 20.0)]
+                wall = [pc for pc in F.mk28() if pc.pid == "MK-28a"][0]
+                wall_pts = [(u, v + d["vz"]) for u, v, dd in wall.sheet["holes"] if dd == 2.4]  # A's M2 holes (fab)
             else:
                 cl = F.mk08_clamp()
                 arm = F.mk08_arm("box")
                 cl_pts = [(-p[1], p[2]) for h in cl.holes if h["id"] == "A" for p in h["pts"]]   # turned 180 deg
-                if not fix:                       # fab before #349: the clamp's M2 at z 6.0
-                    cl_pts = [(y_, 6.0) for y_, _ in cl_pts]
-                wall_pts = [(yy, 6.0 + 3.0) for yy in (-15.0, 15.0)]
+                wall = [pc for pc in F.mk08_hopper() if pc.pid == "MK-08a"][0]
+                wall_pts = [(u, v + 6.0) for u, v, dd in wall.sheet["holes"] if dd == 2.4]  # A's M2 holes (fab), z
+                #                                   from the lip's bend line at z 6
+                if not fix:                       # fab before #349: the clamp's M2 at z 6.0, both at y +-15
+                    cl_pts = [(15.0 if y_ > 0 else -15.0, 6.0) for y_, _ in cl_pts]
+                    wall_pts = [(15.0 if u > 0 else -15.0, z) for u, z in wall_pts]
             off = max(min(math.hypot(a[0] - b[0], a[1] - b[1]) for b in wall_pts) for a in cl_pts)
             arm_pts = [(p[0], hh - 8.0 + p[2]) for h in arm.holes if h["id"] == "C" for p in h["pts"]]
             wall_arm = [(x, z) for x, z in f["screws_A"]]
@@ -172,7 +176,7 @@ def cable_checks(states=(("FT-1", "t3"), ("FT-1", "d40"), ("FT-1V", None))):
     """the vibration motor's rolling loop over the recoater's travel (and the fixed cables' least bends)"""
     import ft_model as M
     import mp_model as MP
-    out = []
+    out, fixed = [], []
     for state, bed in states:
         rc = M.rc_of(state)
         lo, hi = rc["x0"] - rc["travel"] / 2, rc["x0"] + rc["travel"] / 2
@@ -186,12 +190,21 @@ def cable_checks(states=(("FT-1", "t3"), ("FT-1", "d40"), ("FT-1V", None))):
                             m8_least=round(m8.get("rmin", 0), 2), m8_need=m8.get("need"),
                             ok=(mc.get("r_loop_used", 0) or 0) >= mc.get("need", 1e9) - 0.05
                             and mc.get("rmin", 0) >= 5 * MP.MOTOR_CABLE_D - 0.05 and m8.get("rmin", 0) >= m8.get("need", 1e9)))
-    return out
+            if hx == rc["x0"]:          # the fixed cables at the X-VSR20A and outside the box (5 x OD)
+                vc, mo = c.get("vsr_cables", {}), c.get("m8_out", {})
+                for what, r_, d_ in (("X-USBDC cable (Ø4.5)", vc.get("usb_rmin"), 4.5),
+                                     ("48 V cable (Ø5)", vc.get("power_rmin"), 5.0),
+                                     ("cordset outside the box (Ø4.5)", mo.get("rmin"), 4.5)):
+                    if r_ is not None:
+                        fixed.append(dict(state=state, bed=bed, cable=what, least=round(r_, 1), need=5 * d_,
+                                          ok=r_ >= 5 * d_ - 0.05))
+    return out, fixed
 
 
 def main():
     t0 = time.time()
-    res = dict(holes=hole_checks(), cables=cable_checks())
+    cab, fixed = cable_checks()
+    res = dict(holes=hole_checks(), cables=cab, fixed_cables=fixed)
     res["run_s"] = round(time.time() - t0, 1)
     od = HERE / "out"
     od.mkdir(exist_ok=True)
@@ -213,6 +226,11 @@ def main():
     for r in res["cables"]:
         lines.append(f"| {r['state']} | {r['bed'] or ''} | {r['hx']} | {r['loop_R']} ({r['loop_need']}) | {r['motor_least']} "
                      f"({r['motor_fixed_need']}) | {r['motor_len']} | {r['m8_least']} ({r['m8_need']}) | "
+                     f"{'yes' if r['ok'] else '**no**'} |")
+    lines += ["", "## Fixed cables (bends of at least 5 x OD)", "", "| state | bed | cable | least bend (need) | ok |",
+              "|---|---|---|---|---|"]
+    for r in res["fixed_cables"]:
+        lines.append(f"| {r['state']} | {r['bed'] or ''} | {r['cable']} | {r['least']} ({r['need']}) | "
                      f"{'yes' if r['ok'] else '**no**'} |")
     lines += ["", f"Run time {res['run_s']} s."]
     (od / "mp_checks.md").write_text("\n".join(lines) + "\n")

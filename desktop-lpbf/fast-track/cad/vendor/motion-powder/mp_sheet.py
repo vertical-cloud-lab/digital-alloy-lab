@@ -136,7 +136,8 @@ def fold(kind="t3", fix=True):
     xA_hole = (-(hl / 2) + t + r + e) - (4.08 if fix else 2.5)
     rep["rivet hole x: A end wall / B flange"] = (round(xA_hole, 2), round(xB_flange_hole, 2))
     hwall = hh - vz
-    zr = (vz + 8.0, vz + hwall - 10.0)
+    zr = (vz + 8.0, vz + hwall - (12.0 if (fix and kind != "t3") else 10.0))   # #349: MK-08's upper pair 2 lower,
+    #                                                  under its arm (the head stood 0.4 into it)
     ylim = hw / 2 + 3 * t + 2
     cutA, cutB, rivets = [], [], []
     for sy in (-1, 1):
@@ -152,7 +153,7 @@ def fold(kind="t3", fix=True):
     rep["arm screw holes x (A's +y end wall)"] = [round(xe_mid - 4, 2), round(xe_mid + 4, 2)]
     # cord-clamp M2 through wall A
     zcs = vz + 6.0 if kind == "t3" else 6.0 + 3.0
-    ycs = (-20.0, 20.0) if kind == "t3" else (-15.0, 15.0)
+    ycs = (-20.0, 20.0) if kind == "t3" else ((-12.0, 12.0) if fix else (-15.0, 15.0))   # #349: MK-08's clear of MK-29
     for yy in ycs:
         cutA.append(cq.Solid.makeCylinder(1.2, 6.0, V(-hl / 2 - 2.0, yy, zcs), V(1, 0, 0)))
     A, B = out["A"], out["B"]

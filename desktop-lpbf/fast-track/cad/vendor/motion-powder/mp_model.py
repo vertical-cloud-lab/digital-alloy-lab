@@ -43,6 +43,10 @@ LAST_CTX: dict = {}                # the last upgrade()'s numbers (cable bends, 
 # in the back wall at this x, z (world; ft_model cuts and draws the gland here)
 M8_GLAND_XZ = (-125.4, 40.0)       # a 2-hole insert: the cordset 2.4 mm to its left, the vibration motor's cable right
 R_FIXED = 25.0                     # the M8 cordset's bends (>= 5 x 4.5 mm)
+# FT-1V: the cordset and the motor cable share the cube's KF-25 electrical feedthrough at x -88 with the well block's
+# heater and TC leads (ft_model ends those at x -85, Ø6): the two cables enter its face at these (dx, dz) from its
+# centre, clear of the leads and of each other, all within 8.3 mm of the centre
+CUBE_FT_OFFSETS = dict(m8=(-6.0, 0.0), motor=(-3.0, -6.0))
 MOTOR_CABLE_D = 3.0                # the vibration motor's 2-core cable (2 x 0.25 mm2 high-flex PUR, est.)
 SEAL_COLOR = "#1b1b1b"
 
@@ -233,6 +237,7 @@ def _stages(R, c):
     else:
         yc = P["deck_c"][1]
         fx, fy, fz = -88.0, yc + P["cube_in"] / 2 - 4, L["cube_c"] - 60
+        fx += CUBE_FT_OFFSETS["m8"][0]
         # up, then straight for the feedthrough on the back plate, the last 8 mm square to it
         pts = [start, V(start.x, start.y, fz), V(fx, fy - 8.0, fz), V(fx, fy, fz)]
     cab, rmin, length = Z.cable(pts, d, R_FIXED)
@@ -276,9 +281,11 @@ def _piston(R, c):
     prev, nxt, tb = pr["M8 male (prev)"], pr["M8 female (next)"], pr["power terminal block"]
     pl, ex, a = Z.m8_plug(W(prev["root"]), Wd(prev["axis"]), female=True, seat=1.0)
     zb = c["zb"]
-    # over the bracket plate and the back base rail (y <= 193.3), then down to the bench behind it
+    # over the bracket plate and the back base rail (y <= 193.3), then down to the bench behind it and away from the
+    # frame, beside the 48 V cable (15.6 apart: the two once ran parallel 1.7 apart and crossed, 1255 mm3)
     y_dn = 222.0
-    usb, r_u, _ = Z.cable([ex, V(ex.x, y_dn, ex.z), V(ex.x, y_dn, zb + 2.25), V(ex.x + 150.0, y_dn + 60.0, zb + 2.25)],
+    away = V(60.0, 150.0, 0.0)
+    usb, r_u, _ = Z.cable([ex, V(ex.x, y_dn, ex.z), V(ex.x, y_dn, zb + 2.25), V(ex.x, y_dn, zb + 2.25) + away],
                           Z.M8_PLUG["cable_d"], R_FIXED)
     # the chain cordset from the box arrives on "M8 female (next)" through a field-wireable M8 male plug
     fp, ex2, a2 = Z.m8_plug(W(nxt["root"]), Wd(nxt["axis"]), female=False, seat=1.0)
@@ -286,8 +293,9 @@ def _piston(R, c):
     # the 48 V supply's 2-pin plug in the terminal block (5.0 mm pitch, est. 10 x 12 x 15), cable to the bench
     t0 = W(tb["mouth"])
     tbp = cq.Solid.makeBox(10.2, 15.0, 12.0, V(t0.x - 5.1, t0.y, t0.z - 6.0))
-    pw_, r_p, _ = Z.cable([V(t0.x, t0.y + 15.0, t0.z), V(t0.x, y_dn + 8.0, t0.z), V(t0.x, y_dn + 8.0, zb + 2.5),
-                           V(t0.x + 150.0, y_dn + 68.0, zb + 2.5)], 5.0, 25.0)
+    pw_, r_p, _ = Z.cable([V(t0.x, t0.y + 15.0, t0.z), V(t0.x, y_dn, t0.z), V(t0.x, y_dn, zb + 2.5),
+                           V(t0.x, y_dn, zb + 2.5) + away], 5.0, 25.0)
+    c["vsr_cables"] = dict(usb_rmin=round(r_u, 1), power_rmin=round(r_p, 1))
     R.swap("X-VSR20A M8 cable", _comp([pl, usb]), "the old cable left the knob; now the X-USBDC's plug on the "
            f"'prev' receptacle, its cable to the PC (least bend {r_u:.1f} mm)",
            name="X-VSR20A M8 cable: X-USBDC to the PC", pid="M2")
@@ -348,7 +356,7 @@ def _recoater(R, c):
         zcs, ycs = d["vz"] + 6.0, (-20.0, 20.0)
     else:
         clamp = _piece("mk08_clamp", "MK-08c").solid.rotate(V(0, 0, 0), V(0, 0, 1), 180).translate(V(-hl / 2, 0, 0))
-        zcs, ycs = 6.0 + 3.0, (-15.0, 15.0)
+        zcs, ycs = 6.0 + 3.0, (-12.0, 12.0)         # fab: MK-08a's holes and MK-08c's taps (#349: +-15 -> +-12)
     R.swap("Cord clamp", clamp.translate(Th), "fab's clamp", pid=mk)
     scr = [MPT.screw("button", "M2", (hx - hl / 2 + SH.T, hy + yy, zbed + zcs), (-1, 0, 0), 4.0) for yy in ycs]
     R.add(f"Cord-clamp screws, 2 x M2 x 4 button head ({mk})", _comp(scr), C["ss_dark"], mk, "recoater", "recoater",
@@ -441,7 +449,8 @@ def motor_loop(hx, c, yr, z0):
     else:
         yc = P["deck_c"][1]
         fx, fy, fz = -88.0, yc + P["cube_in"] / 2 - 4, L["cube_c"] - 60
-        tgt = [V(x_f, yl, fz), V(x_f, fy - 60.0, fz), V(fx + 4.0, fy - 15.0, fz), V(fx + 4.0, fy, fz)]
+        fx, fz = fx + CUBE_FT_OFFSETS["motor"][0], fz + CUBE_FT_OFFSETS["motor"][1]
+        tgt = [V(x_f, yl, fz), V(x_f, fy - 60.0, fz), V(fx, fy - 15.0, fz), V(fx, fy, fz)]
     if t0.z - z_up < 2 * 5 * D_:                 # too little drop for two fixed bends: the upper leg at the tabs' z
         z_up = t0.z
         Rl = (z_up - z_low) / 2
