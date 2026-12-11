@@ -47,9 +47,16 @@ TRANSIT = {"expedite": 1, "super_expedite": 1, "standard": 2, "domestic_economy"
 QUOTED_ON, ORDER = date(2026, 12, 11), date(2026, 12, 14)
 # MK-22b is quoted as PR 364 redrew it (84 mm flange), so its hours come from PR 364's fab/out/hours.csv at 1a303249
 # (fab/hours.py on the new block), and SendCutSend's price, read for the old clamp block, is left out.
+# (Since the merge of 7f43d8c9, fab/out/hours.csv carries the same hours for it.)
 HOURS_OVERRIDE = {"MK-22b": dict(total_h="5.23", low_h="2.29", high_h="7.59",
                                  source="PR 364's fab/out/hours.csv at 1a303249 (the 84 mm flange)")}
 SCS_STALE = {"MK-22b": "SendCutSend's $385 was for the old clamp block (80 x 67.5 x 25), not PR 364's 84 mm flange"}
+# Pieces quoted again at the merged design (manifest batches 9a-9c) whose shape changed: SendCutSend's prices in
+# quotes/quotes.csv were read for the earlier shape, so they are left out (MK-09e changed only its quantity).
+RESHAPED = {"MK-02d", "MK-02e", "MK-02j", "MK-04", "MK-06a", "MK-06b", "MK-06c", "MK-08c", "MK-08d", "MK-08f",
+            "MK-09a", "MK-10a", "MK-10b", "MK-13", "MK-14", "MK-15c", "MK-20c", "MK-21c", "MK-25", "MK-28d"}
+for _p in RESHAPED:
+    SCS_STALE[_p] = "SendCutSend's price was read for the shape before PR 364's integration"
 # Pieces Xometry gave no instant price for, and why (filled in from the runs; see xometry-quotes.md).
 MACOR = ("Macor is not among Xometry's 62 CNC materials (no ceramic or glass; 'Other' covers metal and "
          "plastic only); uploaded in Q40-5948-6033, then removed from it so its aluminum price can't be ordered")
@@ -117,6 +124,8 @@ def calibrate(r: dict) -> tuple[dict, dict]:
 
 
 def load_results() -> dict:
+    """{pid: {batch: record}}: every quote a piece went up on. A piece quoted again after a design change (batches
+    9a-9c) has two; main() takes the one in the manifest's batch, which is the latest."""
     out = {}
     for f in sorted((X / "results").glob("*.json")):
         r = json.loads(f.read_text())
@@ -124,7 +133,7 @@ def load_results() -> dict:
         own = (r.get("own") or {}).get("parts") or {}
         for part, c in (r.get("qty1") or {}).items():
             pid = part.rsplit(".", 1)[0]
-            out[pid] = dict(quote=r["quote"], date=r["started_utc"][:10], q1=c,
+            out.setdefault(pid, {})[r["batch"]] = dict(quote=r["quote"], date=r["started_utc"][:10], q1=c,
                             qft1=(r.get("qty_ft1") or {}).get(part), cfg=(r.get("parts") or {}).get(part, {}),
                             drawing=(r.get("drawings") or {}).get(part), batch=r["batch"],
                             own=own.get(part) or {}, lab2key=lab2key, transit=transit)
@@ -336,7 +345,7 @@ def main() -> None:
         pid, qty = m["pid"], m["qty"]
         h = HOURS_OVERRIDE.get(pid) or hours.get(pid, {})
         fl = flat.get(pid, {})
-        r = res.get(pid)
+        r = (res.get(pid) or {}).get(m["batch"])
         sheet = m["process"] == "Sheet Metal"
         s1, sq, slead = scs_prices(pid, qty, sheet, qrows) if pid not in SCS_STALE else (None, None, "")
         exp_h = float(h.get("total_h") or 0)
@@ -349,7 +358,7 @@ def main() -> None:
             callout_roughness_uin=m["rough_uin"] or 125, callout_threads=m["threads"],
             callout_finish=m["finish"] or "as machined", in_house_h_low=h.get("low_h"), in_house_h_expected=h.get("total_h"),
             in_house_h_high=h.get("high_h"), in_house_usd_at_65=round(exp_h * RATE) if exp_h else None,
-            flat_study=fl.get("disposition", "not in the flat study (FT-1V)"), flat_study_route=fl.get("flat_route", ""),
+            flat_study=fl.get("disposition", "not in the flat study (new since it ran)"), flat_study_route=fl.get("flat_route", ""),
             flat_study_h_expected=fl.get("flat_expected_h", ""), need_by=str(NEED[m["state"]]),
             in_house_h_source=h.get("source", "fab/out/hours.csv"),
             sendcutsend_usd_qty1=s1, sendcutsend_usd_qty_ft1=sq, sendcutsend_arrives=slead,
@@ -418,9 +427,11 @@ def main() -> None:
             # is Xometry's standard tier.
             row["xometry_expedite_offered"] = bool((tiers.get("expedite") or {}).get("selectable"))
         ck = checks.get(pid)
-        if ck and ck["qty"] == qty and not row["xometry_expedite_offered"]:
+        if ck and ck["qty"] == qty and r and not row.get("xometry_expedite_offered") and pid not in RESHAPED:
             row.update(xometry_expedite_check_quote=ck["quote"], xometry_expedite_check_usd=ck["usd"],
                        xometry_expedite_check_lead_days=ck["lead_days"], xometry_expedite_check_own_arrives=ck["arrives"])
+        row["xometry_superseded_quotes"] = "; ".join(((res.get(pid) or {}).get(b) or {}).get("quote", b)
+                                                     for b in m.get("superseded") or [])
         rows.append(row)
     # make or buy
     for row in rows:
@@ -544,9 +555,14 @@ def main() -> None:
                                         **{f"xometry_{k}_usd": round(sum(r.get(f"xometry_ft1_{k}_usd") or 0 for r in q), 2)
                                            for k in ("least", "standard", "fastest")})
     quotes = []
+    latest = {m["pid"]: m["batch"] for m in man}
+    requoted = {m["pid"] for m in man if m.get("superseded")}
     for f in sorted((X / "results").glob("*.json")) + sorted((X / "checks").glob("*.json")):
         q = json.loads(f.read_text())
         on = {p: c for p, c in (q.get("qty1") or {}).items() if p.split(".")[0] not in NOT_PRICED}  # Macor: removed
+        pids = [p.split(".")[0] for p in on]
+        later = [p for p in pids if p in latest and (p in requoted if f.parent.name == "checks" else latest[p] != q["batch"])]
+        gone = [p for p in pids if p not in latest]
         c = next(iter(on.values()), {})
         arr = " / ".join(((c.get("options") or {}).get(k) or {}).get("arrives", "-") for k in LEADS)
         up = len(q.get("parts") or {})
@@ -558,7 +574,12 @@ def main() -> None:
                            (" (outside the US)" if (own.get(lab2key.get(k)) or {}).get("made") == "international" else "")
                            for k in LEADS)
         batch = q["batch"] + (" (check: a few pieces again, on a small quote)" if f.parent.name == "checks" else "")
-        quotes.append(dict(quote=q["quote"], batch=batch, n=len(on), date=q["started_utc"][:10],
+        n = str(len(on))
+        if later or gone:
+            notes = ([f"+{len(later)} since quoted again at the merged design"] if later else []) + \
+                    ([f"+{', '.join(gone)}, since dropped from the design"] if gone else [])
+            n = f"{len(on) - len(later) - len(gone)} ({'; '.join(notes)})"
+        quotes.append(dict(quote=q["quote"], batch=batch, n=n, date=q["started_utc"][:10],
                            config_s_each=each, arrives=arr, tiers=tiers))
     bl = blocks(rows, tot, quotes)
     (X / "tables.md").write_text("<!-- written by desktop-lpbf/analysis/outsourcing/xometry/fast_track_tables.py -->\n\n"
