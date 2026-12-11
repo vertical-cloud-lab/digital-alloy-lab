@@ -296,3 +296,29 @@ read_utc,site,url,title,status,note
 2026-12-11T16:43:54Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,currency set to US Dollar
 2026-12-11T16:44:11Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,p3-pico-4000c
 2026-12-11T16:44:21Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,"4824A price, US Dollar, with and without probes"
+2026-12-11T16:45:04Z,www.mouser.com,https://www.mouser.com/c/?q=2966171,Access to this page has been denied.,botcheck,Access Denied
+2026-12-11T16:45:21Z,www.newark.com,https://www.newark.com/search,Farnell | 403 Error,ok,p3-newark-2966171
+2026-12-11T16:45:28Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:45:33Z,www.bing.com,https://www.bing.com/search?q=Raspberry+Pi+HQ+Camera+SC1220+C-mount+in+stock,Raspberry Pi HQ Camera SC1220 C-mount in stock - Search,ok,bing: Raspberry Pi HQ Camera SC1220 C-mount in stock
+2026-12-11T16:45:42Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:45:46Z,www.bing.com,https://www.bing.com/search?q=Phoenix+Contact+2966171+PLC-RSC-24DC%2F21+price,Phoenix Contact 2966171 PLC-RSC-24DC/21 price - Search,ok,bing: Phoenix Contact 2966171 PLC-RSC-24DC/21 price
+2026-12-11T16:46:18Z,www.trustedparts.com,https://www.trustedparts.com/en/part/raspberry-pi/SC1220,SC1220 - Raspberry Pi - TrustedParts.com,ok,p3-tp-sc1220
+2026-12-11T16:46:38Z,www.trustedparts.com,https://www.trustedparts.com/en/search/2966171,2966171 Authorized Inventory | TrustedParts.com,ok,p3-tp-2966171
+2026-12-11T16:46:48Z,www.trustedparts.com,https://www.trustedparts.com/en/search/D4NS-2CF,D4NS-2CF Authorized Inventory | TrustedParts.com,ok,p3-tp-d4ns-2cf
+2026-12-11T16:46:58Z,www.trustedparts.com,https://www.trustedparts.com/en/search/D4DS-K1,D4DS-K1 Authorized Inventory | TrustedParts.com,ok,p3-tp-d4ds-k1
+2026-12-11T16:47:08Z,www.trustedparts.com,https://www.trustedparts.com/en/search/67L075,67L075 Authorized Inventory | TrustedParts.com,ok,p3-tp-67l075
+2026-12-11T16:47:18Z,www.trustedparts.com,https://www.trustedparts.com/en/search/SDR-240-24,SDR-240-24 Authorized Inventory | TrustedParts.com,ok,p3-tp-sdr-240-24
+2026-12-11T16:47:30Z,www.microcenter.com,https://www.microcenter.com/product/670327/raspberry-pi-hq-camera-for-raspberry-pi-4-123-megapixel-sony-imx477-sensor,Raspberry Pi HQ Camera for Raspberry Pi 4 - 12.3 megapixel Sony IMX477 sensor; 7.9mm diagonal image size; back-illuminated - Micro Center,ok,p3-mc-hqcam
+2026-12-11T16:48:32Z,www.adafruit.com,https://www.adafruit.com/product/4561,"Raspberry Pi High Quality HQ Camera [12MP] : Adafruit Industries, Unique & fun DIY electronics and kits",ok,p3-ada-hqcam
+2026-12-11T16:48:43Z,www.pishop.us,https://www.pishop.us/product/raspberry-pi-hq-camera/,Raspberry Pi HQ Camera CS - PiShop.us,ok,p3-pishop-hqcam
+2026-12-11T16:48:54Z,www.sparkfun.com,https://www.sparkfun.com/raspberry-pi-hq-camera.html,Page not found - SparkFun Electronics,ok,p3-sfe-hqcam
+2026-12-11T16:49:15Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:49:20Z,www.bing.com,https://www.bing.com/search?q=Raspberry+Pi+HQ+Camera+M12+SC0870+in+stock+price,Raspberry Pi HQ Camera M12 SC0870 in stock price - Search,ok,bing: Raspberry Pi HQ Camera M12 SC0870 in stock price
+2026-12-11T16:49:28Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:49:35Z,www.bing.com,https://www.bing.com/search?q=Arducam+IMX477+HQ+camera+C-mount+Raspberry+Pi+B0242+price,Arducam IMX477 HQ camera C-mount Raspberry Pi B0242 price - Search,ok,bing: Arducam IMX477 HQ camera C-mount Raspberry Pi B0242 price
+2026-12-11T16:49:43Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:49:48Z,www.bing.com,https://www.bing.com/search?q=sparkfun+Raspberry+Pi+HQ+Camera+SC1220,sparkfun Raspberry Pi HQ Camera SC1220 - Search,ok,bing: sparkfun Raspberry Pi HQ Camera SC1220
+2026-12-11T16:50:06Z,www.sparkfun.com,https://www.sparkfun.com/raspberry-pi-hq-camera-module.html,Raspberry Pi HQ Camera Module - SparkFun Electronics,ok,p3-sfe-hqcam2
+2026-12-11T16:50:16Z,www.pishop.us,https://www.pishop.us/product/raspberry-pi-hq-camera-m12/,Raspberry Pi High Quality Camera M12 Mount | SC0870,ok,p3-pishop-hqm12
+2026-12-11T16:50:27Z,www.canakit.com,https://www.canakit.com/raspberry-pi-hq-camera-m12.html,Raspberry Pi HQ Camera - M12 Mount,ok,p3-canakit-hqm12
+2026-12-11T16:50:39Z,www.arducam.com,https://www.arducam.com/b0242-arducam-imx477-hq-camera.html,Just a moment...,botcheck,Just a moment...

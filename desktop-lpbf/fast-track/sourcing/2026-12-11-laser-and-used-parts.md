@@ -1,7 +1,7 @@
 # FT-1's laser: a replacement for L1, and a re-check of every listed part (2026-12-11)
 
 Asked for in [PR 294, comment 7625374645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7625374645).
-All reads are from 2026-12-11, 15:31–16:40 UTC. They went through the lab Pi rig from
+All reads are from 2026-12-11, 15:31–16:51 UTC. They went through the lab Pi rig from
 `CLAUDE.md`: headed Chrome on the runner, its traffic tunnelled through a lab Pi, and `rig.sh check` showed the exit
 network as **AS6510, Brigham Young University**. Pages were opened, read and scrolled with ordinary navigation, clicks and
 typing. Nothing was signed in to, bid on, offered on, messaged, added to a cart or bought. When a site showed a bot check,
@@ -53,6 +53,14 @@ for lasers that run on 120 V, in `2026-12-11-120v-lasers.md`. Of the units here,
    - **L5b's seller is weak:** 97.9 % positive, and on eBay since 2022. The two best alternatives are in §5.2.
    - **G5's backup is now better backed:** the Teledyne 3190 already in G5's notes is $779 or Best Offer, and now lists
      a 2-year warranty and 60-day returns.
+
+   Of the new-part rows:
+   - **MON1's HQ camera (C/CS mount) is out of stock everywhere I read.** DigiKey gives a 26-week factory lead time.
+     The M12 version is in stock at about $50 (§5.2).
+   - **S5's key (D4DS-K1) is now in stock**, so its 15-week lead time no longer matters.
+   - **C5 can cost less than half as much:** Mean Well's own SDR-240-24 is $94.20 at Mouser, against $209 for the
+     Antaira unit on the row.
+   - The PicoScope 4824A is unchanged at US$2,999 and in stock.
 7. **Power:** nobody has posted floor-plan photos in the thread, so I haven't placed the machine. §6 gives the outlet
    each candidate needs, and `day0/README.md` §3 has a note that points here.
 
@@ -222,7 +230,11 @@ pages showed them. "Same" means the same as the row's previous read.
 | L9 | EKSMA 990-0820 beam dump | $376, "Out of stock" | same | 15:33 |
 | C1 | Dell Pro Tower QCT1250 (the "Dell tower"; named on PR 364's branch) | [dell.com](https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250): "Dell Price $1,010.00" (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD), "Get it free by Wednesday, Jan 6" to 84601; Core i7-14700, 32 GB, 1 TB at $2,482.00 by Dec 16. The Pro Tower has "three PCIe slots" | first read; $10 over the row's $1,000 high | 16:23 |
 | C3 | MCC 134 and MCC 118/128 HATs, Digilent | MCC 134 $153.00; MCC 118/128 $102.00–199.00; stock not shown | same | 15:33 |
-| C4, C5, S5, S6, MON1 | DigiKey parts | not read: DigiKey showed a Cloudflare check (§8) | - | 15:34 |
+| C4 | Phoenix Contact 2966171 relay, DigiKey | $16.61, 12,508 in stock (DigiKey's listing as TrustedParts.com relays it; digikey.com showed a bot check, §8) | same | 16:46 |
+| C5 | Antaira SDR-240-24, DigiKey marketplace | not re-read (bot check). Mean Well's own SDR-240-24 is $94.20 at Mouser, 2,744 in stock (TrustedParts.com) | cheaper part found (§5.2) | 16:47 |
+| S5 | Omron D4NS-2CF and D4DS-K1 key, DigiKey | $96.91, 354 in stock; key $13.93, **68 in stock** (TrustedParts.com) | the key is now in stock | 16:46 |
+| S6 | Sensata Airpax 67L075, DigiKey | $8.11, 1,361 in stock (TrustedParts.com) | same | 16:47 |
+| MON1 | Raspberry Pi HQ Camera SC1220 (C/CS mount), DigiKey | $50.00, **out of stock, factory lead time 26 weeks** (TrustedParts.com). Also out at PiShop.us ($55.00) and Adafruit; SparkFun $63.75 on backorder; Micro Center $55.99 in-store only, none in Utah | out of stock (§5.2) | 16:46–16:50 |
 | M1, M1b, M1c, M1d, M2 | Zaber stages | $3,213 / $2,923 / $2,871 / $3,004 / $3,025, "Lead Time: 1-5 Days". Banner: "Due to holidays, Zaber's lead times may be longer than advertised until Jan 4, 2027" | same | 15:34–15:35 |
 | M2b | Thorlabs MTS50/M-Z8 | $1,352.43, "Available Today" | same | 15:35 |
 | E1 | Saginaw SCE-16EL1208SSLP, Solutions Direct | $694.24 (list $830.73); stock not stated | same | 15:35 |
@@ -274,6 +286,24 @@ R15α with a PAC 1220A preamp:
   Valley CA (9,960 ratings, 99.9 %).
 
 A new R15α from MISTRAS would need a quote; no price is published.
+
+**MON1, the layer camera.** The C/CS-mount HQ Camera (SC1220) is out of stock at every store read, as on 2026-11-28.
+The two best alternatives:
+1. **The same sensor in the M12 version, in stock:** Raspberry Pi HQ Camera M12 (SC0870), $50.00 at
+   [PiShop.us](https://www.pishop.us/product/raspberry-pi-hq-camera-m12/) and $53.95 at
+   [CanaKit](https://www.canakit.com/raspberry-pi-hq-camera-m12.html), both "In Stock". It takes an M12 lens in place
+   of the 16 mm C-mount lens, so check the FESH1000 filter's mount in the CAD's MON1 before ordering (I didn't change
+   the CAD).
+2. **The same part on backorder:** SparkFun SEN-16760, $63.75, "Backorder"
+   ([SparkFun](https://www.sparkfun.com/raspberry-pi-hq-camera-module.html)), or DigiKey at $50.00 with its 26-week
+   factory lead time. Neither page gives a restock date.
+
+Arducam's IMX477 C-mount board (B0242) would be a third option, but arducam.com showed a Cloudflare check (§8).
+
+**C5, the 24 V DIN-rail supply.** The row's Antaira SDR-240-24 ($209.00, DigiKey marketplace) was chosen because
+DigiKey had no Mean Well SDR-240-24. TrustedParts.com shows Mean Well's own SDR-240-24 at **Mouser for $94.20,
+2,744 in stock** (709-SDR240-24), and at Newark for $109.85, 89 in stock. Both are authorized distributors, but I
+read them only through TrustedParts, because mouser.com and newark.com showed bot checks.
 
 **L3 and L4 alternatives** (the sellers are strong, so for comparison only):
 - L3, the hurrySCAN 25:
@@ -361,7 +391,10 @@ does its QBH connector need on the head side, and is any warranty possible?
 
 | Site | What it showed | What I did |
 |---|---|---|
-| DigiKey | Cloudflare "Just a moment..." | one screenshot; C4, C5, S5, S6 and MON1 not re-read |
+| DigiKey | Cloudflare "Just a moment..." | one screenshot. At 16:46 I read C4, S5, S6 and MON1 through TrustedParts.com (ECIA's stock search), which shows DigiKey's part numbers, prices and stock without opening digikey.com. C5's Antaira listing is DigiKey-only, so it wasn't re-read |
+| Mouser | "Access Denied" | one screenshot (16:45); left |
+| Newark | "Access Denied (Error 403)": "our security software has identified something in this session" | one screenshot (16:45); left |
+| arducam.com | Cloudflare "Just a moment..." | one screenshot (16:50); left |
 | Raptor Supplies | Cloudflare "Just a moment..." | one screenshot; G3b not re-read |
 | EquipNet | Cloudflare "Just a moment..." | one screenshot; left |
 | ebay.com | "Something went wrong on our end" on every item page (an error, not a challenge) | read the same item numbers on ebay.ca. Its search hides US sellers who don't ship to Canada, so I found those through Google `site:ebay.com` searches |
@@ -390,6 +423,8 @@ written on it.
     CAE's YLR-500-WC (no price; not ranked, §3) and an ended YLR-400-SM-EOS (§4).
   - Laser Resale's "Fiber Lasers" category, all 26 listings ("Show All"): none is a 400–500 W single-mode laser.
     The ranked Laser Resale units are filed under other categories and came from `site:laserresale.com` searches.
+- Fourth pass, parts (16:44–16:51): the PicoScope page with its currency set to US Dollar; TrustedParts.com for C4,
+  C5, S5, S6 and MON1; the HQ camera at Micro Center, Adafruit, PiShop.us, SparkFun and CanaKit; 5 Bing searches.
 - 4 LabX searches. Page 1 of each had no 400–500 W single-mode fiber laser. Of the 174 results for "fiber laser", I
   read the 22 in its "Lasers / Laser Systems" category on the third pass: none above 200 W.
 - OCO Industrial, Aucto, Equipt, Surplus Record, Machinio, Artisan, Bid on Equipment, GovDeals, AllSurplus, Laser
