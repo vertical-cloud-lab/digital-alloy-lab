@@ -99,7 +99,7 @@ def panel(ov):
     d = ImageDraw.Draw(im)
     x0, y = 24, 22
     bw = PW - 2 * x0
-    d.text((x0, y), "DESKTOP LPBF FAST TRACK, VERSION 2", font=font(15, True), fill=MUTED)
+    d.text((x0, y), "DESKTOP LPBF FAST TRACK, VERSION 2.1", font=font(15, True), fill=MUTED)
     y += 30
     for ln in wrap(d, ov.get("state") or "", font(19, True), bw)[:3]:
         d.text((x0, y), ln, font=font(19, True), fill=INK)
@@ -184,15 +184,15 @@ def panel(ov):
                 break
             d.text((x0, y), l2, font=font(14), fill=INK)
             y += 19
-    yb = H - 104
-    if ov.get("speed"):
-        for ln in wrap(d, ov["speed"], font(14, True), bw)[:2]:
-            d.text((x0, yb), ln, font=font(14, True), fill="#ffd27a")
-            yb += 19
-    if ov.get("scan"):
-        for ln in wrap(d, "scan vectors: " + ov["scan"], font(11), bw)[:2]:
-            d.text((x0, yb), ln, font=font(11), fill=MUTED)
-            yb += 15
+    sp = wrap(d, ov["speed"], font(14, True), bw)[:2] if ov.get("speed") else []
+    sc = wrap(d, "scan vectors: " + ov["scan"], font(11), bw)[:3] if ov.get("scan") else []
+    yb = min(H - 104, H - 46 - 19 * len(sp) - 15 * len(sc))   # a third scan line moves the block up, clear of the note
+    for ln in sp:
+        d.text((x0, yb), ln, font=font(14, True), fill="#ffd27a")
+        yb += 19
+    for ln in sc:
+        d.text((x0, yb), ln, font=font(11), fill=MUTED)
+        yb += 15
     d.text((x0, H - 42), "Mock schedule (orders/): lead times, not real orders", font=font(11), fill=MUTED)
     d.text((x0, H - 24), "Model: PR 294 + #357 #359 #362 #361 #356 #360 merged", font=font(11), fill=MUTED)
     return im

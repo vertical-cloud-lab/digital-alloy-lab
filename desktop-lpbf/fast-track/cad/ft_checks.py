@@ -17,6 +17,8 @@
 7. Gas: the enclosure's gas volume measured from the model, the purge it implies, and the air temperature rise.
 
 Run:  python desktop-lpbf/fast-track/cad/ft_checks.py     # writes out/checks.json and out/checks.md
+      python desktop-lpbf/fast-track/cad/ft_checks.py FT-1V && python desktop-lpbf/fast-track/cad/ft_checks.py merge
+                                                          # one state again (#363), into the full run's outputs
 """
 from __future__ import annotations
 
@@ -1028,6 +1030,17 @@ def main():
         (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
         write_md(res)
         print(f"redid the bed swap and the tube removal in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
+    if only == ["merge"]:                       # #363: a partial run's states (python ft_checks.py FT-1V) into the full run
+        res = json.loads((OUT / "checks.json").read_text())
+        part = json.loads((OUT / "checks-partial.json").read_text())
+        for k, v in part["states"].items():
+            res["states"].setdefault(k, {}).update(v)
+        for k, v in part.get("gas_vacuum", {}).items():
+            res.setdefault("gas_vacuum", {})[k] = v
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"merged {', '.join(part['states'])} from out/checks-partial.json into out/checks.json, out/checks.md")
         return
     if only == ["apertures"]:                   # #348: redo the apertures and field limits (they need no parts)
         res = json.loads((OUT / "checks.json").read_text())
