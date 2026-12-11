@@ -63,7 +63,7 @@
     {
      "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
      "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
-     "volume_mm3": 1137.2,
+     "volume_mm3": 1321.1,
      "why": "screws threaded into the T-nuts"
     },
     {
@@ -210,7 +210,7 @@
     {
      "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
      "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
-     "volume_mm3": 1137.2,
+     "volume_mm3": 1321.1,
      "why": "screws threaded into the T-nuts"
     },
     {
@@ -697,7 +697,7 @@
    }
   },
   "FT-0": {
-   "n_parts": 438,
+   "n_parts": 439,
    "clashes": [
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -758,7 +758,7 @@
     {
      "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
      "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
-     "volume_mm3": 1137.2,
+     "volume_mm3": 1321.1,
      "why": "screws threaded into the T-nuts"
     },
     {
@@ -886,12 +886,6 @@
      "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
      "volume_mm3": 30.0,
      "why": "leads leave the cartridges"
-    },
-    {
-     "a": "Well-block heater and TC leads",
-     "b": "IP68 cable glands M20, back wall (well-block leads)",
-     "volume_mm3": 116.5,
-     "why": "leads through the gland"
     },
     {
      "a": "Lead terminal block, 6-way pluggable",
@@ -1108,6 +1102,12 @@
      "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
      "volume_mm3": 282.4,
      "why": "bodies of one part"
+    },
+    {
+     "a": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 16.1,
+     "why": "leads through the gland"
     },
     {
      "a": "SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",
@@ -1387,7 +1387,7 @@
    }
   },
   "FT-1": {
-   "n_parts": 528,
+   "n_parts": 530,
    "clashes": [
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -1448,7 +1448,7 @@
     {
      "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
      "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
-     "volume_mm3": 1137.2,
+     "volume_mm3": 1321.1,
      "why": "screws threaded into the T-nuts"
     },
     {
@@ -1572,6 +1572,12 @@
      "why": "screws"
     },
     {
+     "a": "Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 0.7,
+     "why": "leads leave the cartridges"
+    },
+    {
      "a": "Heater plate 112 x 51 x 24 (MK-25)",
      "b": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
      "volume_mm3": 3.0,
@@ -1608,15 +1614,15 @@
      "why": "3/8 in. stub bonded in the collector's end port"
     },
     {
-     "a": "Well-block heater and TC leads (T3)",
-     "b": "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
-     "volume_mm3": 148.0,
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 92.4,
      "why": "leads from the heaters"
     },
     {
-     "a": "Well-block heater and TC leads (T3)",
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "IP68 cable glands M20, back wall (well-block leads)",
-     "volume_mm3": 113.1,
+     "volume_mm3": 134.2,
      "why": "leads through the gland"
     },
     {
@@ -1918,6 +1924,12 @@
      "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
      "volume_mm3": 282.4,
      "why": "bodies of one part"
+    },
+    {
+     "a": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 8.7,
+     "why": "leads through the gland"
     },
     {
      "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
@@ -2675,7 +2687,7 @@
    }
   },
   "FT-1V": {
-   "n_parts": 545,
+   "n_parts": 547,
    "clashes": [
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -2731,7 +2743,7 @@
     {
      "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
      "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
-     "volume_mm3": 1137.2,
+     "volume_mm3": 1321.1,
      "why": "screws threaded into the T-nuts"
     },
     {
@@ -2915,6 +2927,12 @@
      "why": "screws"
     },
     {
+     "a": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 0.7,
+     "why": "leads leave the cartridges"
+    },
+    {
      "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
      "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
      "volume_mm3": 30.0,
@@ -2943,6 +2961,12 @@
      "b": "FT-1V exhaust feedthrough: KF25 centering ring: o ring",
      "volume_mm3": 1165.3,
      "why": "KF joints, threads and bodies of one part"
+    },
+    {
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the cube's feedthrough",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 195.3,
+     "why": "leads from the heaters"
     },
     {
      "a": "Zaber X-LSM100B-E03 recoater stage",
@@ -4029,7 +4053,7 @@
    }
   },
   "FT-1 (Thorlabs piston)": {
-   "n_parts": 523,
+   "n_parts": 525,
    "clashes": [
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -4090,7 +4114,7 @@
     {
      "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
      "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
-     "volume_mm3": 1137.2,
+     "volume_mm3": 1321.1,
      "why": "screws threaded into the T-nuts"
     },
     {
@@ -4214,6 +4238,12 @@
      "why": "screws"
     },
     {
+     "a": "Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 0.7,
+     "why": "leads leave the cartridges"
+    },
+    {
      "a": "Heater plate 112 x 51 x 24 (MK-25)",
      "b": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
      "volume_mm3": 3.0,
@@ -4250,15 +4280,15 @@
      "why": "3/8 in. stub bonded in the collector's end port"
     },
     {
-     "a": "Well-block heater and TC leads (T3)",
-     "b": "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
-     "volume_mm3": 148.0,
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 92.4,
      "why": "leads from the heaters"
     },
     {
-     "a": "Well-block heater and TC leads (T3)",
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "IP68 cable glands M20, back wall (well-block leads)",
-     "volume_mm3": 113.1,
+     "volume_mm3": 134.2,
      "why": "leads through the gland"
     },
     {
@@ -4554,6 +4584,12 @@
      "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
      "volume_mm3": 282.4,
      "why": "bodies of one part"
+    },
+    {
+     "a": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 8.7,
+     "why": "leads through the gland"
     },
     {
      "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
@@ -4893,7 +4929,7 @@
    }
   },
   "FT-1 (bed d40)": {
-   "n_parts": 521,
+   "n_parts": 523,
    "clashes": [
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -4954,7 +4990,7 @@
     {
      "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
      "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
-     "volume_mm3": 1137.2,
+     "volume_mm3": 1321.1,
      "why": "screws threaded into the T-nuts"
     },
     {
@@ -5078,15 +5114,27 @@
      "why": "screws"
     },
     {
+     "a": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 0.8,
+     "why": "leads leave the cartridges"
+    },
+    {
      "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
      "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
      "volume_mm3": 30.0,
      "why": "leads leave the cartridges"
     },
     {
-     "a": "Well-block heater and TC leads",
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 194.5,
+     "why": "leads from the heaters"
+    },
+    {
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "IP68 cable glands M20, back wall (well-block leads)",
-     "volume_mm3": 116.5,
+     "volume_mm3": 128.2,
      "why": "leads through the gland"
     },
     {
@@ -5388,6 +5436,12 @@
      "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
      "volume_mm3": 282.4,
      "why": "bodies of one part"
+    },
+    {
+     "a": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 16.1,
+     "why": "leads through the gland"
     },
     {
      "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
@@ -5970,7 +6024,7 @@
    }
   },
   "FT-1 (bed d25)": {
-   "n_parts": 523,
+   "n_parts": 525,
    "clashes": [
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -6031,7 +6085,7 @@
     {
      "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
      "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
-     "volume_mm3": 1137.2,
+     "volume_mm3": 1321.1,
      "why": "screws threaded into the T-nuts"
     },
     {
@@ -6155,9 +6209,21 @@
      "why": "screws"
     },
     {
-     "a": "Well-block heater and TC leads",
+     "a": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 0.8,
+     "why": "leads leave the cartridges"
+    },
+    {
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 194.5,
+     "why": "leads from the heaters"
+    },
+    {
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "IP68 cable glands M20, back wall (well-block leads)",
-     "volume_mm3": 116.5,
+     "volume_mm3": 128.2,
      "why": "leads through the gland"
     },
     {
@@ -6471,6 +6537,12 @@
      "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
      "volume_mm3": 282.4,
      "why": "bodies of one part"
+    },
+    {
+     "a": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 16.1,
+     "why": "leads through the gland"
     },
     {
      "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
@@ -6873,7 +6945,7 @@
     "bench_blocked_in_place": 4,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 27
+    "seconds": 26
    },
    "bends": [
     {
@@ -7374,8 +7446,8 @@
      "role": "nut",
      "af_mm": 20.64,
      "status": "combination wrench",
-     "combination_free_deg": 60.0,
-     "stubby_free_deg": 55.0,
+     "combination_free_deg": 65.0,
+     "stubby_free_deg": 60.0,
      "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01)",
      "note": "-"
     },
@@ -8145,7 +8217,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 37
+    "seconds": 46
    },
    "bends": [
     {
@@ -8655,7 +8727,7 @@
      "af_mm": 17.46,
      "status": "stubby only",
      "combination_free_deg": 0.0,
-     "stubby_free_deg": 55.0,
+     "stubby_free_deg": 50.0,
      "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01)",
      "note": "-"
     },
@@ -8698,9 +8770,9 @@
      "role": "backup",
      "af_mm": 20.64,
      "status": "combination wrench",
-     "combination_free_deg": 40.0,
-     "stubby_free_deg": 40.0,
-     "blockers": "Well-block heater and TC leads (T3), Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "combination_free_deg": 15.0,
+     "stubby_free_deg": 15.0,
+     "blockers": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland, Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
      "note": "-"
     },
     {
@@ -9557,7 +9629,7 @@
     "bench_blocked_in_place": 4,
     "by_hand": 11,
     "by_hand_blocked": 0,
-    "seconds": 47
+    "seconds": 42
    },
    "bends": [
     {
@@ -10846,7 +10918,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 43
+    "seconds": 41
    },
    "bends": [
     {
@@ -12219,7 +12291,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 31
+    "seconds": 35
    },
    "bends": [
     {

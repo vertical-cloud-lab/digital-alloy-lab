@@ -14,12 +14,12 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 |---|---:|---:|---:|---:|---|
 | S1 | 142 | 6 | 18 | 0 | - |
 | S2 | 228 | 6 | 46 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 21.76, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
-| FT-0 | 438 | 6 | 101 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 528 | 6 | 131 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 545 | 5 | 156 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 523 | 6 | 129 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 521 | 6 | 124 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 523 | 6 | 125 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
+| FT-0 | 439 | 6 | 101 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 530 | 6 | 133 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 547 | 5 | 158 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 525 | 6 | 131 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 523 | 6 | 127 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 525 | 6 | 128 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
 
 **S1 clashes:**
 
@@ -124,7 +124,7 @@ Designed contacts (FT-1):
 | Gantry uprights | Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws | 1185.4 | M12 into the post's end tap |
 | Gantry braces: a diagonal per side, two knee braces at the back | Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8) | 1104.1 | M8 into the braces' end taps (80/20 30-7059) |
 | Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8) | Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2) | 1187.5 | screws threaded into the T-nuts |
-| Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4) | Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2) | 1137.2 | screws threaded into the T-nuts |
+| Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4) | Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2) | 1321.1 | screws threaded into the T-nuts |
 | Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10) | Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10) | 8370.3 | screws threaded into the T-nuts |
 | SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos) | LINOS F-Theta-Ronar f = 254 mm (datasheet drawing) | 5913.7 | lens nose screwed into the head (M85 x 1) |
 | hurrySCAN push-ins: water in and out, air | Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | 32.2 | plugs and tubes on the head's sockets and push-ins |
@@ -145,14 +145,15 @@ Designed contacts (FT-1):
 | Concealed hinges SCE-3918SS (2) | Concealed hinges' screws (4) | 1537.8 | L-pins and screws in the hinges |
 | Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends) | Stud nuts, 3/8-16 (2) | 1.3 | nut on the stud |
 | Window retaining flange (MK-02) | Window-stack screws, M3 x 12 flat head, flush (8) | 205.6 | screws |
+| Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3) | Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices | 0.7 | leads leave the cartridges |
 | Heater plate 112 x 51 x 24 (MK-25) | Dowel pins Ø4 x 8, heater plate to substrate (2) | 3.0 | pins pressed in the heater plate |
 | Heater plate 112 x 51 x 24 (MK-25) | Substrate screws, M3 x 25 socket head from below (4) | 93.9 | screw heads in their counterbores |
 | Heater plate 112 x 51 x 24 (MK-25) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 2.8 | heaters in their holes |
 | Plate heaters, 4 x Ø6 x 20, 50 W (T3) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 60.0 | leads leave the cartridges |
 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) | Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c | 2.2 | 3/8 in. stub bonded in the collector's end port |
 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) | Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c | 2.2 | 3/8 in. stub bonded in the collector's end port |
-| Well-block heater and TC leads (T3) | Well-block heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 148.0 | leads from the heaters |
-| Well-block heater and TC leads (T3) | IP68 cable glands M20, back wall (well-block leads) | 113.1 | leads through the gland |
+| Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland | Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices | 92.4 | leads from the heaters |
+| Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland | IP68 cable glands M20, back wall (well-block leads) | 134.2 | leads through the gland |
 | Piston rod (MK-06) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 14.7 | leads down the rod's bore |
 | Zaber X-LSM150B-E03 recoater stage | X-LSM carriage | 25.7 | the stage's own carriage |
 | Zaber X-LSM150B-E03 recoater stage | Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED | 681.5 | knob and connectors in the controller housing |
@@ -203,6 +204,7 @@ Designed contacts (FT-1):
 | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay | 219.2 | bodies of one part |
 | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay | 1987.1 | bodies of one part |
 | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): sensor housing | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings | 282.4 | bodies of one part |
+| Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland | IP68 cable glands M20, back wall (well-block leads) | 8.7 | leads through the gland |
 | Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED | Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101) | 267.2 | plug on the stage's connector |
 | Zaber X-VSR20A knob, M8 receptacles, terminal block, LED | X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset | 324.0 | plug on the stage's 'next' receptacle |
 | SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel] | SOLO SL4848-VR-D, zone 1 (plate) (door) [display] | 320.0 | one bought part's own bodies (#352) |
@@ -687,7 +689,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 
 | part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers | note |
 |---|---|---|---|---|---|---|---|---|
-| Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 55.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) | - |
+| Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 50.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) | - |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | crowfoot | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights | 7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg |
 
