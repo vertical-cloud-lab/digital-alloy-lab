@@ -23,6 +23,7 @@ state (S2 has the box but no gas; FT-0, FT-1 with each bed, FT-1V).
 | [`gv_clip.py`](gv_clip.py) | The before-and-after clip of #363's child 4: each rebuilt part as drawn at a base commit beside today's, under one camera ([unlisted on YouTube](https://youtu.be/lU4IdGDgd_Y)) |
 | [`gv_fit_25gx.py`](gv_fit_25gx.py) | The 25GX (grade C) fitted to its one public photo: a pinhole camera on the silhouette (IoU 0.879), and four marked points' errors ([`out/fit_25gx.json`](out/fit_25gx.json)); the photo stays in `/tmp` |
 | [`gv_fit_35306.py`](gv_fit_35306.py) | The Justrite 35306 stand (members grade C) fitted to the brochure's photo: silhouette IoU 0.872, six corners' errors, the panel measured in the photo ([`out/fit_35306.json`](out/fit_35306.json)); the photo stays in `/tmp` |
+| [`gv_fit_header.py`](gv_fit_header.py) | The Harris header (valves grade C) against the catalog photo its valves were scaled from: silhouette IoU 0.815 and six points' errors ([`out/fit_header.json`](out/fit_header.json)); the photo stays in `/tmp` |
 | [`gv_clip_supply.py`](gv_clip_supply.py) | The before-and-after clip of #363's child 3: the argon supply (FT-1 and FT-0 wide, then the valve, header, stand and the panel's two hose connections) as drawn at a base commit beside today's, under one camera ([unlisted on YouTube](https://youtu.be/7uw-TsY7bZE)) |
 
 ## Running it
@@ -44,6 +45,7 @@ xvfb-run -a python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_clip.py --ou
 xvfb-run -a python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_clip_supply.py --out /tmp/gv-clip3   # -> gv_clip_supply.mp4
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_fit_25gx.py      # after fetch_vendor.py --only argon -> out/fit_25gx.json
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_fit_35306.py     # after fetch_vendor.py --only argon -> out/fit_35306.json
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_fit_header.py    # after fetch_vendor.py --only argon -> out/fit_header.json
 ```
 
 ## Licenses

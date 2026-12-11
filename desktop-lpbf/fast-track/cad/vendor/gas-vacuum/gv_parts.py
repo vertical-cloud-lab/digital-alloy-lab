@@ -1262,7 +1262,11 @@ src("harris_200", vendor="Harris (Lincoln Electric)", pn="9103310 header (2 cyli
          "(610) end to end, stainless-braided PTFE, CGA 580 both ends, check valve at the cylinder end; bend radius not "
          "published (76 assumed; laid at 76). Bracket 9103308 (p. 26 photo, 90 deg adjustable, black): scaled by its "
          "U-bolt for 1/2 in. pipe (1/4-20, 28.6 between the legs) and 7/16 in. nuts, so +-20 %: wall leg 102 x 38 x 4.8 "
-         "with two Ø8.8 holes, a slotted leg under the pipe, the pipe's axis 50 out from the wall. Harris publishes no "
+         "with two Ø8.8 holes, a slotted leg under the pipe, the pipe's axis 50 out from the wall. Checked against the "
+         "p. 22 photo it was scaled from (gv_fit_header.py, out/fit_header.json; the left two stations): silhouette "
+         "IoU 0.815; the handwheels' tops and the pipe's axis within 3.5 px (2.5 mm), the CGA 580 inlets and the "
+         "outlet nut 13-19 px (9-13 mm) off, where the drawn blocks are wider than the stems and the flat handwheels "
+         "pull the camera's tilt. Harris publishes no "
          "drawing of the valve or the bracket (photos only), so they stay C. To lift them to B: measure them on arrival "
          "(the valve's CGA 580 height over the pipe, the bracket's legs and holes).", license="no CAD")
 
