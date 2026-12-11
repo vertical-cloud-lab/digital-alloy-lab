@@ -441,8 +441,9 @@ Signing in ([`sign_in()` in `onshape_ui.py`](https://github.com/vertical-cloud-l
   byu-vcl's `onshape_ui.py` has the techniques that worked.
 - **Keep sessions short.** Do only what the request needs. Onshape's terms forbid automated
   access (§4(a)(ix)), so use the REST API whenever it can do the job.
-- **Only open Onshape in the tunnelled browser.** The tunnel relays everything the browser
-  loads, so any other site would reach the Pi's network too.
+- **Only open Onshape in the tunnelled browser,** or Xometry (see the Xometry section). The
+  tunnel relays everything the browser loads, so any other site would reach the Pi's network
+  too.
 - **Clean up every time:** sign out from Onshape's user menu (*Sign out*). The redirect
   lags by a few seconds: wait about 5 s before checking that `/documents` sends you to
   `/signin`, or check that `/api/v6/users/sessioninfo` returns 204. Then run `rig.sh stop`,
@@ -457,7 +458,16 @@ Signing in ([`sign_in()` in `onshape_ui.py`](https://github.com/vertical-cloud-l
 Sterling's Xometry login, made 2026-12-11 for quoting the desktop LPBF's made parts
 (`desktop-lpbf/fast-track/fab/`, `desktop-lpbf/analysis/outsourcing/`). Sign in at
 `https://www.xometry.com/quoting/home/` through `login.xometry.com` (email first, then
-password), in a headless browser under `/tmp`.
+password).
+
+**Use the Onshape rig, not a plain browser on the runner.** From GitHub's network, Xometry's
+login page shows a Cloudflare Turnstile check that never clears, and headed Chrome gets Vercel's
+"Failed to verify your browser" (issue 367, PR 368). Through the CubXL Pi's tunnel (`rig.sh
+start`, then `rig.sh check` should report AS6510, Brigham Young University), plain Playwright
+clicks and typing over CDP signed in with no check in 11 s, and quoted three pieces in 17 min
+(PR 369, quote Q99-3073-1666). The script and its notes are in
+`desktop-lpbf/analysis/outsourcing/xometry/`. Sign out afterwards, then run `rig.sh stop` in a
+Bash call of its own.
 
 - **Quotes only.** Upload STEP files, pick process, material, finish and quantity, and read
   the price, lead time and DFM notes. Save each quote's number, date, settings and price in
@@ -467,8 +477,14 @@ password), in a headless browser under `/tmp`.
   terms. Ordering at BYU goes through Sterling (ME Orders); hand him the quote link.
 - **Upload only geometry already public in this repo.** Xometry is a marketplace, and its
   suppliers see the files.
-- **If it asks for an emailed code, stop.** The code goes to Sterling's inbox; say in the
-  thread that the sign-in needs him, and never ask anyone to post a code here.
+- **If a bot check or an emailed code appears, stop.** That covers Turnstile, the Vercel
+  checkpoint and any captcha: don't click the check, simulate human-like movement, use stealth
+  plugins or solvers, or retry in a loop. Take one screenshot (never of a filled-in form), say
+  in the thread that the sign-in needs Sterling, and never ask anyone to post a code here.
+- **Attach each piece's drawing and check what Xometry reads from it.** It reads material and
+  finish correctly but miscounts threads (it counted clearance holes as threads). Set the
+  tolerance and roughness callouts yourself. Leave the export-control question at its default,
+  "No" (EAR99): the parts are public here.
 - Never print either value. Don't change account settings, accept new terms, or opt in to
   marketing email (the account is opted out).
 
