@@ -10,8 +10,8 @@ hands its part list to `mp_model.upgrade()`, which swaps them in, in every state
 the checks still find it.
 
 [`FIDELITY.md`](FIDELITY.md) grades every part (A vendor CAD, B dimensioned drawing, C scaled photos, D envelope, and
-M for a made part drawn from `fab/parts.py`), with the source, the date it was read, and how each D resumes. One part
-is still D: the heater and TC lead bundle, whose wire and thermocouples (parts.csv H3) are not chosen yet.
+M for a made part drawn from `fab/parts.py`), with the source, the date it was read, and how each D resumes. None is
+still D: the heater and TC lead bundle, the last, is drawn as its wires (`mp_leads.py`).
 
 | File | What it is |
 |---|---|
@@ -20,10 +20,10 @@ is still D: the heater and TC lead bundle, whose wire and thermocouples (parts.c
 | [`mp_zaber.py`](mp_zaber.py) | the stages rebuilt from `derived/*.json` (fixed body, carriage or platform, knob, M8 receptacles, terminal block, LED), the M8 plugs, and cables swept along tangent arcs |
 | [`mp_sheet.py`](mp_sheet.py) | the hoppers folded from fab's flat patterns at r = t, K 0.44, with their rivets and screw holes |
 | [`mp_parts.py`](mp_parts.py) | the QFF-130DHVZ-12290 vibration motor, cartridge heaters with leads, AS568 O-rings, ISO 7380 and 4762 screws |
-| [`mp_model.py`](mp_model.py) | `upgrade(parts, state, ...)`: the swap, the cable routes, the designed contacts (`JOINTS`, added to `ft_checks.py`'s) |
+| [`mp_model.py`](mp_model.py) | `upgrade(parts, state, ...)`: the swap, the cable routes, the plate cartridges' and plate TC's leads down the rod (`_plate_leads`), the designed contacts (`JOINTS`, added to `ft_checks.py`'s) |
 | [`mp_checks.py`](mp_checks.py) → [`out/mp_checks.md`](out/mp_checks.md), [`out/mp_checks.json`](out/mp_checks.json) | fasteners against the holes they go in (Zaber's STEP on one side, fab's hole tables on the other), the cables' bends over the recoater's travel, screw lengths against their threads, and fab's hopper before and after the fixes below |
 | [`mp_render.py`](mp_render.py) → [`img/`](img/) | before and after stills of each part, and the recoater over its travel (GIF) |
-| [`mp_leads.py`](mp_leads.py) | the well block's leads as wires (#363 child 8): each cartridge's two leads whole to their BS18-C splices, M16878/4 18 AWG extensions to the back wall's gland or the cube's feedthrough, the block TC beyond its hole, the AS21919 loop clamp on its standoff; bend radii and spare lead in `LAST` |
+| [`mp_leads.py`](mp_leads.py) | the well block's leads as wires (#363 child 8): each cartridge's two leads whole to their BS18-C splices, M16878/4 18 AWG extensions to the back wall's gland or into the cube's feedthrough 2 (FT-1V; the block TC's lead into feedthrough 1), the block TC beyond its hole, the AS21919 loop clamp on its standoff; bend radii and spare lead in `LAST` |
 | [`fit_leads.py`](fit_leads.py) | the KT-CP0013 leads' diameters and sleeve length scaled off LulzBot's photo (fetched to `/tmp/mp-photos`, sha256-checked, not committed) |
 | [`mp_leads_check.py`](mp_leads_check.py) | the bundle's own solids against each other (`ft_checks.py` counts the bundle as one joint) |
 | [`mp_leads_clip.py`](mp_leads_clip.py) | the before-and-after clip of the leads (FT-1 Ø40, FT-1V) and the front knee brace |
@@ -75,8 +75,10 @@ longer.
     (1/2 in. bore, Ø28.6 x 10.3, #8-32), drawn with its clamp screw.
 11. **The X-VSR20A's base has M6 holes at three corners of its 50 mm square only** (STEP): MK-15b's fourth tap gets
     no screw. Left as is: three M6 hold the stage.
-12. **In FT-1V the stage cables share the KF-25 feedthrough with the heater and TC leads**: the cables keep 6 mm off
-    the leads' bundle.
+12. **In FT-1V the stage cables share KF-25 feedthrough 1 with the block TC's lead** (4 + 2 + 2 of its 9 pins); the
+    eight heater wires go to feedthrough 2 (#363's integration: all sixteen conductors had been on feedthrough 1). The
+    M8 cordset, the motor cable, the TC's lead and the heater wires run on into the feedthroughs' vacuum-side plugs
+    (they had stopped at the back plate's inner face, 40 mm short).
 13. **At the end of a 15 mm build the T3 heater plate ran into its overflow cup.** The plate's underside goes 4 mm
     below the block's, and its +x end met MK-30's inner wall 0.7 mm deep (125 mm³). `out/checks.md` before #349
     already counted one clash at pz -15, with nothing changed for it. MK-25 now has a 1.5 x 5 relief along that
