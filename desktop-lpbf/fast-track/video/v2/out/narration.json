@@ -5,14 +5,14 @@
   "seconds": 37.29
  },
  "1": {
-  "text": "S1, the optics bench, starts on December 21. Its boxes are unpacked, and the parts go in in the reverse of the order the finished stage comes apart, each along a path checked every two millimeters against what is already there. A part with no clear path fades in, and the panel says what holds it. Then the guide laser traces the scanner's field on the target. S1's checks are done on December 28.",
-  "spoken": "S one, the optics bench, starts on December 21. Its boxes are unpacked, and the parts go in in the reverse of the order the finished stage comes apart, each along a path checked every two millimeters against what is already there. A part with no clear path fades in, and the panel says what holds it. Then the guide laser traces the scanner's field on the target. S one's checks are done on December 28.",
-  "seconds": 25.02
+  "text": "S1, the optics bench, starts on December 21. Its boxes are unpacked, and each part goes in along a path checked every two millimeters against what is already there. A part with no clear path fades in, and the panel says what blocks it. Then the guide laser traces the scanner's field on the target. S1's checks are done on December 28.",
+  "spoken": "S one, the optics bench, starts on December 21. Its boxes are unpacked, and each part goes in along a path checked every two millimeters against what is already there. A part with no clear path fades in, and the panel says what blocks it. Then the guide laser traces the scanner's field on the target. S one's checks are done on December 28.",
+  "seconds": 22.19
  },
  "2": {
-  "text": "S2 closes a stainless box round the beam: the window stack, the beam tube and the interlocks. Then four hundred watts goes through the window into the water-cooled dump, with the box interlocked. Full power into the dump on January 7, or January 28 in the late case.",
-  "spoken": "S two closes a stainless box round the beam: the window stack, the beam tube and the interlocks. Then four hundred watts goes through the window into the water-cooled dump, with the box interlocked. Full power into the dump on January 7, or January 28 in the late case.",
-  "seconds": 17.41
+  "text": "S2 closes a stainless box round the beam: the window stack, the beam tube and the interlocks. From here on, the parts go in in the reverse of the order the finished stage comes apart, so each goes in after what it mounts on. Then four hundred watts goes through the window into the water-cooled dump, with the box interlocked. Full power into the dump on January 7, or January 28 in the late case.",
+  "spoken": "S two closes a stainless box round the beam: the window stack, the beam tube and the interlocks. From here on, the parts go in in the reverse of the order the finished stage comes apart, so each goes in after what it mounts on. Then four hundred watts goes through the window into the water-cooled dump, with the box interlocked. Full power into the dump on January 7, or January 28 in the late case.",
+  "seconds": 23.91
  },
  "3": {
   "text": "FT-0 adds the heated plate, the argon purge, the oxygen analyzers and the first monitoring parts. The laser draws the process program's twenty-five single tracks, one power and speed pair each, on a fifty micron layer, shown slowed down. First tracks on January 8, week 3.6.",

@@ -71,12 +71,13 @@ def passages():
             f"{ch.get('PO', 0)} purchase orders, and the lab's own PC. The chart gives each vendor's lead time and "
             f"transit, and which arrivals hold up which stage. The boxes arrive on their days, each with its cost and "
             f"the running total."),
-        1: (f"S1, the optics bench, starts on {say_date(D(s1['start']))}. Its boxes are unpacked, and the parts go in "
-            f"in the reverse of the order the finished stage comes apart, each along a path checked every two "
-            f"millimeters against what is already there. A part with no clear path fades in, and the panel says what "
-            f"holds it. Then the guide laser traces "
-            f"the scanner's field on the target. S1's checks are done on {say_date(D(s1['milestone_date']))}."),
-        2: (f"S2 closes a stainless box round the beam: the window stack, the beam tube and the interlocks. Then four "
+        1: (f"S1, the optics bench, starts on {say_date(D(s1['start']))}. Its boxes are unpacked, and each part goes in "
+            f"along a path checked every two millimeters against what is already there. A part with no clear path "
+            f"fades in, and the panel says what blocks it. Then the guide laser traces the scanner's field on the "
+            f"target. S1's checks are done on {say_date(D(s1['milestone_date']))}."),
+        2: (f"S2 closes a stainless box round the beam: the window stack, the beam tube and the interlocks. From here "
+            f"on, the parts go in in the reverse of the order the finished stage comes apart, so each goes in after "
+            f"what it mounts on. Then four "
             f"hundred watts goes through the window into the water-cooled dump, with the box interlocked. Full power "
             f"into the dump on {say_date(D(s2['milestone_date']))}, or {say_date(D(s2['milestone_late']))} in the late "
             f"case."),

@@ -23,6 +23,7 @@ collision test (../engine.py, ../plan.py, ../collide.py) are reused unchanged:
 """
 from __future__ import annotations
 
+import collections
 import csv
 import datetime as dt
 import hashlib
@@ -595,29 +596,32 @@ def check3(world, group, way):
 
 
 class NoPath(RuntimeError):
-    def __init__(self, msg, blockers=()):
+    def __init__(self, msg, blockers=(), top=None):
         super().__init__(msg)
         self.blockers = set(blockers)
+        self.top = top                   # v2.1: the part most of the ways were blocked by, for the panel
 
 
 def plan2(world, group, prefs=None):
     at = world.hits(group, (0.0, 0.0, 0.0))
     if at:
-        raise NoPath(f"the place itself is taken: {at[0]}", [h[1] for h in at])
+        raise NoPath(f"the place itself is taken: {at[0]}", [h[1] for h in at], at[0][1])
     tried = []
     for name, way in candidates(prefs):
         bad = check2(world, group, way)
         if not bad:
             return name, [tuple(map(float, w)) for w in way]
         tried.append((name, bad[0]))
-    raise NoPath(f"no clear path: first tries {tried[:2]}", [t[1][2] for t in tried[:6]])
+    cnt = collections.Counter(t[1][2] for t in tried)
+    raise NoPath(f"no clear path: first tries {tried[:2]}", [t[1][2] for t in tried[:6]],
+                 cnt.most_common(1)[0][0] if cnt else None)
 
 
 _JOINTS, _FADES, _LAYS = [], [], []
 LAYS = S.SCRATCH / f"v2-lays-{os.getpid()}.json"
 SEQ = os.environ.get("FT_V2_SEQ", "1") != "0"   # v2.1: the order from taking the finished scene apart (0: v2's)
-PID_JOIN = os.environ.get("FT_V2_PID", "0") == "lids"   # FT_V2_PID=lids (chapter 1): a parts line's pieces together,
-                                                       # except lids, doors, covers and ducts
+PID_JOIN = os.environ.get("FT_V2_PID", "0") == "lids"   # FT_V2_PID=lids: a parts line's pieces together, except lids,
+                         # doors, covers and ducts (chapter 1: 8 fades, not 33, but 88 L faded, not 17; fade_volume.py)
 REST_GAP = 0.6                       # mm: two parts this close touch (one may rest on the other)
 REST_DZ = 1.0                        # mm: ... if its lowest point is this much higher
 
@@ -707,7 +711,7 @@ def _why_short(why):
     why = str(why)
     if why.startswith("budget"):
         return "(not planned: time budget)"
-    if why.startswith("held") or why.startswith("its place"):     # v2.1: what it could not get past
+    if why.startswith(("held", "its place", "blocked")):     # v2.1: what it could not get past
         return f"(no clear path: {why.split(', ')[0][:44]})"
     return "(no clear path)"
 
@@ -967,7 +971,21 @@ class Story:
                 for k in sol:
                     tl.world.drop(k)
             self._blockers = e.blockers
+            if e.top is not None:                        # v2.1: say what it could not get past, as the panel shows it
+                b = self._short(e.top)
+                if str(e).startswith("the place"):
+                    return None, f"its place overlaps {b}"
+                return None, f"held in by {b}" if removal else f"blocked by {b}"
             return None, str(e)[:240]
+
+    def _footprint(self, g, gap=1.0):
+        """The group's box in place, as columns: its x-y extent widened by `gap`, and every height (z unbounded), so two
+        parts moving straight down together are apart only if their columns are."""
+        tl = self.tl
+        lo = np.min([tl.actors[k].V.min(0) for k in g], axis=0) - gap
+        hi = np.max([tl.actors[k].V.max(0) for k in g], axis=0) + gap
+        lo[2], hi[2] = -1e9, 1e9
+        return lo, hi
 
     def _swept(self, g, way):
         tl = self.tl
@@ -1026,11 +1044,12 @@ class Story:
         t_end = tl.t
         for g, way, why in plans:
             slo, shi = self._swept(g, way)
+            flo, fhi = self._footprint(g)
             vert = way is not None and len(way) == 2 and abs(way[0][0]) < 1e-6 and abs(way[0][1]) < 1e-6
             t0 = cur
-            for (te, a, b, vt, fd) in moving:
-                if vert and vt:
-                    continue                    # both straight down (or up), the later one behind the earlier
+            for (te, a, b, vt, fd, fa, fb) in moving:
+                if vert and vt and not (np.all(fa <= fhi) and np.all(flo <= fb)):
+                    continue                    # both straight down (or up) in columns apart: neither crosses the other
                 if way is None and fd:
                     continue                    # a fade in place waits for parts on the move, not for other fades
                 if te > t0 and np.all(a <= shi) and np.all(slo <= b):
@@ -1047,7 +1066,7 @@ class Story:
             else:
                 Pm = tl.insert(g, way=way, verb=verb, label=lab, seat_v=seat_v)
                 end = t0 + Pm.T
-            moving.append((end, slo, shi, vert, way is None))
+            moving.append((end, slo, shi, vert, way is None, flo, fhi))
             t_end = max(t_end, end)
             cur = t0 + (FADE_STAGGER if way is None else stagger)
         tl.t = max(t_end, cur) + 0.2
@@ -1682,11 +1701,13 @@ class Story:
         t_end = tl.t
         for g, way, how in plans:
             slo, shi = self._swept(g, way)
+            flo, fhi = self._footprint(g)
             vert = way is not None and len(way) == 2 and abs(way[0][0]) < 1e-6 and abs(way[0][1]) < 1e-6
             t0 = cur
-            for (te, a, b, vt, fd) in moving:
-                if vert and vt:
-                    continue
+            for (te, a, b, vt, fd, fa, fb) in moving:
+                if vert and vt and not (np.all(fa <= fhi) and np.all(flo <= fb)):
+                    continue                    # v2.1: straight down side by side; one onto the other waits (the
+                                                # FT-1V pump's adapter overtook the pump on its shorter drop)
                 if te > t0 and np.all(a <= shi) and np.all(slo <= b):
                     t0 = max(t0, te + 0.05)
             tl.t = t0
@@ -1705,7 +1726,7 @@ class Story:
             else:
                 Pm = tl.insert(g, way=way, verb=vb, label=lab, seat_v=seat_v)
                 end = t0 + Pm.T
-            moving.append((end, slo, shi, vert, False))
+            moving.append((end, slo, shi, vert, False, flo, fhi))
             t_end = max(t_end, end)
             cur = t0 + (FADE_STAGGER if how == "stuck" or way is None else stagger)
         tl.t = max(t_end, cur) + 0.2
