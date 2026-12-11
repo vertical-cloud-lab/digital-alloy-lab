@@ -53,6 +53,16 @@ git worktree add /tmp/base 99c41ed5 && (cd /tmp/base/desktop-lpbf/fast-track/cad
   M3 tap for the AE hold-down, and the hold-down itself (MK-15d, bent sheet).
 - `../../parts.csv`: MON1, MON2, MON4 and MON6 itemized at the prices read 2026-12-10; MON10 (with its connectors)
   and L9b added, both at qty 0.
+- #363's integration pass (child 7's and child 1's hand-offs):
+  - `mon_parts.py`: the PicoScope's USB 3.0 cable (MON8b: L-com CA3A-90UB-1M, its up-angle B plug in the scope's
+    rear port, the straight A plug in the PC's front USB 5 Gbps port, the cable at R 55 between them), and MON10's
+    shelf (`mon10_shelf`), which raises the box 1.6. `bench_parts` adds both, so `ft_model.py` is unchanged here;
+  - the PicoScope's Gen BNC stays capped: nothing uses the scope's signal generator;
+  - `ft_model.py`'s fiber section and `../laser-optics/lo_parts.py` (`fiber_supports`, `loop_clamp`): the fiber's
+    mast, boom, drop, clamps and the spare's reel (L12), the spare coil's keep-out moved onto the reel;
+  - `ft_checks.py`: one joint, the supports' M6 screws in their T-nuts;
+  - `../../parts.csv`: MON8b and L12 added; MON6 orders 2 × IM-K-M with the patches (the TC-57 gives bare tails);
+    MON10 lists its shelf.
 
 The part names keep the prefixes `ft_checks` keys on: "Camera port ring", "Camera port window", "Light port ring",
 "Raking light", "Layer camera" and "Camera post". The windows and filters inside the light blocks carry the block's
