@@ -1086,7 +1086,7 @@ def _library():
         ("endstop", "DN-EB35 end bracket", lambda: DIN.end_stop(0.0), "A", "B"),
         ("rail", "DN-R35S1 DIN rail, 150 mm", lambda: DIN.din_rail(150.0), "B", "B"),
         ("duct", "Panduit G1X2LG6 duct, 150 mm", lambda: DIN.wire_duct(150.0), "B", "B"),
-        ("pi", "Pi 5 + MCC 134 + MCC 128 on a Winford plate", lambda: COMP.pi_node(), "B/C", "B/C"),
+        ("pi", "Pi 5 + MCC 134 + MCC 128 on a Winford plate", lambda: COMP.pi_node(), "A/B", "B"),
         ("opto16", "eletechsup 24DIA16_R on a Phoenix UM 72 carrier", lambda: UM72.opto16(), "B", "B"),
         ("rs485", "Waveshare USB TO RS485 on a carrier", lambda: COMP.din_board("rs485"), "B", "B"),
         ("solo", "AutomationDirect SOLO SL4848-VR-D", lambda: PD.din_1_16_controller(key="solo"), "A", "B"),

@@ -16,6 +16,9 @@ fast-track machines.
 | [`idec.py`](idec.py) | the interlock station: IDEC's FB3W-413Z box, its XW1E E-stop and HW key switch, button and lamp |
 | [`enclosures.py`](enclosures.py) | the control cabinet (Saginaw SCE-24H2408LP with its back panel, door, hinges, latches, feet) |
 | [`computing.py`](computing.py) | the PC, the RTC4 card, the Pi 5 with its HATs on a DIN plate, the DIN boards |
+| [`dell_tower.py`](dell_tower.py) | the Dell Pro Tower QCT1250, drawn from Dell's owner's manual: its front, back and top views, its slot plane and card-retention rail (#363, wave 2) |
+| [`rtc4.py`](rtc4.py) | the SCANLAB RTC4 PCIe card, its x1 edge and I/O bracket to the PCI Express CEM r2.0, its DB-25 and DE-9 placed from SCANLAB's photo (#363, wave 2) |
+| [`mcc_hat.py`](mcc_hat.py) | the MCC 134 and MCC 128 HATs and their stack on the Pi, from Digilent's drawings and STEP files (#363, wave 2) |
 | [`fan.py`](fan.py) | the ebm-papst 4414 F fan, its LZ30-4 guard and the bent bracket |
 | [`connectors.py`](connectors.py) | D-sub plugs and hoods, IEC C13, RJ45, USB-A, M8, cable glands |
 | [`vendor_cad.py`](vendor_cad.py), [`fetch_vendor.py`](fetch_vendor.py) | the makers' files (see below) |
@@ -40,6 +43,22 @@ and keeps the drawn part's ports. A file whose sha256 differs is refused: the ma
 before updating the table. `DAL_VENDOR_CAD=0` builds the drawn models even with the cache present. IDEC's download page
 runs in a browser (its button asks IDEC's API with a session token), so fetch those four files by hand from the parts'
 CAD tabs on idec.com and use `--from`.
+
+## Fits and checks (#363, wave 2, child 6)
+
+```bash
+cd desktop-lpbf/cad
+python -m vendor.electronics.fit.sources                   # the sources to /tmp/dal-fit-sources, sha256-checked
+python -m vendor.electronics.fit.rtc4_photo                # fit/out/rtc4_photo.json: SCANLAB's photo solved on the CEM
+xvfb-run -a python -m vendor.electronics.fit.dell_views    # fit/out/dell_views.json: the tower against Dell's views
+python -m vendor.electronics.verify_wave2                  # the HATs against Digilent's STEP files (from the cache)
+xvfb-run -a python vendor/electronics/el_clip.py           # the before-and-after clip, to /tmp/el-clip
+```
+
+`rtc4_photo` fits the plane of SCANLAB's photo to the CEM's card edges (310 samples, 0.55 px RMS) and reads the
+D-subs' axes and the headers from it; `dell_views` renders the tower at the views' scale and scores the openings
+(back: IoU 0.874, 445 of 526 matched at 0.09 mm) and the front's I/O inset (IoU 0.931). The overlays go to `/tmp`:
+Dell's and SCANLAB's images are not committed.
 
 ## Renders
 
