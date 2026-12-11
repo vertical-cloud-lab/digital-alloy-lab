@@ -451,6 +451,27 @@ Signing in ([`sign_in()` in `onshape_ui.py`](https://github.com/vertical-cloud-l
   profile path in the same call gets that shell killed (digital-alloy-lab PR 180, 2026-11-10).
   Never save cookies or storage state outside `/tmp`, and never commit them.
 
+## Xometry instant quotes (`XOMETRY_EMAIL` / `XOMETRY_PASSWORD`)
+
+`XOMETRY_EMAIL` and `XOMETRY_PASSWORD` (job env in `.github/workflows/claude.yml`) are
+Sterling's Xometry login, made 2026-12-11 for quoting the desktop LPBF's made parts
+(`desktop-lpbf/fast-track/fab/`, `desktop-lpbf/analysis/outsourcing/`). Sign in at
+`https://www.xometry.com/quoting/home/` through `login.xometry.com` (email first, then
+password), in a headless browser under `/tmp`.
+
+- **Quotes only.** Upload STEP files, pick process, material, finish and quantity, and read
+  the price, lead time and DFM notes. Save each quote's number, date, settings and price in
+  the repo (for example `analysis/out/outsourcing/`), rounded to the nearest $500 in prose.
+- **Never order or pay.** Don't click checkout or place an order, add a payment method,
+  billing contact, tax exemption or shipping account, apply a promo code, or request payment
+  terms. Ordering at BYU goes through Sterling (ME Orders); hand him the quote link.
+- **Upload only geometry already public in this repo.** Xometry is a marketplace, and its
+  suppliers see the files.
+- **If it asks for an emailed code, stop.** The code goes to Sterling's inbox; say in the
+  thread that the sign-in needs him, and never ask anyone to post a code here.
+- Never print either value. Don't change account settings, accept new terms, or opt in to
+  marketing email (the account is opted out).
+
 ## BYU supercomputer (ORC)
 
 A comment from Sterling with the ORC handle (the plain handle with `-orc` added) starts the `claude-orc` job in
