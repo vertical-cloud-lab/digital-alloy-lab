@@ -156,7 +156,7 @@ MODELS = {
     # panel). The file lacks the front auxiliary block: the BFB-22's file stands in for it ("contactor_block"), or
     # the drawn block stays (keep).
     "contactor": dict(file="CWBS12-33-30C03.STEP", R=((0, 0, -1), (-1, 0, 0), (0, 1, 0)), t=(22.755, -5.736, 84.666),
-                      color="#c4c7cb", keep=("aux block", "aux block screws")),
+                      color="#c4c7cb", keep=("aux block", "aux block screws", "marker tag")),
     # WEG's BFB-22 front block (AutomationDirect's STEP), for the CWBS12-33's block, which no STEP exists for. The
     # contactor file's axes (X up the height, Y out, Z across), centered on the block. fit/weg_bfb22.py places it:
     # x = 22.4 - Z, y = 1.061 - X (its 8 screws on the drawing's front view within 0.03 mm), z = Y + 111.75 (the

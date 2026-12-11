@@ -348,14 +348,23 @@ def weg_contactor(key="contactor", label=None):
     block = cut_all(block, kcuts)
     tx0, tx1, ty0, ty1, th = s["block_tab"]
     block = block.fuse(box(tx0, tx1, ty0, ty1, zf - 0.01, zf + th))           # the actuator's tab through the plate
+    # the block's marking field (the drawing's front view: 20 x 7 inside a groove 1 wide, 22 x 9 outside; the BFB-22's
+    # front has the same groove, 0.3 deep), with K1's or K2's tag in it, flush: a 0.2 pocket, so the outside is unchanged
+    mx0, mx1, my0, my1, mg, md, mt = s["marker"]
+    ring = box(mx0 - mg, mx1 + mg, my0 - mg, my1 + mg, zf - md, zf + 0.01).cut(box(mx0, mx1, my0, my1, zf - 1.0, zf + 1.0))
+    block = block.cut(ring).cut(box(mx0, mx1, my0, my1, zf - mt, zf + 0.01))   # one at a time: they share faces
     it = Item(key, label or s["pn"])
     it.add("body", body, s["color"])
     it.add("aux block", block, s["block_color"])
     it.add("screws", comp(screws), "steel")
     it.add("aux block screws", comp(kscrews), "steel")
+    it.add("marker tag", box(mx0, mx1, my0, my1, zf - mt, zf), "label")
     it.meta.update(w=bx1 - bx0, H=s["H"], D=s["D"], grade="B",
                    threads="Phillips no. 2 screws: 1.7 Nm on the main terminals, 1.0 Nm on the coil and built-in "
-                           "auxiliary ones; the front block's M3.5 at 1.0 Nm (WEG CWBS catalog 50070878, p. 18)")
+                           "auxiliary ones; the front block's M3.5 at 1.0 Nm (WEG CWBS catalog 50070878, p. 18)",
+                   labels=[dict(name="marker tag", center=((mx0 + mx1) / 2, (my0 + my1) / 2, zf), size=(mx1 - mx0, my1 - my0),
+                                normal=(0, 0, 1), source="the front block's marking field: the drawing's front view "
+                                "(fit/weg_views.py), the BFB-22's groove")])
     zt = s["screws"][0][2]
     it.port("top_wires", ((bx0 + bx1) / 2, ymax + 5.0, zt - 7.5), (0, 1, 0))
     it.port("bot_wires", ((bx0 + bx1) / 2, ymin - 5.0, zt - 7.5), (0, -1, 0))
@@ -364,16 +373,27 @@ def weg_contactor(key="contactor", label=None):
         # the STEP's front carries the cover a fitted block replaces (y -14.2..16.8, standing 2.5 to z 103.65), which
         # the drawing's side view hides, and no recesses for a block's clips and slide: the block is pocketed against
         # the contactor's solid, so the two seat face to face
-        mk = [sh for n, sh, _ in out.bodies if n not in ("aux block", "aux block screws")]
+        drawn = ("aux block", "aux block screws", "marker tag")
+        mk = [sh for n, sh, _ in out.bodies if n not in drawn]
         blk = solids("contactor_block")
         if blk:
             names = MODELS["contactor_block"]["names"]
-            kept = [(n, sh, c) for n, sh, c in out.bodies if n not in ("aux block", "aux block screws")]
+            kept = [(n, sh, c) for n, sh, c in out.bodies if n not in drawn]
+            cut = []
             for sh, col in blk:
                 for m in mk:
                     sh = sh.cut(m)
-                kept.append((names.get(col, "aux block"), sh, col))
-            out.bodies = kept
+                cut.append((names.get(col, "aux block"), sh, col))
+            # the BFB-22's marking field is flush with its plate: the tag goes in a 0.2 pocket there too
+            probe = box(mx0 + 1.0, mx1 - 1.0, my0 + 1.0, my1 - 1.0, zc, zf + 5.0)
+            zt = max((sh.intersect(probe).BoundingBox().zmax for n, sh, _ in cut
+                      if n == "aux block" and sh.intersect(probe).Volume() > 1e-6), default=None)
+            if zt is not None:
+                pocket = box(mx0, mx1, my0, my1, zt - mt, zt + 0.01)
+                cut = [(n, sh.cut(pocket) if n == "aux block" else sh, c) for n, sh, c in cut]
+                cut.append(("marker tag", box(mx0, mx1, my0, my1, zt - mt, zt), "label"))
+                out.meta["labels"] = [dict(out.meta["labels"][0], center=((mx0 + mx1) / 2, (my0 + my1) / 2, round(zt, 2)))]
+            out.bodies = kept + cut
             out.meta["source"] = f'{out.meta["source"]} + {MODELS["contactor_block"]["file"]}'
         else:
             bodies = []

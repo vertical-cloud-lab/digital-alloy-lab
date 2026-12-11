@@ -159,6 +159,7 @@ SPEC = {
                       screw_d=5.8,
                       block_screws=tuple((x, y, 133.0) for y in (13.56, -11.43) for x in (7.25, 17.33, 27.45, 37.57)),
                       block_screw_d=5.8, block_well_d=8.0, block_tab=(33.8, 40.8, -0.69, 2.81, 1.7),
+                      marker=(5.4, 25.4, -2.45, 4.56, 1.0, 0.3, 0.2),
                       holes=((4.9, 36.16), (39.9, 36.16), (4.9, -33.84), (39.9, -33.84)), hole_d=4.5,
                       hole_z=18.7),
     "ssr_hs": dict(pn="Sensata Crydom D1D20 DC SSR on an HS201DR DIN heat sink (2.0 C/W)", w=45.0, H=81.0, D=86.5,
