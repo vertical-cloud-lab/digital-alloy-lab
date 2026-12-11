@@ -1,3 +1,4 @@
 images/src/
 __pycache__/
 *.tmp.pdf
+edison/**/*.b64.txt

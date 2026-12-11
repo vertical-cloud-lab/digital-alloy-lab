@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": 32316308,
+      "data_storage_id": "6f2e0d17-712f-4a76-8045-275a498db674",
+      "operation": "create",
+      "actor_id": "1fb26a28-11b1-4609-8bef-82fcaa4a17ae",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-11T03:36:27.385533Z",
+      "data_storage": {
+        "name": "pqa:docs:1fb26a28-11b1-4609-8bef-82fcaa4a17ae",
+        "description": null,
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "51a279296d52",
+        "parent_id": null,
+        "dataset_id": "d9bfd338-2bb3-4ab5-964e-2955b3fe258c",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "6f2e0d17-712f-4a76-8045-275a498db674",
+        "path": "51a279296d52",
+        "created_at": "2026-12-11T03:36:27.266505Z",
+        "modified_at": "2026-12-11T03:36:30.528827Z",
+        "tags": null,
+        "file_path": "/tmp/tmpn90ko73j.pkl",
+        "metadata": {
+          "size": 102808315
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 32316307,
+      "data_storage_id": "06c5d15c-7eef-4934-8fc6-5b6c4dc9cb9f",
+      "operation": "create",
+      "actor_id": "1fb26a28-11b1-4609-8bef-82fcaa4a17ae",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-11T03:36:04.598273Z",
+      "data_storage": {
+        "name": "Conventional Corrosion-Screening Tests",
+        "description": "Compact comparison of conventional seawater copper-alloy screening methods, evidence-based planning times, and interpretation limits. ASTM methods define procedures, not universal exposure durations.",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "18bb934f0100",
+        "parent_id": null,
+        "dataset_id": "5c2cf1fd-013a-4cbf-b818-54275d123ab6",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "06c5d15c-7eef-4934-8fc6-5b6c4dc9cb9f",
+        "path": "18bb934f0100",
+        "created_at": "2026-12-11T03:36:04.563814Z",
+        "modified_at": "2026-12-11T03:36:04.563814Z",
+        "tags": null,
+        "file_path": null,
+        "metadata": {
+          "session_id": "1fb26a28-11b1-4609-8bef-82fcaa4a17ae",
+          "artifact_id": "0eaa96cd-2a0b-4a47-8316-252fe4ff1248",
+          "state_artifact_id": "artifact-00",
+          "artifact_type": "table",
+          "artifact_title": "Conventional Corrosion-Screening Tests",
+          "artifact_caption": "Compact comparison of conventional seawater copper-alloy screening methods, evidence-based planning times, and interpretation limits. ASTM methods define procedures, not universal exposure durations."
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}
