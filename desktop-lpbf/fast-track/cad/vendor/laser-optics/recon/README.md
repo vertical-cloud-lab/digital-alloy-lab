@@ -73,3 +73,16 @@ python recon/fig28.py                        # IPG Figure 2-8: masks and the cab
 
 `front_cable.py` tried to measure the cable on the coil lying on the top face. The strands overlap and a color
 threshold can't separate them, so it gave no number. It is kept as a record.
+
+## The clip
+
+`../lo_clip.py` draws each rebuilt part as it was at `184e3951` (left) beside the model now (right), under one camera:
+the whole L1 chassis, its rear strip, the gland and cable, the collimator seated in MK-22b (half section) and the
+front panel's screws. Uploaded unlisted on 2026-12-11: https://youtu.be/U8uIlEvT0tE (37 s, 1280 x 720). Re-render with
+
+```bash
+xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_clip.py --out /tmp/lo-clip
+```
+
+PyVista 0.49's `screenshot()` renders only on its first call, so the loop calls `render()` before each frame; without
+that call every frame of a part is the same (tested: mean frame difference 0.0 without, 23.1 with).
