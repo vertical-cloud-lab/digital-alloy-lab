@@ -119,9 +119,9 @@ V = {
     "MK-24s": (KM, "under the T3 block", "as MK-03s", "Macor"),
     "MK-25": (KM, "T3 heater plate", "200 C", "6061"),
     "MK-26": (KM, "T3 substrates", "the alloy is melted onto them", "6061"),
-    "MK-27a": (KM, "T3 slot nozzle, on the 200 C block", "FEA: a printed body on its PEEK plate averages about 103-107 C over its "
-               "lowest 2 mm and its exit face, 10 mm from the near blank, reaches 150-222 C (bounding case); spatter "
-               "lands on that face; the 4 mm slot and 30 Ø1.5 holes set the gas sheet, which FDM won't hold", "6061 as drawn; DMLS AlSi10Mg is possible "
+    "MK-27a": (KM, "T3 slot nozzle, on the 200 C block", "FEA: a printed body's exit face, 10 mm from the near blank, reaches 131-187 C "
+               "against 54 C in 6061 (150-222 C in the bounding case), and its lowest 2 mm about 74 C; spatter lands "
+               "on that face, what it outgasses crosses the melt pool next, and FDM won't hold the 30 Ø1.5 holes", "6061 as drawn; DMLS AlSi10Mg is possible "
                "(7-10 days expedited) if the shop is full. Print an SLA or FDM copy for a cold-flow anemometer check"),
     "MK-27c": (KM, "T3 exhaust collector, on the 200 C block", "as MK-27a, and it takes the fume and spatter",
                "6061 as drawn (DMLS possible); a printed copy for the cold-flow check"),

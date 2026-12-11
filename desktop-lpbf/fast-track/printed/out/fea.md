@@ -80,8 +80,8 @@ Plate held on 12 mm discs round its four M6 (bonded, no bolt preload modeled), 1
 
 | Material | riser top, 10 N (µm) | stiffness (N/µm) | softer than 6061 |
 |---|---:|---:|---:|
-| 6061-T6 | -0.815 | 12.3 | 1x |
-| PPA-CF (FDM) | -6.137 | 1.6 | 8x |
-| PA6-CF (FDM) | -15.532 | 0.6 | 21x |
-| PC (FDM) | -28.658 | 0.3 | 41x |
-| PA12 (MJF) | -32.953 | 0.3 | 41x |
+| 6061-T6 | -0.815 | 12.3 | 1.0x |
+| PPA-CF (FDM) | -6.137 | 1.6 | 7.5x |
+| PA6-CF (FDM) | -15.532 | 0.6 | 19.1x |
+| PC (FDM) | -28.658 | 0.3 | 35.2x |
+| PA12 (MJF) | -32.953 | 0.3 | 40.4x |

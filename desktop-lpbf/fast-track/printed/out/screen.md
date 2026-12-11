@@ -46,7 +46,7 @@
 | MK-24s | FT-1T3 | lathe (carbide, slow) or diamond saw + drill | 2.2 | 0.05 | **keep metal** | as MK-03s | Macor |
 | MK-25 | FT-1T3 | CNC mill | 5.6 | 0.05 | **keep metal** | 200 C | 6061 |
 | MK-26 | FT-1T3 | CNC mill | 3.9 | 0.05 | **keep metal** | the alloy is melted onto them | 6061 |
-| MK-27a | FT-1T3 | CNC mill | 7.0 | 1.30 | **keep metal** | FEA: a printed body on its PEEK plate averages about 103-107 C over its lowest 2 mm and its exit face, 10 mm from the near blank, reaches 150-222 C (bounding case); spatter lands on that face; the 4 mm slot and 30 Ø1.5 holes set the gas sheet, which FDM won't hold | 6061 as drawn; DMLS AlSi10Mg is possible (7-10 days expedited) if the shop is full. Print an SLA or FDM copy for a cold-flow anemometer check |
+| MK-27a | FT-1T3 | CNC mill | 7.0 | 1.30 | **keep metal** | FEA: a printed body's exit face, 10 mm from the near blank, reaches 131-187 C against 54 C in 6061 (150-222 C in the bounding case), and its lowest 2 mm about 74 C; spatter lands on that face, what it outgasses crosses the melt pool next, and FDM won't hold the 30 Ø1.5 holes | 6061 as drawn; DMLS AlSi10Mg is possible (7-10 days expedited) if the shop is full. Print an SLA or FDM copy for a cold-flow anemometer check |
 | MK-27b | FT-1T3 | CNC mill | 2.5 | 1.30 | **keep metal** | already a polymer: 197-199 C on the block; a 2 mm printed plate is porous and not flat enough | PEEK sheet, milled (or waterjet) |
 | MK-27c | FT-1T3 | CNC mill | 8.1 | 1.30 | **keep metal** | as MK-27a, and it takes the fume and spatter | 6061 as drawn (DMLS possible); a printed copy for the cold-flow check |
 | MK-27d | FT-1T3 | CNC mill | 2.4 | 1.30 | **keep metal** | as MK-27b | PEEK sheet |

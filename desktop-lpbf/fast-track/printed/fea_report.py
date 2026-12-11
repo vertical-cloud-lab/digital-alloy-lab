@@ -95,7 +95,7 @@ def write(res):
         rows = []
         for r in rs["rows"]:
             rows.append([r["material"], f(r["uz_um_per_10N"], 3), f(r["k_N_per_um"], 1),
-                         f(base["k_N_per_um"] / r["k_N_per_um"], 0) + "x" if base else "-"])
+                         f(r["uz_um_per_10N"] / base["uz_um_per_10N"], 1) + "x" if base else "-"])
         md += [table(["Material", "riser top, 10 N (µm)", "stiffness (N/µm)", "softer than 6061"], rows)]
     (OUT / "fea.md").write_text("\n".join(md))
     return OUT / "fea.md"

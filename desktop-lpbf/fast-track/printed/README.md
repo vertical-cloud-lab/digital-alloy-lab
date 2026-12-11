@@ -15,9 +15,10 @@ candidates for the lab's printer, and compares time and cost with machining and 
   - MK-17b, FT-0's lead terminal bracket.
 
   They sit outside the box, or are used before the laser runs at power. Printing them takes **9.4 shop hours**
-  (7.6–13.9) off the shop: mill, lathe, and one SendCutSend part's CAM and receiving. That is 5.7 % of the 165 h on FT-1's path: 1.2–1.9 working days at the 5–8 shop
-  hours a day that set FT-1's date ([`../README.md`](../README.md)). In exchange they take about 7.7 h of unattended
-  printer time, roughly 1.5 h of someone's time (estimate) and under $10 of filament.
+  (7.6–13.9) off the shop: mill, lathe, and one SendCutSend part's CAM and receiving. That is 5.7 % of the 165 h
+  on FT-1's path: 1.2–1.9 working days at the 5–8 shop hours a day that set FT-1's date
+  ([`../README.md`](../README.md)). In exchange they take about 7.7 h of unattended printer time, roughly 1.5 h of
+  someone's time (estimate) and under $10 of filament.
 - **Everything inside the box stays metal.** Of the other 58 pieces, 37 keep metal as drawn and 3 are bought. 18 could
   be cut flat in metal instead; the flat-parts request on this PR decides those, and this study only says they
   shouldn't be printed. Six things rule printing out, roughly in order of how many parts each decides:
@@ -171,7 +172,7 @@ The full table, with the low and high hours and the scatter each part sees, is [
 | MK-24s | FT-1T3 | lathe (carbide, slow) or diamond saw + drill | 2.2 | keep metal | as MK-03s | Macor |
 | MK-25 | FT-1T3 | CNC mill | 5.6 | keep metal | 200 C | 6061 |
 | MK-26 | FT-1T3 | CNC mill | 3.9 | keep metal | the alloy is melted onto them | 6061 |
-| MK-27a | FT-1T3 | CNC mill | 7.0 | keep metal | FEA: a printed body on its PEEK plate averages about 103-107 C over its lowest 2 mm and its exit face, 10 mm from the near blank, reaches 150-222 C (bounding case); spatter lands on that face; the 4 mm slot and 30 Ø1.5 holes set the gas sheet, which FDM won't hold | 6061 as drawn; DMLS AlSi10Mg is possible (7-10 days expedited) if the shop is full. Print an SLA or FDM copy for a cold-flow anemometer check |
+| MK-27a | FT-1T3 | CNC mill | 7.0 | keep metal | FEA: a printed body's exit face, 10 mm from the near blank, reaches 131-187 C against 54 C in 6061 (150-222 C in the bounding case), and its lowest 2 mm about 74 C; spatter lands on that face, what it outgasses crosses the melt pool next, and FDM won't hold the 30 Ø1.5 holes | 6061 as drawn; DMLS AlSi10Mg is possible (7-10 days expedited) if the shop is full. Print an SLA or FDM copy for a cold-flow anemometer check |
 | MK-27b | FT-1T3 | CNC mill | 2.5 | keep metal | already a polymer: 197-199 C on the block; a 2 mm printed plate is porous and not flat enough | PEEK sheet, milled (or waterjet) |
 | MK-27c | FT-1T3 | CNC mill | 8.1 | keep metal | as MK-27a, and it takes the fume and spatter | 6061 as drawn (DMLS possible); a printed copy for the cold-flow check |
 | MK-27d | FT-1T3 | CNC mill | 2.4 | keep metal | as MK-27b | PEEK sheet |
