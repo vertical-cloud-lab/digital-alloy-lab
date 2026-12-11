@@ -12,14 +12,14 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
-| S1 | 130 | 0 | 17 | 0 | - |
-| S2 | 211 | 0 | 45 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 21.76, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
-| FT-0 | 400 | 0 | 88 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 483 | 0 | 119 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 501 | 0 | 144 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 478 | 0 | 117 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 476 | 0 | 112 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 478 | 0 | 113 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
+| S1 | 137 | 0 | 20 | 0 | - |
+| S2 | 221 | 0 | 48 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 21.76, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
+| FT-0 | 424 | 0 | 102 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 511 | 0 | 133 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 529 | 0 | 158 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 506 | 0 | 131 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 504 | 0 | 126 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 506 | 0 | 127 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
 
 Designed contacts (FT-1):
 
@@ -34,7 +34,8 @@ Designed contacts (FT-1):
 | hurrySCAN push-ins: water in and out, air | Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | 150.0 | plugs and tubes on the head's sockets and push-ins |
 | LINOS label | Beam-tube lens collar, clamped on the lens (MK-10) | 36.9 | #348: the lens's printed label is under the collar: note its serial before fitting MK-10 |
 | Scan-head flange plate (MK-09) | Head-plate top flange on both cross-beams (MK-09) | 38908.8 | top flange welded to the flange plate |
-| IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Keep-out: the laser's mating plugs and water hose ends | 7521.1 | plugs on the strip's sockets, hoses on the water fittings |
+| IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Fibre bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip) | 1608.5 | restrictor on the laser's rear connector strip |
+| IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Keep-out: the laser's mating plugs and water hose ends | 7087.0 | plugs on the strip's sockets, hoses on the water fittings |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Poured-in-place door gasket | 4704.6 | the bead pressed on the collar's rolled edge, as Saginaw's STEP has it |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring | 15.4 | latch cam behind the rim's lip |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Concealed hinges SCE-3918SS (2) | 553.9 | hinge on the body |
@@ -113,20 +114,33 @@ Designed contacts (FT-1):
 | SOLO SL4848-VR-D, zone 2 (block) (door) [case] | SOLO SL4848-VR-D, zone 2 (block) (door) [terminals] | 494.7 | one bought part's own bodies (#352) |
 | CN708 limit controller (K2, latching) (door) [bezel] | CN708 limit controller (K2, latching) (door) [display] | 428.8 | one bought part's own bodies (#352) |
 | CN708 limit controller (K2, latching) (door) [case] | CN708 limit controller (K2, latching) (door) [terminals] | 197.9 | one bought part's own bodies (#352) |
+| DIN rail C | K1 heater contactor (E-stop, HEAT_EN) [maker CAD] | 4.4 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail C | K2 heater contactor (CN708 limit) [maker CAD] | 4.4 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
 | SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [screws] | 30.2 | one bought part's own bodies (#352) |
 | SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [label] | 636.9 | one bought part's own bodies (#352) |
 | SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [led] | 33.7 | one bought part's own bodies (#352) |
 | Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings] | Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [screws] | 821.3 | one bought part's own bodies (#352) |
-| 16-channel opto input board [case] | 16-channel opto input board [terminals] | 13550.0 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [clip, connectors] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards] | 71.9 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails] | 259.5 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 2.2 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 9.0 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | 106.7 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 134 posts] | 21.7 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | 55.8 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards] | 25.5 | one bought part's own bodies (#352) |
+| K1 heater contactor (E-stop, HEAT_EN) [aux block] | K1 heater contactor (E-stop, HEAT_EN) [aux block screws] | 105.6 | one bought part's own bodies (#352) |
+| K1 heater contactor (E-stop, HEAT_EN) [aux block] | K1 heater contactor (E-stop, HEAT_EN) [maker CAD] | 2899.9 | one bought part's own bodies (#352) |
+| K2 heater contactor (CN708 limit) [aux block] | K2 heater contactor (CN708 limit) [aux block screws] | 105.6 | one bought part's own bodies (#352) |
+| K2 heater contactor (CN708 limit) [aux block] | K2 heater contactor (CN708 limit) [maker CAD] | 2899.9 | one bought part's own bodies (#352) |
 | SSR zone 1: Crydom D1D20 on heat sink [cover] | SSR zone 1: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
 | SSR zone 2: Crydom D1D20 on heat sink [cover] | SSR zone 2: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
 | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [screws] | 40.4 | one bought part's own bodies (#352) |
 | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [led] | 3.5 | one bought part's own bodies (#352) |
 | HRP-600-24 heater supply (24 V 27 A) [case] | HRP-600-24 heater supply (24 V 27 A) [terminals, fan] | 1178.1 | one bought part's own bodies (#352) |
 | HRP-600-24 heater supply (24 V 27 A) [terminals, fan] | HRP-600-24 heater supply (24 V 27 A) [screws] | 570.2 | one bought part's own bodies (#352) |
-| PC with the RTC4: tower (Dell Pro Tower QCT1250) [case] | PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet] | 3689.4 | one bought part's own bodies (#352) |
-| PC with the RTC4: tower (Dell Pro Tower QCT1250) [case] | PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs] | 0.9 | the RTC4's bracket in its slot, screwed to the case |
+| PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves] | PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet] | 4140.7 | one bought part's own bodies (#352) |
+| PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves] | PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles] | 121.9 | one bought part's own bodies (#352) |
+| PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves] | PC with the RTC4: tower (Dell Pro Tower QCT1250) [supply face] | 296.1 | one bought part's own bodies (#352) |
+| PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles] | PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights] | 1.0 | one bought part's own bodies (#352) |
 | PC with the RTC4: SCANLAB RTC4 PCIe board [board] | PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs] | 16.7 | one bought part's own bodies (#352) |
 | Safety relay box: interlock station, IDEC FB3W-413Z [cover] | Safety relay box: interlock station, IDEC FB3W-413Z [screws] | 51.0 | one bought part's own bodies (#352) |
 | RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks] | RESET push button (blue), IDEC HW1B-M1F10-S [adapter] | 6254.9 | one bought part's own bodies (#352) |
@@ -549,73 +563,101 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 
 ## 9. Gas and vacuum lines: bend radius and wrench clearance (`gv_checks.py`, #351)
 
-Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9, 38.1, 55.9 mm), hoses at or above the maker's minimum; at each compression fitting the tube runs straight for Swagelok's L from its end (20.6, 23.8, 30.2, 31.8 mm) before a bend. Every hex is tried with an open-end wrench of its size (combination 12 af + 20 mm, stubby 6 af + 40 mm, a fist on the handle) through a 30-degree swing in 72 directions, with the box's lid or the cube's door open; wing nuts and the valve lever with a hand. Roles: a *nut* is turned in place (tube nuts, locknuts, the cylinder connections); a *backup* holds a body while its nut turns; *bench* hexes (NPT body hexes, breathers, the CB75, the needle valve's packing nut) are made up before their part is mounted. Method in `vendor/gas-vacuum/gv_checks.py`.
+Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9, 38.1, 55.9 mm), hoses at or above the maker's minimum; at each compression fitting the tube runs straight for Swagelok's L from its end (20.6, 23.8, 30.2, 31.8 mm) before a bend. Every hex is tried with an open-end wrench of its size (combination 12 af + 20 mm, stubby 6 af + 40 mm, a fist on the handle) through a 30-degree swing in 72 directions, with the box's lid or the cube's door open; wing nuts and the valve lever with a hand. Roles: a *nut* is turned in place (tube nuts, locknuts, the cylinder connections); a *backup* holds a body while its nut turns; *bench* hexes (NPT body hexes, breathers, the CB75, the needle valve's packing nut, and bulkhead union 1's inside nut) are made up before their part is mounted. A nut neither wrench swings on is tried with a crowfoot of its size on a 3/8 in. drive and a ratchet (60 degrees, 3 extensions). The exhaust tee is made up before the electrical cables are routed past it. Method in `vendor/gas-vacuum/gv_checks.py`.
 
-| State | Routes | Failing | Fitting ends | Nuts | Combination | Stubby only | Blocked | Backups blocked | Bench, blocked in place | By hand blocked |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| FT-0 | 18 | 0 | 30 | 45 | 41 | 1 | 3 | 1 of 11 | 3 of 17 | 0 of 0 |
-| FT-1 | 22 | 0 | 33 | 47 | 41 | 2 | 4 | 1 of 11 | 4 of 17 | 0 of 0 |
-| FT-1V | 17 | 0 | 26 | 39 | 35 | 4 | 0 | 0 of 9 | 3 of 17 | 1 of 11 |
-| FT-1 (bed d40) | 20 | 0 | 30 | 48 | 43 | 1 | 4 | 1 of 11 | 4 of 17 | 0 of 0 |
-| FT-1 (bed d25) | 20 | 0 | 30 | 48 | 43 | 1 | 4 | 1 of 11 | 4 of 17 | 0 of 0 |
+| State | Routes | Failing | Fitting ends | Nuts | Combination | Stubby only | Crowfoot | Blocked | Backups blocked | Bench, blocked in place | By hand blocked |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| FT-0 | 18 | 0 | 30 | 44 | 43 | 1 | 0 | 0 | 0 of 11 | 4 of 18 | 0 of 0 |
+| FT-1 | 22 | 0 | 33 | 46 | 43 | 2 | 1 | 0 | 0 of 11 | 5 of 18 | 0 of 0 |
+| FT-1V | 17 | 0 | 26 | 39 | 35 | 4 | 0 | 0 | 0 of 9 | 3 of 17 | 0 of 11 |
+| FT-1 (bed d40) | 20 | 0 | 30 | 47 | 45 | 1 | 1 | 0 | 0 of 11 | 5 of 18 | 0 of 0 |
+| FT-1 (bed d25) | 20 | 0 | 30 | 47 | 45 | 1 | 1 | 0 | 0 of 11 | 5 of 18 | 0 of 0 |
 
 **FT-0: nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) |
-| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | 27.0 | BLOCKED | 0.0 | 0.0 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS), Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | 28.58 | BLOCKED | 0.0 | 0.0 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, PC with the RTC4: tower (Dell Pro Tower QCT1250) [case], +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | 28.58 | BLOCKED | 0.0 | 0.0 | Well-block heater and TC cable, back-wall gland to the cabinet (H2), XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield |
+| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers | note |
+|---|---|---|---|---|---|---|---|---|
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails | - |
+
+**FT-0: made up before the cables are routed past them** (status with the cables left out):
+
+| part | hex | role | status | combination_free_deg |
+|---|---|---|---|---|
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 115.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 60.0 |
 
 **FT-1: nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 55.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) |
-| Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 30.0 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table), Gas panel: 1/4 in. 6061 plate on two angles (made): plate |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) |
-| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | 27.0 | BLOCKED | 0.0 | 0.0 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Fan cable, 2 x 0.5 mm2, Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS) |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | 28.58 | BLOCKED | 0.0 | 0.0 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, PC with the RTC4: tower (Dell Pro Tower QCT1250) [case], +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | 28.58 | BLOCKED | 0.0 | 0.0 | Well-block heater and TC cable, back-wall gland to the cabinet (H2), XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield |
+| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers | note |
+|---|---|---|---|---|---|---|---|---|
+| Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 55.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) | - |
+| Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 30.0 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table), Gas panel: 1/4 in. 6061 plate on two angles (made): plate | - |
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | crowfoot | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights | 7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg |
+
+**FT-1: made up before the cables are routed past them** (status with the cables left out):
+
+| part | hex | role | status | combination_free_deg |
+|---|---|---|---|---|
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 60.0 |
 
 **FT-1V: nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 150.0 | Deck plate for the cube, 245 x 245 (MK-01), Cube bottom plate P108171, bored for the rod gland (MK-14) |
-| FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 90.0 | Ideal Vacuum 12 in. Cube frame P107540, Cube O-rings P108428 (6, Viton) |
-| FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 70.0 | Gantry uprights, Gantry braces: a diagonal per side, two knee braces at the back |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 205.0 | Cube back plate P108171 (KF-25 bulkhead ports), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case] |
-| FT-1V pump elbow on the nipple: KF25 wing-nut clamp | wing nut (by hand) | by hand | - | BLOCKED | - | - | FT-1V pump valve on the elbow: KF25 wing-nut clamp |
+| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers | note |
+|---|---|---|---|---|---|---|---|---|
+| FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 150.0 | Deck plate for the cube, 245 x 245 (MK-01), Cube bottom plate P108171, bored for the rod gland (MK-14) | - |
+| FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 90.0 | Ideal Vacuum 12 in. Cube frame P107540, Cube O-rings P108428 (6, Viton) | - |
+| FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 70.0 | Gantry uprights, Gantry braces: a diagonal per side, two knee braces at the back | - |
+| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 205.0 | Cube back plate P108171 (KF-25 bulkhead ports), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves] | - |
+
+**FT-1V: made up before the cables are routed past them** (status with the cables left out):
+
+| part | hex | role | status | combination_free_deg |
+|---|---|---|---|---|
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 45.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 75.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 55.0 |
 
 **FT-1 (bed d40): nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 30.0 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table), Gas panel: 1/4 in. 6061 plate on two angles (made): plate |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) |
-| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | 27.0 | BLOCKED | 0.0 | 0.0 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Fan cable, 2 x 0.5 mm2, Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS) |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | 28.58 | BLOCKED | 0.0 | 0.0 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, PC with the RTC4: tower (Dell Pro Tower QCT1250) [case], +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | 28.58 | BLOCKED | 0.0 | 0.0 | Well-block heater and TC cable, back-wall gland to the cabinet (H2), XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield |
+| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers | note |
+|---|---|---|---|---|---|---|---|---|
+| Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 30.0 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table), Gas panel: 1/4 in. 6061 plate on two angles (made): plate | - |
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | crowfoot | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights | 7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg |
+
+**FT-1 (bed d40): made up before the cables are routed past them** (status with the cables left out):
+
+| part | hex | role | status | combination_free_deg |
+|---|---|---|---|---|
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 60.0 |
 
 **FT-1 (bed d25): nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 30.0 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table), Gas panel: 1/4 in. 6061 plate on two angles (made): plate |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) |
-| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | 27.0 | BLOCKED | 0.0 | 0.0 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Fan cable, 2 x 0.5 mm2, Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS) |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | 28.58 | BLOCKED | 0.0 | 0.0 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, PC with the RTC4: tower (Dell Pro Tower QCT1250) [case], +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | 28.58 | BLOCKED | 0.0 | 0.0 | Well-block heater and TC cable, back-wall gland to the cabinet (H2), XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield |
+| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers | note |
+|---|---|---|---|---|---|---|---|---|
+| Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 30.0 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table), Gas panel: 1/4 in. 6061 plate on two angles (made): plate | - |
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | crowfoot | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights | 7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg |
+
+**FT-1 (bed d25): made up before the cables are routed past them** (status with the cables left out):
+
+| part | hex | role | status | combination_free_deg |
+|---|---|---|---|---|
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 60.0 |
 
 Every route in FT-1 (radius in mm; straight at each end against the fitting's L):
 
