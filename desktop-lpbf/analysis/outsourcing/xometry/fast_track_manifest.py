@@ -17,6 +17,10 @@ perpendicularity, parallelism or concentricity zone t is +-t/2, and the nearest 
 picked (nothing tighter than +-.0005 in. is entered: the note and the drawing carry the exact callout).
 
     python fast_track_manifest.py --export   # writes fab/out/xometry/step/*.step (via parts.py) and manifest.json
+
+The first eight quotes used the fast-track branch at c4007f02, the 9a-9c re-quotes the merged design at 7f43d8c9 (their
+STEP files are in step/current/). --export writes both from the parts.py checked out, so run it at the commit whose files
+are wanted.
 """
 from __future__ import annotations
 
@@ -42,7 +46,8 @@ C = {
     "MK-02b": (T1, 2, None, 0, None, "Recess depth 0.70 +0.05/0; bore and spigot concentric within 0.05; spigot OD "
                "91.00 -0.10/0. Countersunk M3 clearance holes, not tapped."),
     "MK-02c": (None, 0, None, 12, None, "12 tapped holes (8 x M3, 4 x M4)."),
-    "MK-02d": (T2, 1, None, 0, None, "Slide pocket depth 1.30 +0.10/0. M4 clearance holes, not tapped."),
+    "MK-02d": (T2, 1, None, 0, None, "Slide pocket depth 1.20 +0.10/0 (for the 1.0 mm slide). M4 clearance holes, "
+               "not tapped."),
     "MK-02e": (None, 0, None, 0, None, "M4 clearance holes, not tapped."),
     "MK-02g": (T5, 2, 16, 0, None, "Window seat floor flatness 0.01 (tighter than entered) and base face flatness "
                "0.02, both Ra 0.4 um (16 uin); O-ring groove floor Ra 0.8; seat bore 51.30 +0.10/0. M5 clearance "
@@ -66,7 +71,7 @@ C = {
     "MK-06a": (T1, 2, 16, 0, None, "Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone "
                "polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05; notches per drawing."),
     "MK-06b": (T1, 2, 16, 0, None, "Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone "
-               "polished to Ra 0.4 um (16 uin); length 105.6 +-0.1, ends square within 0.05; notches per drawing."),
+               "polished to Ra 0.4 um (16 uin); length 97.9 +-0.1, ends square within 0.05; notches per drawing."),
     "MK-06c": (T1, 2, 16, 0, None, "Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone "
                "polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05; 5 notches per drawing."),
     "MK-06d": (T1, 2, 16, 0, None, "Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone "
@@ -83,14 +88,18 @@ C = {
     "MK-09c": (None, 0, None, 0, None, "4 alike. The STEP is the flat study's version on a bought 1-1/2 x 1 in. "
                "6061-T6 angle, sawn and drilled. Clearance holes only."),
     "MK-09d": (None, 0, None, 0, None, "Counterbored clearance holes only, no threads."),
-    "MK-09e": (None, 0, None, 4, None, "3 alike; 4 x M5 tapped in the edges of each."),
+    "MK-09e": (None, 0, None, 4, None, "4 x M5 tapped in the edges (one full triangle now; the two over the input "
+               "stack are MK-09g)."),
+    "MK-09g": (None, 0, None, 3, None, "Trapezoid gussets, 2 alike: 3 x M5 x 10 deep tapped (1 in the flange-plate "
+               "edge, 2 in the top-flange edge)."),
     "MK-09f": (None, 0, None, 4, None, "4 x M5 tapped; 4 M5 counterbores."),
     "MK-10a": (T2, 4, None, 8, None, "Machined from 3-3/4 x 0.125 in. 6061-T6 tube, then slit in two halves (the "
-               "STEP is the tube before slitting; the slit is on the drawing). Ends square within 0.1; counterbore "
-               "92.0 +0.1/0 concentric within 0.1. 8 x M3 tapped. Black anodize inside optional; quoted as machined."),
+               "STEP is the tube before slitting; the slit is on the drawing). Length 108.9 +-0.2, ends square "
+               "within 0.1; counterbore 92.0 +0.1/0 x 3.5 +0.2/0 concentric within 0.1. 8 x M3 tapped. Black anodize "
+               "inside optional; quoted as machined."),
     "MK-10b": (T2, 2, None, 8, None, "Machined from 2-3/8 x 0.125 in. 6061-T6 tube, then slit in two halves (the "
-               "STEP is the tube before slitting; the slit is on the drawing). Ends square within 0.1. 8 x M3 "
-               "tapped. Black anodize inside optional; quoted as machined."),
+               "STEP is the tube before slitting; the slit is on the drawing). Length 29.4 +-0.2, ends square within "
+               "0.1. 8 x M3 tapped. Black anodize inside optional; quoted as machined."),
     "MK-10c": (T2, 1, None, 4, None, "Spigot OD 87 -0.10/0; lens bore 121.2 +0.3/0. 4 tapped (2 x M3, 2 x M4)."),
     "MK-10d": (T2, 1, None, 4, None, "Spigot OD 53 -0.10/0; lens bore 121.2 +0.3/0. 4 tapped (2 x M3, 2 x M4)."),
     "MK-11a": (None, 0, None, 0, None, "Slot nozzle; M3 counterbores, no threads."),
@@ -102,14 +111,26 @@ C = {
               "made from 6061 stock. Spot face 56 x 0.3 flatness 0.02, Ra 0.4 um (16 uin). 4 x M6 tapped."),
     "MK-15a": (None, 0, None, 0, None, "Clearance and counterbored holes only, no threads."),
     "MK-15b": (None, 0, None, 8, None, "8 tapped (4 x M5, 4 x M6)."),
-    "MK-15c": (T5, 2, 63, 0, None, "Rod bore 12.95 +0.05/0, perpendicular to the base within 0.02; +x face flat "
-               "within 0.02, Ra 1.6. STEP is the flat study's simplified version (lead pocket open to the bottom)."),
+    "MK-15c": (T5, 2, 63, 1, None, "Rod bore 12.95 +0.05/0, perpendicular to the base within 0.02; +x face flat "
+               "within 0.02, Ra 1.6. 1 x M3 tapped in the AE face (for the hold-down, MK-15d)."),
+    "MK-15d": (None, 0, None, 0, None, "Bent 5052-H32 sheet 0.080 in., 2 bends of 90 deg; bends +-1 deg; holes "
+               "+-0.2. No threads."),
     "MK-16": (None, 0, None, 0, None, "Overflow cup: pocket 7.5 x 46.5 x 20.7 deep."),
     "MK-18a": (T5, 1, None, 4, None, "Height 51.43 +-0.05; top parallel to the base within 0.03. 4 x M3 tapped."),
     "MK-19": (T5, 2, 16, 0, None, "Face inside the O-ring groove flatness 0.02 mm, Ra 0.4 um (16 uin); window seat "
               "floor flatness 0.02. The 4 x 3.4 M3 holes are clearance, not tapped. 3 alike."),
     "MK-20a": (None, 0, None, 1, None, "Turned disc, 1 x M6 tapped."),
-    "MK-20c": (None, 0, None, 2, "black", "Three wedges, one each with the wedge face at 1.67, 3.39 and 2.34 deg (the "
+    "MK-19b": (T5, 2, 16, 1, "black", "Camera port blocks, 2: the boss at 33.9 deg to the flange face (box door) and "
+               "at 24.8 deg (cube); the STEP is the 33.9 deg one, so the price is for two alike. Tilt +-0.25 deg; seat "
+               "floor flatness 0.02, square to the boss axis 0.05; face flatness 0.02, Ra 0.4 um (16 uin) inside the "
+               "AS568-028 groove. SM1 (1.035-40) thread inside, single-point; the 4 x M3 holes are counterbored "
+               "clearance, not tapped. Black anodize, with the face groove and the seat masked."),
+    "MK-21a": (T5, 2, 16, 1, "black", "Light-port blocks, 2: the boss at 15 deg to the flange face (MON2) and at 30 "
+               "deg (MON3); the STEP is the 15 deg one, so the price is for two alike. Tilt +-0.25 deg; seat floor "
+               "flatness 0.02, square to the boss axis 0.05; face flatness 0.02, Ra 0.4 um (16 uin) inside the "
+               "AS568-026 groove. SM1 (1.035-40) thread inside, single-point; the 4 x M3 holes are counterbored "
+               "clearance, not tapped. Black anodize, with the face groove and the seat masked."),
+    "MK-20c": (None, 0, None, 2, "black", "Three wedges, one each with the wedge face at 1.42, 2.87 and 2.48 deg (the "
                "STEP is the ring before the wedge face is cut). C-mount 1-32 UN thread inside and male C-mount on the "
                "other side. Black anodize."),
     "MK-21c": (None, 0, None, 0, None, "In the lab's plan these are bores in two bought Ideal Vacuum E2 plates (left "
@@ -170,7 +191,7 @@ SHEET_MATERIAL = {"304": "Stainless Steel 304, 2B", "6061": "Aluminum 6061-T6"}
 # lathe and mill work, so their process is set back to CNC.
 TUBE = {"MK-06a", "MK-06b", "MK-06c", "MK-06d", "MK-10a", "MK-10b",
         "MK-27b", "MK-27d"}  # and the PEEK sheet pieces, which it may file under Sheet Cutting in 5052
-SHEET = {"MK-08a", "MK-08b", "MK-12", "MK-12b", "MK-17b", "MK-18b", "MK-28a", "MK-28b"}
+SHEET = {"MK-08a", "MK-08b", "MK-12", "MK-12b", "MK-15d", "MK-17b", "MK-18b", "MK-28a", "MK-28b"}
 # Quotes, grouped by process (batch name -> pieces). MK-22b waits for PR 364's 84 mm flange.
 BATCHES = {
     "1-cnc-frame-window-optics": ["MK-01", "MK-02a", "MK-02b", "MK-02c", "MK-02d", "MK-02e", "MK-09a", "MK-09c",
@@ -185,7 +206,18 @@ BATCHES = {
     "6-non-aluminum": ["MK-03s", "MK-24s", "MK-27b", "MK-27d"],
     "7-sheet-metal": ["MK-08a", "MK-08b", "MK-12", "MK-12b", "MK-17b", "MK-18b", "MK-28a", "MK-28b"],
     "8-mk22b-pr364": ["MK-22b"],
+    # PR 364's integration reached claude/desktop-lpbf-fast-track at 17:18 UTC, mid-run (merged here at 7f43d8c9):
+    # MK-19 went, MK-09g, MK-15d, MK-19b and MK-21a came, and these pieces changed shape or quantity. They are quoted
+    # again at the merged design (STEP from the merged parts.py, its drawing); the early ones on quotes of 8 parts or
+    # fewer, which offer Xometry's expedite tier. MK-12 and MK-12b (a 2 mm wider slot) keep their first quote.
+    "9a-current-s1-s2": ["MK-02d", "MK-02e", "MK-09a", "MK-09e", "MK-09g", "MK-10a"],
+    "9b-current-ft0": ["MK-04", "MK-06a", "MK-19b", "MK-20c", "MK-21a"],
+    "9c-current-later": ["MK-02j", "MK-06b", "MK-06c", "MK-08c", "MK-08d", "MK-08f", "MK-10b", "MK-13", "MK-14",
+                         "MK-15c", "MK-15d", "MK-21c", "MK-25", "MK-28d"],
 }
+MERGED = "7f43d8c9"  # claude/desktop-lpbf-fast-track as merged into this branch
+FIRST_RUN = "c4007f02"  # the drawings and parts.py the first eight quotes were made from
+CURRENT = {p for b, ps in BATCHES.items() if b.startswith("9") for p in ps}
 # MK-22b is quoted as PR 364's integration run redrew it (84 mm flange on the plate's 70 mm bolt circle; parts.py,
 # pieces.json and its drawing at commit 1a303249). Its STEP is exported from that commit's parts.py.
 PR364 = "1a303249"
@@ -209,6 +241,10 @@ def xometry_material(p: dict) -> str:
 def step_for(pid: str) -> tuple[str, str]:
     sm = FT / "flat" / "out" / "step-machined" / f"{pid}.step"
     st = FT / "flat" / "out" / "step" / f"{pid}.step"
+    if pid in CURRENT:
+        return (str(EXPORT / "current" / f"{pid}.step"),
+                f"fab/parts.py at {MERGED} (exported for this quote" +
+                ("; cam solid: the tube before slitting)" if pid in ("MK-10a", "MK-10b") else ")"))
     if pid in ("MK-10a", "MK-10b"):
         return str(EXPORT / f"{pid}-unslit.step"), "fab/parts.py (cam solid: the tube before slitting)"
     if pid == "MK-22b":
@@ -239,8 +275,14 @@ def export_steps() -> None:
             continue
         if step_for(pid)[1].startswith("fab/parts.py (exported"):  # (MK-22b's comes from PR 364's parts.py)
             cq.exporters.export(cq.Workplane().add(pcs[pid].solid), str(EXPORT / f"{pid}.step"))
+    # the pieces quoted again at the merged design: their finished solid, or MK-10a/b's tube before slitting
+    (EXPORT / "current").mkdir(exist_ok=True)
+    for pid in sorted(CURRENT):
+        s = pcs[pid].cam_solid if pid in ("MK-10a", "MK-10b") else pcs[pid].solid
+        cq.exporters.export(cq.Workplane().add(s), str(EXPORT / "current" / f"{pid}.step"))
     for pid in ("MK-10a", "MK-10b"):
-        cq.exporters.export(cq.Workplane().add(pcs[pid].cam_solid), str(EXPORT / f"{pid}-unslit.step"))
+        if pid not in CURRENT:
+            cq.exporters.export(cq.Workplane().add(pcs[pid].cam_solid), str(EXPORT / f"{pid}-unslit.step"))
     import flat_a as FA
     P, IN = FA.P, 25.4
 
@@ -270,14 +312,16 @@ def build() -> list[dict]:
         step, src = step_for(pid)
         bb = p["bbox"]
         dims = sorted([round(bb[1] - bb[0], 1), round(bb[3] - bb[2], 1), round(bb[5] - bb[4], 1)], reverse=True)
-        batch = next((b for b, ps in BATCHES.items() if pid in ps), "pending")
+        quoted_in = [b for b, ps in BATCHES.items() if pid in ps]
+        batch = quoted_in[-1] if quoted_in else "pending"  # the latest quote; any earlier one is superseded
         recs.append(dict(
             pid=pid, name=p["name"], state=p["state"], route=p["route"], qty=p["qty"], material=p["material"],
             size_mm=" x ".join(f"{d:g}" for d in dims), batch=batch,
             process="Sheet Metal" if pid in SHEET else "CNC Machining", xometry_material=xometry_material(p),
             step=str(pathlib.Path(step).relative_to(REPO)) if step.startswith(str(REPO)) else step, step_source=src,
-            drawing=(f"desktop-lpbf/fast-track/fab/drawings/{pid}.pdf" if pid != "MK-22b" else
-                     f"desktop-lpbf/fast-track/fab/drawings/MK-22b.pdf at PR 364's {PR364}"),
+            superseded=quoted_in[:-1],
+            drawing=(f"desktop-lpbf/fast-track/fab/drawings/MK-22b.pdf at PR 364's {PR364}" if pid == "MK-22b" else
+                     f"desktop-lpbf/fast-track/fab/drawings/{pid}.pdf at {MERGED if pid in CURRENT else FIRST_RUN}"),
             tight=tight, tight_n=n, rough_uin=rough, rough_n=(ROUGH_N.get(pid, 1) if rough else None),
             threads=threads, finish=finish,
             set_material=(next((v for k, v in SHEET_MATERIAL.items() if p["material"].startswith(k)), None) if pid in SHEET
