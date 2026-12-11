@@ -1076,7 +1076,7 @@ def _library():
         ("q1", "Eaton FAZ-C20-2-NA (Q1)", lambda: DIN.from_spec("breaker_2p"), "A", "B"),
         ("q2", "Eaton FAZ 1-pole (Q2-Q4)", lambda: DIN.from_spec("breaker_1p"), "B", "B"),
         ("g9se", "Omron G9SE-201", lambda: DIN.from_spec("g9se"), "B", "B"),
-        ("relays", "Phoenix PLC-RSC-24DC/21 x 2", lambda: DIN.relay_module(2), "B/C", "B/C"),
+        ("relays", "Phoenix PLC-RSC-24DC/21 x 2, PLC-ATP BK end plates", lambda: DIN.relay_module(2), "B", "B"),
         ("mos", "Weidmüller MOS 5VTTL/24VDC x 8", lambda: DIN.mos_ttl(8), "B", "B"),
         ("contactor", "WEG CWBS12-33-30C03", lambda: DIN.weg_contactor(), "A", "B"),
         ("ssr", "Crydom D1D20 on HS201DR", lambda: DIN.ssr_heatsink(), "B", "B"),

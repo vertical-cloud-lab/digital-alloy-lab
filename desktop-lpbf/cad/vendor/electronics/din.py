@@ -164,28 +164,61 @@ def terminal_block(n, pitch=None, H=None, D=None, color=None, key="dn_t12", labe
 
 
 def relay_module(n=1, w=None, H=None, D=None, key="plc_rsc", label=None):
-    """n Phoenix Contact PLC-RSC-24DC/21 relay modules side by side (6.2 wide, 80 along the panel, 94 out from it to
-    the release lever), a 2 mm PLC-ATP end plate at each end of the group. The stepped terminal profile is scaled from
-    the maker's photo (est., +-3); the relay's black shell on the gray base, the lever orange."""
+    """n Phoenix Contact PLC-RSC-24DC/21 relay modules side by side, a 2 mm PLC-ATP BK end plate at each end of the
+    group. Each module: Phoenix's side profile (catalog.SPEC["plc_rsc"], traced off its vector drawings in
+    fit/plc_rsc.py), 6.2 wide, the bridge shafts through it; the relay in its window, the lever and the LED as their
+    own bodies; the wire entries in the step walls and the screws from the front. Ports: "coil" (A1+, A2-, out of the
+    latch side, -y) and "contacts" (11, 14, 12, out of the lever side, +y), each at the group's middle."""
     from .catalog import SPEC                                                 # noqa: PLC0415
     s = SPEC[key]
     w, ep = s["w"], s["end_plate"]
     y0r, y1r, z0r, z1r = s["relay"]
-    ly0, ly1, lz0, lz1 = s["lever"]
-    bases, shells, levers = [], [], []
-    plates = [din_profile_body(ep, [(-40.0, RAIL_H), (40.0, RAIL_H), (40.0, 66.0), (-40.0, 66.0)], "term_gray", x0=0.0)]
+    lever_cut = cq.Workplane("YZ").polyline(s["lever_cut"]).close().extrude(w + 2.0).val()
+    ly0, ly1, lz0, lz1 = s["led"]
+    ew, eh, ed = s["entry"]
+    one = din_profile_body(w - 0.05, s["profile"], "term_gray", x0=0.0)
+    xm = (w - 0.05) / 2
+    relay = box(xm - s["relay_w"] / 2, xm + s["relay_w"] / 2, y0r, y1r, z0r, z1r)
+    lever = one.intersect(lever_cut.translate(V(-1.0, 0, 0))).intersect(
+        box(xm - s["lever_w"] / 2, xm + s["lever_w"] / 2, -100, 100, 0, 200))
+    led = one.intersect(box(xm - s["led_w"] / 2, xm + s["led_w"] / 2, ly0, ly1, lz0, lz1))
+    cuts = [box(-1.0, w + 1.0, y0r, y1r, z0r, z1r + 5.0), lever_cut.translate(V(-1.0, 0, 0)),
+            box(-1.0, w + 1.0, ly0, ly1, lz0, lz1)]
+    heads = []
+    for side, sg in (("contacts", 1.0), ("coil", -1.0)):
+        for (yw, za, zb) in s["walls"][side]:                     # the wire entries, ed deep into the wall
+            zc = (za + zb) / 2
+            y_in = yw - sg * ed
+            cuts.append(box(xm - ew / 2, xm + ew / 2, min(yw, y_in) - 0.1 * (sg < 0), max(yw, y_in) + 0.1 * (sg > 0),
+                            zc - eh / 2, zc + eh / 2))
+        for (ys, zs) in s["screws"][side]:                        # the screws: a well from the front, the head 2 down
+            cuts.append(cyl(s["screw_d"] / 2, (xm, ys, zs - 4.0), "z", 6.0))
+            heads.append(cyl(s["screw_d"] / 2 - 0.2, (xm, ys, zs - 3.0), "z", 1.0))
+    base = one
+    for c in cuts:                                                # one by one: the cutters overlap each other
+        base = base.cut(c)
+    heads_one = comp(heads)
+    bases, relays, levers, leds, screws = [], [], [], [], []
     for k in range(n):
         x0 = ep + k * w
-        bases.append(din_profile_body(w - 0.05, s["profile"], "term_gray", x0=x0))
-        shells.append(rbox(x0 + 0.3, x0 + w - 0.35, y0r, y1r, z0r, z1r, r=0.8, edges="|X"))
-        levers.append(box(x0 + 1.5, x0 + w - 1.5, ly0, ly1, lz0, lz1))
-    plates.append(din_profile_body(ep, [(-40.0, RAIL_H), (40.0, RAIL_H), (40.0, 66.0), (-40.0, 66.0)], "term_gray",
-                                   x0=ep + n * w))
+        bases.append(base.translate(V(x0, 0, 0)))
+        relays.append(relay.translate(V(x0, 0, 0)))
+        levers.append(lever.translate(V(x0, 0, 0)))
+        leds.append(led.translate(V(x0, 0, 0)))
+        screws.append(heads_one.translate(V(x0, 0, 0)))
+    plates = [din_profile_body(ep, s["atp"], "dark", x0=0.0), din_profile_body(ep, s["atp"], "dark", x0=ep + n * w)]
     it = Item(key, label or f"Relay modules, {n} x PLC-RSC-24DC/21")
-    it.add("bases", comp(bases + plates), "term_gray")
-    it.add("relays", comp(shells), "dark")
+    it.add("bases", comp(bases), "light_gray")
+    it.add("end plates (PLC-ATP BK)", comp(plates), "black")
+    it.add("relays", comp(relays), "white")
     it.add("levers", comp(levers), "orange")
-    it.meta.update(w=n * w + 2 * ep, H=s["H"], D=s["D"], n=n)
+    it.add("LEDs", comp(leds), "yellow")
+    it.add("terminal screws", comp(screws), "steel")
+    it.meta.update(w=n * w + 2 * ep, H=s["H"], D=s["D"], n=n, grade="B")
+    xc = ep + n * w / 2
+    (yc, zc0, zc1), (yk, zk0, zk1) = s["walls"]["contacts"][1], s["walls"]["coil"][0]
+    it.port("contacts", (xc, yc + 5.0, (zc0 + zc1) / 2), (0, 1, 0))
+    it.port("coil", (xc, yk - 5.0, (zk0 + zk1) / 2), (0, -1, 0))
     return it
 
 

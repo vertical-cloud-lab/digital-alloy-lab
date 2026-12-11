@@ -31,12 +31,29 @@ SOURCES = {
                             url="https://www.mouser.com/datasheet/3/507/9/phoenix_contact_2966171_en.pdf",
                             sha256="446af038ff65dfa0b299b4ce80cf607257f7b103c84e1ae6fed34e1e6a414424",
                             gives="Phoenix's data sheet (Nov 5, 2025): width 6.2, height 80, depth 94, 0.14-2.5 mm2, "
-                                  "strip 8 mm; no dimensional drawing. Mouser answers a plain client with a bot page: "
+                                  "strip 8 mm; its photo: gray base, white relay, orange lever, yellow LED; no drawing. Mouser answers a plain client with a bot page: "
                                   "fetched in a headed browser", browser=True),
     "phoenix_ds_2010": dict(file="2966171.pdf", bytes=170850,
                             url="https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/2966171.pdf",
                             sha256="3108e15c9ff896f65643668dc0e005f85cecc6b04ede7f8ea26ebc9133827690",
                             gives="Phoenix's catalog extract (Mar 24, 2010): the product photo (390 x 408 px), 6.2 / 94 / 80"),
+    "plc_v8_out": dict(file="PLC-V8-FLK14-OUT_2295554.pdf", bytes=1609626,
+                       url="https://rspsupply.com/images/downloads/Phoenix/2/Phoenix%202295554/Phoenix%20Data%20Sheet.pdf",
+                       sha256="1f2c2e8a3bf24bc91bbc95b5b9833ffb38bedbc7612d26e65b59542518d3d11d",
+                       gives="Phoenix's PLC-V8/FLK14/OUT data sheet (2023-11-27), page 6: a 6.2 mm PLC module on NS 35 "
+                             "drawn as vector lines, the adapter on its latch side: 87, 94, 64 + 40 = 104"),
+    "plc_v8_in": dict(file="PLC-V8-FLK14-IN_2296553.pdf", bytes=2271587,
+                      url="https://rspsupply.com/images/downloads/Phoenix/2/Phoenix%202296553/Phoenix%20Data%20Sheet.pdf",
+                      sha256="ccc1db6b8a9b5e38a50a69ac913e005ec0c930c3436e2aa7985d50bb1f36e403",
+                      gives="Phoenix's PLC-V8/FLK14/IN data sheet (2023), page 8: the same module, the adapter on its "
+                            "lever side: 87, 94, 41 + 56 = 97"),
+    "rel_mr": dict(file="REL-MR-24DC21_2961105.pdf", bytes=286209, url="https://www.farnell.com/datasheets/3577114.pdf",
+                   sha256="409a347b721ff9bab1b206be500f11d72f173902a4dd30f2c699538a3da5a119",
+                   gives="Phoenix's REL-MR-24DC/21 relay (2961105) data sheet, page 3: body 28 x 15 x 5, pins 3.5"),
+    "plc_atp": dict(file="PLC-ATP-BK_2966841.pdf", bytes=285781, url="https://switchesplus.com.au/file/2792509/94542",
+                    sha256="40b75bff33764ce09e15f5273493439e58644033b44fd0be4710c79780765699",
+                    gives="Phoenix's PLC-ATP BK separating plate (2966841): 97.4 long (53.7 to one side of the rail's "
+                          "center), 85.1 above the rail's top (90 overall), 2 thick"),
     # ---- eletechsup 24DIA16_R ----
     "eletechsup_page": dict(file="24dia16.json", bytes=None,
                             url="https://www.eletechsup.com/products/24dia16-6-5-25v-16-ch-di-npn-digital-plc-io-expanded-"
