@@ -733,7 +733,8 @@ HELD_W = {                # the heaters' load once the bed is at temperature (th
 }
 MAINS_V = 115.0
 PC_A = 3.0              # Dell QCT1250, 180 W supply: 3 A max input (owner's manual)
-ZABER_A = 1.9           # PS14S-48V37: 180 W out at about 0.85 (est.)
+ZABER_A = 2.5           # PS14S-48V37 (EDAC EA11701S): input current <= 2.5 A, the EA1170 series' max (Wall
+                        # Industries' DTEA1170 data sheet), like the PC's nameplate maximum (was 1.9, est.)
 COPPER = 0.0121         # ohm/m for 1.5 mm2 (the +-15 V cable's cores)
 CAB_AREA = 2 * (24 * IN * 24 * IN + 2 * 24 * IN * 8 * IN) / 1e6      # m2, the cabinet's six faces (free on its stand)
 K_STEEL = 5.5           # W/m2K, painted steel enclosure (IEC 60890's usual figure)
@@ -909,11 +910,11 @@ def write_md(res):
         n, w = HEATERS["lrs350"]
         save = n * w / lrs["eta"] / (MAINS_V * lrs["pf"]) - n * w / hrp["eta"] / (MAINS_V * hrp["pf"])
         L += ["## Mains: the 15 A branch", "",
-              f"{', '.join(over)} peak at up to **{top} A**, with every heater on in the warm-up and the PC at its "
-              "supply's nameplate maximum. A load that runs 3 h or more may take only 80 % of its breaker (NEC "
+              f"{', '.join(over)} peak at up to **{top} A**, with every heater on in the warm-up and the PC and the Zaber supply at "
+              "their nameplate maximum input. A load that runs 3 h or more may take only 80 % of its breaker (NEC "
               "210.20(A)): 12 A on a 15 A branch. The warm-up lasts 10-15 min, and with the heaters held the branch "
-              f"carries at most {held} A, so this is a peak, not a continuous load. It still sits at the 15 A "
-              "breaker's limit, so either:", "",
+              f"carries at most {held} A, so this is a peak, not a continuous load. It still "
+              f"{'sits at' if top <= 15.0 else 'goes past'} the 15 A breaker's limit, so either:", "",
               "- run the cabinet from a 20 A branch (NEMA 5-20), or",
               f"- give the Ø40 bed the HRP-600-24 as well. Its power factor is 0.99, against the LRS-350-24's 0.55 "
               f"(it has no PFC), so it draws {save:.1f} A less for the same {n * w:.0f} W.", ""]
