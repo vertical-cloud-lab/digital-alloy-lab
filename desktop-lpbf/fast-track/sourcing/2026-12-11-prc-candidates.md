@@ -32,7 +32,8 @@ A PRC-made part is judged on its specifications like any other.
 - **Data sheets:** public PDF data sheets were fetched through the same tunnel and read as text.
 - **What wasn't done:** nobody was contacted, nothing was put in a cart, and no form was filled in.
 - **Bot checks:** none was clicked or solved, and no site was retried after one (the list is in §4).
-- **Times:** all read times are UTC on 2026-12-11.
+- **Times:** all read times are UTC on 2026-12-11. Every page and PDF read is listed in
+  [`2026-12-11-prc-reads.csv`](2026-12-11-prc-reads.csv) (116 reads, 15:54–16:41).
 
 ## 1. PRC-made laser candidates
 
