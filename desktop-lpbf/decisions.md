@@ -471,8 +471,9 @@ and for this machine. Nothing was bought and nobody was contacted.
   [PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294)'s branch). Three PRC makers state M² ≤ 1.1
   for a 500 W laser sold for metal printing:
   - Maxphotonics' Elite MFSC 500, on a 10 µm core;
-  - Huaray's YFCW500, on a 14 µm core;
-  - Raycus's RFL-C500AM, on a 25 µm core (a reseller's figure).
+  - Raycus's RFL-C500AM, on a 14 µm core (a German distributor's data sheet), with back-reflection protection and
+    analog control;
+  - Huaray's YFCW500, on a 14 µm core.
 
   All three are water-cooled and sold by quote, so none has a price yet. The same file covers PRC options for the other
   parts. The only clear saving there is a JGS2 cover slide.
