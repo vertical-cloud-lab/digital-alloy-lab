@@ -355,7 +355,7 @@ def _dsub_local(n, standoffs=True, flange=True):
 #    sockets, push-ins and labels B (the drawing, and two listing photos calibrated on the housing)
 # --------------------------------------------------------------------------------------------------
 # SCANLAB's hurrySCAN 25 sheet (06/2002, "preliminary") and its hurrySCAN 20/25 sheet (08/2003), both in the Wayback
-# Machine (fetch_sources.py), draw the beam-entrance side and the bottom with dimensions. Their vector paths read to
+# Machine (recon/hs25/sources.py), draw the beam-entrance side and the bottom with dimensions. Their vector paths read to
 # 0.01 mm at the sheets' scale (0.66 pt per mm; every printed dimension checks to 0.05 mm):
 # - the input axis 30.0 above the housing's bottom face (was 43.5, est.) and 29.88 from the objective axis; the
 #   objective axis 57.15 from the entrance face (was 57.3) and 79.88 / 60.12 from the side faces (was 84.9 / 55.1);
@@ -366,7 +366,7 @@ def _dsub_local(n, standoffs=True, flange=True):
 #   standing 4.6 proud of the face (cut flush with the +y and entrance faces), held by 4 screws on R60. The lens seats
 #   on that plate, so ft_model.levels() puts the head's bottom face 4.6 above the lens's flange A.
 # The seller's photos 06 and 08 of this unit (eBay 358291508540, read 2026-12-10), each calibrated on the housing's
-# corners and the drawing's holes (06: f 2772 px, 2.3 px RMS; 08: f 2661 px, 1.3 px RMS; recon/README.md), place what
+# corners and the drawing's holes (06: f 2772 px, 2.3 px RMS; 08: f 2661 px, 1.3 px RMS; recon/hs25/README.md), place what
 # the drawing leaves out, to about 1.5 mm: the push-ins 8.3 +- 2 from the entrance face on the top face (two brass
 # bodies with push-in elbows, WATER, and a straight push-in, AIR, on the drawing's W, W, A at y +44.27, +13.62, -5.38);
 # the socket names (DIGITAL_IN 25 x 6.5, POWER IN 22.6 x 6) 11 and 9.6 mm to +y of their sockets; on the -y face the
@@ -451,12 +451,12 @@ def hurryscan25():
 #    on its chamfer, input plate and the rail it bolts to (grade B: fitted to two calibrated listing photos)
 # --------------------------------------------------------------------------------------------------
 # Fitted to the seller's photos 06 and 08, with the cameras calibrated on the housing (section 2), and laid out from
-# photo 04's 4-up of the stack taken apart; recon/README.md has the method, each fit and its residuals. Stack
+# photo 04's 4-up of the stack taken apart; recon/hs25/README.md has the method, each fit and its residuals. Stack
 # coordinates: a out from the head's entrance face (-x), b along +z from the input axis, c along +y from it.
-# - Block: 11 dimensions fitted to 14 corners (9 seen in both views; 2.25 px RMS in 08, 3.2 px in 06): a 68.9 +- 0.6
-#   to 152.1 +- 0.8, b -40.0 +- 0.8 to 43.4 +- 1.2, c -42.0 +- 1.2 to 44.3 +- 1.0; a 45 deg chamfer across its far,
-#   -z edge, legs 58.8 +- 0.9, carries the mount. A Ø44 boss under it takes the turret's lens cell.
-# - Input plate on the block's +z face: 6.1 +- 1.9 thick, c -39.0 +- 1.7 to 41.7 +- 2.4, from the head's face to the
+# - Block: 11 dimensions fitted to 14 corners (9 seen in both views; 2.25 px RMS in 08, 3.2 px in 06), 1 sigma with
+#   the cameras' share: a 68.9 +- 0.7 to 152.1 +- 1.0, b -40.0 +- 1.1 to 43.4 +- 1.4, c -42.0 +- 1.7 to 44.3 +- 1.3;
+#   a 45 deg chamfer across its far, -z edge, legs 58.8 +- 1.0, carries the mount. A Ø44 boss under it takes the turret's lens cell.
+# - Input plate on the block's +z face: 6.1 +- 2.0 thick, c -39.0 +- 2.0 to 41.7 +- 2.8, from the head's face to the
 #   block's top. Back-projected onto its face in photo 08: the port Ø48.8 +- 1.2 (rim 0.6 mm RMS) on the input axis at
 #   a 110.3 +- 1.0; 4 counterbored M4 into the block on a 48 x 50 rectangle round it; 4 tapped holes for the
 #   collimator's flange on a Ø70 circle on the a and c axes (+-0.5); 3 counterbored M4 at a 14.6 into the rail, 30
@@ -466,8 +466,8 @@ def hurryscan25():
 # - Turret (its silhouettes in 06 and 08, a cylinder on the input axis): a sleeve Ø54 +- 1.1 from the base plate to a
 #   27.5, a brass focus ring Ø55.5 to 34, a knurled lock ring Ø55 to 41.4 (heights +-2), the black lens cell Ø32
 #   (photo 04) above it, into the block's boss.
-# - Rail: on the entrance face's two M6 (b 34.93; c -38.1 and 57.15), as deep as from them to the plate (17), 30 +- 4
-#   tall, its ends cut at 45 deg (photos 04, 06, 08). Base plate: under the turret on the face's 4 x M4 and 2 x 4H7,
+# - Rail: on the entrance face's two M6 (b 34.93; c -38.1 and 57.15), 17 tall (b 26.4 up to the plate), 30 +- 4 out
+#   from the face (photo 08's picks give 33-36), its ends cut at 45 deg (photos 04, 06, 08). Base plate: under the turret on the face's 4 x M4 and 2 x 4H7,
 #   6 +- 2 thick (its outline is an estimate).
 # - Mount: 6 thick, 74 x 82 with 45 deg corners, an oval window 44 x 20 over the mirror; 2 knurled thumbscrews (their
 #   heads 19-20 off the chamfer), 4 spring screws and a pivot screw (+-3).
