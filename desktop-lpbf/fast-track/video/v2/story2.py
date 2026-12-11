@@ -141,11 +141,70 @@ def meshes(key):
                              group=p.group or "")
         path.write_bytes(pickle.dumps(out, protocol=4))
     out = _split_doors(out)
+    if SEQ:
+        out = _split_halves(out)
     _MS[key] = out
     return out
 
 
 DOOR_RE = re.compile(r"\[[^\]]*\bdoor\b[^\]]*\]")
+SPLIT_RE = re.compile(r"(?i)\bsplit\b")
+
+
+def _components(V, F):
+    """Connected pieces of a mesh (vertices merged at 1 um): the piece label of each face."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    key = np.round(V * 1000.0).astype(np.int64)
+    _, inv = np.unique(key, axis=0, return_inverse=True)
+    inv = inv.ravel()
+    Fw = inv[F]
+    e = np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]]]
+    m = int(inv.max()) + 1
+    _, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(m, m)), directed=False)
+    return lab[Fw[:, 0]]
+
+
+def _split_halves(out):
+    """v2.1: a part drawn split ('Beam tube centre section, split, ...', two half-shells in one mesh) becomes its two
+    halves, '<name> (half 1)' and '(half 2)'. The mesh's pieces (as tessellated, not merged: the halves touch) are divided
+    across the axis (x or y) their centers spread along most; a piece on the cut plane itself (a cut face) goes with the
+    half its normal points away from. Each half then comes off sideways, as the split is meant for."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    res = {}
+    for n, d in out.items():
+        if not SPLIT_RE.search(n):
+            res[n] = d
+            continue
+        V, F = np.asarray(d["V"], float), np.asarray(d["F"])
+        e = np.r_[F[:, [0, 1]], F[:, [1, 2]]]
+        _, vlab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(V), len(V))),
+                                       directed=False)
+        flab = vlab[F[:, 0]]
+        labs = np.unique(flab)
+        nrm = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])      # area-weighted face normals
+        fc = V[F].mean(1)
+        area = np.linalg.norm(nrm, axis=1) + 1e-12
+        cen = np.array([(fc[flab == c] * area[flab == c, None]).sum(0) / area[flab == c].sum() for c in labs])
+        nsum = np.array([nrm[flab == c].sum(0) for c in labs])
+        mid = (V.min(0) + V.max(0)) / 2.0
+        ax = int(np.argmax([np.abs(cen[:, 0] - mid[0]).max(), np.abs(cen[:, 1] - mid[1]).max()]))
+        side = {}
+        for i, c in enumerate(labs):
+            if abs(cen[i, ax] - mid[ax]) > 0.5:
+                side[c] = bool(cen[i, ax] > mid[ax])
+            else:                                       # a cut face: its normal points to the other half
+                side[c] = bool(nsum[i, ax] < 0)
+        if len(set(side.values())) < 2:              # one solid in the CAD: cut it by the plane x = its center
+            fs = fc[:, 0] > mid[0]
+        else:
+            fs = np.array([side[c] for c in flab])
+        for j, want in enumerate((False, True)):
+            Fs = F[fs == want]
+            used, Fn = np.unique(Fs, return_inverse=True)
+            res[f"{n} (half {j + 1})"] = dict(d, V=V[used].astype(np.float32), F=Fn.reshape(-1, 3).astype(np.int32))
+    return res
 
 
 def _split_doors(out):
@@ -559,6 +618,9 @@ GRID_NODES = 500                     # nodes it may expand for one group
 GRID_MAX_PARTS = 60                  # groups bigger than this are not searched
 BIG_L = 25.0                         # litres: a kept part with a bigger box is not lifted out to let another in
 LIFT_TRY = 12                        # stuck groups (the latest first) looked at for a kept part to lift
+LIFT_MAX = 40                        # kept groups lifted in one disassembly, at most
+LIFT_WAYS = ("down", "front", "right", "left", "back", "front-down 100", "right-down 100", "left-down 100",
+             "back-down 100")
 
 
 def _seg_hits(w, sol, a, b, step=PL.STEP_MM):
@@ -633,7 +695,12 @@ def _lay_frames(V, F, K=24):
 
 
 def _why_short(why):
-    return "(not planned: time budget)" if str(why).startswith("budget") else "(no clear path)"
+    why = str(why)
+    if why.startswith("budget"):
+        return "(not planned: time budget)"
+    if why.startswith("held") or why.startswith("its place"):     # v2.1: what it could not get past
+        return f"(no clear path: {why.split(', ')[0][:44]})"
+    return "(no clear path)"
 
 
 def _flush():
@@ -647,6 +714,7 @@ class Story:
     def __init__(self, num, title, a, b, state_title=None, boxes_present=(), extra_actors=None, room=True, person=None):
         self.num, self.a, self.b = num, a, b
         self._t_start = time.time()
+        self._why = {}                                # stuck group's first key -> why it fades (v2.1)
         acts, present, self.Am, self.Bm = {}, set(), {}, {}
         ma = meshes(a) if a else {}
         mb = meshes(b) if b else {}
@@ -734,7 +802,7 @@ class Story:
 
     @staticmethod
     def assembly(name):
-        if name.endswith(" (door)"):              # a door split from its enclosure's mesh goes on its own (v2.1)
+        if name.endswith(" (door)") or re.search(r" \(half \d\)$", name):   # split from one mesh: on its own (v2.1)
             return name
         n = name.split(" [")[0]
         n = re.sub(r" #\d+$", "", n)
@@ -769,7 +837,7 @@ class Story:
             if a_.group in ("piston", "recoater"):
                 by.setdefault(("g", a_.group), []).append(k)
                 continue
-            if a_.pid:
+            if a_.pid and not SEQ:                 # v2.1: a parts line's pieces go in one at a time (a lid after its box)
                 by.setdefault(("p", a_.pid), []).append(k)
             by.setdefault(("a", self.assembly(a_.label)), []).append(k)
         for ks in by.values():
@@ -1237,6 +1305,27 @@ class Story:
         gtried = {}
         liftable = liftable or {}
         lifted, lifted_ids = [], set()
+        gofree = {}
+
+        def lift_set(x):
+            """The kept group of x and the kept cables in its way, if it has a straight way out now past only those
+            cables (taken up with it); else None. A part held by another kept part is not lifted."""
+            g = liftable[x]
+            if id(g) in gofree:
+                return gofree[id(g)]
+            s_ = [k for k in g if tl.actors[k].solid and k in w.g]
+            res = None if s_ else [g]
+            if s_:
+                self._joint_ok(s_)                    # its own overlaps at rest with its neighbors are allowed
+            for nm, way in (cands if s_ else ()):
+                if nm not in LIFT_WAYS:
+                    continue
+                bs2 = sorted({b for b in self._all_blockers(s_, way) if b not in s_})
+                if all(b in liftable and self.CABLE.search(tl.actors[b].label) for b in bs2):
+                    res = [g] + [liftable[b] for b in bs2 if id(liftable[b]) != id(g)]
+                    break
+            gofree[id(g)] = res
+            return res
 
         def new_group(g):
             """A kept group lifted out to free another: it joins the groups to take apart, ahead of all of them."""
@@ -1371,24 +1460,29 @@ class Story:
             # held only by parts that stay: the cheapest straight way out says which to lift out (and put back)
             add = []
             for i in free[:LIFT_TRY]:
+                if len(lifted) >= LIFT_MAX:
+                    break
                 best = None
                 for c, (nm, way) in enumerate(cands):
-                    if nm not in ("down", "front", "right", "left", "back", "front-down 100", "right-down 100",
-                                  "left-down 100", "back-down 100"):
+                    if nm not in LIFT_WAYS:
                         continue
                     bs = self._all_blockers(sol[i], way)
                     if not bs or any(x not in liftable for x in bs):
                         continue                    # a moving part, the room, a cabinet, the bench: not this way
-                    cost = sum(len(tl.actors[x].F) for x in bs)
+                    sets = [lift_set(x) for x in sorted(set(bs))]
+                    if any(x is None for x in sets):
+                        continue                    # a part to lift is itself held (a head by its fiber): not this way
+                    gl = {id(g): g for st_ in sets for g in st_}
+                    cost = sum(len(tl.actors[k].F) for g in gl.values() for k in g)
                     if best is None or cost < best[0]:
-                        best = (cost, bs)
+                        best = (cost, list(gl.values()))
                 if best is not None:
-                    for x in best[1]:
-                        g = liftable[x]
+                    for g in best[1]:
                         if id(g) not in lifted_ids:
                             lifted_ids.add(id(g))
                             add.append(g)
-                    break
+                    if add:
+                        break
             if add:
                 more = []                            # what is mounted on a lifted part (smaller, touching) comes too
                 for g in add:
@@ -1418,6 +1512,22 @@ class Story:
                       f": {[tl.actors[g[0]].label[:40] for g in add]}", flush=True)
                 continue
             stuck = [gs[i] for i in sorted(rem)]
+            own = {k: j for j in rem for k in sol[j]}
+            for i in sorted(rem):                    # a short reason: what most of its tried ways ran into first
+                cnt = {}
+                for c, b in blk[i].items():
+                    if c == -1:
+                        continue
+                    cnt[b] = cnt.get(b, 0) + 1
+                if -1 in blk[i]:
+                    why = f"its place overlaps {self._short(blk[i][-1])}"
+                elif cnt:
+                    b = max(cnt, key=cnt.get)
+                    who = self._short(b)
+                    why = (f"held in by {who}, itself held" if b in own else f"held in by {who}, which stays")
+                else:
+                    why = "no straight path out"
+                self._why[gs[i][0]] = why
             for i in sorted(rem):
                 for k in sol[i]:
                     w.drop(k)
@@ -1426,6 +1536,11 @@ class Story:
               f"{sum(1 for o in out if o[2] == 'grid')} by grid), {len(lifted)} kept groups lifted, {len(stuck)} stuck, "
               f"{nchk} path checks, {time.time() - t0:.0f} s", flush=True)
         return out, lifted, stuck
+
+    def _short(self, k):
+        """A part's label, short: the name before its first comma, colon or bracket."""
+        lab = self.tl.actors[k].label if k in self.tl.actors else str(k)
+        return re.split(r"[,:\[(]", lab)[0].strip()[:48]
 
     def _liftable(self, keep):
         """Kept parts that may be lifted out and put back to let a part in: their groups (groups()), if the group's box
@@ -1460,6 +1575,27 @@ class Story:
             seq_in, seq_out, seq_x = tup("in"), tup("out"), tup("x")
             st_in, st_out, st_x = cached["st_in"], cached["st_out"], cached["st_x"]
             temp = set(cached["temp"])
+            self._why.update(cached.get("why", {}))
+            for world, done, stk in ((end, seq_in, st_in), (start, seq_out, st_out)):
+                if all(g[0] in self._why for g in stk):
+                    continue
+                self._world_parts(world)                 # an older cache: the reasons, from the straight ways only
+                for g, _, _ in done:
+                    for k in g:
+                        tl.world.drop(k)
+                own = {k: j for j, g in enumerate(stk) for k in g}
+                for j, g in enumerate(stk):
+                    sol_ = [k for k in g if tl.actors[k].solid and k in tl.world.g]
+                    cnt = {}
+                    for nm, way in candidates(prefs):
+                        if nm in LIFT_WAYS and sol_:
+                            bad = check3(tl.world, sol_, way)
+                            if bad:
+                                cnt[bad[0][2]] = cnt.get(bad[0][2], 0) + 1
+                    if cnt:
+                        b = max(cnt, key=cnt.get)
+                        self._why[g[0]] = (f"held in by {self._short(b)}, itself held" if b in own and own[b] != j
+                                           else f"held in by {self._short(b)}, which stays")
             for world, phs in ((end, (seq_in, seq_x)), (start, (seq_out,))):   # the joints, for the audit and checks
                 self._world_parts(world)
                 for ph in phs:
@@ -1487,6 +1623,7 @@ class Story:
             cpath = S.CACHE / f"v2-seq-ch{self.num}-{model_sig()}.json"
             cpath.write_text(json.dumps(dict(
                 chapter=self.num, a=self.a, b=self.b, temp=sorted(temp), st_in=st_in, st_out=st_out, st_x=st_x,
+                why=dict(self._why),
                 **{ph: [(list(g), w_, h) for g, w_, h in seq] for ph, seq in (("in", seq_in), ("out", seq_out),
                                                                                ("x", seq_x))})))
         self._seq_report = dict(temp=len(temp), stuck_in=len(st_in), stuck_out=len(st_out), stuck_back=len(st_x))
@@ -1530,7 +1667,7 @@ class Story:
             if how == "lay":
                 end = self._lay(g, out=removal)
             elif how == "stuck" or way is None:
-                end = self._fade(g, why="no straight path out (enclosed)", out=removal)
+                end = self._fade(g, why=self._why.get(g[0], "no straight path out"), out=removal)
             elif removal:
                 Pm = tl.remove(g, way=[tuple(w_) for w_ in way[::-1]], verb=vb, label=lab, seat_v=seat_v)
                 end = t0 + Pm.T
