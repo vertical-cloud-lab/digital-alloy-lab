@@ -129,8 +129,11 @@ P = dict(
     head=(206.9, 140.0, 180.0), head_obj_x=57.15, head_side=(79.88, 60.12), head_disp=29.88, head_in_z=30.0,
                                  # #363: SCANLAB's own hurrySCAN 25 drawings (2002, 2003), read off their vector paths
                                  # (lo_parts.py HS25; were 57.3, (84.9, 55.1) and 43.5 est.)
-    pivot=348.1 + 20.5 + 24.3,   # chief-ray pivot: the lens nose top + the mean of its recommended mirror distances (est.;
-                                 # the process worker's range is 296-424 mm above the focus)
+    pivot=394.3,                 # chief-ray pivot (the entrance pupil) above the focus: midway between the drawn mirrors,
+                                 # the Y mirror 34.6 above flange A (18.6 before the lens's first surface, 360.8 above the
+                                 # focus) and the X mirror 29.88 beyond it (#364: process/optics_v2.v2_pupil; was 392.9,
+                                 # the lens nose top + the mean of its recommended mirror distances, est.; the process
+                                 # worker's range is 296-424 mm above the focus)
     laser_at=(-613.7, -130.0),    # #348: the 6U chassis' center x and its front panel's face y (it faces -y); its
                                   # handles 15 mm behind FT-1V's pump, which keeps its place in front of it
     fiber_R=145.0, fiber_lead=150.0,   # #348: the process fiber's bend radius (IPG: >= 100 unstressed) and straight lead

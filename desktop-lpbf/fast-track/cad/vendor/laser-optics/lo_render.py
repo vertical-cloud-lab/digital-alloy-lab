@@ -68,7 +68,7 @@ GROUPS = {
                    [((-1.0, -0.8, 0.5), 1.0)],
                    "Collimator (L1's own) and its adapter (MK-22b)",
                    "before: Ø40 x 110 (a QBH collimator, L2); after: IPG's collimator affixed to the fiber, Ø27 (27.4 "
-                   "measured), in MK-22b's slit sleeve, its 84 mm flange on the input plate's Ø70 taps round the Ø48.8 port"),
+                   "measured), in MK-22b's slit sleeve, its 84 mm flange on the input plate's Ø70 taps round the Ø48.7 port"),
     "lens": ("FT-1", ("LINOS",), ("LINOS",), (), [((-1.0, -1.0, 0.35), 1.0), ((-0.6, -0.8, -0.8), 1.0)],
              "LINOS F-Theta-Ronar 4401-288-000-20 (L4), f = 254 mm",
              "after: the datasheet's M85 x 1 nose, 45 deg cone, Ø118 body and the knurled ring holding the protective glass"),
