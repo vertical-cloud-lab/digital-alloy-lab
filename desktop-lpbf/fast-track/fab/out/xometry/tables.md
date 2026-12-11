@@ -2,116 +2,117 @@
 
 ### quotes
 
-| Quote | Batch | Pieces | Made | Upload | Configured (all pieces) | Arrives (quote page): LE / Std / Fast |
+| Quote | Batch | Pieces priced | Made | Configuring, s per piece | Arrives (cards): LE / Std / Fast | Xometry tier behind each card: LE / Std / Fast |
 |---|---|---|---|---|---|---|
-| `Q01-4892-9379` | 1-cnc-frame-window-optics | 13 | 2026-12-11 | 9 s | 582 s | Dec 31 / Jan 4 / Dec 24 |
-| `Q18-9555-8063` | 2-cnc-beds-gas-stage | 13 | 2026-12-11 | 9 s | 633 s | Dec 30 / Dec 31 / Dec 22 |
-| `Q64-1916-5987` | 3-cnc-cube-ft1v | 10 | 2026-12-11 | 9 s | 513 s | Jan 5 / Jan 7 / Dec 28 |
-| `Q41-3987-0570` | 4-cnc-t3-bed | 10 | 2026-12-11 | 117 s | 626 s | Dec 31 / Dec 31 / Dec 23 |
-| `Q22-7546-7128` | 5-turned | 14 | 2026-12-11 | 123 s | 1216 s | Jan 4 / Jan 6 / Dec 28 |
-| `Q40-5948-6033` | 6-non-aluminum | 2 | 2026-12-11 | 70 s | 251 s | Dec 30 / Dec 22 / Dec 17 |
-| `Q55-1810-0809` | 7-sheet-metal | 8 | 2026-12-11 | 116 s | 434 s | Jan 6 / Dec 31 / Dec 23 |
-| `Q72-4189-4101` | 8-mk22b-pr364 | 1 | 2026-12-11 | 48 s | 105 s | Dec 30 / Dec 22 / Dec 17 |
+| `Q01-4892-9379` | 1-cnc-frame-window-optics | 13 | 2026-12-11 | 43 | Dec 31 / Jan 4 / Dec 24 | economy (outside the US) / domestic economy / standard |
+| `Q18-9555-8063` | 2-cnc-beds-gas-stage | 13 | 2026-12-11 | 47 | Dec 30 / Dec 31 / Dec 22 | economy (outside the US) / domestic economy / standard |
+| `Q64-1916-5987` | 3-cnc-cube-ft1v | 10 | 2026-12-11 | 49 | Jan 5 / Jan 7 / Dec 28 | economy (outside the US) / domestic economy / standard |
+| `Q41-3987-0570` | 4-cnc-t3-bed | 10 | 2026-12-11 | 46 | Dec 31 / Dec 31 / Dec 23 | economy (outside the US) / domestic economy / standard |
+| `Q22-7546-7128` | 5-turned | 14 | 2026-12-11 | 56 | Jan 4 / Jan 6 / Dec 28 | economy (outside the US) / domestic economy / standard |
+| `Q40-5948-6033` | 6-non-aluminum | 2 | 2026-12-11 | 42 | Dec 30 / Dec 22 / Dec 17 | economy (outside the US) / standard / expedite |
+| `Q55-1810-0809` | 7-sheet-metal | 8 | 2026-12-11 | 30 | Jan 6 / Dec 31 / Dec 23 | economy (outside the US) / standard / expedite |
+| `Q72-4189-4101` | 8-mk22b-pr364 | 1 | 2026-12-11 | 41 | Dec 30 / Dec 22 / Dec 17 | economy (outside the US) / standard / expedite |
+| `Q49-7105-8688` | 9-expedite-check (check: a few pieces again, on a small quote) | 8 | 2026-12-11 | 37 | Dec 31 / Dec 22 / Dec 17 | economy (outside the US) / standard / expedite |
 
 ### pieces
 
-| Piece | State | FT-1 qty | Xometry, qty 1: LE / Std / Fast | Xometry, FT-1 qty: LE / Std / Fast | In house, h (expected) | In house at $65/h | SendCutSend, qty 1 / FT-1 qty | Quote | Call (in time) | Call (cost only) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| MK-01 | S1 | 1 | $329 / $377 / $433 | $329 / $377 / $433 | 5.19 | $337 | $827 / $827 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-24, after 2026-12-18) | buy (Xometry least) |
-| MK-01c | FT-1V | 1 | $283 / $309 / $357 | $283 / $309 / $357 | 5.04 | $328 | - / - | Q64-1916-5987 | buy (Xometry least) | buy (Xometry least) |
-| MK-02a | S2 | 1 | $186 / $241 / $296 | $186 / $241 / $296 | 4.62 | $300 | $401 / $401 | Q01-4892-9379 | make (Xometry's earliest arrives 2026-12-21, after 2026-12-18) | buy (Xometry least) |
-| MK-02b | S2 | 1 | $184 / $252 / $312 | $184 / $252 / $312 | 3.89 | $253 | - / - | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-23, after 2026-12-18) | buy (Xometry least) |
-| MK-02c | S2 | 1 | $167 / $175 / $202 | $167 / $175 / $202 | 2.48 | $161 | - / - | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-21, after 2026-12-18) | make |
-| MK-02d | S2 | 1 | $171 / $196 / $235 | $171 / $196 / $235 | 2.45 | $159 | - / - | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-22, after 2026-12-18) | make |
-| MK-02e | S2 | 1 | $165 / $161 / $188 | $165 / $161 / $188 | 2.38 | $155 | - / - | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-22, after 2026-12-18) | make |
-| MK-02g | FT-1V | 1 | $197 / $233 / $282 | $197 / $233 / $282 | 4.71 | $306 | - / - | Q64-1916-5987 | buy (Xometry least) | buy (Xometry least) |
-| MK-02h | FT-1V | 1 | $182 / $224 / $272 | $182 / $224 / $272 | 3.74 | $243 | - / - | Q64-1916-5987 | buy (Xometry least) | buy (Xometry least) |
-| MK-02i | FT-1V | 1 | $164 / $166 / $195 | $164 / $166 / $195 | 2.23 | $145 | - / - | Q64-1916-5987 | make (in house costs less) | make |
-| MK-02j | FT-1V | 1 | $158 / $140 / $162 | $158 / $140 / $162 | 2.21 | $144 | - / - | Q64-1916-5987 | buy (Xometry standard) | buy (Xometry standard) |
-| MK-02f | FT-1V | 1 | $226 / $379 / $515 | $226 / $379 / $515 | 6.03 | $392 | - / - | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
-| MK-03 | FT-0 | 1 | $237 / $345 / $405 | $237 / $345 / $405 | 5.44 | $354 | $411 / $411 | Q18-9555-8063 | make (Xometry's earliest arrives 2026-12-23, after 2026-12-21) | buy (Xometry least) |
-| MK-03s | FT-0 | 4 | not priced | not priced | 2.18 | $142 | - / - | Q40-5948-6033 | make (Xometry: Macor is not among Xometry's 62 CNC materials (no ceramic or glass; 'Other' covers metal and plastic only); uploaded in Q40-5948-6033, then removed from it so its aluminum price can't be ordered) |  |
-| MK-04 | FT-0 | 1 | $221 / $355 / $460 | $221 / $355 / $460 | 7.04 | $458 | $220 / $220 | Q22-7546-7128 | make (Xometry's earliest arrives 2026-12-23, after 2026-12-21) | buy (Xometry least) |
-| MK-05 | FT-0 | 10 | $176 / $194 / $237 | $254 / $534 / $694 | 5.09 | $331 | $685 / $1,603 | Q22-7546-7128 | make (in house costs less) | buy (Xometry least) |
-| MK-06a | FT-0 | 1 | $261 / $571 / $722 | $261 / $571 / $722 | 6.15 | $400 | - / - | Q22-7546-7128 | make (Xometry's earliest arrives 2026-12-28, after 2026-12-21) | buy (Xometry least) |
-| MK-06b | FT-1V | 1 | $277 / $615 / $769 | $277 / $615 / $769 | 6.15 | $400 | - / - | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
-| MK-06c | FT-1T3 | 1 | $269 / $614 / $778 | $269 / $614 / $778 | 6.31 | $410 | - / - | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
-| MK-06d | FT-1T3 | 1 | $217 / $409 / $516 | $217 / $409 / $516 | 4.7 | $306 | - / - | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
-| MK-07 | FT-0 | 1 | $193 / $252 / $301 | $193 / $252 / $301 | 6.07 | $395 | $155 / $155 | Q18-9555-8063 | make (Xometry's earliest arrives 2026-12-23, after 2026-12-21) | buy (Xometry least) |
-| MK-08a | FT-1 | 1 | $184 / $302 / $402 | $184 / $302 / $402 | 1.08 | $70 | $18 / $18 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | make |
-| MK-08b | FT-1 | 1 | $174 / $269 / $356 | $174 / $269 / $356 | 1.08 | $70 | $16 / $16 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | make |
-| MK-08c | FT-1 | 1 | $162 / $156 / $173 | $162 / $156 / $173 | 4.9 | $318 | - / - | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry standard) |
-| MK-08d | FT-1 | 1 | $157 / $151 / $164 | $157 / $151 / $164 | 4.88 | $317 | - / - | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry standard) |
-| MK-08f | FT-1V | 1 | $156 / $149 / $161 | $156 / $149 / $161 | 4.87 | $317 | - / - | Q64-1916-5987 | buy (Xometry standard) | buy (Xometry standard) |
-| MK-08e | FT-1 | 1 | $171 / $219 / $265 | $171 / $219 / $265 | 5.05 | $328 | - / - | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry least) |
-| MK-09a | S1 | 1 | $241 / $282 / $326 | $241 / $282 / $326 | 7.0 | $455 | $352 / $352 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-23, after 2026-12-18) | buy (Xometry least) |
-| MK-09c | S1 | 4 | $152 / $135 / $158 | $183 / $263 / $314 | 3.66 | $238 | $313 / $609 | Q01-4892-9379 | make (Xometry's earliest arrives 2026-12-21, after 2026-12-18) | buy (Xometry least) |
-| MK-09d | S1 | 1 | $216 / $195 / $221 | $216 / $195 / $221 | 5.33 | $346 | $221 / $221 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-22, after 2026-12-18) | buy (Xometry standard) |
-| MK-09e | S1 | 3 | $165 / $174 / $196 | $201 / $326 / $377 | 5.13 | $333 | $279 / $457 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-23, after 2026-12-18) | buy (Xometry least) |
-| MK-09f | S1 | 1 | $230 / $206 / $224 | $230 / $206 / $224 | 4.79 | $311 | $154 / $154 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-23, after 2026-12-18) | buy (Xometry standard) |
-| MK-10a | S2 | 1 | $321 / $666 / $872 | $321 / $666 / $872 | 6.59 | $428 | - / - | Q22-7546-7128 | make (Xometry's earliest arrives 2026-12-24, after 2026-12-18) | buy (Xometry least) |
-| MK-10b | FT-1V | 1 | $216 / $343 / $416 | $216 / $343 / $416 | 6.25 | $406 | - / - | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
-| MK-10c | S2 | 1 | $278 / $567 / $708 | $278 / $567 / $708 | 5.37 | $349 | $715 / $715 | Q01-4892-9379 | make (Xometry's earliest arrives 2026-12-28, after 2026-12-18) | buy (Xometry least) |
-| MK-10d | FT-1V | 1 | $278 / $542 / $687 | $278 / $542 / $687 | 5.32 | $346 | - / - | Q64-1916-5987 | buy (Xometry least) | buy (Xometry least) |
-| MK-11a | FT-0 | 1 | $172 / $205 / $248 | $172 / $205 / $248 | 6.4 | $416 | - / - | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-23, after 2026-12-21) | buy (Xometry least) |
-| MK-11b | FT-0 | 1 | $175 / $210 / $254 | $175 / $210 / $254 | 6.4 | $416 | - / - | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-23, after 2026-12-21) | buy (Xometry least) |
-| MK-12 | FT-1 | 1 | $183 / $283 / $421 | $183 / $283 / $421 | 0.75 | $49 | $29 / $29 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | make |
-| MK-12b | FT-1V | 1 | $181 / $280 / $415 | $181 / $280 / $415 | 0.75 | $49 | - / - | Q55-1810-0809 | make (in house costs less) | make |
-| MK-13 | FT-1V | 1 | $571 / $682 / $770 | $571 / $682 / $770 | 6.6 | $429 | - / - | Q64-1916-5987 | make (in house costs less) | make |
-| MK-14 | FT-1V | 1 | $552 / $585 / $684 | $552 / $585 / $684 | 5.4 | $351 | - / - | Q64-1916-5987 | make (in house costs less) | make |
-| MK-15a | FT-1 | 1 | $255 / $216 / $246 | $255 / $216 / $246 | 4.79 | $311 | - / - | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry standard) |
-| MK-15b | FT-1 | 1 | $172 / $157 / $170 | $172 / $157 / $170 | 3.65 | $237 | - / - | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry standard) |
-| MK-15c | FT-1 | 1 | $227 / $360 / $474 | $227 / $360 / $474 | 6.73 | $437 | $382 / $382 | Q18-9555-8063 | make (in house costs less) | buy (Xometry least) |
-| MK-16 | FT-0 | 1 | $160 / $153 / $178 | $160 / $153 / $178 | 3.47 | $226 | - / - | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-22, after 2026-12-21) | buy (Xometry standard) |
-| MK-17b | FT-0 | 1 | $168 / $248 / $366 | $168 / $248 / $366 | 0.75 | $49 | $4 / $4 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | make |
-| MK-18a | S1 | 1 | $202 / $223 / $254 | $202 / $223 / $254 | 3.69 | $240 | $226 / $226 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-21, after 2026-12-18) | buy (Xometry least) |
-| MK-18b | S1 | 2 | $168 / $248 / $308 | $177 / $272 / $340 | 0.85 | $55 | $12 / $18 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | make |
-| MK-19 | FT-0 | 3 | $180 / $201 / $239 | $214 / $370 / $440 | 4.67 | $304 | $169 / $277 | Q18-9555-8063 | make (Xometry's earliest arrives 2026-12-22, after 2026-12-21) | buy (Xometry least) |
-| MK-20a | FT-0 | 1 | $156 / $132 / $150 | $156 / $132 / $150 | 1.57 | $102 | - / - | Q22-7546-7128 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | make |
-| MK-20c | FT-0 | 3 | $160 / $203 / $235 | $180 / $336 / $403 | 3.41 | $222 | $102 / $166 | Q22-7546-7128 | make (Xometry's earliest arrives 2026-12-29, after 2026-12-21) | buy (Xometry least) |
-| MK-21c | FT-1V | 2 | $487 / $427 / $536 | $819 / $879 / $1,027 | 3.38 | $220 | - / - | Q64-1916-5987 | make (in house costs less) | make |
-| MK-22a | S1 | 1 | $158 / $146 / $161 | $158 / $146 / $161 | 3.69 | $240 | $167 / $167 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives 2026-12-22, after 2026-12-18) | buy (Xometry standard) |
-| MK-22b | S1 | 1 | $219 / $467 / $822 | $219 / $467 / $822 | 5.23 | $340 | - / - | Q72-4189-4101 | make (in house costs less) | buy (Xometry least) |
-| MK-24 | FT-1T3 | 1 | $261 / $387 / $495 | $261 / $387 / $495 | 7.27 | $473 | $444 / $444 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
-| MK-24s | FT-1T3 | 4 | not priced | not priced | 2.18 | $142 | - / - | Q40-5948-6033 | make (Xometry: Macor is not among Xometry's 62 CNC materials (no ceramic or glass; 'Other' covers metal and plastic only); uploaded in Q40-5948-6033, then removed from it so its aluminum price can't be ordered) |  |
-| MK-25 | FT-1T3 | 1 | $233 / $327 / $384 | $233 / $327 / $384 | 5.59 | $363 | $270 / $270 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
-| MK-26 | FT-1T3 | 4 | $180 / $203 / $230 | $244 / $451 / $508 | 3.86 | $251 | $231 / $446 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
-| MK-27a | FT-1T3 | 1 | $199 / $307 / $371 | $199 / $307 / $371 | 7.04 | $458 | $407 / $407 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
-| MK-27c | FT-1T3 | 1 | $215 / $350 / $421 | $215 / $350 / $421 | 8.09 | $526 | $372 / $372 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
-| MK-27b | FT-1T3 | 1 | $180 / $350 / $615 | $180 / $350 / $615 | 2.49 | $162 | - / - | Q40-5948-6033 | make (in house costs less) | make |
-| MK-27d | FT-1T3 | 1 | $162 / $258 / $432 | $162 / $258 / $432 | 2.35 | $153 | - / - | Q40-5948-6033 | make (in house costs less) | make |
-| MK-28a | FT-1T3 | 1 | $186 / $301 / $399 | $186 / $301 / $399 | 1.33 | $86 | $23 / $23 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | make |
-| MK-28b | FT-1T3 | 1 | $172 / $256 / $338 | $172 / $256 / $338 | 0.83 | $54 | $20 / $20 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | make |
-| MK-28c | FT-1T3 | 1 | $163 / $152 / $169 | $163 / $152 / $169 | 4.91 | $319 | - / - | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry standard) | buy (Xometry standard) |
-| MK-28d | FT-1T3 | 1 | $157 / $150 / $162 | $157 / $150 / $162 | 4.88 | $317 | - / - | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry standard) | buy (Xometry standard) |
-| MK-28e | FT-1T3 | 1 | $184 / $251 / $305 | $184 / $251 / $305 | 5.15 | $335 | - / - | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry least) | buy (Xometry least) |
-| MK-29a | FT-1T3 | 1 | $184 / $233 / $281 | $184 / $233 / $281 | 4.41 | $287 | $397 / $397 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
-| MK-29b | FT-1T3 | 10 | $173 / $182 / $218 | $235 / $475 / $554 | 4.94 | $321 | $639 / $1,499 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
-| MK-29c | FT-1T3 | 1 | $202 / $284 / $340 | $202 / $284 / $340 | 6.94 | $451 | $140 / $140 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
-| MK-29d | FT-1T3 | 2 | $149 / $119 / $137 | $157 / $168 / $194 | 2.32 | $151 | - / - | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | make |
-| MK-30 | FT-1T3 | 1 | $162 / $158 / $182 | $162 / $158 / $182 | 3.48 | $226 | - / - | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry standard) | buy (Xometry standard) |
+| Piece | State (needed by) | FT-1 qty | Xometry, qty 1: LE / Std / Fast | Xometry, FT-1 qty: LE / Std / Fast | Arrives, own date from a Dec 14 order: LE / Std / Fast | In house, h (expected) | In house at $65/h | SendCutSend, qty 1 / FT-1 qty | Fab plan's cost | Quote | Call (in time) | Call (cost only) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MK-01 | S1 (Dec 18) | 1 | $329 / $377 / $433 | $329 / $377 / $433 | Dec 31 / Jan 5 / Dec 24 | 5.19 | $337 | $827 / $827 | $337 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 24, after the need date) | buy (Xometry least) |
+| MK-01c | FT-1V (Jan 6) | 1 | $283 / $309 / $357 | $283 / $309 / $357 | Dec 31 / Jan 5 / Dec 24 | 5.04 | $328 | - / - | $328 | Q64-1916-5987 | buy (Xometry least) | buy (Xometry least) |
+| MK-02a | S2 (Dec 18) | 1 | $186 / $241 / $296 | $186 / $241 / $296 | Dec 29 / Dec 29 / Dec 21 | 4.62 | $300 | $401 / $401 | $300 | Q01-4892-9379 | make (Xometry's earliest arrives Dec 21, after the need date) | buy (Xometry least) |
+| MK-02b | S2 (Dec 18) | 1 | $184 / $252 / $312 | $184 / $252 / $312 | Dec 30 / Dec 30 / Dec 23 | 3.89 | $253 | - / - | $253 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 23, after the need date) | buy (Xometry least) |
+| MK-02c | S2 (Dec 18) | 1 | $167 / $175 / $202 | $167 / $175 / $202 | Dec 28 / Dec 29 / Dec 21 | 2.48 | $161 | - / - | $161 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 21, after the need date) | make |
+| MK-02d | S2 (Dec 18) | 1 | $171 / $196 / $235 | $171 / $196 / $235 | Dec 29 / Dec 29 / Dec 22 | 2.45 | $159 | - / - | $159 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 22, after the need date) | make |
+| MK-02e | S2 (Dec 18) | 1 | $165 / $161 / $188 | $165 / $161 / $188 | Dec 29 / Dec 29 / Dec 22 | 2.38 | $155 | - / - | $155 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 22, after the need date) | make |
+| MK-02g | FT-1V (Jan 6) | 1 | $197 / $233 / $282 | $197 / $233 / $282 | Dec 29 / Dec 30 / Dec 22 | 4.71 | $306 | - / - | $306 | Q64-1916-5987 | buy (Xometry least) | buy (Xometry least) |
+| MK-02h | FT-1V (Jan 6) | 1 | $182 / $224 / $272 | $182 / $224 / $272 | Dec 29 / Dec 29 / Dec 22 | 3.74 | $243 | - / - | $243 | Q64-1916-5987 | buy (Xometry least) | buy (Xometry least) |
+| MK-02i | FT-1V (Jan 6) | 1 | $164 / $166 / $195 | $164 / $166 / $195 | Dec 28 / Dec 24 / Dec 21 | 2.23 | $145 | - / - | $145 | Q64-1916-5987 | make (in house costs less) | make |
+| MK-02j | FT-1V (Jan 6) | 1 | $158 / $140 / $162 | $158 / $140 / $162 | Dec 28 / Dec 24 / Dec 21 | 2.21 | $144 | - / - | $144 | Q64-1916-5987 | buy (Xometry standard) | buy (Xometry standard) |
+| MK-02f | FT-1V (Jan 6) | 1 | $226 / $379 / $515 | $226 / $379 / $515 | Dec 31 / Jan 4 / Dec 24 | 6.03 | $392 | - / - | $392 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
+| MK-03 | FT-0 (Dec 21) | 1 | $237 / $345 / $405 | $237 / $345 / $405 | Dec 30 / Dec 30 / Dec 23 | 5.44 | $354 | $411 / $411 | $354 | Q18-9555-8063 | make (Xometry's earliest arrives Dec 23, after the need date) | buy (Xometry least) |
+| MK-03s | FT-0 (Dec 21) | 4 | not priced | not priced | - | 2.18 | $142 | - / - | $142 | Q40-5948-6033 | make (Xometry: Macor is not among Xometry's 62 CNC materials (no ceramic or glass; 'Other' covers metal and plastic only); uploaded in Q40-5948-6033, then removed from it so its aluminum price can't be ordered) |  |
+| MK-04 | FT-0 (Dec 21) | 1 | $221 / $355 / $460 | $221 / $355 / $460 | Dec 30 / Dec 30 / Dec 23 | 7.04 | $458 | $220 / $220 | $458 | Q22-7546-7128 | make (Xometry's earliest arrives Dec 23, after the need date) | buy (Xometry least) |
+| MK-05 | FT-0 (Dec 21) | 10 | $176 / $194 / $237 | $254 / $534 / $694 | Dec 29 / Dec 29 / Dec 21 | 5.09 | $331 | $685 / $1,603 | $331 | Q22-7546-7128 | make (in house costs less) | buy (Xometry least) |
+| MK-06a | FT-0 (Dec 21) | 1 | $261 / $571 / $722 | $261 / $571 / $722 | Jan 5 / Jan 5 / Dec 28 | 6.15 | $400 | - / - | $400 | Q22-7546-7128 | make (Xometry's earliest arrives Dec 28, after the need date) | buy (Xometry least) |
+| MK-06b | FT-1V (Jan 6) | 1 | $277 / $615 / $769 | $277 / $615 / $769 | Jan 5 / Jan 5 / Dec 28 | 6.15 | $400 | - / - | $400 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
+| MK-06c | FT-1T3 (Jan 6) | 1 | $269 / $614 / $778 | $269 / $614 / $778 | Jan 5 / Jan 5 / Dec 28 | 6.31 | $410 | - / - | $410 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
+| MK-06d | FT-1T3 (Jan 6) | 1 | $217 / $409 / $516 | $217 / $409 / $516 | Jan 4 / Jan 4 / Dec 24 | 4.7 | $306 | - / - | $306 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
+| MK-07 | FT-0 (Dec 21) | 1 | $193 / $252 / $301 | $193 / $252 / $301 | Dec 31 / Dec 30 / Dec 23 | 6.07 | $395 | $155 / $155 | $395 | Q18-9555-8063 | make (in house costs less) | buy (Xometry least) |
+| MK-08a | FT-1 (Dec 23) | 1 | $184 / $302 / $402 | $184 / $302 / $402 | Jan 5 / Dec 29 / Dec 22 | 1.08 | $70 | $18 / $18 | $88 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | buy (SendCutSend, the fab plan's route) |
+| MK-08b | FT-1 (Dec 23) | 1 | $174 / $269 / $356 | $174 / $269 / $356 | Jan 5 / Dec 29 / Dec 22 | 1.08 | $70 | $16 / $16 | $86 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | buy (SendCutSend, the fab plan's route) |
+| MK-08c | FT-1 (Dec 23) | 1 | $162 / $156 / $173 | $162 / $156 / $173 | Dec 30 / Dec 29 / Dec 22 | 4.9 | $318 | - / - | $318 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry standard) |
+| MK-08d | FT-1 (Dec 23) | 1 | $157 / $151 / $164 | $157 / $151 / $164 | Dec 30 / Dec 29 / Dec 22 | 4.88 | $317 | - / - | $317 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry standard) |
+| MK-08f | FT-1V (Jan 6) | 1 | $156 / $149 / $161 | $156 / $149 / $161 | Dec 29 / Dec 29 / Dec 22 | 4.87 | $317 | - / - | $317 | Q64-1916-5987 | buy (Xometry standard) | buy (Xometry standard) |
+| MK-08e | FT-1 (Dec 23) | 1 | $171 / $219 / $265 | $171 / $219 / $265 | Dec 31 / Dec 30 / Dec 23 | 5.05 | $328 | - / - | $328 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry least) |
+| MK-09a | S1 (Dec 18) | 1 | $241 / $282 / $326 | $241 / $282 / $326 | Dec 31 / Jan 4 / Dec 23 | 7.0 | $455 | $352 / $352 | $455 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | buy (Xometry least) |
+| MK-09c | S1 (Dec 18) | 4 | $152 / $135 / $158 | $183 / $263 / $314 | Dec 28 / Dec 24 / Dec 21 | 3.66 | $238 | $313 / $609 | $238 | Q01-4892-9379 | make (Xometry's earliest arrives Dec 21, after the need date) | buy (Xometry least) |
+| MK-09d | S1 (Dec 18) | 1 | $216 / $195 / $221 | $216 / $195 / $221 | Dec 29 / Dec 29 / Dec 22 | 5.33 | $346 | $221 / $221 | $346 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry expedite, in Q49-7105-8688) | buy (Xometry standard) |
+| MK-09e | S1 (Dec 18) | 3 | $165 / $174 / $196 | $201 / $326 / $377 | Dec 30 / Dec 30 / Dec 23 | 5.13 | $333 | $279 / $457 | $333 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 23, after the need date) | buy (Xometry least) |
+| MK-09f | S1 (Dec 18) | 1 | $230 / $206 / $224 | $230 / $206 / $224 | Dec 30 / Dec 30 / Dec 23 | 4.79 | $311 | $154 / $154 | $311 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | buy (Xometry standard) |
+| MK-10a | S2 (Dec 18) | 1 | $321 / $666 / $872 | $321 / $666 / $872 | Dec 31 / Jan 4 / Dec 24 | 6.59 | $428 | - / - | $428 | Q22-7546-7128 | make (Xometry's earliest arrives Dec 24, after the need date) | buy (Xometry least) |
+| MK-10b | FT-1V (Jan 6) | 1 | $216 / $343 / $416 | $216 / $343 / $416 | Dec 30 / Dec 30 / Dec 23 | 6.25 | $406 | - / - | $406 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
+| MK-10c | S2 (Dec 18) | 1 | $278 / $567 / $708 | $278 / $567 / $708 | Jan 4 / Jan 5 / Dec 28 | 5.37 | $349 | $715 / $715 | $349 | Q01-4892-9379 | make (Xometry's earliest arrives Dec 28, after the need date) | buy (Xometry least) |
+| MK-10d | FT-1V (Jan 6) | 1 | $278 / $542 / $687 | $278 / $542 / $687 | Dec 31 / Jan 4 / Dec 24 | 5.32 | $346 | - / - | $346 | Q64-1916-5987 | buy (Xometry least) | buy (Xometry least) |
+| MK-11a | FT-0 (Dec 21) | 1 | $172 / $205 / $248 | $172 / $205 / $248 | Dec 31 / Dec 30 / Dec 23 | 6.4 | $416 | - / - | $416 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry expedite, in Q49-7105-8688) | buy (Xometry least) |
+| MK-11b | FT-0 (Dec 21) | 1 | $175 / $210 / $254 | $175 / $210 / $254 | Dec 31 / Dec 30 / Dec 23 | 6.4 | $416 | - / - | $416 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | buy (Xometry least) |
+| MK-12 | FT-1 (Dec 23) | 1 | $183 / $283 / $421 | $183 / $283 / $421 | Jan 5 / Dec 29 / Dec 21 | 0.75 | $49 | $29 / $29 | $78 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | buy (SendCutSend, the fab plan's route) |
+| MK-12b | FT-1V (Jan 6) | 1 | $181 / $280 / $415 | $181 / $280 / $415 | Jan 5 / Dec 29 / Dec 21 | 0.75 | $49 | - / - | $49 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route; not quoted there yet) | buy (SendCutSend, the fab plan's route; not quoted there yet) |
+| MK-13 | FT-1V (Jan 6) | 1 | $571 / $682 / $770 | $571 / $682 / $770 | Jan 6 / Jan 8 / Dec 29 | 6.6 | $429 | - / - | $429 | Q64-1916-5987 | make (in house costs less) | make |
+| MK-14 | FT-1V (Jan 6) | 1 | $552 / $585 / $684 | $552 / $585 / $684 | Dec 31 / Jan 5 / Dec 24 | 5.4 | $351 | - / - | $351 | Q64-1916-5987 | make (in house costs less) | make |
+| MK-15a | FT-1 (Dec 23) | 1 | $255 / $216 / $246 | $255 / $216 / $246 | Dec 31 / Jan 4 / Dec 23 | 4.79 | $311 | - / - | $311 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry standard) |
+| MK-15b | FT-1 (Dec 23) | 1 | $172 / $157 / $170 | $172 / $157 / $170 | Dec 30 / Dec 29 / Dec 22 | 3.65 | $237 | - / - | $237 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry fastest) | buy (Xometry standard) |
+| MK-15c | FT-1 (Dec 23) | 1 | $227 / $360 / $474 | $227 / $360 / $474 | Dec 31 / Dec 30 / Dec 23 | 6.73 | $437 | $382 / $382 | $437 | Q18-9555-8063 | make (in house costs less) | buy (Xometry least) |
+| MK-16 | FT-0 (Dec 21) | 1 | $160 / $153 / $178 | $160 / $153 / $178 | Dec 30 / Dec 29 / Dec 22 | 3.47 | $226 | - / - | $226 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | buy (Xometry standard) |
+| MK-17b | FT-0 (Dec 21) | 1 | $168 / $248 / $366 | $168 / $248 / $366 | Jan 4 / Dec 29 / Dec 21 | 0.75 | $49 | $4 / $4 | $53 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | buy (SendCutSend, the fab plan's route) |
+| MK-18a | S1 (Dec 18) | 1 | $202 / $223 / $254 | $202 / $223 / $254 | Dec 30 / Dec 29 / Dec 21 | 3.69 | $240 | $226 / $226 | $240 | Q18-9555-8063 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 21, after the need date) | buy (Xometry least) |
+| MK-18b | S1 (Dec 18) | 2 | $168 / $248 / $308 | $177 / $272 / $340 | Jan 7 / Jan 4 / Dec 24 | 0.85 | $55 | $12 / $18 | $73 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route; Xometry's earliest arrives Dec 24, after the need date) | buy (SendCutSend, the fab plan's route) |
+| MK-19 | FT-0 (Dec 21) | 3 | $180 / $201 / $239 | $214 / $370 / $440 | Dec 30 / Dec 29 / Dec 22 | 4.67 | $304 | $169 / $277 | $304 | Q18-9555-8063 | make (Xometry's earliest arrives Dec 22, after the need date) | buy (Xometry least) |
+| MK-20a | FT-0 (Dec 21) | 1 | $156 / $132 / $150 | $156 / $132 / $150 | Dec 28 / Dec 24 / Dec 21 | 1.57 | $102 | - / - | $102 | Q22-7546-7128 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | make |
+| MK-20c | FT-0 (Dec 21) | 3 | $160 / $203 / $235 | $180 / $336 / $403 | Jan 5 / Jan 7 / Dec 29 | 3.41 | $222 | $102 / $166 | $222 | Q22-7546-7128 | make (Xometry's earliest arrives Dec 29, after the need date) | buy (Xometry least) |
+| MK-21c | FT-1V (Jan 6) | 2 | $487 / $427 / $536 | $819 / $879 / $1,027 | Jan 4 / Jan 5 / Dec 28 | 3.38 | $220 | - / - | $220 | Q64-1916-5987 | make (in house costs less) | make |
+| MK-22a | S1 (Dec 18) | 1 | $158 / $146 / $161 | $158 / $146 / $161 | Dec 29 / Dec 29 / Dec 22 | 3.69 | $240 | $167 / $167 | $240 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry expedite, in Q49-7105-8688) | buy (Xometry standard) |
+| MK-22b | S1 (Dec 18) | 1 | $219 / $467 / $822 | $219 / $467 / $822 | Dec 31 / Dec 23 / Dec 18 | 5.23 | $340 | - / - | $340 | Q72-4189-4101 | make (in house costs less) | buy (Xometry least) |
+| MK-24 | FT-1T3 (Jan 6) | 1 | $261 / $387 / $495 | $261 / $387 / $495 | Jan 4 / Jan 4 / Dec 23 | 7.27 | $473 | $444 / $444 | $1,273 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
+| MK-24s | FT-1T3 (Jan 6) | 4 | not priced | not priced | - | 2.18 | $142 | - / - | $142 | Q40-5948-6033 | make (Xometry: Macor is not among Xometry's 62 CNC materials (no ceramic or glass; 'Other' covers metal and plastic only); uploaded in Q40-5948-6033, then removed from it so its aluminum price can't be ordered) |  |
+| MK-25 | FT-1T3 (Jan 6) | 1 | $233 / $327 / $384 | $233 / $327 / $384 | Dec 31 / Dec 30 / Dec 23 | 5.59 | $363 | $270 / $270 | $363 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
+| MK-26 | FT-1T3 (Jan 6) | 4 | $180 / $203 / $230 | $244 / $451 / $508 | Dec 31 / Dec 30 / Dec 22 | 3.86 | $251 | $231 / $446 | $251 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
+| MK-27a | FT-1T3 (Jan 6) | 1 | $199 / $307 / $371 | $199 / $307 / $371 | Jan 4 / Jan 4 / Dec 24 | 7.04 | $458 | $407 / $407 | $458 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
+| MK-27c | FT-1T3 (Jan 6) | 1 | $215 / $350 / $421 | $215 / $350 / $421 | Dec 31 / Dec 30 / Dec 23 | 8.09 | $526 | $372 / $372 | $526 | Q41-3987-0570 | buy (Xometry least) | buy (Xometry least) |
+| MK-27b | FT-1T3 (Jan 6) | 1 | $180 / $350 / $615 | $180 / $350 / $615 | Dec 31 / Dec 23 / Dec 18 | 2.49 | $162 | - / - | $162 | Q40-5948-6033 | make (in house costs less) | make |
+| MK-27d | FT-1T3 (Jan 6) | 1 | $162 / $258 / $432 | $162 / $258 / $432 | Dec 31 / Dec 23 / Dec 18 | 2.35 | $153 | - / - | $153 | Q40-5948-6033 | make (in house costs less) | make |
+| MK-28a | FT-1T3 (Jan 6) | 1 | $186 / $301 / $399 | $186 / $301 / $399 | Jan 5 / Dec 29 / Dec 22 | 1.33 | $86 | $23 / $23 | $109 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | buy (SendCutSend, the fab plan's route) |
+| MK-28b | FT-1T3 (Jan 6) | 1 | $172 / $256 / $338 | $172 / $256 / $338 | Jan 5 / Dec 29 / Dec 22 | 0.83 | $54 | $20 / $20 | $74 | Q55-1810-0809 | buy (SendCutSend, the fab plan's route) | buy (SendCutSend, the fab plan's route) |
+| MK-28c | FT-1T3 (Jan 6) | 1 | $163 / $152 / $169 | $163 / $152 / $169 | Dec 30 / Dec 29 / Dec 22 | 4.91 | $319 | - / - | $319 | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry standard) | buy (Xometry standard) |
+| MK-28d | FT-1T3 (Jan 6) | 1 | $157 / $150 / $162 | $157 / $150 / $162 | Dec 30 / Dec 29 / Dec 22 | 4.88 | $317 | - / - | $317 | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry standard) | buy (Xometry standard) |
+| MK-28e | FT-1T3 (Jan 6) | 1 | $184 / $251 / $305 | $184 / $251 / $305 | Dec 31 / Dec 30 / Dec 23 | 5.15 | $335 | - / - | $335 | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry least) | buy (Xometry least) |
+| MK-29a | FT-1T3 (Jan 6) | 1 | $184 / $233 / $281 | $184 / $233 / $281 | Dec 29 / Dec 29 / Dec 22 | 4.41 | $287 | $397 / $397 | $287 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
+| MK-29b | FT-1T3 (Jan 6) | 10 | $173 / $182 / $218 | $235 / $475 / $554 | Dec 29 / Dec 29 / Dec 22 | 4.94 | $321 | $639 / $1,499 | $321 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
+| MK-29c | FT-1T3 (Jan 6) | 1 | $202 / $284 / $340 | $202 / $284 / $340 | Dec 30 / Dec 30 / Dec 23 | 6.94 | $451 | $140 / $140 | $451 | Q22-7546-7128 | buy (Xometry least) | buy (Xometry least) |
+| MK-29d | FT-1T3 (Jan 6) | 2 | $149 / $119 / $137 | $157 / $168 / $194 | Dec 29 / Dec 24 / Dec 21 | 2.32 | $151 | - / - | $151 | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | make |
+| MK-30 | FT-1T3 (Jan 6) | 1 | $162 / $158 / $182 | $162 / $158 / $182 | Dec 30 / Dec 29 / Dec 22 | 3.48 | $226 | - / - | $226 | Q41-3987-0570 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry standard) | buy (Xometry standard) |
 
 ### totals
 
-| Lead time | Pieces | All in house | All Xometry | Cheapest mix | Bought / made in the mix |
+| Lead time | Pieces | All by the fab plan | All Xometry | Cheapest mix | From Xometry / by the plan |
 |---|---|---|---|---|---|
-| Least Expensive | 71 | $20,235 | $15,741 | $13,711 | 51 / 20 |
-| Standard | 71 | $20,235 | $22,242 | $16,676 | 37 / 34 |
-| Fastest | 71 | $20,235 | $27,739 | $17,981 | 24 / 47 |
-| Any: the cheapest of the three, per piece | 71 | $20,235 | $15,534 | $13,545 | 52 / 19 |
-| The cheapest option that arrives by the piece's need date | 71 | | | $16,666 | 28 / 43 |
+| Least Expensive | 71 | $21,162 | $15,741 | $13,838 | 51 / 20 |
+| Standard | 71 | $21,162 | $22,242 | $16,803 | 37 / 34 |
+| Fastest | 71 | $21,162 | $27,739 | $18,130 | 25 / 46 |
+| Any: the cheapest of the three, per piece | 71 | $21,162 | $15,534 | $13,672 | 52 / 19 |
+| **The calls:** the cheapest option that arrives by the piece's need date (SendCutSend too, for sheet pieces) | 71 | | | **$16,752** | 31 Xometry + 8 SendCutSend / 32 |
 | Not priced by Xometry (in house in every mix) | 2 | $284 | | | |
 
 ### states
 
-| State | Needed by | Pieces priced | In house at $65/h | Xometry LE | Xometry Std | Xometry Fast |
-|---|---|---|---|---|---|---|
-| S1 | 2026-12-18 | 10 | $2,895 | $2,156 | $2,756 | $3,472 |
-| S2 | 2026-12-18 | 7 | $1,805 | $1,471 | $2,257 | $2,814 |
-| FT-0 | 2026-12-21 | 12 | $3,673 | $2,390 | $3,711 | $4,623 |
-| FT-1 | 2026-12-23 | 9 | $2,137 | $1,685 | $2,113 | $2,671 |
-| FT-1V | 2027-01-06 | 14 | $4,076 | $4,259 | $5,525 | $6,714 |
-| FT-1T3 | 2027-01-06 | 19 | $5,649 | $3,780 | $5,879 | $7,445 |
+| State | Needed by | Pieces priced | By the fab plan | Xometry LE | Xometry Std | Xometry Fast | The calls: Xometry / SendCutSend / in house | The calls' cost | Shop hours (expected): all / under the calls |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | 2026-12-18 | 10 | $2,913 | $2,156 | $2,756 | $3,472 | 2 / 1 / 7 | $2,890 | 44.6 / 35.5 |
+| S2 | 2026-12-18 | 7 | $1,805 | $1,471 | $2,257 | $2,814 | 0 / 0 / 7 | $1,805 | 27.8 / 27.8 |
+| FT-0 | 2026-12-21 | 12 | $3,677 | $2,390 | $3,711 | $4,623 | 1 / 1 / 10 | $3,659 | 56.5 / 50.1 |
+| FT-1 | 2026-12-23 | 9 | $2,200 | $1,685 | $2,113 | $2,671 | 5 / 3 / 1 | $1,707 | 32.9 / 9.6 |
+| FT-1V | 2027-01-06 | 14 | $4,076 | $4,259 | $5,525 | $6,714 | 9 / 1 / 4 | $3,141 | 62.7 / 18.4 |
+| FT-1T3 | 2027-01-06 | 19 | $6,492 | $3,780 | $5,879 | $7,445 | 14 / 2 / 3 | $3,551 | 86.9 / 9.3 |
 
 ### reads
 
@@ -128,7 +129,7 @@
 | MK-09c | 0 | 3 | yes: Material, Finish match; 2 mismatch | 8/8 passed |
 | MK-09d | 0 | 14 | yes: Material, Finish, Inserts match; 1 mismatch | 8/8 passed |
 | MK-09e | 4 | - | no (not read on the card) | 8/8 passed |
-| MK-10a | 8 | mismatch | yes:  match; 1 mismatch | 8/8 passed |
+| MK-10a | 8 | not listed | yes: none listed as matching; 1 mismatch | 8/8 passed |
 | MK-11a | 0 | matches | yes: Material, Finish, Threads and Tapped Holes, Inserts match | Wall Thickness Check: Warning (thicken to 0.024″) |
 | MK-11b | 0 | matches | yes: Material, Finish, Threads and Tapped Holes, Inserts match | Wall Thickness Check: Warning (thicken to 0.024″) |
 | MK-15a | 0 | mismatch | yes: Material, Finish match; 2 mismatch | 8/8 passed |
