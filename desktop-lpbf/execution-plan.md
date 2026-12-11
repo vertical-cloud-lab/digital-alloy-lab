@@ -31,8 +31,8 @@ How this was made:
   - the laser, if it's new;
   - otherwise the gas-tight blower (4–6 weeks; none chosen yet) and the ≥ 500 W shutter (quote only).
 
-  Order those three before the freeze. Buy now the in-stock parts that are down to their last units (§2.4), and replace
-  the IDEC E-stops (31–35 weeks) and position switch (27 weeks) with stocked parts.
+  Order those three before the freeze. Buy now the in-stock parts that would take weeks once they're gone (§2.4), and
+  replace IDEC's guard lock and position switch (16 and 27 weeks) with UK-made IDEM switches that are in stock.
 - **Machining** (§3): five packages for four shops working in parallel, plus sheet metal and weldments.
   - **Package A** is the critical one: the chamber shell and seal parts, on a 4th or 5th axis, with Ra 0.8 µm seal lands
     (94 h).
@@ -142,8 +142,9 @@ These are v1's own open items. The first three are purchases with no catalog par
    a build, from liquid argon (check that the dewar's vaporizer can deliver 240 L/min continuously). §2 and §5 cover what
    that costs the site.
 2. **L4, the shutter for 500 W CW or more.** No catalog shutter has a published price or lead time.
-3. **S2's guard-position switch and S3's E-stops.** The IDEC HS6B-12B05 has a 27-week lead time, and the IDEC E-stops 31–35
-   weeks at RS (§2.3). Stocked parts have to replace them, and the safety controller's wiring follows.
+3. **S2's guard lock and guard-position switch.** The IDEC HS6B-12B05 has a 27-week lead time, and one HS5L is left before a
+   16-week wait. IDEM's UK-made KL1-P-221002 and IDIS-190055 are in stock (§2.3); the guard's mounts and the safety
+   controller's wiring follow them.
 4. **The lid's cover-slide drawer slot is drawn enclosed, so it can't be cut as drawn** (`hours.csv`'s note on the lid):
    open it from below, or plan a sinker EDM. It's the one machined part with a known blocker.
 5. **Two parts have no drawing sheet:** the L reservoir's body and B3's outlet insert. Both are in the model
@@ -210,22 +211,22 @@ distributor's country-of-origin field where it shows one.
 | Line | Item: v1's pick | Published lead time (2026-12-11) | In stock? | Used or alternate | Path? |
 |---|---|---|---|---|---|
 | M3 | Z actuator: THK KR2602A-0160-0-01A0 | Oriental Motor (a THK reseller): "Lead Time: Contact your local sales office": quote needed. THK's own store shows no price without a login | not stated | THK's KR Quick Ship program: "shipping timeframes of 2 days to 2 weeks depending on current stock levels" (no sizes listed). MISUMI LX26, a KR26 equivalent: "15 Days or more" (search snippet). HIWIN KK40: quote needed | possibly (unknown) |
-| M1, M4 | Rotary feedthroughs: Ferrotec SFL-006-NN (6 mm, flange) and SSL-005-NN (5 mm, threaded) | quote needed ("submit your request") | not stated | Ideal Vacuum: MoreTec SSB006NN (6 mm), "Available Now 19"; Rigaku FD-F1-KF25-0250-LC (1/4 in., KF25), "Available Now 4". Check each one's mount against the drawn port before swapping | no, with a stocked alternate |
+| M1, M4 | Rotary feedthroughs: Ferrotec SFL-006-NN (6 mm, flange) and SSL-005-NN (5 mm, threaded) | quote needed ("submit your request") | not stated | Ideal Vacuum: MoreTec SSB006NN (6 mm), "Available Now 19", $594.50; Rigaku FD-F1-KF25-0250-LC (1/4 in., KF25), "Available Now 4", $808.59. Both are rated to 80 °C, and their mounts differ from the drawn ports | possibly: a swap needs the ports redrawn and the wall temperature checked |
 | M2, C3 | Servos and motion: Teknic ClearPath-SD CPM-SDSK-2311S-RLN (2), ClearCore CLCR-4-13; Geckodrive G201X | ClearPath: "Ships in: 3 Days"; ClearCore: "Quantities up to 5 generally ship within 3 business days"; Geckodrive: no time for the part, and its site says parts are ready to ship | yes | – | no |
-| B3 | Zero-point clamps: SCHUNK VERO-S NSE-HT mini 88-20 V1 (1460874), 2; SPC-HT mini 20 pins (1393006), 2 | quote needed. SCHUNK's US shop shows no price or time without a login, and MROSupply's ship time loads only for a logged-in user. On 2026-11-25 a search snippet of MROSupply's page said "typically shipped within 1 day". No distributor lists the pin | not stated | AMF K10, STARK.easyclick and Jergens ball-lock modules: quote needed, and each would change B3's arms and the floor's inserts | **possibly**: no drop-in alternate |
-| B4 | Release air: SMC VT307-5DZ1-01N and fittings | Proax: "40 in stock at SMC", "Estimated Lead Time 2 - 3 weeks". SMC's other parts at RS: 3–5 weeks | at SMC | – | no |
+| B3 | Zero-point clamps: SCHUNK VERO-S NSE-HT mini 88-20 V1 (1460874), 2; SPC-HT mini 20 pins (1393006), 2 | quote needed. SCHUNK's US shop shows no price or time without a login, and MROSupply's ship time loads only for a logged-in user. On 2026-11-25 a search snippet of MROSupply's page said "typically shipped within 1 day". No distributor lists the pin | not stated | none found rated for the hot module: AMF's K10 is rated to 80 °C. STARK.easyclick and Jergens ball locks: quote needed, and each would change B3's arms and the floor's inserts | **possibly**: no alternate |
+| B4 | Release air: SMC VT307-5DZ1-01N and fittings | Proax: "40 in stock at SMC", "Estimated Lead Time 2 - 3 weeks". (The SMC cylinders and valves read with it, none in stock at RS and 4–5 weeks, are A3's door drive, which v1 defers) | at SMC | – | no |
 | H1 | B3's heater stack: McMaster 3714N36 cartridges; SST weld-in feedthroughs FA10443 (power) and FA11632 / FA11631 (thermocouple) in B3's rod end | McMaster: only its general policy (the page needs JavaScript). SST: quote needed ("Lead times can vary based on the parts ordered and volume") | McMaster: presumably | Ideal Vacuum's weld-on Type K feedthroughs P108055 ("In Stock 1") and P108057 ("In Stock 1"), KF16 thermocouple P108061 ("In Stock 14") and KF16 power P1011490 ("In Stock 5"). The 4-pin power P108038 is out of stock until 2027-01-26. A swap changes the rod end's seven weld-ins | **possibly**: they must reach package B's welder |
-| H2 | Heater power and limit: Mean Well LRS-350-24, Crydom D1D20 + HS151, DwyerOmega CN708, AutomationDirect SOLO SL4824-RR-D, 2 WEG CWBS12-33-30C03 | LRS-350-24 at TRC: "2,244 in stock" (made in the Philippines). D1D20 at Digi-Key: "In-Stock: 1,282". HS151 at RS: "14 Weeks". CN708 at Digi-Key: "In-Stock: 6" (standard lead time 12 weeks). SOLO: "117 Available". CWBS12: "8 Available" (made in Brazil) | yes, except the heat sink | any stocked heat sink rated for the SSR (est.) | buy the CN708 and the CWBS12s now |
-| S1 | Safety controller: Banner XS26-2 + XS16si + XS2so + SC-USB2; 4 WEG CWBS9-33-30C03 | Digi-Key: XS26-2 **"In-Stock: 1"**, standard lead time 4 weeks; XS16si, 34; XS2so, 7; SC-USB2, 42 (standard lead time 20 weeks). RS: XS26-2, "7 Weeks". CWBS9 at AutomationDirect: "106 Available" | **one unit** | Pilz's configurable base at RS: "35 Weeks" | **buy now**, or 4–7 weeks |
-| S2 | Guard lock and position switch: IDEC HS5L-VC44M-G + HS9Z-A51; HS6B-12B05 | HS5L at Digi-Key: **"In-Stock: 1"**, standard lead time 16 weeks. The actuator at RS: "5 Weeks". HS6B: not stocked at Digi-Key (27 weeks, §1.3) | **one unit** | Schmersal AZM201 guard lock at RS: "3 Weeks". Omron D4NS position switch at RS: "3 Weeks". Banner SI-QS at RS: "5 Weeks". Telemecanique XCSLF: "17 Weeks" | **buy now**, or swap to Schmersal and Omron (3 weeks) |
-| S3 | E-stops: IDEC XA1E-BV3U02-R (2) and XW1E-BV402M-R (2) | RS: XA1E **"35 Weeks"**, XW1E **"31 Weeks"**. Digi-Key shows prices but no counts | not shown | other 40 mm, 2NC, twist-release E-stops: Schneider XB5AS8444 at Digi-Key, $121.28 with no count shown (read 03:12 UTC); Allen-Bradley 800FP-MT44PX02 (not read). Stock check needed | **yes, if kept**: swap before the freeze |
+| H2 | Heater power and limit: Mean Well LRS-350-24, Crydom D1D20 + HS151, DwyerOmega CN708, AutomationDirect SOLO SL4824-RR-D, 2 WEG CWBS12-33-30C03 | LRS-350-24 at TRC: "2,244 in stock" (TRC says made in the Philippines; D8 had China, so check the label). D1D20 at Digi-Key: "In-Stock: 1,282". HS151: 12 at RS, then "14 Weeks". CN708 at Digi-Key: "In-Stock: 6", then a standard lead time of 12 weeks. SOLO: "117 Available" (made in India). CWBS12: "8 Available" (made in Brazil) | yes | – | no, if the CN708, the HS151 and the CWBS12s are bought now |
+| S1 | Safety controller: Banner XS26-2 + XS16si + XS2so + SC-USB2; 4 WEG CWBS9-33-30C03 | XS26-2: Digi-Key "In-Stock: 1" (standard lead time 4 weeks) and 4 at RS (then "7 Weeks"). XS16si, 34; XS2so, 7; SC-USB2, 42 (then 20 weeks). CWBS9 at AutomationDirect: "106 Available" | **5 units** | Pilz's configurable base: 2 at RS, then "35 Weeks" | no, if bought now; 4–7 weeks once these go |
+| S2 | Guard lock and position switch: IDEC HS5L-VC44M-G + HS9Z-A51; HS6B-12B05 | HS5L at Digi-Key: "In-Stock: 1", then a standard lead time of 16 weeks. The actuator at RS: "5 Weeks". HS6B: not stocked at Digi-Key (27 weeks, §1.3) | 1 HS5L | **Made in the UK, at AutomationDirect:** IDEM KL1-P-221002 guard lock (power to unlock, 1,400 N), "29 Available", $252, or KLP-201002 (1,800 N), 144; IDEM IDIS-190055 position switch (3 NC), "34 Available", $38.50. Check that IDEM's actuators fit the guard; the HS9Z-A51 then drops out. Omron D4SL-N3NFA-D: Newark 154, RS 36 (origin not stated) | no, with the IDEM swap |
+| S3 | E-stops: IDEC XA1E-BV3U02-R (2) and XW1E-BV402M-R (2) | XA1E: RS 73, Newark 11, TME 207, then "35 Weeks" at RS. XW1E: RS 416, Newark 528, Sager 117, then "31 Weeks" | yes | – | no |
 | S4 | Key switch, emission light, reset, stack light, HOT lamp (McMaster, AutomationDirect) | McMaster's policy | presumably | – | no |
-| C5, E2, E3 | PLC: AutomationDirect Productivity1000 (P1-540 and its I/O cards); STRIDE switch; proximity sensors; Turck BIM-M12E-AP4X-H1141 (2) | the CPU and most cards: 44–434 "Available". P1-08TD2: "Backordered 128 more, earliest 12/22/2026". P1-04DAL-2: "delayed until 12/14/2026". STRIDE: 349. Proximity sensors: 34 and 140. Turck at RS: "14 Weeks" | mostly | the Turck sensors (recoater home and over-travel): a stocked M12 magnetic sensor (stock check needed) | no |
-| C4 | DC supplies: Mean Well SDR-240-24, SDR-240-48, HDR-100-24, DDR-30G-5 | TRC lists where each is made. SDR-240-48: "420 in stock" (Taiwan). SDR-240-24: "Not in stock, available to order" (Taiwan); RS: "12 Weeks". HDR-100-24 and DDR-30G-5: made in China | partly | **Made in Taiwan and in stock:** SDR-480-24 (24 V 20 A, 145) for the SDR-240-24; SDR-120-24 (784) for the HDR-100-24; MDR-40-5 (120) for the DDR-30G-5. Phoenix QUINT4 24 V 10 A at RS: "4 Weeks" | no. This settles §1.3's item 8 inside Mean Well |
+| C5, E2, E3 | PLC: AutomationDirect Productivity1000 (P1-540 and its I/O cards); STRIDE switch; proximity sensors; Turck BIM-M12E-AP4X-H1141 (2) | the CPU and most cards: 44–434 "Available" (made in the USA). P1-08TD2: "Backordered 128 more, earliest 12/22/2026". P1-04DAL-2: "delayed until 12/14/2026". STRIDE: 349. Proximity sensors: 34 and 140. Turck: 25 at RS, then "14 Weeks" | yes, but two cards are about 1–2 weeks out | – | no |
+| C4 | DC supplies: Mean Well SDR-240-24, SDR-240-48, HDR-100-24, DDR-30G-5 | TRC lists where each is made. SDR-240-48: "420 in stock" (Taiwan). SDR-240-24: "Not in stock, available to order" (Taiwan); RS: "12 Weeks". HDR-100-24 and DDR-30G-5: made in China | partly | **Made in Taiwan and in stock:** SDR-480-24 (24 V 20 A, 145) for the SDR-240-24; SDR-120-24 (784) for the HDR-100-24; MDR-40-5 (120) for the DDR-30G-5, though it runs from AC, so it would hang off the UPS rather than the 24 V bus. Phoenix QUINT4 24 V 10 A at RS: "4 Weeks" | no. This settles §1.3's item 8 inside Mean Well |
 | D2 | UPS: Eaton 5PX1500RTG2 | Digi-Key: "In-Stock: 0", one expected 15-Dec-2026. CDW: "Item Backordered" | no | CDW: APC SMX1500RM2UC, "In Stock; Ships same day if ordered before 3 PM CT", $1,156.99; a Vertiv 1.5 kVA online unit, the same | no, with the APC |
-| E1 | Power box PB1: Socomec 22013003 + 147E1111 + shaft; Eaton FAZ-D10-2-NA and FAZ-D15-2-NA; WEG CWB9-11-30C03 (3) | Socomec at AutomationDirect: 54, 280 and 98 "Available" (made in China; a disconnect isn't control electronics, so D8's rule doesn't reach it). FAZ: "Backordered ... earliest 12/28/2026" (it was back-ordered on 2026-11-22 too); RS: 13–20 weeks. CWB9: 198 | partly | ABB OT40F3 (UL 98, 40 A) with an OHB45J6 handle: RS, "4 Weeks" | no: the breakers come about 12/28 |
-| C2 | Supervisor PC with a slot for the scan card | OnLogic Helix 524: "In Stock", "Standard Build (ships in 3-5 business days from parts availability)"; Karbon 804, the same | yes | check that the used RTC5 is the PCIe version and fits the slot | no |
-| A1, E3 | M12 cordsets and receptacles (Molex 1205000300, 1205020022) | RS: "7 Weeks"; Avnet: 8–14 weeks. AutomationDirect's Murrelektronik cordset: "193 Available" | partly | Molex 120502-0024 at RS: 22 in stock, "3 wk"; Newark: 120500-0328, 8 | no |
+| E1 | Power box PB1: Socomec 22013003 + 147E1111 + shaft; Eaton FAZ-D10-2-NA and FAZ-D15-2-NA; WEG CWB9-11-30C03 (3) | Socomec at AutomationDirect: 54, 280 and 98 "Available" (made in China; a disconnect isn't control electronics, so D8's rule doesn't reach it). FAZ at AutomationDirect: "Backordered ... earliest 12/28/2026" (it was back-ordered on 2026-11-22 too), but RS has 75 FAZ-D10/2-NA. CWB9: 198 | yes | ABB OT30F3 (UL 98, 30 A): 163 at RS, then 9 weeks. ABB OT40F3 is UL 508 only: Newark 1,175, RS 416 | no |
+| C2 | Supervisor PC with a slot for the scan card | OnLogic Helix 524: "In Stock"; "Standard Build (ships in 3-5 business days from parts availability)", or "Rush Build (ships in 1-2 business days ...)". Karbon 804, the same | yes | check that the used RTC5 is the PCIe version and fits the slot | no |
+| A1, E3 | M12 power cordsets and receptacles (Molex 1205000300, 1205020022) | none in stock; RS "7 Weeks", Avnet 8–14 weeks | no | Murrelektronik 7700-P4221-U0D0300 cordset at AutomationDirect: "26 Available" (made in the USA, 12 A). For the receptacle, Molex 120502-0024 has 22 at RS; check its coding and mount | possibly, for the receptacles |
 | G1, F4, F5 | Stock for the shops: 5-1/2 in. 6061-T651 for the frame (Midwest Steel & Aluminum), 5/8 in. MIC-6 (McMaster 86825K49), the bridge and post bar | not re-read today. On 2026-11-25 OnlineMetals said "stock items typically ship the same day if the order is submitted by 12PM", and McMaster's policy covers the rest | presumably | most job shops buy their own stock (est.) | no |
 
 ### 2.4 What sets the path
@@ -234,24 +235,23 @@ distributor's country-of-origin field where it shows one.
 - **The blower (G4),** at 4–6 weeks, because no gas-tight blower is in stock in a form known to fit. It sets the
   date when the laser is used or borrowed (§4.3).
 - **The shutter (L4),** whose time is unknown: every ≥ 500 W CW shutter is quote only.
-- **Long times that are avoidable if they're swapped before the freeze:**
-  - the IDEC E-stops, at 31–35 weeks;
-  - the IDEC HS6B position switch, at 27 weeks;
-  - the Turck sensors, at 14 weeks;
-  - the HS151 heat sink, at 14 weeks;
-  - the SDR-240-24, at 12 weeks.
-- **Last units in stock: buy them now, or lose weeks:**
-  - the Banner XS26-2 (1);
-  - the IDEC HS5L guard lock (1; the standard lead time is 16 weeks);
-  - Edmund's 29-631 window (1);
-  - the Panametrics oxy.IQ (1);
+- **Long waits that a swap avoids, decided before the freeze:**
+  - IDEC's HS5L guard lock (one left, then 16 weeks) and HS6B position switch (27 weeks): IDEM's UK-made KL1-P-221002
+    and IDIS-190055 are in stock at AutomationDirect;
+  - the SDR-240-24 (12 weeks at RS): the SDR-480-24 is in stock;
+  - the Molex M12 power cordsets (none in stock, 7–14 weeks): the Murrelektronik cordset is in stock.
+- **In stock today, with long waits once it's gone: buy at or before the freeze:**
+  - Edmund's 29-631 window (1) and the Panametrics oxy.IQ (1);
   - the used hurrySCAN (1 alone, 2 with a lens);
-  - the CN708 limit controller (6);
-  - the WEG CWBS12 safety contactors (8);
-  - the LINOS f-theta (last-time buy 12/23/2026).
+  - the LINOS f-theta (last-time buy 12/23/2026);
+  - the Banner XS26-2 (5 between Digi-Key and RS, then 4–7 weeks) and its SC-USB2 cable (then 20 weeks);
+  - the CN708 limit controller (6, then 12 weeks) and the HS151 heat sink (12, then 14 weeks);
+  - the WEG CWBS12 safety contactors (8) and the Turck sensors (25, then 14 weeks);
+  - the IDEC E-stops (hundreds in stock, then 31–35 weeks).
 - **Quote-only items that could join the path:**
   - the SST weld-in feedthroughs, which have to reach package B's welder in week 2–5;
-  - the SCHUNK NSE-HT modules and SPC-HT pins, which have no drop-in alternate;
+  - the SCHUNK NSE-HT modules and SPC-HT pins, which have no alternate rated for the hot module;
+  - the Ferrotec feedthroughs, whose stocked alternates are rated to 80 °C and mount differently;
   - THK's KR26;
   - Gentec's power meter (Ophir's FL600A is 4 weeks);
   - Edmund's Ø100 cover slides;
@@ -397,13 +397,13 @@ long-lead orders placed in the weeks before it.
 - **Order now, before the freeze.** None of these depends on the drawings:
   - the laser (L1), the shutter (L4) and the blower (G4), whose times are long or unknown;
   - the in-stock items that could sell out (§2.4): the one 29-631 window, the LINOS lens on its last-time buy, the used
-    hurrySCAN and RTC5, the oxy.IQ, the one Banner XS26-2, the one IDEC HS5L, the CN708 and the WEG CWBS12s;
+    hurrySCAN and RTC5, the oxy.IQ, the Banner XS26-2, the CN708, the HS151 and the WEG CWBS12s;
   - quote requests for everything quote-only (§2.4), above all the SST feedthroughs and the SCHUNK clamps.
 - **Close §1.3's items:**
   - the blower and the gas module's layout for it (the MD101 is larger than the model's envelope);
   - the lid's drawer slot;
   - the L reservoir's drawings and the SPC-HT pins;
-  - stocked replacements for S2's position switch and S3's E-stops;
+  - the IDEM swap for S2's guard lock and position switch;
   - the power supplies (the Taiwan-made Mean Well models, §2.3).
 - **Send every package's drawings to two or three shops** for a design-for-manufacture review and a quote (§3.3), and
   fold the answers in.
@@ -647,7 +647,7 @@ its time adds directly to first prints. That is why §4.4 lists it as a risk to 
   - how long a field evaluation takes;
   - whether the in-stock SL2P2 blower is hermetic;
   - whether a second used single-mode laser can be found;
-  - a stocked replacement for the IDEC E-stops.
+  - whether IDEM's actuators fit the guard as drawn.
 - **The research notes behind §5 aren't committed.** They quote third-party pages at length and name organizations beyond
   vendors and shops. Their sources are linked in §5 instead.
 - **Not costed:** what expediting costs at each shop, and v1's own BOM total (§1.2 gives what the deferrals save).
