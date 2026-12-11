@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import math
 import pathlib
 import sys
@@ -1005,6 +1006,9 @@ def md_table(rows):
             + "".join("| " + " | ".join(str(r[c]) for c in cols) + " |\n" for r in rows))
 
 
+PARTIAL = os.environ.get("FT_CHECKS_PARTIAL", "checks-partial.json")   # #364: one file per lane
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     t0 = time.time()
@@ -1031,18 +1035,29 @@ def main():
         write_md(res)
         print(f"redid the bed swap and the tube removal in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
         return
-    if only == ["merge"]:                       # #363: a partial run's states (python ft_checks.py FT-1V) into the full run
-        res = json.loads((OUT / "checks.json").read_text())
-        part = json.loads((OUT / "checks-partial.json").read_text())
-        for k, v in part["states"].items():
-            res["states"].setdefault(k, {}).update(v)
-        for k, v in part.get("gas_vacuum", {}).items():
-            res.setdefault("gas_vacuum", {})[k] = v
-        for k, v in part.get("fiber", {}).items():   # #363: the process fiber's route in each state the partial built
-            res.setdefault("fiber", {})[k] = v
+    if only[:1] == ["merge"]:                   # #363: a partial run's states (python ft_checks.py FT-1V) into the full run
+        res = json.loads((OUT / "checks.json").read_text())   # #364: merge [file ...]: several lanes' partial files
+        for fn in (only[1:] or [PARTIAL]):
+            part = json.loads((OUT / fn).read_text())
+            for k, v in part["states"].items():
+                res["states"].setdefault(k, {}).update(v)
+            for k, v in part.get("gas_vacuum", {}).items():
+                res.setdefault("gas_vacuum", {})[k] = v
+            for k, v in part.get("fiber", {}).items():   # #363: the process fiber's route in each state the partial built
+                res.setdefault("fiber", {})[k] = v
+            res.setdefault("merged", []).append(dict(file=fn, states=list(part["states"]), at=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
+                                                     runtime_s=part.get("runtime_s")))
+            print(f"merged {', '.join(part['states'])} from out/{fn} into out/checks.json, out/checks.md")
         (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
         write_md(res)
-        print(f"merged {', '.join(part['states'])} from out/checks-partial.json into out/checks.json, out/checks.md")
+        return
+    if only == ["tail"]:                        # #364: the full run's sweeps and tables, into an existing full run's
+        res = json.loads((OUT / "checks.json").read_text())   # outputs, while the states run in other lanes
+        gas = {}
+        for st in ("FT-0", "FT-1", "FT-1V"):
+            gas[st] = inside_volume(st, M.build(st))
+        res["gantry"] = P["gantry"]
+        _tail(res, gas, t0)
         return
     if only == ["apertures"]:                   # #348: redo the apertures and field limits (they need no parts)
         res = json.loads((OUT / "checks.json").read_text())
@@ -1077,8 +1092,14 @@ def main():
     print("fiber", {k: (v["length_mm"], v["min_R_mm"]) for k, v in res["fiber"].items()}, flush=True)
     if only:
         res["runtime_s"] = round(time.time() - t0)
-        (OUT / "checks-partial.json").write_text(json.dumps(res, indent=1, default=str))
+        (OUT / PARTIAL).write_text(json.dumps(res, indent=1, default=str))
         return
+    _tail(res, gas, t0)
+
+
+def _tail(res, gas, t0):
+    """The full run after its states: apertures and field limits, the sweeps, the swaps and the tables; writes
+    out/checks.json and out/checks.md (#364: split out so that `python ft_checks.py tail` can run it on its own)."""
     for st in ("S2", "FT-1", "FT-1V"):
         res["states"][st]["apertures"] = aperture_check(st)
         res["states"][st]["field_limits"] = field_limits(st)
