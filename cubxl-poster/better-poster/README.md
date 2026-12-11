@@ -65,7 +65,8 @@ robot-arms PR 102, and his request on #306:
   the repo's `THIRD_PARTY_ASSETS.md`), and a render instead of a flat drawing of the ship.
 - **Labels at least 38 pt** in the layout. The QR code is labeled with what the reader gets.
 - **Headshots with names** (student first, PI last), both logos and the HIYER acknowledgment.
-- **About 230 words** in total.
+- **About 300 words** in total, counting every label, tick, credit and name: the same as draft 3, though
+  draft 4 has more pictures.
 
 ## Rubber-ducking with Edison
 
@@ -85,6 +86,9 @@ the agent decoded. The `.b64.txt` copies are left out of git.
 - **TMS:** the accepted CubXL abstract (Ben, AI-Enabled Materials Processing) is about aqueous chemistry
   on the CubXL and doesn't mention corrosion. Check that this poster fits that slot, or treat it as a
   different poster.
-- **Photo:** the newest whole-machine photo is from September. A new one, straight on with the deck lit,
-  could replace the E-stop picture.
-- **Check with Jarrett:** the wording of his three items, and whether he wants a different headshot.
+- **Photos:** the CubXL photo is Ben's of 22 Sep. A new one from the same spot, straight on with the deck
+  lit, would show the deck as it is now; [`cubxl-ar/README.md`](cubxl-ar/README.md) says how to redo the
+  overlay. The potentiostat inset is the deck camera's view of its case top, the only photo of it we
+  have; a photo of its front panel would read better.
+- **Check with Jarrett:** the wording of his three labels (Potentiostat, E-stop: 4 of 4 stops, Cap seals),
+  and whether he wants a different headshot.

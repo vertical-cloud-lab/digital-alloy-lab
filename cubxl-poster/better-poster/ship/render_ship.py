@@ -354,7 +354,7 @@ def a_wl(t):
     x = t * L_WL
     fs = 0.80 + 0.20 * math.sin(min(1.0, x / 62.0) * math.pi / 2)
     d = L_WL - x
-    fb = 1.0 - max(0.0, 1.0 - d / 80.0) ** 1.5
+    fb = 1.0 - max(0.0, 1.0 - d / 70.0) ** 1.7
     return BW * fs * fb
 
 
@@ -527,10 +527,7 @@ def apply_boolean(obj, cutter):
     mod.operation = "DIFFERENCE"
     mod.solver = "EXACT"
     mod.object = cutter
-    try:
-        mod.material_mode = "TRANSFER"
-    except Exception:
-        pass
+    mod.material_mode = "TRANSFER"
     dg = bpy.context.evaluated_depsgraph_get()
     ev = obj.evaluated_get(dg)
     me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=dg)
@@ -708,7 +705,7 @@ for nm, (x0, x1, ztop) in {"a": (50.0, 57.0, 20.2), "f": (70.5, 77.5, 21.4)}.ite
         cylinder(f"exhaust_{nm}{i}", (0.5 * (xa + xb), yy, ztop + 0.5), (0.5 * (xa + xb) - 0.3, yy, ztop + 1.6), 0.55, M["dark"], seg=24)
 
 # bridge windows: a dark band on the front and side faces of the bridge
-bw = block("bridge_glass", 91.6, 103.15, 6.78, 20.3, 21.5, M["glass"], side=7, front=16, cf=3.0, cb=0.8, tcf=2.85)
+block("bridge_glass", 91.6, 103.15, 6.78, 20.3, 21.5, M["glass"], side=7, front=16, cf=3.0, cb=0.8, tcf=2.85)
 
 
 def plate_on_face(name, quad, frac, mat, depth=0.18, sides=8, rot=math.pi / 8):
@@ -719,8 +716,6 @@ def plate_on_face(name, quad, frac, mat, depth=0.18, sides=8, rot=math.pi / 8):
     v = (q[3] - q[0])
     v = (v - u * v.dot(u)).normalized()
     n = u.cross(v).normalized()
-    if n.dot(c - Vector((c.x, 0.0, c.z)) + Vector((0, 0, 0))) < 0 and abs(c.y) > 0.1:
-        pass
     w = min((q[1] - q[0]).length, (q[3] - q[0]).length)
     r = frac * w / 2
     ring0, ring1 = [], []
@@ -833,7 +828,7 @@ YD = -2.2              # discharge header
 R_MAIN, R_BR = 0.72, 0.5
 
 # fire main, running fore and aft through both end walls
-pipe("fire_main", [(win_x(0.0, YM) - 8.0, YM, ZM), (win_x(1.0, YM) + 8.0, YM, ZM)], R_MAIN)
+pipe("fire_main", [(win_x(0.0, YM) - 3.0, YM, ZM), (win_x(1.0, YM) + 3.0, YM, ZM)], R_MAIN, flanges=False)
 for u in (0.2, 0.5, 0.8):
     x = win_x(u, YM)
     cylinder(f"main_flange_{u}", (x - 0.12, YM, ZM), (x + 0.12, YM, ZM), R_MAIN * 1.28, M["copper"], seg=40)
@@ -873,7 +868,7 @@ for i, u0 in enumerate((0.06, 0.31)):
     pipe(f"hx{i}_in", [(xin, YM, ZM), (xin, YM, ZF + 4.6), (xin, YH, ZF + 4.6), (xin, YH, zc + 1.2)], R_BR, fillet=0.9)
     xout = xa_ + 1.6
     pipe(f"hx{i}_out", [(xout, YH, zc + 1.2), (xout, YH, ZF + 5.4), (xout, YD, ZF + 5.4)], R_BR, fillet=0.9, flanges=False)
-pipe("overboard", [(win_x(0.30, YD), YD, ZF + 5.4), (win_x(0.0, YD) - 8.0, YD, ZF + 5.4)], R_BR)
+pipe("overboard", [(win_x(0.30, YD), YD, ZF + 5.4), (win_x(0.0, YD) - 3.0, YD, ZF + 5.4)], R_BR, flanges=False)
 
 # sea-chest grating on the hull bottom under the window
 tg = xsc / L_WL
