@@ -23,8 +23,8 @@ IMG = HERE.parent / "img"
 W, H = 1200, 860
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 MAT = dict(smooth_shading=True, specular=0.3, specular_power=18, ambient=0.22, diffuse=0.85)
-CONTEXT = ("Bench top", "Gantry", "PC with", "IPG YLR", "Process fibre", "Safety relay", "E-stop", "Key switch", "Argon regulator",
-           "Exhaust HEPA", "Trace O2", "Rotary-vane", "KF-25 pump hose", "Digitizer", "Fibre bend restrictor", "Emission lamp")
+CONTEXT = ("Bench top", "Gantry", "PC with", "IPG YLR", "Process fiber", "Safety relay", "E-stop", "Key switch", "Argon regulator",
+           "Exhaust HEPA", "Trace O2", "Rotary-vane", "KF-25 pump hose", "Digitizer", "Fiber bend restrictor", "Emission lamp")
 CONTEXT += ("Gas panel", "Room O2", "Argon supply", "Argon feed line", "Exhaust tee", "Exhaust line 1 outside",   # #351
             "Exhaust line 2 outside", "Exhaust line outside", "Exhaust male", "Exhaust check", "Exhaust hex",
             "Exhaust percent", "Trace sample", "Trace-cell", "FT-1V pump", "FT-1V rotary-vane", "FT-1V bellows",
@@ -305,7 +305,7 @@ def monitoring():
     pl = plotter()
     add_parts(pl, parts, hide=("Bench top", "PC with", "IPG YLR", "Safety relay", "E-stop", "Key switch", "Argon regulator",
                                "Exhaust HEPA", "Trace O2", "Gantry", "SCANLAB", "LINOS", "Scan-head", "Flange-to-beam",
-                               "hurrySCAN", "Collimator", "Photodiode", "Process fibre", "Fibre bend", "Head cables")
+                               "hurrySCAN", "Collimator", "Photodiode", "Process fiber", "Fibre bend", "Head cables")
                          + HEAD_MOUNTS)
     cam(pl, LOW)
     img = caption(shot(pl), "FT-1 under the box: rod-end block with the potted plug's pigtail and terminal block, AE sensor, "
@@ -350,7 +350,7 @@ def thorlabs():
     parts = M.build("FT-1", piston="thorlabs")
     pl = plotter()
     add_parts(pl, parts, hide=("Bench top", "PC with", "IPG YLR", "Gantry", "SCANLAB", "LINOS", "Scan-head", "hurrySCAN",
-                               "Collimator", "Photodiode", "Process fibre", "Fibre bend", "Head cables", "Flange-to-beam")
+                               "Collimator", "Photodiode", "Process fiber", "Fibre bend", "Head cables", "Flange-to-beam")
                          + HEAD_MOUNTS)
     cam(pl, LOW)
     img = caption(shot(pl), "FT-1 with the PCard route's piston stage: Thorlabs MTS50/M-Z8 on end (Thorlabs STEP)",
@@ -389,7 +389,7 @@ def gantry_g4():
     """Round 3: FT-0 with the box lid open on g4b (lower front + back diagonal) and on g4 (three diagonals), side by
     side; neither is the default (P['gantry'] is restored to g3)."""
     hide = ("Bench top", "PC with", "IPG YLR", "Safety relay", "E-stop", "Key switch", "Argon regulator", "Exhaust HEPA",
-            "Trace O2", "Digitizer", "120 mm fan", "Fibre bend restrictor", "Rotary-vane", "KF-25 pump hose", "Emission lamp")
+            "Trace O2", "Digitizer", "120 mm fan", "Fiber bend restrictor", "Rotary-vane", "KF-25 pump hose", "Emission lamp")
     g0, panels = M.P["gantry"], []
     for g, title in (("four_post_braced_front_g4b", "g4b: lower front + back diagonal (2)"),
                      ("four_post_braced_front_g4", "g4: both portals braced (3)")):

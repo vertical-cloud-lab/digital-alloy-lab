@@ -329,7 +329,7 @@ def fibre_mesh(state, lift):
         old = P["lens_wd"]
         try:
             P["lens_wd"] = old + lift
-            part = [p for p in M.build(state) if p.name == "Process fibre"][0]
+            part = [p for p in M.build(state) if p.name == "Process fiber"][0]
         finally:
             P["lens_wd"] = old
         _FIB[key] = S.tess(part.shape)
@@ -383,7 +383,7 @@ def optics_move(s, state, dz_from, dz_to, verb, v=None, extra=()):
     """Slide the gantry cross-beam with the head, lens and collimator (and `extra` parts); the fibre follows."""
     tl = s.tl
     keys = [k for k in tl.actors if k.startswith("A|") and any(x in k for x in OPTICS + tuple(extra))]
-    fib = [k for k in tl.actors if k.startswith("A|") and "Process fibre" in k]
+    fib = [k for k in tl.actors if k.startswith("A|") and "Process fiber" in k]
     t0 = tl.t
     Pm = tl.move(keys, [(0, 0, 0), (0, 0, dz_to - dz_from)], v=v or OPTICS_V, a=20, verb=verb,
                  label=[("Gantry cross-beam with the head and lens", "E4, L3, L4, MK-09")])
@@ -514,7 +514,7 @@ def ch1():
     b.buy("L6")
     tl.shot(CAMS["wide"])
     tl.caption("Laser and fibre on the bench", "used IPG YLR-400-SM, 400 W CW, 1070 nm")
-    tl.insert(s.B("IPG YLR-400", "Process fibre"), prefs=["down", "left-down", "front-down"])
+    tl.insert(s.B("IPG YLR-400", "Process fiber"), prefs=["down", "left-down", "front-down"])
     b.buy("L1")
     s.cal("deck plate and target stand made", "MK-18")
     tl.shot(CAMS["target"])

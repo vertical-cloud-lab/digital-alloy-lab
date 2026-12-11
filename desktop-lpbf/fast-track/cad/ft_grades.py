@@ -36,7 +36,9 @@ def cells(line):
     return [c.strip() for c in out]
 def grades_in(cell):
     c = clean(cell)
-    found = re.findall(r"(?<![A-Za-z0-9])([ABCDM])(?![A-Za-z0-9])", c)
+    # a grade letter stands alone: not part of a word or a part number ("D-sub", "M-12", "M8", "C14" are not grades;
+    # #364: "D-sub" in the RTC4's cell had counted as a D)
+    found = re.findall(r"(?<![A-Za-z0-9-])([ABCDM])(?![A-Za-z0-9]|-[A-Za-z0-9])", c)
     return found, c
 RAISE = re.compile(r"(Measure on arrival[^.]*\.|measure[^.]*on arrival[^.]*\.|To lift[^.]*\.|would (?:lift|raise)[^.]*\.)", re.I)
 rows, counts = [], collections.OrderedDict()

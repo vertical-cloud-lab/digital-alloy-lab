@@ -36,23 +36,23 @@ PW, PH = 760, 560                  # one panel
 # group: (state, before prefixes, after prefixes, faint context prefixes, views (camera direction from the target, zoom),
 #         title, subtitle)
 GROUPS = {
-    "train": ("FT-1", ("IPG YLR", "Fibre bend restrictor", "Process fibre", "Collimator", "SCANLAB hurrySCAN",
+    "train": ("FT-1", ("IPG YLR", "Fiber bend restrictor", "Process fiber", "Collimator", "SCANLAB hurrySCAN",
                        "hurrySCAN", "LINOS", "PC with", "Rotary-vane"),
-              ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Process fibre", "Collimator", "SCANLAB hurrySCAN",
+              ("IPG YLR", "Fiber bend restrictor", "IPG labels", "Process fiber", "Collimator", "SCANLAB hurrySCAN",
                "hurrySCAN", "LINOS", "PC with", "Rotary-vane"),
               ("Gantry", "Bench top", "Saginaw", "T-slot base", "Scan-head flange"),
               [((-0.55, -1.0, 0.55), 1.0)],
               "Laser to lens, FT-1", "4U box with the fiber out of its front (before); the 6U water-cooled chassis with "
               "the fiber out of its back, 3 bends at R 145 to the vertical collimator (after, #363)"),
-    "laser": ("S1", ("IPG YLR", "Fibre bend restrictor"),
-              ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Keep-out: the laser"), (),
+    "laser": ("S1", ("IPG YLR", "Fiber bend restrictor"),
+              ("IPG YLR", "Fiber bend restrictor", "IPG labels", "Keep-out: the laser"), (),
               [((-0.7, -1.0, 0.55), 1.0), ((0.9, 1.0, 0.6), 1.0)],
               "IPG YLR-400-SM-EOS (L1), front and back",
               "before: a 4U box, depth est.; after: IPG's 6U water-cooled chassis from the cabinet table and the listing's "
               "photos (rack ears, handles, LEDs, rear block with the water, the connector strip; #363: the strip and "
               "front screws measured, Lapp's SKINTOP BS-M 16 gland on the fiber)"),
-    "l1b": ("S1", ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Keep-out: the laser"),
-            ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Keep-out: the laser"), (),
+    "l1b": ("S1", ("IPG YLR", "Fiber bend restrictor", "IPG labels", "Keep-out: the laser"),
+            ("IPG YLR", "Fiber bend restrictor", "IPG labels", "Keep-out: the laser"), (),
             [((-0.7, -1.0, 0.55), 1.0), ((0.9, 1.0, 0.6), 1.0)],
             "L1 (YLR-400-SM-EOS) and the backup L1b (YLR-200-SM-EOS), front and back",
             "the same 6U water-cooled chassis and connector strip; L1b's water fittings sit on a plate 52 mm up, OUTPUT "
@@ -165,7 +165,7 @@ def fiber_figure(state="FT-1"):
     its radius and angle, the ends with what they are; two views. -> img/lo-fiber-route.png"""
     parts = M.build(state)
     f = M.FIBER[state]
-    show = pick(parts, ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Process fibre", "Collimator", "SCANLAB hurrySCAN",
+    show = pick(parts, ("IPG YLR", "Fiber bend restrictor", "IPG labels", "Process fiber", "Collimator", "SCANLAB hurrySCAN",
                         "hurrySCAN", "LINOS", "Keep-out: the process fiber's spare coil"))
     faint = pick(parts, ("Gantry", "Bench top", "Saginaw", "Scan-head flange", "Head-plate", "PC with", "Rotary-vane"))
     lo, hi = bbox(show)

@@ -6,7 +6,7 @@ turret on the entrance face passes through a Ø52 hole in MK-09 to the 45 deg mi
 collimator (from -y, under the front cross-beam) and the photodiode branch (MON4). Since #357 (merged in #363) the
 turret's base plate sits on MK-09's outer face with the mirror block's kinematic mount and input plate, so routes B
 and C take the turret off with the input stack; the head's sockets, push-ins and labels move with it. The beam
-tube's half-shells are off first in every route (as for opening the lid), the head's cables and the fibre are
+tube's half-shells are off first in every route (as for opening the lid), the head's cables and the fiber are
 unplugged.
 
 Each route moves a rigid group against every fixed part (python-fcl on the tessellated solids as a first pass; a pair
@@ -48,7 +48,7 @@ STACK = ("hurrySCAN input turret", "hurrySCAN 45 deg input-mirror block", "hurry
          "hurrySCAN input plate", "Photodiode branch")
 COLL = ("Collimator",)
 FAR = ("Head far-side support plate", "Far-side support angle brackets")
-GONE = ("Beam tube centre section", "Head cables", "Process fibre", "Surface thermocouples", "Bench top",
+GONE = ("Beam tube centre section", "Head cables", "Process fiber", "Surface thermocouples", "Bench top",
         "Keep-out") + FE.HEAD_CABLES       # #363: #357's keep-outs are volumes to keep clear, not parts
 
 
@@ -142,7 +142,7 @@ def main():
 def write_md(res, states):
     md = ["# Taking the scan head off on the g3 gantry (`ft_head_service.py`, round 3)", "",
           f"Generated from `ft_model.py` (`P['gantry'] = \"{res['gantry']}\"`). Beam-tube half-shells, the head's cables "
-          "and the fibre are off in every route. A route is blocked when a moving part overlaps a fixed one by more "
+          "and the fiber are off in every route. A route is blocked when a moving part overlaps a fixed one by more "
           "than 0.5 mm3 (exact OpenCascade intersection after a python-fcl first pass); 2 mm steps. Parts that touch "
           "face to face at the start (MK-09's top flange on the beams, its plate's ends between them, the head on the "
           "far-side pad) slide apart without counting.", "",

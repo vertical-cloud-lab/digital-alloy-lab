@@ -57,7 +57,7 @@ def _rows(part, labels, water_names=()):
 
 BEHIND = [("the laser's chassis (rear block and water fittings)", "IPG YLR"),
           ("its plugs and water-hose ends (keep-out)", "Keep-out: the laser's"),
-          ("the process fiber (its riser)", "Process fibre"),
+          ("the process fiber (its riser)", "Process fiber"),
           ("the fiber's spare coil (keep-out)", "Keep-out: the process fiber's spare coil")]
 
 
@@ -69,7 +69,7 @@ def behind(parts):
         bb = next(p for p in parts if p.name.startswith(key)).shape.BoundingBox()
         rows.append(dict(item=what, y_max_mm=round(bb.ymax, 1), past_edge_mm=round(bb.ymax - bench.ymax, 1),
                          x_mm=[round(bb.xmin, 1), round(bb.xmax, 1)], z_mm=[round(bb.zmin, 1), round(bb.zmax, 1)]))
-    fib = next(p for p in parts if p.name == "Process fibre").shape.BoundingBox()
+    fib = next(p for p in parts if p.name == "Process fiber").shape.BoundingBox()
     return dict(bench_back_edge_y_mm=round(bench.ymax, 1), bench_top_z_mm=round(bench.zmax, 1), rows=rows,
                 need_mm=max(r["past_edge_mm"] for r in rows),
                 fiber_top_above_bench_mm=round(fib.zmax - bench.zmax, 1))

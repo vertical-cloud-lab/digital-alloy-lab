@@ -26,7 +26,7 @@ import ft_render as R  # noqa: E402
 BEFORE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mon/before")
 ONLY = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None
 OUT = HERE / "img"
-CTX_SKIP = ("Bench top", "T-slot base", "Gantry", "IPG YLR", "Process fibre")
+CTX_SKIP = ("Bench top", "T-slot base", "Gantry", "IPG YLR", "Process fiber")
 
 GROUPS = [
     ("mon1-camera-ft-1", "MON1 layer camera on FT-1T3's door: 8 mm lens", "FT-1",

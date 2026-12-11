@@ -97,7 +97,7 @@ P = dict(
     socket=8.0,                  # rod socket depth in the heater plate
     lead_groove=(3.0, 2.5),      # lead grooves in the plate's underside, heater/TC hole -> socket (width, depth)
     plug_l=15.0,                 # potted plug (vacuum epoxy) in the rod's lower end (this model)
-    rope=3.0,                    # fibreglass rope wiper groove (study), square
+    rope=3.0,                    # fiberglass rope wiper groove (study), square
     pz_top=5.0, pz_bot=-15.0,    # plate travel: +5 lifted for removal, -15 at the end of a 15 mm build (20 mm)
     # --- recoater: Zaber X-LSM100B-E03 (STEP of the X-LSM100A-E03: 239.2 x 45 x 21.0; 101.6 mm travel, datasheet) ---
     rc_stage="X-LSM100B-E03", rc_travel=101.6, rc_x0=5.0, rc_y=82.0, rc_w=45.0, rc_h=21.0,
@@ -134,7 +134,7 @@ P = dict(
     fiber_R=145.0, fiber_lead=150.0,   # #348: the process fiber's bend radius (IPG: >= 100 unstressed) and straight lead
     fiber_coil=(150.0, 10.0),          # #348: the spare fiber's coil: radius, bundle radius (drawn as a keep-out)
     laser="L1",                  # #348: "L1" the YLR-400-SM-EOS, "L1b" the backup YLR-200-SM-EOS (same 6U chassis)
-    axis_off=(0.0, -30.0),       # lens axis 30 mm in front of the plate centre: no specular return into the fibre core
+    axis_off=(0.0, -30.0),       # lens axis 30 mm in front of the plate centre: no specular return into the fiber core
                                  # (process worker, 2026-11-27); the head, lens, input stack and collar follow it
     win_c={"box": (0.0, -11.0), "cube": (0.0, -21.0)},   # window stack centres: where the scanned cone crosses them
     tube_c={"box": (0.0, -17.0), "cube": (0.0, -24.0)},  # beam-tube centre section (Ø54 bore) centres
@@ -1146,7 +1146,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     lzx, lzy = (0, 1, 0), (-1, 0, 0)                                         # chassis x -> +y, chassis y -> -x
     add(f"IPG {yl['spec']['model']}, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
         LO.place(yl["body"], (lx, ly, zb), lzx, lzy), C["laser"], lpid, "optics")
-    add("Fibre bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
+    add("Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
         LO.place(yl["restrictor"], (lx, ly, zb), lzx, lzy),
         C["black"], lpid, "optics")
     add("IPG labels: warnings, model, type plate", LO.place(yl["labels"], (lx, ly, zb), lzx, lzy), C["yellow"], lpid,
@@ -1164,7 +1164,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     if abs(p5.x - p0.x) < 2 * Rf + 5.0:   # #363: the fitted input stack puts the port 35 mm nearer the laser, too short
         del fpts[3]                       # a leg across for two bends: forward and across in one diagonal (3 bends)
     fib, FIB_INFO = LO.filleted_path(fpts, [Rf] * (len(fpts) - 2), yl["spec"]["cable_d"] / 2)
-    add("Process fibre", fib, C["fiber"], lpid, "optics")
+    add("Process fiber", fib, C["fiber"], lpid, "optics")
     # #348: the spare fiber. IPG's single-mode fibers come 5, 10, 15 or 20 m long and L1's listing doesn't say which:
     # at 5 m, 2.9 m is spare, coiled loosely at R 150 (3 turns, a bundle about Ø20), hung on the riser behind the
     # laser, clear of the drawn fiber (a longer fiber adds turns, not width). Nothing holds it or the high run yet.
