@@ -56,6 +56,9 @@ def _dims(bb):
     return (bb.xmax - bb.xmin, bb.ymax - bb.ymin, bb.zmax - bb.zmin)
 
 
+STUDY_STATES = ("S1", "S2", "FT-0", "FT-1")   # FT-1 covers both beds, both pistons and every pose the checks build
+
+
 def install_swaps(M, log):
     """Wrap ft_model.build so every assembly the checks build carries the flat parts that stick out of their machined
     pieces (flat_a / flat_b world_parts(state, bed) -> [(pid or part name, world solid at the nominal pose), ...]).
@@ -78,13 +81,20 @@ def install_swaps(M, log):
         key = (state, bed, piston, monitoring)
         if key in cache:
             return cache[key]
+        if state not in STUDY_STATES:      # FT-1V has its own head, stage and shield: not in this study, built as drawn
+            cache[key] = ({}, {})
+            return cache[key]
         sw = {}
-        for mod in mods:
-            f = getattr(mod, "world_parts", None)
-            if f is None:
-                continue
-            for k, s in f(state, bed):
-                sw.setdefault(k, []).append(s)
+        M.build = orig           # world_parts() reads the made assembly: give it the unwrapped build (no recursion)
+        try:
+            for mod in mods:
+                f = getattr(mod, "world_parts", None)
+                if f is None:
+                    continue
+                for k, s in f(state, bed):
+                    sw.setdefault(k, []).append(s)
+        finally:
+            M.build = build
         nominal = orig(state, piston=piston, monitoring=monitoring, bed=bed)
         nom = {}
         for p in nominal:

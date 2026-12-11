@@ -44,29 +44,53 @@ def workdays_between(d0, d1):
     return n
 
 
-def vendor_day_from_quotes():
-    """The slowest flat piece's fastest OSH Cut ship date, in working days after the quote's read date, + 1 day in
-    transit (Utah to Provo, ground; an estimate). None if no quotes."""
+def _ship_workdays(r):
+    """working days from the order to shipping: OSH Cut states 'Ships Today' or 'Ships in N business days'; else the
+    dates (read in UTC, which is the evening before in Utah, so the dates can run a day short)"""
+    import re
+    lt = r.get("lead_time", "")
+    if "today" in lt.lower():
+        return 0
+    m = re.search(r"(\d+)\s+business day", lt)
+    if m:
+        return int(m.group(1))
+    try:
+        ship = dt.date.fromisoformat(r["ship_or_delivery_date"][:10])
+        read = dt.date.fromisoformat(r["date_read_utc"][:10])
+    except (ValueError, KeyError):
+        return None
+    return workdays_between(read, ship)
+
+
+def vendor_day_from_quotes(option=None):
+    """Working day the vendor's flat parts are in hand: the FT-1 set's cart (one OSH Cut order) at its fastest lead
+    option (or the option named), else the slowest flat piece's fastest option; + 1 day in transit (Utah to Provo,
+    ground; an estimate). None if no quotes."""
     p = FT / "quotes" / "quotes.csv"
     if not p.exists():
         return None, "no quotes/quotes.csv"
+    rows = [r for r in csv.DictReader(open(p)) if "osh" in r.get("site", "").lower()]
+    sets = [r for r in rows if r.get("part", "").startswith("FT-1 flat set") and _ship_workdays(r) is not None
+            and (option is None or r.get("option") == option)]
+    if sets:
+        r = min(sets, key=_ship_workdays)
+        wd = _ship_workdays(r)
+        return wd + 1, "OSH Cut, the FT-1 flat set in one cart, %s (%s, $%s): %d working days to ship, +1 in transit" % (
+            r.get("option"), r.get("lead_time"), r.get("price_usd"), wd)
     best = {}
-    for r in csv.DictReader(open(p)):
-        if "osh" not in r.get("site", "").lower() or not r.get("ship_or_delivery_date"):
+    for r in rows:
+        if option is not None and r.get("option") != option:
             continue
-        try:
-            ship = dt.date.fromisoformat(r["ship_or_delivery_date"][:10])
-            read = dt.date.fromisoformat(r["date_read_utc"][:10])
-        except ValueError:
+        wd = _ship_workdays(r)
+        if wd is None:
             continue
-        wd = workdays_between(read, ship)
         k = r.get("parent") or r.get("part")
         if k not in best or wd < best[k]:
             best[k] = wd
     if not best:
         return None, "no OSH Cut ship dates in quotes.csv"
     slow = max(best.values())
-    return slow + 1, "OSH Cut's fastest ship date for the slowest of %d flat pieces: %d working days, +1 in transit" % (
+    return slow + 1, "OSH Cut's fastest option for the slowest of %d flat pieces: %d working days to ship, +1 in transit" % (
         len(best), slow)
 
 
@@ -143,8 +167,18 @@ def main():
     cp = {"exp, 1 person, early end": critical_path(exp1["done_day"], 0),
           "exp, 2 people, early end": critical_path(exp2["done_day"], 0),
           "exp, 2 people, late end": critical_path(exp2["done_day"], 1)}
+    # sensitivity: OSH Cut's Expedited, Standard and Standby options instead of the fastest
+    sens = {}
+    for opt in ("Expedited", "Standard", "Standby"):
+        vd, b = vendor_day_from_quotes(opt)
+        if vd is not None and vd != vday:
+            fr = run(rows, vd, outs, "flat, OSH Cut %s (vendor parts on day %d)" % (opt, vd))
+            sens[opt] = dict(vendor_day=vd, basis=b, runs=[dict(case=r["case"], people=r["people"],
+                                                                done_ft1=r["done_day"]["FT-1"],
+                                                                coupons=r["milestones"]["FT-1 FIRST COUPONS"])
+                                                           for r in fr["runs"]])
     res = dict(method=__doc__.split("\n\n")[1], vendor_day=vday, vendor_day_basis=basis, order_day=str(ORDER_DAY),
-               machined=base, flat=flat, critical_path=cp)
+               machined=base, flat=flat, critical_path=cp, vendor_option_sensitivity=sens)
     OUT.mkdir(exist_ok=True)
     (OUT / "plan_flat.json").write_text(json.dumps(res, indent=1))
     names = {"low": "low", "exp": "expected", "high": "high"}
@@ -160,6 +194,10 @@ def main():
             mb["FT-0 FIRST TRACKS"]["early_wk"], mb["FT-0 FIRST TRACKS"]["late_wk"],
             ma["FT-1 FIRST COUPONS"]["early_wk"], ma["FT-1 FIRST COUPONS"]["late_wk"],
             mb["FT-1 FIRST COUPONS"]["early_wk"], mb["FT-1 FIRST COUPONS"]["late_wk"]))
+    for opt, s in sens.items():
+        L += ["", "With OSH Cut's %s option instead (%s): FT-1 first coupons, weeks (early / late end), expected hours, "
+              "1 / 2 / 3 people: %s." % (opt, s["basis"], "; ".join(
+                  "%.1f / %.1f" % (r["coupons"]["early_wk"], r["coupons"]["late_wk"]) for r in s["runs"] if r["case"] == "exp"))]
     L += ["", "Critical path to FT-1's first coupons (flat, expected hours):", ""]
     for k, ch in cp.items():
         L.append("- **%s:** " % k + " -> ".join("%s (day %.1f)" % (c["task"], c["finish_day"]) for c in ch))

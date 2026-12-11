@@ -99,13 +99,39 @@ def flat_hours(row, rec):
                 hand_min=round(hand, 1), layers=n_designs, pieces_cut=n_pcs)
 
 
+def setups_after(row, rec):
+    """(mill setups, lathe setups, share of the lathe work left). flat_b counts lathe operations ("lathe_ops", parts.py's
+    list) where fab/hours.py counts lathe setups (its LATHE_SETUPS): the setups left are fab's count scaled by the share
+    of the operations left."""
+    m0, l0 = row["mill_setups"], row["lathe_setups"]
+    v, b = rec.get("setups_after"), rec.get("setups_before") or {}
+    if isinstance(v, dict):
+        lk = "lathe_ops" if "lathe_ops" in v else "lathe"
+        m1 = int(v.get("mill", 0) or 0)
+        la = float(v.get(lk) or 0)
+        lb = float(b.get(lk, l0 if lk == "lathe" else 0) or 0)
+        fl = (la / lb) if lb else 1.0
+        l1 = (max(1, round(l0 * fl)) if l0 else int(la)) if la else 0
+        return m1, l1, fl
+    m1, l1 = _setups(v, (m0, l0))
+    return m1, l1, ((l1 / l0) if l0 else 1.0)
+
+
+def simplest_applies(row, rec):
+    """a piece that stays machined but whose record gives a simplest version with fewer mill setups or less lathe work"""
+    if not rec or not isinstance(rec.get("setups_after"), dict) or not rec.get("simplest_version"):
+        return False
+    m1, l1, fl = setups_after(row, rec)
+    mb = int((rec.get("setups_before") or {}).get("mill", row["mill_setups"]) or 0)
+    return m1 < mb or fl < 1.0
+
+
 def simplified_hours(row, rec):
     m0, l0 = row["mill_setups"], row["lathe_setups"]
-    m1, l1 = _setups(rec.get("setups_after"), (m0, l0))
+    m1, l1, fl = setups_after(row, rec)
     holes = int(rec.get("holes_after", row["holes"]) or 0)
     large, seal, qty = row["large"], row["seal"], row["qty"]
     fm = (m1 / m0) if m0 else 0.0
-    fl = (l1 / l0) if l0 else 0.0
     hand = _hand_min(rec.get("hand_ops"))
     if m1:
         cam = A["cam_base"] + A["cam_per_setup"] * m1 + A["cam_per_hole"] * holes + (A["cam_lathe"] if l1 else 0.0)
@@ -138,10 +164,11 @@ def main():
         if rec and dl == "flat":
             f = flat_hours(r, rec)
             route = "flat: " + ", ".join(sorted({str(x.get("vendor_first", "OSH Cut")) for x in _layers(rec)} or {"OSH Cut"}))
-        elif rec and dl.startswith("machined, simplified"):
+        elif rec and (dl.startswith("machined, simplified") or (dl == "stays machined" and simplest_applies(r, rec))):
             f = simplified_hours(r, rec)
-            route = r["route"] + " (simplified)" + ("; blank or layers from " + ", ".join(sorted({str(x.get(
-                "vendor_first", "OSH Cut")) for x in _layers(rec)})) if _layers(rec) else "")
+            route = r["route"] + (" (simplified)" if dl != "stays machined" else " (simplest version)") + (
+                "; blank or layers from " + ", ".join(sorted({str(x.get("vendor_first", "OSH Cut"))
+                                                              for x in _layers(rec)})) if _layers(rec) else "")
         else:
             f = dict(cam_h=r["cam_h"], setup_h=r["setup_h"], run_h=r["run_h"], deburr_h=r["deburr_h"],
                      total_h=r["total_h"], low_h=r["low_h"], high_h=r["high_h"], mill_setups=r["mill_setups"],

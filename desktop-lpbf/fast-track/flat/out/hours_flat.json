@@ -1,0 +1,2886 @@
+{
+ "method": "Shop hours with FT-1's flat parts (#260, PR 294, 2026-12-11), on PR 266's allowances as fab/hours.py applies them.",
+ "pieces": [
+  {
+   "pid": "MK-01",
+   "name": "Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",
+   "state": "S1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 2.1,
+    "total_h": 5.19,
+    "low_h": 1.95,
+    "high_h": 6.81
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.58,
+    "deburr_h": 0.25,
+    "total_h": 1.33,
+    "low_h": 1.33,
+    "high_h": 1.62,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 35.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.62,
+    "total_h": 3.86,
+    "high_h": 5.19
+   }
+  },
+  {
+   "pid": "MK-01c",
+   "name": "Cube deck plate 245 x 245 (FT-1V: X-LSM100B, \u00d840 only)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 2.04,
+    "total_h": 5.04,
+    "low_h": 1.86,
+    "high_h": 6.6
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 2.04,
+    "setup_h": 2.5,
+    "run_h": 0.24,
+    "deburr_h": 0.25,
+    "total_h": 5.04,
+    "low_h": 1.86,
+    "high_h": 6.6,
+    "mill_setups": 2,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-02a",
+   "name": "Window ring \u00d8120, \u00d8100.5 seat (box)",
+   "state": "S2",
+   "qty": 1,
+   "disposition": "machined, simplified",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.82,
+    "total_h": 4.62,
+    "low_h": 2.66,
+    "high_h": 10.27
+   },
+   "flat": {
+    "route": "CNC mill (simplified); blank or layers from OSH Cut",
+    "cam_h": 1.22,
+    "setup_h": 0.75,
+    "run_h": 0.15,
+    "deburr_h": 1.0,
+    "total_h": 3.12,
+    "low_h": 2.18,
+    "high_h": 6.44,
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "hand_min": 0.0
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.48,
+    "total_h": 1.5,
+    "high_h": 3.83
+   }
+  },
+  {
+   "pid": "MK-02b",
+   "name": "Window retaining flange \u00d8120 (box; \u00d888 bore and \u00d891 spigot about the beam tube)",
+   "state": "S2",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.82,
+    "total_h": 3.89,
+    "low_h": 1.94,
+    "high_h": 5.55
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.7,
+    "setup_h": 0.0,
+    "run_h": 0.25,
+    "deburr_h": 0.35,
+    "total_h": 1.3,
+    "low_h": 1.3,
+    "high_h": 1.42,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 15.0,
+    "layers": 3,
+    "pieces_cut": 3
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.64,
+    "total_h": 2.59,
+    "high_h": 4.13
+   }
+  },
+  {
+   "pid": "MK-02c",
+   "name": "Inner clamp ring \u00d8120 (box)",
+   "state": "S2",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "cam_h": 1.28,
+    "total_h": 2.48,
+    "low_h": 1.49,
+    "high_h": 3.34
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 0.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.74,
+    "total_h": 1.73,
+    "high_h": 2.59
+   }
+  },
+  {
+   "pid": "MK-02d",
+   "name": "Cover-slide holder base \u00d8120, \u00d892 opening (box; slide pocket \u00d8102.2)",
+   "state": "S2",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "cam_h": 1.16,
+    "total_h": 2.45,
+    "low_h": 1.57,
+    "high_h": 3.49
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.6,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.3,
+    "total_h": 0.9,
+    "low_h": 0.9,
+    "high_h": 0.9,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 0.0,
+    "layers": 2,
+    "pieces_cut": 2
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.67,
+    "total_h": 1.55,
+    "high_h": 2.59
+   }
+  },
+  {
+   "pid": "MK-02e",
+   "name": "Cover-slide holder cover \u00d8120 (box, 10.8 tall)",
+   "state": "S2",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "cam_h": 1.16,
+    "total_h": 2.38,
+    "low_h": 1.5,
+    "high_h": 3.27
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 0.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.75,
+    "total_h": 1.63,
+    "high_h": 2.52
+   }
+  },
+  {
+   "pid": "MK-02g",
+   "name": "Window ring \u00d8100, \u00d850.8 seat (cube)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.82,
+    "total_h": 4.71,
+    "low_h": 2.76,
+    "high_h": 10.76
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 1.82,
+    "setup_h": 1.5,
+    "run_h": 0.39,
+    "deburr_h": 1.0,
+    "total_h": 4.71,
+    "low_h": 2.76,
+    "high_h": 10.76,
+    "mill_setups": 2,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-02h",
+   "name": "Window retaining flange \u00d8100 (cube; beam-tube spigot on top)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.82,
+    "total_h": 3.74,
+    "low_h": 1.78,
+    "high_h": 5.29
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 1.82,
+    "setup_h": 1.5,
+    "run_h": 0.17,
+    "deburr_h": 0.25,
+    "total_h": 3.74,
+    "low_h": 1.78,
+    "high_h": 5.29,
+    "mill_setups": 2,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-02i",
+   "name": "Cover-slide holder base \u00d870, \u00d844 opening (cube)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "cam_h": 1.15,
+    "total_h": 2.23,
+    "low_h": 1.37,
+    "high_h": 3.04
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 1.15,
+    "setup_h": 0.75,
+    "run_h": 0.09,
+    "deburr_h": 0.25,
+    "total_h": 2.23,
+    "low_h": 1.37,
+    "high_h": 3.04,
+    "mill_setups": 1,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-02j",
+   "name": "Cover-slide holder cover \u00d870 (cube, 11.0 tall)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "cam_h": 1.15,
+    "total_h": 2.21,
+    "low_h": 1.35,
+    "high_h": 3.0
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 1.15,
+    "setup_h": 0.75,
+    "run_h": 0.07,
+    "deburr_h": 0.25,
+    "total_h": 2.21,
+    "low_h": 1.35,
+    "high_h": 3.0,
+    "mill_setups": 1,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-02f",
+   "name": "Cover-slide drop tube from the cube top plate (84.8 long, two flanges)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "lathe + CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 2,
+    "cam_h": 2.8,
+    "total_h": 6.03,
+    "low_h": 2.76,
+    "high_h": 8.75
+   },
+   "flat": {
+    "route": "lathe + CNC mill",
+    "cam_h": 2.8,
+    "setup_h": 2.5,
+    "run_h": 0.47,
+    "deburr_h": 0.25,
+    "total_h": 6.03,
+    "low_h": 2.76,
+    "high_h": 8.75,
+    "mill_setups": 2,
+    "lathe_setups": 2
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-03",
+   "name": "Well block, 40.00 H7 bore",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.54,
+    "total_h": 5.44,
+    "low_h": 2.35,
+    "high_h": 13.0
+   },
+   "flat": {
+    "route": "CNC mill (simplest version)",
+    "cam_h": 1.94,
+    "setup_h": 1.5,
+    "run_h": 0.68,
+    "deburr_h": 0.25,
+    "total_h": 4.37,
+    "low_h": 2.3,
+    "high_h": 10.05,
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "hand_min": 25.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.05,
+    "total_h": 1.07,
+    "high_h": 2.95
+   }
+  },
+  {
+   "pid": "MK-03s",
+   "name": "Macor standoffs (4)",
+   "state": "FT-0",
+   "qty": 4,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "lathe (carbide, slow) or diamond saw + drill",
+    "mill_setups": 0,
+    "lathe_setups": 2,
+    "cam_h": 0.25,
+    "total_h": 2.18,
+    "low_h": 2.3,
+    "high_h": 3.45
+   },
+   "flat": {
+    "route": "lathe (carbide, slow) or diamond saw + drill",
+    "cam_h": 0.25,
+    "setup_h": 1.0,
+    "run_h": 0.53,
+    "deburr_h": 0.4,
+    "total_h": 2.18,
+    "low_h": 2.3,
+    "high_h": 3.45,
+    "mill_setups": 0,
+    "lathe_setups": 2
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-04",
+   "name": "Heater plate",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "lathe + CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 2,
+    "cam_h": 3.4,
+    "total_h": 7.04,
+    "low_h": 2.76,
+    "high_h": 10.36
+   },
+   "flat": {
+    "route": "lathe + CNC mill (simplest version)",
+    "cam_h": 2.8,
+    "setup_h": 2.5,
+    "run_h": 0.29,
+    "deburr_h": 0.25,
+    "total_h": 5.84,
+    "low_h": 2.57,
+    "high_h": 8.47,
+    "mill_setups": 2,
+    "lathe_setups": 2,
+    "hand_min": 10.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.19,
+    "total_h": 1.2,
+    "high_h": 1.89
+   }
+  },
+  {
+   "pid": "MK-05",
+   "name": "Substrate discs (10)",
+   "state": "FT-0",
+   "qty": 10,
+   "disposition": "machined, simplified",
+   "machined": {
+    "route": "lathe + CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 2,
+    "cam_h": 2.15,
+    "total_h": 5.09,
+    "low_h": 2.9,
+    "high_h": 7.13
+   },
+   "flat": {
+    "route": "lathe + CNC mill (simplified); blank or layers from OSH Cut",
+    "cam_h": 0.25,
+    "setup_h": 0.5,
+    "run_h": 1.07,
+    "deburr_h": 0.7,
+    "total_h": 2.52,
+    "low_h": 2.8,
+    "high_h": 3.55,
+    "mill_setups": 0,
+    "lathe_setups": 1,
+    "hand_min": 55.0
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.1,
+    "total_h": 2.57,
+    "high_h": 3.58
+   }
+  },
+  {
+   "pid": "MK-06a",
+   "name": "Piston rod, box (84.6 long)",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "cut-off saw + lathe + CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 2,
+    "cam_h": 2.71,
+    "total_h": 6.15,
+    "low_h": 2.97,
+    "high_h": 9.05
+   },
+   "flat": {
+    "route": "cut-off saw + lathe + CNC mill (simplest version)",
+    "cam_h": 0.25,
+    "setup_h": 1.0,
+    "run_h": 1.22,
+    "deburr_h": 0.25,
+    "total_h": 2.72,
+    "low_h": 2.83,
+    "high_h": 4.33,
+    "mill_setups": 0,
+    "lathe_setups": 2,
+    "hand_min": 34.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.14,
+    "total_h": 3.43,
+    "high_h": 4.72
+   }
+  },
+  {
+   "pid": "MK-06b",
+   "name": "Piston rod, cube, 21 mm longer (105.6 long)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "cut-off saw + lathe + CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 2,
+    "cam_h": 2.71,
+    "total_h": 6.15,
+    "low_h": 2.97,
+    "high_h": 9.07
+   },
+   "flat": {
+    "route": "cut-off saw + lathe + CNC mill",
+    "cam_h": 2.71,
+    "setup_h": 2.5,
+    "run_h": 0.69,
+    "deburr_h": 0.25,
+    "total_h": 6.15,
+    "low_h": 2.97,
+    "high_h": 9.07,
+    "mill_setups": 2,
+    "lathe_setups": 2
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-06c",
+   "name": "Piston rod, box, T3 bed (84.6 long)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "cut-off saw + lathe + CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 2,
+    "cam_h": 2.71,
+    "total_h": 6.31,
+    "low_h": 3.13,
+    "high_h": 9.32
+   },
+   "flat": {
+    "route": "cut-off saw + lathe + CNC mill (simplest version)",
+    "cam_h": 0.25,
+    "setup_h": 1.0,
+    "run_h": 1.62,
+    "deburr_h": 0.25,
+    "total_h": 3.12,
+    "low_h": 3.23,
+    "high_h": 4.93,
+    "mill_setups": 0,
+    "lathe_setups": 2,
+    "hand_min": 50.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": -0.1,
+    "total_h": 3.19,
+    "high_h": 4.39
+   }
+  },
+  {
+   "pid": "MK-06d",
+   "name": "Piston rod, box, \u00d825 bed (84.6 long)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "cut-off saw + lathe + CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 2,
+    "cam_h": 2.12,
+    "total_h": 4.7,
+    "low_h": 2.54,
+    "high_h": 6.75
+   },
+   "flat": {
+    "route": "cut-off saw + lathe + CNC mill (simplest version)",
+    "cam_h": 0.25,
+    "setup_h": 1.0,
+    "run_h": 0.75,
+    "deburr_h": 0.25,
+    "total_h": 2.25,
+    "low_h": 2.37,
+    "high_h": 3.63,
+    "mill_setups": 0,
+    "lathe_setups": 2,
+    "hand_min": 10.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.17,
+    "total_h": 2.45,
+    "high_h": 3.12
+   }
+  },
+  {
+   "pid": "MK-07",
+   "name": "Rod gland plate, 2 x AS568-112 rod seals",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill + lathe (4-jaw)",
+    "mill_setups": 2,
+    "lathe_setups": 1,
+    "cam_h": 2.79,
+    "total_h": 6.07,
+    "low_h": 2.98,
+    "high_h": 13.43
+   },
+   "flat": {
+    "route": "CNC mill + lathe (4-jaw)",
+    "cam_h": 2.79,
+    "setup_h": 2.0,
+    "run_h": 0.28,
+    "deburr_h": 1.0,
+    "total_h": 6.07,
+    "low_h": 2.98,
+    "high_h": 13.43,
+    "mill_setups": 2,
+    "lathe_setups": 1
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-08a",
+   "name": "Hopper wall A (with both end walls)",
+   "state": "FT-1",
+   "qty": 1,
+   "disposition": "already sheet",
+   "machined": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.5,
+    "total_h": 1.08,
+    "low_h": 1.08,
+    "high_h": 1.25
+   },
+   "flat": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.33,
+    "deburr_h": 0.25,
+    "total_h": 1.08,
+    "low_h": 1.08,
+    "high_h": 1.25,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-08b",
+   "name": "Hopper wall B (with rivet flanges)",
+   "state": "FT-1",
+   "qty": 1,
+   "disposition": "already sheet",
+   "machined": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.5,
+    "total_h": 1.08,
+    "low_h": 1.08,
+    "high_h": 1.25
+   },
+   "flat": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.33,
+    "deburr_h": 0.25,
+    "total_h": 1.08,
+    "low_h": 1.08,
+    "high_h": 1.25,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-08c",
+   "name": "Cord clamp",
+   "state": "FT-1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.33,
+    "total_h": 4.9,
+    "low_h": 2.02,
+    "high_h": 7.18
+   },
+   "flat": {
+    "route": "flat: SendCutSend",
+    "cam_h": 0.7,
+    "setup_h": 0.0,
+    "run_h": 0.33,
+    "deburr_h": 0.35,
+    "total_h": 1.38,
+    "low_h": 1.38,
+    "high_h": 1.55,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 20.0,
+    "layers": 3,
+    "pieces_cut": 3
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.64,
+    "total_h": 3.52,
+    "high_h": 5.63
+   }
+  },
+  {
+   "pid": "MK-08d",
+   "name": "Hopper arm, \u00d840 (X-LSM150B, 69 long)",
+   "state": "FT-1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.34,
+    "total_h": 4.88,
+    "low_h": 1.98,
+    "high_h": 7.14
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.33,
+    "deburr_h": 0.25,
+    "total_h": 1.08,
+    "low_h": 1.08,
+    "high_h": 1.25,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 20.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.9,
+    "total_h": 3.8,
+    "high_h": 5.89
+   }
+  },
+  {
+   "pid": "MK-08f",
+   "name": "Hopper arm, \u00d840 (cube's X-LSM100B, 45 long)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.34,
+    "total_h": 4.87,
+    "low_h": 1.98,
+    "high_h": 7.14
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 2.34,
+    "setup_h": 2.25,
+    "run_h": 0.03,
+    "deburr_h": 0.25,
+    "total_h": 4.87,
+    "low_h": 1.98,
+    "high_h": 7.14,
+    "mill_setups": 3,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-08e",
+   "name": "Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",
+   "state": "FT-1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.38,
+    "total_h": 5.05,
+    "low_h": 2.13,
+    "high_h": 7.51
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.33,
+    "deburr_h": 0.25,
+    "total_h": 1.08,
+    "low_h": 1.08,
+    "high_h": 1.25,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 20.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 1.05,
+    "total_h": 3.97,
+    "high_h": 6.26
+   }
+  },
+  {
+   "pid": "MK-09a",
+   "name": "Scan-head flange plate (on the head's entrance face, between the cross-beams)",
+   "state": "S1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.57,
+    "total_h": 7.0,
+    "low_h": 2.38,
+    "high_h": 9.21
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.03,
+    "deburr_h": 0.25,
+    "total_h": 0.78,
+    "low_h": 0.78,
+    "high_h": 0.8,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 2.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 1.6,
+    "total_h": 6.22,
+    "high_h": 8.41
+   }
+  },
+  {
+   "pid": "MK-09c",
+   "name": "Angle brackets, plates to the cross-beams (4: 2 flange plate, 2 far-side plate)",
+   "state": "S1",
+   "qty": 4,
+   "disposition": "machined, simplified",
+   "machined": {
+    "route": "saw + CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.74,
+    "total_h": 3.66,
+    "low_h": 1.78,
+    "high_h": 5.17
+   },
+   "flat": {
+    "route": "saw + CNC mill (simplified)",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.5,
+    "deburr_h": 0.4,
+    "total_h": 1.4,
+    "low_h": 1.4,
+    "high_h": 1.65,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 30.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.38,
+    "total_h": 2.26,
+    "high_h": 3.52
+   }
+  },
+  {
+   "pid": "MK-09d",
+   "name": "Head-plate top flange on both cross-beams",
+   "state": "S1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.91,
+    "total_h": 5.33,
+    "low_h": 2.29,
+    "high_h": 6.92
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 0.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 1.54,
+    "total_h": 4.58,
+    "high_h": 6.17
+   }
+  },
+  {
+   "pid": "MK-09e",
+   "name": "Head-plate gussets (3)",
+   "state": "S1",
+   "qty": 3,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.36,
+    "total_h": 5.13,
+    "low_h": 2.22,
+    "high_h": 7.44
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.05,
+    "deburr_h": 0.35,
+    "total_h": 0.9,
+    "low_h": 0.9,
+    "high_h": 0.92,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 3.0,
+    "layers": 1,
+    "pieces_cut": 3
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 1.32,
+    "total_h": 4.23,
+    "high_h": 6.52
+   }
+  },
+  {
+   "pid": "MK-09f",
+   "name": "Head far-side support plate, between both cross-beams (g3)",
+   "state": "S1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.82,
+    "total_h": 4.79,
+    "low_h": 1.84,
+    "high_h": 6.31
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 0.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 1.09,
+    "total_h": 4.04,
+    "high_h": 5.56
+   }
+  },
+  {
+   "pid": "MK-10a",
+   "name": "Beam tube center section, long (box), \u00d895 (124.6 long), split in two half-shells",
+   "state": "S2",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "saw + lathe + CNC mill + slitting saw",
+    "mill_setups": 2,
+    "lathe_setups": 2,
+    "cam_h": 2.82,
+    "total_h": 6.59,
+    "low_h": 3.3,
+    "high_h": 9.59
+   },
+   "flat": {
+    "route": "saw + lathe + CNC mill + slitting saw (simplest version)",
+    "cam_h": 0.25,
+    "setup_h": 1.0,
+    "run_h": 1.4,
+    "deburr_h": 0.25,
+    "total_h": 2.9,
+    "low_h": 3.02,
+    "high_h": 4.6,
+    "mill_setups": 0,
+    "lathe_setups": 2,
+    "hand_min": 25.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.28,
+    "total_h": 3.69,
+    "high_h": 4.99
+   }
+  },
+  {
+   "pid": "MK-10b",
+   "name": "Beam tube center section, short (cube), \u00d860 (21.7 long), split in two half-shells",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "saw + lathe + CNC mill + slitting saw",
+    "mill_setups": 2,
+    "lathe_setups": 2,
+    "cam_h": 2.82,
+    "total_h": 6.25,
+    "low_h": 2.97,
+    "high_h": 9.08
+   },
+   "flat": {
+    "route": "saw + lathe + CNC mill + slitting saw",
+    "cam_h": 2.82,
+    "setup_h": 2.5,
+    "run_h": 0.68,
+    "deburr_h": 0.25,
+    "total_h": 6.25,
+    "low_h": 2.97,
+    "high_h": 9.08,
+    "mill_setups": 2,
+    "lathe_setups": 2
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-10c",
+   "name": "Lens collar with the tube's upper spigot \u00d887 (box)",
+   "state": "S2",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.36,
+    "total_h": 5.37,
+    "low_h": 2.46,
+    "high_h": 7.78
+   },
+   "flat": {
+    "route": "CNC mill (simplest version)",
+    "cam_h": 1.76,
+    "setup_h": 1.5,
+    "run_h": 0.59,
+    "deburr_h": 0.25,
+    "total_h": 4.1,
+    "low_h": 2.21,
+    "high_h": 5.82,
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "hand_min": 15.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.25,
+    "total_h": 1.27,
+    "high_h": 1.96
+   }
+  },
+  {
+   "pid": "MK-10d",
+   "name": "Lens collar with the tube's upper spigot \u00d853 (cube)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.36,
+    "total_h": 5.32,
+    "low_h": 2.41,
+    "high_h": 7.68
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 2.36,
+    "setup_h": 2.25,
+    "run_h": 0.46,
+    "deburr_h": 0.25,
+    "total_h": 5.32,
+    "low_h": 2.41,
+    "high_h": 7.68,
+    "mill_setups": 3,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-11a",
+   "name": "Slot nozzle 45 x 4",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 4,
+    "lathe_setups": 0,
+    "cam_h": 2.94,
+    "total_h": 6.4,
+    "low_h": 2.49,
+    "high_h": 9.51
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.8,
+    "setup_h": 0.0,
+    "run_h": 0.58,
+    "deburr_h": 0.45,
+    "total_h": 1.83,
+    "low_h": 1.83,
+    "high_h": 2.12,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 35.0,
+    "layers": 4,
+    "pieces_cut": 5
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.66,
+    "total_h": 4.57,
+    "high_h": 7.39
+   }
+  },
+  {
+   "pid": "MK-11b",
+   "name": "Exhaust collector",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 4,
+    "lathe_setups": 0,
+    "cam_h": 2.94,
+    "total_h": 6.4,
+    "low_h": 2.49,
+    "high_h": 9.52
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.8,
+    "setup_h": 0.0,
+    "run_h": 0.5,
+    "deburr_h": 0.45,
+    "total_h": 1.75,
+    "low_h": 1.75,
+    "high_h": 2.0,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 30.0,
+    "layers": 4,
+    "pieces_cut": 5
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.74,
+    "total_h": 4.65,
+    "high_h": 7.52
+   }
+  },
+  {
+   "pid": "MK-12",
+   "name": "Stage shield, X-LSM150B (box) (217 long)",
+   "state": "FT-1",
+   "qty": 1,
+   "disposition": "already sheet",
+   "machined": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.5,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75
+   },
+   "flat": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-12b",
+   "name": "Stage shield, X-LSM100B (cube) (166 long)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.5,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75
+   },
+   "flat": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-13",
+   "name": "Cube top plate (Ideal Vacuum P108171 blank: window ring, drop tube, camera port)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "CNC mill + tilted setup",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.94,
+    "total_h": 6.6,
+    "low_h": 3.53,
+    "high_h": 8.63
+   },
+   "flat": {
+    "route": "CNC mill + tilted setup",
+    "cam_h": 1.94,
+    "setup_h": 2.5,
+    "run_h": 1.16,
+    "deburr_h": 1.0,
+    "total_h": 6.6,
+    "low_h": 3.53,
+    "high_h": 8.63,
+    "mill_setups": 2,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-14",
+   "name": "Cube bottom plate (P108171 blank, bored for the rod gland)",
+   "state": "FT-1V",
+   "qty": 1,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.82,
+    "total_h": 5.4,
+    "low_h": 2.45,
+    "high_h": 6.92
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 1.82,
+    "setup_h": 2.5,
+    "run_h": 0.08,
+    "deburr_h": 1.0,
+    "total_h": 5.4,
+    "low_h": 2.45,
+    "high_h": 6.92,
+    "mill_setups": 2,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-15a",
+   "name": "Piston-stage bracket plate",
+   "state": "FT-1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.82,
+    "total_h": 4.79,
+    "low_h": 1.84,
+    "high_h": 6.32
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 0.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 1.09,
+    "total_h": 4.04,
+    "high_h": 5.57
+   }
+  },
+  {
+   "pid": "MK-15b",
+   "name": "Piston-stage riser",
+   "state": "FT-1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.82,
+    "total_h": 3.65,
+    "low_h": 1.69,
+    "high_h": 5.15
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.7,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.35,
+    "total_h": 1.05,
+    "low_h": 1.05,
+    "high_h": 1.05,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 0.0,
+    "layers": 3,
+    "pieces_cut": 3
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.64,
+    "total_h": 2.6,
+    "high_h": 4.1
+   }
+  },
+  {
+   "pid": "MK-15c",
+   "name": "Rod-end block: rod clamp, lead pocket, AE face",
+   "state": "FT-1",
+   "qty": 1,
+   "disposition": "machined, simplified",
+   "machined": {
+    "route": "CNC mill + saw slit",
+    "mill_setups": 4,
+    "lathe_setups": 0,
+    "cam_h": 2.98,
+    "total_h": 6.73,
+    "low_h": 2.79,
+    "high_h": 9.92
+   },
+   "flat": {
+    "route": "CNC mill + saw slit (simplified)",
+    "cam_h": 1.77,
+    "setup_h": 1.5,
+    "run_h": 0.59,
+    "deburr_h": 0.25,
+    "total_h": 4.11,
+    "low_h": 2.2,
+    "high_h": 5.87,
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "hand_min": 15.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.59,
+    "total_h": 2.62,
+    "high_h": 4.05
+   }
+  },
+  {
+   "pid": "MK-16",
+   "name": "Overflow cup",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.7,
+    "total_h": 3.47,
+    "low_h": 1.64,
+    "high_h": 4.98
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.6,
+    "setup_h": 0.0,
+    "run_h": 0.42,
+    "deburr_h": 0.45,
+    "total_h": 1.47,
+    "low_h": 1.47,
+    "high_h": 1.68,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 25.0,
+    "layers": 2,
+    "pieces_cut": 5
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.17,
+    "total_h": 2.0,
+    "high_h": 3.3
+   }
+  },
+  {
+   "pid": "MK-17",
+   "name": "FT-0 rod collar (buy)",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "bought",
+   "machined": {
+    "route": "buy",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.0,
+    "total_h": 0.1,
+    "low_h": 0.0,
+    "high_h": 0.1
+   },
+   "flat": {
+    "route": "buy",
+    "cam_h": 0.0,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.1,
+    "total_h": 0.1,
+    "low_h": 0.0,
+    "high_h": 0.1,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-17b",
+   "name": "FT-0 lead terminal bracket under the gland (bent sheet)",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "already sheet",
+   "machined": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.5,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75
+   },
+   "flat": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-18a",
+   "name": "Guide-laser target stand",
+   "state": "S1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.88,
+    "total_h": 3.69,
+    "low_h": 1.67,
+    "high_h": 5.21
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.17,
+    "deburr_h": 0.25,
+    "total_h": 0.92,
+    "low_h": 0.92,
+    "high_h": 1.0,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 10.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.75,
+    "total_h": 2.77,
+    "high_h": 4.21
+   }
+  },
+  {
+   "pid": "MK-18b",
+   "name": "Target plate 80 x 80 x 1/8 in., black anodised",
+   "state": "S1",
+   "qty": 2,
+   "disposition": "already sheet",
+   "machined": {
+    "route": "sheet: laser-cut (SendCutSend) or bandsaw + mill; anodise outside",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.5,
+    "total_h": 0.85,
+    "low_h": 0.85,
+    "high_h": 0.9
+   },
+   "flat": {
+    "route": "sheet: laser-cut (SendCutSend) or bandsaw + mill; anodise outside",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.1,
+    "deburr_h": 0.25,
+    "total_h": 0.85,
+    "low_h": 0.85,
+    "high_h": 0.9,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-19",
+   "name": "Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3)",
+   "state": "FT-0",
+   "qty": 3,
+   "disposition": "machined, simplified",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.76,
+    "total_h": 4.67,
+    "low_h": 2.78,
+    "high_h": 6.25
+   },
+   "flat": {
+    "route": "CNC mill (simplified); blank or layers from OSH Cut",
+    "cam_h": 1.76,
+    "setup_h": 1.5,
+    "run_h": 0.31,
+    "deburr_h": 1.1,
+    "total_h": 4.67,
+    "low_h": 2.78,
+    "high_h": 6.23,
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "hand_min": 0.0
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.02
+   }
+  },
+  {
+   "pid": "MK-20a",
+   "name": "Camera post foot (bonded to the door or the top plate)",
+   "state": "FT-0",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "lathe",
+    "mill_setups": 0,
+    "lathe_setups": 2,
+    "cam_h": 0.25,
+    "total_h": 1.57,
+    "low_h": 1.69,
+    "high_h": 2.61
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 0.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.94,
+    "total_h": 0.82,
+    "high_h": 1.86
+   }
+  },
+  {
+   "pid": "MK-20c",
+   "name": "Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube)",
+   "state": "FT-0",
+   "qty": 3,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "lathe + sine vise",
+    "mill_setups": 0,
+    "lathe_setups": 2,
+    "cam_h": 0.25,
+    "total_h": 3.41,
+    "low_h": 3.53,
+    "high_h": 5.32
+   },
+   "flat": {
+    "route": "lathe + sine vise",
+    "cam_h": 0.25,
+    "setup_h": 1.0,
+    "run_h": 1.81,
+    "deburr_h": 0.35,
+    "total_h": 3.41,
+    "low_h": 3.53,
+    "high_h": 5.32,
+    "mill_setups": 0,
+    "lathe_setups": 2
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-21c",
+   "name": "Light-port bores in the cube's left plate and door (2 Ideal Vacuum E2 plates)",
+   "state": "FT-1V",
+   "qty": 2,
+   "disposition": "not in this study",
+   "machined": {
+    "route": "tilted setup on the mill",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.0,
+    "total_h": 3.38,
+    "low_h": 3.38,
+    "high_h": 4.55
+   },
+   "flat": {
+    "route": "tilted setup on the mill",
+    "cam_h": 0.0,
+    "setup_h": 0.0,
+    "run_h": 2.33,
+    "deburr_h": 1.05,
+    "total_h": 3.38,
+    "low_h": 3.38,
+    "high_h": 4.55,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-22a",
+   "name": "Coaxial branch plate: SM1 bore and 30 mm cage on the mirror block's back face",
+   "state": "S1",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.82,
+    "total_h": 3.69,
+    "low_h": 1.73,
+    "high_h": 5.23
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.25,
+    "total_h": 0.75,
+    "low_h": 0.75,
+    "high_h": 0.75,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 0.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.98,
+    "total_h": 2.94,
+    "high_h": 4.48
+   }
+  },
+  {
+   "pid": "MK-22b",
+   "name": "Collimator clamp block, hung under the front cross-beam",
+   "state": "S1",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill + saw slit",
+    "mill_setups": 4,
+    "lathe_setups": 0,
+    "cam_h": 2.94,
+    "total_h": 6.61,
+    "low_h": 2.7,
+    "high_h": 9.76
+   },
+   "flat": {
+    "route": "CNC mill + saw slit (simplest version)",
+    "cam_h": 1.15,
+    "setup_h": 0.75,
+    "run_h": 0.65,
+    "deburr_h": 0.25,
+    "total_h": 2.79,
+    "low_h": 1.93,
+    "high_h": 3.85,
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "hand_min": 25.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.77,
+    "total_h": 3.82,
+    "high_h": 5.91
+   }
+  },
+  {
+   "pid": "MK-24",
+   "name": "T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill + wire EDM (outside service, estimate)",
+    "mill_setups": 4,
+    "lathe_setups": 0,
+    "cam_h": 3.12,
+    "total_h": 7.27,
+    "low_h": 3.17,
+    "high_h": 10.71
+   },
+   "flat": {
+    "route": "CNC mill + wire EDM (outside service, estimate) (simplest version)",
+    "cam_h": 1.92,
+    "setup_h": 1.5,
+    "run_h": 1.32,
+    "deburr_h": 0.25,
+    "total_h": 5.0,
+    "low_h": 2.94,
+    "high_h": 7.13,
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "hand_min": 30.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.23,
+    "total_h": 2.27,
+    "high_h": 3.58
+   }
+  },
+  {
+   "pid": "MK-24s",
+   "name": "Macor standoffs for the T3 block (4)",
+   "state": "FT-1T3",
+   "qty": 4,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "lathe (carbide, slow) or diamond saw + drill",
+    "mill_setups": 0,
+    "lathe_setups": 2,
+    "cam_h": 0.25,
+    "total_h": 2.18,
+    "low_h": 2.3,
+    "high_h": 3.45
+   },
+   "flat": {
+    "route": "lathe (carbide, slow) or diamond saw + drill",
+    "cam_h": 0.25,
+    "setup_h": 1.0,
+    "run_h": 0.53,
+    "deburr_h": 0.4,
+    "total_h": 2.18,
+    "low_h": 2.3,
+    "high_h": 3.45,
+    "mill_setups": 0,
+    "lathe_setups": 2
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-25",
+   "name": "T3 heater plate 112 x 51 x 24",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.48,
+    "total_h": 5.59,
+    "low_h": 2.56,
+    "high_h": 13.63
+   },
+   "flat": {
+    "route": "CNC mill (simplest version)",
+    "cam_h": 1.88,
+    "setup_h": 1.5,
+    "run_h": 0.69,
+    "deburr_h": 0.25,
+    "total_h": 4.32,
+    "low_h": 2.31,
+    "high_h": 10.31,
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "hand_min": 10.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.25,
+    "total_h": 1.27,
+    "high_h": 3.32
+   }
+  },
+  {
+   "pid": "MK-26",
+   "name": "T3 substrates 112 x 51 x 6 (4)",
+   "state": "FT-1T3",
+   "qty": 4,
+   "disposition": "machined, simplified",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.79,
+    "total_h": 3.86,
+    "low_h": 1.94,
+    "high_h": 5.41
+   },
+   "flat": {
+    "route": "CNC mill (simplified); blank or layers from OSH Cut",
+    "cam_h": 1.19,
+    "setup_h": 0.75,
+    "run_h": 1.02,
+    "deburr_h": 0.4,
+    "total_h": 3.36,
+    "low_h": 2.45,
+    "high_h": 4.56,
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "hand_min": 56.0
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": -0.51,
+    "total_h": 0.5,
+    "high_h": 0.85
+   }
+  },
+  {
+   "pid": "MK-27a",
+   "name": "T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 4,
+    "lathe_setups": 0,
+    "cam_h": 3.46,
+    "total_h": 7.04,
+    "low_h": 2.62,
+    "high_h": 10.15
+   },
+   "flat": {
+    "route": "CNC mill (simplest version)",
+    "cam_h": 2.85,
+    "setup_h": 2.25,
+    "run_h": 0.42,
+    "deburr_h": 0.25,
+    "total_h": 5.77,
+    "low_h": 2.37,
+    "high_h": 8.18,
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "hand_min": 10.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.25,
+    "total_h": 1.27,
+    "high_h": 1.97
+   }
+  },
+  {
+   "pid": "MK-27c",
+   "name": "T3 exhaust collector body 135 x 20 (125 x 6 opening, baffle, rear manifold, end ports)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 5,
+    "lathe_setups": 0,
+    "cam_h": 3.94,
+    "total_h": 8.09,
+    "low_h": 2.77,
+    "high_h": 11.9
+   },
+   "flat": {
+    "route": "CNC mill (simplest version)",
+    "cam_h": 2.73,
+    "setup_h": 2.25,
+    "run_h": 0.42,
+    "deburr_h": 0.25,
+    "total_h": 5.66,
+    "low_h": 2.37,
+    "high_h": 8.11,
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "hand_min": 20.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.4,
+    "total_h": 2.43,
+    "high_h": 3.79
+   }
+  },
+  {
+   "pid": "MK-27b",
+   "name": "Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "cam_h": 1.16,
+    "total_h": 2.49,
+    "low_h": 1.62,
+    "high_h": 3.43
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 1.16,
+    "setup_h": 0.75,
+    "run_h": 0.33,
+    "deburr_h": 0.25,
+    "total_h": 2.49,
+    "low_h": 1.62,
+    "high_h": 3.43,
+    "mill_setups": 1,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-27d",
+   "name": "Base plate for the T3 collector, 2.0 mm PEEK (135 x 20)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "cam_h": 1.13,
+    "total_h": 2.35,
+    "low_h": 1.51,
+    "high_h": 3.21
+   },
+   "flat": {
+    "route": "CNC mill",
+    "cam_h": 1.13,
+    "setup_h": 0.75,
+    "run_h": 0.22,
+    "deburr_h": 0.25,
+    "total_h": 2.35,
+    "low_h": 1.51,
+    "high_h": 3.21,
+    "mill_setups": 1,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-27e",
+   "name": "T3 slot screen pack: 3 x 100 mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x 5.0",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "bought",
+   "machined": {
+    "route": "hand: cut from bought wire cloth",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.0,
+    "total_h": 0.83,
+    "low_h": 0.83,
+    "high_h": 1.12
+   },
+   "flat": {
+    "route": "hand: cut from bought wire cloth",
+    "cam_h": 0.0,
+    "setup_h": 0.0,
+    "run_h": 0.58,
+    "deburr_h": 0.25,
+    "total_h": 0.83,
+    "low_h": 0.83,
+    "high_h": 1.12,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-27f",
+   "name": "Deflector pin, \u00d84 x 12 dowel (m6) in the plenum on the feed's axis",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "bought",
+   "machined": {
+    "route": "buy",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.0,
+    "total_h": 0.1,
+    "low_h": 0.0,
+    "high_h": 0.1
+   },
+   "flat": {
+    "route": "buy",
+    "cam_h": 0.0,
+    "setup_h": 0.0,
+    "run_h": 0.0,
+    "deburr_h": 0.1,
+    "total_h": 0.1,
+    "low_h": 0.0,
+    "high_h": 0.1,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-28a",
+   "name": "T3 hopper wall A (with both end walls)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "already sheet",
+   "machined": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.5,
+    "total_h": 1.33,
+    "low_h": 1.33,
+    "high_h": 1.62
+   },
+   "flat": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.58,
+    "deburr_h": 0.25,
+    "total_h": 1.33,
+    "low_h": 1.33,
+    "high_h": 1.62,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-28b",
+   "name": "T3 hopper wall B (with rivet flanges)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "already sheet",
+   "machined": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "cam_h": 0.5,
+    "total_h": 0.83,
+    "low_h": 0.83,
+    "high_h": 0.88
+   },
+   "flat": {
+    "route": "sheet: laser-cut and bent (SendCutSend)",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.08,
+    "deburr_h": 0.25,
+    "total_h": 0.83,
+    "low_h": 0.83,
+    "high_h": 0.88,
+    "mill_setups": 0,
+    "lathe_setups": 0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-28c",
+   "name": "T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.33,
+    "total_h": 4.91,
+    "low_h": 2.03,
+    "high_h": 7.18
+   },
+   "flat": {
+    "route": "flat: SendCutSend",
+    "cam_h": 0.7,
+    "setup_h": 0.0,
+    "run_h": 0.33,
+    "deburr_h": 0.35,
+    "total_h": 1.38,
+    "low_h": 1.38,
+    "high_h": 1.55,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 20.0,
+    "layers": 3,
+    "pieces_cut": 3
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.65,
+    "total_h": 3.53,
+    "high_h": 5.63
+   }
+  },
+  {
+   "pid": "MK-28d",
+   "name": "T3 hopper arm (55 long)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.34,
+    "total_h": 4.88,
+    "low_h": 1.98,
+    "high_h": 7.14
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.33,
+    "deburr_h": 0.25,
+    "total_h": 1.08,
+    "low_h": 1.08,
+    "high_h": 1.25,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 20.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.9,
+    "total_h": 3.8,
+    "high_h": 5.89
+   }
+  },
+  {
+   "pid": "MK-28e",
+   "name": "T3 carriage bracket (L: 6 mm foot on the X-LSM150B carriage, 8 mm upright 127 tall)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 0,
+    "cam_h": 2.38,
+    "total_h": 5.15,
+    "low_h": 2.22,
+    "high_h": 7.71
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.33,
+    "deburr_h": 0.25,
+    "total_h": 1.08,
+    "low_h": 1.08,
+    "high_h": 1.25,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 20.0,
+    "layers": 1,
+    "pieces_cut": 1
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 1.14,
+    "total_h": 4.07,
+    "high_h": 6.46
+   }
+  },
+  {
+   "pid": "MK-29a",
+   "name": "\u00d825 sleeve in the \u00d840 well (\u00d839.8 x \u00d825.00 H7 x 40, \u00d860 flange with a flat)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "lathe + CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 2,
+    "cam_h": 2.15,
+    "total_h": 4.41,
+    "low_h": 2.22,
+    "high_h": 10.45
+   },
+   "flat": {
+    "route": "lathe + CNC mill",
+    "cam_h": 2.15,
+    "setup_h": 1.75,
+    "run_h": 0.27,
+    "deburr_h": 0.25,
+    "total_h": 4.41,
+    "low_h": 2.22,
+    "high_h": 10.45,
+    "mill_setups": 1,
+    "lathe_setups": 2
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.0,
+    "total_h": 0.0,
+    "high_h": 0.0
+   }
+  },
+  {
+   "pid": "MK-29b",
+   "name": "\u00d825 substrate discs (10)",
+   "state": "FT-1T3",
+   "qty": 10,
+   "disposition": "machined, simplified",
+   "machined": {
+    "route": "lathe + CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 2,
+    "cam_h": 2.13,
+    "total_h": 4.94,
+    "low_h": 2.76,
+    "high_h": 6.88
+   },
+   "flat": {
+    "route": "lathe + CNC mill (simplified); blank or layers from OSH Cut",
+    "cam_h": 0.25,
+    "setup_h": 0.5,
+    "run_h": 0.91,
+    "deburr_h": 0.7,
+    "total_h": 2.36,
+    "low_h": 2.64,
+    "high_h": 3.31,
+    "mill_setups": 0,
+    "lathe_setups": 1,
+    "hand_min": 48.0
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.12,
+    "total_h": 2.58,
+    "high_h": 3.57
+   }
+  },
+  {
+   "pid": "MK-29c",
+   "name": "\u00d825 heater plate (\u00d824.8 x 24, one heater on the axis)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "stays machined",
+   "machined": {
+    "route": "lathe + CNC mill",
+    "mill_setups": 3,
+    "lathe_setups": 2,
+    "cam_h": 3.36,
+    "total_h": 6.94,
+    "low_h": 2.7,
+    "high_h": 10.23
+   },
+   "flat": {
+    "route": "lathe + CNC mill (simplest version)",
+    "cam_h": 2.76,
+    "setup_h": 2.5,
+    "run_h": 0.24,
+    "deburr_h": 0.25,
+    "total_h": 5.75,
+    "low_h": 2.53,
+    "high_h": 8.36,
+    "mill_setups": 2,
+    "lathe_setups": 2,
+    "hand_min": 10.0
+   },
+   "outsourced": false,
+   "saved": {
+    "low_h": 0.17,
+    "total_h": 1.19,
+    "high_h": 1.87
+   }
+  },
+  {
+   "pid": "MK-29d",
+   "name": "Hopper outlet inserts, 30 mm (2 blocks for the \u00d840 hopper)",
+   "state": "FT-1T3",
+   "qty": 2,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 1,
+    "lathe_setups": 0,
+    "cam_h": 1.1,
+    "total_h": 2.32,
+    "low_h": 1.51,
+    "high_h": 3.16
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.5,
+    "setup_h": 0.0,
+    "run_h": 0.17,
+    "deburr_h": 0.3,
+    "total_h": 0.97,
+    "low_h": 0.97,
+    "high_h": 1.05,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 10.0,
+    "layers": 1,
+    "pieces_cut": 2
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.54,
+    "total_h": 1.35,
+    "high_h": 2.11
+   }
+  },
+  {
+   "pid": "MK-30",
+   "name": "T3 overflow cup (inside 7.4 x 58 x 20.7)",
+   "state": "FT-1T3",
+   "qty": 1,
+   "disposition": "flat",
+   "machined": {
+    "route": "CNC mill",
+    "mill_setups": 2,
+    "lathe_setups": 0,
+    "cam_h": 1.7,
+    "total_h": 3.48,
+    "low_h": 1.64,
+    "high_h": 4.98
+   },
+   "flat": {
+    "route": "flat: OSH Cut",
+    "cam_h": 0.6,
+    "setup_h": 0.0,
+    "run_h": 0.42,
+    "deburr_h": 0.45,
+    "total_h": 1.47,
+    "low_h": 1.47,
+    "high_h": 1.68,
+    "mill_setups": 0,
+    "lathe_setups": 0,
+    "hand_min": 25.0,
+    "layers": 2,
+    "pieces_cut": 5
+   },
+   "outsourced": true,
+   "saved": {
+    "low_h": 0.17,
+    "total_h": 2.01,
+    "high_h": 3.3
+   }
+  }
+ ],
+ "by_state": {
+  "S1": {
+   "n": 10,
+   "flat_n": 7,
+   "machined": [
+    19.4,
+    45.9,
+    63.0
+   ],
+   "flat": [
+    10.4,
+    11.2,
+    13.0
+   ],
+   "saved": [
+    9.0,
+    34.7,
+    50.0
+   ]
+  },
+  "S2": {
+   "n": 7,
+   "flat_n": 4,
+   "machined": [
+    14.9,
+    27.8,
+    43.3
+   ],
+   "flat": [
+    11.1,
+    13.8,
+    20.7
+   ],
+   "saved": [
+    3.8,
+    14.0,
+    22.6
+   ]
+  },
+  "FT-0": {
+   "n": 14,
+   "flat_n": 4,
+   "machined": [
+    31.6,
+    58.7,
+    95.5
+   ],
+   "flat": [
+    28.6,
+    38.4,
+    62.2
+   ],
+   "saved": [
+    3.0,
+    20.3,
+    33.3
+   ]
+  },
+  "FT-1": {
+   "n": 9,
+   "flat_n": 5,
+   "machined": [
+    15.4,
+    32.9,
+    46.5
+   ],
+   "flat": [
+    10.4,
+    12.4,
+    15.0
+   ],
+   "saved": [
+    5.0,
+    20.5,
+    31.5
+   ]
+  },
+  "FT-1T3": {
+   "n": 22,
+   "flat_n": 5,
+   "machined": [
+    44.2,
+    90.0,
+    139.4
+   ],
+   "flat": [
+    39.8,
+    58.1,
+    89.6
+   ],
+   "saved": [
+    4.4,
+    31.9,
+    49.8
+   ]
+  }
+ },
+ "cumulative": {
+  "S1": {
+   "n": 10,
+   "flat_n": 7,
+   "machined": [
+    19.4,
+    45.9,
+    63.0
+   ],
+   "flat": [
+    10.4,
+    11.2,
+    13.0
+   ],
+   "saved": [
+    9.0,
+    34.7,
+    50.0
+   ]
+  },
+  "S2": {
+   "n": 17,
+   "flat_n": 11,
+   "machined": [
+    34.3,
+    73.7,
+    106.3
+   ],
+   "flat": [
+    21.5,
+    25.0,
+    33.7
+   ],
+   "saved": [
+    12.8,
+    48.7,
+    72.6
+   ]
+  },
+  "FT-0": {
+   "n": 31,
+   "flat_n": 15,
+   "machined": [
+    66.0,
+    132.5,
+    201.7
+   ],
+   "flat": [
+    50.1,
+    63.5,
+    95.9
+   ],
+   "saved": [
+    15.9,
+    69.0,
+    105.8
+   ]
+  },
+  "FT-1": {
+   "n": 40,
+   "flat_n": 20,
+   "machined": [
+    81.3,
+    165.4,
+    248.2
+   ],
+   "flat": [
+    60.6,
+    75.8,
+    110.9
+   ],
+   "saved": [
+    20.7,
+    89.6,
+    137.3
+   ]
+  },
+  "FT-1T3": {
+   "n": 62,
+   "flat_n": 25,
+   "machined": [
+    125.5,
+    255.4,
+    387.6
+   ],
+   "flat": [
+    100.4,
+    133.9,
+    200.4
+   ],
+   "saved": [
+    25.1,
+    121.5,
+    187.2
+   ]
+  }
+ },
+ "dispositions": {
+  "flat": 25,
+  "machined, simplified": 7,
+  "stays machined": 20,
+  "already sheet": 7,
+  "bought": 3
+ },
+ "rate_usd_h": 65.0
+}

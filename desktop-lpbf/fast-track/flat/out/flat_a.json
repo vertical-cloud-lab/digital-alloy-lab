@@ -1,0 +1,1637 @@
+{
+ "made": "2026-12-11 03:35 UTC",
+ "frames": "every layer and STEP is in its machined piece's part frame (parts.py 'pos'); blanks' STEPs in their sheet frame",
+ "vendors": "OSH Cut first for every flat layer (catalog read 2026-12-11 from its public API); SendCutSend as second source (it draws taps and c'sinks at its own sizes: re-draw)",
+ "group_containment": {
+  "MK-02c+d+e (clamp ring and holder)": {
+   "outside_mm3": 2084.7,
+   "outside_beyond_holes_mm3": 1776.0
+  },
+  "MK-15a+b (bracket plate and riser)": {
+   "outside_mm3": 685.9,
+   "outside_beyond_holes_mm3": 0.0
+  }
+ },
+ "pieces": [
+  {
+   "pid": "MK-01",
+   "name": "Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",
+   "state": "S1",
+   "disposition": "flat",
+   "why": "through features, taps and the overflow cut-out all laser-cut; only the 4 panel-stud counterbores stay (hand, drill press)",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-01",
+     "name": "Box deck plate 306 x 245, 3/8 in.",
+     "process": "laser cut, tapped, countersunk",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.375,
+     "thickness_mm": 9.525,
+     "thickness_tol_in": "+-0.017",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {
+      "M5": 4
+     },
+     "csk": {
+      "M3 (bot)": 8
+     },
+     "hardware": {},
+     "flat_size_mm": [
+      306.0,
+      245.0
+     ],
+     "dxf": "out/dxf/MK-01.dxf",
+     "step": "out/step/MK-01.step",
+     "dfm_notes": [
+      "3/8 in. 6061-T6 at OSH Cut (9.525 +-0.43) in place of 1/2 in. 6061-T651 faced to 10.0 +-0.05. SendCutSend's 3/8 in. MIC-6 cast plate (+-0.13, flatter) was the first pick, but its 50 %-of-thickness minimum hole (4.8 mm) rules out the 19 M3 holes (tap drill 2.5, c'sink 3.4); OSH Cut cuts down to 0.094 in. (2.39) in 3/8 in. 6061",
+      "OSH Cut taps M3 only up to 3 x its major diameter (9 mm) deep, so the 11 M3 holes (8 for the X-LSM150B's base, 3 for the shield's foot) are cut at the 2.5 tap drill and tapped by hand; OSH Cut taps the 4 x M5 (up to 15 mm)",
+      "2.5, 3.4 and 4.2 holes are under OSH Cut's recommended 0.188 in. (4.8) for 3/8 in. but over its minimum: a warning (edge quality), not an error",
+      "flatness: rolled plate, not faced; check it on arrival against the 0.1 mm the stage and well blocks want (shim the stage's feet if not)",
+      "the 8 standoff screws (A, A2) become M3 x 35 ISO 10642 flat heads, countersunk from below (flush on the box floor), in place of SHCS in c'bores",
+      "the four \u00d85.5 panel-stud holes are cut through; their two counterbores are a hand op: \u00d811 x 3.5 from below for the stud's \u00d810 weld base (ft_model: 3.0 tall, an estimate: measure it), \u00d816 x 3.5 from above for the nut, leaving a 2.5 mm web (the machined deck's 4.5 + 3.5 in 10.0 left 2.0)"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "23 holes (2.5/3.4/4.2 mm) under OSH Cut's recommended 4.76 but over its 2.38 minimum",
+       "least wall at a hole 2.05 mm (OSH Cut recommends >= 3.17; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "counterbore the 4 panel-stud holes: \u00d816 x 3.5 from above (nut), \u00d811 x 3.5 from below (stud base); drill press, piloted counterbores on the \u00d85.5 holes",
+     "minutes": 20
+    },
+    {
+     "what": "tap 11 x M3 through by hand in the cut \u00d82.5 holes (OSH Cut taps M3 only to 9 mm deep)",
+     "minutes": 15
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 5.19,
+   "containment": {
+    "outside_mm3": 3922.7,
+    "outside_beyond_holes_mm3": 1.0,
+    "machined_not_in_flat_mm3": 33798.3,
+    "inside": true
+   },
+   "model_change": "deck_t 10.0 -> 9.525 +-0.43 (P['deck_t']): everything on the deck (X-LSM150B, recoater, both well blocks, plate) sits 0.48 mm lower, so the powder plane is 0.48 mm under the scan head's focal plane (set at commissioning; or keep ft_model's 10.0 with a 0.020 in. 304 shim sheet under the deck, cut with its holes: +0.03)"
+  },
+  {
+   "pid": "MK-09a",
+   "name": "Scan-head flange plate (on the head's entrance face, between the cross-beams)",
+   "state": "S1",
+   "disposition": "flat",
+   "why": "a plate with through holes: countersinks for the head screws and gussets, T-nut slots for the top flange",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-09a",
+     "name": "Scan-head flange plate, 1/2 in.",
+     "process": "laser cut, tapped, countersunk",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.5,
+     "thickness_mm": 12.7,
+     "thickness_tol_in": "+-0.02",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {
+      "M5": 4
+     },
+     "csk": {
+      "M6 (top)": 4,
+      "M5 (bot)": 6
+     },
+     "hardware": {
+      "DIN 557 M5 square nut (top-flange T-nut slots)": 4
+     },
+     "flat_size_mm": [
+      299.2,
+      100.0
+     ],
+     "dxf": "out/dxf/MK-09a.dxf",
+     "step": "out/step/MK-09a.step",
+     "dfm_notes": [
+      "12.7 thick (the model's 12.0): the head face (z 0) stays the datum, the outer face moves 0.7 mm out; the brackets, gussets and the top flange's holes follow it",
+      "head screws (A): M6 ISO 10642 flat heads, countersunk on the outer face, in place of SHCS in c'bores",
+      "top edge: 4 T-nut slots (5.5 wide x 16 from the edge, an 8.4 x 4.4 window 9 mm down for a DIN 557 M5 square nut) in place of 4 x M5 x 10 tapped into the edge; M5 x 25 flat heads from the top flange. The first slot is at 50 mm from the front end, not 40: at 40 it (and parts.py's tap) meets the front gusset's screw hole at (35.3, 85)",
+      "bracket taps (B): 2 per end, 16 mm from the end and 7 mm above and below the beam's center line (were 10 and 25 mm from the end on the center line), for MK-09c's 1 in. leg: it clears the gusset at y -100.6 by 5 mm (parts.py's 1-1/2 in. leg overlaps it by 6.8 mm, and its holes at 14.8 / 29.8 from its corner never met the plate's 10 / 25)",
+      "1/2 in. 6061 at OSH Cut is +-0.51 mm thick"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "10 holes (4.2/5.5 mm) under OSH Cut's recommended 6.35 but over its 3.17 minimum",
+       "least wall at a hole 2.30 mm (OSH Cut recommends >= 4.23; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "drop the 4 DIN 557 M5 square nuts into the top-edge windows at assembly",
+     "minutes": 2
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 7.0,
+   "containment": {
+    "outside_mm3": 20752.0,
+    "outside_beyond_holes_mm3": 18308.5,
+    "machined_not_in_flat_mm3": 5003.1,
+    "inside": false
+   },
+   "model_change": "the plate is 12.7 thick (outer face 0.7 mm further -x); its brackets and gussets move with it (see world_parts); ft_model draws 12.0"
+  },
+  {
+   "pid": "MK-09c",
+   "name": "Angle brackets, plates to the cross-beams (4: 2 flange plate, 2 far-side plate)",
+   "state": "S1",
+   "disposition": "machined, simplified",
+   "why": "OSH Cut's check rejected the bent 3/16 in. L (insufficient flange support: its 4.0 mm tooling radius and the holes inside the minimum flange), and the plate leg cannot grow (the front gusset): bought angle, sawn and drilled, needs no mill",
+   "simplest_version": "6061-T6 unequal angle 1-1/2 x 1 x 3/16 in. sawn 30 long (4 from one 6 in. length; PN not read): the 1 in. leg on the plate (5 mm clear of the front gusset, where parts.py's 1-1/2 in. leg overlapped it by 6.8), the 1-1/2 in. leg on the beam as before; 2 x \u00d85.5 and 1 x \u00d86.6 on the drill press against a stop. Mill 2 -> 0",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "drill press, 4 brackets against a stop: 2 x \u00d85.5 in the 1 in. leg (16 from the corner, 8 and 22 up), 1 x \u00d86.6 in the 1-1/2 in. leg (22 from the corner, mid-height); deburr",
+     "minutes": 30
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 3.66,
+   "containment": {
+    "outside_mm3": 113.1,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 1926.6,
+    "inside": true,
+    "note": "simplified machined piece: bought unequal angle: its 1 in. leg lies inside parts.py's 1-1/2 in. one; it keeps material only where parts.py had holes"
+   },
+   "model_change": "the plates' bracket taps move to 16 mm from each end, 2 per end 7 mm either side of the beam's center line (parts.py 10 and 25 on it); the flange-side pair sits 0.7 mm further -x on the 12.7 plate"
+  },
+  {
+   "pid": "MK-09d",
+   "name": "Head-plate top flange on both cross-beams",
+   "state": "S1",
+   "disposition": "flat",
+   "why": "a plate with through holes; c'bores become countersinks for flat heads",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-09d",
+     "name": "Head-plate top flange, 1/2 in.",
+     "process": "laser cut, countersunk",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.5,
+     "thickness_mm": 12.7,
+     "thickness_tol_in": "+-0.02",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {
+      "M6 (top)": 4,
+      "M5 (top)": 10
+     },
+     "hardware": {},
+     "flat_size_mm": [
+      72.0,
+      359.2
+     ],
+     "dxf": "out/dxf/MK-09d.dxf",
+     "step": "out/step/MK-09d.step",
+     "dfm_notes": [
+      "12.7 thick (the model's 12.0), on the beams' tops: its top face is 0.7 mm higher",
+      "all 14 screws become ISO 10642 flat heads, countersunk on top (M6 x 25 into the beams' T-nuts, M5 x 25 into the plate's and gussets' T-nut slots)",
+      "the 6 gusset holes sit 25 and 40 mm out from the 12.7 flange plate (parts.py 15 and 40 from the 12.0 plate); the 4 plate holes sit 7.5 mm from the head face (were mid-plate, 6.0: a \u00d811.4 c'sink there would leave 0.65 mm to the edge; now 1.8), and the first is 50 mm from the plate's front end (was 40)"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "10 holes (5.5 mm) under OSH Cut's recommended 6.35 but over its 3.17 minimum",
+       "least wall at a hole 1.80 mm (OSH Cut recommends >= 4.23; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 5.33,
+   "containment": {
+    "outside_mm3": 22031.6,
+    "outside_beyond_holes_mm3": 16898.1,
+    "machined_not_in_flat_mm3": 1662.7,
+    "inside": false
+   },
+   "model_change": "12.7 thick, top 0.7 mm higher; holes B and C follow the 12.7 flange plate"
+  },
+  {
+   "pid": "MK-09e",
+   "name": "Head-plate gussets (3)",
+   "state": "S1",
+   "disposition": "flat",
+   "why": "a triangle with 4 edge taps: the taps become T-nut slots with captive square nuts",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-09e",
+     "name": "Head-plate gusset, 3/8 in. (3)",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.375,
+     "thickness_mm": 9.525,
+     "thickness_tol_in": "+-0.017",
+     "qty": 3,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {
+      "DIN 557 M5 square nut (T-nut slots)": 4
+     },
+     "flat_size_mm": [
+      55.0,
+      100.0
+     ],
+     "dxf": "out/dxf/MK-09e.dxf",
+     "step": "out/step/MK-09e.step",
+     "dfm_notes": [
+      "3/8 in. (9.53) in place of 5/16 in. (7.94, not an OSH Cut stock): 20 % stiffer in its plane; 0.8 mm wider each side than the machined gusset",
+      "the 4 edge taps become T-nut slots (5.5 x 16, 8.4 x 4.4 nut window 9 mm in): 2 in the vertical edge for M5 x 25 flat heads from the flange plate, 2 in the top edge for M5 x 25 flat heads from the top flange; the 8 mm DIN 557 nut sits inside the 9.53 plate",
+      "the top-edge screws sit 25 and 40 mm from the vertical edge (parts.py 15 and 40): at 15 the top slot would cross the vertical edge's slot at z 85 and cut the corner off",
+      "placed 0.7 mm further out (-x) than the model's, on the 12.7 flange plate's outer face"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": []
+     }
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "drop 4 DIN 557 M5 square nuts per gusset into its windows at assembly",
+     "minutes": 3
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 5.13,
+   "containment": {
+    "outside_mm3": 4447.2,
+    "outside_beyond_holes_mm3": 4223.2,
+    "machined_not_in_flat_mm3": 3232.2,
+    "inside": false
+   },
+   "model_change": "3/8 in. gussets (ft_model 8 mm) 0.7 mm further -x"
+  },
+  {
+   "pid": "MK-09f",
+   "name": "Head far-side support plate, between both cross-beams (g3)",
+   "state": "S1",
+   "disposition": "flat",
+   "why": "a plate with through holes",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-09f",
+     "name": "Head far-side support plate, 3/8 in.",
+     "process": "laser cut, tapped, countersunk",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.375,
+     "thickness_mm": 9.525,
+     "thickness_tol_in": "+-0.017",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {
+      "M5": 4
+     },
+     "csk": {
+      "M5 (top)": 4
+     },
+     "hardware": {},
+     "flat_size_mm": [
+      299.2,
+      120.0
+     ],
+     "dxf": "out/dxf/MK-09f.dxf",
+     "step": "out/step/MK-09f.step",
+     "dfm_notes": [
+      "3/8 in. (9.53) in place of 10.0: 5 % less in-plane stiffness, 14 % less in bending; the head face (z 0) stays, the outer face moves 0.48 mm in, and the far brackets with it",
+      "head screws (A, a pattern estimate): M5 flat heads, countersunk on the outer face",
+      "bracket taps 2 per end, 16 from the end, 7 above and below the beam's center line, as MK-09a"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "4 holes (4.2 mm) under OSH Cut's recommended 4.76 but over its 2.38 minimum",
+       "least wall at a hole 9.80 mm (OSH Cut recommends >= 3.17; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 4.79,
+   "containment": {
+    "outside_mm3": 1124.2,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 17475.0,
+    "inside": true
+   },
+   "model_change": "9.53 thick (ft_model 10.0)"
+  },
+  {
+   "pid": "MK-18a",
+   "name": "Guide-laser target stand",
+   "state": "S1",
+   "disposition": "flat",
+   "why": "a block milled from 2-1/2 in. bar only to hold a target at the powder plane: a 1/4 in. plate on four bought M5 x 45 hex standoffs does it (OSH Cut's check rejected the bent C-channel: press-brake collision, taps in the bends' keep-out)",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-18a",
+     "name": "Guide-laser target stand top plate, 1/4 in. (on 4 bought M5 standoffs)",
+     "process": "laser cut, tapped, countersunk",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol_in": "+-0.01",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {
+      "M3": 4
+     },
+     "csk": {
+      "M5 (top)": 4
+     },
+     "hardware": {
+      "M5 x 45 hex standoff, aluminum, 8 mm AF, male-female (bought; male end into the deck's gland taps)": 4,
+      "M5 x 10 ISO 10642 flat head (plate to standoff)": 4
+     },
+     "flat_size_mm": [
+      60.0,
+      60.0
+     ],
+     "dxf": "out/dxf/MK-18a.dxf",
+     "step": "out/step/MK-18a.step",
+     "dfm_notes": [
+      "a 1/4 in. plate on four bought M5 x 45 male-female hex standoffs, their male ends in the deck's M5 gland taps, replaces the stand milled from 2-1/2 in. bar; the first flat version, a C-channel bent from 1/8 in. 5052, collided with OSH Cut's press brake and had its M3 taps in the bends' keep-out",
+      "top at 45.0 + 6.35 = 51.35 (the machined stand 51.43 +-0.05): measure the stack on the deck and shim under the standoffs (0.1 mm shim washers) if the S1 check needs the +-0.05",
+      "the target's 4 x M3 taps at (+-24, +-24) as before (M3 in 1/4 in.: 6.35 deep, OSH Cut taps to 9); the M5 flat heads sit flush under the target plate",
+      "the deck's 3/8 in. plate lowers the stand with everything else on the deck, the powder plane included"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "4 holes (2.5 mm) under OSH Cut's recommended 3.17 but over its 1.59 minimum",
+       "least wall at a hole 4.75 mm (OSH Cut recommends >= 2.12; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "measure the stand's top on the deck; shim washers under the standoffs if the S1 check needs +-0.05",
+     "minutes": 10
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 3.69,
+   "containment": {
+    "outside_mm3": 9220.9,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 149533.9,
+    "inside": true
+   },
+   "model_change": "none (S1 only): top 51.35 by the stack (machined 51.43 +-0.05), shimmed"
+  },
+  {
+   "pid": "MK-18b",
+   "name": "Target plate 80 x 80 x 1/8 in., black anodised",
+   "state": "S1",
+   "disposition": "already sheet",
+   "why": "already a laser-cut plate; OSH Cut now countersinks its 4 holes",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-18b",
+     "name": "Target plate 80 x 80 x 1/8 in.",
+     "process": "laser cut, countersunk",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.125,
+     "thickness_mm": 3.175,
+     "thickness_tol_in": "+0.008/-0.005",
+     "qty": 2,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {
+      "M3 (top)": 4
+     },
+     "hardware": {},
+     "flat_size_mm": [
+      80.0,
+      80.0
+     ],
+     "dxf": "out/dxf/MK-18b.dxf",
+     "step": "out/step/MK-18b.step",
+     "dfm_notes": [
+      "already sheet: OSH Cut countersinks the 4 holes (1/8 in. 6061 allows it), so the hand countersinking goes",
+      "black anodise outside, as before"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 12.55 mm (OSH Cut recommends >= 1.06; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 0.85,
+   "containment": {
+    "outside_mm3": 18.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 0.0,
+    "inside": true
+   },
+   "model_change": "none"
+  },
+  {
+   "pid": "MK-22a",
+   "name": "Coaxial branch plate: SM1 bore and 30 mm cage on the mirror block's back face",
+   "state": "S1",
+   "disposition": "flat",
+   "why": "the SM1 thread goes to a bought SM1-threaded cage plate; what is left is a plate with holes",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-22a",
+     "name": "Coaxial branch adapter plate, 3/16 in. (SM1 cage plate bought)",
+     "process": "laser cut, countersunk",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.188,
+     "thickness_mm": 4.775,
+     "thickness_tol_in": "+-0.01",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {
+      "4-40 (bot)": 4,
+      "M4 (top)": 4
+     },
+     "hardware": {
+      "Thorlabs CP33/M class SM1-threaded 30 mm cage plate (bought)": 1,
+      "Thorlabs ER-series \u00d86 cage rods, 4-40 tapped end (bought)": 4,
+      "4-40 x 1/4 in. flat-head screw": 4
+     },
+     "flat_size_mm": [
+      60.0,
+      60.0
+     ],
+     "dxf": "out/dxf/MK-22a.dxf",
+     "step": "out/step/MK-22a.step",
+     "dfm_notes": [
+      "the SM1 thread (1.035-40) is not a tap OSH Cut or SendCutSend cut: the photodiode screws into a bought SM1-threaded cage plate on the 4 cage rods instead of into this plate",
+      "the cage rods are held by 4-40 flat heads from the block face (82 deg c'sinks; OSH Cut taps 6-32 and up, not 4-40), not bonded or set-screwed; the 4 x M4 to the mirror block become flat heads (pattern est.)",
+      "3/16 in. (4.76) in place of 8.0: the plate no longer carries the thread"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 3.40 mm (OSH Cut recommends >= 1.59; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 3.69,
+   "containment": {
+    "outside_mm3": 392.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 9232.2,
+    "inside": true
+   },
+   "model_change": "none (MK-22 is not in ft_model)"
+  },
+  {
+   "pid": "MK-22b",
+   "name": "Collimator clamp block, hung under the front cross-beam",
+   "state": "S1",
+   "disposition": "stays machined",
+   "why": "the \u00d840.10 clamp bore runs along the block's 25 mm thickness, and the 2 x M6 bolts to the beam run 67 mm through its height in the same plane: a plate stack cannot carry both (a stack across the bore puts the bolts in-plane, a stack along it staircases the bore)",
+   "simplest_version": "bore and outline only: saw 72 mm off the 1 x 3-1/2 in. bar and keep its 25.4 thickness (no flip to face 25.0: the block is 0.4 mm longer along the collimator, still under the beam); one mill setup cuts the outline and the \u00d840.10 bore; the 2 x M6 (\u00d86.6 x 67 through, \u00d811 x 6.6 c'bore) and the M5 clamp-screw hole go to the drill press; the slit to the bandsaw as before. Mill 4 -> 1",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "drill press: 2 x \u00d86.6 through the 67 mm height (long-series drill, block on its side in the vise) with \u00d811 x 6.6 piloted c'bores; the M5 clamp hole (\u00d85.5 / c'bore \u00d89.5 x 5.5, \u00d84.2 and tap M5 in the far half)",
+     "minutes": 25
+    }
+   ],
+   "setups_before": {
+    "mill": 4,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 1,
+    "lathe": 0
+   },
+   "shop_hours_before": 6.61,
+   "containment": {
+    "outside_mm3": 1908.5,
+    "outside_beyond_holes_mm3": 1645.3,
+    "machined_not_in_flat_mm3": 263.2,
+    "inside": false,
+    "note": "simplified machined piece: 25.4 thick (bar as bought), 0.4 mm past z 25"
+   },
+   "model_change": "none (MK-22 is not in ft_model); 25.4 thick, was 25.0"
+  },
+  {
+   "pid": "MK-02a",
+   "name": "Window ring \u00d8120, \u00d8100.5 seat (box)",
+   "state": "S2",
+   "disposition": "machined, simplified",
+   "why": "the window's seat (\u00d8100.5 +0.10/0, floor flat 0.02) is milled; the outline, aperture and holes come laser-cut on a 3/8 in. blank, so one setup remains",
+   "simplest_version": "OSH Cut cuts a 3/8 in. blank with the \u00d8120 outline, the \u00d890 aperture and 8 x \u00d83.4; its rolled underside is the gasket face; one setup faces the top to 7.5 and cuts the \u00d8100.5 seat. Mill 2 -> 1",
+   "layers": [
+    {
+     "pid": "MK-02a-blank",
+     "name": "Window ring blank (laser cut; then one mill setup)",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.375,
+     "thickness_mm": 9.525,
+     "thickness_tol_in": "+-0.017",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      120.0,
+      120.0
+     ],
+     "dxf": "out/dxf/MK-02a-blank.dxf",
+     "step": "out/step/MK-02a-blank.step",
+     "dfm_notes": [
+      "blank for the machined ring: outline \u00d8120, the \u00d890 aperture and 8 x \u00d83.4 cut; its rolled underside is the gasket face; the mill faces the top to 7.5 and cuts the \u00d8100.5 x 5.5 seat in one setup, screwed down through its own 8 holes"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "8 holes (3.4 mm) under OSH Cut's recommended 4.76 but over its 2.38 minimum",
+       "least wall at a hole 3.30 mm (OSH Cut recommends >= 3.17; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 1,
+    "lathe": 0
+   },
+   "shop_hours_before": 4.62,
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 0.0,
+    "inside": true,
+    "note": "geometry unchanged (parts.py's solid)"
+   },
+   "model_change": "none"
+  },
+  {
+   "pid": "MK-02b",
+   "name": "Window retaining flange \u00d8120 (box; \u00d888 bore and \u00d891 spigot about the beam tube)",
+   "state": "S2",
+   "disposition": "flat",
+   "why": "a stack: a 0.032 in. spacer is the window recess, a 3/16 in. plate carries the bore and the countersinks, a 1/8 in. ring bonded on is the tube's spigot",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-02b-1",
+     "name": "Window flange spacer (the 0.7 recess as a through-cut)",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.032,
+     "thickness_mm": 0.813,
+     "thickness_tol_in": "+-0.003",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      120.0,
+      120.0
+     ],
+     "dxf": "out/dxf/MK-02b-1.dxf",
+     "step": "out/step/MK-02b-1.step",
+     "dfm_notes": [
+      "0.032 in. 5052 (0.81 +-0.08) for the machined 0.70 recess: the two 0.8 mm FKM gaskets go from 1.6 to 1.31 mm (18 % squeeze, was 25 %); 0.024 in. 304 (0.61) would give 31 %"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 3.05 mm (OSH Cut recommends >= 0.51; countersinks counted at their face diameter)"
+      ]
+     }
+    },
+    {
+     "pid": "MK-02b-2",
+     "name": "Window flange plate, \u00d888 bore about the tube",
+     "process": "laser cut, countersunk",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.188,
+     "thickness_mm": 4.775,
+     "thickness_tol_in": "+-0.01",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {
+      "M3 (top)": 8
+     },
+     "hardware": {},
+     "flat_size_mm": [
+      120.0,
+      120.0
+     ],
+     "dxf": "out/dxf/MK-02b-2.dxf",
+     "step": "out/step/MK-02b-2.step",
+     "dfm_notes": [
+      "3/16 in. (4.76) in place of 6.0: with the spacer the flange's top is at 5.59 (was 6.0); the 8 M3 flat heads sit flush in it"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 1.55 mm (OSH Cut recommends >= 1.59; countersinks counted at their face diameter)"
+      ]
+     }
+    },
+    {
+     "pid": "MK-02b-3",
+     "name": "Beam-tube spigot ring \u00d891 x \u00d888 (bonded on)",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.125,
+     "thickness_mm": 3.175,
+     "thickness_tol_in": "+0.008/-0.005",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      91.0,
+      91.0
+     ],
+     "dxf": "out/dxf/MK-02b-3.dxf",
+     "step": "out/step/MK-02b-3.step",
+     "dfm_notes": [
+      "1.5 mm wall in 1/8 in. plate (OSH Cut min wall t/3 = 1.06); bonded to the flange plate about its \u00d888 bore (structural epoxy); spigot 3.18 tall (was 3.0) under the tube's 3.5 counterbore",
+      "the tube sits on the flange plate's top, 0.41 mm lower than on the machined flange: its upper end keeps 2.6 mm of the collar's 3 mm spigot (or turn the tube 0.4 longer)"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": []
+     }
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "bond the spigot ring on the flange plate about its \u00d888 bore (structural epoxy, by eye to 0.2 mm), cure overnight",
+     "minutes": 15
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 3.89,
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 2258.8,
+    "inside": true
+   },
+   "model_change": "the flange stack is 5.58 to its top face (was 6.0) and 8.75 to the spigot's (was 9.0): the beam tube sits 0.42 mm lower"
+  },
+  {
+   "pid": "MK-02c",
+   "name": "Inner clamp ring \u00d8120 (box)",
+   "state": "S2",
+   "disposition": "flat",
+   "why": "a ring with taps",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-02c",
+     "name": "Inner clamp ring \u00d8120, 1/4 in.",
+     "process": "laser cut, tapped",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol_in": "+-0.01",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {
+      "M3": 8,
+      "M4": 4
+     },
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      120.0,
+      120.0
+     ],
+     "dxf": "out/dxf/MK-02c.dxf",
+     "step": "out/step/MK-02c.step",
+     "dfm_notes": [
+      "1/4 in. (6.35) in place of 6.0: its top stays on the door, so it reaches 0.35 mm lower and the holder hangs from there; 8 x M3 and 4 x M4 tapped through by OSH Cut"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "8 holes (2.5 mm) under OSH Cut's recommended 3.17 but over its 1.59 minimum",
+       "least wall at a hole 1.28 mm (OSH Cut recommends >= 2.12; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 1,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 2.48,
+   "containment": {
+    "outside_mm3": 1706.5,
+    "outside_beyond_holes_mm3": 1706.5,
+    "machined_not_in_flat_mm3": 0.4,
+    "inside": false
+   },
+   "model_change": "6.35 thick (ft_model 6.0), 0.35 mm lower at its underside"
+  },
+  {
+   "pid": "MK-02d",
+   "name": "Cover-slide holder base \u00d8120, \u00d892 opening (box; slide pocket \u00d8102.2)",
+   "state": "S2",
+   "disposition": "flat",
+   "why": "the slide pocket becomes a through-cut in a 0.063 in. spacer on a 3/16 in. base",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-02d-1",
+     "name": "Cover-slide holder base, 3/16 in.",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.188,
+     "thickness_mm": 4.775,
+     "thickness_tol_in": "+-0.01",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      120.0,
+      120.0
+     ],
+     "dxf": "out/dxf/MK-02d-1.dxf",
+     "step": "out/step/MK-02d-1.step",
+     "dfm_notes": [
+      "3/16 in. (4.76) in place of the 4.4 under the pocket: the stack hangs from the clamp ring, so the base's bottom ends 0.27 mm above the machined holder's"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 2.25 mm (OSH Cut recommends >= 1.59; countersinks counted at their face diameter)"
+      ]
+     }
+    },
+    {
+     "pid": "MK-02d-2",
+     "name": "Cover-slide holder spacer, slide pocket through-cut",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.063,
+     "thickness_mm": 1.6,
+     "thickness_tol_in": "+-0.007",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      85.0,
+      120.0
+     ],
+     "dxf": "out/dxf/MK-02d-2.dxf",
+     "step": "out/step/MK-02d-2.step",
+     "dfm_notes": [
+      "0.063 in. (1.60 +-0.18) for the 1.3 mm pocket: the 1.1 slide gets 0.3-0.7 mm of play (a 0.05 in. sheet, 1.27 +-0.18, could pinch it)",
+      "the C's arms are trimmed at x 25 (3.4 mm wide there) so the laser leaves no knife edge"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 2.15 mm (OSH Cut recommends >= 0.53; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 1,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 2.45,
+   "containment": {
+    "outside_mm3": 3504.1,
+    "outside_beyond_holes_mm3": 3504.0,
+    "machined_not_in_flat_mm3": 1255.0,
+    "inside": false
+   },
+   "model_change": "holder stack 15.89 tall (ft_model 16.6), hung from the 6.35 clamp ring: the slide 0.6 mm higher"
+  },
+  {
+   "pid": "MK-02e",
+   "name": "Cover-slide holder cover \u00d8120 (box, 10.8 tall)",
+   "state": "S2",
+   "disposition": "flat",
+   "why": "a ring with clearance holes",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-02e",
+     "name": "Cover-slide holder cover, 3/8 in.",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.375,
+     "thickness_mm": 9.525,
+     "thickness_tol_in": "+-0.017",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      120.0,
+      120.0
+     ],
+     "dxf": "out/dxf/MK-02e.dxf",
+     "step": "out/step/MK-02e.step",
+     "dfm_notes": [
+      "3/8 in. (9.53) in place of 10.82: with the 1/4 in. clamp ring and the 1.6 spacer the slide sits 0.64 mm higher (further from the bed) and the holder's bottom 0.27 mm higher than in the model"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "4 holes (4.5 mm) under OSH Cut's recommended 4.76 but over its 2.38 minimum",
+       "least wall at a hole 2.25 mm (OSH Cut recommends >= 3.17; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 1,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 2.38,
+   "containment": {
+    "outside_mm3": 0.7,
+    "outside_beyond_holes_mm3": 0.7,
+    "machined_not_in_flat_mm3": 5955.8,
+    "inside": true
+   },
+   "model_change": "see MK-02d"
+  },
+  {
+   "pid": "MK-10a",
+   "name": "Beam tube center section, long (box), \u00d895 (124.6 long), split in two half-shells",
+   "state": "S2",
+   "disposition": "stays machined",
+   "why": "OSH Cut's tube laser has no 3-3/4 in. tube: its 3.5 x 0.125 in. (ID 82.6) would clip the beam (needs \u00d888), and its 4 x 0.125 in. (OD 101.6) would need both spigots re-cut and 3.2 mm more radius in the box; the bought 3-3/4 in. tube is sawn, faced, bored and slit as before",
+   "simplest_version": "the 8 x M3 toggle-clamp taps go to the drill press (tube in a V-block, positions from a wrap-around paper template, before slitting); sawing, facing both ends and the lower end's counterbore stay on the lathe (two chuckings: both ends butt on the flange and the collar). Mill 2 -> 0, lathe 2 -> 2",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "drill press: 8 x M3 (\u00d82.5, tap) for the two toggle clamps, tube in a V-block, from a paper template",
+     "minutes": 25
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 2
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 2
+   },
+   "shop_hours_before": 6.59,
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 0.0,
+    "inside": true,
+    "note": "geometry unchanged (parts.py's solid)"
+   },
+   "model_change": "none"
+  },
+  {
+   "pid": "MK-10c",
+   "name": "Lens collar with the tube's upper spigot \u00d887 (box)",
+   "state": "S2",
+   "disposition": "stays machined",
+   "why": "the lens seat (\u00d8121.2 x 34 deep on a 6 mm floor) and the tube spigot under it are one 1-3/4 in. piece",
+   "simplest_version": "the on-its-side setup goes: the 2 x M3 interlock-switch taps and the 2 x M4 set-screw taps are radial holes, drilled and tapped on the drill press with the collar in a V-block. Mill 3 -> 2. A laser-cut stack (1/4 in. floor with the \u00d880 bore, 3/4 + 1/2 in. rings cut \u00d8121.4, the \u00d887 spigot as a bonded 1/8 in. ring like MK-02b) would take it to 0, not drawn here",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "drill press: 2 x M3 x 4 (interlock switch) and 2 x M4 through the wall (nylon-tip set screws), radial, collar in a V-block",
+     "minutes": 15
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "shop_hours_before": 5.37,
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 0.0,
+    "inside": true,
+    "note": "geometry unchanged (parts.py's solid)"
+   },
+   "model_change": "none"
+  },
+  {
+   "pid": "MK-15a",
+   "name": "Piston-stage bracket plate",
+   "state": "FT-1",
+   "disposition": "flat",
+   "why": "a plate with through holes",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-15a",
+     "name": "Piston-stage bracket plate, 3/8 in.",
+     "process": "laser cut, countersunk",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.375,
+     "thickness_mm": 9.525,
+     "thickness_tol_in": "+-0.017",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {
+      "M5 (bot)": 4
+     },
+     "hardware": {},
+     "flat_size_mm": [
+      180.0,
+      296.7
+     ],
+     "dxf": "out/dxf/MK-15a.dxf",
+     "step": "out/step/MK-15a.step",
+     "dfm_notes": [
+      "3/8 in. (9.53) in place of 10.0 on the base rails: its top is 0.48 mm lower; the riser's shim takes most of it up",
+      "riser screws (B): M5 flat heads countersunk from below, in place of SHCS in c'bores"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 11.70 mm (OSH Cut recommends >= 3.17; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 4.79,
+   "containment": {
+    "outside_mm3": 685.9,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 25305.0,
+    "inside": true
+   },
+   "model_change": "bracket plate 9.53 (ft_model 10.0), riser stack 20.32 on it: the stage 0.16 mm lower"
+  },
+  {
+   "pid": "MK-15b",
+   "name": "Piston-stage riser",
+   "state": "FT-1",
+   "disposition": "flat",
+   "why": "a block with 8 taps: two 3/8 in. plates (the lower one tapped) on a 0.050 in. shim",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-15b-1",
+     "name": "Riser shim, 0.050 in.",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.05,
+     "thickness_mm": 1.27,
+     "thickness_tol_in": "+-0.007",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      64.0,
+      64.0
+     ],
+     "dxf": "out/dxf/MK-15b-1.dxf",
+     "step": "out/step/MK-15b-1.step",
+     "dfm_notes": [
+      "takes up the 3/8 in. plates: 9.53 + 1.27 + 2 x 9.53 = 29.84 (machined 10.0 + 20.0)"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 3.70 mm (OSH Cut recommends >= 0.53; countersinks counted at their face diameter)"
+      ]
+     }
+    },
+    {
+     "pid": "MK-15b-2",
+     "name": "Piston-stage riser, lower 3/8 in. plate (tapped)",
+     "process": "laser cut, tapped",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.375,
+     "thickness_mm": 9.525,
+     "thickness_tol_in": "+-0.017",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {
+      "M5": 4,
+      "M6": 4
+     },
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      64.0,
+      64.0
+     ],
+     "dxf": "out/dxf/MK-15b-2.dxf",
+     "step": "out/step/MK-15b-2.step",
+     "dfm_notes": [
+      "two 3/8 in. plates in place of one 3/4 in.: OSH Cut's minimum hole in 3/4 in. 6061 is 0.188 in. (4.8), over the M5 tap drill (4.2); in 3/8 in. it is 0.094 in. (2.4)",
+      "the stage's 4 x M6 (now 9.5 mm longer) pass the upper plate and clamp both plates into this one's taps; the bracket plate's 4 x M5 flat heads end in its M5 taps",
+      "on the 3/8 in. bracket plate, the 0.050 in. shim and 2 x 3/8 in. the stage sits 0.16 mm lower than in the model (nominal; 3/8 in. is +-0.43 mm a plate): measure the three plates and pick the shim (0.032-0.080 in.) to bring the stack to 30.0 +-0.2, or re-zero the stage"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "4 holes (4.2 mm) under OSH Cut's recommended 4.76 but over its 2.38 minimum",
+       "least wall at a hole 4.50 mm (OSH Cut recommends >= 3.17; countersinks counted at their face diameter)"
+      ]
+     }
+    },
+    {
+     "pid": "MK-15b-3",
+     "name": "Piston-stage riser, upper 3/8 in. plate",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.375,
+     "thickness_mm": 9.525,
+     "thickness_tol_in": "+-0.017",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      64.0,
+      64.0
+     ],
+     "dxf": "out/dxf/MK-15b-3.dxf",
+     "step": "out/step/MK-15b-3.step",
+     "dfm_notes": [],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 3.70 mm (OSH Cut recommends >= 3.17; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 3.65,
+   "containment": {
+    "outside_mm3": 1831.8,
+    "outside_beyond_holes_mm3": 1831.8,
+    "machined_not_in_flat_mm3": 2565.8,
+    "inside": false
+   },
+   "model_change": "see MK-15a"
+  },
+  {
+   "pid": "MK-15c",
+   "name": "Rod-end block: rod clamp, lead pocket, AE face",
+   "state": "FT-1",
+   "disposition": "machined, simplified",
+   "why": "the AE face (flat 0.02, Ra 1.6) and the rod's path to the sensor must be one solid (each bolted joint in a stack attenuates acoustic emission), and the rod bore is held square to the base within 0.02. Simplified: the lead pocket opens to the bottom too (cut in the bottom-up setup, not its own), and the M4 clamp-screw hole goes to the drill press",
+   "simplest_version": "lead pocket opened to the bottom (cut in the bottom-up setup), clamp-screw hole on the drill press: mill 4 -> 2",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "drill press: c'bore \u00d88 x 4.5 and \u00d84.5 from the AE face to the slit, \u00d83.3 and tap M4 in the far half",
+     "minutes": 15
+    }
+   ],
+   "setups_before": {
+    "mill": 4,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "shop_hours_before": 6.73,
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 1792.0,
+    "inside": true,
+    "note": "simplified machined piece: material removed only"
+   },
+   "model_change": "lead pocket open to the bottom (z 0-16, was 4-16): the X-VSR20A platform closes it"
+  },
+  {
+   "pid": "MK-19",
+   "name": "Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3)",
+   "state": "FT-0",
+   "disposition": "machined, simplified",
+   "why": "the AS568-026 face groove (floor Ra 0.8) and the window seat (flat 0.02) stay milled; the outline, aperture and holes come laser-cut",
+   "simplest_version": "from OSH Cut blanks (outline, aperture, 4 holes cut); both setups stay (face groove below, window seat above) but no longer profile or drill",
+   "layers": [
+    {
+     "pid": "MK-19-blank",
+     "name": "Port ring blank (laser cut; x3)",
+     "process": "laser cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.375,
+     "thickness_mm": 9.525,
+     "thickness_tol_in": "+-0.017",
+     "qty": 3,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      50.0,
+      50.0
+     ],
+     "dxf": "out/dxf/MK-19-blank.dxf",
+     "step": "out/step/MK-19-blank.step",
+     "dfm_notes": [
+      "blank: outline \u00d850, \u00d820 aperture, 4 x \u00d83.4; the mill keeps its two setups (O-ring groove, window seat) but no longer profiles or drills"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "4 holes (3.4 mm) under OSH Cut's recommended 4.76 but over its 2.38 minimum",
+       "least wall at a hole 1.80 mm (OSH Cut recommends >= 3.17; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 2,
+    "lathe": 0
+   },
+   "shop_hours_before": 4.67,
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 0.0,
+    "inside": true,
+    "note": "geometry unchanged (parts.py's solid)"
+   },
+   "model_change": "none"
+  },
+  {
+   "pid": "MK-20a",
+   "name": "Camera post foot (bonded to the door or the top plate)",
+   "state": "FT-0",
+   "disposition": "flat",
+   "why": "a disc with one tapped hole",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-20a",
+     "name": "Camera post foot \u00d830, 3/16 in.",
+     "process": "laser cut, tapped",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.188,
+     "thickness_mm": 4.775,
+     "thickness_tol_in": "+-0.01",
+     "qty": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {
+      "M6": 1
+     },
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      30.0,
+      30.0
+     ],
+     "dxf": "out/dxf/MK-20a.dxf",
+     "step": "out/step/MK-20a.step",
+     "dfm_notes": [
+      "a laser-cut disc tapped M6 through (4.8 threads) in place of the turned \u00d830 x 6 foot with a blind M6: the post's height is set at its right-angle clamp, so the thinner foot moves nothing",
+      "before bonding, put a greased M6 screw in the hole so the epoxy stays out of the thread; scuff the face"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 12.50 mm (OSH Cut recommends >= 1.59; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 0,
+    "lathe": 2
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 1.57,
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 861.3,
+    "inside": true
+   },
+   "model_change": "none (the foot is 4.76 thick, was 6.0; the post's clamp sets the camera height)"
+  },
+  {
+   "pid": "MK-20c",
+   "name": "Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube)",
+   "state": "FT-0",
+   "disposition": "stays machined",
+   "why": "C-mount threads (1-32 UN, inside and outside) and the wedge faces at 1.67 / 3.39 / 2.34 deg: turned",
+   "simplest_version": "already the minimum: the two C-mount threads face opposite ways (two chuckings) and the angles need the sine vise; one batch of three shares the lathe set-ups. A bought C-mount tilt adapter would replace them (not sourced here)",
+   "layers": [],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 0,
+    "lathe": 2
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 2
+   },
+   "shop_hours_before": 3.41,
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 0.0,
+    "inside": true,
+    "note": "geometry unchanged (parts.py's solid)"
+   },
+   "model_change": "none"
+  },
+  {
+   "pid": "MK-12",
+   "name": "Stage shield, X-LSM150B (box) (217 long)",
+   "state": "FT-1",
+   "disposition": "already sheet",
+   "why": "already bent sheet; re-drawn as one bent solid for OSH Cut, with the carriage slot run on through the top/skirt bend (it ended 0.2 mm from it)",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-12",
+     "name": "Stage shield, X-LSM150B (bent 304)",
+     "process": "laser cut and bent",
+     "vendor_first": "OSH Cut",
+     "material": "Stainless Steel 304, #2B finish",
+     "thickness_in": 0.036,
+     "thickness_mm": 0.914,
+     "thickness_tol_in": "+-0.003",
+     "qty": 1,
+     "spare": false,
+     "bends": [
+      {
+       "angle_deg": 90.0,
+       "inside_r_mm": 0.91,
+       "k": 0.45,
+       "line": "top/skirt",
+       "bend_line_v_mm": 50.213,
+       "allowance_mm": 2.083
+      },
+      {
+       "angle_deg": 90.0,
+       "inside_r_mm": 0.91,
+       "k": 0.45,
+       "line": "skirt/foot",
+       "bend_line_v_mm": 78.552,
+       "allowance_mm": 2.083
+      }
+     ],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      216.8,
+      88.7
+     ],
+     "dxf": "out/dxf/MK-12.dxf",
+     "step": "out/step/MK-12.step",
+     "dfm_notes": [
+      "already sheet (bent 304, 0.036 in. / 20 Ga): OSH Cut stocks 304 #2B at 0.036 and bends it",
+      "STEP: one solid, 0.036 in. throughout, inside radius 1 t (OSH Cut sets its own); parts.py's top stopped 0.09 mm short of the skirt, so OSH Cut read two bodies (an assembly)",
+      "the carriage slot ended 1 mm from the top's edge, 0.2 mm from the bend's tangent (inside the minimum flange): it now runs on through the bend and 1 mm into the skirt, so the top/skirt bend is on the two end bridges (6 and 16 mm wide); the slot opens 2.8 mm down the skirt",
+      "the foot's 3 x \u00d83.4 holes: 2.4 mm from the foot's bend tangent, 4.2 from the skirt's inner face (2.5 t + r = 3.2): keep the 10 mm foot"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 3.30 mm (OSH Cut recommends >= 0.51; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 0.75,
+   "containment": {
+    "outside_mm3": 114.1,
+    "outside_beyond_holes_mm3": 114.1,
+    "machined_not_in_flat_mm3": 865.6,
+    "inside": false
+   },
+   "model_change": "the 1 mm lip between the slot and the skirt goes (the slot opens 2.8 mm down the skirt); 0.914 thick (parts.py 0.91); the bends' inside fillets are the containment excess"
+  },
+  {
+   "pid": "MK-17b",
+   "name": "FT-0 lead terminal bracket under the gland (bent sheet)",
+   "state": "FT-0",
+   "disposition": "already sheet",
+   "why": "already bent sheet; re-drawn as one bent solid of uniform thickness for OSH Cut",
+   "simplest_version": null,
+   "layers": [
+    {
+     "pid": "MK-17b",
+     "name": "FT-0 lead terminal bracket (bent 5052)",
+     "process": "laser cut and bent",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.08,
+     "thickness_mm": 2.032,
+     "thickness_tol_in": "+-0.007",
+     "qty": 1,
+     "spare": false,
+     "bends": [
+      {
+       "angle_deg": 90.0,
+       "inside_r_mm": 2.03,
+       "k": 0.4,
+       "line": "tab/upright",
+       "bend_line_v_mm": 12.17,
+       "allowance_mm": 4.469
+      },
+      {
+       "angle_deg": 90.0,
+       "inside_r_mm": 2.03,
+       "k": 0.4,
+       "line": "upright/shelf",
+       "bend_line_v_mm": 68.511,
+       "allowance_mm": 4.469
+      }
+     ],
+     "taps": {},
+     "csk": {},
+     "hardware": {},
+     "flat_size_mm": [
+      40.0,
+      88.7
+     ],
+     "dxf": "out/dxf/MK-17b.dxf",
+     "step": "out/step/MK-17b.step",
+     "dfm_notes": [
+      "already sheet (bent 0.080 in. 5052-H32): OSH Cut stocks it and bends it (k 0.40)",
+      "STEP: one solid, 0.080 in. throughout, inside radius 1 t (OSH Cut sets its own); parts.py's square corners read as non-uniform thickness"
+     ],
+     "osh_check": {
+      "errors": [],
+      "notes": [
+       "least wall at a hole 3.30 mm (OSH Cut recommends >= 0.68; countersinks counted at their face diameter)"
+      ]
+     }
+    }
+   ],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe": 0
+   },
+   "shop_hours_before": 0.75,
+   "containment": {
+    "outside_mm3": 77.4,
+    "outside_beyond_holes_mm3": 77.4,
+    "machined_not_in_flat_mm3": 283.2,
+    "inside": false
+   },
+   "model_change": "none (FT-0 only); the bends' inside fillets are the containment excess"
+  },
+  {
+   "pid": "MK-07",
+   "name": "Rod gland plate, 2 x AS568-112 rod seals",
+   "state": "FT-0",
+   "disposition": "stays machined",
+   "why": "two AS568-112 rod-seal grooves (Parker gland, Ra 0.8) in a 12.95 throat and a face O-ring groove (Ra 0.4 face): lathe and mill",
+   "simplest_version": "already the minimum: the top face (face seal, Ra 0.4) with its groove and the bottom face with the 4 c'bores are two mill setups, and the throat with its two internal grooves one 4-jaw chucking. A laser-cut 1/2 in. blank (outline, 4 x \u00d85.5, a \u00d810 pilot) would shorten them, not remove one",
+   "layers": [],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 2,
+    "lathe": 1
+   },
+   "setups_after": {
+    "mill": 2,
+    "lathe": 1
+   },
+   "shop_hours_before": 6.07,
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_beyond_holes_mm3": 0.0,
+    "machined_not_in_flat_mm3": 0.0,
+    "inside": true,
+    "note": "geometry unchanged (parts.py's solid)"
+   },
+   "model_change": "none"
+  }
+ ]
+}
