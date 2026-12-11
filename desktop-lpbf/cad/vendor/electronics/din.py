@@ -259,6 +259,70 @@ def from_spec(key, label=None):
     return swap(it, key)
 
 
+def _clip_profile(profile, z0=None, z1=None):
+    """The part of a side profile [(y, z)] between z0 and z1 (shapely), as a list of polygons' exteriors."""
+    from shapely.geometry import Polygon, box as sbox                         # noqa: PLC0415
+    p = Polygon(profile).buffer(0)
+    ys = [y for y, _ in profile]
+    cut = p.intersection(sbox(min(ys) - 1.0, z0 if z0 is not None else -1e3, max(ys) + 1.0, z1 if z1 is not None else 1e3))
+    geoms = getattr(cut, "geoms", [cut])
+    return [list(g.exterior.coords)[:-1] for g in geoms if g.area > 0.5]
+
+
+def weg_contactor(key="contactor", label=None):
+    """WEG CWBS12-33-30C03 safety contactor (K1, K2): the side profile traced off AutomationDirect's vector drawing
+    (catalog.SPEC; fit/weg_cwbs12.py), the body 44.8 wide to z 101.1 and the front auxiliary block 42.0 wide in front
+    of it; the 12 terminal screws where the STEP has them and the block's 8 where the drawing's front view has them,
+    each in a well open to the front; the main poles' wire entries in the top and bottom faces; the 4 dia. 4.5 screw
+    holes in the feet (35 x 70). The STEP (vendor_cad, AutomationDirect) replaces the body when cached; the block,
+    which the STEP lacks, stays drawn."""
+    from .catalog import SPEC                                                 # noqa: PLC0415
+    from .vendor_cad import swap                                              # noqa: PLC0415
+    s = SPEC[key]
+    bx0, bx1 = s["body_x"]
+    kx0, kx1 = s["block_x"]
+    zc = s["block_z0"]
+    body = None
+    for pr in _clip_profile(s["profile"], z1=zc):
+        b = din_profile_body(bx1 - bx0, pr, s["color"], x0=bx0)
+        body = b if body is None else body.fuse(b)
+    block = None
+    for pr in _clip_profile(s["profile"], z0=zc - 0.01):
+        b = cq.Workplane("YZ").polyline(pr).close().extrude(kx1 - kx0).val().translate(V(kx0, 0, 0))
+        block = b if block is None else block.fuse(b)
+    cuts, screws = [], []
+    r = s["screw_d"] / 2
+    for (x, y, z) in s["screws"]:
+        cuts.append(cyl(r + 0.4, (x, y, z - 0.5), "z", 40.0))               # the screwdriver's well
+        screws.append(cyl(r, (x, y, z - 1.2), "z", 1.2))
+    ymax = max(y for y, _ in s["profile"])
+    ymin = min(y for y, _ in s["profile"])
+    for (x, y, z) in s["screws"]:
+        if abs(y) > 30.0:                                                     # the main poles: wires in from the ends
+            cuts.append(box(x - 2.6, x + 2.6, y, ymax + 1.0, z - 11.0, z - 4.0) if y > 0 else
+                        box(x - 2.6, x + 2.6, ymin - 1.0, y, z - 11.0, z - 4.0))
+    for (x, y) in s["holes"]:
+        cuts.append(cyl(s["hole_d"] / 2, (x, y, RAIL_H - 6.0), "z", s["hole_z"] - RAIL_H + 6.5))
+    body = cut_all(body, cuts)
+    kcuts, kscrews = [], []
+    kr = s["block_screw_d"] / 2
+    zf = max(z for _, z in s["profile"])
+    for (x, y, z) in s["block_screws"]:
+        kcuts.append(cyl(kr + 0.4, (x, y, z - 0.5), "z", zf - z + 2.0))
+        kscrews.append(cyl(kr, (x, y, z - 1.2), "z", 1.2))
+    block = cut_all(block, kcuts)
+    it = Item(key, label or s["pn"])
+    it.add("body", body, s["color"])
+    it.add("aux block", block, s["block_color"])
+    it.add("screws", comp(screws), "steel")
+    it.add("aux block screws", comp(kscrews), "steel")
+    it.meta.update(w=bx1 - bx0, H=s["H"], D=s["D"], grade="B")
+    zt = s["screws"][0][2]
+    it.port("top_wires", ((bx0 + bx1) / 2, ymax + 5.0, zt - 7.5), (0, 1, 0))
+    it.port("bot_wires", ((bx0 + bx1) / 2, ymin - 5.0, zt - 7.5), (0, -1, 0))
+    return swap(it, key)
+
+
 def ssr_heatsink(key="ssr_hs", label=None):
     """A Crydom D1D20 DC SSR on a Crydom HS201DR DIN heat sink: the sink (45 along the rail, 81 along the panel,
     80 out) on its 6.5 DIN bracket, with four through-channels running up the panel (6.8 wide at 10.5 pitch, 71 tall,

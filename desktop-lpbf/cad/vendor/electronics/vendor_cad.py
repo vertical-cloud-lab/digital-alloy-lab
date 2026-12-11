@@ -72,6 +72,9 @@ FILES = {
                                   sha256="75af9da15dc06c2fa18f9317a0dfffc74dba0693e672b8897120dfb55fb4df66", lic=IDEC),
     "HW1P-1Q.STEP": dict(how=IDEC_HOW, url=IDEC_DL + "HW1P-1Q.STEP", bytes=667580,
                          sha256="b2d84e570275def5ffe55204a53d9179b3a97880dfebb579d078f1dcffde18ec", lic=IDEC),
+    "CWBS12-33-30C03.STEP": dict(url="https://ftp.automationdirect.com/support/drawings/3d/step/CWBS12-33-30C03.STEP",
+                                 bytes=9409099,
+                                 sha256="873c05899609c3d76d4e59c0a2e590d692e1e7ade114d1b867d07dd35a9e017a", lic=AD),
     "4414F-977376.zip": dict(url="https://img.ebmpapst.com/products/datasheets/4414F-977376.zip", bytes=709758,
                              sha256="b8b9f230690e1c57dd52a3d802432cadac69caadf8c539095d7d228a1156469d", lic=EBM),
     # Digilent (Measurement Computing): the MCC 134's STEP, read 2026-12-11. files.digilent.com refuses datacenter
@@ -143,6 +146,12 @@ MODELS = {
                    colors=(((9.0, 41.0, -0.1, 7.3, -2.0, 10.2), "term_green"), ((54.9, 60.1, 35.0, 42.8, -1.1, 10.0),
                                                                                 "black"),
                            ((7.0, 58.0, 49.0, 56.3, 0.4, 5.3), "black"), ((6.7, 43.8, 2.2, 4.8, -1.3, 8.1), "dark"))),
+    # WEG CWBS12-33-30C03 (AutomationDirect's STEP): X up the contactor's height, Y out from the feet (-82.166) to the
+    # front plate (18.984), Z across its width. Into the din.py frame as fit/weg_cwbs12.py measured it: x = 22.755 - Z
+    # (a proper rotation, the width mirrored), y = -X - 5.736 (the rail's center), z = Y + 84.666 (the feet 2.5 off the
+    # panel). The file lacks the front auxiliary block, so the drawn block stays (keep).
+    "contactor": dict(file="CWBS12-33-30C03.STEP", R=((0, 0, -1), (-1, 0, 0), (0, 1, 0)), t=(22.755, -5.736, 84.666),
+                      color="#c4c7cb", keep=("aux block", "aux block screws")),
     # ebm-papst 4414 F: z 0 on the strut (exhaust) face, +z to the hub (inlet) face; the drawn fan has its outlet
     # (struts) at z = depth
     "fan": dict(file="4414F-977376.zip", member="4400 F 9293505444_CKB_001_-.stp", R=((1, 0, 0), (0, -1, 0), (0, 0, -1)),

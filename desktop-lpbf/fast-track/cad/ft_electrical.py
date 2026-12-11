@@ -358,8 +358,8 @@ def cabinet(out, c, door_open_deg=0.0):
         used["B"] = row("B", B)
     C = []
     if c["heat"]:
-        C += [(DIN.from_spec("contactor"), "K1 heater contactor (E-stop, HEAT_EN)", "H2"),
-              (DIN.from_spec("contactor"), "K2 heater contactor (CN708 limit)", "H2"),
+        C += [(DIN.weg_contactor(), "K1 heater contactor (E-stop, HEAT_EN)", "H2"),
+              (DIN.weg_contactor(), "K2 heater contactor (CN708 limit)", "H2"),
               (DIN.ssr_heatsink(), "SSR zone 1: Crydom D1D20 on heat sink", "H2")]
         if c["zones"] > 1:
             C.append((DIN.ssr_heatsink(), "SSR zone 2: Crydom D1D20 on heat sink", "H5"))
@@ -1077,7 +1077,7 @@ def _library():
         ("g9se", "Omron G9SE-201", lambda: DIN.from_spec("g9se"), "B", "B"),
         ("relays", "Phoenix PLC-RSC-24DC/21 x 2", lambda: DIN.relay_module(2), "B/C", "B/C"),
         ("mos", "Weidmüller MOS 5VTTL/24VDC x 8", lambda: DIN.mos_ttl(8), "B", "B"),
-        ("contactor", "WEG CWBS12-33-30C03", lambda: DIN.from_spec("contactor"), "B/C", "B/C"),
+        ("contactor", "WEG CWBS12-33-30C03", lambda: DIN.weg_contactor(), "A", "B"),
         ("ssr", "Crydom D1D20 on HS201DR", lambda: DIN.ssr_heatsink(), "B", "B"),
         ("terms", "DN-T12-A and DN-G10 terminals", lambda: DIN.terminal_block(8, pe_every=4), "A", "B"),
         ("endstop", "DN-EB35 end bracket", lambda: DIN.end_stop(0.0), "A", "B"),
