@@ -1,0 +1,250 @@
+<!doctype html>
+<!--
+  The CubXL corrosion poster in the lab's #betterposter layout (digital-alloy-lab#306): billboard
+  column on the left with a small pictograph at its foot, 2 x 2 panels on the right, people strip
+  at the bottom. Built from robot-arms PR 102's poster (the newest HIYER build, f33242e), which
+  reuses powder-doser PR 227's settled layout.
+
+  Units: the poster is laid out at 48.06 x 36 in and shrunk by 5/9 onto HIYER's 26.7 x 20 in page
+  (`.poster-page`'s transform). So every inch and point below is a design size:
+    on the 26.7 x 20 in HIYER page    multiply by 5/9  (40 pt -> 22.2 pt)
+    on HIYER's 40 x 30 in board       multiply by 5/6  (40 pt -> 33.3 pt)
+    on a 48 x 36 in TMS poster        as written       (`python build.py --tms`)
+  Nothing is smaller than 38 pt here: HIYER asks for text of about 21 pt or larger on its page
+  (37.8 pt here), and build.py fails on anything under it.
+  Where every word, number and picture comes from: SOURCES.md (the poster carries no references).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automated corrosion screening could help get <span class="nw">3D-printed</span> copper alloys onto Navy ships sooner</title>
+<style>
+@page { size: 26.7in 20in; margin: 0; }
+/* PosterSans is Lato 2.015, renamed as its licence asks (fonts/OFL-PosterSans.txt): the same files
+   as robot-arms' and powder-doser's posters. */
+@font-face { font-family: "PosterSans"; font-weight: 400; src: url("fonts/PosterSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 400; font-style: italic; src: url("fonts/PosterSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 700; src: url("fonts/PosterSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 900; src: url("fonts/PosterSans-Black.woff2") format("woff2"); }
+:root {
+  --navy: #0b1f3a;           /* the billboard column: the Navy */
+  --twist: #f5b887;          /* light copper: the billboard's twist, and the CubXL's square */
+  --copper: #b4581f;         /* the one accent on white: copper alloys and the fast screen */
+  --grey: #767676;           /* the third line of each heading */
+  --bar: #a3abb4;            /* the other steps */
+  --sea: #dcebf5;
+  --hull: #8d98a4; --hull-edge: #4f5a66;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 26.7in; height: 20in; overflow: hidden; }
+.poster-page { position: relative; width: 48.06in; height: 36in; overflow: hidden; background: #fff; color: #000;
+               transform: scale(0.5555556); transform-origin: 0 0;
+               font-family: "PosterSans", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.poster-page > * { position: absolute; margin: 0; }
+p, h1, figure { margin: 0; }
+img { display: block; }
+
+/* ---------- billboard column ---------- */
+.navy { left: 0; top: 0; width: 17.6in; height: 36in; background: var(--navy); }
+.bill { font-size: 124pt; line-height: 1.13; font-weight: 400; color: #fff; }
+.bill strong { font-weight: 900; }
+.bill .tw { color: var(--twist); }
+.bill .nw { white-space: nowrap; }
+/* the pictograph: days until an answer, one square a day */
+.days { color: #fff; }
+.days .what { font-size: 48pt; line-height: 1.2; font-weight: 700; }
+.days .row { margin-top: 0.55in; }
+.days .row + .row { margin-top: 0.75in; }
+.days .lbl { font-size: 40pt; line-height: 1.2; }
+.days .lbl b { font-weight: 900; }
+.days .units { margin-top: 0.22in; display: grid; grid-template-columns: repeat(15, 0.74in); gap: 0.1in; }
+.days .units i { display: block; width: 0.74in; height: 0.74in; border-radius: 0.08in; background: rgba(255,255,255,0.42); }
+.days .units.ours i { background: var(--twist); position: relative; }
+.days .units.ours svg { position: absolute; left: 0.13in; top: 0.13in; width: 0.48in; height: 0.48in; }
+.days .big { margin-top: 0.2in; font-size: 72pt; line-height: 1.1; font-weight: 900; }
+.days .ours-big { color: var(--twist); }
+.days .key { margin-top: 0.55in; font-size: 38pt; line-height: 1.2; display: flex; align-items: center; gap: 0.2in; }
+.days .key i { display: inline-block; width: 0.74in; height: 0.74in; border-radius: 0.08in; background: rgba(255,255,255,0.42); }
+
+/* ---------- cards and headings ---------- */
+.card { background: #fff; box-shadow: 0.0884in 0.0884in 0.7917in rgba(0,0,0,0.12); border-radius: 0.1in; }
+.hd { font-size: 48pt; line-height: 1.33; white-space: nowrap; }
+.hd b { font-weight: 700; }
+.q { color: var(--grey); }
+.lab { font-size: 40pt; line-height: 1.2; }
+.lab b { font-weight: 700; }
+.cu { color: var(--copper); }
+
+/* ---------- top right: how long each step takes ---------- */
+.steps .row { margin-top: 0.62in; }
+.steps .row:first-child { margin-top: 0; }
+.steps .step { font-size: 40pt; line-height: 1.2; }
+.steps .step b { font-weight: 700; }
+.steps .track { position: relative; height: 0.8in; margin-top: 0.14in; }
+.steps .track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0.06in; background: var(--bar); min-width: 0.12in; }
+.steps .track span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 40pt; font-weight: 700; line-height: 1; white-space: nowrap; }
+.steps .slow i { background: #1d1d1d; }
+.steps .fast i { background: var(--copper); }
+.steps .fast span { color: var(--copper); }
+
+/* ---------- bottom left: one spot on the CubXL ---------- */
+.shot { overflow: hidden; border-radius: 0.1in; background: #eee; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.shot .label { position: absolute; left: 0; top: 0; background: rgba(0,0,0,0.74); color: #fff;
+               padding: 0.06in 0.2in 0.1in; border-bottom-right-radius: 0.12in; font-size: 40pt; line-height: 1.15; font-weight: 700; white-space: nowrap; }
+.shot .label .n { color: var(--twist); font-weight: 900; margin-right: 0.12in; }
+
+/* ---------- bottom right: what Jarrett did ---------- */
+.pic { overflow: hidden; border-radius: 0.1in; background: #f2f2f2; }
+.pic img { width: 100%; height: 100%; object-fit: cover; }
+.pic.plot { background: #fff; }
+.pic.plot img { object-fit: contain; }
+.did { font-size: 40pt; line-height: 1.22; }
+.did b { font-weight: 700; }
+
+/* ---------- footer ---------- */
+.qr { background: #fff; }
+.url { font-size: 38pt; line-height: 1.2; white-space: nowrap; }
+.url b { font-weight: 700; }
+.head { border-radius: 0.12in; object-fit: cover; }
+.name { font-size: 38pt; line-height: 1.12; text-align: center; white-space: nowrap; }
+.name b { font-weight: 700; }
+.affil { font-size: 38pt; line-height: 1.2; text-align: center; white-space: nowrap; }
+.logo { object-fit: contain; }
+</style>
+</head>
+<body>
+<main class="poster-page">
+
+<!-- ===================== BILLBOARD COLUMN ===================== -->
+<div class="navy"></div>
+<h1 class="bill" style="left:1.3in;top:2.3in;width:15.5in"><strong>Automated corrosion screening</strong> could help get <span class="nw">3D-printed</span> copper alloys <strong class="tw">onto Navy ships sooner</strong></h1>
+
+<!-- One square is one day. Immersion: ASTM G31-style 30-day seawater immersion with mass loss
+     (the copper plan's long test). CubXL: about 67 min of deck time per spot, 8 wells a night
+     (copper README section 4). SOURCES.md -->
+<div class="days" style="left:1.3in;top:17.9in;width:15.5in">
+  <p class="what">Days until we know how an alloy holds up</p>
+  <div class="row">
+    <p class="lbl">A <b>seawater immersion</b> test</p>
+    <div class="units"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="big">30 days</p>
+  </div>
+  <div class="row">
+    <p class="lbl">The <b>CubXL’s one-hour screen</b>, 8 a night</p>
+    <div class="units ours"><i><svg viewBox="0 0 1 1" aria-hidden="true"><path d="M0.62 0.08A0.44 0.44 0 1 0 0.92 0.70A0.36 0.36 0 1 1 0.62 0.08Z" fill="#0b1f3a"/></svg></i></div>
+    <p class="big ours-big">By morning</p>
+  </div>
+  <p class="key"><i></i> = 1 day</p>
+</div>
+
+<!-- the sea at the foot of the column, and a ship heading out -->
+<svg class="overlay" style="left:0;top:33.2in;width:17.6in;height:2.8in" viewBox="0 0 17.6 2.8" aria-hidden="true">
+  <path d="M10.2 1.45 L15.6 1.38 L16.35 1.0 L15.95 1.62 L10.6 1.72 Z" fill="#6f7d8c"/>
+  <path d="M11.6 1.4 L11.6 0.95 L13.2 0.95 L13.2 0.72 L14.1 0.72 L14.1 1.38 Z" fill="#6f7d8c"/>
+  <path d="M12.55 0.95 L12.55 0.35" stroke="#6f7d8c" stroke-width="0.07"/>
+  <circle cx="10.45" cy="1.8" r="0.09" fill="#f5b887"/>
+  <path d="M0 1.7 Q0.55 1.5 1.1 1.7 T2.2 1.7 T3.3 1.7 T4.4 1.7 T5.5 1.7 T6.6 1.7 T7.7 1.7 T8.8 1.7 T9.9 1.7 T11 1.7 T12.1 1.7 T13.2 1.7 T14.3 1.7 T15.4 1.7 T16.5 1.7 T17.6 1.7 V2.8 H0 Z" fill="#163357"/>
+  <path d="M0 2.15 Q0.7 1.95 1.4 2.15 T2.8 2.15 T4.2 2.15 T5.6 2.15 T7 2.15 T8.4 2.15 T9.8 2.15 T11.2 2.15 T12.6 2.15 T14 2.15 T15.4 2.15 T16.8 2.15 T18.2 2.15 V2.8 H0 Z" fill="#1f4370"/>
+</svg>
+
+<!-- ===================== TOP LEFT: WHY COPPER, WHY PRINT IT ===================== -->
+<div class="hd" style="left:19.15in;top:1.25in;width:13.3in"><span>Navy ships run seawater through copper;</span><br><b>3D printing it could replace castings</b><br><span class="q">and repair worn parts where they are</span></div>
+<div class="card" style="left:19.15in;top:4.15in;width:13.3in;height:11.1in"></div>
+<!-- the ship: a haze-grey hull cut open to show its seawater pipes, with a cast bronze propeller;
+     the circle zooms in on a blade being rebuilt by directed energy deposition (DED) -->
+<svg class="overlay" style="left:19.55in;top:4.55in;width:12.5in;height:10.3in" viewBox="0 0 12.5 10.3" aria-hidden="true">
+  <defs>
+    <clipPath id="zoom"><circle cx="2.75" cy="7.75" r="2.3"/></clipPath>
+  </defs>
+  <!-- sea -->
+  <path d="M0 3.9 Q0.4 3.75 0.8 3.9 T1.6 3.9 T2.4 3.9 T3.2 3.9 T4 3.9 T4.8 3.9 T5.6 3.9 T6.4 3.9 T7.2 3.9 T8 3.9 T8.8 3.9 T9.6 3.9 T10.4 3.9 T11.2 3.9 T12 3.9 T12.8 3.9 V10.3 H0 Z" fill="var(--sea)"/>
+  <!-- superstructure, mast, funnel -->
+  <path d="M3.1 2.75 V1.75 H5.9 V2.75 Z" fill="var(--hull)" stroke="var(--hull-edge)" stroke-width="0.04"/>
+  <path d="M5.0 1.75 V1.15 H6.5 L6.75 1.75 Z" fill="var(--hull)" stroke="var(--hull-edge)" stroke-width="0.04"/>
+  <path d="M3.55 1.75 V1.25 H4.25 V1.75 Z" fill="#6b7682" stroke="var(--hull-edge)" stroke-width="0.04"/>
+  <path d="M4.75 1.15 V0.35" stroke="var(--hull-edge)" stroke-width="0.06" stroke-linecap="round"/>
+  <!-- hull -->
+  <path d="M0.35 2.75 L9.95 2.6 L9.15 4.85 L1.25 5.05 L0.45 4.35 Z" fill="var(--hull)" stroke="var(--hull-edge)" stroke-width="0.05" stroke-linejoin="round"/>
+  <!-- cut-away: the engine room, its seawater pipes in copper -->
+  <path d="M3.0 3.1 H8.3 V4.65 H3.0 Z" fill="#e9edf1" stroke="var(--hull-edge)" stroke-width="0.04"/>
+  <path d="M7.7 4.95 V4.15 H6.9 M6.9 3.85 V3.45 H4.6 V4.2 H3.4" stroke="var(--copper)" stroke-width="0.11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="6.05" y="3.75" width="0.85" height="0.55" rx="0.06" fill="#d9a07a" stroke="var(--copper)" stroke-width="0.05"/>
+  <circle cx="7.7" cy="4.95" r="0.12" fill="var(--copper)"/>
+  <!-- shaft, rudder, propeller -->
+  <path d="M1.9 4.75 L0.95 4.88" stroke="#5b6570" stroke-width="0.08"/>
+  <path d="M0.45 4.35 L0.25 5.55 L0.6 5.55 L0.75 4.6 Z" fill="#6b7682"/>
+  <ellipse cx="0.98" cy="4.55" rx="0.13" ry="0.36" fill="var(--copper)" stroke="#7a3c14" stroke-width="0.03"/>
+  <ellipse cx="0.98" cy="5.22" rx="0.13" ry="0.36" fill="var(--copper)" stroke="#7a3c14" stroke-width="0.03"/>
+  <circle cx="0.98" cy="4.88" r="0.09" fill="#7a3c14"/>
+  <!-- zoom line from the propeller to the circle -->
+  <path d="M1.12 5.5 L1.45 5.83" stroke="#555" stroke-width="0.035" stroke-dasharray="0.1 0.08"/>
+  <circle cx="2.75" cy="7.75" r="2.3" fill="#fff" stroke="#555" stroke-width="0.05"/>
+  <g clip-path="url(#zoom)"><g transform="translate(-6.8 0.2)">
+    <!-- a blade edge, worn, being rebuilt -->
+    <path d="M6.9 10.1 C7.6 8.9 8.6 8.35 10.0 8.3 C11.1 8.25 11.9 8.6 12.3 9.0 L12.3 10.3 L6.9 10.3 Z" fill="#c9773d" stroke="#7a3c14" stroke-width="0.04"/>
+    <path d="M8.3 8.62 C8.9 8.37 9.4 8.28 9.9 8.27" stroke="#f0b27a" stroke-width="0.16" stroke-linecap="round" fill="none"/>
+    <!-- nozzle, laser, powder -->
+    <path d="M9.35 4.9 H10.55 L10.25 6.55 H9.65 Z" fill="#9aa3ad" stroke="#4f5a66" stroke-width="0.04"/>
+    <path d="M9.95 6.55 L9.95 8.12" stroke="#e8432e" stroke-width="0.07"/>
+    <g fill="#7a3c14">
+      <circle cx="9.72" cy="6.85" r="0.035"/><circle cx="9.78" cy="7.2" r="0.035"/><circle cx="9.84" cy="7.55" r="0.035"/><circle cx="9.9" cy="7.85" r="0.035"/>
+      <circle cx="10.18" cy="6.85" r="0.035"/><circle cx="10.12" cy="7.2" r="0.035"/><circle cx="10.06" cy="7.55" r="0.035"/><circle cx="10.0" cy="7.85" r="0.035"/>
+    </g>
+    <ellipse cx="9.95" cy="8.22" rx="0.24" ry="0.09" fill="#ffd27a"/>
+  </g></g>
+</svg>
+<p class="lab" style="left:26.85in;top:4.6in;width:5.0in"><b class="cu">Seawater pipes</b>:<br>copper-nickel</p>
+<svg class="overlay" style="left:27.0in;top:6.05in;width:0.5in;height:2.7in" viewBox="0 0 0.5 2.7" aria-hidden="true"><path d="M0.25 0.05 V2.62" stroke="#555" stroke-width="0.035"/></svg>
+<p class="lab" style="left:25.2in;top:10.6in;width:6.9in"><b class="cu">Propeller</b>: nickel-<br>aluminum bronze, cast</p>
+<p class="lab" style="left:25.2in;top:12.55in;width:6.9in"><b>DED</b>: a laser melts<br>blown powder onto a blade</p>
+
+<!-- ===================== TOP RIGHT: THE SLOW STEP ===================== -->
+<div class="hd" style="left:33.35in;top:1.25in;width:13.3in"><span>Each new alloy needs seawater tests,</span><br><b>and the standard one takes a month,</b><br><span class="q">longer than every other step combined</span></div>
+<div class="card" style="left:33.35in;top:4.15in;width:13.3in;height:11.1in"></div>
+<!-- bar lengths: linear in time, 30 days = 12.2 in; steps and times from the ONR YIP proposal's
+     abstract, the 30-day immersion and the ~1 h screen from the copper plan (SOURCES.md) -->
+<div class="steps" style="left:33.8in;top:4.6in;width:12.4in">
+  <div class="row"><p class="step">Calculate the alloy’s phases</p><div class="track"><i style="width:0.12in"></i><span style="left:0.35in">minutes</span></div></div>
+  <div class="row"><p class="step">Make a batch of powder</p><div class="track"><i style="width:0.41in"></i><span style="left:0.64in">a day</span></div></div>
+  <div class="row"><p class="step">Print it by DED</p><div class="track"><i style="width:1.22in"></i><span style="left:1.45in">days</span></div></div>
+  <div class="row slow"><p class="step"><b>Soak it in seawater</b>, then weigh it</p><div class="track"><i style="width:12.2in"></i><span style="right:0.35in;color:#fff">30 days</span></div></div>
+  <div class="row fast"><p class="step"><b class="cu">Electrochemical test</b>: fast, but by hand</p><div class="track"><i style="width:0.12in"></i><span style="left:0.35in">about 1 hour a spot</span></div></div>
+</div>
+
+<!-- ===================== BOTTOM LEFT: THE CUBXL RUNS IT ===================== -->
+<div class="hd" style="left:19.15in;top:15.95in;width:13.3in"><span>We’re setting up the CubXL to run</span><br><b>the one-hour test by itself,</b><br><span class="q">spot after spot, through the night</span></div>
+<div class="card" style="left:19.15in;top:18.85in;width:13.3in;height:10.6in"></div>
+<!-- frames from the CubXL copper-spot animation (make_images.py) -->
+<figure class="shot" style="left:19.5in;top:19.2in;width:6.15in;height:4.85in"><img src="images/spot-1-fill.jpg" alt="The CubXL's pipette filling a small well on a copper specimen with seawater"><span class="label"><span class="n">1</span>Fill with seawater</span></figure>
+<figure class="shot" style="left:25.95in;top:19.2in;width:6.15in;height:4.85in"><img src="images/spot-2-cap.jpg" alt="The electromagnet setting the electrode cap over the well"><span class="label"><span class="n">2</span>Cap it, measure 1 h</span></figure>
+<figure class="shot" style="left:19.5in;top:24.3in;width:6.15in;height:4.85in"><img src="images/spot-3-sample.jpg" alt="The pipette moving the used seawater into a tube for chemical analysis"><span class="label"><span class="n">3</span>Save the liquid</span></figure>
+<figure class="shot" style="left:25.95in;top:24.3in;width:6.15in;height:4.85in"><img src="images/spot-4-photo.jpg" alt="The head camera photographing the tested spot"><span class="label"><span class="n">4</span>Photograph it</span></figure>
+
+<!-- ===================== BOTTOM RIGHT: WHAT JARRETT DID ===================== -->
+<div class="hd" style="left:33.35in;top:15.95in;width:13.3in"><span>Jarrett got the CubXL ready for it:</span><br><b>a potentiostat, sealed caps, an E-stop;</b><br><span class="q">next, does the hour predict the month?</span></div>
+<div class="card" style="left:33.35in;top:18.85in;width:13.3in;height:10.6in"></div>
+<figure class="pic plot" style="left:33.7in;top:19.2in;width:4.4in;height:3.0in"><img src="figures/lpr-10k.png" alt="Current against voltage through a 10 kilo-ohm test resistor: nine points on a straight line"></figure>
+<p class="did" style="left:38.45in;top:19.3in;width:7.9in"><b>Found the potentiostat</b>: a borrowed one read a 10 kΩ test resistor as 10.0 kΩ</p>
+<figure class="pic" style="left:33.7in;top:22.75in;width:4.4in;height:3.0in"><img src="images/jarrett-cap-pour.jpg" alt="Jarrett pouring silicone into the vial caps on a scale"></figure>
+<p class="did" style="left:38.45in;top:22.85in;width:7.9in"><b>Poured the silicone seals</b> of the magnetic vial caps the robot lifts</p>
+<figure class="pic" style="left:33.7in;top:26.3in;width:4.4in;height:3.0in"><img src="images/jarrett-estop.jpg" alt="The CubXL on a bench with its E-stop box in front"></figure>
+<p class="did" style="left:38.45in;top:26.4in;width:7.9in"><b>Tested the E-stop</b>: it stopped the robot in 4 of 4 runs</p>
+
+<!-- ===================== FOOTER ===================== -->
+<img class="qr" src="figures/qr-project-page.svg" alt="QR code: the corrosion section of the Digital Alloy Lab project page" style="left:19.15in;top:30.35in;width:2.75in;height:2.75in">
+<p class="url" style="left:22.1in;top:30.3in;width:7.4in">Scan to watch a<br>corrosion spot, animated.<br>More: <b>vertical-cloud-lab</b><br><b>.github.io/digital-alloy-lab</b></p>
+<img class="head" src="images/heads/jarrettshupe.jpg" alt="Jarrett Shupe" style="left:30.2in;top:30.35in;width:1.915in;height:1.915in">
+<p class="name" style="left:29.9in;top:32.4in;width:2.51in"><b>Jarrett</b><br>Shupe</p>
+<img class="head" src="images/heads/benwhitney5463.jpg" alt="Ben Whitney" style="left:32.71in;top:30.35in;width:1.915in;height:1.915in">
+<p class="name" style="left:32.41in;top:32.4in;width:2.51in">Ben<br>Whitney</p>
+<img class="head" src="images/heads/sgbaird.jpg" alt="Sterling Baird" style="left:35.22in;top:30.35in;width:1.915in;height:1.915in">
+<p class="name" style="left:34.92in;top:32.4in;width:2.51in">Sterling<br>Baird</p>
+<img class="logo" src="images/vcl_logo.png" alt="Vertical Cloud Laboratory" style="left:41.17in;top:30.35in;width:5.48in;height:1.485in">
+<img class="logo" src="images/byu_logo.png" alt="Brigham Young University" style="left:42.23in;top:32.0in;width:3.37in;height:1.7in">
+<p class="affil" style="left:19.15in;top:34.05in;width:27.5in">This work was done in the High Impact BYU Experiential Research (HIYER) program, BYU Mechanical Engineering.</p>
+<p class="affil" style="left:19.15in;top:34.71in;width:27.5in">The potentiostat is on loan from Dr. Jason Porter. The CubXL and its software come from Ursa Laboratories.</p>
+
+</main>
+</body>
+</html>
