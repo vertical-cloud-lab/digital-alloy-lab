@@ -1,0 +1,2387 @@
+{
+ "batch": "9c-current-later",
+ "started_utc": "2026-12-11T18:32:05Z",
+ "parts": {
+  "MK-02j.step": {
+   "part": "MK-02j.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$181.39 | $315.61 | Save 43% | Arrives by Thu, Dec 24 | Standard | Get Volume Discounts | Trusted by 90,000 buyers world",
+   "set": [
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$181.39 | $315.61 | Save 43% | Arrives by Fri, Dec 18 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "shows 3",
+    "Inserts": "matches"
+   },
+   "seconds": 34
+  },
+  "MK-06b.step": {
+   "part": "MK-06b.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches"
+   },
+   "start": "$219.58 | Arrives by Thu, Dec 24 | Standard | Get Volume Discounts | Trusted by 90,000 buyers worldwide | Quality parts,",
+   "set": [
+    "process: CNC (was Tube Cutting)",
+    "material: Stainless Steel 304/304L",
+    "tightest: ±.001″ (±0.03mm)",
+    "at 2",
+    "roughness: 16uin/0.4um Ra",
+    "at 1 location(s)",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$711.72 | $1,238.92 | Save 43% | Arrives by Thu, Dec 24 | Least Expensive | Get Volume Discounts | Save Configuration to",
+   "drawing_reads_after": {},
+   "seconds": 74,
+   "dfm_first_process": "DFM Check | 5/5 | Large Part for"
+  },
+  "MK-06c.step": {
+   "part": "MK-06c.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$197.52 | Arrives by Thu, Dec 24 | Standard | Get Volume Discounts | Trusted by 90,000 buyers worldwide | Quality parts,",
+   "set": [
+    "process: CNC (was Tube Cutting)",
+    "material: Stainless Steel 304/304L",
+    "tightest: ±.001″ (±0.03mm)",
+    "at 2",
+    "roughness: 16uin/0.4um Ra",
+    "at 1 location(s)",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$752.44 | $1,309.80 | Save 43% | Arrives by Thu, Dec 24 | Least Expensive | Get Volume Discounts | Save Configuration to",
+   "drawing_reads_after": {},
+   "seconds": 77,
+   "dfm_first_process": "DFM Check | 5/5 | Large Part for"
+  },
+  "MK-08c.step": {
+   "part": "MK-08c.step",
+   "dfm": "DFM Check | 8/8 | , Needs review | Needs review | Wall Thickness Check | Warning | Thin areas can be challenging to machine because they may vibrate or flex under the pressure of the cutting tool, leading to chatter or bowing defects. | Recommendation | To ensure a high-quality finish and dimensional accuracy, consider thickening these areas to at least 0.024″. If a wall must stay thin, reducing wall height and size will increase stability. | Machine Anyway! Thin features are doable, but cost-driving. If you need them, proceed to checkout. | Void Check | Passed | Large Part Dimension | Passed ",
+   "drawing_reads": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "shows 2",
+    "Inserts": "matches"
+   },
+   "start": "$161.97 | $281.96 | Save 43% | Arrives by Thu, Dec 24 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "threads: 2",
+    "notes"
+   ],
+   "end": "$171.14 | $297.92 | Save 43% | Arrives by Mon, Dec 21 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 39
+  },
+  "MK-08d.step": {
+   "part": "MK-08d.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$154.10 | $268.25 | Save 43% | Arrives by Thu, Dec 24 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "threads: 2",
+    "notes"
+   ],
+   "end": "$163.51 | $284.64 | Save 43% | Arrives by Mon, Dec 21 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 39
+  },
+  "MK-08f.step": {
+   "part": "MK-08f.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$151.81 | $264.26 | Save 43% | Arrives by Thu, Dec 24 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "threads: 2",
+    "notes"
+   ],
+   "end": "$161.48 | $281.09 | Save 43% | Arrives by Mon, Dec 21 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 39
+  },
+  "MK-10b.step": {
+   "part": "MK-10b.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {
+    "Material": "matches",
+    "Threads and Tapped Holes": "shows 8",
+    "Inserts": "matches"
+   },
+   "start": "$339.87 | $586.80 | Save 42% | Arrives by Thu, Dec 24 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "process: CNC (already)",
+    "tightest: ±.002″ (±0.05mm)",
+    "at 2",
+    "threads: 8",
+    "notes"
+   ],
+   "end": "$458.78 | $795.55 | Save 42% | Arrives by Tue, Dec 22 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 56
+  },
+  "MK-13.step": {
+   "part": "MK-13.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$499.21 | $861.87 | Save 42% | Arrives by Thu, Dec 24 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "tightest: ±.0005″ (±0.013mm)",
+    "at 1",
+    "roughness: 16uin/0.4um Ra",
+    "at 1 location(s)",
+    "threads: 16",
+    "notes"
+   ],
+   "end": "$692.22 | $1,200.25 | Save 42% | Arrives by Wed, Dec 30 | Standard | Get Volume Discounts | Save Configuration to compar",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 68
+  },
+  "MK-14.step": {
+   "part": "MK-14.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$428.13 | $740.47 | Save 42% | Arrives by Wed, Dec 30 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "tightest: ±.0005″ (±0.013mm)",
+    "at 1",
+    "roughness: 16uin/0.4um Ra",
+    "at 1 location(s)",
+    "threads: 4",
+    "notes"
+   ],
+   "end": "$622.25 | $1,080.14 | Save 42% | Arrives by Mon, Dec 28 | Standard | Get Volume Discounts | Save Configuration to compar",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 69
+  },
+  "MK-15c.step": {
+   "part": "MK-15c.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$366.85 | $633.06 | Save 42% | Arrives by Wed, Dec 30 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "tightest: ±.0005″ (±0.013mm)",
+    "at 2",
+    "roughness: 63uin/1.6um Ra",
+    "at 1 location(s)",
+    "threads: 1",
+    "notes"
+   ],
+   "end": "$498.35 | $862.10 | Save 42% | Arrives by Tue, Dec 22 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "shows 6",
+    "Inserts": "matches"
+   },
+   "seconds": 69
+  },
+  "MK-15d.step": {
+   "part": "MK-15d.step",
+   "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+   "drawing_reads": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "start": "$280.67 | $486.45 | Save 42% | Arrives by Wed, Dec 30 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "process: Sheet Metal (was CNC)",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$250.45 | $350.96 | Save 29% | Arrives by Thu, Dec 24 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {},
+   "seconds": 42,
+   "dfm_first_process": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed"
+  },
+  "MK-21c.step": {
+   "part": "MK-21c.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$451.87 | $779.72 | Save 42% | Arrives by Wed, Dec 30 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$451.87 | $779.72 | Save 42% | Arrives by Thu, Dec 24 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "shows 8",
+    "Inserts": "matches"
+   },
+   "seconds": 33
+  },
+  "MK-25.step": {
+   "part": "MK-25.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "shows 1",
+    "Inserts": "matches"
+   },
+   "start": "$270.88 | $469.10 | Save 42% | Arrives by Wed, Dec 30 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "tightest: ±.0005″ (±0.013mm)",
+    "at 5",
+    "roughness: 63uin/1.6um Ra",
+    "at 1 location(s)",
+    "threads: 1",
+    "notes"
+   ],
+   "end": "$406.97 | $708.44 | Save 43% | Arrives by Wed, Dec 23 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 68
+  },
+  "MK-28d.step": {
+   "part": "MK-28d.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "shows 2",
+    "Inserts": "matches"
+   },
+   "start": "$153.24 | $266.76 | Save 43% | Arrives by Wed, Dec 30 | Fastest | Get Volume Discounts | Save Configuration to compare s",
+   "set": [
+    "threads: 2",
+    "notes"
+   ],
+   "end": "$161.98 | $281.97 | Save 43% | Arrives by Mon, Dec 21 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 38
+  }
+ },
+ "quote": "Q29-1022-2518",
+ "upload_s": 117,
+ "drawings": {
+  "MK-02j.step": "paired by name (46 s after upload)",
+  "MK-06c.step": "paired by name (46 s after upload)",
+  "MK-08c.step": "paired by name (46 s after upload)",
+  "MK-08d.step": "paired by name (46 s after upload)",
+  "MK-08f.step": "paired by name (46 s after upload)",
+  "MK-10b.step": "paired by name (46 s after upload)",
+  "MK-13.step": "paired by name (46 s after upload)",
+  "MK-14.step": "paired by name (46 s after upload)",
+  "MK-15c.step": "paired by name (46 s after upload)",
+  "MK-15d.step": "paired by name (46 s after upload)",
+  "MK-21c.step": "paired by name (46 s after upload)",
+  "MK-25.step": "paired by name (46 s after upload)",
+  "MK-28d.step": "paired by name (46 s after upload)",
+  "MK-06b.step": "paired by name (79 s after upload)"
+ },
+ "drawings_s": 196,
+ "configured_s": 940,
+ "qty1": {
+  "MK-08d.step": {
+   "part": "MK-08d.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "68.21 mm × 16.00 mm × 8.00 mm, 8495.29 mm³ ｜ 2.685 in × 0.630 in × 0.315 in, 0.518 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 157.08,
+     "total": 157.08,
+     "list": 230.31
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 150.52,
+     "total": 150.52,
+     "list": 262.02
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 163.51,
+     "total": 163.51,
+     "list": 284.64
+    }
+   },
+   "qty": 1
+  },
+  "MK-02j.step": {
+   "part": "MK-02j.step",
+   "drawing": "MK-02j.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "70.00 mm × 70.00 mm × 26.72 mm, 60927.19 mm³ ｜ 2.756 in × 2.756 in × 1.052 in, 3.718 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 168.32,
+     "total": 168.32,
+     "list": 244.01
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 155.74,
+     "total": 155.74,
+     "list": 270.29
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 181.39,
+     "total": 181.39,
+     "list": 315.61
+    }
+   },
+   "qty": 1
+  },
+  "MK-28d.step": {
+   "part": "MK-28d.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "54.21 mm × 16.00 mm × 8.00 mm, 6703.30 mm³ ｜ 2.134 in × 0.630 in × 0.315 in, 0.409 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 156.6,
+     "total": 156.6,
+     "list": 229.58
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 149.54,
+     "total": 149.54,
+     "list": 260.31
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 161.98,
+     "total": 161.98,
+     "list": 281.97
+    }
+   },
+   "qty": 1
+  },
+  "MK-08c.step": {
+   "part": "MK-08c.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "46.00 mm × 11.50 mm × 4.00 mm, 1865.76 mm³ ｜ 1.811 in × 0.453 in × 0.157 in, 0.114 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 161.16,
+     "total": 161.16,
+     "list": 236.17
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 153.86,
+     "total": 153.86,
+     "list": 267.84
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 171.14,
+     "total": 171.14,
+     "list": 297.92
+    }
+   },
+   "qty": 1
+  },
+  "MK-08f.step": {
+   "part": "MK-08f.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "44.21 mm × 16.00 mm × 8.00 mm, 5423.30 mm³ ｜ 1.741 in × 0.630 in × 0.315 in, 0.331 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 156.55,
+     "total": 156.55,
+     "list": 229.06
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 148.99,
+     "total": 148.99,
+     "list": 259.35
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 161.48,
+     "total": 161.48,
+     "list": 281.09
+    }
+   },
+   "qty": 1
+  },
+  "MK-15d.step": {
+   "part": "MK-15d.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Aluminum 5052-H32",
+    "Measurement": "40.20 mm × 31.10 mm × 10.00 mm, 1580.74 mm³ ｜ 1.583 in × 1.224 in × 0.394 in, 0.096 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 168.17,
+     "total": 168.17,
+     "list": 243.83
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 208.89,
+     "total": 208.89,
+     "list": 297.65
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 250.45,
+     "total": 250.45,
+     "list": 350.96
+    }
+   },
+   "qty": 1
+  },
+  "MK-21c.step": {
+   "part": "MK-21c.step",
+   "drawing": "MK-21c.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "301.75 mm × 301.75 mm × 15.24 mm, 1180391.16 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 72.032 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 377.23,
+     "total": 377.23,
+     "list": 542.49
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 374.85,
+     "total": 374.85,
+     "list": 647.12
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 451.87,
+     "total": 451.87,
+     "list": 779.72
+    }
+   },
+   "qty": 1
+  },
+  "MK-13.step": {
+   "part": "MK-13.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "301.75 mm × 301.75 mm × 15.24 mm, 1141249.56 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 69.643 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "16",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 1",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 444.37,
+     "total": 444.37,
+     "list": 638.22
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 596.55,
+     "total": 596.55,
+     "list": 1026.9
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 692.22,
+     "total": 692.22,
+     "list": 1200.25
+    }
+   },
+   "qty": 1
+  },
+  "MK-14.step": {
+   "part": "MK-14.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "301.75 mm × 301.75 mm × 15.24 mm, 1179694.75 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 71.989 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "4",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 1",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 429.43,
+     "total": 429.43,
+     "list": 618.1
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 521.11,
+     "total": 521.11,
+     "list": 898.26
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 622.25,
+     "total": 622.25,
+     "list": 1080.14
+    }
+   },
+   "qty": 1
+  },
+  "MK-25.step": {
+   "part": "MK-25.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "112.00 mm × 51.00 mm × 24.00 mm, 125154.66 mm³ ｜ 4.409 in × 2.008 in × 0.945 in, 7.637 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 5",
+    "Precision Surface Roughness": "Smallest Roughness: 63uin/1.6um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 235.37,
+     "total": 235.37,
+     "list": 341.09
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 342.98,
+     "total": 342.98,
+     "list": 597.03
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 406.97,
+     "total": 406.97,
+     "list": 708.44
+    }
+   },
+   "qty": 1
+  },
+  "MK-06b.step": {
+   "part": "MK-06b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Stainless Steel 304/304L",
+    "Measurement": "97.94 mm × 12.70 mm × 12.70 mm, 3099.57 mm³ ｜ 3.856 in × 0.500 in × 0.500 in, 0.189 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.001″ (±0.03mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 263.57,
+     "total": 263.57,
+     "list": 397.55
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 571.65,
+     "total": 571.65,
+     "list": 995.09
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 711.72,
+     "total": 711.72,
+     "list": 1238.92
+    }
+   },
+   "qty": 1
+  },
+  "MK-10b.step": {
+   "part": "MK-10b.step",
+   "drawing": "MK-10b.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "60.32 mm × 60.32 mm × 29.40 mm, 16550.43 mm³ ｜ 2.375 in × 2.375 in × 1.157 in, 1.010 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "8",
+    "Inserts": "0",
+    "Precision Tolerance": "±.002″ (±0.05mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 216.34,
+     "total": 216.34,
+     "list": 313.79
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 355.37,
+     "total": 355.37,
+     "list": 618.61
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 458.78,
+     "total": 458.78,
+     "list": 795.55
+    }
+   },
+   "qty": 1
+  },
+  "MK-15c.step": {
+   "part": "MK-15c.step",
+   "drawing": "MK-15c.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "64.00 mm × 40.00 mm × 40.00 mm, 85394.83 mm³ ｜ 2.520 in × 1.575 in × 1.575 in, 5.211 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 63uin/1.6um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 244.28,
+     "total": 244.28,
+     "list": 352.38
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 452.12,
+     "total": 452.12,
+     "list": 784.11
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 498.35,
+     "total": 498.35,
+     "list": 862.1
+    }
+   },
+   "qty": 1
+  },
+  "MK-06c.step": {
+   "part": "MK-06c.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Stainless Steel 304/304L",
+    "Measurement": "84.61 mm × 12.70 mm × 12.70 mm, 2631.98 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.161 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.001″ (±0.03mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 265.31,
+     "total": 265.31,
+     "list": 400.12
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 594.0,
+     "total": 594.0,
+     "list": 1034.0
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 752.44,
+     "total": 752.44,
+     "list": 1309.8
+    }
+   },
+   "qty": 1
+  }
+ },
+ "qty1_text": "Dashboard / Quotes / Q29-1022-2518\nQ29-1022-2518\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n14 Parts Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-08d.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 68.21 mm × 16.00 mm × 8.00 mm, 8495.29 mm³ ｜ 2.685 in × 0.630 in × 0.315 in, 0.518 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08d: 2 x M3 tapped; 1 M3 counterbore. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$157.08 ea.\n$157.08\n$230.31 (Save $73.23)\nStandard\nArrives by Jan 7\n$150.52 ea.\n$150.52\n$262.02 (Save $111.50)\nFastest\nArrives by Dec 30\n$163.51 ea.\n$163.51\n$284.64 (Save $121.13)\n2\nMK-02j.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-02j.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 70.00 mm × 70.00 mm × 26.72 mm, 60927.19 mm³ ｜ 2.756 in × 2.756 in × 1.052 in, 3.718 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-02j: M4 clearance holes, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$168.32 ea.\n$168.32\n$244.01 (Save $75.69)\nStandard\nArrives by Jan 7\n$155.74 ea.\n$155.74\n$270.29 (Save $114.55)\nFastest\nArrives by Dec 30\n$181.39 ea.\n$181.39\n$315.61 (Save $134.22)\n3\nMK-28d.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 54.21 mm × 16.00 mm × 8.00 mm, 6703.30 mm³ ｜ 2.134 in × 0.630 in × 0.315 in, 0.409 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-28d: 2 x M3 tapped; 1 M3 counterbore. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$156.60 ea.\n$156.60\n$229.58 (Save $72.98)\nStandard\nArrives by Jan 7\n$149.54 ea.\n$149.54\n$260.31 (Save $110.77)\nFastest\nArrives by Dec 30\n$161.98 ea.\n$161.98\n$281.97 (Save $119.99)\n4\nMK-08c.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 46.00 mm × 11.50 mm × 4.00 mm, 1865.76 mm³ ｜ 1.811 in × 0.453 in × 0.157 in, 0.114 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08c: 2 x M2 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$161.16 ea.\n$161.16\n$236.17 (Save $75.01)\nStandard\nArrives by Jan 7\n$153.86 ea.\n$153.86\n$267.84 (Save $113.98)\nFastest\nArrives by Dec 30\n$171.14 ea.\n$171.14\n$297.92 (Save $126.78)\n5\nMK-08f.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 44.21 mm × 16.00 mm × 8.00 mm, 5423.30 mm³ ｜ 1.741 in × 0.630 in × 0.315 in, 0.331 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08f: 2 x M3 tapped; 1 M3 counterbore. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$156.55 ea.\n$156.55\n$229.06 (Save $72.51)\nStandard\nArrives by Jan 7\n$148.99 ea.\n$148.99\n$259.35 (Save $110.36)\nFastest\nArrives by Dec 30\n$161.48 ea.\n$161.48\n$281.09 (Save $119.61)\n6\nMK-15d.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMatches your drawing\nMeasurement: 40.20 mm × 31.10 mm × 10.00 mm, 1580.74 mm³ ｜ 1.583 in × 1.224 in × 0.394 in, 0.096 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.07874 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-15d: Bent 5052-H32 sheet 0.080 in., 2 bends of 90 deg; bends +-1 deg; holes +-0.2. No threads.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$168.17 ea.\n$168.17\n$243.83 (Save $75.66)\nStandard\nArrives by Jan 7\n$208.89 ea.\n$208.89\n$297.65 (Save $88.76)\nFastest\nArrives by Dec 30\n$250.45 ea.\n$250.45\n$350.96 (Save $100.51)\n7\nMK-21c.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-21c.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 301.75 mm × 301.75 mm × 15.24 mm, 1180391.16 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 72.032 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-21c: In the lab's plan these are bores in two bought Ideal Vacuum E2 plates (left plate and door); quoted here as two plates made from 6061 stock. Bore direction +-0.5 deg. Material 6061 (Ideal Vacuum plates). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$377.23 ea.\n$377.23\n$542.49 (Save $165.26)\nStandard\nArrives by Jan 7\n$374.85 ea.\n$374.85\n$647.12 (Save $272.27)\nFastest\nArrives by Dec 30\n$451.87 ea.\n$451.87\n$779.72 (Save $327.85)\n8\nMK-13.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 301.75 mm × 301.75 mm × 15.24 mm, 1141249.56 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 69.643 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 16\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.0005″ (±0.013mm), Locations with tightest tolerance: 1\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-13: Made from a bought Ideal Vacuum P108171 plate in the lab's plan; quoted here as made from 6061 stock. Spot face 104 x 0.3 flatness 0.02, Ra 0.4 um (16 uin); bore 53 +0.2/0. 16 tapped (8 x M5, 4 x M4, 4 x M3). Material 6061 (Ideal Vacuum blank). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$444.37 ea.\n$444.37\n$638.22 (Save $193.85)\nStandard\nArrives by Jan 7\n$596.55 ea.\n$596.55\n$1,026.90 (Save $430.35)\nFastest\nArrives by Dec 30\n$692.22 ea.\n$692.22\n$1,200.25 (Save $508.03)\n9\nMK-14.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 301.75 mm × 301.75 mm × 15.24 mm, 1179694.75 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 71.989 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 4\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.0005″ (±0.013mm), Locations with tightest tolerance: 1\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-14: Made from a bought Ideal Vacuum P108171 plate in the lab's plan; quoted here as made from 6061 stock. Spot face 56 x 0.3 flatness 0.02, Ra 0.4 um (16 uin). 4 x M6 tapped. Material 6061 (Ideal Vacuum blank). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$429.43 ea.\n$429.43\n$618.10 (Save $188.67)\nStandard\nArrives by Jan 7\n$521.11 ea.\n$521.11\n$898.26 (Save $377.15)\nFastest\nArrives by Dec 30\n$622.25 ea.\n$622.25\n$1,080.14 (Save $457.89)\n10\nMK-25.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 112.00 mm × 51.00 mm × 24.00 mm, 125154.66 mm³ ｜ 4.409 in × 2.008 in × 0.945 in, 7.637 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 1\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.0005″ (±0.013mm), Locations with tightest tolerance: 5\nPrecision Surface Roughness: Smallest Roughness: 63uin/1.6um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-25: Outline 112.00 x 51.00 0/-0.03, R4.9; top face flatness 0.02, parallel to the bottom within 0.03, Ra 1.6; thickness 24.00 +-0.05; rod socket 12.95 +0.05/0; dowel holes 4.0 H7 (2). 1 x M3 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$235.37 ea.\n$235.37\n$341.09 (Save $105.72)\nStandard\nArrives by Jan 7\n$342.98 ea.\n$342.98\n$597.03 (Save $254.05)\nFastest\nArrives by Dec 30\n$406.97 ea.\n$406.97\n$708.44 (Save $301.47)\n11\nMK-06b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Stainless Steel 304/304L\nMatches your drawing\nMeasurement: 97.94 mm × 12.70 mm × 12.70 mm, 3099.57 mm³ ｜ 3.856 in × 0.500 in × 0.500 in, 0.189 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.001″ (±0.03mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-06b: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 97.9 +-0.1, ends square within 0.05; notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$263.57 ea.\n$263.57\n$397.55 (Save $133.98)\nStandard\nArrives by Jan 7\n$571.65 ea.\n$571.65\n$995.09 (Save $423.44)\nFastest\nArrives by Dec 30\n$711.72 ea.\n$711.72\n$1,238.92 (Save $527.20)\n12\nMK-10b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-10b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 60.32 mm × 60.32 mm × 29.40 mm, 16550.43 mm³ ｜ 2.375 in × 2.375 in × 1.157 in, 1.010 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nThreads and Tapped Holes: 8\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.002″ (±0.05mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-10b: Machined from 2-3/8 x 0.125 in. 6061-T6 tube, then slit in two halves (the STEP is the tube before slitting; the slit is on the drawing). Length 29.4 +-0.2, ends square within 0.1. 8 x M3 tapped. Black anodize inside optional; quoted as machined. Material 6061-T6 tube 2-3/8 x 0.125 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$216.34 ea.\n$216.34\n$313.79 (Save $97.45)\nStandard\nArrives by Jan 7\n$355.37 ea.\n$355.37\n$618.61 (Save $263.24)\nFastest\nArrives by Dec 30\n$458.78 ea.\n$458.78\n$795.55 (Save $336.77)\n13\nMK-15c.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-15c.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 64.00 mm × 40.00 mm × 40.00 mm, 85394.83 mm³ ｜ 2.520 in × 1.575 in × 1.575 in, 5.211 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 1\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.0005″ (±0.013mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 63uin/1.6um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-15c: Rod bore 12.95 +0.05/0, perpendicular to the base within 0.02; +x face flat within 0.02, Ra 1.6. 1 x M3 tapped in the AE face (for the hold-down, MK-15d). Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$244.28 ea.\n$244.28\n$352.38 (Save $108.10)\nStandard\nArrives by Jan 7\n$452.12 ea.\n$452.12\n$784.11 (Save $331.99)\nFastest\nArrives by Dec 30\n$498.35 ea.\n$498.35\n$862.10 (Save $363.75)\n14\nMK-06c.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Stainless Steel 304/304L\nMatches your drawing\nMeasurement: 84.61 mm × 12.70 mm × 12.70 mm, 2631.98 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.161 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.001″ (±0.03mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-06c: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05; 5 notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$265.31 ea.\n$265.31\n$400.12 (Save $134.81)\nStandard\nArrives by Jan 7\n$594.00 ea.\n$594.00\n$1,034.00 (Save $440.00)\nFastest\nArrives by Dec 30\n$752.44 ea.\n$752.44\n$1,309.80 (Save $557.36)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder within the next 10 hours, 11 minutes (11:59PM ET) to arrive by Dec 30.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "qty_ft1": {
+  "MK-08d.step": {
+   "part": "MK-08d.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "68.21 mm × 16.00 mm × 8.00 mm, 8495.29 mm³ ｜ 2.685 in × 0.630 in × 0.315 in, 0.518 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 157.08,
+     "total": 157.08,
+     "list": 230.31
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 150.52,
+     "total": 150.52,
+     "list": 262.02
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 163.51,
+     "total": 163.51,
+     "list": 284.64
+    }
+   },
+   "qty": 1
+  },
+  "MK-02j.step": {
+   "part": "MK-02j.step",
+   "drawing": "MK-02j.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "70.00 mm × 70.00 mm × 26.72 mm, 60927.19 mm³ ｜ 2.756 in × 2.756 in × 1.052 in, 3.718 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 168.32,
+     "total": 168.32,
+     "list": 244.01
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 155.74,
+     "total": 155.74,
+     "list": 270.29
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 181.39,
+     "total": 181.39,
+     "list": 315.61
+    }
+   },
+   "qty": 1
+  },
+  "MK-28d.step": {
+   "part": "MK-28d.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "54.21 mm × 16.00 mm × 8.00 mm, 6703.30 mm³ ｜ 2.134 in × 0.630 in × 0.315 in, 0.409 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 156.6,
+     "total": 156.6,
+     "list": 229.58
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 149.54,
+     "total": 149.54,
+     "list": 260.31
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 161.98,
+     "total": 161.98,
+     "list": 281.97
+    }
+   },
+   "qty": 1
+  },
+  "MK-08c.step": {
+   "part": "MK-08c.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "46.00 mm × 11.50 mm × 4.00 mm, 1865.76 mm³ ｜ 1.811 in × 0.453 in × 0.157 in, 0.114 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 161.16,
+     "total": 161.16,
+     "list": 236.17
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 153.86,
+     "total": 153.86,
+     "list": 267.84
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 171.14,
+     "total": 171.14,
+     "list": 297.92
+    }
+   },
+   "qty": 1
+  },
+  "MK-08f.step": {
+   "part": "MK-08f.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "44.21 mm × 16.00 mm × 8.00 mm, 5423.30 mm³ ｜ 1.741 in × 0.630 in × 0.315 in, 0.331 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 156.55,
+     "total": 156.55,
+     "list": 229.06
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 148.99,
+     "total": 148.99,
+     "list": 259.35
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 161.48,
+     "total": 161.48,
+     "list": 281.09
+    }
+   },
+   "qty": 1
+  },
+  "MK-15d.step": {
+   "part": "MK-15d.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Aluminum 5052-H32",
+    "Measurement": "40.20 mm × 31.10 mm × 10.00 mm, 1580.74 mm³ ｜ 1.583 in × 1.224 in × 0.394 in, 0.096 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 168.17,
+     "total": 168.17,
+     "list": 243.83
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 208.89,
+     "total": 208.89,
+     "list": 297.65
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 250.45,
+     "total": 250.45,
+     "list": 350.96
+    }
+   },
+   "qty": 1
+  },
+  "MK-21c.step": {
+   "part": "MK-21c.step",
+   "drawing": "MK-21c.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "301.75 mm × 301.75 mm × 15.24 mm, 1180391.16 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 72.032 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 298.99,
+     "total": 597.97,
+     "list": 934.78
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 355.44,
+     "total": 710.87,
+     "list": 1237.44
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 431.76,
+     "total": 863.53,
+     "list": 1503.17
+    }
+   },
+   "qty": 2
+  },
+  "MK-13.step": {
+   "part": "MK-13.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "301.75 mm × 301.75 mm × 15.24 mm, 1141249.56 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 69.643 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "16",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 1",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 444.37,
+     "total": 444.37,
+     "list": 638.22
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 596.55,
+     "total": 596.55,
+     "list": 1026.9
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 692.22,
+     "total": 692.22,
+     "list": 1200.25
+    }
+   },
+   "qty": 1
+  },
+  "MK-14.step": {
+   "part": "MK-14.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "301.75 mm × 301.75 mm × 15.24 mm, 1179694.75 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 71.989 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "4",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 1",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 429.43,
+     "total": 429.43,
+     "list": 618.1
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 521.11,
+     "total": 521.11,
+     "list": 898.26
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 622.25,
+     "total": 622.25,
+     "list": 1080.14
+    }
+   },
+   "qty": 1
+  },
+  "MK-25.step": {
+   "part": "MK-25.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "112.00 mm × 51.00 mm × 24.00 mm, 125154.66 mm³ ｜ 4.409 in × 2.008 in × 0.945 in, 7.637 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 5",
+    "Precision Surface Roughness": "Smallest Roughness: 63uin/1.6um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 235.37,
+     "total": 235.37,
+     "list": 341.09
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 342.98,
+     "total": 342.98,
+     "list": 597.03
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 406.97,
+     "total": 406.97,
+     "list": 708.44
+    }
+   },
+   "qty": 1
+  },
+  "MK-06b.step": {
+   "part": "MK-06b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Stainless Steel 304/304L",
+    "Measurement": "97.94 mm × 12.70 mm × 12.70 mm, 3099.57 mm³ ｜ 3.856 in × 0.500 in × 0.500 in, 0.189 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.001″ (±0.03mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 263.57,
+     "total": 263.57,
+     "list": 397.55
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 571.65,
+     "total": 571.65,
+     "list": 995.09
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 711.72,
+     "total": 711.72,
+     "list": 1238.92
+    }
+   },
+   "qty": 1
+  },
+  "MK-10b.step": {
+   "part": "MK-10b.step",
+   "drawing": "MK-10b.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "60.32 mm × 60.32 mm × 29.40 mm, 16550.43 mm³ ｜ 2.375 in × 2.375 in × 1.157 in, 1.010 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "8",
+    "Inserts": "0",
+    "Precision Tolerance": "±.002″ (±0.05mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 216.34,
+     "total": 216.34,
+     "list": 313.79
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 355.37,
+     "total": 355.37,
+     "list": 618.61
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 458.78,
+     "total": 458.78,
+     "list": 795.55
+    }
+   },
+   "qty": 1
+  },
+  "MK-15c.step": {
+   "part": "MK-15c.step",
+   "drawing": "MK-15c.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "64.00 mm × 40.00 mm × 40.00 mm, 85394.83 mm³ ｜ 2.520 in × 1.575 in × 1.575 in, 5.211 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 63uin/1.6um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 244.28,
+     "total": 244.28,
+     "list": 352.38
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 452.12,
+     "total": 452.12,
+     "list": 784.11
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 498.35,
+     "total": 498.35,
+     "list": 862.1
+    }
+   },
+   "qty": 1
+  },
+  "MK-06c.step": {
+   "part": "MK-06c.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Stainless Steel 304/304L",
+    "Measurement": "84.61 mm × 12.70 mm × 12.70 mm, 2631.98 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.161 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.001″ (±0.03mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 265.31,
+     "total": 265.31,
+     "list": 400.12
+    },
+    "Standard": {
+     "arrives": "Jan 7",
+     "each": 594.0,
+     "total": 594.0,
+     "list": 1034.0
+    },
+    "Fastest": {
+     "arrives": "Dec 30",
+     "each": 752.44,
+     "total": 752.44,
+     "list": 1309.8
+    }
+   },
+   "qty": 1
+  }
+ },
+ "qty_ft1_text": "Dashboard / Quotes / Q29-1022-2518\nQ29-1022-2518\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n14 Parts Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-08d.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 68.21 mm × 16.00 mm × 8.00 mm, 8495.29 mm³ ｜ 2.685 in × 0.630 in × 0.315 in, 0.518 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08d: 2 x M3 tapped; 1 M3 counterbore. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$157.08 ea.\n$157.08\n$230.31 (Save $73.23)\nStandard\nArrives by Jan 7\n$150.52 ea.\n$150.52\n$262.02 (Save $111.50)\nFastest\nArrives by Dec 30\n$163.51 ea.\n$163.51\n$284.64 (Save $121.13)\n2\nMK-02j.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-02j.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 70.00 mm × 70.00 mm × 26.72 mm, 60927.19 mm³ ｜ 2.756 in × 2.756 in × 1.052 in, 3.718 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-02j: M4 clearance holes, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$168.32 ea.\n$168.32\n$244.01 (Save $75.69)\nStandard\nArrives by Jan 7\n$155.74 ea.\n$155.74\n$270.29 (Save $114.55)\nFastest\nArrives by Dec 30\n$181.39 ea.\n$181.39\n$315.61 (Save $134.22)\n3\nMK-28d.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 54.21 mm × 16.00 mm × 8.00 mm, 6703.30 mm³ ｜ 2.134 in × 0.630 in × 0.315 in, 0.409 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-28d: 2 x M3 tapped; 1 M3 counterbore. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$156.60 ea.\n$156.60\n$229.58 (Save $72.98)\nStandard\nArrives by Jan 7\n$149.54 ea.\n$149.54\n$260.31 (Save $110.77)\nFastest\nArrives by Dec 30\n$161.98 ea.\n$161.98\n$281.97 (Save $119.99)\n4\nMK-08c.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 46.00 mm × 11.50 mm × 4.00 mm, 1865.76 mm³ ｜ 1.811 in × 0.453 in × 0.157 in, 0.114 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08c: 2 x M2 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$161.16 ea.\n$161.16\n$236.17 (Save $75.01)\nStandard\nArrives by Jan 7\n$153.86 ea.\n$153.86\n$267.84 (Save $113.98)\nFastest\nArrives by Dec 30\n$171.14 ea.\n$171.14\n$297.92 (Save $126.78)\n5\nMK-08f.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 44.21 mm × 16.00 mm × 8.00 mm, 5423.30 mm³ ｜ 1.741 in × 0.630 in × 0.315 in, 0.331 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08f: 2 x M3 tapped; 1 M3 counterbore. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$156.55 ea.\n$156.55\n$229.06 (Save $72.51)\nStandard\nArrives by Jan 7\n$148.99 ea.\n$148.99\n$259.35 (Save $110.36)\nFastest\nArrives by Dec 30\n$161.48 ea.\n$161.48\n$281.09 (Save $119.61)\n6\nMK-15d.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMatches your drawing\nMeasurement: 40.20 mm × 31.10 mm × 10.00 mm, 1580.74 mm³ ｜ 1.583 in × 1.224 in × 0.394 in, 0.096 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.07874 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-15d: Bent 5052-H32 sheet 0.080 in., 2 bends of 90 deg; bends +-1 deg; holes +-0.2. No threads.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$168.17 ea.\n$168.17\n$243.83 (Save $75.66)\nStandard\nArrives by Jan 7\n$208.89 ea.\n$208.89\n$297.65 (Save $88.76)\nFastest\nArrives by Dec 30\n$250.45 ea.\n$250.45\n$350.96 (Save $100.51)\n7\nMK-21c.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-21c.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 301.75 mm × 301.75 mm × 15.24 mm, 1180391.16 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 72.032 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-21c: In the lab's plan these are bores in two bought Ideal Vacuum E2 plates (left plate and door); quoted here as two plates made from 6061 stock. Bore direction +-0.5 deg. Material 6061 (Ideal Vacuum plates). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$298.99 ea.\n$597.97\n$934.78 (Save $336.81)\nStandard\nArrives by Jan 7\n$355.44 ea.\n$710.87\n$1,237.44 (Save $526.57)\nFastest\nArrives by Dec 30\n$431.76 ea.\n$863.53\n$1,503.17 (Save $639.64)\n8\nMK-13.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 301.75 mm × 301.75 mm × 15.24 mm, 1141249.56 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 69.643 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 16\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.0005″ (±0.013mm), Locations with tightest tolerance: 1\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-13: Made from a bought Ideal Vacuum P108171 plate in the lab's plan; quoted here as made from 6061 stock. Spot face 104 x 0.3 flatness 0.02, Ra 0.4 um (16 uin); bore 53 +0.2/0. 16 tapped (8 x M5, 4 x M4, 4 x M3). Material 6061 (Ideal Vacuum blank). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$444.37 ea.\n$444.37\n$638.22 (Save $193.85)\nStandard\nArrives by Jan 7\n$596.55 ea.\n$596.55\n$1,026.90 (Save $430.35)\nFastest\nArrives by Dec 30\n$692.22 ea.\n$692.22\n$1,200.25 (Save $508.03)\n9\nMK-14.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 301.75 mm × 301.75 mm × 15.24 mm, 1179694.75 mm³ ｜ 11.880 in × 11.880 in × 0.600 in, 71.989 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 4\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.0005″ (±0.013mm), Locations with tightest tolerance: 1\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-14: Made from a bought Ideal Vacuum P108171 plate in the lab's plan; quoted here as made from 6061 stock. Spot face 56 x 0.3 flatness 0.02, Ra 0.4 um (16 uin). 4 x M6 tapped. Material 6061 (Ideal Vacuum blank). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$429.43 ea.\n$429.43\n$618.10 (Save $188.67)\nStandard\nArrives by Jan 7\n$521.11 ea.\n$521.11\n$898.26 (Save $377.15)\nFastest\nArrives by Dec 30\n$622.25 ea.\n$622.25\n$1,080.14 (Save $457.89)\n10\nMK-25.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 112.00 mm × 51.00 mm × 24.00 mm, 125154.66 mm³ ｜ 4.409 in × 2.008 in × 0.945 in, 7.637 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 1\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.0005″ (±0.013mm), Locations with tightest tolerance: 5\nPrecision Surface Roughness: Smallest Roughness: 63uin/1.6um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-25: Outline 112.00 x 51.00 0/-0.03, R4.9; top face flatness 0.02, parallel to the bottom within 0.03, Ra 1.6; thickness 24.00 +-0.05; rod socket 12.95 +0.05/0; dowel holes 4.0 H7 (2). 1 x M3 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$235.37 ea.\n$235.37\n$341.09 (Save $105.72)\nStandard\nArrives by Jan 7\n$342.98 ea.\n$342.98\n$597.03 (Save $254.05)\nFastest\nArrives by Dec 30\n$406.97 ea.\n$406.97\n$708.44 (Save $301.47)\n11\nMK-06b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Stainless Steel 304/304L\nMatches your drawing\nMeasurement: 97.94 mm × 12.70 mm × 12.70 mm, 3099.57 mm³ ｜ 3.856 in × 0.500 in × 0.500 in, 0.189 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.001″ (±0.03mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-06b: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 97.9 +-0.1, ends square within 0.05; notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$263.57 ea.\n$263.57\n$397.55 (Save $133.98)\nStandard\nArrives by Jan 7\n$571.65 ea.\n$571.65\n$995.09 (Save $423.44)\nFastest\nArrives by Dec 30\n$711.72 ea.\n$711.72\n$1,238.92 (Save $527.20)\n12\nMK-10b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-10b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 60.32 mm × 60.32 mm × 29.40 mm, 16550.43 mm³ ｜ 2.375 in × 2.375 in × 1.157 in, 1.010 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nThreads and Tapped Holes: 8\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.002″ (±0.05mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-10b: Machined from 2-3/8 x 0.125 in. 6061-T6 tube, then slit in two halves (the STEP is the tube before slitting; the slit is on the drawing). Length 29.4 +-0.2, ends square within 0.1. 8 x M3 tapped. Black anodize inside optional; quoted as machined. Material 6061-T6 tube 2-3/8 x 0.125 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$216.34 ea.\n$216.34\n$313.79 (Save $97.45)\nStandard\nArrives by Jan 7\n$355.37 ea.\n$355.37\n$618.61 (Save $263.24)\nFastest\nArrives by Dec 30\n$458.78 ea.\n$458.78\n$795.55 (Save $336.77)\n13\nMK-15c.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-15c.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 64.00 mm × 40.00 mm × 40.00 mm, 85394.83 mm³ ｜ 2.520 in × 1.575 in × 1.575 in, 5.211 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 1\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.0005″ (±0.013mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 63uin/1.6um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-15c: Rod bore 12.95 +0.05/0, perpendicular to the base within 0.02; +x face flat within 0.02, Ra 1.6. 1 x M3 tapped in the AE face (for the hold-down, MK-15d). Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$244.28 ea.\n$244.28\n$352.38 (Save $108.10)\nStandard\nArrives by Jan 7\n$452.12 ea.\n$452.12\n$784.11 (Save $331.99)\nFastest\nArrives by Dec 30\n$498.35 ea.\n$498.35\n$862.10 (Save $363.75)\n14\nMK-06c.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Stainless Steel 304/304L\nMatches your drawing\nMeasurement: 84.61 mm × 12.70 mm × 12.70 mm, 2631.98 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.161 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.001″ (±0.03mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Per attached drawing MK-06c: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05; 5 notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$265.31 ea.\n$265.31\n$400.12 (Save $134.81)\nStandard\nArrives by Jan 7\n$594.00 ea.\n$594.00\n$1,034.00 (Save $440.00)\nFastest\nArrives by Dec 30\n$752.44 ea.\n$752.44\n$1,309.80 (Save $557.36)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder within the next 10 hours, 10 minutes (11:59PM ET) to arrive by Dec 30.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "total_s": 973,
+ "finished_utc": "2026-12-11T18:48:18Z",
+ "own": {
+  "quote": "Q29-1022-2518",
+  "read_utc": "2026-12-11T18:48:27Z",
+  "lead_time_days": 9,
+  "transit_days": 2,
+  "delivery": [
+   "Wednesday, Dec. 30"
+  ],
+  "parts": {
+   "MK-08d.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 4,
+      "price": 181.68,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 4,
+      "price": 163.51,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 7,
+      "price": 157.08,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 7,
+      "price": 150.52,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 4,
+      "price": 181.68,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 150.52,
+      "each": 150.52,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 163.51,
+      "each": 163.51,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-02j.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 3,
+      "price": 201.32,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 3,
+      "price": 181.39,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 6,
+      "price": 168.32,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 5,
+      "price": 155.74,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 3,
+      "price": 201.32,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 155.74,
+      "each": 155.74,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 181.39,
+      "each": 181.39,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-28d.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 4,
+      "price": 179.98,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 4,
+      "price": 161.98,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 7,
+      "price": 156.6,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 7,
+      "price": 149.54,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 4,
+      "price": 179.98,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 149.54,
+      "each": 149.54,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 161.98,
+      "each": 161.98,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-08c.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 4,
+      "price": 190.16,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 4,
+      "price": 171.14,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 7,
+      "price": 161.16,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 7,
+      "price": 153.86,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 4,
+      "price": 190.16,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 153.86,
+      "each": 153.86,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 171.14,
+      "each": 171.14,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-08f.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 4,
+      "price": 179.42,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 4,
+      "price": 161.48,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 7,
+      "price": 156.55,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 7,
+      "price": 148.99,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 4,
+      "price": 179.42,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 148.99,
+      "each": 148.99,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 161.48,
+      "each": 161.48,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-15d.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 7,
+      "price": 250.45,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 250.45,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 10,
+      "price": 168.17,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 208.89,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 250.45,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 208.89,
+      "each": 208.89,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 250.45,
+      "each": 250.45,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-21c.step": {
+    "qty": 2,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 7,
+      "price": 959.48,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 863.53,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 10,
+      "price": 597.97,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 710.87,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 959.48,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 710.87,
+      "each": 355.44,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 863.53,
+      "each": 431.76,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-13.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 9,
+      "price": 762.04,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 9,
+      "price": 692.22,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 12,
+      "price": 444.37,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 14,
+      "price": 596.55,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 9,
+      "price": 762.04,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 596.55,
+      "each": 596.55,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 692.22,
+      "each": 692.22,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-14.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 8,
+      "price": 686.84,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 8,
+      "price": 622.25,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 429.43,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 13,
+      "price": 521.11,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 8,
+      "price": 686.84,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 521.11,
+      "each": 521.11,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 622.25,
+      "each": 622.25,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-25.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 6,
+      "price": 452.19,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 6,
+      "price": 406.97,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 9,
+      "price": 235.37,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 10,
+      "price": 342.98,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 6,
+      "price": 452.19,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 342.98,
+      "each": 342.98,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 406.97,
+      "each": 406.97,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-06b.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 7,
+      "price": 790.8,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 711.72,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 263.57,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 571.65,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 790.8,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 571.65,
+      "each": 571.65,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 711.72,
+      "each": 711.72,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-10b.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 5,
+      "price": 505.16,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 5,
+      "price": 458.78,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 8,
+      "price": 216.34,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 8,
+      "price": 355.37,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 5,
+      "price": 505.16,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 355.37,
+      "each": 355.37,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 458.78,
+      "each": 458.78,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-15c.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 5,
+      "price": 545.62,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 5,
+      "price": 498.35,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 8,
+      "price": 244.28,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 8,
+      "price": 452.12,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 5,
+      "price": 545.62,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 452.12,
+      "each": 452.12,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 498.35,
+      "each": 498.35,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-06c.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 7,
+      "price": 836.04,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 752.44,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 265.31,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 594.0,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 836.04,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "domestic_economy",
+      "total": 594.0,
+      "each": 594.0,
+      "lead_days": 14,
+      "made": "us-domestic"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 752.44,
+      "each": 752.44,
+      "lead_days": 9,
+      "made": "us-domestic"
+     }
+    }
+   }
+  }
+ }
+}

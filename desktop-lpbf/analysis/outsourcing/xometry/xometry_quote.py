@@ -534,11 +534,32 @@ def configure_part(page: Page, part: str, cfg: dict) -> dict:
     rec["start"] = price_box(page)
     done = []
     if cfg.get("process"):
-        done.append("process: " + pick(page, "option-select-process", cfg["process"]))
+        cur = page.locator("div[id='option-select-process']")
+        cur = cur.first.inner_text().strip() if cur.count() else ""
+        if cur.lower().startswith(cfg["process"].lower()):
+            done.append(f"process: {cur} (already)")
+        else:
+            got = pick(page, "option-select-process", cfg["process"])
+            # "Change process to CNC? The form is rebuilt for the new process." - confirm it
+            ch = page.get_by_role("button", name="Change Process")
+            for _ in range(10):
+                if ch.count() and ch.first.is_visible():
+                    ch.first.click()
+                    page.wait_for_timeout(6000)
+                    got = page.locator("div[id='option-select-process']").first.inner_text().strip()
+                    break
+                page.wait_for_timeout(500)
+            done.append(f"process: {got} (was {cur})")
     if cfg.get("material"):
         done.append("material: " + set_material(page, cfg["material"]))
     if cfg.get("finish"):
-        done.append("finish: " + pick(page, FINISH, cfg["finish"]))
+        # The finish list is a multiselect: picking a finish Xometry already took from the drawing toggles it off.
+        cur = page.locator(f"div[id='{FINISH}']")
+        cur = cur.first.inner_text().strip() if cur.count() else ""
+        if cfg["finish"].lower() in cur.lower():
+            done.append(f"finish: {cur} (already)")
+        else:
+            done.append("finish: " + pick(page, FINISH, cfg["finish"]))
     if cfg.get("tight"):
         pick(page, TOL, "requires tolerances tighter")
         done.append("tightest: " + pick(page, TIGHT, cfg["tight"]))
@@ -600,6 +621,78 @@ def configure_part(page: Page, part: str, cfg: dict) -> dict:
     rec["seconds"] = round(time.time() - t0)
     print(f"  {part}: {'; '.join(done)} | {rec['end'][:70]} | {rec['seconds']} s")
     return rec
+
+
+def quote_data(page: Page, quote: str, timeout_s: int = 40) -> dict:
+    """Xometry's own record of a quote, as its page fetches it: per part and per price tier, the price and the part's
+    own lead time in days. The quote page shows one arrival date per tier for every part (the slowest part's), so this
+    is where a part's own lead time is. Only these fields are kept; the record also holds account details."""
+    got = {}
+
+    def on_resp(r):
+        try:
+            if f"/quotes/{quote}" in r.url and "json" in (r.headers.get("content-type") or ""):
+                d = r.json()
+                if isinstance(d, dict) and isinstance(d.get("parts"), dict):
+                    got["d"] = d
+        except Exception:
+            pass
+    page.on("response", on_resp)
+    page.goto(f"https://www.xometry.com/quoting/quote/{quote}/", wait_until="domcontentloaded", timeout=60000)
+    t0 = time.time()
+    while time.time() - t0 < timeout_s:
+        page.wait_for_timeout(1000)
+        if "d" in got and time.time() - t0 > 8:
+            break
+    page.remove_listener("response", on_resp)
+    d = got.get("d") or {}
+    out = dict(quote=quote, read_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+               lead_time_days=(d.get("lead_time") or {}).get("days"),
+               transit_days=(d.get("shipping") or {}).get("transit_days"),
+               delivery=[x.get("delivery") for x in (d.get("shipping") or {}).get("rates") or []], parts={})
+    for p in (d.get("parts") or {}).values():
+        out["parts"][p.get("part_name")] = dict(
+            qty=p.get("quantity_ordered"), selected=p.get("selected_price_tier"),
+            tiers={e.get("tier"): dict(lead_days=e.get("lead_time"), price=e.get("autoquoted_price"),
+                                      selectable=e.get("customer_selectable"), made=e.get("production_location"),
+                                      # minutes after midnight by which an order must be placed for this lead time
+                                      # (840, 2 pm, on expedite where it is offered; 1439 elsewhere)
+                                      order_cutoff_min=e.get("order_cutoff_time_since_midnight"))
+                   for e in p.get("quotes") or []},
+            display={t.get("display_name"): dict(key=t.get("key"), total=(t.get("price_data") or {}).get("extended_price"),
+                                                 each=(t.get("price_data") or {}).get("unit_price"),
+                                                 lead_days=(t.get("price_data") or {}).get("leadtime_days"),
+                                                 made=(t.get("price_data") or {}).get("production_location"))
+                     for t in p.get("price_tier_display") or []})
+    return out
+
+
+def reread_dfm(page: Page, res: dict, parts: list) -> None:
+    """Re-read some parts' DFM block into a batch's results (read-only: each panel is left with Cancel, and an
+    "Unsaved Changes" prompt with Discard). After a process change (tube cutting to CNC, CNC to sheet metal) the batch
+    can read the old process's checks; that first read is kept as 'dfm_first_process'."""
+    if res["quote"] not in page.url:
+        page.goto(f"https://www.xometry.com/quoting/quote/{res['quote']}/", wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(12000)
+    for part in parts:
+        open_part(page, part)
+        page.wait_for_timeout(2000)
+        t = body(page)
+        dfm = " | ".join(lines(t[t.find("DFM Check"):t.find("Process\n")]))[:600]
+        proc = page.locator("div[id='option-select-process']")
+        proc = proc.first.inner_text().strip() if proc.count() else ""
+        r = res["parts"][part]
+        r.setdefault("dfm_first_process", r.get("dfm", ""))
+        r["dfm"] = scrub(dfm)
+        print(part, proc, "::", dfm[:160])
+        b = page.get_by_role("button", name="Cancel")
+        if b.count():
+            b.first.click()
+            page.wait_for_timeout(2000)
+        d = page.get_by_role("button", name="Discard", exact=True)
+        if d.count() and d.first.is_visible():
+            d.first.click()
+            page.wait_for_timeout(2000)
 
 
 def set_qty_inline(page: Page, part: str, qty: int) -> bool:
@@ -719,6 +812,16 @@ def main() -> None:
     fx.add_argument("--qty", type=int)
     fx.add_argument("--results", help="a batch's results JSON: the new record replaces the part's (the old one is "
                                       "kept under 'earlier')")
+    qy = sub.add_parser("qty", help="set one part's quantity on its card (no panel)")
+    qy.add_argument("part", help="file name on the quote, e.g. MK-05.step")
+    qy.add_argument("n", type=int)
+    ld = sub.add_parser("leads", help="read the quote's own record (each part's lead time per tier) into a batch's "
+                                       "results JSON, under 'own'")
+    ld.add_argument("results")
+    dm = sub.add_parser("dfm", help="re-read some parts' DFM block into a batch's results JSON (read-only; do it "
+                                     "after a process change, which the batch reads too early)")
+    dm.add_argument("results")
+    dm.add_argument("parts", nargs="+", help="file names on the quote, e.g. MK-10a.step")
     rd = sub.add_parser("read", help="re-read the open quote's cards into a batch's results JSON")
     rd.add_argument("results")
     pr = sub.add_parser("prices")
@@ -758,6 +861,17 @@ def main() -> None:
                         rec["earlier"] = {k: v for k, v in old.items() if k != "earlier"}
                     res["parts"][rec["part"]] = rec
                     Path(args.results).write_text(scrub(json.dumps(res, indent=1, ensure_ascii=False)))
+            elif args.cmd == "qty":
+                print(args.part, "qty", args.n, "set" if set_qty_inline(page, args.part, args.n) else "NOT set")
+            elif args.cmd == "leads":
+                res = json.loads(Path(args.results).read_text())
+                res["own"] = quote_data(page, res["quote"])
+                Path(args.results).write_text(scrub(json.dumps(res, indent=1, ensure_ascii=False)))
+                print("own lead times for", len(res["own"]["parts"]), "parts into", args.results)
+            elif args.cmd == "dfm":
+                res = json.loads(Path(args.results).read_text())
+                reread_dfm(page, res, args.parts)
+                Path(args.results).write_text(scrub(json.dumps(res, indent=1, ensure_ascii=False)))
             elif args.cmd == "read":
                 res = json.loads(Path(args.results).read_text())
                 page.reload(wait_until="domcontentloaded")

@@ -7,13 +7,17 @@ prices and signs out. Its `batch` command does one whole quote from a manifest, 
 
 **Status (2026-12-11, issue 367):**
 
-- **Third run: every fast-track piece, end to end from the BYU network.**
+- **Third run: every fast-track piece, end to end from the BYU network.** 73 pieces in 8
+  quotes, 71 priced (Xometry has no Macor). PR 364's integration then merged into the base
+  mid-run, so the 25 pieces it changed or added went up again on 3 more quotes: 76 pieces at the
+  merged design, 74 priced. Four small check quotes tested the expedite tier.
   [`fast_track_manifest.py`](fast_track_manifest.py) turns `fab/out/pieces.json` into
   `fab/out/xometry/manifest.json` (each piece's STEP, drawing, FT-1 quantity and the callouts read
-  from its drawing, in 7 batches by process), and `xometry_quote.py batch` quotes one batch per
-  call. [`fast_track_tables.py`](fast_track_tables.py) writes the per-piece CSV and tables. The
-  results are in `desktop-lpbf/fast-track/fab/out/xometry-quotes.md` and `.csv` on the
-  fast-track branch.
+  from its drawing, in 8 batches by process), and `xometry_quote.py batch` quotes one batch per
+  call. `leads` then reads each quote's own record of every part's lead time per tier.
+  [`fast_track_tables.py`](fast_track_tables.py) writes the per-piece CSV, the tables and the
+  make-or-buy calls. The results are in `desktop-lpbf/fast-track/fab/out/xometry-quotes.md` and
+  `.csv` on the fast-track branch.
 - **Second run: it works from the BYU network.** The Onshape rig from `CLAUDE.md` (headed Chrome
   on Xvfb, sent through the CubXL Pi's SOCKS tunnel, exit AS6510, Brigham Young University),
   driven over CDP with plain clicks and typing. No Vercel checkpoint, no captcha on Auth0's pages
@@ -56,8 +60,12 @@ $X signin
 # stage <pid>.step and <pid>.pdf for the batch in one folder (same base names, so Xometry pairs them)
 $X batch $M 2-cnc-beds-gas-stage --dir /tmp/xq/batches/2-cnc-beds-gas-stage \
     --out ../../../fast-track/fab/out/xometry/results/2-cnc-beds-gas-stage.json --export-control-no
-$X part $M MK-02a                           # re-apply one part's settings on the open quote
-$X read ../../../fast-track/fab/out/xometry/results/1-cnc-frame-window-optics.json   # re-read its prices
+R=../../../fast-track/fab/out/xometry/results
+$X part $M MK-02a --results $R/1-cnc-frame-window-optics.json   # re-apply one part's settings on the open quote
+$X qty MK-05.step 10                        # set one part's quantity on its card
+$X read $R/1-cnc-frame-window-optics.json   # re-read the open quote's cards into the batch's results
+$X leads $R/1-cnc-frame-window-optics.json  # each part's own lead time and price per tier, under "own"
+$X dfm $R/9c-current-later.json MK-06b.step MK-15d.step   # re-read DFM after a process change (read-only)
 python fast_track_tables.py                 # xometry-quotes.csv, tables.md, totals.json
 $X signout
 /tmp/onshape-rig/record/rig.sh stop         # in a Bash call of its own (see CLAUDE.md)
@@ -82,7 +90,11 @@ You can also leave out `--cdp` and add `--headed`. Then delete `/tmp/xometry-pro
    ("Matches Drawing", or "Drawing Mismatch ... Drawing Shows: N"), then set process, material,
    finish, the tightest tolerance band and its feature count, roughness (with **Entire Part?**
    switched off and the number of **Locations** set), the real thread count, and a note; save.
-   30-55 s a part.
+   30-55 s a part. A process change asks first ("Change process to CNC? The form is rebuilt for
+   the new process"), and the script confirms with **Change Process**. Process and finish are
+   left alone when they already match, since picking black anodize again turns it off. On a
+   one-part quote there are two **Edit Configuration** buttons, and only the second opens the
+   panel, so the script tries each.
 4. **Prices at quantity 1:** reload the quote and parse each part's card: settings, drawing reads,
    and the three lead-time options (arrival date, each, total, list price).
 5. **FT-1 quantities:** type each part's quantity into its card's own quantity box, reload, and
@@ -126,6 +138,51 @@ You can also leave out `--cdp` and add `--headed`. Then delete `/tmp/xometry-pro
    why. No code was applied.
 6. **`signout`:** **My Account** → **Logout**. Signed out, `/quoting/home/` redirects to the
    login page.
+
+## What the third run found (2026-12-11, 76 pieces)
+
+- **Xometry picks the process, and sometimes the wrong one.** Tube pieces came in as Laser Tube
+  Cutting (A513 DOM steel or extruded 6061), which has no tolerance or roughness settings and
+  asked for a manual quote for one of them. The 2 mm PEEK pieces came in as Sheet Cutting in
+  5052. Sheet Metal sets every part to 5052-H32 and takes the thickness from the model. The
+  manifest names the process and material for each, and the script changes them.
+- **Materials.** CNC offers 62 materials, with no Macor, ceramic or glass ("Other" covers metal
+  and plastic only). Sheet Metal offers 30, including "Stainless Steel 304, 2B/HRAP Finish" and
+  "Aluminum 6061-T6". There is no wire EDM subprocess, so MK-24 went up as CNC with no
+  preference and the EDM features in the note.
+- **DFM:** 8 checks for CNC, 15 for Sheet Metal, 5 for Laser Tube Cutting.
+- **The three cards are not always the same three tiers.** Xometry's record of a quote (fetched
+  by the page itself, and read by `leads`) lists five tiers per part: economy, domestic
+  economy, standard, expedite and super expedite, each with its lead time in production days, its
+  price, whether it can be chosen and where it is made. On 10-14-part CNC quotes the cards are
+  economy (made outside the US), domestic economy and standard, and expedite can't be chosen. On
+  1-8-part quotes they are usually economy, standard and expedite, but not always: the S1 and S2
+  pieces at the merged design got the big quotes' set on a 6-part and a 5-part quote, while
+  MK-09e, one of them, got expedite on a quote of its own. So a quote seems to offer expedite
+  only when every part on it qualifies. A quote keeps the tiers it was made with (re-read an hour
+  later).
+- **Expedite's order cutoff is 2 pm Eastern.** Its record has 840 minutes after midnight, against
+  1439 on the other tiers (`leads` saves it as `order_cutoff_min`). Cards read after 19:00 UTC
+  date expedite one business day later, and `fast_track_tables.py` allows for that.
+- **A piece's price can depend on its quote:** MK-09d's tiers were 7-9% dearer on a 1-part quote
+  than on its 13- and 8-part quotes, while MK-09e's matched its 6-part quote to the cent.
+- **The cards' dates are quote-wide:** every part shows the slowest part's date for each card.
+  Each part's own date is its production days plus the tier's shipping days (1 for expedite, 2
+  for standard, 3 for domestic economy, 3-4 for economy), in business days from the order.
+- **A repeat part keeps its configuration:** the same CAD file uploaded again brings back its
+  earlier quantity and finish (MK-20c, from `Q99-3073-1666`).
+- **The batch reads the DFM before a process change settles.** Re-read it afterwards for the
+  pieces moved, with `xometry_quote.py dfm <results> <part> ...` (read-only). The results keep
+  the re-read as `dfm` and the first as `dfm_first_process`.
+- **The design can move under a long run.** PR 364's integration merged into the base after the
+  first eight quotes. Check the base for new commits before writing up, compare each piece's
+  solid (volume, bounding box, faces) and callouts, and quote again what changed.
+  `fast_track_manifest.py` lists a piece in every batch it went up in, takes the last as its
+  quote and keeps the others as `superseded`; `fast_track_tables.py` uses each piece's latest.
+- **Dialogs:** **Remove Part** asks "Confirm Removal" (**Remove**). Leaving the panel with
+  **Cancel** after a change asks about "Unsaved Changes" (**Discard**, **Keep Editing**, **Save
+  Changes**). At 16 µin the roughness **Locations** box renders a few seconds late, so the script
+  waits for it.
 
 ## Timing (2026-12-11, three pieces)
 

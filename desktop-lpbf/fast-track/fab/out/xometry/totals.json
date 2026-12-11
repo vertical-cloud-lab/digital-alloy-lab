@@ -1,116 +1,136 @@
 {
  "least": {
-  "pieces": 47,
-  "cheapest_mix_usd": 9748.33,
-  "bought": 38,
-  "made": 9,
-  "all_xometry_usd": 10756.4,
-  "all_in_house_usd": 14524.0
+  "pieces": 74,
+  "cheapest_mix_usd": 14253.88,
+  "bought": 51,
+  "made": 23,
+  "all_xometry_usd": 15935.58,
+  "all_in_house_usd": 21690.88
  },
  "standard": {
-  "pieces": 47,
-  "cheapest_mix_usd": 11360.01,
-  "bought": 32,
-  "made": 15,
-  "all_xometry_usd": 13472.33,
-  "all_in_house_usd": 14524.0
+  "pieces": 74,
+  "cheapest_mix_usd": 17248.25,
+  "bought": 36,
+  "made": 38,
+  "all_xometry_usd": 24200.84,
+  "all_in_house_usd": 21690.88
  },
  "fastest": {
-  "pieces": 47,
-  "cheapest_mix_usd": 12380.07,
-  "bought": 22,
-  "made": 25,
-  "all_xometry_usd": 16177.93,
-  "all_in_house_usd": 14524.0
+  "pieces": 74,
+  "cheapest_mix_usd": 18466.75,
+  "bought": 27,
+  "made": 47,
+  "all_xometry_usd": 32465.05,
+  "all_in_house_usd": 21690.88
  },
  "in_time": {
-  "pieces": 47,
-  "cheapest_mix_usd": 12112.94,
-  "bought": 19,
-  "made": 28
+  "pieces": 74,
+  "cheapest_mix_usd": 17225.08,
+  "bought": 40,
+  "bought_xometry": 31,
+  "bought_sendcutsend": 9,
+  "made": 34,
+  "xometry_usd": 6970.2,
+  "sendcutsend_usd": 657.88,
+  "in_house_usd": 9597,
+  "sendcutsend_parts_usd": 126.88,
+  "in_house_h_expected": 155.8,
+  "all_in_house_h_expected": 319.4
  },
  "any": {
-  "pieces": 47,
-  "cheapest_mix_usd": 9582.97,
-  "bought": 39,
-  "made": 8,
-  "all_xometry_usd": 10572.63,
-  "all_in_house_usd": 14524.0
+  "pieces": 74,
+  "cheapest_mix_usd": 14091.86,
+  "bought": 51,
+  "made": 23,
+  "all_xometry_usd": 15737.72,
+  "all_in_house_usd": 21690.88
  },
  "not_priced": {
-  "pieces": 26,
-  "in_house_usd": 5995,
+  "pieces": 2,
+  "in_house_usd": 284,
   "pids": [
-   "MK-02f",
    "MK-03s",
-   "MK-04",
-   "MK-05",
-   "MK-06a",
-   "MK-06b",
-   "MK-06c",
-   "MK-06d",
-   "MK-08a",
-   "MK-08b",
-   "MK-10a",
-   "MK-10b",
-   "MK-12",
-   "MK-12b",
-   "MK-17b",
-   "MK-18b",
-   "MK-20a",
-   "MK-20c",
-   "MK-24s",
-   "MK-27b",
-   "MK-27d",
-   "MK-28a",
-   "MK-28b",
-   "MK-29a",
-   "MK-29b",
-   "MK-29c"
+   "MK-24s"
   ]
  },
  "by_state": {
   "S1": {
-   "pieces": 9,
-   "in_house_usd": 2840,
-   "xometry_least_usd": 1978.98,
-   "xometry_standard_usd": 2483.75,
-   "xometry_fastest_usd": 3132.03
+   "pieces": 11,
+   "in_house_usd": 3221.7,
+   "calls_usd": 3177.3,
+   "calls_xometry": 3,
+   "calls_sendcutsend": 1,
+   "calls_in_house": 7,
+   "in_house_h_expected": 49.3,
+   "calls_in_house_h_expected": 35.4,
+   "xometry_least_usd": 2288.7,
+   "xometry_standard_usd": 2836.02,
+   "xometry_fastest_usd": 3547.38
   },
   "S2": {
-   "pieces": 6,
-   "in_house_usd": 1377,
-   "xometry_least_usd": 1150.74,
-   "xometry_standard_usd": 1591.79,
-   "xometry_fastest_usd": 1941.56
+   "pieces": 7,
+   "in_house_usd": 1803,
+   "calls_usd": 1803,
+   "calls_xometry": 0,
+   "calls_sendcutsend": 0,
+   "calls_in_house": 7,
+   "in_house_h_expected": 27.7,
+   "calls_in_house_h_expected": 27.7,
+   "xometry_least_usd": 1514.54,
+   "xometry_standard_usd": 2367.99,
+   "xometry_fastest_usd": 2997.73
   },
   "FT-0": {
-   "pieces": 6,
-   "in_house_usd": 2111,
-   "xometry_least_usd": 1151.01,
-   "xometry_standard_usd": 1534.29,
-   "xometry_fastest_usd": 1827.48
+   "pieces": 13,
+   "in_house_usd": 3827.63,
+   "calls_usd": 3809.71,
+   "calls_xometry": 1,
+   "calls_sendcutsend": 1,
+   "calls_in_house": 11,
+   "in_house_h_expected": 58.8,
+   "calls_in_house_h_expected": 52.4,
+   "xometry_least_usd": 2698.03,
+   "xometry_standard_usd": 5515.92,
+   "xometry_fastest_usd": 9118.86
   },
   "FT-1": {
-   "pieces": 6,
-   "in_house_usd": 1948,
-   "xometry_least_usd": 1143.94,
-   "xometry_standard_usd": 1258.57,
-   "xometry_fastest_usd": 1492.83
+   "pieces": 10,
+   "in_house_usd": 2250.58,
+   "calls_usd": 1755.71,
+   "calls_xometry": 5,
+   "calls_sendcutsend": 4,
+   "calls_in_house": 1,
+   "in_house_h_expected": 33.7,
+   "calls_in_house_h_expected": 10.4,
+   "xometry_least_usd": 1869.32,
+   "xometry_standard_usd": 2412.28,
+   "xometry_fastest_usd": 2943.54
   },
   "FT-1V": {
-   "pieces": 10,
-   "in_house_usd": 2829,
-   "xometry_least_usd": 3357.44,
-   "xometry_standard_usd": 3903.58,
-   "xometry_fastest_usd": 4592.81
+   "pieces": 14,
+   "in_house_usd": 4085,
+   "calls_usd": 3130.12,
+   "calls_xometry": 8,
+   "calls_sendcutsend": 1,
+   "calls_in_house": 5,
+   "in_house_h_expected": 62.8,
+   "calls_in_house_h_expected": 20.5,
+   "xometry_least_usd": 3786.79,
+   "xometry_standard_usd": 5193.5,
+   "xometry_fastest_usd": 6415.44
   },
   "FT-1T3": {
-   "pieces": 10,
-   "in_house_usd": 3419,
-   "xometry_least_usd": 1974.29,
-   "xometry_standard_usd": 2700.35,
-   "xometry_fastest_usd": 3191.22
+   "pieces": 19,
+   "in_house_usd": 6502.97,
+   "calls_usd": 3549.24,
+   "calls_xometry": 14,
+   "calls_sendcutsend": 2,
+   "calls_in_house": 3,
+   "in_house_h_expected": 87.0,
+   "calls_in_house_h_expected": 9.3,
+   "xometry_least_usd": 3778.2,
+   "xometry_standard_usd": 5875.13,
+   "xometry_fastest_usd": 7442.1
   }
  }
 }
