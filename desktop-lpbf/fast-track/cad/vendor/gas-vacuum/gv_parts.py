@@ -869,8 +869,13 @@ src("harris_25gx", vendor="Harris (Lincoln Electric)", pn="25GX-145-580 (3000540
          "listing); gauge layout and the 6-lobe knob (Ø58) scaled from the catalog's p. 2 photo by the gauge's 63.5 "
          "(1851 x 1708 px, 3/4 perspective: low confidence). harrisproductsgroup.com returns 403, direct and through a "
          "lab Pi; neither Harris's catalogs nor its resellers publish a drawing or CAD (searched 2026-12-11), so it "
-         "stays C. To lift it to B: measure the delivered unit (the inlet nut's reach, the outlet's height under the "
-         "inlet axis, the gauges' and knob's positions).",
+         "stays C. Fitted to Airgas's HCL3000540 photo (gv_fit_25gx.py, out/fit_25gx.json; one view, a pinhole camera "
+         "of f 1874 px at 209 mm): silhouette IoU 0.879, the gauge hubs within 2.9 and 23.8 px (0.3 and 2.9 mm), but "
+         "the knob's center 222 px (16 mm) off and the outlet's tip 649 px off. Harris angles the outlet ('Outlet angle "
+         "improved for LP cylinder clearance', catalog p. 2) and the photo shows it leaving the body's underside away "
+         "from the inlet; it is drawn straight down, and one view can't fix its angle or the knob's place. To lift it "
+         "to B: measure the delivered unit (the outlet's angle and height, the inlet nut's reach, the gauges' and knob's "
+         "positions).",
     license="no CAD found")
 
 

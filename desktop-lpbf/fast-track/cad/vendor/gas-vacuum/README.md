@@ -21,6 +21,7 @@ state (S2 has the box but no gas; FT-0, FT-1 with each bed, FT-1V).
 | [`gv_pump_fit.py`](gv_pump_fit.py) | FT-1V's pump (McMaster 4396K21, no CAD offered) fitted to McMaster's product image: a camera and the pump's sizes from its silhouette and eight keypoints (`out/pump_fit.json`: IoU 0.910, 6.0 px RMS, each size's +-) |
 | [`fetch_vendor.py`](fetch_vendor.py) | Every vendor file read (81 rows), by URL and sha256 |
 | [`gv_clip.py`](gv_clip.py) | The before-and-after clip of #363's child 4: each rebuilt part as drawn at a base commit beside today's, under one camera ([unlisted on YouTube](https://youtu.be/lU4IdGDgd_Y)) |
+| [`gv_fit_25gx.py`](gv_fit_25gx.py) | The 25GX (grade C) fitted to its one public photo: a pinhole camera on the silhouette (IoU 0.879), and four marked points' errors ([`out/fit_25gx.json`](out/fit_25gx.json)); the photo stays in `/tmp` |
 | [`gv_clip_supply.py`](gv_clip_supply.py) | The before-and-after clip of #363's child 3: the argon supply (FT-1 and FT-0 wide, then the valve, header, stand and the panel's two hose connections) as drawn at a base commit beside today's, under one camera ([unlisted on YouTube](https://youtu.be/7uw-TsY7bZE)) |
 
 ## Running it
@@ -40,6 +41,7 @@ git worktree add /tmp/gvbase 99c41ed5 && python desktop-lpbf/fast-track/cad/vend
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py
 xvfb-run -a python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_clip.py --out /tmp/gv-clip   # -> gv_clip.mp4
 xvfb-run -a python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_clip_supply.py --out /tmp/gv-clip3   # -> gv_clip_supply.mp4
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_fit_25gx.py      # after fetch_vendor.py --only argon -> out/fit_25gx.json
 ```
 
 ## Licenses
