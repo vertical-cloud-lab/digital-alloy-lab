@@ -329,7 +329,7 @@ z 40 and the top of its disc, the magnet contact, at 44. (All 2 mm higher than b
   driver now ([README §5](README.md#5-which-potentiostat-what-corrosion-needs-input-for-231)).
 - **Reference electrodes:** Dr. Porter's lab has none to lend. The leak-free 2 mm reference (B19)
   was ordered as a 15.5 mm barrel with a bare silver-wire lead. The one that came on 2026-12-09 is
-  bent with the wrong legs, and a replacement shipped on 2026-12-10 ([](build-log.md#orders)).
+  bent with the wrong legs, and a replacement shipped on 2026-12-10 ([`build-log.md`](build-log.md#orders)).
   B20, the Ossila master it is checked against, came on 2026-12-11 **without its KCl: fill it with
   3 M KCl** (22.4 g made up to 100 mL) before its first use, always with the same fill, and keep it in
   the dark with its frit wet (build log, 2026-12-11).
