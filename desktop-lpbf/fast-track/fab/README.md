@@ -64,9 +64,15 @@ before), so the positions of MK-09a/d/e/f and MK-22b follow it:
   with it. The rods' notches are 7 × 4.5, cut through the wall across their width. **MK-06c is not resolved:** its
   five 7 mm notches on the Ø12.7 tube merge into one 258 deg window, leaving a 102 deg web, and need a decision before
   it is cut. MK-29c cuts no groove (its leads go down the rod's bore) and is unchanged.
-- **Not drawn here yet** (MK-09 being #350's): the model's POWER IN slot (1 mm wider on +y since #364) and sleeve notch
+- **Not drawn here yet** (MK-09 being #350's): the model's POWER IN slot (1 mm wider on +y since #364) and the notch
   in the top flange MK-09d, and the plug window and the input stack's holes in MK-09a. The slot would cut into the
   counterbores of MK-09d's holes C at y -15.
+- **MK-09d is 23 mm deeper since #364's resume** (`P['head_flange']` 83, was 60), so the ±15 V plug on POWER IN comes
+  30 mm straight off before the slot's bridge (it had 7.6). `parts.py` and `flat/flat_a.py` read the depth, so the
+  piece follows when they run; the gussets MK-09e/g keep their 55 mm edge (`P['head_gusset_w']`). The model's notch
+  for MK-22b is now 1.5 mm clear of its 84 mm flange on three sides (x to the adapter's +x face + 1.5, y over its
+  width + 3), which is the cut MK-09d needs once the slot and notch are drawn here. Its quote (Xometry, issue 367)
+  priced the 60 mm piece.
 - **MK-02e and MK-02j are not resolved:** the model now puts the box's roof on the door's inner face (#350), so the
   covers reaching the clamp ring are 26.6 and 26.7 tall, more than their 1/2 in. plate, and their M4 screws no longer
   reach. Their programs and hours are still for the 10.9 and 11.0 mm covers.

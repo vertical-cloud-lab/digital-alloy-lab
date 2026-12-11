@@ -84,6 +84,12 @@ Not in the table: the beam tube (MK-10, with its collar) and the window stack's 
   929 mm³), and the `POWER IN` label sits 0.6 mm outside the top flange's slot (1.2 mm³). The rail takes two of the
   entrance face's three M6, the holes SCANLAB drew for a flange like MK-09; the bottom face's 6 × M6 and 4 × 6H7 are
   free.
+- **Head, #364 (resume):** MK-09's top flange is 83 mm deep (`head_flange`, was 60), so the bridge at the -x end of
+  the POWER IN slot sits 30.6 mm past the ±15 V plug (it had 7.6, against the 30 mm the plug check asks for). The
+  deeper flange reaches over MK-22b, so the sleeve's notch became one that clears the adapter's 84 mm flange by
+  1.5 mm on three sides, and the gussets keep their 55 mm top edge (`head_gusset_w`). A 90° hood on the plug was
+  the other option and could not work: the XY2-100 plug sits 4.1 mm above the flange in the same socket column,
+  the input stack's rail 12.5 mm below the plug, and the gussets 2.4 and 11.2 mm to its sides.
 - **MON4 (#353):** the mirror's kinematic mount sits on the block face where the photodiode branch was drawn. The branch
   now starts 11 mm further out and needs an SM1 adapter on the mount's oval window. #363: the fitted block's back face is
   151.3 from the entrance face, so the branch's fold cube now reaches the left diagonal brace (3495 mm³ in FT-1, 2063 in
