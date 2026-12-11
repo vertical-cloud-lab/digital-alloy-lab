@@ -219,14 +219,19 @@ YLR = dict(model="YLR-400-SM-EOS", pid="L1", panel_w=482.6, panel_h=265.9, panel
 # 69 %, INPUT nearer the strip, 90 up); the rear labels sit nearer the strip; the fiber has the same yellow armored
 # jacket as L1's (#363: drawn L1's measured Ø5.7; YEcAAeSwb5xoiRyl gives 5.5-7.2, its loops nearer the camera than the
 # strip whose scale is known), and its gland, black and seen end-on there, is about 24 across: L1's BS-M 16 (21.9 across
-# the hex's corners; a BS-M 20's are 28.9). Front (1HMAAeSw~wZoiRya, scaled from the 448 body width): the 3 LEDs 31 mm
-# left of center, 16 apart; IPG logo and 3 warnings on the left, YLR-200-SM top right. Type plate (GMwAAeSwI2poiRy~):
+# the hex's corners; a BS-M 20's are 28.9). Front (1HMAAeSw~wZoiRya, #363 recon/l1b_front.py): a homography from L1's
+# measured screw pattern onto L1b's 8 screws fits them to 0.73 mm rms (0.97 max), so the 6U panel is L1's. On it: the
+# LEDs at y +33.1, z 183.5, 168.8 and 154.2, met 4 mm out with the camera from two vanishing points (+-0.3 / +-1.6; L1's
+# holes within 2.1); the printed YLR-200-SM 59.8 x 8.8 at (-157.7, 223.3) and IPG LASER 43.5 x 10 at (163.8, 221.2)
+# (L1's marks within 1.6 and 2.6: one screen print); the warning stack 10 mm nearer the edge and 5-6 mm higher than
+# L1's, its three 52 x 26 labels' black frames 51.7-52.2 x 24.8-25.2, each grown by the 1.36 cream margin, the
+# triangle's box 50.1 x 43.1 (+-1.5; L1's 53 x 45). Type plate (GMwAAeSwI2poiRy~):
 # YLR-200-SM-EOS, IPG Laser GmbH, June 2009, 1/N/PE 230 VAC, 10 A, 50/60 Hz. Mass not given (the brochure's 4RU YLR-200
 # is 40 kg; 50 kg kept).
 YLR_L1B = dict(YLR, model="YLR-200-SM-EOS", pid="L1b", water=dict(OUTPUT=(41.0, 52.0), INPUT=(96.0, 52.0)),
-               water_plate=(87.0, 26.0), cable_d=5.7, leds=(31.0, (179.0, 163.0, 147.0)),
-               front_labels=((153, 176, 40, 35, "tri"), (153, 139, 50, 21), (153, 114, 50, 21), (153, 88, 50, 21),
-                             (-158, 224, 61, 11), (164, 221, 46, 10)),
+               water_plate=(87.0, 26.0), cable_d=5.7, leds=(33.1, (183.5, 168.8, 154.2)),
+               front_labels=((167.6, 183.5, 50.1, 43.1, "tri"), (167.5, 148.4, 54.5, 27.5), (167.0, 121.5, 54.9, 27.7),
+                             (167.0, 94.6, 54.7, 27.9), (-157.7, 223.3, 59.8, 8.8), (163.8, 221.2, 43.5, 10.0)),
                rear_labels=((-84, 208, 62, 24), (-84, 182, 62, 24), (-84, 155, 62, 24),
                             (-70, 62, 72, 27), (-70, 24, 72, 30), (68, 92, 24, 6)))
 YLR_VARIANTS = {"L1": YLR, "L1b": YLR_L1B}

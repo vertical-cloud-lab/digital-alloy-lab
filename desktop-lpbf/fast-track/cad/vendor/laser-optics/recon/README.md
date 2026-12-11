@@ -20,7 +20,10 @@ is in [`results.json`](results.json).
 | Collimator body length | 106–113 | | the same fits |
 | Front panel screws | 4 per row: y ±67.3, ±193.9; z 9.4, 251.5 | ±1.5 | the panel's plane |
 | Front labels (center y, z; w × h) | laser triangle's box 158.4, 178.6; 52.7 × 44.5. Warnings 158.5, 142.9; 157.4, 116.0; 156.2, 89.0; 52–54 × 26–28 (IEC 60825-1's 52 × 26). Printed YLR-400-SM −158.6, 221.7; 59.6 × 9.5. IPG LASER logo 166.4, 221.8; 47.2 × 9.5 | ±1.5 (0.65 mm/px; W/Hb moves none of it) | `front_labels.py`: labels by color to their cream margin, y from the screws' center |
-| Front LEDs | y **+35.2** (was −8, est.); z 185.2, 169.9, 155.3 | ±1.5 (met 4 mm out; 2 mm out moves them 1.2) | the same; L1b's own front has them at +31 |
+| Front LEDs | y **+35.2** (was −8, est.); z 185.2, 169.9, 155.3 | ±1.5 (met 4 mm out; 2 mm out moves them 1.2) | the same; L1b's, measured the same way, are within 2.1 |
+| L1b's front: the screw pattern | L1's, fitted to L1b's 8 screws at 0.73 mm rms (0.97 max); each row's middle-to-outer spacing 1.053 and 1.075 (L1's 1.063) | ±1 px per screw | `l1b_front.py`: a homography from L1's pattern; the photo looks down 29° |
+| L1b's front labels (center y, z; w × h) | triangle's box 167.6, 183.5; 50.1 × 43.1. Warnings 167.5, 148.4; 167.0, 121.5; 167.0, 94.6; 54.5–54.9 × 27.5–27.9 (black frames 51.7–52.2 × 24.8–25.2, cream margin 1.36). Printed YLR-200-SM −157.7, 223.3; 59.8 × 8.8. IPG LASER logo 163.8, 221.2; 43.5 × 10.0 | ±1.5 (frames: 0.0–1.2 over V < 60–90) | the same: frames fitted on the panel with the smallest enclosing rectangle; the marks within 1.6 and 2.6 of L1's |
+| L1b's front LEDs | y **+33.1**; z 183.5, 168.8, 154.2 (they were 31.0; 179, 163, 147, est.) | ±0.3 / ±1.6 (2 mm out, cy ±100 px) | the same; met 4 mm out with f 1789 px from the panel's vertical and the top cover's depth vanishing points |
 | Strip photo's pose | standoffs reprojected at 0.30 px rms (max 0.48) | distance 302 mm, 298–306 for f ± 10 px | D-sub standoffs and the vertical vanishing point |
 | Strip height check | **266.3** between its top and bottom edges | | the cabinet table gives 266 |
 | Bend restrictor | **Lapp SKINTOP BS-M 16** | IoU M16 0.916, M12 0.80, M20 0.71 | outlines fitted to its mask |
@@ -53,7 +56,8 @@ Reprojection and IoU for each view:
   unit's cable. The figure is generic, so the 5.7 stands.
 - **L1b** (eBay 257041174571). It has the same strip. Its gland is seen end-on in `YEcAAeSwb5xoiRyl`, about 24
   across, which fits the BS-M 16 (21.9 across its corners) better than the M20 (28.9). Its cable looks the same
-  (5.5–7.2). Neither was fitted.
+  (5.5–7.2). Neither was fitted. Its front is measured (below); its strip and rear labels are still L1's places
+  and the estimates.
 
 ## Running it
 
@@ -68,6 +72,7 @@ python recon/seg_masks.py                    # SAM 2 masks from the recorded pro
 python recon/front_vp.py && python recon/front_pose.py && python recon/front_pose3.py
 python recon/front_coll.py && python recon/front_coll_cases.py && python recon/front_hb.py && python recon/front_screws.py
 python recon/front_labels.py                 # the front's labels, printed marks and LEDs
+python recon/l1b_front.py                    # L1b's front: labels, marks and LEDs on L1's screw pattern
 python recon/strip_vz.py && python recon/strip_pose.py && python recon/strip_measure.py
 python recon/strip_features.py && python recon/strip_edges.py
 python recon/gland_fit.py && python recon/gland_scan.py
@@ -77,6 +82,30 @@ python recon/mk22_holes.py                   # MK-22b's flange on the input plat
 
 `front_cable.py` tried to measure the cable on the coil lying on the top face. The strands overlap and a color
 threshold can't separate them, so it gave no number. It is kept as a record.
+
+## L1b's front on L1's screw pattern
+
+L1b's front photo (`1HMAAeSw~wZoiRya`) looks down on the panel from about 0.5 m up and 0.5 m out: its top cover
+shows, and the bottom row of screws is 17 % narrower than the top. So the old scale from the body's 448 width put
+everything too low and too small. `l1b_front.py` takes L1's measured screw pattern (`front_screws.py`) as L1b's and
+fits a homography from it onto L1b's 8 screws (picked ±1 px on 8x crops). It fits to 1.94 px, 0.73 mm rms (0.97 max).
+The test is each row's spacing ratio, free to disagree with L1's: 1.053 and 1.075 against 1.063. A different panel
+would show it there.
+
+On the panel plane the homography maps the flat features directly. Each label's black frame is taken at V < 60, 75
+and 90, mapped onto the panel and fitted there with the smallest enclosing rectangle (triangle). The fit runs
+through the outermost dark pixels' centers, so each frame gains half a pixel (0.18 mm) to its edge: 51.7–52.2 ×
+24.8–25.2, IEC 60825-1's 52 × 26. The frames are rotated 1.0–1.6° on the panel and move 0.0–1.2 across the thresholds.
+Each is then grown by the cream margin, half the band measured between two frames: 3.3, 2.15 and 2.69 mm, so 1.36.
+That makes the labels 55 × 28 outside (L1's, found by color out to the margin, 52–54 × 26–28). The printed marks land
+within 1.6 (YLR-200-SM) and 2.6 (IPG LASER) of L1's. They are one screen print, so this is a check on the homography that doesn't use the screws.
+
+The LEDs stand proud, so they need the camera. The panel's vertical vanishing point (from the homography, at
+v 3770) and the top cover's side edges' (two RANSAC lines at 0.54 and 0.62 px rms, meeting at v −455) are orthogonal
+directions. With the principal point at the image center they give f 1789 px, 1722–1848 for cy ±100 px. The pose from
+the homography puts the camera 495 mm above the panel's bottom and 522 mm out, 29° off its normal. Each LED's dark lens
+is met 4 mm out. The result is y +33.1 and z 183.5, 168.8 and 154.2: 1.6–2.0 mm higher than the flat back-projection, and
+moved ±1.6 by 2 mm out or by the cy range. L1's LEDs are within 2.1, so it is the same punched panel.
 
 ## MK-22b's flange on the plate's measured holes
 
