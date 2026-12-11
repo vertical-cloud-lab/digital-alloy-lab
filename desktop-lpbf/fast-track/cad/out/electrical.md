@@ -12,12 +12,12 @@ Mains: **6.2 A** at 115 VAC (HDR-150-15 3.2 A, PC (180 W supply, max input) 3.0 
 
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
-| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2190 | 2600 | 3000 | 64.0 | 64.0 | 51.0 |
+| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2196 | 2606 | 3000 | 64.0 | 64.0 | 51.0 |
 | +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1864 | 2258 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1265 | 1628 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1258 | 1621 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1251 | 1613 | 3000 | 30.0 | 30.0 | 24.0 |
-| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1112 | 1468 | 2000 | 56.0 | 56.0 | 45.0 |
+| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
 | Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
 
@@ -36,12 +36,12 @@ Mains: **6.3 A** at 115 VAC (SDR-240-24 0.06 A, HDR-150-15 3.2 A, PC (180 W supp
 
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
-| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2190 | 2600 | 3000 | 64.0 | 64.0 | 51.0 |
+| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2196 | 2606 | 3000 | 64.0 | 64.0 | 51.0 |
 | +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1864 | 2258 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1265 | 1628 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1258 | 1621 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1251 | 1613 | 3000 | 30.0 | 30.0 | 24.0 |
-| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1112 | 1468 | 2000 | 56.0 | 56.0 | 45.0 |
+| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
 | Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
@@ -65,12 +65,12 @@ Mains: **12.3 A** at 115 VAC (SDR-240-24 0.34 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
-| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2190 | 2600 | 3000 | 64.0 | 64.0 | 51.0 |
+| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2196 | 2606 | 3000 | 64.0 | 64.0 | 51.0 |
 | +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1864 | 2258 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1265 | 1628 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1258 | 1621 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1251 | 1613 | 3000 | 30.0 | 30.0 | 24.0 |
-| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1112 | 1468 | 2000 | 56.0 | 56.0 | 45.0 |
+| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
 | Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
@@ -98,12 +98,12 @@ Mains: **14.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
-| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2190 | 2600 | 3000 | 64.0 | 64.0 | 51.0 |
+| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2196 | 2606 | 3000 | 64.0 | 64.0 | 51.0 |
 | +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1864 | 2258 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1265 | 1628 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1258 | 1621 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1251 | 1613 | 3000 | 30.0 | 30.0 | 24.0 |
-| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1112 | 1468 | 2000 | 56.0 | 56.0 | 45.0 |
+| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
 | Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
@@ -132,12 +132,12 @@ Mains: **15.3 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
-| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2205 | 2615 | 3000 | 64.0 | 64.0 | 51.0 |
+| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2211 | 2621 | 3000 | 64.0 | 64.0 | 51.0 |
 | +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1879 | 2273 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1279 | 1643 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1272 | 1636 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1265 | 1629 | 3000 | 30.0 | 30.0 | 24.0 |
-| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1112 | 1468 | 2000 | 56.0 | 56.0 | 45.0 |
+| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
 | Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
@@ -165,12 +165,12 @@ Mains: **15.3 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
-| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2190 | 2600 | 3000 | 64.0 | 64.0 | 51.0 |
+| XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2196 | 2606 | 3000 | 64.0 | 64.0 | 51.0 |
 | +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1864 | 2258 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1265 | 1628 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1258 | 1621 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1251 | 1613 | 3000 | 30.0 | 30.0 | 24.0 |
-| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1112 | 1468 | 2000 | 56.0 | 56.0 | 45.0 |
+| Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
 | Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
