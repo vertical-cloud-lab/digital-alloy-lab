@@ -19,6 +19,13 @@ Edges were read from dark-pixel connected components (threshold 70 of 255) and f
 to +-0.3 mm. Sizes of the connectors themselves follow their standards (B). Depths are not in any view: the ports'
 depths, the bezel's grooves and the grip pocket's depth are estimates (est.), and so are the feet.
 
+fit/dell_views.py renders this model (a cover in every slot, as Dell shows it) at the views' scale and compares:
+  - back, the openings (gray < 70): IoU 0.874; 445 of 526 openings matched one-to-one within 3 mm,
+    centroids 0.09 mm median, 0.21 p95, 0.91 max; their widths and heights 0.43 p95;
+  - front, the I/O inset (gray > 90): IoU 0.931, its four edges 0.0 median; its openings IoU 0.65, 4 matched at
+    0.23 mm; the logo's outline within 0.22 (drawn as a block, not letters); the grooves at z 60, 23 of 23 at 0.11 mm
+    median (Dell's: first center 5.86, pitch 6.503; here 5.96 and 6.498).
+
 Frame (computing.py's PC frame): standing on its feet at z = 0, the front face at y = 0 facing -y, the rear at
 y = D, the left side (seen from the front) at x = 0. Seen from the rear, the image's left is x = W, so a rear
 feature's x is W - u, u measured from the image's left edge of the case.
@@ -112,7 +119,9 @@ RIM = dict(slots=((3.5, 7.1, 301.0, 315.1), (3.7, 7.5, 19.3, 32.3)), kensington=
 THUMB = dict(d=10.1, proud=7.0)               # the top view: proud 7.05 at x 4.2..14.3
 # ---------------------------------------------------------------- front (Figure 1; x = (px - 544) / 4.617)
 GROOVES = dict(x0=5.96, pitch=6.498, n=23, w=3.2, depth=3.0, z0=2.8, z1=321.6)   # the bezel's vertical grooves
-FRONT_IO = (115.6, 148.4, 189.5, 316.7)       # the inset I/O panel, in a 1.9 mm groove
+FRONT_IO = (116.4, 148.5, 189.6, 317.7)       # the inset I/O panel, in a 1.9 mm groove (its left and top edges
+                                              # re-read by fit/dell_views.py at the 50 % points of four rows and
+                                              # two columns, +-0.2: they were 0.8 and 1.0 short)
 FRONT_PORTS = {
     "front_usb2_1": (124.32, 130.82, 239.12, 252.76), "front_usb2_2": (132.99, 139.27, 239.12, 252.76),
     "front_usb_5g": (124.32, 130.82, 216.16, 229.80),

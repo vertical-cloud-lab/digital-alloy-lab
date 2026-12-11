@@ -12,15 +12,20 @@ What is known without the photo (B: PCI Express CEM r2.0, Figures 5-3, 6-1, 6-2,
   - datum A (the x1 key's center) is 57.15 from the card's end, 59.05 +-0.25 from the bracket's outside face;
   - the x1 edge runs 12.15 before datum A and 8.15 after it; pads 0.70 wide on 1.00 centers, pins 1-11 on the
     bracket's side of the key at 1.50-11.50 from it, pins 12-18 at 1.50-7.50 past it;
-  - the bracket's mounting tabs, and the card's two dia. 3.18 holes, are 7.50 from the card's end, 4.85 and 90.25
-    above its lowest edge (85.40 apart; the flange's top is 10.11 above the upper one, 100.36 above the lowest edge);
+  - the CEM's bracket-tab holes would be 7.50 from the card's end, 4.85 and 90.25 above its lowest edge (85.40 apart;
+    the flange's top is 10.11 above the upper one, 100.36 above the lowest edge);
   - SCANLAB gives the card as 161 x 106 mm.
 
-The fit: six points on the card's component face whose card coordinates the CEM and SCANLAB fix (the PCB's two top
-corners, the outermost pads' outer bottom corners, the two bracket-screw holes) give the plane's homography; with the
-principal point at the image's center and square pixels it is decomposed for the focal length (Zhang's two
-constraints, least squares) and the pose. Then:
-  - the check points (the key's gap, the top edge's straightness) are reprojected;
+The fit: the plane's homography is solved by least squares on 310 edge samples, each of which must lie on a line the
+CEM or SCANLAB fixes (the top edge, z 106.65; the far end, u 161; the main bottom edge past the tab, z 8.25; the
+bracket end's block, z 0; the pads' lower edge, z -4.20), plus three points (the PCB's top corner at the bracket end,
+the outermost pads' outer bottom corners); residuals in the card's plane, in mm. A first try on six points that took
+the two white holes by the card's end as the CEM's tab holes did not close (7.56 px RMS, up to 305 px left out one at
+a time): those holes are elsewhere, so they are measured here, not assumed. With the principal point at the image's
+center and square pixels the homography is decomposed for the focal length (Zhang's two constraints, least squares)
+and the pose. Then:
+  - three check points the fit doesn't use (the key's gap at datum A, the bracket end's block's outer bottom corner,
+    the PCI blocker's corner by the notch) are reprojected;
   - the D-subs' jackscrew axes are found as the rays through their front posts and their rear (red-locked) nuts,
     each cut with the plane x = 7.32 that holds the D-subs' center line (the CEM's opening is centered on the
     bracket): z of each axis, and y as a check of depth (front posts should come out ahead of the bracket's face);
