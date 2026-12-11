@@ -736,7 +736,12 @@ def _mk12_geom():
     ext = half - P["rc_travel"] / 2
     t = 0.036 * IN
     g = dict(yr=yr, feet=feet, x0=x0r - 78.0 - ext, x1=x0r + 88.0 + ext, y0=yr - 25.0, y1=yr + 25.0,
-             sx0=x0r - half - 22.0, sx1=x0r + half + 22.0, t=t, ri=t, ro=2 * t, z_top=P["rc_h"] + 8.0)
+             sx0=x0r - half - 22.0, sx1=x0r + half + 22.0, sy0=yr - 24.0, sy1=yr - 7.0,
+             t=t, ri=t, ro=2 * t, z_top=P["rc_h"] + 8.0)
+    # the carriage slot: square ends (ft_model's), +y edge at yr - 7 (parts.py: yr - 12, round ends). The bent carriage
+    # brackets (flat_b MK-08e, MK-28e) came within 0.02 mm of the round ends at both ends of travel, and OSH Cut's own
+    # inside radius on them (R11.2 for 1/4 in. 304, not the drawn R6.35) puts the bend's fillet past yr - 12 at the
+    # shield's underside
     g["ys"] = g["y0"] - 1.0                          # the skirt's outer face (parts.py, ft_model)
     return g
 
@@ -744,7 +749,8 @@ def _mk12_geom():
 def mk12_bent():
     """MK-12 as made: one solid of uniform thickness (0.036 in.), inside radius 1 t. parts.py's top stops 0.09 mm short
     of its skirt (two bodies: OSH Cut read an assembly). Its carriage slot ended 1 mm from the top's edge, 0.2 mm from
-    the bend: here the slot runs on through the bend and 1 mm into the skirt, so the top bends on its two end bridges"""
+    the bend: here the slot runs on through the bend and 1 mm into the skirt, so the top bends on its two end bridges.
+    The slot is square-ended and 17 mm wide (see _mk12_geom)"""
     g = _mk12_geom()
     x0, x1, ys, y1, t, ri, ro, zt, yr = g["x0"], g["x1"], g["ys"], g["y1"], g["t"], g["ri"], g["ro"], g["z_top"], g["yr"]
     top = box(x0, x1, ys + ro, y1, zt, zt + t)
@@ -753,7 +759,7 @@ def mk12_bent():
     b2 = _q_annulus(ys + t - ro, ro, ri, ro, (1, -1), x0, x1)
     foot = box(x0, x1, g["y0"] - 11.0, ys + t - ro, 0, t)
     s = top.fuse(b1).fuse(skirt).fuse(b2).fuse(foot).clean()
-    s = s.cut(PT.slot_xy(g["sx0"], g["sx1"], yr - 24.0, yr - 12.0, zt - 1, zt + 2))
+    s = s.cut(box(g["sx0"], g["sx1"], g["sy0"], g["sy1"], zt - 1, zt + 2))
     s = s.cut(box(g["sx0"], g["sx1"], ys - 1.0, yr - 18.0, zt + t - ro - 1.0, zt + 2))
     for x in g["feet"]:
         s = s.cut(cyl(1.7, -1, 2, x, yr - 31.0))
@@ -815,7 +821,7 @@ def f_mk12():
     l_ft = (ys + t - ro) - (g["y0"] - 11.0)
     v_ft = l_top + ba + l_sk + ba
     holes = [(x, v_ft + (ys + t - ro) - (yr - 31.0), 3.4) for x in g["feet"]]
-    cut = PT.slot_xy(g["sx0"], g["sx1"], y1 - (yr - 12.0), y1 - (yr - 24.0), -1, t + 1).fuse(
+    cut = box(g["sx0"], g["sx1"], y1 - g["sy1"], y1 - g["sy0"], -1, t + 1).fuse(
         box(g["sx0"], g["sx1"], y1 - (yr - 18.0), l_top + ba + 1.0, -1, t + 1))
     return [_bent_layer("MK-12", "Stage shield, X-LSM150B (bent 304)", "304", 0.036, ri, g["x0"], g["x1"],
                         [l_top, l_sk, l_ft], ["top/skirt", "skirt/foot"], holes, [cut], mk12_bent(),
@@ -826,7 +832,12 @@ def f_mk12():
                          "minimum flange): it now runs on through the bend and 1 mm into the skirt, so the top/skirt "
                          "bend is on the two end bridges (6 and 16 mm wide); the slot opens 2.8 mm down the skirt",
                          "the foot's 3 x Ø3.4 holes: 2.4 mm from the foot's bend tangent, 4.2 from the skirt's inner "
-                         "face (2.5 t + r = 3.2): keep the 10 mm foot"])]
+                         "face (2.5 t + r = 3.2): keep the 10 mm foot",
+                         "the carriage slot is square-ended (as ft_model draws it) and 17 mm wide, its +y edge at "
+                         "yr - 7 instead of yr - 12: with parts.py's round ends the bent carriage brackets (MK-08e, "
+                         "MK-28e) came within 0.02 mm of the shield at both ends of the recoater's travel, and OSH "
+                         "Cut's R11.2 inside radius on them would cut 39 mm3 into the old edge; now 1.65 mm clear as "
+                         "drawn (R6.35), 1.3 mm at R11.2"])]
 
 
 def f_mk17b():
@@ -1025,9 +1036,12 @@ PIECES = [
          hand=[], model="none"),
     dict(pid="MK-12", disp="already sheet", f=f_mk12, after=(0, 0),
          why="already bent sheet; re-drawn as one bent solid for OSH Cut, with the carriage slot run on through the "
-             "top/skirt bend (it ended 0.2 mm from it)", hand=[],
-         model="the 1 mm lip between the slot and the skirt goes (the slot opens 2.8 mm down the skirt); 0.914 thick "
-               "(parts.py 0.91); the bends' inside fillets are the containment excess"),
+             "top/skirt bend (it ended 0.2 mm from it), square-ended and 17 mm wide so the bent carriage brackets "
+             "clear it", hand=[],
+         model="the carriage slot is square-ended (ft_model's) and 17 mm wide, its +y edge at yr - 7 (parts.py and "
+               "ft_model: 12 wide, to yr - 12), so the bent carriage brackets (MK-08e, MK-28e) clear it by 1.65 mm, "
+               "1.3 at OSH Cut's R11.2 bend; the 1 mm lip between the slot and the skirt goes (the slot opens 2.8 mm "
+               "down the skirt); 0.914 thick (parts.py 0.91); the bends' inside fillets are the containment excess"),
     dict(pid="MK-17b", disp="already sheet", f=f_mk17b, after=(0, 0),
          why="already bent sheet; re-drawn as one bent solid of uniform thickness for OSH Cut", hand=[],
          model="none (FT-0 only); the bends' inside fillets are the containment excess"),

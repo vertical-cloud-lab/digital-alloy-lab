@@ -1,0 +1,294 @@
+{
+ "pid": "MK-11a-2",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-11a-2.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [
+      "burnoutRisk"
+     ],
+     "name": "MK-11a-2",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 121,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.16,
+    "on_consignment": false
+   },
+   "size": "1.112 in x 0.984 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.1378,
+      "y": -0.2559
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 4.1659,
+     "bbox_in": {
+      "min": {
+       "x": -1.1122,
+       "y": -0.9843
+      },
+      "max": {
+       "x": 0,
+       "y": 0
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 5052 H32",
+   "size": "28.25 mm x 25.00 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [
+    {
+     "severity": "warning",
+     "key": "burnoutRisk",
+     "title": "Moderate risk of overheating",
+     "detail": "Some areas of your part have a moderate risk of overheating during the cut. This most commonly occurs in sharp or narrow features, and often causes the cut edge to blow out or produce excessive burr."
+    }
+   ],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 121,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.16,
+    "on_consignment": false
+   },
+   "size": "1.112 in x 0.984 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.1378,
+      "y": -0.2559
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 4.1659,
+     "bbox_in": {
+      "min": {
+       "x": -1.1122,
+       "y": -0.9843
+      },
+      "max": {
+       "x": 0,
+       "y": 0
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 227.45
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 182.45
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 17.45
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_2": {
+   "id": 4278464,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-11a-2",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 1745,
+   "qty": 2,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_2": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 231.4
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 186.4
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 21.4
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_3": {
+   "id": 4278464,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-11a-2",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 1070,
+   "qty": 3,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_3": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 235.32
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 190.32
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 25.32
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": []
+}

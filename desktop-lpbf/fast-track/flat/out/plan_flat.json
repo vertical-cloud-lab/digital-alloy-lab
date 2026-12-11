@@ -1,7 +1,7 @@
 {
  "method": "fab/plan.py's model, unchanged: each piece is a CAM task and a floor task (after its CAM and after its stock or parts\narrive), list-scheduled for one to three people who both program and cut, 8 h a working day, pieces in the order of\nthe state that needs them; the finish day of each state's pieces then replaces the network's shop task in\ncad/ft_progression.py (scenario A), whose milestones come out in weeks. Here:\n  - the hours are hours_flat.py's: the flat pieces take only their CAM (flat pattern and drawing) on day 0, then\n    receiving, deburr and the hand work once the vendor's parts arrive;\n  - a flat piece, and a simplified piece whose blank or layers come from the vendor, is ready on VENDOR_DAY (working\n    days after the order; from quotes/quotes.csv's fastest OSH Cut option for the slowest flat piece, plus a day in\n    transit, else the default below);\n  - the sheet parts already sent out (hopper walls, shields) go to OSH Cut too, and arrive the same day; McMaster\n    stock for the machined pieces on day 1, as fab/plan.py.\nMilestones are given at the network's early end (as fab/plan.py) and at its late end (every order, approval and\nassembly step at the long end of its range), so the 3-week question is answered at both ends.",
  "vendor_day": 3,
- "vendor_day_basis": "OSH Cut, the FT-1 flat set in one cart, Priority Rush (Ships in 2 business days (Dec 14), $2021.31): 2 working days to ship, +1 in transit",
+ "vendor_day_basis": "OSH Cut, the FT-1 flat set in one cart, Priority Rush (Ships in 2 business days (Dec 14), $2285.82): 2 working days to ship, +1 in transit",
  "order_day": "2026-12-14",
  "machined": {
   "label": "machined (fab/out/hours.json, SendCutSend sheet on day 5)",
@@ -805,7 +805,7 @@
  "vendor_option_sensitivity": {
   "Expedited": {
    "vendor_day": 4,
-   "basis": "OSH Cut, the FT-1 flat set in one cart, Expedited (Ships in 3 business days (Dec 15), $1881.94): 3 working days to ship, +1 in transit",
+   "basis": "OSH Cut, the FT-1 flat set in one cart, Expedited (Ships in 3 business days (Dec 15), $2128.08): 3 working days to ship, +1 in transit",
    "runs": [
     {
      "case": "low",
@@ -892,7 +892,7 @@
   },
   "Standard": {
    "vendor_day": 5,
-   "basis": "OSH Cut, the FT-1 flat set in one cart, Standard (Ships in 4 business days (Dec 16), $1394.03): 4 working days to ship, +1 in transit",
+   "basis": "OSH Cut, the FT-1 flat set in one cart, Standard (Ships in 4 business days (Dec 16), $1576.44): 4 working days to ship, +1 in transit",
    "runs": [
     {
      "case": "low",
@@ -979,7 +979,7 @@
   },
   "Standby": {
    "vendor_day": 14,
-   "basis": "OSH Cut's fastest option for the slowest of 17 flat pieces: 13 working days to ship, +1 in transit",
+   "basis": "OSH Cut's fastest option for the slowest of 22 flat pieces: 13 working days to ship, +1 in transit",
    "runs": [
     {
      "case": "low",

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-11 03:35 UTC",
+ "made": "2026-12-11 04:14 UTC",
  "frames": "every layer and STEP is in its machined piece's part frame (parts.py 'pos'); blanks' STEPs in their sheet frame",
  "vendors": "OSH Cut first for every flat layer (catalog read 2026-12-11 from its public API); SendCutSend as second source (it draws taps and c'sinks at its own sizes: re-draw)",
  "group_containment": {
@@ -1457,7 +1457,7 @@
    "name": "Stage shield, X-LSM150B (box) (217 long)",
    "state": "FT-1",
    "disposition": "already sheet",
-   "why": "already bent sheet; re-drawn as one bent solid for OSH Cut, with the carriage slot run on through the top/skirt bend (it ended 0.2 mm from it)",
+   "why": "already bent sheet; re-drawn as one bent solid for OSH Cut, with the carriage slot run on through the top/skirt bend (it ended 0.2 mm from it), square-ended and 17 mm wide so the bent carriage brackets clear it",
    "simplest_version": null,
    "layers": [
     {
@@ -1502,7 +1502,8 @@
       "already sheet (bent 304, 0.036 in. / 20 Ga): OSH Cut stocks 304 #2B at 0.036 and bends it",
       "STEP: one solid, 0.036 in. throughout, inside radius 1 t (OSH Cut sets its own); parts.py's top stopped 0.09 mm short of the skirt, so OSH Cut read two bodies (an assembly)",
       "the carriage slot ended 1 mm from the top's edge, 0.2 mm from the bend's tangent (inside the minimum flange): it now runs on through the bend and 1 mm into the skirt, so the top/skirt bend is on the two end bridges (6 and 16 mm wide); the slot opens 2.8 mm down the skirt",
-      "the foot's 3 x \u00d83.4 holes: 2.4 mm from the foot's bend tangent, 4.2 from the skirt's inner face (2.5 t + r = 3.2): keep the 10 mm foot"
+      "the foot's 3 x \u00d83.4 holes: 2.4 mm from the foot's bend tangent, 4.2 from the skirt's inner face (2.5 t + r = 3.2): keep the 10 mm foot",
+      "the carriage slot is square-ended (as ft_model draws it) and 17 mm wide, its +y edge at yr - 7 instead of yr - 12: with parts.py's round ends the bent carriage brackets (MK-08e, MK-28e) came within 0.02 mm of the shield at both ends of the recoater's travel, and OSH Cut's R11.2 inside radius on them would cut 39 mm3 into the old edge; now 1.65 mm clear as drawn (R6.35), 1.3 mm at R11.2"
      ],
      "osh_check": {
       "errors": [],
@@ -1523,12 +1524,12 @@
    },
    "shop_hours_before": 0.75,
    "containment": {
-    "outside_mm3": 114.1,
-    "outside_beyond_holes_mm3": 114.1,
-    "machined_not_in_flat_mm3": 865.6,
+    "outside_mm3": 109.7,
+    "outside_beyond_holes_mm3": 109.7,
+    "machined_not_in_flat_mm3": 1773.3,
     "inside": false
    },
-   "model_change": "the 1 mm lip between the slot and the skirt goes (the slot opens 2.8 mm down the skirt); 0.914 thick (parts.py 0.91); the bends' inside fillets are the containment excess"
+   "model_change": "the carriage slot is square-ended (ft_model's) and 17 mm wide, its +y edge at yr - 7 (parts.py and ft_model: 12 wide, to yr - 12), so the bent carriage brackets (MK-08e, MK-28e) clear it by 1.65 mm, 1.3 at OSH Cut's R11.2 bend; the 1 mm lip between the slot and the skirt goes (the slot opens 2.8 mm down the skirt); 0.914 thick (parts.py 0.91); the bends' inside fillets are the containment excess"
   },
   {
    "pid": "MK-17b",

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-11 03:32 UTC",
+ "made": "2026-12-11 03:52 UTC",
  "source": "flat/flat_b.py",
  "vendor_data": "OSH Cut public API materials, read 2026-12-11 (rows in SHEETS)",
  "pieces": [
@@ -271,10 +271,10 @@
       0.79
      ],
      "dxf": "flat/out/dxf/MK-08a.dxf",
-     "step": "flat/out/step/MK-08a-shape.step",
-     "upload": "DXF + the bend table",
+     "step": "flat/out/step/MK-08a.step",
+     "upload": "STEP",
      "dfm_notes": [
-      "the STEP (<pid>-shape.step) is parts.py's shell for fit checks: plates without bend radii (MK-28a/b as touching plates, a vendor reads it as an assembly), not a sheet-metal model; order from the DXF and the bend table, or re-model it in a sheet-metal CAD for a STEP upload",
+      "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
       "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)",
       "the two M2 cord-clamp holes sit 3.0 above the lip's bend line (edge 1.8 from it, under the usual 2t + r = 2.4): watch for distortion; they set the flat cord clamp's M2 height (z 9)"
      ]
@@ -355,10 +355,11 @@
       0.79
      ],
      "dxf": "flat/out/dxf/MK-08b.dxf",
-     "step": "flat/out/step/MK-08b-shape.step",
-     "upload": "DXF + the bend table",
+     "step": "flat/out/step/MK-08b.step",
+     "upload": "STEP",
      "dfm_notes": [
-      "the STEP (<pid>-shape.step) is parts.py's shell for fit checks: plates without bend radii (MK-28a/b as touching plates, a vendor reads it as an assembly), not a sheet-metal model; order from the DXF and the bend table, or re-model it in a sheet-metal CAD for a STEP upload",
+      "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
+      "as folded, this wall's end flanges land at the same y as wall a's end walls (both +-(hw/2 + r .. hw/2 + r + t)): parts.py's flat patterns give both panels the hopper's inside length hw, so b's flanges cannot nest inside a's end walls. Shorten b's panel by 2t (1.6 mm) and move its rivet holes with it, or open a's end walls by 2t, before ordering",
       "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)"
      ]
     }
@@ -1477,10 +1478,10 @@
       0.79
      ],
      "dxf": "flat/out/dxf/MK-28a.dxf",
-     "step": "flat/out/step/MK-28a-shape.step",
-     "upload": "DXF + the bend table",
+     "step": "flat/out/step/MK-28a.step",
+     "upload": "STEP",
      "dfm_notes": [
-      "the STEP (<pid>-shape.step) is parts.py's shell for fit checks: plates without bend radii (MK-28a/b as touching plates, a vendor reads it as an assembly), not a sheet-metal model; order from the DXF and the bend table, or re-model it in a sheet-metal CAD for a STEP upload",
+      "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
       "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)"
      ]
     }
@@ -1560,10 +1561,11 @@
       0.79
      ],
      "dxf": "flat/out/dxf/MK-28b.dxf",
-     "step": "flat/out/step/MK-28b-shape.step",
-     "upload": "DXF + the bend table",
+     "step": "flat/out/step/MK-28b.step",
+     "upload": "STEP",
      "dfm_notes": [
-      "the STEP (<pid>-shape.step) is parts.py's shell for fit checks: plates without bend radii (MK-28a/b as touching plates, a vendor reads it as an assembly), not a sheet-metal model; order from the DXF and the bend table, or re-model it in a sheet-metal CAD for a STEP upload",
+      "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
+      "as folded, this wall's end flanges land at the same y as wall a's end walls (both +-(hw/2 + r .. hw/2 + r + t)): parts.py's flat patterns give both panels the hopper's inside length hw, so b's flanges cannot nest inside a's end walls. Shorten b's panel by 2t (1.6 mm) and move its rivet holes with it, or open a's end walls by 2t, before ordering",
       "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)"
      ]
     }

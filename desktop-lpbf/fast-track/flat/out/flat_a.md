@@ -1,6 +1,6 @@
 # Flat parts, worker A: 26 of FT-1's made pieces (#294)
 
-Made 2026-12-11 03:35 UTC by `flat/flat_a.py` (`/tmp/venv/bin/python desktop-lpbf/fast-track/flat/flat_a.py`; `--check` adds the
+Made 2026-12-11 04:14 UTC by `flat/flat_a.py` (`/tmp/venv/bin/python desktop-lpbf/fast-track/flat/flat_a.py`; `--check` adds the
 assembly checks). Each flat layer is drawn in its machined piece's part frame (fab/parts.py's `pos`), so containment is a
 boolean against parts.py's solid: *inside* means the flat version takes no space the machined piece did not (holes the
 piece already had excepted). Files: `out/dxf/<pid>.dxf` (cut geometry on layer 0 at the cut size: taps at the tap drill,
@@ -38,7 +38,7 @@ against them (hole sizes, walls, taps, c'sinks, bends, sheet size, one part per 
 | MK-19 | machined, simplified: the AS568-026 face groove (floor Ra 0.8) and the window seat (flat 0.02) stay milled; the outline, aperture and holes come laser-cut **Simplest:** from OSH Cut blanks (outline, aperture, 4 holes cut); both setups stay (face groove below, window seat above) but no longer profile or drill | OSH Cut | MK-19-blank: 6061 T6 0.375 in. x 3 | - | - | - | - | - | 2+0 -> 2+0 | inside |
 | MK-20a | flat: a disc with one tapped hole | OSH Cut | MK-20a: 6061 T6 0.188 in. | - | M6 x 1 | - | - | - | 0+2 -> 0+0 | inside |
 | MK-20c | stays machined: C-mount threads (1-32 UN, inside and outside) and the wedge faces at 1.67 / 3.39 / 2.34 deg: turned **Simplest:** already the minimum: the two C-mount threads face opposite ways (two chuckings) and the angles need the sine vise; one batch of three shares the lathe set-ups. A bought C-mount tilt adapter would replace them (not sourced here) | (shop) | - | - | - | - | - | - | 0+2 -> 0+2 | inside |
-| MK-12 | already sheet: already bent sheet; re-drawn as one bent solid for OSH Cut, with the carriage slot run on through the top/skirt bend (it ended 0.2 mm from it) | OSH Cut | MK-12: 304 0.036 in. | MK-12: 2 x 90 deg, r 0.9 | - | - | - | - | 0+0 -> 0+0 | 0.1 cm3 outside |
+| MK-12 | already sheet: already bent sheet; re-drawn as one bent solid for OSH Cut, with the carriage slot run on through the top/skirt bend (it ended 0.2 mm from it), square-ended and 17 mm wide so the bent carriage brackets clear it | OSH Cut | MK-12: 304 0.036 in. | MK-12: 2 x 90 deg, r 0.9 | - | - | - | - | 0+0 -> 0+0 | 0.1 cm3 outside |
 | MK-17b | already sheet: already bent sheet; re-drawn as one bent solid of uniform thickness for OSH Cut | OSH Cut | MK-17b: 5052 H32 0.08 in. | MK-17b: 2 x 90 deg, r 2.0 | - | - | - | - | 0+0 -> 0+0 | 0.1 cm3 outside |
 | MK-07 | stays machined: two AS568-112 rod-seal grooves (Parker gland, Ra 0.8) in a 12.95 throat and a face O-ring groove (Ra 0.4 face): lathe and mill **Simplest:** already the minimum: the top face (face seal, Ra 0.4) with its groove and the bottom face with the 4 c'bores are two mill setups, and the throat with its two internal grooves one 4-jaw chucking. A laser-cut 1/2 in. blank (outline, 4 x Ø5.5, a Ø10 pilot) would shorten them, not remove one | (shop) | - | - | - | - | - | - | 2+1 -> 2+1 | inside |
 

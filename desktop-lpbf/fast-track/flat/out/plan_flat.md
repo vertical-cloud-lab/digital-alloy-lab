@@ -1,4 +1,4 @@
-Vendor parts in hand on working day 3 (OSH Cut, the FT-1 flat set in one cart, Priority Rush (Ships in 2 business days (Dec 14), $2021.31): 2 working days to ship, +1 in transit).
+Vendor parts in hand on working day 3 (OSH Cut, the FT-1 flat set in one cart, Priority Rush (Ships in 2 business days (Dec 14), $2285.82): 2 working days to ship, +1 in transit).
 
 | Hours | People | FT-1's pieces done, working day: machined -> **flat** | FT-0 first tracks, weeks (early / late end): machined -> **flat** | FT-1 first coupons, weeks (early / late end): machined -> **flat** |
 |---|---:|---|---|---|
@@ -12,11 +12,11 @@ Vendor parts in hand on working day 3 (OSH Cut, the FT-1 flat set in one cart, P
 | high | 2 | 15.9 -> **7.2** | 3.2 / 4.6 -> **1.8 / 4.6** | 4.6 / 6.6 -> **3.0 / 6.6** |
 | high | 3 | 10.8 -> **5.0** | 2.3 / 4.6 -> **1.8 / 4.6** | 3.5 / 6.6 -> **2.8 / 6.6** |
 
-With OSH Cut's Expedited option instead (OSH Cut, the FT-1 flat set in one cart, Expedited (Ships in 3 business days (Dec 15), $1881.94): 3 working days to ship, +1 in transit): FT-1 first coupons, weeks (early / late end), expected hours, 1 / 2 / 3 people: 3.4 / 6.6; 2.9 / 6.6; 2.9 / 6.6.
+With OSH Cut's Expedited option instead (OSH Cut, the FT-1 flat set in one cart, Expedited (Ships in 3 business days (Dec 15), $2128.08): 3 working days to ship, +1 in transit): FT-1 first coupons, weeks (early / late end), expected hours, 1 / 2 / 3 people: 3.4 / 6.6; 2.9 / 6.6; 2.9 / 6.6.
 
-With OSH Cut's Standard option instead (OSH Cut, the FT-1 flat set in one cart, Standard (Ships in 4 business days (Dec 16), $1394.03): 4 working days to ship, +1 in transit): FT-1 first coupons, weeks (early / late end), expected hours, 1 / 2 / 3 people: 3.4 / 6.6; 3.1 / 6.6; 3.1 / 6.6.
+With OSH Cut's Standard option instead (OSH Cut, the FT-1 flat set in one cart, Standard (Ships in 4 business days (Dec 16), $1576.44): 4 working days to ship, +1 in transit): FT-1 first coupons, weeks (early / late end), expected hours, 1 / 2 / 3 people: 3.4 / 6.6; 3.1 / 6.6; 3.1 / 6.6.
 
-With OSH Cut's Standby option instead (OSH Cut's fastest option for the slowest of 17 flat pieces: 13 working days to ship, +1 in transit): FT-1 first coupons, weeks (early / late end), expected hours, 1 / 2 / 3 people: 5.0 / 7.0; 4.9 / 6.9; 4.9 / 6.9.
+With OSH Cut's Standby option instead (OSH Cut's fastest option for the slowest of 22 flat pieces: 13 working days to ship, +1 in transit): FT-1 first coupons, weeks (early / late end), expected hours, 1 / 2 / 3 people: 5.0 / 7.0; 4.9 / 6.9; 4.9 / 6.9.
 
 Critical path to FT-1's first coupons (flat, expected hours):
 
