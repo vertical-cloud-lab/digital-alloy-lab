@@ -1,7 +1,7 @@
 # FT-1's laser: a replacement for L1, and a re-check of every listed part (2026-12-11)
 
 Asked for in [PR 294, comment 7625374645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7625374645).
-All reads are from 2026-12-11, 15:31–16:05 UTC (later reads are marked). They went through the lab Pi rig from
+All reads are from 2026-12-11, 15:31–16:30 UTC. They went through the lab Pi rig from
 `CLAUDE.md`: headed Chrome on the runner, its traffic tunnelled through a lab Pi, and `rig.sh check` showed the exit
 network as **AS6510, Brigham Young University**. Pages were opened, read and scrolled with ordinary navigation, clicks and
 typing. Nothing was signed in to, bid on, offered on, messaged, added to a cart or bought. When a site showed a bot check,
@@ -16,7 +16,8 @@ A separate run records that decision and adds the PRC candidates in `2026-12-11-
 
 1. **L1's own unit may still be for sale.** On eBay, L1 ended on Dec 6 because "the item is no longer available". At
    15:37 UTC OCO Industrial's own store still showed the same unit (SKU M6860) as **"1 in stock · ready to ship" at
-   $2,099.99**, with a 30-day guarantee from delivery. Aucto, which carries OCO's stock, showed the same.
+   $2,099.99**, with a 30-day guarantee from delivery (unchanged when I read it again at 16:24). Aucto, which carries
+   OCO's stock, showed the same.
    **Phone OCO first.** `process/` and `control/` were worked out for this unit, and it costs a sixth of the next good
    option.
 2. **If it's gone, the best fit is Laser Resale's IPG YLR-500-AC-Y11** (item 7622; made 2018; $14,000; San Francisco
@@ -103,8 +104,8 @@ Prices are the asking prices as read. "OBO" means "or Best Offer".
 | 2 | **IPG YLR-500-AC-Y11**, made 2018, "very good condition"; 6U rack, internal pulse generator (1 Hz–5 kHz) | **$14,000** (new price given as $29,310) | San Francisco area. [Laser Resale item 7622](https://www.laserresale.com/?fa=app.view&it=7622), a broker listing since at least 2009 | "Output beam fiber optic cable with beam delivery", **HLC-8 connector** | **air**; 100–240 V, 1.6 kW (maker's spec, via GoPhotonics) | of the page's "included extras", only "Demonstratable" is ticked: no warranty, and returns aren't stated | **10** | **a collimator that takes the HLC-8 plug**, with a 5 mm beam (IPG makes them; no price read). **Control wiring**: the YLR-AC's interface connector replaces the EOS unit's separate INTERLOCK, MODULATION and ANALOG connectors; `hw/ipg.py`'s RS-232 commands are common to the YLR family, but check them on arrival (`control/README.md` §5). Cap the power at 400 W in `ftctl`. 50 kg, 6U: bench space. No chiller, no circuit C | 15:39 |
 | 3 | **IPG YLR-400-SM-EOS**, label: Made in Germany, Apr 2016, 1/N/PE 200–240 VAC 10 A; connectors INTERLOCK, MODULATION, RS-232, ANALOG CONTROL; water in/out, 3.5 bar | **$3,995 OBO** | Houston TX, freight. [eBay 387576560381](https://www.ebay.com/itm/387576560381); seller texasmetalworking, 26,196 ratings, 100 %, on eBay since 1999; "removed working from a large shop" | **no fiber in the photos** | water; 200–240 V 10 A (label) | 14-day returns, buyer pays return shipping | **8** | if its fiber is intact: none beyond L1's, since it is the same model with the same connectors. If the fiber is cut: IPG has to fit a new fiber and collimator (price and lead time unknown) | 15:54 |
 | 4 | **IPG YLR-500-AC**, "power on tested, not functional tested. selling as it is"; origin given as United States | **$4,999.90** + about $1,950 shipping (C$2,812) + import duties | Seoul, South Korea. [eBay 226548728754](https://www.ebay.com/itm/226548728754); IndustrialPartsShop, 10,790 ratings, 100 %, since 2012 | not checked | air; 100–240 V, 1.6 kW (maker's spec) | no returns | **7** | as rank 2: HLC-8 or other collimator (ask), control wiring | 15:43 |
-| 5 | **SPI SP-400C-W-S6-A-A** ("400 W redPOWER HS"), made Oct 2010, refurbished by SPI in 2012, **< 10 h**, unused since | **$19,950** (new price given as $37,000) | Minneapolis. [Laser Resale item 5974](https://www.laserresale.com/?fa=app.view&it=5974) | not stated ("key and original box") | water; not read | the page's "about 6 months of warranty left" dates from 2012 | **7** | **an SPI backend for `ftctl`**: SPI's interface and serial commands are not IPG's. Control wiring to SPI's interface connector. Chiller | 15:38 |
-| 6 | **IPG YLR-500-WC**, "Industrial Optical Ethernet Interface"; no label in the photos | **$1,300 OBO** | Vallejo CA. [eBay 397901546949](https://www.ebay.com/itm/397901546949); a seller with 86 ratings, 100 %, on eBay since 2016 | fiber leaves the back panel; end not shown | water; not read | no returns | **6** | collimator unknown; control wiring to the YLR's interface connector; chiller | 15:54 |
+| 5 | **IPG YLR-500-WC**, "Industrial Optical Ethernet Interface"; no label in the photos | **$1,300 OBO** | Vallejo CA. [eBay 397901546949](https://www.ebay.com/itm/397901546949); a seller with 86 ratings, 100 %, on eBay since 2016 | fiber leaves the back panel; end not shown | water; not read | no returns | **6** | collimator unknown; control wiring to the YLR's interface connector; chiller | 15:54 |
+| 6 | **SPI SP-400C-W-S6-A-A** ("400 W redPOWER HS"), made Oct 2010, refurbished by SPI in 2012, **< 10 h**, unused since | **$19,950** (new price given as $37,000) | Minneapolis. [Laser Resale item 5974](https://www.laserresale.com/?fa=app.view&it=5974) | not stated ("key and original box") | water; not read | no warranty ticked under the page's included extras (only "Demonstratable"); the text's "about 6 months of warranty left" dates from 2012 | **6** | **an SPI backend for `ftctl`**: SPI's interface and serial commands are not IPG's. Control wiring to SPI's interface connector. Chiller | 15:38 |
 | 7 | **IPG YLR-400-WC**, three units: 2020 ([eBay 366807456317](https://www.ebay.com/itm/366807456317): label Made in Germany, Mar 2020, 200–240 VAC 1-phase, 1,600 VA; laser label "max average output power 500 W CW"), [366807457643](https://www.ebay.com/itm/366807457643) and [366807460019](https://www.ebay.com/itm/366807460019) (2017 and 2019 in earlier titles). The 2020 listing's item specifics say "Country of Origin: China", but its label reads Made in Germany | **$4,500 OBO each** | Springfield TN, freight or local pickup. LamonSurplusEquipment, 78 ratings, 100 %, on eBay since Aug 2025 | yellow armored fiber attached, ending in a capped cylindrical head (ask for its part number) | water; 200–240 V 1-phase, 1,600 VA (label; about 7.7 A at 208 V) | no returns | **5** | collimator unknown; control wiring to the YLR's interface connector; chiller. With a power-on video it would score 7 | 15:49 |
 
 Screenshots of the top three listings, cropped to the listing:
@@ -138,6 +139,10 @@ the serial number).
 | IPG YLR-300-AC (Seoul, IndustrialPartsShop) | $2,999.90 | 300 W | 15:43 |
 | IPG YLR-200-SM-EOS (Sharjah, UAE) | $9,500 OBO | 200 W | 15:45 |
 | nLIGHT 500 W CW fiber laser, new (Laser Lab Source) | not listed | 1080 nm, and there is no price to rank | 15:39 |
+| SPI SP-500C-0002-001, 2013, "New or Like New", **< 2 h** ("startup and verification only"), 10 m cable with an SPI QBH connector, water-cooled, 220 VAC 1-phase, Texas ([Laser Resale 7064](https://www.laserresale.com/?fa=app.view&it=7064)) | $17,500 (new price given as $46,600) | beam quality not stated, and a QBH connector usually means a multimode fiber; ask. If it is single-mode it scores 7: no warranty is ticked, and it needs a collimator | 16:23 |
+| SPI SP-500C-W-RS-K-06-LKQ, July 2016, 45 h, water-cooled, 220 VAC 1-phase, Czech Republic ([Laser Resale 7027](https://www.laserresale.com/?fa=app.view&it=7027)) | $19,900 | beam quality not stated; in the EU; over the cost bands | 16:23 |
+| TRUMPF TruFiber 500, 2016, 330 kg, Zielona Góra, Poland ([used-machines.com A234-12365](https://www.used-machines.com/trumpf-trufiber+500/gm-234-12365)) | €11,500 ONO plus VAT | beam quality not stated; TRUMPF's single-mode 500 W model is the TruFiber 500 P, and this listing doesn't say P | 16:23 |
+| JK Lasers JK400FL (400 W, GSI/JK, later SPI/TRUMPF): SemiStar's page; a Troostwijk auction lot | no price ("contact us"); the auction lot returns 404 | nothing to rank | 16:24 |
 
 **Fallbacks.** L1b, the YLR-200-SM-EOS backup (200 W), is still listed at $2,450 (§5). A new IPG unit is the slowest
 route; I read no quote today.
@@ -175,7 +180,7 @@ pages showed them. "Same" means the same as the row's previous read.
 | L8 | Edmund window | the row's URL is Edmund's home page, so there's no listing to re-read | - | 15:33 |
 | L8b | Edmund Ø100 × 5 mm window (UK site) | £724.00 each (1–5) | same | 15:33 |
 | L9 | EKSMA 990-0820 beam dump | $376, "Out of stock" | same | 15:33 |
-| C1 | Dell Pro Tower QCT1250 (the "Dell tower"; named on PR 364's branch, no URL) | not read in this pass | - | - |
+| C1 | Dell Pro Tower QCT1250 (the "Dell tower"; named on PR 364's branch) | [dell.com](https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250): "Dell Price $1,010.00" (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD), "Get it free by Wednesday, Jan 6" to 84601; Core i7-14700, 32 GB, 1 TB at $2,482.00 by Dec 16. The Pro Tower has "three PCIe slots" | first read; $10 over the row's $1,000 high | 16:23 |
 | C3 | MCC 134 and MCC 118/128 HATs, Digilent | MCC 134 $153.00; MCC 118/128 $102.00–199.00; stock not shown | same | 15:33 |
 | C4, C5, S5, S6, MON1 | DigiKey parts | not read: DigiKey showed a Cloudflare check (§8) | - | 15:34 |
 | M1, M1b, M1c, M1d, M2 | Zaber stages | $3,213 / $2,923 / $2,871 / $3,004 / $3,025, "Lead Time: 1-5 Days". Banner: "Due to holidays, Zaber's lead times may be longer than advertised until Jan 4, 2027" | same | 15:34–15:35 |
@@ -249,8 +254,8 @@ Type F receptacle) may be unused, because the heat exchanger plugs into the atom
 |---|---|---|---|
 | YLR-400-SM-EOS (ranks 1 and 3) | 1/N/PE 200–240 V, 10 A; IEC inlet | **circuit A**: 208/240 V two-pole, 15 A, breaker ≤ 20 A. If 1PA-3,5 is free, it could serve once Facilities confirms its breaker and fits a receptacle that matches the laser's cord (`cb154-facility.md` option 1) | B (120 V 20 A, the rest of the machine). C (120 V 15–20 A) for the chiller, since this model looks water-cooled |
 | YLR-500-AC (ranks 2 and 4) | 100–240 V, 1.6 kW | circuit A at 208/240 V (about 8 A), **or** a dedicated 120 V 20 A circuit (about 13–14 A; within the 16 A continuous limit) like the NEMA 5-20 circuits R4939 planned, if one is free | B only. Air-cooled: no chiller, no C |
-| SPI SP-400C (rank 5) | not read | ask | B and C (water-cooled) |
-| YLR-500-WC, YLR-400-WC (ranks 6 and 7) | 200–240 V 1-phase, 1,600 VA (YLR-400-WC label) | circuit A (about 7.7 A at 208 V) | B and C (water-cooled) |
+| SPI SP-400C (rank 6) | not read | ask | B and C (water-cooled) |
+| YLR-500-WC, YLR-400-WC (ranks 5 and 7) | 200–240 V 1-phase, 1,600 VA (YLR-400-WC label) | circuit A (about 7.7 A at 208 V) | B and C (water-cooled) |
 | YLR-400-AC (the sold reference in §4) | 100–240 V, 1.3 kW | circuit A, or a 120 V 15–20 A circuit | B only |
 
 `day0/README.md` §3 now has a short note pointing here. Measure the 1PA-3,5 receptacle and the wall space next to it
@@ -277,6 +282,9 @@ before ordering either the laser or the circuit.
 3. Hours, a video at full power into a power meter, and photos of the label and the rear interface.
 4. Country of manufacture (label), and the interface (analog, modulation, interlock, RS-232 or Ethernet).
 5. Crated freight to 84602, and the best price for a quick sale.
+
+**Laser Resale, item 7064 (SPI SP-500C-0002-001, not ranked):** is it the single-mode version (M², fiber core)? What
+does its QBH connector need on the head side, and is any warranty possible?
 
 **texasmetalworking, eBay 387576560381 (rank 3):**
 1. Is the delivery fiber still attached? None shows in the photos. If it was cut, where?
@@ -328,6 +336,10 @@ written on it.
   - nLIGHT 500 W;
   - `site:ebay.com` for YLR-400, YLR-500 and redPOWER.
 - 24 eBay searches, about 40 eBay item pages.
+- Second pass (16:20–16:30): 14 more Google and Bing searches (TRUMPF TruFiber, Coherent, nLIGHT, JK400FL, SPI
+  SP-500C, Exapro, `site:laserresale.com`, `site:ebay.com`), 5 eBay searches (JK400FL, TruFiber, SP-500C, single-mode
+  400 W and 500 W), and Laser Resale's fiber-laser index (page 1 of 2). No new 400–500 W single-mode unit was listed
+  with a price.
 - 4 LabX searches. Page 1 of each had no 400–500 W single-mode fiber laser; only page 1 was read ("fiber laser" has 174 results).
 - OCO Industrial, Aucto, Equipt, Surplus Record, Machinio, Artisan, Bid on Equipment, GovDeals, AllSurplus, Laser
   Resale, Laser Lab Source and Resell CNC.
