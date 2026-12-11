@@ -616,6 +616,109 @@ def mcm_78595A5():
 
 
 # ==================================================================================================
+# The supply's hose adapters and hoses (#363 child 3): McMaster-Carr parts whose STEP files were read (grade A)
+# ==================================================================================================
+src("hose_adapters", vendor="McMaster-Carr", pn="79215A713 (CGA 022 B-size 9/16-18 male x 3/8 NPT male) in 50785K66 "
+    "(1/2 NPT male x 3/8 NPT female hex bushing) at FT-1's RMC-104; 7919A26 (CGA 032 5/8-18 female x 1/4 NPT female) "
+    "at FT-0's and FT-1V's panel inlet", grade="A", read="2026-12-11", url="https://www.mcmaster.com/7919A26/",
+    price="$7-11 each (McMaster, 2026-12-11)",
+    dims="STEP (fetched 2026-12-11), each rebuilt from primitives at the measured stations (gv_verify.py): 79215A713 "
+         "33.34 long: 3/8 NPT 14.7 long (Ø16.3-17.1 tapered), 11/16 in. hex 6.4, Ø12.1 neck 3.2, 9/16-18 male 9.1, bore "
+         "Ø7.0; 50785K66 20.24 long: 1/2 NPT 14.4 (Ø18.9-21.0), 7/8 in. hex 5.8, 3/8 NPT female through it; 7919A26 "
+         "35.18 long: Ø18.42 body, 3/4 in. hex 9.0 mid-length, 1/4 NPT female one end, 5/8-18 female 12.4 deep the "
+         "other. The old class parts (a 1/4 FNPT coupling and a 5/8-18 male adapter) are gone: the 78595A5's hose ends "
+         "are male, so a female adapter takes them", license="McMaster-Carr's CAD: not redistributed (fetch_vendor.py)")
+
+
+def mcm_79215A713():
+    """McMaster's frame: the axis z; the 3/8 NPT male end's tip at z -16.67 ('npt', facing -z), the CGA 022 (B-size
+    9/16-18 RH) male end's tip at z +16.67 ('hose', facing +z)."""
+    s = fuse([cone(8.16, 8.57, (0, 0, -16.67), (0, 0, 1), 14.7), hex_prism(17.46, 6.4, (0, 0, -1.97), (0, 0, 1),
+                                                                            chamfer=False, rot=30),
+              cyl(6.07, (0, 0, 4.4), (0, 0, 1), 3.3), cyl(7.14, (0, 0, 7.6), (0, 0, 1), 9.07)])
+    s = s.cut(cyl(3.49, (0, 0, -17.0), (0, 0, 1), 34.0))
+    return GP("mcm_79215A713", {"adapter": s}, {"adapter": BRASS},
+              {"npt": Port((0, 0, -16.67), (0, 0, -1), "npt_m", 0.375),
+               "hose": Port((0, 0, 16.67), (0, 0, 1), "9/16-18_m", 0.5625)},
+              [Hex("hex (11/16 in.)", (0, 0, 1.23), (0, 0, 1), 17.46, 6.4)])
+
+
+def mcm_50785K66():
+    """McMaster's frame: the axis z; the 1/2 NPT male end's tip at z -10.12 ('npt', facing -z), the 3/8 NPT female
+    port's face at z +10.12 ('f', facing +z)."""
+    s = fuse([cone(9.45, 10.5, (0, 0, -10.12), (0, 0, 1), 14.4), hex_prism(22.22, 5.84, (0, 0, 4.28), (0, 0, 1),
+                                                                            chamfer=False, rot=30)])
+    s = s.cut(cyl(7.25, (0, 0, -10.2), (0, 0, 1), 11.0)).cut(cone(7.3, 8.6, (0, 0, 0.2), (0, 0, 1), 10.0))
+    return GP("mcm_50785K66", {"bushing": s}, {"bushing": BRASS},
+              {"npt": Port((0, 0, -10.12), (0, 0, -1), "npt_m", 0.5), "f": Port((0, 0, 10.12), (0, 0, 1), "npt_f", 0.375)},
+              [Hex("hex (7/8 in.)", (0, 0, 7.2), (0, 0, 1), 22.22, 5.84)])
+
+
+def mcm_7919A26():
+    """McMaster's frame: the axis x; the 1/4 NPT female port's face at x -17.59 ('npt', facing -x), the CGA 032 (5/8-18
+    RH) female port toward +x: 'hose' is where a male nut's tip lands, 8 mm in from the face at x +17.59."""
+    s = fuse([cyl(9.21, (-17.59, 0, 0), (1, 0, 0), 35.18), hex_prism(19.05, 9.0, (-4.6, 0, 0), (1, 0, 0), chamfer=False)])
+    s = s.cut(cone(6.85, 5.6, (-17.6, 0, 0), (1, 0, 0), 11.0)).cut(cyl(5.14, (-6.7, 0, 0), (1, 0, 0), 6.0)) \
+        .cut(cyl(3.37, (-1.0, 0, 0), (1, 0, 0), 4.0)).cut(cone(3.84, 6.53, (3.0, 0, 0), (1, 0, 0), 2.2)) \
+        .cut(cyl(7.5, (5.15, 0, 0), (1, 0, 0), 12.5))
+    return GP("mcm_7919A26", {"adapter": s}, {"adapter": BRASS},
+              {"npt": Port((-17.59, 0, 0), (-1, 0, 0), "npt_f", 0.25), "hose": Port((9.59, 0, 0), (1, 0, 0), "5/8-18_f", 0.625)},
+              [Hex("hex (3/4 in.)", (-0.1, 0, 0), (1, 0, 0), 19.05, 9.0)])
+
+
+src("supply_hose", vendor="McMaster-Carr", pn="7915A3 (FT-1: welding-gas hose, EPDM, 1/4 in. ID, 9/16 in. OD, 9/16-18 "
+    "female brass nuts both ends, 12-1/2 ft); the 10 ft hose that ships with 78595A5 (FT-0, FT-1V: 3/16 in. ID, 5/8-18 "
+    "male nuts)", grade="A", read="2026-12-11", url="https://www.mcmaster.com/7915A3/",
+    price="$24.58 (7915A3, 12-1/2 ft); the 78595A5's hose comes with it",
+    dims="7915A3 STEP (7915A32, a 382 long stub of the hose): hose Ø14.28; each end a Ø15.6 x 23.6 crimp ferrule with "
+         "a Ø18.1 bead, then the nut: 11/16 in. hex (17.14 across the drawn flats) 12.0 long, 9/16-18 female 5.8 deep "
+         "to the nipple's seat, 15.0 from the ferrule to the nut's face. Length 3810 (12-1/2 ft) end to end; ARPM IP-7, "
+         "200 psi; McMaster doesn't rate its bend radius (55 assumed least, 3.9 x OD; laid at 55). 78595A5's hose "
+         "(that file's solids): Ø10.35 (3/16 in. bore), 3048 (10 ft) end to end, each end a Ø12.56 x 58.4 ferrule and "
+         "an 11/16 in. hex nut 13.5 long with a 5/8-18 male thread 8.7 long, laid at 50 (45 assumed least). "
+         "Both hoses are longer than their runs: FT-1's jogs out on the floor, FT-0's hangs in a U (drawn)", license="McMaster-Carr's CAD: not redistributed (fetch_vendor.py)")
+
+
+def mcm_7915A3_end():
+    """One end of 7915A3: the nut's face at x +190.98 in McMaster's stub frame, moved so that the 9/16-18 male tip's seat
+    is at the origin: 'tip' at x 0 facing +x (the nut toward +x, 5.8 deep), the hose leaving at x -32.8 ('hose',
+    facing -x)."""
+    x0 = 185.18                                                        # the seat (McMaster's frame)
+    fer = fuse([cyl(7.78, (152.4 - x0, 0, 0), (1, 0, 0), 15.6), cone(7.78, 9.04, (168.0 - x0, 0, 0), (1, 0, 0), 3.9),
+                cone(9.04, 7.96, (171.9 - x0, 0, 0), (1, 0, 0), 4.07)])
+    nut = fuse([cyl(8.56, (175.97 - x0, 0, 0), (1, 0, 0), 1.8), hex_prism(17.14, 12.0, (177.77 - x0, 0, 0), (1, 0, 0),
+                                                                           chamfer=False),
+                cyl(8.56, (189.77 - x0, 0, 0), (1, 0, 0), 1.21)]).cut(cyl(7.14, (0, 0, 0), (1, 0, 0), 6.0))
+    nip = cone(5.79, 3.48, (180.7 - x0, 0, 0), (1, 0, 0), 4.0).fuse(cyl(3.2, (175.97 - x0, 0, 0), (1, 0, 0), 4.8)) \
+        .cut(cyl(1.9, (175.0 - x0, 0, 0), (1, 0, 0), 11.0))
+    fer = fer.cut(cyl(7.14, (152.3 - x0, 0, 0), (1, 0, 0), 23.0))
+    b = {"ferrule": fer, "nut": nut.fuse(nip)}
+    return GP("mcm_7915A3_end", b, {"ferrule": BRASS, "nut": BRASS},
+              {"tip": Port((0, 0, 0), (1, 0, 0), "9/16-18_f", 0.5625), "hose": Port((152.4 - x0, 0, 0), (-1, 0, 0), "hose", 14.28)},
+              [Hex("hose nut (11/16 in.)", (183.77 - x0, 0, 0), (1, 0, 0), 17.14, 12.0)])
+
+
+def mcm_7915A3_stub():
+    """McMaster's 7915A32 stub as drawn here (for gv_verify.py): a 349.6 hose between two ends, frame centered."""
+    h = cyl(7.14, (-174.8, 0, 0), (1, 0, 0), 349.6).cut(cyl(3.175, (-175.0, 0, 0), (1, 0, 0), 350.0))   # 1/4 in. bore
+    e = mcm_7915A3_end()
+    a = e.placed((185.18, 0, 0))
+    b = e.placed((-185.18, 0, 0), xdir=(-1, 0, 0), zdir=(0, 0, -1))
+    return GP("mcm_7915A3_stub", {"hose": h, "a": fuse(list(a.bodies.values())), "b": fuse(list(b.bodies.values()))}, {})
+
+
+def mcm_78595A5_hose_end():
+    """One end of the 78595A5's hose: the 5/8-18 male thread's tip at the origin ('tip', facing +x), the thread 8.7 long,
+    the 11/16 in. hex 13.5, the ferrule 58.4 behind it; the hose leaves at x -80.6 ('hose', facing -x)."""
+    thr = cyl(7.94, (-8.7, 0, 0), (1, 0, 0), 8.7).cut(cyl(2.4, (-9.0, 0, 0), (1, 0, 0), 10.0))
+    hx = hex_prism(17.46, 13.5, (-22.2, 0, 0), (1, 0, 0), chamfer=True, rot=30)
+    fer = cyl(6.28, (-80.6, 0, 0), (1, 0, 0), 58.4)
+    return GP("mcm_78595A5_hose_end", {"nut": fuse([thr, hx]), "ferrule": fer}, {"nut": BRASS, "ferrule": SS},
+              {"tip": Port((0, 0, 0), (1, 0, 0), "5/8-18_m", 0.625), "hose": Port((-80.6, 0, 0), (-1, 0, 0), "hose", 10.35)},
+              [Hex("hose nut (11/16 in.)", (-15.45, 0, 0), (1, 0, 0), 17.46, 13.5)])
+
+
+# ==================================================================================================
 # Argon cylinder, size 300 (Airgas AR 300 class), with a CGA 580 valve and its screw-on cap (G2, G2b)
 # ==================================================================================================
 src("cylinder_300", vendor="Airgas (or the local supplier)", pn="AR 300 (size 300, DOT 3AA2400)", grade="B",
@@ -625,12 +728,21 @@ src("cylinder_300", vendor="Airgas (or the local supplier)", pn="AR 300 (size 30
          "(Airgas page and its specialty-gas cylinder table). Shoulder, neck ring and base shape: not published, "
          "assumed (grade D for those): ellipsoidal shoulder 120 tall, neck ring Ø80 x 45 with the 3-1/8 in. cap "
          "thread", license="no CAD exists")
-src("cga580_valve", vendor="Sherwood GSV / Cavagna CBA 580 class", pn="CGA 580 cylinder valve", grade="D", read="2026-12-10",
-    url="https://sherwoodvalve.com/wp-content/uploads/compressed-gas-gsv-series-cylinders-datasheet_b.pdf",
+src("cga580_valve", vendor="Sherwood Valve", pn="GSV58061 (GSV series, CGA 580 outlet, 3/4-14 NGT inlet, frangible-disc "
+    "PRD; a class: Airgas fits Sherwood, Cavagna or Rotarex valves)", grade="B", read="2026-12-11",
+    url="https://sherwoodvalve.com/wp-content/uploads/GSV-STANDARD-CYLINDER-VALVE-JULY-2024.pdf",
     price="with the rental",
-    dims="threads only are published: outlet 0.965-14 NGO-RH-INT, inlet 3/4-14 NGT (Sherwood, Cavagna, CGA); body "
-         "100 tall above the neck, outlet axis 48 above the neck face, handwheel Ø60 x 20 assumed; must fit under the "
-         "152 mm cap. Measure the delivered cylinder", license="no CAD")
+    dims="GSV & GSHV Series sheet (SWD0724) p. 2, GSV58061-XX drawing: 104.1 from the inlet's end to the handwheel's "
+         "top, outlet axis 47.5 and PRD axis 38.3 above the inlet's end, outlet face 33.8 and PRD end 34.3 from the "
+         "valve's axis; outlet 0.965-14 NGO RH internal, inlet 3/4-14 NGT (p. 1 table and the part-number matrix). "
+         "Scaled from the same drawing at 8.95 px/mm, the scale its 34.3, 33.8, 47.5 and 38.3 dimensions agree on to "
+         "0.8 % (C for these): outlet boss Ø30.5, thread 15.6 deep; inlet thread 27.6 long; body 24.4 across the "
+         "outlet's plane (28 the other way, from the photo); bonnet collar Ø27.4 x 18.4, stem housing Ø20.3; "
+         "handwheel Ø56.8 x 12.6, six lobes (photo). The drawing's handwheel top sits at 97.5 by that scale against "
+         "the labeled 104.1: drawn at 104.1, the stem housing taking the 6.6. The valve sits 13.9 down in the neck "
+         "(3/4 NGT made up L1 + about 3 turns, as npt_engage(0.75) here; a cylinder valve is torqued further: +0/-5), "
+         "so the outlet axis is 33.6 above the neck ring and the handwheel's top 90.2: inside the cap's Ø81 bore with "
+         "3.4 to spare radially at the outlet face's corners and 29 under its top", license="maker's sheet (dimensions are facts); no CAD")
 
 
 def cylinder_300(cap=False):
@@ -643,26 +755,39 @@ def cylinder_300(cap=False):
         a = k / 8 * math.pi / 2
         pts.append((max(42.0, R * math.cos(a)), H - sh + (sh - 45) * math.sin(a)))
     pts += [(40.0, H - 45), (40.0, H), (0, H)]
-    body = G.revolve(pts)
+    body = G.revolve(pts).cut(cyl(13.4, (0, 0, H - NPT[0.75][1]), (0, 0, 1), NPT[0.75][1] + 0.1))   # 3/4 NGT bore
     b = {"cylinder": body}
-    zv = H
-    valve = fuse([cyl(19.0, (0, 0, zv), (0, 0, 1), 100.0), cyl(16.0, (0, 0, zv + 48.0), (1, 0, 0), 40.0),
-                  hex_prism(30.0, 14.0, (36.0, 0, zv + 48.0), (1, 0, 0)), cyl(11.0, (0, 0, zv + 48.0), (-1, 0, 0), 30.0),
-                  hex_prism(22.0, 8.0, (-30.0, 0, zv + 48.0), (-1, 0, 0)), cyl(6.0, (0, 0, zv + 100.0), (0, 0, 1), 12.0)])
-    valve = valve.cut(cyl(12.3, (50.0 + 0.01, 0, zv + 48.0), (-1, 0, 0), 14.0))   # 0.965 in. female outlet, 14 deep
-    b["valve"] = valve
-    hw = fuse([cyl(30.0, (0, 0, zv + 112.0), (0, 0, 1), 6.0), cyl(12.0, (0, 0, zv + 106.0), (0, 0, 1), 20.0)])
-    for k in range(8):                                           # the handwheel's grip lobes
-        a = k * math.pi / 4
-        hw = hw.fuse(cyl(4.0, (27.0 * math.cos(a), 27.0 * math.sin(a), zv + 108.0), (0, 0, 1), 12.0))
-    b["handwheel"] = hw
+    zi = H - NPT[0.75][1]                       # the valve's inlet end in the neck: 3/4 NGT made up L1 + ~3 turns
+    b.update(gsv58061(zi))
     if cap:
         b["cap"] = G.revolve([(0, H - 30), (47.5, H - 30), (47.5, H + 122.0), (40.0, H + 130.0), (0, H + 130.0)]).cut(
             cyl(40.5, (0, 0, H - 31), (0, 0, 1), 150.0))
     b["label_band"] = G.revolve([(R, 900.0), (R + 0.6, 900.0), (R + 0.6, 1100.0), (R, 1100.0)])
     colors = dict(cylinder=CYL_GRAY, valve=BRASS, handwheel=ALU, cap=DARK, label_band=WHITE)
-    ports = {"outlet": Port((50.0, 0, zv + 48.0), (1, 0, 0), "cga580_f", 0.965)}
-    return GP("cylinder_300", b, colors, ports, [Hex("valve outlet boss", (43.0, 0, zv + 48.0), (1, 0, 0), 30.0, 14.0)])
+    ports = {"outlet": Port((33.8, 0, zi + 47.5), (1, 0, 0), "cga580_f", 0.965)}
+    return GP("cylinder_300", b, colors, ports, [])
+
+
+def gsv58061(zi):
+    """Sherwood GSV58061 on the cylinder's axis (z), its inlet's end at z zi, the CGA 580 outlet toward +x and the PRD
+    toward -x (the sheet's drawing): bodies 'valve' and 'handwheel'."""
+    zo, zp = zi + 47.5, zi + 38.3
+    thread = cone(12.5, 13.36, (0, 0, zi), (0, 0, 1), 27.6)                # 3/4-14 NGT, 1:16 on the diameter
+    body = rbox(-12.2, 12.2, -14.0, 14.0, zi + 27.6, zi + 63.7, 3.0)
+    prd_boss = cyl(9.6, (-11.0, 0, zp), (-1, 0, 0), 10.2)
+    prd = hex_prism(15.1, 13.1, (-21.2, 0, zp), (-1, 0, 0), rot=30).cut(cyl(2.0, (-34.4, 0, zp), (1, 0, 0), 6.0))
+    neck = cone(10.0, 15.25, (11.0, 0, zo), (1, 0, 0), 7.0)
+    boss = cyl(15.25, (18.0, 0, zo), (1, 0, 0), 15.8)
+    collar = cyl(13.7, (0, 0, zi + 63.7), (0, 0, 1), 18.4)
+    stem = cyl(10.15, (0, 0, zi + 82.1), (0, 0, 1), 9.4)
+    valve = fuse([thread, body, prd_boss, prd, neck, boss, collar, stem])
+    valve = valve.cut(cyl(12.25, (33.81, 0, zo), (-1, 0, 0), 15.6))      # 0.965-14 NGO internal, 15.6 deep
+    valve = valve.cut(cyl(3.0, (0, 0, zi - 0.01), (0, 0, 1), 40.0))       # the inlet's bore
+    hw = fuse([cyl(21.0, (0, 0, zi + 91.5), (0, 0, 1), 12.6)] +
+              [cyl(7.5, (21.0 * math.cos(k * math.pi / 3), 21.0 * math.sin(k * math.pi / 3), zi + 91.5), (0, 0, 1), 12.6)
+               for k in range(6)])
+    hw = hw.cut(cyl(15.0, (0, 0, zi + 101.1), (0, 0, 1), 3.1)).fuse(cyl(5.0, (0, 0, zi + 91.5), (0, 0, 1), 12.6))
+    return {"valve": valve, "handwheel": hw}
 
 
 # ==================================================================================================
@@ -675,7 +800,9 @@ src("harris_25gx", vendor="Harris (Lincoln Electric)", pn="25GX-145-580 (3000540
          "(catalog p. 3); bonnet Ø70 (a reseller's listing for the same body); overall 197 x 187 x 175 (BZ Defense "
          "listing); gauge layout and the 6-lobe knob (Ø58) scaled from the catalog's p. 2 photo by the gauge's 63.5 "
          "(1851 x 1708 px, 3/4 perspective: low confidence). harrisproductsgroup.com returns 403, direct and through a "
-         "lab Pi. Measure the unit",
+         "lab Pi; neither Harris's catalogs nor its resellers publish a drawing or CAD (searched 2026-12-11), so it "
+         "stays C. To lift it to B: measure the delivered unit (the inlet nut's reach, the outlet's height under the "
+         "inlet axis, the gauges' and knob's positions).",
     license="no CAD found")
 
 
@@ -1049,21 +1176,29 @@ def tube_cap(s=0.5):
 # ==================================================================================================
 # Harris Series 200 two-valve header (2R) with its wall bracket, the 24 in. pigtails, and the outlet adapter (G2b)
 # ==================================================================================================
-src("harris_200", vendor="Harris (Lincoln Electric)", pn="9103309 header (2 cylinders, RH) + 2 x 9103361 pigtails + "
-    "9103308 bracket", grade="B (spacing, pigtails) / C (valves, scaled photo) / D (bracket)", read="2026-12-10",
+src("harris_200", vendor="Harris (Lincoln Electric)", pn="9103310 header (2 cylinders, left: outlet at the left end) + 2 x "
+    "9103361 pigtails + 9103308 bracket", grade="B (valve pitch, pipe, outlet, pigtails) / C (valves and bracket: "
+    "scaled photos)", read="2026-12-11",
     url="https://ch-delivery.lincolnelectric.com/api/public/content/39505c6182c64bc4ad815ef6580f19dc",
     price="$150-400 with pigtails (parts.csv G2b estimate)",
     dims="Harris Gas Distribution Systems catalog p. 22: 10 in. (254) valve pitch, 1/2 in. brass pipe (OD 21.3), 1.00-11.5 "
-         "NPS union outlet and an end plug; valve 9005700 (p. 25), CGA 580 inlet facing forward. Scaled from the p. 22 "
-         "photo (36.0 px/in by the 10 in. pitch; the pipe checks at 21.8): handwheel Ø63, its top 124 above the pipe "
-         "axis, CGA 580 axis 66 above, valve body 34 wide, tee block 42 x 53, outlet nut 50 x 34. Pigtail 9103361 (p. "
-         "23): 24 in. (610) stainless-braided PTFE, CGA 580 both ends, check valve at the cylinder end; bend radius not "
-         "published (76 assumed). Bracket 9103308 has no dimensions (D)", license="no CAD")
+         "NPS union outlet and an end plug, the left header (9103310) the right one's mirror image; valve 9005700 (p. "
+         "25), CGA 580 inlet facing forward. Scaled from the p. 22 photo (36.0 px/in by the 10 in. pitch; the pipe checks "
+         "at 21.8, so +-4 %): handwheel Ø63, its top 124 above the pipe axis, CGA 580 axis 66 above, valve body 34 wide, "
+         "tee block 42 x 53, outlet nut 50 x 34 (each +-2 mm, 1-2 px at the edges). Pigtail 9103361 (p. 23): 24 in. "
+         "(610) end to end, stainless-braided PTFE, CGA 580 both ends, check valve at the cylinder end; bend radius not "
+         "published (76 assumed; laid at 76). Bracket 9103308 (p. 26 photo, 90 deg adjustable, black): scaled by its "
+         "U-bolt for 1/2 in. pipe (1/4-20, 28.6 between the legs) and 7/16 in. nuts, so +-20 %: wall leg 102 x 38 x 4.8 "
+         "with two Ø8.8 holes, a slotted leg under the pipe, the pipe's axis 50 out from the wall. Harris publishes no "
+         "drawing of the valve or the bracket (photos only), so they stay C. To lift them to B: measure them on arrival "
+         "(the valve's CGA 580 height over the pipe, the bracket's legs and holes).", license="no CAD")
 
 
-def harris_header_2():
+def harris_header_2(left=False):
     """Frame: the header pipe along x at y 0, z 0; valves at x 0 and 254, their CGA 580 inlets facing -y (toward the
-    cylinders) at z 66; the outlet union at the +x end ('outlet', facing +x); the wall behind it at y +65."""
+    cylinders) at z 66; the outlet union at the +x end ('outlet', facing +x): a right header (9103309). left=True: the
+    left header (9103310), its mirror image about x 127, the outlet at the -x end. The 9103308 bracket's wall leg
+    behind the pipe, its back on z -50 (the wall: the stand's panel)."""
     b = {}
     pipe = cyl(10.65, (-40.0, 0, 0), (1, 0, 0), 340.0)
     plug = hex_prism(27.0, 12.0, (-52.0, 0, 0), (1, 0, 0))
@@ -1083,18 +1218,96 @@ def harris_header_2():
                             cyl(8.0, (xv, 0, 106.0), (0, 0, 1), 18.0)]))
     b["valves"] = fuse(valves)
     b["handwheels"] = fuse(wheels)
-    xb = 127.0                                                 # the bracket between the valves (D: no drawing)
-    b["wall_bracket"] = fuse([box(xb - 25.0, xb + 25.0, 60.0, 65.0, -70.0, 40.0),
-                              box(xb - 12.0, xb + 12.0, 11.0, 60.0, -16.0, -11.0),
-                              cyl(4.0, (xb - 15.0, 11.0, -11.0), (0, 0, 1), 1.0).fuse(box(xb - 19.0, xb - 11.0, -12.0, 12.0,
-                                                                                        -11.0, 15.0)).fuse(
-                                  box(xb + 11.0, xb + 19.0, -12.0, 12.0, -11.0, 15.0))])
-    colors = dict(header=BRASS, outlet_union=BRASS, valves=BRASS, handwheels=BLACK, wall_bracket=BLACK)
+    b["wall_bracket"], b["u_bolt"] = harris_9103308(127.0)
+    colors = dict(header=BRASS, outlet_union=BRASS, valves=BRASS, handwheels=BLACK, wall_bracket=BLACK, u_bolt=SS)
     ports = {"v1": Port((0.0, -40.0, 66.0), (0, -1, 0), "cga580_f", 0.965),
              "v2": Port((254.0, -40.0, 66.0), (0, -1, 0), "cga580_f", 0.965),
              "outlet": Port((334.0, 0, 0), (1, 0, 0), "nps_1.00", 1.0)}
     hexes = [Hex("outlet union nut", (317.0, 0, 0), (1, 0, 0), 50.0, 34.0)]
+    if left:
+        b = {k: v.mirror("YZ", (127.0, 0, 0)) for k, v in b.items()}
+        ports["outlet"] = Port((-80.0, 0, 0), (-1, 0, 0), "nps_1.00", 1.0)
+        hexes = [Hex("outlet union nut", (-63.0, 0, 0), (1, 0, 0), 50.0, 34.0)]
     return GP("harris_header_2", b, colors, ports, hexes)
+
+
+HDR_WALL = 50.0                    # the header pipe's axis in front of the wall (the 9103308's slot: 20-70)
+
+
+def harris_9103308(xb, zw=HDR_WALL):
+    """Harris 9103308 adjustable wall bracket (90 deg, black) in the header's frame, centered on x xb: the wall leg
+    against the wall at z -zw (102 x 38 x 4.8, two holes), the slotted leg along +z under the pipe, the U-bolt over the
+    pipe (1/4-20, 1/2 in. pipe), its clamp plate and nuts under the leg. Scaled from the catalog photo by the U-bolt
+    and nuts (C)."""
+    t, w = 4.8, 38.0
+    wall = box(xb - w / 2, xb + w / 2, -70.0, 32.0, -zw, -zw + t)
+    for y in (-45.0, 7.0):
+        wall = wall.cut(cyl(4.4, (xb, y, -zw - 1.0), (0, 0, 1), t + 2.0))
+    leg = box(xb - w / 2, xb + w / 2, -10.67 - t, -10.67, -zw, 26.0)
+    leg = leg.cut(box(xb - 3.4, xb + 3.4, -20.0, -5.0, -zw + 20.0, 20.0))   # the slot
+    leg = leg.cut(box(xb - 22.0, xb + 22.0, -20.0, -5.0, -3.4, 3.4))         # (the U-bolt's legs pass in the slot's line)
+    br = fuse([wall, leg])
+    ub = [cyl(3.17, (xb, -10.67 - t - 14.0, zz), (0, 1, 0), 14.0 + t + 10.67) for zz in (-14.3, 14.3)]
+    arc = G.revolve([(11.1, -3.17), (17.4, -3.17), (17.4, 3.17), (11.1, 3.17)]).rotate(V(0, 0, 0), V(1, 0, 0), 90) \
+        .translate(V(xb, 0, 0))
+    arc = arc.intersect(box(xb - 20.0, xb + 20.0, 0, 20.0, -20.0, 20.0))
+    clamp = box(xb - 9.5, xb + 9.5, -10.67 - t - 1.6, -10.67 - t, -22.0, 22.0)
+    nuts = [hex_prism(11.1, 5.6, (xb, -10.67 - t - 1.6, zz), (0, -1, 0)) for zz in (-14.3, 14.3)]
+    return br, fuse(ub + [arc, clamp] + nuts)
+
+
+src("cylinder_rack", vendor="Justrite", pn="35306 gas-cylinder process stand, 2 cylinders, 11-gauge steel, panel on top",
+    grade="B (envelope: the maker's table) / C (members: scaled photo)", read="2026-12-11",
+    url="https://www.justrite.com/gas-cylinder-process-stand-2-cylinder-capacity-steel-35306",
+    price="$522 (Justrite, 2026-12-11)",
+    dims="Justrite gas-cylinder brochure p. 15 table and the product page: 72 x 28 x 10.5 in. (1829 x 705 x 267; the "
+         "page gives 27.75 in. wide), welded 11-gauge (3.04) steel, powder-coated; cylinders 4-12 in.; one 1.5 in. "
+         "polypropylene strap a cylinder; 4 floor-anchor holes in the base. Members scaled from the brochure's 35306 "
+         "photo by its 72 in. height along the near upright (2.30 mm/px; a 3/4 view, so +-10 %): the control panel "
+         "352 tall across the full width on the uprights' fronts, uprights 38 square, the cylinder bracket 115 tall "
+         "(660-775 up) and 28 deep with its bumper, a 40 channel 240-280 up between the uprights, a base plate with "
+         "end gussets 150 tall at the uprights sloping to 25 at the front. Strap slots, the bumper's section and the "
+         "anchor holes' places are guessed. Justrite publishes the envelope only (no drawing or CAD on its page or in "
+         "the brochure), so the members stay C. To lift them to B: measure the stand on arrival (the panel's height "
+         "and holes, the bracket's height and depth).", license="maker's table (facts); photo not copied")
+JR = dict(W=705.0, D=267.0, H=1829.0, t=3.04, up=38.0, panel_h=352.0, br_z=(660.0, 775.0), br_d=28.0)
+
+
+def justrite_35306(cyl_y=(-127.0, 127.0), cyl_r=117.475):
+    """Frame: floor at z 0; the uprights' backs on x 0, the stand toward +x (the cylinders stand at x up + br_d +
+    their radius); width centered on y 0. Straps round cylinders at cyl_y."""
+    W, D, H, t, u = JR["W"], JR["D"], JR["H"], JR["t"], JR["up"]
+    yo = W / 2
+    b = {}
+    ups = [box(0, u, sy * yo - (u if sy > 0 else 0), sy * yo + (0 if sy > 0 else u), t, H - 6.0) for sy in (-1, 1)]
+    b["uprights"] = fuse(ups)
+    b["panel"] = box(u, u + t, -yo, yo, H - JR["panel_h"], H)
+    z0, z1 = JR["br_z"]
+    xf = u + JR["br_d"]
+    brk = fuse([box(u, xf - 3.0, -yo + u, yo - u, z0, z0 + t), box(u, xf - 3.0, -yo + u, yo - u, z1 - t, z1),
+                box(xf - 3.0 - t, xf - 3.0, -yo + u, yo - u, z0, z1)])
+    for yc in cyl_y:                                            # the strap's slots beside each cylinder
+        for sy in (-1, 1):
+            brk = brk.cut(box(xf - 10.0, xf, yc + sy * (cyl_r - 8.0) - 3.0, yc + sy * (cyl_r - 8.0) + 3.0, 690.0, 745.0))
+    b["bracket"] = brk
+    b["bumper"] = box(xf - 3.0, xf, -yo + u, yo - u, z0 + 10.0, z1 - 10.0)
+    b["channel"] = fuse([box(0, u, -yo + u, yo - u, 240.0, 240.0 + t), box(0, u, -yo + u, yo - u, 280.0 - t, 280.0),
+                         box(u - t, u, -yo + u, yo - u, 240.0, 280.0)])
+    base = box(0, D, -yo, yo, 0, t)
+    for (x, y) in ((19.0, -yo + 60.0), (19.0, yo - 60.0), (D - 25.0, -yo + 25.0), (D - 25.0, yo - 25.0)):
+        base = base.cut(cyl(6.5, (x, y, -1.0), (0, 0, 1), t + 2.0))
+    gus = []
+    for sy in (-1, 1):
+        g = cq.Workplane("XZ").polyline([(0, t), (D, t), (D, 25.0), (u, 150.0), (0, 150.0)]).close().extrude(t).val()
+        gus.append(g.translate(V(0, sy * yo + (t if sy < 0 else 0), 0)) if sy < 0 else g.translate(V(0, yo, 0)))
+    b["base"] = fuse([base] + gus)
+    straps = []
+    for yc in cyl_y:
+        ring = cyl(cyl_r + 2.0, (xf + cyl_r, yc, 698.0), (0, 0, 1), 38.1).cut(cyl(cyl_r, (xf + cyl_r, yc, 697.0), (0, 0, 1), 40.0))
+        straps.append(ring.intersect(box(xf, xf + 2 * cyl_r + 5.0, yc - cyl_r - 5.0, yc + cyl_r + 5.0, 690.0, 740.0)))
+    b["straps"] = fuse(straps)
+    colors = dict(uprights=GRAY, panel=GRAY, bracket=GRAY, bumper=BLACK, channel=GRAY, base=GRAY, straps=BLACK)
+    return GP("justrite_35306", b, colors, {}, [])
 
 
 def cga580_end(check=False):

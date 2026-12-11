@@ -31,6 +31,7 @@ The layout (world mm, ft_model's frame: +x the recoat direction, +y to the back,
 """
 from __future__ import annotations
 
+import math
 import pathlib
 import sys
 from dataclasses import dataclass, field, replace
@@ -96,7 +97,7 @@ JOINTS = [
     ("G-02", "G-02", "the valve's bodies and its 1/4 NPT fittings"),
     ("G-03", "G-03", "the valve's bodies, its fitting and the breather"),
     ("needle valve", "needle valve", "the valve's bodies and its 1/4 NPT fittings"),
-    ("Gas panel: inlet", "Gas panel: inlet", "1/4 NPT made up in the coupling"),
+    ("Gas panel: inlet", "Gas panel: inlet", "1/4 NPT made up in the 7919A26"),
     ("Gas panel: valve brackets", "Gas panel: 1/4 in. 6061 plate", "screwed to the plate"),
     ("size 300 cylinder 1", "size 300 cylinder 1", "bodies of one part"),
     ("size 300 cylinder 2", "size 300 cylinder 2", "bodies of one part"),
@@ -108,7 +109,16 @@ JOINTS = [
     ("Harris two-cylinder header", "header outlet adapter", "NPS thread in the header's outlet"),
     ("25GX", "25GX", "bodies of one part"),
     ("25GX", "header outlet adapter", "CGA 580 nut on the adapter"),
-    ("Harris two-cylinder header", "cylinder rack", "header bracket bolted to the crossbar"),
+    ("Harris two-cylinder header", "cylinder stand", "the 9103308 bracket bolted to the stand's panel"),
+    ("size 300 cylinder", "cylinder stand", "cylinder on the stand's base plate, strapped to its bracket"),
+    ("cylinder stand", "cylinder stand", "bodies of one part"),
+    ("Gas panel: RMC-104 inlet", "Gas panel: RMC-104 inlet", "3/8 NPT made up in the bushing"),
+    ("Gas panel: inlet adapter", "Gas panel: valve brackets", "the 7919A26 on its shelf"),
+    ("Argon supply: hose ends", "Argon supply: hose to the gas panel", "the hose in its ferrules"),
+    ("Argon supply: hose ends", "25GX", "9/16-18 nut on the regulator's outlet"),
+    ("Argon supply: hose ends", "RMC-104 inlet adapter", "9/16-18 nut on the adapter"),
+    ("Argon supply: hose ends", "78595A5", "5/8-18 male nut in the regulator's female outlet"),
+    ("Argon supply: hose ends", "Gas panel: inlet adapter", "5/8-18 male nut in the adapter"),
     ("Argon feed line", "Gas panel", "tube in the panel's outlet fitting"),
     ("Argon feed line", "Argon feed bulkhead", "tube in the bulkhead"),
     ("bulkhead union", "Saginaw", "bulkhead through its hole in the box wall, shoulder and jam nut on the wall"),
@@ -422,19 +432,6 @@ def mconn(port, tube_s=0.375):
     return npt_into(GP_.male_connector(tube_s, port.size), "npt", port)
 
 
-def hose_adapter(npt=0.5, nipple_d=14.29, key="b_male"):
-    """Brass adapter, MNPT x a gas-hose male thread (B-size 9/16-18 or inert-gas 5/8-18): 'npt' (made up in a female
-    port) at z 0 facing -z, the hose nipple's end 'hose' at z 40 facing +z. Drawn from the classes' usual proportions."""
-    od = GP_.NPT[npt][0]
-    thr = cyl(od / 2, (0, 0, 0), (0, 0, 1), 16.0)
-    hx = G.hex_prism(22.2 if npt >= 0.5 else 17.5, 9.0, (0, 0, 16.0), (0, 0, 1))
-    nip = cyl(nipple_d / 2, (0, 0, 25.0), (0, 0, 1), 15.0)
-    s = fuse_([thr, hx, nip]).cut(cyl(2.5, (0, 0, -1), (0, 0, 1), 42.0))
-    return G.GP(key, {"adapter": s}, {"adapter": GP_.BRASS},
-                {"npt": G.Port((0, 0, 0), (0, 0, -1), "npt_m", npt), "hose": G.Port((0, 0, 40.0), (0, 0, 1), "hose_m",
-                                                                                  nipple_d)})
-
-
 def gas_panel(zb, rmc=True):
     lay = Layout()
     x0 = PANEL["x0"]
@@ -448,20 +445,19 @@ def gas_panel(zb, rmc=True):
         lay.part("Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104)", rm, "G1b")
         m0 = mconn(rm.ports["out"])
         lay.part("Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT (Swagelok SS-600-1-8)", m0, "G1b")
-        ad = npt_into(hose_adapter(0.5, 14.29), "npt", rm.ports["in"])
-        lay.part("Gas panel: RMC-104 inlet adapter, 1/2 MNPT x 9/16-18 B-size male (brass, class)", ad, "G1b")
+        bu = npt_into(GP_.mcm_50785K66(), "npt", rm.ports["in"])
+        lay.part("Gas panel: RMC-104 inlet bushing, 1/2 MNPT x 3/8 FNPT (McMaster 50785K66)", bu, "G1b")
+        ad = npt_into(GP_.mcm_79215A713(), "npt", bu.ports["f"])
+        lay.part("Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA 022 (McMaster 79215A713)", ad,
+                 "G1b")
         p_start = tube_end(m0.ports["tube"])
     else:
-        # FT-0, FT-1V: the 78595A5 on the cylinder sets the flow; its hose lands on a 5/8-18 inert-gas male x 1/4 MNPT
-        # adapter in a 1/4 NPT street elbow... drawn as the adapter in a bracketed 1/4 NPT coupling at the line's start
-        cp = G.GP("cp", {"c": G.fuse([G.hex_prism(19.0, 30.0, (-760.0, YM, ZM), (1, 0, 0))]).cut(
-            cyl(5.0, (-761.0, YM, ZM), (1, 0, 0), 32.0))}, {"c": GP_.BRASS},
-                  {"a": G.Port((-760.0, YM, ZM), (-1, 0, 0), "npt_f", 0.25),
-                   "b": G.Port((-730.0, YM, ZM), (1, 0, 0), "npt_f", 0.25)})
-        lay.part("Gas panel: inlet coupling, 1/4 FNPT, on the valve bracket (brass, class)", cp, "G3")
-        ad = npt_into(hose_adapter(0.25, 15.88, "ig_male"), "npt", cp.ports["a"])
-        lay.part("Gas panel: inlet adapter, 1/4 MNPT x 5/8-18 inert-gas male (brass, class)", ad, "G3")
-        m0 = mconn(cp.ports["b"])
+        # FT-0, FT-1V: the 78595A5 on the cylinder sets the flow; its hose's male 5/8-18 nut lands in a 5/8-18 female x
+        # 1/4 FNPT adapter (CGA 032) on the valve bracket, and the line's first fitting screws into its other end
+        ad = GP_.mcm_7919A26().placed((-745.0, YM, ZM), xdir=(-1, 0, 0), zdir=(0, 0, -1))
+        lay.part("Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the valve bracket (McMaster 7919A26)",
+                 ad, "G3")
+        m0 = mconn(ad.ports["npt"])
         lay.part("Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)", m0, "G3")
         p_start = tube_end(m0.ports["tube"])
     inlet_port = ad.ports["hose"]
@@ -527,8 +523,8 @@ def gas_panel(zb, rmc=True):
         fb = g.shape().BoundingBox()
         brk.append(box(fb.xmin - 3.0, fb.xmin, yf + 6.35, bb.ymax, bb.zmin, bb.zmax))
         brk.append(box(fb.xmin - 0.01, bb.xmin, bb.ymin, bb.ymax, bb.zmin, bb.zmin + 6.0))
-    if not rmc:
-        brk.append(box(-760.0, -730.0, yf + 6.35, YM - 9.5, ZM - 12.5, ZM - 9.5))
+    if not rmc:                                  # the shelf under the 7919A26's body (its hex's flats are 19.05 across)
+        brk.append(box(-762.0, -728.0, yf + 6.35, YM - 9.21, ZM - 12.5, ZM - 9.21))
     lay.part("Gas panel: valve brackets, 3 mm 6061 angle (made)", G.GP("b", {"b": G.comp(brk)}, {"b": GP_.ALU_D}), "G7")
     # the room O2 monitor (G-07) on the panel's face
     ox = GP_.ox6().placed((-480.0, yf, zb + PANEL_H - 150.0), xdir=(1, 0, 0), zdir=(0, 0, 1))
@@ -549,14 +545,19 @@ def feed_outside(outlet, bf):
 
 
 # --------------------------------------------------------------------------------------------------
-# Argon supply on the floor left of the bench: FT-1 two size-300 cylinders on a Harris two-valve header with 24 in.
-# pigtails, the NPS-CGA 580 adapter and the 25GX; FT-0 and FT-1V one cylinder with the 78595A5. A welding-type hose
-# (1/4 in. ID) to the panel.
+# Argon supply on the floor left of the bench, in a Justrite 35306 two-cylinder stand (its uprights behind the
+# cylinders, toward -x; the control panel on top). FT-1: two size-300 cylinders, valves toward the room (+x), the
+# Harris two-valve header on the stand's panel with its 9103308 bracket, 24 in. pigtails, the NPS-CGA 580 adapter and
+# the 25GX; McMaster 7915A3 hose (12-1/2 ft) to the RMC-104. FT-0 and FT-1V: one cylinder, valve toward the stand's
+# open left side (-y), the 78595A5 on it and the 10 ft hose that comes with it to the panel's 7919A26. Each hose is
+# longer than its run: FT-1's jogs out on the floor, FT-0's hangs in a U.
 # --------------------------------------------------------------------------------------------------
 X_CYL = -1020.0
 Y_CYL = (-250.0, 4.0)
 FLOOR_DROP = 914.4                    # bench top 36 in. above the floor (estimate; the room isn't drawn)
-STRUT = 41.3                          # 1-5/8 in. strut channel
+JR_X0 = X_CYL - GP_.JR["up"] - GP_.JR["br_d"] - 117.475   # the stand's back: each cylinder against its bracket
+PIGTAIL = 609.6                       # Harris 9103361: 24 in. end to end
+HOSE_1, HOSE_0 = 3810.0, 3048.0       # 7915A3 (12-1/2 ft) and the 78595A5's hose (10 ft), end to end
 
 
 def run(p0, d0, l0, waypoints, p1, d1, l1):
@@ -566,47 +567,80 @@ def run(p0, d0, l0, waypoints, p1, d1, l1):
                                                                                       tuple(b)]
 
 
+def path_len(pts, r):
+    """The length of a route through corner points with every corner an arc of radius r (as gv_core.bent_tube lays
+    it)."""
+    ps = [np.array(p, float) for p in pts]
+    L = sum(np.linalg.norm(b - a) for a, b in zip(ps[:-1], ps[1:]))
+    for a, m, b in zip(ps[:-2], ps[1:-1], ps[2:]):
+        u, v = G.unit(m - a), G.unit(b - m)
+        th = math.acos(max(-1.0, min(1.0, float(u @ v))))
+        if th > 1e-9:
+            L += r * th - 2 * r * math.tan(th / 2)
+    return L
+
+
+def fit_length(route, r, length, lo=0.0, hi=3000.0):
+    """route(w) -> corner points, longer as w grows: the w that lays the hose `length` long (bisection)."""
+    for _ in range(60):
+        w = (lo + hi) / 2
+        if path_len(route(w), r) < length:
+            lo = w
+        else:
+            hi = w
+    return route((lo + hi) / 2)
+
+
 def supply(zb, two=True, inlet_port=None):
-    """The cylinders stand on the floor left of the bench in a strut rack (posts behind them, a chain bar, and on FT-1
-    a crossbar that carries the header). Returns (layout, regulator outlet port)."""
+    """The stand on the floor, the cylinders in it, the header or the 78595A5, the hose to the panel. Returns (layout,
+    regulator outlet port)."""
     lay = Layout()
     zf = zb - FLOOR_DROP
+    ys = Y_CYL if two else Y_CYL[:1]
+    # one cylinder (FT-0, FT-1V): the stand moved toward -y, the cylinder in its right-hand slot, so that FT-1V's pump
+    # on the floor (y -61.5 to 81.5) stands clear of it
+    ym = (Y_CYL[0] + Y_CYL[1]) / 2 if two else -66.5 - GP_.JR["W"] / 2 - 5.0
+    st = GP_.justrite_35306(cyl_y=tuple(y - ym for y in ys)).placed((JR_X0, ym, zf))
+    lay.part("Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306)", st, "G2")
     cyls = []
-    for k, yc in enumerate(Y_CYL if two else Y_CYL[:1]):
-        c = GP_.cylinder_300().placed((X_CYL, yc, zf), xdir=(-1, 0, 0))          # valve outlet toward -x
-        lay.part(f"Argon supply: size 300 cylinder {k + 1}, UHP argon, CGA 580 valve", c, "G2" if k == 0 else "G2b")
+    for k, yc in enumerate(ys):
+        c = GP_.cylinder_300().placed((X_CYL, yc, zf + GP_.JR["t"]), xdir=(1, 0, 0) if two else (0, -1, 0))
+        lay.part(f"Argon supply: size 300 cylinder {k + 1}, UHP argon, CGA 580 valve (Sherwood GSV58061 class)", c,
+                 "G2" if k == 0 else "G2b")
         cyls.append(c)
-    xp1 = X_CYL - 140.0
-    xp0 = xp1 - STRUT
-    ya = min(Y_CYL) - 140.0
-    yb = (max(Y_CYL) if two else Y_CYL[0]) + 140.0
-    xh = xp1 + 70.0                     # the header's bracket bears on the crossbar's front
-    zh = zf + 1445.0 + 330.0
-    ztop = zh + 60.0 if two else zf + 1000.0
-    rk = [box(xp0, xp1, ya - STRUT, ya, zf, ztop), box(xp0, xp1, yb, yb + STRUT, zf, ztop),
-          box(xp0, X_CYL + 120.0, ya - STRUT, ya, zf, zf + STRUT), box(xp0, X_CYL + 120.0, yb, yb + STRUT, zf, zf + STRUT),
-          box(xp0, xp1, ya, yb, zf + 910.0, zf + 910.0 + STRUT)]
+    hose_ends = []
     if two:
-        rk.append(box(xp0, xp1, ya, yb, zh - 20.0, zh + 21.3))
-    lay.part("Argon supply: cylinder rack, 1-5/8 in. strut channel, chain at 2/3 height (class)",
-             G.GP("r", {"r": G.comp(rk)}, {"r": GP_.DARK}), "G2")
-    if two:
-        # the header above the cylinders: its pipe along y, valve handwheels toward +x (the room), the pigtails' inlets
-        # facing down; each pigtail leaves its cylinder's valve toward the rack, rises behind the crossbar's level and
-        # comes back over to the inlet
-        hd = GP_.harris_header_2().placed((xh, Y_CYL[0], zh), xdir=(0, 1, 0), zdir=(1, 0, 0))
-        lay.part("Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309)", hd, "G2b")
+        # the header on the stand's panel, its pipe along y, valve handwheels toward +x, the pigtails' inlets facing
+        # down; each pigtail leaves its valve toward +x, rises over the cylinder and comes up into its inlet. The
+        # header's height makes the pigtail 24 in. end to end
+        xh = JR_X0 + GP_.JR["up"] + GP_.JR["t"] + GP_.HDR_WALL
+        e1s = [face_to(GP_.cga580_end(check=True), "valve", c.ports["outlet"]) for c in cyls]
+        a0 = np.array(e1s[0].ports["hose"].p)
+        l_end = 80.0 + 40.0                                         # the two ends' lengths, nut face to hose
+        z1 = a0[2] + 170.0
+
+        def pig(zh_, a):
+            # its run back over the valve 30 mm to +y of the valve's nut: a wrench on that nut needs its handle
+            # straight up (the run, straight over the nut, took that and left a 25 deg swing, under gv_checks' 30)
+            b_ = np.array((xh + 66.0, a[1], zh_ - 80.0))
+            yo = a[1] + 30.0
+            return [tuple(a), (a[0] + 80.0, a[1], a[2]), (a[0] + 80.0, yo, z1), (b_[0], yo, z1), (b_[0], a[1], z1 + 90.0),
+                    tuple(b_)]
+        zh = a0[2] + 400.0
+        zh += PIGTAIL - l_end - path_len(pig(zh, a0), 76.0)
+        hd = GP_.harris_header_2(left=True).placed((xh, Y_CYL[0], zh), xdir=(0, 1, 0), zdir=(1, 0, 0))
+        lay.part("Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel "
+                 "(9103308)", hd, "G2b")
         for k, c in enumerate(cyls):
-            co = c.ports["outlet"]
-            e1 = face_to(GP_.cga580_end(check=True), "valve", co)
+            e1 = e1s[k]
             e2 = face_to(GP_.cga580_end(), "valve", hd.ports[f"v{k + 1}"])
             lay.part(f"Argon supply: pigtail {k + 1} ends, CGA 580, check valve at the cylinder (Harris 9103361)",
-                     G.GP("e", {"a": e1.bodies["end"], "b": e2.bodies["end"]}, {"a": GP_.BRASS, "b": GP_.BRASS}), "G2b")
-            a, b = np.array(e1.ports["hose"].p), np.array(e2.ports["hose"].p)
-            xb = xp0 - 40.0
-            zr = b[2] - 90.0
-            pts = [a, (xb, a[1], a[2]), (xb, a[1], zr), (b[0], a[1], zr), b]
-            hs = G.hose_bent([tuple(q) for q in pts], 12.0, 6.4, 76.0, 76.0, f"pigtail {k + 1}")
+                     G.GP("e", {"a": e1.bodies["end"], "b": e2.bodies["end"]}, {"a": GP_.BRASS, "b": GP_.BRASS}, {},
+                          e1.hexes + e2.hexes), "G2b")
+            a = np.array(e1.ports["hose"].p)
+            pts = pig(zh, a)
+            assert np.allclose(pts[-1], e2.ports["hose"].p, atol=0.01), (pts[-1], e2.ports["hose"].p)
+            hs = G.hose_bent(pts, 12.0, 6.4, 76.0, 76.0, f"pigtail {k + 1}")
             lay.route(f"Argon supply: pigtail {k + 1}, 24 in. stainless-braided PTFE (Harris 9103361)", hs, "G2b",
                       "#9aa3ab")
         ad = face_to(GP_.nps_cga580_adapter(), "nps", hd.ports["outlet"])
@@ -614,31 +648,59 @@ def supply(zb, two=True, inlet_port=None):
         rg = face_to(GP_.harris_25gx(), "inlet", ad.ports["cga"], up=(0, 0, 1))
         lay.part("Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)", rg, "G1b")
         reg_out = rg.ports["outlet"]
+        if inlet_port is not None:
+            ea = face_to(GP_.mcm_7915A3_end(), "tip", reg_out)
+            eb = face_to(GP_.mcm_7915A3_end(), "tip", inlet_port)
+            hose_ends = [ea, eb]
     else:
         c = cyls[0]
-        rg = face_to(GP_.mcm_78595A5(), "inlet", c.ports["outlet"], up=(0, -1, 0))
+        rg = face_to(GP_.mcm_78595A5(), "inlet", c.ports["outlet"], up=(1, 0, 0))     # flow tube up, gauge to the room
         lay.part("Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5)", rg, "G1")
         reg_out = rg.ports["outlet"]
-    if inlet_port is not None:
-        a, b = np.array(reg_out.p), np.array(inlet_port.p)
-        if two:     # down from the 25GX, over the cylinders at z 380, down beside the bench, behind the panel to the RMC
-            wp = [(a[0], -190.0, 380.0), (-840.0, -190.0, 380.0), (-840.0, -190.0, b[2])]
-            pts = run(a, reg_out.d, a[2] - 380.0, wp, b, inlet_port.d, -190.0 - b[1])
-        else:       # back from the 78595A5, up over it, across to the bench's front-left corner, down, in behind the panel
-            wp = [(a[0] - 64.0, a[1], 450.0), (-880.0, -330.0, 450.0), (-880.0, -330.0, b[2]), (-880.0, b[1], b[2])]
-            pts = [tuple(a), (a[0] - 64.0, a[1], a[2])] + wp + [tuple(b)]
-        hs = G.hose_bent(pts, 13.0, 6.35, 55.0, 50.0, "supply hose")
-        lay.route("Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)", hs, "G1b", HOSE_C)
+        if inlet_port is not None:              # the hose's male nut 8 mm into the regulator's 5/8-18 female outlet
+            ea = GP_.mcm_78595A5_hose_end().at_port("tip", tuple(np.array(reg_out.p) - 8.0 * np.array(reg_out.d)),
+                                                    tuple(-np.array(reg_out.d)))
+            eb = face_to(GP_.mcm_78595A5_hose_end(), "tip", inlet_port)
+            hose_ends = [ea, eb]
+    if hose_ends:
+        ea, eb = hose_ends
+        pa, da = np.array(ea.ports["hose"].p), np.array(ea.ports["hose"].d)
+        pb = np.array(eb.ports["hose"].p)
+        if two:     # down from the 25GX beside the stand's left upright, a jog to the left clear of its gusset (as far
+            # as the slack takes it), along the floor in front of the stand, up beside the bench's left end (x -880)
+            # and over the bench top into the RMC-104's adapter from behind the panel
+            # (between the panel's back and the IPG chassis on the bench (its front at y -170) there are 124 mm: the
+            # hose leaves the adapter, turns up at r 55 and runs at y -182 above the adapter, 5 mm in front of the
+            # chassis)
+            od, idia, r, r_min, L = 14.28, 6.35, 55.0, 55.0, HOSE_1 - 2 * 38.6
+            zl, zj, xr, yr, zu = zf + od / 2, zf + 400.0, -880.0, pb[1] + 55.6, pb[2] + 120.0
+
+            def route(w):
+                return [tuple(pa), (pa[0], pa[1], zj), (pa[0], pa[1] - w, zj), (pa[0], pa[1] - w, zl),
+                        (xr, pa[1] - w, zl), (xr, yr, zl), (xr, yr, zu), (pb[0], yr, zu), (pb[0], yr, pb[2]), tuple(pb)]
+            name = "Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)"
+            lbl = "Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3)"
+        else:       # out of the 78595A5 past the stand's left side, the slack in a U hanging toward the floor, up
+            # beside the bench's left end (x -890, in front of the cylinder) and in behind the panel to the 7919A26
+            od, idia, r, r_min, L = 10.35, 4.76, 50.0, 45.0, HOSE_0 - 2 * 80.6
+            xr = -890.0
+            y1 = pa[1] + da[1] * 70.0
+
+            def route(w):
+                zd = pa[2] - 140.0 - w
+                return [tuple(pa), (pa[0], y1, pa[2]), (pa[0], y1, zd), (xr, y1, zd), (xr, y1, pb[2]), (xr, pb[1], pb[2]),
+                        tuple(pb)]
+            name = "Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)"
+            lbl = "Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator)"
+        pts = fit_length(route, r, L, lo=2.2 * r if two else 0.0)
+        lay.part(lbl, G.GP("he", {"a": G.comp(list(ea.bodies.values())), "b": G.comp(list(eb.bodies.values()))},
+                            {"a": GP_.BRASS, "b": GP_.BRASS}, {}, ea.hexes + eb.hexes), "G1b" if two else "G1")
+        hs = G.hose_bent(pts, od, idia, r, r_min, "supply hose")
+        lay.route(name, hs, "G1b" if two else "G1", HOSE_C)
+        lay.notes.append(f"supply hose laid {hs.length:.0f} mm + ends ({L:.0f} target)")
     return lay, reg_out
 
 
-# --------------------------------------------------------------------------------------------------
-# FT-1V: the 12 in. cube. Argon in and exhaust out through KF25 tube feedthroughs on the right plate, set at the lines'
-# own axes: the feed at (y -72, zbed + 4), clear of the door; the exhaust at (y 41.5, zbed + 6), between the hopper's
-# sweep (y <= 23) and the X-LSM100B carriage plate's (y 60-68), so MK-11b takes its outlet on its +x end here (a tube
-# off its back can't turn in the 20 mm before the carriage plate). The pump train on the left plate's first port, the
-# PVG-500 on the second, the two 9C-K25 on the back.
-# --------------------------------------------------------------------------------------------------
 def cube_right_ports(zbed):
     """(y, z) of the right plate's two KF25 ports: argon in, exhaust out."""
     return (-72.0, zbed + 4.0), (41.5, zbed + 6.0)
@@ -881,16 +943,6 @@ GP_.src("ptfe_sample_line", vendor="Pexco (Altaflo 100 PTFE)", pn="100-0250-047,
         price="parts.csv G5", dims="Pexco's table: OD 0.250 +-0.005 in. (6.35), wall 0.047 +-0.005 (1.19), ID 0.156 "
         "(3.96), bend radius 3/4 in. (19.05), 360 psi; laid at 30 mm. Parker Parflex 101-0250047 (Catalog 4660 p. B-60) "
         "is the same size with a 0.625 in. (15.9) minimum", license="facts")
-GP_.src("hose_adapters", vendor="(class: Western Enterprises, Harris)", pn="1/2 MNPT x 9/16-18 B-size male; 1/4 MNPT x "
-        "5/8-18 inert-gas male; 1/4 FNPT coupling", grade="D", read="2026-12-10", url="", price="not read",
-        dims="CGA B-size and inert-gas threads (9/16-18, 5/8-18 RH) from CGA V-1 practice; body proportions estimated",
-        license="")
-GP_.src("supply_hose", vendor="(class)", pn="1/4 in. ID inert-gas hose, B-size or 5/8-18 ends", grade="D",
-        read="2026-12-10", url="", price="not read", dims="13 OD, laid at a 55 mm bend radius (50 minimum, est.)",
-        license="")
-GP_.src("cylinder_rack", vendor="(class: two-cylinder strut stand)", pn="1-5/8 in. strut, chain, header crossbar",
-        grade="D", read="2026-12-10", url="", price="not read", dims="the room isn't drawn: the floor is taken 36 in. "
-        "under the bench top; the rack's posts behind the cylinders carry the chain and the header", license="")
 GP_.src("kf25_flare_adapter", vendor="Parker; Ideal Vacuum", pn="664FHD-6-4 (3/8 SAE 45 deg female flare x 1/4 MNPT) + "
         "208P-8-4 (1/2 x 1/4 FNPT reducer coupling) + P101972 (KF25 x 1/2 MNPT)", grade="B", read="2026-12-11",
         url="https://www.idealvac.com/files/cad/P101972.step ; https://www.wilson-company.com/images/document/FSC/"

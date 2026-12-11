@@ -54,8 +54,9 @@ GRIP_W, GRIP_D, GRIP_L = 30.0, 24.0, 90.0
 WRENCHES = (("combination", 12.0, 20.0), ("stubby", 6.0, 40.0))     # length = k af + c
 OPENED = ("Box door (the lid)", "Poured-in-place door gasket", "Cube front plate = door",     # open when lines are made up
           "Hopper", "Carriage bracket and arm", "Vibration motor", "X-LSM carriage")              # and the recoater driven clear
-BENCH = {"breather", "hex_nipple", "cb75", "mcm_7833K76"}       # NPT, or set before the part goes on (and male connectors'
-#                                                                 body hexes): made up on the bench
+BENCH = {"breather", "hex_nipple", "cb75", "mcm_7833K76",       # NPT, or set before the part goes on (and male connectors'
+         "mcm_50785K66", "mcm_79215A713"}                         # body hexes): made up on the bench (#363: the RMC-104's
+#                                                                 inlet bushing and adapter go in before it is mounted)
 BEFORE_CABLES = ("Exhaust tee, 3/4 in. union tee",)              # #363 child 4: made up before the cables are routed past
 CROWFOOT = dict(reach=30.0, head=32.0)    # the crowfoot's drive from the hex's axis and the ratchet head's Ø, mm (#361's
 #                                           gv_probe what-if; a 7/8 in. crowfoot and a compact 3/8 in. ratchet, not measured)

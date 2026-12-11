@@ -9,11 +9,12 @@ can be repeated.
     python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/fetch_vendor.py [--dir /tmp/gv-vendor] [--only mcmaster,swagelok]
 
 'curl' rows download directly. 'browser' rows are McMaster-Carr CAD: McMaster serves its STEP files only to a browser
-session (Product Detail -> CAD -> 3-D STEP) and refuses datacenter addresses, so on 2026-12-10 they were fetched with
+session (Product Detail -> CAD -> 3-D STEP) and refuses datacenter addresses, so on 2026-12-10 and 2026-12-11 they were fetched with
 headed Chrome whose traffic went out through a lab Pi (the SOCKS-tunnel pattern in CLAUDE.md's Onshape section). Save
-each to <dir>/mcmaster/<part number>/ and re-run to check it. Northstock's Control Devices catalog (the CB75) is a
-'browser' row for the same reason (2026-12-11). A vendor can revise a PDF; a sha256 mismatch is reported, not fatal:
-read the new file's numbers against the src() record before trusting either.
+each to <dir>/mcmaster/<part number>/ and re-run to check it (7915A3: pick the 12-1/2 ft length first; McMaster
+names that file 7915A32). Northstock's Control Devices catalog (the CB75) is a 'browser' row for the same reason
+(2026-12-11). A vendor can revise a PDF; a sha256 mismatch is reported, not fatal: read the new file's numbers against
+the src() record before trusting either.
 """
 from __future__ import annotations
 
@@ -76,9 +77,15 @@ MANIFEST = [
     ('argon/harris-photo/airgas_HCL3000540_1200.jpg',
      'https://www.airgas.com/medias/CM-0000002VEF-Product-HCL3000540-1200Wx1200H?context=bWFzdGVyfHByb2R1Y3R8MTg2MjY3fGltYWdlL2pwZWd8cHJvZHVjdC9oOGEvaDQ4LzExNDc0ODQyMDU4NzgyLmpwZ3w4YTBjMTA1N2NmYThjZWMxZDc3ZmM3NmNiNTdhZGZlZjdhZGU5MzVlMzNiZGU2ZjYzYjc1ZGUyNWViZGFjODYx',
      186267, '13ea663ff7e4340e7324f5fdfb86e5e0da3b3d47cb3fe197d9857a56ffbc395e', 'curl'),
+    ('argon/justrite/Justrite_Gas_Cylinder_Brochure.pdf',
+     'https://www.cisco-eagle.com/uploads/JustRite/Justrite_Gas_Cylinder_Brochure.pdf',
+     34199553, 'af58f93744f52234506001245f68313ac88aaf2afe3430095e3a2737a8d47b1c', 'curl'),
     ('argon/raymurray/Edition_11_pgs_200-212.pdf',
      'https://www.raymurray.com/PDFs/RMI_Catalog/Edition_11_pgs_200-212.pdf',
      46665934, '58ca3cbe2f93126c42368ebbf41fb227c19b7a2ca1d282006bce33469d028ed1', 'curl'),
+    ('argon/sherwood/GSV-STANDARD-CYLINDER-VALVE-JULY-2024.pdf',
+     'https://sherwoodvalve.com/wp-content/uploads/GSV-STANDARD-CYLINDER-VALVE-JULY-2024.pdf',
+     657856, '58623a0473b08eaa809f66cb46f9f313b32d28b53e1d8991837998a31e7d3822', 'curl'),
     ('argon/sherwood/compressed-gas-gsv-series-cylinders-datasheet_b.pdf',
      'https://sherwoodvalve.com/wp-content/uploads/compressed-gas-gsv-series-cylinders-datasheet_b.pdf',
      443655, '145d5027a5ea9b110d4dff0a8dd1771ed767ba2890a8f82938c0eda4af355624', 'curl'),
@@ -130,6 +137,9 @@ MANIFEST = [
     ('mcmaster/4518K72/4518K72_Wing Nut Clamp for 1 Tube OD Quick-Clamp High-Vacuum Fitting.STEP',
      'https://www.mcmaster.com/4518K72/',
      819591, '911c4c3e4d8aa77c27d84f54f6b025ca6f33b3758a8d46bf63cb227e2fe269be', 'browser'),
+    ('mcmaster/50785K66/50785K66_High-Pressure Brass Pipe Fitting.STEP',
+     'https://www.mcmaster.com/50785K66/',
+     1482313, 'b3804b6e07f68c0e5a4dc38b086a201bd1c49a1eb8a7c752c0b28cb5bda7d86d', 'browser'),
     ('mcmaster/5169K72/5169K72_Vacuum-Rated Air-Intake Filter.STEP',
      'https://www.mcmaster.com/5169K72/',
      2456188, 'b2e98dcf424317b518c9d0fa44523157bec8d6029477fbbc9a92717156de0f29', 'browser'),
@@ -142,6 +152,15 @@ MANIFEST = [
     ('mcmaster/78595A5/78595A5_Easy-Read Tank-Mount Pressure-Regulating Valve.STEP',
      'https://www.mcmaster.com/78595A5/',
      90858757, 'ea4b91f9cac617a5d87a4fe173c61cc86a6b1ca1b11b89fab407a479a1b6510e', 'browser'),
+    ('mcmaster/7915A3/7915A32_Welding Gas Hose.STEP',
+     'https://www.mcmaster.com/7915A3/',
+     2193680, 'd995d40ffe3b0de3db9bfd732fd310e2e570c6dd4bc70a6e5a3551a663fa4745', 'browser'),
+    ('mcmaster/7919A26/7919A26_Hose Fitting for Compressed Gas.STEP',
+     'https://www.mcmaster.com/7919A26/',
+     1070894, '2307ecbac1d47d0b7de1924f02c3e4c9dc8e10898128c0a5c49507991fbfbf63', 'browser'),
+    ('mcmaster/79215A713/79215A713_Hose Fitting for Compressed Gas.STEP',
+     'https://www.mcmaster.com/79215A713/',
+     1364607, '3674e5b981a5cdbb464f9b31b38e6e176d1cc31f58103d83c5942dbe90653abe', 'browser'),
     ('mcmaster/8077K237/8077K237_Brass Body Compact Solenoid On-Off Valve.STEP',
      'https://www.mcmaster.com/8077K237/',
      5296511, 'ff344f29cb525b28bfb632f107c1da30d71ba3bda205ffc2aded8aa8357287b2', 'browser'),

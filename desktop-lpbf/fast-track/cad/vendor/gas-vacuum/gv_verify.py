@@ -36,6 +36,10 @@ PAIRS = {
     "kf25_tube_ft_0.25": ("sensing/idealvac-cad/P104210.step", (0.0, 0.0, 0.0), ((1, 0, 0), 90.0)),
     "iv_kf25_ft_flange_0.375": ("sensing/idealvac-cad/P103462.step", (0.0, 0.0, 0.0), ((1, 0, 0), 90.0)),
     "iv_kf25_npt_half": ("sensing/idealvac-cad/P101972.step", (0.0, 0.0, 0.0), ((0, 1, 0), -90.0)),
+    "mcm_79215A713": ("mcmaster/79215A713/*.STEP", (0.0, 0.0, 0.0), None),       # #363 child 3: the supply's adapters
+    "mcm_50785K66": ("mcmaster/50785K66/*.STEP", (0.0, 0.0, 0.0), None),
+    "mcm_7919A26": ("mcmaster/7919A26/*.STEP", (0.0, 0.0, 0.0), None),
+    "mcm_7915A3_stub": ("mcmaster/7915A3/*.STEP", (0.0, 0.0, 0.0), None),       # and the FT-1 hose's ends
 }
 BUILD = {   # keys that need arguments: the feedthrough with the STEP's tube lengths, the 3/8 in. blank alone
     "kf25_tube_ft_0.25": lambda: GPm.kf25_blank_feedthrough(0.25, stub_out=167.4 - 19.0, stub_in=231.0).shape(),

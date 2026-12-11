@@ -7,7 +7,7 @@ flowchart LR
   subgraph SUP["Argon supply, beside the bench"]
     C1[("size 300 cylinder 1, CGA 580")] --> P1["pigtail + check valve"]
     C2[("size 300 cylinder 2 (FT-1)")] --> P2["pigtail + check valve"]
-    P1 --> HDR["Harris 9103309 header (FT-1)"]
+    P1 --> HDR["Harris 9103310 left header (FT-1)"]
     P2 --> HDR
     HDR --> AD["NPS to CGA 580 adapter"] --> REG["Harris 25GX regulator (FT-0, FT-1V: 78595A5 on the cylinder)"]
   end

@@ -158,5 +158,85 @@
   "volume_diff_pct": -1.3,
   "iou": 0.932,
   "iou_points_in_union": 4578
+ },
+ {
+  "part": "mcm_79215A713",
+  "file": "79215A713_Hose Fitting for Compressed Gas.STEP",
+  "ours_extents": [
+   17.46,
+   20.16,
+   33.34
+  ],
+  "vendor_extents": [
+   17.46,
+   20.16,
+   33.34
+  ],
+  "bbox_offset_max": 0.0,
+  "ours_volume": 5465.6,
+  "vendor_volume": 4882.1,
+  "volume_diff_pct": 12.0,
+  "iou": 0.891,
+  "iou_points_in_union": 9369
+ },
+ {
+  "part": "mcm_50785K66",
+  "file": "50785K66_High-Pressure Brass Pipe Fitting.STEP",
+  "ours_extents": [
+   22.22,
+   25.66,
+   20.24
+  ],
+  "vendor_extents": [
+   22.23,
+   25.66,
+   20.24
+  ],
+  "bbox_offset_max": 0.0,
+  "ours_volume": 3327.0,
+  "vendor_volume": 2949.2,
+  "volume_diff_pct": 12.8,
+  "iou": 0.821,
+  "iou_points_in_union": 6030
+ },
+ {
+  "part": "mcm_7919A26",
+  "file": "7919A26_Hose Fitting for Compressed Gas.STEP",
+  "ours_extents": [
+   35.18,
+   22.0,
+   19.05
+  ],
+  "vendor_extents": [
+   35.18,
+   21.49,
+   19.05
+  ],
+  "bbox_offset_max": 0.25,
+  "ours_volume": 5459.5,
+  "vendor_volume": 5562.8,
+  "volume_diff_pct": -1.9,
+  "iou": 0.918,
+  "iou_points_in_union": 7717
+ },
+ {
+  "part": "mcm_7915A3_stub",
+  "file": "7915A32_Welding Gas Hose.STEP",
+  "ours_extents": [
+   381.96,
+   19.79,
+   18.08
+  ],
+  "vendor_extents": [
+   381.95,
+   19.56,
+   18.1
+  ],
+  "bbox_offset_max": 0.12,
+  "ours_volume": 52737.6,
+  "vendor_volume": 51955.3,
+  "volume_diff_pct": 1.5,
+  "iou": 0.885,
+  "iou_points_in_union": 7577
  }
 ]

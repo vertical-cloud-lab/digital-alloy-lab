@@ -27,7 +27,9 @@ USED = {   # where each part is in the model
     "pvg500": "FT-1V gauge", "accuglass_9CK25": "FT-1V back plate (2)", "kf25_tube_ft": "FT-1V right plate (2)",
     "kf25_nipple": "FT-1V pump line, between the left plate and the elbow (3 in.)",
     "kf25_elbow": "FT-1V pump line, turning up to the 4123K45",
-    "hose_adapters": "gas panel inlet", "supply_hose": "cylinder to panel", "cylinder_rack": "beside the bench",
+    "hose_adapters": "FT-1: the RMC-104's inlet (50785K66, 79215A713); FT-0, FT-1V: the panel's inlet (7919A26)",
+    "supply_hose": "FT-1: 25GX to the RMC-104 (7915A3); FT-0, FT-1V: 78595A5 to the panel's inlet",
+    "cylinder_rack": "beside the bench (FT-0, FT-1V one cylinder; FT-1 two)",
     "made_brackets": "panel, G-06, G-04, FT-1V collector", "dixon_1021612C": "not used (the HEPA sits on the CB75)",
     "dixon_barb_half": "not used", "hepa_stand": "not used (replaced by the cradle)",
 }
@@ -59,16 +61,20 @@ def main():
         n[g[0] if g[0] in "ABCD" else "made"] = n.get(g[0] if g[0] in "ABCD" else "made", 0) + 1
     md += ["", "Count: " + ", ".join(f"{n.get(x, 0)} {x}" for x in ORDER) + ".", ""]
     md += ["## Still D, and what would lift each", "",
-           "- The CGA 580 cylinder valve (`cga580_valve`): Sherwood's and Cavagna's catalogs give the outlet and "
-           "inlet threads but no body drawing. The supplier's own valve (Airgas fits several) decides it; a photo "
-           "of the delivered cylinder would make it C.",
            "- The NPS to CGA 580 header adapter: needed because the 25GX's inlet is CGA 580 and the Harris "
            "header's outlet is 1.00-11.5 NPS; no part number found yet (Western Enterprises makes the class).",
            "- The KF25 tube feedthroughs (FT-1V): not chosen. INFICON 211-477 (KF25 to 1/4 in. Swagelok, A 37) is "
            "the outside-only alternative; MDC and Kurt J. Lesker sell KF25 blanks with a welded tube.",
-           "- The gas-hose adapters, the supply hose, the cylinder rack and the pump's flare-to-KF25 adapter: class "
-           "parts; any maker's catalog page for the chosen ones lifts them to B.",
-           "- The PMP-24 sample pump is listed but not drawn (an AO 3000 option inside its case).", ""]
+           "- The PMP-24 sample pump is listed but not drawn (an AO 3000 option inside its case).", "",
+           "## Still C on the cylinder side, and why (#363)", "",
+           "- The Harris 25GX regulator (`harris_25gx`), the header's valves and its 9103308 bracket (`harris_200`): "
+           "Harris publishes photos and threads but no drawing or CAD, and harrisproductsgroup.com refuses us. "
+           "Measuring them on arrival lifts them to B.",
+           "- The Justrite 35306 stand's members (`cylinder_rack`): its envelope is the maker's (B); the panel, "
+           "bracket, channel and base are scaled from the brochure's photo. Measuring it on arrival lifts it to B.",
+           "- The cylinder valve (`cga580_valve`) is drawn to Sherwood's GSV58061 drawing (B); the gas supplier "
+           "chooses the valve, and another maker's (Rotarex, Cavagna) can put the outlet a few mm higher or lower. "
+           "A photo of the delivered cylinder settles it.", ""]
     (HERE / "FIDELITY.md").write_text("\n".join(md) + "\n")
     print("wrote FIDELITY.md:", ", ".join(f"{n.get(x, 0)} {x}" for x in ORDER))
 
