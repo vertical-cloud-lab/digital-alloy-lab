@@ -353,7 +353,19 @@ def weg_contactor(key="contactor", label=None):
     zt = s["screws"][0][2]
     it.port("top_wires", ((bx0 + bx1) / 2, ymax + 5.0, zt - 7.5), (0, 1, 0))
     it.port("bot_wires", ((bx0 + bx1) / 2, ymin - 5.0, zt - 7.5), (0, -1, 0))
-    return swap(it, key)
+    out = swap(it, key)
+    if out.meta.get("grade") == "A":
+        # the STEP's front carries the interface the block mounts on (y -14.2..16.8, standing 2.5 to z 103.65), which
+        # the drawing's side view hides: the block's back is pocketed over it, so the two seat face to face
+        mk = [sh for n, sh, _ in out.bodies if n not in ("aux block", "aux block screws")]
+        bodies = []
+        for n, sh, c in out.bodies:
+            if n == "aux block":
+                for m in mk:
+                    sh = sh.cut(m)
+            bodies.append((n, sh, c))
+        out.bodies = bodies
+    return out
 
 
 def ssr_heatsink(key="ssr_hs", label=None):
