@@ -41,7 +41,9 @@ HOURS_OVERRIDE = {"MK-22b": dict(total_h="5.23", low_h="2.29", high_h="7.59",
                                  source="PR 364's fab/out/hours.csv at 1a303249 (the 84 mm flange)")}
 SCS_STALE = {"MK-22b": "SendCutSend's $385 was for the old clamp block (80 x 67.5 x 25), not PR 364's 84 mm flange"}
 # Pieces Xometry gave no instant price for, and why (filled in from the runs; see xometry-quotes.md).
-NOT_PRICED: dict[str, str] = {}
+MACOR = ("Macor is not among Xometry's 62 CNC materials (no ceramic or glass; 'Other' covers metal and "
+         "plastic only); uploaded in Q40-5948-6033, then removed from it so its aluminum price can't be ordered")
+NOT_PRICED: dict[str, str] = {"MK-03s": MACOR, "MK-24s": MACOR}
 
 
 def arrival(s: str | None) -> date | None:
@@ -148,7 +150,8 @@ def settings_check(m: dict, card: dict) -> str:
             bad.append(f"tolerance {tol[:12]} (drawing {m['tight']})")
         elif f"tightest tolerance: {m.get('tight_n') or 1}" not in tol:
             bad.append(f"tolerance locations {tol.split(':')[-1].strip()} (drawing {m.get('tight_n') or 1})")
-    elif tol and not tol.startswith("±.005"):
+    elif tol and not tol.startswith("±.005") and not (tol.startswith("±.010") and "PEEK" in st.get("Material", "")):
+        # (±.010″ is Xometry's standard for plastics, about ISO 2768-m at these sizes)
         bad.append(f"tolerance {tol[:12]} (drawing standard)")
     ro = st.get("Precision Surface Roughness", "")
     if m.get("rough_uin"):
