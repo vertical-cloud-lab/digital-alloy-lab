@@ -157,6 +157,9 @@ def one(a):
     if os.environ.get("FT_V3_DIRECT", "1") != "0":        # v3: the assembly-animation skill's rules (direct3.py)
         D = DR.Director(s)
         D.run(out_json=d / "visibility.json")
+        if DR.VZ._BUF:                                  # #364: let go of the ID buffer's GL context before drawing
+            DR.VZ._BUF[0].close()
+            DR.VZ._BUF.clear()
     render(s, d, nfr, stills=a.stills, every=a.every, D=D)
     print(f"chapter {a.chapter}: done in {time.time() - t_start:.0f} s", flush=True)
 
@@ -311,6 +314,8 @@ def render(s, d, nfr, stills=0, every=1, D=None):
             pl.camera.up = cam.up
             pl.camera.view_angle = cam.angle
             pl.camera.clipping_range = (20.0, 12000.0)
+            if not pl.ren_win.IsCurrent():               # #364: another context (the director's) was current
+                pl.ren_win.MakeCurrent()
             pl.render()                                  # screenshot() alone only renders the first time
             img = pl.screenshot(return_img=True)
             Image.fromarray(img).save(d / f"{n:05d}.jpg", quality=92)
