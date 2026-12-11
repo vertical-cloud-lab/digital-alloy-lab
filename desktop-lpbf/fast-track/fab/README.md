@@ -67,9 +67,14 @@ before), so the positions of MK-09a/d/e/f and MK-22b follow it:
 - **Not drawn here yet** (MK-09 being #350's): the model's POWER IN slot (1 mm wider on +y since #364) and sleeve notch
   in the top flange MK-09d, and the plug window and the input stack's holes in MK-09a. The slot would cut into the
   counterbores of MK-09d's holes C at y -15.
+- **MK-02e and MK-02j are not resolved:** the model now puts the box's roof on the door's inner face (#350), so the
+  covers reaching the clamp ring are 26.6 and 26.7 tall, more than their 1/2 in. plate, and their M4 screws no longer
+  reach. Their programs and hours are still for the 10.9 and 11.0 mm covers.
 
 MK-04, MK-06a-d, MK-09a/d/e/f/g, MK-22b and MK-25 are re-posted (no errors, none empty) and voxel-checked (no gouges,
-no rapids through a piece). MK-19's two programs are dropped: it became MK-19b, a lathe piece (its old sheet stays, for
+no rapids through a piece). A re-post of every setup found ten more programs older than their pieces, from the merges
+(MK-02f, MK-08c/d/f, MK-10a/b, MK-13 and MK-14 on 15.24 plate, MK-15c, MK-28d): they are re-posted and voxel-checked
+the same way, and the hours hardly move. MK-19's two programs are dropped: it became MK-19b, a lathe piece (its old sheet stays, for
 the Xometry test). The set is 79 pieces in 138 mill setups and 425 operations. Expected hours for every piece go from
 316.6 to 324.8 (S1 44.5 -> 49.3), with MK-15d, MK-19b and MK-21a from the merges now counted. 41 drawing sheets are
 redrawn (the pieces above, and those that merges had changed since they were last drawn), MK-09g, MK-15d, MK-19b and
@@ -170,8 +175,8 @@ changed four things (the fourth, MK-02b, again for d82410f) and added the CFD's 
 | FT-0 | 14 -> 15 | 31.1 / 58.1 / 94.6 -> **35.8 / 61.1 / 98.6** | 65.9 / 133.1 / 202.4 -> **71.6 / 138.1 / 209.5** | 86-111 / 105-145 -> **95-127 / 116-170** | - |
 | FT-1 | 9 -> 10 | 15.4 / 32.9 / 46.5 -> **16.1 / 33.7 / 47.2** | 81.2 / 165.9 / 248.9 -> **87.7 / 171.8 / 256.8** | 107-137 / 129-177 -> **116-155 / 141-203** | - |
 | FT-1T3 (FT-1 + the T3 bed) | - -> 22 | - -> **44.4 / 90.2 / 139.4** | - -> **132.1 / 261.9 / 396.2** | - -> **175-234 / 213-307** | $350-1,250 |
-| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.5 / 62.9 / 91.4** | 99.3 / 199.8 / 295.9 -> **120.2 / 234.7 / 348.2** | 132-173 / 161-228 -> **159-213 / 195-282** | - |
-| every piece | 47 -> 79 | | 99.3 / 199.8 / 295.9 -> **164.6 / 324.8 / 487.6** | | |
+| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.4 / 62.8 / 91.4** | 99.3 / 199.8 / 295.9 -> **120.2 / 234.6 / 348.1** | 132-173 / 161-228 -> **159-213 / 195-282** | - |
+| every piece | 47 -> 79 | | 99.3 / 199.8 / 295.9 -> **164.5 / 324.8 / 487.6** | | |
 <!-- /T3_STATES -->
 
 The pieces added or changed since round 3:
@@ -199,8 +204,8 @@ The pieces added or changed since round 3:
 | MK-08f | Hopper arm, Ø40 (cube's X-LSM100B, 44 long) | FT-1V | CNC mill | 3 / 0 | 1.0 / 1.8 | 2.0 | **4.9** | 7.1 | new |
 | MK-09e | Head-plate gusset, full triangle (1) | S1 | CNC mill | 3 / 0 | 2.3 / 3.5 | 2.0 | **4.9** | 7.2 | 5.1 (S1; Head-plate gussets (3)) |
 | MK-09g | Head-plate gussets over the input stack, trapezoids (2) | S1 | CNC mill | 3 / 0 | 1.3 / 2.2 | 2.0 | **4.9** | 7.2 | new |
-| MK-10a | Beam tube center section, long (box), Ø95 (108.9 long), split in two half-shells | S2 | saw + lathe + CNC mill + slitting saw | 2 / 2 | 0.1 / 0.8 | 3.3 | **6.6** | 9.6 | 6.2 (S2; Beam tube center section, long (121.5 long), split in two half-shells) |
-| MK-10b | Beam tube center section, short (cube), Ø60 (29.4 long), split in two half-shells | FT-1V | saw + lathe + CNC mill + slitting saw | 2 / 2 | 0.1 / 0.4 | 3.0 | **6.2** | 9.1 | 6.2 (FT-1V; Beam tube center section, short (21.7 long), split in two half-shells) |
+| MK-10a | Beam tube center section, long (box), Ø95 (108.9 long), split in two half-shells | S2 | saw + lathe + CNC mill + slitting saw | 2 / 2 | 0.1 / 0.7 | 3.3 | **6.6** | 9.6 | 6.2 (S2; Beam tube center section, long (121.5 long), split in two half-shells) |
+| MK-10b | Beam tube center section, short (cube), Ø60 (29.4 long), split in two half-shells | FT-1V | saw + lathe + CNC mill + slitting saw | 2 / 2 | 0.1 / 0.5 | 3.0 | **6.2** | 9.1 | 6.2 (FT-1V; Beam tube center section, short (21.7 long), split in two half-shells) |
 | MK-10c | Lens collar with the tube's upper spigot Ø87 (box) | S2 | CNC mill | 3 / 0 | 29.6 / 38.8 | 2.5 | **5.4** | 7.8 | 5.3 (S2; Lens collar with the tube's upper spigot (on the lens)) |
 | MK-10d | Lens collar with the tube's upper spigot Ø53 (cube) | FT-1V | CNC mill | 3 / 0 | 26.6 / 33.3 | 2.4 | **5.3** | 7.7 | new |
 | MK-12 | Stage shield, X-LSM150B (box) (217 long) | FT-1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0.0 / 0.0 | 0.8 | **0.8** | 0.8 | 0.8 (FT-1; Stage shield) |
@@ -279,6 +284,7 @@ moved 24 mm in the hopper's frame with the longer arm, so its program was redone
 | MK-02c | 1 | 0.23 | 71.2 of 71.2 (99.9 %) | 0.000 (0.23) | 0.000 (0.47) | 0.0 | 0 | 9.6 / 9.6 / 16.2 |
 | MK-02d | 1 | 0.23 | 78.2 of 78.2 (100.0 %) | 0.000 (0.23) | 0.000 (0.47) | 0.0 | 0 | 14.6 / 14.5 / 28.1 |
 | MK-02e | 1 | 0.28 | 154.5 of 154.6 (100.0 %) | 0.000 (0.28) | 0.000 (0.56) | 0.0 | 0 | 12.9 / 12.9 / 21.7 |
+| MK-02f | 2 | 0.39 | 0.6 of 0.6 (99.9 %) | 0.000 (0.00) | 0.000 (0.79) | 0.0 | 0 | 0.8 / 0.8 / 0.6 |
 | MK-02g | 2 | 0.28 | 148.2 of 148.2 (100.0 %) | 0.000 (0.28) | 0.000 (0.56) | 0.0 | 0 | 23.1 / 23.0 / 27.6 |
 | MK-02h | 2 | 0.23 | 72.0 of 72.0 (100.0 %) | 0.000 (0.23) | 0.000 (0.46) | 0.0 | 0 | 9.5 / 9.5 / 12.4 |
 | MK-02i | 1 | 0.17 | 24.6 of 24.6 (100.0 %) | 0.000 (0.17) | 0.000 (0.34) | 0.0 | 0 | 5.1 / 5.1 / 8.6 |
@@ -289,17 +295,22 @@ moved 24 mm in the hopper's frame with the longer arm, so its program was redone
 | MK-06b | 2 | 0.13 | 0.0 of 0.0 (95.6 %) | 0.000 (0.00) | 0.000 (0.51) | 0.0 | 0 | 3.9 / 3.9 / 5.7 |
 | MK-06c | 2 | 0.12 | 0.0 of 0.0 (96.3 %) | 0.000 (0.00) | 0.000 (0.34) | 0.0 | 0 | 3.9 / 3.9 / 5.5 |
 | MK-06d | 1 | 0.12 | 0.0 of 0.0 (100.0 %) | 0.000 (0.00) | 0.000 (0.00) | 0.0 | 0 | 0.0 / 0.0 / 0.2 |
-| MK-08d | 3 | 0.12 | 4.9 of 4.9 (99.7 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 1.1 / 1.1 / 2.0 |
+| MK-08c | 3 | 0.12 | 2.9 of 3.0 (97.2 %) | 0.000 (0.00) | 0.000 (0.48) | 0.0 | 0 | 3.7 / 3.7 / 5.0 |
+| MK-08d | 3 | 0.12 | 4.8 of 4.9 (98.3 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 1.1 / 1.1 / 2.0 |
 | MK-08e | 3 | 0.24 | 118.1 of 118.3 (99.9 %) | 0.000 (0.00) | 0.017 (1.38) | 0.0 | 0 | 10.1 / 10.0 / 22.4 |
-| MK-08f | 3 | 0.12 | 3.5 of 3.5 (99.5 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 1.0 / 1.0 / 1.8 |
+| MK-08f | 3 | 0.12 | 3.4 of 3.4 (99.9 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 1.0 / 1.0 / 1.8 |
 | MK-09a | 3 | 0.36 | 106.7 of 106.7 (100.0 %) | 0.000 (0.36) | 0.000 (0.72) | 0.0 | 0 | 26.2 / 25.8 / 24.3 |
 | MK-09d | 2 | 0.34 | 71.8 of 71.9 (99.9 %) | 0.000 (0.34) | 0.000 (0.69) | 0.0 | 0 | 39.7 / 38.8 / 45.3 |
 | MK-09e | 3 | 0.19 | 32.8 of 32.8 (100.0 %) | 0.000 (0.19) | 0.000 (0.38) | 0.0 | 0 | 2.3 / 2.3 / 3.5 |
 | MK-09f | 2 | 0.38 | 150.7 of 150.7 (100.0 %) | 0.000 (0.38) | 0.000 (0.76) | 0.0 | 0 | 12.1 / 11.9 / 13.1 |
 | MK-09g | 3 | 0.13 | 7.1 of 7.0 (100.0 %) | 0.000 (0.13) | 0.000 (0.25) | 0.0 | 0 | 0.6 / 0.6 / 1.1 |
-| MK-10a | 2 | 0.47 | 0.1 of 0.1 (91.4 %) | 0.000 (0.47) | 0.000 (0.94) | 0.0 | 0 | 0.1 / 0.1 / 0.8 |
+| MK-10a | 2 | 0.45 | 0.1 of 0.1 (103.1 %) | 0.000 (0.45) | 0.000 (0.00) | 0.0 | 0 | 0.1 / 0.1 / 0.7 |
+| MK-10b | 2 | 0.22 | 0.1 of 0.1 (101.5 %) | 0.000 (0.22) | 0.000 (0.44) | 0.0 | 0 | 0.1 / 0.1 / 0.5 |
 | MK-10c | 3 | 0.43 | 707.6 of 712.0 (99.4 %) | 0.000 (0.43) | 0.000 (0.86) | 0.0 | 0 | 29.6 / 29.6 / 38.8 |
 | MK-10d | 3 | 0.43 | 691.1 of 695.5 (99.4 %) | 0.000 (0.43) | 0.000 (0.86) | 0.0 | 0 | 26.6 / 26.6 / 33.3 |
+| MK-13 | 2 | 0.52 | 35.1 of 35.2 (99.8 %) | 0.000 (0.00) | 0.000 (1.04) | 0.0 | 0 | 4.6 / 4.6 / 6.0 |
+| MK-14 | 2 | 0.52 | 7.1 of 7.2 (99.7 %) | 0.000 (0.00) | 0.000 (1.04) | 0.0 | 0 | 2.9 / 2.9 / 3.8 |
+| MK-15c | 4 | 0.24 | 46.7 of 48.1 (97.1 %) | 0.000 (0.24) | 0.040 (1.06) | 0.0 | 0 | 19.9 / 19.5 / 26.1 |
 | MK-22b | 3 | 0.31 | 236.2 of 236.6 (99.9 %) | 0.000 (0.31) | 0.019 (1.25) | 0.0 | 0 | 9.8 / 9.8 / 11.4 |
 | MK-24 | 4 | 0.39 | 138.2 of 138.2 (100.0 %) | 0.000 (0.00) | 0.000 (0.78) | 0.0 | 0 | 6.1 / 6.1 / 10.2 |
 | MK-25 | 3 | 0.26 | 41.0 of 41.2 (99.5 %) | 0.000 (0.26) | 0.000 (0.73) | 0.0 | 0 | 7.3 / 7.1 / 8.6 |
@@ -309,14 +320,14 @@ moved 24 mm in the hopper's frame with the longer arm, so its program was redone
 | MK-27c | 5 | 0.20 | 62.5 of 62.8 (99.6 %) | 0.000 (0.21) | 0.131 (2.32) | 0.2 | 0 | 8.6 / 8.6 / 12.4 |
 | MK-27d | 1 | 0.13 | 3.9 of 3.9 (100.0 %) | 0.000 (0.00) | 0.000 (0.00) | 0.0 | 0 | 1.2 / 1.2 / 1.9 |
 | MK-28c | 3 | 0.13 | 8.4 of 8.4 (99.2 %) | 0.000 (0.00) | 0.000 (0.53) | 0.0 | 0 | 4.3 / 4.3 / 5.5 |
-| MK-28d | 3 | 0.12 | 4.0 of 4.0 (99.6 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 1.1 / 1.0 / 2.0 |
+| MK-28d | 3 | 0.12 | 4.0 of 4.0 (99.9 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 1.1 / 1.0 / 2.0 |
 | MK-28e | 3 | 0.30 | 244.6 of 244.7 (99.9 %) | 0.000 (0.00) | 0.006 (1.22) | 0.0 | 0 | 15.7 / 15.6 / 34.4 |
 | MK-29a | 1 | 0.25 | 1.4 of 1.4 (100.0 %) | 0.000 (0.25) | 0.000 (0.50) | 0.0 | 0 | 0.7 / 0.7 / 1.1 |
 | MK-29b | 1 | 0.12 | 0.1 of 0.1 (94.6 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 0.1 / 0.1 / 0.2 |
 | MK-29c | 3 | 0.12 | 0.1 of 0.1 (99.9 %) | 0.000 (0.00) | 0.000 (0.24) | 0.0 | 0 | 0.2 / 0.2 / 0.4 |
 | MK-29d | 1 | 0.12 | 2.3 of 2.5 (93.5 %) | 0.000 (0.00) | 0.031 (0.48) | 0.0 | 0 | 0.2 / 0.2 / 0.3 |
 | MK-30 | 2 | 0.14 | 15.1 of 15.2 (99.2 %) | 0.000 (0.00) | 0.000 (0.54) | 0.0 | 0 | 1.3 / 1.3 / 1.7 |
-| **All** | 100 | | | | | | | **399.8 / 397.0 / 551.6** |
+| **All** | 115 | | | | | | | **431.9 / 428.6 / 593.6** |
 <!-- /T3_SIM -->
 
 **What the fab still does differently from `ft_model.py`** (94e5d3f; each piece's `changes` gives the reason). CAD

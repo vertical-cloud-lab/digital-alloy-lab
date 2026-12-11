@@ -41,8 +41,8 @@
 | MK-11b | Exhaust collector | FT-0 | 1 | CNC mill | 4 / 0 | 3 (0) | 11.9 | 2.94 | 3.00 | 0.21 | 0.25 | 2.5 | **6.4** | 9.5 |
 | MK-12 | Stage shield, X-LSM150B (box) (217 long) | FT-1 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.00 | 0.25 | 0.8 | **0.8** | 0.8 |
 | MK-12b | Stage shield, X-LSM100B (cube) (166 long) | FT-1V | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.00 | 0.25 | 0.8 | **0.8** | 0.8 |
-| MK-13 | Cube top plate (Ideal Vacuum P108171 blank: window ring, drop tube, camera port) | FT-1V | 1 | CNC mill + tilted setup | 2 / 0 | 16 (16) | 6.2 | 1.94 | 2.50 | 1.16 | 1.00 | 3.5 | **6.6** | 8.6 |
-| MK-14 | Cube bottom plate (P108171 blank, bored for the rod gland) | FT-1V | 1 | CNC mill | 2 / 0 | 8 (4) | 3.8 | 1.82 | 2.50 | 0.08 | 1.00 | 2.5 | **5.4** | 6.9 |
+| MK-13 | Cube top plate (Ideal Vacuum P108171 blank: window ring, drop tube, camera port) | FT-1V | 1 | CNC mill + tilted setup | 2 / 0 | 16 (16) | 4.6 | 1.94 | 2.50 | 1.14 | 1.00 | 3.5 | **6.6** | 8.6 |
+| MK-14 | Cube bottom plate (P108171 blank, bored for the rod gland) | FT-1V | 1 | CNC mill | 2 / 0 | 8 (4) | 2.9 | 1.82 | 2.50 | 0.07 | 1.00 | 2.4 | **5.4** | 6.9 |
 | MK-15a | Piston-stage bracket plate | FT-1 | 1 | CNC mill | 2 / 0 | 8 (0) | 13.0 | 1.82 | 2.50 | 0.22 | 0.25 | 1.8 | **4.8** | 6.3 |
 | MK-15b | Piston-stage riser | FT-1 | 1 | CNC mill | 2 / 0 | 8 (8) | 2.7 | 1.82 | 1.50 | 0.08 | 0.25 | 1.7 | **3.6** | 5.2 |
 | MK-15c | Rod-end block: rod clamp, lead pocket, AE face | FT-1 | 1 | CNC mill + saw slit | 4 / 0 | 6 (1) | 19.9 | 2.99 | 3.00 | 0.51 | 0.25 | 2.8 | **6.8** | 9.9 |
@@ -86,9 +86,9 @@
 | S2 | 7 | 14.9 / 27.7 / 43.2 | 35.8 / **77.0** / 111.0 | - | $2,320 / 5,010 / 7,210 | 24.5 (58.2) |
 | FT-0 | 15 | 35.8 / 61.1 / 98.6 | 71.6 / **138.1** / 209.5 | 10-15 h | $4,650 / 8,980 / 13,620 | 61.1 (119.3) |
 | FT-1 | 10 | 16.1 / 33.7 / 47.2 | 87.7 / **171.8** / 256.8 | 25-40 h | $5,700 / 11,170 / 16,690 | 28.4 (147.7) |
-| FT-1T3 (after FT-1) | 22 | 44.4 / 90.1 / 139.4 | 132.1 / **261.9** / 396.2 | 40-60 h | $8,580 / 17,030 / 25,750 | 90.1 (237.8) |
-| FT-1V (after FT-1) | 14 | 32.5 / 62.9 / 91.4 | 120.2 / **234.7** / 348.2 | 30-48 h | $7,810 / 15,250 / 22,630 | 57.5 (205.2) |
-| every piece | 79 | | 164.6 / **324.8** / 487.6 | | $10,700 / 21,110 / 31,690 | 295.4 |
+| FT-1T3 (after FT-1) | 22 | 44.4 / 90.1 / 139.4 | 132.1 / **261.9** / 396.2 | 40-60 h | $8,590 / 17,030 / 25,750 | 90.1 (237.8) |
+| FT-1V (after FT-1) | 14 | 32.4 / 62.8 / 91.4 | 120.2 / **234.6** / 348.1 | 30-48 h | $7,810 / 15,250 / 22,630 | 57.5 (205.2) |
+| every piece | 79 | | 164.5 / **324.8** / 487.5 | | $10,690 / 21,110 / 31,690 | 295.3 |
 
 FT-1T3 and FT-1V each build on FT-1, so their cumulative figures do not include each other. Outside work (not in the hours): MK-24: wire EDM, outside: the 112.2 x 51.2 R5 bore (318 mm of path) and the 5 x 57 overflow slot (124 mm) through 40 mm of 6061, rough and two skims, $350-1,250, 6-16 working days (estimate, no shop asked: wire time from PR 339 §4.1 (FT-1T's 112.2 x 34.2 bore, 3-5 h) scaled by the cut length (x 1.56, same 40 mm); cost parts.csv F1e's $250-900 for the bore scaled by the cut area (x 1.39 with the slot); lead time fast_track.py's 6-16 working days).
 
@@ -101,5 +101,5 @@ Round 3, the reviewed case (review-r3.md section 4 per piece; programs fixed and
 | FT-0 | 57 / 15 | 94.6-127.3 | 116.3-169.6 | 71.6 / 138.1 / 209.5 |
 | FT-1 | 74 / 15 | 116.0-154.8 | 141.0-203.3 | 87.7 / 171.8 / 256.8 |
 | FT-1T3 | 114 / 27 | 174.8-233.8 | 212.9-307.3 | 132.1 / 261.9 / 396.2 |
-| FT-1V | 98 / 21 | 159.5-213.3 | 195.2-282.3 | 120.2 / 234.7 / 348.2 |
+| FT-1V | 98 / 21 | 159.4-213.2 | 195.1-282.3 | 120.2 / 234.6 / 348.1 |
 | FT-1T3 alone | 40 / 12 | 58.8-79.0 | 71.9-104.1 | 44.4 / 90.1 / 139.4 |

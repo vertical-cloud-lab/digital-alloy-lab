@@ -79,9 +79,9 @@
     "S1": 2.7,
     "S2": 4.47,
     "FT-0": 8.95,
-    "FT-1": 10.96,
+    "FT-1": 10.97,
     "FT-1V": 15.02,
-    "FT-1T3": 20.57
+    "FT-1T3": 20.56
    },
    "late_days": {
     "S1": 0.0,
@@ -91,7 +91,7 @@
     "FT-1V": 0.0
    },
    "t3": {
-    "pieces_done": 20.57,
+    "pieces_done": 20.56,
     "block_milled": 16.16,
     "edm_days": 6,
     "block_back": 22.16,
@@ -115,7 +115,7 @@
     "S1": 1.93,
     "S2": 2.51,
     "FT-0": 5.05,
-    "FT-1": 5.5,
+    "FT-1": 5.51,
     "FT-1V": 11.55,
     "FT-1T3": 9.84
    },
@@ -200,10 +200,10 @@
    },
    "t3": {
     "pieces_done": 40.57,
-    "block_milled": 31.64,
+    "block_milled": 31.63,
     "edm_days": 11,
-    "block_back": 42.64,
-    "ready": 42.64
+    "block_back": 42.63,
+    "ready": 42.63
    },
    "milestones_weeks": {
     "S1 guide-laser and scanner checks": 1.83,
@@ -224,7 +224,7 @@
     "S2": 4.83,
     "FT-0": 8.64,
     "FT-1": 10.92,
-    "FT-1V": 14.81,
+    "FT-1V": 14.8,
     "FT-1T3": 20.5
    },
    "late_days": {
@@ -1120,7 +1120,7 @@
      "pid": "MK-13",
      "state": "FT-1V",
      "start": 111.44,
-     "end": 116.1
+     "end": 116.08
     },
     {
      "who": 0,
@@ -1128,359 +1128,359 @@
      "pid": "MK-14",
      "state": "FT-1V",
      "start": 111.49,
-     "end": 115.07
+     "end": 115.06
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-21c",
      "state": "FT-1V",
-     "start": 115.07,
-     "end": 115.07
+     "start": 115.06,
+     "end": 115.06
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-21c",
      "state": "FT-1V",
-     "start": 115.07,
-     "end": 118.45
+     "start": 115.06,
+     "end": 118.44
     },
     {
      "who": 1,
      "kind": "cam",
      "pid": "MK-06c",
      "state": "FT-1T3",
-     "start": 116.1,
-     "end": 118.81
+     "start": 116.08,
+     "end": 118.79
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-06d",
      "state": "FT-1T3",
-     "start": 118.45,
-     "end": 120.57
+     "start": 118.44,
+     "end": 120.56
     },
     {
      "who": 1,
      "kind": "floor",
      "pid": "MK-06c",
      "state": "FT-1T3",
-     "start": 118.81,
-     "end": 122.68
+     "start": 118.79,
+     "end": 122.66
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-06d",
      "state": "FT-1T3",
-     "start": 120.57,
-     "end": 123.15
+     "start": 120.56,
+     "end": 123.14
     },
     {
      "who": 1,
      "kind": "cam",
      "pid": "MK-24",
      "state": "FT-1T3",
-     "start": 122.68,
-     "end": 125.8
+     "start": 122.66,
+     "end": 125.78
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-24s",
      "state": "FT-1T3",
-     "start": 123.15,
-     "end": 123.4
+     "start": 123.14,
+     "end": 123.39
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-24s",
      "state": "FT-1T3",
-     "start": 123.4,
-     "end": 125.33
+     "start": 123.39,
+     "end": 125.32
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-25",
      "state": "FT-1T3",
-     "start": 125.33,
-     "end": 127.81
+     "start": 125.32,
+     "end": 127.8
     },
     {
      "who": 1,
      "kind": "floor",
      "pid": "MK-24",
      "state": "FT-1T3",
-     "start": 125.8,
-     "end": 129.95
+     "start": 125.78,
+     "end": 129.93
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-25",
      "state": "FT-1T3",
-     "start": 127.81,
-     "end": 130.8
+     "start": 127.8,
+     "end": 130.79
     },
     {
      "who": 1,
      "kind": "cam",
      "pid": "MK-26",
      "state": "FT-1T3",
-     "start": 129.95,
-     "end": 131.74
+     "start": 129.93,
+     "end": 131.72
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-27a",
      "state": "FT-1T3",
-     "start": 130.8,
-     "end": 134.26
+     "start": 130.79,
+     "end": 134.25
     },
     {
      "who": 1,
      "kind": "floor",
      "pid": "MK-26",
      "state": "FT-1T3",
-     "start": 131.74,
-     "end": 133.81
+     "start": 131.72,
+     "end": 133.79
     },
     {
      "who": 1,
      "kind": "cam",
      "pid": "MK-27b",
      "state": "FT-1T3",
-     "start": 133.81,
-     "end": 134.97
+     "start": 133.79,
+     "end": 134.95
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-27a",
      "state": "FT-1T3",
-     "start": 134.26,
-     "end": 137.84
+     "start": 134.25,
+     "end": 137.83
     },
     {
      "who": 1,
      "kind": "floor",
      "pid": "MK-27b",
      "state": "FT-1T3",
-     "start": 134.97,
-     "end": 136.3
+     "start": 134.95,
+     "end": 136.28
     },
     {
      "who": 1,
      "kind": "cam",
      "pid": "MK-27c",
      "state": "FT-1T3",
-     "start": 136.3,
-     "end": 140.24
+     "start": 136.28,
+     "end": 140.22
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-27d",
      "state": "FT-1T3",
-     "start": 137.84,
-     "end": 138.97
+     "start": 137.83,
+     "end": 138.96
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-27d",
      "state": "FT-1T3",
-     "start": 138.97,
-     "end": 140.19
+     "start": 138.96,
+     "end": 140.18
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-27e",
      "state": "FT-1T3",
-     "start": 140.19,
-     "end": 140.19
+     "start": 140.18,
+     "end": 140.18
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-27e",
      "state": "FT-1T3",
-     "start": 140.19,
-     "end": 141.02
+     "start": 140.18,
+     "end": 141.01
     },
     {
      "who": 1,
      "kind": "floor",
      "pid": "MK-27c",
      "state": "FT-1T3",
-     "start": 140.24,
-     "end": 144.39
+     "start": 140.22,
+     "end": 144.37
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-28a",
      "state": "FT-1T3",
-     "start": 141.02,
-     "end": 141.52
+     "start": 141.01,
+     "end": 141.51
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-28a",
      "state": "FT-1T3",
-     "start": 141.52,
-     "end": 142.35
+     "start": 141.51,
+     "end": 142.34
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-28b",
      "state": "FT-1T3",
-     "start": 142.35,
-     "end": 142.85
+     "start": 142.34,
+     "end": 142.84
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-28b",
      "state": "FT-1T3",
-     "start": 142.85,
-     "end": 143.18
+     "start": 142.84,
+     "end": 143.17
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-28c",
      "state": "FT-1T3",
-     "start": 143.18,
-     "end": 145.51
+     "start": 143.17,
+     "end": 145.5
     },
     {
      "who": 1,
      "kind": "cam",
      "pid": "MK-28d",
      "state": "FT-1T3",
-     "start": 144.39,
-     "end": 146.73
+     "start": 144.37,
+     "end": 146.71
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-28c",
      "state": "FT-1T3",
-     "start": 145.51,
-     "end": 148.09
+     "start": 145.5,
+     "end": 148.08
     },
     {
      "who": 1,
      "kind": "floor",
      "pid": "MK-28d",
      "state": "FT-1T3",
-     "start": 146.73,
-     "end": 149.27
+     "start": 146.71,
+     "end": 149.25
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-28e",
      "state": "FT-1T3",
-     "start": 148.09,
-     "end": 150.47
+     "start": 148.08,
+     "end": 150.46
     },
     {
      "who": 1,
      "kind": "cam",
      "pid": "MK-29a",
      "state": "FT-1T3",
-     "start": 149.27,
-     "end": 151.42
+     "start": 149.25,
+     "end": 151.4
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-28e",
      "state": "FT-1T3",
-     "start": 150.47,
-     "end": 153.24
+     "start": 150.46,
+     "end": 153.23
     },
     {
      "who": 1,
      "kind": "floor",
      "pid": "MK-29a",
      "state": "FT-1T3",
-     "start": 151.42,
-     "end": 153.68
+     "start": 151.4,
+     "end": 153.66
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-29b",
      "state": "FT-1T3",
-     "start": 153.24,
-     "end": 155.37
+     "start": 153.23,
+     "end": 155.36
     },
     {
      "who": 1,
      "kind": "cam",
      "pid": "MK-29c",
      "state": "FT-1T3",
-     "start": 153.68,
-     "end": 157.04
+     "start": 153.66,
+     "end": 157.02
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-29b",
      "state": "FT-1T3",
-     "start": 155.37,
-     "end": 158.18
+     "start": 155.36,
+     "end": 158.17
     },
     {
      "who": 1,
      "kind": "floor",
      "pid": "MK-29c",
      "state": "FT-1T3",
-     "start": 157.04,
-     "end": 160.62
+     "start": 157.02,
+     "end": 160.6
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-29d",
      "state": "FT-1T3",
-     "start": 158.18,
-     "end": 159.28
+     "start": 158.17,
+     "end": 159.27
     },
     {
      "who": 0,
      "kind": "floor",
      "pid": "MK-29d",
      "state": "FT-1T3",
-     "start": 159.28,
-     "end": 160.5
+     "start": 159.27,
+     "end": 160.49
     },
     {
      "who": 0,
      "kind": "cam",
      "pid": "MK-30",
      "state": "FT-1T3",
-     "start": 160.5,
-     "end": 162.2
+     "start": 160.49,
+     "end": 162.19
     },
     {
      "who": 1,
      "kind": "floor",
      "pid": "MK-30",
      "state": "FT-1T3",
-     "start": 162.2,
-     "end": 163.98
+     "start": 162.19,
+     "end": 163.97
     }
    ]
   },
@@ -1529,7 +1529,7 @@
     "S2": 13.87,
     "FT-0": 26.18,
     "FT-1": 32.08,
-    "FT-1V": 43.51,
+    "FT-1V": 43.5,
     "FT-1T3": 60.92
    },
    "late_days": {
@@ -1537,7 +1537,7 @@
     "S2": 8.37,
     "FT-0": 16.18,
     "FT-1": 20.08,
-    "FT-1V": 26.51
+    "FT-1V": 26.5
    },
    "t3": {
     "pieces_done": 60.92,
@@ -1602,7 +1602,7 @@
     "FT-0": 8.98,
     "FT-1": 11.16,
     "FT-1V": 14.64,
-    "FT-1T3": 20.62
+    "FT-1T3": 20.61
    },
    "late_days": {
     "S1": 0.0,
@@ -1612,7 +1612,7 @@
     "FT-1V": 0.0
    },
    "t3": {
-    "pieces_done": 20.62,
+    "pieces_done": 20.61,
     "block_milled": 15.98,
     "edm_days": 16,
     "block_back": 31.98,
@@ -1709,7 +1709,7 @@
     "S2": 4.84,
     "FT-0": 8.65,
     "FT-1": 10.93,
-    "FT-1V": 14.8,
+    "FT-1V": 14.79,
     "FT-1T3": 20.49
    },
    "late_days": {

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-11 15:12 UTC",
+ "made": "2026-12-11 15:47 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -7958,7 +7958,9 @@
    "lathe": [],
    "manual": [],
    "tol": [],
-   "notes": [],
+   "notes": [
+    "NOT RESOLVED (#363): ft_model now puts the box's roof on the door's inner face (L['roof_in'], #350: Saginaw's STEP), so the cover reaching the clamp ring is 26.6 tall: more than the 1/2 in. plate here, and the M4 x 25 no longer reach MK-02c. Thicker stock (1-1/4 in.) and longer screws, or a shorter cover with a spacer, need a decision; the program and the hours are still for the 10.9 mm cover"
+   ],
    "changes": [
     "FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the cover is 26.6 tall; \u00d8120 and \u00d892 as the base",
     "#348: 0.1 taller (26.6), as the base's top drops 0.1 with the 1.0 mm slide's pocket"
@@ -14192,7 +14194,9 @@
    "lathe": [],
    "manual": [],
    "tol": [],
-   "notes": [],
+   "notes": [
+    "NOT RESOLVED (#363): this cover's height is taken from the box's roof (L_BOX), which ft_model now puts on the door's inner face (#350: Saginaw's STEP), so it is 26.7 tall: more than the 1/2 in. plate here, and the M4 x 20 no longer reach MK-02f. Whether the cube's cover (under the drop tube) should change at all needs a decision; the program and the hours are still for the 11.0 mm cover"
+   ],
    "changes": [
     "v2: the holder hangs from the clamp ring with no gap (ft_model cs_top = the ring's underside), so the cover is 26.7 tall (v1 4.4); opening 44",
     "in the cube ft_model hangs the holder 2.1 mm lower under the drop tube (MK-02f): the drop tube is made 2.1 mm shorter so round 3's 11.0 cover fits",

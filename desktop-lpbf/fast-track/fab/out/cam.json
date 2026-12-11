@@ -1617,10 +1617,10 @@
    "stock_box_setup": [
     -44.0,
     -44.0,
-    -84.8,
+    -84.76,
     88.0,
     88.0,
-    84.8
+    84.76
    ],
    "gcode": "gcode/MK-02f_A.ngc",
    "ops": [
@@ -1675,12 +1675,12 @@
     0.0,
     88.0,
     88.0,
-    84.8
+    84.76
    ],
    "gcode": "gcode/MK-02f_B.ngc",
    "ops": [
     {
-     "label": "Drill 4 x 4.50 M4, z 84.80 to -1.85",
+     "label": "Drill 4 x 4.50 M4, z 84.76 to -1.85",
      "tool": 29,
      "tool_name": "4.50 mm drill, long series (82 mm flutes)",
      "feed_mm_min": 915.3,
@@ -3433,7 +3433,7 @@
    "up": "+Z",
    "label": "top up: face, outline",
    "repeat": 1,
-   "g0_links_to_g1": 78,
+   "g0_links_to_g1": 70,
    "rotation": [
     [
      1,
@@ -3457,12 +3457,12 @@
     -1.5,
     6.35,
     50.0,
-    12.7
+    15.2
    ],
    "gcode": "gcode/MK-08c_A.ngc",
    "ops": [
     {
-     "label": "Face top 11.20 to z 10.50",
+     "label": "Face top 13.70 to z 13.00",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
@@ -3473,25 +3473,25 @@
      "rapid_min": 0.0
     },
     {
-     "label": "Outside, adaptive, z 10.50 to 1.20",
+     "label": "Outside, adaptive, z 13.00 to 1.20",
      "tool": 3,
      "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes (long reach)",
      "feed_mm_min": 925.8,
      "kind": "outline",
-     "safe_z": 14.2,
-     "freecad_cycle_time": "00:00:51",
-     "commands": 368,
-     "cut_min": 0.57,
+     "safe_z": 16.7,
+     "freecad_cycle_time": "00:00:52",
+     "commands": 356,
+     "cut_min": 0.58,
      "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 2,
-   "cut_min": 0.62,
+   "cut_min": 0.63,
    "rapid_min": 0.01,
    "total_min": 0.63,
-   "freecad_cycle_min": 0.93,
-   "freecad_job_cycle": "00:00:56"
+   "freecad_cycle_min": 0.95,
+   "freecad_job_cycle": "00:00:57"
   },
   {
    "pid": "MK-08c",
@@ -3520,10 +3520,10 @@
    "stock_box_setup": [
     -2.0,
     -25.0,
-    -11.2,
+    -13.7,
     6.35,
     50.0,
-    12.7
+    15.2
    ],
    "gcode": "gcode/MK-08c_B.ngc",
    "ops": [
@@ -3587,7 +3587,7 @@
     -1.5,
     -4.35,
     50.0,
-    12.7,
+    15.2,
     6.35
    ],
    "gcode": "gcode/MK-08c_C.ngc",
@@ -3599,7 +3599,7 @@
      "feed_mm_min": 324.0,
      "kind": "drill",
      "holes": 2,
-     "freecad_cycle_time": "00:00:11",
+     "freecad_cycle_time": "00:00:10",
      "commands": 11,
      "cut_min": 0.04,
      "rapid_min": 0.0
@@ -3610,8 +3610,8 @@
    "cut_min": 0.04,
    "rapid_min": 0.0,
    "total_min": 0.05,
-   "freecad_cycle_min": 0.18,
-   "freecad_job_cycle": "00:00:11"
+   "freecad_cycle_min": 0.17,
+   "freecad_job_cycle": "00:00:10"
   },
   {
    "pid": "MK-08d",
@@ -3619,7 +3619,7 @@
    "up": "+Z",
    "label": "top up: face, outline through (on parallels, tabs kept by 0.3 skin), c'bores",
    "repeat": 1,
-   "g0_links_to_g1": 20,
+   "g0_links_to_g1": 21,
    "rotation": [
     [
      1,
@@ -3639,10 +3639,10 @@
    ],
    "stock_box_setup": [
     -9.53,
-    21.0,
+    21.79,
     -0.76,
     19.06,
-    73.0,
+    72.21,
     9.53
    ],
    "gcode": "gcode/MK-08d_A.ngc",
@@ -3666,7 +3666,7 @@
      "kind": "outline",
      "safe_z": 11.77,
      "freecad_cycle_time": "00:00:11",
-     "commands": 85,
+     "commands": 86,
      "cut_min": 0.14,
      "rapid_min": 0.0
     },
@@ -3696,7 +3696,7 @@
    ],
    "errors": [],
    "tool_changes": 3,
-   "cut_min": 0.92,
+   "cut_min": 0.91,
    "rapid_min": 0.01,
    "total_min": 0.93,
    "freecad_cycle_min": 1.78,
@@ -3731,7 +3731,7 @@
     -94.0,
     -8.77,
     19.06,
-    73.0,
+    72.21,
     9.53
    ],
    "gcode": "gcode/MK-08d_B.ngc",
@@ -3786,12 +3786,12 @@
     -94.0,
     19.06,
     9.53,
-    73.0
+    72.21
    ],
    "gcode": "gcode/MK-08d_C.ngc",
    "ops": [
     {
-     "label": "Drill 2 x 2.50 M3, z -23.00 to -31.75",
+     "label": "Drill 2 x 2.50 M3, z -23.79 to -32.54",
      "tool": 25,
      "tool_name": "2.50 mm drill, jobber (30 mm flutes)",
      "feed_mm_min": 502.2,
@@ -4091,10 +4091,10 @@
    ],
    "stock_box_setup": [
     -9.53,
-    21.0,
+    21.79,
     -0.76,
     19.06,
-    49.0,
+    48.21,
     9.53
    ],
    "gcode": "gcode/MK-08f_A.ngc",
@@ -4106,8 +4106,8 @@
      "feed_mm_min": 1737.4,
      "kind": "face",
      "freecad_cycle_time": "00:00:09",
-     "commands": 21,
-     "cut_min": 0.1,
+     "commands": 19,
+     "cut_min": 0.09,
      "rapid_min": 0.0
     },
     {
@@ -4183,7 +4183,7 @@
     -70.0,
     -8.77,
     19.06,
-    49.0,
+    48.21,
     9.53
    ],
    "gcode": "gcode/MK-08f_B.ngc",
@@ -4195,16 +4195,16 @@
      "feed_mm_min": 1737.4,
      "kind": "face",
      "freecad_cycle_time": "00:00:07",
-     "commands": 21,
-     "cut_min": 0.1,
+     "commands": 19,
+     "cut_min": 0.09,
      "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 1,
-   "cut_min": 0.1,
+   "cut_min": 0.09,
    "rapid_min": 0.0,
-   "total_min": 0.1,
+   "total_min": 0.09,
    "freecad_cycle_min": 0.12,
    "freecad_job_cycle": "00:00:07"
   },
@@ -4238,12 +4238,12 @@
     -70.0,
     19.06,
     9.53,
-    49.0
+    48.21
    ],
    "gcode": "gcode/MK-08f_C.ngc",
    "ops": [
     {
-     "label": "Drill 2 x 2.50 M3, z -23.00 to -31.076",
+     "label": "Drill 2 x 2.50 M3, z -23.79 to -32.055",
      "tool": 25,
      "tool_name": "2.50 mm drill, jobber (30 mm flutes)",
      "feed_mm_min": 502.2,
@@ -5505,10 +5505,10 @@
    ],
    "stock_box_setup": [
     -47.625,
-    -124.567,
+    -108.867,
     -47.625,
     95.25,
-    124.567,
+    108.867,
     95.25
    ],
    "gcode": "gcode/MK-10a_A.ngc",
@@ -5520,7 +5520,7 @@
      "feed_mm_min": 502.2,
      "kind": "drill",
      "holes": 4,
-     "freecad_cycle_time": "00:00:23",
+     "freecad_cycle_time": "00:00:22",
      "commands": 15,
      "cut_min": 0.06,
      "rapid_min": 0.01
@@ -5531,8 +5531,8 @@
    "cut_min": 0.06,
    "rapid_min": 0.01,
    "total_min": 0.07,
-   "freecad_cycle_min": 0.38,
-   "freecad_job_cycle": "00:00:23"
+   "freecad_cycle_min": 0.37,
+   "freecad_job_cycle": "00:00:22"
   },
   {
    "pid": "MK-10a",
@@ -5560,10 +5560,10 @@
    ],
    "stock_box_setup": [
     -47.625,
-    -124.567,
+    -108.867,
     -47.625,
     95.25,
-    124.567,
+    108.867,
     95.25
    ],
    "gcode": "gcode/MK-10a_B.ngc",
@@ -5575,7 +5575,7 @@
      "feed_mm_min": 502.2,
      "kind": "drill",
      "holes": 4,
-     "freecad_cycle_time": "00:00:23",
+     "freecad_cycle_time": "00:00:22",
      "commands": 15,
      "cut_min": 0.06,
      "rapid_min": 0.01
@@ -5586,8 +5586,8 @@
    "cut_min": 0.06,
    "rapid_min": 0.01,
    "total_min": 0.07,
-   "freecad_cycle_min": 0.38,
-   "freecad_job_cycle": "00:00:23"
+   "freecad_cycle_min": 0.37,
+   "freecad_job_cycle": "00:00:22"
   },
   {
    "pid": "MK-10b",
@@ -5618,19 +5618,19 @@
     0.0,
     -30.16,
     60.32,
-    21.7,
+    29.4,
     60.32
    ],
    "gcode": "gcode/MK-10b_A.ngc",
    "ops": [
     {
-     "label": "Drill 4 x 2.50 M3, z 27.67 to 22.044",
+     "label": "Drill 4 x 2.50 M3, z 27.67 to 22.42",
      "tool": 25,
      "tool_name": "2.50 mm drill, jobber (30 mm flutes)",
      "feed_mm_min": 502.2,
      "kind": "drill",
      "holes": 4,
-     "freecad_cycle_time": "00:00:13",
+     "freecad_cycle_time": "00:00:14",
      "commands": 15,
      "cut_min": 0.06,
      "rapid_min": 0.01
@@ -5641,8 +5641,8 @@
    "cut_min": 0.06,
    "rapid_min": 0.01,
    "total_min": 0.07,
-   "freecad_cycle_min": 0.22,
-   "freecad_job_cycle": "00:00:13"
+   "freecad_cycle_min": 0.23,
+   "freecad_job_cycle": "00:00:14"
   },
   {
    "pid": "MK-10b",
@@ -5673,19 +5673,19 @@
     0.0,
     -30.16,
     60.32,
-    21.7,
+    29.4,
     60.32
    ],
    "gcode": "gcode/MK-10b_B.ngc",
    "ops": [
     {
-     "label": "Drill 4 x 2.50 M3, z 27.67 to 22.045",
+     "label": "Drill 4 x 2.50 M3, z 27.67 to 22.043",
      "tool": 25,
      "tool_name": "2.50 mm drill, jobber (30 mm flutes)",
      "feed_mm_min": 502.2,
      "kind": "drill",
      "holes": 4,
-     "freecad_cycle_time": "00:00:13",
+     "freecad_cycle_time": "00:00:14",
      "commands": 15,
      "cut_min": 0.06,
      "rapid_min": 0.01
@@ -5696,8 +5696,8 @@
    "cut_min": 0.06,
    "rapid_min": 0.01,
    "total_min": 0.07,
-   "freecad_cycle_min": 0.22,
-   "freecad_job_cycle": "00:00:13"
+   "freecad_cycle_min": 0.23,
+   "freecad_job_cycle": "00:00:14"
   },
   {
    "pid": "MK-10c",
@@ -6740,12 +6740,12 @@
     ]
    ],
    "stock_box_setup": [
-    -150.9,
-    -150.9,
+    -150.875,
+    -150.875,
     0.0,
-    301.8,
-    301.8,
-    22.9
+    301.75,
+    301.75,
+    15.24
    ],
    "gcode": "gcode/MK-13_A.ngc",
    "ops": [
@@ -6755,36 +6755,36 @@
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "pocket",
-     "freecad_cycle_time": "00:00:44",
+     "freecad_cycle_time": "00:00:42",
      "commands": 74,
      "cut_min": 0.78,
      "rapid_min": 0.01
     },
     {
-     "label": "window bore 53, helix z 22.90 to -0.50",
+     "label": "window bore 53, helix z 15.24 to -0.50",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "bore",
-     "freecad_cycle_time": "00:06:09",
-     "commands": 231,
-     "cut_min": 4.98,
+     "freecad_cycle_time": "00:04:15",
+     "commands": 167,
+     "cut_min": 3.45,
      "rapid_min": 0.01
     },
     {
-     "label": "Drill 4 x 2.50 M3, z 22.90 to 14.15",
+     "label": "Drill 4 x 2.50 M3, z 15.24 to 6.49",
      "tool": 25,
      "tool_name": "2.50 mm drill, jobber (30 mm flutes)",
      "feed_mm_min": 502.2,
      "kind": "drill",
      "holes": 4,
-     "freecad_cycle_time": "00:00:27",
+     "freecad_cycle_time": "00:00:26",
      "commands": 15,
      "cut_min": 0.09,
      "rapid_min": 0.02
     },
     {
-     "label": "Drill 8 x 4.20 M5, z 22.60 to 9.34",
+     "label": "Drill 8 x 4.20 M5, z 14.94 to 1.68",
      "tool": 28,
      "tool_name": "4.20 mm drill, jobber (43 mm flutes)",
      "feed_mm_min": 850.5,
@@ -6798,11 +6798,11 @@
    ],
    "errors": [],
    "tool_changes": 3,
-   "cut_min": 6.01,
+   "cut_min": 4.48,
    "rapid_min": 0.07,
-   "total_min": 6.08,
-   "freecad_cycle_min": 7.68,
-   "freecad_job_cycle": "00:07:41"
+   "total_min": 4.55,
+   "freecad_cycle_min": 5.73,
+   "freecad_job_cycle": "00:05:44"
   },
   {
    "pid": "MK-13",
@@ -6829,12 +6829,12 @@
     ]
    ],
    "stock_box_setup": [
-    -150.9,
-    -150.9,
-    -22.9,
-    301.8,
-    301.8,
-    22.9
+    -150.875,
+    -150.875,
+    -15.24,
+    301.75,
+    301.75,
+    15.24
    ],
    "gcode": "gcode/MK-13_B.ngc",
    "ops": [
@@ -6884,12 +6884,12 @@
     ]
    ],
    "stock_box_setup": [
-    -150.9,
-    -150.9,
+    -150.875,
+    -150.875,
     0.0,
-    301.8,
-    301.8,
-    22.9
+    301.75,
+    301.75,
+    15.24
    ],
    "gcode": "gcode/MK-14_A.ngc",
    "ops": [
@@ -6899,31 +6899,31 @@
      "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes (long reach)",
      "feed_mm_min": 925.8,
      "kind": "pocket",
-     "freecad_cycle_time": "00:00:49",
+     "freecad_cycle_time": "00:00:46",
      "commands": 75,
      "cut_min": 0.89,
      "rapid_min": 0.01
     },
     {
-     "label": "Drill 4 x 5.50 M5, z 22.60 to -2.15",
+     "label": "Drill 4 x 5.50 M5, z 14.94 to -2.15",
      "tool": 31,
      "tool_name": "5.50 mm drill, long series (91 mm flutes)",
      "feed_mm_min": 1117.8,
      "kind": "drill",
      "holes": 4,
-     "freecad_cycle_time": "00:00:09",
+     "freecad_cycle_time": "00:00:08",
      "commands": 15,
-     "cut_min": 0.1,
-     "rapid_min": 0.03
+     "cut_min": 0.07,
+     "rapid_min": 0.02
     }
    ],
    "errors": [],
    "tool_changes": 2,
-   "cut_min": 0.99,
-   "rapid_min": 0.03,
-   "total_min": 1.02,
-   "freecad_cycle_min": 0.97,
-   "freecad_job_cycle": "00:00:58"
+   "cut_min": 0.96,
+   "rapid_min": 0.02,
+   "total_min": 0.99,
+   "freecad_cycle_min": 0.9,
+   "freecad_job_cycle": "00:00:54"
   },
   {
    "pid": "MK-14",
@@ -6950,24 +6950,24 @@
     ]
    ],
    "stock_box_setup": [
-    -150.9,
-    -150.9,
-    -22.9,
-    301.8,
-    301.8,
-    22.9
+    -150.875,
+    -150.875,
+    -15.24,
+    301.75,
+    301.75,
+    15.24
    ],
    "gcode": "gcode/MK-14_B.ngc",
    "ops": [
     {
-     "label": "rod hole 20, helix z 0.00 to -23.40",
+     "label": "rod hole 20, helix z 0.00 to -15.74",
      "tool": 3,
      "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes (long reach)",
      "feed_mm_min": 925.8,
      "kind": "bore",
-     "freecad_cycle_time": "00:03:08",
-     "commands": 175,
-     "cut_min": 2.65,
+     "freecad_cycle_time": "00:02:10",
+     "commands": 127,
+     "cut_min": 1.83,
      "rapid_min": 0.01
     },
     {
@@ -6985,11 +6985,11 @@
    ],
    "errors": [],
    "tool_changes": 2,
-   "cut_min": 2.71,
+   "cut_min": 1.9,
    "rapid_min": 0.05,
-   "total_min": 2.76,
-   "freecad_cycle_min": 3.88,
-   "freecad_job_cycle": "00:03:53"
+   "total_min": 1.95,
+   "freecad_cycle_min": 2.92,
+   "freecad_job_cycle": "00:02:55"
   },
   {
    "pid": "MK-15a",
@@ -7592,7 +7592,7 @@
    "pid": "MK-15c",
    "setup": "MK-15c_D",
    "up": "+X",
-   "label": "+x (AE) face up: clamp-screw hole",
+   "label": "+x (AE) face up: clamp-screw hole, the hold-down's M3 tap",
    "repeat": 1,
    "g0_links_to_g1": 0,
    "rotation": [
@@ -7623,6 +7623,18 @@
    "gcode": "gcode/MK-15c_D.ngc",
    "ops": [
     {
+     "label": "Drill 1 x 2.50 M3, z 32.00 to 23.25",
+     "tool": 25,
+     "tool_name": "2.50 mm drill, jobber (30 mm flutes)",
+     "feed_mm_min": 502.2,
+     "kind": "drill",
+     "holes": 1,
+     "freecad_cycle_time": "00:00:10",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.01
+    },
+    {
      "label": "Drill 1 x 4.50 M4, z 32.00 to -33.85",
      "tool": 29,
      "tool_name": "4.50 mm drill, long series (82 mm flutes)",
@@ -7647,12 +7659,12 @@
     }
    ],
    "errors": [],
-   "tool_changes": 2,
-   "cut_min": 1.0,
+   "tool_changes": 3,
+   "cut_min": 1.02,
    "rapid_min": 0.05,
-   "total_min": 1.04,
-   "freecad_cycle_min": 1.73,
-   "freecad_job_cycle": "00:01:44"
+   "total_min": 1.07,
+   "freecad_cycle_min": 1.9,
+   "freecad_job_cycle": "00:01:54"
   },
   {
    "pid": "MK-16",
@@ -10198,7 +10210,7 @@
    "up": "+Z",
    "label": "top up: face, outline through, c'bore",
    "repeat": 1,
-   "g0_links_to_g1": 20,
+   "g0_links_to_g1": 21,
    "rotation": [
     [
      1,
@@ -10218,10 +10230,10 @@
    ],
    "stock_box_setup": [
     -9.53,
-    35.0,
+    35.79,
     -0.76,
     19.06,
-    59.0,
+    58.21,
     9.53
    ],
    "gcode": "gcode/MK-28d_A.ngc",
@@ -10245,7 +10257,7 @@
      "kind": "outline",
      "safe_z": 11.77,
      "freecad_cycle_time": "00:00:11",
-     "commands": 86,
+     "commands": 88,
      "cut_min": 0.13,
      "rapid_min": 0.0
     },
@@ -10310,7 +10322,7 @@
     -94.0,
     -8.77,
     19.06,
-    59.0,
+    58.21,
     9.53
    ],
    "gcode": "gcode/MK-28d_B.ngc",
@@ -10321,7 +10333,7 @@
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "face",
-     "freecad_cycle_time": "00:00:09",
+     "freecad_cycle_time": "00:00:08",
      "commands": 23,
      "cut_min": 0.11,
      "rapid_min": 0.0
@@ -10332,8 +10344,8 @@
    "cut_min": 0.11,
    "rapid_min": 0.0,
    "total_min": 0.11,
-   "freecad_cycle_min": 0.15,
-   "freecad_job_cycle": "00:00:09"
+   "freecad_cycle_min": 0.13,
+   "freecad_job_cycle": "00:00:08"
   },
   {
    "pid": "MK-28d",
@@ -10365,12 +10377,12 @@
     -94.0,
     19.06,
     9.53,
-    59.0
+    58.21
    ],
    "gcode": "gcode/MK-28d_C.ngc",
    "ops": [
     {
-     "label": "Drill 2 x 2.50 M3, z -37.00 to -45.75",
+     "label": "Drill 2 x 2.50 M3, z -37.79 to -46.54",
      "tool": 25,
      "tool_name": "2.50 mm drill, jobber (30 mm flutes)",
      "feed_mm_min": 502.2,

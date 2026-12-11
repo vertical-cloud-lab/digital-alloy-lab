@@ -678,6 +678,12 @@ def mk02_holder():
                     "in the cube ft_model hangs the holder 2.1 mm lower under the drop tube (MK-02f): the drop tube is "
                     "made 2.1 mm shorter so round 3's 11.0 cover fits",
                     "FT-1T3: the cube's alone (FT-1V); the box's holder is the Ø120 one for the Ø101.6 slide (MK-02d/e)"]
+    if hc > 12.7 - 0.3:
+        pcc.notes += ["NOT RESOLVED (#363): this cover's height is taken from the box's roof (L_BOX), which ft_model now "
+                      "puts on the door's inner face (#350: Saginaw's STEP), so it is %.1f tall: more than the 1/2 in. "
+                      "plate here, and the M4 x 20 no longer reach MK-02f. Whether the cube's cover (under the drop "
+                      "tube) should change at all needs a decision; the program and the hours are still for the 11.0 mm "
+                      "cover" % hc]
     return [pcb, pcc]
 
 
@@ -835,6 +841,12 @@ def mk02_box():
     pcc.changes += ["FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the "
                     "cover is %.1f tall; Ø120 and Ø%.0f as the base" % (hc, 2 * cs_ri)]
     pcc.changes += ["#348: 0.1 taller (%.1f), as the base's top drops 0.1 with the 1.0 mm slide's pocket" % hc]
+    if hc > 12.7 - 0.3:
+        pcc.notes += ["NOT RESOLVED (#363): ft_model now puts the box's roof on the door's inner face (L['roof_in'], "
+                      "#350: Saginaw's STEP), so the cover reaching the clamp ring is %.1f tall: more than the 1/2 in. "
+                      "plate here, and the M4 x 25 no longer reach MK-02c. Thicker stock (1-1/4 in.) and longer screws, "
+                      "or a shorter cover with a spacer, need a decision; the program and the hours are still for the "
+                      "10.9 mm cover" % hc]
     out.append(pcc)
     return out
 
