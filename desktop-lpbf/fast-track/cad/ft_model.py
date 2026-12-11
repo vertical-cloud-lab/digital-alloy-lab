@@ -170,7 +170,9 @@ P = dict(
     },                            # 20 mm lower than the FEA's (275): it grazed the back right knee brace (joints worker)
     post=45.0, front_post_gap=25.0, knee=120.0,   # post size; front posts this far in front of the front rail; knee brace
     knee_front=80.0,              # front knee braces ("four_post_braced_front"): clear of the collimator
-    head_flange=60.0, head_gussets_y=(-10.0, 40.0, 90.0),   # MK-09's top flange depth (-x) on both beams, gusset positions
+    head_flange=83.0, head_gussets_y=(-10.0, 40.0, 90.0),   # MK-09's top flange depth (-x) on both beams, gusset positions
+                                 # (#364: was 60; 83 puts the POWER IN slot's bridge 30.6 mm past the +-15 V plug)
+    head_gusset_w=55.0,          # #364: the gussets' top edge (-x), held at the old flange depth less 5 when the flange grew
     head_gussets_y_g2=(-100.6, -15.0, 22.0),     # "four_post_braced_front_g2": under the head, down to the plate's bottom
     head_gusset_stop=2.0,        # #364: the gussets over the input stack (y -100.6, -15) stop this far above its input
                                  # plate (the stack is the bought unit's, fitted to its photos); the one at y 22 runs full
@@ -1071,8 +1073,15 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         # the adapter's sleeve (#350 to re-check)
         yk_ = lay + P["head_side"][1] + LO.HS25["conn_y"]
         tf = tf.cut(box(fl_x0 - P["head_flange"] + 9.0, fl_x1 + 1, yk_ - 12.0, yk_ + 13.0, zt_ - 1, zt_ + 13.0))  # #364: +1 on +y, the POWER IN label
-        tf = tf.cut(box(fl_x0 - P["head_flange"] - 1, fl_x0 - P["head_flange"] + 10.0, y_in - 26.0, y_in + 26.0,
-                        zt_ - 1, zt_ + 13.0))
+        # #364 (resume): the flange is 23 mm deeper (head_flange 60 -> 83) so the +-15 V plug on POWER IN comes 30 mm
+        # straight off before the bridge (it had 7.6); it then reaches over MK-22b on the input plate, so the sleeve's
+        # notch became one that clears the adapter's 84 mm flange by 1.5 mm (and the collimator standing in it)
+        st0_ = LO.input_stack()
+        sx0_ = AX + V(-(fl_x1 - fl_x0), 0, 0)
+        s0_ = st0_["axes"][0]
+        pp0_, pd0_ = st0_["port"]
+        a22 = LO.place(LO.collimator_adapter(), (V(*pp0_) + sx0_).toTuple(), s0_, V(*pd0_).cross(s0_)).BoundingBox()
+        tf = tf.cut(box(fl_x0 - P["head_flange"] - 1, a22.xmax + 1.5, a22.ymin - 1.5, a22.ymax + 1.5, zt_ - 1, zt_ + 13.0))
         add("Head-plate top flange on both cross-beams (MK-09)", tf, C["alu"], "MK-09", "optics")
         gs = []
         # g2 (FEA on e5e894a: the head swung on the plate's free lower part): gussets under the head's footprint, run
@@ -1087,7 +1096,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         sx_ = AX + V(-(fl_x1 - fl_x0), 0, 0)
         sbb = comp([st_[k] for k in ("plate", "rail", "turret", "base", "block", "mount")]).translate(sx_).BoundingBox()
         z_cut = sbb.zmax + P["head_gusset_stop"]
-        wg = P["head_flange"] - 5
+        wg = P["head_gusset_w"]                       # #364: not tied to the flange's depth any more
         for yg in gy:                                 # clear of the input turret and mirror block (y -95..-25)
             over = g2 and sbb.ymin - gt < yg < sbb.ymax + gt
             if over:

@@ -1577,7 +1577,7 @@ def mk09_gussets():
     z 0 = the plate's bottom edge; y 0 = the gusset's mid-plane"""
     f = FR
     H = f["zt"] - (f["hb"] + 5.0)
-    W = P["head_flange"] - 5.0
+    W = P["head_gusset_w"]                     # #364: the gussets stay 55 wide; the flange grew to 83
     t = mm(5 / 16)
     zc = GZ_C
     xc = -W * zc / H                               # where the trapezoid's slanted edge meets its lower edge
