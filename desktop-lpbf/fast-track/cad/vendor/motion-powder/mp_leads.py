@@ -9,10 +9,12 @@ stubs of lead. This draws what is there, in every state with a bed:
   splices          Panduit BS18-C butt splices (non-insulated, 22-18 AWG, 15.7 mm), each under a heat-shrink sleeve,
                    staggered 27 mm apart along the bundle so no two share a place on the same side.
   extensions       8 x M16878/4 type E 18 AWG (PTFE, 200 C, Ø1.88) from the splices to the back wall's M20 gland
-                   (box) or to the cube's 9-pin feedthrough (FT-1V).
+                   (box) or into the vacuum-side plug of the cube's second 9-pin feedthrough (FT-1V, x +32).
   block TC         the Omega KMTXL-062U-6 probe beyond the length ft_model draws in its hole: the rest of the 152 mm
                    1/16 in. sheath, bent at no less than 5 x D, the Ø9.7 x 28.7 mm molded transition, the 25.4 mm
-                   spring and the TT-K-24 duplex lead.
+                   spring and the TT-K-24 duplex lead (FT-1V: it leaves the bundle where the bundle turns for
+                   feedthrough 2 and runs on into feedthrough 1's plug, x -88, beside the M8 cordset and the motor
+                   cable: 2 + 4 + 2 of its 9 pins; feedthrough 2 carries the 8 heater wires).
   strain relief    an AS21919WCH05 cushioned loop clamp (5/16 in.) on an M4 x 35 hex standoff from the deck, where the
                    bundle turns toward the back wall; the M20 gland holds the bundle at the wall.
 
@@ -227,13 +229,32 @@ def _bump(s, c, half, ramp):
 # the routes
 # ------------------------------------------------------------------------------------------------------------------
 SLOTS = [math.radians(22.5 + 45.0 * k) for k in range(8)]     # the ring's eight places, round the TC
-CUBE = dict(x=-84.0, x_end=-83.5, rise_over=1.6, runs=(25.0, 22.0, 20.0), y1=(50.0, 52.0, 54.0, 56.0, 48.0, 58.0, 60.0),
-            y_level_end=172.0)
-# FT-1V: the vibration motor's cable (mp_model.motor_loop, not ours to move) crosses x -84 at y 162 at the
-# feedthrough's height less 6 (z 29.4) on its way to the 9C-K25. The bundle climbs before it (55 deg, between y 50 and
-# 75 or so), runs level 1.6 above the feedthrough's center, over the cable (7.6 mm apart, 5.2 needed), and drops to the
-# feedthrough's face. The climb is placed so the TC's rigid transition lies on the level run and the clamp on the low
-# run before it.
+CUBE = dict(x=-84.0, rise_over=3.0, runs=(25.0, 22.0, 20.0), y1=(50.0, 52.0, 54.0, 56.0, 48.0, 58.0, 60.0),
+            y_turn=170.0)
+# FT-1V: the vibration motor's cable (mp_model.motor_loop, not ours to move) crosses x -84 at y 162 at feedthrough 1's
+# height less 6 (z 29.4) on its way to it. The bundle climbs before it (between y 50 and 75 or so) and runs level 3.0
+# above the feedthroughs' center, over the cable (9.0 mm apart: 5.2 needed, 8.2 where the ring opens for the TC). The
+# climb is placed so the TC's rigid transition lies on the level run and the clamp on the low run before it. 3 mm past
+# the TC's spring the bundle turns +x along the back plate (R 25) and +y again into feedthrough 2 (x +32); the TC's
+# lead goes straight on, out between two wires of the ring (opened to EXIT_R there), into feedthrough 1 (x -88).
+# The two feedthroughs: Accu-Glass 9C-K25 on the back plate's KF-25 ports at x deck_c -+ 60, z cube_c - 60 (ft_model,
+# gv_model.cube_outside draws them); each one's vacuum-side plug (Ø15.2 x 18, gv_parts.accuglass_9ck25) sits in its
+# port's bore, its face KF_STUB - 18 past the plate's outer face. Every cable ends on that face.
+FT_DX = (-60.0, 60.0)
+KF_STUB = 3.81 + 5.1 + 30.0          # ef_parts.KF_STUB: a KF-25 port's tube end off the plate's flange face
+FT_PLUG = (15.2, 18.0)               # the 9C-K25's vacuum-side plug, Ø x length (gv_parts.accuglass_9ck25)
+TC_AT_FT1 = 4.0                      # the TC lead's x off feedthrough 1's axis at its plug (z: rise_over)
+# the ring opens to EXIT_R (gap 2 x 5.0 x sin 22.5 - 1.88 = 1.95 for the TC lead's 1.42) over the whole turn and 2 mm
+# either side, ramping over EXIT_RAMP on the straights, so the wires' own bends there keep to the extension's rule
+EXIT_R, EXIT_L, EXIT_RAMP = 5.0, math.pi / 2 * 25.0 + 4.0, 20.0
+
+
+def cube_plugs(c):
+    """FT-1V: the two feedthroughs' vacuum-side plug faces (x, y, z), 1 then 2: where the cables end"""
+    P_, L_ = c["P"], c["L"]
+    xc, yc = P_["deck_c"]
+    y = yc + P_["cube_in"] / 2 + P_["cube_plate_t"] + KF_STUB - FT_PLUG[1]
+    return [(xc + dx, y, L_["cube_c"] - 60.0) for dx in FT_DX]
 
 
 def _z_run(c):
@@ -241,22 +262,17 @@ def _z_run(c):
     return c["L"]["deck_top"] + STANDOFF["L"] + CLIP["id"] / 2 + CLIP["cushion"] + CLIP["band_t"]
 
 
-def _cube_ft(c):
-    """the cube's feedthrough face for the bundle (ft_model ends its Ø6 bundle there): x -83.5, its center's z"""
-    P_, L_ = c["P"], c["L"]
-    return CUBE["x_end"], P_["deck_c"][1] + P_["cube_in"] / 2 - 4, L_["cube_c"] - 60
-
-
-def _route(c, variant=None):
+def _route(c, variant=None, y_turn=None):
     """the trunk's corners for this state and bed, where it ends, and the clamp's place (y, its tab's side in x)"""
     z = _z_run(c)
     if c["cube"]:
-        xe, ye, ze = _cube_ft(c)
+        x2, yp, zf = cube_plugs(c)[1]
         y1, run = variant or (CUBE["y1"][0], CUBE["runs"][0])
-        zt = ze + CUBE["rise_over"]
+        zt = zf + CUBE["rise_over"]
         x = CUBE["x"]
-        pts = [(-56.0, 0.0, z), (x, 0.0, z), (x, y1, z), (x, y1 + run, zt), (x, CUBE["y_level_end"], zt), (xe, ye, ze)]
-        end = "the cube's KF-25 electrical feedthrough 1 (Accu-Glass 9C-K25), beside the M8 cordset and the motor cable"
+        y_t = y_turn if y_turn is not None else CUBE["y_turn"]     # no TC: a turn clear of the back plate
+        pts = [(-56.0, 0.0, z), (x, 0.0, z), (x, y1, z), (x, y1 + run, zt), (x, y_t, zt), (x2, y_t, zt), (x2, yp, zt)]
+        end = "the vacuum-side plug of the cube's KF-25 electrical feedthrough 2 (Accu-Glass 9C-K25, x +32)"
         return pts, end, None, -1.0
     if c["bed"] == "t3":
         pts = [(92.0, 44.0, z), (92.0, -62.0, z), (-101.0, -62.0, z), (-101.0, 125.0, z), (-95.0, 160.0, -10.0),
@@ -344,14 +360,14 @@ def _wire_r(Q):
 
 
 def _join(start, ax, C, sC, at, slot_of, r_rule, boxes, pad, s_min=6.0, avoid=(), li_min=0.0, obstacles=(),
-          rad=None, skip_head=0.0, tol=0.05, fallback=False):
+          rad=None, skip_head=0.0, tol=0.05, fallback=False, s_max=None):
     """where a wire joins the trunk: the first place downstream of the trunk's point nearest its start where the
     lead-in (a cubic from the start, along ax, to its slot, along the trunk) bends at no less than r_rule, stays out
     of the boxes, goes forward and clears the obstacles by tol; not inside the avoid intervals (the TC's transition).
     slot_of(pj, tj, nj, bj) -> (slot point, its tag). Returns (lead-in length, sj, Q, tag, overlap) or None."""
     s_near = float(sC[int(np.argmin(np.linalg.norm(C - start, axis=1)))])
     least = None
-    for sj in np.arange(max(s_min, s_near), sC[-1] - 40.0, 2.0):
+    for sj in np.arange(max(s_min, s_near), min(sC[-1], s_max or sC[-1] + 40.0) - 40.0, 2.0):
         if any(a <= sj <= b for a, b in avoid):
             continue
         pj, tj, nj, bj = at(sj)
@@ -395,8 +411,12 @@ def build(c, heaters, tc_start, boxes=()):
     pts, end, C, sC, T, N, B, tc, clip = (T_[k] for k in ("pts", "end", "C", "sC", "T", "N", "B", "tc", "clip"))
     rep = dict(end=end, trunk_len=round(float(sC[-1]), 1), wires=[], splices=[], warnings=[],
                route=[[round(float(v), 1) for v in p] for p in pts])
+    s_split = T_.get("s_split")                               # FT-1V: where the TC's lead leaves the ring
+    opens = [(s_split - 2.0 + EXIT_L / 2, EXIT_R, EXIT_L / 2, EXIT_RAMP)] if s_split is not None else []
     if c["cube"]:
         rep["climb"] = dict(y1=T_["var"][0], run=T_["var"][1])
+        if s_split is not None:
+            rep["split"] = dict(s=round(s_split, 1), turn_y=round(T_["y_turn"], 1), ring_r=EXIT_R)
 
     def at(s):
         i = int(np.clip(np.searchsorted(sC, s), 1, len(sC) - 1))
@@ -415,9 +435,10 @@ def build(c, heaters, tc_start, boxes=()):
         if tc is not None:
             for a_, b_, r_ in ((tc["s_sheath_end"], tc["s_t1"], RING["r_trans"]), (tc["s_t1"], tc["s_s1"], RING["r_spring"])):
                 r = np.maximum(r, RING["r"] + (r_ - RING["r"]) * _bump(s, (a_ + b_) / 2, (b_ - a_) / 2, RING["ramp_t"]))
-        for item in extra:                                   # (center, radius[, half-length]): a station or a sleeve
-            hw = item[2] if len(item) > 2 else SPLICE["shrink_l"] / 2
-            r = np.maximum(r, RING["r"] + (item[1] - RING["r"]) * _bump(s, item[0], hw, RING["ramp"]))
+        for item in list(extra) + opens:                     # (center, radius[, half-length]): a station, a sleeve
+            hw = item[2] if len(item) > 2 else SPLICE["shrink_l"] / 2       # or where the TC leaves (FT-1V)
+            rp = item[3] if len(item) > 3 else RING["ramp"]
+            r = np.maximum(r, RING["r"] + (item[1] - RING["r"]) * _bump(s, item[0], hw, rp))
         return r
 
     def on_ring(theta, s0, s1, splices=()):
@@ -426,6 +447,8 @@ def build(c, heaters, tc_start, boxes=()):
         r = ring_r(s, splices)
         return C[idx] + r[:, None] * (np.cos(theta) * N[idx] + np.sin(theta) * B[idx])
 
+    # the lead-ins join before the turn where the TC leaves (FT-1V; where the bundle ended before feedthrough 2)
+    s_join = s_split + 40.0 if s_split is not None else None
     avoid = []
     if tc is not None:
         avoid = [(tc["s_sheath_end"] - RING["ramp_t"] - 2.0, tc["s_s1"] + RING["ramp_t"] + 2.0)]
@@ -485,13 +508,13 @@ def build(c, heaters, tc_start, boxes=()):
             (RULE["lead"], 0.0, R_SL))]
         for rr_, lm_, R_, rk_ in tries:
             best = _join(start, ax, C, sC, at, slot_r(R_, rk_), rr_, boxes, 1.6, avoid=avoid, li_min=lm_,
-                         obstacles=obstacles, rad=_wire_r, skip_head=5.0)
+                         obstacles=obstacles, rad=_wire_r, skip_head=5.0, s_max=s_join)
             if best is not None:
                 r_join = R_
                 break
         if best is None:                                     # none clears: the least overlap
             cands = [(_join(start, ax, C, sC, at, slot_r(R_, rk_), rr_, boxes, 1.6, avoid=avoid, li_min=lm_,
-                            obstacles=obstacles, rad=_wire_r, skip_head=5.0, fallback=True), R_)
+                            obstacles=obstacles, rad=_wire_r, skip_head=5.0, fallback=True, s_max=s_join), R_)
                      for rr_, lm_, R_, rk_ in tries]
             cands = [x for x in cands if x[0] is not None]
             if cands:
@@ -500,7 +523,7 @@ def build(c, heaters, tc_start, boxes=()):
                                        f"{best[4]:.2f} mm); mp_leads_check.py measures the solids")
         if best is None:
             for rr_ in (0.7 * RULE["lead"],):
-                best = _join(start, ax, C, sC, at, slot_of, rr_, boxes, 1.6, avoid=avoid)
+                best = _join(start, ax, C, sC, at, slot_of, rr_, boxes, 1.6, avoid=avoid, s_max=s_join)
             r_join = RING["r"]
             rep["warnings"].append(f"heater {k} lead {j}: lead-in bends under the rule")
         li, sj, Q, slot, ov = best
@@ -538,6 +561,8 @@ def build(c, heaters, tc_start, boxes=()):
     bad = [(clip["s"] - CLIP["band_w"] / 2 - half - 1.0, clip["s"] + CLIP["band_w"] / 2 + half + 1.0)]
     for a_, b_ in _bends(C, sC):                               # off the bends (the barrel is rigid)
         bad.append((a_ - SPLICE["l"] / 2 - 1.0, b_ + SPLICE["l"] / 2 + 1.0))
+    if s_split is not None:                                    # and off where the TC's lead leaves the ring
+        bad.append((s_split - SPLICE["shrink_l"] / 2 - 1.0, s_split + EXIT_L + SPLICE["shrink_l"] / 2 + 1.0))
     soft = []
     if tc is not None:                                         # and off the TC's rigid Ø9.7 transition (a sleeve
         soft.append((tc["s_sheath_end"] - SPLICE["shrink_l"] / 2 - 1.0,  # beside the spring or the lead clears:
@@ -553,7 +578,11 @@ def build(c, heaters, tc_start, boxes=()):
     gs = list(groups)
     r_pair = SPLICE["shrink_d"] / 2 / math.sin(math.radians(22.5)) + 0.05   # sleeves 45 deg apart side by side
     close = False
-    for ok_, pitch in ((ok_at, SPLICE["pitch"]), (ok_hard, SPLICE["pitch"]), (ok_hard, 0.0)):
+    prefs = [(ok_at, SPLICE["pitch"]), (ok_hard, SPLICE["pitch"]), (ok_hard, 0.0)]
+    if s_split is not None:     # FT-1V: between the TC's transition and the turn for feedthrough 2 there is room for
+        prefs.insert(1, (ok_at, 0.0))   # one station only; both there side by side rather than one opened wide
+        #                                 beside the transition, whose ramp would fall in the climb's top bend (R 10)
+    for ok_, pitch in prefs:
         # beside the TC's transition only if nothing else fits; the two stations side by side (the ring opened to
         # r_pair) only if they don't fit 27 mm apart
         close = pitch == 0.0
@@ -589,7 +618,22 @@ def build(c, heaters, tc_start, boxes=()):
     rep["stations"] = {int(g): dict(window=[round(float(v), 1) for v in win[g]], at=round(best_pair[g], 1),
                                     ring_r=round(r_of[g], 2)) for g in gs}
     rep["bad"] = [[round(a_, 1), round(b_, 1)] for a_, b_ in bad]
-    all_e = sorted({(best_pair[g], r_of[g]) for g in gs})
+    # a station opened wide beside the TC's transition ramps out over a longer run, so the wires' own bends there
+    # keep to the lead's rule (a cosine ramp of height a over L bends at 2 L^2 / (pi^2 a))
+    ramp_of = {g: max(RING["ramp"], math.sqrt((r_of[g] - RING["r"]) * math.pi ** 2 / 2 * (RULE["lead"] + 3.0)))
+               for g in gs}
+    all_e = sorted({(best_pair[g], r_of[g], SPLICE["shrink_l"] / 2, ramp_of[g]) for g in gs})
+    if opens:                   # FT-1V: a station just before the turn: the ring stays open at its radius from the
+        # station on (the max of a cosine ramp down and the opening is a kink, R 9 in the wires)
+        s0 = s_split - 2.0
+        near = [(best_pair[g] + SPLICE["shrink_l"] / 2, r_of[g]) for g in gs
+                if s0 - EXIT_RAMP - 1.0 < best_pair[g] + SPLICE["shrink_l"] / 2 < s0 + EXIT_L]
+        if near:
+            a0 = min(s0, min(e_ for e_, _ in near) - 0.5)
+            r0 = max([EXIT_R] + [r_ for _, r_ in near])
+            b0 = s0 + EXIT_L
+            opens[0] = ((a0 + b0) / 2, r0, (b0 - a0) / 2, EXIT_RAMP)
+            rep["split"]["ring_r"] = round(r0, 2)
     for w in wires:
         e = e_of[(w["k"], w["j"])]
         trunk = on_ring(w["theta"], w["sj"], sC[-1], all_e + w["own"])
@@ -629,11 +673,21 @@ def build(c, heaters, tc_start, boxes=()):
         sp = C[(sC >= tc["s_t1"]) & (sC <= tc["s_s1"])]
         out["tc"].append(_sweep(np.vstack([pb, sp]), TC["spring"][0]))
         ld = C[sC >= tc["s_s1"]]
+        if s_split is not None:                               # FT-1V: on along the ring's center to the turn, then
+            p_s, t_s = at(s_split)[:2]                        # straight on, out of the ring, into feedthrough 1's plug
+            x1, y1p, _ = cube_plugs(c)[0]
+            p_end = np.array([x1 + TC_AT_FT1, y1p, p_s[2]])
+            n_ = max(2, int(math.ceil(np.linalg.norm(p_end - p_s) / 2.0)) + 1)
+            ld = np.vstack([C[(sC >= tc["s_s1"]) & (sC < s_split)], p_s + np.linspace(0, 1, n_)[:, None] * (p_end - p_s)])
+            rep["end_tc"] = ("the vacuum-side plug of the cube's feedthrough 1 (x -88), beside the M8 cordset and the "
+                             "motor cable")
+            rep["tc_lead_off_axis"] = round(float(np.degrees(np.arccos(np.clip(
+                (p_end - p_s) @ t_s / np.linalg.norm(p_end - p_s), -1, 1)))), 2)
         out["tc"].append(_sweep(ld, ("slot", TC["lead"][1], TC["lead"][0])))
         rep["tc"].update(r_min_sheath=round(_min_radius(_resample(np.vstack([sh, pa]), 2.0)), 1),
                          r_min_lead=round(_min_radius(ld) if len(ld) > 5 else float("inf"), 1),
                          transition_off_path_mm=round(_straight(C, sC, tc["s_sheath_end"], tc["s_t1"]), 2),
-                         lead_in_box_mm=round(float(s_end - tc["s_s1"]), 1))
+                         lead_in_box_mm=round(float(_arc(ld)[-1]), 1))
     # --- the loop clamp on its standoff, where the bundle runs toward the back wall ---
     tab = clip["tab"]
     rr = CLIP["id"] / 2
@@ -663,10 +717,25 @@ def build(c, heaters, tc_start, boxes=()):
     return out, rep
 
 
-def _trunk(c, var, tc_start, boxes):
+def _trunk(c, var, tc_start, boxes, y_turn=None):
     """the trunk for one route variant, the TC's place along it and the clamp's; with a score (mm) that is 0 when the
-    TC's transition sits on a straight leg and the clamp on a straight, level one"""
-    pts, end, clip_y, tab = _route(c, var)
+    TC's transition sits on a straight leg and the clamp on a straight, level one. FT-1V: laid twice, the second time
+    turning for feedthrough 2 3 mm past the TC's spring (the TC's lead goes straight on from there)"""
+    if c["cube"] and y_turn is None and tc_start is not None:
+        first = _trunk(c, var, tc_start, boxes, y_turn=cube_plugs(c)[1][1] - R_TRUNK - 5.0)
+        if first is None or first["tc"] is None:
+            return None
+        y_s1 = float(np.interp(first["tc"]["s_s1"], first["sC"], first["C"][:, 1]))
+        y_t = y_s1 + 3.0 + R_TRUNK
+        if y_t > cube_plugs(c)[1][1] - R_TRUNK - 5.0:
+            return None
+        got = _trunk(c, var, tc_start, boxes, y_turn=y_t)
+        if got is not None:
+            got["s_split"] = float(got["sC"][int(np.argmin(np.linalg.norm(
+                got["C"] - np.array([CUBE["x"], y_t - R_TRUNK, got["pts"][4][2]]), axis=1)))])
+            got["y_turn"] = y_t
+        return got
+    pts, end, clip_y, tab = _route(c, var, y_turn)
     C = _bent(pts, R_TRUNK, 2.0)
     sC = _arc(C)
     T, N, B = _frames(C)

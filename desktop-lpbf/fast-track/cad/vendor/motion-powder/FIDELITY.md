@@ -120,30 +120,95 @@ the ring on its own side, so it joins without crossing the bundle; its lead-in i
 the lead-ins before it and the wires already in the ring (a lead whose Ø3.08 sleeve reaches the ring rides out at
 3.64 until the sleeve ends). The splices sit in two stations of four, 90 degrees apart round the ring and 27 mm apart
 along it, off the bends, the clamp and the TC's rigid transition; where the run is too short for that (FT-1V) the
-stations sit side by side and the ring opens to 7.2. Every wire is a sweep along its own path, 2 mm points, and its
+stations sit side by side and the ring opens to 5.8; on T3 it opens to 7.2 for the station beside the TC's
+transition. Where the ring opens, its ramp is as long as the leads' bend rule needs (17.7 mm at 7.2, against 15
+before: T3's least extension bend went from 13.6 to 16.3). Every wire is a sweep along its own path, 2 mm points, and its
 least bend radius is reported against its rule (`mp_leads.LAST[state/bed]`). `mp_leads_check.py` intersects the
 bundle's own solids: no overlap that isn't designed on the Ø40 and Ø25 beds or in FT-1V, and one on T3, 0.8 mm³, where one
-cartridge's two sleeves leave it together (they touch in LulzBot's photo too).
+cartridge's two sleeves leave it together (they touch in LulzBot's photo too). Re-checked on 2026-12-11 for the
+integration's routes, with the same result.
 
 | Bed / state | Route | Trunk (mm) | Splice stations, along the trunk (ring r) | Least bend: leads / extensions / TC sheath (rules 11.2 / 11.3 / 7.9) | Least spare lead |
 |---|---|---:|---|---|---:|
-| T3 (FT-1) | forward round the block, under the nozzle, back along x -101, to the back wall's M20 gland | 535 | 197.6 (4.3), 488.1 (7.2, beside the TC's transition) | 11.8 / 13.6 / 15.8 | 3.2 |
+| T3 (FT-1) | forward round the block, under the nozzle, back along x -101, to the back wall's M20 gland | 535 | 197.6 (4.3), 488.1 (7.2, beside the TC's transition) | 11.8 / 16.3 / 15.8 | 3.2 |
 | Ø40, Ø25 (FT-1) | out along -x, back along x -101, to the gland | 230 | 106.8 (4.3), 175.8 (4.3) | 11.8 / 15.8 / 25.0 | 2.6 |
-| FT-1V (cube) | out along -x, along x -84, up 35.6 mm at y 54-74 so it passes 7.6 mm over the vibration motor's cable, to feedthrough 1's face | 218 | 158.8, side by side (7.2) | 12.6 / 13.9 / 17.6 | 16.4 |
+| FT-1V (cube) | out along -x, along x -84, up 37 mm at y 54-74 so it passes 9.0 mm over the vibration motor's cable, then +x at y 169.5 and into feedthrough 2's plug (x +32); the TC's lead straight on into feedthrough 1's plug (x -88) | 354 | 163.9, side by side (5.8) | 12.6 / 19.6 / 17.5 | 11.2 |
 | FT-0 | the TC alone to the gland (no block heaters) | 230 | none | - / - / 25.0 | - |
 
 The vibration motor's cable moves with the hopper. `ft_checks.py`'s recoater sweep sweeps FT-1V's hopper over its
-whole 101.6 mm travel (13 positions, exact booleans) against the leads drawn as wires. It finds no clash. The closest
+whole 101.6 mm travel (13 positions, exact booleans) against the leads drawn as wires. On child 8's route (everything
+to feedthrough 1) it found no clash; the integration run re-sweeps the two-feedthrough route. The closest
 the moving cable comes is 2.52 mm to the extensions and 5.39 mm to the block TC, both at the end of travel
 (hx -45.8). The old Ø6 tube came within 1.5 mm. In FT-1 the same sweep finds no clash on T3 or Ø40 either. At the
 end of travel (hx -70) the carriage bracket comes within 7.57 mm of the extensions on T3, and within 3.45 mm of them
 on Ø40. The tube came within 2.05 mm on both.
 
 **What the model shows about the design.** (1) The leads are 215 mm and every route is longer, so the leads are
-spliced inside the box; the tightest has 2.6 to 3.2 mm to spare, so the stations can't move further along. (2) In
-FT-1V the eight leads, the TC,
-the M8 cordset (4 cores) and the vibration motor's cable all end on one Accu-Glass 9C-K25, which has 9 pins: the
-leads and TC alone need 10. (3) In FT-1V all three cables end at the feedthrough's face (y 185.8), 40 mm short of its
-vacuum-side plug, which sits in the KF-25 port's bore (y 225.9). (4) A plate heater's leads (Ø3.08 sleeves over the
-first 41 mm, then two Ø1.86) don't fit the plate's 3.0 x 2.5 lead groove (`ft_model.P["lead_groove"]`, fab MK-04,
-MK-25, MK-29c).
+spliced inside the box; the tightest has 2.6 to 3.2 mm to spare, so the stations can't move further along. (2) Child
+8 found FT-1V's eight leads, the TC, the M8 cordset (4 cores) and the vibration motor's cable all on one Accu-Glass
+9C-K25: 16 conductors on 9 pins. Fixed in the integration: the heater wires go to the cube's second 9C-K25 (below).
+(3) Child 8 found all three cables ending at the feedthrough's face (y 185.8), 40 mm short of its vacuum-side plug in
+the KF-25 port's bore (y 225.9). Fixed: every cable runs on into its plug. (4) A plate heater's leads didn't fit the
+plate's 3.0 x 2.5 lead groove; the groove is now 7.0 x 3.5 (MK-04, MK-25) and the leads are drawn (below). That shows
+the next problem: the cartridges' open ends are 0.5 above the plate's underside, so their leads can't lie in the
+groove's depth, and they pass through the rod's wall below its notches.
+
+### FT-1V's two feedthroughs (#363 integration, child 8's hand-offs 1 and 2)
+
+The cube's back plate has two KF-25 ports, at x -88 and +32, z cube_c - 60 (`ft_model`; `gv_model` draws an
+Accu-Glass 9C-K25 on each). Each 9C-K25 has 9 pins and a vacuum-side plug (Ø15.2 x 18) in its port's bore, its face at
+y 225.9 (`mp_leads.cube_plugs`). The conductors now split:
+
+| Feedthrough | What ends on its vacuum-side plug | Conductors of 9 |
+|---|---|---:|
+| 1 (x -88) | the block TC's TT-K-24 lead (2), the M8 cordset (4), the vibration motor's cable (2) | 8 |
+| 2 (x +32) | the well block's 8 heater extensions (M16878/4) | 8 |
+
+The bundle runs as before to the level run at x -84, now 3.0 above the feedthroughs' center, which takes it 9.0 mm
+over the vibration motor's cable where that crosses under it (y 162). 3 mm past the TC's spring it turns +x (R 25),
+runs along y 169.5, 20 mm in front of the back plate, and turns +y into feedthrough 2. The TC's lead goes straight on
+from the first turn, out between two wires of the ring (the ring is opened to 5.8 through the turn: a 2.56 gap for the
+lead's 1.42 side), into feedthrough 1. The M8 cordset and the motor cable keep their routes to the plate's bore and
+run on, square to the plug for the last 10 mm. At feedthrough 1's plug face the cordset is at (-3.0, +1.5), the motor
+cable at (+0.5, -4.0) and the TC's lead at (+4.0, +3.0) from its center; on feedthrough 2 the ring is at (0, +3.0),
+its outer edge at r 6.7 of the plug's 7.6.
+
+Checked with exact booleans (2026-12-11): in FT-1V the bundle, the cordset and the motor cable overlap no other part
+but the designed ones (leads in their splices, 158 mm³; leads leaving the cartridges, 0.6 mm³), and they end on the
+plugs' faces. `mp_leads_check.py`'s own-solids check finds nothing. Least bends: leads 12.6, extensions 19.6, TC sheath
+17.5 (rules 11.2 / 11.3 / 7.9), the cordset 24.9 (22.5), the motor cable 18.0 (18). The heater wires are spliced side
+by side at s 163.9. The least spare lead is 11.2 mm.
+
+### The plate cartridges' and plate TC's leads (#363 integration, child 8's hand-off 3; `mp_model._plate_leads`)
+
+Each plate cartridge's two leads (a Ø3.08 sleeve over the first 41 mm, Ø1.86 braid beyond: child 8's photo fit) leave
+its open end side by side, 1.75 either side of the groove's center line, 0.21 from the walls of the 7.0 groove. They
+turn toward the rod, run along the groove, go in through the rod's notch and down its bore to the potted plug's top.
+In the bore the leads lie round a ring in the order they arrive, 0.1 apart. The plate TC's lead is drawn the same way
+from its probe's end as a TT-K-24 duplex (2.36 x 1.42). The plate probe is not chosen (H3), and its transition is not
+drawn.
+
+| Bed | Leads in the bore | Lead used / spare (mm) | Overlaps with other parts (mm³; all are designed contacts in `JOINTS`) |
+|---|---|---|---|
+| Ø40 (MK-04; FT-0, FT-1, FT-1V) | 4 sleeves and the TC's lead at r 3.8 | 68.1 / 140.7 (FT-0, FT-1); 81.5 / 127.3 (FT-1V's long rod) | rod 20.4 (heater leads), 2.1 (TC lead); cartridges 4.7; plate 0.2 |
+| T3 (MK-25; FT-1) | 8 braids (the sleeves cut back at the rod) and the TC's lead at r 4.2 | 92 to 98 / 111 to 117 | rod 10.1 and 2.5; cartridges 9.4; potted plug 5.1; plate 0.4 |
+| Ø25 (MK-29c; FT-1) | straight down, 1.75 either side of the axis; the TC's lead at r 4.2 | 63.6 / 145.2 | none |
+
+What this shows:
+
+- **MK-29c has no groove and needs none.** Its cartridge and TC sit over the socket, on and beside the axis (fab's
+  MK-06d has no notches), so both leads go straight down the rod's bore.
+- **On MK-04 and MK-25 the leads can't lie in the groove.** The cartridge's open end is 0.5 above the plate's
+  underside, and its leads leave it downward. Drawn with the tightest bend the sleeve takes (R 1.6 at its center line,
+  a crease; 6 x D is 18.5), they run 1.1 below the underside, their tops 0.44 into the groove.
+- **They pass through the rod's wall.** The rod's notches are cut from 1 mm below the plate's underside, and the
+  leads' lower 1.6 mm is below that (2 mm where they start to turn down the bore). The rules for "heaters: leads" and
+  "Plate thermocouple's lead" with "Piston rod" hide this from `ft_checks.py`. The fix is fab's (MK-06): the notches
+  cut 3 mm lower, to 4 mm below the plate's underside.
+- **T3's eight sleeves don't go round the Ø10.9 bore.** Even touching, they would need 382 deg of it at r 3.8, so they
+  are drawn cut back 0.5 mm outside the rod, and the braids go on in. The sleeves of neighboring cartridges touch
+  near the rod (2 x 0.13 mm³).
+
+The box-air TC is not drawn with a lead: its probe passes the back wall in its own bulkhead union (Swagelok
+SS-100-61BT, `mon_parts.box_air_parts`), so its lead starts outside the box and never reaches the back wall's gland.
+Its run to the TC reader belongs with ft_electrical's harness.
