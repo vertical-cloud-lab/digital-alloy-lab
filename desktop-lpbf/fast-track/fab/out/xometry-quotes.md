@@ -14,7 +14,7 @@ going out through the CubXL Pi.
 or added went up again on three more quotes ([below](#the-design-moved-during-the-run)). So this
 write-up is for the merged design (`7f43d8c9`): **76 pieces**, 9 of them sheet.
 
-**Short answer.** Eleven quotes, all made 2026-12-11, priced 74 of the 76 pieces instantly. Three
+**Short answer.** Eleven quotes, all made 2026-12-11, priced 74 of the 76 pieces instantly. Four
 more small quotes tested Xometry's expedite tier. The two Macor pieces weren't priced, because
 Xometry doesn't offer Macor. Every priced piece passed Xometry's DFM checks except seven, which got
 a wall-thickness warning. Prose figures here are rounded to the nearest $500, per `CLAUDE.md`.
@@ -29,19 +29,21 @@ Exact prices are in the tables and in [`xometry-quotes.csv`](xometry-quotes.csv)
 - **On the schedule, most early pieces stay with the plan.** For a Monday Dec 14 order (the
   schedule's order day), the main quotes get 6 of the 29 machined S1, S2 and FT-0 pieces there by
   their need dates (Dec 18 and Dec 21), and cost more than the shop for all 6. Xometry's expedite
-  tier would get more of them there, but it is offered only on some quotes, and not on the S1 and
-  S2 pieces at the merged design. A check quote of the 8 early pieces closest to their in-house
-  cost got it: 3 production days, so all 8 arrive Dec 18, at 1.4–1.7 times the standard price.
-  Three of them (MK-09d, MK-22a and MK-11a) then come in just under the plan's cost, by $9–18
-  each.
-- **The calls** buy 30 pieces from Xometry (those three, and 27 from FT-1, FT-1V and FT-1T3), buy
-  the 9 sheet pieces from SendCutSend as the plan does, and make the other 35 and the 2 Macor
-  pieces. That comes to about $17,000: about $6,500 to Xometry, under $500 to SendCutSend for the
-  parts (MK-15d isn't quoted there yet), and about $10,000 of shop time. The shop's hours drop
-  from 319 to 161.
-- **The merge changed one call.** MK-02j's cover grew from 11.0 to 26.7 mm tall, and Xometry's
-  price for it rose above the plan's cost, so it moved in house. The plan's hours for it are still
-  for the old cover, though (below).
+  tier would get more of them there, but none of the big quotes offers it: it seems a quote offers
+  it only when every part on it qualifies. A check quote of the 8 early pieces closest to their
+  in-house cost got it: 3 production days, so all 8 arrive Dec 18, at 1.4–1.7 times the standard
+  price. Three of them (MK-09d, MK-22a and MK-11a) then come in just under the plan's cost, by
+  $9–18 each, and so does MK-09e on a quote of its own ($298 against $320).
+- **The calls** buy 31 pieces from Xometry (those four, and 27 from FT-1, FT-1V and FT-1T3), buy
+  the 9 sheet pieces from SendCutSend as the plan does, and make the other 34 and the 2 Macor
+  pieces. That comes to about $17,000: about $7,000 to Xometry, under $500 to SendCutSend for the
+  parts (MK-15d isn't quoted there yet), and about $9,500 of shop time. The shop's hours drop
+  from 319 to 156. Expedite has a 2 pm Eastern order cutoff, so the four early buys need the
+  order in by then on Dec 14.
+- **Two calls changed after the merge.** MK-02j's cover grew from 11.0 to 26.7 mm tall, and
+  Xometry's price for it rose above the plan's cost, so it moved in house. The plan's hours for it
+  are still for the old cover, though (below). MK-09e, now one gusset, moved to Xometry on its own
+  quote's expedite.
 
 ## The quotes
 
@@ -62,6 +64,7 @@ Exact prices are in the tables and in [`xometry-quotes.csv`](xometry-quotes.csv)
 | `Q49-7105-8688` | 9-expedite-check (check: a few pieces again, on a small quote) | 7 (+1 since quoted again at the merged design) | 2026-12-11 | 37 | Dec 31 / Dec 22 / Dec 17 | economy (outside the US) / standard / expedite |
 | `Q51-7894-4260` | 9d-expedite-check-s1s2 (check: a few pieces again, on a small quote) | 5 | 2026-12-11 | 36 | Dec 31 / Dec 31 / Dec 22 | economy (outside the US) / domestic economy / standard |
 | `Q42-8246-4876` | 9e-expedite-probe-mk09d (check: a few pieces again, on a small quote) | 1 | 2026-12-11 | 42 | Dec 28 / Dec 21 / Dec 17 | domestic economy / standard / expedite |
+| `Q58-2541-8474` | 9f-expedite-probe-mk09e (check: a few pieces again, on a small quote) | 1 | 2026-12-11 | 42 | Dec 30 / Dec 21 / Dec 18 | economy (outside the US) / standard / expedite |
 <!-- quotes:end -->
 
 Each quote opens at `https://www.xometry.com/quoting/quote/<number>/` for the account that made it.
@@ -149,7 +152,7 @@ and setup, not cutting).
 | Standard | 74 | $21,691 | $24,201 | $17,248 | 36 / 38 |
 | Fastest | 74 | $21,691 | $32,465 | $18,467 | 27 / 47 |
 | Any: the cheapest of the three, per piece | 74 | $21,691 | $15,738 | $14,092 | 51 / 23 |
-| **The calls:** the cheapest option that arrives by the piece's need date (SendCutSend too, for sheet pieces) | 74 | | | **$17,247** | 30 Xometry + 9 SendCutSend / 35 |
+| **The calls:** the cheapest option that arrives by the piece's need date (SendCutSend too, for sheet pieces) | 74 | | | **$17,225** | 31 Xometry + 9 SendCutSend / 34 |
 | Not priced by Xometry (in house in every mix) | 2 | $284 | | | |
 <!-- totals:end -->
 
@@ -164,7 +167,7 @@ option. The calls (next sections) add the need dates.
 <!-- states:begin -->
 | State | Needed by | Pieces priced | By the fab plan | Xometry LE | Xometry Std | Xometry Fast | The calls: Xometry / SendCutSend / in house | The calls' cost | Shop hours (expected): all / under the calls |
 |---|---|---|---|---|---|---|---|---|---|
-| S1 | 2026-12-18 | 11 | $3,222 | $2,289 | $2,836 | $3,547 | 2 / 1 / 8 | $3,199 | 49.3 / 40.3 |
+| S1 | 2026-12-18 | 11 | $3,222 | $2,289 | $2,836 | $3,547 | 3 / 1 / 7 | $3,177 | 49.3 / 35.4 |
 | S2 | 2026-12-18 | 7 | $1,803 | $1,515 | $2,368 | $2,998 | 0 / 0 / 7 | $1,803 | 27.7 / 27.7 |
 | FT-0 | 2026-12-21 | 13 | $3,828 | $2,698 | $5,516 | $9,119 | 1 / 1 / 11 | $3,810 | 58.8 / 52.4 |
 | FT-1 | 2026-12-23 | 10 | $2,251 | $1,869 | $2,412 | $2,944 | 5 / 4 / 1 | $1,756 | 33.7 / 10.4 |
@@ -222,23 +225,34 @@ the merged design went up together (`Q05-7828-8240`), and the 5 FT-0 pieces (`Q9
 | `Q93-8318-8934` (18:24) | MK-04, MK-06a, MK-19b, MK-20c, MK-21a (merged design) | offered, 3–5 production days |
 | `Q51-7894-4260` (18:48) | Q05's pieces without MK-10a | not offered; every tier as on Q05, to the cent |
 | `Q42-8246-4876` (18:56) | MK-09d alone (unchanged since Q49) | offered, 3 production days |
+| `Q58-2541-8474` (19:04) | MK-09e alone (merged design) | offered, 3 production days, $298 |
 
-Re-reading Q49's record at 18:56 still showed its expedite offers, at the same prices. So it isn't
-a cutoff in the day (at least before 19:00 UTC), a quote keeps the tiers it was made with, and it
-wasn't MK-10a holding Q05 back. Which pieces qualify is Xometry's call, and the merged S1 and S2
-pieces didn't. Where expedite is offered, its record carries an order cutoff of 840 minutes after
-midnight (2 pm, time zone not given), against 1439 (11:59 pm) on every other tier. `leads` now
-saves it as `order_cutoff_min`.
+Re-reading Q49's record at 18:56 still showed its expedite offers, at the same prices, so a quote
+keeps the tiers it was made with. The part count doesn't decide it (Q05 has fewer parts than
+Q49), and neither did MK-10a (Q51). MK-09e got expedite alone but not with the other S1 and S2
+pieces, so it seems a quote offers expedite only when every part on it qualifies, and one of
+MK-02d, MK-02e, MK-09a and MK-09g doesn't. That would also explain the big quotes. Which pieces
+qualify is Xometry's call. Those four weren't probed one by one: MK-02d and MK-02e cost more than
+the plan even at standard, and MK-09a and MK-09g would need expedite at under 1.43 and 1.21 times
+their standard price, against 1.42–2.17 for the CNC pieces here (1.53 for MK-09a's earlier shape
+on Q49).
 
-**A piece alone costs more.** On `Q42`, MK-09d's every tier was 7–9% dearer than on Q01 and Q49:
-expedite $355 against $332, standard $238 against $221. Its Least Expensive card there is
-domestic economy, since economy (made outside the US) wasn't selectable. So the three expedite
-wins above, at $9–18 each, hold only on a quote like Q49.
+**Expedite has an order cutoff: 2 pm Eastern.** Its record carries 840 minutes after midnight,
+against 1439 (11:59 pm) on every other tier, and `leads` now saves it as `order_cutoff_min`. Q58's
+cards, read at 19:06 UTC, date expedite one business day later than Q42's, read at 18:58, for the
+same 3 production days, so the cutoff is 19:00 UTC. The own dates here count expedite from the
+order day, as if the order goes in before the cutoff on Dec 14.
+
+**A piece's price can depend on its quote.** On `Q42`, MK-09d's every tier was 7–9% dearer than on
+Q01 and Q49: expedite $355 against $332, standard $238 against $221. Its Least Expensive card
+there is domestic economy, since economy (made outside the US) wasn't selectable. MK-09e's tiers on
+Q58, alone, matched Q05's to the cent. So the expedite wins above, at $9–22 each, hold only on the
+quotes that gave them.
 
 The calls use the cheapest check-quote expedite for each piece (the CSV's
 `xometry_expedite_check_*` columns), except where the piece changed shape after the check (MK-09a
-on Q49). The check quotes' other cards repeat the main quotes' prices, so they don't change any
-call.
+on Q49). The check quotes' other cards repeat the main quotes' prices, apart from Q42's, so they
+don't change any call.
 
 ## Make or buy, per piece
 
@@ -258,18 +272,19 @@ call.
 
 | The calls | Pieces | Cost |
 |---|---|---|
-| Buy from Xometry | 30 | about $6,500 |
+| Buy from Xometry | 31 | about $7,000 |
 | Buy from SendCutSend (sheet pieces, the plan's route) | 9 | under $500 for the 8 parts quoted there (MK-15d isn't yet), plus the plan's prep hours |
-| Make in house | 35, plus the 2 Macor pieces | about $10,000 (161 expected hours, with the sheet prep) |
+| Make in house | 34, plus the 2 Macor pieces | about $9,500 (156 expected hours, with the sheet prep) |
 
 **The calls rest on the plan's expected hours, and they move a lot with them.** The plan gives a
 low and a high figure too ([`hours.csv`](hours.csv)). At its low hours (159 h for these 74
 pieces, about half the expected 319), Xometry wins only 1 piece and the calls come to about
-$10,500. At its high hours (479 h), Xometry wins 42 and the calls come to about $21,000. So a
+$10,500. At its high hours (479 h), Xometry wins 43 and the calls come to about $21,000. So a
 piece's call is only as firm as its hours, which are the plan's estimates, not shop records. The
-early pieces move too. At the low hours, no S1, S2 or FT-0 piece is bought. At the high hours, 7
-of Q49's 8 pieces are bought on expedite (not MK-09a, whose check price is for its earlier
-shape), and MK-20a on its main quote. (The other early pieces' expedite prices weren't quoted.)
+early pieces move too. At the low hours, no S1, S2 or FT-0 piece is bought. At the high hours, 8
+are bought on expedite (7 of Q49's 8, all but MK-09a, whose check price is for its earlier shape,
+and MK-09e on Q58), and MK-20a on its main quote. (The other early pieces' expedite prices
+weren't quoted.)
 
 Counting the plan's outside costs changes no call. It moves MK-24 to Xometry in the Fastest mix,
 since the wire EDM makes the plan's route dearer than Xometry's Fastest. Every sheet piece costs 6
@@ -540,7 +555,7 @@ piece's own arrival date at its FT-1 quantity, counted from a Dec 14 order (abov
 | MK-09a | S1 (Dec 18) | 1 | $237 / $279 / $319 | $237 / $279 / $319 | Jan 4 / Jan 4 / Dec 23 | 7.01 | $456 | - / - | $456 | Q05-7828-8240 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 23, after the need date) | buy (Xometry least) |
 | MK-09c | S1 (Dec 18) | 4 | $152 / $135 / $158 | $183 / $263 / $314 | Dec 28 / Dec 24 / Dec 21 | 3.66 | $238 | $313 / $609 | $238 | Q01-4892-9379 | make (Xometry's earliest arrives Dec 21, after the need date) | buy (Xometry least) |
 | MK-09d | S1 (Dec 18) | 1 | $216 / $195 / $221 | $216 / $195 / $221 | Dec 29 / Dec 29 / Dec 22 | 5.33 | $346 | $221 / $221 | $346 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry expedite, in Q49-7105-8688) | buy (Xometry standard) |
-| MK-09e | S1 (Dec 18) | 1 | $165 / $174 / $196 | $165 / $174 / $196 | Dec 31 / Dec 30 / Dec 22 | 4.92 | $320 | $279 / $279 | $320 | Q05-7828-8240 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 22, after the need date) | buy (Xometry least) |
+| MK-09e | S1 (Dec 18) | 1 | $165 / $174 / $196 | $165 / $174 / $196 | Dec 31 / Dec 30 / Dec 22 | 4.92 | $320 | $279 / $279 | $320 | Q05-7828-8240 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry expedite, in Q58-2541-8474) | buy (Xometry least) |
 | MK-09g | S1 (Dec 18) | 2 | $159 / $154 / $173 | $173 / $234 / $264 | Dec 30 / Dec 29 / Dec 21 | 4.94 | $321 | - / - | $321 | Q05-7828-8240 | make (Xometry's earliest arrives Dec 21, after the need date) | buy (Xometry least) |
 | MK-09f | S1 (Dec 18) | 1 | $230 / $206 / $224 | $230 / $206 / $224 | Dec 30 / Dec 30 / Dec 23 | 4.79 | $311 | $154 / $154 | $311 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | buy (Xometry standard) |
 | MK-10a | S2 (Dec 18) | 1 | $344 / $748 / $1,018 | $344 / $748 / $1,018 | Jan 4 / Jan 4 / Dec 24 | 6.59 | $428 | - / - | $428 | Q05-7828-8240 | make (Xometry's earliest arrives Dec 24, after the need date) | buy (Xometry least) |
@@ -602,10 +617,10 @@ piece's own arrival date at its FT-1 quantity, counted from a Dec 14 order (abov
   CSV's `xometry_quote`), not the quote in `xometry_superseded_quotes`.
 - **MK-02e and MK-02j:** wait for issue 363's fix to the covers, then quote them again.
 - **Drawing reads:** check the "1 Mismatch" flags against this page before an order.
-- **Early pieces:** to get Xometry's expedite tier, put them on a quote of their own, of 8 parts or
-  fewer, and check its record for a selectable expedite tier. Xometry offered it on 6 of the 8
-  quotes of that size here, but not for the S1 and S2 pieces at the merged design, so size alone
-  doesn't decide it.
+- **Early pieces:** to get Xometry's expedite tier, quote them in small groups, or one at a time,
+  and check each quote's record for a selectable expedite tier. One part that doesn't qualify
+  seems to take it off the whole quote (MK-09e got it alone, not with the other S1 and S2
+  pieces). Order before 2 pm Eastern, expedite's cutoff.
 - **SendCutSend:** quote MK-12b and MK-15d there, the two sheet pieces without a price.
 - **Watch the base branch.** The design moved during this run. Before writing up, check the base
   for new commits, compare each piece's solid and callouts, and quote again what changed.
@@ -625,7 +640,7 @@ piece's own arrival date at its FT-1 quantity, counted from a Dec 14 order (abov
 - [`xometry/results/`](xometry/results/): each batch's record, with the cards as read (at quantity 1
   and at the FT-1 quantity), the settings entered, the DFM text, and Xometry's own record of each
   part's tiers (`own`). The first quotes' records stay there after a re-quote.
-- [`xometry/checks/`](xometry/checks/): the three check quotes (Q49, Q51 and Q42), in the same
+- [`xometry/checks/`](xometry/checks/): the four check quotes (Q49, Q51, Q42 and Q58), in the same
   format.
 - [`xometry/manifest.json`](xometry/manifest.json) and [`xometry/step/`](xometry/step/): what went
   up for each piece, with the merged design's files in `step/current/`.

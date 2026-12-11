@@ -18,6 +18,7 @@
 | `Q49-7105-8688` | 9-expedite-check (check: a few pieces again, on a small quote) | 7 (+1 since quoted again at the merged design) | 2026-12-11 | 37 | Dec 31 / Dec 22 / Dec 17 | economy (outside the US) / standard / expedite |
 | `Q51-7894-4260` | 9d-expedite-check-s1s2 (check: a few pieces again, on a small quote) | 5 | 2026-12-11 | 36 | Dec 31 / Dec 31 / Dec 22 | economy (outside the US) / domestic economy / standard |
 | `Q42-8246-4876` | 9e-expedite-probe-mk09d (check: a few pieces again, on a small quote) | 1 | 2026-12-11 | 42 | Dec 28 / Dec 21 / Dec 17 | domestic economy / standard / expedite |
+| `Q58-2541-8474` | 9f-expedite-probe-mk09e (check: a few pieces again, on a small quote) | 1 | 2026-12-11 | 42 | Dec 30 / Dec 21 / Dec 18 | economy (outside the US) / standard / expedite |
 
 ### pieces
 
@@ -53,7 +54,7 @@
 | MK-09a | S1 (Dec 18) | 1 | $237 / $279 / $319 | $237 / $279 / $319 | Jan 4 / Jan 4 / Dec 23 | 7.01 | $456 | - / - | $456 | Q05-7828-8240 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 23, after the need date) | buy (Xometry least) |
 | MK-09c | S1 (Dec 18) | 4 | $152 / $135 / $158 | $183 / $263 / $314 | Dec 28 / Dec 24 / Dec 21 | 3.66 | $238 | $313 / $609 | $238 | Q01-4892-9379 | make (Xometry's earliest arrives Dec 21, after the need date) | buy (Xometry least) |
 | MK-09d | S1 (Dec 18) | 1 | $216 / $195 / $221 | $216 / $195 / $221 | Dec 29 / Dec 29 / Dec 22 | 5.33 | $346 | $221 / $221 | $346 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry expedite, in Q49-7105-8688) | buy (Xometry standard) |
-| MK-09e | S1 (Dec 18) | 1 | $165 / $174 / $196 | $165 / $174 / $196 | Dec 31 / Dec 30 / Dec 22 | 4.92 | $320 | $279 / $279 | $320 | Q05-7828-8240 | flat part (OSH Cut, the flat study's plan); machined: make (Xometry's earliest arrives Dec 22, after the need date) | buy (Xometry least) |
+| MK-09e | S1 (Dec 18) | 1 | $165 / $174 / $196 | $165 / $174 / $196 | Dec 31 / Dec 30 / Dec 22 | 4.92 | $320 | $279 / $279 | $320 | Q05-7828-8240 | flat part (OSH Cut, the flat study's plan); machined: buy (Xometry expedite, in Q58-2541-8474) | buy (Xometry least) |
 | MK-09g | S1 (Dec 18) | 2 | $159 / $154 / $173 | $173 / $234 / $264 | Dec 30 / Dec 29 / Dec 21 | 4.94 | $321 | - / - | $321 | Q05-7828-8240 | make (Xometry's earliest arrives Dec 21, after the need date) | buy (Xometry least) |
 | MK-09f | S1 (Dec 18) | 1 | $230 / $206 / $224 | $230 / $206 / $224 | Dec 30 / Dec 30 / Dec 23 | 4.79 | $311 | $154 / $154 | $311 | Q01-4892-9379 | flat part (OSH Cut, the flat study's plan); machined: make (in house costs less) | buy (Xometry standard) |
 | MK-10a | S2 (Dec 18) | 1 | $344 / $748 / $1,018 | $344 / $748 / $1,018 | Jan 4 / Jan 4 / Dec 24 | 6.59 | $428 | - / - | $428 | Q05-7828-8240 | make (Xometry's earliest arrives Dec 24, after the need date) | buy (Xometry least) |
@@ -108,14 +109,14 @@
 | Standard | 74 | $21,691 | $24,201 | $17,248 | 36 / 38 |
 | Fastest | 74 | $21,691 | $32,465 | $18,467 | 27 / 47 |
 | Any: the cheapest of the three, per piece | 74 | $21,691 | $15,738 | $14,092 | 51 / 23 |
-| **The calls:** the cheapest option that arrives by the piece's need date (SendCutSend too, for sheet pieces) | 74 | | | **$17,247** | 30 Xometry + 9 SendCutSend / 35 |
+| **The calls:** the cheapest option that arrives by the piece's need date (SendCutSend too, for sheet pieces) | 74 | | | **$17,225** | 31 Xometry + 9 SendCutSend / 34 |
 | Not priced by Xometry (in house in every mix) | 2 | $284 | | | |
 
 ### states
 
 | State | Needed by | Pieces priced | By the fab plan | Xometry LE | Xometry Std | Xometry Fast | The calls: Xometry / SendCutSend / in house | The calls' cost | Shop hours (expected): all / under the calls |
 |---|---|---|---|---|---|---|---|---|---|
-| S1 | 2026-12-18 | 11 | $3,222 | $2,289 | $2,836 | $3,547 | 2 / 1 / 8 | $3,199 | 49.3 / 40.3 |
+| S1 | 2026-12-18 | 11 | $3,222 | $2,289 | $2,836 | $3,547 | 3 / 1 / 7 | $3,177 | 49.3 / 35.4 |
 | S2 | 2026-12-18 | 7 | $1,803 | $1,515 | $2,368 | $2,998 | 0 / 0 / 7 | $1,803 | 27.7 / 27.7 |
 | FT-0 | 2026-12-21 | 13 | $3,828 | $2,698 | $5,516 | $9,119 | 1 / 1 / 11 | $3,810 | 58.8 / 52.4 |
 | FT-1 | 2026-12-23 | 10 | $2,251 | $1,869 | $2,412 | $2,944 | 5 / 4 / 1 | $1,756 | 33.7 / 10.4 |

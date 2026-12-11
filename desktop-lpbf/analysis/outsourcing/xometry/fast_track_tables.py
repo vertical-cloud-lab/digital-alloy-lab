@@ -114,12 +114,17 @@ def calibrate(r: dict) -> tuple[dict, dict]:
                     votes[lab][k] += 1
     lab2key = {lab: max(v, key=v.get) for lab, v in votes.items()}
     transit = dict(TRANSIT)
+    # Expedite's order cutoff is 840 min after midnight, 2 pm Eastern (19:00 UTC in December). Cards read after it
+    # date expedite from the next business day: Q58-2541-8474 (MK-09e alone, read at 19:06) shows Dec 18 where
+    # Q42-8246-4876 (read at 18:58) shows Dec 17 for the same 3 production days. That day isn't shipping.
+    late = (r.get("finished_utc") or "")[11:16] >= "19:00"
     for lab, k in lab2key.items():
         lmax = max((p["tiers"][k]["lead_days"] for p in own.values() if k in p.get("tiers", {})), default=None)
         first = next(iter((r.get("qty_ft1") or {}).values()), {})
         a = arrival(((first.get("options") or {}).get(lab) or {}).get("arrives"))
         if lmax is not None and a:
-            transit[k] = bd_between(QUOTED_ON, a) - lmax
+            start = add_bd(QUOTED_ON, 1) if (k == "expedite" and late) else QUOTED_ON
+            transit[k] = bd_between(start, a) - lmax
     return lab2key, transit
 
 

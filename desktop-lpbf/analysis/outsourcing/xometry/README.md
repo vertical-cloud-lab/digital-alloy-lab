@@ -10,7 +10,7 @@ prices and signs out. Its `batch` command does one whole quote from a manifest, 
 - **Third run: every fast-track piece, end to end from the BYU network.** 73 pieces in 8
   quotes, 71 priced (Xometry has no Macor). PR 364's integration then merged into the base
   mid-run, so the 25 pieces it changed or added went up again on 3 more quotes: 76 pieces at the
-  merged design, 74 priced. Three small check quotes tested the expedite tier.
+  merged design, 74 priced. Four small check quotes tested the expedite tier.
   [`fast_track_manifest.py`](fast_track_manifest.py) turns `fab/out/pieces.json` into
   `fab/out/xometry/manifest.json` (each piece's STEP, drawing, FT-1 quantity and the callouts read
   from its drawing, in 8 batches by process), and `xometry_quote.py batch` quotes one batch per
@@ -157,13 +157,15 @@ You can also leave out `--cdp` and add `--headed`. Then delete `/tmp/xometry-pro
   price, whether it can be chosen and where it is made. On 10-14-part CNC quotes the cards are
   economy (made outside the US), domestic economy and standard, and expedite can't be chosen. On
   1-8-part quotes they are usually economy, standard and expedite, but not always: the S1 and S2
-  pieces at the merged design got the big quotes' set on a 6-part and a 5-part quote, while a
-  1-part quote of an unchanged piece, made after them, got expedite. A quote keeps the tiers it
-  was made with (re-read an hour later). Where expedite is offered, its record has an order
-  cutoff of 840 minutes after midnight (2 pm), against 1439 on the other tiers. `leads` saves it
-  as `order_cutoff_min`.
-- **A piece alone on a quote costs more:** MK-09d's tiers were 7-9% dearer on a 1-part quote
-  than on its 13- and 8-part quotes.
+  pieces at the merged design got the big quotes' set on a 6-part and a 5-part quote, while
+  MK-09e, one of them, got expedite on a quote of its own. So a quote seems to offer expedite
+  only when every part on it qualifies. A quote keeps the tiers it was made with (re-read an hour
+  later).
+- **Expedite's order cutoff is 2 pm Eastern.** Its record has 840 minutes after midnight, against
+  1439 on the other tiers (`leads` saves it as `order_cutoff_min`). Cards read after 19:00 UTC
+  date expedite one business day later, and `fast_track_tables.py` allows for that.
+- **A piece's price can depend on its quote:** MK-09d's tiers were 7-9% dearer on a 1-part quote
+  than on its 13- and 8-part quotes, while MK-09e's matched its 6-part quote to the cent.
 - **The cards' dates are quote-wide:** every part shows the slowest part's date for each card.
   Each part's own date is its production days plus the tier's shipping days (1 for expedite, 2
   for standard, 3 for domestic economy, 3-4 for economy), in business days from the order.
