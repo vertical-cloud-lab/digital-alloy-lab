@@ -1,0 +1,156 @@
+"""Gas flow for the configuration comparison: the plots for the decision video (PR 294, 2026-12-11).
+
+Reads the solved cases under /tmp/cfg-gas (gas_post.py's gas_metrics.json, and the meshes themselves for the speed
+profile), the spatter summaries (/tmp/cfg-gas/spatter/*.json) and analysis/out/cfd/ft1t3.json, and writes
+out/configurations/plots/gas-*.png at 1920 x 1080 through cfgstyle.
+
+    /tmp/venv/bin/python gas_plots.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import pathlib
+import sys
+
+import numpy as np
+
+SCR = pathlib.Path("/tmp/cfg-gas")
+os.environ.setdefault("FT_CFD_SCR", str(SCR / "post"))
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "cfd"))
+import cfgstyle as st  # noqa: E402
+import gas_results as R  # noqa: E402
+
+LV = ("coarse", "medium", "fine")
+LVC = {"coarse": st.C["orange"], "medium": st.C["blue"], "fine": st.C["black"]}
+
+
+def load(name):
+    f = SCR / name / "gas_metrics.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def profile(case, z=3.0):
+    """Speed along the flow (y) over the bed's center line, z mm up."""
+    import post as PP
+
+    cs = PP.Case(SCR / case)
+    y = np.arange(-20.0, 20.01, 0.25)
+    s = cs.sample(np.stack([np.zeros_like(y), y, np.full_like(y, cs.zb + z)], axis=1))
+    sp = np.linalg.norm(s["U"], axis=1)
+    sp[~s["valid"]] = np.nan
+    return y, sp
+
+
+def mesh_title():
+    ch = []
+    for which in ("box", "cube"):
+        got = [load(f"{which}-{lv}") for lv in LV]
+        got = [g["speed_over_build_area"]["z3"]["mean"] for g in got if g]
+        if len(got) >= 2:
+            ch.append(abs(100 * (got[-1] - got[-2]) / got[-1]))
+    if ch and max(ch) <= 2:
+        return "The two finest meshes agree: the sheet holds about 2.5 m/s"
+    return f"Sheet speed over the bed still moves up to {max(ch):.0f} % with a finer mesh" if ch else "Sheet speed over the bed"
+
+
+def plot_mesh():
+    f, axs = st.fig(1, 2, sharey=True)
+    for ax, which, title in zip(axs, ("box", "cube"), ("Ø40 bed in the Saginaw box", "Ø40 bed in the 12 in. cube")):
+        for lv in LV:
+            r = load(f"{which}-{lv}")
+            if r is None or not (SCR / f"{which}-{lv}" / "log.simpleFoam").exists():
+                continue
+            y, sp = profile(f"{which}-{lv}")
+            ax.plot(y, sp, color=LVC[lv], lw=st.LW, label=f"{lv}: {r['cells'] / 1000:.0f}k cells, mean {r['speed_over_build_area']['z3']['mean']:.2f} m/s")
+        ax.axhline(2.5, color=st.C["gray"], ls="--", lw=2.5)
+        ax.text(19.5, 2.53, "target 2.5 m/s", ha="right", va="bottom", fontsize=st.NOTE, color=st.C["gray"])
+        ax.axvspan(-15, 15, color=st.C["sky"], alpha=0.08, lw=0)
+        ax.set_title(title, fontsize=st.LABEL, fontweight="bold")
+        ax.set_xlabel("distance along the flow over the bed (mm)")
+        ax.set_xlim(-20, 20)
+        ax.set_ylim(1.6, 3.0)
+        ax.legend(loc="lower center", fontsize=st.NOTE)
+    axs[0].set_ylabel("argon speed 3 mm above the bed (m/s)")
+    f.suptitle(mesh_title(), fontsize=st.TITLE, fontweight="bold")
+    return st.save(f, "gas-mesh-check-sheet-speed.png", rect=(0, 0.03, 1, 0.93),
+                   sub="OpenFOAM simpleFoam, k-omega SST, 27 L/min; center line of the bed; shaded: the Ø30 build area")
+
+
+def plot_shear():
+    rows = []
+    for which, lab in (("box", "Ø40 bed,\nSaginaw box"), ("cube", "Ø40 bed,\n12 in. cube")):
+        got = [load(f"{which}-{lv}") for lv in LV]
+        got = [g for g in got if g]
+        if got:
+            r = got[-1]
+            sh = r["bed_shear_Pa"]["build_area_d30"]
+            rows.append((lab + f"\n{r['cells'] / 1000:.0f}k cells", sh["mean"], sh["max"]))
+    t3 = load("t3-coarse")
+    t3r = json.loads((R.FT / "analysis" / "out" / "cfd" / "ft1t3.json").read_text())["cases"]["fix2_fine"]
+    rows.append((f"three-bar bed,\nSaginaw box\n{t3r['cells'] / 1000:.0f}k cells", t3r["bed_shear_Pa"]["blanks_all"]["mean"], t3r["bed_shear_Pa"]["blanks_all"]["max"]))
+    if t3:
+        rows.append((f"three-bar bed,\ntoday's drawing\n{t3['cells'] / 1000:.0f}k cells", t3["bed_shear_Pa"]["blanks_all"]["mean"], t3["bed_shear_Pa"]["blanks_all"]["max"]))
+    f, ax = st.fig()
+    x = np.arange(len(rows))
+    ax.axhspan(R.PICKUP_LO, R.PICKUP_HI, color=st.C["red"], alpha=0.12, lw=0)
+    ax.text(len(rows) - 0.5, R.PICKUP_HI + 0.002, "63 um powder starts to lift somewhere in this band", ha="right", va="bottom",
+            fontsize=st.NOTE, color=st.C["red"])
+    ax.bar(x - 0.18, [r[1] for r in rows], 0.34, color=st.C["sky"], label="average on the build area")
+    ax.bar(x + 0.18, [r[2] for r in rows], 0.34, color=st.C["blue"], label="highest on the build area")
+    for i, r in enumerate(rows):
+        ax.text(i + 0.18, r[2] + 0.002, f"{r[2]:.3f}", ha="center", va="bottom", fontsize=st.NOTE)
+    ax.set_xticks(x, [r[0] for r in rows], fontsize=st.NOTE)
+    ax.set_ylabel("gas shear on the powder (Pa)")
+    ax.set_ylim(0, 0.14)
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper left")
+    ax.set_title("Gas shear on the powder stays under the top of the lift band", fontsize=st.TITLE)
+    return st.save(f, "gas-bed-shear-vs-pickup.png",
+                   sub="Ø40: 27 L/min, re-run today; three-bar bed: 86 L/min, fine mesh of the fix from analysis/out/cfd/ft1t3.json; band: Shao & Lu (2000), 0.053-0.118 Pa")
+
+
+def plot_spatter(field, alloy, name, where):
+    f_ = SCR / "spatter" / f"{field}.json"
+    if not f_.exists():
+        return None
+    d = json.loads(f_.read_text())
+    rows = [r for r in d["by_size"] if r["alloy"] == alloy]
+    sizes = [f"{r['d_um']} um" for r in rows]
+    cats = [("back on the build area", lambda r: r["build"], st.C["red"]),
+            ("rest of the plate", lambda r: r["bed"], st.C["orange"]),
+            ("carried off", lambda r: r["collector"] + r["downstream"], st.C["green"]),
+            ("cover slide", lambda r: r["slide"], st.C["purple"]),
+            ("walls, roof, upstream", lambda r: r["elsewhere"] + r["airborne"], st.C["gray"])]
+    f, axs = st.fig(1, 2, sharey=True)
+    for ax, still, ttl in ((axs[0], True, "argon still"), (axs[1], False, "argon flowing")):
+        x = np.arange(len(rows))
+        b = np.zeros(len(rows))
+        for lab, fn, col in cats:
+            v = np.array([fn(r["still"] | {"airborne": r["still"].get("airborne", 0.0)}) if still else fn(r) for r in rows])
+            ax.bar(x, v, 0.7, bottom=b, color=col, label=lab, edgecolor="white", linewidth=2)
+            b += v
+        ax.set_xticks(x, sizes)
+        ax.set_title(ttl, fontsize=st.LABEL, fontweight="bold")
+        ax.set_xlabel("droplet size")
+        ax.set_ylim(0, 100)
+        ax.grid(axis="x", visible=False)
+    axs[0].set_ylabel("share of droplets (%)")
+    h, lab = axs[1].get_legend_handles_labels()
+    f.legend(h, lab, loc="lower center", ncol=5, fontsize=st.NOTE, frameon=False, bbox_to_anchor=(0.5, 0.06))
+    back_on = np.mean([r["build"] for r in rows])
+    back_off = np.mean([r["still"]["build"] for r in rows])
+    f.suptitle(f"{alloy} spatter back on the part: {back_off:.0f} % in still argon, {back_on:.0f} % with the gas on",
+               fontsize=st.TITLE - 2, fontweight="bold")
+    return st.save(f, name, rect=(0, 0.12, 1, 0.93),
+                   sub=f"{where}; {d['n'] // 2} {alloy} droplets launched at 1, 3 and 10 m/s, 30-90 deg, from the build area; seed 20261211")
+
+
+if __name__ == "__main__":
+    print(plot_mesh())
+    print(plot_shear())
+    for fld, where in (("box-medium", "Ø40 bed in the Saginaw box, 27 L/min, medium mesh"),):
+        print(plot_spatter(fld, "AlSi10Mg", "gas-spatter-alsi10mg-d40.png", where))
+        print(plot_spatter(fld, "316L", "gas-spatter-316l-d40.png", where))
+    print(plot_spatter("t3-coarse", "AlSi10Mg", "gas-spatter-alsi10mg-t3.png", "three-bar bed, 86 L/min, coarse mesh, today's drawing"))

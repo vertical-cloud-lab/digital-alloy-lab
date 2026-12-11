@@ -11,3 +11,15 @@ g3_bolted,0.0,across_y,0.0
 g3_bolted,5.0,across_y,2.403
 g3_bolted,10.0,across_y,4.806
 g3_bolted,20.0,across_y,9.611
+g4b_bolted_thick_plates,0.0,along_beam_axis,0.0
+g4b_bolted_thick_plates,5.0,along_beam_axis,1.425
+g4b_bolted_thick_plates,10.0,along_beam_axis,2.849
+g4b_bolted_thick_plates,20.0,along_beam_axis,5.698
+g4b_bolted_thick_plates,0.0,across_x,0.0
+g4b_bolted_thick_plates,5.0,across_x,1.846
+g4b_bolted_thick_plates,10.0,across_x,3.692
+g4b_bolted_thick_plates,20.0,across_x,7.384
+g4b_bolted_thick_plates,0.0,across_y,0.0
+g4b_bolted_thick_plates,5.0,across_y,2.007
+g4b_bolted_thick_plates,10.0,across_y,4.014
+g4b_bolted_thick_plates,20.0,across_y,8.028

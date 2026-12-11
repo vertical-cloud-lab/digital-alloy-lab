@@ -328,6 +328,13 @@ def laser_records(R, fe, win):
                     R.add(lid, "focus_shift_scanning", tot_dz, "mm", st_p or "hand calculation", SRC_WIN,
                           f"window + cover slide added, {ctag}; the spot's Rayleigh length is {win.get('z_rayleigh_mm', 3.88):.2f} mm; {cfgs} ({stack})",
                           case=ctag, **b2)
+                    try:
+                        zr = float(la.get("rayleigh_mm") or win.get("z_rayleigh_mm", 3.88))
+                    except ValueError:
+                        zr = float(win.get("z_rayleigh_mm", 3.88))
+                    R.add(lid, "spot_growth_scanning", 100.0 * (np.sqrt(1.0 + (tot_dz / zr) ** 2) - 1.0), "%", st_p or "hand calculation", SRC_TAB,
+                          f"spot diameter growth at that focus shift, sqrt(1 + (dz / z_R)^2) - 1, with this laser's Rayleigh range {zr:.2f} mm "
+                          f"(lasers.csv); {ctag}; {cfgs} ({stack}). The shift itself is for a 5 mm beam on the window", case=ctag, **b2)
                     R.add(lid, "focus_shift_parked", tot_dzp, "mm", st_p or "simulated", SRC_WIN,
                           f"window + cover slide added, {ctag}, beam parked until steady (a bound); {cfgs} ({stack})", case=ctag, **b2)
 

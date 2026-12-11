@@ -1,1 +1,6 @@
 case,metric,coarse_h_mm,fine_h_mm,coarse,fine,change_pct,coarse_nodes,fine_nodes,note
+steady_d40,heater_power_total_W,2.6,2.0,56.799,56.732,-0.12,36748,56120,conv_steady_d40_1.3 against steady_d40; h is the substrate's element size
+steady_d40,heater_power_plate_W,2.6,2.0,10.786,10.776,-0.09,36748,56120,conv_steady_d40_1.3 against steady_d40; h is the substrate's element size
+steady_d40,heater_power_block_W,2.6,2.0,46.012,45.957,-0.12,36748,56120,conv_steady_d40_1.3 against steady_d40; h is the substrate's element size
+steady_d40,plate_tc_reading_C,2.6,2.0,201.72,201.73,0.0,36748,56120,conv_steady_d40_1.3 against steady_d40; h is the substrate's element size
+steady_d40,block_mean_C,2.6,2.0,197.77,197.72,-0.03,36748,56120,conv_steady_d40_1.3 against steady_d40; h is the substrate's element size

@@ -17,7 +17,7 @@ import thermal_table as TT
 
 FE = TT.load_json(TT.OUT / "fe_cases.json")
 WIN = TT.load_json(TT.OUT / "window_lens.json")
-BEDS = {"d40": "Ø40 bed (FT-1, FT-1V)", "t3": "112 x 51 mm bed (FT-1T3)", "d25": "Ø25 sleeve"}
+BEDS = {"d40": "Ø40 bed (FT-1, FT-1V)", "t3": "three-bar bed, 112 x 51 mm (FT-1T3)", "d25": "Ø25 sleeve"}
 SRC = "analysis/configurations/thermal_fe.py (ft_thermal.py finite elements)"
 
 
@@ -46,10 +46,10 @@ def heater_power():
     ax.set_ylim(0, max(sup) * 1.18)
     ratio = [s / h for s, h in zip(sup, held)]
     rt = f"{min(ratio):.0f}" if round(min(ratio)) == round(max(ratio)) else f"{min(ratio):.0f} to {max(ratio):.0f}"
-    ax.set_title(f"The heaters have {rt} times the power needed to hold 200 °C")
+    fig.suptitle(f"The heaters have about {rt} times the power needed to hold 200 °C", fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
     ax.legend(loc="upper left")
     ax.grid(axis="x", visible=False)
-    st.save(fig, "thermal-heater-power-by-bed.png", sub=SRC + "; box fan on, box air 39 °C")
+    st.save(fig, "thermal-heater-power-by-bed.png", rect=(0.0, 0.03, 1.0, 1.0), sub=SRC + "; box fan on, box air 39 °C")
 
 
 def plate_rise():
@@ -69,21 +69,25 @@ def plate_rise():
             Pm = A * rb["E"] / rb["period"]
             rise, _ = TT.rise_at((P, T, None), Pm)
             ax.plot([Pm], [rise], mk, color=col[b], ms=20, mfc="white", mew=3.5, zorder=5)
-            ax.annotate(f"no dwell, {int(A * 100)} % absorbed: +{rise:.0f} K", (Pm, rise), xytext=(14, -6 if b == "t3" else 8),
-                        textcoords="offset points", fontsize=st.NOTE, color=col[b], va="top" if b == "t3" else "bottom")
+            off = {("d40", 0.3): (18, -4, "left", "top"), ("d40", 0.6): (-20, 10, "right", "bottom"),
+                   ("t3", 0.3): (18, -62, "left", "center"), ("t3", 0.6): (18, -10, "left", "top")}[(b, A)]
+            ax.annotate(f"no dwell, {int(A * 100)} %: +{rise:.0f} K", (Pm, rise), xytext=off[:2], ha=off[2], va=off[3],
+                        textcoords="offset points", fontsize=st.NOTE, color=col[b])
         if p10:
             ax.plot([p10], [TT.BAND], "o", color=st.C["green"], ms=16, zorder=6)
     ax.axhline(TT.BAND, color=st.C["green"], ls="--", lw=3)
-    ax.text(2, TT.BAND + 1.5, "+10 K limit", color=st.C["green"], fontsize=st.LEGEND)
+    ax.text(ax.get_xlim()[1] * 0.98, TT.BAND + 2, "+10 K limit", color=st.C["green"], fontsize=st.LEGEND, ha="right", va="bottom")
     ax.set_xlabel("Laser heat absorbed by the plate, averaged over a layer (W)")
     ax.set_ylabel("Plate temperature rise above 200 °C (K)")
     ax.set_xlim(0, None)
-    ax.set_ylim(-3, None)
-    ax.legend(loc="upper left")
-    t = " ; ".join(f"{'Ø40' if b == 'd40' else 'T3'} {v:.0f} W" for b, v in allowed.items() if v)
-    ax.set_title(f"Laser heat a plate can take before it runs 10 K hot: {t}")
-    st.save(fig, "thermal-plate-rise-vs-laser-heat.png",
-            sub=SRC + "; steady state, heaters under control, block at 200 °C; markers: the reference builds with no dwell")
+    ax.set_ylim(-22, None)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.64, 1.0))
+    a40, a3 = allowed.get("d40"), allowed.get("t3")
+    t = (f"A plate runs 10 K hot at {a40:.0f} W of laser heat on the Ø40 bed\nand at {a3:.0f} W on the three-bar bed. " if a40 and a3 else "") + \
+        "Builds with no dwell put in more."
+    fig.suptitle(t, fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
+    st.save(fig, "thermal-plate-rise-vs-laser-heat.png", rect=(0.0, 0.03, 1.0, 1.0),
+            sub="ft_thermal.py finite elements, steady, heaters under control; open markers: reference builds with no dwell, 30 % or 60 % of the laser energy absorbed")
 
 
 def window_shift():
@@ -91,30 +95,36 @@ def window_shift():
     if not rows:
         return
     fig, ax = st.fig()
-    lab = {"d50.8-box": ("Ø40 bed in the box: Ø50.8 window", st.C["blue"]), "d50.8-cube": ("vacuum cube: Ø50.8 window, higher up", st.C["purple"]),
-           "d100-t3": ("T3 bed: Ø100 window", st.C["orange"])}
-    top = 0
+    lab = {"d50.8-box": ("Ø40 bed in the box", st.C["blue"]), "d50.8-cube": ("vacuum cube (window higher up)", st.C["purple"]),
+           "d100-t3": ("three-bar bed", st.C["orange"])}
+    P = sorted({x["laser_W"] for x in rows})
+    worst = {}
     for stack, (name, c) in lab.items():
-        for case, ls, suffix in (("plausible", "-", "clean"), ("bound", "--", "worst clean case")):
-            P = sorted({x["laser_W"] for x in rows})
+        for case, ls in (("plausible", "-"), ("bound", "--")):
             dz = [sum(x["scanning_max_focus_shift_mm"] for x in rows if x["stack"] == stack and x["laser_W"] == p and case in x["case"])
                   for p in P]
-            top = max(top, max(dz))
-            ax.plot(P, dz, ls, color=c, label=f"{name}, {suffix}", marker="o" if ls == "-" else None, ms=10)
+            worst[(stack, case)] = dz[-1]
+            ax.plot(P, dz, ls, color=c, marker="o" if ls == "-" else None, ms=10)
     zr = WIN.get("z_rayleigh_mm", 3.88)
     ax.axhline(zr, color=st.C["red"], lw=3, ls=":")
-    ax.text(505, zr + 0.06, f"depth of focus {zr:.1f} mm", color=st.C["red"], fontsize=st.LEGEND, va="bottom", ha="right")
+    ax.text(505, zr + 0.08, f"Rayleigh range {zr:.1f} mm (spot 41 % wider)", color=st.C["red"], fontsize=st.LEGEND, va="bottom", ha="right")
     ax.set_xlabel("Laser power (W)")
     ax.set_ylabel("Focus shift while a layer scans (mm)")
-    ax.set_ylim(0, zr * 1.25)
+    ax.set_ylim(0, zr * 1.5)
     ax.set_xlim(190, 510)
-    ax.legend(loc="upper left", fontsize=st.NOTE, bbox_to_anchor=(0.0, 0.93))
-    clean_max = max(sum(x["scanning_max_focus_shift_mm"] for x in rows if x["stack"] == s and x["laser_W"] == 500.0 and "plausible" in x["case"])
-                    for s in lab)
-    worst = max(top, 0)
-    ax.set_title(f"Up to 500 W, window heating moves the focus less than {zr:.1f} mm")
-    st.save(fig, "thermal-window-focus-shift.png",
-            sub="analysis/configurations/thermal_window.py (process/optics.py); window + cover slide; clean: 200 ppm a face, worst clean: 0.1 % a face")
+    from matplotlib.lines import Line2D
+    h1 = [Line2D([], [], color=c, lw=st.LW) for _, c in lab.values()]
+    h2 = [Line2D([], [], color=st.C["gray"], lw=st.LW, ls="-", marker="o", ms=10), Line2D([], [], color=st.C["gray"], lw=st.LW, ls="--")]
+    l1 = ax.legend(h1, [n for n, _ in lab.values()], loc="upper left", bbox_to_anchor=(0.0, 1.0), fontsize=st.NOTE)
+    ax.add_artist(l1)
+    ax.legend(h2, ["clean, 200 ppm absorbed a face", "worst clean case, 0.1 % a face"], loc="upper left", bbox_to_anchor=(0.34, 1.0),
+              fontsize=st.NOTE)
+    clean_max = max(v for (s_, c_), v in worst.items() if c_ == "plausible")
+    cube = worst[("d50.8-cube", "bound")]
+    fig.suptitle(f"A clean window moves the focus under {max(1, round(clean_max + 0.05, 1)):g} mm at any power.\n"
+                 f"In the vacuum cube, 0.1 % absorption moves it {cube:.1f} mm at 500 W.", fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
+    st.save(fig, "thermal-window-focus-shift.png", rect=(0.0, 0.03, 1.0, 1.0),
+            sub="analysis/configurations/thermal_window.py (process/optics.py); window + cover slide added; beam scanning a layer")
 
 
 def plate_trace():
@@ -160,11 +170,13 @@ def build_time_by_laser():
     ax.plot(P, [vals[k]["t3"] for k in ids], "D", color=st.C["orange"], ms=16, label="with the dwell that holds +10 K")
     ax.set_xlabel("Laser power used at the best process point, AlSi10Mg (W)")
     ax.set_ylabel("Time for the three 11 mm bars (h)")
-    ax.set_ylim(0, None)
-    ax.legend(loc="upper right")
+    ax.set_ylim(0, 7.2)
+    ax.legend(loc="lower left")
     lo, hi = min(vals[k]["t3"] for k in ids), max(vals[k]["t3"] for k in ids)
-    ax.set_title(f"On the T3 bed the plate's heat limit sets the build time: {lo:.1f}-{hi:.1f} h whatever the laser")
-    st.save(fig, "thermal-t3-build-time-by-laser.png", sub=SRC + "; 30 % of the laser energy absorbed; dwell from the steady sweep")
+    n0, n1 = min(nd[k] for k in ids), max(nd[k] for k in ids)
+    fig.suptitle(f"Holding the three-bar plate within 10 K sets its build time:\n{lo:.1f} to {hi:.1f} h with any laser, "
+                 f"against {n0:.1f} to {n1:.1f} h with no dwell", fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
+    st.save(fig, "thermal-t3-build-time-by-laser.png", rect=(0.0, 0.03, 1.0, 1.0), sub=SRC + "; 30 % of the laser energy absorbed; dwell from the steady sweep")
 
 
 if __name__ == "__main__":

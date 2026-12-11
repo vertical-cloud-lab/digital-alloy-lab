@@ -303,8 +303,8 @@ def study():
         for lv, r, var, head in runs:
             its = int(r["convergence"]["iterations"])
             settled_txt = run_converged(r)[1]
-            meshes[f"{cfg} {lv}"] = dict(cells=r["cells"], h_factor=r["h_factor"], background_h_mm=r.get("background_h_mm"),
-                                         iterations=its, **r["mesh"])
+            meshes[f"{cfg} {lv}"] = dict(r["mesh"], cells=r["cells"], h_factor=r["h_factor"], background_h_mm=r.get("background_h_mm"),
+                                         iterations=its)
             mon[f"{cfg} {lv}"] = dict(final_initial_residuals=r["convergence"]["final_initial_residuals"],
                                       monitors_last_20pct=r["monitors"], run_settled=run_converged(r)[0], run_note=settled_txt)
             mesh = lv.split("-")[0]
@@ -353,12 +353,86 @@ def study():
           meta={"openfoam": "v2406 (opencfd/openfoam-run:2406)", "model": "k-omega SST, simpleFoam, steady, isothermal argon (1.65 kg/m3, 22.6 uPa s)",
                 "meshes": meshes, "monitors": mon, "run_settled_rule": f"speed probes over the bed and the outlet flow drift under {DRIFT_OK:g} % between the last two tenths of the iterations",
                 "mesh_study": "background cell size x 1.6 / 1.0 / 0.8 (make_case.py --res coarse / medium / fine); every refinement level scales with it"})
+    write_csv()
     for row in conv:
         if row["config"] == "FT-0":
             continue
         print(f"{row['config']:9s} {row['metric']:30s} " + " ".join(f"{lv} {row.get(lv, float('nan')):.4g}" for lv in LEVELS) +
               f"  c>m {row.get('change_pct_coarse_to_medium')} %  m>f {row.get('change_pct_medium_to_fine')} %  {row.get('kind', '')} | {row['verdict']}")
     return conv
+
+
+CSV_KEYS = ("sheet_speed_3mm_mean", "sheet_speed_3mm_min", "sheet_speed_1mm_mean", "bed_shear_max", "bed_shear_mean",
+            "fume_caught", "box_pressure")
+
+
+def h_mm(bg):
+    """One base cell size for a mesh: the geometric mean of the background cell's three edges (mm)."""
+    return float(f"{float(np.prod(bg)) ** (1 / 3):.3g}") if bg else None
+
+
+def write_csv():
+    """out/configurations/gas/convergence.csv: one line per quantity, case and pair of neighbouring mesh levels. Cases
+    with one mesh only are left out. FT-1T3's lines are the repo's fix2 study (ft1t3.json), copied, not re-run."""
+    import csv
+
+    import gas_table as GT
+
+    lines = []
+    for which, cfg in (("box", "FT-1-d40"), ("cube", "FT-1V")):
+        got = {lv: load_case(f"{which}-{lv}") for lv in LEVELS}
+        got = {k: v for k, v in got.items() if v}
+        lv = [k for k in LEVELS if k in got]
+        for a, b in zip(lv, lv[1:]):
+            ra, rb = got[a], got[b]
+            for k in CSV_KEYS:
+                fn, unit, _ = KEYS[k]
+                va, vb = float(fn(ra)), float(fn(rb))
+                lines.append(dict(case=f"{cfg}: Ø40 bed in the {ENC[which]}, 27 L/min, current CAD ({a} to {b})", metric=f"{k} ({unit})",
+                                  coarse_h_mm=h_mm(ra["background_h_mm"]), fine_h_mm=h_mm(rb["background_h_mm"]),
+                                  coarse=float(f"{va:.5g}"), fine=float(f"{vb:.5g}"),
+                                  change_pct=float(f"{100 * (vb - va) / vb:.3g}") if vb else "",
+                                  coarse_nodes=ra["cells"], fine_nodes=rb["cells"],
+                                  note="re-run today; nodes = cells; h = geometric mean of the background cell"))
+            # spatter on the two fields: share into the collector, mean over the five sizes, per alloy
+            fa, fb = SCR / "spatter" / f"{which}-{a}.json", SCR / "spatter" / f"{which}-{b}.json"
+            if fa.exists() and fb.exists():
+                sa, sb = json.loads(fa.read_text()), json.loads(fb.read_text())
+                for al in ("AlSi10Mg", "316L"):
+                    for what, ks in (("spatter_into_collector", ("collector",)), ("spatter_carried_off", ("collector", "downstream")),
+                                     ("spatter_back_on_build_area", ("build",))):
+                        va = float(np.mean([sum(r[x] for x in ks) for r in sa["by_size"] if r["alloy"] == al]))
+                        vb = float(np.mean([sum(r[x] for x in ks) for r in sb["by_size"] if r["alloy"] == al]))
+                        lines.append(dict(case=f"{cfg}: spatter through the {a} and the {b} flow", metric=f"{what}, {al}, mean of 10-150 um (%)",
+                                          coarse_h_mm=h_mm(ra["background_h_mm"]), fine_h_mm=h_mm(rb["background_h_mm"]),
+                                          coarse=float(f"{va:.4g}"), fine=float(f"{vb:.4g}"),
+                                          change_pct=float(f"{100 * (vb - va) / vb:.3g}") if vb else "",
+                                          coarse_nodes=ra["cells"], fine_nodes=rb["cells"],
+                                          note=f"same {sa['n']} launches on both fields (seed 20261211); change in points {vb - va:+.2f}"))
+    t3 = json.loads((GT.CFD / "ft1t3.json").read_text())["cases"]
+    hb = (8.0 * 12.0 * 4.0) ** (1 / 3)
+    for a, b in (("coarse", "medium"), ("medium", "fine")):
+        ra, rb = t3[f"fix2_{a}"], t3[f"fix2_{b}"]
+        for k in ("sheet_speed_3mm_mean", "sheet_speed_3mm_min", "sheet_speed_1mm_mean", "bed_shear_max", "bed_shear_mean", "fume_caught", "box_pressure"):
+            fn, unit, _ = KEYS_T3[k]
+            va, vb = float(fn(ra)), float(fn(rb))
+            lines.append(dict(case=f"FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min ({a} to {b})", metric=f"{k} ({unit})",
+                              coarse_h_mm=float(f"{hb * HF[a]:.3g}"), fine_h_mm=float(f"{hb * HF[b]:.3g}"),
+                              coarse=float(f"{va:.5g}"), fine=float(f"{vb:.5g}"),
+                              change_pct=float(f"{100 * (vb - va) / vb:.3g}") if vb else "",
+                              coarse_nodes=ra["cells"], fine_nodes=rb["cells"],
+                              note="copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations"))
+    R.OUT.mkdir(parents=True, exist_ok=True)
+    tmp = R.OUT / "convergence.csv.tmp"
+    with open(tmp, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["case", "metric", "coarse_h_mm", "fine_h_mm", "coarse", "fine", "change_pct",
+                                           "coarse_nodes", "fine_nodes", "note"])
+        w.writeheader()
+        w.writerows(lines)
+    os.replace(tmp, R.OUT / "convergence.csv")
+    return lines
+
+
 
 
 if __name__ == "__main__":
