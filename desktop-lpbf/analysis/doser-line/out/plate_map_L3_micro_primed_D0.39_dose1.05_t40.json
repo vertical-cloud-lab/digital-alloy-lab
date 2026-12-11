@@ -1,0 +1,14 @@
+{
+ "line": "out/dem/L3_micro_primed_profile.npz",
+ "D": 0.39,
+ "dose": 1.05,
+ "t_um": 40.0,
+ "need_mg": 523.5648,
+ "fed_fraction": 0.9213935574229691,
+ "fed_part_fraction": 0.9357741617357002,
+ "short_area_mm2": 449.0,
+ "total0_mg": 590.258190846088,
+ "end_heap_mg": 23.373526177404024,
+ "spill_mg": 80.44749644836998,
+ "consumed_mg": 486.4371682203159
+}

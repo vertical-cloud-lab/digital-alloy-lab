@@ -12,7 +12,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 | [`make_tables.py`](make_tables.py) | writes both CSVs from one source and checks the totals |
 | [`diagrams/`](diagrams/) | `interlock-ladder`, `power-single-line`, `signal-flow` (PNG and SVG), drawn by [`draw.py`](diagrams/draw.py) with schemdraw |
 | [`ftctl/`](ftctl/) | the supervisor package (below) |
-| [`tests/`](tests/) | 54 pytest cases, all in simulation or against stand-ins for the hardware |
+| [`tests/`](tests/) | 67 pytest cases, all in simulation or against stand-ins for the hardware |
 | [`out/dwell-study.csv`](out/dwell-study.csv) | layer period and argon use against the dwell band, plate-block conductance, absorptivity and block offset |
 | [`img/sim-build-2mm.png`](img/sim-build-2mm.png) | one simulated 2 mm build from start-up to safe-to-open |
 
@@ -26,7 +26,9 @@ python -m ftctl info                          # layers and planned RTC5 list tim
 python -m ftctl interlock                     # contact-level check of the hard-wired chain
 python -m ftctl study-dwell                   # out/dwell-study.csv
 python -m ftctl plot --height 2               # img/sim-build-2mm.png
-python -m pytest tests                        # 54 tests, 15-75 s depending on load
+python -m ftctl envelope --signer "NAME" --actions power,speed --max-mode 2 --out env.json   # closed loop, §12
+python -m ftctl simulate --layers 20 --envelope env.json   # the recipe checked against it before every layer
+python -m pytest tests                        # 67 tests, 15-75 s depending on load
 python make_tables.py && python diagrams/draw.py
 ```
 
@@ -85,12 +87,13 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 
 | Module | What it does |
 |---|---|
-| `supervisor.py` | start-up, layer loop, dwell and hold, end of build, fault checks at every poll, safe stop |
+| `supervisor.py` | start-up, layer loop, dwell and hold, end of build, fault checks at every poll, safe stop; the closed-loop release of each layer (§12) |
+| `envelope.py` | the closed-loop envelope (signed, hashed, narrowed never widened), the planner's proposals and their check (§12) |
 | `states.py` | the 18 states and the only transitions allowed between them |
-| `faults.py` | the 21 fault codes with how each is detected, what the supervisor does, and what acts without it |
+| `faults.py` | the 22 fault codes with how each is detected, what the supervisor does, and what acts without it |
 | `config.py` | every parameter with its source or "estimate" |
 | `scanprog.py` | reads the process worker's NPZ; RTC5 list timing (10 µs clock, delays) per layer |
-| `logger.py` | events as JSON lines while running; samples, layers, events and markers in one HDF5 at the end |
+| `logger.py` | events as JSON lines while running; samples, layers, events, markers and the `/control` record in one HDF5 at the end |
 | `clock.py` | the single time base: `RealClock` (PC monotonic) or `SimClock` |
 | `interlock.py` | the contact-level model of the hard-wired chain and its exhaustive check |
 | `commission.py` | first light, hot piston test, dose-and-spread test, daily chain proof test |
@@ -109,12 +112,16 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
   heaters start below 1 % O₂ and the purge ends below 1000 ppm. Plate and block must then hold 200 ± 3 °C for 60 s.
   The stages home hot, so the piston's zero is at its working temperature. The operator closes the chain (SAFETY
   RESET) and starts the laser's supply (LASER START); the supervisor sends `EEC EMOD DGM DLE ABF` and `EMON`.
+  Before any of it, the whole recipe is checked against the state's scan field (§1.5) and, if one is signed, the
+  envelope (§12): a recipe outside either stops the build before anything moves, heats or flows.
 - **Each layer** (the study's order, §3.3):
   - preflight: O₂ < 1000 ppm and box air < 45 °C, else HOLD;
   - return the hopper-blade over the scanned layer (vibrator off), step the plate down 30 µm, spread forward with the
-    vibrator on;
+    vibrator pulsed: on at the left park, braked `dose_s` later (0.15 s on the T3), so the cord crosses the plate
+    with the hopper quiet (§1.5);
   - camera ('powder');
   - dwell if the plate is above 205 °C;
+  - the list as released, checked against the scan field again just before it is loaded;
   - the layer's RTC5 list; O₂, the laser's STA word and the head status are polled while it runs;
   - camera ('scanned'), log the layer, dwell again if needed.
 - **End of a build.** EMOFF, heaters off, argon at the hold flow until the plate is < 60 °C. Then argon off, trace cell
@@ -147,6 +154,8 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | BOX_AIR_HOT | box air > 50 °C (the stages' rating); hold above 45 °C | - |
 | IO_LINK_LOST | the Pi doesn't answer for 2 s | the Pi's watchdog drops HEAT_EN, the vibrator and the LEDs after 5 s |
 | OPERATOR_STOP, INTERNAL_ERROR | stop request; an exception in a driver | - |
+| ENVELOPE | the recipe, or a layer's list with the accepted closed-loop changes, outside the signed envelope (§12; tested in `tests/test_envelope.py`) | the enable relay's NC contacts give the laser the recipe; the power ceiling clamp |
+| FIELD_LIMIT | a vector of the recipe (before the purge), or of a layer's list as released (before it is loaded), outside the state's scan field or its bed (§1.5; tested in `tests/test_dose_field.py`) | a beam on an aperture's edge heats the window ring or the beam tube: WINDOW_HOT, STRAY_BEAM and the 75 °C switches |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its
 bimetal switch, so the hardware tripped first. Now software warns at 55 °C and stops at 65 °C, and the switches open at
@@ -182,6 +191,45 @@ bought.
 p. 149) locks the galvo motion to the pulses of a free-running *pulsed* laser on DIGITAL IN1 (50 kHz-6.4 MHz), which a
 CW YLR doesn't have. Position-dependent laser control (p. 140) exists, but nothing here needs it: the marker and
 LASERON give the time base.
+
+### 1.5 The scan field and the hopper's pulse (#363)
+
+**The scan field.** #357 found that each state's apertures pass a different field, so the card gets a limit per
+state and bed (`config.ScanField`, `config.FIELDS`, checked in `field.py`). Two limits, both on every vector's ends:
+the largest round field, centred on the bed's field, that every aperture passes over the process worker's range of
+pivot heights (`cad/ft_checks.py` `field_limits()` on #363's merged model), and the bed itself, so a recipe for a
+bigger bed is refused.
+
+| State, bed | Round field | Set by | Bed |
+|---|---|---|---|
+| S2 | Ø62.1 about (0, 0) | the dump's aperture, Ø66.3 (EKSMA 990-0820) | none: the beam goes into the dump |
+| FT-0, Ø40 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø39.8 |
+| FT-1, T3 | Ø120.3 about (0, 8.5) | the cover-slide holder, Ø92 | the three blanks: x −52..52, y −14..31 |
+| FT-1, Ø40 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø39.8 |
+| FT-1, Ø25 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø24.8 |
+| FT-1V, Ø40 | Ø49 about (0, 0) | the cover-slide holder, Ø44 | Ø39.8 |
+
+The limits are in the scan program's frame: `cad/ft_model.py`'s machine frame at the bed's top face (origin at the
+substrate's top centre, +X recoat, +Y back). The card's field coordinates differ by `Scan`'s offsets (field y =
+machine y + 30 mm, the lens axis sitting 30 mm toward −Y), which the check doesn't apply: the limits were computed in
+the machine frame with the lens axis where the CAD puts it. At the CAD's pivot alone the fields are a little larger
+(S2 62.2, FT-0 and the Ø40/Ø25 108.3, T3 125.3, FT-1V 54.6). Every field passes its bed. S1 has no field: nothing
+there is meant to be marked. `python -m ftctl simulate --state FT-1 --bed t3` runs a state's field, parks and pulse.
+
+**The hopper's pulse.** #355's DEM found the hopper lays ~25× a layer with the vibrator on for the whole stroke
+([`powder-deposit.md`](../../powder-deposit.md) section 8). The supervisor now switches it on at the left park,
+starts the stage `dose_lead_s` (0.05 s) later, and switches it off `dose_s` after it went on, as a one-shot inside the
+move's wait (`Supervisor.spread`, `after`); the wait wakes for it, so the brake isn't rounded up to the 50 ms poll.
+`dose_s` is per bed (`config.DOSE_S`): 0.15 s on the T3 (0.60 g a stroke, 2.0× a layer; ~0.25 s for a plate well
+filled with parts). The Ø40's and the Ø25's 0.15 s are placeholders: braked at 0.15 s, the Ø40's 3.0 mm slot keeps
+leaking at 78 mg/mm/s, so its dose waits on the shutter (§11). Set all three per lot from bench check 3
+(`commission.dose_spread_test`, which now strokes with the same pulse). `dose_s = None` keeps the vibrator on for
+the stroke (bench check 2). Each layer's on-time is logged (`vibrator_s`).
+
+**The brake is wiring.** Put the motor between the VIBRATOR relay's common contact and 0 V, with +12 V on the
+normally-open contact and 0 V on the normally-closed one. Energized, the motor runs; released, the NC contact shorts it,
+and its own back-EMF stops it in 0.09 s instead of the 0.46 s it takes to coast. That needs a changeover (SPDT) relay
+on GPIO 24 (`io-list.csv` G-09, P-03); an H-bridge in brake mode does the same.
 
 ## 2. Interlocks
 
@@ -261,15 +309,26 @@ available fault current.
 | REC | 5 | photodiode, AE, laser power monitor, BUSY, the recorder |
 | PC | 4 | laser RS-232, Zaber chain, back-reflection status, the spare laser inputs handled over RS-232 |
 | POWER | 4 | laser mains, scan head ±15 V, Zaber supply |
+| CL | 8 | reserved for closed-loop control (§12): the terminal block, the enable relay, its key and watchdog, the RTC4's class bits and branch input, the photodiode's buffered split |
 
 **Pi 5 pin map** (BCM; MCC HATs use GPIO 8-11, 12, 13 and 26):
-- outputs, through a ULN2803A into 24 V DIN relays: ARGON 17, ARGON_LOW 27, VENT 22, TRACE_SAMPLE 23, VIBRATOR 24,
+- outputs, through a ULN2803A into 24 V DIN relays: ARGON 17, ARGON_LOW 27, VENT 22, TRACE_SAMPLE 23, VIBRATOR 24
+  (a changeover relay: its NC contact brakes the motor, §1.5),
   HEAT_EN 25, LEDS 4, BEACON 18;
 - opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
   ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`).
 
 The camera is the Pi HQ camera, which has no external trigger input (the Global Shutter camera has one). Layer images
 are taken in software after each spread and scan, when the bed is still.
+
+**Kept free for closed-loop control** (§12; rows CL-01 to CL-08 in `io-list.csv`):
+- ANALOG OUT1 and the gate (LASERON) run through a terminal block on their way to the laser. The MON10 box and its
+  enable relay go in at that block, without re-cabling.
+- 4 bits of the RTC4's 8-bit output port are reserved for vector-class bits, and 1 digital input for a list branch.
+- The coaxial photodiode's output (MON4) is split through a buffer, to the box as well as the PicoScope 4824A. A
+  plain BNC tee could put the PDA36A2's 10 V into the Red Pitaya's LV input (6 V absolute maximum) and joins the
+  two instruments' grounds; the numbers and the stages are in
+  [`cad/vendor/monitoring/extensions.md`](../cad/vendor/monitoring/extensions.md#e6-the-buffered-split-of-mon4s-output).
 
 ## 5. Arrival checks for the laser interface
 
@@ -280,13 +339,17 @@ MODULATION INPUT and RESET connectors instead, so the guide gives the functions 
 | Function | The guide says (known) | Measure on this unit |
 |---|---|---|
 | Interlock | two loops (pins 1-4, 2-3), potential-free contacts rated > 1 A / 24 VDC, < 500 ms response, Cat 3 PL d; one loop open: both must open before a restart | which INTERLOCK pins pair up (continuity, unpowered); each pair's open-circuit voltage and closed-loop current (powered, key off); that the two loops share no conductor; isolation to chassis |
-| Gate (modulation) | 5-24 V CMOS, 6 mA sink, 20 µs, ≤ 50 kHz | connector type (likely BNC), input impedance, the threshold with a 0-5 V square wave from a function generator, the response at 1, 10 and 50 kHz with the beam in the dump (S2) |
-| Analog power | 1-10 V = 10-100 %, 1 mA, 100 µs; needs EEC | whether this unit has an analog input at all, or takes its power only over RS-232; its pins; power against voltage with the calorimetric check |
+| Gate (modulation) | 5-24 V CMOS, 6 mA sink, 20 µs, ≤ 50 kHz | connector type (likely BNC), input impedance, the threshold with a 0-5 V square wave from a function generator, the response at 1, 10 and 50 kHz with the beam in the dump (S2); the response to duty-cycle steps (§12) |
+| Analog power | 1-10 V = 10-100 %, 1 mA, 100 µs; needs EEC | whether this unit has an analog input at all, or takes its power only over RS-232; its pins; power against voltage with the calorimetric check; the 10-90 % step response, timed with a fast photodiode into the dump (NIST measured 50-60 µs on a YLR-1000-SM; the 2007 YLR-SM sheet lists the YLR-500-SM at only 0-5 kHz modulation) |
 | Serial | RS-232, 57,600 8N1, CR-terminated (EMON, EMOFF, STA, RERR ...) | the port and baud rate (try 57,600, then 9600-115,200); `RFV`, `RSN`, `RET` (hours), `RMEC`, `STA`, decoded |
 | Status outputs | Error/Ready, PS Active, Emission ON: 24 V, 100 mA source | which exist; their voltage, to size the opto inputs and lamps |
 | Back reflection | STA bit 3, emission stops | the bit on the first `STA`; whether protection is fitted: ask IPG with the serial number |
 | Mains | 200-240 V 1-phase (label: 10 A) | inlet type; inrush at first power-up with a peak-hold clamp meter |
 | Cooling | YLR 400 W comes air- or water-cooled (datasheet rev 2/26) | fans and vents, or water fittings; if water, a chiller and circuit C |
+
+**For closed-loop control** (§12): if this unit has no analog power input, the in-layer mode acts on the gate instead,
+by duty-cycle modulation at up to the guide's 50 kHz, as Politecnico di Milano did per vector. Power over RS-232 states
+no latency and is too slow for in-layer control. Both step responses are measured inside the return window.
 
 **Order of work:**
 1. Unpowered continuity and isolation.
@@ -382,8 +445,8 @@ run simulates 67 layers and takes the second half as steady.
 | Trace O₂ | sample from the exhaust, isolation valve, percent sensor beside it | the purge reaches < 1000 ppm; the cell never sees air (the simulated build logs 0 s in air) |
 | Interlock proof test | each device alone opens the chain | daily |
 
-The hopper's vibrator runs only during the spread stroke, never while a list runs. That matters because the FEA
-worker puts the scan-head plate's first modes at 13-30 Hz as drawn.
+The hopper's vibrator runs only for `dose_s` at the start of the spread stroke (§1.5), never while a list runs. That
+matters because the FEA worker puts the scan-head plate's first modes at 13-30 Hz as drawn.
 
 ## 9. What is unknown, and what resolves it
 
@@ -399,6 +462,8 @@ worker puts the scan-head plate's first modes at 13-30 Hz as drawn.
 | the trace cell's response time and the sample flow at +5-10 mbar | a step from argon to a calibration gas; a flowmeter on the sample line |
 | the McMaster 8077K237 valve's coil power (behind McMaster's login) | its label (ASCO's equivalent: 10.6 W) |
 | inrush of the laser and the supplies together | a peak-hold clamp meter at first power-up |
+| the analog input's and the gate's step responses (closed-loop mode 3) | a fast photodiode into the dump, in the return window (§5) |
+| whether FT-1 with closed-loop software falls under ECCN 2B910 | BYU's export control office: PR 266's question 8 ([`export-control-closed-loop.md`](../../drafts/export-control-closed-loop.md)), before MON10 is ordered |
 
 ## 10. Parts this adds or changes (for `parts.csv`)
 
@@ -435,3 +500,131 @@ Prices as read on 2026-11-27 (by the lead or by the research for this folder); "
   dwell numbers scale with them.
 - Part numbers marked "part to choose" in `io-list.csv` (E-stop, key switch, temperature switches, relay and input
   boards) were not priced.
+- The hopper's pulse (§1.5): `dose_s` is the DEM's, not measured. Set it per bed and per lot from bench check 3
+  (`desktop-lpbf/powder-deposit.md` section 10). **The Ø40's shutter is open:** a spring-closed slide under the
+  hopper's slot, opened by a small solenoid (~$20-40, like PR 266's reservoir shutter), closed when the pulse ends;
+  without it, or a slot near the T3's 1.5 mm, the Ø40 lays ~90× a layer even pulsed. It would take a ninth Pi output
+  (none is free: the eight relays are used) or a second contact on the VIBRATOR relay. Neither is drawn or in
+  `parts.csv`.
+- The scan fields (§1.5) are the CAD's. Recompute them with `cad/ft_checks.py` (`field_limits`) whenever an aperture,
+  the lens or the pivot moves, and after the first burned grid sets the lens axis's real offset.
+- Closed loop (§12): the envelope check, the release gate and the `/control` record are written and tested in
+  simulation. Three pieces are not written:
+  - the planner that turns MON1 and MON4 data into proposals, and a link to it that the supervisor reads without
+    waiting (the planner is a callback, called in line);
+  - an HMI for a person's mode-1 answers (`decide` is a callback);
+  - a real signature: the envelope's sha256 catches accidental edits, and a deliberate one only when the run is given
+    the signer's recorded hash (`--envelope-sha256`). A key per signer (for example Ed25519) is not written;
+  - MON10's in-layer firmware (mode 3).
+
+## 12. Closed-loop capability (2026-12-09)
+
+Sterling reversed PR 266's decision against closed-loop control on 2026-12-09: once the right sensors are in, the
+software is to be able to change the laser power, the scan path or the settings during a build in response to them.
+PR 266's [`closed-loop.md`](../../monitoring/closed-loop.md) is the plan; its §7 says what applies to FT-1. FT-1 is where
+the modes are tried first: it is cheaper, and the laser is the used one.
+
+**The modes** (closed-loop.md §1). Open-loop stays the default.
+
+| Mode | What it may change | When | Who decides |
+|---|---|---|---|
+| 0. Open-loop | nothing: it logs, flags, holds or stops | n/a | a person, after any hold |
+| 1. Supervised | proposes the next layer's power or speed in a region, a re-melt, a longer dwell, a second spread, skipping a coupon | at a layer boundary, with the build held | a person accepts or rejects each |
+| 2. Layer to layer | the same, applied without asking when inside the envelope; outside it, a mode-1 proposal and a hold | each layer boundary | the envelope a person signed before the build |
+| 3. Within a layer | laser power along the path, a bounded correction to the recipe's; optionally a planned list branch (skip or repeat a vector) | while lasing | the envelope and the enable key |
+
+**The interlocks a person controls** (closed-loop.md §4.3):
+- **The laser safety chain, unchanged** (§2). No closed-loop part can close, bypass or reset it.
+- **The closed-loop enable key switch.** The laser's power input is wired to the RTC4's ANALOG OUT1 through the
+  normally closed contacts of the enable relay (a Finder 40.52, 24 V coil, on MON10's front-end board). The box's
+  output is connected only while the key is in, the watchdog is healthy and the supervisor has enabled mode 3. With
+  the relay unpowered, the recipe goes to the laser: open-loop is the fail-safe.
+- **A hardware power ceiling:** an analog clamp on the box's output, set with a locked trimmer.
+- **The watchdog:** the box's heartbeat. If it stops, or the correction sits at its limit too long, the relay drops
+  to the recipe path and the supervisor holds at the next layer. A process function, not a safety function.
+- **The envelope**, signed before the build and checked by the Pi supervisor (a different computer from the one that
+  proposes). It can be narrowed or dropped to open-loop during a build, never widened.
+
+**What FT-1 needs for each mode:**
+- **Modes 1 and 2: no new hardware.** `ftctl` already writes each layer's list. Before it releases one, it now checks
+  the planner's proposals and the list against the signed envelope, and logs each step in the build file's `/control`
+  group (`ftctl/envelope.py`, the supervisor's `release`; issue 353, written 2026-12-10):
+  - **The envelope** (closed-loop.md §4.2) holds, per region (a part of the scan program, hatch or contour), a power
+    band in watts and a speed band. It also sets the most re-melts per layer and per part, the longest extra dwell, the
+    actions a planner may propose (power, speed, re-melt, dwell, a second spread, skipping a part), the sensors each
+    action needs, and the highest mode allowed. It is saved with its sha256 and the signer's name. A file without a
+    hash, or whose hash doesn't match, is refused, and so is any number in it that isn't finite. The stored hash only
+    catches an accidental edit, since anyone who can write the file can recompute it. To catch a deliberate one, the
+    signer records the hash somewhere else (the build ticket), and the run is given it: `--envelope-sha256`.
+    `python -m ftctl envelope` drafts one from the recipe, ±10 %, for a person to edit and sign.
+  - **Narrowed, never widened.** During the build the supervisor takes only an envelope inside the current one. The
+    new one is chained to the old by its hash, and if the new one allows a lower mode, the mode drops. A wider one
+    raises `EnvelopeError`, and so does a mode outside 0 to the envelope's maximum. "Wider" is judged per part and
+    kind as the checks look them up, so a `*` key can't widen a part that had a tighter key of its own.
+  - **Before anything moves,** the whole recipe is checked against the envelope, before the purge, the heaters and
+    arming, and the check goes to `/control`. A recipe outside it stops the build with fault ENVELOPE.
+  - **At each layer**, after the spread, the planner's proposals are checked in order, with the per-layer totals
+    counted as they pass:
+    - **mode 0:** each is logged and none is applied;
+    - **mode 1:** each one inside the envelope is put to a person (`decide`) with the build held. The supervisor
+      keeps polling (O2, the interlocks, temperatures) while it waits, so `decide` must not block: it returns True,
+      False, or None for no answer yet. Anything but True is a rejection, and so is no answer in `decide_timeout_s`
+      (600 s). After the hold, what was accepted is checked again as things stand then. If the person dropped the
+      mode to 0, narrowed the envelope, or a sensor stopped meanwhile, what no longer passes isn't applied.
+    - **mode 2:** each one inside the envelope is applied without asking. If any is outside, none for that layer is
+      applied: the build holds `closed_loop_hold_s` (30 s) and prompts, then runs the layer on the recipe unless a
+      person stops it. Nothing outside the envelope is applied in any mode.
+    - **What is checked is what is released.** The planner gets a copy of the layer, and the supervisor keeps frozen
+      copies of the proposals (a planner can send them as JSON dicts), with each value as a plain number. It keeps its
+      own copy of the envelope too. A proposal for another layer, a kind other than hatch or contour, or a value that
+      isn't a finite number is refused and logged. A planner that sends more than 64 for one layer has none
+      considered.
+    - **The planner is called in line,** so it must return promptly; the supervisor polls just before and just after
+      it. The real planner runs on the scan PC, and its proposals will arrive as JSON for the supervisor to read
+      without waiting.
+    - **The laser's floor.** `Laser.setpoint_pct` never goes below its 10 % minimum, which is 40 W. So a power
+      between 0 and 40 W is checked as 40 W, since that is what the laser gives. A calibration that doesn't rise in
+      both columns is refused when the supervisor starts, since `setpoint_pct` assumes it.
+    - **The O2 start gate is checked again just before each scan,** since a hold or a dwell can be long.
+    - **A sensor an action depends on that stops reporting** refuses that action.
+    - **The list is then checked again,** recipe and changes together. If any vector is outside its band, is neither
+      hatch nor contour, or has a power or speed that isn't a finite number, the list is not released (fault
+      ENVELOPE). `Laser.analog_V` also refuses a NaN power, which it used to turn into full power.
+  - **What's still missing:**
+    - the planner itself (the analysis that turns MON1 and MON4 data into proposals);
+    - the HMI for a person's answers, which are a callback for now;
+    - mode 3's in-layer box (MON10).
+
+  `tests/test_envelope.py` covers this in 30 cases: the hash, narrowing, the checks, each mode, a second spread with a
+  re-melt and a dwell, a recipe outside the envelope, and the `/control` group. Three reviews on 2026-12-10 found ways
+  around the rules, and each one now has a test that fails on the code before its fix:
+  - **the first review** (seven new tests, and stricter versions of four): a missing hash, a `*` key that widened a
+    part, NaN powers and dwells, a proposal changed after its check, a negative mode, a mode-1 wait that stopped
+    polling, a mode-2 hold of 0 s, and a recipe check after the purge;
+  - **the second, of the fixed code** (seven tests): a mode drop or a narrowing during a mode-1 hold that didn't stop
+    the rest, the laser's 40 W floor under a 30 W band, no O2 gate after a long hold, a SystemExit that skipped the
+    safe stop, malformed values and floods that stopped the build, an envelope the caller could still edit, a value
+    whose `int()` lied, and fractional kinds;
+  - **the third, of those fixes** (five tests): a `str` subclass checked as one action and applied as another, a laser
+    calibration that doesn't rise (now refused when the supervisor starts), a flood that skipped mode 2's hold, a
+    person asked again after dropping the mode, a note that broke the build file, an int too long to print, and an
+    envelope whose copy hashed differently (`30` and `30.0`).
+- **Mode 3: a small FPGA box** between the RTC4's ANALOG OUT1 and the laser's power input. The RTC4 can't do it alone:
+  10-bit outputs, no automatic laser control, no analog input. It can branch its list on digital inputs
+  (`list_jump_cond`), which the box can use to skip or repeat a vector. The box is MON10 in the CAD
+  ([`cad/vendor/monitoring/`](../cad/vendor/monitoring/), issue 353): a Red Pitaya STEMlab 125-14 Gen 2 (route A in
+  closed-loop.md §3.3), our front-end board with the 0-10 V stage, the clamp, the watchdog and the enable relay, and
+  the key switch, in a Hammond 1590E on the PicoScope. About $1,000 for the board and its stage plus about $500 of
+  enable hardware (estimates; parts.csv MON10, an option at qty 0, as PR 266's T6).
+- **Its inputs:** MON4's coaxial photodiode for mode 3 (through the buffered split, §4) and the layer camera (MON1) for
+  mode 2. A second photodiode band (two-color) needs a dichroic in MON4's SM1 tube; optional.
+- **If the laser has no analog input** (§5), the box acts on the gate by duty-cycle modulation instead.
+
+**Order of work** (closed-loop.md §4.4): replay on recorded builds, offline; mode 1 on development builds; mode 2 with
+a narrow envelope on coupons; mode 3 into the beam dump on a power meter, then single tracks, then coupons. A person
+turns on each step after reading the logs of the one before.
+
+**Export control:** FT-1 has a laser (ECCN 2B910.a) and an argon purge (b). Its coaxial photodiode may count under c.3
+as a "radiometer"; the office decides. With closed-loop software (d), FT-1 would meet 2B910 too. Send PR 266's
+question 8 ([`export-control-closed-loop.md`](../../drafts/export-control-closed-loop.md); closed-loop.md §6) before
+MON10 is ordered. Nobody has been contacted.

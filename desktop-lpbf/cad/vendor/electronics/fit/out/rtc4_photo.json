@@ -1,0 +1,460 @@
+{
+ "camera": {
+  "focal_px": 4669.4,
+  "focal_px_from_each_constraint": [
+   2983.4,
+   6355.5
+  ],
+  "principal_point_px": [
+   664.0,
+   443.5
+  ],
+  "tilt_deg": 23.4,
+  "distance_mm": 1120.7
+ },
+ "fit": {
+  "top edge (z 106.65)": {
+   "n": 132,
+   "rms_mm": 0.115,
+   "max_mm": 0.291
+  },
+  "far end (u 161)": {
+   "n": 44,
+   "rms_mm": 0.109,
+   "max_mm": 0.233
+  },
+  "main bottom edge, past the tab (z 8.25)": {
+   "n": 55,
+   "rms_mm": 0.197,
+   "max_mm": 0.429
+  },
+  "bracket end's block, bottom (z 0)": {
+   "n": 14,
+   "rms_mm": 0.092,
+   "max_mm": 0.19
+  },
+  "pads' lower edge (z -4.20)": {
+   "n": 65,
+   "rms_mm": 0.166,
+   "max_mm": 0.424
+  },
+  "PCB top corner, bracket end (+-1.5 px)": {
+   "px": 0.51
+  },
+  "pin 1's pad, outer bottom corner": {
+   "px": 0.47
+  },
+  "pin 18's pad, outer bottom corner": {
+   "px": 1.26
+  },
+  "all edge samples": {
+   "n": 310,
+   "rms_px": 0.55,
+   "p95_px": 1.11,
+   "max_px": 1.67
+  }
+ },
+ "mm_per_px": {
+  "PCB top corner, bracket end (+-1.5 px)": 0.256,
+  "pin 1's pad, outer bottom corner": 0.248,
+  "pin 18's pad, outer bottom corner": 0.25,
+  "the key's gap, centered on datum A, pads' lower edge": 0.249,
+  "the bracket end's block, outer bottom corner (u 15.00, z 0)": 0.246,
+  "the PCI blocker's bottom corner by the notch (u 41.35, z 0)": 0.248
+ },
+ "check_points": {
+  "the key's gap, centered on datum A, pads' lower edge": {
+   "px": 0.23,
+   "mm": 0.06
+  },
+  "the bracket end's block, outer bottom corner (u 15.00, z 0)": {
+   "px": 2.26,
+   "mm": 0.56
+  },
+  "the PCI blocker's bottom corner by the notch (u 41.35, z 0)": {
+   "px": 1.29,
+   "mm": 0.32
+  }
+ },
+ "check_rms_px": 1.51,
+ "holes_at_uz": {
+  "hole by the top corner": [
+   3.7,
+   97.6
+  ],
+  "hole by the bracket end's block": [
+   2.1,
+   9.5
+  ]
+ },
+ "dsubs": {
+  "posts": {
+   "DB-25 (SCAN HEAD), top post": {
+    "front_yz": [
+     -1.9,
+     88.92
+    ],
+    "rear_yz": [
+     8.7,
+     89.0
+    ],
+    "z": 88.96
+   },
+   "DB-25 (SCAN HEAD), bottom post": {
+    "front_yz": [
+     -1.3,
+     40.18
+    ],
+    "rear_yz": [
+     8.1,
+     39.72
+    ],
+    "z": 39.95
+   },
+   "DE-9 (LASER), top post": {
+    "front_yz": [
+     -1.8,
+     33.08
+    ],
+    "rear_yz": [
+     7.6,
+     32.86
+    ],
+    "z": 32.97
+   },
+   "DE-9 (LASER), bottom post": {
+    "front_yz": [
+     -1.4,
+     7.28
+    ],
+    "rear_yz": [
+     7.5,
+     6.81
+    ],
+    "z": 7.04
+   }
+  },
+  "db25": {
+   "center_z": 64.45,
+   "spacing": 49.01,
+   "spacing_standard": 47.04
+  },
+  "de9": {
+   "center_z": 20.0,
+   "spacing": 25.93,
+   "spacing_standard": 24.99
+  }
+ },
+ "headers_carried": {
+  "EXTENSION 1": {
+   "old": [
+    100.19,
+    99.28
+   ],
+   "new": [
+    100.26,
+    99.28
+   ],
+   "shift": 0.07
+  },
+  "MARKING ON THE FLY": {
+   "old": [
+    46.25,
+    99.03
+   ],
+   "new": [
+    46.32,
+    99.03
+   ],
+   "shift": 0.07
+  },
+  "2. SCANHEAD": {
+   "old": [
+    53.44,
+    89.15
+   ],
+   "new": [
+    53.6,
+    89.15
+   ],
+   "shift": 0.16
+  },
+  "LASER EXTENSION": {
+   "old": [
+    141.63,
+    90.03
+   ],
+   "new": [
+    141.78,
+    90.03
+   ],
+   "shift": 0.15
+  },
+  "EXTENSION 2": {
+   "old": [
+    144.63,
+    98.78
+   ],
+   "new": [
+    144.7,
+    98.78
+   ],
+   "shift": 0.07
+  },
+  "J1": {
+   "old": [
+    122.37,
+    65.53
+   ],
+   "new": [
+    122.74,
+    65.53
+   ],
+   "shift": 0.37
+  },
+  "J401": {
+   "old": [
+    62.19,
+    58.78
+   ],
+   "new": [
+    62.62,
+    58.78
+   ],
+   "shift": 0.43
+  },
+  "X5": {
+   "old": [
+    37.8,
+    35.6
+   ],
+   "new": [
+    38.44,
+    35.6
+   ],
+   "shift": 0.64
+  }
+ },
+ "chips_carried": {
+  "U600 Cyclone IV E (BGA)": {
+   "old": [
+    73.0,
+    90.4,
+    49.1,
+    66.3
+   ],
+   "new": [
+    73.52,
+    90.76,
+    49.1,
+    66.3
+   ]
+  },
+  "U5 TI DSP (LQFP-144)": {
+   "old": [
+    105.3,
+    127.6,
+    40.7,
+    62.3
+   ],
+   "new": [
+    105.89,
+    128.0,
+    40.7,
+    62.3
+   ]
+  },
+  "U2 (LQFP)": {
+   "old": [
+    79.9,
+    101.0,
+    14.1,
+    37.0
+   ],
+   "new": [
+    80.73,
+    101.63,
+    14.1,
+    37.0
+   ]
+  },
+  "U401": {
+   "old": [
+    65.5,
+    77.4,
+    9.6,
+    22.1
+   ],
+   "new": [
+    66.37,
+    78.16,
+    9.6,
+    22.1
+   ]
+  },
+  "U209": {
+   "old": [
+    72.1,
+    85.5,
+    86.1,
+    96.7
+   ],
+   "new": [
+    72.28,
+    85.59,
+    86.1,
+    96.7
+   ]
+  },
+  "U210": {
+   "old": [
+    92.4,
+    105.4,
+    86.1,
+    96.7
+   ],
+   "new": [
+    92.58,
+    105.49,
+    86.1,
+    96.7
+   ]
+  },
+  "U23": {
+   "old": [
+    124.0,
+    137.5,
+    72.1,
+    83.3
+   ],
+   "new": [
+    124.31,
+    137.71,
+    72.1,
+    83.3
+   ]
+  },
+  "U208": {
+   "old": [
+    111.0,
+    119.7,
+    89.2,
+    96.1
+   ],
+   "new": [
+    111.16,
+    119.79,
+    89.2,
+    96.1
+   ]
+  },
+  "U12a": {
+   "old": [
+    32.1,
+    40.2,
+    75.4,
+    87.7
+   ],
+   "new": [
+    32.38,
+    40.37,
+    75.4,
+    87.7
+   ]
+  },
+  "U12b": {
+   "old": [
+    41.7,
+    49.8,
+    75.4,
+    87.7
+   ],
+   "new": [
+    41.98,
+    49.97,
+    75.4,
+    87.7
+   ]
+  },
+  "U14": {
+   "old": [
+    51.7,
+    63.6,
+    77.3,
+    85.9
+   ],
+   "new": [
+    51.96,
+    63.79,
+    77.3,
+    85.9
+   ]
+  },
+  "U215": {
+   "old": [
+    17.5,
+    30.2,
+    61.6,
+    70.3
+   ],
+   "new": [
+    17.91,
+    30.53,
+    61.6,
+    70.3
+   ]
+  },
+  "U9": {
+   "old": [
+    14.4,
+    25.8,
+    48.0,
+    56.0
+   ],
+   "new": [
+    14.93,
+    26.26,
+    48.0,
+    56.0
+   ]
+  },
+  "U13": {
+   "old": [
+    17.5,
+    30.1,
+    95.8,
+    102.6
+   ],
+   "new": [
+    17.6,
+    30.14,
+    95.8,
+    102.6
+   ]
+  }
+ },
+ "carry_max_shift_mm": 0.64,
+ "silhouette": {
+  "iou": 0.9153,
+  "model_px": 224178,
+  "photo_px": 215083,
+  "note": "the card's own outline; the Ethernet board's area, the bracket's band and the shadow masked"
+ },
+ "H_image_from_plane": [
+  [
+   4.231523218347665,
+   -0.31018136077951775,
+   226.38797740332993
+  ],
+  [
+   -0.285696953016112,
+   -3.761315024373956,
+   665.3104041878162
+  ],
+  [
+   0.0002189540126065757,
+   0.000289935376786492,
+   1.0
+  ]
+ ]
+}

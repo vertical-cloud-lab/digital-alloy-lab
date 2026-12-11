@@ -36,7 +36,7 @@ ALLOWED = [
      "the hose's clamp end is drawn over its KF-25 port's flange (the model's hose ends in the flange)"),
     (r"^KF-25 pump hose", r"^Rotary-vane pump", 15.0,
      "the hose's other end is drawn down into the pump's inlet on its top face"),
-    (r"^Process fibre", r"^IPG YLR-400", 3.5,
+    (r"^Process fiber", r"^IPG YLR-400", 3.5,
      "the fibre's laser end starts 3 mm inside the laser envelope's top face, where the fibre leaves the laser (the model)"),
 ]
 

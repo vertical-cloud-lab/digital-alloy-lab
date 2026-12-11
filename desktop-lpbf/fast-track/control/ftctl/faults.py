@@ -32,6 +32,8 @@ class Code(str, Enum):
     IO_LINK_LOST = "IO_LINK_LOST"
     OPERATOR_STOP = "OPERATOR_STOP"
     INTERNAL_ERROR = "INTERNAL_ERROR"
+    ENVELOPE = "ENVELOPE"
+    FIELD_LIMIT = "FIELD_LIMIT"
 
 
 # code -> (how it is detected, what the supervisor does, what acts without the supervisor)
@@ -93,6 +95,17 @@ TABLE = {
     Code.OPERATOR_STOP: ("stop button in the UI or Ctrl-C", "graceful: finish the layer then SAFE_STOP; abort: as "
                          "INTERLOCK_OPEN", "-"),
     Code.INTERNAL_ERROR: ("an exception from a device driver or the supervisor itself", "as INTERLOCK_OPEN", "-"),
+    Code.ENVELOPE: ("the closed-loop envelope check before a layer's release (envelope.py): the recipe, or the list "
+                    "with the accepted changes, has a vector outside the signed envelope",
+                    "the list is not released: SAFE_STOP before the layer (a proposal outside the envelope is only "
+                    "refused and logged, and in mode 2 the build holds for a person)",
+                    "the enable relay's NC contacts: unpowered, the recipe reaches the laser; the power ceiling clamp"),
+    Code.FIELD_LIMIT: ("a vector of the recipe (checked before the purge) or of a layer's list as released (checked just "
+                       "before it is loaded) lies outside the state's scan field: the largest round field every aperture "
+                       "passes (cad/ft_checks.py field_limits, #363), or outside the bed (config.ScanField, field.py)",
+                       "nothing is loaded: before the purge the build doesn't start; at a layer, SAFE_STOP before the list",
+                       "a beam on an aperture's edge heats it: the window-ring and beam-tube thermocouples (WINDOW_HOT, "
+                       "STRAY_BEAM) and the bimetal switches that open the chain at stray_switch_C"),
 }
 
 

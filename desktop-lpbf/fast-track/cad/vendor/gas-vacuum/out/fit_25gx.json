@@ -1,0 +1,82 @@
+{
+ "photo": "airgas_HCL3000540_1200.jpg",
+ "photo_px": [
+  1200,
+  1136
+ ],
+ "silhouette_iou": 0.873,
+ "focal_px": 3102.9,
+ "camera_to_model_center_mm": 353.8,
+ "starts_within_0_01_of_best": 1,
+ "marks": {
+  "left gauge hub": {
+   "photo_px": [
+    286,
+    356
+   ],
+   "model_px": [
+    290.9,
+    349.6
+   ],
+   "error_px": 8.1,
+   "error_mm_at_its_depth": 1.0
+  },
+  "right gauge hub": {
+   "photo_px": [
+    848,
+    248
+   ],
+   "model_px": [
+    829.0,
+    249.1
+   ],
+   "error_px": 19.1,
+   "error_mm_at_its_depth": 2.3
+  },
+  "knob center": {
+   "photo_px": [
+    964,
+    876
+   ],
+   "model_px": [
+    790.4,
+    834.6
+   ],
+   "error_px": 178.5,
+   "error_mm_at_its_depth": 16.1
+  },
+  "outlet base": {
+   "photo_px": [
+    467,
+    970
+   ],
+   "model_px": [
+    460.7,
+    1032.2
+   ],
+   "error_px": 62.5,
+   "error_mm_at_its_depth": 7.5
+  },
+  "outlet tip": {
+   "photo_px": [
+    347,
+    1042
+   ],
+   "model_px": [
+    332.6,
+    1112.6
+   ],
+   "error_px": 72.1,
+   "error_mm_at_its_depth": 8.6
+  }
+ },
+ "outlet_angle_deg": {
+  "drawn": 70.0,
+  "photo_axis": 71.0,
+  "within_3deg_of_the_photo_axis": [
+   68.5,
+   74.0
+  ],
+  "axis_error_at_drawn_deg": 1.2
+ }
+}

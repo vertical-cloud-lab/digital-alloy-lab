@@ -2,18 +2,33 @@
 
 Layer loop (study 3.3: scan, return the hopper over the scanned layer, lower the plate, spread forward):
   preflight (interlocks, laser status, O2 < o2_start_ppm, box air)  -> HOLD if needed
-  RECOAT_RETURN (not on the first layer) -> PLATE_STEP -> SPREAD (vibrator on) -> camera 'powder'
+  RECOAT_RETURN (not on the first layer) -> PLATE_STEP -> SPREAD (vibrator pulsed: on, braked dose_s later) ->
+  camera 'powder'
+  release: the planner's proposals checked against the signed envelope, applied by mode (README §12) -> the list
+  checked against the envelope's bands (a second spread or an extra dwell if accepted)
+  the list checked against the state's scan field (config.ScanField; the whole recipe was checked before the purge)
   SCAN (the layer's RTC5 list; O2, laser STA, scanner status polled throughout) -> camera 'scanned'
   LOG -> DWELL while the plate is above setpoint + dwell_band_K -> next layer
+
+Closed-loop modes (README §12): 0 open-loop (proposals are logged, nothing is applied), 1 supervised (each proposal
+inside the envelope goes to a person, with the build held; `decide` answers, and the supervisor keeps polling while it
+waits), 2 layer to layer (inside the envelope: applied without asking; if any is outside, none is applied, and the
+build holds `closed_loop_hold_s` for a person to stop it, then runs the layer on the recipe). Mode 3's in-layer
+correction is the MON10 box's; at the layer boundary it acts as mode 2. Nothing outside the envelope is ever applied,
+and the envelope can only be narrowed. Every proposal, answer, change, mode change and envelope goes to the build
+file's /control.
 """
 from __future__ import annotations
 
+import json
 import math
-from typing import Callable, Iterable, Optional
+from typing import Callable, Dict, Iterable, Optional
 
 from .clock import Clock
 from .config import Config
+from .envelope import MAX_MODE, Envelope, EnvelopeError, Proposal, apply, copy_layer, part_names
 from .faults import Code, Fault
+from .field import check_layer as field_check_layer, check_program as field_check_program
 from .hw.interfaces import Machine
 from .logger import BuildLog
 from .scanprog import ScanProgram
@@ -27,6 +42,23 @@ STA_BACK_REFLECTION = 3
 STA_EMISSION = 2
 
 
+MAX_PROPOSALS = 64                                  # more for one layer than a planner should send: none is considered
+
+
+def laser_floor_W(laser) -> float:
+    """The least power the laser gives with its gate on. `Laser.setpoint_pct` never goes below min_setpoint_pct, so
+    any power between 0 and this comes out as this; the envelope checks it as such. The calibration (%, W), read
+    from % to W."""
+    pts = sorted(laser.calibration)
+    if len(pts) < 2 or any(b[0] <= a[0] or b[1] <= a[1] for a, b in zip(pts, pts[1:])):
+        raise ValueError(f"Laser.calibration {laser.calibration}: needs two or more (%, W) points rising in both "
+                         "(setpoint_pct and the envelope's power checks assume it)")
+    s = laser.min_setpoint_pct
+    seg = [(a, b) for a, b in zip(pts, pts[1:]) if a[0] <= s <= b[0]]
+    (sa, pa), (sb, pb) = seg[0] if seg else ((pts[0], pts[1]) if s < pts[0][0] else (pts[-2], pts[-1]))
+    return pa + (pb - pa) * (s - sa) / (sb - sa)
+
+
 def trapezoid_time(d: float, v: float, a: float) -> float:
     if d <= 0:
         return 0.0
@@ -35,7 +67,11 @@ def trapezoid_time(d: float, v: float, a: float) -> float:
 
 class Supervisor:
     def __init__(self, machine: Machine, cfg: Config, program: ScanProgram, log: BuildLog, clock: Clock,
-                 operator: Optional[Callable[[str], None]] = None):
+                 operator: Optional[Callable[[str], None]] = None, envelope: Optional[Envelope] = None,
+                 planner: Optional[Callable[[int, object, dict], Iterable[Proposal]]] = None, mode: int = 0,
+                 decide: Optional[Callable[[Proposal], Optional[bool]]] = None,
+                 sensors: Optional[Callable[[], Dict[str, bool]]] = None,
+                 closed_loop_hold_s: float = 30.0, decide_timeout_s: float = 600.0):
         self.m = machine
         self.cfg = cfg
         self.prog = program
@@ -64,6 +100,27 @@ class Supervisor:
         self._ready_since = None
         log.attrs["config"] = cfg.to_json()
         log.attrs["program"] = program.source
+        # closed loop (README §12): open-loop unless an envelope is signed and a person turns a mode on
+        self.envelope: Optional[Envelope] = None
+        self.planner = planner
+        # decide(p): True accepts, False rejects, None means no answer yet (asked again while the supervisor polls).
+        # It must not block. Anything but True is a rejection.
+        self.decide = decide or (lambda p: False)               # no person on the line: nothing is accepted
+        self.sensors = sensors or (lambda: {})
+        self.closed_loop_hold_s = float(closed_loop_hold_s)     # mode 2: a person's window to stop after a refusal
+        self.decide_timeout_s = float(decide_timeout_s)         # mode 1: unanswered this long is a rejection
+        self.names = part_names(program)
+        self.p_floor = laser_floor_W(cfg.laser)
+        self.mode = 0
+        self._recipe_checked = None
+        self._field_checked = None
+        self._oneshots = []                                     # [(t, fn)]: after()
+        self.log.control_attrs["envelopes"] = "[]"
+        self.log.control_attrs["mode"] = "0"
+        if envelope is not None:
+            self.set_envelope(envelope)
+        if mode:
+            self.set_mode(mode)
 
     # ------------------------------------------------------------------ helpers
     @staticmethod
@@ -184,15 +241,31 @@ class Supervisor:
             if bad:
                 raise Fault(Code.STAGE_FAULT, f"{ax.name}: Zaber flags {bad}", t, dict(flags=bad))
 
+    def after(self, dt: float, fn: Callable[[], None]) -> None:
+        """Call fn() once, dt s from now, from inside whichever wait is running then: the wait wakes for it instead of
+        at its next poll (the vibrator's brake in a spread, 0.15 s after it went on, against a 0.05 s poll)."""
+        self._oneshots.append((self.clock.now() + dt, fn))
+
+    def _run_due(self) -> None:
+        now = self.clock.now()
+        for item in [o for o in self._oneshots if o[0] <= now + 1e-9]:
+            self._oneshots.remove(item)
+            item[1]()
+
     def wait_until(self, cond: Callable[[], bool], timeout: float, poll: Optional[float] = None) -> bool:
         t_end = self.clock.now() + timeout
         while True:
             self.poll()
+            self._run_due()
             if cond():
                 return True
-            if self.clock.now() >= t_end:
+            now = self.clock.now()
+            if now >= t_end:
                 return False
-            self.clock.sleep(poll or self.cfg.poll_s)
+            dt = poll or self.cfg.poll_s
+            if self._oneshots:
+                dt = min(dt, max(min(t for t, _ in self._oneshots) - now, 1e-6))   # SimClock ignores < 1e-12 s
+            self.clock.sleep(dt)
 
     def move(self, ax, target: float, speed: Optional[float] = None, accel: Optional[float] = None) -> float:
         mo = self.cfg.motion
@@ -211,6 +284,34 @@ class Supervisor:
             raise Fault(Code.STAGE_FAULT, f"{ax.name}: at {ax.position():.3f} mm, wanted {target:.3f} mm",
                         self.clock.now())
         return self.clock.now() - t0
+
+    def spread(self, why: str = "", state: bool = True) -> float:
+        """One forward stroke that lays a layer, the vibrator pulsed and braked (#355; desktop-lpbf/powder-deposit.md
+        section 8): on at the left park, the stage starts dose_lead_s later, and the vibrator goes off dose_s after it
+        went on, as a one-shot inside the move's wait; the relay's NC contact then shorts the motor (README §4). With
+        dose_s None it stays on for the whole stroke. The finally switches it off whatever happens. Returns the time
+        it was on (s). state=False leaves the state machine alone (commissioning runs it from READY)."""
+        mo = self.cfg.motion
+        if state:
+            self.sm.go(S.SPREAD, why)
+        t_on = self.clock.now()
+        off = {}
+
+        def brake():
+            self.set_out("VIBRATOR", False)
+            off["t"] = self.clock.now()
+
+        self.set_out("VIBRATOR", True)
+        try:
+            if mo.dose_s is not None:
+                self.after(mo.dose_s, brake)
+            if mo.dose_lead_s > 0:
+                self.wait_until(lambda: False, mo.dose_lead_s)
+            self.move(self.m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed)
+        finally:
+            self._oneshots = [o for o in self._oneshots if o[1] is not brake]
+            self.set_out("VIBRATOR", False)
+        return off.get("t", self.clock.now()) - t_on
 
     def heaters(self, on: bool) -> None:
         sp = self.cfg.thermal.setpoint_C
@@ -317,6 +418,151 @@ class Supervisor:
                         self.clock.now())
         return self.clock.now() - t0
 
+    # ------------------------------------------------------------------ closed loop (README §12)
+    def set_envelope(self, env: Envelope, who: str = "") -> None:
+        """The signed envelope at the start; afterwards only a narrower one (EnvelopeError otherwise). The supervisor
+        keeps its own copy, so changing the caller's object afterwards changes nothing here."""
+        env = Envelope.from_dict(env.to_dict())
+        if self.envelope is None:
+            if not env.signer:
+                raise EnvelopeError("the envelope is not signed")
+            new = env
+        else:
+            new = self.envelope.narrow(env, who or env.signer, env.signed_utc)
+        self.envelope = new
+        h = new.digest()
+        hist = json.loads(self.log.control_attrs["envelopes"])
+        hist.append(dict(sha256=h, signer=new.signer, signed_utc=new.signed_utc, parent=new.parent,
+                         t=self.clock.now()))
+        self.log.control_attrs.update(envelope=new.canonical(), envelope_sha256=h, signer=new.signer,
+                                      envelopes=json.dumps(hist))
+        self.log.control_record(-1, "envelope", text=f"sha256 {h}, signed by {new.signer}"
+                                + (f", narrowing {new.parent[:12]}" if new.parent else ""))
+        if self.mode > new.max_mode:
+            self.set_mode(new.max_mode, "the narrowed envelope allows no more")
+
+    def set_mode(self, mode: int, why: str = "") -> None:
+        """A person turns a mode on or off (one at a time). Turning one off never stops the build."""
+        if isinstance(mode, bool) or not isinstance(mode, int) or not 0 <= mode <= MAX_MODE:
+            raise EnvelopeError(f"mode {mode!r}: use 0-{MAX_MODE}")
+        if mode and self.envelope is None:
+            raise EnvelopeError("closed-loop modes need a signed envelope")
+        if self.envelope is not None and mode > self.envelope.max_mode:
+            raise EnvelopeError(f"mode {mode} > the envelope's {self.envelope.max_mode}")
+        self.mode = int(mode)
+        self.log.control_attrs["mode"] = str(self.mode)
+        self.log.control_record(-1, "mode", value=self.mode, text=why)
+
+    def _ask(self, p: Proposal):
+        """Mode 1: a person's answer to one proposal, polling (O2, interlocks, temperatures) while waiting. Returns
+        (accepted, text). Only True accepts; no answer within decide_timeout_s, or a stop request, rejects."""
+        t_end = self.clock.now() + self.decide_timeout_s
+        while True:
+            self.poll()
+            if self.stop_request:
+                return False, "rejected: stop requested"
+            ans = self.decide(p)
+            if ans is not None:
+                break
+            if self.clock.now() >= t_end:
+                return False, f"rejected: no answer in {self.decide_timeout_s:.0f} s"
+            self.clock.sleep(0.5)
+        if ans is True:
+            return True, "accepted"
+        return False, "rejected" if ans is False else f"rejected (the answer {ans!r} is not True)"
+
+    def _recheck(self, k: int, accepted, layer):
+        """After a mode-1 hold: a person may have dropped the mode or narrowed the envelope, and a sensor may have
+        stopped, while waiting. What was accepted is applied only if it still passes as things are now."""
+        if self.mode == 0 or self.envelope is None:
+            for p in accepted:
+                self.log.control_record(k, "not applied", p.action, p.target, p.value,
+                                        "the mode went to 0 during the hold")
+            return []
+        why = self.envelope.check_proposals(accepted, layer, self.names, self.sensors(), self.p_floor)
+        for i, p in enumerate(accepted):
+            if why[i]:
+                self.log.control_record(k, "refused", p.action, p.target, p.value,
+                                        "after the hold: " + "; ".join(why[i]))
+        return [p for i, p in enumerate(accepted) if not why[i]]
+
+    def release(self, k: int, layer):
+        """The layer's list as it will be released, after the planner's proposals and the envelope check. Returns
+        (layer, extras) with extras the accepted dwell and second spread."""
+        if self.envelope is None and self.planner is None:
+            return layer, dict(dwell_s=0.0, respread=False)
+        props = ([Proposal.of(p) for p in self.planner(k, copy_layer(layer), dict(self.snap))]
+                 if self.planner is not None else [])           # the planner gets a copy; we keep frozen copies
+        self.poll()                                             # anything that happened while the planner ran
+        if len(props) > MAX_PROPOSALS:
+            n, props = len(props), []
+            self.log.control_record(k, "refused", text=f"{n} proposals, more than {MAX_PROPOSALS}: none considered")
+            if self.mode >= 2:                                  # as for a refusal: a person gets the chance to stop
+                self.sm.go(S.HOLD, f"layer {k}: the planner sent {n} proposals")
+                self.log.event("prompt", "CLOSED_LOOP", f"layer {k}: the planner sent {n} proposals, more than "
+                               f"{MAX_PROPOSALS}; none is applied, and the layer runs on the recipe in "
+                               f"{self.closed_loop_hold_s:.0f} s unless you stop")
+                self.operator("CLOSED_LOOP")
+                self.wait_until(lambda: self.stop_request is not None, self.closed_loop_hold_s, poll=0.5)
+                if self.stop_request:
+                    raise Fault(Code.OPERATOR_STOP, f"stop during layer {k}'s closed-loop hold", self.clock.now())
+        accepted = []
+        mode, env = self.mode, self.envelope                     # as they stood when the proposals were checked
+        if props:
+            why = (env.check_proposals(props, layer, self.names, self.sensors(), self.p_floor)
+                   if env is not None else {i: ["no envelope"] for i in range(len(props))})
+            for p in props:
+                self.log.control_record(k, "proposal", p.action, p.target, p.value, p.note, kind_=p.kind,
+                                        source=p.source)
+            refused = [i for i in range(len(props)) if why[i]]
+            if mode == 0:
+                for p in props:
+                    self.log.control_record(k, "not applied", p.action, p.target, p.value, "mode 0 (open-loop)")
+            elif refused and mode >= 2:
+                for i, p in enumerate(props):
+                    self.log.control_record(k, "refused" if why[i] else "not applied", p.action, p.target, p.value,
+                                            "; ".join(why[i]) or "another proposal was refused: the recipe runs")
+                p = props[refused[0]]
+                self.sm.go(S.HOLD, f"layer {k}: a proposal outside the envelope")
+                self.log.event("prompt", "CLOSED_LOOP", f"layer {k}: {p.action} on {p.target} refused "
+                               f"({'; '.join(why[refused[0]])}); nothing proposed for this layer is applied, and it "
+                               f"runs on the recipe in {self.closed_loop_hold_s:.0f} s unless you stop")
+                self.operator("CLOSED_LOOP")
+                self.wait_until(lambda: self.stop_request is not None, self.closed_loop_hold_s, poll=0.5)
+            else:
+                held = False
+                for i, p in enumerate(props):
+                    if why[i]:
+                        self.log.control_record(k, "refused", p.action, p.target, p.value, "; ".join(why[i]))
+                        continue
+                    if mode == 1 and self.mode != mode:         # a person changed the mode during the hold
+                        self.log.control_record(k, "not applied", p.action, p.target, p.value,
+                                                f"the mode went to {self.mode} during the hold: not asked")
+                        continue
+                    if mode == 1:
+                        if not held:
+                            held = True
+                            self.sm.go(S.HOLD, f"layer {k}: proposals for a person")
+                        ok, text = self._ask(p)
+                        self.log.control_record(k, "answer", p.action, p.target, p.value, text)
+                        if not ok:
+                            continue
+                    accepted.append(p)
+                if held and accepted:                           # the hold took time: check again, as things are now
+                    accepted = self._recheck(k, accepted, layer)
+                for p in accepted:
+                    self.log.control_record(k, "applied", p.action, p.target, p.value, f"mode {mode}")
+            if self.stop_request:
+                raise Fault(Code.OPERATOR_STOP, f"stop during layer {k}'s closed-loop hold", self.clock.now())
+        new, extras = apply(layer, accepted, self.names) if accepted else (layer, dict(dwell_s=0.0, respread=False))
+        if self.envelope is not None:
+            bad = self.envelope.check_layer(new, self.names, self.p_floor)
+            if bad:
+                self.log.control_record(k, "release", text="NOT released: " + "; ".join(bad[:4]))
+                raise Fault(Code.ENVELOPE, "; ".join(bad[:4]), self.clock.now())
+        self.log.control_record(k, "release", value=len(new), text=f"{len(accepted)} change(s), mode {self.mode}")
+        return new, extras
+
     def build(self, layers: Iterable[int]) -> None:
         mo, th = self.cfg.motion, self.cfg.thermal
         lm = self.prog.layer_mm
@@ -325,6 +571,8 @@ class Supervisor:
             self.m.block.set_sv(th.setpoint_C + th.block_offset_K)
             self.m.block.run(True)
             self.log.event("heaters", "BLOCK_OFFSET", f"block at {th.setpoint_C + th.block_offset_K:.0f} C during the build")
+        layers = list(layers)
+        self.check_recipe(layers)                          # run() did this before the purge; again if called alone
         for k in layers:
             if self.stop_request == "graceful":
                 raise Fault(Code.OPERATOR_STOP, "graceful stop between layers", self.clock.now())
@@ -342,16 +590,25 @@ class Supervisor:
             self.sm.go(S.PLATE_STEP, f"z = {z:.3f} mm")
             self.move(self.m.piston, z, mo.piston_step_speed)
             self.clock.sleep(mo.settle_s)
-            self.sm.go(S.SPREAD)
-            self.set_out("VIBRATOR", True)
-            try:
-                self.move(self.m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed)
-            finally:
-                self.set_out("VIBRATOR", False)
+            row["vibrator_s"] = self.spread()
             row["t_recoat_end"] = self.clock.now()
             row["recoat_s"] = row["t_recoat_end"] - t_rc
             self._photo("powder", k)
-            row["dwell_s"] = self.dwell("before the scan")
+            layer, extras = self.release(k, layer)
+            row["n_vectors"] = len(layer)
+            if extras["respread"]:                         # a second spread, accepted for this layer
+                self.sm.go(S.RECOAT_RETURN, "second spread (closed loop)")
+                self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
+                row["vibrator_s"] += self.spread("second spread (closed loop)")
+            if extras["dwell_s"] > 0:
+                self.sm.go(S.DWELL, f"{extras['dwell_s']:.1f} s extra (closed loop)")
+                self.wait_until(lambda: False, extras["dwell_s"], poll=0.5)
+            row["dwell_s"] = extras["dwell_s"] + self.dwell("before the scan")
+            row["hold_s"] += self.preflight()               # the start gate again: a hold or a dwell can be long
+            bad = field_check_layer(self.cfg.scan_field, layer)   # as released: after any closed-loop change
+            if bad:
+                self.log.control_record(k, "field check", text="NOT loaded: " + bad[0])
+                raise Fault(Code.FIELD_LIMIT, bad[0], self.clock.now())
             self.sm.go(S.SCAN)
             planned = self.m.scan.load_layer(layer, self.cfg.laser)
             row["planned_scan_s"] = planned["t_list"]
@@ -476,12 +733,38 @@ class Supervisor:
     def request_stop(self, graceful: bool = True) -> None:
         self.stop_request = "graceful" if graceful else "abort"
 
+    def check_recipe(self, layers) -> None:
+        """The recipe itself, every layer to be built, against the state's scan field and then the signed envelope:
+        run() does it before the purge, so a recipe outside either stops the build before anything moves or heats."""
+        fkey = (self.cfg.scan_field, tuple(layers))
+        if self._field_checked != fkey:
+            bad = field_check_program(self.cfg.scan_field, self.prog, fkey[1])
+            self.log.event("recipe", "FIELD", "; ".join(bad[:4]) if bad else
+                           f"every vector inside {self.cfg.scan_field.describe()}")
+            if bad:
+                raise Fault(Code.FIELD_LIMIT, f"{len(bad)} layer(s) of the recipe outside the scan field: "
+                            + "; ".join(bad[:4]), self.clock.now())
+            self._field_checked = fkey
+        if self.envelope is None:
+            return
+        key = (self.envelope.digest(), tuple(layers))
+        if self._recipe_checked == key:
+            return
+        bad = self.envelope.check_program(self.prog, layers, self.p_floor)
+        self.log.control_record(-1, "recipe check", value=len(key[1]),
+                                text="; ".join(bad[:4]) if bad else "the recipe is inside the envelope")
+        if bad:
+            raise Fault(Code.ENVELOPE, "the recipe is outside the signed envelope: " + "; ".join(bad[:4]),
+                        self.clock.now())
+        self._recipe_checked = key
+
     # ------------------------------------------------------------------ the whole run
     def run(self, layers: Optional[Iterable[int]] = None, startup: bool = True, finish: bool = True) -> dict:
         layers = list(range(self.prog.n_layers) if layers is None else layers)
         t0 = self.clock.now()
         try:
             self.connect()
+            self.check_recipe(layers)                      # before the purge, the heaters and arming
             if startup:
                 self.startup()
             t_b = self.clock.now()
@@ -500,6 +783,11 @@ class Supervisor:
             self.safe_stop(Fault(Code.OPERATOR_STOP, "Ctrl-C", self.clock.now()))
         except Exception as e:                                   # noqa: BLE001
             self.safe_stop(Fault(Code.INTERNAL_ERROR, f"unexpected: {e!r}", self.clock.now()))
+        except BaseException as e:                               # SystemExit, GeneratorExit: safe first, then go on
+            self.safe_stop(Fault(Code.INTERNAL_ERROR, f"unexpected: {e!r}", self.clock.now()))
+            self.times["total_s"] = self.clock.now() - t0
+            self.log.close(self.summary(layers))
+            raise
         self.times["total_s"] = self.clock.now() - t0
         return self.log.close(self.summary(layers))
 

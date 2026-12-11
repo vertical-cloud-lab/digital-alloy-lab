@@ -1,0 +1,231 @@
+{
+ "part": "Labfacility XE-3450-001 (MON6)",
+ "sources": {
+  "tc57": {
+   "file": "5425_XE-3450-001.pdf",
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5784/5425_XE-3450-001.pdf",
+   "sha256": "b18a5c0148cb0efb7783150c1c92519f03f3446fe29335b2a5c2874fbc4cae53"
+  },
+  "plug": {
+   "file": "2646663.pdf",
+   "url": "https://www.farnell.com/datasheets/2646663.pdf",
+   "sha256": "20262f03b55a00adafea457e3818c3e3a44490e4a1817b4b30767e5e6afe56f8"
+  },
+  "rs_lead": {
+   "file": "rs_0900766b816701e7.pdf",
+   "url": "https://docs.rs-online.com/6840/0900766b816701e7.pdf",
+   "sha256": "b77f524289f25042f6403b111c289a2c62fb4f6f0f712c413d5791b657a9ee00"
+  }
+ },
+ "tc57": {
+  "text": "Length 40mm x Width 13mm x Height 5mm Rubber patch",
+  "photo_xref": 19,
+  "photo_px": [
+   579,
+   424
+  ],
+  "red_rect_px": {
+   "center": [
+    178.89,
+    355.37
+   ],
+   "length": 203.69,
+   "width": 73.04,
+   "angle_deg": -89.28
+  },
+  "mm_per_px": [
+   0.19637,
+   0.00136
+  ],
+  "width": [
+   14.34,
+   0.3
+  ],
+  "dome": {
+   "length": [
+    19.5,
+    0.44
+   ],
+   "width": [
+    7.85,
+    0.42
+   ],
+   "s0": [
+    20.22,
+    0.38
+   ],
+   "s1": [
+    39.72,
+    0.45
+   ]
+  },
+  "sleeve": {
+   "length_past_end": [
+    11.54,
+    0.29
+   ],
+   "diameter": [
+    3.34,
+    0.28
+   ],
+   "center_offset": [
+    0.15,
+    0.2
+   ],
+   "by_eye": {
+    "length_past_end": 11.64,
+    "diameter": 3.14
+   }
+  },
+  "white_tab": {
+   "past_end": [
+    8.91,
+    0.36
+   ]
+  },
+  "eye_px": {
+   "dome_x": [
+    180.0,
+    279.3
+   ],
+   "dome_y": [
+    336.0,
+    376.0
+   ],
+   "sleeve_x": [
+    281.7,
+    340.0
+   ],
+   "sleeve_y": [
+    348.3,
+    364.3
+   ],
+   "tab_x0": 31.7
+  },
+  "eye_sd_px": 1.5,
+  "note": "The photo's patch is 14.3 wide against the text's 13; mon_parts draws the text's 13. Its corners are rounded as `corners` fits them; the dome's (mon_parts' dome_r) are read by eye."
+ },
+ "iou_top_view": {
+  "W=13.0": 0.9189,
+  "W=14.34": 0.9596
+ },
+ "corners": {
+  "tab_end": 3.5,
+  "sleeve_end": 3.0,
+  "iou": 0.9596,
+  "iou_square": 0.9464,
+  "range_tab_end": [
+   3.25,
+   3.75
+  ],
+  "range_sleeve_end": [
+   3.0,
+   3.25
+  ],
+  "tol": 0.0005,
+  "grid": [
+   0.0,
+   5.0,
+   0.25
+  ]
+ },
+ "plug": {
+  "drawing": "FAR007/0313",
+  "found_in_text": true,
+  "L": 20.15,
+  "W": 16.6,
+  "T": 8.0,
+  "pin_pitch": 7.9,
+  "pin_scaled": [
+   10.1,
+   3.2,
+   0.9
+  ],
+  "drawn": {
+   "L": 20.15,
+   "W": 16.6,
+   "T": 8.0,
+   "pin_pitch": 7.9,
+   "pin": [
+    10.1,
+    3.2,
+    0.9
+   ],
+   "cable_r": 1.6
+  }
+ },
+ "lead": {
+  "rs_quote": [
+   "Overall diameter (approx.)",
+   "1.0mm\u00d8",
+   "Thermocouple types K, T & N with 1/0.2mm conductors, Type J 1/0.3mm"
+  ],
+  "overall": 1.0,
+  "drawn": 1.0
+ },
+ "drawn": [
+  {
+   "key": "W",
+   "drawn": 13.0,
+   "measured": 14.34,
+   "sd": 0.3,
+   "differs": true
+  },
+  {
+   "key": "dome[0] length",
+   "drawn": 19.5,
+   "measured": 19.5,
+   "sd": 0.44,
+   "differs": false
+  },
+  {
+   "key": "dome[1] width",
+   "drawn": 7.9,
+   "measured": 7.85,
+   "sd": 0.42,
+   "differs": false
+  },
+  {
+   "key": "dome_x[0]",
+   "drawn": 20.2,
+   "measured": 20.22,
+   "sd": 0.38,
+   "differs": false
+  },
+  {
+   "key": "dome_x[1]",
+   "drawn": 39.7,
+   "measured": 39.72,
+   "sd": 0.45,
+   "differs": false
+  },
+  {
+   "key": "sleeve[0] diameter",
+   "drawn": 3.1,
+   "measured": 3.34,
+   "sd": 0.28,
+   "differs": false
+  },
+  {
+   "key": "sleeve[1] length",
+   "drawn": 11.5,
+   "measured": 11.54,
+   "sd": 0.29,
+   "differs": false
+  },
+  {
+   "key": "corner[0] at the tab's end",
+   "drawn": 3.5,
+   "measured": 3.5,
+   "sd": 0.25,
+   "differs": false
+  },
+  {
+   "key": "corner[1] at the sleeve's end",
+   "drawn": 3.0,
+   "measured": 3.0,
+   "sd": 0.25,
+   "differs": false
+  }
+ ]
+}

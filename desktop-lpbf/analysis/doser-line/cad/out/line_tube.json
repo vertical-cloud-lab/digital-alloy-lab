@@ -1,0 +1,16 @@
+{
+ "valid": true,
+ "volume_mm3": 5199.2,
+ "height_mm": 64.0,
+ "od_mm": 13.0,
+ "bore_mm": 10.0,
+ "core_mm": 4.0,
+ "pitch_mm": 5.0,
+ "lead_mm": 10.0,
+ "starts": 2,
+ "flight_t_mm": 1.2,
+ "funnel_h_mm": 6.0,
+ "funnel_top_mm": 8.6,
+ "exit_mm": 2.5,
+ "mass_g_PC": 6.2
+}

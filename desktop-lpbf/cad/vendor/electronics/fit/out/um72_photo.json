@@ -1,0 +1,104 @@
+{
+ "part": "eletechsup 24DIA16_R, the bare board (eletechsup's 'Only Board' photo)",
+ "photo": "eletechsup_photo_board (fit/sources.py)",
+ "mask_px": 394713,
+ "camera": {
+  "model": "pinhole, principal point at the center, no distortion",
+  "focal_px": 1586.7,
+  "distance_mm": 185.6,
+  "mm_per_px_at_board": 0.117
+ },
+ "first_pose": {
+  "picks": 4,
+  "reprojection_rms_px": 9.01
+ },
+ "drawn_place": {
+  "silhouette_iou": 0.9609,
+  "picks_reprojection_px": {
+   "board corner, high x, +y (left in the photo)": 14.8,
+   "board corner, low x, +y (front)": 9.3,
+   "board corner, low x, -y (right)": 18.5,
+   "+y 8-way plug, top outer corner, high-x end": 24.4
+  },
+  "picks_reprojection_rms_px": 17.61,
+  "lone_8way_ends": [
+   {
+    "end": "high-x end (DIP switch's), top outer corner",
+    "pixel": [
+     38.0,
+     442.0
+    ],
+    "x_mm": 65.82,
+    "drawn_x_mm": 65.63,
+    "diff_mm": 0.19,
+    "ray_miss_mm": 2.07,
+    "mm_per_3px": 0.27
+   },
+   {
+    "end": "low-x end, top inner corner",
+    "pixel": [
+     511.7,
+     520.0
+    ],
+    "x_mm": 27.8,
+    "drawn_x_mm": 25.19,
+    "diff_mm": 2.61,
+    "ray_miss_mm": 1.6,
+    "mm_per_3px": 0.25
+   }
+  ],
+  "lone_8way_length_mm": 38.02,
+  "drawn_length_mm": 40.44
+ },
+ "silhouette_scan": {
+  "best_dx_mm": -1.0,
+  "best_iou": 0.9611,
+  "dx_range_within_0_002_mm": [
+   -3.0,
+   1.0
+  ],
+  "scan": [
+   {
+    "dx_mm": -8.0,
+    "iou": 0.9533
+   },
+   {
+    "dx_mm": -6.0,
+    "iou": 0.9538
+   },
+   {
+    "dx_mm": -4.0,
+    "iou": 0.9582
+   },
+   {
+    "dx_mm": -3.0,
+    "iou": 0.9596
+   },
+   {
+    "dx_mm": -2.0,
+    "iou": 0.9596
+   },
+   {
+    "dx_mm": -1.0,
+    "iou": 0.9611
+   },
+   {
+    "dx_mm": 0.0,
+    "iou": 0.9609
+   },
+   {
+    "dx_mm": 1.0,
+    "iou": 0.9607
+   },
+   {
+    "dx_mm": 2.0,
+    "iou": 0.9591
+   },
+   {
+    "dx_mm": 3.0,
+    "iou": 0.9573
+   }
+  ]
+ },
+ "note": "dx moves the +y edge's 8-way (header and plug) along x from its drawn place (header 25.09-65.73, flush with the DIP switch's end of the space between the side elements); the pose is re-fitted at each dx."
+}

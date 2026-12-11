@@ -1,40 +1,52 @@
 {
  "gantry": "four_post_braced_front_g4",
- "utc": "2026-11-28 10:59",
+ "utc": "2026-12-10 19:04",
  "states": {
   "FT-0": {
-   "n_parts": 89,
-   "clashes": [],
+   "n_parts": 106,
+   "clashes": [
+    {
+     "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
+     "b": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+     "volume_mm3": 1073.8
+    }
+   ],
    "contacts": [
     {
-     "a": "Gantry uprights",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 5294.3,
-     "why": "brace bolted to the post"
+     "a": "Bench top",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1120.1,
+     "why": "#10 wood screws into the bench"
     },
     {
      "a": "Gantry uprights",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1312.0,
-     "why": "brace bolted to the post"
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1185.4,
+     "why": "M12 into the post's end tap"
     },
     {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
+     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "b": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "volume_mm3": 1104.1,
+     "why": "M8 into the braces' end taps (80/20 30-7059)"
     },
     {
-     "a": "Gantry cross-beam (clamped at the head height)",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+     "volume_mm3": 1187.5,
+     "why": "screws threaded into the T-nuts"
     },
     {
-     "a": "Gantry cross-beam, front (under the head plate's front end)",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+     "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+     "volume_mm3": 1137.2,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "volume_mm3": 8370.3,
+     "why": "screws threaded into the T-nuts"
     },
     {
      "a": "Scan-head flange plate (MK-09)",
@@ -49,9 +61,57 @@
      "why": "fibre in its bend restrictor"
     },
     {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Poured-in-place door gasket",
+     "volume_mm3": 4704.6,
+     "why": "the bead pressed on the collar's rolled edge, as Saginaw's STEP has it"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 553.9,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 394.6,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Box door (the lid): window bore, camera port",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 2979.2,
+     "why": "hinge on the door"
+    },
+    {
+     "a": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+     "b": "Quarter-turn latch cams (2, under the flange)",
+     "volume_mm3": 2747.8,
+     "why": "the cam on the latch's shaft"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' L-pins (2)",
+     "volume_mm3": 989.5,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 1537.8,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+     "b": "Stud nuts, 3/8-16 (2)",
+     "volume_mm3": 1.3,
+     "why": "nut on the stud"
+    },
+    {
      "a": "Window retaining flange (MK-02)",
-     "b": "Window-stack screws, M4 x 12 flat head, flush",
-     "volume_mm3": 443.2,
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
      "why": "screws"
     },
     {
@@ -69,18 +129,17 @@
     {
      "a": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
      "b": "Camera post, arm and foot (MK-20)",
-     "volume_mm3": 242.9,
+     "volume_mm3": 286.3,
      "why": "clamp on the camera's mount ring"
-    }
-   ],
-   "diagonal_contacts": [
+    },
     {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
+     "a": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+     "b": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+     "volume_mm3": 162.5,
+     "why": "the key in its switch's head"
     }
    ],
+   "diagonal_contacts": [],
    "beam_hits": [],
    "beam_nearest": [
     {
@@ -90,10 +149,6 @@
     {
      "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
      "clearance_mm": 0.0
-    },
-    {
-     "part": "Cover-slide holder, \u00d844 opening (MK-02)",
-     "clearance_mm": 5.6
     },
     {
      "part": "FT-0 spreader bar, 48 mm, ground edge, parked (M4)",
@@ -105,51 +160,67 @@
     },
     {
      "part": "Slot nozzle 45 x 4 mm (MK-11)",
-     "clearance_mm": 6.61
+     "clearance_mm": 6.53
     },
     {
      "part": "Exhaust collector (MK-11)",
      "clearance_mm": 6.9
     },
     {
-     "part": "Window retaining flange (MK-02)",
-     "clearance_mm": 7.04
+     "part": "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "clearance_mm": 8.72
+    },
+    {
+     "part": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "clearance_mm": 9.5
     }
    ]
   },
   "FT-1": {
-   "n_parts": 107,
-   "clashes": [],
+   "n_parts": 135,
+   "clashes": [
+    {
+     "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
+     "b": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+     "volume_mm3": 1073.8
+    }
+   ],
    "contacts": [
     {
-     "a": "Gantry uprights",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 5294.3,
-     "why": "brace bolted to the post"
+     "a": "Bench top",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1120.1,
+     "why": "#10 wood screws into the bench"
     },
     {
      "a": "Gantry uprights",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1312.0,
-     "why": "brace bolted to the post"
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1185.4,
+     "why": "M12 into the post's end tap"
     },
     {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
+     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "b": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "volume_mm3": 1104.1,
+     "why": "M8 into the braces' end taps (80/20 30-7059)"
     },
     {
-     "a": "Gantry cross-beam (clamped at the head height)",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+     "volume_mm3": 1187.5,
+     "why": "screws threaded into the T-nuts"
     },
     {
-     "a": "Gantry cross-beam, front (under the head plate's front end)",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+     "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+     "volume_mm3": 1137.2,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "volume_mm3": 8370.3,
+     "why": "screws threaded into the T-nuts"
     },
     {
      "a": "Scan-head flange plate (MK-09)",
@@ -164,9 +235,57 @@
      "why": "fibre in its bend restrictor"
     },
     {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Poured-in-place door gasket",
+     "volume_mm3": 4704.6,
+     "why": "the bead pressed on the collar's rolled edge, as Saginaw's STEP has it"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 553.9,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 394.6,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Box door (the lid): window bore, camera port",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 2979.2,
+     "why": "hinge on the door"
+    },
+    {
+     "a": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+     "b": "Quarter-turn latch cams (2, under the flange)",
+     "volume_mm3": 2747.8,
+     "why": "the cam on the latch's shaft"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' L-pins (2)",
+     "volume_mm3": 989.5,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 1537.8,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+     "b": "Stud nuts, 3/8-16 (2)",
+     "volume_mm3": 1.3,
+     "why": "nut on the stud"
+    },
+    {
      "a": "Window retaining flange (MK-02)",
-     "b": "Window-stack screws, M4 x 12 flat head, flush",
-     "volume_mm3": 443.2,
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
      "why": "screws"
     },
     {
@@ -178,119 +297,154 @@
     {
      "a": "IP68 cable glands M16 (2, back wall)",
      "b": "Recoater M8 data and power cable",
-     "volume_mm3": 245.3,
+     "volume_mm3": 230.6,
      "why": "cable through the gland"
     },
     {
-     "a": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
-     "b": "Camera post, arm and foot (MK-20)",
-     "volume_mm3": 242.9,
-     "why": "clamp on the camera's mount ring"
-    }
-   ],
-   "diagonal_contacts": [
+     "a": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+     "b": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+     "volume_mm3": 162.5,
+     "why": "the key in its switch's head"
+    },
     {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
+     "a": "Fan strip screws: M6 x 16 button heads into 13129 T-nuts (2), M4 x 30 pan heads through the fan (2)",
+     "b": "Fan strip T-nuts: 13129 in the post's slot (2)",
+     "volume_mm3": 339.3,
+     "why": "screws threaded into the T-nuts"
     }
    ],
+   "diagonal_contacts": [],
    "beam_hits": [],
    "beam_nearest": [
     {
-     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "part": "Substrate 112 x 51 x 6 (MK-26)",
      "clearance_mm": 0.0
     },
     {
-     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
-     "clearance_mm": 0.0
+     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "clearance_mm": 2.76
     },
     {
-     "part": "Cord clamp (MK-08)",
-     "clearance_mm": 3.52
+     "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "clearance_mm": 3.0
     },
     {
-     "part": "Silicone-cord blade, 3 mm",
-     "clearance_mm": 3.96
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 3.63
     },
     {
-     "part": "Cover-slide holder, \u00d844 opening (MK-02)",
-     "clearance_mm": 5.6
+     "part": "Cord clamp (MK-28)",
+     "clearance_mm": 5.7
     },
     {
-     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "part": "Heater plate 112 x 51 x 24 (MK-25)",
      "clearance_mm": 6.0
     },
     {
-     "part": "Slot nozzle 45 x 4 mm (MK-11)",
-     "clearance_mm": 6.61
+     "part": "Silicone-cord blade, 3 mm, 57 long",
+     "clearance_mm": 6.02
     },
     {
-     "part": "Exhaust collector (MK-11)",
-     "clearance_mm": 6.9
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 6.56
     }
    ]
   },
   "FT-1V": {
-   "n_parts": 109,
+   "n_parts": 128,
    "clashes": [
     {
      "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "b": "Ideal Vacuum 12 in. cube frame P107540 (face opening est.)",
-     "volume_mm3": 46143.3
+     "b": "Ideal Vacuum 12 in. Cube frame P107540",
+     "volume_mm3": 614.0
     },
     {
      "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "b": "Cube top plate, bored for the window ring and the camera port (MK-13)",
-     "volume_mm3": 22364.2
+     "b": "Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)",
+     "volume_mm3": 12519.5
     },
     {
      "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "b": "Cube back plate (KF-25 feedthroughs)",
-     "volume_mm3": 7712.7
+     "b": "Cube back plate P108171 (KF-25 bulkhead ports)",
+     "volume_mm3": 5031.1
     },
     {
      "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "b": "Cube left plate (pump and gauge ports), light port",
-     "volume_mm3": 13389.8
+     "b": "Cube left plate P108171 (pump and gauge ports), light port",
+     "volume_mm3": 3357.4
     },
     {
      "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "b": "Cube right plate (argon in, exhaust, vent)",
-     "volume_mm3": 3806.0
+     "b": "Cube right plate P108171 (argon in, exhaust, vent)",
+     "volume_mm3": 218.9
+    },
+    {
+     "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
+     "b": "Cube O-rings P108428 (6, Viton)",
+     "volume_mm3": 728.9
+    },
+    {
+     "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
+     "b": "Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)",
+     "volume_mm3": 688.8
+    },
+    {
+     "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
+     "b": "Door quick knobs P107936 (4)",
+     "volume_mm3": 1259.8
+    },
+    {
+     "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
+     "b": "120 mm fan blowing on the cube: Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (E7)",
+     "volume_mm3": 1640.5
+    },
+    {
+     "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
+     "b": "Fan strip on the back left post: 3 mm 6061, 30 x 167 (E7, ours)",
+     "volume_mm3": 957.5
+    },
+    {
+     "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
+     "b": "Fan strip screws: M6 x 16 button heads into 13129 T-nuts (2), M4 x 30 pan heads through the fan (2)",
+     "volume_mm3": 1.4
     }
    ],
    "contacts": [
     {
-     "a": "Gantry uprights",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 5294.3,
-     "why": "brace bolted to the post"
+     "a": "Bench top",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1120.1,
+     "why": "#10 wood screws into the bench"
     },
     {
      "a": "Gantry uprights",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1312.0,
-     "why": "brace bolted to the post"
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1185.4,
+     "why": "M12 into the post's end tap"
     },
     {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
+     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "b": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "volume_mm3": 1104.1,
+     "why": "M8 into the braces' end taps (80/20 30-7059)"
     },
     {
-     "a": "Gantry cross-beam (clamped at the head height)",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+     "volume_mm3": 1187.5,
+     "why": "screws threaded into the T-nuts"
     },
     {
-     "a": "Gantry cross-beam, front (under the head plate's front end)",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+     "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+     "volume_mm3": 1137.2,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "volume_mm3": 8370.3,
+     "why": "screws threaded into the T-nuts"
     },
     {
      "a": "Scan-head flange plate (MK-09)",
@@ -301,13 +455,79 @@
     {
      "a": "Fibre bend restrictor",
      "b": "Process fibre",
-     "volume_mm3": 587.8,
+     "volume_mm3": 578.5,
      "why": "fibre in its bend restrictor"
     },
     {
-     "a": "KF-25 ports: pump, Pirani, argon, exhaust, 2 electrical feedthroughs",
+     "a": "Ideal Vacuum 12 in. Cube frame P107540",
+     "b": "Cube O-rings P108428 (6, Viton)",
+     "volume_mm3": 462.8,
+     "why": "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"
+    },
+    {
+     "a": "Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)",
+     "b": "Cube O-rings P108428 (6, Viton)",
+     "volume_mm3": 8080.2,
+     "why": "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"
+    },
+    {
+     "a": "Cube bottom plate P108171, bored for the rod gland (MK-14)",
+     "b": "Cube O-rings P108428 (6, Viton)",
+     "volume_mm3": 8080.2,
+     "why": "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"
+    },
+    {
+     "a": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+     "b": "Cube O-rings P108428 (6, Viton)",
+     "volume_mm3": 8080.2,
+     "why": "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"
+    },
+    {
+     "a": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+     "b": "Door hinge screws, 1/4-20 x 5/16 in. SHCS (8)",
+     "volume_mm3": 299.9,
+     "why": "screws in the plates' 1/4-20 taps"
+    },
+    {
+     "a": "Cube back plate P108171 (KF-25 bulkhead ports)",
+     "b": "Cube O-rings P108428 (6, Viton)",
+     "volume_mm3": 8080.2,
+     "why": "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"
+    },
+    {
+     "a": "Cube left plate P108171 (pump and gauge ports), light port",
+     "b": "Cube O-rings P108428 (6, Viton)",
+     "volume_mm3": 8080.2,
+     "why": "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"
+    },
+    {
+     "a": "Cube left plate P108171 (pump and gauge ports), light port",
+     "b": "Door hinge screws, 1/4-20 x 5/16 in. SHCS (8)",
+     "volume_mm3": 299.9,
+     "why": "screws in the plates' 1/4-20 taps"
+    },
+    {
+     "a": "Cube right plate P108171 (argon in, exhaust, vent)",
+     "b": "Cube O-rings P108428 (6, Viton)",
+     "volume_mm3": 8080.2,
+     "why": "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"
+    },
+    {
+     "a": "Door hinges P106868 (2), on the door's left edge",
+     "b": "Door hinge screws, 1/4-20 x 5/16 in. SHCS (8)",
+     "volume_mm3": 768.9,
+     "why": "screws through the leaves"
+    },
+    {
+     "a": "Door quick knobs P107936 (4)",
+     "b": "Door quick-knob studs in the frame's inserts (4)",
+     "volume_mm3": 760.1,
+     "why": "the star on its stud"
+    },
+    {
+     "a": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
      "b": "KF-25 pump hose and valve",
-     "volume_mm3": 47.6,
+     "volume_mm3": 19.8,
      "why": "hose on the pump port"
     },
     {
@@ -318,7 +538,7 @@
     },
     {
      "a": "Window retaining flange (MK-02)",
-     "b": "Window-stack screws, M4 x 12 flat head, flush",
+     "b": "Window-stack screws, M4 x 12 flat head, flush (6)",
      "volume_mm3": 443.2,
      "why": "screws"
     },
@@ -331,18 +551,23 @@
     {
      "a": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
      "b": "Camera post, arm and foot (MK-20)",
-     "volume_mm3": 141.8,
+     "volume_mm3": 150.8,
      "why": "clamp on the camera's mount ring"
-    }
-   ],
-   "diagonal_contacts": [
+    },
     {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
+     "a": "Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",
+     "b": "Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+     "volume_mm3": 162.5,
+     "why": "the key in its switch's head"
+    },
+    {
+     "a": "Fan strip screws: M6 x 16 button heads into 13129 T-nuts (2), M4 x 30 pan heads through the fan (2)",
+     "b": "Fan strip T-nuts: 13129 in the post's slot (2)",
+     "volume_mm3": 339.3,
+     "why": "screws threaded into the T-nuts"
     }
    ],
+   "diagonal_contacts": [],
    "beam_hits": [],
    "beam_nearest": [
     {
@@ -355,15 +580,19 @@
     },
     {
      "part": "Cord clamp (MK-08)",
-     "clearance_mm": 3.52
+     "clearance_mm": 3.49
     },
     {
-     "part": "Silicone-cord blade, 3 mm",
-     "clearance_mm": 3.96
+     "part": "Silicone-cord blade, 3 mm, 46 long",
+     "clearance_mm": 3.94
     },
     {
      "part": "Cover-slide holder, \u00d844 opening (MK-02)",
-     "clearance_mm": 5.6
+     "clearance_mm": 4.38
+    },
+    {
+     "part": "Cover-slide drop tube from the top plate (MK-02)",
+     "clearance_mm": 5.93
     },
     {
      "part": "Heater plate \u00d839.8 x 24 (MK-04)",
@@ -371,47 +600,49 @@
     },
     {
      "part": "Slot nozzle 45 x 4 mm (MK-11)",
-     "clearance_mm": 6.61
-    },
-    {
-     "part": "Exhaust collector (MK-11)",
-     "clearance_mm": 6.9
+     "clearance_mm": 6.53
     }
    ]
   },
   "S1": {
-   "n_parts": 30,
+   "n_parts": 39,
    "clashes": [],
    "contacts": [
     {
-     "a": "Gantry uprights",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 5294.3,
-     "why": "brace bolted to the post"
+     "a": "Bench top",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1120.1,
+     "why": "#10 wood screws into the bench"
     },
     {
      "a": "Gantry uprights",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1312.0,
-     "why": "brace bolted to the post"
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1185.4,
+     "why": "M12 into the post's end tap"
     },
     {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
+     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "b": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "volume_mm3": 1104.1,
+     "why": "M8 into the braces' end taps (80/20 30-7059)"
     },
     {
-     "a": "Gantry cross-beam (clamped at the head height)",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+     "volume_mm3": 1187.5,
+     "why": "screws threaded into the T-nuts"
     },
     {
-     "a": "Gantry cross-beam, front (under the head plate's front end)",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+     "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+     "volume_mm3": 1137.2,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "volume_mm3": 8370.3,
+     "why": "screws threaded into the T-nuts"
     },
     {
      "a": "Scan-head flange plate (MK-09)",
@@ -426,50 +657,55 @@
      "why": "fibre in its bend restrictor"
     }
    ],
-   "diagonal_contacts": [
-    {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
-    }
-   ],
+   "diagonal_contacts": [],
    "beam_hits": [],
    "beam_nearest": []
   },
   "S2": {
-   "n_parts": 54,
-   "clashes": [],
+   "n_parts": 71,
+   "clashes": [
+    {
+     "a": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
+     "b": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+     "volume_mm3": 1073.8
+    }
+   ],
    "contacts": [
     {
-     "a": "Gantry uprights",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 5294.3,
-     "why": "brace bolted to the post"
+     "a": "Bench top",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1120.1,
+     "why": "#10 wood screws into the bench"
     },
     {
      "a": "Gantry uprights",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1312.0,
-     "why": "brace bolted to the post"
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1185.4,
+     "why": "M12 into the post's end tap"
     },
     {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
+     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "b": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "volume_mm3": 1104.1,
+     "why": "M8 into the braces' end taps (80/20 30-7059)"
     },
     {
-     "a": "Gantry cross-beam (clamped at the head height)",
-     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+     "volume_mm3": 1187.5,
+     "why": "screws threaded into the T-nuts"
     },
     {
-     "a": "Gantry cross-beam, front (under the head plate's front end)",
-     "b": "Gantry knee braces, front (2)",
-     "volume_mm3": 1891.4,
-     "why": "knee brace bolted under the cross-beam"
+     "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+     "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+     "volume_mm3": 1137.2,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "volume_mm3": 8370.3,
+     "why": "screws threaded into the T-nuts"
     },
     {
      "a": "Scan-head flange plate (MK-09)",
@@ -490,20 +726,67 @@
      "why": "hose on the dump"
     },
     {
-     "a": "Window retaining flange (MK-02)",
-     "b": "Window-stack screws, M4 x 12 flat head, flush",
-     "volume_mm3": 443.2,
-     "why": "screws"
-    }
-   ],
-   "diagonal_contacts": [
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Poured-in-place door gasket",
+     "volume_mm3": 4704.6,
+     "why": "the bead pressed on the collar's rolled edge, as Saginaw's STEP has it"
+    },
     {
-     "a": "Gantry uprights",
-     "b": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back",
-     "volume_mm3": 1870.8,
-     "why": "g4 portal diagonal bolted to the post"
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 553.9,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 394.6,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Box door (the lid): window bore, camera port",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 2979.2,
+     "why": "hinge on the door"
+    },
+    {
+     "a": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+     "b": "Quarter-turn latch cams (2, under the flange)",
+     "volume_mm3": 2747.8,
+     "why": "the cam on the latch's shaft"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' L-pins (2)",
+     "volume_mm3": 989.5,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 1537.8,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+     "b": "Stud nuts, 3/8-16 (2)",
+     "volume_mm3": 1.3,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+     "b": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+     "volume_mm3": 162.5,
+     "why": "the key in its switch's head"
     }
    ],
+   "diagonal_contacts": [],
    "beam_hits": [],
    "beam_nearest": [
     {
@@ -511,32 +794,32 @@
      "clearance_mm": 2.7
     },
     {
-     "part": "Cover-slide holder, \u00d844 opening (MK-02)",
-     "clearance_mm": 5.6
-    },
-    {
-     "part": "Window retaining flange (MK-02)",
-     "clearance_mm": 7.04
-    },
-    {
-     "part": "Window ring (MK-02)",
-     "clearance_mm": 7.53
-    },
-    {
-     "part": "Inner clamp ring (MK-02)",
-     "clearance_mm": 7.54
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "clearance_mm": 16.62
     },
     {
      "part": "Beam tube centre section, split, long (MK-10)",
-     "clearance_mm": 9.33
+     "clearance_mm": 20.88
     },
     {
-     "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
-     "clearance_mm": 11.68
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 21.76
+    },
+    {
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "clearance_mm": 23.81
+    },
+    {
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 23.99
+    },
+    {
+     "part": "Window retaining flange (MK-02)",
+     "clearance_mm": 25.65
     },
     {
      "part": "Box door (the lid): window bore, camera port",
-     "clearance_mm": 12.1
+     "clearance_mm": 25.9
     }
    ]
   }
@@ -633,73 +916,78 @@
    }
   }
  ],
- "runtime_s": 271,
+ "runtime_s": 1087,
  "front_gap": {
   "state": "FT-0",
-  "door_open_deg": 24.0,
+  "door_open_deg": 21.0,
   "wall_plane_y": -107.4,
-  "line_end_y": -75.2,
+  "line_end_y": -79.7,
   "gap_x": [
    -229.3,
    173.3
   ],
   "door_front_edge": {
-   "y": -80.2,
-   "z_lower": 263.4
+   "y": -84.7,
+   "z_lower": 248.7
   },
   "rim_z": 138.6,
   "pitches": {
    "0 deg down": {
     "with diagonals": {
-     "clear_fraction": 0.396,
+     "clear_fraction": 0.361,
      "at_plate_x": [
       [
-       144.0,
+       140.0,
+       156.0,
+       18.0
+      ],
+      [
+       160.0,
        212.0,
-       70.0
+       54.0
       ],
       [
        246.0,
-       262.0,
-       18.0
+       248.0,
+       4.0
       ]
      ],
      "tallest_window": {
       "50 mm wide": {
-       "height_mm": 102.0,
-       "where": {
-        "x": [
-         126.7,
-         174.7
-        ],
-        "z_at_wall": [
-         144.0,
-         244.0
-        ]
-       }
-      },
-      "100 mm wide": {
-       "height_mm": 90.0,
+       "height_mm": 74.0,
        "where": {
         "x": [
          74.7,
-         174.7
+         122.7
         ],
         "z_at_wall": [
-         144.0,
+         160.0,
          232.0
         ]
        }
       },
+      "100 mm wide": {
+       "height_mm": 70.0,
+       "where": {
+        "x": [
+         58.7,
+         158.7
+        ],
+        "z_at_wall": [
+         160.0,
+         228.0
+        ]
+       }
+      },
       "150 mm wide": {
-       "height_mm": 76.0,
+       "height_mm": 60.0,
        "where": {
         "x": [
          18.7,
          170.7
         ],
         "z_at_wall": [
-         144.0,
+         160.0,
          218.0
         ]
        }
@@ -707,51 +995,56 @@
      }
     },
     "without (g3)": {
-     "clear_fraction": 0.516,
+     "clear_fraction": 0.463,
      "at_plate_x": [
       [
-       144.0,
-       262.0,
-       120.0
+       140.0,
+       156.0,
+       18.0
+      ],
+      [
+       160.0,
+       248.0,
+       90.0
       ]
      ],
      "tallest_window": {
       "50 mm wide": {
-       "height_mm": 120.0,
+       "height_mm": 90.0,
        "where": {
         "x": [
          -221.3,
          -173.3
         ],
         "z_at_wall": [
-         144.0,
-         262.0
+         160.0,
+         248.0
         ]
        }
       },
       "100 mm wide": {
-       "height_mm": 120.0,
+       "height_mm": 90.0,
        "where": {
         "x": [
          -221.3,
          -121.3
         ],
         "z_at_wall": [
-         144.0,
-         262.0
+         160.0,
+         248.0
         ]
        }
       },
       "150 mm wide": {
-       "height_mm": 120.0,
+       "height_mm": 90.0,
        "where": {
         "x": [
          -221.3,
          -69.3
         ],
         "z_at_wall": [
-         144.0,
-         262.0
+         160.0,
+         248.0
         ]
        }
       }
@@ -760,144 +1053,96 @@
    },
    "30 deg down": {
     "with diagonals": {
-     "clear_fraction": 0.398,
+     "clear_fraction": 0.273,
      "at_plate_x": [
       [
-       154.0,
-       186.0,
-       29.4
+       156.0,
+       172.0,
+       15.6
       ],
       [
-       222.0,
-       278.0,
-       50.2
+       176.0,
+       180.0,
+       5.2
+      ],
+      [
+       228.0,
+       260.0,
+       29.4
       ]
      ],
      "tallest_window": {
       "50 mm wide": {
-       "height_mm": 88.3,
+       "height_mm": 67.5,
        "where": {
         "x": [
          -229.3,
          -181.3
         ],
         "z_at_wall": [
-         178.0,
-         278.0
+         184.0,
+         260.0
         ]
        }
       },
       "100 mm wide": {
-       "height_mm": 76.2,
+       "height_mm": 57.2,
        "where": {
         "x": [
-         -225.3,
-         -125.3
+         -229.3,
+         -129.3
         ],
         "z_at_wall": [
-         192.0,
-         278.0
+         196.0,
+         260.0
         ]
        }
       },
       "150 mm wide": {
-       "height_mm": 65.8,
+       "height_mm": 45.0,
        "where": {
         "x": [
          -225.3,
          -73.3
         ],
         "z_at_wall": [
-         204.0,
-         278.0
+         210.0,
+         260.0
         ]
        }
       }
      }
     },
     "without (g3)": {
-     "clear_fraction": 0.539,
+     "clear_fraction": 0.445,
      "at_plate_x": [
       [
-       154.0,
-       278.0,
-       109.1
-      ]
-     ],
-     "tallest_window": {
-      "50 mm wide": {
-       "height_mm": 109.1,
-       "where": {
-        "x": [
-         102.7,
-         150.7
-        ],
-        "z_at_wall": [
-         154.0,
-         278.0
-        ]
-       }
-      },
-      "100 mm wide": {
-       "height_mm": 109.1,
-       "where": {
-        "x": [
-         50.7,
-         150.7
-        ],
-        "z_at_wall": [
-         154.0,
-         278.0
-        ]
-       }
-      },
-      "150 mm wide": {
-       "height_mm": 109.1,
-       "where": {
-        "x": [
-         -1.3,
-         150.7
-        ],
-        "z_at_wall": [
-         154.0,
-         278.0
-        ]
-       }
-      }
-     }
-    }
-   },
-   "45 deg down": {
-    "with diagonals": {
-     "clear_fraction": 0.406,
-     "at_plate_x": [
-      [
-       164.0,
-       164.0,
-       1.4
+       156.0,
+       172.0,
+       15.6
       ],
       [
-       208.0,
-       290.0,
-       59.4
+       176.0,
+       260.0,
+       74.5
       ]
      ],
      "tallest_window": {
       "50 mm wide": {
-       "height_mm": 70.7,
+       "height_mm": 74.5,
        "where": {
         "x": [
-         -113.3,
-         -65.3
+         -229.3,
+         -181.3
         ],
         "z_at_wall": [
-         192.0,
-         290.0
+         176.0,
+         260.0
         ]
        }
       },
       "100 mm wide": {
-       "height_mm": 60.8,
+       "height_mm": 74.5,
        "where": {
         "x": [
          -229.3,
@@ -910,14 +1155,67 @@
        }
       },
       "150 mm wide": {
-       "height_mm": 50.9,
+       "height_mm": 74.5,
        "where": {
         "x": [
-         -225.3,
-         -73.3
+         -229.3,
+         -77.3
         ],
         "z_at_wall": [
-         190.0,
+         176.0,
+         260.0
+        ]
+       }
+      }
+     }
+    }
+   },
+   "45 deg down": {
+    "with diagonals": {
+     "clear_fraction": 0.275,
+     "at_plate_x": [
+      [
+       216.0,
+       270.0,
+       39.6
+      ]
+     ],
+     "tallest_window": {
+      "50 mm wide": {
+       "height_mm": 52.3,
+       "where": {
+        "x": [
+         -117.3,
+         -69.3
+        ],
+        "z_at_wall": [
+         198.0,
+         270.0
+        ]
+       }
+      },
+      "100 mm wide": {
+       "height_mm": 52.3,
+       "where": {
+        "x": [
+         -213.3,
+         -113.3
+        ],
+        "z_at_wall": [
+         188.0,
+         260.0
+        ]
+       }
+      },
+      "150 mm wide": {
+       "height_mm": 46.7,
+       "where": {
+        "x": [
+         -229.3,
+         -77.3
+        ],
+        "z_at_wall": [
+         196.0,
          260.0
         ]
        }
@@ -925,51 +1223,56 @@
      }
     },
     "without (g3)": {
-     "clear_fraction": 0.53,
+     "clear_fraction": 0.425,
      "at_plate_x": [
       [
-       164.0,
-       290.0,
-       90.5
+       168.0,
+       184.0,
+       12.7
+      ],
+      [
+       188.0,
+       270.0,
+       59.4
       ]
      ],
      "tallest_window": {
       "50 mm wide": {
-       "height_mm": 90.5,
+       "height_mm": 59.4,
        "where": {
         "x": [
-         102.7,
-         150.7
+         -121.3,
+         -73.3
         ],
         "z_at_wall": [
-         164.0,
-         290.0
+         188.0,
+         270.0
         ]
        }
       },
       "100 mm wide": {
-       "height_mm": 90.5,
+       "height_mm": 59.4,
        "where": {
         "x": [
-         50.7,
-         150.7
+         -121.3,
+         -21.3
         ],
         "z_at_wall": [
-         164.0,
-         290.0
+         188.0,
+         270.0
         ]
        }
       },
       "150 mm wide": {
-       "height_mm": 90.5,
+       "height_mm": 59.4,
        "where": {
         "x": [
-         -1.3,
-         150.7
+         -121.3,
+         30.7
         ],
         "z_at_wall": [
-         164.0,
-         290.0
+         188.0,
+         270.0
         ]
        }
       }
@@ -979,38 +1282,54 @@
   }
  },
  "door": {
-  "hinge_axis_y": 192.7,
-  "hinge_axis_z": 150.0,
+  "hinge_axis_y": 188.0,
+  "hinge_axis_z": 154.6,
   "camera_on_door": true,
   "first_contact": {
-   "angle_deg": 25.0,
+   "angle_deg": 22.0,
    "contacts": [
     {
-     "pose": 25.0,
+     "pose": 22.0,
      "mover": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
-     "part": "Beam-tube lens collar, clamped on the lens (MK-10)"
+     "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)"
     }
    ]
   },
-  "last_free_deg": 24.0,
-  "front_edge_rise_mm": 120.2
+  "last_free_deg": 21.0,
+  "front_edge_rise_mm": 105.9
  },
  "door_no_camera": {
-  "hinge_axis_y": 192.7,
-  "hinge_axis_z": 150.0,
+  "hinge_axis_y": 188.0,
+  "hinge_axis_z": 154.6,
   "camera_on_door": false,
   "first_contact": {
-   "angle_deg": 27.0,
+   "angle_deg": 26.0,
    "contacts": [
     {
-     "pose": 27.0,
-     "mover": "Quarter-turn latch",
+     "pose": 26.0,
+     "mover": "Box door (the lid): window bore, camera port",
      "part": "Beam-tube lens collar, clamped on the lens (MK-10)"
     }
    ]
   },
-  "last_free_deg": 26.0,
-  "front_edge_rise_mm": 129.5
+  "last_free_deg": 25.0,
+  "front_edge_rise_mm": 124.8
+ },
+ "cube_door": {
+  "hinge_axis_x": -186.7,
+  "hinge_axis_y": -113.7,
+  "axis": "z",
+  "first_contact": {
+   "angle_deg": 0.0,
+   "contacts": [
+    {
+     "pose": 0.0,
+     "mover": "Door quick knobs P107936 (4)",
+     "part": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back"
+    }
+   ]
+  },
+  "last_free_deg": -1.0
  },
  "tube_removal": {
   "FT-1": {
@@ -1029,9 +1348,9 @@
      },
      {
       "mover": "Tube section -x half-shell",
-      "part": "Window-stack screws, M4 x 12 flat head, flush",
+      "part": "Window-stack screws, M3 x 12 flat head, flush (8)",
       "min_dist_mm": 0.2,
-      "at": 2.0
+      "at": 4.0
      },
      {
       "mover": "Tube section -x half-shell",
@@ -1042,7 +1361,7 @@
      {
       "mover": "Tube section -x half-shell",
       "part": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
-      "min_dist_mm": 4.26,
+      "min_dist_mm": 3.69,
       "at": 60.0
      }
     ]
@@ -1061,9 +1380,9 @@
      },
      {
       "mover": "Tube section +x half-shell",
-      "part": "Window-stack screws, M4 x 12 flat head, flush",
+      "part": "Window-stack screws, M3 x 12 flat head, flush (8)",
       "min_dist_mm": 0.2,
-      "at": 2.0
+      "at": 4.0
      },
      {
       "mover": "Tube section +x half-shell",
@@ -1073,13 +1392,13 @@
      },
      {
       "mover": "Tube section +x half-shell",
-      "part": "Window, \u00d850.8 x 9.53 fused silica, 1064 V-coat",
-      "min_dist_mm": 4.67,
+      "part": "Window ring, \u00d8100 seat (MK-02)",
+      "min_dist_mm": 6.2,
       "at": 0.0
      }
     ]
    },
-   "section_length_mm": 123.5
+   "section_length_mm": 108.9
   },
   "FT-1V": {
    "slide_axis": "y",
@@ -1097,7 +1416,7 @@
      },
      {
       "mover": "Tube section -y half-shell",
-      "part": "Window-stack screws, M4 x 12 flat head, flush",
+      "part": "Window-stack screws, M4 x 12 flat head, flush (6)",
       "min_dist_mm": 0.2,
       "at": 6.0
      },
@@ -1129,7 +1448,7 @@
      },
      {
       "mover": "Tube section +y half-shell",
-      "part": "Window-stack screws, M4 x 12 flat head, flush",
+      "part": "Window-stack screws, M4 x 12 flat head, flush (6)",
       "min_dist_mm": 0.2,
       "at": 12.0
      },
@@ -1147,28 +1466,7 @@
      }
     ]
    },
-   "section_length_mm": 23.7
+   "section_length_mm": 31.4
   }
- },
- "cube_door": {
-  "hinge_axis_y": -128.7,
-  "hinge_axis_z": -27.8,
-  "first_contact": {
-   "angle_deg": 3.0,
-   "contacts": [
-    {
-     "pose": 3.0,
-     "mover": "Cube front plate = door (hinge kit P106868), light port",
-     "part": "Gantry portal diagonals (g4): 2 in the front portal, 1 in the back"
-    }
-   ]
-  },
-  "last_free_deg": 2.0
- },
- "cube_door_g3": {
-  "hinge_axis_y": -128.7,
-  "hinge_axis_z": -27.8,
-  "first_contact": null,
-  "last_free_deg": 90
  }
 }

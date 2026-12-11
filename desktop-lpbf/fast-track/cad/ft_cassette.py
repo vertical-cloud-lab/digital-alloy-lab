@@ -3,7 +3,7 @@
 FT-1 -> FT-1V moves the deck cassette (the 245 mm deck plate MK-01 and everything bolted on it) from the box into the
 Ideal Vacuum 12 in. cube (step 9 of the sequence in README.md). By then the heater plate and its rod are out (step 4),
 the cables and gas lines are unplugged and the deck screws are not in yet. Ideal Vacuum does not publish the cube's
-face opening; ft_model draws an estimate (266 mm, square, sharp corners). This script works out what the cassette
+face opening; ft_model now draws it from Ideal Vacuum's STEP (#350: 256.54 mm square, R11.43). This script works out what the cassette
 needs, from the model's solids:
 
 1. Envelope: the cassette's solids, tessellated (0.2 mm), in the cube's frame (x, y from the cube's axis, z above its
@@ -61,6 +61,7 @@ OFF = [("as it is", ()),
 WAYS = {"door (front face), along +y": (0, 2), "side plate, along x": (1, 2), "top plate off, lowered flat": (0, 1)}
 DIRS = np.array([(math.cos(t), math.sin(t)) for t in np.linspace(0.0, 2 * math.pi, 1440, endpoint=False)])
 RADII = (0.0, 6.35, 12.7, 19.05, 25.4, 38.1)         # opening corner radii tried (0, 1/4, 1/2, 3/4, 1, 1.5 in.)
+OPEN_R = 11.43                                      # #350: P107540's opening corner radius (Ideal Vacuum's STEP)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -430,9 +431,11 @@ def main():
                                           slid_on_the_sill_mm=s_s if s_s is not None else "over 289")
         print(f"door 3D, r {r:g}: smallest opening {s_c} mm carried at mid-height, {s_s} mm slid on the sill "
               f"({time.time() - t0:.0f} s)", flush=True)
-    V, Fc = cube_frame(P["cube_open"], 0.0)
+    # #350: the opening as Ideal Vacuum's STEP has it (P107540: 256.54 mm square, R11.43 corners)
+    V, Fc = cube_frame(P["cube_open"], OPEN_R)
     hit = _collides(cas_g, _bvh(V, Fc), door_path(P["cube_open"], height))
-    res["door_3d"]["model_266_sharp_passes"] = hit is None
+    res["door_3d"]["real_opening_passes"] = hit is None
+    res["door_3d"]["real_opening_mm"] = dict(side=P["cube_open"], corner_r=OPEN_R)
     # the rolled passage through a wall alone (a welded box whose door is smaller than its inside)
     Hd = hull2(base, (0, 2))
     s_roll, phi = best_roll(Hd)
@@ -492,7 +495,8 @@ def write_md(res):
             md.append(f"| {k[2:]} | {v['smallest_opening_mm']} | {v['with_1mm_a_side_mm']} | "
                       f"{v['slid_on_the_sill_mm']} |")
     rw = res["rolled_wall_3d"]
-    md += ["", f"The model's estimated 266 mm square opening: {'passes' if res['door_3d']['model_266_sharp_passes'] else 'blocked'}.",
+    md += ["", f"The real opening (#350, Ideal Vacuum's STEP: {P['cube_open']:g} mm square, R{OPEN_R:g} corners): "
+               f"{'passes' if res['door_3d'].get('real_opening_passes') else 'blocked'}.",
            "", f"Rolled {rw['roll_deg']} deg through a 19.4 mm wall with a square hole (no pocket behind it): needs "
            f"{rw['square_needed_mm']} mm in 2D; in 3D " + ", ".join(f"{k}: {v}" for k, v in rw.items()
                                                                     if k.startswith("hole")) + ".",

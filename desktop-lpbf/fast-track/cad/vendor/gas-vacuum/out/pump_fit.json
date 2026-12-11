@@ -1,0 +1,204 @@
+{
+ "image": "McMaster's 4396K21 product image, 726 x 688 px (photo-manifest.csv row mcm_4396K21)",
+ "silhouette_px": 298898,
+ "camera": {
+  "az": 121.22,
+  "el": 26.24,
+  "roll": -0.88,
+  "d": 7974.61,
+  "f": 16316.41,
+  "cx": -2.01,
+  "cy": -25.25
+ },
+ "f_over_d_px_per_mm": 2.046,
+ "sizes": {
+  "L": 368.3,
+  "W": 142.9,
+  "H": 304.8,
+  "Lb": 199.6,
+  "Wb": 119.9,
+  "zb0": 34.5,
+  "zb1": 195.3,
+  "rv": 38.7,
+  "rt": 38.5,
+  "rbt": 3.1,
+  "Rm": 53.0,
+  "zm": 82.5,
+  "ring": 20.8,
+  "bell": 13.2,
+  "sbx0": 36.4,
+  "sbx1": 122.2,
+  "sbw": 93.5,
+  "sbh": 56.9,
+  "xh": -79.6,
+  "yh": -3.4,
+  "rb": 24.7,
+  "Lg": 120.3,
+  "xi": -29.8,
+  "yi": 24.1,
+  "zi": 67.7,
+  "xo": -124.6,
+  "yo": 13.0,
+  "ys": -3.0,
+  "zs": 155.0,
+  "xf1": 73.6,
+  "xf2": -81.2
+ },
+ "fit": {
+  "cost": 0.0939,
+  "silhouette_iou": 0.9098,
+  "keypoint_rms_px": 6.02,
+  "keypoint_px": {
+   "grip_left_end": 9.9,
+   "grip_right_end": 1.2,
+   "post_base": 6.1,
+   "intake_top": 6.9,
+   "oil_cap_top": 4.9,
+   "sight_glass": 3.8,
+   "motor_foot_hole": 4.1,
+   "block_foot_pad": 7.2
+  }
+ },
+ "drawn": {
+  "silhouette_iou": 0.9102,
+  "note": "gv_parts.mcm_4396K21 as drawn, at the same camera"
+ },
+ "profiles": {
+  "Lb": {
+   "value": 199.6,
+   "minus": 10.4,
+   "plus": 10.4
+  },
+  "Wb": {
+   "value": 119.9,
+   "minus": 15.4,
+   "plus": 15.4
+  },
+  "zb0": {
+   "value": 34.5,
+   "minus": 10.4,
+   "plus": 10.4
+  },
+  "zb1": {
+   "value": 195.3,
+   "minus": 4.1,
+   "plus": 4.1
+  },
+  "Rm": {
+   "value": 53.0,
+   "minus": 4.1,
+   "plus": 4.1
+  },
+  "zm": {
+   "value": 82.5,
+   "minus": 4.1,
+   "plus": 4.1
+  },
+  "ring": {
+   "value": 20.8,
+   "minus": 60.4,
+   "plus": 60.4
+  },
+  "bell": {
+   "value": 13.2,
+   "minus": 30.4,
+   "plus": 60.4
+  },
+  "sbx0": {
+   "value": 36.4,
+   "minus": 60.4,
+   "plus": 15.4
+  },
+  "sbx1": {
+   "value": 122.2,
+   "minus": 15.4,
+   "plus": 15.4
+  },
+  "sbw": {
+   "value": 93.5,
+   "minus": 20.4,
+   "plus": 25.4
+  },
+  "sbh": {
+   "value": 56.9,
+   "minus": 6.6,
+   "plus": 6.6
+  },
+  "xh": {
+   "value": -79.6,
+   "minus": 4.1,
+   "plus": 6.6
+  },
+  "yh": {
+   "value": -3.4,
+   "minus": 6.6,
+   "plus": 6.6
+  },
+  "rb": {
+   "value": 24.7,
+   "minus": 4.1,
+   "plus": 10.4
+  },
+  "Lg": {
+   "value": 120.3,
+   "minus": 6.6,
+   "plus": 15.4
+  },
+  "xi": {
+   "value": -29.8,
+   "minus": 6.6,
+   "plus": 4.1
+  },
+  "yi": {
+   "value": 24.1,
+   "minus": 6.6,
+   "plus": 6.6
+  },
+  "zi": {
+   "value": 67.7,
+   "minus": 6.6,
+   "plus": 6.6
+  },
+  "xo": {
+   "value": -124.6,
+   "minus": 10.4,
+   "plus": 10.4
+  },
+  "yo": {
+   "value": 13.0,
+   "minus": 15.4,
+   "plus": 15.4
+  },
+  "ys": {
+   "value": -3.0,
+   "minus": 20.4,
+   "plus": 15.4
+  },
+  "zs": {
+   "value": 155.0,
+   "minus": 15.4,
+   "plus": 10.4
+  },
+  "xf1": {
+   "value": 73.6,
+   "minus": 10.4,
+   "plus": 10.4
+  },
+  "xf2": {
+   "value": -81.2,
+   "minus": 10.4,
+   "plus": 15.4
+  },
+  "rv": {
+   "value": 38.7,
+   "minus": 15.4,
+   "plus": 10.4
+  },
+  "rt": {
+   "value": 38.5,
+   "minus": 15.4,
+   "plus": 60.4
+  }
+ },
+ "profile_rise": 0.004
+}

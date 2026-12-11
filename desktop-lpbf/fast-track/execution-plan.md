@@ -13,6 +13,13 @@ tunnelled browser, with eBay's delivery estimates to ZIP 84602. Prices are the l
 contacted, nothing was put in a cart, quoted or bought, and no CAD was uploaded anywhere. Times marked "estimate" are
 ours, not a source's. The links below go to ebay.com, where the same item numbers open.
 
+**PRC-made parts (changed on 2026-12-11).** This plan was written while the fast track ruled out PRC-made lasers,
+optics and control electronics (decision 3 and D8 in PR 266's `decisions.md`). Sterling lifted that rule on
+2026-12-11 ("PRC parts can be considered"; recorded as D9 in [PR #373](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/373)).
+The PRC-made candidates for FT-1 are in [`sourcing/2026-12-11-prc-candidates.md`](sourcing/2026-12-11-prc-candidates.md).
+The notes below that call an item PRC-made stay as a record of its origin, which is still recorded for every part, but
+none of them rules the item out any more.
+
 ## The short version
 
 1. **The laser is the part that can sink 3–6 weeks.** The eBay listing in [`parts.csv`](parts.csv) (L1, item
@@ -75,7 +82,7 @@ test inside the return window. Customs is only an issue for the overseas listing
 | YLR-300-AC, 300 W | a seller in Seoul | US $2,999.90 + $1,265.80 FedEx International Economy | "Power on tested, not functional tested"; **no returns** | "on or before Wed, Dec 16" | [eBay 205227463478](https://www.ebay.com/itm/205227463478) (02:50) |
 | YLR-500-AC, 500 W | the same seller in Seoul | US $4,999.90 + $1,953.00 | same wording; **no returns** | "on or before Wed, Dec 16" | [eBay 226548728754](https://www.ebay.com/itm/226548728754) (02:50) |
 | YLR-500-AC-Y11, 500 W, 2018, HLC-8 connector (needs a collimator) | Laser Resale, broker ("San Francisco area") | $14,000 | undated listing; "Very good condition" | not stated | [laserresale.com 7622](https://www.laserresale.com/?fa=app.view&it=7622) (~02:48) |
-| Not recommended | | | YLR-200-SM-EOS in Sharjah, UAE, US $9,500, "It is broken and has scratches as well", import fees due ([eBay 236657965169](https://www.ebay.com/itm/236657965169)); YLR-500-WC from Guangdong, US $7,000 + $500, no returns, PRC seller ([eBay 405373075471](https://www.ebay.com/itm/405373075471)); SPI redPOWER PRISM 500 W from Poland, EUR 5,999, import fees, beam quality not checked ([eBay 276466602214](https://www.ebay.com/itm/276466602214)); a YLR-200-AC without its head from Germany, EUR 4,599 ([eBay 267579774296](https://www.ebay.com/itm/267579774296)); a "YLM-100-AC 450W" from Sparks, NV, US $3,999.99, whose model number reads as 100 W ([eBay 198840559164](https://www.ebay.com/itm/198840559164)); a 100 W YLR-100-SM-C, US $3,900 ([eBay 406326471084](https://www.ebay.com/itm/406326471084)) | | 02:50–02:51 |
+| Not recommended | | | YLR-200-SM-EOS in Sharjah, UAE, US $9,500, "It is broken and has scratches as well", import fees due ([eBay 236657965169](https://www.ebay.com/itm/236657965169)); YLR-500-WC from Guangdong, US $7,000 + $500, no returns, PRC seller ([eBay 405373075471](https://www.ebay.com/itm/405373075471); since 2026-12-11 the seller's country no longer rules it out, but the lack of returns still does); SPI redPOWER PRISM 500 W from Poland, EUR 5,999, import fees, beam quality not checked ([eBay 276466602214](https://www.ebay.com/itm/276466602214)); a YLR-200-AC without its head from Germany, EUR 4,599 ([eBay 267579774296](https://www.ebay.com/itm/267579774296)); a "YLM-100-AC 450W" from Sparks, NV, US $3,999.99, whose model number reads as 100 W ([eBay 198840559164](https://www.ebay.com/itm/198840559164)); a 100 W YLR-100-SM-C, US $3,900 ([eBay 406326471084](https://www.ebay.com/itm/406326471084)) | | 02:50–02:51 |
 | New | IPG | by quote | YLR-500-U3-SM-AC (or 300/400 W SM): "**10–12 weeks ARO**"; up to 400 W it comes with "a 5 mm beam diameter affixed collimator". The quote is in `desktop-lpbf/quotes/` and only its lead time is used here. TRUMPF (the former SPI line), nLIGHT, Coherent and Fujikura publish no lead time | — | `desktop-lpbf/quotes/`; [TRUMPF TruFiber P compact](https://trumpf.com/en_US/products/lasers/fiber-laser/trufiber-p-compact), [nLIGHT](https://www.nlight.net/rackmount-fiber-lasers) (~02:44) |
 
 An eBay search for "IPG YLR-400" returned no listing (02:45). An IPG YLR-200-AC-Y11 sold on 2026-12-07 for
@@ -163,7 +170,8 @@ IPG's quote says single-mode lasers up to 400 W come with a 5 mm affixed collima
 - **If it fails:** the second unit; then OCO's Teledyne, 1–1.5 weeks; then a new AII at 5–7 weeks.
 
 **MON5, acoustic emission (single point of failure: no).** `parts.csv`'s listings ship from China (Dec 31 to Jan 13):
-PXR15 and PXR15I sensors, which are PRC-made and so excluded here, and a used PAC R15α at US $899
+PXR15 and PXR15I sensors, which are PRC-made and were excluded here until 2026-12-11 (they are candidates again:
+[`sourcing/2026-12-11-prc-candidates.md`](sourcing/2026-12-11-prc-candidates.md)), and a used PAC R15α at US $899
 ([eBay 406195794085](https://www.ebay.com/itm/406195794085), 02:42). The PAC 1220A preamp is in Simi Valley, CA, at
 US $169, no returns, Dec 12–15 ([eBay 265784120409](https://www.ebay.com/itm/265784120409), 02:42). New R15α, PreAmp
 One and R15I-AST (MISTRAS) and VS150-RIC (Vallen) are quote-only. AE isn't needed for the first coupons, so ask for
@@ -196,7 +204,7 @@ question for Purchasing ([`day0/README.md`](day0/README.md) §4).
 
 ## 2. New long-lead items
 
-Read 02:40–03:06 UTC today. No item below is confirmed PRC-made. Most pages give no country of origin, so where a page
+Read 02:40–03:06 UTC today. No item below is confirmed PRC-made (since 2026-12-11 that no longer rules an item out; origin is still recorded). Most pages give no country of origin, so where a page
 states one it is listed. Items in stock with next-day or 1–5 day shipping are left out; `parts.csv` has them.
 
 | `parts.csv` | Item | Vendor, part number | Price | Stock or lead (exact text) | Read | Source |
@@ -204,7 +212,7 @@ states one it is listed. Items in stock with next-day or 1–5 day shipping are 
 | L8b | Chamber window, Ø100 × 5 fused silica, NIR II, λ/10 | Edmund Optics #29-606 | $905.00 | "**CONTACT US**", no lead published | 02:53 | [edmundoptics.com](https://www.edmundoptics.com/p/100mm-dia-5mm-thick-nir-ii-10-fused-silica-window/55525/) |
 | L8b alt | Ø100 × 2, NIR II, λ/4 | Edmund #29-621 | $755.00 | "CONTACT US" | 03:02 | edmundoptics.com |
 | L8b alt | Ø100 × 2, uncoated, λ/4 | Edmund #20-159 | $455.00 | "2 In Stock" | 03:00 | edmundoptics.com |
-| L8b slide | Ø100 × 1 fused silica cover slide | University Wafer ID 1943 | $67.98 | "482 available"; filed under JGS2, a Chinese grade name, so **possibly PRC-made**; use Esco P140040 or Edmund #20-159 | 03:02 | [universitywafer.com](https://buy.universitywafer.com/products/fused-silica-substrate-id-1943) |
+| L8b slide | Ø100 × 1 fused silica cover slide | University Wafer ID 1943 | $67.98 | "482 available"; filed under JGS2, a Chinese grade name, so **possibly PRC-made**, which no longer rules it out (2026-12-11); Esco P140040 and Edmund #20-159 stay the alternatives with a stated origin | 03:02 | [universitywafer.com](https://buy.universitywafer.com/products/fused-silica-substrate-id-1943) |
 | L9 | Water-cooled beam dump for the power check | EKSMA 990-0820 | $376 | "**Out of stock**" | 02:40 | [eksmaoptics.com](https://eksmaoptics.com/optical-systems/beam-dumps/water-cooled-beam-dump-990-0820/) |
 | L9 alt | Water-cooled 5 kW beam dump, Ø50 | Ophir BD5000W-BB-50 (7Z17206) | $2,744 | "In Stock" | 03:04 | ophiropt.com |
 | M1d | Recoater stage | Zaber X-LSM150B-E03 | $3,004 | "Lead Time: 1-5 Days"; "Due to holidays, Zaber's lead times may be longer than advertised until Jan 4, 2027. We will be closed Dec 25, Dec 28, and Jan 1 and have limited service from Dec 24 — Jan 1." | 03:01 | [zaber.com](https://www.zaber.com/products/linear-stages/X-LSM-E/details/X-LSM150B-E03) |
@@ -558,7 +566,7 @@ Not edited in this pass; for a follow-up.
   and Ra 0.8.
 - **`fab/drawings/`** are process sheets with internal notes; suppliers need clean drawings and one STEP per piece.
 - **`parts.csv` L9:** EKSMA's dump is out of stock; Ophir's BD5000W-BB-50 is in stock at $2,744.
-- **`parts.csv` MON5:** the PXR15 and PXR15I sensors are PRC-made.
+- **`parts.csv` MON5:** the PXR15 and PXR15I sensors are PRC-made. Since 2026-12-11 that is a note of origin, not an exclusion.
 
 ## Sources
 

@@ -81,20 +81,19 @@ def hot_piston_test(sup, strokes: int = 10, stroke_mm: float = 15.0,
 
 def dose_spread_test(sup, weigh: Callable[[int], float], cycles: int = 20, cv_limit: float = 0.15) -> dict:
     """The hopper doses and spreads over the plate lowered by one layer each cycle; the operator (or a balance)
-    weighs what reaches the overflow cup each cycle. Pass if the coefficient of variation is under cv_limit."""
+    weighs what reaches the overflow cup each cycle. Pass if the coefficient of variation is under cv_limit.
+    Each stroke is the build's own (Supervisor.spread: the vibrator pulsed for Motion.dose_s and braked), so this is
+    bench check 3 of desktop-lpbf/powder-deposit.md section 10 when run with the lot to be used: set dose_s from it."""
     m, mo = sup.m, sup.cfg.motion
-    doses = []
+    doses, on = [], []
     for k in range(cycles):
         sup.move(m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
-        sup.set_out("VIBRATOR", True)
-        try:
-            sup.move(m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed)
-        finally:
-            sup.set_out("VIBRATOR", False)
+        on.append(sup.spread("dose test", state=False))
         doses.append(float(weigh(k)))
     mean = statistics.mean(doses)
     cv = statistics.stdev(doses) / mean if mean > 0 else math.inf
-    res = dict(cycles=cycles, mean_g=round(mean, 4), cv=round(cv, 3), passed=cv < cv_limit)
+    res = dict(cycles=cycles, mean_g=round(mean, 4), cv=round(cv, 3), passed=cv < cv_limit, dose_s=mo.dose_s,
+               vibrator_on_s=round(statistics.mean(on), 3))
     sup.log.event("commission", "DOSE_SPREAD", str(res))
     return res
 

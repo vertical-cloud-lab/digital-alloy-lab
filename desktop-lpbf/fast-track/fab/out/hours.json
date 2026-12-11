@@ -203,7 +203,7 @@
    "state": "S2",
    "qty": 1,
    "route": "CNC mill",
-   "stock": "1/4 in. 6061 plate (6.35) faced to 5.7, 126 x 126",
+   "stock": "1/4 in. 6061 plate (6.35) faced to 5.6, 126 x 126",
    "stock_pn": "1/4 in. 6061 plate (PN not read)",
    "mill_setups": 1,
    "lathe_setups": 0,
@@ -211,16 +211,16 @@
    "tapped": 0,
    "cam_h": 1.16,
    "setup_h": 0.75,
-   "program_min": 17.2,
-   "freecad_min": 34.5,
-   "machine_min": 17.5,
+   "program_min": 14.6,
+   "freecad_min": 28.1,
+   "machine_min": 14.8,
    "lathe_min": 0,
    "manual_min": 0,
-   "run_h": 0.29,
+   "run_h": 0.25,
    "deburr_h": 0.25,
-   "total_h": 2.45,
-   "low_h": 1.57,
-   "high_h": 3.49,
+   "total_h": 2.41,
+   "low_h": 1.53,
+   "high_h": 3.38,
    "split": "SendCutSend (plate: profile and holes; 6061 up to 1/2 in.); BYU: slide pocket 1.3 deep (one mill setup)",
    "byu_h_split": 1.5,
    "seal": false,
@@ -234,11 +234,11 @@
   {
    "pid": "MK-02e",
    "mk": "MK-02",
-   "name": "Cover-slide holder cover \u00d8120 (box, 10.8 tall)",
+   "name": "Cover-slide holder cover \u00d8120 (box, 26.6 tall)",
    "state": "S2",
    "qty": 1,
    "route": "CNC mill",
-   "stock": "1/2 in. 6061 plate faced to 10.8, 126 x 126",
+   "stock": "1/2 in. 6061 plate faced to 26.6, 126 x 126",
    "stock_pn": "McMaster 89155K135 (1/2 x 12 x 24 in.)",
    "mill_setups": 1,
    "lathe_setups": 0,
@@ -374,11 +374,11 @@
   {
    "pid": "MK-02j",
    "mk": "MK-02",
-   "name": "Cover-slide holder cover \u00d870 (cube, 11.0 tall)",
+   "name": "Cover-slide holder cover \u00d870 (cube, 26.7 tall)",
    "state": "FT-1V",
    "qty": 1,
    "route": "CNC mill",
-   "stock": "1/2 in. 6061 plate faced to 11.0, 76 x 76",
+   "stock": "1/2 in. 6061 plate faced to 26.7, 76 x 76",
    "stock_pn": "1/2 in. 6061 plate (PN not read)",
    "mill_setups": 1,
    "lathe_setups": 0,
@@ -526,18 +526,18 @@
    "tapped": 4,
    "cam_h": 3.4,
    "setup_h": 3.25,
-   "program_min": 2.2,
-   "freecad_min": 3.8,
-   "machine_min": 3.3,
+   "program_min": 0.4,
+   "freecad_min": 0.9,
+   "machine_min": 1.6,
    "lathe_min": 5.1,
    "manual_min": 0,
-   "run_h": 0.14,
+   "run_h": 0.11,
    "deburr_h": 0.25,
-   "total_h": 7.04,
-   "low_h": 2.76,
-   "high_h": 10.36,
+   "total_h": 7.02,
+   "low_h": 2.73,
+   "high_h": 10.32,
    "split": "in house",
-   "byu_h_split": 7.04,
+   "byu_h_split": 7.02,
    "seal": false,
    "large": false,
    "outside": "",
@@ -596,18 +596,18 @@
    "tapped": 0,
    "cam_h": 2.71,
    "setup_h": 2.5,
-   "program_min": 2.0,
-   "freecad_min": 6.4,
-   "machine_min": 2.3,
+   "program_min": 11.7,
+   "freecad_min": 16.2,
+   "machine_min": 12.0,
    "lathe_min": 9.1,
    "manual_min": 30.0,
-   "run_h": 0.69,
+   "run_h": 0.85,
    "deburr_h": 0.25,
-   "total_h": 6.15,
-   "low_h": 2.97,
-   "high_h": 9.05,
+   "total_h": 6.32,
+   "low_h": 3.13,
+   "high_h": 9.22,
    "split": "in house",
-   "byu_h_split": 6.15,
+   "byu_h_split": 6.32,
    "seal": false,
    "large": false,
    "outside": "",
@@ -619,11 +619,11 @@
   {
    "pid": "MK-06b",
    "mk": "MK-06",
-   "name": "Piston rod, cube, 21 mm longer (105.6 long)",
+   "name": "Piston rod, cube, 13 mm longer (97.9 long)",
    "state": "FT-1V",
    "qty": 1,
    "route": "cut-off saw + lathe + CNC mill",
-   "stock": "seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 110 long",
+   "stock": "seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 102 long",
    "stock_pn": "McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubing'; 89895K623 is the 2-1/4 in. size in mcmaster-parts.csv); 1/2 x 0.035 in. suffix not read",
    "mill_setups": 2,
    "lathe_setups": 2,
@@ -631,18 +631,18 @@
    "tapped": 0,
    "cam_h": 2.71,
    "setup_h": 2.5,
-   "program_min": 2.0,
-   "freecad_min": 7.3,
-   "machine_min": 2.3,
+   "program_min": 11.7,
+   "freecad_min": 16.8,
+   "machine_min": 12.0,
    "lathe_min": 9.1,
    "manual_min": 30.0,
-   "run_h": 0.69,
+   "run_h": 0.85,
    "deburr_h": 0.25,
-   "total_h": 6.15,
-   "low_h": 2.97,
-   "high_h": 9.07,
+   "total_h": 6.32,
+   "low_h": 3.13,
+   "high_h": 9.23,
    "split": "in house",
-   "byu_h_split": 6.15,
+   "byu_h_split": 6.32,
    "seal": false,
    "large": false,
    "outside": "",
@@ -666,18 +666,18 @@
    "tapped": 0,
    "cam_h": 2.71,
    "setup_h": 2.5,
-   "program_min": 3.4,
-   "freecad_min": 10.6,
-   "machine_min": 3.8,
+   "program_min": 19.5,
+   "freecad_min": 26.8,
+   "machine_min": 19.9,
    "lathe_min": 9.1,
    "manual_min": 38.0,
-   "run_h": 0.85,
+   "run_h": 1.12,
    "deburr_h": 0.25,
-   "total_h": 6.31,
-   "low_h": 3.13,
-   "high_h": 9.32,
+   "total_h": 6.58,
+   "low_h": 3.4,
+   "high_h": 9.6,
    "split": "in house",
-   "byu_h_split": 6.31,
+   "byu_h_split": 6.58,
    "seal": false,
    "large": false,
    "outside": "",
@@ -864,11 +864,11 @@
   {
    "pid": "MK-08d",
    "mk": "MK-08",
-   "name": "Hopper arm, \u00d840 (X-LSM150B, 69 long)",
+   "name": "Hopper arm, \u00d840 (X-LSM150B, 68 long)",
    "state": "FT-1",
    "qty": 1,
    "route": "CNC mill",
-   "stock": "6061 bar 3/8 x 3/4 in. sawn 73 long",
+   "stock": "6061 bar 3/8 x 3/4 in. sawn 72 long",
    "stock_pn": "6061 bar 3/8 x 3/4 in. (PN not read)",
    "mill_setups": 3,
    "lathe_setups": 0,
@@ -899,11 +899,11 @@
   {
    "pid": "MK-08f",
    "mk": "MK-08",
-   "name": "Hopper arm, \u00d840 (cube's X-LSM100B, 45 long)",
+   "name": "Hopper arm, \u00d840 (cube's X-LSM100B, 44 long)",
    "state": "FT-1V",
    "qty": 1,
    "route": "CNC mill",
-   "stock": "6061 bar 3/8 x 3/4 in. sawn 49 long",
+   "stock": "6061 bar 3/8 x 3/4 in. sawn 48 long",
    "stock_pn": "6061 bar 3/8 x 3/4 in. (PN not read)",
    "mill_setups": 3,
    "lathe_setups": 0,
@@ -977,20 +977,20 @@
    "stock_pn": "McMaster 89155K135 (second blank from the deck's sheet)",
    "mill_setups": 3,
    "lathe_setups": 0,
-   "holes": 18,
+   "holes": 16,
    "tapped": 8,
-   "cam_h": 2.57,
+   "cam_h": 2.54,
    "setup_h": 3.75,
-   "program_min": 23.8,
-   "freecad_min": 21.2,
-   "machine_min": 26.0,
+   "program_min": 26.2,
+   "freecad_min": 24.3,
+   "machine_min": 28.5,
    "lathe_min": 0,
    "manual_min": 0,
-   "run_h": 0.43,
+   "run_h": 0.47,
    "deburr_h": 0.25,
-   "total_h": 7.0,
-   "low_h": 2.38,
-   "high_h": 9.21,
+   "total_h": 7.01,
+   "low_h": 2.42,
+   "high_h": 9.23,
    "split": "SendCutSend (plate: profile and holes; 6061 up to 1/2 in.); BYU: 4 c'bores, 6 c'sinks, 8 taps (one setup and hand taps)",
    "byu_h_split": 1.7,
    "seal": false,
@@ -1052,7 +1052,7 @@
    "cam_h": 1.91,
    "setup_h": 2.5,
    "program_min": 39.7,
-   "freecad_min": 44.9,
+   "freecad_min": 45.3,
    "machine_min": 40.2,
    "lathe_min": 0,
    "manual_min": 0,
@@ -1074,9 +1074,9 @@
   {
    "pid": "MK-09e",
    "mk": "MK-09",
-   "name": "Head-plate gussets (3)",
+   "name": "Head-plate gusset, full triangle (1)",
    "state": "S1",
-   "qty": 3,
+   "qty": 1,
    "route": "CNC mill",
    "stock": "5/16 in. 6061 plate (7.94), 63 x 108 each",
    "stock_pn": "5/16 in. 6061-T651 plate (PN not read)",
@@ -1086,18 +1086,53 @@
    "tapped": 4,
    "cam_h": 2.36,
    "setup_h": 2.25,
-   "program_min": 7.0,
-   "freecad_min": 10.5,
-   "machine_min": 10.1,
+   "program_min": 2.3,
+   "freecad_min": 3.5,
+   "machine_min": 3.4,
    "lathe_min": 0,
    "manual_min": 0,
-   "run_h": 0.17,
-   "deburr_h": 0.35,
-   "total_h": 5.13,
-   "low_h": 2.22,
-   "high_h": 7.44,
+   "run_h": 0.06,
+   "deburr_h": 0.25,
+   "total_h": 4.92,
+   "low_h": 2.01,
+   "high_h": 7.19,
    "split": "in house",
-   "byu_h_split": 5.13,
+   "byu_h_split": 4.92,
+   "seal": false,
+   "large": false,
+   "outside": "",
+   "outside_usd_low": 0,
+   "outside_usd_high": 0,
+   "outside_days": "",
+   "outside_basis": ""
+  },
+  {
+   "pid": "MK-09g",
+   "mk": "MK-09",
+   "name": "Head-plate gussets over the input stack, trapezoids (2)",
+   "state": "S1",
+   "qty": 2,
+   "route": "CNC mill",
+   "stock": "5/16 in. 6061 plate (7.94), 63 x 31 each",
+   "stock_pn": "5/16 in. 6061-T651 plate (PN not read)",
+   "mill_setups": 3,
+   "lathe_setups": 0,
+   "holes": 3,
+   "tapped": 3,
+   "cam_h": 2.34,
+   "setup_h": 2.25,
+   "program_min": 1.3,
+   "freecad_min": 2.2,
+   "machine_min": 2.9,
+   "lathe_min": 0,
+   "manual_min": 0,
+   "run_h": 0.05,
+   "deburr_h": 0.3,
+   "total_h": 4.94,
+   "low_h": 2.05,
+   "high_h": 7.21,
+   "split": "in house",
+   "byu_h_split": 4.94,
    "seal": false,
    "large": false,
    "outside": "",
@@ -1122,7 +1157,7 @@
    "cam_h": 1.82,
    "setup_h": 2.5,
    "program_min": 12.1,
-   "freecad_min": 13.2,
+   "freecad_min": 13.1,
    "machine_min": 13.3,
    "lathe_min": 0,
    "manual_min": 0,
@@ -1144,7 +1179,7 @@
   {
    "pid": "MK-10a",
    "mk": "MK-10",
-   "name": "Beam tube center section, long (box), \u00d895 (124.6 long), split in two half-shells",
+   "name": "Beam tube center section, long (box), \u00d895 (108.9 long), split in two half-shells",
    "state": "S2",
    "qty": 1,
    "route": "saw + lathe + CNC mill + slitting saw",
@@ -1157,7 +1192,7 @@
    "cam_h": 2.82,
    "setup_h": 2.5,
    "program_min": 0.1,
-   "freecad_min": 0.8,
+   "freecad_min": 0.7,
    "machine_min": 1.9,
    "lathe_min": 14.1,
    "manual_min": 45.0,
@@ -1179,7 +1214,7 @@
   {
    "pid": "MK-10b",
    "mk": "MK-10",
-   "name": "Beam tube center section, short (cube), \u00d860 (21.7 long), split in two half-shells",
+   "name": "Beam tube center section, short (cube), \u00d860 (29.4 long), split in two half-shells",
    "state": "FT-1V",
    "qty": 1,
    "route": "saw + lathe + CNC mill + slitting saw",
@@ -1192,7 +1227,7 @@
    "cam_h": 2.82,
    "setup_h": 2.5,
    "program_min": 0.1,
-   "freecad_min": 0.4,
+   "freecad_min": 0.5,
    "machine_min": 1.9,
    "lathe_min": 4.1,
    "manual_min": 35.0,
@@ -1436,18 +1471,18 @@
    "tapped": 16,
    "cam_h": 1.94,
    "setup_h": 2.5,
-   "program_min": 6.2,
-   "freecad_min": 8.0,
-   "machine_min": 9.7,
+   "program_min": 4.6,
+   "freecad_min": 6.0,
+   "machine_min": 8.1,
    "lathe_min": 0,
    "manual_min": 60.0,
-   "run_h": 1.16,
+   "run_h": 1.14,
    "deburr_h": 1.0,
-   "total_h": 6.6,
-   "low_h": 3.53,
-   "high_h": 8.63,
+   "total_h": 6.58,
+   "low_h": 3.5,
+   "high_h": 8.6,
    "split": "in house",
-   "byu_h_split": 6.6,
+   "byu_h_split": 6.58,
    "seal": true,
    "large": true,
    "outside": "",
@@ -1471,18 +1506,18 @@
    "tapped": 4,
    "cam_h": 1.82,
    "setup_h": 2.5,
-   "program_min": 3.8,
-   "freecad_min": 4.8,
-   "machine_min": 4.9,
+   "program_min": 2.9,
+   "freecad_min": 3.8,
+   "machine_min": 4.0,
    "lathe_min": 0,
    "manual_min": 0,
-   "run_h": 0.08,
+   "run_h": 0.07,
    "deburr_h": 1.0,
-   "total_h": 5.4,
-   "low_h": 2.45,
-   "high_h": 6.92,
+   "total_h": 5.39,
+   "low_h": 2.43,
+   "high_h": 6.9,
    "split": "in house",
-   "byu_h_split": 5.4,
+   "byu_h_split": 5.39,
    "seal": true,
    "large": true,
    "outside": "",
@@ -1572,22 +1607,57 @@
    "stock_pn": "6061 bar 1-3/4 x 2-3/4 in. (PN not read)",
    "mill_setups": 4,
    "lathe_setups": 0,
-   "holes": 5,
-   "tapped": 0,
-   "cam_h": 2.98,
+   "holes": 6,
+   "tapped": 1,
+   "cam_h": 2.99,
    "setup_h": 3.0,
    "program_min": 19.9,
-   "freecad_min": 26.0,
-   "machine_min": 20.4,
+   "freecad_min": 26.1,
+   "machine_min": 20.7,
    "lathe_min": 0,
    "manual_min": 10.0,
    "run_h": 0.51,
    "deburr_h": 0.25,
-   "total_h": 6.73,
-   "low_h": 2.79,
-   "high_h": 9.92,
+   "total_h": 6.75,
+   "low_h": 2.8,
+   "high_h": 9.94,
    "split": "in house",
-   "byu_h_split": 6.73,
+   "byu_h_split": 6.75,
+   "seal": false,
+   "large": false,
+   "outside": "",
+   "outside_usd_low": 0,
+   "outside_usd_high": 0,
+   "outside_days": "",
+   "outside_basis": ""
+  },
+  {
+   "pid": "MK-15d",
+   "mk": "MK-15",
+   "name": "AE sensor hold-down (MON5): bent sheet bridge over the sensor",
+   "state": "FT-1",
+   "qty": 1,
+   "route": "sheet: laser-cut and bent (SendCutSend)",
+   "stock": "SendCutSend 5052-H32, 0.080 in.",
+   "stock_pn": "flat pattern out/dxf/MK-15d.dxf",
+   "mill_setups": 0,
+   "lathe_setups": 0,
+   "holes": 0,
+   "tapped": 0,
+   "cam_h": 0.5,
+   "setup_h": 0.0,
+   "program_min": 0,
+   "freecad_min": 0,
+   "machine_min": 0.0,
+   "lathe_min": 0,
+   "manual_min": 0,
+   "run_h": 0.0,
+   "deburr_h": 0.25,
+   "total_h": 0.75,
+   "low_h": 0.75,
+   "high_h": 0.75,
+   "split": "in house",
+   "byu_h_split": 0.75,
    "seal": false,
    "large": false,
    "outside": "",
@@ -1638,8 +1708,8 @@
    "state": "FT-0",
    "qty": 1,
    "route": "buy",
-   "stock": "Ruland MCL-8-A class one-piece clamp collar, 1/2 in. bore (1-1/8 in. OD x 13/32 in.)",
-   "stock_pn": "Ruland MCL-8-A (dimensions as recalled: check Ruland's page; list price not read)",
+   "stock": "Ruland CL-8-A one-piece clamp collar, 2024 aluminum, 1/2 in. bore, 1-1/8 in. OD x 13/32 in., #8-32 clamp screw, 1.281 in. clearance diameter",
+   "stock_pn": "Ruland CL-8-A (distributor listing, Zoro G2321821, read 2026-12-10; Ruland's page returns 403 to the runner; price not recorded)",
    "mill_setups": 0,
    "lathe_setups": 0,
    "holes": 0,
@@ -1772,32 +1842,67 @@
    "outside_basis": ""
   },
   {
-   "pid": "MK-19",
+   "pid": "MK-19b",
    "mk": "MK-19",
-   "name": "Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3)",
+   "name": "Camera port block: \u00d850 flange, \u00d830.5 boss bored \u00d823 along the camera's axis, window seat, SM1 thread for the FESH1000 (2: 33.9 deg box door, 24.8 deg cube)",
    "state": "FT-0",
-   "qty": 3,
-   "route": "CNC mill",
-   "stock": "3/8 in. 6061 plate (9.53) faced to 7.0, 56 x 56 each",
-   "stock_pn": "3/8 in. 6061 plate (PN not read)",
-   "mill_setups": 2,
+   "qty": 2,
+   "route": "lathe + sine plate on the mill",
+   "stock": "6061 round bar 2 in. (50.8), 50 long each",
+   "stock_pn": "6061 round bar 2 in. (PN not read)",
+   "mill_setups": 0,
    "lathe_setups": 0,
-   "holes": 4,
+   "holes": 0,
    "tapped": 0,
-   "cam_h": 1.76,
-   "setup_h": 1.5,
-   "program_min": 17.6,
-   "freecad_min": 22.4,
-   "machine_min": 18.7,
-   "lathe_min": 0,
-   "manual_min": 0,
-   "run_h": 0.31,
-   "deburr_h": 1.1,
-   "total_h": 4.67,
-   "low_h": 2.78,
-   "high_h": 6.25,
+   "cam_h": 0.0,
+   "setup_h": 0.0,
+   "program_min": 0,
+   "freecad_min": 0,
+   "machine_min": 0.0,
+   "lathe_min": 57.8,
+   "manual_min": 80.0,
+   "run_h": 2.3,
+   "deburr_h": 1.05,
+   "total_h": 3.35,
+   "low_h": 3.35,
+   "high_h": 4.5,
    "split": "in house",
-   "byu_h_split": 4.67,
+   "byu_h_split": 3.35,
+   "seal": true,
+   "large": false,
+   "outside": "",
+   "outside_usd_low": 0,
+   "outside_usd_high": 0,
+   "outside_days": "",
+   "outside_basis": ""
+  },
+  {
+   "pid": "MK-21a",
+   "mk": "MK-21",
+   "name": "Light-port block: 46 x 46 x 6 flange, \u00d836 boss bored \u00d822 along the light's axis, window seat, SM1 thread for the FESH1000 and the LED's SM1T2 (2: 15 deg MON2, 30 deg MON3; the box's walls, then the cube's plates)",
+   "state": "FT-0",
+   "qty": 2,
+   "route": "lathe + sine plate on the mill",
+   "stock": "6061 round bar 2.5 in. (63.5), 50 long each",
+   "stock_pn": "6061 round bar 2.5 in. (PN not read)",
+   "mill_setups": 0,
+   "lathe_setups": 0,
+   "holes": 0,
+   "tapped": 0,
+   "cam_h": 0.0,
+   "setup_h": 0.0,
+   "program_min": 0,
+   "freecad_min": 0,
+   "machine_min": 0.0,
+   "lathe_min": 67.7,
+   "manual_min": 80.0,
+   "run_h": 2.46,
+   "deburr_h": 1.05,
+   "total_h": 3.51,
+   "low_h": 3.51,
+   "high_h": 4.74,
+   "split": "in house",
+   "byu_h_split": 3.51,
    "seal": true,
    "large": false,
    "outside": "",
@@ -1844,7 +1949,7 @@
   {
    "pid": "MK-20c",
    "mk": "MK-20",
-   "name": "Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube)",
+   "name": "Scheimpflug wedges, C-mount (3: 1.4 deg T3, 2.9 deg box, 2.5 deg cube)",
    "state": "FT-0",
    "qty": 3,
    "route": "lathe + sine vise",
@@ -1949,30 +2054,30 @@
   {
    "pid": "MK-22b",
    "mk": "MK-22",
-   "name": "Collimator clamp block, hung under the front cross-beam",
+   "name": "Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve",
    "state": "S1",
    "qty": 1,
    "route": "CNC mill + saw slit",
-   "stock": "6061 bar 1 x 3-1/2 in. (25.4 x 88.9) sawn 72 long",
-   "stock_pn": "6061 bar 1 x 3-1/2 in. (PN not read)",
-   "mill_setups": 4,
+   "stock": "6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 mm flange (a 2-1/2 or 3 in. bar no longer covers it)",
+   "stock_pn": "6061 bar 3-1/2 x 3-1/2 in. (PN not read)",
+   "mill_setups": 3,
    "lathe_setups": 0,
-   "holes": 3,
-   "tapped": 0,
-   "cam_h": 2.94,
-   "setup_h": 3.0,
-   "program_min": 14.7,
-   "freecad_min": 18.7,
-   "machine_min": 15.2,
+   "holes": 6,
+   "tapped": 1,
+   "cam_h": 2.39,
+   "setup_h": 2.25,
+   "program_min": 9.8,
+   "freecad_min": 11.4,
+   "machine_min": 10.4,
    "lathe_min": 0,
    "manual_min": 10.0,
-   "run_h": 0.42,
+   "run_h": 0.34,
    "deburr_h": 0.25,
-   "total_h": 6.61,
-   "low_h": 2.7,
-   "high_h": 9.76,
+   "total_h": 5.23,
+   "low_h": 2.29,
+   "high_h": 7.59,
    "split": "in house",
-   "byu_h_split": 6.61,
+   "byu_h_split": 5.23,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2066,18 +2171,18 @@
    "tapped": 1,
    "cam_h": 2.48,
    "setup_h": 2.25,
-   "program_min": 14.6,
-   "freecad_min": 17.2,
-   "machine_min": 15.5,
+   "program_min": 7.3,
+   "freecad_min": 8.6,
+   "machine_min": 8.2,
    "lathe_min": 0,
    "manual_min": 21.0,
-   "run_h": 0.61,
+   "run_h": 0.49,
    "deburr_h": 0.25,
-   "total_h": 5.59,
-   "low_h": 2.56,
-   "high_h": 13.63,
+   "total_h": 5.47,
+   "low_h": 2.44,
+   "high_h": 13.35,
    "split": "in house",
-   "byu_h_split": 5.59,
+   "byu_h_split": 5.47,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2439,11 +2544,11 @@
   {
    "pid": "MK-28d",
    "mk": "MK-28",
-   "name": "T3 hopper arm (55 long)",
+   "name": "T3 hopper arm (54 long)",
    "state": "FT-1T3",
    "qty": 1,
    "route": "CNC mill",
-   "stock": "6061 bar 3/8 x 3/4 in. sawn 59 long",
+   "stock": "6061 bar 3/8 x 3/4 in. sawn 58 long",
    "stock_pn": "6061 bar 3/8 x 3/4 in. (PN not read)",
    "mill_setups": 3,
    "lathe_setups": 0,
@@ -2684,201 +2789,201 @@
  ],
  "by_state": {
   "S1": {
-   "h": 45.94,
-   "low": 19.41,
-   "high": 62.96,
-   "split": 30.31,
-   "prog": 122.8,
-   "cam": 19.64,
-   "n": 10,
+   "h": 49.3,
+   "low": 20.88,
+   "high": 67.77,
+   "split": 33.66,
+   "prog": 116.9,
+   "cam": 21.4,
+   "n": 11,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0,
    "reviewed": {
     "machinist": [
-     27.41,
-     34.95
+     29.35,
+     37.48
     ],
     "student": [
-     32.57,
-     44.08
+     34.93,
+     47.33
     ]
    }
   },
   "S2": {
-   "h": 27.78,
-   "low": 14.92,
-   "high": 43.29,
+   "h": 27.74,
+   "low": 14.88,
+   "high": 43.18,
    "split": 24.52,
-   "prog": 106.0,
+   "prog": 103.4,
    "cam": 12.42,
    "n": 7,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0,
    "reviewed": {
     "machinist": [
-     18.61,
-     23.6
+     18.56,
+     23.54
     ],
     "student": [
-     22.63,
-     30.7
+     22.58,
+     30.65
     ]
    }
   },
   "FT-0": {
-   "h": 58.74,
-   "low": 31.63,
-   "high": 95.46,
-   "split": 58.74,
-   "prog": 72.1,
-   "cam": 24.18,
-   "n": 14,
+   "h": 61.08,
+   "low": 35.84,
+   "high": 98.58,
+   "split": 61.08,
+   "prog": 62.4,
+   "cam": 22.42,
+   "n": 15,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0,
    "reviewed": {
     "machinist": [
-     40.56,
-     53.7
+     46.65,
+     66.32
     ],
     "student": [
-     50.2,
-     71.97
+     58.79,
+     91.6
     ]
    }
   },
   "FT-1": {
-   "h": 32.91,
-   "low": 15.36,
-   "high": 46.47,
-   "split": 27.67,
+   "h": 33.68,
+   "low": 16.12,
+   "high": 47.24,
+   "split": 28.44,
    "prog": 50.5,
-   "cam": 15.17,
-   "n": 9,
+   "cam": 15.68,
+   "n": 10,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0,
    "reviewed": {
     "machinist": [
-     20.64,
-     26.7
+     21.4,
+     27.46
     ],
     "student": [
-     23.97,
-     32.95
+     24.72,
+     33.71
     ]
    }
   },
   "FT-1T3": {
-   "h": 90.0,
-   "low": 44.21,
+   "h": 90.15,
+   "low": 44.36,
    "high": 139.41,
-   "split": 90.0,
-   "prog": 90.8,
+   "split": 90.15,
+   "prog": 99.6,
    "cam": 40.65,
    "n": 22,
    "outside_usd_low": 350.0,
    "outside_usd_high": 1250.0,
    "reviewed": {
     "machinist": [
-     58.68,
-     78.79
+     58.84,
+     78.96
     ],
     "student": [
-     71.72,
-     103.89
+     71.87,
+     104.06
     ]
    }
   },
   "FT-1V": {
-   "h": 62.68,
-   "low": 32.32,
-   "high": 91.26,
-   "split": 57.33,
-   "prog": 92.9,
+   "h": 62.82,
+   "low": 32.43,
+   "high": 91.37,
+   "split": 57.47,
+   "prog": 100.1,
    "cam": 25.27,
    "n": 14,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0,
    "reviewed": {
     "machinist": [
-     43.32,
-     58.3
+     43.45,
+     58.44
     ],
     "student": [
-     53.97,
-     78.83
+     54.1,
+     78.97
     ]
    }
   }
  },
  "cumulative": {
   "S1": {
-   "h": 45.94,
-   "low": 19.41,
-   "high": 62.96,
-   "split": 30.31,
-   "cam": 19.64,
-   "n": 10,
+   "h": 49.3,
+   "low": 20.88,
+   "high": 67.77,
+   "split": 33.66,
+   "cam": 21.4,
+   "n": 11,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "S2": {
-   "h": 73.72,
-   "low": 34.33,
-   "high": 106.25,
-   "split": 54.83,
-   "cam": 32.06,
-   "n": 17,
+   "h": 77.04,
+   "low": 35.76,
+   "high": 110.95,
+   "split": 58.18,
+   "cam": 33.82,
+   "n": 18,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-0": {
-   "h": 132.46,
-   "low": 65.96,
-   "high": 201.71,
-   "split": 113.57,
+   "h": 138.12,
+   "low": 71.6,
+   "high": 209.53,
+   "split": 119.26,
    "cam": 56.24,
-   "n": 31,
+   "n": 33,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-1": {
-   "h": 165.37,
-   "low": 81.32,
-   "high": 248.18,
-   "split": 141.24,
-   "cam": 71.41,
-   "n": 40,
+   "h": 171.8,
+   "low": 87.72,
+   "high": 256.77,
+   "split": 147.7,
+   "cam": 71.92,
+   "n": 43,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-1T3": {
-   "h": 255.37,
-   "low": 125.53,
-   "high": 387.59,
-   "split": 231.24,
-   "cam": 112.06,
-   "n": 62,
+   "h": 261.95,
+   "low": 132.08,
+   "high": 396.18,
+   "split": 237.85,
+   "cam": 112.57,
+   "n": 65,
    "outside_usd_low": 350.0,
    "outside_usd_high": 1250.0
   },
   "FT-1V": {
-   "h": 228.05,
-   "low": 113.64,
-   "high": 339.44,
-   "split": 198.57,
-   "cam": 96.68,
-   "n": 54,
+   "h": 234.62,
+   "low": 120.15,
+   "high": 348.14,
+   "split": 205.17,
+   "cam": 97.19,
+   "n": 57,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   }
  },
  "total": {
-  "h": 318.05,
-  "low": 157.85,
-  "high": 478.85,
-  "split": 288.57,
-  "cam": 137.33,
-  "n": 76,
+  "h": 324.77,
+  "low": 164.51,
+  "high": 487.55,
+  "split": 295.32,
+  "cam": 137.84,
+  "n": 79,
   "outside_usd_low": 350.0,
   "outside_usd_high": 1250.0
  },
@@ -2946,109 +3051,109 @@
   },
   "by_state": {
    "S1": {
-    "machinist_low": 27.41,
-    "machinist_high": 34.95,
-    "student_low": 32.57,
-    "student_high": 44.08,
-    "mill_setups": 22,
+    "machinist_low": 29.35,
+    "machinist_high": 37.48,
+    "student_low": 34.93,
+    "student_high": 47.33,
+    "mill_setups": 24,
     "lathe_setups": 0
    },
    "S2": {
-    "machinist_low": 18.61,
-    "machinist_high": 23.6,
-    "student_low": 22.63,
-    "student_high": 30.7,
+    "machinist_low": 18.56,
+    "machinist_high": 23.54,
+    "student_low": 22.58,
+    "student_high": 30.65,
     "mill_setups": 12,
     "lathe_setups": 2
    },
    "FT-0": {
-    "machinist_low": 40.56,
-    "machinist_high": 53.7,
-    "student_low": 50.2,
-    "student_high": 71.97,
-    "mill_setups": 23,
+    "machinist_low": 46.65,
+    "machinist_high": 66.32,
+    "student_low": 58.79,
+    "student_high": 91.6,
+    "mill_setups": 21,
     "lathe_setups": 13
    },
    "FT-1": {
-    "machinist_low": 20.64,
-    "machinist_high": 26.7,
-    "student_low": 23.97,
-    "student_high": 32.95,
+    "machinist_low": 21.4,
+    "machinist_high": 27.46,
+    "student_low": 24.72,
+    "student_high": 33.71,
     "mill_setups": 17,
     "lathe_setups": 0
    },
    "FT-1T3": {
-    "machinist_low": 58.68,
-    "machinist_high": 78.79,
-    "student_low": 71.72,
-    "student_high": 103.89,
+    "machinist_low": 58.84,
+    "machinist_high": 78.96,
+    "student_low": 71.87,
+    "student_high": 104.06,
     "mill_setups": 40,
     "lathe_setups": 12
    },
    "FT-1V": {
-    "machinist_low": 43.32,
-    "machinist_high": 58.3,
-    "student_low": 53.97,
-    "student_high": 78.83,
+    "machinist_low": 43.45,
+    "machinist_high": 58.44,
+    "student_low": 54.1,
+    "student_high": 78.97,
     "mill_setups": 24,
     "lathe_setups": 6
    }
   },
   "cumulative": {
    "S1": {
-    "machinist_low": 27.41,
-    "machinist_high": 34.95,
-    "student_low": 32.57,
-    "student_high": 44.08,
-    "mill_setups": 22,
+    "machinist_low": 29.35,
+    "machinist_high": 37.48,
+    "student_low": 34.93,
+    "student_high": 47.33,
+    "mill_setups": 24,
     "lathe_setups": 0
    },
    "S2": {
-    "machinist_low": 46.02,
-    "machinist_high": 58.55,
-    "student_low": 55.2,
-    "student_high": 74.77,
-    "mill_setups": 34,
+    "machinist_low": 47.92,
+    "machinist_high": 61.03,
+    "student_low": 57.51,
+    "student_high": 77.98,
+    "mill_setups": 36,
     "lathe_setups": 2
    },
    "FT-0": {
-    "machinist_low": 86.58,
-    "machinist_high": 112.25,
-    "student_low": 105.4,
-    "student_high": 146.74,
+    "machinist_low": 94.57,
+    "machinist_high": 127.35,
+    "student_low": 116.31,
+    "student_high": 169.58,
     "mill_setups": 57,
     "lathe_setups": 15
    },
    "FT-1": {
-    "machinist_low": 107.23,
-    "machinist_high": 138.95,
-    "student_low": 129.37,
-    "student_high": 179.69,
+    "machinist_low": 115.97,
+    "machinist_high": 154.81,
+    "student_low": 141.03,
+    "student_high": 203.28,
     "mill_setups": 74,
     "lathe_setups": 15
    },
    "FT-1T3": {
-    "machinist_low": 165.9,
-    "machinist_high": 217.74,
-    "student_low": 201.09,
-    "student_high": 283.58,
+    "machinist_low": 174.81,
+    "machinist_high": 233.76,
+    "student_low": 212.9,
+    "student_high": 307.34,
     "mill_setups": 114,
     "lathe_setups": 27
    },
    "FT-1V": {
-    "machinist_low": 150.55,
-    "machinist_high": 197.25,
-    "student_low": 183.34,
-    "student_high": 258.52,
+    "machinist_low": 159.42,
+    "machinist_high": 213.25,
+    "student_low": 195.13,
+    "student_high": 282.26,
     "mill_setups": 98,
     "lathe_setups": 21
    }
   },
   "total": {
-   "machinist_low": 209.22,
-   "machinist_high": 276.04,
-   "student_low": 255.06,
-   "student_high": 362.41,
+   "machinist_low": 218.25,
+   "machinist_high": 292.2,
+   "student_low": 267.0,
+   "student_high": 386.31,
    "mill_setups": 138,
    "lathe_setups": 33
   },
@@ -3105,12 +3210,12 @@
    },
    "MK-02d": {
     "machinist": [
-     1.74,
-     1.94
+     1.69,
+     1.89
     ],
     "student": [
-     2.09,
-     2.44
+     2.04,
+     2.39
     ]
    },
    "MK-02e": {
@@ -3195,12 +3300,12 @@
    },
    "MK-04": {
     "machinist": [
-     3.96,
-     5.12
+     3.93,
+     5.09
     ],
     "student": [
-     4.88,
-     6.75
+     4.85,
+     6.72
     ]
    },
    "MK-05": {
@@ -3215,32 +3320,32 @@
    },
    "MK-06a": {
     "machinist": [
-     4.12,
-     5.7
+     4.29,
+     5.89
     ],
     "student": [
-     5.25,
-     7.93
+     5.42,
+     8.12
     ]
    },
    "MK-06b": {
     "machinist": [
-     4.12,
-     5.7
+     4.29,
+     5.89
     ],
     "student": [
-     5.25,
-     7.93
+     5.42,
+     8.12
     ]
    },
    "MK-06c": {
     "machinist": [
-     4.35,
-     6.13
+     4.64,
+     6.44
     ],
     "student": [
-     5.55,
-     8.56
+     5.84,
+     8.87
     ]
    },
    "MK-06d": {
@@ -3325,12 +3430,12 @@
    },
    "MK-09a": {
     "machinist": [
-     3.74,
-     4.81
+     3.79,
+     4.85
     ],
     "student": [
-     4.44,
-     6.06
+     4.49,
+     6.1
     ]
    },
    "MK-09c": {
@@ -3355,12 +3460,22 @@
    },
    "MK-09e": {
     "machinist": [
-     3.06,
-     4.1
+     2.84,
+     3.87
     ],
     "student": [
-     3.62,
-     5.15
+     3.36,
+     4.87
+    ]
+   },
+   "MK-09g": {
+    "machinist": [
+     2.88,
+     3.91
+    ],
+    "student": [
+     3.42,
+     4.93
     ]
    },
    "MK-09f": {
@@ -3455,22 +3570,22 @@
    },
    "MK-13": {
     "machinist": [
-     5.03,
-     7.14
+     5.0,
+     7.11
     ],
     "student": [
-     6.43,
-     10.01
+     6.4,
+     9.98
     ]
    },
    "MK-14": {
     "machinist": [
-     3.44,
-     4.05
+     3.42,
+     4.03
     ],
     "student": [
-     4.31,
-     5.42
+     4.3,
+     5.4
     ]
    },
    "MK-15a": {
@@ -3501,6 +3616,16 @@
     "student": [
      4.77,
      7.3
+    ]
+   },
+   "MK-15d": {
+    "machinist": [
+     0.75,
+     0.75
+    ],
+    "student": [
+     0.75,
+     0.75
     ]
    },
    "MK-16": {
@@ -3553,14 +3678,24 @@
      0.85
     ]
    },
-   "MK-19": {
+   "MK-19b": {
     "machinist": [
-     3.29,
-     3.91
+     4.5,
+     7.94
     ],
     "student": [
-     4.02,
-     5.09
+     6.07,
+     11.91
+    ]
+   },
+   "MK-21a": {
+    "machinist": [
+     4.74,
+     8.44
+    ],
+    "student": [
+     6.4,
+     12.65
     ]
    },
    "MK-20a": {
@@ -3605,12 +3740,12 @@
    },
    "MK-22b": {
     "machinist": [
-     3.98,
-     5.7
+     3.21,
+     4.5
     ],
     "student": [
-     4.68,
-     7.2
+     3.83,
+     5.75
     ]
    },
    "MK-24": {
@@ -3635,12 +3770,12 @@
    },
    "MK-25": {
     "machinist": [
-     3.58,
-     5.15
+     3.45,
+     5.01
     ],
     "student": [
-     4.29,
-     6.68
+     4.16,
+     6.54
     ]
    },
    "MK-26": {

@@ -1,0 +1,584 @@
+{
+ "camera": [
+  {
+   "state": "FT-0",
+   "bed": "d40",
+   "lens": "SC0123",
+   "f_mm": 16.0,
+   "tilt_deg": 35.6,
+   "port_tilt_deg": 36.6,
+   "off_port_axis_deg": 2.51,
+   "pupil_above_port_mm": 39.5,
+   "pupil_d_f2_8_mm": 5.71,
+   "field": "the \u00d838 plate edge",
+   "apertures": [
+    {
+     "aperture": "door bore \u00d828, inner face",
+     "radius_mm": 14.0,
+     "worst_margin_mm": 6.77,
+     "worst_point": [
+      16.5,
+      9.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "door bore \u00d828, outer face",
+     "radius_mm": 14.0,
+     "worst_margin_mm": 8.3,
+     "worst_point": [
+      17.9,
+      6.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "MK-19b bore \u00d823, on the face",
+     "radius_mm": 11.5,
+     "worst_margin_mm": 5.8,
+     "worst_point": [
+      9.5,
+      -16.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "MK-19b bore \u00d823, at the seat floor",
+     "radius_mm": 11.5,
+     "worst_margin_mm": 6.16,
+     "worst_point": [
+      -9.5,
+      16.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "FESH1000 clear aperture \u00d821.1, front",
+     "radius_mm": 10.55,
+     "worst_margin_mm": 5.33,
+     "worst_point": [
+      -6.5,
+      17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "FESH1000 clear aperture \u00d821.1, back",
+     "radius_mm": 10.55,
+     "worst_margin_mm": 5.43,
+     "worst_point": [
+      -6.5,
+      17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "SM1RR bore \u00d822.9",
+     "radius_mm": 11.45,
+     "worst_margin_mm": 6.38,
+     "worst_point": [
+      -6.5,
+      17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "lens front aperture \u00d830",
+     "radius_mm": 15.0,
+     "worst_margin_mm": 10.99,
+     "worst_point": [
+      6.5,
+      -17.9
+     ],
+     "vignetted": false
+    }
+   ]
+  },
+  {
+   "state": "FT-1",
+   "bed": "t3",
+   "lens": "M0814-MP2",
+   "f_mm": 8.0,
+   "tilt_deg": 36.6,
+   "port_tilt_deg": 36.6,
+   "off_port_axis_deg": 0.0,
+   "pupil_above_port_mm": 34.1,
+   "pupil_d_f2_8_mm": 2.86,
+   "field": "the blanks' 104 x 45 outline",
+   "apertures": [
+    {
+     "aperture": "door bore \u00d828, inner face",
+     "radius_mm": 14.0,
+     "worst_margin_mm": 2.06,
+     "worst_point": [
+      52.0,
+      31.0
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "door bore \u00d828, outer face",
+     "radius_mm": 14.0,
+     "worst_margin_mm": 4.05,
+     "worst_point": [
+      -52.0,
+      -14.0
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "MK-19b bore \u00d823, on the face",
+     "radius_mm": 11.5,
+     "worst_margin_mm": 2.08,
+     "worst_point": [
+      -52.0,
+      31.0
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "MK-19b bore \u00d823, at the seat floor",
+     "radius_mm": 11.5,
+     "worst_margin_mm": 4.24,
+     "worst_point": [
+      -52.0,
+      31.0
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "FESH1000 clear aperture \u00d821.1, front",
+     "radius_mm": 10.55,
+     "worst_margin_mm": 4.32,
+     "worst_point": [
+      -52.0,
+      31.0
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "FESH1000 clear aperture \u00d821.1, back",
+     "radius_mm": 10.55,
+     "worst_margin_mm": 5.22,
+     "worst_point": [
+      -52.0,
+      31.0
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "SM1RR bore \u00d822.9",
+     "radius_mm": 11.45,
+     "worst_margin_mm": 6.64,
+     "worst_point": [
+      -52.0,
+      31.0
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "lens front aperture \u00d821.5",
+     "radius_mm": 10.75,
+     "worst_margin_mm": 6.37,
+     "worst_point": [
+      -52.0,
+      31.0
+     ],
+     "vignetted": false
+    }
+   ]
+  },
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "lens": "SC0123",
+   "f_mm": 16.0,
+   "tilt_deg": 35.6,
+   "port_tilt_deg": 36.6,
+   "off_port_axis_deg": 2.51,
+   "pupil_above_port_mm": 39.5,
+   "pupil_d_f2_8_mm": 5.71,
+   "field": "the \u00d838 plate edge",
+   "apertures": [
+    {
+     "aperture": "door bore \u00d828, inner face",
+     "radius_mm": 14.0,
+     "worst_margin_mm": 6.77,
+     "worst_point": [
+      16.5,
+      9.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "door bore \u00d828, outer face",
+     "radius_mm": 14.0,
+     "worst_margin_mm": 8.3,
+     "worst_point": [
+      17.9,
+      6.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "MK-19b bore \u00d823, on the face",
+     "radius_mm": 11.5,
+     "worst_margin_mm": 5.8,
+     "worst_point": [
+      9.5,
+      -16.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "MK-19b bore \u00d823, at the seat floor",
+     "radius_mm": 11.5,
+     "worst_margin_mm": 6.16,
+     "worst_point": [
+      -9.5,
+      16.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "FESH1000 clear aperture \u00d821.1, front",
+     "radius_mm": 10.55,
+     "worst_margin_mm": 5.33,
+     "worst_point": [
+      -6.5,
+      17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "FESH1000 clear aperture \u00d821.1, back",
+     "radius_mm": 10.55,
+     "worst_margin_mm": 5.43,
+     "worst_point": [
+      -6.5,
+      17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "SM1RR bore \u00d822.9",
+     "radius_mm": 11.45,
+     "worst_margin_mm": 6.38,
+     "worst_point": [
+      -6.5,
+      17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "lens front aperture \u00d830",
+     "radius_mm": 15.0,
+     "worst_margin_mm": 10.99,
+     "worst_point": [
+      6.5,
+      -17.9
+     ],
+     "vignetted": false
+    }
+   ]
+  },
+  {
+   "state": "FT-1V",
+   "bed": "d40",
+   "lens": "M2514-MP2",
+   "f_mm": 25.0,
+   "tilt_deg": 24.1,
+   "port_tilt_deg": 24.1,
+   "off_port_axis_deg": 0.0,
+   "pupil_above_port_mm": 34.6,
+   "pupil_d_f2_8_mm": 8.93,
+   "field": "the \u00d838 plate edge",
+   "apertures": [
+    {
+     "aperture": "top plate's tilted bore \u00d826, inner face",
+     "radius_mm": 13.0,
+     "worst_margin_mm": 5.72,
+     "worst_point": [
+      -9.5,
+      16.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "top plate's tilted bore \u00d826, outer face",
+     "radius_mm": 13.0,
+     "worst_margin_mm": 6.91,
+     "worst_point": [
+      -9.5,
+      16.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "MK-19b bore \u00d823, on the face",
+     "radius_mm": 11.5,
+     "worst_margin_mm": 5.41,
+     "worst_point": [
+      -9.5,
+      16.5
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "MK-19b bore \u00d823, at the seat floor",
+     "radius_mm": 11.5,
+     "worst_margin_mm": 5.75,
+     "worst_point": [
+      6.5,
+      -17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "FESH1000 clear aperture \u00d821.1, front",
+     "radius_mm": 10.55,
+     "worst_margin_mm": 4.99,
+     "worst_point": [
+      6.5,
+      -17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "FESH1000 clear aperture \u00d821.1, back",
+     "radius_mm": 10.55,
+     "worst_margin_mm": 5.16,
+     "worst_point": [
+      6.5,
+      -17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "SM1RR bore \u00d822.9",
+     "radius_mm": 11.45,
+     "worst_margin_mm": 6.15,
+     "worst_point": [
+      6.5,
+      -17.9
+     ],
+     "vignetted": false
+    },
+    {
+     "aperture": "lens front aperture \u00d817.8",
+     "radius_mm": 8.9,
+     "worst_margin_mm": 3.68,
+     "worst_point": [
+      6.5,
+      -17.9
+     ],
+     "vignetted": false
+    }
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "state": "FT-0",
+   "light": "MON2",
+   "elevation_deg": 15.0,
+   "field": "the \u00d838 plate edge",
+   "emitter_to_field_center_mm": 271.8,
+   "as_drawn": {
+    "what": "MCWHL7 on an SM1T2 in MK-21a, no condenser",
+    "cone_half_angle_deg": 26.4,
+    "field_reached_pct": 100.0,
+    "points_cut_by": {}
+   },
+   "before": {
+    "what": "ACL2520U collimating the LED in an SM1L10: a \u00d822 beam",
+    "field_reached_pct": 38.9
+   }
+  },
+  {
+   "state": "FT-0",
+   "light": "MON3",
+   "elevation_deg": 30.0,
+   "field": "the \u00d838 plate edge",
+   "emitter_to_field_center_mm": 161.3,
+   "as_drawn": {
+    "what": "MCWHL7 on an SM1T2 in MK-21a, no condenser",
+    "cone_half_angle_deg": 26.4,
+    "field_reached_pct": 100.0,
+    "points_cut_by": {}
+   },
+   "before": {
+    "what": "ACL2520U collimating the LED in an SM1L10: a \u00d822 beam",
+    "field_reached_pct": 22.2
+   }
+  },
+  {
+   "state": "FT-1",
+   "light": "MON2",
+   "elevation_deg": 15.0,
+   "field": "the blanks' 104 x 45 outline",
+   "emitter_to_field_center_mm": 271.9,
+   "as_drawn": {
+    "what": "MCWHL7 on an SM1T2 in MK-21a, no condenser",
+    "cone_half_angle_deg": 26.4,
+    "field_reached_pct": 100.0,
+    "points_cut_by": {}
+   },
+   "before": {
+    "what": "ACL2520U collimating the LED in an SM1L10: a \u00d822 beam",
+    "field_reached_pct": 0.0
+   }
+  },
+  {
+   "state": "FT-1",
+   "light": "MON3",
+   "elevation_deg": 30.0,
+   "field": "the blanks' 104 x 45 outline",
+   "emitter_to_field_center_mm": 168.7,
+   "as_drawn": {
+    "what": "MCWHL7 on an SM1T2 in MK-21a, no condenser",
+    "cone_half_angle_deg": 26.4,
+    "field_reached_pct": 71.4,
+    "points_cut_by": {
+     "MK-21a bore \u00d822, on the wall's face": 8,
+     "box wall's \u00d828 hole, inner face": 4
+    }
+   },
+   "before": {
+    "what": "ACL2520U collimating the LED in an SM1L10: a \u00d822 beam",
+    "field_reached_pct": 3.6
+   }
+  },
+  {
+   "state": "FT-1",
+   "light": "MON2",
+   "elevation_deg": 15.0,
+   "field": "the \u00d838 plate edge",
+   "emitter_to_field_center_mm": 271.8,
+   "as_drawn": {
+    "what": "MCWHL7 on an SM1T2 in MK-21a, no condenser",
+    "cone_half_angle_deg": 26.4,
+    "field_reached_pct": 100.0,
+    "points_cut_by": {}
+   },
+   "before": {
+    "what": "ACL2520U collimating the LED in an SM1L10: a \u00d822 beam",
+    "field_reached_pct": 38.9
+   }
+  },
+  {
+   "state": "FT-1",
+   "light": "MON3",
+   "elevation_deg": 30.0,
+   "field": "the \u00d838 plate edge",
+   "emitter_to_field_center_mm": 161.3,
+   "as_drawn": {
+    "what": "MCWHL7 on an SM1T2 in MK-21a, no condenser",
+    "cone_half_angle_deg": 26.4,
+    "field_reached_pct": 100.0,
+    "points_cut_by": {}
+   },
+   "before": {
+    "what": "ACL2520U collimating the LED in an SM1L10: a \u00d822 beam",
+    "field_reached_pct": 22.2
+   }
+  },
+  {
+   "state": "FT-1V",
+   "light": "MON2",
+   "elevation_deg": 15.0,
+   "field": "the \u00d838 plate edge",
+   "emitter_to_field_center_mm": 235.0,
+   "as_drawn": {
+    "what": "MCWHL7 on an SM1T2 in MK-21a, no condenser",
+    "cone_half_angle_deg": 26.4,
+    "field_reached_pct": 100.0,
+    "points_cut_by": {}
+   },
+   "before": {
+    "what": "ACL2520U collimating the LED in an SM1L10: a \u00d822 beam",
+    "field_reached_pct": 38.9
+   }
+  },
+  {
+   "state": "FT-1V",
+   "light": "MON3",
+   "elevation_deg": 30.0,
+   "field": "the \u00d838 plate edge",
+   "emitter_to_field_center_mm": 179.0,
+   "as_drawn": {
+    "what": "MCWHL7 on an SM1T2 in MK-21a, no condenser",
+    "cone_half_angle_deg": 26.4,
+    "field_reached_pct": 100.0,
+    "points_cut_by": {}
+   },
+   "before": {
+    "what": "ACL2520U collimating the LED in an SM1L10: a \u00d822 beam",
+    "field_reached_pct": 22.2
+   }
+  }
+ ],
+ "photodiode": {
+  "field_on_plate_mm": 2.54,
+  "field_note": "\u00d8500 \u00b5m pinhole at the AC254-050-B's focus, through the LINOS f-theta (EFL 254.4) for a collimated return",
+  "dichroic_clear_ellipse_mm": [
+   22.9,
+   16.2
+  ],
+  "laser_beam_d_mm": 5.0,
+  "beam_margin_mm": 4.3,
+  "filters": "FESH1000 and FBH700-40 in the collimated return, ahead of the doublet (normal incidence)",
+  "pinhole_foil_to_die_mm": 2.69,
+  "die_mm": 3.6,
+  "spots": [
+   {
+    "return_beam": "the return as wide as 1.5 x the laser beam",
+    "d_mm": 7.5,
+    "cone_half_angle_deg": 4.3,
+    "spot_on_die_mm": 0.9,
+    "fits_die": true
+   },
+   {
+    "return_beam": "the filters' clear aperture (\u00d821.1)",
+    "d_mm": 21.1,
+    "cone_half_angle_deg": 11.9,
+    "spot_on_die_mm": 1.64,
+    "fits_die": true
+   },
+   {
+    "return_beam": "the doublet's full \u00d825.4 (f/2)",
+    "d_mm": 25.4,
+    "cone_half_angle_deg": 14.3,
+    "spot_on_die_mm": 1.87,
+    "fits_die": true
+   }
+  ],
+  "before": {
+   "what": "this branch's first draw (3f8aefc): the P500K in the ST1XY-S, the PDA36A2 behind a 4 mm stub that is not a real part, the filters in the f/2 cone after the doublet, the focus on the mount's face (the foil is 0.65 in)",
+   "foil_to_die_mm": 7.21,
+   "spot_on_die_f2_mm": 4.16
+  },
+  "stations_mm": {
+   "z_tube": [
+    8.0,
+    46.1
+   ],
+   "z_filters_start": 9.3,
+   "z_doublet": [
+    22.39,
+    31.69
+   ],
+   "z_translator": 49.0,
+   "z_carriage_face": 68.88,
+   "z_coupler": [
+    64.94,
+    77.64
+   ],
+   "z_coupler_in_carriage": 3.94,
+   "z_pinhole": 78.29,
+   "z_detector": 80.98,
+   "foil_to_detector": 2.69,
+   "z_end": 102.66
+  }
+ }
+}

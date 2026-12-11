@@ -3,8 +3,11 @@
   python -m ftctl simulate --layers 20                 # simulated build of the first 20 layers of the scan program
   python -m ftctl simulate --height 2 --no-vent        # a 2 mm build, left hot under argon at the end
   python -m ftctl simulate --layers 20 --fault o2_leak@layer5
+  python -m ftctl simulate --layers 5 --state FT-1 --bed t3   # the T3 bed's field, parks and pulse
   python -m ftctl info                                 # the scan program's layers and planned list times
   python -m ftctl interlock                            # exhaustive check of the hard-wired safety chain model
+  python -m ftctl envelope --signer "NAME" --out env.json   # a starting closed-loop envelope: the recipe +- 10 %
+  python -m ftctl simulate --layers 20 --envelope env.json  # the recipe checked against it before every layer
 
 Run from desktop-lpbf/fast-track/control (or put that folder on PYTHONPATH).
 """
@@ -48,7 +51,8 @@ def load_program(arg):
 
 
 def cmd_simulate(a):
-    cfg = Config()
+    cfg = Config().for_state(a.state, a.bed)
+    print(f"scan field {cfg.scan_field.describe()}; vibrator pulse {cfg.motion.dose_s} s")
     if a.no_vent:
         cfg.vent_after_build = False
     prog = load_program(a.program)
@@ -60,7 +64,14 @@ def cmd_simulate(a):
     m = make_sim_machine(cfg, clock, prog.timing(), seed=a.seed)
     out = pathlib.Path(a.out)
     log = BuildLog(out, clock, a.name)
-    sup = Supervisor(m, cfg, prog, log, clock)
+    env = None
+    if a.envelope_sha256 and not a.envelope:
+        sys.exit("--envelope-sha256 needs --envelope")
+    if a.envelope:
+        from .envelope import Envelope
+        env = Envelope.load(a.envelope, expect_sha256=a.envelope_sha256)
+        print(f"envelope {a.envelope}: sha256 {env.digest()}, signed by {env.signer}")
+    sup = Supervisor(m, cfg, prog, log, clock, envelope=env, mode=a.mode)
     for spec in a.fault or []:
         name, _, when = spec.partition("@")
         desc, fn = FAULTS[name]
@@ -75,6 +86,20 @@ def cmd_simulate(a):
     summ["wall_clock_s"] = round(wall, 2)
     print(json.dumps(summ, indent=1, default=str))
     return 0 if summ["result"] == "complete" else 2
+
+
+def cmd_envelope(a):
+    """A starting envelope from the recipe (each part's power and speed +- margin, per kind), for a person to edit
+    and sign: a signer is required, and the file carries its sha256."""
+    from .envelope import from_program
+    prog = load_program(a.program)
+    env = from_program(prog, margin=a.margin, actions=tuple(a.actions.split(",")) if a.actions else (),
+                       max_extra_dwell_s=a.max_dwell, max_mode=a.max_mode, signer=a.signer,
+                       signed_utc=time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()))
+    h = env.save(a.out)
+    print(f"wrote {a.out}: {len(env.regions)} regions, actions {list(env.actions)}, mode <= {env.max_mode}, "
+          f"signed by {env.signer}, sha256 {h}")
+    return 0
 
 
 def cmd_info(a):
@@ -123,6 +148,9 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("simulate")
     s.add_argument("--layers", type=int, default=20)
+    s.add_argument("--state", default="FT-1", choices=("S2", "FT-0", "FT-1", "FT-1V"),
+                   help="sets the scan field (and FT-1V's stage); the recipe must lie inside it")
+    s.add_argument("--bed", default=None, choices=("t3", "d40", "d25"), help="FT-1's bed (default d40)")
     s.add_argument("--height", type=float, default=0.0, help="build height in mm (overrides --layers)")
     s.add_argument("--program", default=None, help="NPZ path, or 'synthetic'; default: the process worker's file")
     s.add_argument("--out", default="/tmp/ft-control/sim")
@@ -133,7 +161,21 @@ def main(argv=None):
     s.add_argument("--no-finish", action="store_true", help="stop hot under argon after the last layer")
     s.add_argument("--no-vent", action="store_true")
     s.add_argument("--fault", action="append", help=f"NAME@T or NAME@layerK; names: {', '.join(FAULTS)}")
+    s.add_argument("--envelope", default=None, help="a signed envelope (JSON): the recipe is checked against it")
+    s.add_argument("--envelope-sha256", default=None,
+                   help="the envelope's sha256 as the signer recorded it elsewhere; a file that differs is refused")
+    s.add_argument("--mode", type=int, default=0, choices=(0, 1, 2),
+                   help="closed-loop mode 0-2 (needs --envelope; no planner here)")
     s.set_defaults(fn=cmd_simulate)
+    e = sub.add_parser("envelope", help="write a starting closed-loop envelope from the recipe")
+    e.add_argument("--program", default=None)
+    e.add_argument("--signer", required=True, help="the person who sets the envelope")
+    e.add_argument("--margin", type=float, default=0.10, help="power and speed bands: the recipe +- this fraction")
+    e.add_argument("--actions", default="", help="comma list of power,speed,remelt,dwell,respread,skip_part")
+    e.add_argument("--max-dwell", type=float, default=0.0, help="the longest extra dwell a planner may add, s")
+    e.add_argument("--max-mode", type=int, default=0, choices=(0, 1, 2, 3))
+    e.add_argument("--out", default="envelope.json")
+    e.set_defaults(fn=cmd_envelope)
     i = sub.add_parser("info")
     i.add_argument("--program", default=None)
     i.add_argument("--layers", type=int, default=5)

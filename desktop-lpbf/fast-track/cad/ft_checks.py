@@ -17,11 +17,14 @@
 7. Gas: the enclosure's gas volume measured from the model, the purge it implies, and the air temperature rise.
 
 Run:  python desktop-lpbf/fast-track/cad/ft_checks.py     # writes out/checks.json and out/checks.md
+      python desktop-lpbf/fast-track/cad/ft_checks.py FT-1V && python desktop-lpbf/fast-track/cad/ft_checks.py merge
+                                                          # one state again (#363), into the full run's outputs
 """
 from __future__ import annotations
 
 import itertools
 import json
+import os
 import math
 import pathlib
 import sys
@@ -34,6 +37,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ft_model as M  # noqa: E402
 import ft_vendor as VEN  # noqa: E402
+import gv_checks as GVC  # noqa: E402  (#351: on the path from ft_model; bend radius and wrench clearance)
 
 OUT = HERE / "out"
 VOL_TOL = 0.5      # mm3
@@ -59,9 +63,9 @@ JOINTS = [
     ("Far-side support angle brackets", "Head far-side support plate", "bolted"),
     ("Far-side support angle brackets", "Gantry cross-beam", "bolted"),
     ("Gantry uprights", "T-slot base", "uprights stand on the support rail"),
-    ("Process fibre", "Fibre bend restrictor", "fibre in its bend restrictor"),
-    ("Fibre bend restrictor", "IPG YLR", "restrictor on the laser's front panel"),
-    ("Process fibre", "Collimator", "fibre connector in the collimator"),
+    ("Process fiber", "Fiber bend restrictor", "fiber in its bend restrictor"),
+    ("Fiber bend restrictor", "IPG YLR", "restrictor on the laser's rear connector strip"),
+    ("Process fiber", "Collimator", "fiber connector in the collimator"),
     ("Collimator", "input-mirror block", "collimator in the block's input port"),
     ("input turret", "hurrySCAN 25", "turret on the entrance face"),
     ("input turret", "input-mirror block", "block on the turret"),
@@ -71,7 +75,7 @@ JOINTS = [
     ("Scan-head flange plate", "hurrySCAN 25", "flange on the entrance face"),
     ("Flange-to-beam angle brackets", "Scan-head flange plate", "bolted"),
     ("Flange-to-beam angle brackets", "Gantry cross-beam", "bolted"),
-    ("Head cables", "hurrySCAN 25", "plugs on the side face"),
+    ("Head cables", "hurrySCAN 25", "plugs on the entrance face"),
     ("Argon feed tube", "Slot nozzle", "tube fitting in the nozzle's feed boss"),
     ("Argon feed tube", "Saginaw", "bulkhead fitting through the box wall"),
     ("Exhaust hose", "Saginaw", "bulkhead fitting through the box wall"),
@@ -105,7 +109,6 @@ JOINTS = [
     ("Heater and TC cable", "Lead terminal block", "cable plugged in"),
     ("Lead terminal block", "Rod-end block", "terminal block screwed on"),
     ("Lead terminal block", "FT-0 lead terminal bracket", "terminal block screwed on"),
-    ("Dump water lines", "Water-cooled beam dump", "hose on the dump"),
     ("Dump water lines", "Saginaw", "lines through a cable gland"),
     ("KF-25 pump hose", "KF-25 ports", "hose on the pump port"),
     ("KF-25 pump hose", "Rotary-vane pump", "hose on the pump inlet"),
@@ -157,6 +160,7 @@ JOINTS = [
     ("Window-stack screws", "Window retaining flange", "screws"),
     ("Beam tube centre section", "Window retaining flange", "section sits on the flange"),
     ("Beam tube centre section", "Beam-tube lens collar", "section in the collar's socket"),
+    ("LINOS label", "lens collar", "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"),
     ("Beam-tube lens collar", "LINOS", "collar clamped on the lens"),
     ("Beam-tube interlock", "Beam-tube lens collar", "switch on the collar"),
     ("Cover-slide drop tube", "Cube top plate", "tube bolted under the plate"),
@@ -169,7 +173,61 @@ JOINTS = [
     ("X-LSM carriage", "Zaber X-LSM", "the stage's own carriage"),
     ("Carriage bracket and arm", "X-LSM carriage", "bracket bolted on the carriage"),
     ("Head cables and hoses", "hurrySCAN", "plugs"),
-]
+    # #348: the laser source and beam path as reconstructed (vendor/laser-optics)
+    ("hurrySCAN sockets", "SCANLAB hurrySCAN 25", "sockets on the entrance face"),
+    ("hurrySCAN push-ins", "SCANLAB hurrySCAN 25", "push-ins in the face opposite the objective"),
+    ("hurrySCAN labels", "SCANLAB hurrySCAN 25", "labels on the housing"),
+    ("hurrySCAN labels", "hurrySCAN sockets", "socket names next to the sockets"),
+    ("Keep-out: the head's mating plugs", "hurrySCAN", "plugs and tubes on the head's sockets and push-ins"),
+    ("Keep-out: the head's mating plugs", "Head cables", "the cables leave the plugs"),
+    ("Keep-out: the laser's mating plugs", "IPG YLR", "plugs on the strip's sockets, hoses on the water fittings"),
+    ("IPG labels", "IPG YLR", "labels on the chassis"),
+    ("LINOS label", "LINOS", "label on the lens"),
+    ("hurrySCAN input-mirror mount", "input-mirror block", "kinematic mount on the block's chamfer"),
+    ("hurrySCAN input plate", "input-mirror block", "plate screwed to the block's flat"),
+    ("hurrySCAN input plate", "input turret", "plate and gusset on the base plate"),
+    ("Collimator adapter", "hurrySCAN input plate", "adapter on the plate's 4 x M4 round the port"),
+    ("Collimator (IPG", "Collimator adapter", "collimator clamped in the adapter's sleeve"),
+    ("Collimator strain relief", "Collimator (IPG", "boot on the collimator's tail"),
+    ("Dump stand", "Water-cooled beam dump", "dump on its stand (M6)"),
+    ("Dump stand", "Deck plate", "stand on the deck"),
+    ("Dump banjos", "Water-cooled beam dump", "banjo bolts, spacers and washers in the dump's M8 x 1.25 ports"),
+    ("Dump water lines", "Dump banjos", "hoses on the banjos' barbs"),
+    ("Flowmeter", "Dump water lines", "flowmeter in the return line"),
+    ("Thermocouple tees", "Dump water lines", "tees in the lines"),
+    # #350: the enclosure-frame subsystem's real parts (vendor/enclosure-frame)
+    ("Quarter-turn latch", "Quarter-turn latch", "the cam on the latch's shaft"),
+    ("Poured-in-place door gasket", "Saginaw", "the bead pressed on the collar's rolled edge, as Saginaw's STEP has it"),
+    ("Concealed hinges", "Concealed hinges", "L-pins and screws in the hinges"),
+    ("Lid interlock", "Lid interlock", "the key in its switch's head"),
+    ("Door interlock", "Door interlock", "the key in its switch's head"),
+    ("Bracket screws", "Drop-in T-nuts", "screws threaded into the T-nuts"),
+    ("Brace pivot screws", "Brace pivot T-nuts", "screws threaded into the T-nuts"),
+    ("Fan strip screws", "Fan strip T-nuts", "screws threaded into the T-nuts"),
+    ("Front knee brace screws", "Front knee brace T-nuts", "screws threaded into the T-nuts"),
+    ("Fan strip screws", "Fan strip on", "M4 threaded into the strip"),
+    ("Brace pivot screws", "Gantry braces", "M8 into the braces' end taps (80/20 30-7059)"),
+    ("Front-post foot screws", "Gantry uprights", "M12 into the post's end tap"),
+    ("Front-post foot screws", "Bench top", "#10 wood screws into the bench"),
+    ("Front-post foot screws", "T-slot base", "M6 into the rail's T-nuts"),
+    ("Front-post feet", "Gantry uprights", "post on its foot"),
+    ("Front-post feet", "T-slot base", "foot bolted to the front base rail"),
+    ("Cube O-rings", "Cube ", "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"),
+    ("Cube O-rings", "Ideal Vacuum 12", "pressed into the frame's lead-in"),
+    ("Door hinge screws", "Cube ", "screws in the plates' 1/4-20 taps"),
+    ("Door hinge screws", "Door hinges", "screws through the leaves"),
+    ("Door quick knobs", "Door quick-knob studs", "the star on its stud"),
+    ("Door quick-knob studs", "Ideal Vacuum 12", "studs in the frame's taps"),
+    ("Cube plate screws", "Ideal Vacuum 12", "screws in the frame's taps"),
+    ("KF-25 bulkhead U-clamps", "Cube ", "#10 screws in the plate's taps"),
+    ("KF-25 bulkhead U-clamps", "KF-25 ports", "the clamp on the flange"),
+    ("KF-25 ports", "Cube ", "the centering ring on the port's face"),
+    ("Box mounting screws", "Saginaw", "through the back's mounting holes"),
+    ("Box mounting screws", "T-slot base", "M6 into the support rails' T-nuts"),
+    ("Fiber supports: M6 button heads", "Fiber supports: 13117 T-nuts", "screws threaded into the T-nuts"),
+] + __import__("mp_model").JOINTS          # #349: the stages', piston's and recoater's real parts (vendor/motion-powder)
+JOINTS += M.GV.JOINTS       # #351: the gas, vacuum and O2 parts' threads, stubs, KF joints and bodies (gv_model.py)
+JOINTS += __import__("ft_doser").JOINTS   # #363: the doser line's own contacts (FT-1's planned upgrade, build(doser=True))
 
 
 def joint(a, b):
@@ -177,6 +235,9 @@ def joint(a, b):
         if (x in a and y in b) or (x in b and y in a):
             return why
     return None
+
+
+joint = __import__("ft_electrical").with_joints(joint)   # #352: a bought part's own bodies and its designed contacts
 
 
 def bb_overlap(a, b, pad=0.0):
@@ -210,7 +271,8 @@ def interference(parts):
     return clashes, contacts
 
 
-BEAM_OK = ("Window, ", "Cover slide", "LINOS", "Camera port window")
+BEAM_OK = ("Window, ", "Cover slide", "LINOS", "Camera port window",
+           "Water-cooled beam dump")           # #348: S2's beam stop, from the maker's CAD (Ø80 x 140, aperture up)
 
 
 def beam_check(state, parts, bed=None):
@@ -234,10 +296,9 @@ def beam_check(state, parts, bed=None):
     return hits, near
 
 
-def aperture_check(state, bed=None):
-    """Clear radius left round the scanned-beam envelope (M.beam_need_r: the Ø40 cone, or for the T3 plate the lofted
-    rectangle over the three blanks) at each aperture of the window stack and the beam tube, at the CAD's pivot and at
-    the ends of the process worker's range (296-439 mm above the focus)."""
+def aperture_rows(state):
+    """The round apertures on the beam path below the head: (name, height above the bed, center (x, y), clear radius).
+    #348 adds the LINOS lens's own: its Ø70 entrance (datasheet) and the Ø104 ring round its protective glass."""
     L = M.levels(state)
     dz = L["dz"]
     wx, wy = M.window_centre(state)
@@ -270,11 +331,32 @@ def aperture_check(state, bed=None):
                 (f"beam tube upper spigot (Ø{2 * min(sp_in, W3['collar_ir']):g})",
                  L["lens_bot"] - 10 - W3["spigot"][1] - dz, (tx, ty), min(sp_in, W3["collar_ir"])),
                 (f"lens collar floor ring (Ø{2 * W3['collar_ir']:g})", L["lens_bot"] - 10 - dz, (tx, ty), W3["collar_ir"]))
+        if state == "S2":       # #348: the dump's Ø66.3 aperture (EKSMA 990-0820 on its 28 mm stand, MK-31), on the axis
+            E = M.LO.EKS
+            rows += ((f"dump aperture (Ø{E['ap']:g}, EKSMA 990-0820)", L["deck_top"] + E["stand"][1] + E["stand"][2] + E["L"] - dz,
+                      (0.0, 0.0), E["ap"] / 2),)
+    Ln, ax = M.LO.LIN, P["axis_off"]
+    rows += ((f"LINOS exit: ring round the protective glass (Ø{Ln['ring_ap']:g})", L["lens_bot"] - dz, ax, Ln["ring_ap"] / 2),
+             (f"LINOS entrance: clear aperture (Ø{Ln['ap']:g}, datasheet)", L["lens_top"] + Ln["nose"] - dz, ax, Ln["ap"] / 2))
+    return rows
+
+
+PIVOTS = (("cad", None), ("pivot_296", 296.0), ("pivot_439", 439.0))   # the CAD's and the process worker's range
+
+
+def aperture_check(state, bed=None):
+    """Clear radius left round the scanned-beam envelope (M.beam_need_r: the Ø40 cone, or for the T3 plate the lofted
+    rectangle over the three blanks) at each aperture of the window stack, the beam tube and the lens, at the CAD's
+    pivot and at the ends of the process worker's range (296-439 mm above the focus); a pivot below an aperture (inside
+    or under the lens) is skipped for it."""
     out = {}
     piv0 = P["pivot"]
-    for name, z, c, r_open in rows:
+    for name, z, c, r_open in aperture_rows(state):
         need = {}
-        for lab, piv in (("cad", piv0), ("pivot_296", 296.0), ("pivot_439", 439.0)):
+        for lab, piv in PIVOTS:
+            piv = piv0 if piv is None else piv
+            if piv <= z + 1.0:
+                continue
             P["pivot"] = piv
             try:
                 need[lab] = M.beam_need_r(state, z, c, bed)
@@ -283,6 +365,51 @@ def aperture_check(state, bed=None):
         out[name] = dict(height_above_bed_mm=round(z, 1), opening_r_mm=r_open, need_r_mm=round(need["cad"], 2),
                          margin_mm=round(r_open - need["cad"], 2),
                          margin_over_pivot_range_mm=round(r_open - max(need.values()), 2))
+    return out
+
+
+def field_limits(state, bed=None):
+    """#348 (E4): the largest round scan field, centered on the bed's field, that each aperture passes, at the CAD's
+    pivot and over the process worker's range (pivots below the aperture skipped). Chief rays from the pivot on the lens
+    axis to the field's edge, plus the converging beam's half-width, the glass below counted at t/n (M.air_height).
+    The smallest is the field to set as the scan card's limit; the beds need Ø40, or the T3 blanks' 104 x 45 mm
+    (Ø113 round their center)."""
+    fr = M.field_rect(state, bed)
+    fc = (0.0, 0.0) if fr is None else ((fr[0] + fr[1]) / 2, (fr[2] + fr[3]) / 2)
+    need_d = P["field_d"] if fr is None else 2 * math.hypot((fr[1] - fr[0]) / 2, (fr[3] - fr[2]) / 2)
+    ax, ay = P["axis_off"]
+    out = {}
+    for name, z, c, r_open in aperture_rows(state):
+        h = M.air_height(state, z)
+        w = P["beam_clip_w"] * P["beam_d"] / 2 * h / P["efl"] + 0.1
+        lim = {}
+        for lab, piv in PIVOTS:
+            piv = P["pivot"] if piv is None else piv
+            if piv <= z + 1.0:
+                continue
+            f = h / piv
+            off = math.hypot(fc[0] + (ax - fc[0]) * f - c[0], fc[1] + (ay - fc[1]) * f - c[1])
+            lim[lab] = 2 * (r_open - w - off) / (1 - f)
+        out[name] = dict(height_above_bed_mm=round(z, 1), opening_d_mm=round(2 * r_open, 1),
+                         field_d_max_mm=round(lim["cad"], 1), field_d_max_over_pivot_range_mm=round(min(lim.values()), 1),
+                         bed_field_d_mm=round(need_d, 1))
+    return out
+
+
+FIBER_R_MIN = (100.0, 200.0)   # #348: IPG YLR-Series user guide P21-010078 p. 92: unstressed, stressed (mm)
+
+
+def fiber_check():
+    """#348: the process fiber's route in each state built so far (ft_model.FIBER): length, bends, and its smallest
+    bend radius against IPG's minimum (100 mm laid without tension, 200 mm under tension)."""
+    out = {}
+    for st, f in M.FIBER.items():
+        r = f["min_R"]
+        out[st] = dict(length_mm=f["length_mm"], n_bends=len(f["bends"]), min_R_mm=r,
+                       bends=[(round(b_["R"], 1), round(b_["deg"], 1)) for b_ in f["bends"]],
+                       ok_unstressed=bool(r >= FIBER_R_MIN[0]), ok_stressed=bool(r >= FIBER_R_MIN[1]),
+                       start=f["start"], end=f["end"], spare_at_5m_mm=f.get("spare_at_5m_mm"),
+                       high_run_above_bench_mm=f.get("high_run_above_bench_mm"))
     return out
 
 
@@ -454,7 +581,7 @@ def mesh_sweeps(state):
     half = rc["travel"] / 2
     ref = M.build(state, hx=rc["x0"], pz=0.0)
     statics = [p for p in ref if p.group != "recoater"]
-    movers = [p for p in ref if p.group == "recoater"]
+    movers = [p for p in ref if p.group == "recoater" and "rolling loop" not in p.name]   # #349: not rigid
     poses = [(dx, np.eye(3), np.array([dx, 0.0, 0.0])) for dx in np.arange(-half, half + 1e-6, 2.5)]
     skip_r = lambda m, s: ("cord" in m.name and ("Well block" in s.name or "Substrate" in s.name))  # noqa: E731
     rows, hits = fcl_sweep(statics, movers, poses, "recoater", skip_r)
@@ -492,7 +619,13 @@ def tube_removal(state="FT-1", travel=60.0, step=2.0):
         vec = np.array([1.0, 0.0, 0.0]) if ax == "x" else np.array([0.0, 1.0, 0.0])
         poses = [(d, np.eye(3), sgn * d * vec) for d in np.arange(0.0, travel + 1e-6, step)]
         rows, hits = fcl_sweep(statics, [mover], poses, "tube")
+        hb = half.BoundingBox()
+        width = hb.xlen if ax == "x" else hb.ylen
+        first = min(h["pose"] for h in hits) if hits else None
+        free = travel if first is None else max(0.0, first - step)
         out[lab] = dict(poses=len(poses), travel_mm=travel, n_contacts=len(hits), contacts=hits[:6],
+                        first_contact_at_mm=first, free_mm=round(free, 1), half_width_mm=round(width, 1),
+                        clear=bool(free >= width + 5.0),     # slid past its own width: off the bore and the collar
                         nearest=[{k: v for k, v in r.items() if k != "sweep"} for r in rows[:4]])
     out["section_length_mm"] = round(bb.zlen, 1)
     return out
@@ -590,7 +723,8 @@ def bed_swap(beds=("t3", "d40", "d25"), step=2.0):
        lifted straight up until the rod's end is 2 mm over the block top (the pigtail's wires follow it up through the
        gland, as in the FT-1 -> FT-1V steps);
     2. with the hopper set off its carriage (it swaps with the bed) and the feed tube and exhaust branches undone at the
-       nozzle and the collector: the block with its nozzle, collector, heaters and TC lifted 60 mm, moved forward
+       nozzle and the collector (on the T3 block, the exhaust lines' SS-810-6-6 reducing unions taken off the
+       collector's port stubs, #363: the merged model's stubs sit inside them): the block with its nozzle, collector, heaters and TC lifted 60 mm, moved forward
        (-y) until its front is 10 mm off the box's front wall, then lifted until its underside clears the box's rim
        by 5 mm. Its leads are unplugged at the wall and travel with it. The Ø25 sleeve is screwed under the Ø40 block,
        so it comes out with that block. Putting a bed in is the same path backward."""
@@ -612,12 +746,14 @@ def bed_swap(beds=("t3", "d40", "d25"), step=2.0):
             bb = bb.add(p.shape.BoundingBox())
         body = [p for p in rest if p.name.startswith("Saginaw") and p.name.endswith("(body)")][0]
         y_in = body.shape.BoundingBox().ymin + VEN.SAG["t"]             # the front wall's inner face
-        y_open = y_in + VEN.SAG["lip"]                                  # the rim's lip: the opening's front edge
+        y_open = (body.shape.BoundingBox().ymin                         # the door opening's front edge: the real
+                  + (M.EFS.S["W"] - M.EFS.S["open"][0]) / 2)            # box's 241.3 mm collar (#350), not the old 22 mm lip
         fwd = max(0.0, math.floor((bb.ymin - (y_open + 5.0)) / step) * step)
         up1 = 60.0
         up2 = math.ceil((L["rim"] + 5.0 - (bb.zmin + up1)) / step) * step
         legs = [("z", up1)] + ([("y", -fwd)] if fwd > 0 else []) + [("z", up2)]
-        skip_b = ("Bench top", "Surface thermocouples", "Well-block heater and TC leads")
+        skip_b = ("Bench top", "Surface thermocouples", "Well-block heater and TC leads",
+                  "Exhaust line, right: SS-810-6-6", "Exhaust line, left: SS-810-6-6")   # the unions come off the stubs
         r_bk = _swap_leg(rest, blk, legs, f"{bed} block", skip_b, step)
         r_bk2 = _swap_leg(rest, blk, legs, f"{bed} block, holder off", skip_b + ("Cover-slide holder", "Cover slide"),
                           step)
@@ -683,7 +819,7 @@ def sight_lines(state, bed=None):
     zb = L["dz"]
     tr = travel_needed(state, bed)
     cam = M.camera_geometry(state, bed)
-    pupil = tuple(cam["W"][i] + 30.0 * cam["u"][i] for i in range(3))   # lens front ~30 mm along the axis
+    pupil = tuple(cam["W"][i] + cam.get("pupil_s", 30.0) * cam["u"][i] for i in range(3))   # the lens's entrance pupil
     lights = M.light_geometry(state)
     t3 = M.bed_of(state, bed) == "t3"
     pts = [(x, y, zb) for (x, y) in (_rect_points(*M.field_rect(state, bed)) if t3 else _plate_points())]
@@ -696,7 +832,7 @@ def sight_lines(state, bed=None):
         f_cam, _ = _visible(mesh, pts, pupil)
         row = dict(camera_sees_pct=round(100 * f_cam, 1))
         for k, lg in lights.items():
-            src = tuple(lg["port_in"][i] + 30.0 * lg["u"][i] for i in range(3))
+            src = lg.get("src") or tuple(lg["port_in"][i] + 30.0 * lg["u"][i] for i in range(3))
             f, _ = _visible(mesh, pts, src)
             row[f"{k}_lights_pct"] = round(100 * f, 1)
         out[f"hopper at the {park} (hx {hx:.1f})"] = row
@@ -737,7 +873,8 @@ def fit_checks():
     x150 = M.RC150["x0"]
     out = dict(deck_box_mm=(round(dx1 - dx0, 1), P["deck"][1]), deck_cube_mm=P["deck"],
                box_inside_mm=[round(v, 1) for v in P["box_in"]],
-               box_door_opening_mm_est=[round(v, 1) for v in VEN.saginaw_16el1208sslp()["opening"]],
+               box_door_opening_mm=[M.EFS.S["open"][1], M.EFS.S["open"][0]],   # x, y: the collar's inside (#350,
+               box_door_opening_old_est_mm=[round(v, 1) for v in VEN.saginaw_16el1208sslp()["opening"]],   # Saginaw's STEP)
                box_deck_to_walls_mm=[round(dx0 - (xc - bx / 2), 1), round((xc + bx / 2) - dx1, 1),
                                      round((P["box_in"][1] - P["deck"][1]) / 2, 1)],
                x_lsm150b_inside_box_deck_mm=[round(x150 + ext150[0] - dx0, 1), round(dx1 - (x150 + ext150[1]), 1)],
@@ -745,6 +882,11 @@ def fit_checks():
                deck_through_opening_margin_mm=round(P["cube_open"] - max(P["deck"]), 1),
                cube_opening_needed_mm=round(max(P["deck"]) + 2.0, 1),
                lesker_bx1212s_inside_mm=304.8, deck_in_lesker_margin_mm=round((304.8 - max(P["deck"])) / 2, 1))
+    ow, ol = M.EFS.S["open"]                     # #350: the box's deck through the door's collar (y across 241.3)
+    out["box_deck_flat_through_door"] = (dx1 - dx0) <= ol - 2.0 and P["deck"][1] <= ow - 2.0
+    out["box_deck_over_door_width_mm"] = round(P["deck"][1] - ow, 1)
+    out["box_deck_tilt_to_pass_deg"] = next((a_ for a_ in range(91) if P["deck"][1] * math.cos(math.radians(a_))
+                                             + P["deck_t"] * math.sin(math.radians(a_)) <= ow - 2.0), None)
     stages = {"X-LSM150B-E03 (FT-1)": ext150[1] - ext150[0], "X-LSM100B-E03 (FT-1V)": ext[1] - ext[0],
               "X-LSQ075B-E01 (rejected)": VEN.LSQ["X-LSQ075B-E01"][0],
               "X-LSQ150B-E01 (rejected)": VEN.LSQ["X-LSQ150B-E01"][0]}
@@ -865,16 +1007,68 @@ def md_table(rows):
             + "".join("| " + " | ".join(str(r[c]) for c in cols) + " |\n" for r in rows))
 
 
+PARTIAL = os.environ.get("FT_CHECKS_PARTIAL", "checks-partial.json")   # #364: one file per lane
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     t0 = time.time()
     only = sys.argv[1:]
+    if only == ["fit"]:                         # the fit table into an existing full run's outputs (#350)
+        res = json.loads((OUT / "checks.json").read_text())
+        res["fit"] = fit_checks()
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"updated the fit table in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
     if only == ["bedswap"]:                     # add the bed swap to an existing full run's outputs
         res = json.loads((OUT / "checks.json").read_text())
         res["bed_swap"] = bed_swap()
         (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
         write_md(res)
         print(f"added the bed swap to out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
+    if only == ["swaps"]:                       # #363: redo the bed swap and the tube removal into a full run's outputs
+        res = json.loads((OUT / "checks.json").read_text())
+        res["bed_swap"] = bed_swap()
+        res["tube_removal"] = {st: tube_removal(st) for st in ("FT-1", "FT-1V")}
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"redid the bed swap and the tube removal in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
+    if only[:1] == ["merge"]:                   # #363: a partial run's states (python ft_checks.py FT-1V) into the full run
+        res = json.loads((OUT / "checks.json").read_text())   # #364: merge [file ...]: several lanes' partial files
+        for fn in (only[1:] or [PARTIAL]):
+            part = json.loads((OUT / fn).read_text())
+            for k, v in part["states"].items():
+                res["states"].setdefault(k, {}).update(v)
+            for k, v in part.get("gas_vacuum", {}).items():
+                res.setdefault("gas_vacuum", {})[k] = v
+            for k, v in part.get("fiber", {}).items():   # #363: the process fiber's route in each state the partial built
+                res.setdefault("fiber", {})[k] = v
+            res.setdefault("merged", []).append(dict(file=fn, states=list(part["states"]), at=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
+                                                     runtime_s=part.get("runtime_s")))
+            print(f"merged {', '.join(part['states'])} from out/{fn} into out/checks.json, out/checks.md")
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        return
+    if only == ["tail"]:                        # #364: the full run's sweeps and tables, into an existing full run's
+        res = json.loads((OUT / "checks.json").read_text())   # outputs, while the states run in other lanes
+        gas = {}
+        for st in ("FT-0", "FT-1", "FT-1V"):
+            gas[st] = inside_volume(st, M.build(st))
+        res["gantry"] = P["gantry"]
+        _tail(res, gas, t0)
+        return
+    if only == ["apertures"]:                   # #348: redo the apertures and field limits (they need no parts)
+        res = json.loads((OUT / "checks.json").read_text())
+        for st, bed in (("S2", None), ("FT-1", None), ("FT-1V", None), ("FT-1", "d40")):
+            k = st if bed is None else f"{st} (bed {bed})"
+            res["states"][k]["apertures"] = aperture_check(st, bed)
+            res["states"][k]["field_limits"] = field_limits(st, bed)
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"redid the apertures and field limits in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
         return
     res = dict(gantry=P["gantry"], states={})
     gas = {}
@@ -889,17 +1083,29 @@ def main():
         hits, near = beam_check(st, parts, bed) if st != "S1" else ([], [])
         res["states"][key] = dict(n_parts=len(parts), clashes=clashes, contacts=contacts, beam_hits=hits,
                                   beam_nearest=near[:8])
+        if M.GV.LAST and pist == "zaber":            # #351: the gas and vacuum lines drawn in this build
+            res.setdefault("gas_vacuum", {})[key] = GVC.check(parts, list(M.GV.LAST))
         if st in ("FT-0", "FT-1", "FT-1V") and pist == "zaber" and bed is None:
             gas[st] = inside_volume(st, parts)
         print(f"{key}: {len(parts)} parts, {len(clashes)} clashes, {len(contacts)} designed contacts, "
               f"{len(hits)} beam hits ({time.time() - t0:.0f} s)", flush=True)
+    res["fiber"] = fiber_check()
+    print("fiber", {k: (v["length_mm"], v["min_R_mm"]) for k, v in res["fiber"].items()}, flush=True)
     if only:
         res["runtime_s"] = round(time.time() - t0)
-        (OUT / "checks-partial.json").write_text(json.dumps(res, indent=1, default=str))
+        (OUT / PARTIAL).write_text(json.dumps(res, indent=1, default=str))
         return
+    _tail(res, gas, t0)
+
+
+def _tail(res, gas, t0):
+    """The full run after its states: apertures and field limits, the sweeps, the swaps and the tables; writes
+    out/checks.json and out/checks.md (#364: split out so that `python ft_checks.py tail` can run it on its own)."""
     for st in ("S2", "FT-1", "FT-1V"):
         res["states"][st]["apertures"] = aperture_check(st)
+        res["states"][st]["field_limits"] = field_limits(st)
     res["states"]["FT-1 (bed d40)"]["apertures"] = aperture_check("FT-1", "d40")
+    res["states"]["FT-1 (bed d40)"]["field_limits"] = field_limits("FT-1", "d40")
     for st in ("FT-1", "FT-1V"):
         c, g = recoater_sweep(st)
         res["states"][st]["recoater_clashes"] = c
@@ -945,8 +1151,11 @@ def write_md(res):
           f"Generated from `ft_model.py` with the gantry `P['gantry'] = \"{g}\"`"
           + (" (the g3 frame: the head's far face held from both cross-beams, the default since round 3, 2026-11-28)."
              if g.endswith("_g3") else "."),
-          "The stages are drawn from Zaber's and Thorlabs' STEP files, the box,",
-          "head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); other bought parts are",
+          "The stages are drawn from Zaber's and Thorlabs' STEP files, the head and lens from their makers' drawings",
+          "(`ft_vendor.py`, `out/vendor-verify.json`); the laser, fiber, collimator, the head's connectors and input stack,",
+          "the lens and the dump from drawings, datasheets and the sellers' photos (`vendor/laser-optics/lo_parts.py`, #348);",
+          "the box, the cube, the T-slot frame and the interlocks from their makers' STEP files and drawings",
+          "(`vendor/enclosure-frame/`, #350); each subsystem's grades are in its `FIDELITY.md`; other bought parts are",
           "envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check the maker's drawing'.", ""]
     md += ["## 1. Interference and the beam, by state", "",
            "| State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |",
@@ -970,6 +1179,33 @@ def write_md(res):
         for k, v in res["states"][st]["apertures"].items():
             rows.append(dict(state=st, element=k, **v))
     md += [md_table(rows)]
+    fl = [dict(state=st, element=k, **v) for st in ("S2", "FT-1", "FT-1 (bed d40)", "FT-1V")
+          for k, v in res["states"][st].get("field_limits", {}).items()]
+    if fl:
+        lim = {}
+        for r in fl:
+            lim[r["state"]] = min(lim.get(r["state"], 1e9), r["field_d_max_over_pivot_range_mm"])
+        md += ["", "**The scan field each aperture passes** (#348): the largest round field, centered on the bed's field, "
+               "whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an "
+               "opening skipped). The smallest in each state is the field to set as the scan card's limit: "
+               + "; ".join(f"{k} Ø{v:g}" for k, v in lim.items())
+               + ". Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their "
+               "center), it still passes as the rectangle it is (the aperture table above), so its limit there is that "
+               "rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would "
+               "put the beam on the window stack and the tube.", "", md_table(fl)]
+    if res.get("fiber"):
+        md += ["", f"**Process fiber** (#348): routed from the laser's rear strip to the collimator; IPG's minimum bend "
+               f"radius is {FIBER_R_MIN[0]:g} mm laid without tension and {FIBER_R_MIN[1]:g} mm under tension "
+               "(user guide P21-010078 p. 92):", "",
+               md_table([dict(state=k, length_mm=v["length_mm"], bends=" ".join(f"R{r:g}/{d:g}°" for r, d in v["bends"]),
+                              min_R_mm=v["min_R_mm"], unstressed_ok=v["ok_unstressed"], stressed_ok=v["ok_stressed"],
+                              spare_at_5m_mm=v.get("spare_at_5m_mm"),
+                              high_run_above_bench_mm=v.get("high_run_above_bench_mm"))
+                         for k, v in res["fiber"].items()]), "",
+               "The fiber's supports are drawn (#363 integration, parts.csv L12; `lo_parts.fiber_supports`): an 80/20 "
+               "30-3030 mast on the bench top right of the laser, a boom along the high run and a drop beside the riser, "
+               "with cushioned loop clamps on the riser (3) and the run (2). The spare is wound slack on a reel on the "
+               "mast (inside R 162). See `vendor/laser-optics/out/keepouts.md` for the room behind the bench.", ""]
     md += ["## 2. Recoater and piston travel", "", "Hopper parks and the travel it needs (cassette frame, mm):", "",
            md_table([dict(case=k, **v) for k, v in res["travel"].items()])]
     for st in ("FT-1", "FT-1 (bed d40)", "FT-1 (bed d25)", "FT-1V"):
@@ -998,7 +1234,7 @@ def write_md(res):
                    md_table([{k: v for k, v in r.items() if k != "sweep"} for r in m[g]["nearest"][:6]])]
     for key, lab in (("door", "with the layer camera on its post"), ("door_no_camera", "with the camera unclipped")):
         d = res[key]
-        md += [f"**Box door (FT-1) opened about its hinges, {lab}** (axis est. at y {d['hinge_axis_y']}, "
+        md += [f"**Box door (FT-1) opened about its hinges, {lab}** (the concealed hinges' L-pins, from Saginaw's STEP: y {d['hinge_axis_y']}, "
                f"z {d['hinge_axis_z']}; the beam tube's centre section off): free to **{d['last_free_deg']} deg**, the "
                f"front edge then {d['front_edge_rise_mm']} mm up.", ""]
         if d["first_contact"]:
@@ -1006,9 +1242,14 @@ def write_md(res):
                    md_table([{k: v for k, v in c.items()} for c in d["first_contact"]["contacts"]])]
     tr = res["tube_removal"]
     md += ["**Beam tube's centre section, the two half-shells slid straight out sideways with no lift** (python-fcl, "
-           "2 mm steps over 60 mm (a half-shell is 30 mm wide) against every fixed part; both locating spigots are inside "
-           "the bore, and the window-stack screws are countersunk flush):", "",
-           md_table([dict(state=st, half_shell=h, contacts=v[h]["n_contacts"], section_length_mm=v["section_length_mm"],
+           "2 mm steps over 60 mm against every fixed part; both locating spigots are inside the bore, and the "
+           "window-stack screws are countersunk flush). A half-shell is free to come away once it has slid its own "
+           "width plus 5 mm (off the bore and the lens collar): `free_mm` is how far it slides before its first "
+           "contact, `clear` says whether that is enough:", "",
+           md_table([dict(state=st, half_shell=h, contacts=v[h]["n_contacts"], free_mm=v[h].get("free_mm"),
+                          half_width_mm=v[h].get("half_width_mm"), clear=v[h].get("clear"),
+                          first_contact=(v[h]["contacts"][0]["part"].split(" (")[0] if v[h]["contacts"] else ""),
+                          section_length_mm=v["section_length_mm"],
                           nearest=", ".join(f"{n['part'].split(' (')[0]} {n['min_dist_mm']}" for n in v[h]["nearest"][:3]))
                      for st, v in tr.items() for h in v if h.endswith("half-shell")])]
     md += ["**Taking the box off the frame (FT-1 -> FT-1V)**, numbers from the model (plate at the top of its stroke):", "",
@@ -1066,6 +1307,7 @@ def write_md(res):
                               clashes=v["clashes"], beam_hits=v["beam_hits"])
                          for k, v in lf.items() if isinstance(v, dict)]),
                f"Hose into the pump inlet: {lf.get('hose_into_pump_inlet_mm')} mm.", ""]
+    md += GVC.md_section(res.get("gas_vacuum", {}))       # #351
     md += [f"Run time {res['runtime_s']} s."]
     (OUT / "checks.md").write_text("\n".join(md) + "\n")
 
@@ -1165,27 +1407,32 @@ def front_gap_access(state="FT-0", pitches=(0.0, 30.0, 45.0), dx=4.0, dz=2.0, y0
     return out
 
 
-def cube_door_swing(state="FT-1V", max_deg=90, step=1.0):
-    """FT-1V: the cube's front plate (its door, hinge kit along x at its bottom, as drawn) and the MON3 light on it
-    rotated forward and down about the hinge's axis; the first angle at which they touch a fixed part outside the
-    cube (python-fcl), and what."""
+def cube_door_swing(state="FT-1V", max_deg=120, step=1.0):
+    """FT-1V: the cube's door (#350: hinged on its left edge by two P106868, a vertical pin) swung open with its knobs
+    (undone, studs out) and what rides on it; the first angle at which they touch anything outside the cube
+    (python-fcl), and what. vendor/enclosure-frame/ef_checks.py has the same sweep with the key's exit angle."""
     parts = M.build(state)
-    hb = [p for p in parts if p.name.startswith("Door hinges")][0].shape.BoundingBox()
-    y_h, z_h = (hb.ymin + hb.ymax) / 2, (hb.zmin + hb.zmax) / 2
-    door = [p for p in parts if p.name.startswith(("Cube front plate", "Raking light from -y", "Light port ring and window (MK-21, MON3)"))]
-    statics = [p for p in parts if p not in door and not p.name.startswith(("Ideal Vacuum", "Cube ", "Door hinges", "Door interlock", "Bench top",
-                                                                             "Surface thermocouples"))]
-    pivot = np.array([0.0, y_h, z_h])
+    xc, yc = P["deck_c"]
+    H = P["cube_frame"] / 2
+    px, py = xc - H - 6.35, yc - H - 6.35                   # EFP.door_open's pin
+    door = [p for p in parts if p.name.startswith(("Cube front plate", "Door quick knobs", "Door interlock key",
+                                                   "Raking light from -y", "Light port ring and window (MK-21, MON3)"))]
+    statics = [p for p in parts if p not in door and not p.name.startswith(
+        ("Ideal Vacuum 12", "Door hinges", "Door hinge screws", "Door quick-knob studs", "Cube O-rings", "Bench top",
+         "Surface thermocouples"))]
+    pivot = np.array([px, py, 0.0])
     poses = []
     for k in range(0, int(max_deg / step) + 1):
-        R = _rot_x(math.radians(k * step))                      # the top goes forward (-y) and down
+        a = -math.radians(k * step)                         # the free (right) edge comes out toward -y
+        R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]], float)
         poses.append((k * step, R, pivot - R @ pivot))
-    rows, hits = fcl_sweep(statics, door, poses, "cube door")
+    skip = lambda m, s_: m.name.startswith("Door interlock key") and s_.name.startswith("Door interlock:")  # noqa: E731
+    rows, hits = fcl_sweep(statics, door, poses, "cube door", skip=skip)
     first = None
     if hits:
         a0 = min(h["pose"] for h in hits)
         first = dict(angle_deg=float(a0), contacts=[h for h in hits if h["pose"] == a0][:6])
-    return dict(hinge_axis_y=round(y_h, 1), hinge_axis_z=round(z_h, 1), first_contact=first,
+    return dict(hinge_axis_x=round(px, 1), hinge_axis_y=round(py, 1), axis="z", first_contact=first,
                 last_free_deg=(first["angle_deg"] - step) if first else max_deg)
 
 

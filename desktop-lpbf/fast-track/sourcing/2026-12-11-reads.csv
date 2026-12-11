@@ -1,0 +1,342 @@
+read_utc,site,url,title,status,note
+2026-12-11T15:31:47Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:31:51Z,www.google.com,https://www.google.com/search?q=%22YLR-500-SM%22+used,"""YLR-500-SM"" used - Google Search",ok,"google: ""YLR-500-SM"" used"
+2026-12-11T15:32:09Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T15:32:13Z,www.bing.com,https://www.bing.com/search?q=%22YLR-500-SM%22+used,"""YLR-500-SM"" used - Search",ok,"bing: ""YLR-500-SM"" used"
+2026-12-11T15:32:15Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:32:20Z,www.google.com,https://www.google.com/search?q=IPG+400W+single+mode+fiber+laser+for+sale,IPG 400W single mode fiber laser for sale - Google Search,ok,google: IPG 400W single mode fiber laser for sale
+2026-12-11T15:33:05Z,www.ebay.com,https://www.ebay.com/itm/287712672728,Error Page | eBay,ok,part-L1
+2026-12-11T15:33:12Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:33:13Z,www.edmundoptics.com,https://www.edmundoptics.com/,Optics Manufacturer & Supplier | Imaging Lens & Laser Optics Manufacturer | Edmund Optics,ok,part-L8
+2026-12-11T15:33:16Z,www.google.com,https://www.google.com/search?q=%22YLR-400%22+laser+LabX,"""YLR-400"" laser LabX - Google Search",ok,"google: ""YLR-400"" laser LabX"
+2026-12-11T15:33:23Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:33:25Z,www.edmundoptics.co.uk,https://www.edmundoptics.co.uk/p/100mm-dia-5mm-thick-nir-ii-10-fused-silica-window/55525/,"100mm Dia., 5mm Thick, NIR II λ/10 Fused Silica Window",ok,part-L8b
+2026-12-11T15:33:27Z,www.google.com,https://www.google.com/search?q=SPI+redPOWER+400W+used,SPI redPOWER 400W used - Google Search,ok,google: SPI redPOWER 400W used
+2026-12-11T15:33:32Z,www.ebay.com,https://www.ebay.com/itm/257041174571,Error Page | eBay,ok,part-L1b
+2026-12-11T15:33:33Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:33:38Z,www.google.com,https://www.google.com/search?q=%22YLR-400-SM%22+for+sale,"""YLR-400-SM"" for sale - Google Search",ok,"google: ""YLR-400-SM"" for sale"
+2026-12-11T15:33:40Z,eksmaoptics.com,https://eksmaoptics.com/optical-systems/beam-dumps/water-cooled-beam-dump-990-0820/,Water-Cooled Laser Beam Dump | Eksma Optics,ok,part-L9
+2026-12-11T15:33:45Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:33:49Z,www.google.com,https://www.google.com/search?q=%22YLR-500-SM%22+for+sale,"""YLR-500-SM"" for sale - Google Search",ok,"google: ""YLR-500-SM"" for sale"
+2026-12-11T15:33:50Z,digilent.com,https://digilent.com/shop/mcc-134-thermocouple-measurement-daq-hat-for-raspberry-pi/,MCC 134: Thermocouple Measurement DAQ HAT for Raspberry Pi® - Digilent,ok,part-C3
+2026-12-11T15:33:55Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:33:57Z,www.ebay.com,https://www.ebay.com/itm/287696901872,Error Page | eBay,ok,part-L2
+2026-12-11T15:34:00Z,www.google.com,https://www.google.com/search?q=nLIGHT+500W+single+mode+fiber+laser+used,nLIGHT 500W single mode fiber laser used - Google Search,ok,google: nLIGHT 500W single mode fiber laser used
+2026-12-11T15:34:04Z,www.digikey.com,https://www.digikey.com/en/products/result,Just a moment...,botcheck,Just a moment...
+2026-12-11T15:34:06Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:34:11Z,www.google.com,https://www.google.com/search?q=%22redPOWER%22+500W+fiber+laser+for+sale,"""redPOWER"" 500W fiber laser for sale - Google Search",ok,"google: ""redPOWER"" 500W fiber laser for sale"
+2026-12-11T15:34:17Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T15:34:18Z,www.ebay.com,https://www.ebay.com/itm/358291508540,Error Page | eBay,ok,part-L3
+2026-12-11T15:34:22Z,www.bing.com,https://www.bing.com/search?q=IPG+400W+single+mode+fiber+laser+for+sale,IPG 400W single mode fiber laser for sale - Search,ok,bing: IPG 400W single mode fiber laser for sale
+2026-12-11T15:34:28Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T15:34:31Z,www.zaber.com,https://www.zaber.com/products/linear-stages/X-LSQ-E/details/X-LSQ150B-E01,X-LSQ150B-E01 Specifications - Zaber,ok,part-M1
+2026-12-11T15:34:33Z,www.bing.com,https://www.bing.com/search?q=%22YLR-400%22+laser+LabX,"""YLR-400"" laser LabX - Search",ok,"bing: ""YLR-400"" laser LabX"
+2026-12-11T15:34:40Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T15:34:43Z,www.zaber.com,https://www.zaber.com/products/linear-stages/X-LSQ-E/details/X-LSQ075B-E01,X-LSQ075B-E01 Specifications - Zaber,ok,part-M1b
+2026-12-11T15:34:44Z,www.bing.com,https://www.bing.com/search?q=SPI+redPOWER+400W+used,SPI redPOWER 400W used - Search,ok,bing: SPI redPOWER 400W used
+2026-12-11T15:34:51Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,ok,
+2026-12-11T15:34:51Z,www.ebay.com,https://www.ebay.com/itm/298724791756,Error Page | eBay,ok,part-L4
+2026-12-11T15:34:59Z,www.zaber.com,https://www.zaber.com/products/linear-stages/X-LSM-E/details/X-LSM100B-E03,X-LSM100B-E03 Specifications - Zaber,ok,part-M1c
+2026-12-11T15:35:00Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,error,"search box did not respond (selector timeout, no challenge)"
+2026-12-11T15:35:02Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,ok,
+2026-12-11T15:35:07Z,www.zaber.com,https://www.zaber.com/products/linear-stages/X-LSM-E/details/X-LSM150B-E03,X-LSM150B-E03 Specifications - Zaber,ok,part-M1d
+2026-12-11T15:35:12Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,error,"search box did not respond (selector timeout, no challenge)"
+2026-12-11T15:35:14Z,www.ebay.com,https://www.ebay.com/itm/358030746607,Error Page | eBay,ok,part-L5
+2026-12-11T15:35:15Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,ok,
+2026-12-11T15:35:22Z,www.zaber.com,https://www.zaber.com/products/vertical-stages/X-VSR-E/details/X-VSR20A-E01,X-VSR20A-E01 Specifications - Zaber,ok,part-M2
+2026-12-11T15:35:23Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,error,"search box did not respond (selector timeout, no challenge)"
+2026-12-11T15:35:33Z,www.thorlabs.com,https://www.thorlabs.com/thorproduct.cfm,"Thorlabs · MTS50/M-Z8 50 mm (1.97"") Motorized Translation Stage, M4 x 0.7 and M3 x 0.5 Taps",ok,part-M2b
+2026-12-11T15:35:42Z,www.ebay.com,https://www.ebay.com/itm/366737163447,SCANLAB AG 2014 RTC4 PCIe interface control card | eBay,ok,part-L5b
+2026-12-11T15:35:51Z,www.solutionsdirectonline.com,https://www.solutionsdirectonline.com/saginaw-control-engineering-16x12x8-304-stainless-steel-wall-mount-electrical-enclosure-sce-16el1208sslp,"SCE-16EL1208SSLP | 16x12x8"" 304 Stainless Steel Wall Mount Electrical Enclosure | Saginaw Control & Engineering",ok,part-E1
+2026-12-11T15:35:54Z,www.ebay.ca,https://www.ebay.ca/itm/358291508540,Scanlab hurrySCAN 25 2-Axis Laser Scanning Head for 1064nm up to 1500W w/ Optics | eBay,ok,ebayca-test-L3
+2026-12-11T15:35:59Z,www.idealvac.com,https://www.idealvac.com/en-us/Ideal-Vacuum-Cube-12-x-12-x-12-in-Aluminum-Vacuum-Chamber-Frame/pp/P107540,Ideal Vacuum | Ideal Vacuum Cube 12 x 12 x 12 in. Aluminum Vacuum Chamber Frame,ok,part-E2
+2026-12-11T15:36:14Z,buy.lulzbot.com,https://buy.lulzbot.com/products/24v-50w-heater-cartridge-215mm,24v 50w heater cartridge (215mm),ok,part-H1
+2026-12-11T15:36:23Z,www.trcelectronics.com,https://www.trcelectronics.com/products/mean-well-hrp-600-24,HRP-600-24 — TRC Electronics,ok,part-H2b
+2026-12-11T15:36:37Z,www.mcmaster.com,https://www.mcmaster.com/8489K75/,"Extra High-Temperature Glass-Mica Ceramic, Easy-Machine, 5/16"" Diameter Rod, 6"" Long | McMaster-Carr",ok,part-H4b
+2026-12-11T15:36:45Z,www.mcmaster.com,https://www.mcmaster.com/78595A5/,"Easy-Read Tank-Mount Pressure-Regulating Valve, with 1 Flowmeter for Argon and Argon/CO2 Blend, CGA 580 | McMaster-Carr",ok,part-G1
+2026-12-11T15:36:48Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+YLR-400,Ipg Ylr-400 for sale | eBay,ok,ebs-IPG_YLR-400
+2026-12-11T15:36:59Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+YLR-500,Ipg Ylr-500 for sale | eBay,ok,ebs-IPG_YLR-500
+2026-12-11T15:37:07Z,ocoindustrial.com,https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860,IPG LASER YLR-400-SM-EOS SINGLE-MODE FIBER LASER 400W M6860 | OCO Industrial,ok,oco-m6860
+2026-12-11T15:37:09Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=YLR-400-SM,Ylr-400-Sm for sale | eBay,ok,ebs-YLR-400-SM
+2026-12-11T15:37:11Z,www.globaltestsupply.com,https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scfh-air,"Dwyer RMC-104 Flow Meter, 10"" Scale, 40-400 SCFH Air",ok,part-G1b
+2026-12-11T15:37:17Z,ocoindustrial.com,https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6861,IPG LASER YLR-400-SM-EOS SINGLE - MODE FIBER LASER 400W M6861 | OCO Industrial,ok,oco-m6861
+2026-12-11T15:37:21Z,store.alicat.com,https://store.alicat.com/products/mcr-100slpm-d,100 SLPM Flow Controller – Alicat Scientific,ok,part-G1c
+2026-12-11T15:37:23Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=YLR-500-SM,Ylr-500-Sm for sale | eBay,ok,ebs-YLR-500-SM
+2026-12-11T15:37:29Z,www.aucto.com,https://www.aucto.com/marketplace/bid/ipg-laser-ylr-400-sm-eos-lab-lasers-photonics-400w-power-1070nm-wavelength/177b1c38-7609-442d-9755-f49a27a305f7,"Ipg Laser YLR-400-SM-EOS, Lab Lasers Photonics, 400W Power, 1070NM Wavelength For Sale | Aucto",ok,aucto-98518
+2026-12-11T15:37:35Z,www.stoodyind.com,https://www.stoodyind.com/Catalogs/FISC/current/05catpg021.pdf,,ok,part-G2b
+2026-12-11T15:37:36Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+fiber+laser+400W,Ipg Fiber Laser 400W for sale | eBay,ok,ebs-IPG_fiber_laser_400W
+2026-12-11T15:37:45Z,www.google.com,(Google result redirect),IPG LASER YLR-400-SM-EOS For Sale - Equipt,ok,equipt-ylr400smeos
+2026-12-11T15:37:49Z,www.raptorsupplies.com,https://www.raptorsupplies.com/pd/brennan-industries/n2603-12-12-12-ss,Just a moment...,botcheck,Just a moment...
+2026-12-11T15:37:52Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+fiber+laser+500W,Ipg Fiber Laser 500W for sale | eBay,ok,ebs-IPG_fiber_laser_500W
+2026-12-11T15:37:54Z,www.google.com,(Google result redirect),No results for ylr 400 sm eos,ok,machinio-ylr400smeos
+2026-12-11T15:38:04Z,www.thorlabs.com,https://www.thorlabs.com/thorproduct.cfm,"Thorlabs · LG1 Laser Safety Glasses, Light Green Lenses, 59% Visible Light Transmission, Universal Style",ok,part-S2
+2026-12-11T15:38:04Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=SPI+redPOWER,SPI Redpower for sale | eBay,ok,ebs-SPI_redPOWER
+2026-12-11T15:38:05Z,www.google.com,(Google result redirect),"IPG Laser #YLR-400-SM-EOS, Fiber Laser, 400 width, 1070 NM Wavelength, M2 Under 1.05 Beam Quality (2 available) For Sale | Surplus Record",ok,surplusrecord-ylr400smeos
+2026-12-11T15:38:13Z,www.google.com,(Google result redirect),404 Not Found,ok,maverick-ylr400wc-y14
+2026-12-11T15:38:14Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=SPI+fiber+laser+400W,SPI Fiber Laser 400W for sale | eBay,ok,ebs-SPI_fiber_laser_400W
+2026-12-11T15:38:15Z,www.mcmaster.com,https://www.mcmaster.com/6435T23/,Sodium Chloride Dry Chemical Fire Extinguisher for Metals | McMaster-Carr,ok,part-S3
+2026-12-11T15:38:22Z,www.google.com,(Google result redirect),YLR-400-WC - IPG Photonics | Laser,ok,gophotonics-ylr400wc
+2026-12-11T15:38:24Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=nLIGHT+fiber+laser,Nlight Fiber Laser for sale | eBay,ok,ebs-nLIGHT_fiber_laser
+2026-12-11T15:38:32Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+single+mode+fiber+laser,Ipg Single Mode Fiber Laser for sale | eBay,ok,ebs-IPG_single_mode_fiber_laser
+2026-12-11T15:38:33Z,www.google.com,(Google result redirect),YLR-400-AC - IPG Photonics | Laser,ok,gophotonics-ylr400ac
+2026-12-11T15:38:41Z,www.google.com,(Google result redirect),SPI redPOWER R4 | Industrial Lasers | Laser Resale,ok,laserresale-redpower-r4
+2026-12-11T15:38:41Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+YLR&LH_Sold=1&LH_Complete=1,Sign in or Register | eBay,ok,ebs-sold-IPG_YLR
+2026-12-11T15:38:50Z,www.speedymetals.com,https://www.speedymetals.com/,Speedy Metals Online Industrial Metal Supply,ok,part-F1t
+2026-12-11T15:38:51Z,www.google.com,(Google result redirect),SPI Lasers SP-400C-W-S6-A-A | Industrial Lasers | Laser Resale,ok,laserresale-sp400c
+2026-12-11T15:38:51Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+fiber+laser+400W&LH_Sold=1&LH_Complete=1,Sign in or Register | eBay,ok,ebs-sold-IPG_fiber_laser_400W
+2026-12-11T15:38:58Z,www.laserresale.com,https://www.laserresale.com/?fa=app.view&it=7622,IPG Photonics YLR-500-AC-Y11 | Industrial Lasers | Laser Resale,ok,laserresale-7622
+2026-12-11T15:38:59Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=SPI+redPOWER&LH_Sold=1&LH_Complete=1,Sign in or Register | eBay,ok,ebs-sold-SPI_redPOWER
+2026-12-11T15:39:01Z,industrialmonitordirect.com,https://industrialmonitordirect.com/blogs/knowledgebase/wire-edm-job-pricing-estimating-costs-per-square-inch,Wire EDM Pricing Calculator: Estimate Job Costs by Square Inch,ok,part-F1e
+2026-12-11T15:39:05Z,www.google.com,(Google result redirect),"SPI Redpower Laser used for sale price #293793193, 2012 > buy from CAE",ok,caeonline-redpower
+2026-12-11T15:39:15Z,www.google.com,(Google result redirect),IPG LASER YLR-400-SM-EOS SINGLE - MODE FIBER LASER 400W M6861 Lasers / Laser Systems in Texas US ...,ok,equipt-m6861
+2026-12-11T15:39:22Z,www.cleatech.com,https://www.cleatech.com/product/isolation-laboratory-gloveboxes/,Isolation Lab Glove Box with Static Control- Cleatech Cleanroom Solutions,ok,part-P1
+2026-12-11T15:39:24Z,www.google.com,(Google result redirect),Used nLIGHT Fiber Lasers for Sale | Buy & Sell nLIGHT | Resell CNC,ok,resellcnc-nlight
+2026-12-11T15:39:33Z,www.google.com,(Google result redirect),"1080nm, 500W CW Fiber Laser from nLight",ok,laserlabsource-nlight500
+2026-12-11T15:39:44Z,www.google.com,(Google result redirect),New & Used Spi Lasers for sale. Tsugami equipment & more | Machinio,ok,machinio-spi
+2026-12-11T15:39:44Z,machinevisiondirect.com,https://machinevisiondirect.com/products/computar-m0814-mp2,Computar M0814-MP2 8 mm 2/3″ f/1.4 - f/16 Fixed Focal Length Lens | Machine Vision Direct,ok,part-MON1b
+2026-12-11T15:39:54Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,part-MON8
+2026-12-11T15:40:09Z,www.edmundoptics.com,https://www.edmundoptics.com/p/254mm-fl-1064nm-edmund-optics-f-theta-lens/46916/,"254mm FL, 1064nm Edmund Optics® F-Theta Lens",ok,part-L4-new-edmund
+2026-12-11T15:40:17Z,digilent.com,https://digilent.com/shop/mcc-128-voltage-measurement-daq-hat-for-raspberry-pi/,Digilent - Not Found,ok,part-MCC128
+2026-12-11T15:40:57Z,www.ebay.ca,https://www.ebay.ca/itm/287712672728,IPG LASER YLR-400-SM-EOS SINGLE-MODE FIBER LASER 400W M6860 | eBay,ok,eb-L1
+2026-12-11T15:41:08Z,www.ebay.ca,https://www.ebay.ca/itm/257041174571,"IPG FIBER LASER IPG - YLR-200-SM-EOS, Germany. | eBay",ok,eb-L1b
+2026-12-11T15:41:09Z,www.labx.com,https://www.labx.com/,"LabX.com Shop for New, Used and Refurbished Lab Equipment, Supplies and Services",ok,
+2026-12-11T15:41:18Z,www.ebay.ca,https://www.ebay.ca/itm/287696901872,IPG PHOTONICS P30-001277 LASER COLLIMATOR | eBay,ok,eb-L2
+2026-12-11T15:41:27Z,www.ebay.ca,https://www.ebay.ca/itm/298724791756,Linos F-Theta Ronar 4401-288-000-20 Lens f=254mm 1064nm | eBay,ok,eb-L4
+2026-12-11T15:41:37Z,www.labx.com,https://www.labx.com/,"LabX.com Shop for New, Used and Refurbished Lab Equipment, Supplies and Services",ok,
+2026-12-11T15:41:38Z,www.ebay.ca,https://www.ebay.ca/itm/358030746607,"Scanlab RTC5 PCIe Control Card with 3D-Option, 2nd Scanhead, Marking on the Fly | eBay",ok,eb-L5
+2026-12-11T15:41:43Z,www.labx.com,https://www.labx.com/search-a?sw=fiber+laser+400W,"Search for fiber laser 400W on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",botcheck,CAPTCHA
+2026-12-11T15:41:51Z,www.ebay.ca,https://www.ebay.ca/itm/366737163447,SCANLAB AG 2014 RTC4 PCIe interface control card | eBay,ok,eb-L5b
+2026-12-11T15:41:54Z,www.artisantg.com,https://www.artisantg.com/,New & Used Legacy Electronic Test & Lab Equipment | ArtisanTG,ok,
+2026-12-11T15:42:01Z,www.artisantg.com,https://www.artisantg.com/search?q=IPG+YLR,Search results for “IPG YLR” | Artisan Technology Group,ok,site search: IPG YLR
+2026-12-11T15:42:02Z,www.ebay.ca,https://www.ebay.ca/itm/327057111430,"ALPHA OMEGA,SERIES 3000,TRACE OXYGEN ANALYZER | eBay",ok,eb-G5
+2026-12-11T15:42:10Z,www.equipnet.com,https://www.equipnet.com/,Just a moment...,botcheck,Just a moment...
+2026-12-11T15:42:11Z,www.ebay.ca,https://www.ebay.ca/itm/168624831133,1PCS NEW FOR PXR15 acoustic emission sensor | eBay,ok,eb-MON5
+2026-12-11T15:42:18Z,www.bidonequipment.com,https://www.bidonequipment.com/,"Bid on Equipment | Buy and Sell Used Industrial, Process, and Packaging Equipment",ok,
+2026-12-11T15:42:20Z,www.ebay.ca,https://www.ebay.ca/itm/403846449609,"Scanlab hurryScan 25 YAG LASER Scan/Write Head, 1500W @ 1064nm, 25mm Aperture | eBay",ok,eb-L3-alt1
+2026-12-11T15:42:24Z,www.bid-on-equipment.com,https://www.bid-on-equipment.com/search/,Item Search,ok,site search: IPG laser
+2026-12-11T15:42:31Z,www.ebay.ca,https://www.ebay.ca/itm/178238338055,ScanLab hurrySCAN 25 1064nm Laser Galvonometer Scan Head | eBay,ok,eb-L3-alt2
+2026-12-11T15:42:31Z,www.machinio.com,https://www.machinio.com/,"Used construction equipment, agricultural equipment and more | Machinio",ok,
+2026-12-11T15:42:39Z,www.machinio.com,https://www.machinio.com/listings?search=IPG+YLR,New & Used Ipg Ylr for sale. Bodor equipment & more | Machinio,ok,site search: IPG YLR
+2026-12-11T15:42:40Z,www.ebay.ca,https://www.ebay.ca/itm/267580930595,LINOS F-THETA-RONAR 4401-288-000-20 1064nm f=254mm | eBay,ok,eb-L4-alt1
+2026-12-11T15:42:46Z,www.equipt.com,https://www.equipt.com/,"Equipt Marketplace | 1.2M+ Listings | Industrial, Commercial & Heavy Equipment",ok,
+2026-12-11T15:42:53Z,www.equipt.com,https://www.equipt.com/,"Equipt Marketplace | 1.2M+ Listings | Industrial, Commercial & Heavy Equipment",ok,site search: IPG YLR
+2026-12-11T15:42:54Z,www.ebay.ca,https://www.ebay.ca/itm/157071393653,Used & Tested SCANLAB AG RTC4 V1.1 Laser Marking Control Card | eBay,ok,eb-L5b-alt1
+2026-12-11T15:43:02Z,www.govdeals.com,https://www.govdeals.com/,Government Surplus Auctions | GovDeals,ok,
+2026-12-11T15:43:03Z,www.ebay.ca,https://www.ebay.ca/itm/267812014705,"3190 | Teledyne | Trace Oxygen Analyzer, 100-240VAC, 4-20mA, Used | eBay",ok,eb-G5-alt1
+2026-12-11T15:43:10Z,www.govdeals.com,https://www.govdeals.com/en/search,IPG laser | GovDeals,ok,site search: IPG laser
+2026-12-11T15:43:15Z,www.ebay.ca,https://www.ebay.ca/itm/406195794085,1 PC PAC R15α Acoustic Emission Sensor R15α by DHL/UPS | eBay,ok,eb-MON5-alt-R15a
+2026-12-11T15:43:18Z,www.allsurplus.com,https://www.allsurplus.com/,AllSurplus | Surplus Auctions,ok,
+2026-12-11T15:43:24Z,www.ebay.ca,https://www.ebay.ca/itm/265784120409,PHYSICAL ACOUSTIC EMISSION CORP AE 1220A PRE-AMPLIFIER SENSOR AS PICTURE R9-A-05 | eBay,ok,eb-MON5-alt-1220A
+2026-12-11T15:43:26Z,www.allsurplus.com,https://www.allsurplus.com/en/search,IPG laser | AllSurplus,ok,site search: IPG laser
+2026-12-11T15:43:32Z,ocoindustrial.com,https://ocoindustrial.com/,OCO Industrial | Surplus Industrial Parts and Equipment,ok,
+2026-12-11T15:43:36Z,www.ebay.ca,https://www.ebay.ca/itm/226548728754,IPG used YLR-500-AC Ytterbium Single-mode CW Lasers 500W SEM-I-1676=P28 | eBay,ok,eb-las-ylr500ac-seoul
+2026-12-11T15:43:45Z,ocoindustrial.com,https://ocoindustrial.com/search?q=IPG+laser,Search | OCO Industrial,ok,site search: IPG laser
+2026-12-11T15:43:46Z,www.ebay.ca,https://www.ebay.ca/itm/205227463478,IPG used YLR-300-AC Ytterbium Single-mode CW Lasers 300W SEM-I-1675=P28 | eBay,ok,eb-las-ylr300ac-seoul
+2026-12-11T15:43:55Z,www.ebay.ca,https://www.ebay.ca/itm/405373075471,Used IPG FIBER LASER YLR-500-WC TESTED OK power ＞500W Single-mode 14μm Core Diam | eBay,ok,eb-las-ylr500wc-405373075471
+2026-12-11T15:44:04Z,www.labx.com,https://www.labx.com/,"LabX.com Shop for New, Used and Refurbished Lab Equipment, Supplies and Services",ok,
+2026-12-11T15:44:09Z,www.ebay.ca,https://www.ebay.ca/itm/396107965411,IPG FIBER LASER YLR-500-WC TESTED OK power ＞500W Single-mode 14μm Core Diam | eBay,ok,eb-las-ylr500wc-396107965411
+2026-12-11T15:44:09Z,www.labx.com,https://www.labx.com/search-a?sw=YLR,"Search for YLR on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",ok,site search: YLR
+2026-12-11T15:44:15Z,www.labx.com,https://www.labx.com/,"LabX.com Shop for New, Used and Refurbished Lab Equipment, Supplies and Services",ok,
+2026-12-11T15:44:21Z,www.labx.com,https://www.labx.com/search-a?sw=SPI+laser,"Search for SPI laser on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",ok,site search: SPI laser
+2026-12-11T15:44:21Z,www.ebay.ca,https://www.ebay.ca/itm/366688661245,1PCS USED IPG YLR-500-WC laser generator FedEx or DHL | eBay,ok,eb-las-ylr500wc-366688661245
+2026-12-11T15:44:28Z,www.labx.com,https://www.labx.com/,"LabX.com Shop for New, Used and Refurbished Lab Equipment, Supplies and Services",ok,
+2026-12-11T15:44:32Z,www.ebay.ca,https://www.ebay.ca/itm/358609950640,YLR-500-WC IPG laser generator with drill bit/FedEx | eBay,ok,eb-las-ylr500wc-358609950640
+2026-12-11T15:44:34Z,www.labx.com,https://www.labx.com/search?sw=fiber+laser,"Search for fiber laser on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",ok,site search: fiber laser
+2026-12-11T15:44:42Z,www.ebay.ca,https://www.ebay.ca/itm/147623540855,1PC 1.4 µm IPG Laser YLR-500-WC | eBay,ok,eb-las-ylr500wc-147623540855
+2026-12-11T15:44:50Z,www.ebay.ca,https://www.ebay.ca/itm/276466602214,SPI Lasers redPOWER PRISM SP-0500-M-W-020-05-PIQ-010-001-000 _ NEW _ invoice | eBay,ok,eb-las-spi-prism500-poland
+2026-12-11T15:44:59Z,www.ebay.ca,https://www.ebay.ca/itm/236657965169,IPG YLR-200- SM -EOS LASER | eBay,ok,eb-las-ylr200smeos-uae
+2026-12-11T15:45:08Z,www.machinio.com,https://www.machinio.com/listings?search=IPG+YLR,New & Used Ipg Ylr for sale. Bodor equipment & more | Machinio,ok,
+2026-12-11T15:45:15Z,www.machinio.com,https://www.machinio.com/listings/118872871-ipg-ylr-400-wc-y14-400w-1070nm-cw-fiber-laser-p30-001214-collimator-in-baroda-mi,"IPG YLR-400-WC-Y14 400W 1070nm CW Fiber Laser + P30-001214 Collimator in Baroda, MI, USA",ok,machinio-ylr400wc-y14
+2026-12-11T15:45:18Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:45:22Z,www.google.com,https://www.google.com/search?q=%22YLR-400-AC%22+for+sale,"""YLR-400-AC"" for sale - Google Search",ok,"google: ""YLR-400-AC"" for sale"
+2026-12-11T15:45:27Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:45:31Z,www.google.com,https://www.google.com/search?q=%22YLR-500-AC%22+for+sale,"""YLR-500-AC"" for sale - Google Search",ok,"google: ""YLR-500-AC"" for sale"
+2026-12-11T15:45:37Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:45:41Z,www.google.com,https://www.google.com/search?q=%22YLR-400-WC%22+for+sale,"""YLR-400-WC"" for sale - Google Search",ok,"google: ""YLR-400-WC"" for sale"
+2026-12-11T15:45:46Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:45:50Z,www.google.com,https://www.google.com/search?q=%22YLR-500-WC%22+single+mode+used,"""YLR-500-WC"" single mode used - Google Search",ok,"google: ""YLR-500-WC"" single mode used"
+2026-12-11T15:45:55Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:45:59Z,www.google.com,https://www.google.com/search?q=%22SP-400C%22+SPI+laser+for+sale,"""SP-400C"" SPI laser for sale - Google Search",ok,"google: ""SP-400C"" SPI laser for sale"
+2026-12-11T15:46:05Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:46:10Z,www.google.com,https://www.google.com/search?q=IPG+500W+single+mode+fiber+laser+used+for+sale,IPG 500W single mode fiber laser used for sale - Google Search,ok,google: IPG 500W single mode fiber laser used for sale
+2026-12-11T15:46:15Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T15:46:19Z,www.bing.com,https://www.bing.com/search?q=%22YLR-400-AC%22+used,"""YLR-400-AC"" used - Search",ok,"bing: ""YLR-400-AC"" used"
+2026-12-11T15:46:24Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T15:46:29Z,www.bing.com,https://www.bing.com/search?q=%22YLR-500-SM%22+for+sale,"""YLR-500-SM"" for sale - Search",ok,"bing: ""YLR-500-SM"" for sale"
+2026-12-11T15:46:35Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,ok,
+2026-12-11T15:46:43Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,error,"search box did not respond (selector timeout, no challenge)"
+2026-12-11T15:46:45Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,ok,
+2026-12-11T15:46:54Z,duckduckgo.com,https://duckduckgo.com/,DuckDuckGo - Protection. Privacy. Peace of mind.,error,"search box did not respond (selector timeout, no challenge)"
+2026-12-11T15:47:49Z,www.ebay.com,https://www.ebay.com/itm/366807460019,Error Page | eBay,redirect-only,lead-ylr400wc-ebay-a
+2026-12-11T15:47:55Z,www.ebay.com,https://www.ebay.com/itm/366807457643,"IPG YLR-400-WC Industrial Fiber Laser Source, Optical Output w/ Fiber Cable | eBay",redirect-only,lead-ylr400wc-ebay-b
+2026-12-11T15:48:01Z,www.ebay.com,https://www.ebay.com/itm/366807456317,IPG Photonics YLR-400-WC 400W Fiber Laser Source 2020 | eBay,redirect-only,lead-ylr400wc-ebay-c
+2026-12-11T15:48:07Z,www.equipt.com,https://www.equipt.com/models/ipg-photonics-ylr-400-wc-400w/condition/used,Used IPG PHOTONICS YLR-400-WC 400W For Sale - Equipt,ok,lead-ylr400wc-equipt
+2026-12-11T15:48:13Z,maverickindustrialsales.com,https://maverickindustrialsales.com/products/ipg-photonics-lasers-ylr-400-wc-y14-ytterbium-laser-400w-21112225-dec-2022,404 Not Found,ok,lead-ylr400wc-y14-maverick
+2026-12-11T15:48:18Z,www.bing.com,(Bing result redirect),"New IPG YLR-400-AC 400W Fiber Laser Source w/ Fiber, Manual & Crate | eBay",ok,lead-ylr400ac-new-bing
+2026-12-11T15:48:24Z,www.bing.com,(Bing result redirect),No results for ipg ylr 400 ac laser module,ok,lead-ylr400ac-machinio
+2026-12-11T15:48:29Z,www.bing.com,(Bing result redirect),IPG YLR-400-AC LASER MODULE _ 6 MONTHS WARRANTY *7159 | eBay,ok,lead-ylr400ac-6mo
+2026-12-11T15:48:35Z,www.bing.com,(Bing result redirect),Error Page | eBay,ok,lead-ylr400ac-ebayuk
+2026-12-11T15:48:42Z,www.ebay.com,https://www.ebay.com/itm/133838245614,SPI Laser SP-400C Industrial Laser PT-P00271-A | eBay,redirect-only,lead-sp400c-ebay
+2026-12-11T15:48:46Z,www.bing.com,(Bing result redirect),IPG Photonics YLR-500-SM Fiber Laser Module #22CK*IAC – 360ODER,ok,lead-ylr500sm-22ck
+2026-12-11T15:48:53Z,langer-engineering.odoo.com,https://langer-engineering.odoo.com/shop/ipg-laser-65,500 Internal Server Error,ok,lead-langer
+2026-12-11T15:49:04Z,www.laserdmk.com,https://www.laserdmk.com/used-ipg-optical-modules,"Used IPG Optical Modules, China Used IPG Optical Modules Manufacturers, Suppliers, Factory - Demark (Wuhan) Technology Co., Ltd",ok,lead-dmk
+2026-12-11T15:49:26Z,www.ebay.ca,https://www.ebay.ca/itm/366807460019,IPG Photonics YLR-400-WC 400W Fiber Laser Source 200-240V | eBay,ok,eb-las-ylr400wc-366807460019
+2026-12-11T15:49:36Z,www.ebay.ca,https://www.ebay.ca/itm/366807457643,"IPG YLR-400-WC Industrial Fiber Laser Source, Optical Output w/ Fiber Cable | eBay",ok,eb-las-ylr400wc-366807457643
+2026-12-11T15:49:44Z,www.ebay.ca,https://www.ebay.ca/itm/366807456317,IPG Photonics YLR-400-WC 400W Fiber Laser Source 2020 | eBay,ok,eb-las-ylr400wc-366807456317
+2026-12-11T15:49:53Z,www.ebay.ca,https://www.ebay.ca/itm/133838245614,SPI Laser SP-400C Industrial Laser PT-P00271-A | eBay,ok,eb-las-sp400c-133838245614
+2026-12-11T15:51:39Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=YLR-400-WC,Ylr-400-Wc for sale | eBay,ok,ebs2-YLR-400-WC
+2026-12-11T15:51:48Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=YLR-400-AC,Ylr-400-AC for sale | eBay,ok,ebs2-YLR-400-AC
+2026-12-11T15:51:56Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=YLR-500-AC,Ylr-500-AC for sale | eBay,ok,ebs2-YLR-500-AC
+2026-12-11T15:52:05Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=YLR-500-WC,Ylr-500-Wc for sale | eBay,ok,ebs2-YLR-500-WC
+2026-12-11T15:52:14Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=YLR-400-SM-EOS,Ylr-400-Sm-Eos for sale | eBay,ok,ebs2-YLR-400-SM-EOS
+2026-12-11T15:52:24Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=SP-400C,Sp-400c for sale | eBay,ok,ebs2-SP-400C
+2026-12-11T15:52:32Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=redPOWER+400,Redpower 400 for sale | eBay,ok,ebs2-redPOWER_400
+2026-12-11T15:52:41Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=YLR-400-SM,Ylr-400-Sm for sale | eBay,ok,ebs2-YLR-400-SM
+2026-12-11T15:52:54Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:52:59Z,www.google.com,https://www.google.com/search?q=site%3Aebay.com+%22YLR-400%22+IPG+laser,"site:ebay.com ""YLR-400"" IPG laser - Google Search",ok,"google: site:ebay.com ""YLR-400"" IPG laser"
+2026-12-11T15:53:04Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:53:09Z,www.google.com,https://www.google.com/search?q=site%3Aebay.com+%22YLR-500%22+IPG+single-mode,"site:ebay.com ""YLR-500"" IPG single-mode - Google Search",ok,"google: site:ebay.com ""YLR-500"" IPG single-mode"
+2026-12-11T15:53:14Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:53:19Z,www.google.com,https://www.google.com/search?q=site%3Aebay.com+SPI+%22redPOWER%22+laser+400W+OR+500W,"site:ebay.com SPI ""redPOWER"" laser 400W OR 500W - Google Search",ok,"google: site:ebay.com SPI ""redPOWER"" laser 400W OR 500W"
+2026-12-11T15:53:24Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T15:53:28Z,www.google.com,https://www.google.com/search?q=%22YLR-400-WC-Y14%22,"""YLR-400-WC-Y14"" - Google Search",ok,"google: ""YLR-400-WC-Y14"""
+2026-12-11T15:53:33Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T15:53:38Z,www.bing.com,https://www.bing.com/search?q=site%3Aebay.com+%22YLR-400%22+IPG+fiber+laser,"site:ebay.com ""YLR-400"" IPG fiber laser - Search",ok,"bing: site:ebay.com ""YLR-400"" IPG fiber laser"
+2026-12-11T15:53:54Z,www.ebay.com,https://www.ebay.com/itm/387576560381,,redirect-only,google goto -> ebay id
+2026-12-11T15:53:59Z,www.ebay.com,https://www.ebay.com/itm/800908040174,,redirect-only,google goto -> ebay id
+2026-12-11T15:54:04Z,www.ebay.com,https://www.ebay.com/itm/800908040171,,redirect-only,google goto -> ebay id
+2026-12-11T15:54:09Z,www.ebay.com,https://www.ebay.com/itm/397901546949,,redirect-only,google goto -> ebay id
+2026-12-11T15:54:19Z,www.ebay.ca,https://www.ebay.ca/itm/387576560381,IPG YLR-400-SM-EOS Laser GmbH Siemensstrasse 7 406P | eBay,ok,eb-las-g-387576560381
+2026-12-11T15:54:27Z,www.ebay.ca,https://www.ebay.ca/itm/397901546949,IPG Photonics YLR-500-WC Fiber Laser Industrial Optical Ethernet Interface | eBay,ok,eb-las-g-397901546949
+2026-12-11T15:54:36Z,www.ebay.ca,https://www.ebay.ca/itm/800908040171,IPG Photonics YLR-400-WC 400W CW Fiber Laser — 1070nm —Accepting Offers (2017) | eBay,ok,eb-las-g-800908040171
+2026-12-11T15:54:46Z,www.ebay.ca,https://www.ebay.ca/itm/800908040174,IPG Photonics YLR-400-WC 400W CW Fiber Laser — 1070nm — Accepting Offers (2019) | eBay,ok,eb-las-g-800908040174
+2026-12-11T15:55:45Z,www.ebay.ca,https://www.ebay.ca/itm/387576560381,IPG YLR-400-SM-EOS Laser GmbH Siemensstrasse 7 406P | eBay,ok,
+2026-12-11T15:55:58Z,ocoindustrial.com,https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860,IPG LASER YLR-400-SM-EOS SINGLE-MODE FIBER LASER 400W M6860 | OCO Industrial,ok,
+2026-12-11T15:56:12Z,www.laserresale.com,https://www.laserresale.com/?fa=app.view&it=7622,IPG Photonics YLR-500-AC-Y11 | Industrial Lasers | Laser Resale,ok,
+2026-12-11T15:56:45Z,www.ebay.ca,https://www.ebay.ca/itm/387576560381,IPG YLR-400-SM-EOS Laser GmbH Siemensstrasse 7 406P | eBay,ok,
+2026-12-11T15:57:37Z,www.ebay.ca,https://www.ebay.ca/itm/366807456317,IPG Photonics YLR-400-WC 400W Fiber Laser Source 2020 | eBay,ok,
+2026-12-11T15:57:48Z,www.ebay.ca,https://www.ebay.ca/itm/397901546949,IPG Photonics YLR-500-WC Fiber Laser Industrial Optical Ethernet Interface | eBay,ok,
+2026-12-11T15:59:01Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=RTC4+PCIe,Rtc4 Pcie for sale | eBay,ok,ebs3-RTC4_PCIe
+2026-12-11T15:59:09Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=scanlab+RTC4,Scanlab Rtc4 for sale | eBay,ok,ebs3-scanlab_RTC4
+2026-12-11T15:59:19Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=Physical+Acoustics+R15,Physical Acoustics R15 for sale | eBay,ok,ebs3-Physical_Acoustics_R15
+2026-12-11T15:59:28Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=R15a+acoustic+emission+sensor,R15a Acoustic Emission Sensor for sale | eBay,ok,ebs3-R15a_acoustic_emission_sensor
+2026-12-11T15:59:36Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=hurrySCAN+25,Hurryscan 25 for sale | eBay,ok,ebs3-hurrySCAN_25
+2026-12-11T15:59:45Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=F-Theta-Ronar+254,F-Theta-Ronar 254 for sale | eBay,ok,ebs3-F-Theta-Ronar_254
+2026-12-11T16:00:11Z,www.gophotonics.com,https://www.gophotonics.com/products/lasers/ipg-photonics/29-152-ylr-500-ac,YLR-500-AC - IPG Photonics | Laser,ok,gophotonics-ylr500ac
+2026-12-11T16:00:35Z,www.ebay.ca,https://www.ebay.ca/itm/297668755236,Telesis / SCANlab RTC4 PCI-Express Control Board Type 804503 PN: 129199 | eBay,ok,eb-alt-rtc4-297668755236
+2026-12-11T16:00:43Z,www.ebay.ca,https://www.ebay.ca/itm/860104772347,1pc used Scanlab RTC4 pcie Control Card | eBay,ok,eb-alt-rtc4-860104772347
+2026-12-11T16:00:52Z,www.ebay.ca,https://www.ebay.ca/itm/262895422259,One used SCANLAB AG 2014 RTC4 Welcome counteroffer | eBay,ok,eb-alt-rtc4-262895422259
+2026-12-11T16:01:01Z,www.ebay.ca,https://www.ebay.ca/itm/286845315649,SCANLAB AG 2014 RTC4 PCIe interface control card | eBay,ok,eb-alt-rtc4-286845315649
+2026-12-11T16:01:11Z,www.ebay.ca,https://www.ebay.ca/itm/366807456317,IPG Photonics YLR-400-WC 400W Fiber Laser Source 2020 | eBay,ok,
+2026-12-11T16:01:14Z,www.ebay.ca,https://www.ebay.ca/itm/405733908166,SCANLAB AG 2014 RTC4 PCIe interface control card | eBay,ok,eb-alt-rtc4-405733908166
+2026-12-11T16:01:23Z,www.ebay.ca,https://www.ebay.ca/itm/366851334608,PAC R15α Acoustic Emission Sensor α-Series | eBay,ok,eb-alt-r15a-366851334608
+2026-12-11T16:01:32Z,www.ebay.ca,https://www.ebay.ca/itm/405181925930,Used SCANLAB GALVANOSCOPE hurryscan 25 1064nm XY2-100 TESTED OK | eBay,ok,eb-alt-hs25-405181925930
+2026-12-11T16:20:14Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:20:18Z,www.google.com,https://www.google.com/search?q=Dell+Pro+Tower+QCT1250,Dell Pro Tower QCT1250 - Google Search,ok,google: Dell Pro Tower QCT1250
+2026-12-11T16:20:26Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:20:30Z,www.google.com,https://www.google.com/search?q=%22JK400FL%22+fiber+laser+used,"""JK400FL"" fiber laser used - Google Search",ok,"google: ""JK400FL"" fiber laser used"
+2026-12-11T16:20:39Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:20:43Z,www.google.com,https://www.google.com/search?q=%22TruFiber+400%22+used,"""TruFiber 400"" used - Google Search",ok,"google: ""TruFiber 400"" used"
+2026-12-11T16:20:51Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:20:56Z,www.google.com,https://www.google.com/search?q=TRUMPF+TruFiber+500+single+mode+fiber+laser+for+sale,TRUMPF TruFiber 500 single mode fiber laser for sale - Google Search,ok,google: TRUMPF TruFiber 500 single mode fiber laser for sale
+2026-12-11T16:21:04Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:21:09Z,www.google.com,https://www.google.com/search?q=Coherent+HighLight+FL+single+mode+500W+fiber+laser+used,Coherent HighLight FL single mode 500W fiber laser used - Google Search,ok,google: Coherent HighLight FL single mode 500W fiber laser used
+2026-12-11T16:21:18Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:21:22Z,www.google.com,https://www.google.com/search?q=nLIGHT+single+mode+500+W+CW+fiber+laser+used+for+sale,nLIGHT single mode 500 W CW fiber laser used for sale - Google Search,ok,google: nLIGHT single mode 500 W CW fiber laser used for sale
+2026-12-11T16:21:31Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:21:35Z,www.google.com,https://www.google.com/search?q=%22SP-500C%22+SPI+fiber+laser+used,"""SP-500C"" SPI fiber laser used - Google Search",ok,"google: ""SP-500C"" SPI fiber laser used"
+2026-12-11T16:21:43Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:21:47Z,www.google.com,https://www.google.com/search?q=exapro+IPG+YLR+fiber+laser,exapro IPG YLR fiber laser - Google Search,ok,google: exapro IPG YLR fiber laser
+2026-12-11T16:21:56Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:22:00Z,www.google.com,https://www.google.com/search?q=site%3Alaserresale.com+IPG+YLR,site:laserresale.com IPG YLR - Google Search,ok,google: site:laserresale.com IPG YLR
+2026-12-11T16:22:08Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:22:13Z,www.bing.com,https://www.bing.com/search?q=%22YLR-400-SM%22+for+sale,"""YLR-400-SM"" for sale - Search",ok,"bing: ""YLR-400-SM"" for sale"
+2026-12-11T16:22:21Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:22:25Z,www.bing.com,https://www.bing.com/search?q=%22JK400FL%22+for+sale,"""JK400FL"" for sale - Search",ok,"bing: ""JK400FL"" for sale"
+2026-12-11T16:23:06Z,www.google.com,(Google result redirect),Dell Pro Tower Desktop | Dell USA,ok,p2-dell-protower
+2026-12-11T16:23:21Z,www.google.com,(Google result redirect),Used TRUMPF TruFiber 500 500 W fiber laser source for sale,ok,p2-trufiber500-used
+2026-12-11T16:23:31Z,www.google.com,(Google result redirect),SPI SP-500C-0002-001 | Industrial Lasers | Laser Resale,ok,p2-lr-sp500c-0002
+2026-12-11T16:23:41Z,www.google.com,(Google result redirect),SPI SP-500C-W-RS-K-06-LKQ | Industrial Lasers | Laser Resale,ok,p2-lr-sp500c-w-rs
+2026-12-11T16:23:51Z,www.bing.com,(Bing result redirect),GSI JK Fiber Lasers JK400FL | SemiStar,ok,p2-jk400fl-semistar
+2026-12-11T16:24:05Z,www.bing.com,(Bing result redirect),Troostwijk online auctions | Troostwijk Auctions,ok,p2-jk400fl-troostwijk
+2026-12-11T16:24:15Z,www.google.com,(Google result redirect),Fiber Lasers | Industrial Lasers | Laser Resale,ok,p2-lr-fiberlasers
+2026-12-11T16:24:25Z,ocoindustrial.com,https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860,IPG LASER YLR-400-SM-EOS SINGLE-MODE FIBER LASER 400W M6860 | OCO Industrial,ok,p2-oco-m6860
+2026-12-11T16:25:19Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=JK400FL,Jk400fl for sale | eBay,ok,ebs8-JK400FL
+2026-12-11T16:25:28Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=TruFiber+laser,Trufiber Laser for sale | eBay,ok,ebs8-TruFiber
+2026-12-11T16:25:37Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=SP-500C+SPI+laser,Sp-500c SPI Laser for sale | eBay,ok,ebs8-SP-500C
+2026-12-11T16:25:46Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=single+mode+fiber+laser+500W,Single Mode Fiber Laser 500W for sale | eBay,ok,ebs8-sm-500W
+2026-12-11T16:25:55Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=single+mode+fiber+laser+400W,Single Mode Fiber Laser 400W for sale | eBay,ok,ebs8-sm-400W
+2026-12-11T16:25:58Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:26:02Z,www.google.com,https://www.google.com/search?q=site%3Aebay.com+JK400FL,site:ebay.com JK400FL - Google Search,ok,google: site:ebay.com JK400FL
+2026-12-11T16:26:11Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:26:15Z,www.google.com,https://www.google.com/search?q=site%3Aebay.com+SPI+SP-500C+laser,site:ebay.com SPI SP-500C laser - Google Search,ok,google: site:ebay.com SPI SP-500C laser
+2026-12-11T16:26:23Z,www.google.com,https://www.google.com/,Google,ok,
+2026-12-11T16:26:28Z,www.google.com,https://www.google.com/search?q=site%3Aebay.com+%22single+mode%22+fiber+laser+500W+IPG,"site:ebay.com ""single mode"" fiber laser 500W IPG - Google Search",ok,"google: site:ebay.com ""single mode"" fiber laser 500W IPG"
+2026-12-11T16:28:42Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=HLC-8+collimator,Hlc-8 Collimator for sale | eBay,ok,ebs9-hlc8-collimator
+2026-12-11T16:28:50Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+collimator+HLC-8,Ipg Collimator Hlc-8 for sale | eBay,ok,ebs9-ipg-hlc8
+2026-12-11T16:28:59Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=ThermoFlex+1400+chiller,Thermoflex 1400 Chiller for sale | eBay,ok,ebs9-thermoflex1400
+2026-12-11T16:29:09Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=laser+chiller+1.5+kW+recirculating,Laser Chiller 1.5kW Recirculating for sale | eBay,ok,ebs9-chiller-1p5kw
+2026-12-11T16:29:25Z,www.ebay.ca,https://www.ebay.ca/itm/198793275355,Thermo Scientific NESLAB ThermoFlex 1400 Recirculating Chiller 1400W 115V Tested | eBay,ok,eb-chiller-tf1400-a
+2026-12-11T16:29:34Z,www.ebay.ca,https://www.ebay.ca/itm/297648898777,THERMOFLEX 1400 CHILLER / THERMO FISHER 1137C32120400400 90-DAY WARRANTY | eBay,ok,eb-chiller-tf1400-b
+2026-12-11T16:29:43Z,www.ebay.ca,https://www.ebay.ca/itm/364056349082,Thermo Electron ThermoFlex 1400 Recirculating Chiller | eBay,ok,eb-chiller-tf1400-c
+2026-12-11T16:32:42Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:32:49Z,www.bing.com,https://www.bing.com/search?q=IPG+YLR-400+fiber+laser+auction+bidspotter+OR+proxibid+OR+hibid,IPG YLR-400 fiber laser auction bidspotter OR proxibid OR hibid - Search,ok,bing: IPG YLR-400 fiber laser auction bidspotter OR proxibid OR hibid
+2026-12-11T16:32:57Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:33:02Z,www.bing.com,https://www.bing.com/search?q=IPG+YLR-500+single+mode+fiber+laser+auction+lot,IPG YLR-500 single mode fiber laser auction lot - Search,ok,bing: IPG YLR-500 single mode fiber laser auction lot
+2026-12-11T16:33:11Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:33:15Z,www.bing.com,https://www.bing.com/search?q=%22YLR-400-SM%22+OR+%22YLR-500-SM%22+surplus,"""YLR-400-SM"" OR ""YLR-500-SM"" surplus - Search",ok,"bing: ""YLR-400-SM"" OR ""YLR-500-SM"" surplus"
+2026-12-11T16:35:28Z,www.ebay.ca,https://www.ebay.ca/itm/406909144366,IPG Laser YLR-400-SM-EOS 400W Single Mode Ytterbium Fiber Laser Module | eBay,ok,p3-eb-406909144366
+2026-12-11T16:35:38Z,caeonline.com,https://caeonline.com/buy/lasers/ipg-photonics-ylr-500-wc/293747895,IPG PHOTONICS YLR-500-WC Laser used for sale price #293747895 > buy from CAE,ok,p3-cae-293747895
+2026-12-11T16:36:34Z,www.laserresale.com,https://www.laserresale.com/?fa=app.browse&type=12,Fiber Lasers | Industrial Lasers | Laser Resale,ok,p3-lr-fiber-index
+2026-12-11T16:36:39Z,www.laserresale.com,https://www.laserresale.com/?fa=app.browse&type=12,Fiber Lasers | Industrial Lasers | Laser Resale,ok,p3-lr-fiber-all
+2026-12-11T16:37:10Z,www.labx.com,https://www.labx.com/search?sw=fiber+laser,"Search for fiber laser on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",ok,p3-labx-fiber
+2026-12-11T16:37:16Z,www.labx.com,https://www.labx.com/search?sw=fiber+laser,"Search for fiber laser on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",ok,"LabX fiber laser search, Lasers / Laser Systems filter"
+2026-12-11T16:43:29Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,p3-pico-4000
+2026-12-11T16:43:45Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,p3-pico-4000b
+2026-12-11T16:43:54Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,currency set to US Dollar
+2026-12-11T16:44:11Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,p3-pico-4000c
+2026-12-11T16:44:21Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,"4824A price, US Dollar, with and without probes"
+2026-12-11T16:45:04Z,www.mouser.com,https://www.mouser.com/c/?q=2966171,Access to this page has been denied.,botcheck,Access Denied
+2026-12-11T16:45:21Z,www.newark.com,https://www.newark.com/search,Farnell | 403 Error,ok,p3-newark-2966171
+2026-12-11T16:45:28Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:45:33Z,www.bing.com,https://www.bing.com/search?q=Raspberry+Pi+HQ+Camera+SC1220+C-mount+in+stock,Raspberry Pi HQ Camera SC1220 C-mount in stock - Search,ok,bing: Raspberry Pi HQ Camera SC1220 C-mount in stock
+2026-12-11T16:45:42Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:45:46Z,www.bing.com,https://www.bing.com/search?q=Phoenix+Contact+2966171+PLC-RSC-24DC%2F21+price,Phoenix Contact 2966171 PLC-RSC-24DC/21 price - Search,ok,bing: Phoenix Contact 2966171 PLC-RSC-24DC/21 price
+2026-12-11T16:46:18Z,www.trustedparts.com,https://www.trustedparts.com/en/part/raspberry-pi/SC1220,SC1220 - Raspberry Pi - TrustedParts.com,ok,p3-tp-sc1220
+2026-12-11T16:46:38Z,www.trustedparts.com,https://www.trustedparts.com/en/search/2966171,2966171 Authorized Inventory | TrustedParts.com,ok,p3-tp-2966171
+2026-12-11T16:46:48Z,www.trustedparts.com,https://www.trustedparts.com/en/search/D4NS-2CF,D4NS-2CF Authorized Inventory | TrustedParts.com,ok,p3-tp-d4ns-2cf
+2026-12-11T16:46:58Z,www.trustedparts.com,https://www.trustedparts.com/en/search/D4DS-K1,D4DS-K1 Authorized Inventory | TrustedParts.com,ok,p3-tp-d4ds-k1
+2026-12-11T16:47:08Z,www.trustedparts.com,https://www.trustedparts.com/en/search/67L075,67L075 Authorized Inventory | TrustedParts.com,ok,p3-tp-67l075
+2026-12-11T16:47:18Z,www.trustedparts.com,https://www.trustedparts.com/en/search/SDR-240-24,SDR-240-24 Authorized Inventory | TrustedParts.com,ok,p3-tp-sdr-240-24
+2026-12-11T16:47:30Z,www.microcenter.com,https://www.microcenter.com/product/670327/raspberry-pi-hq-camera-for-raspberry-pi-4-123-megapixel-sony-imx477-sensor,Raspberry Pi HQ Camera for Raspberry Pi 4 - 12.3 megapixel Sony IMX477 sensor; 7.9mm diagonal image size; back-illuminated - Micro Center,ok,p3-mc-hqcam
+2026-12-11T16:48:32Z,www.adafruit.com,https://www.adafruit.com/product/4561,"Raspberry Pi High Quality HQ Camera [12MP] : Adafruit Industries, Unique & fun DIY electronics and kits",ok,p3-ada-hqcam
+2026-12-11T16:48:43Z,www.pishop.us,https://www.pishop.us/product/raspberry-pi-hq-camera/,Raspberry Pi HQ Camera CS - PiShop.us,ok,p3-pishop-hqcam
+2026-12-11T16:48:54Z,www.sparkfun.com,https://www.sparkfun.com/raspberry-pi-hq-camera.html,Page not found - SparkFun Electronics,ok,p3-sfe-hqcam
+2026-12-11T16:49:15Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:49:20Z,www.bing.com,https://www.bing.com/search?q=Raspberry+Pi+HQ+Camera+M12+SC0870+in+stock+price,Raspberry Pi HQ Camera M12 SC0870 in stock price - Search,ok,bing: Raspberry Pi HQ Camera M12 SC0870 in stock price
+2026-12-11T16:49:28Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:49:35Z,www.bing.com,https://www.bing.com/search?q=Arducam+IMX477+HQ+camera+C-mount+Raspberry+Pi+B0242+price,Arducam IMX477 HQ camera C-mount Raspberry Pi B0242 price - Search,ok,bing: Arducam IMX477 HQ camera C-mount Raspberry Pi B0242 price
+2026-12-11T16:49:43Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:49:48Z,www.bing.com,https://www.bing.com/search?q=sparkfun+Raspberry+Pi+HQ+Camera+SC1220,sparkfun Raspberry Pi HQ Camera SC1220 - Search,ok,bing: sparkfun Raspberry Pi HQ Camera SC1220
+2026-12-11T16:50:06Z,www.sparkfun.com,https://www.sparkfun.com/raspberry-pi-hq-camera-module.html,Raspberry Pi HQ Camera Module - SparkFun Electronics,ok,p3-sfe-hqcam2
+2026-12-11T16:50:16Z,www.pishop.us,https://www.pishop.us/product/raspberry-pi-hq-camera-m12/,Raspberry Pi High Quality Camera M12 Mount | SC0870,ok,p3-pishop-hqm12
+2026-12-11T16:50:27Z,www.canakit.com,https://www.canakit.com/raspberry-pi-hq-camera-m12.html,Raspberry Pi HQ Camera - M12 Mount,ok,p3-canakit-hqm12
+2026-12-11T16:50:39Z,www.arducam.com,https://www.arducam.com/b0242-arducam-imx477-hq-camera.html,Just a moment...,botcheck,Just a moment...
+2026-12-11T16:52:25Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:52:30Z,www.bing.com,https://www.bing.com/search?q=Brennan+N2603-12-12-12-SS+tee+price,Brennan N2603-12-12-12-SS tee price - Search,ok,bing: Brennan N2603-12-12-12-SS tee price
+2026-12-11T16:52:38Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:52:43Z,www.bing.com,https://www.bing.com/search?q=Brennan+N2603-12-08-08-SS+reducing+tee,Brennan N2603-12-08-08-SS reducing tee - Search,ok,bing: Brennan N2603-12-08-08-SS reducing tee
+2026-12-11T16:53:04Z,www.motion.com,https://www.motion.com/products/sku/02914249,BRENNAN INDUSTRIES INC | N2603-12-12-12-SS,ok,p3-motion-n2603-121212
+2026-12-11T16:53:15Z,www.motion.com,https://www.motion.com/products/sku/02914577,BRENNAN INDUSTRIES INC | N2603-12-08-08-SS,ok,p3-motion-n2603-120808
+2026-12-11T16:54:09Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:54:16Z,www.bing.com,https://www.bing.com/search?q=Edmund+Optics+50.8mm+diameter+1064nm+V-coat+laser+grade+fused+silica+window,Edmund Optics 50.8mm diameter 1064nm V-coat laser grade fused silica window - Search,ok,bing: Edmund Optics 50.8mm diameter 1064nm V-coat laser grade fused silica window
+2026-12-11T16:54:35Z,www.edmundoptics.com,https://www.edmundoptics.com/search/,"50.8mm Dia., 9.53mm Thick, 1064nm, λ/10 Fused Silica Window",ok,p3-edm-search-com
+2026-12-11T16:54:41Z,www.edmundoptics.co.uk,https://www.edmundoptics.co.uk/search/,"50.8mm Dia., 9.53mm Thick, 1064nm, λ/10 Fused Silica Window",ok,p3-edm-search-uk
+2026-12-11T16:57:31Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+YLR-400,Ipg Ylr-400 for sale | eBay,ok,ebs3-ipg-ylr-400
+2026-12-11T16:57:39Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+YLR-500,Ipg Ylr-500 for sale | eBay,ok,ebs3-ipg-ylr-500
+2026-12-11T16:57:49Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+fiber+laser+400W+single+mode,Ipg Fiber Laser 400W Single Mode for sale | eBay,ok,ebs3-ipg-400w-sm
+2026-12-11T16:57:58Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=SPI+redPOWER+fiber+laser,SPI Redpower Fiber Laser for sale | eBay,ok,ebs3-spi-redpower
+2026-12-11T16:58:06Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=500W+single+mode+fiber+laser+1070,500W Single Mode Fiber Laser 1070 for sale | eBay,ok,ebs3-500w-sm
+2026-12-11T16:58:30Z,ocoindustrial.com,https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860,IPG LASER YLR-400-SM-EOS SINGLE-MODE FIBER LASER 400W M6860 | OCO Industrial,ok,p4-oco-m6860
+2026-12-11T16:58:40Z,www.laserresale.com,https://www.laserresale.com/?fa=app.view&it=7622,IPG Photonics YLR-500-AC-Y11 | Industrial Lasers | Laser Resale,ok,p4-lr-7622
+2026-12-11T16:58:53Z,www.ebay.ca,https://www.ebay.ca/itm/387576560381,IPG YLR-400-SM-EOS Laser GmbH Siemensstrasse 7 406P | eBay,ok,p4-eb-387576560381

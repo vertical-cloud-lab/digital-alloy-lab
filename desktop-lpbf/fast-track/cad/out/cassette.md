@@ -69,11 +69,11 @@ The frame redrawn with a through-pocket of side s and corner radius r on all six
 | 25.4 | 259.91 | 261.9 | 285.79 |
 | 38.1 | 267.32 | 269.3 | over 289 |
 
-The model's estimated 266 mm square opening: passes.
+The real opening (#350, Ideal Vacuum's STEP: 256.54 mm square, R11.43 corners): passes.
 
 Rolled 39.3 deg through a 19.4 mm wall with a square hole (no pocket behind it): needs 207.3 mm in 2D; in 3D hole 207.8 mm: passes, hole 206.8 mm: blocked at step 4.
 
-Run time 337 s.
+Run time 310 s.
 
 ## 5. The live-reads worker's estimates of the opening (243, 250, 255, 260 mm; estimates until Ideal Vacuum's P107540 drawing)
 

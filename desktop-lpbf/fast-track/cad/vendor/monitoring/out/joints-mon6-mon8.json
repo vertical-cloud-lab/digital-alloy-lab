@@ -1,0 +1,359 @@
+{
+ "note": "Gaps (mm) at the PicoScope's and the patches' joints in the built states, OCC distances between the parts as placed (mon_clip.py prep, #363)",
+ "FT-1": {
+  "joints": {
+   "patch_to_tube": 0.0,
+   "patch_to_ring": 0.0,
+   "lead_to_patch": 0.0,
+   "plug_to_lead": 0.0,
+   "pico_to_bench": 0.0,
+   "mon10_to_pico": 0.0,
+   "patch_solids": 2,
+   "each_patch": [
+    {
+     "to_tube": 0.0,
+     "to_ring": 53.933
+    },
+    {
+     "to_tube": 9.0,
+     "to_ring": 0.0
+    }
+   ],
+   "usb_port_to_pc": {
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]": 25.3,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]": 22.48,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]": 309.16,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [supply face]": 316.57,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [diagnostic light]": 320.24,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts]": 340.21,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights]": 353.16,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [service tag]": 348.81,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]": 184.97,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]": 96.86,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [board]": 170.38,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [fingers, header pins]": 168.9,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers]": 171.24,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]": 172.17,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [chips]": 188.98,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]": 313.6,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [dsub nuts (thread-locked)]": 312.27
+   },
+   "lead_nearest": [
+    [
+     1.99,
+     "Window ring, \u00d8100 seat (MK-02)"
+    ],
+    [
+     2.17,
+     "Window retaining flange (MK-02)"
+    ],
+    [
+     3.5,
+     "Window-stack screws, M3 x 12 flat head, flush (8)"
+    ],
+    [
+     3.75,
+     "Beam tube centre section, split, long (MK-10)"
+    ],
+    [
+     3.8,
+     "Box door (the lid): window bore, camera port"
+    ],
+    [
+     6.39,
+     "Inner clamp ring, \u00d8120 (MK-02)"
+    ]
+   ],
+   "plug_nearest": [
+    [
+     0.3,
+     "Box door (the lid): window bore, camera port"
+    ],
+    [
+     13.24,
+     "Window ring, \u00d8100 seat (MK-02)"
+    ],
+    [
+     13.48,
+     "Window retaining flange (MK-02)"
+    ],
+    [
+     14.23,
+     "Inner clamp ring, \u00d8120 (MK-02)"
+    ],
+    [
+     16.69,
+     "Cover-slide holder, \u00d892 opening (MK-02)"
+    ],
+    [
+     20.0,
+     "Window-stack screws, M3 x 12 flat head, flush (8)"
+    ]
+   ],
+   "picoscope_nearest": [
+    [
+     0.0,
+     "Bench top"
+    ],
+    [
+     0.0,
+     "Closed-loop box: Hammond 1590E (MON10)"
+    ],
+    [
+     2.71,
+     "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant"
+    ],
+    [
+     6.89,
+     "Cabinet stand: foot plates"
+    ],
+    [
+     7.5,
+     "Cabinet stand: two 30 mm T-slot uprights"
+    ],
+    [
+     10.1,
+     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]"
+    ]
+   ]
+  },
+  "leads": {
+   "beam tube": {
+    "length_mm": 100.9,
+    "bends": [
+     {
+      "R": 5.0,
+      "deg": 90.0
+     },
+     {
+      "R": 5.0,
+      "deg": 90.0
+     },
+     {
+      "R": 5.0,
+      "deg": 90.0
+     },
+     {
+      "R": 5.0,
+      "deg": 90.0
+     }
+    ],
+    "min_R": 5.0,
+    "spare_mm": 888.0
+   },
+   "window ring": {
+    "length_mm": 87.9,
+    "bends": [
+     {
+      "R": 5.0,
+      "deg": 30.3
+     },
+     {
+      "R": 56.7,
+      "deg": 2.7
+     },
+     {
+      "R": 56.7,
+      "deg": 13.6
+     },
+     {
+      "R": 56.7,
+      "deg": 13.6
+     },
+     {
+      "R": 56.7,
+      "deg": 13.6
+     },
+     {
+      "R": 5.0,
+      "deg": 12.9
+     },
+     {
+      "R": 5.0,
+      "deg": 75.9
+     }
+    ],
+    "min_R": 5.0,
+    "spare_mm": 901.0
+   }
+  }
+ },
+ "FT-1V": {
+  "joints": {
+   "patch_to_tube": 0.0,
+   "patch_to_ring": 0.0,
+   "lead_to_patch": 0.0,
+   "plug_to_lead": 0.0,
+   "pico_to_bench": 0.0,
+   "mon10_to_pico": 0.0,
+   "patch_solids": 2,
+   "each_patch": [
+    {
+     "to_tube": 0.0,
+     "to_ring": 15.2
+    },
+    {
+     "to_tube": 17.183,
+     "to_ring": 0.0
+    }
+   ],
+   "usb_port_to_pc": {
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]": 25.3,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]": 22.48,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]": 309.16,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [supply face]": 316.57,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [diagnostic light]": 320.24,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts]": 340.21,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights]": 353.16,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [service tag]": 348.81,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]": 184.97,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]": 96.86,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [board]": 170.38,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [fingers, header pins]": 168.9,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers]": 171.24,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]": 172.17,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [chips]": 188.98,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]": 313.6,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [dsub nuts (thread-locked)]": 312.27
+   },
+   "lead_nearest": [
+    [
+     2.13,
+     "Window ring (MK-02)"
+    ],
+    [
+     3.5,
+     "Window retaining flange (MK-02)"
+    ],
+    [
+     3.55,
+     "Window-stack screws, M4 x 12 flat head, flush (6)"
+    ],
+    [
+     3.8,
+     "Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)"
+    ],
+    [
+     4.54,
+     "Beam tube centre section, split, short (MK-10)"
+    ],
+    [
+     14.8,
+     "Beam-tube lens collar, clamped on the lens (MK-10)"
+    ]
+   ],
+   "plug_nearest": [
+    [
+     0.3,
+     "Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)"
+    ],
+    [
+     13.1,
+     "Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)"
+    ],
+    [
+     13.43,
+     "Window ring (MK-02)"
+    ],
+    [
+     14.27,
+     "Window retaining flange (MK-02)"
+    ],
+    [
+     14.52,
+     "Cube O-rings P108428 (6, Viton)"
+    ],
+    [
+     17.24,
+     "Ideal Vacuum 12 in. Cube frame P107540"
+    ]
+   ],
+   "picoscope_nearest": [
+    [
+     0.0,
+     "Bench top"
+    ],
+    [
+     0.0,
+     "Closed-loop box: Hammond 1590E (MON10)"
+    ],
+    [
+     2.71,
+     "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant"
+    ],
+    [
+     6.89,
+     "Cabinet stand: foot plates"
+    ],
+    [
+     7.5,
+     "Cabinet stand: two 30 mm T-slot uprights"
+    ],
+    [
+     10.1,
+     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]"
+    ]
+   ]
+  },
+  "leads": {
+   "beam tube": {
+    "length_mm": 88.4,
+    "bends": [
+     {
+      "R": 5.0,
+      "deg": 90.0
+     },
+     {
+      "R": 5.0,
+      "deg": 90.0
+     },
+     {
+      "R": 5.0,
+      "deg": 90.0
+     },
+     {
+      "R": 5.0,
+      "deg": 90.0
+     }
+    ],
+    "min_R": 5.0,
+    "spare_mm": 900.0
+   },
+   "window ring": {
+    "length_mm": 72.6,
+    "bends": [
+     {
+      "R": 5.0,
+      "deg": 37.8
+     },
+     {
+      "R": 47.7,
+      "deg": 6.9
+     },
+     {
+      "R": 47.7,
+      "deg": 12.6
+     },
+     {
+      "R": 47.7,
+      "deg": 12.6
+     },
+     {
+      "R": 47.7,
+      "deg": 12.6
+     },
+     {
+      "R": 5.0,
+      "deg": 19.4
+     },
+     {
+      "R": 5.0,
+      "deg": 72.3
+     }
+    ],
+    "min_R": 5.0,
+    "spare_mm": 916.0
+   }
+  }
+ }
+}

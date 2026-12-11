@@ -10,7 +10,7 @@ geometry from ft_model itself (P, levels() and the parts of build(state)) and re
      (the MON camera and light parts included); the window's clear aperture and the lens's exit aperture analytically;
   2. scan angles per galvo against the head's and the lens's limits;
   3. back-reflection: the specular return from a flat plate, its displacement at the scan mirrors, the fraction that
-     passes the mirrors' 25 mm aperture, the head's entrance aperture and the input turret (CAD v2's estimates), the
+     passes the mirrors' 25 mm aperture, the head's entrance bore and the input turret's (as drawn, #364), the
      power that could reach the fibre core; and where the return lands in the v2 scene (ray cast on its parts);
   4. footprint and irradiance on the cover slide and the window at v2's heights;
   5. thermal lens at v2's heights and stack centres: static r-z solve, and the steady and transient 2D solves while
@@ -49,9 +49,12 @@ D_BEAM = P["beam_d"]                     # 5 mm collimated beam (1/e2)
 STATES = {"box": "FT-1", "cube": "FT-1V"}
 FIELDS = {"build area Ø30": 15.0, "plate Ø40": 20.0}
 # The exit pupil's height sets k (chief-ray angle u = k theta). Round 2 took the LINOS recommended mirror distances
-# (k 0.60-0.86). CAD v2 hangs the head so that its input axis (the Y mirror) is head_in_z = 43.5 mm above the lens's
-# flange A, and the X mirror head_disp = 30.4 mm beyond it (estimates in ft_vendor.HS): see v2_pupil().
+# (k 0.60-0.86). CAD v2 hangs the head on the lens with its input axis (the Y mirror) 34.6 mm above the lens's flange A
+# (#364: the head's base 4.6 above flange A on the adapter, plus head_in_z = 30.0 from SCANLAB's drawing; it was 43.5,
+# est.), and the X mirror head_disp = 29.88 mm beyond it: see v2_pupil(), which reads them off the model.
 CLIP = 2.0                               # beam radius counted to 2w (0.03 % of the power outside)
+R_ENTR, R_TURRET = 17.5, 16.5            # #364: the head's entrance bore (Ø35 H7) and the turret's (Ø33), as drawn
+                                         # (lo_parts.py; were Ø18 and Ø16, est.)
 EXCLUDE = ("Window, ", "Cover slide,", "Substrate", "Well block", "LINOS", "Powder", "Bench top")
 APERTURE_PARTS = ("Cover-slide holder", "Cover-slide drop tube", "Inner clamp ring", "Box door", "Cube top plate",
                   "Window ring", "Window retaining flange", "Window-stack screws", "Beam tube centre section",
@@ -62,13 +65,16 @@ def v2_pupil():
     """Mirror and pupil heights in CAD v2 against round 2's reading of the LINOS datasheet."""
     L = O.LINOS
     first_above_A = L["above_flange"] - (L["m2"] - L["m2_mech"])          # 16.0: first surface above flange A
-    m2_v2 = P["head_in_z"] - first_above_A                                 # Y mirror before the first surface
+    lv = M.levels("FT-1")                                                  # #364: the Y mirror above flange A, as drawn
+    y_above_A = lv["head_bot"] + P["head_in_z"] - lv["lens_top"]           # 34.6 (head on its adapter, 4.6 above A)
+    m2_v2 = y_above_A - first_above_A                                      # Y mirror before the first surface
     m1_v2 = m2_v2 + P["head_disp"]                                         # X mirror
     z_first = O.Z_FIRST                                                    # 360.8 above the focus (air)
     z_ep = z_first + (m2_v2 + m1_v2) / 2
     k_lo = 1 - (z_ep - L["WD"]) / F                                        # front principal plane at the lens bottom
     k_hi = 1 - (z_ep - z_first) / F                                        # ... at the first surface
-    return dict(m2_before_first_surface_mm=m2_v2, m1_before_first_surface_mm=m1_v2, EP_above_focus_mm=z_ep,
+    return dict(y_mirror_above_flange_A_mm=y_above_A, m2_before_first_surface_mm=m2_v2,
+                m1_before_first_surface_mm=m1_v2, EP_above_focus_mm=z_ep,
                 k_range=(k_lo, k_hi), v1=dict(m2=L["m2"], m1_head=L["m2"] + 29.88, m1_linos=L["m2"] + L["m1"],
                                                EP_above_focus_mm=O.Z_EP, k_range=O.K_RANGE),
                 cad_pivot_above_bed_mm=P["pivot"], cad_k=F / (P["pivot"] - O.plates_focus_shift()))
@@ -177,18 +183,19 @@ def frac_in_disc(delta, a, w):
 
 def return_chain(r_rel, k, P_in=O.P_LASER):
     """Specular return from a flat plate at r_rel from the lens axis: displacement at the pupil, and the power left
-    after the mirrors (25 mm aperture), the head's entrance aperture and the input turret (CAD v2 estimates), and
-    the power into the fibre core (mode overlap exp(-(2 delta / D)^2))."""
+    after the mirrors (25 mm aperture), the head's entrance bore and the input turret's bore (#364: as drawn from
+    SCANLAB's drawings and the listing photos, lo_parts.py), and the power into the fiber core (mode overlap
+    exp(-(2 delta / D)^2))."""
     w = D_BEAM / 2
     delta = 2 * k * r_rel
     P0 = O.R_AL * O.T_ROUND * P_in
     f_mirror = frac_in_disc(delta, O.HEAD["aperture"] / 2, w)
-    f_entr = frac_in_disc(delta, 9.0, w)          # ft_vendor.scanlab_hurryscan25: entrance aperture Ø18 (est.)
-    f_turret = frac_in_disc(delta, 8.0, w)         # ft_vendor.hurryscan_input_stack: turret bore Ø16 (est.)
+    f_entr = frac_in_disc(delta, R_ENTR, w)        # the head's entrance: M39 x 1 over a Ø35 H7 bore (SCANLAB's drawing)
+    f_turret = frac_in_disc(delta, R_TURRET, w)    # the input turret's bore, Ø33 (lo_parts.input_stack; est.)
     eta = math.exp(-(2 * delta / D_BEAM) ** 2)
     return dict(r_rel_mm=r_rel, k=k, delta_mm=delta, returned_W=P0,
                 miss_mirror_edge_mm=delta - O.HEAD["aperture"] / 2 - CLIP * w,
-                miss_entrance_edge_mm=delta - 9.0 - CLIP * w, miss_turret_edge_mm=delta - 8.0 - CLIP * w,
+                miss_entrance_edge_mm=delta - R_ENTR - CLIP * w, miss_turret_edge_mm=delta - R_TURRET - CLIP * w,
                 W_on_mirrors=P0 * f_mirror, W_past_entrance=P0 * min(f_mirror, f_entr),
                 W_past_turret=P0 * min(f_mirror, f_entr, f_turret), W_core=P0 * eta,
                 angle_at_fibre_x_divergence=2 * delta / D_BEAM)

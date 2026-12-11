@@ -1,0 +1,2731 @@
+{
+ "gantry": "four_post_braced_front_g3",
+ "states": {
+  "S1": {
+   "n_parts": 32,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": []
+  },
+  "S2": {
+   "n_parts": 57,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Water-cooled beam dump, 1 kW (EKSMA 990-0820 class, envelope)",
+     "b": "Dump water lines",
+     "volume_mm3": 26.3,
+     "why": "hose on the dump"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Water-cooled beam dump, 1 kW (EKSMA 990-0820 class, envelope)",
+     "clearance_mm": 2.7
+    },
+    {
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "clearance_mm": 16.62
+    },
+    {
+     "part": "Beam tube centre section, split, long (MK-10)",
+     "clearance_mm": 20.88
+    },
+    {
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 22.47
+    },
+    {
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "clearance_mm": 24.52
+    },
+    {
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 24.69
+    },
+    {
+     "part": "Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)",
+     "clearance_mm": 24.73
+    },
+    {
+     "part": "Window retaining flange (MK-02)",
+     "clearance_mm": 26.36
+    }
+   ],
+   "apertures": {
+    "door bore (\u00d894)": {
+     "height_above_bed_mm": 148.1,
+     "opening_r_mm": 47.0,
+     "need_r_mm": 20.28,
+     "margin_mm": 26.72,
+     "margin_over_pivot_range_mm": 25.48
+    },
+    "inner clamp ring (\u00d890)": {
+     "height_above_bed_mm": 142.1,
+     "opening_r_mm": 45.0,
+     "need_r_mm": 20.01,
+     "margin_mm": 24.99,
+     "margin_over_pivot_range_mm": 23.81
+    },
+    "window ring ledge (\u00d890)": {
+     "height_above_bed_mm": 152.0,
+     "opening_r_mm": 45.0,
+     "need_r_mm": 20.46,
+     "margin_mm": 24.54,
+     "margin_over_pivot_range_mm": 23.28
+    },
+    "window clear aperture (\u00d890)": {
+     "height_above_bed_mm": 157.0,
+     "opening_r_mm": 45.0,
+     "need_r_mm": 20.68,
+     "margin_mm": 24.32,
+     "margin_over_pivot_range_mm": 23.01
+    },
+    "window flange, lower face (\u00d888 about the tube)": {
+     "height_above_bed_mm": 157.5,
+     "opening_r_mm": 44.0,
+     "need_r_mm": 17.21,
+     "margin_mm": 26.79,
+     "margin_over_pivot_range_mm": 25.48
+    },
+    "window flange, upper face (\u00d888 about the tube)": {
+     "height_above_bed_mm": 163.5,
+     "opening_r_mm": 44.0,
+     "need_r_mm": 17.48,
+     "margin_mm": 26.52,
+     "margin_over_pivot_range_mm": 25.16
+    },
+    "cover slide holder (\u00d892)": {
+     "height_above_bed_mm": 125.5,
+     "opening_r_mm": 46.0,
+     "need_r_mm": 22.76,
+     "margin_mm": 23.24,
+     "margin_over_pivot_range_mm": 22.19
+    },
+    "cover slide holder top (\u00d892)": {
+     "height_above_bed_mm": 142.1,
+     "opening_r_mm": 46.0,
+     "need_r_mm": 23.51,
+     "margin_mm": 22.49,
+     "margin_over_pivot_range_mm": 21.31
+    },
+    "beam tube lower spigot (\u00d888)": {
+     "height_above_bed_mm": 166.5,
+     "opening_r_mm": 44.0,
+     "need_r_mm": 17.61,
+     "margin_mm": 26.39,
+     "margin_over_pivot_range_mm": 25.0
+    },
+    "beam tube upper spigot (\u00d880)": {
+     "height_above_bed_mm": 285.1,
+     "opening_r_mm": 40.0,
+     "need_r_mm": 22.96,
+     "margin_mm": 17.04,
+     "margin_over_pivot_range_mm": 14.67
+    },
+    "lens collar floor ring (\u00d880)": {
+     "height_above_bed_mm": 288.1,
+     "opening_r_mm": 40.0,
+     "need_r_mm": 23.09,
+     "margin_mm": 16.91,
+     "margin_over_pivot_range_mm": 14.5
+    }
+   }
+  },
+  "FT-0": {
+   "n_parts": 101,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable",
+     "b": "Lead pigtail, 4 heater + 2 TC wires",
+     "volume_mm3": 6.0,
+     "why": "wires in the terminal block"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "FT-0 spreader bar, 48 mm, ground edge, parked (M4)",
+     "clearance_mm": 5.9
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    },
+    {
+     "part": "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "clearance_mm": 8.72
+    },
+    {
+     "part": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "clearance_mm": 9.5
+    }
+   ],
+   "sight": {
+    "hopper at the right park (hx 37.5)": {
+     "camera_sees_pct": 100.0,
+     "MON2_lights_pct": 100.0,
+     "MON3_lights_pct": 90.8
+    },
+    "hopper at the left park (hx -33.6)": {
+     "camera_sees_pct": 100.0,
+     "MON2_lights_pct": 100.0,
+     "MON3_lights_pct": 90.8
+    }
+   }
+  },
+  "FT-1": {
+   "n_parts": 134,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Recoater M8 data and power cable",
+     "volume_mm3": 230.6,
+     "why": "cable through the gland"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Substrate 112 x 51 x 6 (MK-26)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "clearance_mm": 2.76
+    },
+    {
+     "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "clearance_mm": 3.0
+    },
+    {
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 3.63
+    },
+    {
+     "part": "Window retaining flange (MK-02)",
+     "clearance_mm": 4.16
+    },
+    {
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 4.33
+    },
+    {
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "clearance_mm": 5.58
+    },
+    {
+     "part": "Beam tube centre section, split, long (MK-10)",
+     "clearance_mm": 5.7
+    }
+   ],
+   "apertures": {
+    "door bore (\u00d894)": {
+     "height_above_bed_mm": 148.1,
+     "opening_r_mm": 47.0,
+     "need_r_mm": 38.56,
+     "margin_mm": 8.44,
+     "margin_over_pivot_range_mm": 5.55
+    },
+    "inner clamp ring (\u00d890)": {
+     "height_above_bed_mm": 142.1,
+     "opening_r_mm": 45.0,
+     "need_r_mm": 39.55,
+     "margin_mm": 5.45,
+     "margin_over_pivot_range_mm": 2.66
+    },
+    "window ring ledge (\u00d890)": {
+     "height_above_bed_mm": 152.0,
+     "opening_r_mm": 45.0,
+     "need_r_mm": 37.92,
+     "margin_mm": 7.08,
+     "margin_over_pivot_range_mm": 4.13
+    },
+    "window clear aperture (\u00d890)": {
+     "height_above_bed_mm": 157.0,
+     "opening_r_mm": 45.0,
+     "need_r_mm": 37.52,
+     "margin_mm": 7.48,
+     "margin_over_pivot_range_mm": 4.64
+    },
+    "window flange, lower face (\u00d888 about the tube)": {
+     "height_above_bed_mm": 157.5,
+     "opening_r_mm": 44.0,
+     "need_r_mm": 38.79,
+     "margin_mm": 5.21,
+     "margin_over_pivot_range_mm": 2.09
+    },
+    "window flange, upper face (\u00d888 about the tube)": {
+     "height_above_bed_mm": 163.5,
+     "opening_r_mm": 44.0,
+     "need_r_mm": 37.77,
+     "margin_mm": 6.23,
+     "margin_over_pivot_range_mm": 3.0
+    },
+    "cover slide holder (\u00d892)": {
+     "height_above_bed_mm": 125.5,
+     "opening_r_mm": 46.0,
+     "need_r_mm": 41.45,
+     "margin_mm": 4.55,
+     "margin_over_pivot_range_mm": 2.77
+    },
+    "cover slide holder top (\u00d892)": {
+     "height_above_bed_mm": 142.1,
+     "opening_r_mm": 46.0,
+     "need_r_mm": 40.12,
+     "margin_mm": 5.88,
+     "margin_over_pivot_range_mm": 4.37
+    },
+    "beam tube lower spigot (\u00d888)": {
+     "height_above_bed_mm": 166.5,
+     "opening_r_mm": 44.0,
+     "need_r_mm": 37.26,
+     "margin_mm": 6.74,
+     "margin_over_pivot_range_mm": 3.45
+    },
+    "beam tube upper spigot (\u00d880)": {
+     "height_above_bed_mm": 285.1,
+     "opening_r_mm": 40.0,
+     "need_r_mm": 26.93,
+     "margin_mm": 13.07,
+     "margin_over_pivot_range_mm": 10.97
+    },
+    "lens collar floor ring (\u00d880)": {
+     "height_above_bed_mm": 288.1,
+     "opening_r_mm": 40.0,
+     "need_r_mm": 26.81,
+     "margin_mm": 13.19,
+     "margin_over_pivot_range_mm": 11.13
+    }
+   },
+   "recoater_clashes": [],
+   "recoater_gaps": [
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 2.0,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "Well-block heater and TC leads (T3)",
+     "min_gap_mm": 2.05,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 3.0,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Cord clamp (MK-28)",
+     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "min_gap_mm": 3.0,
+     "at_hx": -44.5
+    },
+    {
+     "mover": "Silicone-cord blade, 3 mm, 57 long",
+     "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "min_gap_mm": 3.0,
+     "at_hx": -31.9
+    },
+    {
+     "mover": "Cord clamp (MK-28)",
+     "part": "Substrate 112 x 51 x 6 (MK-26)",
+     "min_gap_mm": 3.0,
+     "at_hx": -31.9
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Deck plate, 306 x 245 (MK-01)",
+     "min_gap_mm": 3.77,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
+     "part": "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
+     "min_gap_mm": 4.0,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
+     "part": "PEEK base plate under the slot nozzle, 2 mm (MK-27)",
+     "min_gap_mm": 4.0,
+     "at_hx": -57.2
+    },
+    {
+     "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
+     "part": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+     "min_gap_mm": 4.0,
+     "at_hx": -70.0
+    }
+   ],
+   "piston": {
+    "pz=-15": {
+     "clashes": [
+      {
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Overflow cup, T3 (MK-30)",
+       "volume_mm3": 124.9
+      }
+     ],
+     "plate_bottom_above_deck_mm": 7.7,
+     "block_top_below_gland_mm": 23.0,
+     "rope_inside_bore": true
+    },
+    "pz=+5": {
+     "clashes": [],
+     "plate_bottom_above_deck_mm": 27.7,
+     "block_top_below_gland_mm": 3.0,
+     "rope_inside_bore": true
+    },
+    "rod_length_mm": 84.6,
+    "stage_stroke_used_mm": 20.0,
+    "stage_travel_mm": 20.0,
+    "atm_force_on_rod_N": 12.8
+   },
+   "mesh": {
+    "recoater": {
+     "poses": 61,
+     "contacts": [],
+     "n_contacts": 0,
+     "nearest": [
+      {
+       "sweep": "recoater",
+       "mover": "Carriage bracket and arm (MK-28)",
+       "part": "Stage shield (MK-12)",
+       "min_dist_mm": 2.0,
+       "at": -76.2
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
+       "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+       "min_dist_mm": 2.0,
+       "at": -71.2
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
+       "part": "Substrate 112 x 51 x 6 (MK-26)",
+       "min_dist_mm": 2.0,
+       "at": -63.7
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Carriage bracket and arm (MK-28)",
+       "part": "Well-block heater and TC leads (T3)",
+       "min_dist_mm": 2.06,
+       "at": -76.2
+      },
+      {
+       "sweep": "recoater",
+       "mover": "X-LSM carriage",
+       "part": "Stage shield (MK-12)",
+       "min_dist_mm": 3.0,
+       "at": -76.2
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Cord clamp (MK-28)",
+       "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+       "min_dist_mm": 3.0,
+       "at": -46.2
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Cord clamp (MK-28)",
+       "part": "Substrate 112 x 51 x 6 (MK-26)",
+       "min_dist_mm": 3.0,
+       "at": -46.2
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Silicone-cord blade, 3 mm, 57 long",
+       "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+       "min_dist_mm": 3.0,
+       "at": -41.2
+      },
+      {
+       "sweep": "recoater",
+       "mover": "X-LSM carriage",
+       "part": "Deck plate, 306 x 245 (MK-01)",
+       "min_dist_mm": 3.77,
+       "at": -76.2
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
+       "part": "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
+       "min_dist_mm": 4.0,
+       "at": -76.2
+      }
+     ]
+    },
+    "piston": {
+     "poses": 21,
+     "contacts": [
+      {
+       "pose": -15.0,
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Overflow cup, T3 (MK-30)"
+      },
+      {
+       "pose": -14.0,
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Overflow cup, T3 (MK-30)"
+      },
+      {
+       "pose": -13.0,
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Overflow cup, T3 (MK-30)"
+      },
+      {
+       "pose": -12.0,
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Overflow cup, T3 (MK-30)"
+      },
+      {
+       "pose": -11.0,
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Overflow cup, T3 (MK-30)"
+      }
+     ],
+     "n_contacts": 5,
+     "nearest": [
+      {
+       "sweep": "piston",
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Overflow cup, T3 (MK-30)",
+       "min_dist_mm": 0.0,
+       "at": -11.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Piston rod (MK-06)",
+       "part": "Rod gland plate, 2 O-rings (MK-07)",
+       "min_dist_mm": 0.09,
+       "at": -15.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Substrate 112 x 51 x 6 (MK-26)",
+       "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+       "min_dist_mm": 0.1,
+       "at": -4.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+       "min_dist_mm": 0.1,
+       "at": -13.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Substrate 112 x 51 x 6 (MK-26)",
+       "part": "Cord clamp (MK-28)",
+       "min_dist_mm": 1.5,
+       "at": 3.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Substrate 112 x 51 x 6 (MK-26)",
+       "part": "Silicone-cord blade, 3 mm, 57 long",
+       "min_dist_mm": 2.0,
+       "at": 2.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Substrate screws, M3 x 25 socket head from below (4)",
+       "part": "Overflow cup, T3 (MK-30)",
+       "min_dist_mm": 2.55,
+       "at": -15.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Silicone-cord blade, 3 mm, 57 long",
+       "min_dist_mm": 2.8,
+       "at": 5.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+       "part": "Rod gland plate, 2 O-rings (MK-07)",
+       "min_dist_mm": 3.0,
+       "at": 5.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+       "part": "Gland screws M5 x 25 with bonded seals (4)",
+       "min_dist_mm": 3.0,
+       "at": 5.0
+      }
+     ]
+    }
+   },
+   "sight": {
+    "hopper at the right park (hx 76.5)": {
+     "camera_sees_pct": 100.0,
+     "MON2_lights_pct": 100.0,
+     "MON3_lights_pct": 66.7
+    }
+   }
+  },
+  "FT-1V": {
+   "n_parts": 128,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 587.8,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "KF-25 ports: pump, Pirani, argon, exhaust, 2 electrical feedthroughs",
+     "b": "KF-25 pump hose and valve",
+     "volume_mm3": 47.6,
+     "why": "hose on the pump port"
+    },
+    {
+     "a": "Rotary-vane pump (McMaster 4396K21 class, envelope est.)",
+     "b": "KF-25 pump hose and valve",
+     "volume_mm3": 598.5,
+     "why": "hose on the pump inlet"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M4 x 12 flat head, flush (6)",
+     "volume_mm3": 443.2,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Cord clamp (MK-08)",
+     "clearance_mm": 3.49
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 46 long",
+     "clearance_mm": 3.94
+    },
+    {
+     "part": "Cover-slide holder, \u00d844 opening (MK-02)",
+     "clearance_mm": 4.38
+    },
+    {
+     "part": "Cover-slide drop tube from the top plate (MK-02)",
+     "clearance_mm": 5.93
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    }
+   ],
+   "apertures": {
+    "window ring ledge / flange (\u00d844)": {
+     "height_above_bed_mm": 251.8,
+     "opening_r_mm": 22.0,
+     "need_r_mm": 14.01,
+     "margin_mm": 7.99,
+     "margin_over_pivot_range_mm": 4.63
+    },
+    "window top": {
+     "height_above_bed_mm": 261.3,
+     "opening_r_mm": 22.0,
+     "need_r_mm": 12.98,
+     "margin_mm": 9.02,
+     "margin_over_pivot_range_mm": 5.53
+    },
+    "cover slide holder (\u00d844)": {
+     "height_above_bed_mm": 130.0,
+     "opening_r_mm": 22.0,
+     "need_r_mm": 17.11,
+     "margin_mm": 4.89,
+     "margin_over_pivot_range_mm": 3.15
+    },
+    "beam tube lower spigot (\u00d850)": {
+     "height_above_bed_mm": 265.8,
+     "opening_r_mm": 25.0,
+     "need_r_mm": 15.5,
+     "margin_mm": 9.5,
+     "margin_over_pivot_range_mm": 5.95
+    },
+    "beam tube upper spigot (\u00d850)": {
+     "height_above_bed_mm": 286.5,
+     "opening_r_mm": 25.0,
+     "need_r_mm": 13.27,
+     "margin_mm": 11.73,
+     "margin_over_pivot_range_mm": 7.9
+    }
+   },
+   "recoater_clashes": [],
+   "recoater_gaps": [
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 2.0,
+     "at_hx": -45.8
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 3.0,
+     "at_hx": -45.8
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "min_gap_mm": 3.0,
+     "at_hx": -28.9
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "min_gap_mm": 3.0,
+     "at_hx": -3.5
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Deck plate for the cube, 245 x 245 (MK-01)",
+     "min_gap_mm": 3.77,
+     "at_hx": -45.8
+    },
+    {
+     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -37.3
+    },
+    {
+     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "part": "Exhaust collector (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -37.3
+    },
+    {
+     "mover": "Silicone-cord blade, 3 mm, 46 long",
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -11.9
+    },
+    {
+     "mover": "Silicone-cord blade, 3 mm, 46 long",
+     "part": "Exhaust collector (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -11.9
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -11.9
+    }
+   ],
+   "piston": {
+    "pz=-15": {
+     "clashes": [],
+     "plate_bottom_above_deck_mm": 7.7,
+     "block_top_below_gland_mm": 23.0,
+     "rope_inside_bore": true
+    },
+    "pz=+5": {
+     "clashes": [],
+     "plate_bottom_above_deck_mm": 27.7,
+     "block_top_below_gland_mm": 3.0,
+     "rope_inside_bore": true
+    },
+    "rod_length_mm": 105.6,
+    "stage_stroke_used_mm": 20.0,
+    "stage_travel_mm": 20.0,
+    "atm_force_on_rod_N": 12.8
+   },
+   "mesh": {
+    "recoater": {
+     "poses": 41,
+     "contacts": [],
+     "n_contacts": 0,
+     "nearest": [
+      {
+       "sweep": "recoater",
+       "mover": "Carriage bracket and arm (MK-08)",
+       "part": "Stage shield (MK-12)",
+       "min_dist_mm": 2.0,
+       "at": -50.8
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+       "part": "Well block, \u00d840.00 bore (MK-03)",
+       "min_dist_mm": 2.0,
+       "at": -45.8
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+       "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+       "min_dist_mm": 2.0,
+       "at": -25.8
+      },
+      {
+       "sweep": "recoater",
+       "mover": "X-LSM carriage",
+       "part": "Stage shield (MK-12)",
+       "min_dist_mm": 3.0,
+       "at": -50.8
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Cord clamp (MK-08)",
+       "part": "Well block, \u00d840.00 bore (MK-03)",
+       "min_dist_mm": 3.0,
+       "at": -33.3
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Cord clamp (MK-08)",
+       "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+       "min_dist_mm": 3.0,
+       "at": -13.3
+      },
+      {
+       "sweep": "recoater",
+       "mover": "X-LSM carriage",
+       "part": "Deck plate for the cube, 245 x 245 (MK-01)",
+       "min_dist_mm": 3.77,
+       "at": -50.8
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+       "part": "Slot nozzle 45 x 4 mm (MK-11)",
+       "min_dist_mm": 4.0,
+       "at": -40.8
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+       "part": "Exhaust collector (MK-11)",
+       "min_dist_mm": 4.0,
+       "at": -43.3
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Silicone-cord blade, 3 mm, 46 long",
+       "part": "Slot nozzle 45 x 4 mm (MK-11)",
+       "min_dist_mm": 4.0,
+       "at": -20.8
+      }
+     ]
+    },
+    "piston": {
+     "poses": 21,
+     "contacts": [],
+     "n_contacts": 0,
+     "nearest": [
+      {
+       "sweep": "piston",
+       "mover": "Piston rod, long, for the cube (MK-06)",
+       "part": "Rod gland plate, 2 O-rings (MK-07)",
+       "min_dist_mm": 0.09,
+       "at": -15.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+       "part": "Well block, \u00d840.00 bore (MK-03)",
+       "min_dist_mm": 0.1,
+       "at": 0.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
+       "part": "Well block, \u00d840.00 bore (MK-03)",
+       "min_dist_mm": 0.1,
+       "at": -1.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
+       "part": "Overflow cup (MK-16)",
+       "min_dist_mm": 1.6,
+       "at": -15.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+       "part": "Rod gland plate, 2 O-rings (MK-07)",
+       "min_dist_mm": 3.0,
+       "at": 5.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+       "part": "Gland screws M5 x 25 with bonded seals (4)",
+       "min_dist_mm": 3.0,
+       "at": 5.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+       "part": "Cord clamp (MK-08)",
+       "min_dist_mm": 3.6,
+       "at": 3.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Piston rod, long, for the cube (MK-06)",
+       "part": "Deck plate for the cube, 245 x 245 (MK-01)",
+       "min_dist_mm": 3.62,
+       "at": -15.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Piston rod, long, for the cube (MK-06)",
+       "part": "Cube bottom plate, bored for the rod gland (MK-14)",
+       "min_dist_mm": 3.63,
+       "at": -15.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Fibreglass rope wiper",
+       "part": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+       "min_dist_mm": 3.83,
+       "at": -10.0
+      }
+     ]
+    }
+   },
+   "sight": {
+    "hopper at the right park (hx 37.5)": {
+     "camera_sees_pct": 100.0,
+     "MON2_lights_pct": 100.0,
+     "MON3_lights_pct": 90.8
+    },
+    "hopper at the left park (hx -33.6)": {
+     "camera_sees_pct": 82.6,
+     "MON2_lights_pct": 0.0,
+     "MON3_lights_pct": 90.8
+    }
+   }
+  },
+  "FT-1 (Thorlabs piston)": {
+   "n_parts": 133,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Recoater M8 data and power cable",
+     "volume_mm3": 230.6,
+     "why": "cable through the gland"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Substrate 112 x 51 x 6 (MK-26)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "clearance_mm": 2.76
+    },
+    {
+     "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "clearance_mm": 3.0
+    },
+    {
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 3.63
+    },
+    {
+     "part": "Window retaining flange (MK-02)",
+     "clearance_mm": 4.16
+    },
+    {
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 4.33
+    },
+    {
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "clearance_mm": 5.58
+    },
+    {
+     "part": "Beam tube centre section, split, long (MK-10)",
+     "clearance_mm": 5.7
+    }
+   ],
+   "piston": {
+    "pz=-15": {
+     "clashes": [
+      {
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Overflow cup, T3 (MK-30)",
+       "volume_mm3": 124.9
+      }
+     ],
+     "plate_bottom_above_deck_mm": 7.7,
+     "block_top_below_gland_mm": 23.0,
+     "rope_inside_bore": true
+    },
+    "pz=+5": {
+     "clashes": [],
+     "plate_bottom_above_deck_mm": 27.7,
+     "block_top_below_gland_mm": 3.0,
+     "rope_inside_bore": true
+    },
+    "rod_length_mm": 84.6,
+    "stage_stroke_used_mm": 20.0,
+    "stage_travel_mm": 50.0,
+    "atm_force_on_rod_N": 12.8
+   }
+  },
+  "FT-1 (bed d40)": {
+   "n_parts": 126,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Recoater M8 data and power cable",
+     "volume_mm3": 230.6,
+     "why": "cable through the gland"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Cord clamp (MK-08)",
+     "clearance_mm": 3.49
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 46 long",
+     "clearance_mm": 3.94
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    },
+    {
+     "part": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "clearance_mm": 7.58
+    }
+   ],
+   "apertures": {
+    "door bore (\u00d894)": {
+     "height_above_bed_mm": 148.1,
+     "opening_r_mm": 47.0,
+     "need_r_mm": 20.28,
+     "margin_mm": 26.72,
+     "margin_over_pivot_range_mm": 25.48
+    },
+    "inner clamp ring (\u00d890)": {
+     "height_above_bed_mm": 142.1,
+     "opening_r_mm": 45.0,
+     "need_r_mm": 20.01,
+     "margin_mm": 24.99,
+     "margin_over_pivot_range_mm": 23.81
+    },
+    "window ring ledge (\u00d890)": {
+     "height_above_bed_mm": 152.0,
+     "opening_r_mm": 45.0,
+     "need_r_mm": 20.46,
+     "margin_mm": 24.54,
+     "margin_over_pivot_range_mm": 23.28
+    },
+    "window clear aperture (\u00d890)": {
+     "height_above_bed_mm": 157.0,
+     "opening_r_mm": 45.0,
+     "need_r_mm": 20.68,
+     "margin_mm": 24.32,
+     "margin_over_pivot_range_mm": 23.01
+    },
+    "window flange, lower face (\u00d888 about the tube)": {
+     "height_above_bed_mm": 157.5,
+     "opening_r_mm": 44.0,
+     "need_r_mm": 17.21,
+     "margin_mm": 26.79,
+     "margin_over_pivot_range_mm": 25.48
+    },
+    "window flange, upper face (\u00d888 about the tube)": {
+     "height_above_bed_mm": 163.5,
+     "opening_r_mm": 44.0,
+     "need_r_mm": 17.48,
+     "margin_mm": 26.52,
+     "margin_over_pivot_range_mm": 25.16
+    },
+    "cover slide holder (\u00d892)": {
+     "height_above_bed_mm": 125.5,
+     "opening_r_mm": 46.0,
+     "need_r_mm": 22.76,
+     "margin_mm": 23.24,
+     "margin_over_pivot_range_mm": 22.19
+    },
+    "cover slide holder top (\u00d892)": {
+     "height_above_bed_mm": 142.1,
+     "opening_r_mm": 46.0,
+     "need_r_mm": 23.51,
+     "margin_mm": 22.49,
+     "margin_over_pivot_range_mm": 21.31
+    },
+    "beam tube lower spigot (\u00d888)": {
+     "height_above_bed_mm": 166.5,
+     "opening_r_mm": 44.0,
+     "need_r_mm": 17.61,
+     "margin_mm": 26.39,
+     "margin_over_pivot_range_mm": 25.0
+    },
+    "beam tube upper spigot (\u00d880)": {
+     "height_above_bed_mm": 285.1,
+     "opening_r_mm": 40.0,
+     "need_r_mm": 22.96,
+     "margin_mm": 17.04,
+     "margin_over_pivot_range_mm": 14.67
+    },
+    "lens collar floor ring (\u00d880)": {
+     "height_above_bed_mm": 288.1,
+     "opening_r_mm": 40.0,
+     "need_r_mm": 23.09,
+     "margin_mm": 16.91,
+     "margin_over_pivot_range_mm": 14.5
+    }
+   },
+   "recoater_clashes": [],
+   "recoater_gaps": [
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 2.0,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
+     "part": "Well-block heater and TC leads",
+     "min_gap_mm": 2.05,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 3.0,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "min_gap_mm": 3.0,
+     "at_hx": -19.1
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "min_gap_mm": 3.0,
+     "at_hx": -6.5
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Deck plate, 306 x 245 (MK-01)",
+     "min_gap_mm": 3.77,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -31.9
+    },
+    {
+     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "part": "Exhaust collector (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -31.9
+    },
+    {
+     "mover": "Silicone-cord blade, 3 mm, 46 long",
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -6.5
+    },
+    {
+     "mover": "Silicone-cord blade, 3 mm, 46 long",
+     "part": "Exhaust collector (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -19.1
+    }
+   ],
+   "sight": {
+    "hopper at the right park (hx 37.5)": {
+     "camera_sees_pct": 100.0,
+     "MON2_lights_pct": 100.0,
+     "MON3_lights_pct": 90.8
+    },
+    "hopper at the left park (hx -33.6)": {
+     "camera_sees_pct": 58.7,
+     "MON2_lights_pct": 0.0,
+     "MON3_lights_pct": 90.8
+    }
+   }
+  },
+  "FT-1 (bed d25)": {
+   "n_parts": 128,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Recoater M8 data and power cable",
+     "volume_mm3": 230.6,
+     "why": "cable through the gland"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d824.8 x 6 (MK-29)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Cord clamp (MK-08)",
+     "clearance_mm": 3.49
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 46 long",
+     "clearance_mm": 3.94
+    },
+    {
+     "part": "Heater plate \u00d824.8 x 24 (MK-29)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    }
+   ],
+   "recoater_clashes": [],
+   "recoater_gaps": [
+    {
+     "mover": "Silicone-cord blade, 3 mm, 46 long",
+     "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     "min_gap_mm": 0.0,
+     "at_hx": -6.5
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 2.0,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     "min_gap_mm": 2.0,
+     "at_hx": -19.1
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
+     "part": "Well-block heater and TC leads",
+     "min_gap_mm": 2.05,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 3.0,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "min_gap_mm": 3.0,
+     "at_hx": -19.1
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     "min_gap_mm": 3.0,
+     "at_hx": -6.5
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Substrate disc \u00d824.8 x 6 (MK-29)",
+     "min_gap_mm": 3.0,
+     "at_hx": 6.2
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Deck plate, 306 x 245 (MK-01)",
+     "min_gap_mm": 3.77,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -31.9
+    }
+   ],
+   "sight": {}
+  }
+ },
+ "tube_removal": {
+  "FT-1": {
+   "slide_axis": "x",
+   "-x half-shell": {
+    "poses": 31,
+    "travel_mm": 60.0,
+    "n_contacts": 3,
+    "contacts": [
+     {
+      "pose": 56.0,
+      "mover": "Tube section -x half-shell",
+      "part": "Camera port ring: MK-19b block bored 36.6 deg off vertical (MK-19)"
+     },
+     {
+      "pose": 58.0,
+      "mover": "Tube section -x half-shell",
+      "part": "Camera port ring: MK-19b block bored 36.6 deg off vertical (MK-19)"
+     },
+     {
+      "pose": 60.0,
+      "mover": "Tube section -x half-shell",
+      "part": "Camera port ring: MK-19b block bored 36.6 deg off vertical (MK-19)"
+     }
+    ],
+    "nearest": [
+     {
+      "mover": "Tube section -x half-shell",
+      "part": "Camera port ring: MK-19b block bored 36.6 deg off vertical (MK-19)",
+      "min_dist_mm": 0.0,
+      "at": 60.0
+     },
+     {
+      "mover": "Tube section -x half-shell",
+      "part": "Window retaining flange (MK-02)",
+      "min_dist_mm": 0.2,
+      "at": 0.0
+     },
+     {
+      "mover": "Tube section -x half-shell",
+      "part": "Window-stack screws, M3 x 12 flat head, flush (8)",
+      "min_dist_mm": 0.2,
+      "at": 4.0
+     },
+     {
+      "mover": "Tube section -x half-shell",
+      "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+      "min_dist_mm": 0.2,
+      "at": 0.0
+     }
+    ]
+   },
+   "+x half-shell": {
+    "poses": 31,
+    "travel_mm": 60.0,
+    "n_contacts": 0,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Tube section +x half-shell",
+      "part": "Window retaining flange (MK-02)",
+      "min_dist_mm": 0.2,
+      "at": 0.0
+     },
+     {
+      "mover": "Tube section +x half-shell",
+      "part": "Window-stack screws, M3 x 12 flat head, flush (8)",
+      "min_dist_mm": 0.2,
+      "at": 4.0
+     },
+     {
+      "mover": "Tube section +x half-shell",
+      "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+      "min_dist_mm": 0.2,
+      "at": 0.0
+     },
+     {
+      "mover": "Tube section +x half-shell",
+      "part": "Window ring, \u00d8100 seat (MK-02)",
+      "min_dist_mm": 6.2,
+      "at": 0.0
+     }
+    ]
+   },
+   "section_length_mm": 124.6
+  },
+  "FT-1V": {
+   "slide_axis": "y",
+   "-y half-shell": {
+    "poses": 31,
+    "travel_mm": 60.0,
+    "n_contacts": 0,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Tube section -y half-shell",
+      "part": "Window retaining flange (MK-02)",
+      "min_dist_mm": 0.2,
+      "at": 0.0
+     },
+     {
+      "mover": "Tube section -y half-shell",
+      "part": "Window-stack screws, M4 x 12 flat head, flush (6)",
+      "min_dist_mm": 0.2,
+      "at": 6.0
+     },
+     {
+      "mover": "Tube section -y half-shell",
+      "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+      "min_dist_mm": 0.2,
+      "at": 0.0
+     },
+     {
+      "mover": "Tube section -y half-shell",
+      "part": "Window, \u00d850.8 x 9.53 fused silica, 1064 V-coat",
+      "min_dist_mm": 5.01,
+      "at": 0.0
+     }
+    ]
+   },
+   "+y half-shell": {
+    "poses": 31,
+    "travel_mm": 60.0,
+    "n_contacts": 0,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Tube section +y half-shell",
+      "part": "Window retaining flange (MK-02)",
+      "min_dist_mm": 0.2,
+      "at": 0.0
+     },
+     {
+      "mover": "Tube section +y half-shell",
+      "part": "Window-stack screws, M4 x 12 flat head, flush (6)",
+      "min_dist_mm": 0.2,
+      "at": 12.0
+     },
+     {
+      "mover": "Tube section +y half-shell",
+      "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+      "min_dist_mm": 0.2,
+      "at": 0.0
+     },
+     {
+      "mover": "Tube section +y half-shell",
+      "part": "Window, \u00d850.8 x 9.53 fused silica, 1064 V-coat",
+      "min_dist_mm": 4.67,
+      "at": 0.0
+     }
+    ]
+   },
+   "section_length_mm": 23.7
+  }
+ },
+ "removal": {
+  "gland_bottom_below_rail_tops_mm": 12.0,
+  "rod_in_rod_end_block_mm": 22.0,
+  "rod_length_box_mm": 84.6,
+  "rod_length_cube_mm": 105.6,
+  "rod_bottom_below_block_top_at_pz_top_mm": 101.6,
+  "lift_to_free_rod_from_bore_mm": 103.6,
+  "block_top_below_gland_at_pz_top_mm": 3.0,
+  "block_top_below_gland_at_pz_bot_mm": 23.0
+ },
+ "door": {
+  "hinge_axis_y": 192.7,
+  "hinge_axis_z": 150.0,
+  "camera_on_door": true,
+  "first_contact": {
+   "angle_deg": 27.0,
+   "contacts": [
+    {
+     "pose": 27.0,
+     "mover": "Quarter-turn latch",
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)"
+    }
+   ]
+  },
+  "last_free_deg": 26.0,
+  "front_edge_rise_mm": 129.5
+ },
+ "door_no_camera": {
+  "hinge_axis_y": 192.7,
+  "hinge_axis_z": 150.0,
+  "camera_on_door": false,
+  "first_contact": {
+   "angle_deg": 27.0,
+   "contacts": [
+    {
+     "pose": 27.0,
+     "mover": "Quarter-turn latch",
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)"
+    }
+   ]
+  },
+  "last_free_deg": 26.0,
+  "front_edge_rise_mm": 129.5
+ },
+ "bed_swap": {
+  "t3": {
+   "plate": {
+    "legs": [
+     "z +104"
+    ],
+    "poses": 53,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Piston rod (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.09,
+      "at": 0.0
+     },
+     {
+      "mover": "Substrate 112 x 51 x 6 (MK-26)",
+      "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+      "min_dist_mm": 0.1,
+      "at": 0.0
+     },
+     {
+      "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+      "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+      "min_dist_mm": 0.1,
+      "at": 2.0
+     },
+     {
+      "mover": "Potted lead plug, vacuum epoxy (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.99,
+      "at": 16.0
+     },
+     {
+      "mover": "Fiberglass rope wiper, round the T3 plate",
+      "part": "Cord clamp (MK-28)",
+      "min_dist_mm": 1.42,
+      "at": 8.0
+     }
+    ],
+    "movers": [
+     "Substrate 112 x 51 x 6 (MK-26)",
+     "Heater plate 112 x 51 x 24 (MK-25)",
+     "Fiberglass rope wiper, round the T3 plate",
+     "Plate heaters, 4 x \u00d86 x 20, 50 W (T3)",
+     "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "Substrate screws, M3 x 25 socket head from below (4)",
+     "Plate thermocouple, 1/16 in. type K (MON6)",
+     "Piston rod (MK-06)",
+     "Potted lead plug, vacuum epoxy (MK-06)"
+    ],
+    "rod_end_below_block_top_mm": 101.6
+   },
+   "block": {
+    "legs": [
+     "z +60",
+     "y -18",
+     "z +124"
+    ],
+    "poses": 102,
+    "n_contacts": 8,
+    "first_contact_at_mm": 194.0,
+    "contacts": [
+     {
+      "pose": 194.0,
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Cover-slide holder, \u00d892 opening (MK-02)"
+     }
+    ],
+    "nearest": [
+     {
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+      "min_dist_mm": 0.0,
+      "at": 202.0
+     },
+     {
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Cover slide, \u00d8101.6 x 1.1 mm (\u00d84 in.)",
+      "min_dist_mm": 0.0,
+      "at": 202.0
+     },
+     {
+      "mover": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+      "part": "Overflow cup, T3 (MK-30)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Exhaust tee, 1/2 x 1/2 x 3/4 in.",
+      "min_dist_mm": 2.5,
+      "at": 0.0
+     },
+     {
+      "mover": "PEEK base plate under the exhaust collector, 2 mm (MK-27)",
+      "part": "Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
+      "min_dist_mm": 2.67,
+      "at": 8.0
+     }
+    ],
+    "movers": [
+     "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)",
+     "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
+     "PEEK base plate under the slot nozzle, 2 mm (MK-27)",
+     "Deflector pin \u00d84 x 12, in the plenum on the feed's axis (MK-27f)",
+     "Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 mesh spacers, across the slot channel (MK-27e)",
+     "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+     "PEEK base plate under the exhaust collector, 2 mm (MK-27)"
+    ],
+    "block_bbox_mm": [
+     -74.0,
+     73.5,
+     -60.0,
+     61.0,
+     -40.0,
+     15.0
+    ],
+    "front_wall_inner_y": -105.5,
+    "opening_front_y": -83.5,
+    "forward_mm": 18.0,
+    "rim_z": 138.6
+   },
+   "block_holder_off": {
+    "legs": [
+     "z +60",
+     "y -18",
+     "z +124"
+    ],
+    "poses": 102,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+      "part": "Overflow cup, T3 (MK-30)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Exhaust tee, 1/2 x 1/2 x 3/4 in.",
+      "min_dist_mm": 2.5,
+      "at": 0.0
+     },
+     {
+      "mover": "PEEK base plate under the exhaust collector, 2 mm (MK-27)",
+      "part": "Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
+      "min_dist_mm": 2.67,
+      "at": 8.0
+     },
+     {
+      "mover": "Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)",
+      "part": "Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
+      "min_dist_mm": 5.08,
+      "at": 28.0
+     },
+     {
+      "mover": "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 142.0
+     }
+    ]
+   }
+  },
+  "d40": {
+   "plate": {
+    "legs": [
+     "z +104"
+    ],
+    "poses": 53,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Piston rod (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.09,
+      "at": 0.0
+     },
+     {
+      "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+      "part": "Well block, \u00d840.00 bore (MK-03)",
+      "min_dist_mm": 0.1,
+      "at": 0.0
+     },
+     {
+      "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
+      "part": "Well block, \u00d840.00 bore (MK-03)",
+      "min_dist_mm": 0.1,
+      "at": 22.0
+     },
+     {
+      "mover": "Potted lead plug, vacuum epoxy (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.99,
+      "at": 16.0
+     },
+     {
+      "mover": "Fibreglass rope wiper",
+      "part": "Cord clamp (MK-08)",
+      "min_dist_mm": 3.52,
+      "at": 8.0
+     }
+    ],
+    "movers": [
+     "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "Heater plate \u00d839.8 x 24 (MK-04)",
+     "Fibreglass rope wiper",
+     "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "Plate thermocouple, 1/16 in. type K (MON6)",
+     "Piston rod (MK-06)",
+     "Potted lead plug, vacuum epoxy (MK-06)"
+    ],
+    "rod_end_below_block_top_mm": 101.6
+   },
+   "block": {
+    "legs": [
+     "z +60",
+     "y -26",
+     "z +124"
+    ],
+    "poses": 106,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 154.0
+     },
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Argon feed tube to the nozzle",
+      "min_dist_mm": 12.0,
+      "at": 2.0
+     },
+     {
+      "mover": "Exhaust collector (MK-11)",
+      "part": "Cover slide, \u00d8101.6 x 1.1 mm (\u00d84 in.)",
+      "min_dist_mm": 12.49,
+      "at": 210.0
+     },
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 12.7,
+      "at": 0.0
+     }
+    ],
+    "movers": [
+     "Well block, \u00d840.00 bore (MK-03)",
+     "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+     "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "Slot nozzle 45 x 4 mm (MK-11)",
+     "Exhaust collector (MK-11)"
+    ],
+    "block_bbox_mm": [
+     -46.0,
+     40.0,
+     -52.0,
+     40.0,
+     -40.1,
+     10.0
+    ],
+    "front_wall_inner_y": -105.5,
+    "opening_front_y": -83.5,
+    "forward_mm": 26.0,
+    "rim_z": 138.6
+   },
+   "block_holder_off": {
+    "legs": [
+     "z +60",
+     "y -26",
+     "z +124"
+    ],
+    "poses": 106,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 154.0
+     },
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Argon feed tube to the nozzle",
+      "min_dist_mm": 12.0,
+      "at": 2.0
+     },
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 12.7,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Poured-in-place door gasket",
+      "min_dist_mm": 12.7,
+      "at": 156.0
+     }
+    ]
+   }
+  },
+  "d25": {
+   "plate": {
+    "legs": [
+     "z +104"
+    ],
+    "poses": 53,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Substrate disc \u00d824.8 x 6 (MK-29)",
+      "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "min_dist_mm": 0.1,
+      "at": 0.0
+     },
+     {
+      "mover": "Heater plate \u00d824.8 x 24 (MK-29)",
+      "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "min_dist_mm": 0.1,
+      "at": 24.0
+     },
+     {
+      "mover": "Piston rod (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.1,
+      "at": 34.0
+     },
+     {
+      "mover": "Potted lead plug, vacuum epoxy (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.99,
+      "at": 16.0
+     },
+     {
+      "mover": "Piston rod (MK-06)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 3.64,
+      "at": 32.0
+     }
+    ],
+    "movers": [
+     "Substrate disc \u00d824.8 x 6 (MK-29)",
+     "Heater plate \u00d824.8 x 24 (MK-29)",
+     "Fiberglass rope wiper, \u00d825",
+     "Plate heater, 1 x \u00d86 x 20, 50 W, on the axis (\u00d825)",
+     "Plate thermocouple, 1/16 in. type K (MON6)",
+     "Piston rod (MK-06)",
+     "Potted lead plug, vacuum epoxy (MK-06)"
+    ],
+    "rod_end_below_block_top_mm": 101.6
+   },
+   "block": {
+    "legs": [
+     "z +60",
+     "y -26",
+     "z +128"
+    ],
+    "poses": 108,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.75,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 154.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 8.7,
+      "at": 0.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Argon feed tube to the nozzle",
+      "min_dist_mm": 8.8,
+      "at": 84.0
+     }
+    ],
+    "movers": [
+     "Well block, \u00d840.00 bore (MK-03)",
+     "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+     "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "Slot nozzle 45 x 4 mm (MK-11)",
+     "Exhaust collector (MK-11)"
+    ],
+    "block_bbox_mm": [
+     -46.0,
+     40.0,
+     -52.0,
+     40.0,
+     -44.1,
+     10.0
+    ],
+    "front_wall_inner_y": -105.5,
+    "opening_front_y": -83.5,
+    "forward_mm": 26.0,
+    "rim_z": 138.6
+   },
+   "block_holder_off": {
+    "legs": [
+     "z +60",
+     "y -26",
+     "z +128"
+    ],
+    "poses": 108,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.75,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 154.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 8.7,
+      "at": 0.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Argon feed tube to the nozzle",
+      "min_dist_mm": 8.8,
+      "at": 84.0
+     }
+    ]
+   }
+  }
+ },
+ "camera": {
+  "FT-0": {
+   "lens_f_mm": 16.0,
+   "port_xy": [
+    -95.0,
+    -50.0
+   ],
+   "tilt_deg": 35.6,
+   "distance_mm": 209.5,
+   "um_per_px_across": 18.7,
+   "um_per_px_along": 23.0,
+   "field_mm": [
+    76.0,
+    57.0
+   ],
+   "scheimpflug_deg": 3.39,
+   "dof_mm_f2_8": 2.75,
+   "plate_depth_range_mm": 23.3,
+   "rayleigh_um_f2_8": 22.7,
+   "video_2028x1520_40fps_um_px": 37.5
+  },
+  "FT-1": {
+   "lens_f_mm": 8.0,
+   "port_xy": [
+    -95.0,
+    -50.0
+   ],
+   "tilt_deg": 36.6,
+   "distance_mm": 212.0,
+   "um_per_px_across": 39.5,
+   "um_per_px_along": 49.2,
+   "field_mm": [
+    160.3,
+    120.1
+   ],
+   "scheimpflug_deg": 1.67,
+   "dof_mm_f2_8": 11.73,
+   "plate_depth_range_mm": 66.9,
+   "rayleigh_um_f2_8": 47.9,
+   "video_2028x1520_40fps_um_px": 79.0
+  },
+  "FT-1V": {
+   "lens_f_mm": 25.0,
+   "port_xy": [
+    -100.0,
+    -50.0
+   ],
+   "tilt_deg": 24.1,
+   "distance_mm": 298.7,
+   "um_per_px_across": 17.0,
+   "um_per_px_along": 18.6,
+   "field_mm": [
+    68.8,
+    51.6
+   ],
+   "scheimpflug_deg": 2.34,
+   "dof_mm_f2_8": 2.27,
+   "plate_depth_range_mm": 16.3,
+   "rayleigh_um_f2_8": 20.6,
+   "video_2028x1520_40fps_um_px": 33.9
+  }
+ },
+ "travel": {
+  "FT-1": {
+   "stage": "X-LSM150B-E03",
+   "bed": "t3",
+   "beam_r_at_hopper_top_mm": null,
+   "left_park": -64.0,
+   "right_park": 76.5,
+   "travel_needed_mm": 140.5,
+   "stage_travel_mm": 152.4,
+   "travel_range": [
+    -70.0,
+    82.5
+   ],
+   "spare_left_mm": 6.0,
+   "spare_right_mm": 6.0
+  },
+  "FT-1 (bed d40)": {
+   "stage": "X-LSM150B-E03",
+   "bed": "d40",
+   "beam_r_at_hopper_top_mm": 18.6,
+   "left_park": -31.6,
+   "right_park": 35.6,
+   "travel_needed_mm": 67.2,
+   "stage_travel_mm": 152.4,
+   "travel_range": [
+    -70.0,
+    82.5
+   ],
+   "spare_left_mm": 38.3,
+   "spare_right_mm": 46.8
+  },
+  "FT-1V": {
+   "stage": "X-LSM100B-E03",
+   "bed": "d40",
+   "beam_r_at_hopper_top_mm": 18.6,
+   "left_park": -31.6,
+   "right_park": 35.6,
+   "travel_needed_mm": 67.2,
+   "stage_travel_mm": 101.6,
+   "travel_range": [
+    -45.8,
+    55.8
+   ],
+   "spare_left_mm": 14.2,
+   "spare_right_mm": 20.2
+  }
+ },
+ "fit": {
+  "deck_box_mm": [
+   306.0,
+   245.0
+  ],
+  "deck_cube_mm": [
+   245.0,
+   245.0
+  ],
+  "box_inside_mm": [
+   402.6,
+   301.0,
+   210.8
+  ],
+  "box_door_opening_mm_est": [
+   358.6,
+   257.0
+  ],
+  "box_deck_to_walls_mm": [
+   48.3,
+   48.3,
+   28.0
+  ],
+  "x_lsm150b_inside_box_deck_mm": [
+   8.0,
+   8.0
+  ],
+  "cube_inside_mm": 289.6,
+  "cube_face_opening_mm_est": 266.0,
+  "deck_through_opening_margin_mm": 21.0,
+  "cube_opening_needed_mm": 247.0,
+  "lesker_bx1212s_inside_mm": 304.8,
+  "deck_in_lesker_margin_mm": 29.9,
+  "X-LSM150B-E03 (FT-1)_length_mm": 290.0,
+  "X-LSM150B-E03 (FT-1)_fits_cube_deck": false,
+  "X-LSM150B-E03 (FT-1)_fits_cube_inside": false,
+  "X-LSM100B-E03 (FT-1V)_length_mm": 239.2,
+  "X-LSM100B-E03 (FT-1V)_fits_cube_deck": true,
+  "X-LSM100B-E03 (FT-1V)_fits_cube_inside": true,
+  "X-LSQ075B-E01 (rejected)_length_mm": 285.85,
+  "X-LSQ075B-E01 (rejected)_fits_cube_deck": false,
+  "X-LSQ075B-E01 (rejected)_fits_cube_inside": false,
+  "X-LSQ150B-E01 (rejected)_length_mm": 360.9,
+  "X-LSQ150B-E01 (rejected)_fits_cube_deck": false,
+  "X-LSQ150B-E01 (rejected)_fits_cube_inside": false,
+  "window_box": "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+  "window_above_bed_box_mm": 152.0,
+  "beam_at_window_box_mm": 2.99,
+  "window_irradiance_box_kW_cm2_at_400W": 5.7,
+  "cover_slide_above_bed_box_mm": 130.0,
+  "window_cube": "Window, \u00d850.8 x 9.53 fused silica, 1064 V-coat",
+  "window_above_bed_cube_mm": 251.8,
+  "beam_at_window_cube_mm": 4.95,
+  "window_irradiance_cube_kW_cm2_at_400W": 2.1,
+  "cover_slide_above_bed_cube_mm": 130.0,
+  "cassette_height_above_floor_mm": 107.7,
+  "cube_inside_height_mm": 289.6,
+  "box_inside_height_mm": 210.8,
+  "head_top_above_bed_box_mm": 526.7,
+  "head_top_above_bed_cube_mm": 528.1,
+  "substrate_M3_head_outer_r_mm": 21.0,
+  "substrate_M3_fits": false,
+  "substrate_M2.5_head_outer_r_mm": 20.0,
+  "substrate_M2.5_fits": false,
+  "substrate_M2_head_outer_r_mm": 19.0,
+  "substrate_M2_fits": true,
+  "plate_heater_holes_mm": "2 x \u00d86.1 x 21.0 deep in a 24.0 mm plate"
+ },
+ "gas": {
+  "FT-0": {
+   "inside_L": 25.29,
+   "vendor_L": null,
+   "parts_inside_L": 1.21,
+   "gas_L": 24.09
+  },
+  "FT-1": {
+   "inside_L": 25.29,
+   "vendor_L": null,
+   "parts_inside_L": 1.73,
+   "gas_L": 23.56
+  },
+  "FT-1V": {
+   "inside_L": 23.83,
+   "vendor_L": 22.6,
+   "parts_inside_L": 1.19,
+   "gas_L": 22.64
+  }
+ },
+ "purge": [
+  {
+   "state": "FT-0",
+   "method": "flow purge at 20 L/min",
+   "target_ppm": 1000,
+   "minutes": "6.4 ideal, 13-32 expected",
+   "argon_L": "257-643"
+  },
+  {
+   "state": "FT-0",
+   "method": "flow purge at 20 L/min",
+   "target_ppm": 100,
+   "minutes": "9.2 ideal, 18-46 expected",
+   "argon_L": "368-921"
+  },
+  {
+   "state": "FT-1",
+   "method": "flow purge at 20 L/min",
+   "target_ppm": 1000,
+   "minutes": "6.3 ideal, 13-31 expected",
+   "argon_L": "252-629"
+  },
+  {
+   "state": "FT-1",
+   "method": "flow purge at 20 L/min",
+   "target_ppm": 100,
+   "minutes": "9.0 ideal, 18-45 expected",
+   "argon_L": "360-901"
+  },
+  {
+   "state": "FT-1V",
+   "method": "pump to 1 mbar, backfill argon",
+   "target_ppm": 100,
+   "minutes": "2 cycles x (2.6 min pump + ~1 min fill) = 7",
+   "argon_L": "45"
+  },
+  {
+   "state": "FT-1V",
+   "method": "pump to 1 mbar, backfill argon",
+   "target_ppm": 10,
+   "minutes": "2 cycles x (2.6 min pump + ~1 min fill) = 7",
+   "argon_L": "45"
+  },
+  {
+   "state": "FT-1V",
+   "method": "pump to 5 mbar, backfill argon",
+   "target_ppm": 100,
+   "minutes": "2 cycles x (2.0 min pump + ~1 min fill) = 6",
+   "argon_L": "45"
+  },
+  {
+   "state": "FT-1V",
+   "method": "pump to 5 mbar, backfill argon",
+   "target_ppm": 10,
+   "minutes": "2 cycles x (2.0 min pump + ~1 min fill) = 6",
+   "argon_L": "45"
+  }
+ ],
+ "heat": [
+  {
+   "enclosure": "box (FT-0, FT-1)",
+   "area_m2": 0.537,
+   "cooling": "still air",
+   "rise_K": "32-46",
+   "air_C": "71",
+   "stage_limit_C": 50.0
+  },
+  {
+   "enclosure": "box (FT-0, FT-1)",
+   "area_m2": 0.537,
+   "cooling": "fan",
+   "rise_K": "10-14",
+   "air_C": "39",
+   "stage_limit_C": 50.0
+  },
+  {
+   "enclosure": "cube (FT-1V)",
+   "area_m2": 0.675,
+   "cooling": "still air",
+   "rise_K": "25-36",
+   "air_C": "61",
+   "stage_limit_C": 50.0
+  },
+  {
+   "enclosure": "cube (FT-1V)",
+   "area_m2": 0.675,
+   "cooling": "fan",
+   "rise_K": "8-11",
+   "air_C": "36",
+   "stage_limit_C": 50.0
+  }
+ ],
+ "runtime_s": 1637
+}
