@@ -37,7 +37,9 @@ FT-1T3,"bought through this stage on the build path, recomputed today",34755.53,
 FT-1V,bought through this stage on the build path (purchases only),49500.0,49500,68000.0,68000,"the S1-S2-FT-0-FT-1-FT-1T3-FT-1V path, quantities the most any state uses; printed rounded",desktop-lpbf/fast-track/orders/out/stages.csv: FT-1V,computed
 FT-1V,bought through this stage plus shop time through it,60000.0,60000,88500.0,88500,"sum of two printed, rounded figures",desktop-lpbf/fast-track/orders/out/stages.csv: FT-1V,computed
 FT-1V,"bought through this stage on the build path, recomputed today",48954.74,49000,67246.91,67000,,desktop-lpbf/fast-track/orders/mock_orders.py: lines() on parts.csv as merged,computed
-PR266,"BOM total, all new, summed today",76338.69,76500,161154.6,161000,used in machines.csv,desktop-lpbf/bom.csv,computed
+PR266,"BOM total on PR 266's branch, all new (71 lines, 2026-12-09)",123499.0,123500,196221.0,196000,used in machines.csv,"PR 266's branch (origin/claude/issue-260-20261113-2332, not in this checkout): desktop-lpbf/README.md status block, §4 and §6 'Total'; cost-scenarios.md Short answer; execution-plan.md §4.2",computed
+PR266,BOM range with used parts on PR 266's branch,90000.0,90000,152000.0,152000,,"PR 266's branch (origin/claude/issue-260-20261113-2332, not in this checkout): desktop-lpbf/README.md status block, §4 and §6 'Total'; cost-scenarios.md Short answer; execution-plan.md §4.2",computed
+PR266,"BOM total, all new, this checkout's older bom.csv summed",76338.69,76500,161154.6,161000,this checkout's copy of PR 266 is older than its branch,desktop-lpbf/bom.csv,computed
 PR266,BOM total as the README prints it,70478.0,70500,154119.0,154000,the fast-track README quotes this as $70.5k-154.1k,desktop-lpbf/README.md: BOM 'Total' line (2026-11-22),computed
 PR266,BOM range with used majors,68202.0,68000,117459.0,117500,,desktop-lpbf/robot-build/lead-times.md: §3,computed
 PR266,"at spec, all new",115594.0,115500,115594.0,115500,,desktop-lpbf/robot-build/lead-times.md: §3,computed

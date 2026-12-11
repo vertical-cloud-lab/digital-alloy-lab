@@ -79,8 +79,7 @@ def slides():
                   dict(label="316L", lo=slo, hi=shi, keyhole=max(skh, shi + 0.01))],
             marks=[(200, "200 W"), (300, "300 W"), (400, "400 W"), (500, "500 W")],
             xlabel="Laser power at the bed (W), at the scan head's 1.25 m/s",
-            note="Eagar–Tsai model, 30 µm layers, 200 °C plate. AlSi10Mg: simulated, calibrated on 15 published "
-                 "tracks. 316L: estimate.")),
+            note="Melt-pool model, 30 µm layers, 200 °C plate. AlSi10Mg: simulated. 316L: estimate.")),
         narration=[
             f"The simulation run placed each laser on the process window. At this spot size, and at the scan "
             f"head's top speed, the aluminum alloy melts fully from about {lo:.0f} watts. Above about {hi:.0f} "
@@ -111,29 +110,27 @@ def slides():
 
 def config_slides(cs):
     """The side-by-side performance table for the six configurations."""
-    def r2(lid):
-        return f"{rate(lid, AL):.0f} / {rate(lid, SS):.0f} cm³/h"
     rows = []
     for c in cs:
         lid = c["laser"]
-        used = num(T[(lid, AL)]["best_power_W"])
         if c["id"] == "E":
-            lo_ = min(rate("L1p1", AL), rate("L1p8", AL))
-            cell_rate = f"{lo_:.0f}–{rate('L1', AL):.0f} / {rate('L1p1', SS):.0f}–{rate('L1', SS):.0f} cm³/h"
-            cell_p = "500 W, spot by collimator"
+            spots = [num(T[(k, AL)]["spot_um"]) for k in ("L1p1", "L1p8", "L1p2")]
+            ra = [rate(k, AL) for k in ("L1p1", "L1p8", "L1p2")]
+            rs = [rate(k, SS) for k in ("L1p1", "L1p8", "L1p2")]
+            cell_p = f"500 W, {min(spots):.0f}–{max(spots):.0f} µm"
+            cell_rate = f"{min(ra):.0f}–{max(ra):.0f} / {min(rs):.0f}–{max(rs):.0f}"
         else:
-            cell_rate = r2(lid)
-            cell_p = f"{c['power']} W, {c['spot']:.0f} µm spot"
+            cell_p = f"{c['power']} W, {c['spot']:.0f} µm"
+            cell_rate = f"{rate(lid, AL):.0f} / {rate(lid, SS):.0f}"
         o2 = (c["o2"], "good") if "under" in c["o2"] else c["o2"]
         rows.append(dict(label=f"{c['id']}   {c['name']}", cells=[cell_p, cell_rate, c["bed"], o2]))
     return [dict(
         id="config-perf", chapter="decide",
         title="Performance differs in three places: the 200 W laser's rate, the bed, and the cube's oxygen level",
         kind="table",
-        spec=dict(cols=["Laser at the bed", "Build rate, Al / 316L", "One build makes", "Oxygen"], label_w=400,
-                  row_h=112, highlight_row=1, px=35, rows=rows,
-                  foot="Build rates while scanning: AlSi10Mg simulated, 316L an estimate. "
-                       "E depends on the collimator chosen for its fiber."),
+        spec=dict(cols=["Power, spot", "cm³/h, Al / 316L", "One build makes", "Oxygen"], label_w=380,
+                  row_h=106, highlight_row=1, px=35, rows=rows,
+                  foot="Build rate while scanning: AlSi10Mg simulated, 316L an estimate."),
         narration="Performance differs in only three places. The 200 watt laser in C builds a fifth to a third "
                   "slower. Every configuration makes five small cubes a build, and all but the vacuum cube then "
                   "move to three tensile bars. And only the vacuum cube brings oxygen under 100 parts per million.")]

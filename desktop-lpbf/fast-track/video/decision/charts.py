@@ -317,7 +317,7 @@ def power_ladder(rows, marks=(), xlim=(0, 560), xlabel="", note=None, left=0.17)
     h = px * n * 1.07 / (ax.get_position().height * T.PIC_H)
     gap = 2 * (xlim[1] - xlim[0]) / (ax.get_position().width * T.PIC_W)
     for i, r in enumerate(rows):
-        zones = [(xlim[0], r["lo"], T.GRID, "too little: lack of fusion"),
+        zones = [(xlim[0], r["lo"], T.GRID, "lack of fusion"),
                  (r["lo"], r["hi"], T.ACCENT, f"usable: {r['lo']:.0f}–{r['hi']:.0f} W"),
                  (r["hi"], r["keyhole"], T.BLUE_LIGHT, "margin"),
                  (r["keyhole"], xlim[1], T.MUTED, "keyholing")]
@@ -326,8 +326,9 @@ def power_ladder(rows, marks=(), xlim=(0, 560), xlabel="", note=None, left=0.17)
                 continue
             ax.barh(i, x1 - x0 - gap, left=x0 + gap / 2, height=h, color=color, lw=0, zorder=2)
             if (x1 - x0) / (xlim[1] - xlim[0]) > 0.11:
-                ax.text((x0 + x1) / 2, i + h / 2 + 0.06, _t(name), ha="center", va="top", fontsize=FS, color=T.INK,
-                        fontweight="semibold" if color == T.ACCENT else "regular")
+                ax.text((x0 + x1) / 2, i + h / 2 + 0.07, _t(name), ha="center", va="top", fontsize=FS, color=T.INK,
+                        fontweight="semibold" if color == T.ACCENT else "regular", zorder=5,
+                        bbox=dict(facecolor=T.SURFACE, edgecolor="none", pad=3))
     ax.set_yticks(range(n))
     ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=FS_BIG, color=T.INK, fontweight="semibold")
     for x, text in marks:

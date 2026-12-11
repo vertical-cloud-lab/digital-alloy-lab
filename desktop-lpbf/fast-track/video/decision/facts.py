@@ -258,6 +258,23 @@ def _from_data():
     if "b" in R:
         p("fc.late", D(R["b"]["first_coupons_two_people_late"]), "computed",
           "video/decision/data/made_parts.csv route b: first_coupons_two_people_late")
+    xt = FT / "fab" / "out" / "xometry" / "totals.json"
+    if xt.exists():
+        import json
+        t = json.loads(xt.read_text())
+        X = "desktop-lpbf/fast-track/fab/out/xometry/totals.json: "
+        p("xom.pieces", t["least"]["pieces"], "quoted", X + "least.pieces (of 73; the two Macor pieces not offered)")
+        p("xom.least", t["least"]["all_xometry_usd"], "quoted", X + "least.all_xometry_usd (cheapest lead time)")
+        p("xom.standard", t["standard"]["all_xometry_usd"], "quoted", X + "standard.all_xometry_usd")
+        p("xom.fastest", t["fastest"]["all_xometry_usd"], "quoted", X + "fastest.all_xometry_usd")
+        p("xom.in_house", t["least"]["all_in_house_usd"], "computed",
+          X + "least.all_in_house_usd (the fab plan's hours at $65/h, plus SendCutSend for the sheet pieces)")
+        it = t["in_time"]
+        p("xom.calls", it["cheapest_mix_usd"], "computed", X + "in_time.cheapest_mix_usd (the run's calls)")
+        p("xom.calls_bought", it["bought_xometry"], "computed", X + "in_time.bought_xometry")
+        p("xom.calls_usd", it["xometry_usd"], "quoted", X + "in_time.xometry_usd")
+        p("xom.hours", (it["all_in_house_h_expected"], it["in_house_h_expected"]), "computed",
+          X + "in_time: all_in_house_h_expected, in_house_h_expected")
 
 
 def _from_sims():

@@ -1,0 +1,419 @@
+{
+ "clip": "ft1",
+ "model_key": "FT-1",
+ "model_hash": "f18b24e82131",
+ "fps": 30,
+ "frames": 738,
+ "seconds": 24.6,
+ "size": [
+  1920,
+  900
+ ],
+ "id_buffer": [
+  384,
+  180
+ ],
+ "need": {
+  "active": 0.7,
+  "feature": 0.9
+ },
+ "steps": [
+  {
+   "id": "ft1-1",
+   "label": "The rod-end block clamps onto the plate's rod, under the box",
+   "active": [
+    "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+    "Rod clamp screw M4",
+    "Lead terminal block, 6-way pluggable, on the rod-end block",
+    "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+    "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)"
+   ],
+   "mates": [],
+   "section": false,
+   "cut": [],
+   "ghosted": [],
+   "camera": "under the box, az-90 el-8",
+   "path": "in from the front 30 mm below its place, then straight up",
+   "path_check": "clear, checked every 2 mm",
+   "t_start": 0.7,
+   "t_joint_start": 1.7,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "features": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "joint_frames_measured": 11,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it",
+   "pass": true,
+   "pass_facing_side": true,
+   "why": "",
+   "t_end": 4.0
+  },
+  {
+   "id": "ft1-2",
+   "label": "The piston stage goes in under it, on its bracket plate",
+   "active": [
+    "Zaber X-VSR20A-E01 piston stage",
+    "X-VSR20A platform",
+    "Piston-stage bracket plate and riser (MK-15)",
+    "Bracket-plate screws to the base rails, M6 (4)",
+    "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED"
+   ],
+   "mates": [
+    "Rod-end block: clamp, lead pocket, AE face (MK-15)"
+   ],
+   "section": false,
+   "cut": [],
+   "ghosted": [
+    "T-slot base and support rails"
+   ],
+   "camera": "under the box, az-90 el-8",
+   "path": "straight in from the front",
+   "path_check": "clear, checked every 2 mm",
+   "t_start": 4.0,
+   "t_joint_start": 5.0,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "features": {
+    "Rod-end block: clamp, lead pocket, AE face (MK-15)": {
+     "strict_min": 0.35,
+     "facing_min": 0.8,
+     "facing_share": 0.438
+    }
+   },
+   "feature_min_strict": 0.35,
+   "feature_min_facing": 0.8,
+   "joint_frames_measured": 11,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it",
+   "pass": false,
+   "pass_facing_side": false,
+   "why": "a feature is 35% visible over all its points",
+   "t_end": 7.3
+  },
+  {
+   "id": "ft1-3",
+   "label": "The recoater stage goes onto the deck, behind the well",
+   "active": [
+    "Zaber X-LSM150B-E03 recoater stage",
+    "X-LSM carriage",
+    "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED"
+   ],
+   "mates": [],
+   "section": true,
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Poured-in-place door gasket",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "ghosted": [
+    "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union",
+    "Exhaust collector (MK-11)",
+    "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland"
+   ],
+   "camera": "inside the box, az-112 el46",
+   "path": "in over the front wall 5 mm above the rim, down through the door opening, back at 70 mm above its place, to 38 mm short of it, down to 10 mm, slid across and set down",
+   "path_check": "clear, checked every 2 mm",
+   "t_start": 11.2,
+   "t_joint_start": 12.27,
+   "visible_min": 0.956,
+   "visible_median": 0.988,
+   "features": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "joint_frames_measured": 11,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it",
+   "pass": true,
+   "pass_facing_side": true,
+   "why": "",
+   "t_end": 14.57
+  },
+  {
+   "id": "ft1-4",
+   "label": "Its shield goes over the recoater stage",
+   "active": [
+    "Stage shield (MK-12)"
+   ],
+   "mates": [],
+   "section": true,
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Poured-in-place door gasket",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "ghosted": [
+    "Exhaust collector (MK-11)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union"
+   ],
+   "camera": "inside the box, az-112 el46",
+   "path": "in over the front wall 5 mm above the rim, down through the door opening, back at 70 mm above its place, then down",
+   "path_check": "clear, checked every 2 mm",
+   "t_start": 14.57,
+   "t_joint_start": 15.6,
+   "visible_min": 0.965,
+   "visible_median": 0.969,
+   "features": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "joint_frames_measured": 11,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it",
+   "pass": true,
+   "pass_facing_side": true,
+   "why": "",
+   "t_end": 17.9
+  },
+  {
+   "id": "ft1-5",
+   "label": "The hopper and its blade go onto the recoater stage's carriage",
+   "active": [
+    "Carriage bracket and arm (MK-08)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Cord clamp (MK-08)",
+    "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+    "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+    "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+    "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)"
+   ],
+   "mates": [
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "section": true,
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Poured-in-place door gasket",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "ghosted": [
+    "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union",
+    "Stage shield (MK-12)"
+   ],
+   "camera": "inside the box, az-112 el46",
+   "path": "fade in at its place",
+   "path_check": "no clear way of 2 tried; the last, in over the front wall 5 mm above the rim, down through the door opening, back at 60 mm above its place, then down: Carriage bracket and arm (MK-08) meets Stage shield (MK-12) (1.5 mm deep) at offset [0.0, 0.0, 4.0]",
+   "t_start": 17.9,
+   "t_joint_start": 18.4,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "features": {
+    "Well block, \u00d840.00 bore (MK-03)": {
+     "strict_min": 0.75,
+     "facing_min": 0.75,
+     "facing_share": 1.0
+    }
+   },
+   "feature_min_strict": 0.75,
+   "feature_min_facing": 0.75,
+   "joint_frames_measured": 3,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it",
+   "pass": false,
+   "pass_facing_side": false,
+   "why": "a feature is 75% visible over all its points",
+   "t_end": 20.6
+  }
+ ],
+ "notes": [
+  {
+   "t": 10.7,
+   "what": "the beam tube's centre half comes off sideways",
+   "names": [
+    "Beam tube centre section, split, long (MK-10) (half 1)"
+   ],
+   "off": [
+    -53.0,
+    0.0,
+    0.0
+   ],
+   "path": "clear, checked every 2 mm"
+  },
+  {
+   "t": 10.7,
+   "what": "the beam tube's centre half comes off sideways",
+   "names": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "off": [
+    53.0,
+    0.0,
+    0.0
+   ],
+   "path": "clear, checked every 2 mm"
+  },
+  {
+   "t": 10.7,
+   "what": "the box lid swings open 21 deg on its hinge",
+   "names": [
+    "Poured-in-place door gasket",
+    "Box door (the lid): window bore, camera port",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Box door ground stud, 1/4 in.",
+    "Box door label, 2 x 3 in. (inside)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "Window retaining flange (MK-02)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "Layer camera wedge, 2.9 deg (MK-20c)",
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)"
+   ],
+   "deg": -21.0,
+   "about": [
+    [
+     0.0,
+     188.0,
+     154.59499999999997
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "t": 21.1,
+   "what": "fade in",
+   "names": [
+    "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+    "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+    "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+    "Lead pigtail, 4 heater + 2 TC wires",
+    "AE cable to the decoupler, RG58C/U (MON5)",
+    "X-VSR20A M8 cable: X-USBDC to the PC",
+    "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+    "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+    "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+    "Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+    "Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+    "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+    "X-VSR20A power plug and 48 V cable (PS14S-48V37)",
+    "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+    "Recoater M8 cordset outside the box, to the X-VSR20A",
+    "120 mm fan blowing on the enclosure (E7) [frame]",
+    "120 mm fan blowing on the enclosure (E7) [rotor]",
+    "120 mm fan blowing on the enclosure (E7) [label]",
+    "120 mm fan blowing on the enclosure (E7) [leads]",
+    "120 mm fan blowing on the enclosure: finger guard",
+    "120 mm fan blowing on the enclosure: bracket",
+    "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)"
+   ],
+   "reason": "cables, leads, cartridge heaters, plugs and screws near the machine: not laid along their runs in this clip"
+  },
+  {
+   "t": 23.8,
+   "what": "the box lid swings shut",
+   "names": [
+    "Poured-in-place door gasket",
+    "Box door (the lid): window bore, camera port",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Box door ground stud, 1/4 in.",
+    "Box door label, 2 x 3 in. (inside)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "Window retaining flange (MK-02)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "Layer camera wedge, 2.9 deg (MK-20c)",
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)"
+   ],
+   "deg": 21.0,
+   "about": [
+    [
+     0.0,
+     188.0,
+     154.59499999999997
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "t": 23.8,
+   "what": "the beam tube's centre half goes back on",
+   "names": [
+    "Beam tube centre section, split, long (MK-10) (half 1)"
+   ],
+   "off": [
+    53.0,
+    -0.0,
+    -0.0
+   ],
+   "path": "clear, checked every 2 mm"
+  },
+  {
+   "t": 23.8,
+   "what": "the beam tube's centre half goes back on",
+   "names": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "off": [
+    -53.0,
+    -0.0,
+    -0.0
+   ],
+   "path": "clear, checked every 2 mm"
+  }
+ ],
+ "frame_audit": {
+  "method": "every third drawn frame of each carried group, and every frame of its last 25 mm, re-checked at the drawn offset with story3.JWorld.hits (python-fcl, mover shrunk 0.3 mm; 1.5 mm allowed, or a pair's own depth at rest in the model) against everything in the scene",
+  "moving_frames_checked": 148,
+  "pairs_too_deep": 0,
+  "pairs": []
+ },
+ "rest_overlaps_allowed": [
+  {
+   "t": 7.3,
+   "a": "Beam tube centre section, split, long (MK-10) (half 1)",
+   "b": "Beam tube centre section, split, long (MK-10) (half 2)",
+   "depth_mm": 3.38
+  },
+  {
+   "t": 7.3,
+   "a": "Beam tube centre section, split, long (MK-10) (half 2)",
+   "b": "Beam tube centre section, split, long (MK-10) (half 1)",
+   "depth_mm": 3.56
+  }
+ ],
+ "contact_frames": [
+  0,
+  57,
+  102,
+  156,
+  201,
+  374,
+  419,
+  473,
+  518,
+  557,
+  600,
+  737
+ ]
+}

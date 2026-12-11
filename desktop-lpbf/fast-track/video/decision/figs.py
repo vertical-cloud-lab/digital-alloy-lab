@@ -201,8 +201,8 @@ def quotes_narration():
             f"{say_usd(F('oshcut.rush'))} at its two-day rush, or {say_usd(F('oshcut.std'))} at standard speed.",
             f"SendCutSend machines nine of the remaining shapes for about {say_usd(F('scs.cnc'))}.",
             f"JLCCNC, in China, quotes 19 machined pieces for about {say_usd(F('jlc.high'))} or less. "
-            f"And Xometry priced {F('xom.pieces')} pieces at {say_k(F('xom.least'), F('xom.fastest'))}, "
-            f"against {say_usd(F('xom.in_house'))} for the same pieces in the shop."]
+            f"And Xometry priced {F('xom.pieces')} pieces, for every stage, at "
+            f"{say_k(F('xom.least'), F('xom.fastest'))}, against {say_usd(F('xom.in_house'))} in the shop."]
 
 
 def routes_title():
@@ -224,11 +224,10 @@ def routes_table():
         dict(label="Cheapest: SCS + JLCCNC", cells=[usd(num(d["price_total"])), date_s(D(d["in_hand_date"])),
                                                     "not computed",
                                                     "about " + date_s(D(d["first_coupons_two_people"]))]),
-        dict(label="Xometry, 47 pieces", cells=[usd_range(num(e["price_parts_least"]), num(e["price_total"])),
-                                                date_s(D(e["in_hand_date"])) + "–" + "Jan 5",
-                                                f"{num(e['shop_hours_expected']):.0f} h", "not computed"]),
+        dict(label=f"Xometry, {F('xom.pieces')} pieces", cells=[usd_range(F("xom.least"), F("xom.fastest")),
+                                                                "Dec 17–Jan 7", "not computed", "not computed"]),
     ], foot="Order on Mon Dec 14, two people in the shop, expected hours. Flat and rush prices include the "
-            "three-bar bed's set.")
+            "three-bar bed's set. Xometry: every machined and sheet piece, all stages.")
 
 
 def routes_narration():
@@ -240,7 +239,9 @@ def routes_narration():
             f"people. The flat sets at rush speed cost about {say_usd(num(b['price_total']))}, arrive in three "
             f"days, and give first coupons on {say_date(D(b['first_coupons_two_people']))}. SendCutSend's machined "
             f"shapes add {say_usd(more)} and save shop hours, but no days. The cheapest set moves first coupons "
-            "about two weeks. Xometry is too late for the first stages, but in time for the later ones.")
+            "about two weeks. Xometry is too late for the first stages. For the later ones, buying the "
+            f"{F('xom.calls_bought')} pieces it makes for less costs about {say_usd(F('xom.calls_usd'))} and "
+            "halves the shop hours.")
 
 
 def cards_tiles():

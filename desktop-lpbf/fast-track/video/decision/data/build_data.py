@@ -237,6 +237,23 @@ PR266_FACTS = dict(assembled_weeks_new=(13.0, 16.0), assembled_weeks_used=(10.0,
                    at_spec_new=115594.0, at_spec_used=(70334.0, 75560.0), bom_used=(68202.0, 117459.0),
                    readme_total=(70478.0, 154119.0))          # desktop-lpbf/README.md BOM "Total" line (2026-11-22)
 
+# PR 266's own branch is newer than this checkout's copy of its files (this PR is stacked on an older commit of it).
+# Read on 2026-12-11 with `git show origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md` (status block: BOM,
+# shop hours; §6 'Total'; §4 O2), cost-scenarios.md (Short answer) and execution-plan.md (§4.2). The simulation run
+# records the same figures in analysis/out/configurations/machines/results.json (config PR266), which build_machines()
+# checks them against.
+PR266_BRANCH = dict(bom=(123499.0, 196221.0), bom_lines=71, bom_date="2026-12-09", used=(90000.0, 152000.0),
+                    shop_h=359.1, machined_parts=74, first_prints_weeks=(8.0, 14.0),
+                    o2="under 100, ideally about 10 (PR 266's README §4); the fast-track README quotes 1-10",
+                    bed="five build modules on zero-point clamps: Ø25, Ø50 and Ø75 (40 mm stroke), Ø50 with a 110 mm "
+                        "stroke, and a 112 x 51 mm three-bar module",
+                    height="110 on the long-stroke Ø50 module; 40 on the other round modules",
+                    parts="three E8 bars on the 112 x 51 mm module; by module otherwise",
+                    source="PR 266's branch (origin/claude/issue-260-20261113-2332, not in this checkout): "
+                           "desktop-lpbf/README.md status block, §4 and §6 'Total'; cost-scenarios.md Short answer; "
+                           "execution-plan.md §4.2",
+                    sims=P_FT + "analysis/out/configurations/machines/results.json: config PR266")
+
 # ---- H2. Totals as the documents print them (for machine_totals_by_source.csv; nothing here feeds machines.csv)
 DOC_TOTALS = [
     # (machine, low, high, without-monitoring low, high, source)
@@ -1070,6 +1087,50 @@ def build_machines():
            "exists: the weeks below are to an assembled machine.",
            "desktop-lpbf/bom.csv; desktop-lpbf/robot-build/lead-times.md: Short answer, §3, §5", "computed")
     row = out[-1]
+    pr = PR266_BRANCH
+    recs = {}
+    f_sim = FT / "analysis" / "out" / "configurations" / "machines" / "results.json"
+    if f_sim.exists():
+        recs = {r["metric"]: r for r in json.load(open(f_sim)).get("records", []) if r.get("config") == "PR266"}
+        for k, exact in (("cost_low", pr["bom"][0]), ("cost_high", pr["bom"][1]), ("shop_hours_expected", pr["shop_h"])):
+            if k in recs:
+                theirs = float(recs[k]["value"])
+                if abs(theirs - (exact if k.startswith("shop") else r500(exact))) > 0.5:
+                    WARN.append(f"machines: PR 266 {k} is {theirs} in the simulation run's results.json and {exact} "
+                                "in PR266_BRANCH")
+    money_cols(row, "cost_total_low", pr["bom"][0])
+    money_cols(row, "cost_total_high", pr["bom"][1])
+    for k in ("cost_bought_parts", "cost_made_parts_stock", "cost_shop_time", "cost_monitoring"):
+        for e in ("_low", "_high"):
+            row[k + e] = row[k + e + "_r500"] = ""
+    for e in ("low", "high"):
+        v = recs.get("cost_no_monitoring_" + e)
+        money_cols(row, "cost_without_monitoring_" + e, float(v["value"]) if v else None)
+    row["shop_hours_low"], row["shop_hours_expected"], row["shop_hours_high"] = "", pr["shop_h"], ""
+    money_cols(row, "shop_hours_x_65_low", None)
+    money_cols(row, "shop_hours_x_65_expected", pr["shop_h"] * RATE)
+    money_cols(row, "shop_hours_x_65_high", None)
+    row["first_coupons_weeks_low"], row["first_coupons_weeks_high"] = pr["first_prints_weeks"]
+    row["bed"], row["build_height_mm"], row["parts_per_build"] = pr["bed"], pr["height"], pr["parts"]
+    row["o2_expected_ppm"] = pr["o2"]
+    row["cannot_do"] = ("Can't give first coupons in 3 to 6 weeks: its own plan puts first prints 8-9 weeks after the "
+                        "design freeze with a used or borrowed laser and 13-14 with a new one (15-16 at BYU with "
+                        "purchase-order time)")
+    row["cost_basis"] = (f"PR 266's branch: the BOM's {pr['bom_lines']} lines, all new ({pr['bom_date']}), "
+                         f"${pr['bom'][0]:,.0f}-{pr['bom'][1]:,.0f}; ${pr['used'][0]:,.0f}-{pr['used'][1]:,.0f} with "
+                         "used parts. Not split into bought parts and shop time here. The figure without monitoring "
+                         "is the simulation run's own subtraction (lines T2 and T4). This checkout's copy of PR 266 "
+                         f"is older: its bom.csv sums to ${bom_lo:,.0f}-{bom_hi:,.0f} (fabrication line X1 "
+                         f"${flo:,.0f}-{fhi:,.0f}) and its README prints ${PR266_FACTS['readme_total'][0]:,.0f}-"
+                         f"{PR266_FACTS['readme_total'][1]:,.0f}, which the fast-track README quotes as $70.5k-154.1k")
+    row["note"] = (f"Shop hours: {pr['shop_h']} h for {pr['machined_parts']} machined parts with a 4th axis (PR 266's "
+                   "branch); this checkout's lead-times.md has 287.3 h (302.3 h on a 3-axis) for 57 parts. "
+                   "first_coupons_weeks_* are PR 266's first prints counted from its design freeze, not from an "
+                   "order day; assembled_weeks_* are this checkout's older lead-times.md figures (the machine "
+                   "assembled, with used majors and all new).")
+    row["source"] = (pr["source"] + "; " + (pr["sims"] if recs else "") +
+                     "; older copies in this checkout: desktop-lpbf/bom.csv, desktop-lpbf/README.md, "
+                     "desktop-lpbf/robot-build/lead-times.md Short answer, §3, §5")
     for k, v in (("assembled_weeks_low_used_majors", PR266_FACTS["assembled_weeks_used"][0]),
                  ("assembled_weeks_high_used_majors", PR266_FACTS["assembled_weeks_used"][1]),
                  ("assembled_weeks_low_new", PR266_FACTS["assembled_weeks_new"][0]),
@@ -1124,7 +1185,11 @@ def build_machines():
             add(mid, "bought through this stage on the build path, recomputed today",
                 sum(v[0] for v in p.values()), sum(v[1] for v in p.values()),
                 src("orders/mock_orders.py", "lines() on parts.csv as merged"), "computed")
-    add("PR266", "BOM total, all new, summed today", bom_lo, bom_hi, "desktop-lpbf/bom.csv", "computed", "used in machines.csv")
+    add("PR266", f"BOM total on PR 266's branch, all new ({PR266_BRANCH['bom_lines']} lines, {PR266_BRANCH['bom_date']})",
+        *PR266_BRANCH["bom"], PR266_BRANCH["source"], "computed", "used in machines.csv")
+    add("PR266", "BOM range with used parts on PR 266's branch", *PR266_BRANCH["used"], PR266_BRANCH["source"], "computed")
+    add("PR266", "BOM total, all new, this checkout's older bom.csv summed", bom_lo, bom_hi, "desktop-lpbf/bom.csv",
+        "computed", "this checkout's copy of PR 266 is older than its branch")
     add("PR266", "BOM total as the README prints it", *PR266_FACTS["readme_total"], "desktop-lpbf/README.md: BOM 'Total' line "
         "(2026-11-22)", "computed", "the fast-track README quotes this as $70.5k-154.1k")
     add("PR266", "BOM range with used majors", *PR266_FACTS["bom_used"], "desktop-lpbf/robot-build/lead-times.md: §3", "computed")
@@ -1252,8 +1317,10 @@ def build_lasers():
                 r[k], r[k + "_r500"] = "", ""
             r["price_with_freight_basis"] = "not a laser price: the listed figure is the whole machine"
             phi = None
-        if phi is None:
-            r["payment"] = ""
+        if L["id"] == "MX120":
+            r["payment"] = "not a purchase: it is the laser inside the Mastrex MX120"
+        elif phi is None:
+            r["payment"] = "by quote: no price in the source, so card or purchase order can't be told yet"
         elif plo >= 3500.0:
             r["payment"] = "purchase order: $3,500 or more with freight (waits 10-14 working days)"
         elif phi >= 3500.0:
@@ -1575,102 +1642,108 @@ def build_made_parts():
 
 
 # ======================================================================================================================
-# 4. process.csv
+# 4. process.csv and process_window.csv
 # ======================================================================================================================
-# Where the simulation run's table lands, and how its columns or metrics map onto this table's. The names are matched
-# as regular expressions against a column of configurations.csv or a metric of configurations_long.csv (area
-# "process"). Check this list against the sims' final metric names; anything not matched keeps the computed value.
+# The simulation run's table. When analysis/out/configurations/configurations.csv is in the working tree its values
+# replace the ones computed here. It holds one row per laser with alsi10mg_* and ss316l_* columns; metrics.csv next to
+# it gives each column's status, and process/process_by_laser.csv a few more fields. (Checked against the simulation
+# branch's push of 2026-12-11 17:44 UTC, read from a copy outside the working tree.)
 SIM_DIR = FT / "analysis" / "out" / "configurations"
-SIM_MAP = [
-    ("set_power_W", r"(set|start|used).*power|power.*(set|used)|^p(ower)?_w$"),
-    ("set_speed_m_s", r"speed"),
-    ("set_hatch_mm", r"hatch"),
-    ("pool_width_um", r"(pool|melt|track).*width|width_um"),
-    ("pool_depth_um", r"(pool|melt|track).*depth|depth_um"),
-    ("tang_sum", r"tang|lack.*fusion.*(sum|index|number)"),
-    ("king_enthalpy", r"king|normali[sz]ed.*enthalpy"),
-    ("energy_density_J_mm3", r"energy.*density|j_mm3|ved"),
-    ("build_rate_cm3_h", r"build.*rate|cm3_h"),
-    ("window_power_min_W", r"window.*p(ower)?.*min|p(ower)?_min"),
-    ("window_power_max_W", r"window.*p(ower)?.*max|p(ower)?_max"),
-    ("window_speed_min_m_s", r"window.*(v|speed).*min|(v|speed)_min"),
-    ("window_speed_max_m_s", r"window.*(v|speed).*max|(v|speed)_max"),
-    ("lof_bound_power_W", r"(lof|lack.*fusion).*(bound|limit).*p"),
-    ("keyhole_bound_power_W", r"keyhole.*(bound|limit|threshold).*p"),
-    ("build_h_d40_10mm_no_dwell", r"build.*(time|h).*(d40|o40|10 ?mm)"),
-    ("build_h_t3_bars_no_dwell", r"build.*(time|h).*(t3|bars)"),
-]
-SIM_PREFERRED = {200: ["L1b", "L1v3"], 300: ["L1v1", "L1v2", "L1v4"], 400: ["L1", "L1d", "L1v6"], 500: ["L1c", "L1p1", "L1e"]}
-
-
-def _sim_alloy(text):
-    t = text.lower()
-    if "316" in t:
-        return "316L"
-    if "alsi10mg" in t or "alsi" in t:
-        return "AlSi10Mg"
-    return None
+SIM_REL = P_FT + "analysis/out/configurations/"
+SIM_PREFIX = {"AlSi10Mg": "alsi10mg_", "316L": "ss316l_"}
+SIM_COLS = {            # this table's column: (configurations.csv's column after the alloy prefix, factor)
+    "set_power_W": ("best_power_W", 1.0), "set_speed_m_s": ("best_speed_m_s", 1.0),
+    "set_hatch_mm": ("best_hatch_um", 1e-3), "pool_width_um": ("pool_width_um", 1.0),
+    "pool_depth_um": ("pool_depth_um", 1.0), "build_rate_cm3_h": ("build_rate_cm3_h", 1.0),
+    "window_power_min_W": ("window_power_min_W", 1.0), "window_power_max_W": ("window_power_max_W", 1.0),
+    "lof_bound_power_W": ("lack_of_fusion_bound_W", 1.0), "keyhole_bound_power_W": ("keyhole_bound_W", 1.0),
+    "limited_by": ("limited_by", None), "build_h_d40_10mm_no_dwell": ("d40_first_build_no_dwell_h", 1.0),
+    "build_h_t3_bars_no_dwell": ("t3_bars_no_dwell_h", 1.0),
+}
+SIM_BY_LASER = {        # this table's column: process/process_by_laser.csv's column
+    "tang_sum": "tang_at_best", "king_enthalpy": "king_at_best", "energy_density_J_mm3": "energy_density_J_mm3",
+    "window_speed_min_m_s": "window_v_min_m_s", "window_speed_max_m_s": "window_v_max_m_s",
+    "absorptivity": "absorptivity", "plate_C": "plate_C", "layer_um": "layer_um", "spot_um": "spot_um",
+    "rule_king_max": "rule_king_max", "rule_tang_max": "rule_tang_max", "pool_length_over_width": "pool_L_over_W",
+}
+# the laser row read for each power level, in order of preference (all have the 76 um spot: 1070 nm, M2 1.1, 5 mm beam)
+SIM_PREFERRED = {200: ["L1b", "L1v3"], 300: ["L1v1", "L1v2"], 400: ["L1", "L1d", "L1h"], 500: ["L1c", "L1e", "L1g"]}
+SIM_STATUS = {"simulated": "simulated", "estimate": "estimate", "computed": "computed", "from repo": "computed",
+              "quoted": "quoted", "listed": "listed"}
 
 
 def load_sims(sim_dir=None):
-    """{(alloy, power): {our column: (value, source)}} from the simulation run's files, if they exist"""
+    """({(alloy, power): dict(laser, fields, status)}, message) from the simulation run's files, if they are there"""
     d = pathlib.Path(sim_dir) if sim_dir else SIM_DIR
-    found: dict = {}
-    wide, long_ = d / "configurations.csv", d / "configurations_long.csv"
-    if not wide.exists() and not long_.exists():
-        return found, "no file at " + P_FT + "analysis/out/configurations/"
-    power_of = {L["id"]: L["power_W"] for L in LASERS}
-    seen = []
-    if wide.exists():
-        w = pd.read_csv(wide, dtype=str).fillna("")
-        if "laser_power_W" in w.columns:
-            for _, r in w.iterrows():
-                if r.get("config_id") and r["laser_power_W"]:
+    wide = d / "configurations.csv"
+    if not wide.exists():
+        return {}, "not in the working tree (" + SIM_REL + "configurations.csv): the values computed here stand"
+    w = pd.read_csv(wide, dtype=str).fillna("")
+    if not {"kind", "config_id", "laser_power_W"} <= set(w.columns):
+        return {}, "read, but it has no kind, config_id and laser_power_W columns: the values computed here stand"
+    lasers = w[w["kind"] == "laser"]
+    col_status = {}
+    if (d / "metrics.csv").exists():
+        m = pd.read_csv(d / "metrics.csv", dtype=str).fillna("")
+        if {"column", "status"} <= set(m.columns):
+            col_status = dict(zip(m["column"], m["status"]))
+    by_laser = None
+    if (d / "process" / "process_by_laser.csv").exists():
+        by_laser = pd.read_csv(d / "process" / "process_by_laser.csv", dtype=str).fillna("")
+        if not {"laser_id", "alloy"} <= set(by_laser.columns):
+            by_laser = None
+    found = {}
+    for alloy, pre in SIM_PREFIX.items():
+        have = [c for c in (pre + v[0] for v in SIM_COLS.values()) if c in w.columns]
+        if not have:
+            continue
+        for power, prefs in SIM_PREFERRED.items():
+            rows = []
+            for _, r in lasers.iterrows():
+                try:
+                    if abs(float(r["laser_power_W"]) - power) < 0.5 and any(r[c] != "" for c in have):
+                        rows.append(r)
+                except ValueError:
+                    pass
+            if not rows:
+                continue
+            rows.sort(key=lambda r: prefs.index(r["config_id"]) if r["config_id"] in prefs else 99)
+            r = rows[0]
+            fields, statuses = {}, set()
+            for ours, (theirs, k) in SIM_COLS.items():
+                c = pre + theirs
+                if c in w.columns and r[c] != "":
                     try:
-                        power_of[r["config_id"]] = int(float(r["laser_power_W"]))
+                        fields[ours] = r[c] if k is None else round(float(r[c]) * k, 4)
                     except ValueError:
-                        pass
-        lasers = w[w.get("kind", "") == "laser"] if "kind" in w.columns else w.iloc[0:0]
-        for col in w.columns:
-            if col.startswith("laser_") or col in ("config_id", "kind", "name", "spot_um", "rayleigh_mm"):
-                continue
-            ours = next((o for o, rx in SIM_MAP if re.search(rx, col, re.I)), None)
-            if not ours:
-                continue
-            alloy = _sim_alloy(col) or "AlSi10Mg"
-            for power, prefs in SIM_PREFERRED.items():
-                cands = [r for _, r in lasers.iterrows() if power_of.get(r["config_id"]) == power and r[col] != ""]
-                cands.sort(key=lambda r: prefs.index(r["config_id"]) if r["config_id"] in prefs else 99)
-                if cands:
-                    found.setdefault((alloy, power), {})[ours] = (
-                        cands[0][col], f"{P_FT}analysis/out/configurations/configurations.csv: row {cands[0]['config_id']}, column {col}")
-                    seen.append(col)
-    if long_.exists():
-        lg = pd.read_csv(long_, dtype=str).fillna("")
-        if len(lg) and {"area", "config", "metric", "value"} <= set(lg.columns):
-            for _, r in lg[lg["area"].str.lower() == "process"].iterrows():
-                text = " ".join(str(r.get(k, "")) for k in ("config", "metric", "note"))
-                ours = next((o for o, rx in SIM_MAP if re.search(rx, r["metric"], re.I)), None)
-                if not ours or r["value"] == "":
-                    continue
-                m = re.search(r"(?<!\d)([2-5]00)\s*W", text)
-                power = int(m.group(1)) if m else power_of.get(r["config"])
-                if power not in (200, 300, 400, 500):
-                    continue
-                alloy = _sim_alloy(text) or "AlSi10Mg"
-                key = (alloy, power)
-                if ours not in found.get(key, {}) or r["config"] in SIM_PREFERRED[power]:
-                    found.setdefault(key, {})[ours] = (
-                        r["value"], f"{P_FT}analysis/out/configurations/configurations_long.csv: process, {r['config']}, {r['metric']}")
-                    seen.append(r["metric"])
-    msg = ("read; process values found for " + ", ".join(f"{a} {p} W" for a, p in sorted(found)) if found else
-           "read, but it holds no process columns yet (no column or metric matched SIM_MAP)")
-    return found, msg
+                        continue
+                    statuses.add(col_status.get(c, ""))
+            if by_laser is not None:
+                b = by_laser[(by_laser["laser_id"] == r["config_id"]) & (by_laser["alloy"] == alloy)]
+                if len(b):
+                    b = b.iloc[0]
+                    for ours, theirs in SIM_BY_LASER.items():
+                        if theirs in by_laser.columns and b[theirs] != "":
+                            try:
+                                fields[ours] = float(b[theirs])
+                            except ValueError:
+                                pass
+                    if "status" in by_laser.columns:
+                        statuses.add(b["status"])
+            statuses.discard("")
+            st = [SIM_STATUS.get(s, "computed") for s in statuses] or ["simulated"]
+            status = "estimate" if "estimate" in st else ("simulated" if "simulated" in st else st[0])
+            found[(alloy, power)] = dict(laser=r["config_id"], fields=fields, status=status,
+                                         in_preferred=r["config_id"] in prefs)
+    if not found:
+        return {}, "read, but it holds no alsi10mg_* or ss316l_* columns yet: the values computed here stand"
+    return found, ("read: its values replace the computed ones for " +
+                   ", ".join(f"{a} {p} W (row {v['laser']}, {v['status']})" for (a, p), v in sorted(found.items())))
 
 
 def best_set_for(mat, A, T0, P_cap):
     """sourcing/power_120v_check.py best_set(), with the material, absorptivity and plate temperature as arguments
-    (the same search and the same margins; checked below to give the same sets for AlSi10Mg)"""
+    (the same search and the same margins; build_process() checks that it returns the same sets for AlSi10Mg)"""
     import meltpool as mp
     import power_120v_check as PC
     best = None
@@ -1697,198 +1770,280 @@ def best_set_for(mat, A, T0, P_cap):
 def build_process(sim_dir=None):
     import meltpool as mp
     import power_120v_check as PC
-    spot = 2e6 * PC.W0
+    w0 = PC.W0
+    spot = 2e6 * w0
     rate255 = 1.25 * 0.10
+    H_MIN_UM = 50.0                       # the narrowest hatch the 120 V check's search allows (0.05 mm)
     powers = (200, 300, 400, 500)
-    out = []
-    m_src = (src("process/meltpool.py", "track(), king_enthalpy(), tang_value(): Eagar-Tsai with A = 0.20 fitted to 15 "
+    m_src = (src("process/meltpool.py", "track(), king_enthalpy(), tang_value(): Eagar-Tsai, absorptivity fitted to 15 "
                  "published AlSi10Mg tracks") + "; " + src("sourcing/power_120v_check.py", "best_set(), BUILDS"))
 
-    def bounds(mat, A, T0, b):
-        """the window round the set: powers at the set's speed and hatch, speeds at the set's power and hatch"""
-        P0, v0, h_um = b["P"], b["v"], b["h"] * 1e3
+    def tang(mat, A, T0, P, v, hatch_um):
+        t = mp.track(mat, P, v, A, T0, w0)
+        if not (t["D_um"] > 0 and t["W_um"] > 0):
+            return float("inf")
+        return mp.tang_value(t["W_um"], t["D_um"], hatch_um, PC.T_UM)
 
-        def ok_tang(P, v, lim):
-            t = mp.track(mat, P, v, A, T0, PC.W0)
-            return t["D_um"] > 0 and mp.tang_value(t["W_um"], t["D_um"], h_um, PC.T_UM) <= lim
+    def p_tang(mat, A, T0, v, hatch_um, lim):
+        """the lowest power (to 0.1 W) at which Tang's sum is <= lim at this speed and hatch"""
+        lo, hi = 10.0, 3000.0
+        if tang(mat, A, T0, hi, v, hatch_um) > lim:
+            return None
+        while hi - lo > 0.05:
+            mid = 0.5 * (lo + hi)
+            if tang(mat, A, T0, mid, v, hatch_um) <= lim:
+                hi = mid
+            else:
+                lo = mid
+        return hi
 
-        def king(P, v):
-            return float(mp.king_enthalpy(mat, P, v, A, PC.W0))
+    def p_king(mat, A, v, lim):
+        return lim / float(mp.king_enthalpy(mat, 1.0, v, A, w0))       # King's number is linear in power
 
-        Ps = [float(x) for x in range(50, 801, 5)]
-        vs = [round(0.10 + 0.05 * i, 2) for i in range(0, 59)]          # 0.10 to 3.00 m/s
-        r = {}
-        r["p_lof_margin"] = next((P for P in Ps if ok_tang(P, v0, PC.TANG_MAX)), None)
-        r["p_lof_bound"] = next((P for P in Ps if ok_tang(P, v0, 1.0)), None)
-        r["p_key_margin"] = max((P for P in Ps if king(P, v0) <= PC.KING_MAX), default=None)
-        r["p_key_bound"] = max((P for P in Ps if king(P, v0) <= mp.KING_TH), default=None)
-        r["v_key_margin"] = next((v for v in vs if king(P0, v) <= PC.KING_MAX), None)
-        r["v_key_bound"] = next((v for v in vs if king(P0, v) <= mp.KING_TH), None)
-        r["v_lof_margin"] = max((v for v in vs if ok_tang(P0, v, PC.TANG_MAX)), default=None)
-        r["v_lof_bound"] = max((v for v in vs if ok_tang(P0, v, 1.0)), default=None)
-        return r
+    def window(mat, A, T0, cap, king_max, tang_max):
+        """the usable window with the margins, as the simulation run defines its window_* columns"""
+        p_lo = p_tang(mat, A, T0, PC.V_CAP, H_MIN_UM, tang_max)
+        p_hi = min(float(cap), p_king(mat, A, PC.V_CAP, king_max))
+        usable = []
+        for i in range(20):                                             # 0.30 to 1.25 m/s, as the check's search
+            v = round(0.30 + 0.05 * i, 2)
+            if tang(mat, A, T0, min(float(cap), p_king(mat, A, v, king_max)), v, H_MIN_UM) <= tang_max:
+                usable.append(v)
+        lof = p_tang(mat, A, T0, PC.V_CAP, H_MIN_UM, 1.0)
+        return dict(window_power_min_W="" if p_lo is None else round(p_lo, 1), window_power_max_W=round(p_hi, 1),
+                    window_speed_min_m_s=min(usable) if usable else "", window_speed_max_m_s=max(usable) if usable else "",
+                    lof_bound_power_W="" if lof is None else round(lof, 1),
+                    keyhole_bound_power_W=round(p_king(mat, A, PC.V_CAP, mp.KING_TH), 1))
 
-    def build_hours(b):
+    def build_hours(rate):
         res = {}
         for key, name in (("build_h_d40_10mm_no_dwell", "Ø40 first build (10 mm, 333 layers)"),
                           ("build_h_t3_bars_no_dwell", "T3 bars (11 mm, 367 layers)")):
             B = PC.BUILDS[name]
             on255 = B["E_J"] / 255.0
-            lst = on255 * rate255 / b["rate"] + (B["list_s"] - on255)
+            lst = on255 * rate255 / rate + (B["list_s"] - on255)
             res[key] = round((lst + B["recoat_s"]) * B["layers"] / 3600.0, 2)
         return res
 
-    # AlSi10Mg: the repo's own search, per laser power
+    out = []
+    # AlSi10Mg: the repo's own search, for each laser power
     for cap in powers:
         b = PC.best_set(float(cap))
         g = best_set_for(mp.ALSI10MG, PC.A, PC.T0, cap)
         assert all(abs(b[k] - g[k]) < 1e-9 for k in b), "best_set_for() no longer matches power_120v_check.best_set()"
-        w = bounds(mp.ALSI10MG, PC.A, PC.T0, b)
-        row = dict(alloy="AlSi10Mg", laser_power_W=cap, model="Eagar-Tsai, calibrated (process/meltpool.py)",
+        t = mp.track(mp.ALSI10MG, b["P"], b["v"], PC.A, PC.T0, w0)
+        row = dict(alloy="AlSi10Mg", laser_power_W=cap, model="Eagar-Tsai, calibrated on AlSi10Mg (process/meltpool.py)",
                    absorptivity=PC.A, plate_C=PC.T0, layer_um=PC.T_UM, spot_um=round(spot, 1),
+                   rule_king_max=PC.KING_MAX, rule_tang_max=PC.TANG_MAX,
                    set_power_W=b["P"], set_speed_m_s=b["v"], set_hatch_mm=b["h"],
-                   pool_width_um=round(b["W"]), pool_depth_um=round(b["D"]), tang_sum=round(b["tang"], 2),
-                   king_enthalpy=round(b["king"], 1), energy_density_J_mm3=round(b["Ev"]),
-                   area_rate_vs_255W_set=round(b["rate"] / rate255, 2),
+                   pool_width_um=round(b["W"], 1), pool_depth_um=round(b["D"], 1),
+                   pool_length_over_width=round(t["L_um"] / t["W_um"], 2), tang_sum=round(b["tang"], 3),
+                   king_enthalpy=round(b["king"], 2), energy_density_J_mm3=round(b["Ev"], 1),
                    build_rate_cm3_h=round(b["v"] * 1e3 * b["h"] * (PC.T_UM / 1e3) * 3.6, 2),
-                   window_power_min_W=w["p_lof_margin"], window_power_max_W=min(w["p_key_margin"], float(cap)),
-                   window_speed_min_m_s=w["v_key_margin"], window_speed_max_m_s=min(w["v_lof_margin"], PC.V_CAP),
-                   lof_bound_power_W=w["p_lof_bound"], keyhole_bound_power_W=w["p_key_bound"],
-                   lof_bound_speed_m_s=w["v_lof_bound"], keyhole_bound_speed_m_s=w["v_key_bound"],
                    scanner_speed_cap_m_s=PC.V_CAP,
-                   limited_by=("the laser: the set uses all of its power" if b["P"] >= cap - 1e-9 else
-                               "the scan head's 1.25 m/s and the keyhole margin: the set uses 255 W, so more laser "
-                               "power adds nothing"),
-                   **build_hours(b),
-                   note=("Starting set = the fastest area rate (speed x hatch) that keeps Tang's lack-of-fusion sum "
-                         "<= 0.45 and King's normalized enthalpy <= 22.5 (0.75 of the keyhole threshold, 30) at up "
-                         "to 1.25 m/s. window_power_*: at the set's speed and hatch, from the lowest power inside "
-                         "the lack-of-fusion margin to the keyhole margin or the laser's power; window_speed_*: at "
-                         "the set's power and hatch, from the keyhole margin to the lack-of-fusion margin or the "
-                         "scan head's speed. *_bound_*: where Tang's sum reaches 1 (lack of fusion) and King's "
-                         "number reaches 30 (keyhole). build_rate is laser-on volume (speed x hatch x layer). Build "
-                         "hours have no dwell; with the +10 K hold the T3 bars take 5.5-11.0 h at any of these "
-                         "powers. The simulation run's analysis/out/configurations/configurations.csv replaces "
-                         "these values when it lands."),
+                   limited_by=("laser power: the set uses all of it" if b["P"] >= cap - 1e-9 else
+                               "keyhole margin and scan-head speed: the set uses 255 W, so more laser power adds nothing"),
+                   **window(mp.ALSI10MG, PC.A, PC.T0, cap, PC.KING_MAX, PC.TANG_MAX), **build_hours(b["rate"]),
+                   note=("Starting set: the fastest area rate (speed x hatch) that keeps Tang's lack-of-fusion sum "
+                         "<= 0.45 and King's normalized enthalpy <= 22.5 (0.75 of the keyhole threshold, 30), "
+                         "searched in 5 W, 0.05 m/s and 0.01 mm steps up to 1.25 m/s. window_power_*: the powers at "
+                         "1.25 m/s that keep both margins with a hatch of 0.05 mm or more, up to the laser's power; "
+                         "window_speed_*: the speeds (0.30-1.25 m/s) at which some power does. lof_bound: Tang's "
+                         "sum = 1 with a 0.05 mm hatch at 1.25 m/s; keyhole_bound: King = 30 at 1.25 m/s. "
+                         "build_rate is laser-on volume (speed x hatch x layer). Build hours have no dwell; with "
+                         "the +10 K hold the T3 bars take 5.5-11.0 h at any of these powers."),
                    source=m_src, status="computed")
         out.append(row)
-    # 316L: not in the model. Report what the same functions say with handbook inputs, as an estimate, and no set.
+    # 316L: process/meltpool.py has no 316L entry. Handbook inputs through the same functions, as estimates.
     ss = mp.Material(SS316L["name"], SS316L["rho"], SS316L["cp"], SS316L["k"], SS316L["T_sol"], SS316L["T_liq"],
                      SS316L["T_boil"], SS316L["Lf"], SS316L["note"])
     A, T0 = SS316L["A"], SS316L["T0"]
-    Ps = [float(x) for x in range(50, 801, 5)]
-    p_km = max((P for P in Ps if float(mp.king_enthalpy(ss, P, PC.V_CAP, A, PC.W0)) <= PC.KING_MAX), default=None)
-    p_kb = max((P for P in Ps if float(mp.king_enthalpy(ss, P, PC.V_CAP, A, PC.W0)) <= mp.KING_TH), default=None)
     for cap in powers:
         b = best_set_for(ss, A, T0, cap)
+        wnd = window(ss, A, T0, cap, PC.KING_MAX, PC.TANG_MAX)
         row = dict(alloy="316L", laser_power_W=cap,
-                   model="not modeled: process/meltpool.py has no 316L entry (handbook inputs through its functions)",
+                   model="not calibrated: process/meltpool.py has no 316L entry (handbook inputs through its functions)",
                    absorptivity=A, plate_C=T0, layer_um=PC.T_UM, spot_um=round(spot, 1),
-                   scanner_speed_cap_m_s=PC.V_CAP,
-                   keyhole_margin_power_W_at_speed_cap=p_km, keyhole_bound_power_W=p_kb,
-                   source=src("process/meltpool.py", "king_enthalpy(), track() with the 316L inputs in build_data.py's "
+                   rule_king_max=PC.KING_MAX, rule_tang_max=PC.TANG_MAX, scanner_speed_cap_m_s=PC.V_CAP, **wnd,
+                   source=src("process/meltpool.py", "king_enthalpy(), track(), with the 316L inputs in build_data.py's "
                               "HAND-ENTERED block H5") + "; " + src(C_, "§5.1 (316L)"), status="estimate")
         if b:
-            w = bounds(ss, A, T0, b)
-            row.update(set_power_W=b["P"], set_speed_m_s=b["v"], set_hatch_mm=b["h"], pool_width_um=round(b["W"]),
-                       pool_depth_um=round(b["D"]), tang_sum=round(b["tang"], 2), king_enthalpy=round(b["king"], 1),
-                       energy_density_J_mm3=round(b["Ev"]), area_rate_vs_255W_set=round(b["rate"] / rate255, 2),
+            t = mp.track(ss, b["P"], b["v"], A, T0, w0)
+            row.update(set_power_W=b["P"], set_speed_m_s=b["v"], set_hatch_mm=b["h"], pool_width_um=round(b["W"], 1),
+                       pool_depth_um=round(b["D"], 1), pool_length_over_width=round(t["L_um"] / t["W_um"], 2),
+                       tang_sum=round(b["tang"], 3), king_enthalpy=round(b["king"], 2),
+                       energy_density_J_mm3=round(b["Ev"], 1),
                        build_rate_cm3_h=round(b["v"] * 1e3 * b["h"] * (PC.T_UM / 1e3) * 3.6, 2),
-                       window_power_min_W=w["p_lof_margin"], window_power_max_W=min(w["p_key_margin"], float(cap)),
-                       window_speed_min_m_s=w["v_key_margin"], window_speed_max_m_s=min(w["v_lof_margin"], PC.V_CAP),
-                       lof_bound_power_W=w["p_lof_bound"], lof_bound_speed_m_s=w["v_lof_bound"],
-                       keyhole_bound_speed_m_s=w["v_key_bound"], limited_by="uncalibrated: see note")
-            row["note"] = ("UNCALIBRATED: " + SS316L["note"] + ". " + LIT_316L)
+                       limited_by="not calibrated: see note", **build_hours(b["rate"]))
+            row["note"] = "NOT CALIBRATED: " + SS316L["note"] + ". " + LIT_316L + "."
         else:
-            row["limited_by"] = "no set: see note"
-            row["note"] = ("No 316L window can be given from the repo's model. With " + SS316L["note"] + ", no power, "
+            row["limited_by"] = "no set from the repo's model: see note"
+            row["note"] = ("No 316L set can be given from the repo's model. With " + SS316L["note"] + ", no power, "
                            "speed (0.30-1.25 m/s) and hatch (0.05-0.12 mm) keeps both of the AlSi10Mg margins "
-                           "(Tang <= 0.45, King <= 22.5): the conduction-only model doesn't reach the lack-of-fusion "
-                           "depth for a 30 um layer below the keyhole margin, because 316L is run in the transition "
-                           "regime the model doesn't describe. What the model's King number does say at 1.25 m/s "
-                           f"and the 76 um spot, with these inputs: the keyhole margin (22.5) at about {p_km:.0f} W "
-                           f"and the threshold (30) at about {p_kb:.0f} W, so power above that isn't usable at this "
-                           "spot and speed. " + LIT_316L + ". The simulation run's configurations.csv replaces this "
-                           "row when it lands.")
+                           "(Tang <= 0.45, King <= 22.5): at 1.25 m/s the lack-of-fusion margin asks for "
+                           f"{wnd['window_power_min_W']} W or more and the keyhole margin for "
+                           f"{p_king(ss, A, PC.V_CAP, PC.KING_MAX):.0f} W or less. The conduction-only model doesn't "
+                           "describe the transition regime 316L is run in. King's number (measured on 316L) puts "
+                           f"the keyhole threshold at about {wnd['keyhole_bound_power_W']:.0f} W at 1.25 m/s with the "
+                           "76 um spot, so power above that isn't usable at this spot and speed. " + LIT_316L + ".")
         out.append(row)
-    # the simulation run's values, if its file is there
+    # the simulation run's values, if its file is in the working tree
     sims, msg = load_sims(sim_dir)
     for row in out:
-        got = sims.get((row["alloy"], row["laser_power_W"]), {})
-        if got:
-            names = []
-            for k, (v, s_) in got.items():
-                try:
-                    row[k] = float(v)
-                except ValueError:
-                    row[k] = v
-                names.append(k)
-            row["status"] = "simulated"
-            row["simulated_fields"] = ", ".join(sorted(names))
-            row["source"] = "; ".join(sorted({s_.split(": row")[0].split(": process")[0] for _, s_ in got.values()})) + \
-                            "; other fields: " + row["source"]
+        got = sims.get((row["alloy"], row["laser_power_W"]))
+        row["simulated_fields"] = row["values_from"] = row["computed_here"] = ""
+        if not got:
+            row["values_from"] = "computed here"
+            continue
+        if row.get("set_power_W", "") != "":
+            row["computed_here"] = (f"set {row['set_power_W']:.0f} W, {row['set_speed_m_s']} m/s, "
+                                    f"{row['set_hatch_mm']} mm; pool {row['pool_width_um']:.0f} x "
+                                    f"{row['pool_depth_um']:.0f} um; {row['build_rate_cm3_h']} cm3/h; window "
+                                    f"{row['window_power_min_W']}-{row['window_power_max_W']} W at 1.25 m/s; bounds "
+                                    f"{row['lof_bound_power_W']} and {row['keyhole_bound_power_W']} W")
         else:
-            row["simulated_fields"] = ""
-    cols = ["alloy", "laser_power_W", "status", "model", "absorptivity", "plate_C", "layer_um", "spot_um",
-            "set_power_W", "set_speed_m_s", "set_hatch_mm", "pool_width_um", "pool_depth_um", "tang_sum",
-            "king_enthalpy", "energy_density_J_mm3", "area_rate_vs_255W_set", "build_rate_cm3_h",
-            "window_power_min_W", "window_power_max_W", "window_speed_min_m_s", "window_speed_max_m_s",
-            "lof_bound_power_W", "keyhole_bound_power_W", "lof_bound_speed_m_s", "keyhole_bound_speed_m_s",
-            "keyhole_margin_power_W_at_speed_cap", "scanner_speed_cap_m_s", "limited_by",
-            "build_h_d40_10mm_no_dwell", "build_h_t3_bars_no_dwell", "simulated_fields", "note"]
+            row["computed_here"] = ("no set; keyhole bound " f"{row['keyhole_bound_power_W']} W at 1.25 m/s "
+                                    f"(absorptivity {row['absorptivity']}, plate {row['plate_C']:.0f} C)")
+        for k, v in got["fields"].items():
+            row[k] = v
+        row["simulated_fields"] = ", ".join(sorted(got["fields"]))
+        row["values_from"] = f"the simulation run's row for {got['laser']}"
+        row["status"] = got["status"]
+        row["model"] = ("the simulation run (analysis/configurations/process_window.py)" +
+                        ("" if row["alloy"] == "AlSi10Mg" else ": its own 316L inputs and rule, an estimate"))
+        row["source"] = (SIM_REL + f"configurations.csv: row {got['laser']}, {SIM_PREFIX[row['alloy']]}* columns; " +
+                         SIM_REL + "process/process_by_laser.csv; fields not listed in simulated_fields: " + row["source"])
+        extra = ""
+        try:
+            if float(row.get("pool_length_over_width") or 0) > math.pi:
+                extra = (f" The pool's length over width at this point is {float(row['pool_length_over_width']):.1f}, over "
+                         "the Plateau-Rayleigh limit (pi) that process/meltpool.py's maps use for balling.")
+        except (TypeError, ValueError):
+            pass
+        row["note"] = ("The fields in simulated_fields are the simulation run's, with its rule (rule_king_max, "
+                       "rule_tang_max) and its own optimum, which is not on the 5 W and 0.01 mm grid; computed_here "
+                       "keeps this script's values." + extra + (" 316L stays an estimate: no 316L tracks were fitted. "
+                       + LIT_316L + "." if row["alloy"] == "316L" else " Build hours have no dwell."))
+    for row in out:                                 # derived from whichever set the row now holds
+        try:
+            row["area_rate_vs_255W_set"] = round(float(row["set_speed_m_s"]) * float(row["set_hatch_mm"]) / rate255, 2)
+            row["laser_load_fraction"] = round(float(row["set_power_W"]) / row["laser_power_W"], 3)
+        except (KeyError, TypeError, ValueError):
+            row["area_rate_vs_255W_set"] = row["laser_load_fraction"] = ""
+        lo, hi = row.get("window_power_min_W", ""), row.get("window_power_max_W", "")
+        row["window_open_at_1_25_m_s"] = "" if "" in (lo, hi) else ("yes" if float(lo) <= float(hi) else "no")
+    cols = ["alloy", "laser_power_W", "status", "values_from", "model", "absorptivity", "plate_C", "layer_um", "spot_um",
+            "rule_king_max", "rule_tang_max", "set_power_W", "set_speed_m_s", "set_hatch_mm", "pool_width_um",
+            "pool_depth_um", "pool_length_over_width", "tang_sum", "king_enthalpy", "energy_density_J_mm3",
+            "build_rate_cm3_h", "area_rate_vs_255W_set", "laser_load_fraction", "window_power_min_W",
+            "window_power_max_W", "window_open_at_1_25_m_s", "window_speed_min_m_s", "window_speed_max_m_s",
+            "lof_bound_power_W", "keyhole_bound_power_W", "scanner_speed_cap_m_s", "limited_by",
+            "build_h_d40_10mm_no_dwell", "build_h_t3_bars_no_dwell", "simulated_fields", "computed_here", "note"]
     df = write("process.csv", out, cols)
     print("  simulation file:", msg)
     build_process.sim_msg = msg
+    # the window's edges against speed, for a power-speed chart (AlSi10Mg only: the calibrated alloy)
+    curves = []
+    for hatch in (0.05, 0.10):
+        for i in range(59):                                             # 0.10 to 3.00 m/s: the range of process/'s maps
+            v = round(0.10 + 0.05 * i, 2)
+            lof, lofm = (p_tang(mp.ALSI10MG, PC.A, PC.T0, v, hatch * 1e3, lim) for lim in (1.0, PC.TANG_MAX))
+            curves.append(dict(
+                alloy="AlSi10Mg", hatch_mm=hatch, speed_m_s=v, plate_C=PC.T0, layer_um=PC.T_UM, spot_um=round(spot, 1),
+                power_lack_of_fusion_W="" if lof is None else round(lof, 1),
+                power_lack_of_fusion_margin_W="" if lofm is None else round(lofm, 1),
+                power_keyhole_margin_W=round(p_king(mp.ALSI10MG, PC.A, v, PC.KING_MAX), 1),
+                power_keyhole_W=round(p_king(mp.ALSI10MG, PC.A, v, mp.KING_TH), 1),
+                within_scan_head_speed=v <= PC.V_CAP + 1e-9,
+                note="below power_lack_of_fusion_W: Tang's sum > 1 at this hatch (30 um layers); above power_keyhole_W: "
+                     "King's number > 30; the margins are Tang 0.45 and King 22.5",
+                source=m_src, status="computed"))
+    write("process_window.csv", curves, ["alloy", "hatch_mm", "speed_m_s", "power_lack_of_fusion_W",
+                                         "power_lack_of_fusion_margin_W", "power_keyhole_margin_W", "power_keyhole_W",
+                                         "within_scan_head_speed"])
     return df
 
 
 # ======================================================================================================================
 # 5. schedule.csv
 # ======================================================================================================================
+_MOCK: dict = {}
+
+
+def mock_plan():
+    """orders/mock_orders.py's plan(), in memory: it reads parts.csv and writes nothing (only its main() writes)"""
+    if not _MOCK:
+        import mock_orders as MO
+        L, boxes, tasks, f = MO.plan()
+        _MOCK.update(MO=MO, L=L, boxes=boxes, tasks=tasks, f=f)
+    return _MOCK
+
+
+def task_status(basis):
+    b = basis.lower()
+    if b.startswith(("fixed", "plan_flat", "milestone", "arrivals", "fab/out/hours.json", "parts.csv")):
+        return "computed"
+    if "estimate" in b or "not read" in b:
+        return "estimate"
+    if re.search(r"read 20\d\d|in stock|lead time|available", b):
+        return "listed"
+    return "estimate"
+
+
+RULE_FLAT = "flat/schedule_flat.py: a task that ends after N working days ends on the Nth working day (Dec 14 is the 1st)"
+RULE_ORDERS = "orders/mock_orders.py: N working days after Dec 14 (one working day later than the other rule)"
+
+
 def build_schedule():
     import schedule_flat as SF
     PL = SF.PL
     PFJ = jload("flat/out/plan_flat.json")
     SFJ = jload("flat/out/schedule_flat.json")
     goal = "FT-1 FIRST COUPONS"
-    order = {"orders": 0, "approvals": 1, "S1": 2, "S2": 3, "FT-0": 4, "FT-1": 5}
+    order = {"orders": 0, "approvals": 1, "S1": 2, "S2": 3, "FT-0": 4, "FT-1": 5, "FT-1T3": 6, "FT-1V": 7}
     out = []
-    mark_wd = float(wd_index(THREE_WEEK_MARK))            # working days elapsed when Mon 2027-01-04 starts
+    mark_wd = float(wd_index(THREE_WEEK_MARK))            # working days that have passed when Mon 2027-01-04 starts
 
-    def add(case, people, task, group, sl, fl, sh, fh, crit, crit_late, ms, source, status, note="", dates=None):
+    def add(case, people, level, task, group, sl, fl, sh, fh, crit, crit_late, ms, source, status, note="",
+            dates=None, to_goal=True, rule=RULE_FLAT):
         if dates is None:
             dates = (start_date(sl), end_date(fl) if fl > sl else start_date(sl), start_date(sh),
                      end_date(fh) if fh > sh else start_date(sh))
-        out.append(dict(case=case, people=people, task=task, group=group,
+        out.append(dict(case=case, people=people, level=level, task=task, group=group,
                         start_wd_early=round(sl, 2), end_wd_early=round(fl, 2), start_wd_late=round(sh, 2),
                         end_wd_late=round(fh, 2), start_date_early=dstr(dates[0]), end_date_early=dstr(dates[1]),
                         start_date_late=dstr(dates[2]), end_date_late=dstr(dates[3]),
-                        critical=bool(crit), critical_late=bool(crit_late), milestone=bool(ms), note=note,
+                        critical=bool(crit), critical_late=bool(crit_late), milestone=bool(ms),
+                        to_first_coupons=bool(to_goal), first_stage="", date_rule=rule, note=note,
                         source=source, status=status))
+        for k in ("cost_low", "cost_low_r500", "cost_high", "cost_high_r500"):
+            out[-1][k] = ""
+        return out[-1]
 
     def mark(case, people, source):
-        add(case, people, "3-week mark (Mon 2027-01-04)", "mark", mark_wd, mark_wd, mark_wd, mark_wd, False, False,
-            True, source, "computed",
-            f"three calendar weeks after the Dec 14 order; {int(mark_wd)} BYU working days have passed",
-            dates=(THREE_WEEK_MARK,) * 4)
+        add(case, people, "mark", "3-week mark (Mon 2027-01-04)", "mark", mark_wd, mark_wd, mark_wd, mark_wd, False,
+            False, True, source, "computed",
+            f"three calendar weeks after the Mon Dec 14 order; {int(mark_wd)} BYU working days have passed by then "
+            "(Dec 24, 25 and 31 and Jan 1 are holidays). flat/out/schedule_flat.json dates the same mark Fri Jan 1",
+            dates=(THREE_WEEK_MARK,) * 4, rule="a date")
 
     def network_case(case, side, hours, people, vday):
         run = next(r for r in PFJ[side]["runs"] if r["case"] == hours and r["people"] == people)
         t, kind, f = SF.network(run["done_day"], vday)
-        keep = SF.ancestors(t, goal) | {goal}
+        anc = SF.ancestors(t, goal) | {goal}
+        keep = set(anc)
         if side == "flat":
             keep |= {SF.FLAT_TASK}
         else:
             keep -= {SF.FLAT_TASK}
+        later = [m for m in PL.FP.MILESTONES if m in f and m not in anc]
         crit, crit_late = set(SF.critical(t, f, goal, 0)), set(SF.critical(t, f, goal, 1))
         base = (src("flat/schedule_flat.py", "network()") + " on " + src("flat/out/plan_flat.json",
-                f"{side} run, {hours} hours, {people} people") + "; durations: " + src("cad/ft_progression.py", "ORDERS, PATH"))
-        for k in sorted(keep, key=lambda k: (order.get(kind[k], 9), f[k][2], k)):
-            basis = t[k][2]
-            st = ("computed" if basis.startswith("fixed") or basis.startswith("plan_flat") or "milestone" in basis
-                  else ("estimate" if "estimate" in basis else "listed"))
-            add(case, people, k, kind[k], f[k][0], f[k][2], f[k][1], f[k][3], k in crit, k in crit_late,
-                k in PL.FP.MILESTONES, base, st, basis)
+                f"{side} run, {hours} hours, {people} people") + "; durations: " +
+                src("cad/ft_progression.py", "ORDERS, PATH (scenario A)"))
+        for k in sorted(keep | set(later), key=lambda k: (order.get(kind[k], 9), f[k][2], k)):
+            add(case, people, "task", k, kind[k], f[k][0], f[k][2], f[k][1], f[k][3], k in crit, k in crit_late,
+                k in PL.FP.MILESTONES, base, task_status(t[k][2]), t[k][2], to_goal=k in anc or k == SF.FLAT_TASK)
         mark(case, people, src("flat/out/schedule_flat.json", "order_day, holidays"))
         return f[goal]
 
@@ -1896,7 +2051,7 @@ def build_schedule():
     for people in (1, 2):
         got[("machined", people)] = network_case("machined", "machined", "exp", people, PFJ["machined"]["vendor_day"])
         got[("flat", people)] = network_case("flat", "flat", "exp", people, PFJ["vendor_day"])
-    # check the flat, two-people case against the committed schedule_flat.json
+    # check the flat, two-people case against the committed schedule_flat.json, and every case against its dates
     chk = {r["task"]: r for r in SFJ["tasks"]}
     for r in out:
         if r["case"] == "flat" and r["people"] == 2 and r["task"] in chk:
@@ -1904,76 +2059,93 @@ def build_schedule():
             if abs(c["finish"] - r["end_wd_early"]) > 0.06 or abs(c["finish_late"] - r["end_wd_late"]) > 0.06:
                 WARN.append(f"schedule: flat task '{r['task']}' ends {r['end_wd_early']}/{r['end_wd_late']} here, "
                             f"{c['finish']}/{c['finish_late']} in schedule_flat.json")
+    for run in SFJ.get("first_coupons_dates_by_run", []):
+        for side in ("machined", "flat"):
+            k = (side, run["people"])
+            if run["case"] == "exp" and k in got:
+                mine = [dstr(end_date(got[k][2])), dstr(end_date(got[k][3]))]
+                if mine != run[side]:
+                    WARN.append(f"schedule: first coupons {side}, {run['people']} people: {mine} here, {run[side]} in "
+                                "schedule_flat.json")
 
-    # the mock order schedule: its stages, its boxes, and the approvals its network assumes
+    # the mock order schedule: its own network (scenario C, every line's vendor, purchase orders, holidays)
+    M = mock_plan()
+    MO, L, tasks, f = M["MO"], M["L"], M["tasks"], M["f"]
+    t3 = {k: (v[0], v[1], v[2]) for k, v in tasks.items()}
+    anc = SF.ancestors(t3, goal) | {goal}
+    c0, c1 = set(SF.critical(t3, f, goal, 0)), set(SF.critical(t3, f, goal, 1))
+    ms_names = set(MO.MILESTONE.values())
+    later = [m for m in ms_names if m in f and m not in anc]
+
+    def mo_date(x):
+        return dt.date.fromisoformat(str(MO.wd_date(x)))
+
+    o_src = (src("orders/mock_orders.py", "plan(), run in memory") + "; " +
+             src("cad/ft_progression.py", "scenario " + MO.SCENARIO.split(":")[0]))
+    for k in sorted(anc | set(later), key=lambda k: (order.get(tasks[k][3], 9), f[k][2], k)):
+        add("orders", "", "task", k, tasks[k][3], f[k][0], f[k][2], f[k][1], f[k][3], k in c0, k in c1, k in ms_names,
+            o_src, task_status(tasks[k][2]), tasks[k][2], to_goal=k in anc, rule=RULE_ORDERS,
+            dates=(mo_date(f[k][0]), mo_date(f[k][2]), mo_date(f[k][1]), mo_date(f[k][3])))
+    got[("orders", "")] = f[goal]
+    # its stages, as orders/out/stages.csv prints them
     ST = stages_csv()
-    boxes = list(csv.DictReader(open(FT / "orders" / "out" / "boxes.csv")))
-    o_src = src("orders/out/stages.csv")
-    gating = {}
-    for st, r in ST.items():
-        m = re.match(r"(\S+) \(", r["latest_gating_arrival"])
-        if m:
-            gating[m.group(1)] = st
-
-    def wd_span(d0, d1):
-        return float(wd_index(d0)), float(wd_index(d1) + 1)
-
-    try:
-        F = fast_track_module()
-        common = F.COMMON
-    except Exception as e:
-        WARN.append(f"schedule: fast_track.COMMON not read ({e})")
-        common = {}
-    for name, grp in (("208/240 V circuit for the laser", "approvals"), ("LSO registration and SOP", "approvals"),
-                      ("EHS review (Al powder)", "approvals")):
-        if name in common:
-            (dl, dh), _deps, basis = common[name]
-            add("orders", "", name, grp, 0.0, float(dl), 0.0, float(dh), False, False, False,
-                src("fast_track.py", "COMMON") + "; " + src("cad/ft_progression.py", "scenario C"), "estimate",
-                basis + ". The mock order schedule's stage dates already include it")
-    for b in boxes:
-        ids = b["ids"].split()
-        st = next((gating[i] for i in ids if i in gating), None)
-        s0, f0 = wd_span(b["order_date"], b["arrival_date"])
-        s1, f1 = wd_span(b["order_date"], b["arrival_late"])
-        note = b["display"] if False else ""
-        if b["channel"] == "PO":
-            note = f"purchase order: requested {b['order_date']}, goes out {b['out_date']} (10 working days at the early end)"
-        add("orders", "", f"{b['vendor']} ({b['channel']}): {b['ids']}", "orders", s0, f0, s1, f1, bool(st), bool(st),
-            False, src("orders/out/boxes.csv", "box " + b["n"]), "computed",
-            (note + ("; " if note and st else "") + (f"the last box {st} waits for" if st else "")),
-            dates=(dt.date.fromisoformat(b["order_date"]), dt.date.fromisoformat(b["arrival_date"]),
-                   dt.date.fromisoformat(b["order_date"]), dt.date.fromisoformat(b["arrival_late"])))
-        out[-1]["first_stage"] = b["first_stage"]
-        money_cols(out[-1], "cost_high", float(b["cost_high"]))
-    path_stages = ("S1", "S2", "FT-0", "FT-1", "FT-1T3", "FT-1V")
-    for st in path_stages:
+    for st in MO.STAGES:
         if st not in ST:
             continue
         r = ST[st]
-        s0, f0 = wd_span(r["start"], r["finish"])
-        s1, f1 = wd_span(r["start_late"], r["finish_late"])
-        on_path = st in ("S1", "S2", "FT-0", "FT-1")
-        add("orders", "", f"{st}: assembly and commissioning", st, s0, f0, s1, f1, on_path, on_path, False, o_src + ": " + st,
-            "computed", f"starts when: {r['start_waits_on']}; last gating arrival: {r['latest_gating_arrival']}; "
-            f"bought through this stage {r['bought_through_stage']}",
-            dates=tuple(dt.date.fromisoformat(r[k]) for k in ("start", "finish", "start_late", "finish_late")))
-        m0, m1 = float(wd_index(r["milestone_date"]) + 1), float(wd_index(r["milestone_late"]) + 1)
-        add("orders", "", r["milestone"], st, m0, m0, m1, m1, on_path, on_path, True, o_src + ": " + st, "computed",
-            "milestone date, early and late", dates=(dt.date.fromisoformat(r["milestone_date"]),) * 2 +
-            (dt.date.fromisoformat(r["milestone_late"]),) * 2)
-    mark("orders", "", src("orders/out/schedule.md", "order day"))
-    for r in out:
-        r.setdefault("first_stage", "")
-        r.setdefault("cost_high", "")
-        r.setdefault("cost_high_r500", "")
-    cols = ["case", "people", "task", "group", "start_wd_early", "end_wd_early", "start_wd_late", "end_wd_late",
+        d = [dt.date.fromisoformat(r[k]) for k in ("start", "finish", "start_late", "finish_late")]
+        kinds = {k for k in anc if tasks[k][3] == st}
+        add("orders", "", "stage", f"{st}: assembly and commissioning", st, float(wd_index(d[0])), float(wd_index(d[1])),
+            float(wd_index(d[2])), float(wd_index(d[3])), bool(kinds & c0), bool(kinds & c1), False,
+            src("orders/out/stages.csv", "row " + st), "computed",
+            f"starts when: {r['start_waits_on']}; last gating arrival: {r['latest_gating_arrival']}; milestone "
+            f"{r['milestone']} {r['milestone_date']} (late {r['milestone_late']}); bought through this stage "
+            f"{r['bought_through_stage']}", dates=tuple(d), to_goal=st in ("S1", "S2", "FT-0", "FT-1"), rule=RULE_ORDERS)
+        if MO.MILESTONE[st] in f:                      # the committed stages.csv against today's network
+            mine = (str(MO.wd_date(f[MO.MILESTONE[st]][2])), str(MO.wd_date(f[MO.MILESTONE[st]][3])))
+            if mine != (r["milestone_date"], r["milestone_late"]):
+                WARN.append(f"schedule: {MO.MILESTONE[st]} is {mine} from mock_orders.plan() today, "
+                            f"{(r['milestone_date'], r['milestone_late'])} in orders/out/stages.csv")
+    # its order boxes, with the exact amounts of their lines
+    byid = {x["id"]: x for x in L}
+    crit_ids = {0: set(), 1: set()}
+    for j, cs in ((0, c0), (1, c1)):
+        key = "arr_lo" if j == 0 else "arr_hi"
+        for k in cs:
+            if tasks[k][2].startswith("arrivals: "):
+                ids = [i for i in tasks[k][2][len("arrivals: "):].split(", ") if i in byid]
+                if ids:
+                    mx = max(byid[i][key] for i in ids)
+                    crit_ids[j] |= {i for i in ids if byid[i][key] == mx}
+    for b in csv.DictReader(open(FT / "orders" / "out" / "boxes.csv")):
+        ids = b["ids"].split()
+        d = [dt.date.fromisoformat(b[k]) for k in ("order_date", "arrival_date", "order_date", "arrival_late")]
+        note = ""
+        if b["channel"] == "PO":
+            note = (f"purchase order: requested {b['order_date']}, goes out {b['out_date']} after the "
+                    f"{PO_WAIT_WD[0]}-{PO_WAIT_WD[1]} working-day wait")
+        row = add("orders", "", "box", f"{b['vendor']} ({b['channel']}): {b['ids']}", "orders", float(wd_index(d[0])),
+                  float(wd_index(d[1])), float(wd_index(d[2])), float(wd_index(d[3])), bool(set(ids) & crit_ids[0]),
+                  bool(set(ids) & crit_ids[1]), False, src("orders/out/boxes.csv", "box " + b["n"]) + "; amounts: " +
+                  src("orders/mock_orders.py", "lines()"), "computed", note, dates=tuple(d),
+                  to_goal=b["first_stage"] in ("S1", "S2", "FT-0", "FT-1"), rule=RULE_ORDERS)
+        row["first_stage"] = b["first_stage"]
+        if all(i in byid for i in ids):
+            money_cols(row, "cost_low", sum(byid[i]["lo"] for i in ids))
+            money_cols(row, "cost_high", sum(byid[i]["hi"] for i in ids))
+    mark("orders", "", src("orders/mock_orders.py", "DAY0, HOLIDAYS"))
+    cols = ["case", "people", "level", "task", "group", "start_wd_early", "end_wd_early", "start_wd_late", "end_wd_late",
             "start_date_early", "end_date_early", "start_date_late", "end_date_late", "critical", "critical_late",
-            "milestone", "first_stage", "cost_high", "cost_high_r500", "note"]
+            "milestone", "to_first_coupons", "first_stage", "cost_low", "cost_low_r500", "cost_high", "cost_high_r500",
+            "date_rule", "note"]
     df = write("schedule.csv", out, cols)
-    build_schedule.goal = {k: (round(v[2], 2), round(v[3], 2), dstr(end_date(v[2])), dstr(end_date(v[3]))) for k, v in got.items()}
-    for k, v in build_schedule.goal.items():
-        print("  first coupons,", k, v)
+    build_schedule.goal = {}
+    for k, v in got.items():
+        d = (mo_date(v[2]), mo_date(v[3])) if k[0] == "orders" else (end_date(v[2]), end_date(v[3]))
+        build_schedule.goal[k] = (round(v[2], 2), round(v[3], 2), dstr(d[0]), dstr(d[1]))
+        print("  first coupons,", k, build_schedule.goal[k])
+    build_schedule.critical = {"orders early": [k for k in SF.critical(t3, f, goal, 0)],
+                               "orders late": [k for k in SF.critical(t3, f, goal, 1)]}
     return df
 
 
@@ -1982,87 +2154,99 @@ def build_schedule():
 # ======================================================================================================================
 def build_power():
     import power_120v_check as PC
-    a120, _ = amps_at_120()
+    exact = {}
+    for pid, name, kind, value, _basis in PC.CANDIDATES:           # the same keys as amps_at_120()
+        key = pid
+        if pid == "L1v6":
+            key = "L1v6-400" if "400" in name else "L1v6-300"
+        if pid == "L1v8":
+            key = "L1v8-" + re.search(r"CW-(\d+)", name).group(1)
+        exact[key] = PC.amps_120(kind, value)
     pb = list(csv.DictReader(open(FT / "control" / "power-budget.csv")))
     tot = {r["circuit"].split(":")[0]: r for r in pb if r["circuit"].endswith("TOTAL")}
     E = jload("cad/out/electrical.json")["states"]
     estate = {"FT-0": "FT-0", "FT-1-d40": "FT-1 (bed d40)", "FT-1T3": "FT-1", "FT-1V": "FT-1V"}
     B_typ, B_max, B_A = float(tot["B"]["typical_W"]), float(tot["B"]["max_W"]), float(tot["B"]["max_A_at_supply"])
     C_typ, C_max, C_A = float(tot["C"]["typical_W"]), float(tot["C"]["max_W"]), float(tot["C"]["max_A_at_supply"])
+    if abs(B_A - PC.B_RATED_A) > 1e-9:
+        WARN.append(f"power: circuit B is {B_A} A in control/power-budget.csv and {PC.B_RATED_A} A in power_120v_check.py")
     out = []
-    for L in [x for x in LASERS if x["representative"] or x["id"] in ("L1v5",)]:
-        a = a120.get(L["amps_120_key"]) if L["amps_120_key"] else None
-        on120 = a is not None
+    for L in [x for x in LASERS if x["representative"] or x["id"] == "L1v5"]:
+        amp = exact.get(L["amps_120_key"]) if L["amps_120_key"] else None
         chiller = L["chiller_needed"] in ("yes", "probably")
         for mid, key in estate.items():
             e = E[key]["power"]
-            b_cad = float(e["mains_A"])
             row = dict(machine=mid, laser_id=L["id"], laser_group=L["group"], laser=L["short_name"],
-                       laser_power_W=L["power_W"], laser_mains=L["mains"],
-                       laser_input_W=L["input_W"], laser_A_at_208_240V=L["mains_A"],
-                       laser_A_at_120V=a[0] if on120 else "",
-                       loads_120V_typical_W=B_typ if mid == "FT-1T3" else "",
-                       loads_120V_max_W=B_max if mid == "FT-1T3" else "",
-                       loads_120V_rated_A_control=B_A if mid == "FT-1T3" else "",
-                       loads_120V_mains_A_cad=b_cad, loads_120V_mains_A_cad_heaters_held=float(e["held_mains_A"]),
+                       laser_power_W=L["power_W"], laser_mains=L["mains"], laser_input_W=L["input_W"],
+                       laser_A_at_208_240V=L["mains_A"], laser_A_at_120V="" if amp is None else round(amp, 1),
+                       other_120V_loads_typical_W=B_typ, other_120V_loads_max_W=B_max, other_120V_loads_rated_A=B_A,
+                       other_120V_loads_basis="circuit B, one budget for FT-1 with the three-bar bed's heaters: the "
+                                              "sum of rated inputs (the figure the 120 V check uses)",
+                       state_mains_A=float(e["mains_A"]), state_mains_A_heaters_held=float(e["held_mains_A"]),
+                       state_mains_basis=f"cad/out/electrical.md, state {key}: at 115 VAC, the laser not counted",
                        cabinet_heat_W=e["cabinet_W"], cabinet_rise_K=e["cabinet_dT_K"],
-                       chiller_needed=L["chiller_needed"],
-                       chiller_typical_W=C_typ if chiller else 0, chiller_max_A=C_A if chiller else 0,
-                       chiller_circuit=("circuit C: 120 V 15-20 A" if chiller else "none"))
-            if on120:
-                amp = a[0]
-                row["laser_circuit"] = ("a 120 V 20 A circuit of its own" if amp <= 16.0 else "a new 120 V 30 A circuit")
-                row["fits_own_20A"] = "yes" if amp <= 16.0 else "no"
-                row["fits_own_30A"] = "yes" if amp <= 24.0 else "no"
-                row["fits_20A_shared_with_other_loads"] = "yes" if amp + B_A <= 16.0 + 1e-9 else "no"
-                row["fits_30A_shared_with_other_loads"] = "yes" if amp + B_A <= 24.0 + 1e-9 else "no"
-                row["fits_35A_shared_with_other_loads"] = "yes" if amp + B_A <= 28.0 + 1e-9 else "no"
-                n120 = 2 + (1 if chiller else 0)
-                row["circuits_needed"] = (f"{n120} x 120 V: the laser's own "
-                                          f"{'20' if amp <= 16.0 else '30'} A, circuit B (20 A)" +
-                                          (", circuit C (chiller)" if chiller else "") + "; no 208/240 V circuit")
-                row["new_work_in_cb154"] = ("a new single-pole 120 V 20 A circuit (NEMA 5-20), unless Facilities frees "
-                                            "an existing one (1PA-12)" if amp <= 16.0 else
+                       chiller_needed=L["chiller_needed"], chiller_typical_W=C_typ if chiller else 0,
+                       chiller_max_W=C_max if chiller else 0, chiller_max_A=C_A if chiller else 0,
+                       chiller_circuit="circuit C: 120 V, 15-20 A" if chiller else "none")
+            if amp is not None:
+                own20 = amp <= 0.8 * 20
+                row["laser_circuit"] = "a 120 V 20 A circuit of its own" if own20 else "a new 120 V 30 A circuit"
+                row["fits_own_20A"] = "yes" if own20 else "no"
+                row["fits_own_30A"] = "yes" if amp <= 0.8 * 30 else "no"
+                for c in PC.CIRCUITS_A:
+                    row[f"fits_{c}A_shared_with_other_loads"] = "yes" if amp + B_A <= 0.8 * c + 1e-9 else "no"
+                row["circuits_120V"] = 2 + (1 if chiller else 0)
+                row["circuits_208_240V"] = 0
+                row["circuits_needed"] = (f"the laser's own 120 V {'20' if own20 else '30'} A circuit; circuit B "
+                                          "(120 V 20 A)" + ("; circuit C (chiller, 120 V)" if chiller else ""))
+                row["new_work_in_cb154"] = (("a new single-pole 120 V 20 A circuit (NEMA 5-20), unless one of the six "
+                                             "existing ones is free (1PA-12 if the MX120 isn't coming)") if own20 else
                                             "a new 120 V 30 A circuit (NEMA 5-30)") + (
                                             "; a receptacle for the chiller" if chiller else "")
                 row["check_conclusion"] = (
-                    f"{amp} A at 120 V: fits a 20 A circuit of its own (16 A continuous) but not one shared with "
-                    f"FT-1's other loads ({B_A} A rated)" if amp <= 16.0 else
-                    f"{amp} A at 120 V: over a 20 A circuit's 16 A continuous limit, so a 30 A circuit; about as "
-                    "much work as the 208 V circuit")
+                    f"{amp:.1f} A at 120 V: fits a 20 A circuit of its own (16 A continuous), not one shared with the "
+                    f"other loads ({B_A} A rated); {amp:.1f} + {B_A} = {amp + B_A:.1f} A fits a 30 A circuit's 24 A"
+                    if own20 else
+                    f"{amp:.1f} A at 120 V: over a 20 A circuit's 16 A continuous limit, so a new 30 A circuit, about "
+                    "as much work as the 208/240 V circuit")
                 if L["id"] == "L1b":
-                    row["check_conclusion"] += ("; rests on the series' older sheet (110-230 V): this unit's label "
+                    row["check_conclusion"] += ("; this rests on the series' older sheet (110-230 V): the unit's label "
                                                 "hasn't been read. On 208/240 V it would use circuit A instead")
             else:
                 row["laser_circuit"] = "circuit A: 208/240 V single-phase, two-pole 15 A, with a lockable disconnect"
                 for k in ("fits_own_20A", "fits_own_30A", "fits_20A_shared_with_other_loads",
                           "fits_30A_shared_with_other_loads", "fits_35A_shared_with_other_loads"):
                     row[k] = "not a 120 V laser"
-                row["circuits_needed"] = ("circuit A (208/240 V), circuit B (120 V 20 A)" +
-                                          (", circuit C (chiller, 120 V)" if chiller else ""))
-                row["new_work_in_cb154"] = ("a two-pole 208/240 V 15 A circuit, or 1PA-3,5 if Facilities confirms it "
-                                            "is free" + ("; a receptacle for the chiller" if chiller else ""))
+                row["circuits_120V"] = 1 + (1 if chiller else 0)
+                row["circuits_208_240V"] = 1
+                row["circuits_needed"] = ("circuit A (208/240 V); circuit B (120 V 20 A)" +
+                                          ("; circuit C (chiller, 120 V)" if chiller else ""))
+                row["new_work_in_cb154"] = ("a two-pole 208/240 V 15 A circuit: none is planned for a laser; 1PA-3,5 "
+                                            "may be unused (ask Facilities)" +
+                                            ("; a receptacle for the chiller" if chiller else ""))
                 row["check_conclusion"] = ("not a 120 V laser: IPG's sheets give 200-240 V from 400 W up" if "IPG" in
                                            L["maker"] and L["power_W"] >= 400 else "a 200-240 V laser (the maker's figure)")
                 if L["id"] == "L1c":
-                    row["check_conclusion"] += ("; PR 375 read 100-240 V on a distributor's page, which would allow a "
-                                                "dedicated 120 V 20 A circuit at about 13-14 A")
-            row["note"] = ("120 V loads: control/power-budget.csv's circuit B is the sum of rated inputs for FT-1 "
-                           f"with the T3 bed ({B_A} A; typical {B_typ:.0f} W); cad/out/electrical.md's figure for "
-                           f"this state is {b_cad} A at 115 VAC with every heater on ({e['held_mains_A']} A held). "
-                           "The 120 V check uses the first.")
+                    alt = float(L["input_W"]) / (PC.V_LINE * PC.PF)
+                    row["check_conclusion"] += (f"; a distributor's page read in PR 375 gives 100-240 V, which would "
+                                                f"mean {alt:.1f} A at 120 V on a circuit of its own")
+            row["note"] = (f"The other loads' typical draw is {B_typ:.0f} W; their rated sum, {B_A} A, is what the "
+                           f"120 V check adds to a laser. cad/out/electrical.md gives {e['mains_A']} A for this state "
+                           f"with every heater on ({e['held_mains_A']} A with the heaters held).")
             row["source"] = (src("control/power-budget.csv", "circuits A, B, C") + "; " +
+                             src("control/README.md", "§3") + "; " +
                              src("cad/out/electrical.json", "state " + key) + "; " +
                              src("sourcing/power_120v_check.py", "amps_120(), budget()") + "; " +
                              src("day0/cb154-facility.md") + "; " + L["source"])
             row["status"] = "computed"
             out.append(row)
     cols = ["machine", "laser_id", "laser_group", "laser", "laser_power_W", "laser_mains", "laser_input_W",
-            "laser_A_at_208_240V", "laser_A_at_120V", "laser_circuit", "loads_120V_typical_W", "loads_120V_max_W",
-            "loads_120V_rated_A_control", "loads_120V_mains_A_cad", "loads_120V_mains_A_cad_heaters_held",
-            "fits_own_20A", "fits_own_30A", "fits_20A_shared_with_other_loads", "fits_30A_shared_with_other_loads",
-            "fits_35A_shared_with_other_loads", "chiller_needed", "chiller_typical_W", "chiller_max_A",
-            "chiller_circuit", "circuits_needed", "new_work_in_cb154", "check_conclusion"]
+            "laser_A_at_208_240V", "laser_A_at_120V", "laser_circuit", "other_120V_loads_typical_W",
+            "other_120V_loads_max_W", "other_120V_loads_rated_A", "other_120V_loads_basis", "state_mains_A",
+            "state_mains_A_heaters_held", "state_mains_basis", "fits_own_20A", "fits_own_30A",
+            "fits_20A_shared_with_other_loads", "fits_30A_shared_with_other_loads", "fits_35A_shared_with_other_loads",
+            "chiller_needed", "chiller_typical_W", "chiller_max_W", "chiller_max_A", "chiller_circuit",
+            "circuits_120V", "circuits_208_240V", "circuits_needed", "new_work_in_cb154", "check_conclusion"]
     return write("power.csv", out, cols)
 
 
@@ -2088,11 +2272,12 @@ def build_cards():
         out.append(r)
 
     add("rule", "Card limit a purchase", lim, None, "at most $3,500 a purchase; no split purchases",
-        "over it: a Workday requisition (purchase order)", "", CARD_RULES_SOURCE, "listed")
+        "at or over it: a Workday requisition (purchase order)", "", CARD_RULES_SOURCE, "listed")
     add("rule", "Card limit a month", month[0], month[1], "$10,000 a month on a card ($20,000 on a department "
         "custodian's card)", "more: several cards, or two months", "", CARD_RULES_SOURCE, "listed")
-    add("rule", "Purchase order wait", None, None, f"{PO_WAIT_WD[0]}-{PO_WAIT_WD[1]} working days before the order goes out",
-        "", "BYU Capstone's page: 'ten days to two weeks PLUS shipping time'",
+    add("rule", "Purchase order wait", None, None,
+        f"{PO_WAIT_WD[0]}-{PO_WAIT_WD[1]} working days before the order goes out", "",
+        "BYU Capstone's page: 'ten days to two weeks PLUS shipping time'",
         src("orders/mock_orders.py", "PO_DAYS") + "; desktop-lpbf/robot-build/lead-times.md: Short answer", "listed")
     add("rule", "eBay on a BYU card", None, None, "not stated on BYU's public pages", "ask Purchasing on day 0",
         "otherwise a Workday requisition, turnaround not published", src("execution-plan.md", "§4.5; §1.4"), "estimate")
@@ -2100,41 +2285,52 @@ def build_cards():
     for opt, mid in names.items():
         for v, t in res[opt]["po_vendors"].items():
             add("vendor over the limit", f"{mid}: {v}", t, None, "one vendor's lines at the high prices, $3,500 or more",
-                "purchase order", "Zaber: the two stages on one order; buying the piston stage from Thorlabs "
-                "(MTS50/M-Z8, $2,179.18) keeps both stage orders on cards" if "Zaber" in v else "",
+                "purchase order", "the two stages on one order; buying the piston stage from Thorlabs "
+                "(MTS50/M-Z8 + KDC101, $2,179.18) keeps both stage orders on cards" if "Zaber" in v else "",
                 src("fast_track.py", f"costs()['{opt}']['po_vendors']"))
         c = res[opt]["card_total"]
         add("card total", f"{mid}: everything else, on cards (high prices)", c, None,
             f"{c / month[0]:.1f} x one card's $10,000 month; {c / month[1]:.1f} x a $20,000 custodian card",
             f"{math.ceil(c / month[0])} cards in one month, or fewer over two months", "",
             src("fast_track.py", f"costs()['{opt}']['card_total']"))
+    M = mock_plan()
+    byid = {x["id"]: x for x in M["L"]}
     for b in csv.DictReader(open(FT / "orders" / "out" / "boxes.csv")):
-        if b["channel"] == "PO":
-            add("mock order on a PO", f"{b['vendor']}: {b['ids']} (for {b['first_stage']})", float(b["cost_low"]),
-                float(b["cost_high"]), "a box of $3,500 or more at the high price",
-                f"purchase order: requested {b['order_date']}, out {b['out_date']}, in {b['arrival_date']} "
-                f"(late {b['arrival_late']})", "amounts as orders/out/boxes.csv prints them (already rounded to $500)",
-                src("orders/out/boxes.csv", "box " + b["n"]))
-    # lasers and made-parts orders that pass the limit
+        ids = b["ids"].split()
+        if b["channel"] == "PO" and all(i in byid for i in ids):
+            lo, hi = sum(byid[i]["lo"] for i in ids), sum(byid[i]["hi"] for i in ids)
+            note = ""
+            if b["vendor"] == "McMaster":
+                note = ("README.md §3.8 says McMaster's lines, about $3.7k-4.0k at the high end, 'fall naturally into "
+                        "orders days apart'; the mock order schedule puts this one order on a PO because it alone "
+                        f"reaches ${hi:,.0f} at the high prices (${lo:,.0f} at the low)")
+            add("mock order on a PO", f"{b['vendor']}: {b['ids']} (first needed for {b['first_stage']})", lo, hi,
+                "an order of $3,500 or more at the high prices", f"purchase order: requested {b['order_date']}, out "
+                f"{b['out_date']}, in {b['arrival_date']} (late {b['arrival_late']})", note,
+                src("orders/out/boxes.csv", "box " + b["n"]) + "; amounts: " + src("orders/mock_orders.py", "lines()"))
+    # lasers and made-parts orders against the limit
     try:
         ls = pd.read_csv(HERE / "lasers.csv", dtype=str).fillna("")
         for _, r in ls.iterrows():
+            kind = None
             if r["payment"].startswith("purchase order") and r["id"] != "L1new":
-                add("laser over the limit", f"{r['id']}: {r['short_name']}", float(r["price_with_freight_low"]),
-                    float(r["price_with_freight_high"]), "$3,500 or more with freight", "purchase order", r["price_note"],
-                    "lasers.csv (this folder): " + r["source"], r["status"])
+                kind, rule, needs = "laser over the limit", "$3,500 or more with freight", "purchase order"
             elif r["payment"].startswith("card if"):
-                add("laser near the limit", f"{r['id']}: {r['short_name']}", float(r["price_with_freight_low"]),
-                    float(r["price_with_freight_high"]), "the range straddles $3,500", "card or purchase order",
-                    r["price_note"], "lasers.csv (this folder): " + r["source"], r["status"])
+                kind, rule, needs = "laser near the limit", "the range straddles $3,500", "card or purchase order"
             elif r["payment"].startswith("card:"):
-                add("laser on a card", f"{r['id']}: {r['short_name']}", float(r["price_with_freight_low"]),
-                    float(r["price_with_freight_high"]), "under $3,500 with freight", "card", r["price_note"],
+                kind, rule, needs = "laser on a card", "under $3,500 with freight", "card"
+            elif r["payment"].startswith("by quote") and r["representative"] == "True":
+                add("laser by quote", f"{r['id']}: {r['short_name']}", None, None, "no price in the source",
+                    "a quote first", r["price_note"], "lasers.csv (this folder): " + r["source"], r["status"])
+            if kind:
+                add(kind, f"{r['id']}: {r['short_name']}", float(r["price_with_freight_low"]),
+                    float(r["price_with_freight_high"]), rule, needs, r["price_note"],
                     "lasers.csv (this folder): " + r["source"], r["status"])
         mp_ = pd.read_csv(HERE / "made_parts.csv", dtype=str).fillna("")
         for _, r in mp_.iterrows():
-            add("made-parts route", f"route {r['route']}: {r['name']}", float(r["price_total"]) if r["price_total"] else None,
-                None, "", r["payment"], "", "made_parts.csv (this folder): " + r["source"], r["status"])
+            add("made-parts route", f"route {r['route']}: {r['name']}",
+                float(r["price_total"]) if r["price_total"] else None, None, "", r["payment"], "",
+                "made_parts.csv (this folder): " + r["source"], r["status"])
     except FileNotFoundError:
         WARN.append("cards: lasers.csv or made_parts.csv not built yet; run those first")
     cols = ["kind", "item", "amount", "amount_r500", "amount_high", "amount_high_r500", "needs", "rule", "note"]

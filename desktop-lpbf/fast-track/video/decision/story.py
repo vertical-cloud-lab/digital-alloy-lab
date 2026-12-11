@@ -265,7 +265,7 @@ def slides():
 
     add("quotes", "parts", "The pieces were priced online, from the models, at four vendors", "image",
         dict(path=ev("quote-oshcut-flat-set.png"), border=True,
-             chips=["OSH Cut: FT-1's flat set", "Priority Rush ships in 2 business days"]),
+             chips=["OSH Cut cart: FT-1's flat set, cutting only", "with taps and bends: about $2,500 at rush"]),
         figs.quotes_narration(),
         beats=[dict(path=ev("quote-sendcutsend-cnc-MK-03.png"),
                     chips=["SendCutSend CNC: one machined shape", "no fits or threads in the price"]),

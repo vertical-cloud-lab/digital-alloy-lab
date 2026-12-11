@@ -45,7 +45,7 @@ def slides():
     for cid, label in BEDS:
         rows.append(dict(label=label, cells=[
             f"{g(cid, 'argon_flow_L_min'):.0f} L/min",
-            f"{g(cid, 'gas_sheet_speed_mean_m_s'):.1f} m/s (lowest {g(cid, 'gas_sheet_speed_min_m_s'):.1f})",
+            f"{g(cid, 'gas_sheet_speed_mean_m_s'):.1f} m/s",
             (f"{g(cid, 'gas_fume_caught_pct'):.0f} %", "good"),
             (f"{g(cid, 'gas_bed_shear_max_Pa'):.2f} Pa", "good")]))
     lo = min(g(c, "gas_fume_caught_pct") for c, _ in BEDS)
@@ -54,10 +54,11 @@ def slides():
         id="sims-gas", chapter="sims",
         title=f"On all three beds the argon sheet catches {lo:.0f} to {hi:.0f} % of the fume without lifting powder",
         kind="table",
-        spec=dict(cols=["Argon", "Sheet speed, 3 mm up", "Fume caught", "Bed shear, highest"], label_w=520, row_h=132,
+        spec=dict(cols=["Argon", "Sheet speed", "Fume caught", "Bed shear"], label_w=560, row_h=132,
                   px=36, rows=rows,
-                  foot=f"CFD already in the repo (k-ω SST). Powder of 63 µm lifts above about "
-                       f"{F('gas.pickup_Pa')} Pa. The three-bar nozzle is the version with three screens and a pin."),
+                  foot=f"CFD already in the repo (k-ω SST). Mean speed 3 mm above the bed; highest shear on the build "
+                       f"area. Powder of 63 µm lifts above about {F('gas.pickup_Pa')} Pa. The three-bar nozzle is "
+                       "the version with three screens and a pin."),
         narration=
             "The simulation run stopped early, so what follows is its partial table. For gas, it collected the "
             "flow simulations already in the repo. On all three beds the argon sheet moves at about two and a half "
@@ -101,8 +102,7 @@ def slides():
             series=["300 W or more", "200 W"],
             values=[[a, c], [b, d]],
             ylabel="Hours a build, AlSi10Mg, without dwell", fmt="{:.1f} h", ylim=(0, 6.2),
-            note="Simulated (process model). With the cooling dwell between layers: 0.8–1.6 h on the Ø40 bed, "
-                 "4.1–6.2 h for three bars.")),
+            note="Simulated. With the dwell between layers: 0.8–1.6 h and 4.1–6.2 h.")),
         narration=
             f"For build time, the first small build on the Ø40 bed takes {a * 60:.0f} to {b * 60:.0f} minutes of scanning "
             f"and recoating, whichever laser is used. Three tensile bars take {c:.0f} hours with 300 watts or more, and "
