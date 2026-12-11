@@ -23,6 +23,10 @@ is still D: the heater and TC lead bundle, whose wire and thermocouples (parts.c
 | [`mp_model.py`](mp_model.py) | `upgrade(parts, state, ...)`: the swap, the cable routes, the designed contacts (`JOINTS`, added to `ft_checks.py`'s) |
 | [`mp_checks.py`](mp_checks.py) → [`out/mp_checks.md`](out/mp_checks.md), [`out/mp_checks.json`](out/mp_checks.json) | fasteners against the holes they go in (Zaber's STEP on one side, fab's hole tables on the other), the cables' bends over the recoater's travel, screw lengths against their threads, and fab's hopper before and after the fixes below |
 | [`mp_render.py`](mp_render.py) → [`img/`](img/) | before and after stills of each part, and the recoater over its travel (GIF) |
+| [`mp_leads.py`](mp_leads.py) | the well block's leads as wires (#363 child 8): each cartridge's two leads whole to their BS18-C splices, M16878/4 18 AWG extensions to the back wall's gland or the cube's feedthrough, the block TC beyond its hole, the AS21919 loop clamp on its standoff; bend radii and spare lead in `LAST` |
+| [`fit_leads.py`](fit_leads.py) | the KT-CP0013 leads' diameters and sleeve length scaled off LulzBot's photo (fetched to `/tmp/mp-photos`, sha256-checked, not committed) |
+| [`mp_leads_check.py`](mp_leads_check.py) | the bundle's own solids against each other (`ft_checks.py` counts the bundle as one joint) |
+| [`mp_leads_clip.py`](mp_leads_clip.py) | the before-and-after clip of the leads (FT-1 Ø40, FT-1V) and the front knee brace |
 
 ```bash
 cd desktop-lpbf/fast-track/cad
@@ -33,6 +37,9 @@ python vendor/motion-powder/mp_checks.py                       # out/mp_checks.*
 python ft_checks.py                                            # the whole machine's checks, with these parts (~35 min)
 xvfb-run -a -s "-screen 0 1920x1080x24" python vendor/motion-powder/mp_render.py   # img/*.png; name sweep-ft1 sweep-ft1v for the GIFs
 FT_MP_HIFI=0 python ft_checks.py                               # the same checks on the old envelopes
+python -I vendor/motion-powder/fit_leads.py                    # the cartridge leads' photo fit (seconds)
+python vendor/motion-powder/mp_leads_check.py FT-1:t3 FT-1:d40 FT-1V   # the bundle's own overlaps (~5 min a state)
+FT_LEADS_HIFI=0 python ft_checks.py FT-1                       # the leads as the old Ø6 tube
 ```
 
 The model needs only the committed `derived/*.json`, not the vendor files. The rebuilt stages are cached in

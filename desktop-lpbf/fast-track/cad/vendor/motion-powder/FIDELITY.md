@@ -116,22 +116,25 @@ loop.
 Each block cartridge's two leads leave its open end one above the other, run whole to a splice (their crimped pins
 cut off), and an M16878/4 18 AWG extension runs on from the splice. The eight wires lie in a ring of radius 2.75 round
 the block's thermocouple, which runs on out of its hole along the bundle's axis. Each lead takes the free place in
-the ring on its own side, so no lead crosses the bundle to reach it; every lead-in is checked against the others,
-the TC and the clamp (the least gap is reported; it is 0.09 to 0.29 mm short in three lead-ins on the Ø40 and Ø25
-beds, where the real leads push each other aside). The splices sit in two stations of four, 90 degrees apart round
-the ring and 27 mm apart along it, off the bends, the clamp and the TC's rigid transition; where the run is too short
-for that (FT-1V) the stations sit side by side and the ring opens to 7.2. Every wire is a sweep along its own path,
-2 mm points, and its least bend radius is reported against its rule (`mp_leads.LAST[state/bed]`).
+the ring on its own side, so it joins without crossing the bundle; its lead-in is checked against the TC, the clamp,
+the lead-ins before it and the wires already in the ring (a lead whose Ø3.08 sleeve reaches the ring rides out at
+3.64 until the sleeve ends). The splices sit in two stations of four, 90 degrees apart round the ring and 27 mm apart
+along it, off the bends, the clamp and the TC's rigid transition; where the run is too short for that (FT-1V) the
+stations sit side by side and the ring opens to 7.2. Every wire is a sweep along its own path, 2 mm points, and its
+least bend radius is reported against its rule (`mp_leads.LAST[state/bed]`). `mp_leads_check.py` intersects the
+bundle's own solids: no overlap that isn't designed on the Ø40 bed or in FT-1V, and one on T3, 0.8 mm³, where one
+cartridge's two sleeves leave it together (they touch in LulzBot's photo too).
 
-| Bed / state | Route | Trunk | Splice stations (along the trunk) | Least bend: leads / extensions / TC sheath (rule 11.2 / 11.3 / 7.9) |
-|---|---|---:|---|---|
-| T3 (FT-1) | forward round the block, under the nozzle, back along x -101, up to the back wall's M20 gland | 535 | 197.6, 488.1 | 11.8 / 13.8 / 15.8 |
-| Ø40, Ø25 (FT-1) | out along -x, back along x -101, to the gland | 230 | 106.8, 177.8 | 12.3 / 13.8 / 25.0 |
-| FT-1V (cube) | out along -x, along x -84, climbs 7.6 mm over the vibration motor's cable, to feedthrough 1's face | 218 | 158.8 (side by side) | 14.0 / 13.9 / 17.6 |
-| FT-0 | the TC alone to the gland (no block heaters) | 230 | none | - / - / 25.0 |
+| Bed / state | Route | Trunk (mm) | Splice stations, along the trunk (ring r) | Least bend: leads / extensions / TC sheath (rules 11.2 / 11.3 / 7.9) | Least spare lead |
+|---|---|---:|---|---|---:|
+| T3 (FT-1) | forward round the block, under the nozzle, back along x -101, to the back wall's M20 gland | 535 | 197.6 (4.3), 488.1 (7.2, beside the TC's transition) | 11.8 / 13.6 / 15.8 | 3.2 |
+| Ø40, Ø25 (FT-1) | out along -x, back along x -101, to the gland | 230 | 106.8 (4.3), 175.8 (4.3) | 11.8 / 15.8 / 25.0 | 2.6 |
+| FT-1V (cube) | out along -x, along x -84, up 35.6 mm at y 54-74 so it passes 7.6 mm over the vibration motor's cable, to feedthrough 1's face | 218 | 158.8, side by side (7.2) | 12.6 / 13.9 / 17.6 | 16.4 |
+| FT-0 | the TC alone to the gland (no block heaters) | 230 | none | - / - / 25.0 | - |
 
 **What the model shows about the design.** (1) The leads are 215 mm and every route is longer, so the leads are
-spliced inside the box, and the hottest lead (T3, heater 3) has no spare length. (2) In FT-1V the eight leads, the TC,
+spliced inside the box; the tightest has 2.6 to 3.2 mm to spare, so the stations can't move further along. (2) In
+FT-1V the eight leads, the TC,
 the M8 cordset (4 cores) and the vibration motor's cable all end on one Accu-Glass 9C-K25, which has 9 pins: the
 leads and TC alone need 10. (3) In FT-1V all three cables end at the feedthrough's face (y 185.8), 40 mm short of its
 vacuum-side plug, which sits in the KF-25 port's bore (y 225.9). (4) A plate heater's leads (Ø3.08 sleeves over the
