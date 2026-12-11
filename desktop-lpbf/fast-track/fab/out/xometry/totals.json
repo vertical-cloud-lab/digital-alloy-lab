@@ -1,33 +1,84 @@
 {
  "least": {
-  "pieces": 26,
-  "cheapest_mix_usd": 5177.81,
-  "bought": 23,
-  "made": 3,
-  "all_xometry_usd": 5205.62,
-  "all_in_house_usd": 7936.0
+  "pieces": 36,
+  "cheapest_mix_usd": 7560.87,
+  "bought": 28,
+  "made": 8,
+  "all_xometry_usd": 8563.06,
+  "all_in_house_usd": 10765.0
  },
  "standard": {
-  "pieces": 26,
-  "cheapest_mix_usd": 5996.75,
-  "bought": 19,
-  "made": 7,
-  "all_xometry_usd": 6401.52,
-  "all_in_house_usd": 7936.0
+  "pieces": 36,
+  "cheapest_mix_usd": 8536.77,
+  "bought": 24,
+  "made": 12,
+  "all_xometry_usd": 10305.1,
+  "all_in_house_usd": 10765.0
  },
  "fastest": {
-  "pieces": 26,
-  "cheapest_mix_usd": 6548.88,
-  "bought": 14,
-  "made": 12,
-  "all_xometry_usd": 7572.25,
-  "all_in_house_usd": 7936.0
+  "pieces": 36,
+  "cheapest_mix_usd": 9192.19,
+  "bought": 16,
+  "made": 20,
+  "all_xometry_usd": 12165.06,
+  "all_in_house_usd": 10765.0
  },
  "in_time": {
-  "pieces": 26,
-  "cheapest_mix_usd": 7443.37,
-  "bought": 5,
-  "made": 21
+  "pieces": 36,
+  "cheapest_mix_usd": 9826.43,
+  "bought": 10,
+  "made": 26
+ },
+ "any": {
+  "pieces": 36,
+  "cheapest_mix_usd": 7417.41,
+  "bought": 29,
+  "made": 7,
+  "all_xometry_usd": 8401.19,
+  "all_in_house_usd": 10765.0
+ },
+ "not_priced": {
+  "pieces": 37,
+  "in_house_usd": 9754,
+  "pids": [
+   "MK-02f",
+   "MK-03s",
+   "MK-04",
+   "MK-05",
+   "MK-06a",
+   "MK-06b",
+   "MK-06c",
+   "MK-06d",
+   "MK-08a",
+   "MK-08b",
+   "MK-10a",
+   "MK-10b",
+   "MK-12",
+   "MK-12b",
+   "MK-17b",
+   "MK-18b",
+   "MK-20a",
+   "MK-20c",
+   "MK-22b",
+   "MK-24",
+   "MK-24s",
+   "MK-25",
+   "MK-26",
+   "MK-27a",
+   "MK-27c",
+   "MK-27b",
+   "MK-27d",
+   "MK-28a",
+   "MK-28b",
+   "MK-28c",
+   "MK-28d",
+   "MK-28e",
+   "MK-29a",
+   "MK-29b",
+   "MK-29c",
+   "MK-29d",
+   "MK-30"
+  ]
  },
  "by_state": {
   "S1": {
@@ -57,6 +108,13 @@
    "xometry_least_usd": 1143.94,
    "xometry_standard_usd": 1258.57,
    "xometry_fastest_usd": 1492.83
+  },
+  "FT-1V": {
+   "pieces": 10,
+   "in_house_usd": 2829,
+   "xometry_least_usd": 3357.44,
+   "xometry_standard_usd": 3903.58,
+   "xometry_fastest_usd": 4592.81
   }
  }
 }

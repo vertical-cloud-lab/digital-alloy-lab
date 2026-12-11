@@ -144,8 +144,9 @@ C = {
                "+0.05/0. 3 tapped (2 x M2, 1 x M3)."),
     "MK-29d": (None, 0, None, 0, None, "2 alike."),
     "MK-30": (None, 0, None, 0, None, "Overflow cup: pocket 7.4 x 58 x 20.7 deep."),
-    "MK-22b": (T1, 1, None, 1, None, "PENDING: the 84 mm flange on the 70 mm bolt circle (PR 364) replaces this "
-               "geometry."),
+    "MK-22b": (T5, 1, None, 1, None, "PR 364's revision (84 mm flange, commit 1a303249): plate face flat within 0.02; "
+               "bore 27.10 +0.05/0, square to the plate face within 0.05; 4 x M4 clearance holes on 70.0 +-0.1; "
+               "1 x M4 tapped (the clamp screw); slit 1.5 wide through the boss, per drawing."),
     # sheet metal
     "MK-08a": (None, 0, None, 0, None, "Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."),
     "MK-08b": (None, 0, None, 0, None, "Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."),
@@ -161,7 +162,8 @@ C = {
 # Roughness callouts hold at these many surfaces (Xometry's "Locations"); 1 unless listed.
 ROUGH_N = {"MK-02g": 2, "MK-03": 2}
 # Xometry's own names, where its guess from the drawing isn't the material (6061 is read right by itself).
-SET_MATERIAL = {"304": "Stainless Steel 304/304L", "PEEK": "PEEK"}
+# Macor is searched for so the quote records what Xometry offers instead (it is not among its CNC materials).
+SET_MATERIAL = {"304": "Stainless Steel 304/304L", "PEEK": "PEEK", "Macor": "Macor"}
 SHEET = {"MK-08a", "MK-08b", "MK-12", "MK-12b", "MK-17b", "MK-18b", "MK-28a", "MK-28b"}
 # Quotes, grouped by process (batch name -> pieces). MK-22b waits for PR 364's 84 mm flange.
 BATCHES = {
@@ -176,7 +178,13 @@ BATCHES = {
                  "MK-20c", "MK-29a", "MK-29b", "MK-29c"],
     "6-non-aluminum": ["MK-03s", "MK-24s", "MK-27b", "MK-27d"],
     "7-sheet-metal": ["MK-08a", "MK-08b", "MK-12", "MK-12b", "MK-17b", "MK-18b", "MK-28a", "MK-28b"],
+    "8-mk22b-pr364": ["MK-22b"],
 }
+# MK-22b is quoted as PR 364's integration run redrew it (84 mm flange on the plate's 70 mm bolt circle; parts.py,
+# pieces.json and its drawing at commit 1a303249). Its STEP is exported from that commit's parts.py.
+PR364 = "1a303249"
+PR364_MK22B = dict(name="Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve",
+                   bbox=[-42.0, 42.0, -42.0, 42.0, 0.0, 36.0])  # from PR 364's pieces.json at that commit
 
 
 def xometry_material(p: dict) -> str:
@@ -197,6 +205,8 @@ def step_for(pid: str) -> tuple[str, str]:
     st = FT / "flat" / "out" / "step" / f"{pid}.step"
     if pid in ("MK-10a", "MK-10b"):
         return str(EXPORT / f"{pid}-unslit.step"), "fab/parts.py (cam solid: the tube before slitting)"
+    if pid == "MK-22b":
+        return str(EXPORT / "MK-22b-pr364.step"), f"fab/parts.py at PR 364's {PR364} (exported for this quote)"
     if pid == "MK-12b":
         return str(EXPORT / "MK-12b-bent.step"), "flat_a.mk12_bent() with the cube's numbers (one bent solid)"
     if sm.exists():
@@ -221,7 +231,7 @@ def export_steps() -> None:
         pid = p["pid"]
         if p["route"] == "buy" or p["route"].startswith("hand") or pid not in C:
             continue
-        if step_for(pid)[1].startswith("fab/parts.py (exported"):
+        if step_for(pid)[1].startswith("fab/parts.py (exported"):  # (MK-22b's comes from PR 364's parts.py)
             cq.exporters.export(cq.Workplane().add(pcs[pid].solid), str(EXPORT / f"{pid}.step"))
     for pid in ("MK-10a", "MK-10b"):
         cq.exporters.export(cq.Workplane().add(pcs[pid].cam_solid), str(EXPORT / f"{pid}-unslit.step"))
@@ -248,6 +258,8 @@ def build() -> list[dict]:
         if p["route"] == "buy" or p["route"].startswith("hand"):
             continue
         pid = p["pid"]
+        if pid == "MK-22b":
+            p = {**p, **PR364_MK22B}
         tight, n, rough, threads, finish, note = C[pid]
         step, src = step_for(pid)
         bb = p["bbox"]
@@ -258,7 +270,8 @@ def build() -> list[dict]:
             size_mm=" x ".join(f"{d:g}" for d in dims), batch=batch,
             process="Sheet Metal" if pid in SHEET else "CNC Machining", xometry_material=xometry_material(p),
             step=str(pathlib.Path(step).relative_to(REPO)) if step.startswith(str(REPO)) else step, step_source=src,
-            drawing=f"desktop-lpbf/fast-track/fab/drawings/{pid}.pdf",
+            drawing=(f"desktop-lpbf/fast-track/fab/drawings/{pid}.pdf" if pid != "MK-22b" else
+                     f"desktop-lpbf/fast-track/fab/drawings/MK-22b.pdf at PR 364's {PR364}"),
             tight=tight, tight_n=n, rough_uin=rough, rough_n=(ROUGH_N.get(pid, 1) if rough else None),
             threads=threads, finish=finish,
             set_material=next((v for k, v in SET_MATERIAL.items() if p["material"].startswith(k) and pid not in SHEET),

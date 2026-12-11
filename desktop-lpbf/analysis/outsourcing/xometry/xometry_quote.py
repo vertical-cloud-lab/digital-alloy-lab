@@ -703,6 +703,8 @@ def main() -> None:
     fx.add_argument("manifest")
     fx.add_argument("pid")
     fx.add_argument("--qty", type=int)
+    fx.add_argument("--results", help="a batch's results JSON: the new record replaces the part's (the old one is "
+                                      "kept under 'earlier')")
     rd = sub.add_parser("read", help="re-read the open quote's cards into a batch's results JSON")
     rd.add_argument("results")
     pr = sub.add_parser("prices")
@@ -733,7 +735,15 @@ def main() -> None:
                 configure(page, args.part, args)
             elif args.cmd == "part":
                 r = next(x for x in json.loads(Path(args.manifest).read_text()) if x["pid"] == args.pid)
-                print(json.dumps(configure_part(page, f"{r['pid']}.step", manifest_cfg(r, args.qty)), ensure_ascii=False))
+                rec = configure_part(page, f"{r['pid']}.step", manifest_cfg(r, args.qty))
+                print(json.dumps(rec, ensure_ascii=False))
+                if args.results:
+                    res = json.loads(Path(args.results).read_text())
+                    old = res.setdefault("parts", {}).get(rec["part"])
+                    if old:
+                        rec["earlier"] = {k: v for k, v in old.items() if k != "earlier"}
+                    res["parts"][rec["part"]] = rec
+                    Path(args.results).write_text(scrub(json.dumps(res, indent=1, ensure_ascii=False)))
             elif args.cmd == "read":
                 res = json.loads(Path(args.results).read_text())
                 page.reload(wait_until="domcontentloaded")

@@ -35,6 +35,13 @@ LEADS = ("Least Expensive", "Standard", "Fastest")
 NEED = {"S1": date(2026, 12, 18), "S2": date(2026, 12, 18), "FT-0": date(2026, 12, 21), "FT-1": date(2026, 12, 23),
         "FT-1V": date(2027, 1, 6), "FT-1T3": date(2027, 1, 6)}
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+# MK-22b is quoted as PR 364 redrew it (84 mm flange), so its hours come from PR 364's fab/out/hours.csv at 1a303249
+# (fab/hours.py on the new block), and SendCutSend's price, read for the old clamp block, is left out.
+HOURS_OVERRIDE = {"MK-22b": dict(total_h="5.23", low_h="2.29", high_h="7.59",
+                                 source="PR 364's fab/out/hours.csv at 1a303249 (the 84 mm flange)")}
+SCS_STALE = {"MK-22b": "SendCutSend's $385 was for the old clamp block (80 x 67.5 x 25), not PR 364's 84 mm flange"}
+# Pieces Xometry gave no instant price for, and why (filled in from the runs; see xometry-quotes.md).
+NOT_PRICED: dict[str, str] = {}
 
 
 def arrival(s: str | None) -> date | None:
@@ -47,6 +54,14 @@ def arrival(s: str | None) -> date | None:
         m = MONTHS[mon[:3]]
         return date(2026 if m >= 11 else 2027, m, int(day))
     except Exception:
+        return None
+
+
+def iso_date(s: str | None) -> date | None:
+    """'2026-12-15 (arrives as soon as Tue, Dec 15)' -> date(2026, 12, 15)."""
+    try:
+        return date.fromisoformat((s or "")[:10])
+    except ValueError:
         return None
 
 
@@ -84,6 +99,42 @@ def scs_prices(pid: str, qty: int, sheet: bool, rows: list) -> tuple:
     return (float(r1["price_usd"]) if r1 else None, float(rq["price_usd"]) if rq else None, lead)
 
 
+DFM_CHECKS = ("Void Check", "Large Part Dimension", "Wall Thickness Check", "Model Fidelity", "Floating Parts Check",
+              "File Type", "Model Shell Count", "Part Exceeds Maximum Size for This Finish")
+
+
+def dfm_summary(dfm: str) -> str:
+    """'8/8 passed', or the checks that did not pass, e.g. 'Wall Thickness Check: Warning (thicken to 0.024″)'."""
+    if not dfm:
+        return ""
+    t = [x.strip() for x in dfm.split("|")]
+    bad = []
+    for i, x in enumerate(t[:-1]):
+        if x in DFM_CHECKS and t[i + 1] != "Passed":
+            note = ""
+            for y in t[i + 2:i + 6]:
+                if "at least" in y:
+                    note = " (thicken to " + y.split("at least", 1)[1].split()[0].rstrip(".") + ")"
+            bad.append(f"{x}: {t[i + 1]}{note}")
+    n = sum(1 for x in t if x in DFM_CHECKS)
+    return "; ".join(bad) if bad else f"{n}/{n} passed" if n else dfm[:80]
+
+
+def drawing_threads(cfg: dict, card: dict) -> str:
+    """What Xometry read as the thread count on the drawing, against the drawing's own count as entered: 'matches'
+    (the card says "Matches your drawing"), or the count it read instead (from the configuration dialog's "Drawing
+    Shows: N"), or '' where the card has no drawing read."""
+    if not card.get("drawing_read"):
+        return ""
+    if "Threads and Tapped Holes" in (card.get("matches") or []):
+        return "matches"
+    for reads in (cfg.get("drawing_reads_after") or {}, cfg.get("drawing_reads") or {}):
+        v = reads.get("Threads and Tapped Holes", "")
+        if v.startswith("shows"):
+            return v.replace("shows ", "")
+    return "mismatch"
+
+
 def money(x) -> str:
     return "" if x in (None, "") else f"${float(x):,.0f}"
 
@@ -108,9 +159,15 @@ def tables_md(rows: list, tot: dict) -> str:
         t = tot[k]
         L.append(f"| {nm} | {t['pieces']} | {money(t['all_in_house_usd'])} | {money(t['all_xometry_usd'])} | "
                  f"{money(t['cheapest_mix_usd'])} | {t['bought']} / {t['made']} |")
+    t = tot["any"]
+    L.append(f"| Any (the cheapest of the three, per piece) | {t['pieces']} | {money(t['all_in_house_usd'])} | "
+             f"{money(t['all_xometry_usd'])} | {money(t['cheapest_mix_usd'])} | {t['bought']} / {t['made']} |")
     t = tot["in_time"]
     L.append(f"| The cheapest option that arrives in time | {t['pieces']} | | | {money(t['cheapest_mix_usd'])} | "
              f"{t['bought']} / {t['made']} |")
+    t = tot["not_priced"]
+    if t["pieces"]:
+        L.append(f"| Not priced by Xometry (in house in every mix) | {t['pieces']} | {money(t['in_house_usd'])} | | | |")
     L += ["", "| State | Needed by | Pieces | In house at $65/h | Xometry LE | Xometry Std | Xometry Fast |",
           "|---|---|---|---|---|---|---|"]
     for stt, v in tot["by_state"].items():
@@ -128,11 +185,11 @@ def main() -> None:
     rows = []
     for m in man:
         pid, qty = m["pid"], m["qty"]
-        h = hours.get(pid, {})
+        h = HOURS_OVERRIDE.get(pid) or hours.get(pid, {})
         fl = flat.get(pid, {})
         r = res.get(pid)
         sheet = m["process"] == "Sheet Metal"
-        s1, sq, slead = scs_prices(pid, qty, sheet, qrows)
+        s1, sq, slead = scs_prices(pid, qty, sheet, qrows) if pid not in SCS_STALE else (None, None, "")
         exp_h = float(h.get("total_h") or 0)
         row = dict(
             piece=pid, name=m["name"], state=m["state"], route=m["route"], material=m["material"], qty_ft1=qty,
@@ -145,7 +202,13 @@ def main() -> None:
             in_house_h_high=h.get("high_h"), in_house_usd_at_65=round(exp_h * RATE) if exp_h else None,
             flat_study=fl.get("disposition", "not in the flat study (FT-1V)"), flat_study_route=fl.get("flat_route", ""),
             flat_study_h_expected=fl.get("flat_expected_h", ""), need_by=str(NEED[m["state"]]),
+            in_house_h_source=h.get("source", "fab/out/hours.csv"),
             sendcutsend_usd_qty1=s1, sendcutsend_usd_qty_ft1=sq, sendcutsend_arrives=slead,
+            sendcutsend_basis=(SCS_STALE.get(pid) or
+                               ("" if sq is None and s1 is None else
+                                "laser cut (and bent), SendCutSend's own sheet service" if sheet else
+                                "SendCutSend CNC, model only: no tolerances, threads or finish given, so a floor")),
+            xometry_not_priced=NOT_PRICED.get(pid, ""),
         )
         if r:
             q1, qf, cfg = r["q1"], r["qft1"] or r["q1"], r["cfg"]
@@ -156,7 +219,13 @@ def main() -> None:
                        xometry_roughness=st.get("Precision Surface Roughness"),
                        xometry_drawing=r.get("drawing"), xometry_drawing_reads=json.dumps(cfg.get("drawing_reads", {}),
                                                                                        ensure_ascii=False),
-                       xometry_mismatches=q1.get("mismatches"), xometry_dfm=cfg.get("dfm", ""),
+                       xometry_mismatches=q1.get("mismatches"), xometry_dfm_summary=dfm_summary(cfg.get("dfm", "")),
+                       xometry_threads_read_on_drawing=drawing_threads(cfg, q1),
+                       xometry_drawing_read=("yes: " + ", ".join(q1.get("matches") or []) + " match" +
+                                             (f"; {q1.get('mismatches')} mismatch" if q1.get("mismatches") else "")
+                                             if q1.get("drawing_read") else "no (not read on the card)"),
+                       xometry_settings_entered="; ".join(cfg.get("set", [])),
+                       xometry_dfm=cfg.get("dfm", ""),
                        xometry_error=cfg.get("error", ""), xometry_config_s=cfg.get("seconds"))
             for lead, key in zip(LEADS, ("least", "standard", "fastest")):
                 o1, of = q1.get("options", {}).get(lead, {}), qf.get("options", {}).get(lead, {})
@@ -185,11 +254,15 @@ def main() -> None:
             p, a = row.get(f"xometry_ft1_{key}_usd"), row.get(f"xometry_ft1_{key}_arrives")
             if p and a:
                 opts.append((p, key, date.fromisoformat(a)))
+        row["xometry_cheapest_any_usd"] = min(opts)[0] if opts else None
+        row["xometry_cheapest_any_lead"] = min(opts)[1] if opts else ""
         in_time = [o for o in opts if o[2] <= need]
         row["xometry_cheapest_in_time_usd"] = min(in_time)[0] if in_time else None
         row["xometry_cheapest_in_time_lead"] = min(in_time)[1] if in_time else ""
-        if row.get("xometry_quote") is None:
-            call = "pending (no quote yet)" if row["piece"] == "MK-22b" else "not quoted"
+        if row["xometry_not_priced"]:
+            call = "make (Xometry: " + row["xometry_not_priced"] + ")"
+        elif row.get("xometry_quote") is None:
+            call = "not quoted"
         elif not opts:
             call = "make (Xometry gave no instant price)"
         elif not in_time:
@@ -198,6 +271,12 @@ def main() -> None:
             call = f"buy (Xometry {min(in_time)[1]})"
         else:
             call = "make (in house costs less)"
+        # sheet pieces: SendCutSend's laser-cut-and-bent price is a like-for-like quote, so it is in the call
+        scs, scs_date = row.get("sendcutsend_usd_qty_ft1"), iso_date(row.get("sendcutsend_arrives"))
+        if row["xometry_process"] == "Sheet Metal" and scs and (scs_date is None or scs_date <= need):
+            best = min([p for p in (row.get("xometry_cheapest_in_time_usd"), ih) if p] or [scs + 1])
+            if scs < best:
+                call = "buy (SendCutSend, the fab plan's route)"
         if row["flat_study"] == "flat" and row.get("xometry_quote"):
             call = "flat part (OSH Cut, the flat study's plan); machined: " + call
         row["call"] = call
@@ -237,6 +316,22 @@ def main() -> None:
         else:
             mix += ih
     tot["in_time"] = dict(pieces=len(quoted), cheapest_mix_usd=round(mix, 2), bought=n_buy, made=len(quoted) - n_buy)
+    # any lead time: per piece the cheaper of in house and the cheapest of Xometry's three options
+    mix, n_buy, xo = 0.0, 0, 0.0
+    for r in quoted:
+        p, ih = r.get("xometry_cheapest_any_usd"), r["in_house_usd_at_65"]
+        xo += p if p else ih
+        if p and p < ih:
+            mix += p
+            n_buy += 1
+        else:
+            mix += ih
+    tot["any"] = dict(pieces=len(quoted), cheapest_mix_usd=round(mix, 2), bought=n_buy, made=len(quoted) - n_buy,
+                      all_xometry_usd=round(xo, 2), all_in_house_usd=tot["least"]["all_in_house_usd"])
+    # the pieces Xometry did not price stay in house in every mix; their cost, to add for the whole fast track
+    rest = [r for r in rows if r not in quoted]
+    tot["not_priced"] = dict(pieces=len(rest), in_house_usd=round(sum(r["in_house_usd_at_65"] or 0 for r in rest), 2),
+                             pids=[r["piece"] for r in rest])
     tot["by_state"] = {}
     for stt in NEED:
         q = [r for r in quoted if r["state"] == stt]

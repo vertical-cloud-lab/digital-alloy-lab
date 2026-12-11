@@ -331,7 +331,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Macor",
   "set_process": null,
   "notes": "Per attached drawing MK-03s: Machinable glass-ceramic (Macor) standoffs, 4 alike: length 12.70 +-0.02, all four within 0.01; drilled 3.4 through. Material Macor (from H4's 5/16 in. rod). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
@@ -1297,19 +1297,19 @@
  },
  {
   "pid": "MK-22b",
-  "name": "Collimator clamp block, hung under the front cross-beam",
+  "name": "Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve",
   "state": "S1",
   "route": "CNC mill + saw slit",
   "qty": 1,
   "material": "6061-T6511",
-  "size_mm": "80 x 67.5 x 25",
-  "batch": "pending",
+  "size_mm": "84 x 84 x 36",
+  "batch": "8-mk22b-pr364",
   "process": "CNC Machining",
   "xometry_material": "Aluminum 6061-T6",
-  "step": "desktop-lpbf/fast-track/flat/out/step-machined/MK-22b.step",
-  "step_source": "flat/out/step-machined",
-  "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-22b.pdf",
-  "tight": "±.001″",
+  "step": "desktop-lpbf/fast-track/fab/out/xometry/step/MK-22b-pr364.step",
+  "step_source": "fab/parts.py at PR 364's 1a303249 (exported for this quote)",
+  "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-22b.pdf at PR 364's 1a303249",
+  "tight": "±.0005″",
   "tight_n": 1,
   "rough_uin": null,
   "rough_n": null,
@@ -1317,7 +1317,7 @@
   "finish": null,
   "set_material": null,
   "set_process": null,
-  "notes": "Per attached drawing MK-22b: PENDING: the 84 mm flange on the 70 mm bolt circle (PR 364) replaces this geometry. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
+  "notes": "Per attached drawing MK-22b: PR 364's revision (84 mm flange, commit 1a303249): plate face flat within 0.02; bore 27.10 +0.05/0, square to the plate face within 0.05; 4 x M4 clearance holes on 70.0 +-0.1; 1 x M4 tapped (the clamp screw); slit 1.5 wide through the boss, per drawing. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
   "pid": "MK-24",
@@ -1363,7 +1363,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Macor",
   "set_process": null,
   "notes": "Per attached drawing MK-24s: Machinable glass-ceramic (Macor) standoffs, 4 alike: length 12.70 +-0.02, all four within 0.01; drilled 3.4 through. Material Macor (from H4's 5/16 in. rod). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
