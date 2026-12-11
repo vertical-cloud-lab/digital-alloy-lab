@@ -230,8 +230,8 @@ def solids(key):
     as BREP next to the source so a second build skips the STEP import."""
     if not have(key):
         return []
-    if key in _MEM:
-        return _MEM[key]
+    if key in _MEM:                         # a fresh copy per build: OCC's booleans can change their arguments'
+        return [(s_.copy(), c_) for s_, c_ in _MEM[key]]   # tolerances in place, and a later build then miscounts
     m = MODELS[key]
     rule = hashlib.sha256(repr(sorted((k, v) for k, v in m.items())).encode()).hexdigest()[:8]
     tag = FILES[m["file"]]["sha256"][:12] + "-" + rule              # a new move or color rule makes a new cache
@@ -276,7 +276,7 @@ def solids(key):
             import shutil                                                # noqa: PLC0415
             shutil.rmtree(tmp, ignore_errors=True)
     _MEM[key] = out
-    return out
+    return [(s_.copy(), c_) for s_, c_ in out]
 
 
 def swap(it, key, suffix="maker CAD"):
