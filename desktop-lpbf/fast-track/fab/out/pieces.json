@@ -1,5 +1,5 @@
 {
- "made": "2026-12-11 15:47 UTC",
+ "made": "2026-12-11 20:21 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -1669,7 +1669,7 @@
    "changes": [
     "FT-1T3 (new): ft_model's \u00d8120 x 6 flange about the window's center",
     "d82410f (ft_model, answering this fab's question on 262e1da's \u00d890 about the window's center, whose aperture undercut the spigot over 227 deg and ran 1.0 mm past the tube's outside at +y): bored \u00d888 about the tube's center (3.5 mm off the window's), with a \u00d891 x 1.5 wall x 3 spigot about it, so the bore is \u00d888 from the window up and the spigot sits on the flange all round. The bore and the spigot are cut in the one top setup, about the one center",
-    "the window keeps a 2.5 mm seat under the bore at -y; beam_need_r about the tube's center at the flange: r 36.1, 7.9 mm margin (ft_model: +2.09 mm to 2w at pivot 439)",
+    "the window keeps a 2.5 mm seat under the bore at -y; beam_need_r about the tube's center at the flange: r 36.2, 7.8 mm margin (ft_model: +2.09 mm to 2w at pivot 439)",
     "8 x M3 flat heads at r 55 about the window: ft_model's first M4 at r 55.5 needed a 9.2 c'sink, 0.1 mm past the \u00d8120 rim; M3's 6.9 leaves 1.5 mm to the rim and 2.5 mm to the spigot's foot (ft_model has M3 at r 55 since 262e1da)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
@@ -15446,21 +15446,21 @@
     -0.0,
     84.61
    ],
-   "volume_cm3": 2.7,
+   "volume_cm3": 2.66,
    "features": [
     {
      "kind": "custom_slot",
-     "name": "lead notch 7 x 4.5 through one wall (x3: index to 180/300/60 deg from the dimple)",
+     "name": "lead notch 7 x 6.5 through one wall (x3: index to 180/300/60 deg from the dimple)",
      "axis": "+y",
      "tool": 8,
      "center": [
       0.0,
       -6.35,
-      77.855
+      76.855
      ],
      "size": [
       7.0,
-      4.5
+      6.5
      ],
      "depth": 2.4593437268131852
     },
@@ -15546,10 +15546,11 @@
    ],
    "notes": [],
    "changes": [
-    "v2: the 5 x 10 lead window becomes three 7 x 4.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
+    "v2: the 5 x 10 lead window becomes three 7 x 6.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
     "length 84.6 from ft_model's levels (rod_vis 76.61 + socket 8)",
     "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)",
-    "#363: the notches 7 x 4.5 (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through the wall across their whole width (2.46 deep from the top of the tube); the dimple moves to 90 deg with MK-04's set screw (at 0 deg the 30 deg notch's edge passed 0.25 mm under it), so the notches are 180/300/60 deg from it and stay under the grooves at 270/30/150 in the plate's frame"
+    "#363: the notches 7 x 6.5 (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through the wall across their whole width (2.46 deep from the top of the tube); the dimple moves to 90 deg with MK-04's set screw (at 0 deg the 30 deg notch's edge passed 0.25 mm under it), so the notches are 180/300/60 deg from it and stay under the grooves at 270/30/150 in the plate's frame",
+    "#364: the notches start 3 mm below the socket mouth (were 1), so 6.5 tall: each cartridge's leads leave its open end downward and hang 2.6 mm below the plate's underside (mp_leads), under the groove"
    ],
    "finish": "304: deburr inside and out; polish OD as above; passivate optional",
    "sheet": null,
@@ -15586,21 +15587,21 @@
     -0.0,
     97.94
    ],
-   "volume_cm3": 3.14,
+   "volume_cm3": 3.1,
    "features": [
     {
      "kind": "custom_slot",
-     "name": "lead notch 7 x 4.5 through one wall (x3: index to 180/300/60 deg from the dimple)",
+     "name": "lead notch 7 x 6.5 through one wall (x3: index to 180/300/60 deg from the dimple)",
      "axis": "+y",
      "tool": 8,
      "center": [
       0.0,
       -6.35,
-      91.19
+      90.19
      ],
      "size": [
       7.0,
-      4.5
+      6.5
      ],
      "depth": 2.4593437268131852
     },
@@ -15686,10 +15687,11 @@
    ],
    "notes": [],
    "changes": [
-    "v2: the 5 x 10 lead window becomes three 7 x 4.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
+    "v2: the 5 x 10 lead window becomes three 7 x 6.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
     "length 97.9 from ft_model's levels (rod_vis 89.94 + socket 8)",
     "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)",
-    "#363: the notches 7 x 4.5 (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through the wall across their whole width (2.46 deep from the top of the tube); the dimple moves to 90 deg with MK-04's set screw (at 0 deg the 30 deg notch's edge passed 0.25 mm under it), so the notches are 180/300/60 deg from it and stay under the grooves at 270/30/150 in the plate's frame"
+    "#363: the notches 7 x 6.5 (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through the wall across their whole width (2.46 deep from the top of the tube); the dimple moves to 90 deg with MK-04's set screw (at 0 deg the 30 deg notch's edge passed 0.25 mm under it), so the notches are 180/300/60 deg from it and stay under the grooves at 270/30/150 in the plate's frame",
+    "#364: the notches start 3 mm below the socket mouth (were 1), so 6.5 tall: each cartridge's leads leave its open end downward and hang 2.6 mm below the plate's underside (mp_leads), under the groove"
    ],
    "finish": "304: deburr inside and out; polish OD as above; passivate optional",
    "sheet": null,
@@ -15726,21 +15728,21 @@
     -0.0,
     84.61
    ],
-   "volume_cm3": 2.68,
+   "volume_cm3": 2.63,
    "features": [
     {
      "kind": "custom_slot",
-     "name": "lead notch 7 x 4.5 through one wall (x5: index to 84.4/120.8/180/239.2/275.6 deg from the dimple)",
+     "name": "lead notch 7 x 6.5 through one wall (x5: index to 84.4/120.8/180/239.2/275.6 deg from the dimple)",
      "axis": "+y",
      "tool": 8,
      "center": [
       0.0,
       -6.35,
-      77.855
+      76.855
      ],
      "size": [
       7.0,
-      4.5
+      6.5
      ],
      "depth": 2.4593437268131852
     },
@@ -15825,13 +15827,14 @@
     "notches lined up with the plate's lead grooves (84.4, 120.8, 180, 239.2, 275.6 deg from the set screw)"
    ],
    "notes": [
-    "NOT RESOLVED (#363): 5 notches 7 wide on a \u00d812.7 tube overlap (each spans 67 deg; the closest are 36 deg apart), so together they open a 258 deg window 4.5 tall at the socket mouth and leave one 102 deg web round the dimple. Fewer, shared windows, or narrower notches with the sleeves stopped short of the rod, need a decision before this rod is cut"
+    "NOT RESOLVED (#363): 5 notches 7 wide on a \u00d812.7 tube overlap (each spans 67 deg; the closest are 36 deg apart), so together they open a 258 deg window 6.5 tall at the socket mouth and leave one 102 deg web round the dimple. Fewer, shared windows, or narrower notches with the sleeves stopped short of the rod, need a decision before this rod is cut"
    ],
    "changes": [
-    "v2: the 5 x 10 lead window becomes three 7 x 4.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
+    "v2: the 5 x 10 lead window becomes three 7 x 6.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
     "length 84.6 from ft_model's levels (rod_vis 76.61 + socket 8)",
     "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)",
-    "#363: the notches 7 x 4.5 (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through the wall across their whole width (2.46 deep from the top of the tube)",
+    "#363: the notches 7 x 6.5 (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through the wall across their whole width (2.46 deep from the top of the tube)",
+    "#364: the notches start 3 mm below the socket mouth (were 1), so 6.5 tall: each cartridge's leads leave its open end downward and hang 2.6 mm below the plate's underside (mp_leads), under the groove",
     "FT-1T3 (new): the T3 bed's own rod, as MK-06a (ft_model: the rod stays on the \u00d840's center and each bed's leads are potted in its own rod), 10 wires; five notches under MK-25's lead grooves, at 84.4/120.8/180/239.2/275.6 deg from the set-screw dimple (MK-25's set screw comes from the plate's front face)"
    ],
    "finish": "304: deburr inside and out; polish OD as above; passivate optional",
@@ -15943,7 +15946,7 @@
    ],
    "notes": [],
    "changes": [
-    "v2: the 5 x 10 lead window becomes three 7 x 4.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
+    "v2: the 5 x 10 lead window becomes three 7 x 6.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
     "length 84.6 from ft_model's levels (rod_vis 76.61 + socket 8)",
     "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)",
     "FT-1T3 (new): the \u00d825 bed's own rod, as MK-06a (ft_model: the rod stays on the \u00d840's center and each bed's leads are potted in its own rod), 4 wires; no notches: MK-29c's heater and thermocouple sit over the socket, so their leads go straight down the rod"
@@ -17818,12 +17821,12 @@
    "qty": 1,
    "route": "CNC mill",
    "state": "S1",
-   "stock": "1/2 in. 6061-T651 plate, 80 x 367, faced to 12.0",
+   "stock": "1/2 in. 6061-T651 plate, 103 x 367, faced to 12.0",
    "stock_pn": "McMaster 89155K135 (offcut of the deck's sheet)",
    "blank": {
     "type": "box",
     "box": [
-     -133.15,
+     -156.15,
      -53.15,
      -169.85,
      197.35,
@@ -17834,14 +17837,14 @@
    "seal": false,
    "pos": "part (x, y) = world (x, y); part z 0 = underside, on the cross-beams' tops (world z 456.3)",
    "bbox": [
-    -129.15,
+    -152.15,
     -57.15,
     -165.85,
     193.35,
     0.0,
     12.0
    ],
-   "volume_cm3": 301.57,
+   "volume_cm3": 400.7,
    "features": [
     {
      "kind": "drill",
@@ -17851,22 +17854,22 @@
      "tool": 33,
      "pts": [
       [
-       -111.15,
+       -134.15,
        -150.85,
        12.0
       ],
       [
-       -111.15,
+       -134.15,
        178.35,
        12.0
       ],
       [
-       -87.15,
+       -110.15,
        -150.85,
        12.0
       ],
       [
-       -87.15,
+       -110.15,
        178.35,
        12.0
       ]
@@ -17885,22 +17888,22 @@
      "tool": 4,
      "pts": [
       [
-       -111.15,
+       -134.15,
        -150.85,
        12.0
       ],
       [
-       -111.15,
+       -134.15,
        178.35,
        12.0
       ],
       [
-       -87.15,
+       -110.15,
        -150.85,
        12.0
       ],
       [
-       -87.15,
+       -110.15,
        178.35,
        12.0
       ]
@@ -18066,22 +18069,22 @@
      "axis": "-z",
      "pts": [
       [
-       -111.15,
+       -134.15,
        -150.85,
        12.0
       ],
       [
-       -111.15,
+       -134.15,
        178.35,
        12.0
       ],
       [
-       -87.15,
+       -110.15,
        -150.85,
        12.0
       ],
       [
-       -87.15,
+       -110.15,
        178.35,
        12.0
       ]
@@ -18194,15 +18197,16 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "new in v2 (g2/g3 frame, ft_model): a 72 x 359 x 12 flange on both beams' tops, bolted to the flange plate's top edge and the three gussets",
-    "not here (the model's #348 cuts, MK-09 being #350's): the slot over the head's POWER IN plug (y -12.9 to 12.1 since #364, 1 mm wider on +y) and the notch at the -x edge for the old adapter's sleeve. #363 moved MK-22b 35 mm further out (-x): its flange now stops 8.4 mm short of this edge. The slot would break into the counterbores of holes C at y -15 (their edge at y -10.3)"
+    "new in v2 (g2/g3 frame, ft_model): a 95 x 359 x 12 flange on both beams' tops, bolted to the flange plate's top edge and the three gussets",
+    "not here (the model's #348 cuts, MK-09 being #350's): the slot over the head's POWER IN plug (y -12.9 to 12.1 since #364, 1 mm wider on +y) and the notch at the -x edge round MK-22b's flange. The slot would break into the counterbores of holes C at y -15 (their edge at y -10.3)",
+    "#364 (resume): 83 deep (was 60), so the POWER IN slot's 9 mm bridge sits 30.6 mm past the +-15 V plug (it had 7.6). At 60, MK-22b's flange stopped 8.4 mm short of the -x edge; at 83 it reaches about 14.6 mm in, so this piece needs the model's notch (MK-22b's footprint plus 1.5 mm) and the slot before it is made. The Xometry quote of issue 367 priced the 60 mm piece"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
    "buy": null,
    "outside": null,
    "n_holes": 14,
-   "start_volume_cm3": 373.08
+   "start_volume_cm3": 480.33
   },
   {
    "pid": "MK-09e",
@@ -19430,7 +19434,7 @@
    "notes": [],
    "changes": [
     "FT-1T3 (new): the box's collar for the \u00d888 tube: spigot \u00d887 x 1.5 wall x 3, 20 mm off the lens axis (ft_model)",
-    "the floor and the spigot bored \u00d880, not ft_model's first \u00d888 (\u00d880 since 262e1da), which leaves the spigot hanging in air (round 3 found the same on the \u00d854), nor the spigot's \u00d884: with the tube at y -10 (1d1b944) its center is 20 mm off the lens axis, and a \u00d884 bore reaches r 62.0, past the lens bore's floor (r 60.6): the floor would lose its closed outline under the lens. The beam needs r 26.8 there",
+    "the floor and the spigot bored \u00d880, not ft_model's first \u00d888 (\u00d880 since 262e1da), which leaves the spigot hanging in air (round 3 found the same on the \u00d854), nor the spigot's \u00d884: with the tube at y -10 (1d1b944) its center is 20 mm off the lens axis, and a \u00d884 bore reaches r 62.0, past the lens bore's floor (r 60.6): the floor would lose its closed outline under the lens. The beam needs r 26.9 there",
     "as round 3: bore 121.2 for the LINOS lens, OD 136, 34 tall on a 6 mm floor, two nylon-tip M4 set screws"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",

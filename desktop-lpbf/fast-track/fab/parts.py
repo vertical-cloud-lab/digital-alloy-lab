@@ -1561,11 +1561,15 @@ def mk09_topflange():
     pc.changes += ["new in v2 (g2/g3 frame, ft_model): a %.0f x %.0f x 12 flange on both beams' tops, bolted to the "
                    "flange plate's top edge and the three gussets" % (x1 - x0, y1 - y0),
                    "not here (the model's #348 cuts, MK-09 being #350's): the slot over the head's POWER IN plug (y "
-                   "%.1f to %.1f since #364, 1 mm wider on +y) and the notch at the -x edge for the old adapter's "
-                   "sleeve. #363 moved MK-22b 35 mm further out (-x): its flange now stops 8.4 mm short of this edge. "
+                   "%.1f to %.1f since #364, 1 mm wider on +y) and the notch at the -x edge round MK-22b's flange. "
                    "The slot would break into the counterbores of holes C at y -15 (their edge at y -10.3)" % (
                        LAY + P["head_side"][1] + M.LO.HS25["conn_y"] - 12.0,
-                       LAY + P["head_side"][1] + M.LO.HS25["conn_y"] + 13.0)]
+                       LAY + P["head_side"][1] + M.LO.HS25["conn_y"] + 13.0),
+                   "#364 (resume): %.0f deep (was 60), so the POWER IN slot's 9 mm bridge sits 30.6 mm past the "
+                   "+-15 V plug (it had 7.6). At 60, MK-22b's flange stopped 8.4 mm short of the -x edge; at %.0f it "
+                   "reaches about %.1f mm in, so this piece needs the model's notch (MK-22b's footprint plus 1.5 mm) "
+                   "and the slot before it is made. The Xometry quote of issue 367 priced the 60 mm piece" % (
+                       P["head_flange"], P["head_flange"], P["head_flange"] - 60.0 - 8.4)]
     return pc
 
 
