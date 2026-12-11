@@ -13,8 +13,7 @@ How this was made:
 - **What this plan covers:** this machine (PR 266) only. FT-1 ([PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294)), the
   fast-track machine that [`decisions.md`](decisions.md) item 1 builds first, has its own plan.
 
-*Sections 2, 4 and 5 and the short answer are being filled in; this commit has section 1 (the first version) and section 3's
-work packages.*
+*§2.3 (motion, controls, safety and electrical), §2.4 and the short answer are being filled in.*
 
 ## 1. The first version (v1)
 
@@ -309,9 +308,9 @@ long-lead orders placed in the weeks before it.
   fold the answers in.
 - **Start the approvals (§5):**
   - the laser safety officer's review of the classification and the alignment SOP;
-  - the fire marshal or fire department on the powder and argon;
-  - the electrical safety office on whether the machine needs a field evaluation, so that one can be booked now if it
-    does.
+  - the fire official, on the permit Utah's fire code requires before the machine runs, the room's occupancy, how it
+    will classify the powder, and which agencies it approves for the field evaluation (§5);
+  - the field evaluation itself, booked now for the week the machine will be complete.
 
 ### 4.2 Case 1: the shops' standard lead times
 
@@ -323,7 +322,7 @@ long-lead orders placed in the weeks before it.
 | 5–6 | last packages in; the blower arrives (MD101, 4–6 weeks) and is helium leak tested | mechanical assembly; pump-down and rate-of-rise test; gas loop down to ppm O₂ | |
 | 6–8 | – | dry commissioning: recoating and dosing powder, the heated plate at 200 °C, every interlock tested with the laser off | safety walk-through; the LSO's Class 1 review of the guard |
 | 8–12 | **waiting for the new laser** | – | – |
-| 12–13 | the IPG laser arrives (10–12 weeks after the order, plus freight; est. 1 week) | laser in; alignment under a temporary laser controlled area; power and scan-field calibration (1 week, est.) | the LSO signs off the alignment SOP and the machine's class |
+| 12–13 | the IPG laser arrives (10–12 weeks after the order, plus freight; est. 1 week) | laser in; alignment under a temporary laser controlled area; power and scan-field calibration (1 week, est.) | the LSO signs off the alignment SOP and the machine's class; the field evaluation and the fire permit's inspection (§5.3), booked at the freeze |
 | 13–14 | – | **first single tracks, then cubes, then three bars** (2.9 h a build) | |
 
 - **First prints:** about **week 13–14** with a new IPG laser. At BYU, add the PO's 10–14 days if the laser's order waits
@@ -346,7 +345,7 @@ What it buys:
 | 1–2.5 | A and B at Utah shops on rush (1.5–2.5 weeks, est.); C1 and D (1–1.5 weeks, est.); E's weldments | bench tests | |
 | 3 | last packages in | assembly; leak test; motion, recoating, heaters, interlocks | the LSO's Class 1 review |
 | 4 | – | dry commissioning done; laser, shutter and scan head in place; alignment and calibration | sign-off |
-| **5–7** | **the blower** (MD101: 4–6 weeks, plus the leak test) | gas loop down to ppm O₂ | – |
+| **5–7** | **the blower** (MD101: 4–6 weeks, plus the leak test) | gas loop down to ppm O₂ | the field evaluation and the fire permit's inspection once the blower is in (§5.3), booked at the freeze |
 | 6–8 | – | **first tracks, cubes and bars** | |
 
 - **First prints:** about **week 6–8**, set by the blower.
@@ -390,12 +389,121 @@ What it buys:
 5. **B3's bore:** no Utah EDM shop states a tolerance. A bore out of tolerance means a second block, a week or two
    (est.).
 6. **Approvals:**
+   - **The field evaluation and the permit.** Utah's fire code requires both before the machine runs (2024 IFC 319.3.1
+     and 319.3.2, §5). A machine built in a lab has no UL 2011 listing, so an approved agency has to evaluate the finished
+     machine. No evaluator publishes a turnaround. If it can't be booked for the week the machine is complete, or it finds
+     changes, its time adds straight to first prints, and paying more won't shorten it.
    - **The LSO:** has to classify a self-built machine as Class 1. This can't start until the guard and interlocks
      exist.
-   - **An electrical field evaluation:** if one is required (§5), it could be the longest item that nobody can buy their
-     way out of.
+   - **The room:** the code allows industrial additive manufacturing only in "occupancy groups associated with
+     manufacturing operation" (319.3.12). If the fire official doesn't accept the chosen room, the site changes.
 7. **The holidays:** a freeze in mid-December loses about a week (est.).
 8. **Small parts that sold out:**
    - the C/CS HQ camera (out of stock today);
    - the Ø100 cover slides ("Contact Us");
    - the last-time-buy LINOS lens.
+
+## 5. Space and approvals
+
+Two research passes on 2026-12-11 read the public rules: Utah's adopted codes, OSHA and Utah OSHA (UOSH), FDA's laser
+rules, the public sample of ANSI Z136.1-2022, NFPA's public committee documents and published university safety manuals.
+The standards themselves (Z136.1, NFPA 55, 70, 79, 484, 660 and 791, UL 508A and UL 2011) are paywalled, so this section
+cites them through their public samples, tables of contents and summaries. It maps what applies; it is not legal advice.
+Each "not confirmed" is a question for the fire official or a safety office, and nobody was asked.
+
+**What matters most for the schedule.** Utah has enforced the 2024 International Fire Code (IFC) since July 1, 2026
+([Utah Code 15A-5-103](https://le.utah.gov/xcode/Title15A/Chapter5/C15A-5-S103_2026050620260701.pdf)), with no state
+changes to the sections below. The code defines industrial additive manufacturing as "3D printing operations that
+typically utilize combustible powders or metals, an inert gas supply, ..."
+([IFC 2024 ch. 2, as adopted in Utah](https://up.codes/viewer/utah/ifc-2024/chapter/2/definitions)). This machine uses
+both, so its Section 319 applies ([§319 as adopted](https://up.codes/viewer/utah/ifc-2024/chapter/3/general-requirements)):
+
+- **A permit before it runs.** "Permits shall be obtained from the fire code official in accordance with Section 105.5
+  prior to engaging in industrial additive manufacturing operations" (319.3.1).
+- **A listing or a field evaluation.** Printers "shall be listed and labeled in accordance with UL 2011 or approved for
+  the application based on a field evaluation conducted by an approved agency" (319.3.2). A machine built in a lab has
+  no listing, so it needs the field evaluation, and that can only be done on the finished machine.
+- **The powder** "tested for combustibility in accordance with NFPA 484 or NFPA 652" (319.3.4), and NFPA 484 followed
+  (319.3.6).
+- **Vacuums and other powder equipment** "designed and approved for such use" (319.3.7).
+- **The argon** under Chapter 53, with "ventilation or gas detection ... in accordance with Section 5307" (319.3.9).
+- **The room:** "only in the occupancy groups associated with manufacturing operation" (319.3.12). Whether a
+  university's Group B lab qualifies is the fire official's call (not confirmed).
+
+OSHA asks for the same kind of approval separately. Under [1910.303(a)](https://www.ecfr.gov/current/title-29/section-1910.303)
+electrical equipment is acceptable "only if approved". For an unlisted machine the dependable route is an NRTL's field
+evaluation ([1910.399](https://www.ecfr.gov/current/title-29/section-1910.399)). OSHA's
+[2013 letter](https://www.osha.gov/laws-regs/standardinterpretations/2013-12-16) says custom-made equipment "by its
+nature, is very rare", and that approval by an inspection body that isn't an NRTL "would not make the equipment ...
+'acceptable'". One field evaluation by an NRTL (NFPA 791, against UL 2011 and NFPA 79) could probably serve both the fire
+code and OSHA. That is my inference, not confirmed; ask the fire official which agencies it approves.
+
+### 5.1 What a site needs
+
+These hold for any site: inside a university or outside one.
+
+| Need | For v1 | Rule or source |
+|---|---|---|
+| **Power** | 208Y/120 V, L1 + L2 + N + PE, on a 30 A two-pole breaker (24 A continuous). The worst real case is 17.7 A on L1 and 14.0 A on L2. The laser alone draws 1.7 kW | [`electrical.md`](electrical.md). A new circuit is building wiring under the 2023 NEC: an electrician, and a permit from the local building official ([Utah Code 15A-2-103](https://le.utah.gov/xcode/Title15A/Chapter2/C15A-2-S103_2026050620260701.html)) |
+| **Heat** | 1.2 kW typical and 2.7 kW worst, into the room. The laser is air-cooled: no chiller, no process water | [`heat.md`](heat.md) |
+| **Compressed air** | dry air at 6 bar, to release B3's zero-point clamps; 35 scfm for the powder vacuum (McMaster 5572N116) | the BOM (B3, A2). 35 scfm takes a shop air system, not a bench compressor (est.) |
+| **Argon** | UHP argon. The machine holds 18 L, and a start-up sends about 38 L through the pump. Use the smallest cylinder (a size 80 holds 2.4 m³), chained upright, outside the room if the building allows, with a two-stage regulator and a 0.5–1 mm sonic orifice (12–47 L/min), so that a failed regulator can't dump a cylinder | [`safety.md`](safety.md) §5; IFC 5303.5.3 (secured against falling) and 5304.1 (upright, valve end up) ([ch. 53](https://up.codes/viewer/utah/ifc-2024/chapter/53/compressed-gases)). A permit is needed only above 6,000 ft³ of compressed inert gas, or 60 gal (227 L) of an inert cryogenic liquid indoors (IFC 105.5) |
+| **Exhaust** | a vent header that takes the pump exhaust, the relief outlets and the analyzer's sample gas outdoors | [`safety.md`](safety.md) §11, P6 |
+| **O₂ monitoring and ventilation** | fixed monitors about 0.3 m and 1.5 m off the floor, one of them near the cylinder; a warning at 20.0 %; at 19.5 % an alarm, and the argon valve closes; the alarm also shows outside the door. The room needs ventilation at 1 cfm/ft², drawn from within 12 in. of the floor, **or** gas detection in its place | IFC 5307.2, 5307.2.1 and 5004.3.1 ([ch. 50](https://up.codes/viewer/utah/ifc-2024/chapter/50/hazardous-materials-general-provisions)); OSHA's 19.5 % ([1910.134](https://www.law.cornell.edu/cfr/text/29/1910.134)); [`safety.md`](safety.md) §5.2; the alarm outside the room as in [Penn's rule](https://ehrs.upenn.edu/health-safety/lab-safety/lab-design-equipment/oxygen-monitoring-system-requirements) |
+| **Laser** | The closed machine is meant to be Class 1, but it is Class 4 when open. So alignment and service need a temporary laser controlled area: a NOTICE sign at the entry, eyewear rated for 1070 nm (LG1 is in the BOM), written SOPs and trained people. The LSO classifies a machine built in-house | ANSI Z136.1-2022 §1.2, §4.4.3.8 and App. A1.1 ([LIA's public sample](https://www.lia.org/sites/default/files/pdf/ansi-standards/samples/Sample%20-%20Z136.1%20-2022-Print.pdf)); "For embedded systems that are non-commercial design and construction, the LSO shall determine the classification" ([FIU's Z136.1-2022 manual](https://ehs.fiu.edu/safety-programs/laser/ehs-doc700.02-fiu-laser-safety-manual-updated-1.02.2025.pdf)) |
+| **Powder handling** | AlSi10Mg is opened, loaded and cleaned up in the glovebox or under argon. Bond and ground everything. No compressed-air cleaning; dust layers under 1/32 in. A vacuum listed for combustible metal dust. A Class D extinguisher within 75 ft | IFC 319.3.7, 2203.4.2, 2203.5 and Table 2203.1; OSHA [1910.157(d)(6)](https://www.ecfr.gov/current/title-29/section-1910.157). Utah's [combustible dust emphasis program](https://laborcommission.utah.gov/wp-content/uploads/2022/10/UOSH-Combustible-Dust-LEP.pdf) names aluminum dust and "3D printing" |
+| **Powder on hand** | about 0.2 kg a build (B3's 187 g load). The storage limit per control area depends on how the fire official classifies the powder: 125 lb stored and 25 lb in open use as a flammable solid, but 50 lb and 10 lb if it is treated as water-reactive, Class 2. Suppliers' safety data sheets disagree (not classified, or UN1398, class 4.3). Keep a few 5 kg bottles, not a drum | IFC Table 5003.1.1(1). The limits fall on upper floors (to 12.5 % on floors 4–6), so prefer the ground floor |
+| **Hot plate** | The plate runs at 200 °C. Surfaces exposed to dust must stay below 80 % of the powder's lower ignition temperature, so the powder's layer and cloud ignition temperatures must both be above 250 °C | IFC 2203.4.4. AlSi10Mg's values aren't confirmed: get them from the powder tests |
+| **Dust hazard analysis and powder tests** | a DHA for the machine, the glovebox and the filter; combustibility tests (Kst, Pmax, MEC, MIE, ignition temperatures) on the powder in use. Ask the supplier for existing data first | IFC 319.3.4 and 319.3.6; NFPA 484's DHA chapter |
+| **Filter changes** | passivate the condensate on the filter with mineral oil or water before opening it, unless the DHA justifies another way; FR clothing and a P100 respirator | NFPA 660's draft AM text, 12.15.5.4 ([public comment responses](https://docinfofiles.nfpa.org/files/AboutTheCodes/660/660_F2024_CMD_CMM_SD_PCResponses.pdf)); NIOSH's study of a plant printing AlSi10Mg ([HHE 2023-0034-3409](https://www.cdc.gov/niosh/hhe/reports/pdfs/2023-0034-3409.pdf)) |
+| **Emergency shutdown** | a manual emergency stop outside the machine's area, as well as on it | NFPA 484-2022 covers the "location of emergency shutdown controls"; NFPA 660's draft text proposes a remote manual shutdown for new installations |
+| **Waste** | filter cake, condensate, sieve rejects and spill cleanup are plausibly ignitable (D001) and reactive (D003) hazardous waste. Passivate, label, keep wet waste in vented containers, never mix powders, and ship through a hazardous waste vendor | [40 CFR 261.21](https://www.law.cornell.edu/cfr/text/40/261.21) and [261.23](https://www.law.cornell.edu/cfr/text/40/261.23); a very small quantity generator stays at or under 100 kg a month ([R315-262-13](https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R315-262-13)) |
+| **Air permit** | very likely none: Utah's small source exemption leaves argon out of the count, and the particulate is grams | [R307-401-9](https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R307-401-9) |
+
+**If v1 runs once-through for its first builds** (§1.3), the argon stops being a cylinder and becomes a supply:
+- **Volume.** 240 L/min for a 2.9 h build is about 42 m³: about 17 size-80 cylinders, so in practice liquid argon. One liter
+  of liquid gives about 850 L of gas ([Cambridge HSD053C](https://www.safety.admin.cam.ac.uk/files/hsd053c.pdf)), so a
+  180 L dewar gives about 150 m³, enough for three builds. Stay at 180 L or less: above 60 gal (227 L) indoors needs a
+  permit (IFC 105.5). Check that the dewar can deliver 240 L/min (14.4 m³/h) continuously.
+- **The orifice.** It has to pass 240 L/min: about 2.3 mm at 7 bar, scaled from [`safety.md`](safety.md)'s 47 L/min
+  through 1 mm. So a failed regulator could put 240 L/min into the room. To hold the room at 19.5 % O₂, ventilation must
+  be about 13.4 times the leak ([`safety.md`](safety.md) §5.1): about 3.2 m³/min (115 cfm), running whenever argon flows.
+  It must exhaust outdoors, along with the 240 L/min of process gas.
+- **The dewar in the room.** A full 180 L dewar holds more gas than a 90 m³ room holds air. So the fixed O₂ monitors and
+  IFC 5307.2's ventilation become essential, not optional.
+
+### 5.2 Inside a university, or outside one
+
+| | Inside a university (BYU in Provo, as the example) | Outside (a company or rented space in Utah) |
+|---|---|---|
+| **Laser safety officer** | BYU's Risk Management and Safety runs a laser program, whose registration and approval rules aren't public (not confirmed). Start with its laser safety program manager: the LSO classifies the machine and approves the alignment SOP | The site names its own LSO. "There shall be a designated LSO for all circumstances of operation, maintenance, and service of a Class 3B or 4 laser", and the role can be part-time (Z136.1-2022 App. A1.1, LIA sample). Keep a written program: hazard evaluation, SOPs, training records. No Utah laser registration or license was found; Utah's radiation rules exclude non-ionizing radiation (R313-12-3) |
+| **Fire code, permit and occupancy** | BYU's fire and life safety staff interpret, inspect and enforce codes on campus. The outside fire code official for a permit is probably Provo's Fire Marshal's Office: **not confirmed**, so ask BYU first. The room is Group B ("higher education laboratories"); IFC Chapter 38's lab suites can raise the storage limits in a sprinklered building | The city or fire district issues the permit. For example, Unified Fire Authority's [hazardous materials operational permit](https://unifiedfireut.gov/wp-content/uploads/HazMat-Operational-Permit-Application.pdf) costs $195–$485 and needs a floor plan and a site inspection; Salt Lake City lists a "Hazardous Material Dispense / Use" [permit](https://fire.slc.gov/permits/). The room is B for R&D or F-1 for production. A leased flex space may have no sprinklers |
+| **Electrical approval** | the same field evaluation (319.3.2 and 1910.303), with BYU's electrical safety program | an NRTL field evaluation of the finished machine, booked by the site |
+| **Workplace safety** | UOSH covers BYU as a private employer. BYU's Laboratory and Chemical Safety Program, built on the OSHA Lab Standard, applies, with a chemical hygiene plan. Universities (NAICS 611310) aren't on the dust program's list of industries for programmed inspections | UOSH's general industry rules in full. The [dust program](https://laborcommission.utah.gov/wp-content/uploads/2022/10/UOSH-Combustible-Dust-LEP.pdf) lists machine shops (332710) and powder metallurgy (332117). UOSH's consultation service is free, confidential and penalty-free |
+| **Hot work** (welding near the machine) | BYU's Hot Work Safety Program permit | an IFC hot work permit from the fire department |
+| **Waste** | BYU's Unwanted Laboratory Material program collects it; a lab may hold 55 gal at most ([BYU](https://risk.byu.edu/procedures-for-disposal-of-unwanted-laboratory-material-ulm)) | probably a very small quantity generator, shipping through a hazardous waste vendor |
+| **If a contractor builds it and hands it over** | – | The builder becomes a laser product manufacturer under FDA's rules: certify the machine to [21 CFR 1040.10](https://www.ecfr.gov/current/title-21/section-1040.10), label it, and file a product report before it ships ([21 CFR 1002.1](https://www.ecfr.gov/current/title-21/section-1002.1)). FDA doesn't approve the report, but the machine needs the standard's safety features and labels designed in. A machine that stays with the people who built it isn't covered (a university reading, [Northwestern §3.0](https://www.northwestern.edu/researchsafety/safety-information/laser-safety-handbook.html); FDA's own position is not confirmed) |
+
+The BYU points come from search excerpts of risk.byu.edu, which refused automated reads. Other universities publish
+useful rules for metal powder printers: [Carnegie Mellon](https://www.cmu.edu/ehs/Guidelines/ehs-guideline-3d-printer-safety.pdf),
+[Michigan State](https://ehs.msu.edu/_assets/docs/chem/3d-printing-safety.pdf) and
+[Kennesaw State](https://campus.kennesaw.edu/offices-services/planning-construction/environmental-health-safety/docs/eosms-217-sop-metal-powders.pdf).
+
+### 5.3 The approvals, on §4's weeks
+
+No office or evaluator publishes a turnaround, so the times here are estimates. Most of the work needs only drawings and
+can start before the freeze. Only two steps need the finished machine: the field evaluation and the LSO's Class 1 review.
+
+| When | What | Who (by role) |
+|---|---|---|
+| Weeks −2 to 0 | Pick the room. Take the fire official a description of the machine, a floor plan with the powder and argon quantities, and this list of questions: (1) which agencies it approves for the 319.3.2 field evaluation; (2) whether the room's occupancy meets 319.3.12; (3) how it will classify the powder; (4) whether it wants a 319.3.10 technical report; (5) whether commissioning without powder needs the permit first | the site's owner, the fire official |
+| Weeks −2 to 0 | Name the LSO. Draft the laser hazard evaluation and the alignment SOP | the LSO |
+| Weeks −2 to 0 | Book the field evaluation for the week the machine will be complete, and send the evaluator the NFPA 79 drawings ([`electrical.md`](electrical.md)) for a pre-review, so that their changes go into the build | an NRTL |
+| Week 0 | Get the powder's combustibility data, from the supplier or a dust test lab (quote needed), and start the DHA | the site, a test lab |
+| Weeks 0–5 (standard) or 0–3 (expedited) | Install the 30 A circuit, the O₂ monitors and alarm, the vent duct, the cylinder restraint, the Class D extinguisher and the dust vacuum. Write the SOPs and train people | an electrician, under a building permit |
+| At dry commissioning: weeks 6–8 standard, week 3–4 expedited | the LSO's Class 1 review of the guard and interlocks | the LSO |
+| Once the machine is complete, before first prints | the field evaluation, then the permit inspection | the NRTL, the fire official |
+
+**What this does to §4's dates.** If the field evaluation is booked at the freeze, it can be done in the laser
+calibration week (est.), and the first-print weeks in §4 stand. If it can't be booked that early, or it finds changes,
+its time adds directly to first prints. That is why §4.4 lists it as a risk to the path.
