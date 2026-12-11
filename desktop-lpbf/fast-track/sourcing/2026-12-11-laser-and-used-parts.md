@@ -1,7 +1,7 @@
 # FT-1's laser: a replacement for L1, and a re-check of every listed part (2026-12-11)
 
 Asked for in [PR 294, comment 7625374645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7625374645).
-All reads are from 2026-12-11, 15:31–16:30 UTC. They went through the lab Pi rig from
+All reads are from 2026-12-11, 15:31–16:40 UTC. They went through the lab Pi rig from
 `CLAUDE.md`: headed Chrome on the runner, its traffic tunnelled through a lab Pi, and `rig.sh check` showed the exit
 network as **AS6510, Brigham Young University**. Pages were opened, read and scrolled with ordinary navigation, clicks and
 typing. Nothing was signed in to, bid on, offered on, messaged, added to a cart or bought. When a site showed a bot check,
@@ -10,7 +10,7 @@ I took one screenshot and left the site (§8).
 **PRC-made parts.** This search left out PRC-made lasers, as the request asked. At 15:48 UTC Sterling allowed PRC-made
 parts ([comment 7626071357](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7626071357)).
 A separate run records that decision and adds the PRC candidates in `2026-12-11-prc-candidates.md`
-([PR #374](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/374), rows `L1p1`–`L1p6`). This file stays
+([PR #374](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/374), rows `L1p1`–`L1p8` and a few others). This file stays
 non-PRC. The PRC file uses this file's ranking scheme (§2). A third run
 ([comment 7627057235](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7627057235)) looks
 for lasers that run on 120 V, in `2026-12-11-120v-lasers.md`. Of the units here, the YLR-AC models already take
@@ -46,8 +46,8 @@ for lasers that run on 120 V, in `2026-12-11-120v-lasers.md`. Of the units here,
 5. **The YLR-400-SM-EOS is probably water-cooled.** The Houston unit's label panel has water in and out at 3.5 bar.
    Surplus Record's text for OCO's other YLR-400-SM-EOS (M6861) says "designed for water-cooled operation". So plan the
    chiller (L10) and its 120 V circuit C for L1 too. `control/README.md` §3 lists circuit C as "only if water-cooled".
-   Of the units ranked here, only the YLR-500-AC is air-cooled; the IndustrialPartsShop unit at rank 5 is another
-   YLR-500-AC, but it is sold as-is with no returns.
+   Of the units ranked here, only the two YLR-500-ACs (ranks 2 and 5) are air-cooled, and rank 5 is sold as is, with
+   no returns.
 6. **Every other eBay part in `parts.csv` is still listed, at the same price** (MON5 is $2.56 lower). L4 was revised
    today at the same price.
    - **L5b's seller is weak:** 97.9 % positive, and on eBay since 2022. The two best alternatives are in §5.2.
@@ -99,7 +99,7 @@ Each unit that passes then scores 0–2 on each of seven criteria, 14 at most. T
 any shipping or import charge the listing shows. Neither the freight nor the chiller figure was quoted; both are allowances.
 For scale, a used, tested Thermo NESLAB ThermoFlex 1400 (US-made, 115 V, 1.4 kW of cooling) is $1,596 OBO plus $495
 freight, with 30-day returns ([eBay 198793275355](https://www.ebay.com/itm/198793275355), 16:29 UTC). That is about $600
-over the chiller allowance, which moves no unit across a cost band. Nobody on eBay listed an HLC-8 collimator (the
+over the chiller allowance. It would move only rank 3 across a cost band, to 8, and rank 3 would still stay third (§3). Nobody on eBay listed an HLC-8 collimator (the
 receiver that rank 2 needs); the HLC-8 hits were feeding fibers and protective caps.
 
 ## 3. Laser candidates, ranked
@@ -108,14 +108,30 @@ Prices are the asking prices as read. "OBO" means "or Best Offer".
 
 | Rank | Unit | Asking price | Where; seller | Delivery end | Cooling; mains | Recourse | Score | What FT-1 would change | Read (UTC) |
 |---:|---|---|---|---|---|---|---:|---|---|
-| 1 | **IPG YLR-400-SM-EOS (L1 itself, OCO SKU M6860)**, made Feb 2015, 19 in. rack chassis, IPG warranty seals in place | **$2,099.99**; OBO via "Request a Quote / Make an Offer" | El Paso TX, LTL freight. OCO Industrial, "industrial surplus since 1986", whose warehouse is open to visitors. eBay listing ended Dec 6; [OCO store](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) and [Aucto](https://www.aucto.com/marketplace/bid/ipg-laser-ylr-400-sm-eos-lab-lasers-photonics-400w-power-1070nm-wavelength/177b1c38-7609-442d-9755-f49a27a305f7) list it | fiber and collimator in the eBay photos (2026-11-27) | probably water (ask); 220 V 1-phase (store), 200–240 V 10 A (label) | 30-day guarantee from delivery, with an RMA | **12** | none: the beam path and `ftctl` were worked out for it. Add the chiller (L10) and circuit C if it is water-cooled | 15:37 |
+| 1 | **IPG YLR-400-SM-EOS (L1 itself, OCO SKU M6860)**, made Feb 2015, 19 in. rack chassis, IPG warranty seals in place | **$2,099.99**; OBO via "Request a Quote / Make an Offer" | El Paso TX, LTL freight. OCO Industrial, "industrial surplus since 1986", whose warehouse is open to visitors. eBay listing ended Dec 6; [OCO store](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) and [Aucto](https://www.aucto.com/marketplace/bid/ipg-laser-ylr-400-sm-eos-lab-lasers-photonics-400w-power-1070nm-wavelength/177b1c38-7609-442d-9755-f49a27a305f7) list it | fiber and collimator in the eBay photos (2026-11-27) | probably water (ask); 220 V 1-phase (store), 200–240 V 10 A (label) | 30-day guarantee from delivery, with an RMA | **11** | none: the beam path and `ftctl` were worked out for it. Add the chiller (L10) and circuit C if it is water-cooled | 15:37 |
 | 2 | **IPG YLR-500-AC-Y11**, made 2018, "very good condition"; 6U rack, internal pulse generator (1 Hz–5 kHz) | **$14,000** (new price given as $29,310) | San Francisco area. [Laser Resale item 7622](https://www.laserresale.com/?fa=app.view&it=7622), a broker listing since at least 2009 | "Output beam fiber optic cable with beam delivery", **HLC-8 connector** | **air**; 100–240 V, 1.6 kW (maker's spec, via GoPhotonics) | of the page's "included extras", only "Demonstratable" is ticked: no warranty, and returns aren't stated | **10** | **a collimator that takes the HLC-8 plug**, with a 5 mm beam (IPG makes them; no price read). **Control wiring**: the YLR-AC's interface connector replaces the EOS unit's separate INTERLOCK, MODULATION and ANALOG connectors; `hw/ipg.py`'s RS-232 commands are common to the YLR family, but check them on arrival (`control/README.md` §5). Cap the power at 400 W in `ftctl`. 50 kg, 6U: bench space. No chiller, no circuit C | 15:39 |
-| 3 | **IPG YLR-400-SM-EOS**, label: Made in Germany, Apr 2016, 1/N/PE 200–240 VAC 10 A; connectors INTERLOCK, MODULATION, RS-232, ANALOG CONTROL; water in/out, 3.5 bar | **$3,995 OBO** | Houston TX, freight. [eBay 387576560381](https://www.ebay.com/itm/387576560381); seller texasmetalworking, 26,196 ratings, 100 %, on eBay since 1999; "removed working from a large shop" | **no fiber in the photos** | water; 200–240 V 10 A (label) | 14-day returns, buyer pays return shipping | **8** | if its fiber is intact: none beyond L1's, since it is the same model with the same connectors. If the fiber is cut: IPG has to fit a new fiber and collimator (price and lead time unknown) | 15:54 |
+| 3 | **IPG YLR-400-SM-EOS**, label: Made in Germany, Apr 2016, 1/N/PE 200–240 VAC 10 A; connectors INTERLOCK, MODULATION, RS-232, ANALOG CONTROL; water in/out, 3.5 bar | **$3,995 OBO** | Houston TX, freight. [eBay 387576560381](https://www.ebay.com/itm/387576560381); seller texasmetalworking, 26,196 ratings, 100 %, on eBay since 1999; "removed working from a large shop" | **no fiber in the photos** | water; 200–240 V 10 A (label) | 14-day returns, buyer pays return shipping | **9** | if its fiber is intact: none beyond L1's, since it is the same model with the same connectors. If the fiber is cut: IPG has to fit a new fiber and collimator (price and lead time unknown) | 15:54 |
 | 4 | **SPI redPOWER R4 (SP-400C-0005)**, made 2009, "New or Like New"; single mode (M² < 1.1, TEM00), 400 W CW or modulated to 100 kHz; **220 h system, 34 h emission**; comes with a Dell netbook running SPI's control GUI | **$32,725** (new price given as $62,390) | Germany. [Laser Resale item 6252](https://www.laserresale.com/?fa=app.view&it=6252) | **10 m fiber with a 5 mm collimator** | water; 240 VAC (phase and current not stated) | no warranty ticked (only "Demonstratable") | **8** | the 5 mm collimator matches the beam path. **An SPI backend for `ftctl`** and wiring to SPI's interface connector, as rank 7. Chiller. Shipping from Germany and import duty on top | 15:38 |
 | 5 | **IPG YLR-500-AC**, "power on tested, not functional tested. selling as it is"; origin given as United States | **$4,999.90** + about $1,950 shipping (C$2,812) + import duties | Seoul, South Korea. [eBay 226548728754](https://www.ebay.com/itm/226548728754); IndustrialPartsShop, 10,790 ratings, 100 %, since 2012 | not checked | air; 100–240 V, 1.6 kW (maker's spec) | no returns | **7** | as rank 2: HLC-8 or other collimator (ask), control wiring | 15:43 |
 | 6 | **IPG YLR-500-WC**, "Industrial Optical Ethernet Interface"; no label in the photos | **$1,300 OBO** | Vallejo CA. [eBay 397901546949](https://www.ebay.com/itm/397901546949); a seller with 86 ratings, 100 %, on eBay since 2016 | fiber leaves the back panel; end not shown | water; not read | no returns | **6** | collimator unknown; control wiring to the YLR's interface connector; chiller | 15:54 |
 | 7 | **SPI SP-400C-W-S6-A-A** ("400 W redPOWER HS"), made Oct 2010, refurbished by SPI in 2012, **< 10 h**, unused since | **$19,950** (new price given as $37,000) | Minneapolis. [Laser Resale item 5974](https://www.laserresale.com/?fa=app.view&it=5974) | not stated ("key and original box") | water; not read | no warranty ticked under the page's included extras (only "Demonstratable"); the text's "about 6 months of warranty left" dates from 2012 | **6** | **an SPI backend for `ftctl`**: SPI's interface and serial commands are not IPG's. Control wiring to SPI's interface connector. Chiller | 15:38 |
 | 8 | **IPG YLR-400-WC**, three units: 2020 ([eBay 366807456317](https://www.ebay.com/itm/366807456317): label Made in Germany, Mar 2020, 200–240 VAC 1-phase, 1,600 VA; laser label "max average output power 500 W CW"), [366807457643](https://www.ebay.com/itm/366807457643) and [366807460019](https://www.ebay.com/itm/366807460019) (2017 and 2019 in earlier titles). The 2020 listing's item specifics say "Country of Origin: China", but its label reads Made in Germany | **$4,500 OBO each** | Springfield TN, freight or local pickup. LamonSurplusEquipment, 78 ratings, 100 %, on eBay since Aug 2025 | yellow armored fiber attached, ending in a capped cylindrical head (ask for its part number) | water; 200–240 V 1-phase, 1,600 VA (label; about 7.7 A at 208 V) | no returns | **5** | collimator unknown; control wiring to the YLR's interface connector; chiller. With a power-on video it would score 7 | 15:49 |
+
+**Scores by criterion** (§2's scale, 0–2 each). Cost is the asking price plus the known extras.
+
+| Rank | Delivery end | Evidence that it lases | Recourse | Seller | Cooling | Mains | Cost with extras | Total |
+|---:|---|---|---|---|---|---|---|---:|
+| 1 | 2: fiber and collimator shown | 0: nothing stated | 2: 30-day guarantee | 2: surplus dealer since 1986 | 1: probably water (2 if air) | 2: 200–240 V 10 A | 2: about $4,100 | **11** |
+| 2 | 1: HLC-8 plug | 2: video offered | 0: none stated | 2: broker | 2: air | 2: 100–240 V | 1: about $14,500 | **10** |
+| 3 | 0: no fiber shown | 1: "removed working" | 1: 14-day returns | 2: 26,196 ratings since 1999 | 1: water | 2: 200–240 V 10 A | 2: about $6,000 | **9** |
+| 4 | 2: fiber and 5 mm collimator | 2: 34 h emission | 0: none stated | 2: broker | 1: water | 1: current not stated | 0: about $34,500 + import | **8** |
+| 5 | 0: not checked | 0: "power on tested" only | 0: no returns | 2: 10,790 ratings since 2012 | 2: air | 2: 100–240 V | 1: about $7,000 + duties | **7** |
+| 6 | 1: fiber, end not shown | 0: nothing stated | 0: no returns | 1: since 2016 | 1: water | 1: not read | 2: about $3,500 | **6** |
+| 7 | 0: not stated | 2: < 10 h | 0: none stated | 2: broker | 1: water | 1: not read | 0: about $22,000 | **6** |
+| 8 | 1: fiber, end capped | 0: nothing stated | 0: no returns | 0: 78 ratings, since 2025 | 1: water | 2: 1,600 VA at 200–240 V | 1: about $6,500 | **5** |
+
+Ranks 6 and 7 tie on 6 and go in cost order. Rank 3 is $5,995 with the allowances, $5 inside the ≤ $6,000 band;
+any real freight quote above $500 drops it to 8, level with rank 4, and it would still rank above rank 4 on cost.
 
 **Listing details** (the fields the request asked for that the table above doesn't show). Back-reflection protection
 isn't stated for any unit. Ask the maker with each serial number (§7).
@@ -153,7 +169,7 @@ the serial number).
 | Unit | Price as read | Why not ranked | Read (UTC) |
 |---|---|---|---|
 | OCO's other YLR-400-SM-EOS, SKU [M6861](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6861) (also on Surplus Record via Aucto, "M2 under 1.05", "2 available") | $1,299.99, "2 in stock" | Equipt's copy of the listing says "**Laser cable was cut**". It would need IPG to fit a new fiber | 15:37–15:39 |
-| New IPG YLR-400-WC-Y14 with a P30-001214 collimator, "built in December of 2021", Maverick Industrial Sales, Baroda MI ([Machinio](https://www.machinio.com/listings/118872871-ipg-ylr-400-wc-y14-400w-1070nm-cw-fiber-laser-p30-001214-collimator-in-baroda-mi)) | $20,900 | Machinio still lists it, but Maverick's own page returns 404, "This product sold or moved to another page". If Maverick confirms it's available, it scores 9 and ranks third: fiber and IPG collimator, a strong seller, water-cooled, $22,900 with a chiller and freight | 15:38, 15:42 |
+| New IPG YLR-400-WC-Y14 with a P30-001214 collimator, "built in December of 2021", Maverick Industrial Sales, Baroda MI ([Machinio](https://www.machinio.com/listings/118872871-ipg-ylr-400-wc-y14-400w-1070nm-cw-fiber-laser-p30-001214-collimator-in-baroda-mi)) | $20,900 | Machinio still lists it, but Maverick's own page returns 404, "This product sold or moved to another page". If Maverick confirms it's available, it scores 7 on what Machinio shows (fiber and IPG collimator 2, nothing on testing 0, no returns or warranty stated 0, an established dealer 2, water 1, 200–240 V 2, $22,900 with a chiller and freight 0) and ranks sixth. With 30-day returns or a warranty it scores 9 and ranks fourth, behind rank 3 on cost | 15:38, 15:42 |
 | SPI SP-400C, "new – open box", 55 kg, Industrietec-Automation, Siek, Germany ([eBay 133838245614](https://www.ebay.com/itm/133838245614); 10,839 ratings, 99.9 %, since 2011; 14-day returns) | €12,500 OBO + €800 shipping | the listing's item specifics give the country of origin as China. Moved to the PRC file's scope; ask for the label | 15:49 |
 | SPI redPOWER PRISM SP-0500-M-W-020-05-PIQ-010-001-000, "new, no original box", Luban, Poland ([eBay 276466602214](https://www.ebay.com/itm/276466602214); 1,571 ratings, 100 %, since 2016; 30-day returns) | €5,999 OBO, free delivery | not confirmed single-mode: the "020" in the part number looks like a 20 µm fiber. Ask SPI/TRUMPF what the code means | 15:44 |
 | IPG YLR-500-SM "module", 360ODER (Shopify store; location not given) | $5,445 | "Price and availability subject to confirmation"; no photos of a unit; seller unknown | 15:48 |
