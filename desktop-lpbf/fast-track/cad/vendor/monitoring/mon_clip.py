@@ -1,5 +1,5 @@
 """The before-and-after clip of the PicoScope 4824A and the XE-3450-001 patches (#363, fidelity wave 2, child 7):
-https://youtu.be/1ulfh9p75qU (unlisted; rendered before the PicoScope's corner bumpers, which the stills show).
+https://youtu.be/mdXRuid4ZyU (unlisted; supersedes https://youtu.be/1ulfh9p75qU, rendered before the PicoScope's corner bumpers).
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python3 mon_clip.py prep     # FT-1, FT-1V built once: meshes -> /tmp/mon-clip,
                                                                           # the joints' gaps -> out/joints-mon6-mon8.json
@@ -242,7 +242,8 @@ def render():
 
     # 0. title
     fr.put(card(["Monitoring, fidelity wave 2 (#363, child 7)",
-                 "PicoScope 4824A: C to C, from Pico's to-scale panel drawings and a solved photo",
+                 "PicoScope 4824A: stays C (Pico publishes no dimensions), from its to-scale",
+                 "panel drawings and a solved photo, corner bumpers included",
                  "Labfacility XE-3450-001 patches: C to B, from the TC-57 data sheet (40 x 13 x 5)",
                  "their PFA leads (B, 1.0 mm) and IM-K-M miniature plugs (B), routed at R 5",
                  "in S2, FT-0, FT-1 (with its bed and piston variants) and FT-1V"],
@@ -268,8 +269,9 @@ def render():
         p.render()
         img = p.screenshot(return_img=True)
         fr.put(caption(img, T, ["Left, before: 190 x 170 x 40 from Pico's spec page, BNCs on 18.5 (C).",
-                                "Right, now: the p. 17 drawings scaled by the 190, the depth from a solved photo:",
-                                "147.62 +- 0.67 deep, frames 17.13 +- 0.18, BNCs on 20.03 +- 0.07, 0.53 px rms (C)."]))
+                                "Right, now: Pico's p. 17 drawings scaled by the 190; depths from a solved photo (0.53 px rms):",
+                                "147.62 +- 0.67 between the frames, 168.6 over the corner bumpers (11.5 and 9.5 proud),",
+                                "BNCs on 20.03 +- 0.07; the photo's silhouette IoU 0.987. Still C: measure it on arrival."]))
     p.close()
 
     # 2. On the bench: the MON10 box on the corner pads, the USB port and the Dell tower
@@ -367,7 +369,7 @@ def render():
 
     # 5. end card
     fr.put(card(["Checks and hand-offs",
-                 "ft_checks.py, S2 to FT-1V (8 builds): 0 beam hits; none of these parts clashes",
+                 "ft_checks.py on S2, FT-0, FT-1 (4 beds) and FT-1V: 0 beam hits, no clash with these parts",
                  "Every joint closes at 0.0 mm; leads 73-101 mm at R 5 min, plugs 0.3 over the lid",
                  "Fits: fit/picoscope_4824a.py, fit/xe3450.py (sources.csv: URLs and sha256)",
                  "Hand-offs: the USB plug's room, the MON10 box's seat, the leads' 0.9 m spare",
