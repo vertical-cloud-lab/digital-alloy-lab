@@ -53,8 +53,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2181,
-     "need_mm": 2590,
+     "route_mm": 2190,
+     "need_mm": 2600,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -64,8 +64,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1855,
-     "need_mm": 2248,
+     "route_mm": 1864,
+     "need_mm": 2258,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -75,8 +75,8 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1255,
-     "need_mm": 1618,
+     "route_mm": 1265,
+     "need_mm": 1628,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -86,8 +86,8 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1248,
-     "need_mm": 1611,
+     "route_mm": 1258,
+     "need_mm": 1621,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -97,8 +97,8 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1241,
-     "need_mm": 1603,
+     "route_mm": 1251,
+     "need_mm": 1613,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -174,7 +174,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.25,
+     "m": 2.26,
      "dV": 0.33
     }
    ],
@@ -272,8 +272,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2181,
-     "need_mm": 2590,
+     "route_mm": 2190,
+     "need_mm": 2600,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -283,8 +283,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1855,
-     "need_mm": 2248,
+     "route_mm": 1864,
+     "need_mm": 2258,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -294,8 +294,8 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1255,
-     "need_mm": 1618,
+     "route_mm": 1265,
+     "need_mm": 1628,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -305,8 +305,8 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1248,
-     "need_mm": 1611,
+     "route_mm": 1258,
+     "need_mm": 1621,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -316,8 +316,8 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1241,
-     "need_mm": 1603,
+     "route_mm": 1251,
+     "need_mm": 1613,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -431,7 +431,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.25,
+     "m": 2.26,
      "dV": 0.33
     }
    ],
@@ -611,8 +611,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2181,
-     "need_mm": 2590,
+     "route_mm": 2190,
+     "need_mm": 2600,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -622,8 +622,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1855,
-     "need_mm": 2248,
+     "route_mm": 1864,
+     "need_mm": 2258,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -633,8 +633,8 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1255,
-     "need_mm": 1618,
+     "route_mm": 1265,
+     "need_mm": 1628,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -644,8 +644,8 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1248,
-     "need_mm": 1611,
+     "route_mm": 1258,
+     "need_mm": 1621,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -655,8 +655,8 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1241,
-     "need_mm": 1603,
+     "route_mm": 1251,
+     "need_mm": 1613,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -808,7 +808,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.25,
+     "m": 2.26,
      "dV": 0.33
     }
    ],
@@ -1019,8 +1019,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2181,
-     "need_mm": 2590,
+     "route_mm": 2190,
+     "need_mm": 2600,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1030,8 +1030,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1855,
-     "need_mm": 2248,
+     "route_mm": 1864,
+     "need_mm": 2258,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -1041,8 +1041,8 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1255,
-     "need_mm": 1618,
+     "route_mm": 1265,
+     "need_mm": 1628,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1052,8 +1052,8 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1248,
-     "need_mm": 1611,
+     "route_mm": 1258,
+     "need_mm": 1621,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1063,8 +1063,8 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1241,
-     "need_mm": 1603,
+     "route_mm": 1251,
+     "need_mm": 1613,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1227,7 +1227,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.25,
+     "m": 2.26,
      "dV": 0.33
     }
    ],
@@ -1438,8 +1438,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2196,
-     "need_mm": 2605,
+     "route_mm": 2205,
+     "need_mm": 2615,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1449,8 +1449,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1870,
-     "need_mm": 2263,
+     "route_mm": 1879,
+     "need_mm": 2273,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -1460,8 +1460,8 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1270,
-     "need_mm": 1633,
+     "route_mm": 1279,
+     "need_mm": 1643,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1471,8 +1471,8 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1263,
-     "need_mm": 1626,
+     "route_mm": 1272,
+     "need_mm": 1636,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1482,8 +1482,8 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1256,
-     "need_mm": 1619,
+     "route_mm": 1265,
+     "need_mm": 1629,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1635,7 +1635,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.26,
+     "m": 2.27,
      "dV": 0.33
     }
    ],
@@ -1846,8 +1846,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2181,
-     "need_mm": 2590,
+     "route_mm": 2190,
+     "need_mm": 2600,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1857,8 +1857,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1855,
-     "need_mm": 2248,
+     "route_mm": 1864,
+     "need_mm": 2258,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -1868,8 +1868,8 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1255,
-     "need_mm": 1618,
+     "route_mm": 1265,
+     "need_mm": 1628,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1879,8 +1879,8 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1248,
-     "need_mm": 1611,
+     "route_mm": 1258,
+     "need_mm": 1621,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1890,8 +1890,8 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1241,
-     "need_mm": 1603,
+     "route_mm": 1251,
+     "need_mm": 1613,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -2054,7 +2054,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.25,
+     "m": 2.26,
      "dV": 0.33
     }
    ],
