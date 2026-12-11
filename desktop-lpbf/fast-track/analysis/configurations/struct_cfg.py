@@ -735,6 +735,12 @@ STAGES = {
     "fullhead": [("g4b", "asdrawn", 12, False, [("stiffend", dict(do=("modal",), mass="v")), ("br", dict(do=("modal",), mass="v")),
                                                 ("rigid", dict(do=("modal",), mass="v"))]),
                  ("g3", "asdrawn", 12, False, [("stiffend", dict(do=("modal",), mass="v")), ("rigid", dict(do=("modal",), mass="v"))])],
+    # mesh checks of the other reported cases (run with CFG_JMIN=10, like the baseline's series)
+    "conv16x": [("g3", "flat", 16, False, [("mid", {})]),
+                ("g4b", "asdrawn", 16, False, [("br_thick", {}), ("br_thick", dict(do=("modal",), mass="v"))]),
+                ("g3", "asdrawn", 16, False, [("mid", dict(do=("modal",), mass="v"))]),
+                ("g3", "fullgussets", 16, False, [("mid", {})])],
+    "conv9x": [("g3", "flat", 9, False, [("mid", {})]), ("g4b", "asdrawn", 9, False, [("br_thick", {})])],
     "flat_rigid": [("g3", "flat", 12, False, [("rigid", dict(do=("modal",)))])],
     "extra": [
         ("g3", "flat+far12", 12, False, [("mid", {})]),

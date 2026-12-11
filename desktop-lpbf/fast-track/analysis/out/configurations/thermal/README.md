@@ -7,18 +7,18 @@ Made by [`thermal_fe.py`](../../../configurations/thermal_fe.py) (the finite-ele
 [`fe_cases.json`](fe_cases.json), the window cases in [`window_lens.json`](window_lens.json), the records in
 [`results.json`](results.json) and the mesh and time-step checks in [`convergence.csv`](convergence.csv).
 
-State at 20:52 UTC: the steady set point (Ø40 and three-bar beds), the steady laser sweeps on both beds, both
-warm-ups, and the steady mesh checks on both beds (three mesh levels each) have run. Still running or queued, in
-this order: FT-1V and FT-0 at the set
-point, the layer-by-layer transients, the laser-sweep, warm-up and time-step checks, and the Ø25 sleeve. Records
-that wait on them are marked `from repo` (taken from `thermal.md` or `thermal_t3.md`) or left out.
+State at 22:00 UTC: every case the tables use has run (set points of all four machines, the laser sweeps, both
+warm-ups, the layer-by-layer runs), and so have the mesh checks of the set points and the laser sweeps and the
+warm-ups' mesh and time-step checks. Still running or queued: the layer-by-layer runs on the finer mesh, the
+warm-ups' third mesh level, then the extra cases (the Ø25 sleeve, the block held 20 K low,
+15 mm built, the laser-class transients).
 
 ## What it shows
 
 - **Heater power held at 200 °C:** 56.7 W on the Ø40 bed (10.8 W plate, 46.0 W block) and 107.8 W on the three-bar
   bed (30.6 W plate, 77.2 W block), with the argon on and the box fan on. Argon off: 53.3 W and 85.7 W. The
   cartridges give 300 W (12.5 A at 24 V) and 400 W (16.7 A), 5.3 and 3.7 times what is held. FT-1V's cassette in
-  the cube holds 57.8 W (cube air 36 °C).
+  the cube holds 57.8 W (cube air 36 °C), and FT-0's on the bench 56.7 W (62.1 W in 25 °C room air).
 - **Warm-up from 20 °C:** the Ø40 substrate is at 199 °C after 6.4 min and the block after 9.5 min, with 1.4 K of
   overshoot. With all eight cartridges (400 W) the three-bar substrate is at 199 °C after 8.9 min and the block
   after 15.1 min, with 1.2 K of overshoot. Capping it at 350 W or 300 W (7 or 6 cartridges' worth) gives
@@ -58,29 +58,30 @@ that wait on them are marked `from repo` (taken from `thermal.md` or `thermal_t3
 
 ## The machines
 
-| | FT-1 Ø40 bed | FT-1T3 three-bar bed | FT-1V (Ø40 in the cube) |
-|---|---:|---:|---:|
-| Heater power held at 200 °C, argon on, fan | 56.7 W | 107.8 W | 57.8 W |
-| Same, argon off / fan off (argon on) | 53.3 / 44.8 W | 85.7 / 94.5 W | 54.3 / 48.5 W |
-| All cartridges at full power | 300 W, 12.5 A at 24 V | 400 W, 16.7 A | 300 W |
-| Warm-up to 199 °C, substrate / block | 6.4 / 9.5 min | 8.9 / 15.1 min | as FT-1 |
-| Plate thermocouple reading at 200 °C substrate | 201.7 °C | 201.6 °C | 201.8 °C |
-| Block mean / spread | 197.5 °C / 6.4 K | 199.0 °C / 6.2 K | 197.5 °C / 6.5 K |
-| Build area spread | 0.23 K (Ø30) | 0.63 K (the blanks) | 0.22 K (Ø30) |
-| Recoater stage, hottest point, fan / still air | 39 / 71 °C | 39 / 71 °C | 36 / 61 °C |
-| Piston stage platform | 26.6 °C | 26.4 °C | 26.0 °C |
-| Heater heat into the box air (argon's share) | 51.9 W | 56.5 W (46.6 W) | 53.5 W |
-| Laser heat absorbed that gives +10 K | 14.5 W | 45.5 W | as FT-1 |
-| Plate drift with no dwell, 30 / 60 % absorbed, steady | +40 / +107 K | +19 / +61 K | as FT-1 |
-| Same, at the end of the layer-by-layer run | +41 / +96 K (110 layers, 12 min) | +19 / +53 K (24 layers, 16 min) | as FT-1 |
-| Block heater left with no dwell, 30 / 60 % | 24 / 0 W | 48 / 0 W | as FT-1 |
-| Layer for +10 K, 30 / 60 % (no dwell) | 15.5 / 30.9 s (6.46 s) | 54.9 / 109.8 s (39.9 s) | as FT-1 |
-| Build time for +10 K, 30 / 60 % (no dwell) | 1.43 / 2.86 h (0.60 h) | 5.58 / 11.17 h (4.06 h) | as FT-1 |
+| | FT-1 Ø40 bed | FT-1T3 three-bar bed | FT-1V (Ø40 in the cube) | FT-0 (Ø40 bench) |
+|---|---:|---:|---:|---:|
+| Heater power held at 200 °C, argon on, fan | 56.7 W | 107.8 W | 57.8 W | 56.7 W |
+| Same, argon off / fan off (argon on) | 53.3 / 44.8 W | 85.7 / 94.5 W | 54.3 / 48.5 W | 53.3 W / (25 °C air: 62.1 W) |
+| All cartridges at full power | 300 W, 12.5 A at 24 V | 400 W, 16.7 A | 300 W | 300 W |
+| Warm-up to 199 °C, substrate / block | 6.4 / 9.5 min | 8.9 / 15.1 min | as FT-1 | as FT-1 |
+| Plate thermocouple reading at 200 °C substrate | 201.7 °C | 201.6 °C | 201.8 °C | 201.7 °C |
+| Block mean / spread | 197.5 °C / 6.4 K | 199.0 °C / 6.2 K | 197.5 °C / 6.5 K | 197.5 °C / 6.4 K |
+| Build area spread | 0.23 K (Ø30) | 0.63 K (the blanks) | 0.22 K (Ø30) | 0.22 K (Ø30) |
+| Recoater stage, hottest point, fan / still air | 39 / 71 °C | 39 / 71 °C | 36 / 61 °C | no recoater |
+| Piston stage platform | 26.6 °C | 26.4 °C | 26.0 °C | no piston stage |
+| Heater heat into the box air (argon's share) | 51.9 W | 56.5 W (46.6 W) | 53.5 W | 52.4 W |
+| Laser heat absorbed that gives +10 K | 14.5 W | 45.5 W | as FT-1 | no build cycle |
+| Plate drift with no dwell, 30 / 60 % absorbed, steady | +40 / +107 K | +19 / +61 K | as FT-1 | |
+| Same, at the end of the layer-by-layer run | +41 / +96 K (110 layers, 12 min) | +19 / +53 K (24 layers, 16 min) | as FT-1 | |
+| Block heater left with no dwell, 30 / 60 % | 24 / 0 W | 48 / 0 W | as FT-1 | |
+| Layer for +10 K, 30 / 60 % (no dwell) | 15.5 / 30.9 s (6.46 s) | 54.9 / 109.8 s (39.9 s) | as FT-1 | |
+| Build time for +10 K, 30 / 60 % (no dwell) | 1.43 / 2.86 h (0.60 h) | 5.58 / 11.17 h (4.06 h) | as FT-1 | |
 
 At 60 % absorbed with no dwell the block heater switches off on both beds and the block drifts above its set point:
 to 212 °C at steady state on the three-bar bed at 125 W, and to 205 °C on both beds by the end of the layer-by-layer
-runs. FT-1V's cassette in the cube differs from FT-1's by under 2 % in heater power, so its laser cases are FT-1's. FT-0 spreads its layers by hand and has no reference build cycle, so it
-has no drift numbers; its set-point case is queued.
+runs. FT-1V's cassette in the cube differs from FT-1's by under 2 % in heater power, so its laser cases are FT-1's. FT-0 is the same cassette on a bench with no stages; it spreads its layers by hand and has no
+reference build cycle, so it has no drift numbers. Its heater power is FT-1's to 0.02 W with box air at 39 °C, and
+62.1 W in 25 °C air, where the cassette loses more to the colder air.
 
 ## Layer by layer against the steady sweep
 
@@ -164,6 +165,12 @@ sqrt(1 + (dz / z_R)^2) - 1 with each laser's own Rayleigh range from `lasers.csv
 | Mesh checks (`conv_steady_*_1.3`) | 1.3 | 2.6 / 3.25 mm | 36,748 / 51,842 | steady | 72 / 134 s |
 | Mesh check (`conv_steady_d40_0.7`) | 0.7 | 1.4 mm | 114,090 | steady | 316 s |
 | Mesh check (`conv_steady_t3_0.8`) | 0.8 | 2.0 mm | 125,337 | steady | 322 s |
+| FT-1V set point (`steady_ft1v`) | 1.0 | 2.0 mm | 83,093 | steady | 340 s |
+| FT-0 set point (`steady_ft0`) | 1.0 | 2.0 mm | 37,611 | steady | 250 s |
+| Ø40 layer by layer (`lasertr_d40`), 2 runs | 1.3 | 2.6 mm | 36,748 | implicit Euler, 0.5 s, 110 layers | 181 s |
+| Three-bar layer by layer (`lasertr_t3`), 2 runs | 1.3 | 3.25 mm | 51,842 | implicit Euler, 1 s, 24 layers | 212 s |
+| Laser sweep checks (`conv_laser_*_1.0`), 3 powers | 1.0 | 2.0 / 2.5 mm | 56,120 / 78,897 | steady | 178 / 357 s |
+| Ø40 warm-up checks (`conv_warmup_d40_1.0`, `_dt1`) | 1.0 / 1.3 | 2.0 / 2.6 mm | 56,120 / 36,748 | 2 s / 1 s, to 1,200 s | 580 / 278 s |
 
 ## Convergence checks
 
@@ -172,37 +179,60 @@ Each row compares a coarser mesh with a finer one (or a longer time step with a 
 
 | Check | Quantity | Coarse | Fine | Change |
 |---|---|---:|---:|---:|
-| Ø40 set point, scale 1.3 to 1.0 (36,748 to 56,120 nodes) | heater power | 56.80 W | 56.73 W | -0.12 % |
-| | block heater | 46.01 W | 45.96 W | -0.12 % |
-| | plate heater | 10.79 W | 10.78 W | -0.09 % |
-| | plate thermocouple | 201.72 °C | 201.73 °C | 0.01 K |
-| Ø40 set point, scale 1.0 to 0.7 (56,120 to 114,090 nodes) | heater power | 56.73 W | 56.66 W | -0.12 % |
-| | block heater | 45.96 W | 45.95 W | -0.02 % |
-| | plate heater | 10.78 W | 10.72 W | -0.56 % |
-| | plate thermocouple | 201.73 °C | 201.73 °C | 0.00 K |
-| Three-bar set point, scale 1.3 to 1.0 (51,842 to 78,897 nodes) | heater power | 107.84 W | 107.79 W | -0.05 % |
-| | block heater | 77.36 W | 77.22 W | -0.18 % |
-| | plate heater | 30.48 W | 30.57 W | +0.29 % |
-| | plate thermocouple | 201.56 °C | 201.57 °C | 0.01 K |
-| Three-bar set point, scale 1.0 to 0.8 (78,897 to 125,337 nodes) | heater power | 107.79 W | 106.90 W | -0.82 % |
-| | block heater | 77.22 W | 76.25 W | -1.25 % |
-| | plate heater | 30.57 W | 30.66 W | +0.27 % |
-| | plate thermocouple | 201.57 °C | 201.57 °C | 0.00 K |
+| Ø40 set point, mesh 2.6 to 2.0 mm (36,748 to 56,120 nodes) | heater power | 56.799 W | 56.732 W | -0.12 % |
+|  | plate heater | 10.786 W | 10.776 W | -0.09 % |
+|  | block heater | 46.012 W | 45.957 W | -0.12 % |
+|  | plate thermocouple | 201.72 °C | 201.73 °C | +0.00 % |
+| Ø40 set point, mesh 2.0 to 1.4 mm (56,120 to 114,090 nodes) | heater power | 56.732 W | 56.662 W | -0.12 % |
+|  | plate heater | 10.776 W | 10.716 W | -0.56 % |
+|  | block heater | 45.957 W | 45.946 W | -0.02 % |
+|  | plate thermocouple | 201.73 °C | 201.73 °C | +0.00 % |
+| Three-bar set point, mesh 3.25 to 2.5 mm (51,842 to 78,897 nodes) | heater power | 107.84 W | 107.79 W | -0.05 % |
+|  | plate heater | 30.484 W | 30.572 W | +0.29 % |
+|  | block heater | 77.356 W | 77.215 W | -0.18 % |
+|  | plate thermocouple | 201.56 °C | 201.57 °C | +0.00 % |
+| Three-bar set point, mesh 2.5 to 2.0 mm (78,897 to 125,337 nodes) | heater power | 107.79 W | 106.9 W | -0.82 % |
+|  | plate heater | 30.572 W | 30.655 W | +0.27 % |
+|  | block heater | 77.215 W | 76.247 W | -1.25 % |
+|  | plate thermocouple | 201.57 °C | 201.57 °C | +0.00 % |
+| Ø40 warm-up, mesh 2.6 to 2.0 mm (36,748 to 56,120 nodes) | substrate at 199 °C | 6.4 min | 6.4 min | +0.00 % |
+|  | block at 199 °C | 9.5333 min | 9.5333 min | +0.00 % |
+|  | substrate overshoot | 1.4 K | 1.38 K | -1.43 % |
+| Ø40 warm-up, time step 2 s to 1 s | substrate at 199 °C | 6.4 min | 6.3833 min | -0.26 % |
+|  | block at 199 °C | 9.5333 min | 9.5167 min | -0.17 % |
+|  | substrate overshoot | 1.4 K | 1.43 K | +2.14 % |
+| Three-bar warm-up, mesh 3.25 to 2.5 mm (51,842 to 78,897 nodes) | substrate at 199 °C | 8.8667 min | 8.8333 min | -0.38 % |
+|  | block at 199 °C | 15.1 min | 14.933 min | -1.10 % |
+|  | substrate overshoot | 1.22 K | 1.28 K | +4.92 % |
+| Three-bar warm-up, time step 2 s to 1 s | substrate at 199 °C | 8.8667 min | 8.85 min | -0.19 % |
+|  | block at 199 °C | 15.1 min | 15.033 min | -0.44 % |
+|  | substrate overshoot | 1.22 K | 1.26 K | +3.28 % |
+| Ø40 laser sweep, mesh 2.6 to 2.0 mm (36,748 to 56,120 nodes) | rise at 14 W absorbed | 9.27 K | 9.2 K | -0.76 % |
+|  | rise at 34.6 W absorbed | 40.3 K | 40.14 K | -0.40 % |
+|  | rise at 69.3 W absorbed | 107 K | 106.85 K | -0.14 % |
+|  | laser heat for +10 K | 14.485 W | 14.533 W | +0.33 % |
+| Three-bar laser sweep, mesh 3.25 to 2.5 mm (51,842 to 78,897 nodes) | rise at 46 W absorbed | 10.27 K | 10.27 K | +0.00 % |
+|  | rise at 62.6 W absorbed | 18.59 K | 18.63 K | +0.22 % |
+|  | rise at 125.2 W absorbed | 60.71 K | 60.88 K | +0.28 % |
+|  | laser heat for +10 K | 44.78 W | 44.78 W | +0.00 % |
 
-**Verdict so far:** the set-point heater power changes by under 0.3 % from scale 1.3 to 1.0 on both beds, and by
-0.12 % from 1.0 to 0.7 on the Ø40 (the plate heater alone by 0.56 %, 0.06 W). On the three-bar bed the step from
-1.0 to 0.8 lowers the total by 0.82 % (0.9 W), almost all of it in the block heater (-1.25 %, 1.0 W); the plate
-heater and the plate thermocouple do not move. The change does not shrink monotonically there (-0.05 % from 1.3 to
-1.0, then -0.82 %), so the three-bar heater power is good to about 1 W (1 %), not better. Both are converged
-well inside what the comparison needs: the heater supply has 3.7 to 5.3 times the held power. The laser sweeps
-and the warm-up run at scale 1.3, the mesh `thermal.md` also used for its transients; their own mesh checks
-(`conv_laser_*_1.0`, `conv_warmup_*_1.0`) and the warm-up's time-step check (1 s against 2 s) are queued and not yet
-run. Until they land, those numbers rest on the set-point check above and on their agreement with the repo's earlier
-runs (below).
+**Verdicts.**
+- *Set point (heater power):* converged. Under 0.3 % from scale 1.3 to 1.0 on both beds, and 0.12 % from 1.0 to 0.7
+  on the Ø40 (the plate heater alone 0.56 %, 0.06 W). On the three-bar bed the step from 1.0 to 0.8 lowers the total
+  by 0.82 % (0.9 W), almost all in the block heater (-1.25 %, 1.0 W); the plate heater and the plate thermocouple do
+  not move. That change does not shrink monotonically (-0.05 %, then -0.82 %), so the three-bar heater power is good
+  to about 1 W (1 %), not better. The supply has 3.7 to 5.3 times the held power, so this does not matter.
+- *Laser sweeps (the plate's rise, and the laser heat that gives +10 K, which every dwell and build-time number
+  rests on):* converged. From scale 1.3 to 1.0 the rise changes by under 0.8 % at every power checked and the +10 K
+  power by 0.33 % (Ø40) and 0.00 % (three-bar bed).
+- *Ø40 warm-up:* converged. Scale 1.3 to 1.0 leaves the times to 199 °C unchanged at the 2 s step; halving the step
+  to 1 s shortens them by 1 s (0.2 %). The overshoot moves by 0.02 to 0.03 K.
+- *Three-bar warm-up (all eight cartridges):* converged. Scale 1.3 to 1.0 (51,842 to 78,897 nodes) shortens the
+  block's time to 199 °C by 10 s (1.1 %) and the substrate's by 2 s; a 1 s step instead of 2 s shortens them by 4 s
+  and 1 s. The overshoot moves by 0.04 to 0.06 K.
 
-**Reported cases with no check of their own yet:** `laser_d40` and `laser_t3` (mesh check at scale 1.0 queued:
-`conv_laser_*_1.0`), `warmup_d40` and `warmup_t3` (mesh checks at 1.0 and finer, and the time-step check at 1 s
-against 2 s, queued: `conv_warmup_*`). These are not in `convergence.csv`.
+**Reported cases with no check of their own yet** (running or queued, in this order): the layer-by-layer runs on the finer mesh (`conv_lasertr_*_1.0`), and
+the warm-ups' third mesh level (Ø40 at 0.8, three-bar at 0.85). They are not in `convergence.csv`.
 
 **Agreement with the repo's earlier thermal results** (same solver, CAD v2 and MK-27 models): heater power 56.7 W
 against 56.8 W (`thermal.md`) and 107.8 W against 108.5 W (`thermal_t3.md`); Ø40 warm-up 6.4 / 9.5 min against

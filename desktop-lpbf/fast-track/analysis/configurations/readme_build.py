@@ -212,7 +212,7 @@ def lasers_tables(R):
 AREA_NAME = {"thermal": "Thermal (finite elements)", "struct": "Structure (CalculiX)", "gas": "Gas (OpenFOAM)"}
 
 
-HEADLINE = ("f1_Hz", "lens_sag", "spot_gravity", "heater_power_total", "warmup", "warm_up", "drift", "plate_rise",
+HEADLINE = ("f1_Hz", "f1_flat_minus", "spot_gravity", "heater_power_total", "warmup", "warm_up", "drift", "plate_rise",
             "top_center", "sheet_speed_3mm_mean", "bed_shear_max", "fume_caught", "spatter_back_on_build_area")
 
 
@@ -231,11 +231,15 @@ def convergence_table():
             hs = [num(r.get(k, ""), 2).rstrip("0").rstrip(".") if fnum(r.get(k, "")) is not None else DASH
                   for k in ("coarse_h_mm", "fine_h_mm")]
             case = r.get("case", "")
+            mesh = f"{hs[0]} → {hs[1]}"
+            dt = re.search(r"time steps (\S+) s and (\S+) s", r.get("note", "") or "")
+            if hs[0] == hs[1] and dt:                    # the same mesh at two time steps
+                mesh = f"{hs[0]} (time step {dt.group(1)} → {dt.group(2)} s)"
             out.append("| " + " | ".join([
                 AREA_NAME[area] if last is None else "",
                 case if case != last else "",
                 r.get("metric", "").replace("_", " "),
-                f"{hs[0]} → {hs[1]}",
+                mesh,
                 f"{num(r.get('coarse_nodes', ''))} → {num(r.get('fine_nodes', ''))}",
                 f"{sig(r.get('coarse', ''))} → {sig(r.get('fine', ''))}",
                 DASH if ch is None else ("0.0 %" if abs(ch) < 0.05 else f"{ch:+.1f} %"),
@@ -269,19 +273,24 @@ PLOT_NOTE = {
     "power-120v-laser-current.png": "current of each 120 V laser against the 20 A and 30 A circuits' limits",
     "power-circuits-by-laser.png": "which circuits the room has to provide for seven representative lasers",
     "power-typical-draw-by-laser.png": "typical draw while building, by laser, with the chiller's share",
-    "powder-deposit-evenness.png": "how even the hopper's deposit is along the stroke",
-    "powder-layer-quality-by-spreader.png": "layer packing and coverage by spreader",
+    "powder-deposit-evenness.png": "powder out of the hopper against time after a pulse: the three-bar bed's 1.5 mm slit stops at "
+                                   "2.0 layers' worth, the Ø40's 3.0 mm slot is at 22 and still pouring at 0.4 s (90 over a stroke)",
+    "powder-layer-quality-by-spreader.png": "share of the plate covered after one pass at a 40 µm gap, with packing, by spreader",
     "powder-load-and-dose-by-bed.png": "smallest powder load and dose per stroke for each bed",
     "thermal-heater-power-by-bed.png": "heater power to hold 200 °C against the heaters' rating, for each bed",
     "thermal-plate-rise-vs-laser-heat.png": "how hot the plate runs against the laser heat it absorbs, for each bed",
     "thermal-t3-build-time-by-laser.png": "three-bar build time by laser, with and without the dwell that holds the plate within 10 K",
+    "thermal-plate-over-build.png": "plate temperature layer by layer with no dwell, on both beds, at 30 and 60 % absorbed",
     "thermal-window-focus-shift.png": "focus shift from window heating against laser power, for the box, the cube and the three-bar bed",
     "struct-f1-machined-vs-flat.png": "first natural frequency with the machined and the flat-cut head mount",
     "struct-f1-joint-range.png": "first natural frequency over the range of bolted-joint stiffness",
-    "struct-f1-vs-head-load.png": "first natural frequency against the mass each laser adds at the head",
+    "struct-f1-vs-head-load.png": "first natural frequency against the mass each laser adds at the head, with the scan head "
+                                  "and lens alone and with all of the head's parts",
     "struct-gusset-fix.png": "what PR 364's gusset fix changes on the head mount",
     "struct-spot-shift-vs-fiber-pull.png": "spot shift at the bed against the pull of the fiber",
-    "struct-convergence.png": "mesh check of the first natural frequency",
+    "struct-convergence.png": "mesh check of the first natural frequency and the spot shift, for six cases",
+    "struct-tnut-joint-range.png": "first natural frequency and lens drop with the flat-stacked mount's slot-and-nut joints from "
+                                   "loose to rigid",
     "gas-bed-shear-vs-pickup.png": "gas shear on the powder for each bed against the band where powder starts to lift",
     "gas-mesh-check-sheet-speed.png": "gas speed over the bed on each mesh",
     "gas-spatter-alsi10mg-d40.png": "where AlSi10Mg spatter lands on the Ø40 bed, by droplet size, with the gas off and on",

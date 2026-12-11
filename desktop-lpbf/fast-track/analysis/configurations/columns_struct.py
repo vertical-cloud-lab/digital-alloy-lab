@@ -39,7 +39,7 @@ def mesh_check(row):
     """The finest mesh check on g3 as drawn, bolted (middle): the change of mode 1 from h 12 mm to the finest size run."""
     best = None
     for r in C._RECS or []:
-        if r.get("area") == A and r.get("config") == "FT-1-machined":
+        if r.get("area") == A and r.get("config") == ("FT-1-flat" if row["config_id"] == "FT-1-flat" else "FT-1-machined"):
             m = re.fullmatch(r"mesh_check(_jmin)?_f1_change_pct_h12_to_h(\d+(?:\.\d+)?)", str(r.get("metric")))
             if m:
                 rank = (1 if m.group(1) else 0, -float(m.group(2)))   # the series without spurious touches first, then the finest

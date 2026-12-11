@@ -1,14 +1,15 @@
 ## 8. Convergence checks, meshes and seeds
 
 The request asks for a convergence check on every finite-element and CFD case reported. Each line below compares one
-quantity on two meshes of the same case; the change is the finer mesh's value against the coarser one's.
+quantity on two meshes of the same case (or, where marked, at two time steps on one mesh); the change is the finer
+one's value against the coarser one's.
 
 {{convergence_table}}
 
 **Meshes.**
 
 - **Structure:** second-order tetrahedra (C3D10) from gmsh with one largest element size across the frame: 12 mm for
-  the reported values, finer for the checks above. CalculiX's direct solver, and ARPACK for the modes. The joints are
+  the reported values, and 16, 9 and 7 mm for the checks above. CalculiX's direct solver, and ARPACK for the modes. The joints are
   springs, so the mesh does not set their stiffness.
 - **Thermal:** the repo's own finite-element code (`analysis/fea/ft_thermal.py`) on linear tetrahedra from gmsh. Each
   body is meshed on its own and the bodies are joined by surface couplings. The mesh scale is 1.3 for the transient

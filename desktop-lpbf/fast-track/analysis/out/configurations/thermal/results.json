@@ -1,6 +1,154 @@
 {
  "records": [
   {
+   "config": "FT-0",
+   "metric": "heater_power_held_200C",
+   "value": 56.72,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "plate 10.8 W + block 46.0 W to hold the substrate top center and the block TC at 200 °C; argon on, box air 39 °C; 37611 nodes, mesh scale 1"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_power_held_200C_case",
+   "value": 62.06,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "plate 11.6 + block 50.4 W; box air 25 °C",
+   "case": "gason_25C"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_power_held_200C_case",
+   "value": 56.72,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "plate 10.8 + block 46.0 W; box air 39 °C",
+   "case": "gason_fan"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_power_held_200C_case",
+   "value": 58.35,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "plate 10.0 + block 48.4 W; box air 25 °C",
+   "case": "gasoff_25C"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_power_held_200C_case",
+   "value": 53.26,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "plate 9.2 + block 44.1 W; box air 39 °C",
+   "case": "gasoff_fan"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_power_idle_200C",
+   "value": 53.26,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "argon off (idle purge), fan on"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_supply_full_power",
+   "value": 300.0,
+   "unit": "W",
+   "status": "from repo",
+   "source": "analysis/fea/ft_thermal.py:BED_SPEC",
+   "note": "2 x 50 W plate + 4 x 50 W block cartridges, 24 V"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_supply_current_24V",
+   "value": 12.5,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/thermal_table.py",
+   "note": "full power of every cartridge at 24 V"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_supply_over_held",
+   "value": 5.29,
+   "unit": "x",
+   "status": "hand calculation",
+   "source": "analysis/configurations/thermal_table.py",
+   "note": "full cartridge power over the power held at 200 °C (gason_fan)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "plate_mean_temperature",
+   "value": 201.6,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "substrate and heater plate, volume mean (gason_fan)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "plate_tc_reading",
+   "value": 201.7,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "what the plate thermocouple reads with the substrate top center at 200 °C (the plate loop's set point)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "block_mean_temperature",
+   "value": 197.5,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "gason_fan"
+  },
+  {
+   "config": "FT-0",
+   "metric": "block_spread",
+   "value": 6.4,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "194.7-201.1 °C (gason_fan)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "build_area_spread",
+   "value": 0.23,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "substrate top over the Ø30 build area"
+  },
+  {
+   "config": "FT-0",
+   "metric": "deck_mean",
+   "value": 35.9,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "deck, mean (gason_fan)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_heat_to_box_air",
+   "value": 52.44,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft0",
+   "note": "of the heater power, what the box air and walls take inside, the argon's share excluded (gason_fan)"
+  },
+  {
    "config": "FT-1-d40",
    "metric": "heater_power_held_200C",
    "value": 56.73,
@@ -59279,16 +59427,80 @@
   },
   {
    "check": "warmup_d40",
-   "status": "not run",
-   "cases": [
-    "warmup_d40"
+   "status": "run",
+   "rows": [
+    {
+     "case": "warmup_d40",
+     "mesh_scale": 1.3,
+     "nodes": 36748,
+     "variant": "6x50",
+     "dt_s": 2.0,
+     "t_sub_199_min": 6.4,
+     "t_block_199_min": 9.533,
+     "sub_overshoot_K": 1.4,
+     "block_at_600s_C": 199.17
+    },
+    {
+     "case": "conv_warmup_d40_1.0",
+     "mesh_scale": 1.0,
+     "nodes": 56120,
+     "variant": "6x50",
+     "dt_s": 2.0,
+     "t_sub_199_min": 6.4,
+     "t_block_199_min": 9.533,
+     "sub_overshoot_K": 1.38,
+     "block_at_600s_C": 199.17
+    },
+    {
+     "case": "conv_warmup_d40_dt1",
+     "mesh_scale": 1.3,
+     "nodes": 36748,
+     "variant": "6x50",
+     "dt_s": 1.0,
+     "t_sub_199_min": 6.383,
+     "t_block_199_min": 9.517,
+     "sub_overshoot_K": 1.43,
+     "block_at_600s_C": 199.17
+    }
    ]
   },
   {
    "check": "warmup_t3",
-   "status": "not run",
-   "cases": [
-    "warmup_t3"
+   "status": "run",
+   "rows": [
+    {
+     "case": "warmup_t3",
+     "mesh_scale": 1.3,
+     "nodes": 51842,
+     "variant": "8x50",
+     "dt_s": 2.0,
+     "t_sub_199_min": 8.867,
+     "t_block_199_min": 15.1,
+     "sub_overshoot_K": 1.22,
+     "block_at_600s_C": 197.44
+    },
+    {
+     "case": "conv_warmup_t3_1.0",
+     "mesh_scale": 1.0,
+     "nodes": 78897,
+     "variant": "8x50",
+     "dt_s": 2.0,
+     "t_sub_199_min": 8.833,
+     "t_block_199_min": 14.93,
+     "sub_overshoot_K": 1.28,
+     "block_at_600s_C": 197.47
+    },
+    {
+     "case": "conv_warmup_t3_dt1",
+     "mesh_scale": 1.3,
+     "nodes": 51842,
+     "variant": "8x50",
+     "dt_s": 1.0,
+     "t_sub_199_min": 8.85,
+     "t_block_199_min": 15.03,
+     "sub_overshoot_K": 1.26,
+     "block_at_600s_C": 197.44
+    }
    ]
   },
   {
@@ -59354,38 +59566,133 @@
   },
   {
    "check": "laser_t3",
-   "status": "not run",
-   "cases": [
-    "laser_t3"
+   "status": "run",
+   "rows": [
+    {
+     "case": "laser_t3",
+     "mesh_scale": 1.3,
+     "nodes": 51842,
+     "rise_K_at_W": {
+      "10": 0.93,
+      "20": 1.76,
+      "30": 2.6,
+      "38": 6.26,
+      "46": 10.27,
+      "55": 14.78,
+      "62.6": 18.59,
+      "75": 24.79,
+      "90": 32.29,
+      "105": 39.77,
+      "125.2": 60.71,
+      "150": 98.58,
+      "180": 142.1,
+      "210": 183.2,
+      "240": 222.2
+     },
+     "Q_block_W_at_W": {
+      "10": 77.32,
+      "20": 77.285,
+      "30": 77.25,
+      "38": 70.673,
+      "46": 63.32,
+      "55": 55.054,
+      "62.6": 48.079,
+      "75": 36.709,
+      "90": 22.973,
+      "105": 9.257,
+      "125.2": 0.0,
+      "150": 0.0,
+      "180": 0.0,
+      "210": 0.0,
+      "240": 0.0
+     }
+    },
+    {
+     "case": "conv_laser_t3_1.0",
+     "mesh_scale": 1.0,
+     "nodes": 78897,
+     "rise_K_at_W": {
+      "46": 10.27,
+      "62.6": 18.63,
+      "125.2": 60.88
+     },
+     "Q_block_W_at_W": {
+      "46": 63.285,
+      "62.6": 48.056,
+      "125.2": 0.0
+     }
+    }
    ]
   },
   {
    "check": "lasertr_d40",
-   "status": "not run",
-   "cases": [
-    "lasertr_d40"
+   "status": "run",
+   "rows": [
+    {
+     "case": "lasertr_d40",
+     "mesh_scale": 1.3,
+     "nodes": 36748,
+     "set_A0.3_rise_last_K": 40.64,
+     "set_A0.3_swing_K": 10.67,
+     "dt_s": 0.5,
+     "set_A0.6_rise_last_K": 96.09,
+     "set_A0.6_swing_K": 21.31
+    },
+    {
+     "case": "conv_lasertr_d40_1.0",
+     "mesh_scale": 1.0,
+     "nodes": 56120,
+     "set_A0.6_rise_last_K": 95.8,
+     "set_A0.6_swing_K": 20.55,
+     "dt_s": 0.5
+    }
    ]
   },
   {
    "check": "lasertr_t3",
-   "status": "not run",
-   "cases": [
-    "lasertr_t3"
+   "status": "run",
+   "rows": [
+    {
+     "case": "lasertr_t3",
+     "mesh_scale": 1.3,
+     "nodes": 51842,
+     "set_A0.3_rise_last_K": 18.86,
+     "set_A0.3_swing_K": 4.05,
+     "dt_s": 1.0,
+     "set_A0.6_rise_last_K": 52.86,
+     "set_A0.6_swing_K": 8.56
+    },
+    {
+     "case": "conv_lasertr_t3_1.0",
+     "mesh_scale": 1.0,
+     "nodes": 78897,
+     "set_A0.6_rise_last_K": 53.01,
+     "set_A0.6_swing_K": 8.6,
+     "dt_s": 1.0
+    }
    ]
   }
  ],
  "meta": {
   "fe_cases": [
    "conv_laser_d40_1.0",
+   "conv_laser_t3_1.0",
+   "conv_lasertr_d40_1.0",
+   "conv_lasertr_t3_1.0",
    "conv_steady_d40_0.7",
    "conv_steady_d40_1.3",
    "conv_steady_t3_0.8",
    "conv_steady_t3_1.3",
+   "conv_warmup_d40_1.0",
+   "conv_warmup_d40_dt1",
+   "conv_warmup_t3_1.0",
+   "conv_warmup_t3_dt1",
    "laser_d40",
    "laser_t3",
    "lasertr_d40",
    "lasertr_t3",
    "steady_d40",
+   "steady_ft0",
    "steady_ft1v",
    "steady_t3",
    "warmup_d40",
@@ -59395,7 +59702,7 @@
   "fe_model": {
    "model": "current",
    "ft_model": "fast-track/cad/ft_model.py",
-   "updated_utc": "2026-12-11 21:01:28"
+   "updated_utc": "2026-12-11 22:02:23"
   },
   "window_lens": true,
   "reference_builds": {

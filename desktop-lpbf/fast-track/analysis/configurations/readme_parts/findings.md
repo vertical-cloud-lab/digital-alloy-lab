@@ -18,7 +18,8 @@
    as stiff as the machined one (48.6 against 48.7 Hz), and PR 364's gusset fix costs nothing, so the flat route's
    saving of about 90 shop hours comes at no cost in stiffness. But with bolted joints the frame as drawn sits at 43.7
    to 54.7 Hz. Two more diagonals and stiff feet reach 62.0 Hz with the scan head and lens alone, and 55.4 Hz with
-   everything the mount really carries (10.37 kg), so no frame modeled clears 60 Hz with the full head (section 4).
+   everything the mount really carries (10.37 kg). With the full head, the one bolted frame over 60 Hz (61.5 Hz)
+   is that stiffer frame with its feet held as if fixed to a rigid bench (section 4).
 4. **Each bed has one open risk, and the cube adds one.** The Ø40 bed's hopper cannot run a build as drawn: in PR
    355's DEM its 3.0 mm slot keeps flowing after the vibrator stops and drops 90 layers' worth a stroke, where the
    three-bar hopper's 1.5 mm slit drops 2.0 (section 5). The three-bar bed's gas flow has the least margin against

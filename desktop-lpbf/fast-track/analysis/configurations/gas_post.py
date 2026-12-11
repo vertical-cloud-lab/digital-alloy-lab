@@ -289,10 +289,18 @@ def _conv_row(row, unit, got, finer_ok):
                 row[{"p": "observed_order", "gci_fine": "gci_fine_frac"}.get(kk, kk)] = float(f"{g[kk]:.4g}")
         row["richardson"] = gci_statement(g, r21, r32, unit)
     row["verdict"] = verdict(row, unit, finer_ok)
-    if row.get("kind") == "divergent":
-        row["verdict"] += "; NOT converged: the change grows with each refinement (no Richardson estimate)"
-    elif row.get("kind") == "monotone" and "gci_fine_frac" in row:
-        row["verdict"] += f"; GCI {100 * row['gci_fine_frac']:.2g} %"
+    small = row["verdict"].startswith("settled")
+    k = row.get("kind")
+    if k == "divergent":
+        row["verdict"] = (row["verdict"] + "; the small changes do not shrink, so no extrapolation") if small else \
+            ("NOT converged: " + row["verdict"].replace("within 10 %: use with care", "last change within 10 %") +
+             "; the change grows with each refinement, so no Richardson estimate")
+    elif k == "oscillatory":
+        row["verdict"] += "; it goes back and forth over the three meshes, so no extrapolation"
+    elif k == "monotone" and "gci_fine_frac" in row:
+        p_ = row.get("observed_order", 0)
+        row["verdict"] += (f"; GCI {100 * row['gci_fine_frac']:.2g} %" if p_ >= 1 else
+                           f"; observed order {p_:.2f} (expected 2): not in the asymptotic range, GCI {100 * row['gci_fine_frac']:.2g} % only nominal")
     return {kk: vv for kk, vv in row.items() if vv is not None}
 
 

@@ -13,17 +13,18 @@ as FT-1, so it carries FT-1-d40's records with a note; it was not run on its own
 
 ## What it shows
 
-- **The argon sheet over the Ø40 bed runs at about 2.5 to 2.6 m/s, 3 mm up, in both enclosures.** In the Saginaw box
-  the mean over the Ø30 build area is 2.37, 2.49 and 2.63 m/s on the coarse, medium and fine meshes (74,331, 256,478
-  and 475,156 cells). In FT-1V's 12 in. cube it is 2.33 and 2.49 m/s on the coarse and medium meshes (69,056 and
-  237,119 cells). The box and the cube differ by less than 0.01 m/s on the same mesh, so the enclosure does not
+- **The argon sheet over the Ø40 bed runs at about 2.5 to 2.6 m/s, 3 mm up, in both enclosures, but the meshes
+  do not yet agree on it.** In the Saginaw box the mean over the Ø30 build area is 2.37, 2.49 and 2.63 m/s on the
+  coarse, medium and fine meshes (74,331, 256,478 and 475,156 cells). In FT-1V's 12 in. cube it is 2.33, 2.49 and
+  2.56 m/s (69,056, 237,119 and 446,655 cells). The box and the cube differ by less than 0.01 m/s on the medium mesh
+  and by 0.06 m/s (2.5 %) on the fine one, less than the change between meshes, so the enclosure does not measurably
   change the sheet. The speed falls from about 2.7 m/s at the nozzle side to about 2.3 m/s at the collector side.
 - **The three-bar bed (FT-1T3, 86 L/min) runs faster: 2.91 m/s mean over the three blanks** on today's CAD (coarse
   mesh, 227,542 cells), with 91 % of the blanks' area at 2.5 m/s or more. The repo's study of the same nozzle fix
   gives 2.86, 2.86 and 2.85 m/s on its three meshes (218,598 to 1,484,313 cells).
 - **The shear at the powder is inside the band where loose 63 µm powder can start to lift on every bed.** The band
   runs from 0.0525 Pa (Shao and Lu, cohesion 1.65e-4 N/m) to 0.1179 Pa (cohesion 5e-4 N/m). The peak on the Ø40 build
-  area is 0.064 Pa (box, fine mesh) to 0.070 Pa (cube, medium mesh): 120 to 134 % of the band's bottom and 55 to 60 %
+  area is 0.064 Pa (box) and 0.067 Pa (cube), both on the fine mesh: 123 and 128 % of the band's bottom, 55 and 57 %
   of its top. On the three-bar bed the repo's fine mesh gives 0.106 Pa (202 % of the bottom, 90 % of the top), and
   today's coarse T3 case gives 0.122 Pa, 104 % of the top, over 0.4 % of the blanks' area.
 - **The gas carries most spatter off and cuts what falls back on the part by a factor of 10 or more.** With droplets
@@ -31,14 +32,14 @@ as FT-1, so it carries FT-1-d40's records with a note; it was not run on its own
   AlSi10Mg, 3.3 % land back on the build area against 52 % in still argon, and 71 % reach the outlet side; 316L,
   3.0 % against 37 %, and 57 % reach the outlet side. Droplets of 60 µm and less are almost all carried off; at
   100 and 150 µm about a third fly up out of the sheet and end on the walls and roof, and 9 % (AlSi10Mg) to 19 %
-  (316L) of them reach the cover slide, mostly from launches at 3 and 10 m/s. The cube gives the same shares within
-  1 point. On the three-bar bed (coarse mesh) 6.2 % of AlSi10Mg and 6.0 % of 316L land back on the blanks, against
+  (316L) of them reach the cover slide, mostly from launches at 3 and 10 m/s. The cube (fine mesh) gives the same
+  shares within 2 points: 2.6 % (AlSi10Mg) and 2.7 % (316L) back on the build area, 74 % and 58 % to the outlet side. On the three-bar bed (coarse mesh) 6.2 % of AlSi10Mg and 6.0 % of 316L land back on the blanks, against
   59 % and 42 % in still argon.
 - **The largest size that the gas clears (under 5 % back on the build area for it and every smaller size)** is
   100 µm for AlSi10Mg in the box and the cube, and 30 µm for 316L in the box (its 60 µm droplets leave 6.7 % on the
   build area on the medium mesh) but 100 µm in the cube. On the three-bar bed it is 60 µm (AlSi10Mg) and 30 µm (316L).
 - **Fume tracers released 0.5 to 3 mm over the build area reach the collector on the first pass:** 94 % (box,
-  medium), 100 % (box, fine), 96 % (cube, medium) and 86 % (three-bar bed, today's coarse case); none escapes into
+  medium), 100 % (box, fine), 96 % (cube, medium), 98 % (cube, fine) and 86 % (three-bar bed, today's coarse case); none escapes into
   the box on the Ø40 bed, 0.3 % on the three-bar bed.
 
 ![](../plots/gas-mesh-check-sheet-speed.png)
@@ -81,6 +82,7 @@ as FT-1, so it carries FT-1-d40's records with a note; it was not run on its own
 | Box, fine | 475,156 | 68.1 | 7.84 (74 faces) | 1 (skewness) | 2.97 | 600 | 2,049 |
 | Cube, coarse | 69,056 | 72.0 | 5.42 (33 faces) | 1 (skewness) | 2.85 | 600 | 266 |
 | Cube, medium | 237,119 | 65.0 | 5.52 (7 faces) | 1 (skewness) | 2.84 | 600 | 930 |
+| Cube, fine | 446,655 | 65.0 | 6.29 (11 faces) | 1 (skewness) | 2.94 | 600 | 1,699 |
 | T3, coarse | 227,542 | 65.0 | 8.40 (6 faces) | 2 (skewness; 90 incorrectly oriented face pyramids) | 2.86 | 800, fields averaged over the last 300 | 1,409 |
 
 - **Iterations and run convergence.** Each Ø40 case ran 600 iterations, each finer mesh started from the coarser
@@ -116,19 +118,44 @@ care"), or not settled.
 | Ø40, Saginaw box | Fume caught (%) | 87.9 | 94.4 | 100.0 | +5.6 points | not settled |
 | Ø40, Saginaw box | AlSi10Mg spatter back on the build area (%) | 1.81 | 3.29 | 3.26 | -0.03 points | settled |
 | Ø40, Saginaw box | 316L spatter back on the build area (%) | 2.22 | 3.23 | 2.99 | -0.24 points | settled |
-| Ø40, 12 in. cube | Mean sheet speed, 3 mm (m/s) | 2.329 | 2.486 | running | +6.3 % | within 10 % |
-| Ø40, 12 in. cube | Peak bed shear (Pa) | 0.0659 | 0.0701 | running | +6.1 % | within 10 % |
-| Ø40, 12 in. cube | Fume caught (%) | 96.0 | 96.2 | running | +0.1 points | settled |
+| Ø40, 12 in. cube | Mean sheet speed, 3 mm (m/s) | 2.329 | 2.486 | 2.565 | +3.1 % | within 5 %; monotone but order 0.62, GCI 26 % |
+| Ø40, 12 in. cube | Peak bed shear (Pa) | 0.0659 | 0.0701 | 0.0674 | -4.0 % | within 5 %; up then down, no extrapolation |
+| Ø40, 12 in. cube | Fume caught (%) | 96.0 | 96.2 | 98.0 | +1.8 points | settled within 3 points |
+| Ø40, 12 in. cube | AlSi10Mg spatter back on the build area (%) | 2.74 | 2.76 | 2.61 | -0.15 points | settled |
+| Ø40, 12 in. cube | 316L spatter back on the build area (%) | 2.78 | 2.86 | 2.71 | -0.15 points | settled |
 | T3, repo's fix study | Mean sheet speed over the blanks (m/s) | 2.864 | 2.861 | 2.849 | -0.4 % | settled (repo) |
 | T3, repo's fix study | Peak shear over the blanks (Pa) | 0.1043 | 0.1035 | 0.1059 | +2.3 % | within 5 % (repo) |
 | T3, today's CAD | Mean sheet speed over the blanks (m/s) | 2.907 | | | +1.5 % against the repo's coarse | one mesh only |
 | T3, today's CAD | Peak shear over the blanks (Pa) | 0.1222 | | | +17 % against the repo's coarse | one mesh only |
 
-Plain verdict. **The Ø40 box is not mesh-converged:** the sheet speed rises by about 5 % and the peak shear falls by
-about 8 % at each refinement, with no sign of slowing, so the fine mesh's 2.63 m/s and 0.064 Pa carry an uncertainty
-of at least that size, and a finer mesh (or a refinement of the sheet only) is needed before quoting better than
-plus or minus 5 %. The repo's single-mesh 2.50 m/s for the box sat on the medium mesh. **The cube** has two meshes so
-far, with the same coarse-to-medium change as the box; its fine mesh is running. **The three-bar bed's** mesh check is
+**Richardson extrapolation and GCI (Celik et al. 2008)** on the three finest meshes, with refinement ratios 1.25
+(medium to fine) and 1.6 (coarse to medium):
+
+- Box, sheet speed: not in the asymptotic range. The change from medium to fine (+0.138 m/s) is larger than from
+  coarse to medium (+0.119 m/s) although the refinement step is smaller, so no observed order, extrapolated value or
+  GCI can be given.
+- Box, peak shear: the same (-0.0061 Pa against -0.0050 Pa); no estimate.
+- Cube, sheet speed: monotone, with an observed order of 0.62 (the schemes are second order), an extrapolated value
+  of 3.1 m/s and a GCI of 26 % on the fine mesh (1.90 to 3.23 m/s). An order this far below 2 means the meshes are
+  not in the asymptotic range either, so the extrapolation is not a usable estimate; it is given only as the
+  method's output.
+- Cube, peak shear: oscillatory (up from coarse to medium, down from medium to fine), spread 0.0043 Pa; no
+  extrapolation.
+
+Why the meshes are not in the asymptotic range: every refinement level scales with the background cell, and the
+4 mm high sheet sits in the level-3 zone, whose cells are 0.81, 0.50 and 0.40 mm high on the coarse, medium and fine
+meshes. That puts only 5, 8 and 10 cells across the slot's height, and the sheet's speed 3 mm up depends on how fast
+the jet spreads, which numerical diffusion on so few cells controls. The bed's prism layers also thin with the mesh
+(0.71, 0.51 and 0.42 mm in the box), which moves the first cell's wall distance and so the wall function's
+regime, and with it the peak shear.
+
+Plain verdict. **Neither Ø40 case is mesh-converged for the sheet speed or the peak shear.** The box's sheet speed
+rises by about 5 % and its peak shear falls by about 8 % at each refinement, with no sign of slowing. The cube's
+sheet speed rises by 6.3 % and then 3.1 %, and its peak shear moves by 6 % and then -4 %. So the fine meshes'
+2.63 and 2.56 m/s, and 0.064 and 0.067 Pa, carry an uncertainty of at least 5 %, and probably more. The repo's
+single-mesh 2.50 m/s for the box came from the medium mesh. Both enclosures now quote their fine mesh as the
+headline, so the box and the cube are compared on the same mesh level. A fourth, finer box mesh (x 0.63) is running
+to see whether the change starts to shrink. **The three-bar bed's** mesh check is
 the repo's three-mesh study of the same fix, which settles within 2 % for the sheet speed and 5 % for the peak shear;
 today's CAD was run on its coarse mesh only, so it is not in `convergence.csv`. The spatter tracker itself was
 checked on the box's medium field: halving the path step (0.4, 0.2, 0.1 mm) changes no share by more than 0.1 point,
@@ -136,7 +163,7 @@ and 96, 200 or 400 launches per group change the shares by at most 0.8 point.
 
 ## Limits
 
-- Re-run today: the Ø40 bed in the box (three meshes) and in the cube (two meshes, the fine one running), the
+- Re-run today: the Ø40 bed in the box (three meshes, a fourth running) and in the cube (three meshes), the
   three-bar bed on the coarse mesh, and all spatter. Copied from `analysis/out/cfd/`: the three-bar bed's
   mesh study and its headline numbers (`ft1t3.json`, fine mesh of the fix), which the table still quotes because
   today's T3 case is coarse only.

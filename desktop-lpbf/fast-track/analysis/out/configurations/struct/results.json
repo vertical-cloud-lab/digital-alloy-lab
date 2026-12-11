@@ -1207,6 +1207,24 @@
    "note": "g4b frame, middle, brace ends stiffened, feet on bolted plates; 12 mm C3D10"
   },
   {
+   "config": "FT-1-flat",
+   "metric": "gantry_f1_far_plate_half_inch",
+   "value": 48.28,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; the far-side plate MK-09f in 1/2 in. instead of 3/8 in."
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "gantry_f1_g4b_far_plate_half_inch",
+   "value": 61.39,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b frame (g3 + lower front and back portal diagonals), bolted joints, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet on thick plates (100 kN m/rad, 100 kN/mm); the far-side plate MK-09f in 1/2 in. instead of 3/8 in."
+  },
+  {
    "config": "FT-1-machined",
    "metric": "gantry_f1_no_gussets",
    "value": 48.94,
@@ -1505,6 +1523,33 @@
   },
   {
    "config": "FT-1-flat",
+   "metric": "gantry_f1_tnut_joints_1e3",
+   "value": 49.52,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 bolted (middle), flat MK-09 split: flange plate, top flange and each gusset meshed apart and joined by one spring set per interface (1 N m/rad, 10 N/mm (a probe, 1,000 times softer) per T-nut-slot joint); compare with the 'rigid' row of the same split model, not with the bonded mount"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "spot_shift_gravity_tnut_joints_1e3",
+   "value": 8.05,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 bolted (middle), flat MK-09 split, T-nut-slot joints 1 N m/rad, 10 N/mm (a probe, 1,000 times softer)"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "lens_tilt_gravity_tnut_joints_1e3",
+   "value": 20.15,
+   "unit": "urad",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 bolted (middle), flat MK-09 split, T-nut-slot joints 1 N m/rad, 10 N/mm (a probe, 1,000 times softer)"
+  },
+  {
+   "config": "FT-1-flat",
    "metric": "gantry_f1_g4b_tnut_joints_rigid",
    "value": 62.92,
    "unit": "Hz",
@@ -1757,39 +1802,75 @@
   },
   {
    "config": "FT-1-machined",
+   "metric": "mesh_check_jmin_f1_change_pct_h12_to_h7",
+   "value": -0.386,
+   "unit": "%",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 as drawn, bolted (middle), touches under 10 nodes left out: f1 at h 12 mm (97742 nodes) 48.745, at h 7 mm (264007 nodes) 48.557; sizes run: 16, 12, 9, 7 mm"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "mesh_check_jmin_lens_sag_um_change_pct_h12_to_h7",
+   "value": 0.481,
+   "unit": "%",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 as drawn, bolted (middle), touches under 10 nodes left out: lens_sag_um at h 12 mm (97742 nodes) 10.527, at h 7 mm (264007 nodes) 10.577; sizes run: 16, 12, 9, 7 mm"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "mesh_check_jmin_spot_gravity_um_change_pct_h12_to_h7",
+   "value": 3.441,
+   "unit": "%",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 as drawn, bolted (middle), touches under 10 nodes left out: spot_gravity_um at h 12 mm (97742 nodes) 9.060, at h 7 mm (264007 nodes) 9.372; sizes run: 16, 12, 9, 7 mm"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "mesh_check_jmin_pull_across_max_change_pct_h12_to_h7",
+   "value": -0.409,
+   "unit": "%",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 as drawn, bolted (middle), touches under 10 nodes left out: pull_across_max at h 12 mm (97742 nodes) 0.712, at h 7 mm (264007 nodes) 0.709; sizes run: 16, 12, 9, 7 mm"
+  },
+  {
+   "config": "FT-1-flat",
    "metric": "mesh_check_jmin_f1_change_pct_h12_to_h9",
-   "value": -0.006,
+   "value": -0.016,
    "unit": "%",
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
-   "note": "g3 as drawn, bolted (middle), touches under 10 nodes left out: f1 at h 12 mm (97742 nodes) 48.745, at h 9 mm (162269 nodes) 48.742; sizes run: 16, 12, 9 mm"
+   "note": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out: f1 at h 12 mm (96715 nodes) 48.647, at h 9 mm (159524 nodes) 48.639; sizes run: 16, 12, 9 mm"
   },
   {
-   "config": "FT-1-machined",
+   "config": "FT-1-flat",
    "metric": "mesh_check_jmin_lens_sag_um_change_pct_h12_to_h9",
-   "value": 0.219,
+   "value": 0.396,
    "unit": "%",
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
-   "note": "g3 as drawn, bolted (middle), touches under 10 nodes left out: lens_sag_um at h 12 mm (97742 nodes) 10.527, at h 9 mm (162269 nodes) 10.550; sizes run: 16, 12, 9 mm"
+   "note": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out: lens_sag_um at h 12 mm (96715 nodes) 10.455, at h 9 mm (159524 nodes) 10.496; sizes run: 16, 12, 9 mm"
   },
   {
-   "config": "FT-1-machined",
+   "config": "FT-1-flat",
    "metric": "mesh_check_jmin_spot_gravity_um_change_pct_h12_to_h9",
-   "value": 2.711,
+   "value": 0.679,
    "unit": "%",
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
-   "note": "g3 as drawn, bolted (middle), touches under 10 nodes left out: spot_gravity_um at h 12 mm (97742 nodes) 9.060, at h 9 mm (162269 nodes) 9.306; sizes run: 16, 12, 9 mm"
+   "note": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out: spot_gravity_um at h 12 mm (96715 nodes) 9.866, at h 9 mm (159524 nodes) 9.934; sizes run: 16, 12, 9 mm"
   },
   {
-   "config": "FT-1-machined",
+   "config": "FT-1-flat",
    "metric": "mesh_check_jmin_pull_across_max_change_pct_h12_to_h9",
-   "value": -1.306,
+   "value": -0.96,
    "unit": "%",
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
-   "note": "g3 as drawn, bolted (middle), touches under 10 nodes left out: pull_across_max at h 12 mm (97742 nodes) 0.712, at h 9 mm (162269 nodes) 0.703; sizes run: 16, 12, 9 mm"
+   "note": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out: pull_across_max at h 12 mm (96715 nodes) 0.707, at h 9 mm (159524 nodes) 0.700; sizes run: 16, 12, 9 mm"
   },
   {
    "config": "FT-1-machined",
@@ -1804,6 +1885,69 @@
    "config": "FT-1-machined",
    "metric": "gantry_f1_g4b_full_head",
    "value": 55.43,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b frame, middle, brace ends stiffened, feet on thick plates; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_joints_stiffend_full_head",
+   "value": 48.48,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_joints_rigid_full_head",
+   "value": 57.66,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, rigid springs (the joint model's stiff end), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_g4b_joints_stiffend_full_head",
+   "value": 59.96,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b frame, single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_g4b_joints_br_full_head",
+   "value": 61.49,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b frame, middle, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_g4b_joints_rigid_full_head",
+   "value": 74.71,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b frame, rigid springs (the joint model's stiff end), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "gantry_f1_full_head",
+   "value": 43.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "gantry_f1_g4b_full_head",
+   "value": 55.29,
    "unit": "Hz",
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
@@ -2404,6 +2548,51 @@
    "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g4b frame, middle, brace ends stiffened, feet on thick plates; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
   },
   {
+   "config": "FT-0",
+   "metric": "gantry_f1_joints_stiffend_full_head",
+   "value": 48.48,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1_joints_rigid_full_head",
+   "value": 57.66,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, rigid springs (the joint model's stiff end), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1_g4b_joints_stiffend_full_head",
+   "value": 59.96,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g4b frame, single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1_g4b_joints_br_full_head",
+   "value": 61.49,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g4b frame, middle, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1_g4b_joints_rigid_full_head",
+   "value": 74.71,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g4b frame, rigid springs (the joint model's stiff end), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
    "config": "FT-1-d40",
    "metric": "gantry_f1",
    "value": 48.74,
@@ -2996,6 +3185,51 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g4b frame, middle, brace ends stiffened, feet on thick plates; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_joints_stiffend_full_head",
+   "value": 48.48,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_joints_rigid_full_head",
+   "value": 57.66,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, rigid springs (the joint model's stiff end), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_g4b_joints_stiffend_full_head",
+   "value": 59.96,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g4b frame, single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_g4b_joints_br_full_head",
+   "value": 61.49,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g4b frame, middle, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_g4b_joints_rigid_full_head",
+   "value": 74.71,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g4b frame, rigid springs (the joint model's stiff end), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
   },
   {
    "config": "FT-1T3",
@@ -3592,6 +3826,51 @@
    "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g4b frame, middle, brace ends stiffened, feet on thick plates; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
   },
   {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_joints_stiffend_full_head",
+   "value": 48.48,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_joints_rigid_full_head",
+   "value": 57.66,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, rigid springs (the joint model's stiff end), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_g4b_joints_stiffend_full_head",
+   "value": 59.96,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g4b frame, single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_g4b_joints_br_full_head",
+   "value": 61.49,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g4b frame, middle, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_g4b_joints_rigid_full_head",
+   "value": 74.71,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g4b frame, rigid springs (the joint model's stiff end), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
    "config": "FT-1V",
    "metric": "gantry_f1",
    "value": 48.74,
@@ -3932,6 +4211,24 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f1_joints_stiffend_full_head",
+   "value": 48.48,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f1_joints_rigid_full_head",
+   "value": 57.66,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, rigid springs (the joint model's stiff end), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
   },
   {
    "config": "L1",
@@ -7544,7 +7841,7 @@
    "change_pct": 0.24,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7556,7 +7853,7 @@
    "change_pct": 0.22,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7568,7 +7865,7 @@
    "change_pct": 0.46,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7580,7 +7877,7 @@
    "change_pct": -1.32,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7592,7 +7889,7 @@
    "change_pct": -3.54,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7604,7 +7901,7 @@
    "change_pct": -3.04,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7616,7 +7913,7 @@
    "change_pct": 1.92,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7628,7 +7925,7 @@
    "change_pct": 0.95,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7640,7 +7937,7 @@
    "change_pct": 0.18,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7652,7 +7949,7 @@
    "change_pct": -3.29,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7664,7 +7961,7 @@
    "change_pct": 7.82,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
   },
   {
    "case": "g3 as drawn, bolted joints (middle)",
@@ -7676,7 +7973,7 @@
    "change_pct": 5.05,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
+   "note": "CalculiX 2.21, C3D10; every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7688,7 +7985,7 @@
    "change_pct": 0.24,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7700,7 +7997,7 @@
    "change_pct": 0.22,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7712,7 +8009,7 @@
    "change_pct": 0.46,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7724,7 +8021,7 @@
    "change_pct": -1.32,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7736,7 +8033,7 @@
    "change_pct": -3.54,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7748,7 +8045,7 @@
    "change_pct": -3.04,
    "coarse_nodes": 69759,
    "fine_nodes": 97742,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7760,7 +8057,7 @@
    "change_pct": -0.01,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7772,7 +8069,7 @@
    "change_pct": 0.32,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7784,7 +8081,7 @@
    "change_pct": -0.2,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7796,7 +8093,7 @@
    "change_pct": 0.22,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7808,7 +8105,7 @@
    "change_pct": 2.71,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
   },
   {
    "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
@@ -7820,7 +8117,607 @@
    "change_pct": 2.08,
    "coarse_nodes": 97742,
    "fine_nodes": 162269,
-   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
+  },
+  {
+   "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
+   "metric": "f1_Hz",
+   "coarse_h_mm": 9,
+   "fine_h_mm": 7,
+   "coarse": 48.742,
+   "fine": 48.557,
+   "change_pct": -0.38,
+   "coarse_nodes": 162269,
+   "fine_nodes": 264007,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1"
+  },
+  {
+   "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
+   "metric": "f2_Hz",
+   "coarse_h_mm": 9,
+   "fine_h_mm": 7,
+   "coarse": 69.226,
+   "fine": 69.011,
+   "change_pct": -0.31,
+   "coarse_nodes": 162269,
+   "fine_nodes": 264007,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2"
+  },
+  {
+   "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
+   "metric": "f3_Hz",
+   "coarse_h_mm": 9,
+   "fine_h_mm": 7,
+   "coarse": 128.43,
+   "fine": 128.021,
+   "change_pct": -0.32,
+   "coarse_nodes": 162269,
+   "fine_nodes": 264007,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3"
+  },
+  {
+   "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
+   "metric": "lens_sag_um",
+   "coarse_h_mm": 9,
+   "fine_h_mm": 7,
+   "coarse": 10.55,
+   "fine": 10.577,
+   "change_pct": 0.26,
+   "coarse_nodes": 162269,
+   "fine_nodes": 264007,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity"
+  },
+  {
+   "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
+   "metric": "spot_gravity_um",
+   "coarse_h_mm": 9,
+   "fine_h_mm": 7,
+   "coarse": 9.306,
+   "fine": 9.372,
+   "change_pct": 0.71,
+   "coarse_nodes": 162269,
+   "fine_nodes": 264007,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
+  },
+  {
+   "case": "g3 as drawn, bolted (middle), touches under 10 nodes left out",
+   "metric": "lens_tilt_urad",
+   "coarse_h_mm": 9,
+   "fine_h_mm": 7,
+   "coarse": 24.061,
+   "fine": 24.035,
+   "change_pct": -0.11,
+   "coarse_nodes": 162269,
+   "fine_nodes": 264007,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "f1_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 48.533,
+   "fine": 48.647,
+   "change_pct": 0.23,
+   "coarse_nodes": 68684,
+   "fine_nodes": 96715,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; mode 1"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "f2_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 69.166,
+   "fine": 69.296,
+   "change_pct": 0.19,
+   "coarse_nodes": 68684,
+   "fine_nodes": 96715,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; mode 2"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "f3_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 128.798,
+   "fine": 129.116,
+   "change_pct": 0.25,
+   "coarse_nodes": 68684,
+   "fine_nodes": 96715,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; mode 3"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "lens_sag_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 10.57,
+   "fine": 10.455,
+   "change_pct": -1.08,
+   "coarse_nodes": 68684,
+   "fine_nodes": 96715,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; lens drop under gravity"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "spot_gravity_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 10.274,
+   "fine": 9.866,
+   "change_pct": -3.97,
+   "coarse_nodes": 68684,
+   "fine_nodes": 96715,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "lens_tilt_urad",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 24.985,
+   "fine": 24.195,
+   "change_pct": -3.16,
+   "coarse_nodes": 68684,
+   "fine_nodes": 96715,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "f1_Hz",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 48.647,
+   "fine": 48.639,
+   "change_pct": -0.02,
+   "coarse_nodes": 96715,
+   "fine_nodes": 159524,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; mode 1"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "f2_Hz",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 69.296,
+   "fine": 69.38,
+   "change_pct": 0.12,
+   "coarse_nodes": 96715,
+   "fine_nodes": 159524,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; mode 2"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "f3_Hz",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 129.116,
+   "fine": 128.908,
+   "change_pct": -0.16,
+   "coarse_nodes": 96715,
+   "fine_nodes": 159524,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; mode 3"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "lens_sag_um",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 10.455,
+   "fine": 10.496,
+   "change_pct": 0.4,
+   "coarse_nodes": 96715,
+   "fine_nodes": 159524,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; lens drop under gravity"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "spot_gravity_um",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 9.866,
+   "fine": 9.934,
+   "change_pct": 0.68,
+   "coarse_nodes": 96715,
+   "fine_nodes": 159524,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity"
+  },
+  {
+   "case": "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out",
+   "metric": "lens_tilt_urad",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 24.195,
+   "fine": 24.419,
+   "change_pct": 0.92,
+   "coarse_nodes": 96715,
+   "fine_nodes": 159524,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, flat-stacked MK-09 with the gusset fix; every reported case uses h 12 mm; lens tilt under gravity"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "f1_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 62.309,
+   "fine": 62.008,
+   "change_pct": -0.48,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; mode 1"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "f2_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 70.407,
+   "fine": 70.692,
+   "change_pct": 0.4,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; mode 2"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "f3_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 130.295,
+   "fine": 130.489,
+   "change_pct": 0.15,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; mode 3"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "lens_sag_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 7.862,
+   "fine": 7.821,
+   "change_pct": -0.52,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; lens drop under gravity"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "spot_gravity_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 5.054,
+   "fine": 4.969,
+   "change_pct": -1.67,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; spot shift at the bed under gravity"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "lens_tilt_urad",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 18.009,
+   "fine": 17.71,
+   "change_pct": -1.66,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; lens tilt under gravity"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "f1_Hz",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 62.008,
+   "fine": 61.868,
+   "change_pct": -0.23,
+   "coarse_nodes": 111097,
+   "fine_nodes": 179504,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; mode 1"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "f2_Hz",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 70.692,
+   "fine": 70.705,
+   "change_pct": 0.02,
+   "coarse_nodes": 111097,
+   "fine_nodes": 179504,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; mode 2"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "f3_Hz",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 130.489,
+   "fine": 129.603,
+   "change_pct": -0.68,
+   "coarse_nodes": 111097,
+   "fine_nodes": 179504,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; mode 3"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "lens_sag_um",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 7.821,
+   "fine": 7.857,
+   "change_pct": 0.46,
+   "coarse_nodes": 111097,
+   "fine_nodes": 179504,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; lens drop under gravity"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "spot_gravity_um",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 4.969,
+   "fine": 4.866,
+   "change_pct": -2.08,
+   "coarse_nodes": 111097,
+   "fine_nodes": 179504,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; spot shift at the bed under gravity"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out",
+   "metric": "lens_tilt_urad",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": 17.71,
+   "fine": 17.808,
+   "change_pct": 0.55,
+   "coarse_nodes": 111097,
+   "fine_nodes": 179504,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09; every reported case uses h 12 mm; lens tilt under gravity"
+  },
+  {
+   "case": "g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "f1_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 42.955,
+   "fine": 43.12,
+   "change_pct": 0.38,
+   "coarse_nodes": 69759,
+   "fine_nodes": 97834,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; mode 1"
+  },
+  {
+   "case": "g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "f2_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 58.908,
+   "fine": 59.098,
+   "change_pct": 0.32,
+   "coarse_nodes": 69759,
+   "fine_nodes": 97834,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; mode 2"
+  },
+  {
+   "case": "g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "f3_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 115.174,
+   "fine": 116.323,
+   "change_pct": 1.0,
+   "coarse_nodes": 69759,
+   "fine_nodes": 97834,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; mode 3"
+  },
+  {
+   "case": "g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "lens_sag_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 15.269,
+   "fine": 15.036,
+   "change_pct": -1.53,
+   "coarse_nodes": 69759,
+   "fine_nodes": 97834,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; lens drop under gravity"
+  },
+  {
+   "case": "g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "spot_gravity_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 21.396,
+   "fine": 20.743,
+   "change_pct": -3.05,
+   "coarse_nodes": 69759,
+   "fine_nodes": 97834,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; spot shift at the bed under gravity"
+  },
+  {
+   "case": "g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "lens_tilt_urad",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 47.837,
+   "fine": 46.458,
+   "change_pct": -2.88,
+   "coarse_nodes": 69759,
+   "fine_nodes": 97834,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; lens tilt under gravity"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "f1_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 55.606,
+   "fine": 55.434,
+   "change_pct": -0.31,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; mode 1"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "f2_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 60.855,
+   "fine": 61.069,
+   "change_pct": 0.35,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; mode 2"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "f3_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 121.533,
+   "fine": 121.791,
+   "change_pct": 0.21,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; mode 3"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "lens_sag_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 11.107,
+   "fine": 11.026,
+   "change_pct": -0.73,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; lens drop under gravity"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "spot_gravity_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 10.903,
+   "fine": 10.642,
+   "change_pct": -2.4,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; spot shift at the bed under gravity"
+  },
+  {
+   "case": "g4b bolted (stiff brace ends, thick foot plates), full head 10.37 kg, touches under 10 nodes left out",
+   "metric": "lens_tilt_urad",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 35.325,
+   "fine": 34.619,
+   "change_pct": -2.0,
+   "coarse_nodes": 83022,
+   "fine_nodes": 111097,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g4b, machined MK-09, the full 10.37 kg head; lens drop and spot shift are its weight through the same size's compliance; every reported case uses h 12 mm; lens tilt under gravity"
+  },
+  {
+   "case": "g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out",
+   "metric": "f1_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 48.492,
+   "fine": 48.628,
+   "change_pct": 0.28,
+   "coarse_nodes": 69966,
+   "fine_nodes": 98137,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09 with three full gussets; every reported case uses h 12 mm; mode 1"
+  },
+  {
+   "case": "g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out",
+   "metric": "f2_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 68.622,
+   "fine": 68.796,
+   "change_pct": 0.25,
+   "coarse_nodes": 69966,
+   "fine_nodes": 98137,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09 with three full gussets; every reported case uses h 12 mm; mode 2"
+  },
+  {
+   "case": "g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out",
+   "metric": "f3_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 127.963,
+   "fine": 128.653,
+   "change_pct": 0.54,
+   "coarse_nodes": 69966,
+   "fine_nodes": 98137,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09 with three full gussets; every reported case uses h 12 mm; mode 3"
+  },
+  {
+   "case": "g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out",
+   "metric": "lens_sag_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 10.754,
+   "fine": 10.584,
+   "change_pct": -1.58,
+   "coarse_nodes": 69966,
+   "fine_nodes": 98137,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09 with three full gussets; every reported case uses h 12 mm; lens drop under gravity"
+  },
+  {
+   "case": "g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out",
+   "metric": "spot_gravity_um",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 9.577,
+   "fine": 9.227,
+   "change_pct": -3.65,
+   "coarse_nodes": 69966,
+   "fine_nodes": 98137,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09 with three full gussets; every reported case uses h 12 mm; spot shift at the bed under gravity"
+  },
+  {
+   "case": "g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out",
+   "metric": "lens_tilt_urad",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": 24.69,
+   "fine": 23.901,
+   "change_pct": -3.19,
+   "coarse_nodes": 69966,
+   "fine_nodes": 98137,
+   "note": "CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out at every size; frame g3, machined MK-09 with three full gussets; every reported case uses h 12 mm; lens tilt under gravity"
+  },
+  {
+   "case": "flat-stacked minus machined mount, g3 bolted (middle)",
+   "metric": "f1_flat_minus_machined_Hz",
+   "coarse_h_mm": 16,
+   "fine_h_mm": 12,
+   "coarse": -0.096,
+   "fine": -0.098,
+   "change_pct": -2.1,
+   "coarse_nodes": 68684,
+   "fine_nodes": 96715,
+   "note": "difference of mode 1, flat-stacked less machined MK-09, both on g3 bolted (middle) with small touches left out; coarse and fine are the differences in Hz at each size; nodes are the flat model's"
+  },
+  {
+   "case": "flat-stacked minus machined mount, g3 bolted (middle)",
+   "metric": "f1_flat_minus_machined_Hz",
+   "coarse_h_mm": 12,
+   "fine_h_mm": 9,
+   "coarse": -0.098,
+   "fine": -0.103,
+   "change_pct": -5.1,
+   "coarse_nodes": 96715,
+   "fine_nodes": 159524,
+   "note": "difference of mode 1, flat-stacked less machined MK-09, both on g3 bolted (middle) with small touches left out; coarse and fine are the differences in Hz at each size; nodes are the flat model's"
   }
  ],
  "tnut_range": {
@@ -7884,6 +8781,18 @@
     "spot_gravity_um": 8.039852646529944,
     "pull_across_max": 0.6880925868123342,
     "n_tnut_joints": 7
+   },
+   {
+    "tnut": "1e3",
+    "text": "1 N m/rad, 10 N/mm (a probe, 1,000 times softer)",
+    "f1": 49.523,
+    "f2": 53.107,
+    "f3": 70.969,
+    "lens_sag_um": 9.482778500001983,
+    "lens_tilt_urad": 20.14501816080839,
+    "spot_gravity_um": 8.049335689830027,
+    "pull_across_max": 0.6879825593925648,
+    "n_tnut_joints": 7
    }
   ],
   "g4b bolted, thick plates, flat MK-09 split": [
@@ -7941,6 +8850,7 @@
   "g3 as drawn, bolted joints (middle)": [
    {
     "h": 16,
+    "key": "cur_g3_asdrawn_h16_mid",
     "nodes": 69759,
     "f1": 48.629,
     "f2": 68.856,
@@ -7956,6 +8866,7 @@
    },
    {
     "h": 12,
+    "key": "cur_g3_asdrawn_h12_mid",
     "nodes": 97742,
     "f1": 48.745,
     "f2": 69.007,
@@ -7971,6 +8882,7 @@
    },
    {
     "h": 9,
+    "key": "cur_g3_asdrawn_h9_mid",
     "nodes": 162269,
     "f1": 49.682,
     "f2": 69.661,
@@ -7988,6 +8900,7 @@
   "g3 as drawn, bolted (middle), touches under 10 nodes left out": [
    {
     "h": 16,
+    "key": "cur_g3_asdrawn_h16_mid",
     "nodes": 69759,
     "f1": 48.629,
     "f2": 68.856,
@@ -8003,6 +8916,7 @@
    },
    {
     "h": 12,
+    "key": "cur_g3_asdrawn_h12_mid",
     "nodes": 97742,
     "f1": 48.745,
     "f2": 69.007,
@@ -8018,6 +8932,7 @@
    },
    {
     "h": 9,
+    "key": "cur_g3_asdrawn_h9_mid_jmin10",
     "nodes": 162269,
     "f1": 48.742,
     "f2": 69.226,
@@ -8030,23 +8945,261 @@
      98,
      289
     ]
+   },
+   {
+    "h": 7,
+    "key": "cur_g3_asdrawn_h7_mid_jmin10",
+    "nodes": 264007,
+    "f1": 48.557,
+    "f2": 69.011,
+    "f3": 128.021,
+    "lens_sag_um": 10.577189091088234,
+    "spot_gravity_um": 9.371961846282218,
+    "lens_tilt_urad": 24.034570818096586,
+    "pull_across_max": 0.7091240766586213,
+    "ccx_s": [
+     153,
+     454
+    ]
    }
   ],
-  "g3 as drawn, bonded": []
+  "flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out": [
+   {
+    "h": 16,
+    "key": "cur_g3_flat_h16_mid_jmin10",
+    "nodes": 68684,
+    "f1": 48.533,
+    "f2": 69.166,
+    "f3": 128.798,
+    "lens_sag_um": 10.569667849729743,
+    "spot_gravity_um": 10.274237836456406,
+    "lens_tilt_urad": 24.984921047177632,
+    "pull_across_max": 0.7085739915551961,
+    "ccx_s": [
+     25,
+     81
+    ]
+   },
+   {
+    "h": 12,
+    "key": "cur_g3_flat_h12_mid",
+    "nodes": 96715,
+    "f1": 48.647,
+    "f2": 69.296,
+    "f3": 129.116,
+    "lens_sag_um": 10.45505551381064,
+    "spot_gravity_um": 9.866482174118794,
+    "lens_tilt_urad": 24.19548167477763,
+    "pull_across_max": 0.7066709375685223,
+    "ccx_s": [
+     40,
+     125
+    ]
+   },
+   {
+    "h": 9,
+    "key": "cur_g3_flat_h9_mid_jmin10",
+    "nodes": 159524,
+    "f1": 48.639,
+    "f2": 69.38,
+    "f3": 128.908,
+    "lens_sag_um": 10.496429919284564,
+    "spot_gravity_um": 9.933513926592886,
+    "lens_tilt_urad": 24.418851288056118,
+    "pull_across_max": 0.6998864495635164,
+    "ccx_s": [
+     71,
+     235
+    ]
+   }
+  ],
+  "g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out": [
+   {
+    "h": 16,
+    "key": "cur_g4b_asdrawn_h16_br_thick_jmin10",
+    "nodes": 83022,
+    "f1": 62.309,
+    "f2": 70.407,
+    "f3": 130.295,
+    "lens_sag_um": 7.861798684198666,
+    "spot_gravity_um": 5.053829342400642,
+    "lens_tilt_urad": 18.009266166319076,
+    "pull_across_max": 0.4094292870198873,
+    "ccx_s": [
+     30,
+     99
+    ]
+   },
+   {
+    "h": 12,
+    "key": "cur_g4b_asdrawn_h12_br_thick",
+    "nodes": 111097,
+    "f1": 62.008,
+    "f2": 70.692,
+    "f3": 130.489,
+    "lens_sag_um": 7.821120116758685,
+    "spot_gravity_um": 4.969213855944036,
+    "lens_tilt_urad": 17.71035609845539,
+    "pull_across_max": 0.4014068720050556,
+    "ccx_s": [
+     82,
+     235
+    ]
+   },
+   {
+    "h": 9,
+    "key": "cur_g4b_asdrawn_h9_br_thick_jmin10",
+    "nodes": 179504,
+    "f1": 61.868,
+    "f2": 70.705,
+    "f3": 129.603,
+    "lens_sag_um": 7.857363663012361,
+    "spot_gravity_um": 4.866061254392245,
+    "lens_tilt_urad": 17.8080040057133,
+    "pull_across_max": 0.39943042231437126,
+    "ccx_s": [
+     83,
+     266
+    ]
+   }
+  ],
+  "g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out": [
+   {
+    "h": 16,
+    "key": "cur_g3_asdrawn_h16_mid_mv_jmin10",
+    "nodes": 69759,
+    "f1": 42.955,
+    "f2": 58.908,
+    "f3": 115.174,
+    "lens_sag_um": 15.269114644048537,
+    "spot_gravity_um": 21.396479710702355,
+    "lens_tilt_urad": 47.836664050094804,
+    "pull_across_max": null,
+    "ccx_s": [
+     25,
+     null
+    ]
+   },
+   {
+    "h": 12,
+    "key": "cur_g3_asdrawn_h12_mid_mv",
+    "nodes": 97834,
+    "f1": 43.12,
+    "f2": 59.098,
+    "f3": 116.323,
+    "lens_sag_um": 15.036090441455606,
+    "spot_gravity_um": 20.743280497638814,
+    "lens_tilt_urad": 46.45760118481188,
+    "pull_across_max": null,
+    "ccx_s": [
+     31,
+     null
+    ]
+   }
+  ],
+  "g4b bolted (stiff brace ends, thick foot plates), full head 10.37 kg, touches under 10 nodes left out": [
+   {
+    "h": 16,
+    "key": "cur_g4b_asdrawn_h16_br_thick_mv_jmin10",
+    "nodes": 83022,
+    "f1": 55.606,
+    "f2": 60.855,
+    "f3": 121.533,
+    "lens_sag_um": 11.107460109602167,
+    "spot_gravity_um": 10.903246607644157,
+    "lens_tilt_urad": 35.32546815173925,
+    "pull_across_max": null,
+    "ccx_s": [
+     29,
+     null
+    ]
+   },
+   {
+    "h": 12,
+    "key": "cur_g4b_asdrawn_h12_br_thick_mv",
+    "nodes": 111097,
+    "f1": 55.434,
+    "f2": 61.069,
+    "f3": 121.791,
+    "lens_sag_um": 11.025835455177509,
+    "spot_gravity_um": 10.641704057883908,
+    "lens_tilt_urad": 34.618753652849854,
+    "pull_across_max": null,
+    "ccx_s": [
+     46,
+     null
+    ]
+   }
+  ],
+  "g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out": [
+   {
+    "h": 16,
+    "key": "cur_g3_fullgussets_h16_mid_jmin10",
+    "nodes": 69966,
+    "f1": 48.492,
+    "f2": 68.622,
+    "f3": 127.963,
+    "lens_sag_um": 10.753868458332994,
+    "spot_gravity_um": 9.57664196060041,
+    "lens_tilt_urad": 24.689667835108676,
+    "pull_across_max": 0.7137482428419563,
+    "ccx_s": [
+     25,
+     81
+    ]
+   },
+   {
+    "h": 12,
+    "key": "cur_g3_fullgussets_h12_mid",
+    "nodes": 98137,
+    "f1": 48.628,
+    "f2": 68.796,
+    "f3": 128.653,
+    "lens_sag_um": 10.584282357004163,
+    "spot_gravity_um": 9.227273658231987,
+    "lens_tilt_urad": 23.901209829199022,
+    "pull_across_max": 0.7119893637865516,
+    "ccx_s": [
+     40,
+     126
+    ]
+   }
+  ]
  },
+ "flat_minus_machined_by_mesh": [
+  {
+   "h": 16,
+   "f1_diff_Hz": -0.096,
+   "flat_nodes": 68684,
+   "machined_nodes": 69759
+  },
+  {
+   "h": 12,
+   "f1_diff_Hz": -0.098,
+   "flat_nodes": 96715,
+   "machined_nodes": 97742
+  },
+  {
+   "h": 9,
+   "f1_diff_Hz": -0.103,
+   "flat_nodes": 159524,
+   "machined_nodes": 162269
+  }
+ ],
  "meta": {
   "ccx": "2.21",
   "element": "C3D10",
   "solver": "SPOOLES (direct), ARPACK for the modes",
   "cores": 1,
   "hmax_mm": [
+   7,
    9,
    12,
    16
   ],
-  "n_cases_ok": 46,
+  "n_cases_ok": 66,
   "failed": [],
-  "utc": "2026-12-11 21:07",
+  "utc": "2026-12-11 21:56",
   "model": "desktop-lpbf/fast-track/cad/ft_model.py of the working tree (PR 364's integration merged), state FT-1; keys starting 'old_' used the model of commit 959dc7f6",
   "head": "SCANLAB hurrySCAN 5.8 kg + LINOS f = 254 mm lens 1.34 kg = 7.14 kg, one rigid body with its rotary inertia, on both support plates (as ft_joints.py)",
   "f_min_hz": 60.0,
@@ -8064,6 +9217,7 @@
    "gantry_f1_g4b": "g4b frame (g3 + lower front and back portal diagonals), bolted joints, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet on thick plates (100 kN m/rad, 100 kN/mm)"
   },
   "tnut_joint_cases": {
+   "1e3": "1 N m/rad, 10 N/mm (a probe, 1,000 times softer)",
    "rigid": "rigid",
    "1e8": "100 kN m/rad, 100 kN/mm",
    "1e7": "10 kN m/rad, 50 kN/mm",

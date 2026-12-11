@@ -12,11 +12,19 @@ heats the box, and the heating of the window and cover slide, which moves the fo
 
 **What it shows.**
 
-- **The heaters have power to spare.** Holding 200 °C takes 57 W on the Ø40 bed and 108 W on the three-bar bed,
-  against 300 W and 400 W of cartridges. The Ø40 plate reaches 199 °C in 6.4 min and its block in 9.5 min.
+- **The heaters have power to spare.** Holding 200 °C takes 57 W on the Ø40 bed (58 W in the vacuum cube, and 57 to
+  62 W on `FT-0`'s bench, in 39 °C box air and in 25 °C room air) and 108 W on the three-bar bed, against 300 W and
+  400 W of cartridges. From 20 °C the Ø40 plate reaches 199 °C in 6.4 min and its block in 9.5 min; the three-bar
+  plate takes 8.9 min and its block 15.1 min.
+- **The box fan is needed, not optional.** With it on, the recoater stage's hottest point is 39 °C in the box and
+  36 °C in the cube, under the stage's 50 °C rating. With it off the model gives 71 °C and 61 °C.
 - **The plate's cooling, not the laser, sets the build time.** The Ø40 plate runs 10 K hot at 14.5 W of absorbed
   laser heat, and the three-bar plate at 45.5 W. A build with no dwell puts in two to five times that: the Ø40 plate
   ends 40 to 107 K hot and the three-bar plate 19 to 61 K hot (30 to 60 % of the laser energy absorbed).
+- **Layer-by-layer runs agree with those steady values and show how fast the plate gets there.** At 30 % absorbed
+  the plate is 40.6 K hot after 110 layers on the Ø40 bed (steady: 40.4 K) and 18.9 K hot after 24 layers on the
+  three-bar bed (steady: 18.6 K). At 60 % it is 96 K and 53 K hot at the end of those runs and still rising toward
+  107 K and 61 K. In all four runs the plate passes +10 K within the first three layers.
 - **With the dwell that holds 10 K, every laser gives about the same build time:** 5.5 to 6.2 h for the three bars
   in AlSi10Mg at 30 % absorbed, against 3.0 to 5.2 h with no dwell, and 1.4 to 1.6 h for the Ø40 bed's first
   coupons, against 0.5 to 0.7 h. A stronger laser shortens the scan and lengthens the dwell by the same amount. At
@@ -35,7 +43,10 @@ heats the box, and the heating of the window and cover slide, which moves the fo
 **How the numbers are made.** Steady and transient heat conduction on linear tetrahedra, each body meshed from the
 CAD, heaters under their control loops, argon and box air as heat-transfer coefficients, radiation to the box, and
 the laser as a uniform flux over the scanned area. Mesh sizes, node counts and time steps are in the area's README.
-The numbers agree with the repo's earlier thermal results to within 4 %.
+The numbers agree with the repo's earlier thermal results to within 4 %. The set points, laser sweeps, warm-ups
+and layer-by-layer runs each have a mesh check, and the warm-ups a time-step check (section 8). Powers, times and
+plate rises change by 1.3 % or less. Two small quantities change more: the warm-up's overshoot (1.2 to 1.4 K) by up
+to 5 %, and the swing within a layer on the Ø40 bed by 3.6 %.
 
 **Limits.**
 
@@ -46,5 +57,6 @@ The numbers agree with the repo's earlier thermal results to within 4 %.
 - The melt pool is not resolved, so the swing within a layer (11 to 22 K on the bare Ø40 substrate in the repo's
   earlier runs) is not in the drift numbers, which are layer means.
 - The window numbers depend on a coating absorption that has not been measured.
-- `FT-1V`'s cassette and `FT-0` are not re-run yet (`FT-1V`'s 57.7 W is from the repo). `PR266` has no thermal
-  number in the repo.
+- `FT-0` has a heater set point only: it has no recoater or piston stage in the model and no build cycle, so no
+  drift numbers. `FT-1V` uses the Ø40 bed's warm-up and drift, since it carries the same cassette. `PR266` has no
+  thermal number in the repo.

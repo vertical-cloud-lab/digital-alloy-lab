@@ -17,9 +17,15 @@ the range of bolted-joint stiffness, a stiffer frame, and the mass and fiber pul
 - **The frame, not the mount, is the soft part, and as drawn it is under the 60 Hz minimum.** With bolted joints
   the first natural frequency is 43.7 to 54.7 Hz, depending on how stiff the joints turn out, and 48.7 Hz in the
   middle. Only rigid joints (64.5 Hz) or two more diagonals with stiff feet (62.0 Hz) clear 60 Hz.
-- **With everything the mount really carries, no frame modeled reaches 60 Hz.** The cases above carry the scan head
-  and lens, 7.14 kg, as the repo's earlier analysis did. With all of the head's parts (10.37 kg) the first natural
-  frequency is 43.1 Hz on the frame as drawn and 55.4 Hz on the stiffer frame.
+- **With everything the mount really carries, the stiffer frame also needs rigidly held feet to reach 60 Hz.** The
+  cases above carry the scan head and lens, 7.14 kg, as the repo's earlier analysis did. With all of the head's
+  parts (10.37 kg) the first natural frequency is 43.1 Hz on the frame as drawn and 55.4 Hz on the stiffer frame
+  (43.0 and 55.3 Hz with the flat-stacked mount). The one bolted frame over 60 Hz with the full head is the stiffer
+  frame with its feet held as if fixed to a rigid bench: 61.5 Hz. With every joint at the stiff end of the bolted
+  range instead, it sits at the line (60.0 Hz). Rigid joints would give 74.7 Hz, and 57.7 Hz on the frame as drawn.
+- **The slot-and-nut joints inside the flat-stacked mount do not matter for the first mode.** With the mount's
+  pieces meshed apart and joined at each slot by springs, going from rigid to loose slots changes the first natural
+  frequency by 0.003 Hz and the lens's drop by 0.08 µm.
 - **Gravity** drops the lens 10.5 µm and moves the spot 9.1 µm at the bed. Both are fixed offsets that focusing and
   the scan calibration remove.
 - **The fiber's pull is what moves the spot during a build:** 0.71 µm for each newton in the worst direction. With
@@ -44,7 +50,15 @@ case, with a soft and a stiff end), and the feet fixed. The results match the re
   figures.
 - Every FT-1 machine has the same gantry, so the machine rows repeat these numbers. `FT-1V`'s cube and `PR266`'s
   frame were not modeled.
+- The first natural frequency carries about 1 Hz from how the model ties the mount to the cross-beams. The joint
+  model puts one set of springs at the center of each pair of touching parts. The split flat-stacked mount touches
+  the beams through more pairs than the same mount fused into one piece, and reads 49.6 Hz against 48.6 Hz for that
+  reason alone. The machined-against-flat comparison uses fused mounts on both sides.
 - The 9 mm mesh finds one more touching pair of parts than the 12 mm mesh (a knee brace against a side plate), which
-  alone moves the first natural frequency by 1.9 %. With that pair left out on both meshes the change is under 0.1 %
-  (section 8). Whether those two parts touch is worth a check in the CAD.
+  alone moves the first natural frequency by 1.9 %. With that pair left out on every mesh, the frame as drawn gives
+  48.63, 48.74, 48.74 and 48.56 Hz at 16, 12, 9 and 7 mm, and the stiffer frame 62.31, 62.01 and 61.87 Hz at 16, 12
+  and 9 mm (section 8). Whether those two parts touch is worth a check in the CAD.
+- The flat mount's 0.1 Hz deficit is the same on every mesh (0.096, 0.098 and 0.103 Hz at 16, 12 and 9 mm). The
+  full-head and full-gusset cases are checked at 16 against 12 mm only (within 0.4 %). The joint-range, added-mass
+  and slot-joint cases were run at 12 mm only.
 - The fully bonded frame did not mesh, so the rigid-joint case stands in as the upper bound.
