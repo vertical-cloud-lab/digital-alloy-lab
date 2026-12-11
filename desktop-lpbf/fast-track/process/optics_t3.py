@@ -24,8 +24,14 @@ scan_program.py, rtc4_list.py) and round 3's (optics_v2.return_chain). Nothing h
   7. a figure of the bed, the beam at the tightest opening, and every opening's margin.
 
 Run: python desktop-lpbf/fast-track/process/optics_t3.py   (about 2.5 min, < 1 GB; writes
-     out/ft1t3-optics.json, out/heat_input_t3.csv and img/ft1t3-field.png; the T3 build file goes to
-     /tmp/ft1t3-optics, not the repo). out/ft1t3-optics.md is written by hand from the JSON.
+     out/ft1t3-optics.json, out/heat_input_t3.csv, img/ft1t3-field.png and the T3 build program,
+     out/build_t3_three_bars_11mm.npz). out/ft1t3-optics.md is written by hand from the JSON.
+     python desktop-lpbf/fast-track/process/optics_t3.py program   (5 s: the build program only)
+
+The build program is scan_program.py's format (save_build; read with control/ftctl/scanprog.load_npz): the three blanks
+as three parts at the nominal set, hatch 0.10 mm at 255 W and 1.25 m/s turning 67 deg a layer (skipping angles within
+30 deg of the gas flow, Y), each blank's contour at 150 W and 0.8 m/s after its hatch, blanks scanned from +Y to -Y, 366
+layers of 30 um (11 / 0.03 = 366.7: the 367th, which would pass 11 mm, is dropped).
 """
 from __future__ import annotations
 
@@ -533,13 +539,28 @@ def t3_parts():
                      T3["blank_h"], "nominal") for i, b in enumerate(T3["blanks"])]
 
 
-def build_time(npz):
+T3_NPZ = OUT / "build_t3_three_bars_11mm.npz"
+
+
+def program(npz=T3_NPZ):
+    """The T3 build program: the three blanks' vectors, layer by layer (scan_program.build_vectors), saved with
+    save_build. Layers with no vectors at the top (the 367th) are dropped. Returns (parts, psets, tm, segs, kinds, pidx,
+    ptr)."""
     parts = t3_parts()
     psets = {"nominal": SPG.PSETS["nominal"]}
     tm = SPG.Timing()
     segs, kinds, pidx, ptr = SPG.build_vectors(parts, psets)
+    while len(ptr) > 1 and ptr[-1] == ptr[-2]:
+        ptr = ptr[:-1]
     SPG.save_build(npz, parts, psets, tm, segs, kinds, pidx, ptr,
-                   meta=dict(note="FT-1T3 three bars, optics_t3.py (not committed)"))
+                   meta=dict(note="FT-1T3: three 104 x 13 mm tensile-bar blanks, 11 mm tall, on the T3 plate "
+                                  "(process/optics_t3.py program)", state="FT-1T3", plate=list(T3["plate"]),
+                             plate_c=list(T3["c"])))
+    return parts, psets, tm, segs, kinds, pidx, ptr
+
+
+def build_time(npz):
+    parts, psets, tm, segs, kinds, pidx, ptr = program(npz)
     rows = []
     n_layers = len(ptr) - 1
     for k in range(n_layers):
@@ -816,7 +837,7 @@ def main():
     res["stack_transmission"] = stack_T
     print(f"back-reflection ({time.time() - t0:.0f} s)", flush=True)
     # 5. build time (writes the T3 build file used by the scanned thermal lens)
-    npz = SCRATCH / "build_t3_three_bars.npz"
+    npz = T3_NPZ
     bt = build_time(npz)
     rows = bt.pop("rows")
     res["build"] = bt
@@ -866,4 +887,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["program"]:
+        out = program()
+        print(f"{T3_NPZ.name}: {len(out[-1]) - 1} layers, {len(out[3])} vectors, {T3_NPZ.stat().st_size / 1e3:.0f} kB")
+    else:
+        main()

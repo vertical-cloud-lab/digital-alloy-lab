@@ -56,6 +56,7 @@ FADE_STAGGER = 0.10                  # fades in place follow each other this clo
 SWAP = False                         # re-ordering blocked groups: too slow on this model (O(n^2) re-plans)
 E.HAND_V, E.HAND_A = 1500.0, 6000.0  # parts carried in at 1.5 m/s (a time-lapse of the assembly; round 1: 0.8 m/s)
 LAYER = 0.030
+MIN_SHOT = 5.0                       # s: the staging shot is held at least this long (video_qa: median run >= 4 s)
 
 VARIANTS = {"S1": ("S1", None), "S2": ("S2", None), "FT-0": ("FT-0", None), "FT-1": ("FT-1", "d40"),
             "FT-1T3": ("FT-1", "t3"), "FT-1T3D": ("FT-1", "t3"), "FT-1V": ("FT-1V", None)}
@@ -139,8 +140,54 @@ def meshes(key):
             out[name] = dict(V=m[0], F=m[1], color=p.color, opacity=float(p.opacity), pid=p.pid or "", sub=p.sub or "",
                              group=p.group or "")
         path.write_bytes(pickle.dumps(out, protocol=4))
+    out = _split_doors(out)
     _MS[key] = out
     return out
+
+
+DOOR_RE = re.compile(r"\[[^\]]*\bdoor\b[^\]]*\]")
+
+
+def _split_doors(out):
+    """v2.1 (#363 item 1): a vendor enclosure drawn as one mesh with its door shut ('[body, feet, door]', the control
+    cabinet) has its door taken out as a part of its own, '<name> (door)': the thin plate across one face of its box,
+    found among the mesh's connected pieces. The door can then be lifted off and put back while parts go in."""
+    res = {}
+    for n, d in out.items():
+        if not DOOR_RE.search(n):
+            res[n] = d
+            continue
+        V, F = np.asarray(d["V"]), np.asarray(d["F"])
+        key = np.round(V * 1000.0).astype(np.int64)
+        _, inv = np.unique(key, axis=0, return_inverse=True)
+        inv = inv.ravel()
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import connected_components
+        Fw = inv[F]
+        e = np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]]]
+        m = int(inv.max()) + 1
+        _, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(m, m)), directed=False)
+        flab = lab[Fw[:, 0]]
+        lo, hi = V.min(0), V.max(0)
+        door = None
+        for c in np.unique(flab):
+            vi = np.unique(F[flab == c])
+            plo, phi = V[vi].min(0), V[vi].max(0)
+            ext = phi - plo
+            ax = int(np.argmin(ext))
+            big = np.sort(ext)[1:]
+            on_face = abs(phi[ax] - hi[ax]) < 0.5 or abs(plo[ax] - lo[ax]) < 0.5
+            if ext[ax] < 6.0 and np.all(big > 0.6 * np.sort(hi - lo)[1:]) and on_face:
+                door = c
+                break
+        if door is None:
+            res[n] = d
+            continue
+        for nm, sel in ((n, flab != door), (n + " (door)", flab == door)):
+            Fs = F[sel]
+            used, Fn = np.unique(Fs, return_inverse=True)
+            res[nm] = dict(d, V=V[used].astype(np.float32), F=Fn.reshape(-1, 3).astype(np.int32))
+    return res
 
 
 def full_machine():
@@ -315,12 +362,99 @@ class JWorld(PL.World):
             for jj in np.nonzero(mask & np.all((mlo <= hi) & (lo <= mhi), axis=1))[0]:
                 n = names[jj]
                 lim = self.lim.get(frozenset((m, n)), need) if limits else need
-                if not contain and not _touch(gm, tm, self.g[n], self.t[n]):
-                    continue
-                d = CO.depth(gm, tm, self.g[n], self.t[n], need=max(need, min(lim, 100.0)))
+                if not contain:                      # v2.1: surface test only, and only as deep as needed
+                    d = depth_surface(gm, tm, self.g[n], self.t[n], need=max(need, min(lim, 100.0)))
+                else:
+                    d = CO.depth(gm, tm, self.g[n], self.t[n], need=max(need, min(lim, 100.0)))
                 if d > lim:
                     out.append((m, n, d))
         return out
+
+
+def depth_surface(ga, ta, gb, tb, need=CO.DEPTH_MM):
+    """collide.depth, faster along paths (contain=False): the containment test (winding numbers) runs only where one
+    part's box lies inside the other's (a part wholly inside another is inside its box), and the ladder stops as soon as
+    the depth is known to pass `need` (a path only needs to know that). The place itself is tested with collide.depth."""
+    fcl = CO._fcl()
+    oa = fcl.CollisionObject(ga.emodel(), fcl.Transform(np.eye(3), np.asarray(ta, float)))
+    ob = fcl.CollisionObject(gb.model(), fcl.Transform(np.eye(3), np.asarray(tb, float)))
+
+    lo_b, hi_b = gb.lo + tb, gb.hi + tb
+
+    def hit(t):
+        t = np.asarray(t, float)
+        oa.setTransform(fcl.Transform(np.eye(3), t))
+        if CO._collide(oa, ob):
+            return True
+        la, ha = ga.lo + t, ga.hi + t           # one inside the other's box: a thin part (a screw 1 mm thick) can be
+        if (np.all(la >= lo_b) and np.all(ha <= hi_b)) or (np.all(lo_b >= la) and np.all(hi_b <= ha)):
+            return CO._contained(ga, t, gb, tb)   # wholly inside a thick one between two 2 mm samples (v2's E-stop screws)
+        return False
+    if not hit(ta):
+        return 0.0
+    lo_a, hi_a = ga.lo + ta, ga.hi + ta
+    c = 0.5 * (lo_a + hi_a) - 0.5 * (lo_b + hi_b)
+    n = float(np.linalg.norm(c))
+    order = np.argsort(-(CO._DIRS @ (c / n))) if n > 1e-9 else np.arange(len(CO._DIRS))
+    prev = 0.0
+    for step in CO.LADDER:
+        free = []
+        for i in order:
+            if not hit(np.asarray(ta) + step * CO._DIRS[i]):
+                free.append(i)
+                if step <= need or len(free) >= 4:
+                    break
+        if free:
+            if step <= need:
+                return step
+            best = step
+            for i in free:
+                lo, hi = prev, step
+                for _ in range(4):
+                    mid = 0.5 * (lo + hi)
+                    if hit(np.asarray(ta) + mid * CO._DIRS[i]):
+                        lo = mid
+                    else:
+                        hi = mid
+                best = min(best, hi)
+            return float(best)
+        if step >= need:
+            return CO.DEEP if step >= CO.LADDER[-1] else step + 1e-3   # deeper than needed: enough to reject
+        prev = step
+    return CO.DEEP
+
+
+def _blocked_fast(world, group, off):
+    """For the grid search's nodes: is the group, shifted by off, into anything? Surface collision of the shrunk mover
+    only (no winding numbers, no depth ladder), except for pairs the model draws overlapping (their depth limit): fast
+    and a little strict; the way found is checked every 2 mm in full afterwards."""
+    fcl = CO._fcl()
+    off = np.asarray(off, float)
+    names, idx, lo, hi = world._arrays()
+    if not names:
+        return False
+    mask = np.ones(len(names), bool)
+    for n in group:
+        if n in idx:
+            mask[idx[n]] = False
+    for m in group:
+        gm, tm = world.g[m], world.t[m] + off
+        mlo, mhi = gm.lo + tm, gm.hi + tm
+        js = np.nonzero(mask & np.all((mlo <= hi) & (lo <= mhi), axis=1))[0]
+        if not len(js):
+            continue
+        oa = fcl.CollisionObject(gm.emodel(), fcl.Transform(np.eye(3), tm))
+        for jj in js:
+            n = names[jj]
+            lim = world.lim.get(frozenset((m, n)), CO.DEPTH_MM)
+            if lim > CO.DEPTH_MM:
+                if depth_surface(gm, tm, world.g[n], world.t[n], need=max(CO.DEPTH_MM, min(lim, 100.0))) > lim:
+                    return True
+                continue
+            ob = fcl.CollisionObject(world.g[n].model(), fcl.Transform(np.eye(3), world.t[n]))
+            if CO._collide(oa, ob):
+                return True
+    return False
 
 
 def _touch(ga, ta, gb, tb):
@@ -380,6 +514,20 @@ def check2(world, group, way):
     return []
 
 
+def check3(world, group, way):
+    """check2 for the disassembly: the place itself is tested once (with containment) before any path is tried, so the
+    samples along a path skip it and use the surface test only (a part that starts outside everything can only get
+    inside something by crossing its surface, which a sample every 2 mm catches). Coarse (25 mm) first, then 2 mm."""
+    for step in (25.0, PL.STEP_MM):
+        for off in PL.samples(way, step)[::-1]:
+            if np.allclose(off, 0.0):
+                continue
+            h = world.hits(group, off, contain=False)
+            if h:
+                return [(tuple(np.round(off, 1)),) + tuple(h[0])]
+    return []
+
+
 class NoPath(RuntimeError):
     def __init__(self, msg, blockers=()):
         super().__init__(msg)
@@ -399,7 +547,89 @@ def plan2(world, group, prefs=None):
     raise NoPath(f"no clear path: first tries {tried[:2]}", [t[1][2] for t in tried[:6]])
 
 
-_JOINTS, _FADES = [], []
+_JOINTS, _FADES, _LAYS = [], [], []
+LAYS = S.SCRATCH / f"v2-lays-{os.getpid()}.json"
+SEQ = os.environ.get("FT_V2_SEQ", "1") != "0"   # v2.1: the order from taking the finished scene apart (0: v2's)
+REST_GAP = 0.6                       # mm: two parts this close touch (one may rest on the other)
+REST_DZ = 1.0                        # mm: ... if its lowest point is this much higher
+
+
+GRID_MM = 12.0                       # the grid search's lattice (v2.1), mm
+GRID_NODES = 500                     # nodes it may expand for one group
+GRID_MAX_PARTS = 60                  # groups bigger than this are not searched
+BIG_L = 25.0                         # litres: a kept part with a bigger box is not lifted out to let another in
+LIFT_TRY = 12                        # stuck groups (the latest first) looked at for a kept part to lift
+
+
+def _seg_hits(w, sol, a, b, step=PL.STEP_MM):
+    """Any hit along the straight segment a -> b (offsets), sampled every `step` mm (surface test, nested boxes
+    with containment)."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    n = max(1, int(np.ceil(np.linalg.norm(b - a) / 25.0)))
+    for k in range(1, n + 1):                         # coarse first
+        if w.hits(sol, a + (b - a) * k / n, contain=False):
+            return True
+    n = max(1, int(np.ceil(np.linalg.norm(b - a) / step)))
+    for k in range(1, n + 1):
+        if w.hits(sol, a + (b - a) * k / n, contain=False):
+            return True
+    return False
+
+
+def _near(ga, gb, gap=REST_GAP):
+    """Two meshes (at their places) within `gap` mm of each other (python-fcl distance on the drawn triangles)."""
+    fcl = CO._fcl()
+    oa = fcl.CollisionObject(ga.model(), fcl.Transform())
+    ob = fcl.CollisionObject(gb.model(), fcl.Transform())
+    d = fcl.distance(oa, ob, fcl.DistanceRequest(), fcl.DistanceResult())
+    return d <= gap
+
+
+def _lay_frames(V, F, K=24):
+    """K + 1 vertex sets for a cable laid along its route: a parameter 0..1 along each connected piece (the geodesic
+    distance over the mesh's edges from one end of a farthest pair), and for a share q of it laid, every vertex past q
+    pulled back onto the laid end's ring (the triangles past it collapse there). frames[K] is the part as built."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components, dijkstra
+    V = np.asarray(V, np.float64)
+    F = np.asarray(F, np.int64)
+    key = np.round(V * 1000.0).astype(np.int64)
+    _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    inv = inv.ravel()
+    W = V[first]
+    Fw = inv[F]
+    e = np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]
+    wt = np.linalg.norm(W[e[:, 0]] - W[e[:, 1]], axis=1) + 1e-6
+    nW = len(W)
+    G = coo_matrix((np.r_[wt, wt], (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(nW, nW)).tocsr()
+    nc, lab = connected_components(G, directed=False)
+    s = np.zeros(nW)
+    for c in range(nc):
+        idx = np.nonzero(lab == c)[0]
+        if len(idx) < 2:
+            continue
+        d0 = dijkstra(G, indices=int(idx[0]), limit=np.inf)
+        a = int(idx[np.argmax(np.where(np.isfinite(d0[idx]), d0[idx], -1))])
+        da = dijkstra(G, indices=a)
+        dd = da[idx]
+        dd = np.where(np.isfinite(dd), dd, 0.0)
+        s[idx] = dd / max(float(dd.max()), 1e-9)
+    frames = []
+    for q in np.linspace(0.0, 1.0, K + 1):
+        Wq = W.copy()
+        if q < 1.0:
+            for c in range(nc):
+                idx = np.nonzero(lab == c)[0]
+                past = idx[s[idx] > q]
+                if not len(past):
+                    continue
+                ring = idx[(s[idx] <= q) & (s[idx] >= q - 0.04)]
+                if not len(ring):
+                    ring = idx[np.argsort(s[idx])[:max(1, min(8, len(idx)))]] if q <= 0.0 else \
+                        idx[s[idx] <= q][-1:] if np.any(s[idx] <= q) else idx[:1]
+                Wq[past] = W[ring].mean(0)
+        frames.append(Wq[inv].astype(np.float32))
+    return s[inv], frames
 
 
 def _why_short(why):
@@ -409,6 +639,7 @@ def _why_short(why):
 def _flush():
     JOINTS.write_text(json.dumps(_JOINTS, indent=0))
     FADES.write_text(json.dumps(_FADES, indent=0))
+    LAYS.write_text(json.dumps(_LAYS, indent=0))
 
 
 # ------------------------------------------------------------------------------------------------ the story of one chapter
@@ -499,9 +730,12 @@ class Story:
     CABLE = re.compile(r"(?i)\b(cables?|cords?|hoses?|leads?|harness|pigtail|wires?|lines?|tubing|loom|"
                        r"bellows|sample line|feed)\b")
     BOX = re.compile(r"(?i)\b(enclosure|cabinet|tower|chassis|housing|case)\b")
+    LID = re.compile(r"(?i)\b(lids?|doors?|covers?|ducts?|hood|shroud|cap)\b")
 
     @staticmethod
     def assembly(name):
+        if name.endswith(" (door)"):              # a door split from its enclosure's mesh goes on its own (v2.1)
+            return name
         n = name.split(" [")[0]
         n = re.sub(r" #\d+$", "", n)
         return n.split(": ")[0] if ": " in n[:40] else n
@@ -527,9 +761,10 @@ class Story:
                 par[ra] = rb
         by = {}
         cab = {k for k in keys if self.CABLE.search(tl.actors[k].label) and tl.actors[k].group not in ("piston", "recoater")}
+        door = {k for k in keys if tl.actors[k].label.endswith(" (door)")}
         for k in keys:
             a_ = tl.actors[k]
-            if k in cab:
+            if k in cab or k in door:
                 continue                           # cables join nothing: they are routed last, each on its own
             if a_.group in ("piston", "recoater"):
                 by.setdefault(("g", a_.group), []).append(k)
@@ -540,7 +775,7 @@ class Story:
         for ks in by.values():
             for k in ks[1:]:
                 u(ks[0], k)
-        sol = [k for k in keys if tl.actors[k].solid and k not in cab]
+        sol = [k for k in keys if tl.actors[k].solid and k not in cab and k not in door]
         geo = {k: self._geom(k) for k in sol}
         lo = np.array([geo[k].lo for k in sol]) if sol else np.zeros((0, 3))
         hi = np.array([geo[k].hi for k in sol]) if sol else np.zeros((0, 3))
@@ -573,6 +808,9 @@ class Story:
         ext = np.maximum(V.max(0) - V.min(0), 1.0)
         small = all(self.SMALL.search(tl.actors[k].label) for k in g)
         cable = all(k in cab for k in g)
+        if SEQ:                                   # v2.1: lids, doors, covers and ducts after what they close over
+            lid = any(self.LID.search(tl.actors[k].label) for k in g)
+            return (cable, small, lid, round(float(V[:, 2].min()) / 60.0), -float(ext[0] * ext[1] * ext[2]))
         return (cable, small, round(float(V[:, 2].min()) / 60.0), -float(ext[0] * ext[1] * ext[2]))
 
     def _geom(self, k):
@@ -806,6 +1044,8 @@ class Story:
         return [k for k in self.Am.values() if k not in keep]
 
     def build_up(self, prefs=None):
+        if SEQ:
+            return self.build_up_seq(prefs)
         tl = self.tl
         lv = self.leaving()
         if lv:
@@ -813,6 +1053,536 @@ class Story:
             self.run(gs, prefs=prefs, verb="taking out", removal=True)
         self.run(self.groups(self.new_parts()), prefs=prefs, verb="adding")
         return lv
+
+    # --- v2.1 (#363 item 1): the order found by taking the finished scene apart
+    def _world_parts(self, keys):
+        """The planner's world holds the room, the boxes on the floor and exactly these parts, at their places."""
+        w = self.tl.world
+        for k in list(w.g):
+            if k.startswith("A|") or k.startswith("B|"):
+                w.drop(k)
+        for k in keys:
+            if self.tl.actors[k].solid:
+                w.put_geom(k, self._geom(k))
+
+    def _rests(self, gs, sol):
+        """dep[j] = {i: group i rests on group j}: a solid of i within REST_GAP of one of j, and i's lowest point at least
+        REST_DZ above j's. Taken apart, nothing goes while something still rests on it; put together, a part goes in
+        after what it stands on or is fixed to."""
+        n = len(gs)
+        tl = self.tl
+        zmin = [min(float(tl.actors[k].V[:, 2].min()) for k in g) for g in gs]
+        owner = {k: i for i, s in enumerate(sol) for k in s}
+        keys = list(owner)
+        dep = [set() for _ in range(n)]
+        nosup = {i for i, g in enumerate(gs) if g and all(self.CABLE.search(tl.actors[k].label) for k in g)}
+        if not keys:
+            return dep, zmin
+        geo = {k: self._geom(k) for k in keys}
+        lo = np.array([geo[k].lo for k in keys]) - REST_GAP
+        hi = np.array([geo[k].hi for k in keys]) + REST_GAP
+        for a in range(len(keys)):
+            for b in np.nonzero(np.all((lo[a] <= hi) & (lo <= hi[a]), axis=1))[0]:
+                if b <= a:
+                    continue
+                ia, ib = owner[keys[a]], owner[keys[b]]
+                if ia == ib or abs(zmin[ia] - zmin[ib]) < REST_DZ:
+                    continue
+                up, dn = (ia, ib) if zmin[ia] > zmin[ib] else (ib, ia)
+                if up in dep[dn] or dn in nosup:
+                    continue                          # a cable or hose holds nothing up
+                if _near(geo[keys[a]], geo[keys[b]], REST_GAP):
+                    dep[dn].add(up)
+        return dep, zmin
+
+    def _all_blockers(self, sol, way, step=10.0):
+        """Every part a path runs into (not just the first), sampled every `step` mm."""
+        w = self.tl.world
+        out = set()
+        for off in PL.samples(way, step):
+            for m, n, d in w.hits(sol, off, contain=bool(np.allclose(off, 0.0))):
+                out.add(n)
+        return out
+
+    def _near_keys(self, sol, pad=250.0):
+        """The parts in the world within `pad` mm of a group's box (a grid search is worth trying again only when one
+        of them has gone)."""
+        w = self.tl.world
+        names, idx, lo, hi = w._arrays()
+        if not names:
+            return frozenset()
+        glo = np.min([self._geom(k).lo for k in sol], axis=0) - pad
+        ghi = np.max([self._geom(k).hi for k in sol], axis=0) + pad
+        m = np.all((lo <= ghi) & (glo <= hi), axis=1)
+        return frozenset(names[j] for j in np.nonzero(m)[0])
+
+    def _big_kept(self):
+        """Parts too big to lift out and put back to let another in (a cabinet, the bench, the frame): a box over
+        BIG_L litres."""
+        if getattr(self, "_bigk", None) is None:
+            self._bigk = {k for k, a_ in self.tl.actors.items()
+                          if float(np.prod(np.maximum(a_.V.max(0) - a_.V.min(0), 1.0))) > BIG_L * 1e6}
+        return self._bigk
+
+    def _grid_path(self, sol, step=GRID_MM, max_nodes=GRID_NODES):
+        """A way out for a group that no straight or two-leg path frees: best-first search on a lattice of offsets
+        `step` apart (each node and the midpoint of each edge checked against the world), preferring up, until a
+        straight path up or out to the front, back or sides is clear; then shortened (a leg is kept only where the
+        straight line to a later waypoint is not clear) and checked every 2 mm. Returns the insertion way (outside ->
+        place) or None."""
+        import heapq
+        w = self.tl.world
+        dirs6 = [(0, 0, 1), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, -1)]
+        outs = [np.array(d, float) * PL.FAR for d in ((0, 0, 1), (0, -1, 0), (1, 0, 0), (-1, 0, 0), (0, 1, 0))]
+
+        def free_at(off):
+            return not _blocked_fast(w, sol, off)
+
+        def out_from(node):
+            off = np.asarray(node, float) * step
+            for o in outs:
+                way = [tuple(off + o), tuple(off)]
+                if not check3(w, sol, way):
+                    return [tuple(off + o)]
+            return None
+        start = (0, 0, 0)
+        par = {start: None}
+        pq = [(0.0, 0, start)]
+        cnt, tie = 0, 0
+        goal = None
+        ext = [0, 0, 0, 0, 0]                        # the furthest up, front, right, left, back an exit was tried from
+        sgn = [(2, 1), (1, -1), (0, 1), (0, -1), (1, 1)]
+        while pq and cnt < max_nodes:
+            _, _, node = heapq.heappop(pq)
+            cnt += 1
+            for e, (ax, sg) in enumerate(sgn):      # an exit is tried only from a node further out than any before
+                if node[ax] * sg > ext[e]:
+                    ext[e] = node[ax] * sg
+                    off = np.asarray(node, float) * step
+                    way = [tuple(off + outs[e]), tuple(off)]
+                    if not check3(w, sol, way):
+                        goal = (node, [tuple(off + outs[e])])
+                        break
+            if goal is not None:
+                break
+            for d in dirs6:
+                nb = (node[0] + d[0], node[1] + d[1], node[2] + d[2])
+                if nb in par:
+                    continue
+                off = np.asarray(nb, float) * step
+                mid = (np.asarray(node, float) + np.asarray(nb, float)) * 0.5 * step
+                if not (free_at(off) and free_at(mid)):
+                    par[nb] = False
+                    continue
+                par[nb] = node
+                tie += 1
+                pri = -nb[2] * 1.0 + 0.35 * (abs(nb[0]) + abs(nb[1])) + 0.15 * max(0, -nb[2])
+                heapq.heappush(pq, (pri, tie, nb))
+        if goal is None:
+            return None
+        node, tail = goal
+        chain = []
+        while node is not None:
+            chain.append(np.asarray(node, float) * step)
+            node = par[node]
+        chain = chain[::-1]                          # place -> goal node
+        pts = chain + [np.asarray(tail[0], float)]
+
+        def seg_ok(a, b):
+            return not check3(w, sol, [tuple(b), tuple(a)]) if np.allclose(a, 0.0) else \
+                not _seg_hits(w, sol, a, b)
+        out = [pts[0]]
+        i = 0
+        while i < len(pts) - 1:
+            j = len(pts) - 1
+            while j > i + 1 and not seg_ok(pts[i], pts[j]):
+                j -= 1
+            out.append(pts[j])
+            i = j
+        way = [tuple(map(float, p)) for p in out[::-1]]     # outside -> place
+        if check3(w, sol, way):
+            return None
+        return way
+
+    def _disasm(self, gs, prefs=None, moving_ok=False, tag="", liftable=None):
+        """Take the groups gs (all in the world at their places; gs in story order) out one at a time, the latest in
+        the story first among those free to go: nothing still in place rests on it and a straight path out is clear
+        (check2: every 25 mm, then every 2 mm, against everything still there). The reverse is an order to put them
+        in, each along its path, past only what is already in. A cable or hose with no straight path is laid along its
+        route instead (it never leaves its own place). A group that cannot go is merged with the moving group that
+        blocks it (they travel together); one blocked only by parts that stay (`fixed`) is reported in `need`, with
+        the fixed parts whose lifting out would free it.
+
+        Returns (plans, need, stuck): plans [(group, way, how)] in the order taken out (way from outside to the place),
+        need {fixed key}, stuck [group]. Leaves gs out of the world."""
+        tl = self.tl
+        w = tl.world
+        cands = candidates(prefs)
+        gs = [list(g) for g in gs]
+        n = len(gs)
+        sol = [[k for k in g if tl.actors[k].solid] for g in gs]
+        cab = [bool(g) and all(k in self._cab for k in g) for g in gs]
+        for s in sol:
+            if s:
+                self._joint_ok(s)                     # the model's own overlaps: allowed to their depth, no deeper
+        dep, zmin = self._rests(gs, sol)
+        rem = set(range(n))
+        blk = [dict() for _ in range(n)]           # candidate index -> the part that blocks it
+        todo = [None] * n                          # None: never tried; else the candidate indices to try again
+        watch = {}
+        out = []
+        need, stuck = set(), []
+        t0 = time.time()
+        nchk = 0
+        gtried = {}
+        liftable = liftable or {}
+        lifted, lifted_ids = [], set()
+
+        def new_group(g):
+            """A kept group lifted out to free another: it joins the groups to take apart, ahead of all of them."""
+            i = len(gs)
+            gs.append(list(g))
+            s_ = [k for k in g if tl.actors[k].solid]
+            sol.append(s_)
+            cab.append(bool(g) and all(k in self._cab or self.CABLE.search(tl.actors[k].label) for k in g))
+            blk.append({})
+            todo.append(None)
+            dep.append(set())
+            if s_:
+                self._joint_ok(s_)
+            z_new = min(float(tl.actors[k].V[:, 2].min()) for k in g)
+            zmin.append(z_new)
+            cable_new = cab[-1]
+            for j in list(rem):
+                if not sol[j] or not s_ or abs(zmin[j] - z_new) < REST_DZ:
+                    continue
+                if not any(_near(self._geom(a_), self._geom(b_), REST_GAP) for a_ in s_ for b_ in sol[j]
+                           if np.all(self._geom(a_).lo - REST_GAP <= self._geom(b_).hi)
+                           and np.all(self._geom(b_).lo - REST_GAP <= self._geom(a_).hi)):
+                    continue
+                if z_new > zmin[j] and not cab[j]:
+                    dep[j].add(i)                   # the lifted part rests on j: it goes first
+                elif zmin[j] > z_new and not cable_new:
+                    dep[i].add(j)
+            rem.add(i)
+
+        def attempt(i):
+            nonlocal nchk
+            s = sol[i]
+            if not s:
+                return [(0.0, 0.0, PL.FAR), (0.0, 0.0, 0.0)]
+            if todo[i] is None:
+                at = w.hits(s, (0.0, 0.0, 0.0))
+                if at:
+                    blk[i][-1] = at[0][1]
+                    watch.setdefault(at[0][1], set()).add((i, -1))
+                    todo[i] = set()
+                    return None
+                idx = range(len(cands))
+                todo[i] = set()
+            else:
+                idx = sorted(todo[i])
+                todo[i] = set()
+                if -1 in idx:                         # the place was taken: try everything again
+                    if w.hits(s, (0.0, 0.0, 0.0)):
+                        todo[i] = {-1}
+                        return None
+                    blk[i].pop(-1, None)
+                    idx = range(len(cands))
+            for c in idx:
+                if c in blk[i] and blk[i][c] in w.g:
+                    continue
+                nchk += 1
+                bad = check3(w, s, cands[c][1])
+                if not bad:
+                    blk[i].pop(c, None)
+                    return [tuple(map(float, p)) for p in cands[c][1]]
+                b = bad[0][2]
+                blk[i][c] = b
+                watch.setdefault(b, set()).add((i, c))
+            return None
+
+        def take(i, way, how):
+            out.append((gs[i], way, how))
+            rem.discard(i)
+            for k in sol[i]:
+                w.drop(k)
+            for k in sol[i]:
+                for (j, c) in watch.pop(k, ()):
+                    if j in rem and todo[j] is not None:
+                        todo[j].add(c)
+
+        while rem:
+            pick = None
+            for i in sorted(rem, reverse=True):
+                if any(j in rem for j in dep[i]):
+                    continue
+                way = attempt(i)
+                if way is not None:
+                    pick = (i, way, "path")
+                    break
+                if cab[i]:
+                    pick = (i, None, "lay")
+                    break
+            if pick is not None:
+                take(*pick)
+                continue
+            # stuck on straight paths: a grid search (out from under an overhang, round a corner), the latest first
+            free = [i for i in sorted(rem, reverse=True) if not any(j in rem for j in dep[i])]
+            found = None
+            for i in free:
+                if not sol[i] or len(sol[i]) > GRID_MAX_PARTS:
+                    continue
+                near = self._near_keys(sol[i])
+                if gtried.get(i) is not None and gtried[i] <= near:
+                    continue                          # nothing near it has gone since its last search failed
+                way = self._grid_path(sol[i])
+                if way is not None:
+                    found = (i, way)
+                    break
+                gtried[i] = near
+            if found is not None:
+                take(found[0], found[1], "grid")
+                continue
+            merged = False
+            for i in free if moving_ok else ():
+                own = {k: j for j in rem for k in sol[j]}
+                bl = [own[b] for c, b in sorted(blk[i].items()) if b in own and own[b] != i]
+                if bl and moving_ok:
+                    j = max(set(bl), key=bl.count)
+                    a, b = (i, j) if i > j else (j, i)       # keep the later story slot
+                    gs[a] = gs[a] + gs[b]
+                    sol[a] = sol[a] + sol[b]
+                    cab[a] = False
+                    for x in range(n):
+                        if b in dep[x]:
+                            dep[x].discard(b)
+                            if x != a:
+                                dep[x].add(a)
+                    dep[a] |= dep[b]
+                    dep[a].discard(a)
+                    rem.discard(b)
+                    todo[a] = None
+                    blk[a] = {}
+                    merged = True
+                    break
+            if merged:
+                continue
+            # held only by parts that stay: the cheapest straight way out says which to lift out (and put back)
+            add = []
+            for i in free[:LIFT_TRY]:
+                best = None
+                for c, (nm, way) in enumerate(cands):
+                    if nm not in ("down", "front", "right", "left", "back", "front-down 100", "right-down 100",
+                                  "left-down 100", "back-down 100"):
+                        continue
+                    bs = self._all_blockers(sol[i], way)
+                    if not bs or any(x not in liftable for x in bs):
+                        continue                    # a moving part, the room, a cabinet, the bench: not this way
+                    cost = sum(len(tl.actors[x].F) for x in bs)
+                    if best is None or cost < best[0]:
+                        best = (cost, bs)
+                if best is not None:
+                    for x in best[1]:
+                        g = liftable[x]
+                        if id(g) not in lifted_ids:
+                            lifted_ids.add(id(g))
+                            add.append(g)
+                    break
+            if add:
+                more = []                            # what is mounted on a lifted part (smaller, touching) comes too
+                for g in add:
+                    gl = np.min([tl.actors[k].V.min(0) for k in g], axis=0) - REST_GAP
+                    gh = np.max([tl.actors[k].V.max(0) for k in g], axis=0) + REST_GAP
+                    vg = float(np.prod(np.maximum(gh - gl, 1.0)))
+                    for h in {id(v): v for v in liftable.values()}.values():
+                        if id(h) in lifted_ids or any(id(h) == id(x) for x in more):
+                            continue
+                        hl = np.min([tl.actors[k].V.min(0) for k in h], axis=0)
+                        hh = np.max([tl.actors[k].V.max(0) for k in h], axis=0)
+                        if not (np.all(hl <= gh) and np.all(gl <= hh)) or float(np.prod(np.maximum(hh - hl, 1.0))) >= vg:
+                            continue
+                        if any(self.CABLE.search(tl.actors[k].label) for k in h):
+                            continue
+                        hs = [k for k in h if tl.actors[k].solid]
+                        gs_ = [k for k in g if tl.actors[k].solid]
+                        if any(_near(self._geom(a_), self._geom(b_), REST_GAP) for a_ in hs for b_ in gs_):
+                            more.append(h)
+                for h in more:
+                    lifted_ids.add(id(h))
+                add = more + add                     # the mounted parts first (taken off before what holds them)
+                for g in add:
+                    new_group(g)
+                    lifted.append(g)
+                print(f"  disasm{tag}: lifting out {len(add)} kept group(s) to free '{tl.actors[gs[free[0]][0]].label[:50]}'"
+                      f": {[tl.actors[g[0]].label[:40] for g in add]}", flush=True)
+                continue
+            stuck = [gs[i] for i in sorted(rem)]
+            for i in sorted(rem):
+                for k in sol[i]:
+                    w.drop(k)
+            break
+        print(f"  disasm{tag}: {len(out)} out ({sum(1 for o in out if o[2] == 'lay')} laid, "
+              f"{sum(1 for o in out if o[2] == 'grid')} by grid), {len(lifted)} kept groups lifted, {len(stuck)} stuck, "
+              f"{nchk} path checks, {time.time() - t0:.0f} s", flush=True)
+        return out, lifted, stuck
+
+    def _liftable(self, keep):
+        """Kept parts that may be lifted out and put back to let a part in: their groups (groups()), if the group's box
+        is under BIG_L litres (a lid, a door, a lens; not a cabinet, the bench or the frame)."""
+        out = {}
+        for g in self.groups(keep):
+            V = np.vstack([self.tl.actors[k].V for k in g])
+            cable = all(self.CABLE.search(self.tl.actors[k].label) for k in g)
+            if cable or float(np.prod(np.maximum(V.max(0) - V.min(0), 1.0))) <= BIG_L * 1e6:
+                for k in g:
+                    out[k] = g                         # (a cable is taken up along its route and laid again)
+        return out
+
+    def build_up_seq(self, prefs=None):
+        """The leaving parts come out in the order the start scene comes apart; the new parts go in in the reverse of
+        the order the finished scene comes apart. A kept part that blocks either (a lens over a new tube, the cabinet's
+        door) is lifted out with the leaving parts and put back with the new ones."""
+        tl = self.tl
+        lv = self.leaving()
+        nw = self.new_parts()
+        keep = sorted({k for k in self.Bm.values() if k.startswith("A|")})
+        start = [k for k in self.Am.values()]
+        end = sorted(set(self.Bm.values()))
+        cpath = S.CACHE / f"v2-seq-ch{self.num}-{model_sig()}.json"
+        if os.environ.get("FT_V2_ANYCACHE") and not cpath.exists():
+            old = sorted(S.CACHE.glob(f"v2-seq-ch{self.num}-*.json"), key=lambda q: q.stat().st_mtime)
+            cpath = old[-1] if old else cpath
+        cached = json.loads(cpath.read_text()) if cpath.exists() and not os.environ.get("FT_V2_REPLAN") else None
+        if cached is not None and all(k in tl.actors for ph in ("in", "out", "x") for g, _, _ in cached[ph] for k in g):
+            def tup(ph):
+                return [(list(g), None if w_ is None else [tuple(p_) for p_ in w_], h) for g, w_, h in cached[ph]]
+            seq_in, seq_out, seq_x = tup("in"), tup("out"), tup("x")
+            st_in, st_out, st_x = cached["st_in"], cached["st_out"], cached["st_x"]
+            temp = set(cached["temp"])
+            for world, phs in ((end, (seq_in, seq_x)), (start, (seq_out,))):   # the joints, for the audit and checks
+                self._world_parts(world)
+                for ph in phs:
+                    for g, _, _ in ph:
+                        sol_ = [k for k in g if tl.actors[k].solid]
+                        if sol_:
+                            self._joint_ok(sol_)
+            print(f"  plan read from {cpath.name}", flush=True)
+        else:
+            liftable = self._liftable(keep)
+            self._world_parts(end)
+            gin = self.groups(nw)
+            seq_in, lift_in, st_in = self._disasm(gin, prefs, tag=" in", liftable=liftable)
+            temp = {k for g in lift_in for k in g}
+            self._world_parts(start)
+            gout = self.groups(lv + sorted(temp))
+            seq_out, lift_out, st_out = self._disasm(gout, prefs, tag=" out",
+                                                     liftable={k: g for k, g in liftable.items() if k not in temp})
+            seq_x, st_x = [], []
+            if lift_out:                                 # lifted to let a leaving part out: put back last
+                temp |= {k for g in lift_out for k in g}
+                self._world_parts(end)
+                seq_x, _, st_x = self._disasm(lift_out, prefs, tag=" back", liftable={})
+            S.CACHE.mkdir(parents=True, exist_ok=True)
+            cpath = S.CACHE / f"v2-seq-ch{self.num}-{model_sig()}.json"
+            cpath.write_text(json.dumps(dict(
+                chapter=self.num, a=self.a, b=self.b, temp=sorted(temp), st_in=st_in, st_out=st_out, st_x=st_x,
+                **{ph: [(list(g), w_, h) for g, w_, h in seq] for ph, seq in (("in", seq_in), ("out", seq_out),
+                                                                               ("x", seq_x))})))
+        self._seq_report = dict(temp=len(temp), stuck_in=len(st_in), stuck_out=len(st_out), stuck_back=len(st_x))
+        self._world_parts(start)
+        plans = [(g, w_, h) for g, w_, h in seq_out] + [(g, None, "stuck") for g in st_out]
+        if plans:
+            self.run_plans(plans, verb="taking out", removal=True, temp=temp)
+        plans = [(g, None, "stuck") for g in st_in] + [(g, w_, h) for g, w_, h in seq_in[::-1]] + \
+            [(g, None, "stuck") for g in st_x] + [(g, w_, h) for g, w_, h in seq_x[::-1]]
+        if plans:
+            self.run_plans(plans, verb="adding", removal=False, temp=temp)
+        return lv
+
+    def run_plans(self, plans, verb="adding", stagger=STAGGER, removal=False, seat_v=E.SEAT_V, temp=()):
+        """run() with the paths already planned: [(group, way from outside to the place, how)], how 'path', 'lay' (a
+        cable laid along its route) or 'stuck' (fades, with the reason)."""
+        tl = self.tl
+        allk = [k for g, _, _ in plans for k in g]
+        if removal:
+            self._put(allk)
+        else:
+            self._drop(allk)
+        cur = tl.t
+        moving = []
+        t_end = tl.t
+        for g, way, how in plans:
+            slo, shi = self._swept(g, way)
+            vert = way is not None and len(way) == 2 and abs(way[0][0]) < 1e-6 and abs(way[0][1]) < 1e-6
+            t0 = cur
+            for (te, a, b, vt, fd) in moving:
+                if vert and vt:
+                    continue
+                if te > t0 and np.all(a <= shi) and np.all(slo <= b):
+                    t0 = max(t0, te + 0.05)
+            tl.t = t0
+            lab = self._label(g)
+            vb = ("putting back" if not removal else "lifting out") if set(g) & set(temp) and not (set(g) - set(temp)) \
+                else verb
+            if not removal:
+                self._put(g)
+            if how == "lay":
+                end = self._lay(g, out=removal)
+            elif how == "stuck" or way is None:
+                end = self._fade(g, why="no straight path out (enclosed)", out=removal)
+            elif removal:
+                Pm = tl.remove(g, way=[tuple(w_) for w_ in way[::-1]], verb=vb, label=lab, seat_v=seat_v)
+                end = t0 + Pm.T
+            else:
+                Pm = tl.insert(g, way=way, verb=vb, label=lab, seat_v=seat_v)
+                end = t0 + Pm.T
+            moving.append((end, slo, shi, vert, False))
+            t_end = max(t_end, end)
+            cur = t0 + stagger
+        tl.t = max(t_end, cur) + 0.2
+        _flush()
+
+    def _lay(self, g, out=False):
+        """A cable, hose or tube laid along its own route from one end (out=True: taken up from the far end): the
+        drawn part grows along its length and never leaves its place in the model, so it passes through nothing."""
+        tl = self.tl
+        t0 = tl.t
+        K = 24
+        L = 0.0
+        evs = []
+        for k in g:
+            a_ = tl.actors[k]
+            s, frames = _lay_frames(a_.V, a_.F, K)
+            L = max(L, float(np.ptp(a_.V, axis=0).max()))
+            evs.append((k, frames))
+        dur = float(np.clip(L / 400.0, 0.8, 2.0))
+
+        def fn(st, t, evs=evs, t0=t0, dur=dur, out=out):
+            if t < t0:
+                return
+            p = min(1.0, (t - t0) / dur)
+            q = 1.0 - p if out else p
+            i = int(round(q * K))
+            for k, frames in evs:
+                if out and p >= 1.0:
+                    st[k]["vis"] = False
+                    continue
+                st[k]["vis"] = True
+                st[k]["morph"] = (round(i / K, 3), frames[i])
+        tl.events.append((t0, t0 + dur, fn))
+        for k in g:
+            if tl.actors[k].solid:
+                if out:
+                    tl.world.drop(k)
+                else:
+                    tl.world.put_geom(k, self._geom(k))
+        word = "taking up along its route" if out else "laying along its route"
+        tl.overlay("adding", (word + " (flexible)", self._label(g)), t0, t0 + dur + 0.5)
+        tl.notes.append(dict(t=round(t0, 2), what="take up" if out else "lay", names=g, how="along its route",
+                             seconds=round(dur, 2)))
+        _LAYS.append(dict(chapter=self.num, t=round(t0, 2), out=out, parts=[tl.actors[n].label for n in g]))
+        return t0 + dur
 
 
 def verify_end(story):
@@ -975,6 +1745,7 @@ def stage_chapter(num, key):
     s.cal(t_in if prev else stage_start(key), "")
     new = [r for r in BOXES if t_in < r["arr"] <= stage_start(key)]
     tl.shot(CAMS["staging"])
+    t_shot = tl.t
     if new:
         tl.caption("More boxes arrive", f"{len(new)} by {day_txt(stage_start(key))}")
         s.arrivals(new)
@@ -983,6 +1754,8 @@ def stage_chapter(num, key):
     mine = [r for r in BOXES if stage_first(r) == key and r["arr"] <= stage_start(key)]
     if mine:
         s.unpack(mine)
+    if tl.t - t_shot < MIN_SHOT:                  # #363 item 4: no shot shorter than video_qa's 4 s median run
+        tl.wait(MIN_SHOT - (tl.t - t_shot))
     tl.shot(CAMS[STAGE_CAM[key]])
     tl.caption(f"{key}: parts go in", "each along a path checked every 2 mm against what is already there")
     s.speed("assembly time-lapse: parts carried at 1.5 m/s, set down at 90 mm/s")
@@ -1056,6 +1829,22 @@ def ch3():
     return s
 
 
+def _motor_frames(key):
+    """motor_cable.py's meshes of the vibration motor's cable at N hopper positions (same triangles), or None."""
+    try:
+        import motor_cable as MC
+    except ImportError:
+        return None
+    d = MC.load(key)
+    if d is None and os.environ.get("FT_V2_ANYCACHE"):
+        old = sorted(S.CACHE.glob(f"v2-motorcable-{key}-*.pkl"), key=lambda q: q.stat().st_mtime)
+        d = pickle.loads(old[-1].read_bytes()) if old else None
+    if d is None or not all(len(f["V"]) == len(d["frames"][0]["V"]) for f in d["frames"]):
+        print(f"  ! no motor-cable frames for {key}: the cable rides with the hopper", flush=True)
+        return None
+    return d
+
+
 def _parks(key):
     import ft_checks as FC
     state, bed = VARIANTS[key]
@@ -1099,6 +1888,37 @@ def ch4():
         if t < a_scan:
             return left - hx0 + f_sp(t - a_sp)
         return right - hx0
+    # v2.1 (#363 item 2): the vibration motor's cable flexes (its rolling loop) instead of riding with the hopper
+    cab = [k for k in rec if tl.actors[k].label.startswith("Vibration motor cable")]
+    mc = _motor_frames("FT-1") if cab else None
+    if mc is not None:
+        xs = np.array([f["hx"] for f in mc["frames"]])
+        Vs = [f["V"] for f in mc["frames"]]
+        Vb = {k: tl.actors[k].V for k in cab}
+        i0 = int(np.clip(np.searchsorted(xs, hx0), 1, len(xs) - 1))
+        w0 = float(np.clip((hx0 - xs[i0 - 1]) / max(xs[i0] - xs[i0 - 1], 1e-9), 0.0, 1.0))
+        V0 = Vs[i0 - 1] * (1.0 - w0) + Vs[i0] * w0
+        dev = max(float(np.abs(V0 - Vb[k]).max()) if len(V0) == len(Vb[k]) else 1e9 for k in cab)
+        print(f"  motor cable: {len(xs)} positions, {dev:.2f} mm from the drawn cable at hx {hx0:.1f}", flush=True)
+        if dev > 2.0:
+            mc = None
+    if mc is not None:
+        rec = [k for k in rec if k not in cab]
+
+        def flex(st, t):
+            if t < a0 - 1e-3:
+                return
+            if t >= t_end + 0.8:                  # the time-lapse (t1) puts the hopper back where the model draws it
+                for k in cab:
+                    st[k]["morph"] = ("as built", Vb[k])
+                return
+            x = hx0 + hx(min(t, t_end))
+            i = int(np.clip(np.searchsorted(xs, x), 1, len(xs) - 1))
+            w = float(np.clip((x - xs[i - 1]) / max(xs[i] - xs[i - 1], 1e-9), 0.0, 1.0))
+            V = Vs[i - 1] * (1.0 - w) + Vs[i] * w
+            for k in cab:
+                st[k]["morph"] = (round(x, 1), V)
+        tl.events.append((a0 - 1e-3, t_end + 0.8, flex))
     tl.stage(rec, lambda t: (hx(t), 0.0, 0.0), a0 - 1e-3, t_end)
     tl.stage(pis, lambda t: (0.0, 0.0, -LAYER if t >= a_sp - 0.3 else 0.0), a0, t_end)
 
@@ -1158,10 +1978,15 @@ def ch5():
     T3 = M.T3
     cx, cy = T3["c"]
     bl = [(x0 + cx, y0 + cy, x1 + cx, y1 + cy) for (x0, x1, y0, y1) in T3["blanks"]]
-    n = int(round(T3["blank_h"] / LAYER))
+    t3p = SC.program().get("t3")                # process/optics_t3.py's program for the three blanks
+    n = t3p["n_layers"] if t3p else int(round(T3["blank_h"] / LAYER))
     step = max(1, math.ceil(n / 240))
     tl.shot(CAMS["wellt3"])
-    tl.overlay("scan", "hatch drawn by the video (scan.py's generator: 0.1 mm, 67 deg a layer); no T3 build program yet")
+    if t3p:
+        tl.overlay("scan", f"the T3 build program ({t3p['file']}, process/optics_t3.py): hatch 0.10 mm, turning 67 "
+                           f"deg a layer, then each contour; every 4th hatch line drawn")
+    else:
+        tl.overlay("scan", "hatch drawn by the video (scan.py's generator: 0.1 mm, 67 deg a layer); no T3 program found")
     tl.caption("Three bars a build", f"three blanks of 104 x 13 mm, {T3['blank_h']:.0f} mm tall: {n} layers, one frame "
                                      f"per {step}")
     s.speed(f"time-lapse: one frame per {step} layers")
@@ -1182,8 +2007,12 @@ def ch5():
         V, F = boxes_mesh(plate, -h, 0.0)
         st["_fx"]["powder bed"] = dict(kind="mesh", data=(V, F), color="#8b8d8f", opacity=0.30, solid=False, key=f"p{k}")
         vec = []
-        for b in bl:
-            vec += SC._hatch_box(b[0] + 0.05, b[1] + 0.05, b[2] - 0.05, b[3] - 0.05, (67.0 * k) % 180.0, 0.4, 1250.0)
+        if t3p:                                 # layer k's vectors: the contours and every 4th hatch line
+            seg = t3p["layer"](k - 1)
+            vec = [v for i, v in enumerate(seg) if v[5] == 1 or i % 4 == 0]
+        else:
+            for b in bl:
+                vec += SC._hatch_box(b[0] + 0.05, b[1] + 0.05, b[2] - 0.05, b[3] - 0.05, (67.0 * k) % 180.0, 0.4, 1250.0)
         st["_fx"]["scan"] = fx_lines([((x0, y0, 0.05), (x1, y1, 0.05)) for (x0, y0, x1, y1, *_) in vec], "#ffb000", 1.2)
     tl.fx(grow, t1, t1 + T + 0.2)
     tl.wait(0.3 + T + 1.0)

@@ -447,6 +447,11 @@ def concat():
         for p in sorted(SEG.glob(f"sheet-ch{i['chapter']}-*.jpg"), key=lambda p: int(p.stem.split("-")[-1])):
             sheet.append((i["chapter"], 0, Image.open(p).convert("RGB")))
     _finish(mp4, k, chap_txt, shots, sum(i["composed_s"] for i in infos), sheet)
+    # v2.1 (#363 item 4): the exact chapter starts for video_qa.py --compose-json (chapters.txt rounds them down to whole
+    # seconds, so a chapter's window there opens on the last fraction of a second of the chapter before)
+    yt = [dict(at=c.split(" ", 1)[0], title=c.split(" ", 1)[1]) for i in infos for c in i["chap_txt"][:1]]
+    qa = dict(fps=E.FPS, youtube_chapters=yt, chapters=[dict(frames=i["k1"] - i["k0"]) for i in infos])
+    (OUT / "qa_chapters.json").write_text(json.dumps(qa, indent=1) + "\n")
 
 
 if __name__ == "__main__":

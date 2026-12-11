@@ -126,6 +126,7 @@ def _find_program():
 FT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRACKS_NPZ = os.path.join(FT, "process", "out", "rung2_single_tracks.npz")
 BUILD_NPZ = os.path.join(FT, "process", "out", "build_first_coupons_15mm.npz")
+T3_NPZ = os.path.join(FT, "process", "out", "build_t3_three_bars_11mm.npz")
 
 
 def program():
@@ -151,7 +152,17 @@ def program():
         Lk = bp.layer(k)
         return [(float(a), float(b), float(c), float(d), float(v)) for (a, b, c, d), v in zip(Lk.segs, Lk.speed_mm_s)]
     ps = bp.meta["psets"]
-    return dict(source=f"process/out/{os.path.basename(TRACKS_NPZ)} and {os.path.basename(BUILD_NPZ)} (the process "
+    t3 = None
+    if os.path.exists(T3_NPZ):                 # FT-1T3's three bars (process/optics_t3.py program)
+        b3 = SP.load_npz(T3_NPZ)
+
+        def layer_t3(k, b3=b3):
+            Lk = b3.layer(k)
+            return [(float(a), float(b), float(c), float(d), float(v), int(kd))
+                    for (a, b, c, d), v, kd in zip(Lk.segs, Lk.speed_mm_s, Lk.kind)]
+        t3 = dict(layer_um=b3.layer_mm * 1000.0, n_layers=b3.n_layers, parts=b3.meta["parts"], layer=layer_t3,
+                  file=os.path.basename(T3_NPZ), height_mm=b3.n_layers * b3.layer_mm, psets=b3.meta["psets"])
+    return dict(t3=t3, source=f"process/out/{os.path.basename(TRACKS_NPZ)} and {os.path.basename(BUILD_NPZ)} (the process "
                        f"worker's scan programs)",
                 placeholder=False, tracks=tracks, tracks_timing=tp.timing(),
                 tracks_file=os.path.basename(TRACKS_NPZ),

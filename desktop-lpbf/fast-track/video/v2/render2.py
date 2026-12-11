@@ -149,9 +149,13 @@ def render(s, d, nfr, stills=0, every=1):
     from PIL import Image
     pv.OFF_SCREEN = True
     tl = s.tl
-    for f in d.glob("*.jpg"):
-        f.unlink()
-    if os.environ.get("FT_V2_EARLY_GL"):
+    dry = bool(os.environ.get("FT_V2_AUDIT_ONLY"))     # the audit's record without drawing (for checking paths fast)
+    if not dry:
+        for f in d.glob("*.jpg"):
+            f.unlink()
+    if dry:
+        pl = None
+    elif os.environ.get("FT_V2_EARLY_GL"):
         pl = plotter()
         if hasattr(pl, "clear_actors"):
             pl.clear_actors()
@@ -161,7 +165,7 @@ def render(s, d, nfr, stills=0, every=1):
         pl.enable_anti_aliasing("fxaa")
         pl.enable_depth_peeling(number_of_peels=3)
     acts, edges = {}, {}
-    for n, a in tl.actors.items():
+    for n, a in (tl.actors.items() if pl is not None else ()):
         pd = polydata(a.V, a.F)
         acts[n] = pl.add_mesh(pd, color=hex2rgb(a.color), opacity=a.opacity, **MAT)
         acts[n].SetVisibility(False)
@@ -201,8 +205,10 @@ def render(s, d, nfr, stills=0, every=1):
             key = (vis, tuple(np.round(off, 4)), None if sc is None else tuple(np.round(sc, 5)), round(x["op"], 3), x["color"],
                    None if mo is None else mo[0])
             sig.append(key)
-            act = acts[name]
-            if prev_pose.get(name) != key:
+            act = acts.get(name)
+            if act is None:
+                prev_pose[name] = key
+            elif prev_pose.get(name) != key:
                 act.SetVisibility(vis)
                 act.SetPosition(*map(float, off))
                 if sc is not None:
@@ -241,7 +247,7 @@ def render(s, d, nfr, stills=0, every=1):
             else:
                 k = ("M", f.get("key"), f["color"], f["opacity"])
             sig.append((fname, k))
-            if fxkey.get(fname) == k:
+            if fxkey.get(fname) == k or pl is None:
                 continue
             fxkey[fname] = k
             if f["kind"] == "lines":
@@ -265,7 +271,10 @@ def render(s, d, nfr, stills=0, every=1):
         sig = hashlib.blake2b(repr(sig).encode(), digest_size=10).hexdigest()
         # motion is drawn at FPS / HALF new images a second (each shown HALF times); a cut is drawn at once
         rendered = sig != last_sig and (n % HALF == 0 or csig != last_csig or last_img < 0)
-        if rendered:
+        if rendered and pl is None:
+            last_sig, last_img, last_csig = sig, n, csig
+            nr += 1
+        elif rendered:
             pl.camera.position = cam.pos
             pl.camera.focal_point = cam.focal
             pl.camera.up = cam.up
@@ -306,7 +315,8 @@ def render(s, d, nfr, stills=0, every=1):
             print(f"  frame {n}/{nfr}  rendered {nr}  {el:.0f} s", flush=True)
     meta.close()
     arec.close()
-    pl.close()
+    if pl is not None:
+        pl.close()
     print(f"  {nr} frames rendered of {len(which)}", flush=True)
 
 

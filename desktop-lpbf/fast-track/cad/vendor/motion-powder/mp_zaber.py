@@ -136,10 +136,39 @@ def x_lsm(model="X-LSM150B-E03", pos=0.0):
     return dict(body=body, hardware=hw, carriage=car.translate(V(dx, 0, 0)))
 
 
+@functools.lru_cache(maxsize=None)
+def _vsr_body_slotted():
+    """The X-VSR20A's body with the platform's travel slot (#363, v2.1). Rebuilt from the STEP, the body is one solid
+    block from z 0 to 66, and the platform's skirt (its 12 solids, z 20 to 73 at lift 0) runs down inside it: 1,884 mm3
+    of overlap at lift 0, so the platform drawn traveling down a build went into the body (the video's frame audit,
+    46.9 mm). Cutting the platform at the bottom of its travel out of the body leaves the slot it travels in: the
+    platform's sweep over the whole 20 mm (nine copies 2.5 mm apart, fused) takes out the same 1,883 mm3, since rising
+    only lessens the overlap, and the cut body meets the platform at no lift (0 mm3 at 0, 1.3, 7.7, 15 and 20 mm).
+    Cached as BREP beside the rebuilt solids."""
+    body, _, plat = _groups("X-VSR20A-E01")
+    fr = FRAMES["X-VSR20A-E01"]
+    raw = (D.DERIVED / f"{fr['key']}.json").read_bytes()
+    h = hashlib.sha256(raw + pathlib.Path(D.__file__).read_bytes() + b"slot-v1").hexdigest()[:16]
+    cf = CACHE / f"{fr['key']}-slot-{h}.brep"
+    if cf.exists():
+        try:
+            return cq.Shape.importBrep(str(cf))
+        except Exception:  # noqa: BLE001
+            pass
+    cut = body.cut(plat)
+    try:
+        CACHE.mkdir(exist_ok=True)
+        cut.exportBrep(str(cf))
+    except Exception:  # noqa: BLE001  (the cache is only a speed-up)
+        pass
+    return cut
+
+
 def x_vsr20a(lift=0.0):
-    """dict(body, hardware, platform) for the X-VSR20A-E01 in ft_vendor's local frame, the platform up by lift."""
-    body, hw, plat = _groups("X-VSR20A-E01")
-    return dict(body=body, hardware=hw, platform=plat.translate(V(0, 0, lift)))
+    """dict(body, hardware, platform) for the X-VSR20A-E01 in ft_vendor's local frame, the platform up by lift. The
+    body has the platform's travel slot cut in it (_vsr_body_slotted)."""
+    _, hw, plat = _groups("X-VSR20A-E01")
+    return dict(body=_vsr_body_slotted(), hardware=hw, platform=plat.translate(V(0, 0, lift)))
 
 
 @functools.lru_cache(maxsize=None)
