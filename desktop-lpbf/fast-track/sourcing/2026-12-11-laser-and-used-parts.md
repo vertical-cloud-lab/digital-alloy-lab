@@ -250,7 +250,7 @@ pages showed them. "Same" means the same as the row's previous read.
 | G5 | Alpha Omega Series 3000, SURPLUSASSETHOLDINGSINC, Galion OH | $650.00 OBO + $27.65; last item; 30-day returns; 14,399 ratings, 99.9 %, since 2000 | same | 15:42 |
 | S2 | Thorlabs LG1 glasses | $217.47, "Available Today" | same | 15:38 |
 | S3 | McMaster 6435T23 Class D extinguisher | $920.22, "Delivers Tuesday" | same | 15:38 |
-| F1t | Speedy Metals | lead time 2–3 business days | same | 15:38 |
+| F1t | Speedy Metals | the site's banner: "our current estimated lead time is 2-3 business days" (burn plate 10–15) | the row had 1–2 business days, from the FAQ | 15:38 |
 | F1e | wire EDM estimate (a blog page, not a listing) | - | - | 15:39 |
 | P1 | Cleatech glovebox | $2,730.00 | same | 15:39 |
 | MON1b | Computar M0814-MP2 | $164.00 sale (regular $250.00) | same | 15:39 |
