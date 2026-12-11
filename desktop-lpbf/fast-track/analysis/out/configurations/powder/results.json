@@ -1,0 +1,1982 @@
+{
+ "records": [
+  {
+   "config": "FT-0",
+   "metric": "recoater_type",
+   "value": "hand-pushed 48 x 12 x 30 mm ground spreader bar on shims; no hopper, no stage",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md short answer; fast-track/parts.csv M4",
+   "note": "single tracks and single-layer pads only"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "recoater_type",
+   "value": "vibrated V hopper MK-08 (3.0 mm slot, lips 2.0 mm above the powder plane, 46 mm blade) with a 3 mm silicone cord 12 mm behind the slot",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md §3.3; desktop-lpbf/powder-deposit.md §4",
+   "note": "Zaber X-LSM150B-E03 in the box (66.6 mm between the Ø40's parks; the X-LSM100B before 2026-12-09)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "recoater_type",
+   "value": "vibrated V hopper MK-28 (30 x 57 x 95 mm, 1.5 mm slit 55.4 mm long, lips 1.0 mm above the powder plane) with a 3 mm silicone cord 17 mm behind the slit, 57 mm",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/cad/README.md (FT-1T3 section); desktop-lpbf/powder-deposit.md §4",
+   "note": "Zaber X-LSM150B-E03 (152.4 mm; 140.5 mm used)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "recoater_type",
+   "value": "the Ø40's hopper MK-08 and cord, as FT-1-d40",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md §FT-1T3 and §3.3",
+   "note": "Zaber X-LSM100B-E03 (101.6 mm; 66.6 mm used) in the vacuum cube"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "recoater_type",
+   "value": "the Ø40's hopper MK-08 with a 30 mm insert in its outlet, and its cord",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md §FT-1T3; fast-track/cad/ft_model.py D25",
+   "note": "a Ø25 sleeve in the Ø40 well, Ø24.8 plate"
+  },
+  {
+   "config": "PR266",
+   "metric": "recoater_type",
+   "value": "S / M / L wedge reservoirs with shutters over a fluted metering roller and a chute ending 37 mm above the floor; HSS wide-nose blade (cord and carbon-fiber brush as swap-ins) on a servo ball screw",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/modules.md §3; desktop-lpbf/README.md §3.3; desktop-lpbf/powder-deposit.md §9",
+   "note": "the roller's flutes are not drawn"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "hopper_volume",
+   "value": 125.0,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/cad/README.md (FT-1T3 section)",
+   "note": "30 x 57 x 95 mm hollow V"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "hopper_capacity_alsi10mg",
+   "value": 175.0,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §6 (budget.py)",
+   "note": "125 cm3 at the apparent density 1.40 g/cm3 (Kraner et al. 2020)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "hopper_capacity_316l",
+   "value": 515.9,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the same volume at the same packing (0.52): 4.13 g/cm3 x 125 cm3"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "hopper_volume",
+   "value": 30.0,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md §3.3",
+   "note": "20 x 46 mm hopper"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "hopper_capacity_alsi10mg",
+   "value": 42.0,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §6 (budget.py)",
+   "note": "30 cm3 at the apparent density 1.40 g/cm3 (Kraner et al. 2020)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "hopper_capacity_316l",
+   "value": 123.8,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the same volume at the same packing (0.52): 4.13 g/cm3 x 30 cm3"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "hopper_volume",
+   "value": 30.0,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md §3.3",
+   "note": "the Ø40's hopper"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "hopper_capacity_alsi10mg",
+   "value": 42.0,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §6 (budget.py)",
+   "note": "30 cm3 at the apparent density 1.40 g/cm3 (Kraner et al. 2020)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "hopper_capacity_316l",
+   "value": 123.8,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the same volume at the same packing (0.52): 4.13 g/cm3 x 30 cm3"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "hopper_volume",
+   "value": 30.0,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md §FT-1T3",
+   "note": "the Ø40's hopper; the insert's own volume is not in the repo"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "hopper_capacity_alsi10mg",
+   "value": 42.0,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "desktop-lpbf/powder-deposit.md §6 (budget.py)",
+   "note": "30 cm3 at the apparent density 1.40 g/cm3 (Kraner et al. 2020)"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "hopper_capacity_316l",
+   "value": 123.8,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the same volume at the same packing (0.52): 4.13 g/cm3 x 30 cm3"
+  },
+  {
+   "config": "FT-0",
+   "metric": "hopper_volume",
+   "value": null,
+   "unit": "cm3",
+   "status": "not modeled",
+   "source": "desktop-lpbf/fast-track/README.md",
+   "note": "no hopper: the operator puts a heap in front of the bar"
+  },
+  {
+   "config": "PR266",
+   "metric": "hopper_volume",
+   "value": "38 / 97 / 233",
+   "unit": "cm3 (S / M / L reservoirs)",
+   "status": "from repo",
+   "source": "desktop-lpbf/modules.md §3; desktop-lpbf/README.md §3.3",
+   "note": "80 % fills of 41 / 104 / 250 g of AlSi10Mg (desktop-lpbf/tensile-bars.md §10.6 (branch claude/issue-338-20261209-0337))"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "smallest_load_alsi10mg",
+   "value": 164.0,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/tensile-bars.md §10.2 (branch claude/issue-338-20261209-0337)",
+   "note": "three sub-size E8 bars, 11 mm build: 152 g dosed at 1.8x plus leveling and heel"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "smallest_load_share_of_hopper",
+   "value": 0.9371,
+   "unit": "fraction",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "164 g of the hopper's 175 g"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "smallest_load_316l",
+   "value": 483.4,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the same powder volume in 316L: x 2.948 (7,900 / 2,680 kg/m3)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "smallest_load_alsi10mg",
+   "value": 36.0,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/tensile-bars.md §10.6 (branch claude/issue-338-20261209-0337)",
+   "note": "10 mm build of density cubes at 1.8x, plus 0.5 mm of leveling doses and the heel"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "smallest_load_share_of_hopper",
+   "value": 0.8571,
+   "unit": "fraction",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "36 g of the hopper's 42 g"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "smallest_load_316l",
+   "value": 106.1,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the same powder volume in 316L: x 2.948 (7,900 / 2,680 kg/m3)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "smallest_load_alsi10mg",
+   "value": 36.0,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/tensile-bars.md §10.6 (branch claude/issue-338-20261209-0337)",
+   "note": "the Ø40 bed's load: FT-1V keeps the Ø40 (10 mm build of density cubes)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "smallest_load_share_of_hopper",
+   "value": 0.8571,
+   "unit": "fraction",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "36 g of the hopper's 42 g"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "smallest_load_316l",
+   "value": 106.1,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the same powder volume in 316L: x 2.948 (7,900 / 2,680 kg/m3)"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "smallest_load_alsi10mg",
+   "value": 15.0,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/tensile-bars.md §10.6 (branch claude/issue-338-20261209-0337)",
+   "note": "10 mm build of density cubes on the Ø24.8 plate, outlet cut to 30 mm"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "smallest_load_share_of_hopper",
+   "value": 0.3571,
+   "unit": "fraction",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "15 g of the hopper's 42 g"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "smallest_load_316l",
+   "value": 44.22,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the same powder volume in 316L: x 2.948 (7,900 / 2,680 kg/m3)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "smallest_load_alsi10mg",
+   "value": null,
+   "unit": "g",
+   "status": "not modeled",
+   "source": "desktop-lpbf/fast-track/README.md",
+   "note": "no build: one 40 um layer on the Ø39.8 plate is 0.067 g at 0.5 packing; the heap is the operator's scoop"
+  },
+  {
+   "config": "PR266",
+   "metric": "smallest_load_alsi10mg",
+   "value": "26 / 70 / 138",
+   "unit": "g (S25 / M50 / L75, 10 mm build)",
+   "status": "from repo",
+   "source": "desktop-lpbf/tensile-bars.md §10.6 (branch claude/issue-338-20261209-0337)",
+   "note": "three-bar module B3: 187 g"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_mass_40um",
+   "value": 0.3051,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "40 um over the plate at 0.5 packing, AlSi10Mg"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "slit_length",
+   "value": 55.42,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS",
+   "note": "inside the end walls"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "stroke",
+   "value": 140.5,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS; desktop-lpbf/fast-track/control/ftctl/config.py",
+   "note": "park to park, spread at 40 mm/s"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "dose_per_stroke_as_drawn",
+   "value": 7.662,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "vibrator on for the whole stroke at 12 V (before the pulse): the bed drags a sheet as thick as the lip gap out of the slit; the DEM's late rate held for the whole stroke."
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "dose_factor_as_drawn",
+   "value": 25.12,
+   "unit": "x layer",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "dose per stroke over the 40 um layer's mass"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "discharge_rate_as_drawn",
+   "value": 39.36,
+   "unit": "mg per mm of slit per s",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_t3_12V_l6_t_end0.8_z_top0.007.json (hopper_dem.py)",
+   "note": "at 40 mm/s, base lot (work of adhesion 1 mJ/m2), coarse grain l = 6"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "dose_per_stroke_pulsed",
+   "value": 0.5987,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "vibrator braked 0.15 s after switching on (ftctl's dose_s since PR 363). The 1.5 mm slit arches after the brake and nothing more comes out."
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "dose_factor_pulsed",
+   "value": 1.963,
+   "unit": "x layer",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "leak_after_stop",
+   "value": 1.033e-14,
+   "unit": "mg per mm of slit per s",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_t3_12V_l6_t_end0.5_z_top0.007_t_off0.15.json (hopper_dem.py)",
+   "note": "late rate (last 0.1 s) after the brake at 0.15 s, base lot. A free-flowing lot (0.5 mJ/m2) does not arch: motor off, it leaks at 40 mg/mm/s after ~0.2 s."
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layer_mass_40um",
+   "value": 0.06668,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "40 um over the plate at 0.5 packing, AlSi10Mg"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "slit_length",
+   "value": 44.42,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS",
+   "note": "inside the end walls"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "stroke",
+   "value": 66.6,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS; desktop-lpbf/fast-track/control/ftctl/config.py",
+   "note": "park to park, spread at 40 mm/s"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "dose_per_stroke_as_drawn",
+   "value": 6.449,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "vibrator on for the whole stroke at 12 V (before the pulse): the bed drags a sheet as thick as the lip gap out of the slit; the DEM's late rate held for the whole stroke."
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "dose_factor_as_drawn",
+   "value": 96.71,
+   "unit": "x layer",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "dose per stroke over the 40 um layer's mass"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "discharge_rate_as_drawn",
+   "value": 87.19,
+   "unit": "mg per mm of slit per s",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "at 40 mm/s, base lot (work of adhesion 1 mJ/m2), coarse grain l = 6"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "dose_per_stroke_pulsed",
+   "value": 6.022,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "vibrator braked 0.15 s after switching on (ftctl's dose_s since PR 363). The 3.0 mm slot does not arch: it keeps leaking at 78 mg/mm/s, so the pulse does not set the dose."
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "dose_factor_pulsed",
+   "value": 90.31,
+   "unit": "x layer",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "leak_after_stop",
+   "value": 78.23,
+   "unit": "mg per mm of slit per s",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007_t_off0.15.json (hopper_dem.py)",
+   "note": "late rate (last 0.1 s) after the brake at 0.15 s, base lot. Needs a shutter under the slot or a slot near 1.5 mm."
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layer_mass_40um",
+   "value": 0.06668,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "40 um over the plate at 0.5 packing, AlSi10Mg"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "slit_length",
+   "value": 44.42,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS",
+   "note": "inside the end walls"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "stroke",
+   "value": 66.6,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS; desktop-lpbf/fast-track/control/ftctl/config.py",
+   "note": "park to park, spread at 40 mm/s"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "dose_per_stroke_as_drawn",
+   "value": 6.449,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "vibrator on for the whole stroke at 12 V (before the pulse): the bed drags a sheet as thick as the lip gap out of the slit; the DEM's late rate held for the whole stroke."
+  },
+  {
+   "config": "FT-1V",
+   "metric": "dose_factor_as_drawn",
+   "value": 96.71,
+   "unit": "x layer",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "dose per stroke over the 40 um layer's mass"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "discharge_rate_as_drawn",
+   "value": 87.19,
+   "unit": "mg per mm of slit per s",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "at 40 mm/s, base lot (work of adhesion 1 mJ/m2), coarse grain l = 6"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "dose_per_stroke_pulsed",
+   "value": 6.022,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "vibrator braked 0.15 s after switching on (ftctl's dose_s since PR 363). The 3.0 mm slot does not arch: it keeps leaking at 78 mg/mm/s, so the pulse does not set the dose."
+  },
+  {
+   "config": "FT-1V",
+   "metric": "dose_factor_pulsed",
+   "value": 90.31,
+   "unit": "x layer",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1V",
+   "metric": "leak_after_stop",
+   "value": 78.23,
+   "unit": "mg per mm of slit per s",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007_t_off0.15.json (hopper_dem.py)",
+   "note": "late rate (last 0.1 s) after the brake at 0.15 s, base lot. Needs a shutter under the slot or a slot near 1.5 mm."
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layer_mass_40um",
+   "value": 0.02589,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py and desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "40 um over the plate at 0.5 packing, AlSi10Mg"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "slit_length",
+   "value": 30.0,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "fast-track/cad/ft_model.py D25",
+   "note": "the outlet cut to 30 mm by the insert"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "stroke",
+   "value": 66.6,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS; desktop-lpbf/fast-track/control/ftctl/config.py",
+   "note": "park to park, spread at 40 mm/s"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "dose_per_stroke_as_drawn",
+   "value": 4.355,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py and desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "vibrator on for the whole stroke at 12 V (before the pulse): the bed drags a sheet as thick as the lip gap out of the slit; the DEM's late rate held for the whole stroke. The Ø40 hopper's DEM rate per mm of slot over the 30 mm outlet."
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "dose_factor_as_drawn",
+   "value": 168.2,
+   "unit": "x layer",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py and desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "dose per stroke over the 40 um layer's mass"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "discharge_rate_as_drawn",
+   "value": 87.19,
+   "unit": "mg per mm of slit per s",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "at 40 mm/s, base lot (work of adhesion 1 mJ/m2), coarse grain l = 6"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "dose_per_stroke_pulsed",
+   "value": 4.067,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py and desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "vibrator braked 0.15 s after switching on (ftctl's dose_s since PR 363). The 3.0 mm slot does not arch: it keeps leaking at 78 mg/mm/s, so the pulse does not set the dose. The Ø40 hopper's DEM rate per mm of slot over the 30 mm outlet."
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "dose_factor_pulsed",
+   "value": 157.1,
+   "unit": "x layer",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py and desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "leak_after_stop",
+   "value": 78.23,
+   "unit": "mg per mm of slit per s",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007_t_off0.15.json (hopper_dem.py)",
+   "note": "late rate (last 0.1 s) after the brake at 0.15 s, base lot. Needs a shutter under the slot or a slot near 1.5 mm."
+  },
+  {
+   "config": "FT-0",
+   "metric": "dose_per_stroke_as_drawn",
+   "value": null,
+   "unit": "g",
+   "status": "not modeled",
+   "source": "desktop-lpbf/fast-track/README.md",
+   "note": "dosed by hand"
+  },
+  {
+   "config": "PR266",
+   "metric": "dose_factor_as_drawn",
+   "value": 1.8,
+   "unit": "x layer",
+   "status": "estimate",
+   "source": "desktop-lpbf/budgets.py; desktop-lpbf/modules.md §3; desktop-lpbf/README.md §3.3",
+   "note": "the design's dose factor, metered by the fluted roller in turns per powder; the roller's flutes are not drawn, so its dose and evenness are not modeled (desktop-lpbf/powder-deposit.md §9)"
+  },
+  {
+   "config": "PR266",
+   "metric": "layer_mass_30um",
+   "value": "0.020 / 0.081 / 0.181",
+   "unit": "g (S25 / M50 / L75)",
+   "status": "from repo",
+   "source": "desktop-lpbf/doser-line.md; desktop-lpbf/analysis/doser-line/out/budget.md",
+   "note": "30 um at 0.5 packing; at 40 um 0.027 / 0.107 / 0.242 g"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "deposit_even_line",
+   "value": "yes: an even sheet, no gaps",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4",
+   "note": "as drawn at 12 V the bed drags out a sheet 0.91 mm high, 0.98 mg/mm2; it starts 8 mm before the plate"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "sheet_mass_cv_per_1mm",
+   "value": 15,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4",
+   "note": "CV of the sheet's mass per mm of travel; most of it is the counting noise of ~90 coarse grains a bin"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "sheet_mass_cv_per_2mm",
+   "value": 8,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4",
+   "note": "CV of the sheet's mass per mm of travel; most of it is the counting noise of ~90 coarse grains a bin"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "sheet_mass_cv_per_4mm",
+   "value": 4,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4",
+   "note": "CV of the sheet's mass per mm of travel; most of it is the counting noise of ~90 coarse grains a bin"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "sheet_top",
+   "value": 0.9066,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_t3_12V_l6_t_end0.8_z_top0.007.json (hopper_dem.py)",
+   "note": "lips 1.0 mm up"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "dose_change_quarter_full",
+   "value": 5,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4",
+   "note": "41.5 against 39.4 mg/mm/s, a quarter against half full"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "dose_range_across_lots",
+   "value": "23 to 40",
+   "unit": "mg per mm per s (3 to 0.5 mJ/m2)",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4",
+   "note": "the lot or the day's humidity moves the dose by up to ~2x"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "deposit_even_line",
+   "value": "a sheet twice as thick (1.9 mm), and the slot does not shut",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4",
+   "note": "the lip gap (2.0 mm) sets the sheet; the sheet's CV was not reported for the Ø40 run"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "sheet_top",
+   "value": 1.91,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "lips 2.0 mm up"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "deposit_even_line",
+   "value": "a sheet twice as thick (1.9 mm), and the slot does not shut",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4",
+   "note": "the lip gap (2.0 mm) sets the sheet; the sheet's CV was not reported for the Ø40 run"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "sheet_top",
+   "value": 1.91,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "lips 2.0 mm up"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "deposit_even_line",
+   "value": "a sheet twice as thick (1.9 mm), and the slot does not shut",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4",
+   "note": "the lip gap (2.0 mm) sets the sheet; the sheet's CV was not reported for the Ø40 run"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "sheet_top",
+   "value": 1.91,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/hopper_d40_12V_l6_t_end0.4_z_top0.007.json (hopper_dem.py)",
+   "note": "lips 2.0 mm up"
+  },
+  {
+   "config": "FT-0",
+   "metric": "deposit_even_line",
+   "value": null,
+   "unit": "text",
+   "status": "not modeled",
+   "source": "desktop-lpbf/fast-track/README.md",
+   "note": "a hand-laid heap"
+  },
+  {
+   "config": "PR266",
+   "metric": "deposit_even_line",
+   "value": null,
+   "unit": "text",
+   "status": "not modeled",
+   "source": "desktop-lpbf/powder-deposit.md §9",
+   "note": "the fluted roller is not drawn; its line falls 37 mm as a 9 mm curtain. Nearest run: FT-1's slit raised 8 mm pours 146 mg/mm/s once shaken"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_packing_still_cord",
+   "value": 0.2213,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_coverage_still_cord",
+   "value": 44.26,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_holes_gt_d50_still_cord",
+   "value": 11.08,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_sa_still_cord",
+   "value": 21.19,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_solid_laid_still_cord",
+   "value": 12.13,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_packing_cord_shaken_12V",
+   "value": 0.1222,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40_12V.json (spread_dem.py)",
+   "note": "the cord shaken at 12 V (vibrator on all stroke, T3's motion mid slit); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_coverage_cord_shaken_12V",
+   "value": 26.02,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40_12V.json (spread_dem.py)",
+   "note": "the cord shaken at 12 V (vibrator on all stroke, T3's motion mid slit); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_holes_gt_d50_cord_shaken_12V",
+   "value": 27.84,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40_12V.json (spread_dem.py)",
+   "note": "the cord shaken at 12 V (vibrator on all stroke, T3's motion mid slit); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_sa_cord_shaken_12V",
+   "value": 17.45,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40_12V.json (spread_dem.py)",
+   "note": "the cord shaken at 12 V (vibrator on all stroke, T3's motion mid slit); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_solid_laid_cord_shaken_12V",
+   "value": 6.009,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40_12V.json (spread_dem.py)",
+   "note": "the cord shaken at 12 V (vibrator on all stroke, T3's motion mid slit); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "spread_speed",
+   "value": 40.0,
+   "unit": "mm/s",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/control/ftctl/config.py",
+   "note": "spread_speed; the DEM's blade speed too"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layer_packing_still_cord",
+   "value": 0.2213,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layer_coverage_still_cord",
+   "value": 44.26,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layer_holes_gt_d50_still_cord",
+   "value": 11.08,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layer_sa_still_cord",
+   "value": 21.19,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layer_solid_laid_still_cord",
+   "value": 12.13,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "spread_speed",
+   "value": 40.0,
+   "unit": "mm/s",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/control/ftctl/config.py",
+   "note": "spread_speed; the DEM's blade speed too"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layer_packing_still_cord",
+   "value": 0.2213,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layer_coverage_still_cord",
+   "value": 44.26,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layer_holes_gt_d50_still_cord",
+   "value": 11.08,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layer_sa_still_cord",
+   "value": 21.19,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layer_solid_laid_still_cord",
+   "value": 12.13,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "spread_speed",
+   "value": 40.0,
+   "unit": "mm/s",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/control/ftctl/config.py",
+   "note": "spread_speed; the DEM's blade speed too"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layer_packing_still_cord",
+   "value": 0.2213,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layer_coverage_still_cord",
+   "value": 44.26,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layer_holes_gt_d50_still_cord",
+   "value": 11.08,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layer_sa_still_cord",
+   "value": 21.19,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layer_solid_laid_still_cord",
+   "value": 12.13,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_cord_g40.json (spread_dem.py)",
+   "note": "the cord still (the pulse: motor off before the cord reaches the plate); 40 um gap, 40 mm/s, base lot (1 mJ/m2), 0.4 mm strip, E 1 MPa"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "spread_speed",
+   "value": 40.0,
+   "unit": "mm/s",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/control/ftctl/config.py",
+   "note": "spread_speed; the DEM's blade speed too"
+  },
+  {
+   "config": "PR266",
+   "metric": "layer_packing_hss_blade",
+   "value": 0.158,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_hss_g40.json (spread_dem.py)",
+   "note": "PR 266's HSS wide-nose blade in PR 355's strip: 40 um gap, 40 mm/s, base lot (1 mJ/m2)"
+  },
+  {
+   "config": "PR266",
+   "metric": "layer_coverage_hss_blade",
+   "value": 37.53,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_hss_g40.json (spread_dem.py)",
+   "note": "PR 266's HSS wide-nose blade in PR 355's strip: 40 um gap, 40 mm/s, base lot (1 mJ/m2)"
+  },
+  {
+   "config": "PR266",
+   "metric": "layer_holes_gt_d50_hss_blade",
+   "value": 22.65,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_hss_g40.json (spread_dem.py)",
+   "note": "PR 266's HSS wide-nose blade in PR 355's strip: 40 um gap, 40 mm/s, base lot (1 mJ/m2)"
+  },
+  {
+   "config": "PR266",
+   "metric": "layer_sa_hss_blade",
+   "value": 30.62,
+   "unit": "um",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/spread_hss_g40.json (spread_dem.py)",
+   "note": "PR 266's HSS wide-nose blade in PR 355's strip: 40 um gap, 40 mm/s, base lot (1 mJ/m2)"
+  },
+  {
+   "config": "PR266",
+   "metric": "layer_packing_g100_v50_low",
+   "value": 0.2399,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/g100_v50_low.json (dem_spread.py, PR 266 / issue 260); desktop-lpbf/powder-spreading.md",
+   "note": "HSS blade, LIGGGHTS, 100 um gap, 50 mm/s, 0.2 mJ/m2; coverage 77 %, holes wider than D50 0 %, Sa 25 um"
+  },
+  {
+   "config": "PR266",
+   "metric": "layer_packing_g100_v50_high",
+   "value": 0.1098,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/g100_v50_high.json (dem_spread.py, PR 266 / issue 260); desktop-lpbf/powder-spreading.md",
+   "note": "HSS blade, LIGGGHTS, 100 um gap, 50 mm/s, 1.0 mJ/m2; coverage 38 %, holes wider than D50 24 %, Sa 26 um"
+  },
+  {
+   "config": "PR266",
+   "metric": "layer_packing_g60_v50_low",
+   "value": 0.1989,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/g60_v50_low.json (dem_spread.py, PR 266 / issue 260); desktop-lpbf/powder-spreading.md",
+   "note": "HSS blade, LIGGGHTS, 60 um gap, 50 mm/s, 0.2 mJ/m2; coverage 51 %, holes wider than D50 4 %, Sa 18 um"
+  },
+  {
+   "config": "PR266",
+   "metric": "layer_packing_g60_v50_high",
+   "value": 0.1176,
+   "unit": "fraction",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/g60_v50_high.json (dem_spread.py, PR 266 / issue 260); desktop-lpbf/powder-spreading.md",
+   "note": "HSS blade, LIGGGHTS, 60 um gap, 50 mm/s, 1.0 mJ/m2; coverage 31 %, holes wider than D50 25 %, Sa 17 um"
+  },
+  {
+   "config": "PR266",
+   "metric": "spread_speed",
+   "value": 50.0,
+   "unit": "mm/s",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-spreading.md (recommended settings)",
+   "note": "25 mm/s for a new powder; the axis does 20-100 mm/s"
+  },
+  {
+   "config": "FT-0",
+   "metric": "layer_packing_still_cord",
+   "value": null,
+   "unit": "",
+   "status": "not modeled",
+   "source": "desktop-lpbf/fast-track/README.md",
+   "note": "a rigid ground bar pushed by hand: neither its speed nor its gap is steady. Nearest runs: the HSS blade (packing 0.16, 38 % covered) and the still cord (0.22, 44 %) at 40 um and a steady 40 mm/s"
+  },
+  {
+   "config": "FT-0",
+   "metric": "layer_coverage_still_cord",
+   "value": null,
+   "unit": "",
+   "status": "not modeled",
+   "source": "desktop-lpbf/fast-track/README.md",
+   "note": "a rigid ground bar pushed by hand: neither its speed nor its gap is steady. Nearest runs: the HSS blade (packing 0.16, 38 % covered) and the still cord (0.22, 44 %) at 40 um and a steady 40 mm/s"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "strokes_per_full_hopper_as_drawn",
+   "value": 22.84,
+   "unit": "strokes",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "175 g over the dose per stroke"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "strokes_per_full_hopper_pulsed",
+   "value": 292.3,
+   "unit": "strokes",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "strokes_per_smallest_load_as_drawn",
+   "value": 21.4,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "164 g / 7.66 g"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "strokes_per_smallest_load_pulsed",
+   "value": 273.9,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "164 g / 0.60 g"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layers_needed_30um",
+   "value": 366.7,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "11 mm build at 30 um (ftctl's layer_mm and the process plan)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layers_needed_40um",
+   "value": 275.0,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "11 mm build at 40 um (powder-deposit.md's layer)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "overflow_per_layer_as_drawn",
+   "value": 5.255,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "7.36 g at 1.40 g/cm3"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "overflow_per_layer_pulsed",
+   "value": 0.2098,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "0.29 g"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "overflow_capacity",
+   "value": 20.5,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS",
+   "note": "cup and slot (T3) or slot (Ø40)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layers_to_fill_overflow_as_drawn",
+   "value": 3.901,
+   "unit": "layers",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layers_to_fill_overflow_pulsed",
+   "value": 97.73,
+   "unit": "layers",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "strokes_per_full_hopper_as_drawn",
+   "value": 6.513,
+   "unit": "strokes",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "42 g over the dose per stroke"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "strokes_per_full_hopper_pulsed",
+   "value": 6.974,
+   "unit": "strokes",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "leaking: the pulse does not hold the Ø40's slot shut"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "strokes_per_smallest_load_as_drawn",
+   "value": 5.582,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "36 g / 6.45 g"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "strokes_per_smallest_load_pulsed",
+   "value": 5.978,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "36 g / 6.02 g"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layers_needed_30um",
+   "value": 333.3,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "10 mm build at 30 um (ftctl's layer_mm and the process plan)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layers_needed_40um",
+   "value": 250.0,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "10 mm build at 40 um (powder-deposit.md's layer)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "overflow_per_layer_as_drawn",
+   "value": 4.559,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "6.38 g at 1.40 g/cm3"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "overflow_per_layer_pulsed",
+   "value": 4.254,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "5.96 g"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "overflow_capacity",
+   "value": 12.32,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS",
+   "note": "cup and slot (T3) or slot (Ø40)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layers_to_fill_overflow_as_drawn",
+   "value": 2.703,
+   "unit": "layers",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layers_to_fill_overflow_pulsed",
+   "value": 2.896,
+   "unit": "layers",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1V",
+   "metric": "strokes_per_full_hopper_as_drawn",
+   "value": 6.513,
+   "unit": "strokes",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "42 g over the dose per stroke"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "strokes_per_full_hopper_pulsed",
+   "value": 6.974,
+   "unit": "strokes",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "leaking: the pulse does not hold the Ø40's slot shut"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "strokes_per_smallest_load_as_drawn",
+   "value": 5.582,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "36 g / 6.45 g"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "strokes_per_smallest_load_pulsed",
+   "value": 5.978,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "36 g / 6.02 g"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layers_needed_30um",
+   "value": 333.3,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "10 mm build at 30 um (ftctl's layer_mm and the process plan)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layers_needed_40um",
+   "value": 250.0,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "10 mm build at 40 um (powder-deposit.md's layer)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "overflow_per_layer_as_drawn",
+   "value": 4.559,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "6.38 g at 1.40 g/cm3"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "overflow_per_layer_pulsed",
+   "value": 4.254,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": "5.96 g"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "overflow_capacity",
+   "value": 12.32,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS",
+   "note": "cup and slot (T3) or slot (Ø40)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layers_to_fill_overflow_as_drawn",
+   "value": 2.703,
+   "unit": "layers",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layers_to_fill_overflow_pulsed",
+   "value": 2.896,
+   "unit": "layers",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/powder/deposit/budget.json (budget.py)",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "strokes_per_full_hopper_as_drawn",
+   "value": 9.643,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py",
+   "note": "42 g over the dose per stroke"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "strokes_per_full_hopper_pulsed",
+   "value": 10.33,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py",
+   "note": "leaking: the pulse does not hold the Ø40's slot shut"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "strokes_per_smallest_load_as_drawn",
+   "value": 3.444,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "15 g / 4.36 g"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "strokes_per_smallest_load_pulsed",
+   "value": 3.688,
+   "unit": "strokes",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "15 g / 4.07 g"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layers_needed_30um",
+   "value": 333.3,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "10 mm build at 30 um (ftctl's layer_mm and the process plan)"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layers_needed_40um",
+   "value": 250.0,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "10 mm build at 40 um (powder-deposit.md's layer)"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "overflow_per_layer_as_drawn",
+   "value": 3.092,
+   "unit": "cm3",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py",
+   "note": "4.33 g at 1.40 g/cm3"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "overflow_per_layer_pulsed",
+   "value": 2.887,
+   "unit": "cm3",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py",
+   "note": "4.04 g"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "overflow_capacity",
+   "value": 12.32,
+   "unit": "cm3",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/powder/deposit/budget.py BEDS",
+   "note": "cup and slot (T3) or slot (Ø40)"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layers_to_fill_overflow_as_drawn",
+   "value": 3.984,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layers_to_fill_overflow_pulsed",
+   "value": 4.268,
+   "unit": "layers",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py with budget.py",
+   "note": ""
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "recoat_time_per_layer",
+   "value": 5.6,
+   "unit": "s",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/process/README.md (FT-1T3 build)",
+   "note": "X-LSM150B, 140.5 mm stroke: spread at 40 mm/s, return at 104 mm/s, plate step and overhead"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "recoat_time_per_layer",
+   "value": 3.07,
+   "unit": "s",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/process/README.md (recoat inputs)",
+   "note": "66.6 mm between the Ø40's parks: spread 1.70 s at 40 mm/s, return 0.74 s, at 1,000 mm/s2 (3.51 s at 250 mm/s2)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "recoat_time_per_layer",
+   "value": 3.07,
+   "unit": "s",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/process/README.md (recoat inputs)",
+   "note": "66.6 mm between the Ø40's parks: spread 1.70 s at 40 mm/s, return 0.74 s, at 1,000 mm/s2 (3.51 s at 250 mm/s2)"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "recoat_time_per_layer",
+   "value": 3.07,
+   "unit": "s",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/process/README.md (recoat inputs)",
+   "note": "66.6 mm between the Ø40's parks: spread 1.70 s at 40 mm/s, return 0.74 s, at 1,000 mm/s2 (3.51 s at 250 mm/s2)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "recoat_time_per_layer",
+   "value": null,
+   "unit": "s",
+   "status": "not modeled",
+   "source": "desktop-lpbf/fast-track/README.md",
+   "note": "by hand, door open between layers"
+  },
+  {
+   "config": "PR266",
+   "metric": "recoat_time_per_layer",
+   "value": 2.0,
+   "unit": "s (spread stroke only)",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-spreading.md",
+   "note": "a 100 mm stroke at 50 mm/s; the return and the roller's dose are not timed in the repo"
+  },
+  {
+   "config": "PR266",
+   "metric": "overflow_per_layer_as_drawn",
+   "value": null,
+   "unit": "cm3",
+   "status": "estimate",
+   "source": "desktop-lpbf/budgets.py",
+   "note": "at the 1.8 design dose the overflow is at most 0.8 of a layer's powder (0.016 / 0.065 / 0.145 g at 30 um)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "option_doser_line_dose_per_layer",
+   "value": 0.681,
+   "unit": "g",
+   "status": "from repo",
+   "source": "desktop-lpbf/doser-line.md; desktop-lpbf/analysis/doser-line/out/budget.md",
+   "note": "13.1 mg/mm over 52 mm at a dose of 1.3 x the steady need, weighed before and after each line (~1 %)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "option_doser_line_time_per_line",
+   "value": 2.6,
+   "unit": "s",
+   "status": "from repo",
+   "source": "desktop-lpbf/doser-line.md; desktop-lpbf/analysis/doser-line/out/budget.md",
+   "note": "line tube at 120 rpm, 20 mm/s"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "option_doser_line_cv_rig_tube_5mm",
+   "value": 31,
+   "unit": "%",
+   "status": "from repo",
+   "source": "desktop-lpbf/doser-line.md short answer",
+   "note": "the rig's tube; the smaller line tube is even to the DEM's counting noise at 1-10 mm once it runs"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "check_coarse_grain_l6_vs_l4",
+   "value": 0.9763,
+   "unit": "ratio of late rates",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §7",
+   "note": "39.4 against 40.3 mg/mm/s; sheet 0.98 against 1.06 mg/mm2: within 8 %"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "check_spread_modulus_5_vs_1MPa",
+   "value": 1.001,
+   "unit": "ratio of packing",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §7",
+   "note": "coverage 44 against 44 %; the 5 MPa run's time step is 2.2x smaller"
+  },
+  {
+   "config": "FT-0",
+   "metric": "bond_number_alsi10mg",
+   "value": 62.51,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "9 Gamma / (4 rho g d^2) for JKR pull-off 1.5 pi Gamma R*"
+  },
+  {
+   "config": "FT-0",
+   "metric": "bond_number_316l",
+   "value": 21.21,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "x 0.339: at the same work of adhesion 316L is as cohesive for its weight as AlSi10Mg at 0.34 mJ/m2, below the free-flowing lot (0.5) that leaked with the motor off"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "bond_number_alsi10mg",
+   "value": 62.51,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "9 Gamma / (4 rho g d^2) for JKR pull-off 1.5 pi Gamma R*"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "bond_number_316l",
+   "value": 21.21,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "x 0.339: at the same work of adhesion 316L is as cohesive for its weight as AlSi10Mg at 0.34 mJ/m2, below the free-flowing lot (0.5) that leaked with the motor off"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "bond_number_alsi10mg",
+   "value": 62.51,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "9 Gamma / (4 rho g d^2) for JKR pull-off 1.5 pi Gamma R*"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "bond_number_316l",
+   "value": 21.21,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "x 0.339: at the same work of adhesion 316L is as cohesive for its weight as AlSi10Mg at 0.34 mJ/m2, below the free-flowing lot (0.5) that leaked with the motor off"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "bond_number_alsi10mg",
+   "value": 62.51,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "9 Gamma / (4 rho g d^2) for JKR pull-off 1.5 pi Gamma R*"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "bond_number_316l",
+   "value": 21.21,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "x 0.339: at the same work of adhesion 316L is as cohesive for its weight as AlSi10Mg at 0.34 mJ/m2, below the free-flowing lot (0.5) that leaked with the motor off"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "bond_number_alsi10mg",
+   "value": 62.51,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "9 Gamma / (4 rho g d^2) for JKR pull-off 1.5 pi Gamma R*"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "bond_number_316l",
+   "value": 21.21,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "x 0.339: at the same work of adhesion 316L is as cohesive for its weight as AlSi10Mg at 0.34 mJ/m2, below the free-flowing lot (0.5) that leaked with the motor off"
+  },
+  {
+   "config": "PR266",
+   "metric": "bond_number_alsi10mg",
+   "value": 62.51,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "9 Gamma / (4 rho g d^2) for JKR pull-off 1.5 pi Gamma R*"
+  },
+  {
+   "config": "PR266",
+   "metric": "bond_number_316l",
+   "value": 21.21,
+   "unit": "pull-off / weight, D50 37 um, 1 mJ/m2",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "x 0.339: at the same work of adhesion 316L is as cohesive for its weight as AlSi10Mg at 0.34 mJ/m2, below the free-flowing lot (0.5) that leaked with the motor off"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "dose_per_stroke_as_drawn_316l_scaled",
+   "value": 22.59,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the sheet is as thick as the lip gap whatever the powder, so its mass goes as the density: x 2.948; the layer's mass does too, so the dose factor stays 25x"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "layer_mass_40um_316l",
+   "value": 0.8992,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "0.5 packing at 7,900 kg/m3"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "dose_per_stroke_as_drawn_316l_scaled",
+   "value": 19.01,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the sheet is as thick as the lip gap whatever the powder, so its mass goes as the density: x 2.948; the layer's mass does too, so the dose factor stays 97x"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "layer_mass_40um_316l",
+   "value": 0.1966,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "0.5 packing at 7,900 kg/m3"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "dose_per_stroke_as_drawn_316l_scaled",
+   "value": 19.01,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the sheet is as thick as the lip gap whatever the powder, so its mass goes as the density: x 2.948; the layer's mass does too, so the dose factor stays 97x"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "layer_mass_40um_316l",
+   "value": 0.1966,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "0.5 packing at 7,900 kg/m3"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "dose_per_stroke_as_drawn_316l_scaled",
+   "value": 12.84,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "the sheet is as thick as the lip gap whatever the powder, so its mass goes as the density: x 2.948; the layer's mass does too, so the dose factor stays 168x"
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "layer_mass_40um_316l",
+   "value": 0.07632,
+   "unit": "g",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "0.5 packing at 7,900 kg/m3"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "free_discharge_rate_slot_316l_scaled",
+   "value": 429.5,
+   "unit": "mg per mm of slit per s",
+   "status": "hand calculation",
+   "source": "fast-track/analysis/configurations/powder_table.py",
+   "note": "Beverloo for a slot, rho_b sqrt(g) (b - 1.5 d)^1.5 per unit length: mass rate goes as the bulk density, the volume rate does not change (146 mg/mm/s for AlSi10Mg with the slit raised 8 mm)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "what_changes_for_powder",
+   "value": "no hopper and no stage: a bar pushed by hand",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md; desktop-lpbf/powder-deposit.md",
+   "note": ""
+  },
+  {
+   "config": "FT-0",
+   "metric": "existing_dem_covers_it",
+   "value": "No dose or deposit to simulate. The spread DEM's steady 40 mm/s blade and cord are the nearest runs; a hand is not steady. FT-0 lays single layers and pads, so the layer camera on the first pads is the check.",
+   "unit": "text",
+   "status": "not modeled",
+   "source": "desktop-lpbf/powder-deposit.md §4-§7, §9, §11",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "what_changes_for_powder",
+   "value": "the Ø40's hopper: a 3.0 mm slot with its lips 2.0 mm up, 44.4 mm long, 66.6 mm stroke",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md; desktop-lpbf/powder-deposit.md",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "existing_dem_covers_it",
+   "value": "Covered by PR 355's d40 runs (as drawn and braked at 0.15 s). Not run: the slot narrowed to 1.5 mm, lips lowered to 1 mm, or a shutter (powder-deposit.md §11).",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4-§7, §9, §11",
+   "note": ""
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "what_changes_for_powder",
+   "value": "the longer hopper (55.4 mm slit against 44.4), the rectangular 112 x 51 mm plate, the 140.5 mm stroke on the X-LSM150B",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md; desktop-lpbf/powder-deposit.md",
+   "note": ""
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "existing_dem_covers_it",
+   "value": "The hopper DEM is of this hopper (MK-28) at this stage's 40 mm/s, as a 1 mm slice mid slit, so slit length and plate shape enter only through budget.py (rate x slit length x stroke time; plate area for the layer). Not covered: the slit's ends (they shake up to 2x the middle), and the last 110 mm of the stroke (runs cover 9-29 mm of 140.5).",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/powder-deposit.md §4-§7, §9, §11",
+   "note": ""
+  },
+  {
+   "config": "FT-1V",
+   "metric": "what_changes_for_powder",
+   "value": "the Ø40 bed and hopper on the X-LSM100B in a vacuum cube; powder dried by pump-purge cycles",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md; desktop-lpbf/powder-deposit.md",
+   "note": ""
+  },
+  {
+   "config": "FT-1V",
+   "metric": "existing_dem_covers_it",
+   "value": "Hopper and stroke: FT-1-d40's runs apply unchanged (same hopper, same 66.6 mm at 40 mm/s). Dry powder: not run as such. It moves the lot toward the DEM's free-flowing end (0.5 mJ/m2), where even the T3's 1.5 mm slit leaks after ~0.2 s with the motor off; the Ø40's 3.0 mm slot leaks with the base lot already, so FT-1V needs the shutter either way. A drier lot spreads better: PR 266's blade DEM gives packing 0.24 at 0.2 mJ/m2 against 0.11 at 1.0 (100 um gap, 50 mm/s). The spread's 'dry' case (cord_g40_dry, 0.4 mJ/m2) is defined in spread_dem.py and was not run; the 316L spread re-run has nearly its Bond number (see the README).",
+   "unit": "text",
+   "status": "hand calculation",
+   "source": "desktop-lpbf/powder-deposit.md §4-§7, §9, §11",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "what_changes_for_powder",
+   "value": "the Ø40's hopper with its outlet cut to 30 mm, a Ø24.8 plate, 15 g loads",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md; desktop-lpbf/powder-deposit.md",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d25",
+   "metric": "existing_dem_covers_it",
+   "value": "Per mm of slot the Ø40's runs apply (same slot section and lips); per stroke they scale with the 30 mm outlet. The insert's ends and any bridging they add are not modeled.",
+   "unit": "text",
+   "status": "hand calculation",
+   "source": "desktop-lpbf/powder-deposit.md §4-§7, §9, §11",
+   "note": ""
+  },
+  {
+   "config": "PR266",
+   "metric": "what_changes_for_powder",
+   "value": "reservoirs over a fluted roller and a 37 mm drop; HSS blade on a ball screw, no vibrator",
+   "unit": "text",
+   "status": "from repo",
+   "source": "desktop-lpbf/fast-track/README.md; desktop-lpbf/powder-deposit.md",
+   "note": ""
+  },
+  {
+   "config": "PR266",
+   "metric": "existing_dem_covers_it",
+   "value": "Dose: not modeled, the roller's flutes are not drawn. Layer: covered twice, by PR 266's own blade DEM (60-150 um gaps, 50 and 150 mm/s, 0.2 and 1.0 mJ/m2) and by the HSS blade in PR 355's strip (40 um, 40 mm/s).",
+   "unit": "text",
+   "status": "not modeled",
+   "source": "desktop-lpbf/powder-deposit.md §4-§7, §9, §11",
+   "note": ""
+  }
+ ],
+ "meta": {
+  "written_utc": "2026-12-11 17:42 UTC",
+  "configs": [
+   "FT-0",
+   "FT-1-d40",
+   "FT-1T3",
+   "FT-1V",
+   "FT-1-d25",
+   "PR266"
+  ],
+  "powder": {
+   "alsi10mg_kg_m3": 2680.0,
+   "s316l_kg_m3": 7900.0,
+   "d50_um": 37.0,
+   "psd": "volume log-normal, D50 37 um, sigma_ln 0.32, cut at 20 and 75 um (dem.py)",
+   "base_work_of_adhesion_mJ_m2": 1.0,
+   "bulk_alsi10mg_g_cm3": 1.4,
+   "bulk_316l_g_cm3": 4.127
+  },
+  "seed": "PR 355's fixed seeds, unchanged: hopper diameters 21, packing 4, refill 1000 + chunk, refill diameters 91; spread diameters 17, packing 8, floor bumps 1",
+  "particles": "hopper slice: ~1,900 coarse grains at the start (l = 6), topped up as it drains; spread strip: ~12,900 at real size",
+  "solver": "LAMMPS 20251210 (Ubuntu archive), GRANULAR: JKR + Mindlin + SDS rolling + Marshall twisting; one core",
+  "reruns": {},
+  "limits": "Nothing here has been checked on hardware. Coarse grains and softened contacts: read the absolute numbers as estimates and the mechanisms and trends as the result (powder-deposit.md)."
+ }
+}
