@@ -1,7 +1,7 @@
 # FT-1's laser: a replacement for L1, and a re-check of every listed part (2026-12-11)
 
 Asked for in [PR 294, comment 7625374645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7625374645).
-All reads are from 2026-12-11, 15:31–16:51 UTC. They went through the lab Pi rig from
+All reads are from 2026-12-11, 15:31–16:54 UTC. They went through the lab Pi rig from
 `CLAUDE.md`: headed Chrome on the runner, its traffic tunnelled through a lab Pi, and `rig.sh check` showed the exit
 network as **AS6510, Brigham Young University**. Pages were opened, read and scrolled with ordinary navigation, clicks and
 typing. Nothing was signed in to, bid on, offered on, messaged, added to a cart or bought. When a site showed a bot check,
@@ -246,7 +246,7 @@ pages showed them. "Same" means the same as the row's previous read.
 | G1b | Dwyer RMC-104, Global Test Supply | $180.54 sale (regular $200.60), "1 to 2 Weeks" | same | 15:37 |
 | G1c | Alicat MCR-100SLPM-D | $2,425.00 | same | 15:37 |
 | G2b | Stoody cylinder catalog (PDF) | the PDF opened, but there was no text to read | - | 15:37 |
-| G3b | Brennan fittings, Raptor Supplies | not read: Cloudflare check (§8) | - | 15:37 |
+| G3b | Brennan fittings, Raptor Supplies | Raptor not read: Cloudflare check (§8). Motion lists the 3/4 in. tee N2603-12-12-12-SS at $251.27 (Raptor's was $293.78 on 2026-12-09) and the one-piece reducing tee N2603-12-08-08-SS, which Raptor only quoted on request, at $314.82; stock not clear | not re-read; Motion prices in the notes | 15:37, 16:53 |
 | G5 | Alpha Omega Series 3000, SURPLUSASSETHOLDINGSINC, Galion OH | $650.00 OBO + $27.65; last item; 30-day returns; 14,399 ratings, 99.9 %, since 2000 | same | 15:42 |
 | S2 | Thorlabs LG1 glasses | $217.47, "Available Today" | same | 15:38 |
 | S3 | McMaster 6435T23 Class D extinguisher | $920.22, "Delivers Tuesday" | same | 15:38 |
@@ -372,6 +372,29 @@ does its QBH connector need on the head side, and is any warranty possible?
 3. Would you accept a return if it doesn't lase? The listing says no returns.
 4. Label photos for the 2017 and 2019 units.
 
+**IndustrialPartsShop, eBay 226548728754 (YLR-500-AC, rank 5, Seoul):**
+1. What ends the fiber (HLC-8 or a collimator), and how long is it?
+2. "Power on tested": did it emit? A video into a power meter would settle it.
+3. The total to 84602 with duties, and the label photo (date, supply, country).
+
+**Seller of eBay 397901546949 (YLR-500-WC, rank 6, Vallejo):**
+1. A photo of the label (model, date, supply, country), and the serial number.
+2. What ends the fiber, how long is it, and is it intact?
+3. Hours, and has it been run since it was removed? Would you take a return if it doesn't lase?
+4. A freight quote to 84602.
+
+**Laser Resale, item 5974 (SPI SP-400C-W, rank 7):**
+1. Is the fiber attached, and what ends it (collimator part number, beam diameter)?
+2. The supply (voltage, phase, current) and the chiller it needs.
+3. Is any warranty possible? Only "Demonstratable" is ticked.
+
+**Maverick Industrial Sales (YLR-400-WC-Y14 with a P30-001214 collimator, not ranked):** Machinio still lists it,
+but your product page returns 404. Is it still available? If so, what returns or warranty come with it, and what is
+the freight to 84602?
+
+**CAE, marketplace item #293747895 (YLR-500-WC, not ranked):** the price and location, the label (date, supply,
+country), and the beam quality or the fiber core of its D25-F50 WC collimator's fiber.
+
 **theGrandHub, eBay 366737163447 (L5b):**
 1. A photo of the board's SCANLAB label and serial. Is it the PCIe version?
 2. Does the RTC4 software and driver package come with it?
@@ -395,7 +418,7 @@ does its QBH connector need on the head side, and is any warranty possible?
 | Mouser | "Access Denied" | one screenshot (16:45); left |
 | Newark | "Access Denied (Error 403)": "our security software has identified something in this session" | one screenshot (16:45); left |
 | arducam.com | Cloudflare "Just a moment..." | one screenshot (16:50); left |
-| Raptor Supplies | Cloudflare "Just a moment..." | one screenshot; G3b not re-read |
+| Raptor Supplies | Cloudflare "Just a moment..." | one screenshot; G3b's listing not re-read. Two of its Brennan tees read on motion.com instead (§5.1) |
 | EquipNet | Cloudflare "Just a moment..." | one screenshot; left |
 | ebay.com | "Something went wrong on our end" on every item page (an error, not a challenge) | read the same item numbers on ebay.ca. Its search hides US sellers who don't ship to Canada, so I found those through Google `site:ebay.com` searches |
 | eBay sold listings | a sign-in page | didn't sign in; used the sold pages that search engines surfaced (§4) |
@@ -423,8 +446,9 @@ written on it.
     CAE's YLR-500-WC (no price; not ranked, §3) and an ended YLR-400-SM-EOS (§4).
   - Laser Resale's "Fiber Lasers" category, all 26 listings ("Show All"): none is a 400–500 W single-mode laser.
     The ranked Laser Resale units are filed under other categories and came from `site:laserresale.com` searches.
-- Fourth pass, parts (16:44–16:51): the PicoScope page with its currency set to US Dollar; TrustedParts.com for C4,
-  C5, S5, S6 and MON1; the HQ camera at Micro Center, Adafruit, PiShop.us, SparkFun and CanaKit; 5 Bing searches.
+- Fourth pass, parts (16:44–16:54): the PicoScope page with its currency set to US Dollar; TrustedParts.com for C4,
+  C5, S5, S6 and MON1; the HQ camera at Micro Center, Adafruit, PiShop.us, SparkFun and CanaKit; two Brennan tees on
+  motion.com (G3b); 7 Bing searches.
 - 4 LabX searches. Page 1 of each had no 400–500 W single-mode fiber laser. Of the 174 results for "fiber laser", I
   read the 22 in its "Lasers / Laser Systems" category on the third pass: none above 200 W.
 - OCO Industrial, Aucto, Equipt, Surplus Record, Machinio, Artisan, Bid on Equipment, GovDeals, AllSurplus, Laser
