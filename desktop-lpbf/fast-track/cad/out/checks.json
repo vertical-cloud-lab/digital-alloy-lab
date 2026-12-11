@@ -1604,7 +1604,7 @@
     {
      "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 92.4,
+     "volume_mm3": 84.1,
      "why": "leads from the heaters"
     },
     {
@@ -1820,7 +1820,7 @@
     {
      "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
      "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
-     "volume_mm3": 276.2,
+     "volume_mm3": 2457.8,
      "why": "bodies of one part"
     },
     {
@@ -4246,7 +4246,7 @@
     {
      "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 92.4,
+     "volume_mm3": 84.1,
      "why": "leads from the heaters"
     },
     {
@@ -4456,7 +4456,7 @@
     {
      "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
      "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
-     "volume_mm3": 276.2,
+     "volume_mm3": 2457.8,
      "why": "bodies of one part"
     },
     {
@@ -5068,7 +5068,7 @@
     {
      "a": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
      "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 0.8,
+     "volume_mm3": 0.9,
      "why": "leads leave the cartridges"
     },
     {
@@ -5080,13 +5080,13 @@
     {
      "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 191.1,
+     "volume_mm3": 200.7,
      "why": "leads from the heaters"
     },
     {
      "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "IP68 cable glands M20, back wall (well-block leads)",
-     "volume_mm3": 128.2,
+     "volume_mm3": 137.2,
      "why": "leads through the gland"
     },
     {
@@ -5296,7 +5296,7 @@
     {
      "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
      "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
-     "volume_mm3": 276.2,
+     "volume_mm3": 2457.8,
      "why": "bodies of one part"
     },
     {
@@ -6151,19 +6151,19 @@
     {
      "a": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
      "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 0.8,
+     "volume_mm3": 0.9,
      "why": "leads leave the cartridges"
     },
     {
      "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 191.1,
+     "volume_mm3": 200.7,
      "why": "leads from the heaters"
     },
     {
      "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "IP68 cable glands M20, back wall (well-block leads)",
-     "volume_mm3": 128.2,
+     "volume_mm3": 137.2,
      "why": "leads through the gland"
     },
     {
@@ -6385,7 +6385,7 @@
     {
      "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
      "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
-     "volume_mm3": 276.2,
+     "volume_mm3": 2457.8,
      "why": "bodies of one part"
     },
     {
@@ -8145,7 +8145,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 63
+    "seconds": 40
    },
    "bends": [
     {
@@ -9094,7 +9094,7 @@
      "role": "nut",
      "af_mm": 28.6,
      "status": "combination wrench",
-     "combination_free_deg": 155.0,
+     "combination_free_deg": 150.0,
      "stubby_free_deg": 205.0,
      "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
      "note": "-"
@@ -9147,11 +9147,11 @@
      "part": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)",
      "hex": "outlet nut",
      "role": "nut",
-     "af_mm": 17.5,
+     "af_mm": 15.9,
      "status": "combination wrench",
-     "combination_free_deg": 210.0,
-     "stubby_free_deg": 245.0,
-     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+     "combination_free_deg": 290.0,
+     "stubby_free_deg": 300.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
      "note": "-"
     },
     {
@@ -9160,9 +9160,9 @@
      "role": "nut",
      "af_mm": 17.14,
      "status": "combination wrench",
-     "combination_free_deg": 240.0,
-     "stubby_free_deg": 245.0,
-     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+     "combination_free_deg": 300.0,
+     "stubby_free_deg": 360.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
      "note": "-"
     },
     {
@@ -10846,7 +10846,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 58
+    "seconds": 35
    },
    "bends": [
     {
@@ -11756,7 +11756,7 @@
      "role": "nut",
      "af_mm": 28.6,
      "status": "combination wrench",
-     "combination_free_deg": 155.0,
+     "combination_free_deg": 150.0,
      "stubby_free_deg": 205.0,
      "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
      "note": "-"
@@ -11809,11 +11809,11 @@
      "part": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)",
      "hex": "outlet nut",
      "role": "nut",
-     "af_mm": 17.5,
+     "af_mm": 15.9,
      "status": "combination wrench",
-     "combination_free_deg": 210.0,
-     "stubby_free_deg": 245.0,
-     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+     "combination_free_deg": 290.0,
+     "stubby_free_deg": 300.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
      "note": "-"
     },
     {
@@ -11822,9 +11822,9 @@
      "role": "nut",
      "af_mm": 17.14,
      "status": "combination wrench",
-     "combination_free_deg": 240.0,
-     "stubby_free_deg": 245.0,
-     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+     "combination_free_deg": 300.0,
+     "stubby_free_deg": 360.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
      "note": "-"
     },
     {
@@ -12219,7 +12219,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 56
+    "seconds": 35
    },
    "bends": [
     {
@@ -13129,7 +13129,7 @@
      "role": "nut",
      "af_mm": 28.6,
      "status": "combination wrench",
-     "combination_free_deg": 155.0,
+     "combination_free_deg": 150.0,
      "stubby_free_deg": 205.0,
      "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
      "note": "-"
@@ -13182,11 +13182,11 @@
      "part": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)",
      "hex": "outlet nut",
      "role": "nut",
-     "af_mm": 17.5,
+     "af_mm": 15.9,
      "status": "combination wrench",
-     "combination_free_deg": 210.0,
-     "stubby_free_deg": 245.0,
-     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+     "combination_free_deg": 290.0,
+     "stubby_free_deg": 300.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
      "note": "-"
     },
     {
@@ -13195,9 +13195,9 @@
      "role": "nut",
      "af_mm": 17.14,
      "status": "combination wrench",
-     "combination_free_deg": 240.0,
-     "stubby_free_deg": 245.0,
-     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+     "combination_free_deg": 300.0,
+     "stubby_free_deg": 360.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
      "note": "-"
     },
     {

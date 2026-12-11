@@ -152,7 +152,7 @@ Designed contacts (FT-1):
 | Plate heaters, 4 x Ø6 x 20, 50 W (T3) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 60.0 | leads leave the cartridges |
 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) | Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c | 2.2 | 3/8 in. stub bonded in the collector's end port |
 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) | Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c | 2.2 | 3/8 in. stub bonded in the collector's end port |
-| Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland | Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices | 92.4 | leads from the heaters |
+| Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland | Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices | 84.1 | leads from the heaters |
 | Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland | IP68 cable glands M20, back wall (well-block leads) | 134.2 | leads through the gland |
 | Piston rod (MK-06) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 14.7 | leads down the rod's bore |
 | Zaber X-LSM150B-E03 recoater stage | X-LSM carriage | 25.7 | the stage's own carriage |
@@ -188,7 +188,7 @@ Designed contacts (FT-1):
 | Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves | Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): b | 452.4 | CGA 580 nut on the header's inlet |
 | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges | 779.1 | bodies of one part |
 | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet | 242.0 | bodies of one part |
-| Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet | 276.2 | bodies of one part |
+| Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet | 2457.8 | bodies of one part |
 | Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8) | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing | 37.5 | 1/2 NPT in the housing's inlet |
 | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid | 28.4 | bodies of one part |
 | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips | 119.8 | bodies of one part |
