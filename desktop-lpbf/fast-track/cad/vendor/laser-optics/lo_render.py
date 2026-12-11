@@ -43,13 +43,14 @@ GROUPS = {
               ("Gantry", "Bench top", "Saginaw", "T-slot base", "Scan-head flange"),
               [((-0.55, -1.0, 0.55), 1.0)],
               "Laser to lens, FT-1", "4U box with the fiber out of its front (before); the 6U water-cooled chassis with "
-              "the fiber out of its back, 4 bends at R 145 to the vertical collimator (after)"),
+              "the fiber out of its back, 3 bends at R 145 to the vertical collimator (after, #363)"),
     "laser": ("S1", ("IPG YLR", "Fibre bend restrictor"),
               ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Keep-out: the laser"), (),
               [((-0.7, -1.0, 0.55), 1.0), ((0.9, 1.0, 0.6), 1.0)],
               "IPG YLR-400-SM-EOS (L1), front and back",
               "before: a 4U box, depth est.; after: IPG's 6U water-cooled chassis from the cabinet table and the listing's "
-              "photos (rack ears, handles, LEDs, rear block with the water, the connector strip, the ribbed restrictor)"),
+              "photos (rack ears, handles, LEDs, rear block with the water, the connector strip; #363: the strip and "
+              "front screws measured, Lapp's SKINTOP BS-M 16 gland on the fiber)"),
     "l1b": ("S1", ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Keep-out: the laser"),
             ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Keep-out: the laser"), (),
             [((-0.7, -1.0, 0.55), 1.0), ((0.9, 1.0, 0.6), 1.0)],
@@ -66,8 +67,8 @@ GROUPS = {
     "collimator": ("FT-1", ("Collimator",), ("Collimator", "hurrySCAN input plate"), ("hurrySCAN 45", "SCANLAB"),
                    [((-1.0, -0.8, 0.5), 1.0)],
                    "Collimator (L1's own) and its adapter (MK-22b)",
-                   "before: Ø40 x 110 (a QBH collimator, L2); after: IPG's collimator affixed to the fiber, Ø27 est., "
-                   "in a slit-sleeve adapter on the input plate's Ø35 port"),
+                   "before: Ø40 x 110 (a QBH collimator, L2); after: IPG's collimator affixed to the fiber, Ø27 (27.4 "
+                   "measured), in MK-22b's slit sleeve, its 84 mm flange on the input plate's Ø70 taps round the Ø48.8 port"),
     "lens": ("FT-1", ("LINOS",), ("LINOS",), (), [((-1.0, -1.0, 0.35), 1.0), ((-0.6, -0.8, -0.8), 1.0)],
              "LINOS F-Theta-Ronar 4401-288-000-20 (L4), f = 254 mm",
              "after: the datasheet's M85 x 1 nose, 45 deg cone, Ø118 body and the knurled ring holding the protective glass"),
@@ -197,11 +198,13 @@ def fiber_figure(state="FT-1"):
     gap = np.full((rows[0].shape[0], 8, 3), 255, np.uint8)
     grid = np.hstack([rows[0], gap, rows[1]])
     lmin, lmax = ft_checks_limits()
-    out = R.caption(grid, f"The process fiber, {state}: {f['length_mm'] / 1000:.2f} m, four 90° bends at R {f['min_R']:g}",
-                    f"IPG's minimum bend radius: {lmin:g} mm laid without tension, {lmax:g} mm under tension (user guide "
-                    "P21-010078 p. 92), so lay it slack and coil the rest at R >= 150; out of the laser's rear strip, up "
-                    "behind the bench, forward over the laser, across to the head and down into the vertical collimator. "
-                    "The riser and the high run need holding")
+    degs = sorted({f"{b_['deg']:g}°" for b_ in f["bends"]})
+    out = R.caption(grid, f"The process fiber, {state}: {f['length_mm'] / 1000:.2f} m, {len(f['bends'])} bends "
+                          f"({', '.join(degs)}) at R {f['min_R']:g}",
+                    f"IPG's minimum bend radius: {lmin:g} mm laid without tension, {lmax:g} mm under tension "
+                    "(P21-010078 p. 92), so lay it slack and coil the rest at R >= 150; from the rear strip's BS-M 16 "
+                    "gland, up behind the bench, over the laser in one diagonal and down into the collimator. Hold the "
+                    "riser and the high run")
     path = IMG / "lo-fiber-route.png"
     Image.fromarray(out).save(path, optimize=True)
     print(path.relative_to(REPO), flush=True)
