@@ -1,6 +1,6 @@
 ## 1. Process window for each laser
 
-Scripts: `process_model.py`, `process_window.py`, `process_plots.py`. Data: [`process/`](process/). Status: AlSi10Mg
+Scripts: `process_model.py`, `process_window.py`, `process_stages.py`, `process_plots.py`. Data: [`process/`](process/). Status: AlSi10Mg
 `simulated`, 316L `estimate`.
 
 **What was computed.** For each of the 26 lasers and for AlSi10Mg and 316L: the melt pool's width and depth, the power
@@ -32,6 +32,36 @@ reference builds: the Ø40 bed's first coupons (333 layers) and the three-bar bu
 
 ![Build rate by laser power](plots/process-build-rate-by-laser-power.png)
 
+**More power pays only with a larger spot and thicker layers** (`process/process_gain_by_laser.csv`,
+`process_classes.csv`). Defocusing the beam and thickening the layer, inside the same margin rule:
+
+| Laser | In focus, 30 µm layers | Best spot and layer | Build rate | Gain | Three bars, no dwell |
+|---|---:|---|---:|---:|---:|
+| 200 W (`L1b`) | 10.7 cm³/h | 110 µm spot, 30 µm layers | 10.8 cm³/h | +1 % | 4.9 h |
+| 300 W (`L1v1`) | 13.7 cm³/h | 150 µm spot, 40 µm layers | 18.1 cm³/h | +33 % | 3.0 h |
+| 400 W (`L1`) | 13.7 cm³/h | 110 µm spot, 50 µm layers | 25.8 cm³/h | +89 % | 2.2 h |
+| 500 W (`L1c`) | 13.7 cm³/h | 125 µm spot, 60 µm layers | 33.6 cm³/h | +146 % | 1.7 h |
+
+These are AlSi10Mg numbers. They need the beam 4 to 7 mm out of focus, which the design does not plan, and layers
+of 40 to 60 µm (the fast track's spreading DEM is for a 40 µm gap only). The plate's cooling still limits the build
+time (section 2).
+
+**Sensitivity** (`process/process_sensitivity.csv`: each laser's set re-run and re-optimized with one input changed).
+
+| Change | 200 W | 300 W | 400 and 500 W |
+|---|---:|---:|---:|
+| Absorptivity 20 % lower (AlSi10Mg) | −25 % | −6 to −7 % | no change |
+| Absorptivity 20 % higher (AlSi10Mg) | +20 % | no change | no change |
+| Spot 10 % smaller / larger (AlSi10Mg) | no change | −14 % / +12 to +13 % | −14 % / +13 % |
+| Plate at 25 °C instead of 200 °C (AlSi10Mg) | −45 % | −33 % | −33 % |
+| Plate at 25 °C (316L) | −14 % | −13 % | −13 % |
+
+A 300 W laser runs the AlSi10Mg set at 86 % of its rating, so it has little in hand: if the powder absorbs 20 % less
+than fitted, the set needs 322 W and the 300 W laser loses 6 to 7 % of the build rate, while a 400 W laser loses
+nothing. The heated plate is worth a third of the AlSi10Mg build rate. The AlSi10Mg set stays inside the published
+bounds (King 30, Tang 1) in every variant. The 316L set sits at the keyhole bound with no margin, so it leaves the
+bound when the absorptivity is 20 % higher or the spot 10 % smaller.
+
 **How the numbers are made.** The Eagar–Tsai model in `process/meltpool.py`, unchanged: a Gaussian surface source on
 a half-space with constant properties and no latent heat. Keyholing is judged with King's normalized enthalpy
 ([doi:10.1016/j.jmatprotec.2014.06.005](https://doi.org/10.1016/j.jmatprotec.2014.06.005)), and lack of fusion with
@@ -50,6 +80,8 @@ no random numbers, so there is no seed and no mesh check for this area.
 - The model has no keyhole physics. It says where keyholing starts by a published threshold, not how deep a keyhole
   goes, and it ignores spatter and denudation.
 - The plateau above 300 W is a consequence of the speed limit and the spot. A faster scan head, thicker layers or a
-  larger spot would use more power. Those cases (`process_stages.py`) were not saved by the first run.
+  larger spot would use more power, as the table above shows.
+- No optics loss is taken off the laser's rating. A few percent lost in the head, lens and window comes off the
+  300 W laser's 14 % of headroom first.
 - The spot is computed from the laser's M², the beam diameter at the scan head and the f = 254.4 mm lens. M² is a
   maker's figure for most units and an assumption for some (`laser_M2_basis`).

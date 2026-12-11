@@ -40,9 +40,11 @@ def mesh_check(row):
     best = None
     for r in C._RECS or []:
         if r.get("area") == A and r.get("config") == "FT-1-machined":
-            m = re.fullmatch(r"mesh_check_f1_change_pct_h12_to_h(\d+(?:\.\d+)?)", str(r.get("metric")))
-            if m and (best is None or float(m.group(1)) < best[0]):
-                best = (float(m.group(1)), r)
+            m = re.fullmatch(r"mesh_check(_jmin)?_f1_change_pct_h12_to_h(\d+(?:\.\d+)?)", str(r.get("metric")))
+            if m:
+                rank = (1 if m.group(1) else 0, -float(m.group(2)))   # the series without spurious touches first, then the finest
+                if best is None or rank > best[0]:
+                    best = (rank, r)
     if best is None or row["config_id"] == "PR266":
         return None
     return _got(best[1])
@@ -83,5 +85,6 @@ C.col("struct_f1_flat_tnut_soft_Hz", "Hz", MP, "FT-1-flat only: first natural fr
       "at each T-nut slot by soft springs (1 kN m/rad, 10 kN/mm), g3 bolted (middle): the low end for the T-nut-slot joints",
       by_kind(made="gantry_f1_tnut_joints_1e6"))
 C.col("struct_mesh_check_f1_change_pct", "%", f"{M}|{MP}|{LZ}", "mesh check: change of the first natural frequency of g3 as drawn, "
-      "bolted (middle), from the 12 mm elements used for every number above to the finest size run (h 9 or 7 mm); the same check "
-      "applies to every row", mesh_check)
+      "bolted (middle), from the 12 mm elements used for every number above to the finest size run (h 9 or 7 mm), with touches of "
+      "fewer than 10 nodes a side left out when that run exists (the 9 mm mesh finds a spurious 3-node touch of a knee brace on the "
+      "far-side plate); the same check applies to every row", mesh_check)

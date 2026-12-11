@@ -7,11 +7,42 @@ Made by [`thermal_fe.py`](../../../configurations/thermal_fe.py) (the finite-ele
 [`fe_cases.json`](fe_cases.json), the window cases in [`window_lens.json`](window_lens.json), the records in
 [`results.json`](results.json) and the mesh and time-step checks in [`convergence.csv`](convergence.csv).
 
-STATUS_LINE
+State at 20:25 UTC: the steady set point (Ø40 and three-bar beds), the steady laser sweeps on both beds, the Ø40
+warm-up, and the coarse half of the steady mesh checks have run. Still running or queued, in this order: the
+three-bar warm-up, the fine steady mesh checks (Ø40 at mesh scale 0.7, three-bar at 0.8), FT-1V and FT-0 at the set
+point, the layer-by-layer transients, the laser-sweep, warm-up and time-step checks, and the Ø25 sleeve. Records
+that wait on them are marked `from repo` (taken from `thermal.md` or `thermal_t3.md`) or left out.
 
 ## What it shows
 
-WHAT_IT_SHOWS
+- **Heater power held at 200 °C:** 56.7 W on the Ø40 bed (10.8 W plate, 46.0 W block) and 107.8 W on the three-bar
+  bed (30.6 W plate, 77.2 W block), with the argon on and the box fan on. Argon off: 53.3 W and 85.7 W. The
+  cartridges give 300 W (12.5 A at 24 V) and 400 W (16.7 A), 5.3 and 3.7 times what is held. FT-1V's cassette holds
+  57.7 W (`thermal.md`, not re-run yet).
+- **Warm-up from 20 °C:** the Ø40 substrate is at 199 °C after 6.4 min and the block after 9.5 min, with 1.4 K of
+  overshoot. The three-bar bed takes 8.9 min and 15.1 min (`thermal_t3.md`; this run's case is queued).
+- **The plate drifts well past +10 K with no dwell, and the dwell, not the laser, sets the build time.** The Ø40 plate
+  takes 14.5 W of absorbed laser heat for +10 K and the three-bar plate 45.5 W. The reference builds with no dwell put
+  in 34.7 to 69.3 W (Ø40, +40 to +107 K) and 62.6 to 125.2 W (three bars, +19 to +61 K), at 30 to 60 % of the
+  laser energy absorbed. Holding +10 K takes 15.5 to 30.9 s layers on the Ø40 (1.4 to 2.9 h for 10 mm, against
+  0.6 h with no dwell) and 55 to 110 s layers on the three-bar bed (5.6 to 11.2 h for the 11 mm bars, against
+  4.1 h).
+- **Per laser:** at each laser's best AlSi10Mg point the 10 mm Ø40 build takes 1.4 to 1.6 h with the dwell at 30 %
+  absorbed (0.5 to 0.7 h without), and the three bars 5.5 to 6.2 h (3.0 to 5.2 h without). A stronger laser shortens
+  the no-dwell build but not the build with the dwell, because each layer's energy is about the same or larger. For
+  316L the dwell builds are 2.3 to 2.5 h and 8.9 to 9.6 h.
+- **Heat into the box:** the heaters put 52 W (Ø40) and 56 W (three-bar bed, plus 47 W carried out by the argon)
+  into the box air. The laser light that the bed does not absorb adds, averaged over a no-dwell layer, 70 to 105 W on
+  the Ø40 and 114 to 220 W on the three-bar bed (AlSi10Mg, 70 % not absorbed); with a dwell it is less, in
+  proportion to the longer layer.
+- **Window and cover slide:** a clean stack (200 ppm absorbed a face) absorbs 0.16 W at 200 W and 0.41 W at 500 W,
+  and moves the focus while a layer scans by 0.09 to 0.23 mm in the Ø40 box, 0.05 to 0.11 mm on the three-bar bed
+  and 0.30 to 0.75 mm in the vacuum cube, from 200 to 500 W. At the 0.1 % a face bound the shift is 0.45 to 1.13 mm,
+  0.23 to 0.57 mm and 1.46 to 3.65 mm. At each laser's own best power and Rayleigh range the spot grows by under
+  0.1 % (box, clean), 2.0 % (box, bound), 0.9 % (cube, clean) and up to 19 % (cube, bound).
+- **The vacuum cube is the weak point for the optics.** Its window sits about 100 mm higher, so the same heating
+  moves the focus about 3.3 times as far as in the box. At 0.1 % a face and 500 W it moves 3.65 mm, close to the 3.88 mm Rayleigh
+  range of the 76 µm spot, where the spot would be 41 % wider.
 
 ![](../plots/thermal-heater-power-by-bed.png)
 
@@ -21,77 +52,135 @@ WHAT_IT_SHOWS
 
 ![](../plots/thermal-window-focus-shift.png)
 
-PLOT_TRACE
+## The machines
+
+| | FT-1 Ø40 bed | FT-1T3 three-bar bed | FT-1V (Ø40 in the cube) |
+|---|---:|---:|---:|
+| Heater power held at 200 °C, argon on, fan | 56.7 W | 107.8 W | 57.7 W (from repo) |
+| Same, argon off / fan off (argon on) | 53.3 / 44.8 W | 85.7 / 94.5 W | |
+| All cartridges at full power | 300 W, 12.5 A at 24 V | 400 W, 16.7 A | 300 W |
+| Warm-up to 199 °C, substrate / block | 6.4 / 9.5 min | 8.9 / 15.1 min (from repo) | as FT-1 |
+| Plate thermocouple reading at 200 °C substrate | 201.7 °C | 201.6 °C | |
+| Block mean / spread | 197.5 °C / 6.4 K | 199.0 °C / 6.2 K | |
+| Build area spread | 0.23 K (Ø30) | 0.63 K (the blanks) | |
+| Recoater stage, hottest point, fan / still air | 39 / 71 °C | 39 / 71 °C | 36 / 61 °C (from repo) |
+| Piston stage platform | 26.6 °C | 26.4 °C | |
+| Laser heat absorbed that gives +10 K | 14.5 W | 45.5 W | as FT-1 |
+| Plate drift with no dwell, 30 / 60 % absorbed | +40 / +107 K | +19 / +61 K | as FT-1 |
+| Block heater left with no dwell, 30 / 60 % | 24 / 0 W | 48 / 0 W | as FT-1 |
+| Layer for +10 K, 30 / 60 % (no dwell) | 15.5 / 30.9 s (6.46 s) | 54.9 / 109.8 s (39.9 s) | as FT-1 |
+| Build time for +10 K, 30 / 60 % (no dwell) | 1.43 / 2.86 h (0.60 h) | 5.58 / 11.17 h (4.06 h) | as FT-1 |
+
+At 60 % absorbed with no dwell the block heater switches off on both beds and the block drifts above its set point
+(to 212 °C on the three-bar bed at 125 W). FT-0 spreads its layers by hand and has no reference build cycle, so it
+has no drift numbers; its set-point case is queued.
 
 ## How the numbers are made
 
 **Model.** `thermal_fe.py` imports the repo's own thermal finite-element code,
 [`analysis/fea/ft_thermal.py`](../../../fea/ft_thermal.py), without changing it, and points its scratch output at
 `/tmp`. That code meshes each body of the bed from the CAD (`cad/ft_model.py` as checked out on this branch, after
-PR 364's integration) with gmsh as linear tetrahedra and solves steady and transient heat conduction with its own
+PR 364's integration) with gmsh as linear tetrahedra, and solves steady and transient heat conduction with its own
 sparse solver. CalculiX is not used: `ft_thermal.py` is the repo's thermal solver, and the earlier results in
 [`../../fea/thermal.md`](../../fea/thermal.md) and [`../../fea/thermal_t3.md`](../../fea/thermal_t3.md) were made
-with it. The CAD's vendor passes (the motion stages' and the electrical parts' bought geometry) are turned off for
-the thermal mesh, as the wrapper's docstring explains, so the stage bodies are the parametric stand-ins the thermal
-model was built on.
+with it. The CAD's vendor passes (the bought geometry of the motion stages and the electrical parts) are turned off
+for the thermal mesh, as the wrapper's docstring explains, so the stage bodies are the stand-ins the thermal model
+was built on.
 
-**Beds.** The Ø40 bed (FT-1; FT-0 and FT-1V carry the same cassette) and the 112 x 51 mm three-bar bed of FT-1T3
-(MK-27 nozzle and collector as drawn, on 2 mm PEEK base plates). FT-1V is the same cassette in the vacuum cube with
-cube air at 36 °C with the fan.
+**Beds.** The Ø40 bed (FT-1; FT-0 and FT-1V carry the same cassette) and FT-1T3's 112 x 51 mm three-bar bed, with
+the MK-27 nozzle and collector as drawn on 2 mm PEEK base plates.
 
 **Boundary conditions.** Heaters under the control worker's PI loops, the plate loop on its thermocouple and the
-block loop on its thermocouple, both set so that the substrate top center and the block thermocouple sit at 200 °C.
-Box air 39 °C with the fan and 71 °C without it, room 25 °C. Argon cross-flow over the bed (and on T3 through the
-nozzle and collector, 86 L/min) as heat-transfer coefficients and a one-dimensional gas energy balance. Radiation to
-the box with per-surface emissivities. Contacts as conductances (substrate to heater plate 2,000 W/m2K, an
+block loop on its thermocouple, set so that the substrate top center and the block thermocouple sit at 200 °C. Box
+air 39 °C with the fan and 71 °C without it (cube air 36 °C and 61 °C), room 25 °C. The argon cross-flow over the bed
+(and, on the three-bar bed, the flow through the nozzle and collector) as heat-transfer coefficients with an energy
+balance of the gas. Radiation to the box. Contacts as conductances (substrate to heater plate 2,000 W/m2K, an
 estimate).
 
 **Laser heat.** A uniform flux over the scanned footprints while the laser is on; the melt pool is not resolved.
-Absorbed share 0.3 and 0.6 of the delivered energy, the range used in `thermal.md`. The reference builds are
-`ft_thermal.py`'s: on the Ø40, the first coupons (746 J delivered a layer, 3.01 s of laser-on time in a 6.46 s layer,
-333 layers for 10 mm); on T3, the three bars (8,321 J a layer, 33.0 s on in a 39.9 s layer, 366 layers for 11 mm).
-The plate's drift with no dwell is the steady rise of the plate's layer mean at the build's mean absorbed power,
-read off a steady sweep at 13 powers (Ø40, 5 to 100 W absorbed) and 15 powers (T3, 10 to 240 W). The dwell that
-holds +10 K is the layer period at which the mean absorbed power equals the power that gives +10 K on that sweep.
+Absorbed share 0.3 and 0.6 of the delivered energy, the range `thermal.md` uses. The reference builds are
+`ft_thermal.py`'s: on the Ø40, the first coupons (746 J delivered a layer, 3.01 s of laser-on time in a 6.46 s
+layer, 333 layers for 10 mm); on the three-bar bed, the three bars (8,321 J a layer, 33.0 s on in a 39.9 s layer,
+366 layers for 11 mm). The drift with no dwell is the steady rise of the plate's layer mean (substrate top center on
+the Ø40, mean of the blanks on the three-bar bed) at the build's mean absorbed power, read off a steady sweep at
+13 powers (Ø40, 5 to 100 W absorbed) and 15 powers (three-bar bed, 10 to 240 W). The layer that holds +10 K is the
+one at which the mean absorbed power equals the power that gives +10 K on that sweep.
 
-**Per laser.** Each laser's best process point (power, area rate) is from
+**Per laser.** Each laser's best process point (power and area rate, AlSi10Mg and 316L) is from
 [`../process/results.json`](../process/results.json). A layer of the same build then takes
-E = P x (E_ref / 255 W) x (125 mm2/s / area rate) of delivered energy, as `process_model.py` scales the build
-times, over a no-dwell layer of that file's build time. The mean absorbed heat A x E / layer time goes into the
-plate; the rest, (1 - A) x E / layer time, leaves the bed as reflected and scattered light into the box.
+E = P x (E_ref / 255 W) x (125 mm2/s / area rate) of delivered energy, the scaling `process_model.py` uses for its
+build times, over a no-dwell layer from that file's build time. The mean absorbed heat A x E / layer goes into the
+plate; the rest, (1 - A) x E / layer, leaves the bed as reflected and scattered light into the box. Where a laser's
+mean absorbed heat lies past the sweep, the rise is extrapolated linearly from the last two points (the record's note
+says so).
 
 **Window and cover slide.** `thermal_window.py` uses `process/optics.py`'s conduction solve of a fused-silica disc
-(rim at the mount temperature) and its paraboloid fit of the optical path over the beam. Absorption: 20 ppm/cm in
-the bulk plus 200 ppm a face (clean) or 0.1 % a face (worst clean case); a sooted slide at 1 % and 2 % is in
-`window_lens.json` but not in the headline. Two beams: parked until steady (a bound) and scanning a layer, the
-second taken from the repo's own layer-1 runs at the build program's 255 W
+(rim at the mount temperature) and its paraboloid fit of the optical path across the beam. Absorption: 20 ppm/cm in
+the bulk plus 200 ppm a face (clean) or 0.1 % a face (the bound for a clean coating); a sooted slide at 1 % and 2 %
+is in `window_lens.json` but not in the headline. The parked beam (held still until steady) is a bound. The scanning
+numbers are the repo's own layer-1 runs at the build program's power
 ([`process/out/optics_v2.json`](../../../../process/out/optics_v2.json),
-[`process/out/ft1t3-optics.json`](../../../../process/out/ft1t3-optics.json)) scaled with the power and the
-absorbed share, which those models are linear in. The spot growth at a shift dz is sqrt(1 + (dz / z_R)^2) with the
-laser's own Rayleigh range from `lasers.csv`. Its check against `optics.py`'s own static case at 400 W differs by
-0.0000 mm.
+[`process/out/ft1t3-optics.json`](../../../../process/out/ft1t3-optics.json)), scaled with P / 255 W and the absorbed
+share, which those models are linear in. The window and slide shifts are added. The spot growth at a shift dz is
+sqrt(1 + (dz / z_R)^2) - 1 with each laser's own Rayleigh range from `lasers.csv`. The script's check against
+`optics.py`'s own static case at 400 W agrees to 0.0000 mm.
 
-**Mesh and time steps.** Element size is set per body and scaled by a mesh scale (larger is coarser). The
-substrate's element size is 2.0 mm on the Ø40 and 2.5 mm on T3 at scale 1.0.
+**Mesh and time steps.** gmsh sets an element size per body, scaled by one mesh scale (larger is coarser). At scale
+1.0 the substrate's element size is 2.0 mm on the Ø40 and 2.5 mm on the three-bar bed (block 3.0 and 3.5 mm).
 
-MESH_TABLE
+| Case | Mesh scale | Substrate element | Nodes | Time step | Run time |
+|---|---:|---:|---:|---|---:|
+| Ø40 set point (`steady_d40`) | 1.0 | 2.0 mm | 56,120 | steady | 325 s |
+| Three-bar set point (`steady_t3`) | 1.0 | 2.5 mm | 78,897 | steady | 379 s |
+| Ø40 laser sweep (`laser_d40`) | 1.3 | 2.6 mm | 36,748 | steady, 13 powers | 295 s |
+| Three-bar laser sweep (`laser_t3`) | 1.3 | 3.25 mm | 51,842 | steady, 15 powers | 621 s |
+| Ø40 warm-up (`warmup_d40`) | 1.3 | 2.6 mm | 36,748 | implicit Euler, 2 s, to 2,400 s | 342 s |
+| Mesh checks (`conv_steady_*_1.3`) | 1.3 | 2.6 / 3.25 mm | 36,748 / 51,842 | steady | 72 / 134 s |
 
 ## Convergence checks
 
-CONVERGENCE
+Each row compares a coarser mesh with a finer one (or a longer time step with a shorter one); the full list is in
+[`convergence.csv`](convergence.csv). Change is (fine - coarse) / coarse.
+
+| Check | Quantity | Coarse | Fine | Change |
+|---|---|---:|---:|---:|
+| Ø40 set point, scale 1.3 to 1.0 (36,748 to 56,120 nodes) | heater power | 56.80 W | 56.73 W | -0.12 % |
+| | block heater | 46.01 W | 45.96 W | -0.12 % |
+| | plate heater | 10.79 W | 10.78 W | -0.09 % |
+| | plate thermocouple | 201.72 °C | 201.73 °C | 0.01 K |
+| Three-bar set point, scale 1.3 to 1.0 (51,842 to 78,897 nodes) | heater power | 107.84 W | 107.79 W | -0.05 % |
+| | block heater | 77.36 W | 77.22 W | -0.18 % |
+| | plate heater | 30.48 W | 30.57 W | +0.29 % |
+| | plate thermocouple | 201.56 °C | 201.57 °C | 0.01 K |
+
+**Verdict so far:** the set-point heater power changes by under 0.3 % between the two meshes on both beds, so the
+heater numbers are mesh-converged at the 1 % level. The finer level (scale 0.7 and 0.8) is queued. The laser sweeps
+and the warm-up run at scale 1.3, the mesh `thermal.md` also used for its transients; their own mesh checks
+(`conv_laser_*_1.0`, `conv_warmup_*_1.0`) and the warm-up's time-step check (1 s against 2 s) are queued and not yet
+run. Until they land, those numbers rest on the set-point check above and on their agreement with the repo's earlier
+runs (below).
+
+**Agreement with the repo's earlier thermal results** (same solver, CAD v2 and MK-27 models): heater power 56.7 W
+against 56.8 W (`thermal.md`) and 107.8 W against 108.5 W (`thermal_t3.md`); Ø40 warm-up 6.4 / 9.5 min against
+6.5 / 9.7 min; laser heat for +10 K 14.5 W against 14.0 W (Ø40) and 45.5 W against 46.1 W (three bars); no-dwell
+drift +40 / +107 K against +40 / +106 K (Ø40) and +19 / +61 K against +18 / +59 K (three bars). Every number is within
+4 % of the earlier one.
 
 ## Limits
 
-- The laser heat is a uniform flux over the footprints. The swing within a layer at the bare substrate (11 to 22 K
-  on the Ø40 in `thermal.md`) is not in the drift numbers, which are layer means.
+- The laser heat is a uniform flux over the footprints. The swing within a layer on the bare substrate (11 to 22 K on
+  the Ø40 in `thermal.md`) is not in the drift numbers, which are layer means.
 - The absorbed share is a range (0.3 to 0.6), not a measurement. Every drift and dwell number scales with it.
-- The per-laser drift and dwell use the build's mean energy a layer; on the Ø40 the two 5 mm cubes finish halfway
-  up, so the upper half of the build takes less heat than the mean.
-- The substrate-to-plate contact (2,000 W/m2K) and the 0.1 mm plate-bore gap set the plate's path to the block.
-  Both are estimates; `thermal.md` shows a graphite foil gains 16 %.
-- The window numbers depend on the coating absorption, which is not measured. The scanning numbers are the repo's
-  layer-1 runs scaled; they assume a 5 mm beam on the window for every laser.
+- The per-laser drift and dwell use the build's mean energy a layer. On the Ø40 the two 5 mm cubes finish halfway up,
+  so the upper half takes less heat than the mean. Above the sweep's top power (100 W on the Ø40) the rise is
+  extrapolated.
+- The substrate-to-plate contact (2,000 W/m2K) and the 0.1 mm plate-bore gap set the plate's path to the block. Both
+  are estimates; `thermal.md` shows a graphite foil gains 16 % of allowed heat.
+- The window numbers depend on a coating absorption that is not measured. The scanning numbers are the repo's layer-1
+  runs scaled with power, for a 5 mm beam on the window; a laser with a different beam size would see a somewhat
+  different shift.
+- `process/README.md` §1.4 labels its scanning columns "400 W", but `optics.py`'s transient takes its power from the
+  build program's scan path (255 W hatches); `ft1t3-optics.json` scales the same runs by 400 / 255. This page follows
+  the second reading, so its shifts at 400 W are 1.57 times the §1.4 table's.
 - The stage and electrical parts are the thermal model's stand-ins, not the vendor geometry now in the CAD.
 - PR 266's machine has no thermal number in the repo, so its rows are empty.
-
-LIMITS_EXTRA

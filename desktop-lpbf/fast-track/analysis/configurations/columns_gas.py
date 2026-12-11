@@ -109,3 +109,22 @@ for _al, _pre in (("AlSi10Mg", "alsi10mg"), ("316L", "ss316l")):
     C.col(f"gas_spatter_{_pre}_largest_cleared_um", "um", M,
           f"largest {_al} droplet size (of 10, 30, 60, 100, 150 um) such that it and every smaller size leave under 5 % on the build area",
           spatter_cleared(_al))
+
+
+def peak_over(threshold):
+    """The headline peak bed shear (columns_areas' gas getter) as a percentage of one edge of the pick-up band."""
+    def g(row):
+        import columns_areas as CA
+        x = CA.gas("bed_shear_max")(row)
+        if x is None:
+            return None
+        return 100.0 * float(x[0]) / threshold, x[1], x[2]
+    return g
+
+
+C.col("gas_peak_shear_over_band_bottom_pct", "%", M,
+      f"peak bed shear over the BOTTOM of the 63 um pick-up band ({GR.PICKUP_LO:.4f} Pa, Shao & Lu with cohesion 1.65e-4 N/m): "
+      "over 100 % means loose powder may lift at the peak", peak_over(GR.PICKUP_LO))
+C.col("gas_peak_shear_over_band_top_pct", "%", M,
+      f"peak bed shear over the TOP of the band ({GR.PICKUP_HI:.4f} Pa, cohesion 5e-4 N/m): over 100 % means even cohesive powder lifts",
+      peak_over(GR.PICKUP_HI))

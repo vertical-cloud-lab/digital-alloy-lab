@@ -43,16 +43,31 @@ def profile(case, z=3.0):
     return y, sp
 
 
+def black(ax):
+    """cfgstyle's black axes and tick labels, set explicitly."""
+    ax.tick_params(colors="black", labelcolor="black")
+    for sp in ax.spines.values():
+        sp.set_color("black")
+    ax.xaxis.label.set_color("black")
+    ax.yaxis.label.set_color("black")
+
+
 def mesh_title():
-    ch = []
+    """The largest change of the mean sheet speed between the two finest meshes of a case, in percent of the finer
+    value: the same number as change_pct in convergence.csv for that pair."""
+    ch, pair = [], ""
     for which in ("box", "cube"):
-        got = [load(f"{which}-{lv}") for lv in LV]
-        got = [g["speed_over_build_area"]["z3"]["mean"] for g in got if g]
+        got = [(lv, load(f"{which}-{lv}")) for lv in LV]
+        got = [(lv, g["speed_over_build_area"]["z3"]["mean"]) for lv, g in got if g]
         if len(got) >= 2:
-            ch.append(abs(100 * (got[-1] - got[-2]) / got[-1]))
-    if ch and max(ch) <= 2:
-        return "The two finest meshes agree: the sheet holds about 2.5 m/s"
-    return f"Sheet speed over the bed still moves up to {max(ch):.0f} % with a finer mesh" if ch else "Sheet speed over the bed"
+            (la, a), (lb, b) = got[-2], got[-1]
+            ch.append(abs(100 * (b - a) / b))
+            pair = f"{la} to {lb}"
+    if not ch:
+        return "Sheet speed over the bed"
+    if max(ch) <= 2:
+        return f"Sheet speed over the bed changes {max(ch):.1f} % or less from the {pair} mesh:\nsettled at about 2.5 m/s"
+    return f"Sheet speed over the bed still changes up to {max(ch):.1f} % from the {pair} mesh"
 
 
 def plot_mesh():
@@ -68,13 +83,14 @@ def plot_mesh():
         ax.text(19.5, 2.53, "target 2.5 m/s", ha="right", va="bottom", fontsize=st.NOTE, color=st.C["gray"])
         ax.axvspan(-15, 15, color=st.C["sky"], alpha=0.08, lw=0)
         ax.set_title(title, fontsize=st.LABEL, fontweight="bold")
-        ax.set_xlabel("distance along the flow over the bed (mm)")
+        ax.set_xlabel("Distance along the flow over the bed (mm)")
+        black(ax)
         ax.set_xlim(-20, 20)
         ax.set_ylim(1.6, 3.0)
         ax.legend(loc="lower center", fontsize=st.NOTE)
-    axs[0].set_ylabel("argon speed 3 mm above the bed (m/s)")
-    f.suptitle(mesh_title(), fontsize=st.TITLE, fontweight="bold")
-    return st.save(f, "gas-mesh-check-sheet-speed.png", rect=(0, 0.03, 1, 0.93),
+    axs[0].set_ylabel("Argon speed 3 mm above the bed (m/s)")
+    f.suptitle(mesh_title(), fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
+    return st.save(f, "gas-mesh-check-sheet-speed.png", rect=(0, 0.03, 1, 0.88),
                    sub="OpenFOAM simpleFoam, k-omega SST, 27 L/min; center line of the bed; shaded: the Ø30 build area")
 
 
@@ -95,20 +111,24 @@ def plot_shear():
     f, ax = st.fig()
     x = np.arange(len(rows))
     ax.axhspan(R.PICKUP_LO, R.PICKUP_HI, color=st.C["red"], alpha=0.12, lw=0)
-    ax.text(len(rows) - 0.5, R.PICKUP_HI + 0.002, "63 um powder starts to lift somewhere in this band", ha="right", va="bottom",
+    ax.text(len(rows) - 0.5, R.PICKUP_HI + 0.002, "63 µm powder can start to lift inside this band", ha="right", va="bottom",
             fontsize=st.NOTE, color=st.C["red"])
     ax.bar(x - 0.18, [r[1] for r in rows], 0.34, color=st.C["sky"], label="average on the build area")
     ax.bar(x + 0.18, [r[2] for r in rows], 0.34, color=st.C["blue"], label="highest on the build area")
     for i, r in enumerate(rows):
         ax.text(i + 0.18, r[2] + 0.002, f"{r[2]:.3f}", ha="center", va="bottom", fontsize=st.NOTE)
     ax.set_xticks(x, [r[0] for r in rows], fontsize=st.NOTE)
-    ax.set_ylabel("gas shear on the powder (Pa)")
+    ax.set_ylabel("Gas shear on the powder (Pa)")
+    black(ax)
     ax.set_ylim(0, 0.14)
     ax.grid(axis="x", visible=False)
     ax.legend(loc="upper left")
-    ax.set_title("Gas shear on the powder stays under the top of the lift band", fontsize=st.TITLE)
-    return st.save(f, "gas-bed-shear-vs-pickup.png",
-                   sub="Ø40: 27 L/min, re-run today; three-bar bed: 86 L/min, fine mesh of the fix from analysis/out/cfd/ft1t3.json; band: Shao & Lu (2000), 0.053-0.118 Pa")
+    top = max(rows, key=lambda r: r[2])
+    f.suptitle("Shear on every bed is inside the band where powder can start to lift.\n"
+               f"The three-bar bed's peak, {top[2]:.3f} Pa, is closest to the top ({R.PICKUP_HI:.3f} Pa).",
+               fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
+    return st.save(f, "gas-bed-shear-vs-pickup.png", rect=(0, 0.03, 1, 0.89),
+                   sub="Ø40: 27 L/min, re-run today; three-bar bed: 86 L/min, fine mesh of the fix from analysis/out/cfd/ft1t3.json; band: Shao & Lu (2000) for 63 µm AlSi10Mg, 0.053-0.118 Pa")
 
 
 def plot_spatter(field, alloy, name, where):
@@ -117,10 +137,10 @@ def plot_spatter(field, alloy, name, where):
         return None
     d = json.loads(f_.read_text())
     rows = [r for r in d["by_size"] if r["alloy"] == alloy]
-    sizes = [f"{r['d_um']} um" for r in rows]
+    sizes = [f"{r['d_um']}" for r in rows]
     cats = [("back on the build area", lambda r: r["build"], st.C["red"]),
             ("rest of the plate", lambda r: r["bed"], st.C["orange"]),
-            ("carried off", lambda r: r["collector"] + r["downstream"], st.C["green"]),
+            ("reaches the outlet side", lambda r: r["collector"] + r["downstream"], st.C["green"]),
             ("cover slide", lambda r: r["slide"], st.C["purple"]),
             ("walls, roof, upstream", lambda r: r["elsewhere"] + r["airborne"], st.C["gray"])]
     f, axs = st.fig(1, 2, sharey=True)
@@ -133,18 +153,19 @@ def plot_spatter(field, alloy, name, where):
             b += v
         ax.set_xticks(x, sizes)
         ax.set_title(ttl, fontsize=st.LABEL, fontweight="bold")
-        ax.set_xlabel("droplet size")
+        ax.set_xlabel("Droplet size (µm)")
+        black(ax)
         ax.set_ylim(0, 100)
         ax.grid(axis="x", visible=False)
-    axs[0].set_ylabel("share of droplets (%)")
+    axs[0].set_ylabel("Share of droplets (%)")
     h, lab = axs[1].get_legend_handles_labels()
-    f.legend(h, lab, loc="lower center", ncol=5, fontsize=st.NOTE, frameon=False, bbox_to_anchor=(0.5, 0.06))
+    f.legend(h, lab, loc="lower center", ncol=3, fontsize=st.NOTE, frameon=False, bbox_to_anchor=(0.5, 0.045))
     back_on = np.mean([r["build"] for r in rows])
     back_off = np.mean([r["still"]["build"] for r in rows])
     f.suptitle(f"{alloy} spatter back on the part: {back_off:.0f} % in still argon, {back_on:.0f} % with the gas on",
-               fontsize=st.TITLE - 2, fontweight="bold")
-    return st.save(f, name, rect=(0, 0.12, 1, 0.93),
-                   sub=f"{where}; {d['n'] // 2} {alloy} droplets launched at 1, 3 and 10 m/s, 30-90 deg, from the build area; seed 20261211")
+               fontsize=st.TITLE - 2, fontweight="bold", x=0.5, y=0.975)
+    return st.save(f, name, rect=(0, 0.15, 1, 0.93),
+                   sub=f"{where}; {d['n'] // 2} {alloy} droplets launched at 1, 3 and 10 m/s, 30-90 deg, from the build area; seed 20261211.\nOutlet side: into the collector, or onto any surface past the plate's downstream edge (in still argon only by the launch itself)")
 
 
 if __name__ == "__main__":

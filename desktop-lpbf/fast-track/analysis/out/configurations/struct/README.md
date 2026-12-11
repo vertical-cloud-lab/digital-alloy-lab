@@ -5,6 +5,7 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 ## What it shows
 
 - **Machined against flat-stacked head mount:** on the frame as drawn with bolted joints, the first natural frequency is 48.7 Hz with the machined mount and 48.6 Hz with the flat-stacked one (-0.1 Hz); on the frame with two more diagonals and stiff feet, 62.0 Hz machined and 61.9 Hz flat. The flat redesign costs no stiffness that matters.
+- **PR 364's gusset fix** (two gussets cut back to clear the input stack) changes the first natural frequency by +0.11 Hz on the machined mount and +0.16 Hz on the flat one against three full triangular gussets: it costs nothing measurable.
 - **Bolted joints decide whether the frame passes the 60 Hz floor:** on the frame as drawn the first natural frequency runs from 43.7 Hz (soft joints) through 48.7 Hz (middle) to 64.5 Hz (rigid joints). With bolted joints it stays under 60 Hz. Two more diagonals with stiff brace ends and thick foot plates give 62.0 Hz, over the floor. These match the repo's earlier results (struct-joints.json, before PR 364) within 0.40 Hz.
 - **Gravity:** the lens drops 10.5 µm and the spot at the bed moves 9.1 µm sideways (frame as drawn, bolted, machined). Both are fixed offsets that focusing and the scan calibration remove.
 - **Spot shift per laser:** each newton of pull on the fiber moves the spot 0.71 µm in the worst direction. With the pulls assumed per head-load class, light 1.4 µm (2 N), medium 3.6 µm (5 N), heavy 7.1 µm (10 N). The added collimator mass lowers the first natural frequency to 47.5 Hz (light, 0.64 kg), 46.9 Hz (medium, 1 kg), 45.2 Hz (heavy, 2 kg).
@@ -18,8 +19,11 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 |---|---|---|---:|---:|---:|---|
 | `FT-1-machined` | g3, bolted (middle), feet fixed | 48.7 / 69.0 / 128.7 | 10.5 | 24 | 9.1 | 0.440 / 0.712 |
 | `FT-1-machined` | g4b, bolted, stiff brace ends, thick foot plates | 62.0 / 70.7 / 130.5 | 7.8 | 18 | 5.0 | 0.285 / 0.401 |
+| `FT-1-machined-fullgussets` | g3, bolted (middle), feet fixed | 48.6 / 68.8 / 128.7 | 10.6 | 24 | 9.2 | 0.440 / 0.712 |
+| `FT-1-machined-fullgussets` | g4b, bolted, stiff brace ends, thick foot plates | 61.9 / 70.5 / 130.4 | 7.9 | 18 | 5.0 | 0.285 / 0.401 |
 | `FT-1-flat` | g3, bolted (middle), feet fixed | 48.6 / 69.3 / 129.1 | 10.5 | 24 | 9.9 | 0.445 / 0.707 |
 | `FT-1-flat` | g4b, bolted, stiff brace ends, thick foot plates | 61.9 / 71.0 / 130.8 | 7.8 | 18 | 4.8 | 0.288 / 0.394 |
+| `FT-1-flat-fullgussets` | g3, bolted (middle), feet fixed | 48.5 / 69.0 / 129.0 | 10.6 | 25 | 10.1 | 0.445 / 0.707 |
 
 ### g3 as drawn (`FT-1-machined`): the joint-stiffness range, 12 mm mesh
 
@@ -41,7 +45,8 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 |---|---|---:|---:|---:|---:|
 | g3 bolted | 7.14 kg (the FEA's head and lens) | 48.74 Hz (0.00 µm) | 47.81 Hz (2.16 µm) | 46.89 Hz (4.32 µm) | 45.19 Hz (8.64 µm) |
 | g3 bolted | 10.37 kg (vendor-true, FIDELITY.md) | 43.12 Hz (11.89 µm) | 42.42 Hz (14.05 µm) | 41.75 Hz (16.21 µm) | 40.49 Hz (20.53 µm) |
-| g4b bolted thick plates | 7.14 kg (the FEA's head and lens) | 62.01 Hz (0.00 µm) | n/a Hz (1.40 µm) | n/a Hz (2.79 µm) | n/a Hz (5.59 µm) |
+| g4b bolted thick plates | 7.14 kg (the FEA's head and lens) | 62.01 Hz (0.00 µm) | 60.94 Hz (1.40 µm) | 59.90 Hz (2.79 µm) | 57.92 Hz (5.59 µm) |
+| g4b bolted thick plates | 10.37 kg (vendor-true, FIDELITY.md) | 55.43 Hz (7.54 µm) | 54.58 Hz (8.93 µm) | 53.73 Hz (10.33 µm) | 52.09 Hz (13.12 µm) |
 
 ### Fiber pull at the collimator boot's end: spot shift, µm
 
@@ -61,6 +66,9 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | g3 as drawn, bolted joints (middle) | 16 | 69759 | 48.63 / 68.86 / 128.10 | 10.67 | 9.39 | 16 / 75 |
 | g3 as drawn, bolted joints (middle) | 12 | 97742 | 48.74 / 69.01 / 128.69 | 10.53 | 9.06 | 39 / 128 |
 | g3 as drawn, bolted joints (middle) | 9 | 162269 | 49.68 / 69.66 / 128.93 | 10.18 | 9.77 | 64 / 193 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | 16 | 69759 | 48.63 / 68.86 / 128.10 | 10.67 | 9.39 | 16 / 75 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | 12 | 97742 | 48.74 / 69.01 / 128.69 | 10.53 | 9.06 | 39 / 128 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | 9 | 162269 | 48.74 / 69.23 / 128.43 | 10.55 | 9.31 | 98 / 289 |
 
 | Case | Metric | From, mm | To, mm | Change, % |
 |---|---|---:|---:|---:|
@@ -70,6 +78,12 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | g3 as drawn, bolted joints (middle) | f1_Hz | 12 | 9 | +1.92 |
 | g3 as drawn, bolted joints (middle) | lens_sag_um | 12 | 9 | -3.29 |
 | g3 as drawn, bolted joints (middle) | spot_gravity_um | 12 | 9 | +7.82 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.24 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | lens_sag_um | 16 | 12 | -1.32 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_gravity_um | 16 | 12 | -3.54 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | f1_Hz | 12 | 9 | -0.01 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | lens_sag_um | 12 | 9 | +0.22 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_gravity_um | 12 | 9 | +2.71 |
 
 ### The model before PR 364: the repo's numbers and this wrapper's re-run (12 mm mesh)
 
@@ -79,7 +93,7 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | gantry_f1 | 48.76 | from repo |
 | gantry_f1_g4b | 61.61 | from repo |
 
-Written 2026-12-11 20:12 UTC; 22 cases; model commit bd13fb26.
+Written 2026-12-11 20:35 UTC; 33 cases; model commit bd13fb26.
 
 
 ## How the numbers are made
@@ -90,7 +104,7 @@ Written 2026-12-11 20:12 UTC; 22 cases; model commit bd13fb26.
 - **Jobs on each mesh:** a modal job (6 modes) and a static job with unit forces and moments on the head body (its 6 x 6 compliance at the center of mass) and one gravity step (frame weight plus the head). Any load on the head is then a product with that matrix: a fiber's pull at the collimator boot's end (z 572 mm, the collimator's axis is vertical) and the weight of a mass at the collimator's center (z 488 mm). The spot shift is the horizontal motion of the focus 297 mm under the lens, because the collimator rides on the head and the whole beam path moves with it.
 - **Mount options:** `asdrawn` (machined MK-09 with the fix), `fullgussets` (three full triangles, MK-09 before PR 364), `nogussets` (a bound), `flat` (flat/README.md's stock thicknesses: flange plate and top flange 1/2 in., gussets 3/8 in., far-side plate 3/8 in., brackets from bought 1-1/2 x 1 x 3/16 in. angle, the plate's outer face 0.7 mm further -x), and `split` (the flat mount's pieces meshed apart and joined at the T-nut slots by springs of their own class).
 - **Frames:** g3 as drawn, and g4b (g3 plus a low front diagonal and a back portal diagonal, struct.md's recommendation).
-- **Solver:** CalculiX 2.21, SPOOLES, one core. 22 cases finished; meshes of 9, 12, 16 mm.
+- **Solver:** CalculiX 2.21, SPOOLES, one core. 33 cases finished; meshes of 9, 12, 16 mm.
 
 ## Configurations
 
@@ -131,11 +145,15 @@ The mode-1 frequency of a laser row is read between the modal runs at 0, 0.5, 1 
 
 ## Convergence checks
 
-g3 as drawn with bolted joints (middle) was run at h = 16, 12, 9 mm (69759, 97742, 162269 nodes). The tables below list each step.
-**Verdict: not settled.** From the 12 mm mesh used for every number to h = 9 mm, mode 1 moves +1.92 %, the spot shift under gravity +7.8 % and the spot shift per newton of fiber pull -6.3 %.
-(From 16 to 12 mm, mode 1 moved +0.24 %.)
+- **Frame as drawn, bolted joints (middle), as found by ft_joints at each mesh size:** h = 16, 12, 9 mm, 69,759, 97,742, 162,269 nodes; mode 1 48.63, 48.74, 49.68 Hz.
+  From 12 to 9 mm: mode 1 +1.92 %, lens sag under gravity -3.3 %, spot shift under gravity +7.8 %, spot shift per newton of fiber pull -6.3 %. Verdict: **not settled**.
+- **Frame as drawn, bolted joints (middle), with touch joints of fewer than 10 nodes a side left out:** h = 16, 12, 9 mm, 69,759, 97,742, 162,269 nodes; mode 1 48.63, 48.74, 48.74 Hz.
+  From 12 to 9 mm: mode 1 -0.01 %, lens sag under gravity +0.2 %, spot shift under gravity +2.7 %, spot shift per newton of fiber pull -1.3 %. Verdict: **settled**.
 
-Cases run on one mesh only (h 12 mm), so with no convergence row of their own (19): `cur_g3_asdrawn_h12_mid_mc0.5`, `cur_g3_asdrawn_h12_mid_mc1`, `cur_g3_asdrawn_h12_mid_mc2`, `cur_g3_asdrawn_h12_mid_mv`, `cur_g3_asdrawn_h12_mid_mv+c0.5`, `cur_g3_asdrawn_h12_mid_mv+c1`, `cur_g3_asdrawn_h12_mid_mv+c2`, `cur_g3_asdrawn_h12_mid_plate`, `cur_g3_asdrawn_h12_mid_thick`, `cur_g3_asdrawn_h12_rigid`, `cur_g3_asdrawn_h12_soft`, `cur_g3_asdrawn_h12_stiffend`, `cur_g3_flat_h12_mid`, `cur_g3_flat_h12_soft`, `cur_g3_flat_h12_stiffend`, `cur_g4b_asdrawn_h12_br`, `cur_g4b_asdrawn_h12_br_plate`, `cur_g4b_asdrawn_h12_br_thick`, `cur_g4b_flat_h12_br_thick`.
+The 9 mm mesh finds a joint the coarser meshes do not: knee brace 5 / head mount, far side (support plate and brackets) (3 and 3 nodes). On the finer surface mesh, a few nodes of that front knee brace fall within ft_joints' contact tolerance of the far-side plate, and ft_joints then ties them with a full bracket spring set. That extra tie stiffens the frame, so this series mixes mesh refinement with a change of model. A second series (`CFG_JMIN=10`) leaves touches of fewer than 10 nodes a side out, so it shows the mesh effect alone. Whether the brace and the plate actually touch or nearly touch is worth a look in the CAD.
+
+
+Cases run on one mesh only (h 12 mm), so with no convergence row of their own (30): `cur_g3_asdrawn_h12_mid_mc0.5`, `cur_g3_asdrawn_h12_mid_mc1`, `cur_g3_asdrawn_h12_mid_mc2`, `cur_g3_asdrawn_h12_mid_mv`, `cur_g3_asdrawn_h12_mid_mv+c0.5`, `cur_g3_asdrawn_h12_mid_mv+c1`, `cur_g3_asdrawn_h12_mid_mv+c2`, `cur_g3_asdrawn_h12_mid_plate`, `cur_g3_asdrawn_h12_mid_thick`, `cur_g3_asdrawn_h12_rigid`, `cur_g3_asdrawn_h12_soft`, `cur_g3_asdrawn_h12_stiffend`, `cur_g3_asdrawn_h9_mid_jmin10`, `cur_g3_flat-fullgussets_h12_mid`, `cur_g3_flat_h12_mid`, `cur_g3_flat_h12_soft`, `cur_g3_flat_h12_stiffend`, `cur_g3_fullgussets_h12_mid`, `cur_g4b_asdrawn_h12_br`, `cur_g4b_asdrawn_h12_br_plate`, `cur_g4b_asdrawn_h12_br_thick`, `cur_g4b_asdrawn_h12_br_thick_mc0.5`, `cur_g4b_asdrawn_h12_br_thick_mc1`, `cur_g4b_asdrawn_h12_br_thick_mc2`, `cur_g4b_asdrawn_h12_br_thick_mv`, `cur_g4b_asdrawn_h12_br_thick_mv+c0.5`, `cur_g4b_asdrawn_h12_br_thick_mv+c1`, `cur_g4b_asdrawn_h12_br_thick_mv+c2`, `cur_g4b_flat_h12_br_thick`, `cur_g4b_fullgussets_h12_br_thick`.
 
 The flat, gusset and laser cases use the same 12 mm mesh; the check is run on the machined g3 model only. gmsh does not give the same mesh twice: two meshes of the same 12 mm model had 97,742 and 97,834 nodes, and mode 1 agreed to 0.01 Hz.
 

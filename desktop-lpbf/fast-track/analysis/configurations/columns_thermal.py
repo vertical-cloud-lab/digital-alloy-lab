@@ -44,5 +44,8 @@ for name, unit, meaning, metric, flt in [
     ("thermal_focus_shift_d40_mm", "mm", "largest focus shift from window + cover slide heating while a layer scans, Ø50.8 stack in the box, clean "
      "(the spot's Rayleigh length is 3.9 mm)", "focus_shift_scanning", dict(alloy=AL, stack="d50.8-box", case="clean")),
     ("thermal_focus_shift_t3_mm", "mm", "the same for T3's Ø100 window and slide", "focus_shift_scanning", dict(alloy=AL, stack="d100-t3", case="clean")),
+    ("thermal_spot_growth_cube_worst_pct", "%", "FT-1V: how much wider the spot gets from the focus shift of the cube's higher window at the 0.1 % a face "
+     "bound, sqrt(1 + (shift / Rayleigh range)^2) - 1 with this laser's Rayleigh range", "spot_growth_scanning",
+     dict(alloy=AL, stack="d50.8-cube", case="bound")),
 ]:
     C.col(name, unit, LZ, meaning, C.rec("thermal", metric, **flt))

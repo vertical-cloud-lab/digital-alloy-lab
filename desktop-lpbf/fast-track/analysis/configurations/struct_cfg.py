@@ -64,6 +64,8 @@ import ft_joints as J  # noqa: E402
 M, P = S.M, S.P
 CASES_DIR = SCRATCH / "cases"
 MODEL_TAG = "old" if OLDCAD else "cur"
+JMIN = int(os.environ.get("CFG_JMIN", "0"))                        # see build_model
+JSUF = f"_jmin{JMIN}" if JMIN else ""
 # never touch the committed FEA results
 S.OUT = J.OUT = SCRATCH / "out-fea"
 J.JSON = S.OUT / "struct-joints.json"
@@ -407,6 +409,10 @@ def build_model(frame, mount, h, bonded):
     feet = J.feet_nodes(m, geo)
     if not bonded:
         joints = J.find_joints(m, geo, np.union1d(foot, np.concatenate(list(feet.values()))))
+        if JMIN:          # drop touches with fewer nodes than JMIN on a side (the h 9 mesh finds a 3-node touch of a knee brace)
+            dropped = [j["cls"] for j in joints if min(len(j["A"]), len(j["B"])) < JMIN]
+            joints = [j for j in joints if min(len(j["A"]), len(j["B"])) >= JMIN]
+            print(f"  CFG_JMIN {JMIN}: dropped {len(dropped)} joints {dropped}", flush=True)
     cls = {}
     for j in joints:
         cls[j["cls"]] = cls.get(j["cls"], 0) + 1
@@ -607,7 +613,7 @@ def case_key(mdl, sname, tnut=None, mass=None):
         k += f"_tnut{tnut}"
     if mass:
         k += f"_m{mass}"
-    return k
+    return k + JSUF
 
 
 def mass_spec(name, pts):
@@ -713,6 +719,9 @@ STAGES = {
     "conv_a": [("g3", "asdrawn", 16, False, [("mid", {})]), ("g3", "asdrawn", 9, False, [("mid", {})])],
     "conv_b": [("g3", "asdrawn", 16, True, [("bonded", {})]), ("g3", "asdrawn", 9, True, [("bonded", {})])],
     "conv7": [("g3", "asdrawn", 7, False, [("mid", {})])],
+    # run with CFG_JMIN=10: the same mesh check without touches of fewer than 10 nodes a side
+    "conv_j9": [("g3", "asdrawn", 9, False, [("mid", {})])],
+    "conv_j7": [("g3", "asdrawn", 7, False, [("mid", {})])],
     # the bonded mesh fails on the current model (overlapping facets where the braces run on into the posts), so the
     # stiff end of the range is the rigid-spring case; this adds it for the flat mount
     "flat_rigid": [("g3", "flat", 12, False, [("rigid", dict(do=("modal",)))])],
@@ -768,7 +777,7 @@ def main():
                     if os.environ.get("CFG_FORCE") or not (CASES_DIR / (f"{MODEL_TAG}_{frame}_{mount.replace('+', '-')}_h{h:g}_"
                                                                           f"{'bonded' if bonded else s}"
                                                                           f"{'_tnut' + o['tnut'] if o.get('tnut') else ''}"
-                                                                          f"{'_m' + o['mass'] if o.get('mass') else ''}.json")).exists()]
+                                                                          f"{'_m' + o['mass'] if o.get('mass') else ''}{JSUF}.json")).exists()]
             if not todo:
                 continue
             try:

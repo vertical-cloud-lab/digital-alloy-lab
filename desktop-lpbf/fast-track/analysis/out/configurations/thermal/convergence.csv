@@ -4,3 +4,8 @@ steady_d40,heater_power_plate_W,2.6,2.0,10.786,10.776,-0.09,36748,56120,conv_ste
 steady_d40,heater_power_block_W,2.6,2.0,46.012,45.957,-0.12,36748,56120,conv_steady_d40_1.3 against steady_d40; h is the substrate's element size
 steady_d40,plate_tc_reading_C,2.6,2.0,201.72,201.73,0.0,36748,56120,conv_steady_d40_1.3 against steady_d40; h is the substrate's element size
 steady_d40,block_mean_C,2.6,2.0,197.77,197.72,-0.03,36748,56120,conv_steady_d40_1.3 against steady_d40; h is the substrate's element size
+steady_t3,heater_power_total_W,3.25,2.5,107.84,107.79,-0.05,51842,78897,conv_steady_t3_1.3 against steady_t3; h is the substrate's element size
+steady_t3,heater_power_plate_W,3.25,2.5,30.484,30.572,0.29,51842,78897,conv_steady_t3_1.3 against steady_t3; h is the substrate's element size
+steady_t3,heater_power_block_W,3.25,2.5,77.356,77.215,-0.18,51842,78897,conv_steady_t3_1.3 against steady_t3; h is the substrate's element size
+steady_t3,plate_tc_reading_C,3.25,2.5,201.56,201.57,0.0,51842,78897,conv_steady_t3_1.3 against steady_t3; h is the substrate's element size
+steady_t3,block_mean_C,3.25,2.5,199.11,199.0,-0.06,51842,78897,conv_steady_t3_1.3 against steady_t3; h is the substrate's element size

@@ -175,6 +175,18 @@ def machine_records(R, fe):
         elif fl.get("to_argon_W"):
             R.add(cfg, "heater_heat_to_argon", fl["to_argon_W"], "W", "simulated", src, "carried out by the argon")
 
+    # from the repo, while the case here has not landed
+    if "steady_ft1v" not in fe:
+        R.add("FT-1V", "heater_power_held_200C", 57.7, "W", "from repo", "analysis/out/fea/thermal.md:Case 1",
+              "10.9 W plate + 46.8 W block, cube air 36 °C with the fan (CAD v2 model; this run's steady_ft1v has not landed)")
+        R.add("FT-1V", "recoater_stage_max", 36.0, "C", "from repo", "analysis/out/fea/thermal.md:Case 1", "cube air 36 °C with the fan")
+        R.add("FT-1V", "recoater_stage_max_still_air", 61.0, "C", "from repo", "analysis/out/fea/thermal.md:Case 1", "fan off")
+        R.add("FT-1V", "heater_supply_full_power", 300.0, "W", "from repo", "analysis/fea/ft_thermal.py:BED_SPEC", SUPPLY["d40"]["text"])
+    if "warmup_t3" not in fe:
+        for met, v in (("warmup_substrate_199C", 8.9), ("warmup_block_199C", 15.1), ("warmup_both_199C", 15.1)):
+            R.add("FT-1T3", met, v, "min", "from repo", "analysis/out/fea/thermal_t3.md:Short answer",
+                  "4 + 4 cartridges (400 W), MK-27 as drawn; this run's warmup_t3 has not landed", variant="8x50")
+
     # warm-up
     for cfg, case in WARM_OF.items():
         w = fe.get(case)
