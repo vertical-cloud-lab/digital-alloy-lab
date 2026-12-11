@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +23,7 @@ FT = HERE.parents[1]                      # desktop-lpbf/fast-track
 REPO = HERE.parents[3]
 DATA = HERE / "data"
 SIMS = FT / "analysis" / "out" / "configurations"
+SCRATCH = Path(os.environ.get("DV_SCRATCH", "/tmp/dv"))
 
 ORDER_DAY = dt.date(2026, 12, 14)         # the Monday the schedules start from
 MARK_3WK = dt.date(2027, 1, 4)            # three calendar weeks later
@@ -228,7 +230,7 @@ def _from_data():
         if mid == "PR266":
             p(f"{key}.weeks", (num(m["assembled_weeks_low_used_majors"]), num(m["assembled_weeks_high_used_majors"])),
               m["status"], src + ": weeks to an assembled machine, laser, scan head and card bought used")
-            p("pr266.shop_h", round(num(m["shop_hours_low"])), m["status"], src + ": shop_hours_low")
+            p("pr266.shop_h", round(num(m["shop_hours_expected"])), m["status"], src + ": shop_hours_expected")
         else:
             p(f"{key}.weeks", pair(m, stem), m["status"], src + ": " + stem)
             if m.get("orders_milestone_date"):

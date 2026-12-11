@@ -1,9 +1,9 @@
 0:00 The decision
-1:12 The machine, stage by stage
-4:59 The laser
-8:08 Power and cooling in CB 154
-9:15 The made parts
-11:46 The schedule from a Monday order
-13:05 What the simulations show
-14:27 Risks
-14:57 Six configurations and the recommendation
+0:56 The machine, stage by stage
+3:07 The laser
+6:04 Power and cooling in CB 154
+7:10 The made parts
+9:17 The schedule from a Monday order
+10:27 What the simulations show
+11:34 Risks
+11:58 Six configurations and the recommendation

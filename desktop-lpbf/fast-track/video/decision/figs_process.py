@@ -81,12 +81,11 @@ def slides():
             xlabel="Laser power at the bed (W), at the scan head's 1.25 m/s",
             note="Melt-pool model, 30 µm layers, 200 °C plate. AlSi10Mg: simulated. 316L: estimate.")),
         narration=[
-            f"The simulation run placed each laser on the process window. At this spot size, and at the scan "
-            f"head's top speed, the aluminum alloy melts fully from about {lo:.0f} watts. Above about {hi:.0f} "
-            "watts, the margin against keyholing is used up.",
-            "So a 300, a 400 and a 500 watt laser all run at the same point, and the extra power is not used. "
-            f"The 200 watt laser sits inside the aluminum window, but below it for 316 L, where it has to scan "
-            "more slowly."]))
+            f"The simulation run placed each laser on the process window. At this spot, and at the scan head's "
+            f"top speed, the aluminum alloy melts fully from about {lo:.0f} watts, and above about {hi:.0f} watts "
+            "the margin against keyholing is used up.",
+            "So 300, 400 and 500 watt lasers all run at the same point. The 200 watt laser is inside the aluminum "
+            "window, but below it for 316 L, where it must scan more slowly."]))
     S.append(dict(
         id="buildrate", chapter="laser",
         title=f"A 200 W laser builds {drop_al:.0f} % slower in AlSi10Mg and {drop_ss:.0f} % slower in 316L; "
@@ -100,11 +99,10 @@ def slides():
             ylabel="Build rate while scanning (cm³/h)", fmt="{:.1f}", ylim=(0, 24),
             note="76 µm spot except the last group. AlSi10Mg: simulated. 316L: estimate.")),
         narration=
-            f"In build rate, the 200 watt laser gives about {a200:.0f} cubic centimeters an hour in the aluminum "
-            f"alloy, against about {a400:.0f} for the others: {drop_al:.0f} percent less. In 316 L it is "
-            f"{drop_ss:.0f} percent less. More than 300 watts pays off only with a larger spot: a 500 watt laser "
-            f"at about 100 microns reaches {big_al:.0f}. That needs different optics, so it is an upgrade, "
-            "not a starting point."))
+            f"The 200 watt laser builds about {a200:.0f} cubic centimeters an hour in the aluminum alloy, against "
+            f"about {a400:.0f} for the others: {drop_al:.0f} percent less, and {drop_ss:.0f} percent less in 316 L. "
+            f"More power pays off only with a larger spot: a 500 watt laser at about 100 microns reaches "
+            f"{big_al:.0f}, but that needs new optics."))
     return S
 
 

@@ -60,11 +60,10 @@ def slides():
                        f"area. Powder of 63 µm lifts above about {F('gas.pickup_Pa')} Pa. The three-bar nozzle is "
                        "the version with three screens and a pin."),
         narration=
-            "The simulation run stopped early, so what follows is its partial table. For gas, it collected the "
-            "flow simulations already in the repo. On all three beds the argon sheet moves at about two and a half "
-            f"meters a second, catches {lo:.0f} to {hi:.0f} percent of the fume, and stays below the shear that "
-            "lifts powder. The three-bar bed needs three times the argon, and its nozzle needs three screens "
-            "and a pin to even out the sheet."))
+            "The simulation run stopped early, so these are its partial results, collected from flow simulations "
+            "already in the repo. On all three beds the argon sheet moves at about two and a half meters a second, "
+            f"catches {lo:.0f} to {hi:.0f} percent of the fume, and stays below the shear that lifts powder. The "
+            "three-bar bed needs three times the argon, and a nozzle with three screens and a pin."))
     # ---- powder dose
     d40, t3 = "FT-1-d40", "FT-1T3"
     S.append(dict(
@@ -84,11 +83,11 @@ def slides():
             foot="Hopper simulation (DEM) already in the repo, with the vibrator pulsed for 0.15 s. Not yet "
                  "simulated: the Ø40 hopper with a 1.5 mm slot, lower lips or a shutter ($20–40)."),
         narration=
-            "For powder, the particle simulations show one thing that every configuration shares. The three-bar "
-            "hopper, pulsed, lays twice a layer's powder each stroke, which is what a layer needs. "
-            f"The Ø40 hopper has a wider slot. It pours about {g(d40, 'dose_factor_pulsed'):.0f} times a layer, so a "
-            f"fill lasts {g(d40, 'strokes_per_full_hopper_pulsed'):.0f} layers. It needs a narrower slot or a "
-            "shutter before the first coupons, and that fix is not simulated yet."))
+            "For powder, the particle simulations show one open fix that every configuration shares. The three-bar "
+            "hopper, pulsed, lays twice a layer's powder each stroke, as it should. "
+            f"The Ø40 hopper's wider slot pours about {g(d40, 'dose_factor_pulsed'):.0f} times a layer, so a fill "
+            f"lasts {g(d40, 'strokes_per_full_hopper_pulsed'):.0f} layers. It needs a narrower slot or a shutter "
+            "before the first coupons, and that fix is not simulated yet."))
     # ---- build time
     a, b = F("d40h.L1"), F("d40h.L1b")
     c, d = F("t3h.L1"), F("t3h.L1b")
@@ -104,7 +103,7 @@ def slides():
             ylabel="Hours a build, AlSi10Mg, without dwell", fmt="{:.1f} h", ylim=(0, 6.2),
             note="Simulated. With the dwell between layers: 0.8–1.6 h and 4.1–6.2 h.")),
         narration=
-            f"For build time, the first small build on the Ø40 bed takes {a * 60:.0f} to {b * 60:.0f} minutes of scanning "
-            f"and recoating, whichever laser is used. Three tensile bars take {c:.0f} hours with 300 watts or more, and "
-            f"almost {round(d):.0f} hours with 200 watts. The dwell between layers adds up to two hours more."))
+            f"The first small build on the Ø40 bed takes {a * 60:.0f} to {b * 60:.0f} minutes of scanning and "
+            f"recoating with any laser. Three tensile bars take {c:.0f} hours with 300 watts or more, and almost "
+            f"{round(d):.0f} with 200 watts. The dwell between layers adds up to two hours more."))
     return S
