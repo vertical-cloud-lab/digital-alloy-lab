@@ -1134,6 +1134,18 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
+     "a": "DIN rail C",
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "K2 heater contactor (CN708 limit) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
      "a": "SDR-240-24, 24 V control supply [case]",
      "b": "SDR-240-24, 24 V control supply [screws]",
      "volume_mm3": 30.2,
@@ -1200,39 +1212,15 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 221.9,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
      "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 105.6,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 221.9,
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
      "a": "K2 heater contactor (CN708 limit) [aux block]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 105.6,
+     "b": "K2 heater contactor (CN708 limit) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -1980,6 +1968,18 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
+     "a": "DIN rail C",
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "K2 heater contactor (CN708 limit) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
      "a": "SDR-240-24, 24 V control supply [case]",
      "b": "SDR-240-24, 24 V control supply [screws]",
      "volume_mm3": 30.2,
@@ -2046,39 +2046,15 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 221.9,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
      "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 105.6,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 221.9,
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
      "a": "K2 heater contactor (CN708 limit) [aux block]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 105.6,
+     "b": "K2 heater contactor (CN708 limit) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -2965,7 +2941,7 @@
     {
      "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the cube's feedthrough",
      "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 195.3,
+     "volume_mm3": 200.2,
      "why": "leads from the heaters"
     },
     {
@@ -3431,6 +3407,18 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
+     "a": "DIN rail C",
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "K2 heater contactor (CN708 limit) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
      "a": "SDR-240-24, 24 V control supply [case]",
      "b": "SDR-240-24, 24 V control supply [screws]",
      "volume_mm3": 30.2,
@@ -3497,39 +3485,15 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 221.9,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
      "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 105.6,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 221.9,
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
      "a": "K2 heater contactor (CN708 limit) [aux block]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 105.6,
+     "b": "K2 heater contactor (CN708 limit) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -4634,6 +4598,18 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
+     "a": "DIN rail C",
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "K2 heater contactor (CN708 limit) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
      "a": "SDR-240-24, 24 V control supply [case]",
      "b": "SDR-240-24, 24 V control supply [screws]",
      "volume_mm3": 30.2,
@@ -4700,39 +4676,15 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 221.9,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
      "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 105.6,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 221.9,
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
      "a": "K2 heater contactor (CN708 limit) [aux block]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 105.6,
+     "b": "K2 heater contactor (CN708 limit) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -5128,7 +5080,7 @@
     {
      "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 194.5,
+     "volume_mm3": 191.1,
      "why": "leads from the heaters"
     },
     {
@@ -5492,6 +5444,18 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
+     "a": "DIN rail C",
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "K2 heater contactor (CN708 limit) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
      "a": "SDR-240-24, 24 V control supply [case]",
      "b": "SDR-240-24, 24 V control supply [screws]",
      "volume_mm3": 30.2,
@@ -5558,39 +5522,15 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 221.9,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
      "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 105.6,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 221.9,
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
      "a": "K2 heater contactor (CN708 limit) [aux block]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 105.6,
+     "b": "K2 heater contactor (CN708 limit) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -6217,7 +6157,7 @@
     {
      "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
      "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 194.5,
+     "volume_mm3": 191.1,
      "why": "leads from the heaters"
     },
     {
@@ -6593,6 +6533,18 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
+     "a": "DIN rail C",
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "K2 heater contactor (CN708 limit) [maker CAD]",
+     "volume_mm3": 4.4,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
      "a": "SDR-240-24, 24 V control supply [case]",
      "b": "SDR-240-24, 24 V control supply [screws]",
      "volume_mm3": 30.2,
@@ -6659,39 +6611,15 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 221.9,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
      "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
-     "volume_mm3": 105.6,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [aux block]",
-     "volume_mm3": 13.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [body]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 221.9,
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
      "a": "K2 heater contactor (CN708 limit) [aux block]",
-     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
-     "volume_mm3": 105.6,
+     "b": "K2 heater contactor (CN708 limit) [aux block screws]",
+     "volume_mm3": 143.0,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -6945,7 +6873,7 @@
     "bench_blocked_in_place": 4,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 27
+    "seconds": 49
    },
    "bends": [
     {
@@ -8217,7 +8145,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 40
+    "seconds": 63
    },
    "bends": [
     {
@@ -9629,7 +9557,7 @@
     "bench_blocked_in_place": 3,
     "by_hand": 11,
     "by_hand_blocked": 0,
-    "seconds": 43
+    "seconds": 96
    },
    "bends": [
     {
@@ -10918,7 +10846,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 36
+    "seconds": 58
    },
    "bends": [
     {
@@ -12291,7 +12219,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 36
+    "seconds": 56
    },
    "bends": [
     {

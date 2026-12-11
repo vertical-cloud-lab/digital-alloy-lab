@@ -14,12 +14,12 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 |---|---:|---:|---:|---:|---|
 | S1 | 142 | 6 | 18 | 0 | - |
 | S2 | 228 | 6 | 46 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 21.76, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
-| FT-0 | 439 | 6 | 101 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 530 | 6 | 133 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 552 | 5 | 158 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 525 | 6 | 131 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 523 | 6 | 127 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 525 | 6 | 128 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
+| FT-0 | 439 | 6 | 99 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 530 | 6 | 131 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 552 | 5 | 156 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 525 | 6 | 129 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 523 | 6 | 125 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 525 | 6 | 126 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
 
 **S1 clashes:**
 
@@ -213,6 +213,8 @@ Designed contacts (FT-1):
 | SOLO SL4848-VR-D, zone 2 (block) (door) [case] | SOLO SL4848-VR-D, zone 2 (block) (door) [terminals] | 494.7 | one bought part's own bodies (#352) |
 | CN708 limit controller (K2, latching) (door) [bezel] | CN708 limit controller (K2, latching) (door) [display] | 428.8 | one bought part's own bodies (#352) |
 | CN708 limit controller (K2, latching) (door) [case] | CN708 limit controller (K2, latching) (door) [terminals] | 197.9 | one bought part's own bodies (#352) |
+| DIN rail C | K1 heater contactor (E-stop, HEAT_EN) [maker CAD] | 4.4 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail C | K2 heater contactor (CN708 limit) [maker CAD] | 4.4 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
 | SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [screws] | 30.2 | one bought part's own bodies (#352) |
 | SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [label] | 636.9 | one bought part's own bodies (#352) |
 | SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [led] | 33.7 | one bought part's own bodies (#352) |
@@ -224,12 +226,8 @@ Designed contacts (FT-1):
 | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 134 posts] | 21.7 | one bought part's own bodies (#352) |
 | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | 55.8 | one bought part's own bodies (#352) |
 | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards] | 25.5 | one bought part's own bodies (#352) |
-| K1 heater contactor (E-stop, HEAT_EN) [body] | K1 heater contactor (E-stop, HEAT_EN) [aux block] | 13.3 | one bought part's own bodies (#352) |
-| K1 heater contactor (E-stop, HEAT_EN) [body] | K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws] | 221.9 | one bought part's own bodies (#352) |
-| K1 heater contactor (E-stop, HEAT_EN) [aux block] | K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws] | 105.6 | one bought part's own bodies (#352) |
-| K2 heater contactor (CN708 limit) [body] | K2 heater contactor (CN708 limit) [aux block] | 13.3 | one bought part's own bodies (#352) |
-| K2 heater contactor (CN708 limit) [body] | K2 heater contactor (CN708 limit) [screws, aux block screws] | 221.9 | one bought part's own bodies (#352) |
-| K2 heater contactor (CN708 limit) [aux block] | K2 heater contactor (CN708 limit) [screws, aux block screws] | 105.6 | one bought part's own bodies (#352) |
+| K1 heater contactor (E-stop, HEAT_EN) [aux block] | K1 heater contactor (E-stop, HEAT_EN) [aux block screws] | 143.0 | one bought part's own bodies (#352) |
+| K2 heater contactor (CN708 limit) [aux block] | K2 heater contactor (CN708 limit) [aux block screws] | 143.0 | one bought part's own bodies (#352) |
 | SSR zone 1: Crydom D1D20 on heat sink [cover] | SSR zone 1: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
 | SSR zone 2: Crydom D1D20 on heat sink [cover] | SSR zone 2: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
 | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [screws] | 40.4 | one bought part's own bodies (#352) |
