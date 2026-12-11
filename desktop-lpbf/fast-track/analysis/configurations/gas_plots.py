@@ -55,7 +55,7 @@ def black(ax):
 def mesh_title():
     """The change of the mean sheet speed between the two finest meshes of each case, in percent of the finer value:
     the same numbers as change_pct in convergence.csv for those pairs."""
-    parts, big = [], 0.0
+    parts, big, ok = [], 0.0, []
     for which, nm in (("box", "box"), ("cube", "cube")):
         got = [(lv, load(f"{which}-{lv}")) for lv in LV]
         got = [(lv, g["speed_over_build_area"]["z3"]["mean"]) for lv, g in got if g]
@@ -63,10 +63,14 @@ def mesh_title():
             (la, a), (lb, b) = got[-2], got[-1]
             c = 100 * (b - a) / b
             big = max(big, abs(c))
-            parts.append(f"{nm} {c:+.1f} % ({la} to {lb})")
+            ok.append((nm, abs(c) <= 2))
+            parts.append(f"{nm} {c:+.1f} % ({la} to {lb})".replace("xfine", "extra fine"))
     if not parts:
         return "Sheet speed over the bed"
-    head = "Sheet speed settles with the mesh" if big <= 2 else "Sheet speed still rises with each finer mesh"
+    settled = [nm for nm, k in ok if k]
+    head = ("Sheet speed settles with the mesh" if big <= 2 else
+            f"Sheet speed settles in the {settled[0]} on its finest mesh, not yet in the {[nm for nm, k in ok if not k][0]}"
+            if settled else "Sheet speed still rises with each finer mesh")
     return head + ":\n" + ", ".join(parts)
 
 
@@ -78,7 +82,7 @@ def plot_mesh():
             if r is None or not (SCR / f"{which}-{lv}" / "log.simpleFoam").exists():
                 continue
             y, sp = profile(f"{which}-{lv}")
-            ax.plot(y, sp, color=LVC[lv], lw=st.LW, label=f"{lv}: {r['cells'] / 1000:.0f}k cells, mean {r['speed_over_build_area']['z3']['mean']:.2f} m/s")
+            ax.plot(y, sp, color=LVC[lv], lw=st.LW, label=f"{'extra fine' if lv == 'xfine' else lv}: {r['cells'] / 1000:.0f}k cells, mean {r['speed_over_build_area']['z3']['mean']:.2f} m/s")
         ax.axhline(2.5, color=st.C["gray"], ls="--", lw=2.5)
         ax.text(19.5, 2.53, "target 2.5 m/s", ha="right", va="bottom", fontsize=st.NOTE, color=st.C["gray"])
         ax.axvspan(-15, 15, color=st.C["sky"], alpha=0.08, lw=0)
@@ -97,13 +101,13 @@ def plot_mesh():
 def plot_shear():
     rows = []
     for which, lab in (("box", "Ø40 bed,\nSaginaw box"), ("cube", "Ø40 bed,\n12 in. cube")):
-        got = [load(f"{which}-{lv}") for lv in LV]
+        got = [load(f"{which}-{lv}") for lv in LV if lv != "xfine"]     # the headline level (fine) for both
         got = [g for g in got if g]
         if got:
             r = got[-1]
             sh = r["bed_shear_Pa"]["build_area_d30"]
             rows.append((lab + f"\n{r['cells'] / 1000:.0f}k cells", sh["mean"], sh["max"]))
-    t3 = load("t3-coarse")
+    t3 = load("t3-medium") or load("t3-coarse")
     t3r = json.loads((R.FT / "analysis" / "out" / "cfd" / "ft1t3.json").read_text())["cases"]["fix2_fine"]
     rows.append((f"three-bar bed,\nSaginaw box\n{t3r['cells'] / 1000:.0f}k cells", t3r["bed_shear_Pa"]["blanks_all"]["mean"], t3r["bed_shear_Pa"]["blanks_all"]["max"]))
     if t3:
@@ -127,11 +131,13 @@ def plot_shear():
     ax.legend(handles=h, loc="upper left")
     t3p = sorted(r[2] for r in rows if r[0].startswith("three-bar"))
     span = f"{t3p[0]:.3f} Pa" if len(t3p) == 1 else f"{t3p[0]:.3f} to {t3p[-1]:.3f} Pa"
+    near = "near its top" if t3p[-1] < R.PICKUP_HI else "at its top"
     f.suptitle("Gas shear on every bed is in the range where powder can start to lift.\n"
-               f"The three-bar bed is at its top: {span} against {R.PICKUP_HI:.3f} Pa.",
+               f"The three-bar bed is {near}: {span} against {R.PICKUP_HI:.3f} Pa.",
                fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
     return st.save(f, "gas-bed-shear-vs-pickup.png",
-                   sub="Ø40: 27 L/min, re-run today; three-bar bed: 86 L/min, fine mesh of the fix from analysis/out/cfd/ft1t3.json; band: Shao & Lu (2000) for 63 µm AlSi10Mg, 0.053-0.118 Pa")
+                   sub="Ø40: 27 L/min, fine meshes; three-bar bed: 86 L/min, the fix's fine mesh (ft1t3.json) and today's drawing (medium mesh).\n"
+                       "Range: Shao & Lu (2000) for 63 µm AlSi10Mg, 0.053 to 0.118 Pa")
 
 
 def plot_spatter(field, alloy, name, where):
@@ -179,4 +185,4 @@ if __name__ == "__main__":
     for fld, where in (("box-fine", "Ø40 bed in the Saginaw box, 27 L/min, fine mesh"),):
         print(plot_spatter(fld, "AlSi10Mg", "gas-spatter-alsi10mg-d40.png", where))
         print(plot_spatter(fld, "316L", "gas-spatter-316l-d40.png", where))
-    print(plot_spatter("t3-coarse", "AlSi10Mg", "gas-spatter-alsi10mg-t3.png", "three-bar bed, 86 L/min, coarse mesh, today's drawing"))
+    print(plot_spatter("t3-medium", "AlSi10Mg", "gas-spatter-alsi10mg-t3.png", "three-bar bed, 86 L/min, medium mesh, today's drawing"))

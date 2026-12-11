@@ -416,7 +416,7 @@ def cmd_run(a):
             "launches": "1, 3, 10 m/s x 30, 60, 90 deg x 8 azimuths (90 deg: 8 x the points), random points of the build area",
             "n_points": a.n_pts, "step_near_mm": a.ds, "step_far_mm": 5 * a.ds, "t_end_s": T_END, "drag": "Schiller-Naumann",
             "gas": "argon, 25 C: 1.65 kg/m3, 22.6 uPa s", "alloys_kg_m3": MATERIALS, "cleared_below_pct": CLEAR_PCT}})
-        with open(R.OUT / f"spatter_{cfg}_{mesh}.csv", "w", newline="") as fh:
+        with open(R.OUT / f"spatter_{cfg}_{a.field.split('-', 1)[1]}.csv", "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(["config", "field", "alloy", "d_um", "speed_m_s", "elevation_deg", "n"] + [f"{k}_pct" for k in FATES] +
                        [f"still_{k}_pct" for k in ("build", "bed", "collector", "downstream")] + ["top_mm_median"])

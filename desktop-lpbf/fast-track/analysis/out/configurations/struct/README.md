@@ -77,7 +77,7 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | g4b bolted, thick plates, flat MK-09 split | 3 kN m/rad, 20 kN/mm | 62.9 / 73.1 / 133.1 | 7.0 | 16 | 4.7 |
 | g4b bolted, thick plates, flat MK-09 split | 1 kN m/rad, 10 kN/mm | 62.9 / 73.1 / 133.1 | 7.0 | 16 | 4.7 |
 
-### Mesh convergence (g3 as drawn)
+### Mesh convergence
 
 | Case | Element size, mm | Nodes | Modes 1 / 2 / 3, Hz | Lens sag, µm | Spot shift under gravity, µm | ccx time modal / static, s |
 |---|---:|---:|---|---:|---:|---|
@@ -100,36 +100,72 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | g4b bolted (stiff brace ends, thick foot plates), full head 10.37 kg, touches under 10 nodes left out | 12 | 111097 | 55.43 / 61.07 / 121.79 | 11.03 | 10.64 | 46 / n/a |
 | g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out | 16 | 69966 | 48.49 / 68.62 / 127.96 | 10.75 | 9.58 | 25 / 81 |
 | g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out | 12 | 98137 | 48.63 / 68.80 / 128.65 | 10.58 | 9.23 | 40 / 126 |
+| g4b, brace ends stiffened, feet fixed, full head 10.37 kg, touches under 10 nodes left out | 16 | 83022 | 61.43 / 67.86 / 134.13 | n/a | n/a | 30 / n/a |
+| g4b, brace ends stiffened, feet fixed, full head 10.37 kg, touches under 10 nodes left out | 12 | 111097 | 61.49 / 67.75 / 134.65 | n/a | n/a | 59 / n/a |
+| g4b, brace ends stiffened, feet fixed, full head 10.37 kg, touches under 10 nodes left out | 9 | 179504 | 61.47 / 67.89 / 134.24 | n/a | n/a | 84 / n/a |
+| g4b, every joint at the stiff end, feet fixed, full head 10.37 kg, touches under 10 nodes left out | 16 | 83022 | 59.85 / 68.11 / 134.92 | n/a | n/a | 36 / n/a |
+| g4b, every joint at the stiff end, feet fixed, full head 10.37 kg, touches under 10 nodes left out | 12 | 111097 | 59.96 / 68.41 / 135.82 | n/a | n/a | 48 / n/a |
+| g3 as drawn, soft joints, touches under 10 nodes left out | 16 | 69759 | 43.61 / 60.71 / 111.71 | 15.44 | 11.86 | 27 / 88 |
+| g3 as drawn, soft joints, touches under 10 nodes left out | 12 | 97834 | 43.67 / 60.74 / 112.20 | 15.23 | 11.44 | 50 / 160 |
+| g3 as drawn, stiff-end joints, touches under 10 nodes left out | 16 | 69759 | 54.52 / 78.97 / 145.94 | 7.53 | 7.43 | 26 / 82 |
+| g3 as drawn, stiff-end joints, touches under 10 nodes left out | 12 | 97834 | 54.74 / 79.41 / 146.89 | 7.40 | 7.19 | 44 / 182 |
+| g3 as drawn, rigid joints, touches under 10 nodes left out | 16 | 69759 | 64.28 / 102.94 / 173.17 | 4.57 | 5.27 | 25 / 81 |
+| g3 as drawn, rigid joints, touches under 10 nodes left out | 12 | 97834 | 64.53 / 105.01 / 174.75 | 4.47 | 5.18 | 39 / 163 |
+| g3 bolted (middle), collimator 0.5 kg added, touches under 10 nodes left out | 16 | 69759 | 47.66 / 66.94 / 125.56 | n/a | n/a | 26 / n/a |
+| g3 bolted (middle), collimator 0.5 kg added, touches under 10 nodes left out | 12 | 97834 | 47.81 / 67.12 / 126.25 | n/a | n/a | 32 / n/a |
+| g3 bolted (middle), collimator 1 kg added, touches under 10 nodes left out | 16 | 69759 | 46.74 / 65.14 / 123.34 | n/a | n/a | 26 / n/a |
+| g3 bolted (middle), collimator 1 kg added, touches under 10 nodes left out | 12 | 97834 | 46.89 / 65.33 / 124.05 | n/a | n/a | 28 / n/a |
+| g3 bolted (middle), collimator 2 kg added, touches under 10 nodes left out | 16 | 69759 | 45.02 / 61.88 / 119.15 | n/a | n/a | 26 / n/a |
+| g3 bolted (middle), collimator 2 kg added, touches under 10 nodes left out | 12 | 97834 | 45.19 / 62.08 / 120.02 | n/a | n/a | 29 / n/a |
+| g4b bolted (stiff brace ends, thick foot plates), collimator 0.5 kg added, touches under 10 nodes left out | 16 | 83022 | 61.22 / 68.51 / 128.27 | n/a | n/a | 32 / n/a |
+| g4b bolted (stiff brace ends, thick foot plates), collimator 0.5 kg added, touches under 10 nodes left out | 12 | 111097 | 60.94 / 68.79 / 128.45 | n/a | n/a | 56 / n/a |
+| g4b bolted (stiff brace ends, thick foot plates), collimator 1 kg added, touches under 10 nodes left out | 16 | 83022 | 60.17 / 66.73 / 126.49 | n/a | n/a | 31 / n/a |
+| g4b bolted (stiff brace ends, thick foot plates), collimator 1 kg added, touches under 10 nodes left out | 12 | 111097 | 59.90 / 67.01 / 126.66 | n/a | n/a | 49 / n/a |
+| g4b bolted (stiff brace ends, thick foot plates), collimator 2 kg added, touches under 10 nodes left out | 16 | 83022 | 58.13 / 63.53 / 123.45 | n/a | n/a | 31 / n/a |
+| g4b bolted (stiff brace ends, thick foot plates), collimator 2 kg added, touches under 10 nodes left out | 12 | 111097 | 57.92 / 63.77 / 123.62 | n/a | n/a | 47 / n/a |
+| g3 bolted (middle), flat MK-09 split, slot joints rigid, every touch tied | 16 | 68827 | 49.54 / 71.09 / 130.29 | 9.51 | 8.30 | 26 / 86 |
+| g3 bolted (middle), flat MK-09 split, slot joints rigid, every touch tied | 12 | 95854 | 49.65 / 71.17 / 130.60 | 9.39 | 7.89 | 36 / 120 |
+| g3 bolted (middle), flat MK-09 split, slot joints loose, every touch tied | 16 | 68827 | 49.54 / 71.07 / 130.27 | 9.59 | 8.44 | 26 / 96 |
+| g3 bolted (middle), flat MK-09 split, slot joints loose, every touch tied | 12 | 95854 | 49.64 / 71.16 / 130.57 | 9.48 | 8.04 | 30 / 92 |
 
 | Case | Metric | From, mm | To, mm | Change, % |
 |---|---|---:|---:|---:|
 | g3 as drawn, bolted joints (middle) | f1_Hz | 16 | 12 | +0.24 |
 | g3 as drawn, bolted joints (middle) | lens_sag_um | 16 | 12 | -1.32 |
 | g3 as drawn, bolted joints (middle) | spot_gravity_um | 16 | 12 | -3.54 |
+| g3 as drawn, bolted joints (middle) | spot_shift_per_N_fiber_um_N | 16 | 12 | -0.24 |
 | g3 as drawn, bolted joints (middle) | f1_Hz | 12 | 9 | +1.92 |
 | g3 as drawn, bolted joints (middle) | lens_sag_um | 12 | 9 | -3.29 |
 | g3 as drawn, bolted joints (middle) | spot_gravity_um | 12 | 9 | +7.82 |
+| g3 as drawn, bolted joints (middle) | spot_shift_per_N_fiber_um_N | 12 | 9 | -6.25 |
 | g3 as drawn, bolted (middle), touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.24 |
 | g3 as drawn, bolted (middle), touches under 10 nodes left out | lens_sag_um | 16 | 12 | -1.32 |
 | g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_gravity_um | 16 | 12 | -3.54 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 16 | 12 | -0.24 |
 | g3 as drawn, bolted (middle), touches under 10 nodes left out | f1_Hz | 12 | 9 | -0.01 |
 | g3 as drawn, bolted (middle), touches under 10 nodes left out | lens_sag_um | 12 | 9 | +0.22 |
 | g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_gravity_um | 12 | 9 | +2.71 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 12 | 9 | -1.31 |
 | g3 as drawn, bolted (middle), touches under 10 nodes left out | f1_Hz | 9 | 7 | -0.38 |
 | g3 as drawn, bolted (middle), touches under 10 nodes left out | lens_sag_um | 9 | 7 | +0.26 |
 | g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_gravity_um | 9 | 7 | +0.71 |
+| g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 9 | 7 | +0.91 |
 | flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.23 |
 | flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out | lens_sag_um | 16 | 12 | -1.08 |
 | flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out | spot_gravity_um | 16 | 12 | -3.97 |
+| flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 16 | 12 | -0.27 |
 | flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out | f1_Hz | 12 | 9 | -0.02 |
 | flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out | lens_sag_um | 12 | 9 | +0.40 |
 | flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out | spot_gravity_um | 12 | 9 | +0.68 |
+| flat-stacked mount, g3 bolted (middle), touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 12 | 9 | -0.96 |
 | g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out | f1_Hz | 16 | 12 | -0.48 |
 | g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out | lens_sag_um | 16 | 12 | -0.52 |
 | g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out | spot_gravity_um | 16 | 12 | -1.67 |
+| g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 16 | 12 | -1.96 |
 | g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out | f1_Hz | 12 | 9 | -0.23 |
 | g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out | lens_sag_um | 12 | 9 | +0.46 |
 | g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out | spot_gravity_um | 12 | 9 | -2.08 |
+| g4b bolted (stiff brace ends, thick foot plates), touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 12 | 9 | -0.49 |
 | g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.38 |
 | g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out | lens_sag_um | 16 | 12 | -1.53 |
 | g3 bolted (middle), full head 10.37 kg, touches under 10 nodes left out | spot_gravity_um | 16 | 12 | -3.05 |
@@ -139,6 +175,36 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.28 |
 | g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out | lens_sag_um | 16 | 12 | -1.58 |
 | g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out | spot_gravity_um | 16 | 12 | -3.65 |
+| g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 16 | 12 | -0.25 |
+| g4b, brace ends stiffened, feet fixed, full head 10.37 kg, touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.10 |
+| g4b, brace ends stiffened, feet fixed, full head 10.37 kg, touches under 10 nodes left out | f1_Hz | 12 | 9 | -0.04 |
+| g4b, every joint at the stiff end, feet fixed, full head 10.37 kg, touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.18 |
+| g3 as drawn, soft joints, touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.14 |
+| g3 as drawn, soft joints, touches under 10 nodes left out | lens_sag_um | 16 | 12 | -1.36 |
+| g3 as drawn, soft joints, touches under 10 nodes left out | spot_gravity_um | 16 | 12 | -3.60 |
+| g3 as drawn, soft joints, touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 16 | 12 | +0.02 |
+| g3 as drawn, stiff-end joints, touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.39 |
+| g3 as drawn, stiff-end joints, touches under 10 nodes left out | lens_sag_um | 16 | 12 | -1.72 |
+| g3 as drawn, stiff-end joints, touches under 10 nodes left out | spot_gravity_um | 16 | 12 | -3.16 |
+| g3 as drawn, stiff-end joints, touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 16 | 12 | -0.48 |
+| g3 as drawn, rigid joints, touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.40 |
+| g3 as drawn, rigid joints, touches under 10 nodes left out | lens_sag_um | 16 | 12 | -2.29 |
+| g3 as drawn, rigid joints, touches under 10 nodes left out | spot_gravity_um | 16 | 12 | -1.74 |
+| g3 as drawn, rigid joints, touches under 10 nodes left out | spot_shift_per_N_fiber_um_N | 16 | 12 | -0.63 |
+| g3 bolted (middle), collimator 0.5 kg added, touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.30 |
+| g3 bolted (middle), collimator 1 kg added, touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.32 |
+| g3 bolted (middle), collimator 2 kg added, touches under 10 nodes left out | f1_Hz | 16 | 12 | +0.36 |
+| g4b bolted (stiff brace ends, thick foot plates), collimator 0.5 kg added, touches under 10 nodes left out | f1_Hz | 16 | 12 | -0.46 |
+| g4b bolted (stiff brace ends, thick foot plates), collimator 1 kg added, touches under 10 nodes left out | f1_Hz | 16 | 12 | -0.44 |
+| g4b bolted (stiff brace ends, thick foot plates), collimator 2 kg added, touches under 10 nodes left out | f1_Hz | 16 | 12 | -0.37 |
+| g3 bolted (middle), flat MK-09 split, slot joints rigid, every touch tied | f1_Hz | 16 | 12 | +0.21 |
+| g3 bolted (middle), flat MK-09 split, slot joints rigid, every touch tied | lens_sag_um | 16 | 12 | -1.21 |
+| g3 bolted (middle), flat MK-09 split, slot joints rigid, every touch tied | spot_gravity_um | 16 | 12 | -4.96 |
+| g3 bolted (middle), flat MK-09 split, slot joints rigid, every touch tied | spot_shift_per_N_fiber_um_N | 16 | 12 | -0.19 |
+| g3 bolted (middle), flat MK-09 split, slot joints loose, every touch tied | f1_Hz | 16 | 12 | +0.21 |
+| g3 bolted (middle), flat MK-09 split, slot joints loose, every touch tied | lens_sag_um | 16 | 12 | -1.15 |
+| g3 bolted (middle), flat MK-09 split, slot joints loose, every touch tied | spot_gravity_um | 16 | 12 | -4.78 |
+| g3 bolted (middle), flat MK-09 split, slot joints loose, every touch tied | spot_shift_per_N_fiber_um_N | 16 | 12 | -0.22 |
 
 ### The model before PR 364: the repo's numbers and this wrapper's re-run (12 mm mesh)
 
@@ -148,7 +214,7 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | gantry_f1 | 48.76 | from repo |
 | gantry_f1_g4b | 61.61 | from repo |
 
-Written 2026-12-11 21:56 UTC; 66 cases; model commit bd13fb26.
+Written 2026-12-11 22:32 UTC; 82 cases; model commit bd13fb26.
 
 
 ## How the numbers are made
@@ -159,7 +225,7 @@ Written 2026-12-11 21:56 UTC; 66 cases; model commit bd13fb26.
 - **Jobs on each mesh:** a modal job (6 modes) and a static job with unit forces and moments on the head body (its 6 x 6 compliance at the center of mass) and one gravity step (frame weight plus the head). Any load on the head is then a product with that matrix: a fiber's pull at the collimator boot's end (z 572 mm, the collimator's axis is vertical) and the weight of a mass at the collimator's center (z 488 mm). The spot shift is the horizontal motion of the focus 297 mm under the lens, because the collimator rides on the head and the whole beam path moves with it.
 - **Mount options:** `asdrawn` (machined MK-09 with the fix), `fullgussets` (three full triangles, MK-09 before PR 364), `nogussets` (a bound), `flat` (flat/README.md's stock thicknesses: flange plate and top flange 1/2 in., gussets 3/8 in., far-side plate 3/8 in., brackets from bought 1-1/2 x 1 x 3/16 in. angle, the plate's outer face 0.7 mm further -x), and `split` (the flat mount's pieces meshed apart and joined at the T-nut slots by springs of their own class).
 - **Frames:** g3 as drawn, and g4b (g3 plus a low front diagonal and a back portal diagonal, struct.md's recommendation).
-- **Solver:** CalculiX 2.21, SPOOLES, one core. 66 cases finished; meshes of 7, 9, 12, 16 mm. Every reported number uses h = 12 mm: g3 bolted: 95,040 to 98,137 nodes; g4b bolted: 108,303 to 111,400 nodes (the mount option changes the count a little).
+- **Solver:** CalculiX 2.21, SPOOLES, one core. 82 cases finished; meshes of 7, 9, 12, 16 mm. Every reported number uses h = 12 mm: g3 bolted: 95,040 to 98,137 nodes; g4b bolted: 108,303 to 111,400 nodes (the mount option changes the count a little).
 
 ### The split flat mount
 
@@ -218,6 +284,32 @@ The mode-1 frequency of a laser row is read between the modal runs at 0, 0.5, 1 
   From 16 to 12 mm: mode 1 -0.31 %, lens sag under gravity -0.7 %, spot shift under gravity -2.4 %. Checked against the coarser mesh only.
 - **g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out:** h = 16, 12 mm, 69,966, 98,137 nodes; mode 1 48.49, 48.63 Hz.
   From 16 to 12 mm: mode 1 +0.28 %, lens sag under gravity -1.6 %, spot shift under gravity -3.6 %. Checked against the coarser mesh only.
+- **g4b, brace ends stiffened, feet fixed, full head 10.37 kg, touches under 10 nodes left out:** h = 16, 12, 9 mm, 83,022, 111,097, 179,504 nodes; mode 1 61.43, 61.49, 61.47 Hz.
+  From 12 to 9 mm: mode 1 -0.04 %. Verdict: **settled**.
+- **g4b, every joint at the stiff end, feet fixed, full head 10.37 kg, touches under 10 nodes left out:** h = 16, 12 mm, 83,022, 111,097 nodes; mode 1 59.85, 59.96 Hz.
+  From 16 to 12 mm: mode 1 +0.18 %. Checked against the coarser mesh only.
+- **g3 as drawn, soft joints, touches under 10 nodes left out:** h = 16, 12 mm, 69,759, 97,834 nodes; mode 1 43.61, 43.67 Hz.
+  From 16 to 12 mm: mode 1 +0.14 %, lens sag under gravity -1.4 %, spot shift under gravity -3.6 %. Checked against the coarser mesh only.
+- **g3 as drawn, stiff-end joints, touches under 10 nodes left out:** h = 16, 12 mm, 69,759, 97,834 nodes; mode 1 54.52, 54.74 Hz.
+  From 16 to 12 mm: mode 1 +0.39 %, lens sag under gravity -1.7 %, spot shift under gravity -3.2 %. Checked against the coarser mesh only.
+- **g3 as drawn, rigid joints, touches under 10 nodes left out:** h = 16, 12 mm, 69,759, 97,834 nodes; mode 1 64.28, 64.53 Hz.
+  From 16 to 12 mm: mode 1 +0.40 %, lens sag under gravity -2.3 %, spot shift under gravity -1.7 %. Checked against the coarser mesh only.
+- **g3 bolted (middle), collimator 0.5 kg added, touches under 10 nodes left out:** h = 16, 12 mm, 69,759, 97,834 nodes; mode 1 47.66, 47.81 Hz.
+  From 16 to 12 mm: mode 1 +0.30 %. Checked against the coarser mesh only.
+- **g3 bolted (middle), collimator 1 kg added, touches under 10 nodes left out:** h = 16, 12 mm, 69,759, 97,834 nodes; mode 1 46.74, 46.89 Hz.
+  From 16 to 12 mm: mode 1 +0.32 %. Checked against the coarser mesh only.
+- **g3 bolted (middle), collimator 2 kg added, touches under 10 nodes left out:** h = 16, 12 mm, 69,759, 97,834 nodes; mode 1 45.02, 45.19 Hz.
+  From 16 to 12 mm: mode 1 +0.36 %. Checked against the coarser mesh only.
+- **g4b bolted (stiff brace ends, thick foot plates), collimator 0.5 kg added, touches under 10 nodes left out:** h = 16, 12 mm, 83,022, 111,097 nodes; mode 1 61.22, 60.94 Hz.
+  From 16 to 12 mm: mode 1 -0.46 %. Checked against the coarser mesh only.
+- **g4b bolted (stiff brace ends, thick foot plates), collimator 1 kg added, touches under 10 nodes left out:** h = 16, 12 mm, 83,022, 111,097 nodes; mode 1 60.17, 59.90 Hz.
+  From 16 to 12 mm: mode 1 -0.44 %. Checked against the coarser mesh only.
+- **g4b bolted (stiff brace ends, thick foot plates), collimator 2 kg added, touches under 10 nodes left out:** h = 16, 12 mm, 83,022, 111,097 nodes; mode 1 58.13, 57.92 Hz.
+  From 16 to 12 mm: mode 1 -0.37 %. Checked against the coarser mesh only.
+- **g3 bolted (middle), flat MK-09 split, slot joints rigid, every touch tied:** h = 16, 12 mm, 68,827, 95,854 nodes; mode 1 49.54, 49.65 Hz.
+  From 16 to 12 mm: mode 1 +0.21 %, lens sag under gravity -1.2 %, spot shift under gravity -5.0 %. Checked against the coarser mesh only.
+- **g3 bolted (middle), flat MK-09 split, slot joints loose, every touch tied:** h = 16, 12 mm, 68,827, 95,854 nodes; mode 1 49.54, 49.64 Hz.
+  From 16 to 12 mm: mode 1 +0.21 %, lens sag under gravity -1.2 %, spot shift under gravity -4.8 %. Checked against the coarser mesh only.
 
 The 9 mm mesh finds a joint the coarser meshes do not: knee brace 5 / head mount, far side (support plate and brackets) (3 and 3 nodes). On the finer surface mesh, a few nodes of that front knee brace fall within ft_joints' contact tolerance of the far-side plate, and ft_joints then ties them with a full bracket spring set. That extra tie stiffens the frame, so this series mixes mesh refinement with a change of model. A second series (`CFG_JMIN=10`) leaves touches of fewer than 10 nodes a side out, so it shows the mesh effect alone. Whether the brace and the plate actually touch or nearly touch is worth a look in the CAD.
 
@@ -231,7 +323,7 @@ Flat-stacked less machined mount, mode 1 on g3 bolted (middle), at each mesh siz
 | 9 | -0.103 |
 
 
-Cases run on one mesh only (h 12 mm), so with no convergence row of their own (49): `cur_g3_asdrawn_h12_mid_mc0.5`, `cur_g3_asdrawn_h12_mid_mc1`, `cur_g3_asdrawn_h12_mid_mc2`, `cur_g3_asdrawn_h12_mid_mv+c0.5`, `cur_g3_asdrawn_h12_mid_mv+c1`, `cur_g3_asdrawn_h12_mid_mv+c2`, `cur_g3_asdrawn_h12_mid_plate`, `cur_g3_asdrawn_h12_mid_thick`, `cur_g3_asdrawn_h12_rigid`, `cur_g3_asdrawn_h12_rigid_mv`, `cur_g3_asdrawn_h12_soft`, `cur_g3_asdrawn_h12_stiffend`, `cur_g3_asdrawn_h12_stiffend_mv`, `cur_g3_flat-far12_h12_mid`, `cur_g3_flat-fullgussets_h12_mid`, `cur_g3_flat-short_h12_mid`, `cur_g3_flat-split_h12_mid_tnut1e3`, `cur_g3_flat-split_h12_mid_tnut1e6`, `cur_g3_flat-split_h12_mid_tnut1e7`, `cur_g3_flat-split_h12_mid_tnut1e8`, `cur_g3_flat-split_h12_mid_tnut3e6`, `cur_g3_flat-split_h12_mid_tnutrigid`, `cur_g3_flat_h12_mid_mv`, `cur_g3_flat_h12_rigid`, `cur_g3_flat_h12_soft`, `cur_g3_flat_h12_stiffend`, `cur_g3_nogussets_h12_mid`, `cur_g4b_asdrawn_h12_br`, `cur_g4b_asdrawn_h12_br_mv`, `cur_g4b_asdrawn_h12_br_plate`, `cur_g4b_asdrawn_h12_br_thick_mc0.5`, `cur_g4b_asdrawn_h12_br_thick_mc1`, `cur_g4b_asdrawn_h12_br_thick_mc2`, `cur_g4b_asdrawn_h12_br_thick_mv+c0.5`, `cur_g4b_asdrawn_h12_br_thick_mv+c1`, `cur_g4b_asdrawn_h12_br_thick_mv+c2`, `cur_g4b_asdrawn_h12_rigid_mv`, `cur_g4b_asdrawn_h12_stiffend_mv`, `cur_g4b_flat-far12_h12_br_thick`, `cur_g4b_flat-fullgussets_h12_br_thick`, `cur_g4b_flat-short_h12_br_thick`, `cur_g4b_flat-split_h12_br_thick_tnut1e6`, `cur_g4b_flat-split_h12_br_thick_tnut1e7`, `cur_g4b_flat-split_h12_br_thick_tnut3e6`, `cur_g4b_flat-split_h12_br_thick_tnutrigid`, `cur_g4b_flat_h12_br_thick`, `cur_g4b_flat_h12_br_thick_mv`, `cur_g4b_flat_h12_br_thick_mv+c2`, `cur_g4b_fullgussets_h12_br_thick`.
+Cases run on one mesh only (h 12 mm), so with no convergence row of their own (36): `cur_g3_asdrawn_h12_mid_mv+c0.5`, `cur_g3_asdrawn_h12_mid_mv+c1`, `cur_g3_asdrawn_h12_mid_mv+c2`, `cur_g3_asdrawn_h12_mid_plate`, `cur_g3_asdrawn_h12_mid_thick`, `cur_g3_asdrawn_h12_rigid_mv`, `cur_g3_asdrawn_h12_stiffend_mv`, `cur_g3_flat-far12_h12_mid`, `cur_g3_flat-fullgussets_h12_mid`, `cur_g3_flat-short_h12_mid`, `cur_g3_flat-split_h12_mid_tnut1e3`, `cur_g3_flat-split_h12_mid_tnut1e7`, `cur_g3_flat-split_h12_mid_tnut1e8`, `cur_g3_flat-split_h12_mid_tnut3e6`, `cur_g3_flat_h12_mid_mv`, `cur_g3_flat_h12_rigid`, `cur_g3_flat_h12_soft`, `cur_g3_flat_h12_stiffend`, `cur_g3_nogussets_h12_mid`, `cur_g4b_asdrawn_h12_br`, `cur_g4b_asdrawn_h12_br_plate`, `cur_g4b_asdrawn_h12_br_thick_mv+c0.5`, `cur_g4b_asdrawn_h12_br_thick_mv+c1`, `cur_g4b_asdrawn_h12_br_thick_mv+c2`, `cur_g4b_asdrawn_h12_rigid_mv`, `cur_g4b_flat-far12_h12_br_thick`, `cur_g4b_flat-fullgussets_h12_br_thick`, `cur_g4b_flat-short_h12_br_thick`, `cur_g4b_flat-split_h12_br_thick_tnut1e6`, `cur_g4b_flat-split_h12_br_thick_tnut1e7`, `cur_g4b_flat-split_h12_br_thick_tnut3e6`, `cur_g4b_flat-split_h12_br_thick_tnutrigid`, `cur_g4b_flat_h12_br_thick`, `cur_g4b_flat_h12_br_thick_mv`, `cur_g4b_flat_h12_br_thick_mv+c2`, `cur_g4b_fullgussets_h12_br_thick`.
 
 Cases without a check of their own use the same 12 mm mesh as a checked case of the same frame. gmsh does not give the same mesh twice: two meshes of the same 12 mm model had 97,742 and 97,834 nodes, and mode 1 agreed to 0.01 Hz.
 

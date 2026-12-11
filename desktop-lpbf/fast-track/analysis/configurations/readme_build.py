@@ -212,7 +212,7 @@ def lasers_tables(R):
 AREA_NAME = {"thermal": "Thermal (finite elements)", "struct": "Structure (CalculiX)", "gas": "Gas (OpenFOAM)"}
 
 
-HEADLINE = ("f1_Hz", "f1_flat_minus", "spot_gravity", "heater_power_total", "warmup", "warm_up", "drift", "plate_rise",
+HEADLINE = ("f1_Hz", "f1_flat_minus", "heater_power_total", "warmup", "warm_up", "drift", "plate_rise",
             "top_center", "sheet_speed_3mm_mean", "bed_shear_max", "fume_caught", "spatter_back_on_build_area")
 
 

@@ -77,7 +77,21 @@ CONV_SERIES = [  # (label, frame, mount, stiffness, mass, small touches left out
     ("g3 bolted (middle), three full gussets (before the fix), touches under 10 nodes left out", "g3", "fullgussets", "mid", None, True,
      "frame g3, machined MK-09 with three full gussets"),
     ("g3 as drawn, bonded", "g3", "asdrawn", "bonded", None, False, "frame g3 as drawn, bonded"),
-]
+    # round 3 (16 -> 12 mm, and 9 mm for the 61.5 Hz case): every other case the table reports
+    ("g4b, brace ends stiffened, feet fixed, full head 10.37 kg, touches under 10 nodes left out", "g4b", "asdrawn", "br", "v", True,
+     "frame g4b, machined MK-09, the full 10.37 kg head; mode 1 only (no static run of this stiffness)"),
+    ("g4b, every joint at the stiff end, feet fixed, full head 10.37 kg, touches under 10 nodes left out", "g4b", "asdrawn", "stiffend", "v", True,
+     "frame g4b, machined MK-09, the full 10.37 kg head; mode 1 only (no static run of this stiffness)"),
+    ("g3 as drawn, soft joints, touches under 10 nodes left out", "g3", "asdrawn", "soft", None, True, "frame g3, machined MK-09, soft end of the joint range"),
+    ("g3 as drawn, stiff-end joints, touches under 10 nodes left out", "g3", "asdrawn", "stiffend", None, True, "frame g3, machined MK-09, stiff end of the joint range"),
+    ("g3 as drawn, rigid joints, touches under 10 nodes left out", "g3", "asdrawn", "rigid", None, True, "frame g3, machined MK-09, joints rigid"),
+] + [(f"{fr} {sn}, collimator {m_[1:]} kg added, touches under 10 nodes left out", fr, "asdrawn", s_, m_, True,
+      f"frame {fr}, machined MK-09, {m_[1:]} kg at the collimator; mode 1 only (modal run)")
+     for fr, s_, sn in (("g3", "mid", "bolted (middle)"), ("g4b", "br_thick", "bolted (stiff brace ends, thick foot plates)")) for m_ in ("c0.5", "c1", "c2")] + [
+    (f"g3 bolted (middle), flat MK-09 split, slot joints {tt}, every touch tied", "g3", "flat+split", "mid", None, False,
+     f"frame g3, flat-stacked MK-09 split at its T-nut-slot joints ({TT}); two gusset-to-plate touches have 5 to 9 nodes a side and are "
+     "real joints, so every touch is tied at both sizes (leaving them out at 16 mm gives the same mode 1 to 0.001 Hz)", t_)
+    for t_, tt, TT in (("rigid", "rigid", "rigid"), ("1e6", "loose", "1 kN m/rad, 10 kN/mm"))]
 LASERS_CSV = FT / "analysis" / "out" / "configurations" / "lasers.csv"
 
 
@@ -337,11 +351,11 @@ def build(cases):
     def small_touch(c_):
         return any(min(j_.get("nodes", [99, 99])) < 10 for j_ in c_.get("joints", []))
 
-    def pick_case(frame, mount, h, s, mass, jmin):
+    def pick_case(frame, mount, h, s, mass, jmin, tnut=None):
         if not jmin:
-            return ok(cases, key(frame, mount, h, s, mass=mass))
-        c_ = ok(cases, key(frame, mount, h, s, mass=mass) + "_jmin10")
-        c0 = ok(cases, key(frame, mount, h, s, mass=mass))
+            return ok(cases, key(frame, mount, h, s, tnut=tnut, mass=mass))
+        c_ = ok(cases, key(frame, mount, h, s, tnut=tnut, mass=mass) + "_jmin10")
+        c0 = ok(cases, key(frame, mount, h, s, tnut=tnut, mass=mass))
         if not c_ and c0 and not small_touch(c0):
             c_ = c0
         if c_ and mass and not c_.get("joints"):
@@ -349,10 +363,11 @@ def build(cases):
         return c_
 
     JM = "touch joints with fewer than 10 nodes a side left out at every size; "
-    for label, frame, mount, s, mass, jmin, what in CONV_SERIES:
+    for label, frame, mount, s, mass, jmin, what, *opt in CONV_SERIES:
+        tnut = opt[0] if opt else None
         rows = []
         for h in (20, 16, 12, 10, 9, 8, 7, 6):
-            c = pick_case(frame, mount, h, s, mass, jmin)
+            c = pick_case(frame, mount, h, s, mass, jmin, tnut)
             if not c:
                 continue
             st = {}
@@ -372,15 +387,17 @@ def build(cases):
             continue
         series[label] = rows
         for a, b in zip(rows[:-1], rows[1:]):
-            for metric, unit in (("f1", "Hz"), ("f2", "Hz"), ("f3", "Hz"), ("lens_sag_um", "um"), ("spot_gravity_um", "um"), ("lens_tilt_urad", "urad")):
+            for metric, unit in (("f1", "Hz"), ("f2", "Hz"), ("f3", "Hz"), ("lens_sag_um", "um"), ("spot_gravity_um", "um"), ("lens_tilt_urad", "urad"),
+                                 ("pull_across_max", "um_N")):
                 if a.get(metric) and b.get(metric):
-                    conv.append(dict(case=label, metric=f"{metric}" + ("" if metric.endswith("um") or metric.endswith("urad") else f"_{unit}"),
+                    conv.append(dict(case=label, metric={"pull_across_max": "spot_shift_per_N_fiber_um_N"}.get(metric, f"{metric}" + ("" if metric.endswith("um") or metric.endswith("urad") else f"_{unit}")),
                                      coarse_h_mm=a["h"], fine_h_mm=b["h"], coarse=round(a[metric], 3), fine=round(b[metric], 3),
                                      change_pct=round((b[metric] - a[metric]) / a[metric] * 100, 2), coarse_nodes=a["nodes"], fine_nodes=b["nodes"],
                                      note=("CalculiX 2.21, C3D10; " + (JM if jmin else "every touch the joint finder sees is tied (the 9 mm mesh adds a 3-node touch of knee brace 5 on the far-side plate); ")
                                            + what + "; every reported case uses h 12 mm; "
                                            + {"f1": "mode 1", "f2": "mode 2", "f3": "mode 3", "lens_sag_um": "lens drop under gravity",
-                                              "spot_gravity_um": "spot shift at the bed under gravity", "lens_tilt_urad": "lens tilt under gravity"}[metric])))
+                                              "spot_gravity_um": "spot shift at the bed under gravity", "lens_tilt_urad": "lens tilt under gravity",
+                                              "pull_across_max": "spot shift at the bed per newton of fiber pull, the worse direction across the beam axis"}[metric])))
     # flat minus machined at each mesh size (like for like: both with small touches left out)
     fm = {r_["h"]: r_ for r_ in series.get(CONV_FLAT, [])}
     mm = {r_["h"]: r_ for r_ in series.get(JMIN_LABEL, []) or series.get("g3 as drawn, bolted joints (middle)", [])}
@@ -896,13 +913,13 @@ def write_readme(cases, res):
                 L.append(f"| {label} | {r_['text']} | {r_['f1']:.1f} / {r_['f2']:.1f} / {r_['f3']:.1f} | {fnum(r_.get('lens_sag_um'))} | {fnum(r_.get('lens_tilt_urad'), 0)} | {fnum(r_.get('spot_gravity_um'))} |")
     ser = res.get("convergence_series", {})
     if any(len(v) > 1 for v in ser.values()):
-        L += ["", "### Mesh convergence (g3 as drawn)", "", "| Case | Element size, mm | Nodes | Modes 1 / 2 / 3, Hz | Lens sag, µm | Spot shift under gravity, µm | ccx time modal / static, s |", "|---|---:|---:|---|---:|---:|---|"]
+        L += ["", "### Mesh convergence", "", "| Case | Element size, mm | Nodes | Modes 1 / 2 / 3, Hz | Lens sag, µm | Spot shift under gravity, µm | ccx time modal / static, s |", "|---|---:|---:|---|---:|---:|---|"]
         for label, rows in ser.items():
             for r_ in rows:
                 L.append(f"| {label} | {r_['h']:g} | {r_['nodes']} | {r_['f1']:.2f} / {r_['f2']:.2f} / {r_['f3']:.2f} | {fnum(r_.get('lens_sag_um'), 2)} | {fnum(r_.get('spot_gravity_um'), 2)} | {r_['ccx_s'][0]} / {r_['ccx_s'][1] if r_['ccx_s'][1] is not None else 'n/a'} |")
         L += ["", "| Case | Metric | From, mm | To, mm | Change, % |", "|---|---|---:|---:|---:|"]
         for c_ in res.get("convergence", []):
-            if c_["metric"] in ("f1_Hz", "lens_sag_um", "spot_gravity_um"):
+            if c_["metric"] in ("f1_Hz", "lens_sag_um", "spot_gravity_um", "spot_shift_per_N_fiber_um_N"):
                 L.append(f"| {c_['case']} | {c_['metric']} | {c_['coarse_h_mm']:g} | {c_['fine_h_mm']:g} | {c_['change_pct']:+.2f} |")
     rr = [r for r in res["records"] if r["config"] == "FT-1-machined-round3"]
     if rr:
@@ -1087,7 +1104,7 @@ def plots():
         a1.set_ylim(-4, 3)
         a2.set_ylim(-8, 8)
         a1.legend(loc="lower left", fontsize=st.NOTE - 2)
-        fig.suptitle(f"Mesh check, every case: mode 1 within {math.ceil(worst['f1'] * 10) / 10:.1f} %, "
+        fig.suptitle(f"Mesh check, six main cases: mode 1 within {math.ceil(worst['f1'] * 10) / 10:.1f} %, "
                      f"spot shift within {math.ceil(worst['spot_gravity_um']):.0f} %",
                      fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
         made.append(st.save(fig, "struct-convergence.png", rect=(0.0, 0.03, 1.0, 1.0),

@@ -60,8 +60,10 @@ def mesh_verdict(metric):
         r = _conv_row(row["config_id"], metric)
         if r is None or not r.get("verdict"):
             return None
-        lv = [k for k in ("coarse", "medium", "fine") if k in r]
-        return f"{r['verdict']} ({', '.join(lv)})" if lv and "repo_fix2" not in r else r["verdict"], "simulated", SRC
+        lv = [k for k in ("coarse", "mid", "medium", "fine", "xfine") if k in r]
+        if len(lv) >= 2 and "repo_fix2" not in r:
+            return f"{r['verdict']} ({lv[-2]} to {lv[-1]} mesh)".replace("xfine", "x 0.63"), "simulated", SRC
+        return r["verdict"], "simulated", SRC
     return g
 
 

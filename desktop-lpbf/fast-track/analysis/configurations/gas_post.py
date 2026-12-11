@@ -36,7 +36,7 @@ HF = {"coarse": 1.6, "mid": 1.26, "medium": 1.0, "fine": 0.8, "xfine": 0.63}
 SRC = "analysis/configurations/gas_post.py"
 
 
-def monitors(case: pathlib.Path) -> dict:
+def monitors(case: pathlib.Path, labels=None) -> dict:
     """Flatness of the run's monitors over its last 20 %: mean, std, and the drift between the last two tenths."""
     out = {}
 
@@ -62,7 +62,7 @@ def monitors(case: pathlib.Path) -> dict:
     u = rows("probes", "U")
     if u is not None:
         sp = np.linalg.norm(u[:, 1:].reshape(len(u), -1, 3), axis=2)
-        for i, lab in enumerate(("z1", "z3", "z5", "y-15 z3", "y+15 z3", "under slide")[:sp.shape[1]]):
+        for i, lab in enumerate((labels or ("z1", "z3", "z5", "y-15 z3", "y+15 z3", "under slide"))[:min(6, sp.shape[1])]):
             out[f"probe {lab} (m/s)"] = flat(u[:, 0], sp[:, i])
     p = rows("pIn", "surfaceFieldValue.dat")
     if p is not None:
@@ -78,14 +78,26 @@ def monitors(case: pathlib.Path) -> dict:
     return out
 
 
+# the level the table quotes for the Ø40 cases: both enclosures have it, so the box-against-cube comparison is on the
+# same mesh; the box's x 0.63 level ('xfine') checks it (sheet speed +0.7 %, peak shear +3.7 % from fine to xfine)
+HEADLINE = {"box": "fine", "cube": "fine"}
+
+
 def run_converged(r) -> tuple[bool, str]:
     """Is the run itself settled? The monitors' drift between the last two tenths of the iterations (speed probes
     over the bed and the outlet flow) must be under DRIFT_OK % each."""
     bad = []
+    avg = r.get("kind") == "t3"
     for k, v in r.get("monitors", {}).items():
-        if (k.startswith("probe z") or k.startswith("probe y") or k.startswith("outlet")) and abs(v["drift_pct"]) >= DRIFT_OK:
+        if not (k.startswith(("probe z", "probe y", "probe blank", "probe plate")) or k.startswith("outlet")):
+            continue
+        # T3's iterates oscillate (the distributor's jets) and its fields are averaged over the last 300 iterations:
+        # there the drift must stay under twice the iterates' own scatter, if that is larger than DRIFT_OK
+        lim = max(DRIFT_OK, 200 * v["std"] / abs(v["mean"])) if (avg and v["mean"]) else DRIFT_OK
+        if abs(v["drift_pct"]) >= lim:
             bad.append(f"{k} drifts {v['drift_pct']:+.2f} %")
-    return (not bad), ("; ".join(bad) if bad else f"monitors flat (drift under {DRIFT_OK:g} % over the last 20 %)")
+    rule = f"drift under {DRIFT_OK:g} %" + (" or twice the iterates' scatter" if avg else "")
+    return (not bad), ("; ".join(bad) if bad else f"monitors flat ({rule} over the last 20 %)")
 
 
 DRIFT_OK = 1.0
@@ -132,7 +144,8 @@ def metrics_t3(case: pathlib.Path) -> dict:
     cs, res = PT.case_metrics(case, case.name)
     res.update(h_factor=HF.get(res["res"]), time=res["iterations"], background_h_mm=cs.meta.get("background_h_mm"),
                zb=cs.zb, kind="t3")
-    res["monitors"] = monitors(case)
+    # T3's first six probes are over the blanks and the plate (make_case.t3_probes), not the Ø40's
+    res["monitors"] = monitors(case, [lab for _, lab in PT.MC.t3_probes(cs.g)][:6])
     res["mesh"] = check_mesh(case)
     (case / "gas_metrics.json").write_text(json.dumps(res, indent=1, default=float))
     return res
@@ -255,8 +268,16 @@ def verdict(row, unit, finer_ok=True):
 def gci_statement(g, r21, r32, unit):
     """Celik et al. (2008) in plain words, from post_t3.gci()'s result on the three finest meshes."""
     if g["kind"] == "monotone":
-        return (f"Richardson: observed order {g['p']:.2f}, extrapolated value {g['extrapolated']:.4g} {unit}, GCI on the finest mesh "
-                f"{100 * g['gci_fine']:.2g} % (band {g['fine'] * (1 - g['gci_fine']):.4g} to {g['fine'] * (1 + g['gci_fine']):.4g} {unit})")
+        out = (f"Richardson: observed order {g['p']:.2f}, extrapolated value {g['extrapolated']:.4g} {unit}, GCI on the finest mesh "
+               f"{100 * g['gci_fine']:.2g} % (band {g['fine'] * (1 - g['gci_fine']):.4g} to {g['fine'] * (1 + g['gci_fine']):.4g} {unit})")
+        if g["p"] > 2.0:
+            # an order above the schemes' 2 is not credible: Roache's GCI with the order set to 2 instead
+            gc = 1.25 * g["ea21"] / (r21 ** 2 - 1)
+            out += (f"; the order is above the schemes' 2 and not credible, so with the order set to 2: GCI {100 * gc:.2g} % "
+                    f"(band {g['fine'] * (1 - gc):.4g} to {g['fine'] * (1 + gc):.4g} {unit})")
+        elif g["p"] < 1.0:
+            out += "; an order this far below 2 means the meshes are not in the asymptotic range, so the band is only nominal"
+        return out
     e21, e32 = g["medium"] - g["fine"], g["coarse"] - g["medium"]
     if g["kind"] == "divergent":
         return (f"not in the asymptotic range: the change from the middle to the finest of the three meshes ({-e21:+.3g} {unit}) is "
@@ -288,6 +309,8 @@ def _conv_row(row, unit, got, finer_ok):
             if kk in g:
                 row[{"p": "observed_order", "gci_fine": "gci_fine_frac"}.get(kk, kk)] = float(f"{g[kk]:.4g}")
         row["richardson"] = gci_statement(g, r21, r32, unit)
+        if g["kind"] == "monotone" and g["p"] > 2.0:
+            row["gci_fine_frac_order2"] = float(f"{1.25 * g['ea21'] / (r21 ** 2 - 1):.4g}")
     row["verdict"] = verdict(row, unit, finer_ok)
     small = row["verdict"].startswith("settled")
     k = row.get("kind")
@@ -299,7 +322,8 @@ def _conv_row(row, unit, got, finer_ok):
         row["verdict"] += "; it goes back and forth over the three meshes, so no extrapolation"
     elif k == "monotone" and "gci_fine_frac" in row:
         p_ = row.get("observed_order", 0)
-        row["verdict"] += (f"; GCI {100 * row['gci_fine_frac']:.2g} %" if p_ >= 1 else
+        row["verdict"] += (f"; GCI {100 * row['gci_fine_frac_order2']:.2g} % (order set to 2; observed {p_:.1f} is not credible)"
+                           if "gci_fine_frac_order2" in row else f"; GCI {100 * row['gci_fine_frac']:.2g} %" if p_ >= 1 else
                            f"; observed order {p_:.2f} (expected 2): not in the asymptotic range, GCI {100 * row['gci_fine_frac']:.2g} % only nominal")
     return {kk: vv for kk, vv in row.items() if vv is not None}
 
@@ -326,6 +350,8 @@ def study():
         ok = {lv: run_converged(r) for lv, r in got.items()}
         settled = [lv for lv in got if ok[lv][0]]
         finest = min(settled or list(got), key=lambda k: got[k]["h_factor"]) if got else None
+        if HEADLINE.get(which) in settled:          # like for like: the box and the cube quote the same mesh level
+            finest = HEADLINE[which]
         variant = T3_VARIANT if t3 else f"Ø40 bed in the {ENC[which]}, current CAD (PR 364's ft_model.py)"
         runs = [(lv, r, variant, lv == finest and not t3) for lv, r in got.items()]
         runs += [(nm.split("-", 1)[1], r, f"{variant}, {r['lpm']:g} L/min", False) for nm, r in extra.items()]

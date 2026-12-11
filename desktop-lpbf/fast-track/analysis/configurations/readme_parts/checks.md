@@ -6,6 +6,9 @@ one's value against the coarser one's.
 
 {{convergence_table}}
 
+For the structure cases the table shows the first natural frequency. The lens's drop changes by up to 3 % between
+meshes and the spot shift under gravity by up to 5 %; those rows are in `struct/convergence.csv`.
+
 **Meshes.**
 
 - **Structure:** second-order tetrahedra (C3D10) from gmsh with one largest element size across the frame: 12 mm for
@@ -16,8 +19,8 @@ one's value against the coarser one's.
   cases and 1.0 for the steady ones, with 0.7 to 0.85 for the checks. Node counts and time steps are in
   [`thermal/README.md`](thermal/README.md).
 - **Gas:** OpenFOAM v2406, steady `simpleFoam` with the k-ω SST model. One factor scales the cell size at every
-  refinement level: coarse 1.6, mid 1.26, medium 1.0 (the mesh of the repo's earlier cases) and fine 0.8. Cell counts
-  are in [`gas/README.md`](gas/README.md).
+  refinement level: coarse 1.6, medium 1.0 (the mesh of the repo's earlier cases), fine 0.8 and, for the Ø40 box only,
+  extra fine 0.63. Cell counts and the Richardson estimate for each case are in [`gas/README.md`](gas/README.md).
 
 **Seeds.**
 

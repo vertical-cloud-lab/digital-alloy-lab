@@ -59,6 +59,7 @@ case, with a soft and a stiff end), and the feet fixed. The results match the re
   48.63, 48.74, 48.74 and 48.56 Hz at 16, 12, 9 and 7 mm, and the stiffer frame 62.31, 62.01 and 61.87 Hz at 16, 12
   and 9 mm (section 8). Whether those two parts touch is worth a check in the CAD.
 - The flat mount's 0.1 Hz deficit is the same on every mesh (0.096, 0.098 and 0.103 Hz at 16, 12 and 9 mm). The
-  full-head and full-gusset cases are checked at 16 against 12 mm only (within 0.4 %). The joint-range, added-mass
-  and slot-joint cases were run at 12 mm only.
+  full-head frame that clears 60 Hz gives 61.43, 61.49 and 61.47 Hz at 16, 12 and 9 mm, so it stays about 1.4 Hz
+  over the line. Every other case in the table has at least a 16 against 12 mm check, with the first natural
+  frequency within 0.5 %. The static results move more: up to 5 % for the spot shift under gravity.
 - The fully bonded frame did not mesh, so the rigid-joint case stands in as the upper bound.

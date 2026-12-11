@@ -741,6 +741,15 @@ STAGES = {
                 ("g3", "asdrawn", 16, False, [("mid", dict(do=("modal",), mass="v"))]),
                 ("g3", "fullgussets", 16, False, [("mid", {})])],
     "conv9x": [("g3", "flat", 9, False, [("mid", {})]), ("g4b", "asdrawn", 9, False, [("br_thick", {})])],
+    # round 3 of mesh checks (CFG_JMIN=10): the full head on g4b's stiffer joints, then every other reported case at 16 mm
+    "conv_fh": [("g4b", "asdrawn", 16, False, [("br", dict(do=("modal",), mass="v")), ("stiffend", dict(do=("modal",), mass="v"))]),
+                ("g4b", "asdrawn", 9, False, [("br", dict(do=("modal",), mass="v"))])],
+    "conv16y": [("g4b", "asdrawn", 16, False, [("br_thick", dict(do=("modal",), mass=ms)) for ms in ("c0.5", "c1", "c2")]),
+                ("g3", "asdrawn", 16, False, [("soft", {}), ("stiffend", {}), ("rigid", {})]
+                 + [("mid", dict(do=("modal",), mass=ms)) for ms in ("c0.5", "c1", "c2")]),
+                ("g3", "flat+split", 16, False, [("mid", dict(tnut=t)) for t in ("rigid", "1e6")])],
+    # the split mount at 16 mm with every touch tied: its gusset-to-plate touches are real joints of 5 to 9 nodes a side
+    "conv16s": [("g3", "flat+split", 16, False, [("mid", dict(tnut=t)) for t in ("rigid", "1e6")])],
     "flat_rigid": [("g3", "flat", 12, False, [("rigid", dict(do=("modal",)))])],
     "extra": [
         ("g3", "flat+far12", 12, False, [("mid", {})]),
