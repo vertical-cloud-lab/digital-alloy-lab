@@ -106,6 +106,7 @@ img { display: block; }
 .tag.jr b { color: var(--copper); }
 .tag.next { border: 0.05in dashed #2a8fb0; }
 .tag.cr { color: #6b6b6b; }
+.tag.big { font-size: 40pt; line-height: 1.2; }
 
 .labeled > img.inset { position: absolute; border: 0.06in solid var(--copper); border-radius: 0.06in; object-fit: cover; }
 .ghost-key { display: inline-block; width: 0.9in; height: 0.42in; margin-right: 0.2in; vertical-align: -0.04in;
@@ -187,39 +188,28 @@ img { display: block; }
 <!-- ===================== TOP LEFT: WHY COPPER, WHY PRINT IT ===================== -->
 <div class="hd" style="left:19.15in;top:1.25in;width:13.3in"><span>Navy ships carry seawater in copper alloys;</span><br><b>3D printing could replace their castings,</b><br><span class="q">but printed alloys need new corrosion tests</span></div>
 <div class="card" style="left:19.15in;top:4.15in;width:13.3in;height:11.1in"></div>
-<!-- the ship: a haze-grey hull cut open to show its seawater pipes, with a cast bronze propeller;
-     the circle zooms in on a blade being rebuilt by directed energy deposition (DED) -->
-<svg class="overlay" style="left:19.55in;top:4.55in;width:12.5in;height:10.3in" viewBox="0 0 12.5 10.3" aria-hidden="true">
-  <!-- sea -->
-  <path d="M0 3.9 Q0.4 3.75 0.8 3.9 T1.6 3.9 T2.4 3.9 T3.2 3.9 T4 3.9 T4.8 3.9 T5.6 3.9 T6.4 3.9 T7.2 3.9 T8 3.9 T8.8 3.9 T9.6 3.9 T10.4 3.9 T11.2 3.9 T12 3.9 T12.8 3.9 V10.3 H0 Z" fill="var(--sea)"/>
-  <!-- superstructure, mast, funnel -->
-  <path d="M3.1 2.75 V1.75 H5.9 V2.75 Z" fill="var(--hull)" stroke="var(--hull-edge)" stroke-width="0.04"/>
-  <path d="M5.0 1.75 V1.15 H6.5 L6.75 1.75 Z" fill="var(--hull)" stroke="var(--hull-edge)" stroke-width="0.04"/>
-  <path d="M3.55 1.75 V1.25 H4.25 V1.75 Z" fill="#6b7682" stroke="var(--hull-edge)" stroke-width="0.04"/>
-  <path d="M4.75 1.15 V0.35" stroke="var(--hull-edge)" stroke-width="0.06" stroke-linecap="round"/>
-  <!-- hull -->
-  <path d="M0.35 2.75 L9.95 2.6 L9.15 4.85 L1.25 5.05 L0.45 4.35 Z" fill="var(--hull)" stroke="var(--hull-edge)" stroke-width="0.05" stroke-linejoin="round"/>
-  <!-- cut-away: the engine room, its seawater pipes in copper -->
-  <path d="M3.0 3.1 H8.3 V4.65 H3.0 Z" fill="#e9edf1" stroke="var(--hull-edge)" stroke-width="0.04"/>
-  <path d="M7.7 4.95 V4.15 H6.9 M6.9 3.85 V3.45 H4.6 V4.2 H3.4" stroke="var(--copper)" stroke-width="0.11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="6.05" y="3.75" width="0.85" height="0.55" rx="0.06" fill="#d9a07a" stroke="var(--copper)" stroke-width="0.05"/>
-  <circle cx="7.7" cy="4.95" r="0.12" fill="var(--copper)"/>
-  <!-- shaft, rudder, propeller -->
-  <path d="M1.9 4.75 L0.95 4.88" stroke="#5b6570" stroke-width="0.08"/>
-  <path d="M0.45 4.35 L0.25 5.55 L0.6 5.55 L0.75 4.6 Z" fill="#6b7682"/>
-  <ellipse cx="0.98" cy="4.55" rx="0.13" ry="0.36" fill="var(--copper)" stroke="#7a3c14" stroke-width="0.03"/>
-  <ellipse cx="0.98" cy="5.22" rx="0.13" ry="0.36" fill="var(--copper)" stroke="#7a3c14" stroke-width="0.03"/>
-  <circle cx="0.98" cy="4.88" r="0.09" fill="#7a3c14"/>
-  <!-- zoom line from the propeller to the photo -->
-  <path d="M1.12 5.5 L1.45 5.83" stroke="#555" stroke-width="0.035" stroke-dasharray="0.1 0.08"/>
-</svg>
-<p class="lab" style="left:26.85in;top:4.6in;width:5.0in"><b class="cu">Seawater pipes</b>:<br>copper-nickel</p>
-<svg class="overlay" style="left:27.0in;top:6.05in;width:0.5in;height:2.7in" viewBox="0 0 0.5 2.7" aria-hidden="true"><path d="M0.25 0.05 V2.62" stroke="#555" stroke-width="0.035"/></svg>
-<p class="lab" style="left:25.2in;top:10.45in;width:6.9in"><b class="cu">Propeller</b>: nickel-<br>aluminum bronze, cast</p>
-<p class="lab" style="left:25.2in;top:12.35in;width:6.9in"><b>Printed repair</b>: a laser<br>melts powder onto it</p>
-<!-- a real blown-powder DED head at work (Sterling, 11 Dec: a real DED picture, not only a drawing) -->
-<figure class="zoom" style="left:20.0in;top:10.0in;width:4.6in;height:4.6in"><img src="images/ded-zoom.jpg" alt="A laser deposition nozzle blowing metal powder into a glowing melt pool on a part"></figure>
-<p class="credit" style="left:25.2in;top:13.95in;width:7.1in">Photo: L. Prokešová,<br>CC BY-SA 4.0</p>
+<!-- the ship: a destroyer rendered in Blender (ship/render_ship.py), its hull cut open to show the
+     copper-nickel seawater pipes, with its nickel-aluminum bronze propellers; the circle zooms in on
+     a real photo of directed energy deposition (DED) rebuilding a part (Sterling, 11 Dec: a proper
+     render of a Navy ship, and a real DED picture). Label positions come from ship/ship_anchors.json
+     (/tmp/tools/tl_layout.py while drafting). SOURCES.md -->
+<figure class="labeled" style="left:19.35in;top:4.3in;width:12.9in;height:10.85in">
+  <img class="base" src="ship/ship.png" alt="A rendered Navy destroyer, its hull cut open amidships to show copper-nickel seawater pipes, pumps and heat exchangers, and its bronze propellers at the stern" style="top:-0.25in;height:6.95in">
+  <svg viewBox="0 0 12.9 10.85" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-linecap="round">
+      <path d="M7.90 1.57 L8.47 4.61" stroke="#fff" stroke-width="0.14"/>
+      <path d="M7.90 1.57 L8.47 4.61" stroke="var(--copper)" stroke-width="0.05"/>
+      <circle cx="8.47" cy="4.61" r="0.09" fill="var(--copper)" stroke="#fff" stroke-width="0.04"/>
+      <circle cx="2.99" cy="5.68" r="0.5" stroke="#555" stroke-width="0.04" stroke-dasharray="0.1 0.08"/>
+      <path d="M2.62 5.34 L0.85 7.21 M3.47 5.54 L4.21 8.00" stroke="#555" stroke-width="0.035" stroke-dasharray="0.1 0.08"/>
+    </g>
+  </svg>
+  <div class="zoom" style="position:absolute;left:0.30in;top:6.58in;width:4.0in;height:4.0in"><img src="images/ded-zoom.jpg" alt="A laser deposition nozzle blowing metal powder into a glowing melt pool on a part"></div>
+  <span class="tag big" style="left:4.25in;top:0.16in"><b class="cu">Seawater pipes</b>:<br>copper-nickel</span>
+  <span class="tag big" style="left:4.65in;top:6.63in"><b class="cu">Propeller</b>: nickel-aluminum<br>bronze, cast</span>
+  <span class="tag big" style="left:4.65in;top:8.22in"><b>Printed repair</b>: a laser melts<br>powder onto it</span>
+  <span class="tag cr" style="left:4.65in;top:9.85in">Photo: L. Prokešová, CC BY-SA 4.0</span>
+</figure>
 
 <!-- ===================== TOP RIGHT: THE SLOW STEP ===================== -->
 <div class="hd" style="left:33.35in;top:1.25in;width:13.3in"><span>The standard test soaks it in seawater</span><br><b>for a month, longer than all other steps,</b><br><span class="q">and the fast tests are run by hand</span></div>
