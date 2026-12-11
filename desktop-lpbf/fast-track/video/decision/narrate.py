@@ -28,7 +28,7 @@ RMS_TARGET = 0.075                # ... and its RMS, whichever is reached first
 
 # How names and symbols are said. Longest keys first; whole tokens only.
 SAY = {
-    "FT-1T3": "F T one T three", "FT-1V": "F T one V", "FT-0": "F T zero", "FT-1": "F T one",
+    "recoater": "re-coater", "FT-1T3": "F T one T three", "FT-1V": "F T one V", "FT-0": "F T zero", "FT-1": "F T one",
     "S1": "S one", "S2": "S two", "T3": "T three",
     "PR 266": "P R two sixty-six", "PR 294": "P R two ninety-four", "PR 364": "P R three sixty-four",
     "LSO": "L S O", "EHS": "E H S", "CB 154": "C B one fifty-four", "BYU": "B Y U", "IPG": "I P G",
@@ -157,9 +157,18 @@ def cmd_check():
     def norm(s):
         return re.sub(r"[^a-z0-9 ]+", " ", s.lower()).split()
 
+    import soundfile as sf
+    from scipy.signal import resample_poly
+
+    def audio16k(path):           # decoded here: this faster-whisper's own decoder doesn't match the installed PyAV
+        y, sr = sf.read(str(path), dtype="float32")
+        if y.ndim > 1:
+            y = y.mean(axis=1)
+        return resample_poly(y, 16000, sr).astype(np.float32) if sr != 16000 else y
+
     rows = []
     for sid, i, text in all_passages():
-        segs, _ = model.transcribe(str(wav_path(text)), beam_size=1)
+        segs, _ = model.transcribe(audio16k(wav_path(text)), beam_size=1)
         heard = " ".join(s.text.strip() for s in segs)
         a, b = norm(spoken(text)), norm(heard)
         ratio = difflib.SequenceMatcher(a=a, b=b).ratio()

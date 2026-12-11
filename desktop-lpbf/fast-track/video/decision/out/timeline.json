@@ -1,5 +1,5 @@
 {
- "total": 904.3000000000001,
+ "total": 938.9666666666666,
  "fps": 30,
  "segments": [
   {
@@ -29,23 +29,23 @@
    "start": 15.966666666666667,
    "passages": [
     {
-     "text": "The reference is the full machine from pull request 266. Its parts list comes to 123 and a half to 196 thousand dollars, and its first prints come 8 to 14 weeks after the design is frozen. The fast track is a smaller machine built from parts that ship in days, and what it buys carries over to the full machine.",
+     "text": "The reference is the full machine from pull request 266: 123 and a half to 196 thousand dollars, with first prints 8 to 14 weeks after its design freeze. The fast track is a smaller machine built from parts that ship in days.",
      "at": 0.45,
-     "dur": 21.966708333333333
+     "dur": 17.57675
     }
    ],
    "beats": [
     0.0
    ],
    "estimated": false,
-   "dur": 23.066666666666666
+   "dur": 18.666666666666668
   },
   {
    "id": "answer",
    "chapter": "intro",
    "title": "The short answer, before the evidence",
    "kind": "tiles",
-   "start": 39.03333333333333,
+   "start": 34.63333333333333,
    "passages": [
     {
      "text": "The short answer: build FT-0 and grow it into FT-1. Buy the planned used 400 watt laser if the seller still has it, with the 200 watt unit as the fallback. And have the flat parts cut by a vendor at rush speed. Here is why.",
@@ -64,8 +64,29 @@
    "chapter": "machine",
    "title": "FT-0: the used laser chain over a heated plate lays single tracks",
    "kind": "clip",
-   "start": 56.53333333333333,
-   "passages": [],
+   "start": 52.13333333333333,
+   "passages": [
+    {
+     "text": "The fast track grows in stages, and each stage works. In FT-0, the used laser, scan head and lens sit over a steel box, and the beam enters through a window in the lid.",
+     "at": 0.45,
+     "dur": 11.597833333333334
+    },
+    {
+     "text": "Inside, a heated 40 millimeter plate goes into its well on a rod.",
+     "at": 12.367833333333333,
+     "dur": 4.31675
+    },
+    {
+     "text": "A slot nozzle and a collector carry an argon sheet across the bed.",
+     "at": 17.004583333333333,
+     "dur": 4.038125
+    },
+    {
+     "text": "Powder is spread by hand. FT-0 lays single tracks and pads, which proves the used laser chain while the sellers' return windows are still open.",
+     "at": 21.362708333333334,
+     "dur": 9.522375
+    }
+   ],
    "beats": [],
    "estimated": false,
    "clip": "ft0",
@@ -74,20 +95,27 @@
     {
      "wall": 0.45,
      "c0": 0.0,
+     "c1": 0.0,
+     "hold": 30.755083333333335,
+     "label": ""
+    },
+    {
+     "wall": 31.205083333333334,
+     "c0": 0.0,
      "c1": 22.0,
      "hold": 0.0,
      "label": "",
      "section": false
     }
    ],
-   "dur": 23.1
+   "dur": 53.86666666666667
   },
   {
    "id": "ft1",
    "chapter": "machine",
    "title": "FT-1 adds a piston stage, a recoater and a hopper: it builds coupons",
    "kind": "clip",
-   "start": 79.63333333333333,
+   "start": 106.0,
    "passages": [
     {
      "text": "FT-1 adds two stock linear stages. The first goes under the box, and lowers the plate one layer at a time.",
@@ -158,31 +186,85 @@
    "chapter": "machine",
    "title": "FT-1T3 swaps the bed: three tensile bars a build",
    "kind": "clip",
-   "start": 106.43333333333332,
-   "passages": [],
+   "start": 132.8,
+   "passages": [
+    {
+     "text": "The three-bar bed is a swap, not a new machine. The round bed comes out,",
+     "at": 4.6000000000000005,
+     "dur": 4.372
+    },
+    {
+     "text": "and a 112 by 51 millimeter plate goes in, on a longer recoater stage. One build then makes three sub-size tensile bars.",
+     "at": 11.671999999999999,
+     "dur": 9.040416666666667
+    }
+   ],
    "beats": [],
    "estimated": false,
    "clip": "t3",
-   "clip_ready": false,
+   "clip_ready": true,
    "schedule": [
     {
      "wall": 0.45,
      "c0": 0.0,
-     "c1": 20.0,
+     "c1": 7.5,
+     "hold": 1.3720000000000008,
+     "label": "The \u00d840 plate lifts out of its well on its rod",
+     "section": true
+    },
+    {
+     "wall": 9.322,
+     "c0": 7.5,
+     "c1": 9.7,
      "hold": 0.0,
-     "label": "",
-     "section": false
+     "label": "The \u00d840 well block comes out with its nozzle and collector",
+     "section": true
+    },
+    {
+     "wall": 11.521999999999998,
+     "c0": 9.7,
+     "c1": 12.9,
+     "hold": 6.340416666666668,
+     "label": "The three-bar well block, 136 x 91 x 40, comes in with its slot nozzle and collector",
+     "section": true
+    },
+    {
+     "wall": 21.062416666666667,
+     "c0": 12.9,
+     "c1": 17.1,
+     "hold": 0.0,
+     "label": "The three-bar heater plate and its 112 x 51 substrate go down into the bore",
+     "section": true
+    },
+    {
+     "wall": 25.262416666666667,
+     "c0": 17.1,
+     "c1": 23.7,
+     "hold": 0.0,
+     "label": "The longer hopper goes onto the carriage",
+     "section": true
     }
    ],
-   "dur": 21.1
+   "dur": 32.5
   },
   {
    "id": "ft1v",
    "chapter": "machine",
    "title": "FT-1V carries the same bed into a vacuum cube: under 100 ppm oxygen",
    "kind": "clip",
-   "start": 127.53333333333333,
-   "passages": [],
+   "start": 165.3,
+   "passages": [
+    {
+     "text": "FT-1V carries the same deck, bed and recoater, as one cassette, into a stock vacuum cube.",
+     "at": 0.45,
+     "dur": 6.516875
+    },
+    {
+     "text": "Pumping down before the argon fill brings oxygen under 100 parts per million, against 100 to 1,000 in the purged box. The cube takes only the 40 millimeter bed.",
+     "at": 7.286875,
+     "dur": 11.838166666666666
+    }
+   ],
    "beats": [],
    "estimated": false,
    "clip": "ft1v",
@@ -191,39 +273,46 @@
     {
      "wall": 0.45,
      "c0": 0.0,
+     "c1": 0.0,
+     "hold": 18.99504166666667,
+     "label": ""
+    },
+    {
+     "wall": 19.44504166666667,
+     "c0": 0.0,
      "c1": 20.0,
      "hold": 0.0,
      "label": "",
      "section": false
     }
    ],
-   "dur": 21.1
+   "dur": 40.1
   },
   {
    "id": "machine-cost",
    "chapter": "machine",
    "title": "FT-1 with the three-bar bed costs $42,500\u201367,500; the full machine starts at $123,500",
    "kind": "chart",
-   "start": 148.63333333333333,
+   "start": 205.4,
    "passages": [
     {
-     "text": "Each total covers bought parts, stock, the monitoring set and shop time at 65 dollars an hour. FT-0 is 29 to 46 and a half thousand dollars. FT-1 with the three-bar bed is 42 and a half to 67 and a half thousand dollars, and the vacuum cube version 49 to 71 and a half thousand dollars. The full machine starts at 123,500 dollars.",
+     "text": "With parts, stock, monitoring and shop time, FT-0 is 29 to 46 and a half thousand dollars. FT-1 with the three-bar bed is 42 and a half to 67 and a half thousand dollars, and the vacuum cube version 49 to 71 and a half thousand dollars. The full machine starts at 123,500 dollars.",
      "at": 0.45,
-     "dur": 25.045333333333332
+     "dur": 22.905
     }
    ],
    "beats": [
     0.0
    ],
    "estimated": false,
-   "dur": 26.133333333333333
+   "dur": 24.0
   },
   {
    "id": "machine-what",
    "chapter": "machine",
    "title": "The bed sets what a build makes; the enclosure sets the oxygen level",
    "kind": "table",
-   "start": 174.76666666666665,
+   "start": 229.4,
    "passages": [
     {
      "text": "The stages differ in what one build makes, and in the oxygen level. The purged box is in the range commercial machines use for aluminum. Only the cube and the full machine go lower.",
@@ -242,7 +331,7 @@
    "chapter": "laser",
    "title": "Every laser option must be single-mode: a 76 \u00b5m spot through the f = 254 mm lens",
    "kind": "split",
-   "start": 187.49999999999997,
+   "start": 242.13333333333333,
    "passages": [
     {
      "text": "The optics set what the laser needs. The used scan head and its 254 millimeter lens focus a single-mode beam to a 76 micron spot, and the starting set for the aluminum alloy is 255 watts. So the laser must be single-mode, with about 300 watts or more.",
@@ -261,7 +350,7 @@
    "chapter": "laser",
    "title": "The planned used 400 W IPG still shows in stock at its seller: about $2,000",
    "kind": "image",
-   "start": 207.99999999999997,
+   "start": 262.6333333333333,
    "passages": [
     {
      "text": "The planned laser is a used 400 watt IPG. Its eBay listing ended on December 6, but the seller's own store still showed it in stock today, at about 2,000 dollars with a 30-day guarantee. It needs 200 to 240 volts, and probably a chiller.",
@@ -280,7 +369,7 @@
    "chapter": "laser",
    "title": "If that unit is gone, used 400\u2013500 W alternatives cost $4,000 to $14,000",
    "kind": "images",
-   "start": 226.86666666666665,
+   "start": 281.5,
    "passages": [
     {
      "text": "If it is gone, the best fit is a used 500 watt air-cooled IPG at 14,000 dollars: no chiller, but no warranty, and it needs a different collimator. A second unit of the planned model is 4,000 dollars, but its photos show no delivery fiber.",
@@ -299,7 +388,7 @@
    "chapter": "laser",
    "title": "The 200 W backup costs about $2,500, has 30-day returns and should run on 120 V",
    "kind": "split",
-   "start": 245.26666666666665,
+   "start": 299.9,
    "passages": [
     {
      "text": "The backup is a refurbished 200 watt laser of the same family: about 2,500 dollars, with 30-day returns. Its data sheet gives 110 to 230 volts, so it should run on 120 volts. A 500 watt laser can replace it later, with the same head, lens and card.",
@@ -318,7 +407,7 @@
    "chapter": "laser",
    "title": "Three PRC makers sell new 500 W single-mode lasers, by quote only",
    "kind": "image",
-   "start": 266.96666666666664,
+   "start": 321.59999999999997,
    "passages": [
     {
      "text": "PRC-made parts are now allowed. Three makers sell a new 500 watt laser for metal printing, with the beam quality this design needs.",
@@ -343,7 +432,7 @@
    "chapter": "laser",
    "title": "On 120 V the choice is an air-cooled 300 W laser: no chiller, no new circuit",
    "kind": "image",
-   "start": 285.5333333333333,
+   "start": 340.16666666666663,
    "passages": [
     {
      "text": "The last group runs on a standard 120 volt circuit. IPG's air-cooled 300 watt laser takes 100 to 240 volts and draws about 9 amps: no chiller and no new circuit. New, it is sold by quote, probably 10 to 12 weeks. A used one from abroad is about 4,500 dollars delivered, as is.",
@@ -362,7 +451,7 @@
    "chapter": "laser",
    "title": "At the 76 \u00b5m spot, the keyhole margin caps the power near 258 W: 300, 400 and 500 W lasers run at the same point",
    "kind": "chart",
-   "start": 308.79999999999995,
+   "start": 363.4333333333333,
    "passages": [
     {
      "text": "The simulation run placed each laser on the process window. At this spot, and at the scan head's top speed, the aluminum alloy melts fully from about 145 watts, and above about 258 watts the margin against keyholing is used up.",
@@ -386,7 +475,7 @@
    "chapter": "laser",
    "title": "A 200 W laser builds 22 % slower in AlSi10Mg and 33 % slower in 316L; 300 W already gives the full rate",
    "kind": "chart",
-   "start": 340.9,
+   "start": 395.5333333333333,
    "passages": [
     {
      "text": "The 200 watt laser builds about 11 cubic centimeters an hour in the aluminum alloy, against about 14 for the others: 22 percent less, and 33 percent less in 316 L. More power pays off only with a larger spot: a 500 watt laser at about 100 microns reaches 20, but that needs new optics.",
@@ -405,7 +494,7 @@
    "chapter": "power",
    "title": "CB 154 has 120 V outlets but no 208/240 V circuit planned for a laser",
    "kind": "tiles",
-   "start": 364.29999999999995,
+   "start": 418.9333333333333,
    "passages": [
     {
      "text": "The room matters as much as the laser. CB 154 has 120 volt circuits, but no 208 or 240 volt circuit is planned for a laser. One two-pole circuit, which fed an old heat exchanger, may be free. If not, Facilities must install one, with no published turnaround.",
@@ -424,7 +513,7 @@
    "chapter": "power",
    "title": "On 120 V, lasers up to 400 W fit a 20 A circuit of their own; a 500 W laser does not",
    "kind": "chart",
-   "start": 385.3333333333333,
+   "start": 439.96666666666664,
    "passages": [
     {
      "text": "At 120 volts, the 200 watt laser draws about 7 amps and the 300 watt about 9, so each fits a 20 amp circuit of its own. A 500 watt air-cooled laser draws about 17 and needs a 30 amp circuit. The planned 400 watt laser has no 120 volt option.",
@@ -443,7 +532,7 @@
    "chapter": "power",
    "title": "Only the 200 and 300 W lasers avoid a new circuit; only the air-cooled ones avoid a chiller",
    "kind": "table",
-   "start": 407.2,
+   "start": 461.8333333333333,
    "passages": [
     {
      "text": "So the circuit and the cooling come with the laser. The planned 400 watt laser and the new 500 watt ones need the new circuit, and a chiller: 1,000 to 2,500 dollars, one more circuit, and plumbing. The 200 watt backup should run on 120 volts, but probably needs the chiller. Only the 300 watt laser needs neither.",
@@ -462,7 +551,7 @@
    "chapter": "parts",
    "title": "The flat redesign makes 25 of the 62 made pieces from laser-cut plate",
    "kind": "image",
-   "start": 430.5333333333333,
+   "start": 485.16666666666663,
    "passages": [
     {
      "text": "The machine needs 62 made pieces, each machined in the BYU shop as first designed.",
@@ -486,7 +575,7 @@
    "chapter": "parts",
    "title": "Flat parts cut the shop time to first coupons from 165 to 76 hours",
    "kind": "chart",
-   "start": 447.6333333333333,
+   "start": 502.26666666666665,
    "passages": [
     {
      "text": "At the expected estimate, the shop time to first coupons falls from 165 hours to 76. With the three-bar bed, it falls from 255 to 134.",
@@ -505,7 +594,7 @@
    "chapter": "parts",
    "title": "The pieces were priced online, from the models, at four vendors",
    "kind": "image",
-   "start": 461.1666666666667,
+   "start": 515.8,
    "passages": [
     {
      "text": "The pieces were priced online, from the models. OSH Cut cuts FT-1's flat set for about 2,500 dollars at its two-day rush.",
@@ -536,26 +625,26 @@
    "chapter": "parts",
    "title": "Rush flat parts arrive in 3 days and put first coupons on Jan 6; the cheapest set moves them two weeks",
    "kind": "table",
-   "start": 494.06666666666666,
+   "start": 548.6999999999999,
    "passages": [
     {
-     "text": "Here are the routes, for an order on Monday. Machining everything at BYU costs only stock, but takes 165 shop hours: first coupons on January 12 with two people. The flat sets at rush speed cost about 3,000 dollars, arrive in three days, and give first coupons on January 6. SendCutSend's machined shapes add 5,000 dollars but save no days, and the cheapest set costs about two weeks. Xometry is too late for the first stages; for the later ones, buying the 31 pieces it makes for less costs about 7,000 dollars and halves the shop hours.",
+     "text": "Machining everything at BYU costs only stock but takes 165 shop hours: first coupons on January 12 with two people. The flat sets at rush speed cost about 3,000 dollars and give first coupons on January 6. SendCutSend's machined shapes save no days, and the cheapest set costs about two weeks. Xometry is too late for the first stages, but buying the 31 pieces it makes for less, about 7,000 dollars, halves the later shop hours.",
      "at": 0.45,
-     "dur": 38.89566666666666
+     "dur": 32.41820833333333
     }
    ],
    "beats": [
     0.0
    ],
    "estimated": false,
-   "dur": 40.0
+   "dur": 33.53333333333333
   },
   {
    "id": "cards",
    "chapter": "parts",
    "title": "Card limits: $3,500 a purchase, $10,000 a month; three orders need more",
    "kind": "tiles",
-   "start": 534.0666666666666,
+   "start": 582.2333333333332,
    "passages": [
     {
      "text": "The purchasing card allows 3,500 dollars a purchase and 10,000 dollars a month. The flat sets and either used laser each fit one purchase. FT-1's card orders reach 45,000 dollars, or 5 cards in one month. The stages, the vacuum cube, or a laser over the limit need a purchase order, which adds two to three weeks.",
@@ -574,21 +663,21 @@
    "chapter": "schedule",
    "title": "With flat parts and two people, the approvals and the commissioning steps set the date",
    "kind": "chart",
-   "start": 557.6333333333333,
+   "start": 605.8,
    "passages": [
     {
-     "text": "This is the schedule for an order on Monday, December 14, with flat parts and two people in the shop. The parts and the used optics arrive in the first week.",
+     "text": "This is the schedule for an order on Monday, December 14, with flat parts and two people. The parts and the used optics arrive in the first week.",
      "at": 0.45,
-     "dur": 9.775708333333334
+     "dur": 9.20075
     },
     {
      "text": "The critical path, in blue, runs from the laser registration through the scanner checks and full power into the beam dump, to FT-0's first tracks on December 28 and FT-1's first coupons on January 6.",
-     "at": 10.545708333333334,
+     "at": 9.970749999999999,
      "dur": 14.336
     },
     {
      "text": "The thin lines show the late end. The registration, the powder review and the new circuit have no published turnaround: at three weeks each, first coupons move to February 3.",
-     "at": 25.201708333333336,
+     "at": 24.62675,
      "dur": 11.113708333333333
     }
    ],
@@ -596,14 +685,14 @@
     0.0
    ],
    "estimated": false,
-   "dur": 36.96666666666667
+   "dur": 36.4
   },
   {
    "id": "first-coupons",
    "chapter": "schedule",
    "title": "First coupons: Jan 6 with flat parts and two people, Jan 27 machined by one person",
    "kind": "chart",
-   "start": 594.6,
+   "start": 642.1999999999999,
    "passages": [
     {
      "text": "Flat parts with two people give January 6, and with one person January 11. Machined, two people reach January 12, and one person January 27, or February 10 if the hours run high.",
@@ -622,7 +711,7 @@
    "chapter": "schedule",
    "title": "Three calendar weeks hold 11 working days; the shortest path needs 14",
    "kind": "tiles",
-   "start": 609.4333333333334,
+   "start": 657.0333333333333,
    "passages": [
     {
      "text": "The three-week mark is January 4. With the holiday closure, those weeks hold only 11 BYU working days, and the shortest path to first coupons needs 14. So first coupons within three weeks is out of reach, but FT-0's first tracks are not.",
@@ -641,26 +730,26 @@
    "chapter": "sims",
    "title": "On all three beds the argon sheet catches 93 to 95 % of the fume without lifting powder",
    "kind": "table",
-   "start": 627.3666666666667,
+   "start": 674.9666666666666,
    "passages": [
     {
-     "text": "The simulation run stopped early, so these are its partial results, collected from flow simulations already in the repo. On all three beds the argon sheet moves at about two and a half meters a second, catches 93 to 95 percent of the fume, and stays below the shear that lifts powder. The three-bar bed needs three times the argon, and a nozzle with three screens and a pin.",
+     "text": "The simulation run stopped early, so these are its partial results, from flow simulations already in the repo. On all three beds the argon sheet moves at about two and a half meters a second, catches 93 to 95 percent of the fume, and doesn't lift powder. The three-bar bed needs three times the argon.",
      "at": 0.45,
-     "dur": 23.21066666666667
+     "dur": 19.644791666666666
     }
    ],
    "beats": [
     0.0
    ],
    "estimated": false,
-   "dur": 24.3
+   "dur": 20.733333333333334
   },
   {
    "id": "sims-powder",
    "chapter": "sims",
    "title": "Every configuration shares one open fix: the \u00d840 hopper pours 90 times a layer's powder each stroke",
    "kind": "table",
-   "start": 651.6666666666666,
+   "start": 695.6999999999999,
    "passages": [
     {
      "text": "For powder, the particle simulations show one open fix that every configuration shares. The three-bar hopper, pulsed, lays twice a layer's powder each stroke, as it should. The \u00d840 hopper's wider slot pours about 90 times a layer, so a fill lasts 7 layers. It needs a narrower slot or a shutter before the first coupons, and that fix is not simulated yet.",
@@ -679,7 +768,7 @@
    "chapter": "sims",
    "title": "With 200 W, three tensile bars take 4.9 hours of scanning and recoating instead of 4.0; the first small build barely changes",
    "kind": "chart",
-   "start": 676.4,
+   "start": 720.4333333333333,
    "passages": [
     {
      "text": "The first small build on the \u00d840 bed takes 36 to 40 minutes of scanning and recoating with any laser. Three tensile bars take 4 hours with 300 watts or more, and almost 5 with 200 watts. The dwell between layers adds up to two hours more.",
@@ -698,7 +787,7 @@
    "chapter": "risk",
    "title": "Four risks can move the date; each has an early check",
    "kind": "table",
-   "start": 694.6,
+   "start": 738.6333333333333,
    "passages": [
     {
      "text": "Four risks can move the date, and each has an early check. The planned laser is one used unit whose two listings disagree: a phone call settles it. The laser registration and the powder review have no published turnaround, so both go in on day zero. The circuit may already exist: ask Facilities. And the lasers sold by quote have no price or lead time yet.",
@@ -717,7 +806,7 @@
    "chapter": "decide",
    "title": "Six configurations: B is the base, and each other one changes one thing",
    "kind": "table",
-   "start": 718.3666666666667,
+   "start": 762.4,
    "passages": [
     {
      "text": "Six configurations cover the real choices. A is the plan as written: FT-1, the used 400 watt laser, and every piece machined at BYU. B is the same with flat parts cut at rush speed. C, D and E change B's laser: the 200 watt backup, a 300 watt laser on 120 volts, or a new 500 watt laser. F moves the bed into the vacuum cube.",
@@ -736,7 +825,7 @@
    "chapter": "decide",
    "title": "Five of the six cost about the same; only the vacuum cube adds $5,000 or more",
    "kind": "chart",
-   "start": 744.5333333333333,
+   "start": 788.5666666666666,
    "passages": [
     {
      "text": "Cost first. Each bar splits the low estimate into bought parts, made parts and shop time, and the gray runs to the high estimate. A to D all come to about 44 to 62 and a half thousand dollars: the laser swaps nearly cancel, and the flat parts cost about what they save in shop time. E adds its laser's unknown price, and the vacuum cube costs 49 to 71 and a half thousand dollars.",
@@ -755,7 +844,7 @@
    "chapter": "decide",
    "title": "B and C reach first coupons first, on Jan 6 at the earliest",
    "kind": "chart",
-   "start": 771.0666666666666,
+   "start": 815.0999999999999,
    "passages": [
     {
      "text": "For first coupons, B and C come first, on January 6 at the earliest. A waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube comes about a month later, on February 5 at the earliest.",
@@ -774,7 +863,7 @@
    "chapter": "decide",
    "title": "Performance differs in three places: the 200 W laser's rate, the bed, and the cube's oxygen level",
    "kind": "table",
-   "start": 790.0333333333333,
+   "start": 834.0666666666666,
    "passages": [
     {
      "text": "Performance differs in only three places. The 200 watt laser in C builds a fifth to a third slower. Every configuration makes five small cubes a build, and all but the vacuum cube then move to three tensile bars. And only the vacuum cube brings oxygen under 100 parts per million.",
@@ -793,45 +882,45 @@
    "chapter": "decide",
    "title": "Recommendation: B, with C's 200 W laser as the fallback",
    "kind": "tiles",
-   "start": 810.2333333333333,
+   "start": 854.2666666666667,
    "passages": [
     {
-     "text": "The recommendation is B. Build FT-0 and grow it into FT-1, the 40 millimeter bed first and the three-bar bed next. Buy the planned 400 watt laser if the seller confirms it, have the flat parts cut at rush speed, and put two people in the shop for the first two weeks. That costs about 44 to 62 and a half thousand dollars, with first coupons on January 6 at the earliest. If the laser is gone, or the circuit will be late, switch to C: the 200 watt backup on 120 volts.",
+     "text": "The recommendation is B. Build FT-0 and grow it into FT-1. Buy the planned 400 watt laser if the seller confirms it, have the flat parts cut at rush speed, and put two people in the shop for two weeks. That costs about 44 to 62 and a half thousand dollars, with first coupons on January 6 at the earliest. If the laser is gone, or the circuit will be late, switch to C: the 200 watt backup on 120 volts.",
      "at": 0.45,
-     "dur": 33.86120833333333
+     "dur": 30.191875
     }
    ],
    "beats": [
     0.0
    ],
    "estimated": false,
-   "dur": 34.96666666666667
+   "dur": 31.3
   },
   {
    "id": "otherwise",
    "chapter": "decide",
    "title": "A different choice wins if one of these is true",
    "kind": "table",
-   "start": 845.2,
+   "start": 885.5666666666666,
    "passages": [
     {
-     "text": "A different choice wins in five cases. With no 208 or 240 volt circuit by early January, choose C. With no chiller and no electrical work wanted, choose D, and wait for its laser. If a new laser with a warranty matters more than the date, get quotes and choose E. If oxygen must stay under 100 parts per million from the first build, choose F. And with two people free and no outside orders, A still works, about a week slower.",
+     "text": "A different choice wins in five cases. No 208 or 240 volt circuit by early January: choose C. No chiller and no electrical work: choose D, and wait for its laser. A new laser with a warranty: choose E. Oxygen under 100 parts per million from the first build: choose F. And with two people free and no outside orders, A works, about a week slower.",
      "at": 0.45,
-     "dur": 29.779166666666665
+     "dur": 24.064
     }
    ],
    "beats": [
     0.0
    ],
    "estimated": false,
-   "dur": 30.866666666666667
+   "dur": 25.166666666666668
   },
   {
    "id": "monday",
    "chapter": "decide",
    "title": "What to do on Monday, December 14",
    "kind": "table",
-   "start": 876.0666666666667,
+   "start": 910.7333333333332,
    "passages": [
     {
      "text": "So on Monday: phone the laser's seller. File the laser registration and the powder review. Ask Facilities whether the old heat exchanger's circuit is free. Order the flat sets at rush speed. And ask for quotes on the 300 watt laser and the new 500 watt lasers, as the upgrade path.",
@@ -850,7 +939,7 @@
    "chapter": "decide",
    "title": "",
    "kind": "hero",
-   "start": 896.4666666666667,
+   "start": 931.1333333333332,
    "passages": [
     {
      "text": "The numbers shown as estimates, the sources and the data files are listed in the description. Thank you for watching.",
@@ -874,42 +963,42 @@
   {
    "key": "machine",
    "title": "The machine, stage by stage",
-   "start": 56.53333333333333
+   "start": 52.13333333333333
   },
   {
    "key": "laser",
    "title": "The laser",
-   "start": 187.49999999999997
+   "start": 242.13333333333333
   },
   {
    "key": "power",
    "title": "Power and cooling in CB 154",
-   "start": 364.29999999999995
+   "start": 418.9333333333333
   },
   {
    "key": "parts",
    "title": "The made parts",
-   "start": 430.5333333333333
+   "start": 485.16666666666663
   },
   {
    "key": "schedule",
    "title": "The schedule from a Monday order",
-   "start": 557.6333333333333
+   "start": 605.8
   },
   {
    "key": "sims",
    "title": "What the simulations show",
-   "start": 627.3666666666667
+   "start": 674.9666666666666
   },
   {
    "key": "risk",
    "title": "Risks",
-   "start": 694.6
+   "start": 738.6333333333333
   },
   {
    "key": "decide",
    "title": "Six configurations and the recommendation",
-   "start": 718.3666666666667
+   "start": 762.4
   }
  ],
  "estimated": []

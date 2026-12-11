@@ -41,8 +41,9 @@ def ev(name: str) -> str:
 
 
 def clip_steps(name: str):
+    """The clip's measured steps, once it is rendered (json and mp4): until then its passages run in order."""
     p = ANIM / f"{name}.json"
-    if not p.exists():
+    if not p.exists() or not (FA.SCRATCH / "anim" / f"{name}.mp4").exists():
         return []
     return json.loads(p.read_text()).get("steps", [])
 
@@ -102,9 +103,9 @@ def slides():
                     dict(value=f"{wlo:g}–{whi:g} weeks",
                          note="from the design freeze to first prints: used laser to new laser"),
                     dict(value=f"{F('pr266.shop_h')} shop hours", note="74 machined parts")]),
-        f"The reference is the full machine from pull request 266. Its parts list comes to {say_k(lo, hi)}, and "
-        f"its first prints come {wlo:g} to {whi:g} weeks after the design is frozen. The fast track is a smaller "
-        "machine built from parts that ship in days, and what it buys carries over to the full machine.")
+        f"The reference is the full machine from pull request 266: {say_k(lo, hi)}, with first prints {wlo:g} to "
+        f"{whi:g} weeks after its design freeze. The fast track is a smaller machine built from parts that ship in "
+        "days.")
 
     add("answer", "intro", "The short answer, before the evidence", "tiles", figs.answer_tiles(),
         figs.answer_narration())

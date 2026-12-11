@@ -60,10 +60,10 @@ def slides():
                        f"area. Powder of 63 µm lifts above about {F('gas.pickup_Pa')} Pa. The three-bar nozzle is "
                        "the version with three screens and a pin."),
         narration=
-            "The simulation run stopped early, so these are its partial results, collected from flow simulations "
-            "already in the repo. On all three beds the argon sheet moves at about two and a half meters a second, "
-            f"catches {lo:.0f} to {hi:.0f} percent of the fume, and stays below the shear that lifts powder. The "
-            "three-bar bed needs three times the argon, and a nozzle with three screens and a pin."))
+            "The simulation run stopped early, so these are its partial results, from flow simulations already in "
+            "the repo. On all three beds the argon sheet moves at about two and a half meters a second, catches "
+            f"{lo:.0f} to {hi:.0f} percent of the fume, and doesn't lift powder. The three-bar bed needs three "
+            "times the argon."))
     # ---- powder dose
     d40, t3 = "FT-1-d40", "FT-1T3"
     S.append(dict(

@@ -64,10 +64,9 @@ def machine_cost_args():
 
 
 def machine_cost_narration():
-    return ("Each total covers bought parts, stock, the monitoring set and shop time at 65 dollars an hour. "
-            f"FT-0 is {say_k(*F('ft0.cost'))}. FT-1 with the three-bar bed is {say_k(*F('t3.cost'))}, and the "
-            f"vacuum cube version {say_k(*F('ft1v.cost'))}. The full machine starts at "
-            f"{say_usd(F('pr266.cost')[0])}.")
+    return (f"With parts, stock, monitoring and shop time, FT-0 is {say_k(*F('ft0.cost'))}. FT-1 with the "
+            f"three-bar bed is {say_k(*F('t3.cost'))}, and the vacuum cube version {say_k(*F('ft1v.cost'))}. The "
+            f"full machine starts at {say_usd(F('pr266.cost')[0])}.")
 
 
 def machine_weeks_title():
@@ -233,13 +232,13 @@ def routes_narration():
     a, b, c, d = (R[k] for k in "abcd")
     (_, fe, _), (_, me, _) = CF.flat_hours_fc()
     more = num(c["price_total"]) - num(b["price_total"])
-    return ("Here are the routes, for an order on Monday. Machining everything at BYU costs only stock, but "
-            f"takes {me:.0f} shop hours: first coupons on {say_date(D(a['first_coupons_two_people']))} with two "
-            f"people. The flat sets at rush speed cost about {say_usd(num(b['price_total']))}, arrive in three "
-            f"days, and give first coupons on {say_date(D(b['first_coupons_two_people']))}. SendCutSend's machined "
-            f"shapes add {say_usd(more)} but save no days, and the cheapest set costs about two weeks. Xometry is "
-            f"too late for the first stages; for the later ones, buying the {F('xom.calls_bought')} pieces it makes "
-            f"for less costs about {say_usd(F('xom.calls_usd'))} and halves the shop hours.")
+    return (f"Machining everything at BYU costs only stock but takes {me:.0f} shop hours: first coupons on "
+            f"{say_date(D(a['first_coupons_two_people']))} with two people. The flat sets at rush speed cost about "
+            f"{say_usd(num(b['price_total']))} and give first coupons on "
+            f"{say_date(D(b['first_coupons_two_people']))}. SendCutSend's machined shapes save no days, and the "
+            "cheapest set costs about two weeks. Xometry is too late for the first stages, but buying the "
+            f"{F('xom.calls_bought')} pieces it makes for less, about {say_usd(F('xom.calls_usd'))}, halves the "
+            "later shop hours.")
 
 
 def cards_tiles():
@@ -325,8 +324,8 @@ def gantt_narration():
     ft0 = D(by["FT-0 FIRST TRACKS"]["finish_date"])
     fc = D(by["FT-1 FIRST COUPONS"]["finish_date"])
     late = D(by["FT-1 FIRST COUPONS"]["finish_date_late"])
-    return ["This is the schedule for an order on Monday, December 14, with flat parts and two people in the shop. "
-            "The parts and the used optics arrive in the first week.",
+    return ["This is the schedule for an order on Monday, December 14, with flat parts and two people. The parts "
+            "and the used optics arrive in the first week.",
             "The critical path, in blue, runs from the laser registration through the scanner checks and full "
             f"power into the beam dump, to FT-0's first tracks on {say_date(ft0)} and FT-1's first coupons on "
             f"{say_date(fc)}.",
@@ -456,9 +455,8 @@ def decide_slides():
             dict(label="Made parts", value="flat, cut at rush", note="OSH Cut Priority Rush; two people in the shop"),
         ], foot=f"About {usd_range(*b['total'])}; first coupons {date_s(b['fc'][0])} at the earliest, "
                 f"{date_s(b['fc'][1])} if approvals take three weeks."),
-        "The recommendation is B. Build FT-0 and grow it into FT-1, the 40 millimeter bed first and the three-bar "
-        "bed next. Buy the planned 400 watt laser if the seller confirms it, have the flat parts cut at rush "
-        "speed, and put two people in the shop for the first two weeks. "
+        "The recommendation is B. Build FT-0 and grow it into FT-1. Buy the planned 400 watt laser if the seller "
+        "confirms it, have the flat parts cut at rush speed, and put two people in the shop for two weeks. "
         f"That costs about {say_k(*b['total'])}, with first coupons on {say_date(b['fc'][0])} at the earliest. "
         "If the laser is gone, or the circuit will be late, switch to C: the 200 watt backup on 120 volts.")
 
@@ -470,11 +468,10 @@ def decide_slides():
             dict(label="Oxygen must stay under 100 ppm", cells=["F: the vacuum cube"]),
             dict(label="The shop has two people and no outside budget", cells=["A: machine it all"]),
         ]),
-        "A different choice wins in five cases. With no 208 or 240 volt circuit by early January, choose C. "
-        "With no chiller and no electrical work wanted, choose D, and wait for its laser. If a new laser with a "
-        "warranty matters more than the date, get quotes and choose E. If oxygen must stay under 100 parts per "
-        "million from the first build, choose F. And with two people free and no outside orders, A still works, "
-        "about a week slower.")
+        "A different choice wins in five cases. No 208 or 240 volt circuit by early January: choose C. No "
+        "chiller and no electrical work: choose D, and wait for its laser. A new laser with a warranty: choose E. "
+        "Oxygen under 100 parts per million from the first build: choose F. And with two people free and no "
+        "outside orders, A works, about a week slower.")
 
     add("monday", "What to do on Monday, December 14", "table",
         dict(cols=["Why"], label_w=1000, row_h=124, px=35, rows=[
