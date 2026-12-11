@@ -62,7 +62,11 @@ git worktree add /tmp/base 99c41ed5 && (cd /tmp/base/desktop-lpbf/fast-track/cad
     mast, boom, drop, clamps and the spare's reel (L12), the spare coil's keep-out moved onto the reel;
   - `ft_checks.py`: one joint, the supports' M6 screws in their T-nuts;
   - `../../parts.csv`: MON8b and L12 added; MON6 orders 2 × IM-K-M with the patches (the TC-57 gives bare tails);
-    MON10 lists its shelf.
+    MON10 lists its shelf;
+  - checked on b5bf110e: every part added or moved here (the PicoScope, MON8b, MON10 and its shelf, the fiber, its
+    supports and the coil's keep-out) intersected with every other part, `ft_electrical`'s included, in S1, S2, FT-0,
+    FT-1 (T3, Ø40, Ø25 and the Thorlabs piston) and FT-1V: no clash. The one overlap is the supports' M6 screws in
+    their T-nuts (1271 mm³), a designed joint. The full `ft_checks.py` run is the integration's.
 
 The part names keep the prefixes `ft_checks` keys on: "Camera port ring", "Camera port window", "Light port ring",
 "Raking light", "Layer camera" and "Camera post". The windows and filters inside the light blocks carry the block's
