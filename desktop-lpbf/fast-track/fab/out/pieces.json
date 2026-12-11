@@ -1,5 +1,5 @@
 {
- "made": "2026-12-10 22:25 UTC",
+ "made": "2026-12-11 15:47 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -7958,7 +7958,9 @@
    "lathe": [],
    "manual": [],
    "tol": [],
-   "notes": [],
+   "notes": [
+    "NOT RESOLVED (#363): ft_model now puts the box's roof on the door's inner face (L['roof_in'], #350: Saginaw's STEP), so the cover reaching the clamp ring is 26.6 tall: more than the 1/2 in. plate here, and the M4 x 25 no longer reach MK-02c. Thicker stock (1-1/4 in.) and longer screws, or a shorter cover with a spacer, need a decision; the program and the hours are still for the 10.9 mm cover"
+   ],
    "changes": [
     "FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the cover is 26.6 tall; \u00d8120 and \u00d892 as the base",
     "#348: 0.1 taller (26.6), as the base's top drops 0.1 with the 1.0 mm slide's pocket"
@@ -14192,7 +14194,9 @@
    "lathe": [],
    "manual": [],
    "tol": [],
-   "notes": [],
+   "notes": [
+    "NOT RESOLVED (#363): this cover's height is taken from the box's roof (L_BOX), which ft_model now puts on the door's inner face (#350: Saginaw's STEP), so it is 26.7 tall: more than the 1/2 in. plate here, and the M4 x 20 no longer reach MK-02f. Whether the cube's cover (under the drop tube) should change at all needs a decision; the program and the hours are still for the 11.0 mm cover"
+   ],
    "changes": [
     "v2: the holder hangs from the clamp ring with no gap (ft_model cs_top = the ring's underside), so the cover is 26.7 tall (v1 4.4); opening 44",
     "in the cube ft_model hangs the holder 2.1 mm lower under the drop tube (MK-02f): the drop tube is made 2.1 mm shorter so round 3's 11.0 cover fits",
@@ -14947,7 +14951,7 @@
     -0.0,
     24.0
    ],
-   "volume_cm3": 26.11,
+   "volume_cm3": 25.92,
    "features": [
     {
      "kind": "drill",
@@ -14992,151 +14996,79 @@
     },
     {
      "kind": "custom_gcode",
-     "name": "lead groove 1, 3 x 2.5 deep, socket to the heater hole",
+     "name": "lead groove 1, 7 x 3.5 deep, socket to the heater hole",
      "axis": "+z",
-     "tool": 5,
+     "tool": 3,
      "late": true,
      "gcode": [
       "G0 Z2.000",
-      "G0 X4.501 Y-3.153",
-      "G1 Z-0.500 F102.9",
-      "G1 X9.719 Y-6.166 F205.7",
+      "G0 X4.589 Y-3.002",
+      "G1 Z-1.750 F462.9",
+      "G1 X7.057 Y-4.427 F925.8",
       "G0 Z2.000",
-      "G0 X10.199 Y-5.334",
-      "G1 Z-0.500 F102.9",
-      "G1 X4.981 Y-2.322 F205.7",
+      "G0 X7.362 Y-3.898",
+      "G1 Z-1.750 F462.9",
+      "G1 X4.894 Y-2.473 F925.8",
       "G0 Z2.000",
-      "G0 X4.501 Y-3.153",
-      "G1 Z-1.000 F102.9",
-      "G1 X9.719 Y-6.166 F205.7",
+      "G0 X4.589 Y-3.002",
+      "G1 Z-3.500 F462.9",
+      "G1 X7.057 Y-4.427 F925.8",
       "G0 Z2.000",
-      "G0 X10.199 Y-5.334",
-      "G1 Z-1.000 F102.9",
-      "G1 X4.981 Y-2.322 F205.7",
-      "G0 Z2.000",
-      "G0 X4.501 Y-3.153",
-      "G1 Z-1.500 F102.9",
-      "G1 X9.719 Y-6.166 F205.7",
-      "G0 Z2.000",
-      "G0 X10.199 Y-5.334",
-      "G1 Z-1.500 F102.9",
-      "G1 X4.981 Y-2.322 F205.7",
-      "G0 Z2.000",
-      "G0 X4.501 Y-3.153",
-      "G1 Z-2.000 F102.9",
-      "G1 X9.719 Y-6.166 F205.7",
-      "G0 Z2.000",
-      "G0 X10.199 Y-5.334",
-      "G1 Z-2.000 F102.9",
-      "G1 X4.981 Y-2.322 F205.7",
-      "G0 Z2.000",
-      "G0 X4.501 Y-3.153",
-      "G1 Z-2.500 F102.9",
-      "G1 X9.719 Y-6.166 F205.7",
-      "G0 Z2.000",
-      "G0 X10.199 Y-5.334",
-      "G1 Z-2.500 F102.9",
-      "G1 X4.981 Y-2.322 F205.7",
+      "G0 X7.362 Y-3.898",
+      "G1 Z-3.500 F462.9",
+      "G1 X4.894 Y-2.473 F925.8",
       "G0 Z5.000"
      ]
     },
     {
      "kind": "custom_gcode",
-     "name": "lead groove 2, 3 x 2.5 deep, socket to the heater hole",
+     "name": "lead groove 2, 7 x 3.5 deep, socket to the heater hole",
      "axis": "+z",
-     "tool": 5,
+     "tool": 3,
      "late": true,
      "gcode": [
       "G0 Z2.000",
-      "G0 X-4.981 Y-2.322",
-      "G1 Z-0.500 F102.9",
-      "G1 X-10.199 Y-5.334 F205.7",
+      "G0 X-4.894 Y-2.473",
+      "G1 Z-1.750 F462.9",
+      "G1 X-7.362 Y-3.898 F925.8",
       "G0 Z2.000",
-      "G0 X-9.719 Y-6.166",
-      "G1 Z-0.500 F102.9",
-      "G1 X-4.501 Y-3.153 F205.7",
+      "G0 X-7.057 Y-4.427",
+      "G1 Z-1.750 F462.9",
+      "G1 X-4.589 Y-3.002 F925.8",
       "G0 Z2.000",
-      "G0 X-4.981 Y-2.322",
-      "G1 Z-1.000 F102.9",
-      "G1 X-10.199 Y-5.334 F205.7",
+      "G0 X-4.894 Y-2.473",
+      "G1 Z-3.500 F462.9",
+      "G1 X-7.362 Y-3.898 F925.8",
       "G0 Z2.000",
-      "G0 X-9.719 Y-6.166",
-      "G1 Z-1.000 F102.9",
-      "G1 X-4.501 Y-3.153 F205.7",
-      "G0 Z2.000",
-      "G0 X-4.981 Y-2.322",
-      "G1 Z-1.500 F102.9",
-      "G1 X-10.199 Y-5.334 F205.7",
-      "G0 Z2.000",
-      "G0 X-9.719 Y-6.166",
-      "G1 Z-1.500 F102.9",
-      "G1 X-4.501 Y-3.153 F205.7",
-      "G0 Z2.000",
-      "G0 X-4.981 Y-2.322",
-      "G1 Z-2.000 F102.9",
-      "G1 X-10.199 Y-5.334 F205.7",
-      "G0 Z2.000",
-      "G0 X-9.719 Y-6.166",
-      "G1 Z-2.000 F102.9",
-      "G1 X-4.501 Y-3.153 F205.7",
-      "G0 Z2.000",
-      "G0 X-4.981 Y-2.322",
-      "G1 Z-2.500 F102.9",
-      "G1 X-10.199 Y-5.334 F205.7",
-      "G0 Z2.000",
-      "G0 X-9.719 Y-6.166",
-      "G1 Z-2.500 F102.9",
-      "G1 X-4.501 Y-3.153 F205.7",
+      "G0 X-7.057 Y-4.427",
+      "G1 Z-3.500 F462.9",
+      "G1 X-4.589 Y-3.002 F925.8",
       "G0 Z5.000"
      ]
     },
     {
      "kind": "custom_gcode",
-     "name": "lead groove 3, 3 x 2.5 deep, socket to the thermocouple hole",
+     "name": "lead groove 3, 7 x 3.5 deep, socket to the thermocouple hole",
      "axis": "+z",
-     "tool": 5,
+     "tool": 3,
      "late": true,
      "gcode": [
       "G0 Z2.000",
-      "G0 X0.480 Y5.475",
-      "G1 Z-0.500 F102.9",
-      "G1 X0.480 Y11.500 F205.7",
+      "G0 X0.305 Y5.475",
+      "G1 Z-1.750 F462.9",
+      "G1 X0.305 Y8.325 F925.8",
       "G0 Z2.000",
-      "G0 X-0.480 Y11.500",
-      "G1 Z-0.500 F102.9",
-      "G1 X-0.480 Y5.475 F205.7",
+      "G0 X-0.305 Y8.325",
+      "G1 Z-1.750 F462.9",
+      "G1 X-0.305 Y5.475 F925.8",
       "G0 Z2.000",
-      "G0 X0.480 Y5.475",
-      "G1 Z-1.000 F102.9",
-      "G1 X0.480 Y11.500 F205.7",
+      "G0 X0.305 Y5.475",
+      "G1 Z-3.500 F462.9",
+      "G1 X0.305 Y8.325 F925.8",
       "G0 Z2.000",
-      "G0 X-0.480 Y11.500",
-      "G1 Z-1.000 F102.9",
-      "G1 X-0.480 Y5.475 F205.7",
-      "G0 Z2.000",
-      "G0 X0.480 Y5.475",
-      "G1 Z-1.500 F102.9",
-      "G1 X0.480 Y11.500 F205.7",
-      "G0 Z2.000",
-      "G0 X-0.480 Y11.500",
-      "G1 Z-1.500 F102.9",
-      "G1 X-0.480 Y5.475 F205.7",
-      "G0 Z2.000",
-      "G0 X0.480 Y5.475",
-      "G1 Z-2.000 F102.9",
-      "G1 X0.480 Y11.500 F205.7",
-      "G0 Z2.000",
-      "G0 X-0.480 Y11.500",
-      "G1 Z-2.000 F102.9",
-      "G1 X-0.480 Y5.475 F205.7",
-      "G0 Z2.000",
-      "G0 X0.480 Y5.475",
-      "G1 Z-2.500 F102.9",
-      "G1 X0.480 Y11.500 F205.7",
-      "G0 Z2.000",
-      "G0 X-0.480 Y11.500",
-      "G1 Z-2.500 F102.9",
-      "G1 X-0.480 Y5.475 F205.7",
+      "G0 X-0.305 Y8.325",
+      "G1 Z-3.500 F462.9",
+      "G1 X-0.305 Y5.475 F925.8",
       "G0 Z5.000"
      ]
     },
@@ -15171,13 +15103,13 @@
     {
      "kind": "drill",
      "hid": "D",
-     "axis": "-x",
+     "axis": "-y",
      "d": 2.5,
      "tool": 25,
      "pts": [
       [
+       1.2185235651516164e-15,
        19.9,
-       0.0,
        5.0
       ]
      ],
@@ -15253,12 +15185,12 @@
      "n": 1,
      "kind": "tap",
      "size": "M3",
-     "callout": "M3 x 9 (set screw M3 x 8 dog point, sunk 1 mm below the OD) deep thread, tap drill 2.50 x 13.0 - holds the rod: the dog point enters a 2.5 hole in the rod",
-     "axis": "-x",
+     "callout": "M3 x 9 (set screw M3 x 8 dog point, sunk 1 mm below the OD) deep thread, tap drill 2.50 x 13.0 - holds the rod: the dog point enters a 2.5 hole in the rod; at 90 deg, between the heater holes' grooves",
+     "axis": "-y",
      "pts": [
       [
-       19.9,
        0.0,
+       19.9,
        5.0
       ]
      ]
@@ -15287,10 +15219,10 @@
     },
     {
      "name": "MK-04_C",
-     "up": "+X",
+     "up": "+Y",
      "face": null,
      "outline": null,
-     "label": "collet block on its side: radial M3 set-screw hole",
+     "label": "collet block on its side: radial M3 set-screw hole (at 90 deg)",
      "hold": "5C collet block, side",
      "stock_note": "",
      "repeat": 1
@@ -15323,8 +15255,9 @@
    ],
    "notes": [],
    "changes": [
-    "v2: 24 mm thick (v1 28); two 6.1 x 21 heater holes for 6 x 20 mm cartridges at r 11.5 (v1 6.40 for 1/4 in.); three 3 x 2.5 lead grooves in the underside from the holes to the socket (ft_model)",
-    "kept from v1: rod socket 12.95 (model 12.8) with an M3 dog-point set screw, now at z 5 (clear of the grooves); thermocouple hole 2.0 (model 1.6); 3 x M2 x 3 for the substrate"
+    "v2: 24 mm thick (v1 28); two 6.1 x 21 heater holes for 6 x 20 mm cartridges at r 11.5 (v1 6.40 for 1/4 in.); three 7 x 3.5 lead grooves in the underside from the holes to the socket (ft_model)",
+    "kept from v1: rod socket 12.95 (model 12.8) with an M3 dog-point set screw, now at z 5 (clear of the grooves); thermocouple hole 2.0 (model 1.6); 3 x M2 x 3 for the substrate",
+    "#363: the lead grooves 7.0 x 3.5 (were 3.0 x 2.5: a KT-CP0013's two \u00d83.08 sleeved leads side by side). At 0 deg the set screw's drill came within 0.25 mm of the 30 deg groove, so it moves to 90 deg, between the two heater grooves (2.2 mm); the rods' notches are re-indexed from its dimple"
    ],
    "finish": "6061 as machined; top face Ra 1.6",
    "sheet": null,
@@ -15513,34 +15446,34 @@
     -0.0,
     84.61
    ],
-   "volume_cm3": 2.76,
+   "volume_cm3": 2.7,
    "features": [
     {
      "kind": "custom_slot",
-     "name": "lead notch 3 x 3.5 through one wall (x3: index to 270/30/150 deg)",
+     "name": "lead notch 7 x 4.5 through one wall (x3: index to 180/300/60 deg from the dimple)",
      "axis": "+y",
      "tool": 8,
      "center": [
       0.0,
       -6.35,
-      77.355
+      77.855
      ],
      "size": [
-      3.0,
-      3.5
+      7.0,
+      4.5
      ],
-     "depth": 1.49
+     "depth": 2.4593437268131852
     },
     {
      "kind": "drill",
      "hid": "A",
-     "axis": "-x",
+     "axis": "-y",
      "d": 2.5,
      "tool": 25,
      "pts": [
       [
+       3.888253587292846e-16,
        6.35,
-       0.0,
        81.605
       ]
      ],
@@ -15556,12 +15489,12 @@
      "n": 1,
      "kind": "plain",
      "size": "2.5",
-     "callout": "2.50 plain x 1.2 - set-screw dimple, one wall (the plate's M3 dog point at z 5)",
-     "axis": "-x",
+     "callout": "2.50 plain x 1.2 - set-screw dimple, one wall (the plate's M3 dog point at z 5), at 90 deg",
+     "axis": "-y",
      "pts": [
       [
-       6.35,
        0.0,
+       6.35,
        81.61
       ]
      ]
@@ -15573,17 +15506,17 @@
      "up": "-Y",
      "face": null,
      "outline": null,
-     "label": "in a V-block on a 5C indexer: lead notch, then index to each of 270/30/150 deg from the dimple",
+     "label": "in a V-block on a 5C indexer: lead notch, then index to each of 180/300/60 deg from the dimple",
      "hold": "5C collet indexer",
      "stock_note": "",
      "repeat": 3
     },
     {
      "name": "MK-06a_B",
-     "up": "+X",
+     "up": "+Y",
      "face": null,
      "outline": null,
-     "label": "turned 90 deg: set-screw dimple",
+     "label": "turned to the dimple: set-screw dimple",
      "hold": "5C collet indexer",
      "stock_note": "",
      "repeat": 1
@@ -15609,13 +15542,14 @@
     "OD 12.62-12.73 (0.497-0.501 in.), measured: ASTM A269 allows +-0.13, which takes the rod seal outside Parker's 10-17 % squeeze; gland zone polished to 16 RMS (Ra ~0.4 um; Parker 10-20 uin)",
     "length 84.6 +-0.1; ends square within 0.05",
     "no weld seam: seamless tube only (a welded seam leaks past the rod seal)",
-    "notches lined up with the plate's lead grooves (270, 30, 150 deg from the set screw)"
+    "notches lined up with the plate's lead grooves (180, 300, 60 deg from the set screw)"
    ],
    "notes": [],
    "changes": [
-    "v2: the 5 x 10 lead window becomes three 3 x 3.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
+    "v2: the 5 x 10 lead window becomes three 7 x 4.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
     "length 84.6 from ft_model's levels (rod_vis 76.61 + socket 8)",
-    "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)"
+    "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)",
+    "#363: the notches 7 x 4.5 (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through the wall across their whole width (2.46 deep from the top of the tube); the dimple moves to 90 deg with MK-04's set screw (at 0 deg the 30 deg notch's edge passed 0.25 mm under it), so the notches are 180/300/60 deg from it and stay under the grooves at 270/30/150 in the plate's frame"
    ],
    "finish": "304: deburr inside and out; polish OD as above; passivate optional",
    "sheet": null,
@@ -15652,34 +15586,34 @@
     -0.0,
     97.94
    ],
-   "volume_cm3": 3.2,
+   "volume_cm3": 3.14,
    "features": [
     {
      "kind": "custom_slot",
-     "name": "lead notch 3 x 3.5 through one wall (x3: index to 270/30/150 deg)",
+     "name": "lead notch 7 x 4.5 through one wall (x3: index to 180/300/60 deg from the dimple)",
      "axis": "+y",
      "tool": 8,
      "center": [
       0.0,
       -6.35,
-      90.69
+      91.19
      ],
      "size": [
-      3.0,
-      3.5
+      7.0,
+      4.5
      ],
-     "depth": 1.49
+     "depth": 2.4593437268131852
     },
     {
      "kind": "drill",
      "hid": "A",
-     "axis": "-x",
+     "axis": "-y",
      "d": 2.5,
      "tool": 25,
      "pts": [
       [
+       3.888253587292846e-16,
        6.35,
-       0.0,
        94.94
       ]
      ],
@@ -15695,12 +15629,12 @@
      "n": 1,
      "kind": "plain",
      "size": "2.5",
-     "callout": "2.50 plain x 1.2 - set-screw dimple, one wall (the plate's M3 dog point at z 5)",
-     "axis": "-x",
+     "callout": "2.50 plain x 1.2 - set-screw dimple, one wall (the plate's M3 dog point at z 5), at 90 deg",
+     "axis": "-y",
      "pts": [
       [
-       6.35,
        0.0,
+       6.35,
        94.94
       ]
      ]
@@ -15712,17 +15646,17 @@
      "up": "-Y",
      "face": null,
      "outline": null,
-     "label": "in a V-block on a 5C indexer: lead notch, then index to each of 270/30/150 deg from the dimple",
+     "label": "in a V-block on a 5C indexer: lead notch, then index to each of 180/300/60 deg from the dimple",
      "hold": "5C collet indexer",
      "stock_note": "",
      "repeat": 3
     },
     {
      "name": "MK-06b_B",
-     "up": "+X",
+     "up": "+Y",
      "face": null,
      "outline": null,
-     "label": "turned 90 deg: set-screw dimple",
+     "label": "turned to the dimple: set-screw dimple",
      "hold": "5C collet indexer",
      "stock_note": "",
      "repeat": 1
@@ -15748,13 +15682,14 @@
     "OD 12.62-12.73 (0.497-0.501 in.), measured: ASTM A269 allows +-0.13, which takes the rod seal outside Parker's 10-17 % squeeze; gland zone polished to 16 RMS (Ra ~0.4 um; Parker 10-20 uin)",
     "length 97.9 +-0.1; ends square within 0.05",
     "no weld seam: seamless tube only (a welded seam leaks past the rod seal)",
-    "notches lined up with the plate's lead grooves (270, 30, 150 deg from the set screw)"
+    "notches lined up with the plate's lead grooves (180, 300, 60 deg from the set screw)"
    ],
    "notes": [],
    "changes": [
-    "v2: the 5 x 10 lead window becomes three 3 x 3.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
+    "v2: the 5 x 10 lead window becomes three 7 x 4.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
     "length 97.9 from ft_model's levels (rod_vis 89.94 + socket 8)",
-    "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)"
+    "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)",
+    "#363: the notches 7 x 4.5 (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through the wall across their whole width (2.46 deep from the top of the tube); the dimple moves to 90 deg with MK-04's set screw (at 0 deg the 30 deg notch's edge passed 0.25 mm under it), so the notches are 180/300/60 deg from it and stay under the grooves at 270/30/150 in the plate's frame"
    ],
    "finish": "304: deburr inside and out; polish OD as above; passivate optional",
    "sheet": null,
@@ -15791,23 +15726,23 @@
     -0.0,
     84.61
    ],
-   "volume_cm3": 2.74,
+   "volume_cm3": 2.68,
    "features": [
     {
      "kind": "custom_slot",
-     "name": "lead notch 3 x 3.5 through one wall (x5: index to 84.4/120.8/180/239.2/275.6 deg)",
+     "name": "lead notch 7 x 4.5 through one wall (x5: index to 84.4/120.8/180/239.2/275.6 deg from the dimple)",
      "axis": "+y",
      "tool": 8,
      "center": [
       0.0,
       -6.35,
-      77.355
+      77.855
      ],
      "size": [
-      3.0,
-      3.5
+      7.0,
+      4.5
      ],
-     "depth": 1.49
+     "depth": 2.4593437268131852
     },
     {
      "kind": "drill",
@@ -15834,7 +15769,7 @@
      "n": 1,
      "kind": "plain",
      "size": "2.5",
-     "callout": "2.50 plain x 1.2 - set-screw dimple, one wall (the plate's M3 dog point at z 5)",
+     "callout": "2.50 plain x 1.2 - set-screw dimple, one wall (the plate's M3 dog point at z 5), at 0 deg",
      "axis": "-x",
      "pts": [
       [
@@ -15861,7 +15796,7 @@
      "up": "+X",
      "face": null,
      "outline": null,
-     "label": "turned 90 deg: set-screw dimple",
+     "label": "turned to the dimple: set-screw dimple",
      "hold": "5C collet indexer",
      "stock_note": "",
      "repeat": 1
@@ -15889,11 +15824,14 @@
     "no weld seam: seamless tube only (a welded seam leaks past the rod seal)",
     "notches lined up with the plate's lead grooves (84.4, 120.8, 180, 239.2, 275.6 deg from the set screw)"
    ],
-   "notes": [],
+   "notes": [
+    "NOT RESOLVED (#363): 5 notches 7 wide on a \u00d812.7 tube overlap (each spans 67 deg; the closest are 36 deg apart), so together they open a 258 deg window 4.5 tall at the socket mouth and leave one 102 deg web round the dimple. Fewer, shared windows, or narrower notches with the sleeves stopped short of the rod, need a decision before this rod is cut"
+   ],
    "changes": [
-    "v2: the 5 x 10 lead window becomes three 3 x 3.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
+    "v2: the 5 x 10 lead window becomes three 7 x 4.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
     "length 84.6 from ft_model's levels (rod_vis 76.61 + socket 8)",
     "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)",
+    "#363: the notches 7 x 4.5 (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through the wall across their whole width (2.46 deep from the top of the tube)",
     "FT-1T3 (new): the T3 bed's own rod, as MK-06a (ft_model: the rod stays on the \u00d840's center and each bed's leads are potted in its own rod), 10 wires; five notches under MK-25's lead grooves, at 84.4/120.8/180/239.2/275.6 deg from the set-screw dimple (MK-25's set screw comes from the plate's front face)"
    ],
    "finish": "304: deburr inside and out; polish OD as above; passivate optional",
@@ -15958,7 +15896,7 @@
      "n": 1,
      "kind": "plain",
      "size": "2.5",
-     "callout": "2.50 plain x 1.2 - set-screw dimple, one wall (the plate's M3 dog point at z 5)",
+     "callout": "2.50 plain x 1.2 - set-screw dimple, one wall (the plate's M3 dog point at z 5), at 0 deg",
      "axis": "-x",
      "pts": [
       [
@@ -15975,7 +15913,7 @@
      "up": "+X",
      "face": null,
      "outline": null,
-     "label": "turned 90 deg: set-screw dimple",
+     "label": "turned to the dimple: set-screw dimple",
      "hold": "5C collet indexer",
      "stock_note": "",
      "repeat": 1
@@ -16005,7 +15943,7 @@
    ],
    "notes": [],
    "changes": [
-    "v2: the 5 x 10 lead window becomes three 3 x 3.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
+    "v2: the 5 x 10 lead window becomes three 7 x 4.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
     "length 84.6 from ft_model's levels (rod_vis 76.61 + socket 8)",
     "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)",
     "FT-1T3 (new): the \u00d825 bed's own rod, as MK-06a (ft_model: the rod stays on the \u00d840's center and each bed's leads are potted in its own rod), 4 wires; no notches: MK-29c's heater and thermocouple sit over the socket, so their leads go straight down the rod"
@@ -17322,7 +17260,7 @@
     ]
    },
    "seal": false,
-   "pos": "part x = world y - -135.85; part y = world z - 351.7; part z 0 = the face on the head (world x -57.3), z 12 = the outer face (-x)",
+   "pos": "part x = world y - -135.85; part y = world z - 356.3; part z 0 = the face on the head (world x -57.1), z 12 = the outer face (-x)",
    "bbox": [
     -0.0,
     299.2,
@@ -17331,7 +17269,7 @@
     0.0,
     12.0
    ],
-   "volume_cm3": 326.54,
+   "volume_cm3": 327.43,
    "features": [
     {
      "kind": "bore",
@@ -17341,7 +17279,7 @@
      "r": 26.0,
      "xy": [
       75.97,
-      38.5
+      25.0
      ],
      "z_top": 12.0,
      "z_bot": 0,
@@ -17355,18 +17293,18 @@
      "tool": 33,
      "pts": [
       [
-       50.0,
+       40.0,
+       10.0,
+       12.0
+      ],
+      [
+       112.0,
        10.0,
        12.0
       ],
       [
        50.0,
        70.0,
-       12.0
-      ],
-      [
-       100.0,
-       10.0,
        12.0
       ],
       [
@@ -17389,18 +17327,18 @@
      "tool": 4,
      "pts": [
       [
-       50.0,
+       40.0,
+       10.0,
+       12.0
+      ],
+      [
+       112.0,
        10.0,
        12.0
       ],
       [
        50.0,
        70.0,
-       12.0
-      ],
-      [
-       100.0,
-       10.0,
        12.0
       ],
       [
@@ -17453,22 +17391,12 @@
      "pts": [
       [
        35.25,
-       45.0,
-       0.0
-      ],
-      [
-       35.25,
-       85.0,
+       82.0,
        0.0
       ],
       [
        120.85,
-       45.0,
-       0.0
-      ],
-      [
-       120.85,
-       85.0,
+       82.0,
        0.0
       ],
       [
@@ -17496,22 +17424,12 @@
      "pts": [
       [
        35.25,
-       45.0,
-       0.0
-      ],
-      [
-       35.25,
-       85.0,
+       82.0,
        0.0
       ],
       [
        120.85,
-       45.0,
-       0.0
-      ],
-      [
-       120.85,
-       85.0,
+       82.0,
        0.0
       ],
       [
@@ -17566,22 +17484,22 @@
      "n": 4,
      "kind": "cbore",
      "size": "M6",
-     "callout": "6.6 through, c'bore 11.0 x 6.6 (M6 SHCS) - M6 into the hurrySCAN's entrance face: PATTERN EST. (SCANLAB's drawing gives M6 screws and 6 h6 pins, no positions): drill to the drawing",
+     "callout": "6.6 through, c'bore 11.0 x 6.6 (M6 SHCS) - M6 into the hurrySCAN's entrance face: PATTERN EST. (SCANLAB's drawing gives M6 screws and 6 h6 pins, no positions; on this unit they sit under the input stack's base plate): drill to the drawing",
      "axis": "-z",
      "pts": [
       [
-       50.0,
+       40.0,
+       10.0,
+       12.0
+      ],
+      [
+       112.0,
        10.0,
        12.0
       ],
       [
        50.0,
        70.0,
-       12.0
-      ],
-      [
-       100.0,
-       10.0,
        12.0
       ],
       [
@@ -17623,30 +17541,20 @@
     },
     {
      "id": "C",
-     "n": 6,
+     "n": 4,
      "kind": "csk",
      "size": "M5",
-     "callout": "5.5 through, c'sink 90 deg to 11.4 (M5 flat head) - gussets MK-09e: flat heads flush on the head's side, put in before the head",
+     "callout": "5.5 through, c'sink 90 deg to 11.4 (M5 flat head) - gussets MK-09e (y 22.0: 2 each) and MK-09g (y -100.6, -15.0, the trapezoids over the input stack: 1 each, 82 up): flat heads flush on the head's side, put in before the head",
      "axis": "+z",
      "pts": [
       [
        35.25,
-       45.0,
-       0.0
-      ],
-      [
-       35.25,
-       85.0,
+       82.0,
        0.0
       ],
       [
        120.85,
-       45.0,
-       0.0
-      ],
-      [
-       120.85,
-       85.0,
+       82.0,
        0.0
       ],
       [
@@ -17743,13 +17651,15 @@
    "changes": [
     "v2: the head hangs by its entrance face from a 299 x 100 x 12 plate between both cross-beams (g3 frame), not on a 275 mm horizontal plate",
     "ft_model draws the plate 120 tall, up through the top flange (they overlap by 12 mm); here it stops under the flange, which bolts to its top edge (4 x M5). The FEA took them as one piece",
-    "added: turret opening 52 (model), 4 x M6 for the head (pattern est.), 4 x M5 for the angle brackets, 6 x M5 c'sinks for the gussets, 4 x M5 in the top edge"
+    "added: turret opening 52 (model), 4 x M6 for the head (pattern est.), 4 x M5 for the angle brackets, 4 x M5 c'sinks for the gussets, 4 x M5 in the top edge",
+    "#363/#364: the turret opening 13.5 lower (head_in_z 30, SCANLAB's drawing; it now opens through the bottom edge, as the model's), the lower M6 pair moved clear of it, one gusset screw (not two) at y -100.6 and -15, where the gussets stop above the input stack; pos follows the head's 4.6 mm rise",
+    "not here yet (the model's #348 cuts, MK-09 being #350's): the window for the head's DIGITAL_IN and POWER IN plugs (the gusset at y -15 overlaps its -y edge by 2.9 mm), and holes for the input stack's rail and base plate"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
    "buy": null,
    "outside": null,
-   "n_holes": 18,
+   "n_holes": 16,
    "start_volume_cm3": 431.95
   },
   {
@@ -17913,8 +17823,8 @@
    "blank": {
     "type": "box",
     "box": [
-     -133.3,
-     -53.3,
+     -133.15,
+     -53.15,
      -169.85,
      197.35,
      -0.35,
@@ -17922,10 +17832,10 @@
     ]
    },
    "seal": false,
-   "pos": "part (x, y) = world (x, y); part z 0 = underside, on the cross-beams' tops (world z 451.7)",
+   "pos": "part (x, y) = world (x, y); part z 0 = underside, on the cross-beams' tops (world z 456.3)",
    "bbox": [
-    -129.3,
-    -57.3,
+    -129.15,
+    -57.15,
     -165.85,
     193.35,
     0.0,
@@ -17941,22 +17851,22 @@
      "tool": 33,
      "pts": [
       [
-       -111.30000000000001,
+       -111.15,
        -150.85,
        12.0
       ],
       [
-       -111.30000000000001,
+       -111.15,
        178.35,
        12.0
       ],
       [
-       -87.30000000000001,
+       -87.15,
        -150.85,
        12.0
       ],
       [
-       -87.30000000000001,
+       -87.15,
        178.35,
        12.0
       ]
@@ -17975,22 +17885,22 @@
      "tool": 4,
      "pts": [
       [
-       -111.30000000000001,
+       -111.15,
        -150.85,
        12.0
       ],
       [
-       -111.30000000000001,
+       -111.15,
        178.35,
        12.0
       ],
       [
-       -87.30000000000001,
+       -87.15,
        -150.85,
        12.0
       ],
       [
-       -87.30000000000001,
+       -87.15,
        178.35,
        12.0
       ]
@@ -18005,22 +17915,22 @@
      "tool": 31,
      "pts": [
       [
-       -63.3,
+       -63.150000000000006,
        -95.85,
        12.0
       ],
       [
-       -63.3,
+       -63.150000000000006,
        -25.849999999999994,
        12.0
       ],
       [
-       -63.3,
+       -63.150000000000006,
        54.150000000000006,
        12.0
       ],
       [
-       -63.3,
+       -63.150000000000006,
        124.15,
        12.0
       ]
@@ -18039,22 +17949,22 @@
      "tool": 4,
      "pts": [
       [
-       -63.3,
+       -63.150000000000006,
        -95.85,
        12.0
       ],
       [
-       -63.3,
+       -63.150000000000006,
        -25.849999999999994,
        12.0
       ],
       [
-       -63.3,
+       -63.150000000000006,
        54.150000000000006,
        12.0
       ],
       [
-       -63.3,
+       -63.150000000000006,
        124.15,
        12.0
       ]
@@ -18069,32 +17979,32 @@
      "tool": 31,
      "pts": [
       [
-       -84.3,
+       -84.15,
        -100.6,
        12.0
       ],
       [
-       -84.3,
+       -84.15,
        -15.0,
        12.0
       ],
       [
-       -84.3,
+       -84.15,
        22.0,
        12.0
       ],
       [
-       -109.3,
+       -109.15,
        -100.6,
        12.0
       ],
       [
-       -109.3,
+       -109.15,
        -15.0,
        12.0
       ],
       [
-       -109.3,
+       -109.15,
        22.0,
        12.0
       ]
@@ -18113,32 +18023,32 @@
      "tool": 4,
      "pts": [
       [
-       -84.3,
+       -84.15,
        -100.6,
        12.0
       ],
       [
-       -84.3,
+       -84.15,
        -15.0,
        12.0
       ],
       [
-       -84.3,
+       -84.15,
        22.0,
        12.0
       ],
       [
-       -109.3,
+       -109.15,
        -100.6,
        12.0
       ],
       [
-       -109.3,
+       -109.15,
        -15.0,
        12.0
       ],
       [
-       -109.3,
+       -109.15,
        22.0,
        12.0
       ]
@@ -18156,22 +18066,22 @@
      "axis": "-z",
      "pts": [
       [
-       -111.3,
+       -111.15,
        -150.85,
        12.0
       ],
       [
-       -111.3,
+       -111.15,
        178.35,
        12.0
       ],
       [
-       -87.3,
+       -87.15,
        -150.85,
        12.0
       ],
       [
-       -87.3,
+       -87.15,
        178.35,
        12.0
       ]
@@ -18186,22 +18096,22 @@
      "axis": "-z",
      "pts": [
       [
-       -63.3,
+       -63.15,
        -95.85,
        12.0
       ],
       [
-       -63.3,
+       -63.15,
        -25.85,
        12.0
       ],
       [
-       -63.3,
+       -63.15,
        54.15,
        12.0
       ],
       [
-       -63.3,
+       -63.15,
        124.15,
        12.0
       ]
@@ -18212,36 +18122,36 @@
      "n": 6,
      "kind": "cbore",
      "size": "M5",
-     "callout": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - M5 x 20 into the gussets' top edges",
+     "callout": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - M5 x 20 into the gussets' top edges (MK-09e at y 22.0, MK-09g at y -100.6, -15.0: the same two holes, 15 and 40 out from the flange plate)",
      "axis": "-z",
      "pts": [
       [
-       -84.3,
+       -84.15,
        -100.6,
        12.0
       ],
       [
-       -84.3,
+       -84.15,
        -15.0,
        12.0
       ],
       [
-       -84.3,
+       -84.15,
        22.0,
        12.0
       ],
       [
-       -109.3,
+       -109.15,
        -100.6,
        12.0
       ],
       [
-       -109.3,
+       -109.15,
        -15.0,
        12.0
       ],
       [
-       -109.3,
+       -109.15,
        22.0,
        12.0
       ]
@@ -18284,7 +18194,8 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "new in v2 (g2/g3 frame, ft_model): a 72 x 359 x 12 flange on both beams' tops, bolted to the flange plate's top edge and the three gussets"
+    "new in v2 (g2/g3 frame, ft_model): a 72 x 359 x 12 flange on both beams' tops, bolted to the flange plate's top edge and the three gussets",
+    "not here (the model's #348 cuts, MK-09 being #350's): the slot over the head's POWER IN plug (y -12.9 to 12.1 since #364, 1 mm wider on +y) and the notch at the -x edge for the old adapter's sleeve. #363 moved MK-22b 35 mm further out (-x): its flange now stops 8.4 mm short of this edge. The slot would break into the counterbores of holes C at y -15 (their edge at y -10.3)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -18296,9 +18207,9 @@
   {
    "pid": "MK-09e",
    "mk": "MK-09",
-   "name": "Head-plate gussets (3)",
+   "name": "Head-plate gusset, full triangle (1)",
    "material": "6061-T651",
-   "qty": 3,
+   "qty": 1,
    "route": "CNC mill",
    "state": "S1",
    "stock": "5/16 in. 6061 plate (7.94), 63 x 108 each",
@@ -18310,12 +18221,12 @@
      4,
      -3.96875,
      3.96875,
-     -4,
+     -4.0,
      104.0
     ]
    },
    "seal": false,
-   "pos": "part x 0 = the flange plate's outer face (world x -69.3), x < 0 away from the head; z 0 = the plate's bottom edge; at world y -100.6, -15.0, 22.0",
+   "pos": "part x 0 = the flange plate's outer face (world x -69.2), x < 0 away from the head; z 0 = the plate's bottom edge (world z 356.3 in S1 to FT-1); at world y 22.0",
    "bbox": [
     -55.0,
     0.0,
@@ -18428,7 +18339,7 @@
       -4.26875
      ],
      "label": "flat up: outline of the triangle",
-     "hold": "screwed to a sacrificial plate, or three from one blank on tabs",
+     "hold": "screwed to a sacrificial plate, or all from one blank on tabs",
      "stock_note": "",
      "repeat": 1
     },
@@ -18458,7 +18369,8 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "new in v2 (g2/g3 frame): 55 x 100 triangles, 8 mm in ft_model, 5/16 in. (7.94) plate here; bolted to the flange plate and the top flange (the model fuses them)"
+    "new in v2 (g2/g3 frame): 55 x 100 triangles, 8 mm in ft_model, 5/16 in. (7.94) plate here; bolted to the flange plate and the top flange (the model fuses them)",
+    "#364: the one at y 22 (#348 moved it from 15, off the POWER IN plug) stays the full triangle; the two over the input stack are MK-09g now (was MK-09e, qty 3)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -18466,6 +18378,171 @@
    "outside": null,
    "n_holes": 4,
    "start_volume_cm3": 54.01
+  },
+  {
+   "pid": "MK-09g",
+   "mk": "MK-09",
+   "name": "Head-plate gussets over the input stack, trapezoids (2)",
+   "material": "6061-T651",
+   "qty": 2,
+   "route": "CNC mill",
+   "state": "S1",
+   "stock": "5/16 in. 6061 plate (7.94), 63 x 31 each",
+   "stock_pn": "5/16 in. 6061-T651 plate (PN not read)",
+   "blank": {
+    "type": "box",
+    "box": [
+     -59.0,
+     4,
+     -3.96875,
+     3.96875,
+     72.80000000000001,
+     104.0
+    ]
+   },
+   "seal": false,
+   "pos": "part x 0 = the flange plate's outer face (world x -69.2), x < 0 away from the head; z 0 = the plate's bottom edge (world z 356.3 in S1 to FT-1); at world y -100.6, -15.0",
+   "bbox": [
+    -55.0,
+    0.0,
+    -3.97,
+    3.97,
+    76.8,
+    100.0
+   ],
+   "volume_cm3": 8.44,
+   "features": [
+    {
+     "kind": "drill",
+     "hid": "A",
+     "axis": "-x",
+     "d": 4.2,
+     "tool": 28,
+     "pts": [
+      [
+       0.0,
+       0.0,
+       82.0
+      ]
+     ],
+     "depth": 12.0,
+     "through": false,
+     "size": "M5",
+     "hole_kind": "tap"
+    },
+    {
+     "kind": "drill",
+     "hid": "B",
+     "axis": "-z",
+     "d": 4.2,
+     "tool": 28,
+     "pts": [
+      [
+       -15.0,
+       0.0,
+       100.0
+      ],
+      [
+       -40.0,
+       0.0,
+       100.0
+      ]
+     ],
+     "depth": 12.0,
+     "through": false,
+     "size": "M5",
+     "hole_kind": "tap"
+    }
+   ],
+   "holes": [
+    {
+     "id": "A",
+     "n": 1,
+     "kind": "tap",
+     "size": "M5",
+     "callout": "M5 x 10 deep thread, tap drill 4.20 x 12.0 - from the flange plate (flat heads on the head side); the trapezoid's plate edge is 23.2 long (z 76.8-100), so one screw, 5.2 over its lower edge and clear of holes B's points (z 86.7)",
+     "axis": "-x",
+     "pts": [
+      [
+       0.0,
+       0.0,
+       82.0
+      ]
+     ]
+    },
+    {
+     "id": "B",
+     "n": 2,
+     "kind": "tap",
+     "size": "M5",
+     "callout": "M5 x 10 deep thread, tap drill 4.20 x 12.0 - from the top flange; 8 mm edge: tap straight",
+     "axis": "-z",
+     "pts": [
+      [
+       -15.0,
+       0.0,
+       100.0
+      ],
+      [
+       -40.0,
+       0.0,
+       100.0
+      ]
+     ]
+    }
+   ],
+   "setups": [
+    {
+     "name": "MK-09g_A",
+     "up": "+Y",
+     "face": [
+      2,
+      3.96875
+     ],
+     "outline": [
+      2,
+      -4.26875
+     ],
+     "label": "flat up: outline of the trapezoid",
+     "hold": "screwed to a sacrificial plate, or both from one blank on tabs",
+     "stock_note": "",
+     "repeat": 1
+    },
+    {
+     "name": "MK-09g_B",
+     "up": "+X",
+     "face": null,
+     "outline": null,
+     "label": "plate edge up (vise): 1 x M5",
+     "hold": "vise",
+     "stock_note": "",
+     "repeat": 1
+    },
+    {
+     "name": "MK-09g_C",
+     "up": "+Z",
+     "face": null,
+     "outline": null,
+     "label": "top edge up (vise): 2 x M5",
+     "hold": "vise",
+     "stock_note": "",
+     "repeat": 1
+    }
+   ],
+   "lathe": [],
+   "manual": [],
+   "tol": [],
+   "notes": [],
+   "changes": [
+    "new in v2 (g2/g3 frame): 55 x 100 triangles, 8 mm in ft_model, 5/16 in. (7.94) plate here; bolted to the flange plate and the top flange (the model fuses them)",
+    "#364 (new piece): ft_model's gussets at y -100.6 and -15 stop 2 mm above the input stack's input plate (they crossed its rail, input plate and turret), so the triangle's lower 76.8 mm is cut off: a trapezoid with a 23.2 mm plate edge and a 42.2 mm lower edge. One plate-edge screw at z 82 (MK-09a's holes C follow); MK-09's FEA to re-run"
+   ],
+   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
+   "sheet": null,
+   "buy": null,
+   "outside": null,
+   "n_holes": 3,
+   "start_volume_cm3": 15.6
   },
   {
    "pid": "MK-09f",
@@ -18489,7 +18566,7 @@
     ]
    },
    "seal": false,
-   "pos": "part x = world y - -135.85; part y = world z - 351.7; part z 0 = the face on the head's far side (world x 149.6)",
+   "pos": "part x = world y - -135.85; part y = world z - 356.3; part z 0 = the face on the head's far side (world x 149.8)",
    "bbox": [
     -0.0,
     299.2,
@@ -18508,22 +18585,22 @@
      "tool": 31,
      "pts": [
       [
-       35.94999999999999,
+       40.97,
        20.0,
        10.0
       ],
       [
-       35.94999999999999,
+       40.97,
        100.0,
        10.0
       ],
       [
-       145.95,
+       150.97,
        20.0,
        10.0
       ],
       [
-       145.95,
+       150.97,
        100.0,
        10.0
       ]
@@ -18542,22 +18619,22 @@
      "tool": 4,
      "pts": [
       [
-       35.94999999999999,
+       40.97,
        20.0,
        10.0
       ],
       [
-       35.94999999999999,
+       40.97,
        100.0,
        10.0
       ],
       [
-       145.95,
+       150.97,
        20.0,
        10.0
       ],
       [
-       145.95,
+       150.97,
        100.0,
        10.0
       ]
@@ -18608,22 +18685,22 @@
      "axis": "-z",
      "pts": [
       [
-       35.95,
+       40.97,
        20.0,
        10.0
       ],
       [
-       35.95,
+       40.97,
        100.0,
        10.0
       ],
       [
-       145.95,
+       150.97,
        20.0,
        10.0
       ],
       [
-       145.95,
+       150.97,
        100.0,
        10.0
       ]
@@ -22813,35 +22890,35 @@
   {
    "pid": "MK-22b",
    "mk": "MK-22",
-   "name": "Collimator adapter on the hurrySCAN's input plate: flange and slit sleeve",
+   "name": "Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve",
    "material": "6061-T6511",
    "qty": 1,
    "route": "CNC mill + saw slit",
    "state": "S1",
-   "stock": "6061 bar 2-1/2 x 2-1/2 in. (63.5 square) sawn 40 long",
-   "stock_pn": "6061 bar 2-1/2 x 2-1/2 in. (PN not read)",
+   "stock": "6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 mm flange (a 2-1/2 or 3 in. bar no longer covers it)",
+   "stock_pn": "6061 bar 3-1/2 x 3-1/2 in. (PN not read)",
    "blank": {
     "type": "box",
     "box": [
-     -31.75,
-     31.75,
-     -31.75,
-     31.75,
+     -44.45,
+     44.45,
+     -44.45,
+     44.45,
      -2.0,
      38.0
     ]
    },
    "seal": false,
-   "pos": "part z 0 = the input plate's top face (world z 437.2 in S1 to FT-1), +z = world +z; the bore's axis on the plate's \u00d835 port at world (-144.3, -59.9); part +x = world -x, +y = world -y",
+   "pos": "part z 0 = the input plate's top face (world z 431.1 in S1 to FT-1, 445.8 in FT-1V), +z = world +z; the bore's axis on the plate's \u00d848.7 port at world (-179.6, -59.9); part +x = world -x, +y = world -y",
    "bbox": [
-    -28.0,
-    29.0,
-    -28.0,
-    28.0,
+    -42.0,
+    42.0,
+    -42.0,
+    42.0,
     0.0,
     36.0
    ],
-   "volume_cm3": 45.51,
+   "volume_cm3": 76.87,
    "features": [
     {
      "kind": "bore",
@@ -22891,23 +22968,23 @@
      "tool": 29,
      "pts": [
       [
-       -22.0,
-       -22.0,
+       35.0,
+       0.0,
        8.0
       ],
       [
-       -22.0,
-       22.0,
+       -35.0,
+       0.0,
        8.0
       ],
       [
-       22.0,
-       -22.0,
+       0.0,
+       35.0,
        8.0
       ],
       [
-       22.0,
-       22.0,
+       0.0,
+       -35.0,
        8.0
       ]
      ],
@@ -22959,27 +23036,27 @@
      "n": 4,
      "kind": "clear",
      "size": "M4",
-     "callout": "4.5 M4 clearance through - M4 x 12 SHCS into the input plate's 4 tapped holes round the port: PATTERN EST. (44 mm square from listing photo 08): measure the plate before drilling",
+     "callout": "4.5 M4 clearance through - M4 x 12 SHCS into the input plate's 4 tapped holes round the port, on a \u00d870 circle on the flange's axes (measured +-0.5: ../cad/vendor/laser-optics/recon/hs25/bp.py; recon/mk22_holes.py checks the flange on them)",
      "axis": "-z",
      "pts": [
       [
-       -22.0,
-       -22.0,
+       35.0,
+       0.0,
        8.0
       ],
       [
-       -22.0,
-       22.0,
+       -35.0,
+       0.0,
        8.0
       ],
       [
-       22.0,
-       -22.0,
+       0.0,
+       35.0,
        8.0
       ],
       [
-       22.0,
-       22.0,
+       0.0,
+       -35.0,
        8.0
       ]
      ]
@@ -23064,20 +23141,23 @@
     ]
    ],
    "tol": [
-    "bore 27.10 +0.05/0 (the collimator's \u00d827 is an estimate: re-cut to its measured diameter + 0.10), square to the plate face within 0.05",
-    "plate face flat within 0.02 (it seats on the input plate and sets the collimator square to the beam)"
+    "bore 27.10 +0.05/0 (the collimator's \u00d827 is from photos: measure the collimator's diameter before boring and re-cut to it + 0.10), square to the plate face within 0.05",
+    "plate face flat within 0.02 (it seats on the input plate and sets the collimator square to the beam)",
+    "holes A on \u00d870.0 +-0.1, on the flange's axes (the taps were measured +-0.5: check them on the plate before drilling)"
    ],
-   "notes": [],
+   "notes": [
+    "the flange overhangs the input plate's edge on part +y (world -y) by 3.3 mm (the plate spans 38.7 / 42.3 mm either side of the port there); nothing of the stack is under the overhang"
+   ],
    "changes": [
-    "#348 (redrawn): v2's clamp block hung under the front cross-beam held the QBH collimator L2, which the laser doesn't need: its fiber ends in IPG's own collimator, which stands vertically on the input plate's \u00d835 port (listing photos 06 and 08). Now a flange on the plate's 4 x M4 and a slit sleeve",
-    "the 4 x M4 pattern (44 mm square) and the collimator's diameter are estimates from photos: measure both before cutting"
+    "#348 (redrawn): v2's clamp block hung under the front cross-beam held the QBH collimator L2, which the laser doesn't need: its fiber ends in IPG's own collimator, which stands vertically on the input plate's port (listing photos 06 and 08). Now a flange on the plate's 4 x M4 and a slit sleeve",
+    "#363: the 84 x 84 flange of lo_parts.collimator_adapter(), with its 4 x M4 on the \u00d870 circle on the flange's axes that #363 measured on the plate (was 56 x 56 on an estimated 44 mm square); the stock goes from a 2-1/2 in. square bar to 3-1/2 in.; the port moved with #363's three-photo fit of the input stack and the head's 4.6 mm rise (pos above). The collimator's diameter is still from photos: measure it before boring"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
    "buy": null,
    "outside": null,
    "n_holes": 6,
-   "start_volume_cm3": 161.29
+   "start_volume_cm3": 316.13
   },
   {
    "pid": "MK-24",
@@ -23637,7 +23717,7 @@
     -0.0,
     24.0
    ],
-   "volume_cm3": 127.45,
+   "volume_cm3": 125.15,
    "features": [
     {
      "kind": "bore",
@@ -23706,251 +23786,131 @@
     },
     {
      "kind": "custom_gcode",
-     "name": "lead groove 1, 3 x 2.5 deep, socket to the heater hole",
+     "name": "lead groove 1, 7 x 3.5 deep, socket to the heater hole",
      "axis": "+z",
-     "tool": 5,
+     "tool": 3,
      "late": true,
      "gcode": [
       "G0 Z2.000",
-      "G0 X-5.403 Y1.008",
-      "G1 Z-0.500 F102.9",
-      "G1 X-35.954 Y3.978 F205.7",
+      "G0 X-5.420 Y0.833",
+      "G1 Z-1.750 F462.9",
+      "G1 X-32.810 Y3.496 F925.8",
       "G0 Z2.000",
-      "G0 X-36.046 Y3.022",
-      "G1 Z-0.500 F102.9",
-      "G1 X-5.496 Y0.052 F205.7",
+      "G0 X-32.869 Y2.889",
+      "G1 Z-1.750 F462.9",
+      "G1 X-5.479 Y0.226 F925.8",
       "G0 Z2.000",
-      "G0 X-5.403 Y1.008",
-      "G1 Z-1.000 F102.9",
-      "G1 X-35.954 Y3.978 F205.7",
+      "G0 X-5.420 Y0.833",
+      "G1 Z-3.500 F462.9",
+      "G1 X-32.810 Y3.496 F925.8",
       "G0 Z2.000",
-      "G0 X-36.046 Y3.022",
-      "G1 Z-1.000 F102.9",
-      "G1 X-5.496 Y0.052 F205.7",
-      "G0 Z2.000",
-      "G0 X-5.403 Y1.008",
-      "G1 Z-1.500 F102.9",
-      "G1 X-35.954 Y3.978 F205.7",
-      "G0 Z2.000",
-      "G0 X-36.046 Y3.022",
-      "G1 Z-1.500 F102.9",
-      "G1 X-5.496 Y0.052 F205.7",
-      "G0 Z2.000",
-      "G0 X-5.403 Y1.008",
-      "G1 Z-2.000 F102.9",
-      "G1 X-35.954 Y3.978 F205.7",
-      "G0 Z2.000",
-      "G0 X-36.046 Y3.022",
-      "G1 Z-2.000 F102.9",
-      "G1 X-5.496 Y0.052 F205.7",
-      "G0 Z2.000",
-      "G0 X-5.403 Y1.008",
-      "G1 Z-2.500 F102.9",
-      "G1 X-35.954 Y3.978 F205.7",
-      "G0 Z2.000",
-      "G0 X-36.046 Y3.022",
-      "G1 Z-2.500 F102.9",
-      "G1 X-5.496 Y0.052 F205.7",
+      "G0 X-32.869 Y2.889",
+      "G1 Z-3.500 F462.9",
+      "G1 X-5.479 Y0.226 F925.8",
       "G0 Z5.000"
      ]
     },
     {
      "kind": "custom_gcode",
-     "name": "lead groove 2, 3 x 2.5 deep, socket to the heater hole",
+     "name": "lead groove 2, 7 x 3.5 deep, socket to the heater hole",
      "axis": "+z",
-     "tool": 5,
+     "tool": 3,
      "late": true,
      "gcode": [
       "G0 Z2.000",
-      "G0 X5.496 Y0.052",
-      "G1 Z-0.500 F102.9",
-      "G1 X36.046 Y3.022 F205.7",
+      "G0 X5.479 Y0.226",
+      "G1 Z-1.750 F462.9",
+      "G1 X32.869 Y2.889 F925.8",
       "G0 Z2.000",
-      "G0 X35.954 Y3.978",
-      "G1 Z-0.500 F102.9",
-      "G1 X5.403 Y1.008 F205.7",
+      "G0 X32.810 Y3.496",
+      "G1 Z-1.750 F462.9",
+      "G1 X5.420 Y0.833 F925.8",
       "G0 Z2.000",
-      "G0 X5.496 Y0.052",
-      "G1 Z-1.000 F102.9",
-      "G1 X36.046 Y3.022 F205.7",
+      "G0 X5.479 Y0.226",
+      "G1 Z-3.500 F462.9",
+      "G1 X32.869 Y2.889 F925.8",
       "G0 Z2.000",
-      "G0 X35.954 Y3.978",
-      "G1 Z-1.000 F102.9",
-      "G1 X5.403 Y1.008 F205.7",
-      "G0 Z2.000",
-      "G0 X5.496 Y0.052",
-      "G1 Z-1.500 F102.9",
-      "G1 X36.046 Y3.022 F205.7",
-      "G0 Z2.000",
-      "G0 X35.954 Y3.978",
-      "G1 Z-1.500 F102.9",
-      "G1 X5.403 Y1.008 F205.7",
-      "G0 Z2.000",
-      "G0 X5.496 Y0.052",
-      "G1 Z-2.000 F102.9",
-      "G1 X36.046 Y3.022 F205.7",
-      "G0 Z2.000",
-      "G0 X35.954 Y3.978",
-      "G1 Z-2.000 F102.9",
-      "G1 X5.403 Y1.008 F205.7",
-      "G0 Z2.000",
-      "G0 X5.496 Y0.052",
-      "G1 Z-2.500 F102.9",
-      "G1 X36.046 Y3.022 F205.7",
-      "G0 Z2.000",
-      "G0 X35.954 Y3.978",
-      "G1 Z-2.500 F102.9",
-      "G1 X5.403 Y1.008 F205.7",
+      "G0 X32.810 Y3.496",
+      "G1 Z-3.500 F462.9",
+      "G1 X5.420 Y0.833 F925.8",
       "G0 Z5.000"
      ]
     },
     {
      "kind": "custom_gcode",
-     "name": "lead groove 3, 3 x 2.5 deep, socket to the heater hole",
+     "name": "lead groove 3, 7 x 3.5 deep, socket to the heater hole",
      "axis": "+z",
-     "tool": 5,
+     "tool": 3,
      "late": true,
      "gcode": [
       "G0 Z2.000",
-      "G0 X-4.947 Y-2.395",
-      "G1 Z-0.500 F102.9",
-      "G1 X-36.246 Y-21.088 F205.7",
+      "G0 X-4.857 Y-2.545",
+      "G1 Z-1.750 F462.9",
+      "G1 X-33.431 Y-19.610 F925.8",
       "G0 Z2.000",
-      "G0 X-35.754 Y-21.912",
-      "G1 Z-0.500 F102.9",
-      "G1 X-4.454 Y-3.219 F205.7",
+      "G0 X-33.118 Y-20.134",
+      "G1 Z-1.750 F462.9",
+      "G1 X-4.544 Y-3.069 F925.8",
       "G0 Z2.000",
-      "G0 X-4.947 Y-2.395",
-      "G1 Z-1.000 F102.9",
-      "G1 X-36.246 Y-21.088 F205.7",
+      "G0 X-4.857 Y-2.545",
+      "G1 Z-3.500 F462.9",
+      "G1 X-33.431 Y-19.610 F925.8",
       "G0 Z2.000",
-      "G0 X-35.754 Y-21.912",
-      "G1 Z-1.000 F102.9",
-      "G1 X-4.454 Y-3.219 F205.7",
-      "G0 Z2.000",
-      "G0 X-4.947 Y-2.395",
-      "G1 Z-1.500 F102.9",
-      "G1 X-36.246 Y-21.088 F205.7",
-      "G0 Z2.000",
-      "G0 X-35.754 Y-21.912",
-      "G1 Z-1.500 F102.9",
-      "G1 X-4.454 Y-3.219 F205.7",
-      "G0 Z2.000",
-      "G0 X-4.947 Y-2.395",
-      "G1 Z-2.000 F102.9",
-      "G1 X-36.246 Y-21.088 F205.7",
-      "G0 Z2.000",
-      "G0 X-35.754 Y-21.912",
-      "G1 Z-2.000 F102.9",
-      "G1 X-4.454 Y-3.219 F205.7",
-      "G0 Z2.000",
-      "G0 X-4.947 Y-2.395",
-      "G1 Z-2.500 F102.9",
-      "G1 X-36.246 Y-21.088 F205.7",
-      "G0 Z2.000",
-      "G0 X-35.754 Y-21.912",
-      "G1 Z-2.500 F102.9",
-      "G1 X-4.454 Y-3.219 F205.7",
+      "G0 X-33.118 Y-20.134",
+      "G1 Z-3.500 F462.9",
+      "G1 X-4.544 Y-3.069 F925.8",
       "G0 Z5.000"
      ]
     },
     {
      "kind": "custom_gcode",
-     "name": "lead groove 4, 3 x 2.5 deep, socket to the heater hole",
+     "name": "lead groove 4, 7 x 3.5 deep, socket to the heater hole",
      "axis": "+z",
-     "tool": 5,
+     "tool": 3,
      "late": true,
      "gcode": [
       "G0 Z2.000",
-      "G0 X4.454 Y-3.219",
-      "G1 Z-0.500 F102.9",
-      "G1 X35.754 Y-21.912 F205.7",
+      "G0 X4.544 Y-3.069",
+      "G1 Z-1.750 F462.9",
+      "G1 X33.118 Y-20.134 F925.8",
       "G0 Z2.000",
-      "G0 X36.246 Y-21.088",
-      "G1 Z-0.500 F102.9",
-      "G1 X4.947 Y-2.395 F205.7",
+      "G0 X33.431 Y-19.610",
+      "G1 Z-1.750 F462.9",
+      "G1 X4.857 Y-2.545 F925.8",
       "G0 Z2.000",
-      "G0 X4.454 Y-3.219",
-      "G1 Z-1.000 F102.9",
-      "G1 X35.754 Y-21.912 F205.7",
+      "G0 X4.544 Y-3.069",
+      "G1 Z-3.500 F462.9",
+      "G1 X33.118 Y-20.134 F925.8",
       "G0 Z2.000",
-      "G0 X36.246 Y-21.088",
-      "G1 Z-1.000 F102.9",
-      "G1 X4.947 Y-2.395 F205.7",
-      "G0 Z2.000",
-      "G0 X4.454 Y-3.219",
-      "G1 Z-1.500 F102.9",
-      "G1 X35.754 Y-21.912 F205.7",
-      "G0 Z2.000",
-      "G0 X36.246 Y-21.088",
-      "G1 Z-1.500 F102.9",
-      "G1 X4.947 Y-2.395 F205.7",
-      "G0 Z2.000",
-      "G0 X4.454 Y-3.219",
-      "G1 Z-2.000 F102.9",
-      "G1 X35.754 Y-21.912 F205.7",
-      "G0 Z2.000",
-      "G0 X36.246 Y-21.088",
-      "G1 Z-2.000 F102.9",
-      "G1 X4.947 Y-2.395 F205.7",
-      "G0 Z2.000",
-      "G0 X4.454 Y-3.219",
-      "G1 Z-2.500 F102.9",
-      "G1 X35.754 Y-21.912 F205.7",
-      "G0 Z2.000",
-      "G0 X36.246 Y-21.088",
-      "G1 Z-2.500 F102.9",
-      "G1 X4.947 Y-2.395 F205.7",
+      "G0 X33.431 Y-19.610",
+      "G1 Z-3.500 F462.9",
+      "G1 X4.857 Y-2.545 F925.8",
       "G0 Z5.000"
      ]
     },
     {
      "kind": "custom_gcode",
-     "name": "lead groove 5, 3 x 2.5 deep, socket to the thermocouple hole",
+     "name": "lead groove 5, 7 x 3.5 deep, socket to the thermocouple hole",
      "axis": "+z",
-     "tool": 5,
+     "tool": 3,
      "late": true,
      "gcode": [
       "G0 Z2.000",
-      "G0 X-0.480 Y-5.475",
-      "G1 Z-0.500 F102.9",
-      "G1 X-0.480 Y-21.500 F205.7",
+      "G0 X-0.305 Y-5.475",
+      "G1 Z-1.750 F462.9",
+      "G1 X-0.305 Y-18.325 F925.8",
       "G0 Z2.000",
-      "G0 X0.480 Y-21.500",
-      "G1 Z-0.500 F102.9",
-      "G1 X0.480 Y-5.475 F205.7",
+      "G0 X0.305 Y-18.325",
+      "G1 Z-1.750 F462.9",
+      "G1 X0.305 Y-5.475 F925.8",
       "G0 Z2.000",
-      "G0 X-0.480 Y-5.475",
-      "G1 Z-1.000 F102.9",
-      "G1 X-0.480 Y-21.500 F205.7",
+      "G0 X-0.305 Y-5.475",
+      "G1 Z-3.500 F462.9",
+      "G1 X-0.305 Y-18.325 F925.8",
       "G0 Z2.000",
-      "G0 X0.480 Y-21.500",
-      "G1 Z-1.000 F102.9",
-      "G1 X0.480 Y-5.475 F205.7",
-      "G0 Z2.000",
-      "G0 X-0.480 Y-5.475",
-      "G1 Z-1.500 F102.9",
-      "G1 X-0.480 Y-21.500 F205.7",
-      "G0 Z2.000",
-      "G0 X0.480 Y-21.500",
-      "G1 Z-1.500 F102.9",
-      "G1 X0.480 Y-5.475 F205.7",
-      "G0 Z2.000",
-      "G0 X-0.480 Y-5.475",
-      "G1 Z-2.000 F102.9",
-      "G1 X-0.480 Y-21.500 F205.7",
-      "G0 Z2.000",
-      "G0 X0.480 Y-21.500",
-      "G1 Z-2.000 F102.9",
-      "G1 X0.480 Y-5.475 F205.7",
-      "G0 Z2.000",
-      "G0 X-0.480 Y-5.475",
-      "G1 Z-2.500 F102.9",
-      "G1 X-0.480 Y-21.500 F205.7",
-      "G0 Z2.000",
-      "G0 X0.480 Y-21.500",
-      "G1 Z-2.500 F102.9",
-      "G1 X0.480 Y-5.475 F205.7",
+      "G0 X0.305 Y-18.325",
+      "G1 Z-3.500 F462.9",
+      "G1 X0.305 Y-5.475 F925.8",
       "G0 Z5.000"
      ]
     },

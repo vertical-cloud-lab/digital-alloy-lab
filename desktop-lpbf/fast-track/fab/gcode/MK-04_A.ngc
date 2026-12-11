@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-11-28 10:33:04.783722)
+(Output Time:2026-12-11 15:12:14.385848)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -54,165 +54,93 @@ G0 Z5.000
 (finish operation: Drill 2 x 6.10 6.1, z 0.00 to -22.83)
 (Coolant Off:Flood)
 M9
-(begin operation: TC5_Job_MK_04_A)
+(begin operation: TC3_Job_MK_04_A)
 (machine units: mm/min)
-(TC5_Job_MK_04_A) 
+(TC3_Job_MK_04_A) 
 M5
-M6 T5 
-G43 H5 
+M6 T3 
+G43 H3 
 M3 S8100 
-(finish operation: TC5_Job_MK_04_A)
-(begin operation: lead groove 1, 3 x 2.5 deep, socket to the heater hole)
+(finish operation: TC3_Job_MK_04_A)
+(begin operation: lead groove 1, 7 x 3.5 deep, socket to the heater hole)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(lead groove 1, 3 x 2.5 deep, socket to the heater hole) 
+(lead groove 1, 7 x 3.5 deep, socket to the heater hole) 
 (Begin Custom) 
 G0 Z2.000 
-G0 X4.501 Y-3.153 
-G1 Z-0.500 F102.900 
-G1 X9.719 Y-6.166 F205.698 
+G0 X4.589 Y-3.002 
+G1 Z-1.750 F462.900 
+G1 X7.057 Y-4.427 F925.800 
 G0 Z2.000 
-G0 X10.199 Y-5.334 
-G1 Z-0.500 F102.900 
-G1 X4.981 Y-2.322 F205.698 
+G0 X7.362 Y-3.898 
+G1 Z-1.750 F462.900 
+G1 X4.894 Y-2.473 F925.800 
 G0 Z2.000 
-G0 X4.501 Y-3.153 
-G1 Z-1.000 F102.900 
-G1 X9.719 Y-6.166 F205.698 
+G0 X4.589 Y-3.002 
+G1 Z-3.500 F462.900 
+G1 X7.057 Y-4.427 F925.800 
 G0 Z2.000 
-G0 X10.199 Y-5.334 
-G1 Z-1.000 F102.900 
-G1 X4.981 Y-2.322 F205.698 
-G0 Z2.000 
-G0 X4.501 Y-3.153 
-G1 Z-1.500 F102.900 
-G1 X9.719 Y-6.166 F205.698 
-G0 Z2.000 
-G0 X10.199 Y-5.334 
-G1 Z-1.500 F102.900 
-G1 X4.981 Y-2.322 F205.698 
-G0 Z2.000 
-G0 X4.501 Y-3.153 
-G1 Z-2.000 F102.900 
-G1 X9.719 Y-6.166 F205.698 
-G0 Z2.000 
-G0 X10.199 Y-5.334 
-G1 Z-2.000 F102.900 
-G1 X4.981 Y-2.322 F205.698 
-G0 Z2.000 
-G0 X4.501 Y-3.153 
-G1 Z-2.500 F102.900 
-G1 X9.719 Y-6.166 F205.698 
-G0 Z2.000 
-G0 X10.199 Y-5.334 
-G1 Z-2.500 F102.900 
-G1 X4.981 Y-2.322 F205.698 
+G0 X7.362 Y-3.898 
+G1 Z-3.500 F462.900 
+G1 X4.894 Y-2.473 F925.800 
 G0 Z5.000 
 (End Custom) 
-(finish operation: lead groove 1, 3 x 2.5 deep, socket to the heater hole)
+(finish operation: lead groove 1, 7 x 3.5 deep, socket to the heater hole)
 (Coolant Off:Flood)
 M9
-(begin operation: lead groove 2, 3 x 2.5 deep, socket to the heater hole)
+(begin operation: lead groove 2, 7 x 3.5 deep, socket to the heater hole)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(lead groove 2, 3 x 2.5 deep, socket to the heater hole) 
+(lead groove 2, 7 x 3.5 deep, socket to the heater hole) 
 (Begin Custom) 
 G0 Z2.000 
-G0 X-4.981 Y-2.322 
-G1 Z-0.500 F102.900 
-G1 X-10.199 Y-5.334 F205.698 
+G0 X-4.894 Y-2.473 
+G1 Z-1.750 F462.900 
+G1 X-7.362 Y-3.898 F925.800 
 G0 Z2.000 
-G0 X-9.719 Y-6.166 
-G1 Z-0.500 F102.900 
-G1 X-4.501 Y-3.153 F205.698 
+G0 X-7.057 Y-4.427 
+G1 Z-1.750 F462.900 
+G1 X-4.589 Y-3.002 F925.800 
 G0 Z2.000 
-G0 X-4.981 Y-2.322 
-G1 Z-1.000 F102.900 
-G1 X-10.199 Y-5.334 F205.698 
+G0 X-4.894 Y-2.473 
+G1 Z-3.500 F462.900 
+G1 X-7.362 Y-3.898 F925.800 
 G0 Z2.000 
-G0 X-9.719 Y-6.166 
-G1 Z-1.000 F102.900 
-G1 X-4.501 Y-3.153 F205.698 
-G0 Z2.000 
-G0 X-4.981 Y-2.322 
-G1 Z-1.500 F102.900 
-G1 X-10.199 Y-5.334 F205.698 
-G0 Z2.000 
-G0 X-9.719 Y-6.166 
-G1 Z-1.500 F102.900 
-G1 X-4.501 Y-3.153 F205.698 
-G0 Z2.000 
-G0 X-4.981 Y-2.322 
-G1 Z-2.000 F102.900 
-G1 X-10.199 Y-5.334 F205.698 
-G0 Z2.000 
-G0 X-9.719 Y-6.166 
-G1 Z-2.000 F102.900 
-G1 X-4.501 Y-3.153 F205.698 
-G0 Z2.000 
-G0 X-4.981 Y-2.322 
-G1 Z-2.500 F102.900 
-G1 X-10.199 Y-5.334 F205.698 
-G0 Z2.000 
-G0 X-9.719 Y-6.166 
-G1 Z-2.500 F102.900 
-G1 X-4.501 Y-3.153 F205.698 
+G0 X-7.057 Y-4.427 
+G1 Z-3.500 F462.900 
+G1 X-4.589 Y-3.002 F925.800 
 G0 Z5.000 
 (End Custom) 
-(finish operation: lead groove 2, 3 x 2.5 deep, socket to the heater hole)
+(finish operation: lead groove 2, 7 x 3.5 deep, socket to the heater hole)
 (Coolant Off:Flood)
 M9
-(begin operation: lead groove 3, 3 x 2.5 deep, socket to the thermocouple hole)
+(begin operation: lead groove 3, 7 x 3.5 deep, socket to the thermocouple hole)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(lead groove 3, 3 x 2.5 deep, socket to the thermocouple hole) 
+(lead groove 3, 7 x 3.5 deep, socket to the thermocouple hole) 
 (Begin Custom) 
 G0 Z2.000 
-G0 X0.480 Y5.475 
-G1 Z-0.500 F102.900 
-G1 X0.480 Y11.500 F205.698 
+G0 X0.305 Y5.475 
+G1 Z-1.750 F462.900 
+G1 X0.305 Y8.325 F925.800 
 G0 Z2.000 
-G0 X-0.480 Y11.500 
-G1 Z-0.500 F102.900 
-G1 X-0.480 Y5.475 F205.698 
+G0 X-0.305 Y8.325 
+G1 Z-1.750 F462.900 
+G1 X-0.305 Y5.475 F925.800 
 G0 Z2.000 
-G0 X0.480 Y5.475 
-G1 Z-1.000 F102.900 
-G1 X0.480 Y11.500 F205.698 
+G0 X0.305 Y5.475 
+G1 Z-3.500 F462.900 
+G1 X0.305 Y8.325 F925.800 
 G0 Z2.000 
-G0 X-0.480 Y11.500 
-G1 Z-1.000 F102.900 
-G1 X-0.480 Y5.475 F205.698 
-G0 Z2.000 
-G0 X0.480 Y5.475 
-G1 Z-1.500 F102.900 
-G1 X0.480 Y11.500 F205.698 
-G0 Z2.000 
-G0 X-0.480 Y11.500 
-G1 Z-1.500 F102.900 
-G1 X-0.480 Y5.475 F205.698 
-G0 Z2.000 
-G0 X0.480 Y5.475 
-G1 Z-2.000 F102.900 
-G1 X0.480 Y11.500 F205.698 
-G0 Z2.000 
-G0 X-0.480 Y11.500 
-G1 Z-2.000 F102.900 
-G1 X-0.480 Y5.475 F205.698 
-G0 Z2.000 
-G0 X0.480 Y5.475 
-G1 Z-2.500 F102.900 
-G1 X0.480 Y11.500 F205.698 
-G0 Z2.000 
-G0 X-0.480 Y11.500 
-G1 Z-2.500 F102.900 
-G1 X-0.480 Y5.475 F205.698 
+G0 X-0.305 Y8.325 
+G1 Z-3.500 F462.900 
+G1 X-0.305 Y5.475 F925.800 
 G0 Z5.000 
 (End Custom) 
-(finish operation: lead groove 3, 3 x 2.5 deep, socket to the thermocouple hole)
+(finish operation: lead groove 3, 7 x 3.5 deep, socket to the thermocouple hole)
 (Coolant Off:Flood)
 M9
 (begin postamble)

@@ -312,19 +312,25 @@ def raster_gcode(region, z_top, z_floor, tool, step=0.6, stepover=0.4):
     return lines
 
 
-def groove_gcode(p0, p1, w, z_top, z_floor, tool, step=0.5):
-    """a straight slot of width w from p0 to p1 (setup XY), cut with a smaller end mill in two offset passes per
-    step-down; G-code lines in the setup frame (tool loaded)"""
+def groove_gcode(p0, p1, w, z_top, z_floor, tool, step=0.5, end_in=False):
+    """a straight slot of width w from p0 to p1 (setup XY), cut with a smaller end mill in offset passes per step-down
+    (two up to 2 tool diameters; #363: more, at most 0.75 D apart, for the 7.0 mm lead grooves, where two left the
+    middle 3 mm); end_in: each pass stops D/2 short of p1, so the tool stays inside a slot that ends at p1 (its far
+    corners then R D/2: lead_groove_solid()). G-code lines in the setup frame (tool loaded)"""
     d = T.TOOLS[tool]["d"]
     f = T.feed_mm_min(tool)
     dx, dy = p1[0] - p0[0], p1[1] - p0[1]
     n = math.hypot(dx, dy)
     nx, ny = -dy / n, dx / n
+    if end_in:
+        p1 = (p1[0] - dx / n * d / 2, p1[1] - dy / n * d / 2)
     off = max(0.0, (w - d) / 2 - 0.02)
+    k_ = max(2, math.ceil(2 * off / (0.75 * d)) + 1) if off > 0 else 1
+    offs = [-off + 2 * off * i / (k_ - 1) for i in range(k_)] if k_ > 1 else [0.0]
     lines, z = [], z_top
     while z > z_floor + 1e-6:
         z = max(z - step, z_floor)
-        for k, o in enumerate((-off, off) if off > 0 else (0.0,)):
+        for k, o in enumerate(offs):
             a = (p0[0] + nx * o, p0[1] + ny * o)
             b = (p1[0] + nx * o, p1[1] + ny * o)
             if k % 2:
@@ -333,6 +339,14 @@ def groove_gcode(p0, p1, w, z_top, z_floor, tool, step=0.5):
                       "G1 X%.3f Y%.3f F%.1f" % (b[0], b[1], f)]
     lines.append("G0 Z%.3f" % (z_top + 5.0))
     return lines
+
+
+def lead_groove_solid(r0, r1, w, depth, tool=5):
+    """a lead groove along +x from r0 to r1 (the hole's center), w wide, depth up from z 0 (and 1 below), its far
+    corners R D/2 as groove_gcode(end_in=True) leaves them with the tool's D"""
+    d = T.TOOLS[tool]["d"]
+    g = cq.Workplane("XY").box(r1 - r0, w, depth + 1.0, centered=False).translate(V(r0, -w / 2, -1.0))
+    return g.edges("|Z and >X").fillet(d / 2 - 0.01).val()
 
 
 def blank_box(x0, x1, y0, y1, z0, z1):
@@ -664,6 +678,12 @@ def mk02_holder():
                     "in the cube ft_model hangs the holder 2.1 mm lower under the drop tube (MK-02f): the drop tube is "
                     "made 2.1 mm shorter so round 3's 11.0 cover fits",
                     "FT-1T3: the cube's alone (FT-1V); the box's holder is the Ø120 one for the Ø101.6 slide (MK-02d/e)"]
+    if hc > 12.7 - 0.3:
+        pcc.notes += ["NOT RESOLVED (#363): this cover's height is taken from the box's roof (L_BOX), which ft_model now "
+                      "puts on the door's inner face (#350: Saginaw's STEP), so it is %.1f tall: more than the 1/2 in. "
+                      "plate here, and the M4 x 20 no longer reach MK-02f. Whether the cube's cover (under the drop "
+                      "tube) should change at all needs a decision; the program and the hours are still for the 11.0 mm "
+                      "cover" % hc]
     return [pcb, pcc]
 
 
@@ -821,6 +841,12 @@ def mk02_box():
     pcc.changes += ["FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the "
                     "cover is %.1f tall; Ø120 and Ø%.0f as the base" % (hc, 2 * cs_ri)]
     pcc.changes += ["#348: 0.1 taller (%.1f), as the base's top drops 0.1 with the 1.0 mm slide's pocket" % hc]
+    if hc > 12.7 - 0.3:
+        pcc.notes += ["NOT RESOLVED (#363): ft_model now puts the box's roof on the door's inner face (L['roof_in'], "
+                      "#350: Saginaw's STEP), so the cover reaching the clamp ring is %.1f tall: more than the 1/2 in. "
+                      "plate here, and the M4 x 25 no longer reach MK-02c. Thicker stock (1-1/4 in.) and longer screws, "
+                      "or a shorter cover with a spacer, need a decision; the program and the hours are still for the "
+                      "10.9 mm cover" % hc]
     out.append(pcc)
     return out
 
@@ -900,6 +926,8 @@ def mk03():
 # MK-04 heater plate, MK-05 substrates
 # ====================================================================================================================
 SOCKET_D = 12.95
+LG_TOOL = 3             # #363: the 7.0 mm lead grooves (MK-04, MK-25) with the 1/4 in. end mill, their far corners R3.2
+MK04_SCREW_A = 90.0     # MK-04's set screw, deg in the plate frame (grooves at 30, 150, 270): the rods' dimple angle
 
 
 def mk04():
@@ -927,20 +955,24 @@ def mk04():
     pc.hole("B", "plain", "2.0", [(*polar(r, 270.0), 0.0)], axis="+z", depth=hdep,
             note="plate thermocouple, 1/16 in. sheath (model 1.6; 10 x D: parabolic drill)")
     # lead grooves in the underside, each hole to the socket (ft_model lead_groove): cut after the holes, in the bottom-up
-    # setup (setup frame = (x, -y, -z)); the 2 mm cutter in two passes for the 3 mm width
+    # setup (setup frame = (x, -y, -z)); #363: the 7.0 mm width with the 1/4 in. cutter (T3) in two passes, 1.75 a step
+    # (the 2 mm cutter took two passes for the 3 mm width)
     for k, a in enumerate((30.0, 150.0, 270.0)):
         p0 = polar(SOCKET_D / 2 - 1.0, a)
         p1 = polar(r, a)
-        g = box(SOCKET_D / 2 - 1.5, r, -gw / 2, gw / 2, -1, gd)
+        g = lead_groove_solid(SOCKET_D / 2 - 1.5, r, gw, gd, tool=LG_TOOL)
         pc.cut(g.rotate(V(0, 0, 0), V(0, 0, 1), a))
         pc.features.append(dict(kind="custom_gcode", name="lead groove %d, %.0f x %.1f deep, socket to the %s hole"
-                                % (k + 1, gw, gd, "heater" if k < 2 else "thermocouple"), axis="+z", tool=5, late=True,
-                                gcode=groove_gcode((p0[0], -p0[1]), (p1[0], -p1[1]), gw, 0.0, -gd, 5)))
+                                % (k + 1, gw, gd, "heater" if k < 2 else "thermocouple"), axis="+z", tool=LG_TOOL,
+                                late=True, gcode=groove_gcode((p0[0], -p0[1]), (p1[0], -p1[1]), gw, 0.0, -gd, LG_TOOL,
+                                                              step=gd / 2, end_in=True)))
     pc.hole("C", "tap", "M2", [(*polar(17.1, 90 + 120 * k), H) for k in range(3)], depth=3.5, thread="3.0",
             note="substrate screws; 0.5 mm above the rope groove: do not deepen")
-    pc.hole("D", "tap", "M3", [(D / 2, 0.0, 5.0)], axis="-x", depth=13.0, thread="9 (set screw M3 x 8 dog point, sunk "
-                                                                                    "1 mm below the OD)",
-            note="holds the rod: the dog point enters a 2.5 hole in the rod")
+    # the set screw at 90 deg, between the heater grooves (30, 150): at 0 deg the 7.0 x 3.5 grooves (6bffdcbe) left 0.25
+    # mm between its drill and the 30 deg groove; here 2.2
+    pc.hole("D", "tap", "M3", [(*polar(D / 2, MK04_SCREW_A), 5.0)], axis="-y", depth=13.0,
+            thread="9 (set screw M3 x 8 dog point, sunk 1 mm below the OD)",
+            note="holds the rod: the dog point enters a 2.5 hole in the rod; at 90 deg, between the heater holes' grooves")
     pc.lathe_op("face, turn 39.80 x 26 (from 44.45)", face_min(44.45) + turn_min(44.45, D, 26))
     pc.lathe_op("rope groove 3 x 3 (3 mm grooving tool)", 1.2 * 3 / (0.05 * 1000) * 3)
     pc.lathe_op("drill 12 + bore the rod socket 12.95 x 8", drill_min(12.0, 10) + turn_min(12.0, SOCKET_D, 8))
@@ -948,7 +980,7 @@ def mk04():
     pc.setup("-Z", label="bottom up in a 5C collet block: heater and thermocouple holes, three lead grooves",
              hold="5C collet block")
     pc.setup("+Z", label="top up in the collet block: 3 x M2", hold="5C collet block")
-    pc.setup("+X", label="collet block on its side: radial M3 set-screw hole", hold="5C collet block, side")
+    pc.setup("+Y", label="collet block on its side: radial M3 set-screw hole (at 90 deg)", hold="5C collet block, side")
     pc.tol += ["OD 39.80 0/-0.025 (with the 40.000-40.025 bore: 0.200-0.250 mm diametral clearance)",
                "top face flatness 0.02, Ra 1.6; parallel to the bottom within 0.03; length %.2f +-0.05" % H,
                "rod socket 12.95 +0.05/0 x 8.0", "heater holes %.2f +0.05/0" % hd]
@@ -956,7 +988,10 @@ def mk04():
                    "1/4 in.); three %g x %g lead grooves in the underside from the holes to the socket (ft_model)"
                    % (H, hd, hdep, P["heater_d"], P["heater_l"], r, gw, gd),
                    "kept from v1: rod socket 12.95 (model 12.8) with an M3 dog-point set screw, now at z 5 (clear of "
-                   "the grooves); thermocouple hole 2.0 (model 1.6); 3 x M2 x 3 for the substrate"]
+                   "the grooves); thermocouple hole 2.0 (model 1.6); 3 x M2 x 3 for the substrate",
+                   "#363: the lead grooves 7.0 x 3.5 (were 3.0 x 2.5: a KT-CP0013's two Ø3.08 sleeved leads side by "
+                   "side). At 0 deg the set screw's drill came within 0.25 mm of the 30 deg groove, so it moves to 90 "
+                   "deg, between the two heater grooves (2.2 mm); the rods' notches are re-indexed from its dimple"]
     pc.finish = "6061 as machined; top face Ra 1.6"
     return pc
 
@@ -991,12 +1026,15 @@ def rod_length(L):
 
 # FT-1T3: each bed has its own plate-and-rod (the plate's leads are potted in the rod), so the box has three rods: the
 # Ø40's (MK-06a, 3 notches, 6 wires), the T3's (MK-06c: a notch under each of MK-25's five lead grooves, 10 wires) and
-# the Ø25's (MK-06d: its heater and thermocouple sit on the axis over the socket, so no notches; 4 wires). Notch angles
-# in the rod's frame: the set-screw dimple at 0 deg, as each plate's set screw.
-ROD_BED = {"d40": dict(notch_a=(270.0, 30.0, 150.0), wires=6),
+# the Ø25's (MK-06d: its heater and thermocouple sit on the axis over the socket, so no notches; 4 wires). Notch and
+# dimple angles in the rod's frame (dimple_a: where the plate's set screw is). The Ø40's rod is in the plate's frame
+# (#363: MK-04's set screw, so the dimple, at 90 deg; the notches under the grooves at 270/30/150, as mp_model swaps it
+# in unturned); the T3's and Ø25's keep the dimple at 0 deg.
+ROD_BED = {"d40": dict(notch_a=(270.0, 30.0, 150.0), dimple_a=MK04_SCREW_A, wires=6),
            "t3": dict(notch_a=tuple(sorted(round((math.degrees(math.atan2(T3["c"][1] + b, a)) - 270.0) % 360.0, 1)
-                                           for a, b in tuple(T3["hp_heaters"]) + (T3["hp_tc"],))), wires=10),
-           "d25": dict(notch_a=(), wires=4)}
+                                           for a, b in tuple(T3["hp_heaters"]) + (T3["hp_tc"],))), dimple_a=0.0,
+                      wires=10),
+           "d25": dict(notch_a=(), dimple_a=0.0, wires=4)}
 
 
 def mk06(which, bed="d40"):
@@ -1020,21 +1058,28 @@ def mk06(which, bed="d40"):
     pc.pre = turned
     pc.solid = turned
     gw, gd = P["lead_groove"]
+    da = rb["dimple_a"]
+    rel = "/".join("%g" % ((a - da) % 360.0) for a in rb["notch_a"])     # each notch from the dimple, as indexed
     z0, z1 = ln - P["socket"] - 1.0, ln - P["socket"] + gd        # at the socket mouth, under the plate's lead grooves
-    nb = box(-gw / 2, gw / 2, -ro - 1, -ri + 0.3, z0, z1)              # a notch at 270 deg (-y)
+    # #363: through the wall across the notch's whole width (the bore's wall at x = gw/2 lies sqrt(ri^2 - (gw/2)^2) off
+    # the axis: 4.19 for the 7.0 notch; -ri + 0.3 reached it only for |x| < 1.8)
+    y_in = math.sqrt(ri ** 2 - (gw / 2) ** 2) - 0.3
+    nb = box(-gw / 2, gw / 2, -ro - 1, -y_in, z0, z1)                 # a notch at 270 deg (-y)
     notches = [nb.rotate(V(0, 0, 0), V(0, 0, 1), a - 270.0) for a in rb["notch_a"]]
     if notches:
         # the CAM model and the voxel check carry one notch at 270 deg; the indexer sets each angle
         pc.cut(nb)
-        pc.features.append(dict(kind="custom_slot", name="lead notch %.0f x %.1f through one wall (x%d: index to %s deg)"
-                                % (gw, z1 - z0, len(notches), "/".join("%g" % a for a in rb["notch_a"])), axis="+y",
-                                tool=8, center=[0.0, -ro, (z0 + z1) / 2], size=[gw, z1 - z0],
-                                depth=P["rod_wall"] + 0.6))
-    pc.hole("A", "plain", "2.5", [(ro, 0.0, ln - P["socket"] + 5.0)], axis="-x", depth=P["rod_wall"] + 0.3,
-            note="set-screw dimple, one wall (the plate's M3 dog point at z 5)", tool=T.drill_tool(2.5))
+        pc.features.append(dict(kind="custom_slot", name="lead notch %.0f x %.1f through one wall (x%d: index to %s deg "
+                                "from the dimple)" % (gw, z1 - z0, len(notches), rel), axis="+y",
+                                tool=8, center=[0.0, -ro, (z0 + z1) / 2], size=[gw, z1 - z0], depth=ro - y_in))
+    dp = (ro * math.cos(math.radians(da)), ro * math.sin(math.radians(da)), ln - P["socket"] + 5.0)
+    d_ax = {0.0: "-x", 90.0: "-y"}[da]
+    pc.hole("A", "plain", "2.5", [dp], axis=d_ax, depth=P["rod_wall"] + 0.3,
+            note="set-screw dimple, one wall (the plate's M3 dog point at z 5), at %g deg" % da, tool=T.drill_tool(2.5))
     pc.cam_solid = pc.solid                   # the CAM model and the voxel check carry the first notch only
     if notches:
-        pc.solid = pc.pre.cut(cylax(1.25, (ro + 0.01, 0.0, ln - P["socket"] + 5.0), (-1, 0, 0), P["rod_wall"] + 0.31))
+        u = UNIT[d_ax]
+        pc.solid = pc.pre.cut(cylax(1.25, (dp[0] - u[0] * 0.01, dp[1] - u[1] * 0.01, dp[2]), u, P["rod_wall"] + 0.31))
         for n in notches:
             pc.cut(n)
     pc.lathe_op("face both ends to length +-0.1, 0.5 x 15 deg lead-in chamfer at the top end",
@@ -1044,26 +1089,42 @@ def mk06(which, bed="d40"):
                       "cure overnight)" % (P["plug_l"], rb["wires"]), 30.0 + 2.0 * (rb["wires"] - 6)))
     if notches:
         pc.setup("-Y", label="in a V-block on a 5C indexer: lead notch, then index to each of %s deg from the dimple"
-                 % "/".join("%g" % a for a in rb["notch_a"]), hold="5C collet indexer", repeat=len(notches))
-    pc.setup("+X", label="turned 90 deg: set-screw dimple", hold="5C collet indexer")
+                 % rel, hold="5C collet indexer", repeat=len(notches))
+    pc.setup(UP_OF[d_ax], label="turned to the dimple: set-screw dimple", hold="5C collet indexer")
     pc.tol += ["OD 12.62-12.73 (0.497-0.501 in.), measured: ASTM A269 allows +-0.13, which takes the rod seal "
                "outside Parker's 10-17 % squeeze; gland zone polished to 16 RMS (Ra ~0.4 um; Parker 10-20 uin)",
                "length %.1f +-0.1; ends square within 0.05" % ln,
                "no weld seam: seamless tube only (a welded seam leaks past the rod seal)",
                ("notches lined up with the plate's lead grooves (%s deg from the set screw)"
-                % ", ".join("%g" % a for a in rb["notch_a"])) if notches else "no notches: the leads leave the plate on "
-               "the axis"]
+                % rel.replace("/", ", ")) if notches else "no notches: the leads leave the plate on the axis"]
     pc.changes += ["v2: the 5 x 10 lead window becomes three %.0f x %.1f notches at 120 deg at the socket mouth, under the "
                    "plate's lead grooves (ft_model); the leads run down the rod to a %.0f mm potted plug in its lower "
                    "end" % (gw, z1 - z0, P["plug_l"]),
                    "length %.1f from ft_model's levels (rod_vis %.2f + socket %.0f)" % (ln, L["rod_vis"], P["socket"]),
                    "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)"]
+    if notches:
+        half = math.degrees(math.asin(gw / 2 / ro))
+        sa = sorted(rb["notch_a"])
+        web = min((sa[(i + 1) % len(sa)] - sa[i]) % 360.0 for i in range(len(sa))) - 2 * half
+        pc.changes += ["#363: the notches %.0f x %.1f (were 3 x 3.5) for the plate's 7.0 x 3.5 lead grooves, cut through "
+                       "the wall across their whole width (%.2f deep from the top of the tube)%s" % (
+                           gw, z1 - z0, ro - y_in,
+                           "; the dimple moves to 90 deg with MK-04's set screw (at 0 deg the 30 deg notch's edge "
+                           "passed 0.25 mm under it), so the notches are %s deg from it and stay under the grooves at "
+                           "270/30/150 in the plate's frame" % rel if bed == "d40" else "")]
+        if web < 0:
+            pc.notes += ["NOT RESOLVED (#363): %d notches %.0f wide on a Ø%.1f tube overlap (each spans %.0f deg; the "
+                         "closest are %.0f deg apart), so together they open a %.0f deg window %.1f tall at the socket "
+                         "mouth and leave one %.0f deg web round the dimple. Fewer, shared windows, or narrower notches "
+                         "with the sleeves stopped short of the rod, need a decision before this rod is cut" % (
+                             len(sa), gw, 2 * ro, 2 * half, web + 2 * half,
+                             (sa[-1] - sa[0]) + 2 * half, z1 - z0, 360.0 - ((sa[-1] - sa[0]) + 2 * half))]
     if bed != "d40":
         pc.changes += ["FT-1T3 (new): the %s bed's own rod, as MK-06a (ft_model: the rod stays on the Ø40's center and "
                        "each bed's leads are potted in its own rod), %d wires; %s" % (
                            "T3" if bed == "t3" else "Ø25", rb["wires"],
                            "five notches under MK-25's lead grooves, at %s deg from the set-screw dimple (MK-25's set "
-                           "screw comes from the plate's front face)" % "/".join("%g" % a for a in rb["notch_a"])
+                           "screw comes from the plate's front face)" % rel
                            if bed == "t3" else "no notches: MK-29c's heater and thermocouple sit over the socket, so "
                            "their leads go straight down the rod")]
     pc.finish = "304: deburr inside and out; polish OD as above; passivate optional"
@@ -1361,9 +1422,33 @@ def mk08_bracket():
 # ====================================================================================================================
 # g3 gantry pieces. ft_model draws the flange plate up to the head's top (hb + 125), through the top flange; here the
 # plate stops under the top flange (hb + 5 .. the beams' tops), which sits on it and on both beams.
-GUSSET_Y = P["head_gussets_y_g2"]            # (-100.6, -15, 15): under the head's footprint
-GUSSET_Z = (45.0, 85.0)                      # gusset screws up the plate (part y), where the triangle is wide enough
+GUSSET_Y = P["head_gussets_y_g2"]            # (-100.6, -15, 22): under the head's footprint (#348: the third 15 -> 22)
+GUSSET_Z = (45.0, 85.0)                      # the full triangle's screws up the plate (part y), where it is wide enough
+GUSSET_Z_TRAP = (82.0,)                      # #364: the trapezoid's one screw up the plate, 5.2 over its lower edge:
+                                             # under the top flange's holes' points (z 86.7) and MK-09a's top-edge taps
 BRK_Y = (10.0, 25.0)                         # angle-bracket screws from each end of a plate
+
+
+def gusset_split():
+    """#364 (ft_model build(), the gusset block): the gussets over the hurrySCAN input stack (lo_parts.input_stack() on
+    MK-09's outer face) stop P['head_gusset_stop'] above its top (the input plate's face): trapezoids. Returns (z_c, the
+    trapezoids' y, the full triangles' y), z_c up from the flange plate's bottom edge (hb + 5), as the gussets' part z"""
+    f = FR
+    st = M.LO.input_stack()
+    sbb = cq.Compound.makeCompound([st[k] for k in ("plate", "rail", "turret", "base", "block", "mount")]).translate(
+        V(LAX - 12.0, LAY, f["hb"])).BoundingBox()
+    gt = 4.0                                   # ft_model's half-thickness (8 mm gussets) in its "over the stack" test
+    over = tuple(y for y in GUSSET_Y if sbb.ymin - gt < y < sbb.ymax + gt)
+    full = tuple(y for y in GUSSET_Y if y not in over)
+    return sbb.zmax + P["head_gusset_stop"] - (f["hb"] + 5.0), over, full
+
+
+GZ_C, GUSSET_Y_TRAP, GUSSET_Y_FULL = gusset_split()
+assert GZ_C <= GUSSET_Z_TRAP[0] - 5.0, "the trapezoid's screw needs 5 mm to its lower edge (z_c %.1f)" % GZ_C
+
+
+def gusset_z(gy):
+    return GUSSET_Z_TRAP if gy in GUSSET_Y_TRAP else GUSSET_Z
 
 
 def mk09_plate():
@@ -1382,14 +1467,21 @@ def mk09_plate():
     pc.solid = rbox(0, Lp, 0, Hp, 0, t, 3.0)
     xi, zi = f["y_in"] - y0, f["z_in"] - z0
     pc.bore("input-turret opening 52", 26.0, xi, zi, t, 0, tool=2)
-    # head screws: between the gussets (part x 35, 121, 151) and clear of the bracket taps and the turret opening
-    pc.hole("A", "cbore", "M6", [(x, z, t) for x in (50.0, 100.0) for z in (10.0, 70.0)], through=True,
+    # head screws: between the gussets (part x 35, 121, 158) and clear of the bracket taps and the turret opening. #363
+    # put the opening's center 25 up the plate (head_in_z 30, was 43.5), so it now breaks through the bottom edge and the
+    # lower pair moves out from x 50 and 100 to 40 and 112 (their c'bores 7.5 clear of it)
+    ha = [(40.0, 10.0), (112.0, 10.0), (50.0, 70.0), (100.0, 70.0)]
+    assert min(math.hypot(x - xi, z - zi) for x, z in ha) - 5.5 > 26.0 + 5.0
+    pc.hole("A", "cbore", "M6", [(x, z, t) for x, z in ha], through=True,
             note="M6 into the hurrySCAN's entrance face: PATTERN EST. (SCANLAB's drawing gives M6 screws and 6 h6 pins, "
-                 "no positions): drill to the drawing")
+                 "no positions; on this unit they sit under the input stack's base plate): drill to the drawing")
     pc.hole("B", "tap", "M5", [(x, f["z_beam"] - z0, t) for x in (BRK_Y[0], BRK_Y[1], Lp - BRK_Y[1], Lp - BRK_Y[0])],
             through=True, thread="through", note="angle brackets MK-09c to the cross-beams' faces")
-    pc.hole("C", "csk", "M5", [(gy - y0, z, 0.0) for gy in GUSSET_Y for z in GUSSET_Z], axis="+z", through=True,
-            note="gussets MK-09e: flat heads flush on the head's side, put in before the head")
+    pc.hole("C", "csk", "M5", [(gy - y0, z, 0.0) for gy in GUSSET_Y for z in gusset_z(gy)], axis="+z", through=True,
+            note="gussets MK-09e (y %s: 2 each) and MK-09g (y %s, the trapezoids over the input stack: 1 each, %.0f up): "
+                 "flat heads flush on the head's side, put in before the head" % (
+                     ", ".join("%.1f" % y for y in GUSSET_Y_FULL), ", ".join("%.1f" % y for y in GUSSET_Y_TRAP),
+                     GUSSET_Z_TRAP[0]))
     pc.hole("D", "tap", "M5", [(x, Hp, t / 2) for x in (40.0, 110.0, 190.0, 260.0)], axis="-y", depth=12.0,
             thread="10", note="top flange MK-09d down into the plate's top edge")
     pc.setup("-Z", face=(1, 0.35), label="head face up: face, gusset c'sinks", hold="vise jaws on the blank's long edges")
@@ -1402,7 +1494,13 @@ def mk09_plate():
                    "ft_model draws the plate %.0f tall, up through the top flange (they overlap by 12 mm); here it stops "
                    "under the flange, which bolts to its top edge (4 x M5). The FEA took them as one piece" % (Hp + 20),
                    "added: turret opening 52 (model), 4 x M6 for the head (pattern est.), 4 x M5 for the angle brackets, "
-                   "6 x M5 c'sinks for the gussets, 4 x M5 in the top edge"]
+                   "%d x M5 c'sinks for the gussets, 4 x M5 in the top edge" % sum(len(gusset_z(y)) for y in GUSSET_Y),
+                   "#363/#364: the turret opening 13.5 lower (head_in_z 30, SCANLAB's drawing; it now opens through the "
+                   "bottom edge, as the model's), the lower M6 pair moved clear of it, one gusset screw (not two) at y "
+                   "-100.6 and -15, where the gussets stop above the input stack; pos follows the head's 4.6 mm rise",
+                   "not here yet (the model's #348 cuts, MK-09 being #350's): the window for the head's DIGITAL_IN and "
+                   "POWER IN plugs (the gusset at y -15 overlaps its -y edge by 2.9 mm), and holes for the input stack's "
+                   "rail and base plate"]
     return pc
 
 
@@ -1448,39 +1546,78 @@ def mk09_topflange():
     pc.hole("B", "cbore", "M5", [((f["fl_x0"] + f["fl_x1"]) / 2, yp0 + x, t) for x in (40.0, 110.0, 190.0, 260.0)],
             through=True, note="M5 x 25 into the flange plate's top edge")
     pc.hole("C", "cbore", "M5", [(x, gy, t) for x in (f["fl_x0"] - 15.0, f["fl_x0"] - 40.0) for gy in GUSSET_Y],
-            through=True, note="M5 x 20 into the gussets' top edges")
+            through=True, note="M5 x 20 into the gussets' top edges (MK-09e at y %s, MK-09g at y %s: the same two "
+                               "holes, 15 and 40 out from the flange plate)" % (
+                                   ", ".join("%.1f" % y for y in GUSSET_Y_FULL),
+                                   ", ".join("%.1f" % y for y in GUSSET_Y_TRAP)))
     pc.setup("-Z", face=(1, 0.35), label="underside up: face", hold="vise on the blank's long edges")
     pc.setup("+Z", face=(1, t), outline=(2, -0.3), label="top up: face to 12.0, c'bores, outline",
              hold="toe clamps; then screwed down through holes A")
     pc.changes += ["new in v2 (g2/g3 frame, ft_model): a %.0f x %.0f x 12 flange on both beams' tops, bolted to the "
-                   "flange plate's top edge and the three gussets" % (x1 - x0, y1 - y0)]
+                   "flange plate's top edge and the three gussets" % (x1 - x0, y1 - y0),
+                   "not here (the model's #348 cuts, MK-09 being #350's): the slot over the head's POWER IN plug (y "
+                   "%.1f to %.1f since #364, 1 mm wider on +y) and the notch at the -x edge for the old adapter's "
+                   "sleeve. #363 moved MK-22b 35 mm further out (-x): its flange now stops 8.4 mm short of this edge. "
+                   "The slot would break into the counterbores of holes C at y -15 (their edge at y -10.3)" % (
+                       LAY + P["head_side"][1] + M.LO.HS25["conn_y"] - 12.0,
+                       LAY + P["head_side"][1] + M.LO.HS25["conn_y"] + 13.0)]
     return pc
 
 
 def mk09_gussets():
+    """the head plate's gussets, between the flange plate's outer face and the top flange. #364: ft_model draws the one
+    at y 22 as the full triangle and the two over the hurrySCAN input stack (y -100.6, -15) as trapezoids that stop
+    P['head_gusset_stop'] above its input plate. Two pieces, as the file names variants: MK-09e, the triangle (1), and
+    MK-09g, the trapezoid (2). Part frame for both: x 0 = the flange plate's outer face, x < 0 away from the head;
+    z 0 = the plate's bottom edge; y 0 = the gusset's mid-plane"""
     f = FR
     H = f["zt"] - (f["hb"] + 5.0)
     W = P["head_flange"] - 5.0
     t = mm(5 / 16)
-    pc = Piece("MK-09e", "MK-09", "Head-plate gussets (3)", material="6061-T651", qty=3, route="CNC mill", state="S1",
-               stock="5/16 in. 6061 plate (7.94), %.0f x %.0f each" % (W + 8, H + 8),
-               stock_pn="5/16 in. 6061-T651 plate (PN not read)",
-               blank=blank_box(-W - 4, 4, -t / 2, t / 2, -4, H + 4),
-               pos="part x 0 = the flange plate's outer face (world x %.1f), x < 0 away from the head; z 0 = the plate's "
-                   "bottom edge; at world y %s" % (f["fl_x0"], ", ".join("%.1f" % g for g in GUSSET_Y)))
-    tri = (cq.Workplane("XZ").polyline([(0.0, 0.0), (0.0, H), (-W, H)]).close().extrude(t / 2, both=True).val())
-    pc.solid = tri
-    pc.hole("A", "tap", "M5", [(0.0, 0.0, z) for z in GUSSET_Z], axis="-x", depth=12.0, thread="10",
-            note="from the flange plate (flat heads on the head side)")
-    pc.hole("B", "tap", "M5", [(x, 0.0, H) for x in (-15.0, -40.0)], depth=12.0, thread="10",
-            note="from the top flange; 8 mm edge: tap straight")
-    pc.setup("+Y", face=(2, t / 2), outline=(2, -t / 2 - 0.3), label="flat up: outline of the triangle",
-             hold="screwed to a sacrificial plate, or three from one blank on tabs")
-    pc.setup("+X", label="plate edge up (vise): 2 x M5", hold="vise")
-    pc.setup("+Z", label="top edge up (vise): 2 x M5", hold="vise")
-    pc.changes += ["new in v2 (g2/g3 frame): %.0f x %.0f triangles, 8 mm in ft_model, 5/16 in. (7.94) plate here; "
-                   "bolted to the flange plate and the top flange (the model fuses them)" % (W, H)]
-    return pc
+    zc = GZ_C
+    xc = -W * zc / H                               # where the trapezoid's slanted edge meets its lower edge
+    out = []
+    for pid, ys, qty in (("MK-09e", GUSSET_Y_FULL, len(GUSSET_Y_FULL)), ("MK-09g", GUSSET_Y_TRAP, len(GUSSET_Y_TRAP))):
+        trap = pid == "MK-09g"
+        z0b = zc if trap else 0.0
+        name = ("Head-plate gussets over the input stack, trapezoids (%d)" % qty if trap
+                else "Head-plate gusset, full triangle (%d)" % qty)
+        pc = Piece(pid, "MK-09", name, material="6061-T651", qty=qty, route="CNC mill", state="S1",
+                   stock="5/16 in. 6061 plate (7.94), %.0f x %.0f each" % (W + 8, H - z0b + 8),
+                   stock_pn="5/16 in. 6061-T651 plate (PN not read)",
+                   blank=blank_box(-W - 4, 4, -t / 2, t / 2, z0b - 4, H + 4),
+                   pos="part x 0 = the flange plate's outer face (world x %.1f), x < 0 away from the head; z 0 = the "
+                       "plate's bottom edge (world z %.1f in S1 to FT-1); at world y %s" % (
+                           f["fl_x0"], f["hb"] + 5.0, ", ".join("%.1f" % g for g in ys)))
+        pts = [(0.0, z0b), (0.0, H), (-W, H)] + ([(xc, zc)] if trap else [])
+        pc.solid = cq.Workplane("XZ").polyline(pts).close().extrude(t / 2, both=True).val()
+        za = GUSSET_Z_TRAP if trap else GUSSET_Z
+        pc.hole("A", "tap", "M5", [(0.0, 0.0, z) for z in za], axis="-x", depth=12.0, thread="10",
+                note="from the flange plate (flat heads on the head side)" + (
+                    "; the trapezoid's plate edge is %.1f long (z %.1f-%.0f), so one screw, %.1f over its lower edge "
+                    "and clear of holes B's points (z %.1f)" % (H - zc, zc, H, za[0] - zc,
+                                                                 H - 12.0 - 2.1 / math.tan(math.radians(59.0)))
+                    if trap else ""))
+        pc.hole("B", "tap", "M5", [(x, 0.0, H) for x in (-15.0, -40.0)], depth=12.0, thread="10",
+                note="from the top flange; 8 mm edge: tap straight")
+        pc.setup("+Y", face=(2, t / 2), outline=(2, -t / 2 - 0.3),
+                 label="flat up: outline of the %s" % ("trapezoid" if trap else "triangle"),
+                 hold="screwed to a sacrificial plate, or %s from one blank on tabs" % ("both" if trap else "all"))
+        pc.setup("+X", label="plate edge up (vise): %d x M5" % len(za), hold="vise")
+        pc.setup("+Z", label="top edge up (vise): 2 x M5", hold="vise")
+        pc.changes += ["new in v2 (g2/g3 frame): %.0f x %.0f triangles, 8 mm in ft_model, 5/16 in. (7.94) plate here; "
+                       "bolted to the flange plate and the top flange (the model fuses them)" % (W, H)]
+        if trap:
+            pc.changes += ["#364 (new piece): ft_model's gussets at y -100.6 and -15 stop %.0f mm above the input "
+                           "stack's input plate (they crossed its rail, input plate and turret), so the triangle's "
+                           "lower %.1f mm is cut off: a trapezoid with a %.1f mm plate edge and a %.1f mm lower edge. "
+                           "One plate-edge screw at z %.0f (MK-09a's holes C follow); MK-09's FEA to re-run"
+                           % (P["head_gusset_stop"], zc, H - zc, -xc, za[0])]
+        else:
+            pc.changes += ["#364: the one at y 22 (#348 moved it from 15, off the POWER IN plug) stays the full triangle; "
+                           "the two over the input stack are MK-09g now (was MK-09e, qty 3)"]
+        out.append(pc)
+    return out
 
 
 def mk09_farplate():
@@ -1510,31 +1647,52 @@ def mk09_farplate():
     return pc
 
 
+def port_world(Lv):
+    """where MK-22b sits, as ft_model.build() places lo_parts.collimator_adapter(): the input stack (lo_parts.input_stack(),
+    #363's three-photo fit) on MK-09's outer face, 12 mm out from the head's entrance face. Returns the port's center on
+    the input plate's top face, world (x, y, z), for the level set Lv (L_BOX or L_CUBE)"""
+    (px, py, pz), _ = M.LO.input_stack()["port"]
+    return LAX - 12.0 + px, LAY + py, Lv["head_bot"] + pz
+
+
 def mk22_adapter():
-    """collimator adapter on the hurrySCAN's input plate (#348; ft_model draws it with lo_parts.collimator_adapter()):
-    L1's fiber ends in IPG's own collimator (about Ø27, est. from the seller's photos), which stands vertically on the
-    input plate's Ø35 port, so v2's clamp block under the front cross-beam (drawn for the QBH collimator L2, not needed)
-    has nothing to hold. A 56 x 56 x 8 flange on the plate's 4 x M4 round the port and a slit sleeve Ø42 x 28 with a
-    clamp boss the sleeve's full length. Part frame: z 0 = the plate face, the sleeve up (+z = world +z); the bore's axis
-    on the part's z axis; +x = world -x (the boss away from the head), +y = world -y."""
-    t, ze = 8.0, 36.0                              # flange, overall
-    rb = 27.0 / 2 + 0.05                           # the collimator's Ø27 (est.) + 0.10: re-cut to the measured diameter
-    pc = Piece("MK-22b", "MK-22", "Collimator adapter on the hurrySCAN's input plate: flange and slit sleeve",
+    """collimator adapter on the hurrySCAN's input plate (#348, #363; ft_model draws it with
+    lo_parts.collimator_adapter(), and this is the same piece): L1's fiber ends in IPG's own collimator (Ø27, 27.4 from a
+    calibrated photo: measure it on arrival), which stands vertically on the input plate's Ø48.7 port, so v2's clamp block
+    under the front cross-beam (drawn for the QBH collimator L2, not needed) has nothing to hold. An 84 x 84 x 8 flange
+    (R4 corners) on the plate's 4 tapped holes, measured on a Ø70 circle on the plate's axes (#363,
+    ../cad/vendor/laser-optics/recon/hs25/bp.py, +-0.5; recon/mk22_holes.py checks lo_parts' flange on them), a slit
+    sleeve Ø42 x 28 bored to the collimator with a 3 mm lip and its Ø18 beam hole at the plate, and an M4 clamp boss the
+    sleeve's full length. Part frame: z 0 = the plate face, the sleeve up (+z = world +z); the bore's axis on the part's
+    z axis; +x = world -x (the boss away from the head), +y = world -y (lo_parts' local frame: x = part x, y = -part y,
+    z = -part z)."""
+    A_ = M.LO.ADAPTER
+    fw, t, fr = A_["flange"]                       # 84, 8, R4
+    sd, sl = A_["sleeve"]                          # Ø42 x 28
+    hr, lip = A_["holes"], A_["lip"]               # the Ø70 circle's radius 35, the 3 mm lip
+    ze = t + sl                                    # 36 overall
+    rb = M.LO.COLL["d1"] / 2 + 0.05                # the collimator's Ø27 + 0.10: re-cut to the measured diameter + 0.10
+    xw, yw, zw = port_world(L_BOX)
+    zv = port_world(L_CUBE)[2]
+    pc = Piece("MK-22b", "MK-22", "Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve",
                material="6061-T6511", qty=1, route="CNC mill + saw slit", state="S1",
-               stock="6061 bar 2-1/2 x 2-1/2 in. (63.5 square) sawn 40 long",
-               stock_pn="6061 bar 2-1/2 x 2-1/2 in. (PN not read)",
-               blank=blank_box(-31.75, 31.75, -31.75, 31.75, -2.0, ze + 2.0),
-               pos="part z 0 = the input plate's top face (world z 437.2 in S1 to FT-1), +z = world +z; the bore's axis "
-                   "on the plate's Ø35 port at world (-144.3, -59.9); part +x = world -x, +y = world -y")
-    pc.solid = rbox(-28, 28, -28, 28, 0, t, 4.0).fuse(cyl(21.0, t - 0.01, ze)).fuse(box(19.0, 29.0, -6.0, 6.0, t - 0.01,
-                                                                                        ze)).clean()
-    pc.bore("beam hole Ø18 through the 3 mm lip", 9.0, 0.0, 0.0, 0.0, 3.0, axis="+z", tool=2)
+               stock="6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 mm flange (a "
+                     "2-1/2 or 3 in. bar no longer covers it)",
+               stock_pn="6061 bar 3-1/2 x 3-1/2 in. (PN not read)",
+               blank=blank_box(-44.45, 44.45, -44.45, 44.45, -2.0, ze + 2.0),
+               pos="part z 0 = the input plate's top face (world z %.1f in S1 to FT-1, %.1f in FT-1V), +z = world +z; "
+                   "the bore's axis on the plate's Ø48.7 port at world (%.1f, %.1f); part +x = world -x, +y = world -y"
+                   % (zw, zv, xw, yw))
+    pc.solid = rbox(-fw / 2, fw / 2, -fw / 2, fw / 2, 0, t, fr).fuse(cyl(sd / 2, t - 0.01, ze)).fuse(
+        box(19.0, 29.0, -6.0, 6.0, t - 0.01, ze)).clean()
+    pc.bore("beam hole Ø18 through the 3 mm lip", 9.0, 0.0, 0.0, 0.0, lip, axis="+z", tool=2)
     pc.boss("sleeve Ø42 and clamp boss 10 x 12, the sleeve's full length (round them: down to the flange)",
-            (0.0, 21.0 - 1.0, ze), t, tool=2)
-    pc.bore("collimator bore %.2f, 33 deep to the lip" % (2 * rb), rb, 0.0, 0.0, ze, 3.0, tool=6)
-    pc.hole("A", "clear", "M4", [(sx * 22.0, sy * 22.0, t) for sx in (-1, 1) for sy in (-1, 1)], through=True,
-            note="M4 x 12 SHCS into the input plate's 4 tapped holes round the port: PATTERN EST. (44 mm square from "
-                 "listing photo 08): measure the plate before drilling")
+            (0.0, sd / 2 - 1.0, ze), t, tool=2)
+    pc.bore("collimator bore %.2f, %.0f deep to the lip" % (2 * rb, ze - lip), rb, 0.0, 0.0, ze, lip, tool=6)
+    pc.hole("A", "clear", "M4", [(hr, 0.0, t), (-hr, 0.0, t), (0.0, hr, t), (0.0, -hr, t)], through=True,
+            note="M4 x 12 SHCS into the input plate's 4 tapped holes round the port, on a Ø70 circle on the flange's "
+                 "axes (measured +-0.5: ../cad/vendor/laser-optics/recon/hs25/bp.py; recon/mk22_holes.py checks the "
+                 "flange on them)")
     pc.hole("B", "tap", "M4", [(24.0, 6.0, 22.0)], axis="-y", through=True, thread="5",
             note="clamp screw across the slit: drill 3.3 through both halves, tap through, then open the +y half to 4.5")
     pc.hole("C", "clear", "M4", [(24.0, 6.0, 22.0)], axis="-y", depth=5.4, tip=False,
@@ -1548,14 +1706,21 @@ def mk22_adapter():
     pc.setup("+Z", face=(2, ze), label="sleeve end up: face to 36.0, round the sleeve and boss to the flange, the "
              "collimator bore, holes A", hold="vise on the flange's edges (8 mm)")
     pc.setup("+Y", label="boss side up: the clamp-screw hole", hold="vise on the flange's x edges, the sleeve level")
-    pc.tol += ["bore %.2f +0.05/0 (the collimator's Ø27 is an estimate: re-cut to its measured diameter + 0.10), square "
-               "to the plate face within 0.05" % (2 * rb),
-               "plate face flat within 0.02 (it seats on the input plate and sets the collimator square to the beam)"]
+    pc.tol += ["bore %.2f +0.05/0 (the collimator's Ø27 is from photos: measure the collimator's diameter before "
+               "boring and re-cut to it + 0.10), square to the plate face within 0.05" % (2 * rb),
+               "plate face flat within 0.02 (it seats on the input plate and sets the collimator square to the beam)",
+               "holes A on Ø70.0 +-0.1, on the flange's axes (the taps were measured +-0.5: check them on the plate "
+               "before drilling)"]
+    pc.notes += ["the flange overhangs the input plate's edge on part +y (world -y) by 3.3 mm (the plate spans 38.7 / "
+                 "42.3 mm either side of the port there); nothing of the stack is under the overhang"]
     pc.changes += ["#348 (redrawn): v2's clamp block hung under the front cross-beam held the QBH collimator L2, which "
                    "the laser doesn't need: its fiber ends in IPG's own collimator, which stands vertically on the input "
-                   "plate's Ø35 port (listing photos 06 and 08). Now a flange on the plate's 4 x M4 and a slit sleeve",
-                   "the 4 x M4 pattern (44 mm square) and the collimator's diameter are estimates from photos: measure "
-                   "both before cutting"]
+                   "plate's port (listing photos 06 and 08). Now a flange on the plate's 4 x M4 and a slit sleeve",
+                   "#363: the 84 x 84 flange of lo_parts.collimator_adapter(), with its 4 x M4 on the Ø70 circle on the "
+                   "flange's axes that #363 measured on the plate (was 56 x 56 on an estimated 44 mm square); the stock "
+                   "goes from a 2-1/2 in. square bar to 3-1/2 in.; the port moved with #363's three-photo fit of the "
+                   "input stack and the head's 4.6 mm rise (pos above). The collimator's diameter is still from photos: "
+                   "measure it before boring"]
     return pc
 
 
@@ -2466,13 +2631,15 @@ def mk25():
         px, py = cx + a, cy + b
         ang = math.atan2(py - sy0, px - sx0)
         L = math.hypot(px - sx0, py - sy0)
-        g = box(SOCKET_D / 2 - 1.5, L, -gw / 2, gw / 2, -1, gd).rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(ang))
+        g = lead_groove_solid(SOCKET_D / 2 - 1.5, L, gw, gd, tool=LG_TOOL).rotate(V(0, 0, 0), V(0, 0, 1),
+                                                                                 math.degrees(ang))
         pc.cut(g.translate(V(sx0, sy0, 0)))
         p0 = (sx0 + (SOCKET_D / 2 - 1.0) * math.cos(ang), sy0 + (SOCKET_D / 2 - 1.0) * math.sin(ang))
         p1 = (px, py)
         pc.features.append(dict(kind="custom_gcode", name="lead groove %d, %.0f x %.1f deep, socket to the %s hole"
-                                % (k + 1, gw, gd, "heater" if k < 4 else "thermocouple"), axis="+z", tool=5, late=True,
-                                gcode=groove_gcode((p0[0], -p0[1]), (p1[0], -p1[1]), gw, 0.0, -gd, 5)))
+                                % (k + 1, gw, gd, "heater" if k < 4 else "thermocouple"), axis="+z", tool=LG_TOOL,
+                                late=True, gcode=groove_gcode((p0[0], -p0[1]), (p1[0], -p1[1]), gw, 0.0, -gd, LG_TOOL,
+                                                              step=gd / 2, end_in=True)))
     pc.hole("C", "cbore", "M3", [(cx + a, cy + b, 0.0) for a, b in T3["sub_screws"]], axis="+z", through=True,
             note="M3 x 25 SHCS up into the substrate's taps")
     pc.hole("D", "press", "3.9", [(cx + a, cy + b, H) for a, b in T3["dowels"]], depth=5.0,
@@ -3088,7 +3255,7 @@ def mk30():
 def build_all():
     pcs = [mk01(), mk01_cube(), *mk02_box(), mk02_ring(), mk02_flange(), *mk02_holder(), mk02_drop(), *mk03(), mk04(),
            mk05(), mk06("box"), mk06("cube"), mk06("box", "t3"), mk06("box", "d25"), mk07(), *mk08_hopper(), mk08_clamp(), mk08_arm("box"), mk08_arm("cube"),
-           mk08_bracket(), mk09_plate(), mk09_angles(), mk09_topflange(), mk09_gussets(), mk09_farplate(),
+           mk08_bracket(), mk09_plate(), mk09_angles(), mk09_topflange(), *mk09_gussets(), mk09_farplate(),
            mk10_tube("long"), mk10_tube("short"), mk10_collar("box"), mk10_collar("cube"), mk11_nozzle(),
            mk11_collector(), mk12("box"), mk12("cube"), mk13(), mk14(), mk15_plate(), mk15_riser(), mk15_clamp(), mk15_ae_hold_down(), mk16(),
            mk17_buy(), mk17_bracket(), *mk18(), mk19b_block(), mk21a_block(), *mk20_parts(), mk21_cube(), mk22_cage(), mk22_adapter(),

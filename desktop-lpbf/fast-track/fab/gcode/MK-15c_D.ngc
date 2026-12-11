@@ -1,9 +1,33 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-11-28 10:33:04.783722)
+(Output Time:2026-12-11 15:29:32.833685)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
+(begin operation: TC25_Job_MK_15c_D)
+(machine units: mm/min)
+(TC25_Job_MK_15c_D) 
+M5
+M6 T25 
+G43 H25 
+M3 S8100 
+(finish operation: TC25_Job_MK_15c_D)
+(begin operation: Drill 1 x 2.50 M3, z 32.00 to 23.25)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill 1 x 2.50 M3, z 32.00 to 23.25) 
+(Begin Drilling) 
+G0 Z39.900 
+G90 
+G98 
+G0 X-2.000 Y32.450 
+G83 X-2.000 Y32.450 Z23.250 F502.200 Q2.500 R34.000 
+G80 
+G0 Z39.900 
+(finish operation: Drill 1 x 2.50 M3, z 32.00 to 23.25)
+(Coolant Off:Flood)
+M9
 (begin operation: TC29_Job_MK_15c_D)
 (machine units: mm/min)
 (TC29_Job_MK_15c_D) 
