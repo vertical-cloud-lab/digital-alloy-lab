@@ -1139,9 +1139,11 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     p5 = tail + (dB * -1.0) * (P["fiber_lead"] + Rf)                         # the last bend's corner, over the boot (+u)
     # out of the strip rearward, up, forward over the laser, across to the head and down into the collimator: four
     # 90 deg bends at fiber_R, fiber_lead straight out of the boot
-    fib, FIB_INFO = LO.filleted_path([p0.toTuple(), (p0.x, p0.y + Rf + 5.0, p0.z), (p0.x, p0.y + Rf + 5.0, p5.z),
-                                      (p0.x, p5.y, p5.z), p5.toTuple(), tail.toTuple()], [Rf] * 4,
-                                     yl["spec"]["cable_d"] / 2)
+    fpts = [p0.toTuple(), (p0.x, p0.y + Rf + 5.0, p0.z), (p0.x, p0.y + Rf + 5.0, p5.z), (p0.x, p5.y, p5.z),
+            p5.toTuple(), tail.toTuple()]
+    if abs(p5.x - p0.x) < 2 * Rf + 5.0:   # #363: the fitted input stack puts the port 35 mm nearer the laser, too short
+        del fpts[3]                       # a leg across for two bends: forward and across in one diagonal (3 bends)
+    fib, FIB_INFO = LO.filleted_path(fpts, [Rf] * (len(fpts) - 2), yl["spec"]["cable_d"] / 2)
     add("Process fibre", fib, C["fiber"], lpid, "optics")
     # #348: the spare fiber. IPG's single-mode fibers come 5, 10, 15 or 20 m long and L1's listing doesn't say which:
     # at 5 m, 2.9 m is spare, coiled loosely at R 150 (3 turns, a bundle about Ø20), hung on the riser behind the
