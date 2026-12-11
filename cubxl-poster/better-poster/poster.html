@@ -50,22 +50,12 @@ img { display: block; }
 .bill strong { font-weight: 900; }
 .bill .tw { color: var(--twist); }
 .bill .nw { white-space: nowrap; }
-/* the pictograph: days until an answer, one square a day */
-.days { color: #fff; }
-.days .what { font-size: 48pt; line-height: 1.2; font-weight: 700; }
-.days .row { margin-top: 0.55in; }
-.days .row + .row { margin-top: 0.75in; }
-.days .lbl { font-size: 40pt; line-height: 1.2; }
-.days .lbl b { font-weight: 900; }
-.days .units { margin-top: 0.22in; display: grid; grid-template-columns: repeat(15, 0.74in); gap: 0.1in; }
-.days .units i { display: block; width: 0.74in; height: 0.74in; border-radius: 0.08in; background: rgba(255,255,255,0.42); }
-.days .units.ours i { background: var(--twist); position: relative; }
-.days .units.ours svg { position: absolute; left: 0.13in; top: 0.13in; width: 0.48in; height: 0.48in; }
-.days .big { margin-top: 0.2in; font-size: 72pt; line-height: 1.1; font-weight: 900; }
-.days .ours-big { color: var(--twist); }
-.days .key { margin-top: 0.55in; font-size: 38pt; line-height: 1.2; display: flex; align-items: center; gap: 0.2in; }
-.days .ask { margin-top: 0.75in; font-size: 60pt; line-height: 1.15; font-weight: 900; color: var(--twist); }
-.days .key i { display: inline-block; width: 0.74in; height: 0.74in; border-radius: 0.08in; background: rgba(255,255,255,0.42); }
+/* the column's foot: screen many alloys for an hour, soak the best for a month, test the winner */
+.funnel { color: #fff; }
+.funnel.what { font-size: 48pt; line-height: 1.2; font-weight: 700; }
+.funnel.lbl { font-size: 40pt; line-height: 1.2; }
+.funnel.lbl b { font-weight: 900; color: var(--twist); }
+.ask { font-size: 60pt; line-height: 1.15; font-weight: 900; color: var(--twist); }
 
 /* ---------- cards and headings ---------- */
 .card { background: #fff; box-shadow: 0.0884in 0.0884in 0.7917in rgba(0,0,0,0.12); border-radius: 0.1in; }
@@ -76,18 +66,14 @@ img { display: block; }
 .lab b { font-weight: 700; }
 .cu { color: var(--copper); }
 
-/* ---------- top right: how long each step takes ---------- */
-.steps .row { margin-top: 0.5in; }
-.steps .row:first-child { margin-top: 0; }
-.steps .step { font-size: 40pt; line-height: 1.2; }
-.steps .step b { font-weight: 700; }
-.steps .track { position: relative; height: 0.8in; margin-top: 0.14in; }
-.steps .track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0.06in; background: var(--bar); min-width: 0.12in; }
-.steps .track span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 40pt; font-weight: 700; line-height: 1; white-space: nowrap; }
-.steps .slow i { background: #1d1d1d; }
-.steps .fast i { background: var(--copper); }
-.steps .fast span { color: var(--copper); }
-.steps .fast { border-top: 0.05in dashed #b9b9b9; padding-top: 0.32in; }
+/* ---------- top right: a picture of each step, then one experiment drawn to scale ---------- */
+.lab.dark { color: #1a1a1a; }
+.line { position: absolute; height: 0.62in; }
+.line i { position: absolute; top: 0; bottom: 0; border-radius: 0.06in; background: var(--bar); }
+.line i.soak { background: #1d1d1d; }
+.line i.fast { background: var(--copper); }
+.line span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 40pt; font-weight: 700; line-height: 1; white-space: nowrap; }
+.credit { font-size: 38pt; line-height: 1.2; color: #6b6b6b; }
 
 /* ---------- bottom left: one spot on the CubXL ---------- */
 .shot { overflow: hidden; border-radius: 0.1in; background: #eee; }
@@ -96,13 +82,19 @@ img { display: block; }
                padding: 0.06in 0.2in 0.1in; border-bottom-right-radius: 0.12in; font-size: 40pt; line-height: 1.15; font-weight: 700; white-space: nowrap; }
 .shot .label .n { color: var(--twist); font-weight: 900; margin-right: 0.12in; }
 
-/* ---------- bottom right: what Jarrett did ---------- */
+/* ---------- bottom right: what the test reads ---------- */
 .pic { overflow: hidden; border-radius: 0.1in; background: #f2f2f2; }
 .pic img { width: 100%; height: 100%; object-fit: cover; }
 .pic.plot { background: #fff; }
 .pic.plot img { object-fit: contain; }
 .did { font-size: 40pt; line-height: 1.22; }
 .did b { font-weight: 700; }
+.ref { font-size: 38pt; line-height: 1.2; color: #6b6b6b; }
+.ref i { font-style: italic; }
+
+/* the zoom on the propeller: a real photo of directed energy deposition */
+.zoom { border-radius: 50%; overflow: hidden; border: 0.06in solid #555; background: #222; }
+.zoom img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- footer ---------- */
 .qr { background: #fff; }
@@ -111,7 +103,7 @@ img { display: block; }
 .head { border-radius: 0.12in; object-fit: cover; }
 .name { font-size: 38pt; line-height: 1.12; text-align: center; white-space: nowrap; }
 .name b { font-weight: 700; }
-.affil { font-size: 38pt; line-height: 1.2; text-align: center; white-space: nowrap; }
+.ack { font-size: 38pt; line-height: 1.2; color: #6b6b6b; white-space: nowrap; }
 .logo { object-fit: contain; }
 </style>
 </head>
@@ -122,24 +114,46 @@ img { display: block; }
 <div class="navy"></div>
 <h1 class="bill" style="left:1.3in;top:2.3in;width:15.5in"><strong>Automated corrosion screening</strong> could help get <span class="nw">3D-printed</span> copper alloys <strong class="tw">onto Navy ships sooner</strong></h1>
 
-<!-- One square is one day. Immersion: ASTM G31-style 30-day seawater immersion with mass loss
-     (the copper plan's long test). CubXL: about 67 min of deck time per spot, 8 wells a night
-     (copper README section 4). SOURCES.md -->
-<div class="days" style="left:1.3in;top:16.4in;width:15.5in">
-  <p class="what">How long each corrosion test takes</p>
-  <div class="row">
-    <p class="lbl">The standard <b>seawater soak</b></p>
-    <div class="units"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="big">30 days</p>
-  </div>
-  <div class="row">
-    <p class="lbl">The <b>CubXL’s one-hour test</b>, about 8 spots a night</p>
-    <div class="units ours"><i><svg viewBox="0 0 1 1" aria-hidden="true"><path d="M0.62 0.08A0.44 0.44 0 1 0 0.92 0.70A0.36 0.36 0 1 1 0.62 0.08Z" fill="#0b1f3a"/></svg></i></div>
-    <p class="big ours-big">Goal: 1&nbsp;night</p>
-  </div>
-  <p class="key"><i></i> = 1 day</p>
-  <p class="ask">Next: does the hour predict the&nbsp;month?</p>
-</div>
+<!-- The column's foot (Sterling, 11 Dec: the old one, 30 squares against one, was weak): the plan
+     of the ONR YIP proposal in one picture. Every candidate gets the one-hour screen, about 8 spots a
+     night on the CubXL (copper README section 4); the best few get the 30-day immersion; the finalist
+     goes to the Navy's months-long flowing-seawater tests (YIP: Carderock), then, one day, to a ship.
+     The counts of squares are a picture, not a plan. SOURCES.md -->
+<p class="funnel what" style="left:1.3in;top:14.6in;width:15.5in">Screen many alloys fast, soak only the best</p>
+<p class="funnel lbl" style="left:1.3in;top:15.85in;width:15.5in"><b>1 hour</b> a spot, about 8 spots a night</p>
+<p class="funnel lbl" style="left:1.3in;top:20.3in;width:15.5in"><b>30 days</b> in seawater for the best few</p>
+<p class="funnel lbl" style="left:1.3in;top:24.4in;width:10.6in"><b>Months</b> of Navy tests for the best,<br>then the ship</p>
+<p class="ask" style="left:1.3in;top:28.0in;width:10.6in">Next: does the hour<br>predict the month?</p>
+<svg class="overlay" style="left:1.3in;top:16.7in;width:15.5in;height:16.75in" viewBox="0 0 15.5 16.75" aria-hidden="true">
+  <defs>
+    <g id="sq"><rect width="0.9" height="0.9" rx="0.1"/></g>
+  </defs>
+  <!-- every candidate: 24 squares, the 4 that pass the screen bright -->
+  <g fill="#f5b887" fill-opacity="0.32">
+    <use href="#sq" x="1.47" y="0"/><use href="#sq" x="2.53" y="0"/><use href="#sq" x="4.65" y="0"/><use href="#sq" x="5.71" y="0"/>
+    <use href="#sq" x="6.77" y="0"/><use href="#sq" x="7.83" y="0"/><use href="#sq" x="8.89" y="0"/><use href="#sq" x="11.01" y="0"/>
+    <use href="#sq" x="12.07" y="0"/><use href="#sq" x="13.13" y="0"/>
+    <use href="#sq" x="1.47" y="1.06"/><use href="#sq" x="2.53" y="1.06"/><use href="#sq" x="3.59" y="1.06"/><use href="#sq" x="4.65" y="1.06"/>
+    <use href="#sq" x="5.71" y="1.06"/><use href="#sq" x="7.83" y="1.06"/><use href="#sq" x="8.89" y="1.06"/><use href="#sq" x="9.95" y="1.06"/>
+    <use href="#sq" x="11.01" y="1.06"/><use href="#sq" x="12.07" y="1.06"/>
+  </g>
+  <g fill="#f5b887" stroke="#fff" stroke-width="0.06">
+    <use href="#sq" x="3.59" y="0"/><use href="#sq" x="9.95" y="0"/><use href="#sq" x="6.77" y="1.06"/><use href="#sq" x="13.13" y="1.06"/>
+  </g>
+  <!-- the moon: the screen runs through the night -->
+  <path d="M14.75 -0.95 A0.42 0.42 0 1 0 15.05 -0.3 A0.34 0.34 0 1 1 14.75 -0.95 Z" fill="#f5b887"/>
+  <!-- funnel to the soak -->
+  <path d="M1.47 2.12 H14.03 L10.2 3.45 H5.6 Z" fill="#fff" fill-opacity="0.13"/>
+  <!-- the soak: a tank of seawater with the best four -->
+  <path d="M5.3 4.45 q0.32 -0.16 0.64 0 t0.64 0 t0.64 0 t0.64 0 t0.64 0 t0.64 0 t0.64 0 V5.95 a0.12 0.12 0 0 1 -0.12 0.12 H5.42 a0.12 0.12 0 0 1 -0.12 -0.12 Z" fill="#5f93c6" fill-opacity="0.45"/>
+  <g fill="#f5b887" stroke="#fff" stroke-width="0.06">
+    <use href="#sq" x="5.6" y="4.85"/><use href="#sq" x="6.7" y="4.85"/><use href="#sq" x="7.8" y="4.85"/><use href="#sq" x="8.9" y="4.85"/>
+  </g>
+  <!-- funnel to the Navy's tests, then down to the ship -->
+  <path d="M5.3 6.25 H9.78 L13.95 7.65 H12.55 Z" fill="#fff" fill-opacity="0.13"/>
+  <use href="#sq" x="12.8" y="7.85" fill="#f5b887" stroke="#fff" stroke-width="0.06"/>
+  <path d="M13.25 8.95 V16.5" stroke="#f5b887" stroke-width="0.06" stroke-dasharray="0.16 0.16" fill="none"/>
+</svg>
 
 <!-- the sea at the foot of the column, and a ship heading out -->
 <svg class="overlay" style="left:0;top:33.2in;width:17.6in;height:2.8in" viewBox="0 0 17.6 2.8" aria-hidden="true">
@@ -157,9 +171,6 @@ img { display: block; }
 <!-- the ship: a haze-grey hull cut open to show its seawater pipes, with a cast bronze propeller;
      the circle zooms in on a blade being rebuilt by directed energy deposition (DED) -->
 <svg class="overlay" style="left:19.55in;top:4.55in;width:12.5in;height:10.3in" viewBox="0 0 12.5 10.3" aria-hidden="true">
-  <defs>
-    <clipPath id="zoom"><circle cx="2.75" cy="7.75" r="2.3"/></clipPath>
-  </defs>
   <!-- sea -->
   <path d="M0 3.9 Q0.4 3.75 0.8 3.9 T1.6 3.9 T2.4 3.9 T3.2 3.9 T4 3.9 T4.8 3.9 T5.6 3.9 T6.4 3.9 T7.2 3.9 T8 3.9 T8.8 3.9 T9.6 3.9 T10.4 3.9 T11.2 3.9 T12 3.9 T12.8 3.9 V10.3 H0 Z" fill="var(--sea)"/>
   <!-- superstructure, mast, funnel -->
@@ -180,40 +191,40 @@ img { display: block; }
   <ellipse cx="0.98" cy="4.55" rx="0.13" ry="0.36" fill="var(--copper)" stroke="#7a3c14" stroke-width="0.03"/>
   <ellipse cx="0.98" cy="5.22" rx="0.13" ry="0.36" fill="var(--copper)" stroke="#7a3c14" stroke-width="0.03"/>
   <circle cx="0.98" cy="4.88" r="0.09" fill="#7a3c14"/>
-  <!-- zoom line from the propeller to the circle -->
+  <!-- zoom line from the propeller to the photo -->
   <path d="M1.12 5.5 L1.45 5.83" stroke="#555" stroke-width="0.035" stroke-dasharray="0.1 0.08"/>
-  <circle cx="2.75" cy="7.75" r="2.3" fill="#fff" stroke="#555" stroke-width="0.05"/>
-  <g clip-path="url(#zoom)"><g transform="translate(-6.8 0.2)">
-    <!-- a blade edge, worn, being rebuilt -->
-    <path d="M6.9 10.1 C7.6 8.9 8.6 8.35 10.0 8.3 C11.1 8.25 11.9 8.6 12.3 9.0 L12.3 10.3 L6.9 10.3 Z" fill="#c9773d" stroke="#7a3c14" stroke-width="0.04"/>
-    <path d="M8.3 8.62 C8.9 8.37 9.4 8.28 9.9 8.27" stroke="#f0b27a" stroke-width="0.16" stroke-linecap="round" fill="none"/>
-    <!-- nozzle, laser, powder -->
-    <path d="M9.35 4.9 H10.55 L10.25 6.55 H9.65 Z" fill="#9aa3ad" stroke="#4f5a66" stroke-width="0.04"/>
-    <path d="M9.95 6.55 L9.95 8.12" stroke="#e8432e" stroke-width="0.07"/>
-    <g fill="#7a3c14">
-      <circle cx="9.72" cy="6.85" r="0.035"/><circle cx="9.78" cy="7.2" r="0.035"/><circle cx="9.84" cy="7.55" r="0.035"/><circle cx="9.9" cy="7.85" r="0.035"/>
-      <circle cx="10.18" cy="6.85" r="0.035"/><circle cx="10.12" cy="7.2" r="0.035"/><circle cx="10.06" cy="7.55" r="0.035"/><circle cx="10.0" cy="7.85" r="0.035"/>
-    </g>
-    <ellipse cx="9.95" cy="8.22" rx="0.24" ry="0.09" fill="#ffd27a"/>
-  </g></g>
 </svg>
 <p class="lab" style="left:26.85in;top:4.6in;width:5.0in"><b class="cu">Seawater pipes</b>:<br>copper-nickel</p>
 <svg class="overlay" style="left:27.0in;top:6.05in;width:0.5in;height:2.7in" viewBox="0 0 0.5 2.7" aria-hidden="true"><path d="M0.25 0.05 V2.62" stroke="#555" stroke-width="0.035"/></svg>
-<p class="lab" style="left:25.2in;top:10.6in;width:6.9in"><b class="cu">Propeller</b>: nickel-<br>aluminum bronze, cast</p>
-<p class="lab" style="left:25.2in;top:12.55in;width:6.9in"><b>Printed repair</b>: a laser<br>melts powder onto it</p>
+<p class="lab" style="left:25.2in;top:10.45in;width:6.9in"><b class="cu">Propeller</b>: nickel-<br>aluminum bronze, cast</p>
+<p class="lab" style="left:25.2in;top:12.35in;width:6.9in"><b>Printed repair</b>: a laser<br>melts powder onto it</p>
+<!-- a real blown-powder DED head at work (Sterling, 11 Dec: a real DED picture, not only a drawing) -->
+<figure class="zoom" style="left:20.0in;top:10.0in;width:4.6in;height:4.6in"><img src="images/ded-zoom.jpg" alt="A laser deposition nozzle blowing metal powder into a glowing melt pool on a part"></figure>
+<p class="credit" style="left:25.2in;top:13.95in;width:7.1in">Photo: L. Prokešová,<br>CC BY-SA 4.0</p>
 
 <!-- ===================== TOP RIGHT: THE SLOW STEP ===================== -->
 <div class="hd" style="left:33.35in;top:1.25in;width:13.3in"><span>The standard test soaks it in seawater</span><br><b>for a month, longer than all other steps,</b><br><span class="q">and the fast tests are run by hand</span></div>
 <div class="card" style="left:33.35in;top:4.15in;width:13.3in;height:11.1in"></div>
-<!-- bar lengths: linear in time, 30 days = 12.2 in; steps and times from the ONR YIP proposal's
-     abstract, the 30-day immersion and the ~1 h screen from the copper plan (SOURCES.md) -->
-<div class="steps" style="left:33.8in;top:4.6in;width:12.4in">
-  <div class="row"><p class="step">Predict what forms in the alloy</p><div class="track"><i style="width:0.12in"></i><span style="left:0.35in">minutes</span></div></div>
-  <div class="row"><p class="step">Make a batch of powder</p><div class="track"><i style="width:0.41in"></i><span style="left:0.64in">a day</span></div></div>
-  <div class="row"><p class="step">Print it: laser and metal powder</p><div class="track"><i style="width:1.22in"></i><span style="left:1.45in">days</span></div></div>
-  <div class="row slow"><p class="step"><b>Soak it in seawater</b>, then weigh it</p><div class="track"><i style="width:12.2in"></i><span style="right:0.35in;color:#fff">30 days</span></div></div>
-  <div class="row fast"><p class="step">The fast <b class="cu">electrochemical test</b>, by hand</p><div class="track"><i style="width:0.12in"></i><span style="left:0.35in">about 1 hour a spot</span></div></div>
+<!-- Sterling, 11 Dec: real pictures of each step, still showing the timeline of one experiment.
+     Pictures (make_images.py): (1) the lab's pycalphad phase fractions for C95800 NAB; (2) the lab's
+     atomizer melting a charge; (3) a laser cladding (blown-powder DED) head, Firstcomer, CC BY-SA 4.0;
+     (4) Cu-Ni 90/10 coupons in natural seawater, Sarfraz et al. 2024, Fig. 2c, CC BY 4.0.
+     The bar below is linear in time: 0.36 in a day, so 30 days = 10.8 in, a day = 0.36 in, "days"
+     (3 days) = 1.08 in; minutes and an hour are drawn at the 0.12 in minimum so they show. Steps and
+     times: the ONR YIP abstract; 30 days and the ~1 h screen: the copper plan (SOURCES.md). -->
+<figure class="shot" style="left:33.75in;top:4.55in;width:6.125in;height:3.2in"><img src="images/step-1-predict.jpg" alt="Our calculated phase fractions of nickel-aluminum bronze against temperature, as colored bands"><span class="label"><span class="n">1</span>Predict: minutes</span></figure>
+<figure class="shot" style="left:40.125in;top:4.55in;width:6.125in;height:3.2in"><img src="images/step-2-powder.jpg" alt="Our atomizer's crucible glowing as it melts the metal"><span class="label"><span class="n">2</span>Make powder: a day</span></figure>
+<figure class="shot" style="left:33.75in;top:7.95in;width:6.125in;height:3.2in"><img src="images/step-3-print.jpg" alt="A laser cladding head blowing metal powder into a melt pool, sparks flying"><span class="label"><span class="n">3</span>Print it: days</span></figure>
+<figure class="shot" style="left:40.125in;top:7.95in;width:6.125in;height:3.2in"><img src="images/step-4-soak.jpg" alt="A copper-nickel coupon hanging in a tank of seawater, green with corrosion"><span class="label"><span class="n">4</span>Soak: 30 days</span></figure>
+<p class="lab" style="left:33.75in;top:11.38in;width:12.5in">One experiment, to scale in time (1–3 in gray):</p>
+<div class="line" style="left:33.75in;top:12.15in;width:12.5in">
+  <i style="left:0;width:0.12in"></i><i style="left:0.16in;width:0.36in"></i><i style="left:0.56in;width:1.08in"></i>
+  <i class="soak" style="left:1.68in;width:10.8in"></i><span style="right:0.35in;color:#fff">4 Soak: 30 days</span>
 </div>
+<div class="line" style="left:33.75in;top:13.0in;width:12.5in">
+  <i class="fast" style="left:0;width:0.12in"></i><span style="left:0.35in;color:var(--copper)">The fast electrochemical test, by hand: 1 hour</span>
+</div>
+<p class="credit" style="left:33.75in;top:13.85in;width:12.5in">Photos: Firstcomer (CC BY-SA 4.0); Sarfraz et al.,<br><i>Materials</i> 2024 (CC BY 4.0)</p>
 
 <!-- ===================== BOTTOM LEFT: THE CUBXL RUNS IT ===================== -->
 <div class="hd" style="left:19.15in;top:15.95in;width:13.3in"><span>We’re setting up the CubXL to run</span><br><b>the one-hour test by itself,</b><br><span class="q">spot after spot, through the night</span></div>
@@ -225,29 +236,33 @@ img { display: block; }
 <figure class="shot" style="left:25.95in;top:23.95in;width:6.15in;height:4.55in"><img src="images/spot-4-photo.jpg" alt="The head camera photographing the tested spot"><span class="label"><span class="n">4</span>Photograph the spot</span></figure>
 
 <p class="lab" style="left:19.5in;top:28.6in;width:12.6in;color:#5f5f5f">Frames from our 3D animation of the plan</p>
-<!-- ===================== BOTTOM RIGHT: WHAT JARRETT DID ===================== -->
-<div class="hd" style="left:33.35in;top:15.95in;width:13.3in"><span>Jarrett readied three pieces of it:</span><br><b>the potentiostat, cap seals and E-stop;</b><br><span class="q">next, a first spot on a known alloy</span></div>
+<!-- ===================== BOTTOM RIGHT: WHAT THE TEST READS ===================== -->
+<!-- Sterling, 11 Dec: explain what the electrochemical result tells us, with simulated data for a
+     good and a bad alloy. LPR: a +/-10 mV nudge around the open-circuit potential; the slope is
+     1/Rp, and the corrosion rate goes as 1/Rp (Stern-Geary). The two alloys are made up
+     (make_images.py lpr_sim_plot). The gap: Edison's precedent search (c1-08) and the ONR YIP
+     proposal; SOURCES.md -->
+<div class="hd" style="left:33.35in;top:15.95in;width:13.3in"><span>The test nudges the voltage of a spot;</span><br><b>the current shows how fast it corrodes:</b><br><span class="q">less current means a better alloy</span></div>
 <div class="card" style="left:33.35in;top:18.85in;width:13.3in;height:10.6in"></div>
-<figure class="pic plot" style="left:33.7in;top:19.2in;width:4.4in;height:3.0in"><img src="figures/lpr-10k.png" alt="Current against voltage through a 10 kilo-ohm test resistor: nine points on a straight line"></figure>
-<p class="did" style="left:38.45in;top:19.3in;width:7.9in"><b>Found a potentiostat</b> to borrow; it reads a 10 kΩ test resistor as <b class="cu">10.0 kΩ</b></p>
-<figure class="pic" style="left:33.7in;top:22.75in;width:4.4in;height:3.0in"><img src="images/jarrett-cap-pour.jpg" alt="Jarrett pouring silicone into the vial caps on a scale"></figure>
-<p class="did" style="left:38.45in;top:22.85in;width:7.9in"><b>Poured the silicone seals</b> of the robot’s magnetic vial caps</p>
-<figure class="pic" style="left:33.7in;top:26.3in;width:4.4in;height:3.0in"><img src="images/jarrett-estop.jpg" alt="The CubXL on a bench with its E-stop box in front"></figure>
-<p class="did" style="left:38.45in;top:26.4in;width:7.9in"><b>Tested the E-stop</b>: it stopped the robot in <b class="cu">4 of 4</b> runs</p>
+<figure class="pic plot" style="left:33.55in;top:19.05in;width:8.2in;height:6.5in"><img src="figures/lpr-simulated.png" alt="Simulated current against a 10 millivolt voltage nudge for two alloys: a steep line for the alloy that corrodes fast, about 0.2 mm a year, and a nearly flat line for the one that resists seawater, about 0.02 mm a year"></figure>
+<p class="did" style="left:42.05in;top:19.35in;width:4.3in"><b>Why:</b> a metal that dissolves gives up electrons, so faster corrosion means more current</p>
+<p class="did" style="left:33.8in;top:25.85in;width:12.4in">Robots already run these tests on thin films and steel; we found none on printed copper alloys</p>
+<p class="ref" style="left:33.8in;top:27.4in;width:12.4in">DeCost et al., <i>JOM</i> 2022; Persaud et al.,<br><i>npj Mater. Degrad.</i> 2026</p>
 
 <!-- ===================== FOOTER ===================== -->
-<img class="qr" src="figures/qr-project-page.svg" alt="QR code: the corrosion section of the Digital Alloy Lab project page" style="left:19.15in;top:30.35in;width:2.75in;height:2.75in">
-<p class="url" style="left:22.1in;top:30.3in;width:7.6in">Scan to watch the<br>CubXL test one spot<br>(animation). More:<br><b>vertical-cloud-lab.github.io</b><br><b>/digital-alloy-lab</b></p>
-<img class="head" src="images/heads/jarrettshupe.jpg" alt="Jarrett Shupe" style="left:30.2in;top:30.35in;width:1.915in;height:1.915in">
-<p class="name" style="left:29.9in;top:32.4in;width:2.51in"><b>Jarrett</b><br>Shupe</p>
-<img class="head" src="images/heads/benwhitney5463.jpg" alt="Ben Whitney" style="left:32.71in;top:30.35in;width:1.915in;height:1.915in">
-<p class="name" style="left:32.41in;top:32.4in;width:2.51in">Ben<br>Whitney</p>
-<img class="head" src="images/heads/sgbaird.jpg" alt="Sterling Baird" style="left:35.22in;top:30.35in;width:1.915in;height:1.915in">
-<p class="name" style="left:34.92in;top:32.4in;width:2.51in">Sterling<br>Baird</p>
-<img class="logo" src="images/vcl_logo.png" alt="Vertical Cloud Laboratory" style="left:41.9in;top:30.45in;width:4.75in;height:1.29in">
-<img class="logo" src="images/byu_logo.png" alt="Brigham Young University" style="left:42.75in;top:31.95in;width:2.95in;height:1.49in">
-<p class="affil" style="left:19.15in;top:34.05in;width:27.5in">This work was done in the High Impact BYU Experiential Research (HIYER) program, BYU Mechanical Engineering.</p>
-<p class="affil" style="left:19.15in;top:34.71in;width:27.5in">The potentiostat is on loan from Dr. Jason Porter. The CubXL and its software come from Ursa Laboratories.</p>
+<!-- as robot-arms' poster after Sterling's note (robot-arms PR 102, 11 Dec): a bigger QR code, short
+     grey credits left of the logos, the logos larger -->
+<img class="qr" src="figures/qr-project-page.svg" alt="QR code: the corrosion section of the Digital Alloy Lab project page" style="left:19.15in;top:30.45in;width:4.1in;height:4.1in">
+<p class="url" style="left:23.6in;top:30.45in;width:6.1in">Scan to watch the CubXL<br>test one spot, and more:<br><b>vertical-cloud-lab</b><br><b>.github.io</b><br><b>/digital-alloy-lab</b></p>
+<img class="head" src="images/heads/jarrettshupe.jpg" alt="Jarrett Shupe" style="left:30.0in;top:30.45in;width:1.915in;height:1.915in">
+<p class="name" style="left:29.7in;top:32.5in;width:2.51in"><b>Jarrett</b><br>Shupe</p>
+<img class="head" src="images/heads/benwhitney5463.jpg" alt="Ben Whitney" style="left:32.51in;top:30.45in;width:1.915in;height:1.915in">
+<p class="name" style="left:32.21in;top:32.5in;width:2.51in">Ben<br>Whitney</p>
+<img class="head" src="images/heads/sgbaird.jpg" alt="Sterling Baird" style="left:35.02in;top:30.45in;width:1.915in;height:1.915in">
+<p class="name" style="left:34.72in;top:32.5in;width:2.51in">Sterling<br>Baird</p>
+<p class="ack" style="left:30.0in;top:33.95in;width:10.2in">Credit: HIYER, BYU Mech Eng<br>Potentiostat on loan: Dr. Jason Porter<br>CubXL: Alex Chan, Ursa Laboratories</p>
+<img class="logo" src="images/vcl_logo.png" alt="Vertical Cloud Laboratory" style="left:40.4in;top:30.45in;width:6.25in;height:1.695in">
+<img class="logo" src="images/byu_logo.png" alt="Brigham Young University" style="left:41.3in;top:32.75in;width:4.45in;height:2.244in">
 
 </main>
 </body>
