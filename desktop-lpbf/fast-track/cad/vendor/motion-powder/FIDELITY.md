@@ -132,6 +132,11 @@ cartridge's two sleeves leave it together (they touch in LulzBot's photo too).
 | FT-1V (cube) | out along -x, along x -84, up 35.6 mm at y 54-74 so it passes 7.6 mm over the vibration motor's cable, to feedthrough 1's face | 218 | 158.8, side by side (7.2) | 12.6 / 13.9 / 17.6 | 16.4 |
 | FT-0 | the TC alone to the gland (no block heaters) | 230 | none | - / - / 25.0 | - |
 
+The vibration motor's cable moves with the hopper. `ft_checks.py`'s recoater sweep sweeps FT-1V's hopper over its
+whole 101.6 mm travel (13 positions, exact booleans) against the leads drawn as wires. It finds no clash. The closest
+the moving cable comes is 2.52 mm to the extensions and 5.39 mm to the block TC, both at the end of travel
+(hx -45.8). The old Ø6 tube came within 1.5 mm.
+
 **What the model shows about the design.** (1) The leads are 215 mm and every route is longer, so the leads are
 spliced inside the box; the tightest has 2.6 to 3.2 mm to spare, so the stations can't move further along. (2) In
 FT-1V the eight leads, the TC,
