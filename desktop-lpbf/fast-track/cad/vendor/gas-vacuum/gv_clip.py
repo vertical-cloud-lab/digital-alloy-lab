@@ -113,7 +113,10 @@ def render(out, base):
         # cameras read back as set (PyVista 0.49, VTK 9.6)
         pl = pv.Plotter(shape=(1, 2), off_screen=True, window_size=(W, H), border=False)
         pl.set_background((0.98, 0.98, 0.97))
-        ms = {w: [(pv.read(str(out / b["file"])), b["color"]) for b in meta[w][k]] for w in ("old", "new")}
+        # each part laid on its side (its own z along x) before it turns about z: most are bodies of revolution about
+        # their z, which looked the same from every side (the KF25 feedthroughs moved 0.01/255 a frame standing up)
+        ms = {w: [(pv.read(str(out / b["file"])).rotate_y(90.0, point=(0.0, 0.0, 0.0)), b["color"])
+                  for b in meta[w][k]] for w in ("old", "new")}
         bb = np.array([m.bounds for w in ms for m, _ in ms[w]])
         lo, hi = bb[:, 0::2].min(0), bb[:, 1::2].max(0)
         c, r = (lo + hi) / 2, float(np.linalg.norm(hi - lo)) / 2
@@ -131,6 +134,7 @@ def render(out, base):
                 pl.camera_position = [tuple(eye), tuple(c), (0.0, 0.0, 1.0)]
                 pl.camera.view_angle = 30
                 pl.renderer.ResetCameraClippingRange()
+            pl.render()            # PyVista 0.49's screenshot() renders only on its first call: without this, no turn
             img = Image.fromarray(pl.screenshot(return_img=True))
             d = ImageDraw.Draw(img)
             d.rectangle((0, 0, W, 58), fill=(250, 250, 248))
