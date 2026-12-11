@@ -94,8 +94,9 @@ bounding box and face count, and its drawing's callouts.
   quote too. The other **20 were quoted again**.
 - **MK-09e** went from three gussets to one full triangle, so it was quoted again at quantity 1.
   The other two gussets are now a new piece, MK-09g.
-- **MK-19** (camera port blocks, 3) is no longer in the design. **MK-19b** (camera port blocks, 2)
-  and **MK-21a** (light-port blocks, 2) replace it.
+- **MK-19** (3 port rings, one design for the camera port and the two light ports) is no longer
+  in the design. **MK-19b** (camera port blocks, 2) and **MK-21a** (light-port blocks, 2) replace
+  it, each with its boss at an angle.
 - **Four pieces are new:** MK-09g, MK-15d (a bent sheet hold-down over the AE sensor), MK-19b
   and MK-21a.
 
@@ -154,7 +155,8 @@ and setup, not cutting).
 
 "All by the fab plan" is each piece's fab-plan cost: its expected hours at $65/h, plus SendCutSend's
 price for the sheet pieces the plan buys there, plus the outside wire EDM on MK-24 at the middle of
-the plan's $350–1,250 estimate. A mix takes, per piece, the cheaper of the plan and that Xometry
+the plan's $350–1,250 estimate. MK-12b and MK-15d have no SendCutSend price yet, so their plan
+cost is only their prep hours. A mix takes, per piece, the cheaper of the plan and that Xometry
 option. The calls (next sections) add the need dates.
 
 ### By state
@@ -183,8 +185,8 @@ each part's production days and price per tier:
   the quotes themselves (card date minus the slowest part's production days): 1 for expedite, 2 for
   standard, 3 for domestic economy and 3–4 for economy.
 - **Order day: Mon Dec 14**, the schedule's. Xometry's dates are for an order today (Fri Dec 11),
-  one business day earlier. Ordering today would change two calls, MK-02a and MK-16, which would
-  then arrive in time from Xometry and save under $500 between them.
+  one business day earlier. Ordering today would change three calls, MK-02a, MK-09g and MK-16,
+  which would then arrive in time from Xometry and save under $500 between them.
 - **Need dates** come from the flat study's two-person schedule
   ([`schedule_flat.json`](../../flat/out/schedule_flat.json), expected hours, orders on Dec 14):
   S1 and S2 pieces by Dec 18, FT-0's by Dec 21 and FT-1's by Dec 23. FT-1V and FT-1T3 come after
