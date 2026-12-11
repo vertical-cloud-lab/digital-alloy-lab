@@ -307,11 +307,51 @@ def bundle(rims, tips, zs, free_pp=True, free_d=True, ellipse=True, spec=True, d
 
 
 # ------------------------------------------------------------------ (c) silhouettes
-def model_mesh():
+def model_mesh(bumpers=True):
     sys.path.insert(0, str(HERE.parent))
     import mon_parts
-    v, t = mon_parts.picoscope_4824a().tessellate(0.05, 0.3)
+    v, t = mon_parts.picoscope_4824a(bumpers=bumpers).tessellate(0.05, 0.3)
     return np.array([(p.x, p.y, p.z) for p in v]), np.array(t), mon_parts.PICO
+
+
+def bumpers(cam):
+    """How far the frames' corners stand proud of their faces (the photo-only band at all four corners without them):
+    the model without its bumpers, plus the frames' outline where |x| > x0 extruded pf ahead of the front face and pr
+    behind the rear one, through the solved camera against the photo's mask. A grid over x0 and 0.5 mm steps of pf
+    and pr; for each x0 the best IoU, and the range of pf (pr) within 0.0005 of it with the other at its best."""
+    import mon_parts
+    X, T, PICO = model_mesh(bumpers=False)
+    img = cv2.imread(str(SRC / FILES["photo"][0]))
+    photo = filled(img.min(axis=2) < 235, 7)
+    R = np.array(cam["R"])
+    proj = lambda X_: (lambda Xc: np.c_[cam["f"] * Xc[:, 0] / Xc[:, 2] + cam["cx"],
+                                       cam["f"] * Xc[:, 1] / Xc[:, 2] + cam["cy"]])((X_ + [0.0, PICO["D"] / 2, 0.0]) @ R.T + cam["t"])
+    base = raster(proj(X), T, photo.shape)
+    D, ol, memo = PICO["D"], mon_parts.pico_outline(), {}
+
+    def blocks(p, side, x0):
+        if (p, side, x0) not in memo:
+            y0, y1 = (-D / 2 - p, -D / 2) if side == "front" else (D / 2, D / 2 + p)
+            sh = mon_parts._xz_prism(ol, y0, y1).cut(mon_parts._box(-x0, x0, y0 - 1, y1 + 1, -1, 50))
+            v, t = sh.tessellate(0.1, 0.3)
+            memo[(p, side, x0)] = raster(proj(np.array([(q.x, q.y, q.z) for q in v])), np.array(t), photo.shape)
+        return memo[(p, side, x0)]
+
+    res = {}
+    for x0 in (72.0, 75.0, 77.5, 80.0, 82.5):
+        g = {}
+        for pf in np.arange(9.0, 15.01, 0.5):
+            for pr in np.arange(7.0, 13.01, 0.5):
+                m = base | blocks(float(pf), "front", x0) | blocks(float(pr), "rear", x0)
+                g[(float(pf), float(pr))] = float((photo & m).sum() / (photo | m).sum())
+        b = max(g, key=g.get)
+        fr = [k[0] for k, v in g.items() if k[1] == b[1] and v >= g[b] - 0.0005]
+        rr = [k[1] for k, v in g.items() if k[0] == b[0] and v >= g[b] - 0.0005]
+        res[str(x0)] = dict(front=b[0], rear=b[1], iou=round(g[b], 5), front_range=[min(fr), max(fr)],
+                            rear_range=[min(rr), max(rr)])
+    m0 = base
+    res["without"] = round(float((photo & m0).sum() / (photo | m0).sum()), 5)
+    return res
 
 
 def raster(P2, T, shape):
@@ -368,6 +408,7 @@ def main():
     alts = dict(no_spec=bundle(rims, tips, zs, spec=False), d_fixed_170=bundle(rims, tips, zs, free_d=False, spec=False),
                 first_inputs=bundle(rims, tips, zs_first))
     iou_res, PICO = silhouettes(fit["camera"], dw)
+    bump = bumpers(fit["camera"])
     P = fit["params"]
     case = {k: dict(value=P[k][0], sd=P[k][1], **{f"delta_{a}": round(alts[a]["params"][k][0] - P[k][0], 3)
                                                   for a in alts if k in alts[a]["params"]})
@@ -392,6 +433,9 @@ def main():
             ("gen z", PICO["gen"][1], "rear drawing: contact", (rr["gen_contact"]["z"], sg(20))),
             ("m4 z", PICO["m4"][1], "rear drawing", (rr["m4_head"]["z"], sg(19))),
             ("usb x", PICO["usb"][0], "rear drawing", (rr["usb"]["x"], sg(23))), ("usb z", PICO["usb"][1], "rear drawing", (rr["usb"]["z"], sg(22)))]
+    bb = bump[str(PICO["bumper"]["x0"])]                     # half the range within 0.0005 IoU, as its spread
+    rows += [("bumper.front", PICO["bumper"]["front"], "photo: silhouette", (bb["front"], (bb["front_range"][1] - bb["front_range"][0]) / 2)),
+             ("bumper.rear", PICO["bumper"]["rear"], "photo: silhouette", (bb["rear"], (bb["rear_range"][1] - bb["rear_range"][0]) / 2))]
     drawn = [dict(key=k, drawn=v, source=src, measured=m[0], sd=m[1], differs=bool(abs(v - m[0]) > m[1]))
              for k, v, src, m in rows]
     srcs = {k: dict(file=fn, url=u, sha256=hashlib.sha256((SRC / fn).read_bytes()).hexdigest()) for k, (fn, u, _) in FILES.items()}
@@ -401,7 +445,7 @@ def main():
     out = dict(part="PicoScope 4824A (MON8)", sources=srcs, drawing=dw, photo=dict(
         rims=rims, tips={str(k): v for k, v in tips.items()}, inputs_from_drawing=zs, adopted=fit, case=case,
         alternatives={a: {k: v for k, v in b.items() if k != "per_point_px"} for a, b in alts.items()}),
-        iou=iou_res, drawn=drawn)
+        bumpers=bump, iou=iou_res, drawn=drawn)
     OUT.write_text(json.dumps(out, indent=1, default=to_f) + "\n")
     print(json.dumps(dict(case=case, iou=iou_res, rms=fit["rms_px"], max=fit["max_px"], sigma0=fit["sigma0"],
                           differs=[d for d in drawn if d["differs"]]), indent=1, default=to_f))

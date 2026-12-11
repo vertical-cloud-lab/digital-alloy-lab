@@ -1221,8 +1221,76 @@
    }
   }
  },
+ "bumpers": {
+  "72.0": {
+   "front": 11.0,
+   "rear": 8.5,
+   "iou": 0.98366,
+   "front_range": [
+    9.5,
+    11.5
+   ],
+   "rear_range": [
+    7.0,
+    10.5
+   ]
+  },
+  "75.0": {
+   "front": 11.0,
+   "rear": 9.0,
+   "iou": 0.98613,
+   "front_range": [
+    10.0,
+    11.5
+   ],
+   "rear_range": [
+    7.0,
+    11.5
+   ]
+  },
+  "77.5": {
+   "front": 11.5,
+   "rear": 9.5,
+   "iou": 0.98725,
+   "front_range": [
+    10.5,
+    12.0
+   ],
+   "rear_range": [
+    8.0,
+    12.5
+   ]
+  },
+  "80.0": {
+   "front": 11.5,
+   "rear": 11.5,
+   "iou": 0.9865,
+   "front_range": [
+    10.5,
+    12.0
+   ],
+   "rear_range": [
+    8.5,
+    13.0
+   ]
+  },
+  "82.5": {
+   "front": 11.5,
+   "rear": 12.0,
+   "iou": 0.98422,
+   "front_range": [
+    10.5,
+    12.0
+   ],
+   "rear_range": [
+    9.0,
+    13.0
+   ]
+  },
+  "without": 0.96864
+ },
  "iou": {
-  "photo": 0.9686,
+  "photo": 0.9873,
   "front": 0.9917,
   "rear": 0.9929
  },
@@ -1433,6 +1501,22 @@
    "source": "rear drawing",
    "measured": 21.79,
    "sd": 0.078,
+   "differs": false
+  },
+  {
+   "key": "bumper.front",
+   "drawn": 11.5,
+   "source": "photo: silhouette",
+   "measured": 11.5,
+   "sd": 0.75,
+   "differs": false
+  },
+  {
+   "key": "bumper.rear",
+   "drawn": 9.5,
+   "source": "photo: silhouette",
+   "measured": 9.5,
+   "sd": 2.25,
    "differs": false
   }
  ]

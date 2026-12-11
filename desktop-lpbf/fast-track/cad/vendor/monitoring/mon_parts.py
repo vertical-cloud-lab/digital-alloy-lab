@@ -905,6 +905,9 @@ PICO = dict(
           (42.03, 60.35), (61.64, 79.96)),          # the colored channel labels A-H, x extents (drawing)
     pad_z=(13.79, 30.48), led=(0.0, 16.22, 2.91),
     feet=dict(x=71.05, d=11.7, h=3.44),
+    bumper=dict(x0=77.5, front=11.5, rear=9.5),   # the frames' corners (|x| > x0, the outline's full height) stand
+    #   proud of the faces: 11.5 (10.5-12.0) at the front, 9.5 (8.0-12.5) at the rear, fitted to the photo's silhouette
+    #   (fit/picoscope_4824a.py, bumpers()); over them 168.6, the front ones 0.4 past the BNCs' tips
     gen=(70.0, 20.71), m4=(0.0, 19.29, 8.7, 8.5, 2.0, 3.0), usb=(-22.77, 21.79, 12.2, 13.5, 11.6, 12.5, 9.0),
 )
 # The end frames' outline (both ends, drawing), (x, z) pairs for the left half, the right mirrored: the side, its bar
@@ -971,12 +974,13 @@ def _bnc_jack(face_y, x, z, out_dir):
     return jack.cut(_cyl(3.75, (x, face_y + out_dir * (L - 1.0), z), d, 2.0))      # the insulator's recess
 
 
-def picoscope_4824a():
+def picoscope_4824a(bumpers=True):
     """PicoScope 4824A in its local frame (see PICO): two gray end frames (the drawing's outline, Lb deep) around the
-    blue case, whose top carries 15 grooves on a 10 mm pitch; the front panel 1.29 behind the front frame's face with
-    eight BNCs (20.03 apart, rims 11.09 past the face), their colored labels and the LED; the rear panel with the
-    generator's BNC, the M4 earth terminal and the USB 3.0 type-B port; four feet. Over the connectors 147.62 + 2 x
-    11.09 = 169.8 (Pico: 170)."""
+    blue case, whose top carries 15 grooves on a 10 mm pitch; the frames' corner bumpers standing proud of their faces
+    (bumpers=False leaves them out, for the fit); the front panel 1.29 behind the front frame's face with eight BNCs
+    (20.03 apart, rims 11.09 past the face), their colored labels and the LED; the rear panel with the generator's
+    BNC, the M4 earth terminal and the USB 3.0 type-B port; four feet. Over the connectors 147.62 + 2 x 11.09 = 169.8,
+    over the bumpers 168.6 (Pico: 170)."""
     D, Lb, pn = PICO["D"], PICO["Lb"], PICO["panel"]
     yf, yr = -D / 2, D / 2
     ol = pico_outline()
@@ -986,6 +990,11 @@ def picoscope_4824a():
         fr = _xz_prism(ol, y0, y0 + Lb)
         cut_y0, cut_y1 = (yf - 1.0, yf + pn) if y0 == yf else (yr - pn, yr + 1.0)
         shapes.append(fr.cut(_xz_prism(_xz_rrect(ox, oz0, oz1, orr), cut_y0, cut_y1)))
+    if bumpers:                                               # the corners proud of the faces (both sides of each)
+        bp = PICO["bumper"]
+        for y0, y1 in ((yf - bp["front"], yf + 0.5), (yr - 0.5, yr + bp["rear"])):
+            mid = _box(-bp["x0"], bp["x0"], y0 - 1.0, y1 + 1.0, -1.0, PICO["H"] + 1.0)
+            shapes.append(_xz_prism(ol, y0, y1).cut(mid))
     bd = PICO["body"]
     hw, r, zt = bd["hw"], bd["r"], PICO["z_top"]
     prof = [(-hw, bd["z0"]), (hw, bd["z0"]), (hw, zt - r)]
