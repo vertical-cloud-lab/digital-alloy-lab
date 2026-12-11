@@ -1,0 +1,296 @@
+{
+ "source": "AutomationDirect 2D drawing CWBS12-33-30C03.pdf (9/23/2025): back, side and front views",
+ "scale_pt_per_mm": 1.41715,
+ "px_per_mm": 20.0,
+ "view_extents_mm": {
+  "back": [
+   44.81,
+   79.0
+  ],
+  "side": [
+   137.47,
+   78.41
+  ],
+  "front": [
+   44.81,
+   78.41
+  ]
+ },
+ "rows_vs_side_view_top_mm": {
+  "back": 0.0,
+  "side": 0.0,
+  "front": 0.0
+ },
+ "model": {
+  "makers' solids (both STEPs cached)": {
+   "views": [
+    {
+     "view": "back",
+     "orientation": "x to the left (mirrored)",
+     "iou": 0.9965,
+     "outline_mm": {
+      "median": 0.05,
+      "p95": 0.05,
+      "max": 0.071
+     },
+     "sideways_shift_mm": 0.0,
+     "height_free": {
+      "iou": 0.9965,
+      "shift_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "orientation_note": "the silhouette is mirror-symmetric (both ways within 0.0005 IoU), so this is third-angle projection's: the back seen from behind",
+     "other_orientation_iou": 0.9965
+    },
+    {
+     "view": "side",
+     "orientation": "depth to the right, the feet at x_d 0 (fit/weg_cwbs12.py)",
+     "iou": 0.995,
+     "outline_mm": {
+      "median": 0.05,
+      "p95": 0.2,
+      "max": 1.556
+     },
+     "sideways_shift_mm": 0.05,
+     "height_free": {
+      "iou": 0.995,
+      "shift_mm": [
+       0.05,
+       0.0
+      ]
+     }
+    },
+    {
+     "view": "front",
+     "orientation": "x to the right",
+     "iou": 0.9965,
+     "outline_mm": {
+      "median": 0.05,
+      "p95": 0.05,
+      "max": 0.1
+     },
+     "sideways_shift_mm": 0.0,
+     "height_free": {
+      "iou": 0.9965,
+      "shift_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "orientation_note": "the silhouette is mirror-symmetric (both ways within 0.0005 IoU), so this is third-angle projection's: the front seen from the front",
+     "other_orientation_iou": 0.9965
+    }
+   ],
+   "step_bores_din_xy_d": [
+    [
+     4.9,
+     36.16,
+     4.5
+    ],
+    [
+     39.9,
+     36.16,
+     4.5
+    ],
+    [
+     8.4,
+     33.33,
+     4.3
+    ],
+    [
+     22.4,
+     33.33,
+     4.3
+    ],
+    [
+     36.4,
+     33.33,
+     4.3
+    ],
+    [
+     37.55,
+     21.51,
+     4.3
+    ],
+    [
+     7.25,
+     21.16,
+     4.3
+    ],
+    [
+     17.35,
+     21.16,
+     4.3
+    ],
+    [
+     7.25,
+     -18.84,
+     4.3
+    ],
+    [
+     17.35,
+     -18.84,
+     4.3
+    ],
+    [
+     37.55,
+     -19.19,
+     4.3
+    ],
+    [
+     8.4,
+     -31.01,
+     4.3
+    ],
+    [
+     22.4,
+     -31.01,
+     4.3
+    ],
+    [
+     36.4,
+     -31.01,
+     4.3
+    ],
+    [
+     4.9,
+     -33.84,
+     4.5
+    ],
+    [
+     39.9,
+     -33.84,
+     4.5
+    ]
+   ]
+  },
+  "drawn (DAL_VENDOR_CAD=0)": {
+   "views": [
+    {
+     "view": "back",
+     "orientation": "x to the left (mirrored)",
+     "iou": 0.9971,
+     "outline_mm": {
+      "median": 0.05,
+      "p95": 0.05,
+      "max": 0.18
+     },
+     "sideways_shift_mm": 0.0,
+     "height_free": {
+      "iou": 0.9971,
+      "shift_mm": [
+       0.0,
+       -0.05
+      ]
+     },
+     "orientation_note": "the silhouette is mirror-symmetric (both ways within 0.0005 IoU), so this is third-angle projection's: the back seen from behind",
+     "other_orientation_iou": 0.9971
+    },
+    {
+     "view": "side",
+     "orientation": "depth to the right, the feet at x_d 0 (fit/weg_cwbs12.py)",
+     "iou": 0.9949,
+     "outline_mm": {
+      "median": 0.05,
+      "p95": 0.25,
+      "max": 2.5
+     },
+     "sideways_shift_mm": 0.0,
+     "height_free": {
+      "iou": 0.9949,
+      "shift_mm": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "view": "front",
+     "orientation": "x to the right",
+     "iou": 0.9971,
+     "outline_mm": {
+      "median": 0.05,
+      "p95": 0.05,
+      "max": 0.18
+     },
+     "sideways_shift_mm": 0.0,
+     "height_free": {
+      "iou": 0.9971,
+      "shift_mm": [
+       0.0,
+       -0.05
+      ]
+     },
+     "orientation_note": "the silhouette is mirror-symmetric (both ways within 0.0005 IoU), so this is third-angle projection's: the front seen from the front",
+     "other_orientation_iou": 0.9971
+    }
+   ]
+  }
+ },
+ "holes": {
+  "drawing_back_view": [
+   [
+    4.9,
+    36.16,
+    4.5,
+    69
+   ],
+   [
+    39.88,
+    36.16,
+    4.48,
+    44
+   ],
+   [
+    22.4,
+    1.16,
+    4.0,
+    54
+   ],
+   [
+    4.9,
+    -33.85,
+    4.5,
+    38
+   ],
+   [
+    39.9,
+    -33.85,
+    4.5,
+    42
+   ]
+  ],
+  "drawing_note": "(x, y, dia., vertices fitted): y from the side view's rail (third-angle rows); x from the back view's middle, moved by its fitted sideways shift (the makers' solids), so the pattern's middle is the model's by construction and only the spacing tests it",
+  "drawn_model": [
+   [
+    4.9,
+    36.16,
+    4.5
+   ],
+   [
+    39.9,
+    36.16,
+    4.5
+   ],
+   [
+    4.9,
+    -33.84,
+    4.5
+   ],
+   [
+    39.9,
+    -33.84,
+    4.5
+   ]
+  ],
+  "dimensioned": {
+   "spacing": [
+    35.0,
+    70.0
+   ],
+   "dia": 4.5
+  }
+ }
+}
