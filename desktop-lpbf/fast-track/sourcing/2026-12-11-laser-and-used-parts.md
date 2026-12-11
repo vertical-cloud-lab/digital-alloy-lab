@@ -409,6 +409,8 @@ country), and the beam quality or the fiber core of its D25-F50 WC collimator's 
 2. Service history.
 3. The cost and lead time to fit a new fiber and collimator to a YLR-400-SM-EOS.
 4. Whether its RS-232 command set matches the YLR-AC/WC's.
+5. Whether the P30-001277 collimator already in the BOM (L2, $495 OBO on eBay; its listing gives no connector or beam
+   size) takes rank 2's HLC-8 plug, and what beam diameter it gives. If it does, rank 2 needs no new collimator.
 
 ## 8. Sites that stopped me, and what wasn't read
 
