@@ -913,8 +913,8 @@ def write_md(res):
               f"{', '.join(over)} peak at up to **{top} A**, with every heater on in the warm-up and the PC and the Zaber supply at "
               "their nameplate maximum input. A load that runs 3 h or more may take only 80 % of its breaker (NEC "
               "210.20(A)): 12 A on a 15 A branch. The warm-up lasts 10-15 min, and with the heaters held the branch "
-              f"carries at most {held} A, so this is a peak, not a continuous load. It still "
-              f"{'sits at' if top <= 15.0 else 'goes past'} the 15 A breaker's limit, so either:", "",
+              f"carries at most {held} A, so this is a peak, not a continuous load. It "
+              f"{'still sits at' if top <= 15.0 else 'goes past'} the 15 A breaker's limit, so either:", "",
               "- run the cabinet from a 20 A branch (NEMA 5-20), or",
               f"- give the Ø40 bed the HRP-600-24 as well. Its power factor is 0.99, against the LRS-350-24's 0.55 "
               f"(it has no PFC), so it draws {save:.1f} A less for the same {n * w:.0f} W.", ""]

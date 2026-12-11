@@ -53,8 +53,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2186,
-     "need_mm": 2595,
+     "route_mm": 2181,
+     "need_mm": 2590,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -108,8 +108,8 @@
     {
      "key": "laser",
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
-     "route_mm": 1117,
-     "need_mm": 1473,
+     "route_mm": 1112,
+     "need_mm": 1468,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -119,8 +119,8 @@
     {
      "key": "mains_pc",
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
-     "route_mm": 259,
-     "need_mm": 572,
+     "route_mm": 258,
+     "need_mm": 571,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -272,8 +272,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2186,
-     "need_mm": 2595,
+     "route_mm": 2181,
+     "need_mm": 2590,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -327,8 +327,8 @@
     {
      "key": "laser",
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
-     "route_mm": 1117,
-     "need_mm": 1473,
+     "route_mm": 1112,
+     "need_mm": 1468,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -338,8 +338,8 @@
     {
      "key": "mains_pc",
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
-     "route_mm": 259,
-     "need_mm": 572,
+     "route_mm": 258,
+     "need_mm": 571,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -611,8 +611,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2186,
-     "need_mm": 2595,
+     "route_mm": 2181,
+     "need_mm": 2590,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -666,8 +666,8 @@
     {
      "key": "laser",
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
-     "route_mm": 1117,
-     "need_mm": 1473,
+     "route_mm": 1112,
+     "need_mm": 1468,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -677,8 +677,8 @@
     {
      "key": "mains_pc",
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
-     "route_mm": 259,
-     "need_mm": 572,
+     "route_mm": 258,
+     "need_mm": 571,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -699,7 +699,7 @@
     {
      "key": "eth",
      "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
-     "route_mm": 233,
+     "route_mm": 234,
      "need_mm": 545,
      "stock_mm": 2000,
      "min_bend": 24.0,
@@ -813,7 +813,7 @@
     }
    ],
    "notes": [
-    "cabinet rails used: A 443 mm, B 327 mm, C 402 mm, D 174 mm"
+    "cabinet rails used: A 443 mm, B 327 mm, C 401 mm, D 174 mm"
    ],
    "devices": 69
   },
@@ -980,7 +980,7 @@
       "src": "Mean Well HRP-600 data sheet and test report (115 VAC)"
      }
     ],
-    "mains_A": 13.4,
+    "mains_A": 14.0,
     "mains_parts": [
      [
       "SDR-240-24",
@@ -1004,7 +1004,7 @@
      ],
      [
       "Zaber PS14S-48V37",
-      1.9
+      2.5
      ]
     ],
     "cabinet_W": 139.0,
@@ -1013,14 +1013,14 @@
     "held_W": 79.0,
     "held_dT_K": 11.6,
     "held_src": "analysis/out/fea/thermal_t3.md: 24.1 + 62.7 W at the end of the first hour, as drawn",
-    "held_mains_A": 10.2
+    "held_mains_A": 10.8
    },
    "cables": [
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2186,
-     "need_mm": 2595,
+     "route_mm": 2181,
+     "need_mm": 2590,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1074,8 +1074,8 @@
     {
      "key": "laser",
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
-     "route_mm": 1117,
-     "need_mm": 1473,
+     "route_mm": 1112,
+     "need_mm": 1468,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -1085,8 +1085,8 @@
     {
      "key": "mains_pc",
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
-     "route_mm": 259,
-     "need_mm": 572,
+     "route_mm": 258,
+     "need_mm": 571,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -1107,7 +1107,7 @@
     {
      "key": "eth",
      "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
-     "route_mm": 233,
+     "route_mm": 234,
      "need_mm": 545,
      "stock_mm": 2000,
      "min_bend": 24.0,
@@ -1232,7 +1232,7 @@
     }
    ],
    "notes": [
-    "cabinet rails used: A 443 mm, B 327 mm, C 448 mm, D 210 mm"
+    "cabinet rails used: A 443 mm, B 327 mm, C 447 mm, D 210 mm"
    ],
    "devices": 76
   },
@@ -1399,7 +1399,7 @@
       "src": "Mean Well LRS-350 data sheet: 6.8 A at 115 VAC full load"
      }
     ],
-    "mains_A": 14.7,
+    "mains_A": 15.3,
     "mains_parts": [
      [
       "SDR-240-24",
@@ -1423,7 +1423,7 @@
      ],
      [
       "Zaber PS14S-48V37",
-      1.9
+      2.5
      ]
     ],
     "cabinet_W": 109.0,
@@ -1432,14 +1432,14 @@
     "held_W": 71.0,
     "held_dT_K": 10.4,
     "held_src": "analysis/out/fea/thermal.md: 56.8 W total, steady",
-    "held_mains_A": 10.3
+    "held_mains_A": 10.9
    },
    "cables": [
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2201,
-     "need_mm": 2611,
+     "route_mm": 2196,
+     "need_mm": 2605,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1493,8 +1493,8 @@
     {
      "key": "laser",
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
-     "route_mm": 1117,
-     "need_mm": 1473,
+     "route_mm": 1112,
+     "need_mm": 1468,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -1504,8 +1504,8 @@
     {
      "key": "mains_pc",
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
-     "route_mm": 259,
-     "need_mm": 572,
+     "route_mm": 258,
+     "need_mm": 571,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -1526,7 +1526,7 @@
     {
      "key": "eth",
      "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
-     "route_mm": 233,
+     "route_mm": 234,
      "need_mm": 545,
      "stock_mm": 2000,
      "min_bend": 24.0,
@@ -1640,7 +1640,7 @@
     }
    ],
    "notes": [
-    "cabinet rails used: A 443 mm, B 327 mm, C 448 mm, D 210 mm"
+    "cabinet rails used: A 443 mm, B 327 mm, C 447 mm, D 210 mm"
    ],
    "devices": 74
   },
@@ -1807,7 +1807,7 @@
       "src": "Mean Well LRS-350 data sheet: 6.8 A at 115 VAC full load"
      }
     ],
-    "mains_A": 14.7,
+    "mains_A": 15.3,
     "mains_parts": [
      [
       "SDR-240-24",
@@ -1831,7 +1831,7 @@
      ],
      [
       "Zaber PS14S-48V37",
-      1.9
+      2.5
      ]
     ],
     "cabinet_W": 109.0,
@@ -1840,14 +1840,14 @@
     "held_W": 71.0,
     "held_dT_K": 10.4,
     "held_src": "analysis/out/fea/thermal.md: 56.8 W total, steady",
-    "held_mains_A": 10.3
+    "held_mains_A": 10.9
    },
    "cables": [
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2186,
-     "need_mm": 2595,
+     "route_mm": 2181,
+     "need_mm": 2590,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1901,8 +1901,8 @@
     {
      "key": "laser",
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
-     "route_mm": 1117,
-     "need_mm": 1473,
+     "route_mm": 1112,
+     "need_mm": 1468,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -1912,8 +1912,8 @@
     {
      "key": "mains_pc",
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
-     "route_mm": 259,
-     "need_mm": 572,
+     "route_mm": 258,
+     "need_mm": 571,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -1934,7 +1934,7 @@
     {
      "key": "eth",
      "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
-     "route_mm": 233,
+     "route_mm": 234,
      "need_mm": 545,
      "stock_mm": 2000,
      "min_bend": 24.0,
@@ -2059,7 +2059,7 @@
     }
    ],
    "notes": [
-    "cabinet rails used: A 443 mm, B 327 mm, C 448 mm, D 210 mm"
+    "cabinet rails used: A 443 mm, B 327 mm, C 447 mm, D 210 mm"
    ],
    "devices": 76
   }
