@@ -13,58 +13,24 @@ import cadquery as cq
 from .catalog import SPEC
 from .connectors import DSUB
 from .din import RAIL_H, din_profile_body
-from .geom import Item, V, box, comp, cyl, cut_all, rbox, slot_row
+from .geom import Item, V, box, comp, cyl, slot_row
 
 
 def pc_tower(key="pc"):
-    """A tower PC: a sheet-steel case (hollow, walls 1 mm, a 15 mm plastic front bezel) with its rear I/O panel, the
-    supply's fan grille and IEC C14 inlet, and the expansion-slot covers. Only the slot named by s["card_slot"] is
-    open (the RTC4's); the others show as covers. The motherboard is on the right wall (x = W), so the slots are
-    horizontal strips on the rear, stacked at the PCI pitch of 20.32 mm, the cards' brackets running -x from it."""
+    """The tower PC that hosts the RTC4: the Dell Pro Tower QCT1250, drawn in dell_tower.py from Dell's owner's
+    manual (#363, wave 2): the case, front bezel and I/O, the rear panel with its I/O receptacles, the four slot
+    openings (covers on all but the RTC4's), the supply's face with its C14 inlet, the grilles, the lock hardware and
+    the labels. The motherboard is on the right wall (x = W), so the slots are horizontal strips on the rear, stacked
+    at the PCI pitch of 20.32 mm, the cards' brackets running -x from it. Only the slot named by card_slot is open."""
+    from . import dell_tower as DT                             # noqa: PLC0415
     s = dict(SPEC[key])
-    W, D, H = s["W"], s["D"], s["H"]
-    fz = s.get("feet_h", 0.0)
-    case = rbox(0, W, 0, D, fz, H, r=s.get("r", 3.0), edges="|Y")
-    case = case.cut(box(1.0, W - 1.0, s.get("bezel", 15.0), D - 1.0, fz + 1.0, H - 1.0))
-    cuts = []
-    x0s, x1s = s["slots_x"]
-    for k in range(s["n_slots"]):
-        zc = s["slot_z0"] + k * 20.32
-        if k == s.get("card_slot", 0):
-            cuts.append(box(x0s, x1s, D - 1.5, D + 0.1, zc - 6.0, zc + 6.0))       # open: the card's bracket fills it
-        else:
-            cuts.append(box(x0s, x1s, D - 0.4, D + 0.1, zc - 8.5, zc + 8.5))       # a slot cover, set in 0.4 mm
-    px0, px1, pz0, pz1 = s["psu"]
-    cuts.append(box(px0, px1, D - 0.6, D + 0.1, pz0, pz1))
-    for (x0, x1, z0, z1) in s.get("rear_io", ()):
-        cuts.append(box(x0, x1, D - 0.6, D + 0.1, z0, z1))
-    for (x0, x1, z0, z1) in s.get("front_ports", ()):
-        cuts.append(box(x0, x1, -0.1, 1.5, z0, z1))
-    for v in s.get("side_vents", ()):                       # (n, pitch, w, L, y0, z)
-        n, pitch, w, L, y0, z = v
-        cuts += [box(-0.1, 1.1, y0 + k * pitch - w / 2, y0 + k * pitch + w / 2, z - L / 2, z + L / 2)
-                 for k in range(n)]
-    case = cut_all(case, cuts)
-    it = Item(key, s["pn"])
-    it.add("case", case, s.get("color", "black"))
-    if fz:
-        it.add("feet", comp([box(x - 15, x + 15, y - 8, y + 8, 0, fz) for x in (25.0, W - 25.0)
-                             for y in (30.0, D - 30.0)]), "dark")
-    if s.get("power_button"):
-        bx, bz = s["power_button"]
-        it.add("button", cyl(5.0, (bx, -0.8, bz), "y", 0.8), "light_gray")
-    gx0, gx1, gz0, gz1 = s.get("psu_grille", (px0 + 4, px0 + 64, pz0 + 6, pz1 - 6))
-    it.add("psu_grille", box(gx0, gx1, D - 0.6, D - 0.1, gz0, gz1), "dark")
-    if s.get("exhaust"):
-        ex0, ex1, ez0, ez1 = s["exhaust"]
-        it.add("exhaust", box(ex0, ex1, D - 0.6, D - 0.1, ez0, ez1), "dark")
-    ix, iz = s["iec"]
-    it.add("iec_inlet", box(ix - 13.75, ix + 13.75, D - 0.6, D + 0.6, iz - 9.75, iz + 9.75), "dark")
-    it.port("iec", (ix, D + 0.6, iz), (0, 1, 0))
-    for name, (x, z) in s.get("rear_ports", {}).items():
-        it.port(name, (x, D, z), (0, 1, 0))
-    it.meta.update(W=W, D=D, H=H, slots_x=(x0s, x1s), slot_z0=s["slot_z0"], card_slot=s.get("card_slot", 0),
-                   mb_x=s.get("mb_x", W - 20.0))
+    bad = DT.check_spec(s)
+    if bad:
+        raise ValueError("catalog.SPEC[%r] disagrees with dell_tower.py: %s" % (key, "; ".join(bad)))
+    it = DT.dell_tower(s)
+    it.key = key
+    it.meta.update(W=DT.W, D=DT.D, H=DT.H, slots_x=DT.COVER_X, slot_z0=DT.SLOT_Z0, card_slot=DT.CARD_SLOT,
+                   mb_x=s["mb_x"])
     return it
 
 

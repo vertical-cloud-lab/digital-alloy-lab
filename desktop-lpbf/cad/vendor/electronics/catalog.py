@@ -209,12 +209,7 @@ SPEC = {
                  slot=7.9),
     # ---- computing ----
     "pc": dict(pn="Dell Pro Tower QCT1250 (or OptiPlex Tower 7020: same case), a free full-height PCIe x16 slot", W=154.0,
-               D=293.0, H=324.3, feet_h=0.0, r=3.0, bezel=14.0, slots_x=(34.0, 137.1), slot_z0=90.6, n_slots=4,
-               card_slot=1, mb_x=141.0, psu=(8.0, 146.0, 10.0, 80.0), psu_grille=(77.3, 136.2, 12.3, 72.0),
-               iec=(106.2, 56.7), rear_io=((104.0, 143.6, 165.0, 314.0),), front_ports=((116.4, 148.4, 189.6, 316.9),),
-               power_button=(131.6, 306.8), exhaust=(15.8, 101.9, 184.4, 270.1),
-               side_vents=(),
-               rear_ports={"eth": (114.4, 175.5), "usb": (131.75, 195.8)}),
+               D=293.0, H=324.3, slot_z0=91.04, n_slots=4, card_slot=1, mb_x=141.0),   # drawn in dell_tower.py
     "rtc4": dict(pn="SCANLAB RTC4 PCIe board (used, tested)", board=(161.0, 106.65), pcie_y=(45.0, 65.3),
                  bracket=(100.36, 18.42, 0.86), finger_d=4.5,
                  chips=((60.0, 55.0, 27.0, 27.0, 2.5), (110.0, 40.0, 20.0, 20.0, 2.0), (120.0, 80.0, 14.0, 10.0, 2.0)),
