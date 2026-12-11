@@ -1043,6 +1043,97 @@ def pico_usb_port():
     return (ux, PICO["D"] / 2 - PICO["panel"], uz), (0.0, 1.0, 0.0)
 
 
+# MON8b (#363 integration): the PicoScope's USB 3.0 cable, L-com CA3A-90UB-1M (a straight type A plug, an up-angle
+# type B plug). L-com's drawing CA3A-90UB rev A gives: each plug's nose 11.75 (0.463 in.) min out of its hood; the B
+# plug 27.5 (1.08 in.) over its nose and hood along the mating axis, so its hood is 15.75 deep; the cable Ø5.5 (0.217
+# in.) nominal, minimum bend radius 55 (2.17 in.). The hoods' widths and heights and the strain reliefs are not
+# dimensioned: est. from the drawing's proportions. The port is 22.5 from the Dell tower's bezel, too close for a
+# straight B plug (about 35 before its cable can bend); the up-angle hood's back clears the bezel by 3.8. The B nose is
+# drawn 11.0 x 10.4, inside child 7's 11.6 x 12.5 opening, seated 8.8 of its 9.0 depth (the receptacle is ours).
+USB3 = dict(od=5.5, R=55.0, nose=11.75, mate=27.5, seat=8.8,
+            b_nose=(11.0, 10.4), b_hood=(17.0, 8.0, 20.0), b_relief=(9.0, 6.5, 14.0),     # hood: width, below, above
+            a_hood=(8.5, 16.0, 30.0), a_relief=(7.5, 6.5, 12.0), a_gap=0.5)
+# the Dell tower's front USB 5 Gbps port, in ft_model's frame less the bench's z: ft_electrical.PC_X0/PC_Y0 plus
+# dell_tower.FRONT_PORTS['front_usb_5g'] (standing on end, 6.5 x 13.6); checked against the built tower in the checks
+PC_FRONT_USB = (470.0 + (124.32 + 130.82) / 2, -30.0, (216.16 + 229.80) / 2)
+
+
+def usb_b_up_plug():
+    """The CA3A-90UB's up-angle B plug in the PicoScope's frame: its nose in the rear USB port, the hood behind the
+    rear frame's face, the strain relief and the cable leaving up (+z). Returns (shape, where the relief ends)."""
+    (ux, rp, uz), _ = pico_usb_port()
+    nw, nh = USB3["b_nose"]
+    y0 = rp - USB3["seat"]
+    y1 = y0 + USB3["nose"]
+    y2 = y0 + USB3["mate"]
+    hw, hb, ha = USB3["b_hood"]
+    nose = _box(ux - nw / 2, ux + nw / 2, y0, y1, uz - nh / 2, uz + nh / 2)
+    hood = _rbox(ux - hw / 2, ux + hw / 2, y1, y2, uz - hb, uz + ha, 2.0)
+    yc = (y1 + y2) / 2
+    d0, d1, L = USB3["b_relief"]
+    relief = cq.Solid.makeCone(d0 / 2, d1 / 2, L, V(ux, yc, uz + ha), V(0, 0, 1))
+    return _fuse([nose, hood, relief]), (ux, yc, uz + ha + L)
+
+
+def usb_a_plug(port):
+    """The CA3A-90UB's straight A plug in a port standing on end (its 12 mm side vertical) on a face toward -y, in
+    ft_model's frame: the hood 0.5 in front of the face (the shell inside the receptacle isn't drawn), the relief,
+    the cable leaving -y. Returns (shape, where the relief ends)."""
+    x, y, z = port
+    w, h, L = USB3["a_hood"]
+    y0 = y - USB3["a_gap"]
+    hood = _rbox(x - w / 2, x + w / 2, y0 - L, y0, z - h / 2, z + h / 2, 2.0)
+    d0, d1, Lr = USB3["a_relief"]
+    relief = cq.Solid.makeCone(d0 / 2, d1 / 2, Lr, V(x, y0 - L, z), V(0, -1, 0))
+    return _fuse([hood, relief]), (x, y0 - L - Lr, z)
+
+
+def usb_cable_parts(px, py, zb):
+    """MON8b in ft_model's frame, the PicoScope at (px, py, zb): the up-angle B plug, the A plug in the tower's front
+    USB 5 Gbps port, and the cable between them at R 55: up 279 from the B plug in the 22 mm between the scope and the
+    tower, over the closed-loop box to 132 in front of the port, down, and back into the A plug. Returns (rows, info)."""
+    bp, b_end = usb_b_up_plug()
+    b_end = (b_end[0] + px, b_end[1] + py, b_end[2] + zb)
+    ax, ay, az = PC_FRONT_USB
+    ap, a_end = usb_a_plug((ax, ay, az + zb))
+    R = USB3["R"]
+    zt = a_end[2] + 2 * R + 1.6                       # the high leg: the drop to the A plug holds its two bends
+    y3 = a_end[1] - R - 5.0
+    pts = [b_end, (b_end[0], b_end[1], zt), (a_end[0], y3, zt), (a_end[0], y3, a_end[2]), a_end]
+    cab, info = lead_path(pts, [R] * 3, USB3["od"] / 2)
+    plugs = _comp([bp.translate(V(px, py, zb)), ap])
+    hood_b = USB3["mate"] - USB3["nose"]
+    total = info["length_mm"] + (hood_b + USB3["b_hood"][2] + USB3["b_relief"][2]) + \
+        (USB3["nose"] + USB3["a_hood"][2] + USB3["a_relief"][2])
+    info.update(total_with_plugs_mm=round(total, 1), bought_mm=1000.0)
+    return [("PicoScope USB 3.0 cable's plugs: L-com CA3A-90UB-1M, up-angle B in the scope, straight A in the "
+             "tower's front 5 Gbps port (MON8b)", plugs, "black", "MON8b", 1.0),
+            ("PicoScope USB 3.0 cable, Ø5.5 at R 55 (L-com CA3A-90UB-1M; MON8b)", cab, "cable", "MON8b", 1.0)], info
+
+
+# MON10's shelf (#363 integration): the box's base (183.4 x 115.4) is wider than the 113.4 between the scope's end
+# frames, so it bore on about 1 mm of each. The shelf is a 1.6 mm (0.063 in.) 5052-H32 sheet, laser cut and bent:
+# a plate over the whole scope resting on the four corner pads' crests (z 38.79), and a 7.3 mm flange down over each
+# end frame's top bar, between its corner bumpers (1.5 clear of each), which locate it both ways; the rear flange is
+# notched round the USB plug. The box sits on the plate, two M4 flat heads up through it into the box's floor (not
+# drawn). Ours; local frame as PICO.
+SHELF = dict(t=1.6, gap=0.3, half_x=94.0, flange_x=76.0, flange_z=31.5, notch=10.5)
+
+
+def mon10_shelf():
+    """The shelf in the PicoScope's frame (see SHELF)."""
+    t, g = SHELF["t"], SHELF["gap"]
+    H, D = PICO["H"], PICO["D"]
+    yo = D / 2 + g + t
+    plate = _box(-SHELF["half_x"], SHELF["half_x"], -yo, yo, H, H + t)
+    fx, fz = SHELF["flange_x"], SHELF["flange_z"]
+    fl = [_box(-fx, fx, -yo, -yo + t, fz, H + 0.01), _box(-fx, fx, yo - t, yo, fz, H + 0.01)]
+    ux = PICO["usb"][0]
+    notch = _box(ux - SHELF["notch"], ux + SHELF["notch"], D / 2 + 1.0, yo + 1.0, fz - 1.0, H + t + 1.0)
+    fl[1] = fl[1].cut(notch)                              # the rear flange and the plate's edge, round the USB hood
+    return _fuse([plate.cut(notch)] + fl)
+
+
 # --------------------------------------------------------------------------------------------------
 # MON6 thermocouples (issue 353): the box-air probe's bulkhead union and the two surface patches
 # --------------------------------------------------------------------------------------------------
@@ -1762,13 +1853,17 @@ BENCH = dict(pico=(535.0, -125.0), ledd=((290.0, -320.0), (290.0, -252.0)))   # 
 
 
 def bench_parts(zb):
-    """MON8, MON10 and the LED drivers on the bench (z = zb its top): the PicoScope where ft_model's envelope was,
-    the closed-loop box on top of it (front panels both to -y), the two LEDD1B drivers beside the safety relay box."""
+    """MON8, MON10 and the LED drivers on the bench (z = zb its top): the PicoScope where ft_model's envelope was, its
+    USB cable to the PC (MON8b), the closed-loop box on its shelf on top of it (front panels both to -y), the two
+    LEDD1B drivers beside the safety relay box."""
     px, py = BENCH["pico"]
     rows = [("Digitizer: PicoScope 4824A (MON8)", picoscope_4824a().translate(V(px, py, zb)), "blue", "MON8", 1.0)]
+    rows += usb_cable_parts(px, py, zb)[0]
+    rows.append(("Closed-loop box shelf: 1.6 mm 5052, bent, on the PicoScope's corner pads (MON10)",
+                 mon10_shelf().translate(V(px, py, zb)), "alu_dark", "MON10", 1.0))
     for name, shp in mon10_box().items():
         col = "alu" if "Hammond" in name or "lid" in name else ("pcb" if "board" in name or "Pitaya" in name else "black")
-        rows.append((name, shp.translate(V(px, py, zb + PICO["H"])), col, "MON10", 1.0))     # on the corner pads' crests
+        rows.append((name, shp.translate(V(px, py, zb + PICO["H"] + SHELF["t"])), col, "MON10", 1.0))   # on the shelf
     ld = [ledd1b().translate(V(x, y, zb)) for x, y in BENCH["ledd"]]
     rows.append(("LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3", _comp(ld), "thor", "MON2", 1.0))
     return rows

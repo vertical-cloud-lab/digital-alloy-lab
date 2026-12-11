@@ -137,7 +137,8 @@ P = dict(
     laser_at=(-613.7, -130.0),    # #348: the 6U chassis' center x and its front panel's face y (it faces -y); its
                                   # handles 15 mm behind FT-1V's pump, which keeps its place in front of it
     fiber_R=145.0, fiber_lead=150.0,   # #348: the process fiber's bend radius (IPG: >= 100 unstressed) and straight lead
-    fiber_coil=(150.0, 10.0),          # #348: the spare fiber's coil: radius, bundle radius (drawn as a keep-out)
+    fiber_coil=(150.0, 10.0),          # #348: the spare coil hung on the riser (unused since #363's integration: the
+                                       # spare is on the support mast's reel, lo_parts.FSUP, at R 172.4)
     laser="L1",                  # #348: "L1" the YLR-400-SM-EOS, "L1b" the backup YLR-200-SM-EOS (same 6U chassis)
     axis_off=(0.0, -30.0),       # lens axis 30 mm in front of the plate centre: no specular return into the fiber core
                                  # (process worker, 2026-11-27); the head, lens, input stack and collar follow it
@@ -1171,17 +1172,29 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     fib, FIB_INFO = LO.filleted_path(fpts, [Rf] * (len(fpts) - 2), yl["spec"]["cable_d"] / 2)
     add("Process fiber", fib, C["fiber"], lpid, "optics")
     # #348: the spare fiber. IPG's single-mode fibers come 5, 10, 15 or 20 m long and L1's listing doesn't say which:
-    # at 5 m, 2.9 m is spare, coiled loosely at R 150 (3 turns, a bundle about Ø20), hung on the riser behind the
-    # laser, clear of the drawn fiber (a longer fiber adds turns, not width). Nothing holds it or the high run yet.
-    rc, rb = P["fiber_coil"]
-    zr0, zr1 = p0.z + Rf, p5.z - Rf                                          # the riser's straight part
-    cc = V(p0.x - rc - rb - yl["spec"]["cable_d"] / 2 - 2.0, p0.y + Rf + 5.0, (zr0 + zr1) / 2)
+    # at 5 m, 3.1 m is spare (a longer fiber adds turns, not width). #363 integration (child 1's hand-off 4): what holds
+    # the riser, the high run and the spare (lo_parts.fiber_supports): an 80/20 30-3030 mast on the bench top right of
+    # the laser, a boom on it along the run and a drop from the boom beside the riser, cushioned loop clamps on their
+    # slots (3 on the riser, 2 on the run), and the spare wound slack (3 turns, a bundle about Ø20) on a reel on the
+    # mast's side, its inside at R 162 (IPG: >= 100 laid slack). The route is unchanged.
+    c2 = V(*fpts[2])                                                         # the riser's top corner
+    run_u = V(fpts[3][0] - c2.x, fpts[3][1] - c2.y, 0.0)
+    fs, FS_INFO = LO.fiber_supports((c2.x, c2.y), run_u.toTuple(), zb, c2.z, yl["spec"]["cable_d"])
+    add("Fiber supports: 80/20 30-3030 mast, boom and drop (L12)", fs["frame"], C["alu"], "L12", "optics")
+    add("Fiber supports: 80/20 30-4302 brackets (5) (L12)", fs["brackets"], C["alu_dark"], "L12", "optics")
+    add("Fiber supports: M6 button heads (8) (L12)", fs["screws"], C["ss"], "L12", "optics")
+    add("Fiber supports: 13117 T-nuts (8) (L12)", fs["nuts"], C["ss"], "L12", "optics")
+    add("Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)", fs["clamps"], C["black"], "L12",
+        "optics")
+    add("Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)", fs["reel"], C["white"], "L12",
+        "optics")
+    rc = FS_INFO["coil"]["R"]
     add(f"Keep-out: the process fiber's spare coil (a 5 m fiber: {(5000.0 - FIB_INFO['length_mm']) / 1000:.1f} m, "
-        f"R {rc:g}), hung on its riser behind the laser", cq.Solid.makeTorus(rc, rb, cc, V(0, 1, 0)), C["fiber"], "",
-        "keepout", opacity=0.35)
+        f"R {rc:g}), wound on its reel on the support mast", fs["coil"], C["fiber"], "", "keepout", opacity=0.35)
     FIBER[state] = dict(FIB_INFO, start=[round(v, 1) for v in p0.toTuple()], end=[round(v, 1) for v in tail.toTuple()],
                         spare_at_5m_mm=round(5000.0 - FIB_INFO["length_mm"], 1),
-                        coil=dict(center=[round(v, 1) for v in cc.toTuple()], R=rc, bundle_r=rb, plane="x-z"),
+                        coil=dict(FS_INFO["coil"], plane="normal to the axis", on="the support mast's reel"),
+                        supports={k: v for k, v in FS_INFO.items() if k != "coil"},
                         high_run_above_bench_mm=round(p5.z - zb, 1))
     add("PC with the RTC4 (or RTC5) (tower, est.)", box(420, 590, -20, 400, zb, zb + 380), C["black"], "C1", "bench")
     ysu = (ry[1] + hp + 5, ry[1] + hp + 35) if g3 else (ry[1] - hp - 30, ry[1] - hp)   # g3: behind the back post

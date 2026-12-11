@@ -224,6 +224,7 @@ JOINTS = [
     ("KF-25 ports", "Cube ", "the centering ring on the port's face"),
     ("Box mounting screws", "Saginaw", "through the back's mounting holes"),
     ("Box mounting screws", "T-slot base", "M6 into the support rails' T-nuts"),
+    ("Fiber supports: M6 button heads", "Fiber supports: 13117 T-nuts", "screws threaded into the T-nuts"),
 ] + __import__("mp_model").JOINTS          # #349: the stages', piston's and recoater's real parts (vendor/motion-powder)
 JOINTS += M.GV.JOINTS       # #351: the gas, vacuum and O2 parts' threads, stubs, KF joints and bodies (gv_model.py)
 JOINTS += __import__("ft_doser").JOINTS   # #363: the doser line's own contacts (FT-1's planned upgrade, build(doser=True))

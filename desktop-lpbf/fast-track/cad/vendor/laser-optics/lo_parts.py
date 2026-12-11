@@ -1023,6 +1023,92 @@ def d4ns_2cf():
     cd, cl, cy = D["conduit"]
     return sw.cut(_cyl(cd / 2, (0, cy, -bl - 1), (0, 0, 1), cl + 1))                   # G1/2 entry (est.)
 
+
+# --------------------------------------------------------------------------------------------------
+# The process fiber's supports (#363 integration, child 1's hand-off 4). A gallows of 80/20 30-3030 square to the
+# fiber's high run: a mast on the bench top beside the run (right of the laser chassis, inside the bench's back edge),
+# a boom on its top along the run, and a drop from the boom's far end beside the riser. Cushioned loop clamps for
+# 1/4 in. (MS21919WCH4 class, 6.35 bore over the Ø5.7 cable) hold the riser at 3 heights and the run at 2 points, each
+# on a face's slot (M5 x 10 button head, 80/20 13115 T-nut). The spare fiber is wound slack on a reel on the mast's
+# side: a 50 mm ring of 12 in. Sch 40 PVC pipe (OD 323.9: the coil's inside at R 162, IPG's slack limit 100) on a
+# Ø380 x 3 5052 disc bolted to the mast. Frame (s, n, z): s along the run in plan from the riser's axis toward the
+# head, n = z x s (to the run's right-back), z up; z = 0 at the world's.
+FSUP = dict(n_face=5.0, e=12.0, clamp=dict(bore=6.35, ro=5.0, w=9.5, t=1.6, head=(9.5, 2.75)),
+            s_mast=225.0, s_boom_end=440.0, z_drop=170.0, riser_clamps=(200.0, 450.0, 700.0),
+            run_clamps=(165.0, 425.0), reel=dict(od=323.85, wall=10.31, L=50.0, disc=(380.0, 3.0), gap=0.5,
+                                                  below_boom=5.0), bundle_r=10.0)
+
+
+def loop_clamp():
+    """A cushioned loop clamp in its own frame: the loop's axis along z through the origin, the mounting face the
+    plane y = ro (the loop's outer surface touches it), the tab on that face along +x to the hole at x = e, the button
+    head on the tab (est. from AS21919's form: 9.5 band, 1.6 tab)."""
+    c = FSUP["clamp"]
+    ro, w, t = c["ro"], c["w"], c["t"]
+    e = FSUP["e"]
+    ring = _cyl(ro, (0, 0, -w / 2), (0, 0, 1), w).cut(_cyl(c["bore"] / 2, (0, 0, -w / 2 - 1), (0, 0, 1), w + 2))
+    tab = _box(0.0, e + 6.0, ro - t, ro, -w / 2, w / 2)
+    tab = tab.cut(_cyl(2.6, (e, ro - t - 1, 0), (0, 1, 0), t + 2))
+    hd, hh = c["head"]
+    head = _cyl(hd / 2, (e, ro - t, 0), (0, -1, 0), hh)
+    return _fuse([ring, tab, head])
+
+
+def fiber_supports(origin, u, z_bench, z_run, cable_d):
+    """The supports in the world: origin = the riser's axis in plan (x, y), u = the run's direction in plan, z_run =
+    the run's centerline height. Returns ({name: shape}, info)."""
+    if str(CAD / "vendor" / "enclosure-frame") not in sys.path:
+        sys.path.insert(0, str(CAD / "vendor" / "enclosure-frame"))
+    import ef_tslot as T  # noqa: PLC0415
+    f = FSUP
+    u = V(u[0], u[1], 0.0).normalized()
+    n = V(-u.y, u.x, 0.0)
+    O = (origin[0], origin[1], 0.0)
+    pl = lambda s: place(s, O, u.toTuple(), n.toTuple())   # noqa: E731
+    nm = f["n_face"] + 15.0                               # the members' center line, 5 off the fiber's axis
+    zb_bot = z_run + f["e"] - 15.0                        # the boom's bottom face: its -n slot at the clamps' holes
+    sm, sd = f["s_mast"], f["e"]                          # the mast's and the drop's centers along s
+    mast = T.profile(30, (sm, nm, z_bench), "z", zb_bot - z_bench)
+    boom = T.profile(30, (sd - 15.0, nm, zb_bot + 15.0), "x", f["s_boom_end"] - (sd - 15.0))
+    drop = T.profile(30, (sd, nm, f["z_drop"]), "z", zb_bot - f["z_drop"])
+    br, scr, nut = [], [], []
+    for o, uu, vv, legs in (((sm + 15.0, nm, z_bench), (1, 0, 0), (0, 0, 1), (1,)),     # the mast's feet (wood
+                            ((sm, nm + 15.0, z_bench), (0, 1, 0), (0, 0, 1), (1,)),     # screws in the bench)
+                            ((sm + 15.0, nm, zb_bot), (1, 0, 0), (0, 0, -1), (0, 1)),   # the mast to the boom
+                            ((sm - 15.0, nm, zb_bot), (-1, 0, 0), (0, 0, -1), (0, 1)),
+                            ((sd + 15.0, nm, zb_bot), (1, 0, 0), (0, 0, -1), (0, 1))):  # the drop to the boom
+        b, s_, n_ = T.bracket(o, uu, vv, "30-4302")
+        br.append(b)
+        scr += [s_[i] for i in legs]
+        nut += [n_[i] for i in legs]
+    lc = loop_clamp()
+    clamps = []
+    for z in f["riser_clamps"]:                           # loop axis z, face +n (the drop's -n face), tab along +s
+        clamps.append(place(lc, (0.0, 0.0, z), (1, 0, 0), (0, 1, 0)))
+    for s in f["run_clamps"]:                             # loop axis along s, face +n (the boom's -n face), tab up
+        clamps.append(place(lc, (s, 0.0, z_run), (0, 0, 1), (0, 1, 0)))
+    r = f["reel"]
+    dd, dt = r["disc"]
+    zc = zb_bot - r["below_boom"] - dd / 2
+    n0 = nm + 15.0 + r["gap"]                             # the disc on the mast's +n face
+    disc = _cyl(dd / 2, (sm, n0, zc), (0, 1, 0), dt)
+    ring = _cyl(r["od"] / 2, (sm, n0 + dt, zc), (0, 1, 0), r["L"]).cut(
+        _cyl(r["od"] / 2 - r["wall"], (sm, n0 + dt - 1, zc), (0, 1, 0), r["L"] + 2))
+    Rc = r["od"] / 2 + f["bundle_r"] + 0.5                # 0.5 off the ring
+    nc = n0 + dt + f["bundle_r"] + 1.0
+    coil = cq.Solid.makeTorus(Rc, f["bundle_r"], V(sm, nc, zc), V(0, 1, 0))
+    out = {"frame": pl(_fuse([mast, boom, drop])), "brackets": pl(cq.Compound.makeCompound(br)),
+           "screws": pl(cq.Compound.makeCompound(scr)), "nuts": pl(cq.Compound.makeCompound(nut)),
+           "clamps": pl(cq.Compound.makeCompound(clamps)), "reel": pl(_fuse([disc, ring])), "coil": pl(coil)}
+    w = lambda s, nn, z: tuple(round(v, 1) for v in (V(*O) + u * s + n * nn + V(0, 0, z)).toTuple())   # noqa: E731
+    info = dict(mast_at=w(sm, nm, z_bench), mast_len=round(zb_bot - z_bench, 1),
+                boom_len=round(f["s_boom_end"] - sd + 15.0, 1), drop_len=round(zb_bot - f["z_drop"], 1),
+                clamps_riser_z=list(f["riser_clamps"]), clamps_run_s=list(f["run_clamps"]),
+                coil=dict(center=w(sm, nc, zc), R=round(Rc, 1), bundle_r=f["bundle_r"], axis=[round(v, 4) for v in
+                                                                                             n.toTuple()]),
+                profile_mm=round((zb_bot - z_bench) + (f["s_boom_end"] - sd + 15.0) + (zb_bot - f["z_drop"]), 1))
+    return out, info
+
 # --------------------------------------------------------------------------------------------------
 BUILDERS = {
     "ylr_sm_6u": lambda: ylr_sm_6u()["body"],
