@@ -372,7 +372,7 @@ def weg_contactor(key="contactor", label=None):
             for sh, col in blk:
                 for m in mk:
                     sh = sh.cut(m)
-                kept.append((names[col], sh, col))
+                kept.append((names.get(col, "aux block"), sh, col))
             out.bodies = kept
             out.meta["source"] = f'{out.meta["source"]} + {MODELS["contactor_block"]["file"]}'
         else:
