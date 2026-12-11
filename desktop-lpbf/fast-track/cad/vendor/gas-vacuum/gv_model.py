@@ -860,25 +860,31 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     zf = zb - FLOOR_DROP
     pu = GP_.mcm_4396K21()
     ip = pu.ports["intake"].p
-    x_in = -1155.0
+    # #363 child 4: the bellows comes down where it did (x -1155, left of the bench's edge at -860) and turns into the
+    # adapter on its 190.5 bend, so the pump sits that far left of the drop with its 3/8 in. flare toward the bench
+    x_drop = -1155.0
+    x_in = x_drop - 200.0 - (kf25_flare_adapter().ports["kf"].p[2] + 12.7)    # the adapter and the hose's KF stub
     pu = pu.placed((x_in - ip[0], y1_ - ip[1], zf))
     lay.part("FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21)", pu, "E3")
-    ad = face_to(kf25_flare_adapter(), "flare", pu.ports["intake"], up=(1, 0, 0))
+    # #363 child 4: the pump fitted to McMaster's photo puts its 3/8 in. flare on the intake cross's +x branch (the
+    # top one, under the grip, has no room for the 70 mm adapter), so the adapter lies along +x over the motor
+    ad = face_to(kf25_flare_adapter(), "flare", pu.ports["intake"], up=(0, 0, 1))
     lay.part("FT-1V pump intake adapter, 3/8 in. flare to KF25 (class)", ad, "E3")
-    kf_joint(lay, "FT-1V bellows on the pump", ad.ports["kf"], wing=(0, 1, 0))    # #363 child 4: the adapter is
-    # 17 mm shorter, so a wing toward the handle (-y) put the hand on it; +y, +x and -x are free (gv_checks.py)
+    kf_joint(lay, "FT-1V bellows on the pump", ad.ports["kf"], wing=(0, -1, 0))   # toward the room: up it meets
+    #                                                                     the grip, down the motor (gv_checks.py)
     fa_ = face_to(GP_.kf25_stub(12.7), "kf", va.ports["b"])
     fb_ = face_to(GP_.kf25_stub(12.7), "kf", ad.ports["kf"])
     lay.part("FT-1V bellows hose ends, KF25 (McMaster 3497N23)", G.GP("bf", {"a": fa_.bodies["stub"],
                                                                          "b": fb_.bodies["stub"]},
                                                                    {"a": GP_.SS, "b": GP_.SS}), "E3")
     a, b = np.array(fa_.ports["tube"].p), np.array(fb_.ports["tube"].p)
-    hs = G.hose_bent([tuple(a), (a[0], a[1], PUMP_RUN_Z), (x_in, a[1], PUMP_RUN_Z), tuple(b)], 36.5, 25.4, 190.5,
-                     190.5, "bellows")                       # #363: up from the valve, over the laser, down to the pump
+    hs = G.hose_bent([tuple(a), (a[0], a[1], PUMP_RUN_Z), (x_drop, a[1], PUMP_RUN_Z), (x_drop, b[1], b[2]),
+                      tuple(b)], 36.5, 25.4, 190.5, 190.5, "bellows")
+    # #363 child 4: up from the valve, over the laser, down beside the pump and into its adapter from +x
     lay.route("FT-1V bellows hose, KF25, 1 in. ID, 304 (McMaster 3497N23), length set by the route", hs, "E3", GP_.SS)
     lay.notes.append(f"FT-1V's bellows runs {hs.length / 25.4:.0f} in. from the valve up, over the laser and the "
-                     "bench's left edge, down to the pump on the floor; 3497N23 is 24 in. (McMaster's page), so the drawn run needs a longer "
-                     "one, or the pump nearer the cube.")
+                     "bench's left edge, down beside the pump on the floor and into its adapter; 3497N23 is 24 in. "
+                     "(McMaster's page), so the drawn run needs a longer one, or the pump nearer the cube.")
     # the gauge on the second port: KF25-KF16 reducer, KF16 joint, PVG-500
     p2 = G.Port((xs_l, y2_, z2_), (-1, 0, 0), "kf", 25)
     kf_joint(lay, "FT-1V gauge reducer on the left plate", p2)

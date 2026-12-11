@@ -289,41 +289,109 @@ def mcm_5169K72():
 src("mcm_4396K21", vendor="McMaster-Carr", pn="4396K21 (probably JB Industries Platinum DV-85N, by its specs)", grade="C",
     read="2026-12-11", url="https://www.mcmaster.com/4396K21/ ; https://www.wilson-company.com/images/document/FSC/"
     "3501E-H.pdf", price="$587.53 each (2026-12-11)",
-    dims="overall 14-1/2 x 5-5/8 x 12 in. to the handle (listing, re-read 2026-12-11 through the lab tunnel); layout "
-    "(motor, pump block, handle, flare intake on top) scaled from the catalog photo by the listed length; 1/4, 3/8 and "
-    "1/2 in. male flare intakes; 1/2 NPT male exhaust. The intake is redrawn as a forged flare tee (PUMP_TEE: center to "
-    "ends from Parker's 144F union tees, 3501E p. H8), its seat where vendor_parts put it: vendor_parts' 12 mm cross arm "
-    "sat 4 mm under the seat, where the adapter's 11 mm of female thread goes (#363 child 4). Not B: McMaster still "
-    "offers no CAD or drawing for it, and the pump it matches (JB's DV-85N: 3 cfm, 1/2 hp, 15 micron, 27 oz oil, "
-    "14-1/2 x 5-5/8 x 12 in. at a distributor) has only shipping sizes in JB's datasheet, flyer and catalog PC58",
+    dims="overall 14-1/2 x 5-5/8 x 12 in. to the handle (listing, re-read 2026-12-11 through the lab tunnel); 1/4, 3/8 "
+    "and 1/2 in. male flare intakes; 1/2 NPT male exhaust. The rest fitted to McMaster's product image (gv_pump_fit.py, "
+    "PUMP_FIT): a pinhole camera and 28 sizes, the listing's length and height held, silhouette IoU 0.910 and eight "
+    "hand-read keypoints at 6.0 px RMS (1 px is about 0.5 mm at the pump); the drawn pump scores IoU 0.910 at the same "
+    "camera. Each size's +- is in PUMP_FIT (block length +-10, motor radius and axis +-4). Guessed: the far face, the "
+    "ring's and end bell's depth, and which intake branch is the 3/8 in. (the +x one, the one with room for the "
+    "adapter). Not B: McMaster still offers no CAD or drawing for it, and the pump it matches (JB's DV-85N: 3 cfm, "
+    "1/2 hp, 15 micron, 27 oz oil, 14-1/2 x 5-5/8 x 12 in. at a distributor) has only shipping sizes in JB's datasheet, "
+    "flyer and catalog PC58",
     license="no CAD")
 
 
-# The intake: a forged SAE 45 deg flare tee, its 3/8 end up and its run along x (1/4 end -x, 1/2 end +x). Center to end
-# from Parker's union tees (3501E p. H8: 144F-6 m 1.04 in., 144F-6-6-4 m1 0.89, 144F-8-8-6 m 1.20); threads 5/8-18,
-# 7/16-20 and 3/4-16 (SAE J513). Which flare ends sit where is a guess from the photo (the listing gives the sizes).
-PUMP_TEE = dict(up=(26.4, 15.88), xm=(22.6, 11.11), xp=(30.5, 19.05), body=22.0, nose=1.5)
+# Fitted to McMaster's product image (one view, 726 x 688 px) by gv_pump_fit.py: a pinhole camera and these sizes, the
+# listing's length (end face to end bell) and height (to the grip's top) held. Each value's +- is where the fit's cost
+# (1 - silhouette IoU + the keypoints' error) rises by 0.004 with the rest held (gv_pump_fit.py's profiles, in steps of
+# 0.5, 1.3, 2.4, 4.1, 6.6, 10.4, 15.4, 20.4 ... mm, so each is the step past the edge). Frame: x along the pump (block
+# end face x -L/2, motor +x), y across (+y the finned face the image shows), z up from the feet.
+PUMP_FIT = dict(
+    L=368.3, W=142.9, H=304.8,        # the listing: 14-1/2 x 5-5/8 x 12 in. (W taken as the feet's span)
+    Lb=199.6,     # block, end face to the motor's ring (+-10)
+    Wb=119.9,     # block width (+-15)
+    zb0=34.5, zb1=195.3,              # block bottom (+-10) and top (+-4)
+    rv=38.7, rt=38.5, rbt=3.1,        # the block's vertical (-15 +10), top (-15 +60) and bottom edge radii
+    Rm=53.0, zm=82.5,                 # motor radius and axis height (+-4 each; a fit with the grip free to turn gave
+    #                                   61.7 and 110: one view tells the motor's size from its depth poorly)
+    ring=20.8, bell=13.2,             # the aluminum ring at the junction and the end bell: the view doesn't fix their
+    #                                   lengths (the cost stays within 0.004 across their bounds)
+    sbx0=36.4, sbx1=122.2, sbw=93.5, sbh=56.9,   # switch box on the motor: x from the ring's start (-60 +15, +-15),
+    #                                              width (-20 +25), height over the motor (+-7)
+    xh=-79.6, yh=-3.4, rb=24.7, Lg=120.3,       # handle post (-4 +7, +-7), bend radius (-4 +10), foam grip
+    #                                             length (-7 +15)
+    xi=-29.8, yi=24.1, zi=67.7,       # intake cross: x (-7 +4), y (+-7), its top cap's top above the block (+-7)
+    xo=-124.6, yo=13.0,               # oil-fill cap (+-10, +-15)
+    ys=-3.0, zs=155.0,                # sight glass on the end face (-20 +15, -15 +10)
+    xf1=73.6, xf2=-81.2,              # the base's cross feet (+-10, -10 +15)
+)
 
 
-def mcm_4396K21():
-    """Frame (vendor_parts): centered in x and y, feet on z 0, length along x (motor +x, pump block -x); the flare
-    intake on top of the block at (-89.2, 30, 245) pointing +z. vendor_parts drew the intake as a 16 mm stub with a
-    12 mm cross arm 10 mm under the seat, where a 3/8 in. female flare's 11 mm of thread would sit; it is redrawn here as
-    a flare tee (PUMP_TEE) with the seat where it was."""
-    xi, yi, zi = -89.15, 30.0, 245.0
-    t = PUMP_TEE
-    s = VP.mcm_4396K21().cut(box(xi - 22.0, xi + 22.0, yi - 8.5, yi + 8.5, 205.0, zi + 1.0))
-    m, d = t["up"]
-    zc = zi - m
-    b = t["body"] / 2
-    parts = [s, box(xi - b, xi + b, yi - b, yi + b, zc - b, zc + b), cyl(8.0, (xi, yi, 204.0), (0, 0, 1), zc - 204.0)]
-    for (mm, dd), p0, a in ((t["up"], (xi, yi, zc), (0, 0, 1)), (t["xm"], (xi, yi, zc), (-1, 0, 0)),
-                            (t["xp"], (xi, yi, zc), (1, 0, 0))):
-        a_ = np.array(a, float)
-        parts.append(cyl(dd / 2, p0, a, mm - t["nose"]))
-        parts.append(cone(dd / 2, dd / 2 - t["nose"], tuple(np.array(p0) + a_ * (mm - t["nose"])), a, t["nose"]))
-    return GP("mcm_4396K21", {"pump": fuse(parts)}, {"pump": BLUE},
-              {"intake": Port((xi, yi, zi), (0, 0, 1), "flare_m", 0.375)}, [])
+def mcm_4396K21(k=PUMP_FIT):
+    """Rotary-vane pump, McMaster 4396K21 (C): fitted to McMaster's product image (PUMP_FIT; silhouette IoU 0.910,
+    eight keypoints at 6.0 px RMS). The motor (black) with its junction ring and end bell (aluminum) and the switch box
+    on top; the cast block (aluminum) with its edge rounds, six fins on the +y face, the oil-fill cap and the sight
+    glass on its end; the handle (a chrome post and bend, the foam grip along x, its top at H); the intake cross on the
+    block (its +x branch the bare 3/8 in. male flare the adapter goes on, port 'intake' pointing +x); the cast base
+    (two cross feet, a spine, the motor's saddle and the block's pedestal). Bodies: motor, block, handle, grip, intake,
+    base."""
+    L, W, H = k["L"], k["W"], k["H"]
+    xe, xj = -L / 2, -L / 2 + k["Lb"]
+    xm0, xm1 = xj + k["ring"], L / 2 - k["bell"]
+    zb0, zb1, zm, Rm = k["zb0"], k["zb1"], k["zm"], k["Rm"]
+    hw = k["Wb"] / 2
+    # block: edge-rounded box, fins on +y, oil cap, sight glass
+    rv = min(k["rv"], hw - 0.5)
+    blk = cq.Workplane("XY").box(k["Lb"], k["Wb"], zb1 - zb0).translate(((xe + xj) / 2, 0, (zb0 + zb1) / 2))
+    blk = blk.edges("|Z").fillet(rv).faces(">Z").edges().fillet(min(k["rt"], rv - 0.3)).faces("<Z").edges().fillet(
+        k["rbt"]).val()
+    fins = [box(xe + rv + 4.0, xj - rv - 4.0, hw - 1.0, hw + 3.0, z, z + 5.0)
+            for z in np.linspace(zb0 + 22.0, zb1 - 30.0, 6)]
+    oil = cyl(14.0, (k["xo"], k["yo"], zb1 - 1.0), (0, 0, 1), 17.0)
+    sight = cyl(20.0, (xe + 3.0, k["ys"], k["zs"]), (-1, 0, 0), 4.0).cut(cyl(14.0, (xe + 1.0, k["ys"], k["zs"]),
+                                                                              (-1, 0, 0), 4.0))   # 1 mm proud
+    block = fuse([blk] + fins + [oil, sight])
+    # motor: ring, black can, end bell, switch box (the can's top cut where the box sits)
+    motor = fuse([cyl(Rm + 6.0, (xj, 0, zm), (1, 0, 0), k["ring"]), cyl(Rm, (xm0, 0, zm), (1, 0, 0), xm1 - xm0),
+                  cone(Rm + 2.0, Rm - 4.0, (xm1, 0, zm), (1, 0, 0), k["bell"]),
+                  rbox(xj + k["sbx0"], xj + k["sbx1"], -k["sbw"] / 2, k["sbw"] / 2, zm + Rm - 12.0, zm + Rm + k["sbh"],
+                       8.0)])
+    # handle: post on the block's top, a quarter bend toward +x, the foam grip (its own body) and an end cap
+    zg = H - 16.0
+    zp1 = zg - k["rb"]
+    post = cyl(9.5, (k["xh"], k["yh"], zb1), (0, 0, 1), zp1 - zb1)
+    bend = (cq.Workplane("XY", origin=(k["xh"], k["yh"], zp1)).circle(9.5)
+            .revolve(90, (k["rb"], 0, 0), (k["rb"], 1, 0)).val())          # about +y: from up to +x
+    g0 = np.array([k["xh"] + k["rb"], k["yh"], zg])
+    handle = fuse([post, bend])
+    grip = fuse([cyl(16.0, tuple(g0), (1, 0, 0), k["Lg"]), cyl(13.0, tuple(g0 + [k["Lg"], 0, 0]), (1, 0, 0), 10.0)])
+    # intake cross (the listing's 1/4, 3/8 and 1/2 in. male flares): a hex base in a boss on the block, the 1/2 in. up
+    # and the 1/4 in. toward -x, both capped as in the photo; the 3/8 in. toward +x, bare, the adapter on it (its seat
+    # 30 +-4 from the cross's axis: Parker's 144F-6 tee has 26.4, the photo's cap ended 36 out). Which branch is which
+    # the photo can't show: the top one carries the biggest cap (the 1/2 in.), and a 70 mm adapter up there would hit
+    # the grip (tried in FT-1V's layout), so the 3/8 in. is taken as the +x branch, the one with room.
+    xi, yi = k["xi"], k["yi"]
+    zt = zb1 + k["zi"]
+    zc = zt - 34.0
+    xs3 = xi + 30.0
+    zbase = zb1 - 3.0 if abs(yi) + 13.0 <= hw - k["rt"] else zb1 - 12.0   # a boss into the block's top round
+    intake = fuse([hex_prism(26.99, zc - 8.0 - zbase, (xi, yi, zbase), (0, 0, 1)),
+                   cyl(9.0, (xi, yi, zc - 9.0), (0, 0, 1), 18.0),
+                   cyl(9.5, (xi, yi, zc), (0, 0, 1), zt - 22.0 - zc), cyl(11.0, (xi, yi, zt - 24.0), (0, 0, 1), 24.0),
+                   cyl(5.56, (xi - 26.0, yi, zc), (1, 0, 0), 26.0), cyl(10.0, (xi - 36.0, yi, zc), (1, 0, 0), 14.0),
+                   cyl(15.88 / 2, (xi, yi, zc), (1, 0, 0), xs3 - 1.5 - xi),
+                   cone(15.88 / 2, 15.88 / 2 - 1.5, (xs3 - 1.5, yi, zc), (1, 0, 0), 1.5)]).cut(blk)   # in its boss
+    # base: two cross feet the full width, a spine, the motor's saddle (cut to the can) and the block's pedestal
+    feet = [rbox(xf - 18.0, xf + 18.0, -W / 2, W / 2, 0.0, 22.0, 12.0) for xf in (k["xf1"], k["xf2"])]
+    spine = box(k["xf2"], k["xf1"], -16.0, 16.0, 0.0, 22.0)
+    saddle = box(k["xf1"] - 25.0, k["xf1"] + 25.0, -40.0, 40.0, 10.0, zm - Rm + 10.0).cut(
+        cyl(Rm, (k["xf1"] - 30.0, 0, zm), (1, 0, 0), 60.0))
+    pedestal = box(k["xf2"] - 25.0, k["xf2"] + 25.0, -40.0, 40.0, 10.0, zb0)
+    base = fuse(feet + [spine, saddle, pedestal])
+    return GP("mcm_4396K21", {"motor": motor, "block": block, "handle": handle, "grip": grip, "intake": intake,
+                              "base": base},
+              {"motor": DARK, "block": ALU, "handle": SS, "grip": BLACK, "intake": BRASS, "base": DARK},
+              {"intake": Port((xs3, yi, zc), (1, 0, 0), "flare_m", 0.375)}, [])
 
 
 # ==================================================================================================

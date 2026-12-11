@@ -18,6 +18,7 @@ state (S2 has the box but no gas; FT-0, FT-1 with each bed, FT-1V).
 | [`gv_probe.py`](gv_probe.py) | How far `gv_checks.py`'s wrench fits around a hex in 24 directions, and what stops it; with a distance, the hex moved back along its axis first (a what-if for a longer fitting); with `--crowfoot`, a crowfoot on a ratchet, with no extension, 3 in. or 6 in. (`--reach` and `--head` set its size) |
 | [`gv_fidelity.py`](gv_fidelity.py) | Writes [`FIDELITY.md`](FIDELITY.md): every part's grade, source, date read and where it's used |
 | [`gv_verify.py`](gv_verify.py) | Our parts against the vendors' STEP files, where one was read (`out/verify.md`) |
+| [`gv_pump_fit.py`](gv_pump_fit.py) | FT-1V's pump (McMaster 4396K21, no CAD offered) fitted to McMaster's product image: a camera and the pump's sizes from its silhouette and eight keypoints (`out/pump_fit.json`: IoU 0.910, 6.0 px RMS, each size's +-) |
 | [`fetch_vendor.py`](fetch_vendor.py) | Every vendor file read (81 rows), by URL and sha256 |
 | [`gv_clip.py`](gv_clip.py) | The before-and-after clip of #363's child 4: each rebuilt part as drawn at a base commit beside today's, under one camera ([unlisted on YouTube](https://youtu.be/lU4IdGDgd_Y)) |
 | [`gv_clip_supply.py`](gv_clip_supply.py) | The before-and-after clip of #363's child 3: the argon supply (FT-1 and FT-0 wide, then the valve, header, stand and the panel's two hose connections) as drawn at a base commit beside today's, under one camera ([unlisted on YouTube](https://youtu.be/7uw-TsY7bZE)) |
@@ -34,6 +35,7 @@ python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_export.py   # /tmp/gv-st
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_probe.py FT-1 "Exhaust bulkhead union 1" 10   # the right-wall nut 10 mm further in
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_probe.py FT-1 "Exhaust bulkhead union 1" --crowfoot --reach=30 --head=32   # a crowfoot on it
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/fetch_vendor.py --dir /tmp/gv-vendor    # then gv_verify.py
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_pump_fit.py /tmp/4396k21.png profiles   # McMaster's image, saved to /tmp (never committed)
 git worktree add /tmp/gvbase 99c41ed5 && python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py cache /tmp/gvbase
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py
 xvfb-run -a python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_clip.py --out /tmp/gv-clip   # -> gv_clip.mp4
@@ -63,3 +65,12 @@ free position; parts turned by hand (KF wing nuts, the 4123K45's lever) need roo
 can swing on is tried with #361's crowfoot set (on a 3/8 in. drive, no extension, 3 in. or 6 in.). Hexes made up on
 the bench are listed, not counted as blocked. The exhaust tee is made up before the cables are routed past it
 (`BEFORE_CABLES`), so its test leaves the cables out. The method and its assumptions are in its docstring.
+
+## FT-1V's pump line (#363, child 4)
+
+The pump is drawn from the photo fit, so its intake is where the image puts it: a flare cross on the block's top,
+under the grip. A 3/8 in. flare to KF25 adapter (about 70 mm) standing up there would hit the grip, so the adapter
+lies along +x on the cross's side branch (taken to be the 3/8 in.; the image can't say which branch is which) and the
+KF clamp's wing nut points toward the room (up it meets the grip, down the motor). The pump now sits about 370 mm
+further left on the floor (x -1624 to -1254 in FT-1V, was -1250 to -882), so the bellows comes down beside it, clear of
+the bench and the laser: the drawn run is 91 in. (82 before), where McMaster's 3497N23 is 24 in.
