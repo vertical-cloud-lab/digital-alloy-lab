@@ -89,11 +89,23 @@ tap: 0 of 9 points on and round its axis (r 2.0) fall in the flange, and 8 of 8 
 do. The adapter (209 g) meets none of the stack's 8 parts. With the 56 mm flange the same probes give 0 of 8 seat
 points: it didn't reach the taps.
 
+## Checks
+
+`ft_checks.py` ran on every state after each change here: on `e34d80a8` and `5cccdda9` (both merged into
+`out/checks.json`), and on `8a88bae8` with the measured front labels and LEDs (not merged: child 5's run over child 4's,
+merged at 10:2x, has K1/K2 as the makers' solids, which this runner can't build). On all three, every build has the
+same 5–6 clashes, none with the laser, its labels, the gland, the fiber, the collimator or MK-22b. The laser's only
+contacts are the designed ones: the gland's thread in the strip (1608.5 mm³) and the plugs' keep-out (7087.0 mm³). There
+are 0 beam hits, and the fiber is 1869.0 mm at R 145 (1883.8 in FT-1V). Drawing the warning triangle as a triangle
+afterwards only removed volume from that label.
+
 ## The clip
 
 `../lo_clip.py` draws each rebuilt part as it was at `184e3951` (left) beside the model now (right), under one camera:
 the whole L1 chassis, its rear strip, the gland and cable, the collimator seated in MK-22b (half section) and the
-front panel's screws. Uploaded unlisted on 2026-12-11: https://youtu.be/U8uIlEvT0tE (37 s, 1280 x 720). Re-render with
+front panel's screws, labels and LEDs. Uploaded unlisted on 2026-12-11: https://youtu.be/LY1ar2l9T1o (39 s, 1280 x 720).
+It supersedes the 09:09 UTC upload, https://youtu.be/U8uIlEvT0tE, which was made before the front labels and LEDs were
+measured. Re-render with
 
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_clip.py --out /tmp/lo-clip

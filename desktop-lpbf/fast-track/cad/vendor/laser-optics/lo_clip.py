@@ -34,8 +34,9 @@ ITEMS = {
                    "SW 19, C 86, D 8 (Lapp's table); size fitted: IoU 0.916 (M12 0.80, M20 0.71); cable 5.7"),
     "collimator": ("IPG collimator seated in MK-22b, half section", 6.0, "C (Ø27 est.)",
                    "C (Ø27.4 +2.1/-1.8 measured)", "unchanged: Ø27 in the Ø27.1 bore, 34 mm engaged"),
-    "front": ("L1's front panel (screw heads and LEDs darkened)", 5.0, "C (3 screws per row + 2 at the sides)", "C (4 per row, measured)",
-              "screws at y +-67.3, +-193.9; z 9.4 and 251.5"),
+    "front": ("L1's front panel (screw heads and LEDs darkened)", 7.0, "C (3 screws a row + 2 at the sides)",
+              "C (calibrated photo, +-1.5 mm)",
+              "4 screws a row; a triangle over three 52 x 26 labels, 11-17 mm higher; the LEDs 43 mm further left"),
 }
 COLORS = dict(chassis="#c9ccd0", black="#1d1d1f", screw="#202328", label="#e8b400", cable="#f2c200", steel="#aeb4ba",
               adapter="#5a5f66")

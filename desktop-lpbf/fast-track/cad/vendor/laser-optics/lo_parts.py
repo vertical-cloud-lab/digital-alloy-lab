@@ -77,6 +77,15 @@ def _plate(p0, d, u, w, h, t=0.3):
     return place(s, p0, u, v)
 
 
+def _tri_plate(p0, d, u, w, h, t=0.3):
+    """A triangular label (a warning triangle, apex up), as _plate(): base w along u, height h along up, centered on its
+    box at p0; for a face whose d x u points down (the panel faces: up is -(d x u))."""
+    d, u = V(*d).normalized(), V(*u).normalized()
+    v = d.cross(u)
+    s = cq.Workplane("XY").polyline([(-w / 2, h / 2), (w / 2, h / 2), (0.0, -h / 2)]).close().extrude(t).val()
+    return place(s, p0, u, v)
+
+
 def _perp(out, along):
     """ey for place() so that local z (= ex x ey) points along 'out' when local x is 'along'."""
     out, along = V(*out).normalized(), V(*along).normalized()
@@ -194,7 +203,7 @@ YLR = dict(model="YLR-400-SM-EOS", pid="L1", panel_w=482.6, panel_h=265.9, panel
            water=dict(INPUT=(52.0, 90.0), OUTPUT=(104.0, 90.0)), water_plate=None, gland=16, cable_d=5.7,
            leds=(35.2, (185.2, 169.9, 155.3)),
            # labels: (y, z, w, h) on the front panel's face, then on the rear block's face
-           front_labels=((158.4, 178.6, 52.7, 44.5), (158.5, 142.9, 54.1, 28.2),     # laser triangle (its box), warnings
+           front_labels=((158.4, 178.6, 52.7, 44.5, "tri"), (158.5, 142.9, 54.1, 28.2), # laser triangle (its box), warnings
                          (157.4, 116.0, 52.0, 27.8), (156.2, 89.0, 52.3, 26.2),
                          (-158.6, 221.7, 59.6, 9.5), (166.4, 221.8, 47.2, 9.5)),      # YLR-400-SM, IPG LASER (printed)
            rear_labels=((-33, 199, 60, 24), (-33, 170, 60, 24), (-33, 143, 60, 24),   # 3 warnings
@@ -216,7 +225,7 @@ YLR = dict(model="YLR-400-SM-EOS", pid="L1", panel_w=482.6, panel_h=265.9, panel
 # is 40 kg; 50 kg kept).
 YLR_L1B = dict(YLR, model="YLR-200-SM-EOS", pid="L1b", water=dict(OUTPUT=(41.0, 52.0), INPUT=(96.0, 52.0)),
                water_plate=(87.0, 26.0), cable_d=5.7, leds=(31.0, (179.0, 163.0, 147.0)),
-               front_labels=((153, 176, 40, 35), (153, 139, 50, 21), (153, 114, 50, 21), (153, 88, 50, 21),
+               front_labels=((153, 176, 40, 35, "tri"), (153, 139, 50, 21), (153, 114, 50, 21), (153, 88, 50, 21),
                              (-158, 224, 61, 11), (164, 221, 46, 10)),
                rear_labels=((-84, 208, 62, 24), (-84, 182, 62, 24), (-84, 155, 62, 24),
                             (-70, 62, 72, 27), (-70, 24, 72, 30), (68, 92, 24, 6)))
@@ -336,7 +345,8 @@ def ylr_sm_6u(variant="L1"):
     for name, (yy, zz) in Y["water"].items():
         keep.append(_cyl(8.0, (xw + 44, yy, zz), out, 60.0))                                          # hose ends
     keepout = cq.Compound.makeCompound(keep)
-    labels = [_plate((-0.3, yy, zz), (-1, 0, 0), (0, 1, 0), w, h) for yy, zz, w, h in Y["front_labels"]]
+    labels = [(_tri_plate if lab[4:] == ("tri",) else _plate)((-0.3, lab[0], lab[1]), (-1, 0, 0), (0, 1, 0), *lab[2:4])
+              for lab in Y["front_labels"]]
     labels += [_plate((xr, yy, zz), (1, 0, 0), (0, 1, 0), w, h) for yy, zz, w, h in Y["rear_labels"]]
     return dict(body=shape, restrictor=restrictor, keepout=keepout, labels=cq.Compound.makeCompound(labels),
                 fiber_exit=fiber_exit, extent=(-Y["handle_out"], xw + 44.0, -hw, hw, 0.0, Y["body_h"]), spec=Y)
