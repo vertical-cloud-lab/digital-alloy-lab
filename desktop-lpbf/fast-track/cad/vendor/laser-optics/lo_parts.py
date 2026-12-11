@@ -351,30 +351,73 @@ def _dsub_local(n, standoffs=True, flange=True):
 
 
 # --------------------------------------------------------------------------------------------------
-# 2. SCANLAB hurrySCAN 25 as delivered (L3, SN 28805, 2003): housing B, connectors and fittings B (layout) / C (place)
+# 2. SCANLAB hurrySCAN 25 as delivered (L3, SN 28805, 2003): housing, holes and objective plate B (SCANLAB's drawing);
+#    sockets, push-ins and labels B (the drawing, and two listing photos calibrated on the housing)
 # --------------------------------------------------------------------------------------------------
-# SCANLAB's page for the hurrySCAN 25 (read 2026-12-10): housing 206.9 x 140 x 180, 5.8 kg, beam displacement 29.88 mm,
-# "connector positions: beam entrance side, if applicable additionally opposite to beam exit side", water and air
-# cooling, +-(15+1.5) V DC, max. 6 A. The brochure drawing (SCANLAB-hurrySCAN-EN.pdf p. 3) shows the connectors (6) on
-# the entrance face in a column along the edge at +y (DB-25 above the DE-9) and the water (W, W) and air (A) ports on
-# the face opposite the objective, in a row along the entrance edge from the +y corner. The seller's photos of this
-# unit (eBay 358291508540, read 2026-12-10) show the same: DIGITAL_IN (DB-25 female) and POWER IN (DE-9 male) on the
-# entrance face along that edge; two brass push-in elbows (WATER) and a straight push-in (AIR) on the opposite face,
-# the elbows turned toward +y; the type plate and a SCAN check sticker on the -y face by the entrance end.
-HS25 = dict(disp=29.88, conn_y=-20.0, db25_z=145.0, de9_z=96.5, fit_x=12.0, fit_y=(-15.0, -35.0, -55.0))
+# SCANLAB's hurrySCAN 25 sheet (06/2002, "preliminary") and its hurrySCAN 20/25 sheet (08/2003), both in the Wayback
+# Machine (fetch_sources.py), draw the beam-entrance side and the bottom with dimensions. Their vector paths read to
+# 0.01 mm at the sheets' scale (0.66 pt per mm; every printed dimension checks to 0.05 mm):
+# - the input axis 30.0 above the housing's bottom face (was 43.5, est.) and 29.88 from the objective axis; the
+#   objective axis 57.15 from the entrance face (was 57.3) and 79.88 / 60.12 from the side faces (was 84.9 / 55.1);
+# - entrance face: the beam entrance (M39 x 1 over a Ø35 H7 bore); 4 x M4 at +-25 by +-13 and 2 x 4H7 at +-25 round
+#   it; 3 x M6 and 2 x 6H7 for a customer's flange; five Ø9 screw heads; the DB-25 over the DE-9 in a column 59.0 from
+#   the beam entrance (y +29.12), centers 118.1 and 70.9 above the input axis (their jack screws are drawn);
+# - bottom face: 6 x M6 and 4 x 6H7 (a second way to mount it), seven Ø9 screw heads, and a round objective plate R65
+#   standing 4.6 proud of the face (cut flush with the +y and entrance faces), held by 4 screws on R60. The lens seats
+#   on that plate, so ft_model.levels() puts the head's bottom face 4.6 above the lens's flange A.
+# The seller's photos 06 and 08 of this unit (eBay 358291508540, read 2026-12-10), each calibrated on the housing's
+# corners and the drawing's holes (06: f 2772 px, 2.3 px RMS; 08: f 2661 px, 1.3 px RMS; recon/README.md), place what
+# the drawing leaves out, to about 1.5 mm: the push-ins 8.3 +- 2 from the entrance face on the top face (two brass
+# bodies with push-in elbows, WATER, and a straight push-in, AIR, on the drawing's W, W, A at y +44.27, +13.62, -5.38);
+# the socket names (DIGITAL_IN 25 x 6.5, POWER IN 22.6 x 6) 11 and 9.6 mm to +y of their sockets; on the -y face the
+# SCANLAB type plate (55 x 49) and the SCAN check sticker (37 x 38).
+HS25 = dict(disp=29.88, conn_y=-31.0, db25_z=148.1, de9_z=100.9, fit_x=8.3, fit_y=(-15.85, -46.5, -65.5),
+            obj_plate=(65.0, 4.6), ring_screws=(37.5, 46.85))
+# entrance face, (b, c) from the input axis (b along +z, c along +y): ((b, c), (drill, depth)), from the drawing
+HS25_ENTRANCE = ([((bb, cc), (3.3, 8.0)) for bb in (-13.0, 13.0) for cc in (-25.0, 25.0)]          # 4 x M4
+                 + [((0.0, cc), (4.0, 8.0)) for cc in (-25.0, 25.0)]                                  # 2 x 4H7
+                 + [((34.93, 57.15), (5.0, 12.0)), ((34.93, -38.1), (5.0, 12.0)),                     # 3 x M6
+                    ((119.93, -38.1), (5.0, 12.0))]
+                 + [((0.0, 57.15), (6.0, 10.0)), ((0.0, -38.1), (6.0, 10.0))])                        # 2 x 6H7
+HS25_HEADS = ((52.62, 72.5), (53.12, 173.0), (-9.88, 72.5), (-61.38, 72.5), (-72.88, 173.0))   # Ø9 heads (y, z)
+# bottom face (x, y), from the drawing's bottom view
+HS25_BOTTOM = dict(m6=((36.0, -72.0), (-36.0, -72.0), (72.0, -36.0), (72.0, 36.0), (132.0, -36.0), (132.0, 36.0)),
+                   h7=((21.0, -72.0), (-21.0, -72.0), (72.0, -21.0), (72.0, 21.0)),
+                   heads=((145.0, -71.9), (77.3, -71.9), (-49.2, -71.9), (145.0, -9.9), (145.0, 52.1), (77.3, 52.1),
+                          (-49.2, 52.1)))
+# labels: ((center), (w, h)); on the -y face (x, z), on the entrance face (y, z); photos 06 and 08
+HS25_LABELS = dict(type_plate=((-7.1, 110.7), (55.0, 49.2)), scan_check=((-15.5, 66.3), (37.0, 37.6)),
+                   digital_in=((40.0, 147.2), (25.0, 6.5)), power_in=((38.7, 100.6), (22.6, 6.0)))
 
 
 def hurryscan25():
-    """Local frame as ft_vendor.scanlab_hurryscan25(): objective axis on z, the bottom face on z = 0, the entrance face
-    on x = -57.3, the input beam at y = -29.88, z = 43.5 (est.), traveling +x. HS25 conn_y and fit_y are offsets from
-    the +y face (y = +55.1). Returns dict(body, connectors, fittings, keepout (mating plugs and tubes), labels)."""
+    """Local frame as ft_vendor.scanlab_hurryscan25(): objective axis on z, the housing's bottom face on z = 0 (its round
+    objective plate below, to z = -4.6: the lens seats there), the entrance face on x = -57.15, the input beam at
+    y = -29.88, z = 30.0, traveling +x. HS25 conn_y and fit_y are offsets from the +y face (y = +60.12).
+    Returns dict(body, connectors, fittings, keepout (mating plugs and tubes), labels)."""
     L, H = HS["L"], HS["H"]
     x0, y0, y1 = -HS["obj_x"], -HS["side_neg"], HS["side_pos"]
+    yi, zi = -HS25["disp"], HS["in_z"]
     body = cq.Workplane("XY").box(L, y1 - y0, H, centered=False).edges("|Z").fillet(3.0).val().translate(V(x0, y0, 0))
-    body = body.cut(_cyl(HS["bore"] / 2, (0, 0, -1), (0, 0, 1), 25.0))              # objective thread (M85 x 1)
-    body = body.cut(_cyl(9.0, (x0 - 1, -HS25["disp"], HS["in_z"]), (1, 0, 0), 15.0))  # entrance aperture
-    for sy, sz in ((-1, -1), (-1, 1), (1, -1), (1, 1)):                              # end-plate corner screws
-        body = body.cut(_cyl(2.0, (x0 - 1, (y0 + 6) if sy < 0 else (y1 - 6), 6 if sz < 0 else H - 6), (1, 0, 0), 6.0))
+    R, tp = HS25["obj_plate"]
+    disc = _cyl(R, (0, 0, -tp), (0, 0, 1), tp + 0.5).intersect(_box(x0 + 0.01, x0 + L, y0, y1 - 0.01, -tp - 1, 1.0))
+    body = _fuse([body, disc])
+    body = body.cut(_cyl(HS["bore"] / 2, (0, 0, -tp - 1), (0, 0, 1), 26.0 + tp))  # objective thread (M85 x 1)
+    rx, ry = HS25["ring_screws"]
+    for sx in (-1, 1):                                                            # the plate's 4 screws on R60
+        for sy in (-1, 1):
+            body = body.cut(_cyl(3.75, (sx * rx, sy * ry, -tp - 1), (0, 0, 1), 4.0))
+            body = body.cut(_cyl(2.25, (sx * rx, sy * ry, -tp - 1), (0, 0, 1), tp + 7.0))
+    body = body.cut(_cyl(19.5, (x0 - 1, yi, zi), (1, 0, 0), 9.0))                # beam entrance: M39 x 1, 8 deep,
+    body = body.cut(_cyl(17.5, (x0 - 1, yi, zi), (1, 0, 0), 21.0))               # over Ø35 H7
+    for (bb, cc), (d, dp) in HS25_ENTRANCE:
+        body = body.cut(_cyl(d / 2, (x0 - 1, yi + cc, zi + bb), (1, 0, 0), dp + 1))
+    for yy, zz in HS25_HEADS:                                                     # Ø9 heads, 0.5 mm recesses
+        body = body.cut(_cyl(4.5, (x0 - 1, yy, zz), (1, 0, 0), 1.5))
+    B = HS25_BOTTOM
+    for (xx, yy), (r, dp) in ([(p, (2.5, 12.0)) for p in B["m6"]] + [(p, (3.0, 10.0)) for p in B["h7"]]
+                              + [(p, (4.5, 0.5)) for p in B["heads"]]):
+        body = body.cut(_cyl(r, (xx, yy, -1), (0, 0, 1), dp + 1))
     yc = y1 + HS25["conn_y"]
     out, along_z = (-1, 0, 0), (0, 0, 1)
     db25 = _dsub_place(_dsub_local(25), (x0, yc, HS25["db25_z"]), out, along_z)
@@ -396,31 +439,51 @@ def hurryscan25():
         keep.append(_cyl(3.0, (xf, y1 + dy + 20 + 3.0, H + 21), (0, 0, 1), 40.0))
     keep.append(_cyl(3.0, (xf, y1 + HS25["fit_y"][2], H + 22), (0, 0, 1), 40.0))
     keepout = cq.Compound.makeCompound(keep)
-    labels = cq.Compound.makeCompound([
-        _plate((x0 + 58, y0, 138), (0, -1, 0), (1, 0, 0), 70, 75),                  # SCANLAB type plate
-        _plate((x0 + 58, y0, 82), (0, -1, 0), (1, 0, 0), 55, 50),                   # SCAN check sticker
-        _plate((x0, yc + 10.3, HS25["db25_z"] - 6.0), (-1, 0, 0), (0, 0, 1), 34, 6),   # DIGITAL_IN (photo 08:
-        _plate((x0, yc + 10.3, HS25["de9_z"] - 4.5), (-1, 0, 0), (0, 0, 1), 26, 6)])   # +y of each socket)
+    Lb = HS25_LABELS
+    labels = cq.Compound.makeCompound(
+        [_plate((x, y0, z), (0, -1, 0), (1, 0, 0), w, h) for (x, z), (w, h) in (Lb["type_plate"], Lb["scan_check"])]
+        + [_plate((x0, y, z), (-1, 0, 0), (0, 0, 1), w, h) for (y, z), (w, h) in (Lb["digital_in"], Lb["power_in"])])
     return dict(body=body, connectors=conns, fittings=fittings, keepout=keepout, labels=labels)
 
 
 # --------------------------------------------------------------------------------------------------
-# 3. the unit's input stack: focusing turret, 45 deg input-mirror block, input plate (grade C, listing photos)
+# 3. the unit's input stack (L3): base plate, focusing turret, 45 deg mirror block with the mirror's kinematic mount
+#    on its chamfer, input plate and the rail it bolts to (grade B: fitted to two calibrated listing photos)
 # --------------------------------------------------------------------------------------------------
-# Scaled from the seller's photos 04, 06 and 08 (read 2026-12-10) against the housing's 140 and 180 mm faces and the
-# DB-25's 53.04 mm flange: a base plate on the entrance face round the aperture; a turret Ø50 with a brass focus ring
-# Ø56 and a knurled lock ring Ø62, 40 mm to the block; a block about 70 x 70 x 70 with the mirror's kinematic mount on a
-# 45 deg chamfer (oval window, 2 knurled thumbscrews, 3 spring screws); an input plate 12 thick, as wide as the block
-# and about 120 tall from the entrance face, with a Ø35 port on the mirror's axis, 4 counterbored screws into the
-# block and 4 tapped holes round the port; a gusset ties the plate to the base plate. The block is square to the
-# housing and the plate stands on its face toward the head's top (+z, the face with the push-ins): photo 08, taken
-# from +y, shows the chamfer's 45 deg profile on the block's +y face and the plate's port face turned toward +z, and
-# photo 06, taken from -y, shows the plate edge-on and the mount facing up and toward -z. So the beam comes in along
-# -z, parallel to the objective: clock 90 deg from +y. (A first reading of the photos, 135 deg, had the two views'
-# sides swapped.) clock_deg can be set for a re-clocked block; the plate then sits on a flat at 'seat' along u.
-STACK = dict(clock_deg=90.0, base=(84.0, 70.0, 8.0), turret=(50.0, 40.0), focus_ring=(56.0, 6.0),
-             lock_ring=(62.0, 8.0), block=70.0, plate=(12.0, 70.0, 122.0), port_d=35.0, chamfer=20.0,
-             seat=35.0, plate_c0=0.0)
+# Fitted to the seller's photos 06 and 08, with the cameras calibrated on the housing (section 2), and laid out from
+# photo 04's 4-up of the stack taken apart; recon/README.md has the method, each fit and its residuals. Stack
+# coordinates: a out from the head's entrance face (-x), b along +z from the input axis, c along +y from it.
+# - Block: 11 dimensions fitted to 14 corners (9 seen in both views; 2.25 px RMS in 08, 3.2 px in 06): a 68.9 +- 0.6
+#   to 152.1 +- 0.8, b -40.0 +- 0.8 to 43.4 +- 1.2, c -42.0 +- 1.2 to 44.3 +- 1.0; a 45 deg chamfer across its far,
+#   -z edge, legs 58.8 +- 0.9, carries the mount. A Ø44 boss under it takes the turret's lens cell.
+# - Input plate on the block's +z face: 6.1 +- 1.9 thick, c -39.0 +- 1.7 to 41.7 +- 2.4, from the head's face to the
+#   block's top. Back-projected onto its face in photo 08: the port Ø48.8 +- 1.2 (rim 0.6 mm RMS) on the input axis at
+#   a 110.3 +- 1.0; 4 counterbored M4 into the block on a 48 x 50 rectangle round it; 4 tapped holes for the
+#   collimator's flange on a Ø70 circle on the a and c axes (+-0.5); 3 counterbored M4 at a 14.6 into the rail, 30
+#   apart about c 9.5.
+# - The mirror is under the port (a 110.3), 15.8 below the chamfer face, seen through the mount's oval window
+#   (photos 04, 06): the chamfer face is not the mirror's plane.
+# - Turret (its silhouettes in 06 and 08, a cylinder on the input axis): a sleeve Ø54 +- 1.1 from the base plate to a
+#   27.5, a brass focus ring Ø55.5 to 34, a knurled lock ring Ø55 to 41.4 (heights +-2), the black lens cell Ø32
+#   (photo 04) above it, into the block's boss.
+# - Rail: on the entrance face's two M6 (b 34.93; c -38.1 and 57.15), as deep as from them to the plate (17), 30 +- 4
+#   tall, its ends cut at 45 deg (photos 04, 06, 08). Base plate: under the turret on the face's 4 x M4 and 2 x 4H7,
+#   6 +- 2 thick (its outline is an estimate).
+# - Mount: 6 thick, 74 x 82 with 45 deg corners, an oval window 44 x 20 over the mirror; 2 knurled thumbscrews (their
+#   heads 19-20 off the chamfer), 4 spring screws and a pivot screw (+-3).
+# clock_deg turns the stack about the input axis (90: the port faces +z, as delivered).
+STACK = dict(clock_deg=90.0, base=(6.0, -29.0, 25.0, 40.0),
+             turret=((6.0, 27.5, 54.0), (27.5, 34.0, 55.5), (34.0, 41.4, 55.0)), cell=(41.4, 71.5, 32.0),
+             boss=(47.0, 44.0, 33.0), block=(68.9, 152.1, -40.0, 43.4, -42.0, 44.3), chamfer=58.8,
+             plate=(6.1, -39.0, 41.7, 152.1), port=(110.3, 48.8), plate_screws=((85.7, 133.7), 24.9),
+             mount=(6.0, 8.0, 82.0, -40.0, 42.3, 8.0), window=(44.0, 20.0), mirror=(38.0, 6.0),
+             rail=(30.0, 26.4, -46.5, 65.5, 10.0))
+# (up the chamfer from its bottom edge, c): the thumbscrews' heads triangulated in 06 and 08 (0.8-2.5 px), the spring
+# and pivot screws back-projected in 06 at their heads' height, the 4th spring (hidden in 06) from photo 04
+STACK_MOUNT_HW = dict(thumb=((68.7, 29.0), (70.0, -22.1)), spring=((70.5, 15.2), (57.0, 29.1), (30.9, 26.1), (65.0, -4.7)),
+                      pivot=((17.8, 29.6),))
+STACK_SIDE_HOLES = dict(c1=((142.7, 33.1), (94.8, -5.7), (79.8, -30.4), (79.7, 33.8)),   # (a, b): photo 08
+                        c0=((78.9, -32.0), (113.7, 37.7)))                                # photo 06
 
 
 def stack_axes(clock_deg=None):
@@ -433,75 +496,105 @@ def stack_axes(clock_deg=None):
 
 
 def input_stack(clock_deg=None):
-    """Head's local frame (as hurryscan25()). Returns dict(turret, block, plate, mount, port, axes): port = (point on
-    the plate's outer face on the input axis, direction of the beam going in)."""
+    """Head's local frame (as hurryscan25()). Returns dict(base, turret, cell, block, mirror_glass, mount, plate, rail,
+    port, port_holes, axes, mirror): port = (the point on the plate's outer face on the input axis, the beam's way in);
+    port_holes: the plate's 4 tapped holes for the collimator's flange, as points on that face."""
     S = STACK
     s, u, v = stack_axes(clock_deg)
-    x0 = -HS["obj_x"]
-    o = V(x0, -HS25["disp"], HS["in_z"])                   # the input axis where it leaves the entrance face
-    # in stack coordinates: a = along s from the entrance face, b = along u, c = along v
+    o = V(-HS["obj_x"], -HS25["disp"], HS["in_z"])         # the input axis where it leaves the entrance face
+    r2 = math.sqrt(2.0)
+
     def P(a, b, c):
         return o + s * a + u * b + v * c
 
+    def T(a, b, c):
+        q = P(a, b, c)
+        return (q.x, q.y, q.z)
+
+    def D(da, db, dc):
+        q = s * da + u * db + v * dc
+        return (q.x, q.y, q.z)
+
     def sbox(a0, a1, b0, b1, c0, c1):
-        sh = _box(a0, a1, b0, b1, c0, c1)
-        return place(sh, (o.x, o.y, o.z), s, u)
+        return place(_box(a0, a1, b0, b1, c0, c1), (o.x, o.y, o.z), s, u)
 
-    bx, by, bt = S["base"]                                # axis-aligned on the entrance face (photo 06)
-    base = _box(x0 - bt, x0, o.y - 35.0, o.y + 35.0, o.z - 34.0, o.z + 48.0)
-    base = base.cut(_cyl(31.0, (x0 - bt - 1, o.y, o.z), (1, 0, 0), bt + 2))
-    td, tl = S["turret"]
-    ax = (s.x, s.y, s.z)
-    pt = lambda a: (P(a, 0, 0).x, P(a, 0, 0).y, P(a, 0, 0).z)  # noqa: E731
-    turret = _fuse([_cyl(td / 2, pt(bt), ax, tl - bt - 2.0),
-                    _cyl(S["focus_ring"][0] / 2, pt(bt + 10.0), ax, S["focus_ring"][1]),
-                    _cyl(S["lock_ring"][0] / 2, pt(bt + 17.0), ax, S["lock_ring"][1]),
-                    _cyl(21.0, pt(tl - 2.0), ax, 2.0)])
-    turret = turret.cut(_cyl(8.0, pt(-1.0), ax, tl + 2.0))
-    b = S["block"]                                        # square to the housing (photo 06: seen corner-on)
-    blk = _box(x0 - tl - b, x0 - tl, o.y - b / 2, o.y + b / 2, o.z - b / 2, o.z + b / 2)
-    blk = blk.cut(sbox(tl - 1, tl + b + 1, S["seat"], 80.0, -80.0, 80.0))          # flat for the plate along u
-    # the mirror's back: a 45 deg chamfer across the corner (a = tl + b, b = -b/2), parallel to the mirror plane
-    am = tl + b / 2                                       # the mirror on the axis at a = am
+    def scyl(r, p, d, h):
+        return _cyl(r, T(*p), D(*d), h)
+
+    bt, bb0, bb1, bw = S["base"]
+    base = sbox(0.0, bt, bb0, bb1, -bw, bw).cut(scyl(17.5, (-1, 0, 0), (1, 0, 0), bt + 2))
+    for bb in (-13.0, 13.0):                              # onto the face's 4 x M4 (heads sunk) and 2 x 4H7
+        for cc in (-25.0, 25.0):
+            base = base.cut(scyl(2.25, (-1, bb, cc), (1, 0, 0), bt + 2)).cut(scyl(3.75, (bt - 4.2, bb, cc), (1, 0, 0), 5))
+    for cc in (-25.0, 25.0):
+        base = base.cut(scyl(2.0, (-1, 0, cc), (1, 0, 0), bt + 2))
+    turret = _fuse([scyl(d / 2, (a0, 0, 0), (1, 0, 0), a1 - a0) for a0, a1, d in S["turret"]])
+    turret = turret.cut(scyl(16.5, (-1, 0, 0), (1, 0, 0), 50.0))
+    ca0, ca1, cd = S["cell"]
+    cell = scyl(cd / 2, (ca0 - 8.0, 0, 0), (1, 0, 0), ca1 - ca0 + 8.0).cut(scyl(cd / 2 - 3, (ca0 - 9, 0, 0), (1, 0, 0),
+                                                                                ca1 - ca0 + 10))
+    a0, a1, b0, b1, c0, c1 = S["block"]
     ch = S["chamfer"]
-    k_ch = am + ch * math.sqrt(2)                          # the chamfer plane: a - b = k_ch (parallel to the mirror)
-    wedge = (cq.Workplane("XY").polyline([(k_ch - 60.0, -60.0), (tl + b + 1, -60.0), (tl + b + 1, tl + b + 1 - k_ch)])
-             .close().extrude(120.0).val().translate(V(0, 0, -60.0)))
-    blk = blk.cut(place(wedge, (o.x, o.y, o.z), s, u))
-    blk = blk.cut(_cyl(9.0, pt(tl - 1), ax, b / 2 + 1))                               # to the turret
-    blk = blk.cut(_cyl(S["port_d"] / 2 - 4, (P(am, 0, 0).x, P(am, 0, 0).y, P(am, 0, 0).z), (u.x, u.y, u.z), b / 2 + 1))
-    # kinematic mount on the chamfer: plate 10 thick with an oval window, 2 thumbscrews, 3 spring screws
-    n_ch = (s - u).normalized()                           # the chamfer's outward normal (s and -u)
-    t_ch = (s + u).normalized()                           # along the chamfer, in the s-u plane
-    cc = P(am, 0, 0) + n_ch * ch                           # the chamfer's center, on its plane (ch from the mirror)
-    kp = place(_box(-29, 29, -26, 26, 0, 10), (cc.x, cc.y, cc.z), t_ch, v)
-    kp = kp.cut(place(cq.Workplane("XY").ellipse(22, 11).extrude(12).val().translate(V(0, 0, -1)),
-                      (cc.x, cc.y, cc.z), t_ch, v))
+    am, pdia = S["port"]
+    prof = cq.Workplane("XY").polyline([(a0, b0), (a0, b1), (a1, b1), (a1, b0 + ch), (a1 - ch, b0)]).close()
+    blk = place(prof.extrude(c1 - c0).val().translate(V(0, 0, c0)), (o.x, o.y, o.z), s, u)
+    ba0, bd, bbore = S["boss"]
+    blk = _fuse([blk, scyl(bd / 2, (ba0, 0, 0), (1, 0, 0), a0 - ba0 + 1.0)])
+    blk = blk.cut(scyl(bbore / 2, (ba0 - 1, 0, 0), (1, 0, 0), a0 - ba0 + 4.0))              # the lens cell's seat
+    blk = blk.cut(scyl(16.0, (ba0, 0, 0), (1, 0, 0), am - ba0))                            # the beam, mirror to turret
+    blk = blk.cut(scyl(20.0, (am, b1 + 1, 0), (0, -1, 0), b1 + 1))                         # port to mirror
+    n_ab = (1 / r2, -1 / r2, 0.0)                                                          # the chamfer's normal
+    K = a1 - b0 - ch                                                                       # its plane: a - b = K
+    blk = blk.cut(scyl(21.0, (am - 6 / r2, 6 / r2, 0), n_ab, (K - am) / r2 + 7.0))         # mirror pocket
+    (pa0, pa1), pc = S["plate_screws"]
+    for aa in (pa0, pa1):                                                                  # the plate's 4 screws
+        for cc in (-pc, pc):
+            blk = blk.cut(scyl(1.65, (aa, b1 + 1, cc), (0, -1, 0), 11.0))
+    for side, cs, dc in (("c1", c1, -1.0), ("c0", c0, 1.0)):                               # tapped holes in the sides
+        for aa, bb in STACK_SIDE_HOLES[side]:
+            blk = blk.cut(scyl(1.65, (aa, bb, cs - dc), (0, 0, dc), 9.0))
+    md, mth = S["mirror"]
+    glass = scyl(md / 2, (am, 0, 0), n_ab, mth)                     # its face on the turn of the beam
+    # the mount, in the chamfer's frame: x up the slope from its bottom edge, y along c, z out of the face
+    t_ch, n_ch = (s + u).normalized(), (s - u).normalized()
+    org = P(a1 - ch, b0, 0)
+    mt, up0, up1, mc0, mc1, cr = S["mount"]
+    wl, ww = S["window"]
+    up_w = (am - (a1 - ch)) * r2 + (K - am) / 2 * r2                 # the mirror's center, seen along the normal
+    kp = cq.Workplane("XY").polyline([(up0 + cr, mc0), (up1 - cr, mc0), (up1, mc0 + cr), (up1, mc1 - cr),
+                                      (up1 - cr, mc1), (up0 + cr, mc1), (up0, mc1 - cr), (up0, mc0 + cr)]).close()
+    kp = kp.extrude(mt).val().cut(cq.Workplane("XY").slot2D(wl, ww, 0).extrude(mt + 2).val().translate(V(up_w, 0, -1)))
     hw = []
-    for (tt, vv, knurl) in ((22, 19, True), (22, -19, True), (-21, 20, False), (-21, -20, False), (-23, 0, False)):
-        p = cc + t_ch * tt + v * vv + n_ch * 10
-        if knurl:
-            hw += [_cyl(2.0, (p.x, p.y, p.z), (n_ch.x, n_ch.y, n_ch.z), 8.0),
-                   _cyl(6.0, ((p + n_ch * 8).x, (p + n_ch * 8).y, (p + n_ch * 8).z), (n_ch.x, n_ch.y, n_ch.z), 6.0)]
-        else:
-            hw += [_cyl(3.5, (p.x, p.y, p.z), (n_ch.x, n_ch.y, n_ch.z), 9.0)]
-    mount = cq.Compound.makeCompound([kp] + hw)
-    pt_, pw, ph = S["plate"]
-    bs, c0 = S["seat"], S["plate_c0"]
-    plate = sbox(bt, ph, bs, bs + pt_, c0 - pw / 2, c0 + pw / 2)               # stands on the base plate
-    plate = plate.cut(_cyl(S["port_d"] / 2, (P(am, bs - 1, 0).x, P(am, bs - 1, 0).y, P(am, bs - 1, 0).z),
-                           (u.x, u.y, u.z), pt_ + 2))
-    for (da, dc) in ((-22, -22), (-22, 22), (22, -22), (22, 22)):                     # M4 round the port (est.)
-        q = P(am + da, bs + pt_ + 1, dc)
-        plate = plate.cut(_cyl(1.65, (q.x, q.y, q.z), (-u.x, -u.y, -u.z), 9.0))
-    gus = (cq.Workplane("XY").polyline([(bt, bs), (tl - 0.5, bs), (bt, bs - 8)]).close()       # up to the block
-           .extrude(10).val().translate(V(0, 0, c0 - 5)))
-    gusset = place(gus, (o.x, o.y, o.z), s, u)
-    port_pt = P(am, bs + pt_, 0)
-    return dict(base=base, turret=turret, block=blk, mount=mount, plate=_fuse([plate, gusset]),
-                port=((port_pt.x, port_pt.y, port_pt.z), (-u.x, -u.y, -u.z)), axes=(s, u, v),
-                mirror=(P(am, 0, 0).x, P(am, 0, 0).y, P(am, 0, 0).z))
-
+    H_ = STACK_MOUNT_HW
+    for up, cc in H_["thumb"]:                                        # knurled thumbscrews: M6 shank, Ø12 head
+        hw += [_cyl(3.0, (up, cc, mt), (0, 0, 1), 9.0), _cyl(6.0, (up, cc, mt + 9.0), (0, 0, 1), 8.0)]
+    for up, cc in H_["spring"]:                                       # spring screws: spring Ø8 x 5, head Ø7 x 4
+        hw += [_cyl(4.0, (up, cc, mt), (0, 0, 1), 5.0), _cyl(3.5, (up, cc, mt + 5.0), (0, 0, 1), 4.0)]
+    for up, cc in H_["pivot"]:
+        hw += [_cyl(3.0, (up, cc, mt), (0, 0, 1), 3.0)]
+    mount = place(cq.Compound.makeCompound([kp] + hw), (org.x, org.y, org.z), t_ch, v)
+    tp_, pc0, pc1, pa_top = S["plate"]
+    plate = sbox(0.0, pa_top, b1, b1 + tp_, pc0, pc1)
+    plate = plate.cut(scyl(pdia / 2, (am, b1 - 1, 0), (0, 1, 0), tp_ + 2))               # the port
+    holes = [(am + 35.0, 0.0), (am - 35.0, 0.0), (am, 35.0), (am, -35.0)]                 # M4 for the collimator
+    for aa, cc in holes:
+        plate = plate.cut(scyl(1.65, (aa, b1 - 1, cc), (0, 1, 0), tp_ + 2))
+    for aa, cc in [(aa, cc) for aa in (pa0, pa1) for cc in (-pc, pc)] + [(14.6, cc) for cc in (-20.5, 9.5, 39.5)]:
+        plate = plate.cut(scyl(2.25, (aa, b1 - 1, cc), (0, 1, 0), tp_ + 2))
+        plate = plate.cut(scyl(3.75, (aa, b1 + tp_ - 4.0, cc), (0, 1, 0), 5.0))          # counterbores
+    rh, rb0, rc0, rc1, re = S["rail"]
+    rp = cq.Workplane("XY").polyline([(0, rc0), (rh - re, rc0), (rh, rc0 + re), (rh, rc1 - re), (rh - re, rc1),
+                                      (0, rc1)]).close().extrude(b1 - rb0).val()          # (a, c), extruded to -b
+    q = P(0, b1, 0)
+    rail = place(rp, (q.x, q.y, q.z), s, v)
+    for cc in (-38.1, 57.15):                                                              # 2 x M6 into the face
+        rail = rail.cut(scyl(3.3, (-1, 34.93, cc), (1, 0, 0), rh + 2)).cut(scyl(5.5, (rh - 6.5, 34.93, cc), (1, 0, 0), 7))
+    for cc in (-20.5, 9.5, 39.5):                                                          # 3 x M4 for the plate
+        rail = rail.cut(scyl(1.65, (14.6, b1 + 1, cc), (0, -1, 0), 11.0))
+    port_pt = P(am, b1 + tp_, 0)
+    return dict(base=base, turret=turret, cell=cell, block=blk, mirror_glass=glass, mount=mount, plate=plate, rail=rail,
+                port=((port_pt.x, port_pt.y, port_pt.z), (-u.x, -u.y, -u.z)),
+                port_holes=[T(aa, b1 + tp_, cc) for aa, cc in holes], axes=(s, u, v), mirror=T(am, 0, 0))
 
 # --------------------------------------------------------------------------------------------------
 # 4. the IPG collimator affixed to the process fiber (grade C) and its adapter on the input plate (MK-22b)
@@ -907,7 +1000,8 @@ BUILDERS = {
     "hurryscan25": lambda: hurryscan25()["body"],
     "hurryscan25_connectors": lambda: hurryscan25()["connectors"],
     "input_stack": lambda: cq.Compound.makeCompound([v for k, v in input_stack().items()
-                                                     if k in ("base", "turret", "block", "mount", "plate")]),
+                                                     if k in ("base", "turret", "cell", "block", "mirror_glass",
+                                                              "mount", "plate", "rail")]),
     "ipg_collimator": lambda: ipg_collimator()[0],
     "collimator_adapter": collimator_adapter,
     "linos_4401_288": lambda: linos_4401_288()[0],

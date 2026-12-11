@@ -124,8 +124,9 @@ P = dict(
     # --- optics: LINOS 4401-288-000-20 (datasheet: WD 296.2, FFL 344.8, Ø118/119.8); hurrySCAN (20/30 drawing) ---
     lens_wd=299.5, lens_ffl=348.1, lens_d=119.8, lens_l=48.6, efl=254.4,   # datasheet WD 296.2 / FFL 344.8 + 3.27 mm
                                  # focus shift from the window (9.53) and cover slide (1.0) in the beam (process worker)
-    head=(206.9, 140.0, 180.0), head_obj_x=57.3, head_side=(84.9, 55.1), head_disp=29.88, head_in_z=43.5,
-                                 # head_disp: SCANLAB's hurrySCAN 25 page (2026-12-10; was 30.4, interpolated)
+    head=(206.9, 140.0, 180.0), head_obj_x=57.15, head_side=(79.88, 60.12), head_disp=29.88, head_in_z=30.0,
+                                 # #363: SCANLAB's own hurrySCAN 25 drawings (2002, 2003), read off their vector paths
+                                 # (lo_parts.py HS25; were 57.3, (84.9, 55.1) and 43.5 est.)
     pivot=348.1 + 20.5 + 24.3,   # chief-ray pivot: the lens nose top + the mean of its recommended mirror distances (est.;
                                  # the process worker's range is 296-424 mm above the focus)
     laser_at=(-613.7, -130.0),    # #348: the 6U chassis' center x and its front panel's face y (it faces -y); its
@@ -528,8 +529,9 @@ def levels(state):
         L["roof_out"] = L["roof_in"] + P["box_t"]
     wd, ffl = (P["lens_wd"], P["lens_ffl"]) if cube else (P["lens_wd_box"], P["lens_ffl_box"])
     L["lens_bot"] = wd + dz                                       # the box's Ø100 x 5 window shifts focus 1.4 mm less
-    L["lens_top"] = ffl + dz                                      # the lens's flange A = the head's bottom face
-    L["head_bot"] = L["lens_top"]
+    L["lens_top"] = ffl + dz                                      # the lens's flange A
+    L["head_bot"] = L["lens_top"] + LO.HS25["obj_plate"][1]       # #363: the lens seats on the head's round objective
+    #                                                               plate, 4.6 proud of its bottom face (SCANLAB's drawing)
     # the rod: at the top of the stroke the rod-end block stops gap_top under the gland (cassette frame -> world)
     gland_bot_c = L["gland_bot"] - dz
     plate_bot_top = P["pz_top"] - P["sub_t"] - P["hp_t"]
@@ -1031,7 +1033,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     add("LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)", lens_.translate(AX), C["lens"], "L4", "optics")
     add("LINOS label", lens_lbl.translate(AX), C["white"], "L4", "optics")
     xe = lax - P["head_obj_x"]                        # entrance face
-    y_in, z_in = lay - P["head_disp"], hb + P["head_in_z"]   # input beam axis (est.)
+    y_in, z_in = lay - P["head_disp"], hb + P["head_in_z"]   # input beam axis (SCANLAB's drawing)
     fl_x0, fl_x1 = xe - 12.0, xe
     fl = box(fl_x0, fl_x1, (y_f + h) if four else (lay - P["head_side"][0]), ry[1] - h, hb + 5, hb + 125)
     fl = fl.cut(cyl(26.0, (fl_x0 - 1, y_in, z_in), "x", 14))                  # the input turret passes through
@@ -1079,27 +1081,30 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                 fb += [box(xf0 + 10, xf0 + 50, ya, yb_, z_beam - 15, z_beam - 11),
                        box(xf0 + 10, xf0 + 14, ya, yb_, z_beam - 15, z_beam + 15)]
             add("Far-side support angle brackets (MK-09)", comp(fb), C["alu_dark"], "MK-09", "optics")
-    # #348: the unit's input stack as photographed (lo_parts.input_stack): base plate, focusing turret, a 45 deg mirror
-    # block square to the housing with the mirror's kinematic mount on its chamfer, and an input plate on the block's
-    # top face whose Ø35 port faces up (clock 90 deg): the beam comes down into the block, parallel to the objective.
-    # Moved 12 mm out from the head's face onto MK-09's outer face (MK-09 covers the face where the base plate sat).
-    # With a short-pass dichroic in place of the input mirror, the melt-pool light passes straight through the block
-    # and out through the mirror mount's oval window (MON4).
+    # #348, #363: the unit's input stack (lo_parts.input_stack, fitted to two calibrated listing photos): base plate,
+    # focusing turret, a 45 deg mirror block square to the housing with the mirror's kinematic mount on its chamfer, an
+    # input plate on the block's top face whose Ø48.8 port faces up (clock 90 deg), so the beam comes down into the
+    # block, and the rail the plate bolts to. Moved 12 mm out from the head's face onto MK-09's outer face (MK-09
+    # covers the face where the base plate and rail sat). With a short-pass dichroic in place of the input mirror, the
+    # melt-pool light passes straight through it and out through the mount's oval window (MON4).
     st = LO.input_stack()
     SX = AX + V(-(fl_x1 - fl_x0), 0, 0)               # the stack's frame: the head's, 12 mm out (-x)
-    add("hurrySCAN input turret (focusing lens) and its base plate (listing photos)",
+    add("hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
         comp([st["base"], st["turret"]]).translate(SX), C["alu"], "L3", "optics")
-    add("hurrySCAN 45 deg input-mirror block (listing photos; square to the housing)", st["block"].translate(SX),
-        C["alu"], "L3", "optics")
-    add("hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 3 spring screws", st["mount"].translate(SX),
-        C["ss"], "L3", "optics")
-    add("hurrySCAN input plate (Ø35 port, facing up) and gusset", st["plate"].translate(SX), C["alu"], "L3",
+    add("hurrySCAN turret's lens cell", st["cell"].translate(SX), C["black"], "L3", "optics")
+    add("hurrySCAN 45 deg input-mirror block (fitted to listing photos)", st["block"].translate(SX), C["alu"], "L3",
         "optics")
+    add("hurrySCAN input mirror (in the block)", st["mirror_glass"].translate(SX), C["lens"], "L3", "optics")
+    add("hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 spring screws", st["mount"].translate(SX),
+        C["ss"], "L3", "optics")
+    add("hurrySCAN input plate (Ø48.8 port, facing up)", st["plate"].translate(SX), C["alu"], "L3", "optics")
+    add("hurrySCAN input plate's rail (on the head's 2 x M6)", st["rail"].translate(SX), C["alu"], "L3", "optics")
     s_, u_, v_ = st["axes"]
-    xb1 = xe - (fl_x1 - fl_x0) - VEN.HS_IN["turret"][1]
-    xbm = xb1 - VEN.HS_IN["block"][0] / 2                                    # the mirror's x
-    xb0 = xb1 - VEN.HS_IN["block"][0]
-    yb0 = y_in - VEN.HS_IN["block"][1] / 2
+    a0_, a1_, _, _, c0_, _ = LO.STACK["block"]                               # the block, in the stack's (a, b, c)
+    xb1 = xe - (fl_x1 - fl_x0) - a0_                                         # its face toward the head
+    xbm = st["mirror"][0] + SX.x                                             # the mirror's x
+    xb0 = xe - (fl_x1 - fl_x0) - a1_                                         # its back face (-x)
+    yb0 = y_in + c0_
     pp, pd_ = st["port"]                                                     # the port on the plate's outer face
     port = V(*pp) + SX
     dB = V(*pd_)                                                             # the beam's way in (-u)
