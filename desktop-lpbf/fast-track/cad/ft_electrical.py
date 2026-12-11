@@ -184,6 +184,20 @@ CABLE = {
                       stock=(3000,), pid="C6", color="cable"),
     "hose": dict(what="Head cooling-water and purge-air hoses, Ø6 x 4 PU (3)", d=6.0, r_min=30.0, stock=(3000, 5000),
                  pid="L7", color="hose_blue"),
+    # #364: the Zaber supply's two cords. Both come with it, so they are checked against their own length with 5 %
+    # slack and no ends to terminate (fixed=True). Neither length is published (Zaber's page, Wall's DTEA1170 data
+    # sheet): 1.8 m each, est. (6 ft, the usual cord); measure on arrival
+    "zaber48": dict(what="Zaber PS14S-48V37's 48 V cord, on from the X-VSR20A's terminal block (motion-powder draws its "
+                         "first 0.25 m) to the supply's DC boot", d=5.0, r_min=25.0, stock=(1800,), pid="C5",
+                    color="cable", fixed=True),
+    "zaber_ac": dict(what="Zaber PS14S-48V37's AC cord, IEC C13 to NEMA 5-15P (18 AWG, supplied)", d=7.6, r_min=38.0,
+                     stock=(1800,), pid="C5", color="cable", fixed=True),
+    # #364 (child 7's hand-off 3): the patch thermocouples' extensions, an IM-K-F socket on each IM-K-M plug and a type
+    # K extension cable on to the MCC 134 (ch0 the window ring, ch1 the beam tube). Twin twisted 7/0.2, PVC, Ø4.0 (est.;
+    # the IM-K-F takes up to 4), bend 5 x OD; cut from a 10 m reel. The run inside the cabinet, gland to terminals
+    # along its ducts, is added to each one's length (inside_mm)
+    "tc_ext": dict(what="Type K extension cable, twin twisted 7/0.2 PVC", d=4.0, r_min=20.0, stock=(5000, 10000),
+                   pid="C3", color="#2e9e4f"),                     # IEC 60584-3's type K green
 }
 # the cables, plugs and hoses that end on the scan head (name prefixes): unplugged before it comes off
 # (ft_head_service.GONE), as the base model's "Head cables" envelope was
@@ -228,29 +242,32 @@ def cable(out, key, a, b, way, name=None, ends=("", ""), free_end=None):
 # --------------------------------------------------------------------------------------------------
 # What each state has. S1: the laser, head and PC, the +-15 V pair in the cabinet. S2: + the box and the safety chain
 # (station, G9SE, K3/K4, stack light). FT-0: + heat (one zone: SOLO, SSR, CN708, K1, K2, LRS-350-24) and the Pi node.
-# FT-1: + the stages' supply, two zones (H5), the HRP-600-24 for the T3 bed (the LRS-350-24 for the d40 bed), the
-# fan. FT-1V: as FT-1 with the Ø40 bed (LRS-350-24) and the fan on the cube.
+# FT-1: + the stages' supply, two zones (H5), the HRP-600-24, the fan. FT-1V: as FT-1 with the Ø40 bed and the fan on
+# the cube. #364: the Ø40 bed's heaters run from the HRP-600-24 too in FT-1 and FT-1V, where the Zaber supply and the
+# fan share the branch (the LRS-350-24's power factor of 0.55 put the warm-up at 15.3 A, past the 15 A breaker; see
+# write_md()). FT-0 keeps the LRS-350-24: 12.3 A at its peak.
 # --------------------------------------------------------------------------------------------------
 def contents(state, bed=None):
     i = ("S1", "S2", "FT-0", "FT-1", "FT-1V").index(state)
     heat = i >= 2
     c = dict(safety=i >= 1, heat=heat, pi=heat, zones=(2 if i >= 3 else 1) if heat else 0,
-             heater_psu=(("hrp600" if (bed or "t3") == "t3" else "lrs350") if state == "FT-1" else "lrs350")
-             if heat else None, zaber=i >= 3, fan=i >= 3)
+             heater_psu=("hrp600" if i >= 3 else "lrs350") if heat else None,
+             bed=(("t3" if state == "FT-1" and (bed or "t3") == "t3" else "d40") if heat else None),
+             zaber=i >= 3, fan=i >= 3)
     return c
 
 
 def _head_ports(M, state):
-    P = M.P
-    L = M.levels(state)
-    hb = L["head_bot"]
-    ax, ay = P["axis_off"]
-    HS = M.VEN.HS
-    x0, y0 = ax - HS["obj_x"], ay - HS["side_neg"]
-    z = hb + 156.0
-    return dict(db9=((x0 + 22.5, y0 - 8.0, z), (0.0, -1.0, 0.0)), db25=((x0 + 68.5, y0 - 8.0, z), (0.0, -1.0, 0.0)),
-                fit=[((x0 + 120.0 + 16.0 * k, y0 - 16.0, z), (0.0, -1.0, 0.0)) for k in range(3)], top=hb + HS["H"],
-                hb=hb)
+    """The hurrySCAN 25's sockets and push-ins where lo_parts.hurryscan25() draws them (SCANLAB's drawing and the
+    listing photos; #364, child 2's hand-off 7, was the -y face at hb + 156): DIGITAL_IN (DB-25) over POWER IN (DE-9)
+    on the entrance face, long axes vertical, facing -x; on the top face, the two WATER elbows' outlets (+x) and the
+    AIR push-in's mouth (+z)."""
+    hb = M.levels(state)["head_bot"]
+    ax, ay = M.P["axis_off"]
+    w = lambda pd: ((pd[0][0] + ax, pd[0][1] + ay, pd[0][2] + hb), pd[1])     # noqa: E731
+    pr = {k: w(v) for k, v in M.LO.hurryscan25_ports().items()}
+    return dict(db9=pr["de9"], db25=pr["db25"], fit=[pr["water_in"], pr["water_out"], pr["air"]],
+                top=hb + M.VEN.HS["H"], hb=hb)
 
 
 def _bb(parts, prefix):
@@ -272,6 +289,10 @@ GLANDS = {            # name -> (face, (u, w) on the bottom, thread): u across f
     "station": ("bottom", (455.0, 150.0), "M20"),
     "eth": ("bottom", (490.0, 150.0), "M20"),
     "mains": ("bottom", (525.0, 150.0), "M20"),
+    # #364: the patch thermocouples' extensions (MCC 134 ch0, ch1), at the front: the cables come from the machine's
+    # top at world y 0-45, so they rise straight in over the PC (inside, under the heater supply, to the ducts)
+    "tc_ch0": ("bottom", (190.0, 48.0), "M16"),
+    "tc_ch1": ("bottom", (215.0, 48.0), "M16"),
 }
 
 
@@ -324,7 +345,10 @@ def cabinet(out, c, door_open_deg=0.0):
         x += es.meta["w"] + 1.0
         for it, nm, pid in items:
             w = it.meta.get("w", it.bbox().xlen)
-            names = out.item(on_cab(it, x, rails[r], pt), nm, pid)
+            placed = on_cab(it, x, rails[r], pt)
+            names = out.item(placed, nm, pid)
+            if "mcc134_terminals" in placed.ports:          # #364: where the thermocouple extensions land
+                out.pi_terminals = placed.ports["mcc134_terminals"][0]
             out.contact(names, rail_names[r], "clipped on its DIN rail (the maker's clip wraps the rail's flanges)")
             x += w + 1.0
         nm = out.item(on_cab(DIN.end_stop(0.0), x, rails[r], pt), f"End clamp, rail {r} right", "C6")
@@ -538,30 +562,49 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
         out.plugs.append(dict(names=out.item(pl, name, pid), port=port, name=name, key=key))
         return pl.ports["cable"]
 
-    # -- the XY2-100 cable: RTC4 SCAN HEAD -> up behind the back-right post -> over the head -> DIGITAL IN
+    # #364: the head's sockets face -x on its entrance face, in a column at y -0.9 (DIGITAL_IN over POWER IN), and its
+    # push-ins stand on its top face (child 2's hand-off 7). Both cables leave their plugs along -x, rise beside the
+    # input stack (clear of the collimator, the fiber's drop and MON4's cage) and run back over the gantry at the
+    # heights they had, then down behind the back-right post as before. The head's keep-out takes the plugs and hoses.
+    ko = next((p.name for p in parts if p.name.startswith("Keep-out: the head's mating plugs")), None)
+    # -- the XY2-100 cable: RTC4 SCAN HEAD -> up behind the back-right post -> back over the gantry -> down beside
+    #    the input stack -> in along +x to DIGITAL_IN
     a = plug("B", pcp["rtc4_scan_head"], (1, 0, 0), "xy2", "XY2-100 plug at the RTC4 (DB-25)", "L7")
-    b = plug("B", head["db25"], (1, 0, 0), "xy2", "XY2-100 plug at the head (DB-25)", "L7")
-    xh, zh = head["db25"][0][0], head["db25"][0][2]
+    b = plug("B", head["db25"], (0, 0, 1), "xy2", "XY2-100 plug at the head (DB-25)", "L7")
+    if ko:
+        out.contact(out.plugs[-1]["names"], ko, "the plug on DIGITAL_IN, in the head's keep-out for it")
+    yb, zh = b[0][1], b[0][2]
+    xh = b[0][0] - CABLE["xy2"]["r_min"] - 2.0            # the riser: the bend out of the plug at its full radius
     ztop = head["top"] + 113.0
     cable(out, "xy2", a, b, [(a[0][0], 420.0, a[0][2]), (a[0][0], 420.0, 20.0), (244.0, 420.0, 20.0),
-                             (244.0, 224.0, 20.0), (244.0, 224.0, ztop), (xh, 224.0, ztop), (xh, -295.0, ztop),
-                             (xh, -295.0, zh)], ends=("RTC4 SCAN HEAD", "head DIGITAL IN"))
-    # -- the +-15 V cable: cabinet -> up behind the post -> over the head -> POWER IN
-    b = plug("E", head["db9"], (1, 0, 0), "pm15", "+-15 V plug at the head (DB-9)", "L6")
-    x9 = head["db9"][0][0]
+                             (244.0, 224.0, 20.0), (244.0, 224.0, ztop), (xh, 224.0, ztop), (xh, yb, ztop),
+                             (xh, yb, zh)], ends=("RTC4 SCAN HEAD", "head DIGITAL IN"))
+    # -- the +-15 V cable: cabinet -> up behind the post -> back over the gantry -> down beside the input stack ->
+    #    in along +x under the head plate's top flange (its 9 mm bridge over the plug's slot) to POWER IN
+    b = plug("E", head["db9"], (0, 0, 1), "pm15", "+-15 V plug at the head (DB-9)", "L6")
+    if ko:
+        out.contact(out.plugs[-1]["names"], ko, "the plug on POWER IN, in the head's keep-out for it")
+    z9 = b[0][2]
+    x9 = b[0][0] - 92.0                    # straight out past the flange's -x edge (16.6 past the plug), then up at R 60
     g = gl["pm15"][0]
     cable(out, "pm15", gl["pm15"], b, [(g[0], g[1], 50.0), (260.0, 212.0, 50.0),     # #363: at z 50, over the exhaust
                                        (260.0, 212.0, ztop + 15.0), (x9, 212.0, ztop + 15.0),   # tee (FT-1V's to 33.6)
-                                       (x9, -310.0, ztop + 15.0), (x9, -310.0, zh)],
+                                       (x9, yb, ztop + 15.0), (x9, yb, z9)],
           ends=("cabinet, HDR-150-15 pair", "head POWER IN"))
-    # -- the head's hoses: forward, along the front beam to the right, down past the right front post, under the
-    #    bench to the chiller and the air supply
+    # -- the head's hoses (#364): off the push-ins over the head's top along +x, forward past the front beam's right
+    #    end, down past the right front post, under the bench to the chiller and the air supply. Nested: the hose
+    #    farthest +y turns farthest +x, so none crosses another; the air hose rises 32 mm first and runs above the two
     for k, f in enumerate(head["fit"]):
-        xk, yk = 280.0 + 9.0 * k, -263.0 + 9.0 * k          # the outer hose turns last: no crossings
-        cable(out, "hose", f, None, [(f[0][0], yk, f[0][2]), (xk, yk, f[0][2]), (xk, yk, -150.0),
-                                     (xk, -385.0, -150.0)],
-              name=f"Head {('cooling water in', 'cooling water out', 'purge air')[k]} hose, Ø6 PU (L7)",
-              free_end=(xk, -385.0, zb - 60.0))
+        (px, py, pz), d = f
+        xk, yk = 298.0 - 9.0 * k, -263.0
+        r = CABLE["hose"]["r_min"]
+        zr = pz + r + 2.0 if d[2] > 0.5 else pz          # the air push-in faces up
+        way = ([(px, py, zr)] if d[2] > 0.5 else []) + [(xk, py, zr), (xk, yk, zr), (xk, yk, -150.0),
+                                                         (xk, -385.0, -150.0)]
+        nm = f"Head {('cooling water in', 'cooling water out', 'purge air')[k]} hose, Ø6 PU (L7)"
+        cable(out, "hose", f, None, way, name=nm, free_end=(xk, -385.0, zb - 60.0))
+        if ko:
+            out.contact(nm, ko, "the hose on its push-in, in the head's keep-out for it")
     # -- laser control: RTC4 LASER (DE-9) -> the laser's control socket (DB-25, front panel, position est.)
     a = plug("E", pcp["rtc4_laser"], (1, 0, 0), "laser", "Laser control plug at the RTC4 (DE-9, slim hood)", "L7",
              hw=30.8)
@@ -646,6 +689,87 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
                                          (f[0][0] + 60.0, f[0][1] + 40.0, 45.0),        # z 45, over the exhaust
                                          (g[0], g[1], 45.0)],                           # tee and the PTFE line
               ends=("fan", "cabinet 24 V"))
+    brick = getattr(out, "brick", None)
+    if brick is not None:
+        zaber_cords(out, parts, brick, zb)
+    tc_extensions(out, parts, gl)
+
+
+def zaber_cords(out, parts, brick, zb):
+    """#364 (child 5's hand-off): the PS14S-48V37's two cords. The 48 V cord: motion-powder draws it from the X-VSR20A's
+    terminal block down to the bench and 45 mm on along -x (y 237), and it goes on from there on the bench: along the
+    back of the base frame, forward past its left end (between it and the laser), behind the brick and into its DC
+    boot from +x. The AC cord: out of the C13 along -x, in front of the gas panel, off the bench's front edge and down
+    to the outlet under the bench (not drawn; no outlet strip or mains entry is drawn on the bench)."""
+    pw = next((p for p in parts if p.name.startswith("X-VSR20A power plug and 48 V cable")), None)
+    dc, ac = brick.ports["dc"], brick.ports["ac"]
+    if pw is not None:
+        bb = pw.shape.BoundingBox()
+        r48 = CABLE["zaber48"]["d"] / 2
+        e = (bb.xmin, bb.ymax - r48, bb.zmin + r48)                     # its end, the cable lying on the bench
+        # motion-powder's part: its MSTB plug (18.3 x 10.16 x 15, mp_zaber.MSTB_PLUG) and the cord from it
+        mp_len = (pw.shape.Volume() - 18.3 * 10.16 * 15.0) / (math.pi * r48 ** 2)
+        xl = -346.0                    # x -320.5 is the base frame's left foot, -372.4 the laser's right side
+        yf = -230.0                    # behind the brick (to y -287), in front of the front posts' feet (from -183.3)
+        xr = dc[0][0] + 49.0
+        cable(out, "zaber48", (e, (-1.0, 0.0, 0.0)), dc,
+                   [(xl, e[1], e[2]), (xl, yf, e[2]), (xr, yf, e[2]), (xr, dc[0][1], dc[0][2])],
+                   name="Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+                   ends=("X-VSR20A terminal block (motion-powder's part)", "PS14S-48V37 DC boot"))
+        out.cables[-1]["extra"] = mp_len
+        out.cables[-1]["extra_what"] = f"motion-powder's first {mp_len:.0f} mm, from the terminal block"
+        out.contact("Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)", pw.name,
+                    "one cord: this part goes on from motion-powder's end")
+        out.contact("Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+                    [n for n in DEV_OF if DEV_OF[n] == "Zaber PS14S-48V37 supply (C5)"], "the cord leaves its DC boot")
+    xa = ac[0][0] - CABLE["zaber_ac"]["r_min"] - 3.0
+    cable(out, "zaber_ac", ac, None, [(xa, ac[0][1], ac[0][2]), (xa, -400.0, ac[0][2])],
+          name="Zaber AC cord, IEC C13 to NEMA 5-15P (C5)", free_end=(xa, -400.0, zb - 100.0),
+          ends=("PS14S-48V37 C14 inlet", "outlet under the bench"))
+    out.contact("Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",
+                [n for n in DEV_OF if DEV_OF[n] == "Zaber PS14S-48V37 supply (C5)"], "the cord leaves its C13 plug")
+
+
+def tc_extensions(out, parts, gl):
+    """#364 (child 7's hand-off 3): an IM-K-F socket on each patch thermocouple's IM-K-M plug, and a type K extension
+    cable from each to the MCC 134 (ch0 the window ring's patch, ch1 the beam tube's). The plugs lie on the surface the
+    window ring sits on, pins +x (mon_parts.patch_leads); each socket takes the pins, and its cable runs on +x along
+    that surface past the box's edge, down at x 200 to z 90 and over the PC into its gland in the cabinet's bottom
+    face."""
+    tp = next((p for p in parts if p.name.startswith("Surface thermocouples' miniature plugs")), None)
+    if tp is None:
+        return
+    sols = sorted(tp.shape.Solids(), key=lambda s: s.BoundingBox().center.y)
+    groups = []                                                  # the two plugs, by y (25 apart)
+    for s in sols:
+        b = s.BoundingBox()
+        if groups and abs(b.center.y - groups[-1][-1].BoundingBox().center.y) < 12.0:
+            groups[-1].append(s)
+        else:
+            groups.append([s])
+    pin_out = 10.1                                               # mon_parts.PLUG["pin"][0]: the pins past the body
+    pi_term = out.pi_terminals if getattr(out, "pi_terminals", None) else None
+    for k, (grp, ch) in enumerate(zip(groups, ("ch0", "ch1"))):  # the window ring's plug sits at the lower y
+        bb = G.comp(grp).BoundingBox()
+        face = (bb.xmax - pin_out, (bb.ymin + bb.ymax) / 2, (bb.zmin + bb.zmax) / 2)
+        it = CON.mini_tc_socket()
+        pl = it.placed(face, (0, 1, 0), (1, 0, 0))
+        what = ("window ring" if ch == "ch0" else "beam tube")
+        nm = f"Thermocouple socket, Labfacility IM-K-F, on the {what} patch's plug (MCC 134 {ch})"
+        out.plugs.append(dict(names=out.item(pl, nm, "C3"), port=pl.ports["cable"], name=nm, key="tc_ext"))
+        out.contact(out.plugs[-1]["names"], tp.name, "the socket on the plug's flat pins (slotted for them)")
+        a = pl.ports["cable"]
+        g = gl[f"tc_{ch}"]
+        # down at x 200, between the box's +x wall (175.2) and the gantry's right diagonal (x 217-247; it falls toward
+        # +y, to z 146 at y 33), and on at z 90: under the diagonal and the stand's tie bars (z 165), over the PC
+        x1, zl = 200.0, 90.0
+        cn = f"Type K extension cable, {what} patch to the MCC 134 {ch} (C3)"
+        cable(out, "tc_ext", a, g, [(x1, a[0][1], a[0][2]), (x1, a[0][1], zl), (g[0][0], g[0][1], zl)], name=cn,
+              ends=(f"IM-K-F on the {what} patch", f"MCC 134 {ch}"))
+        if pi_term is not None:                # inside: up from the gland, along the ducts to the HAT's terminals
+            out.cables[-1]["extra"] = sum(abs(p - q) for p, q in zip(g[0], pi_term))
+            out.cables[-1]["extra_what"] = "inside the cabinet, gland to the MCC 134's terminals along the ducts"
+        out.contact(cn, out.plugs[-1]["names"], "the cable leaves its socket")
 
 
 
@@ -684,7 +808,8 @@ def apply(parts, state, bed=None, piston="zaber", monitoring=True, lid_open=Fals
         br = SUP.desktop_brick("ps14s")
         # on the bench's front-left corner (#363's merge: behind the box's left end it stood in the AO 3000 and G-04,
         # which #351 put there), its DC cord along the base frame to the X-VSR20A's terminal block (est. place)
-        out.item(br.placed((-310.0, -352.0, zb), (1, 0, 0), (0, 0, 1)), "Zaber PS14S-48V37 supply (C5)", "C5", "bench")
+        out.brick = br.placed((-310.0, -352.0, zb), (1, 0, 0), (0, 0, 1))
+        out.item(out.brick, "Zaber PS14S-48V37 supply (C5)", "C5", "bench")
     harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp)
     LAST[state] = dict(cables=out.cables, notes=out.notes, contents=c)
     PLUGS[state] = out.plugs
@@ -726,11 +851,12 @@ LOADS = [
      "pi"),
     ("DDR-30G-12", "hopper vibration motor (M3)", 1.0, "est.: no motor chosen yet", "zaber"),
 ]
-HEATERS = {"lrs350": (6, 50.0), "hrp600": (8, 50.0)}     # cartridges and W each (parts.csv H1: 24 V 50 W)
+HEATERS = {"d40": (6, 50.0), "t3": (8, 50.0)}     # by bed: cartridges and W each (parts.csv H1: 24 V 50 W)
 HELD_W = {                # the heaters' load once the bed is at temperature (the warm-up runs them all on for 10-15 min)
-    "hrp600": (86.8, "analysis/out/fea/thermal_t3.md: 24.1 + 62.7 W at the end of the first hour, as drawn"),
-    "lrs350": (56.8, "analysis/out/fea/thermal.md: 56.8 W total, steady"),
+    "t3": (86.8, "analysis/out/fea/thermal_t3.md: 24.1 + 62.7 W at the end of the first hour, as drawn"),
+    "d40": (56.8, "analysis/out/fea/thermal.md: 56.8 W total, steady"),
 }
+PSU_NAME = {"hrp600": "HRP-600-24", "lrs350": "LRS-350-24"}
 MAINS_V = 115.0
 PC_A = 3.0              # Dell QCT1250, 180 W supply: 3 A max input (owner's manual)
 ZABER_A = 2.5           # PS14S-48V37 (EDAC EA11701S): input current <= 2.5 A, the EA1170 series' max (Wall
@@ -739,7 +865,8 @@ COPPER = 0.0121         # ohm/m for 1.5 mm2 (the +-15 V cable's cores)
 CAB_AREA = 2 * (24 * IN * 24 * IN + 2 * 24 * IN * 8 * IN) / 1e6      # m2, the cabinet's six faces (free on its stand)
 K_STEEL = 5.5           # W/m2K, painted steel enclosure (IEC 60890's usual figure)
 LAPP = {"xy2": 6, "pm15": 6, "laser": 6, "interlock": 6, "heater": 6, "station": 4, "stack": 4, "fan": 4, "eth": 4,
-        "mains_pc": 4, "mains_cab": 4, "hose": 4}        # x OD, fixed installation (LAPP OELFLEX 110 / 110 CY; TIA)
+        "mains_pc": 4, "mains_cab": 4, "hose": 4, "zaber48": 4, "zaber_ac": 4, "tc_ext": 4}
+# x OD, fixed installation (LAPP OELFLEX 110 / 110 CY; TIA)
 
 
 def power_budget(c):
@@ -750,8 +877,8 @@ def power_budget(c):
             continue
         sup.setdefault(name, []).append(dict(what=what, A=round(amps, 3), src=src))
     if c["heat"]:
-        n, w = HEATERS[c["heater_psu"]]
-        name = "HRP-600-24" if c["heater_psu"] == "hrp600" else "LRS-350-24"
+        n, w = HEATERS[c["bed"]]
+        name = PSU_NAME[c["heater_psu"]]
         sup.setdefault(name, []).append(dict(what=f"{n} cartridge heaters, 24 V 50 W (all on)", A=round(n * w / 24.0, 2),
                                              src="parts.csv H1"))
     rows, ac, heat = [], [], 0.0
@@ -775,9 +902,9 @@ def power_budget(c):
     held = heat                 # E2: with the heaters at their held load, the heater supply's loss and the SSRs' scale
     held_src, held_mains = "", mains
     if c["heat"]:
-        n, w = HEATERS[c["heater_psu"]]
-        hw, held_src = HELD_W[c["heater_psu"]]
-        s = SUPPLY["HRP-600-24" if c["heater_psu"] == "hrp600" else "LRS-350-24"]
+        n, w = HEATERS[c["bed"]]
+        hw, held_src = HELD_W[c["bed"]]
+        s = SUPPLY[PSU_NAME[c["heater_psu"]]]
         held -= (n * w - hw) * (1 / s["eta"] - 1) + 3.2 * c["zones"] * (1 - hw / (n * w))
         held_mains -= (n * w - hw) / s["eta"] / (MAINS_V * s["pf"])
     return dict(supplies=rows, mains_A=round(mains, 1), mains_parts=[(n, round(a, 2)) for n, a in ac] +
@@ -791,10 +918,13 @@ def cable_table(state):
     rows = []
     for c in LAST[state]["cables"]:
         spec = CABLE[c["key"]]
-        need = c["length"] * 1.05 + 300.0                  # 5 % slack and 150 mm at each end to terminate
+        extra = c.get("extra", 0.0)                        # #364: a part drawn elsewhere, or the run inside the cabinet
+        # 5 % slack and 150 mm at each end to terminate; a cord bought made up (fixed) needs only the slack
+        need = (c["length"] + extra) * 1.05 + (0.0 if spec.get("fixed") else 300.0)
         stock = next((s for s in spec["stock"] if s >= need), None)
         lapp = LAPP.get(c["key"], 4) * c["d"]
         rows.append(dict(key=c["key"], name=c["name"], route_mm=round(c["length"]), need_mm=round(need),
+                         extra_mm=round(extra), extra_what=c.get("extra_what", ""), fixed=bool(spec.get("fixed")),
                          stock_mm=stock, min_bend=round(c["min_bend"], 1), design_r=c["r_min"], maker_r=round(lapp, 1),
                          ok=bool(stock) and c["min_bend"] >= c["r_min"] - 0.05))
     return rows
