@@ -12,6 +12,12 @@ it supersedes HzcOsAJ6Els, which is left as it was). For the playlist "Desktop L
 animation" it goes beside version 1 (kdaj7jzdJyI) and PR 266's robot-build videos (ZGwjNoBWEmw, 13vLrdFv0to,
 54KqThbeVOg, X_4BOucR8GU, O9lfApf5Cu4; lZLwp2oRw0w is unlisted).
 
+**The uploaded video shows the argon supply as it was drawn before #363's child 3:** a strut-channel cylinder rack,
+Harris's right-hand 9103309 header, a class 1/4 in. ID hose and a class adapter in a coupling at the panel inlet. The
+model now has the Justrite 35306 stand, the left-hand 9103310, McMaster's 7915A3 hose (FT-1) with the 50785K66 bushing
+and 79215A713 adapter at the RMC-104, and the 7919A26 at FT-0's and FT-1V's panel inlet for the 78595A5's own hose; the
+labels below use those names.
+
 **Video:** [`out/fast-track-progression-v2-narrated.mp4`](out/fast-track-progression-v2-narrated.mp4): 10:08
 (607.6 s, 18,228 frames at 30 fps), 1920 x 1080, H.264 with AAC narration, 20.3 MB. Chapter list:
 [`out/chapters.txt`](out/chapters.txt); four frames of every chapter:
@@ -212,9 +218,9 @@ The deepest moving pairs of each chapter (all of them: [`out/audit.json`](out/au
 - ch3: Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) / Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee: 17.7 mm, 5 drawn frames (2200-2208)
 - ch3: Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS) / Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall: 13.6 mm, 2 drawn frames (1884-1886)
 - ch3: 9 more, 12.8 mm and less
-- ch4: Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: cylinder / Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class): 53.1 mm, 11 drawn frames (832-852)
-- ch4: Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class) / IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table): 43.8 mm, 11 drawn frames (832-852)
-- ch4: Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class) / Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: cylinder: 20.9 mm, 5 drawn frames (824-856)
+- ch4: Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: cylinder / Argon supply: hose to the gas panel, 1/4 in. ID (now McMaster 7915A3): 53.1 mm, 11 drawn frames (832-852)
+- ch4: Argon supply: hose to the gas panel, 1/4 in. ID (now McMaster 7915A3) / IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table): 43.8 mm, 11 drawn frames (832-852)
+- ch4: Argon supply: hose to the gas panel, 1/4 in. ID (now McMaster 7915A3) / Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: cylinder: 20.9 mm, 5 drawn frames (824-856)
 - ch4: Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a / Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: valve: 13.6 mm, 1 drawn frame (964-964)
 - ch4: Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve / Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield: 5.2 mm, 3 drawn frames (258-262)
 - ch4: 2 more, 5.2 mm and less
@@ -224,8 +230,8 @@ The deepest moving pairs of each chapter (all of them: [`out/audit.json`](out/au
 - ch5: Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in. / Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c: 13.6 mm, 4 drawn frames (920-926)
 - ch5: Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead / Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket): 10.1 mm, 6 drawn frames (226-240)
 - ch5: 1 more, 3.8 mm and less
-- ch7: Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: cylinder / Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class): 53.1 mm, 11 drawn frames (538-558)
-- ch7: Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class) / IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table): 43.8 mm, 11 drawn frames (538-558)
+- ch7: Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: cylinder / Argon supply: hose to the gas panel, 1/4 in. ID (now McMaster 7915A3): 53.1 mm, 11 drawn frames (538-558)
+- ch7: Argon supply: hose to the gas panel, 1/4 in. ID (now McMaster 7915A3) / IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table): 43.8 mm, 11 drawn frames (538-558)
 - ch7: Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04 / Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure: 35.9 mm, 2 drawn frames (752-754)
 - ch7: Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04 / Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure: 34.4 mm, 1 drawn frame (4778-4778)
 - ch7: Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall / Gantry uprights: 32.8 mm, 1 drawn frame (720-720)

@@ -921,6 +921,11 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
   laser chain arrives. Check it with the guide laser and the RTC4 as soon as the LSO allows and the circuit is in.
 - **Weeks 2–3:** the stages arrive; assemble; purge and heat to 200 °C while logging O₂; commission the interlocks. First
   tracks on bare 6061 plate, then on powder.
+  - **The gas lines' assembly order** (#363, [`cad/vendor/gas-vacuum/`](cad/vendor/gas-vacuum/README.md#assembly-order)):
+    make up exhaust bulkhead union 1's inside nut on the bench with the right exhaust line, then fit the union from
+    inside with the bed out; make up the exhaust tee before the electrical cables are routed past it; FT-1's union 2
+    nut takes a 7/8 in. crowfoot on a 3/8 in. drive; make up the RMC-104's inlet bushing and adapter on the bench
+    before the meter goes on the panel.
 - **Weeks 3–6:** dose and spread; single-layer pads; then cubes 5–10 mm tall in AlSi10Mg first, then the alloys to
   screen.
 - **After the first coupons (FT-1T3):** the T3 bed in by hand, the 86 L/min line commissioned (the HEPA element's
@@ -1091,8 +1096,9 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
 - **The frame under MK-09's real 9.67 kg** (not the FEA's 7.14): re-run the structural FEA once #362's pivoted
   braces are modeled. Scaling alone gives about 53 Hz against the 60 Hz minimum, an upper bound on the drop.
 - **#361's gas findings:** the box at +21.3 mbar while lasing (measure the HEPA's drop first), the gas panel's order
-  (re-plumb G-01 between the regulator and the meter) and the right-wall bulkhead's inside nut (a 7/8 in. crowfoot
-  on a 3/8 in. drive ratchet in the model; measure the real one).
+  (re-plumb G-01 between the regulator and the meter) and the bulkheads' nuts (since #363 the right-wall union's
+  inside nut is made up on the bench and the back-wall union 2's takes a 7/8 in. crowfoot on a 3/8 in. drive ratchet
+  in the model; measure the real one).
 - **The Ø40 hopper's shutter** (#355, ~$20–40): needed before the Ø40 hopper builds with a pulsed dose. Not designed.
 - **The doser line** (#354, ~$1,000): drawn as FT-1's planned upgrade (`build("FT-1", bed="t3", doser=True)`); buy it
   once a bench day proves the line tube.

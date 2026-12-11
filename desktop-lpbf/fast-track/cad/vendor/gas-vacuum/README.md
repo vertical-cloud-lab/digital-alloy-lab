@@ -72,11 +72,48 @@ can swing on is tried with #361's crowfoot set (on a 3/8 in. drive, no extension
 the bench are listed, not counted as blocked. The exhaust tee is made up before the cables are routed past it
 (`BEFORE_CABLES`), so its test leaves the cables out. The method and its assumptions are in its docstring.
 
-## FT-1V's pump line (#363, child 4)
+## FT-1V's pump line (#363, child 4 and the integration)
 
 The pump is drawn from the photo fit, so its intake is where the image puts it: a flare cross on the block's top,
 under the grip. A 3/8 in. flare to KF25 adapter (about 70 mm) standing up there would hit the grip, so the adapter
 lies along +x on the cross's side branch (taken to be the 3/8 in.; the image can't say which branch is which) and the
-KF clamp's wing nut points toward the room (up it meets the grip, down the motor). The pump now sits about 370 mm
-further left on the floor (x -1624 to -1254 in FT-1V, was -1250 to -882), so the bellows comes down beside it, clear of
-the bench and the laser: the drawn run is 91 in. (82 before), where McMaster's 3497N23 is 24 in.
+KF clamp's wing nut points toward the room (up it meets the grip, down the motor). Child 4 moved the pump about 370 mm
+further left on the floor (x -1624 to -1254, was -1250 to -882), so the bellows came down beside it, clear of the
+bench and the laser: a 91 in. run, where McMaster's 3497N23 is 24 in.
+
+**The integration orders a longer bellows rather than moving the pump again:** no floor spot is within a stock 24-48
+in. one, because the valve's outlet faces up 1116 mm above the pump's KF face and the line has to clear the bench's
+edge (about 75 in. at the shortest), and a pump on the bench would shake the optics. The bellows is Kurt J. Lesker's
+MH-QF-B80 (KF25 both ends, 80 in. face to face, 1 in. ID, 0.008 in. wall; $335.00 on Lesker's table, 2026-12-11), the
+longest stock KF25 bellows of the three makers read (McMaster's 3497N stops at 39 in., Ideal Vacuum's at 1000 mm).
+`cube_outside()` lays it at its length: up off the valve, bent toward the laser at 190.5 mm (3497N23's minimum, taken
+for it), over the laser, down 7.5 mm clear of the bench's left edge (x -886, solved by `fit_length`) and into the
+pump's adapter. The pump stands where it reaches: x -1354 to -985, about 270 mm nearer the bench than child 4's (intake
+x -1169, was -1438). Past its own clamps, valve and pump, the line clears the bench top by 7.5 mm, the gantry's
+diagonal brace by 23.9 mm and the laser's chassis by 29.8 mm (OCC's distances); 2006.6 mm between its stubs, no bend
+under 190.5.
+
+## The header's outlet: Harris's three parts (#363's integration)
+
+No maker lists one 1.00-11.5 NPS to CGA 580 adapter, so FT-1's header outlet takes three Harris parts: the 9005708
+union bushing (1.00-11.5 NPS RH x 1/2 MNPT, brass, 3000 psig; Airgas lists it 2-3/16 in. long), a 1/2 NPT brass
+coupling and a 9005700 valve (1/2 MNPT x CGA 580, the header's own station valve), whose CGA 580 takes the 25GX's nut.
+Chosen because it keeps child 3's fitted 25GX and its 7915A3 hose and adds a shutoff at the header's outlet. Harris
+publishes no lengths for the valve or the coupling, so `nps_cga580_adapter` stays one envelope (55 mm, grade D) until
+the three are measured; then the 25GX turns 90 deg onto the valve's side outlet and the 7915A3 is laid again.
+
+## Assembly order
+
+Four steps the model and `gv_checks.py` assume, in the order they come up:
+
+- **Exhaust bulkhead union 1 (right wall):** its inside nut sits under the box's top flange, where no wrench turns it,
+  so it is made up on the bench on the right exhaust line's 1/2 in. tube. With the bed out, the union goes into the
+  wall from inside; only its locknut (outside, the body hex held with a stubby) and the reducing union's 1/2 in. nut
+  are turned in place.
+- **The exhaust tee** (3/4 in. union tee) is made up before the electrical cables are routed past it
+  (`BEFORE_CABLES`).
+- **FT-1's exhaust bulkhead union 2 (back wall):** its nut takes a 7/8 in. crowfoot on a 3/8 in. drive ratchet (no
+  extension, the handle at 90 deg); no open-end wrench swings there. The crowfoot's size is #361's what-if, not a
+  measured tool.
+- **The RMC-104's inlet:** the 50785K66 bushing and the 79215A713 adapter are made up on the bench before the meter
+  goes on the panel (`BENCH`).
