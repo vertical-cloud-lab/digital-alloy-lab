@@ -10,14 +10,17 @@ by a shop, or reviewed by BYU's Laser Safety Officer, EHS or export-control offi
 item 17 changed (a robot, not a person); item 18 at 20–63 µm, with a question about qualification; item 19 done; and the cam
 brackets (item 23) as the drawings run proposed. **Later the same day he answered three of the four left open and changed
 two** ([The second set, 2026-12-09](#the-second-set-2026-12-09)): item 2 made precise (the used IPG is FT-1's; a new
-single-mode laser is budgeted later for this machine), item 3 (used purchases are fine; no PRC-made laser, new or used),
-item 5 (EHS has approved the aluminum work; the laser safety office was found on BYU's public pages), item 6 (no go/no-go
+single-mode laser is budgeted later for this machine), item 3 (used purchases are fine; no PRC-made laser, new or used;
+lifted on 2026-12-11, D9), item 5 (EHS has approved the aluminum work; the laser safety office was found on BYU's public pages), item 6 (no go/no-go
 point: the lab builds its own machines), and item 14 reversed: the machine is to be able to run closed-loop once its
 sensors are in. **Only item 20 stays open.** Items 9, 10 and 11 and the design half of 16 were decided earlier (2026-12-05
 and 06). [Decided on 2026-12-09](#decided-on-2026-12-09) says what each decision unblocks and what was drawn for it.
 **D8 (later on 2026-12-09) answered D7's open items** ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control)): the
 chamber window goes to 8 mm (safety factor 12), the robots handle B3's plate and module, and item 3's rule now covers optics
-and control electronics as well as lasers.
+and control electronics as well as lasers. **D9 (2026-12-11) lifted that rule** ([D9](#d9-2026-12-11-prc-made-parts-can-be-considered);
+Sterling: "PRC parts can be considered"): PRC-made lasers, optics, control electronics and other parts can be considered, new
+or used, on the funds, for FT-1 and for this machine. No number changed, and every part's country of manufacture is still
+recorded.
 
 **BOM total: $123,499 – $196,221** (71 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
 the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $134.9k all new, $91.4k–97.1k with the
@@ -30,12 +33,14 @@ end and $18,000 at the high end** (it was $108,138 – $179,200; [what they move
 all on lines with no used or cheaper option, so every scenario moves by the same amounts. **D8 then added about $6,000 at the low end
 and took off about $1,000 at the high end** (it was $117,629 – $197,013): L5's low end is a Thorlabs head now that the Sino-Galvo one is
 out ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3), and B3's zero-point pins and longer posts add $250–620 (item 2).
+D9 (2026-12-11), which lifts the rule on PRC-made parts, moves nothing: the PRC-made options it lets back in are not re-added
+or re-costed ([D9](#d9-2026-12-11-prc-made-parts-can-be-considered)).
 
 | # | Decision | Waits on it | Decision, or pick if open |
 |---|---|---|---|
 | 1 | Which machine is built first: the fast track (PR 294) or this one | every order and the shop's time | **decided 2026-12-09:** the fast track's FT-1, with the used laser chain |
 | 2 | New or used laser | the schedule (12–15 weeks new, about 1 week used) and about $20k | **decided 2026-12-09:** the used IPG, tested inside its return window, for FT-1; a new single-mode laser budgeted later for this machine (L1, IPG's quote) |
-| 3 | Is a PRC laser acceptable on the funds? And a used one? | items 1 and 2 | **decided 2026-12-09:** used purchases are fine; no PRC-made laser (Raycus, MAX or others), new or used. Taken out of the BOM's options. **D8:** no PRC-made optics or control electronics either; L5's Sino-Galvo and Sunny Galvo heads, C1's JCZ card and four more parts are out ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3) |
+| 3 | Is a PRC laser acceptable on the funds? And a used one? | items 1 and 2 | **changed 2026-12-11 ([D9](#d9-2026-12-11-prc-made-parts-can-be-considered)): PRC-made parts can be considered**, new or used; no number changed, and every part's country of manufacture is still recorded. Before that, **decided 2026-12-09:** used purchases are fine; no PRC-made laser (Raycus, MAX or others), new or used. Taken out of the BOM's options. **D8:** no PRC-made optics or control electronics either; L5's Sino-Galvo and Sunny Galvo heads, C1's JCZ card and four more parts are out ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3) |
 | 4 | Which plate size do the coupons need: Ø25, Ø50 or Ø75? | which build module is machined first, and whether tensile bars are in scope at all | **settled 2026-12-09:** the sub-size E8/E8M flat bar, three a build, flat (B3, a 112 × 51 mm module) and upright (C: the M50 with a 110 mm stroke, the M50C); the small plates (S25, M50, L75) kept for small batches and density cubes; Ø50 first among the round ones. Drawn in the model ([below](#what-the-tensile-bar-modules-moved-2026-12-09)) |
 | 5 | Who are the LSO and EHS contacts? | the laser registration, the dust hazard analysis, every purchase of a laser | **decided 2026-12-09:** EHS has approved the aluminum work. The laser safety office is BYU Risk Management and Safety's Academic and Laboratory Safety; its public route goes into PR 294's `day0/` request. Nobody contacted |
 | 6 | Which week is go/no-go? | whether to finish a build or buy a commercial unit | **decided 2026-12-09: none.** The lab builds its own machines; the commercial-unit fallback is out of README §5 |
@@ -65,8 +70,8 @@ since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-chan
 | # | Decision | What it unblocks | Still needed |
 |---|---|---|---|
 | 1 | FT-1 (PR 294) is built first, with the used laser chain | PR 294's orders and its shop hours come first; README §5's phases 0 and 1 become FT-0 and FT-1, and the engraver route drops out (item 22). This machine's long-lead work keeps moving: its plates and sheet parts can go out to vendors meanwhile ([`outsourcing.md`](outsourcing.md)) | – (item 6: no go/no-go point) |
-| 2 | The used IPG, tested inside its return window, for FT-1; a new single-mode laser budgeted later for this machine | the returnable YLR-400-SM listing ([`cost-scenarios.md`](cost-scenarios.md) §1) and its acceptance test: fire into a dump at 10–100 % on a power meter, read the status registers, inspect the fiber end, and ask IPG about back-reflection protection and stand-alone use, all inside 30 days. If it fails, return it and order from IPG. Item 3 allows used purchases, so nothing else waits. This machine's L1 stays IPG's new-laser quote, $23,000 | read the unit's country of manufacture off its label before paying (item 3); check its analog power input and gate response, which closed-loop control needs ([`monitoring/closed-loop.md`](monitoring/closed-loop.md)) |
-| 3 | Used purchases are fine; no PRC-made laser, new or used | the used laser chain for FT-1 (item 2), on the funds. **In the BOM:** L1's low end, a Raycus or MAX unit at $3,300, is gone, so both ends are IPG's quote (+$19,700 at the low end, $108,138 – $179,200); the engraver scenario, whose Gztech source is PRC-made, is no longer printed ([`cost-scenarios.md`](cost-scenarios.md)); the funding-office draft is reduced to the used purchase's mechanics ([`drafts/purchasing-used-laser.md`](drafts/purchasing-used-laser.md), optional) | D8 extended the rule to optics and control electronics. Still to settle: the parts whose makers state no country of origin (ask on each quote), and the monitoring cameras and lenses, the fiber amplifier and the D-sub cable found made in China ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3) |
+| 2 | The used IPG, tested inside its return window, for FT-1; a new single-mode laser budgeted later for this machine | the returnable YLR-400-SM listing ([`cost-scenarios.md`](cost-scenarios.md) §1) and its acceptance test: fire into a dump at 10–100 % on a power meter, read the status registers, inspect the fiber end, and ask IPG about back-reflection protection and stand-alone use, all inside 30 days. If it fails, return it and order from IPG. Item 3 allows used purchases, so nothing else waits. This machine's L1 stays IPG's new-laser quote, $23,000 | read the unit's country of manufacture off its label before paying (item 3; since [D9](#d9-2026-12-11-prc-made-parts-can-be-considered) to record it, not to rule the unit out); check its analog power input and gate response, which closed-loop control needs ([`monitoring/closed-loop.md`](monitoring/closed-loop.md)) |
+| 3 | Used purchases are fine; no PRC-made laser, new or used (**lifted 2026-12-11, [D9](#d9-2026-12-11-prc-made-parts-can-be-considered): PRC-made parts can be considered**) | the used laser chain for FT-1 (item 2), on the funds. **In the BOM:** L1's low end, a Raycus or MAX unit at $3,300, is gone, so both ends are IPG's quote (+$19,700 at the low end, $108,138 – $179,200); the engraver scenario, whose Gztech source is PRC-made, is no longer printed ([`cost-scenarios.md`](cost-scenarios.md)); the funding-office draft is reduced to the used purchase's mechanics ([`drafts/purchasing-used-laser.md`](drafts/purchasing-used-laser.md), optional) | D8 extended the rule to optics and control electronics, and D9 lifted both on 2026-12-11. Still to settle: the parts whose makers state no country of origin (ask on each quote, since every part's origin is still recorded). The monitoring cameras and lenses, the fiber amplifier and the D-sub cable found made in China ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3) no longer need a swap ([D9](#d9-2026-12-11-prc-made-parts-can-be-considered)) |
 | 4 | Ø50 first; then (Sterling on PR 339) the sub-size E8 flat bar, three a build, flat and upright, with the small plates kept | the M50 module's parts first (cylinder, honed Ø50.8 bore, rod, heater stack) and its honing quote; the M reservoir; S25 and L75 later; and, since the tensile-bar decisions, B3 and the M50C: the 119 × 100 floor port and its insert, the Ø100 window and slide, the KR2602A-0160 and the frame 140 mm taller. **Drawn** (PR 266, 2026-12-09) | a B3 campaign unbolts the two zero-point clamps (B3 goes in and out by hand); the M50C's side reservoir with an auger (BOM R2, not designed); a quote for the Ø100 slides (BOM A2) |
 | 5 | EHS has approved the aluminum work; the laser safety office found | EHS: the dust steps can go ahead under that approval; who gave it is not recorded here. The laser safety office: BYU's Laser Safety program is run by Risk Management and Safety (RMS), and its program page asks for a BYU sign-in. RMS's public [Who should I contact?](https://risk.byu.edu/training-matrix/who-should-i-contact) page lists the program manager for laser, radiation and laboratory safety in its Academic and Laboratory Safety office; RMS's public route is its [contact page](https://risk.byu.edu/about/contact-us), its main line (801-422-4468) and risk_mgmt@byu.edu (read 2026-12-09 from BYU's network). That goes into PR 294's `day0/` laser request ([`drafts/pr294-changes.md`](drafts/pr294-changes.md)) | someone with a BYU account sends PR 294's day-0 requests; check that EHS's approval covers the powder station's steps (item 17) and the dust hazard analysis ([`safety.md`](safety.md)) |
 | 6 | No go/no-go point | README §5 rewritten as FT-0, FT-1 and this machine's phases, with no commercial unit as a fallback; the AO Metal and Xact units stay only as cost comparisons | – |
@@ -96,7 +101,8 @@ Sterling's words, then what changed:
 - **Item 3** ("Used is fine, no PRC"): used purchases are allowed on the funds; no PRC-made laser, new or used. L1's Raycus
   or MAX low end is gone (+$19,700 at the low end), the reseller notes say no PRC laser, and the engraver scenario is no
   longer printed. The funding-office draft is now an optional note on the used purchase's mechanics
-  ([`drafts/purchasing-used-laser.md`](drafts/purchasing-used-laser.md)).
+  ([`drafts/purchasing-used-laser.md`](drafts/purchasing-used-laser.md)). **Lifted on 2026-12-11**
+  ([D9](#d9-2026-12-11-prc-made-parts-can-be-considered)): PRC-made parts can be considered; the BOM is not re-costed.
 - **Item 5** (EHS "already approved the aluminum stuff"; the laser safety person is not known): EHS's approval is recorded
   without a name. The laser safety office and its public route were found from BYU's public pages (the table above); nobody
   was contacted.
@@ -378,7 +384,9 @@ Sterling's answers to D7's open items, in his words, then what changed. Nothing 
      and a B3 one, and goes back for the return. With no release air, the clamps are unbolted as before D8.
    - **BOM:** B3 +$250 / +$620 (the pins for B3 and the M50C, which the count had left out, and the longer posts); the
      plungers are inside B1's estimate. The fingers and the stand are in robot-tooling.csv, not priced.
-3. **No PRC-made optics or control electronics** ("Yes, no PRC optics/control"). A sweep of the laser path and the control
+3. **No PRC-made optics or control electronics** ("Yes, no PRC optics/control"). **Lifted on 2026-12-11**
+   ([D9](#d9-2026-12-11-prc-made-parts-can-be-considered)): PRC-made optics and control electronics can be considered again.
+   The swaps below stand, and the origins read here stay recorded. A sweep of the laser path and the control
    electronics read each part's country of origin from its maker's or a distributor's page (2026-12-09). Changed in the BOM:
 
    | Line | Out (made in) | In (made in) | Change |
@@ -395,7 +403,8 @@ Sterling's answers to D7's open items, in his words, then what changed. Nothing 
    (Hungary), the Raspberry Pi 5 (UK), Banner's XS26-2 (USA), most AutomationDirect parts, and Edmund's Ø100 windows and
    slides (Vietnam), 36-299 (Japan), 73-122 (Germany), 15-808 (Lithuania) and 57-983 (USA).
 
-   **For Sterling:**
+   **For Sterling** (since [D9](#d9-2026-12-11-prc-made-parts-can-be-considered), the questions whether the rule covers
+   these parts are moot; the origin reads and the RTC serial check stay):
    - **Origin not stated** by Thorlabs, Sill, IPG, Gentec-EO, Ophir, Precitec and Kowa for any part, nor by TI for the
      SN75174N: ask each to state it on the quote. Thorlabs also makes parts in Shanghai.
    - **Found made in China, not swapped yet:** the layer camera's 12 mm lens (monitoring-bom M3-01, Edmund 58-001: every
@@ -433,6 +442,32 @@ Sterling's answers to D7's open items, in his words, then what changed. Nothing 
      22. Each fails the same 22 steps as M50 did before the tensile-bar modules. The gland plate's six screws from below now
      warn on all three: since the 161 mm rod, a hex key reaches them, but a torque screwdriver doesn't.
    - **Not done:** the frame audit and the robot-build video, which still shows run 15.
+
+## D9 (2026-12-11): PRC-made parts can be considered
+
+Sterling changed item 3's answer on 2026-12-11. To README §7's open question 1 ("Is a PRC fiber laser acceptable on the
+intended funds?") he answered "PRC parts can be considered", for this machine and for the fast track. That lifts item 3's
+rule of 2026-12-09 (no PRC-made laser, new or used) and D8 item 3's (no PRC-made optics or control electronics). PRC-made
+lasers, optics, control electronics and other parts can now be considered, new or used, on the funds, for FT-1 (PR 294)
+and for this machine. Nothing was bought and nobody was contacted.
+
+- **No number changes with this record.** [`bom.csv`](bom.csv) and its total ($123,499 – $196,221), L1 (IPG's quote,
+  $23,000) and the 2026-12-09 swaps stay as they are. The options dropped for being PRC-made can come back as options, each
+  on its own merits: L1's Raycus or MAX low end ($3,300), L5's Sino-Galvo and Sunny Galvo heads, C1's JCZ card, A2's trial
+  protective windows and L3's Wavelength collimator. None is re-added or re-costed here. The engraver route stays dropped
+  under item 22.
+- **Every part's country of manufacture is still recorded,** as D8 did, and a used laser's is read off its rating label
+  before paying.
+- **A PRC-made part is judged on its spec like any other.** For a laser that means the M² and the fiber's core diameter in
+  writing ("single-module" describes the package, not the beam), back-reflection protection, the control interface and the
+  mains.
+- **Used RTC cards** shipped from China or Hong Kong still need their serial checked with SCANLAB before paying, because
+  that is where the clones are sold. The check is about counterfeits, not about where a card was made.
+- **D8's open questions are moot:** whether the rule covered the monitoring cameras and lenses, the fiber amplifier, the
+  D-sub cable and the power supplies. Nothing has to be swapped for being PRC-made.
+- **Candidates.** PRC-made candidates for FT-1 are being collected on
+  [PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294), in PR 294's
+  `desktop-lpbf/fast-track/sourcing/2026-12-11-prc-candidates.md`.
 
 ## 1. Which machine is built first
 
@@ -484,8 +519,9 @@ meter, read the status registers, and check the fibre end. If it fails, return i
 **Decided on 2026-12-09 (Sterling: "Used, test in window as you described, new later").** The used IPG is FT-1's laser,
 bought and tested inside its return window as above; item 3 allows used purchases, so nothing else waits. This machine
 budgets a new single-mode laser later: L1 stays IPG's quote for a new YLR-500-U3-SM-AC ($23,000). Two checks join the test
-in the window. First, read the country of manufacture off the unit's rating label before paying, since item 3 rules out
-PRC-made lasers and the listings don't state it. Second, closed-loop control (item 14, reversed) changes the laser's
+in the window. First, read the country of manufacture off the unit's rating label before paying, since the listings don't
+state it (item 3 ruled out PRC-made lasers until [D9](#d9-2026-12-11-prc-made-parts-can-be-considered) lifted the rule on
+2026-12-11; the origin is still recorded). Second, closed-loop control (item 14, reversed) changes the laser's
 power through its analog input, so check that this unit has one and how fast it follows a step
 ([`monitoring/closed-loop.md`](monitoring/closed-loop.md)).
 
@@ -501,6 +537,10 @@ power through its analog input, so check that this unit has one and how fast it 
    stay listed until Sterling says otherwise. **D8 (2026-12-09; Sterling: "Yes, no PRC optics/control"):** they are out, with the
    other PRC-made parts found in the laser path and the control electronics
    ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3).
+   **Changed on 2026-12-11 ([D9](#d9-2026-12-11-prc-made-parts-can-be-considered); Sterling: "PRC parts can be
+   considered").** PRC-made lasers, optics and control electronics can be considered, new or used, on the funds. The BOM is
+   unchanged; the PRC-made options dropped above can come back, each on its own merits, and every part's country of
+   manufacture is still recorded.
 4. **Which plate size do the coupons need?** The model takes Ø25, Ø50 and Ø75 modules in one floor port
    ([`modules.md`](modules.md) §2). Each module is its own cylinder, rod, heater stack and honing job, so the first one sets the
    first build. My pick is Ø50: it is the model's default, a 15 mm build uses about 80 g, and the M reservoir matches it. Ø25
