@@ -122,7 +122,7 @@ the lead-ins before it and the wires already in the ring (a lead whose Ø3.08 sl
 along it, off the bends, the clamp and the TC's rigid transition; where the run is too short for that (FT-1V) the
 stations sit side by side and the ring opens to 7.2. Every wire is a sweep along its own path, 2 mm points, and its
 least bend radius is reported against its rule (`mp_leads.LAST[state/bed]`). `mp_leads_check.py` intersects the
-bundle's own solids: no overlap that isn't designed on the Ø40 bed or in FT-1V, and one on T3, 0.8 mm³, where one
+bundle's own solids: no overlap that isn't designed on the Ø40 and Ø25 beds or in FT-1V, and one on T3, 0.8 mm³, where one
 cartridge's two sleeves leave it together (they touch in LulzBot's photo too).
 
 | Bed / state | Route | Trunk (mm) | Splice stations, along the trunk (ring r) | Least bend: leads / extensions / TC sheath (rules 11.2 / 11.3 / 7.9) | Least spare lead |
