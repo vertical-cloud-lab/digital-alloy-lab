@@ -1,0 +1,353 @@
+{
+ "pid": "MK-15b-2",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-15b-2.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [
+      "smallContourWarn"
+     ],
+     "name": "MK-15b-2",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "size": "2.520 in x 2.520 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "deburring",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1969,
+     "center_in": {
+      "x": -2.126,
+      "y": 0.2756
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1654,
+     "center_in": {
+      "x": -1.7323,
+      "y": 0.6693
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1969,
+     "center_in": {
+      "x": -0.1575,
+      "y": 0.2756
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1654,
+     "center_in": {
+      "x": -0.5512,
+      "y": 0.6693
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.1654,
+     "center_in": {
+      "x": -1.7323,
+      "y": 1.8504
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 6,
+     "diameter_in": 0.1969,
+     "center_in": {
+      "x": -2.126,
+      "y": 2.2441
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 7,
+     "diameter_in": 0.1654,
+     "center_in": {
+      "x": -0.5512,
+      "y": 1.8504
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 8,
+     "diameter_in": 0.1969,
+     "center_in": {
+      "x": -0.1575,
+      "y": 2.2441
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 9.876,
+     "bbox_in": {
+      "min": {
+       "x": -2.4016,
+       "y": 0
+      },
+      "max": {
+       "x": 0.1181,
+       "y": 2.5197
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "tap_M5": [
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "2.520 in x 2.520 in",
+    "bend_count": 0,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "2.520 in x 2.520 in",
+    "bend_count": 0,
+    "_http": 200
+   }
+  ],
+  "tap_M6": [
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "2.520 in x 2.520 in",
+    "bend_count": 0,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "2.520 in x 2.520 in",
+    "bend_count": 0,
+    "_http": 200
+   }
+  ],
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 6061 T6",
+   "size": "64.00 mm x 64.00 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [
+    {
+     "severity": "warning",
+     "key": "smallContourWarn",
+     "title": "Small holes",
+     "detail": "Your drawing has 4 holes that are smaller than recommended. We can still cut these features, but very small holes may have reduced edge quality. The recommended minimum hole size for the selected material is 4.737 mm."
+    }
+   ],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "size": "2.520 in x 2.520 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "deburring",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1969,
+     "cut_diameter_in": 0.1979,
+     "center_in": {
+      "x": -2.126,
+      "y": 0.2756
+     },
+     "hole_type": "HOLE_TYPE_TAP",
+     "thread": "M6 x 1.0"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1654,
+     "cut_diameter_in": 0.1662,
+     "center_in": {
+      "x": -1.7323,
+      "y": 0.6693
+     },
+     "hole_type": "HOLE_TYPE_TAP",
+     "thread": "M5 x 0.8"
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1969,
+     "cut_diameter_in": 0.1979,
+     "center_in": {
+      "x": -0.1575,
+      "y": 0.2756
+     },
+     "hole_type": "HOLE_TYPE_TAP",
+     "thread": "M6 x 1.0"
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1654,
+     "cut_diameter_in": 0.1662,
+     "center_in": {
+      "x": -0.5512,
+      "y": 0.6693
+     },
+     "hole_type": "HOLE_TYPE_TAP",
+     "thread": "M5 x 0.8"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.1654,
+     "cut_diameter_in": 0.1662,
+     "center_in": {
+      "x": -1.7323,
+      "y": 1.8504
+     },
+     "hole_type": "HOLE_TYPE_TAP",
+     "thread": "M5 x 0.8"
+    },
+    {
+     "contour_id": 6,
+     "diameter_in": 0.1969,
+     "cut_diameter_in": 0.1979,
+     "center_in": {
+      "x": -2.126,
+      "y": 2.2441
+     },
+     "hole_type": "HOLE_TYPE_TAP",
+     "thread": "M6 x 1.0"
+    },
+    {
+     "contour_id": 7,
+     "diameter_in": 0.1654,
+     "cut_diameter_in": 0.1662,
+     "center_in": {
+      "x": -0.5512,
+      "y": 1.8504
+     },
+     "hole_type": "HOLE_TYPE_TAP",
+     "thread": "M5 x 0.8"
+    },
+    {
+     "contour_id": 8,
+     "diameter_in": 0.1969,
+     "cut_diameter_in": 0.1979,
+     "center_in": {
+      "x": -0.1575,
+      "y": 2.2441
+     },
+     "hole_type": "HOLE_TYPE_TAP",
+     "thread": "M6 x 1.0"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 9.876,
+     "bbox_in": {
+      "min": {
+       "x": -2.4016,
+       "y": 0
+      },
+      "max": {
+       "x": 0.1181,
+       "y": 2.5197
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 271.26
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 226.26
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 61.26
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": [
+  "4 x M5 x 0.8 tapped",
+  "4 x M6 x 1.0 tapped"
+ ]
+}

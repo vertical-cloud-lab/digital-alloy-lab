@@ -1,0 +1,77 @@
+pid,name,state,qty,disposition,machined_route,flat_route,mill_setups_before,lathe_setups_before,mill_setups_after,lathe_setups_after,machined_low_h,machined_expected_h,machined_high_h,flat_low_h,flat_expected_h,flat_high_h,saved_expected_h
+MK-01,"Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",S1,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.95,5.19,6.81,1.33,1.33,1.62,3.86
+MK-01c,"Cube deck plate 245 x 245 (FT-1V: X-LSM100B, Ø40 only)",FT-1V,1,not in this study,CNC mill,CNC mill,2,0,2,0,1.86,5.04,6.6,1.86,5.04,6.6,0.0
+MK-02a,"Window ring Ø120, Ø100.5 seat (box)",S2,1,"machined, simplified",CNC mill,CNC mill (simplified); blank or layers from OSH Cut,2,0,1,0,2.66,4.62,10.27,2.18,3.12,6.44,1.5
+MK-02b,Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the beam tube),S2,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.94,3.89,5.55,1.3,1.3,1.42,2.59
+MK-02c,Inner clamp ring Ø120 (box),S2,1,flat,CNC mill,flat: OSH Cut,1,0,0,0,1.49,2.48,3.34,0.75,0.75,0.75,1.73
+MK-02d,"Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2)",S2,1,flat,CNC mill,flat: OSH Cut,1,0,0,0,1.57,2.45,3.49,0.9,0.9,0.9,1.55
+MK-02e,"Cover-slide holder cover Ø120 (box, 10.8 tall)",S2,1,flat,CNC mill,flat: OSH Cut,1,0,0,0,1.5,2.38,3.27,0.75,0.75,0.75,1.63
+MK-02g,"Window ring Ø100, Ø50.8 seat (cube)",FT-1V,1,not in this study,CNC mill,CNC mill,2,0,2,0,2.76,4.71,10.76,2.76,4.71,10.76,0.0
+MK-02h,Window retaining flange Ø100 (cube; beam-tube spigot on top),FT-1V,1,not in this study,CNC mill,CNC mill,2,0,2,0,1.78,3.74,5.29,1.78,3.74,5.29,0.0
+MK-02i,"Cover-slide holder base Ø70, Ø44 opening (cube)",FT-1V,1,not in this study,CNC mill,CNC mill,1,0,1,0,1.37,2.23,3.04,1.37,2.23,3.04,0.0
+MK-02j,"Cover-slide holder cover Ø70 (cube, 11.0 tall)",FT-1V,1,not in this study,CNC mill,CNC mill,1,0,1,0,1.35,2.21,3.0,1.35,2.21,3.0,0.0
+MK-02f,"Cover-slide drop tube from the cube top plate (84.8 long, two flanges)",FT-1V,1,not in this study,lathe + CNC mill,lathe + CNC mill,2,2,2,2,2.76,6.03,8.75,2.76,6.03,8.75,0.0
+MK-03,"Well block, 40.00 H7 bore",FT-0,1,stays machined,CNC mill,CNC mill (simplest version),3,0,2,0,2.35,5.44,13.0,2.3,4.37,10.05,1.07
+MK-03s,Macor standoffs (4),FT-0,4,stays machined,"lathe (carbide, slow) or diamond saw + drill","lathe (carbide, slow) or diamond saw + drill",0,2,0,2,2.3,2.18,3.45,2.3,2.18,3.45,0.0
+MK-04,Heater plate,FT-0,1,stays machined,lathe + CNC mill,lathe + CNC mill (simplest version),3,2,2,2,2.76,7.04,10.36,2.57,5.84,8.47,1.2
+MK-05,Substrate discs (10),FT-0,10,"machined, simplified",lathe + CNC mill,lathe + CNC mill (simplified); blank or layers from OSH Cut,1,2,0,1,2.9,5.09,7.13,2.8,2.52,3.55,2.57
+MK-06a,"Piston rod, box (84.6 long)",FT-0,1,stays machined,cut-off saw + lathe + CNC mill,cut-off saw + lathe + CNC mill (simplest version),2,2,0,2,2.97,6.15,9.05,2.83,2.72,4.33,3.43
+MK-06b,"Piston rod, cube, 21 mm longer (105.6 long)",FT-1V,1,not in this study,cut-off saw + lathe + CNC mill,cut-off saw + lathe + CNC mill,2,2,2,2,2.97,6.15,9.07,2.97,6.15,9.07,0.0
+MK-06c,"Piston rod, box, T3 bed (84.6 long)",FT-1T3,1,stays machined,cut-off saw + lathe + CNC mill,cut-off saw + lathe + CNC mill (simplest version),2,2,0,2,3.13,6.31,9.32,3.23,3.12,4.93,3.19
+MK-06d,"Piston rod, box, Ø25 bed (84.6 long)",FT-1T3,1,stays machined,cut-off saw + lathe + CNC mill,cut-off saw + lathe + CNC mill (simplest version),1,2,0,2,2.54,4.7,6.75,2.37,2.25,3.63,2.45
+MK-07,"Rod gland plate, 2 x AS568-112 rod seals",FT-0,1,stays machined,CNC mill + lathe (4-jaw),CNC mill + lathe (4-jaw),2,1,2,1,2.98,6.07,13.43,2.98,6.07,13.43,0.0
+MK-08a,Hopper wall A (with both end walls),FT-1,1,already sheet,sheet: laser-cut and bent (SendCutSend),sheet: laser-cut and bent (SendCutSend),0,0,0,0,1.08,1.08,1.25,1.08,1.08,1.25,0.0
+MK-08b,Hopper wall B (with rivet flanges),FT-1,1,already sheet,sheet: laser-cut and bent (SendCutSend),sheet: laser-cut and bent (SendCutSend),0,0,0,0,1.08,1.08,1.25,1.08,1.08,1.25,0.0
+MK-08c,Cord clamp,FT-1,1,flat,CNC mill,flat: SendCutSend,3,0,0,0,2.02,4.9,7.18,1.38,1.38,1.55,3.52
+MK-08d,"Hopper arm, Ø40 (X-LSM150B, 69 long)",FT-1,1,flat,CNC mill,flat: OSH Cut,3,0,0,0,1.98,4.88,7.14,1.08,1.08,1.25,3.8
+MK-08f,"Hopper arm, Ø40 (cube's X-LSM100B, 45 long)",FT-1V,1,not in this study,CNC mill,CNC mill,3,0,3,0,1.98,4.87,7.14,1.98,4.87,7.14,0.0
+MK-08e,"Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",FT-1,1,flat,CNC mill,flat: OSH Cut,3,0,0,0,2.13,5.05,7.51,1.08,1.08,1.25,3.97
+MK-09a,"Scan-head flange plate (on the head's entrance face, between the cross-beams)",S1,1,flat,CNC mill,flat: OSH Cut,3,0,0,0,2.38,7.0,9.21,0.78,0.78,0.8,6.22
+MK-09c,"Angle brackets, plates to the cross-beams (4: 2 flange plate, 2 far-side plate)",S1,4,"machined, simplified",saw + CNC mill,saw + CNC mill (simplified),2,0,0,0,1.78,3.66,5.17,1.4,1.4,1.65,2.26
+MK-09d,Head-plate top flange on both cross-beams,S1,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,2.29,5.33,6.92,0.75,0.75,0.75,4.58
+MK-09e,Head-plate gussets (3),S1,3,flat,CNC mill,flat: OSH Cut,3,0,0,0,2.22,5.13,7.44,0.9,0.9,0.92,4.23
+MK-09f,"Head far-side support plate, between both cross-beams (g3)",S1,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.84,4.79,6.31,0.75,0.75,0.75,4.04
+MK-10a,"Beam tube center section, long (box), Ø95 (124.6 long), split in two half-shells",S2,1,stays machined,saw + lathe + CNC mill + slitting saw,saw + lathe + CNC mill + slitting saw (simplest version),2,2,0,2,3.3,6.59,9.59,3.02,2.9,4.6,3.69
+MK-10b,"Beam tube center section, short (cube), Ø60 (21.7 long), split in two half-shells",FT-1V,1,not in this study,saw + lathe + CNC mill + slitting saw,saw + lathe + CNC mill + slitting saw,2,2,2,2,2.97,6.25,9.08,2.97,6.25,9.08,0.0
+MK-10c,Lens collar with the tube's upper spigot Ø87 (box),S2,1,stays machined,CNC mill,CNC mill (simplest version),3,0,2,0,2.46,5.37,7.78,2.21,4.1,5.82,1.27
+MK-10d,Lens collar with the tube's upper spigot Ø53 (cube),FT-1V,1,not in this study,CNC mill,CNC mill,3,0,3,0,2.41,5.32,7.68,2.41,5.32,7.68,0.0
+MK-11a,Slot nozzle 45 x 4,FT-0,1,flat,CNC mill,flat: OSH Cut,4,0,0,0,2.49,6.4,9.51,1.83,1.83,2.12,4.57
+MK-11b,Exhaust collector,FT-0,1,flat,CNC mill,flat: OSH Cut,4,0,0,0,2.49,6.4,9.52,1.75,1.75,2.0,4.65
+MK-12,"Stage shield, X-LSM150B (box) (217 long)",FT-1,1,already sheet,sheet: laser-cut and bent (SendCutSend),sheet: laser-cut and bent (SendCutSend),0,0,0,0,0.75,0.75,0.75,0.75,0.75,0.75,0.0
+MK-12b,"Stage shield, X-LSM100B (cube) (166 long)",FT-1V,1,not in this study,sheet: laser-cut and bent (SendCutSend),sheet: laser-cut and bent (SendCutSend),0,0,0,0,0.75,0.75,0.75,0.75,0.75,0.75,0.0
+MK-13,"Cube top plate (Ideal Vacuum P108171 blank: window ring, drop tube, camera port)",FT-1V,1,not in this study,CNC mill + tilted setup,CNC mill + tilted setup,2,0,2,0,3.53,6.6,8.63,3.53,6.6,8.63,0.0
+MK-14,"Cube bottom plate (P108171 blank, bored for the rod gland)",FT-1V,1,not in this study,CNC mill,CNC mill,2,0,2,0,2.45,5.4,6.92,2.45,5.4,6.92,0.0
+MK-15a,Piston-stage bracket plate,FT-1,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.84,4.79,6.32,0.75,0.75,0.75,4.04
+MK-15b,Piston-stage riser,FT-1,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.69,3.65,5.15,1.05,1.05,1.05,2.6
+MK-15c,"Rod-end block: rod clamp, lead pocket, AE face",FT-1,1,"machined, simplified",CNC mill + saw slit,CNC mill + saw slit (simplified),4,0,2,0,2.79,6.73,9.92,2.2,4.11,5.87,2.62
+MK-16,Overflow cup,FT-0,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.64,3.47,4.98,1.47,1.47,1.68,2.0
+MK-17,FT-0 rod collar (buy),FT-0,1,bought,buy,buy,0,0,0,0,0.0,0.1,0.1,0.0,0.1,0.1,0.0
+MK-17b,FT-0 lead terminal bracket under the gland (bent sheet),FT-0,1,already sheet,sheet: laser-cut and bent (SendCutSend),sheet: laser-cut and bent (SendCutSend),0,0,0,0,0.75,0.75,0.75,0.75,0.75,0.75,0.0
+MK-18a,Guide-laser target stand,S1,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.67,3.69,5.21,0.92,0.92,1.0,2.77
+MK-18b,"Target plate 80 x 80 x 1/8 in., black anodised",S1,2,already sheet,sheet: laser-cut (SendCutSend) or bandsaw + mill; anodise outside,sheet: laser-cut (SendCutSend) or bandsaw + mill; anodise outside,0,0,0,0,0.85,0.85,0.9,0.85,0.85,0.9,0.0
+MK-19,"Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3)",FT-0,3,"machined, simplified",CNC mill,CNC mill (simplified); blank or layers from OSH Cut,2,0,2,0,2.78,4.67,6.25,2.78,4.67,6.23,0.0
+MK-20a,Camera post foot (bonded to the door or the top plate),FT-0,1,flat,lathe,flat: OSH Cut,0,2,0,0,1.69,1.57,2.61,0.75,0.75,0.75,0.82
+MK-20c,"Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube)",FT-0,3,stays machined,lathe + sine vise,lathe + sine vise,0,2,0,2,3.53,3.41,5.32,3.53,3.41,5.32,0.0
+MK-21c,Light-port bores in the cube's left plate and door (2 Ideal Vacuum E2 plates),FT-1V,2,not in this study,tilted setup on the mill,tilted setup on the mill,0,0,0,0,3.38,3.38,4.55,3.38,3.38,4.55,0.0
+MK-22a,Coaxial branch plate: SM1 bore and 30 mm cage on the mirror block's back face,S1,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.73,3.69,5.23,0.75,0.75,0.75,2.94
+MK-22b,"Collimator clamp block, hung under the front cross-beam",S1,1,stays machined,CNC mill + saw slit,CNC mill + saw slit (simplest version),4,0,1,0,2.7,6.61,9.76,1.93,2.79,3.85,3.82
+MK-24,T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM),FT-1T3,1,stays machined,"CNC mill + wire EDM (outside service, estimate)","CNC mill + wire EDM (outside service, estimate) (simplest version)",4,0,2,0,3.17,7.27,10.71,2.94,5.0,7.13,2.27
+MK-24s,Macor standoffs for the T3 block (4),FT-1T3,4,stays machined,"lathe (carbide, slow) or diamond saw + drill","lathe (carbide, slow) or diamond saw + drill",0,2,0,2,2.3,2.18,3.45,2.3,2.18,3.45,0.0
+MK-25,T3 heater plate 112 x 51 x 24,FT-1T3,1,stays machined,CNC mill,CNC mill (simplest version),3,0,2,0,2.56,5.59,13.63,2.31,4.32,10.31,1.27
+MK-26,T3 substrates 112 x 51 x 6 (4),FT-1T3,4,"machined, simplified",CNC mill,CNC mill (simplified); blank or layers from OSH Cut,2,0,1,0,1.94,3.86,5.41,2.45,3.36,4.56,0.5
+MK-27a,"T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor)",FT-1T3,1,stays machined,CNC mill,CNC mill (simplest version),4,0,3,0,2.62,7.04,10.15,2.37,5.77,8.18,1.27
+MK-27c,"T3 exhaust collector body 135 x 20 (125 x 6 opening, baffle, rear manifold, end ports)",FT-1T3,1,stays machined,CNC mill,CNC mill (simplest version),5,0,3,0,2.77,8.09,11.9,2.37,5.66,8.11,2.43
+MK-27b,"Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28)",FT-1T3,1,stays machined,CNC mill,CNC mill,1,0,1,0,1.62,2.49,3.43,1.62,2.49,3.43,0.0
+MK-27d,"Base plate for the T3 collector, 2.0 mm PEEK (135 x 20)",FT-1T3,1,stays machined,CNC mill,CNC mill,1,0,1,0,1.51,2.35,3.21,1.51,2.35,3.21,0.0
+MK-27e,"T3 slot screen pack: 3 x 100 mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x 5.0",FT-1T3,1,bought,hand: cut from bought wire cloth,hand: cut from bought wire cloth,0,0,0,0,0.83,0.83,1.12,0.83,0.83,1.12,0.0
+MK-27f,"Deflector pin, Ø4 x 12 dowel (m6) in the plenum on the feed's axis",FT-1T3,1,bought,buy,buy,0,0,0,0,0.0,0.1,0.1,0.0,0.1,0.1,0.0
+MK-28a,T3 hopper wall A (with both end walls),FT-1T3,1,already sheet,sheet: laser-cut and bent (SendCutSend),sheet: laser-cut and bent (SendCutSend),0,0,0,0,1.33,1.33,1.62,1.33,1.33,1.62,0.0
+MK-28b,T3 hopper wall B (with rivet flanges),FT-1T3,1,already sheet,sheet: laser-cut and bent (SendCutSend),sheet: laser-cut and bent (SendCutSend),0,0,0,0,0.83,0.83,0.88,0.83,0.83,0.88,0.0
+MK-28c,"T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V)",FT-1T3,1,flat,CNC mill,flat: SendCutSend,3,0,0,0,2.03,4.91,7.18,1.38,1.38,1.55,3.53
+MK-28d,T3 hopper arm (55 long),FT-1T3,1,flat,CNC mill,flat: OSH Cut,3,0,0,0,1.98,4.88,7.14,1.08,1.08,1.25,3.8
+MK-28e,"T3 carriage bracket (L: 6 mm foot on the X-LSM150B carriage, 8 mm upright 127 tall)",FT-1T3,1,flat,CNC mill,flat: OSH Cut,3,0,0,0,2.22,5.15,7.71,1.08,1.08,1.25,4.07
+MK-29a,"Ø25 sleeve in the Ø40 well (Ø39.8 x Ø25.00 H7 x 40, Ø60 flange with a flat)",FT-1T3,1,stays machined,lathe + CNC mill,lathe + CNC mill,1,2,1,2,2.22,4.41,10.45,2.22,4.41,10.45,0.0
+MK-29b,Ø25 substrate discs (10),FT-1T3,10,"machined, simplified",lathe + CNC mill,lathe + CNC mill (simplified); blank or layers from OSH Cut,1,2,0,1,2.76,4.94,6.88,2.64,2.36,3.31,2.58
+MK-29c,"Ø25 heater plate (Ø24.8 x 24, one heater on the axis)",FT-1T3,1,stays machined,lathe + CNC mill,lathe + CNC mill (simplest version),3,2,2,2,2.7,6.94,10.23,2.53,5.75,8.36,1.19
+MK-29d,"Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper)",FT-1T3,2,flat,CNC mill,flat: OSH Cut,1,0,0,0,1.51,2.32,3.16,0.97,0.97,1.05,1.35
+MK-30,T3 overflow cup (inside 7.4 x 58 x 20.7),FT-1T3,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.64,3.48,4.98,1.47,1.47,1.68,2.01

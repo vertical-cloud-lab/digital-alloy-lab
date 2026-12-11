@@ -1,0 +1,153 @@
+{
+ "pid": "MK-30-1",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-30-1.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [],
+     "name": "MK-30-1",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 14,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.063,
+    "on_consignment": false
+   },
+   "size": "0.409 in x 2.402 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 5.4802,
+     "bbox_in": {
+      "min": {
+       "x": -0.0394,
+       "y": 0
+      },
+      "max": {
+       "x": 0.3701,
+       "y": 2.4016
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 5052 H32",
+   "size": "10.40 mm x 61.00 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 14,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.063,
+    "on_consignment": false
+   },
+   "size": "0.409 in x 2.402 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 5.4802,
+     "bbox_in": {
+      "min": {
+       "x": -0.0394,
+       "y": 0
+      },
+      "max": {
+       "x": 0.3701,
+       "y": 2.4016
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 220.93
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 175.93
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 10.93
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 4.17
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": []
+}

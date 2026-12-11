@@ -1,0 +1,333 @@
+{
+ "pid": "MK-30-2",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-30-2.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [
+      "smallPositiveFeatures",
+      "burnoutRisk"
+     ],
+     "name": "MK-30-2",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 48,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.188,
+    "on_consignment": false
+   },
+   "size": "0.409 in x 2.402 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 5.4802,
+     "bbox_in": {
+      "min": {
+       "x": -0.0355,
+       "y": -0.0002
+      },
+      "max": {
+       "x": 0.3739,
+       "y": 2.4014
+      }
+     }
+    },
+    {
+     "contour_id": 1,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "inner",
+     "closed": true,
+     "length_in": 5.0505,
+     "bbox_in": {
+      "min": {
+       "x": 0.0275,
+       "y": 0.0628
+      },
+      "max": {
+       "x": 0.3109,
+       "y": 2.3384
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 5052 H32",
+   "size": "10.40 mm x 61.00 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [
+    {
+     "severity": "warning",
+     "key": "smallPositiveFeatures",
+     "title": "Narrow features",
+     "detail": "Your drawing contains 2 narrow or sharp areas. We can still cut your part, but narrow and sharp features may cause excessive heating, which can reduce edge quality or burn away the material in the area."
+    },
+    {
+     "severity": "warning",
+     "key": "burnoutRisk",
+     "title": "Moderate risk of overheating",
+     "detail": "Some areas of your part have a moderate risk of overheating during the cut. This most commonly occurs in sharp or narrow features, and often causes the cut edge to blow out or produce excessive burr."
+    }
+   ],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 48,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.188,
+    "on_consignment": false
+   },
+   "size": "0.409 in x 2.402 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 5.4802,
+     "bbox_in": {
+      "min": {
+       "x": -0.0355,
+       "y": -0.0002
+      },
+      "max": {
+       "x": 0.3739,
+       "y": 2.4014
+      }
+     }
+    },
+    {
+     "contour_id": 1,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "inner",
+     "closed": true,
+     "length_in": 5.0505,
+     "bbox_in": {
+      "min": {
+       "x": 0.0275,
+       "y": 0.0628
+      },
+      "max": {
+       "x": 0.3109,
+       "y": 2.3384
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 222.77
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 177.77
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 12.77
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 4.73
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_4": {
+   "id": 4278500,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-30-2",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 1277,
+   "qty": 4,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_4": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 231.04
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 186.04
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 21.04
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 8.16
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_5": {
+   "id": 4278500,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-30-2",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 526,
+   "qty": 5,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_5": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 233.8
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 188.8
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 23.8
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 9.3
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": []
+}

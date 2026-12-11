@@ -1,0 +1,416 @@
+{
+ "pid": "MK-09c",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-09c.step",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [
+      "unsupportedBends"
+     ],
+     "dfm_warnings": [
+      "bendRadiiAdjusted"
+     ],
+     "name": "MK-09c",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 48,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.188,
+    "on_consignment": false
+   },
+   "size": "1.181 in x 1.500 in x 1.161 in",
+   "model_thickness_in": 0.188,
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal",
+    "tube"
+   ],
+   "bend_die": {
+    "source": "auto",
+    "options": [
+     {
+      "die_id": 26,
+      "name": "Standard 30 mm",
+      "inner_radius_in": 0.158
+     },
+     {
+      "die_id": 20,
+      "name": "Standard 40 mm",
+      "inner_radius_in": 0.175
+     },
+     {
+      "die_id": 21,
+      "name": "Standard 50 mm",
+      "inner_radius_in": 0.242
+     },
+     {
+      "die_id": 42,
+      "name": "Low-marking 30 mm",
+      "inner_radius_in": 0.158
+     }
+    ]
+   },
+   "holes": [
+    {
+     "contour_id": 3,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": 0.5906,
+      "y": -0.9036
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 1,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": 0.8661,
+      "y": 0.503
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": 0.315,
+      "y": 0.503
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [
+    {
+     "contour_id": 4,
+     "angle_deg": -90,
+     "length_in": 1.1811
+    }
+   ],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 7.0337,
+     "bbox_in": {
+      "min": {
+       "x": 0,
+       "y": -1.5374
+      },
+      "max": {
+       "x": 1.1811,
+       "y": 0.7983
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 5052 H32",
+   "size": "30.00 mm x 38.10 mm x 29.50 mm",
+   "bend_count": 1,
+   "manufacturable": false,
+   "findings": [
+    {
+     "severity": "warning",
+     "key": "bendRadiiAdjusted",
+     "title": "Bend radii adjusted",
+     "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 30.00 mm x 38.10 mm x 29.50 mm | 30.00 mm x 38.10 mm x 29.50 mm\nThickness | 4.775 mm | 4.775 mm\nInner bend radius* | 4.013 mm | 4.775 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+    },
+    {
+     "severity": "error",
+     "key": "unsupportedBends",
+     "title": "Insufficient flange support",
+     "detail": "1 bend does not have sufficient flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nTry decreasing the Inner Bend Radius of the bends in your part."
+    }
+   ],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 48,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.188,
+    "on_consignment": false
+   },
+   "size": "1.181 in x 1.500 in x 1.161 in",
+   "model_thickness_in": 0.188,
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal",
+    "tube"
+   ],
+   "bend_die": {
+    "source": "auto",
+    "options": [
+     {
+      "die_id": 26,
+      "name": "Standard 30 mm",
+      "inner_radius_in": 0.158
+     },
+     {
+      "die_id": 20,
+      "name": "Standard 40 mm",
+      "inner_radius_in": 0.175
+     },
+     {
+      "die_id": 21,
+      "name": "Standard 50 mm",
+      "inner_radius_in": 0.242
+     },
+     {
+      "die_id": 42,
+      "name": "Low-marking 30 mm",
+      "inner_radius_in": 0.158
+     }
+    ]
+   },
+   "holes": [
+    {
+     "contour_id": 3,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": 0.5906,
+      "y": -0.9036
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 1,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": 0.8661,
+      "y": 0.503
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": 0.315,
+      "y": 0.503
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [
+    {
+     "contour_id": 4,
+     "angle_deg": -90,
+     "length_in": 1.1811
+    }
+   ],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 7.0337,
+     "bbox_in": {
+      "min": {
+       "x": 0,
+       "y": -1.5374
+      },
+      "max": {
+       "x": 1.1811,
+       "y": 0.7983
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 240.21
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 195.21
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 30.21
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-30",
+     "business_days": 11,
+     "total_usd": 21.26
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_4": {
+   "id": 4278270,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-09c",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 3021,
+   "qty": 4,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_4": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 255.48
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 210.48
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 45.48
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-30",
+     "business_days": 11,
+     "total_usd": 29.08
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_5": {
+   "id": 4278270,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-09c",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 1137,
+   "qty": 5,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_5": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 260.5
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 215.5
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 50.5
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-30",
+     "business_days": 11,
+     "total_usd": 31.65
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 1,
+ "applied": []
+}

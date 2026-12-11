@@ -1,0 +1,102 @@
+{
+ "items": [
+  [
+   "135 \u00d7 28 \u00d7 2 mm",
+   "MK-27b",
+   "Aluminum 6061",
+   "Bead blasting + Anodizing-Natural-Matte",
+   "ISO 2768 medium  Standard",
+   "13.57"
+  ],
+  [
+   "120 \u00d7 120 \u00d7 7.5 mm",
+   "MK-02a",
+   "Aluminum 6061",
+   "Bead blasting + Anodizing-Natural-Matte",
+   "ISO 2768 medium  Standard",
+   "30.69"
+  ],
+  [
+   "24.8 \u00d7 24.8 \u00d7 24 mm",
+   "MK-29c",
+   "Aluminum 6061",
+   "Bead blasting + Anodizing-Natural-Matte",
+   "ISO 2768 medium  Standard",
+   "25.37"
+  ],
+  [
+   "84.6 \u00d7 12.7 \u00d7 12.7 mm",
+   "MK-06a",
+   "Aluminum 6061",
+   "Bead blasting + Anodizing-Natural-Matte",
+   "ISO 2768 medium  Standard",
+   "47.54"
+  ],
+  [
+   "38 \u00d7 38 \u00d7 6 mm",
+   "MK-20c",
+   "Aluminum 6061",
+   "Bead blasting + Anodizing-Natural-Matte",
+   "ISO 2768 medium  Standard",
+   "23.78"
+  ],
+  [
+   "60 \u00d7 49.9 \u00d7 44 mm",
+   "MK-29a",
+   "Aluminum 6061",
+   "Bead blasting + Anodizing-Natural-Matte",
+   "ISO 2768 medium  Standard",
+   "37.78"
+  ],
+  [
+   "64 \u00d7 40 \u00d7 40 mm",
+   "MK-15c",
+   "Aluminum 6061",
+   "Bead blasting + Anodizing-Natural-Matte",
+   "ISO 2768 medium  Standard",
+   "45.71"
+  ],
+  [
+   "80 \u00d7 67.5 \u00d7 25.4 mm",
+   "MK-22b",
+   "Aluminum 6061",
+   "Bead blasting + Anodizing-Natural-Matte",
+   "ISO 2768 medium  Standard",
+   "47.22"
+  ],
+  [
+   "50 \u00d7 50 \u00d7 7 mm",
+   "MK-19",
+   "Aluminum 6061",
+   "Bead blasting + Anodizing-Natural-Matte",
+   "ISO 2768 medium  Standard",
+   "16.90"
+  ]
+ ],
+ "build": [
+  [
+   "Expedited",
+   "3",
+   "476.35"
+  ],
+  [
+   "Standard",
+   "6",
+   "288.56"
+  ],
+  [
+   "Economic",
+   "11",
+   "261.89"
+  ]
+ ],
+ "ship": [
+  [
+   "36.20",
+   "UPS Express Saver(DDP)",
+   "2-4 business days"
+  ]
+ ],
+ "read": "2026-12-11T04:35:56Z",
+ "fails": []
+}

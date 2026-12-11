@@ -1,0 +1,495 @@
+{
+ "case": "exp",
+ "people": 2,
+ "vendor_day": 3,
+ "order_day": "2026-12-14",
+ "holidays": [
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-31",
+  "2027-01-01",
+  "2027-01-18"
+ ],
+ "first_coupons_workdays": [
+  14,
+  33
+ ],
+ "first_coupons_dates": [
+  "2027-01-06",
+  "2027-02-03"
+ ],
+ "three_calendar_weeks_end": "2027-01-01",
+ "workdays_in_three_calendar_weeks": 11,
+ "critical_path": [
+  "LSO registration and SOP",
+  "S1 guide-laser and scanner checks",
+  "S2 FULL POWER INTO THE DUMP",
+  "FT-0 FIRST TRACKS",
+  "FT-1 powder layers: dose, spread, pads",
+  "FT-1 FIRST COUPONS"
+ ],
+ "critical_path_late": [
+  "LSO registration and SOP",
+  "S1 guide-laser and scanner checks",
+  "S2 FULL POWER INTO THE DUMP",
+  "FT-0 FIRST TRACKS",
+  "FT-1 powder layers: dose, spread, pads",
+  "FT-1 FIRST COUPONS"
+ ],
+ "tasks": [
+  {
+   "task": "argon cylinder and regulator",
+   "group": "orders",
+   "start": 0,
+   "finish": 2,
+   "finish_late": 5,
+   "critical": false,
+   "finish_date": "2026-12-15",
+   "finish_date_late": "2026-12-18",
+   "basis": "estimate (gas supplier delivery; McMaster regulator next day)"
+  },
+  {
+   "task": "safety parts and eyewear",
+   "group": "orders",
+   "start": 0,
+   "finish": 2,
+   "finish_late": 5,
+   "critical": false,
+   "finish_date": "2026-12-15",
+   "finish_date_late": "2026-12-18",
+   "basis": "Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
+  },
+  {
+   "task": "window, cover slides, beam dump (Edmund, Thorlabs)",
+   "group": "orders",
+   "start": 0,
+   "finish": 2,
+   "finish_late": 5,
+   "critical": false,
+   "finish_date": "2026-12-15",
+   "finish_date_late": "2026-12-18",
+   "basis": "Edmund #29-606 (FT-1T3's \u00d8100 window, S2 on): stock not read (US site blocked, UK 'CONTACT US', 2026-12-09; estimate as round 3's 38-990 '5 In Stock'); Thorlabs in-stock items"
+  },
+  {
+   "task": "208/240 V circuit for the laser",
+   "group": "orders",
+   "start": 0,
+   "finish": 3,
+   "finish_late": 15,
+   "critical": false,
+   "finish_date": "2026-12-16",
+   "finish_date_late": "2027-01-07",
+   "basis": "estimate: a Physical Facilities work order, unless the room already has a 208/240 V outlet (check on day 0)"
+  },
+  {
+   "task": "RTC4 card + PC and software",
+   "group": "orders",
+   "start": 0,
+   "finish": 3,
+   "finish_late": 7,
+   "critical": false,
+   "finish_date": "2026-12-16",
+   "finish_date_late": "2026-12-22",
+   "basis": "eBay 366737163447 'Estimated between Wed, Dec 2 and Tue, Dec 8' (read 2026-11-27); lab PC with a PCIe slot"
+  },
+  {
+   "task": "enclosure arrives",
+   "group": "orders",
+   "start": 0,
+   "finish": 3,
+   "finish_late": 8,
+   "critical": false,
+   "finish_date": "2026-12-16",
+   "finish_date_late": "2026-12-23",
+   "basis": "estimate: distributor stock (Saginaw SCE-16EL1208SSLP), ground"
+  },
+  {
+   "task": "flat parts in hand (OSH Cut)",
+   "group": "orders",
+   "start": 0,
+   "finish": 3,
+   "finish_late": 3,
+   "critical": false,
+   "finish_date": "2026-12-16",
+   "finish_date_late": "2026-12-16",
+   "basis": "plan_flat.py's vendor day"
+  },
+  {
+   "task": "stages arrive",
+   "group": "orders",
+   "start": 0,
+   "finish": 3,
+   "finish_late": 10,
+   "critical": false,
+   "finish_date": "2026-12-16",
+   "finish_date_late": "2026-12-29",
+   "basis": "Zaber X-LSM150B 'Lead Time: 1-5 Days' (read 2026-12-09; longer over the holidays until Jan 4, 2027) + Thorlabs MTS50/M-Z8 'Available Today'; each vendor under $3,500"
+  },
+  {
+   "task": "used optics chain arrives",
+   "group": "orders",
+   "start": 0,
+   "finish": 3,
+   "finish_late": 8,
+   "critical": false,
+   "finish_date": "2026-12-16",
+   "finish_date_late": "2026-12-23",
+   "basis": "eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)"
+  },
+  {
+   "task": "O2 analyzers arrive",
+   "group": "orders",
+   "start": 0,
+   "finish": 4,
+   "finish_late": 10,
+   "critical": false,
+   "finish_date": "2026-12-17",
+   "finish_date_late": "2026-12-29",
+   "basis": "eBay window Dec 1-7 (Alpha Omega Series 3000, read 2026-11-27); Kele OX-6 lead time not read (estimate)"
+  },
+  {
+   "task": "EHS review (Al powder)",
+   "group": "approvals",
+   "start": 0,
+   "finish": 5,
+   "finish_late": 15,
+   "critical": false,
+   "finish_date": "2026-12-18",
+   "finish_date_late": "2027-01-07",
+   "basis": "estimate: dust hazard analysis scope, start on day 0"
+  },
+  {
+   "task": "LSO registration and SOP",
+   "group": "approvals",
+   "start": 0,
+   "finish": 5,
+   "finish_late": 15,
+   "critical": true,
+   "finish_date": "2026-12-18",
+   "finish_date_late": "2027-01-07",
+   "basis": "estimate: BYU's laser-safety pages need a login; start on day 0"
+  },
+  {
+   "task": "deck plate and target stand made",
+   "group": "S1",
+   "start": 0,
+   "finish": 3.3,
+   "finish_late": 3.3,
+   "critical": false,
+   "finish_date": "2026-12-17",
+   "finish_date_late": "2026-12-17",
+   "basis": "fixed: plan_flat.py's shop finish"
+  },
+  {
+   "task": "S1 optics bench assembled",
+   "group": "S1",
+   "start": 3.3,
+   "finish": 4.3,
+   "finish_late": 9,
+   "critical": false,
+   "finish_date": "2026-12-18",
+   "finish_date_late": "2026-12-28",
+   "basis": "estimate"
+  },
+  {
+   "task": "S1 guide-laser and scanner checks",
+   "group": "S1",
+   "start": 5,
+   "finish": 7,
+   "finish_late": 19,
+   "critical": true,
+   "finish_date": "2026-12-22",
+   "finish_date_late": "2027-01-13",
+   "basis": "fast_track.py's bench check"
+  },
+  {
+   "task": "window stack and beam tube made",
+   "group": "S2",
+   "start": 0,
+   "finish": 3.5,
+   "finish_late": 3.5,
+   "critical": false,
+   "finish_date": "2026-12-17",
+   "finish_date_late": "2026-12-17",
+   "basis": "fixed: plan_flat.py's shop finish"
+  },
+  {
+   "task": "box cut and fitted",
+   "group": "S2",
+   "start": 3.5,
+   "finish": 4.5,
+   "finish_late": 10,
+   "critical": false,
+   "finish_date": "2026-12-18",
+   "finish_date_late": "2026-12-29",
+   "basis": "estimate: window bore, bulkheads, glands, rod hole"
+  },
+  {
+   "task": "S2 interlocks wired and proven",
+   "group": "S2",
+   "start": 4.5,
+   "finish": 5.5,
+   "finish_late": 12,
+   "critical": false,
+   "finish_date": "2026-12-21",
+   "finish_date_late": "2027-01-04",
+   "basis": "estimate"
+  },
+  {
+   "task": "S2 FULL POWER INTO THE DUMP",
+   "group": "S2",
+   "start": 7,
+   "finish": 8,
+   "finish_late": 21,
+   "critical": true,
+   "finish_date": "2026-12-23",
+   "finish_date_late": "2027-01-15",
+   "basis": "milestone: calorimetry, focus ladder; inside the laser's return window"
+  },
+  {
+   "task": "FT-0 parts made",
+   "group": "FT-0",
+   "start": 0,
+   "finish": 4.2,
+   "finish_late": 4.2,
+   "critical": false,
+   "finish_date": "2026-12-18",
+   "finish_date_late": "2026-12-18",
+   "basis": "fixed: plan_flat.py's shop finish"
+  },
+  {
+   "task": "FT-0 assembled in the box",
+   "group": "FT-0",
+   "start": 4.5,
+   "finish": 5.5,
+   "finish_late": 12,
+   "critical": false,
+   "finish_date": "2026-12-21",
+   "finish_date_late": "2027-01-04",
+   "basis": "estimate"
+  },
+  {
+   "task": "FT-0 purge and heat (O2 log)",
+   "group": "FT-0",
+   "start": 5.5,
+   "finish": 6.5,
+   "finish_late": 14,
+   "critical": false,
+   "finish_date": "2026-12-22",
+   "finish_date_late": "2027-01-06",
+   "basis": "estimate"
+  },
+  {
+   "task": "FT-0 FIRST TRACKS",
+   "group": "FT-0",
+   "start": 8,
+   "finish": 9,
+   "finish_late": 23,
+   "critical": true,
+   "finish_date": "2026-12-28",
+   "finish_date_late": "2027-01-20",
+   "basis": "milestone"
+  },
+  {
+   "task": "FT-1 parts made",
+   "group": "FT-1",
+   "start": 0,
+   "finish": 4.9,
+   "finish_late": 4.9,
+   "critical": false,
+   "finish_date": "2026-12-18",
+   "finish_date_late": "2026-12-18",
+   "basis": "fixed: plan_flat.py's shop finish"
+  },
+  {
+   "task": "FT-0 -> FT-1 upgrade",
+   "group": "FT-1",
+   "start": 6.5,
+   "finish": 7.5,
+   "finish_late": 16,
+   "critical": false,
+   "finish_date": "2026-12-23",
+   "finish_date_late": "2027-01-08",
+   "basis": "estimate: tube half-shells off and door open, collar off, rod clamped in the rod-end block on the stage, recoater on the deck, four block heaters in"
+  },
+  {
+   "task": "FT-1 re-commission",
+   "group": "FT-1",
+   "start": 7.5,
+   "finish": 8.6,
+   "finish_late": 18,
+   "critical": false,
+   "finish_date": "2026-12-28",
+   "finish_date_late": "2027-01-12",
+   "basis": "estimate: purge, heat both, home stages, interlocks"
+  },
+  {
+   "task": "FT-1 powder layers: dose, spread, pads",
+   "group": "FT-1",
+   "start": 9,
+   "finish": 12,
+   "finish_late": 28,
+   "critical": true,
+   "finish_date": "2027-01-04",
+   "finish_date_late": "2027-01-27",
+   "basis": "estimate"
+  },
+  {
+   "task": "FT-1 FIRST COUPONS",
+   "group": "FT-1",
+   "start": 12,
+   "finish": 14,
+   "finish_late": 33,
+   "critical": true,
+   "finish_date": "2027-01-06",
+   "finish_date_late": "2027-02-03",
+   "basis": "milestone"
+  }
+ ],
+ "first_coupons_dates_by_run": [
+  {
+   "case": "low",
+   "people": 1,
+   "machined": [
+    "2027-01-12",
+    "2027-02-03"
+   ],
+   "flat": [
+    "2027-01-08",
+    "2027-02-03"
+   ],
+   "days_saved": [
+    4,
+    0
+   ]
+  },
+  {
+   "case": "low",
+   "people": 2,
+   "machined": [
+    "2027-01-07",
+    "2027-02-03"
+   ],
+   "flat": [
+    "2027-01-06",
+    "2027-02-03"
+   ],
+   "days_saved": [
+    1,
+    0
+   ]
+  },
+  {
+   "case": "low",
+   "people": 3,
+   "machined": [
+    "2027-01-07",
+    "2027-02-03"
+   ],
+   "flat": [
+    "2027-01-06",
+    "2027-02-03"
+   ],
+   "days_saved": [
+    1,
+    0
+   ]
+  },
+  {
+   "case": "exp",
+   "people": 1,
+   "machined": [
+    "2027-01-27",
+    "2027-02-05"
+   ],
+   "flat": [
+    "2027-01-11",
+    "2027-02-03"
+   ],
+   "days_saved": [
+    16,
+    2
+   ]
+  },
+  {
+   "case": "exp",
+   "people": 2,
+   "machined": [
+    "2027-01-12",
+    "2027-02-03"
+   ],
+   "flat": [
+    "2027-01-06",
+    "2027-02-03"
+   ],
+   "days_saved": [
+    6,
+    0
+   ]
+  },
+  {
+   "case": "exp",
+   "people": 3,
+   "machined": [
+    "2027-01-07",
+    "2027-02-03"
+   ],
+   "flat": [
+    "2027-01-06",
+    "2027-02-03"
+   ],
+   "days_saved": [
+    1,
+    0
+   ]
+  },
+  {
+   "case": "high",
+   "people": 1,
+   "machined": [
+    "2027-02-10",
+    "2027-02-19"
+   ],
+   "flat": [
+    "2027-01-15",
+    "2027-02-03"
+   ],
+   "days_saved": [
+    26,
+    16
+   ]
+  },
+  {
+   "case": "high",
+   "people": 2,
+   "machined": [
+    "2027-01-20",
+    "2027-02-03"
+   ],
+   "flat": [
+    "2027-01-08",
+    "2027-02-03"
+   ],
+   "days_saved": [
+    12,
+    0
+   ]
+  },
+  {
+   "case": "high",
+   "people": 3,
+   "machined": [
+    "2027-01-12",
+    "2027-02-03"
+   ],
+   "flat": [
+    "2027-01-06",
+    "2027-02-03"
+   ],
+   "days_saved": [
+    6,
+    0
+   ]
+  }
+ ]
+}

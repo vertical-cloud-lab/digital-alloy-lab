@@ -1,0 +1,299 @@
+{
+ "pid": "MK-09e",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-09e.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [
+      "smallPositiveFeatures",
+      "burnoutRisk"
+     ],
+     "name": "MK-09e",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "size": "2.165 in x 3.937 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 16.5483,
+     "bbox_in": {
+      "min": {
+       "x": -2.1654,
+       "y": -3.4547
+      },
+      "max": {
+       "x": 0,
+       "y": 0.4823
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 6061 T6",
+   "size": "55.00 mm x 100.00 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [
+    {
+     "severity": "warning",
+     "key": "smallPositiveFeatures",
+     "title": "Narrow features",
+     "detail": "Your drawing contains 1 narrow or sharp area. We can still cut your part, but narrow and sharp features may cause excessive heating, which can reduce edge quality or burn away the material in the area."
+    },
+    {
+     "severity": "warning",
+     "key": "burnoutRisk",
+     "title": "Moderate risk of overheating",
+     "detail": "Some areas of your part have a moderate risk of overheating during the cut. This most commonly occurs in sharp or narrow features, and often causes the cut edge to blow out or produce excessive burr."
+    }
+   ],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "size": "2.165 in x 3.937 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 16.5483,
+     "bbox_in": {
+      "min": {
+       "x": -2.1654,
+       "y": -3.4547
+      },
+      "max": {
+       "x": 0,
+       "y": 0.4823
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 240.02
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 195.02
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 30.02
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 12.21
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_3": {
+   "id": 4278479,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-09e",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 3002,
+   "qty": 3,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_3": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 277.17
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 232.17
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 67.17
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 29.46
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_4": {
+   "id": 4278479,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-09e",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 2239,
+   "qty": 4,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_4": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 295.28
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 250.28
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 85.28
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 38.08
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": []
+}

@@ -1,0 +1,311 @@
+{
+ "pid": "MK-02b-1",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-02b-1.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [],
+     "name": "MK-02b-1",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 12,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.032,
+    "on_consignment": false
+   },
+   "size": "4.724 in x 4.724 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -3.8933,
+      "y": -1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.3622,
+      "y": -2.1654
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8311,
+      "y": -1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -4.5276,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -3.8933,
+      "y": 1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 6,
+     "diameter_in": 3.9567,
+     "center_in": {
+      "x": -2.3622,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 7,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.1969,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 8,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.3622,
+      "y": 2.1654
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 9,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8311,
+      "y": 1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 14.8422,
+     "bbox_in": {
+      "min": {
+       "x": -4.7244,
+       "y": -2.3622
+      },
+      "max": {
+       "x": 0,
+       "y": 2.3622
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 5052 H32",
+   "size": "120.00 mm x 120.00 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 12,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.032,
+    "on_consignment": false
+   },
+   "size": "4.724 in x 4.724 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -3.8933,
+      "y": -1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.3622,
+      "y": -2.1654
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8311,
+      "y": -1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -4.5276,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -3.8933,
+      "y": 1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 6,
+     "diameter_in": 3.9567,
+     "center_in": {
+      "x": -2.3622,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 7,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.1969,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 8,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.3622,
+      "y": 2.1654
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 9,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8311,
+      "y": 1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 14.8422,
+     "bbox_in": {
+      "min": {
+       "x": -4.7244,
+       "y": -2.3622
+      },
+      "max": {
+       "x": 0,
+       "y": 2.3622
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 229.46
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 184.46
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 19.46
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": []
+}

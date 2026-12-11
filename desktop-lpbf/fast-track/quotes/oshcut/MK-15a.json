@@ -1,0 +1,345 @@
+{
+ "pid": "MK-15a",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-15a.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [],
+     "name": "MK-15a",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "size": "7.087 in x 11.681 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "deburring",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": -6.1024,
+      "y": 0.5906
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": -3.937,
+      "y": 3.4783
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": -3.937,
+      "y": 4.6594
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": -0.5906,
+      "y": 0.5906
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": -2.7559,
+      "y": 3.4783
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 6,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": -2.7559,
+      "y": 4.6594
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 7,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": -6.1024,
+      "y": 11.0906
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 8,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": -0.5906,
+      "y": 11.0906
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 37.1975,
+     "bbox_in": {
+      "min": {
+       "x": -6.8898,
+       "y": 0
+      },
+      "max": {
+       "x": 0.1969,
+       "y": 11.6811
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "csk_M5_bottom": [
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "7.087 in x 11.681 in",
+    "bend_count": 0,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "7.087 in x 11.681 in",
+    "bend_count": 0,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "7.087 in x 11.681 in",
+    "bend_count": 0,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "7.087 in x 11.681 in",
+    "bend_count": 0,
+    "_http": 200
+   }
+  ],
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 6061 T6",
+   "size": "180.00 mm x 296.70 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "size": "7.087 in x 11.681 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "deburring",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": -6.1024,
+      "y": 0.5906
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": -3.937,
+      "y": 3.4783
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.4528,
+      "angle_deg": 90,
+      "side": "bottom"
+     }
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": -3.937,
+      "y": 4.6594
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.4528,
+      "angle_deg": 90,
+      "side": "bottom"
+     }
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": -0.5906,
+      "y": 0.5906
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": -2.7559,
+      "y": 3.4783
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.4528,
+      "angle_deg": 90,
+      "side": "bottom"
+     }
+    },
+    {
+     "contour_id": 6,
+     "diameter_in": 0.2165,
+     "center_in": {
+      "x": -2.7559,
+      "y": 4.6594
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.4528,
+      "angle_deg": 90,
+      "side": "bottom"
+     }
+    },
+    {
+     "contour_id": 7,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": -6.1024,
+      "y": 11.0906
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 8,
+     "diameter_in": 0.2598,
+     "center_in": {
+      "x": -0.5906,
+      "y": 11.0906
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 37.1975,
+     "bbox_in": {
+      "min": {
+       "x": -6.8898,
+       "y": 0
+      },
+      "max": {
+       "x": 0.1969,
+       "y": 11.6811
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 331.2
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 286.2
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 121.2
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": [
+  "4 x csk M5 \u00d811.5 x 90\u00b0 bottom"
+ ]
+}

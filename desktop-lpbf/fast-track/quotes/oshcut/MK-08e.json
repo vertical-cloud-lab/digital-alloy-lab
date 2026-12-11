@@ -1,0 +1,339 @@
+{
+ "pid": "MK-08e",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-08e.step",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [
+      "bendRadiiAdjusted",
+      "unsupportedBendsWarning"
+     ],
+     "name": "MK-08e",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 74,
+    "name": "Stainless Steel 304, #1 finish",
+    "supertype": "Stainless Steel",
+    "thickness_in": 0.25,
+    "on_consignment": false
+   },
+   "size": "2.626 in x 1.575 in x 1.634 in",
+   "model_thickness_in": 0.25,
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal",
+    "tube"
+   ],
+   "bend_die": {
+    "source": "auto",
+    "options": [
+     {
+      "die_id": 21,
+      "name": "Standard 50 mm",
+      "inner_radius_in": 0.441
+     }
+    ]
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8943,
+      "y": -1.378
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2717,
+      "angle_deg": 90,
+      "side": "bottom"
+     }
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8943,
+      "y": -0.1969
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2717,
+      "angle_deg": 90,
+      "side": "bottom"
+     }
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.5006,
+      "y": -1.378
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2717,
+      "angle_deg": 90,
+      "side": "bottom"
+     }
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.5006,
+      "y": -0.1969
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2717,
+      "angle_deg": 90,
+      "side": "bottom"
+     }
+    }
+   ],
+   "bends": [
+    {
+     "contour_id": 5,
+     "angle_deg": -90,
+     "length_in": 1.5748
+    }
+   ],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 11.2741,
+     "bbox_in": {
+      "min": {
+       "x": -1.0715,
+       "y": -1.5748
+      },
+      "max": {
+       "x": 2.6758,
+       "y": 0
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "csk_M3_top": [
+   {
+    "part_type": "sheetMetal",
+    "material": "Stainless Steel 304, #1 finish",
+    "size": "2.626 in x 1.575 in x 1.634 in",
+    "bend_count": 1,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Stainless Steel 304, #1 finish",
+    "size": "2.626 in x 1.575 in x 1.634 in",
+    "bend_count": 1,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Stainless Steel 304, #1 finish",
+    "size": "2.626 in x 1.575 in x 1.634 in",
+    "bend_count": 1,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Stainless Steel 304, #1 finish",
+    "size": "2.626 in x 1.575 in x 1.634 in",
+    "bend_count": 1,
+    "_http": 200
+   }
+  ],
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Stainless Steel 304, #1 finish",
+   "size": "66.70 mm x 40.00 mm x 41.50 mm",
+   "bend_count": 1,
+   "manufacturable": true,
+   "findings": [
+    {
+     "severity": "warning",
+     "key": "bendRadiiAdjusted",
+     "title": "Bend radii adjusted",
+     "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 66.70 mm x 40.00 mm x 41.50 mm | 66.70 mm x 40.00 mm x 41.50 mm\nThickness | 6.350 mm | 6.350 mm\nInner bend radius* | 11.20 mm | 6.350 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+    },
+    {
+     "severity": "warning",
+     "key": "unsupportedBendsWarning",
+     "title": "Reduced flange support",
+     "detail": "1 bend has reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
+    }
+   ],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 74,
+    "name": "Stainless Steel 304, #1 finish",
+    "supertype": "Stainless Steel",
+    "thickness_in": 0.25,
+    "on_consignment": false
+   },
+   "size": "2.626 in x 1.575 in x 1.634 in",
+   "model_thickness_in": 0.25,
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal",
+    "tube"
+   ],
+   "bend_die": {
+    "source": "auto",
+    "options": [
+     {
+      "die_id": 21,
+      "name": "Standard 50 mm",
+      "inner_radius_in": 0.441
+     }
+    ]
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8943,
+      "y": -1.378
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2756,
+      "angle_deg": 90,
+      "side": "top"
+     }
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8943,
+      "y": -0.1969
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2756,
+      "angle_deg": 90,
+      "side": "top"
+     }
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.5006,
+      "y": -1.378
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2756,
+      "angle_deg": 90,
+      "side": "top"
+     }
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.5006,
+      "y": -0.1969
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2756,
+      "angle_deg": 90,
+      "side": "top"
+     }
+    }
+   ],
+   "bends": [
+    {
+     "contour_id": 5,
+     "angle_deg": -90,
+     "length_in": 1.5748
+    }
+   ],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 11.2741,
+     "bbox_in": {
+      "min": {
+       "x": -1.0715,
+       "y": -1.5748
+      },
+      "max": {
+       "x": 2.6758,
+       "y": 0
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 250.92
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 205.92
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 40.92
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 1,
+ "applied": [
+  "4 x csk M3 \u00d87.0 x 90\u00b0 top"
+ ]
+}

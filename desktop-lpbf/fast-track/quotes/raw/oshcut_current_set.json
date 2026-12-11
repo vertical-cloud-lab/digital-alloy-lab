@@ -1,0 +1,794 @@
+{
+ "Priority Rush": {
+  "rows": {
+   "MK-01_blank_0.500in.dxf": {
+    "prices": [
+     "$244.72",
+     "$244.72"
+    ],
+    "dfm": "Found 1 error Resolve",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-02a_blank_0.312in.dxf": {
+    "prices": [
+     "$83.14",
+     "$83.14"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-02b_blank_0.375in.dxf": {
+    "prices": [
+     "$82.98",
+     "$82.98"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-02c_blank_0.250in.dxf": {
+    "prices": [
+     "$50.79",
+     "$50.79"
+    ],
+    "dfm": "Found 3 warnings Review",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-02d_blank_0.250in.dxf": {
+    "prices": [
+     "$44.09",
+     "$44.09"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-02e_blank_0.500in.dxf": {
+    "prices": [
+     "$71.70",
+     "$71.70"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-07_blank_0.500in.dxf": {
+    "prices": [
+     "$36.00",
+     "$36.00"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-08a.dxf": {
+    "prices": [
+     "$18.43",
+     "$18.43"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-08b.dxf": {
+    "prices": [
+     "$13.44",
+     "$13.44"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-09a_blank_0.500in.dxf": {
+    "prices": [
+     "$131.40",
+     "$131.40"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-09d_blank_0.500in.dxf": {
+    "prices": [
+     "$121.16",
+     "$121.16"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-09e_blank_0.312in.dxf": {
+    "prices": [
+     "$22.66",
+     "$67.98"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-09f_blank_0.500in.dxf": {
+    "prices": [
+     "$124.11",
+     "$124.11"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-12.dxf": {
+    "prices": [
+     "$21.66",
+     "$21.66"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-15a_blank_0.500in.dxf": {
+    "prices": [
+     "$159.83",
+     "$159.83"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-17b.dxf": {
+    "prices": [
+     "$24.00",
+     "$24.00"
+    ],
+    "dfm": "Passed",
+    "material": "0.08\" Aluminum 5052 H32"
+   },
+   "MK-18b.dxf": {
+    "prices": [
+     "$17.69",
+     "$35.38"
+    ],
+    "dfm": "Passed",
+    "material": "0.125\" (1/8\") Aluminum 6061 T6"
+   },
+   "MK-19_blank_0.312in.dxf": {
+    "prices": [
+     "$33.97",
+     "$101.91"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-22a_blank_0.375in.dxf": {
+    "prices": [
+     "$56.90",
+     "$56.90"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-26_blank_0.250in.dxf": {
+    "prices": [
+     "$18.81",
+     "$75.24"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-27a_blank_0.500in.dxf": {
+    "prices": [
+     "$36.31",
+     "$36.31"
+    ],
+    "dfm": "Found 1 error Resolve",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-28a.dxf": {
+    "prices": [
+     "$24.06",
+     "$24.06"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-28b.dxf": {
+    "prices": [
+     "$17.47",
+     "$17.47"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-28c_blank_0.160in.dxf": {
+    "prices": [
+     "$13.51",
+     "$13.51"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   }
+  },
+  "lead": "Lead \nSubtotal\nPriority Rush\n$1,656.21\nShips in 2 business days (Dec 14)\nExpedited\n$1,542.01\nShips in 3 business days (Dec 15)\nStandard\n$1,142.23\nShips in 4 business days (Dec 16)\nStandby\n$658.69\nShips by Dec 30 or sooner\nShips Monday, Dec 14* if ordered in the next 14 hours.\nNesting Discount \nTBD\nSubtotal\n$1,656.21\n2 parts aren't ready.\nCorrect errors before checking out.\nSign In and Checkout\n* If we miss the ship date, we will credit $513.98 to your account.\nSave for Later\n\nSign In\n or \nCreate",
+  "read": "2026-12-11T03:25:48Z"
+ },
+ "Expedited": {
+  "rows": {
+   "MK-01_blank_0.500in.dxf": {
+    "prices": [
+     "$227.84",
+     "$227.84"
+    ],
+    "dfm": "Found 1 error Resolve",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-02a_blank_0.312in.dxf": {
+    "prices": [
+     "$77.41",
+     "$77.41"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-02b_blank_0.375in.dxf": {
+    "prices": [
+     "$77.26",
+     "$77.26"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-02c_blank_0.250in.dxf": {
+    "prices": [
+     "$47.29",
+     "$47.29"
+    ],
+    "dfm": "Found 3 warnings Review",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-02d_blank_0.250in.dxf": {
+    "prices": [
+     "$41.05",
+     "$41.05"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-02e_blank_0.500in.dxf": {
+    "prices": [
+     "$66.76",
+     "$66.76"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-07_blank_0.500in.dxf": {
+    "prices": [
+     "$33.52",
+     "$33.52"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-08a.dxf": {
+    "prices": [
+     "$17.16",
+     "$17.16"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-08b.dxf": {
+    "prices": [
+     "$12.51",
+     "$12.51"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-09a_blank_0.500in.dxf": {
+    "prices": [
+     "$122.34",
+     "$122.34"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-09d_blank_0.500in.dxf": {
+    "prices": [
+     "$112.81",
+     "$112.81"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-09e_blank_0.312in.dxf": {
+    "prices": [
+     "$21.10",
+     "$63.30"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-09f_blank_0.500in.dxf": {
+    "prices": [
+     "$115.55",
+     "$115.55"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-12.dxf": {
+    "prices": [
+     "$20.17",
+     "$20.17"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-15a_blank_0.500in.dxf": {
+    "prices": [
+     "$148.81",
+     "$148.81"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-17b.dxf": {
+    "prices": [
+     "$22.34",
+     "$22.34"
+    ],
+    "dfm": "Passed",
+    "material": "0.08\" Aluminum 5052 H32"
+   },
+   "MK-18b.dxf": {
+    "prices": [
+     "$16.47",
+     "$32.94"
+    ],
+    "dfm": "Passed",
+    "material": "0.125\" (1/8\") Aluminum 6061 T6"
+   },
+   "MK-19_blank_0.312in.dxf": {
+    "prices": [
+     "$31.63",
+     "$94.89"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-22a_blank_0.375in.dxf": {
+    "prices": [
+     "$52.97",
+     "$52.97"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-26_blank_0.250in.dxf": {
+    "prices": [
+     "$17.51",
+     "$70.04"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-27a_blank_0.500in.dxf": {
+    "prices": [
+     "$33.80",
+     "$33.80"
+    ],
+    "dfm": "Found 1 error Resolve",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-28a.dxf": {
+    "prices": [
+     "$22.40",
+     "$22.40"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-28b.dxf": {
+    "prices": [
+     "$16.27",
+     "$16.27"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-28c_blank_0.160in.dxf": {
+    "prices": [
+     "$12.58",
+     "$12.58"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   }
+  },
+  "lead": "Lead \nSubtotal\nPriority Rush\n$1,656.21\nShips in 2 business days (Dec 14)\nExpedited\n$1,542.01\nShips in 3 business days (Dec 15)\nStandard\n$1,142.23\nShips in 4 business days (Dec 16)\nStandby\n$658.69\nShips by Dec 30 or sooner\nShips Tuesday, Dec 15* if ordered in the next 14 hours.\nNesting Discount \nTBD\nSubtotal\n$1,542.01\n2 parts aren't ready.\nCorrect errors before checking out.\nSign In and Checkout\n* If we miss the ship date, we will credit $399.78 to your account.\nSave for Later\n\nSign In\n or \nCreat",
+  "read": "2026-12-11T03:25:54Z"
+ },
+ "Standard": {
+  "rows": {
+   "MK-01_blank_0.500in.dxf": {
+    "prices": [
+     "$168.77",
+     "$168.77"
+    ],
+    "dfm": "Found 1 error Resolve",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-02a_blank_0.312in.dxf": {
+    "prices": [
+     "$57.34",
+     "$57.34"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-02b_blank_0.375in.dxf": {
+    "prices": [
+     "$57.23",
+     "$57.23"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-02c_blank_0.250in.dxf": {
+    "prices": [
+     "$35.03",
+     "$35.03"
+    ],
+    "dfm": "Found 3 warnings Review",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-02d_blank_0.250in.dxf": {
+    "prices": [
+     "$30.41",
+     "$30.41"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-02e_blank_0.500in.dxf": {
+    "prices": [
+     "$49.45",
+     "$49.45"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-07_blank_0.500in.dxf": {
+    "prices": [
+     "$24.83",
+     "$24.83"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-08a.dxf": {
+    "prices": [
+     "$12.71",
+     "$12.71"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-08b.dxf": {
+    "prices": [
+     "$9.27",
+     "$9.27"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-09a_blank_0.500in.dxf": {
+    "prices": [
+     "$90.62",
+     "$90.62"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-09d_blank_0.500in.dxf": {
+    "prices": [
+     "$83.56",
+     "$83.56"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-09e_blank_0.312in.dxf": {
+    "prices": [
+     "$15.63",
+     "$46.89"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-09f_blank_0.500in.dxf": {
+    "prices": [
+     "$85.59",
+     "$85.59"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-12.dxf": {
+    "prices": [
+     "$14.94",
+     "$14.94"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-15a_blank_0.500in.dxf": {
+    "prices": [
+     "$110.23",
+     "$110.23"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-17b.dxf": {
+    "prices": [
+     "$16.55",
+     "$16.55"
+    ],
+    "dfm": "Passed",
+    "material": "0.08\" Aluminum 5052 H32"
+   },
+   "MK-18b.dxf": {
+    "prices": [
+     "$12.20",
+     "$24.40"
+    ],
+    "dfm": "Passed",
+    "material": "0.125\" (1/8\") Aluminum 6061 T6"
+   },
+   "MK-19_blank_0.312in.dxf": {
+    "prices": [
+     "$23.43",
+     "$70.29"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-22a_blank_0.375in.dxf": {
+    "prices": [
+     "$39.24",
+     "$39.24"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-26_blank_0.250in.dxf": {
+    "prices": [
+     "$12.97",
+     "$51.88"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-27a_blank_0.500in.dxf": {
+    "prices": [
+     "$25.04",
+     "$25.04"
+    ],
+    "dfm": "Found 1 error Resolve",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-28a.dxf": {
+    "prices": [
+     "$16.59",
+     "$16.59"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-28b.dxf": {
+    "prices": [
+     "$12.05",
+     "$12.05"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-28c_blank_0.160in.dxf": {
+    "prices": [
+     "$9.32",
+     "$9.32"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   }
+  },
+  "lead": "Lead \nSubtotal\nPriority Rush\n$1,656.21\nShips in 2 business days (Dec 14)\nExpedited\n$1,542.01\nShips in 3 business days (Dec 15)\nStandard\n$1,142.23\nShips in 4 business days (Dec 16)\nStandby\n$658.69\nShips by Dec 30 or sooner\nShips Wednesday, Dec 16 if ordered in the next 14 hours.\nNesting Discount \nTBD\nSubtotal\n$1,142.23\n2 parts aren't ready.\nCorrect errors before checking out.\nSign In and Checkout\nSave for Later\n\nSign In\n or \nCreate an Account\n to place your order.\n\n\n\nBrowse All Materials",
+  "read": "2026-12-11T03:26:01Z"
+ },
+ "Standby": {
+  "rows": {
+   "MK-01_blank_0.500in.dxf": {
+    "prices": [
+     "$105.48",
+     "$105.48"
+    ],
+    "dfm": "Found 1 error Resolve",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-02a_blank_0.312in.dxf": {
+    "prices": [
+     "$28.58",
+     "$28.58"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-02b_blank_0.375in.dxf": {
+    "prices": [
+     "$28.55",
+     "$28.55"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-02c_blank_0.250in.dxf": {
+    "prices": [
+     "$20.25",
+     "$20.25"
+    ],
+    "dfm": "Found 3 warnings Review",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-02d_blank_0.250in.dxf": {
+    "prices": [
+     "$19.41",
+     "$19.41"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-02e_blank_0.500in.dxf": {
+    "prices": [
+     "$29.51",
+     "$29.51"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-07_blank_0.500in.dxf": {
+    "prices": [
+     "$14.11",
+     "$14.11"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-08a.dxf": {
+    "prices": [
+     "$5.56",
+     "$5.56"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-08b.dxf": {
+    "prices": [
+     "$4.97",
+     "$4.97"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-09a_blank_0.500in.dxf": {
+    "prices": [
+     "$53.01",
+     "$53.01"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-09d_blank_0.500in.dxf": {
+    "prices": [
+     "$48.75",
+     "$48.75"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-09e_blank_0.312in.dxf": {
+    "prices": [
+     "$9.14",
+     "$27.42"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-09f_blank_0.500in.dxf": {
+    "prices": [
+     "$54.89",
+     "$54.89"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-12.dxf": {
+    "prices": [
+     "$8.63",
+     "$8.63"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-15a_blank_0.500in.dxf": {
+    "prices": [
+     "$73.21",
+     "$73.21"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-17b.dxf": {
+    "prices": [
+     "$5.43",
+     "$5.43"
+    ],
+    "dfm": "Passed",
+    "material": "0.08\" Aluminum 5052 H32"
+   },
+   "MK-18b.dxf": {
+    "prices": [
+     "$6.18",
+     "$12.36"
+    ],
+    "dfm": "Passed",
+    "material": "0.125\" (1/8\") Aluminum 6061 T6"
+   },
+   "MK-19_blank_0.312in.dxf": {
+    "prices": [
+     "$9.81",
+     "$29.43"
+    ],
+    "dfm": "Found 2 warnings Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-22a_blank_0.375in.dxf": {
+    "prices": [
+     "$16.61",
+     "$16.61"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.375\" (3/8\") Aluminum 6061 T6"
+   },
+   "MK-26_blank_0.250in.dxf": {
+    "prices": [
+     "$8.91",
+     "$35.64"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   },
+   "MK-27a_blank_0.500in.dxf": {
+    "prices": [
+     "$14.67",
+     "$14.67"
+    ],
+    "dfm": "Found 1 error Resolve",
+    "material": "0.5\" (1/2\") Aluminum 6061 T6"
+   },
+   "MK-28a.dxf": {
+    "prices": [
+     "$8.26",
+     "$8.26"
+    ],
+    "dfm": "Passed",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-28b.dxf": {
+    "prices": [
+     "$7.12",
+     "$7.12"
+    ],
+    "dfm": "Found 1 warning Review",
+    "material": "0.036\" (20 Ga.) Stainless Steel 304, #2B finish"
+   },
+   "MK-28c_blank_0.160in.dxf": {
+    "prices": [
+     "$6.84",
+     "$6.84"
+    ],
+    "dfm": "Passed",
+    "material": "0.25\" (1/4\") Aluminum 6061 T6"
+   }
+  },
+  "lead": "Lead \nSubtotal\nPriority Rush\n$1,656.24\nShips in 2 business days (Dec 14)\nExpedited\n$1,542.00\nShips in 3 business days (Dec 15)\nStandard\n$1,142.23\nShips in 4 business days (Dec 16)\nStandby\n$658.69\nShips by Dec 30 or sooner\nStandby: Ships by Wednesday, Dec 30 or sooner if ordered in the next 14 hours.\nNesting Discount \nTBD\nSubtotal\n$658.69\n2 parts aren't ready.\nCorrect errors before checking out.\nSign In and Checkout\nSave for Later\n\nSign In\n or \nCreate an Account\n to place your order.\n\n\n\nBrowse Al",
+  "read": "2026-12-11T03:26:07Z"
+ }
+}

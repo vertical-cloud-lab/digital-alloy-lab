@@ -1,0 +1,276 @@
+{
+ "d40": {
+  "state": "FT-1",
+  "swapped": [
+   "Scan-head flange plate (MK-09)",
+   "Flange-to-beam angle brackets (MK-09)",
+   "Head-plate top flange on both cross-beams (MK-09)",
+   "Head-plate gussets, 3 (MK-09)",
+   "Head far-side support plate, between both cross-beams (MK-09)",
+   "Far-side support angle brackets (MK-09)",
+   "Inner clamp ring, \u00d8120 (MK-02)",
+   "Cover-slide holder, \u00d892 opening (MK-02)",
+   "Cover slide, \u00d8101.6 x 1.1 mm (\u00d84 in.)",
+   "Stage shield (MK-12)",
+   "Piston-stage bracket plate and riser (MK-15)"
+  ],
+  "clashes": [],
+  "contacts": [
+   {
+    "a": "Gantry uprights",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 5294.3,
+    "why": "brace bolted to the post"
+   },
+   {
+    "a": "Gantry uprights",
+    "b": "Gantry knee braces, front (2)",
+    "volume_mm3": 1312.0,
+    "why": "brace bolted to the post"
+   },
+   {
+    "a": "Gantry cross-beam (clamped at the head height)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 1891.4,
+    "why": "knee brace bolted under the cross-beam"
+   },
+   {
+    "a": "Gantry cross-beam, front (under the head plate's front end)",
+    "b": "Gantry knee braces, front (2)",
+    "volume_mm3": 1891.4,
+    "why": "knee brace bolted under the cross-beam"
+   },
+   {
+    "a": "Fibre bend restrictor",
+    "b": "Process fibre",
+    "volume_mm3": 563.1,
+    "why": "fibre in its bend restrictor"
+   },
+   {
+    "a": "Panel studs (4, on the floor)",
+    "b": "Stud nuts and washers in the deck's counterbores (4)",
+    "volume_mm3": 289.5,
+    "why": "nut on the stud"
+   },
+   {
+    "a": "Window retaining flange (MK-02)",
+    "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+    "volume_mm3": 205.6,
+    "why": "screws"
+   },
+   {
+    "a": "Rod gland plate, 2 O-rings (MK-07)",
+    "b": "Gland screws M5 x 25 with bonded seals (4)",
+    "volume_mm3": 1134.9,
+    "why": "screws"
+   },
+   {
+    "a": "IP68 cable glands M16 (2, back wall)",
+    "b": "Recoater M8 data and power cable",
+    "volume_mm3": 230.6,
+    "why": "cable through the gland"
+   }
+  ],
+  "beam_hits": [],
+  "beam_near_swapped": [
+   {
+    "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+    "clearance_mm": 22.48
+   },
+   {
+    "part": "Inner clamp ring, \u00d8120 (MK-02)",
+    "clearance_mm": 24.69
+   }
+  ],
+  "under_3mm": [
+   {
+    "a": "Head-plate top flange on both cross-beams (MK-09)",
+    "b": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+    "clearance_mm": 0.0
+   },
+   {
+    "a": "Piston-stage bracket plate and riser (MK-15)",
+    "b": "T-slot base and support rails",
+    "clearance_mm": 0.0
+   },
+   {
+    "a": "Piston-stage bracket plate and riser (MK-15)",
+    "b": "Zaber X-VSR20A-E01 piston stage",
+    "clearance_mm": 0.15
+   },
+   {
+    "a": "Head-plate gussets, 3 (MK-09)",
+    "b": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)",
+    "clearance_mm": 0.44
+   },
+   {
+    "a": "Piston-stage bracket plate and riser (MK-15)",
+    "b": "Bracket-plate screws to the base rails, M6 (4)",
+    "clearance_mm": 0.47
+   },
+   {
+    "a": "Scan-head flange plate (MK-09)",
+    "b": "hurrySCAN input turret (focusing lens; by eye from listing photos)",
+    "clearance_mm": 1.0
+   },
+   {
+    "a": "Inner clamp ring, \u00d8120 (MK-02)",
+    "b": "Window ring, \u00d8100 seat (MK-02)",
+    "clearance_mm": 1.91
+   },
+   {
+    "a": "Stage shield (MK-12)",
+    "b": "Carriage bracket and arm (MK-08)",
+    "clearance_mm": 2.0
+   },
+   {
+    "a": "Stage shield (MK-12)",
+    "b": "Zaber X-LSM150B-E03 recoater stage",
+    "clearance_mm": 2.59
+   },
+   {
+    "a": "Inner clamp ring, \u00d8120 (MK-02)",
+    "b": "Quarter-turn latch",
+    "clearance_mm": 2.73
+   }
+  ],
+  "seconds": 66.1
+ },
+ "t3": {
+  "state": "FT-1",
+  "swapped": [
+   "Scan-head flange plate (MK-09)",
+   "Flange-to-beam angle brackets (MK-09)",
+   "Head-plate top flange on both cross-beams (MK-09)",
+   "Head-plate gussets, 3 (MK-09)",
+   "Head far-side support plate, between both cross-beams (MK-09)",
+   "Far-side support angle brackets (MK-09)",
+   "Inner clamp ring, \u00d8120 (MK-02)",
+   "Cover-slide holder, \u00d892 opening (MK-02)",
+   "Cover slide, \u00d8101.6 x 1.1 mm (\u00d84 in.)",
+   "Stage shield (MK-12)",
+   "Piston-stage bracket plate and riser (MK-15)"
+  ],
+  "clashes": [],
+  "contacts": [
+   {
+    "a": "Gantry uprights",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 5294.3,
+    "why": "brace bolted to the post"
+   },
+   {
+    "a": "Gantry uprights",
+    "b": "Gantry knee braces, front (2)",
+    "volume_mm3": 1312.0,
+    "why": "brace bolted to the post"
+   },
+   {
+    "a": "Gantry cross-beam (clamped at the head height)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 1891.4,
+    "why": "knee brace bolted under the cross-beam"
+   },
+   {
+    "a": "Gantry cross-beam, front (under the head plate's front end)",
+    "b": "Gantry knee braces, front (2)",
+    "volume_mm3": 1891.4,
+    "why": "knee brace bolted under the cross-beam"
+   },
+   {
+    "a": "Fibre bend restrictor",
+    "b": "Process fibre",
+    "volume_mm3": 563.1,
+    "why": "fibre in its bend restrictor"
+   },
+   {
+    "a": "Panel studs (4, on the floor)",
+    "b": "Stud nuts and washers in the deck's counterbores (4)",
+    "volume_mm3": 289.5,
+    "why": "nut on the stud"
+   },
+   {
+    "a": "Window retaining flange (MK-02)",
+    "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+    "volume_mm3": 205.6,
+    "why": "screws"
+   },
+   {
+    "a": "Rod gland plate, 2 O-rings (MK-07)",
+    "b": "Gland screws M5 x 25 with bonded seals (4)",
+    "volume_mm3": 1134.9,
+    "why": "screws"
+   },
+   {
+    "a": "IP68 cable glands M16 (2, back wall)",
+    "b": "Recoater M8 data and power cable",
+    "volume_mm3": 230.6,
+    "why": "cable through the gland"
+   }
+  ],
+  "beam_hits": [],
+  "beam_near_swapped": [
+   {
+    "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+    "clearance_mm": 3.65
+   },
+   {
+    "part": "Inner clamp ring, \u00d8120 (MK-02)",
+    "clearance_mm": 4.27
+   }
+  ],
+  "under_3mm": [
+   {
+    "a": "Head-plate top flange on both cross-beams (MK-09)",
+    "b": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+    "clearance_mm": 0.0
+   },
+   {
+    "a": "Piston-stage bracket plate and riser (MK-15)",
+    "b": "T-slot base and support rails",
+    "clearance_mm": 0.0
+   },
+   {
+    "a": "Piston-stage bracket plate and riser (MK-15)",
+    "b": "Zaber X-VSR20A-E01 piston stage",
+    "clearance_mm": 0.15
+   },
+   {
+    "a": "Head-plate gussets, 3 (MK-09)",
+    "b": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)",
+    "clearance_mm": 0.44
+   },
+   {
+    "a": "Piston-stage bracket plate and riser (MK-15)",
+    "b": "Bracket-plate screws to the base rails, M6 (4)",
+    "clearance_mm": 0.47
+   },
+   {
+    "a": "Scan-head flange plate (MK-09)",
+    "b": "hurrySCAN input turret (focusing lens; by eye from listing photos)",
+    "clearance_mm": 1.0
+   },
+   {
+    "a": "Inner clamp ring, \u00d8120 (MK-02)",
+    "b": "Window ring, \u00d8100 seat (MK-02)",
+    "clearance_mm": 1.91
+   },
+   {
+    "a": "Stage shield (MK-12)",
+    "b": "Carriage bracket and arm (MK-28)",
+    "clearance_mm": 2.0
+   },
+   {
+    "a": "Stage shield (MK-12)",
+    "b": "Zaber X-LSM150B-E03 recoater stage",
+    "clearance_mm": 2.59
+   },
+   {
+    "a": "Inner clamp ring, \u00d8120 (MK-02)",
+    "b": "Quarter-turn latch",
+    "clearance_mm": 2.73
+   }
+  ],
+  "seconds": 66.4
+ }
+}

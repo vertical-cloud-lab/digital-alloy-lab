@@ -1,0 +1,391 @@
+{
+ "pid": "MK-18b",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-18b.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [],
+     "name": "MK-18b",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 72,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.125,
+    "on_consignment": false
+   },
+   "size": "3.150 in x 3.150 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "deburring",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 0.6299,
+      "y": 0.6299
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 2.5197,
+      "y": 0.6299
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 0.6299,
+      "y": 2.5197
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 2.5197,
+      "y": 2.5197
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 12.5984,
+     "bbox_in": {
+      "min": {
+       "x": 0,
+       "y": 0
+      },
+      "max": {
+       "x": 3.1496,
+       "y": 3.1496
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "csk_M3_top": [
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "3.150 in x 3.150 in",
+    "bend_count": 0,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "3.150 in x 3.150 in",
+    "bend_count": 0,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "3.150 in x 3.150 in",
+    "bend_count": 0,
+    "_http": 200
+   },
+   {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "3.150 in x 3.150 in",
+    "bend_count": 0,
+    "_http": 200
+   }
+  ],
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 6061 T6",
+   "size": "80.00 mm x 80.00 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 72,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.125,
+    "on_consignment": false
+   },
+   "size": "3.150 in x 3.150 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "deburring",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 0.6299,
+      "y": 0.6299
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2756,
+      "angle_deg": 90,
+      "side": "top"
+     }
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 2.5197,
+      "y": 0.6299
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2756,
+      "angle_deg": 90,
+      "side": "top"
+     }
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 0.6299,
+      "y": 2.5197
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2756,
+      "angle_deg": 90,
+      "side": "top"
+     }
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 2.5197,
+      "y": 2.5197
+     },
+     "hole_type": "HOLE_TYPE_COUNTERSINK",
+     "countersink": {
+      "outside_diameter_in": 0.2756,
+      "angle_deg": 90,
+      "side": "top"
+     }
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 12.5984,
+     "bbox_in": {
+      "min": {
+       "x": 0,
+       "y": 0
+      },
+      "max": {
+       "x": 3.1496,
+       "y": 3.1496
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 233.86
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 188.86
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 23.86
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_2": {
+   "id": 4278499,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-18b",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 2386,
+   "qty": 2,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_2": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 247.64
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 202.64
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 37.64
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_3": {
+   "id": 4278499,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-18b",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 1882,
+   "qty": 3,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_3": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 261.39
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 216.39
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 51.39
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": [
+  "4 x csk M3 \u00d87.0 x 90\u00b0 top"
+ ]
+}
