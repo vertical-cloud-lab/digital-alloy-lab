@@ -78,5 +78,65 @@
   "volume_diff_pct": 0.1,
   "iou": 0.987,
   "iou_points_in_union": 1738
+ },
+ {
+  "part": "kf25_elbow",
+  "file": "P101225.step",
+  "ours_extents": [
+   61.88,
+   40.0,
+   61.88
+  ],
+  "vendor_extents": [
+   61.88,
+   40.0,
+   61.88
+  ],
+  "bbox_offset_max": 0.0,
+  "ours_volume": 13063.0,
+  "vendor_volume": 13062.8,
+  "volume_diff_pct": 0.0,
+  "iou": 0.993,
+  "iou_points_in_union": 1789
+ },
+ {
+  "part": "kf25_tube_ft_0.25",
+  "file": "P104210.step",
+  "ours_extents": [
+   40.0,
+   40.0,
+   398.4
+  ],
+  "vendor_extents": [
+   40.0,
+   40.0,
+   398.4
+  ],
+  "bbox_offset_max": 0.0,
+  "ours_volume": 17419.3,
+  "vendor_volume": 17336.7,
+  "volume_diff_pct": 0.5,
+  "iou": 0.993,
+  "iou_points_in_union": 586
+ },
+ {
+  "part": "iv_kf25_ft_flange_0.375",
+  "file": "P103462.step",
+  "ours_extents": [
+   40.0,
+   40.0,
+   5.1
+  ],
+  "vendor_extents": [
+   40.0,
+   40.0,
+   5.1
+  ],
+  "bbox_offset_max": 0.0,
+  "ours_volume": 4086.9,
+  "vendor_volume": 4090.9,
+  "volume_diff_pct": -0.1,
+  "iou": 0.997,
+  "iou_points_in_union": 9998
  }
 ]

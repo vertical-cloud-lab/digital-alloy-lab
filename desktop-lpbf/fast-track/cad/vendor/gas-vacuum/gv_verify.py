@@ -30,6 +30,15 @@ PAIRS = {
     "mcm_7833K76": ("mcmaster/7833K76/*.STEP", (0.0, 0.0, 0.0), None),
     "kf25_ring": ("mcmaster/4518K63/*.STEP", (0.0, 0.0, 0.0), None),
     "kf25_tee": ("mcmaster/4518K21/*.STEP", (0.0, 15.04, 0.0), None),
+    # #363 child 4: Ideal Vacuum's STEPs (their frames: the elbow's faces on the y 0 and z 0 planes; the feedthrough's
+    # face at y 0, its hub toward +y), each turned and moved into ours
+    "kf25_elbow": ("sensing/idealvac-cad/P101225.step", (41.88, 0.0, -41.88), ((1, 1, 1), 120.0)),
+    "kf25_tube_ft_0.25": ("sensing/idealvac-cad/P104210.step", (0.0, 0.0, 0.0), ((1, 0, 0), 90.0)),
+    "iv_kf25_ft_flange_0.375": ("sensing/idealvac-cad/P103462.step", (0.0, 0.0, 0.0), ((1, 0, 0), 90.0)),
+}
+BUILD = {   # keys that need arguments: the feedthrough with the STEP's tube lengths, the 3/8 in. blank alone
+    "kf25_tube_ft_0.25": lambda: GPm.kf25_blank_feedthrough(0.25, stub_out=167.4 - 19.0, stub_in=231.0).shape(),
+    "iv_kf25_ft_flange_0.375": lambda: GPm.iv_kf25_ft_flange(0.375),
 }
 
 
@@ -78,7 +87,7 @@ def main(keys=None):
         if rot:
             theirs = theirs.rotate(cq.Vector(0, 0, 0), cq.Vector(*rot[0]), rot[1])
         theirs = theirs.translate(cq.Vector(*t))
-        ours = getattr(GPm, key)().shape()
+        ours = BUILD[key]() if key in BUILD else getattr(GPm, key)().shape()
         bo, bt = ours.BoundingBox(), theirs.BoundingBox()
         vo, vt = sum(s.Volume() for s in ours.Solids()), sum(s.Volume() for s in theirs.Solids())
         j, nu = iou(ours, theirs)
@@ -92,6 +101,10 @@ def main(keys=None):
                          iou=round(j, 3), iou_points_in_union=nu))
         print(rows[-1], flush=True)
     OUT.mkdir(exist_ok=True)
+    if keys and (OUT / "verify.json").exists():         # a partial run keeps the other parts' rows, in PAIRS order
+        old = {r["part"]: r for r in json.loads((OUT / "verify.json").read_text())}
+        old.update({r["part"]: r for r in rows})
+        rows = [old[k] for k in PAIRS if k in old]
     (OUT / "verify.json").write_text(json.dumps(rows, indent=1))
     lines = ["# Our gas and vacuum parts against the vendors' STEP files", "",
              "Extents and volumes are exact; IoU is estimated from 20,000 points sampled in the union of both bounding "

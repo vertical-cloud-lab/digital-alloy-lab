@@ -188,25 +188,53 @@ def kf25_tee():
     return GP("kf25_tee", {"tee": s}, {"tee": SS}, ports, [])
 
 
-src("kf25_elbow", vendor="KF hardware class (Pfeiffer, Kurt J. Lesker, Ideal Vacuum)", pn="KF25 90 deg elbow",
-    grade="C", read="2026-12-10", url="https://www.mcmaster.com/products/kf-fittings/", price="est. $30-60",
-    dims="two KF-25 weld stubs (kf_weld_stub) at 40 mm center to face, 90 deg apart, on 1 in. tube with a rounded "
-    "corner: the class's usual short-radius size, not read from a drawing (#363's merge: it turns FT-1V's pump line "
-    "up past the laser's right end)", license="our geometry")
+src("kf25_elbow", vendor="Ideal Vacuum", pn="P101225, KF25 90 deg elbow, 304", grade="A", read="2026-12-11",
+    url="https://www.idealvac.com/files/cad/P101225.step", price="see parts.csv (E3)",
+    dims="its STEP (gv_verify.py, IoU 1.000): 41.88 center to face; 1 in. x 0.065 tube (Ø25.4, bore Ø21.95) bent "
+    "on R 42.13 about the faces' corner, the flanges straight on the bend's ends; KF25 flanges Ø40, rim 3.0, a 10 deg "
+    "back taper to the tube, the centering ring's recess Ø26.25 x 2.5 (#363: it turns FT-1V's pump line up past the "
+    "laser's right end)", license="our geometry; the STEP is fetched, not committed")
 
 
-def kf25_elbow(c=40.0):
-    """KF-25 90 deg elbow: face 'a' at z -c facing -z, face 'b' at x +c facing +x (c center to face)."""
-    k = VP.KF_REAL[25]
-    ro, ri = k["to"] / 2, k["ti"] / 2
-    sph = lambda r: cq.Workplane().sphere(r).val()                          # noqa: E731
-    # built with the branch along +y as kf25_tee's (a stub turned about y fuses into an invalid solid), then turned
-    body = fuse([cyl(ro, (0, 0, -c + 12.0), (0, 0, 1), c - 12.0), cyl(ro, (0, 0, 0), (0, 1, 0), c - 12.0), sph(ro)])
-    fl = [VP.kf_weld_stub(25, 12.7).rotate(V(0, 0, 0), V(1, 0, 0), 180).translate(V(0, 0, -c)),
-          VP.kf_weld_stub(25, 12.7).rotate(V(0, 0, 0), V(1, 0, 0), -90).translate(V(0, c, 0))]
-    s = fuse([body] + fl)
-    s = s.cut(fuse([cyl(ri, (0, 0, -c - 1), (0, 0, 1), c + 1), cyl(ri, (0, 0, 0), (0, 1, 0), c + 1), sph(ri)]))
-    s = s.rotate(V(0, 0, 0), V(0, 0, 1), -90)                               # the branch +y -> +x
+IV_KF25 = dict(fo=40.0, rim=3.0, taper_deg=10.0, rec_d=26.25, rec_h=2.5, to=25.4, ti=21.95)   # Ideal Vacuum's KF25
+#   flange as its STEP files draw it (P101225, P103461/62, P104210): Ø40 rim 3.0 thick, a 10 deg back taper to the
+#   tube or hub, the centering ring's recess Ø26.25 x 2.5; the elbow's 1 in. tube 0.065 wall (Ø21.95 bore)
+
+
+def iv_kf25_flange(hub_r=None, k=IV_KF25):
+    """Ideal Vacuum's KF25 flange, solid: the sealing face at z 0 facing +z, the rim and back taper toward -z down to
+    hub_r (default the 1 in. tube's radius). The caller cuts the recess (iv_kf25_recess) and the bore after fusing."""
+    ro = k["fo"] / 2
+    rt = hub_r if hub_r is not None else k["to"] / 2
+    z1 = -k["rim"]
+    z2 = z1 - (ro - rt) * math.tan(math.radians(k["taper_deg"]))
+    return G.revolve([(0.0, 0.0), (ro, 0.0), (ro, z1), (rt, z2), (0.0, z2)])
+
+
+def iv_kf25_recess(p=(0, 0, 0), d=(0, 0, 1), k=IV_KF25):
+    """The centering ring's recess in a KF25 face at p facing d, to cut."""
+    p, d = np.array(p, float), np.array(d, float)
+    return cyl(k["rec_d"] / 2, tuple(p - d * k["rec_h"]), tuple(d), k["rec_h"] + 1.0)
+
+
+IV_ELBOW = dict(pn="P101225", c=41.88, R=42.13)     # center to face; the bend's centerline radius about the faces'
+#                                                     corner (the STEP's torus; 0.25 mm more than c, as drawn)
+
+
+def kf25_elbow(k=IV_ELBOW):
+    """Ideal Vacuum P101225, KF25 90 deg elbow (A: its STEP, IoU in gv_fits): face 'a' at z -c facing -z, face 'b' at
+    x +c facing +x, c 41.88 center to face. A 1 in. x 0.065 tube bent on R 42.13 about the faces' corner line, both
+    flanges straight on the bend's ends (no straight legs)."""
+    c, R, f = k["c"], k["R"], IV_KF25
+    ctr = V(c, 0, -c)
+    quad = box(c - R - f["to"], c, -f["fo"], f["fo"], -c, -c + R + f["to"])        # x < c, z > -c
+    tube_o = cq.Solid.makeTorus(R, f["to"] / 2, ctr, V(0, 1, 0)).intersect(quad)
+    fa = iv_kf25_flange().rotate(V(0, 0, 0), V(1, 0, 0), 180).translate(V(0, 0, -c))
+    fb = iv_kf25_flange().rotate(V(0, 0, 0), V(0, 1, 0), 90).translate(V(c, 0, 0))
+    s = fuse([tube_o, fa, fb])
+    bore = cq.Solid.makeTorus(R, f["ti"] / 2, ctr, V(0, 1, 0)).intersect(
+        box(c - R - f["to"], c + 1.0, -f["fo"], f["fo"], -c - 1.0, -c + R + f["to"]))
+    s = s.cut(bore).cut(iv_kf25_recess((0, 0, -c), (0, 0, -1))).cut(iv_kf25_recess((c, 0, 0), (1, 0, 0)))
     ports = {"a": Port((0, 0, -c), (0, 0, -1), "kf", 25), "b": Port((c, 0, 0), (1, 0, 0), "kf", 25)}
     return GP("kf25_elbow", {"elbow": s}, {"elbow": SS}, ports, [])
 
@@ -867,23 +895,51 @@ src("accuglass_9CK25", vendor="Accu-Glass Products", pn="9C-K25 (100016), 9-pin 
     price="in parts.csv E5", dims="drawing rev A 2014-08-18: Ø40 304 flange, 15.0 from the sealing face to the "
     "air-side end, 5.1 flange zone, Ø15.9 connector body, #4-40 locks; 5 A a pin. Only 9 pins: D-sub and 19-pin "
     "circular start at KF40", license="drawing: reproduction prohibited; our geometry only")
-src("kf25_tube_ft", vendor="Kurt J. Lesker / MDC class", pn="KF25 blank with a welded 1/4 or 1/2 in. tube (not chosen)",
-    grade="D", read="2026-12-10", url="https://www.inficon.com/media/5475/download/Datasheet_Adaptor-ISO-KF-Swagelok_en-us.pdf",
-    price="in parts.csv E5", dims="KF25 blank 40 x 12.7 with the tube welded through, 40 stubs each side (estimate); "
-    "INFICON 211-477 (KF25 to 1/4 in. Swagelok, A 37) is the outside-only alternative", license="no CAD")
+src("kf25_tube_ft", vendor="Ideal Vacuum", pn="P104210 (1/4 in. tube feedthrough on KF25); P103462 (KF25 blank bored "
+    "for 3/8 in. tube) with a 3/8 x 0.035 in. 304 tube welded through", grade="A", read="2026-12-11",
+    url="https://www.idealvac.com/files/cad/P104210.step", price="see parts.csv (E3)",
+    dims="1/4 in. (argon, A): P104210's STEP section "
+    "(gv_verify.py; the STEP bores the tube Ø4.6, the 0.035 in. wall gives Ø4.57), IoU 0.995 against it with the tube "
+    "at its 231 and 167.4 mm: KF25 face Ø40, rim 2.79 then a R0.5 round and a 15 deg back taper to a Ø25.4 hub 19.0 from the "
+    "face with a 1 x 45 deg chamfer; the centering ring's recess an annulus Ø19.75-26.25 x 2.5; a weld relief groove "
+    "Ø7.95-14.5 x 1.0 round the tube at the face; 1/4 x 0.035 in. 304 tube (Ø6.35, bore Ø4.6) welded through, cut "
+    "to length. 3/8 in. (exhaust, B): P103462's STEP (Ø40 x 5.1 blank, recess Ø26.25 x 2.5, rim 3.18 then a 15 deg "
+    "taper to Ø25.6 at the back, bore Ø9.65), IoU 0.999 for the blank alone, and a 3/8 x 0.035 in. 304 tube through "
+    "the bore, fillet-welded on the air side (our weldment: Ideal Vacuum stocks single tube feedthroughs in 1/4 in. "
+    "only)", license="our geometry; the STEPs are fetched, not committed")
+
+IV_FT = {0.25: dict(pn="P104210", hub=19.0, bore=None), 0.375: dict(pn="P103462", hub=5.1, bore=9.65)}
 
 
-def kf25_blank_feedthrough(tube=0.25, stub_out=40.0, stub_in=40.0):
-    """Frame: the KF25 sealing face at z 0 facing -z (onto the port's flange), the air side toward +z: the tube welded
-    through ('air' at z 12.7 + stub_out facing +z, 'vac' at z -stub_in facing -z)."""
-    k = VP.kf_weld_stub(25, 12.7).rotate(V(0, 0, 0), V(1, 0, 0), 180)
-    k = k.fuse(cyl(13.0, (0, 0, 0.5), (0, 0, 1), 12.2))                       # blanked
-    od = {0.25: 6.35, 0.375: 9.525, 0.5: 12.7}[tube]
-    t = cyl(od / 2, (0, 0, -stub_in), (0, 0, 1), stub_in + 12.7 + stub_out).cut(
-        cyl(od / 2 - 0.89, (0, 0, -stub_in - 1), (0, 0, 1), stub_in + stub_out + 15.0))
-    return GP(f"kf25_tube_ft_{tube:g}", {"flange": k.fuse(t)}, {"flange": SS},
+def iv_kf25_ft_flange(tube):
+    """The feedthrough's flange alone, solid with its tube hole (z: the face at 0 facing -z, the air side +z)."""
+    od = {0.25: 6.35, 0.375: 9.525}[tube]
+    if tube == 0.25:                                   # P104210 (its STEP, x = 0 section)
+        rt = od / 2
+        prof = [(rt, 0.0), (3.975, 0.0), (3.975, 1.0), (7.25, 1.0), (7.25, 0.0), (9.875, 0.0), (9.875, 2.5),
+                (13.125, 2.5), (13.125, 0.0), (20.0, 0.0), (20.0, 2.79), (19.897, 3.094), (19.63, 3.27), (12.70, 5.13),
+                (12.70, 18.0), (11.70, 19.0), (rt, 19.0)]
+    else:                                              # P103462 (its STEP): the blank, bored Ø9.65
+        rb = 9.65 / 2
+        prof = [(rb, 2.5), (13.125, 2.5), (13.125, 0.0), (19.746, 0.0), (19.926, 0.074), (20.0, 0.254), (20.0, 2.59),
+                (19.843, 3.054), (19.435, 3.326), (12.816, 5.1), (rb, 5.1)]
+    return G.revolve(prof)
+
+
+def kf25_blank_feedthrough(tube=0.25, stub_out=25.0, stub_in=40.0):
+    """A tube feedthrough on KF25, the sealing face at z 0 facing -z (onto the port's flange), the air side toward +z.
+    1/4 in.: Ideal Vacuum P104210, the flange with a Ø25.4 x 19 hub; 3/8 in.: the P103462 blank, 5.1 thick, its tube
+    welded through. The tube (0.035 in. wall) runs stub_in inside the face ('vac', facing -z) and stub_out beyond the
+    hub's back ('air', facing +z)."""
+    f = IV_FT[tube]
+    od = {0.25: 6.35, 0.375: 9.525}[tube]
+    L_air = f["hub"] + stub_out
+    t = cyl(od / 2, (0, 0, -stub_in), (0, 0, 1), stub_in + L_air)
+    body = fuse([iv_kf25_ft_flange(tube), t]).cut(cyl(od / 2 - TUBE_WALL[tube], (0, 0, -stub_in - 1), (0, 0, 1),
+                                                       stub_in + L_air + 2.0))
+    return GP(f"kf25_tube_ft_{tube:g}", {"flange": body}, {"flange": SS},
               {"kf": Port((0, 0, 0), (0, 0, -1), "kf", 25),
-               "air": Port((0, 0, 12.7 + stub_out), (0, 0, 1), "tube_end", tube),
+               "air": Port((0, 0, L_air), (0, 0, 1), "tube_end", tube),
                "vac": Port((0, 0, -stub_in), (0, 0, -1), "tube_end", tube)}, [])
 
 

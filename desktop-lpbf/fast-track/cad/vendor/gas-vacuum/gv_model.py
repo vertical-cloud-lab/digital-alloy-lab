@@ -33,7 +33,7 @@ from __future__ import annotations
 
 import pathlib
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import cadquery as cq
 import numpy as np
@@ -222,6 +222,12 @@ def box_bulkheads(x0, x1, y1, t):
     bf = bulkhead(0.375, (x0, FEED["y"], FEED["z"]), (-1, 0, 0), t)
     lay.part("Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)", bf, "G3b")
     b1 = bulkhead(0.5, (x1, EXH1["y"], EXH1["z"]), (1, 0, 0), t)
+    # #363 child 4: the inside nut sits 21 mm in from the wall, under the box's 31 mm top flange, where no open-end
+    # wrench, stubby or crowfoot turns it (gv_checks, gv_probe: the wrench needs the nut 15 mm farther in, past the
+    # flange's edge at x 143.5). So it is made up on the bench on the right exhaust line's 1/2 in. tube, the union out
+    # of the wall; with the bed out the union goes in from inside, and only its locknut (outside, the body hex held
+    # with a stubby) and the reducing union's 1/2 in. nut are turned in place.
+    b1.hexes[0] = replace(b1.hexes[0], name="0.5 in. nut, inside (made up on the bench with the right exhaust line)")
     lay.part("Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)", b1, "G3b")
     b2 = bulkhead(0.5, (EXH2["x"], y1, EXH2["z"]), (0, 1, 0), t)
     lay.part("Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)", b2, "G3b")
@@ -305,6 +311,9 @@ def box_exhaust_outside(zb, b1, b2, tee=None, line1_from=None):
     zt = T_["z"]
     tee = tee_at(0.75, (T_["x"], T_["y"], zt), (0, 1, 0), (0, 0, -1))
     lay.part("Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)", tee, "G3b")
+    lay.notes.append("Assembly order (#363 child 4): the exhaust tee's three 3/4 in. nuts are made up, its body flats "
+                     "held, before the electrical cables (XY2-100, +-15 V, laser interlock, well-block heater, fan) "
+                     "are routed past it; with them in, no wrench reaches it (gv_checks.py, BEFORE_CABLES).")
     ra = stub_into(GP_.tube_reducer(0.5, 0.75), "stub", tee.ports["a"])
     lay.part("Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)", ra, "G3b")
     pa = tube_end(ra.ports["nut"])
@@ -696,7 +705,7 @@ def cube_inside(zbed, xs_r):
     zf = zbed + 4.0
     tube("Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket), FT-1V", [
         (0.0, -46.0, zf), (0.0, yA, zf), tube_end(ua.ports["small"])], 0.25, lay, "G3", check_ends=False)
-    fb = GP_.kf25_blank_feedthrough(0.375, stub_out=25.0, stub_in=xs_r - 87.2)
+    fb = GP_.kf25_blank_feedthrough(0.375, stub_out=32.6, stub_in=xs_r - 87.2)    # air end where it was (#363)
     fb = fb.at_port("kf", (xs_r, yB, zB), (-1, 0, 0))
     lay.part("FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded through (class)", fb, "E5")
     ub = on_tube_end(union_straight(0.375), "big", fb.ports["vac"])
@@ -745,7 +754,8 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     # the elbow, so neither the valve nor the bellows crosses the laser (the 4 in. nipple's line ran through its top)
     nip = face_to(GP_.kf25_nipple(76.2), "a", p1, up=(0, 0, 1))
     lay.part("FT-1V pump line: KF25 full nipple, 3 in. (class)", nip, "E3")
-    kf_joint(lay, "FT-1V pump elbow on the nipple", nip.ports["b"])
+    # #363 child 4: the clamp's wing nut toward the front; up, it sat under the valve's clamp and no hand reached it
+    kf_joint(lay, "FT-1V pump elbow on the nipple", nip.ports["b"], wing=(0, -1, 0))
     el = face_to(GP_.kf25_elbow(), "a", nip.ports["b"], up=(0, 0, 1))
     lay.part("FT-1V pump line: KF25 90 deg elbow, turning up (class)", el, "E3")
     kf_joint(lay, "FT-1V pump valve on the elbow", el.ports["b"], wing=(0, 1, 0))

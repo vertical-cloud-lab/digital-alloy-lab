@@ -24,11 +24,18 @@ driven clear, as when the lines are made up. Turned by hand: a KF clamp's wing n
 from it along its wings (finger and thumb), and a quarter-turn valve's lever, with a 25 mm ball for the hand 20 mm in
 from its end, must swing 90 degrees one way. A backup wrench, holding a body while its nut turns, needs one free
 position, not a swing.
+
+A nut neither wrench can swing on is tried with an open crowfoot of its size on a 3/8 in. drive (no extension, 3 in.
+or 6 in.) and a ratchet, gv_probe.py's set with #361's sizes (CROWFOOT): it has to turn the nut 60 degrees, the
+crowfoot touching only the nut's own part. Two assembly-order rules (#363, child 4): a hex whose name says it is made
+up on the bench counts as bench; the parts in BEFORE_CABLES are made up before the electrical cables (ft_electrical's
+routes) are laid past them, so for them the cables aren't obstacles.
 """
 from __future__ import annotations
 
 import json
 import math
+from fractions import Fraction
 import pathlib
 import sys
 import time
@@ -49,6 +56,9 @@ OPENED = ("Box door (the lid)", "Poured-in-place door gasket", "Cube front plate
           "Hopper", "Carriage bracket and arm", "Vibration motor", "X-LSM carriage")              # and the recoater driven clear
 BENCH = {"breather", "hex_nipple", "cb75", "mcm_7833K76"}       # NPT, or set before the part goes on (and male connectors'
 #                                                                 body hexes): made up on the bench
+BEFORE_CABLES = ("Exhaust tee, 3/4 in. union tee",)              # #363 child 4: made up before the cables are routed past
+CROWFOOT = dict(reach=30.0, head=32.0)    # the crowfoot's drive from the hex's axis and the ratchet head's Ø, mm (#361's
+#                                           gv_probe what-if; a 7/8 in. crowfoot and a compact 3/8 in. ratchet, not measured)
 
 
 def role(gp_key, h):
@@ -56,7 +66,7 @@ def role(gp_key, h):
         return "by hand"
     if "backup" in h.name:
         return "backup"
-    if gp_key in BENCH or (gp_key.startswith("male_connector") and h.name == "body hex"):
+    if "on the bench" in h.name or gp_key in BENCH or (gp_key.startswith("male_connector") and h.name == "body hex"):
         return "bench"
     return "nut"
 
@@ -265,26 +275,63 @@ def hand_hex(scene, h, own):
     return ("by hand" if not hs else "BLOCKED"), dict(blockers=hs)
 
 
+def crowfoot_hex(scene, h, own):
+    """gv_probe.py's crowfoot set (CROWFOOT's sizes) on a nut: the first extension and handle angle that turn it 60
+    degrees, as text, or None. The crowfoot may touch the nut's own part; the extension, ratchet and fist may not."""
+    import gv_probe as P
+    P.TOOL.update(CROWFOOT)
+    a = np.array(h.a, float) / np.linalg.norm(h.a)
+    c = np.array(h.c, float)
+    t = max(min(0.3 * h.af + 2.5, h.h - 1.0), 2.0)
+    e1 = _perp(a)
+    cand = scene.near(c, 450.0, own)
+    cand_all = scene.near(c, 450.0, lambda nm: False)
+    me = sys.modules[__name__]
+    for ext in P.EXT_MM:
+        for psi in range(0, 360, 30):
+            jaw, drv = P._crowfoot(me, h.af, t, ext, float(psi))
+            free = [not (Scene.hits(jaw, _frame(a, math.radians(i * STEP_DEG), e1), c, cand)
+                         or Scene.hits(drv, _frame(a, math.radians(i * STEP_DEG), e1), c, cand_all)) for i in range(72)]
+            if any(all(free[(i + j) % 72] for j in range(13)) for i in range(72)):
+                return (f"{Fraction(round(h.af / 25.4 * 16), 16)} in. crowfoot, 3/8 in. drive, "
+                        + (f"{ext / 25.4:.0f} in. extension" if ext else "no extension") + f", handle at {psi} deg")
+    return None
+
+
+def _cable_names():
+    fe = sys.modules.get("ft_electrical")
+    return {c["name"] for st in getattr(fe, "LAST", {}).values() for c in st.get("cables", [])} if fe else set()
+
+
 def wrench_check(parts, layouts):
     scene = Scene(parts)
+    cables = _cable_names()
     rows = []
     for lay in layouts:
         for label, gp in lay.gps:
-            def own(nm, label=label):
-                return nm == label or nm.startswith(label + ": ")
+            pre = label.startswith(BEFORE_CABLES)
+
+            def own(nm, label=label, pre=pre):
+                return nm == label or nm.startswith(label + ": ") or (pre and nm in cables)
             for h in gp.hexes:
+                note = "made up before the cables are routed past it" if pre else "-"
                 if h.af > 0:                         # a backup wrench holds still: one free position is enough
-                    status, det = wrench_hex(scene, h, own, 0.0 if role(gp.key, h) == "backup" else SWING_DEG)
-                    rows.append(dict(part=label, hex=h.name, role=role(gp.key, h), af_mm=round(h.af, 2), status=status,
+                    rl = role(gp.key, h)
+                    status, det = wrench_hex(scene, h, own, 0.0 if rl == "backup" else SWING_DEG)
+                    if status == "BLOCKED" and rl == "nut":
+                        cf = crowfoot_hex(scene, h, own)
+                        if cf:
+                            status, note = "crowfoot", cf
+                    rows.append(dict(part=label, hex=h.name, role=rl, af_mm=round(h.af, 2), status=status,
                                      combination_free_deg=det["combination"]["free_starts"] * STEP_DEG,
                                      stubby_free_deg=det["stubby"]["free_starts"] * STEP_DEG,
-                                     blockers=", ".join(det["stubby"]["blockers"] if status == "BLOCKED"
-                                                        else det["combination"]["blockers"][:2]) or "-"))
+                                     blockers=", ".join(det["stubby"]["blockers"] if status in ("BLOCKED", "crowfoot")
+                                                        else det["combination"]["blockers"][:2]) or "-", note=note))
                 elif h.ref is not None:
                     status, det = hand_hex(scene, h, own)
                     bl = sorted({b for v in det.values() for b in v}) if status == "BLOCKED" else []
                     rows.append(dict(part=label, hex=h.name, role="by hand", af_mm="-", status=status, combination_free_deg="-",
-                                     stubby_free_deg="-", blockers=", ".join(bl[:3]) or "-"))
+                                     stubby_free_deg="-", blockers=", ".join(bl[:3]) or "-", note=note))
     return rows
 
 
@@ -297,7 +344,7 @@ def check(parts, layouts):
     summ = dict(routes=len(bends), routes_failing=sum(not b["ok"] for b in bends),
                 fitting_ends=sum(1 for b in bends for e in b["ends"] if e["need_mm"]),
                 nuts=n("nut"), nuts_combination=n("nut", "combination wrench"), nuts_stubby_only=n("nut", "stubby only"),
-                nuts_blocked=n("nut", "BLOCKED"), backups=n("backup"), backups_blocked=n("backup", "BLOCKED"),
+                nuts_crowfoot=n("nut", "crowfoot"), nuts_blocked=n("nut", "BLOCKED"), backups=n("backup"), backups_blocked=n("backup", "BLOCKED"),
                 bench=n("bench"), bench_blocked_in_place=n("bench", "BLOCKED"), by_hand=n("by hand"),
                 by_hand_blocked=n("by hand", "BLOCKED"), seconds=round(time.time() - t0))
     return dict(summary=summ, bends=bends, wrench=wr)
@@ -324,16 +371,20 @@ def md_section(res, head="## 9. Gas and vacuum lines: bend radius and wrench cle
           "(combination 12 af + 20 mm, stubby 6 af + 40 mm, a fist on the handle) through a 30-degree swing in 72 "
           "directions, with the box's lid or the cube's door open; wing nuts and the valve lever with a hand. Roles: "
           "a *nut* is turned in place (tube nuts, locknuts, the cylinder connections); a *backup* holds a body while "
-          "its nut turns; *bench* hexes (NPT body hexes, breathers, the CB75, the needle valve's packing nut) are made "
-          "up before their part is mounted. Method in `vendor/gas-vacuum/gv_checks.py`.", "",
-          "| State | Routes | Failing | Fitting ends | Nuts | Combination | Stubby only | Blocked | Backups blocked | "
-          "Bench, blocked in place | By hand blocked |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+          "its nut turns; *bench* hexes (NPT body hexes, breathers, the CB75, the needle valve's packing nut, and "
+          "bulkhead union 1's inside nut) are made up before their part is mounted. A nut neither wrench swings on is "
+          "tried with a crowfoot of its size on a 3/8 in. drive and a ratchet (60 degrees, 3 extensions). The exhaust "
+          "tee is made up before the electrical cables are routed past it. Method in "
+          "`vendor/gas-vacuum/gv_checks.py`.", "",
+          "| State | Routes | Failing | Fitting ends | Nuts | Combination | Stubby only | Crowfoot | Blocked | "
+          "Backups blocked | Bench, blocked in place | By hand blocked |",
+          "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for st, r in res.items():
         s = r["summary"]
         md.append(f"| {st} | {s['routes']} | {s['routes_failing']} | {s['fitting_ends']} | {s['nuts']} | "
-                  f"{s['nuts_combination']} | {s['nuts_stubby_only']} | {s['nuts_blocked']} | "
-                  f"{s['backups_blocked']} of {s['backups']} | {s['bench_blocked_in_place']} of {s['bench']} | "
-                  f"{s['by_hand_blocked']} of {s['by_hand']} |")
+                  f"{s['nuts_combination']} | {s['nuts_stubby_only']} | {s.get('nuts_crowfoot', 0)} | "
+                  f"{s['nuts_blocked']} | {s['backups_blocked']} of {s['backups']} | "
+                  f"{s['bench_blocked_in_place']} of {s['bench']} | {s['by_hand_blocked']} of {s['by_hand']} |")
     md.append("")
     for st, r in res.items():
         bad = [b for b in r["bends"] if not b["ok"]]
@@ -342,10 +393,15 @@ def md_section(res, head="## 9. Gas and vacuum lines: bend radius and wrench cle
             md += _table([dict(route=b["route"], smallest_r_mm=b["smallest_r_mm"], min_r_mm=b["min_r_mm"],
                                ends="; ".join(f"{e['straight_mm']} of {e['need_mm']} ({e['fitting']})"
                                               for e in b["ends"] if e["ok"] is False) or "-") for b in bad])
-        tight = [w for w in r["wrench"] if w["status"] in ("stubby only", "BLOCKED") and w["role"] != "bench"]
+        tight = [w for w in r["wrench"] if w["status"] in ("stubby only", "crowfoot", "BLOCKED") and w["role"] != "bench"]
         if tight:
             md += [f"**{st}: nuts, backups and hand parts a combination wrench or hand can't swing on:**", ""]
             md += _table(tight)
+        pre = [w for w in r["wrench"] if w.get("note", "-").startswith("made up before")]
+        if pre:
+            md += [f"**{st}: made up before the cables are routed past them** (status with the cables left out):", ""]
+            md += _table([dict(part=w["part"], hex=w["hex"], role=w["role"], status=w["status"],
+                               combination_free_deg=w["combination_free_deg"]) for w in pre])
     first = "FT-1" if "FT-1" in res else next(iter(res))
     md += [f"Every route in {first} (radius in mm; straight at each end against the fitting's L):", ""]
     md += _table([dict(route=b["route"], kind=b["kind"], od_mm=b["od_mm"], length_mm=b["length_mm"], bends=b["bends"],
