@@ -19,8 +19,9 @@ ours, not a source's. The links below go to ebay.com, where the same item number
    287712672728) was "ended by the seller on Sun, Dec 6 at 17:30 because the item is no longer available". The same
    unit, the seller's SKU M6860, is still on **OCO Industrial's own store**: $2,099.99, "1 in stock · ready to ship"
    (read 02:50 UTC), and on Aucto (#98518). The two pages disagree, so a person has to phone the seller to confirm it
-   before paying. No other used 300–500 W single-mode laser is listed in the US today. A new IPG is
-   "10–12 weeks ARO" ([1.2](#12-item-by-item)), so 12–15 weeks to a working part.
+   before paying. Apart from a broker's undated $14,000 listing of a 500 W unit that needs a collimator, no other used
+   300–500 W single-mode laser is listed in the US with stock shown today. A new IPG is "10–12 weeks ARO"
+   ([1.2](#12-item-by-item)), so 12–15 weeks to a working part.
 2. **Buy the used chain twice, this week.** The scan head, the f-theta lens, the RTC4 card and the trace O₂ analyzer
    each have a second live US listing that eBay expects in Provo by Dec 14–22. The 200 W YLR-200-SM-EOS in Houston
    ($2,450, seller refurbished, 30-day returns) is the laser to buy beside M6860. The second units cost about **$6,000**
@@ -34,9 +35,11 @@ ours, not a source's. The links below go to ebay.com, where the same item number
    Xometry at Expedite (International unticked), or to SendCutSend and OSH Cut for sheet. The 7 tight-tolerance pieces
    (about 40 h) and the 3 tube and Macor pieces (about 15 h) stay in the lab's shop or go to a Wasatch Front precision
    shop, and MK-24's wire EDM goes to a local EDM shop.
-5. **Schedule.** If the best listings work and the approvals land in time, the **first coupons come about 4–5 weeks**
-   after the orders go out, and the first T3 bars about 2 weeks later. If the laser fails its test, add about 1 week
-   with the backup already bought, 2–3 weeks without it, and 12–15 weeks if no used laser works.
+5. **Schedule.** If the best listings work and the approvals land in time, the **first coupons come in week 5**, about
+   5 weeks after the orders go out (the week of 2027-01-18 if they go out on 2026-12-14), and the first T3 bars in
+   weeks 6–7. If the laser fails its test, add about 1 week with the backup already bought, 2–3 weeks without it, and
+   about 3–4 months if no used laser works. If BYU's offices close over the holidays, the approval-gated steps can slip
+   by up to 2 weeks.
 6. **The other critical path is approvals, and none of them publishes a timeline.** The laser can only be tested inside
    its 30-day return window once the LSO has approved it and the 208/240 V circuit is in. Powder needs the fire code's
    additive-manufacturing permit, with a dust hazard analysis and a **UL 2011 listing or a field evaluation** (IFC 2024
@@ -90,14 +93,17 @@ US $2,499.99 ([eBay 188743591545](https://www.ebay.com/itm/188743591545), 02:43)
   1.5–3 kW recirculating chiller and a third circuit (`parts.csv` L10, not chosen and not read today).
 - **If it fails:** the Houston YLR-200-SM-EOS. Bought on day 0, it is already on the bench: about 1 week to swap and
   retest. Bought only after the failure: 2–3 weeks. At 200 W FT-1 still runs (README §3.2 cites 99 % dense AlSi10Mg at
-  200 W) but builds slower. If neither works, a new IPG at 12–15 weeks puts the first coupons in mid-March to April 2027.
+  200 W) but builds slower. If neither works, a new IPG ordered then (week 3–4) arrives 12–15 weeks later, and the first
+  coupons come around mid-April to mid-May 2027. If that risk is unacceptable, ordering the new IPG on day 0 as insurance
+  puts it on the bench by mid-March to early April 2027 whatever the used lasers do.
 
 **L2, the collimator (single point of failure: no, with M6860).** `parts.csv` names IPG P30-001277, still listed by
 Tempest Supply (Minneapolis) at US $495 or Best Offer, delivered Dec 12–14, 30-day returns
 ([eBay 287696901872](https://www.ebay.com/itm/287696901872), 02:41). It is the wrong part: a water-cooled D50 collimator
-with f = 120 mm for more than 10 kW, which would give a beam of about 15 mm on a single-mode fiber (estimate).
-**Don't buy it.** M6860's photos show its own collimator, and IPG's quote says single-mode lasers up to 400 W come with a
-5 mm affixed collimator. If the backup arrives without one, IPG's D25 f = 50 mm is quote-only, 2–6 weeks (estimate).
+with f = 120 mm for more than 10 kW
+([gophotonics.com](https://www.gophotonics.com/products/collimators/ipg-photonics/50-152-p30-001277), ~02:52), which
+would give a beam of about 15 mm on a single-mode fiber (estimate). **Don't buy it.** M6860's listing photos show the fiber ending in a collimator-type head (`parts.csv` L2's note), and
+IPG's quote says single-mode lasers up to 400 W come with a 5 mm affixed collimator; measure the beam on arrival. If the backup arrives without one, IPG's D25 f = 50 mm is quote-only, 2–6 weeks (estimate).
 
 **L3, the scan head, SCANLAB hurrySCAN 25 (single point of failure: yes, but three US listings are live).**
 
@@ -216,8 +222,8 @@ states one it is listed. Items in stock with next-day or 1–5 day shipping are 
 | S2 | Laser safety glasses (2) | Thorlabs LG1 | $217.47 | "Today". Its OD at 1070 nm sits at the edge of its band ("950 - 1070 nm OD7+", catalog snippet): the LSO should confirm the EN 207 rating for 400 W CW | 02:43 | [thorlabs.com](https://www.thorlabs.com/item/LG1) |
 | — | AlSi10Mg powder, 1–5 kg | none found with a published US price and stock | — | MSE Supplies now lists only 6061 and 7075 ("Ready to ship", from $195.95) | 02:54 | [msesupplies.com](https://www.msesupplies.com/products/mse-pro-alsi10mg-aluminum-based-metal-powder-for-additive-manufacturing-3d-printing) |
 
-Everything else checked from DigiKey (Omron, Phoenix Contact, Sensata, Crydom, the MCC 134), McMaster and Zaber's
-supply showed stock or next-day delivery. Factory lead times DigiKey shows (Omron G9SE-201 17 weeks, D4DS-K1 15 weeks,
+Everything else checked from DigiKey (Omron, Phoenix Contact, Sensata, Crydom, the MCC 134) and McMaster showed stock
+or next-day delivery, and Zaber's supply shows 1–5 days. Factory lead times DigiKey shows (Omron G9SE-201 17 weeks, D4DS-K1 15 weeks,
 Crydom D1D20 8 weeks) only bind once the distributor's stock runs out.
 
 **What this means:** order the Zaber stages before about Dec 18; buy the in-stock Ophir dump rather than wait on EKSMA;
@@ -414,9 +420,9 @@ block, the T3 plates and the Ø25 set, so the beds' critical path runs through X
 | What slips | Found in | Effect on first coupons | What to do |
 |---|---|---|---|
 | M6860 fails its check, backup on hand | week 2–3 | **+1 week** (swap, recheck, re-run the power ladder at 200 W) → weeks 6–7 | return M6860 under its RMA |
-| M6860 fails, no backup bought | week 2–3 | **+2–3 weeks** → weeks 7–9 | buy the Houston unit or the next live one |
+| M6860 fails, no backup bought | week 2–3 | **+2–3 weeks** → weeks 7–8 | buy the Houston unit or the next live one |
 | M6860 is gone when OCO is phoned | day 0 | backup becomes primary: about +1 week | buy the Houston unit, look again for a 300–400 W |
-| No used laser works | weeks 2–4 | **new IPG: 12–15 weeks** → mid-March to April 2027 | send IPG's quote to a PO on the day the second laser fails |
+| No used laser works | weeks 2–4 | **new IPG: 12–15 weeks** → first coupons around mid-April to mid-May 2027 | send IPG's quote to a PO the day the second laser fails, or on day 0 as insurance |
 | Head, RTC4, lens or analyzer fails | weeks 1–2 | +0–2 days with the double, +1–1.5 weeks without | |
 | Xometry sends the B pieces to manual review, or the lab's shop is booked | week 0–1 | up to +1–2 weeks | a Wasatch Front precision shop, or more shop hours (`fab/README.md`) |
 | The window (#29-606) has a long lead | day 0 | none if #20-159 is used first | uncoated Ø100 × 2 (2 in stock) |
@@ -544,8 +550,8 @@ Not edited in this pass; for a follow-up.
 
 - **`parts.csv` L1:** the eBay listing was ended on 2026-12-06, "because the item is no longer available". The same
   unit is still listed on OCO Industrial's own store as SKU M6860, "1 in stock".
-- **`parts.csv` L2:** IPG P30-001277 is a water-cooled D50, f = 120 mm, > 10 kW collimator, not a 5 mm one. M6860 has
-  its own 5 mm collimator, so L2 can go.
+- **`parts.csv` L2:** IPG P30-001277 is a water-cooled D50, f = 120 mm, > 10 kW collimator, not a 5 mm one. M6860
+  appears to keep its own collimator, so L2 can go once its beam is measured.
 - **`README.md` §3.2** names Thorlabs' QS20XY-Y1 as the new alternative to the scan head. It takes analog ±5 V, which
   the RTC4 can't give, and Thorlabs publishes no CW rating for its mirrors.
 - **MK-02a's seat floor:** `fab/README.md`'s round-2 table of critical tolerances says 0.01 mm and 16 RMS; `fab/out/pieces.json` and the drawing say 0.02 mm
