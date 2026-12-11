@@ -32,6 +32,8 @@ AD = "AutomationDirect: 3D models are provided for its customers' use (support.a
 EBM = "ebm-papst: copyright reserved on drawings and documents (terms and conditions, section 11)"
 IDEC = "IDEC: its site's terms of use (section 1) forbid duplicating, modifying or transmitting its materials without " \
        "IDEC's prior consent"
+DIG = "Digilent / Measurement Computing: its drawings carry 'all rights reserved' and the STEP states no license"
+DIG_HOW = "files.digilent.com answers HTTP 403 to datacenter addresses: fetch from a lab network or through a lab Pi"
 IDEC_DL = "https://www.idec.com/en-us/medias/download/"     # IDEC's media download page
 IDEC_HOW = "IDEC's download page runs in a browser (its button calls /api/downloadmedia with a session token): open " \
            "the URL in a browser, or the part's CAD tab on idec.com, and save the file"
@@ -72,6 +74,10 @@ FILES = {
                          sha256="b2d84e570275def5ffe55204a53d9179b3a97880dfebb579d078f1dcffde18ec", lic=IDEC),
     "4414F-977376.zip": dict(url="https://img.ebmpapst.com/products/datasheets/4414F-977376.zip", bytes=709758,
                              sha256="b8b9f230690e1c57dd52a3d802432cadac69caadf8c539095d7d228a1156469d", lic=EBM),
+    # Digilent (Measurement Computing): the MCC 134's STEP, read 2026-12-11. files.digilent.com refuses datacenter
+    # addresses (HTTP 403), so fetch it from a lab network (it worked through a lab Pi) or by hand.
+    "MCC_134.stp": dict(url="https://files.digilent.com/drawings/MCC_134.stp", bytes=2600066,
+                        sha256="c1f66dec974714e89d344b3bed088dc814fa2c605c672f80c5f3b1965e0149b1", lic=DIG, how=DIG_HOW),
 }
 
 _I = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
@@ -130,6 +136,13 @@ MODELS = {
                  colors=(((-12.0, 12.0, -12.0, 12.0, 9.5, 13.0), "blue"), ((-0.1, 15.0, -21.0, 21.0, -50.0, -16.0), "blue"))),
     "hw1p": dict(names=_IDEC_NAMES, file="HW1P-1Q.STEP", R=_I, t=(0.0, 0.0, 0.0), color="black",
                  colors=(((-12.0, 12.0, -12.0, 12.0, 2.5, 7.5), "red"),)),
+    # Digilent's MCC 134 (Creo assembly, 8 solids): x along the 65 edge centered, y up from the board's bottom face, z
+    # along the 56.5 edge with the terminals' edge at z 28.0 -> the HAT frame of mcc_hat.py (x + 32.5, 28.0 - z, y)
+    "mcc134": dict(file="MCC_134.stp", R=((1, 0, 0), (0, 0, -1), (0, 1, 0)), t=(32.5, 28.0, 0.0), color="pcb_blue",
+                   names=dict(pcb_blue="board", term_green="terminal blocks", black="headers", dark="posts"),
+                   colors=(((9.0, 41.0, -0.1, 7.3, -2.0, 10.2), "term_green"), ((54.9, 60.1, 35.0, 42.8, -1.1, 10.0),
+                                                                                "black"),
+                           ((7.0, 58.0, 49.0, 56.3, 0.4, 5.3), "black"), ((6.7, 43.8, 2.2, 4.8, -1.3, 8.1), "dark"))),
     # ebm-papst 4414 F: z 0 on the strut (exhaust) face, +z to the hub (inlet) face; the drawn fan has its outlet
     # (struts) at z = depth
     "fan": dict(file="4414F-977376.zip", member="4400 F 9293505444_CKB_001_-.stp", R=((1, 0, 0), (0, -1, 0), (0, 0, -1)),

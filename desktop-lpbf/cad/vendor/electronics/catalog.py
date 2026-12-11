@@ -124,11 +124,12 @@ SPEC = {
                              (22.1, 65.0), (22.1, 45.0), (-26.0, 45.0), (-26.0, 64.0), (-31.0, 64.0), (-31.0, 43.0),
                              (-40.0, 43.0), (-40.0, 7.5)],
                     relay=(-26.0, 22.1, 45.0, 84.0), lever=(17.5, 21.5, 84.0, 94.0)),
-    "pi_node": dict(pn="Raspberry Pi 5 + MCC 134 + MCC 128 on a Winford DINP07-PI01M DIN plate",
-                    carrier=(69.6, 85.85, 3.23), board_at=(7.3, -42.9), standoff=11.0,
+    # the HATs from the Pi up: (key, address-jumper rows with a shunt); MCC 128 at address 0, MCC 134 at 1 on top
+    # (MCC: the MCC 134 farthest from the Pi). The stack's heights are mcc_hat.stack_heights().
+    "pi_node": dict(pn="Raspberry Pi 5 + MCC 128 + MCC 134 on a Winford DINP07-PI01M DIN plate",
+                    carrier=(69.6, 85.85, 3.23), board_at=(7.3, -42.9),
                     pi_edge=((2.28, 18.22, 15.3), (21.75, 36.25, 18.2), (39.75, 54.25, 18.0)),
-                    hats=(("MCC 134", 12.6), ("MCC 128", 12.6)), stack=12.6, hat_term=(30.0, 8.0, 10.0),
-                    clip=(24.9, 31.25, 95.67)),
+                    hats=(("mcc128", ()), ("mcc134", (0,))), clip=(24.9, 31.25, 95.67)),
     "opto16": dict(pn="eletechsup 24DIA16_R, 16-channel opto input, RS485 Modbus, in its DIN case", case=(70.0, 88.0, 47.0),
                    terms=((-38.0, 10, 5.0), (38.0, 10, 5.0))),
     # Weidmüller MICROOPTO MOS 5VTTL/24VDC 0,1A (8937920000): 6.1 wide, 88.1 across the rail, 90.3 above its top
