@@ -103,11 +103,31 @@
    "tab_x0": 31.7
   },
   "eye_sd_px": 1.5,
-  "note": "The photo's patch is 14.3 wide against the text's 13; mon_parts draws the text's 13."
+  "note": "The photo's patch is 14.3 wide against the text's 13; mon_parts draws the text's 13. Its corners are rounded as `corners` fits them; the dome's (mon_parts' dome_r) are read by eye."
  },
  "iou_top_view": {
-  "W=13.0": 0.9193,
-  "W=14.34": 0.9464
+  "W=13.0": 0.9189,
+  "W=14.34": 0.9596
+ },
+ "corners": {
+  "tab_end": 3.5,
+  "sleeve_end": 3.0,
+  "iou": 0.9596,
+  "iou_square": 0.9464,
+  "range_tab_end": [
+   3.25,
+   3.75
+  ],
+  "range_sleeve_end": [
+   3.0,
+   3.25
+  ],
+  "tol": 0.0005,
+  "grid": [
+   0.0,
+   5.0,
+   0.25
+  ]
  },
  "plug": {
   "drawing": "FAR007/0313",
@@ -191,6 +211,20 @@
    "drawn": 11.5,
    "measured": 11.54,
    "sd": 0.29,
+   "differs": false
+  },
+  {
+   "key": "corner[0] at the tab's end",
+   "drawn": 3.5,
+   "measured": 3.5,
+   "sd": 0.25,
+   "differs": false
+  },
+  {
+   "key": "corner[1] at the sleeve's end",
+   "drawn": 3.0,
+   "measured": 3.0,
+   "sd": 0.25,
    "differs": false
   }
  ]

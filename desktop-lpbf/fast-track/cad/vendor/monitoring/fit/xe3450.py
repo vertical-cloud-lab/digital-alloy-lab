@@ -76,15 +76,41 @@ def sleeve_mask(bgr, x1, cy):
     return (lab == 1 + int(np.argmax(st[1:, 4]))) if n > 1 else m.astype(bool)
 
 
-def model_mask(shape, to_px, W, PATCH):
-    """mon_parts' patch seen from above, flat: the pad L x W, the sleeve (its diameter wide) from 1 inside the end to
-    its length past it, on the center line."""
+def outline(s0, s1, w, r0=0.0, r1=0.0, n=24):
+    """A rectangle s0..s1 x -w/2..w/2 with its corners at s0 rounded to r0 and at s1 to r1, as (s, t) points."""
+    pts = []
+    for (sc, tc, r, a0) in ((s1 - r1, -w / 2 + r1, r1, -90.0), (s1 - r1, w / 2 - r1, r1, 0.0),
+                            (s0 + r0, w / 2 - r0, r0, 90.0), (s0 + r0, -w / 2 + r0, r0, 180.0)):
+        for k in range(n + 1):
+            a = np.radians(a0 + 90.0 * k / n)
+            pts.append((sc + r * np.cos(a), tc + r * np.sin(a)))
+    return pts
+
+
+def model_mask(shape, to_px, W, PATCH, corner=None):
+    """mon_parts' patch seen from above, flat: the pad L x W (its corners rounded as PATCH["corner"]: at the tab's
+    end, at the sleeve's), the sleeve (its diameter wide) from 1 inside the end to its length past it, on the center
+    line."""
     L, (sd, sl) = PATCH["L"], PATCH["sleeve"]
+    r0, r1 = PATCH.get("corner", (0.0, 0.0)) if corner is None else corner
     m = np.zeros(shape, np.uint8)
-    for s0, s1, w in ((0.0, L, W), (L - 1.0, L + sl, sd)):
-        poly = np.array([to_px(s, t) for s, t in ((s0, -w / 2), (s1, -w / 2), (s1, w / 2), (s0, w / 2))])
+    for s0, s1, w, rr in ((0.0, L, W, (r0, r1)), (L - 1.0, L + sl, sd, (0.0, 0.0))):
+        poly = np.array([to_px(s, t) for s, t in outline(s0, s1, w, *rr)])
         cv2.fillConvexPoly(m, np.round(poly * 16).astype(np.int32), 1, cv2.LINE_8, 4)
     return m.astype(bool)
+
+
+def corners(ref, to_px, W, PATCH, tol=0.0005):
+    """The pad's corner radii at each end: the IoU of the outline against the photo's (W the photo's width), over a
+    grid; the best, and the range within tol of it at each end with the other end at its best."""
+    grid = np.arange(0.0, 5.01, 0.25)
+    iou = lambda c: float((ref & (m := model_mask(ref.shape, to_px, W, PATCH, c))).sum() / (ref | m).sum())
+    tab = np.array([[iou((a, b)) for b in grid] for a in grid])
+    i, j = np.unravel_index(np.argmax(tab), tab.shape)
+    rng = lambda row: [float(grid[k]) for k in np.nonzero(row >= tab[i, j] - tol)[0][[0, -1]]]
+    return dict(tab_end=float(grid[i]), sleeve_end=float(grid[j]), iou=round(float(tab[i, j]), 4),
+                iou_square=round(float(tab[0, 0]), 4), range_tab_end=rng(tab[:, j]), range_sleeve_end=rng(tab[i, :]),
+                tol=tol, grid=[float(grid[0]), float(grid[-1]), 0.25])
 
 
 def main():
@@ -126,6 +152,8 @@ def main():
     tab = dict(past_end=(L(x0[0] - EYE["tab_x0"]), sd(x0[0] - EYE["tab_x0"], np.hypot(EYE_SD, 1))))
     width = (L(Wpx), sd(Wpx, np.sqrt(2)))
     ref = red | slv
+    corner = corners(ref, to_px, width[0], PATCH)
+    half = lambda rg: max(0.25, (rg[1] - rg[0]) / 2)                # the grid's step at least
     res_iou = {}
     for W in (PATCH["W"], width[0]):
         m = model_mask(red.shape, to_px, W, PATCH)
@@ -142,8 +170,9 @@ def main():
                                    angle_deg=round(ang, 2)),
                   mm_per_px=(round(mm, 5), round(mm * rel, 5)), width=width, dome=dome, sleeve=sleeve, white_tab=tab,
                   eye_px=EYE, eye_sd_px=EYE_SD,
-                  note="The photo's patch is 14.3 wide against the text's 13; mon_parts draws the text's 13."),
-        iou_top_view=res_iou,
+                  note="The photo's patch is 14.3 wide against the text's 13; mon_parts draws the text's 13. Its corners "
+                       "are rounded as `corners` fits them; the dome's (mon_parts' dome_r) are read by eye."),
+        iou_top_view=res_iou, corners=corner,
         plug=dict(drawing="FAR007/0313", found_in_text="FAR007" in texts["plug"], L=20.15, W=16.60, T=8.00,
                   pin_pitch=7.90, pin_scaled=(10.1, 3.2, 0.9), drawn=PLUG),
         lead=dict(rs_quote=[quote("rs_lead", "Overall diameter"), quote("rs_lead", "1.0mm"), quote("rs_lead", "1/0.2")],
@@ -152,10 +181,13 @@ def main():
             ("W", PATCH["W"], width), ("dome[0] length", PATCH["dome"][0], dome["length"]),
             ("dome[1] width", PATCH["dome"][1], dome["width"]), ("dome_x[0]", PATCH["dome_x"][0], dome["s0"]),
             ("dome_x[1]", PATCH["dome_x"][1], dome["s1"]), ("sleeve[0] diameter", PATCH["sleeve"][0], sleeve["diameter"]),
-            ("sleeve[1] length", PATCH["sleeve"][1], sleeve["length_past_end"]))])
+            ("sleeve[1] length", PATCH["sleeve"][1], sleeve["length_past_end"]),
+            ("corner[0] at the tab's end", PATCH["corner"][0], (corner["tab_end"], half(corner["range_tab_end"]))),
+            ("corner[1] at the sleeve's end", PATCH["corner"][1], (corner["sleeve_end"], half(corner["range_sleeve_end"]))))])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1, default=lambda o: o.item() if isinstance(o, np.generic) else str(o)) + "\n")
     print(json.dumps(dict(scale=out["tc57"]["mm_per_px"], width=width, dome=dome, sleeve=sleeve, tab=tab, iou=res_iou,
+                          corners=corner,
                           lead=out["lead"]["rs_quote"], tc57=out["tc57"]["text"], drawn=out["drawn"]), indent=1,
                      default=lambda o: o.item() if isinstance(o, np.generic) else str(o)))
 

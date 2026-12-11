@@ -1086,8 +1086,10 @@ def box_air_parts(O, inward, panel_t, inside=60.0, outside=20.0):
 # PFA twin-twist (type K), 1.0 mm overall. The plug: Labfacility's miniature in-line plug IM-K-M (FAR007/0313):
 # 20.15 x 16.60 x 8.00, flat pins 7.90 apart, about 10 out (scaled). Labfacility's product page sells the same order
 # code as "30 x 15mm" with that plug (its photo shows a tapered tent molding): measure the patch on arrival.
+# The pad's corners are rounded as the photo's outline fits best (fit/xe3450.py: 3.5 at the tab's end, 3.25-3.75, and
+# 3.0 at the sleeve's, 3.0-3.25; IoU 0.946 square, 0.960 rounded); the dome's, 2.5 at both ends, are read by eye (+-1).
 PATCH = dict(L=40.0, W=13.0, H=5.0, pad=2.0, foil=0.1, dome=(19.5, 7.9), dome_x=(20.2, 39.7), sleeve=(3.1, 11.5),
-             lead=1.0, sleeve_h=2.6)
+             lead=1.0, sleeve_h=2.6, corner=(3.5, 3.0), dome_r=2.5)
 PLUG = dict(L=20.15, W=16.60, T=8.00, pin_pitch=7.90, pin=(10.1, 3.2, 0.9), cable_r=1.6)
 
 
@@ -1101,17 +1103,42 @@ def _sector(r0, r1, a0, a1, z0, z1):
     return ring.cut(hi).cut(lo)
 
 
+def _round_corners(sol, r0, r1, z_abs, ends):
+    """Rounds a ring sector's corners as seen from outside (radii r0..r1, z within +-z_abs): at each end face,
+    ends = ((angle, +1 if the sector lies above that angle else -1, radius), ...), cuts away what lies outside a
+    quarter circle in the face's tangent plane. Cut rather than filleted: OCC's fillet fails on the 0.1 foil."""
+    for ang, into, rc in ends:
+        if rc <= 0.0:
+            continue
+        for top in (1, -1):
+            # local frame: x along the tangent (-x into the sector before the mirror below), y radial, z up
+            box = cq.Solid.makeBox(rc + 1.0, r1 - r0 + 4.0, rc + 1.0, V(-1.0, r0 - 2.0, z_abs - rc))
+            cut = box.cut(cq.Solid.makeCylinder(rc, r1 - r0 + 6.0, V(rc, r0 - 3.0, z_abs - rc), V(0, 1, 0)))
+            if top < 0:
+                cut = cut.mirror("XY")
+            if into > 0:
+                cut = cut.mirror("YZ")
+            sol = sol.cut(cut.rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(ang) - 90.0))
+    return sol
+
+
 def patch_tc(r):
     """The patch on a cylinder of radius r about local z: its 40 around (centered on +x, the dome's end toward +angle),
-    its 13 along z centered on z = 0. The foil 0.1, the pad 2.0, the dome to the 5.0 overall (the dome's rounded ends
-    and the pad's corners are left square). Returns (patch, sleeve end, lead direction) in the local frame."""
+    its 13 along z centered on z = 0. The foil 0.1, the pad 2.0, the dome to the 5.0 overall; the pad's corners and the
+    dome's rounded in plan (PATCH["corner"], PATCH["dome_r"]), their edges square in section. Returns (patch, sleeve
+    end, lead direction) in the local frame."""
     L, W, H, pad, foil = PATCH["L"], PATCH["W"], PATCH["H"], PATCH["pad"], PATCH["foil"]
     dl, dw = PATCH["dome"]
     d0, d1 = PATCH["dome_x"]
+    c0, c1 = PATCH["corner"]
     a = lambda s: (s - L / 2) / r                                         # arc length from the patch's start -> angle
-    parts = [_sector(r, r + foil, a(0.0), a(L), -W / 2, W / 2),
-             _sector(r + foil - 0.01, r + foil + pad, a(0.0), a(L), -W / 2, W / 2),
-             _sector(r + foil + pad - 0.01, r + H, a(d0), a(min(d1, L - 0.2)), -dw / 2, dw / 2)]
+    pad_ends = ((a(0.0), 1, c0), (a(L), -1, c1))
+    ae = min(d1, L - 0.2)
+    parts = [_round_corners(_sector(r, r + foil, a(0.0), a(L), -W / 2, W / 2), r, r + foil, W / 2, pad_ends),
+             _round_corners(_sector(r + foil - 0.01, r + foil + pad, a(0.0), a(L), -W / 2, W / 2), r + foil - 0.01,
+                            r + foil + pad, W / 2, pad_ends),
+             _round_corners(_sector(r + foil + pad - 0.01, r + H, a(d0), a(ae), -dw / 2, dw / 2), r + foil + pad - 0.01,
+                            r + H, dw / 2, ((a(d0), 1, PATCH["dome_r"]), (a(ae), -1, PATCH["dome_r"])))]
     sd, sl = PATCH["sleeve"]
     ae = a(L - 1.0)                                                       # the sleeve starts 1 inside the dome's end
     rr = r + foil + PATCH["sleeve_h"]
