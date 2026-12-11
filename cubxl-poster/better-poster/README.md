@@ -2,9 +2,12 @@
 
 For Jarrett's ME EN 497R HIYER poster (15 Dec 2026) and TMS 2027, from Sterling's request on
 [#306](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/306): the lab's better-poster
-format, with the title on the left, a small pictograph at the bottom left, a 2 × 2 grid on the right
+format, with the title on the left, a small picture at the bottom left, a 2 × 2 grid on the right
 and a QR code; the story from 3D-printed copper alloys for Navy ships, to slow corrosion tests, to the
-CubXL; and what Jarrett did.
+CubXL as it stands (with what Jarrett readied), to what the fast test reads. Draft 4 follows Sterling's
+notes of 11 Dec on [PR 365](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/365): real
+pictures instead of drawings, a stated gap with two gray references, simulated data for good and bad
+alloys, and the footer of robot-arms' poster.
 
 ![The poster](poster.png)
 
@@ -14,7 +17,9 @@ CubXL; and what Jarrett did.
 | [`poster-tms-48x36.pdf`](poster-tms-48x36.pdf), [`.png`](poster-tms-48x36.png) | The same layout at 1:1, 48.06 × 36 in, for TMS (check TMS's board size first) |
 | [`poster.html`](poster.html) | Every word, color and position. Edit this, then run `build.py` |
 | [`build.py`](build.py) | Renders the PDFs in headless Chrome and checks them: text off the page, out of its box or into other text, any line under 21 pt on the HIYER page, fonts and images loading, and the QR code decoding back to its link |
-| [`make_images.py`](make_images.py) | Crops the animation frames and photos, and plots the potentiostat check |
+| [`make_images.py`](make_images.py) | Crops the photos (`--steps` for the top-right pictures, the DED zoom and the simulated plot only), draws the phase-fraction tile, plots the simulated polarization data and the potentiostat check |
+| [`ship/`](ship/) | The Navy ship render: `render_ship.py` builds and renders it in Blender, with the anchor points for the labels |
+| [`cubxl-ar/`](cubxl-ar/) | The CubXL photo with the parts still to come drawn in: `make_ar.py` matches a camera to the photo and overlays the planned deck |
 | [`billboard_options.py`](billboard_options.py) → [`billboard-options.png`](billboard-options.png) | Eight titles set in the column at their real size |
 | [`SOURCES.md`](SOURCES.md) | Where every number, claim and picture comes from |
 | [`edison/`](edison/) | The Edison literature check and three reviews of the drafts, with every artifact |
@@ -32,17 +37,18 @@ python build.py --tms      # poster-tms-48x36.pdf / .png
   layout. The page is laid out at 48.06 × 36 in and scaled by 5/9 onto HIYER's page. The font is
   PosterSans (Lato), and every line is at least 38 pt in the layout, which is 21.1 pt on the HIYER page
   and 31.7 pt on the 40 × 30 in board.
-- **Color:** a navy column for the Navy and copper as the one accent. Copper marks copper alloys and the
-  fast test the CubXL automates. Light copper marks the billboard's twist, the CubXL's square and the
-  question.
-- **Story:** why print copper alloys for ships → the seawater soak is the slowest step → the CubXL runs
-  the one-hour test spot after spot → what Jarrett did and what comes next. The column says it in one
-  sentence, then shows 30 days against one night and asks the open question: does the hour predict the
-  month?
+- **Color:** a navy column for the Navy and copper as the one accent. Copper marks copper alloys, the
+  fast test the CubXL automates and the parts Jarrett readied. Light copper marks the billboard's twist,
+  the alloys in the funnel and the question. In the simulated plot, sea blue marks the alloy that resists
+  seawater (checked with the dataviz skill's palette validator), and each line is labeled on the plot.
+- **Story:** why print copper alloys for ships → the seawater soak is the slowest step → the CubXL as it
+  stands, with the parts still to come drawn in, and what Jarrett readied → what the fast test reads, and
+  why that's new for printed copper alloys. The column says it in one sentence, then shows the plan as a
+  funnel (screen many alloys for an hour each, soak the best few for 30 days, Navy tests, then the ship)
+  and asks the open question: does the hour predict the month?
 - **No status stickers,** as Sterling asked on powder-doser PR 227, but no claimed results either. The
-  billboard says "could help". The CubXL card says "We're setting up". The frames are labeled as coming
-  from the 3D animation, and the night is a goal ("Goal: 1 night"). Jarrett's card says what is done, and
-  the column ends on the question.
+  billboard says "could help". The CubXL card says "We're setting up", and the parts not built yet are
+  drawn see-through. The plot says "Simulated", and the column ends on the question.
 
 ## Principles applied
 
@@ -52,7 +58,11 @@ robot-arms PR 102, and his request on #306:
 - **Message, not topic.** The billboard is one 13-word sentence, and each card's heading is a sentence.
 - **Doumont and #betterposter over the HIYER template.** Labels sit on the figures, there are no legends,
   one font and one accent color.
-- **No issue numbers or gray clutter on the poster.** The sources are in [`SOURCES.md`](SOURCES.md).
+- **No issue numbers on the poster.** The only gray text is the picture credits and the two references
+  for the gap, which Sterling asked for in brief gray text. The other sources are in [`SOURCES.md`](SOURCES.md).
+- **Real pictures where we have them** (Sterling, 11 Dec): the lab's own atomizer, calculation and CubXL
+  photo, openly licensed photos of DED and of a coupon in seawater (credited on the poster, listed in
+  the repo's `THIRD_PARTY_ASSETS.md`), and a render instead of a flat drawing of the ship.
 - **Labels at least 38 pt** in the layout. The QR code is labeled with what the reader gets.
 - **Headshots with names** (student first, PI last), both logos and the HIYER acknowledgment.
 - **About 230 words** in total.

@@ -1,0 +1,339 @@
+{
+ "_meta": {
+  "image": "cubxl-ar.jpg",
+  "size": [
+   2400,
+   1500
+  ],
+  "origin": "top-left, pixels",
+  "photo_crop": {
+   "x0": 0,
+   "y0": 480,
+   "w": 3920,
+   "h": 2450,
+   "scale": 0.612245
+  },
+  "camera": {
+   "f_px_photo": 2968.1,
+   "slots_used": 68,
+   "reprojection_rms_px_photo": 1.78,
+   "reprojection_max_px_photo": 3.62,
+   "reprojection_rms_px_out": 1.09,
+   "camera_position_mm_cubos": [
+    34.4,
+    -594.8,
+    330.1
+   ]
+  }
+ },
+ "coupon_tray": {
+  "ghost": true,
+  "pt": [
+   1680.9,
+   892.9
+  ],
+  "bbox": [
+   1661.6,
+   868.8,
+   1757.1,
+   950.8
+  ],
+  "spots": {
+   "S1": {
+    "pt": [
+     1603.7,
+     872.7
+    ],
+    "visible": false
+   },
+   "S2": {
+    "pt": [
+     1656.1,
+     872.9
+    ],
+    "visible": false
+   },
+   "S3": {
+    "pt": [
+     1708.5,
+     873.1
+    ],
+    "visible": true
+   },
+   "S4": {
+    "pt": [
+     1761.1,
+     873.4
+    ],
+    "visible": true
+   }
+  },
+  "what": "coupon tray: four stations S1-S4, each a specimen under a well lid (the spot); S4 a PTFE blank"
+ },
+ "electrode_cap": {
+  "ghost": true,
+  "pt": [
+   1950.4,
+   622.0
+  ],
+  "bbox": [
+   1921.2,
+   599.4,
+   1981.8,
+   642.2
+  ],
+  "what": "electrode cap (Ag/AgCl reference + Pt coil), carried on the head's electromagnet"
+ },
+ "tube_rack": {
+  "ghost": true,
+  "pt": [
+   1777.2,
+   1089.2
+  ],
+  "bbox": [
+   1644.5,
+   1034.1,
+   1922.4,
+   1149.8
+  ],
+  "what": "tube rack, 2 x 8 open 0.5 mL tubes for the used seawater"
+ },
+ "tip_rack": {
+  "ghost": true,
+  "pt": [
+   1822.7,
+   914.9
+  ],
+  "bbox": [
+   1754.1,
+   823.5,
+   1901.0,
+   1034.7
+  ],
+  "what": "second tip rack, 30 x 20 uL tips (next to Ben's rack 1)"
+ },
+ "stock_holder": {
+  "ghost": true,
+  "pt": [
+   2036.3,
+   1097.1
+  ],
+  "bbox": [
+   1804.9,
+   819.2,
+   2126.3,
+   1164.5
+  ],
+  "what": "Ben's 9-position 20 mL vial holder for the stocks"
+ },
+ "vial:spare": {
+  "ghost": true,
+  "pt": [
+   2063.9,
+   1030.0
+  ],
+  "bbox": [
+   2021.6,
+   950.2,
+   2111.6,
+   1157.8
+  ],
+  "what": "spare stock vial"
+ },
+ "vial:1 M HNO3": {
+  "ghost": true,
+  "pt": [
+   2014.3,
+   955.1
+  ],
+  "bbox": [
+   1988.0,
+   917.8,
+   2073.1,
+   1033.5
+  ],
+  "what": "1 M HNO3 stock vial"
+ },
+ "seawater_vial": {
+  "ghost": true,
+  "pt": [
+   1984.9,
+   915.3
+  ],
+  "bbox": [
+   1961.6,
+   888.4,
+   2037.6,
+   995.5
+  ],
+  "what": "seawater (ASW) stock vial with a magnetic cap"
+ },
+ "vial:ASW + 10 mg/L S": {
+  "ghost": true,
+  "pt": [
+   1959.2,
+   879.8
+  ],
+  "bbox": [
+   1933.5,
+   861.4,
+   2005.7,
+   921.4
+  ],
+  "what": "ASW + 10 mg/L S stock vial"
+ },
+ "vial:ASW + 0.1 mg/L S": {
+  "ghost": true,
+  "pt": [
+   1931.6,
+   853.5
+  ],
+  "bbox": [
+   1907.8,
+   836.3,
+   1976.3,
+   892.7
+  ],
+  "what": "ASW + 0.1 mg/L S stock vial"
+ },
+ "vial:DI water": {
+  "ghost": true,
+  "pt": [
+   1905.9,
+   829.0
+  ],
+  "bbox": [
+   1883.3,
+   813.1,
+   1949.4,
+   866.3
+  ],
+  "what": "DI water stock vial"
+ },
+ "rinse_cups": {
+  "ghost": true,
+  "pt": [
+   1343.0,
+   882.3
+  ],
+  "bbox": [
+   1247.8,
+   830.2,
+   1440.6,
+   952.0
+  ],
+  "what": "rinse and park cups (the electrode cap parks in one)"
+ },
+ "e_stop": {
+  "ghost": false,
+  "what": "red E-stop button on the Genmitsu controller box",
+  "pt": [
+   415.1,
+   949.0
+  ],
+  "bbox": [
+   386.9,
+   924.5,
+   443.3,
+   974.7
+  ]
+ },
+ "controller": {
+  "ghost": false,
+  "what": "Genmitsu controller box (Resume, Pause, Reset, E-stop)",
+  "pt": [
+   257.1,
+   979.6
+  ],
+  "bbox": [
+   0.0,
+   792.9,
+   554.1,
+   1193.9
+  ]
+ },
+ "vial_caps": {
+  "ghost": false,
+  "what": "magnetic vial caps on 20 mL vials (two black, one white)",
+  "pt": [
+   1621.2,
+   921.4
+  ],
+  "bbox": [
+   1567.3,
+   838.8,
+   1674.5,
+   976.5
+  ]
+ },
+ "head": {
+  "ghost": false,
+  "what": "tool head: controller boards on the tool plate, Z carriage, electromagnet",
+  "pt": [
+   1793.9,
+   232.7
+  ],
+  "bbox": [
+   1591.8,
+   39.8,
+   2014.3,
+   618.4
+  ]
+ },
+ "electromagnet": {
+  "ghost": false,
+  "what": "the capper's electromagnet (it lifts the caps)",
+  "pt": [
+   1951.8,
+   551.0
+  ],
+  "bbox": [
+   1922.4,
+   495.9,
+   1980.6,
+   606.1
+  ]
+ },
+ "pipette": {
+  "ghost": false,
+  "what": "white body with the pink tip, right of the head",
+  "pt": [
+   2078.6,
+   318.4
+  ],
+  "bbox": [
+   2014.3,
+   82.7,
+   2145.9,
+   652.0
+  ]
+ },
+ "deck": {
+  "ghost": false,
+  "what": "clear slotted deck",
+  "pt": [
+   1151.0,
+   1028.6
+  ],
+  "bbox": [
+   832.7,
+   771.4,
+   2130.6,
+   1187.8
+  ]
+ },
+ "tip_rack_1": {
+  "ghost": false,
+  "what": "Ben's tip rack 1, on the deck now (empty)",
+  "pt": [
+   1904.1,
+   955.1
+  ],
+  "bbox": [
+   1815.3,
+   808.2,
+   1986.7,
+   1099.0
+  ]
+ }
+}

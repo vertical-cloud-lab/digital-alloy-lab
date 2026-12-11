@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   The CubXL corrosion poster in the lab's #betterposter layout (digital-alloy-lab#306): billboard
-  column on the left with a small pictograph at its foot, 2 x 2 panels on the right, people strip
+  column on the left with a small funnel at its foot, 2 x 2 panels on the right, people strip
   at the bottom. Built from robot-arms PR 102's poster (the newest HIYER build, f33242e), which
   reuses powder-doser PR 227's settled layout.
 
@@ -12,12 +12,13 @@
     on a 48 x 36 in TMS poster        as written       (`python build.py --tms`)
   Nothing is smaller than 38 pt here: HIYER asks for text of about 21 pt or larger on its page
   (37.8 pt here), and build.py fails on anything under it.
-  Where every word, number and picture comes from: SOURCES.md (the poster carries no references).
+  Where every word, number and picture comes from: SOURCES.md (the poster carries only two short
+  references, in gray).
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Automated corrosion screening could help get <span class="nw">3D-printed</span> copper alloys onto Navy ships sooner</title>
+<title>Automated corrosion screening could help get 3D-printed copper alloys onto Navy ships sooner</title>
 <style>
 @page { size: 26.7in 20in; margin: 0; }
 /* PosterSans is Lato 2.015, renamed as its licence asks (fonts/OFL-PosterSans.txt): the same files
@@ -91,6 +92,24 @@ img { display: block; }
 .did b { font-weight: 700; }
 .ref { font-size: 38pt; line-height: 1.2; color: #6b6b6b; }
 .ref i { font-style: italic; }
+
+/* ---------- labeled pictures: the ship render (top left) and the CubXL photo (bottom left) ----------
+   Tags and leader lines sit inside the figure, so build.py lets them lie on its own picture. */
+.labeled { overflow: visible; }
+.labeled > img.base { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+.labeled > img.photo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0.1in; }
+.labeled > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.tag { position: absolute; font-size: 38pt; line-height: 1.15; white-space: nowrap; }
+.tag b { font-weight: 700; }
+.tag.box { background: rgba(255,255,255,0.92); padding: 0.02in 0.14in 0.07in; border-radius: 0.08in; }
+.tag.jr { border: 0.05in solid var(--copper); }
+.tag.jr b { color: var(--copper); }
+.tag.next { border: 0.05in dashed #2a8fb0; }
+.tag.cr { color: #6b6b6b; }
+
+.labeled > img.inset { position: absolute; border: 0.06in solid var(--copper); border-radius: 0.06in; object-fit: cover; }
+.ghost-key { display: inline-block; width: 0.9in; height: 0.42in; margin-right: 0.2in; vertical-align: -0.04in;
+             border: 0.05in dashed #2a8fb0; background: rgba(170,230,245,0.55); border-radius: 0.05in; }
 
 /* the zoom on the propeller: a real photo of directed energy deposition */
 .zoom { border-radius: 50%; overflow: hidden; border: 0.06in solid #555; background: #222; }
@@ -226,16 +245,34 @@ img { display: block; }
 </div>
 <p class="credit" style="left:33.75in;top:13.85in;width:12.5in">Photos: Firstcomer (CC BY-SA 4.0); Sarfraz et al.,<br><i>Materials</i> 2024 (CC BY 4.0)</p>
 
-<!-- ===================== BOTTOM LEFT: THE CUBXL RUNS IT ===================== -->
-<div class="hd" style="left:19.15in;top:15.95in;width:13.3in"><span>We’re setting up the CubXL to run</span><br><b>the one-hour test by itself,</b><br><span class="q">spot after spot, through the night</span></div>
+<!-- ===================== BOTTOM LEFT: THE CUBXL AS IT STANDS ===================== -->
+<!-- Sterling, 11 Dec: a real photo of the CubXL as it is, labeled, with the parts not added yet drawn
+     in see-through, and the potentiostat so Jarrett can point to it. cubxl-ar/ (make_ar.py): Ben's
+     22 Sep photo, the planned parts rendered from a camera matched to it (1.1 px error). Positions of
+     the tags: cubxl-ar/anchors.json at 12.9 in / 2400 px. Jarrett's three parts are copper; the
+     potentiostat inset is the deck camera's frame of its case top (byu-vcl PR 291). SOURCES.md -->
+<div class="hd" style="left:19.15in;top:15.95in;width:13.3in"><span>We’re setting up the CubXL to run</span><br><b>the one-hour test by itself;</b><br><span class="q">Jarrett readied the parts in copper</span></div>
 <div class="card" style="left:19.15in;top:18.85in;width:13.3in;height:10.6in"></div>
-<!-- frames from the CubXL copper-spot animation (make_images.py) -->
-<figure class="shot" style="left:19.5in;top:19.2in;width:6.15in;height:4.55in"><img src="images/spot-1-fill.jpg" alt="The CubXL's pipette filling a small well on a copper specimen with seawater"><span class="label"><span class="n">1</span>Fill with seawater</span></figure>
-<figure class="shot" style="left:25.95in;top:19.2in;width:6.15in;height:4.55in"><img src="images/spot-2-cap.jpg" alt="The electromagnet setting the electrode cap over the well"><span class="label"><span class="n">2</span>Cap it, measure 1 h</span></figure>
-<figure class="shot" style="left:19.5in;top:23.95in;width:6.15in;height:4.55in"><img src="images/spot-3-sample.jpg" alt="The pipette moving the used seawater into a tube for chemical analysis"><span class="label"><span class="n">3</span>Save the liquid</span></figure>
-<figure class="shot" style="left:25.95in;top:23.95in;width:6.15in;height:4.55in"><img src="images/spot-4-photo.jpg" alt="The head camera photographing the tested spot"><span class="label"><span class="n">4</span>Photograph the spot</span></figure>
+<figure class="labeled" style="left:19.35in;top:19.05in;width:12.9in;height:9.0in;overflow:hidden;border-radius:0.1in">
+  <img src="cubxl-ar/cubxl-ar.jpg" alt="Photo of the CubXL on a bench: a gantry robot over a clear slotted deck, its controller box with a red E-stop at the left; see-through shapes on the deck show the specimens, tips, tubes and seawater vials still to be added, and an electrode cap under the robot's head" style="position:absolute;left:-0.75in;top:0;width:14.4in;height:9.0in">
+  <img class="inset" src="cubxl-ar/potentiostat.jpg" alt="The borrowed potentiostat from above: a beige case with its colored clip leads" style="left:0.15in;top:0.15in;width:3.3in;height:2.4in">
+  <svg viewBox="0 0 12.9 9.0" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#fff" stroke-width="0.14">
+        <path d="M1.74 4.92 V5.5"/><path d="M9.02 7.17 V5.62"/><path d="M8.5 4.5 L9.5 5.2"/><path d="M9.16 3.76 H10.78"/>
+      </g>
+      <g stroke="var(--copper)" stroke-width="0.06"><path d="M1.74 4.92 V5.5"/><path d="M9.02 7.17 V5.62"/></g>
+      <g stroke="#1f7fa0" stroke-width="0.06"><path d="M8.5 4.5 L9.5 5.2"/><path d="M9.16 3.76 H10.78"/></g>
+    </g>
+  </svg>
+  <span class="tag box jr" style="left:3.62in;top:0.15in"><b>Potentiostat</b></span>
+  <span class="tag box jr" style="left:0.15in;top:3.52in"><b>E-stop</b>:<br>4 of 4 stops</span>
+  <span class="tag box jr" style="left:7.6in;top:7.17in"><b>Cap seals</b></span>
+  <span class="tag box next" style="left:5.6in;top:3.42in">Electrode cap</span>
+  <span class="tag box next" style="left:5.6in;top:4.16in">Specimens</span>
+</figure>
+<p class="did" style="left:19.5in;top:28.3in;width:12.6in"><span class="ghost-key"></span>See-through: what we add next</p>
 
-<p class="lab" style="left:19.5in;top:28.6in;width:12.6in;color:#5f5f5f">Frames from our 3D animation of the plan</p>
 <!-- ===================== BOTTOM RIGHT: WHAT THE TEST READS ===================== -->
 <!-- Sterling, 11 Dec: explain what the electrochemical result tells us, with simulated data for a
      good and a bad alloy. LPR: a +/-10 mV nudge around the open-circuit potential; the slope is
