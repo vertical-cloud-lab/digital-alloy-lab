@@ -39,13 +39,14 @@ runner under xvfb, PyVista 0.49.2, VTK 9.6.2):
       4 x 4 matrix) 1.000; plate's +x half cut away (section) 0.500
     from behind (B) 1.000; from the side (C) 0.412; half below the frame's edge: in frame 0.561 (its top face shows too)
     points on the box's front face: 0.00 from A, 1.00 from E; on its back face, from E: 0.00 (the box's own far side);
-      the front face as a sub-mesh: 0.000 from A, 1.000 from E
-    score_cameras (active = box, mates = [plate], the front-face points, prev = A): A 0.300, B 0.655, C 0.416 (none
+      the front face as a sub-mesh: 0.000 from A, 1.000 from E; the front-face points seen edge-on from just behind
+      it (G): 0.40 by depth alone, 0.00 with their normals (1.00 from E with them)
+    score_cameras (active = box, mates = [plate], the front-face points, prev = A): A 0.300, B 0.615, C 0.416 (none
       of the three ok: the points are hidden), E 0.866: best E
     smooth_path(A, B, 7): turn 0, 9, 34, 67, 101, 125, 134 deg; distance 850, 854, 863, 876, 889, 899, 902 mm;
       frames_for(A, B) 409 (13.6 s at 30 fps)
-    timings: window 0.44 s; one ID render 1.0 ms; visible_fraction 1.7 ms; occluders 3.4 ms; feature points 4.0 ms,
-      sub-mesh 3.4 ms; score_cameras, 4 candidates 19 ms; 75 renders, 0.5 s in all
+    timings: window 0.41 s; one ID render 0.9 ms; visible_fraction 1.8 ms; occluders 3.4 ms; feature points 2.3 ms,
+      sub-mesh 7.6 ms; score_cameras, 4 candidates 15 ms; 76 renders, 0.5 s in all
 At the video's scale (a scratch scene of 500 meshes, 2.66 M triangles): the first render, uploading them, 0.76 s; a
 full-scene ID render 169 ms; visible_fraction 155 ms; occluders 304 ms; score_cameras with 16 candidates and three
 parts 2.5 s. The full-scene render dominates, so score_cameras draws it once per candidate for every part measured.
@@ -426,22 +427,25 @@ def _is_points(f):
     return a.ndim == 2 and a.shape[1] == 3 or a.shape == (3,)
 
 
-def feature_visible_fraction(meshes, i, feature, camera, size=SIZE, see_through=(), xforms=None, tol=1.0, slack=1,
-                             detail=False):
+def feature_visible_fraction(meshes, i, feature, camera, size=SIZE, see_through=(), xforms=None, tol=1.0, slack=0,
+                             normals=None, min_angle=10.0, detail=False):
     """Visible fraction of a mating feature on part i: a sub-mesh (PolyData or (V, F)) lying on i's surface, or points
     (n, 3) on it, in part i's own frame (moved by xforms[i] with the part).
 
     Sub-mesh: its pixels drawn alone whose depth is within tol of the scene's depth there (anything nearer hides it,
     part i's own far side included), times its share inside the frame. Points: projected and tested against the
-    scene's depth buffer, visible if in the frame and no pixel within `slack` of theirs has something nearer than
-    tol (mm, plus two pixels' footprint at that depth). detail=True returns a dict (and, for points, which ones)."""
+    scene's depth buffer: visible if in the frame and nothing at their pixel is nearer than tol (mm, plus two pixels'
+    footprint at that depth), or, with slack > 0, if a pixel within `slack` shows their own surface (depth within
+    tol). A face seen edge-on or from behind sits within a pixel of the silhouette, where the depth test can't tell:
+    pass `normals` (outward, one per point) to count only points whose surface faces the camera by at least
+    `min_angle` degrees. detail=True returns a dict (and, for points, which ones)."""
     B = buffer(size)
     _, D = B.render(meshes, camera, show=_scene(len(meshes), see_through, [i]), xforms=xforms, depth=True, size=size)
-    r = _feature(B, meshes, i, feature, camera, size, xforms, D, tol, slack)
+    r = _feature(B, meshes, i, feature, camera, size, xforms, D, tol, slack, normals, min_angle)
     return r if detail else r["fraction"]
 
 
-def _feature(B, meshes, i, feature, camera, size, xforms, D, tol=1.0, slack=1):
+def _feature(B, meshes, i, feature, camera, size, xforms, D, tol=1.0, slack=0, normals=None, min_angle=10.0):
     """feature_visible_fraction()'s dict, given the full scene's depth image D."""
     cam = as_cam(camera)
     X = None if xforms is None else xforms[i]
@@ -450,11 +454,22 @@ def _feature(B, meshes, i, feature, camera, size, xforms, D, tol=1.0, slack=1):
     if _is_points(feature):
         P = _apply(X, feature)
         col, row, z = B.project(P, cam, size)
-        Dp = np.pad(D, slack, constant_values=-np.inf)               # no neighbors outside the frame
-        Dn = np.max([Dp[dy:dy + h, dx:dx + w] for dy in range(2 * slack + 1) for dx in range(2 * slack + 1)], axis=0)
+        tz = tol + 2 * pix * z
         ok = (z > B.clip[0]) & (col >= 0) & (col < w) & (row >= 0) & (row < h)
         rc, cc = np.clip(row, 0, h - 1), np.clip(col, 0, w - 1)
-        ok &= Dn[rc, cc] >= z - (tol + 2 * pix * z)
+        seen = D[rc, cc] >= z - tz
+        if slack > 0:                                                 # a neighbor showing the point's own surface
+            Dp = np.pad(D, slack, constant_values=np.inf)
+            for dy in range(2 * slack + 1):
+                for dx in range(2 * slack + 1):
+                    seen |= np.abs(Dp[rc + dy, cc + dx] - z) <= tz
+        ok &= seen
+        if normals is not None:
+            M = _xform_matrix(X)
+            N = np.asarray(normals, float).reshape(-1, 3) @ (np.eye(3) if M is None else M[:3, :3]).T
+            to_cam = np.asarray(cam.pos, float) - P
+            cosang = (N * to_cam).sum(1) / np.maximum(np.linalg.norm(N, axis=1) * np.linalg.norm(to_cam, axis=1), 1e-12)
+            ok &= cosang >= math.sin(math.radians(min_angle))
         return dict(fraction=float(ok.mean()) if len(P) else 0.0, visible=ok, n=len(P))
     lab, Df = B.render([feature], cam, xforms=[X], depth=True, size=size)
     mask = lab == 0
@@ -480,13 +495,13 @@ def cam_move(a, b):
 def score_cameras(meshes, active, mates, candidates, size=SIZE, prev=None, features=(), see_through=(), xforms=None,
                   w_active=0.5, w_mates=0.3, w_features=0.2, move_weight=0.15, need_active=0.70, need_features=0.90):
     """Score each candidate camera for a step: w_active x the active part's visible fraction + w_mates x its mates'
-    mean + w_features x the mating features' mean (features: [(part index, sub-mesh or points)]), less move_weight x
-    cam_move(prev, camera). Weights of an empty group go to the active part. Returns (best index, rows): a row per
-    candidate with its numbers and ok = the active part >= need_active and every feature >= need_features; the best
-    is the highest score among the ok rows, or among all if none is ok. One full-scene render per candidate serves
-    every part and feature measured."""
+    mean + w_features x the mating features' mean (features: [(part index, sub-mesh or points[, normals])]), less
+    move_weight x cam_move(prev, camera). Weights of an empty group go to the active part. Returns (best index, rows):
+    a row per candidate with its numbers and ok = the active part >= need_active and every feature >= need_features;
+    the best is the highest score among the ok rows, or among all if none is ok. One full-scene render per candidate
+    serves every part and feature measured."""
     B = buffer(size)
-    show = _scene(len(meshes), see_through, [active, *mates, *(j for j, _ in features)])
+    show = _scene(len(meshes), see_through, [active, *mates, *(f[0] for f in features)])
     rows = []
     for c in candidates:
         if features:
@@ -495,7 +510,8 @@ def score_cameras(meshes, active, mates, candidates, size=SIZE, prev=None, featu
             full, D = B.render(meshes, c, show=show, xforms=xforms, size=size), None
         va = _part(B, meshes, active, c, size, xforms, full)["fraction"]
         vm = {j: _part(B, meshes, j, c, size, xforms, full)["fraction"] for j in mates}
-        vf = [_feature(B, meshes, j, f, c, size, xforms, D)["fraction"] for j, f in features]
+        vf = [_feature(B, meshes, f[0], f[1], c, size, xforms, D, normals=f[2] if len(f) > 2 else None)["fraction"]
+              for f in features]
         wa, wm, wf = w_active, (w_mates if vm else 0.0), (w_features if vf else 0.0)
         wa += (w_mates - wm) + (w_features - wf)
         s = wa * va + wm * (np.mean(list(vm.values())) if vm else 0.0) + wf * (np.mean(vf) if vf else 0.0)
@@ -672,6 +688,12 @@ def _selftest():
     res["feat_mesh_ms"] = (time.time() - t) * 1e3
     fmE = feature_visible_fraction(meshes, 1, face, E)
     assert fpA == 0.0 and fpE > 0.95 and fbE == 0.0 and fmA < 0.02 and fmE > 0.95, (fpA, fpE, fbE, fmA, fmE)
+    G = Cam((900.0, 70.0, 60.0), (0.0, 70.0, 60.0), 30.0)          # the front face edge-on, from just behind it
+    out = np.tile([0.0, -1.0, 0.0], (len(front), 1))                # the front face's outward normal
+    fpG = feature_visible_fraction(meshes, 1, front, G)
+    fpGn = feature_visible_fraction(meshes, 1, front, G, normals=out)
+    fpEn = feature_visible_fraction(meshes, 1, front, E, normals=out)
+    assert fpGn == 0.0 and fpEn > 0.95, (fpG, fpGn, fpEn)
 
     moved = visible_fraction(meshes, 1, A, xforms=[None, (0.0, 0.0, 160.0)])   # lift the box clear of the plate
     door = hinge((100.0, 0.0, 0.0), (0.0, 0.0, 1.0), 90.0)                     # swing the plate open like a door
@@ -709,7 +731,8 @@ def _selftest():
         f"{vC['unoccluded']:.3f}); half below the frame's edge: in frame {vFr['in_frame']:.3f}, visible "
         f"{vFr['fraction']:.3f}",
         f"front-face points: {fpA:.2f} from A, {fpE:.2f} from E; back-face points from E {fbE:.2f} (the box's own "
-        f"far side); front face as a sub-mesh: {fmA:.3f} from A, {fmE:.3f} from E",
+        f"far side); front face as a sub-mesh: {fmA:.3f} from A, {fmE:.3f} from E; front-face points edge-on from just "
+        f"behind (G): {fpG:.2f}, with normals {fpGn:.2f} (from E with normals {fpEn:.2f})",
         "score_cameras (active = box, mates = [plate], the front-face points, prev = A): "
         + ", ".join(f"{n} {r['score']:.3f}{'' if r['ok'] else ' (not ok)'}" for n, r in zip("ABCE", rows))
         + f"; best {'ABCE'[best]}",
