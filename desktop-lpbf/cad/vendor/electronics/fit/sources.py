@@ -100,7 +100,26 @@ SOURCES = {
     # ---- Zaber PS14S-48V37 ----
     "zaber_photo": dict(file="PS14S-48V37_1x1.jpg", bytes=112908,
                         url="https://www.zaber.com/fs/accessories/PS14S-48V37/PS14S-48V37_1x1.jpg",
-                        sha256=None, gives="1500 x 1500 product photo: the brick, the NEMA 5-15P cord, the DC cord and plug"),
+                        sha256="122959cf2d02a5bc99d7ca42ab233442d01cb2e2f44e2bfbd657305db591a928",
+                        gives="1500 x 1500 product photo: the brick, the NEMA 5-15P cord, the DC cord and plug"),
+    "import_record": dict(file=None, bytes=None, url="https://www.importgenius.com/importers/zaber-technologies",
+                          sha256=None, gives="a US bill of lading (2021-11-06, shipper E-STARS INT'L TECH. CO., LIMITED) "
+                                             "for switching supplies EA11701S (48V 3.75A), EA13001Q (48V 6.45A), "
+                                             "EA10681V (24V 3A), EA10681R (48V 1.25A): Zaber's PS14S, PS15S, PS12S, "
+                                             "PS13S one for one (read 2026-12-11; a web page, not fetched by fetch())"),
+    "wall_dtea1170_drawing": dict(file="dtea1170mechdraw.jpg", bytes=81594,
+                                  url="https://www.wallindustries.com/wp-content/uploads/2016/07/dtea1170mechdraw.jpg",
+                                  sha256="16181cda8f9057b7690b052152497ee403960ec9b794dc3042a3f43682f05c9e",
+                                  gives="Wall Industries' DTEA1170 (EDAC EA1170) mechanical drawing, 2015-10-07, 917 x "
+                                        "593 px: 179 x 65 x 40 +-1, top, end, side and bottom views"),
+    "wall_dtea1170_datasheet": dict(file="DTEA1170.pdf", bytes=298223,
+                                    url="https://www.wallindustries.com/wp-content/uploads/2016/07/DTEA1170.pdf",
+                                    sha256="a8f8f9d35d5672f49cd0c7b3a69d5dde901870958a0bc148c4a9bd21bf270304",
+                                    gives="the model code: the digit after 1170 is the inlet (1 = C14), suffix S = "
+                                          "44-56 V 3.75 A 180 W; 705 g"),
+    "edac_catalog": dict(file="edac-catalogo.pdf", bytes=5083044, url="https://digimax.it/assets/cataloghi/edac-catalogo.pdf",
+                         sha256="6773ae68605288a7384e01e1fb3df34ca1c2a2dd89505ed01cd580e73f60767b",
+                         gives="EDAC's catalog, PDF page 11: EA1170, 130-180 W, 12-56 V, 179 x 64.2 x 40"),
 }
 
 
@@ -115,6 +134,8 @@ def sha256(p):
 def fetch(key):
     s = SOURCES[key]
     DIR.mkdir(parents=True, exist_ok=True)
+    if not s.get("file"):
+        raise RuntimeError(f"{key}: a web page, read in a browser: {s['url']}")
     p = DIR / s["file"]
     if not p.exists():
         if s.get("browser"):

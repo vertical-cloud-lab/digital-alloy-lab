@@ -115,17 +115,73 @@ def din_supply(key):
 
 
 def desktop_brick(key):
-    """A desktop supply brick (Zaber PS14S class): rounded body, the AC inlet at one end, the DC cable at the other."""
-    s = dict(SPEC[key])
+    """The Zaber PS14S-48V37 (EDAC EA1170 housing, catalog.SPEC["ps14s"]): the body on its four feet, the top's three
+    jogging grooves, the LED, the parting line, the C14 end's recess and inlet with the AC cord's C13 plug in it, the
+    ribbed DC boot and a stub of its cable. Frame: x from the C14 end, y from the LED's long edge, z up from the feet's
+    undersides. Ports: "ac" (the C13 plug's cable end, -x) and "dc" (the DC cable stub's end, +x)."""
+    from shapely.geometry import LineString                                  # noqa: PLC0415
+    from .connectors import iec_c13_plug                                      # noqa: PLC0415
+    s = SPEC[key]
     L, W, H = s["L"], s["W"], s["H"]
-    body = rbox(0, L, 0, W, 0, H, r=s.get("r", 6.0), edges="|Y")
-    inlet = box(-0.1, 6.0, W / 2 - 10.0, W / 2 + 10.0, H / 2 - 7.0, H / 2 + 7.0)
-    body = body.cut(inlet)
-    relief = cyl(4.5, (L, W / 2, H / 2), "x", 14.0)
+    fd, fh, fx, fy = s["feet"]
+    z0 = fh                                                                   # the body sits on its feet
+    w = cq.Workplane("XY").box(L, W, H, centered=False)
+    try:
+        w = w.edges("|Z").fillet(s["r_corner"]).faces(">Z or <Z").edges().fillet(s["r_edge"])
+    except Exception:                                                         # noqa: BLE001
+        w = cq.Workplane("XY").box(L, W, H, centered=False).edges("|X").fillet(s["r_edge"])
+    body = w.val().translate(V(0, 0, z0))
+    cuts = []
+    gw, gd = s["groove"]
+    for path in s["grooves"]:                                                 # the top's grooves
+        band = LineString(path).buffer(gw / 2, cap_style=2, join_style=2)
+        cuts.append(cq.Workplane("XY").polyline(list(band.exterior.coords)[:-1]).close().extrude(gd + 1.0).val()
+                    .translate(V(0, 0, z0 + H - gd)))
+    lx, ly, lw, ll = s["led"]                                                 # the LED's window
+    cuts.append(box(lx - lw / 2, lx + lw / 2, ly - ll / 2, ly + ll / 2, z0 + H - 0.6, z0 + H + 1.0))
+    zm = z0 + H / 2                                                           # the parting line, 0.5 x 0.5
+    ring = box(-1, L + 1, -1, W + 1, zm - 0.25, zm + 0.25).cut(box(0.5, L - 0.5, 0.5, W - 0.5, zm - 1, zm + 1))
+    cuts.append(ring)
+    rw, rh, fw_, fh_, rd = s["recess"]                                        # the C14 end's recess and the inlet
+    yc = W / 2
+    cuts.append(box(-1.0, rd, yc - rw / 2, yc + rw / 2, zm - rh / 2, zm + rh / 2))
+    cw, ch, cdp = s["c14"]
+    cav = cq.Workplane("YZ").polyline([(-cw / 2, -ch / 2), (cw / 2, -ch / 2), (cw / 2, ch / 2 - 4.0),
+                                       (cw / 2 - 4.0, ch / 2), (-cw / 2 + 4.0, ch / 2), (-cw / 2, ch / 2 - 4.0)]
+                                      ).close().extrude(cdp).val().translate(V(rd - 0.01, yc, zm))
+    cuts.append(cav)
+    lbl_l, lbl_w, lbl_d = s["label"]                                          # the label's recess underneath
+    cuts.append(box(L / 2 - lbl_l / 2, L / 2 + lbl_l / 2, yc - lbl_w / 2, yc + lbl_w / 2, z0 - 1.0, z0 + lbl_d))
+    for c in cuts:                                                            # one by one: the ring crosses the recess
+        body = body.cut(c)
+    pe = rd + cdp - 0.05                                                      # the pins stand off the cavity's back
+    pins = [box(pe - 8.0, pe, yc + dy - 1.0, yc + dy + 1.0, zm + dz - 2.0, zm + dz + 2.0)
+            for dy, dz in ((-7.0, -2.0), (7.0, -2.0))] + [box(pe - 8.0, pe, yc - 1.0, yc + 1.0, zm + 2.0, zm + 6.0)]
+    feet = [cyl(fd / 2, (x, y, 0.0), "z", fh) for x in (fx, L - fx) for y in (fy, W - fy)]
+    label = box(L / 2 - lbl_l / 2 + 0.5, L / 2 + lbl_l / 2 - 0.5, yc - lbl_w / 2 + 0.5, yc + lbl_w / 2 - 0.5, z0 - 0.0,
+                z0 + lbl_d)
+    led = box(lx - lw / 2 + 0.1, lx + lw / 2 - 0.1, ly - ll / 2 + 0.1, ly + ll / 2 - 0.1, z0 + H - 0.6, z0 + H - 0.2)
+    by, bd0, bd1, bl, nr = s["boot"]                                          # the ribbed boot, then the cable
+    boot = []
+    for k in range(nr):
+        x0 = L + k * bl / nr
+        r0 = bd0 / 2 - (bd0 - bd1) / 2 * k / nr
+        boot.append(cyl(r0, (x0, by, zm), "x", bl / nr * 0.6))
+        boot.append(cyl(r0 - 1.0, (x0 + bl / nr * 0.6 - 0.01, by, zm), "x", bl / nr * 0.4 + 0.02))
+    cable = cyl(s["cable_d"] / 2, (L + bl - 0.01, by, zm), "x", s["cable_stub"])
+    plug = iec_c13_plug(cable_d=7.6).placed((rd, yc, zm), (0, 1, 0), (-1, 0, 0))
     it = Item(key, s["pn"])
-    it.add("body", body, "black")
-    it.add("relief", relief, "black")
-    it.add("label", box(L * 0.25, L * 0.75, W * 0.2, W * 0.8, H, H + 0.2), "label")
-    it.port("ac", (-30.0, W / 2, H / 2), (-1, 0, 0))
-    it.port("dc", (L + 14.0, W / 2, H / 2), (1, 0, 0))
+    it.add("body", body, "#34373b")                                         # Zaber's photo: charcoal
+    it.add("feet", comp(feet), "dark")
+    it.add("label", label, "label")
+    it.add("LED", led, "green")
+    it.add("C14 inlet pins", comp(pins), "brass")
+    it.add("DC boot and cable", comp(boot + [cable]), "black")
+    for nm, sh, col in plug.bodies:
+        it.add("AC cord's C13 plug", sh, col)
+    it.port("ac", plug.ports["cable"][0], plug.ports["cable"][1])
+    it.port("dc", (L + bl + s["cable_stub"], by, zm), (1, 0, 0))
+    it.meta.update(L=L, W=W, H=H + fh, grade="B")
     return it
+
+

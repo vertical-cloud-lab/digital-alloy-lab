@@ -1072,7 +1072,7 @@ def _library():
         ("hdr150", "Mean Well HDR-150-15", lambda: DIN.from_spec("hdr150_15"), "A", "B"),
         ("hdr60", "Mean Well HDR-60-5", lambda: DIN.from_spec("hdr60_5"), "A", "B"),
         ("ddr30", "Mean Well DDR-30G-12", lambda: DIN.from_spec("ddr30_12"), "A", "B"),
-        ("ps14s", "Zaber PS14S-48V37", lambda: SUP.desktop_brick("ps14s"), "C", "C"),
+        ("ps14s", "Zaber PS14S-48V37 (EDAC EA11701S housing)", lambda: SUP.desktop_brick("ps14s"), "B", "B"),
         ("q1", "Eaton FAZ-C20-2-NA (Q1)", lambda: DIN.from_spec("breaker_2p"), "A", "B"),
         ("q2", "Eaton FAZ 1-pole (Q2-Q4)", lambda: DIN.from_spec("breaker_1p"), "B", "B"),
         ("g9se", "Omron G9SE-201", lambda: DIN.from_spec("g9se"), "B", "B"),

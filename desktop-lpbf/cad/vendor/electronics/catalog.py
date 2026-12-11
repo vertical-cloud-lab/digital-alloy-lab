@@ -93,7 +93,22 @@ SPEC = {
                              (-45.15, 38.7)],
                      screws=((22.67, 36.8, 38.7), (27.67, 36.8, 38.7), (13.81, -37.55, 38.7), (23.81, -37.55, 38.7)),
                      led=(4.5, 18.0, 61.9)),
-    "ps14s": dict(pn="Zaber PS14S-48V37 (48 V 3.75 A, isolated)", L=200.0, W=69.0, H=44.0, r=6.0),
+    # Zaber PS14S-48V37 = EDAC EA11701S, the EA1170 housing (fit/zaber_ps14s.py). A US import record (ImportGenius,
+    # Zaber Technologies, 2021-11-06) lists the four Zaber isolated supplies by EDAC model number; Wall Industries'
+    # DTEA1170 drawing (2015-10-07) dimensions the housing, 179 x 65 x 40 (+-1; EDAC's catalog: 179 x 64.2 x 40), and its
+    # features are read off it at 1.637 px/mm (+-1): the top's three grooves 6.65 apart, jogging 15.3 at 37 deg (1.0
+    # wide, 0.8 deep: est.); the LED (1.5 x 6) at (152, 14.5); the ribbed DC boot (12.4 wide, 17 long) at y 18.2, mid-
+    # height; the C14 end's recess (35 x 28, 32 x 25 at its floor) and the C14 inlet (IEC 60320: 24.2 x 16.1, earth pin
+    # up) centered; four feet dia. 9 (1.5 tall, est.) 9.5 from the ends and 6.4 from the long edges; a 73 x 43 label
+    # recess underneath; the parting line at mid-height. Frame: x from the C14 end, y from the LED's long edge, z up.
+    # Zaber's photo: the LED and the six bends of the grooves' jog land 3.5 mm (median) from these places.
+    "ps14s": dict(pn="Zaber PS14S-48V37 (48 V 3.75 A, isolated): EDAC EA11701S, the EA1170 housing",
+                  L=179.0, W=65.0, H=40.0, r_edge=3.0, r_corner=2.0, feet=(9.0, 1.5, 9.5, 6.4),
+                  grooves=[[(-1.0, 26.3), (40.0, 26.3), (60.6, 41.5), (180.0, 41.5)],
+                           [(-1.0, 32.9), (37.7, 32.9), (58.7, 48.2), (180.0, 48.2)],
+                           [(-1.0, 39.6), (35.8, 39.6), (55.9, 54.9), (180.0, 54.9)]],
+                  groove=(1.0, 0.8), led=(152.0, 14.5, 1.5, 6.0), boot=(18.2, 12.4, 7.0, 17.0, 5), cable_d=5.0,
+                  cable_stub=25.0, recess=(35.0, 28.0, 32.0, 25.0, 3.0), c14=(24.2, 16.1, 12.0), label=(73.0, 43.0, 0.3)),
     # ---- DIN devices ----
     "breaker_2p": dict(pn="Eaton FAZ-C20-2-NA, 2-pole 20 A C curve (UL 489)", w=35.4, H=105.0, D=67.5, color="white",
                        profile=[(-52.25, 2.0), (52.75, 2.0), (52.75, 51.5), (22.75, 51.5), (22.75, 67.5), (-22.25, 67.5),

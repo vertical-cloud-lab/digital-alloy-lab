@@ -1,0 +1,261 @@
+{
+ "part": "Zaber PS14S-48V37 = EDAC EA11701S (EA1170 housing, Wall Industries DTEA1170)",
+ "fits": {
+  "EA1170 (Wall DTEA1170: 179 x 65 x 40)": {
+   "focal_px": 200000.0,
+   "corners_reprojection_rms_px": 5.24,
+   "per_corner_px": {
+    "top corner, C14 end, LED side": 5.05,
+    "top corner, C14 end, far side": 5.97,
+    "bottom corner, C14 end, far side": 7.11,
+    "top corner, DC end, LED side": 2.31,
+    "bottom corner, DC end, far side": 4.5
+   },
+   "silhouette_iou": 0.9776,
+   "px_per_mm_top_edge": 3.146,
+   "features_photo_vs_drawing": {
+    "LED": {
+     "photo_mm": [
+      152.2,
+      12.1
+     ],
+     "drawing_mm": [
+      152.0,
+      14.5
+     ],
+     "diff_mm": 2.4,
+     "mm_per_3px": 1.6
+    },
+    "groove 1 (nearest the LED), jog start": {
+     "photo_mm": [
+      35.6,
+      24.5
+     ],
+     "drawing_mm": [
+      40.0,
+      26.3
+     ],
+     "diff_mm": 4.8,
+     "mm_per_3px": 1.6
+    },
+    "groove 1, jog end": {
+     "photo_mm": [
+      57.2,
+      41.3
+     ],
+     "drawing_mm": [
+      60.6,
+      41.5
+     ],
+     "diff_mm": 3.4,
+     "mm_per_3px": 1.6
+    },
+    "groove 2, jog start": {
+     "photo_mm": [
+      34.4,
+      31.6
+     ],
+     "drawing_mm": [
+      37.7,
+      32.9
+     ],
+     "diff_mm": 3.5,
+     "mm_per_3px": 1.6
+    },
+    "groove 2, jog end": {
+     "photo_mm": [
+      54.9,
+      48.6
+     ],
+     "drawing_mm": [
+      58.7,
+      48.2
+     ],
+     "diff_mm": 3.9,
+     "mm_per_3px": 1.6
+    },
+    "groove 3, jog start": {
+     "photo_mm": [
+      31.6,
+      38.7
+     ],
+     "drawing_mm": [
+      35.8,
+      39.6
+     ],
+     "diff_mm": 4.3,
+     "mm_per_3px": 1.6
+    },
+    "groove 3, jog end": {
+     "photo_mm": [
+      52.5,
+      55.7
+     ],
+     "drawing_mm": [
+      55.9,
+      54.9
+     ],
+     "diff_mm": 3.5,
+     "mm_per_3px": 1.6
+    },
+    "DC boot, its axis at the case": {
+     "photo_mm": [
+      7.5,
+      13.8
+     ],
+     "drawing_mm": [
+      18.2,
+      20.0
+     ],
+     "diff_mm": 12.3,
+     "mm_per_3px": 3.3
+    }
+   },
+   "features_diff_mm": {
+    "well_conditioned": {
+     "n": 7,
+     "median": 3.5,
+     "max": 4.8
+    },
+    "excluded": [
+     "DC boot, its axis at the case"
+    ]
+   }
+  },
+  "EA1170 (EDAC catalog: 179 x 64.2 x 40)": {
+   "focal_px": 200000.0,
+   "corners_reprojection_rms_px": 4.8,
+   "per_corner_px": {
+    "top corner, C14 end, LED side": 4.95,
+    "top corner, C14 end, far side": 5.28,
+    "bottom corner, C14 end, far side": 6.52,
+    "top corner, DC end, LED side": 1.98,
+    "bottom corner, DC end, far side": 4.05
+   },
+   "silhouette_iou": 0.9785,
+   "px_per_mm_top_edge": 3.146,
+   "features_photo_vs_drawing": {
+    "LED": {
+     "photo_mm": [
+      152.3,
+      11.8
+     ],
+     "drawing_mm": [
+      152.0,
+      14.5
+     ],
+     "diff_mm": 2.7,
+     "mm_per_3px": 1.6
+    },
+    "groove 1 (nearest the LED), jog start": {
+     "photo_mm": [
+      35.7,
+      24.1
+     ],
+     "drawing_mm": [
+      40.0,
+      26.3
+     ],
+     "diff_mm": 4.9,
+     "mm_per_3px": 1.6
+    },
+    "groove 1, jog end": {
+     "photo_mm": [
+      57.3,
+      40.8
+     ],
+     "drawing_mm": [
+      60.6,
+      41.5
+     ],
+     "diff_mm": 3.3,
+     "mm_per_3px": 1.6
+    },
+    "groove 2, jog start": {
+     "photo_mm": [
+      34.5,
+      31.1
+     ],
+     "drawing_mm": [
+      37.7,
+      32.9
+     ],
+     "diff_mm": 3.6,
+     "mm_per_3px": 1.6
+    },
+    "groove 2, jog end": {
+     "photo_mm": [
+      55.0,
+      47.9
+     ],
+     "drawing_mm": [
+      58.7,
+      48.2
+     ],
+     "diff_mm": 3.7,
+     "mm_per_3px": 1.6
+    },
+    "groove 3, jog start": {
+     "photo_mm": [
+      31.7,
+      38.1
+     ],
+     "drawing_mm": [
+      35.8,
+      39.6
+     ],
+     "diff_mm": 4.3,
+     "mm_per_3px": 1.6
+    },
+    "groove 3, jog end": {
+     "photo_mm": [
+      52.7,
+      55.0
+     ],
+     "drawing_mm": [
+      55.9,
+      54.9
+     ],
+     "diff_mm": 3.2,
+     "mm_per_3px": 1.6
+    },
+    "DC boot, its axis at the case": {
+     "photo_mm": [
+      7.7,
+      14.1
+     ],
+     "drawing_mm": [
+      18.2,
+      20.0
+     ],
+     "diff_mm": 12.0,
+     "mm_per_3px": 3.2
+    }
+   },
+   "features_diff_mm": {
+    "well_conditioned": {
+     "n": 7,
+     "median": 3.6,
+     "max": 4.9
+    },
+    "excluded": [
+     "DC boot, its axis at the case"
+    ]
+   }
+  },
+  "the repo's old box (200 x 69 x 44)": {
+   "focal_px": 200000.0,
+   "corners_reprojection_rms_px": 3.44,
+   "per_corner_px": {
+    "top corner, C14 end, LED side": 4.18,
+    "top corner, C14 end, far side": 2.76,
+    "bottom corner, C14 end, far side": 4.36,
+    "top corner, DC end, LED side": 2.13,
+    "bottom corner, DC end, far side": 3.22
+   },
+   "silhouette_iou": 0.9773,
+   "px_per_mm_top_edge": 2.816
+  }
+ },
+ "note": "the photo is near-orthographic (the focal length runs to the search's end), and under such a camera five box corners fit any box's proportions about as well: the corners give the pose; the test of the identification is where the drawing's features land on the photo (the LED, the grooves' jog, the DC boot), back-projected on to the fitted housing. The import record and the drawing give the size."
+}
