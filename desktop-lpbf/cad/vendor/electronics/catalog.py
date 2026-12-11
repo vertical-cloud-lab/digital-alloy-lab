@@ -129,12 +129,15 @@ SPEC = {
     # 0.25 mm tolerance; its depth 137.5, height 78.4 and width 44.8 read back within 0.03 %), the main body's part of it
     # matching the STEP's projected silhouette at IoU 0.9986. (y, z) in the din.py frame: the rail's center at the
     # middle of the drawing's "35mm DIN RAIL" note, the rail's top on the two clip lugs, so the feet stand 2.5 off the
-    # panel and the front is 140.0 out. The body is 44.8 wide; the front auxiliary block (3 NO / 3 NC safety contacts
-    # with the body's own 1 NO + 1 NC) from z 101.1 is 42.0 wide (est. from the front view's outline, +-0.4).
-    # Screws (x, y, z of the head's top): the 12 terminal screws measured off the STEP (heads dia. 5.8), the block's 8
-    # off the front view (dia. 4.9; their tops 2.0 under the block's face, est.).
+    # panel and the front plate is 140.0 out. The body is 44.8 wide; the front auxiliary block (3 NO / 3 NC safety
+    # contacts with the body's own 1 NO + 1 NC) from z 101.1 is 42.0 wide (from the front view's outline, +-0.4; the
+    # BFB-22's housing, which fit/weg_bfb22.py matches to this block, is 42.0). Screws (x, y, z of the head's top): the
+    # 12 terminal screws measured off the STEP (heads dia. 5.8); the block's 8 where the front view has them (the
+    # BFB-22's lie within 0.03 mm), with the BFB-22's heads (dia. 5.8, tops 7.0 under the front plate) in its wells (8.0
+    # across). block_tab: the BFB-22's front tab (x0, x1, y0, y1, height), 1.7 proud of the plate, which WEG's 139.2
+    # overall includes and AutomationDirect's 137.5 leaves out; so D is 141.7.
     "contactor": dict(pn="WEG CWBS12-33-30C03 safety contactor, 24 VDC coil, 3 NO / 3 NC safety auxiliaries (DC-1 20 A per pole)",
-                      w=44.8, H=78.4, D=140.0, color="#c4c7cb", block_color="#b9bcc1", body_x=(0.0, 44.8),
+                      w=44.8, H=78.4, D=141.7, color="#c4c7cb", block_color="#b9bcc1", body_x=(0.0, 44.8),
                       block_x=(1.4, 43.4), block_z0=101.1,
                       profile=[
                                (40.16, 3.18), (36.21, 2.48), (15.16, 2.48), (15.43, 5.50), (16.28, 6.02), (19.11, 6.28),
@@ -154,8 +157,8 @@ SPEC = {
                               (17.35, 21.16, 92.35), (37.55, 21.51, 92.37), (7.25, -18.84, 92.35), (17.35, -18.84, 92.35),
                               (37.55, -19.19, 92.37), (8.4, -31.11, 75.73), (22.4, -31.11, 75.73), (36.4, -31.11, 75.73)),
                       screw_d=5.8,
-                      block_screws=tuple((x, y, 135.2) for y in (13.56, -11.43) for x in (7.25, 17.33, 27.45, 37.57)),
-                      block_screw_d=4.9, holes=((4.9, 36.16), (39.9, 36.16), (4.9, -33.84), (39.9, -33.84)), hole_d=4.5,
+                      block_screws=tuple((x, y, 133.0) for y in (13.56, -11.43) for x in (7.25, 17.33, 27.45, 37.57)),
+                      block_screw_d=5.8, block_well_d=8.0, block_tab=(33.8, 40.8, -0.69, 2.81, 1.7), holes=((4.9, 36.16), (39.9, 36.16), (4.9, -33.84), (39.9, -33.84)), hole_d=4.5,
                       hole_z=18.7),
     "ssr_hs": dict(pn="Sensata Crydom D1D20 DC SSR on an HS201DR DIN heat sink (2.0 C/W)", w=45.0, H=81.0, D=86.5,
                    tabs=88.1, fins=4, channel=(6.8, 10.5, 71.0), ssr=(57.3, 44.5, 22.6), ssr_screws=23.85),

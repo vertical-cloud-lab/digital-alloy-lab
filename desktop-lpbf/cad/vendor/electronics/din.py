@@ -306,12 +306,13 @@ def _clip_profile(profile, z0=None, z1=None):
 def weg_contactor(key="contactor", label=None):
     """WEG CWBS12-33-30C03 safety contactor (K1, K2): the side profile traced off AutomationDirect's vector drawing
     (catalog.SPEC; fit/weg_cwbs12.py), the body 44.8 wide to z 101.1 and the front auxiliary block 42.0 wide in front
-    of it; the 12 terminal screws where the STEP has them and the block's 8 where the drawing's front view has them,
-    each in a well open to the front; the main poles' wire entries in the top and bottom faces; the 4 dia. 4.5 screw
-    holes in the feet (35 x 70). The STEP (vendor_cad, AutomationDirect) replaces the body when cached; the block,
-    which the STEP lacks, stays drawn."""
+    of it with its front tab; the 12 terminal screws where the STEP has them and the block's 8 where the drawing's
+    front view has them, each in a well open to the front; the main poles' wire entries in the top and bottom faces;
+    the 4 dia. 4.5 screw holes in the feet (35 x 70). The STEP (vendor_cad, AutomationDirect) replaces the body when
+    cached. It lacks the block: with WEG's BFB-22 file cached too, that block's solids replace the drawn one
+    (fit/weg_bfb22.py), each pocketed against the contactor's; otherwise the drawn block stays."""
     from .catalog import SPEC                                                 # noqa: PLC0415
-    from .vendor_cad import swap                                              # noqa: PLC0415
+    from .vendor_cad import MODELS, solids, swap                              # noqa: PLC0415
     s = SPEC[key]
     bx0, bx1 = s["body_x"]
     kx0, kx1 = s["block_x"]
@@ -342,9 +343,11 @@ def weg_contactor(key="contactor", label=None):
     kr = s["block_screw_d"] / 2
     zf = max(z for _, z in s["profile"])
     for (x, y, z) in s["block_screws"]:
-        kcuts.append(cyl(kr + 0.4, (x, y, z - 0.5), "z", zf - z + 2.0))
+        kcuts.append(cyl(s["block_well_d"] / 2, (x, y, z - 0.5), "z", zf - z + 2.0))
         kscrews.append(cyl(kr, (x, y, z - 1.2), "z", 1.2))
     block = cut_all(block, kcuts)
+    tx0, tx1, ty0, ty1, th = s["block_tab"]
+    block = block.fuse(box(tx0, tx1, ty0, ty1, zf - 0.01, zf + th))           # the actuator's tab through the plate
     it = Item(key, label or s["pn"])
     it.add("body", body, s["color"])
     it.add("aux block", block, s["block_color"])
@@ -358,16 +361,28 @@ def weg_contactor(key="contactor", label=None):
     it.port("bot_wires", ((bx0 + bx1) / 2, ymin - 5.0, zt - 7.5), (0, -1, 0))
     out = swap(it, key)
     if out.meta.get("grade") == "A":
-        # the STEP's front carries the interface the block mounts on (y -14.2..16.8, standing 2.5 to z 103.65), which
-        # the drawing's side view hides: the block's back is pocketed over it, so the two seat face to face
+        # the STEP's front carries the cover a fitted block replaces (y -14.2..16.8, standing 2.5 to z 103.65), which
+        # the drawing's side view hides, and no recesses for a block's clips and slide: the block is pocketed against
+        # the contactor's solid, so the two seat face to face
         mk = [sh for n, sh, _ in out.bodies if n not in ("aux block", "aux block screws")]
-        bodies = []
-        for n, sh, c in out.bodies:
-            if n == "aux block":
+        blk = solids("contactor_block")
+        if blk:
+            names = MODELS["contactor_block"]["names"]
+            kept = [(n, sh, c) for n, sh, c in out.bodies if n not in ("aux block", "aux block screws")]
+            for sh, col in blk:
                 for m in mk:
                     sh = sh.cut(m)
-            bodies.append((n, sh, c))
-        out.bodies = bodies
+                kept.append((names[col], sh, col))
+            out.bodies = kept
+            out.meta["source"] = f'{out.meta["source"]} + {MODELS["contactor_block"]["file"]}'
+        else:
+            bodies = []
+            for n, sh, c in out.bodies:
+                if n == "aux block":
+                    for m in mk:
+                        sh = sh.cut(m)
+                bodies.append((n, sh, c))
+            out.bodies = bodies
     return out
 
 

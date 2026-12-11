@@ -75,6 +75,10 @@ FILES = {
     "CWBS12-33-30C03.STEP": dict(url="https://ftp.automationdirect.com/support/drawings/3d/step/CWBS12-33-30C03.STEP",
                                  bytes=9409099,
                                  sha256="873c05899609c3d76d4e59c0a2e590d692e1e7ade114d1b867d07dd35a9e017a", lic=AD),
+    # WEG's BFB-22, the CWB series' 2 NO + 2 NC front block: the CWBS12-33's front block (a BFBS) has no STEP, and
+    # fit/weg_bfb22.py finds the BFB-22's housing matches the CWBS drawing's block. Read 2026-12-11.
+    "BFB-22.STEP": dict(url="https://ftp.automationdirect.com/support/drawings/3d/step/BFB-22.STEP", bytes=11350277,
+                        sha256="95d6a0da0ca28acdb9ed42a7af8ebb540d5be20209de2b53dc0678be80bfe52e", lic=AD),
     "4414F-977376.zip": dict(url="https://img.ebmpapst.com/products/datasheets/4414F-977376.zip", bytes=709758,
                              sha256="b8b9f230690e1c57dd52a3d802432cadac69caadf8c539095d7d228a1156469d", lic=EBM),
     # Digilent (Measurement Computing): the MCC 134's STEP, read 2026-12-11. files.digilent.com refuses datacenter
@@ -149,9 +153,19 @@ MODELS = {
     # WEG CWBS12-33-30C03 (AutomationDirect's STEP): X up the contactor's height, Y out from the feet (-82.166) to the
     # front plate (18.984), Z across its width. Into the din.py frame as fit/weg_cwbs12.py measured it: x = 22.755 - Z
     # (a proper rotation, the width mirrored), y = -X - 5.736 (the rail's center), z = Y + 84.666 (the feet 2.5 off the
-    # panel). The file lacks the front auxiliary block, so the drawn block stays (keep).
+    # panel). The file lacks the front auxiliary block: the BFB-22's file stands in for it ("contactor_block"), or
+    # the drawn block stays (keep).
     "contactor": dict(file="CWBS12-33-30C03.STEP", R=((0, 0, -1), (-1, 0, 0), (0, 1, 0)), t=(22.755, -5.736, 84.666),
                       color="#c4c7cb", keep=("aux block", "aux block screws")),
+    # WEG's BFB-22 front block (AutomationDirect's STEP), for the CWBS12-33's block, which no STEP exists for. The
+    # contactor file's axes (X up the height, Y out, Z across), centered on the block. fit/weg_bfb22.py places it:
+    # x = 22.4 - Z, y = 1.061 - X (its 8 screws on the drawing's front view within 0.03 mm), z = Y + 111.75 (the
+    # housing's back on the contactor STEP's front face, z 101.15). din.weg_contactor puts it in place of the drawn
+    # block when the contactor's file is cached too, pocketed against the contactor's solid.
+    "contactor_block": dict(file="BFB-22.STEP", R=((0, 0, -1), (-1, 0, 0), (0, 1, 0)), t=(22.4, 1.061, 111.75),
+                            color="#b9bcc1", names={"#b9bcc1": "aux block", "steel": "aux block screws"},
+                            colors=(((2.5, 42.5, 7.0, 18.0, 118.0, 134.0), "steel"),
+                                    ((2.5, 42.5, -16.0, -6.0, 118.0, 134.0), "steel"))),
     # ebm-papst 4414 F: z 0 on the strut (exhaust) face, +z to the hub (inlet) face; the drawn fan has its outlet
     # (struts) at z = depth
     "fan": dict(file="4414F-977376.zip", member="4400 F 9293505444_CKB_001_-.stp", R=((1, 0, 0), (0, -1, 0), (0, 0, -1)),

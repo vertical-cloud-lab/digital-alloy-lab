@@ -21,6 +21,12 @@ SOURCES = {
                         gives="AutomationDirect's 2D drawing (vector, 9/23/2025): side, front and back views; 44.8 x 78.4 "
                               "(78.0 at the base), 98.7 to the main body's front, 137.5 with the front auxiliary block, "
                               "7.0 feet, 4 x dia. 4.5 holes at 35.0 x 70.0, the 35 mm rail"),
+    "bfb22_drawing": dict(file="bfb-22.pdf", bytes=122741,
+                          url="https://cdn.automationdirect.com/static/drawings/2d/bfb-22.pdf",
+                          sha256="4632f66a741fa5eb9b93bd11b05594e7164b106d9868f1c00fa25c36d9f12281",
+                          gives="AutomationDirect's drawing of WEG's BFB-22 front block (raster views): 42.0 x 45.0 face, "
+                                "40.5 from its seat to the front tab, 46.0 with the clips behind the seat; on a CWB9-18 "
+                                "with a DC coil, 139.0 overall"),
     "weg_cutsheet": dict(file="CWBS12-33-30C03_cutsheet.pdf", bytes=200887,
                          url="https://cdn.automationdirect.com/static/specs/cutsheet/cwbs12-33-30c03_cutsheet.pdf",
                          sha256="b3994b4e6b39ab68c41c8489588cfe897c5d2832803d8988086cf0edaa750068",
@@ -31,7 +37,9 @@ SOURCES = {
                         url="https://static.weg.net/medias/downloadcenter/h43/h0c/"
                             "WEG-contactors-for-safety-applications-CWBS-50070878-en.pdf",
                         sha256="a10a4cf84ae63ed7ac4200c403d91a35002531f47ee1e846c153b6ae69cfceed",
-                        gives="WEG's CWBS catalog, p. 18: terminal drives and torques (CWBS9-18: Phillips no. 2, 1.7 Nm power, 1.0 Nm control; BFBS front blocks M3.5, 1.0 Nm); the old row's 139.2 deep figure"),
+                        gives="WEG's CWBS catalog, p. 18: terminal drives and torques (CWBS9-18: Phillips no. 2, 1.7 Nm "
+                              "power, 1.0 Nm control; BFBS front blocks M3.5, 1.0 Nm); p. 21: a CWBS9-18 with a BFBS front "
+                              "block is 139.2 deep (DC coil), the block 40.5, both to its front tab (the old row's 139.2)"),
     "phoenix_ds_2025": dict(file="phoenix_contact_2966171_en.pdf", bytes=706394,
                             url="https://www.mouser.com/datasheet/3/507/9/phoenix_contact_2966171_en.pdf",
                             sha256="446af038ff65dfa0b299b4ce80cf607257f7b103c84e1ae6fed34e1e6a414424",
