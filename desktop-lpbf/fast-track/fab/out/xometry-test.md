@@ -15,6 +15,14 @@ against about $1,000 of in-house time at $65/h. Standard (Dec 28) is about $1,00
 prices are in the tables and in [`xometry-test.csv`](xometry-test.csv). The first try, from the
 GitHub runner's own network, was stopped by bot checks (see the end).
 
+**Re-quote MK-22b before ordering it (#363, 2026-12-11).** `Q99-3073-1666` priced round 3's
+MK-22b, the collimator clamp block with the 40.10 bore. #348 replaced it with an adapter on the
+hurrySCAN's input plate (a 56 mm flange, its holes on an estimated 44 mm square), and #363 with
+`lo_parts`' 84 × 84 × 8 flange (4 × M4 on the measured Ø70 circle, a Ø42 slit sleeve bored
+27.10, from 3-1/2 in. square bar): see [`../drawings/MK-22b.pdf`](../drawings/MK-22b.pdf). The
+MK-22b prices below are for a piece that is no longer built. MK-19 has since become MK-19b, a
+different piece, so its prices are only a guide too.
+
 ## How the second try got in
 
 - **Route:** the Onshape rig from `CLAUDE.md`. That is headed Chrome 158 on a virtual display
