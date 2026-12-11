@@ -1,0 +1,223 @@
+[
+ {
+  "pid": "MK-01",
+  "dxf": "MK-01_blank_0.500in.dxf",
+  "part_t": 10.0,
+  "stock_in": 0.5,
+  "circles": 1,
+  "other_holes": 28,
+  "outline_mm": [
+   306.0,
+   245.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-02a",
+  "dxf": "MK-02a_blank_0.312in.dxf",
+  "part_t": 7.5,
+  "stock_in": 0.3125,
+  "circles": 1,
+  "other_holes": 8,
+  "outline_mm": [
+   120.0,
+   120.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-02b",
+  "dxf": "MK-02b_blank_0.375in.dxf",
+  "part_t": 9.0,
+  "stock_in": 0.375,
+  "circles": 1,
+  "other_holes": 8,
+  "outline_mm": [
+   120.0,
+   120.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-02c",
+  "dxf": "MK-02c_blank_0.250in.dxf",
+  "part_t": 6.0,
+  "stock_in": 0.25,
+  "circles": 1,
+  "other_holes": 12,
+  "outline_mm": [
+   120.0,
+   120.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-02d",
+  "dxf": "MK-02d_blank_0.250in.dxf",
+  "part_t": 5.7,
+  "stock_in": 0.25,
+  "circles": 1,
+  "other_holes": 4,
+  "outline_mm": [
+   120.0,
+   120.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-02e",
+  "dxf": "MK-02e_blank_0.500in.dxf",
+  "part_t": 10.9,
+  "stock_in": 0.5,
+  "circles": 1,
+  "other_holes": 4,
+  "outline_mm": [
+   120.0,
+   120.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-07",
+  "dxf": "MK-07_blank_0.500in.dxf",
+  "part_t": 12.0,
+  "stock_in": 0.5,
+  "circles": 1,
+  "other_holes": 4,
+  "outline_mm": [
+   60.0,
+   60.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-09a",
+  "dxf": "MK-09a_blank_0.500in.dxf",
+  "part_t": 12.0,
+  "stock_in": 0.5,
+  "circles": 1,
+  "other_holes": 14,
+  "outline_mm": [
+   299.2,
+   100.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-09d",
+  "dxf": "MK-09d_blank_0.500in.dxf",
+  "part_t": 12.0,
+  "stock_in": 0.5,
+  "circles": 0,
+  "other_holes": 14,
+  "outline_mm": [
+   72.0,
+   359.2
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-09e",
+  "dxf": "MK-09e_blank_0.312in.dxf",
+  "part_t": 7.9,
+  "stock_in": 0.3125,
+  "circles": 0,
+  "other_holes": 0,
+  "outline_mm": [
+   55.0,
+   100.0
+  ],
+  "qty": 3
+ },
+ {
+  "pid": "MK-09f",
+  "dxf": "MK-09f_blank_0.500in.dxf",
+  "part_t": 10.0,
+  "stock_in": 0.5,
+  "circles": 0,
+  "other_holes": 8,
+  "outline_mm": [
+   299.2,
+   120.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-15a",
+  "dxf": "MK-15a_blank_0.500in.dxf",
+  "part_t": 10.0,
+  "stock_in": 0.5,
+  "circles": 0,
+  "other_holes": 8,
+  "outline_mm": [
+   180.0,
+   296.7
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-19",
+  "dxf": "MK-19_blank_0.312in.dxf",
+  "part_t": 7.0,
+  "stock_in": 0.3125,
+  "circles": 1,
+  "other_holes": 4,
+  "outline_mm": [
+   50.0,
+   50.0
+  ],
+  "qty": 3
+ },
+ {
+  "pid": "MK-22a",
+  "dxf": "MK-22a_blank_0.375in.dxf",
+  "part_t": 8.0,
+  "stock_in": 0.375,
+  "circles": 1,
+  "other_holes": 8,
+  "outline_mm": [
+   60.0,
+   60.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-26",
+  "dxf": "MK-26_blank_0.250in.dxf",
+  "part_t": 6.0,
+  "stock_in": 0.25,
+  "circles": 0,
+  "other_holes": 0,
+  "outline_mm": [
+   112.0,
+   51.0
+  ],
+  "qty": 4
+ },
+ {
+  "pid": "MK-27a",
+  "dxf": "MK-27a_blank_0.500in.dxf",
+  "part_t": 12.0,
+  "stock_in": 0.5,
+  "circles": 0,
+  "other_holes": 3,
+  "outline_mm": [
+   135.0,
+   36.0
+  ],
+  "qty": 1
+ },
+ {
+  "pid": "MK-28c",
+  "dxf": "MK-28c_blank_0.160in.dxf",
+  "part_t": 4.0,
+  "stock_in": 0.16,
+  "circles": 0,
+  "other_holes": 0,
+  "outline_mm": [
+   40.5,
+   57.0
+  ],
+  "qty": 1
+ }
+]

@@ -1,0 +1,138 @@
+# fast_track.py output
+
+Box 16 x 12 x 8 in: 25.2 L, gas volume ~23.5 L; purge at 20 L/min.
+
+| target_ppm | volume_changes | ideal_min | real_min_low | real_min_high | argon_L_low | argon_L_high |
+|---|---|---|---|---|---|---|
+| 1000 | 5.34 | 6.3 | 12.5 | 31.3 | 251 | 627 |
+| 500 | 6.04 | 7.1 | 14.2 | 35.4 | 283 | 708 |
+| 100 | 7.64 | 9.0 | 17.9 | 44.9 | 359 | 897 |
+
+Build time, argon and powder:
+
+| build_mm | layers | scan_s_per_layer | hours_low | hours_high | nozzle_L_min | argon_m3_low | argon_m3_high | builds_per_cylinder | argon_usd | powder_g |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10.0 | 333 | 4.9 | 1.19 | 1.84 | 27.0 | 2.83 | 3.88 | 2.4-3.4 | 33-124 | 30 |
+| 15.0 | 500 | 4.9 | 1.79 | 2.76 | 27.0 | 3.8 | 5.37 | 1.8-2.5 | 45-172 | 45 |
+
+Heat budget at 200 °C (well block + plate on Macor standoffs):
+
+| surface_W | standoffs_W | heater_load_W | heaters_W | margin | laser_avg_W | box_area_m2 | box_rise_still_K | box_rise_fan_K | box_air_C_still_vs_stage_max | box_air_C_fan |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 51.6 | 4.5 | 56.0 | 300.0 | 5.36 | 46-91 | 0.537 | 32-46 | 9-14 | 71 vs 50 | 39 |
+
+Optics (f = 254 mm, M2 1.1):
+
+| beam_mm | spot_um | rayleigh_mm | spot_growth_at_5mm_defocus | beam_at_window_mm | window_kW_per_cm2_at_400W |
+|---|---|---|---|---|---|
+| 5.0 | 76 | 3.87 | 1.63 | 2.77 | 6.7 |
+| 7.5 | 51 | 1.72 | 3.08 | 4.15 | 3.0 |
+
+FT-1T3's argon line at 86 L/min (2026-12-09; hand calculations, gas_line()):
+
+- **The flow:** 86 L/min in the box is 72.5 std L/min (154 SCFH) at Provo's 85.6 kPa, or 85.7 std L/min (182 SCFH) at sea level (1 atm, 70 F). The CFD's argon is sea level's: at Provo the same velocity takes a sixth less argon and puts a sixth less shear on the bed.
+- **The flowmeter:** the CGA-580 flowmeter-regulators stop at 70 SCFH of argon (about 39 L/min in the box), so G1 (78595A5) stays on FT-0 and FT-1V and FT-1 takes a regulator and a separate Dwyer RMC-104 (G1b, 40-400 SCFH of air). It reads **184 SCFH** at 86 L/min, 45 at the 20 L/min purge and 244 at the cap; its scale covers 17.7-233 L/min in the box, and its 2% of full scale is ±3.7 L/min. The 2 L/min dwell stays on G7's needle valve.
+- **The regulator:** a seat of Cv 0.042 passes the 100 std L/min cap (choked) from a cylinder at 200 psig; Victor's SR450D (Cv 0.27) passes 643. G1b's Harris 25GX doesn't publish a Cv or a capacity: check it with Harris, or buy the SR450D.
+- **The feed** (3/8 in. tube, Ø7 bore, 2.3 m, at about the box's pressure after the needle valve): 35.1 m/s, Re 16,100; 8.2 kPa in friction and 2.5 kPa in the fittings, so the flowmeter's outlet sits about 11 kPa over the box: fine for a regulator at 30 psig. But the jet entering the nozzle's Ø10 plenum carries 912 Pa of dynamic pressure, about the 765-1377 Pa the 30 Ø1.5 distributor holes drop (27.0 m/s): the holes facing the feed will pass more than their share.
+- **The main solenoid** (8077K237, Cv 0.58, max 55 psi): 0.67 psi at 30 psig ahead of the flowmeter, but 163 mbar if it sits after the meter at the line's pressure. So it goes between the regulator and the flowmeter.
+- **A blocked exhaust** raises the box 52 mbar/s at 86 L/min: from +10 mbar to the door's +22 in 0.23 s, too fast for software. The relief (E6) has to be passive and pass the most the feed can send: with a 2.59 mm orifice choked at 30 psig after the flowmeter, 100 std L/min (about 119 L/min in the box) under +20 mbar, and it has to stay shut while lasing: set it at least 2 mbar over the box's lasing pressure with a loaded HEPA (the table below).
+- **The HEPA element is the term no one publishes.** 9179K14's drop at 86 L/min is estimated from H13 media below; the one capsule HEPA found with a published curve (Whatman HEPA-CAP 75) drops about 35 mbar for air and 43 for argon at this flow, which would open the relief. Measure the element on the bench at 86 L/min before the first T3 build (regulator, RMC-104, element, a manometer); over ~3 mbar, put two in parallel or use a bigger housing.
+
+The box's pressure over the room (door lifts at +22 mbar, relief below +20); 'bigger bores': thin-wall tube (1/2 in. x 0.035 in.: Ø10.9; 3/4 in. x 0.049 in.: Ø16.6; both Speedy Metals, read 2026-12-09), a 1 in. bore (Ø25.4) from the bulkhead to the HEPA, and a HEPA housing with 3/4 NPT ports or larger:
+
+| exhaust | lasing_mbar | loaded_HEPA_mbar | dwell_mbar | flow_only_mbar | relief_setting_mbar |
+|---|---|---|---|---|---|
+| as drawn, CB75 check valve | 19.6 | 21.2 | 6.9 | 12.7 | none |
+| bigger bores, CB75 | 14.9 | 16.5 | 6.9 | 8.0 | +18.5-20 |
+| bigger bores, low-crack check valve | 8.5 | 10.0 | 2.0 | 6.5 | +12.0-20 |
+
+
+Exhaust, as drawn, CB75 check valve, element by element at 86 L/min:
+
+| element | dp_Pa | basis |
+|---|---|---|
+| collector opening, entry | 1.5 | 125 x 6 mm, 1.91 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1) |
+| baffle | 106.9 | 25 holes Ø3, 0.24 open, 8.1 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little) |
+| rear manifold | 32.6 | 9.5 x 12 mm, 6.3 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered) |
+| end ports | 20.3 | Ø9.5, 10.1 m/s; contraction K 0.24 (Idelchik 3-7) |
+| port-to-tube fittings | 42.2 | K 0.5 (estimate: a straight push-in or compression fitting) |
+| branches, friction | 75.8 | 0.25 m of 9.5 mm bore, 10.1 m/s, Re 7,013, f 0.034 |
+| branches, two bends | 67.5 | K 0.4 each (Crane TP-410: 90 deg bend, r/d 2) |
+| tee | 77.9 | the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate |
+| main in the box, friction | 13.2 | 0.15 m of 15.9 mm bore, 7.2 m/s, Re 8,380, f 0.032 |
+| bulkhead and a bend | 38.7 | bulkhead union K 0.5 (estimate), bend K 0.4 (Crane) |
+| outside to the HEPA, friction and two bends | 166.0 | 1.50 m of 15.9 mm bore, 7.2 m/s, Re 8,380, f 0.032; bends K 0.4 each |
+| HEPA housing ports | 225.1 | Ø12.7 connector bores, 11.3 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1) |
+| HEPA element, clean | 154.9 | media 300-800 cm2 at 1.8-4.8 cm/s, H13 media 250 Pa at 5.3 cm/s: 85-225 Pa (estimate, not published: measure it) |
+| check valve, cracking | 690.0 | 6.9 mbar (0.10 psi): Control Devices CB75 (G3b), Cv 5 assumed |
+| check valve, flow | 204.8 | Cv 5 at 73 std L/min (Swagelok MS-06-84 gas equation) |
+| exit into the hood | 43.0 | K 1.0, the outside tube's velocity head (Idelchik 4-1) |
+
+FT-1T3's argon a build (PR 339 §10.2, re-derived; 'box' = volume at the box's pressure and 25 C, 'std' = 1 atm and 70 F, what cylinder contents are quoted in):
+
+| item | box_m3 | std_m3_Provo | basis |
+|---|---|---|---|
+| lasing | 16.92 | 14.28 | 80% of 4.1 h at 86 L/min |
+| between scans | 0.10 | 0.08 | 20% of 4.1 h at 2 L/min |
+| build (PR 339's 'about 17 m3') | 17.02 | 14.36 | the two above |
+| purge to 100 ppm | 0.36-0.90 | 0.30-0.76 | purge(): 7.64 volume changes x 23.5 L x 2-5 (mixing) |
+| cool-down | 0.24 | 0.20 | 0.8 h at 5 L/min |
+| a build, start to safe-to-open | 17.62-18.16 | 14.86-15.32 | the sum |
+
+So a build takes about 1.6 size-300 cylinders (9.5 std m3 each): two on a manifold a build (parts.csv G2b), or a 180 L liquid cylinder (140 std m3 of gas, 350 SCFH continuous against the 154 needed, 1.3 %/day boil-off, about 1.8 std m3 a day standing) for about 9 builds; a liquid cylinder in the lab needs an O2-deficiency check with EHS. At 11.8-32 $/std m3 (low: a public refill price for 330 cu ft, read 2026-12-09; high: estimate) a build's argon is $175-490, before rental and delivery; no public price was found for a liquid fill.
+
+Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its own, so the groups need not add up to the total; exact sums in out/costs.csv):
+
+- **FT0**: $23,500-40,500 (without the monitoring group: $18,500-34,000); vendors at or over $3,500 (PO, exact): McMaster ($4,210); on cards (every other vendor, high prices): $27,500, 2.8x one card's $10,000 monthly limit (1.4x a department custodian card's $20,000)
+  - Laser and optics (used): $5,500-8,500
+  - Scan control and computing: $1,000-2,500
+  - Motion: $0-0
+  - Enclosure and chamber: $1,500-2,000
+  - Heated plate: $500-1,000
+  - Gas and O2: $2,500-4,500
+  - Safety: $3,000-3,500
+  - Stock and fabrication: $4,500-9,000
+  - Powder handling: $0-2,500
+  - Monitoring: $4,500-6,500
+- **FT1**: $36,500-61,000 (without the monitoring group: $31,500-53,000); vendors at or over $3,500 (PO, exact): Zaber ($6,029); on cards (every other vendor, high prices): $38,500, 3.8x one card's $10,000 monthly limit (1.9x a department custodian card's $20,000)
+  - Laser and optics (used): $5,500-8,500
+  - Scan control and computing: $1,500-3,000
+  - Motion: $6,000-6,000
+  - Enclosure and chamber: $1,500-2,000
+  - Heated plate: $1,500-2,000
+  - Gas and O2: $3,500-6,500
+  - Safety: $3,000-3,500
+  - Stock and fabrication: $9,500-19,000
+  - Powder handling: $0-2,500
+  - Monitoring: $5,500-8,000
+- **FT1V**: $43,000-65,500 (without the monitoring group: $38,000-57,500); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,450), McMaster ($3,740); on cards (every other vendor, high prices): $31,500, 3.1x one card's $10,000 monthly limit (1.6x a department custodian card's $20,000)
+  - Laser and optics (used): $5,000-8,000
+  - Scan control and computing: $1,500-3,000
+  - Motion: $6,000-6,000
+  - Enclosure and chamber: $11,500-13,500
+  - Heated plate: $1,000-1,500
+  - Gas and O2: $2,500-4,000
+  - Safety: $3,000-3,500
+  - Stock and fabrication: $7,500-15,500
+  - Powder handling: $0-2,500
+  - Monitoring: $5,000-7,500
+
+Milestones (working days -> weeks):
+
+- FT-0 single-track bench: FIRST TRACKS at 12-34 working days = 2.5-6.9 weeks
+- FT-1 purge-box LPBF (stages on one PO): FIRST TRACKS at 16-45 working days = 3.2-9.0 weeks
+- FT-1 purge-box LPBF (stages on one PO): FIRST COUPONS at 21-55 working days = 4.2-11.0 weeks
+- FT-1 purge-box LPBF (stages on one PO): FIRST BARS at 23-60 working days = 4.6-12.0 weeks
+- FT-1 purge-box LPBF (stages on PCards): FIRST TRACKS at 16-45 working days = 3.2-9.0 weeks
+- FT-1 purge-box LPBF (stages on PCards): FIRST COUPONS at 21-55 working days = 4.2-11.0 weeks
+- FT-1 purge-box LPBF (stages on PCards): FIRST BARS at 23-60 working days = 4.6-12.0 weeks
+- FT-1V same, in a stock vacuum chamber: FIRST TRACKS at 21-60 working days = 4.2-11.9 weeks
+- FT-1V same, in a stock vacuum chamber: FIRST COUPONS at 26-70 working days = 5.2-13.9 weeks
+
+Shop throughput against FT-1 purge-box LPBF (stages on PCards): FIRST COUPONS and FIRST BARS (early with the low hours, late with the full hours):
+
+- 5 shop h a working day: coupons 5.5-11.0 weeks, bars 5.9-12.0 weeks
+- 8 shop h a working day: coupons 4.2-8.5 weeks, bars 4.6-9.5 weeks
+- 12 shop h a working day: coupons 3.5-7.1 weeks, bars 3.9-8.1 weeks
+
+Layout sketch: bed 63 mm above the box floor, 140 mm below the window; lens 363 mm above the floor; overall ~768 mm with the stage below.

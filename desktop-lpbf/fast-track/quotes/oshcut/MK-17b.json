@@ -1,0 +1,385 @@
+{
+ "pid": "MK-17b",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-17b.step",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [
+      "bendRadiiAdjusted",
+      "unsupportedBendsWarning"
+     ],
+     "name": "MK-17b",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 49,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.08,
+    "on_consignment": false
+   },
+   "size": "2.362 in x 1.575 in x 1.339 in",
+   "model_thickness_in": 0.08,
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto",
+    "options": [
+     {
+      "die_id": 15,
+      "name": "Standard 10 mm",
+      "inner_radius_in": 0.044
+     },
+     {
+      "die_id": 16,
+      "name": "Standard 12 mm",
+      "inner_radius_in": 0.049
+     },
+     {
+      "die_id": 17,
+      "name": "Standard 16 mm",
+      "inner_radius_in": 0.077
+     },
+     {
+      "die_id": 18,
+      "name": "Standard 20 mm",
+      "inner_radius_in": 0.097
+     },
+     {
+      "die_id": 19,
+      "name": "Standard 24 mm",
+      "inner_radius_in": 0.116
+     },
+     {
+      "die_id": 39,
+      "name": "Low-marking 12 mm",
+      "inner_radius_in": 0.049
+     },
+     {
+      "die_id": 40,
+      "name": "Low-marking 16 mm",
+      "inner_radius_in": 0.077
+     },
+     {
+      "die_id": 41,
+      "name": "Low-marking 24 mm",
+      "inner_radius_in": 0.116
+     }
+    ]
+   },
+   "holes": [
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.7232,
+      "y": -1.1811
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.7232,
+      "y": -0.3937
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 0.2098,
+      "y": -1.2598
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 0.2098,
+      "y": -0.315
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [
+    {
+     "contour_id": 6,
+     "angle_deg": -90,
+     "length_in": 1.5748
+    },
+    {
+     "contour_id": 7,
+     "angle_deg": 90,
+     "length_in": 1.5748
+    }
+   ],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 10.1967,
+     "bbox_in": {
+      "min": {
+       "x": -3.1169,
+       "y": -1.5748
+      },
+      "max": {
+       "x": 0.4066,
+       "y": 0
+      }
+     }
+    },
+    {
+     "contour_id": 3,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "inner",
+     "closed": true,
+     "length_in": 2.0472,
+     "bbox_in": {
+      "min": {
+       "x": -1.827,
+       "y": -1.063
+      },
+      "max": {
+       "x": -1.3545,
+       "y": -0.5118
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 5052 H32",
+   "size": "60.00 mm x 40.00 mm x 34.00 mm",
+   "bend_count": 2,
+   "manufacturable": true,
+   "findings": [
+    {
+     "severity": "warning",
+     "key": "bendRadiiAdjusted",
+     "title": "Bend radii adjusted",
+     "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 60.00 mm x 40.00 mm x 34.00 mm | 60.00 mm x 40.00 mm x 34.00 mm\nThickness | 2.032 mm | 2.032 mm\nInner bend radius* | 1.118 mm | 2.032 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+    },
+    {
+     "severity": "warning",
+     "key": "unsupportedBendsWarning",
+     "title": "Reduced flange support",
+     "detail": "1 bend has reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
+    }
+   ],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 49,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.08,
+    "on_consignment": false
+   },
+   "size": "2.362 in x 1.575 in x 1.339 in",
+   "model_thickness_in": 0.08,
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto",
+    "options": [
+     {
+      "die_id": 15,
+      "name": "Standard 10 mm",
+      "inner_radius_in": 0.044
+     },
+     {
+      "die_id": 16,
+      "name": "Standard 12 mm",
+      "inner_radius_in": 0.049
+     },
+     {
+      "die_id": 17,
+      "name": "Standard 16 mm",
+      "inner_radius_in": 0.077
+     },
+     {
+      "die_id": 18,
+      "name": "Standard 20 mm",
+      "inner_radius_in": 0.097
+     },
+     {
+      "die_id": 19,
+      "name": "Standard 24 mm",
+      "inner_radius_in": 0.116
+     },
+     {
+      "die_id": 39,
+      "name": "Low-marking 12 mm",
+      "inner_radius_in": 0.049
+     },
+     {
+      "die_id": 40,
+      "name": "Low-marking 16 mm",
+      "inner_radius_in": 0.077
+     },
+     {
+      "die_id": 41,
+      "name": "Low-marking 24 mm",
+      "inner_radius_in": 0.116
+     }
+    ]
+   },
+   "holes": [
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.7232,
+      "y": -1.1811
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.7232,
+      "y": -0.3937
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 0.2098,
+      "y": -1.2598
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": 0.2098,
+      "y": -0.315
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [
+    {
+     "contour_id": 6,
+     "angle_deg": -90,
+     "length_in": 1.5748
+    },
+    {
+     "contour_id": 7,
+     "angle_deg": 90,
+     "length_in": 1.5748
+    }
+   ],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 10.1967,
+     "bbox_in": {
+      "min": {
+       "x": -3.1169,
+       "y": -1.5748
+      },
+      "max": {
+       "x": 0.4066,
+       "y": 0
+      }
+     }
+    },
+    {
+     "contour_id": 3,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "inner",
+     "closed": true,
+     "length_in": 2.0472,
+     "bbox_in": {
+      "min": {
+       "x": -1.827,
+       "y": -1.063
+      },
+      "max": {
+       "x": -1.3545,
+       "y": -0.5118
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 246.28
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 201.28
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-16",
+     "business_days": 3,
+     "total_usd": 36.28
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-30",
+     "business_days": 11,
+     "total_usd": 24.99
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 2,
+ "applied": []
+}

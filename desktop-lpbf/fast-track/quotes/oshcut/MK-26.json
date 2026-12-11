@@ -1,0 +1,283 @@
+{
+ "pid": "MK-26",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-26.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [],
+     "name": "MK-26",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 76,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.25,
+    "on_consignment": false
+   },
+   "size": "4.386 in x 1.984 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 12.4292,
+     "bbox_in": {
+      "min": {
+       "x": -4.2047,
+       "y": 0
+      },
+      "max": {
+       "x": 0.1811,
+       "y": 1.9843
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 6061 T6",
+   "size": "111.40 mm x 50.40 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 76,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.25,
+    "on_consignment": false
+   },
+   "size": "4.386 in x 1.984 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "none",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 12.4292,
+     "bbox_in": {
+      "min": {
+       "x": -4.2047,
+       "y": 0
+      },
+      "max": {
+       "x": 0.1811,
+       "y": 1.9843
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 229.4
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 184.4
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 19.4
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 9.8
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_4": {
+   "id": 4278483,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-26",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 1940,
+   "qty": 4,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_4": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 258.88
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 213.88
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 48.88
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 28.44
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  },
+  "qty_5": {
+   "id": 4278483,
+   "guid": "<redacted>",
+   "customer_id": -1,
+   "customer_user_id": -1,
+   "order_id": "<redacted>",
+   "internal_id": null,
+   "name": "MK-26",
+   "description": null,
+   "item_id": 0,
+   "part_id": "<redacted>",
+   "parent_part_id": null,
+   "is_part": 1,
+   "has_laser": 0,
+   "has_tube_laser": 0,
+   "has_finishing": 0,
+   "has_bending": 0,
+   "has_tapping": 0,
+   "has_powder": 0,
+   "material_sheet_id": -1,
+   "material_tube_id": -1,
+   "estimated_cut_time": 0,
+   "area_in": 0,
+   "status": null,
+   "customer_notes": null,
+   "system_notes": null,
+   "price": null,
+   "price_cents": 1222,
+   "qty": 5,
+   "options": null,
+   "display_order": 0,
+   "deleted": 0,
+   "_http": 200
+  },
+  "quote_5": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 268.65
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 223.65
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 58.65
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 34.65
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": []
+}

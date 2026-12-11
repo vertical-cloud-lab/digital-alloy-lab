@@ -1,0 +1,83 @@
+mk,part,bed,max_W_cm2,mean_W_cm2,z_min,z_max
+MK-01,"Deck plate, 306 x 245 (MK-01)",t3,0.05,0.05,-62.7,-52.7
+MK-01,Stud nuts and washers in the deck's counterbores (4),t3,0.05,0.05,-56.2,-52.2
+MK-01,"Deck plate, 306 x 245 (MK-01)",d40,0.05,0.05,-62.7,-52.7
+MK-01,Stud nuts and washers in the deck's counterbores (4),d40,0.05,0.05,-56.2,-52.2
+MK-02,"Inner clamp ring, Ø120 (MK-02)",t3,0.345,0.152,142.1,148.1
+MK-02,"Window ring, Ø100 seat (MK-02)",t3,0.0,0.0,150.0,157.5
+MK-02,Window retaining flange (MK-02),t3,0.0,0.0,157.5,166.5
+MK-02,"Window-stack screws, M3 x 12 flat head, flush (8)",t3,0.0,0.0,162.0,163.5
+MK-02,"Cover-slide holder, Ø92 opening (MK-02)",t3,0.398,0.155,125.5,142.1
+MK-02,"Inner clamp ring, Ø120 (MK-02)",d40,0.354,0.16,142.1,148.1
+MK-02,"Window ring, Ø100 seat (MK-02)",d40,0.0,0.0,150.0,157.5
+MK-02,Window retaining flange (MK-02),d40,0.0,0.0,157.5,166.5
+MK-02,"Window-stack screws, M3 x 12 flat head, flush (8)",d40,0.0,0.0,162.0,163.5
+MK-02,"Cover-slide holder, Ø92 opening (MK-02)",d40,0.406,0.165,125.5,142.1
+MK-03,"Well block, Ø40.00 bore (MK-03)",d40,0.05,0.05,-40.0,0.0
+MK-04,Heater plate Ø39.8 x 24 (MK-04),d40,0.05,0.05,-30.0,-6.0
+MK-05,Substrate disc Ø39.8 x 6 (MK-05),d40,0.05,0.05,-6.0,0.0
+MK-06,Piston rod (MK-06),t3,0.05,0.05,-106.6,-22.0
+MK-06,"Potted lead plug, vacuum epoxy (MK-06)",t3,0.05,0.05,-106.6,-91.6
+MK-06,Piston rod (MK-06),d40,0.05,0.05,-106.6,-22.0
+MK-06,"Potted lead plug, vacuum epoxy (MK-06)",d40,0.05,0.05,-106.6,-91.6
+MK-07,"Rod gland plate, 2 O-rings (MK-07)",t3,0.05,0.05,-76.6,-64.6
+MK-07,Gland screws M5 x 25 with bonded seals (4),t3,0.05,0.05,-76.6,-71.6
+MK-07,"Rod gland plate, 2 O-rings (MK-07)",d40,0.05,0.05,-76.6,-64.6
+MK-07,Gland screws M5 x 25 with bonded seals (4),d40,0.05,0.05,-76.6,-71.6
+MK-08,Carriage bracket and arm (MK-08),d40,0.747,0.095,-31.7,35.0
+MK-08,"Hopper, 20 x 46, ~30 cm3 (MK-08)",d40,2.969,0.651,2.0,35.0
+MK-08,Cord clamp (MK-08),d40,3.859,1.234,3.0,12.0
+MK-09,Scan-head flange plate (MK-09),t3,0.0,0.0,351.7,471.7
+MK-09,Flange-to-beam angle brackets (MK-09),t3,0.0,0.0,421.7,451.7
+MK-09,Head-plate top flange on both cross-beams (MK-09),t3,0.0,0.0,451.7,463.7
+MK-09,"Head-plate gussets, 3 (MK-09)",t3,0.0,0.0,385.0,451.7
+MK-09,"Head far-side support plate, between both cross-beams (MK-09)",t3,0.0,0.0,351.7,471.7
+MK-09,Far-side support angle brackets (MK-09),t3,0.0,0.0,421.7,451.7
+MK-09,Scan-head flange plate (MK-09),d40,0.0,0.0,351.7,471.7
+MK-09,Flange-to-beam angle brackets (MK-09),d40,0.0,0.0,421.7,451.7
+MK-09,Head-plate top flange on both cross-beams (MK-09),d40,0.0,0.0,451.7,463.7
+MK-09,"Head-plate gussets, 3 (MK-09)",d40,0.0,0.0,385.0,451.7
+MK-09,"Head far-side support plate, between both cross-beams (MK-09)",d40,0.0,0.0,351.7,471.7
+MK-09,Far-side support angle brackets (MK-09),d40,0.0,0.0,421.7,451.7
+MK-10,"Beam-tube lens collar, clamped on the lens (MK-10)",t3,0.0,0.0,285.1,328.1
+MK-10,"Beam tube centre section, split, long (MK-10)",t3,0.0,0.0,163.5,288.1
+MK-10,"Beam-tube lens collar, clamped on the lens (MK-10)",d40,0.0,0.0,285.1,328.1
+MK-10,"Beam tube centre section, split, long (MK-10)",d40,0.0,0.0,163.5,288.1
+MK-11,Slot nozzle 45 x 4 mm (MK-11),d40,2.55,0.215,-1.0,9.0
+MK-11,Exhaust collector (MK-11),d40,2.785,0.341,0.0,10.0
+MK-12,Stage shield (MK-12),t3,0.05,0.05,-52.7,-22.7
+MK-12,Stage shield (MK-12),d40,0.05,0.05,-52.7,-22.7
+MK-15,"Rod-end block: clamp, lead pocket, AE face (MK-15)",t3,0.05,0.05,-124.6,-84.6
+MK-15,Rod clamp screw M4,t3,0.05,0.05,-98.1,-91.1
+MK-15,Piston-stage bracket plate and riser (MK-15),t3,0.05,0.05,-242.6,-212.6
+MK-15,"Bracket-plate screws to the base rails, M6 (4)",t3,0.05,0.05,-232.6,-226.6
+MK-15,"Rod-end block: clamp, lead pocket, AE face (MK-15)",d40,0.05,0.05,-124.6,-84.6
+MK-15,Rod clamp screw M4,d40,0.05,0.05,-98.1,-91.1
+MK-15,Piston-stage bracket plate and riser (MK-15),d40,0.05,0.05,-242.6,-212.6
+MK-15,"Bracket-plate screws to the base rails, M6 (4)",d40,0.05,0.05,-232.6,-226.6
+MK-16,Overflow cup (MK-16),d40,0.05,0.05,-62.7,-41.0
+MK-19,Camera port ring with a Ø1 in. window and cover slide (MK-19),t3,0.0,0.0,150.0,157.0
+MK-19,"Camera port window, Ø25.4 x 3 fused silica",t3,0.0,0.0,152.0,155.0
+MK-19,Camera port ring with a Ø1 in. window and cover slide (MK-19),d40,0.0,0.0,150.0,157.0
+MK-19,"Camera port window, Ø25.4 x 3 fused silica",d40,0.0,0.0,152.0,155.0
+MK-20,"Camera post, arm and foot (MK-20)",t3,0.0,0.0,150.0,214.6
+MK-20,"Camera post, arm and foot (MK-20)",d40,0.0,0.0,150.0,215.4
+MK-21,"Light port ring and window (MK-21, MON2)",t3,0.091,0.06,39.7,83.2
+MK-21,"Light port ring and window (MK-21, MON3)",t3,0.212,0.103,39.1,82.7
+MK-21,"Light port ring and window (MK-21, MON2)",d40,0.088,0.059,39.7,83.2
+MK-21,"Light port ring and window (MK-21, MON3)",d40,0.25,0.116,39.1,82.7
+MK-24,"Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",t3,0.05,0.05,-40.0,0.0
+MK-25,Heater plate 112 x 51 x 24 (MK-25),t3,0.05,0.05,-30.0,-6.0
+MK-25,"Dowel pins Ø4 x 8, heater plate to substrate (2)",t3,0.05,0.05,-10.0,-3.0
+MK-25,"Substrate screws, M3 x 25 socket head from below (4)",t3,0.05,0.05,-28.0,-25.0
+MK-26,Substrate 112 x 51 x 6 (MK-26),t3,0.05,0.05,-6.0,0.0
+MK-27,"Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",t3,1.291,0.182,2.0,14.0
+MK-27,"PEEK base plate under the slot nozzle, 2 mm (MK-27)",t3,0.305,0.057,0.0,2.0
+MK-27,"Deflector pin Ø4 x 12, in the plenum on the feed's axis (MK-27f)",t3,0.46,0.15,2.0,14.0
+MK-27,"Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 mesh spacers, across the slot channel (MK-27e)",t3,0.522,0.173,1.5,6.5
+MK-27,"Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",t3,1.303,0.235,2.0,15.0
+MK-27,"PEEK base plate under the exhaust collector, 2 mm (MK-27)",t3,0.305,0.058,0.0,2.0
+MK-28,Carriage bracket and arm (MK-28),t3,0.319,0.1,-31.7,95.0
+MK-28,"Hopper, 30 x 57, ~125 cm3 (MK-28)",t3,1.144,0.22,2.0,95.0
+MK-28,Cord clamp (MK-28),t3,1.311,0.511,3.0,42.0
+MK-30,"Overflow cup, T3 (MK-30)",t3,0.05,0.05,-62.7,-41.0

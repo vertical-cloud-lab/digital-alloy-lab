@@ -1,0 +1,326 @@
+{
+ "pid": "MK-02a-blank",
+ "steps": {
+  "create": {
+   "success": true,
+   "order_guid": "<redacted>",
+   "cart_url": "<redacted>",
+   "parts": [
+    {
+     "file": "MK-02a-blank.dxf",
+     "warnings": [],
+     "part_id": "<redacted>",
+     "type": "sheetMetal",
+     "dfm_errors": [],
+     "dfm_warnings": [
+      "smallContourWarn"
+     ],
+     "name": "MK-02a-blank",
+     "qty": 1
+    }
+   ],
+   "_http": 200
+  },
+  "get_part": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "size": "4.724 in x 4.724 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "deburring",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -3.8933,
+      "y": -1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.3622,
+      "y": -2.1654
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8311,
+      "y": -1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -4.5276,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -3.8933,
+      "y": 1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 6,
+     "diameter_in": 3.5433,
+     "center_in": {
+      "x": -2.3622,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 7,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.1969,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 8,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.3622,
+      "y": 2.1654
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 9,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8311,
+      "y": 1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 14.8422,
+     "bbox_in": {
+      "min": {
+       "x": -4.7244,
+       "y": -2.3622
+      },
+      "max": {
+       "x": 0,
+       "y": 2.3622
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "dfm": {
+   "part_type": "sheetMetal",
+   "material": "Aluminum 6061 T6",
+   "size": "120.00 mm x 120.00 mm",
+   "bend_count": 0,
+   "manufacturable": true,
+   "findings": [
+    {
+     "severity": "warning",
+     "key": "smallContourWarn",
+     "title": "Small holes",
+     "detail": "Your drawing has 8 holes that are smaller than recommended. We can still cut these features, but very small holes may have reduced edge quality. The recommended minimum hole size for the selected material is 4.737 mm."
+    }
+   ],
+   "_http": 200
+  },
+  "get_part_after": {
+   "part_type": "sheetMetal",
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "size": "4.724 in x 4.724 in",
+   "units": "mm",
+   "scale_factor": 1,
+   "native_units_per_inch": 25.4,
+   "mirrored": false,
+   "finishing": "deburring",
+   "type_options": [
+    "sheetMetal"
+   ],
+   "bend_die": {
+    "source": "auto"
+   },
+   "holes": [
+    {
+     "contour_id": 1,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -3.8933,
+      "y": -1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 2,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.3622,
+      "y": -2.1654
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 3,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8311,
+      "y": -1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 4,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -4.5276,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 5,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -3.8933,
+      "y": 1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 6,
+     "diameter_in": 3.5433,
+     "center_in": {
+      "x": -2.3622,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 7,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.1969,
+      "y": 0
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 8,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -2.3622,
+      "y": 2.1654
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    },
+    {
+     "contour_id": 9,
+     "diameter_in": 0.1339,
+     "center_in": {
+      "x": -0.8311,
+      "y": 1.5311
+     },
+     "hole_type": "HOLE_TYPE_STANDARD"
+    }
+   ],
+   "bends": [],
+   "other_contours": [
+    {
+     "contour_id": 0,
+     "cutting_method": "CUTTING_METHOD_CUT",
+     "shape": "outer",
+     "closed": true,
+     "length_in": 14.8422,
+     "bbox_in": {
+      "min": {
+       "x": -4.7244,
+       "y": -2.3622
+      },
+      "max": {
+       "x": 0,
+       "y": 2.3622
+      }
+     }
+    }
+   ],
+   "_http": 200
+  },
+  "quote_1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-11",
+     "business_days": 0,
+     "total_usd": 279.74
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-14",
+     "business_days": 1,
+     "total_usd": 234.74
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-15",
+     "business_days": 2,
+     "total_usd": 69.74
+    },
+    {
+     "name": "Standby",
+     "ship_date": "2026-12-29",
+     "business_days": 10,
+     "total_usd": 28.58
+    }
+   ],
+   "prices_valid_until": "2026-12-11T17:30:00.000Z",
+   "_http": 200
+  }
+ },
+ "bends_found": 0,
+ "applied": []
+}

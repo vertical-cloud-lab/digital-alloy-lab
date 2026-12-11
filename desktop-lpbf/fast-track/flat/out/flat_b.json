@@ -1,0 +1,2318 @@
+{
+ "made": "2026-12-11 03:52 UTC",
+ "source": "flat/flat_b.py",
+ "vendor_data": "OSH Cut public API materials, read 2026-12-11 (rows in SHEETS)",
+ "pieces": [
+  {
+   "pid": "MK-03",
+   "name": "Well block, 40.00 H7 bore",
+   "state": "FT-0",
+   "disposition": "stays machined",
+   "why": "the 40.00 H7 bore (boring head, Ra 0.8, cylindricity 0.01) and the 0.02-flat powder-plane top on a 40 mm block: no sheet is 40 thick (OSH Cut's 6061 stops at 0.75 in.) and a laser edge holds +-0.13, not H7",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "heater and thermocouple holes in the -X face on the drill press (vise and fence), 6.1 drill",
+     "minutes": 25.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 2,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "simplest_version": "drill the four \u00d86.1 x 21 heater holes and the TC hole in the -X face on the drill press (vise, fence, depth stop) instead of a third mill setup: 3 -> 2 mill setups",
+   "step_machined": "flat/out/step-machined/MK-03.step"
+  },
+  {
+   "pid": "MK-03s",
+   "name": "Macor standoffs (4)",
+   "state": "FT-0",
+   "disposition": "stays machined",
+   "why": "Macor (machinable ceramic) standoffs: no laser or waterjet vendor cuts it to 12.70 +-0.02 lengths; lathe or diamond saw",
+   "layers": [],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 0,
+    "lathe_ops": 3
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 3
+   },
+   "model_change": "none",
+   "simplest_version": "diamond-saw 4 lengths off the 5/16 in. rod, drill 3.4, lap the ends together in a holder to 12.70 (no change in setups: lathe work only)",
+   "step_machined": "flat/out/step-machined/MK-03s.step"
+  },
+  {
+   "pid": "MK-04",
+   "name": "Heater plate",
+   "state": "FT-0",
+   "disposition": "stays machined",
+   "why": "turned 39.80 0/-0.025 sliding fit in the H7 bore, rope groove, rod socket 12.95 H, heater holes: lathe work",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "radial M3 set-screw hole on the drill press in a V-block, tap by hand",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 4
+   },
+   "setups_after": {
+    "mill": 2,
+    "lathe_ops": 4
+   },
+   "model_change": "none",
+   "simplest_version": "the radial M3 set-screw hole on the drill press in a V-block (tap by hand): 3 -> 2 mill setups",
+   "step_machined": "flat/out/step-machined/MK-04.step"
+  },
+  {
+   "pid": "MK-05",
+   "name": "Substrate discs (10)",
+   "state": "FT-0",
+   "disposition": "machined, simplified",
+   "why": "laser-cut blank from 1/4 in. 6061 (6.35 +-0.25) replaces turning, parting and the csk setup. The outline is left as cut: drawn \u00d839.60 so the worst laser edge (+0.13) still clears the 40.000 bore by 0.135 a side (0.135-0.265 a side as cut, against 0.10 machined); the heater plate under it (MK-04, machined) keeps the 0.10 guide fit and the rope seal, so the substrate only has to stay inside it. The top (powder reference, flatness 0.02) still needs one facing pass: rolled plate is not 0.02 flat",
+   "layers": [
+    {
+     "pid": "MK-05",
+     "name": "substrate disc blank \u00d839.60 (laser-cut 1/4 in. 6061; top faced to 6.00 on the lathe)",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 10,
+     "pieces_per_pattern": 1,
+     "spare": true,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      39.6,
+      39.6,
+      6.35
+     ],
+     "dxf": "flat/out/dxf/MK-05.dxf",
+     "step": "flat/out/step/MK-05.step",
+     "upload": "DXF",
+     "dfm_notes": [
+      "1.0 mm2 of web narrower than the recommended wall 2.12 (t/3)",
+      "hole 2.40 (M2) under the recommended 3.17 (0.5 x t): allowed, expect taper"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "face the top of each disc to 6.00 +-0.05 in soft jaws (lathe), 10 discs",
+     "minutes": 30.0
+    },
+    {
+     "what": "countersink the 3 x \u00d82.4 holes 90 deg for the M2 flat heads after facing (drill press, depth stop), 10 discs",
+     "minutes": 15.0
+    },
+    {
+     "what": "deburr the laser edge",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 1,
+    "lathe_ops": 3
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 1
+   },
+   "model_change": "MK-05 \u00d839.60 (was 39.80): no assembly change; the stack height stays 6.00 after facing",
+   "containment": {
+    "outside_mm3": 14.5,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 75.6,
+    "inside": true
+   },
+   "step_machined": "flat/out/step-machined/MK-05.step"
+  },
+  {
+   "pid": "MK-06a",
+   "name": "Piston rod, box (84.6 long)",
+   "state": "FT-0",
+   "disposition": "stays machined",
+   "why": "seamless 304 tube rod: its OD is the rod seal's sealing surface (polished, no weld seam); OSH Cut's tube laser stocks welded tube only",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "lead notches by slitting disc and file, set-screw dimple on the drill press in a V-block",
+     "minutes": 34.0
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe_ops": 2
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 2
+   },
+   "model_change": "none",
+   "simplest_version": "cut the 3 lead notches 3 wide with a slitting disc and a file, from marked lines and drill the 2.5 set-screw dimple on the drill press in a V-block: all mill setups go",
+   "step_machined": "flat/out/step-machined/MK-06a.step"
+  },
+  {
+   "pid": "MK-06c",
+   "name": "Piston rod, box, T3 bed (84.6 long)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "seamless 304 tube rod: its OD is the rod seal's sealing surface (polished, no weld seam); OSH Cut's tube laser stocks welded tube only",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "lead notches by slitting disc and file, set-screw dimple on the drill press in a V-block",
+     "minutes": 50.0
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe_ops": 2
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 2
+   },
+   "model_change": "none",
+   "simplest_version": "cut the 5 lead notches 3 wide with a slitting disc and a file, from marked lines and drill the 2.5 set-screw dimple on the drill press in a V-block: all mill setups go",
+   "step_machined": "flat/out/step-machined/MK-06c.step"
+  },
+  {
+   "pid": "MK-06d",
+   "name": "Piston rod, box, \u00d825 bed (84.6 long)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "seamless 304 tube rod: its OD is the rod seal's sealing surface (polished, no weld seam); OSH Cut's tube laser stocks welded tube only",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "lead notches by slitting disc and file, set-screw dimple on the drill press in a V-block",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 1,
+    "lathe_ops": 2
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 2
+   },
+   "model_change": "none",
+   "simplest_version": "cut the no notches (\u00d825 rod) and drill the 2.5 set-screw dimple on the drill press in a V-block: all mill setups go",
+   "step_machined": "flat/out/step-machined/MK-06d.step"
+  },
+  {
+   "pid": "MK-08a",
+   "name": "Hopper wall A (with both end walls)",
+   "state": "FT-1",
+   "disposition": "already sheet",
+   "why": "bent 0.79 mm 304 shell (parts.py's flat pattern): re-exported with bend lines on layer BEND and the bent STEP",
+   "layers": [
+    {
+     "pid": "MK-08a",
+     "name": "Hopper wall A (with both end walls)",
+     "process": "laser-cut, bent (press brake)",
+     "vendor_first": "SendCutSend",
+     "material": "304 stainless 0.030-0.031 in. (SendCutSend's 304)",
+     "thickness_in": 0.031,
+     "thickness_mm": 0.79,
+     "thickness_tol": "SendCutSend gauge",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [
+      {
+       "angle": 64.8,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.287,
+       "what": "lip"
+      },
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.787,
+       "what": "end -y"
+      },
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.787,
+       "what": "end +y"
+      }
+     ],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      86.41,
+      38.89,
+      0.79
+     ],
+     "dxf": "flat/out/dxf/MK-08a.dxf",
+     "step": "flat/out/step/MK-08a.step",
+     "upload": "STEP",
+     "dfm_notes": [
+      "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
+      "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)",
+      "the two M2 cord-clamp holes sit 3.0 above the lip's bend line (edge 1.8 from it, under the usual 2t + r = 2.4): watch for distortion; they set the flat cord clamp's M2 height (z 9)"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV",
+     "minutes": 20.0
+    }
+   ],
+   "setups_before": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 0.0,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-08b",
+   "name": "Hopper wall B (with rivet flanges)",
+   "state": "FT-1",
+   "disposition": "already sheet",
+   "why": "bent 0.79 mm 304 shell (parts.py's flat pattern): re-exported with bend lines on layer BEND and the bent STEP",
+   "layers": [
+    {
+     "pid": "MK-08b",
+     "name": "Hopper wall B (with rivet flanges)",
+     "process": "laser-cut, bent (press brake)",
+     "vendor_first": "SendCutSend",
+     "material": "304 stainless 0.030-0.031 in. (SendCutSend's 304)",
+     "thickness_in": 0.031,
+     "thickness_mm": 0.79,
+     "thickness_tol": "SendCutSend gauge",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [
+      {
+       "angle": 64.8,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.287,
+       "what": "lip"
+      },
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.787,
+       "what": "flange -y"
+      },
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.787,
+       "what": "flange +y"
+      }
+     ],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      57.97,
+      38.89,
+      0.79
+     ],
+     "dxf": "flat/out/dxf/MK-08b.dxf",
+     "step": "flat/out/step/MK-08b.step",
+     "upload": "STEP",
+     "dfm_notes": [
+      "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
+      "as folded, this wall's end flanges land at the same y as wall a's end walls (both +-(hw/2 + r .. hw/2 + r + t)): parts.py's flat patterns give both panels the hopper's inside length hw, so b's flanges cannot nest inside a's end walls. Shorten b's panel by 2t (1.6 mm) and move its rivet holes with it, or open a's end walls by 2t, before ordering",
+      "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV",
+     "minutes": 20.0
+    }
+   ],
+   "setups_before": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 0.0,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-08c",
+   "name": "Cord clamp",
+   "state": "FT-1",
+   "disposition": "flat",
+   "why": "three plates stacked out from wall A replace the milled bar: the middle plate's lower edge is the cord groove's roof (z 3.1) and the two 0.81 mm side plates hang 1.12 lower, so the \u00d83.2 cord sits on both edges and the roof with its center at z 1.5, x 1.96 (machined 1.5 and 2.0); groove 2.29 wide (machined 3.2). The M2 move to z 9.0 to meet MK-08a's holes (3.0 above the lip's bend line in its flat pattern: the machined clamp's z 6 is on that bend), so the clamp runs up to z 12 (ft_model's top; the machined 10.5)",
+   "layers": [
+    {
+     "pid": "MK-08c-1",
+     "name": "cord clamp, wall-side plate",
+     "process": "laser-cut",
+     "vendor_first": "SendCutSend",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.032,
+     "thickness_mm": 0.813,
+     "thickness_tol": "+/- 0.003\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      46.0,
+      9.38,
+      0.813
+     ],
+     "dxf": "flat/out/dxf/MK-08c-1.dxf",
+     "step": "flat/out/step/MK-08c-1.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-08c-2",
+     "name": "cord clamp, middle plate (M2 tapped; its edge is the groove's roof)",
+     "process": "laser-cut",
+     "vendor_first": "SendCutSend",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.09,
+     "thickness_mm": 2.286,
+     "thickness_tol": "+ 0.013\", - 0.005\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {
+      "M2": 2
+     },
+     "tap_face": "either (through)",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      46.0,
+      8.9,
+      2.286
+     ],
+     "dxf": "flat/out/dxf/MK-08c-2.dxf",
+     "step": "flat/out/step/MK-08c-2.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-08c-3",
+     "name": "cord clamp, outer plate (clearance for the M2 x 4 tips)",
+     "process": "laser-cut",
+     "vendor_first": "SendCutSend",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.032,
+     "thickness_mm": 0.813,
+     "thickness_tol": "+/- 0.003\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      46.0,
+      9.38,
+      0.813
+     ],
+     "dxf": "flat/out/dxf/MK-08c-3.dxf",
+     "step": "flat/out/step/MK-08c-3.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "bond the outer plate to the middle one (high-temperature epoxy), RTV the cord into the groove",
+     "minutes": 15.0
+    },
+    {
+     "what": "deburr",
+     "minutes": 5.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "clamp z 2.62-12.0 (machined 1.5-10.5; ft_model 3-12), 3.91 thick (machined 4.0); M2 at z 9 (machined 6, which missed MK-08a's holes)",
+   "containment": {
+    "outside_mm3": 304.8,
+    "outside_envelope_mm3": 269.9,
+    "machined_minus_flat_mm3": 97.7,
+    "inside": false
+   },
+   "checks": [
+    {
+     "state": "FT-1",
+     "bed": "d40",
+     "swaps": [
+      "Carriage bracket and arm (MK-08)",
+      "Cord clamp (MK-08)"
+     ],
+     "clashes": 0,
+     "beam_hits": 0,
+     "recoater_clashes": 0,
+     "nearest": [
+      {
+       "mover": "Carriage bracket and arm (MK-08)",
+       "part": "Stage shield (MK-12)",
+       "min_gap_mm": 0.93,
+       "at_hx": -70.0,
+       "ft_model_gap_mm": 2.0
+      },
+      {
+       "mover": "Carriage bracket and arm (MK-08)",
+       "part": "Well-block heater and TC leads",
+       "min_gap_mm": 2.05,
+       "at_hx": -70.0,
+       "ft_model_gap_mm": 2.05
+      },
+      {
+       "mover": "Cord clamp (MK-08)",
+       "part": "Well block, \u00d840.00 bore (MK-03)",
+       "min_gap_mm": 2.62,
+       "at_hx": -19.1,
+       "ft_model_gap_mm": 3.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pid": "MK-08d",
+   "name": "Hopper arm, \u00d840 (X-LSM150B, 69 long)",
+   "state": "FT-1",
+   "disposition": "flat",
+   "why": "laser-cut 1/4 in. 6061 plate (6.35 thick, machined 8): it sits on the bracket's notch floor (z 27) as before, and the hopper still hangs from MK-08a's screw holes, so the blade height does not change; the arm is half as stiff in bending (t^3) but a 69 mm cantilever of it deflects ~0.005 mm under a 1 N hopper. The bracket screw becomes an M3 flat head in an OSH Cut countersink, moved to y 87.175 to meet the bent bracket's tap (the upright is 6.35 thick, so its centre is 0.825 mm forward)",
+   "layers": [
+    {
+     "pid": "MK-08d",
+     "name": "hopper arm, 1/4 in. 6061 plate",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {
+      "M3": 1
+     },
+     "csk_face": [
+      "top"
+     ],
+     "hardware": {},
+     "flat_size_mm": [
+      16.0,
+      69.0,
+      6.35
+     ],
+     "dxf": "flat/out/dxf/MK-08d.dxf",
+     "step": "flat/out/step/MK-08d.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "deburr",
+     "minutes": 5.0
+    },
+    {
+     "what": "drill 2.5 x 8 and tap M3 x 6 the two holes in the hopper end (x +-4, 4 mm above the underside) through a drill guide",
+     "minutes": 15.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "arm 6.35 thick (z 27-33.35, was 27-35); bracket screw hole at y 87.17 (was 88.00), M3 x 10 flat head",
+   "containment": {
+    "outside_mm3": 117.0,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 1782.6,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-08e",
+   "name": "Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",
+   "state": "FT-1",
+   "disposition": "flat",
+   "why": "L bent from 1/4 in. 304 #1 (OSH Cut bends 304 to 0.5 in.): upright EI 1.4x the machined 6061 8 mm upright's (E 193 vs 69 GPa), sideways 2.2x; the foot 6.35 thick (machined 6) leaves 1.65 mm under the stage shield (was 2.0). Inside bend radius = t (6.35), like the machined R6.5 fillet. The foot's four M3 move to the carriage rows at +5/+15 (MK-28e's; the -5 row would sit in the bend), flat heads in OSH Cut countersinks, and the foot runs 1.5 mm longer (to +19.5) so the +15 countersinks keep 1 mm of edge. The upright's height (z 27 notch floor) comes from the flat length and the bend (+-0.25): shim under the arm to set the blade",
+   "layers": [
+    {
+     "pid": "MK-08e",
+     "name": "carriage bracket, bent 1/4 in. 304 (foot on the X-LSM150B carriage)",
+     "process": "laser-cut, bent 90 deg (press brake)",
+     "vendor_first": "OSH Cut",
+     "material": "Stainless Steel 304, #1 finish",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 6.35,
+       "k_factor": 0.45,
+       "bend_allowance_mm": 14.46,
+       "flanges_mm": [
+        41.5,
+        66.7
+       ]
+      }
+     ],
+     "taps": {},
+     "tap_face": "",
+     "csk": {
+      "M3": 4
+     },
+     "csk_face": [
+      "inside of the bend (the foot's top)"
+     ],
+     "hardware": {},
+     "flat_size_mm": [
+      40.0,
+      97.26,
+      6.35
+     ],
+     "dxf": "flat/out/dxf/MK-08e.dxf",
+     "step": "flat/out/step/MK-08e.step",
+     "upload": "STEP",
+     "dfm_notes": [
+      "bend line 36.03 from the foot's end; flat 97.3 x 40; flanges 41.5 (foot, outside) and 66.7 (upright, outside); countersinks 10.8 mm from the bend's tangent"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "deburr; check the notch floor height on the carriage, shim if needed",
+     "minutes": 10.0
+    },
+    {
+     "what": "drill 2.5 x 8 and tap M3 x 6 into the upright's top edge at the notch floor (the arm screw), drill guide",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "bracket foot z -31.7 to -25.35 (was -25.7), to y +19.5 (was +18); upright 6.35 thick (y -22 to -15.65 from the carriage centre, was -22 to -14); outer corner R12.7; foot screws at carriage rows +5/+15 (was -5/+15)",
+   "containment": {
+    "outside_mm3": 1158.3,
+    "outside_envelope_mm3": 710.6,
+    "machined_minus_flat_mm3": 5236.1,
+    "inside": false
+   },
+   "checks": [
+    {
+     "state": "FT-1",
+     "bed": "d40",
+     "swaps": [
+      "Carriage bracket and arm (MK-08)",
+      "Cord clamp (MK-08)"
+     ],
+     "clashes": 0,
+     "beam_hits": 0,
+     "recoater_clashes": 0,
+     "nearest": [
+      {
+       "mover": "Carriage bracket and arm (MK-08)",
+       "part": "Stage shield (MK-12)",
+       "min_gap_mm": 0.93,
+       "at_hx": -70.0,
+       "ft_model_gap_mm": 2.0
+      },
+      {
+       "mover": "Carriage bracket and arm (MK-08)",
+       "part": "Well-block heater and TC leads",
+       "min_gap_mm": 2.05,
+       "at_hx": -70.0,
+       "ft_model_gap_mm": 2.05
+      },
+      {
+       "mover": "Cord clamp (MK-08)",
+       "part": "Well block, \u00d840.00 bore (MK-03)",
+       "min_gap_mm": 2.62,
+       "at_hx": -19.1,
+       "ft_model_gap_mm": 3.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pid": "MK-11a",
+   "name": "Slot nozzle 45 x 4",
+   "state": "FT-0",
+   "disposition": "flat",
+   "why": "four laser-cut 5052 layers screwed down by the same two M3 into MK-03: layer 2 (0.16 in., 4.06 +-0.25) is the slot, so the slot is 4.06 tall at z 2.03-6.10 (machined 4.00 +-0.05 at z 2-6), 45 wide and 4 deep (machined 2: layers 1 and 3 keep a 4 mm front wall, since a 2 x 45 strip is under OSH Cut's fragile-feature width); the plenum is the same 45 x 10 R1.6, open to the block top, 9.27 tall (machined 8). The round 1/4 in. feed socket becomes a 6.4-wide slot through layers 2-3 (7.24 tall), the tube resting on layer 1 (axis z 5.21, machined 6) and stopping on a 4.5 throat 11 mm in, bonded with high-temperature epoxy that fills 0.5-1.3 mm above it. Total 11.81 tall (machined 12): M3 low-head screws (DIN 7984) in \u00d86.5 counterbores cut through the cap",
+   "layers": [
+    {
+     "pid": "MK-11a-1",
+     "name": "nozzle layer 1: floor frame round the plenum (the slot's floor)",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.08,
+     "thickness_mm": 2.032,
+     "thickness_tol": "+/- 0.007\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      61.0,
+      25.0,
+      2.032
+     ],
+     "dxf": "flat/out/dxf/MK-11a-1.dxf",
+     "step": "flat/out/step/MK-11a-1.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-11a-2",
+     "name": "nozzle layer 2: the slot layer (slot 45 x 4.06), plenum, feed socket: one half, x2 (the second turned over for the -x side)",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.16,
+     "thickness_mm": 4.064,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 2,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      28.25,
+      25.0,
+      4.064
+     ],
+     "dxf": "flat/out/dxf/MK-11a-2.dxf",
+     "step": "flat/out/step/MK-11a-2.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-11a-3",
+     "name": "nozzle layer 3: plenum and the feed socket's upper part",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.125,
+     "thickness_mm": 3.175,
+     "thickness_tol": "+/- 0.007\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      61.0,
+      25.0,
+      3.175
+     ],
+     "dxf": "flat/out/dxf/MK-11a-3.dxf",
+     "step": "flat/out/step/MK-11a-3.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-11a-4",
+     "name": "nozzle layer 4: cap, \u00d86.5 counterbores (open to the ends) for M3 low-head screws",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.1,
+     "thickness_mm": 2.54,
+     "thickness_tol": "+ 0.013\", - 0.005\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      61.0,
+      25.0,
+      2.54
+     ],
+     "dxf": "flat/out/dxf/MK-11a-4.dxf",
+     "step": "flat/out/step/MK-11a-4.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "deburr the layers; stack them on two M3 with a thin film of high-temperature RTV (wiped thin: the slot is layer 2 plus two films), clamp to the block; check the slot with pin gauges",
+     "minutes": 25.0
+    },
+    {
+     "what": "bond the 1/4 in. feed tube into its socket with high-temperature epoxy",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 4,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "none (inside the machined envelope; screws M3 x 14 DIN 7984 low head instead of ISO 4762)",
+   "cfd_note": "no CFD covers the \u00d840 nozzle; its slot is 4.06 +-0.25 (+1.6 % nominal) at z 2.03, the plenum 16 % taller, the feed enters 0.8 mm lower through a square socket",
+   "containment": {
+    "outside_mm3": 401.5,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 872.8,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-11b",
+   "name": "Exhaust collector",
+   "state": "FT-0",
+   "disposition": "flat",
+   "why": "four laser-cut 5052 layers on the same two M3: layer 2 (1/4 in., 6.35 +-0.25) is the inlet window, so it is 50 x 6.35 at z 2.03-8.38 (machined 50 x 6.00 at z 2-8), 4 deep (machined 2, as the nozzle's); plenum 50 x 7 R1.6 as machined, 11.56 tall (machined 10). The 3/8 in. exhaust tube's round socket becomes a 9.6-wide slot through layers 1-3 (11.56 tall): the tube rests on the block top (axis z 4.76, machined 7) and stops on a 7.6 throat 8.5 mm in, bonded with epoxy. Total 13.84 tall (machined 14); M3 low-head screws in \u00d86.5 counterbores in the cap",
+   "layers": [
+    {
+     "pid": "MK-11b-1",
+     "name": "collector layer 1: frame round the plenum and the tube socket (the window's floor)",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.08,
+     "thickness_mm": 2.032,
+     "thickness_tol": "+/- 0.007\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      66.0,
+      21.0,
+      2.032
+     ],
+     "dxf": "flat/out/dxf/MK-11b-1.dxf",
+     "step": "flat/out/step/MK-11b-1.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-11b-2",
+     "name": "collector layer 2: the inlet window layer (50 x 6.35), plenum, tube socket: one half, x2 (the second turned over for the -x side)",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 2,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      29.2,
+      21.0,
+      6.35
+     ],
+     "dxf": "flat/out/dxf/MK-11b-2.dxf",
+     "step": "flat/out/step/MK-11b-2.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-11b-3",
+     "name": "collector layer 3: plenum and the tube socket's top",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.125,
+     "thickness_mm": 3.175,
+     "thickness_tol": "+/- 0.007\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      66.0,
+      21.0,
+      3.175
+     ],
+     "dxf": "flat/out/dxf/MK-11b-3.dxf",
+     "step": "flat/out/step/MK-11b-3.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-11b-4",
+     "name": "collector layer 4: cap, \u00d86.5 counterbores (open to the ends) for M3 low-head screws",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.09,
+     "thickness_mm": 2.286,
+     "thickness_tol": "+ 0.013\", - 0.005\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      66.0,
+      21.0,
+      2.286
+     ],
+     "dxf": "flat/out/dxf/MK-11b-4.dxf",
+     "step": "flat/out/step/MK-11b-4.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "deburr; stack on the two M3 with thin high-temperature RTV films, clamp to the block",
+     "minutes": 20.0
+    },
+    {
+     "what": "bond the 3/8 in. exhaust tube into its socket with high-temperature epoxy",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 4,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "exhaust tube axis 2.2 mm lower (z 4.76): the hose route from the collector moves with it; screws M3 x 16 DIN 7984 low head (were ISO 4762)",
+   "cfd_note": "no CFD covers the \u00d840 collector; window 6.35 tall (+5.8 %), plenum 16 % taller",
+   "containment": {
+    "outside_mm3": 444.9,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 1009.3,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-16",
+   "name": "Overflow cup",
+   "state": "FT-0",
+   "disposition": "flat",
+   "why": "a 0.063 in. bottom and 4 bonded 0.188 in. frames replace the 20.7 mm deep milled pocket: the frames' corners are continuous (no bent-tray corner seams for powder to leak through); walls 1.6 (OSH Cut's minimum for 0.188 in.; machined 1.5), so the cup is 7.3 x 46.3 inside, 19.1 deep (machined 7.5 x 46.5 x 20.7). A bent tray 10.5 wide with 21 mm walls is too narrow for a press brake",
+   "layers": [
+    {
+     "pid": "MK-16-1",
+     "name": "cup bottom plate",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.063,
+     "thickness_mm": 1.6,
+     "thickness_tol": "+/- 0.006\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      10.5,
+      49.5,
+      1.6
+     ],
+     "dxf": "flat/out/dxf/MK-16-1.dxf",
+     "step": "flat/out/step/MK-16-1.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-16-2",
+     "name": "cup frame, 4 alike, stacked",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.188,
+     "thickness_mm": 4.775,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 4,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      10.5,
+      49.5,
+      4.775
+     ],
+     "dxf": "flat/out/dxf/MK-16-2.dxf",
+     "step": "flat/out/step/MK-16-2.step",
+     "upload": "DXF",
+     "dfm_notes": [
+      "a 1.6 mm wide strip about 112 mm long: under OSH Cut's fragile-feature width 2.54 with an aspect over 20, so its check may flag it as fragile (it can warp under the laser)"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "bond the stack with high-temperature epoxy in a corner jig, fillet the inside corners",
+     "minutes": 20.0
+    },
+    {
+     "what": "deburr",
+     "minutes": 5.0
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "cup top at z 20.70 (machined 21.7): 1 mm lower under the block; outer corners follow the deck cut-out's R4 (the machined R1 corners stand 0.3 mm outside it)",
+   "containment": {
+    "outside_mm3": 367.7,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 328.3,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-17",
+   "name": "FT-0 rod collar (buy)",
+   "state": "FT-0",
+   "disposition": "bought",
+   "why": "catalogue clamp collar (Ruland MCL-8-A class, 1/2 in. bore), as parts.py",
+   "layers": [],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "none"
+  },
+  {
+   "pid": "MK-24",
+   "name": "T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "the 112.2 x 51.2 R5 bore 40 deep (+0.03/0, square within 0.02) is wire EDM; OSH Cut's 6061 stops at 0.75 in. and a laser edge holds +-0.13, so no laser-cut stack reaches it. A blank with the bore roughed through (waterjet, 1-3/4 in.) would not save the EDM's rough pass: wire time goes with the cut length times the height (the slug drops out whole), not with the metal removed, so a pre-roughed bore still takes the same first pass, just at a skim's engagement",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "four heater holes and the TC hole in the two end faces on the drill press",
+     "minutes": 30.0
+    }
+   ],
+   "setups_before": {
+    "mill": 4,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 2,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "simplest_version": "drill the four end-face heater holes and the TC hole on the drill press (vise, fence, depth stop): 4 -> 2 mill setups",
+   "step_machined": "flat/out/step-machined/MK-24.step"
+  },
+  {
+   "pid": "MK-24s",
+   "name": "Macor standoffs for the T3 block (4)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "Macor standoffs, as MK-03s",
+   "layers": [],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 0,
+    "lathe_ops": 3
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 3
+   },
+   "model_change": "none",
+   "simplest_version": "as MK-03s",
+   "step_machined": "flat/out/step-machined/MK-24s.step"
+  },
+  {
+   "pid": "MK-25",
+   "name": "T3 heater plate 112 x 51 x 24",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "the 112.00 x 51.00 0/-0.03 outline slides in the bore with 0.1 a side and carries the rope groove; 24 mm is past OSH Cut's 0.75 in. 6061, and a laminated plate would put joints across the heat path",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "front-face M3 set-screw hole on the drill press, tap by hand",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 2,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "simplest_version": "tap the front-face M3 set-screw hole on the drill press: 3 -> 2 mill setups",
+   "step_machined": "flat/out/step-machined/MK-25.step"
+  },
+  {
+   "pid": "MK-26",
+   "name": "T3 substrates 112 x 51 x 6 (4)",
+   "state": "FT-1T3",
+   "disposition": "machined, simplified",
+   "why": "laser-cut 1/4 in. 6061 blanks replace the 2-1/4 in. bar, the sawing and the outline contour. The outline is left as cut, drawn 0.3 under a side (111.4 x 50.4 R4.6): with the laser's +-0.13 and the dowels' play it stays inside the heater plate (MK-25, machined), which keeps the 0.1 guide fit. The six holes stay blind from below (they sit under the bars: the blanks span x +-52, y +-22.5, the screws are at (+-50, +-19), the dowels at (+-50, 0)), so they are drilled by hand through a laser-cut template; the top (powder face) is faced to 6.00 in one setup, screwed down from below",
+   "layers": [
+    {
+     "pid": "MK-26",
+     "name": "T3 substrate blank 111.4 x 50.4 R4.6 (laser-cut 1/4 in. 6061; top faced to 6.00, blind holes from below by hand)",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 4,
+     "pieces_per_pattern": 1,
+     "spare": true,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      111.4,
+      50.4,
+      6.35
+     ],
+     "dxf": "flat/out/dxf/MK-26.dxf",
+     "step": "flat/out/step/MK-26.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-26-J",
+     "name": "drill template for MK-26's blind holes (same outline: clamp both flush in a corner stop)",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.125,
+     "thickness_mm": 3.175,
+     "thickness_tol": "+ 0.008\", - 0.005\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      111.4,
+      50.4,
+      3.175
+     ],
+     "dxf": "flat/out/dxf/MK-26-J.dxf",
+     "step": "flat/out/step/MK-26-J.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "per substrate: clamp the template flush in a corner stop, drill 4 x 2.5 x 6 and 2 x 4.2 x 3.2 blind (depth stop), tap M3 x 4 (bottoming tap); x4",
+     "minutes": 48.0
+    },
+    {
+     "what": "deburr",
+     "minutes": 8.0
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 1,
+    "lathe_ops": 0
+   },
+   "model_change": "MK-26 111.4 x 50.4 (was 112.0 x 51.0): the substrate rides 0.3 inside the heater plate's edge",
+   "containment": {
+    "outside_mm3": 16.6,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 570.6,
+    "inside": true
+   },
+   "step_machined": "flat/out/step-machined/MK-26.step"
+  },
+  {
+   "pid": "MK-27a",
+   "name": "T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "the CFD-validated internals (analysis/out/cfd/ft1t3.md): 30 \u00d81.5 distributor holes at 4 mm pitch across a 2.5 web at the slot's mid-height, the 120 x 4 slot and the screen pack 4 mm after the web. A laminate cannot cut horizontal round holes, and replacing them changes the flow: rectangular notches the full height of a layer would cut the web into loose teeth (or, at the same open area, be 0.44 mm wide, under OSH Cut's minimum slot), and vertical holes through a separator plate turn the jets 90 deg so that the jets hit the screen pack from above. FT-1T3 goes in after the first coupons, so it keeps the geometry the CFD and its mesh study checked",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "feed socket and bore on the drill press",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 4,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "simplest_version": "the feed socket and bore (\u00d89.6 x 6, \u00d86.6 to the plenum) on the drill press in a vise from the boss face: 4 -> 3 mill setups",
+   "cfd_note": "unchanged: kept machined so ft1t3.md applies. A laminate version would need the CFD re-run (mesh study, slot-exit CoV, shear over the blanks, fume capture) for its distributor (vertical holes or notches), its slot height (4.06 +-0.25 from 0.16 in. sheet against 4.00 +-0.05) and the screen pack's seat",
+   "step_machined": "flat/out/step-machined/MK-27a.step"
+  },
+  {
+   "pid": "MK-27c",
+   "name": "T3 exhaust collector body 135 x 20 (125 x 6 opening, baffle, rear manifold, end ports)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "the CFD-validated internals (analysis/out/cfd/ft1t3.md): 25 \u00d83 baffle holes at 5 mm pitch through a 1.5 web between the 125 x 6 opening and the rear manifold, and the end ports. A laminate cannot cut horizontal round holes, and replacing them changes the flow: rectangular notches the full height of a layer would cut the web into loose teeth (or, at the same open area, be 1.2 mm wide, under OSH Cut's minimum slot), and vertical holes through a separator plate turn the jets 90 deg so that the baffle's pressure drop and the 43/43 port split no longer apply. FT-1T3 goes in after the first coupons, so it keeps the geometry the CFD and its mesh study checked",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "two end ports on the drill press",
+     "minutes": 20.0
+    }
+   ],
+   "setups_before": {
+    "mill": 5,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "simplest_version": "the two \u00d89.6 end ports on the drill press in a vise: 5 -> 3 mill setups",
+   "cfd_note": "unchanged: kept machined so ft1t3.md applies. A laminate version would need the CFD re-run (mesh study, slot-exit CoV, shear over the blanks, fume capture) for its distributor (vertical holes or notches), its slot height (4.06 +-0.25 from 0.16 in. sheet against 4.00 +-0.05) and the screen pack's seat",
+   "step_machined": "flat/out/step-machined/MK-27c.step"
+  },
+  {
+   "pid": "MK-27b",
+   "name": "Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "2.0 mm PEEK, the thermal FE's insulator under the 6061 bodies: OSH Cut cuts metal only; SendCutSend routes plastics and G-10/FR-4, but FR-4's Tg (~130-140 C) is under the 200 C block, and neither lists PEEK. The screen pack's 0.5 mm floor groove is a blind feature, so the mill stays anyway",
+   "layers": [],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 1,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 1,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "simplest_version": "unchanged: one setup on a taped sacrificial plate",
+   "step_machined": "flat/out/step-machined/MK-27b.step"
+  },
+  {
+   "pid": "MK-27d",
+   "name": "Base plate for the T3 collector, 2.0 mm PEEK (135 x 20)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "2.0 mm PEEK, the thermal FE's insulator under the 6061 bodies: OSH Cut cuts metal only; SendCutSend routes plastics and G-10/FR-4, but FR-4's Tg (~130-140 C) is under the 200 C block, and neither lists PEEK. A waterjet shop could cut it, but it is one setup on a sacrificial plate here",
+   "layers": [],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 1,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 1,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "simplest_version": "unchanged: one setup on a taped sacrificial plate",
+   "step_machined": "flat/out/step-machined/MK-27d.step"
+  },
+  {
+   "pid": "MK-27e",
+   "name": "T3 slot screen pack: 3 x 100 mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x 5.0",
+   "state": "FT-1T3",
+   "disposition": "bought",
+   "why": "screen pack: cut by hand from bought 304 wire cloth (100 and 12 mesh)",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "cut 3 strips of the 100 mesh and 2 of the 12 mesh, 119.5 x 5.0, along the weave (shear, or a knife on a plate); clip the corners 1 x 1 (the grooves' ends are R1); deburr",
+     "minutes": 25.0
+    },
+    {
+     "what": "stack fine / coarse / fine / coarse / fine, lay the pack in the roof groove with the body upside down, then the base plate",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "none"
+  },
+  {
+   "pid": "MK-27f",
+   "name": "Deflector pin, \u00d84 x 12 dowel (m6) in the plenum on the feed's axis",
+   "state": "FT-1T3",
+   "disposition": "bought",
+   "why": "stock \u00d84 x 12 m6 dowel pin",
+   "layers": [],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "none"
+  },
+  {
+   "pid": "MK-28a",
+   "name": "T3 hopper wall A (with both end walls)",
+   "state": "FT-1T3",
+   "disposition": "already sheet",
+   "why": "bent 0.79 mm 304 shell (parts.py's flat pattern): re-exported with bend lines on layer BEND and the bent STEP",
+   "layers": [
+    {
+     "pid": "MK-28a",
+     "name": "T3 hopper wall A (with both end walls)",
+     "process": "laser-cut, bent (press brake)",
+     "vendor_first": "SendCutSend",
+     "material": "304 stainless 0.030-0.031 in. (SendCutSend's 304)",
+     "thickness_in": 0.031,
+     "thickness_mm": 0.79,
+     "thickness_tol": "SendCutSend gauge",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [
+      {
+       "angle": 26.2,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 0.52,
+       "what": "V lip"
+      },
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.787,
+       "what": "end -y"
+      },
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.787,
+       "what": "end +y"
+      }
+     ],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      117.41,
+      97.04,
+      0.79
+     ],
+     "dxf": "flat/out/dxf/MK-28a.dxf",
+     "step": "flat/out/step/MK-28a.step",
+     "upload": "STEP",
+     "dfm_notes": [
+      "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
+      "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams and the V's edges with RTV; set the slit to 1.5 with a shim",
+     "minutes": 35.0
+    }
+   ],
+   "setups_before": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 0.0,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-28b",
+   "name": "T3 hopper wall B (with rivet flanges)",
+   "state": "FT-1T3",
+   "disposition": "already sheet",
+   "why": "bent 0.79 mm 304 shell (parts.py's flat pattern): re-exported with bend lines on layer BEND and the bent STEP",
+   "layers": [
+    {
+     "pid": "MK-28b",
+     "name": "T3 hopper wall B (with rivet flanges)",
+     "process": "laser-cut, bent (press brake)",
+     "vendor_first": "SendCutSend",
+     "material": "304 stainless 0.030-0.031 in. (SendCutSend's 304)",
+     "thickness_in": 0.031,
+     "thickness_mm": 0.79,
+     "thickness_tol": "SendCutSend gauge",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [
+      {
+       "angle": 26.2,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 0.52,
+       "what": "V lip"
+      },
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.787,
+       "what": "flange -y"
+      },
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 0.79,
+       "k_factor": 0.44,
+       "bend_allowance_mm": 1.787,
+       "what": "flange +y"
+      }
+     ],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      68.97,
+      97.04,
+      0.79
+     ],
+     "dxf": "flat/out/dxf/MK-28b.dxf",
+     "step": "flat/out/step/MK-28b.step",
+     "upload": "STEP",
+     "dfm_notes": [
+      "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
+      "as folded, this wall's end flanges land at the same y as wall a's end walls (both +-(hw/2 + r .. hw/2 + r + t)): parts.py's flat patterns give both panels the hopper's inside length hw, so b's flanges cannot nest inside a's end walls. Shorten b's panel by 2t (1.6 mm) and move its rivet holes with it, or open a's end walls by 2t, before ordering",
+      "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "deburr the slit's lip",
+     "minutes": 5.0
+    }
+   ],
+   "setups_before": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "none",
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 0.0,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-28c",
+   "name": "T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V)",
+   "state": "FT-1T3",
+   "disposition": "flat",
+   "why": "as MK-08c: three plates (0.81 / 2.29 tapped M2 / 0.81) stacked out from wall A, the middle one's edge the cord groove's roof; the M2 stay at z 36 (MK-28a's holes)",
+   "layers": [
+    {
+     "pid": "MK-28c-1",
+     "name": "T3 cord clamp, wall-side plate",
+     "process": "laser-cut",
+     "vendor_first": "SendCutSend",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.032,
+     "thickness_mm": 0.813,
+     "thickness_tol": "+/- 0.003\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      57.0,
+      39.38,
+      0.813
+     ],
+     "dxf": "flat/out/dxf/MK-28c-1.dxf",
+     "step": "flat/out/step/MK-28c-1.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-28c-2",
+     "name": "T3 cord clamp, middle plate (M2 tapped; its edge is the groove's roof)",
+     "process": "laser-cut",
+     "vendor_first": "SendCutSend",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.09,
+     "thickness_mm": 2.286,
+     "thickness_tol": "+ 0.013\", - 0.005\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {
+      "M2": 2
+     },
+     "tap_face": "either (through)",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      57.0,
+      38.9,
+      2.286
+     ],
+     "dxf": "flat/out/dxf/MK-28c-2.dxf",
+     "step": "flat/out/step/MK-28c-2.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-28c-3",
+     "name": "T3 cord clamp, outer plate (clearance for the M2 x 4 tips)",
+     "process": "laser-cut",
+     "vendor_first": "SendCutSend",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.032,
+     "thickness_mm": 0.813,
+     "thickness_tol": "+/- 0.003\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      57.0,
+      39.38,
+      0.813
+     ],
+     "dxf": "flat/out/dxf/MK-28c-3.dxf",
+     "step": "flat/out/step/MK-28c-3.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "bond the outer plate (epoxy), RTV the cord",
+     "minutes": 15.0
+    },
+    {
+     "what": "deburr",
+     "minutes": 5.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "none (inside the machined clamp: 3.91 thick, z 2.62-42)",
+   "containment": {
+    "outside_mm3": 25.0,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 260.5,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-28d",
+   "name": "T3 hopper arm (55 long)",
+   "state": "FT-1T3",
+   "disposition": "flat",
+   "why": "as MK-08d: laser-cut 1/4 in. 6061, M3 flat head to the bent bracket's tap at y 87.175",
+   "layers": [
+    {
+     "pid": "MK-28d",
+     "name": "T3 hopper arm, 1/4 in. 6061 plate",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {
+      "M3": 1
+     },
+     "csk_face": [
+      "top"
+     ],
+     "hardware": {},
+     "flat_size_mm": [
+      16.0,
+      55.0,
+      6.35
+     ],
+     "dxf": "flat/out/dxf/MK-28d.dxf",
+     "step": "flat/out/step/MK-28d.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "deburr",
+     "minutes": 5.0
+    },
+    {
+     "what": "drill 2.5 x 8 and tap M3 x 6 the two holes in the hopper end (x +-4, 4 mm above the underside) through a drill guide",
+     "minutes": 15.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "arm 6.35 thick (was 8); bracket screw hole at y 87.17 (was 88.00)",
+   "containment": {
+    "outside_mm3": 117.0,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 1413.0,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-28e",
+   "name": "T3 carriage bracket (L: 6 mm foot on the X-LSM150B carriage, 8 mm upright 127 tall)",
+   "state": "FT-1T3",
+   "disposition": "flat",
+   "why": "as MK-08e, bent 1/4 in. 304 #1, upright 126.7 tall: EI 1.4x the machined upright's; foot screws on the +5/+15 rows as machined, foot 1.5 longer",
+   "layers": [
+    {
+     "pid": "MK-28e",
+     "name": "T3 carriage bracket, bent 1/4 in. 304 (upright 127 tall)",
+     "process": "laser-cut, bent 90 deg (press brake)",
+     "vendor_first": "OSH Cut",
+     "material": "Stainless Steel 304, #1 finish",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [
+      {
+       "angle": 90.0,
+       "inside_radius_mm": 6.35,
+       "k_factor": 0.45,
+       "bend_allowance_mm": 14.46,
+       "flanges_mm": [
+        41.5,
+        126.7
+       ]
+      }
+     ],
+     "taps": {},
+     "tap_face": "",
+     "csk": {
+      "M3": 4
+     },
+     "csk_face": [
+      "inside of the bend (the foot's top)"
+     ],
+     "hardware": {},
+     "flat_size_mm": [
+      40.0,
+      157.26,
+      6.35
+     ],
+     "dxf": "flat/out/dxf/MK-28e.dxf",
+     "step": "flat/out/step/MK-28e.step",
+     "upload": "STEP",
+     "dfm_notes": [
+      "bend line 36.03 from the foot's end; flat 157.3 x 40; flanges 41.5 (foot, outside) and 126.7 (upright, outside); countersinks 10.8 mm from the bend's tangent"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "deburr; check the notch floor height, shim if needed",
+     "minutes": 10.0
+    },
+    {
+     "what": "drill 2.5 x 8 and tap M3 x 6 into the upright's top edge at the notch floor (the arm screw), drill guide",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "bracket foot z -31.7 to -25.35 (was -25.7), to y +19.5 (was +18); upright 6.35 thick; outer corner R12.7",
+   "containment": {
+    "outside_mm3": 1022.7,
+    "outside_envelope_mm3": 710.6,
+    "machined_minus_flat_mm3": 9060.4,
+    "inside": false
+   },
+   "checks": [
+    {
+     "state": "FT-1",
+     "bed": "t3",
+     "swaps": [
+      "Carriage bracket and arm (MK-28)"
+     ],
+     "clashes": 0,
+     "beam_hits": 0,
+     "recoater_clashes": 0,
+     "nearest": [
+      {
+       "mover": "Carriage bracket and arm (MK-28)",
+       "part": "Stage shield (MK-12)",
+       "min_gap_mm": 0.93,
+       "at_hx": -70.0,
+       "ft_model_gap_mm": 2.0
+      },
+      {
+       "mover": "Carriage bracket and arm (MK-28)",
+       "part": "Well-block heater and TC leads (T3)",
+       "min_gap_mm": 2.05,
+       "at_hx": -70.0,
+       "ft_model_gap_mm": 2.05
+      },
+      {
+       "mover": "Carriage bracket and arm (MK-28)",
+       "part": "Exhaust tee, 1/2 x 1/2 x 3/4 in.",
+       "min_gap_mm": 4.0,
+       "at_hx": 57.0,
+       "ft_model_gap_mm": 4.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pid": "MK-29a",
+   "name": "\u00d825 sleeve in the \u00d840 well (\u00d839.8 x \u00d825.00 H7 x 40, \u00d860 flange with a flat)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "\u00d825.000 H7 bore and \u00d839.80 0/-0.025 in the \u00d840 bore: turned",
+   "layers": [],
+   "hand_ops": [],
+   "setups_before": {
+    "mill": 1,
+    "lathe_ops": 3
+   },
+   "setups_after": {
+    "mill": 1,
+    "lathe_ops": 3
+   },
+   "model_change": "none",
+   "simplest_version": "unchanged (one mill setup for the flat and the screw holes)",
+   "step_machined": "flat/out/step-machined/MK-29a.step"
+  },
+  {
+   "pid": "MK-29b",
+   "name": "\u00d825 substrate discs (10)",
+   "state": "FT-1T3",
+   "disposition": "machined, simplified",
+   "why": "as MK-05 (the suggested 'stays machined' changed: these are the same kind of disc): laser-cut 1/4 in. 6061 drawn \u00d824.60, so the worst laser edge still clears the \u00d825.000 sleeve bore by 0.135 a side; the heater plate (MK-29c) keeps the guide fit. Top faced to 6.00 on the lathe, csk by hand",
+   "layers": [
+    {
+     "pid": "MK-29b",
+     "name": "\u00d825 substrate disc blank \u00d824.60 (laser-cut 1/4 in. 6061; top faced to 6.00)",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 10,
+     "pieces_per_pattern": 1,
+     "spare": true,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      24.6,
+      24.6,
+      6.35
+     ],
+     "dxf": "flat/out/dxf/MK-29b.dxf",
+     "step": "flat/out/step/MK-29b.step",
+     "upload": "DXF",
+     "dfm_notes": [
+      "0.8 mm2 of web narrower than the recommended wall 2.12 (t/3)",
+      "hole 2.40 (M2) under the recommended 3.17 (0.5 x t): allowed, expect taper"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "face the top of each disc to 6.00 in soft jaws, 10 discs",
+     "minutes": 30.0
+    },
+    {
+     "what": "countersink 2 x \u00d82.4 for M2 flat heads after facing, 10 discs",
+     "minutes": 10.0
+    },
+    {
+     "what": "deburr",
+     "minutes": 8.0
+    }
+   ],
+   "setups_before": {
+    "mill": 1,
+    "lathe_ops": 3
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 1
+   },
+   "model_change": "MK-29b \u00d824.60 (was 24.80)",
+   "containment": {
+    "outside_mm3": 9.6,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 46.8,
+    "inside": true
+   },
+   "step_machined": "flat/out/step-machined/MK-29b.step"
+  },
+  {
+   "pid": "MK-29c",
+   "name": "\u00d825 heater plate (\u00d824.8 x 24, one heater on the axis)",
+   "state": "FT-1T3",
+   "disposition": "stays machined",
+   "why": "turned \u00d824.80 0/-0.021 sliding fit in the H7 sleeve, rope groove, socket",
+   "layers": [],
+   "hand_ops": [
+    {
+     "what": "radial M3 on the drill press, tap by hand",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 3,
+    "lathe_ops": 4
+   },
+   "setups_after": {
+    "mill": 2,
+    "lathe_ops": 4
+   },
+   "model_change": "none",
+   "simplest_version": "the radial M3 set-screw hole on the drill press in a V-block: 3 -> 2 mill setups",
+   "step_machined": "flat/out/step-machined/MK-29c.step"
+  },
+  {
+   "pid": "MK-29d",
+   "name": "Hopper outlet inserts, 30 mm (2 blocks for the \u00d840 hopper)",
+   "state": "FT-1T3",
+   "disposition": "flat",
+   "why": "two filler blocks: one 1/4 in. 6061 layer (6.35 tall, machined 7.0); they only block the hopper's ends",
+   "layers": [
+    {
+     "pid": "MK-29d",
+     "name": "hopper outlet insert 18.02 x 7.21, 1/4 in. 6061 (7.0 machined)",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 6061 T6",
+     "thickness_in": 0.25,
+     "thickness_mm": 6.35,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 2,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      18.02,
+      7.21,
+      6.35
+     ],
+     "dxf": "flat/out/dxf/MK-29d.dxf",
+     "step": "flat/out/step/MK-29d.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "bond the two blocks into the hopper's ends with RTV (removable)",
+     "minutes": 10.0
+    }
+   ],
+   "setups_before": {
+    "mill": 1,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "inserts 6.35 tall (z 7-13.35), were 7.0",
+   "containment": {
+    "outside_mm3": 0.0,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 84.5,
+    "inside": true
+   }
+  },
+  {
+   "pid": "MK-30",
+   "name": "T3 overflow cup (inside 7.4 x 58 x 20.7)",
+   "state": "FT-1T3",
+   "disposition": "flat",
+   "why": "as MK-16: a 0.063 in. bottom and 4 bonded 0.188 in. frames, walls 1.6 (inside 7.2 x 57.8, machined 7.4 x 58)",
+   "layers": [
+    {
+     "pid": "MK-30-1",
+     "name": "cup bottom plate",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.063,
+     "thickness_mm": 1.6,
+     "thickness_tol": "+/- 0.006\"",
+     "qty": 1,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      10.4,
+      61.0,
+      1.6
+     ],
+     "dxf": "flat/out/dxf/MK-30-1.dxf",
+     "step": "flat/out/step/MK-30-1.step",
+     "upload": "DXF",
+     "dfm_notes": []
+    },
+    {
+     "pid": "MK-30-2",
+     "name": "cup frame, 4 alike, stacked",
+     "process": "laser-cut",
+     "vendor_first": "OSH Cut",
+     "material": "Aluminum 5052 H32",
+     "thickness_in": 0.188,
+     "thickness_mm": 4.775,
+     "thickness_tol": "+/- 0.01\"",
+     "qty": 4,
+     "pieces_per_pattern": 1,
+     "spare": false,
+     "bends": [],
+     "taps": {},
+     "tap_face": "",
+     "csk": {},
+     "csk_face": [],
+     "hardware": {},
+     "flat_size_mm": [
+      10.4,
+      61.0,
+      4.775
+     ],
+     "dxf": "flat/out/dxf/MK-30-2.dxf",
+     "step": "flat/out/step/MK-30-2.step",
+     "upload": "DXF",
+     "dfm_notes": [
+      "a 1.6 mm wide strip about 134 mm long: under OSH Cut's fragile-feature width 2.54 with an aspect over 20, so its check may flag it as fragile (it can warp under the laser)"
+     ]
+    }
+   ],
+   "hand_ops": [
+    {
+     "what": "bond the stack in a corner jig, fillet the inside corners",
+     "minutes": 20.0
+    },
+    {
+     "what": "deburr",
+     "minutes": 5.0
+    }
+   ],
+   "setups_before": {
+    "mill": 2,
+    "lathe_ops": 0
+   },
+   "setups_after": {
+    "mill": 0,
+    "lathe_ops": 0
+   },
+   "model_change": "cup top at z 20.70 (machined 21.7); outer corners follow the deck cut-out (the machined R1 corners stand 0.6 mm outside it)",
+   "containment": {
+    "outside_mm3": 459.6,
+    "outside_envelope_mm3": 0.0,
+    "machined_minus_flat_mm3": 413.3,
+    "inside": true
+   }
+  }
+ ],
+ "checks": [
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "swaps": [
+    "Carriage bracket and arm (MK-08)",
+    "Cord clamp (MK-08)"
+   ],
+   "clashes": [],
+   "contacts_with_swapped": [],
+   "beam_hits": [],
+   "beam_near_swapped": [
+    {
+     "part": "Cord clamp (MK-08)",
+     "clearance_mm": 3.57
+    },
+    {
+     "part": "Carriage bracket and arm (MK-08)",
+     "clearance_mm": 19.39
+    }
+   ],
+   "recoater_clashes": [],
+   "recoater_gaps_swapped": [
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 0.93,
+     "at_hx": -70.0,
+     "ft_model_gap_mm": 2.0
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
+     "part": "Well-block heater and TC leads",
+     "min_gap_mm": 2.05,
+     "at_hx": -70.0,
+     "ft_model_gap_mm": 2.05
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "min_gap_mm": 2.62,
+     "at_hx": -19.1,
+     "ft_model_gap_mm": 3.0
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "min_gap_mm": 2.62,
+     "at_hx": -6.5,
+     "ft_model_gap_mm": 3.0
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -6.5,
+     "ft_model_gap_mm": 4.0
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Exhaust collector (MK-11)",
+     "min_gap_mm": 4.0,
+     "at_hx": -19.1,
+     "ft_model_gap_mm": 4.0
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
+     "part": "Zaber X-LSM150B-E03 recoater stage",
+     "min_gap_mm": 4.01,
+     "at_hx": -70.0,
+     "ft_model_gap_mm": 4.01
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
+     "part": "Exhaust hose to the HEPA",
+     "min_gap_mm": 8.0,
+     "at_hx": 82.5,
+     "ft_model_gap_mm": 8.0
+    }
+   ]
+  },
+  {
+   "state": "FT-1",
+   "bed": "t3",
+   "swaps": [
+    "Carriage bracket and arm (MK-28)"
+   ],
+   "clashes": [],
+   "contacts_with_swapped": [],
+   "beam_hits": [],
+   "beam_near_swapped": [
+    {
+     "part": "Carriage bracket and arm (MK-28)",
+     "clearance_mm": 31.09
+    }
+   ],
+   "recoater_clashes": [],
+   "recoater_gaps_swapped": [
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 0.93,
+     "at_hx": -70.0,
+     "ft_model_gap_mm": 2.0
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "Well-block heater and TC leads (T3)",
+     "min_gap_mm": 2.05,
+     "at_hx": -70.0,
+     "ft_model_gap_mm": 2.05
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "Exhaust tee, 1/2 x 1/2 x 3/4 in.",
+     "min_gap_mm": 4.0,
+     "at_hx": 57.0,
+     "ft_model_gap_mm": 4.0
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "Zaber X-LSM150B-E03 recoater stage",
+     "min_gap_mm": 4.01,
+     "at_hx": -70.0,
+     "ft_model_gap_mm": 4.01
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "Exhaust main, 3/4 in., to the bulkhead and the HEPA",
+     "min_gap_mm": 4.47,
+     "at_hx": 82.5,
+     "ft_model_gap_mm": 4.47
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
+     "min_gap_mm": 7.65,
+     "at_hx": -70.0,
+     "ft_model_gap_mm": 7.65
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+     "min_gap_mm": 23.0,
+     "at_hx": -70.0,
+     "ft_model_gap_mm": 23.0
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-28)",
+     "part": "PEEK base plate under the exhaust collector, 2 mm (MK-27)",
+     "min_gap_mm": 23.0,
+     "at_hx": -70.0,
+     "ft_model_gap_mm": 23.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1068 @@
+{
+ "method": "fab/plan.py's model, unchanged: each piece is a CAM task and a floor task (after its CAM and after its stock or parts\narrive), list-scheduled for one to three people who both program and cut, 8 h a working day, pieces in the order of\nthe state that needs them; the finish day of each state's pieces then replaces the network's shop task in\ncad/ft_progression.py (scenario A), whose milestones come out in weeks. Here:\n  - the hours are hours_flat.py's: the flat pieces take only their CAM (flat pattern and drawing) on day 0, then\n    receiving, deburr and the hand work once the vendor's parts arrive;\n  - a flat piece, and a simplified piece whose blank or layers come from the vendor, is ready on VENDOR_DAY (working\n    days after the order; from quotes/quotes.csv's fastest OSH Cut option for the slowest flat piece, plus a day in\n    transit, else the default below);\n  - the sheet parts already sent out (hopper walls, shields) go to OSH Cut too, and arrive the same day; McMaster\n    stock for the machined pieces on day 1, as fab/plan.py.\nMilestones are given at the network's early end (as fab/plan.py) and at its late end (every order, approval and\nassembly step at the long end of its range), so the 3-week question is answered at both ends.",
+ "vendor_day": 3,
+ "vendor_day_basis": "OSH Cut, the FT-1 flat set in one cart, Priority Rush (Ships in 2 business days (Dec 14), $2285.82): 2 working days to ship, +1 in transit",
+ "order_day": "2026-12-14",
+ "machined": {
+  "label": "machined (fab/out/hours.json, SendCutSend sheet on day 5)",
+  "vendor_day": 5,
+  "runs": [
+   {
+    "case": "low",
+    "people": 1,
+    "done_day": {
+     "S1": 2.6,
+     "S2": 4.29,
+     "FT-0": 8.25,
+     "FT-1": 10.17,
+     "FT-1V": 14.21,
+     "FT-1T3": 19.73
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 2.25,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 3.45,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.85,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 4.05,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "low",
+    "people": 2,
+    "done_day": {
+     "S1": 1.9,
+     "S2": 2.48,
+     "FT-0": 5.07,
+     "FT-1": 5.22,
+     "FT-1V": 11.55,
+     "FT-1T3": 9.42
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.8,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 2.81,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.21,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.41,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "low",
+    "people": 3,
+    "done_day": {
+     "S1": 1.65,
+     "S2": 2.06,
+     "FT-0": 5.04,
+     "FT-1": 5.12,
+     "FT-1V": 11.35,
+     "FT-1T3": 6.36
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.8,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 2.81,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.21,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.41,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "exp",
+    "people": 1,
+    "done_day": {
+     "S1": 5.74,
+     "S2": 9.21,
+     "FT-0": 16.54,
+     "FT-1": 20.66,
+     "FT-1V": 28.49,
+     "FT-1T3": 39.73
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.75,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 2.44,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 3.91,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 5.53,
+      "late_wk": 6.93
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 5.93,
+      "late_wk": 8.73
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 6.7,
+      "late_wk": 8.13
+     }
+    }
+   },
+   {
+    "case": "exp",
+    "people": 2,
+    "done_day": {
+     "S1": 3.18,
+     "S2": 4.62,
+     "FT-0": 8.4,
+     "FT-1": 10.56,
+     "FT-1V": 14.41,
+     "FT-1T3": 20.07
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 2.28,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 3.51,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.91,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 4.11,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "exp",
+    "people": 3,
+    "done_day": {
+     "S1": 2.43,
+     "S2": 3.3,
+     "FT-0": 5.66,
+     "FT-1": 7.13,
+     "FT-1V": 11.83,
+     "FT-1T3": 13.34
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.8,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 2.93,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.33,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.53,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "high",
+    "people": 1,
+    "done_day": {
+     "S1": 7.87,
+     "S2": 13.28,
+     "FT-0": 25.2,
+     "FT-1": 31.01,
+     "FT-1V": 42.42,
+     "FT-1T3": 59.83
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 2.17,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 3.26,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 5.64,
+      "late_wk": 6.24
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 7.6,
+      "late_wk": 9.0
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 8.0,
+      "late_wk": 10.8
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 9.48,
+      "late_wk": 10.68
+     }
+    }
+   },
+   {
+    "case": "high",
+    "people": 2,
+    "done_day": {
+     "S1": 4.35,
+     "S2": 6.68,
+     "FT-0": 12.9,
+     "FT-1": 15.92,
+     "FT-1V": 21.4,
+     "FT-1T3": 30.03
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.47,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.94,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 3.18,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 4.58,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 4.98,
+      "late_wk": 7.78
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 5.28,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "high",
+    "people": 3,
+    "done_day": {
+     "S1": 3.32,
+     "S2": 4.81,
+     "FT-0": 8.58,
+     "FT-1": 10.76,
+     "FT-1V": 14.32,
+     "FT-1T3": 20.22
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 2.32,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 3.55,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.95,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 4.15,
+      "late_wk": 7.8
+     }
+    }
+   }
+  ]
+ },
+ "flat": {
+  "label": "flat (flat/out/hours_flat.json, vendor parts on day 3)",
+  "vendor_day": 3,
+  "runs": [
+   {
+    "case": "low",
+    "people": 1,
+    "done_day": {
+     "S1": 3.62,
+     "S2": 4.02,
+     "FT-0": 6.26,
+     "FT-1": 7.57,
+     "FT-1V": 12.01,
+     "FT-1T3": 16.59
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.85,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 3.05,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.45,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.65,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "low",
+    "people": 2,
+    "done_day": {
+     "S1": 3.28,
+     "S2": 3.47,
+     "FT-0": 4.08,
+     "FT-1": 4.27,
+     "FT-1V": 11.55,
+     "FT-1T3": 7.91
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.8,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 2.8,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.2,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.4,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "low",
+    "people": 3,
+    "done_day": {
+     "S1": 3.26,
+     "S2": 3.44,
+     "FT-0": 3.88,
+     "FT-1": 3.95,
+     "FT-1V": 11.35,
+     "FT-1T3": 5.35
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.8,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 2.8,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.2,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.4,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "exp",
+    "people": 1,
+    "done_day": {
+     "S1": 3.54,
+     "S2": 3.95,
+     "FT-0": 7.92,
+     "FT-1": 9.47,
+     "FT-1V": 17.3,
+     "FT-1T3": 24.55
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 2.18,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 3.38,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.78,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 4.46,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "exp",
+    "people": 2,
+    "done_day": {
+     "S1": 3.34,
+     "S2": 3.55,
+     "FT-0": 4.2,
+     "FT-1": 4.94,
+     "FT-1V": 12.11,
+     "FT-1T3": 12.32
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.8,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 2.8,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.2,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.42,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "exp",
+    "people": 3,
+    "done_day": {
+     "S1": 3.29,
+     "S2": 3.5,
+     "FT-0": 3.99,
+     "FT-1": 3.93,
+     "FT-1V": 11.58,
+     "FT-1T3": 7.81
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.8,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 2.8,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.2,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.4,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "high",
+    "people": 1,
+    "done_day": {
+     "S1": 3.61,
+     "S2": 4.45,
+     "FT-0": 11.97,
+     "FT-1": 13.85,
+     "FT-1V": 25.25,
+     "FT-1T3": 36.44
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 2.99,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 4.19,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 4.59,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 6.05,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "high",
+    "people": 2,
+    "done_day": {
+     "S1": 3.53,
+     "S2": 4.16,
+     "FT-0": 6.22,
+     "FT-1": 7.25,
+     "FT-1V": 12.84,
+     "FT-1T3": 18.26
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.84,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 3.04,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.44,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.64,
+      "late_wk": 7.8
+     }
+    }
+   },
+   {
+    "case": "high",
+    "people": 3,
+    "done_day": {
+     "S1": 3.26,
+     "S2": 3.89,
+     "FT-0": 4.48,
+     "FT-1": 5.04,
+     "FT-1V": 12.22,
+     "FT-1T3": 12.03
+    },
+    "milestones": {
+     "S1 guide-laser and scanner checks": {
+      "early_wk": 1.4,
+      "late_wk": 3.8
+     },
+     "S2 FULL POWER INTO THE DUMP": {
+      "early_wk": 1.6,
+      "late_wk": 4.2
+     },
+     "FT-0 FIRST TRACKS": {
+      "early_wk": 1.8,
+      "late_wk": 4.6
+     },
+     "FT-1 FIRST COUPONS": {
+      "early_wk": 2.8,
+      "late_wk": 6.6
+     },
+     "FT-1 FIRST BARS": {
+      "early_wk": 3.2,
+      "late_wk": 7.6
+     },
+     "FT-1V FIRST COUPONS (< 100 ppm)": {
+      "early_wk": 3.44,
+      "late_wk": 7.8
+     }
+    }
+   }
+  ]
+ },
+ "critical_path": {
+  "exp, 1 person, early end": [
+   {
+    "task": "FT-0 parts made",
+    "finish_day": 7.9,
+    "dur": 7.92
+   },
+   {
+    "task": "FT-0 assembled in the box",
+    "finish_day": 8.9,
+    "dur": 1
+   },
+   {
+    "task": "FT-0 purge and heat (O2 log)",
+    "finish_day": 9.9,
+    "dur": 1
+   },
+   {
+    "task": "FT-0 -> FT-1 upgrade",
+    "finish_day": 10.9,
+    "dur": 1
+   },
+   {
+    "task": "FT-1 re-commission",
+    "finish_day": 11.9,
+    "dur": 1
+   },
+   {
+    "task": "FT-1 powder layers: dose, spread, pads",
+    "finish_day": 14.9,
+    "dur": 3
+   },
+   {
+    "task": "FT-1 FIRST COUPONS",
+    "finish_day": 16.9,
+    "dur": 2
+   }
+  ],
+  "exp, 2 people, early end": [
+   {
+    "task": "LSO registration and SOP",
+    "finish_day": 5,
+    "dur": 5
+   },
+   {
+    "task": "S1 guide-laser and scanner checks",
+    "finish_day": 7,
+    "dur": 2
+   },
+   {
+    "task": "S2 FULL POWER INTO THE DUMP",
+    "finish_day": 8,
+    "dur": 1
+   },
+   {
+    "task": "FT-0 FIRST TRACKS",
+    "finish_day": 9,
+    "dur": 1
+   },
+   {
+    "task": "FT-1 powder layers: dose, spread, pads",
+    "finish_day": 12,
+    "dur": 3
+   },
+   {
+    "task": "FT-1 FIRST COUPONS",
+    "finish_day": 14,
+    "dur": 2
+   }
+  ],
+  "exp, 2 people, late end": [
+   {
+    "task": "LSO registration and SOP",
+    "finish_day": 15,
+    "dur": 15
+   },
+   {
+    "task": "S1 guide-laser and scanner checks",
+    "finish_day": 19,
+    "dur": 4
+   },
+   {
+    "task": "S2 FULL POWER INTO THE DUMP",
+    "finish_day": 21,
+    "dur": 2
+   },
+   {
+    "task": "FT-0 FIRST TRACKS",
+    "finish_day": 23,
+    "dur": 2
+   },
+   {
+    "task": "FT-1 powder layers: dose, spread, pads",
+    "finish_day": 28,
+    "dur": 5
+   },
+   {
+    "task": "FT-1 FIRST COUPONS",
+    "finish_day": 33,
+    "dur": 5
+   }
+  ]
+ },
+ "vendor_option_sensitivity": {
+  "Expedited": {
+   "vendor_day": 4,
+   "basis": "OSH Cut, the FT-1 flat set in one cart, Expedited (Ships in 3 business days (Dec 15), $2128.08): 3 working days to ship, +1 in transit",
+   "runs": [
+    {
+     "case": "low",
+     "people": 1,
+     "done_ft1": 7.57,
+     "coupons": {
+      "early_wk": 3.05,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "low",
+     "people": 2,
+     "done_ft1": 5.23,
+     "coupons": {
+      "early_wk": 2.89,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "low",
+     "people": 3,
+     "done_ft1": 4.91,
+     "coupons": {
+      "early_wk": 2.88,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "exp",
+     "people": 1,
+     "done_ft1": 9.47,
+     "coupons": {
+      "early_wk": 3.38,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "exp",
+     "people": 2,
+     "done_ft1": 5.34,
+     "coupons": {
+      "early_wk": 2.92,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "exp",
+     "people": 3,
+     "done_ft1": 4.96,
+     "coupons": {
+      "early_wk": 2.91,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "high",
+     "people": 1,
+     "done_ft1": 13.85,
+     "coupons": {
+      "early_wk": 4.19,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "high",
+     "people": 2,
+     "done_ft1": 7.27,
+     "coupons": {
+      "early_wk": 3.02,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "high",
+     "people": 3,
+     "done_ft1": 5.48,
+     "coupons": {
+      "early_wk": 2.99,
+      "late_wk": 6.6
+     }
+    }
+   ]
+  },
+  "Standard": {
+   "vendor_day": 5,
+   "basis": "OSH Cut, the FT-1 flat set in one cart, Standard (Ships in 4 business days (Dec 16), $1576.44): 4 working days to ship, +1 in transit",
+   "runs": [
+    {
+     "case": "low",
+     "people": 1,
+     "done_ft1": 7.57,
+     "coupons": {
+      "early_wk": 3.17,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "low",
+     "people": 2,
+     "done_ft1": 6.27,
+     "coupons": {
+      "early_wk": 3.09,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "low",
+     "people": 3,
+     "done_ft1": 5.82,
+     "coupons": {
+      "early_wk": 3.06,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "exp",
+     "people": 1,
+     "done_ft1": 9.47,
+     "coupons": {
+      "early_wk": 3.38,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "exp",
+     "people": 2,
+     "done_ft1": 6.24,
+     "coupons": {
+      "early_wk": 3.09,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "exp",
+     "people": 3,
+     "done_ft1": 5.86,
+     "coupons": {
+      "early_wk": 3.09,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "high",
+     "people": 1,
+     "done_ft1": 13.85,
+     "coupons": {
+      "early_wk": 4.19,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "high",
+     "people": 2,
+     "done_ft1": 7.29,
+     "coupons": {
+      "early_wk": 3.19,
+      "late_wk": 6.6
+     }
+    },
+    {
+     "case": "high",
+     "people": 3,
+     "done_ft1": 6.24,
+     "coupons": {
+      "early_wk": 3.19,
+      "late_wk": 6.6
+     }
+    }
+   ]
+  },
+  "Standby": {
+   "vendor_day": 14,
+   "basis": "OSH Cut's fastest option for the slowest of 22 flat pieces: 13 working days to ship, +1 in transit",
+   "runs": [
+    {
+     "case": "low",
+     "people": 1,
+     "done_ft1": 16.34,
+     "coupons": {
+      "early_wk": 4.96,
+      "late_wk": 6.96
+     }
+    },
+    {
+     "case": "low",
+     "people": 2,
+     "done_ft1": 15.19,
+     "coupons": {
+      "early_wk": 4.88,
+      "late_wk": 6.88
+     }
+    },
+    {
+     "case": "low",
+     "people": 3,
+     "done_ft1": 14.82,
+     "coupons": {
+      "early_wk": 4.86,
+      "late_wk": 6.86
+     }
+    },
+    {
+     "case": "exp",
+     "people": 1,
+     "done_ft1": 16.4,
+     "coupons": {
+      "early_wk": 4.98,
+      "late_wk": 6.97
+     }
+    },
+    {
+     "case": "exp",
+     "people": 2,
+     "done_ft1": 15.18,
+     "coupons": {
+      "early_wk": 4.88,
+      "late_wk": 6.88
+     }
+    },
+    {
+     "case": "exp",
+     "people": 3,
+     "done_ft1": 14.77,
+     "coupons": {
+      "early_wk": 4.87,
+      "late_wk": 6.87
+     }
+    },
+    {
+     "case": "high",
+     "people": 1,
+     "done_ft1": 17.77,
+     "coupons": {
+      "early_wk": 5.24,
+      "late_wk": 7.14
+     }
+    },
+    {
+     "case": "high",
+     "people": 2,
+     "done_ft1": 15.97,
+     "coupons": {
+      "early_wk": 5.03,
+      "late_wk": 7.03
+     }
+    },
+    {
+     "case": "high",
+     "people": 3,
+     "done_ft1": 15.08,
+     "coupons": {
+      "early_wk": 4.96,
+      "late_wk": 6.96
+     }
+    }
+   ]
+  }
+ }
+}

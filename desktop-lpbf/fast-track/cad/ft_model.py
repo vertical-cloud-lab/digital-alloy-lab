@@ -1,0 +1,1722 @@
+"""Parametric CadQuery model of the fast-track machines (FT-0, FT-1, FT-1V) and the states between them (#260).
+
+One model, five states, in the order the parts arrive (``STATES``):
+
+  S1     optics bench: laser, scan head, lens and RTC4 (or RTC5) on the T-slot frame, guide laser onto a target
+  S2     the stainless box closed round the beam: window, beam tube, interlocks; full power into a water-cooled dump
+  FT-0   single-track bench: heated plate on a fixed rod in the well block, gas, O2 analyzer; layers spread by hand
+  FT-1   purge-box LPBF (FT-1T3): three sub-size E8 bar blanks on a 112 x 51 plate in a heated well block, the rod
+         on a Zaber X-VSR20A under the box, a Zaber X-LSM150B moving a hopper-blade; the Ø40 plate and a Ø25
+         sleeve swap in by hand (bed='d40', 'd25')
+  FT-1V  the Ø40 cassette, rod drive and optics moved onto an Ideal Vacuum 12 in cube with a pump-purge kit; the
+         cube (289.6 mm inside) can't take the X-LSM150B, so FT-1V keeps an X-LSM100B on its own 245 mm deck
+
+Run:  python desktop-lpbf/fast-track/cad/ft_model.py            # builds every state, writes out/ft-*.step
+      xvfb-run -a python desktop-lpbf/fast-track/cad/ft_render.py   # renders (img/)
+      python desktop-lpbf/fast-track/cad/ft_checks.py               # interference, beam, travel, fit, gas, sight lines
+
+Frame: mm. Origin at the centre of the substrate's top face at the start of a build (the powder plane) in the box
+states. +X is the recoat direction, +Y points to the back, +Z up. The bench stays put; in FT-1V the cassette and
+the optics sit DZ_CUBE higher, because the cube's floor plate is thicker than the box's sheet floor.
+
+Round 2 (2026-11-27): the bought parts that decide fit are drawn in ft_vendor.py from the makers' STEP files (Zaber
+X-VSR20A, X-LSM100B; Thorlabs MTS50/M-Z8) or drawings (SCANLAB hurrySCAN 20/30 housing, LINOS 4401-288-000-20,
+Saginaw SCE-16EL1208SSLP). The rest are envelopes from published dimensions or estimates, marked in ``P``. Nothing
+here is copied from a vendor CAD file. Every part carries its parts.csv line (L1, M2, E1, ...), an MK number for a part
+we make (``MADE``), or a MON number for the monitoring parts (``MON``).
+
+build(state, pz, hx, lid_open=False, piston="zaber", monitoring=True, bed=None): ``piston="thorlabs"`` draws the PCard
+route's MTS50/M-Z8 standing on end in place of the X-VSR20A; ``monitoring=False`` leaves out the MON parts;
+``lid_open=True`` (box states) takes the beam tube's centre section off and opens the door by P['door_open_deg'];
+``bed`` picks FT-1's plate ("t3", the default; "d40" or "d25" for the hand swaps; FT-0 and FT-1V are always "d40").
+
+FT-1T3 (2026-12-09, PR 294 from PR 339's tensile-bars.md §5.3, §5.4 and §10): FT-1's bed is the 112 x 51 T3 plate
+(``T3``), the X-LSM150B (``RC150``) carries a 57 mm hopper, the box's window stack takes Edmund #29-606 (Ø100 x 5
+fused silica, ``P["win_t3"]``) and the deck grows to 306 mm on the box's panel studs. The Ø25 sleeve is ``D25``.
+"""
+from __future__ import annotations
+
+import math
+import pathlib
+import sys
+from dataclasses import dataclass
+
+import cadquery as cq
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "cad"))
+sys.path.insert(0, str(HERE))
+from lpbf_model import box, comp, cyl, kf_stub, polyline_pipe, rbox, tslot, tube  # noqa: E402
+
+
+def tslot45(p0, axis, L):
+    """45 mm T-slot (the 30 mm profile scaled by 1.5: an envelope of the 45 mm 8-slot profile), length L along axis."""
+    s = tslot((0, 0, 0), "z", L / 1.5).scale(1.5)
+    if axis == "x":
+        s = s.rotate(V(0, 0, 0), V(0, 1, 0), 90)
+    elif axis == "y":
+        s = s.rotate(V(0, 0, 0), V(1, 0, 0), -90)
+    return s.translate(V(*p0))
+import ft_vendor as VEN  # noqa: E402
+
+V = cq.Vector
+IN = 25.4
+
+# --------------------------------------------------------------------------------------------------
+# Parameters. Sources: vendor STEP/drawing (measured 2026-11-27, see ft_vendor.SOURCES), datasheet, study
+# (fast_track.py / README), or "est." (estimate).
+# --------------------------------------------------------------------------------------------------
+P = dict(
+    # --- the well and the plate (study; plate redrawn here, see MADE MK-04) ---
+    deck_t=10.0,                 # 6061 deck plate (study)
+    so_l=12.7, so_d=6.35,        # Macor standoffs under the well block (study: McMaster 8489K75 class)
+    so_xy=33.0,                  # standoff positions (+-33, +-33), clear of the overflow cup
+    well=(80.0, 80.0, 40.0),     # 6061 well block (study)
+    bore=40.00, plate_d=39.80,   # 0.1 mm radial clearance, same alloy at the same temperature (study)
+    sub_t=6.0,                   # substrate disc (study)
+    hp_t=24.0,                   # heater plate: 21 mm heater holes from below + a 3 mm web (was 28 for 1 in. heaters)
+    heater_d=6.0, heater_l=20.0, heater_hole=(6.1, 21.0),   # 3D-printer cartridges, Ø6 x 20, 24 V 50 W (LulzBot KT-CP0013 class)
+    blk_heaters=((-30.0, -15.0, 15.0, 30.0)),               # 4 in the well block from its -x face, at these y (this model)
+    heater_r=11.5,               # plate heater pitch radius: clear of the rod socket and of the rope groove
+    spreader=(48.0, 12.0, 30.0), # FT-0 spreader bar (width in y, thickness, height): fits the 54 mm between nozzle and collector
+    spreader_x=26.0,             # its parked position (x of its -x face): right of the plate, so MON2's light from -x is clear
+    rod_od=12.7, rod_wall=0.89,  # 1/2 in. thin-wall 304 tube: rod, thermal break and wire duct (this model)
+    socket=8.0,                  # rod socket depth in the heater plate
+    lead_groove=(3.0, 2.5),      # lead grooves in the plate's underside, heater/TC hole -> socket (width, depth)
+    plug_l=15.0,                 # potted plug (vacuum epoxy) in the rod's lower end (this model)
+    rope=3.0,                    # fibreglass rope wiper groove (study), square
+    pz_top=5.0, pz_bot=-15.0,    # plate travel: +5 lifted for removal, -15 at the end of a 15 mm build (20 mm)
+    # --- recoater: Zaber X-LSM100B-E03 (STEP of the X-LSM100A-E03: 239.2 x 45 x 21.0; 101.6 mm travel, datasheet) ---
+    rc_stage="X-LSM100B-E03", rc_travel=101.6, rc_x0=5.0, rc_y=82.0, rc_w=45.0, rc_h=21.0,
+    hopper=(20.0, 46.0, 35.0),   # 20 x 46 mm hopper, ~30 cm3 (this model; the study's was ~30 cm3 too)
+    cord_d=3.0,                  # silicone cord blade (study, after Heriot-Watt)
+    hx_default=37.5,             # hopper parked at the right while lasing (the right park is +35.5, ft_checks)
+    # --- gas on the well block top (study: 45 x 4 mm slot at 2.5 m/s) ---
+    nozzle_slot=(45.0, 4.0), ovf_x=(22.0, 29.0), ovf_y=22.0,
+    # --- deck cassette: 245 mm; it lies in the cube's bottom pocket, as big as the face opening, so the opening must be
+    #     >= 245 mm + clearance with sharp corners, 245 + 0.586 r with corner radius r (ft_cassette.py; not published) ---
+    deck=(245.0, 245.0), deck_c=(-28.0, 45.0),
+    # --- the box: Saginaw SCE-16EL1208SSLP, 16 x 12 x 8 in. outside, 0.075 in. 304 (drawing; see ft_vendor.SAG) ---
+    box_out=(16 * IN, 12 * IN, 8 * IN), box_t=0.075 * IN,
+    # --- the cube: Ideal Vacuum 12 in. (route-catalogue-chambers.csv: plate 301.8 x 301.8 x 22.9 incl. a 7.6 boss;
+    #     11.4 in. plate to plate inside). Face opening: est. 266 (vendor site blocked 2026-11-27) ---
+    cube_frame=12 * IN, cube_plate=301.8, cube_plate_t=22.9, cube_boss=7.6, cube_open=266.0,
+    # --- the piston stage: Zaber X-VSR20A-E01 (STEP: 88 x 101 x 73 retracted, 64 x 64 platform; 20 mm travel) ---
+    vs_h=73.0, vs_travel=20.0, vs_foot=(88.0, 101.0), vs_plat=(64.0, 64.0, 7.0),
+    blk_h=40.0, rod_end_z=18.0, gap_top=3.0,   # rod-end block (MK-15): height, rod end above its base, gap to the gland
+    gland_t=12.0,
+    gland_screw=12.5,            # M5 gland screws at (+-12.5, +-12.5): inside the gland's face O-ring, so the box floor has no
+                                 # open screw holes outside the seal (fab worker); in the box they go into M5 taps in the deck
+    # --- optics: LINOS 4401-288-000-20 (datasheet: WD 296.2, FFL 344.8, Ø118/119.8); hurrySCAN (20/30 drawing) ---
+    lens_wd=299.5, lens_ffl=348.1, lens_d=119.8, lens_l=48.6, efl=254.4,   # datasheet WD 296.2 / FFL 344.8 + 3.27 mm
+                                 # focus shift from the window (9.53) and cover slide (1.0) in the beam (process worker)
+    head=(206.9, 140.0, 180.0), head_obj_x=57.3, head_side=(84.9, 55.1), head_disp=30.4, head_in_z=43.5,
+    pivot=348.1 + 20.5 + 24.3,   # chief-ray pivot: the lens nose top + the mean of its recommended mirror distances (est.;
+                                 # the process worker's range is 296-424 mm above the focus)
+    axis_off=(0.0, -30.0),       # lens axis 30 mm in front of the plate centre: no specular return into the fibre core
+                                 # (process worker, 2026-11-27); the head, lens, input stack and collar follow it
+    win_c={"box": (0.0, -11.0), "cube": (0.0, -21.0)},   # window stack centres: where the scanned cone crosses them
+    tube_c={"box": (0.0, -17.0), "cube": (0.0, -24.0)},  # beam-tube centre section (Ø54 bore) centres
+    tube_spigot=(26.5, 3.0),     # outer radius and height of the locating spigots inside the section's ends (this model)
+    tube_split={"box": "x", "cube": "y"},   # the half-shells slide off along this axis (the split plane is normal to it)
+    cs_id=44.0,                  # cover-slide holder opening (was 40): needs Ø41.6 (box), Ø43.4 (cube)
+    cs_z=130.0, cs_c=(0.0, -11.0),  # cover slide's lower face above the bed, and its centre, in the box and the cube
+    cs_drop_c=(0.0, -16.0),      # FT-1V drop tube axis: between the window (y -21) and the slide holder (y -11)
+    window_d=50.8, window_t=9.53, beam_d=5.0, field_d=40.0,
+    # --- frame: 30 mm T-slot (McMaster 5537T101 class, study) ---
+    bench_z=-272.6,               # bench top: leaves a 10 mm riser under the X-VSR20A
+    rail_dy=5.25 * IN,            # support rails at the box's mounting holes (10.50 in. apart)
+    gantry="four_post_braced_front_g3",  # structural FEA (analysis/out/fea/struct.md 4c): four 45 mm posts, a front
+                                  # cross-beam, a diagonal per side, knee braces at the back ("four_post": 43.1 Hz as drawn,
+                                  # FEA addendum) and at the front, MK-09 with a top flange on both beams and gussets under
+                                  # the head (g2), and a 10 mm plate on the head's far (+x) face from both beams (g3):
+                                  # 62.0 / 100.6 / 179.4 Hz, the only variant over the 60 Hz minimum (default since round 3);
+                                  # "four_post_braced_front" 50.0 Hz, "four_post" 43.1 Hz, "two_post" = round 1's frame (13 Hz);
+                                  # round 3, not the default: "four_post_braced_front_g4" = g3 + both portals braced, 72.8 Hz
+                                  # with bolted joints and stiffened brace ends (ft_joints.py "portals_braced");
+                                  # "four_post_braced_front_g4b" = g3 + the lower front and the back diagonal, 70.7 Hz
+                                  # ("front_lower_back"): no upper front diagonal across the opened door's front gap
+    portal_diag={                 # the added portal diagonals: portal, z on the left post's axis, z on the right post's
+                                  # axis (world mm, FT-1 frame), as the FEA's VARIANTS (analysis/fea/ft_joints.py, round 3)
+        "four_post_braced_front_g4": (("front", 160.0, 285.0), ("front", -240.0, 140.0), ("back", 185.0, 275.0)),
+        "four_post_braced_front_g4b": (("front", -240.0, 140.0), ("back", 185.0, 255.0)),   # the back one's right end
+    },                            # 20 mm lower than the FEA's (275): it grazed the back right knee brace (joints worker)
+    post=45.0, front_post_gap=25.0, knee=120.0,   # post size; front posts this far in front of the front rail; knee brace
+    knee_front=80.0,              # front knee braces ("four_post_braced_front"): clear of the collimator
+    head_flange=60.0, head_gussets_y=(-10.0, 40.0, 90.0),   # MK-09's top flange depth (-x) on both beams, gusset positions
+    head_gussets_y_g2=(-100.6, -15.0, 15.0),     # "four_post_braced_front_g2": under the head, down to the plate's bottom
+    # --- monitoring (MON parts; positions chosen here, checked in ft_checks) ---
+    cam_xy=(-70.0, -55.0),        # layer camera port, front-left of the window stack (upstream of the plume): box door
+    cam_xy_cube=(-100.0, -50.0),  # on the cube's top plate: further out, so its sight lines pass outside the drop tube
+    cam_f=(16.0, 25.0),           # C-mount lens focal length in the box, in the cube
+    light_el=(15.0, 30.0),        # raking lights: from -x at 15 deg, from -y at 30 deg (over the nozzle)
+    door_open_deg=24.0,           # box door opened this far for build(lid_open=True): free angle with the camera on it
+)
+P["bed_floor"] = P["deck_t"] + P["so_l"] + P["well"][2]        # 62.7: powder plane above the enclosure floor
+P["box_in"] = (P["box_out"][0] - 2 * P["box_t"], P["box_out"][1] - 2 * P["box_t"], VEN.SAG["usable"])
+P["dz_cube"] = P["cube_plate_t"] - P["box_t"]                    # 21.0: the cube's floor is this much thicker
+P["cube_in"] = P["cube_frame"] - 2 * P["cube_boss"]              # 289.6 plate to plate inside
+P["lens_l"] = P["lens_ffl"] - P["lens_wd"]                       # 48.6 below the head's bottom face
+P["box_t_old"] = 1.9
+
+# --------------------------------------------------------------------------------------------------
+# FT-1T3 (2026-12-09): three sub-size ASTM E8 flat bars a build on FT-1, laid out as PR 339's tensile-bars.md §10 gives
+# it, with Sterling's decisions (§5.3): the X-LSM150B in FT-1's first order, the Ø40 kept as a hand swap, a new Ø25
+# sleeve. World frame as above (the Ø40's centre at the origin); "plate-local" means about the T3 plate's centre T3["c"].
+# FT-1's bed is T3 by default (build(..., bed="t3")); bed="d40" is the Ø40 swapped in by hand, bed="d25" the Ø25 sleeve
+# in the Ø40 well. FT-0 and FT-1V keep the Ø40 (FT-1V's 12 in. cube can't take the 290 mm X-LSM150B: PR 339 §5.4).
+# --------------------------------------------------------------------------------------------------
+T3 = dict(
+    plate=(112.0, 51.0), plate_r=4.9,        # 6061 from 2-1/4 in. bar; R4.9 corners in the bore's R5 (0.1 mm a side)
+    c=(0.0, 8.5),                            # 38.5 mm behind the lens axis (y -30): the blanks keep 16 mm off it (R3.1)
+    bore=(112.2, 51.2), bore_r=5.0,          # through the block, by wire EDM (PR 339 §10.2)
+    well=(136.0, 91.0, 40.0),                # 6061, centred on the plate; 136 long (was 132: fab found the collector's
+                                             # end screws 0.95 mm from the block's ends)
+    sub_t=6.0, hp_t=24.0,                    # substrate on a heater platen: the Ø40's 30 mm stack, so the same rod
+    blanks=((-52.0, 52.0, -22.5, -9.5), (-52.0, 52.0, -6.5, 6.5), (-52.0, 52.0, 9.5, 22.5)),   # 104 x 13, plate-local
+    blank_h=11.0,                            # an 8 mm blank on a 3 mm base for the cut-off (PR 339 §1.3)
+    socket=(0.0, -8.5),                      # the rod stays on the Ø40's centre: 8.5 mm in front of the plate's centre
+    hp_heaters=((-36.0, -12.0), (36.0, -12.0), (-36.0, 13.0), (36.0, 13.0)),   # 4 x Ø6 x 20, 50 W, from below
+    hp_tc=(0.0, 13.0),                       # platen thermocouple hole, from below
+    sub_screws=((-50.0, -19.0), (50.0, -19.0), (-50.0, 19.0), (50.0, 19.0)),   # 4 x M3 from below (no room on top)
+    dowels=((-50.0, 0.0), (50.0, 0.0)),      # Ø4 dowels in the platen, 3 mm into the substrate
+    blk_heaters=((-1, -35.55), (1, -35.55), (-1, 35.55), (1, 35.55)),   # 4 x Ø6 x 20 along x from the -x/+x faces in
+                                             # the front and back walls (plate-local y), at z -20: the walls are 19.9 thick
+    so=((-48.0, -40.0), (48.0, -40.0), (-48.0, 40.0), (48.0, 40.0)),   # Macor standoffs, plate-local
+    ovf_x=(58.0, 63.0), ovf_y=28.5,          # overflow slot 2 mm past the plate's end, 5 wide: 5 mm of block beyond it
+    slot=(120.0, 4.0), gap=7.0,              # slot nozzle 120 x 4, its exit 7 mm in front of the plate (PR 339 §10.2)
+    noz_x=67.5, noz_h=14.0,                  # nozzle body |x| <= 67.5 (65 as first drawn: fab's M2 screws were 1.3 mm
+                                             # from the slot's ends), 14 tall (MK-27: a 6061 body on a 2 mm PEEK base)
+    noz_chan=13.0, noz_web=2.0, noz_plen=15.0,  # slot channel 13 long; a 2 mm distributor web; plenum section 15 deep
+    noz_plen_sq=10.0, noz_holes=(30, 4.0, 1.5),  # plenum: a 10 x 10 channel along x, milled from below (z 2-12, the
+                                             # base plate its floor; fab MK-27), fed at its center from the front;
+                                             # 30 distributor holes Ø1.5 at 4 mm pitch, plenum to channel, at the slot's z
+    noz_feed=(8.0, 6.6),                     # the feed bore: its axis at z 8 on the 14 x 8 boss, Ø6.6 (the fab's drill)
+    noz_pin=4.0,                             # MK-27f: a Ø4 dowel pin standing in the plenum on the feed's axis, pressed
+                                             # from the body's top onto the base plate: splits the feed's jet +-x (CFD
+                                             # ft1t3.md §5)
+    noz_strip=(4.0, 3.0),                    # MK-27e: a porous strip filling the slot channel's section 4 mm after the
+    noz_strip_mesh=(3, 100.0, 0.114),        # web, 3 deep: three 100 x 100 mesh 304 screens, 0.114 mm (0.0045 in.)
+                                             # wire, about 300 Pa at the channel's 3 m/s (Armour & Cannon 1968)
+    noz_strip_seat=0.5,                      # fab MK-27e: the screens, with two 12 mesh spacers between them, make a
+                                             # pack 5 tall whose edges sit 0.5 deep in 3.1 wide grooves in the body's
+                                             # roof and the base plate's top, so nothing bypasses it
+    col=(125.0, 6.0), col_x=67.5, col_h=15.0,   # collector opening 125 x 6 (z 2-8), body |x| <= 67.5, 15 tall, its face
+    col_chan=7.0, col_web=1.5, col_man=(9.5, 12.0),   # 7 mm behind the plate; a 7 mm channel, a 1.5 mm baffle, and a rear
+    col_holes=(25, 5.0, 3.0),                # manifold 9.5 deep x 12 tall; baffle: 25 holes Ø3 at 5 mm pitch at z 5
+    col_port=(4.75, 8.0, 6.0),               # an end port at each end of the manifold: Ø9.5 bore, a boss 6 long (a tab)
+    col_port_z=8.5,                          # the ports' axis (fab: 1.7 mm of wall over the split at z 2 and under the top)
+    base_t=2.0,                              # MK-27's bodies sit on 2 mm PEEK base plates: the floor of the slot channel,
+                                             # the plenum and the manifold, and the insulating spacer the thermal FE asks
+                                             # for (analysis/out/fea/thermal_t3.md: 165 -> ~106 W held with 3 mm)
+    hose_run_y=70.0,                         # both 1/2 in. exhaust branches meet at a tee behind the collector, at y 70
+    tee_x=88.0,                              # the tee, right of the collector's boss; the 3/4 in. main runs to the wall
+    hopper=(30.0, 57.0, 95.0), hopper_v=30.0,   # 30 (x) x 57 (y), top 95 above the bed, a 64 deg V below z 30: ~125 cm3,
+                                             # the 164 g smallest load (~122 cm3, PR 339 §10.2) without a refill
+    park=(-64.0, 76.5),                      # hopper centre: outlet 8 mm left of the plate; blade 1.5 mm into the slot
+    feed_od=9.525, exh_od=12.7, exh_main_od=19.05,   # 3/8 in. feed; 1/2 in. branches; 3/4 in. main exhaust (86 L/min):
+                                             # thin-wall (1/2 x 0.035, 3/4 x 0.049 in.), a 1 in. bore outside and a
+                                             # HEPA housing with 3/4 NPT ports keep the box at +14.9 mbar lasing with
+                                             # the CB75 (as first drawn +19.6: no room for the relief under the door's
+                                             # +22; fast_track.py gas_line())
+    lpm=86.0,                                # argon while lasing: 1.2 x FT-1's 0.6 L/min per mm of slot (PR 339 §6.2)
+)
+D25 = dict(plate_d=24.8, sleeve=(39.8, 25.0, 40.0), flange=(60.0, 4.0),   # Ø25 sleeve in the Ø40 well: a bottom flange
+           flange_flat=19.75, flange_screws_r=26.0,   # under the block (a flat at x 19.75 clears the Ø40's overflow cup),
+           screws_r=9.6,                     # 3 x M3 at r 26 (90/180/270 deg) into it; the Ø24.8 substrate's 2 M2 at
+                                             # r 9.6 (fab: at r 21.5 an M3 broke into the Ø40 bore, at 10.4 the disc's edge)
+           insert_w=30.0)                    # the Ø40 hopper's outlet cut to 30 mm by an insert (PR 339 §10.6)
+RC150 = dict(stage="X-LSM150B-E03", travel=152.4, x0=6.25, y=106.0)   # FT-1's recoat stage, mid-travel at x 6.25; 24 mm
+                                             # behind the X-LSM100B's y 82: the exhaust tee and hoses pass behind the
+                                             # collector, 4 mm clear of the carriage bracket's upright
+P["deck_box"] = (-181.0, 125.0)              # the box deck (S1..FT-1) along x: 306 mm, so it carries the whole X-LSM150B
+                                             # and reaches the box's four panel studs (nuts in counterbores: no MK-23 clamps;
+                                             # 298 as first drawn: fab found the studs' Ø16 counterbores broke out)
+P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -3.0), tube_c=(0.0, -10.0),     # box: the stack for the T3 plate (S2 on)
+                   window=(100.0, 5.0), ca=90.0,      # Edmund #29-606: Ø100 x 5 Corning 7980, NIR II coat, 90 mm clear
+                   ring_or=60.0, ring_ir=45.0, door_bore_r=47.0,   # ring Ø120: clear of the door's latch at the front
+                   cs_id=92.0, cs_or=60.0, slide=(101.6, 1.1),   # holder Ø92 at y -3: 2.9 mm a side at the worst pivot
+                                                                 # (Ø88 at y -4.5 had 0.26; process/out/ft1t3-optics.md
+                                                                 # §2); Ø4 in. x 1.1 mm V-coated cover slide (est.)
+                   tube_ir=44.0, tube_or=47.5, spigot=(43.5, 3.0))   # beam tube Ø88 bore at y -10 (was -13: its Ø84
+                                                                 # lower spigot clipped the beam by 0.05 mm); spigots
+                                                                 # stay inside the bore, so the half-shells still slide
+                                                                 # out sideways
+P["win_t3"]["spigot_lo"] = (45.5, 3.0)       # box: the flange's spigot Ø91 x Ø88 (1.5 wall) about the tube's center,
+P["win_t3"]["tube_cb"] = (46.0, 3.5)         # in a Ø92 x 3.5 counterbore in the half-shells' lower ends; the flange is
+P["win_t3"]["flange_ir"] = 44.0              # bored Ø88 about the tube's center too, so the bore is Ø88 from the window
+                                             # up. As first drawn (flange Ø90 about the window, spigot Ø87 x Ø84) the
+                                             # spigot hung over the bore over 227 deg and the bore ran 1.0 mm past the
+                                             # tube's outside at +y, a light path out of the beam enclosure (fab, 2026-12-
+                                             # 09); and the spigot's foot had +1.0 mm to the beam (2w, pivot 439): now
+                                             # +2.1 at the flange's lower face
+P["win_t3"]["collar_ir"] = 40.0              # box: the lens collar's floor ring and upper spigot bored Ø80 about the
+                                             # tube's center (fab: Ø88 reached past the lens bore; the beam needs r 27 there)
+P["win_t3"]["screws"] = (55.0, 8, (1.6, 3.0, 1.5), "M3")   # box: 8 x M3 flat heads at r 55 (fab: an M4's countersink
+                                             # broke the Ø120 rim); (r, n, countersink cone r0, r1, h, size)
+P["lead_x"] = -95.0      # box states: the well block's heater and TC leads run along x -95 to their M16 gland in
+                         # the back wall, outside the X-LSM150B carriage bracket's sweep (hx +/- 20 over its whole
+                         # travel, -70 to 82.5, so homing at either end clears them); the cube keeps x -85
+P["cam_xy_t3"] = (-95.0, -50.0)              # box camera port: out past the Ø120 window ring (22.5 mm clear)
+N_FS = 1.4496                                # fused silica at 1070 nm
+P["focus_shift_box"] = (P["win_t3"]["window"][1] + P["win_t3"]["slide"][1]) * (1 - 1 / N_FS)   # 1.89 mm (5 + 1.1 mm)
+P["lens_wd_box"] = 296.2 + P["focus_shift_box"]        # 298.09: the box's thinner window (the cube keeps 299.5: 9.53 + 1.0)
+P["lens_ffl_box"] = 344.8 + P["focus_shift_box"]       # 346.69
+P["beam_clip_w"] = 2.0       # apertures count the converging beam to twice its 1/e2 radius, as the optics check does
+                             # (process/out/ft1t3-optics.md); round 3 counted it to w + 0.1 mm
+P["cam_f_t3"] = 8.0                          # FT-1's lens for the 112 x 51 plate (16 mm for FT-0's Ø40)
+P["exh_port"] = (70.0, 7.5, 13.75)           # box right wall: the 3/4 in. exhaust bulkhead at y 70, z 7.5 (S2 on)
+BEDS = ("t3", "d40", "d25")
+
+
+def bed_of(state, bed=None):
+    """The bed a state carries: FT-1 the T3 plate unless told otherwise ('d40': the Ø40 block swapped in by hand with
+    its own nozzle, collector and hopper; 'd25': the Ø25 sleeve in the Ø40 well); FT-0 and FT-1V the Ø40."""
+    if state == "FT-1":
+        b = bed or "t3"
+        assert b in BEDS, b
+        return b
+    return "d40"
+
+
+def rc_of(state):
+    """The recoat stage for a state: FT-1 the X-LSM150B (RC150); FT-1V keeps the X-LSM100B in the 245 mm cassette."""
+    if state == "FT-1V":
+        return dict(stage=P["rc_stage"], travel=P["rc_travel"], x0=P["rc_x0"], y=P["rc_y"])
+    return dict(RC150)
+
+
+def t3_gas():
+    """FT-1T3's slot nozzle and exhaust collector (MK-27): world x and y, z above the powder plane. The one source for
+    the CAD (build) and the CFD (analysis/cfd/geom.py)."""
+    cx, cy = T3["c"]
+    pw = T3["plate"][1]
+    sw, sh = T3["slot"]
+    y_exit = cy - pw / 2 - T3["gap"]                                   # -24.0
+    y_face = cy + pw / 2 + T3["gap"]                                   # 41.0
+    y_web1 = y_exit - T3["noz_chan"]                                   # channel's back = distributor web's front
+    y_web0 = y_web1 - T3["noz_web"]
+    pq = T3["noz_plen_sq"]
+    pr = pq / 2
+    y_n0 = y_exit - T3["noz_chan"] - T3["noz_plen"]                    # nozzle body's front face (-52)
+    y_pl = y_web0 - 0.5 - pr                                           # plenum's center: 0.5 mm of web behind it
+    z_slot = (2.0, 2.0 + sh)
+    z_pl = T3["base_t"] + pr                                           # plenum's center z: its floor the base plate
+    n_h, pitch_h, d_h = T3["noz_holes"]
+    fz, fd_ = T3["noz_feed"]
+    g_st, t_st = T3["noz_strip"]
+    noz = dict(x=(-T3["noz_x"], T3["noz_x"]), y=(y_n0, y_exit), z=(0.0, T3["noz_h"]),
+               slot=dict(x=(-sw / 2, sw / 2), y=(y_web1, y_exit), z=z_slot),
+               web=(y_web0, y_web1),
+               plenum=dict(x=(-sw / 2 - 1.0, sw / 2 + 1.0), y=y_pl, z=z_pl, r=pr, w=pq, h=pq, square=True),  # pq x pq
+               holes=dict(x=[(-(n_h - 1) / 2 + k) * pitch_h for k in range(n_h)], r=d_h / 2,
+                          y=(y_pl, y_web1 + 0.5), z=sum(z_slot) / 2),
+               feed=dict(x=0.0, y=(y_n0, y_pl), z=fz, r=fd_ / 2),
+               pin=dict(x=0.0, y=y_pl, z=(T3["base_t"], T3["noz_h"]), r=T3["noz_pin"] / 2),   # MK-27f
+               strip=dict(x=(-sw / 2, sw / 2), y=(y_web1 + g_st, y_web1 + g_st + t_st),         # MK-27e, in its
+                          z=(z_slot[0] - T3["noz_strip_seat"], z_slot[1] + T3["noz_strip_seat"]),   # grooves
+                          screens=T3["noz_strip_mesh"]))
+    cw, chh = T3["col"]
+    y_cw1 = y_face + T3["col_chan"]                                    # channel's back = baffle's front
+    y_cm0 = y_cw1 + T3["col_web"]
+    md, mh = T3["col_man"]
+    y_cm1 = y_cm0 + md
+    z_c0 = 2.0
+    n_c, pitch_c, d_c = T3["col_holes"]
+    zm0 = T3["base_t"]                                                 # the manifold's floor is the base plate (z 2)
+    mh = mh - 0.5                                                      # 11.5 tall (fab MK-27c), under a 1.5 mm top
+    rb, rboss, lboss = T3["col_port"]
+    col = dict(x=(-T3["col_x"], T3["col_x"]), y=(y_face, y_cm1 + 2.0), z=(0.0, T3["col_h"]),
+               opening=dict(x=(-cw / 2, cw / 2), y=(y_face, y_cw1), z=(z_c0, z_c0 + chh)),
+               baffle=(y_cw1, y_cm0),
+               holes=dict(x=[(-(n_c - 1) / 2 + k) * pitch_c for k in range(n_c)], r=d_c / 2,
+                          y=(y_cw1 - 0.5, y_cm0 + 0.5), z=z_c0 + chh / 2),
+               manifold=dict(x=(-T3["col_x"] + 2.0, T3["col_x"] - 2.0), y=(y_cm0, y_cm1), z=(zm0, zm0 + mh)),
+               ports=[dict(x=(sgn * (T3["col_x"] - 2.0), sgn * (T3["col_x"] + lboss)), y=(y_cm0 + y_cm1) / 2,
+                           z=T3["col_port_z"], r=rb, boss_r=rboss) for sgn in (-1, 1)])
+    return dict(noz=noz, col=col, y_exit=y_exit, y_face=y_face, slot=(sw, sh), col_open=(cw, chh))
+
+
+def field_rect(state, bed=None):
+    """The scanned field as a rectangle (x0, x1, y0, y1, world) for the T3 plate: the three blanks' outline. None for
+    the round beds (the Ø40 field, P['field_d'])."""
+    if bed_of(state, bed) != "t3":
+        return None
+    cx, cy = T3["c"]
+    bl = T3["blanks"]
+    return (cx + min(b[0] for b in bl), cx + max(b[1] for b in bl), cy + min(b[2] for b in bl), cy + max(b[3] for b in bl))
+
+C = dict(
+    tslot="#c3c9cf", alu="#b9c0c7", alu_dark="#8e979f", ss="#a8b1b9", ss_dark="#7d868e", macor="#efe6cf",
+    hot="#e8894a", sub="#d0d4d8", zaber="#2a2f36", zaber_top="#596470", black="#151719", glass="#9fd3ff",
+    head="#3b4046", lens="#5d6268", laser="#e6e8ea", fiber="#f08c1a", rubber="#3a3a3a", silicone="#d4553b",
+    pcb="#2f7d4f", red="#d22b2b", yellow="#f0c419", green="#2bb24c", blue="#2b6cd2", wood="#c8b28a",
+    hose="#7f8890", white="#f2f2f2", cube="#b4bcc4", powder="#8b8d8f", copper="#c87533", target="#30343a",
+    water="#3d8fd1", gas="#6cb6e0", thor="#1d1f22", epoxy="#2b2420", mon="#8a4fbf", cable="#202326", peek="#cdb88f",
+)
+
+
+@dataclass
+class Part:
+    name: str
+    shape: cq.Shape
+    color: str
+    pid: str = ""            # parts.csv line, MK-nn for a part we make, MONn for a monitoring part, "" for context
+    sub: str = ""            # optics | frame | enclosure | cassette | drive | recoater | gas | safety | bench | monitoring
+    group: str = ""          # moving group: "piston" or "recoater"
+    opacity: float = 1.0
+
+
+# Parts we make (MK numbers): what each is, from what, and in which states it exists.
+MADE = {
+    "MK-01": "deck plates, 10 mm 6061: 306 x 245 in the box (FT-0, FT-1; on the box's four panel studs, nuts in "
+             "counterbores, carries the X-LSM150B and both beds' overflow cups) and 245 x 245 in the cube (FT-1V, M6 "
+             "into MK-14, carries the X-LSM100B)",
+    "MK-02": "window stack, 6061. Box (S2 on): Ø120 window ring with a Ø100 seat for Edmund #29-606 (Ø100 x 5 fused "
+             "silica), retaining flange bored Ø88 about the beam tube's center with its Ø91 spigot, 8 M3 flat heads at r 55, Ø120 inner clamp ring, "
+             "cover-slide holder with a Ø92 opening for a Ø101.6 x 1.1 slide. Cube (FT-1V): the round-2 Ø50.8 stack, "
+             "the Ø44 holder and its drop tube",
+    "MK-03": "Ø40 well block, 80 x 80 x 40 mm 6061, Ø40.00 bore, four Ø6.1 x 21 heater holes and a TC hole from -x, "
+             "overflow slot (FT-0, FT-1V; a hand swap on FT-1)",
+    "MK-04": "Ø40 heater plate, Ø39.8 x 24 mm 6061, two Ø6.1 x 21 axial heater holes, TC hole, lead grooves, rod socket, "
+             "rope groove",
+    "MK-05": "Ø40 substrate discs, Ø39.8 x 6 mm 6061, three M2 countersunk screws at r = 17.1 mm",
+    "MK-06": "piston rods, 1/2 in. thin-wall 304 tube with a potted lead plug: one for the box, one 21 mm longer for the cube",
+    "MK-07": "rod gland plate, two O-rings (rated for rough vacuum so it moves to the cube unchanged), 4 x M5",
+    "MK-08": "Ø40 hopper (bent 304, 46 mm blade), cord clamp, arm and carriage bracket (FT-1V; swapped in with MK-03 on "
+             "FT-1)",
+    "MK-09": "scan-head flange plate, 12 mm 6061: bolts to the head's entrance face, hangs between both cross-beams on "
+             "angle brackets, with a top flange on the beams and three gussets; on g3 (the default) also a 10 mm support "
+             "plate on the head's far face between both cross-beams, with its own angle brackets",
+    "MK-10": "beam tube: lens collar (floor ring, spigot) and a center section split in two half-shells with 2 toggle "
+             "clamps: long, Ø95 x Ø88, for the box's Ø100 window; short, the round-2 size, for the cube",
+    "MK-11": "Ø40 slot nozzle (45 x 4) and exhaust collector, 304 (FT-0, FT-1V; swapped in with MK-03 on FT-1)",
+    "MK-12": "stage shield, bent 304 sheet with a slot for the carriage bracket: 51 mm longer for the X-LSM150B (box) "
+             "than for the X-LSM100B (cube)",
+    "MK-13": "cube top plate: Ideal Vacuum blank P108171 bored for the window ring and the camera port",
+    "MK-14": "cube bottom plate: blank bored for the rod gland, tapped for the deck and the gland",
+    "MK-15": "piston-stage bracket plate, riser and rod-end block (clamp, lead pocket, AE face)",
+    "MK-16": "Ø40 overflow cup, 304",
+    "MK-17": "FT-0 rod collar and lead terminal bracket (hold the plate at the powder plane until the stage arrives)",
+    "MK-18": "guide-laser target stand (S1), anodized 6061",
+    "MK-19": "camera port: window ring with a Ø1 in. window and a cover slide (box door at (-95, -50), out past the Ø100 "
+             "window stack; cube top plate bore)",
+    "MK-20": "camera post, clamp and Scheimpflug wedges: 1.7 deg (8 mm lens, FT-1's T3 plate) and 3.4 deg (16 mm lens, "
+             "FT-0 and the Ø40 or Ø25 swaps) in the box, 2.3 deg in the cube",
+    "MK-21": "light ports: window rings on the box's left and front walls; bores in the cube's left plate and door",
+    "MK-22": "coaxial branch adapter: cage-cube plate on the head flange, collimator saddle",
+    "MK-23": "dropped with FT-1T3: the box's 306 mm deck (MK-01) sits on the panel studs with its nuts in counterbores",
+    "MK-24": "T3 well block, 136 x 91 x 40 mm 6061: 112.2 x 51.2 R5 bore, four Ø6.1 x 21 heater holes from the end "
+             "faces (two each end, 35.55 mm either side of the plate's center), TC hole from -x, overflow slot at +x "
+             "(PR 339 §10.2)",
+    "MK-25": "T3 heater plate, 112 x 51 R4.9 x 24 mm 6061: four Ø6.1 x 21 heater holes and a TC hole from below, lead "
+             "grooves to the rod socket on the Ø40's center (8.5 mm in front of the plate's), rope groove, four M3 "
+             "counterbored clearance holes and two Ø4 dowel pins for the substrate",
+    "MK-26": "T3 substrates, 112 x 51 R4.9 x 6 mm 6061 (from 2-1/4 in. bar): four M3 taps and two Ø4 dowel holes from "
+             "below; three 104 x 13 bar blanks a build (PR 339 §10.1)",
+    "MK-27": "T3 slot nozzle (120 x 4 slot, 15 mm plenum, 30-hole distributor) and exhaust collector (125 x 6 opening, "
+             "baffle, rear manifold, two end ports into the tee): 6061 bodies split at z 2 on 2 mm PEEK base plates, "
+             "which close their channels from below and insulate them from the 200 C block",
+    "MK-28": "T3 hopper (bent 304, 30 x 57 x 95, ~125 cm3, hollow V with a 1.5 mm outlet slit), cord clamp, arm and "
+             "carriage bracket for the X-LSM150B",
+    "MK-29": "Ø25 set for small loads (15 g): sleeve in the Ø40 well with a Ø60 flange (flat at x 19.75, 3 x M3), Ø24.8 "
+             "substrate disc and heater plate, and a 30 mm outlet insert for the Ø40's hopper (MK-08)",
+    "MK-30": "T3 overflow cup, 6061 (machined, 10.4 x 61 outside), under the block's +x slot",
+}
+
+# Monitoring parts (MON numbers; product suggestions, prices for the lead to read). first = first state that has it.
+MON = {
+    "MON1": dict(first="FT-0", what="layer camera: Raspberry Pi HQ Camera (IMX477, C/CS mount) + 16 mm C-mount lens "
+                 "(+ 8 mm for FT-1's T3 plate, + 25 mm for FT-1V), Thorlabs FESH1000 short-pass in front, Pi 5 camera cable; through MK-19"),
+    "MON2": dict(first="FT-0", what="raking light from -x at 15 deg: Thorlabs mounted white LED (MCWHL7 class) + SM1 "
+                 "tube with an aspheric condenser (ACL2520U class) + LEDD1B driver (TTL, fired in turn by the Pi)"),
+    "MON3": dict(first="FT-0", what="raking light from -y at 30 deg over the nozzle: as MON2 (parts.csv MON2 has both, "
+                 "quantity 2)"),
+    "MON4": dict(first="S1", what="coaxial photodiode: a short-pass dichroic (DMSP1000 class, cut to the head's input "
+                 "mirror) in place of the hurrySCAN's 45 deg input mirror, so it still folds the 1070 nm beam into the "
+                 "head and passes 400-1000 nm straight back out of the mirror block's back port; there an SM1 tube "
+                 "with FESH1000 + bandpass + AC254-050-B + 500 um pinhole, and a PDA36A2. Fitted at S1 because it is in "
+                 "the beam path and is aligned once; the photodiode is used from FT-0. Check the dichroic's CW damage "
+                 "threshold at 2 kW/cm2 (400 W in 5 mm)"),
+    "MON5": dict(first="FT-1", what="acoustic emission: a resonant 150 kHz sensor with integrated preamp (MISTRAS "
+                 "R15I-AST or Vallen VS150-RIC class) on the rod-end block, couplant, 28 V decoupler to the digitizer"),
+    "MON6": dict(first="S2", what="thermocouples: beam tube and window ring (S2, self-adhesive type K patches); plate, "
+                 "well block (1/16 in. sheathed type K in their holes) and box air (1/16 in. probe through a "
+                 "compression fitting) from FT-0"),
+    "MON7": dict(first="FT-0", what="RTC4 (or RTC5) sync (no geometry): laser gate and a job-list layer/trigger bit "
+                 "from the card's I/O to the digitizer and the Pi through an isolator"),
+    "MON8": dict(first="FT-0", what="digitizer: PicoScope 4824A class, 8 channels on one clock (photodiode, AE, laser "
+                 "gate, layer sync, spares)"),
+    "MON9": dict(first="S2", what="thermocouple logger: MCC 134 4-channel HAT on the Pi I/O node (parts.csv row C3); "
+                 "no geometry"),
+}
+
+STATES = ("S1", "S2", "FT-0", "FT-1", "FT-1V")
+TITLES = {
+    "S1": "S1  optics bench: guide-laser and scanner checks",
+    "S2": "S2  box closed round the beam: full power into a dump (Class 1)",
+    "FT-0": "FT-0  single-track bench: heated plate, argon, hand-spread layers",
+    "FT-1": "FT-1  purge-box LPBF: piston stage under the box, hopper-blade inside",
+    "FT-1V": "FT-1V  the same cassette in a 12 in. vacuum cube, pump-purge",
+}
+
+
+# --------------------------------------------------------------------------------------------------
+# Derived geometry
+# --------------------------------------------------------------------------------------------------
+def levels(state):
+    """z levels for a state, in the world (bench-fixed) frame."""
+    cube = state == "FT-1V"
+    dz = P["dz_cube"] if cube else 0.0
+    bf = P["bed_floor"]
+    L = dict(dz=dz, cube=cube)
+    L["floor_top"] = -bf + dz                                    # enclosure inside floor = deck underside
+    L["deck_top"] = L["floor_top"] + P["deck_t"]
+    L["under"] = -bf - P["box_t"]                                # enclosure underside (same in both: see dz_cube)
+    L["gland_bot"] = L["under"] - P["gland_t"]
+    if cube:
+        c0 = L["floor_top"] - P["cube_boss"] + P["cube_frame"] / 2  # cube centre: boss top = floor_top
+        L["cube_c"] = c0
+        L["roof_in"] = c0 + P["cube_frame"] / 2 - P["cube_boss"]  # top plate boss underside
+        L["roof_out"] = L["roof_in"] + P["cube_plate_t"]
+        L["rim"] = L["roof_in"]
+    else:
+        L["rim"] = L["floor_top"] + VEN.SAG["out"][2] - P["box_t"]  # body rim (the gasket lands here)
+        L["roof_in"] = L["floor_top"] + VEN.SAG["usable"]         # the door's inner face (usable depth 8.30 in.)
+        L["roof_out"] = L["roof_in"] + P["box_t"]
+    wd, ffl = (P["lens_wd"], P["lens_ffl"]) if cube else (P["lens_wd_box"], P["lens_ffl_box"])
+    L["lens_bot"] = wd + dz                                       # the box's Ø100 x 5 window shifts focus 1.4 mm less
+    L["lens_top"] = ffl + dz                                      # the lens's flange A = the head's bottom face
+    L["head_bot"] = L["lens_top"]
+    # the rod: at the top of the stroke the rod-end block stops gap_top under the gland (cassette frame -> world)
+    gland_bot_c = L["gland_bot"] - dz
+    plate_bot_top = P["pz_top"] - P["sub_t"] - P["hp_t"]
+    rod_bot_top = gland_bot_c - P["gap_top"] - (P["blk_h"] - P["rod_end_z"])
+    L["rod_vis"] = plate_bot_top - rod_bot_top                    # rod length below the heater plate
+    return L
+
+
+def beam_centre(z_rel):
+    """Centre of the scanned-beam envelope at height z_rel: the chief rays run from the pivot on the lens axis
+    (axis_off) to the Ø40 field centred on the plate, so the envelope's centre moves from the plate centre (z = 0)
+    to the lens axis (z = pivot)."""
+    dx, dy = P["axis_off"]
+    f = z_rel / P["pivot"]
+    return (dx * f, dy * f)
+
+
+def beam_radius(z_rel):
+    """Half-width of the scanned-beam envelope at height z_rel above the powder plane: the chief ray to the Ø40 field
+    pivots at the scan mirrors (P['pivot'], est. from the lens's recommended mirror distances), plus the converging
+    beam's own half-width (beam_d over the EFL, counted to P['beam_clip_w'] times its 1/e2 radius)."""
+    pivot = P["pivot"]
+    chief = P["field_d"] / 2 * (pivot - z_rel) / pivot
+    return chief + P["beam_clip_w"] * P["beam_d"] / 2 * z_rel / P["efl"] + 0.1
+
+
+def air_height(state, z_rel):
+    """Height above the bed with the glass below it counted at t/n (air-equivalent), for the chief rays' convergence
+    over the T3 plate: the cover slide and, above it, the window (box: 1.1 + 5 mm; cube: 1.0 + 9.53 mm)."""
+    L = levels(state)
+    cube = state == "FT-1V"
+    slide_t, win_t = (1.0, P["window_t"]) if cube else (P["win_t3"]["slide"][1], P["win_t3"]["window"][1])
+    z_win = L["roof_out"] + 2 - L["dz"]                        # the window's lower face above the bed
+    h = z_rel
+    if z_rel > P["cs_z"]:
+        h -= min(z_rel - P["cs_z"], slide_t) * (1 - 1 / N_FS)
+    if z_rel > z_win:
+        h -= min(z_rel - z_win, win_t) * (1 - 1 / N_FS)
+    return h
+
+
+def beam_rect(state, z_rel, bed=None, pad=True):
+    """The scanned beam's footprint at height z_rel for a rectangular field (field_rect): the field shrunk toward the
+    lens axis as the chief rays converge on the pivot (glass counted at t/n, air_height), plus the converging beam's
+    half-width when pad (a padded rectangle: conservative at its corners, for the beam-envelope solid).
+    (x0, x1, y0, y1)."""
+    fr = field_rect(state, bed)
+    ax, ay = P["axis_off"]
+    h = air_height(state, z_rel)
+    f = h / P["pivot"]
+    w = (P["beam_clip_w"] * P["beam_d"] / 2 * h / P["efl"] + 0.1) if pad else 0.0
+    return (fr[0] + (ax - fr[0]) * f - w, fr[1] + (ax - fr[1]) * f + w,
+            fr[2] + (ay - fr[2]) * f - w, fr[3] + (ay - fr[3]) * f + w)
+
+
+def beam_need_r(state, z_rel, c, bed=None):
+    """Radius a round aperture centred at c = (x, y) needs at height z_rel to pass the scanned beam: for the T3 plate
+    the farthest chief-ray corner plus the beam's own half-width (as process/out/ft1t3-optics.md counts it)."""
+    if field_rect(state, bed) is None:
+        bc = beam_centre(z_rel)
+        return math.hypot(bc[0] - c[0], bc[1] - c[1]) + beam_radius(z_rel)
+    x0, x1, y0, y1 = beam_rect(state, z_rel, bed, pad=False)
+    h = air_height(state, z_rel)
+    w = P["beam_clip_w"] * P["beam_d"] / 2 * h / P["efl"] + 0.1
+    return max(math.hypot(x - c[0], y - c[1]) for x in (x0, x1) for y in (y0, y1)) + w
+
+
+def beam_cone(state, z0=0.0, z1=None, bed=None):
+    """The scanned-beam envelope from z0 to z1 above the powder plane: coaxial cone, or an oblique (lofted) one when
+    the lens axis is offset; for the T3 plate a lofted rectangle (beam_rect)."""
+    L = levels(state)
+    z1 = (L["lens_bot"] - L["dz"]) if z1 is None else z1
+    if field_rect(state, bed) is not None:
+        ws = []
+        for z in (z0, z1):
+            x0, x1, y0, y1 = beam_rect(state, z, bed)
+            ws.append(cq.Wire.makePolygon([V(x0, y0, z + L["dz"]), V(x1, y0, z + L["dz"]), V(x1, y1, z + L["dz"]),
+                                           V(x0, y1, z + L["dz"])], close=True))
+        return cq.Solid.makeLoft(ws, True)
+    r0, r1 = beam_radius(z0), beam_radius(z1)
+    c0, c1 = beam_centre(z0), beam_centre(z1)
+    if max(abs(c) for c in c0 + c1) < 1e-9:
+        return cq.Solid.makeCone(r0, r1, z1 - z0, V(0, 0, z0 + L["dz"]), V(0, 0, 1))
+    w0 = cq.Wire.makeCircle(r0, V(c0[0], c0[1], z0 + L["dz"]), V(0, 0, 1))
+    w1 = cq.Wire.makeCircle(r1, V(c1[0], c1[1], z1 + L["dz"]), V(0, 0, 1))
+    return cq.Solid.makeLoft([w0, w1], True)
+
+
+def _unit(v):
+    n = math.sqrt(sum(c * c for c in v))
+    return tuple(c / n for c in v)
+
+
+def _place_axis(shape, origin, u):
+    """Place a shape built with its axis along local +z at origin, local +z -> u (unit)."""
+    ux, uy, uz = u
+    xd = (-uy, ux, 0.0) if abs(uz) < 0.999 else (1.0, 0.0, 0.0)
+    xd = _unit(xd)
+    return shape.moved(cq.Location(cq.Plane(origin=V(*origin), xDir=V(*xd), normal=V(*u))))
+
+
+def window_centre(state):
+    """(x, y) of the window stack (window ring, flange, window, inner clamp ring, bore): in the box (S2 on) the Ø100
+    stack drawn for the T3 plate (P['win_t3']), in the cube the Ø50.8 one; where the scanned beam crosses those
+    heights (checked in ft_checks)."""
+    return P["win_c"]["cube"] if state == "FT-1V" else P["win_t3"]["c"]
+
+
+def cs_centre(state):
+    """(x, y) of the cover-slide holder and slide."""
+    return P["cs_c"] if state == "FT-1V" else P["win_t3"]["cs_c"]
+
+
+def tube_centre(state):
+    """(x, y) of the beam tube's centre section."""
+    return P["tube_c"]["cube"] if state == "FT-1V" else P["win_t3"]["tube_c"]
+
+
+def camera_geometry(state, bed=None):
+    """Layer camera: window centre, unit axis toward the camera, tilt off vertical, distance to the plate centre,
+    focal length, magnification, um/px and the Scheimpflug angle (IMX477: 4056 x 3040 px of 1.55 um). In the box
+    the port is out past the Ø100 window stack; FT-1 with the T3 plate takes the 8 mm lens, FT-0 (and the hand-swapped
+    Ø40 or Ø25) the 16 mm one."""
+    L = levels(state)
+    cx, cy = P["cam_xy_cube"] if state == "FT-1V" else P["cam_xy_t3"]
+    zw = L["roof_out"]
+    W = (cx, cy, zw)
+    b = bed_of(state, bed)
+    bed_c = (T3["c"][0], T3["c"][1], L["dz"]) if b == "t3" else (0.0, 0.0, L["dz"])
+    d = (W[0] - bed_c[0], W[1] - bed_c[1], W[2] - bed_c[2])
+    u = _unit(d)
+    dist = math.sqrt(sum(c * c for c in d)) + 25.0                 # entrance pupil ~25 mm above the window (est.)
+    f = P["cam_f"][1] if state == "FT-1V" else (P["cam_f_t3"] if b == "t3" else P["cam_f"][0])
+    m = f / (dist - f)
+    tilt = math.degrees(math.acos(u[2]))
+    px = 1.55e-3 / m * 1000                                         # um per pixel at the plate, across the tilt
+    sch = math.degrees(math.atan(m * math.tan(math.radians(tilt))))
+    return dict(W=W, u=u, tilt_deg=tilt, dist_mm=dist, f_mm=f, m=m, um_px_across=px,
+                um_px_along=px / math.cos(math.radians(tilt)), field_mm=(6.287 / m, 4.712 / m), scheimpflug_deg=sch)
+
+
+# --------------------------------------------------------------------------------------------------
+# Builders
+# --------------------------------------------------------------------------------------------------
+def _lead_groove(p_a, p_b, z0, w, d):
+    """A lead groove w wide and d deep in a plate's underside at z0, from p_a to p_b (x, y)."""
+    dx, dy = p_b[0] - p_a[0], p_b[1] - p_a[1]
+    g = box(0, math.hypot(dx, dy), -w / 2, w / 2, z0 - 1, z0 + d)
+    return g.rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(math.atan2(dy, dx))).translate(V(p_a[0], p_a[1], 0))
+
+
+def _rrect_ring(x0, x1, y0, y1, z0, h, r_out, inset):
+    """A rounded-rectangle ring h tall: the outline (x0..x1, y0..y1, corner r_out) less the same inset by `inset`."""
+    outer = rbox(x0, x1, y0, y1, z0, z0 + h, r=r_out)
+    return outer.cut(rbox(x0 + inset, x1 - inset, y0 + inset, y1 - inset, z0 - 1, z0 + h + 1, r=max(r_out - inset, 0.5)))
+
+
+def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back, z_back, tc_on):
+    """FT-1T3's cassette on the deck (FT-1, bed 't3', PR 339 §10.2): Macor standoffs, the 136 x 91 x 40 well block
+    with its 112.2 x 51.2 R5 bore, the 112 x 51 substrate on its heater plate (the rod stays at the Ø40's centre, 8.5 mm
+    in front of the plate's), the rope wiper, 4 + 4 heaters, the overflow cup, the slot nozzle and exhaust collector
+    with their manifolds (t3_gas), the feed tube, the exhaust branches, tee and main, and the block's heater leads.
+    Returns the rod's lead-notch angles (deg)."""
+    cx, cy = T3["c"]
+    bw_, bd_, bh_ = T3["well"]
+    hd_, hdep = P["heater_hole"]
+    gw_, gd_ = P["lead_groove"]
+    sos = [cyl(P["so_d"] / 2, (cx + a, cy + b, z0), "z", P["so_l"]) for a, b in T3["so"]]
+    add("Macor standoffs under the T3 well block (4)", comp(sos), C["macor"], "H4", "cassette")
+    bx_, by_ = T3["bore"]
+    blk = box(cx - bw_ / 2, cx + bw_ / 2, cy - bd_ / 2, cy + bd_ / 2, zb0, zbed)
+    blk = blk.cut(rbox(cx - bx_ / 2, cx + bx_ / 2, cy - by_ / 2, cy + by_ / 2, zb0 - 1, zbed + 1, r=T3["bore_r"]))
+    blk = blk.cut(box(T3["ovf_x"][0], T3["ovf_x"][1], cy - T3["ovf_y"], cy + T3["ovf_y"], zb0 - 1, zbed + 1))
+    zh = zb0 + bh_ / 2
+    for side, yl in T3["blk_heaters"]:                                       # from the -x and +x end faces
+        blk = blk.cut(cyl(hd_ / 2, (cx + side * (bw_ / 2 + 1), cy + yl, zh), "-x" if side > 0 else "x", hdep + 1))
+    blk = blk.cut(cyl(1.0, (cx - bw_ / 2 - 1, cy, zbed - 8.0), "x", 9.0))      # TC hole Ø2 from -x, 8 into the end wall
+    add(f"Well block {bw_:g} x {bd_:g} x {bh_:g}, 112.2 x 51.2 R5 bore (MK-24)", blk, C["hot"], "MK-24", "cassette")
+    hs = [cyl(P["heater_d"] / 2, (cx + side * (bw_ / 2 + 0.5), cy + yl, zh), "-x" if side > 0 else "x", P["heater_l"])
+          for side, yl in T3["blk_heaters"]]
+    add("Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)", comp(hs), C["copper"], "H1", "cassette")
+    # plate stack: substrate on the heater plate on the rod (moves with pz)
+    pl, pw_ = T3["plate"]
+    rr, st, ht = T3["plate_r"], T3["sub_t"], T3["hp_t"]
+    sub = rbox(cx - pl / 2, cx + pl / 2, cy - pw_ / 2, cy + pw_ / 2, zt - st, zt, r=rr)
+    hol = [cyl(1.25, (cx + a, cy + b, zt - st - 1), "z", 6.0) for a, b in T3["sub_screws"]]    # M3 taps, 5 deep
+    hol += [cyl(2.0, (cx + a, cy + b, zt - st - 1), "z", 4.0) for a, b in T3["dowels"]]        # dowel holes, 3 deep
+    sub = sub.cut(comp(hol))
+    add("Substrate 112 x 51 x 6 (MK-26)", sub, C["sub"], "MK-26", "cassette", "piston")
+    hpl = rbox(cx - pl / 2, cx + pl / 2, cy - pw_ / 2, cy + pw_ / 2, hp_z0, hp_z0 + ht, r=rr)
+    zr = zt - st - 7
+    hpl = hpl.cut(_rrect_ring(cx - pl / 2 - 1, cx + pl / 2 + 1, cy - pw_ / 2 - 1, cy + pw_ / 2 + 1, zr, P["rope"], rr + 1,
+                              P["rope"] + 1))                                  # rope groove, 3 x 3
+    sx0, sy0 = cx + T3["socket"][0], cy + T3["socket"][1]                     # the rod: (0, 0)
+    cuts = [cyl(P["rod_od"] / 2 + 0.05, (sx0, sy0, hp_z0 - 1), "z", P["socket"] + 1)]
+    notch_a = []
+    for (a, b) in tuple(T3["hp_heaters"]) + (T3["hp_tc"],):
+        px, py = cx + a, cy + b
+        cuts.append(cyl(hd_ / 2 if (a, b) != T3["hp_tc"] else 0.8, (px, py, hp_z0 - 1), "z", hdep + 1))
+        cuts.append(_lead_groove((sx0, sy0), (px, py), hp_z0, gw_, gd_))
+        notch_a.append(math.degrees(math.atan2(py - sy0, px - sx0)))
+    for a, b in T3["sub_screws"]:                                              # M3 from below: Ø3.4, Ø6.5 x 5 counterbore
+        cuts.append(cyl(1.7, (cx + a, cy + b, hp_z0 - 1), "z", ht + 2))
+        cuts.append(cyl(3.25, (cx + a, cy + b, hp_z0 - 1), "z", 6.0))
+    for a, b in T3["dowels"]:
+        cuts.append(cyl(2.0, (cx + a, cy + b, hp_z0 + ht - 4.0), "z", 5.0))
+    for c_ in cuts:                                                          # one at a time: the grooves overlap
+        hpl = hpl.cut(c_)
+    add(f"Heater plate 112 x 51 x {ht:g} (MK-25)", hpl, C["hot"], "MK-25", "cassette", "piston")
+    rope = _rrect_ring(cx - pl / 2 - 0.08, cx + pl / 2 + 0.08, cy - pw_ / 2 - 0.08, cy + pw_ / 2 + 0.08, zr, P["rope"],
+                       rr + 0.08, P["rope"] + 0.08)
+    add("Fiberglass rope wiper, round the T3 plate", rope, C["white"], "H4", "cassette", "piston")
+    ph = [cyl(P["heater_d"] / 2, (cx + a, cy + b, hp_z0 + 0.5), "z", P["heater_l"]) for a, b in T3["hp_heaters"]]
+    add("Plate heaters, 4 x Ø6 x 20, 50 W (T3)", comp(ph), C["copper"], "H1", "cassette", "piston")
+    pins = [cyl(1.98, (cx + a, cy + b, zt - st - 4.0), "z", 7.0) for a, b in T3["dowels"]]
+    add("Dowel pins Ø4 x 8, heater plate to substrate (2)", comp(pins), C["ss_dark"], "MK-25", "cassette", "piston")
+    heads = [cyl(2.75, (cx + a, cy + b, hp_z0 + 2.0), "z", 3.0) for a, b in T3["sub_screws"]]
+    add("Substrate screws, M3 x 25 socket head from below (4)", comp(heads), C["ss_dark"], "MK-25", "cassette", "piston")
+    if tc_on:
+        a, b = T3["hp_tc"]
+        add("Plate thermocouple, 1/16 in. type K (MON6)", cyl(0.79, (cx + a, cy + b, hp_z0 + 0.5), "z", P["heater_l"]),
+            C["mon"], "MON6", "monitoring", "piston")
+        add("Well-block thermocouple, 1/16 in. type K (MON6)", cyl(0.79, (cx - bw_ / 2 - 6, cy, zbed - 8.0), "x", 14),
+            C["mon"], "MON6", "monitoring")
+    ox0, ox1 = T3["ovf_x"]
+    oy = T3["ovf_y"]
+    om = (ox0 + ox1) / 2                                                       # fab's MK-30: 10.4 x 61 outside,
+    cup = box(om - 5.2, om + 5.2, cy - 30.5, cy + 30.5, L["floor_top"], zb0 - 1.0)     # 7.4 x 58 inside (6061)
+    cup = cup.cut(box(om - 3.7, om + 3.7, cy - 29.0, cy + 29.0, L["floor_top"] + 1.5, zb0))
+    add("Overflow cup, T3 (MK-30)", cup, C["ss"], "MK-30", "cassette")
+    # gas: slot nozzle (front) and exhaust collector (back), both with manifolds (t3_gas: one source with the CFD)
+    g = t3_gas()
+    n = g["noz"]
+    sl, pl_, ho, fd = n["slot"], n["plenum"], n["holes"], n["feed"]
+    zs_ = T3["base_t"]                                                 # MK-27's split: PEEK base plate z 0..2
+    nz = box(*n["x"], *n["y"], zbed + zs_, zbed + n["z"][1])
+    nz = nz.fuse(box(fd["x"] - 7.0, fd["x"] + 7.0, fd["y"][0] - 8.0, fd["y"][0] + 0.01, zbed + zs_, zbed + n["z"][1]))
+    pn, st = n["pin"], n["strip"]
+    cuts = [box(*sl["x"], sl["y"][0], sl["y"][1] + 0.5, zbed + sl["z"][0], zbed + sl["z"][1]),  # the feed's boss: a tab
+            box(*pl_["x"], pl_["y"] - pl_["w"] / 2, pl_["y"] + pl_["w"] / 2, zbed + zs_ - 0.5,
+                zbed + pl_["z"] + pl_["h"] / 2),                       # the plenum, milled from below (10 x 10)
+            cyl(fd["r"], (fd["x"], fd["y"][0] - 9.0, zbed + fd["z"]), "y", fd["y"][1] - fd["y"][0] + 9.0),
+            cyl(pn["r"], (pn["x"], pn["y"], zbed + pn["z"][0]), "z", pn["z"][1] - pn["z"][0] + 0.5)]   # pin's hole
+    cuts += [cyl(ho["r"], (x_, ho["y"][0], zbed + ho["z"]), "y", ho["y"][1] - ho["y"][0]) for x_ in ho["x"]]
+    gy0, gy1 = st["y"][0] - 0.05, st["y"][1] + 0.05                    # the screen pack's grooves, 3.1 wide
+    cuts.append(box(*st["x"], gy0, gy1, zbed + sl["z"][1] - 0.1, zbed + st["z"][1]))   # in the roof
+    for c__ in cuts:                                                   # one at a time: a compound of overlapping tools
+        nz = nz.cut(c__)                                               # left faces inside the solid (CFD worker)
+    add(f"Slot nozzle {g['slot'][0]:g} x {g['slot'][1]:g} mm: plenum, {len(ho['x'])}-hole distributor (MK-27)", nz,
+        C["alu"], "MK-27", "gas")
+    add("PEEK base plate under the slot nozzle, 2 mm (MK-27)", box(*n["x"], *n["y"], zbed, zbed + zs_).cut(
+        box(*st["x"], gy0, gy1, zbed + st["z"][0], zbed + zs_ + 0.1)), C["peek"], "MK-27", "gas")   # and its groove
+    add(f"Deflector pin Ø{2 * pn['r']:g} x {pn['z'][1] - pn['z'][0]:g}, in the plenum on the feed's axis (MK-27f)",
+        cyl(pn["r"], (pn["x"], pn["y"], zbed + pn["z"][0]), "z", pn["z"][1] - pn["z"][0]), C["ss"], "MK-27", "gas")
+    ns_, mesh_, wire_ = st["screens"]
+    add(f"Porous strip {st['x'][1] - st['x'][0]:g} x {st['y'][1] - st['y'][0]:g} x {st['z'][1] - st['z'][0]:g}: "
+        f"{ns_} screens {mesh_:g} mesh, {wire_:g} mm 304 wire, 12 mesh spacers, across the slot channel (MK-27e)",
+        box(*st["x"], *st["y"], zbed + st["z"][0], zbed + st["z"][1]), C["ss_dark"], "MK-27", "gas")
+    c_ = g["col"]
+    op, mf, ch = c_["opening"], c_["manifold"], c_["holes"]
+    ex = box(*c_["x"], *c_["y"], zbed + zs_, zbed + c_["z"][1])
+    cuts = [box(*op["x"], op["y"][0] - 0.5, op["y"][1], zbed + op["z"][0], zbed + op["z"][1]),
+            box(*mf["x"], *mf["y"], zbed + mf["z"][0], zbed + mf["z"][1])]
+    cuts += [cyl(ch["r"], (x_, ch["y"][0], zbed + ch["z"]), "y", ch["y"][1] - ch["y"][0]) for x_ in ch["x"]]
+    for pt in c_["ports"]:
+        sgn = 1 if pt["x"][1] > 0 else -1
+        ax_ = "x" if sgn > 0 else "-x"
+        bx0, bx1 = sorted((sgn * T3["col_x"], pt["x"][1]))                 # the port's boss: a flat-sided tab from the
+        ex = ex.fuse(box(bx0, bx1, pt["y"] - pt["boss_r"], c_["y"][1], zbed + 2.0, zbed + c_["z"][1]))   # split (z 2) up
+                                                                           # (fab MK-27c; a Ø16 boss hung below z 0)
+        cuts.append(cyl(pt["r"], (pt["x"][0] - sgn * 0.5, pt["y"], zbed + pt["z"]), ax_, abs(pt["x"][1] - pt["x"][0]) + 1.5))
+    for c__ in cuts:
+        ex = ex.cut(c__)
+    add(f"Exhaust collector {g['col_open'][0]:g} x {g['col_open'][1]:g} mm: baffle, rear manifold, two end ports (MK-27)",
+        ex, C["alu"], "MK-27", "gas")
+    add("PEEK base plate under the exhaust collector, 2 mm (MK-27)", box(*c_["x"], *c_["y"], zbed, zbed + zs_), C["peek"],
+        "MK-27", "gas")
+    fy0, fz = fd["y"][0] - 8.0, zbed + fd["z"]
+    feed = polyline_pipe([(fd["x"], fy0, fz), (fd["x"], fy0 - 6.0, fz), (x_wall_in + 30.0, fy0 - 6.0, fz),
+                          (x_wall_in + 2.0, -60.0, zbed + 4.0)], T3["feed_od"] / 2, smooth=False)
+    add("Argon feed tube to the nozzle, 3/8 in. (moved with the nozzle)", feed, C["gas"], "G3", "gas")
+    pt0 = c_["ports"][1]
+    yp, zp = pt0["y"], zbed + pt0["z"]
+    xo = T3["col_x"] + T3["col_port"][2]                                     # the bosses' ends, x +-73.5
+    xt, yt = T3["tee_x"], T3["hose_run_y"]
+    rh = T3["exh_od"] / 2
+    left = polyline_pipe([(-xo, yp, zp), (-xo - 10.0, yp, zp), (-xo - 10.0, yt, zp), (xt - 12.0, yt, zp)], rh, smooth=False)
+    right = polyline_pipe([(xo, yp, zp), (xt, yp, zp), (xt, yt - 10.0, zp)], rh, smooth=False)
+    add("Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
+        comp([left, right]), C["gas"], "G3", "gas")
+    tee = cyl(10.0, (xt - 12.0, yt, zp), "x", 24.0).fuse(cyl(8.0, (xt, yt - 10.0, zp), "y", 10.0))
+    add("Exhaust tee, 1/2 x 1/2 x 3/4 in.", tee, C["ss"], "G3", "gas")
+    main = polyline_pipe([(xt + 12.0, yt, zp), (x_wall_out - 2.0, yt, zp)], T3["exh_main_od"] / 2, smooth=False)
+    add("Exhaust main, 3/4 in., to the bulkhead and the HEPA", main, C["gas"], "G3", "gas")
+    # the block's heater and TC leads: the +x pair runs forward round the block and under the nozzle, then the bundle
+    # runs back along x -95, outside the carriage bracket's sweep, to the back wall
+    yF, yB = cy + T3["blk_heaters"][0][1], cy + T3["blk_heaters"][2][1]
+    xL, xR = cx - bw_ / 2 - 2.0, cx + bw_ / 2 + 2.0
+    yfr = cy - bd_ / 2 - 6.0
+    xl = P["lead_x"]
+    wl = [polyline_pipe([(xR, yB, zh), (xR + 6, yB, zh), (xR + 6, yfr, zh), (xl, yfr, zh), (xl, 150.0, zbed - 10),
+                         (xl, y_back, z_back)], 3.0, smooth=False),
+          polyline_pipe([(xR, yF, zh), (xR + 6, yF, zh)], 2.0, smooth=False),
+          polyline_pipe([(xL, yF, zh), (xl, yF, zh)], 2.0, smooth=False),
+          polyline_pipe([(xL, yB, zh), (xl, yB, zh)], 2.0, smooth=False)]
+    add("Well-block heater and TC leads (T3)", comp(wl), C["cable"], "H3", "cassette")
+    return notch_a
+
+
+def _plate_d25(add, L, zbed, zb0, zt, hp_z0, tc_on):
+    """The Ø25 sleeve in the Ø40 well (bed 'd25', PR 339 §10.6), held by a bottom flange under the block, and its own
+    Ø24.8 substrate and heater plate: one Ø6 x 20 cartridge on the axis, up from the rod socket's floor, so its leads go
+    straight down the rod."""
+    so, si, sh = D25["sleeve"]
+    fr, ft = D25["flange"]
+    fl = tube(fr / 2, si / 2, (0, 0, zb0 - ft), "z", ft).cut(box(D25["flange_flat"], fr, -fr, fr, zb0 - ft - 1, zb0 + 1))
+    slv = tube(so / 2, si / 2, (0, 0, zb0), "z", sh).fuse(fl)
+    rs = D25["flange_screws_r"]
+    for k in range(3):
+        a = math.radians(90 + 90 * k)
+        slv = slv.cut(cyl(1.7, (rs * math.cos(a), rs * math.sin(a), zb0 - ft - 1), "z", ft + 2))
+    add("Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29)", slv, C["hot"], "MK-29", "cassette")
+    pd = D25["plate_d"]
+    sub = cyl(pd / 2, (0, 0, zt - P["sub_t"]), "z", P["sub_t"])
+    for k in range(2):
+        a = math.radians(90 + 180 * k)
+        p_ = (D25["screws_r"] * math.cos(a), D25["screws_r"] * math.sin(a))
+        sub = sub.cut(cyl(1.1, (p_[0], p_[1], zt - P["sub_t"] - 1), "z", P["sub_t"] + 2))
+        sub = sub.cut(cq.Solid.makeCone(1.1, 2.0, 0.9, V(p_[0], p_[1], zt - 0.9), V(0, 0, 1)))
+    add("Substrate disc Ø24.8 x 6 (MK-29)", sub, C["sub"], "MK-29", "cassette", "piston")
+    hpl = cyl(pd / 2, (0, 0, hp_z0), "z", P["hp_t"])
+    hpl = hpl.cut(tube(pd / 2 + 1, pd / 2 - P["rope"], (0, 0, zt - P["sub_t"] - 7), "z", P["rope"]))
+    hpl = hpl.cut(cyl(P["rod_od"] / 2 + 0.05, (0, 0, hp_z0 - 1), "z", P["socket"] + 1))
+    hpl = hpl.cut(cyl(P["heater_hole"][0] / 2, (0, 0, hp_z0 + P["socket"] - 0.5), "z", 14.5))
+    hpl = hpl.cut(cyl(0.85, (4.5, 0, hp_z0 + P["socket"] - 0.5), "z", 12.0))
+    add(f"Heater plate Ø24.8 x {P['hp_t']:g} (MK-29)", hpl, C["hot"], "MK-29", "cassette", "piston")
+    rope = tube(pd / 2 + 0.08, pd / 2 - P["rope"], (0, 0, zt - P["sub_t"] - 7), "z", P["rope"])
+    add("Fiberglass rope wiper, Ø25", rope, C["white"], "H4", "cassette", "piston")
+    add("Plate heater, 1 x Ø6 x 20, 50 W, on the axis (Ø25)", cyl(P["heater_d"] / 2, (0, 0, hp_z0 + 2.0), "z",
+                                                                    P["heater_l"]), C["copper"], "H1", "cassette", "piston")
+    if tc_on:
+        add("Plate thermocouple, 1/16 in. type K (MON6)", cyl(0.79, (4.6, 0, hp_z0 + 2.0), "z", 17.0), C["mon"], "MON6",
+            "monitoring", "piston")
+
+
+def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None):
+    """Parts for a state. pz: substrate top (0 = start of a build); hx: hopper centre x (None = parked at the right:
+    T3['park'][1] for the T3 plate, P['hx_default'] for the Ø40). piston: 'zaber' (X-VSR20A) or 'thorlabs' (MTS50/M-Z8
+    on end). monitoring: draw the MON parts. bed (FT-1 only): 't3' (default), 'd40' or 'd25' (bed_of)."""
+    assert state in STATES, state
+    assert piston in ("zaber", "thorlabs"), piston
+    bed = bed_of(state, bed)
+    L = levels(state)
+    dz = L["dz"]
+    i_state = STATES.index(state)
+    has_box = state in ("S2", "FT-0", "FT-1")
+    has_cassette = i_state >= STATES.index("FT-0")
+    has_stages = state in ("FT-1", "FT-1V")
+    cube = state == "FT-1V"
+    if not has_stages:
+        pz = 0.0
+    if hx is None:
+        hx = T3["park"][1] if bed == "t3" else P["hx_default"]
+    parts: list[Part] = []
+
+    def add(name, shape, color, pid="", sub="", group="", opacity=1.0):
+        if shape is not None:
+            parts.append(Part(name, shape, color, pid, sub, group, opacity))
+
+    def mon(i):
+        return monitoring and i_state >= STATES.index(MON[i]["first"])
+
+    xc, yc = P["deck_c"]
+    zb = P["bench_z"]
+    h = 15.0                                          # half T-slot
+    zbed = dz                                         # powder plane (world)
+    wx, wy = window_centre(state)                     # window stack centred on the beam footprint at its height
+
+    # ---------------- bench and frame (S1 on) ----------------
+    add("Bench top", box(-860, 640, -360, 430, zb - 40, zb), C["wood"], "", "bench", opacity=1.0)
+    ry = (yc - P["rail_dy"], yc + P["rail_dy"])       # rails along X, under the box's mounting holes
+    ux = (xc - 260.0, xc + 260.0)                     # gantry upright centres
+    z_rail_top = L["under"]                           # support rails carry the enclosure (same height for both)
+    frame = []
+    for y in ry:
+        frame.append(tslot((xc - 290, y, zb + h), "x", 580))              # base rails
+        frame.append(tslot((xc - 290, y, z_rail_top - h), "x", 580))      # support rails
+    for x in (xc - 275, xc + 275):
+        frame.append(tslot((x, ry[0] + h, zb + h), "y", ry[1] - ry[0] - 2 * h))
+        for y in ry:
+            frame.append(tslot((x, y, zb + 2 * h), "z", z_rail_top - zb - 4 * h))
+    add("T-slot base and support rails", comp(frame), C["tslot"], "E4", "frame")
+    hb = L["head_bot"]
+    z_beam = hb + 90.0                                # cross-beams' centre: the head flange plate bolts to their faces
+    z_beam_max = P["lens_ffl"] + P["dz_cube"] + 90.0
+    z_up_top = z_beam_max + h + 10.0
+    four = P["gantry"].startswith("four_post")
+    g4s = ("four_post_braced_front_g4", "four_post_braced_front_g4b")   # g3 + portal diagonals (round 3 joint FEA)
+    front_braced = P["gantry"] in ("four_post_braced_front", "four_post_braced_front_g2", "four_post_braced_front_g3",
+                                   *g4s)
+    g2 = P["gantry"] in ("four_post_braced_front_g2", "four_post_braced_front_g3", *g4s)
+    g3 = P["gantry"] in ("four_post_braced_front_g3", *g4s)   # g2 + a support plate on the head's far face (FEA on g2)
+    hp = P["post"] / 2 if four else h                 # post half-width
+    y_f = ry[0] - h - P["front_post_gap"] - hp        # front posts: in front of the front rail, on foot brackets
+    if four:
+        ups = [tslot45((x, ry[1], z_rail_top), "z", z_up_top - z_rail_top) for x in ux]
+        ups += [tslot45((x, y_f, zb + 6.0), "z", z_up_top - zb - 6.0) for x in ux]
+    else:
+        ups = [tslot((x, ry[1], z_rail_top), "z", z_up_top - z_rail_top) for x in ux]
+    add("Gantry uprights", comp(ups), C["tslot"], "E4", "frame")
+    add("Gantry cross-beam (clamped at the head height)", tslot((ux[0] + hp, ry[1], z_beam), "x", ux[1] - ux[0] - 2 * hp),
+        C["tslot"], "E4", "frame")
+    if four:
+        add("Gantry cross-beam, front (under the head plate's front end)",
+            tslot((ux[0] + hp, y_f, z_beam), "x", ux[1] - ux[0] - 2 * hp), C["tslot"], "E4", "frame")
+        br = []
+        for x in ux:                                  # a diagonal per side: front post's top to back post's base
+            br.append(polyline_pipe([(x, y_f + hp, z_up_top - 30.0), (x, ry[1] - hp, z_rail_top + 30.0)], 15.0,
+                                    smooth=False))
+        kb = P["knee"]                                # knee braces at the back, in the back frame's plane
+        br.append(polyline_pipe([(ux[0] + hp, ry[1], z_beam - h - kb), (ux[0] + hp + kb, ry[1], z_beam - h)], 15.0,
+                                smooth=False))
+        br.append(polyline_pipe([(ux[1] - hp, ry[1], z_beam - h - kb), (ux[1] - hp - kb, ry[1], z_beam - h)], 15.0,
+                                smooth=False))
+        add("Gantry braces: a diagonal per side, two knee braces at the back", comp(br), C["tslot"], "E4", "frame")
+        if front_braced:                              # FEA 4c addendum: the front portal racked in x (43 Hz)
+            kf = P["knee_front"]                      # shorter than the back ones: clear of the collimator at x -132
+            fk = [polyline_pipe([(ux[0] + hp, y_f, z_beam - h - kf), (ux[0] + hp + kf, y_f, z_beam - h)], 15.0, smooth=False),
+                  polyline_pipe([(ux[1] - hp, y_f, z_beam - h - kf), (ux[1] - hp - kf, y_f, z_beam - h)], 15.0, smooth=False)]
+            add("Gantry knee braces, front (2)", comp(fk), C["tslot"], "E4", "frame")
+        if P["gantry"] in g4s:  # round 3 joint FEA (bolted joints, stiffened brace ends): g4 72.8 Hz (feet fixed),
+            pd = []             # 64.4 Hz (thick foot plate); g4b 70.7 / 62.0 Hz
+            for side, zl, zr in P["portal_diag"][P["gantry"]]:   # z on the post axes; drawn between the posts' inner
+                yd = y_f if side == "front" else ry[1]             # faces, like the side diagonals
+                zx = lambda x: zl + (x - ux[0]) / (ux[1] - ux[0]) * (zr - zl)
+                pd.append(polyline_pipe([(ux[0] + hp, yd, zx(ux[0] + hp)), (ux[1] - hp, yd, zx(ux[1] - hp))], 15.0,
+                                        smooth=False))
+            nf = sum(s == "front" for s, _, _ in P["portal_diag"][P["gantry"]])
+            add(f"Gantry portal diagonals ({P['gantry'][-3:].lstrip('_')}): {nf} in the front portal, 1 in the back",
+                comp(pd), C["tslot"], "E4", "frame")
+        ft_ = []
+        for x in ux:                                  # L feet: under the post, up the front base rail's front face
+            ft_.append(box(x - hp - 10, x + hp + 10, y_f - hp - 10, ry[0] - h, zb, zb + 6.0))
+            ft_.append(box(x - hp - 10, x + hp + 10, ry[0] - h - 6.0, ry[0] - h, zb + 6.0, zb + 2 * h))
+        add("Front-post foot brackets (2)", comp(ft_), C["alu_dark"], "E4", "frame")
+
+    # ---------------- optics (S1 on): hurrySCAN hung by its entrance face, LINOS lens, coax cube, collimator, laser ----
+    lax, lay = P["axis_off"]                          # lens axis (x, y)
+    AX = V(lax, lay, hb)
+    hd = VEN.scanlab_hurryscan25().translate(AX)
+    add("SCANLAB hurrySCAN 25 (20/30 housing, drawing)", hd, C["head"], "L3", "optics")
+    add("LINOS F-Theta-Ronar f = 254 mm (datasheet)", VEN.linos_ftheta_254().translate(AX), C["lens"], "L4",
+        "optics")
+    xe = lax - P["head_obj_x"]                        # entrance face
+    y_in, z_in = lay - P["head_disp"], hb + P["head_in_z"]   # input beam axis (est.)
+    fl_x0, fl_x1 = xe - 12.0, xe
+    fl = box(fl_x0, fl_x1, (y_f + h) if four else (lay - P["head_side"][0]), ry[1] - h, hb + 5, hb + 125)
+    fl = fl.cut(cyl(26.0, (fl_x0 - 1, y_in, z_in), "x", 14))                  # the input turret passes through
+    add("Scan-head flange plate (MK-09)", fl, C["alu"], "MK-09", "optics")
+    ang = [box(fl_x0 - 40, fl_x0, ry[1] - h - 40, ry[1] - h, z_beam - 15, z_beam - 11),
+           box(fl_x0 - 4, fl_x0, ry[1] - h - 40, ry[1] - h, z_beam - 15, z_beam + 15),
+           box(fl_x0 - 40, fl_x0 - 36, ry[1] - h - 4, ry[1] - h, z_beam - 15, z_beam + 15)]
+    if four:                                          # the same at the front cross-beam's back face
+        yf1 = y_f + h
+        ang += [box(fl_x0 - 40, fl_x0, yf1, yf1 + 30, z_beam - 15, z_beam - 11),     # 30 deep: clear of the mirror block
+                box(fl_x0 - 4, fl_x0, yf1, yf1 + 30, z_beam - 15, z_beam + 15),
+                box(fl_x0 - 40, fl_x0 - 36, yf1, yf1 + 4, z_beam - 15, z_beam + 15)]
+    add("Flange-to-beam angle brackets (MK-09)", comp(ang), C["alu_dark"], "MK-09", "optics")
+    if four and front_braced:                         # FEA 4c addendum: the head nodded on the 12 mm plate (67 Hz)
+        zt_ = z_beam + h                              # top faces of both cross-beams
+        tf = box(fl_x0 - P["head_flange"], fl_x1, y_f - h, ry[1] + h, zt_, zt_ + 12.0)
+        add("Head-plate top flange on both cross-beams (MK-09)", tf, C["alu"], "MK-09", "optics")
+        gs = []
+        # g2 (FEA on e5e894a: the head swung on the plate's free lower part): gussets under the head's footprint, run
+        # down to the plate's bottom edge, 8 mm thick; y -100.6 sits between the front bracket and the mirror block,
+        # and -55 is taken by the input turret
+        gy, gt, zb_g = ((P["head_gussets_y_g2"], 4.0, hb + 5.0) if g2 else (P["head_gussets_y"], 5.0, zt_ - 55.0))
+        for yg in gy:                                 # clear of the input turret and mirror block (y -95..-25)
+            tri = (cq.Workplane("XZ").polyline([(fl_x0, zt_), (fl_x0 - P["head_flange"] + 5, zt_), (fl_x0, zb_g)])
+                   .close().extrude(gt, both=True).val())
+            gs.append(tri.translate(V(0, yg, 0)))
+        add("Head-plate gussets, 3 (MK-09)", comp(gs), C["alu"], "MK-09", "optics")
+        if g3:     # FEA on g2: the head yawed on a plate held near its top; hold its far face too, from both beams
+            xf0 = xe + P["head"][0]                   # the head's far face (x 149.6)
+            fp = box(xf0, xf0 + 10.0, y_f + h, ry[1] - h, hb + 5, hb + 125)
+            add("Head far-side support plate, between both cross-beams (MK-09)", fp, C["alu"], "MK-09", "optics")
+            fb = []
+            for ya, yb_ in ((ry[1] - h - 30, ry[1] - h), (y_f + h, y_f + h + 30)):
+                fb += [box(xf0 + 10, xf0 + 50, ya, yb_, z_beam - 15, z_beam - 11),
+                       box(xf0 + 10, xf0 + 14, ya, yb_, z_beam - 15, z_beam + 15)]
+            add("Far-side support angle brackets (MK-09)", comp(fb), C["alu_dark"], "MK-09", "optics")
+    # the unit's input stack (by eye from the seller's photos): focusing turret and a 45 deg mirror block; the beam comes
+    # in from -y. With a short-pass dichroic in place of the input mirror, the melt-pool light passes straight through
+    # the block to the photodiode on its back face (MON4).
+    tur, mblk = VEN.hurryscan_input_stack()
+    add("hurrySCAN input turret (focusing lens; by eye from listing photos)", tur.translate(AX), C["alu"], "L3",
+        "optics")
+    add("hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)", mblk.translate(AX),
+        C["alu"], "L3", "optics")
+    xb1 = xe - VEN.HS_IN["turret"][1]
+    xbm = xb1 - VEN.HS_IN["block"][0] / 2                                    # the mirror's x
+    xb0 = xb1 - VEN.HS_IN["block"][0]
+    yb0 = y_in - VEN.HS_IN["block"][1] / 2
+    coll = cyl(20, (xbm, yb0 - 110, z_in), "y", 110)
+    add("Collimator (L2 if the fibre has none)", coll, C["ss"], "L2", "optics")
+    # IPG YLR-400-SM-EOS: 19 in. rack chassis (seller's label photo), 4U and 600 deep (est.); fibre out of the front
+    las = box(-800, -350, -170 + 30, 390 - 30, zb, zb + 177.8).fuse(box(-362, -350, -170, 390, zb, zb + 177.8))
+    add("IPG YLR-400-SM-EOS, 19 in. rack chassis (4U, depth est.)", las, C["laser"], "L1", "optics")
+    add("Fibre bend restrictor", cyl(9, (-350, 120, zb + 120), "x", 110), C["black"], "L1", "optics")
+    fxr = -335.0 if four else -300.0                  # outside the left posts and the left diagonal
+    fib = polyline_pipe([(-241, 120, zb + 120), (fxr, 120, zb + 140), (fxr, 120, 300.0 + dz), (fxr, -100, z_in - 30),
+                         (fxr, -205, z_in), (-240, -230, z_in), (xbm, -230, z_in), (xbm, yb0 - 110, z_in)], 3.0)
+    add("Process fibre", fib, C["fiber"], "L1", "optics")
+    add("PC with the RTC4 (or RTC5) (tower, est.)", box(420, 590, -20, 400, zb, zb + 380), C["black"], "C1", "bench")
+    ysu = (ry[1] + hp + 5, ry[1] + hp + 35) if g3 else (ry[1] - hp - 30, ry[1] - hp)   # g3: behind the back post
+    add("+-15 V supply for the head (DIN, est.)", box(ux[1] - hp - 60, ux[1] - hp, ysu[0], ysu[1],
+                                                     hb + 10, hb + 100), C["alu_dark"], "L6", "optics")
+    ys_ = lay - P["head_side"][0]
+    hcab = polyline_pipe([(xe + 22, ys_ - 12.5, hb + 156), (xe + 22, ys_ - 60, hb + 156), (xe + 22, ys_ - 90, hb + 230)], 4.0)
+    add("Head cables and hoses (DB-9, DB-25, water, air)", hcab, C["cable"], "L7", "optics")
+    if monitoring and mon("MON4"):
+        pd = [tube(15.25, 12.7, (xb0 - 55, y_in, z_in), "x", 55),                       # SM1 tube: filters + lens
+              box(xb0 - 55 - 23, xb0 - 55, y_in - 25, y_in + 25, z_in - 35.5, z_in + 35.5)]  # PDA36A2 (est. 71 x 50 x 23)
+        add("Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)", comp(pd),
+            C["thor"], "MON4", "monitoring")
+
+    # ---------------- S1: target on the deck plate, the deck on the support rails ----------------
+    # the box's deck (S1 on) is 306 mm long: it carries the whole X-LSM150B and reaches the box's four panel studs;
+    # FT-1V's cassette keeps a 245 mm deck (the cube's pocket) with the X-LSM100B
+    if cube:
+        deck_x0, deck_x1 = xc - P["deck"][0] / 2, xc + P["deck"][0] / 2
+    else:
+        deck_x0, deck_x1 = P["deck_box"]
+    deck_y0, deck_y1 = yc - P["deck"][1] / 2, yc + P["deck"][1] / 2
+    deck_z0 = L["floor_top"] if (has_box or cube) else z_rail_top
+    deck_z1 = deck_z0 + P["deck_t"]
+    deck = box(deck_x0, deck_x1, deck_y0, deck_y1, deck_z0, deck_z1)
+    deck = deck.cut(cyl(10.0, (0, 0, deck_z0 - 1), "z", P["deck_t"] + 2))
+    for gx in (-P["gland_screw"], P["gland_screw"]):                           # M5 taps for the gland screws (box)
+        for gy in (-P["gland_screw"], P["gland_screw"]):
+            deck = deck.cut(cyl(2.1, (gx, gy, deck_z0 - 1), "z", 9.0))
+    deck = deck.cut(box(P["ovf_x"][0] - 2, 62, -26, 26, deck_z0 - 1, deck_z1 + 1))      # the Ø40's overflow cup
+    if cube:
+        for sx in (-1, 1):                                                     # M6 clearance for the cube's deck screws
+            for sy in (-1, 1):
+                deck = deck.cut(cyl(3.3, (xc + sx * 112.0, yc + sy * 92.1, deck_z0 - 1), "z", P["deck_t"] + 2))
+        add("Deck plate for the cube, 245 x 245 (MK-01)", deck, C["alu"], "MK-01", "cassette")
+    else:
+        cx3, cy3 = T3["c"]
+        om3 = (T3["ovf_x"][0] + T3["ovf_x"][1]) / 2
+        deck = deck.cut(box(om3 - 5.5, om3 + 5.5, cy3 - 31.0, cy3 + 31.0, deck_z0 - 1, deck_z1 + 1))   # the T3 cup: 11 x 62
+        sx_, sy_ = VEN.SAG["studs"][0] / 2, VEN.SAG["studs"][1] / 2
+        for a in (-1, 1):                                                      # the box's panel studs (#10): Ø5.6
+            for b_ in (-1, 1):                                                 # through, Ø11 x 3.5 under (the stud's
+                xs_, ys_ = xc + a * sx_, yc + b_ * sy_                         # Ø10 base), Ø16 x 3.5 on top (nut)
+                deck = deck.cut(cyl(2.8, (xs_, ys_, deck_z0 - 1), "z", P["deck_t"] + 2))
+                deck = deck.cut(cyl(5.5, (xs_, ys_, deck_z0 - 1), "z", 4.5))
+                deck = deck.cut(cyl(8.0, (xs_, ys_, deck_z1 - 3.5), "z", 4.5))
+        add(f"Deck plate, {deck_x1 - deck_x0:g} x {deck_y1 - deck_y0:g} (MK-01)", deck, C["alu"], "MK-01", "cassette")
+    if state == "S1":
+        st = box(-30, 30, -30, 30, deck_z0 + P["deck_t"], -3.0)
+        add("Guide-laser target stand (MK-18)", st, C["alu_dark"], "MK-18", "cassette")
+        add("Anodised target, 80 x 80 x 3 mm", box(-40, 40, -40, 40, -3.0, 0.0), C["target"], "MK-18", "cassette")
+    if state == "S2":
+        d = cyl(40, (0, 0, L["deck_top"]), "z", 50).cut(cyl(12, (0, 0, L["deck_top"] + 30), "z", 21))
+        add("Water-cooled beam dump, 1 kW (EKSMA 990-0820 class, envelope)", d, C["black"], "L9", "cassette")
+        w = polyline_pipe([(30, 25, L["deck_top"] + 25), (90, 60, L["deck_top"] + 20),
+                           (xc + P["box_in"][0] / 2 - 5, 60, L["deck_top"] + 20)], 3.0, smooth=True)
+        add("Dump water lines", w, C["water"], "L9", "cassette")
+
+    # ---------------- enclosure: the box (S2, FT-0, FT-1): Saginaw SCE-16EL1208SSLP lid-up ----------------
+    bx, by, bz = P["box_in"]
+    t = P["box_t"]
+    x0, x1, y0, y1 = xc - bx / 2, xc + bx / 2, yc - by / 2, yc + by / 2
+    cam = camera_geometry(state, bed) if (monitoring and mon("MON1")) else None
+    lights = light_geometry(state) if (monitoring and mon("MON2")) else {}
+    if has_box:
+        z0 = L["floor_top"]
+        sag = VEN.saginaw_16el1208sslp()
+        T = V(xc, yc, z0)
+        body = sag["body"].translate(T)
+        body = body.cut(cyl(10.0, (0, 0, z0 - t - 1), "z", t + 2))                      # rod hole
+        g_ = P["gland_screw"]
+        for gx in (-g_, g_):
+            for gy in (-g_, g_):
+                body = body.cut(cyl(2.75, (gx, gy, z0 - t - 1), "z", t + 2))            # gland screws (M5), inside its face seal
+        ey, ez, er = P["exh_port"]
+        body = body.cut(cyl(6.5, (x0 - t - 1, -60.0, 4.0), "x", t + 2))               # argon feed bulkhead, 3/8 in.
+        body = body.cut(cyl(er, (x1 - 1, ey, ez), "x", t + 2))                          # exhaust bulkhead, 3/4 in.
+        for gx, gz in ((-120.0, L["deck_top"] + 20.0), (P["lead_x"], -10.0)):
+            body = body.cut(cyl(8.0, (gx, y1 - 1, gz), "y", t + 2))                      # M16 cable glands
+        body = body.cut(cyl(3.2, (40.0, y1 - 1, 30.0), "y", t + 2))                      # air TC fitting
+        for k, lg in lights.items():                                                     # light ports
+            body = body.cut(cyl(14.0, lg["port_in"], lg["n"], t + 2))
+        add("Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)", body, C["ss"], "E1", "enclosure", opacity=0.35)
+        add("Poured-in-place door gasket", sag["gasket"].translate(T), C["rubber"], "E1", "enclosure")
+        door = sag["door"].translate(T).cut(cyl(P["win_t3"]["door_bore_r"], (wx, wy, L["roof_in"] - 12), "z", 30))
+        if cam:
+            door = door.cut(cyl(14.0, (cam["W"][0], cam["W"][1], L["roof_in"] - 12), "z", 30))
+        add("Box door (the lid): window bore, camera port", door, C["ss"], "E1", "enclosure", opacity=0.35)
+        add("Quarter-turn latch", sag["latch"].translate(T), C["ss_dark"], "E1", "enclosure")
+        add("Concealed hinges (2)", sag["hinges"].translate(T), C["ss_dark"], "E1", "enclosure")
+        add("Panel studs (4, on the floor)", sag["studs"].translate(T), C["ss_dark"], "E1", "enclosure")
+        # the deck on the panel studs: #10 nuts and washers in the deck's counterbores (no holes through the floor)
+        sx_, sy_ = VEN.SAG["studs"][0] / 2, VEN.SAG["studs"][1] / 2
+        nuts = [cyl(4.5, (xc + a * sx_, yc + b_ * sy_, L["deck_top"] - 3.5), "z", 4.0) for a in (-1, 1) for b_ in (-1, 1)]
+        add("Stud nuts and washers in the deck's counterbores (4)", comp(nuts), C["ss_dark"], "MK-01", "cassette")
+        # window stack on the thin door: inner clamp ring under it
+        W3 = P["win_t3"]
+        add(f"Inner clamp ring, Ø{2 * W3['ring_or']:g} (MK-02)",
+            tube(W3["ring_or"], W3["ring_ir"], (wx, wy, L["roof_in"] - 6), "z", 6), C["alu"], "MK-02", "enclosure")
+        win_ring_z = L["roof_out"]
+    else:
+        win_ring_z = L["roof_out"] if cube else None
+
+    # ---------------- enclosure: the cube (FT-1V) ----------------
+    if cube:
+        F, pt, bs, op = P["cube_frame"], P["cube_plate_t"], P["cube_boss"], P["cube_open"]
+        cz = L["cube_c"]
+        fr = box(xc - F / 2, xc + F / 2, yc - F / 2, yc + F / 2, cz - F / 2, cz + F / 2)
+        for ax in ("x", "y", "z"):
+            dx_, dy_, dz_ = ((F + 2, op, op) if ax == "x" else (op, F + 2, op) if ax == "y" else (op, op, F + 2))
+            fr = fr.cut(box(xc - dx_ / 2, xc + dx_ / 2, yc - dy_ / 2, yc + dy_ / 2, cz - dz_ / 2, cz + dz_ / 2))
+        add("Ideal Vacuum 12 in. cube frame P107540 (face opening est.)", fr, C["cube"], "E2", "enclosure", opacity=0.45)
+        pw, bw = P["cube_plate"], op - 2.0
+
+        def plate(axis, sign, name, pid, holes=(), tilted=(), op_=0.45):
+            body = box(-pw / 2, pw / 2, -pw / 2, pw / 2, 0, pt - bs).fuse(box(-bw / 2, bw / 2, -bw / 2, bw / 2, -bs, 0))
+            for (hx_, hy_, hr) in holes:
+                body = body.cut(cyl(hr, (hx_, hy_, -bs - 1), "z", pt + 2))
+            # local z = outward normal; boss toward the inside. Place on the face.
+            if axis == "z":
+                sh = body if sign > 0 else body.rotate(V(0, 0, 0), V(1, 0, 0), 180)
+                sh = sh.translate(V(xc, yc, cz + sign * F / 2))
+            elif axis == "x":
+                sh = body.rotate(V(0, 0, 0), V(0, 1, 0), 90 * sign).translate(V(xc + sign * F / 2, yc, cz))
+            else:
+                sh = body.rotate(V(0, 0, 0), V(1, 0, 0), -90 * sign).translate(V(xc, yc + sign * F / 2, cz))
+            for (p_, u_, r_) in tilted:                                       # bores along a line of sight (world)
+                sh = sh.cut(_place_axis(cq.Solid.makeCylinder(r_, 120.0, V(0, 0, -60.0), V(0, 0, 1)), p_, u_))
+            add(name, sh, C["cube"], pid, "enclosure", opacity=op_)
+
+        top_tilt = [(cam["W"], cam["u"], 13.0)] if cam else []
+        plate("z", +1, "Cube top plate, bored for the window ring and the camera port (MK-13)", "MK-13",
+              holes=((wx - xc, wy - yc, 26.5),), tilted=top_tilt)
+        plate("z", -1, "Cube bottom plate, bored for the rod gland (MK-14)", "MK-14", holes=((-xc, yc, 10.0),))
+        plate("y", -1, "Cube front plate = door (hinge kit P106868), light port", "E2",
+              tilted=[(lights["MON3"]["port_in"], lights["MON3"]["u"], 12.0)] if "MON3" in lights else [])
+        plate("y", +1, "Cube back plate (KF-25 feedthroughs)", "E2")
+        plate("x", -1, "Cube left plate (pump and gauge ports), light port", "E2",
+              tilted=[(lights["MON2"]["port_in"], lights["MON2"]["u"], 12.0)] if "MON2" in lights else [])
+        plate("x", +1, "Cube right plate (argon in, exhaust, vent)", "E2")
+        hinge = cyl(5.0, (xc - pw / 2, yc - F / 2 - (pt - bs) - 6, cz - pw / 2 + 20), "x", pw)
+        add("Door hinges (hinge kit)", hinge, C["ss_dark"], "E2", "enclosure")
+        kfs = []
+        sx = xc - F / 2 - (pt - bs)
+        kf_left = ((yc + 25, cz - 60), (yc + 95, cz - 60))                   # moved clear of the MON2 light port
+        for (yy, zz) in kf_left:
+            kfs.append(kf_stub(25, 30).rotate(V(0, 0, 0), V(0, 1, 0), -90).translate(V(sx - 30, yy, zz)))
+        sx1 = xc + F / 2 + (pt - bs)
+        for (yy, zz) in ((yc - 60, cz - 60), (yc + 60, cz - 60)):
+            kfs.append(kf_stub(25, 30).rotate(V(0, 0, 0), V(0, 1, 0), 90).translate(V(sx1 + 30, yy, zz)))
+        sy1 = yc + F / 2 + (pt - bs)
+        for xx in (xc - 60, xc + 60):
+            kfs.append(kf_stub(25, 30).rotate(V(0, 0, 0), V(1, 0, 0), -90).translate(V(xx, sy1 + 30, cz - 60)))
+        add("KF-25 ports: pump, Pirani, argon, exhaust, 2 electrical feedthroughs", comp(kfs), C["ss"], "E3", "enclosure")
+        pump = box(-820, -440, -345, -185, zb, zb + 230)
+        add("Rotary-vane pump (McMaster 4396K21 class, envelope est.)", pump, C["blue"], "E3", "gas")
+        hose = polyline_pipe([(sx - 30, kf_left[0][0], kf_left[0][1]), (sx - 120, kf_left[0][0] - 40, cz - 90),
+                              (-470, -250, zb + 290), (-560, -250, zb + 290), (-560, -250, zb + 233)], 13.0)  # 10 mm onto the inlet
+        add("KF-25 pump hose and valve", hose, C["hose"], "E3", "gas")
+        # deck screws into the bottom plate (blind tapped)
+        dsc = [cyl(5.0, (xc + a * 112.0, yc + b_ * 92.1, L["deck_top"]), "z", 6.0) for a in (-1, 1) for b_ in (-1, 1)]
+        add("Deck screws into the bottom plate, M6 (4)", comp(dsc), C["ss_dark"], "MK-14", "cassette")
+
+    # ---------------- window stack (S2 on) ----------------
+    # box: the Ø100 stack for the T3 plate (Edmund #29-606 window, Ø92 cover-slide holder, Ø88 beam tube); cube (FT-1V):
+    # the Ø50.8 stack. Each is centred on the beam footprint at its height (window_centre, cs_centre, tube_centre).
+    if win_ring_z is not None:
+        z = win_ring_z
+        tx, ty = tube_centre(state)
+        csx, csy = cs_centre(state)
+        if cube:
+            ro, ri, sp_r, sp_h = 50.0, 22.0, P["tube_spigot"][0], P["tube_spigot"][1]
+            ring = tube(ro, ri, (wx, wy, z), "z", 10).cut(cyl(P["window_d"] / 2 + 0.25, (wx, wy, z + 2), "z", 9))
+            add("Window ring (MK-02)", ring, C["alu"], "MK-02", "enclosure")
+            add("Window, Ø50.8 x 9.53 fused silica, 1064 V-coat", cyl(P["window_d"] / 2, (wx, wy, z + 2), "z",
+                                                                       P["window_t"]), C["glass"], "L8", "enclosure",
+                opacity=0.5)
+            zf = z + 10                                                          # flange bottom
+            fl_ = tube(ro, ri, (wx, wy, zf), "z", 6).cut(cyl(P["window_d"] / 2 + 0.25, (wx, wy, zf - 0.1), "z", 1.8))
+            r_scr, n_scr = 40.0, 6
+            tube_ro, tube_ri = 30.0, 27.0
+            cs_ri, cs_ro, sl_r, sl_t = P["cs_id"] / 2, 35.0, 25.0, 1.0
+            cs_name, sl_name = "Cover-slide holder, Ø44 opening (MK-02)", "Cover slide, Ø50 x 1 mm"
+        else:
+            W3 = P["win_t3"]
+            wd, wt = W3["window"]
+            ro, ri = W3["ring_or"], W3["ring_ir"]
+            sp_r, sp_h = W3["spigot"]
+            hr = wt + 2.5                                                        # ring height: 2 mm seat + window + 0.5
+            ring = tube(ro, ri, (wx, wy, z), "z", hr).cut(cyl(wd / 2 + 0.25, (wx, wy, z + 2), "z", hr))
+            add("Window ring, Ø100 seat (MK-02)", ring, C["alu"], "MK-02", "enclosure")
+            add("Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)", cyl(wd / 2, (wx, wy, z + 2), "z", wt),
+                C["glass"], "L8b", "enclosure", opacity=0.5)
+            zf = z + hr
+            fl_ = cyl(ro, (wx, wy, zf), "z", 6).cut(cyl(W3["flange_ir"], (tx, ty, zf - 0.1), "z", 6.2))  # Ø88 about the tube
+            r_scr, n_scr = W3["screws"][0], W3["screws"][1]
+            tube_ro, tube_ri = W3["tube_or"], W3["tube_ir"]
+            sl_d, sl_t = W3["slide"]
+            cs_ri, cs_ro, sl_r = W3["cs_id"] / 2, W3["cs_or"], sl_d / 2
+            cs_name = f"Cover-slide holder, Ø{W3['cs_id']:g} opening (MK-02)"
+            sl_name = f"Cover slide, Ø{sl_d:g} x {sl_t:g} mm (Ø4 in.)"
+        sp_lo = P["tube_spigot"] if cube else P["win_t3"]["spigot_lo"]
+        fl_ = fl_.fuse(tube(sp_lo[0], sp_lo[0] - 1.5, (tx, ty, zf + 6), "z", sp_lo[1]))   # spigot inside the tube's lower end
+        add("Window retaining flange (MK-02)", fl_, C["alu"], "MK-02", "enclosure")
+        # flat-head screws countersunk flush in the flange, so the beam tube's half-shells slide off over them
+        (c0, c1, chh), msz = ((2.2, 4.1, 2.3), "M4") if cube else (P["win_t3"]["screws"][2], P["win_t3"]["screws"][3])
+        scr = [cq.Solid.makeCone(c0, c1, chh, V(wx + r_scr * math.cos(2 * math.pi * k / n_scr),
+                                                wy + r_scr * math.sin(2 * math.pi * k / n_scr), zf + 6 - chh), V(0, 0, 1))
+               for k in range(n_scr)]
+        add(f"Window-stack screws, {msz} x 12 flat head, flush ({n_scr})", comp(scr), C["ss_dark"], "MK-02", "enclosure")
+        # cover slide ~130 mm above the bed in both enclosures (process worker: a sooted slide defocuses ~4x less there
+        # than under the cube's top plate), held in a ring centred on the beam footprint at that height
+        zs = L["dz"] + P["cs_z"]                                                # slide's lower face
+        cs_top = L["roof_in"] - 6.0 if has_box else zs + 10.0
+        if cube:
+            dtx, dty = P["cs_drop_c"]
+            drop = tube(32, 27, (dtx, dty, cs_top), "z", L["roof_in"] - cs_top).fuse(
+                tube(45, 27, (dtx, dty, L["roof_in"] - 5), "z", 5))
+            add("Cover-slide drop tube from the top plate (MK-02)", drop, C["alu"], "MK-02", "enclosure")
+        holder = tube(cs_ro, cs_ri, (csx, csy, zs - 4.5), "z", cs_top - (zs - 4.5)).cut(
+            cyl(sl_r + 0.3, (csx, csy, zs - 0.1), "z", sl_t + 0.2))
+        holder = holder.cut(box(csx, csx + cs_ro + 5, csy - sl_r - 0.3, csy + sl_r + 0.3, zs - 0.1,
+                                zs + sl_t + 0.1))                               # slide goes in from +x
+        add(cs_name, holder, C["alu"], "MK-02", "enclosure")
+        add(sl_name, cyl(sl_r, (csx, csy, zs), "z", sl_t), C["glass"], "L8" if cube else "L8b", "enclosure", opacity=0.5)
+        # beam tube in two parts (fixes round 1's captive tube): a collar clamped on the lens body with a floor ring,
+        # and a centre section split lengthwise (in the y-z plane) in two half-shells held by 2 toggle clamps. The
+        # section butts on the window flange below and the collar's floor ring above, and both ends overlap a 3 mm
+        # spigot INSIDE its bore (light-tight, and nothing outside it), so each half-shell comes off sideways (+-x)
+        # with no lift; then the door opens (ft_checks: tube_removal, door_swing)
+        t0 = zf + 6
+        lb = L["lens_bot"]
+        col_ir = tube_ri if cube else P["win_t3"]["collar_ir"]
+        col = tube(68, P["lens_d"] / 2 + 0.7, (lax, lay, lb - 4), "z", 34).fuse(
+            cyl(68, (lax, lay, lb - 10), "z", 6).cut(cyl(col_ir, (tx, ty, lb - 11), "z", 8)))
+        col = col.fuse(tube(sp_r, min(sp_r - 1.5, col_ir), (tx, ty, lb - 10 - sp_h), "z", sp_h))   # spigot inside the upper end
+        add("Beam-tube lens collar, clamped on the lens (MK-10)", col, C["alu_dark"], "MK-10", "enclosure", opacity=0.7)
+        cs_len = (lb - 10) - t0
+        ctr = tube(tube_ro, tube_ri, (tx, ty, t0), "z", cs_len)
+        if not cube:                                                     # the counterbore over the flange's Ø91 spigot
+            cbr, cbd = P["win_t3"]["tube_cb"]
+            ctr = ctr.cut(cyl(cbr, (tx, ty, t0 - 0.1), "z", cbd + 0.1))
+        add("Beam tube centre section, split, long (MK-10)" if not cube else "Beam tube centre section, split, short (MK-10)",
+            ctr, C["alu_dark"], "MK-10", "enclosure", opacity=0.7)
+        add("Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+            box(lax + 68, lax + 92, lay - 10, lay + 10, lb - 2, lb + 16), C["yellow"], "S5", "safety")
+        if monitoring and mon("MON6"):
+            tcs = [box(tx + tube_ro, tx + tube_ro + 2.0, ty - 6, ty + 6, t0 + 5, t0 + 15),
+                   box(wx - 6, wx + 6, wy - ro - 2.0, wy - ro, z + 2, z + 8)]
+            add("Surface thermocouples: beam tube, window ring (MON6)", comp(tcs), C["mon"], "MON6", "monitoring")
+
+    # ---------------- cassette (FT-0 on) ----------------
+    if has_cassette:
+        z0 = L["floor_top"] + P["deck_t"]                                  # deck top
+        zb0 = z0 + P["so_l"]                                               # well block bottom
+        zt = zbed + pz                                                     # substrate top (moves with pz)
+        hp_z0 = zt - P["sub_t"] - P["hp_t"]
+        gw_, gd_ = P["lead_groove"]
+        x_wall_in = x0 if has_box else (xc - P["cube_in"] / 2)
+        x_wall_out = x1 if has_box else (xc + P["cube_in"] / 2)
+        y_back = (y1 - 2) if has_box else (yc + P["cube_in"] / 2 - 4)
+        z_back = -10.0 if has_box else (L["cube_c"] - 60)
+        tc_on = monitoring and mon("MON6")
+        if bed == "t3":
+            notch_a = _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back, z_back, tc_on)
+        else:
+            bw_, bd_, bh_ = P["well"]
+            sos = [cyl(P["so_d"] / 2, (sx_, sy_, z0), "z", P["so_l"]) for sx_ in (-P["so_xy"], P["so_xy"])
+                   for sy_ in (-P["so_xy"], P["so_xy"])]
+            add("Macor standoffs under the well block (4)", comp(sos), C["macor"], "H4", "cassette")
+            blk = box(-bw_ / 2, bw_ / 2, -bd_ / 2, bd_ / 2, zb0, zbed).cut(cyl(P["bore"] / 2, (0, 0, zb0 - 1), "z", bh_ + 2))
+            blk = blk.cut(box(P["ovf_x"][0], P["ovf_x"][1], -P["ovf_y"], P["ovf_y"], zb0 - 1, zbed + 1))
+            hd_, hdep = P["heater_hole"]
+            for sy_ in P["blk_heaters"]:
+                blk = blk.cut(cyl(hd_ / 2, (-bw_ / 2 - 1, sy_, zb0 + bh_ / 2), "x", hdep + 1))
+            blk = blk.cut(cyl(0.8, (-bw_ / 2 - 1, 0.0, zbed - 8.0), "x", 16))          # TC hole from -x, with the heaters
+            add("Well block, Ø40.00 bore (MK-03)", blk, C["hot"], "MK-03", "cassette")
+            if has_stages:
+                hs = [cyl(P["heater_d"] / 2, (-bw_ / 2 - 0.5, sy_, zb0 + bh_ / 2), "x", P["heater_l"])
+                      for sy_ in P["blk_heaters"]]
+                add("Well-block heaters, 4 x Ø6 x 20, 50 W", comp(hs), C["copper"], "H1", "cassette")
+            if bed == "d40":
+                # plate stack: substrate on the heater plate on the rod (moves with pz)
+                sub = cyl(P["plate_d"] / 2, (0, 0, zt - P["sub_t"]), "z", P["sub_t"])
+                for k in range(3):
+                    a = math.radians(90 + 120 * k)
+                    p_ = (17.1 * math.cos(a), 17.1 * math.sin(a))
+                    sub = sub.cut(cyl(1.1, (p_[0], p_[1], zt - P["sub_t"] - 1), "z", P["sub_t"] + 2))
+                    sub = sub.cut(cq.Solid.makeCone(1.1, 2.1, 1.0, V(p_[0], p_[1], zt - 1.0), V(0, 0, 1)))
+                add("Substrate disc Ø39.8 x 6 (MK-05)", sub, C["sub"], "MK-05", "cassette", "piston")
+                hpl = cyl(P["plate_d"] / 2, (0, 0, hp_z0), "z", P["hp_t"])
+                hpl = hpl.cut(tube(P["plate_d"] / 2 + 1, P["plate_d"] / 2 - P["rope"], (0, 0, zt - P["sub_t"] - 7), "z",
+                                   P["rope"]))
+                hpl = hpl.cut(cyl(P["rod_od"] / 2 + 0.05, (0, 0, hp_z0 - 1), "z", P["socket"] + 1))
+                for k in range(3):
+                    a = math.radians(30 + 120 * k)
+                    p_ = (P["heater_r"] * math.cos(a), P["heater_r"] * math.sin(a))
+                    r_, dep_ = (P["heater_hole"][0] / 2, P["heater_hole"][1]) if k < 2 else (0.8, P["heater_hole"][1])
+                    hpl = hpl.cut(cyl(r_, (p_[0], p_[1], hp_z0 - 1), "z", dep_ + 1))
+                    # lead groove from the hole to the socket along the radius, in the underside
+                    g = box(0, P["heater_r"], -gw_ / 2, gw_ / 2, hp_z0 - 1, hp_z0 + gd_).rotate(V(0, 0, 0), V(0, 0, 1),
+                                                                                             30 + 120 * k)
+                    hpl = hpl.cut(g)
+                add(f"Heater plate Ø39.8 x {P['hp_t']:g} (MK-04)", hpl, C["hot"], "MK-04", "cassette", "piston")
+                rope = tube(P["plate_d"] / 2 + 0.08, P["plate_d"] / 2 - P["rope"], (0, 0, zt - P["sub_t"] - 7), "z",
+                            P["rope"])
+                add("Fibreglass rope wiper", rope, C["white"], "H4", "cassette", "piston")
+                ph = []
+                for k in range(2):
+                    a = math.radians(30 + 120 * k)
+                    ph.append(cyl(P["heater_d"] / 2, (P["heater_r"] * math.cos(a), P["heater_r"] * math.sin(a),
+                                                      hp_z0 + 0.5), "z", P["heater_l"]))
+                add("Plate heaters, 2 x Ø6 x 20, 50 W", comp(ph), C["copper"], "H1", "cassette", "piston")
+                if tc_on:
+                    a = math.radians(270.0)
+                    tc = cyl(0.79, (P["heater_r"] * math.cos(a), P["heater_r"] * math.sin(a), hp_z0 + 0.5), "z",
+                             P["heater_l"])
+                    add("Plate thermocouple, 1/16 in. type K (MON6)", tc, C["mon"], "MON6", "monitoring", "piston")
+                notch_a = [30.0 + 120.0 * k for k in range(3)]
+            else:                                                              # 'd25': the Ø25 sleeve in the Ø40 well
+                _plate_d25(add, L, zbed, zb0, zt, hp_z0, tc_on)
+                notch_a = []
+            if tc_on:
+                tcb = cyl(0.79, (-bw_ / 2 - 6, 0.0, zbed - 8.0), "x", 21)                 # from the -x face, 15 deep
+                add("Well-block thermocouple, 1/16 in. type K (MON6)", tcb, C["mon"], "MON6", "monitoring")
+            # overflow cup (in the deck pocket, on the floor)
+            cup = box(P["ovf_x"][0] - 0.5, P["ovf_x"][1] + 0.5, -24, 24, L["floor_top"], zb0 - 1.0)
+            cup = cup.cut(box(P["ovf_x"][0], P["ovf_x"][1], -23.5, 23.5, L["floor_top"] + 1, zb0))
+            add("Overflow cup (MK-16)", cup, C["ss"], "MK-16", "cassette")
+            # gas: slot nozzle (front) and exhaust collector (back) on the block top
+            sw, sh_ = P["nozzle_slot"]
+            nz = box(-27.5, 27.5, -46, -27, zbed, zbed + 8).cut(box(-sw / 2, sw / 2, -28, -26.5, zbed + 2, zbed + 2 + sh_))
+            nz = nz.fuse(cyl(5, (0, -46, zbed + 4), "-y", 6))
+            add("Slot nozzle 45 x 4 mm (MK-11)", nz, C["ss"], "MK-11", "gas")
+            ex = box(-30, 30, 27, 40, zbed, zbed + 10).cut(box(-25, 25, 26.5, 28, zbed + 2, zbed + 8))
+            add("Exhaust collector (MK-11)", ex, C["ss"], "MK-11", "gas")
+            feed = polyline_pipe([(0, -52, zbed + 4), (0, -60, zbed + 4), (-40, -60, zbed + 4),
+                                  (x_wall_in + 2, -60, zbed + 4)], 3.2, smooth=False)
+            add("Argon feed tube to the nozzle", feed, C["gas"], "G3", "gas")
+            if has_box:                                    # to the box's 3/4 in. exhaust bulkhead (S2 on, P['exh_port'])
+                ey, ez = P["exh_port"][0], P["exh_port"][1]
+                exh = polyline_pipe([(0, 40, zbed + 5), (0, 47, zbed + 5), (60, 47, zbed + 5), (100, ey, zbed + ez),
+                                     (x_wall_out - 2, ey, zbed + ez)], 6.0, smooth=False)
+            else:
+                exh = polyline_pipe([(0, 40, zbed + 5), (0, 47, zbed + 5), (40, 47, zbed + 5), (x_wall_out - 2, 47, zbed + 5)],
+                                    6.0, smooth=False)
+            add("Exhaust hose to the HEPA", exh, C["gas"], "G3", "gas")
+            if state == "FT-0":
+                # a straight ground bar that rides on the block top between the nozzle and the collector (54 mm apart);
+                # the layer depth is set by the plate's recess under the block top (shims under the FT-0 collar)
+                sw2, st2, sh2 = P["spreader"]
+                xa = P["spreader_x"]                                       # parked at +x, out of MON2's light from -x
+                app = box(xa, xa + st2, -sw2 / 2, sw2 / 2, zbed, zbed + sh2 - 8).fuse(
+                    box(xa + 2, xa + st2 - 2, -sw2 / 2 + 4, sw2 / 2 - 4, zbed + sh2 - 8, zbed + sh2))
+                add("FT-0 spreader bar, 48 mm, ground edge, parked (M4)", app, C["ss_dark"], "M4", "cassette")
+            # well-block heater and TC leads: out along -x, over the stage's motor end, to the back wall / feedthrough
+            xl = P["lead_x"] if has_box else -85.0
+            wl = polyline_pipe([(-bw_ / 2 - 2, 0, zb0 + bh_ / 2), (xl, 0, zb0 + bh_ / 2), (xl, 30, zbed - 10),
+                                (xl, 150, zbed - 10), (xl, y_back, z_back)], 3.0)
+            add("Well-block heater and TC leads", wl, C["cable"], "H3", "cassette")
+        # rod: thin-wall tube from the socket down through the deck, floor and gland; leads run inside it to a potted plug
+        rod_vis = L["rod_vis"]
+        rod_top = hp_z0 + P["socket"]
+        rod_bot = hp_z0 - rod_vis
+        rod = tube(P["rod_od"] / 2, P["rod_od"] / 2 - P["rod_wall"], (0, 0, rod_bot), "z", rod_top - rod_bot)
+        for a_ in notch_a:                                                    # lead notches at the rod's top
+            rod = rod.cut(box(P["rod_od"] / 2 - 2, P["rod_od"] / 2 + 1, -gw_ / 2, gw_ / 2, hp_z0 - 1, hp_z0 + gd_).rotate(
+                V(0, 0, 0), V(0, 0, 1), a_))
+        add("Piston rod, long, for the cube (MK-06)" if cube else "Piston rod (MK-06)", rod, C["ss"], "MK-06", "drive",
+            "piston")
+        plug = cyl(P["rod_od"] / 2 - P["rod_wall"], (0, 0, rod_bot), "z", P["plug_l"])
+        add("Potted lead plug, vacuum epoxy (MK-06)", plug, C["epoxy"], "MK-06", "drive", "piston")
+        gl = box(-30, 30, -30, 30, L["gland_bot"], L["under"]).cut(cyl(P["rod_od"] / 2 + 0.1, (0, 0, L["gland_bot"] - 1),
+                                                                         "z", P["gland_t"] + 2))
+        add("Rod gland plate, 2 O-rings (MK-07)", gl, C["ss_dark"], "MK-07", "drive")
+        g_ = P["gland_screw"]
+        gsc = [cyl(4.25, (gx, gy, L["gland_bot"]), "z", 5) for gx in (-g_, g_) for gy in (-g_, g_)]   # counterbored
+        add("Gland screws M5 x 25 with bonded seals (4)", comp(gsc), C["ss_dark"], "MK-07", "drive")
+        if state == "FT-0":
+            coll = tube(15, P["rod_od"] / 2, (0, 0, z0), "z", 10).cut(box(-0.75, 0.75, 4, 16, z0 - 1, z0 + 11))
+            add("FT-0 rod collar (MK-17)", coll, C["black"], "MK-17", "cassette")
+            brk = box(-20, 20, -34, -30, rod_bot - 30, L["gland_bot"]).fuse(box(-20, 20, -54, -34, rod_bot - 30, rod_bot - 26))
+            brk = brk.cut(box(-6, 6, -35, -29, rod_bot - 20, rod_bot - 6))                  # pigtail passes through
+            add("FT-0 lead terminal bracket (MK-17)", brk, C["alu_dark"], "MK-17", "drive")
+            add("Lead terminal block, 6-way pluggable", box(-15, 15, -52, -36, rod_bot - 26, rod_bot - 8), C["green"], "H2",
+                "drive")
+            pig = polyline_pipe([(0, 0, rod_bot), (0, 0, rod_bot - 8), (0, -20, rod_bot - 12), (0, -38, rod_bot - 14)], 2.5)
+            add("Lead pigtail, 4 heater + 2 TC wires", pig, C["cable"], "H3", "drive")
+        if has_box:
+            gland = [cyl(11.0, (gx, y1 + t, gz), "y", 10)
+                     for gx, gz in ((-120.0, L["deck_top"] + 20.0), (P["lead_x"], -10.0))]
+            add("IP68 cable glands M16 (2, back wall)", comp(gland), C["black"], "H3", "enclosure")
+        if monitoring and mon("MON6") and has_box:
+            add("Box-air thermocouple and fitting (MON6)", cyl(0.79, (40.0, y1 - 60, 30.0), "y", 60).fuse(
+                cyl(7.0, (40.0, y1 + t, 30.0), "y", 10)), C["mon"], "MON6", "monitoring")
+
+    # ---------------- recoater (FT-1: Zaber X-LSM150B; FT-1V: X-LSM100B) ----------------
+    if has_stages:
+        rc = rc_of(state)
+        D = VEN.LSM_MODELS[rc["stage"]]
+        z0 = L["deck_top"]
+        yr, x0r, half = rc["y"], rc["x0"], rc["travel"] / 2
+        fixed, car = VEN.zaber_x_lsm(rc["stage"], hx - x0r, parts=True)
+        Tr = V(x0r, yr, z0)
+        m1 = "M1d" if rc["stage"].startswith("X-LSM150") else "M1c"      # parts.csv: M1d X-LSM150B, M1c X-LSM100B
+        add(f"Zaber {rc['stage']} recoater stage", fixed.translate(Tr), C["zaber"], m1, "recoater")
+        add("X-LSM carriage", car.translate(Tr), C["zaber_top"], m1, "recoater", "recoater")
+        car_top = z0 + P["rc_h"]
+        if bed == "t3":                       # FT-1T3's hopper: 57 mm blade (the plate's 51 + 3 a side), ~120 cm3
+            (hl, hw_, hh_), hy, vz, mk = T3["hopper"], T3["c"][1], T3["hopper_v"], "MK-28"
+        else:                                 # the Ø40's hopper, swapped in with its block (46 mm blade)
+            (hl, hw_, hh_), hy, vz, mk = P["hopper"], 0.0, 6.0, "MK-08"
+        arm_z0 = zbed + hh_ - 8
+        foot = box(hx - 20, hx + 20, yr - 22, yr + 18, car_top, car_top + 6)
+        upr = box(hx - 20, hx + 20, yr - 22, yr - 14, car_top + 6, arm_z0 + 8)
+        arm = box(hx - 8, hx + 8, hy + hw_ / 2, yr - 14, arm_z0, arm_z0 + 8)
+        add(f"Carriage bracket and arm ({mk})", comp([foot, upr, arm]), C["alu"], mk, "recoater", "recoater")
+        ext = half - P["rc_travel"] / 2                                     # 25.4 mm more each way on the X-LSM150B
+        x_a, x_b = x0r - 78.0 - ext, x0r + 88.0 + ext
+        sz = car_top + 8
+        sh = box(x_a, x_b, yr - 25, yr + 25, sz, sz + 1)
+        sh = sh.cut(box(x0r - half - 22, x0r + half + 22, yr - 24, yr - 12, sz - 1, sz + 2))
+        sh = sh.fuse(box(x_a, x_b, yr - 26, yr - 25, z0, sz + 1))
+        add("Stage shield (MK-12)", sh, C["ss"], "MK-12", "recoater", opacity=0.55)
+        hop = (cq.Workplane("XZ").polyline([(-hl / 2, vz), (hl / 2, vz), (hl / 2, hh_), (-hl / 2, hh_)]).close()
+               .extrude(hw_).val())
+        hop = hop.fuse(cq.Workplane("XZ").polyline([(-hl / 2, vz), (hl / 2, vz), (1.5, 2.0), (-1.5, 2.0)]).close()
+                       .extrude(hw_).val())
+        if bed == "t3":                                                     # a hollow V; its outlet a 1.5 mm slit
+            vin = [(-hl / 2 + 0.9, vz - 0.5), (hl / 2 - 0.9, vz - 0.5), (0.75, 1.0), (-0.75, 1.0)]
+            hop = hop.cut(cq.Workplane("XZ").polyline(vin).close().extrude(hw_ - 1.6).val().translate(V(0, -0.8, 0)))
+            hop = hop.cut(box(-hl / 2 + 0.8, hl / 2 - 0.8, -hw_ + 0.8, -0.8, vz - 1.0, hh_ + 1))
+        else:
+            hop = hop.cut(box(-hl / 2 + 0.8, hl / 2 - 0.8, -hw_ + 0.8, -0.8, 7, hh_ + 1))
+        hop = hop.translate(V(hx, hy + hw_ / 2, zbed))
+        add(f"Hopper, {hl:g} x {hw_:g}, ~{'125' if bed == 't3' else '30'} cm3 ({mk})", hop, C["ss"], mk, "recoater",
+            "recoater")
+        cord = cyl(P["cord_d"] / 2, (hx - hl / 2 - 2.0, hy - hw_ / 2, zbed + P["cord_d"] / 2), "y", hw_)
+        add(f"Silicone-cord blade, 3 mm, {hw_:g} long", cord, C["silicone"], "M3", "recoater", "recoater")
+        zc1 = vz + 12.0 if bed == "t3" else 12.0         # MK-28c runs up wall A to z 42, screwed through it at z 36 (fab)
+        clamp = box(hx - hl / 2 - 4, hx - hl / 2, hy - hw_ / 2, hy + hw_ / 2, zbed + P["cord_d"], zbed + zc1)
+        add(f"Cord clamp ({mk})", clamp, C["ss_dark"], mk, "recoater", "recoater")
+        if bed == "d25":                    # blocks the hopper's ends so it doses only the middle 30 mm (PR 339 §10.6)
+            iw = D25["insert_w"]
+            ins = [box(hx - hl / 2 + 1.0, hx + hl / 2 - 1.0, hy - hw_ / 2 + 0.8, hy - iw / 2, zbed + 7.0, zbed + 14.0),
+                   box(hx - hl / 2 + 1.0, hx + hl / 2 - 1.0, hy + iw / 2, hy + hw_ / 2 - 0.8, zbed + 7.0, zbed + 14.0)]
+            add(f"Hopper outlet insert, {iw:g} mm (MK-29)", comp(ins), C["ss_dark"], "MK-29", "recoater", "recoater")
+        vib = cyl(5, (hx, hy + hw_ / 2 + 4, arm_z0 + 13), "y", 22)                  # on the arm's top face
+        add("Vibration motor", vib, C["black"], "M3", "recoater", "recoater")
+        # the stage's M8 cable from its side connector: to a gland in the back wall (box) or a KF feedthrough (cube)
+        cx_ = x0r + D["conn_side"][0][0]
+        cy_ = yr + D["conn_side"][0][2]
+        if has_box:
+            m8 = polyline_pipe([(cx_, cy_, z0 + 12.2), (cx_, cy_ + 12, z0 + 12.2), (-120.0, y1 - 8, z0 + 20.0),
+                                (-120.0, y1 + t + 10, z0 + 20.0)], 2.5)
+        else:
+            m8 = polyline_pipe([(cx_, cy_, z0 + 12.2), (cx_, cy_ + 20, z0 + 12.2), (-88.0, yc + P["cube_in"] / 2 - 20,
+                                L["cube_c"] - 60), (-88.0, yc + P["cube_in"] / 2 - 4, L["cube_c"] - 60)], 2.5)
+        add("Recoater M8 data and power cable", m8, C["cable"], m1, "recoater")
+
+    # ---------------- piston drive (FT-1, FT-1V) ----------------
+    if has_stages:
+        s = pz - P["pz_bot"]                                         # stage stroke 0..20
+        zt = zbed + pz
+        rod_bot = zt - P["sub_t"] - P["hp_t"] - L["rod_vis"]
+        plat_top = rod_bot - P["rod_end_z"]
+        # rod-end block (MK-15): clamp on the rod, a pocket where the potted plug's leads leave the rod, AE face at +x
+        bh = P["blk_h"]
+        blk = box(-32, 32, -20, 20, plat_top, plat_top + bh)
+        blk = blk.cut(cyl(P["rod_od"] / 2 + 0.05, (0, 0, plat_top + 16), "z", bh))
+        blk = blk.cut(box(-8, 8, -21, 8, plat_top + 4, plat_top + 16))               # lead pocket, open to -y
+        blk = blk.cut(box(-0.75, 0.75, 0, 21, plat_top + 20, plat_top + bh + 1))     # clamp slit toward +y
+        for a in (-1, 1):
+            for b_ in (-1, 1):
+                blk = blk.cut(cyl(3.3, (a * 25, b_ * 12.5, plat_top - 1), "z", bh + 2))
+                blk = blk.cut(cyl(5.5, (a * 25, b_ * 12.5, plat_top + bh - 6.5), "z", 7))
+        add("Rod-end block: clamp, lead pocket, AE face (MK-15)", blk, C["alu_dark"], "MK-15", "drive", "piston")
+        add("Rod clamp screw M4", cyl(3.5, (32, 12, plat_top + 30), "x", 4), C["ss_dark"], "MK-15", "drive", "piston")
+        tb = box(10, 30, -36, -20, plat_top + 2, plat_top + 26)
+        nway = {"t3": 10, "d40": 6, "d25": 4}[bed]
+        add(f"Lead terminal block, {nway}-way pluggable, on the rod-end block", tb, C["green"], "H2", "drive", "piston")
+        pig = polyline_pipe([(0, 0, rod_bot), (0, 0, plat_top + 10), (0, -14, plat_top + 10), (6, -24, plat_top + 12),
+                             (12, -28, plat_top + 14)], 2.5)
+        nh = {"t3": 8, "d40": 4, "d25": 2}[bed]
+        add(f"Lead pigtail, {nh} heater + 2 TC wires", pig, C["cable"], "H3", "drive", "piston")
+        if monitoring and mon("MON5"):
+            ae = cyl(10.0, (32, -8, plat_top + 28), "x", 22).fuse(cyl(3.0, (54, -8, plat_top + 28), "x", 8))
+            add("AE sensor on the rod-end block, R15I-AST class (MON5)", ae, C["mon"], "MON5", "monitoring", "piston")
+            aec = polyline_pipe([(62, -8, plat_top + 28), (80, -8, plat_top + 20), (95, -40, plat_top - 20),
+                                 (95, -70, plat_top - 50)], 2.0)
+            add("AE cable to the decoupler (MON5)", aec, C["cable"], "MON5", "monitoring")
+        hcab = polyline_pipe([(20, -36, plat_top + 14), (20, -60, plat_top + 6), (40, -85, plat_top - 30),
+                              (60, -85, plat_top - 70)], 3.0)
+        add("Heater and TC cable to the controller (H2)", hcab, C["cable"], "H2", "drive")
+        if piston == "zaber":
+            fixed, moving = VEN.zaber_x_vsr20a(s, parts=True)
+            base = plat_top - P["vs_h"] - s
+            rot = lambda sh_: sh_.rotate(V(0, 0, 0), V(0, 0, 1), 180).translate(V(0, 0, base))  # noqa: E731  housing to +y
+            add("Zaber X-VSR20A-E01 piston stage", rot(fixed), C["zaber"], "M2", "drive")
+            add("X-VSR20A platform", rot(moving), C["zaber_top"], "M2", "drive", "piston")
+            bp = box(-90, 90, ry[0] - h, ry[1] + h, zb + 2 * h, zb + 2 * h + 10)
+            riser = box(-32, 32, -32, 32, zb + 2 * h + 10, base)
+            add("Piston-stage bracket plate and riser (MK-15)", comp([bp, riser]), C["alu"], "MK-15", "drive")
+            bsc = [cyl(5.0, (a * 70, y_, zb + 2 * h + 10), "z", 6) for a in (-1, 1) for y_ in ry]
+            add("Bracket-plate screws to the base rails, M6 (4)", comp(bsc), C["ss_dark"], "MK-15", "drive")
+            vc = VEN.VSR["conn"]
+            cxv, cyv = -(vc[0] + vc[1]) / 2, -(vc[2] + vc[3]) / 2               # after the 180 deg turn
+            vcab = polyline_pipe([(cxv - 8, cyv, base + 13), (-90, cyv, base + 13), (-130, cyv - 30, base - 10),
+                                  (-150, cyv - 60, zb + 2 * h + 12)], 2.5)
+            add("X-VSR20A M8 cable", vcab, C["cable"], "M2", "drive")
+        else:
+            # Thorlabs MTS50/M-Z8 on end beside the rod: carriage faces -y, front end up; an L-arm carries the block
+            fixed, car = VEN.thorlabs_mts50_z8(s, parts=True)
+            y_cf = 32.0                                                       # carriage face
+            oz = L["under"] - 2.0 - VEN.MTS["front"]                          # front end 2 mm under the enclosure
+            pl = cq.Plane(origin=V(0, y_cf + VEN.MTS["h"], oz), xDir=V(0, 0, 1), normal=V(0, -1, 0))
+            loc = cq.Location(pl)
+            add("Thorlabs MTS50/M-Z8 piston stage, on end", fixed.moved(loc), C["thor"], "M2b", "drive")
+            add("MTS50 carriage", car.moved(loc), C["alu_dark"], "M2b", "drive", "piston")
+            zc_car = oz + VEN.MTS["car_home"] + s
+            arm_v = box(-21.5, 21.5, y_cf - 8, y_cf, plat_top - 10, zc_car + 21.5)
+            arm_h = box(-32, 32, -20, y_cf - 8, plat_top - 10, plat_top)
+            add("MTS50 L-arm to the rod-end block (MK-15)", comp([arm_v, arm_h]), C["alu"], "MK-15", "drive", "piston")
+            yb0 = y_cf + VEN.MTS["h"]
+            twr = box(-30, 30, yb0, yb0 + 10, zb + 2 * h + 10, oz)
+            bp = box(-90, 90, ry[0] - h, ry[1] + h, zb + 2 * h, zb + 2 * h + 10).cut(
+                box(-24, 24, y_cf - 2, yb0 + 1, zb + 2 * h - 1, zb + 2 * h + 11))
+            add("MTS50 tower plate and bracket plate (MK-15)", comp([twr, bp]), C["alu"], "MK-15", "drive")
+
+    # ---------------- monitoring outside the enclosure (MON1-MON3, MON8) ----------------
+    if cam:
+        _add_camera(add, state, cam, has_box, L)
+    for k, lg in lights.items():
+        _add_light(add, k, lg, has_box)
+    if monitoring and mon("MON8"):
+        add("Digitizer, PicoScope 4824A class (MON8, envelope est.)", box(440, 630, -210, -40, zb, zb + 40), C["blue"],
+            "MON8", "monitoring")
+
+    # ---------------- gas, O2 and safety outside (FT-0 on for gas; S2 on for safety) ----------------
+    if i_state >= STATES.index("S2"):
+        add("Safety relay box: E-stop, key switch (S1)", box(330, 470, -330, -230, zb, zb + 70), C["yellow"], "S1",
+            "safety")
+        add("E-stop", cyl(18, (360, -280, zb + 70), "z", 22), C["red"], "S1", "safety")
+        add("Key switch", cyl(10, (420, -280, zb + 70), "z", 14), C["black"], "S1", "safety")
+        add("Emission lamp", cyl(14, (ux[1], ry[1], z_up_top), "z", 40), C["red"], "S1", "safety")
+    if has_box:
+        z_lid = L["roof_out"]
+        xx = xc + 160                                 # one direct-opening switch per guard; its key is on the door
+        add("Lid interlock: Omron D4NS-2CF tongue switch (S5, envelope est.)",
+            box(xx - 18, xx + 18, y0 - t - 16, y0 - t, z_lid - 50, z_lid - 24), C["yellow"], "S5", "safety")
+    if cube:
+        F = P["cube_frame"]
+        xx = xc + 110
+        fz_ = yc - F / 2 - (P["cube_plate_t"] - P["cube_boss"])
+        add("Door interlock: Omron D4NS-2CF tongue switch (S5, envelope est.)",
+            box(xx - 18, xx + 18, fz_ - 16, fz_, L["cube_c"] + 60, L["cube_c"] + 86), C["yellow"], "S5", "safety")
+    if has_cassette:
+        add("Argon regulator and solenoid valve panel", box(-330, -230, -330, -250, zb, zb + 160), C["alu_dark"], "G1",
+            "gas")
+        add("Exhaust HEPA housing and check valve", cyl(45, (320, -165, zb), "z", 190), C["white"], "G4", "gas")
+        add("Trace O2 analyzer (Alpha Omega 3000, envelope)", box(250, 400, 250, 410, zb, zb + 140),
+            C["white"], "G5", "gas")
+    if state == "FT-1":
+        fx_ = x0 - t
+        add("120 mm fan blowing on the enclosure", box(fx_ - 30, fx_ - 5, yc + 30, yc + 150, -50, 70), C["black"], "E4",
+            "enclosure")
+    if cube:
+        fy_ = yc + P["cube_frame"] / 2 + P["cube_plate_t"] - P["cube_boss"]
+        cz_ = L["cube_c"]
+        add("120 mm fan blowing on the enclosure", box(xc - 60, xc + 60, fy_ + 5, fy_ + 30, cz_ - 5, cz_ + 115), C["black"],
+            "E4", "enclosure")
+    if lid_open and has_box:
+        parts = open_door(parts, state)
+    return parts
+
+
+# The box door (lid) and everything that rides on it; it turns about the concealed hinges (axis est.: the door's back
+# top edge). Before it opens, the beam tube's centre section comes off (two half-shells, sideways).
+DOOR_GROUP = ("Box door", "Window ring", "Window, ", "Window retaining flange", "Window-stack screws", "Inner clamp ring",
+              "Cover-slide holder", "Cover slide", "Camera port", "Layer camera", "Camera post", "Quarter-turn latch")
+
+
+def door_hinge(state="FT-1"):
+    """(y, z) of the box door's hinge axis (along x)."""
+    return P["deck_c"][1] + VEN.SAG["door"][1] / 2, levels(state)["roof_out"]
+
+
+def open_door(parts, state="FT-1", deg=None):
+    """The parts with the box door opened by deg (default P['door_open_deg'], the free angle from ft_checks) and the
+    beam tube's centre section (and its surface thermocouple) taken off."""
+    deg = P["door_open_deg"] if deg is None else deg
+    yh, zh = door_hinge(state)
+    out = []
+    for p in parts:
+        if p.name.startswith(("Beam tube centre section", "Surface thermocouples")):
+            continue
+        if p.name.startswith(DOOR_GROUP):
+            p = Part(p.name, p.shape.rotate(V(0, yh, zh), V(1, yh, zh), -deg), p.color, p.pid, p.sub, p.group, p.opacity)
+        out.append(p)
+    return out
+
+
+def light_geometry(state):
+    """The two raking lights: port centre on the wall's inner face, unit axis from the plate centre to the light, and
+    the wall normal (box) for the port bore."""
+    L = levels(state)
+    zbed = L["dz"]
+    xc, yc = P["deck_c"]
+    out = {}
+    if state == "FT-1V":
+        xin = xc - P["cube_in"] / 2
+        yin = yc - P["cube_in"] / 2
+    else:
+        xin = xc - P["box_in"][0] / 2
+        yin = yc - P["box_in"][1] / 2
+    el2, el3 = (math.radians(a) for a in P["light_el"])
+    p2 = (xin, 0.0, zbed + abs(xin) * math.tan(el2))
+    out["MON2"] = dict(port_in=p2, u=_unit((p2[0], p2[1], p2[2] - zbed)), n="-x", el=P["light_el"][0], azimuth="-x")
+    p3 = (0.0, yin, zbed + abs(yin) * math.tan(el3))
+    out["MON3"] = dict(port_in=p3, u=_unit((p3[0], p3[1], p3[2] - zbed)), n="-y", el=P["light_el"][1], azimuth="-y")
+    for lg in out.values():                                     # the bore is cut from just inside the wall outward
+        nvec = (-1.0, 0.0, 0.0) if lg["n"] == "-x" else (0.0, -1.0, 0.0)
+        lg["port_in"] = tuple(c + 1.0 * nc for c, nc in zip(lg["port_in"], (-nvec[0], -nvec[1], 0.0)))
+        lg["port_out"] = lg["port_in"]
+    return out
+
+
+def _add_light(add, key, lg, has_box):
+    """Port ring on the wall (box) and the LED stack along the light's axis, outside the enclosure."""
+    p, u = lg["port_in"], lg["u"]
+    wall_t = P["box_t"] + 2.0 if has_box else P["cube_plate_t"] + 2.0
+    el = math.radians(lg["el"])
+    s0 = (wall_t + 6.0 + 20.0 * math.sin(el)) / math.cos(el) + 3.0   # stack starts clear of the wall and the port ring
+    st = cq.Solid.makeCylinder(15.25, 30.0, V(0, 0, s0), V(0, 0, 1)).fuse(
+        cq.Solid.makeCylinder(17.0, 22.0, V(0, 0, s0 + 30.0), V(0, 0, 1))).fuse(
+        cq.Solid.makeCylinder(20.0, 16.0, V(0, 0, s0 + 52.0), V(0, 0, 1)))
+    s = _place_axis(st, p, u)
+    # world-aligned port ring on the outside of the wall
+    if lg["n"] == "-x":
+        ring = cyl(22.0, (p[0] - wall_t + 1.0 - 6.0, p[1], p[2]), "x", 6.0).cut(cyl(15.0, (p[0] - 40, p[1], p[2]), "x", 80))
+    else:
+        ring = cyl(22.0, (p[0], p[1] - wall_t + 1.0 - 6.0, p[2]), "y", 6.0).cut(cyl(15.0, (p[0], p[1] - 40, p[2]), "y", 80))
+    name = "Raking light from -x, 15 deg: LED, condenser tube" if key == "MON2" else "Raking light from -y, 30 deg: LED, condenser tube"
+    add(f"{name} ({key})", s, C["mon"], key, "monitoring")
+    add(f"Light port ring and window (MK-21, {key})", ring, C["alu"], "MK-21", "monitoring")
+
+
+def _add_camera(add, state, cam, has_box, L):
+    """Camera port (MK-19) on the box door or the cube top plate, and the camera stack along its line of sight."""
+    W, u = cam["W"], cam["u"]
+    zt = W[2]
+    port = tube(22.0, 13.0, (W[0], W[1], zt), "z", 7.0).cut(cyl(12.95, (W[0], W[1], zt + 2), "z", 6))
+    add("Camera port ring with a Ø1 in. window and cover slide (MK-19)", port, C["alu"], "MK-19", "monitoring")
+    add("Camera port window, Ø25.4 x 3 fused silica", cyl(12.7, (W[0], W[1], zt + 2), "z", 3.0), C["glass"], "MK-19",
+        "monitoring", opacity=0.5)
+    # the stack along u (local z), starting 20 mm along the axis from the window (clear of the port ring)
+    s0 = 20.0
+    st = [cq.Solid.makeCylinder(15.25, 12.0, V(0, 0, s0), V(0, 0, 1)),                    # FESH1000 in an SM1 tube
+          cq.Solid.makeCylinder(17.0, 30.0, V(0, 0, s0 + 12), V(0, 0, 1)),               # C-mount lens (est. Ø34 x 30)
+          cq.Solid.makeCylinder(19.0, 6.0, V(0, 0, s0 + 42), V(0, 0, 1)),                # Scheimpflug wedge (MK-20)
+          cq.Solid.makeCylinder(18.25, 10.0, V(0, 0, s0 + 48), V(0, 0, 1)),              # HQ camera C/CS mount
+          cq.Solid.makeBox(38.0, 38.0, 18.0, V(-19, -19, s0 + 58))]                      # HQ camera board
+    stack = comp([_place_axis(x, W, u) for x in st])
+    add("Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)", stack, C["mon"], "MON1", "monitoring")
+    # post and clamp (MK-20): a vertical post outboard of the camera, an arm to the mount ring
+    mr = tuple(W[i] + (s0 + 53.0) * u[i] for i in range(3))
+    hdir = _unit((u[0], u[1], 0.0))
+    px_, py_ = mr[0] + 32.0 * hdir[0], mr[1] + 32.0 * hdir[1]
+    post = cyl(6.0, (px_, py_, zt), "z", mr[2] - zt + 6.0)
+    arm = polyline_pipe([(px_, py_, mr[2]), (mr[0] + 19.0 * hdir[0], mr[1] + 19.0 * hdir[1], mr[2])], 5.0, smooth=False)
+    foot = cyl(12.0, (px_, py_, zt), "z", 4.0)
+    add("Camera post, arm and foot (MK-20)", comp([post, arm, foot]), C["alu_dark"], "MK-20", "monitoring")
+
+
+def bom_by_state():
+    """{state: {part name: pid}} for the progression tables."""
+    out = {}
+    for s in STATES:
+        out[s] = {p.name: p.pid for p in build(s)}
+    return out
+
+
+def diff_states(a, b, tol=0.5):
+    """Parts added, moved and removed going from state a to state b (by name; moved = bounding box shifted)."""
+    def bbs(parts):
+        out = {}
+        for p in parts:
+            bb = p.shape.BoundingBox()
+            out[p.name] = (p.pid, (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax))
+        return out
+    pa, pb = bbs(build(a)), bbs(build(b))
+    added = [(n, pb[n][0]) for n in pb if n not in pa]
+    removed = [(n, pa[n][0]) for n in pa if n not in pb]
+    moved = [(n, pb[n][0]) for n in pb if n in pa and max(abs(x - y) for x, y in zip(pa[n][1], pb[n][1])) > tol]
+    return dict(added=added, moved=moved, removed=removed, kept=len(pb) - len(added) - len(moved))
+
+
+def to_assembly(parts, name):
+    a = cq.Assembly(name=name)
+    for i, p in enumerate(parts):
+        r, g, b = (int(p.color[k:k + 2], 16) / 255 for k in (1, 3, 5))
+        nm = "".join(ch if ch.isalnum() else "_" for ch in p.name)[:60] + f"_{i:03d}"
+        a.add(p.shape, name=nm, color=cq.Color(r, g, b, p.opacity))
+    return a
+
+
+if __name__ == "__main__":
+    import time
+    out = HERE / "out"
+    out.mkdir(exist_ok=True)
+    for s in STATES:
+        t0 = time.time()
+        parts = build(s)
+        print(f"{s}: {len(parts)} parts in {time.time() - t0:.1f} s")
+        if "--no-export" not in sys.argv and s in ("FT-0", "FT-1", "FT-1V"):
+            to_assembly(parts, s.replace("-", "_")).export(str(out / f"{s.lower()}.step"))
+    if "--no-export" not in sys.argv:
+        t0 = time.time()
+        to_assembly(build("FT-1", piston="thorlabs"), "FT_1_thorlabs").export(str(out / "ft-1-thorlabs.step"))
+        print(f"FT-1 (thorlabs piston) in {time.time() - t0:.1f} s")
