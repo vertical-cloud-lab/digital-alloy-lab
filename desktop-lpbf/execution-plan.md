@@ -136,7 +136,73 @@ will quote. The part-by-part list is in [`v1_parts.csv`](analysis/out/execution/
 work, so it is the critical package. Package B is next: its wire EDM, welding and passivation each go to a specialist, in
 series. C1, C2, D and E are ordinary work that instant-quote services and job shops turn quickly.
 
-*Section 3.2 (Utah shops and online services) is being filled in.*
+### 3.2 Shops: Utah job shops and online services
+
+Read on 2026-12-11 (02:28–02:41 UTC); the full list, with each shop's own words, URL and read time, is
+[`shops.csv`](analysis/out/execution/shops.csv). These rules held for every entry:
+- **Only what a shop advertises on its own site** is listed. An entry from a directory or the trade press is marked as such.
+- **No shop was contacted.** None has quoted or seen a drawing.
+- **No Utah machine shop publishes a production lead time.** The online services and the sheet shops do.
+
+**Utah machine shops** (Wasatch Front and Cache Valley):
+
+| Shop | City | What it advertises that v1 needs | Certifications | Stated turnaround |
+|---|---|---|---|---|
+| [LeanWerks](https://leanwerks.com/capabilities/cnc-milling/) | Ogden | DMG MORI DMU 50 5-axis, NHX 5000 horizontal, NTX turn-mills; 3/4/5-axis milling in 40 × 20 × 20 in.; "+/-0.0002 in."; CMMs and profilometers (from its indexed pages: the site refused a direct read) | AS9100D, ISO 9001:2015, ITAR | none |
+| [JD Machine](https://www.jdmachine.com/) | Ogden | "3-, 4-, and 5-axis milling and turning"; "Precision wire EDM"; sheet forming; CMM, FAIR | AS9100D, ISO 9001:2015, ITAR | "Response to Quote Request within 24 hours" |
+| [Brendell Manufacturing](https://www.brendell.com/capabilities/) | North Salt Lake | "Mill up to 10' x 12' with full Rotary axis"; live-Y turning; 4-axis wire EDM; MIG/TIG "with certified welders"; grinding, heat treat, anodize | AS9100 | none ("on-time deliveries") |
+| [Petersen](https://peterseninc.com/machining/milling/) | Ogden | 5-axis to a 50 in. cube, large 4-axis machines; 17+ small turning centers; names 6061, 303, 316, 17-4 and acetal; waterjet | ISO 9001:2015, AS9100D, NADCAP | none |
+| [Lindon Precision](https://www.lindonprecision.com/) | Lindon | 4- and 5-axis; ".0005 inches"; "Rapid prototyping"; runs 24/7 | none listed | "Guaranteed delivery dates with each order" |
+| [Ducworks](https://www.ducworks.com/) | Logan | 5-axis milling, live-tool turning; TIG on "exotic stainless alloys" and aluminum, with certified weld inspectors; sheet; CMM | ISO 9001, AS9100D | none |
+| [Mountain West Precision Mfg.](https://mwpm-mfg.pages.dev/) | Ogden | "Multi-axis" milling, turning, CMM | ISO 9001:2015, ITAR | inquiries "within one business day" |
+| [Superior Grinding & Swiss Machining](https://www.superiorgrinding.com/) | Salt Lake City | Swiss turning; ID/OD, surface and Blanchard grinding; honing; ".0001" | AS9100D, ISO 9001:2015 | none |
+| Innovative Precision ([directory](https://www.iqsdirectory.com/profile/innovative-precision-60251/)) | Ogden | wire and sinker EDM, "prototypes or high-volume parts" | – | – |
+
+**Utah sheet, welding and finishing:**
+
+| Shop | City | What it advertises | Stated turnaround |
+|---|---|---|---|
+| [OSH Cut](https://www.oshcut.com/faq) | Spanish Fork | online quoting; laser cutting 0.005–1 in.; bending; tapping; will-call pickup; ISO 9001:2015. Thinnest 316: 0.036 in. | "about 3 business days for prototype and short-run laser cutting jobs"; "as quick as 1 business day"; "During peak demand, we can't guarantee a faster lead" |
+| [All Metals Fabrication](https://www.allmetalsfab.com/) | Ogden | laser cutting "as thin as 26 GA"; press brakes; TIG with "over 20 certified welders"; ISO 9001 | "less than one week" for simple laser and forming jobs |
+| [Winchester Welding](https://sites.google.com/view/winchester-welding-and-fab/home) | American Fork | TIG on stainless and aluminum | none |
+| [Pioneer Metal Finishing](https://www.pioneermetal.com/locations/salt-lake-city-ut/) | Salt Lake City | Type II and III anodize; "Stainless Steel Passivation and Electropolish"; NADCAP, AS9100 | none |
+| [Industrial Heat Treat](https://www.industrialheattreat.com/services) | Salt Lake City | precipitation hardening, solution treating, stress relieving | "Rapid Turnaround" |
+
+**Online services:**
+
+| Service | Stated lead time | Size and materials that matter |
+|---|---|---|
+| [Xometry](https://www.xometry.com/capabilities/cnc-machining-service/) | CNC standard "3-7 business days"; "Milled parts as fast as 1 business day"; expedited CNC "3-4 days" and sheet "4-5 days" ([FAQ](https://www.xometry.com/resources/blog/answers-to-most-frequently-asked-questions/)); sheet standard "3 business days" | milling to 80 × 48 × 24 in., 4-axis to 36 in., 5-axis to 26 in.; 6061, 316/316L, 17-4, 303, Delrin; wire EDM; passivation, anodize; thinner sheet on request |
+| [Protolabs](https://www.protolabs.com/services/cnc-machining/) | CNC "as fast as 1 day"; sheet "as fast as 1 day" | in-house milling only 95.3 mm deep (the frame is 124 mm); its network to 650 × 650 × 300 mm; turning to Ø3.95 × 9 in. with live tooling |
+| [SendCutSend](https://sendcutsend.com/rush-production) | sheet "2-4 days", CNC "2-5 days", bending "+1-2 days", welding "+1-2 days"; rush "Ships within 24 hours" | CNC is 6061 only, up to 7 × 7 × 12 in.; 316 sheet from 0.060 in. |
+| [Fictiv](https://www.fictiv.com/cnc-machining-service) | aluminum milling "As fast as 3 days", stainless "As fast as 7 days" | 3/4/5-axis; MIC6, 6061, 316L, 17-4PH, Delrin; passivation |
+
+**Which shops for which package** (from what they advertise; ask each before choosing):
+
+| Package | Utah shops that advertise the work | Online |
+|---|---|---|
+| A. Chamber shell | LeanWerks (5-axis, profilometers), JD Machine, Lindon Precision, Ducworks, Brendell, Petersen | Xometry (4-axis to 36 in.), Fictiv |
+| B. B3 module | JD Machine or Brendell: wire EDM, milling and (Brendell) TIG under one roof. Pioneer passivates | Xometry wire EDM |
+| C1. Large plates | Brendell, Petersen (big mills, waterjet). LeanWerks' 40 × 20 in. holds the 730 × 480 plate, not the 590 × 550 | Xometry; or a profile cut, then drilled |
+| C2. Small brackets | – | SendCutSend CNC (up to 7 × 7 × 12 in.: all but the recoater motor bracket, 310 mm long), Xometry, Protolabs, Fictiv |
+| D. Mechanisms | Superior Grinding & Swiss Machining, LeanWerks, Ducworks; Industrial Heat Treat for 17-4 PH aging | Protolabs turning, Xometry |
+| E. Sheet and weldments | OSH Cut (cut and bend, pick up in Spanish Fork), All Metals Fabrication (cut, bend, TIG), Ducworks (TIG with weld inspectors); Pioneer for black anodize | SendCutSend, Xometry |
+
+**Three gaps:**
+- **Macor:** no shop or service read advertises it. A search snippet from Goodfellow, a materials supplier, gives "~4
+  weeks from confirmed drawing" for machined Macor. Buy Macor rod (BOM H1 already names McMaster 8489K75) and have
+  package B's shop cut the rings.
+- **0.5 mm 316L for the liners:** OSH Cut's thinnest 316 is 0.036 in., SendCutSend's 0.060 in. Xometry makes thinner
+  sheet on request. The liners are flat strips with simple bends, so they can also be sheared and bent by hand from
+  0.020 in. shim stock.
+- **The wire-EDM bore's tolerance:** none of the EDM shops states one, so ask before choosing.
+
+**University shops.** BYU's indexed pages describe a manufacturing shop (formerly the PML) with a live-tooling lathe,
+multi-axis mills, wire EDM, welding and metal AM, serving BYU research "at minimal cost to departments", with no
+published turnaround ([pml.byu.edu](https://pml.byu.edu/); the site refused a direct read). The University of Utah's
+Health Sciences machine shop states "Our typical turnaround time is 1 to 2 weeks for most projects" and has an off-campus
+path ([cores.utah.edu](https://cores.utah.edu/machine-shop/)). A university shop is the cheapest route, but a queue
+that nobody publishes is the opposite of what this plan needs. Use it for rework and fitting, not for the first parts.
 
 ### 3.3 The parts that most need a machinist's review before release
 
