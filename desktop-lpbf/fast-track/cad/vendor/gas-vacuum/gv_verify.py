@@ -35,10 +35,12 @@ PAIRS = {
     "kf25_elbow": ("sensing/idealvac-cad/P101225.step", (41.88, 0.0, -41.88), ((1, 1, 1), 120.0)),
     "kf25_tube_ft_0.25": ("sensing/idealvac-cad/P104210.step", (0.0, 0.0, 0.0), ((1, 0, 0), 90.0)),
     "iv_kf25_ft_flange_0.375": ("sensing/idealvac-cad/P103462.step", (0.0, 0.0, 0.0), ((1, 0, 0), 90.0)),
+    "iv_kf25_npt_half": ("sensing/idealvac-cad/P101972.step", (0.0, 0.0, 0.0), ((0, 1, 0), -90.0)),
 }
 BUILD = {   # keys that need arguments: the feedthrough with the STEP's tube lengths, the 3/8 in. blank alone
     "kf25_tube_ft_0.25": lambda: GPm.kf25_blank_feedthrough(0.25, stub_out=167.4 - 19.0, stub_in=231.0).shape(),
     "iv_kf25_ft_flange_0.375": lambda: GPm.iv_kf25_ft_flange(0.375),
+    "iv_kf25_npt_half": lambda: __import__("gv_model").iv_kf25_npt_half(),      # the flare adapter's KF end (gv_model)
 }
 
 

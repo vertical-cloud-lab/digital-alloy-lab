@@ -201,13 +201,14 @@ IV_KF25 = dict(fo=40.0, rim=3.0, taper_deg=10.0, rec_d=26.25, rec_h=2.5, to=25.4
 #   tube or hub, the centering ring's recess Ø26.25 x 2.5; the elbow's 1 in. tube 0.065 wall (Ø21.95 bore)
 
 
-def iv_kf25_flange(hub_r=None, k=IV_KF25):
+def iv_kf25_flange(hub_r=None, k=IV_KF25, rim=None, taper_deg=None, fo=None):
     """Ideal Vacuum's KF25 flange, solid: the sealing face at z 0 facing +z, the rim and back taper toward -z down to
-    hub_r (default the 1 in. tube's radius). The caller cuts the recess (iv_kf25_recess) and the bore after fusing."""
-    ro = k["fo"] / 2
+    hub_r (default the 1 in. tube's radius). The caller cuts the recess (iv_kf25_recess) and the bore after fusing.
+    rim, taper_deg and fo override the elbow's (P101972's adapter: rim 2.6, 15 deg, Ø39.88)."""
+    ro = (fo or k["fo"]) / 2
     rt = hub_r if hub_r is not None else k["to"] / 2
-    z1 = -k["rim"]
-    z2 = z1 - (ro - rt) * math.tan(math.radians(k["taper_deg"]))
+    z1 = -(rim or k["rim"])
+    z2 = z1 - (ro - rt) * math.tan(math.radians(taper_deg or k["taper_deg"]))
     return G.revolve([(0.0, 0.0), (ro, 0.0), (ro, z1), (rt, z2), (0.0, z2)])
 
 
@@ -285,19 +286,44 @@ def mcm_5169K72():
 # ==================================================================================================
 # McMaster 4396K21 rotary-vane pump (E3), from the listing's overall size and photo (no CAD offered)
 # ==================================================================================================
-src("mcm_4396K21", vendor="McMaster-Carr", pn="4396K21", grade="C", read="2026-11-20 (vendor_parts.py)",
-    url="https://www.mcmaster.com/4396K21/", price="$587.53 each (2026-11-17)",
-    dims="overall 14-1/2 x 5-5/8 x 12 in. to the handle (listing); layout (motor, pump block, handle, flare intake on "
-         "top) scaled from the catalog photo by the listed length; 1/4, 3/8 and 1/2 in. male flare intakes; 1/2 NPT "
-         "male exhaust (listing); no CAD offered", license="no CAD")
+src("mcm_4396K21", vendor="McMaster-Carr", pn="4396K21 (probably JB Industries Platinum DV-85N, by its specs)", grade="C",
+    read="2026-12-11", url="https://www.mcmaster.com/4396K21/ ; https://www.wilson-company.com/images/document/FSC/"
+    "3501E-H.pdf", price="$587.53 each (2026-12-11)",
+    dims="overall 14-1/2 x 5-5/8 x 12 in. to the handle (listing, re-read 2026-12-11 through the lab tunnel); layout "
+    "(motor, pump block, handle, flare intake on top) scaled from the catalog photo by the listed length; 1/4, 3/8 and "
+    "1/2 in. male flare intakes; 1/2 NPT male exhaust. The intake is redrawn as a forged flare tee (PUMP_TEE: center to "
+    "ends from Parker's 144F union tees, 3501E p. H8), its seat where vendor_parts put it: vendor_parts' 12 mm cross arm "
+    "sat 4 mm under the seat, where the adapter's 11 mm of female thread goes (#363 child 4). Not B: McMaster still "
+    "offers no CAD or drawing for it, and the pump it matches (JB's DV-85N: 3 cfm, 1/2 hp, 15 micron, 27 oz oil, "
+    "14-1/2 x 5-5/8 x 12 in. at a distributor) has only shipping sizes in JB's datasheet, flyer and catalog PC58",
+    license="no CAD")
+
+
+# The intake: a forged SAE 45 deg flare tee, its 3/8 end up and its run along x (1/4 end -x, 1/2 end +x). Center to end
+# from Parker's union tees (3501E p. H8: 144F-6 m 1.04 in., 144F-6-6-4 m1 0.89, 144F-8-8-6 m 1.20); threads 5/8-18,
+# 7/16-20 and 3/4-16 (SAE J513). Which flare ends sit where is a guess from the photo (the listing gives the sizes).
+PUMP_TEE = dict(up=(26.4, 15.88), xm=(22.6, 11.11), xp=(30.5, 19.05), body=22.0, nose=1.5)
 
 
 def mcm_4396K21():
     """Frame (vendor_parts): centered in x and y, feet on z 0, length along x (motor +x, pump block -x); the flare
-    intake on top of the block at (-89.2, 30, 245) pointing +z."""
-    s = VP.mcm_4396K21()
-    return GP("mcm_4396K21", {"pump": s}, {"pump": BLUE},
-              {"intake": Port((-89.15, 30.0, 245.0), (0, 0, 1), "flare_m", 0.375)}, [])
+    intake on top of the block at (-89.2, 30, 245) pointing +z. vendor_parts drew the intake as a 16 mm stub with a
+    12 mm cross arm 10 mm under the seat, where a 3/8 in. female flare's 11 mm of thread would sit; it is redrawn here as
+    a flare tee (PUMP_TEE) with the seat where it was."""
+    xi, yi, zi = -89.15, 30.0, 245.0
+    t = PUMP_TEE
+    s = VP.mcm_4396K21().cut(box(xi - 22.0, xi + 22.0, yi - 8.5, yi + 8.5, 205.0, zi + 1.0))
+    m, d = t["up"]
+    zc = zi - m
+    b = t["body"] / 2
+    parts = [s, box(xi - b, xi + b, yi - b, yi + b, zc - b, zc + b), cyl(8.0, (xi, yi, 204.0), (0, 0, 1), zc - 204.0)]
+    for (mm, dd), p0, a in ((t["up"], (xi, yi, zc), (0, 0, 1)), (t["xm"], (xi, yi, zc), (-1, 0, 0)),
+                            (t["xp"], (xi, yi, zc), (1, 0, 0))):
+        a_ = np.array(a, float)
+        parts.append(cyl(dd / 2, p0, a, mm - t["nose"]))
+        parts.append(cone(dd / 2, dd / 2 - t["nose"], tuple(np.array(p0) + a_ * (mm - t["nose"])), a, t["nose"]))
+    return GP("mcm_4396K21", {"pump": fuse(parts)}, {"pump": BLUE},
+              {"intake": Port((xi, yi, zi), (0, 0, 1), "flare_m", 0.375)}, [])
 
 
 # ==================================================================================================
@@ -489,28 +515,43 @@ def npt_engage(npt):
 # Control Devices CB75 check valve, 3/4 in. FNPT (G3b): ports and ratings from Portland Compressor's page; the hex
 # and length only from a search summary of a reseller listing (grade C, unverified)
 # ==================================================================================================
-src("cb75", vendor="Control Devices (GoVets)", pn="CB75", grade="C", read="2026-12-10",
-    url="https://www.portlandcompressor.com/store/34-bronze-check-valve",
+src("cb75", vendor="Control Devices (CDI)", pn="CB75, cast brass check valve, 3/4 NPT, plugged 1/8 NPT unloader port",
+    grade="B", read="2026-12-11",
+    url="https://northstock.com/content/product-catalogs/control-devices/control-devices-all-product-catalog.pdf",
     price="$81.61 regular (GoVets, 2026-12-09; parts.csv G3b)",
-    dims="3/4 FNPT in line, plugged 1/8 NPT side tap (Portland Compressor); 1-1/2 in. hex x 2-7/8 in. long (Zoro "
-         "listing, seen only in a search summary: unverified); cast brass, vertical or horizontal; the body's waist "
-         "is an estimate. Measure on arrival.", license="no CAD found (controldevices.net errors)")
+    dims="Control Devices' product catalog p. 13 (fetched through the lab tunnel; Cloudflare refuses plain downloads), "
+    "the CB table: 3/4 NPT, A 2-7/8 in. (73.0), B 2-1/2 (63.5), width 2-1/2 (63.5), 60 SCFM, 1-1/4 lb, 250 psi, 450 F; "
+    "a plugged 1/8 NPT unloader port. The table has no drawing: A is the length end to end (it is the listings' "
+    "length), B the height across the flow to the cap's top, and the width across the body and the unloader boss, "
+    "read from the series photo (a CB13: its 27/32 width is the cap's across the photo, 44.5 its length). The end "
+    "hexes 1-1/2 in. (38.1, GoVets' listing; C) x 16 +-3, the body Ø50 +-5, the cap hex 41 +-5 x 12.5 +-3, the flow "
+    "axis 25.4 +-5 above the body's bottom (C, the photo); with a chamber inside to 5 mm walls the drawn valve "
+    "weighs 649 g in brass (8.5 g/cm3) against the table's 1-1/4 lb, 567 g: +14 %", license="facts; the catalog and photo not reproduced")
 
 
-def cb75():
-    """Frame: flow along +z; 'in' at z 0 facing -z, 'out' at z 73.0 facing +z; the 1/8 NPT tap toward +y."""
-    L, af = 73.0, 38.1
-    ends = [hex_prism(af, 19.0, (0, 0, 0), (0, 0, 1)), hex_prism(af, 19.0, (0, 0, L - 19.0), (0, 0, 1))]
-    waist = cyl(17.5, (0, 0, 18.0), (0, 0, 1), L - 36.0)
-    tap = fuse([cyl(7.0, (0, 0, L / 2), (0, 1, 0), 20.0), hex_prism(14.3, 5.0, (0, 20.0, L / 2), (0, 1, 0))])
-    sol = fuse(ends + [waist, tap])
+def cb75(A=73.0, B=63.5, W=63.5, hex_af=38.1, hex_L=16.0, body_d=50.0, cap_af=41.0, cap_h=12.5, below=25.4):
+    """Control Devices CB75. Frame: flow along +z; 'in' at z 0 facing -z, 'out' at z A facing +z; the lift check's
+    body across the flow along x, its cap toward +x (B from the body's bottom at x -below to the cap's top); the
+    plugged 1/8 NPT unloader port toward +y (the width W from the body's far side to the port's boss)."""
+    zc = A / 2
+    ends = [hex_prism(hex_af, hex_L, (0, 0, 0), (0, 0, 1)), hex_prism(hex_af, hex_L, (0, 0, A - hex_L), (0, 0, 1))]
+    run = cyl(hex_af / 2 * 0.92, (0, 0, hex_L - 1.0), (0, 0, 1), A - 2 * hex_L + 2.0)
+    x_cap = B - below
+    body = cyl(body_d / 2, (-below, 0, zc), (1, 0, 0), x_cap - cap_h + below)
+    cap = hex_prism(cap_af, cap_h, (x_cap - cap_h, 0, zc), (1, 0, 0))
+    y_tap = W - body_d / 2
+    tap = fuse([cyl(7.0, (0, 0, zc), (0, 1, 0), y_tap - 5.0), hex_prism(14.3, 5.0, (0, y_tap - 5.0, zc), (0, 1, 0))])
+    sol = fuse(ends + [run, body, cap, tap])
     od = NPT[0.75][0]
-    sol = sol.cut(cyl(od / 2 + 0.05, (0, 0, -0.5), (0, 0, 1), 17.0)).cut(cyl(od / 2 + 0.05, (0, 0, L - 16.5), (0, 0, 1), 17.0))
-    sol = sol.cut(cyl(9.5, (0, 0, 0), (0, 0, 1), L))
-    hexes = [Hex("inlet hex", (0, 0, 9.5), (0, 0, 1), af, 19.0), Hex("outlet hex", (0, 0, L - 9.5), (0, 0, 1), af, 19.0)]
-    sol = sol.cut(cyl(NPT[0.125][0] / 2, (0, 25.0 - 9.0, L / 2), (0, 1, 0), 10.0))     # the tap, 1/8 NPT
-    ports = {"in": Port((0, 0, 0), (0, 0, -1), "npt_f", 0.75), "out": Port((0, 0, L), (0, 0, 1), "npt_f", 0.75),
-             "tap": Port((0, 25.0, L / 2), (0, 1, 0), "npt_f", 0.125)}
+    sol = sol.cut(cyl(od / 2 + 0.05, (0, 0, -0.5), (0, 0, 1), 17.0)).cut(cyl(od / 2 + 0.05, (0, 0, A - 16.5), (0, 0, 1), 17.0))
+    sol = sol.cut(cyl(9.5, (0, 0, 0), (0, 0, 1), A))
+    sol = sol.cut(cyl(body_d / 2 - 5.0, (-below + 5.0, 0, zc), (1, 0, 0), x_cap - cap_h + below - 5.0))   # the poppet's
+    #                                                         chamber: cast walls 5 mm, so the mass is the table's
+    sol = sol.cut(cyl(NPT[0.125][0] / 2, (0, y_tap - 9.0, zc), (0, 1, 0), 10.0))     # the unloader port, 1/8 NPT
+    hexes = [Hex("inlet hex", (0, 0, hex_L / 2), (0, 0, 1), hex_af, hex_L),
+             Hex("outlet hex", (0, 0, A - hex_L / 2), (0, 0, 1), hex_af, hex_L)]
+    ports = {"in": Port((0, 0, 0), (0, 0, -1), "npt_f", 0.75), "out": Port((0, 0, A), (0, 0, 1), "npt_f", 0.75),
+             "tap": Port((0, y_tap, zc), (0, 1, 0), "npt_f", 0.125)}
     return GP("cb75", {"valve": sol}, {"valve": BRASS}, ports, hexes)
 
 
@@ -779,11 +820,16 @@ def ao3000():
                                              Hex("outlet nut", (xs + 40.0, Dp + 30.0, 52.0), (1, 0, 0), 14.29, 12.0)])
 
 
-src("pmp24", vendor="Alpha Omega Instruments", pn="PMP-24 (sample pump, 24 VDC)", grade="D", read="2026-12-10",
-    url="https://www.instrumart.com/products/31226/alpha-omega-instruments-pmp-24-sample-pump-for-series-2000-3000",
+src("pmp24", vendor="Alpha Omega Instruments", pn="PMP-24 (sample pump, 24 VDC)", grade="D", read="2026-12-11",
+    url="https://www.instrumart.com/products/45835/aoi-pmp-24-sample-pump",
     price="$0-791 (parts.csv G8: only if the box can't push the sample)",
-    dims="no dimensions published ('NEMA 1 rating when mounted to rear of instrument'); drawn as a 100 x 60 x 80 "
-         "envelope on the analyzer's back", license="no CAD")
+    dims="still no dimensions anywhere (#363 child 4): Instrumart's page (45835; 31226 now redirects elsewhere) gives "
+    "24 VDC, 12-14.9 psia, 25 ft of line at most and 'NEMA 1 rating when mounted to rear of instrument', with a "
+    "placeholder for a photo; the Series 3000 manual (rev 4.0619) covers only the internal 3PMP and 3PMPH; the Series "
+    "2000 manual's options table describes the 2PMP in the PMP-24's words and its p. 58 photo shows a cylindrical "
+    "pump on an enclosure, with no scale. Drawn as a 100 x 60 x 80 envelope on the analyzer's back; not placed in any "
+    "state (FIDELITY: inside the AO 3000 option). B needs AOI's outline drawing or a measurement on arrival",
+    license="no CAD")
 
 
 def pmp24():
@@ -1068,10 +1114,15 @@ def cga580_end(check=False):
               [Hex("CGA 580 nut", (0, 0, 6.0), (0, 0, 1), 28.6, 12.0)])
 
 
-src("nps_cga580_adapter", vendor="(not identified: Western Enterprises class)", pn="1.00-11.5 NPS female to CGA 580 "
-    "female adapter", grade="D", read="2026-12-10", url="", price="not read",
-    dims="drawn as a Ø32 body 55 long with a 1-5/8 in. hex nut; the header's 1.00-11.5 NPS outlet is made for Harris's "
-         "3510 line regulator, so the 25GX on a header needs this adapter (or the 3510 replaces the 25GX)",
+src("nps_cga580_adapter", vendor="(none makes one; Harris's parts would do it in three)", pn="1.00-11.5 NPS female to "
+    "CGA 580 adapter", grade="D", read="2026-12-11",
+    url="https://ch-delivery.lincolnelectric.com/api/public/content/39505c6182c64bc4ad815ef6580f19dc", price="not read",
+    dims="drawn as a Ø32 body 55 long with a 1-5/8 in. hex nut. Not raised (#363 child 4): no maker lists a single "
+    "1.00-11.5 NPS to CGA 580 adapter. Harris's catalog (pp. 22-26) puts the 9103309 header's 1.00-11.5 NPS union "
+    "outlet on its 3510 line regulator; with the 25GX it takes the 9005708 union bushing (NPS x 1/2 NPT), a 1/2 NPT "
+    "coupling and the 9005700 packed valve (1/2 MNPT x CGA 580 outlet). The catalog gives no lengths, but three parts "
+    "run well past the 55 drawn and move child 3's 25GX and supply hose: a call for the regulator's owner (the 3510, "
+    "or the chain), left to integration",
     license="no CAD")
 
 
@@ -1120,38 +1171,74 @@ def hepa_stand(lift=60.0, can_r=43.9):
     return GP("hepa_stand", {"stand": fuse([base, ups, ring, arms])}, {"stand": ALU}, {}, [])
 
 
-src("dixon_barb_half", vendor="Dixon Valve", pn="1021608C (1/2 MNPT x 1 in. barb; by Dixon's numbering, not read)",
-    grade="C", read="2026-12-10", url="https://dixonvalve.com/en/products/male-nptf-x-hose-barb/1021612c",
-    price="not read", dims="the 1021612C's barb and hex with a 1/2 NPT thread (an estimate)", license="no CAD")
+src("dixon_barb_half", vendor="Dixon Valve", pn="1021608C, 1 in. male hose barb x 1/2-14 NPTF, C360 brass", grade="B",
+    read="2026-12-11", url="https://api.dixonvalve.com/sites/default/files/dixon_dim_spec/1021608C.PDF", price="not read",
+    dims="Dixon's 2D drawing (rev A): 2.19 in. (55.6) overall, the barb 1.19 (30.2) to the hex, the thread 0.75 "
+    "(19.05) from the hex, so the hex 0.25 (6.35) long, 1-1/16 hex (27.0), barb crest Ø1 in. (the hose ID), bore "
+    "Ø27/32 (21.4) on the barb side and Ø9/16 (14.3) on the thread side. Scaled from the drawing (marked 'do not "
+    "scale', so these are C): 6 ramps, root Ø23.3 +-0.5, the bore's step 23.5 +-1 from the thread's end",
+    license="drawing not reproduced; our geometry from its dimensions")
 
 
-src("air_filter", vendor="(any)", pn="1/4 NPT sintered-bronze breather (inlet filter on the vent valve, G-03)",
-    grade="D", read="2026-12-10", url="", price="< $10", dims="Ø16 x 25 with a 9/16 in. hex (estimate)", license="")
+def dixon_1021608C():
+    """Dixon 1021608C: the pipe end at z 0 ('npt', facing -z, 1/2 NPTF male), the hex, the barb's tip at z 55.63
+    ('barb', facing +z, for 1 in. ID hose)."""
+    L, thr_L, hx_L, crest, root, n = 55.63, 19.05, 6.35, 25.4, 23.3, 6
+    od = NPT[0.5][0]
+    thr = cone(od / 2 - thr_L / 32.0, od / 2, (0, 0, 0), (0, 0, 1), thr_L)
+    hx = hex_prism(26.99, hx_L, (0, 0, thr_L), (0, 0, 1))
+    z0, pitch = thr_L + hx_L, (L - thr_L - hx_L) / n
+    barbs = [cone(crest / 2, root / 2, (0, 0, z0 + k * pitch - 0.01), (0, 0, 1), pitch + 0.02) for k in range(n)]
+    sol = fuse([thr, hx] + barbs)
+    sol = sol.cut(cyl(14.29 / 2, (0, 0, -1), (0, 0, 1), 24.5)).cut(cyl(21.43 / 2, (0, 0, 23.5), (0, 0, 1), L))
+    return GP("dixon_1021608C", {"barb": sol}, {"barb": BRASS},
+              {"npt": Port((0, 0, 0), (0, 0, -1), "npt_m", 0.5), "barb": Port((0, 0, L), (0, 0, 1), "hose", 1.0)},
+              [Hex("hex", (0, 0, thr_L + hx_L / 2), (0, 0, 1), 26.99, hx_L)])
+
+
+src("air_filter", vendor="Parker (Catalog 0650-E)", pn="EM25, sintered-bronze muffler/filter, 1/4 NPT (inlet filter on "
+    "the vent valve, G-03)", grade="B", read="2026-12-11",
+    url="https://catalog.jamiesonequipment.com/Asset/Parker%20EM%20Series%20Mufflers%20Brochure%20JEC.pdf",
+    price="< $10", dims="Parker's table: 1/4 in. pipe thread, 1.32 in. (33.5) overall, 9/16 in. (14.29) hex. The rest "
+    "scaled from the series photo beside the table, by ratio (the photo is a larger size; C): thread 10.5 (B1.20.1's "
+    "L2 for 1/4 NPT is 10.2), hex 5.0 +-1, a cone-shaped element 18.0 +-1.5 tall from Ø14.9 +-1 at the hex to Ø8 "
+    "+-1.5 under a rounded top", license="facts; photo not reproduced")
 
 
 def breather():
-    """Frame: the pipe end at z 0 ('npt', facing -z), the element to +z."""
-    s = fuse([cone(NPT[0.25][0] / 2 - 0.3, NPT[0.25][0] / 2, (0, 0, 0), (0, 0, 1), 10.0),
-              hex_prism(14.29, 5.0, (0, 0, 10.0), (0, 0, 1)), cyl(8.0, (0, 0, 15.0), (0, 0, 1), 18.0)])
+    """Parker EM25: the pipe end at z 0 ('npt', facing -z), the hex, the sintered element to +z (33.5 overall)."""
+    thr_L, hx_L = 10.5, 5.0
+    od = NPT[0.25][0]
+    z1 = thr_L + hx_L
+    el = fuse([cone(7.45, 4.0, (0, 0, z1), (0, 0, 1), 16.0), cyl(4.0, (0, 0, z1 + 16.0), (0, 0, 1), 0.5),
+               cq.Solid.makeSphere(4.0, V(0, 0, z1 + 16.0), angleDegrees1=0, angleDegrees2=90)])
+    el = el.intersect(box(-10, 10, -10, 10, z1, 33.5))
+    s = fuse([cone(od / 2 - thr_L / 32.0, od / 2, (0, 0, 0), (0, 0, 1), thr_L),
+              hex_prism(14.29, hx_L, (0, 0, thr_L), (0, 0, 1)), el])
+    s = s.cut(cyl(3.5, (0, 0, -1), (0, 0, 1), z1 + 1.0))
     return GP("breather", {"filter": s}, {"filter": BRASS_D},
-              {"npt": Port((0, 0, 0), (0, 0, -1), "npt_m", 0.25)}, [Hex("hex", (0, 0, 12.5), (0, 0, 1), 14.29, 5.0)])
+              {"npt": Port((0, 0, 0), (0, 0, -1), "npt_m", 0.25)}, [Hex("hex", (0, 0, thr_L + hx_L / 2), (0, 0, 1), 14.29, hx_L)])
 
 
-src("hex_nipple", vendor="McMaster-Carr", pn="50785K class (brass hex reducing nipple, 3/4 x 1/2 NPT)", grade="D",
-    read="2026-12-10", url="https://www.mcmaster.com/50785K/", price="< $15",
-    dims="1-1/16 in. hex x 6 long; 3/4 NPT end 18 long, 1/2 NPT end 18 long (estimate, ASME B1.20.1 thread lengths)",
-    license="not read")
+src("hex_nipple", vendor="Parker (Catalog 3501E, p. J6)", pn="216P-12-8, brass hex nipple reducer, 3/4 x 1/2 NPT "
+    "(McMaster's 50785K is the same class)", grade="B", read="2026-12-11",
+    url="https://www.wilson-company.com/images/document/FSC/3501E-J.pdf", price="< $15",
+    dims="Parker's table: 3/4 x 1/2 NPT, 1-1/16 in. hex (26.99), L 1.80 in. (45.72), flow dia. .564 in. (14.33); the "
+    "216P-12's .752 (19.10) taken for the 3/4 end's bore. Scaled from the catalog's section drawing (C): the 3/4 thread "
+    "20.7 +-2 (B1.20.1's L4 is 20.2), the hex 11.1 +-3, the 1/2 thread 13.9 +-2 (L2 13.6), the bore's step in the "
+    "hex", license="facts")
 
 
-def hex_nipple(big=0.75, small=0.5, Lb=18.0, Ls=18.0, hex_af=27.0, hex_h=6.0):
-    """Frame: the big end's face at z 0 ('big', facing -z), the hex, the small end's face at z Lb + hex_h + Ls ('small',
-    facing +z)."""
+def hex_nipple(big=0.75, small=0.5, Lb=20.7, Ls=13.9, hex_af=26.99, L=45.72, bore_b=19.10, bore_s=14.33):
+    """Parker 216P-12-8. Frame: the big end's face at z 0 ('big', facing -z), the hex, the small end's face at z L
+    ('small', facing +z)."""
     ob, os_ = NPT[big][0], NPT[small][0]
+    hex_h = L - Lb - Ls
     a = cone(ob / 2 - Lb / 32.0, ob / 2, (0, 0, 0), (0, 0, 1), Lb)
     h = hex_prism(hex_af, hex_h, (0, 0, Lb), (0, 0, 1))
     c = cone(os_ / 2, os_ / 2 - Ls / 32.0, (0, 0, Lb + hex_h), (0, 0, 1), Ls)
-    L = Lb + hex_h + Ls
-    s = fuse([a, h, c]).cut(cyl(7.0, (0, 0, -1), (0, 0, 1), L + 2))
+    zs = Lb + 0.53 * hex_h
+    s = fuse([a, h, c]).cut(cyl(bore_b / 2, (0, 0, -1), (0, 0, 1), zs + 1)).cut(cyl(bore_s / 2, (0, 0, zs - 0.5), (0, 0, 1), L))
     return GP("hex_nipple", {"nipple": s}, {"nipple": BRASS},
               {"big": Port((0, 0, 0), (0, 0, -1), "npt_m", big), "small": Port((0, 0, L), (0, 0, 1), "npt_m", small)},
               [Hex("hex", (0, 0, Lb + hex_h / 2), (0, 0, 1), hex_af, hex_h)])

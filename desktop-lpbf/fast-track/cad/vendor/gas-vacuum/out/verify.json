@@ -138,5 +138,25 @@
   "volume_diff_pct": -0.1,
   "iou": 0.997,
   "iou_points_in_union": 9998
+ },
+ {
+  "part": "iv_kf25_npt_half",
+  "file": "P101972.step",
+  "ours_extents": [
+   39.88,
+   39.88,
+   40.65
+  ],
+  "vendor_extents": [
+   39.88,
+   39.88,
+   40.65
+  ],
+  "bbox_offset_max": 0.0,
+  "ours_volume": 14129.6,
+  "vendor_volume": 14312.3,
+  "volume_diff_pct": -1.3,
+  "iou": 0.932,
+  "iou_points_in_union": 4578
  }
 ]

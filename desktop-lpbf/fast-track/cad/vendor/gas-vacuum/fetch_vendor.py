@@ -1,17 +1,19 @@
 """Fetch the vendor files the gas, vacuum and O2 parts were drawn from, and check each one's sha256 (issue #351).
 
 None of these files is in the repo: McMaster-Carr, Ideal Vacuum, Swagelok, Brennan, Dwyer, ASCO, Harris (Lincoln
-Electric), Accu-Glass, INFICON, Macurco and Alpha Omega don't license their CAD or documents for redistribution, so
-gv_parts.py is our own geometry, with each part's source in its src() record and in FIDELITY.md. This script gets the
-same files again so the comparison (gv_verify.py) and the readings can be repeated.
+Electric), Accu-Glass, INFICON, Macurco, Alpha Omega, Parker, Dixon, Pexco and Control Devices don't license their
+CAD or documents for redistribution, so gv_parts.py is our own geometry, with each part's source in its src()
+record and in FIDELITY.md. This script gets the same files again so the comparison (gv_verify.py) and the readings
+can be repeated.
 
     python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/fetch_vendor.py [--dir /tmp/gv-vendor] [--only mcmaster,swagelok]
 
 'curl' rows download directly. 'browser' rows are McMaster-Carr CAD: McMaster serves its STEP files only to a browser
 session (Product Detail -> CAD -> 3-D STEP) and refuses datacenter addresses, so on 2026-12-10 they were fetched with
 headed Chrome whose traffic went out through a lab Pi (the SOCKS-tunnel pattern in CLAUDE.md's Onshape section). Save
-each to <dir>/mcmaster/<part number>/ and re-run to check it. A vendor can revise a PDF; a sha256 mismatch is reported,
-not fatal: read the new file's numbers against the src() record before trusting either.
+each to <dir>/mcmaster/<part number>/ and re-run to check it. Northstock's Control Devices catalog (the CB75) is a
+'browser' row for the same reason (2026-12-11). A vendor can revise a PDF; a sha256 mismatch is reported, not fatal:
+read the new file's numbers against the src() record before trusting either.
 """
 from __future__ import annotations
 
@@ -185,6 +187,9 @@ MANIFEST = [
     ('sensing/idealvac-cad/P101225.step',
      'https://www.idealvac.com/files/cad/P101225.step',
      96951, 'd8e624dcbf1c97005defdded015334d274944c1a2a8f5176e806978f4e9d791c', 'curl'),
+    ('sensing/idealvac-cad/P101972.step',
+     'https://www.idealvac.com/files/cad/P101972.step',
+     544662, '690bbb75e5a1b508625d3657fe4c9277305977f36e01fe742245ea20b041a443', 'curl'),
     ('sensing/idealvac-cad/P103462.step',
      'https://www.idealvac.com/files/cad/P103462.step',
      34830, '283f583afc48ac731df259f79925c05d9933e77d7f38e5c318e73c5755f4e04d', 'curl'),
@@ -224,6 +229,28 @@ MANIFEST = [
     ('sensing/mks/isokf.pdf',
      'https://www.MKS.com/mam/celum/celum_assets/resources/isokf.pdf',
      2815888, '8cf8203081a7e1594f849075c79a64e9a9b9542cd6d715516cb875241e2e37b7', 'curl'),
+    # #363 child 4 (read 2026-12-11): the pump-side adapters, valves and fittings
+    ('fittings/parker/3501E-H.pdf',
+     'https://www.wilson-company.com/images/document/FSC/3501E-H.pdf',
+     2468238, '9c872575b47300ee9bc794a5ca7359d76b11f331051a3e30c0af21f51c88b963', 'curl'),
+    ('fittings/parker/3501E-J.pdf',
+     'https://www.wilson-company.com/images/document/FSC/3501E-J.pdf',
+     3106735, '47ab3a32ebaa65599901a1a62d2ff689dca9b9a4eea84444d2dffddc1a24ecdd', 'curl'),
+    ('fittings/parker/Parker_EM_Series_Mufflers_Brochure_JEC.pdf',
+     'https://catalog.jamiesonequipment.com/Asset/Parker%20EM%20Series%20Mufflers%20Brochure%20JEC.pdf',
+     380776, 'f74e25b7a1b0e5b85339cfd6ec6322439c04d0af6c8fc024c0addf8d19f6b3ad', 'curl'),
+    ('fittings/dixon/1021608C.PDF',
+     'https://api.dixonvalve.com/sites/default/files/dixon_dim_spec/1021608C.PDF',
+     116110, '1c1277689250c1e61284338f78015e0814dbe0be9866a3874ea1cc4a0d8f512f', 'curl'),
+    ('sensing/pexco/Altaflo-Fluoropolymer-Tubing_productcatalog_Nov2025.pdf',
+     'https://www.pexco.com/wp-content/uploads/2025/09/Altaflo-Fluoropolymer-Tubing_productcatalog_Nov2025.pdf',
+     1065434, '3934c0f4b8f0c7f8b60d4304d171772c9349408149ccec345328885b05ff651c', 'curl'),
+    ('valves/control-devices/control-devices-all-product-catalog.pdf',
+     'https://northstock.com/content/product-catalogs/control-devices/control-devices-all-product-catalog.pdf',
+     7261907, '5413b3f35d87c928b1b7ad92a0cacd38af07d831a0e205fe963571f2d8c6475f', 'browser'),
+    ('argon/harris/harris_gas_distribution_catalog.pdf',
+     'https://ch-delivery.lincolnelectric.com/api/public/content/39505c6182c64bc4ad815ef6580f19dc',
+     9078594, '644d9e4376c5e3740339e686b14592143425acb2db18851911b6264fb319f944', 'curl'),
 ]
 
 
@@ -258,7 +285,7 @@ def main():
                 bad += 1
                 continue
         if not p.exists():
-            print(f"TODO  {rel}: open {url} in a browser (CAD -> 3-D STEP) and save it here")
+            print(f"TODO  {rel}: open {url} in a browser (McMaster: CAD -> 3-D STEP) and save it here")
             todo += 1
             continue
         got = sha256(p)

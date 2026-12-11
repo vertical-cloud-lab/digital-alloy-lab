@@ -344,7 +344,7 @@ def box_exhaust_outside(zb, b1, b2, tee=None, line1_from=None):
     lay.part("Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)", cb, "G3b")
     nip = GP_.hex_nipple(0.75, 0.5)
     nip = npt_into(nip, "big", cb.ports["out"])
-    lay.part("Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class)", nip, "G4")
+    lay.part("Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)", nip, "G4")
     he = npt_female_on(GP_.mcm_5169K72(), "in", nip.ports["small"], up=(0, 0, 1))   # lid +x, outlet -x
     lay.part("Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14)", he, "G4")
     cr = GP_.hepa_cradle(he, zb)
@@ -387,7 +387,7 @@ def box_exhaust_outside(zb, b1, b2, tee=None, line1_from=None):
     xr = b[0] - 66.2                             # the run down to G-04, west of it
     pts = [a, (a[0] - 64.5, a[1], a[2]), (a[0] - 64.5, a[1], zr), (a[0] - 64.5, b[1], zr), (xr, b[1], zr),
            (xr, b[1], b[2]), b]
-    hs = G.hose_bent([tuple(p) for p in pts], 6.35, 3.96, 30.0, 25.0, "Trace sample line")
+    hs = G.hose_bent([tuple(p) for p in pts], 6.35, 3.96, 30.0, 19.05, "Trace sample line")   # Altaflo's 3/4 in.
     lay.route("Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04", hs, "G7", "#e9e4d8")
     return lay, cb, he
 
@@ -513,7 +513,7 @@ def gas_panel(zb, rmc=True):
     c3 = mconn(g3.ports["out"])
     lay.part("Gas panel: G-03 fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)", c3, "G7")
     br = npt_into(GP_.breather(), "npt", g3.ports["in"])
-    lay.part("Gas panel: G-03's inlet breather, 1/4 NPT sintered bronze", br, "G7")
+    lay.part("Gas panel: G-03's inlet breather, 1/4 NPT sintered bronze (Parker EM25)", br, "G7")
     tube("Gas panel: 3/8 in. 304 tube, tee 3 to G-03", [tube_end(t3.ports["branch"]), tube_end(c3.ports["tube"])], 0.375,
          lay, "G7", check_ends=False)
     # brackets: each valve on a 3 mm angle screwed to the plate's back (a shelf under it and a flange on the plate)
@@ -679,16 +679,49 @@ def plug_in(port, s=0.75):
     return G.GP("plug", {"plug": fuse_([stem, head])}, {"plug": GP_.SS}, {}, [])
 
 
+IV_KF25_NPT = dict(pn="P101972", L=40.65, hex_af=23.70, hex0=8.06, hex1=17.94, bore=9.78, neck=21.46)   # its STEP
+
+
+def iv_kf25_npt_half():
+    """Ideal Vacuum P101972, KF25 to 1/2 in. NPT male (A: its STEP's section; the thread drawn as its cone): the KF face
+    at z 0 facing -z, the 1/2 NPT male's end at z 40.65 facing +z."""
+    k = IV_KF25_NPT
+    fl = GP_.iv_kf25_flange(hub_r=k["neck"] / 2, rim=2.6, taper_deg=15.0, fo=39.88).rotate(V(0, 0, 0), V(1, 0, 0), 180)
+    neck = cyl(k["neck"] / 2, (0, 0, 4.0), (0, 0, 1), k["hex0"] - 3.0)
+    hx = G.hex_prism(k["hex_af"], k["hex1"] - k["hex0"], (0, 0, k["hex0"]), (0, 0, 1), rot=30.0)    # clocked as drawn
+    neck2 = cyl(21.97 / 2, (0, 0, k["hex1"] - 0.5), (0, 0, 1), 22.51 - k["hex1"] + 1.0)
+    thr = G.cone(20.52 / 2, 19.39 / 2, (0, 0, 22.51), (0, 0, 1), k["L"] - 22.51)     # at the pitch Ø (major 21.97-20.84)
+    s_ = fuse_([fl, neck, hx, neck2, thr])
+    rec = cyl(26.16 / 2, (0, 0, -1.0), (0, 0, 1), 1.0 + 2.62)
+    return s_.cut(rec).cut(cyl(k["bore"] / 2, (0, 0, -2.0), (0, 0, 1), k["L"] + 4.0))
+
+
 def kf25_flare_adapter():
-    """KF25 to a 3/8 in. SAE 45 deg flare female (class, D): the flare nut's face at z 0 ('flare', facing -z) onto the
-    pump's male intake; the KF25 face at z 88 facing +z ('kf')."""
-    nut = G.hex_prism(19.05, 15.0, (0, 0, 0), (0, 0, 1))
-    tb = cyl(6.35, (0, 0, 15.0), (0, 0, 1), 60.3)
-    k = GP_.kf25_stub(12.7).bodies["stub"].translate(V(0, 0, 88.0))
-    s = fuse_([nut, tb, k]).cut(cyl(4.0, (0, 0, -1), (0, 0, 1), 90.0))
-    return G.GP("kf25_flare", {"adapter": s}, {"adapter": GP_.SS},
-                {"flare": G.Port((0, 0, 0), (0, 0, -1), "flare_f", 0.375), "kf": G.Port((0, 0, 88.0), (0, 0, 1), "kf", 25)},
-                [G.Hex("flare nut", (0, 0, 7.5), (0, 0, 1), 19.05, 15.0)])
+    """The pump's intake to KF25, three bought parts made up on the bench (B): Parker 664FHD-6-4 (3/8 SAE 45 deg female
+    flare x 1/4 MNPT: 13/16 hex, 1.28 in. long), Parker 208P-8-4 (1/2 x 1/4 FNPT reducer coupling: 1-1/16 hex, 1.28
+    in.) and Ideal Vacuum P101972 (KF25 x 1/2 MNPT, 40.65). Frame: the female flare's seat at z 0 ('flare', facing -z)
+    on the pump's male flare, its 5/8-18 thread 11.2 down over it; the KF25 face at z 70.65 facing +z ('kf')."""
+    t_fl, t14, e14, e12 = 11.2, 13.0, GP_.npt_engage(0.25), GP_.npt_engage(0.5)
+    L664, L208 = 32.51, 32.51
+    z_hex1 = L664 - t_fl - t14                                    # 664FHD: hex from -11.2 to 8.3, 1/4 MNPT to 21.3
+    f664 = fuse_([G.hex_prism(20.64, z_hex1 + t_fl, (0, 0, -t_fl), (0, 0, 1)),
+                  G.cone(GP_.NPT[0.25][0] / 2, GP_.NPT[0.25][0] / 2 - t14 / 32.0, (0, 0, z_hex1), (0, 0, 1), t14)])
+    f664 = f664.cut(cyl(8.13, (0, 0, -t_fl - 1.0), (0, 0, 1), t_fl + 1.0)).cut(cyl(8.76 / 2, (0, 0, -1.0), (0, 0, 1), 40.0))
+    z208 = L664 - t_fl - e14                                      # 208P: its 1/4 end's face
+    f208 = G.hex_prism(26.99, L208, (0, 0, z208), (0, 0, 1)).cut(cyl(11.2 / 2, (0, 0, z208 - 1), (0, 0, 1), L208 + 2))
+    f208 = f208.cut(cyl(GP_.NPT[0.25][0] / 2, (0, 0, z208 - 1.0), (0, 0, 1), e14 + 2.0)).cut(
+        cyl(GP_.NPT[0.5][0] / 2, (0, 0, z208 + L208 - e12 - 1.0), (0, 0, 1), e12 + 2.0))       # the female threads
+    z972 = z208 + L208 - e12                                      # P101972's NPT end
+    iv = iv_kf25_npt_half().rotate(V(0, 0, 0), V(1, 0, 0), 180).translate(V(0, 0, z972 + IV_KF25_NPT["L"]))
+    zk = z972 + IV_KF25_NPT["L"]
+    return G.GP("kf25_flare", {"flare": f664, "coupling": f208, "kf": iv},
+                {"flare": GP_.BRASS, "coupling": GP_.BRASS, "kf": GP_.SS},
+                {"flare": G.Port((0, 0, 0), (0, 0, -1), "flare_f", 0.375), "kf": G.Port((0, 0, zk), (0, 0, 1), "kf", 25)},
+                [G.Hex("664FHD hex (turned onto the pump's flare, the chain made up)", (0, 0, (z_hex1 - t_fl) / 2),
+                       (0, 0, 1), 20.64, z_hex1 + t_fl),
+                 G.Hex("208P hex (made up on the bench)", (0, 0, z208 + L208 / 2), (0, 0, 1), 26.99, L208),
+                 G.Hex("P101972 hex (made up on the bench)", (0, 0, zk - (IV_KF25_NPT["hex0"] + IV_KF25_NPT["hex1"]) / 2),
+                       (0, 0, 1), IV_KF25_NPT["hex_af"], IV_KF25_NPT["hex1"] - IV_KF25_NPT["hex0"])])
 
 
 def cube_inside(zbed, xs_r):
@@ -770,7 +803,8 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     lay.part("FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21)", pu, "E3")
     ad = face_to(kf25_flare_adapter(), "flare", pu.ports["intake"], up=(1, 0, 0))
     lay.part("FT-1V pump intake adapter, 3/8 in. flare to KF25 (class)", ad, "E3")
-    kf_joint(lay, "FT-1V bellows on the pump", ad.ports["kf"], wing=(0, -1, 0))
+    kf_joint(lay, "FT-1V bellows on the pump", ad.ports["kf"], wing=(0, 1, 0))    # #363 child 4: the adapter is
+    # 17 mm shorter, so a wing toward the handle (-y) put the hand on it; +y, +x and -x are free (gv_checks.py)
     fa_ = face_to(GP_.kf25_stub(12.7), "kf", va.ports["b"])
     fb_ = face_to(GP_.kf25_stub(12.7), "kf", ad.ports["kf"])
     lay.part("FT-1V bellows hose ends, KF25 (McMaster 3497N23)", G.GP("bf", {"a": fa_.bodies["stub"],
@@ -841,10 +875,12 @@ GP_.src("tubing", vendor="any (304 and 316 seamless, ASTM A269)", pn="1/4, 3/8, 
         price="parts.csv G3b", dims="bent at the centerline radius of the bender that makes each size (Swagelok "
         "MS-HTB-4T 14.2, MS-HTB-6T 23.9, MS-HTB-8 38.1 mm; 3/4 in. on a bench bender at 55.9) with the straight a tube "
         "fitting needs between the tube's end and a bend (MS-13-43: 20.6, 23.8, 30.2, 31.8 mm)", license="facts")
-GP_.src("ptfe_sample_line", vendor="any", pn="1/4 in. OD x 0.156 in. ID PTFE tube (trace sample)", grade="C",
-        read="2026-12-10", url="", price="parts.csv G5",
-        dims="laid at a 30 mm bend radius (PTFE 1/4 x 0.047 in. wall: about 25 mm minimum, typical maker tables)",
-        license="")
+GP_.src("ptfe_sample_line", vendor="Pexco (Altaflo 100 PTFE)", pn="100-0250-047, 1/4 in. OD x 0.047 in. wall PTFE tube "
+        "(trace sample)", grade="B", read="2026-12-11",
+        url="https://www.pexco.com/wp-content/uploads/2025/09/Altaflo-Fluoropolymer-Tubing_productcatalog_Nov2025.pdf",
+        price="parts.csv G5", dims="Pexco's table: OD 0.250 +-0.005 in. (6.35), wall 0.047 +-0.005 (1.19), ID 0.156 "
+        "(3.96), bend radius 3/4 in. (19.05), 360 psi; laid at 30 mm. Parker Parflex 101-0250047 (Catalog 4660 p. B-60) "
+        "is the same size with a 0.625 in. (15.9) minimum", license="facts")
 GP_.src("hose_adapters", vendor="(class: Western Enterprises, Harris)", pn="1/2 MNPT x 9/16-18 B-size male; 1/4 MNPT x "
         "5/8-18 inert-gas male; 1/4 FNPT coupling", grade="D", read="2026-12-10", url="", price="not read",
         dims="CGA B-size and inert-gas threads (9/16-18, 5/8-18 RH) from CGA V-1 practice; body proportions estimated",
@@ -855,8 +891,15 @@ GP_.src("supply_hose", vendor="(class)", pn="1/4 in. ID inert-gas hose, B-size o
 GP_.src("cylinder_rack", vendor="(class: two-cylinder strut stand)", pn="1-5/8 in. strut, chain, header crossbar",
         grade="D", read="2026-12-10", url="", price="not read", dims="the room isn't drawn: the floor is taken 36 in. "
         "under the bench top; the rack's posts behind the cylinders carry the chain and the header", license="")
-GP_.src("kf25_flare_adapter", vendor="(class)", pn="KF25 to 3/8 in. SAE 45 deg flare female", grade="D",
-        read="2026-12-10", url="", price="not read", dims="flare nut 3/4 in. hex x 15, Ø12.7 tube, KF25 stub; 88 tall",
-        license="")
+GP_.src("kf25_flare_adapter", vendor="Parker; Ideal Vacuum", pn="664FHD-6-4 (3/8 SAE 45 deg female flare x 1/4 MNPT) + "
+        "208P-8-4 (1/2 x 1/4 FNPT reducer coupling) + P101972 (KF25 x 1/2 MNPT)", grade="B", read="2026-12-11",
+        url="https://www.idealvac.com/files/cad/P101972.step ; https://www.wilson-company.com/images/document/FSC/"
+            "3501E-H.pdf ; https://www.wilson-company.com/images/document/FSC/3501E-J.pdf", price="not read",
+        dims="Parker Catalog 3501E p. H10 (664FHD-6-4: 5/8-18 female flare, 13/16 hex, L 1.28 in., flow .345; use a "
+        "2GF flare gasket) and p. J6 (208P-8-4: 1-1/16 hex, L 1.28, flow .441); P101972 from its STEP (IoU in "
+        "gv_verify.py; 40.65 long, 15/16 hex, KF25 Ø39.9 with the recess Ø26.16 x 2.62). Made up with B1.20.1's "
+        "engagements (1/4: 10.2, 1/2: 13.6), the female flare's seat 70.65 below the KF face (it was 88). The 664FHD's "
+        "hex length and the flare's 11.2 thread depth are SAE J513 practice, not Parker's table (+-3)",
+        license="facts; the STEP is fetched, not committed")
 GP_.src("made_brackets", vendor="made", pn="gas-panel valve brackets, OX-6 stand, trace-cell valve stand, MK-11b's end "
         "boss (FT-1V)", grade="made", read="2026-12-10", url="", price="shop stock", dims="drawn here", license="ours")
