@@ -285,3 +285,9 @@ read_utc,site,url,title,status,note
 2026-12-11T16:33:02Z,www.bing.com,https://www.bing.com/search?q=IPG+YLR-500+single+mode+fiber+laser+auction+lot,IPG YLR-500 single mode fiber laser auction lot - Search,ok,bing: IPG YLR-500 single mode fiber laser auction lot
 2026-12-11T16:33:11Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
 2026-12-11T16:33:15Z,www.bing.com,https://www.bing.com/search?q=%22YLR-400-SM%22+OR+%22YLR-500-SM%22+surplus,"""YLR-400-SM"" OR ""YLR-500-SM"" surplus - Search",ok,"bing: ""YLR-400-SM"" OR ""YLR-500-SM"" surplus"
+2026-12-11T16:35:28Z,www.ebay.ca,https://www.ebay.ca/itm/406909144366,IPG Laser YLR-400-SM-EOS 400W Single Mode Ytterbium Fiber Laser Module | eBay,ok,p3-eb-406909144366
+2026-12-11T16:35:38Z,caeonline.com,https://caeonline.com/buy/lasers/ipg-photonics-ylr-500-wc/293747895,IPG PHOTONICS YLR-500-WC Laser used for sale price #293747895 > buy from CAE,ok,p3-cae-293747895
+2026-12-11T16:36:34Z,www.laserresale.com,https://www.laserresale.com/?fa=app.browse&type=12,Fiber Lasers | Industrial Lasers | Laser Resale,ok,p3-lr-fiber-index
+2026-12-11T16:36:39Z,www.laserresale.com,https://www.laserresale.com/?fa=app.browse&type=12,Fiber Lasers | Industrial Lasers | Laser Resale,ok,p3-lr-fiber-all
+2026-12-11T16:37:10Z,www.labx.com,https://www.labx.com/search?sw=fiber+laser,"Search for fiber laser on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",ok,p3-labx-fiber
+2026-12-11T16:37:16Z,www.labx.com,https://www.labx.com/search?sw=fiber+laser,"Search for fiber laser on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",ok,"LabX fiber laser search, Lasers / Laser Systems filter"

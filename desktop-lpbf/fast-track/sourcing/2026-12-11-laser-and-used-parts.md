@@ -165,6 +165,7 @@ the serial number).
 | SPI SP-500C-W-RS-K-06-LKQ, July 2016, 45 h, water-cooled, 220 VAC 1-phase, Czech Republic ([Laser Resale 7027](https://www.laserresale.com/?fa=app.view&it=7027)) | $19,900 | beam quality not stated; in the EU; over the cost bands | 16:23 |
 | TRUMPF TruFiber 500, 2016, 330 kg, Zielona Góra, Poland ([used-machines.com A234-12365](https://www.used-machines.com/trumpf-trufiber+500/gm-234-12365)) | €11,500 ONO plus VAT | beam quality not stated; TRUMPF's single-mode 500 W model is the TruFiber 500 P, and this listing doesn't say P | 16:23 |
 | JK Lasers JK400FL (400 W, GSI/JK, later SPI/TRUMPF): SemiStar's page; a Troostwijk auction lot | no price ("contact us"); the auction lot returns 404 | nothing to rank | 16:24 |
+| IPG YLR-500-WC, "Fiber laser, 500W", with a D25-F50 WC collimator, on CAE's marketplace ([#293747895](https://caeonline.com/buy/lasers/ipg-photonics-ylr-500-wc/293747895)) | "Request price" | no price, no location, beam quality not stated. Its collimator is a part number to ask IPG about | 16:35 |
 
 **Fallbacks.** L1b, the YLR-200-SM-EOS backup (200 W), is still listed at $2,450 (§5). A new IPG unit is the slowest
 route; I read no quote today.
@@ -178,6 +179,7 @@ route; I read no quote today.
 | YLR-400-WC, 2017 and 2019, auction | ended unsold, relisted | Nov 19 | eBay 800908040171, 800908040174 (the Tennessee dealer's units) |
 | YLR-400-WC 2017 / 2018 on Equipt, MMC Contracting, Tennessee | $8,995 / $9,495 | listed | Equipt (likely the same stock as rank 8, at twice the eBay price) |
 | L1 itself (OCO M6860) | ended "no longer available" at $2,099.99 OBO | Dec 6 | eBay 287712672728 |
+| IPG YLR-400-SM-EOS, "400W Single Mode Ytterbium Fiber Laser Module" | ended at $2,750 (the page doesn't say whether it sold) | Wed Aug 26 | [eBay 406909144366](https://www.ebay.com/itm/406909144366), read at 16:35 |
 
 eBay's sold-listings search asks for a sign-in, so these are the sold and ended pages that search engines surfaced, not
 a full sold history.
@@ -365,9 +367,15 @@ written on it.
 - 24 eBay searches, about 40 eBay item pages.
 - Second pass (16:20–16:30): 14 more Google and Bing searches (TRUMPF TruFiber, Coherent, nLIGHT, JK400FL, SPI
   SP-500C, Exapro, `site:laserresale.com`, `site:ebay.com`), 5 eBay searches (JK400FL, TruFiber, SP-500C, single-mode
-  400 W and 500 W), and Laser Resale's fiber-laser index (page 1 of 2). No new 400–500 W single-mode unit was listed
-  with a price.
-- 4 LabX searches. Page 1 of each had no 400–500 W single-mode fiber laser; only page 1 was read ("fiber laser" has 174 results).
+  400 W and 500 W), and Laser Resale's fiber-laser index. No new 400–500 W single-mode unit was listed with a price.
+- Third pass (16:33–16:40):
+  - 3 Bing searches for auction lots and surplus (BidSpotter, Proxibid, HiBid, `"YLR-400-SM" OR "YLR-500-SM"
+    surplus`). They returned the auction sites' home pages and no lot for a 400–500 W fiber laser. Two leads came out:
+    CAE's YLR-500-WC (no price; not ranked, §3) and an ended YLR-400-SM-EOS (§4).
+  - Laser Resale's "Fiber Lasers" category, all 26 listings ("Show All"): none is a 400–500 W single-mode laser.
+    The ranked Laser Resale units are filed under other categories and came from `site:laserresale.com` searches.
+- 4 LabX searches. Page 1 of each had no 400–500 W single-mode fiber laser. Of the 174 results for "fiber laser", I
+  read the 22 in its "Lasers / Laser Systems" category on the third pass: none above 200 W.
 - OCO Industrial, Aucto, Equipt, Surplus Record, Machinio, Artisan, Bid on Equipment, GovDeals, AllSurplus, Laser
   Resale, Laser Lab Source and Resell CNC.
 
