@@ -135,7 +135,9 @@ cartridge's two sleeves leave it together (they touch in LulzBot's photo too).
 The vibration motor's cable moves with the hopper. `ft_checks.py`'s recoater sweep sweeps FT-1V's hopper over its
 whole 101.6 mm travel (13 positions, exact booleans) against the leads drawn as wires. It finds no clash. The closest
 the moving cable comes is 2.52 mm to the extensions and 5.39 mm to the block TC, both at the end of travel
-(hx -45.8). The old Ø6 tube came within 1.5 mm.
+(hx -45.8). The old Ø6 tube came within 1.5 mm. In FT-1 the same sweep finds no clash on T3 or Ø40 either. At the
+end of travel (hx -70) the carriage bracket comes within 7.57 mm of the extensions on T3, and within 3.45 mm of them
+on Ø40. The tube came within 2.05 mm on both.
 
 **What the model shows about the design.** (1) The leads are 215 mm and every route is longer, so the leads are
 spliced inside the box; the tightest has 2.6 to 3.2 mm to spare, so the stations can't move further along. (2) In
