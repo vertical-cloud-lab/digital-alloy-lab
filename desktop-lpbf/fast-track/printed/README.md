@@ -41,8 +41,8 @@ candidates for the lab's printer, and compares time and cost with machining and 
   Rigid 10K 131, PEKK 139, ULTEM 1010 144, PPS-CF 187. For comparison, 6061 reaches 54 °C and DMLS AlSi10Mg 56. Heat
   alone doesn't rule out ULTEM 1010 or Rigid 10K, which stay under their heat-deflection temperatures there. What does
   rule them out is that spatter lands on that face, that whatever the body outgasses crosses the melt pool next, and
-  that FDM won't hold the 30 Ø1.5 holes. Nor would printing shorten anything: the T3 pieces are made while FT-1 is
-  commissioned on the Ø40. A printed copy is worth making, though, for a cold-flow check of the gas sheet before
+  that FDM won't hold the 30 Ø1.5 holes. Nor would a polymer body shorten FT-1's path: the T3 pieces are made
+  while FT-1 is commissioned on the Ø40 (DMLS is another matter: below). A printed copy is worth making, though, for a cold-flow check of the gas sheet before
   the metal is cut.
 - **The piston riser (MK-15b) stays metal.** A printed plate and riser move 6–33 µm under 10 N, against 0.8 µm in
   6061. The rod's O-ring friction alone could move the build plate by a fifth of a layer or more.
