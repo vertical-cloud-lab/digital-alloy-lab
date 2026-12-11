@@ -14,16 +14,18 @@ what happened, why, the fix, and which file changed. Put photos in `build-photos
 file, and keep people's faces and any screen showing a login out of them, since this repo is
 public. Or comment on the PR with `@claude`, the result and a photo, and ask for it to be logged.
 
-## Where things stand on 2026-12-10
+## Where things stand on 2026-12-11
 
 **Nothing has been assembled or tested yet.** The H2D plate has printed, and most of it came out
 well. The electrode caps, carriers, coupon tray and all seven lids went back on with a 0.2 mm nozzle
 and supports on 2026-12-03. **The printer has trouble with the carrier's legs, so P02 is redrawn as v2**
 (2026-12-07, log below). **Four v2 carriers printed on 2026-12-10,** legs up, with supports under the
-flange; check their legs by hand (log below). **13 of the 22 ordered lines have
-arrived, and the tubes (B36) too** (below). **The reference (B19) is bent, and its legs are about the other
-way round:** a 9 mm tip leg and a 16 mm wire leg, where we asked for 17 and 6 mm. It fits no cap, so ask
-the vendor for one made to the drawing, and print no cap for it until then. The coil goes on the carrier
+flange; check their legs by hand (log below). **16 of the 22 ordered lines have arrived, and so have the
+tubes (B36), the sodium sulfide (B39) and the 1 µm diamond (B30)** (below, and log, 2026-12-11). Keep the
+sulfide in a fridge at 2–8 °C, and fill the Ossila reference with 3 M KCl before using it.
+**The reference (B19) is bent, and its legs are about the other way round:** a 9 mm tip leg and a 16 mm
+wire leg, where we asked for 17 and 6 mm. It fits no cap. **Innovative Instruments shipped a replacement
+on 2026-12-10** (Ben); measure it before printing a cap for it. The coil goes on the carrier
 with its bottom end twisted round its lead, so it can't stretch down (both: log, 2026-12-09, later). The stir modules are
 byu-vcl#348's under-deck ones since 2026-12-01 ([`stirrers/README.md`](stirrers/README.md)).
 
@@ -34,15 +36,16 @@ Ben's order list (`Items to Order.txt`, posted on
 has 21 lines, in ME orders 13669 (2026-11-09) and 13688 (2026-11-11, the magnets, approved by
 Sterling that day). ME order 13760 (2026-11-20) added the reference electrode. Ben, please correct
 this table if the ME orders differ from the list. **Arrived** is from Ben's photos of
-[2026-12-03](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394378040) and
+[2026-12-03](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394378040),
 2026-12-09 ([1](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566653037),
-[2](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566728711)),
+[2](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566728711)) and
+[2026-12-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7635880321),
 copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 
 | ME order | Line | BOM | Item | Vendor | Qty | Arrived |
 | --- | --- | --- | --- | --- | --- | --- |
 | 13669 | 1 | B21 | Platinum wire, 0.25 mm, 0.2 m (PT543404) | Advent Research Materials | 1 | ✅ 2026-12-02. **Hard temper:** anneal it before winding (log, 2026-12-03) |
-| 13669 | 2 | B20 | Master reference, fritted Ag/AgCl, 6 mm glass body | Ossila | 1 | |
+| 13669 | 2 | B20 | Master reference, fritted Ag/AgCl, 6 mm glass body | Ossila | 1 | ✅ by 2026-12-11, C2015B1, in an amber tube labelled "RE" and "PTFE". **It comes without its KCl: fill it with 3 M KCl before use.** Ossila's page describes a glass tube under a white cap, so the PTFE is probably the cap: check it goes through the bench cell cover's 6.5 mm hole (log, 2026-12-11) |
 | 13669 | 3 | B01 | O-rings AS568-006, FDA brown FKM 75 | The O-Ring Store | 100 | |
 | 13669 | 4 | B02 | O-rings AS568-008 | The O-Ring Store | 100 | |
 | 13669 | 5 | B03 | O-rings AS568-010 | The O-Ring Store | 100 | |
@@ -56,14 +59,16 @@ copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 | 13669 | 13 | B16 | Silicone wire, 26 AWG, 25 ft | Adafruit | 1 | ✅ by 2026-12-09, Adafruit 2517 |
 | 13669 | 14 | B17 | Shielded cable, Belden 9534 | ShowMeCables | 3 ft | ✅ by 2026-12-03, 3 ft, cut 2026-11-25 |
 | 13669 | 15 | B22 | Graphite rod, 10 × 100 mm | ChemicalStore | 2 | |
-| 13669 | 16 | B10 | O1 drill rod, 3 mm × 3 ft | McMaster-Carr | 1 | not in the photos, though the screws and the PTFE rod from the same vendor came. Ben, was it in the box? |
+| 13669 | 16 | B10 | O1 drill rod, 3 mm × 3 ft | McMaster-Carr | 1 | ✅ by 2026-12-11, 88625K62, "Tight-Tolerance Oil-Hardening O1 Tool Steel Rod, 3 mm Diameter, 3 Feet Long", line 2 of McMaster's order |
 | 13669 | 17 | B14 | M3 × 8 socket head screws, 18-8 | McMaster-Carr | 1 pack | ✅ by 2026-12-09, 100, labelled M3X8 912-A2 (DIN 912 socket head, A2 is 18-8) |
 | 13669 | 18 | B46 | PTFE rod, 3/4 in | McMaster-Carr | 1 | ✅ by 2026-12-09, 8546K15, 3/4 in × 1 ft |
-| 13669 | 19 | B12 | Brass rod, 1/16 in × 12 in, 3-pack | Ace Hardware | 1 | ✅ by 2026-12-09, K&S 8162, 3 rods |
+| 13669 | 19 | B12 | Brass rod, 1/16 in × 12 in, 3-pack | Ace Hardware | 1 | ✅ by 2026-12-09, K&S 8162, 3 rods. **A second pack of 3 came by 2026-12-11** (Ben), so 6 rods in all; the 14 lid pins, 6 mm each, take about 90 mm of one |
 | 13669 | 20 | B40 | CHEMets sulfide kit K-9510 | AquaPhoenix Scientific | 1 | AquaPhoenix's shipping is high (Ben, 2026-12-05): the kit ships as hazmat. Selectum's K-9510 is the same kit, $108.93 with free shipping, if Selectum will ship it (log, 2026-12-05) |
-| 13688 | 21 | B08 | Magnets, 4 × 2 mm N52, 250 | totalElement | 1 | not in the photos. Here too if the H2D print's 20 magnets came from it: Ben, please confirm |
-| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | ✅ by 2026-12-09. **The bent one, with the wrong legs:** labelled LF-2-22-BENT, 2 mm OD, 22 mm barrel. Tip leg 9 mm, wire leg 16 mm (Ben); we asked for 17.0 ± 0.5 and 6. **It fits no cap: ask the vendor** (below, and log, 2026-12-09, later) |
+| 13688 | 21 | B08 | Magnets, 4 × 2 mm N52, 250 | totalElement | 1 | ✅ (Ben, 2026-12-11): the magnets for the printed parts |
+| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | ✅ by 2026-12-09. **The bent one, with the wrong legs:** labelled LF-2-22-BENT, 2 mm OD, 22 mm barrel. Tip leg 9 mm, wire leg 16 mm (Ben); we asked for 17.0 ± 0.5 and 6. **It fits no cap: ask the vendor** (below, and log, 2026-12-09, later). **Innovative Instruments shipped a replacement on 2026-12-10** (Ben, [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7599997557)): measure it when it comes |
 | ? | | B36 | 0.5 mL Safe-Lock tubes, colorless, 500 | ? | 1 | ✅ by 2026-12-09, Eppendorf 022363611 ("natural"), lot P227810L, use by 2034-06-28. It was under "Not ordered yet" here: Ben, which order was it on? |
+| ? | | B39 | Sodium sulfide nonahydrate, ACS ≥ 98.0 %, 100 g | Sigma-Aldrich | 1 | ✅ by 2026-12-11, 208043-100G, lot MKCZ7109: sulfide, as ordered (Ben's list says "sulfites"). **Its label says store at 2–8 °C,** and that it is sensitive to light and moisture: keep it in a fridge, away from acids (log, 2026-12-11). Ben, which order was it on? |
+| ? | | B30 | DIAMAT 1 µm diamond suspension, water based | PACE Technologies | 1 | ✅ by 2026-12-11, lot G120726, with a spray trigger. Its part number and size are on the side the photo doesn't show (the BOM's WMA-1001 is 250 mL). Ben, which order was it on? |
 
 **B19 is the bent one.** Its bag is labelled *LF-2-22-BENT, 2 mm OD, 22 mm Barrel*
 ([photo](build-photos/2026-12-09-b19-reference.jpg)), and the electrode in it is bent 90° with a bare
@@ -90,6 +95,9 @@ edge (Ben). In the bent cap, the tip would sit 11 mm above the metal, 5.8 mm abo
 tip at 3.0 mm, the leg would run through the carrier's plug and 2.5 mm out of the cap's side
 ([`copper/cad/README.md`](copper/cad/README.md#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)).
 **So ask Innovative Instruments for one made to the drawing** (log, 2026-12-09, later, has a message to send).
+Ben did, and **Innovative Instruments shipped a replacement on 2026-12-10**
+([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7599997557)). Measure it when it comes, before printing a cap for it: the straight
+15.5 mm barrel fits the caps already printed, and a bent one needs two `electrode_cap_bent90` and the legs above.
 
 **O-rings:** B01–B04 stay with The O-Ring Store's 100-packs. Filters4You's quote for its 10-packs
 came to $157 on 2026-11-13, not the $23.96 its pages list.
@@ -101,9 +109,7 @@ came to $157 on 2026-11-13, not the $23.96 its pages list.
 | B45 | C95800 bar | A quote, with the mill cert |
 | B43, B44 | C71500 and C70600 bars | Ben's question: does the lab already have Cu–Ni stock? |
 | B41 | Trace-metal nitric acid, 500 mL | **From BYU Chem Stores**, $119.66 (Ben, 2026-11-16), against $193 shipped as hazmat |
-| B39 | Sodium sulfide nonahydrate | **Sigma's 100 g, $78.10.** Chem Stores' 500 g is $102.82, and 100 g is plenty. Not needed until the sulfide nights: the first experiment is in plain seawater |
 | B38 | Substitute ocean water | **Government Scientific (Ricca 8363-1, 4 L, $135) needs an approved account,** which the ME office is setting up, and quotes 2–3 weeks. Thomas Scientific sells the same bottle at $182 with an instant account, and Zoro lists it at $102.99 (log, 2026-12-05). Sterling to choose. Not quoted by Chem Stores |
-| B30 | 1 µm diamond suspension ($35), PACE | Copper's 1 µm step, on the lab's Mark V cloths. **Still needed** (log, 2026-11-17): the lab's 1 µm alumina leaves Al, and its 0.1 µm diamond is too fine to follow the SiC papers. The lab's 0.1 µm diamond is copper's last step now, so the colloidal silica (B32, $29) and the 0.1 µm film (B29, $265) are no longer needed |
 | B34 | Filament | **In use:** the H2D's white Bambu PETG Basic, AMS slot A3 (2026-12-01). The plate takes **372 g** |
 
 **On hand, so not ordered** (Ben, [2026-11-16](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-6930927185)
@@ -155,6 +161,8 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | A lid's magnets after the print, on a steel disc, against a loose magnet from the bag | about the same pull. The PETG bed is 70 °C and the lids' magnets sit 3.6–5.6 mm above it for 10 h; N52 is the most heat-sensitive grade | |
 | A CPG-37 pin (B06) off its tape: does the black sleeve come off? Then its free height above the flange | the bare pin: Ø2.00 flange, 2.20 mm free (datasheet). The cap's Ø2.1 counterbore is for the bare pin, not the Ø2.30 housing the datasheet lists | |
 | B19, the bent reference: the tip leg (under the red cap), tip to the top of the other leg; the other leg, outside of the tip leg to where the wire leaves; the wire's diameter | 17.0 ± 0.5 mm; 6 mm (7 at most, the slot's length); 0.5 mm drawn. If the tip leg is the short one, stop and ask the vendor (log, 2026-12-09) | **tip leg 9 mm, wire leg 16 mm**, each to the other leg's outer edge (Ben, 2026-12-09). Fits no cap: ask the vendor |
+| The replacement B19 (shipped 2026-12-10): straight or bent, then its barrel, or its two legs as in the row above | straight: 15.5 ± 0.5 mm including the top seal, no wider than 2.0 mm anywhere; it fits the caps already printed. Bent: a 17.0 ± 0.5 mm tip leg and a 6 mm wire leg, in two `electrode_cap_bent90` | |
+| The master reference (B20, Ossila C2015B1): its body's diameter and length below the cap, then through the bench cell cover's 6.5 mm hole | Ø6 glass, 72 mm below a 25 mm cap, in Ossila's drawing; slides through and hangs from its cap. Its tube's label says PTFE: if the body is wider than 6.4 mm, drill the hole out | |
 | Carrier into the cap | presses in and stays | |
 | P02 v2: its legs, and a coil wound on the 5.0 mm mandrel slid up between them | all three legs whole and straight to their tips; the coil slides in (Ø5.6 between the legs, coil OD about 5.5), sits level on all three 45° seats when pushed up, and stays there with its lead taut. With the cap assembled, the bottom turn is level with the legs' ends; if it hangs below them, the lead has slipped (build guide §2, step 4, since 2026-12-09) | |
 | Tube fit strip | the 8.2 mm hole holds a real 0.5 mL tube by its rim | |
@@ -223,6 +231,64 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-11: the drill rod, the Ossila reference, the sulfide, the 1 µm diamond and the magnets arrived
+
+Ben [listed](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7635880321)
+what came, with four photos, copied here shrunk to 1600 px with their metadata removed:
+[the 1 µm diamond](build-photos/2026-12-11-diamat-1um.jpg),
+[the Ossila reference](build-photos/2026-12-11-ossila-reference.jpg) (cropped to the bench),
+[the sulfide](build-photos/2026-12-11-sodium-sulfide.jpg) (cropped to the bag) and
+[the drill rod and brass rods](build-photos/2026-12-11-drill-rod-brass-rod.jpg).
+
+| BOM | What came | Against the BOM |
+| --- | --- | --- |
+| B10 | McMaster 88625K62, "Tight-Tolerance Oil-Hardening O1 Tool Steel Rod, 3 mm Diameter, 3 Feet Long", line 2 of McMaster's order | ✅ the BOM's part. It gets cut into 2 mm slugs, two per electrode cap |
+| B12 | a second K&S pack of three brass rods | one 3-pack was ordered, and it came by 2026-12-09. Six rods is plenty: the 14 lid pins, 6 mm each, take about 90 mm of one. Check that the pack says 1/16 in |
+| B20 | Ossila C2015B1, "Ag/AgCl Electrode", in an amber tube labelled "RE" and "PTFE" | ✅ the BOM's part number (below) |
+| B39 | Sigma-Aldrich 208043-100G, sodium sulfide nonahydrate, ACS reagent, ≥ 98.0 %, lot MKCZ7109 | ✅ the BOM's part. Ben's list says "sulfites", but the label says sulfide, which is right. Sodium sulfite is a different salt, and it interferes with the sulfide kit |
+| B30 | PACE Technologies 1 µm diamond (DIAMAT), lot G120726, with a spray trigger | ✅ as far as the photo shows: the part number and size are on the side it doesn't show |
+| B08 | the magnets for the printed parts (Ben) | ✅ ME order 13688 is in |
+
+**That makes 16 of the 22 ordered lines.** Still to come: the four O-ring lines (B01–B04), the graphite
+rods (B22), and the sulfide kit (B40), if its line was placed. B39 and B30 weren't on the order list here,
+nor were the tubes (B36): Ben, which orders were they on? **Not ordered yet:** the alloy bars (B43, B44, and
+B45 by quote), the seawater (B38) and the nitric acid (B41), about $581 plus the C95800 quote (it was $694).
+With B30 in, copper's polish has everything but the alloy.
+
+**The sulfide (B39): keep it in a fridge.**
+- Sigma's label says the "product is sensitive to light and moisture" and to "store at +2°C to +8°C".
+  The protocol hadn't said how to store it; [§9](copper/protocol.md#9-safety) does now.
+- Keep it sealed in its foil bag, in a fridge for chemicals, away from acids: the nitric acid (B41) and
+  the sulfide kit's activator, which is mostly hydrochloric acid. With acid it gives off H₂S.
+- Let the bag warm to room temperature before opening it, so water doesn't condense on the crystals.
+- The label: toxic in contact with skin, causes severe skin burns and eye damage, and the environment
+  symbol. So gloves, eye protection and the fume hood (protocol §9), and its waste goes to chemical
+  waste, not the drain.
+- It isn't needed until the sulfide nights. The first experiment, the calibration, is in plain seawater.
+
+**The Ossila reference (B20): fill it before using it.**
+- **It comes without its KCl.** Ossila's page says it is used with "saturated potassium chloride,
+  typically 3.0-3.5 M to saturated concentration in distilled water (not included)". The BOM has no KCl:
+  Ben, does the lab have some? If not, Chem Stores. 3 M KCl is 22.4 g of KCl made up to 100 mL with DI water.
+- **Use the same fill every time.** The offset logged against the working reference each night depends
+  on it: Ag/AgCl sits about 13 mV higher in 3 M KCl than in saturated KCl.
+- **To fill it,** Ossila says to hold the glass tube, twist the white cap gently and pull it off; the
+  wire comes out with the cap. Fill the tube with a pipette, tap out any bubble over the frit, and put
+  the cap back.
+- **Keep it in the dark, with its frit wet.** Ossila: "AgCl is light sensitive, store it in the dark when
+  it is not in use." Its amber tube with a little 3 M KCl in the bottom does both.
+- **Its tube's label says PTFE, and the BOM says 6 mm glass.** Ossila's page still describes a glass tube
+  under a white cap, so the PTFE is probably the cap. The bench cell cover (P17, on the 2026-12-01 plate)
+  has a 6.5 mm hole for it: check that the body slides through (a new row under
+  [After the print](#after-the-print-build-guidemd-1)).
+
+**B19.** Ben wrote on [2026-12-10](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7599997557)
+that Innovative Instruments has shipped another one. Measure it when it comes, before printing a cap for
+it (a new row under After the print). Ben: is it straight or bent?
+
+**Files:** this entry; the status, the Orders and "Not ordered yet" tables, and two rows under After the
+print; the four photos; and [`copper/protocol.md` §9](copper/protocol.md#9-safety), on storing the sulfide.
 
 ### 2026-12-10: four P02 v2 carriers printed, legs up, with supports
 

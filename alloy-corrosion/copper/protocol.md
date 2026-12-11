@@ -412,7 +412,10 @@ calibration is the first experiment and a result in its own right.
 
 ## 9. Safety
 
-- **Sodium sulfide.** Na₂S·9H₂O is corrosive, and with acid it gives off H₂S. Make the master stock
+- **Sodium sulfide.** Na₂S·9H₂O is corrosive and toxic on the skin, and with acid it gives off H₂S.
+  Store the bottle sealed, in a fridge at 2–8 °C, as Sigma's label says (208043: it is sensitive to light
+  and moisture), away from the nitric acid and the sulfide kit's activator. Let it warm to room
+  temperature before opening it, so water doesn't condense on the crystals. Make the master stock
   from the solid in a fume hood, in deaerated water. A deck stock holds at most 0.2 mg of sulfur
   (10 mg/L in 20 mL). An acidified sulfide tube can give off at most about 1.5 µg of sulfur as H₂S,
   which is trivial. Still, that is why the acid tip never touches a sulfide liquid. Sulfide needs
