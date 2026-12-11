@@ -21,7 +21,10 @@ folder are unchanged, so the simulations and the animation still match them.
 | --- | --- |
 | [`cad_cu_cell.py`](cad_cu_cell.py) | Parametric CadQuery 2.8 model of every part. Writes the STEP and STL files, `assembly.step` and [`cad_parts.json`](cad_parts.json) |
 | [`ref_bent90.py`](ref_bent90.py) → [`ref_bent90.json`](ref_bent90.json) | A bent reference in the cap: the cap with a slot for it (`electrode_cap_bent90`), the electrode (`ag_agcl_ref_bent90`), the checks and `ref-bent90.png` ([below](#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11)) |
+| [`ref_received.py`](ref_received.py) → [`ref_received.json`](ref_received.json) | B19 as it arrived (2026-12-09), in the bent cap and with its tip at 3.0 mm, and what holds the Pt coil on the v2 carrier; the figure `ref-received.png` ([below](#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)) |
+| [`ref_stock_concept.py`](ref_stock_concept.py) → [`ref_stock_concept.json`](ref_stock_concept.json) | A concept: the cap for a stock LF-2, with the steel disc on a platform beside it, under the PAW-V2 mount; the checks and `ref-stock-concept.png` ([below](#a-stock-reference-with-the-disc-on-a-side-platform-concept-2026-11-19)) |
 | [`cad_check.py`](cad_check.py) → [`cad_check.json`](cad_check.json) | O-ring loads, friction, magnet pull, vapour loss, press-on pressure, masses, clearances |
+| [`carrier_check.py`](carrier_check.py) → [`carrier_check.json`](carrier_check.json) | The electrode carrier, v1 against v2: fits, the legs' stiffness, the liquid level and the print; the figure `carrier-v2.png` ([below](#the-electrode-carrier-v2-2026-12-07)) |
 | [`plot_cad_preview.py`](plot_cad_preview.py), [`plot_cad_section.py`](plot_cad_section.py) | The two figures above |
 | `*.step`, `*.stl` | One per part. `*_section.stl` is the same part with the 90° wedge facing −y cut away, for section views |
 | `assembly.step` | The tray with all four stations, S1 with the cap seated |
@@ -98,12 +101,12 @@ hole edge, not a curved face, then sets the area. An FEA of the squeeze would na
 | `face_oring_006` | FKM 75 A, AS568-006 | Drawn squeezed to 1.40 mm, area conserved |
 | `electrode_cap` (recommended) | PETG | Ø25 body; Ø28 flange from z 12 with a 45° underside; disc recess Ø25.4 × 0.5 and rim as on `VialCap16mm.step`. Skirt bore Ø16.24 × 4.3 with a 0.8 mm chamfer. Ø6.0 socket for the carrier. Ø2.05 reference bore and a Ø0.6 coil-lead hole up to the recess floor. Pogo pins at (±11, 0); 0.6 mm wire grooves in the recess floor, under the disc. Two Ø3.05 × 2 mm pockets for steel slugs in the skirt underside, at r 10.3 |
 | `electrode_cap_oring` | PETG | As above, without the steel slugs, plus an internal groove for the AS568-016: Ø19.10 bottom (1.55 mm gland depth, 12.9 % squeeze on Ø16.00), 2.40 mm wide, z 0.9–3.3, 45° roof. 0.3 mm vent through the ceiling into a 1 mm side channel |
-| `electrode_carrier` | PETG | Press-fit plug Ø5.95 × 3.0 with a Ø7.6 flange. A Ø4.0 sleeve guides the reference. Three 0.8 × 0.5 mm legs at r 2.75–3.25 (30°, 150°, 270°) hold the coil, down to 2.2 mm above the metal. Replaceable, so the Pt coil can be cleaned or swapped between alloys (protocol §2) |
+| `electrode_carrier` (v2, 2026-12-07) | PETG | Press-fit plug Ø5.95 × 3.0 with a Ø7.6 flange. A Ø4.0 sleeve guides the reference. Three 50° legs (centred on 60°, 180°, 300°) out to r 3.3 hold the coil inside them, down to 2.2 mm above the metal: r 2.8–3.3 along the coil, a 45° seat over its top turn, r 2.4–3.3 above it, merged into the sleeve over the top 3.2 mm ([below](#the-electrode-carrier-v2-2026-12-07)). Replaceable, so the Pt coil can be cleaned or swapped between alloys (protocol §2) |
 | `steel_disc` | low-carbon steel | Ø25.3 × 1.0 on 0.13 mm 3M 468MP. Its top is the magnet contact, 16.0 mm above the skirt underside |
 | `ag_agcl_ref` | leak-free Ag/AgCl | Ø2.0, tip 3.0 mm above the metal, top 13.6 mm above the skirt underside: **16.6 mm**, the longest that fits under the disc, and what the CAD draws. Being quoted as a 15.5 mm barrel with a bare silver-wire lead, the vendor's only option this short (2026-11-10). Its top then sits 12.5 mm above the skirt underside, about 1.8 mm under the groove floor, so the wire has room to bend into the −x groove ([BOM B19](../../bom/README.md#electrodes)) |
 | `pt_coil` | Pt, 0.25 mm | Five turns at r 2.625, 2.4–4.0 mm above the metal, as in `sim_well.py` |
 | `cap_pogo_pins` | spring pins | Ø1.02 barrel, 1.0 mm stroke out when free; ≤ 0.5 N each at the seated stroke |
-| `coupon_tray` | PETG | 105 × 40 × 21.5 mm, deck x 170–275, y 220–260 (2 mm taller since 2026-11-09, for the 16 mm P75 pins). Four 20.6 mm square pockets, floor at deck z 16.0, corner reliefs, pry slots. A WE spring pin up through each floor. Ø4.0 × 6 holes for M3 heat-set inserts at y ±14. Pad spring pins at (±10, 15). Bus channels 4 × 3 mm in the underside, 5 mm deep under each pad pin, out at the back edge at x 222.5. Two deck-key pockets under the front edge, at (187.5, 225) and (262.5, 225) ([`../../bom/deck-keys.md`](../../bom/deck-keys.md)) |
+| `coupon_tray` | PETG | 105 × 55 × 21.5 mm, deck x 170–275, y 220–275 (2 mm taller since 2026-11-09, for the 16 mm P75 pins; 15 mm deeper since 2026-12-01, for a second pair of deck keys). Four 20.6 mm square pockets, floor at deck z 16.0, corner reliefs, pry slots. A WE spring pin up through each floor. Ø4.0 × 6 holes for M3 heat-set inserts at y ±14. Pad spring pins at (±10, 15). Bus channels 4 × 3 mm in the underside, 5 mm deep under each pad pin, out at the back edge at x 222.5. Two deck-key pockets under the front edge, at (187.5, 225) and (262.5, 225) ([`../../bom/deck-keys.md`](../../bom/deck-keys.md)) |
 | `ptfe_blank` | PTFE | Ø20 × 6 disc for S4 |
 | `shim_1mm`, `shim_3mm` | PETG | Under thinner pieces, so the face stays at deck z 22 |
 
@@ -144,16 +147,104 @@ reference tip sits 3.0 mm above the metal. The cap weighs 13.5 g: 8.5 g of PETG 
   The boss's outside is the cap's guide: no seam on it.
 - **Cap: skirt down on the bed.** The ceiling bridges 16 mm. Press the two steel slugs (3 mm
   drill rod cut to 2 mm) into the skirt underside with a drop of cyanoacrylate.
-- **Carrier: flange down.** Its legs print upright.
+- **Carrier: turned over, plug on the bed** (the plates' "flange down"), so its legs print upright. Use v2 ([below](#the-electrode-carrier-v2-2026-12-07)); the printer has trouble with v1's thin legs.
 - **Post-process:** ream the reference bore to 2.05 mm. Drill the 0.3 mm vent (O-ring cap only).
   Melt in the M3 inserts. Set the brass eyelets and lay the copper-foil pads over them.
-- **Assemble the cap:** wind five turns of 0.25 mm Pt on a 5.0 mm mandrel and tie it to the
-  carrier's legs. Take the lead up through the carrier's 0.6 mm hole. Press in the carrier. Push
+- **Assemble the cap:** wind exactly five turns of 0.25 mm Pt on a 5.0 mm mandrel, with the lead leaving the
+  top turn straight up, then bring the bottom end up the outside of the coil and twist it round the lead
+  just above the top turn ([below](#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)).
+  Slide the coil up between the carrier's legs, the lead through the carrier's 0.6 mm
+  hole. Push the coil up level onto the three seats and draw the lead taut. Press in the carrier, pull the
+  lead taut through the cap and bend it into the +x groove at once. Push
   in the reference to its 3.0 mm protrusion and seal its top with a dab of silicone. Solder the
   reference and coil leads to the pins' tops, routed in the floor grooves. Glue the steel disc
   on last.
 - **Load a station:** piece face up in the pocket (shims under thin pieces), O-ring in the lid's
   counterbore, lid on, two M3 screws.
+
+## The electrode carrier, v2 (2026-12-07)
+
+Ben reported on [PR 264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498039895)
+that the printer had trouble with the carrier's legs: too long and thin. v1's legs
+(`electrode_carrier_v1()`) were 0.5 × 0.8 mm posts standing 7.5 mm free of everything but the
+flange. [`carrier_check.py`](carrier_check.py) compares them with v2 and draws the figure.
+
+![v1 and v2, and a cut through one leg of each with the cap seated](carrier-v2.png)
+
+- **The same interfaces:** the plug, flange, sleeve, reference bore and lead hole, the coil where
+  `sim_well.py` has it, and the legs' bottom at 2.2 mm above the metal, 0.2 mm over the v2 lid's ledge.
+- **Each leg is a 50° arc** out to r 3.3, 0.7 mm inside the bore (v1: 0.75). It is 0.5 mm thick along
+  the coil (1.8 mm), 0.9 mm above it (2.1 mm), and merged into the sleeve over the top 3.2 mm.
+- **A 45° seat** over the coil holds its top turn 4.0 mm above the metal, as drawn, and centres it.
+  Push the coil up level onto them and draw its lead taut; it isn't tied on any more. The lead pulls
+  at +x only, so a coil loose between the legs (0.05 mm a side) could tilt up to about 3° and drop
+  about 0.25 mm at −x; it still can't reach the metal. *Corrected 2026-12-09:* tying its tail to the −x
+  leg, suggested here before, can't be done: a 0.25 mm wire can't pass inside a leg (0.05 mm) or under
+  one (0.2 mm above the lid's ledge). The twist [below](#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)
+  does the job instead.
+- **The legs are centred on 60°, 180° and 300°,** so the lead at +x runs up the middle of a 70° gap.
+- **Stiffness:** one leg as a cantilever from the flange, 0.1 N at its tip, PETG at 2 GPa: 0.84 mm (v1)
+  against 0.012 mm (v2) toward the axis, 0.33 against 0.0014 mm sideways.
+- **Fits:** no overlap with the cap, the bent-reference cap, the v2 lid, the coil or the reference. No new
+  overhang in the print. The coil has 0.05 mm of clearance along the legs.
+- **The liquid:** with the cap seated on 150 µL, the top of the liquid rises from 4.94 to 5.18 mm above the
+  metal, and the PETG under it from 3.3 to 14.6 mm³. The simulations never drew the legs, and v2's extra
+  plastic is outside and above the coil, out of the path from the coil to the throat.
+- **Print it** from [`../../bom/h2d/carrier-v2/`](../../bom/h2d/carrier-v2/): four on the H2D's left nozzle, no
+  supports, 25 min with the 0.4 mm nozzle or 37 min with the 0.2 mm.
+
+## The reference as it arrived, and what holds the coil (2026-12-09)
+
+B19 arrived on 2026-12-09, labelled *LF-2-22-BENT, 2 mm OD, 22 mm Barrel*. Ben
+[measured](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7567320663) its legs,
+each from its end to the outer edge of the other leg: **the wire leg is 16 mm and the tip leg 9 mm.**
+We asked for a 17.0 ± 0.5 mm tip leg and a 6 mm wire leg ([below](#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11)),
+so the legs are about the other way round. [`ref_received.py`](ref_received.py) puts it in the cap with
+`ref_bent90.py`'s own geometry and writes [`ref_received.json`](ref_received.json) and the figure.
+
+![B19 as it arrived, in the bent cap (A) and with its tip at 3.0 mm (B); the coil on the v2 carrier (C)](ref-received.png)
+
+**It fits no cap.**
+- **In the bent cap (A),** its leg sits on the slot's floor, which puts the tip **11 mm above the metal,
+  5.8 mm above the liquid's top** (5.18 mm with the cap seated on 150 µL). The 16 mm leg also runs
+  past the 7 mm slot, through the cap and 1.0 mm past the flange, 2–4 mm under the magnet face, in the
+  capper's IR band.
+- **With its tip 3.0 mm above the metal (B),** the leg lies at C z 4.0–6.0, right on the lid's boss top. It
+  runs through the carrier's plug (6.7 mm³ of overlap) and the cap (27 mm³), through the −x spring pin
+  along −x, and ends 15 mm from the axis, **2.5 mm outside the cap's Ø25 body.** Turned to −y it misses
+  the pin, but not the rest.
+- **The highest the tip can be with the leg clear of the carrier's plug** (C z 7.3) is 6.3 mm above the
+  metal, still 1.1 mm above the liquid, with no plastic at all between the leg and the plug.
+- **The bent cap takes a tip leg of 16.5–17.5 mm** for a tip 2.5–3.5 mm above the metal, as asked for.
+
+**A cap could be drawn around it, but not a good one.** It would need a slot through the carrier's plug,
+a tunnel through the cap just above the boss, which opens the well's headspace past the skirt's
+labyrinth and would have to be sealed with silicone, a lobe on the cap over the 2.5 mm that sticks out,
+and the silver wire led back in to the −x pin. That's a new cap and carrier for one electrode. So the
+first step is to ask the vendor for one made to the drawing, or the straight 15.5 mm barrel, which the
+printed caps already take ([`../../build-log.md`](../../build-log.md), 2026-12-09).
+
+**What holds the Pt coil on the v2 carrier (C).** Ben asked the same day: the coil is wound and sits
+inside the legs, so what keeps it there?
+- **Up:** the three 45° seats, on the top turn.
+- **Sideways:** the legs, 0.05 mm a side.
+- **Down: only the lead.** It is pulled taut through the carrier's and the cap's 0.6 mm holes and
+  soldered at the recess floor, so the coil hangs from it, pressed up onto the seats. Nothing is under
+  the coil.
+- **That is enough in use.** The five turns weigh 0.087 g (0.85 mN), and the liquid pulls a few mN as
+  the coil leaves a well. As a spring (G 61 GPa, mean Ø5.25, five turns), a coil hanging from its lead
+  alone gives 0.024 mm per mN.
+- **The risks are a slack lead and a knock.** The coil is a loose slide between the legs and only
+  2.3 mm above the metal, so if the lead is soldered slack the coil slides down to it. Annealed Pt is
+  soft, so a knock can stretch it.
+- **No room to tie it to a leg:** a 0.25 mm tail can't pass inside a leg (0.05 mm) or under one (0.2 mm
+  to the v2 lid's ledge). v1's coil was tied on; v2's can't be.
+- **So, with the v2 carrier as printed:** wind exactly five turns, bring the bottom end up the outside of
+  the coil beside the lead, and twist it two or three times round the lead just above the top turn. The
+  coil can't stretch then. The lead and the twist share the 70° gap at +x, 1.3 mm clear each side. Bend
+  the lead flat into the +x groove as soon as it is through the cap, so it holds before it is soldered,
+  and check the bottom turn is level with the legs' ends (0.075 mm above them)
+  ([`../../build-guide.md`](../../build-guide.md) §2, step 4).
 
 ## A bent reference (the vendor's LF-2-Bent90), checked 2026-11-11
 
@@ -191,6 +282,53 @@ reference pin's side. It writes [`ref_bent90.json`](ref_bent90.json) and the fig
     glue area.
 - **Not changed:** `electrode_cap.step`, the plates, the BOM and the build guide still assume
   the straight 15.5 mm barrel. Switch them once the vendor confirms a bent one.
+
+## A stock reference with the disc on a side platform (concept, 2026-11-19)
+
+Ben asked ([PR 264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7023569457)) whether the cap could take a standard-length reference if the steel
+disc moved to a platform beside the cap, so the electrode could stand out of the top.
+[`ref_stock_concept.py`](ref_stock_concept.py) draws that cap around the vendor's stock LF-2 and
+puts it under the PAW-V2 mount from the mount's STEP file. It writes
+[`ref_stock_concept.json`](ref_stock_concept.json) and the figure below. It's a concept for the
+decision, not a part to print.
+
+![The concept cap carried by the capper, and cut through both axes with the magnet on its disc](ref-stock-concept.png)
+
+- **It clears the capper.** The cap's axis is 24 mm from the magnet's.
+  - The electrode stands beside the mount, 6.6 mm from it at the strain relief and 8.5 mm at the
+    barrel.
+  - The platform is a vial cap's top: Ø28 mm, with the same disc recess and the disc's top at the
+    same height as now. So every carried height stays the same, and the IR beam sees the
+    platform as it sees a vial cap.
+  - Where the cap body passes under the mount's open end, it is cut down to 1.5 mm below it.
+  - No part overlaps another (`interference_mm3`, all 0).
+- **What it costs in the design:**
+  - **Height.** The stock LF-2 is 63 mm long. With its tip 3.0 mm above the metal, it stands
+    44 mm above the magnet face. Its pin ends 1.5 mm above the top of the mount, or 4.5 mm with a
+    socket on it. Nothing on the head may sit over the cap within about 50 mm of the magnet face.
+    That needs checking on the real head, because the STEP file has only the mount.
+  - **Footprint.** The cap grows from Ø28 to 28 × 52 mm. The reference has to stand on a side of
+    the mount with nothing on it, which the animation puts at the front. The platform then points
+    back. At the stations it reaches deck y 278, 18 mm past the tray's back edge, 8.4 mm above the
+    lid. The cup block and the deck's back edge need checking, and every cap position needs
+    teaching again with the 24 mm offset.
+  - **An off-axis lift.** The 2.44 N the magnet lifts acts 24 mm from the magnet's axis, a 59 N·mm
+    moment that tries to peel the disc off. Measure the pick-off on the bench before anything else.
+  - **A jumper.** The gold pin needs a 1 mm socket and a lead back down to the cap's −x spring pin.
+    The custom electrode's silver wire solders straight to the pin.
+  - **Mass.** About 12.9 g of PETG instead of 8.5 g.
+  - **One gain.** The platform fixes the cap's orientation on the magnet, so the cap can't be set
+    down at 180° with RE and CE swapped.
+- **It saves no money.** The vendor quoted $235 plus $15 shipping for the custom electrode, with no
+  charge for the custom length (Ben, 2026-11-19). A stock LF-2 costs the same, and Warner sells the
+  same 2 × 65 mm electrode for $261. The cheaper stock 2 mm references are WPI's Dri-Refs ($158, or
+  $219 for the leak-free SDR2). WPI's manuals say they are "not intended for long-term measurements
+  beyond a few minutes", are meant for 100–200 mM KCl, and can be ruined by 15 min in air
+  ([Dri-Ref](https://cdn.shopify.com/s/files/1/0662/7993/1994/files/DriRef_IM.pdf),
+  [SDR2](https://cdn.shopify.com/s/files/1/0662/7993/1994/files/SDR2_IM.pdf)). A spot keeps the
+  reference in seawater for about an hour.
+- **So keep `electrode_cap` and order the custom 15.5 mm one.** Build this concept only if the
+  custom electrode can't be had, or to use a stock LF-2 as a spare.
 
 ## Still needs a bench test
 

@@ -1098,8 +1098,8 @@
    "other": "capper",
    "carriage_z": 95.0,
    "gantry_xy": [
-    280.0,
-    49.0
+    282.5,
+    34.0
    ],
    "problems": []
   }

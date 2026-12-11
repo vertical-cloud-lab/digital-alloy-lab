@@ -1,0 +1,220 @@
+{
+ "made_by": "make_h2d_carrier.py --supports --legs-down 2",
+ "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7600772679",
+ "part": "P02 electrode carrier v2, ../../copper/cad/electrode_carrier.stl, turned over (plug on the bed); the last 2 as drawn instead (legs on the bed, plug up)",
+ "pieces": 4,
+ "min_gap_mm": 12.4,
+ "infill": "100%",
+ "supports": {
+  "enable_support": "1",
+  "support_type": "tree(auto)",
+  "support_threshold_angle": "30",
+  "support_on_build_plate_only": "0",
+  "support_top_z_distance": "0.2",
+  "support_bottom_z_distance": "0.2"
+ },
+ "placements": [
+  {
+   "name": "P02_carrier_1",
+   "centre_xy": [
+    160,
+    150
+   ],
+   "orientation": "turned over"
+  },
+  {
+   "name": "P02_carrier_2",
+   "centre_xy": [
+    180,
+    150
+   ],
+   "orientation": "turned over"
+  },
+  {
+   "name": "P02_carrier_legs_down_1",
+   "centre_xy": [
+    160,
+    170
+   ],
+   "orientation": "legs down"
+  },
+  {
+   "name": "P02_carrier_legs_down_2",
+   "centre_xy": [
+    180,
+    170
+   ],
+   "orientation": "legs down"
+  }
+ ],
+ "slices": {
+  "0.2": {
+   "file": "h2d-carrier-v2-supports-2-legs-down-0.2.gcode.3mf",
+   "project": "h2d-carrier-v2-supports-2-legs-down-0.2.3mf",
+   "machine": "Bambu Lab H2D 0.2 nozzle",
+   "process": "0.10mm Standard @BBL H2D 0.2 nozzle",
+   "filament": "Bambu PETG Basic @BBL H2D 0.2 nozzle",
+   "slicer_version": "02.09.01.70",
+   "time_min": 45.1,
+   "filament_g": 1.28,
+   "nozzle": "left",
+   "nozzle_mm": [
+    0.2,
+    0.2
+   ],
+   "layer_height_mm": 0.1,
+   "line_width_mm": {
+    "outer_wall_line_width": "0.22",
+    "inner_wall_line_width": "0.22"
+   },
+   "slow_down_min_layer_time_s": [
+    "12"
+   ],
+   "support": {
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2"
+   },
+   "bed": "Textured PEI Plate",
+   "nozzle_temp_C": 250,
+   "bed_temp_C": 70,
+   "legs": {
+    "P02_carrier_1": {
+     "orientation": "turned over",
+     "legs_top_z": {
+      "60": 11.1,
+      "180": 11.1,
+      "300": 11.1
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 12.98,
+      "above the coil, 0.9 mm": 11.81,
+      "the seat": 10.24,
+      "along the coil, 0.5 mm": 7.65
+     }
+    },
+    "P02_carrier_2": {
+     "orientation": "turned over",
+     "legs_top_z": {
+      "60": 11.1,
+      "180": 11.1,
+      "300": 11.1
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 12.98,
+      "above the coil, 0.9 mm": 11.81,
+      "the seat": 10.24,
+      "along the coil, 0.5 mm": 7.65
+     }
+    },
+    "P02_carrier_legs_down_1": {
+     "orientation": "legs down",
+     "legs_bottom_z": {
+      "60": 0.1,
+      "180": 0.1,
+      "300": 0.1
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "along the coil, 0.5 mm": 7.52,
+      "the seat": 9.22,
+      "above the coil, 0.9 mm": 11.81,
+      "merged into the sleeve": 13.12
+     }
+    },
+    "P02_carrier_legs_down_2": {
+     "orientation": "legs down",
+     "legs_bottom_z": {
+      "60": 0.1,
+      "180": 0.1,
+      "300": 0.1
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "along the coil, 0.5 mm": 7.52,
+      "the seat": 9.22,
+      "above the coil, 0.9 mm": 11.81,
+      "merged into the sleeve": 13.12
+     }
+    },
+    "plate_layer_time_s_in_the_free_legs": [
+     11.6,
+     12.3
+    ]
+   },
+   "supports": {
+    "features": [
+     "Support",
+     "Support interface"
+    ],
+    "P02_carrier_1": {
+     "toolpath_m": 2.454,
+     "z_mm": [
+      0.1,
+      2.8
+     ],
+     "radius_mm": [
+      3.3,
+      7.78
+     ],
+     "plan_area_mm2": 79.6,
+     "layers": 28
+    },
+    "P02_carrier_2": {
+     "toolpath_m": 2.454,
+     "z_mm": [
+      0.1,
+      2.8
+     ],
+     "radius_mm": [
+      3.3,
+      7.78
+     ],
+     "plan_area_mm2": 79.6,
+     "layers": 28
+    },
+    "P02_carrier_legs_down_1": {
+     "toolpath_m": 6.179,
+     "z_mm": [
+      0.1,
+      7.3
+     ],
+     "radius_mm": [
+      0.09,
+      9.64
+     ],
+     "plan_area_mm2": 145.6,
+     "layers": 73,
+     "inside_the_legs": {
+      "toolpath_m": 0.619,
+      "z_mm": [
+       0.1,
+       4.1
+      ]
+     }
+    },
+    "P02_carrier_legs_down_2": {
+     "toolpath_m": 6.179,
+     "z_mm": [
+      0.1,
+      7.3
+     ],
+     "radius_mm": [
+      0.09,
+      9.64
+     ],
+     "plan_area_mm2": 145.6,
+     "layers": 73,
+     "inside_the_legs": {
+      "toolpath_m": 0.619,
+      "z_mm": [
+       0.1,
+       4.1
+      ]
+     }
+    }
+   }
+  }
+ }
+}

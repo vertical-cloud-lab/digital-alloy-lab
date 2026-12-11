@@ -12,19 +12,25 @@ you would build, with the latest decision in each place:
 - [`copper/protocol.md`](copper/protocol.md) §2 (18 Oct): the copper deck.
 - [`cubxl-setup.md`](cubxl-setup.md) (17 Oct): the first deck, head and wiring plan.
 
-**Nothing here has been printed, bought or tested.** Every position is a proposal in the CubOS
+**Nothing here has been printed or tested yet.** Parts were ordered in November; record what
+arrives, prints, fits and fails in [`build-log.md`](build-log.md). Every position is a proposal in the CubOS
 deck frame of Ben's 2026-10-02 calibration (mm; origin front-left-bottom, +y away from the
 operator, +z up), to be re-jogged.
 
-**With four stir modules on the deck** (2026-11-06), follow [`stirrers/BUILD.md`](stirrers/BUILD.md),
-and order from [`stirrers/BOM.md`](stirrers/BOM.md). That deck moves tip rack 2 next to rack 1, puts
-the stirred stocks in a column at x ≈ 76, and keeps only DI water and acid in the 9-position holder.
-It changes §4's table, and adds a staging move to every protocol.
+**With four stir modules on the deck** (2026-11-06; under the deck since 2026-12-01), follow
+[`stirrers/BUILD.md`](stirrers/BUILD.md), and order from [`stirrers/BOM.md`](stirrers/BOM.md). That
+deck moves tip rack 2 next to rack 1, puts the stirred stocks in a column at x 75 (y 22.5–157.5,
+on byu-vcl#348's under-deck modules), and keeps only DI water and acid in the 9-position holder. It
+changes §4's table. The staging move the old on-deck modules needed before every draw can go once a
+jog confirms the tip clears the lower vials ([`stirrers/README.md`](stirrers/README.md)).
 
 **Deck keys** (2026-11-09): every printed deck part now has press-fit key pockets underneath, and
 keys that drop into the PandaDeck's slots, as on the stir modules. Making room for them made the tray
-2 mm taller (coupon face at z 22) and moved the tube rack's rows 8 mm back. See
-[`bom/deck-keys.md`](bom/deck-keys.md), and §4 below.
+2 mm taller (coupon face at z 22) and moved the tube rack's rows 8 mm back. **Since 2026-11-30 the
+keys are byu-vcl's clip-in key** (byu-vcl#354): a 10.4 mm pill that fits the slot, latch arms that
+clip under the deck, and the same 0.05 mm press into the part. **Since 2026-12-01 the tray and the
+cup block reach back to y 275 for four keys each, and the tip waste cup is centred on its key,** at
+(387.5, 135). See [`bom/deck-keys.md`](bom/deck-keys.md), and §4 below.
 
 **Which deck.** On 22 October Sterling put copper corrosion first for the CubXL
 ([byu-vcl#298](https://github.com/vertical-cloud-lab/byu-vcl/issues/298#issuecomment-6352253304)),
@@ -43,20 +49,21 @@ in the stocks, the cups in use, station S4 and the tip waste.
 | Brass eyelets | 6 mm pins cut from 1/16 in brass rod (B12) | No 1.6 mm eyelet or rivet long enough for a 6 mm lid turned up |
 | Area from the O-ring's ID, 0.0661 cm² | Each spot's wetted area, measured from its attack ring | The squeezed ring wets 0.101–0.126 cm² |
 | Tray 19.5 mm tall, coupon face at deck z 20; then "give it 2 mm feet" | Tray 21.5 mm tall, coupon face at z 22, flat underside (2026-11-09) | The P75 pins are 16 mm long, so their tails ended 1 mm below the old tray. Feet would have lifted its key pockets off the keys |
-| Tape the parts down; pins or pill mounts later | Deck keys in every deck part, plus thin tape under the tray and the cup block | The keys put a part back in the same place. They don't hold it down, and the electrode cap's magnets pull on those two ([`bom/deck-keys.md`](bom/deck-keys.md)) |
+| Tape the parts down; pins or pill mounts later | Clip-in deck keys in every deck part (2026-11-30), plus thin tape under the tray and the cup block until bench test 1 shows the keys hold them | The keys put a part back in the same place, and now clip under the deck. The electrode cap's magnets pull on those two parts, and only each key's 2 mm nub holds the part to the key ([`bom/deck-keys.md`](bom/deck-keys.md#holding-the-tray-and-the-cup-block-down)) |
 | Tube rack at y 20–54, tubes at y 28 and 46 | y 28–62, tubes at y 36 and 54 | The slot row at y 45 ran under the back row's tube tips |
 | A 16.6 mm reference with a contact on top, soldered to the wire-wrap at the cap's axis | A 15.5 mm barrel with a bare silver-wire lead, joined to the −x pin's wire-wrap at the mouth of that pin's hole (2026-11-10) | The vendor makes one this short only with a silver-wire connector, without the strain relief and pin, which add 20 mm. The shorter barrel leaves about 1.8 mm of straight wire before the bend into the groove, not 0.7 mm |
 
 ## 1. Print
 
-**On the A1 mini in PLA:** [`bom/a1-mini/`](bom/a1-mini/README.md) has every part below on four
-sliced plates, plus an optional fifth, with the magnet pauses set. Its README says what changes
-with PLA (2026-11-06).
+**On the A1 mini in PETG:** [`bom/a1-mini/`](bom/a1-mini/README.md) has every part below but the deck
+keys on four sliced plates, plus an optional fifth, with the magnet pauses set (2026-11-06; in PETG,
+with the current deck parts, since 2026-12-01).
 
-**On the H2D in PLA, all at once:** [`bom/h2d/`](bom/h2d/README.md) has every part the lab doesn't
-already have (no vial caps, tip rack, vial holder or stirrer prints) on one sliced plate: 28 pieces,
-11.4 h, with both magnet pauses set. Check the fits after it prints (2026-11-06). Since 2026-11-09 the
-plate has the keyed parts and ten deck keys: 38 pieces, 12.3 h, 362 g.
+**On the H2D in PETG, all at once:** [`bom/h2d/`](bom/h2d/README.md) has every part the lab doesn't
+already have (no vial caps, tip rack, vial holder or stirrer prints) on one sliced plate, with both
+magnet pauses set. Check the fits after it prints (2026-11-06). Since 2026-11-30 its keys are the
+clip-in keys, and **since 2026-12-01 it is PETG** (Bambu PETG HF, 70 °C textured PEI), with the
+four-key tray and cup block and 14 keys: 42 pieces, 14.9 h, 381 g. It was PLA.
 
 For every part ([`copper/cad/README.md`](copper/cad/README.md#printing-and-assembly)): PETG for
 anything that touches liquid, 0.12–0.16 mm layers, 100 % infill for the lids and the cap (four
@@ -78,7 +85,7 @@ parts come to about 0.48 kg.
 | ID | Part | Qty | On the bed | Pause for magnets |
 | --- | --- | --- | --- | --- |
 | P01 | Electrode cap | 2 | skirt down | — |
-| P02 | Electrode carrier | 3 | flange down | — |
+| P02 | Electrode carrier, **v2** since 2026-12-07: print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/), four in 25 min (0.4 mm nozzle) or 37 min (0.2 mm) | 3 | flange down (plug on the bed, legs up), no supports | — |
 | P03 | Well lid v2, AS568-006 | 5 | bottom face down; no seam on the boss, which guides the cap | at z 5.6: two 4 × 2 mm magnets, same pole up |
 | P06 | Coupon tray | 1 | the pocket floors must come out flat: they set the coupon face at deck z 22 | — |
 | P07 | Shims, 1 and 3 mm | 4 + 4 | | — |
@@ -89,7 +96,7 @@ parts come to about 0.48 kg.
 | P14 | 9-position 20 mL holder (PANDA-BEAR's file) | 1 | only if the deck has no full holder yet | — |
 | P04, P05 | Well lids v2, AS568-008 and -010 | 1 each | as P03 | as P03 |
 | P15–P17 | Bench cell body, clamp and cover | 1 each | body floor down; leak-test it with DI water overnight | — |
-| P19 | Deck keys, 0.05 mm press (plus one 0.10 and one 0.15 to test the fit) | 7 (9 with P11) | pill down, nub up, solid | — |
+| P19 | Deck keys, clip-in, 0.05 mm press (plus two line to line, in case a pocket prints tight) | 11 (13 with P11) | latch end down, nub up, 3 walls, 20 % infill | — |
 
 P04 and P05 are the copper calibration's larger wells, run on the CubXL. P15–P17 are the 1 cm²
 bench cell they are compared with
@@ -102,7 +109,8 @@ bench cell they are compared with
 From [`copper/cad/README.md`](copper/cad/README.md#printing-and-assembly), with the BOM's
 substitutions:
 
-1. **Open the reference bore** to 2.05 mm by hand, with a #46 drill (2.06 mm, B47) in a pin vise.
+1. **Open the reference bore** to 2.05 mm by hand, with a #46 drill (2.06 mm, B47; BYU's
+   Prototyping lab has one) in a pin vise.
 2. **Open the two 1.0 mm pin holes from below for the CPG-37 pins** (B06): a Ø2.1 counterbore
    1.57 mm deep for the flange and barrel, then Ø1.6 × 1.1 mm for the tail. Leave the 1.0 mm hole
    above it for the wire. *Corrected 2026-11-09:* this step used to say "open the bottom 2.2 mm to 1.3 mm".
@@ -113,10 +121,47 @@ substitutions:
 3. **Press two steel slugs** into the pockets in the skirt's underside, with a drop of
    cyanoacrylate: 3 mm drill rod (B10) cut to 2 mm, or any 3 mm steel pin. The lid's magnets
    pull on them to hold the cap down.
-4. **Wind the counter:** five turns of 0.25 mm Pt wire (B21) on a 5.0 mm mandrel. Tie the coil to
-   the carrier's three legs and take its lead up through the carrier's 0.6 mm hole. Press the
-   carrier into the cap.
-5. **Fit the reference:** push the leak-free 2 mm Ag/AgCl (B19) in from the top, tip first, until
+4. **Wind the counter:** five turns of 0.25 mm Pt wire (B21) on a 5.0 mm mandrel, spaced about
+   0.4 mm apart, with the lead leaving the top turn straight up.
+   - **Anneal the wire before winding it.** Advent's wire is hard temper (its label says so,
+     2026-12-03), and hard wire springs open off the mandrel. Draw the length to be wound slowly
+     through the blue part of a clean gas flame until it glows red, holding it by a cool end,
+     and let it cool in air.
+   - **Make it exactly five turns,** so the bottom end finishes under the lead, and leave about
+     10 mm on that end. Bend it up the outside of the coil beside the lead, and twist it two or three
+     times round the lead just above the top turn. Trim it. The coil is then a closed cage that
+     can't stretch down toward the metal. The twist is Pt too, so it's just a little more counter.
+   - **Slide the coil off the mandrel and up between the carrier's three legs,** threading the lead
+     up through the carrier's 0.6 mm hole at +x. The lead and the twist run up the 70° gap between
+     two legs, which leaves 1.3 mm each side. Push the coil up evenly until its top turn sits level
+     on all three 45° seats, and draw the lead taut: that puts the coil 2.4–4.0 mm above the metal,
+     centred.
+   - **Press the carrier into the cap** with the lead through the cap's own 0.6 mm hole. Pull the
+     lead taut, and **at once bend it flat into the +x groove** at the top of the hole. That bend
+     holds the coil up until it is soldered in step 6.
+   - **Check, all the way round, that the coil's bottom turn is level with the ends of the legs**
+     (0.075 mm above them). The lead pulls at +x only, so look at −x too. If the coil hangs below the
+     legs, the lead has slipped: pull it taut again. If only the −x side hangs, push it back up onto
+     its seat.
+
+   **What holds the coil.** The seats stop it going up, and the legs stop it moving sideways
+   (0.05 mm a side). **Only the lead stops it sliding down,** once it is taut and soldered, because
+   nothing is under the coil. That is enough in use: the turns weigh 0.09 g, the liquid pulls a few
+   mN as the coil leaves a well, and a coil hanging from a taut lead gives about 0.02 mm per mN. The
+   risks are a slack lead and a knock, since the coil is only 2.3 mm above the metal; the twist, the
+   bend and the check above cover them. *Corrected 2026-12-09* (Ben on #264): this step used to say
+   to tie the coil's bottom tail to the −x leg if it wouldn't stay level. That can't be done on v2:
+   a 0.25 mm wire can't pass inside a leg (0.05 mm) or under one (0.2 mm above the lid's ledge)
+   ([`copper/cad/README.md`](copper/cad/README.md#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)).
+   *Changed 2026-12-07:* this is the v2 carrier, whose legs are 50° arcs with a seat for the coil
+   ([`copper/cad/README.md`](copper/cad/README.md#the-electrode-carrier-v2-2026-12-07)). The printer
+   had trouble with v1's 0.5 × 0.8 mm legs, and its coil had to be tied on.
+5. **Hold this step: the B19 that arrived on 2026-12-09 fits no cap.** It is bent, with a 9 mm tip
+   leg and a 16 mm wire leg, where we asked for 17 and 6 mm, so its tip would sit above the liquid
+   ([`build-log.md`](build-log.md), 2026-12-09). The step below is for the straight barrel, which the
+   printed caps take; the bent cap's steps are in
+   [`copper/cad/README.md`](copper/cad/README.md#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11).
+   **Fit the reference:** push the leak-free 2 mm Ag/AgCl (B19) in from the top, tip first, until
    it stands 3.0 mm below the skirt, which puts its tip 3.0 mm above the metal. Its bare silver
    wire stands up out of the bore. Bend it 90° where it reaches the groove's floor, about 2 mm
    above the barrel, and lay it along the −x groove to the −x pin's hole. Seal the barrel's top
@@ -137,8 +182,10 @@ substitutions:
    *Changed 2026-11-10:* these two steps used to solder the wire-wrap to a contact on the
    reference's top. The vendor makes a reference this short only with a bare silver-wire lead
    and no pin ([BOM B19](bom/README.md#electrodes)).
-7. **Glue the steel disc on last** (1 in × 1 mm, self-adhesive, B09). It is what the
-   electromagnet lifts.
+7. **Glue the steel disc on last** (B09: one of the capper's 1 in discs, which fit the same
+   Ø25.4 × 0.5 mm recess as the vial caps). It is what the electromagnet lifts. Measure its
+   thickness first. The lift numbers assume 1.0 mm, and a 0.5 mm disc still lifts the cap with a
+   margin of 2.3. If the disc has no adhesive of its own, use 3M 468MP (H05).
 8. **Mark an index on the cap.** The lid's magnets hold it at 0° or at 180°, and 180° swaps the
    reference and counter pads, so set it by hand at the park cup. The OCP check at cap-on
    ([`copper/protocol.md` §4](copper/protocol.md#4-sequence), step 3) catches a cap set down
@@ -150,7 +197,12 @@ carriage.
 ### The well lids (P03–P05)
 
 1. **Check the counterbore's ceiling**, where the O-ring seals. If the bridged layer came out
-   rough, face it flat with a 7 mm flat-bottom drill or end mill (B48) in a drill press.
+   rough, face it flat with a 7 mm flat-bottom drill or end mill (B48; BYU's Prototyping lab
+   has them) in a drill press.
+   - **Use 7 mm or 1/4 in.** A smaller one misses part of the ring's band when the ring sits
+     0.27 mm off centre.
+   - **Take off 0.05 mm at most.** Each 0.1 mm off the ceiling cuts the ring's squeeze from 21 %
+     to about 16 %.
 2. **Pins for the pads:** cut 6 mm lengths of the 1/16 in brass rod (B12) and press them through
    the lid's two 1.6 mm holes at (±10, 15).
 3. **Pads:** lay copper-foil tape (3M 1181, B11) at r 10–12 mm, within ±30° of +x (the counter
@@ -164,9 +216,9 @@ carriage.
    and two per station under the lid's brass pins. That is 12 in all. They are 16 mm long
    ([`build-animation/parts-check.md`](build-animation/parts-check.md)), so the tray was made 2 mm
    taller on 2026-11-09. A WE pin's tail now ends 1 mm above the deck, inside its bus channel.
-3. **Press the two deck keys (P19) into the pockets under the front edge,** triangle to triangle
-   ([`bom/deck-keys.md`](bom/deck-keys.md#fitting-them)). The tray's pockets are turned 180° from the
-   other parts', so its keys go in the other way round.
+3. **Press the four deck keys (P19) into the pockets underneath,** triangle to triangle
+   ([`bom/deck-keys.md`](bom/deck-keys.md#fitting-them)): two under the front edge, two under the back.
+   The front pockets are turned 180° from every other pocket, so their keys go in the other way round.
 4. **Wire the pins** in the 4 × 3 mm channels underneath with 26 AWG silicone wire (B16): the
    four working-electrode pins on one wire, the four reference pads on another, the four counter
    pads on a third. The cap is only ever on one station, so three wires serve all four. They leave
@@ -208,22 +260,24 @@ corrected ones are in [`bom/tip-rack-1.md`](bom/tip-rack-1.md#where-the-rest-of-
 
 | Item | Where (x, y) | Copper | Aluminium |
 | --- | --- | --- | --- |
-| Coupon tray (P06) | x 170–275, y 220–260; S1–S4 at x 185 / 210 / 235 / 260, y 240 | S1–S3 pieces; S4 the PTFE blank | four pieces |
+| Coupon tray (P06) | x 170–275, y 220–275 (15 mm deeper since 2026-12-01, for its back keys); S1–S4 at x 185 / 210 / 235 / 260, y 240 | S1–S3 pieces; S4 the PTFE blank | four pieces |
 | 9-position 20 mL holder | x 318; vials at y 35 + 33k | y 35 spare (FeSO₄, non-sulfide nights only); 68 1 M trace-metal HNO₃; 101 ASW; 134 ASW + 10 mg/L S; 167 ASW + 0.1 mg/L S; 200 DI water; **233 and 266 empty** | 101 0.6 M, 134 0.06 M and 167 0.006 M NaCl; 200 DI water |
 | Cup block (P08) | cups at (30, 245), (60, 245), (90, 245) | rinse 2 (ASW), rinse 1 (DI), park | rinse (60) and park (90) |
 | Tube rack (P10) | x 170–266, y 28–62; tubes at x 176 + 12k, y 36 and 54 | one tube per well, plus the stock blanks | one tube per spot |
 | Tip rack 1 | Ben's, unmoved: A1 (291.3, 89) | | |
 | Tip rack 2 (a second rack 1, [`tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step); or P11) | A1 (266.332, 89), A2 (257.832, 89): keyed one slot column left of rack 1, as on the stirrer deck | | |
-| Tip waste (P09) | | (385, 150) | (335, 60): its key needs a slot, so not (335, 40) |
+| Tip waste (P09) | | (387.5, 135), centred on its key since 2026-12-01 (was (385, 150)) | (337.5, 45), centred on its key (was (335, 60), and (335, 40) before the keys) |
 | Potentiostat | x 0–80, y 290–330, outside the working volume | | |
 
 The copper vials at y 233 and 266 stay empty because they sit under the bare pipette while the
 capper sets the cap on S4.
 
-1. **Key the parts in.** Press the deck keys (P19) into each part's pockets and drop the part's keys
-   into their slots ([`bom/deck-keys.md`](bom/deck-keys.md)). **Also tape the tray and the cup block
-   down** with thin double-sided tape (0.15 mm or less, clear of the pockets). The keys only locate a
-   part, and lifting the electrode cap pulls up 1.0–1.7 N on those two, more than tips them.
+1. **Key the parts in.** Press the deck keys (P19) into each part's pockets, then push the part's
+   keys into their slots until they clip under the deck ([`bom/deck-keys.md`](bom/deck-keys.md#fitting-them)).
+   To lift a part off, push its keys up from below. **Also tape the tray and the cup block down**
+   with thin double-sided tape (0.15 mm or less, clear of the pockets), until bench test 1 shows
+   the keys hold them alone. Lifting the electrode cap pulls up 1.0–1.7 N on those two, more than
+   their weight holds.
 2. **Teach every position, and pin the slot mapping:** jog the pipette over two PandaDeck slot
    centres, and set `GRID_X0` and `GRID_Y0` in [`bom/cad/deck_keys.py`](bom/cad/deck_keys.py) if
    they differ from X = 12.5 + 25n, Y = 45m. Then rerun
@@ -274,8 +328,11 @@ z 40 and the top of its disc, the magnet contact, at 44. (All 2 mm higher than b
   1 mV/s, and reversal at a current threshold. All three can be written against its simulation
   driver now ([README §5](README.md#5-which-potentiostat-what-corrosion-needs-input-for-231)).
 - **Reference electrodes:** Dr. Porter's lab has none to lend. The leak-free 2 mm reference (B19)
-  is being quoted as a 15.5 mm barrel with a bare silver-wire lead (BOM B19); B20 is the master
-  it is checked against.
+  was ordered as a 15.5 mm barrel with a bare silver-wire lead. The one that came on 2026-12-09 is
+  bent with the wrong legs, and a replacement shipped on 2026-12-10 ([`build-log.md`](build-log.md#orders)).
+  B20, the Ossila master it is checked against, came on 2026-12-11 **without its KCl: fill it with
+  3 M KCl** (22.4 g made up to 100 mL) before its first use, always with the same fill, and keep it in
+  the dark with its frit wet (build log, 2026-12-11).
 
 ## Still open
 
@@ -283,8 +340,7 @@ z 40 and the top of its disc, the magnet contact, at 44. (All 2 mm higher than b
   need a first print.
 - One well per lid: no offset lid has been drawn.
 - The copper well simulation has not been rerun for the v2 lid's neck.
-- Prices still to get: a quote for the leak-free reference (B19) and the C95800 bar (B45), and
-  the drill rod (B10), PTFE rod (B46) and 7 mm drill (B48).
+- Quotes still to get: the leak-free reference (B19) and the C95800 bar (B45).
 - The four working-electrode pins share one wire, so only the well being measured may be wet.
   Filling wells ahead of time needs a 4-channel relay board, which is in the first plan's
   [`bom.csv`](bom.csv) as optional but not in [`bom/bom.csv`](bom/bom.csv).

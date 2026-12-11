@@ -1,6 +1,7 @@
 """Draw where the deck keys go: the PandaDeck's slot grid in Ben's CubOS frame, each keyed part's footprint
 (projected from its STL, in the deck frame it is drawn in), the slots its keys drop into, and a to-scale
-section through one key. Writes deck-keys.png. Reads deck_keys.json, so run deck_keys.py first.
+section through one clip-in key, cut from deck_clip_key.stl. Writes deck-keys.png. Reads deck_keys.json, so
+run deck_keys.py first.
 
     python plot_deck_keys.py
 
@@ -32,8 +33,10 @@ KEY, BEN = "#eb6834", "#2a78d6"   # categorical slots 2 and 1 of the dataviz def
 LABELS = {"coupon_tray": "coupon tray (P06)", "cup_block_3": "cup block (P08)", "tube_rack_2x8": "tube rack (P10)",
           "tip_waste_cup": "tip waste (P09)", "tip_rack_2x15": "tip rack 2 (P11)\nnot on the H2D plate"}
 
-# Ben's own keyed items, for context only (positions from ../../stirrers/deck_stir.py and Ben's deck files)
-STIRRERS = [(76.0, y) for y in (45.0, 90.0, 135.0, 180.0)]
+# Ben's own keyed items, for context only (positions from ../../stirrers/deck_stir.py and Ben's deck files).
+# The stir modules are byu-vcl#348's under-deck ones since 2026-12-01: a 37 x 44 mm collar on the deck, and the
+# frame and drive, 49 x 44 mm, under it.
+STIRRERS = [(75.0, y) for y in (22.5, 67.5, 112.5, 157.5)]
 RACK1 = (277.1, 85.0, 297.1, 212.0)
 HOLDER = (301.3, 18.3, 334.7, 315.7)  # the plan's x 318
 
@@ -65,8 +68,9 @@ def plan(ax, d):
     ax.add_patch(Rectangle((0, 0), 361, 278, fill=False, ec=MUTED, lw=0.8, ls=(0, (4, 3)), zorder=1))
     # Ben's items, outlines only
     for sx, sy in STIRRERS:
-        ax.add_patch(Rectangle((sx - 24.5, sy - 22), 49, 44, fill=False, ec=BEN, lw=1.0, zorder=2))
-    ax.text(76, 205, "stir modules A-D", ha="center", fontsize=7, color=INK2)
+        ax.add_patch(Rectangle((sx - 24.5, sy - 22), 49, 44, fill=False, ec=BEN, lw=0.8, ls=(0, (3, 2)), zorder=2))
+        ax.add_patch(Rectangle((sx - 18.5, sy - 22), 37, 44, fill=False, ec=BEN, lw=1.0, zorder=2))
+    ax.text(75, 186, "stir modules A-D\n(drive under the deck)", ha="center", fontsize=7, color=INK2)
     ax.add_patch(Rectangle(RACK1[:2], RACK1[2] - RACK1[0], RACK1[3] - RACK1[1], fill=False, ec=BEN, lw=1.0, zorder=2))
     ax.text(287, 150, "tip rack 1", rotation=90, ha="center", va="center", fontsize=7, color=INK2)
     ax.add_patch(Rectangle(HOLDER[:2], HOLDER[2] - HOLDER[0], HOLDER[3] - HOLDER[1], fill=False, ec=BEN, lw=1.0, ls=(0, (3, 2)), zorder=2))
@@ -78,11 +82,12 @@ def plan(ax, d):
         dashed = name == "tip_rack_2x15"
         add_poly(ax, outline, fc=PART, ec=INK, lw=0.9, ls=(0, (3, 2)) if dashed else "-", zorder=3)
         for pk in rec["pockets"]:
-            add_poly(ax, pill(pk["x"], pk["y"], 9.8, 24.8), fc=KEY, ec="none", alpha=0.35, zorder=4)
+            add_poly(ax, pill(pk["x"], pk["y"], d["key"]["pill_mm"][0], d["key"]["pill_mm"][1]), fc=KEY, ec="none",
+                     alpha=0.35, zorder=4)
             add_poly(ax, tri(pk["x"], pk["y"], 3.1, 1.1, pk["corner_deg"]), fc=KEY, ec=INK, lw=0.5, zorder=5)
         b = m.bounds
         cx, cy = (b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2
-        dy = {"coupon_tray": 9, "cup_block_3": 9, "tube_rack_2x8": 9, "tip_waste_cup": 8, "tip_rack_2x15": -30}.get(name, 0)
+        dy = {"coupon_tray": 0, "cup_block_3": 0, "tube_rack_2x8": 9, "tip_waste_cup": 16, "tip_rack_2x15": -30}.get(name, 0)
         ax.text(cx, cy + dy, LABELS[name], ha="center", va="center", fontsize=7.5, color=INK, zorder=6,
                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
     ax.set_xlim(-12, 420)
@@ -100,35 +105,52 @@ def plan(ax, d):
             fontsize=6.8, color=MUTED)
 
 
+def key_section(y, d):
+    """The 0.05 mm key cut across (x, z) at key-frame y, from its STL; z = 0 is the deck top."""
+    m = trimesh.load(HERE / d["key"]["files"]["deck_clip_key"]["stl"], force="mesh")
+    b = m.bounds
+    m.apply_translation([-(b[0][0] + b[1][0]) / 2, -(b[0][1] + b[1][1]) / 2, -b[0][2] - d["key"]["key_height_mm"] + d["key"]["nub_h_mm"]])
+    s = m.section(plane_origin=[0, y, 0], plane_normal=[0, 1, 0])
+    t = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, y], [0, 0, 0, 1]], dtype=float)  # (x, z) on the page
+    p, _ = s.to_2D(to_2D=t)
+    return p.polygons_full
+
+
 def section(ax, d):
-    """Through a key along X: deck plate with its slot, the pill, the nub in the part's pocket. To scale."""
+    """Through a key along X, at the barbs: deck plate with its slot, the pill, the latch, the nub in the part's
+    pocket. To scale, cut from the key's STL."""
     ax.set_facecolor(SURF)
     T = d["deck"]["plate_t_in_step"]
-    ax.add_patch(Rectangle((-16, -T), 11, T, fc="#cfd8e3", ec=INK2, lw=0.8))
-    ax.add_patch(Rectangle((5, -T), 11, T, fc="#cfd8e3", ec=INK2, lw=0.8))
-    ax.text(-10.5, -T / 2, "deck\nplate\n10", ha="center", va="center", fontsize=7, color=INK2)
-    ax.add_patch(Rectangle((-4.9, -T), 9.8, T, fc=KEY, ec=INK, lw=0.8, alpha=0.55))
-    ax.text(0, -T / 2, "pill\n9.8 in a\n10 slot", ha="center", va="center", fontsize=7, color=INK)
-    # nub: B = 7.67 across, 2.0 tall, 0.3 lead-in
-    b = d["key"]["files"]["deck_key"]["B_across_corners_mm"] / 2
-    ax.add_patch(MplPolygon([(-b, 0), (b, 0), (b, 1.7), (b - 0.3, 2.0), (-b + 0.3, 2.0), (-b, 1.7)], closed=True,
-                            fc=KEY, ec=INK, lw=0.8))
+    sw = d["deck"]["slot_w_measured"] / 2
+    ax.add_patch(Rectangle((-16, -T), 16 - sw, T, fc="#cfd8e3", ec=INK2, lw=0.8))
+    ax.add_patch(Rectangle((sw, -T), 16 - sw, T, fc="#cfd8e3", ec=INK2, lw=0.8))
+    ax.text(-11.2, -T / 2, "deck\nplate\n10", ha="center", va="center", fontsize=7, color=INK2)
+    # the key at the barbs (y = 5 in its frame: the pill, the arms, the barbs, the spine) and, lighter, at the
+    # nub's centre line (y = 0), where the nub is widest across
+    for poly in key_section(0.0, d):
+        add_poly(ax, poly, fc=KEY, ec=INK, lw=0.6, alpha=0.30)
+    for poly in key_section(5.0, d):
+        add_poly(ax, poly, fc=KEY, ec=INK, lw=0.8, alpha=0.75)
     pb = d["pocket"]["B_across_corners_mm"] / 2
     ax.add_patch(MplPolygon([(-16, 0), (-pb, 0), (-pb, 2.1), (pb, 2.1), (pb, 0), (16, 0), (16, 6), (-16, 6)], closed=True,
                             fc=PART, ec=INK, lw=0.8))
     ax.text(0, 4.2, "printed part", ha="center", fontsize=7.5, color=INK)
-    ax.annotate("pocket", xy=(pb - 0.2, 2.0), xytext=(8.0, 2.4), fontsize=7, color=INK, va="center",
+    ax.annotate("nub in\nthe pocket", xy=(-pb + 0.4, 1.0), xytext=(-15.5, 1.3), fontsize=7, color=INK, va="center",
                 arrowprops=dict(arrowstyle="-", lw=0.6, color=INK2))
-    ax.annotate("nub", xy=(-b + 0.6, 1.0), xytext=(-12.5, 1.6), fontsize=7, color=INK, va="center",
+    ax.annotate("pill, 10.4\nin a 10.5 slot", xy=(sw - 0.6, -2.5), xytext=(7.0, -4.2), fontsize=7, color=INK, va="center",
+                arrowprops=dict(arrowstyle="-", lw=0.6, color=INK2))
+    ax.annotate("barb", xy=(5.6, -10.3), xytext=(8.5, -12.6), fontsize=7, color=INK, va="center",
+                arrowprops=dict(arrowstyle="-", lw=0.6, color=INK2))
+    ax.annotate("latch arm", xy=(-4.3, -13.0), xytext=(-15.5, -13.6), fontsize=7, color=INK, va="center",
                 arrowprops=dict(arrowstyle="-", lw=0.6, color=INK2))
     ax.set_xlim(-16.5, 16.5)
-    ax.set_ylim(-21, 7)
+    ax.set_ylim(-29, 7)
     ax.set_aspect("equal")
     ax.axis("off")
     ax.set_title("B  One key, cut across (mm, to scale)", loc="left", fontsize=10, fontweight="bold", color=INK)
-    ax.text(-16, -11.5, "Pocket 2.1 deep, R1.1 corners. Nub 2.0 tall with a\n0.3 lead-in, R1.15: 0.05 mm bigger all round, a press\n"
-            "fit. Pill 9.8 x 24.8 in a 10 x 25 slot: 0.1 play a side.\n\nThe part rests on the deck and the key only locates\n"
-            "it: keys don't hold a part down.", fontsize=7, color=INK2, va="top")
+    ax.text(-16, -16.6, "byu-vcl's clip-in key (#354) at the 3-dot width. Pocket\n2.1 deep, R1.1 corners; nub 2.0 tall, R1.15 with a\n"
+            "0.3 lead-in: a 0.05 mm press a side. The barbs clip\nunder a 9.0-10.45 mm deck. Push the key up from\n"
+            "below to unclip it. Dark: cut at the barbs; light:\nat the nub's centre.", fontsize=7, color=INK2, va="top")
 
 
 def main():
@@ -144,7 +166,8 @@ def main():
                  x=0.05, ha="left", y=0.975, fontsize=12, fontweight="bold", color=INK)
     handles = [Rectangle((0, 0), 1, 1, fc=PART, ec=INK), Rectangle((0, 0), 1, 1, fc=KEY, ec=INK),
                Rectangle((0, 0), 1, 1, fill=False, ec=BEN), Rectangle((0, 0), 1, 1, fill=False, ec=SLOT)]
-    fig.legend(handles, ["printed part (keyed)", "key: pill in the slot, nub in the part", "Ben's keyed items, for context",
+    fig.legend(handles, ["printed part (keyed)", "key: pill in the slot, nub in the part, latch under the deck",
+                         "Ben's keyed items, for context",
                          "PandaDeck slot (10 x 25)"], loc="upper left", bbox_to_anchor=(0.045, 0.94), ncol=4, fontsize=7.5,
                frameon=False)
     fig.savefig(HERE / "deck-keys.png", facecolor=SURF)

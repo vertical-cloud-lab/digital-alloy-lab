@@ -1,0 +1,215 @@
+{
+  "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300400141",
+  "requested_by": "benwhitney5463",
+  "approved_by": "benwhitney5463 (bambu-print environment, own request)",
+  "run": "https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/46573448639",
+  "tracking_comment": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300408945",
+  "printer": "BYU VCL H2D - Théoden (Bambu Lab H2D), through Bambu Studio 02.09.01.70 logged in to the lab account",
+  "before_send": {
+    "state": "idle; last job auger_box finished (100 %, layer 150/150); heaters off",
+    "nozzles_read_from_printer": {
+      "left": "0.4 mm, hardened steel, standard flow (prints this file)",
+      "right": "0.6 mm, hardened steel, TPU high flow (unused)",
+      "source": "Device page, Printer Parts; Studio's 'Switch diameter' prompt read the same (left 0.4, right 0.6)"
+    },
+    "filament": {
+      "slot": "AMS A3, left nozzle's AMS",
+      "type": "Bambu PETG Basic",
+      "colour": "White",
+      "source": "the spool's RFID tag (Materials Setting)"
+    },
+    "plate": "textured PEI (its PLA/ABS/PETG label shows in the camera during levelling)",
+    "hms": [
+      "Please clean and lubricate the X-axis linear rail, YZ-axis linear rods, and the extruder lift linear rail. (notice)",
+      "Threaded rods need lubrication now. (notice)"
+    ]
+  },
+  "go": {
+    "frame_1": {
+      "file": "frame1-041614Z.jpg",
+      "utc": "2026-12-01T04:16:14Z",
+      "kind": "Studio 'Non-live image' still"
+    },
+    "frame_1_posted": "2026-12-01T04:19:54Z",
+    "plate_read": "clear: no parts or objects. Four thin rectangular outlines in the front centre are marks in the plate's surface, the same four rectangles as in byu-vcl's frame of this H2D from 2026-10-08 (bambu/evidence/2026-10-08/deck-h2d-studio/20261008T194651Z_h2d_camera_studio.jpg)",
+    "update_posted": "2026-12-01T04:26:45Z (re-sliced for PETG Basic; send after 04:29)",
+    "wait_ended": "2026-12-01T04:29:00Z, no replies",
+    "frame_2": {
+      "file": "frame2-043132Z.jpg",
+      "utc": "2026-12-01T04:31:32Z",
+      "kind": "live",
+      "plate_change": "none seen; blurred, exposure-matched mean difference over the plate 4.2/255"
+    },
+    "replies_before_send": []
+  },
+  "source": {
+    "project": "alloy-corrosion/bom/h2d/make_h2d_plate.py",
+    "commit": "d0af96e",
+    "change_in_this_run": "FILAMENT 'Bambu PETG HF @BBL H2D 0.4 nozzle' -> 'Bambu PETG Basic @BBL H2D 0.4 nozzle', to match the spool; everything else as at 76d51b6",
+    "sliced_file": "alloy-corrosion/bom/h2d/h2d-corrosion-all.gcode.3mf",
+    "slicer": "Bambu Studio 02.09.01.70 command line (make_h2d_plate.py --bambu)",
+    "plate_gcode_md5": "14a534aea28bb45fa50ddb38318b3ed4"
+  },
+  "sent_file": {
+    "file": "sent-h2d-corrosion-all-petg.gcode.3mf",
+    "sha256": "7ee514650f312afcf082effb1cf11af02e5c44524fa0f4cf03d7e68f37c2b2c5",
+    "made_by": "alloy-corrosion/bom/h2d/gcode_only_3mf.py from the sliced file: the same plate G-code and metadata, no meshes",
+    "why": "Studio opened the sliced file as a project, asked which nozzle to use (0.4 left, 0.6 right) and then wanted to slice again. A G-code-only 3MF opens in preview-only mode, and Print plate uploads that file unchanged (Plater: using_exported_file)",
+    "settings_changed_in_gui": "none; nothing was sliced in the GUI"
+  },
+  "send": {
+    "clicked_utc": "2026-12-01T04:32:41Z",
+    "job_name": "h2d-corrosion-all-petg",
+    "filament_mapping": "filament 1 (PETG, left nozzle) -> AMS A3",
+    "timelapse": "off",
+    "auto_bed_leveling": "on",
+    "flow_dynamics_calibration": "on",
+    "nozzle_offset_calibration": "off",
+    "upload": "about 25 s ('Sending print job with LAN acceleration'), then the printer downloaded it"
+  },
+  "estimates": {
+    "studio_total": "15 h 12 min (54721 s)",
+    "filament": "372.18 g, 123.79 m",
+    "layers": 450,
+    "pause_1": {
+      "before_layer": 29,
+      "z_mm": 5.8,
+      "gcode_minutes_after_layer_1_starts": 289,
+      "slice_elapsed_h": 4.92,
+      "insert": "14 magnets, two per lid"
+    },
+    "pause_2": {
+      "before_layer": 224,
+      "z_mm": 44.8,
+      "gcode_minutes_after_layer_1_starts": 757,
+      "slice_elapsed_h": 12.72,
+      "insert": "6 magnets in the cup block"
+    },
+    "after_pause_2_min": 149,
+    "studio_estimated_finish_utc": "19:46, not counting the time spent paused"
+  },
+  "timeline_utc": [
+    [
+      "04:07:18",
+      "request"
+    ],
+    [
+      "04:07:21",
+      "run approved and started"
+    ],
+    [
+      "04:12:35",
+      "screen recording started"
+    ],
+    [
+      "04:15:00",
+      "Log In; the first bambu-totp code worked at 04:15:16"
+    ],
+    [
+      "04:16:14",
+      "Device page, H2D: frame 1"
+    ],
+    [
+      "04:19:54",
+      "frame 1 posted"
+    ],
+    [
+      "04:22",
+      "live view: the outlines are surface marks, as on 2026-10-08"
+    ],
+    [
+      "04:23:41",
+      "re-slice for PETG Basic started"
+    ],
+    [
+      "04:25:43",
+      "re-slice done; checks pass"
+    ],
+    [
+      "04:26:45",
+      "re-slice posted"
+    ],
+    [
+      "04:31:32",
+      "frame 2"
+    ],
+    [
+      "04:32:41",
+      "Send"
+    ],
+    [
+      "04:33:48",
+      "homing"
+    ],
+    [
+      "04:34:31",
+      "heatbed surface foreign object detection"
+    ],
+    [
+      "04:35:49",
+      "changing filament"
+    ],
+    [
+      "04:38:02",
+      "cleaning nozzle tip"
+    ],
+    [
+      "04:40:16",
+      "auto bed levelling"
+    ],
+    [
+      "04:45:22",
+      "printing, layer 1"
+    ],
+    [
+      "05:19:58",
+      "layer 2 (layer 1 took about 34 min; the G-code said 30)"
+    ],
+    [
+      "05:35:03",
+      "layer 3"
+    ],
+    [
+      "06:28:58",
+      "layer 8"
+    ],
+    [
+      "07:10-07:19",
+      "a small bit of PETG ooze dropped on bare plate left of the round clamp; stayed put, no part missing"
+    ],
+    [
+      "07:29:46",
+      "layer 13"
+    ],
+    [
+      "08:22:57",
+      "layer 17"
+    ],
+    [
+      "09:15:48",
+      "layer 24"
+    ],
+    [
+      "09:47:54",
+      "layer 28"
+    ],
+    [
+      "09:54:01",
+      "pause 1: 'Task paused due to the pause command added to the file' [0300-8013], remaining 10 h 18 min; Resume Printing not clicked"
+    ]
+  ],
+  "hms_at_send": "AMS A uses printer power for drying during loading/printing. For better drying performance, please connect a power adapter. (warning)",
+  "pause_1_actual": {
+    "utc": "2026-12-01T09:54:01Z",
+    "after_layer_1_start_min": 308.7,
+    "gcode_estimate_min": 289,
+    "behind_estimate_pct": 6.8,
+    "frame": "pause1-095512Z.jpg",
+    "dialog": "Task paused due to the pause command added to the file. [0300-8013]"
+  },
+  "watching": {
+    "how": "Studio's Device page, live view; screen OCR every 10 s, frames every 2-10 min, thread polled every 60 s",
+    "until_utc": "about 10:00, the job's 6 h limit",
+    "replies_during_print": []
+  }
+}

@@ -20,6 +20,10 @@ things: the cup block's base reaches forward to y 216 (it sat between two slot r
 rows moved 8 mm back to y 36 and 54 (row 45 ran under the back row's tube tips), and the tip rack sits
 on a slot column at x 262.5, next to Ben's rack 1 as in ../../stirrers/deck_stir.py.
 
+2026-12-01 (Ben on #264): the cup block's base also reaches back to y 275, over the y 270 slot row, for a
+second pair of keys (the tray got the same in ../../copper/cad/cad_cu_cell.py), and the tip waste cup is
+centred on its key's slot, at (387.5, 135).
+
 Why a v2 lid. In ../../copper/cad/well_lid the O-ring's squeeze reaction (10-51 N, 23.6 N
 nominal) bears on a 0.2 mm printed ledge between the counterbore (z 0-1.40) and the 8 mm bore
 (from z 1.60). Treated as an annular plate clamped at r 3.8 and free at the 1.45 mm throat, that
@@ -63,6 +67,8 @@ CUP_X, CUP_Y, CUP_SEAT_Z = (30.0, 60.0, 90.0), 245.0, 45.0
 TUBE_X, TUBE_Y, TUBE_RECT = [176.0 + 12.0 * k for k in range(8)], (36.0, 54.0), (170.0, 28.0, 266.0, 62.0)
 RACK2_A1, RACK2_A2, PITCH, ROWS = (266.75, 89.0), (258.25, 89.0), 8.5, 15
 CUP_BASE_Y0, CUP_BASE_T = 216.0, 3.2  # the cup block's base reaches forward over the y 225 slot row (was y 231, 3.0 thick)
+CUP_BASE_Y1 = 275.0  # and back over the y 270 row, for a second pair of keys (2026-12-01; was y 259)
+WASTE_C = (387.5, 135.0)  # the tip waste cup, centred on its key's slot (2026-12-01; was (385, 150), 15.2 mm off its key)
 TUBE_BASE_T, TIP_BASE_T, WASTE_FLANGE_T = 3.0, 3.2, 3.2  # thick enough for a 2.1 mm pocket (were 2.0, 2.0, 2.5)
 keys = cell.keys  # deck_keys.py, loaded by cad_cu_cell.py
 
@@ -106,7 +112,7 @@ def cup_block():
     """D frame. Three towers on one base; each top is the well lid's seat plane, boss and magnet pockets."""
     p = P
     floor = 8.0
-    body = union(boxs(CUP_X[0] - 16, CUP_BASE_Y0, 0, CUP_X[-1] + 16, CUP_Y + 14, CUP_BASE_T),
+    body = union(boxs(CUP_X[0] - 16, CUP_BASE_Y0, 0, CUP_X[-1] + 16, CUP_BASE_Y1, CUP_BASE_T),
                  *[cyl(26.0, 0, CUP_SEAT_Z, x, CUP_Y) for x in CUP_X],
                  *[boss_at(x, CUP_Y, CUP_SEAT_Z) for x in CUP_X])
     for x in CUP_X:
@@ -121,13 +127,13 @@ def cup_block():
             "seat_z": CUP_SEAT_Z, "boss_top_z": CUP_SEAT_Z + p["boss_h"], "reservoir": f"{p['bore_d']} mm bore from z {floor}",
             "fill_ul_to_2mm_below_boss_top": round(math.pi / 4 * p["bore_d"] ** 2 * (fill_top - floor)),
             "electrodes_lowest_z_seated": round(cap_floor, 2),
-            "base": f"x {CUP_X[0] - 16:g}-{CUP_X[-1] + 16:g}, y {CUP_BASE_Y0:g}-{CUP_Y + 14:g}, {CUP_BASE_T} thick",
+            "base": f"x {CUP_X[0] - 16:g}-{CUP_X[-1] + 16:g}, y {CUP_BASE_Y0:g}-{CUP_BASE_Y1:g}, {CUP_BASE_T} thick",
             "deck_key_pockets": [list(k[:2]) for k in keys.POCKETS["cup_block_3"]]}
     return keys.cut_pockets(body.clean(), "cup_block_3"), meta
 
 
-def tip_waste_cup(cx=385.0, cy=150.0):
-    """D frame, at the copper deck's tip-waste position (the aluminium deck's is (335, 40))."""
+def tip_waste_cup(cx=WASTE_C[0], cy=WASTE_C[1]):
+    """D frame, at the copper deck's tip-waste position, centred on its one deck key (the aluminium deck's is (337.5, 45))."""
     cup = union(cyl(30.0, 0, 50.0, cx, cy), cyl(44.0, 0, WASTE_FLANGE_T, cx, cy))
     return keys.cut_pockets(cup.cut(cyl(30.0 - 2 * 1.6, 3.0, 60.0, cx, cy)).clean(), "tip_waste_cup")
 
@@ -280,9 +286,9 @@ def main():
                                               f"W frame: on the coupon face; deck = W + (station x, 240, {P['face_z']:g})", 0.02, m)
     body, m = cup_block()
     parts["cup_block_3"] = export("cup_block_3", body, "rinse 2, rinse 1 and park cups with the lid's boss", "D frame, as is", 0.03, m)
-    parts["tip_waste_cup"] = export("tip_waste_cup", tip_waste_cup(), "tip waste, 30 mm, top z 50, one deck-key pocket",
-                                    "D frame at the copper deck's (385, 150); its key pocket is at (387.5, 135). The aluminium "
-                                    "deck's (335, 40) has no slot centre under the cup: move it to a slot, e.g. (337.5, 135)",
+    parts["tip_waste_cup"] = export("tip_waste_cup", tip_waste_cup(), "tip waste, 30 mm, top z 50, one deck-key pocket under its centre",
+                                    f"D frame at the copper deck's {WASTE_C}, its key pocket under the cup's centre (2026-12-01; the "
+                                    "cup was at (385, 150), 15.2 mm off its key). The aluminium deck puts it at (337.5, 45)",
                                     extra={"deck_key_pockets": [list(k[:2]) for k in keys.POCKETS["tip_waste_cup"]],
                                            "flange_t": WASTE_FLANGE_T})
     body, m = tube_rack()
