@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-10 16:46:53.249869)
+(Output Time:2026-12-11 15:04:48.188224)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -18,13 +18,13 @@ M3 S8100
 M8
 (Drill 1 x 3.30 M4, z 6.00 to -7.49) 
 (Begin Drilling) 
-G0 Z36.750 
+G0 Z49.450 
 G90 
 G98 
 G0 X24.000 Y-22.000 
 G83 X24.000 Y-22.000 Z-7.490 F672.300 Q3.300 R8.000 
 G80 
-G0 Z36.750 
+G0 Z49.450 
 (finish operation: Drill 1 x 3.30 M4, z 6.00 to -7.49)
 (Coolant Off:Flood)
 M9
@@ -42,13 +42,13 @@ M3 S8100
 M8
 (Drill 1 x 4.50 M4, z 6.00 to -0.75) 
 (Begin Drilling) 
-G0 Z36.750 
+G0 Z49.450 
 G90 
 G98 
 G0 X24.000 Y-22.000 
 G83 X24.000 Y-22.000 Z-0.750 F915.300 Q4.500 R8.000 
 G80 
-G0 Z36.750 
+G0 Z49.450 
 (finish operation: Drill 1 x 4.50 M4, z 6.00 to -0.75)
 (Coolant Off:Flood)
 M9

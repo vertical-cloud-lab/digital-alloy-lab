@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-11-28 10:33:04.783722)
+(Output Time:2026-12-11 15:04:48.188224)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -12,11 +12,11 @@ M6 T1
 G43 H1 
 M3 S3000 
 (finish operation: TC1_Job_MK_09f_A)
-(begin operation: Face top 1.35 to z 0.001)
+(begin operation: Face top 1.35 to z 0.00)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Face top 1.35 to z 0.001) 
+(Face top 1.35 to z 0.00) 
 G0 Z6.350 
 G0 X-0.100 Y-31.200 
 G0 Z4.350 
@@ -31,7 +31,7 @@ G1 X299.300 Y-120.100 Z0.000 F1219.200
 G1 X-0.100 Y-120.100 Z0.000 F1219.200 
 G0 Z6.350 
 G0 Z6.350 
-(finish operation: Face top 1.35 to z 0.001)
+(finish operation: Face top 1.35 to z 0.00)
 (Coolant Off:Flood)
 M9
 (begin postamble)
