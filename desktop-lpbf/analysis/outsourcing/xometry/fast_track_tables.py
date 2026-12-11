@@ -460,7 +460,8 @@ def main() -> None:
         elif not opts:
             call = f"{own[:-1] if sheet else own + ' ('}{'; ' if sheet else ''}Xometry gave no instant price)"
         elif not in_time:
-            why = f"Xometry's earliest arrives {min(o[2] for o in opts)}, after {need}"
+            first = min(o[2] for o in opts)
+            why = f"Xometry's earliest arrives {list(MONTHS)[first.month - 1]} {first.day}, after the need date"
             call = own[:-1] + "; " + why + ")" if sheet else f"make ({why})"
         elif plan is None or min(in_time)[0] < plan:
             call = f"buy (Xometry {min(in_time)[1]})"
