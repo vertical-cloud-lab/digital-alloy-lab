@@ -163,18 +163,30 @@ def filleted_path(points, radii, r, seg_deg=7.5):
 # (eBay 287712672728, read 2026-12-10, listing ended 2026-12-06) show that chassis: front panel 482.6 wide (the 19 in.
 # panel, the known dimension), gray rack ears with tube handles, 3 LEDs; a rear block about 110 deep over about 3/4 of
 # the width, flush with the left side (seen from the front), with the water INPUT/OUTPUT on its rear face; a recessed
-# connector strip (about 88 wide) on the right, top to bottom: the process fiber's gland and ribbed bend restrictor,
+# connector strip (about 88 wide) on the right, top to bottom: the process fiber's gland and bend restrictor (#363: a Lapp
+# SKINTOP BS-M 16, below),
 # INTERLOCK and RESET (M12-type), MODULATION INPUT (BNC-type), RS-232 (DE-9), ANALOG CONTROL (DA-15), two fuses
-# (250 V / 10 A F), the IEC C14 inlet. No vents or fans on any face (water-cooled). Heights are scaled from the strip's
-# DE-9 (30.81) and DA-15 (39.14) flanges and the chassis height (266). The rear photo (xgwAAeSwaHBq7o62, taken nearly
-# square to the block's face) puts the water INPUT and OUTPUT 52 and 69 % of the way across the block from the strip,
-# INPUT nearer the strip, 90 mm up, and the 3 warning labels, the patent label and the type plate in a column at the
-# block's strip-side third.
+# (250 V / 10 A F), the IEC C14 inlet. No vents or fans on any face (water-cooled). The rear photo (xgwAAeSwaHBq7o62,
+# taken nearly square to the block's face) puts the water INPUT and OUTPUT 52 and 69 % of the way across the block from
+# the strip, INPUT nearer the strip, 90 mm up, and the 3 warning labels, the patent label and the type plate in a column
+# at the block's strip-side third.
+# #363 (child 1, recon/): the strip measured on a calibrated view of qrAAAeSwI8hq7o64 (recon/strip_pose.py): intrinsics
+# from the front photo's vanishing points (f 787 px), the vertical vanishing point from 25 edges, and the pose from the
+# D-subs' jackscrew standoffs (24.99 and 33.32 apart, D-sub standard; 0.30 px rms). Checked on its own: the strip's top
+# and bottom edges land 266.3 apart on that plane (the cabinet table's 266). Heights and offsets along the strip
+# (+ toward the chassis' +y) of each part's base, +-1.5 mm for the flat ones and +-5 mm for those standing 14-15 mm out:
+# the gland 235.8 (+2.6), INTERLOCK and RESET 204.2 (-16.0, +13.1), BNC 173.0 (-15.3, under INTERLOCK), DE-9 148.6,
+# DA-15 123.3 (both on the column), fuses 88 (-12.4, +7.3), C14 55.1 (+0.2). The column is 54 mm in from the chassis'
+# side (y -170). The D-subs are rear-mounted: their shells and standoffs show through the strip, the flanges don't.
+# Front panel (VysAAeSwqxRq7o61, front pose): 4 screws per row, symmetric about the panel's center, at y +-67.3 and
+# +-193.9, z 9.4 and 251.5 (+-1.5); none on the sides.
 YLR = dict(model="YLR-400-SM-EOS", pid="L1", panel_w=482.6, panel_h=265.9, panel_t=3.0, body_w=448.0, body_h=266.0,
-           depth=497.0, block_d=110.0, block_w=358.0, strip_w=88.0, conn_y=-171.0, handle_d=10.0, handle_out=40.0,
+           depth=497.0, block_d=110.0, block_w=358.0, strip_w=88.0, conn_y=-170.0, handle_d=10.0, handle_out=40.0,
            handle_z=(33.0, 233.0), mass_kg=50.0,
-           strip_z=dict(fiber=230.0, m12=191.0, bnc=155.0, de9=132.0, da15=108.0, fuse=76.0, iec=52.0),
-           water=dict(INPUT=(52.0, 90.0), OUTPUT=(104.0, 90.0)), water_plate=None, restrictor_l=70.0, cable_d=6.0,
+           strip_z=dict(fiber=235.8, m12=204.2, bnc=173.0, de9=148.6, da15=123.3, fuse=88.0, iec=55.1),
+           strip_y=dict(fiber=2.6, interlock=-16.0, reset=13.1, bnc=-15.3, fuse=(-12.4, 7.3), iec=0.2),
+           screws=dict(y=(-193.9, -67.3, 67.3, 193.9), z=(9.4, 251.5)),
+           water=dict(INPUT=(52.0, 90.0), OUTPUT=(104.0, 90.0)), water_plate=None, gland=16, cable_d=5.7,
            leds=(-8.0, (184.0, 171.0, 158.0)),
            # labels: (y, z, w, h) on the front panel's face, then on the rear block's face
            front_labels=((152, 166, 60, 36), (152, 124, 60, 36), (152, 82, 60, 34),    # 3 warnings
@@ -189,17 +201,61 @@ YLR = dict(model="YLR-400-SM-EOS", pid="L1", panel_w=482.6, panel_h=265.9, panel
 # L1's heights within 10 px, and the DE-9's 30.81 flange agrees with it to 10 %; a 4U strip would need 4.6 px/mm. The
 # rear block measures 365 wide against L1's 358. What differs: the water is a pair of bulkhead fittings on an 87 x 26
 # dark plate, 52 mm up, OUTPUT nearer the strip, 49 and 64 % of the way across the block, under a WATER label (L1: 52 and
-# 69 %, INPUT nearer the strip, 90 up); the rear labels sit nearer the strip; the fiber has a yellow armored jacket, about
-# Ø8 (est.). Front (1HMAAeSw~wZoiRya, scaled from the 448 body width): the 3 LEDs 31 mm left of center, 16 apart; IPG
-# logo and 3 warnings on the left, YLR-200-SM top right. Type plate (GMwAAeSwI2poiRy~): YLR-200-SM-EOS, IPG Laser
-# GmbH, June 2009, 1/N/PE 230 VAC, 10 A, 50/60 Hz. Mass not given (the brochure's 4RU YLR-200 is 40 kg; 50 kg kept).
+# 69 %, INPUT nearer the strip, 90 up); the rear labels sit nearer the strip; the fiber has the same yellow armored
+# jacket as L1's (#363: drawn L1's measured Ø5.7; YEcAAeSwb5xoiRyl gives 5.5-7.2, its loops nearer the camera than the
+# strip whose scale is known), and its gland, black and seen end-on there, is about 24 across: L1's BS-M 16 (21.9 across
+# the hex's corners; a BS-M 20's are 28.9). Front (1HMAAeSw~wZoiRya, scaled from the 448 body width): the 3 LEDs 31 mm
+# left of center, 16 apart; IPG logo and 3 warnings on the left, YLR-200-SM top right. Type plate (GMwAAeSwI2poiRy~):
+# YLR-200-SM-EOS, IPG Laser GmbH, June 2009, 1/N/PE 230 VAC, 10 A, 50/60 Hz. Mass not given (the brochure's 4RU YLR-200
+# is 40 kg; 50 kg kept).
 YLR_L1B = dict(YLR, model="YLR-200-SM-EOS", pid="L1b", water=dict(OUTPUT=(41.0, 52.0), INPUT=(96.0, 52.0)),
-               water_plate=(87.0, 26.0), cable_d=8.0, leds=(31.0, (179.0, 163.0, 147.0)),
+               water_plate=(87.0, 26.0), cable_d=5.7, leds=(31.0, (179.0, 163.0, 147.0)),
                front_labels=((153, 176, 40, 35), (153, 139, 50, 21), (153, 114, 50, 21), (153, 88, 50, 21),
                              (-158, 224, 61, 11), (164, 221, 46, 10)),
                rear_labels=((-84, 208, 62, 24), (-84, 182, 62, 24), (-84, 155, 62, 24),
                             (-70, 62, 72, 27), (-70, 24, 72, 30), (68, 92, 24, 6)))
 YLR_VARIANTS = {"L1": YLR, "L1b": YLR_L1B}
+
+# The fiber's gland and bend restrictor (#363): Lapp SKINTOP BS-M, a polyamide gland with a bend-protection spiral, black
+# (RAL 9005). Lapp's catalog p. 719 and its 2025 product information give per size the metric thread, the clamping range
+# F, the wrench size SW, the overall length C and the thread length D. The other diameters and lengths are scaled from
+# Lapp's drawing on the same page, by SW and C: a short hex collar, a neck, the hex cap nut, a 6-turn spiral and an end
+# collar. Size from the silhouette fit in recon/ (gland_fit.py): on the strip's pose, the M16 outline scores IoU 0.916
+# against the gland's SAM 2 mask, the M12 0.80, the M20 0.71; a free scale peaks at 0.95 of the M16 (IoU 0.931, within
+# 0.03 for 0.90-1.00). The cable, Ø5.7, is inside the M16's 4-10 mm clamping range (2025 table).
+BSM = {12: dict(art="53111700", sw=15.0, C=64.0, D=8.0, F=(3.5, 7.0)),
+       16: dict(art="53111710", sw=19.0, C=86.0, D=8.0, F=(4.0, 10.0)),
+       20: dict(art="53111720", sw=25.0, C=101.0, D=9.0, F=(6.0, 13.0))}
+BSM_PROFILE = (("hex", 0.054), ("neck", 0.074), ("nut", 0.158), ("spiral", 0.608), ("collar", 0.106))  # of C - D
+
+
+def skintop_bsm(size=16, turns=6):
+    """Lapp SKINTOP BS-M size M<size> x 1.5. Local frame: the axis along +z; the panel's outer face on z = 0, the thread
+    from z = -D to 0, the rest outward to z = C - D, where the cable leaves. Returns (solid, length out of the panel)."""
+    B = BSM[size]
+    sw, out_l = B["sw"], B["C"] - B["D"]
+    rf = 1.077 * sw / 2                                                 # the hex's mean silhouette (AF..AC), as fitted
+    parts = [_cyl(size / 2, (0, 0, -B["D"]), (0, 0, 1), B["D"])]       # the M x 1.5 thread, through the panel
+    z = 0.0
+    for name, frac in BSM_PROFILE:
+        L = frac * out_l
+        if name == "hex":
+            parts.append(_hex(sw, (0, 0, z), (0, 0, 1), L))
+        elif name == "neck":
+            parts.append(_cyl(0.85 * rf, (0, 0, z), (0, 0, 1), L))
+        elif name == "nut":                                             # the cap nut: hex, its outer end rounded off
+            parts.append(_hex(sw, (0, 0, z), (0, 0, 1), 0.75 * L))
+            parts.append(_cone(0.98 * rf, 0.85 * rf, (0, 0, z + 0.75 * L), (0, 0, 1), 0.25 * L))
+        elif name == "spiral":                                          # the helix as rings on a core, tapering
+            p = L / turns
+            parts.append(_cyl(0.52 * rf, (0, 0, z), (0, 0, 1), L))
+            for k in range(turns):
+                ro = rf * (0.85 - 0.15 * (k + 0.5) / turns)
+                parts.append(_cone(ro, 0.9 * ro, (0, 0, z + k * p), (0, 0, 1), 0.62 * p))
+        else:
+            parts.append(_cyl(0.65 * rf, (0, 0, z), (0, 0, 1), L))
+        z += L
+    return _fuse(parts), out_l
 
 
 def ylr_sm_6u(variant="L1"):
@@ -231,22 +287,23 @@ def ylr_sm_6u(variant="L1"):
     yled, zleds = Y["leds"]
     for zl in zleds:                                                  # LASER READY, EMISSION, FAULT
         parts.append(_cyl(2.5, (0, yled, zl), (-1, 0, 0), 4.0))
-    for (yy, zz) in [(-160, 12), (0, 12), (160, 12), (-160, ph - 12), (0, ph - 12), (160, ph - 12), (-bw + 12, ph / 2),
-                     (bw - 12, ph / 2)]:                              # 8 panel screws
-        parts.append(_cyl(3.5, (0, yy, zz), (-1, 0, 0), 1.5))
-    # rear connector strip (on the body's rear face x = D, outward +x), y = conn_y
-    cy, S = Y["conn_y"], Y["strip_z"]
+    for yy in Y["screws"]["y"]:                                       # 8 panel screws, 4 per row (front photo)
+        for zz in Y["screws"]["z"]:
+            parts.append(_cyl(3.5, (0, yy, zz), (-1, 0, 0), 1.5))
+    # rear connector strip (on the body's rear face x = D, outward +x), the column at y = conn_y
+    cy, S, SY = Y["conn_y"], Y["strip_z"], Y["strip_y"]
     out, along_y = (1, 0, 0), (0, 1, 0)
-    parts.append(_hex(27.0, (D, cy, S["fiber"]), (1, 0, 0), 12.0))     # fiber gland
-    for yy in (cy - 18.0, cy + 18.0):                                 # INTERLOCK (-y), RESET (+y): M12 receptacles
+    for yy in (cy + SY["interlock"], cy + SY["reset"]):               # INTERLOCK (-y), RESET (+y): M12 receptacles
         parts += [_box(D, D + 2, yy - 10, yy + 10, S["m12"] - 10, S["m12"] + 10),
                   _cyl(6.0, (D + 2, yy, S["m12"]), out, 12.0), _cyl(9.0, (D + 2, yy, S["m12"]), out, 5.0)]
-    parts += [_hex(14.0, (D, cy, S["bnc"]), out, 3.0), _cyl(4.8, (D + 3, cy, S["bnc"]), out, 12.0)]  # MODULATION
-    parts.append(_dsub_place(_dsub_local(9), (D, cy, S["de9"]), out, along_y))                       # RS-232
-    parts.append(_dsub_place(_dsub_local(15), (D, cy, S["da15"]), out, along_y))                     # ANALOG CONTROL
-    for yy in (cy - 12.0, cy + 12.0):
-        parts.append(_cyl(6.5, (D, yy, S["fuse"]), out, 15.0))                                       # fuse holders
-    parts += [_box(D, D + 3.0, cy - 25.0, cy + 25.0, S["iec"] - 11.0, S["iec"] + 11.0)]              # C14 flange
+    yb = cy + SY["bnc"]
+    parts += [_hex(14.0, (D, yb, S["bnc"]), out, 3.0), _cyl(4.8, (D + 3, yb, S["bnc"]), out, 12.0)]  # MODULATION
+    parts.append(_dsub_place(_dsub_local(9, flange=False), (D, cy, S["de9"]), out, along_y))         # RS-232
+    parts.append(_dsub_place(_dsub_local(15, flange=False), (D, cy, S["da15"]), out, along_y))       # ANALOG CONTROL
+    for dy in SY["fuse"]:
+        parts.append(_cyl(6.5, (D, cy + dy, S["fuse"]), out, 15.0))                                  # fuse holders
+    yi = cy + SY["iec"]
+    parts += [_box(D, D + 3.0, yi - 25.0, yi + 25.0, S["iec"] - 11.0, S["iec"] + 11.0)]              # C14 flange
     xw = xr
     if Y["water_plate"]:                                              # L1b: both fittings on one plate
         pw, ph_ = Y["water_plate"]
@@ -259,20 +316,17 @@ def ylr_sm_6u(variant="L1"):
                   _cyl(10.0, (xw + 30, yy, zz), out, 14.0)]
     shape = _fuse([parts[0], parts[1], parts[2]])
     shape = cq.Compound.makeCompound([shape] + parts[3:])
-    # the ribbed bend restrictor (black): 6 ribs Ø24 x 6 on a Ø18 core, then a taper to Ø12
-    x0 = D + 12.0
-    rib = [_cyl(9.0, (x0, cy, S["fiber"]), out, Y["restrictor_l"] - 12.0)]
-    for k in range(6):
-        rib.append(_cyl(12.0, (x0 + 2.0 + 8.0 * k, cy, S["fiber"]), out, 5.0))
-    rib.append(_cone(9.0, 6.0, (x0 + Y["restrictor_l"] - 12.0, cy, S["fiber"]), out, 12.0))
-    restrictor = cq.Compound.makeCompound(rib)
-    fiber_exit = ((x0 + Y["restrictor_l"], cy, S["fiber"]), (1.0, 0.0, 0.0))
+    # the fiber's gland and bend restrictor (#363): Lapp SKINTOP BS-M 16 (black), its thread through the strip's panel
+    yg = cy + SY["fiber"]
+    gland, out_l = skintop_bsm(Y["gland"])
+    restrictor = _orient_z(gland, out).translate(V(D, yg, S["fiber"]))
+    fiber_exit = ((D + out_l, yg, S["fiber"]), (1.0, 0.0, 0.0))
     # mating plugs and hose ends: what the rear needs clear behind the strip (all inside the rear block's 110)
-    keep = [_round_plug((D + 2, yy, S["m12"]), out, 20.0, 55.0) for yy in (cy - 18.0, cy + 18.0)]
-    keep += [_round_plug((D + 3, cy, S["bnc"]), out, 15.0, 45.0),
+    keep = [_round_plug((D + 2, yy, S["m12"]), out, 20.0, 55.0) for yy in (cy + SY["interlock"], cy + SY["reset"])]
+    keep += [_round_plug((D + 3, yb, S["bnc"]), out, 15.0, 45.0),
              _backshell(9, (D + 1, cy, S["de9"]), out, along_y, 45.0),
              _backshell(15, (D + 1, cy, S["da15"]), out, along_y, 45.0),
-             _box(D + 3, D + 63, cy - 17, cy + 17, S["iec"] - 13, S["iec"] + 13)]                     # C13 plug
+             _box(D + 3, D + 63, yi - 17, yi + 17, S["iec"] - 13, S["iec"] + 13)]                     # C13 plug
     for name, (yy, zz) in Y["water"].items():
         keep.append(_cyl(8.0, (xw + 44, yy, zz), out, 60.0))                                          # hose ends
     keepout = cq.Compound.makeCompound(keep)
@@ -282,12 +336,17 @@ def ylr_sm_6u(variant="L1"):
                 fiber_exit=fiber_exit, extent=(-Y["handle_out"], xw + 44.0, -hw, hw, 0.0, Y["body_h"]), spec=Y)
 
 
-def _dsub_local(n, standoffs=True):
-    """D-sub receptacle in its own frame: long axis x, short axis y, outward z, the flange's back face on z = 0."""
+def _dsub_local(n, standoffs=True, flange=True):
+    """D-sub receptacle in its own frame: long axis x, short axis y, outward z, the flange's back face on z = 0.
+    flange=False (#363): mounted from behind the panel, as on the YLR's strip: the shell and the jackscrew standoffs
+    (5 tall) stand on the panel's face at z = 0 and the flange is hidden behind it."""
     fw, sw, sp = {9: (30.81, 16.92, 24.99), 15: (39.14, 25.25, 33.32), 25: (53.04, 38.96, 47.04)}[n]
-    parts = [_box(-fw / 2, fw / 2, -6.27, 6.27, 0, 1.0), _box(-sw / 2, sw / 2, -4.2, 4.2, 1.0, 7.0)]
+    z0 = 1.0 if flange else 0.0
+    parts = [_box(-sw / 2, sw / 2, -4.2, 4.2, z0, z0 + 6.0)]
+    if flange:
+        parts.insert(0, _box(-fw / 2, fw / 2, -6.27, 6.27, 0, 1.0))
     if standoffs:
-        parts += [_hex(4.8, (sx * sp / 2, 0, 1.0), (0, 0, 1), 5.0) for sx in (-1, 1)]
+        parts += [_hex(4.8, (sx * sp / 2, 0, z0), (0, 0, 1), 5.0) for sx in (-1, 1)]
     return _fuse(parts)
 
 
@@ -451,8 +510,15 @@ def input_stack(clock_deg=None):
 # diameters with a groove between, a threaded output end for the protective window's cap, the fiber leaving the back
 # through a strain relief; no dimensions. Diameter scaled from the L1 listing's photo of this fiber's end lying on the
 # chassis (VysAAeSwqxRq7o61, against the 482.6 mm panel at that depth): about 27 mm. Length in proportion to Figure 8.
+# #363 (child 1, recon/front_*.py): the same photo calibrated from its three vanishing points (f 787 px, principal point
+# (606, 459)) and posed on the panel's 265.9 mm edges; a cylinder fitted to the collimator's SAM 2 silhouette, lying on
+# the top face, gives Ø27.4 and 106-113 long (IoU 0.87-0.88). The band is +2.1/-1.8: the mask's edge (+-1 px: 25.6-28.3)
+# and the top face's height (266 flush with the panel, which the corner shows and the strip photo's 266.3 confirms; 258
+# would make it Ø29.5). Ø27 stays: the measurement holds it, and MK-22b's bore (Ø27.1) is cut on arrival as before.
+# IPG publishes no drawing of it (none in P21-010078, P21-010106 or any datasheet; their part layouts are in each unit's
+# unpublished specification), so it stays C. The fiber is L1's measured Ø5.7.
 COLL = dict(d1=27.0, l1=45.0, d2=25.0, l2=50.0, taper=13.0, d_tail=14.0, boot=(12.0, 8.0, 30.0), win_d=12.0,
-            beam_d=5.0, fiber_d=6.0)
+            beam_d=5.0, fiber_d=5.7)
 
 
 def ipg_collimator():

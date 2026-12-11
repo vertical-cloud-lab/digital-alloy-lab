@@ -1,0 +1,75 @@
+# The fiber side, measured from photos (#363, child 1)
+
+This folder measures the L1 laser's fiber side from the eBay listing's photos (287712672728, 1200 × 900, no EXIF). It
+covers the bend restrictor, the process cable, the collimator and the chassis' rear strip and front panel. It follows
+the [reconstruction guide](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/main/cad/library/RECONSTRUCTION.md):
+camera intrinsics from vanishing points, a pose from known objects, SAM 2 silhouettes, and parametric outlines
+fitted by IoU.
+
+No photo, mask or maker's file is committed. [`sources.py`](sources.py) re-fetches the extra sources and checks their
+sha256. The photos come from [`../fetch_sources.py`](../fetch_sources.py). Every number below, with its uncertainty,
+is in [`results.json`](results.json).
+
+## Results
+
+| Quantity | Value | Uncertainty | From |
+|---|---|---|---|
+| Front photo's focal length | 787.2 px | 785–788 (leave one out) | three vanishing points, principal point (606.4, 458.6) |
+| Front photo's pose | lines fit to 0.11 px rms | the top face's W/Hb trade-off (below) | the panel's 265.9 mm edges |
+| Collimator Ø | **27.4** | +2.1 / −1.8 | cylinder fitted to its mask, IoU 0.85–0.90 |
+| Collimator body length | 106–113 | | the same fits |
+| Front panel screws | 4 per row: y ±67.3, ±193.9; z 9.4, 251.5 | ±1.5 | the panel's plane |
+| Strip photo's pose | standoffs reprojected at 0.30 px rms (max 0.48) | distance 302 mm, 298–306 for f ± 10 px | D-sub standoffs and the vertical vanishing point |
+| Strip height check | **266.3** between its top and bottom edges | | the cabinet table gives 266 |
+| Bend restrictor | **Lapp SKINTOP BS-M 16** | IoU M16 0.916, M12 0.80, M20 0.71 | outlines fitted to its mask |
+| Restrictor scale | 0.95 of the M16 drawing (IoU 0.931) | 0.90–1.00 within 0.03 IoU | scale scan |
+| Process cable Ø | **5.7** | ±0.5 | its mask's width at a known depth |
+| Strip heights (base) | gland 235.8; INTERLOCK and RESET 204.2; BNC 173.0; DE-9 148.6; DA-15 123.3; fuses 88; C14 55.1 | ±1.5 for flat parts, ±5 for parts standing 14 mm out | the strip's plane |
+| Strip offsets (+ toward the chassis' +y) | gland +2.6; INTERLOCK −16.0; RESET +13.1; BNC −15.3; fuses −12.4, +7.3; C14 +0.2 | ±2 for flat parts, ±5 for parts standing out | the same |
+| Connector column | 54 mm in from the chassis' side (y −170) | ±2 | the strip's outer corner |
+
+Reprojection and IoU for each view:
+
+| View | Pose residual | Silhouettes |
+|---|---|---|
+| `VysAAeSwqxRq7o61`, front, collimator on top | 0.11 px rms (lines) | collimator IoU 0.867 (27.4 mm), 0.854–0.897 across the cases |
+| `qrAAAeSwI8hq7o64`, rear strip | 0.30 px rms (4 standoffs), the up direction to 0.01° | gland IoU 0.916 (BS-M 16), 0.931 at 0.95 scale |
+| IPG P21-010106 Figure 2-8 | none: a drawing-like photo, uncalibrated | masks only: cable/body width ratio 0.24 |
+
+## What stays open
+
+- **The top face's width.** The front photo can't separate the top face's height from its width:
+  - 414.8 wide at 266 high;
+  - 448.2 (the cabinet table's width) at 258;
+  - centered on the panel's screws at 260.6.
+
+  The corner view (the top face flush with the panel) and the strip photo's 266.3 favor 266. A 415 mm top face would
+  mean side rails, or a top cover narrower than the body. The collimator's Ø depends on this: 27.4 at 266, 29.5 at 258.
+- **Collimator.** IPG publishes no drawing. Its Ø27 stays C. MK-22b's bore (27.1) is cut to the measured diameter
+  on arrival, as before.
+- **Cable.** IPG's Figure 2-8 gives cable/body 0.24. That is 6.6 on a 27.4 body, against 5.7 measured on this
+  unit's cable. The figure is generic, so the 5.7 stands.
+- **L1b** (eBay 257041174571). It has the same strip. Its gland is seen end-on in `YEcAAeSwb5xoiRyl`, about 24
+  across, which fits the BS-M 16 (21.9 across its corners) better than the M20 (28.9). Its cable looks the same
+  (5.5–7.2). Neither was fitted.
+
+## Running it
+
+Python 3.12 with CadQuery 2.8, OpenCV, SciPy, PyMuPDF, PyTorch (CPU) and SAM 2.1. Use the hiera-small checkpoint
+`sam2.1_hiera_small.pt` from facebookresearch/sam2, in `/tmp/sam2ckpt`. Scratch output goes to `/tmp/recon`.
+
+```bash
+cd desktop-lpbf/fast-track/cad/vendor/laser-optics
+python fetch_sources.py                      # the drawings and the listing photos into /tmp/lo-sources
+python recon/sources.py                      # Lapp's catalog and product information, IPG's 2015 guide
+python recon/seg_masks.py                    # SAM 2 masks from the recorded prompts
+python recon/front_vp.py && python recon/front_pose.py && python recon/front_pose3.py
+python recon/front_coll.py && python recon/front_coll_cases.py && python recon/front_hb.py && python recon/front_screws.py
+python recon/strip_vz.py && python recon/strip_pose.py && python recon/strip_measure.py
+python recon/strip_features.py && python recon/strip_edges.py
+python recon/gland_fit.py && python recon/gland_scan.py
+python recon/fig28.py                        # IPG Figure 2-8: masks and the cable/body ratio
+```
+
+`front_cable.py` tried to measure the cable on the coil lying on the top face. The strands overlap and a color
+threshold can't separate them, so it gave no number. It is kept as a record.

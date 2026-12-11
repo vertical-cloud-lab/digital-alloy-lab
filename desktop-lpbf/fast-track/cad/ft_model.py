@@ -1108,7 +1108,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                                                                           eyc), C["alu_dark"], "MK-22b", "optics")
     cbody, cboot, ctail = LO.ipg_collimator()
     co = port + dB * -3.0                                                    # its output face on the adapter's lip
-    add("Collimator (IPG, affixed to the process fiber; Ø27 est.: measure on arrival)",
+    add("Collimator (IPG, affixed to the process fiber; Ø27, 27.4 measured from a photo: measure on arrival)",
         LO.place(cbody, co.toTuple(), s_, eyc), C["ss"], "L1", "optics")
     add("Collimator strain relief (fiber boot)", LO.place(cboot, co.toTuple(), s_, eyc), C["black"], "L1", "optics")
     tail = co + dB * ctail[2]                                                # where the fiber leaves the boot
@@ -1121,7 +1121,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     lzx, lzy = (0, 1, 0), (-1, 0, 0)                                         # chassis x -> +y, chassis y -> -x
     add(f"IPG {yl['spec']['model']}, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
         LO.place(yl["body"], (lx, ly, zb), lzx, lzy), C["laser"], lpid, "optics")
-    add("Fibre bend restrictor (ribbed, at the chassis' rear strip)", LO.place(yl["restrictor"], (lx, ly, zb), lzx, lzy),
+    add("Fibre bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
+        LO.place(yl["restrictor"], (lx, ly, zb), lzx, lzy),
         C["black"], lpid, "optics")
     add("IPG labels: warnings, model, type plate", LO.place(yl["labels"], (lx, ly, zb), lzx, lzy), C["yellow"], lpid,
         "optics")
