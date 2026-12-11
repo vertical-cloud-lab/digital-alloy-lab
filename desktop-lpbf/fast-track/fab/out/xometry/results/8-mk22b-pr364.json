@@ -1,0 +1,135 @@
+{
+ "batch": "8-mk22b-pr364",
+ "started_utc": "2026-12-11T16:16:48Z",
+ "parts": {
+  "MK-22b.step": {
+   "part": "MK-22b.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$198.65 | $286.69 | Save 31% | Arrives by Wed, Dec 30 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "set": [
+    "tightest: ±.0005″ (±0.013mm)",
+    "at 1",
+    "threads: 1",
+    "notes"
+   ],
+   "end": "$219.05 | $316.14 | Save 31% | Arrives by Wed, Dec 30 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 59,
+   "earlier": {
+    "part": "MK-22b.step",
+    "error": "TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Save Configuration\").first to be visible\n"
+   }
+  }
+ },
+ "quote": "Q72-4189-4101",
+ "upload_s": 48,
+ "drawings": {
+  "MK-22b.step": "paired by name (17 s after upload)"
+ },
+ "drawings_s": 64,
+ "configured_s": 105,
+ "qty1": {
+  "MK-22b.step": {
+   "part": "MK-22b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "84.00 mm × 84.00 mm × 36.00 mm, 76874.37 mm³ ｜ 3.307 in × 3.307 in × 1.417 in, 4.691 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 1",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 30",
+     "each": 219.05,
+     "total": 219.05,
+     "list": 316.14
+    },
+    "Standard": {
+     "arrives": "Dec 22",
+     "each": 466.88,
+     "total": 466.88,
+     "list": 806.44
+    },
+    "Fastest": {
+     "arrives": "Dec 17",
+     "each": 821.65,
+     "total": 821.65,
+     "list": 1369.41
+    }
+   },
+   "qty": 1
+  }
+ },
+ "qty1_text": "Dashboard / Quotes / Q72-4189-4101\nQ72-4189-4101\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n1 Part Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-22b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 84.00 mm × 84.00 mm × 36.00 mm, 76874.37 mm³ ｜ 3.307 in × 3.307 in × 1.417 in, 4.691 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 1\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nPrice and Lead Time\nLeast Expensive\nArrives by Dec 30\n$198.65 ea.\n$198.65\n$286.69 (Save $88.04)\nStandard\nArrives by Dec 22\n$343.21 ea.\n$343.21\n$592.83 (Save $249.62)\nFastest\nArrives by Dec 17\n$558.73 ea.\n$558.73\n$931.22 (Save $372.49)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder within the next 12 hours, 40 minutes (11:59PM ET) to arrive by Dec 30.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nTariffs\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "qty_ft1": {
+  "MK-22b.step": {
+   "part": "MK-22b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "84.00 mm × 84.00 mm × 36.00 mm, 76874.37 mm³ ｜ 3.307 in × 3.307 in × 1.417 in, 4.691 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.0005″ (±0.013mm), Locations with tightest tolerance: 1",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 30",
+     "each": 219.05,
+     "total": 219.05,
+     "list": 316.14
+    },
+    "Standard": {
+     "arrives": "Dec 22",
+     "each": 466.88,
+     "total": 466.88,
+     "list": 806.44
+    },
+    "Fastest": {
+     "arrives": "Dec 17",
+     "each": 821.65,
+     "total": 821.65,
+     "list": 1369.41
+    }
+   },
+   "qty": 1
+  }
+ },
+ "total_s": 118,
+ "finished_utc": "2026-12-11T16:18:46Z",
+ "reread_utc": "2026-12-11T16:21:36Z"
+}

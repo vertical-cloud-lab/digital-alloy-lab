@@ -135,45 +135,108 @@ def drawing_threads(cfg: dict, card: dict) -> str:
     return "mismatch"
 
 
+def settings_check(m: dict, card: dict) -> str:
+    """The card's settings against the manifest (the drawing): 'ok', or what differs."""
+    st = card.get("settings") or {}
+    bad = []
+    th = st.get("Threads and Tapped Holes")
+    if m.get("threads") is not None and th is not None and str(th).strip() != str(m["threads"]):
+        bad.append(f"threads {th} (drawing {m['threads']})")
+    tol = st.get("Precision Tolerance", "")
+    if m.get("tight"):
+        if not tol.startswith(m["tight"]):
+            bad.append(f"tolerance {tol[:12]} (drawing {m['tight']})")
+        elif f"tightest tolerance: {m.get('tight_n') or 1}" not in tol:
+            bad.append(f"tolerance locations {tol.split(':')[-1].strip()} (drawing {m.get('tight_n') or 1})")
+    elif tol and not tol.startswith("±.005"):
+        bad.append(f"tolerance {tol[:12]} (drawing standard)")
+    ro = st.get("Precision Surface Roughness", "")
+    if m.get("rough_uin"):
+        if f"{m['rough_uin']}uin" not in ro:
+            bad.append(f"roughness {ro} (drawing {m['rough_uin']} uin)")
+        elif f"Locations: {m.get('rough_n') or 1}" not in ro:
+            bad.append(f"roughness at {ro.split(',')[-1].strip()} (drawing {m.get('rough_n') or 1} location(s))")
+    fin = st.get("Finish", "")
+    if m.get("finish") == "black" and "Black" not in fin:
+        bad.append(f"finish {fin} (drawing black anodize)")
+    return "; ".join(bad) or "ok"
+
+
 def money(x) -> str:
     return "" if x in (None, "") else f"${float(x):,.0f}"
 
 
-def tables_md(rows: list, tot: dict) -> str:
-    L = ["<!-- written by desktop-lpbf/analysis/outsourcing/xometry/fast_track_tables.py -->", "",
-         "| Piece | State | Qty | Xometry qty 1: LE / Std / Fast | Xometry FT-1 qty: LE / Std / Fast | In house h (exp.) | "
-         "In house at $65/h | SendCutSend qty 1 / FT-1 qty | Quote | Call (schedule) | Call (cost only) |",
+def blocks(rows: list, tot: dict, quotes: list) -> dict:
+    """The generated tables, by name. tables.md has them all; xometry-quotes.md takes each between its
+    <!-- name:begin --> and <!-- name:end --> markers."""
+    B = {}
+    L = ["| Quote | Batch | Pieces | Made | Upload | Configured (all pieces) | Arrives (quote page): LE / Std / Fast |",
+         "|---|---|---|---|---|---|---|"]
+    for q in quotes:
+        L.append(f"| `{q['quote']}` | {q['batch']} | {q['n']} | {q['date']} | {q['upload_s'] or '-'} s | "
+                 f"{q['configured_s'] or '-'} s | {q['arrives']} |")
+    B["quotes"] = L
+    L = ["| Piece | State | FT-1 qty | Xometry, qty 1: LE / Std / Fast | Xometry, FT-1 qty: LE / Std / Fast | "
+         "In house, h (expected) | In house at $65/h | SendCutSend, qty 1 / FT-1 qty | Quote | Call (in time) | "
+         "Call (cost only) |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         x1 = " / ".join(money(r.get(f"xometry_qty1_{k}_usd")) or "-" for k in ("least", "standard", "fastest"))
         xf = " / ".join(money(r.get(f"xometry_ft1_{k}_usd")) or "-" for k in ("least", "standard", "fastest"))
         sc = " / ".join(money(v) or "-" for v in (r.get("sendcutsend_usd_qty1"), r.get("sendcutsend_usd_qty_ft1")))
-        if not r.get("xometry_quote"):
-            x1 = xf = "-"
+        if not r.get("xometry_quote") or r.get("xometry_not_priced"):
+            x1 = xf = "not priced" if r.get("xometry_not_priced") else "-"
         L.append(f"| {r['piece']} | {r['state']} | {r['qty_ft1']} | {x1} | {xf} | {r.get('in_house_h_expected') or ''} | "
                  f"{money(r.get('in_house_usd_at_65'))} | {sc} | {r.get('xometry_quote') or ''} | {r['call']} | "
                  f"{r.get('call_cost_only', '')} |")
-    L += ["", "| Lead time | Pieces | All in house | All Xometry | Cheapest mix | Bought / made in the mix |",
-          "|---|---|---|---|---|---|"]
+    B["pieces"] = L
+    L = ["| Lead time | Pieces | All in house | All Xometry | Cheapest mix | Bought / made in the mix |",
+         "|---|---|---|---|---|---|"]
     for k, nm in (("least", "Least Expensive"), ("standard", "Standard"), ("fastest", "Fastest")):
         t = tot[k]
         L.append(f"| {nm} | {t['pieces']} | {money(t['all_in_house_usd'])} | {money(t['all_xometry_usd'])} | "
                  f"{money(t['cheapest_mix_usd'])} | {t['bought']} / {t['made']} |")
     t = tot["any"]
-    L.append(f"| Any (the cheapest of the three, per piece) | {t['pieces']} | {money(t['all_in_house_usd'])} | "
+    L.append(f"| Any: the cheapest of the three, per piece | {t['pieces']} | {money(t['all_in_house_usd'])} | "
              f"{money(t['all_xometry_usd'])} | {money(t['cheapest_mix_usd'])} | {t['bought']} / {t['made']} |")
     t = tot["in_time"]
-    L.append(f"| The cheapest option that arrives in time | {t['pieces']} | | | {money(t['cheapest_mix_usd'])} | "
-             f"{t['bought']} / {t['made']} |")
+    L.append(f"| The cheapest option that arrives by the piece's need date | {t['pieces']} | | | "
+             f"{money(t['cheapest_mix_usd'])} | {t['bought']} / {t['made']} |")
     t = tot["not_priced"]
     if t["pieces"]:
         L.append(f"| Not priced by Xometry (in house in every mix) | {t['pieces']} | {money(t['in_house_usd'])} | | | |")
-    L += ["", "| State | Needed by | Pieces | In house at $65/h | Xometry LE | Xometry Std | Xometry Fast |",
-          "|---|---|---|---|---|---|---|"]
+    B["totals"] = L
+    L = ["| State | Needed by | Pieces priced | In house at $65/h | Xometry LE | Xometry Std | Xometry Fast |",
+         "|---|---|---|---|---|---|---|"]
     for stt, v in tot["by_state"].items():
         L.append(f"| {stt} | {NEED[stt]} | {v['pieces']} | {money(v['in_house_usd'])} | {money(v['xometry_least_usd'])} | "
                  f"{money(v['xometry_standard_usd'])} | {money(v['xometry_fastest_usd'])} |")
-    return "\n".join(L) + "\n"
+    B["states"] = L
+    L = ["| Piece | Threads on the drawing (entered) | Xometry's read of the drawing | Drawing read on the card | DFM |",
+         "|---|---|---|---|---|"]
+    for r in rows:
+        if not r.get("xometry_quote"):
+            continue
+        th = r.get("xometry_threads_read_on_drawing")
+        dfm = r.get("xometry_dfm_summary") or ""
+        if th in ("matches",) and dfm.endswith("passed") and r.get("xometry_drawing_read", "").startswith("yes"):
+            continue
+        L.append(f"| {r['piece']} | {r['callout_threads']} | {th or '-'} | {r.get('xometry_drawing_read', '')} | "
+                 f"{dfm or '-'} |")
+    B["reads"] = L
+    return {k: "\n".join(v) + "\n" for k, v in B.items()}
+
+
+def splice(md: pathlib.Path, bl: dict) -> None:
+    """Put each generated table between its markers in a hand-written page."""
+    if not md.exists():
+        return
+    t = md.read_text()
+    for k, v in bl.items():
+        a, b = f"<!-- {k}:begin -->", f"<!-- {k}:end -->"
+        if a in t and b in t:
+            t = t[:t.index(a) + len(a)] + "\n" + v + t[t.index(b):]
+    md.write_text(t)
 
 
 def main() -> None:
@@ -225,6 +288,7 @@ def main() -> None:
                                              (f"; {q1.get('mismatches')} mismatch" if q1.get("mismatches") else "")
                                              if q1.get("drawing_read") else "no (not read on the card)"),
                        xometry_settings_entered="; ".join(cfg.get("set", [])),
+                       xometry_settings_check=settings_check(m, qf),
                        xometry_dfm=cfg.get("dfm", ""),
                        xometry_error=cfg.get("error", ""), xometry_config_s=cfg.get("seconds"))
             for lead, key in zip(LEADS, ("least", "standard", "fastest")):
@@ -339,7 +403,17 @@ def main() -> None:
             tot["by_state"][stt] = dict(pieces=len(q), in_house_usd=sum(r["in_house_usd_at_65"] for r in q),
                                         **{f"xometry_{k}_usd": round(sum(r.get(f"xometry_ft1_{k}_usd") or 0 for r in q), 2)
                                            for k in ("least", "standard", "fastest")})
-    (X / "tables.md").write_text(tables_md(rows, tot))
+    quotes = []
+    for f in sorted((X / "results").glob("*.json")):
+        q = json.loads(f.read_text())
+        c = next(iter((q.get("qty1") or {}).values()), {})
+        arr = " / ".join(((c.get("options") or {}).get(k) or {}).get("arrives", "-") for k in LEADS)
+        quotes.append(dict(quote=q["quote"], batch=q["batch"], n=len(q.get("qty1") or {}), date=q["started_utc"][:10],
+                           upload_s=q.get("upload_s"), configured_s=q.get("configured_s"), arrives=arr))
+    bl = blocks(rows, tot, quotes)
+    (X / "tables.md").write_text("<!-- written by desktop-lpbf/analysis/outsourcing/xometry/fast_track_tables.py -->\n\n"
+                                 + "\n".join(f"### {k}\n\n{v}" for k, v in bl.items()))
+    splice(FT / "fab" / "out" / "xometry-quotes.md", bl)
     (X / "totals.json").write_text(json.dumps(tot, indent=1))
     print(json.dumps(tot, indent=1))
     print(len(rows), "rows;", sum(1 for r in rows if r.get("xometry_quote")), "quoted")

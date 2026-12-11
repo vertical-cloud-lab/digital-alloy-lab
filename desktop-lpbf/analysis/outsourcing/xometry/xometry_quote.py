@@ -305,8 +305,12 @@ def open_part(page: Page, part: str, tries: int = 3) -> None:
             card = btns.nth(i).evaluate("""el => { let c = el; for (let k = 0; k < 12 && c; k++) { c = c.parentElement;
                 if (c && (c.innerText.match(/\\.step/gi) || []).length === 1) return c.innerText; } return ''; }""")
             if part.lower() in card.lower() and btns.nth(i).is_visible():
+                # A one-part quote shows two matching buttons, and only the second opens the panel: try each.
                 btns.nth(i).click()
-                page.get_by_role("button", name="Save Configuration").first.wait_for(timeout=30000)
+                try:
+                    page.get_by_role("button", name="Save Configuration").first.wait_for(timeout=12000)
+                except Exception:
+                    continue
                 page.wait_for_timeout(3000)
                 return
         page.reload(wait_until="domcontentloaded")
@@ -546,11 +550,21 @@ def configure_part(page: Page, part: str, cfg: dict) -> dict:
             # 32 and 63 uin come with an "Entire Part?" switch, on; off, a Locations box appears. 16 uin has no
             # switch (it is per location from the start).
             sw = page.locator(f"#{ROUGH_ROW} [role=switch]")
+            if not cfg["rough"].startswith("16"):  # 32 and 63 uin: the switch renders a moment after the pick
+                try:
+                    sw.first.wait_for(state="visible", timeout=8000)
+                except Exception:
+                    pass
             if sw.count() and sw.first.get_attribute("aria-checked") == "true":
                 sw.first.scroll_into_view_if_needed()
                 sw.first.click()
                 page.wait_for_timeout(3000)
-            box = page.locator(f"#{ROUGH_ROW} input[type=text], #{ROUGH_ROW} input[type=number]")
+            box = page.locator(f"#{ROUGH_ROW} input[id$='entire-part-quantity'], #{ROUGH_ROW} input[type=text], "
+                               f"#{ROUGH_ROW} input[type=number]")
+            try:
+                box.first.wait_for(state="visible", timeout=5000)
+            except Exception:
+                pass
             if box.count():
                 set_text(page, f"#{ROUGH_ROW} input[id='{box.first.get_attribute('id')}']", cfg["rough_n"])
                 done.append(f"at {cfg['rough_n']} location(s)")

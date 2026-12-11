@@ -1,45 +1,45 @@
 {
  "least": {
-  "pieces": 36,
-  "cheapest_mix_usd": 7560.87,
-  "bought": 28,
-  "made": 8,
-  "all_xometry_usd": 8563.06,
-  "all_in_house_usd": 10765.0
+  "pieces": 47,
+  "cheapest_mix_usd": 9748.33,
+  "bought": 38,
+  "made": 9,
+  "all_xometry_usd": 10756.4,
+  "all_in_house_usd": 14524.0
  },
  "standard": {
-  "pieces": 36,
-  "cheapest_mix_usd": 8536.77,
-  "bought": 24,
-  "made": 12,
-  "all_xometry_usd": 10305.1,
-  "all_in_house_usd": 10765.0
+  "pieces": 47,
+  "cheapest_mix_usd": 11360.01,
+  "bought": 32,
+  "made": 15,
+  "all_xometry_usd": 13472.33,
+  "all_in_house_usd": 14524.0
  },
  "fastest": {
-  "pieces": 36,
-  "cheapest_mix_usd": 9192.19,
-  "bought": 16,
-  "made": 20,
-  "all_xometry_usd": 12165.06,
-  "all_in_house_usd": 10765.0
+  "pieces": 47,
+  "cheapest_mix_usd": 12380.07,
+  "bought": 22,
+  "made": 25,
+  "all_xometry_usd": 16177.93,
+  "all_in_house_usd": 14524.0
  },
  "in_time": {
-  "pieces": 36,
-  "cheapest_mix_usd": 9826.43,
-  "bought": 10,
-  "made": 26
+  "pieces": 47,
+  "cheapest_mix_usd": 12112.94,
+  "bought": 19,
+  "made": 28
  },
  "any": {
-  "pieces": 36,
-  "cheapest_mix_usd": 7417.41,
-  "bought": 29,
-  "made": 7,
-  "all_xometry_usd": 8401.19,
-  "all_in_house_usd": 10765.0
+  "pieces": 47,
+  "cheapest_mix_usd": 9582.97,
+  "bought": 39,
+  "made": 8,
+  "all_xometry_usd": 10572.63,
+  "all_in_house_usd": 14524.0
  },
  "not_priced": {
-  "pieces": 37,
-  "in_house_usd": 9754,
+  "pieces": 26,
+  "in_house_usd": 5995,
   "pids": [
    "MK-02f",
    "MK-03s",
@@ -59,34 +59,23 @@
    "MK-18b",
    "MK-20a",
    "MK-20c",
-   "MK-22b",
-   "MK-24",
    "MK-24s",
-   "MK-25",
-   "MK-26",
-   "MK-27a",
-   "MK-27c",
    "MK-27b",
    "MK-27d",
    "MK-28a",
    "MK-28b",
-   "MK-28c",
-   "MK-28d",
-   "MK-28e",
    "MK-29a",
    "MK-29b",
-   "MK-29c",
-   "MK-29d",
-   "MK-30"
+   "MK-29c"
   ]
  },
  "by_state": {
   "S1": {
-   "pieces": 8,
-   "in_house_usd": 2500,
-   "xometry_least_usd": 1759.93,
-   "xometry_standard_usd": 2016.87,
-   "xometry_fastest_usd": 2310.38
+   "pieces": 9,
+   "in_house_usd": 2840,
+   "xometry_least_usd": 1978.98,
+   "xometry_standard_usd": 2483.75,
+   "xometry_fastest_usd": 3132.03
   },
   "S2": {
    "pieces": 6,
@@ -115,6 +104,13 @@
    "xometry_least_usd": 3357.44,
    "xometry_standard_usd": 3903.58,
    "xometry_fastest_usd": 4592.81
+  },
+  "FT-1T3": {
+   "pieces": 10,
+   "in_house_usd": 3419,
+   "xometry_least_usd": 1974.29,
+   "xometry_standard_usd": 2700.35,
+   "xometry_fastest_usd": 3191.22
   }
  }
 }
