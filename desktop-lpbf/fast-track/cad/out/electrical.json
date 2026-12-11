@@ -7,6 +7,7 @@
     "pi": false,
     "zones": 0,
     "heater_psu": null,
+    "bed": null,
     "zaber": false,
     "fan": false
    },
@@ -53,8 +54,11 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2196,
-     "need_mm": 2606,
+     "route_mm": 2048,
+     "need_mm": 2450,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -64,8 +68,11 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1864,
-     "need_mm": 2258,
+     "route_mm": 1728,
+     "need_mm": 2115,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -75,8 +82,11 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1265,
-     "need_mm": 1628,
+     "route_mm": 1560,
+     "need_mm": 1937,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -86,8 +96,11 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1258,
-     "need_mm": 1621,
+     "route_mm": 1520,
+     "need_mm": 1896,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -97,8 +110,11 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1251,
-     "need_mm": 1613,
+     "route_mm": 1564,
+     "need_mm": 1942,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -110,6 +126,9 @@
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
      "route_mm": 1120,
      "need_mm": 1476,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -121,6 +140,9 @@
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
      "route_mm": 258,
      "need_mm": 571,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -132,6 +154,9 @@
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
      "route_mm": 537,
      "need_mm": 864,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 53.0,
      "design_r": 53.0,
@@ -153,7 +178,12 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": []
+     "blocked_by": [
+      [
+       "Head-plate top flange on both cross-beams (MK-09)",
+       1464
+      ]
+     ]
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -174,14 +204,14 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.26,
-     "dV": 0.33
+     "m": 2.12,
+     "dV": 0.31
     }
    ],
    "notes": [
     "cabinet rails used: A 307 mm, C 84 mm, D 174 mm"
    ],
-   "devices": 40
+   "devices": 42
   },
   "S2": {
    "contents": {
@@ -190,6 +220,7 @@
     "pi": false,
     "zones": 0,
     "heater_psu": null,
+    "bed": null,
     "zaber": false,
     "fan": false
    },
@@ -272,8 +303,11 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2196,
-     "need_mm": 2606,
+     "route_mm": 2048,
+     "need_mm": 2450,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -283,8 +317,11 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1864,
-     "need_mm": 2258,
+     "route_mm": 1728,
+     "need_mm": 2115,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -294,8 +331,11 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1265,
-     "need_mm": 1628,
+     "route_mm": 1560,
+     "need_mm": 1937,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -305,8 +345,11 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1258,
-     "need_mm": 1621,
+     "route_mm": 1520,
+     "need_mm": 1896,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -316,8 +359,11 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1251,
-     "need_mm": 1613,
+     "route_mm": 1564,
+     "need_mm": 1942,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -329,6 +375,9 @@
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
      "route_mm": 1120,
      "need_mm": 1476,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -340,6 +389,9 @@
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
      "route_mm": 258,
      "need_mm": 571,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -351,6 +403,9 @@
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
      "route_mm": 537,
      "need_mm": 864,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 53.0,
      "design_r": 53.0,
@@ -362,6 +417,9 @@
      "name": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
      "route_mm": 1140,
      "need_mm": 1497,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -373,6 +431,9 @@
      "name": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
      "route_mm": 1047,
      "need_mm": 1399,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -384,10 +445,41 @@
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
      "route_mm": 1176,
      "need_mm": 1535,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
      "maker_r": 36.0,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+     "route_mm": 438,
+     "need_mm": 760,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+     "route_mm": 438,
+     "need_mm": 760,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
      "ok": true
     }
    ],
@@ -405,7 +497,12 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": []
+     "blocked_by": [
+      [
+       "Head-plate top flange on both cross-beams (MK-09)",
+       1464
+      ]
+     ]
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -426,19 +523,29 @@
      "plug": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival)",
      "clear_mm": 30.0,
      "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",
+     "clear_mm": 30.0,
+     "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)",
+     "clear_mm": 30.0,
+     "blocked_by": []
     }
    ],
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.26,
-     "dV": 0.33
+     "m": 2.12,
+     "dV": 0.31
     }
    ],
    "notes": [
     "cabinet rails used: A 371 mm, B 57 mm, C 164 mm, D 174 mm"
    ],
-   "devices": 53
+   "devices": 57
   },
   "FT-0": {
    "contents": {
@@ -447,6 +554,7 @@
     "pi": true,
     "zones": 1,
     "heater_psu": "lrs350",
+    "bed": "d40",
     "zaber": false,
     "fan": false
    },
@@ -611,8 +719,11 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2196,
-     "need_mm": 2606,
+     "route_mm": 2048,
+     "need_mm": 2450,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -622,8 +733,11 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1864,
-     "need_mm": 2258,
+     "route_mm": 1728,
+     "need_mm": 2115,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -633,8 +747,11 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1265,
-     "need_mm": 1628,
+     "route_mm": 1560,
+     "need_mm": 1937,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -644,8 +761,11 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1258,
-     "need_mm": 1621,
+     "route_mm": 1520,
+     "need_mm": 1896,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -655,8 +775,11 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1251,
-     "need_mm": 1613,
+     "route_mm": 1564,
+     "need_mm": 1942,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -668,6 +791,9 @@
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
      "route_mm": 1120,
      "need_mm": 1476,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -679,6 +805,9 @@
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
      "route_mm": 258,
      "need_mm": 571,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -690,6 +819,9 @@
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
      "route_mm": 537,
      "need_mm": 864,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 53.0,
      "design_r": 53.0,
@@ -701,6 +833,9 @@
      "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
      "route_mm": 234,
      "need_mm": 545,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 24.0,
      "design_r": 24.0,
@@ -712,6 +847,9 @@
      "name": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
      "route_mm": 1140,
      "need_mm": 1497,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -723,6 +861,9 @@
      "name": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
      "route_mm": 1047,
      "need_mm": 1399,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -734,6 +875,9 @@
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
      "route_mm": 1176,
      "need_mm": 1535,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -745,6 +889,9 @@
      "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
      "route_mm": 1195,
      "need_mm": 1555,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -756,10 +903,41 @@
      "name": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
      "route_mm": 677,
      "need_mm": 1011,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
      "maker_r": 66.0,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+     "route_mm": 438,
+     "need_mm": 1276,
+     "extra_mm": 491,
+     "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+     "route_mm": 438,
+     "need_mm": 1250,
+     "extra_mm": 466,
+     "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
      "ok": true
     }
    ],
@@ -777,7 +955,12 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": []
+     "blocked_by": [
+      [
+       "Head-plate top flange on both cross-beams (MK-09)",
+       1464
+      ]
+     ]
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -803,19 +986,29 @@
      "plug": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival)",
      "clear_mm": 30.0,
      "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",
+     "clear_mm": 30.0,
+     "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)",
+     "clear_mm": 30.0,
+     "blocked_by": []
     }
    ],
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.26,
-     "dV": 0.33
+     "m": 2.12,
+     "dV": 0.31
     }
    ],
    "notes": [
     "cabinet rails used: A 443 mm, B 327 mm, C 401 mm, D 174 mm"
    ],
-   "devices": 69
+   "devices": 73
   },
   "FT-1": {
    "contents": {
@@ -824,6 +1017,7 @@
     "pi": true,
     "zones": 2,
     "heater_psu": "hrp600",
+    "bed": "t3",
     "zaber": true,
     "fan": true
    },
@@ -1019,8 +1213,11 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2196,
-     "need_mm": 2606,
+     "route_mm": 2048,
+     "need_mm": 2450,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1030,8 +1227,11 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1864,
-     "need_mm": 2258,
+     "route_mm": 1728,
+     "need_mm": 2115,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -1041,8 +1241,11 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1265,
-     "need_mm": 1628,
+     "route_mm": 1560,
+     "need_mm": 1937,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1052,8 +1255,11 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1258,
-     "need_mm": 1621,
+     "route_mm": 1520,
+     "need_mm": 1896,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1063,8 +1269,11 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1251,
-     "need_mm": 1613,
+     "route_mm": 1564,
+     "need_mm": 1942,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1076,6 +1285,9 @@
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
      "route_mm": 1120,
      "need_mm": 1476,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -1087,6 +1299,9 @@
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
      "route_mm": 258,
      "need_mm": 571,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -1098,6 +1313,9 @@
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
      "route_mm": 537,
      "need_mm": 864,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 53.0,
      "design_r": 53.0,
@@ -1109,6 +1327,9 @@
      "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
      "route_mm": 234,
      "need_mm": 545,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 24.0,
      "design_r": 24.0,
@@ -1120,6 +1341,9 @@
      "name": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
      "route_mm": 1140,
      "need_mm": 1497,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -1131,6 +1355,9 @@
      "name": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
      "route_mm": 1047,
      "need_mm": 1399,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1142,6 +1369,9 @@
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
      "route_mm": 1176,
      "need_mm": 1535,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -1153,6 +1383,9 @@
      "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
      "route_mm": 1194,
      "need_mm": 1553,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -1164,6 +1397,9 @@
      "name": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
      "route_mm": 677,
      "need_mm": 1011,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -1175,10 +1411,69 @@
      "name": "Fan cable, 2 x 0.5 mm2",
      "route_mm": 599,
      "need_mm": 928,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 23.0,
      "design_r": 23.0,
      "maker_r": 18.0,
+     "ok": true
+    },
+    {
+     "key": "zaber48",
+     "name": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+     "route_mm": 1191,
+     "need_mm": 1514,
+     "extra_mm": 250,
+     "extra_what": "motion-powder's first 250 mm, from the terminal block",
+     "fixed": true,
+     "stock_mm": 1800,
+     "min_bend": 25.0,
+     "design_r": 25.0,
+     "maker_r": 20.0,
+     "ok": true
+    },
+    {
+     "key": "zaber_ac",
+     "name": "Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",
+     "route_mm": 210,
+     "need_mm": 221,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": true,
+     "stock_mm": 1800,
+     "min_bend": 38.0,
+     "design_r": 38.0,
+     "maker_r": 30.4,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+     "route_mm": 438,
+     "need_mm": 1276,
+     "extra_mm": 491,
+     "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+     "route_mm": 438,
+     "need_mm": 1250,
+     "extra_mm": 466,
+     "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
      "ok": true
     }
    ],
@@ -1196,7 +1491,12 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": []
+     "blocked_by": [
+      [
+       "Head-plate top flange on both cross-beams (MK-09)",
+       1464
+      ]
+     ]
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -1222,19 +1522,29 @@
      "plug": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival)",
      "clear_mm": 30.0,
      "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",
+     "clear_mm": 30.0,
+     "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)",
+     "clear_mm": 30.0,
+     "blocked_by": []
     }
    ],
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.26,
-     "dV": 0.33
+     "m": 2.12,
+     "dV": 0.31
     }
    ],
    "notes": [
     "cabinet rails used: A 443 mm, B 327 mm, C 447 mm, D 210 mm"
    ],
-   "devices": 76
+   "devices": 80
   },
   "FT-1V": {
    "contents": {
@@ -1242,7 +1552,8 @@
     "heat": true,
     "pi": true,
     "zones": 2,
-    "heater_psu": "lrs350",
+    "heater_psu": "hrp600",
+    "bed": "d40",
     "zaber": true,
     "fan": true
    },
@@ -1382,13 +1693,13 @@
       "src": "Mean Well DDR-30 data sheet: from the 24 V bus"
      },
      {
-      "supply": "LRS-350-24",
+      "supply": "HRP-600-24",
       "units": 1,
       "V": 24.0,
-      "rated_A": 14.6,
+      "rated_A": 27.0,
       "load_A": 12.5,
-      "use": 0.86,
-      "loss_W": 40.9,
+      "use": 0.46,
+      "loss_W": 52.9,
       "loads": [
        {
         "what": "6 cartridge heaters, 24 V 50 W (all on)",
@@ -1396,10 +1707,10 @@
         "src": "parts.csv H1"
        }
       ],
-      "src": "Mean Well LRS-350 data sheet: 6.8 A at 115 VAC full load"
+      "src": "Mean Well HRP-600 data sheet and test report (115 VAC)"
      }
     ],
-    "mains_A": 15.3,
+    "mains_A": 13.0,
     "mains_parts": [
      [
       "SDR-240-24",
@@ -1414,8 +1725,8 @@
       0.42
      ],
      [
-      "LRS-350-24",
-      5.39
+      "HRP-600-24",
+      3.1
      ],
      [
       "PC (180 W supply, max input)",
@@ -1426,20 +1737,23 @@
       2.5
      ]
     ],
-    "cabinet_W": 109.0,
-    "cabinet_dT_K": 16.1,
+    "cabinet_W": 121.0,
+    "cabinet_dT_K": 17.8,
     "other_W": 33.4,
-    "held_W": 71.0,
-    "held_dT_K": 10.4,
+    "held_W": 73.0,
+    "held_dT_K": 10.8,
     "held_src": "analysis/out/fea/thermal.md: 56.8 W total, steady",
-    "held_mains_A": 10.9
+    "held_mains_A": 10.5
    },
    "cables": [
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2211,
-     "need_mm": 2621,
+     "route_mm": 2062,
+     "need_mm": 2466,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1449,8 +1763,11 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1879,
-     "need_mm": 2273,
+     "route_mm": 1743,
+     "need_mm": 2130,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -1460,8 +1777,11 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1279,
-     "need_mm": 1643,
+     "route_mm": 1574,
+     "need_mm": 1953,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1471,8 +1791,11 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1272,
-     "need_mm": 1636,
+     "route_mm": 1535,
+     "need_mm": 1911,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1482,8 +1805,11 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1265,
-     "need_mm": 1629,
+     "route_mm": 1579,
+     "need_mm": 1958,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1495,6 +1821,9 @@
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
      "route_mm": 1120,
      "need_mm": 1476,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -1506,6 +1835,9 @@
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
      "route_mm": 258,
      "need_mm": 571,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -1517,6 +1849,9 @@
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
      "route_mm": 537,
      "need_mm": 864,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 53.0,
      "design_r": 53.0,
@@ -1528,6 +1863,9 @@
      "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
      "route_mm": 234,
      "need_mm": 545,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 24.0,
      "design_r": 24.0,
@@ -1539,6 +1877,9 @@
      "name": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
      "route_mm": 1140,
      "need_mm": 1497,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -1550,6 +1891,9 @@
      "name": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
      "route_mm": 1047,
      "need_mm": 1399,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1561,6 +1905,9 @@
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
      "route_mm": 1176,
      "need_mm": 1535,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -1572,6 +1919,9 @@
      "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
      "route_mm": 1194,
      "need_mm": 1553,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -1583,10 +1933,69 @@
      "name": "Fan cable, 2 x 0.5 mm2",
      "route_mm": 618,
      "need_mm": 949,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 23.0,
      "design_r": 23.0,
      "maker_r": 18.0,
+     "ok": true
+    },
+    {
+     "key": "zaber48",
+     "name": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+     "route_mm": 1191,
+     "need_mm": 1514,
+     "extra_mm": 250,
+     "extra_what": "motion-powder's first 250 mm, from the terminal block",
+     "fixed": true,
+     "stock_mm": 1800,
+     "min_bend": 25.0,
+     "design_r": 25.0,
+     "maker_r": 20.0,
+     "ok": true
+    },
+    {
+     "key": "zaber_ac",
+     "name": "Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",
+     "route_mm": 210,
+     "need_mm": 221,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": true,
+     "stock_mm": 1800,
+     "min_bend": 38.0,
+     "design_r": 38.0,
+     "maker_r": 30.4,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+     "route_mm": 539,
+     "need_mm": 1381,
+     "extra_mm": 491,
+     "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+     "route_mm": 539,
+     "need_mm": 1355,
+     "extra_mm": 466,
+     "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
      "ok": true
     }
    ],
@@ -1604,7 +2013,12 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": []
+     "blocked_by": [
+      [
+       "Head-plate top flange on both cross-beams (MK-09)",
+       1464
+      ]
+     ]
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -1630,19 +2044,29 @@
      "plug": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival)",
      "clear_mm": 30.0,
      "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",
+     "clear_mm": 30.0,
+     "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)",
+     "clear_mm": 30.0,
+     "blocked_by": []
     }
    ],
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.27,
-     "dV": 0.33
+     "m": 2.13,
+     "dV": 0.31
     }
    ],
    "notes": [
     "cabinet rails used: A 443 mm, B 327 mm, C 447 mm, D 210 mm"
    ],
-   "devices": 74
+   "devices": 78
   },
   "FT-1 (bed d40)": {
    "contents": {
@@ -1650,7 +2074,8 @@
     "heat": true,
     "pi": true,
     "zones": 2,
-    "heater_psu": "lrs350",
+    "heater_psu": "hrp600",
+    "bed": "d40",
     "zaber": true,
     "fan": true
    },
@@ -1790,13 +2215,13 @@
       "src": "Mean Well DDR-30 data sheet: from the 24 V bus"
      },
      {
-      "supply": "LRS-350-24",
+      "supply": "HRP-600-24",
       "units": 1,
       "V": 24.0,
-      "rated_A": 14.6,
+      "rated_A": 27.0,
       "load_A": 12.5,
-      "use": 0.86,
-      "loss_W": 40.9,
+      "use": 0.46,
+      "loss_W": 52.9,
       "loads": [
        {
         "what": "6 cartridge heaters, 24 V 50 W (all on)",
@@ -1804,10 +2229,10 @@
         "src": "parts.csv H1"
        }
       ],
-      "src": "Mean Well LRS-350 data sheet: 6.8 A at 115 VAC full load"
+      "src": "Mean Well HRP-600 data sheet and test report (115 VAC)"
      }
     ],
-    "mains_A": 15.3,
+    "mains_A": 13.0,
     "mains_parts": [
      [
       "SDR-240-24",
@@ -1822,8 +2247,8 @@
       0.42
      ],
      [
-      "LRS-350-24",
-      5.39
+      "HRP-600-24",
+      3.1
      ],
      [
       "PC (180 W supply, max input)",
@@ -1834,20 +2259,23 @@
       2.5
      ]
     ],
-    "cabinet_W": 109.0,
-    "cabinet_dT_K": 16.1,
+    "cabinet_W": 121.0,
+    "cabinet_dT_K": 17.8,
     "other_W": 33.4,
-    "held_W": 71.0,
-    "held_dT_K": 10.4,
+    "held_W": 73.0,
+    "held_dT_K": 10.8,
     "held_src": "analysis/out/fea/thermal.md: 56.8 W total, steady",
-    "held_mains_A": 10.9
+    "held_mains_A": 10.5
    },
    "cables": [
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2196,
-     "need_mm": 2606,
+     "route_mm": 2048,
+     "need_mm": 2450,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1857,8 +2285,11 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1864,
-     "need_mm": 2258,
+     "route_mm": 1728,
+     "need_mm": 2115,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -1868,8 +2299,11 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1265,
-     "need_mm": 1628,
+     "route_mm": 1560,
+     "need_mm": 1937,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1879,8 +2313,11 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1258,
-     "need_mm": 1621,
+     "route_mm": 1520,
+     "need_mm": 1896,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1890,8 +2327,11 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1251,
-     "need_mm": 1613,
+     "route_mm": 1564,
+     "need_mm": 1942,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1903,6 +2343,9 @@
      "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
      "route_mm": 1120,
      "need_mm": 1476,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 56.0,
      "design_r": 56.0,
@@ -1914,6 +2357,9 @@
      "name": "Mains cord to the PC (IEC C13, 18 AWG)",
      "route_mm": 258,
      "need_mm": 571,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 1800,
      "min_bend": 38.0,
      "design_r": 38.0,
@@ -1925,6 +2371,9 @@
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
      "route_mm": 537,
      "need_mm": 864,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 53.0,
      "design_r": 53.0,
@@ -1936,6 +2385,9 @@
      "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
      "route_mm": 234,
      "need_mm": 545,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 24.0,
      "design_r": 24.0,
@@ -1947,6 +2399,9 @@
      "name": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
      "route_mm": 1140,
      "need_mm": 1497,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -1958,6 +2413,9 @@
      "name": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
      "route_mm": 1047,
      "need_mm": 1399,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1969,6 +2427,9 @@
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
      "route_mm": 1176,
      "need_mm": 1535,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -1980,6 +2441,9 @@
      "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
      "route_mm": 1194,
      "need_mm": 1553,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -1991,6 +2455,9 @@
      "name": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
      "route_mm": 677,
      "need_mm": 1011,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -2002,10 +2469,69 @@
      "name": "Fan cable, 2 x 0.5 mm2",
      "route_mm": 599,
      "need_mm": 928,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": false,
      "stock_mm": 2000,
      "min_bend": 23.0,
      "design_r": 23.0,
      "maker_r": 18.0,
+     "ok": true
+    },
+    {
+     "key": "zaber48",
+     "name": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+     "route_mm": 1191,
+     "need_mm": 1514,
+     "extra_mm": 250,
+     "extra_what": "motion-powder's first 250 mm, from the terminal block",
+     "fixed": true,
+     "stock_mm": 1800,
+     "min_bend": 25.0,
+     "design_r": 25.0,
+     "maker_r": 20.0,
+     "ok": true
+    },
+    {
+     "key": "zaber_ac",
+     "name": "Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",
+     "route_mm": 210,
+     "need_mm": 221,
+     "extra_mm": 0,
+     "extra_what": "",
+     "fixed": true,
+     "stock_mm": 1800,
+     "min_bend": 38.0,
+     "design_r": 38.0,
+     "maker_r": 30.4,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+     "route_mm": 438,
+     "need_mm": 1276,
+     "extra_mm": 491,
+     "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
+     "ok": true
+    },
+    {
+     "key": "tc_ext",
+     "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+     "route_mm": 438,
+     "need_mm": 1250,
+     "extra_mm": 466,
+     "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+     "fixed": false,
+     "stock_mm": 5000,
+     "min_bend": 20.0,
+     "design_r": 20.0,
+     "maker_r": 16.0,
      "ok": true
     }
    ],
@@ -2023,7 +2549,12 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": []
+     "blocked_by": [
+      [
+       "Head-plate top flange on both cross-beams (MK-09)",
+       1464
+      ]
+     ]
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -2049,19 +2580,29 @@
      "plug": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival)",
      "clear_mm": 30.0,
      "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",
+     "clear_mm": 30.0,
+     "blocked_by": []
+    },
+    {
+     "plug": "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)",
+     "clear_mm": 30.0,
+     "blocked_by": []
     }
    ],
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.26,
-     "dV": 0.33
+     "m": 2.12,
+     "dV": 0.31
     }
    ],
    "notes": [
     "cabinet rails used: A 443 mm, B 327 mm, C 447 mm, D 210 mm"
    ],
-   "devices": 76
+   "devices": 80
   }
  },
  "notes": []
