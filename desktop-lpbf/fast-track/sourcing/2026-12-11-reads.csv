@@ -291,3 +291,8 @@ read_utc,site,url,title,status,note
 2026-12-11T16:36:39Z,www.laserresale.com,https://www.laserresale.com/?fa=app.browse&type=12,Fiber Lasers | Industrial Lasers | Laser Resale,ok,p3-lr-fiber-all
 2026-12-11T16:37:10Z,www.labx.com,https://www.labx.com/search?sw=fiber+laser,"Search for fiber laser on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",ok,p3-labx-fiber
 2026-12-11T16:37:16Z,www.labx.com,https://www.labx.com/search?sw=fiber+laser,"Search for fiber laser on LabX.com | New, Used and Refurbished Laboratory Equipment | LabX.com",ok,"LabX fiber laser search, Lasers / Laser Systems filter"
+2026-12-11T16:43:29Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,p3-pico-4000
+2026-12-11T16:43:45Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,p3-pico-4000b
+2026-12-11T16:43:54Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,currency set to US Dollar
+2026-12-11T16:44:11Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,p3-pico-4000c
+2026-12-11T16:44:21Z,www.picotech.com,https://www.picotech.com/oscilloscope/4000/picoscope-4000-series,"PicoScope 4224A, 4424A and 4824A Oscilloscopes",ok,"4824A price, US Dollar, with and without probes"

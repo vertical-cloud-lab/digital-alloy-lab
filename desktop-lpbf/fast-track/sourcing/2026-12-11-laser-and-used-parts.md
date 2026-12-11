@@ -243,7 +243,7 @@ pages showed them. "Same" means the same as the row's previous read.
 | P1 | Cleatech glovebox | $2,730.00 | same | 15:39 |
 | MON1b | Computar M0814-MP2 | $164.00 sale (regular $250.00) | same | 15:39 |
 | MON5 | PXR15 sensor, 125Spark, Guangzhou | $268.26 OBO, 10 available; free SpeedPAK; 14-day returns; 418 ratings, 99.8 %, since Dec 2025 | $2.56 lower | 15:42 |
-| MON8 | PicoScope 4824A, Pico Technology | the page loaded, but the price wasn't in its text | - | 15:39 |
+| MON8 | PicoScope 4824A, Pico Technology | US$2,999, or US$3,135 with four probes; "In stock. Available for despatch", "Shipped from Texas". The price shows only after the page's currency is set to US Dollar and 8 channels are picked | same | 15:39, 16:44 |
 
 ### 5.2 Alternatives for the weak or changed rows
 
