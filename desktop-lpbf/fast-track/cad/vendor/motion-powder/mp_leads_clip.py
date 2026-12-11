@@ -72,10 +72,11 @@ def _brace(old):
                                       (0, s2, s2), (1, 0, 0), series=(30, 30))
     EFT.SUP45.clear()
     EFT.SUP45.update(keep)
-    out = [("30-2565", tess(s, 0.05), hex2rgb("#b9c2cc"), 0.55)]
-    for grp, col in ((scr, "#3a3f46"), (was, "#d8d8d8"), (nut, "#8a6d3b")):
+    cut = lambda m: m.clip(normal="x", origin=(0.0, 0.0, 0.0))         # noqa: E731  (the half at x < 0: a section)
+    out = [("30-2565", cut(tess(s, 0.03)), hex2rgb("#b9c2cc"), 1.0)]
+    for grp, col in ((scr, "#3a3f46"), (was, "#e2c35a"), (nut, "#8a6d3b")):
         for x in grp:
-            out.append(("hw", tess(x, 0.05), hex2rgb(col), 1.0))
+            out.append(("hw", cut(tess(x, 0.03)), hex2rgb(col), 1.0))
     return out
 
 
@@ -109,23 +110,24 @@ def main(dest):
     # 1. FT-1, Ø40 bed: the block, its heaters and TC, the bundle to the back wall's gland
     box = ((-160, 140), (-110, 240), (-90, 60))
     a, b = _parts("FT-1", "d40", False, box), _parts("FT-1", "d40", True, box)
-    shots.append(((a, b), (-60.0, 70.0, -15.0), 330.0, 30.0, 150,
+    shots.append(((a, b), (-60.0, 70.0, -15.0), 330.0, 30.0, 150, (-120.0, 360.0),
                   ("Before: ft_model's Ø6 tube (grade D)", "After: 8 leads, 8 splices, the block TC, the loop clamp (B / C)"),
                   "FT-1, Ø40 bed: the well block's heater and thermocouple leads, from the cartridges to the back wall's M20 gland"))
     # 2. FT-1V: the bundle climbs over the vibration motor's cable to the cube's feedthrough
     a, b = _parts("FT-1V", None, False, box), _parts("FT-1V", None, True, box)
-    shots.append(((a, b), (-70.0, 100.0, 20.0), 300.0, 25.0, 120,
+    shots.append(((a, b), (-70.0, 100.0, 20.0), 300.0, 25.0, 120, (-120.0, 360.0),
                   ("Before: the tube", "After: the wires, 7.6 mm over the motor cable, to feedthrough 1"),
                   "FT-1V: the well block's leads in the cube"))
     # 3. the front knee brace's counterbores
     a, b = _brace(True), _brace(False)
-    shots.append(((a, b), (0.0, 0.0, -80.0), 260.0, 20.0, 120,
+    shots.append(((a, b), (0.0, -4.0, -24.0), 130.0, 12.0, 150, (-50.0, 100.0),
                   ("Before: counterbores estimated (seat 8, Ø17, hole 8.5)", "After: 80/20's model (seat 6.35, Ø19.05, hole 8.33)"),
-                  "Front knee brace: 80/20 30-2565 with its M8 x 16 SHCS, 11-6042 washer and 13025 T-nut at each end"))
+                  "Front knee brace, cut on its center plane: 80/20 30-2565, M8 x 16 SHCS, 11-6042 washer and 13025 T-nut at each end"))
     n = 0
-    for scenes, focal, dist, elev, frames, titles, sub in shots:
+    for scenes, focal, dist, elev, frames, (az0, span), titles, sub in shots:
         for i in range(frames):
-            az = math.radians(-120 + 360.0 * i / frames)
+            f = i / frames if span >= 360 else 0.5 - 0.5 * math.cos(2 * math.pi * i / frames)    # round, or there and back
+            az = math.radians(az0 + span * f)
             el = math.radians(elev)
             pos = (focal[0] + dist * math.cos(el) * math.cos(az), focal[1] + dist * math.cos(el) * math.sin(az),
                    focal[2] + dist * math.sin(el))
@@ -133,7 +135,12 @@ def main(dest):
             Image.fromarray(img).save(dest / f"f{n:04d}.png")
             n += 1
         print("scene done", n, flush=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", str(dest / "f%04d.png"),
+    try:
+        import imageio_ffmpeg
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        ff = "ffmpeg"
+    subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", "30", "-i", str(dest / "f%04d.png"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", str(dest / "clip.mp4")], check=True)
     print(dest / "clip.mp4")
 

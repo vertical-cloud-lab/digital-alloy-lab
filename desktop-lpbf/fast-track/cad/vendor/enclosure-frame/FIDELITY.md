@@ -96,7 +96,7 @@ sizes) had wrong, and what it broke:
 | M6 button head screws: × 12 (×42), × 16 into the 45 posts (×10) | **B** | 80/20's part pages | |
 | 13117 drop-in T-nuts (×42), 13129 for the 45 posts (×10) | **B** | [80/20's part pages](https://8020.net/13129.html) | |
 | Braces: 30-3030; the side diagonals and back knee braces cut square on 14014 pivots | **B** | as the profile | |
-| Front knee braces: 80/20 30-2565 45° supports (×2), 160 mm on the long edge, mitred both ends; an M8 × 16 SHCS and an 8.51 mm washer in a counterbore at each end, square into the member's slot | **B** for the outline and hardware, **C** for the counterbores (our estimate: the seat 8 mm off the face, Ø17) | [80/20's page](https://8020.net/30-2565.html) ($27.23 with the screws, washers and two 13025s) | |
+| Front knee braces: 80/20 30-2565 45° supports (×2), 160 mm on the long edge, mitred both ends; an M8 × 16 SHCS and an 8.51 mm washer in a counterbore at each end, square into the member's slot | **A** for the counterbores, **B** for the outline and hardware | [80/20's page](https://8020.net/30-2565.html) ($27.23 with the screws, washers and two 13025s); the counterbores from 80/20's own model of the part, the eDrawings preview its CAD tab loads (`ef_support45.py` fetches it and checks its sha256; not committed): Ø19.05, the seat 6.35 below the mitre face, a Ø8.33 hole, on the mitre face's center | circle fits to the model's vertices: counterbore Ø19.045 (576 vertices, worst 0.07 off the circle), hole Ø8.327 (0.03), seat 6.350, axis 0.001 off the face's center; both ends alike. Each of the model's 7,126 vertices to our surface: median 0.000, p95 0.29, max 0.51 mm (with the estimate 0.015, 0.23, 0.84). A tessellated cylinder's vertices lie on its edges, mostly where it crosses the profile's slots, so the p95 measures our profile's inside (sized to the section area) more than the counterbores; `../../out/ef-support45.json` |
 | M8 self-aligning slide-in T-nuts: 13025 (30 series, in the beam) and 13049 (45 series, in the posts) | **B** | [13025](https://8020.net/13025.html), [13049](https://8020.net/13049.html) (A, B, D, E, F from the pages; the bodies' corners chamfered by us to clear the slots' webs) | |
 | 14014 pivot joint (×8): two 30 × 30 × 7 plates with Ø8.30 holes, the arms and pin; an M8 × 25 SHCS into the brace's end tap, an M6 SHCS and T-nut on the face | **B** | [80/20's page and drawing](https://8020.net/14014.html) | about 22 cm³ drawn; 80/20 lists 0.311 kg, about 45 cm³ of zinc, so the real hinge body is fuller |
 
@@ -113,7 +113,14 @@ M8 end tap (80/20 30-7059).
 so its centre line ends 91.9 mm from the inside corner (the mitred 80 mm brace it replaces had no fastening). At the
 beam it stops at x −152.4, and the collimator starts at −152.3; the collimator's Ø40 body is 16.5 mm off the
 support's edge. Each end's M8 × 16 goes square into the member's slot from a counterbore in the support's outer
-face. The kit's 13025 T-nuts fit the beam's 30 slot; the post ends take 45-series 13049s. The structural FEA
+face. 80/20's page gives no counterbore, but its CAD tab shows 80/20's own model of the part in eDrawings, and
+the preview needs no captcha (the native download does, so we don't use it). `ef_support45.py` reads the
+model's faces out of the preview's HOOPS stream: the counterbore is Ø19.05 (3/4 in.), its seat 6.35 (1/4 in.)
+below the mitre face, the hole Ø8.33 (21/64 in.), both on the mitre face's center. We had estimated Ø17, a seat
+8 mm down and a Ø8.5 hole. The kit's parts are in the same model, and their sizes are the ones we drew: the
+13025 16 × 16 × 6, the screw's head Ø13 × 8 on its 16 mm shank, the washer 16 × 1.6. With the seat 1.65 mm
+higher, the screw's tip now reaches 8.05 mm past the member's face. Every vertex of 80/20's model is within
+0.51 mm of our support. The kit's 13025 T-nuts fit the beam's 30 slot; the post ends take 45-series 13049s. The structural FEA
 (`analysis/fea/ft_struct.py`, `ft_joints.py`) builds its braces from these solids and pushes each end 20 mm into
 the posts; with the pivots, the ends stop 68.1 / 54.3 mm short of the faces, so the FEA has to reach through the
 pivots (or model them) before it is re-run. The posts stand at the
@@ -177,7 +184,8 @@ in FT-1V. Two M4s take it off.
 
 ## Grade D left in this subsystem
 
-None. One estimate is left at grade C: the depth of the 30-2565's counterbores, which 80/20's page does not give.
+None, and no C either. The last C, the 30-2565's counterbores, which 80/20's page does not give, is now read off
+80/20's own model of the part (#363 child 8, `ef_support45.py`).
 
 ## Licenses
 
@@ -185,6 +193,6 @@ None. One estimate is left at grade C: the depth of the 30-2565's counterbores, 
 |---|---|---|
 | Ideal Vacuum | The site's [Terms & Conditions](https://www.idealvac.com/tcs.pdf) (sha256 `3c8e09ba…`) license its software only; the CAD files carry no license. | Nothing grants redistribution: fetch script plus our own models |
 | Saginaw Control & Engineering | The CAD package downloads without a login from the part's page; neither it nor the site states a license. | Fetch script plus our own models |
-| 80/20 | [Terms and conditions](https://8020.net/terms-conditions/): the drawings and CAD stay 80/20's; STEP only behind a form. | The two profile drawings fetched (not committed); our sections from their numbers |
+| 80/20 | [Terms and conditions](https://8020.net/terms-conditions/): the drawings and CAD stay 80/20's; STEP only behind a form (and a captcha). | The two profile drawings and the 30-2565's eDrawings preview fetched (not committed); our sections from their numbers, our counterbores from the preview's |
 | Noctua | Spec pages only; nothing downloaded. | Our outline from the published sizes |
 | Omron | The datasheet is Omron's copyright; Omron's CAD terms forbid disclosing the CAD data (and the STEP needs a login). | The datasheet fetched (not committed; Omron refuses scripted clients, so it may be "blocked"); our drawing from its dimensions |

@@ -16,7 +16,7 @@ per face of each body. This reads the points only:
 
 The file is 80/20's and is not committed: fetch() puts it in /tmp/ef-vcad and checks its sha256.
 
-    python ef_support45.py            # -> out/support45_fit.json and a table
+    python ef_support45.py            # -> ../../out/ef-support45.json
 """
 from __future__ import annotations
 
@@ -125,12 +125,28 @@ def _circle(Q):
     return c, r, float(np.abs(np.linalg.norm(Q - c, axis=1) - r).max())
 
 
+# each end: the mitre's normal (out of the support), a point on its long (outer) edge, and the mitre face's center
+ENDS = ((1, np.array([0, 1, 1]) / math.sqrt(2), np.array([0, -15.0, 0]), np.array([0, 0, -15.0])),
+        (2, np.array([0, 1, -1]) / math.sqrt(2), np.array([0, -15.0, -160.0]), np.array([0, 0, -145.0])))
+
+
+def on_counterbore(P, tol=0.2):
+    """the vertices on a counterbore's wall, its seat or its hole's wall: by their place round the screw's axis (square to
+    the mitre, through the mitre face's center)"""
+    m = np.zeros(len(P), bool)
+    for _, n, _, fc in ENDS:
+        a = (fc - P) @ n                                    # depth below the mitre face
+        rho = np.linalg.norm((P - fc) - np.outer((P - fc) @ n, n), axis=1)
+        m |= (a > -0.05) & (((np.abs(rho - 19.05 / 2) < tol) & (a > 6.3)) | ((np.abs(rho - 8.33 / 2) < tol) & (a < 6.4))
+                             | ((np.abs(a - 6.35) < 0.05) & (rho > 8.33 / 2 - tol) & (rho < 19.05 / 2 + tol)))
+    return m
+
+
 def counterbores(faces):
     """at each end: the mitre face, the seat (planes parallel to it), the through hole and the counterbore (circles in
     the plane square to it). The support's frame: x across, y = -15 its long (outer) edge, z along, from 0 to -160."""
     res = []
-    for end, n, p0 in ((1, np.array([0, 1, 1]) / math.sqrt(2), np.array([0, -15.0, 0])),
-                       (2, np.array([0, 1, -1]) / math.sqrt(2), np.array([0, -15.0, -160.0]))):
+    for end, n, p0, fc in ENDS:
         t = np.cross(n, [1.0, 0, 0])
         d0 = n @ p0
         near = [P for P in faces if (np.abs(P @ n - d0) < 40).all() and (abs(P[:, 2].mean() - p0[2]) < 60)]
@@ -151,8 +167,7 @@ def counterbores(faces):
                         hole_d=2 * cyl[0]["r"] if cyl else None, hole_fit=cyl[0]["err"] if cyl else None,
                         cb_d=2 * cyl[-1]["r"] if cyl else None, cb_fit=cyl[-1]["err"] if cyl else None,
                         cb_npts=cyl[-1]["npts"] if cyl else None,
-                        axis_off=[round(float(v), 3) for v in (cyl[-1]["c"] - [0, (t @ p0) + 30 / math.sqrt(2)])]
-                        if cyl else None,
+                        axis_off=[round(float(v), 3) for v in (cyl[-1]["c"] - [0, t @ fc])] if cyl else None,
                         cb_runs_out_at=-cyl[-1]["depth"][0] if cyl else None))
     return res
 
@@ -200,15 +215,7 @@ def main():
     sols = ours(sup)
     for tag, s in sols.items():
         d = distances(s, P)
-        cbm = np.zeros(len(P), bool)              # the vertices on the counterbores' and holes' faces
-        k = 0
-        for F in sup:
-            c = F.mean(0)
-            _, sv, vt = np.linalg.svd(F - c)
-            on = (sv[2] / math.sqrt(len(F)) >= 1e-3 and len(F) > 100) or (
-                sv[2] / math.sqrt(len(F)) < 1e-3 and abs(abs(vt[2][1]) - math.sqrt(0.5)) < 1e-3 and len(F) < 100)
-            cbm[k:k + len(F)] = on
-            k += len(F)
+        cbm = on_counterbore(P)                    # the vertices on the counterbores, their seats and the holes
         rep[f"fit_{tag}"] = dict(all=dict(median=round(float(np.median(d)), 3), p95=round(float(np.percentile(d, 95)), 3),
                                           max=round(float(d.max()), 3)),
                                  counterbores=dict(n=int(cbm.sum()), median=round(float(np.median(d[cbm])), 3),
@@ -217,9 +224,9 @@ def main():
                                  rest=dict(n=int((~cbm).sum()), median=round(float(np.median(d[~cbm])), 3),
                                            p95=round(float(np.percentile(d[~cbm], 95)), 3),
                                            max=round(float(d[~cbm].max()), 3)))
-    out = HERE / "out"
+    out = HERE.parents[1] / "out"
     out.mkdir(exist_ok=True)
-    (out / "support45_fit.json").write_text(json.dumps(rep, indent=1))
+    (out / "ef-support45.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep, indent=1))
 
 

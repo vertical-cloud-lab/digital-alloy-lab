@@ -51,6 +51,9 @@ CLIP = dict(id=7.94, band_w=9.53, band_t=0.81, cushion=1.0, hole=5.2, tab=11.0,
 STANDOFF = dict(af=7.0, L=35.0, what="M4 x 35 hex standoff, female-female, 7 mm across flats, and an M4 x 8 screw")
 RING = dict(r=2.75, r_splice=4.3, r_trans=5.95, r_spring=3.2, ramp=15.0, ramp_t=25.0)
 R_TRUNK = 25.0                       # the bundle's bends (centerline)
+# a lead whose Ø3.08 sleeve reaches the ring rides out at this radius until the sleeve ends: 2.58 from its neighbors'
+# braids at 45 degrees and 2.75 (1.54 + 0.94 + 0.1)
+R_SL = 3.64
 RULE = dict(lead=6 * KT["braid_d"], ext=6 * EXT["d"], tc_sheath=TC["r_min"], tc_lead=6 * TC["lead"][1])
 
 LAST: dict = {}                      # per state: wire lengths, least bend radii, splice and clamp places
@@ -412,8 +415,9 @@ def build(c, heaters, tc_start, boxes=()):
         if tc is not None:
             for a_, b_, r_ in ((tc["s_sheath_end"], tc["s_t1"], RING["r_trans"]), (tc["s_t1"], tc["s_s1"], RING["r_spring"])):
                 r = np.maximum(r, RING["r"] + (r_ - RING["r"]) * _bump(s, (a_ + b_) / 2, (b_ - a_) / 2, RING["ramp_t"]))
-        for e, r_e in extra:
-            r = np.maximum(r, RING["r"] + (r_e - RING["r"]) * _bump(s, e, SPLICE["shrink_l"] / 2, RING["ramp"]))
+        for item in extra:                                   # (center, radius[, half-length]): a station or a sleeve
+            hw = item[2] if len(item) > 2 else SPLICE["shrink_l"] / 2
+            r = np.maximum(r, RING["r"] + (item[1] - RING["r"]) * _bump(s, item[0], hw, RING["ramp"]))
         return r
 
     def on_ring(theta, s0, s1, splices=()):
@@ -460,43 +464,61 @@ def build(c, heaters, tc_start, boxes=()):
     for n_, (s_near, k, j, start, ax) in enumerate(order):
         par = 0 if n_ < (len(order) + 1) // 2 else 1
 
-        def slot_of(pj, tj, nj, bj, start=start, par=par):
+        def slot_of(pj, tj, nj, bj, start=start, par=par, R=RING["r"], rank=0):
             v = start - pj
             phi = math.atan2(v @ bj, v @ nj)
             mine = [q for q in free if q % 2 == par] or list(free)
-            if not mine:
+            if len(mine) <= rank:
                 return None, None
-            i = min(mine, key=lambda q: abs(math.remainder(SLOTS[q] - phi, 2 * math.pi)))
+            i = sorted(mine, key=lambda q: abs(math.remainder(SLOTS[q] - phi, 2 * math.pi)))[rank]
             th = SLOTS[i]
-            return pj + RING["r"] * (math.cos(th) * nj + math.sin(th) * bj), i
-        best = None
-        tries = [(RULE["lead"] + 4.0, li0), (RULE["lead"], li0), (RULE["lead"] + 4.0, 0.0), (RULE["lead"], 0.0)]
-        for rr_, lm_ in tries:
-            best = _join(start, ax, C, sC, at, slot_of, rr_, boxes, 1.6, avoid=avoid, li_min=lm_,
+            return pj + R * (math.cos(th) * nj + math.sin(th) * bj), i
+
+        def slot_r(R, rank, so=slot_of):
+            return lambda pj, tj, nj, bj: so(pj, tj, nj, bj, R=R, rank=rank)
+        best, r_join = None, RING["r"]
+        # first the free place nearest its side, with the sleeve ending before the ring; failing that, the sleeve may
+        # reach the ring (the lead then rides out at R_SL until its sleeve ends, clear of its neighbors); then the
+        # next-nearest free place
+        tries = [(rr_, lm_, R_, rk_) for rk_ in (0, 1) for rr_, lm_, R_ in (
+            (RULE["lead"] + 4.0, li0, RING["r"]), (RULE["lead"], li0, RING["r"]), (RULE["lead"] + 4.0, 0.0, R_SL),
+            (RULE["lead"], 0.0, R_SL))]
+        for rr_, lm_, R_, rk_ in tries:
+            best = _join(start, ax, C, sC, at, slot_r(R_, rk_), rr_, boxes, 1.6, avoid=avoid, li_min=lm_,
                          obstacles=obstacles, rad=_wire_r, skip_head=5.0)
             if best is not None:
+                r_join = R_
                 break
         if best is None:                                     # none clears: the least overlap
-            cands = [_join(start, ax, C, sC, at, slot_of, rr_, boxes, 1.6, avoid=avoid, li_min=lm_,
-                           obstacles=obstacles, rad=_wire_r, skip_head=5.0, fallback=True) for rr_, lm_ in tries]
-            cands = [x for x in cands if x is not None]
+            cands = [(_join(start, ax, C, sC, at, slot_r(R_, rk_), rr_, boxes, 1.6, avoid=avoid, li_min=lm_,
+                            obstacles=obstacles, rad=_wire_r, skip_head=5.0, fallback=True), R_)
+                     for rr_, lm_, R_, rk_ in tries]
+            cands = [x for x in cands if x[0] is not None]
             if cands:
-                best = min(cands, key=lambda x: x[4])
-                rep["warnings"].append(f"heater {k} lead {j}: no lead-in clears the others; {best[4]:.2f} mm overlap")
+                best, r_join = min(cands, key=lambda x: x[0][4])
+                rep["warnings"].append(f"heater {k} lead {j}: no lead-in clears the others in the point check (deepest "
+                                       f"{best[4]:.2f} mm); mp_leads_check.py measures the solids")
         if best is None:
             for rr_ in (0.7 * RULE["lead"],):
                 best = _join(start, ax, C, sC, at, slot_of, rr_, boxes, 1.6, avoid=avoid)
+            r_join = RING["r"]
             rep["warnings"].append(f"heater {k} lead {j}: lead-in bends under the rule")
         li, sj, Q, slot, ov = best
         free.discard(slot)
         lead_in = _resample(Q, 2.0)
-        wires.append(dict(k=k, j=j, slot=slot, theta=SLOTS[slot], sj=sj, lead_in=lead_in))
+        l_on = max(0.0, li0 - float(_arc(lead_in)[-1]))           # the sleeve's length on the ring
+        own_r = [] if r_join == RING["r"] else [(sj + l_on / 2, r_join, l_on / 2)]
+        wires.append(dict(k=k, j=j, slot=slot, theta=SLOTS[slot], sj=sj, lead_in=lead_in, own=own_r))
         Qh = _resample(Q, 0.5)
         own = dict(kind="wire", P=Qh, r=_wire_r(Qh), same=False)
         mask = outside_ring(Qh)
         own["outside"] = mask
         own["out_q"] = outside_ring
         obstacles.append(own)
+        # and its place in the ring from the join on, so a later lead-in can't come in across it
+        ring_path = _resample(on_ring(SLOTS[slot], sj, sC[-1], own_r), 0.7)
+        obstacles.append(dict(kind="wire", P=ring_path, r=np.where(_arc(ring_path) <= l_on, KT["sleeve_d"] / 2,
+                                                                     max(KT["braid_d"], EXT["d"]) / 2)))
     # splice stations: the wires in every other place of the ring (90 degrees apart, so four splices fit at a
     # station) share one; the two stations 27 mm apart, latest first, off the TC's transition
     run = {}
@@ -505,7 +527,7 @@ def build(c, heaters, tc_start, boxes=()):
         w["li"] = li
         # how far up the trunk the lead reaches: along the wire's own path on the ring (longer than the trunk's on
         # the outside of a bend and up the TC's ramps), 1.5 mm kept for the ramp out to the station's ring
-        tr0 = on_ring(w["theta"], w["sj"], sC[-1])
+        tr0 = on_ring(w["theta"], w["sj"], sC[-1], w["own"])
         a0 = _arc(np.vstack([w["lead_in"][:-1], tr0]))[len(w["lead_in"]) - 1:]
         s_tr = sC[(sC >= w["sj"]) & (sC <= sC[-1])]
         k_run = int(np.searchsorted(a0, KT["lead"] - KT["pin"] + SPLICE["l"] / 2 - 3.0 - 1.5)) - 1
@@ -570,7 +592,7 @@ def build(c, heaters, tc_start, boxes=()):
     all_e = sorted({(best_pair[g], r_of[g]) for g in gs})
     for w in wires:
         e = e_of[(w["k"], w["j"])]
-        trunk = on_ring(w["theta"], w["sj"], sC[-1], all_e)
+        trunk = on_ring(w["theta"], w["sj"], sC[-1], all_e + w["own"])
         full = np.vstack([w["lead_in"][:-1], trunk])
         sF = _arc(full)
         k_e = int(np.argmin(np.abs(sC[(sC >= w["sj"]) & (sC <= sC[-1])] - e)))
