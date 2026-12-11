@@ -1,7 +1,7 @@
 # FT-1's laser: a replacement for L1, and a re-check of every listed part (2026-12-11)
 
 Asked for in [PR 294, comment 7625374645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7625374645).
-All reads are from 2026-12-11, 15:31–16:55 UTC. They went through the lab Pi rig from
+All reads are from 2026-12-11, 15:31–16:59 UTC. They went through the lab Pi rig from
 `CLAUDE.md`: headed Chrome on the runner, its traffic tunnelled through a lab Pi, and `rig.sh check` showed the exit
 network as **AS6510, Brigham Young University**. Pages were opened, read and scrolled with ordinary navigation, clicks and
 typing. Nothing was signed in to, bid on, offered on, messaged, added to a cart or bought. When a site showed a bot check,
@@ -20,7 +20,7 @@ for lasers that run on 120 V, in `2026-12-11-120v-lasers.md`. Of the units here,
 
 1. **L1's own unit may still be for sale.** On eBay, L1 ended on Dec 6 because "the item is no longer available". At
    15:37 UTC OCO Industrial's own store still showed the same unit (SKU M6860) as **"1 in stock · ready to ship" at
-   $2,099.99**, with a 30-day guarantee from delivery (unchanged when I read it again at 16:24). Aucto, which carries
+   $2,099.99**, with a 30-day guarantee from delivery (unchanged when I read it again at 16:24 and 16:58). Aucto, which carries
    OCO's stock, showed the same.
    **Phone OCO first.** `process/` and `control/` were worked out for this unit, and it costs a sixth of the next good
    option.
@@ -116,9 +116,9 @@ Prices are the asking prices as read. "OBO" means "or Best Offer".
 
 | Rank | Unit | Asking price | Where; seller | Delivery end | Cooling; mains | Recourse | Score | What FT-1 would change | Read (UTC) |
 |---:|---|---|---|---|---|---|---:|---|---|
-| 1 | **IPG YLR-400-SM-EOS (L1 itself, OCO SKU M6860)**, made Feb 2015, 19 in. rack chassis, IPG warranty seals in place | **$2,099.99**; OBO via "Request a Quote / Make an Offer" | El Paso TX, LTL freight. OCO Industrial, "industrial surplus since 1986", whose warehouse is open to visitors. eBay listing ended Dec 6; [OCO store](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) and [Aucto](https://www.aucto.com/marketplace/bid/ipg-laser-ylr-400-sm-eos-lab-lasers-photonics-400w-power-1070nm-wavelength/177b1c38-7609-442d-9755-f49a27a305f7) list it | fiber and collimator in the eBay photos (2026-11-27) | probably water (ask); 220 V 1-phase (store), 200–240 V 10 A (label) | 30-day guarantee from delivery, with an RMA | **11** | none: the beam path and `ftctl` were worked out for it. Add the chiller (L10) and circuit C if it is water-cooled | 15:37 |
-| 2 | **IPG YLR-500-AC-Y11**, made 2018, "very good condition"; 6U rack, internal pulse generator (1 Hz–5 kHz) | **$14,000** (new price given as $29,310) | San Francisco area. [Laser Resale item 7622](https://www.laserresale.com/?fa=app.view&it=7622), a broker listing since at least 2009 | "Output beam fiber optic cable with beam delivery", **HLC-8 connector** | **air**; 100–240 V, 1.6 kW (maker's spec, via GoPhotonics) | of the page's "included extras", only "Demonstratable" is ticked: no warranty, and returns aren't stated | **10** | **a collimator that takes the HLC-8 plug**, with a 5 mm beam (IPG makes them; no price read). **Control wiring**: the YLR-AC's interface connector replaces the EOS unit's separate INTERLOCK, MODULATION and ANALOG connectors; `hw/ipg.py`'s RS-232 commands are common to the YLR family, but check them on arrival (`control/README.md` §5). Cap the power at 400 W in `ftctl`. 50 kg, 6U: bench space. No chiller, no circuit C | 15:39 |
-| 3 | **IPG YLR-400-SM-EOS**, label: Made in Germany, Apr 2016, 1/N/PE 200–240 VAC 10 A; connectors INTERLOCK, MODULATION, RS-232, ANALOG CONTROL; water in/out, 3.5 bar | **$3,995 OBO** | Houston TX, freight. [eBay 387576560381](https://www.ebay.com/itm/387576560381); seller texasmetalworking, 26,196 ratings, 100 %, on eBay since 1999; "removed working from a large shop" | **no fiber in the photos** | water; 200–240 V 10 A (label) | 14-day returns, buyer pays return shipping | **9** | if its fiber is intact: none beyond L1's, since it is the same model with the same connectors. If the fiber is cut: IPG has to fit a new fiber and collimator (price and lead time unknown) | 15:54 |
+| 1 | **IPG YLR-400-SM-EOS (L1 itself, OCO SKU M6860)**, made Feb 2015, 19 in. rack chassis, IPG warranty seals in place | **$2,099.99**; OBO via "Request a Quote / Make an Offer" | El Paso TX, LTL freight. OCO Industrial, "industrial surplus since 1986", whose warehouse is open to visitors. eBay listing ended Dec 6; [OCO store](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) and [Aucto](https://www.aucto.com/marketplace/bid/ipg-laser-ylr-400-sm-eos-lab-lasers-photonics-400w-power-1070nm-wavelength/177b1c38-7609-442d-9755-f49a27a305f7) list it | fiber and collimator in the eBay photos (2026-11-27) | probably water (ask); 220 V 1-phase (store), 200–240 V 10 A (label) | 30-day guarantee from delivery, with an RMA | **11** | none: the beam path and `ftctl` were worked out for it. Add the chiller (L10) and circuit C if it is water-cooled | 15:37, 16:58 |
+| 2 | **IPG YLR-500-AC-Y11**, made 2018, "very good condition"; 6U rack, internal pulse generator (1 Hz–5 kHz) | **$14,000** (new price given as $29,310) | San Francisco area. [Laser Resale item 7622](https://www.laserresale.com/?fa=app.view&it=7622), a broker listing since at least 2009 | "Output beam fiber optic cable with beam delivery", **HLC-8 connector** | **air**; 100–240 V, 1.6 kW (maker's spec, via GoPhotonics) | of the page's "included extras", only "Demonstratable" is ticked: no warranty, and returns aren't stated | **10** | **a collimator that takes the HLC-8 plug**, with a 5 mm beam (IPG makes them; no price read). **Control wiring**: the YLR-AC's interface connector replaces the EOS unit's separate INTERLOCK, MODULATION and ANALOG connectors; `hw/ipg.py`'s RS-232 commands are common to the YLR family, but check them on arrival (`control/README.md` §5). Cap the power at 400 W in `ftctl`. 50 kg, 6U: bench space. No chiller, no circuit C | 15:39, 16:58 |
+| 3 | **IPG YLR-400-SM-EOS**, label: Made in Germany, Apr 2016, 1/N/PE 200–240 VAC 10 A; connectors INTERLOCK, MODULATION, RS-232, ANALOG CONTROL; water in/out, 3.5 bar | **$3,995 OBO** | Houston TX, freight. [eBay 387576560381](https://www.ebay.com/itm/387576560381); seller texasmetalworking, 26,196 ratings, 100 %, on eBay since 1999; "removed working from a large shop" | **no fiber in the photos** | water; 200–240 V 10 A (label) | 14-day returns, buyer pays return shipping | **9** | if its fiber is intact: none beyond L1's, since it is the same model with the same connectors. If the fiber is cut: IPG has to fit a new fiber and collimator (price and lead time unknown) | 15:54, 16:58 |
 | 4 | **SPI redPOWER R4 (SP-400C-0005)**, made 2009, "New or Like New"; single mode (M² < 1.1, TEM00), 400 W CW or modulated to 100 kHz; **220 h system, 34 h emission**; comes with a Dell netbook running SPI's control GUI | **$32,725** (new price given as $62,390) | Germany. [Laser Resale item 6252](https://www.laserresale.com/?fa=app.view&it=6252) | **10 m fiber with a 5 mm collimator** | water; 240 VAC (phase and current not stated) | no warranty ticked (only "Demonstratable") | **8** | the 5 mm collimator matches the beam path. **An SPI backend for `ftctl`** and wiring to SPI's interface connector, as rank 7. Chiller. Shipping from Germany and import duty on top | 15:38 |
 | 5 | **IPG YLR-500-AC**, "power on tested, not functional tested. selling as it is"; origin given as United States | **$4,999.90** + about $1,950 shipping (C$2,812) + import duties | Seoul, South Korea. [eBay 226548728754](https://www.ebay.com/itm/226548728754); IndustrialPartsShop, 10,790 ratings, 100 %, since 2012 | not checked | air; 100–240 V, 1.6 kW (maker's spec) | no returns | **7** | as rank 2: HLC-8 or other collimator (ask), control wiring | 15:43 |
 | 6 | **IPG YLR-500-WC**, "Industrial Optical Ethernet Interface"; no label in the photos | **$1,300 OBO** | Vallejo CA. [eBay 397901546949](https://www.ebay.com/itm/397901546949); a seller with 86 ratings, 100 %, on eBay since 2016 | fiber leaves the back panel; end not shown | water; not read | no returns | **6** | collimator unknown; control wiring to the YLR's interface connector; chiller | 15:54 |
@@ -218,7 +218,7 @@ pages showed them. "Same" means the same as the row's previous read.
 
 | ID | Part | Listing as read | Change | Read (UTC) |
 |---|---|---|---|---|
-| L1 | IPG YLR-400-SM-EOS, OCO M6860 | eBay: ended Dec 6. OCO store and Aucto: $2,099.99, "1 in stock · ready to ship" | ended on eBay | 15:37, 15:40, 16:24 |
+| L1 | IPG YLR-400-SM-EOS, OCO M6860 | eBay: ended Dec 6. OCO store and Aucto: $2,099.99, "1 in stock · ready to ship" | ended on eBay | 15:37, 15:40, 16:24, 16:58 |
 | L1b | IPG YLR-200-SM-EOS, Procom11, Houston | $2,450.00, "Refurbished by the original Manufacturer"; 30-day returns; 202 ratings, 100 %, since 2011 | same | 15:41 |
 | L2 | IPG P30-001277 collimator, TEMPEST SUPPLY, Minneapolis | $495.00 OBO, free delivery, 30-day returns; 8,165 ratings, 100 %, since 2003 | same | 15:41 |
 | L3 | SCANLAB hurrySCAN 25, CDN Systems, Leander TX | $1,286.29 OBO + $53.73 UPS Ground; 30-day returns; 93,180 ratings, 99.9 %, since 1999 | same | 15:36 |
@@ -315,7 +315,7 @@ read them only through TrustedParts, because mouser.com and newark.com showed bo
 
 ## 6. Power: which outlet each candidate needs
 
-No floor-plan photos have been posted in PR 294 (checked at 16:28 UTC), so the machine isn't placed. The room's circuits
+No floor-plan photos have been posted in PR 294 (checked at 16:28 and 16:59 UTC), so the machine isn't placed. The room's circuits
 are in [`../day0/cb154-facility.md`](../day0/cb154-facility.md) (from R4939's electrical sheet). In short, no
 208/240 V circuit was planned for a laser, but the atomizer's heat-exchanger circuit (two-pole, **1PA-3,5**, with a
 Type F receptacle) may be unused, because the heat exchanger plugs into the atomizer.
@@ -427,7 +427,7 @@ country), and the beam quality or the fiber core of its D25-F50 WC collimator's 
 | DuckDuckGo | the search box didn't respond to clicks (no challenge) | used Bing instead |
 
 No check was clicked or solved, and nothing was retried in a loop. The Pi only relayed traffic: nothing was installed or
-written on it.
+written on it. `rig.sh stop` ran at 16:59.
 
 **Searches run:**
 - 21 on Google and Bing:
@@ -451,6 +451,9 @@ written on it.
 - Fourth pass, parts (16:44–16:55): the PicoScope page with its currency set to US Dollar; TrustedParts.com for C4,
   C5, S5, S6 and MON1; the HQ camera at Micro Center, Adafruit, PiShop.us, SparkFun and CanaKit; two Brennan tees on
   motion.com (G3b); Edmund's search for 38-990, US and UK (L8); 8 Bing searches.
+- Fifth pass (16:57–16:59): five ebay.ca searches (IPG YLR-400, IPG YLR-500, IPG 400 W single-mode, SPI redPOWER,
+  500 W single-mode 1070). No new 400–500 W CW single-mode listing; the new "500 W single-mode" items are pulsed
+  laser cleaners. Then the top three listings once more: all unchanged.
 - 4 LabX searches. Page 1 of each had no 400–500 W single-mode fiber laser. Of the 174 results for "fiber laser", I
   read the 22 in its "Lasers / Laser Systems" category on the third pass: none above 200 W.
 - OCO Industrial, Aucto, Equipt, Surplus Record, Machinio, Artisan, Bid on Equipment, GovDeals, AllSurplus, Laser
