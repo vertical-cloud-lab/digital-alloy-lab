@@ -2438,12 +2438,6 @@
      "at_hx": -70.0
     },
     {
-     "mover": "Carriage bracket and arm (MK-28)",
-     "part": "Well-block heater and TC leads (T3)",
-     "min_gap_mm": 2.05,
-     "at_hx": -70.0
-    },
-    {
      "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
      "part": "Stage shield (MK-12)",
      "min_gap_mm": 2.4,
@@ -2454,6 +2448,12 @@
      "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
      "min_gap_mm": 3.0,
      "at_hx": -31.9
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 3.09,
+     "at_hx": -70.0
     }
    ],
    "piston": {
@@ -5884,12 +5884,6 @@
      "at_hx": -70.0
     },
     {
-     "mover": "Carriage bracket and arm (MK-08)",
-     "part": "Well-block heater and TC leads",
-     "min_gap_mm": 2.05,
-     "at_hx": -70.0
-    },
-    {
      "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
      "part": "Stage shield (MK-12)",
      "min_gap_mm": 2.4,
@@ -5900,6 +5894,12 @@
      "part": "Exhaust collector (MK-11)",
      "min_gap_mm": 2.89,
      "at_hx": -31.9
+    },
+    {
+     "mover": "X-LSM carriage",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 3.09,
+     "at_hx": -70.0
     }
    ],
    "sight": {
