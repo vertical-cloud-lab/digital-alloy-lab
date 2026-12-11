@@ -71,9 +71,10 @@ def passages():
             f"{ch.get('PO', 0)} purchase orders, and the lab's own PC. The chart gives each vendor's lead time and "
             f"transit, and which arrivals hold up which stage. The boxes arrive on their days, each with its cost and "
             f"the running total."),
-        1: (f"S1, the optics bench, starts on {say_date(D(s1['start']))}. Its boxes are unpacked, and each part goes in "
-            f"along a path checked every two millimeters against what is already there; a part with no clear path "
-            f"fades in, and the panel says so. Then the guide laser traces "
+        1: (f"S1, the optics bench, starts on {say_date(D(s1['start']))}. Its boxes are unpacked, and the parts go in "
+            f"in the reverse of the order the finished stage comes apart, each along a path checked every two "
+            f"millimeters against what is already there. A part with no clear path fades in, and the panel says what "
+            f"holds it. Then the guide laser traces "
             f"the scanner's field on the target. S1's checks are done on {say_date(D(s1['milestone_date']))}."),
         2: (f"S2 closes a stainless box round the beam: the window stack, the beam tube and the interlocks. Then four "
             f"hundred watts goes through the window into the water-cooled dump, with the box interlocked. Full power "
@@ -89,8 +90,8 @@ def passages():
             f"layer, and five hundred layers of thirty microns build the first coupons, on "
             f"{say_date(D(f1['milestone_date']))}."),
         5: (f"FT-1T3 swaps in the three-bar plate: a one hundred twelve by fifty-one millimeter substrate in a heated "
-            f"well block. Three tensile-bar blanks grow eleven millimeters tall. This hatch is drawn by the video; "
-            f"there is no process program for it yet. First bars on {say_date(D(t3['milestone_date']))}."),
+            f"well block. The laser hatches the T3 build program, and three tensile-bar blanks grow eleven "
+            f"millimeters tall in three hundred sixty-six layers. First bars on {say_date(D(t3['milestone_date']))}."),
         6: (f"The hopper is the fallback. The doser-line study recommends, once a bench day proves it, a doser on a "
             f"fixed bridge that lays a weighed line of powder for the blade to spread, for about a thousand dollars. It "
             f"is drawn here as FT-1's planned upgrade, see-through, because this schedule doesn't buy it."),

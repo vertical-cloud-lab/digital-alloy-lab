@@ -615,7 +615,13 @@ def tube_removal(state="FT-1", travel=60.0, step=2.0):
         vec = np.array([1.0, 0.0, 0.0]) if ax == "x" else np.array([0.0, 1.0, 0.0])
         poses = [(d, np.eye(3), sgn * d * vec) for d in np.arange(0.0, travel + 1e-6, step)]
         rows, hits = fcl_sweep(statics, [mover], poses, "tube")
+        hb = half.BoundingBox()
+        width = hb.xlen if ax == "x" else hb.ylen
+        first = min(h["pose"] for h in hits) if hits else None
+        free = travel if first is None else max(0.0, first - step)
         out[lab] = dict(poses=len(poses), travel_mm=travel, n_contacts=len(hits), contacts=hits[:6],
+                        first_contact_at_mm=first, free_mm=round(free, 1), half_width_mm=round(width, 1),
+                        clear=bool(free >= width + 5.0),     # slid past its own width: off the bore and the collar
                         nearest=[{k: v for k, v in r.items() if k != "sweep"} for r in rows[:4]])
     out["section_length_mm"] = round(bb.zlen, 1)
     return out
@@ -713,7 +719,8 @@ def bed_swap(beds=("t3", "d40", "d25"), step=2.0):
        lifted straight up until the rod's end is 2 mm over the block top (the pigtail's wires follow it up through the
        gland, as in the FT-1 -> FT-1V steps);
     2. with the hopper set off its carriage (it swaps with the bed) and the feed tube and exhaust branches undone at the
-       nozzle and the collector: the block with its nozzle, collector, heaters and TC lifted 60 mm, moved forward
+       nozzle and the collector (on the T3 block, the exhaust lines' SS-810-6-6 reducing unions taken off the
+       collector's port stubs, #363: the merged model's stubs sit inside them): the block with its nozzle, collector, heaters and TC lifted 60 mm, moved forward
        (-y) until its front is 10 mm off the box's front wall, then lifted until its underside clears the box's rim
        by 5 mm. Its leads are unplugged at the wall and travel with it. The Ø25 sleeve is screwed under the Ø40 block,
        so it comes out with that block. Putting a bed in is the same path backward."""
@@ -741,7 +748,8 @@ def bed_swap(beds=("t3", "d40", "d25"), step=2.0):
         up1 = 60.0
         up2 = math.ceil((L["rim"] + 5.0 - (bb.zmin + up1)) / step) * step
         legs = [("z", up1)] + ([("y", -fwd)] if fwd > 0 else []) + [("z", up2)]
-        skip_b = ("Bench top", "Surface thermocouples", "Well-block heater and TC leads")
+        skip_b = ("Bench top", "Surface thermocouples", "Well-block heater and TC leads",
+                  "Exhaust line, right: SS-810-6-6", "Exhaust line, left: SS-810-6-6")   # the unions come off the stubs
         r_bk = _swap_leg(rest, blk, legs, f"{bed} block", skip_b, step)
         r_bk2 = _swap_leg(rest, blk, legs, f"{bed} block, holder off", skip_b + ("Cover-slide holder", "Cover slide"),
                           step)
@@ -1013,6 +1021,14 @@ def main():
         write_md(res)
         print(f"added the bed swap to out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
         return
+    if only == ["swaps"]:                       # #363: redo the bed swap and the tube removal into a full run's outputs
+        res = json.loads((OUT / "checks.json").read_text())
+        res["bed_swap"] = bed_swap()
+        res["tube_removal"] = {st: tube_removal(st) for st in ("FT-1", "FT-1V")}
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"redid the bed swap and the tube removal in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
     if only == ["apertures"]:                   # #348: redo the apertures and field limits (they need no parts)
         res = json.loads((OUT / "checks.json").read_text())
         for st, bed in (("S2", None), ("FT-1", None), ("FT-1V", None), ("FT-1", "d40")):
@@ -1188,9 +1204,14 @@ def write_md(res):
                    md_table([{k: v for k, v in c.items()} for c in d["first_contact"]["contacts"]])]
     tr = res["tube_removal"]
     md += ["**Beam tube's centre section, the two half-shells slid straight out sideways with no lift** (python-fcl, "
-           "2 mm steps over 60 mm (a half-shell is 30 mm wide) against every fixed part; both locating spigots are inside "
-           "the bore, and the window-stack screws are countersunk flush):", "",
-           md_table([dict(state=st, half_shell=h, contacts=v[h]["n_contacts"], section_length_mm=v["section_length_mm"],
+           "2 mm steps over 60 mm against every fixed part; both locating spigots are inside the bore, and the "
+           "window-stack screws are countersunk flush). A half-shell is free to come away once it has slid its own "
+           "width plus 5 mm (off the bore and the lens collar): `free_mm` is how far it slides before its first "
+           "contact, `clear` says whether that is enough:", "",
+           md_table([dict(state=st, half_shell=h, contacts=v[h]["n_contacts"], free_mm=v[h].get("free_mm"),
+                          half_width_mm=v[h].get("half_width_mm"), clear=v[h].get("clear"),
+                          first_contact=(v[h]["contacts"][0]["part"].split(" (")[0] if v[h]["contacts"] else ""),
+                          section_length_mm=v["section_length_mm"],
                           nearest=", ".join(f"{n['part'].split(' (')[0]} {n['min_dist_mm']}" for n in v[h]["nearest"][:3]))
                      for st, v in tr.items() for h in v if h.endswith("half-shell")])]
     md += ["**Taking the box off the frame (FT-1 -> FT-1V)**, numbers from the model (plate at the top of its stroke):", "",

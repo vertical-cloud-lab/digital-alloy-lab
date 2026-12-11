@@ -7,13 +7,17 @@ Everything is drawn from the working tree's model (FT_MODEL_REV is forced to "")
 keyed by a hash of every .py under cad/, so the frames are the model on this branch. The round-1 engine, planner and
 collision test (../engine.py, ../plan.py, ../collide.py) are reused unchanged:
 
-  * a part or a group comes in along a path that plan.py checks every 2 mm against everything already drawn (the mover
-    shrunk 0.3 mm, a 1.5 mm depth limit). Groups are a parts.csv line or MK number (pid) and any parts the model draws
-    overlapping each other at rest, which travel together;
+  * a part or a group comes in along a path checked every 2 mm against everything already drawn (the mover shrunk
+    0.3 mm, a 1.5 mm depth limit). v2.1 (FT_V2_SEQ, on by default): the order and the paths come from taking the
+    finished stage apart (`_disasm`: the latest group in the story first among those free to go, on a straight or
+    two-leg path, else a grid search), reversed; a kept part in the way is lifted out and put back; a cable with no
+    path is laid along its route. Groups are a vendor part's bodies ('name [body]') and any parts the model draws
+    overlapping each other at rest, which travel together (v2 also joined a parts.csv line or MK number);
   * a new part the model draws overlapping a part already in place (a screw in its tapped hole, a cable end in its
     gland) may overlap it as far as it does at rest and no further, all the way in (`JWorld`); every such pair and its
     depth is written to /tmp/ft-video2/v2-joints.json, and audit2.py allows exactly those pairs to exactly that depth;
-  * a part with no clear path fades in where it sits, and is counted (`FADES`), never moved through anything.
+  * a part with no clear path fades in where it sits, and is counted (`FADES`) with what holds it, never moved
+    through anything.
 
     build(n) -> Story for chapter n (0-8)
 """
@@ -54,7 +58,7 @@ STAGGER = 0.30                       # s between the starts of parts coming in t
 BUDGET = float(os.environ.get("FT_V2_BUDGET", "0") or 0)  # s of path planning a chapter; past it, groups fade in (0: none)
 FADE_STAGGER = 0.10                  # fades in place follow each other this closely (they move nothing)
 SWAP = False                         # re-ordering blocked groups: too slow on this model (O(n^2) re-plans)
-E.HAND_V, E.HAND_A = 1500.0, 6000.0  # parts carried in at 1.5 m/s (a time-lapse of the assembly; round 1: 0.8 m/s)
+E.HAND_V, E.HAND_A = 3000.0, 12000.0  # parts carried in at 3 m/s (a time-lapse of the assembly; v2: 1.5, round 1: 0.8)
 LAYER = 0.030
 MIN_SHOT = 5.0                       # s: the staging shot is held at least this long (video_qa: median run >= 4 s)
 
@@ -829,7 +833,7 @@ class Story:
                 par[ra] = rb
         by = {}
         cab = {k for k in keys if self.CABLE.search(tl.actors[k].label) and tl.actors[k].group not in ("piston", "recoater")}
-        door = {k for k in keys if tl.actors[k].label.endswith(" (door)")}
+        door = {k for k in keys if tl.actors[k].label.endswith(" (door)") or re.search(r" \(half \d\)$", tl.actors[k].label)}
         for k in keys:
             a_ = tl.actors[k]
             if k in cab or k in door:
@@ -1569,6 +1573,23 @@ class Story:
             old = sorted(S.CACHE.glob(f"v2-seq-ch{self.num}-*.json"), key=lambda q: q.stat().st_mtime)
             cpath = old[-1] if old else cpath
         cached = json.loads(cpath.read_text()) if cpath.exists() and not os.environ.get("FT_V2_REPLAN") else None
+        if cached is not None:                         # a plan made before a part was split in two: the halves together
+
+            def fix(g):
+                out_ = []
+                for k in g:
+                    if k not in tl.actors and f"{k} (half 1)" in tl.actors:
+                        out_ += [f"{k} (half 1)", f"{k} (half 2)"]
+                    else:
+                        out_.append(k)
+                return out_
+            for ph in ("in", "out", "x"):
+                cached[ph] = [(fix(g), w_, h) for g, w_, h in cached[ph]]
+            for ph in ("st_in", "st_out", "st_x"):
+                cached[ph] = [fix(g) for g in cached[ph]]
+            cached["temp"] = fix(cached["temp"])
+            if not all(k in tl.actors for ph in ("st_in", "st_out", "st_x") for g in cached[ph] for k in g):
+                cached = None
         if cached is not None and all(k in tl.actors for ph in ("in", "out", "x") for g, _, _ in cached[ph] for k in g):
             def tup(ph):
                 return [(list(g), None if w_ is None else [tuple(p_) for p_ in w_], h) for g, w_, h in cached[ph]]
@@ -1676,7 +1697,7 @@ class Story:
                 end = t0 + Pm.T
             moving.append((end, slo, shi, vert, False))
             t_end = max(t_end, end)
-            cur = t0 + stagger
+            cur = t0 + (FADE_STAGGER if how == "stuck" or way is None else stagger)
         tl.t = max(t_end, cur) + 0.2
         _flush()
 
@@ -1895,7 +1916,7 @@ def stage_chapter(num, key):
         tl.wait(MIN_SHOT - (tl.t - t_shot))
     tl.shot(CAMS[STAGE_CAM[key]])
     tl.caption(f"{key}: parts go in", "each along a path checked every 2 mm against what is already there")
-    s.speed("assembly time-lapse: parts carried at 1.5 m/s, set down at 90 mm/s")
+    s.speed("assembly time-lapse: parts carried at 3 m/s, set down at 90 mm/s")
     s.build_up()
     tl.overlay("adding", None)
     return s
