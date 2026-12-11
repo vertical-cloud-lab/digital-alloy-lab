@@ -117,6 +117,20 @@ Prices are the asking prices as read. "OBO" means "or Best Offer".
 | 7 | **SPI SP-400C-W-S6-A-A** ("400 W redPOWER HS"), made Oct 2010, refurbished by SPI in 2012, **< 10 h**, unused since | **$19,950** (new price given as $37,000) | Minneapolis. [Laser Resale item 5974](https://www.laserresale.com/?fa=app.view&it=5974) | not stated ("key and original box") | water; not read | no warranty ticked under the page's included extras (only "Demonstratable"); the text's "about 6 months of warranty left" dates from 2012 | **6** | **an SPI backend for `ftctl`**: SPI's interface and serial commands are not IPG's. Control wiring to SPI's interface connector. Chiller | 15:38 |
 | 8 | **IPG YLR-400-WC**, three units: 2020 ([eBay 366807456317](https://www.ebay.com/itm/366807456317): label Made in Germany, Mar 2020, 200–240 VAC 1-phase, 1,600 VA; laser label "max average output power 500 W CW"), [366807457643](https://www.ebay.com/itm/366807457643) and [366807460019](https://www.ebay.com/itm/366807460019) (2017 and 2019 in earlier titles). The 2020 listing's item specifics say "Country of Origin: China", but its label reads Made in Germany | **$4,500 OBO each** | Springfield TN, freight or local pickup. LamonSurplusEquipment, 78 ratings, 100 %, on eBay since Aug 2025 | yellow armored fiber attached, ending in a capped cylindrical head (ask for its part number) | water; 200–240 V 1-phase, 1,600 VA (label; about 7.7 A at 208 V) | no returns | **5** | collimator unknown; control wiring to the YLR's interface connector; chiller. With a power-on video it would score 7 | 15:49 |
 
+**Listing details** (the fields the request asked for that the table above doesn't show). Back-reflection protection
+isn't stated for any unit. Ask the maker with each serial number (§7).
+
+| Rank | Listed or revised | Photos of this unit | Country of manufacture | Hours, test record |
+|---:|---|---|---|---|
+| 1 | eBay listing ended Dec 6; OCO's store shows no date | yes: the unit, its coiled fiber and collimator, a patent label | not recorded (the label read on 2026-11-27 gave the date and supply only) | not stated; "Unit in mint condition", IPG warranty seals in place |
+| 2 | not shown | yes: the unit with its fiber | not stated | not stated (the hours field reads "San Francisco area"); a video offered |
+| 3 | not shown | yes: the unit, its label and its connector panel | Germany (label) | not stated; "removed working from a large shop" |
+| 4 | not shown | yes: the unit, the collimator, the model label | not stated; the unit is in Germany now | 220 h system, 34 h emission |
+| 5 | revised May 3, 2026 | 17 photos, not checked | "United States" (item specifics) | not stated; "power on tested, not functional tested" |
+| 6 | revised Dec 6, 2026 | yes: the unit; no label | not shown | not stated |
+| 7 | not shown | the crate and the unit | not stated | < 10 h |
+| 8 | revised Dec 1, 2026 (relisted after the Nov 19 auctions ended unsold) | yes: the 2020 unit, its label and its fiber | Germany (the 2020 unit's label) | not stated |
+
 Screenshots of the top three listings, cropped to the listing:
 [1, OCO M6860](img/2026-12-11-laser-1-oco-m6860.png) ·
 [2, Laser Resale 7622](img/2026-12-11-laser-2-laserresale-7622.png) ·
