@@ -654,7 +654,10 @@ def quote_data(page: Page, quote: str, timeout_s: int = 40) -> dict:
         out["parts"][p.get("part_name")] = dict(
             qty=p.get("quantity_ordered"), selected=p.get("selected_price_tier"),
             tiers={e.get("tier"): dict(lead_days=e.get("lead_time"), price=e.get("autoquoted_price"),
-                                      selectable=e.get("customer_selectable"), made=e.get("production_location"))
+                                      selectable=e.get("customer_selectable"), made=e.get("production_location"),
+                                      # minutes after midnight by which an order must be placed for this lead time
+                                      # (840, 2 pm, on expedite where it is offered; 1439 elsewhere)
+                                      order_cutoff_min=e.get("order_cutoff_time_since_midnight"))
                    for e in p.get("quotes") or []},
             display={t.get("display_name"): dict(key=t.get("key"), total=(t.get("price_data") or {}).get("extended_price"),
                                                  each=(t.get("price_data") or {}).get("unit_price"),
@@ -662,6 +665,34 @@ def quote_data(page: Page, quote: str, timeout_s: int = 40) -> dict:
                                                  made=(t.get("price_data") or {}).get("production_location"))
                      for t in p.get("price_tier_display") or []})
     return out
+
+
+def reread_dfm(page: Page, res: dict, parts: list) -> None:
+    """Re-read some parts' DFM block into a batch's results (read-only: each panel is left with Cancel, and an
+    "Unsaved Changes" prompt with Discard). After a process change (tube cutting to CNC, CNC to sheet metal) the batch
+    can read the old process's checks; that first read is kept as 'dfm_first_process'."""
+    if res["quote"] not in page.url:
+        page.goto(f"https://www.xometry.com/quoting/quote/{res['quote']}/", wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(12000)
+    for part in parts:
+        open_part(page, part)
+        page.wait_for_timeout(2000)
+        t = body(page)
+        dfm = " | ".join(lines(t[t.find("DFM Check"):t.find("Process\n")]))[:600]
+        proc = page.locator("div[id='option-select-process']")
+        proc = proc.first.inner_text().strip() if proc.count() else ""
+        r = res["parts"][part]
+        r.setdefault("dfm_first_process", r.get("dfm", ""))
+        r["dfm"] = scrub(dfm)
+        print(part, proc, "::", dfm[:160])
+        b = page.get_by_role("button", name="Cancel")
+        if b.count():
+            b.first.click()
+            page.wait_for_timeout(2000)
+        d = page.get_by_role("button", name="Discard", exact=True)
+        if d.count() and d.first.is_visible():
+            d.first.click()
+            page.wait_for_timeout(2000)
 
 
 def set_qty_inline(page: Page, part: str, qty: int) -> bool:
@@ -787,6 +818,10 @@ def main() -> None:
     ld = sub.add_parser("leads", help="read the quote's own record (each part's lead time per tier) into a batch's "
                                        "results JSON, under 'own'")
     ld.add_argument("results")
+    dm = sub.add_parser("dfm", help="re-read some parts' DFM block into a batch's results JSON (read-only; do it "
+                                     "after a process change, which the batch reads too early)")
+    dm.add_argument("results")
+    dm.add_argument("parts", nargs="+", help="file names on the quote, e.g. MK-10a.step")
     rd = sub.add_parser("read", help="re-read the open quote's cards into a batch's results JSON")
     rd.add_argument("results")
     pr = sub.add_parser("prices")
@@ -833,6 +868,10 @@ def main() -> None:
                 res["own"] = quote_data(page, res["quote"])
                 Path(args.results).write_text(scrub(json.dumps(res, indent=1, ensure_ascii=False)))
                 print("own lead times for", len(res["own"]["parts"]), "parts into", args.results)
+            elif args.cmd == "dfm":
+                res = json.loads(Path(args.results).read_text())
+                reread_dfm(page, res, args.parts)
+                Path(args.results).write_text(scrub(json.dumps(res, indent=1, ensure_ascii=False)))
             elif args.cmd == "read":
                 res = json.loads(Path(args.results).read_text())
                 page.reload(wait_until="domcontentloaded")
