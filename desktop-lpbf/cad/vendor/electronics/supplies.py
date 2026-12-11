@@ -181,7 +181,8 @@ def desktop_brick(key):
         it.add("AC cord's C13 plug", sh, col)
     it.port("ac", plug.ports["cable"][0], plug.ports["cable"][1])
     it.port("dc", (L + bl + s["cable_stub"], by, zm), (1, 0, 0))
-    it.meta.update(L=L, W=W, H=H + fh, grade="B")
+    it.meta.update(L=L, W=W, H=H + fh, grade="B",
+                   threads="none: a sealed case; the AC side is an IEC C14 inlet, the DC side a fixed cord")
     return it
 
 

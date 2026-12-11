@@ -214,7 +214,8 @@ def relay_module(n=1, w=None, H=None, D=None, key="plc_rsc", label=None):
     it.add("levers", comp(levers), "orange")
     it.add("LEDs", comp(leds), "yellow")
     it.add("terminal screws", comp(screws), "steel")
-    it.meta.update(w=n * w + 2 * ep, H=s["H"], D=s["D"], n=n, grade="B")
+    it.meta.update(w=n * w + 2 * ep, H=s["H"], D=s["D"], n=n, grade="B",
+                   threads="terminal screws M3, 0.6-0.8 Nm, strip 8 mm (Phoenix 2966171 data sheet, 2025)")
     xc = ep + n * w / 2
     (yc, zc0, zc1), (yk, zk0, zk1) = s["walls"]["contacts"][1], s["walls"]["coil"][0]
     it.port("contacts", (xc, yc + 5.0, (zc0 + zc1) / 2), (0, 1, 0))
@@ -349,7 +350,9 @@ def weg_contactor(key="contactor", label=None):
     it.add("aux block", block, s["block_color"])
     it.add("screws", comp(screws), "steel")
     it.add("aux block screws", comp(kscrews), "steel")
-    it.meta.update(w=bx1 - bx0, H=s["H"], D=s["D"], grade="B")
+    it.meta.update(w=bx1 - bx0, H=s["H"], D=s["D"], grade="B",
+                   threads="Phillips no. 2 screws: 1.7 Nm on the main terminals, 1.0 Nm on the coil and built-in "
+                           "auxiliary ones; the front block's M3.5 at 1.0 Nm (WEG CWBS catalog 50070878, p. 18)")
     zt = s["screws"][0][2]
     it.port("top_wires", ((bx0 + bx1) / 2, ymax + 5.0, zt - 7.5), (0, 1, 0))
     it.port("bot_wires", ((bx0 + bx1) / 2, ymin - 5.0, zt - 7.5), (0, -1, 0))

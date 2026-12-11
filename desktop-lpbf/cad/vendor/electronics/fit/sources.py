@@ -27,6 +27,11 @@ SOURCES = {
                          gives="3 NO power poles, 3 NO / 3 NC safety auxiliary contacts, 24 VDC coil, DIN rail or panel"),
     # (the STEP is in vendor_cad.FILES: CWBS12-33-30C03.STEP)
     # ---- Phoenix Contact PLC-RSC-24DC/21 (2966171) ----
+    "weg_catalog": dict(file="WEG-contactors-for-safety-applications-CWBS-50070878-en.pdf", bytes=9013616,
+                        url="https://static.weg.net/medias/downloadcenter/h43/h0c/"
+                            "WEG-contactors-for-safety-applications-CWBS-50070878-en.pdf",
+                        sha256="a10a4cf84ae63ed7ac4200c403d91a35002531f47ee1e846c153b6ae69cfceed",
+                        gives="WEG's CWBS catalog, p. 18: terminal drives and torques (CWBS9-18: Phillips no. 2, 1.7 Nm power, 1.0 Nm control; BFBS front blocks M3.5, 1.0 Nm); the old row's 139.2 deep figure"),
     "phoenix_ds_2025": dict(file="phoenix_contact_2966171_en.pdf", bytes=706394,
                             url="https://www.mouser.com/datasheet/3/507/9/phoenix_contact_2966171_en.pdf",
                             sha256="446af038ff65dfa0b299b4ce80cf607257f7b103c84e1ae6fed34e1e6a414424",

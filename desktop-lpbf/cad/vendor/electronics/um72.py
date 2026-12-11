@@ -119,7 +119,8 @@ def opto16(key="opto16", label=None):
     it.add("components", comp(comps_dark), "dark")
     it.add("isolation module, DIP switch", comp(comps_light), "white")
     top = z0 + s["vc_header"][1] + s["plug"][1]
-    it.meta.update(w=Lm, H=max(abs(y) for y, _ in sefe_pts) * 2, D=top, grade="B", board_top=z0)
+    it.meta.update(w=Lm, H=max(abs(y) for y, _ in sefe_pts) * 2, D=top, grade="B", board_top=z0,
+                   threads="the 2EDGK plugs' clamp screws M2.5 (the plug maker's drawing)")
     for k, (p, d) in ports.items():
         it.port(k, p, d)
     return it
