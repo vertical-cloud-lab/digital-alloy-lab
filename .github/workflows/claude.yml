@@ -93,6 +93,11 @@ jobs:
       # in through the browser. See the Onshape section of CLAUDE.md.
       ONSHAPE_USERNAME: ${{ secrets.ONSHAPE_USERNAME }}
       ONSHAPE_PASSWORD: ${{ secrets.ONSHAPE_PASSWORD }}
+      # Sterling's Xometry login (BYU email), for instant quotes only: upload
+      # STEP files and read prices and lead times. No payment method is on the
+      # account; never add one or order. See the Xometry section of CLAUDE.md.
+      XOMETRY_EMAIL: ${{ secrets.XOMETRY_EMAIL }}
+      XOMETRY_PASSWORD: ${{ secrets.XOMETRY_PASSWORD }}
       # SSH deploy key with write access to vertical-cloud-lab/CubOS only (the lab's
       # fork of Ursa-Laboratories/CubOS): git push over SSH, no API. Same key as
       # byu-vcl's. See "Contributing to CubOS" in CLAUDE.md.
