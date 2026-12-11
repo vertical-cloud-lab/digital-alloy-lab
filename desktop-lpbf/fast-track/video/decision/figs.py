@@ -482,7 +482,7 @@ def decide_slides():
             dict(label="5  Ask for quotes: 300 W and PRC 500 W", cells=["the upgrade path"]),
         ]),
         "So on Monday: phone the laser's seller. File the laser registration and the powder review. Ask Facilities "
-        "whether the old heat exchanger's circuit is free. Order the flat sets at rush speed. And ask for quotes on "
+        "whether the heat exchanger's circuit is free. Order the flat sets at rush speed. And ask for quotes on "
         "the 300 watt laser and the new 500 watt lasers, as the upgrade path.")
 
     add("end", "", "hero",

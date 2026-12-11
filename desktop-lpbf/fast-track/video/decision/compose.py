@@ -43,7 +43,8 @@ def pdur(text: str) -> tuple[float, bool]:
 def clip_info(name: str) -> dict | None:
     j = HERE / "anim" / "out" / f"{name}.json"
     mp4 = ANIM / f"{name}.mp4"
-    if not (j.exists() and mp4.exists()):
+    done = ANIM / f"{name}.DONE"                # anim.py writes it after the last frame: no half-written clip
+    if not (j.exists() and mp4.exists() and done.exists()) or done.stat().st_mtime < mp4.stat().st_mtime - 5:
         return None
     info = json.loads(j.read_text())
     info["mp4"] = str(mp4)

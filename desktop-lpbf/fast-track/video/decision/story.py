@@ -43,7 +43,8 @@ def ev(name: str) -> str:
 def clip_steps(name: str):
     """The clip's measured steps, once it is rendered (json and mp4): until then its passages run in order."""
     p = ANIM / f"{name}.json"
-    if not p.exists() or not (FA.SCRATCH / "anim" / f"{name}.mp4").exists():
+    mp4, done = FA.SCRATCH / "anim" / f"{name}.mp4", FA.SCRATCH / "anim" / f"{name}.DONE"
+    if not (p.exists() and mp4.exists() and done.exists()) or done.stat().st_mtime < mp4.stat().st_mtime - 5:
         return []
     return json.loads(p.read_text()).get("steps", [])
 
@@ -232,11 +233,12 @@ def slides():
             dict(label="208/240 V for a laser", value="none planned",
                  note="a Facilities request; no published turnaround", highlight=True),
             dict(label="Two-pole circuit 1PA-3,5", value="may be free",
-                 note="the old heat exchanger's: ask Facilities on day 0"),
+                 note="put in for the atomizer's heat exchanger, which plugs into the atomizer"),
         ], foot="Source: day0/cb154-facility.md"),
         "The room matters as much as the laser. CB 154 has 120 volt circuits, but no 208 or 240 volt circuit is "
-        "planned for a laser. One two-pole circuit, which fed an old heat exchanger, may be free. If not, "
-        "Facilities must install one, with no published turnaround.")
+        "planned for a laser. One two-pole circuit was put in for the atomizer's heat exchanger, which plugs "
+        "into the atomizer instead, so it may be free. If not, Facilities must install one, with no published "
+        "turnaround.")
 
     add("amps", "power", figs.amps_title(), "chart", dict(fn="bars", args=figs.amps_args()), figs.amps_narration())
 
