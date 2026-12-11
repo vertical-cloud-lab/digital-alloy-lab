@@ -85,6 +85,7 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 - The receptacle depends on the laser's cord. Check the cord on arrival, and let the electrician choose.
 - Everything else (~440 W) runs on one 120 V 20 A circuit. A chiller, if the scan head needs one, would be a third circuit.
 - Source: `../control/README.md` §3, `power-budget.csv`.
+- **In CB 154:** the 2026 renovation (Facilities work order R4939) planned no circuit like this, but the atomizer's heat-exchanger circuit (two-pole, 1PA-3,5) may be unused. See [`cb154-facility.md`](cb154-facility.md) for the room's circuits, utilities and the questions to send Facilities with this request.
 
 ## 4. Questions for sellers and makers, before paying
 
