@@ -226,12 +226,13 @@ SOURCES = {
                             src="Pico's user's guide ps4000a.en-9 p. 17: the front and rear panels drawn to scale but "
                                 "undimensioned (raster), scaled by the data sheet's 190 mm width (p. 24: 190 x 170 x 40 "
                                 "mm including connectors); the depths from Batronix's product photo with its camera "
-                                "solved (fit/picoscope_4824a.py: 58 points, 0.53 px rms, IoU 0.969). Not B: Pico "
+                                "solved (fit/picoscope_4824a.py: 58 points, 0.53 px rms, IoU 0.987). Not B: Pico "
                                 "publishes no dimensioned drawing and no CAD, so every number is scaled",
                             url="https://www.picotech.com/download/manuals/ps4000a.en-9.pdf",
                             read="2026-12-11", origin="GBR (Pico Technology, St Neots)",
-                            dims="190.0 x 147.6 (+-0.7) x 38.8 over the frames' corner pads, the end frames 17.1 "
-                                 "(+-0.2) deep, the body between them 33.4 high with 15 grooves on 10.0 pitch; eight "
+                            dims="190.0 x 147.6 (+-0.7) x 38.8 over the frames' corner pads, 168.6 deep over the "
+                                 "corner bumpers (11.5 and 9.5 proud), the end frames 17.1 (+-0.2) deep, the body "
+                                 "between them 33.4 high with 15 grooves on 10.0 pitch; eight "
                                  "BNCs on 20.03 (+-0.07) pitch at z 20.54 in a panel recessed 1.29, their necks 11.1 "
                                  "proud; at the rear the Gen BNC, the M4 ground stud and USB 3.0 B at x -22.8"),
     # ---- MON6 ----
