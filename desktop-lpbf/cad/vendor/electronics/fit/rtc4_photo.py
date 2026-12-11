@@ -29,7 +29,8 @@ and the pose. Then:
   - the D-subs' jackscrew axes are found as the rays through their front posts and their rear (red-locked) nuts,
     each cut with the plane x = 7.32 that holds the D-subs' center line (the CEM's opening is centered on the
     bracket): z of each axis, and y as a check of depth (front posts should come out ahead of the bracket's face);
-  - the earlier read of the headers and chips (c5ba7b9a, catalog.SPEC["rtc4"]) is carried onto the CEM's datums:
+  - the earlier read of the headers and chips (c5ba7b9a's catalog, kept here as EARLIER_*) is carried onto the
+    CEM's datums:
     that read's homography took the fingers' tips at u 44.0 and 64.3 (CEM: 45.00 and 65.30 from the card's end), so
     each of its (u, v) is mapped back to the photo through it and forward through this fit's;
   - the PCB's silhouette is scored against the photo's foreground (white background removed; the Ethernet board,
@@ -91,6 +92,17 @@ X_DSUB = 7.32         # the D-subs' center line: the bracket's (and the CEM open
 # the earlier read's own datums (c5ba7b9a): fingers' tips at u 44.0 / 64.3, top corners at 0 / 161
 OLD_TIPS = (44.0, 64.3)
 
+# The earlier read (c5ba7b9a: catalog.SPEC["rtc4"] before this fit) that main() carries onto the CEM's datums. The
+# catalog now holds the carried values, so the carry starts from these: running this again gives the same JSON.
+EARLIER_HEADERS = {"EXTENSION 1": (100.19, 99.28), "MARKING ON THE FLY": (46.25, 99.03), "2. SCANHEAD": (53.44, 89.15),
+                   "LASER EXTENSION": (141.63, 90.03), "EXTENSION 2": (144.63, 98.78), "J1": (122.37, 65.53),
+                   "J401": (62.19, 58.78), "X5": (37.8, 35.6)}          # label: (u of the center, v of the base)
+EARLIER_CHIPS = {                                                      # label: (u0, u1, v0, v1)
+    "U600 Cyclone IV E (BGA)": (73.0, 90.4, 49.1, 66.3), "U5 TI DSP (LQFP-144)": (105.3, 127.6, 40.7, 62.3),
+    "U2 (LQFP)": (79.9, 101.0, 14.1, 37.0), "U401": (65.5, 77.4, 9.6, 22.1), "U209": (72.1, 85.5, 86.1, 96.7),
+    "U210": (92.4, 105.4, 86.1, 96.7), "U23": (124.0, 137.5, 72.1, 83.3), "U208": (111.0, 119.7, 89.2, 96.1),
+    "U12a": (32.1, 40.2, 75.4, 87.7), "U12b": (41.7, 49.8, 75.4, 87.7), "U14": (51.7, 63.6, 77.3, 85.9),
+    "U215": (17.5, 30.2, 61.6, 70.3), "U9": (14.4, 25.8, 48.0, 56.0), "U13": (17.5, 30.1, 95.8, 102.6)}
 
 def _card_to_3d(u, z, x=X_COMPONENT):
     return np.array([x, Y_END + u, z], float)
@@ -148,7 +160,6 @@ def pose(H, f, pp):
 
 
 def main():
-    from vendor.electronics import catalog as CAT                      # noqa: PLC0415
     pp = (IMG_SIZE[0] / 2, IMG_SIZE[1] / 2)
     samples = edge_samples()
     H, stats = fit_h(samples)
@@ -201,8 +212,8 @@ def main():
                                   spacing_standard=47.04),
                         de9=dict(center_z=round(float(np.mean(z9)), 2), spacing=round(float(abs(z9[0] - z9[1])), 2),
                                  spacing_standard=24.99))
-    # the earlier read carried onto the CEM datums
-    s = CAT.SPEC["rtc4"]
+    # the earlier read carried onto the CEM datums (EARLIER_*: c5ba7b9a's catalog, before the carried values
+    # replaced it)
     # its homography: the same top corners; the tips' corners where this fit puts the tab's physical corners
     tab_l = apply(H, [(CEM["A"] - CEM["before"], CEM["tips"])])[0]
     tab_r = apply(H, [(CEM["A"] + CEM["after"], CEM["tips"])])[0]
@@ -217,11 +228,11 @@ def main():
         q = apply(T, [(u, v)])[0]
         return round(float(q[0]), 2), round(float(q[1]), 2)
     hdr = {}
-    for (label, ncol, nrow, uc, vlow, col) in s["headers"]:
+    for label, (uc, vlow) in EARLIER_HEADERS.items():
         nu, nv = carry(uc, vlow)
         hdr[label] = dict(old=(uc, vlow), new=(nu, nv), shift=round(float(np.hypot(nu - uc, nv - vlow)), 2))
     chips = {}
-    for (label, u0, u1, v0, v1, h) in s["chips"]:
+    for label, (u0, u1, v0, v1) in EARLIER_CHIPS.items():
         a, b = carry(u0, v0), carry(u1, v1)
         chips[label] = dict(old=(u0, u1, v0, v1), new=(a[0], b[0], a[1], b[1]))
     res["headers_carried"] = hdr
