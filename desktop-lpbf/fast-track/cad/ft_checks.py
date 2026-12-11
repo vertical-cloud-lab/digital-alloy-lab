@@ -1202,9 +1202,10 @@ def write_md(res):
                               spare_at_5m_mm=v.get("spare_at_5m_mm"),
                               high_run_above_bench_mm=v.get("high_run_above_bench_mm"))
                          for k, v in res["fiber"].items()]), "",
-               "The spare fiber is drawn as a keep-out coil (R 150) hung on the riser behind the laser. Nothing holds the "
-               "riser or the high run yet: see `vendor/laser-optics/out/keepouts.md` for the room they take behind the "
-               "bench.", ""]
+               "The fiber's supports are drawn (#363 integration, parts.csv L12; `lo_parts.fiber_supports`): an 80/20 "
+               "30-3030 mast on the bench top right of the laser, a boom along the high run and a drop beside the riser, "
+               "with cushioned loop clamps on the riser (3) and the run (2). The spare is wound slack on a reel on the "
+               "mast (inside R 162). See `vendor/laser-optics/out/keepouts.md` for the room behind the bench.", ""]
     md += ["## 2. Recoater and piston travel", "", "Hopper parks and the travel it needs (cassette frame, mm):", "",
            md_table([dict(case=k, **v) for k, v in res["travel"].items()])]
     for st in ("FT-1", "FT-1 (bed d40)", "FT-1 (bed d25)", "FT-1V"):

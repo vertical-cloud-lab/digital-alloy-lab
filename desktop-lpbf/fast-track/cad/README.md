@@ -121,7 +121,8 @@ PyVista, python-fcl and trimesh.
     room. Blocked nuts, backups and hand-turned joints are 0 in FT-0, FT-1 (each bed) and FT-1V. FT-1V's pump is
     fitted to McMaster's product image (`vendor/gas-vacuum/gv_pump_fit.py`: silhouette IoU 0.910, still C), which puts
     its intake under the grip: the flare adapter lies along +x on the cross's side branch, taken to be the 3/8 in.
-    one, and the pump stands about 370 mm farther left, so the drawn bellows is 91 in. (3497N23 is 24 in.).
+    one. #363's integration moved the pump about 270 mm nearer, and the drawn bellows is Kurt J. Lesker's
+    MH-QF-B80 (80 in., parts.csv E3), since no floor spot is within a stock 24-48 in. one.
   - *The argon supply is drawn from its makers' parts (#363, child 3).* The cylinders stand in a Justrite 35306
     stand, and their Sherwood GSV58061 valves fit under the 152 mm cap. FT-1's left-hand Harris 9103310 header sits
     on its 9103308 bracket, and McMaster's 7915A3 hose and adapters run from the 25GX to the RMC-104. In FT-0 and

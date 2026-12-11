@@ -110,10 +110,11 @@ def write(res):
                      f"{k['z_mm'][0]:g} to {k['z_mm'][1]:g} |")
         L += ["", f"So the bench needs **{b['need_mm']:.0f} mm clear behind its back edge** at its left end (more with a "
               f"hand's room to reach the plugs), or the laser stands on a cart behind it. The fiber's riser and its high "
-              f"run hang free: the run is {f.get('high_run_above_bench_mm', 0):.0f} mm above the bench top, with "
-              f"{f.get('length_mm', 0):.0f} mm of fiber from the strip to the collimator. Something must hold the riser (a post or a wall hook behind the bench, which can carry the "
-              f"spare coil too) and the run's corner over the laser, so the fiber's own weight doesn't hang on the "
-              f"collimator. With a 5 m fiber (IPG's shortest; L1's isn't listed), {f.get('spare_at_5m_mm', 0) / 1000:.1f} m is "
+              f"run: the run is {f.get('high_run_above_bench_mm', 0):.0f} mm above the bench top, with "
+              f"{f.get('length_mm', 0):.0f} mm of fiber from the strip to the collimator. The supports hold the riser and the "
+              f"run's corner over the laser, so the fiber's own weight doesn't hang on the collimator (#363 integration, "
+              f"parts.csv L12: an 80/20 mast on the bench top right of the laser, a boom along the run, a drop beside the "
+              f"riser, five cushioned loop clamps, and a reel on the mast for the spare). With a 5 m fiber (IPG's shortest; L1's isn't listed), {f.get('spare_at_5m_mm', 0) / 1000:.1f} m is "
               f"spare.", ""]
     (OUT / "keepouts.md").write_text("\n".join(L) + "\n")
 

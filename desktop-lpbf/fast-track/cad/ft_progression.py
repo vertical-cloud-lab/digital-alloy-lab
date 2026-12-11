@@ -168,11 +168,13 @@ def run():
 
 # Parts.csv lines by the first state that needs them (S1 = the optics bench)
 FIRST_STATE = {
-    "S1": ["L1", "L2", "L3", "L4", "L5", "L5b", "L6", "L7", "L10", "L11", "C1", "C6", "E4", "S2", "MON4"],
+    "S1": ["L1", "L2", "L3", "L4", "L5", "L5b", "L6", "L7", "L10", "L11", "C1", "C6", "E4", "S2", "MON4",
+           "L12"],                                       # #363: the process fiber's supports, with the laser
     "S2": ["L8b", "L9", "E1", "S1", "S5", "S6", "C2", "C3", "C4", "MON6"],
     "FT-0": ["H1", "H2", "H3", "H4", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "E6", "M4", "S3", "S4", "F1",
-             "F2a", "P1", "MON1", "MON2", "MON3", "MON7", "MON8"],
-    "FT-1": ["M1d", "M2", "M3", "H5", "C5", "E7", "F2b", "MON5",
+             "F2a", "P1", "MON1", "MON2", "MON3", "MON7", "MON8",
+             "E8", "G10", "G10b", "G10d", "MON8b"],       # #363: dump-line glands, gas panel and stand, inlet, scope cable
+    "FT-1": ["M1d", "M2", "M3", "H5", "C5", "E7", "F2b", "MON5", "M1e", "G10c",   # #363: chain cabling, FT-1's hose
              # FT-1T3 (2026-12-09): the T3 bed, its argon line and the Ø25 set
              "H2b", "H4b", "G1b", "G2b", "G3b", "F1t", "F1e", "F2d", "MON1b"],
     "FT-1V": ["E2", "E3", "E5", "F2c", "M1c", "L8"],     # FT-1V's cube keeps the X-LSM100B and the Ø50.8 window
