@@ -78,6 +78,8 @@ IO = {                                        # rear I/O openings (x0, x1, z0, z
 RJ45_LEDS = ((110.79, 112.73, 179.25, 182.28), (110.79, 112.73, 167.77, 170.58))
 SERIAL_KO = dict(plate=(113.97, 124.43, 256.42, 275.42), holes=((119.23, 253.33), (119.23, 278.35)), hole_d=3.4)
 MODULE = dict(plate=(116.7, 131.43, 207.6, 243.5), screws=((110.79, 242.72), (110.79, 208.82)), screw_d=2.8)
+KO_CROSSES = ((116.9, 121.6, 265.0, 266.8), (118.4, 120.1, 261.1, 270.4),       # the serial knockout's "+"
+              (121.3, 126.7, 224.8, 226.6), (123.1, 124.9, 221.0, 230.4))       # the optional-port plate's
 GRIP = (27.0, 97.9, 282.5, 309.0, 12.0)       # the carry pocket above the exhaust; depth est.
 HOLES = dict(square=(92.2, 99.5, 273.3, 280.3), round=(22.95, 276.8, 2.6))
 LIP = dict(slot=(67.1, 87.1, 316.1, 320.2), eyelet=(44.1, 318.0), latch_recess=(18.3, 29.8, 314.2, 319.6))
@@ -119,17 +121,21 @@ def _sq(x, z, s, y0, y1, h=None):
 
 
 def _usb_a(x0, x1, z0, z1, y_face):
-    """A USB-A receptacle behind a panel opening: shell, 5.12 x 12.5 mouth, its tongue on the far side."""
+    """A USB-A receptacle behind a panel opening: the shell's walls round a 5.12 x 12.5 mouth, its back (dark from
+    outside), and the tongue on the far side."""
     xc, zc = (x0 + x1) / 2, (z0 + z1) / 2
-    shell = box(xc - 3.0, xc + 3.0, y_face - 14.0, y_face, zc - 6.85, zc + 6.85)
-    shell = shell.cut(box(xc - 2.56, xc + 2.56, y_face - 13.0, y_face + 0.1, zc - 6.25, zc + 6.25))
+    shell = box(xc - 3.0, xc + 3.0, y_face - 13.0, y_face, zc - 6.85, zc + 6.85)
+    shell = shell.cut(box(xc - 2.56, xc + 2.56, y_face - 13.1, y_face + 0.1, zc - 6.25, zc + 6.25))
+    back = box(xc - 3.0, xc + 3.0, y_face - 14.0, y_face - 13.0, zc - 6.85, zc + 6.85)
     tongue = box(xc + 0.4, xc + 2.2, y_face - 13.0, y_face - 1.5, zc - 5.6, zc + 5.6)
-    return shell, tongue
+    return shell, back, tongue
 
 
 def _rect_shell(x0, x1, z0, z1, y_face, depth, wall=0.4):
-    sh = box(x0 - wall, x1 + wall, y_face - depth, y_face, z0 - wall, z1 + wall)
-    return sh.cut(box(x0, x1, y_face - depth + 1.0, y_face + 0.1, z0, z1))
+    """A receptacle's walls round the mouth (x0..x1, z0..z1) and its back plate."""
+    sh = box(x0 - wall, x1 + wall, y_face - depth + 1.0, y_face, z0 - wall, z1 + wall)
+    sh = sh.cut(box(x0, x1, y_face - depth + 0.9, y_face + 0.1, z0, z1))
+    return sh, box(x0 - wall, x1 + wall, y_face - depth, y_face - depth + 1.0, z0 - wall, z1 + wall)
 
 
 def dell_tower(spec):
@@ -177,6 +183,8 @@ def dell_tower(spec):
         pc.append(cyl(SERIAL_KO["hole_d"] / 2, (x, D - WALL - 0.1, z), "y", WALL + 0.2))
     for (x, z) in MODULE["screws"]:
         pc.append(cyl(MODULE["screw_d"] / 2, (x, D - WALL - 0.1, z), "y", WALL + 0.2))
+    for (a0, a1, b0, b1) in KO_CROSSES:                          # the knockouts' pry crosses, cut through
+        pc.append(box(a0, a1, D - WALL - 0.1, D + 0.3, b0, b1))
     gx0, gx1, gz0, gz1, gd = GRIP
     pc.append(box(gx0, gx1, D - WALL - 0.1, D + 0.1, gz0, gz1))
     qx0, qx1, qz0, qz1 = HOLES["square"]
@@ -188,11 +196,11 @@ def dell_tower(spec):
     tray = rbox(gx0 - WALL, gx1 + WALL, D - gd, D - WALL + 0.01, gz0 - WALL, gz1 + WALL, r=3.0, edges="|Y")
     tray = tray.cut(rbox(gx0, gx1, D - gd + WALL, D, gz0, gz1, r=2.2, edges="|Y"))
     kx0, kx1, kz0, kz1 = SERIAL_KO["plate"]
-    ko = rbox(kx0, kx1, D, D + 0.2, kz0, kz1, r=1.0, edges="|Y")
-    ko = ko.cut(box(116.9, 121.6, D - 0.1, D + 0.3, 265.0, 266.8)).cut(box(118.4, 120.1, D - 0.1, D + 0.3, 261.1, 270.4))
+    ko = cut_all(rbox(kx0, kx1, D, D + 0.2, kz0, kz1, r=1.0, edges="|Y"),
+                 [box(a0, a1, D - 0.1, D + 0.3, b0, b1) for (a0, a1, b0, b1) in KO_CROSSES[:2]])
     mx0, mx1, mz0, mz1 = MODULE["plate"]
-    mo = rbox(mx0, mx1, D, D + 0.2, mz0, mz1, r=1.0, edges="|Y")
-    mo = mo.cut(box(121.3, 126.7, D - 0.1, D + 0.3, 224.8, 226.6)).cut(box(123.1, 124.9, D - 0.1, D + 0.3, 221.0, 230.4))
+    mo = cut_all(rbox(mx0, mx1, D, D + 0.2, mz0, mz1, r=1.0, edges="|Y"),
+                 [box(a0, a1, D - 0.1, D + 0.3, b0, b1) for (a0, a1, b0, b1) in KO_CROSSES[2:]])
     it.add("rear panel", comp([panel, tray, ko, mo]), "steel")
     # -------- slot covers (all but the RTC4's), their vents and plates; the retention latch bar
     covers = []
@@ -200,18 +208,20 @@ def dell_tower(spec):
         if k == CARD_SLOT:
             continue
         zc = SLOT_Z0 + k * SLOT_PITCH
-        cv = box(COVER_X[0] - 0.2, COVER_X[1] + 0.2, D - WALL - 0.6, D - 0.4, zc - COVER_HALF + 0.2, zc + COVER_HALF - 0.2)
+        cv = box(COVER_X[0] - 0.2, COVER_X[1] + 0.2, D - WALL - 0.86, D - WALL, zc - COVER_HALF - 0.2, zc + COVER_HALF + 0.2)
         edge = k in (0, N_SLOTS - 1)
         xs = VENTS_TOP_BOTTOM if edge else VENTS_MIDDLE
-        vc = [box(x - VENT["w"] / 2, x + VENT["w"] / 2, D - WALL - 0.7, D, zc + s * VENT["dz"] - VENT["h"] / 2,
+        vc = [box(x - VENT["w"] / 2, x + VENT["w"] / 2, D - WALL - 1.0, D, zc + s * VENT["dz"] - VENT["h"] / 2,
                   zc + s * VENT["dz"] + VENT["h"] / 2) for x in xs for s in (-1, 1)]
         if edge:
             a0, a1, h = COVER_SLOT
-            vc.append(box(a0, a1, D - WALL - 0.7, D, zc - h, zc + h))
+            vc.append(box(a0, a1, D - WALL - 1.0, D, zc - h, zc + h))
+            vc += [box(80.4, 87.6, D - WALL - 1.0, D, zc - 0.9, zc + 0.9), box(83.1, 84.9, D - WALL - 1.0, D, zc - 3.6, zc + 3.6)]
         cv = cut_all(cv, vc)
-        plate = rbox(COVER_PLATE[0], COVER_PLATE[1], D - 0.4, D - 0.1, zc - 4.3, zc + 4.3, r=1.5, edges="|Y")
-        if edge:
-            plate = plate.cut(box(80.4, 87.6, D - 0.5, D, zc - 0.9, zc + 0.9)).cut(box(83.1, 84.9, D - 0.5, D, zc - 3.6, zc + 3.6))
+        plate = rbox(COVER_PLATE[0], COVER_PLATE[1], D - WALL, D - WALL + 0.3, zc - 4.3, zc + 4.3, r=1.5, edges="|Y")
+        if edge:                                                            # embossed 0.3 on the cover's face
+            plate = plate.cut(box(80.4, 87.6, D - WALL - 0.1, D, zc - 0.9, zc + 0.9)).cut(
+                box(83.1, 84.9, D - WALL - 0.1, D, zc - 3.6, zc + 3.6))
         covers += [cv, plate]
     bx0, bx1, bz0, bz1 = LATCH_BAR
     covers.append(rbox(bx0, bx1, D, D + 2.0, bz0, bz1, r=1.0, edges="|Y"))
@@ -226,7 +236,7 @@ def dell_tower(spec):
                 sq.append(_sq(x0g + i * pxg, z0g + j * pzg, sg, D - WALL - 0.1, D + 0.1))
     cx0, cx1, cz0, cz1 = C14["flange"]
     rx0, rx1, rz0, rz1 = C14["recess"]
-    sq.append(box(rx0, rx1, D - WALL - 0.1, D + 0.1, rz0, rz1))
+    sq.append(box(cx0, cx1, D - WALL - 0.1, D + 0.1, cz0, cz1))                  # the inlet's flange fills it
     lxc, lzc, lro, lri = PSU_LED
     sq.append(cyl(lro, (lxc, D - WALL - 0.1, lzc), "y", WALL + 0.2))
     face = cut_all(face, sq)
@@ -259,30 +269,31 @@ def dell_tower(spec):
     it.add("hardware", comp(blades + screws + [led, ring, tab]), "steel")
     it.add("diagnostic light", lens, "green")
     # -------- rear I/O receptacles behind the panel
-    shells, tongues = [], []
+    shells, backs, tongues = [], [], []
     for name in ("usb_5g_1", "usb_5g_2", "usb2_1", "usb2_2"):
-        s_, t_ = _usb_a(*IO[name], D - WALL)
+        s_, b_, t_ = _usb_a(*IO[name], D - WALL)
         shells.append(s_)
+        backs.append(b_)
         tongues.append(t_)
     for name in ("dp", "hdmi"):
         x0, x1, z0, z1 = IO[name]
-        shells.append(_rect_shell(x0, x1, z0, z1, D - WALL, 9.0))
+        s_, b_ = _rect_shell(x0, x1, z0, z1, D - WALL, 9.0)
+        shells.append(s_)
+        backs.append(b_)
         xc, zc = (x0 + x1) / 2, (z0 + z1) / 2
         tongues.append(box(xc - 0.6, xc + 0.6, D - WALL - 8.0, D - WALL - 1.2, zc - (z1 - z0) / 2 + 1.5,
                            zc + (z1 - z0) / 2 - 1.5))
     x0, x1, z0, z1 = IO["rj45"]
-    rj = box(x0 - 1.5, x1 + 1.5, D - WALL - 21.0, D - WALL, z0 - 1.5, z1 + 1.5)
-    rj = rj.cut(box(x0, x1, D - WALL - 18.0, D - WALL + 0.1, z0, z1))
+    rj = box(x0 - 1.5, x1 + 1.5, D - WALL - 18.0, D - WALL, z0 - 1.5, z1 + 1.5)
+    rj = rj.cut(box(x0, x1, D - WALL - 18.1, D - WALL + 0.1, z0, z1))
+    rj = rj.cut(comp([box(a, b, D - WALL - 0.5, D - WALL + 0.1, c, d) for (a, b, c, d) in RJ45_LEDS]))
     shells.append(rj)
+    backs.append(box(x0 - 1.5, x1 + 1.5, D - WALL - 21.0, D - WALL - 18.0, z0 - 1.5, z1 + 1.5))
     contacts = [box(x1 - 2.6, x1 - 0.2, D - WALL - 18.0, D - WALL - 8.0, z0 + 1.15 + 1.02 * k + 0.6 - 0.2,
                     z0 + 1.15 + 1.02 * k + 0.6 + 0.2) for k in range(8)]
-    leds = [box(a, b, D - WALL - 0.4, D - WALL, c, d) for (a, b, c, d) in RJ45_LEDS]
-    floors = []                                                                  # the mouths' far ends, dark
-    for name, (x0, x1, z0, z1) in IO.items():
-        depth = 18.0 if name == "rj45" else (13.0 if name.startswith("usb") else 8.0)
-        floors.append(box(x0, x1, D - WALL - depth - 0.2, D - WALL - depth + 0.01, z0, z1))
+    leds = [box(a, b, D - WALL - 0.5, D - WALL, c, d) for (a, b, c, d) in RJ45_LEDS]
     it.add("rear receptacles", comp(shells), "steel")
-    it.add("rear mouths", comp(floors), "black")
+    it.add("rear mouths", comp(backs), "black")                                 # the receptacles' backs, dark
     it.add("rear tongues", comp(tongues), "dark")
     it.add("rj45 contacts", comp(contacts), "brass")
     it.add("rj45 lights", comp(leds), "amber")
@@ -290,7 +301,7 @@ def dell_tower(spec):
     l0, l1, m0, m1 = SERVICE_TAG
     it.add("service tag", box(l0, l1, D, D + 0.15, m0, m1), "label")
     # -------- front bezel (plastic) with its grooves, the I/O inset, the slim drive's blank
-    bezel = rbox(0.0, W, 0.0, BEZEL_T + 0.01, fz, H, r=3.0, edges="|Y")
+    bezel = rbox(0.0, W, 0.0, BEZEL_T, fz, H, r=3.0, edges="|Y")
     bezel = bezel.cut(box(2.0, W - 2.0, FRONT_T, BEZEL_T + 0.1, fz + 2.0, H - 2.0))  # a molded shell (est.)
     g = GROOVES
     io0, io1, iz0, iz1 = FRONT_IO
@@ -315,11 +326,11 @@ def dell_tower(spec):
     floors = []                                                                  # the grooves' floors, darker
     for c in gc:
         bb = c.BoundingBox()
-        floors.append(box(bb.xmin, bb.xmax, g["depth"] - 0.01, g["depth"] + 0.2, bb.zmin, bb.zmax))
+        floors.append(box(bb.xmin, bb.xmax, g["depth"] - 0.2, g["depth"], bb.zmin, bb.zmax))
     it.add("bezel grooves", comp(floors), "black")
     # the I/O inset: power button in its ring, headset jack, three USB-A and a USB-C
-    inset = box(io0, io1, 1.0, FRONT_T, iz0, iz1).fuse(box(io0 - 1.9, io1 + 1.9, FRONT_T, FRONT_T + 1.0,
-                                                             iz0 - 1.9, iz1 + 1.9))
+    inset = box(io0, io1, 1.0, FRONT_T, iz0, iz1)
+    carrier = box(io0 - 1.9, io1 + 1.9, FRONT_T, FRONT_T + 1.0, iz0 - 1.9, iz1 + 1.9)
     ic = []
     for name, (x0, x1, z0, z1) in FRONT_PORTS.items():
         xc, zc = (x0 + x1) / 2, (z0 + z1) / 2
@@ -331,12 +342,12 @@ def dell_tower(spec):
     bx_, bz_, br = POWER
     ic.append(cyl(br, (bx_, 0.9, bz_), "y", FRONT_T + 0.2))
     inset = cut_all(inset, ic)
+    it.add("front panel carrier", cut_all(carrier, ic), "black")       # dark in the inset's groove, as Dell shows it
     it.add("front panel", inset, "relay")
     fr = []
     for name, (x0, x1, z0, z1) in FRONT_PORTS.items():
-        s_, t_ = _usb_a(x0, x1, z0, z1, 1.0)
-        fr.append(s_.mirror("XZ", (0, 1.0, 0)))
-        fr.append(t_.mirror("XZ", (0, 1.0, 0)))
+        for part in _usb_a(x0, x1, z0, z1, 1.0):
+            fr.append(part.mirror("XZ", (0, 1.0, 0)))
     usbc = rbox(ux - 1.68, ux + 1.68, 1.0, 9.0, uz - 4.57, uz + 4.57, r=1.5, edges="|Y")
     usbc = usbc.cut(rbox(ux - 1.28, ux + 1.28, 0.9, 8.0, uz - 4.17, uz + 4.17, r=1.2, edges="|Y"))
     jack = cyl(3.6, (hx, 1.0, hz), "y", 12.0).cut(cyl(1.75, (hx, 0.9, hz), "y", 11.0))
