@@ -1,0 +1,26 @@
+column,unit,applies_to,status,source,meaning,filled,rows
+config_id,,machine|made parts|laser,,,"the configuration's id: a machine, a made-parts variant, or a laser (parts.csv id) on FT-1",33,33
+kind,,machine|made parts|laser,,,"machine, made parts or laser",33,33
+name,,machine|made parts|laser,,,what it is,33,33
+laser_group,,laser,from repo,analysis/configurations/lasers.py,"planned, backup, used 400-500 W (PR 375), PRC-made (PR 374) or 120 V (the 120 V run)",26,26
+laser_power_W,W,laser,from repo,analysis/configurations/lasers.py,rated CW output,26,26
+laser_wavelength_nm,nm,laser,from repo,analysis/configurations/lasers.py,center wavelength (the optics are coated for 1064-1070 nm; 1080 nm needs a coating check),26,26
+laser_M2,,laser,from repo,analysis/configurations/lasers.py,beam quality used for the spot; see laser_M2_basis,26,26
+laser_M2_basis,,laser,from repo,analysis/configurations/lasers.py,"where M2 comes from: a maker's figure, or assumed (then the process numbers are estimates)",26,26
+laser_beam_at_head_mm,mm,laser,hand calculation,analysis/configurations/lasers.py,collimated 1/e2 beam diameter at the scan head; laser_beam_basis says what it assumes,26,26
+laser_beam_basis,,laser,from repo,analysis/configurations/lasers.py,"affixed (the maker's 5 mm collimator), fit 5 mm (a collimator chosen for 5 mm), or f50 QBH (a standard f = 50 mm QBH collimator)",26,26
+spot_um,um,laser,hand calculation,analysis/configurations/lasers.py,1/e2 spot diameter at the bed through the f = 254.4 mm lens: 4 M2 lambda f / (pi D),26,26
+rayleigh_mm,mm,laser,hand calculation,analysis/configurations/lasers.py,Rayleigh range at the bed (depth of focus is about twice this),26,26
+laser_cooling,,laser,from repo,analysis/configurations/lasers.py,"air or water, as the maker or the listing says",26,26
+laser_needs_chiller,,laser,from repo,analysis/configurations/lasers.py,"yes, no, or probably (the model is usually water-cooled; the listing doesn't say)",26,26
+laser_mains,,laser,from repo,analysis/configurations/lasers.py,supply as on the label or the maker's sheet,26,26
+laser_input_W,W,laser,estimate,analysis/configurations/lasers.py,"electrical input at full output (label, sheet, or an estimate at about 30 % wall-plug efficiency)",26,26
+laser_amps_at_120V,A,laser,hand calculation,analysis/configurations/lasers.py,current at 120 V and power factor 0.95; empty if the laser can't run on 120 V,9,26
+laser_amps_at_208V,A,laser,hand calculation,analysis/configurations/lasers.py,current at 208 V and power factor 0.95,26,26
+laser_circuit,,laser,hand calculation,analysis/configurations/lasers.py,the circuit the laser needs in CB 154,26,26
+laser_price_usd,USD,laser,from repo,analysis/configurations/lasers.py,"asking price as read on 2026-12-11, nearest $500; empty = sold by quote",15,26
+laser_price_note,,laser,from repo,analysis/configurations/lasers.py,what the price includes and its terms,26,26
+laser_time_to_working_unit,,laser,estimate,analysis/configurations/lasers.py,estimate of the time from order to a bench-tested unit,26,26
+laser_head_load,,laser,estimate,analysis/configurations/lasers.py,"what hangs on the scan head's entrance: light (affixed collimator), medium, or heavy (QBH collimator and armored cable)",26,26
+laser_control_change,,laser,from repo,analysis/configurations/lasers.py,what changes in the control wiring and ftctl,26,26
+laser_source,,laser,from repo,analysis/configurations/lasers.py,"which sourcing report the row comes from, and its rank there",26,26
