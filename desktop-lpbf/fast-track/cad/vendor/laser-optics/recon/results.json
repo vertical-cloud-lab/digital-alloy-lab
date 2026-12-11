@@ -131,6 +131,69 @@
    ],
    "sd_mm": 1.5,
    "side_screws": 0
+  },
+  "labels_leds": {
+   "method": "on the front pose, y from the 8 panel screws' center (front_labels.py): the 4 yellow labels by color, out to their cream margin (S <= 60 marks the panel); the printed marks and LED lenses picked +-1 px on 6-8x crops; the LEDs met 4 mm out",
+   "mm_per_px": 0.65,
+   "sd_mm": 1.5,
+   "hb_spread_mm": 0.0,
+   "features": {
+    "triangle": {
+     "y": 158.4,
+     "z": 178.6,
+     "w": 52.7,
+     "h": 44.5
+    },
+    "warning 1": {
+     "y": 158.5,
+     "z": 142.9,
+     "w": 54.1,
+     "h": 28.2
+    },
+    "warning 2": {
+     "y": 157.4,
+     "z": 116.0,
+     "w": 52.0,
+     "h": 27.8
+    },
+    "warning 3": {
+     "y": 156.2,
+     "z": 89.0,
+     "w": 52.3,
+     "h": 26.2
+    },
+    "YLR-400-SM": {
+     "y": -158.6,
+     "z": 221.7,
+     "w": 59.6,
+     "h": 9.5
+    },
+    "IPG LASER": {
+     "y": 166.4,
+     "z": 221.8,
+     "w": 47.2,
+     "h": 9.5
+    },
+    "LASER READY": {
+     "y": 34.8,
+     "z": 185.2,
+     "dy_2mm": -1.2,
+     "dz_2mm": -0.9
+    },
+    "EMISSION": {
+     "y": 35.5,
+     "z": 169.9,
+     "dy_2mm": -1.2,
+     "dz_2mm": -1.0
+    },
+    "FAULT": {
+     "y": 35.4,
+     "z": 155.3,
+     "dy_2mm": -1.2,
+     "dz_2mm": -1.1
+    }
+   },
+   "reading": "a laser triangle (box 52.7 x 44.5, a 50 mm triangle) over 3 labels 52-54 x 26-28 (IEC 60825-1's 52 x 26) at y 156-159; the LEDs at y +35.2 (was -8, est.), z 185.2 / 169.9 / 155.3; the printed YLR-400-SM and IPG LASER at z 221.7-221.8"
   }
  },
  "strip_photo": {

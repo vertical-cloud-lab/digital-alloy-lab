@@ -179,7 +179,12 @@ def filleted_path(points, radii, r, seg_deg=7.5):
 # DA-15 123.3 (both on the column), fuses 88 (-12.4, +7.3), C14 55.1 (+0.2). The column is 54 mm in from the chassis'
 # side (y -170). The D-subs are rear-mounted: their shells and standoffs show through the strip, the flanges don't.
 # Front panel (VysAAeSwqxRq7o61, front pose): 4 screws per row, symmetric about the panel's center, at y +-67.3 and
-# +-193.9, z 9.4 and 251.5 (+-1.5); none on the sides.
+# +-193.9, z 9.4 and 251.5 (+-1.5); none on the sides. Its labels, marks and LEDs on the same pose, y from the screws'
+# center (recon/front_labels.py, +-1.5): the warning stack is a laser triangle over three explanatory labels, each found
+# by color out to its cream margin, 52-54 x 26-28 (IEC 60825-1's 52 x 26 size) at y 156-159, z 143, 116 and 89, the
+# triangle's box 53 x 45 at z 179 (a 50 mm triangle); the printed YLR-400-SM 60 x 9.5 at (-158.6, 221.7) and the IPG
+# LASER logo 47 x 9.5 at (166.4, 221.8); the LEDs at y +35.2 (left of center, as on L1b's own front; was -8, est.),
+# z 185.2, 169.9 and 155.3, met 4 mm out (their lenses stand proud; at 2 mm out they move 1.2 mm).
 YLR = dict(model="YLR-400-SM-EOS", pid="L1", panel_w=482.6, panel_h=265.9, panel_t=3.0, body_w=448.0, body_h=266.0,
            depth=497.0, block_d=110.0, block_w=358.0, strip_w=88.0, conn_y=-170.0, handle_d=10.0, handle_out=40.0,
            handle_z=(33.0, 233.0), mass_kg=50.0,
@@ -187,10 +192,11 @@ YLR = dict(model="YLR-400-SM-EOS", pid="L1", panel_w=482.6, panel_h=265.9, panel
            strip_y=dict(fiber=2.6, interlock=-16.0, reset=13.1, bnc=-15.3, fuse=(-12.4, 7.3), iec=0.2),
            screws=dict(y=(-193.9, -67.3, 67.3, 193.9), z=(9.4, 251.5)),
            water=dict(INPUT=(52.0, 90.0), OUTPUT=(104.0, 90.0)), water_plate=None, gland=16, cable_d=5.7,
-           leds=(-8.0, (184.0, 171.0, 158.0)),
+           leds=(35.2, (185.2, 169.9, 155.3)),
            # labels: (y, z, w, h) on the front panel's face, then on the rear block's face
-           front_labels=((152, 166, 60, 36), (152, 124, 60, 36), (152, 82, 60, 34),    # 3 warnings
-                         (-168, 236, 70, 12), (165, 205, 60, 16)),                    # YLR-400-SM, IPG LASER
+           front_labels=((158.4, 178.6, 52.7, 44.5), (158.5, 142.9, 54.1, 28.2),     # laser triangle (its box), warnings
+                         (157.4, 116.0, 52.0, 27.8), (156.2, 89.0, 52.3, 26.2),
+                         (-158.6, 221.7, 59.6, 9.5), (166.4, 221.8, 47.2, 9.5)),      # YLR-400-SM, IPG LASER (printed)
            rear_labels=((-33, 199, 60, 24), (-33, 170, 60, 24), (-33, 143, 60, 24),   # 3 warnings
                         (-38, 91, 71, 36), (-38, 56, 75, 27)))                        # patent label, type plate
 

@@ -19,6 +19,8 @@ is in [`results.json`](results.json).
 | Collimator Ø | **27.4** | +2.1 / −1.8 | cylinder fitted to its mask, IoU 0.85–0.90 |
 | Collimator body length | 106–113 | | the same fits |
 | Front panel screws | 4 per row: y ±67.3, ±193.9; z 9.4, 251.5 | ±1.5 | the panel's plane |
+| Front labels (center y, z; w × h) | laser triangle's box 158.4, 178.6; 52.7 × 44.5. Warnings 158.5, 142.9; 157.4, 116.0; 156.2, 89.0; 52–54 × 26–28 (IEC 60825-1's 52 × 26). Printed YLR-400-SM −158.6, 221.7; 59.6 × 9.5. IPG LASER logo 166.4, 221.8; 47.2 × 9.5 | ±1.5 (0.65 mm/px; W/Hb moves none of it) | `front_labels.py`: labels by color to their cream margin, y from the screws' center |
+| Front LEDs | y **+35.2** (was −8, est.); z 185.2, 169.9, 155.3 | ±1.5 (met 4 mm out; 2 mm out moves them 1.2) | the same; L1b's own front has them at +31 |
 | Strip photo's pose | standoffs reprojected at 0.30 px rms (max 0.48) | distance 302 mm, 298–306 for f ± 10 px | D-sub standoffs and the vertical vanishing point |
 | Strip height check | **266.3** between its top and bottom edges | | the cabinet table gives 266 |
 | Bend restrictor | **Lapp SKINTOP BS-M 16** | IoU M16 0.916, M12 0.80, M20 0.71 | outlines fitted to its mask |
@@ -65,6 +67,7 @@ python recon/sources.py                      # Lapp's catalog and product inform
 python recon/seg_masks.py                    # SAM 2 masks from the recorded prompts
 python recon/front_vp.py && python recon/front_pose.py && python recon/front_pose3.py
 python recon/front_coll.py && python recon/front_coll_cases.py && python recon/front_hb.py && python recon/front_screws.py
+python recon/front_labels.py                 # the front's labels, printed marks and LEDs
 python recon/strip_vz.py && python recon/strip_pose.py && python recon/strip_measure.py
 python recon/strip_features.py && python recon/strip_edges.py
 python recon/gland_fit.py && python recon/gland_scan.py
