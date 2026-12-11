@@ -1,0 +1,2046 @@
+{
+ "rows": [
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 200.0,
+   "a_tot": 0.00041906,
+   "P_abs_W": 0.083812,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 3.1882457393493566,
+   "parked_focus_shift_mm": 0.9736853855144129,
+   "parked_x_zR": 0.25097927751279236,
+   "scanning_max_focus_shift_mm": 0.05540769001166891,
+   "scanning_x_zR": 0.014282007530013996,
+   "scanning_T_max_K": 0.6594433051110419,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 255.0,
+   "a_tot": 0.00041906,
+   "P_abs_W": 0.1068603,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 4.065013317670431,
+   "parked_focus_shift_mm": 1.2392616776657137,
+   "parked_x_zR": 0.31943480423659687,
+   "scanning_max_focus_shift_mm": 0.07064480476487786,
+   "scanning_x_zR": 0.018209559600767845,
+   "scanning_T_max_K": 0.8407902140165784,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 300.0,
+   "a_tot": 0.00041906,
+   "P_abs_W": 0.125718,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 4.782368609024036,
+   "parked_focus_shift_mm": 1.455856333621249,
+   "parked_x_zR": 0.375264717136165,
+   "scanning_max_focus_shift_mm": 0.08311153501750337,
+   "scanning_x_zR": 0.021423011295020996,
+   "scanning_T_max_K": 0.9891649576665629,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 400.0,
+   "a_tot": 0.00041906,
+   "P_abs_W": 0.167624,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 6.376491478698713,
+   "parked_focus_shift_mm": 1.9349525071995297,
+   "parked_x_zR": 0.498757596142759,
+   "scanning_max_focus_shift_mm": 0.11081538002333782,
+   "scanning_x_zR": 0.02856401506002799,
+   "scanning_T_max_K": 1.3188866102220838,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 500.0,
+   "a_tot": 0.00041906,
+   "P_abs_W": 0.20953000000000002,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 7.9706143483733936,
+   "parked_focus_shift_mm": 2.411003224242279,
+   "parked_x_zR": 0.621465471602668,
+   "scanning_max_focus_shift_mm": 0.13851922502917227,
+   "scanning_x_zR": 0.03570501882503499,
+   "scanning_T_max_K": 1.6486082627776046,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 200.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 0.403812,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 15.357059338373563,
+   "parked_focus_shift_mm": 4.578403792141785,
+   "parked_x_zR": 1.1801393889736724,
+   "scanning_max_focus_shift_mm": 0.2669580742494159,
+   "scanning_x_zR": 0.06881169790376095,
+   "scanning_T_max_K": 3.17724335326087,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 255.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 0.5148603,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 19.580250656426294,
+   "parked_focus_shift_mm": 5.789419225569418,
+   "parked_x_zR": 1.4922933794312088,
+   "scanning_max_focus_shift_mm": 0.3403715446680053,
+   "scanning_x_zR": 0.0877349148272952,
+   "scanning_T_max_K": 4.050985275407609,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 300.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 0.605718,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 23.035589007560343,
+   "parked_focus_shift_mm": 6.765521773982277,
+   "parked_x_zR": 1.7438957101467174,
+   "scanning_max_focus_shift_mm": 0.40043711137412386,
+   "scanning_x_zR": 0.10321754685564141,
+   "scanning_T_max_K": 4.765865029891305,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 400.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 0.807624,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 30.714118676747127,
+   "parked_focus_shift_mm": 8.888571030468995,
+   "parked_x_zR": 2.291137536350773,
+   "scanning_max_focus_shift_mm": 0.5339161484988318,
+   "scanning_x_zR": 0.1376233958075219,
+   "scanning_T_max_K": 6.35448670652174,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 500.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 1.00953,
+   "h_air_mm": 151.7148454746137,
+   "w_mm": 1.4913958319669076,
+   "parked_dT_center_K": 38.3926483459339,
+   "parked_focus_shift_mm": 10.950326135581921,
+   "parked_x_zR": 2.8225800478517264,
+   "scanning_max_focus_shift_mm": 0.6673951856235397,
+   "scanning_x_zR": 0.17202924475940234,
+   "scanning_T_max_K": 7.943108383152175,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 200.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.0804,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 24.267693778240528,
+   "parked_focus_shift_mm": 0.915587396326836,
+   "parked_x_zR": 0.236003812574967,
+   "scanning_max_focus_shift_mm": 0.0375566034011626,
+   "scanning_x_zR": 0.009680672348264124,
+   "scanning_T_max_K": 3.3759640560249218,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 255.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.10251,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 30.941309567256667,
+   "parked_focus_shift_mm": 1.1651173084030653,
+   "parked_x_zR": 0.30032318922622064,
+   "scanning_max_focus_shift_mm": 0.04788466933648231,
+   "scanning_x_zR": 0.012342857244036757,
+   "scanning_T_max_K": 4.3043541714317755,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 300.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.1206,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 36.4015406673608,
+   "parked_focus_shift_mm": 1.3685617181048977,
+   "parked_x_zR": 0.3527634658500774,
+   "scanning_max_focus_shift_mm": 0.056334905101743896,
+   "scanning_x_zR": 0.014521008522396186,
+   "scanning_T_max_K": 5.063946084037383,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 400.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.1608,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 48.535387556481055,
+   "parked_focus_shift_mm": 1.8183680628060679,
+   "parked_x_zR": 0.46870653441542015,
+   "scanning_max_focus_shift_mm": 0.0751132068023252,
+   "scanning_x_zR": 0.019361344696528247,
+   "scanning_T_max_K": 6.7519281120498436,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 500.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.201,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 60.669234445601305,
+   "parked_focus_shift_mm": 2.2650395485535784,
+   "parked_x_zR": 0.5838415548709739,
+   "scanning_max_focus_shift_mm": 0.09389150850290649,
+   "scanning_x_zR": 0.024201680870660307,
+   "scanning_T_max_K": 8.439910140062304,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 200.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.4004,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 120.85504151994077,
+   "parked_focus_shift_mm": 4.435367867945416,
+   "parked_x_zR": 1.143270135878934,
+   "scanning_max_focus_shift_mm": 0.18703562191325251,
+   "scanning_x_zR": 0.04821071154533525,
+   "scanning_T_max_K": 16.812636915825607,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 255.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.51051,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 154.09017793792452,
+   "parked_focus_shift_mm": 5.6025282600796125,
+   "parked_x_zR": 1.4441199548424042,
+   "scanning_max_focus_shift_mm": 0.23847041793939697,
+   "scanning_x_zR": 0.06146865722030245,
+   "scanning_T_max_K": 21.436112067677648,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 300.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.6005999999999999,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 181.2825622799112,
+   "parked_focus_shift_mm": 6.54146032902279,
+   "parked_x_zR": 1.6861411413599068,
+   "scanning_max_focus_shift_mm": 0.28055343286987877,
+   "scanning_x_zR": 0.07231606731800289,
+   "scanning_T_max_K": 25.21895537373841,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 400.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.8008,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 241.71008303988154,
+   "parked_focus_shift_mm": 8.578067393683046,
+   "parked_x_zR": 2.211101438875139,
+   "scanning_max_focus_shift_mm": 0.37407124382650503,
+   "scanning_x_zR": 0.0964214230906705,
+   "scanning_T_max_K": 33.625273831651214,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 500.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 1.001,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 302.13760379985195,
+   "parked_focus_shift_mm": 10.548572008269097,
+   "parked_x_zR": 2.7190230240832287,
+   "scanning_max_focus_shift_mm": 0.4675890547831313,
+   "scanning_x_zR": 0.12052677886333814,
+   "scanning_T_max_K": 42.03159228956402,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 200.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 2.0004,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 603.791780228442,
+   "parked_focus_shift_mm": 19.5004739510598,
+   "parked_x_zR": 5.0264848750999045,
+   "scanning_max_focus_shift_mm": 0.9344307144737023,
+   "scanning_x_zR": 0.24086090753069095,
+   "scanning_T_max_K": 83.99600121482904,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 255.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 2.55051,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 769.8345197912639,
+   "parked_focus_shift_mm": 23.878108377121436,
+   "parked_x_zR": 6.154873512552463,
+   "scanning_max_focus_shift_mm": 1.1913991609539705,
+   "scanning_x_zR": 0.307097657101631,
+   "scanning_T_max_K": 107.09490154890702,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 300.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 3.0006,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 905.6876703426634,
+   "parked_focus_shift_mm": 27.209917512501193,
+   "parked_x_zR": 7.013687932537156,
+   "scanning_max_focus_shift_mm": 1.4016460717105534,
+   "scanning_x_zR": 0.36129136129603645,
+   "scanning_T_max_K": 125.99400182224356,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 400.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 4.0008,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1207.583560456884,
+   "parked_focus_shift_mm": 33.91376022617356,
+   "parked_x_zR": 8.741685113010378,
+   "scanning_max_focus_shift_mm": 1.8688614289474046,
+   "scanning_x_zR": 0.4817218150613819,
+   "scanning_T_max_K": 167.99200242965807,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 500.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 5.001,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1509.4794505711054,
+   "parked_focus_shift_mm": 39.79670795325946,
+   "parked_x_zR": 10.258086603836377,
+   "scanning_max_focus_shift_mm": 2.3360767861842557,
+   "scanning_x_zR": 0.6021522688267275,
+   "scanning_T_max_K": 209.99000303707257,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 200.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 4.0004,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1207.4627036140687,
+   "parked_focus_shift_mm": 33.911251536449754,
+   "parked_x_zR": 8.741038467652697,
+   "scanning_max_focus_shift_mm": 1.8686745801742641,
+   "scanning_x_zR": 0.4816736525123855,
+   "scanning_T_max_K": 167.97520658858332,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 255.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 5.10051,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1539.5149471079383,
+   "parked_focus_shift_mm": 40.34283848240012,
+   "parked_x_zR": 10.398858405149783,
+   "scanning_max_focus_shift_mm": 2.382560089722187,
+   "scanning_x_zR": 0.6141339069532915,
+   "scanning_T_max_K": 214.16838840044372,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 300.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 6.0005999999999995,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1811.1940554211035,
+   "parked_focus_shift_mm": 44.9978965761889,
+   "parked_x_zR": 11.598756374802415,
+   "scanning_max_focus_shift_mm": 2.8030118702613964,
+   "scanning_x_zR": 0.7225104787685783,
+   "scanning_T_max_K": 251.96280988287498,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 400.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 8.0008,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 2414.9254072281374,
+   "parked_focus_shift_mm": 53.79084911395648,
+   "parked_x_zR": 13.865247079053121,
+   "scanning_max_focus_shift_mm": 3.7373491603485283,
+   "scanning_x_zR": 0.963347305024771,
+   "scanning_T_max_K": 335.95041317716664,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 500.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 10.001,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 3018.656759035172,
+   "parked_focus_shift_mm": 60.93518566575772,
+   "parked_x_zR": 15.706786916001581,
+   "scanning_max_focus_shift_mm": 4.6716864504356606,
+   "scanning_x_zR": 1.2041841312809638,
+   "scanning_T_max_K": 419.93801647145824,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 200.0,
+   "a_tot": 0.00041905999999999996,
+   "P_abs_W": 0.083812,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 2.6789850112309828,
+   "parked_focus_shift_mm": 0.9684541585225793,
+   "parked_x_zR": 0.2496308649860683,
+   "scanning_max_focus_shift_mm": 0.2641794214890908,
+   "scanning_x_zR": 0.06809546628252028,
+   "scanning_T_max_K": 0.8580178614865316,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 255.0,
+   "a_tot": 0.00041905999999999996,
+   "P_abs_W": 0.10686029999999999,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 3.4157058893195025,
+   "parked_focus_shift_mm": 1.233472818393454,
+   "parked_x_zR": 0.31794265519195714,
+   "scanning_max_focus_shift_mm": 0.3368287623985908,
+   "scanning_x_zR": 0.08682171951021336,
+   "scanning_T_max_K": 1.0939727733953277,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 300.0,
+   "a_tot": 0.00041905999999999996,
+   "P_abs_W": 0.125718,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 4.018477516846472,
+   "parked_focus_shift_mm": 1.4498895712217483,
+   "parked_x_zR": 0.3737267113918084,
+   "scanning_max_focus_shift_mm": 0.39626913223363625,
+   "scanning_x_zR": 0.10214319942378043,
+   "scanning_T_max_K": 1.2870267922297973,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 400.0,
+   "a_tot": 0.00041905999999999996,
+   "P_abs_W": 0.167624,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 5.3579700224619655,
+   "parked_focus_shift_mm": 1.9294781516790556,
+   "parked_x_zR": 0.4973465142739982,
+   "scanning_max_focus_shift_mm": 0.5283588429781816,
+   "scanning_x_zR": 0.13619093256504056,
+   "scanning_T_max_K": 1.7160357229730632,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 500.0,
+   "a_tot": 0.00041905999999999996,
+   "P_abs_W": 0.20953,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 6.697462528077455,
+   "parked_focus_shift_mm": 2.4072305064879482,
+   "parked_x_zR": 0.6204930076113948,
+   "scanning_max_focus_shift_mm": 0.6604485537227269,
+   "scanning_x_zR": 0.1702386657063007,
+   "scanning_T_max_K": 2.1450446537163286,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 200.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 0.403812,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 12.903753293297765,
+   "parked_focus_shift_mm": 4.597502965297143,
+   "parked_x_zR": 1.185062433676753,
+   "scanning_max_focus_shift_mm": 1.2728346841783127,
+   "scanning_x_zR": 0.32808865592608555,
+   "scanning_T_max_K": 4.133989269825315,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 255.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 0.5148603,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 16.452285448954658,
+   "parked_focus_shift_mm": 5.832494617316169,
+   "parked_x_zR": 1.503396586750551,
+   "scanning_max_focus_shift_mm": 1.6228642223273486,
+   "scanning_x_zR": 0.41831303630575906,
+   "scanning_T_max_K": 5.270836319027277,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 300.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 0.605718,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 19.355629939946645,
+   "parked_focus_shift_mm": 6.833789958496615,
+   "parked_x_zR": 1.7614926669064888,
+   "scanning_max_focus_shift_mm": 1.909252026267469,
+   "scanning_x_zR": 0.49213298388912835,
+   "scanning_T_max_K": 6.2009839047379725,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 400.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 0.807624,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 25.80750658659553,
+   "parked_focus_shift_mm": 9.029929181237605,
+   "parked_x_zR": 2.3275743228921537,
+   "scanning_max_focus_shift_mm": 2.5456693683566254,
+   "scanning_x_zR": 0.6561773118521711,
+   "scanning_T_max_K": 8.26797853965063,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "window",
+   "element_name": "window \u00d850.8 x 9.53",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 500.0,
+   "a_tot": 0.00201906,
+   "P_abs_W": 1.00953,
+   "h_air_mm": 251.48984547461365,
+   "w_mm": 2.471695824561852,
+   "parked_dT_center_K": 32.259383233244414,
+   "parked_focus_shift_mm": 11.18699216655025,
+   "parked_x_zR": 2.8835836023344408,
+   "scanning_max_focus_shift_mm": 3.1820867104457813,
+   "scanning_x_zR": 0.8202216398152138,
+   "scanning_T_max_K": 10.334973174563288,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 200.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.0804,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 24.267693778240528,
+   "parked_focus_shift_mm": 0.915587396326836,
+   "parked_x_zR": 0.236003812574967,
+   "scanning_max_focus_shift_mm": 0.0375566034011626,
+   "scanning_x_zR": 0.009680672348264124,
+   "scanning_T_max_K": 3.3759640560249218,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 255.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.10251,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 30.941309567256667,
+   "parked_focus_shift_mm": 1.1651173084030653,
+   "parked_x_zR": 0.30032318922622064,
+   "scanning_max_focus_shift_mm": 0.04788466933648231,
+   "scanning_x_zR": 0.012342857244036757,
+   "scanning_T_max_K": 4.3043541714317755,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 300.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.1206,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 36.4015406673608,
+   "parked_focus_shift_mm": 1.3685617181048977,
+   "parked_x_zR": 0.3527634658500774,
+   "scanning_max_focus_shift_mm": 0.056334905101743896,
+   "scanning_x_zR": 0.014521008522396186,
+   "scanning_T_max_K": 5.063946084037383,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 400.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.1608,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 48.535387556481055,
+   "parked_focus_shift_mm": 1.8183680628060679,
+   "parked_x_zR": 0.46870653441542015,
+   "scanning_max_focus_shift_mm": 0.0751132068023252,
+   "scanning_x_zR": 0.019361344696528247,
+   "scanning_T_max_K": 6.7519281120498436,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 500.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.201,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 60.669234445601305,
+   "parked_focus_shift_mm": 2.2650395485535784,
+   "parked_x_zR": 0.5838415548709739,
+   "scanning_max_focus_shift_mm": 0.09389150850290649,
+   "scanning_x_zR": 0.024201680870660307,
+   "scanning_T_max_K": 8.439910140062304,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 200.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.4004,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 120.85504151994077,
+   "parked_focus_shift_mm": 4.435367867945416,
+   "parked_x_zR": 1.143270135878934,
+   "scanning_max_focus_shift_mm": 0.18703562191325251,
+   "scanning_x_zR": 0.04821071154533525,
+   "scanning_T_max_K": 16.812636915825607,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 255.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.51051,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 154.09017793792452,
+   "parked_focus_shift_mm": 5.6025282600796125,
+   "parked_x_zR": 1.4441199548424042,
+   "scanning_max_focus_shift_mm": 0.23847041793939697,
+   "scanning_x_zR": 0.06146865722030245,
+   "scanning_T_max_K": 21.436112067677648,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 300.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.6005999999999999,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 181.2825622799112,
+   "parked_focus_shift_mm": 6.54146032902279,
+   "parked_x_zR": 1.6861411413599068,
+   "scanning_max_focus_shift_mm": 0.28055343286987877,
+   "scanning_x_zR": 0.07231606731800289,
+   "scanning_T_max_K": 25.21895537373841,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 400.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.8008,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 241.71008303988154,
+   "parked_focus_shift_mm": 8.578067393683046,
+   "parked_x_zR": 2.211101438875139,
+   "scanning_max_focus_shift_mm": 0.37407124382650503,
+   "scanning_x_zR": 0.0964214230906705,
+   "scanning_T_max_K": 33.625273831651214,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 500.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 1.001,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 302.13760379985195,
+   "parked_focus_shift_mm": 10.548572008269097,
+   "parked_x_zR": 2.7190230240832287,
+   "scanning_max_focus_shift_mm": 0.4675890547831313,
+   "scanning_x_zR": 0.12052677886333814,
+   "scanning_T_max_K": 42.03159228956402,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 200.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 2.0004,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 603.791780228442,
+   "parked_focus_shift_mm": 19.5004739510598,
+   "parked_x_zR": 5.0264848750999045,
+   "scanning_max_focus_shift_mm": 0.9344307144737023,
+   "scanning_x_zR": 0.24086090753069095,
+   "scanning_T_max_K": 83.99600121482904,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 255.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 2.55051,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 769.8345197912639,
+   "parked_focus_shift_mm": 23.878108377121436,
+   "parked_x_zR": 6.154873512552463,
+   "scanning_max_focus_shift_mm": 1.1913991609539705,
+   "scanning_x_zR": 0.307097657101631,
+   "scanning_T_max_K": 107.09490154890702,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 300.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 3.0006,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 905.6876703426634,
+   "parked_focus_shift_mm": 27.209917512501193,
+   "parked_x_zR": 7.013687932537156,
+   "scanning_max_focus_shift_mm": 1.4016460717105534,
+   "scanning_x_zR": 0.36129136129603645,
+   "scanning_T_max_K": 125.99400182224356,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 400.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 4.0008,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1207.583560456884,
+   "parked_focus_shift_mm": 33.91376022617356,
+   "parked_x_zR": 8.741685113010378,
+   "scanning_max_focus_shift_mm": 1.8688614289474046,
+   "scanning_x_zR": 0.4817218150613819,
+   "scanning_T_max_K": 167.99200242965807,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 500.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 5.001,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1509.4794505711054,
+   "parked_focus_shift_mm": 39.79670795325946,
+   "parked_x_zR": 10.258086603836377,
+   "scanning_max_focus_shift_mm": 2.3360767861842557,
+   "scanning_x_zR": 0.6021522688267275,
+   "scanning_T_max_K": 209.99000303707257,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 200.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 4.0004,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1207.4627036140687,
+   "parked_focus_shift_mm": 33.911251536449754,
+   "parked_x_zR": 8.741038467652697,
+   "scanning_max_focus_shift_mm": 1.8686745801742641,
+   "scanning_x_zR": 0.4816736525123855,
+   "scanning_T_max_K": 167.97520658858332,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 255.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 5.10051,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1539.5149471079383,
+   "parked_focus_shift_mm": 40.34283848240012,
+   "parked_x_zR": 10.398858405149783,
+   "scanning_max_focus_shift_mm": 2.382560089722187,
+   "scanning_x_zR": 0.6141339069532915,
+   "scanning_T_max_K": 214.16838840044372,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 300.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 6.0005999999999995,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1811.1940554211035,
+   "parked_focus_shift_mm": 44.9978965761889,
+   "parked_x_zR": 11.598756374802415,
+   "scanning_max_focus_shift_mm": 2.8030118702613964,
+   "scanning_x_zR": 0.7225104787685783,
+   "scanning_T_max_K": 251.96280988287498,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 400.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 8.0008,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 2414.9254072281374,
+   "parked_focus_shift_mm": 53.79084911395648,
+   "parked_x_zR": 13.865247079053121,
+   "scanning_max_focus_shift_mm": 3.7373491603485283,
+   "scanning_x_zR": 0.963347305024771,
+   "scanning_T_max_K": 335.95041317716664,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d50.8-cube",
+   "configs": [
+    "FT-1V"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d850 x 1",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 500.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 10.001,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 3018.656759035172,
+   "parked_focus_shift_mm": 60.93518566575772,
+   "parked_x_zR": 15.706786916001581,
+   "scanning_max_focus_shift_mm": 4.6716864504356606,
+   "scanning_x_zR": 1.2041841312809638,
+   "scanning_T_max_K": 419.93801647145824,
+   "scanning_source": "process/out/optics_v2.json:thermal_transient"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 200.0,
+   "a_tot": 0.00041000000000000005,
+   "P_abs_W": 0.082,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 5.975644064238586,
+   "parked_focus_shift_mm": 0.9517203595265179,
+   "parked_x_zR": 0.2453175243068745,
+   "scanning_max_focus_shift_mm": 0.025973873596662547,
+   "scanning_x_zR": 0.0066950825456365696,
+   "scanning_T_max_K": 0.9289060418491862,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 255.0,
+   "a_tot": 0.00041000000000000005,
+   "P_abs_W": 0.10455000000000002,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 7.618946181904196,
+   "parked_focus_shift_mm": 1.2115494180725077,
+   "parked_x_zR": 0.31229163150911954,
+   "scanning_max_focus_shift_mm": 0.03311668883574475,
+   "scanning_x_zR": 0.008536230245686626,
+   "scanning_T_max_K": 1.1843552033577125,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 300.0,
+   "a_tot": 0.00041000000000000005,
+   "P_abs_W": 0.12300000000000001,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 8.96346609635788,
+   "parked_focus_shift_mm": 1.4235342835461653,
+   "parked_x_zR": 0.36693331471782525,
+   "scanning_max_focus_shift_mm": 0.03896081039499382,
+   "scanning_x_zR": 0.010042623818454855,
+   "scanning_T_max_K": 1.3933590627737795,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 400.0,
+   "a_tot": 0.00041000000000000005,
+   "P_abs_W": 0.164,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 11.951288128477172,
+   "parked_focus_shift_mm": 1.8926811999258286,
+   "parked_x_zR": 0.487861651398277,
+   "scanning_max_focus_shift_mm": 0.051947747193325094,
+   "scanning_x_zR": 0.013390165091273139,
+   "scanning_T_max_K": 1.8578120836983725,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 500.0,
+   "a_tot": 0.00041000000000000005,
+   "P_abs_W": 0.20500000000000002,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 14.939110160596465,
+   "parked_focus_shift_mm": 2.3591836584967014,
+   "parked_x_zR": 0.6081083468421061,
+   "scanning_max_focus_shift_mm": 0.06493468399165638,
+   "scanning_x_zR": 0.016737706364091425,
+   "scanning_T_max_K": 2.3222651046229656,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 200.0,
+   "a_tot": 0.00201,
+   "P_abs_W": 0.402,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 29.292618004749286,
+   "parked_focus_shift_mm": 4.5641850407811635,
+   "parked_x_zR": 1.1764743324813873,
+   "scanning_max_focus_shift_mm": 0.12733533153485782,
+   "scanning_x_zR": 0.032822233943242685,
+   "scanning_T_max_K": 4.553905229553327,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 255.0,
+   "a_tot": 0.00201,
+   "P_abs_W": 0.5125500000000001,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 37.34808795605535,
+   "parked_focus_shift_mm": 5.776031576468075,
+   "parked_x_zR": 1.4888425496775355,
+   "scanning_max_focus_shift_mm": 0.16235254770694374,
+   "scanning_x_zR": 0.04184834827763443,
+   "scanning_T_max_K": 5.806229167680492,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 300.0,
+   "a_tot": 0.00201,
+   "P_abs_W": 0.603,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 43.93892700712393,
+   "parked_focus_shift_mm": 6.754208493812803,
+   "parked_x_zR": 1.7409795742721563,
+   "scanning_max_focus_shift_mm": 0.19100299730228676,
+   "scanning_x_zR": 0.049233350914864034,
+   "scanning_T_max_K": 6.830857844329991,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 400.0,
+   "a_tot": 0.00201,
+   "P_abs_W": 0.804,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 58.58523600949857,
+   "parked_focus_shift_mm": 8.886110487191306,
+   "parked_x_zR": 2.290503301326493,
+   "scanning_max_focus_shift_mm": 0.25467066306971564,
+   "scanning_x_zR": 0.06564446788648537,
+   "scanning_T_max_K": 9.107810459106654,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "element_name": "window \u00d8100 x 5",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 500.0,
+   "a_tot": 0.00201,
+   "P_abs_W": 1.0050000000000001,
+   "h_air_mm": 167.41484547461368,
+   "w_mm": 1.645634731337077,
+   "parked_dT_center_K": 73.23154501187321,
+   "parked_focus_shift_mm": 10.962174465658169,
+   "parked_x_zR": 2.825634099362111,
+   "scanning_max_focus_shift_mm": 0.3183383288371446,
+   "scanning_x_zR": 0.08205558485810673,
+   "scanning_T_max_K": 11.384763073883317,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 200.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.0804,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 24.444414278318085,
+   "parked_focus_shift_mm": 0.9205827483688137,
+   "parked_x_zR": 0.23729142545800852,
+   "scanning_max_focus_shift_mm": 0.019869072425529558,
+   "scanning_x_zR": 0.0051214956251748505,
+   "scanning_T_max_K": 1.400623912453458,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 255.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.10251,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 31.16662820485555,
+   "parked_focus_shift_mm": 1.1714617153431761,
+   "parked_x_zR": 0.30195853745447293,
+   "scanning_max_focus_shift_mm": 0.025333067342550187,
+   "scanning_x_zR": 0.006529906922097935,
+   "scanning_T_max_K": 1.785795488378159,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 300.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.1206,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 36.666621417477145,
+   "parked_focus_shift_mm": 1.3760021079290736,
+   "parked_x_zR": 0.354681317026922,
+   "scanning_max_focus_shift_mm": 0.02980360863829434,
+   "scanning_x_zR": 0.007682243437762277,
+   "scanning_T_max_K": 2.100935868680187,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 400.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.1608,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 48.88882855663617,
+   "parked_focus_shift_mm": 1.8282191352289388,
+   "parked_x_zR": 0.4712457684187241,
+   "scanning_max_focus_shift_mm": 0.039738144851059115,
+   "scanning_x_zR": 0.010242991250349701,
+   "scanning_T_max_K": 2.801247824906916,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 200 ppm a face (plausible)",
+   "laser_W": 500.0,
+   "a_tot": 0.000402,
+   "P_abs_W": 0.201,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 61.11103569579522,
+   "parked_focus_shift_mm": 2.2772674882706148,
+   "parked_x_zR": 0.5869934553937802,
+   "scanning_max_focus_shift_mm": 0.049672681063823894,
+   "scanning_x_zR": 0.012803739062937127,
+   "scanning_T_max_K": 3.501559781133645,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 200.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.4004,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 121.73512354994881,
+   "parked_focus_shift_mm": 4.458903443574759,
+   "parked_x_zR": 1.1493367174002118,
+   "scanning_max_focus_shift_mm": 0.09894995770126908,
+   "scanning_x_zR": 0.025505557814925497,
+   "scanning_T_max_K": 6.975246449581648,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 255.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.51051,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 155.21228252618465,
+   "parked_focus_shift_mm": 5.631979395266149,
+   "parked_x_zR": 1.4517113439512623,
+   "scanning_max_focus_shift_mm": 0.12616119606911808,
+   "scanning_x_zR": 0.03251958621403001,
+   "scanning_T_max_K": 8.893439223216602,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 300.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.6005999999999999,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 182.60268532492327,
+   "parked_focus_shift_mm": 6.575586302259571,
+   "parked_x_zR": 1.6949375269633151,
+   "scanning_max_focus_shift_mm": 0.1484249365519036,
+   "scanning_x_zR": 0.03825833672238824,
+   "scanning_T_max_K": 10.462869674372472,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 400.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 0.8008,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 243.47024709989762,
+   "parked_focus_shift_mm": 8.622076081528807,
+   "parked_x_zR": 2.222445214641045,
+   "scanning_max_focus_shift_mm": 0.19789991540253815,
+   "scanning_x_zR": 0.051011115629850994,
+   "scanning_T_max_K": 13.950492899163295,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "clean, 0.1 % a face (bound)",
+   "laser_W": 500.0,
+   "a_tot": 0.002002,
+   "P_abs_W": 1.001,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 304.33780887487194,
+   "parked_focus_shift_mm": 10.601807428355238,
+   "parked_x_zR": 2.732745102559585,
+   "scanning_max_focus_shift_mm": 0.2473748942531727,
+   "scanning_x_zR": 0.06376389453731374,
+   "scanning_T_max_K": 17.43811612395412,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 200.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 2.0004,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 608.1886699081023,
+   "parked_focus_shift_mm": 19.591477225584665,
+   "parked_x_zR": 5.049942078454643,
+   "scanning_max_focus_shift_mm": 0.4943543840799668,
+   "scanning_x_zR": 0.12742586876367876,
+   "scanning_T_max_K": 34.84835913522261,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 255.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 2.55051,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 775.4405541328304,
+   "parked_focus_shift_mm": 23.985106474221908,
+   "parked_x_zR": 6.182453576405771,
+   "scanning_max_focus_shift_mm": 0.6303018397019576,
+   "scanning_x_zR": 0.16246798267369042,
+   "scanning_T_max_K": 44.431657897408826,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 300.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 3.0006,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 912.2830048621533,
+   "parked_focus_shift_mm": 27.328000816753224,
+   "parked_x_zR": 7.044125343664407,
+   "scanning_max_focus_shift_mm": 0.7415315761199501,
+   "scanning_x_zR": 0.19113880314551812,
+   "scanning_T_max_K": 52.27253870283391,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 400.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 4.0008,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1216.3773398162045,
+   "parked_focus_shift_mm": 34.05129873121423,
+   "parked_x_zR": 8.777137339303227,
+   "scanning_max_focus_shift_mm": 0.9887087681599336,
+   "scanning_x_zR": 0.2548517375273575,
+   "scanning_T_max_K": 69.69671827044522,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 1 % at the lower face",
+   "laser_W": 500.0,
+   "a_tot": 0.010002,
+   "P_abs_W": 5.001,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1520.471674770256,
+   "parked_focus_shift_mm": 39.948185711277894,
+   "parked_x_zR": 10.297131842506195,
+   "scanning_max_focus_shift_mm": 1.2358859601999168,
+   "scanning_x_zR": 0.31856467190919685,
+   "scanning_T_max_K": 87.12089783805652,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 200.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 4.0004,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1216.255602855794,
+   "parked_focus_shift_mm": 34.0487834723629,
+   "parked_x_zR": 8.776489000672848,
+   "scanning_max_focus_shift_mm": 0.9886099170533387,
+   "scanning_x_zR": 0.2548262574496203,
+   "scanning_T_max_K": 69.6897499922738,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 255.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 5.10051,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1550.7258936411374,
+   "parked_focus_shift_mm": 40.49546175459874,
+   "parked_x_zR": 10.438198914063564,
+   "scanning_max_focus_shift_mm": 1.2604776442430068,
+   "scanning_x_zR": 0.3249034782482658,
+   "scanning_T_max_K": 88.8544312401491,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 300.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 6.0005999999999995,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 1824.383404283691,
+   "parked_focus_shift_mm": 45.15926030168257,
+   "parked_x_zR": 11.640349842100662,
+   "scanning_max_focus_shift_mm": 1.4829148755800081,
+   "scanning_x_zR": 0.38223938617443043,
+   "scanning_T_max_K": 104.53462498841071,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 400.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 8.0008,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 2432.511205711588,
+   "parked_focus_shift_mm": 53.963726614929485,
+   "parked_x_zR": 13.909808362336118,
+   "scanning_max_focus_shift_mm": 1.9772198341066773,
+   "scanning_x_zR": 0.5096525148992406,
+   "scanning_T_max_K": 139.3794999845476,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "element_name": "cover slide \u00d8101.6 x 1.0",
+   "case": "contaminated, 2 % at the lower face",
+   "laser_W": 500.0,
+   "a_tot": 0.020002,
+   "P_abs_W": 10.001,
+   "h_air_mm": 130.0,
+   "w_mm": 1.2780844641765883,
+   "parked_dT_center_K": 3040.639007139486,
+   "parked_focus_shift_mm": 61.11261160452536,
+   "parked_x_zR": 15.752520614572402,
+   "scanning_max_focus_shift_mm": 2.4715247926333466,
+   "scanning_x_zR": 0.6370656436240506,
+   "scanning_T_max_K": 174.2243749806845,
+   "scanning_source": "process/out/ft1t3-optics.json:scanned_lens"
+  }
+ ],
+ "z_rayleigh_mm": 3.8795449375886593,
+ "beam_d_mm": 5.0,
+ "check_against_repo": [
+  {
+   "state": "box",
+   "element": "cover slide \u00d850 x 1",
+   "absorption": "clean: 20 ppm/cm bulk + 0.1 % coatings",
+   "focus_shift_mm_here": 4.450491213705239,
+   "focus_shift_mm_repo": 4.450491213705236
+  },
+  {
+   "state": "box",
+   "element": "cover slide \u00d850 x 1",
+   "absorption": "dirty slide: 1 % at the lower face",
+   "focus_shift_mm_here": 33.947344730715635,
+   "focus_shift_mm_repo": 33.94734473071563
+  },
+  {
+   "state": "box",
+   "element": "cover slide \u00d850 x 1",
+   "absorption": "dirty slide: 2 % at the lower face",
+   "focus_shift_mm_here": 53.8362462928773,
+   "focus_shift_mm_repo": 53.836246292877284
+  },
+  {
+   "state": "box",
+   "element": "window \u00d850.8 x 9.53",
+   "absorption": "clean: 20 ppm/cm bulk + 0.1 % coatings",
+   "focus_shift_mm_here": 4.64584544304992,
+   "focus_shift_mm_repo": 4.6458454430499225
+  },
+  {
+   "state": "cube",
+   "element": "cover slide \u00d850 x 1",
+   "absorption": "clean: 20 ppm/cm bulk + 0.1 % coatings",
+   "focus_shift_mm_here": 4.450491213705239,
+   "focus_shift_mm_repo": 4.450491213705236
+  },
+  {
+   "state": "cube",
+   "element": "cover slide \u00d850 x 1",
+   "absorption": "dirty slide: 1 % at the lower face",
+   "focus_shift_mm_here": 33.947344730715635,
+   "focus_shift_mm_repo": 33.94734473071563
+  },
+  {
+   "state": "cube",
+   "element": "cover slide \u00d850 x 1",
+   "absorption": "dirty slide: 2 % at the lower face",
+   "focus_shift_mm_here": 53.8362462928773,
+   "focus_shift_mm_repo": 53.836246292877284
+  },
+  {
+   "state": "cube",
+   "element": "window \u00d850.8 x 9.53",
+   "absorption": "clean: 20 ppm/cm bulk + 0.1 % coatings",
+   "focus_shift_mm_here": 4.66940404616811,
+   "focus_shift_mm_repo": 4.669404046168118
+  }
+ ],
+ "stacks": {
+  "d50.8-box": {
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "slide": [
+    130.0,
+    131.0
+   ],
+   "window": [
+    152.025,
+    161.555
+   ],
+   "R_window": 22.0,
+   "R_slide": 22.0,
+   "window_name": "window \u00d850.8 x 9.53",
+   "slide_name": "cover slide \u00d850 x 1",
+   "source": "process/out/optics_v2.json:stacks.box"
+  },
+  "d50.8-cube": {
+   "configs": [
+    "FT-1V"
+   ],
+   "slide": [
+    130.0,
+    131.0
+   ],
+   "window": [
+    251.79999999999995,
+    261.3299999999999
+   ],
+   "R_window": 22.0,
+   "R_slide": 22.0,
+   "window_name": "window \u00d850.8 x 9.53",
+   "slide_name": "cover slide \u00d850 x 1",
+   "source": "process/out/optics_v2.json:stacks.cube"
+  },
+  "d100-t3": {
+   "configs": [
+    "FT-1T3"
+   ],
+   "slide": [
+    130.0,
+    131.0
+   ],
+   "window": [
+    167.725,
+    172.725
+   ],
+   "R_window": 50.0,
+   "R_slide": 46.0,
+   "window_name": "window \u00d8100 x 5",
+   "slide_name": "cover slide \u00d8101.6 x 1.0",
+   "source": "process/optics_t3.py:stack_t3() on cad/ft_model.py as checked out",
+   "committed_window": [
+    152.025,
+    157.025
+   ]
+  }
+ },
+ "note": "parked: computed here with process/optics.py's solve_disc; scanning: the repo's layer-1 runs at 255 W, scaled"
+}

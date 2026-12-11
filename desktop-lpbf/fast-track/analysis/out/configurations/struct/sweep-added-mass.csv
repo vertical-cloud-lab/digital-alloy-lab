@@ -1,0 +1,9 @@
+frame_and_joints,payload,added_mass_at_collimator_kg,f1_Hz,f2_Hz,f3_Hz,spot_shift_um_from_added_weight
+g3_bolted,fea_payload_7.14kg,0.0,48.745,69.007,128.691,0.0
+g3_bolted,fea_payload_7.14kg,0.5,,,,2.16
+g3_bolted,fea_payload_7.14kg,1.0,,,,4.32
+g3_bolted,fea_payload_7.14kg,2.0,,,,8.641
+g3_bolted,vendor_payload_10.37kg,0.0,,,,11.89
+g3_bolted,vendor_payload_10.37kg,0.5,,,,14.05
+g3_bolted,vendor_payload_10.37kg,1.0,,,,16.209
+g3_bolted,vendor_payload_10.37kg,2.0,,,,20.529

@@ -70,7 +70,25 @@ def monitors(case: pathlib.Path) -> dict:
     q = rows("qOut", "surfaceFieldValue.dat")
     if q is not None:
         out["outlet flow (L/min)"] = flat(q[:, 0], q[:, 1] * 60000.0)
+    ql, qr = rows("qOut_l", "surfaceFieldValue.dat"), rows("qOut_r", "surfaceFieldValue.dat")      # T3's two ports
+    if ql is not None and qr is not None:
+        n = min(len(ql), len(qr))
+        out["outlet flow (L/min)"] = flat(ql[:n, 0], (ql[:n, 1] + qr[:n, 1]) * 60000.0)
+        out["left port share"] = flat(ql[:n, 0], ql[:n, 1] / (ql[:n, 1] + qr[:n, 1]))
     return out
+
+
+def run_converged(r) -> tuple[bool, str]:
+    """Is the run itself settled? The monitors' drift between the last two tenths of the iterations (speed probes
+    over the bed and the outlet flow) must be under DRIFT_OK % each."""
+    bad = []
+    for k, v in r.get("monitors", {}).items():
+        if (k.startswith("probe z") or k.startswith("probe y") or k.startswith("outlet")) and abs(v["drift_pct"]) >= DRIFT_OK:
+            bad.append(f"{k} drifts {v['drift_pct']:+.2f} %")
+    return (not bad), ("; ".join(bad) if bad else f"monitors flat (drift under {DRIFT_OK:g} % over the last 20 %)")
+
+
+DRIFT_OK = 1.0
 
 
 def check_mesh(case: pathlib.Path) -> dict:
@@ -106,6 +124,20 @@ def check_mesh(case: pathlib.Path) -> dict:
     return out
 
 
+def metrics_t3(case: pathlib.Path) -> dict:
+    """FT-1T3: analysis/cfd/post_t3.py's case_metrics() (the function only: its 'metrics' command writes ft1t3.json),
+    plus this file's monitors and checkMesh numbers. Fields are the fieldAverage means over the case's last iterations."""
+    import post_t3 as PT
+
+    cs, res = PT.case_metrics(case, case.name)
+    res.update(h_factor=HF.get(res["res"]), time=res["iterations"], background_h_mm=cs.meta.get("background_h_mm"),
+               zb=cs.zb, kind="t3")
+    res["monitors"] = monitors(case)
+    res["mesh"] = check_mesh(case)
+    (case / "gas_metrics.json").write_text(json.dumps(res, indent=1, default=float))
+    return res
+
+
 def metrics(case_dir: str, keep_cache=False) -> dict:
     import post as PP
 
@@ -113,6 +145,8 @@ def metrics(case_dir: str, keep_cache=False) -> dict:
     if not keep_cache:
         for f in (SCR / "post").glob(f"{case.name}_*.npz"):
             f.unlink()
+    if json.loads((case / "case_meta.json").read_text()).get("geom", {}).get("bed") == "t3":
+        return metrics_t3(case)
     cs = PP.Case(case)
     near = PP.Field(cs.grid("near", *PP.near_axes(cs)))
     boxf = PP.Field(cs.grid("box", *PP.box_axes(cs)))
@@ -164,6 +198,31 @@ KEYS = {
     "box_pressure": (lambda r: r["pressure"]["box_under_slide_minus_outlet_Pa"], "Pa", "enclosure over the collector's port (hose and filter not included)"),
     "nozzle_pressure": (lambda r: r["pressure"]["inlet_minus_outlet_Pa"], "Pa", "slot channel's inlet over the collector's port"),
 }
+_B = lambda r: r["horizontal_speed_m_s"]["blanks_all"]["z3"]          # noqa: E731
+_S = lambda r: r["bed_shear_Pa"]["blanks_all"]                         # noqa: E731
+_F = lambda r: r["fume_tracers_plate_0p5_3mm"]                         # noqa: E731
+# FT-1T3, the same names as gas_table.t3_rows (post_t3.py's definitions: horizontal speed, the three blanks)
+KEYS_T3 = {
+    "sheet_speed_3mm_mean": (lambda r: _B(r)["mean"], "m/s", "horizontal speed 3 mm above the bed over the three 104 x 13 mm blanks"),
+    "sheet_speed_3mm_min": (lambda r: _B(r)["min"], "m/s", "over the three blanks"),
+    "sheet_speed_3mm_max": (lambda r: _B(r)["max"], "m/s", "over the three blanks"),
+    "sheet_speed_3mm_share_ge_2p5": (lambda r: 100 * _B(r)["share_ge_2p5"], "%", "share of the three blanks' area at 2.5 m/s or more, 3 mm up"),
+    "sheet_speed_3mm_mean_plate": (lambda r: r["horizontal_speed_m_s"]["plate"]["z3"]["mean"], "m/s", "over the 112 x 51 mm plate"),
+    "sheet_speed_1mm_mean": (lambda r: r["horizontal_speed_m_s"]["blanks_all"]["z1"]["mean"], "m/s", "1 mm above the bed over the three blanks"),
+    "bed_shear_max": (lambda r: _S(r)["max"], "Pa", f"over the three blanks; the 63 um pick-up band is {R.PICKUP_LO:.3f}-{R.PICKUP_HI:.3f} Pa"),
+    "bed_shear_max_plate": (lambda r: r["bed_shear_Pa"]["plate"]["max"], "Pa", "over the 112 x 51 mm plate"),
+    "bed_shear_mean": (lambda r: _S(r)["mean"], "Pa", "over the three blanks"),
+    "bed_shear_share_above_pickup_low": (lambda r: 100 * _S(r)["frac_area_above_0p053"], "%", f"share of the blanks' area over {R.PICKUP_LO:.3f} Pa"),
+    "bed_shear_share_above_pickup_high": (lambda r: 100 * _S(r)["frac_area_above_0p118"], "%", f"share of the blanks' area over {R.PICKUP_HI:.3f} Pa"),
+    "fume_caught": (lambda r: 100 * _F(r)["caught"], "%", "tracers from 0.5-3 mm over the plate that enter the collector on the first pass"),
+    "fume_escaped": (lambda r: 100 * _F(r)["escaped"], "%", "tracers that leave the jet into the box"),
+    "fume_stalled": (lambda r: 100 * _F(r)["stalled"], "%", "tracers that stop before the collector"),
+    "box_pressure": (lambda r: r["pressure_Pa"]["box"], "Pa", "box over the collector's two port ends"),
+    "nozzle_pressure": (lambda r: r["pressure_Pa"]["inlet_static"], "Pa", "static pressure in the feed bore over the port ends"),
+}
+STUDY_KEYS_T3 = ("sheet_speed_3mm_mean", "sheet_speed_3mm_min", "sheet_speed_3mm_share_ge_2p5", "sheet_speed_1mm_mean",
+                 "bed_shear_max", "bed_shear_max_plate", "bed_shear_mean", "fume_caught", "fume_escaped", "box_pressure", "nozzle_pressure")
+T3_VARIANT = "fix: 3 screens + pin, current CAD (PR 364's ft_model.py)"
 STUDY_KEYS = ("sheet_speed_3mm_mean", "sheet_speed_3mm_min", "sheet_speed_3mm_share_ge_2p5", "sheet_speed_1mm_mean", "bed_shear_max",
               "bed_shear_max_plate", "bed_shear_mean", "fume_caught", "fume_escaped", "box_pressure", "nozzle_pressure")
 
@@ -173,53 +232,132 @@ def load_case(name: str):
     return json.loads(f.read_text()) if f.exists() else None
 
 
-def study():
-    """results.json: one record per metric and mesh ('simulated'), and the mesh-convergence table."""
+def verdict(row, unit, finer_ok=True):
+    """A plain verdict on the change between the two finest meshes in hand: percent of the finer value, or for shares
+    (unit %) the change in percentage points, since a share near zero makes a relative change meaningless."""
+    lv = [k for k in ("fine", "medium", "coarse") if k in row]
+    if len(lv) < 2:
+        return "one mesh only: no mesh check"
+    a, b = row[lv[1]], row[lv[0]]
+    if unit == "%":
+        d = abs(b - a)
+        v = ("settled (within 1 point)" if d <= 1 else "settled within 3 points" if d <= 3 else
+             f"not settled ({d:.1f} points between {lv[1]} and {lv[0]})")
+    else:
+        d = abs(100 * (b - a) / b) if b else float("inf")
+        v = ("settled (within 2 %)" if d <= 2 else "settled within 5 %" if d <= 5 else "within 10 %: use with care" if d <= 10
+             else f"not settled ({d:.0f} % between {lv[1]} and {lv[0]})")
+    if not finer_ok:
+        v += f"; the {lv[0]} run was still drifting at its last iteration"
+    return v
+
+
+def _conv_row(row, unit, got, finer_ok):
     from post_t3 import gci
 
+    def pct(a, b):
+        return float(f"{100 * (row[b] - row[a]) / row[b]:.3g}") if (a in row and b in row and row[b]) else None
+
+    def pts(a, b):
+        return float(f"{row[b] - row[a]:.3g}") if (a in row and b in row) else None
+    row["change_pct_coarse_to_medium"] = pct("coarse", "medium")
+    row["change_pct_medium_to_fine"] = pct("medium", "fine")
+    row["change_pct"] = row["change_pct_medium_to_fine"] if row["change_pct_medium_to_fine"] is not None else row["change_pct_coarse_to_medium"]
+    if unit == "%":
+        row["change_points"] = pts("medium", "fine") if "fine" in row else pts("coarse", "medium")
+    if all(lv in row for lv in LEVELS):
+        g = gci(row["fine"], row["medium"], row["coarse"], HF["medium"] / HF["fine"], HF["coarse"] / HF["medium"])
+        row["kind"] = g["kind"]
+        for kk in ("p", "extrapolated", "gci_fine", "spread"):
+            if kk in g:
+                row[{"p": "observed_order", "gci_fine": "gci_fine_frac"}.get(kk, kk)] = float(f"{g[kk]:.4g}")
+    row["verdict"] = verdict(row, unit, finer_ok)
+    return {kk: vv for kk, vv in row.items() if vv is not None}
+
+
+def study():
+    """results.json: one record per metric and mesh ('simulated'), and the mesh-convergence table.
+
+    headline: the finest mesh whose run settled (run_converged), else the finest run, said so in the note. FT-0 gets
+    FT-1-d40's records (the same box, nozzle, collector, plate and flow; gas_table.FT0_NOTE). FT-1T3's new case is on
+    today's CAD but coarse only; its mesh study is the repo's (ft1t3.json fix2_coarse / medium / fine, headline there),
+    so its rows are not headline and its convergence row carries the repo's three values beside it."""
+    import gas_table as GT
+
     recs, conv, meshes, mon = [], [], {}, {}
-    for which, cfg in CFG.items():
+    t3repo = json.loads((GT.CFD / "ft1t3.json").read_text())["cases"]
+    for which, cfg in (("box", "FT-1-d40"), ("cube", "FT-1V"), ("t3", "FT-1T3")):
+        t3 = which == "t3"
+        keys, skeys = (KEYS_T3, STUDY_KEYS_T3) if t3 else (KEYS, STUDY_KEYS)
         got = {lv: load_case(f"{which}-{lv}") for lv in LEVELS + ("mid",)}
         got = {k: v for k, v in got.items() if v}
-        if not got:
+        extra = {p.name: load_case(p.name) for p in sorted(SCR.glob(f"{which}-*-*")) if (p / "gas_metrics.json").exists()}
+        if not got and not extra:
             continue
-        finest = min(got, key=lambda k: got[k]["h_factor"])
-        for lv, r in got.items():
-            meshes[f"{cfg} {lv}"] = dict(cells=r["cells"], h_factor=r["h_factor"], background_h_mm=r["background_h_mm"],
-                                         iterations=r["convergence"]["iterations"], **r["mesh"])
+        ok = {lv: run_converged(r) for lv, r in got.items()}
+        settled = [lv for lv in got if ok[lv][0]]
+        finest = min(settled or list(got), key=lambda k: got[k]["h_factor"]) if got else None
+        variant = T3_VARIANT if t3 else f"Ø40 bed in the {ENC[which]}, current CAD (PR 364's ft_model.py)"
+        runs = [(lv, r, variant, lv == finest and not t3) for lv, r in got.items()]
+        runs += [(nm.split("-", 1)[1], r, f"{variant}, {r['lpm']:g} L/min", False) for nm, r in extra.items()]
+        for lv, r, var, head in runs:
+            its = int(r["convergence"]["iterations"])
+            settled_txt = run_converged(r)[1]
+            meshes[f"{cfg} {lv}"] = dict(cells=r["cells"], h_factor=r["h_factor"], background_h_mm=r.get("background_h_mm"),
+                                         iterations=its, **r["mesh"])
             mon[f"{cfg} {lv}"] = dict(final_initial_residuals=r["convergence"]["final_initial_residuals"],
-                                      monitors_last_20pct=r["monitors"])
-            kw = dict(variant=f"Ø40 bed in the {ENC[which]}, current CAD (PR 364's ft_model.py)", mesh=lv, cells=r["cells"],
-                      flow_L_min=r["lpm"], headline=(lv == finest))
-            recs.append(R.rec(cfg, "argon_flow", r["lpm"], "L/min", "simulated", SRC, "2.5 m/s mean in the 45 x 4 mm slot", **kw))
-            for k, (fn, unit, note) in KEYS.items():
-                recs.append(R.rec(cfg, k, float(fn(r)), unit, "simulated", SRC,
-                                  f"{note}; k-omega SST, {lv} mesh ({r['cells']:,} cells), {int(r['convergence']['iterations'])} iterations", **kw))
-        for k in STUDY_KEYS:
-            fn, unit, _ = KEYS[k]
-            row = dict(case=f"{cfg} cross-flow, Ø40 bed in the {ENC[which]}, 27 L/min", config=cfg, metric=k, unit=unit)
+                                      monitors_last_20pct=r["monitors"], run_settled=run_converged(r)[0], run_note=settled_txt)
+            mesh = lv.split("-")[0]
+            kw = dict(variant=var, mesh=mesh, cells=r["cells"], flow_L_min=r["lpm"], headline=head)
+            avg = f", fields averaged from iteration {int(r['averaged_from_iteration'])}" if t3 and r.get("averaged_from_iteration") else ""
+            tail = f"; k-omega SST, {mesh} mesh ({r['cells']:,} cells), {its} iterations{avg}; run: {settled_txt}"
+            if lv == finest and not ok[lv][0]:
+                tail += "; NOT settled: no mesh of this case settled"
+            out = [R.rec(cfg, "argon_flow", r["lpm"], "L/min", "simulated", SRC,
+                         "2.99 m/s mean in the 120 x 4 mm slot" if t3 else "2.5 m/s mean in the 45 x 4 mm slot", **kw)]
+            for k, (fn, unit, note) in keys.items():
+                out.append(R.rec(cfg, k, float(fn(r)), unit, "simulated", SRC, note + tail, **kw))
+            recs += out
+            if which == "box":
+                for x in out:
+                    y = dict(x, config="FT-0", variant=x["variant"] + ": FT-1-d40's case")
+                    y["note"] = y["note"] + ". " + GT.FT0_NOTE
+                    recs.append(y)
+        for k in skeys:
+            fn, unit, _ = keys[k]
+            if t3:
+                row = dict(case="FT-1T3 cross-flow, T3 bed with the fix (3 screens + pin), current CAD, 86 L/min", config=cfg, metric=k, unit=unit)
+            else:
+                row = dict(case=f"{cfg} cross-flow, Ø40 bed in the {ENC[which]}, 27 L/min", config=cfg, metric=k, unit=unit)
             for lv in LEVELS + ("mid",):
                 if lv in got:
                     row[lv] = float(f"{float(fn(got[lv])):.5g}")
-            def pct(a, b):
-                return float(f"{100 * (row[b] - row[a]) / row[b]:.3g}") if (a in row and b in row and row[b]) else None
-            row["change_pct_coarse_to_medium"] = pct("coarse", "medium")
-            row["change_pct_medium_to_fine"] = pct("medium", "fine")
-            row["change_pct"] = row["change_pct_medium_to_fine"] if row["change_pct_medium_to_fine"] is not None else row["change_pct_coarse_to_medium"]
-            if all(lv in row for lv in LEVELS):
-                g = gci(row["fine"], row["medium"], row["coarse"], HF["medium"] / HF["fine"], HF["coarse"] / HF["medium"])
-                row["kind"] = g["kind"]
-                for kk in ("p", "extrapolated", "gci_fine", "spread"):
-                    if kk in g:
-                        row[{"p": "observed_order", "gci_fine": "gci_fine_frac"}.get(kk, kk)] = float(f"{g[kk]:.4g}")
-            conv.append({kk: vv for kk, vv in row.items() if vv is not None})
+                    row[f"cells_{lv}"] = got[lv]["cells"]
+                    row[f"run_settled_{lv}"] = ok[lv][0]
+            fl = min(got, key=lambda q: got[q]["h_factor"]) if got else None
+            row = _conv_row(row, unit, got, ok[fl][0] if fl else True)
+            if t3:
+                rr = {lv: float(f"{float(fn(t3repo['fix2_' + lv])):.5g}") for lv in LEVELS if f"fix2_{lv}" in t3repo}
+                rrow = _conv_row(dict(rr), unit, None, True)
+                row["repo_fix2"] = dict(rr, change_pct_medium_to_fine=rrow.get("change_pct_medium_to_fine"),
+                                        kind=rrow.get("kind"), verdict=rrow["verdict"],
+                                        cells={lv: t3repo["fix2_" + lv]["cells"] for lv in rr})
+                if "coarse" in row and "coarse" in rr and rr["coarse"]:
+                    row["today_vs_repo_coarse_pct"] = float(f"{100 * (row['coarse'] - rr['coarse']) / rr['coarse']:.3g}")
+                row["verdict"] = ("mesh check: the repo's three-mesh study of the same fix (ft1t3.json), " + rrow["verdict"] +
+                                  "; today's CAD was run on the coarse mesh only")
+            conv.append(row)
+            if which == "box":
+                conv.append(dict(row, config="FT-0", case=row["case"] + " (FT-1-d40's case: FT-0 has the same box, nozzle and plate)"))
     R.put("mesh-study", records=recs, convergence=conv,
           meta={"openfoam": "v2406 (opencfd/openfoam-run:2406)", "model": "k-omega SST, simpleFoam, steady, isothermal argon (1.65 kg/m3, 22.6 uPa s)",
-                "meshes": meshes, "monitors": mon,
+                "meshes": meshes, "monitors": mon, "run_settled_rule": f"speed probes over the bed and the outlet flow drift under {DRIFT_OK:g} % between the last two tenths of the iterations",
                 "mesh_study": "background cell size x 1.6 / 1.0 / 0.8 (make_case.py --res coarse / medium / fine); every refinement level scales with it"})
     for row in conv:
+        if row["config"] == "FT-0":
+            continue
         print(f"{row['config']:9s} {row['metric']:30s} " + " ".join(f"{lv} {row.get(lv, float('nan')):.4g}" for lv in LEVELS) +
-              f"  c>m {row.get('change_pct_coarse_to_medium')} %  m>f {row.get('change_pct_medium_to_fine')} %  {row.get('kind', '')}")
+              f"  c>m {row.get('change_pct_coarse_to_medium')} %  m>f {row.get('change_pct_medium_to_fine')} %  {row.get('kind', '')} | {row['verdict']}")
     return conv
 
 

@@ -42,9 +42,47 @@ CONFIGS = {  # id: (mount option of struct_cfg.py, what it is)
     "FT-1-machined": ("asdrawn", "machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the "
                                  "input stack are trapezoids that stop above it, the third is a full triangle)"),
     "FT-1-machined-fullgussets": ("fullgussets", "machined MK-09 with three full triangular gussets (MK-09 before PR 364's fix)"),
-    "FT-1-flat": ("flat+fullgussets", "flat-cut MK-09 at stock thicknesses with three full gussets, as flat/README.md draws it"),
-    "FT-1-flat-gussetfix": ("flat", "flat-cut MK-09 at stock thicknesses with PR 364's gusset fix"),
+    "FT-1-flat": ("flat", "flat-cut MK-09 at the stock thicknesses of flat/README.md, with PR 364's gusset fix carried over (the "
+                          "integration run chose the fix, so the flat gussets take the same trapezoid outline)"),
+    "FT-1-flat-fullgussets": ("flat+fullgussets", "flat-cut MK-09 at stock thicknesses with three full triangular gussets, as flat/README.md draws it "
+                                                  "(before PR 364's fix)"),
 }
+# machine rows that carry FT-1's g3 gantry and the machined MK-09 (cad/README.md: g3 is the default in S1, S2, FT-0, FT-1
+# and FT-1V). FT-1V's cube is crossed by g4b's back diagonal, so it takes no g4b number. PR 266's machine is a different frame.
+GANTRY_MACHINES = {"FT-0": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half)",
+                   "FT-1-d40": "FT-1 with the Ø40 bed: g3 gantry, machined MK-09",
+                   "FT-1T3": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame",
+                   "FT-1V": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number)"}
+# head-load classes of lasers.csv: mass added at the collimator's center (on top of the FEA's 7.14 kg) and the fiber's pull
+# at the boot (both estimates; the masses are what the modal sweep was run at or between)
+LOAD_CLASS = {
+    "light": (0.64, 2.0, "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: "
+                         "a bare fiber held on its riser, keepouts.md)"),
+    "medium": (1.0, 5.0, "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)"),
+    "heavy": (2.0, 10.0, "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier "
+                         "armored cable)"),
+}
+LASERS_CSV = FT / "analysis" / "out" / "configurations" / "lasers.csv"
+
+
+def lasers():
+    try:
+        with open(LASERS_CSV, newline="") as f:
+            return [dict(laser_id=r["laser_id"], head_load=r.get("head_load", ""), name=r.get("name", "")) for r in csv.DictReader(f)]
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def interp(xs, ys, x):
+    """Linear interpolation over the points that exist (None skipped); None if x is outside them."""
+    pts = [(a, b) for a, b in zip(xs, ys) if b is not None]
+    for (a0, b0), (a1, b1) in zip(pts[:-1], pts[1:]):
+        if a0 <= x <= a1:
+            return b0 + (b1 - b0) * (x - a0) / (a1 - a0) if a1 > a0 else b0
+    for a, b in pts:
+        if abs(a - x) < 1e-9:
+            return b
+    return None
 VIEWS = [  # (metric suffix, frame, stiffness case, text)
     ("", "g3", "mid", "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed"),
     ("_bonded", "g3", "bonded", "g3 frame as drawn, every joint bonded (one fused mesh)"),
@@ -193,17 +231,19 @@ def build(cases):
                 if "pull" in s_:
                     pn = note + f"; force at the fiber's exit from the collimator boot; the collimator's axis is {s_['pull_axis']}"
                     rec(R, cid, f"spot_shift_per_N_fiber_along{suf}", s_["pull_along"], "um/N", pn + " (pull along the beam axis)", digits=4)
+                    rec(R, cid, f"spot_shift_per_N_fiber_worst{suf}", s_["pull_across_max"], "um/N", pn + " (the worse of the two directions across the beam axis)", digits=4)
                     for d, v in s_["pull_across"].items():
                         rec(R, cid, f"spot_shift_per_N_fiber_across_{d}{suf}", v, "um/N", pn + f" (pull across the beam axis, along {d})", digits=4)
                     rec(R, cid, f"spot_shift_per_kg_at_collimator{suf}", s_["spot_um_per_kg"], "um/kg", note + "; weight of a mass at the collimator's center", digits=3)
                     rec(R, cid, f"spot_shift_gravity_vendor_payload{suf}", s_["spot_gravity_vendor_um"], "um", note + "; gravity with the vendor-true payload "
                         "(10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix")
-    # baseline range and feet (machined, as drawn)
-    for s in ("rigid", "stiffend", "soft", "mid_thick", "mid_plate"):
-        f = freqs(cases, key("g3", "asdrawn", h0, s))
-        if f:
-            for i in range(3):
-                rec(R, "FT-1-machined", f"gantry_f{i + 1}_joints_{s}", f[i], "Hz", f"g3 frame as drawn, {STIFF_TEXT[s]}; {h0} mm C3D10")
+    # baseline range and feet (machined as drawn; the flat mount where run)
+    for cid_, mnt in (("FT-1-machined", "asdrawn"), ("FT-1-flat", "flat")):
+        for s in ("rigid", "stiffend", "soft", "mid_thick", "mid_plate"):
+            f = freqs(cases, key("g3", mnt, h0, s))
+            if f:
+                for i in range(3):
+                    rec(R, cid_, f"gantry_f{i + 1}_joints_{s}", f[i], "Hz", f"g3 frame, {CONFIGS[cid_][1]}, {STIFF_TEXT[s]}; {h0} mm C3D10")
     for s in ("br", "br_plate"):
         f = freqs(cases, key("g4b", "asdrawn", h0, s))
         if f:
@@ -213,7 +253,7 @@ def build(cases):
     for suf, frame, s, vtext in VIEWS:
         f = freqs(cases, key(frame, "flat+far12", h0, s))
         if f:
-            rec(R, "FT-1-flat-gussetfix", f"gantry_f1{suf}_far_plate_half_inch", f[0], "Hz", f"{vtext}; the far-side plate MK-09f in 1/2 in. instead of 3/8 in.")
+            rec(R, "FT-1-flat", f"gantry_f1{suf}_far_plate_half_inch", f[0], "Hz", f"{vtext}; the far-side plate MK-09f in 1/2 in. instead of 3/8 in.")
     f = freqs(cases, key("g3", "nogussets", h0, "mid"))
     if f:
         rec(R, "FT-1-machined", "gantry_f1_no_gussets", f[0], "Hz", "bound: MK-09 with no gussets at all; g3 frame, bolted joints (middle), feet fixed")
@@ -310,7 +350,7 @@ def build(cases):
         if rows:
             tn[label] = rows
     extra["tnut"] = tn
-    for label, cid, sufx in (("g3 bolted (middle), flat MK-09 split", "FT-1-flat-gussetfix", ""), ("g4b bolted, thick plates, flat MK-09 split", "FT-1-flat-gussetfix", "_g4b")):
+    for label, cid, sufx in (("g3 bolted (middle), flat MK-09 split", "FT-1-flat", ""), ("g4b bolted, thick plates, flat MK-09 split", "FT-1-flat", "_g4b")):
         for r_ in tn.get(label, []):
             rec(R, cid, f"gantry_f1{sufx}_tnut_joints_{r_['tnut']}", r_["f1"], "Hz",
                 f"{label}: flange plate, top flange and each gusset meshed apart and joined by one spring set per interface ({r_['text']} per T-nut-slot joint); "
@@ -318,6 +358,83 @@ def build(cases):
             if r_.get("spot_gravity_um") is not None:
                 rec(R, cid, f"spot_shift_gravity{sufx}_tnut_joints_{r_['tnut']}", r_["spot_gravity_um"], "um", f"{label}, T-nut-slot joints {r_['text']}")
                 rec(R, cid, f"lens_tilt_gravity{sufx}_tnut_joints_{r_['tnut']}", r_["lens_tilt_urad"], "urad", f"{label}, T-nut-slot joints {r_['text']}")
+    # ---------------- the gusset fix, and flat against machined ----------------
+    val = {(r["config"], r["metric"]): r for r in R}
+    for cid, fix, full in (("FT-1-machined", "FT-1-machined", "FT-1-machined-fullgussets"), ("FT-1-flat", "FT-1-flat", "FT-1-flat-fullgussets")):
+        for suf, frame, s, vtext in VIEWS:
+            a, b = val.get((fix, f"gantry_f1{suf}")), val.get((full, f"gantry_f1{suf}"))
+            if a and b:
+                rec(R, cid, f"gantry_f1{suf}_gusset_fix_minus_full_gussets", a["value"] - b["value"], "Hz",
+                    f"{vtext}; mode 1 with PR 364's trapezoid gussets ({a['value']:.2f} Hz) less with three full triangles ({b['value']:.2f} Hz)")
+    for suf, frame, s, vtext in VIEWS:
+        a, b = val.get(("FT-1-flat", f"gantry_f1{suf}")), val.get(("FT-1-machined", f"gantry_f1{suf}"))
+        if a and b:
+            rec(R, "FT-1-flat", f"gantry_f1{suf}_flat_minus_machined", a["value"] - b["value"], "Hz",
+                f"{vtext}; flat-cut MK-09 ({a['value']:.2f} Hz) less machined MK-09 ({b['value']:.2f} Hz), both with the gusset fix")
+        for m_ in ("lens_sag_gravity", "spot_shift_gravity", "spot_shift_per_N_fiber_across_x"):
+            a, b = val.get(("FT-1-flat", f"{m_}{suf}")), val.get(("FT-1-machined", f"{m_}{suf}"))
+            if a and b:
+                rec(R, "FT-1-flat", f"{m_}{suf}_flat_minus_machined", a["value"] - b["value"], a["unit"], f"{vtext}; flat less machined", digits=4)
+    # ---------------- mesh check, as records ----------------
+    for label, sname in (("g3 as drawn, bolted joints (middle)", "mid"), ("g3 as drawn, bonded", "bonded")):
+        rows = series.get(label, [])
+        hs = [r_["h"] for r_ in rows]
+        if 12 in hs and len(rows) >= 2:
+            fine = rows[-1]
+            base = rows[hs.index(12)]
+            if fine["h"] < 12:
+                for m_, unit in (("f1", "Hz"), ("lens_sag_um", "um"), ("spot_gravity_um", "um"), ("pull_across_max", "um/N")):
+                    if base.get(m_) and fine.get(m_):
+                        rec(R, "FT-1-machined", f"mesh_check{'' if sname == 'mid' else '_bonded'}_{m_}_change_pct_h12_to_h{fine['h']:g}",
+                            (fine[m_] - base[m_]) / base[m_] * 100, "%",
+                            f"{label}: {m_} at h 12 mm ({base['nodes']} nodes) {base[m_]:.3f}, at h {fine['h']:g} mm ({fine['nodes']} nodes) {fine[m_]:.3f}; "
+                            f"sizes run: {', '.join(f'{x:g}' for x in hs)} mm", digits=3)
+    # ---------------- machine rows that share the gantry ----------------
+    base_recs = [r for r in R if r["config"] == "FT-1-machined" and not r["metric"].startswith("mesh_check")]
+    for mid, why in GANTRY_MACHINES.items():
+        for r in base_recs:
+            if mid == "FT-1V" and "g4b" in r["metric"]:
+                continue
+            R.append(dict(r, config=mid, note=f"{why}; same result as FT-1-machined. {r['note']}"))
+    # ---------------- laser rows: each laser's head-load class ----------------
+    for la in lasers():
+        cls = (la["head_load"].split(":")[0].strip().lower() or "medium")
+        if cls not in LOAD_CLASS:
+            continue
+        mkg, pull, ctext = LOAD_CLASS[cls]
+        lid = la["laser_id"]
+        R.append(dict(config=lid, metric="head_load_class", value=cls, unit="", status="from repo", source="analysis/out/configurations/lasers.csv",
+                      note=la["head_load"], load_class=cls))
+        rec(R, lid, "head_added_mass", mkg, "kg", ctext, status="estimate" if cls != "light" else "from repo")
+        rec(R, lid, "fiber_pull_assumed", pull, "N", ctext, status="estimate")
+        for label, sfx in (("g3_bolted", ""), ("g4b_bolted_thick_plates", "_g4b")):
+            d = detail.get(label)
+            if not d:
+                continue
+            f1 = interp(MASS_KG, d["fea_payload_7.14kg"]["f1_Hz"], mkg)
+            exact = mkg in MASS_KG
+            rec(R, lid, f"gantry_f1{sfx}_with_head_load", f1, "Hz",
+                f"{d['frame']} frame as drawn, {d['joints']}; machined MK-09; 7.14 kg head and lens plus {mkg:g} kg at the collimator ({cls} load class)"
+                + ("" if exact else "; read linearly between the modal runs at the neighboring added masses"))
+            for r_ in R[-1:]:
+                if r_["config"] == lid:
+                    r_["load_class"] = cls
+            base = ok(cases, key(d["frame"], "asdrawn", h0, "mid" if d["frame"] == "g3" else "br_thick"))
+            if base and "static" in base:
+                st_ = statics(base)
+                if "pull" in st_:
+                    rec(R, lid, f"spot_shift_per_N_fiber{sfx}", st_["pull_across_max"], "um/N",
+                        f"{d['frame']}, {d['joints']}; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit", digits=4)
+                    rec(R, lid, f"spot_shift_fiber_pull_load_class{sfx}", st_["pull_across_max"] * pull, "um",
+                        f"{pull:g} N (assumed for the {cls} class) x {st_['pull_across_max']:.3f} um/N, worst direction; the compliance is simulated, the force is an estimate",
+                        status="estimate", digits=3)
+                    rec(R, lid, f"spot_shift_weight_load_class{sfx}", st_["spot_um_per_kg"] * mkg, "um",
+                        f"weight of {mkg:g} kg at the collimator through the static compliance: a fixed offset that calibration removes", digits=3)
+                    rec(R, lid, f"lens_sag_gravity_with_head_load{sfx}", st_["lens_sag_um"] + st_["sag_um_per_kg"] * mkg, "um",
+                        f"lens drop under gravity with the frame, the 7.14 kg head and lens and {mkg:g} kg at the collimator", digits=3)
+            for r_ in R:
+                if r_["config"] == lid:
+                    r_["load_class"] = cls
     return R, sweeps, conv, extra
 
 
@@ -359,7 +476,7 @@ def write_results(quiet=False):
                                         "its motion under gravity); results.json is derived from this by struct_report.py", cases=slim), default=float, separators=(",", ":")))
     tmp.rename(OUT / "cases.json")
     with open(OUT / "summary.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["config", "metric", "value", "unit", "status", "source", "note"])
+        w = csv.DictWriter(f, fieldnames=["config", "metric", "value", "unit", "status", "source", "note", "load_class"])
         w.writeheader()
         w.writerows(R)
     det = sweeps.get("detail", {}) if sweeps else {}
@@ -496,7 +613,7 @@ def plots():
     # 1. machined against flat, with and without the gusset fix
     views = [("_bonded", "g3 as drawn,\nbonded joints"), ("", "g3 as drawn,\nbolted joints"), ("_g4b", "g4b: two more diagonals,\nstiff brace ends, thick feet")]
     cfgs = [("FT-1-machined-fullgussets", "machined, three full gussets (before the fix)", st.C["sky"]), ("FT-1-machined", "machined, gusset fix (as drawn now)", st.C["blue"]),
-            ("FT-1-flat", "flat-cut, three full gussets", st.C["yellow"]), ("FT-1-flat-gussetfix", "flat-cut, gusset fix", st.C["orange"])]
+            ("FT-1-flat-fullgussets", "flat-cut, three full gussets", st.C["yellow"]), ("FT-1-flat", "flat-cut, gusset fix", st.C["orange"])]
     val = {(r["config"], r["metric"]): r["value"] for r in res["records"]}
     have = [(cid, lab, col) for cid, lab, col in cfgs if any((cid, f"gantry_f1{s}") in val for s, _ in views)]
     if have and ("FT-1-machined", "gantry_f1") in val:
@@ -520,7 +637,7 @@ def plots():
         ax.set_ylim(0, 84)
         ax.grid(axis="x", visible=False)
         ax.legend(loc="upper left", ncol=2, fontsize=st.LEGEND - 1)
-        d = [abs(val[(a, f"gantry_f1{s}")] - val[(b, f"gantry_f1{s}")]) for s, _ in views for a, b in (("FT-1-machined", "FT-1-flat-gussetfix"), ("FT-1-machined-fullgussets", "FT-1-flat"))
+        d = [abs(val[(a, f"gantry_f1{s}")] - val[(b, f"gantry_f1{s}")]) for s, _ in views for a, b in (("FT-1-machined", "FT-1-flat"), ("FT-1-machined-fullgussets", "FT-1-flat-fullgussets"))
              if (a, f"gantry_f1{s}") in val and (b, f"gantry_f1{s}") in val]
         ax.set_title(f"Flat-cut head mount: mode 1 within {max(d):.1f} Hz of the machined one" if d else "Mode 1 of the gantry, machined head mount")
         made.append(st.save(fig, "struct-f1-machined-vs-flat.png", sub="CalculiX 2.21, C3D10, 12 mm; head and lens 7.14 kg; struct_cfg.py"))

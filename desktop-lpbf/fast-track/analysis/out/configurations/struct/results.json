@@ -1,0 +1,2618 @@
+{
+ "records": [
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1",
+   "value": 48.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in x (along the cross-beams), turning about z; largest motion in post 2 (front left)"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f2",
+   "value": 69.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f3",
+   "value": 128.69,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "lens_sag_gravity",
+   "value": 10.53,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; vertical drop of the lens center"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "lens_shift_gravity",
+   "value": 1.59,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; horizontal shift of the lens center, x 1.55, y 0.36"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "lens_tilt_gravity",
+   "value": 23.57,
+   "unit": "urad",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; about x 14.4, about y -18.7, yaw -4.1"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "spot_shift_gravity",
+   "value": 9.06,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; lens shift + tilt x 297 mm, at the bed: x 7.57, y 4.98"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "spot_shift_per_N_fiber_along",
+   "value": 0.4404,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull along the beam axis)"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "spot_shift_per_N_fiber_across_x",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along x)"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "spot_shift_per_N_fiber_across_y",
+   "value": 0.4806,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along y)"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "spot_shift_per_kg_at_collimator",
+   "value": 4.32,
+   "unit": "um/kg",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; weight of a mass at the collimator's center"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "spot_shift_gravity_vendor_payload",
+   "value": 20.74,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "FT-1-machined-round3",
+   "metric": "gantry_f1_bonded",
+   "value": 61.91,
+   "unit": "Hz",
+   "status": "from repo",
+   "source": "analysis/out/fea/struct-joints.json:bonded_h12_inertia",
+   "note": "g3, bonded; round 3 (2026-11-28) on the model before PR 364 (commit e3853cf); 12 mm mesh"
+  },
+  {
+   "config": "FT-1-machined-round3",
+   "metric": "gantry_f1",
+   "value": 48.76,
+   "unit": "Hz",
+   "status": "from repo",
+   "source": "analysis/out/fea/struct-joints.json:joints_h12_kr3e6_kt2e4",
+   "note": "g3, bolted (middle), feet fixed; round 3 (2026-11-28) on the model before PR 364 (commit e3853cf); 12 mm mesh"
+  },
+  {
+   "config": "FT-1-machined-round3",
+   "metric": "gantry_f1_g4b",
+   "value": 61.61,
+   "unit": "Hz",
+   "status": "from repo",
+   "source": "analysis/out/fea/struct-joints.json:variant_front_lower_back_g4b_h12_kr3e6_braces1e8_base1e8",
+   "note": "g4b, brace ends stiffened, thick foot plates; round 3 (2026-11-28) on the model before PR 364 (commit 43b3209); 12 mm mesh"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1",
+   "value": 48.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in x (along the cross-beams), turning about z; largest motion in post 2 (front left)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f2",
+   "value": 69.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f3",
+   "value": 128.69,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "lens_sag_gravity",
+   "value": 10.53,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; vertical drop of the lens center"
+  },
+  {
+   "config": "FT-0",
+   "metric": "lens_shift_gravity",
+   "value": 1.59,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; horizontal shift of the lens center, x 1.55, y 0.36"
+  },
+  {
+   "config": "FT-0",
+   "metric": "lens_tilt_gravity",
+   "value": 23.57,
+   "unit": "urad",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; about x 14.4, about y -18.7, yaw -4.1"
+  },
+  {
+   "config": "FT-0",
+   "metric": "spot_shift_gravity",
+   "value": 9.06,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; lens shift + tilt x 297 mm, at the bed: x 7.57, y 4.98"
+  },
+  {
+   "config": "FT-0",
+   "metric": "spot_shift_per_N_fiber_along",
+   "value": 0.4404,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull along the beam axis)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "spot_shift_per_N_fiber_across_x",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along x)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "spot_shift_per_N_fiber_across_y",
+   "value": 0.4806,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along y)"
+  },
+  {
+   "config": "FT-0",
+   "metric": "spot_shift_per_kg_at_collimator",
+   "value": 4.32,
+   "unit": "um/kg",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; weight of a mass at the collimator's center"
+  },
+  {
+   "config": "FT-0",
+   "metric": "spot_shift_gravity_vendor_payload",
+   "value": 20.74,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1",
+   "value": 48.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in x (along the cross-beams), turning about z; largest motion in post 2 (front left)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f2",
+   "value": 69.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f3",
+   "value": 128.69,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "lens_sag_gravity",
+   "value": 10.53,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; vertical drop of the lens center"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "lens_shift_gravity",
+   "value": 1.59,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; horizontal shift of the lens center, x 1.55, y 0.36"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "lens_tilt_gravity",
+   "value": 23.57,
+   "unit": "urad",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; about x 14.4, about y -18.7, yaw -4.1"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "spot_shift_gravity",
+   "value": 9.06,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; lens shift + tilt x 297 mm, at the bed: x 7.57, y 4.98"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "spot_shift_per_N_fiber_along",
+   "value": 0.4404,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull along the beam axis)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "spot_shift_per_N_fiber_across_x",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along x)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "spot_shift_per_N_fiber_across_y",
+   "value": 0.4806,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along y)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "spot_shift_per_kg_at_collimator",
+   "value": 4.32,
+   "unit": "um/kg",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; weight of a mass at the collimator's center"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "spot_shift_gravity_vendor_payload",
+   "value": 20.74,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1",
+   "value": 48.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in x (along the cross-beams), turning about z; largest motion in post 2 (front left)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f2",
+   "value": 69.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f3",
+   "value": 128.69,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "lens_sag_gravity",
+   "value": 10.53,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; vertical drop of the lens center"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "lens_shift_gravity",
+   "value": 1.59,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; horizontal shift of the lens center, x 1.55, y 0.36"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "lens_tilt_gravity",
+   "value": 23.57,
+   "unit": "urad",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; about x 14.4, about y -18.7, yaw -4.1"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "spot_shift_gravity",
+   "value": 9.06,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; lens shift + tilt x 297 mm, at the bed: x 7.57, y 4.98"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "spot_shift_per_N_fiber_along",
+   "value": 0.4404,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull along the beam axis)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "spot_shift_per_N_fiber_across_x",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along x)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "spot_shift_per_N_fiber_across_y",
+   "value": 0.4806,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along y)"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "spot_shift_per_kg_at_collimator",
+   "value": 4.32,
+   "unit": "um/kg",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; weight of a mass at the collimator's center"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "spot_shift_gravity_vendor_payload",
+   "value": 20.74,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f1",
+   "value": 48.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in x (along the cross-beams), turning about z; largest motion in post 2 (front left)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f2",
+   "value": 69.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f3",
+   "value": 128.69,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; head moves mostly in y (fore-aft), turning about z; largest motion in post 0 (back left)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "lens_sag_gravity",
+   "value": 10.53,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; vertical drop of the lens center"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "lens_shift_gravity",
+   "value": 1.59,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; horizontal shift of the lens center, x 1.55, y 0.36"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "lens_tilt_gravity",
+   "value": 23.57,
+   "unit": "urad",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; about x 14.4, about y -18.7, yaw -4.1"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "spot_shift_gravity",
+   "value": 9.06,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity on the frame and the 7.14 kg head and lens; a static offset that calibration removes; lens shift + tilt x 297 mm, at the bed: x 7.57, y 4.98"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "spot_shift_per_N_fiber_along",
+   "value": 0.4404,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull along the beam axis)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "spot_shift_per_N_fiber_across_x",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along x)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "spot_shift_per_N_fiber_across_y",
+   "value": 0.4806,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (pull across the beam axis, along y)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "spot_shift_per_kg_at_collimator",
+   "value": 4.32,
+   "unit": "um/kg",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; weight of a mass at the collimator's center"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "spot_shift_gravity_vendor_payload",
+   "value": 20.74,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "L1",
+   "metric": "head_load_class",
+   "value": "light",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "light: affixed collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1",
+   "metric": "head_added_mass",
+   "value": 0.64,
+   "unit": "kg",
+   "status": "from repo",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1",
+   "metric": "fiber_pull_assumed",
+   "value": 2.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "light"
+  },
+  {
+   "config": "L1",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 1.424,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "2 N (assumed for the light class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "light"
+  },
+  {
+   "config": "L1",
+   "metric": "spot_shift_weight_load_class",
+   "value": 2.765,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 0.64 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "light"
+  },
+  {
+   "config": "L1",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 11.485,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 0.64 kg at the collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1b",
+   "metric": "head_load_class",
+   "value": "light",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "light: affixed collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1b",
+   "metric": "head_added_mass",
+   "value": 0.64,
+   "unit": "kg",
+   "status": "from repo",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1b",
+   "metric": "fiber_pull_assumed",
+   "value": 2.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1b",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "light"
+  },
+  {
+   "config": "L1b",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 1.424,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "2 N (assumed for the light class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "light"
+  },
+  {
+   "config": "L1b",
+   "metric": "spot_shift_weight_load_class",
+   "value": 2.765,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 0.64 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "light"
+  },
+  {
+   "config": "L1b",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 11.485,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 0.64 kg at the collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1c",
+   "metric": "head_load_class",
+   "value": "medium",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "medium: HLC-8 collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1c",
+   "metric": "head_added_mass",
+   "value": 1.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1c",
+   "metric": "fiber_pull_assumed",
+   "value": 5.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1c",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1c",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 3.56,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "5 N (assumed for the medium class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1c",
+   "metric": "spot_shift_weight_load_class",
+   "value": 4.32,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 1 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1c",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 12.023,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 1 kg at the collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1d",
+   "metric": "head_load_class",
+   "value": "light",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "light: affixed collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1d",
+   "metric": "head_added_mass",
+   "value": 0.64,
+   "unit": "kg",
+   "status": "from repo",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1d",
+   "metric": "fiber_pull_assumed",
+   "value": 2.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1d",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "light"
+  },
+  {
+   "config": "L1d",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 1.424,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "2 N (assumed for the light class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "light"
+  },
+  {
+   "config": "L1d",
+   "metric": "spot_shift_weight_load_class",
+   "value": 2.765,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 0.64 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "light"
+  },
+  {
+   "config": "L1d",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 11.485,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 0.64 kg at the collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1j",
+   "metric": "head_load_class",
+   "value": "light",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "light: 5 mm collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1j",
+   "metric": "head_added_mass",
+   "value": 0.64,
+   "unit": "kg",
+   "status": "from repo",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1j",
+   "metric": "fiber_pull_assumed",
+   "value": 2.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1j",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "light"
+  },
+  {
+   "config": "L1j",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 1.424,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "2 N (assumed for the light class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "light"
+  },
+  {
+   "config": "L1j",
+   "metric": "spot_shift_weight_load_class",
+   "value": 2.765,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 0.64 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "light"
+  },
+  {
+   "config": "L1j",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 11.485,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 0.64 kg at the collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1e",
+   "metric": "head_load_class",
+   "value": "medium",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "medium: HLC-8 collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1e",
+   "metric": "head_added_mass",
+   "value": 1.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1e",
+   "metric": "fiber_pull_assumed",
+   "value": 5.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1e",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1e",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 3.56,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "5 N (assumed for the medium class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1e",
+   "metric": "spot_shift_weight_load_class",
+   "value": 4.32,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 1 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1e",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 12.023,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 1 kg at the collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1g",
+   "metric": "head_load_class",
+   "value": "medium",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "medium: collimator unknown",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1g",
+   "metric": "head_added_mass",
+   "value": 1.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1g",
+   "metric": "fiber_pull_assumed",
+   "value": 5.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1g",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1g",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 3.56,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "5 N (assumed for the medium class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1g",
+   "metric": "spot_shift_weight_load_class",
+   "value": 4.32,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 1 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1g",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 12.023,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 1 kg at the collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1f",
+   "metric": "head_load_class",
+   "value": "medium",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "medium: collimator unknown",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1f",
+   "metric": "head_added_mass",
+   "value": 1.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1f",
+   "metric": "fiber_pull_assumed",
+   "value": 5.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1f",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1f",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 3.56,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "5 N (assumed for the medium class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1f",
+   "metric": "spot_shift_weight_load_class",
+   "value": 4.32,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 1 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1f",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 12.023,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 1 kg at the collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1h",
+   "metric": "head_load_class",
+   "value": "medium",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "medium: collimator unknown",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1h",
+   "metric": "head_added_mass",
+   "value": 1.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1h",
+   "metric": "fiber_pull_assumed",
+   "value": 5.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1h",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1h",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 3.56,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "5 N (assumed for the medium class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1h",
+   "metric": "spot_shift_weight_load_class",
+   "value": 4.32,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 1 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1h",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 12.023,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 1 kg at the collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1i",
+   "metric": "head_load_class",
+   "value": "medium",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "medium: IPG collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1i",
+   "metric": "head_added_mass",
+   "value": 1.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1i",
+   "metric": "fiber_pull_assumed",
+   "value": 5.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1i",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1i",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 3.56,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "5 N (assumed for the medium class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1i",
+   "metric": "spot_shift_weight_load_class",
+   "value": 4.32,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 1 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1i",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 12.023,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 1 kg at the collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1p1",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p1",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p1",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p1",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p1",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p1",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p1",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p8",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p8",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p8",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p8",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p8",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p8",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p8",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p7",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p7",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p7",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p7",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p7",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p7",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p7",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p2",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p2",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p2",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p2",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p2",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p2",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p2",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p3",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p3",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p3",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p3",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p3",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p3",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p3",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p4",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p4",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p4",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p4",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p4",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p4",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p4",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p5",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p5",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p5",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p5",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p5",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p5",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p5",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p6",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p6",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p6",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p6",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p6",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p6",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1p6",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v1",
+   "metric": "head_load_class",
+   "value": "light",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "light: affixed collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v1",
+   "metric": "head_added_mass",
+   "value": 0.64,
+   "unit": "kg",
+   "status": "from repo",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v1",
+   "metric": "fiber_pull_assumed",
+   "value": 2.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v1",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v1",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 1.424,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "2 N (assumed for the light class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v1",
+   "metric": "spot_shift_weight_load_class",
+   "value": 2.765,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 0.64 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v1",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 11.485,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 0.64 kg at the collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v2",
+   "metric": "head_load_class",
+   "value": "light",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "light: affixed collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v2",
+   "metric": "head_added_mass",
+   "value": 0.64,
+   "unit": "kg",
+   "status": "from repo",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v2",
+   "metric": "fiber_pull_assumed",
+   "value": 2.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v2",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v2",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 1.424,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "2 N (assumed for the light class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v2",
+   "metric": "spot_shift_weight_load_class",
+   "value": 2.765,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 0.64 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v2",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 11.485,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 0.64 kg at the collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v3",
+   "metric": "head_load_class",
+   "value": "light",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "light: affixed collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v3",
+   "metric": "head_added_mass",
+   "value": 0.64,
+   "unit": "kg",
+   "status": "from repo",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v3",
+   "metric": "fiber_pull_assumed",
+   "value": 2.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "an affixed collimator in MK-22b: 0.64 kg (cad/vendor/laser-optics/FIDELITY.md); fiber pull 2 N (estimate: a bare fiber held on its riser, keepouts.md)",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v3",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v3",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 1.424,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "2 N (assumed for the light class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v3",
+   "metric": "spot_shift_weight_load_class",
+   "value": 2.765,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 0.64 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v3",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 11.485,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 0.64 kg at the collimator",
+   "load_class": "light"
+  },
+  {
+   "config": "L1v4",
+   "metric": "head_load_class",
+   "value": "medium",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "medium: collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v4",
+   "metric": "head_added_mass",
+   "value": 1.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v4",
+   "metric": "fiber_pull_assumed",
+   "value": 5.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v4",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v4",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 3.56,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "5 N (assumed for the medium class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v4",
+   "metric": "spot_shift_weight_load_class",
+   "value": 4.32,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 1 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v4",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 12.023,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 1 kg at the collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v6",
+   "metric": "head_load_class",
+   "value": "medium",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "medium: collimator unknown",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v6",
+   "metric": "head_added_mass",
+   "value": 1.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v6",
+   "metric": "fiber_pull_assumed",
+   "value": 5.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v6",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v6",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 3.56,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "5 N (assumed for the medium class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v6",
+   "metric": "spot_shift_weight_load_class",
+   "value": 4.32,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 1 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v6",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 12.023,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 1 kg at the collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v8",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v8",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v8",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v8",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v8",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v8",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v8",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v9",
+   "metric": "head_load_class",
+   "value": "heavy",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "heavy: QBH collimator + armored cable",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v9",
+   "metric": "head_added_mass",
+   "value": 2.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v9",
+   "metric": "fiber_pull_assumed",
+   "value": 10.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a QBH collimator with its armored cable's end: 2.0 kg (estimate); fiber pull 10 N (estimate: the stiffer, heavier armored cable)",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v9",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v9",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 7.12,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "10 N (assumed for the heavy class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v9",
+   "metric": "spot_shift_weight_load_class",
+   "value": 8.641,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 2 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v9",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 13.52,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 2 kg at the collimator",
+   "load_class": "heavy"
+  },
+  {
+   "config": "L1v5",
+   "metric": "head_load_class",
+   "value": "medium",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/out/configurations/lasers.csv",
+   "note": "medium: collimator",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v5",
+   "metric": "head_added_mass",
+   "value": 1.0,
+   "unit": "kg",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v5",
+   "metric": "fiber_pull_assumed",
+   "value": 5.0,
+   "unit": "N",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "a separate collimator module (HLC-8 or unknown) with its adapter: 1.0 kg (estimate); fiber pull 5 N (estimate)",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v5",
+   "metric": "spot_shift_per_N_fiber",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; machined MK-09; worst direction (across the beam axis) of a pull at the fiber's exit",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v5",
+   "metric": "spot_shift_fiber_pull_load_class",
+   "value": 3.56,
+   "unit": "um",
+   "status": "estimate",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "5 N (assumed for the medium class) x 0.712 um/N, worst direction; the compliance is simulated, the force is an estimate",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v5",
+   "metric": "spot_shift_weight_load_class",
+   "value": 4.32,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "weight of 1 kg at the collimator through the static compliance: a fixed offset that calibration removes",
+   "load_class": "medium"
+  },
+  {
+   "config": "L1v5",
+   "metric": "lens_sag_gravity_with_head_load",
+   "value": 12.023,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "lens drop under gravity with the frame, the 7.14 kg head and lens and 1 kg at the collimator",
+   "load_class": "medium"
+  }
+ ],
+ "sweeps": {
+  "primary": "g3 frame as drawn (the model's default), bolted joints (middle), FT-1-machined; added mass on the FEA's 7.14 kg payload; fiber pull across the beam axis (the larger of the two directions)",
+  "added_mass_kg": [
+   0.0,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "f1_Hz": [
+   48.745,
+   null,
+   null,
+   null
+  ],
+  "fiber_pull_N": [
+   0.0,
+   5.0,
+   10.0,
+   20.0
+  ],
+  "spot_shift_um": [
+   0.0,
+   3.56,
+   7.12,
+   14.241
+  ],
+  "detail": {
+   "g3_bolted": {
+    "config": "FT-1-machined",
+    "frame": "g3",
+    "joints": "single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed",
+    "added_mass_kg": [
+     0.0,
+     0.5,
+     1.0,
+     2.0
+    ],
+    "fea_payload_7.14kg": {
+     "f1_Hz": [
+      48.745,
+      null,
+      null,
+      null
+     ],
+     "f2_Hz": [
+      69.007,
+      null,
+      null,
+      null
+     ],
+     "f3_Hz": [
+      128.691,
+      null,
+      null,
+      null
+     ],
+     "spot_shift_um_from_added_weight": [
+      0.0,
+      2.16,
+      4.32,
+      8.641
+     ],
+     "note": "spot shift = the weight of the added mass through the static compliance, relative to the 7.14 kg FEA payload under gravity"
+    },
+    "vendor_payload_10.37kg": {
+     "f1_Hz": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "f2_Hz": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "f3_Hz": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "spot_shift_um_from_added_weight": [
+      11.89,
+      14.05,
+      16.209,
+      20.529
+     ],
+     "note": "spot shift = the weight of the added mass and of the 3.23 kg vendor-true extra through the static compliance, relative to the 7.14 kg FEA payload under gravity"
+    },
+    "fiber_pull_N": [
+     0.0,
+     5.0,
+     10.0,
+     20.0
+    ],
+    "pull_axis": "z",
+    "spot_shift_um_pull_along_beam_axis": [
+     0.0,
+     2.202,
+     4.404,
+     8.808
+    ],
+    "spot_shift_um_pull_across_x": [
+     0.0,
+     3.56,
+     7.12,
+     14.241
+    ],
+    "spot_shift_um_pull_across_y": [
+     0.0,
+     2.403,
+     4.806,
+     9.611
+    ],
+    "spot_shift_um_per_N": {
+     "along": 0.4404,
+     "across_x": 0.712,
+     "across_y": 0.4806
+    }
+   }
+  }
+ },
+ "convergence": [],
+ "tnut_range": {},
+ "convergence_series": {
+  "g3 as drawn, bolted joints (middle)": [
+   {
+    "h": 12,
+    "nodes": 97742,
+    "f1": 48.745,
+    "f2": 69.007,
+    "f3": 128.691,
+    "lens_sag_um": 10.526533762568297,
+    "spot_gravity_um": 9.06019525240688,
+    "lens_tilt_urad": 23.571034273533694,
+    "pull_across_max": 0.7120389347797319,
+    "ccx_s": [
+     39,
+     128
+    ]
+   }
+  ],
+  "g3 as drawn, bonded": []
+ },
+ "meta": {
+  "ccx": "2.21",
+  "element": "C3D10",
+  "solver": "SPOOLES (direct), ARPACK for the modes",
+  "cores": 1,
+  "hmax_mm": [
+   12
+  ],
+  "n_cases_ok": 1,
+  "failed": [],
+  "utc": "2026-12-11 19:36",
+  "model": "desktop-lpbf/fast-track/cad/ft_model.py of the working tree (PR 364's integration merged), state FT-1; keys starting 'old_' used the model of commit 959dc7f6",
+  "head": "SCANLAB hurrySCAN 5.8 kg + LINOS f = 254 mm lens 1.34 kg = 7.14 kg, one rigid body with its rotary inertia, on both support plates (as ft_joints.py)",
+  "f_min_hz": 60.0,
+  "working_distance_mm": 297.0,
+  "configs": {
+   "FT-1-machined": "machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle)",
+   "FT-1-machined-fullgussets": "machined MK-09 with three full triangular gussets (MK-09 before PR 364's fix)",
+   "FT-1-flat": "flat-cut MK-09 at the stock thicknesses of flat/README.md, with PR 364's gusset fix carried over (the integration run chose the fix, so the flat gussets take the same trapezoid outline)",
+   "FT-1-flat-fullgussets": "flat-cut MK-09 at stock thicknesses with three full triangular gussets, as flat/README.md draws it (before PR 364's fix)",
+   "FT-1-machined-round3": "the model of struct.md round 3 (2026-11-28, before PR 364), numbers copied from analysis/out/fea/struct-joints.json and re-run here as a check"
+  },
+  "views": {
+   "gantry_f1": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed",
+   "gantry_f1_bonded": "g3 frame as drawn, every joint bonded (one fused mesh)",
+   "gantry_f1_g4b": "g4b frame (g3 + lower front and back portal diagonals), bolted joints, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet on thick plates (100 kN m/rad, 100 kN/mm)"
+  },
+  "tnut_joint_cases": {
+   "rigid": "rigid",
+   "1e8": "100 kN m/rad, 100 kN/mm",
+   "1e7": "10 kN m/rad, 50 kN/mm",
+   "3e6": "3 kN m/rad, 20 kN/mm",
+   "1e6": "1 kN m/rad, 10 kN/mm"
+  },
+  "model_commit": "bd13fb26",
+  "gantry_default": "four_post_braced_front_g3",
+  "points_mm": {
+   "cm": [
+    37.610644217086836,
+    -38.02577030812325,
+    417.24115807470895
+   ],
+   "c_head": [
+    46.29999995,
+    -39.879999999999995,
+    438.9919426048565
+   ],
+   "c_lens": [
+    0.0,
+    -30.0,
+    323.09597130242827
+   ],
+   "lens_bot_z": 298.0919426048565,
+   "bed": [
+    0.0,
+    -30.0,
+    1.0919426048565128
+   ],
+   "wd": 297.0,
+   "collimator": [
+    -179.55,
+    -59.879999999999995,
+    488.0919426048565
+   ],
+   "fiber_exit": [
+    -179.55,
+    -59.879999999999995,
+    572.0919426048565
+   ],
+   "collimator_axis": "z",
+   "collimator_part": "Collimator (IPG, affixed to the process fiber; \u00d827, 27.4 mea",
+   "collimator_bbox": [
+    -193.05,
+    -166.05,
+    -73.38,
+    -46.38,
+    434.09,
+    542.09
+   ]
+  }
+ }
+}

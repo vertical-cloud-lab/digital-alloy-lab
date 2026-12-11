@@ -1,0 +1,13 @@
+frame_and_joints,fiber_pull_N,direction,spot_shift_um
+g3_bolted,0.0,along_beam_axis,0.0
+g3_bolted,5.0,along_beam_axis,2.202
+g3_bolted,10.0,along_beam_axis,4.404
+g3_bolted,20.0,along_beam_axis,8.808
+g3_bolted,0.0,across_x,0.0
+g3_bolted,5.0,across_x,3.56
+g3_bolted,10.0,across_x,7.12
+g3_bolted,20.0,across_x,14.241
+g3_bolted,0.0,across_y,0.0
+g3_bolted,5.0,across_y,2.403
+g3_bolted,10.0,across_y,4.806
+g3_bolted,20.0,across_y,9.611

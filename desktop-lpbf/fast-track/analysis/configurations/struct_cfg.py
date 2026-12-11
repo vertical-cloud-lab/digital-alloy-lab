@@ -697,6 +697,10 @@ STAGES = {
         ("g3", "asdrawn", 7, False, [("mid", {})]),
     ],
     "conv7b": [("g3", "asdrawn", 7, True, [("bonded", {})])],
+    # the same cases split so that the minimum check (bolted, h 16 and 9) runs first
+    "conv_a": [("g3", "asdrawn", 16, False, [("mid", {})]), ("g3", "asdrawn", 9, False, [("mid", {})])],
+    "conv_b": [("g3", "asdrawn", 16, True, [("bonded", {})]), ("g3", "asdrawn", 9, True, [("bonded", {})])],
+    "conv7": [("g3", "asdrawn", 7, False, [("mid", {})])],
     "extra": [
         ("g3", "flat+far12", 12, False, [("mid", {})]),
         ("g4b", "flat+far12", 12, False, [("br_thick", {})]),

@@ -188,3 +188,14 @@ for alloy, pre in (("AlSi10Mg", "alsi10mg"), ("316L", "ss316l")):
         ("t3_bars_no_dwell_h", "build_time_t3_three_bars_no_dwell", "h", "time for T3's three 11 mm bars, scanning and recoating, no cooling dwell"),
     ]:
         C.col(f"{pre}_{name}", unit, LZ, f"{alloy}: {meaning}", C.rec("process", metric, alloy=alloy))
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Areas finished by the resumed run (2026-12-11): each keeps its headline columns in its own file, so they can be
+# written side by side. A missing file leaves its columns out.
+# ----------------------------------------------------------------------------------------------------------------------
+for _m in ("columns_power", "columns_thermal", "columns_struct", "columns_gas"):
+    try:
+        __import__(_m)
+    except ImportError:
+        pass
