@@ -132,8 +132,10 @@ PyVista, python-fcl and trimesh.
     [`vendor/gas-vacuum/FIDELITY.md`](vendor/gas-vacuum/FIDELITY.md); the before-and-after clip is
     [unlisted on YouTube](https://youtu.be/yNWmoD8BWao) (it replaces `7uw-TsY7bZE`, made before the outlet was
     angled).
-- **Grades:** [`out/grades.md`](out/grades.md) lists every part the six `FIDELITY.md` files still grade C or D (23
-  rows whose worst grade is C, 12 whose worst is D, of 206), with the reason and what would raise each.
+- **Grades:** [`out/grades.md`](out/grades.md) lists every part the six `FIDELITY.md` files still grade C or D (16
+  rows whose worst grade is C, 2 whose worst is D, of 217, after #364's integration), with the reason and what would
+  raise each. What to measure when parts arrive is one list in the fast-track README
+  ([§3.10a](../README.md#310a-measure-on-arrival-364)).
 
 ## The enclosure, frame and gantry from their makers' files (#350, 2026-12-10)
 

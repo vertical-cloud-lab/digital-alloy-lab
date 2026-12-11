@@ -932,6 +932,35 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
   drop measured, the passive relief set), then three E8 bars a build: 4.1–6.2 h for their 11 mm with the block
   20 K under the plate, 5.5–11.0 h with both at 200 °C (the thermal FE's dwell).
 
+### 3.10a Measure on arrival (#364)
+
+The parts the CAD could only scale from photos, or whose maker publishes no drawing, are drawn to estimates. Each
+FIDELITY.md says what to measure when the part arrives; this is the one list of them, by subsystem. A measurement
+lifts the part's grade (usually C to B) once it is redrawn, so the grades in
+[`cad/out/grades.md`](cad/out/grades.md) don't count on any of these yet.
+
+- **Laser and optics** ([FIDELITY](cad/vendor/laser-optics/FIDELITY.md)):
+  - the collimator on L1's fiber: its diameter, **before MK-22b's bore is cut** to it (drawn Ø27.4 +2.1/−1.8);
+  - the beam dump's banjos (L9): the eye, the bolt's head, and the hose's outside over the barb;
+  - the laser's chassis (L1, or L1b): its rear plugs and front features, which are scaled from photos.
+- **Motion and powder** ([FIDELITY](cad/vendor/motion-powder/FIDELITY.md)): the KT-CP0013 cartridges' leads, with
+  calipers: the sleeve's and the braid's diameters and the sleeve's length (they set the 7.0 × 3.5 lead groove).
+- **Gas and vacuum** ([FIDELITY](cad/vendor/gas-vacuum/FIDELITY.md)):
+  - the Justrite 35306 stand: the panel's height and holes, the bracket's height and depth;
+  - the Harris 9103310 header and its 9103308 bracket: the valve's CGA 580 height over the pipe, the bracket's legs
+    and holes; the 25GX regulator's body;
+  - the header outlet's three Harris parts (9005708 union bushing, 1/2 NPT coupling, 9005700 valve): their lengths.
+    Then the 25GX turns 90° onto the valve's side outlet and the 7915A3 hose is laid again;
+  - the Alpha Omega PMP-24 sample pump's outline, unless AOI sends a drawing.
+- **Electronics** ([FIDELITY](../cad/vendor/electronics/FIDELITY.md)):
+  - the Dell tower: the slot plane's depth behind the panel and the system board's face;
+  - the used RTC4: its revision, and the D-subs' heights on the bracket;
+  - the Zaber PS14S-48V37 supply: the label's model code, the feet and the DC boot.
+- **Monitoring** ([FIDELITY](cad/vendor/monitoring/FIDELITY.md)):
+  - the PicoScope 4824A: the depth, the bumpers, the frames' depth, the recess, the BNC necks and the grooves;
+  - the L-com CA3A-90UB-1M cable: which way "up" is on L-com's orientation sheet, against the scope's port;
+  - one Labfacility XE-3450-001 patch thermocouple.
+
 ### 3.11 The commissioning ladder
 
 Edison's review recommends milestones of single tracks, then single layers, then small coupons, rather than full-height
