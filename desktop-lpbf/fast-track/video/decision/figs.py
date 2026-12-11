@@ -36,9 +36,9 @@ def answer_tiles():
 
 
 def answer_narration():
-    return ("The short answer is this. Build FT-0 and grow it into FT-1. Buy the planned 400 watt laser if the seller "
-            "still has it, and keep the 200 watt backup beside it. And have the flat parts cut by a vendor at rush "
-            "speed. The rest of the video shows why, and when a different choice would win.")
+    return ("The short answer: build FT-0 and grow it into FT-1. Buy the planned used 400 watt laser if the seller "
+            "still has it, with the 200 watt unit as the fallback. And have the flat parts cut by a vendor at rush "
+            "speed. Here is why.")
 
 
 # ------------------------------------------------------------------------------------------------ machines
@@ -63,9 +63,9 @@ def machine_cost_args():
 
 
 def machine_cost_narration():
-    return ("Here is what each stage costs in total: bought parts, stock, the monitoring set, and shop time at "
-            f"65 dollars an hour. FT-0 is {say_k(*F('ft0.cost'))}. FT-1 with the three-bar bed is "
-            f"{say_k(*F('t3.cost'))}. The vacuum cube version is {say_k(*F('ft1v.cost'))}. "
+    return ("Each stage's total covers bought parts, stock, the monitoring set, and shop time at 65 dollars an "
+            f"hour. FT-0 is {say_k(*F('ft0.cost'))}. FT-1 with the three-bar bed is {say_k(*F('t3.cost'))}. "
+            f"The vacuum cube version is {say_k(*F('ft1v.cost'))}. "
             f"The full machine starts at {say_usd(F('pr266.cost')[0])}.")
 
 
@@ -89,10 +89,9 @@ def machine_weeks_args():
 def machine_weeks_narration():
     a, b = F("ft0.weeks")
     c, d = F("ft1.weeks")
-    return ("And here is when each one gives its first result, in weeks from the order, with one machinist's time "
-            f"in the shop. FT-0 lays its first tracks at {a:g} to {b:g} weeks. FT-1 makes its first coupons at "
-            f"{c:g} to {d:g} weeks, and its first bars a few days later. The cube adds one to three weeks. "
-            "Flat parts and a second person shorten this, as the schedule chapter shows.")
+    return (f"With one machinist's time in the shop, FT-0 lays its first tracks {a:g} to {b:.0f} weeks after the "
+            f"order. FT-1 makes its first coupons at {c:g} to {d:.0f} weeks. The cube adds one to three weeks. "
+            "Flat parts and a second person shorten all of this, as the schedule chapter shows.")
 
 
 def machine_table():
@@ -154,10 +153,10 @@ def amps_args():
 
 def amps_narration():
     a = {lid: num(L[lid]["amps_at_120V"]) for lid, _ in AMP_ROWS}
-    return (f"At 120 volts, the 200 watt laser draws about {a['L1b']:g} amps at full power, and the 300 watt about "
-            f"{a['L1v1']:g}. Each fits a 20 amp circuit of its own, which carries 16 amps continuously. "
-            f"A 500 watt air-cooled laser draws about {a['L1v5']:g} amps, so it needs a 30 amp circuit. "
-            "The planned 400 watt laser has no 120 volt option at all.")
+    return (f"At 120 volts, the 200 watt laser draws about {a['L1b']:.0f} amps, and the 300 watt about "
+            f"{a['L1v1']:.0f}. Each fits a 20 amp circuit of its own, which carries 16 amps continuously. "
+            f"A 500 watt air-cooled laser draws about {a['L1v5']:.0f}, so it needs a 30 amp circuit. "
+            "The planned 400 watt laser has no 120 volt option.")
 
 
 def cooling_table():
@@ -192,18 +191,16 @@ def hours_narration():
     (_, fe, _), (_, me, _) = CF.flat_hours_fc()
     (_, te, _), (_, tm, _) = CF.flat_hours_t3()
     return (f"At the expected estimate, the shop time to first coupons falls from {me:.0f} hours to {fe:.0f}. "
-            f"With the three-bar bed it falls from {tm:.0f} to {te:.0f}. The hours that remain are the fits, "
-            "the threads and the assembly.")
+            f"With the three-bar bed, it falls from {tm:.0f} to {te:.0f}.")
 
 
 def quotes_narration():
-    b, c, e = R["b"], R["c"], R["e"]
-    return ("The pieces were priced online, from the models. OSH Cut cuts FT-1's flat set for about "
-            f"{say_usd(F('oshcut.rush'))} at its two-day rush, or {say_usd(F('oshcut.std'))} at standard speed. "
-            f"SendCutSend machines nine of the remaining shapes for about {say_usd(F('scs.cnc'))}. "
+    return ["The pieces were priced online, from the models. OSH Cut cuts FT-1's flat set for about "
+            f"{say_usd(F('oshcut.rush'))} at its two-day rush, or {say_usd(F('oshcut.std'))} at standard speed.",
+            f"SendCutSend machines nine of the remaining shapes for about {say_usd(F('scs.cnc'))}.",
             f"JLCCNC, in China, quotes 19 machined pieces for about {say_usd(F('jlc.high'))} or less. "
             f"And Xometry priced {F('xom.pieces')} pieces at {say_k(F('xom.least'), F('xom.fastest'))}, "
-            f"against {say_usd(F('xom.in_house'))} for the same pieces in the shop.")
+            f"against {say_usd(F('xom.in_house'))} for the same pieces in the shop."]
 
 
 def routes_title():
@@ -236,14 +233,12 @@ def routes_narration():
     a, b, c, d = (R[k] for k in "abcd")
     (_, fe, _), (_, me, _) = CF.flat_hours_fc()
     more = num(c["price_total"]) - num(b["price_total"])
-    return ("Here are the five routes side by side, for an order on Monday. Machining everything at BYU costs only "
-            f"stock, but takes {me:.0f} shop hours, and first coupons come on "
-            f"{say_date(D(a['first_coupons_two_people']))} with two people. The flat sets at rush speed cost about "
-            f"{say_usd(num(b['price_total']))}, arrive in three days, and give first coupons on "
-            f"{say_date(D(b['first_coupons_two_people']))}. Adding SendCutSend's machined shapes costs "
-            f"{say_usd(more)} more. It saves shop hours, but no days. The cheapest set saves about "
-            f"{say_usd(num(b['price_total']) - num(d['price_total']))}, and moves first coupons about two weeks. "
-            "Xometry arrives too late for the first stages, but in time for the later ones.")
+    return ("Here are the five routes, for an order on Monday. Machining everything at BYU costs only stock, but "
+            f"takes {me:.0f} shop hours: first coupons on {say_date(D(a['first_coupons_two_people']))} with two "
+            f"people. The flat sets at rush speed cost about {say_usd(num(b['price_total']))}, arrive in three "
+            f"days, and give first coupons on {say_date(D(b['first_coupons_two_people']))}. SendCutSend's machined "
+            f"shapes add {say_usd(more)} and save shop hours, but no days. The cheapest set moves first coupons "
+            "about two weeks. Xometry is too late for the first stages, but in time for the later ones.")
 
 
 def cards_tiles():
@@ -262,12 +257,11 @@ def cards_tiles():
 def cards_narration():
     t3 = M["FT-1T3"]
     return (f"The purchasing card allows {say_usd(F('card.purchase'))} a purchase, and "
-            f"{say_usd(F('card.month'))} a month on each card. The flat sets, the planned laser and the 200 watt "
-            f"backup each fit in one purchase. FT-1's card orders add up to as much as "
-            f"{say_usd(num(t3['card_orders_high']))}, so they need "
-            f"{num(t3['cards_needed_at_10k_a_month']):.0f} cards in one month. The two stages go on one purchase "
-            "order, and so would the vacuum cube, or any laser above the limit. A purchase order waits two to three "
-            "weeks before the vendor ships.")
+            f"{say_usd(F('card.month'))} a month per card. The flat sets, the planned laser and the 200 watt "
+            f"backup each fit one purchase. FT-1's card orders add up to as much as "
+            f"{say_usd(num(t3['card_orders_high']))}: {num(t3['cards_needed_at_10k_a_month']):.0f} cards in one "
+            "month. The two stages, the vacuum cube, or a laser above the limit need a purchase order, which adds "
+            "two to three weeks.")
 
 
 # ------------------------------------------------------------------------------------------------ schedule
@@ -331,13 +325,13 @@ def gantt_narration():
     ft0 = D(by["FT-0 FIRST TRACKS"]["finish_date"])
     fc = D(by["FT-1 FIRST COUPONS"]["finish_date"])
     late = D(by["FT-1 FIRST COUPONS"]["finish_date_late"])
-    return ["This is the schedule from an order on Monday, December 14, with flat parts and two people in the shop. "
-            "The flat parts and the used optics are in hand within the first week.",
+    return ["This is the schedule for an order on Monday, December 14, with flat parts and two people in the shop. "
+            "The parts and the used optics are in hand in the first week.",
             "The critical path, in blue, starts with the laser registration. Then come the scanner checks, full "
             f"power into the beam dump, FT-0's first tracks on {say_date(ft0)}, and FT-1's first coupons on "
             f"{say_date(fc)}.",
-            "The thin lines show the late end. The laser registration, the powder review and the new circuit have "
-            f"no published turnaround. If each takes three weeks, first coupons move to {say_date(late)}."]
+            "The thin lines show the late end. The registration, the powder review and the new circuit have no "
+            f"published turnaround. If each takes three weeks, first coupons move to {say_date(late)}."]
 
 
 def fc_title():
@@ -368,10 +362,10 @@ def fc_narration():
     j = flat_schedule()
     runs = {(r["case"], r["people"]): r for r in j["first_coupons_dates_by_run"]}
     m1h = D(runs[("high", 1)]["machined"][0])
-    return (f"The route and the number of people set the early date. With flat parts and two people, first coupons "
-            f"come on {say_date(F('fc.flat2'))}. With flat parts and one person, {say_date(F('fc.flat1'))}. "
-            f"Machined, two people reach {say_date(F('fc.mach2'))}, and one person {say_date(F('fc.mach1'))}, "
-            f"or {say_date(m1h)} if the hours run high. The flat route also depends far less on the hour estimates.")
+    return (f"The route and the number of people set the early date. Flat parts with two people: "
+            f"{say_date(F('fc.flat2'))}. With one person: {say_date(F('fc.flat1'))}. Machined, two people reach "
+            f"{say_date(F('fc.mach2'))}, and one person {say_date(F('fc.mach1'))}, or {say_date(m1h)} if the hours "
+            "run high.")
 
 
 # ------------------------------------------------------------------------------------------------ risks
@@ -387,10 +381,9 @@ def risk_table():
 
 def risk_narration():
     return ("Four risks can move the date, and each has an early check. The planned laser is one used unit, and its "
-            "two listings disagree: a phone call on Monday settles it. The laser registration and the powder review "
-            "have no published turnaround, so both requests go in on day zero. The 208 or 240 volt circuit may "
-            "already exist: ask Facilities whether the old heat exchanger's circuit is free. And the lasers sold by "
-            "quote have no price or lead time yet: asking costs nothing.")
+            "two listings disagree: a phone call settles it. The laser registration and the powder review have no "
+            "published turnaround, so both go in on day zero. The new circuit may already exist: ask Facilities "
+            "about the old heat exchanger's circuit. And the lasers sold by quote have no price or lead time yet.")
 
 
 # ------------------------------------------------------------------------------------------------ decide
