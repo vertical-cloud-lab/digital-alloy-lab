@@ -19,3 +19,7 @@ steady_t3,heater_power_plate_W,2.5,2.0,30.572,30.655,0.27,78897,125337,steady_t3
 steady_t3,heater_power_block_W,2.5,2.0,77.215,76.247,-1.25,78897,125337,steady_t3 against conv_steady_t3_0.8; h is the substrate's element size
 steady_t3,plate_tc_reading_C,2.5,2.0,201.57,201.57,0.0,78897,125337,steady_t3 against conv_steady_t3_0.8; h is the substrate's element size
 steady_t3,block_mean_C,2.5,2.0,199.0,198.96,-0.02,78897,125337,steady_t3 against conv_steady_t3_0.8; h is the substrate's element size
+laser_d40,plate_rise_at_14W_K,2.6,2.0,9.27,9.2,-0.76,36748,56120,"laser_d40 against conv_laser_d40_1.0; +10 K power interpolated on the shared powers 14, 34.6, 69.3 W only; h is the substrate's element size"
+laser_d40,plate_rise_at_34.6W_K,2.6,2.0,40.3,40.14,-0.4,36748,56120,"laser_d40 against conv_laser_d40_1.0; +10 K power interpolated on the shared powers 14, 34.6, 69.3 W only; h is the substrate's element size"
+laser_d40,plate_rise_at_69.3W_K,2.6,2.0,107.0,106.85,-0.14,36748,56120,"laser_d40 against conv_laser_d40_1.0; +10 K power interpolated on the shared powers 14, 34.6, 69.3 W only; h is the substrate's element size"
+laser_d40,laser_heat_for_plus10K_W,2.6,2.0,14.485,14.533,0.33,36748,56120,"laser_d40 against conv_laser_d40_1.0; +10 K power interpolated on the shared powers 14, 34.6, 69.3 W only; h is the substrate's element size"

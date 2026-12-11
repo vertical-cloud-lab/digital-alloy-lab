@@ -17,8 +17,8 @@ that wait on them are marked `from repo` (taken from `thermal.md` or `thermal_t3
 
 - **Heater power held at 200 °C:** 56.7 W on the Ø40 bed (10.8 W plate, 46.0 W block) and 107.8 W on the three-bar
   bed (30.6 W plate, 77.2 W block), with the argon on and the box fan on. Argon off: 53.3 W and 85.7 W. The
-  cartridges give 300 W (12.5 A at 24 V) and 400 W (16.7 A), 5.3 and 3.7 times what is held. FT-1V's cassette holds
-  57.7 W (`thermal.md`, not re-run yet).
+  cartridges give 300 W (12.5 A at 24 V) and 400 W (16.7 A), 5.3 and 3.7 times what is held. FT-1V's cassette in
+  the cube holds 57.8 W (cube air 36 °C).
 - **Warm-up from 20 °C:** the Ø40 substrate is at 199 °C after 6.4 min and the block after 9.5 min, with 1.4 K of
   overshoot. With all eight cartridges (400 W) the three-bar substrate is at 199 °C after 8.9 min and the block
   after 15.1 min, with 1.2 K of overshoot. Capping it at 350 W or 300 W (7 or 6 cartridges' worth) gives
@@ -50,6 +50,8 @@ that wait on them are marked `from repo` (taken from `thermal.md` or `thermal_t3
 
 ![](../plots/thermal-plate-rise-vs-laser-heat.png)
 
+![](../plots/thermal-plate-over-build.png)
+
 ![](../plots/thermal-t3-build-time-by-laser.png)
 
 ![](../plots/thermal-window-focus-shift.png)
@@ -58,24 +60,45 @@ that wait on them are marked `from repo` (taken from `thermal.md` or `thermal_t3
 
 | | FT-1 Ø40 bed | FT-1T3 three-bar bed | FT-1V (Ø40 in the cube) |
 |---|---:|---:|---:|
-| Heater power held at 200 °C, argon on, fan | 56.7 W | 107.8 W | 57.7 W (from repo) |
-| Same, argon off / fan off (argon on) | 53.3 / 44.8 W | 85.7 / 94.5 W | |
+| Heater power held at 200 °C, argon on, fan | 56.7 W | 107.8 W | 57.8 W |
+| Same, argon off / fan off (argon on) | 53.3 / 44.8 W | 85.7 / 94.5 W | 54.3 / 48.5 W |
 | All cartridges at full power | 300 W, 12.5 A at 24 V | 400 W, 16.7 A | 300 W |
 | Warm-up to 199 °C, substrate / block | 6.4 / 9.5 min | 8.9 / 15.1 min | as FT-1 |
-| Plate thermocouple reading at 200 °C substrate | 201.7 °C | 201.6 °C | |
-| Block mean / spread | 197.5 °C / 6.4 K | 199.0 °C / 6.2 K | |
-| Build area spread | 0.23 K (Ø30) | 0.63 K (the blanks) | |
-| Recoater stage, hottest point, fan / still air | 39 / 71 °C | 39 / 71 °C | 36 / 61 °C (from repo) |
-| Piston stage platform | 26.6 °C | 26.4 °C | |
+| Plate thermocouple reading at 200 °C substrate | 201.7 °C | 201.6 °C | 201.8 °C |
+| Block mean / spread | 197.5 °C / 6.4 K | 199.0 °C / 6.2 K | 197.5 °C / 6.5 K |
+| Build area spread | 0.23 K (Ø30) | 0.63 K (the blanks) | 0.22 K (Ø30) |
+| Recoater stage, hottest point, fan / still air | 39 / 71 °C | 39 / 71 °C | 36 / 61 °C |
+| Piston stage platform | 26.6 °C | 26.4 °C | 26.0 °C |
+| Heater heat into the box air (argon's share) | 51.9 W | 56.5 W (46.6 W) | 53.5 W |
 | Laser heat absorbed that gives +10 K | 14.5 W | 45.5 W | as FT-1 |
-| Plate drift with no dwell, 30 / 60 % absorbed | +40 / +107 K | +19 / +61 K | as FT-1 |
+| Plate drift with no dwell, 30 / 60 % absorbed, steady | +40 / +107 K | +19 / +61 K | as FT-1 |
+| Same, at the end of the layer-by-layer run | +41 / +96 K (110 layers, 12 min) | +19 / +53 K (24 layers, 16 min) | as FT-1 |
 | Block heater left with no dwell, 30 / 60 % | 24 / 0 W | 48 / 0 W | as FT-1 |
 | Layer for +10 K, 30 / 60 % (no dwell) | 15.5 / 30.9 s (6.46 s) | 54.9 / 109.8 s (39.9 s) | as FT-1 |
 | Build time for +10 K, 30 / 60 % (no dwell) | 1.43 / 2.86 h (0.60 h) | 5.58 / 11.17 h (4.06 h) | as FT-1 |
 
-At 60 % absorbed with no dwell the block heater switches off on both beds and the block drifts above its set point
-(to 212 °C on the three-bar bed at 125 W). FT-0 spreads its layers by hand and has no reference build cycle, so it
+At 60 % absorbed with no dwell the block heater switches off on both beds and the block drifts above its set point:
+to 212 °C at steady state on the three-bar bed at 125 W, and to 205 °C on both beds by the end of the layer-by-layer
+runs. FT-1V's cassette in the cube differs from FT-1's by under 2 % in heater power, so its laser cases are FT-1's. FT-0 spreads its layers by hand and has no reference build cycle, so it
 has no drift numbers; its set-point case is queued.
+
+## Layer by layer against the steady sweep
+
+The per-laser drift and dwell columns read the plate's steady rise off the steady sweep at the build's mean absorbed
+heat. The layer-by-layer runs of the reference builds with no dwell (heaters under their PI loops, 0.5 s steps on the
+Ø40 and 1 s on the three-bar bed) check that reading:
+
+| Bed, absorbed share (mean heat) | Steady sweep | Layer by layer, layer mean at the end | Swing within a layer | Past +10 K at layer |
+|---|---:|---:|---:|---:|
+| Ø40, 30 % (34.6 W) | +40.4 K | +40.6 K after 110 layers (12 min) | 10.7 K | 2 |
+| Ø40, 60 % (69.3 W) | +107.0 K | +96.1 K after 110 layers, still rising | 21.3 K | 1 |
+| Three-bar, 30 % (62.6 W) | +18.6 K | +18.9 K after 24 layers (16 min) | 4.1 K | 3 |
+| Three-bar, 60 % (125.2 W) | +60.6 K | +52.9 K after 24 layers, still rising | 8.6 K | 1 |
+
+At 30 % absorbed the plate reaches the steady value within the run (to 0.3 K). At 60 % it is 10 to 13 % short after
+12 to 16 min and still climbing, because the block, whose heater has switched off, warms slowly; a full no-dwell build (36 min on the Ø40,
+4.1 h on the three-bar bed) runs closer to the steady value. So the steady reading is the drift a whole build tends
+to, slightly high for the first quarter hour, and both readings say the same about the dwell: the plate passes +10 K within the first one to three layers.
 
 ## How the numbers are made
 

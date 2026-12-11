@@ -293,6 +293,8 @@ PLOT_NOTE = {
 def plots_table():
     rows = []
     for p in sorted((OUT / "plots").glob("*.png")):
+        if p.name not in PLOT_NOTE:          # a plot with no note yet is a draft: not listed (and not committed)
+            continue
         rows.append(f"| [`{p.name}`](plots/{p.name}) | {PLOT_NOTE.get(p.name, '')} |")
     return "\n".join(["| Plot | What it shows |", "|---|---|"] + rows)
 

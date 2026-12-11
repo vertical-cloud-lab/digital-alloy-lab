@@ -22,8 +22,8 @@ sys.path.insert(0, str(HERE.parent / "cfd"))
 import cfgstyle as st  # noqa: E402
 import gas_results as R  # noqa: E402
 
-LV = ("coarse", "medium", "fine")
-LVC = {"coarse": st.C["orange"], "medium": st.C["blue"], "fine": st.C["black"]}
+LV = ("coarse", "medium", "fine", "xfine")
+LVC = {"coarse": st.C["orange"], "medium": st.C["blue"], "fine": st.C["black"], "xfine": st.C["purple"]}
 
 
 def load(name):

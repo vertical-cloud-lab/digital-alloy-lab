@@ -32,7 +32,7 @@ import make_case as MC  # noqa: E402
 
 SCR = pathlib.Path("/tmp/cfg-gas")
 GEOM = {"box": ("FT-1", ["--bed", "d40"]), "cube": ("FT-1V", []), "t3": ("FT-1", ["--bed", "t3"])}
-LEVELS = {"coarse": 1.6, "mid": 1.26, "medium": 1.0, "fine": 0.8}
+LEVELS = {"coarse": 1.6, "mid": 1.26, "medium": 1.0, "fine": 0.8, "xfine": 0.63}
 for _k, _v in LEVELS.items():
     MC.RES.setdefault(_k, _v)
 

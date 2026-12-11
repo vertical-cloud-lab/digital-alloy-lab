@@ -15822,9 +15822,15 @@
    "change_pct_coarse_to_medium": 4.77,
    "change_pct_medium_to_fine": 5.26,
    "change_pct": 5.26,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "divergent",
    "spread": 0.2569,
-   "verdict": "within 10 %: use with care",
+   "richardson": "not in the asymptotic range: the change from the middle to the finest of the three meshes (+0.138 m/s) is larger than from the coarsest to the middle (+0.119 m/s) although the refinement step is smaller (h ratio 1.25 against 1.60); no observed order, no extrapolation, no GCI",
+   "verdict": "within 10 %: use with care; NOT converged: the change grows with each refinement (no Richardson estimate)",
    "tag": "mesh-study"
   },
   {
@@ -15844,9 +15850,15 @@
    "change_pct_coarse_to_medium": 4.77,
    "change_pct_medium_to_fine": 5.26,
    "change_pct": 5.26,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "divergent",
    "spread": 0.2569,
-   "verdict": "within 10 %: use with care",
+   "richardson": "not in the asymptotic range: the change from the middle to the finest of the three meshes (+0.138 m/s) is larger than from the coarsest to the middle (+0.119 m/s) although the refinement step is smaller (h ratio 1.25 against 1.60); no observed order, no extrapolation, no GCI",
+   "verdict": "within 10 %: use with care; NOT converged: the change grows with each refinement (no Richardson estimate)",
    "tag": "mesh-study"
   },
   {
@@ -15866,9 +15878,15 @@
    "change_pct_coarse_to_medium": 3.58,
    "change_pct_medium_to_fine": 5.75,
    "change_pct": 5.75,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "divergent",
    "spread": 0.2204,
-   "verdict": "within 10 %: use with care",
+   "richardson": "not in the asymptotic range: the change from the middle to the finest of the three meshes (+0.139 m/s) is larger than from the coarsest to the middle (+0.0815 m/s) although the refinement step is smaller (h ratio 1.25 against 1.60); no observed order, no extrapolation, no GCI",
+   "verdict": "within 10 %: use with care; NOT converged: the change grows with each refinement (no Richardson estimate)",
    "tag": "mesh-study"
   },
   {
@@ -15888,9 +15906,15 @@
    "change_pct_coarse_to_medium": 3.58,
    "change_pct_medium_to_fine": 5.75,
    "change_pct": 5.75,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "divergent",
    "spread": 0.2204,
-   "verdict": "within 10 %: use with care",
+   "richardson": "not in the asymptotic range: the change from the middle to the finest of the three meshes (+0.139 m/s) is larger than from the coarsest to the middle (+0.0815 m/s) although the refinement step is smaller (h ratio 1.25 against 1.60); no observed order, no extrapolation, no GCI",
+   "verdict": "within 10 %: use with care; NOT converged: the change grows with each refinement (no Richardson estimate)",
    "tag": "mesh-study"
   },
   {
@@ -15911,8 +15935,14 @@
    "change_pct_medium_to_fine": 39.8,
    "change_pct": 39.8,
    "change_points": 33.4,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "monotone, no order found",
    "spread": 79.72,
+   "richardson": "monotone, no order found; no extrapolation; spread 79.7 %",
    "verdict": "not settled (33.4 points between medium and fine)",
    "tag": "mesh-study"
   },
@@ -15934,8 +15964,14 @@
    "change_pct_medium_to_fine": 39.8,
    "change_pct": 39.8,
    "change_points": 33.4,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "monotone, no order found",
    "spread": 79.72,
+   "richardson": "monotone, no order found; no extrapolation; spread 79.7 %",
    "verdict": "not settled (33.4 points between medium and fine)",
    "tag": "mesh-study"
   },
@@ -15956,8 +15992,14 @@
    "change_pct_coarse_to_medium": 1.27,
    "change_pct_medium_to_fine": -6.66,
    "change_pct": -6.66,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "oscillatory",
    "spread": 0.1052,
+   "richardson": "oscillatory: the value goes up then down over the three meshes; no extrapolation; spread 0.105 m/s",
    "verdict": "within 10 %: use with care",
    "tag": "mesh-study"
   },
@@ -15978,8 +16020,14 @@
    "change_pct_coarse_to_medium": 1.27,
    "change_pct_medium_to_fine": -6.66,
    "change_pct": -6.66,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "oscillatory",
    "spread": 0.1052,
+   "richardson": "oscillatory: the value goes up then down over the three meshes; no extrapolation; spread 0.105 m/s",
    "verdict": "within 10 %: use with care",
    "tag": "mesh-study"
   },
@@ -16000,9 +16048,15 @@
    "change_pct_coarse_to_medium": -7.08,
    "change_pct_medium_to_fine": -9.4,
    "change_pct": -9.4,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "divergent",
    "spread": 0.01104,
-   "verdict": "within 10 %: use with care",
+   "richardson": "not in the asymptotic range: the change from the middle to the finest of the three meshes (-0.00605 Pa) is larger than from the coarsest to the middle (-0.00499 Pa) although the refinement step is smaller (h ratio 1.25 against 1.60); no observed order, no extrapolation, no GCI",
+   "verdict": "within 10 %: use with care; NOT converged: the change grows with each refinement (no Richardson estimate)",
    "tag": "mesh-study"
   },
   {
@@ -16022,9 +16076,15 @@
    "change_pct_coarse_to_medium": -7.08,
    "change_pct_medium_to_fine": -9.4,
    "change_pct": -9.4,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "divergent",
    "spread": 0.01104,
-   "verdict": "within 10 %: use with care",
+   "richardson": "not in the asymptotic range: the change from the middle to the finest of the three meshes (-0.00605 Pa) is larger than from the coarsest to the middle (-0.00499 Pa) although the refinement step is smaller (h ratio 1.25 against 1.60); no observed order, no extrapolation, no GCI",
+   "verdict": "within 10 %: use with care; NOT converged: the change grows with each refinement (no Richardson estimate)",
    "tag": "mesh-study"
   },
   {
@@ -16044,9 +16104,15 @@
    "change_pct_coarse_to_medium": 1.66,
    "change_pct_medium_to_fine": 18.7,
    "change_pct": 18.7,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "divergent",
    "spread": 0.02183,
-   "verdict": "not settled (19 % between medium and fine)",
+   "richardson": "not in the asymptotic range: the change from the middle to the finest of the three meshes (+0.0204 Pa) is larger than from the coarsest to the middle (+0.00147 Pa) although the refinement step is smaller (h ratio 1.25 against 1.60); no observed order, no extrapolation, no GCI",
+   "verdict": "not settled (19 % between medium and fine); NOT converged: the change grows with each refinement (no Richardson estimate)",
    "tag": "mesh-study"
   },
   {
@@ -16066,9 +16132,15 @@
    "change_pct_coarse_to_medium": 1.66,
    "change_pct_medium_to_fine": 18.7,
    "change_pct": 18.7,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "divergent",
    "spread": 0.02183,
-   "verdict": "not settled (19 % between medium and fine)",
+   "richardson": "not in the asymptotic range: the change from the middle to the finest of the three meshes (+0.0204 Pa) is larger than from the coarsest to the middle (+0.00147 Pa) although the refinement step is smaller (h ratio 1.25 against 1.60); no observed order, no extrapolation, no GCI",
+   "verdict": "not settled (19 % between medium and fine); NOT converged: the change grows with each refinement (no Richardson estimate)",
    "tag": "mesh-study"
   },
   {
@@ -16088,8 +16160,14 @@
    "change_pct_coarse_to_medium": 4.9,
    "change_pct_medium_to_fine": -7.12,
    "change_pct": -7.12,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "oscillatory",
    "spread": 0.003657,
+   "richardson": "oscillatory: the value goes up then down over the three meshes; no extrapolation; spread 0.00366 Pa",
    "verdict": "within 10 %: use with care",
    "tag": "mesh-study"
   },
@@ -16110,8 +16188,14 @@
    "change_pct_coarse_to_medium": 4.9,
    "change_pct_medium_to_fine": -7.12,
    "change_pct": -7.12,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "oscillatory",
    "spread": 0.003657,
+   "richardson": "oscillatory: the value goes up then down over the three meshes; no extrapolation; spread 0.00366 Pa",
    "verdict": "within 10 %: use with care",
    "tag": "mesh-study"
   },
@@ -16133,8 +16217,14 @@
    "change_pct_medium_to_fine": 5.64,
    "change_pct": 5.64,
    "change_points": 5.64,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "monotone, no order found",
    "spread": 12.09,
+   "richardson": "monotone, no order found; no extrapolation; spread 12.1 %",
    "verdict": "not settled (5.6 points between medium and fine)",
    "tag": "mesh-study"
   },
@@ -16156,8 +16246,14 @@
    "change_pct_medium_to_fine": 5.64,
    "change_pct": 5.64,
    "change_points": 5.64,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "monotone, no order found",
    "spread": 12.09,
+   "richardson": "monotone, no order found; no extrapolation; spread 12.1 %",
    "verdict": "not settled (5.6 points between medium and fine)",
    "tag": "mesh-study"
   },
@@ -16176,7 +16272,13 @@
    "cells_fine": 475156,
    "run_settled_fine": true,
    "change_points": 0.0,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "converged",
+   "richardson": "converged; no extrapolation",
    "verdict": "settled (within 1 point)",
    "tag": "mesh-study"
   },
@@ -16195,7 +16297,13 @@
    "cells_fine": 475156,
    "run_settled_fine": true,
    "change_points": 0.0,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "converged",
+   "richardson": "converged; no extrapolation",
    "verdict": "settled (within 1 point)",
    "tag": "mesh-study"
   },
@@ -16216,11 +16324,17 @@
    "change_pct_coarse_to_medium": -30.2,
    "change_pct_medium_to_fine": -6.73,
    "change_pct": -6.73,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "monotone",
    "observed_order": 2.264,
    "extrapolated": 74.63,
    "gci_fine_frac": 0.128,
-   "verdict": "within 10 %: use with care",
+   "richardson": "Richardson: observed order 2.26, extrapolated value 74.63 Pa, GCI on the finest mesh 13 % (band 72.5 to 93.78 Pa)",
+   "verdict": "within 10 %: use with care; GCI 13 %",
    "tag": "mesh-study"
   },
   {
@@ -16240,11 +16354,17 @@
    "change_pct_coarse_to_medium": -30.2,
    "change_pct_medium_to_fine": -6.73,
    "change_pct": -6.73,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "monotone",
    "observed_order": 2.264,
    "extrapolated": 74.63,
    "gci_fine_frac": 0.128,
-   "verdict": "within 10 %: use with care",
+   "richardson": "Richardson: observed order 2.26, extrapolated value 74.63 Pa, GCI on the finest mesh 13 % (band 72.5 to 93.78 Pa)",
+   "verdict": "within 10 %: use with care; GCI 13 %",
    "tag": "mesh-study"
   },
   {
@@ -16264,11 +16384,17 @@
    "change_pct_coarse_to_medium": -29.3,
    "change_pct_medium_to_fine": -6.32,
    "change_pct": -6.32,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "monotone",
    "observed_order": 2.342,
    "extrapolated": 76.87,
    "gci_fine_frac": 0.1151,
-   "verdict": "within 10 %: use with care",
+   "richardson": "Richardson: observed order 2.34, extrapolated value 76.87 Pa, GCI on the finest mesh 12 % (band 74.92 to 94.41 Pa)",
+   "verdict": "within 10 %: use with care; GCI 12 %",
    "tag": "mesh-study"
   },
   {
@@ -16288,11 +16414,17 @@
    "change_pct_coarse_to_medium": -29.3,
    "change_pct_medium_to_fine": -6.32,
    "change_pct": -6.32,
+   "gci_meshes": [
+    "coarse",
+    "medium",
+    "fine"
+   ],
    "kind": "monotone",
    "observed_order": 2.342,
    "extrapolated": 76.87,
    "gci_fine_frac": 0.1151,
-   "verdict": "within 10 %: use with care",
+   "richardson": "Richardson: observed order 2.34, extrapolated value 76.87 Pa, GCI on the finest mesh 12 % (band 74.92 to 94.41 Pa)",
+   "verdict": "within 10 %: use with care; GCI 12 %",
    "tag": "mesh-study"
   },
   {
@@ -16480,14 +16612,14 @@
    "coarse": 2.907,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), settled (within 2 %); today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): settled (within 2 %); NOT converged: the change grows with each refinement (no Richardson estimate)",
    "repo_fix2": {
     "coarse": 2.8644,
     "medium": 2.8609,
     "fine": 2.8492,
     "change_pct_medium_to_fine": -0.411,
     "kind": "divergent",
-    "verdict": "settled (within 2 %)",
+    "verdict": "settled (within 2 %); NOT converged: the change grows with each refinement (no Richardson estimate)",
     "cells": {
      "coarse": 218598,
      "medium": 769507,
@@ -16505,7 +16637,7 @@
    "coarse": 2.2418,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), within 10 %: use with care; today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): within 10 %: use with care",
    "repo_fix2": {
     "coarse": 2.2175,
     "medium": 2.2735,
@@ -16530,7 +16662,7 @@
    "coarse": 90.526,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), not settled (9.6 points between medium and fine); today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): not settled (9.6 points between medium and fine)",
    "repo_fix2": {
     "coarse": 89.035,
     "medium": 91.365,
@@ -16555,7 +16687,7 @@
    "coarse": 2.0782,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), settled (within 2 %); today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): settled (within 2 %)",
    "repo_fix2": {
     "coarse": 2.0572,
     "medium": 1.9716,
@@ -16580,7 +16712,7 @@
    "coarse": 0.12217,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), settled within 5 %; today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): settled within 5 %",
    "repo_fix2": {
     "coarse": 0.10425,
     "medium": 0.10346,
@@ -16605,7 +16737,7 @@
    "coarse": 0.1402,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), settled (within 2 %); today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): settled (within 2 %)",
    "repo_fix2": {
     "coarse": 0.14496,
     "medium": 0.15471,
@@ -16630,7 +16762,7 @@
    "coarse": 0.063732,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), within 10 %: use with care; today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): within 10 %: use with care",
    "repo_fix2": {
     "coarse": 0.063822,
     "medium": 0.060496,
@@ -16655,14 +16787,14 @@
    "coarse": 86.125,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), not settled (3.4 points between medium and fine); today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): not settled (3.4 points between medium and fine); GCI 5.8 %",
    "repo_fix2": {
     "coarse": 83.946,
     "medium": 89.732,
     "fine": 93.125,
     "change_pct_medium_to_fine": 3.64,
     "kind": "monotone",
-    "verdict": "not settled (3.4 points between medium and fine)",
+    "verdict": "not settled (3.4 points between medium and fine); GCI 5.8 %",
     "cells": {
      "coarse": 218598,
      "medium": 769507,
@@ -16680,7 +16812,7 @@
    "coarse": 0.32143,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), settled (within 1 point); today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): settled (within 1 point)",
    "repo_fix2": {
     "coarse": 0.19643,
     "medium": 0.089286,
@@ -16705,7 +16837,7 @@
    "coarse": 275.13,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), settled (within 2 %); today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): settled (within 2 %)",
    "repo_fix2": {
     "coarse": 276.93,
     "medium": 240.7,
@@ -16730,7 +16862,7 @@
    "coarse": 2180.2,
    "cells_coarse": 227542,
    "run_settled_coarse": true,
-   "verdict": "mesh check: the repo's three-mesh study of the same fix (ft1t3.json), not settled (11 % between medium and fine); today's CAD was run on the coarse mesh only",
+   "verdict": "today's CAD was run on the coarse mesh only. The repo's three-mesh study of the same fix (ft1t3.json): not settled (11 % between medium and fine)",
    "repo_fix2": {
     "coarse": 2165.2,
     "medium": 2188.9,

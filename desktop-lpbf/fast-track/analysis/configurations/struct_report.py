@@ -403,6 +403,16 @@ def build(cases):
                             (fine[m_] - base[m_]) / base[m_] * 100, "%",
                             f"{label}: {m_} at h 12 mm ({base['nodes']} nodes) {base[m_]:.3f}, at h {fine['h']:g} mm ({fine['nodes']} nodes) {fine[m_]:.3f}; "
                             f"sizes run: {', '.join(f'{x:g}' for x in hs)} mm", digits=3)
+    # ---------------- the full head: everything MK-09 carries (10.37 kg) ----------------
+    FH = ("10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, "
+          "LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), "
+          "the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives")
+    for cid_, mnt in (("FT-1-machined", "asdrawn"), ("FT-1-flat", "flat")):
+        for sfx, frame, s in (("", "g3", "mid"), ("_g4b", "g4b", "br_thick"), ("_joints_stiffend", "g3", "stiffend"), ("_joints_rigid", "g3", "rigid"),
+                              ("_g4b_joints_stiffend", "g4b", "stiffend"), ("_g4b_joints_br", "g4b", "br"), ("_g4b_joints_rigid", "g4b", "rigid")):
+            f = freqs(cases, key(frame, mnt, h0, s, mass="v"))
+            if f:
+                rec(R, cid_, f"gantry_f1{sfx}_full_head", f[0], "Hz", f"{frame} frame, {STIFF_TEXT.get(s, s)}; {FH}; {h0} mm C3D10")
     # ---------------- machine rows that share the gantry ----------------
     base_recs = [r for r in R if r["config"] == "FT-1-machined" and not r["metric"].startswith("mesh_check")]
     for mid, why in GANTRY_MACHINES.items():
@@ -660,11 +670,19 @@ def notes_text(cases, res):
     fv3, fv4 = freqs(cases, key("g3", "asdrawn", 12, "mid", mass="v")), freqs(cases, key("g4b", "asdrawn", 12, "br_thick", mass="v"))
     if fv3 or fv4:
         W.append("- **All of the head's parts:** the numbers above carry the scan head and lens (7.14 kg), as the repo's earlier FEA did. "
-                 "With everything MK-09 really carries (10.37 kg, cad/vendor/laser-optics/FIDELITY.md: the input stack, the collimator, "
-                 "the lens collar and the photodiode branch) the first natural frequency drops to "
+                 "With everything MK-09 really carries (10.37 kg, from cad/vendor/laser-optics/FIDELITY.md, section 'What the head plate carries': "
+                 "hurrySCAN 5.8 kg, LINOS lens 1.34 kg, the head's input stack 1.82 kg, the collimator in MK-22b 0.64 kg, the lens collar "
+                 "and its switch 0.53 kg, the MON4 photodiode branch 0.24 kg; center of gravity 55.9 mm toward the plate, 5.2 mm forward, "
+                 "8.0 mm lower) the first natural frequency drops to "
                  + " and ".join(t for t in ((f"{fv3[0]:.1f} Hz on the frame as drawn" if fv3 else ""),
                                             (f"{fv4[0]:.1f} Hz with two more diagonals and stiff feet" if fv4 else "")) if t)
-                 + (", so no frame modeled here reaches the 60 Hz minimum with the full head." if all(f_[0] < 60 for f_ in (fv3, fv4) if f_) else "."))
+                 + (", so neither reaches the 60 Hz minimum with the full head." if all(f_[0] < 60 for f_ in (fv3, fv4) if f_) else ".")
+                 + ((" With stiffer joints and the full head: " + "; ".join(f"{t_} {v('FT-1-machined', m_):.1f} Hz" for t_, m_ in (
+                     ("g4b, every joint at the stiff end (10 kN m/rad, 50 kN/mm), feet fixed:", "gantry_f1_g4b_joints_stiffend_full_head"),
+                     ("g4b, brace ends stiffened, feet fixed:", "gantry_f1_g4b_joints_br_full_head"),
+                     ("g4b, rigid joints:", "gantry_f1_g4b_joints_rigid_full_head"),
+                     ("g3, stiff-end joints:", "gantry_f1_joints_stiffend_full_head"), ("g3, rigid joints:", "gantry_f1_joints_rigid_full_head"))
+                     if v("FT-1-machined", m_)) + ".") if v("FT-1-machined", "gantry_f1_g4b_joints_stiffend_full_head") or v("FT-1-machined", "gantry_f1_g4b_joints_rigid_full_head") else ""))
     if by_cls.get("heavy"):
         W.append(f"- **Which lasers' loads matter:** the heavy class ({', '.join(by_cls['heavy'])}: a QBH collimator and armored cable) gives the largest shift "
                  f"and the lowest frequency; the light class ({', '.join(by_cls['light'])}: an affixed collimator) the smallest. The fiber must be held "

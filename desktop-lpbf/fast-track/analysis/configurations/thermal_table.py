@@ -461,13 +461,23 @@ def convergence_csv(fe):
                 continue
             var = common[0]
         qa, qb = conv_quantities(ca, kind, var), conv_quantities(cb, kind, var)
+        extra = ""
+        if kind == "laser":                       # compare on the powers both sweeps ran, and +10 K from those powers only
+            ref = "blanks_mean" if ca.get("bed") == "t3" else "sub_top"
+            Pc = {x["P_abs_W"] for x in ca["rows"]} & {x["P_abs_W"] for x in cb["rows"]}
+            for q, c in ((qa, ca), (qb, cb)):
+                for k in [k for k in q if k.startswith("plate_rise_at_") and float(k[14:-3]) not in Pc]:
+                    del q[k]
+                sub = dict(c, rows=[x for x in c["rows"] if x["P_abs_W"] in Pc])
+                q["laser_heat_for_plus10K_W"] = p_at_rise(sweep_curve(sub, ref))
+            extra = f"; +10 K power interpolated on the shared powers {', '.join(f'{x:g}' for x in sorted(Pc))} W only"
         h = H_SUB[_bed(check)]
         note = f"{a} against {b}"
         if kind == "warm":
             note += f"; {var} cartridges; time steps {ca['variants'][var]['dt_s']:g} s and {cb['variants'][var]['dt_s']:g} s"
         if kind == "tr":
             note += f"; time step {ca.get('dt_s')} s"
-        note += "; h is the substrate's element size"
+        note += extra + "; h is the substrate's element size"
         for k in qa:
             if k not in qb or qa[k] is None or qb[k] is None:
                 continue

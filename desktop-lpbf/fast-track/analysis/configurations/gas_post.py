@@ -31,8 +31,8 @@ import gas_results as R  # noqa: E402
 
 CFG = {"box": "FT-1-d40", "cube": "FT-1V"}
 ENC = {"box": "Saginaw box", "cube": "12 in. cube"}
-LEVELS = ("coarse", "medium", "fine")
-HF = {"coarse": 1.6, "mid": 1.26, "medium": 1.0, "fine": 0.8}
+LEVELS = ("coarse", "mid", "medium", "fine", "xfine")          # coarse to fine
+HF = {"coarse": 1.6, "mid": 1.26, "medium": 1.0, "fine": 0.8, "xfine": 0.63}
 SRC = "analysis/configurations/gas_post.py"
 
 
@@ -235,7 +235,7 @@ def load_case(name: str):
 def verdict(row, unit, finer_ok=True):
     """A plain verdict on the change between the two finest meshes in hand: percent of the finer value, or for shares
     (unit %) the change in percentage points, since a share near zero makes a relative change meaningless."""
-    lv = [k for k in ("fine", "medium", "coarse") if k in row]
+    lv = [k for k in LEVELS[::-1] if k in row]
     if len(lv) < 2:
         return "one mesh only: no mesh check"
     a, b = row[lv[1]], row[lv[0]]
@@ -252,26 +252,47 @@ def verdict(row, unit, finer_ok=True):
     return v
 
 
+def gci_statement(g, r21, r32, unit):
+    """Celik et al. (2008) in plain words, from post_t3.gci()'s result on the three finest meshes."""
+    if g["kind"] == "monotone":
+        return (f"Richardson: observed order {g['p']:.2f}, extrapolated value {g['extrapolated']:.4g} {unit}, GCI on the finest mesh "
+                f"{100 * g['gci_fine']:.2g} % (band {g['fine'] * (1 - g['gci_fine']):.4g} to {g['fine'] * (1 + g['gci_fine']):.4g} {unit})")
+    e21, e32 = g["medium"] - g["fine"], g["coarse"] - g["medium"]
+    if g["kind"] == "divergent":
+        return (f"not in the asymptotic range: the change from the middle to the finest of the three meshes ({-e21:+.3g} {unit}) is "
+                f"larger than from the coarsest to the middle ({-e32:+.3g} {unit}) although the refinement step is smaller "
+                f"(h ratio {r21:.2f} against {r32:.2f}); no observed order, no extrapolation, no GCI")
+    if g["kind"] == "oscillatory":
+        return (f"oscillatory: the value goes {'up then down' if e32 < 0 < e21 else 'down then up'} over the three meshes; "
+                f"no extrapolation; spread {g.get('spread', 0):.3g} {unit}")
+    return f"{g['kind']}; no extrapolation" + (f"; spread {g['spread']:.3g} {unit}" if "spread" in g else "")
+
+
 def _conv_row(row, unit, got, finer_ok):
     from post_t3 import gci
 
-    def pct(a, b):
-        return float(f"{100 * (row[b] - row[a]) / row[b]:.3g}") if (a in row and b in row and row[b]) else None
-
-    def pts(a, b):
-        return float(f"{row[b] - row[a]:.3g}") if (a in row and b in row) else None
-    row["change_pct_coarse_to_medium"] = pct("coarse", "medium")
-    row["change_pct_medium_to_fine"] = pct("medium", "fine")
-    row["change_pct"] = row["change_pct_medium_to_fine"] if row["change_pct_medium_to_fine"] is not None else row["change_pct_coarse_to_medium"]
-    if unit == "%":
-        row["change_points"] = pts("medium", "fine") if "fine" in row else pts("coarse", "medium")
-    if all(lv in row for lv in LEVELS):
-        g = gci(row["fine"], row["medium"], row["coarse"], HF["medium"] / HF["fine"], HF["coarse"] / HF["medium"])
+    lv = [k for k in LEVELS if k in row]
+    for a, b in zip(lv, lv[1:]):
+        if row[b]:
+            row[f"change_pct_{a}_to_{b}"] = float(f"{100 * (row[b] - row[a]) / row[b]:.3g}")
+    row["change_pct"] = row.get(f"change_pct_{lv[-2]}_to_{lv[-1]}") if len(lv) >= 2 else None
+    if unit == "%" and len(lv) >= 2:
+        row["change_points"] = float(f"{row[lv[-1]] - row[lv[-2]]:.3g}")
+    if len(lv) >= 3:
+        c, m, f = lv[-3:]
+        r21, r32 = HF[m] / HF[f], HF[c] / HF[m]
+        g = gci(row[f], row[m], row[c], r21, r32)
+        row["gci_meshes"] = [c, m, f]
         row["kind"] = g["kind"]
         for kk in ("p", "extrapolated", "gci_fine", "spread"):
             if kk in g:
                 row[{"p": "observed_order", "gci_fine": "gci_fine_frac"}.get(kk, kk)] = float(f"{g[kk]:.4g}")
+        row["richardson"] = gci_statement(g, r21, r32, unit)
     row["verdict"] = verdict(row, unit, finer_ok)
+    if row.get("kind") == "divergent":
+        row["verdict"] += "; NOT converged: the change grows with each refinement (no Richardson estimate)"
+    elif row.get("kind") == "monotone" and "gci_fine_frac" in row:
+        row["verdict"] += f"; GCI {100 * row['gci_fine_frac']:.2g} %"
     return {kk: vv for kk, vv in row.items() if vv is not None}
 
 
@@ -289,7 +310,7 @@ def study():
     for which, cfg in (("box", "FT-1-d40"), ("cube", "FT-1V"), ("t3", "FT-1T3")):
         t3 = which == "t3"
         keys, skeys = (KEYS_T3, STUDY_KEYS_T3) if t3 else (KEYS, STUDY_KEYS)
-        got = {lv: load_case(f"{which}-{lv}") for lv in LEVELS + ("mid",)}
+        got = {lv: load_case(f"{which}-{lv}") for lv in LEVELS}
         got = {k: v for k, v in got.items() if v}
         extra = {p.name: load_case(p.name) for p in sorted(SCR.glob(f"{which}-*-*")) if (p / "gas_metrics.json").exists()}
         if not got and not extra:
@@ -329,7 +350,7 @@ def study():
                 row = dict(case="FT-1T3 cross-flow, T3 bed with the fix (3 screens + pin), current CAD, 86 L/min", config=cfg, metric=k, unit=unit)
             else:
                 row = dict(case=f"{cfg} cross-flow, Ø40 bed in the {ENC[which]}, 27 L/min", config=cfg, metric=k, unit=unit)
-            for lv in LEVELS + ("mid",):
+            for lv in LEVELS:
                 if lv in got:
                     row[lv] = float(f"{float(fn(got[lv])):.5g}")
                     row[f"cells_{lv}"] = got[lv]["cells"]
@@ -344,8 +365,13 @@ def study():
                                         cells={lv: t3repo["fix2_" + lv]["cells"] for lv in rr})
                 if "coarse" in row and "coarse" in rr and rr["coarse"]:
                     row["today_vs_repo_coarse_pct"] = float(f"{100 * (row['coarse'] - rr['coarse']) / rr['coarse']:.3g}")
-                row["verdict"] = ("mesh check: the repo's three-mesh study of the same fix (ft1t3.json), " + rrow["verdict"] +
-                                  "; today's CAD was run on the coarse mesh only")
+                today = [q for q in LEVELS if q in got]
+                row["verdict"] = (("today's CAD, " + " to ".join(today[-2:]) + ": " + row["verdict"] + ". ") if len(today) >= 2 else
+                                  "today's CAD was run on the coarse mesh only. ") + \
+                                 "The repo's three-mesh study of the same fix (ft1t3.json): " + rrow["verdict"]
+                for q in today:
+                    if q in rr and rr[q]:
+                        row[f"today_vs_repo_{q}_pct"] = float(f"{100 * (row[q] - rr[q]) / rr[q]:.3g}")
             conv.append(row)
             if which == "box":
                 conv.append(dict(row, config="FT-0", case=row["case"] + " (FT-1-d40's case: FT-0 has the same box, nozzle and plate)"))
@@ -357,8 +383,9 @@ def study():
     for row in conv:
         if row["config"] == "FT-0":
             continue
-        print(f"{row['config']:9s} {row['metric']:30s} " + " ".join(f"{lv} {row.get(lv, float('nan')):.4g}" for lv in LEVELS) +
-              f"  c>m {row.get('change_pct_coarse_to_medium')} %  m>f {row.get('change_pct_medium_to_fine')} %  {row.get('kind', '')} | {row['verdict']}")
+        print(f"{row['config']:9s} {row['metric']:30s} " + " ".join(f"{lv} {row[lv]:.4g}" for lv in LEVELS if lv in row) +
+              f"  change {row.get('change_pct')} %  {row.get('kind', '')} | {row['verdict'][:90]}" +
+              (f"\n      {row['richardson']}" if row.get("richardson") and row["metric"] in ("sheet_speed_3mm_mean", "bed_shear_max") else ""))
     return conv
 
 
@@ -379,21 +406,29 @@ def write_csv():
     import gas_table as GT
 
     lines = []
-    for which, cfg in (("box", "FT-1-d40"), ("cube", "FT-1V")):
+    conv = {(r["config"], r["metric"]): r for r in R.load().get("convergence", []) if r.get("tag") == "mesh-study"}
+    for which, cfg in (("box", "FT-1-d40"), ("cube", "FT-1V"), ("t3", "FT-1T3")):
+        keys = KEYS_T3 if which == "t3" else KEYS
         got = {lv: load_case(f"{which}-{lv}") for lv in LEVELS}
         got = {k: v for k, v in got.items() if v}
         lv = [k for k in LEVELS if k in got]
+        title = ("T3 bed, fix (3 screens + pin), 86 L/min, current CAD" if which == "t3" else f"Ø40 bed in the {ENC[which]}, 27 L/min, current CAD")
         for a, b in zip(lv, lv[1:]):
             ra, rb = got[a], got[b]
             for k in CSV_KEYS:
-                fn, unit, _ = KEYS[k]
+                fn, unit, _ = keys[k]
                 va, vb = float(fn(ra)), float(fn(rb))
-                lines.append(dict(case=f"{cfg}: Ø40 bed in the {ENC[which]}, 27 L/min, current CAD ({a} to {b})", metric=f"{k} ({unit})",
+                note = "re-run today; nodes = cells; h = geometric mean of the background cell"
+                if which == "t3":
+                    note += "; fields averaged over the last 300 of 800 iterations"
+                cr = conv.get((cfg, k), {})
+                if b == lv[-1] and cr.get("richardson"):
+                    note += f"; three finest meshes ({', '.join(cr['gci_meshes'])}): {cr['richardson']}"
+                lines.append(dict(case=f"{cfg}: {title} ({a} to {b})", metric=f"{k} ({unit})",
                                   coarse_h_mm=h_mm(ra["background_h_mm"]), fine_h_mm=h_mm(rb["background_h_mm"]),
                                   coarse=float(f"{va:.5g}"), fine=float(f"{vb:.5g}"),
                                   change_pct=float(f"{100 * (vb - va) / vb:.3g}") if vb else "",
-                                  coarse_nodes=ra["cells"], fine_nodes=rb["cells"],
-                                  note="re-run today; nodes = cells; h = geometric mean of the background cell"))
+                                  coarse_nodes=ra["cells"], fine_nodes=rb["cells"], note=note))
             # spatter on the two fields: share into the collector, mean over the five sizes, per alloy
             fa, fb = SCR / "spatter" / f"{which}-{a}.json", SCR / "spatter" / f"{which}-{b}.json"
             if fa.exists() and fb.exists():

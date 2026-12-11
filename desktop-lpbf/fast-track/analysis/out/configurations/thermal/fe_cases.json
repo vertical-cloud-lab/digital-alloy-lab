@@ -490,7 +490,7 @@
  "_meta": {
   "model": "current",
   "ft_model": "fast-track/cad/ft_model.py",
-  "updated_utc": "2026-12-11 20:58:24"
+  "updated_utc": "2026-12-11 21:01:28"
  },
  "steady_t3": {
   "bed": "t3",
@@ -13818,6 +13818,90 @@
   "seconds": 211.6,
   "peak_rss_MB": 1426.0,
   "utc": "2026-12-11 20:58",
+  "model": "current"
+ },
+ "conv_laser_d40_1.0": {
+  "bed": "d40",
+  "pz": 0.0,
+  "mesh_scale": 1.0,
+  "nodes": 56120,
+  "tc_plate0": 201.73,
+  "base": {
+   "P_abs_W": 0.0,
+   "Q_plate": 10.776,
+   "Q_block": 45.957,
+   "sub_top": 200.0,
+   "tc_plate": 201.73,
+   "tc_block": 200.0,
+   "plate_mean": 201.62,
+   "block_mean": 197.72,
+   "platform": 26.55,
+   "recoater": 36.47,
+   "area_max": 200.08
+  },
+  "heat_cap_JK": {
+   "substrate": 18.0,
+   "heater plate": 67.2,
+   "rope": 0.4,
+   "block": 468.2,
+   "standoffs": 3.1,
+   "deck": 1732.3,
+   "floor": 941.6,
+   "rod": 10.8,
+   "gland": 166.7,
+   "clamp": 210.0,
+   "platform": 57.5,
+   "stage body": 260.8,
+   "riser": 1490.1,
+   "recoater stage": 143.2,
+   "nozzle": 33.8,
+   "collector": 30.0
+  },
+  "rows": [
+   {
+    "P_abs_W": 14.0,
+    "Q_plate": 0.0,
+    "Q_block": 43.081,
+    "sub_top": 209.2,
+    "tc_plate": 204.82,
+    "tc_block": 200.0,
+    "plate_mean": 205.32,
+    "block_mean": 197.82,
+    "platform": 26.56,
+    "recoater": 36.49,
+    "area_max": 209.55
+   },
+   {
+    "P_abs_W": 34.6,
+    "Q_plate": 0.0,
+    "Q_block": 24.263,
+    "sub_top": 240.14,
+    "tc_plate": 227.93,
+    "tc_block": 200.0,
+    "plate_mean": 229.39,
+    "block_mean": 198.5,
+    "platform": 26.65,
+    "recoater": 36.61,
+    "area_max": 241.05
+   },
+   {
+    "P_abs_W": 69.3,
+    "Q_plate": 0.0,
+    "Q_block": 0.0,
+    "sub_top": 306.85,
+    "tc_plate": 281.62,
+    "tc_block": 216.44,
+    "plate_mean": 284.68,
+    "block_mean": 215.74,
+    "platform": 26.88,
+    "recoater": 37.01,
+    "area_max": 308.68
+   }
+  ],
+  "lever_rows": [],
+  "seconds": 177.9,
+  "peak_rss_MB": 1604.0,
+  "utc": "2026-12-11 21:01",
   "model": "current"
  }
 }

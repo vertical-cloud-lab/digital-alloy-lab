@@ -63,6 +63,11 @@ C.col("struct_f1_rigid_joints_Hz", "Hz", f"{M}|{MP}", "as struct_f1_bolted_Hz wi
 C.col("struct_f1_g4b_Hz", "Hz", f"{M}|{MP}|{LZ}", "first natural frequency on g4b (g3 plus a low front and a back portal diagonal), bolted, "
       "brace ends stiffened (100 kN m/rad, 100 kN/mm), feet on 12-15 mm plates (struct.md's 61.6 Hz case); lasers with their head-load mass. "
       "FT-1V: none (the back diagonal runs through its cube)", by_kind("gantry_f1_g4b", "gantry_f1_g4b", "gantry_f1_g4b_with_head_load"))
+C.col("struct_f1_full_head_Hz", "Hz", f"{M}|{MP}", "first natural frequency on the frame as drawn (g3), bolted (middle), with everything "
+      "MK-09 carries: 10.37 kg (cad/vendor/laser-optics/FIDELITY.md: hurrySCAN, lens, input stack, collimator, lens collar, photodiode "
+      "branch) in place of the 7.14 kg of scan head and lens used elsewhere", by_kind("gantry_f1_full_head", "gantry_f1_full_head"))
+C.col("struct_f1_full_head_g4b_Hz", "Hz", f"{M}|{MP}", "as struct_f1_full_head_Hz on g4b (two more diagonals, stiff brace ends, thick foot "
+      "plates). FT-1V: none", by_kind("gantry_f1_g4b_full_head", "gantry_f1_g4b_full_head"))
 C.col("struct_lens_sag_gravity_um", "um", f"{M}|{MP}|{LZ}", "vertical drop of the lens center under gravity (frame weight and the 7.14 kg "
       "head and lens; lasers: plus their head-load mass), g3 bolted (middle): a fixed offset that focusing removes",
       by_kind("lens_sag_gravity", "lens_sag_gravity", "lens_sag_gravity_with_head_load"))
@@ -81,9 +86,6 @@ C.col("struct_f1_flat_minus_machined_Hz", "Hz", MP, "first natural frequency of 
 C.col("struct_f1_gusset_fix_effect_Hz", "Hz", MP, "first natural frequency with PR 364's gusset fix (two trapezoid gussets over the input "
       "stack) less with three full triangular gussets, g3 bolted (middle), for this made-parts variant",
       by_kind(made="gantry_f1_gusset_fix_minus_full_gussets"))
-C.col("struct_f1_flat_tnut_soft_Hz", "Hz", MP, "FT-1-flat only: first natural frequency with the flat mount's pieces meshed apart and joined "
-      "at each T-nut slot by soft springs (1 kN m/rad, 10 kN/mm), g3 bolted (middle): the low end for the T-nut-slot joints",
-      by_kind(made="gantry_f1_tnut_joints_1e6"))
 C.col("struct_mesh_check_f1_change_pct", "%", f"{M}|{MP}|{LZ}", "mesh check: change of the first natural frequency of g3 as drawn, "
       "bolted (middle), from the 12 mm elements used for every number above to the finest size run (h 9 or 7 mm), with touches of "
       "fewer than 10 nodes a side left out when that run exists (the 9 mm mesh finds a spurious 3-node touch of a knee brace on the "

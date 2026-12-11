@@ -1585,6 +1585,33 @@
    "note": "g4b bolted, thick plates, flat MK-09 split, T-nut-slot joints 3 kN m/rad, 20 kN/mm"
   },
   {
+   "config": "FT-1-flat",
+   "metric": "gantry_f1_g4b_tnut_joints_1e6",
+   "value": 62.92,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b bolted, thick plates, flat MK-09 split: flange plate, top flange and each gusset meshed apart and joined by one spring set per interface (1 kN m/rad, 10 kN/mm per T-nut-slot joint); compare with the 'rigid' row of the same split model, not with the bonded mount"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "spot_shift_gravity_g4b_tnut_joints_1e6",
+   "value": 4.7,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b bolted, thick plates, flat MK-09 split, T-nut-slot joints 1 kN m/rad, 10 kN/mm"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "lens_tilt_gravity_g4b_tnut_joints_1e6",
+   "value": 15.6,
+   "unit": "urad",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b bolted, thick plates, flat MK-09 split, T-nut-slot joints 1 kN m/rad, 10 kN/mm"
+  },
+  {
    "config": "FT-1-machined",
    "metric": "gantry_f1_gusset_fix_minus_full_gussets",
    "value": 0.11,
@@ -1763,6 +1790,24 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "g3 as drawn, bolted (middle), touches under 10 nodes left out: pull_across_max at h 12 mm (97742 nodes) 0.712, at h 9 mm (162269 nodes) 0.703; sizes run: 16, 12, 9 mm"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_full_head",
+   "value": 43.12,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_g4b_full_head",
+   "value": 55.43,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b frame, middle, brace ends stiffened, feet on thick plates; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
   },
   {
    "config": "FT-0",
@@ -2341,6 +2386,24 @@
    "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g4b frame (g3 + lower front and back portal diagonals), bolted joints, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet on thick plates (100 kN m/rad, 100 kN/mm); mode 1 with PR 364's trapezoid gussets (62.01 Hz) less with three full triangles (61.85 Hz)"
   },
   {
+   "config": "FT-0",
+   "metric": "gantry_f1_full_head",
+   "value": 43.12,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1_g4b_full_head",
+   "value": 55.43,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g4b frame, middle, brace ends stiffened, feet on thick plates; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
    "config": "FT-1-d40",
    "metric": "gantry_f1",
    "value": 48.74,
@@ -2915,6 +2978,24 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g4b frame (g3 + lower front and back portal diagonals), bolted joints, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet on thick plates (100 kN m/rad, 100 kN/mm); mode 1 with PR 364's trapezoid gussets (62.01 Hz) less with three full triangles (61.85 Hz)"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_full_head",
+   "value": 43.12,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_g4b_full_head",
+   "value": 55.43,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g4b frame, middle, brace ends stiffened, feet on thick plates; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
   },
   {
    "config": "FT-1T3",
@@ -3493,6 +3574,24 @@
    "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g4b frame (g3 + lower front and back portal diagonals), bolted joints, brace ends stiffened (100 kN m/rad, 100 kN/mm), feet on thick plates (100 kN m/rad, 100 kN/mm); mode 1 with PR 364's trapezoid gussets (62.01 Hz) less with three full triangles (61.85 Hz)"
   },
   {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_full_head",
+   "value": 43.12,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_g4b_full_head",
+   "value": 55.43,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g4b frame, middle, brace ends stiffened, feet on thick plates; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
+  },
+  {
    "config": "FT-1V",
    "metric": "gantry_f1",
    "value": 48.74,
@@ -3824,6 +3923,15 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; mode 1 with PR 364's trapezoid gussets (48.74 Hz) less with three full triangles (48.63 Hz)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f1_full_head",
+   "value": 43.12,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed; 10.37 kg on MK-09 in place of 7.14 kg (cad/vendor/laser-optics/FIDELITY.md, 'What the head plate carries': hurrySCAN 5.8, LINOS lens 1.34, input stack 1.82, collimator in MK-22b 0.64, lens collar and switch 0.53, MON4 photodiode branch 0.24 kg), the extra 3.23 kg as one point mass placed so the center of gravity moves as FIDELITY.md gives; 12 mm C3D10"
   },
   {
    "config": "L1",
@@ -7814,6 +7922,18 @@
     "spot_gravity_um": 4.701303323786646,
     "pull_across_max": 0.36126335538850096,
     "n_tnut_joints": 7
+   },
+   {
+    "tnut": "1e6",
+    "text": "1 kN m/rad, 10 kN/mm",
+    "f1": 62.916,
+    "f2": 73.104,
+    "f3": 133.092,
+    "lens_sag_um": 7.0403917431728615,
+    "lens_tilt_urad": 15.595171662486312,
+    "spot_gravity_um": 4.699833658946731,
+    "pull_across_max": 0.3611510190616509,
+    "n_tnut_joints": 7
    }
   ]
  },
@@ -7924,9 +8044,9 @@
    12,
    16
   ],
-  "n_cases_ok": 44,
+  "n_cases_ok": 46,
   "failed": [],
-  "utc": "2026-12-11 21:01",
+  "utc": "2026-12-11 21:07",
   "model": "desktop-lpbf/fast-track/cad/ft_model.py of the working tree (PR 364's integration merged), state FT-1; keys starting 'old_' used the model of commit 959dc7f6",
   "head": "SCANLAB hurrySCAN 5.8 kg + LINOS f = 254 mm lens 1.34 kg = 7.14 kg, one rigid body with its rotary inertia, on both support plates (as ft_joints.py)",
   "f_min_hz": 60.0,

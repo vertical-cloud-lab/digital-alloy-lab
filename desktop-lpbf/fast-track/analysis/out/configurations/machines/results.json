@@ -582,6 +582,16 @@
   },
   {
    "config": "FT-1T3",
+   "metric": "first_tracks_rerun",
+   "value": "3.4-9.3",
+   "unit": "weeks",
+   "status": "hand calculation",
+   "source": "fast_track.py schedule() run in memory on fab/out/hours.json as checked out",
+   "note": "fab/out/hours.json was re-run on 2026-12-11, after out/schedule.csv (2026-12-10), which still has 80.8-163.8 h to FT-1 against today's 87.7-171.8",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1T3",
    "metric": "first_coupons_rerun",
    "value": "4.4-11.3",
    "unit": "weeks",
@@ -2182,7 +2192,7 @@
   }
  ],
  "meta": {
-  "written_utc": "2026-12-11T17:42Z",
+  "written_utc": "2026-12-11T21:08Z",
   "script": "analysis/configurations/machines_ref.py",
   "configs": [
    "FT-0",

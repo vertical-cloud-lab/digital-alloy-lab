@@ -7,3 +7,4 @@ model,tnut_joint_stiffness,f1_Hz,f2_Hz,f3_Hz,lens_sag_um,lens_tilt_urad,spot_shi
 "g4b bolted, thick plates, flat MK-09 split",rigid,62.919,73.122,133.123,6.983,15.441,4.715,0.363
 "g4b bolted, thick plates, flat MK-09 split","10 kN m/rad, 50 kN/mm",62.916,73.105,133.094,7.029,15.569,4.704,0.362
 "g4b bolted, thick plates, flat MK-09 split","3 kN m/rad, 20 kN/mm",62.916,73.104,133.093,7.037,15.587,4.701,0.361
+"g4b bolted, thick plates, flat MK-09 split","1 kN m/rad, 10 kN/mm",62.916,73.104,133.092,7.04,15.595,4.7,0.361

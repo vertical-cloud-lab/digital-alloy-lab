@@ -129,26 +129,36 @@ def window_shift():
 
 def plate_trace():
     trs = {b: (FE.get(f"lasertr_{b}") or {}).get("runs", {}) for b in ("d40", "t3")}
-    if not any(trs.values()):
+    if not all(trs.values()):
         return
     fig, axs = st.fig(1, 2, sharey=True)
+    name = {"d40": "Ø40 bed: first coupons, 6.5 s layers", "t3": "three-bar bed: three bars, 39.9 s layers"}
+    what = {"d40": "substrate top center", "t3": "mean of the three blanks"}
+    ends = {}
     for ax, b in zip(axs, ("d40", "t3")):
-        rb = TT.REF[b]
-        for tag, c in (("set_A0.3", st.C["blue"]), ("set_A0.6", st.C["red"])):
+        for tag, c in (("set_A0.6", st.C["red"]), ("set_A0.3", st.C["blue"])):
             r = trs[b].get(tag)
             if not r:
                 continue
+            tr = r["trace"]
+            ax.plot(np.array(tr["t"]) / 60.0, tr[r["ref"]], color=c, lw=1.2, alpha=0.45)
             n = len(r["cycle_mean"])
             t = (np.arange(n) + 0.5) * r["period_s"] / 60.0
-            ax.plot(t, np.array(r["cycle_mean"]) - TT.SET, color=c, label=f"no dwell, {int(r['A'] * 100)} % absorbed")
-        cur = TT.sweep_curve(FE.get(f"laser_{b}"), rb["ref"])
-        ax.axhline(TT.BAND, color=st.C["green"], ls="--", lw=3, label="held at +10 K by a dwell")
-        ax.set_title(BEDS[b], fontsize=st.LABEL)
-        ax.set_xlabel("Build time (min)")
-        ax.legend(loc="lower right", fontsize=st.NOTE)
-    axs[0].set_ylabel("Plate rise above 200 °C, layer mean (K)")
-    fig.suptitle("Without a dwell both plates climb past +10 K within minutes", fontsize=st.TITLE, fontweight="bold")
-    st.save(fig, "thermal-plate-over-build.png", sub=SRC + "; reference builds (Ø40 first coupons, T3 three bars), heaters under control")
+            ax.plot(t, r["cycle_mean"], color=c, lw=st.LW, label=f"{int(r['A'] * 100)} % of the laser energy absorbed")
+            ends[(b, r["A"])] = r["rise_last_K"]
+        ax.axhline(TT.SET + TT.BAND, color=st.C["green"], ls="--", lw=3, label="200 °C + 10 K")
+        ax.set_title(name[b], fontsize=st.LABEL)
+        ax.set_xlabel("Time into the build, no dwell (min)")
+        if b == "d40":
+            ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.55), fontsize=st.NOTE)
+        ax.text(0.02, 0.97, f"plate: {what[b]}\nthin line: within each layer\nthick line: layer mean", transform=ax.transAxes,
+                va="top", fontsize=st.NOTE - 2, color=st.C["gray"])
+    axs[0].set_ylabel("Plate temperature (°C)")
+    lo = min(v for (b, A), v in ends.items() if A == 0.3)
+    fig.suptitle(f"With no dwell, both plates pass 210 °C in the first layers\n"
+                 f"and end the run {lo:.0f} to {max(ends.values()):.0f} K above 200 °C", fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
+    st.save(fig, "thermal-plate-over-build.png", rect=(0.0, 0.03, 1.0, 1.0),
+            sub="ft_thermal.py finite elements, layer by layer, heaters under control; Ø40: 110 layers, three-bar bed: 24 layers")
 
 
 def build_time_by_laser():

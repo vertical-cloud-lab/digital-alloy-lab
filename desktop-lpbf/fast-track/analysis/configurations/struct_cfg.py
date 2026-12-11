@@ -156,6 +156,7 @@ TNUT = {                                               # per T-nut-slot joint (o
     "1e7": (1e7, 5e4),
     "3e6": (3e6, 2e4),
     "1e6": (1e6, 1e4),
+    "1e3": (1e3, 10.0),                                # a probe: 1,000 times softer than the soft end
 }
 
 
@@ -251,7 +252,7 @@ def fix_braces(geo):
 def apply_mount(geo, mount):
     """Rebuild the two head-mount groups of ft_joints.g3_geometry() for a mount option. Returns a description."""
     opts = set(mount.split("+")) - {"asdrawn"}
-    bad = opts - {"fullgussets", "nogussets", "flat", "split", "far12"}
+    bad = opts - {"fullgussets", "nogussets", "flat", "split", "far12", "short"}
     if bad:
         raise ValueError(bad)
     G = geo["G"]
@@ -312,6 +313,9 @@ def apply_mount(geo, mount):
         i = G.index(near)
         G[i:i + 1] = new
     else:
+        if "short" in opts:   # the split model's plate (stops under the top flange), but the mount kept as one fused group
+            fb_ = bbl(fl)
+            fl = fl.intersect(box(fb_[0] - 1, fb_[1] + 1, fb_[2] - 1, fb_[3] + 1, fb_[4] - 1, bbl(tf)[4]))
         near["bodies"] = [(n_fl, fl), (n_ang, ang), (n_tf, tf)] + ([(n_gs, cq.Compound.makeCompound(gus))] if gus else [])
         near["mats"] = [al] * len(near["bodies"])
     far["bodies"] = [(n_fp, fp), (n_fb, fbr)]
@@ -724,11 +728,19 @@ STAGES = {
     "conv_j7": [("g3", "asdrawn", 7, False, [("mid", {})])],
     # the bonded mesh fails on the current model (overlapping facets where the braces run on into the posts), so the
     # stiff end of the range is the rigid-spring case; this adds it for the flat mount
+    # why the split flat mount is 1 Hz above the fused one (see struct README)
+    "tnut_probe": [("g3", "flat+split", 12, False, [("mid", dict(tnut="1e3"))])],
+    "short": [("g3", "flat+short", 12, False, [("mid", {})]), ("g4b", "flat+short", 12, False, [("br_thick", dict(do=("modal",)))])],
+    # the full head (10.37 kg) on the stiffer bolted frames
+    "fullhead": [("g4b", "asdrawn", 12, False, [("stiffend", dict(do=("modal",), mass="v")), ("br", dict(do=("modal",), mass="v")),
+                                                ("rigid", dict(do=("modal",), mass="v"))]),
+                 ("g3", "asdrawn", 12, False, [("stiffend", dict(do=("modal",), mass="v")), ("rigid", dict(do=("modal",), mass="v"))])],
     "flat_rigid": [("g3", "flat", 12, False, [("rigid", dict(do=("modal",)))])],
     "extra": [
         ("g3", "flat+far12", 12, False, [("mid", {})]),
         ("g4b", "flat+far12", 12, False, [("br_thick", {})]),
         ("g4b", "flat", 12, False, [("br_thick", dict(do=("modal",), mass=ms)) for ms in ("v", "v+c2")]),
+        ("g3", "flat", 12, False, [("mid", dict(do=("modal",), mass="v"))]),
     ],
     # the model the repo's struct-joints.json was run on (CFG_STRUCT_OLDCAD): reproduces its numbers
     "old": [

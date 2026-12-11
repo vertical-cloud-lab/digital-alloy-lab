@@ -79,7 +79,7 @@ flow is not mesh-converged (section 8), and 316L is an estimate throughout.
 
 ## The table at a glance
 
-33 rows and 181 columns in `configurations.csv`; 9,261 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
+33 rows and 182 columns in `configurations.csv`; 9,277 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
 `metrics.csv` says what each column means and where it came from.
 
 ### Machines
@@ -90,7 +90,7 @@ flow is not mesh-converged (section 8), and 316L is an estimate throughout.
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `FT-0` | single tracks and one-layer pads on a Ø40 mm plate, spread by hand | $29,000 to $46,500 | 2.6 to 7.1 | – | – | 138 | 100-1000 | 27 | – | – |
 | `FT-1-d40` | Ø30 mm × 15 mm (density cubes) | $37,500 to $57,000 | 3.4 to 9.3 | 4.4 to 11.3 | – | 172 | 100-1000 | 27 | 2.83-3.88 | 0.8-1.6 |
-| `FT-1T3` | 112 × 51 mm plate: three tensile-bar blanks, 11 mm tall | $42,500 to $67,500 | 3.2 to 8.9 | 4.4 to 11.3 | 4.8 to 12.3 | 262 | 100-1000 | 86 | 14.9-15.3 | 4.1-6.2 |
+| `FT-1T3` | 112 × 51 mm plate: three tensile-bar blanks, 11 mm tall | $42,500 to $67,500 | 3.4 to 9.3 | 4.4 to 11.3 | 4.8 to 12.3 | 262 | 100-1000 | 86 | 14.9-15.3 | 4.1-6.2 |
 | `FT-1V` | Ø30 mm × 15 mm, in a vacuum cube | $49,000 to $71,500 | 4.4 to 12.2 | 5.4 to 14.2 | – | 235 | under 100 | 27 | 2.83-3.88 | 0.8-1.6 |
 | `PR266` | Ø25 to Ø75 mm × 40 mm, Ø50 × 110 mm, and three bars | $123,500 to $196,000 | – | 8.0 to 14.0 | – | 359 | under 100, ideally about 10 | 240 | recirculated; about 42 m3 only if run once-through | about 2.9 (three bars) |
 
@@ -543,6 +543,9 @@ quantity on two meshes of the same case; the change is the finer mesh's value ag
 |  |  | heater power total W | 2 → 1.4 | 56,120 → 114,090 | 56.73 → 56.66 | -0.1 % | steady_d40 against conv_steady_d40_0.7 |
 |  | steady_t3 | heater power total W | 3.25 → 2.5 | 51,842 → 78,897 | 107.8 → 107.8 | -0.1 % | conv_steady_t3_1.3 against steady_t3 |
 |  |  | heater power total W | 2.5 → 2 | 78,897 → 125,337 | 107.8 → 106.9 | -0.8 % | steady_t3 against conv_steady_t3_0.8 |
+|  | laser_d40 | plate rise at 14W K | 2.6 → 2 | 36,748 → 56,120 | 9.27 → 9.2 | -0.8 % | laser_d40 against conv_laser_d40_1.0 |
+|  |  | plate rise at 34.6W K | 2.6 → 2 | 36,748 → 56,120 | 40.3 → 40.14 | -0.4 % | laser_d40 against conv_laser_d40_1.0 |
+|  |  | plate rise at 69.3W K | 2.6 → 2 | 36,748 → 56,120 | 107 → 106.8 | -0.1 % | laser_d40 against conv_laser_d40_1.0 |
 | Gas (OpenFOAM) | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | sheet speed 3mm mean (m/s) | 11.7 → 7.28 | 74,331 → 256,478 | 2.372 → 2.491 | +4.8 % | re-run today |
 |  |  | bed shear max (Pa) | 11.7 → 7.28 | 74,331 → 256,478 | 0.07545 → 0.07046 | -7.1 % | re-run today |
 |  |  | fume caught (%) | 11.7 → 7.28 | 74,331 → 256,478 | 87.91 → 94.36 | +6.8 % | re-run today |
@@ -565,7 +568,7 @@ quantity on two meshes of the same case; the change is the finer mesh's value ag
 |  |  | bed shear max (Pa) | 7.27 → 5.81 | 769,507 → 1,484,313 | 0.1035 → 0.1059 | +2.3 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 |  |  | fume caught (%) | 7.27 → 5.81 | 769,507 → 1,484,313 | 89.73 → 93.12 | +3.6 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 
-37 of the 97 checked quantities are shown. The rest, with the full notes, are in [`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) and [`gas/convergence.csv`](gas/convergence.csv).
+40 of the 101 checked quantities are shown. The rest, with the full notes, are in [`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) and [`gas/convergence.csv`](gas/convergence.csv).
 
 **Meshes.**
 
