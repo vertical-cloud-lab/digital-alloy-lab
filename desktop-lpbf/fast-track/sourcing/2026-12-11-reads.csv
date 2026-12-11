@@ -328,3 +328,7 @@ read_utc,site,url,title,status,note
 2026-12-11T16:52:43Z,www.bing.com,https://www.bing.com/search?q=Brennan+N2603-12-08-08-SS+reducing+tee,Brennan N2603-12-08-08-SS reducing tee - Search,ok,bing: Brennan N2603-12-08-08-SS reducing tee
 2026-12-11T16:53:04Z,www.motion.com,https://www.motion.com/products/sku/02914249,BRENNAN INDUSTRIES INC | N2603-12-12-12-SS,ok,p3-motion-n2603-121212
 2026-12-11T16:53:15Z,www.motion.com,https://www.motion.com/products/sku/02914577,BRENNAN INDUSTRIES INC | N2603-12-08-08-SS,ok,p3-motion-n2603-120808
+2026-12-11T16:54:09Z,www.bing.com,https://www.bing.com/,Search - Microsoft Bing,ok,
+2026-12-11T16:54:16Z,www.bing.com,https://www.bing.com/search?q=Edmund+Optics+50.8mm+diameter+1064nm+V-coat+laser+grade+fused+silica+window,Edmund Optics 50.8mm diameter 1064nm V-coat laser grade fused silica window - Search,ok,bing: Edmund Optics 50.8mm diameter 1064nm V-coat laser grade fused silica window
+2026-12-11T16:54:35Z,www.edmundoptics.com,https://www.edmundoptics.com/search/,"50.8mm Dia., 9.53mm Thick, 1064nm, λ/10 Fused Silica Window",ok,p3-edm-search-com
+2026-12-11T16:54:41Z,www.edmundoptics.co.uk,https://www.edmundoptics.co.uk/search/,"50.8mm Dia., 9.53mm Thick, 1064nm, λ/10 Fused Silica Window",ok,p3-edm-search-uk

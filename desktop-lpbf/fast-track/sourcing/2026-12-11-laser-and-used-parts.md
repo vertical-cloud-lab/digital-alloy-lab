@@ -1,7 +1,7 @@
 # FT-1's laser: a replacement for L1, and a re-check of every listed part (2026-12-11)
 
 Asked for in [PR 294, comment 7625374645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7625374645).
-All reads are from 2026-12-11, 15:31–16:54 UTC. They went through the lab Pi rig from
+All reads are from 2026-12-11, 15:31–16:55 UTC. They went through the lab Pi rig from
 `CLAUDE.md`: headed Chrome on the runner, its traffic tunnelled through a lab Pi, and `rig.sh check` showed the exit
 network as **AS6510, Brigham Young University**. Pages were opened, read and scrolled with ordinary navigation, clicks and
 typing. Nothing was signed in to, bid on, offered on, messaged, added to a cart or bought. When a site showed a bot check,
@@ -225,7 +225,7 @@ pages showed them. "Same" means the same as the row's previous read.
 | L4 | LINOS F-Theta-Ronar 4401-288-000-20, Maverick Industrial Sales | $539.99 OBO, free delivery, 30-day returns (seller pays), "30-day warranty"; revised Dec 11 | same | 15:41 |
 | L5 | SCANLAB RTC5 PCIe, CDN Systems | $1,499.99 OBO + $20.56; last item | same | 15:41 |
 | L5b | SCANLAB RTC4 PCIe, theGrandHub, Sacramento | $400.00 + $8.80; 30-day returns; 5,386 ratings, **97.9 %**, since Jun 2022 | same; weak seller | 15:41 |
-| L8 | Edmund window | the row's URL is Edmund's home page, so there's no listing to re-read | - | 15:33 |
+| L8 | Edmund 38-990 window (FT-1V only) | $295.00 each (1–5); stock shows "CONTACT US" on the US and UK sites. The row's URL was Edmund's home page; it now points to the product | in stock on 11-25; now "CONTACT US" | 16:54 |
 | L8b | Edmund Ø100 × 5 mm window (UK site) | £724.00 each (1–5) | same | 15:33 |
 | L9 | EKSMA 990-0820 beam dump | $376, "Out of stock" | same | 15:33 |
 | C1 | Dell Pro Tower QCT1250 (the "Dell tower"; named on PR 364's branch) | [dell.com](https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250): "Dell Price $1,010.00" (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD), "Get it free by Wednesday, Jan 6" to 84601; Core i7-14700, 32 GB, 1 TB at $2,482.00 by Dec 16. The Pro Tower has "three PCIe slots" | first read; $10 over the row's $1,000 high | 16:23 |
@@ -446,9 +446,9 @@ written on it.
     CAE's YLR-500-WC (no price; not ranked, §3) and an ended YLR-400-SM-EOS (§4).
   - Laser Resale's "Fiber Lasers" category, all 26 listings ("Show All"): none is a 400–500 W single-mode laser.
     The ranked Laser Resale units are filed under other categories and came from `site:laserresale.com` searches.
-- Fourth pass, parts (16:44–16:54): the PicoScope page with its currency set to US Dollar; TrustedParts.com for C4,
+- Fourth pass, parts (16:44–16:55): the PicoScope page with its currency set to US Dollar; TrustedParts.com for C4,
   C5, S5, S6 and MON1; the HQ camera at Micro Center, Adafruit, PiShop.us, SparkFun and CanaKit; two Brennan tees on
-  motion.com (G3b); 7 Bing searches.
+  motion.com (G3b); Edmund's search for 38-990, US and UK (L8); 8 Bing searches.
 - 4 LabX searches. Page 1 of each had no 400–500 W single-mode fiber laser. Of the 174 results for "fiber laser", I
   read the 22 in its "Lasers / Laser Systems" category on the third pass: none above 200 W.
 - OCO Industrial, Aucto, Equipt, Surplus Record, Machinio, Artisan, Bid on Equipment, GovDeals, AllSurplus, Laser
