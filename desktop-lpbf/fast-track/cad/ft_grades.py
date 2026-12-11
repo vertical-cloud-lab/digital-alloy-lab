@@ -87,11 +87,15 @@ for sub, c in counts.items():
     out.append(f"| {sub} | {c['A']} | {c['B']} | {c['C']} | {c['D']} | {c['M']} | {sum(c.values())} |")
 out.append(f"| **all** | {tot['A']} | {tot['B']} | **{tot['C']}** | **{tot['D']}** | {tot['M']} | {sum(tot.values())} |")
 out += ["", "## The C and D rows", "",
-        "\"What would raise it\" quotes the file where it says (measure on arrival, a drawing to get); otherwise the general "
-        "answer is the maker's drawing or CAD (to B or A), or measuring the part when it arrives.", "",
+        "\"What would raise it\" quotes the file where it names a drawing or CAD to get; otherwise the general answer is "
+        "the maker's drawing or CAD (to B or A). Parts to measure when they arrive are not listed here but in one list, "
+        "the fast-track README's [measure on arrival](../../README.md#310a-measure-on-arrival-364) (#364).", "",
         "| Subsystem | Part | Grade | Why (the file's source and notes, trimmed) | What would raise it |", "|---|---|---|---|---|"]
 for r in rows:
-    out.append(f"| {r['sub']} | {r['part']} | {r['grade']} | {r['why']} | {r['raise_'] or 'the maker drawing or CAD, or measuring it on arrival'} |")
+    ra = r["raise_"]
+    if ra and re.search(r"arriv", ra, re.I):            # #364: the measuring is in the README's list, not here
+        ra = "measuring it (README's list)"
+    out.append(f"| {r['sub']} | {r['part']} | {r['grade']} | {r['why']} | {ra or 'the maker drawing or CAD'} |")
 out += ["", "Each file's own \"still D\" section says what would lift those: "
         "[gas-vacuum](../vendor/gas-vacuum/FIDELITY.md#still-d-and-what-would-lift-each), "
         "[motion-powder](../vendor/motion-powder/FIDELITY.md#what-is-still-d-and-why).", ""]
