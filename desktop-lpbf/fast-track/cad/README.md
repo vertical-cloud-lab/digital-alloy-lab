@@ -217,7 +217,7 @@ The checks on the real parts (`out/checks.md`, [`out/ef-checks.md`](out/ef-check
   On the T3 block the exhaust collector's port stubs sit inside the exhaust lines' SS-810-6-6 reducing unions, so the
   unions come off the stubs before the block rises (the full run of 2026-12-11 counted 49 contacts from the first step
   with them on; `ft_checks.py swaps` re-runs the bed swap and the tube removal with them off: 0 with the holder off).
-- **Tube removal:** each half-shell of the beam tube's centre section slides clear of its own width plus 5 mm. In
+- **Tube removal:** each half-shell of the beam tube's center section slides clear of its own width plus 5 mm. In
   FT-1 the −x half (47.6 mm wide) slides 54 mm before it meets the camera port ring (MK-19b); the +x half and both
   of FT-1V's slide the full 60 mm.
 - **g4b and g4 on these parts:** see [g4b and g4](#g4b-and-g4-bracing-the-portals-round-3-not-the-default). Their

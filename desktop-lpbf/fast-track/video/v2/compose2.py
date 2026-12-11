@@ -168,8 +168,10 @@ def panel(ov):
     ad = ov.get("adding")
     if ad:
         verb, items = ad
-        d.text((x0, y), verb.upper(), font=font(13, True), fill=ACCENT)
-        y += 22
+        for ln in wrap(d, verb.upper(), font(13, True), bw)[:3]:   # v2.1: a fade's reason can run long
+            d.text((x0, y), ln, font=font(13, True), fill=ACCENT)
+            y += 18
+        y += 4
         for (name, pid) in items[:3]:
             for ln in wrap(d, name, font(15), bw)[:2]:
                 d.text((x0, y), ln, font=font(15), fill=INK)

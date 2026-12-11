@@ -24,6 +24,7 @@ collision test (../engine.py, ../plan.py, ../collide.py) are reused unchanged:
 from __future__ import annotations
 
 import collections
+import contextlib
 import csv
 import datetime as dt
 import hashlib
@@ -58,6 +59,9 @@ FADES = S.SCRATCH / f"v2-fades-{os.getpid()}.json"
 STAGGER = 0.30                       # s between the starts of parts coming in together
 BUDGET = float(os.environ.get("FT_V2_BUDGET", "0") or 0)  # s of path planning a chapter; past it, groups fade in (0: none)
 FADE_STAGGER = 0.10                  # fades in place follow each other this closely (they move nothing)
+BIG_CARRY = {1: (400.0, 1500.0)}     # chapter: a group longer than this (mm) is carried at this speed (mm/s).
+                                     # v2.1: planned forward, S1's T-slot frame goes in as one group, and at
+                                     # 3 m/s it fills the picture from frame to frame (video_qa: cuts)
 SWAP = False                         # re-ordering blocked groups: too slow on this model (O(n^2) re-plans)
 E.HAND_V, E.HAND_A = 3000.0, 12000.0  # parts carried in at 3 m/s (a time-lapse of the assembly; v2: 1.5, round 1: 0.8)
 LAYER = 0.030
@@ -978,6 +982,22 @@ class Story:
                 return None, f"held in by {b}" if removal else f"blocked by {b}"
             return None, str(e)[:240]
 
+    @contextlib.contextmanager
+    def _carry(self, g):
+        """Carry a group slower if it is longer than its chapter's BIG_CARRY length (the hand speed is read when a path
+        is made)."""
+        big, old = BIG_CARRY.get(self.num), E.HAND_V
+        if big:
+            tl = self.tl
+            ext = (np.max([tl.actors[k].V.max(0) for k in g], axis=0)
+                   - np.min([tl.actors[k].V.min(0) for k in g], axis=0))
+            if float(ext.max()) > big[0]:
+                E.HAND_V = big[1]
+        try:
+            yield
+        finally:
+            E.HAND_V = old
+
     def _footprint(self, g, gap=1.0):
         """The group's box in place, as columns: its x-y extent widened by `gap`, and every height (z unbounded), so two
         parts moving straight down together are apart only if their columns are."""
@@ -1061,10 +1081,12 @@ class Story:
             if way is None:
                 end = self._fade(g, why=why, out=removal)
             elif removal:
-                Pm = tl.remove(g, way=[tuple(w) for w in way[::-1]], verb=verb, label=lab, seat_v=seat_v)
+                with self._carry(g):
+                    Pm = tl.remove(g, way=[tuple(w) for w in way[::-1]], verb=verb, label=lab, seat_v=seat_v)
                 end = t0 + Pm.T
             else:
-                Pm = tl.insert(g, way=way, verb=verb, label=lab, seat_v=seat_v)
+                with self._carry(g):
+                    Pm = tl.insert(g, way=way, verb=verb, label=lab, seat_v=seat_v)
                 end = t0 + Pm.T
             moving.append((end, slo, shi, vert, way is None, flo, fhi))
             t_end = max(t_end, end)
@@ -1721,10 +1743,12 @@ class Story:
             elif how == "stuck" or way is None:
                 end = self._fade(g, why=self._why.get(g[0], "no straight path out"), out=removal)
             elif removal:
-                Pm = tl.remove(g, way=[tuple(w_) for w_ in way[::-1]], verb=vb, label=lab, seat_v=seat_v)
+                with self._carry(g):
+                    Pm = tl.remove(g, way=[tuple(w_) for w_ in way[::-1]], verb=vb, label=lab, seat_v=seat_v)
                 end = t0 + Pm.T
             else:
-                Pm = tl.insert(g, way=way, verb=vb, label=lab, seat_v=seat_v)
+                with self._carry(g):
+                    Pm = tl.insert(g, way=way, verb=vb, label=lab, seat_v=seat_v)
                 end = t0 + Pm.T
             moving.append((end, slo, shi, vert, False, flo, fhi))
             t_end = max(t_end, end)
@@ -1947,7 +1971,8 @@ def stage_chapter(num, key):
         tl.wait(MIN_SHOT - (tl.t - t_shot))
     tl.shot(CAMS[STAGE_CAM[key]])
     tl.caption(f"{key}: parts go in", "each along a path checked every 2 mm against what is already there")
-    s.speed("assembly time-lapse: parts carried at 3 m/s, set down at 90 mm/s")
+    s.speed("assembly time-lapse: parts carried at 3 m/s" + (f" (longer than {BIG_CARRY[s.num][0]:.0f} mm: "
+            f"{BIG_CARRY[s.num][1] / 1000:.1f} m/s)" if s.num in BIG_CARRY else "") + ", set down at 90 mm/s")
     s.build_up()
     tl.overlay("adding", None)
     return s

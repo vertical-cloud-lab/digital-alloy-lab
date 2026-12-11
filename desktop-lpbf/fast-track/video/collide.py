@@ -248,8 +248,11 @@ def _contained(ga, ta, gb, tb):
 
 def depth(ga, ta, gb, tb, need=DEPTH_MM):
     """Translational penetration depth of mesh a (shrunk TOUCH_MM, at translation ta) into mesh b (at tb): 0 if apart,
-    <= need if a translation of `need` frees it, else the refined smallest freeing translation (DEEP past 100 mm).
-    The shrunk mesh is a closed one where only one of the two is: an open mesh has no inside to shrink towards."""
+    <= need if a translation of `need` frees it, else the smallest freeing translation, refined along every direction that
+    frees it at the first ladder step that frees any (DEEP past 100 mm). Refining only the first four found could miss
+    the straight way out: wood screws 1 mm above their seat in the bench top read 20.9 mm deep (along a diagonal), against
+    16.1 mm seated. The shrunk mesh is a closed one where only one of the two is: an open mesh has no inside to shrink
+    towards."""
     if not ga.closed() and gb.closed():
         return depth(gb, tb, ga, ta, need)
     fcl = _fcl()
@@ -275,7 +278,7 @@ def depth(ga, ta, gb, tb, need=DEPTH_MM):
         for i in order:
             if not hit(np.asarray(ta) + step * _DIRS[i]):
                 free.append(i)
-                if step <= need or len(free) >= 4:
+                if step <= need:
                     break
         if free:
             if step <= need:
