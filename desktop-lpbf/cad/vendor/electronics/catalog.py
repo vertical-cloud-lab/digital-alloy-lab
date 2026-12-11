@@ -155,8 +155,43 @@ SPEC = {
                     carrier=(69.6, 85.85, 3.23), board_at=(7.3, -42.9),
                     pi_edge=((2.28, 18.22, 15.3), (21.75, 36.25, 18.2), (39.75, 54.25, 18.0)),
                     hats=(("mcc128", ()), ("mcc134", (0,))), clip=(24.9, 31.25, 95.67)),
-    "opto16": dict(pn="eletechsup 24DIA16_R, 16-channel opto input, RS485 Modbus, in its DIN case", case=(70.0, 88.0, 47.0),
-                   terms=((-38.0, 10, 5.0), (38.0, 10, 5.0))),
+    # eletechsup 24DIA16_R on a Phoenix UM 72 carrier (um72.py, fit/um72.py). Phoenix: profile 2906225 86.8 wide, its
+    # grooves 71.9 apart at the bottom, lips 68.5 apart, walls' tops 37.5 off the panel on NS 35/7.5, the board groove
+    # 3.7 and the second 12.3 below the top, the floor 15.4 below it; side element 2959353 5 thick, 89.6 long, its top
+    # 39.0 off the panel, its outline traced off the drawing (fit/um72.py: IoU, deviation); the order key 2959256:
+    # profile = board - 3.5, module = profile + 3 per element. The board: eletechsup's 68 x 72 (72 across, in the
+    # grooves, drawn 71.6 to fit the 71.9). 2EDGK plug 15.1 x 8.4 (+8.8 tower) at 5.08, screw 5.35 below its top,
+    # contact 11.2 from its screw face; 2EDGVC header 8.2 x 12.1, 5.08 n + 1.4 (makers' drawings). The photos show
+    # 4 + 8 ways edge to edge on one edge between the side elements, which are 60.5 apart where 12 ways take 60.96
+    # (63.8 with the 2EDGVC's end walls): drawn 5.08 n long, centered, the elements notched 0.23 for them; the blocks'
+    # places along the edges and the components est. from the photos, +-3.
+    "opto16": dict(pn="eletechsup 24DIA16_R, 16-channel NPN opto input, RS485 Modbus RTU, on a Phoenix UM 72 carrier",
+                   length=70.5, sefe_t=5.0, sefe_overlap=2.0,
+                   # the side element's outline (y, z), traced off 2959353 at 3.48 px/mm (+-0.5)
+                   sefe_profile=[(-43.7, 5.7), (-21.0, 5.7), (-21.0, 2.0), (-17.6, 2.0), (-17.6, 7.5), (17.6, 7.5),
+                                 (17.6, 5.0), (21.7, 5.0), (40.0, 15.4), (44.8, 20.4), (44.8, 29.8), (37.9, 39.0),
+                                 (35.4, 39.0), (35.4, 35.7), (5.2, 35.7), (5.2, 37.6), (-5.0, 37.6), (-5.0, 35.7),
+                                 (-35.4, 35.7), (-35.4, 39.0), (-38.0, 39.0), (-44.8, 30.0), (-44.8, 20.4),
+                                 (-40.5, 16.8), (-40.5, 10.4), (-43.7, 8.9)],
+                   # the profile's half outline (y >= 0, z) off 2906225 at 2.92 px/mm (+-0.5): floor, slotted
+                   # underside, the wall with its screw-channel bulge and its top hook
+                   profile_half=[(0.0, 15.2), (40.5, 15.2), (40.5, 20.0), (43.4, 21.5), (43.4, 27.0), (37.6, 27.6),
+                                 (37.6, 35.4), (39.4, 36.4), (38.6, 37.5), (34.25, 37.5), (34.25, 22.1), (0.0, 22.1)],
+                   profile_ztop=37.5, profile_z0=15.2, lip_gap=68.5, groove_w=71.9, grooves=(3.7, 12.3),
+                   tslots=(-34.3, -0.6, 32.5), screw_yz=(40.3, 24.0), screw_head=(6.1, 1.2),
+                   board=(68.0, 71.6, 1.6), vc_header=(8.2, 12.1), plug=(15.1, 8.4), hdr_y=34.0, hdr_extra=0.0,
+                   wire_from_screw_face=11.2, screw_below_top=5.35,
+                   # (port, ways, x of the header's start, side): the 4-way (VIN, GND, A+, B-) and an 8-way edge to
+                   # edge on the -y edge, the other 8-way at the DIP switch's end of the +y edge
+                   blocks=(("power_rs485", 4, 4.77, -1), ("inputs_x00_x07", 8, 25.09, -1),
+                           ("inputs_x08_x15", 8, 25.09, 1)),
+                   # (x, y, w, l, h, kind) on the board's top, est. from eletechsup's photos (+-3)
+                   parts=((13.0, 12.0, 16.0, 16.0, 4.0, "module"), (21.5, 24.0, 5.0, 7.6, 8.5, "header"),
+                          (11.0, -6.0, 6.3, 6.3, 11.0, "cap"), (18.0, -14.0, 6.3, 6.3, 11.0, "cap"),
+                          (26.0, 0.0, 7.0, 7.0, 4.5, "inductor"), (60.0, 15.0, 9.5, 16.5, 4.8, "dip"),
+                          (40.0, 21.0, 26.0, 4.5, 2.2, "optos"), (45.0, -21.0, 38.0, 4.5, 2.2, "optos"),
+                          (40.0, 6.0, 10.0, 6.0, 1.6, "ic"), (52.0, -4.0, 10.0, 6.0, 1.6, "ic")),
+                   carrier_color="#3d9a4b", term_color="#55c06a"),
     # Weidmüller MICROOPTO MOS 5VTTL/24VDC 0,1A (8937920000): 6.1 wide, 88.1 across the rail, 90.3 above its top
     # (97.8 above the panel), data sheet p. 5 (Maßbild). The stepped profile is traced off that drawing at 6.86 px/mm,
     # its two dimensioned extents agreeing within 0.1 %; (y across the rail from its center, z from the panel)

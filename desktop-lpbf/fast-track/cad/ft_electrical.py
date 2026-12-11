@@ -40,6 +40,7 @@ from vendor.electronics import fan as FAN  # noqa: E402
 from vendor.electronics import geom as G  # noqa: E402
 from vendor.electronics import panel_devices as PD  # noqa: E402
 from vendor.electronics import supplies as SUP  # noqa: E402
+from vendor.electronics import um72 as UM72  # noqa: E402
 
 V = cq.Vector
 IN = 25.4
@@ -351,7 +352,7 @@ def cabinet(out, c, door_open_deg=0.0):
     if c["pi"]:
         B += [(DIN.relay_module(8), "Pi output relays (8 x PLC-RSC-24DC/21)", "C3"),
               (DIN.mos_ttl(8), "Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000)", "C3"),
-              (COMP.din_board("opto16"), "16-channel opto input board", "C3"),
+              (UM72.opto16(), "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier", "C3"),
               (COMP.pi_node(), "Pi node: Raspberry Pi 5, MCC 134, MCC 128", "C2"),
               (COMP.din_board("rs485"), "USB-RS485 adapter", "C3")]
     if B:
@@ -1084,7 +1085,7 @@ def _library():
         ("rail", "DN-R35S1 DIN rail, 150 mm", lambda: DIN.din_rail(150.0), "B", "B"),
         ("duct", "Panduit G1X2LG6 duct, 150 mm", lambda: DIN.wire_duct(150.0), "B", "B"),
         ("pi", "Pi 5 + MCC 134 + MCC 128 on a Winford plate", lambda: COMP.pi_node(), "B/C", "B/C"),
-        ("opto16", "eletechsup 24DIA16", lambda: COMP.din_board("opto16"), "C", "C"),
+        ("opto16", "eletechsup 24DIA16_R on a Phoenix UM 72 carrier", lambda: UM72.opto16(), "B", "B"),
         ("rs485", "Waveshare USB TO RS485 on a carrier", lambda: COMP.din_board("rs485"), "B", "B"),
         ("solo", "AutomationDirect SOLO SL4848-VR-D", lambda: PD.din_1_16_controller(key="solo"), "A", "B"),
         ("cn708", "DwyerOmega CN708", lambda: PD.din_1_16_controller(key="cn708"), "B", "B"),

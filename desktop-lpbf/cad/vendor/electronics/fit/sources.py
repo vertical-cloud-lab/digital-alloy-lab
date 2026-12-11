@@ -43,6 +43,43 @@ SOURCES = {
                                 "3000vdc-photoelectronic-iso.json", sha256=None,
                             gives="the maker's text: 70*88*47 with the DIN carrier, 68*72*25 the board only, 130 g / 68 g; "
                                   "six 1050 x 1050 photos"),
+    # ---- the eletechsup board's carrier: Phoenix UM 72 (distributors' copies of Phoenix's data sheets) ----
+    "um72_sefe_r": dict(file="UM72-SEFE-R_2959353.pdf", bytes=258913,
+                        url="https://pf.unikeyic.com/datasheet/46/82/8e29/46828e29582f3af12a56691e309ace60.pdf",
+                        sha256="991dbbd55d8db4bb9db530fdf93f69373a54e06c91b082db010dbed692b2d7f2",
+                        gives="UM 72-SEFE-R (2959353), side element with foot: its outline (page 2, 408 x 223 px), 89.6 "
+                              "long, 39 / 44 / 46.5 off the panel on NS 35/7.5 / NS 32 / NS 35/15, 5 thick"),
+    "um72_profile": dict(file="PHE1_2906225_Datasheet_en_1.pdf", bytes=85027,
+                         url="https://uk.misumi-ec.com/pdf/vona/el/PHE1/PHE1_2906225_Datasheet_en_1.pdf",
+                         sha256="c2ab8e42a8cd68e58a281a05ffdec94ec12cd48de4ccca8a9b23aec487994d2c",
+                         gives="UM 72-PROFIL (2906225): section on a foot (page 3, 408 x 229 px): 86.8, 71.9, 68.5; 3.7, "
+                               "8.6, 9, 6.4; 37.5 / 42.5 / 45 off the panel"),
+    "um72_fe": dict(file="UM72-FE_2959382.pdf", bytes=70599, url="https://cdn.eicom.ru/media/PDF/4660743.pdf",
+                    sha256="78afb113f7b138987e76c02f05af81c804f923e5b6318e40c6457fc510dc215b",
+                    gives="UM 72-FE (2959382), the foot with the profile: 86.8, 72, 68.7; 3.7, 8.6, 3.1"),
+    "um72_order_key": dict(file="UM72_2959256.pdf", bytes=84256,
+                           url="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/931/2959256.pdf",
+                           sha256="0eefd294952516a3b231771378ddba2daf6fd7bb3b482e52c91a8d76c2cd6de6",
+                           gives="UM 72 order key: profile = board - 3.5; module = profile + 3 per side element"),
+    "edg_plug": dict(file="2EDGK-5.08_HanElectricity.pdf", bytes=705665,
+                     url="https://atta.szlcsc.com/upload/public/pdf/source/20250429/6626F10C7F9D820CA9293D0F76DC1AE7.pdf",
+                     sha256="0444d68bdfb715b25ffbfb1bbdf4c1af47faf68baf84d2fa26d27c8d132359b3",
+                     gives="2EDGK-5.08 plug: 5.08 n x 15.10 x 17.20 (the 8.40 body and the contact tower), M2.5 screws"),
+    "edg_vc_header": dict(file="2EDGVC-5.08_Degson.pdf", bytes=118547,
+                          url="https://www.rcscomponents.kiev.ua/datasheets/2edgvc-508-datasheet.pdf",
+                          sha256="8f1678a135dd0b10cc115d344fab7fa84472042359e8e7e353f0ad6ccb9825ad",
+                          gives="2EDGVC-5.08 vertical header: 5.08 n + 1.4 x 8.2 x 12.1, pins 3.75 from its face"),
+    # eletechsup's photos (cited, never committed): "16 Channels NPN Input, with Rail Box" and "Only Board"
+    "eletechsup_photo_rail": dict(file="24DIA16_rail_box.jpg", bytes=100199,
+                                  url="https://cdn.shopify.com/s/files/1/0707/8622/0189/files/"
+                                      "10_84ccfe2f-d575-42e4-a74a-21a12216baa8.jpg?v=1740749641",
+                                  sha256="a38f5a57545d7f75f73267f0985997e86e2ef03c98c105386e46627ddcde2a0e",
+                                  gives="1050 x 1050: the board on the UM 72 carrier, the 4 + 8 way edge, the side element"),
+    "eletechsup_photo_board": dict(file="24DIA16_board.jpg", bytes=126713,
+                                   url="https://cdn.shopify.com/s/files/1/0707/8622/0189/files/"
+                                       "10_bafbdb42-ce13-4c87-b75e-d3b4b11ad6cf.jpg?v=1740749642",
+                                   sha256="cf757ee223eb326dede52fe0e77c82b9a1b55e2a398c7a24fb521f422170d9b4",
+                                   gives="1050 x 1050: the board alone, its three blocks and components"),
     # ---- Zaber PS14S-48V37 ----
     "zaber_photo": dict(file="PS14S-48V37_1x1.jpg", bytes=112908,
                         url="https://www.zaber.com/fs/accessories/PS14S-48V37/PS14S-48V37_1x1.jpg",
