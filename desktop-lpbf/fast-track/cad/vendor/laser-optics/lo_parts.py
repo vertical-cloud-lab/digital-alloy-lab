@@ -671,7 +671,7 @@ def collimator_adapter():
     toward -z; local x along the stack's s (away from the head), y along v. The boss runs the sleeve's full length (no
     undercut under it), and the slit runs from the bore out through the boss, stopping 2 mm short of the flange; the
     clamp screw crosses it along y (Ø4.5 in the -y half, tapped M4 in the +y half). fab/parts.py's mk22_adapter() is the
-    same piece but still has the 56 mm flange and the 44 mm square (#363: for the integration pass)."""
+    same piece (#364: 84 x 84 x 8, from 3-1/2 in. square bar)."""
     C, A = COLL, ADAPTER
     fw, ft, fr = A["flange"]
     fl = cq.Workplane("XY").box(fw, fw, ft).edges("|Z").fillet(fr).val().translate(V(0, 0, -ft / 2))
@@ -679,7 +679,8 @@ def collimator_adapter():
     boss = _box(19.0, 29.0, -6.0, 6.0, -36.0, -8.0)
     a = _fuse([fl, sl, boss])
     a = a.cut(_cyl(C["d1"] / 2 + 0.05, (0, 0, -37.0), (0, 0, 1), 34.0))                    # bore, 3 mm lip at the plate
-    a = a.cut(_cyl(C["win_d"] / 2 + 3.0, (0, 0, -1.0), (0, 0, 1), 2.0))                     # beam hole in the lip
+    a = a.cut(_cyl(C["win_d"] / 2 + 3.0, (0, 0, -4.0), (0, 0, 1), 5.0))                     # beam hole through the lip
+    # (#364: it started at z -1, 2 mm short of the bore, so 2 mm of the lip stayed across the beam; fab's piece is through)
     a = a.cut(_box(13.0, 30.0, -0.75, 0.75, -37.0, -10.0))                                  # slit, bore to boss
     a = a.cut(_cyl(1.65, (24.0, -7.0, -22.0), (0, 1, 0), 14.0))                             # clamp screw: M4 tap
     a = a.cut(_cyl(2.25, (24.0, -7.0, -22.0), (0, 1, 0), 6.3))                              # drill, -y half 4.5

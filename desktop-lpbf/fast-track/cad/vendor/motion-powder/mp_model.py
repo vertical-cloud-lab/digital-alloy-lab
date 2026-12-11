@@ -808,6 +808,10 @@ def _bed(R, c):
     which = "cube" if c["cube"] else "box"
     rod = _piece("mk06", {"d40": "MK-06" + ("a" if which == "box" else "b"), "t3": "MK-06c", "d25": "MK-06d"}[bed],
                  which, bed).solid
+    if bed == "t3":
+        # #364: fab draws the T3's rod with its dimple at 0 deg; MK-25's set screw comes in from the front (-y, 270 deg),
+        # so turned 270 deg its notches sit under the plate's five lead grooves (unturned they were 270 deg off)
+        rod = rod.rotate(V(0, 0, 0), V(0, 0, 1), 270.0)
     rp = R.find("Piston rod")
     if rp is not None:
         rb = rp.shape.BoundingBox()

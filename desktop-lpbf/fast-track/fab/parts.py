@@ -1030,6 +1030,7 @@ def rod_length(L):
 # dimple angles in the rod's frame (dimple_a: where the plate's set screw is). The Ø40's rod is in the plate's frame
 # (#363: MK-04's set screw, so the dimple, at 90 deg; the notches under the grooves at 270/30/150, as mp_model swaps it
 # in unturned); the T3's and Ø25's keep the dimple at 0 deg.
+ROD_NOTCH_BELOW = 3.0   # the notches start this far below the socket mouth (#364; was 1.0)
 ROD_BED = {"d40": dict(notch_a=(270.0, 30.0, 150.0), dimple_a=MK04_SCREW_A, wires=6),
            "t3": dict(notch_a=tuple(sorted(round((math.degrees(math.atan2(T3["c"][1] + b, a)) - 270.0) % 360.0, 1)
                                            for a, b in tuple(T3["hp_heaters"]) + (T3["hp_tc"],))), dimple_a=0.0,
@@ -1060,7 +1061,9 @@ def mk06(which, bed="d40"):
     gw, gd = P["lead_groove"]
     da = rb["dimple_a"]
     rel = "/".join("%g" % ((a - da) % 360.0) for a in rb["notch_a"])     # each notch from the dimple, as indexed
-    z0, z1 = ln - P["socket"] - 1.0, ln - P["socket"] + gd        # at the socket mouth, under the plate's lead grooves
+    # #364: from 3 mm below the socket mouth (was 1): each cartridge's open end sits 0.5 mm above the plate's underside
+    # and its leads leave downward, hanging 2.6 mm below it (mp_leads), so they cross the wall there, not in the groove
+    z0, z1 = ln - P["socket"] - ROD_NOTCH_BELOW, ln - P["socket"] + gd   # at the socket mouth, under the lead grooves
     # #363: through the wall across the notch's whole width (the bore's wall at x = gw/2 lies sqrt(ri^2 - (gw/2)^2) off
     # the axis: 4.19 for the 7.0 notch; -ri + 0.3 reached it only for |x| < 1.8)
     y_in = math.sqrt(ri ** 2 - (gw / 2) ** 2) - 0.3
@@ -1112,6 +1115,8 @@ def mk06(which, bed="d40"):
                            "; the dimple moves to 90 deg with MK-04's set screw (at 0 deg the 30 deg notch's edge "
                            "passed 0.25 mm under it), so the notches are %s deg from it and stay under the grooves at "
                            "270/30/150 in the plate's frame" % rel if bed == "d40" else "")]
+        pc.changes += ["#364: the notches start %.0f mm below the socket mouth (were 1), so %.1f tall: each cartridge's leads leave its open end downward and hang 2.6 mm below the plate's underside (mp_leads), under the groove" % (
+            ROD_NOTCH_BELOW, z1 - z0)]
         if web < 0:
             pc.notes += ["NOT RESOLVED (#363): %d notches %.0f wide on a Ø%.1f tube overlap (each spans %.0f deg; the "
                          "closest are %.0f deg apart), so together they open a %.0f deg window %.1f tall at the socket "
