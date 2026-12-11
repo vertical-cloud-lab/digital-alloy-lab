@@ -44,10 +44,13 @@ LAST_CTX: dict = {}                # the last upgrade()'s numbers (cable bends, 
 # in the back wall at this x, z (world; ft_model cuts and draws the gland here)
 M8_GLAND_XZ = (-125.4, 40.0)       # a 2-hole insert: the cordset 2.4 mm to its left, the vibration motor's cable right
 R_FIXED = 25.0                     # the M8 cordset's bends (>= 5 x 4.5 mm)
-# FT-1V: the cordset and the motor cable share the cube's KF-25 electrical feedthrough at x -88 with the well block's
-# heater and TC leads (ft_model ends those at x -85, Ø6): the two cables enter its face at these (dx, dz) from its
-# center, clear of the leads and of each other, all within 8.3 mm of the center
+# FT-1V: the cordset and the motor cable share the cube's KF-25 electrical feedthrough 1 (Accu-Glass 9C-K25, x -88)
+# with the well block's TC lead (mp_leads; the 8 heater wires go to feedthrough 2, x +32): 4 + 2 + 2 of its 9 pins. The
+# two cables reach the plate's bore at these (dx, dz) from its center, and run on, square to the plug for the last
+# 10 mm, to its vacuum-side plug's face (mp_leads.cube_plugs: 40 mm on, in the KF-25 port's bore) at CUBE_PLUG_AT,
+# inside its Ø15.2 beside the TC lead (+4.0, +3.0): edges at r 5.6 and 5.5, 3.6 mm and more apart
 CUBE_FT_OFFSETS = dict(m8=(-6.0, 0.0), motor=(-3.0, -6.0))
+CUBE_PLUG_AT = dict(m8=(-3.0, 1.5), motor=(0.5, -4.0))
 # the vibration motor's cable: Kabeltronik PURtronic Highflex 2 x 0.14 mm2 (212021400), Ø3.0 PUR over TPE-E cores,
 # bend radius 6 x OD fixed and 10 x OD moving, -20 to +80 C moving (Kabeltronik's data sheet via Conrad 486521, read
 # 2026-12-10). 0.14 mm2 at 128 ohm/km: the motor's 450 mA drops 0.07 V over 0.6 m and back
@@ -99,6 +102,10 @@ JOINTS = [
     ("heater: leads", "Piston rod", "leads down the rod's bore"),
     ("heaters: leads", "Potted lead plug", "leads into the potted plug"),
     ("heater: leads", "Potted lead plug", "leads into the potted plug"),
+    ("Plate thermocouple's lead", "Plate thermocouple", "the lead leaves the probe's end"),
+    ("Plate thermocouple's lead", "Heater plate", "lead in the plate's TC groove"),
+    ("Plate thermocouple's lead", "Piston rod", "lead into and down the rod's bore"),
+    ("Plate thermocouple's lead", "Potted lead plug", "lead into the potted plug"),
     ("Gland O-rings", "Rod gland plate", "seals in their grooves"),
     ("Gland O-rings", "Piston rod", "rod seals on the rod"),
     ("Gland O-rings", "Saginaw", "face seal squeezed against the floor"),
@@ -254,8 +261,11 @@ def _stages(R, c):
         yc = P["deck_c"][1]
         fx, fy, fz = -88.0, yc + P["cube_in"] / 2 - 4, L["cube_c"] - 60
         fx += CUBE_FT_OFFSETS["m8"][0]
-        # up, then straight for the feedthrough on the back plate, the last 8 mm square to it
-        pts = [start, V(start.x, start.y, fz), V(fx, fy - 8.0, fz), V(fx, fy, fz)]
+        # up, then straight for the feedthrough on the back plate, the last 8 mm square to it, and on into its plug
+        import mp_leads as ML
+        px, py, pz_ = ML.cube_plugs(c)[0]
+        qx, qz = px + CUBE_PLUG_AT["m8"][0], pz_ + CUBE_PLUG_AT["m8"][1]
+        pts = [start, V(start.x, start.y, fz), V(fx, fy - 8.0, fz), V(fx, fy, fz), V(qx, py - 10.0, qz), V(qx, py, qz)]
     cab, rmin, length = Z.cable(pts, d, R_FIXED)
     c["m8_cable"] = dict(rmin=rmin, length=length, need=5 * d)
     R.swap("Recoater M8 data and power cable", cab, f"real plug and bends: least bend radius {rmin:.1f} mm "
@@ -475,7 +485,11 @@ def motor_loop(hx, c, yr, z0):
         yc = P["deck_c"][1]
         fx, fy, fz = -88.0, yc + P["cube_in"] / 2 - 4, L["cube_c"] - 60
         fx, fz = fx + CUBE_FT_OFFSETS["motor"][0], fz + CUBE_FT_OFFSETS["motor"][1]
-        tgt = [V(x_f, yl, fz), V(x_f, fy - 60.0, fz), V(fx, fy - 15.0, fz), V(fx, fy, fz)]
+        import mp_leads as ML                    # #363 integration: the end runs on into feedthrough 1's plug
+        px, py, pz_ = ML.cube_plugs(c)[0]
+        qx, qz = px + CUBE_PLUG_AT["motor"][0], pz_ + CUBE_PLUG_AT["motor"][1]
+        tgt = [V(x_f, yl, fz), V(x_f, fy - 60.0, fz), V(fx, fy - 15.0, fz), V(fx, fy, fz), V(qx, py - 10.0, qz),
+               V(qx, py, qz)]
     if t0.z - z_up < 2 * Rs:                     # too little drop for two fixed bends: the upper leg at the tabs' z
         z_up = t0.z
         Rl = (z_up - z_low) / 2
@@ -548,19 +562,151 @@ def _heaters(R, c, start, pid_note, block_c, lead_out, plate=None, routed=False)
         elif plate is None:
             leads.append(l_)
         else:
-            sx, sy, zg, z_rod = plate
-            pts = [V(*open_) + V(0, 0, -0.6), V(open_[0], open_[1], zg), V(sx, sy, zg), V(sx, sy, z_rod)]
-            if (V(open_[0], open_[1], 0) - V(sx, sy, 0)).Length < 1.0:       # the heater on the rod's axis (Ø25)
-                pts = [V(*open_) + V(0, 0, -0.6), V(sx, sy, z_rod)]
-            sh_, _, _ = Z.cable(pts, 2.6, 2.0)
-            leads.append(sh_)
+            exits.append(tuple(open_))
     R.swap(start, _comp(sheaths), f"{pid_note}: Ø6 x 20 sheaths", name=p.name)
     if routed:
         return exits
+    if plate is not None:                            # #363 integration: two leads a cartridge, at their sizes
+        tcp = R.find("Plate thermocouple")
+        tco = None
+        if tcp is not None:
+            tb = tcp.shape.BoundingBox()
+            tco = ((tb.xmin + tb.xmax) / 2, (tb.ymin + tb.ymax) / 2, tb.zmin)
+        sol, tc_sol, rep = _plate_leads(c, exits, plate, tco)
+        c.setdefault("plate_leads", {})[c["bed"]] = rep
+        R.add(f"{p.name.split(',')[0]}: leads (KT-CP0013: 2 each, Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), "
+              f"along the grooves and down the rod to the potted plug", _comp(sol), "#d9c9a3", "H1", p.sub, p.group,
+              why="the cartridges' own leads at child 8's photo-fit sizes, side by side in the plate's lead grooves")
+        if tc_sol is not None:
+            R.add("Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)", tc_sol,
+                  c["M"].C["mon"], "MON6", "monitoring", "piston", why="the plate TC's lead, as the block TC's")
+        return exits
     R.add(f"{p.name.split(',')[0]}: leads (2 x Ø1.3 PTFE each, 215 mm)", _comp(leads), "#d9c9a3", "H1", p.sub, p.group,
-          why="the cartridges' own leads; block heaters' run on in the lead bundle, plate heaters' in the grooves and "
-              "down the rod")
+          why="the cartridges' own leads; block heaters' run on in the lead bundle")
     return exits
+
+
+# the plate heaters' leads (#363 integration, child 8's hand-off 3): each KT-CP0013's two leads leave its open end side
+# by side, LAT off the groove's center line (sleeves 3.5 apart in the 7.0 groove, 0.21 from each wall), turn toward the
+# rod at CREASE (the sleeve's own radius and a little: a sharp bend, against 6 x D), run along the groove, in through
+# the rod's wall and turn down its bore (DOWN_R) to the potted plug's top. In the bore the leads lie round a ring in the
+# order they arrive (so the runs along the grooves don't cross), GAP between neighbors. The plate TC's lead (TT-K-24,
+# flat 2.36 x 1.42) goes the same way from its probe's end (the probe's transition is not drawn: not chosen, H3).
+PLATE_LEAD = dict(lat=1.75, crease=1.6, down_r=3.0, gap=0.1, tc_lead=(2.36, 1.42))
+
+
+def _plate_leads(c, opens, plate, tc=None):
+    """The leads of the plate cartridges whose open ends are `opens` (x, y, z: the end's center, leads leaving down),
+    and of the plate TC whose probe ends at `tc`, to the rod's plug. plate = (rod axis x, y, groove z, plug top z).
+    Returns (heater lead solids, the TC lead's solid or None, report)."""
+    import mp_leads as ML
+    import numpy as np
+    P = c["P"]
+    sx, sy, _, z_rod = plate
+    ri = P["rod_od"] / 2 - P["rod_wall"]
+    K = ML.KT
+    q = PLATE_LEAD
+    leads = []                                   # (name, start, arrival angle, radius in the bore, kind, reach)
+    for k, o in enumerate(opens):
+        H = np.array(o, float)
+        d = np.array([sx - H[0], sy - H[1], 0.0])
+        L = float(np.linalg.norm(d))
+        u = d / L if L > 1.0 else np.array([1.0, 0.0, 0.0])        # toward the rod's axis (Ø25: on it)
+        v = np.array([-u[1], u[0], 0.0])
+        for j in (1.0, -1.0):
+            S = H + j * q["lat"] * v
+            # the sleeve reaches the bore if the lead's run to it is shorter than the sleeve
+            r_in = K["sleeve_d"] / 2 if L - 1.2 < K["sleeve_l"] else K["braid_d"] / 2
+            leads.append((f"heater {k} lead {int(j > 0)}", S, math.atan2(S[1] - sy, S[0] - sx), r_in, "heater", L,
+                          u, j * q["lat"] * v))
+    if tc is not None:
+        H = np.array(tc, float)
+        L = float(np.hypot(sx - H[0], sy - H[1]))
+        leads.append(("TC", H, math.atan2(H[1] - sy, H[0] - sx), q["tc_lead"][0] / 2, "tc", L, None, None))
+    # the places in the bore: a ring, each lead at its arrival angle, pushed apart until neighbors clear by GAP (so the
+    # runs along the grooves don't cross); over the bore already (Ø25), straight down beside each other
+    spots = {}
+    ring = [i for i, it in enumerate(leads) if it[5] > ri - 0.79]
+    trim = False
+    if ring:
+        ring.sort(key=lambda i: leads[i][2])
+
+        def needs(rr):
+            rho_ = ri - max(rr[i] for i in ring) - q["gap"]
+            return rho_, [2 * math.asin(min(1.0, (rr[a] + rr[b] + q["gap"]) / (2 * rho_)))
+                          for a, b in zip(ring, ring[1:] + ring[:1])]
+        rr = {i: leads[i][3] for i in ring}
+        rho, need = needs(rr)
+        if len(ring) > 1 and sum(need) > 2 * math.pi:      # T3: 8 sleeves don't go round the Ø10.9 bore, so the
+            trim = True                                   # sleeves are cut back where the leads reach the rod
+            rr = {i: (K["braid_d"] / 2 if leads[i][4] == "heater" else leads[i][3]) for i in ring}
+            rho, need = needs(rr)
+        rep_w = (f"the {len(ring)} leads don't fit round the bore at r {rho:.2f}"
+                 if len(ring) > 1 and sum(need) > 2 * math.pi else None)
+        ang = [leads[i][2] for i in ring]
+        ang = [ang[0] + (a_ - ang[0]) % (2 * math.pi) for a_ in ang]     # unwrapped, in order
+        for _ in range(20000 if len(ring) > 1 else 0):                   # push neighbors apart, in order
+            worst = 0.0
+            for k in range(len(ring)):
+                k2 = (k + 1) % len(ring)
+                gap = ang[k2] - ang[k] + (2 * math.pi if k2 == 0 else 0.0)
+                if gap < need[k] + 1e-4:
+                    dlt = (need[k] + 2e-4 - gap) / 2
+                    ang[k] -= dlt
+                    ang[k2] += dlt
+                    worst = max(worst, need[k] - gap)
+            if worst <= 0.0:
+                break
+        for i, a_ in zip(ring, ang):
+            spots[i] = np.array([sx + rho * math.cos(a_), sy + rho * math.sin(a_), 0.0])
+    else:
+        rep_w = None
+    for i, it in enumerate(leads):
+        if i not in spots:                       # over the bore: the heater's leads as they leave it, the TC inward
+            S = it[1]
+            g = np.array([S[0], S[1], 0.0])
+            if it[4] == "tc" and it[5] + it[3] > ri - q["gap"]:
+                g[:2] = np.array([sx, sy]) + (S[:2] - np.array([sx, sy])) * (ri - it[3] - q["gap"]) / it[5]
+            spots[i] = g
+    sol, tc_sol, rep = [], None, dict(leads=[], warnings=[])
+    if rep_w:
+        rep["warnings"].append(rep_w)
+    for i, (name, S, _, r_in, kind, L, u, lat) in enumerate(leads):
+        g = spots[i]
+        s_w = None
+        if i in ring and trim and kind == "heater":   # T3: side by side along the groove to the rod, the sleeve
+            zh = S[2] - q["crease"]                   # cut there, then in to its place in the bore
+            r_w = P["rod_od"] / 2 + K["sleeve_d"] / 2 + 0.5
+            W = np.array([sx, sy, zh]) - u * r_w + lat
+            pts = [tuple(S), (S[0], S[1], zh), tuple(W), (g[0], g[1], zh), (g[0], g[1], z_rod)]
+            Pth = ML._bent(pts, [q["crease"], 2.0, q["down_r"]], 0.5)
+            s_w = float(ML._arc(Pth)[int(np.argmin(np.linalg.norm(Pth - W, axis=1)))]) - 1.0
+        elif i in ring:                           # out of the end, along the groove, in through the rod's wall, down
+            zh = S[2] - q["crease"]
+            pts = [tuple(S), (S[0], S[1], zh), (g[0], g[1], zh), (g[0], g[1], z_rod)]
+            Pth = ML._bent(pts, [q["crease"], q["down_r"]], 0.5)
+        elif np.hypot(g[0] - S[0], g[1] - S[1]) > 0.05:     # over the rod's bore already (Ø25): down, eased in
+            pts = [tuple(S), (S[0], S[1], S[2] - 2.0), (g[0], g[1], S[2] - 14.0), (g[0], g[1], z_rod)]
+            Pth = ML._bent(pts, [20.0, 20.0], 0.5)
+        else:                                     # straight down
+            Pth = ML._resample(np.array([S, (g[0], g[1], z_rod)]), 0.5)
+        length = float(ML._arc(Pth)[-1])
+        if kind == "heater":
+            s_sl = K["sleeve_l"] if s_w is None else min(K["sleeve_l"], s_w)   # T3: cut back at the rod
+            sol += [ML._sweep(ML._cut(Pth, 0.0, s_sl), K["sleeve_d"]),
+                    ML._sweep(ML._cut(Pth, s_sl, length), K["braid_d"])]
+            spare = K["lead"] - K["pin"] - length
+            if spare < 0:
+                rep["warnings"].append(f"{name}: needs {length:.0f} mm of its {K['lead'] - K['pin']:.1f}")
+        else:
+            tc_sol = ML._sweep(Pth, ("slot",) + q["tc_lead"])
+            spare = None
+        rep["leads"].append(dict(lead=name, mm=round(length, 1), spare_mm=None if spare is None else round(spare, 1),
+                                 in_bore=[round(float(g[0]), 2), round(float(g[1]), 2)], r_in_bore=round(r_in, 2),
+                                 r_min=round(ML._min_radius(ML._resample(Pth, 0.5)), 2)))
+    rep["crease"] = q["crease"]
+    rep["sleeves_cut_at_rod"] = trim
+    return [s for s in sol if s is not None], tc_sol, rep
 
 
 def _standoffs(R, c, start, fn, pid):
@@ -596,11 +742,12 @@ def _leads(R, c, exits):
     if os.environ.get("FT_LEADS_DUMP"):                    # the inputs, for mp_leads' own quick tests
         import pickle
         keep = dict(cube=c["cube"], bed=c["bed"], state=c["state"], L={k: c["L"][k] for k in ("deck_top", "cube_c") if k in c["L"]},
-                    P={k: c["P"][k] for k in ("deck_c", "cube_in") if k in c["P"]})
+                    P={k: c["P"][k] for k in ("deck_c", "cube_in", "cube_plate_t") if k in c["P"]})
         with open(os.path.join(os.environ["FT_LEADS_DUMP"], f"{c['state']}_{c['bed']}_{c.get('piston')}.pkl"), "wb") as f:
             pickle.dump((keep, list(exits or []), tc_start, boxes), f)
     out, rep = ML.build(c, list(exits or []), tc_start, boxes)
-    to = "the cube's feedthrough" if c["cube"] else "the back-wall gland"
+    to = "the cube's feedthrough 2" if c["cube"] else "the back-wall gland"
+    to_tc = "the cube's feedthrough 1" if c["cube"] else to
     if out["ext"]:
         R.add(f"Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to "
               f"their splices", _comp(out["leads"]), "#d9c9a3", "H1", "cassette",
@@ -612,7 +759,7 @@ def _leads(R, c, exits):
         R.drop("Well-block heater and TC leads", "no block heaters in this state: the TC's own lead goes to the gland")
     if out["tc"]:
         R.add(f"Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead "
-              f"to {to}", _comp(out["tc"]), c["M"].C["mon"], "MON6", "cassette",
+              f"to {to_tc}", _comp(out["tc"]), c["M"].C["mon"], "MON6", "cassette",
               why="the probe beyond its hole: JMTSS drawing")
     R.add("Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck",
           _comp(out["clip"]), c["M"].C["ss"], "H3", "cassette", why="strain relief where the bundle turns to " + to)

@@ -286,9 +286,10 @@ P["win_t3"]["collar_ir"] = 40.0              # box: the lens collar's floor ring
                                              # tube's center (fab: Ø88 reached past the lens bore; the beam needs r 27 there)
 P["win_t3"]["screws"] = (55.0, 8, (1.6, 3.0, 1.5), "M3")   # box: 8 x M3 flat heads at r 55 (fab: an M4's countersink
                                              # broke the Ø120 rim); (r, n, countersink cone r0, r1, h, size)
-P["lead_x"] = -95.0      # box states: the well block's heater and TC leads run along x -95 to their M16 gland in
-                         # the back wall, outside the X-LSM150B carriage bracket's sweep (hx +/- 20 over its whole
-                         # travel, -70 to 82.5, so homing at either end clears them); the cube keeps x -85
+P["lead_x"] = -95.0      # box states: the well block's heater and TC leads run along x -95 to their M20 gland in
+                         # the back wall (ft_electrical's HUMMEL HSK-K, 6-13 mm, which replaces the "IP68 cable
+                         # glands M16" drawn below), outside the X-LSM150B carriage bracket's sweep (hx +/- 20 over its
+                         # whole travel, -70 to 82.5, so homing at either end clears them); the cube keeps x -85
 P["cam_xy_t3"] = (-95.0, -50.0)              # box camera port: out past the Ø120 window ring (22.5 mm clear)
 N_FS = 1.4496                                # fused silica at 1070 nm
 P["focus_shift_box"] = (P["win_t3"]["window"][1] + P["win_t3"]["slide"][1]) * (1 - 1 / N_FS)   # 1.86 mm (5 + 1.0 mm)

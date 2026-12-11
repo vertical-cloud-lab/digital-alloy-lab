@@ -113,10 +113,10 @@ def main(dest):
     shots.append(((a, b), (-60.0, 70.0, -15.0), 330.0, 30.0, 150, (-120.0, 360.0),
                   ("Before: ft_model's Ø6 tube (grade D)", "After: 8 leads, 8 splices, the block TC, the loop clamp (B / C)"),
                   "FT-1, Ø40 bed: the well block's heater and thermocouple leads, from the cartridges to the back wall's M20 gland"))
-    # 2. FT-1V: the bundle climbs over the vibration motor's cable to the cube's feedthrough
+    # 2. FT-1V: the bundle climbs over the vibration motor's cable to the cube's feedthroughs (TC: 1, heaters: 2)
     a, b = _parts("FT-1V", None, False, box), _parts("FT-1V", None, True, box)
     shots.append(((a, b), (-70.0, 100.0, 20.0), 300.0, 25.0, 120, (-120.0, 360.0),
-                  ("Before: the tube", "After: the wires, 7.6 mm over the motor cable, to feedthrough 1"),
+                  ("Before: the tube", "After: the wires, 9.0 mm over the motor cable: the TC to feedthrough 1, the heaters to 2"),
                   "FT-1V: the well block's leads in the cube"))
     # 3. the front knee brace's counterbores
     a, b = _brace(True), _brace(False)
