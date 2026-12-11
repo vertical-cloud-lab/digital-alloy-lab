@@ -4604,21 +4604,9 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "volume_mm3": 139.8,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
      "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
      "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
      "volume_mm3": 143.0,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [maker CAD]",
-     "b": "K2 heater contactor (CN708 limit) [aux block]",
-     "volume_mm3": 139.8,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -5450,21 +5438,9 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "volume_mm3": 139.8,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
      "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
      "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
      "volume_mm3": 143.0,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [maker CAD]",
-     "b": "K2 heater contactor (CN708 limit) [aux block]",
-     "volume_mm3": 139.8,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -6539,21 +6515,9 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
-     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-     "volume_mm3": 139.8,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
      "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
      "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
      "volume_mm3": 143.0,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "K2 heater contactor (CN708 limit) [maker CAD]",
-     "b": "K2 heater contactor (CN708 limit) [aux block]",
-     "volume_mm3": 139.8,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -8079,7 +8043,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 69
+    "seconds": 72
    },
    "bends": [
     {
@@ -10780,7 +10744,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 61
+    "seconds": 64
    },
    "bends": [
     {
@@ -12153,7 +12117,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 64
+    "seconds": 72
    },
    "bends": [
     {
