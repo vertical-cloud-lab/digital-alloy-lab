@@ -95,7 +95,9 @@ P = dict(
     spreader_x=26.0,             # its parked position (x of its -x face): right of the plate, so MON2's light from -x is clear
     rod_od=12.7, rod_wall=0.89,  # 1/2 in. thin-wall 304 tube: rod, thermal break and wire duct (this model)
     socket=8.0,                  # rod socket depth in the heater plate
-    lead_groove=(3.0, 2.5),      # lead grooves in the plate's underside, heater/TC hole -> socket (width, depth)
+    lead_groove=(7.0, 3.5),      # lead grooves in the plate's underside, heater/TC hole -> socket (width, depth); #364:
+                                 # was 3.0 x 2.5: a KT-CP0013's two leads, Ø3.08 sleeves over their first 41 mm (child 8's
+                                 # photo fit), lie side by side in it (2 x 3.08 + 0.84 wide, 3.08 + 0.42 deep)
     plug_l=15.0,                 # potted plug (vacuum epoxy) in the rod's lower end (this model)
     rope=3.0,                    # fiberglass rope wiper groove (study), square
     pz_top=5.0, pz_bot=-15.0,    # plate travel: +5 lifted for removal, -15 at the end of a 15 mm build (20 mm)
