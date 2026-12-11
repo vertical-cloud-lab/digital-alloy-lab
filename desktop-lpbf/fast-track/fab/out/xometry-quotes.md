@@ -308,6 +308,25 @@ drawing's callouts in the manifest: thread count, tolerance band and how many fe
 roughness and its number of faces, and finish. **All 73 cards match** (the
 `xometry_settings_check` column of the CSV).
 
+The manifest's thread counts, read off the drawings, were also checked against the fab plan's own
+count of tapped holes ([`hours.csv`](hours.csv)). They agree on 69 pieces. The other 4 differ as
+expected: three have threads the plan counts as lathe work rather than tapped holes (MK-20a's
+lathe-tapped M6, MK-20c's two single-point C-mount threads and MK-22a's SM1 thread), and MK-22b's
+one tapped M4 is from PR 364's revision, whose own `hours.csv` also gives 1.
+
+The tightest tolerance bands got a second, scripted check too. It parsed each piece's tolerance
+callouts in [`pieces.json`](pieces.json) (the text the drawings print) and compared the tightest
+band with the one entered. All 19 differences are one of three kinds, none an error:
+
+- **A callout within 2% of a Xometry option, entered as that option.** For example ±0.05 mm went
+  in as ±.002″ (±0.0508 mm), and a 0.05 mm squareness zone as ±.001″. The exact callout is in
+  the note.
+- **PEEK's 2.00 ± 0.05 mm thickness** (MK-27b and MK-27d), which the drawings give as the sheet's,
+  as bought, not machined. It is in the note, and the cards keep PEEK's standard ±.010″.
+- **The Macor standoffs' matched length** (four alike within 0.01 mm), which wasn't priced.
+
+The same check on roughness found the smallest Ra in each piece's callouts entered on all 73.
+
 ## What Xometry read from the drawings, and DFM
 
 Xometry pairs each drawing with its model by file name and reads material, finish, threads and
@@ -448,6 +467,10 @@ piece's own arrival date at its FT-1 quantity, counted from a Dec 14 order (abov
 ## For the next run
 
 - **Macor:** MK-03s and MK-24s need a ceramics shop or stay in house.
+- **MK-24:** its instant price ($261–495) is a CNC price for a bore the plan cuts by wire EDM
+  (112.20 × 51.20 +0.03/0, R5 corners, 40 deep, walls square within 0.02). The note says so, and
+  Xometry has no wire EDM option, so confirm with Xometry that the bore is quoted as drawn before
+  counting on the saving against the plan's outside EDM.
 - **Exact geometry:** re-quote the flat study's simplified pieces (MK-05, MK-09c, MK-15c, MK-26 and
   MK-29b) from `fab/parts.py` before ordering them machined, and give MK-20c a STEP with its wedge
   faces.
