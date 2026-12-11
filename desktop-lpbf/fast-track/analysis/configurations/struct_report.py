@@ -526,9 +526,146 @@ def fnum(x, n=1):
     return "–" if x is None else f"{x:.{n}f}"
 
 
+def _v(res, cfg, metric):
+    for r in res["records"]:
+        if r["config"] == cfg and r["metric"] == metric:
+            return r["value"]
+    return None
+
+
+def notes_text(cases, res):
+    """The prose part of README.md; numbers are read from the results so that the text and the tables agree."""
+    oks = [c for c in cases.values() if c.get("status") == "ok"]
+    meta_ = res["meta"]
+    v = lambda c, m: _v(res, c, m)  # noqa: E731
+    L = ["# Structure: gantry and head mount, by configuration (CalculiX 2.21)", "",
+         "Part of the configuration comparison of PR 294 (2026-12-11). Scripts: "
+         "[`struct_cfg.py`](../../../configurations/struct_cfg.py) runs the cases, "
+         "[`struct_report.py`](../../../configurations/struct_report.py) writes this folder and `plots/struct-*.png`, and "
+         "[`columns_struct.py`](../../../configurations/columns_struct.py) picks the columns of `configurations.csv`.", "",
+         "## What was run", "",
+         f"- **Model:** `cad/ft_model.py` of the working tree (commit {meta_.get('model_commit')}), state FT-1, gantry "
+         f"`{meta_.get('gantry_default')}` (g3), with PR 364's gusset fix on MK-09 as drawn (the two gussets over the input stack are "
+         "trapezoids that stop above it). The wrapper reuses `analysis/fea/ft_joints.py` and `ft_struct.py` unchanged: every frame "
+         "member, the brace pivots and the two halves of the head mount are meshed on their own with gmsh (10-node tetrahedra, C3D10, "
+         "largest element h, smallest 1.5 mm), and each bolted joint is a rigid patch on each side joined by three translational and "
+         "three rotational springs. The \"bonded\" cases fuse every member into one mesh.",
+         "- **Braces:** since #350 the model draws the side diagonals and back knee braces cut square between 80/20 14014 pivots, "
+         "40 to 60 mm short of the posts. `fix_braces` runs each such brace on along its center line into the member (54 to 68 mm), "
+         "as ft_joints did before; its end joints take the brace stiffness.",
+         "- **Head:** the hurrySCAN (5.8 kg) and the LINOS f = 254 mm lens (1.34 kg), 7.14 kg, as one rigid body with its rotary "
+         "inertia on both support plates (as ft_joints). The collimator, fiber and cables are not in it; the laser rows add them "
+         "as a point mass at the collimator's center.",
+         "- **Jobs on each mesh:** a modal job (6 modes) and a static job with unit forces and moments on the head body (its 6 x 6 "
+         "compliance at the center of mass) and one gravity step (frame weight plus the head). Any load on the head is then a "
+         "product with that matrix: a fiber's pull at the collimator boot's end (z 572 mm, the collimator's axis is vertical) and "
+         "the weight of a mass at the collimator's center (z 488 mm). The spot shift is the horizontal motion of the focus 297 mm "
+         "under the lens, because the collimator rides on the head and the whole beam path moves with it.",
+         "- **Mount options:** `asdrawn` (machined MK-09 with the fix), `fullgussets` (three full triangles, MK-09 before PR 364), "
+         "`nogussets` (a bound), `flat` (flat/README.md's stock thicknesses: flange plate and top flange 1/2 in., gussets 3/8 in., "
+         "far-side plate 3/8 in., brackets from bought 1-1/2 x 1 x 3/16 in. angle, the plate's outer face 0.7 mm further -x), and "
+         "`split` (the flat mount's pieces meshed apart and joined at the T-nut slots by springs of their own class).",
+         "- **Frames:** g3 as drawn, and g4b (g3 plus a low front diagonal and a back portal diagonal, struct.md's recommendation).",
+         f"- **Solver:** CalculiX 2.21, SPOOLES, one core. {len(oks)} cases finished; meshes of "
+         f"{', '.join(f'{h:g}' for h in meta_.get('hmax_mm', []))} mm.", "",
+         "## Configurations", "",
+         "| Id | What it is |", "|---|---|"]
+    for k_, (_, t) in CONFIGS.items():
+        L.append(f"| `{k_}` | {t} |")
+    L += ["| `FT-0`, `FT-1-d40`, `FT-1T3`, `FT-1V` | carry FT-1's g3 gantry and the machined MK-09 (cad/README.md: g3 is the default in "
+          "FT-0, FT-1 and FT-1V), so they repeat `FT-1-machined`'s records. FT-1V has no g4b record: g4b's back diagonal runs through its cube |",
+          "| `PR266` | a different frame; no record here |",
+          "| laser ids (`L1` ... `L1v9`) | the machined mount with the laser's head-load class from `lasers.csv` (below) |", "",
+          "## Joint stiffness classes", "",
+          "Per joint, as in struct.md round 3 (2026-11-28) and `ft_joints.SWEEP`; the single-bracket range was estimated there from "
+          "Huth's bolt-flexibility formula for one 80/20 corner bracket with two M6 screws.", "",
+          "| Case | Rotation, kN m/rad | Translation, kN/mm | Feet | Used for |", "|---|---:|---:|---|---|",
+          "| soft | 1 | 10 | fixed | low end of the single-bracket range |",
+          "| mid | 3 | 20 | fixed | the headline (struct.md treats it as realistic for g3 as drawn) |",
+          "| stiff end | 10 | 50 | fixed | high end of the range |",
+          "| rigid | rigid springs | rigid springs | fixed | the joint model's stiff end |",
+          "| bonded | one fused mesh | | fixed | upper bound |",
+          "| g4b br_thick | 3 (brace ends 100) | 20 (brace ends 100) | on 12-15 mm plates, 100 kN m/rad and 100 kN/mm | struct.md's 61.6 Hz case |",
+          "| T-nut slot (split mount) | 1 / 3 / 10 / 100 / rigid | 10 / 20 / 50 / 100 / rigid | as the frame case | the flat mount's own joints |", "",
+          "## Head-load classes of the lasers", "",
+          "| Class | Mass at the collimator, kg | Fiber pull, N | Basis |", "|---|---:|---:|---|"]
+    for c_, (m_, p_, t) in LOAD_CLASS.items():
+        L.append(f"| {c_} | {m_:g} | {p_:g} | {t} |")
+    L += ["", "The mode-1 frequency of a laser row is read between the modal runs at 0, 0.5, 1 and 2 kg; its spot shift from the "
+          "fiber is the simulated compliance (worst direction) times the assumed pull, so it is an estimate.", ""]
+    # headline and verdicts
+    f_mid, f_bond, f_soft, f_rig = v("FT-1-machined", "gantry_f1"), v("FT-1-machined", "gantry_f1_bonded"), v("FT-1-machined", "gantry_f1_joints_soft"), v("FT-1-machined", "gantry_f1_joints_rigid")
+    f_g4b, f_flat, f_flat_g4b = v("FT-1-machined", "gantry_f1_g4b"), v("FT-1-flat", "gantry_f1"), v("FT-1-flat", "gantry_f1_g4b")
+    L += ["## Findings", ""]
+    if f_mid:
+        L.append(f"- **g3 as drawn, machined MK-09:** mode 1 is {f_mid:.1f} Hz with bolted joints of middle stiffness"
+                 + (f", {f_soft:.1f} Hz at the soft end" if f_soft else "") + (f", {f_rig:.1f} Hz with rigid springs" if f_rig else "")
+                 + (f" and {f_bond:.1f} Hz bonded" if f_bond else "") + ". The repo's round 3 (struct-joints.json, the model before PR 364) "
+                 "had 48.8 Hz (middle), 43.9 (soft), 64.6 (rigid) and 61.9 Hz bonded: "
+                 + (lambda d: f"the largest difference here is {d:.2f} Hz, so the gusset fix and the pivoted braces leave mode 1 where it was."
+                    if d < 1 else f"the largest difference here is {d:.2f} Hz.")(
+                     max(abs(a - b) for a, b in ((f_mid, 48.76), (f_soft, 43.92), (f_rig, 64.61), (f_bond, 61.91)) if a))
+                 + " " + (mode_text(ok(cases, key("g3", "asdrawn", 12, "mid"))["modal"]["modes"][0]).capitalize() + "." if ok(cases, key("g3", "asdrawn", 12, "mid")) else ""))
+    if f_g4b:
+        L.append(f"- **g4b with stiff brace ends and thick foot plates:** {f_g4b:.1f} Hz (repo: 61.6 Hz), the only frame here over the 60 Hz minimum"
+                 + ("." if f_g4b >= 60 else ", which is now under the 60 Hz minimum."))
+    if f_flat and f_mid:
+        L.append(f"- **Flat-cut MK-09:** {f_flat:.1f} Hz on g3 bolted ({f_flat - f_mid:+.1f} Hz against machined)"
+                 + (f" and {f_flat_g4b:.1f} Hz on g4b ({f_flat_g4b - f_g4b:+.1f} Hz)" if f_flat_g4b and f_g4b else "") + ".")
+    for cid in ("FT-1-machined", "FT-1-flat"):
+        gf = v(cid, "gantry_f1_gusset_fix_minus_full_gussets")
+        if gf is not None:
+            L.append(f"- **Gusset fix ({cid}):** mode 1 with PR 364's trapezoid gussets less with three full triangles: {gf:+.2f} Hz (g3 bolted).")
+    sg, sp = v("FT-1-machined", "lens_sag_gravity"), v("FT-1-machined", "spot_shift_gravity")
+    pw = v("FT-1-machined", "spot_shift_per_N_fiber_worst")
+    if sg:
+        L.append(f"- **Gravity (g3 bolted, machined):** the lens drops {sg:.1f} µm and the focus moves {sp:.1f} µm sideways; both are fixed offsets "
+                 "that focusing and the scan calibration remove.")
+    if pw:
+        L.append(f"- **Fiber pull:** {pw:.2f} µm of spot shift per newton in the worst direction (g3 bolted, machined): about "
+                 + ", ".join(f"{pw * p_:.1f} µm for the {c_} class ({p_:g} N)" for c_, (_, p_, _) in LOAD_CLASS.items()) + ".")
+    # mesh check
+    ser = res.get("convergence_series", {})
+    L += ["", "## Mesh check", ""]
+    rows = ser.get("g3 as drawn, bolted joints (middle)", [])
+    if len(rows) >= 2:
+        r12 = next((r_ for r_ in rows if r_["h"] == 12), None)
+        fine = rows[-1]
+        coarse = rows[0]
+        L.append(f"g3 as drawn with bolted joints (middle) was run at h = {', '.join(f'{r_['h']:g}' for r_ in rows)} mm "
+                 f"({', '.join(str(r_['nodes']) for r_ in rows)} nodes). The tables below list each step.")
+        if r12 and fine["h"] < 12:
+            d1 = (fine["f1"] - r12["f1"]) / r12["f1"] * 100
+            ds = ((fine["spot_gravity_um"] - r12["spot_gravity_um"]) / r12["spot_gravity_um"] * 100) if fine.get("spot_gravity_um") and r12.get("spot_gravity_um") else None
+            dp = ((fine["pull_across_max"] - r12["pull_across_max"]) / r12["pull_across_max"] * 100) if fine.get("pull_across_max") and r12.get("pull_across_max") else None
+            verdict = "settled" if abs(d1) < 2 and (ds is None or abs(ds) < 5) else "not settled"
+            L.append(f"**Verdict: {verdict}.** From the 12 mm mesh used for every number to h = {fine['h']:g} mm, mode 1 moves {d1:+.2f} %"
+                     + (f", the spot shift under gravity {ds:+.1f} %" if ds is not None else "")
+                     + (f" and the spot shift per newton of fiber pull {dp:+.1f} %" if dp is not None else "") + "."
+                     + (" The 12 mm numbers are good to the stated precision; the joint stiffness, not the mesh, sets the uncertainty." if verdict == "settled" else ""))
+        else:
+            L.append("Only meshes coarser than 12 mm have finished so far; no verdict yet.")
+        L.append(f"(From {coarse['h']:g} to 12 mm, mode 1 moved {((r12['f1'] - coarse['f1']) / coarse['f1'] * 100):+.2f} %.)" if r12 and coarse is not r12 else "")
+    else:
+        L.append("Not finished at the time of writing: the h 16 and h 9 mm runs of g3 bolted (middle) are queued (`struct_cfg.py run conv_a`).")
+    L += ["", "The flat, gusset and laser cases use the same 12 mm mesh; the check is run on the machined g3 model only. "
+          "gmsh does not give the same mesh twice: two meshes of the same 12 mm model had 97,742 and 97,834 nodes, and mode 1 agreed to 0.01 Hz.", "",
+          "## Limits", "",
+          "- Joint stiffness is the largest uncertainty: mode 1 spans the soft-to-rigid range above, far more than the mesh or the mount. "
+          "Only a tap test on the built frame (struct.md 4c) fixes it.",
+          "- The head is a rigid body; the scan head's own housing and mirror mounts do not deform. Spot shift is a rigid-body result of the head's motion.",
+          "- The collimator masses for the medium and heavy classes and every fiber pull are estimates; the cable's own stiffness and "
+          "damping are not modeled.",
+          "- The feet are fixed unless a case says otherwise; the bench under them is rigid.",
+          "- The flat mount is modeled as one bonded piece unless it is the `split` model, which brackets the T-nut-slot joints between "
+          "1 kN m/rad and rigid.",
+          "- Gravity offsets are static and removed by focusing and calibration; only the fiber pull and the modes act during a build.",
+          "- No damping, no forced response: the 60 Hz minimum is the repo's criterion, not a computed spot vibration.", ""]
+    return "\n".join(L)
+
+
 def write_readme(cases, res):
-    notes = (HERE / "struct_notes.md")
-    head = notes.read_text() if notes.exists() else "# Structure (CalculiX): gantry and head mount, by configuration\n"
+    head = notes_text(cases, res)
     L = [head.rstrip(), "", "## Tables (written by `struct_report.py` from the finished cases)", ""]
     h0 = 12
     L += ["### Modes 1 / 2 / 3 and the head under gravity, 12 mm mesh", "",

@@ -74,6 +74,15 @@
   },
   {
    "config": "FT-1-machined",
+   "metric": "spot_shift_per_N_fiber_worst",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (the worse of the two directions across the beam axis)"
+  },
+  {
+   "config": "FT-1-machined",
    "metric": "spot_shift_per_N_fiber_across_x",
    "value": 0.712,
    "unit": "um/N",
@@ -107,6 +116,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_joints_rigid",
+   "value": 64.53,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f2_joints_rigid",
+   "value": 105.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f3_joints_rigid",
+   "value": 174.75,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_joints_soft",
+   "value": 43.67,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f2_joints_soft",
+   "value": 60.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f3_joints_soft",
+   "value": 112.2,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
   },
   {
    "config": "FT-1-machined-round3",
@@ -209,6 +272,15 @@
   },
   {
    "config": "FT-0",
+   "metric": "spot_shift_per_N_fiber_worst",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (the worse of the two directions across the beam axis)"
+  },
+  {
+   "config": "FT-0",
    "metric": "spot_shift_per_N_fiber_across_x",
    "value": 0.712,
    "unit": "um/N",
@@ -242,6 +314,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1_joints_rigid",
+   "value": 64.53,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f2_joints_rigid",
+   "value": 105.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f3_joints_rigid",
+   "value": 174.75,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1_joints_soft",
+   "value": 43.67,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f2_joints_soft",
+   "value": 60.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f3_joints_soft",
+   "value": 112.2,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
   },
   {
    "config": "FT-1-d40",
@@ -317,6 +443,15 @@
   },
   {
    "config": "FT-1-d40",
+   "metric": "spot_shift_per_N_fiber_worst",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (the worse of the two directions across the beam axis)"
+  },
+  {
+   "config": "FT-1-d40",
    "metric": "spot_shift_per_N_fiber_across_x",
    "value": 0.712,
    "unit": "um/N",
@@ -350,6 +485,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_joints_rigid",
+   "value": 64.53,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f2_joints_rigid",
+   "value": 105.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f3_joints_rigid",
+   "value": 174.75,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_joints_soft",
+   "value": 43.67,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f2_joints_soft",
+   "value": 60.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f3_joints_soft",
+   "value": 112.2,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
   },
   {
    "config": "FT-1T3",
@@ -425,6 +614,15 @@
   },
   {
    "config": "FT-1T3",
+   "metric": "spot_shift_per_N_fiber_worst",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (the worse of the two directions across the beam axis)"
+  },
+  {
+   "config": "FT-1T3",
    "metric": "spot_shift_per_N_fiber_across_x",
    "value": 0.712,
    "unit": "um/N",
@@ -458,6 +656,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_joints_rigid",
+   "value": 64.53,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f2_joints_rigid",
+   "value": 105.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f3_joints_rigid",
+   "value": 174.75,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_joints_soft",
+   "value": 43.67,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f2_joints_soft",
+   "value": 60.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f3_joints_soft",
+   "value": 112.2,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
   },
   {
    "config": "FT-1V",
@@ -533,6 +785,15 @@
   },
   {
    "config": "FT-1V",
+   "metric": "spot_shift_per_N_fiber_worst",
+   "value": 0.712,
+   "unit": "um/N",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; force at the fiber's exit from the collimator boot; the collimator's axis is z (the worse of the two directions across the beam axis)"
+  },
+  {
+   "config": "FT-1V",
    "metric": "spot_shift_per_N_fiber_across_x",
    "value": 0.712,
    "unit": "um/N",
@@ -566,6 +827,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame as drawn, bolted joints as springs (single brackets, middle: 3 kN m/rad and 20 kN/mm per joint), feet fixed; 12 mm C3D10, 97742 nodes; case cur_g3_asdrawn_h12_mid; gravity with the vendor-true payload (10.37 kg on MK-09, FIDELITY.md) in place of 7.14 kg: the extra 3.23 kg's weight through the compliance matrix"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f1_joints_rigid",
+   "value": 64.53,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f2_joints_rigid",
+   "value": 105.01,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f3_joints_rigid",
+   "value": 174.75,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), rigid springs (the joint model's stiff end), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f1_joints_soft",
+   "value": 43.67,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f2_joints_soft",
+   "value": 60.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f3_joints_soft",
+   "value": 112.2,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
   },
   {
    "config": "L1",
@@ -2542,9 +2857,9 @@
   "hmax_mm": [
    12
   ],
-  "n_cases_ok": 1,
+  "n_cases_ok": 3,
   "failed": [],
-  "utc": "2026-12-11 19:36",
+  "utc": "2026-12-11 19:44",
   "model": "desktop-lpbf/fast-track/cad/ft_model.py of the working tree (PR 364's integration merged), state FT-1; keys starting 'old_' used the model of commit 959dc7f6",
   "head": "SCANLAB hurrySCAN 5.8 kg + LINOS f = 254 mm lens 1.34 kg = 7.14 kg, one rigid body with its rotary inertia, on both support plates (as ft_joints.py)",
   "f_min_hz": 60.0,
