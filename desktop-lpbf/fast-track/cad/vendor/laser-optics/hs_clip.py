@@ -27,15 +27,15 @@ W, H, FPS = 1280, 720, 30
 # key: (title, seconds, grade at --base, grade now, what changed, (azimuth0, swing or None, elevation))
 ITEMS = {
     "whole": ("The hurrySCAN 25 (SN 28805) with its input stack", 9.0, "housing B, stack C (scaled)",
-              "housing B, holes drawn; stack fitted (IoU 0.94 / 0.93)",
-              "input axis 30.0 above the bottom (was 43.5); stack reaches 163 mm out (was 126)", (-60.0, None, 20.0)),
+              "housing B, holes drawn; stack fitted (IoU 0.92-0.95)",
+              "input axis 30.0 above the bottom (was 43.5); stack reaches 164 mm out (was 126)", (-60.0, None, 20.0)),
     "entrance": ("The entrance face: SCANLAB's holes, the sockets and their labels", 7.0,
                  "B layout, C places", "B (2002 and 2003 sheets); labels C, +-1.5 mm",
                  "M39 x 1, 4 x M4, 2 x 4H7, 3 x M6, 2 x 6H7, 5 heads; DB-25 over DE-9 at y +29.12",
                  (180.0, 35.0, 12.0)),
     "stack": ("The input stack, with MK-22b on its port", 9.0, "C (scaled from the 140 and 180 mm faces)",
-              "fitted: block +-0.7 to 1.7 mm, plate +-2.0 to 2.8",
-              "block 83 x 83 x 86, port Ø48.8 at 110.3 out (was Ø35 at 75), 4 springs, rail; flange holes on Ø70",
+              "fitted to 3 photos, +-0.5 to 1.4 mm",
+              "block 83 x 83 x 86, port Ø48.7 at 110.4 out (was Ø35 at 75), 4 springs, rail; flange holes on Ø70",
               (-60.0, None, 25.0)),
     "bottom": ("The bottom face: the objective plate and SCANLAB's second mounting pattern", 6.0,
                "B outline, no holes", "B (the sheets)", "R65 plate 4.6 proud (the lens seats on it), 6 x M6, 4 x 6H7",
@@ -148,7 +148,7 @@ def render(out, base):
             save(img)
         pl.close()
     card(["Sources: SCANLAB's hurrySCAN 25 sheets (2002, 2003; Wayback Machine),",
-          "the seller's photos 04, 06 and 08, two of them calibrated on the drawn housing",
+          "the seller's photos 04, 06, 08 and 09, three of them calibrated on the drawn housing",
           "(fetched, sha256-checked, never committed); fits: vendor/laser-optics/recon/hs25/"], 4.0)
     mp4 = out / "hs_clip.mp4"
     ff = shutil.which("ffmpeg")
