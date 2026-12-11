@@ -1,26 +1,62 @@
 {
  "least": {
-  "pieces": 13,
-  "cheapest_mix_usd": 2681.14,
-  "bought": 10,
+  "pieces": 26,
+  "cheapest_mix_usd": 5177.81,
+  "bought": 23,
   "made": 3,
-  "all_xometry_usd": 2708.95,
-  "all_in_house_usd": 3637.0
+  "all_xometry_usd": 5205.62,
+  "all_in_house_usd": 7936.0
  },
  "standard": {
-  "pieces": 13,
-  "cheapest_mix_usd": 3046.4,
-  "bought": 7,
-  "made": 6,
-  "all_xometry_usd": 3385.54,
-  "all_in_house_usd": 3637.0
+  "pieces": 26,
+  "cheapest_mix_usd": 5996.75,
+  "bought": 19,
+  "made": 7,
+  "all_xometry_usd": 6401.52,
+  "all_in_house_usd": 7936.0
  },
  "fastest": {
-  "pieces": 13,
-  "cheapest_mix_usd": 3213.31,
+  "pieces": 26,
+  "cheapest_mix_usd": 6548.88,
+  "bought": 14,
+  "made": 12,
+  "all_xometry_usd": 7572.25,
+  "all_in_house_usd": 7936.0
+ },
+ "in_time": {
+  "pieces": 26,
+  "cheapest_mix_usd": 7443.37,
   "bought": 5,
-  "made": 8,
-  "all_xometry_usd": 3997.86,
-  "all_in_house_usd": 3637.0
+  "made": 21
+ },
+ "by_state": {
+  "S1": {
+   "pieces": 8,
+   "in_house_usd": 2500,
+   "xometry_least_usd": 1759.93,
+   "xometry_standard_usd": 2016.87,
+   "xometry_fastest_usd": 2310.38
+  },
+  "S2": {
+   "pieces": 6,
+   "in_house_usd": 1377,
+   "xometry_least_usd": 1150.74,
+   "xometry_standard_usd": 1591.79,
+   "xometry_fastest_usd": 1941.56
+  },
+  "FT-0": {
+   "pieces": 6,
+   "in_house_usd": 2111,
+   "xometry_least_usd": 1151.01,
+   "xometry_standard_usd": 1534.29,
+   "xometry_fastest_usd": 1827.48
+  },
+  "FT-1": {
+   "pieces": 6,
+   "in_house_usd": 1948,
+   "xometry_least_usd": 1143.94,
+   "xometry_standard_usd": 1258.57,
+   "xometry_fastest_usd": 1492.83
+  }
  }
 }

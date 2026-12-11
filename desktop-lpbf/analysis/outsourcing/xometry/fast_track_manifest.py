@@ -16,7 +16,7 @@ Tolerance bands map to Xometry's options by their half-width: a +a/-b size toler
 perpendicularity, parallelism or concentricity zone t is +-t/2, and the nearest of +-.004/.003/.002/.001/.0005 in. is
 picked (nothing tighter than +-.0005 in. is entered: the note and the drawing carry the exact callout).
 
-    python fast_track_manifest.py            # writes manifest.json (and /tmp/xq/step-export/*.step via parts.py)
+    python fast_track_manifest.py --export   # writes fab/out/xometry/step/*.step (via parts.py) and manifest.json
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parents[4]
 FT = REPO / "desktop-lpbf" / "fast-track"
 OUT = FT / "fab" / "out" / "xometry"
-EXPORT = pathlib.Path("/tmp/xq/step-export")
+EXPORT = OUT / "step"  # the STEP files exported from fab/parts.py for these quotes
 
 # tightest band (Xometry's option text, number of features), roughness (uin Ra), threads, finish, note
 # None for the band = Xometry's standard +-.005 in.
@@ -197,11 +197,48 @@ def step_for(pid: str) -> tuple[str, str]:
     st = FT / "flat" / "out" / "step" / f"{pid}.step"
     if pid in ("MK-10a", "MK-10b"):
         return str(EXPORT / f"{pid}-unslit.step"), "fab/parts.py (cam solid: the tube before slitting)"
+    if pid == "MK-12b":
+        return str(EXPORT / "MK-12b-bent.step"), "flat_a.mk12_bent() with the cube's numbers (one bent solid)"
     if sm.exists():
         return str(sm), "flat/out/step-machined"
     if pid in SHEET and st.exists():
         return str(st), "flat/out/step (as made, bent)"
     return str(EXPORT / f"{pid}.step"), "fab/parts.py (exported for this quote)"
+
+
+def export_steps() -> None:
+    """Write the STEP files this manifest needs from fab/parts.py: each piece's finished solid (the one its drawing
+    shows), MK-10a/b's tube before slitting (one solid; the slit halves read as two bodies), and MK-12b as one bent
+    solid (parts.py's top stops 0.09 mm short of its skirt, so its own export is two bodies; the flat study redrew MK-12
+    the same way for OSH Cut)."""
+    import cadquery as cq
+    sys.path.insert(0, str(FT / "fab"))
+    sys.path.insert(0, str(FT / "flat"))
+    import parts as PZ
+    EXPORT.mkdir(parents=True, exist_ok=True)
+    pcs = {pc.pid: pc for pc in PZ.build_all()}
+    for p in json.loads((FT / "fab" / "out" / "pieces.json").read_text())["pieces"]:
+        pid = p["pid"]
+        if p["route"] == "buy" or p["route"].startswith("hand") or pid not in C:
+            continue
+        if step_for(pid)[1].startswith("fab/parts.py (exported"):
+            cq.exporters.export(cq.Workplane().add(pcs[pid].solid), str(EXPORT / f"{pid}.step"))
+    for pid in ("MK-10a", "MK-10b"):
+        cq.exporters.export(cq.Workplane().add(pcs[pid].cam_solid), str(EXPORT / f"{pid}-unslit.step"))
+    import flat_a as FA
+    P, IN = FA.P, 25.4
+
+    def geom_cube():
+        yr, x0r, half, feet = P["rc_y"], P["rc_x0"], P["rc_travel"] / 2, FA.PT.SHIELD_FOOT_X
+        t = 0.036 * IN
+        g = dict(yr=yr, feet=feet, x0=x0r - 78.0, x1=x0r + 88.0, y0=yr - 25.0, y1=yr + 25.0,
+                 sx0=x0r - half - 22.0, sx1=x0r + half + 22.0, sy0=yr - 24.0, sy1=yr - 7.0, t=t, ri=t, ro=2 * t,
+                 z_top=P["rc_h"] + 8.0)
+        g["ys"] = g["y0"] - 1.0
+        return g
+    FA._mk12_geom = geom_cube
+    cq.exporters.export(cq.Workplane().add(FA.mk12_bent()), str(EXPORT / "MK-12b-bent.step"))
+    print("exported", len(list(EXPORT.glob("*.step"))), "STEP files to", EXPORT.relative_to(REPO))
 
 
 def build() -> list[dict]:
@@ -234,6 +271,8 @@ def build() -> list[dict]:
 
 
 if __name__ == "__main__":
+    if "--export" in sys.argv:
+        export_steps()
     recs = build()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "manifest.json").write_text(json.dumps(recs, indent=1, ensure_ascii=False))

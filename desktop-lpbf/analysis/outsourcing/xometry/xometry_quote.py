@@ -261,10 +261,19 @@ def price_box(page: Page) -> str:
 
 def pick(page: Page, trigger_id: str, option_text: str) -> str:
     trig = page.locator(f"div[id='{trigger_id}'][aria-haspopup=listbox]")
+    if not trig.count():
+        return f"NO CONTROL ({trigger_id})"
     trig.scroll_into_view_if_needed()
     trig.click()
     page.wait_for_timeout(1000)
-    page.get_by_role("option").filter(has_text=option_text).first.click()
+    hit = page.get_by_role("option").filter(has_text=option_text)
+    if not hit.count():
+        opts = page.get_by_role("option")
+        names = [opts.nth(i).inner_text().strip().split("\n")[0] for i in range(min(opts.count(), 30))]
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(800)
+        return f"NOT FOUND: {option_text} (options: {'; '.join(names)})"
+    hit.first.click()
     page.wait_for_timeout(800)
     if page.get_by_role("option").count():
         page.keyboard.press("Escape")
@@ -282,17 +291,27 @@ def set_text(page: Page, selector: str, value) -> None:
     page.wait_for_timeout(3500)
 
 
-def open_part(page: Page, part: str) -> None:
-    btns = page.get_by_role("button", name="Edit Configuration")
-    for i in range(btns.count()):
-        card = btns.nth(i).evaluate("""el => { let c = el; for (let k = 0; k < 12 && c; k++) { c = c.parentElement;
-            if (c && (c.innerText.match(/\\.step/gi) || []).length === 1) return c.innerText; } return ''; }""")
-        if part.lower() in card.lower():
-            btns.nth(i).click()
-            page.get_by_role("button", name="Save Configuration").first.wait_for(timeout=30000)
-            page.wait_for_timeout(3000)
-            return
-    raise SystemExit(f"no part card for {part}")
+def open_part(page: Page, part: str, tries: int = 3) -> None:
+    """Open a part's Edit Configuration page. After a save the quote page takes a few seconds to list its cards
+    again, so wait for them, and reload once or twice before giving up."""
+    for attempt in range(tries):
+        btns = page.get_by_role("button", name="Edit Configuration")
+        for _ in range(20):
+            if btns.count():
+                break
+            page.wait_for_timeout(1000)
+        page.wait_for_timeout(1500)
+        for i in range(btns.count()):
+            card = btns.nth(i).evaluate("""el => { let c = el; for (let k = 0; k < 12 && c; k++) { c = c.parentElement;
+                if (c && (c.innerText.match(/\\.step/gi) || []).length === 1) return c.innerText; } return ''; }""")
+            if part.lower() in card.lower() and btns.nth(i).is_visible():
+                btns.nth(i).click()
+                page.get_by_role("button", name="Save Configuration").first.wait_for(timeout=30000)
+                page.wait_for_timeout(3000)
+                return
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(10000)
+    raise RuntimeError(f"no part card for {part}")
 
 
 def configure(page: Page, part: str, a: argparse.Namespace) -> None:
@@ -524,14 +543,22 @@ def configure_part(page: Page, part: str, cfg: dict) -> dict:
     if cfg.get("rough"):
         done.append("roughness: " + pick(page, ROUGH, cfg["rough"]))
         if cfg.get("rough_n"):  # held at N locations, not the entire part
-            sw = page.locator(f"#{ROUGH_ROW} [role=switch]").first
-            if sw.get_attribute("aria-checked") == "true":
-                sw.scroll_into_view_if_needed()
-                sw.click()
+            # 32 and 63 uin come with an "Entire Part?" switch, on; off, a Locations box appears. 16 uin has no
+            # switch (it is per location from the start).
+            sw = page.locator(f"#{ROUGH_ROW} [role=switch]")
+            if sw.count() and sw.first.get_attribute("aria-checked") == "true":
+                sw.first.scroll_into_view_if_needed()
+                sw.first.click()
                 page.wait_for_timeout(3000)
-            set_text(page, f"#{ROUGH_ROW} input[id$='-entire-part-quantity']", cfg["rough_n"])
-            done.append(f"at {cfg['rough_n']} location(s)")
-    if cfg.get("threads") is not None:
+            box = page.locator(f"#{ROUGH_ROW} input[type=text], #{ROUGH_ROW} input[type=number]")
+            if box.count():
+                set_text(page, f"#{ROUGH_ROW} input[id='{box.first.get_attribute('id')}']", cfg["rough_n"])
+                done.append(f"at {cfg['rough_n']} location(s)")
+            else:
+                done.append("locations: no box")
+    if cfg.get("threads") is not None and not page.locator(f"[id='{THREADS_SW}']").count():
+        done.append("threads: no control")
+    elif cfg.get("threads") is not None:
         sw = page.locator(f"[id='{THREADS_SW}']").first
         on = sw.get_attribute("aria-checked") == "true"
         if (cfg["threads"] > 0) != on:
@@ -541,7 +568,7 @@ def configure_part(page: Page, part: str, cfg: dict) -> dict:
         if cfg["threads"] > 0:
             set_text(page, f"input[id='{THREADS_N}']", cfg["threads"])
         done.append(f"threads: {cfg['threads']}")
-    if cfg.get("notes"):
+    if cfg.get("notes") and page.locator(NOTES).count():
         set_text(page, NOTES, cfg["notes"])
         done.append("notes")
     if cfg.get("qty"):
