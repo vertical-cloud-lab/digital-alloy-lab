@@ -24,7 +24,7 @@ sys.path.insert(0, str(CAD))
 import ft_model as M  # noqa: E402
 
 OUT = HERE / "out"
-RHO = dict(al=2.70, ss=7.95, brass=8.50, rubber=1.20, sm1=1.0)   # g/cm3; sm1: Thorlabs lens tubes, about 1 g/cm3 drawn full (est.)
+RHO = dict(al=2.70, ss=7.95, brass=8.50, rubber=1.20, sm1=1.0, glass=2.20)   # g/cm3; sm1: Thorlabs lens tubes, about 1 g/cm3 drawn full (est.)
 
 # (name prefix, the mass: ("maker", kg), ("est.", kg) or a density key, owner, note)
 ITEMS = [
@@ -34,30 +34,37 @@ ITEMS = [
     ("hurrySCAN input turret", "al", "L3", "aluminum, drawn full (est.); the brass focus ring included as aluminum"),
     ("hurrySCAN 45 deg input-mirror block", "al", "L3", "aluminum, drawn full (est.)"),
     ("hurrySCAN input-mirror mount", "ss", "L3", "steel kinematic plate and screws (est.)"),
+    ("hurrySCAN input plate's rail", "al", "L3", "aluminum (est.; #363)"),
     ("hurrySCAN input plate", "al", "L3", "aluminum (est.)"),
+    ("hurrySCAN turret's lens cell", "al", "L3", "aluminum with its lens, drawn full (est.; #363)"),
+    ("hurrySCAN input mirror", "glass", "L3", "fused silica Ø38 x 6 (est.; #363)"),
     ("Collimator adapter", "al", "MK-22b", "6061, as drawn"),
     ("Collimator (IPG", "ss", "L1", "stainless, drawn full (est.; IPG gives no mass)"),
     ("Collimator strain relief", "rubber", "L1", "rubber (est.)"),
     ("Beam-tube lens collar", "al", "MK-10", "6061, as drawn"),
     ("Beam-tube interlock switch", ("maker", 0.096), "S5", "Omron D4NS datasheet p. 4: approx. 96 g (D4NS-1CF, the same body as "
                                     "the -2CF); at the envelope's place on the collar (where it goes is open)"),
-    ("Photodiode branch on the mirror block", "sm1", "MON4", "#353's: SM1 tubes, filters, lens, photodiode (est.)"),
+    ("Photodiode branch", "sm1", "MON4", "#353's: SM1 tubes, filters, lens, photodiode (est.); since #363's merge, all of "
+                                         "its parts (MK-22a plate, standoffs, fold cube, cage, detector) at this density"),
 ]
 FEA = ("SCANLAB hurrySCAN 25", "LINOS F-Theta-Ronar")            # what the FEA carries now
 
 
 def measure(state):
     parts = M.build(state)
-    rows = []
-    for pre, src, owner, note in ITEMS:
-        hit = [p for p in parts if p.name.startswith(pre)]
+    rows, taken = [], set()
+    for pre, src, owner, note in ITEMS:   # #363: every part a prefix names, each counted once (longer prefixes first)
+        hit = [p for p in parts if p.name.startswith(pre) and id(p) not in taken]
         if not hit:
             continue
+        taken.update(id(p) for p in hit)
         p = hit[0]
-        vol = p.shape.Volume() / 1000.0                                   # cm3
-        c = p.shape.Center()
+        vs = [h.shape.Volume() / 1000.0 for h in hit]                     # cm3
+        vol = sum(vs)
+        c = sum((h.shape.Center() * v for h, v in zip(hit, vs)), M.cq.Vector()) * (1.0 / vol)
         kg = src[1] if isinstance(src, tuple) else vol * RHO[src] / 1000.0
-        rows.append(dict(part=p.name, owner=owner, volume_cm3=round(vol, 1), mass_kg=round(kg, 3),
+        rows.append(dict(part=p.name if len(hit) == 1 else f"{pre} ({len(hit)} parts)", owner=owner,
+                         volume_cm3=round(vol, 1), mass_kg=round(kg, 3),
                          basis=src[0] if isinstance(src, tuple) else f"{src} {RHO[src]} g/cm3 x volume (est.)",
                          cg_mm=[round(c.x, 1), round(c.y, 1), round(c.z, 1)], note=note))
 

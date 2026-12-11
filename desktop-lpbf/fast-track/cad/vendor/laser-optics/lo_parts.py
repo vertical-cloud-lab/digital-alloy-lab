@@ -630,17 +630,18 @@ def ipg_collimator():
     return body, boot, (0.0, 0.0, zb - bl)
 
 
-ADAPTER = dict(flange=(56.0, 8.0, 4.0), sleeve=(42.0, 28.0), holes=22.0, lip=3.0)
+ADAPTER = dict(flange=(84.0, 8.0, 4.0), sleeve=(42.0, 28.0), holes=35.0, lip=3.0)   # #363: holes on the plate's Ø70
 
 
 def collimator_adapter():
-    """MK-22b, redrawn for the input plate: a 56 x 56 x 8 flange on the plate's 4 x M4 round the port (seen in photo 08;
-    a 44 mm square, est.) and a slit sleeve Ø42 x 28 bored to the collimator (Ø27.1, cut to the measured diameter) with an
+    """MK-22b, redrawn for the input plate: an 84 x 84 x 8 flange on the plate's 4 tapped holes round the port, measured
+    on a Ø70 circle on the stack's a and c axes (#363, recon/hs25/bp.py, +-0.5; was 56 x 56 on a 44 mm square, est.),
+    so it overhangs the plate's 80.6 width by about 2 mm a side, and a slit sleeve Ø42 x 28 bored to the collimator (Ø27.1, cut to the measured diameter) with an
     M4 clamp boss. Local frame as ipg_collimator(): the beam along +z, the flange's plate face on z = 0, the sleeve
     toward -z; local x along the stack's s (away from the head), y along v. The boss runs the sleeve's full length (no
     undercut under it), and the slit runs from the bore out through the boss, stopping 2 mm short of the flange; the
     clamp screw crosses it along y (Ø4.5 in the -y half, tapped M4 in the +y half). fab/parts.py's mk22_adapter() is the
-    same piece."""
+    same piece but still has the 56 mm flange and the 44 mm square (#363: for the integration pass)."""
     C, A = COLL, ADAPTER
     fw, ft, fr = A["flange"]
     fl = cq.Workplane("XY").box(fw, fw, ft).edges("|Z").fillet(fr).val().translate(V(0, 0, -ft / 2))
@@ -652,9 +653,9 @@ def collimator_adapter():
     a = a.cut(_box(13.0, 30.0, -0.75, 0.75, -37.0, -10.0))                                  # slit, bore to boss
     a = a.cut(_cyl(1.65, (24.0, -7.0, -22.0), (0, 1, 0), 14.0))                             # clamp screw: M4 tap
     a = a.cut(_cyl(2.25, (24.0, -7.0, -22.0), (0, 1, 0), 6.3))                              # drill, -y half 4.5
-    for sx in (-1, 1):                                                                       # M4 clearance, on the
-        for sy in (-1, 1):                                                                   # plate's 44 mm square
-            a = a.cut(_cyl(2.25, (sx * A["holes"], sy * A["holes"], -9.0), (0, 0, 1), 10.0))
+    r = A["holes"]
+    for hx, hy in ((r, 0.0), (-r, 0.0), (0.0, r), (0.0, -r)):                               # M4 clearance, on the
+        a = a.cut(_cyl(2.25, (hx, hy, -9.0), (0, 0, 1), 10.0))                               # plate's Ø70, on its axes
     return a
 
 
