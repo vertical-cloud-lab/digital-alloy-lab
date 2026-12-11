@@ -134,3 +134,5 @@ Shop throughput against FT-1 purge-box LPBF (stages on PCards): FIRST COUPONS an
 - 5 shop h a working day: coupons 5.5-11.0 weeks, bars 5.9-12.0 weeks
 - 8 shop h a working day: coupons 4.2-8.5 weeks, bars 4.6-9.5 weeks
 - 12 shop h a working day: coupons 3.5-7.1 weeks, bars 3.9-8.1 weeks
+
+Layout sketch: bed 63 mm above the box floor, 140 mm below the window; lens 363 mm above the floor; overall ~768 mm with the stage below.
