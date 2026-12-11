@@ -873,30 +873,35 @@ def ae_hold_down(y_top):
 #  - Batronix's top-front photo, its camera solved from features the drawing places: the depths along y.
 # Local frame: x across (channel A at -x), y from front to back (the inputs at -y), z up from the feet's soles.
 PICO = dict(
-    D=148.2,                     # frame face to frame face (fit 148.2 +- 0.7, Pico's 170 over the connectors included)
-    Lb=17.06,                    # each end frame's depth (fit 17.06 +- 0.18; +-0.4 for its rounded back edge)
-    top=37.03, H=38.79,          # the frames' top bars and the corner pads' crests (drawing)
-    z_top=33.2,                  # the blue top's surface (fit 33.2 +- 0.2)
+    D=147.62,                    # frame face to frame face (fit 147.62 +- 0.67, Pico's 170 over the connectors a prior)
+    Lb=17.13,                    # each end frame's depth (fit 17.13 +- 0.18; +-0.4 for its rounded back edge)
+    top=37.03, H=38.79,          # the frames' top bars and the corner pads' crests (drawing: 37.14, 38.74 +- 0.11)
+    z_top=33.43,                 # the blue top's surface (fit 33.43 +- 0.20)
     body=dict(hw=90.5, z0=4.0, r=3.0),   # the case between the frames: half-width, bottom, the top's long edges (photos)
-    opening=(88.8, 9.0, 30.6, 2.0),      # the frames' openings: half-width, z0, z1, corner radius (drawing)
-    panel=1.3,                   # the panels behind the frames' faces (fit 1.3 +- 0.3)
-    bnc=dict(pitch=20.02, z=20.05, d=9.55, out=10.74, flange=(12.0, 1.5), lug=(1.5, 1.2, 2.5)),
-    grooves=dict(pitch=10.0, w=4.8, depth=0.8, long=(32.2, 116.4), top=(89.9, 116.4), bot=(32.2, 59.3)),
+    opening=(88.8, 9.15, 30.63, 2.0),    # the frames' openings: half-width, z0, z1, corner radius (drawing)
+    panel=1.29,                  # the panels behind the frames' faces (fit 1.29 +- 0.27)
+    bnc=dict(pitch=20.026, z=20.54, d=9.43, out=11.09, flange=(12.0, 1.5), lug=(1.5, 1.2, 2.5)),   # out: fit 11.09 +- 0.17
+    grooves=dict(pitch=10.0, w=4.8, depth=0.8, long=(32.0, 115.8), top=(89.4, 115.8), bot=(32.0, 59.0)),
     pads=((-76.65, -58.33), (-56.78, -38.46), (-37.11, -18.79), (-17.34, 0.98), (2.43, 20.75), (22.15, 40.47),
           (42.03, 60.35), (61.64, 79.96)),          # the colored channel labels A-H, x extents (drawing)
-    pad_z=(13.85, 30.56), led=(0.0, 16.0, 2.9),
+    pad_z=(13.79, 30.48), led=(0.0, 16.22, 2.91),
     feet=dict(x=71.05, d=11.7, h=3.44),
-    gen=(70.0, 20.2), m4=(0.0, 19.1, 8.7, 8.5, 2.0, 3.0), usb=(-22.8, 21.6, 12.2, 13.5, 11.6, 12.5, 9.0),
+    gen=(70.0, 20.71), m4=(0.0, 19.29, 8.7, 8.5, 2.0, 3.0), usb=(-22.77, 21.79, 12.2, 13.5, 11.6, 12.5, 9.0),
 )
-# The end frames' outline (both ends, drawing): the corner from the side (x -95) over the top pad (crest 38.79 at
-# x -84) to the top bar (37.03), and from the side under the bottom pad (1.37 at x -86) to the bottom bar (3.44);
-# (x, z) pairs, the other corner mirrored.
-PICO_TOP = ((-95.0, 30.61), (-94.5, 30.98), (-94.0, 32.01), (-93.5, 32.74), (-93.0, 33.41), (-92.5, 34.03),
+# The end frames' outline (both ends, drawing), (x, z) pairs for the left half, the right mirrored: the side, its bar
+# at x -93.3 between two pads (-94.66 at z 9.5-10, -94.97 at z 29); the top corner from the side over the top pad
+# (crest 38.79 at x -84) to the top bar (37.03); the bottom corner under the bottom pad (1.37 at x -86) to the bottom
+# bar (3.44).
+PICO_SIDE = ((-94.30, 8.0), (-94.46, 8.5), (-94.56, 9.0), (-94.66, 9.5), (-94.66, 10.0), (-94.51, 10.5), (-94.15, 11.0),
+             (-93.58, 11.5), (-93.27, 12.0), (-93.27, 17.0), (-93.32, 20.0), (-93.37, 22.5), (-93.47, 25.0),
+             (-93.47, 26.5), (-93.78, 27.0), (-94.35, 27.5), (-94.72, 28.0), (-94.92, 28.5), (-94.97, 29.0),
+             (-94.92, 29.5), (-94.80, 30.0), (-94.64, 30.5), (-94.50, 31.0))
+PICO_TOP = ((-94.0, 32.01), (-93.5, 32.74), (-93.0, 33.41), (-92.5, 34.03),
             (-92.0, 34.50), (-91.5, 34.96), (-91.0, 35.38), (-90.5, 35.69), (-90.0, 36.00), (-89.5, 36.26),
             (-89.0, 36.51), (-88.5, 36.83), (-88.0, 37.14), (-87.5, 37.39), (-87.0, 37.70), (-86.5, 37.96),
             (-86.0, 38.17), (-85.5, 38.38), (-85.0, 38.58), (-84.5, 38.69), (-84.0, 38.79), (-83.5, 38.79),
             (-83.0, 38.69), (-82.5, 38.33), (-82.0, 37.76), (-81.5, 37.34), (-81.0, 37.08), (-80.5, 37.03))
-PICO_BOT = ((-95.0, 8.98), (-94.5, 8.57), (-94.0, 7.22), (-93.5, 6.39), (-93.0, 5.62), (-92.5, 4.94), (-92.0, 4.48),
+PICO_BOT = ((-94.0, 7.22), (-93.5, 6.39), (-93.0, 5.62), (-92.5, 4.94), (-92.0, 4.48),
             (-91.5, 3.96), (-91.0, 3.55), (-90.5, 3.18), (-90.0, 2.82), (-89.5, 2.51), (-89.0, 2.25), (-88.5, 2.04),
             (-88.0, 1.79), (-87.5, 1.63), (-87.0, 1.48), (-86.5, 1.42), (-86.0, 1.37), (-85.5, 1.42), (-85.0, 1.58),
             (-84.5, 1.79), (-84.0, 2.04), (-83.5, 2.25), (-83.0, 2.46), (-82.5, 2.72), (-82.0, 3.23), (-81.0, 3.29),
@@ -910,10 +915,10 @@ def _xz_prism(pts, y0, y1):
 
 
 def pico_outline():
-    """The end frames' outline in (x, z), closed: left to right over the top, right to left under the bottom."""
-    top = list(PICO_TOP) + [(-x, z) for x, z in reversed(PICO_TOP)]
-    bot = list(PICO_BOT) + [(-x, z) for x, z in reversed(PICO_BOT)]
-    return top + list(reversed(bot))
+    """The end frames' outline in (x, z), closed: the left half from the bottom bar round the side to the top bar,
+    then the right half mirrored back down."""
+    left = list(reversed(PICO_BOT)) + list(PICO_SIDE) + list(PICO_TOP)
+    return left + [(-x, z) for x, z in reversed(left)]
 
 
 def _xz_rrect(hw, z0, z1, r, n=4):
@@ -949,10 +954,10 @@ def _bnc_jack(face_y, x, z, out_dir):
 
 def picoscope_4824a():
     """PicoScope 4824A in its local frame (see PICO): two gray end frames (the drawing's outline, Lb deep) around the
-    blue case, whose top carries 15 grooves on a 10 mm pitch; the front panel 1.3 behind the front frame's face with
-    eight BNCs (20.02 apart, rims 10.74 past the face), their colored labels and the LED; the rear panel with the
-    generator's BNC, the M4 earth terminal and the USB 3.0 type-B port; four feet. Over the connectors 148.2 + 2 x 10.74
-    = 169.7 (Pico: 170)."""
+    blue case, whose top carries 15 grooves on a 10 mm pitch; the front panel 1.29 behind the front frame's face with
+    eight BNCs (20.03 apart, rims 11.09 past the face), their colored labels and the LED; the rear panel with the
+    generator's BNC, the M4 earth terminal and the USB 3.0 type-B port; four feet. Over the connectors 147.62 + 2 x
+    11.09 = 169.8 (Pico: 170)."""
     D, Lb, pn = PICO["D"], PICO["Lb"], PICO["panel"]
     yf, yr = -D / 2, D / 2
     ol = pico_outline()
@@ -1047,12 +1052,12 @@ def box_air_parts(O, inward, panel_t, inside=60.0, outside=20.0):
 # Labfacility XE-3450-001 (type K, IEC colors), rebuilt for #363 (fidelity wave 2, child 7). Labfacility's data sheet
 # TC-57 (Jan-24, as DigiKey serves it for this order code) dimensions the molded patch: "Length 40mm x Width 13mm x
 # Height 5mm", on a self-adhesive aluminum foil backing, the lead PFA-insulated 1/0.2 mm twin-twist, 1 m. Its photo
-# (fit/xe3450.py, scaled from the 40) places the oval dome, 19.5 x 7.9, from 19.8 to 39.0 along the length, and the
+# (fit/xe3450.py, scaled from the 40) places the oval dome, 19.5 x 7.9, from 20.2 to 39.7 along the length, and the
 # lead's black sleeve, Ø3.1 x 11.5, leaving that end on the center line. The lead: RS's data sheet for the same 1/0.2
 # PFA twin-twist (type K), 1.0 mm overall. The plug: Labfacility's miniature in-line plug IM-K-M (FAR007/0313):
 # 20.15 x 16.60 x 8.00, flat pins 7.90 apart, about 10 out (scaled). Labfacility's product page sells the same order
 # code as "30 x 15mm" with that plug (its photo shows a tapered tent molding): measure the patch on arrival.
-PATCH = dict(L=40.0, W=13.0, H=5.0, pad=2.0, foil=0.1, dome=(19.5, 7.9), dome_x=(19.8, 39.0), sleeve=(3.1, 11.5),
+PATCH = dict(L=40.0, W=13.0, H=5.0, pad=2.0, foil=0.1, dome=(19.5, 7.9), dome_x=(20.2, 39.7), sleeve=(3.1, 11.5),
              lead=1.0, sleeve_h=2.6)
 PLUG = dict(L=20.15, W=16.60, T=8.00, pin_pitch=7.90, pin=(10.1, 3.2, 0.9), cable_r=1.6)
 
