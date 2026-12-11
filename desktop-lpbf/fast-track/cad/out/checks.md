@@ -419,10 +419,10 @@ Hopper parks and the travel it needs (cassette frame, mm):
 |---|---|---|---|
 | Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Stage shield (MK-12) | 0.19 | -45.8 |
 | Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 1.35 | -45.8 |
-| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Well-block heater and TC leads | 1.5 | -45.8 |
 | Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 1.5 | -28.9 |
 | Cord clamp (MK-08) | Substrate disc Ø39.8 x 6 (MK-05) | 1.5 | -3.5 |
 | Bracket screws to the carriage, 4 x M3 x 6 (MK-08) | Zaber X-LSM100B-E03 recoater stage | 1.86 | -45.8 |
+| Bracket screws to the carriage, 4 x M3 x 6 (MK-08) | Stage shield (MK-12) | 2.4 | -45.8 |
 
 Piston (FT-1): rod 84.6 mm; stroke 20.0 of 20.0 mm; 1 atm on the rod = 12.8 N.
 

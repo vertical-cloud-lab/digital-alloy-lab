@@ -3745,12 +3745,6 @@
      "at_hx": -45.8
     },
     {
-     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
-     "part": "Well-block heater and TC leads",
-     "min_gap_mm": 1.5,
-     "at_hx": -45.8
-    },
-    {
      "mover": "Cord clamp (MK-08)",
      "part": "Well block, \u00d840.00 bore (MK-03)",
      "min_gap_mm": 1.5,
@@ -3772,6 +3766,12 @@
      "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
      "part": "Stage shield (MK-12)",
      "min_gap_mm": 2.4,
+     "at_hx": -45.8
+    },
+    {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the cube's feedthrough",
+     "min_gap_mm": 2.52,
      "at_hx": -45.8
     },
     {
