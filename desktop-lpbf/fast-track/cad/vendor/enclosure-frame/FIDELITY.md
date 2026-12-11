@@ -105,7 +105,7 @@ The profiles' cavities are not dimensioned on 80/20's drawings; we sized them to
 **The braces' ends.** A 14014 stands the brace's square end 45 mm out along the joint: the pivot sits 22.5 mm
 off the face on the brace's centre line, and the brace's end 22.5 mm beyond it. So each pivot takes
 22.5 / cos θ + 22.5 mm of the brace: 68.1 mm on the side diagonals (60.4°), 54.3 mm on the 45° knee braces. The
-side diagonals are 439.8 mm of profile, the back knee braces 61.1 mm. A front knee brace (kept short to clear the
+side diagonals are 439.8 mm of profile, the back knee braces 61.1 mm. **#364's integration lowered the left diagonal's top pivot 70 mm** on the front post (`P['diag_top_drop']`: it crossed MON4's fold cube in S1, 3,495 mm³), so the left one is 516 mm between pivots at 56.6° and 389.5 mm of profile (63.3 mm a pivot); the right one is unchanged. The frame's FEA was run with both diagonals at 60.4° and was not re-run. A front knee brace (kept short to clear the
 collimator) would keep only a few mm between two pivots, so the bill has 8 pivots, not 12. Each pivoted end needs an
 M8 end tap (80/20 30-7059).
 

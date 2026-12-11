@@ -55,9 +55,12 @@ Not in the table: the beam tube (MK-10, with its collar) and the window stack's 
   to the collimator's measured diameter, with an M4 clamp boss the sleeve's full length (so it machines from above). The
   slit runs from the bore out through the boss and stops 2 mm short of the flange; the clamp screw crosses it. It
   replaces the old MK-22b clamp block, which was drawn for the QBH collimator (L2) that the laser doesn't need.
-  `fab/parts.py`'s `mk22_adapter()` makes the same piece: posted in FreeCAD 1.0.2 (3 setups, no errors), voxel-checked
-  clean, 5.2 h expected ([`fab/drawings/MK-22b.pdf`](../../../fab/drawings/MK-22b.pdf)). It still has the 56 mm flange
-  and the 44 mm square: the integration pass redraws it, reposts it and regenerates its drawing (#363).
+  `fab/parts.py`'s `mk22_adapter()` makes the same piece (#364's integration): 84 × 84 × 8 from 3-1/2 in. square bar,
+  posted in FreeCAD (9 operations, 9.8 min, no errors), voxel-checked clean, its drawing regenerated
+  ([`fab/drawings/MK-22b.pdf`](../../../fab/drawings/MK-22b.pdf)). The model's beam hole through the 3 mm lip had
+  stopped 2 mm short of the bore, leaving a 2 mm disc across the beam; it now goes through, as fab's does (the only
+  difference fab found between the two, 512 mm³). Xometry's earlier quote priced round 3's clamp block, so the
+  piece needs a new quote.
 - **MK-31, dump stand** (`dump_stand()`): a Ø100 × 6 plate on three Ø12 × 22 legs and an M6 spacer, the legs clocked
   between the banjos' barbs; the banjo bolts' heads are 2 mm above the plate, each over a Ø16 hole through it (the
   slot for the elbows' hoses is gone). The spacer sits under the dump's M6, on the barbs' line 25 mm from the axis
