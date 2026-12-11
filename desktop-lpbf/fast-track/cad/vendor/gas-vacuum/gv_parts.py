@@ -1340,7 +1340,11 @@ src("cylinder_rack", vendor="Justrite", pn="35306 gas-cylinder process stand, 2 
          "352 tall across the full width on the uprights' fronts, uprights 38 square, the cylinder bracket 115 tall "
          "(660-775 up) and 28 deep with its bumper, a 40 channel 240-280 up between the uprights, a base plate with "
          "end gussets 150 tall at the uprights sloping to 25 at the front. Strap slots, the bumper's section and the "
-         "anchor holes' places are guessed. Justrite publishes the envelope only (no drawing or CAD on its page or in "
+         "anchor holes' places are guessed. Fitted to that photo (gv_fit_35306.py, out/fit_35306.json; one view, a "
+         "pinhole camera of f 2004 px, a capped size-300 cylinder in the left slot): silhouette IoU 0.872. The base's "
+         "corners land within 1.2-1.5 px (3 mm) and the panel's within 6-9 px (14-22 mm): cast back onto its plane, "
+         "the photo's panel is 746 x 363 (+-10) with its top at 1834, against 705 x 352 drawn to the maker's "
+         "27.75-28 in. width, which is kept. Justrite publishes the envelope only (no drawing or CAD on its page or in "
          "the brochure), so the members stay C. To lift them to B: measure the stand on arrival (the panel's height "
          "and holes, the bracket's height and depth).", license="maker's table (facts); photo not copied")
 JR = dict(W=705.0, D=267.0, H=1829.0, t=3.04, up=38.0, panel_h=352.0, br_z=(660.0, 775.0), br_d=28.0)

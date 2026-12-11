@@ -1,0 +1,96 @@
+{
+ "photo": "Justrite_Gas_Cylinder_Brochure.pdf, p. 15, the 35306 (385 x 833 px)",
+ "silhouette_iou": 0.872,
+ "focal_px": 2003.9,
+ "camera_in_stand_frame_mm": [
+  3857,
+  2858,
+  1430
+ ],
+ "marks": {
+  "panel, top left": {
+   "photo_px": [
+    107.3,
+    16.7
+   ],
+   "model_px": [
+    114.9,
+    21.5
+   ],
+   "error_px": 9.0,
+   "error_mm": 22.0
+  },
+  "panel, top right": {
+   "photo_px": [
+    362.7,
+    5.0
+   ],
+   "model_px": [
+    356.6,
+    4.2
+   ],
+   "error_px": 6.2,
+   "error_mm": 13.8
+  },
+  "panel, bottom left": {
+   "photo_px": [
+    108.3,
+    165.7
+   ],
+   "model_px": [
+    116.4,
+    166.4
+   ],
+   "error_px": 8.2,
+   "error_mm": 20.1
+  },
+  "base, front left": {
+   "photo_px": [
+    65.0,
+    770.0
+   ],
+   "model_px": [
+    63.6,
+    769.5
+   ],
+   "error_px": 1.5,
+   "error_mm": 3.6
+  },
+  "base, front right": {
+   "photo_px": [
+    298.3,
+    822.7
+   ],
+   "model_px": [
+    298.6,
+    823.8
+   ],
+   "error_px": 1.2,
+   "error_mm": 2.6
+  },
+  "base, back right": {
+   "photo_px": [
+    365.0,
+    795.0
+   ],
+   "model_px": [
+    363.6,
+    795.1
+   ],
+   "error_px": 1.4,
+   "error_mm": 3.3
+  }
+ },
+ "reprojection_rms_px": 5.7,
+ "panel_in_photo_mm": {
+  "width": 745.6,
+  "top": 1834.0,
+  "height": 362.9,
+  "plus_minus": 10.0
+ },
+ "panel_drawn_mm": {
+  "width": 705.0,
+  "top": 1829.0,
+  "height": 352.0
+ }
+}
