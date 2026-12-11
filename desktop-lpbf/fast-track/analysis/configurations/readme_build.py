@@ -114,7 +114,8 @@ def machines_tables(R):
         ("AlSi10Mg spatter back on the build area, % (gas on / still argon)",
          lambda r: pair(r, "gas_spatter_alsi10mg_back_on_build_pct", "gas_spatter_alsi10mg_back_on_build_still_pct", 1), "r"),
         ("Fume caught at the outlet, %", c("gas_fume_caught_pct"), "r"),
-        ("First mode, bolted joints, Hz", c("struct_f1_bolted_Hz", 1), "r"),
+        ("First mode, bolted joints, Hz (frame as drawn / stiffer frame)",
+         lambda r: pair(r, "struct_f1_bolted_Hz", "struct_f1_g4b_Hz", 1), "r"),
         ("Spot shift under gravity, µm", c("struct_spot_shift_gravity_um", 1), "r"),
         ("Dose a stroke, layers (pulsed)", c("dose_factor_pulsed", 1), "r"),
         ("Machine's own 120 V branch, A peak", c("power_machine_branch_peak_A", 1), "r"),
@@ -192,14 +193,17 @@ def lasers_tables(R):
         ("Hatch, µm", c("alsi10mg_best_hatch_um"), "r"),
         ("Build rate, cm³/h", c("alsi10mg_build_rate_cm3_h", 1), "r"),
         ("316L: build rate, cm³/h", c("ss316l_build_rate_cm3_h", 1), "r"),
-        ("Three bars, h (AlSi10Mg / 316L)",
+        ("Three bars, no dwell, h (AlSi10Mg / 316L)",
          lambda r: pair(r, "alsi10mg_t3_bars_no_dwell_h", "ss316l_t3_bars_no_dwell_h", 1), "r"),
+        ("Three bars with the dwell that holds 10 K, h (AlSi10Mg)", c("thermal_t3_build_time_plus10K_h", 1), "r"),
         ("Ø40 plate rise over a build, no dwell, K", c("thermal_d40_plate_rise_no_dwell_K", 1), "r"),
         ("Heat into the box, W", c("thermal_box_heat_d40_W"), "r"),
         ("Focus shift, mm (Ø40 / three-bar)",
          lambda r: pair(r, "thermal_focus_shift_d40_mm", "thermal_focus_shift_t3_mm", 2), "r"),
         ("Added head mass, kg", c("struct_head_added_mass_kg", 2), "r"),
         ("Spot shift from fiber pull, µm", c("struct_spot_shift_fiber_pull_um", 1), "r"),
+        ("First mode with this fiber end, Hz (frame as drawn / stiffer frame)",
+         lambda r: pair(r, "struct_f1_bolted_Hz", "struct_f1_g4b_Hz", 1), "r"),
     ])
     return ("**Supply, cooling and price** (prices to the nearest $500)\n\n" + t1
             + "\n\n**Process, thermal and structure** (AlSi10Mg simulated; 316L an estimate)\n\n" + t2)
