@@ -86,6 +86,10 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 - Everything else (~440 W) runs on one 120 V 20 A circuit. A chiller, if the scan head needs one, would be a third circuit.
 - Source: `../control/README.md` §3, `power-budget.csv`.
 - **In CB 154:** the 2026 renovation (Facilities work order R4939) planned no circuit like this, but the atomizer's heat-exchanger circuit (two-pole, 1PA-3,5) may be unused. See [`cb154-facility.md`](cb154-facility.md) for the room's circuits, utilities and the questions to send Facilities with this request.
+- **If L1 is replaced** (2026-12-11; see §6 of [`../sourcing/2026-12-11-laser-and-used-parts.md`](../sourcing/2026-12-11-laser-and-used-parts.md)):
+  - another YLR-400-SM-EOS, or a YLR-400/500-WC, needs this same circuit plus a 120 V circuit for its chiller. The YLR-400-SM-EOS also looks water-cooled: the same model's label panel has water in and out.
+  - The air-cooled YLR-500-AC takes 100–240 V (1.6 kW). It can run on this circuit or on a dedicated 120 V 20 A circuit, and it needs no chiller.
+  - No floor-plan photos had been posted in PR 294 by 2026-12-11, so the machine isn't placed yet.
 
 ## 4. Questions for sellers and makers, before paying
 
