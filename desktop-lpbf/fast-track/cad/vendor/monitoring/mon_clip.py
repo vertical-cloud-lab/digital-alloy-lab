@@ -1,5 +1,6 @@
 """The before-and-after clip of the PicoScope 4824A and the XE-3450-001 patches (#363, fidelity wave 2, child 7):
-https://youtu.be/mdXRuid4ZyU (unlisted; supersedes https://youtu.be/1ulfh9p75qU, rendered before the PicoScope's corner bumpers).
+https://youtu.be/y_5_-glUoDM (unlisted; supersedes 1ulfh9p75qU, before the PicoScope's corner bumpers, and
+mdXRuid4ZyU, before the patch's rounded corners).
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python3 mon_clip.py prep     # FT-1, FT-1V built once: meshes -> /tmp/mon-clip,
                                                                           # the joints' gaps -> out/joints-mon6-mon8.json
@@ -363,7 +364,7 @@ def render():
         p.render()
         img = p.screenshot(return_img=True)
         fr.put(caption(img, T, ["Left, before: 30 x 15 from the product page, a molding guessed from its photo (C).",
-                                "Right, now: TC-57's 40 x 13 x 5 (B); the dome and the lead's sleeve scaled by its 40.",
+                                "Right, now: TC-57's 40 x 13 x 5 (B); the dome, the sleeve and the corners (R 3.5, 3.0) off its photo.",
                                 "The TC-57's photo reads 14.3 +- 0.3 wide and its text says bare tails: measure one."]))
     p.close()
 

@@ -247,12 +247,14 @@ SOURCES = {
     "patch_tc": dict(mon="MON6", vendor="Labfacility", pn="XE-3450-001 (silicone patch thermocouple, type K, IEC, 1 m, "
                                                           "miniature plug)", grade="B",
                      src="Labfacility's data sheet TC-57 (Jan-24, as DigiKey serves it): 'Length 40mm x Width 13mm x "
-                         "Height 5mm'; the dome and the lead's sleeve scaled from its photo by the 40 (fit/xe3450.py)",
+                         "Height 5mm'; the dome, the lead's sleeve and the pad's corners scaled from its photo by the 40 "
+                         "(fit/xe3450.py)",
                      url="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5784/5425_XE-3450-001.pdf",
                      read="2026-12-11", origin="GBR (Labfacility, Bognor Regis)",
                      dims="40 x 13 x 5 wrapped round the beam tube or the window ring (40 round, 13 along): a 2.0 pad "
-                          "on a 0.1 foil, a dome 19.5 x 7.9 from 20.2 to 39.7 along it, the lead's sleeve 3.1 x 11.5 "
-                          "out of its end. Not the product page's 30 x 15; the TC-57's own photo is 14.3 (+-0.3) wide "
+                          "on a 0.1 foil, its corners R 3.5 and 3.0 (the photo's outline), a dome 19.5 x 7.9 from 20.2 "
+                          "to 39.7 along it (corners R 2.5, by eye), the lead's sleeve 3.1 x 11.5 out of its end. "
+                          "Not the product page's 30 x 15; the TC-57's own photo is 14.3 (+-0.3) wide "
                           "by its 40: measure one on arrival"),
     "mini_plug": dict(mon="MON6", vendor="Labfacility", pn="IM-K-M (miniature flat-pin plug, type K, IEC)", grade="B",
                       src="Labfacility's drawing FAR007/0313 (as Farnell serves it): 20.15 x 16.60 x 8.00, the flat "
