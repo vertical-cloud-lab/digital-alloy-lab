@@ -16,9 +16,10 @@ ours, not a source's. The links below go to ebay.com, where the same item number
 ## The short version
 
 1. **The laser is the part that can sink 3–6 weeks.** The eBay listing in [`parts.csv`](parts.csv) (L1, item
-   287712672728) **ended on 2026-12-06**. The same unit, the seller's SKU M6860, is still on **OCO Industrial's own
-   store**: $2,099.99, "1 in stock · ready to ship" (read 02:50 UTC), and on Aucto (#98518). A person has to phone the
-   seller to confirm it before paying. No other used 300–500 W single-mode laser is listed in the US today. A new IPG is
+   287712672728) was "ended by the seller on Sun, Dec 6 at 17:30 because the item is no longer available". The same
+   unit, the seller's SKU M6860, is still on **OCO Industrial's own store**: $2,099.99, "1 in stock · ready to ship"
+   (read 02:50 UTC), and on Aucto (#98518). The two pages disagree, so a person has to phone the seller to confirm it
+   before paying. No other used 300–500 W single-mode laser is listed in the US today. A new IPG is
    "10–12 weeks ARO" ([1.2](#12-item-by-item)), so 12–15 weeks to a working part.
 2. **Buy the used chain twice, this week.** The scan head, the f-theta lens, the RTC4 card and the trace O₂ analyzer
    each have a second live US listing that eBay expects in Provo by Dec 14–22. The 200 W YLR-200-SM-EOS in Houston
@@ -29,10 +30,10 @@ ours, not a source's. The links below go to ebay.com, where the same item number
    review or an RFQ: 12 have tolerances tighter than ±0.001 in., 4 start from tube, 2 are Macor, and MK-24 has a
    wire-EDM bore. Xometry needs **a STEP and a drawing for every piece**, and the repo has neither in a form a supplier
    can quote from ([3.5](#35-what-cant-be-checked-without-uploading-cad)).
-4. **The fastest machining split:** the ~34 ordinary FT-1 pieces (about 135 of FT-1's 165 expected shop hours) go to
-   Xometry at Expedite (International unticked), or to SendCutSend and OSH Cut for sheet. The 6–7 tight-tolerance pieces
-   (about 31 h) stay in the lab's shop or go to a Wasatch Front precision shop, and MK-24's wire EDM goes to a local EDM
-   shop.
+4. **The fastest machining split:** the 30 ordinary FT-1 pieces (about 111 of FT-1's 165 expected shop hours) go to
+   Xometry at Expedite (International unticked), or to SendCutSend and OSH Cut for sheet. The 7 tight-tolerance pieces
+   (about 40 h) and the 3 tube and Macor pieces (about 15 h) stay in the lab's shop or go to a Wasatch Front precision
+   shop, and MK-24's wire EDM goes to a local EDM shop.
 5. **Schedule.** If the best listings work and the approvals land in time, the **first coupons come about 4–5 weeks**
    after the orders go out, and the first T3 bars about 2 weeks later. If the laser fails its test, add about 1 week
    with the backup already bought, 2–3 weeks without it, and 12–15 weeks if no used laser works.
@@ -63,7 +64,7 @@ test inside the return window. Customs is only an issue for the overseas listing
 
 | Option | Seller (location) | Price | Status, condition, returns (exact text) | Delivery to 84602 | Source (read UTC) |
 |---|---|---|---|---|---|
-| `parts.csv` L1: IPG YLR-400-SM-EOS, 2015, EOS OEM | OCO Industrial (El Paso, TX) on eBay | $2,099.99 or Best Offer | **ended 2026-12-06** | — | [eBay 287712672728](https://www.ebay.com/itm/287712672728) |
+| `parts.csv` L1: IPG YLR-400-SM-EOS, 2015, EOS OEM | OCO Industrial (El Paso, TX) on eBay | $2,099.99 or Best Offer | **"This listing was ended by the seller on Sun, Dec 6 at 17:30 because the item is no longer available."** | — | [eBay 287712672728](https://www.ebay.com/itm/287712672728) (read on ebay.ca, 02:36) |
 | **The same unit, SKU M6860** | OCO Industrial's own store (El Paso, TX) | $2,099.99 | "1 in stock · ready to ship"; "Used - Good Condition"; "Unit in mint condition All warranty seals are in place"; 1 phase, 220 VAC, 100 lb, 26 × 30 × 16 in.; "30-day guarantee from delivery, with an RMA" | "Big machinery and palletized loads go LTL freight"; "ask us for a freight quote before you order" | [ocoindustrial.com M6860](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) (02:50); [returns](https://ocoindustrial.com/policies/returns) (02:55) |
 | The same unit | Aucto #98518, a Texas seller | $2,099.99 | "Buy Now"; "Good - Item functions as originally intended"; no return terms on the page | "Rigging · Included", "3PL or Aucto Delivery" | [aucto.com #98518](https://www.aucto.com/marketplace/bid/ipg-laser-ylr-400-sm-eos-lab-lasers-photonics-400w-power-1070nm-wavelength/177b1c38-7609-442d-9755-f49a27a305f7) (02:43) |
 | YLR-400-SM-EOS, SKU M6861 (2 units) | OCO Industrial's store | $1,299.99 | "2 in stock"; **"Laser cable was cut"**: if that is the delivery fiber it needs an IPG repair, so not a drop-in | LTL | [ocoindustrial.com M6861](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6861) (02:50) |
@@ -74,7 +75,7 @@ test inside the return window. Customs is only an issue for the overseas listing
 | Not recommended | | | YLR-200-SM-EOS in Sharjah, UAE, US $9,500, "It is broken and has scratches as well", import fees due ([eBay 236657965169](https://www.ebay.com/itm/236657965169)); YLR-500-WC from Guangdong, US $7,000 + $500, no returns, PRC seller ([eBay 405373075471](https://www.ebay.com/itm/405373075471)); SPI redPOWER PRISM 500 W from Poland, EUR 5,999, import fees, beam quality not checked ([eBay 276466602214](https://www.ebay.com/itm/276466602214)); a YLR-200-AC without its head from Germany, EUR 4,599 ([eBay 267579774296](https://www.ebay.com/itm/267579774296)); a "YLM-100-AC 450W" from Sparks, NV, US $3,999.99, whose model number reads as 100 W ([eBay 198840559164](https://www.ebay.com/itm/198840559164)); a 100 W YLR-100-SM-C, US $3,900 ([eBay 406326471084](https://www.ebay.com/itm/406326471084)) | | 02:50–02:51 |
 | New | IPG | by quote | YLR-500-U3-SM-AC (or 300/400 W SM): "**10–12 weeks ARO**"; up to 400 W it comes with "a 5 mm beam diameter affixed collimator". The quote is in `desktop-lpbf/quotes/` and only its lead time is used here. TRUMPF (the former SPI line), nLIGHT, Coherent and Fujikura publish no lead time | — | `desktop-lpbf/quotes/`; [TRUMPF TruFiber P compact](https://trumpf.com/en_US/products/lasers/fiber-laser/trufiber-p-compact), [nLIGHT](https://www.nlight.net/rackmount-fiber-lasers) (~02:44) |
 
-eBay searches for "IPG YLR-400" returned no live listing (02:52). An IPG YLR-200-AC-Y11 sold on 2026-12-07 for
+An eBay search for "IPG YLR-400" returned no listing (02:45). An IPG YLR-200-AC-Y11 sold on 2026-12-07 for
 US $2,499.99 ([eBay 188743591545](https://www.ebay.com/itm/188743591545), 02:43).
 
 - **Time to a working laser (M6860 works):** a phone call to confirm stock and get a freight quote (day 0–1); payment
@@ -82,8 +83,8 @@ US $2,499.99 ([eBay 188743591545](https://www.ebay.com/itm/188743591545), 02:43)
   doesn't publish); LTL from El Paso, 3–6 business days (estimate); a no-emission check on arrival (power on, read the
   status, alarms and hours over its interface, guide laser through the collimator, about 1 day); then a low-power
   emission check into a water-cooled beam dump (1–2 days). That last step needs the LSO's approval, the 208/240 V
-  circuit and a temporary controlled area. **About 1.5–2.5 weeks**, if those are ready; the 30-day window runs from
-  delivery.
+  circuit and a temporary controlled area. **About 1.5–2.5 weeks**, if those are ready. The 30-day window runs from
+  delivery, so a laser delivered in week 2 has to be fired by about week 6.
 - **Ask the seller before paying** ([`day0/README.md`](day0/README.md) §4): hours, back-reflection protection, which
   collimator and beam diameter, and **water or air cooling**. Aucto's text says water-cooled. If it is, FT-1 needs a
   1.5–3 kW recirculating chiller and a third circuit (`parts.csv` L10, not chosen and not read today).
@@ -288,7 +289,7 @@ Pieces of S1, S2, FT-0 and FT-1 (the Ø40 coupons) and of FT-1T3, from [`fab/out
 | MK-18b | S1 | 2 | Target plate 80 × 80 × 1/8 in., black anodize | S | 6061-T6 0.125 is a standard gauge; Type II black is standard |
 | MK-22a | S1 | 1 | Coaxial branch plate | A | |
 | MK-22b | S1 | 1 | Collimator clamp block, saw slit | A\* | bore 40.10 +0.05/0 is ±0.001 in. exactly |
-| MK-02a | S2 | 1 | Window ring Ø120, Ø100.5 seat, two face grooves | **B** | seat floor flatness 0.02 and Ra 0.8 in `pieces.json`, which the drawing is drawn from (the README's round-2 critical-tolerance table says 0.01 and 16 RMS; confirm which governs); base face 0.05; O-ring face grooves |
+| MK-02a | S2 | 1 | Window ring Ø120, Ø100.5 seat, two face grooves | **B** | seat floor flatness 0.02 and Ra 0.8 in `fab/out/pieces.json`, which the drawing is drawn from (`fab/README.md`'s round-2 critical-tolerance table says 0.01 and 16 RMS; confirm which governs); base face 0.05; O-ring face grooves |
 | MK-02b | S2 | 1 | Window flange, Ø88 bore, Ø91 spigot | A\* | recess 0.70 +0.05/0; concentricity 0.05 |
 | MK-02c | S2 | 1 | Inner clamp ring | A | 12 taps M3 and M4 |
 | MK-02d | S2 | 1 | Cover-slide holder base | A | pocket +0.10/0 |
@@ -314,7 +315,7 @@ Pieces of S1, S2, FT-0 and FT-1 (the Ø40 coupons) and of FT-1T3, from [`fab/out
 | MK-08c | FT-1 | 1 | Cord clamp | A | M2 taps |
 | MK-08d | FT-1 | 1 | Hopper arm | A | |
 | MK-08e | FT-1 | 1 | Carriage bracket | A | |
-| MK-12 | FT-1 | 1 | Stage shield 217 long, 304 "0.036 in. class", bent | S | 0.036 is a standard Xometry gauge. **SendCutSend lists 0.030 and 0.048 but not 0.036** (see 3.2) |
+| MK-12 | FT-1 | 1 | Stage shield 217 long, 304 "0.036 in. class", bent | S | 0.036 is a standard Xometry gauge. **SendCutSend lists 0.030 and 0.048 but not 0.036** (see [3.4](#34-what-needs-an-rfq-and-where-else-to-send-it)) |
 | MK-15a | FT-1 | 1 | Piston-stage bracket plate 180 × 297 | A | |
 | MK-15b | FT-1 | 1 | Riser | A | 8 taps |
 | MK-15c | FT-1 | 1 | Rod-end block, saw slit | **B** | rod bore +0.05/0 ⊥ to the base 0.02; +x face flat 0.02, Ra 1.6 |
@@ -376,7 +377,7 @@ block, the T3 plates and the Ø25 set, so the beds' critical path runs through X
   positions, tolerances as text notes, and internal notes (route, hours, an EDM cost estimate, "not checked by a
   person"). A supplier drawing puts thread callouts, GD&T and Ra on the features, keeps the ISO 2768-m block, and leaves
   the shop notes out.
-- **Settle MK-02a's seat floor first:** README's round-2 table says 0.01 mm and 16 RMS; `pieces.json` and the drawing
+- **Settle MK-02a's seat floor first:** `fab/README.md`'s round-2 table of critical tolerances says 0.01 mm and 16 RMS; `fab/out/pieces.json` and the drawing
   say 0.02 mm and Ra 0.8.
 - **Sheet parts** already have flat DXFs in `fab/out/dxf/`.
 - **Split the orders:** A and S at Expedite in one quote, B, D and E in another, International unticked.
@@ -391,8 +392,8 @@ block, the T3 plates and the Ø25 set, so the beds' critical path runs through X
 - **Two people full time**, as in [`fab/README.md`](fab/README.md)'s plan, where FT-1's first coupons come at 3.5
   weeks expected (4.6 high) with all machining in the lab's shop; one person gives 5.5 weeks.
 - **Machining split** as in [3.4](#34-what-needs-an-rfq-and-where-else-to-send-it): the ordinary pieces at Xometry
-  Expedite or OSH Cut/SendCutSend, the B pieces in the lab's shop (about 31 h expected for FT-1's: 16 h low, 54 h high,
-  from `fab/out/hours.csv`), MK-24's EDM at an Ogden shop (`fab/` assumes 6–16 working days after milling).
+  Expedite or OSH Cut/SendCutSend, the B pieces in the lab's shop (FT-1's seven: about 40 h expected, 19 h low, 70 h
+  high, plus about 15 h for the two tube pieces and the Macor standoffs, from `fab/out/hours.csv`), MK-24's EDM at an Ogden shop (`fab/` assumes 6–16 working days after milling).
 - **Buy the doubles of [1.4](#14-what-to-buy-on-day-0)** on day 0.
 - **Building inside BYU** (section 5 covers outside).
 
@@ -419,7 +420,7 @@ block, the T3 plates and the Ø25 set, so the beds' critical path runs through X
 | Head, RTC4, lens or analyzer fails | weeks 1–2 | +0–2 days with the double, +1–1.5 weeks without | |
 | Xometry sends the B pieces to manual review, or the lab's shop is booked | week 0–1 | up to +1–2 weeks | a Wasatch Front precision shop, or more shop hours (`fab/README.md`) |
 | The window (#29-606) has a long lead | day 0 | none if #20-159 is used first | uncoated Ø100 × 2 (2 in stock) |
-| The LSO's approval or circuit A comes after week 2 | | day for day; past ~week 4 the laser's **30-day return window** closes untested | the no-emission check still runs; ask the seller about extending the window |
+| The LSO's approval or circuit A comes after week 2 | | day for day; after about week 6 the laser's **30-day return window** has closed untested | the no-emission check still runs; ask the seller about extending the window |
 | The fire code official requires a UL 2011 field evaluation before powder | week 0–2 | **unknown**: no agency publishes a timeline | ask on day 0 which route applies; book an approved agency at once; run bare-plate tracks meanwhile |
 
 ### 4.4 The critical path
@@ -479,14 +480,14 @@ Fire Marshal [S18].
 
 | Topic | Inside a university (BYU, Provo) | Outside (leased commercial or industrial space) | Code basis | Who signs off |
 |---|---|---|---|---|
-| **Power**: circuit A, 208/240 V 15 A 2-pole for the laser; B, 120 V 20 A; C, chiller if any | A Physical Facilities work order ("design and construction or project request"); PF designs, builds and maintains campus buildings, including small projects [S35]. No public timeline | A **licensed electrical contractor** [S19] under a **city electrical permit** with inspection (the city must inspect within 3 business days of a request, or the applicant may hire a listed third-party inspection firm) [S20] | **NEC 2023** [S2]. IPG asks for a ≤ 20 A breaker marked as the laser's disconnect [R3] | PF and BYU's electrical-safety program (gated) / the city building official |
+| **Power**: circuit A, 208/240 V 15 A 2-pole for the laser; B, 120 V 20 A; C, chiller if any | A Physical Facilities work order ("design and construction or project request"); PF designs, builds and maintains campus buildings, including small projects [S35]. No public timeline | A **licensed electrical contractor** [S19] under a **city electrical permit** with inspection (the city must inspect within 3 business days of a request, or the applicant may hire a listed third-party inspection firm) [S20] | **NEC 2023** [S2]. IPG asks for a ≤ 20 A breaker marked as the laser's disconnect ([`control/README.md`](control/README.md) §3) | PF and BYU's electrical-safety program (gated) / the city building official |
 | **Argon cylinders and manifold** (2 × size-300, ~336 ft³ each [S44]) | EHS rules: "smallest size cylinder", strapped or chained [S38]. **No fire permit** below 6,000 ft³ | Same securing rules. **Permit only above 6,000 ft³** of inert gas on site (≈ 17 size-300 cylinders; partly full counts as full) | IFC 2024 §105.5.9 / Table 105.5.9; ch. 53 (§5301.1 with NFPA 55; §5303.5.3 securing; §5304.1 upright; §5305.7 transfers per CGA P-1) [S4][S5]; OSHA 1910.101(b) (CGA P-1-1965) [S33] | BYU EHS and Fire Marshal Office / local fire code official |
 | **180 L liquid argon cylinder** | BYU's plan: "Do not store cryogens ... in non-ventilated rooms" [S38]. Ask whether one may stand in the lab | **Permit only above 60 gal inside** a building: one 180 L (47.6 gal) cylinder is under; a full spare beside it (95 gal) is over | IFC 2024 §105.5.11 / Table 105.5.11; §5501.1 (NFPA 55; inert cryogens per ANSI/CGA P-18); §5503.5.2 secure portable containers; §5504.2.2.3 ventilate per IMC [S4][S8] | same |
 | **O₂ deficiency and room ventilation** | EHS (Health and Exposure Controls) for monitor placement and set points | The tenant, under UOSH (OSHA); the fire code official approves an O₂ alarm in place of ventilation | IFC 2024 §319.3.9: AM with inert gas needs "ventilation or gas detection ... in accordance with Section 5307": ventilation per §5004.3, or gas detection, or "where approved, an oxygen depletion alarm system" with audible and visible alarms in the room [S5][S6]. OSHA: < 19.5 % O₂ is oxygen-deficient [S31] | EHS / fire code official |
 | **Box exhaust, HEPA, fume** | PF (exhaust connection) with EHS and the Fire Marshal Office | The landlord (roof or wall penetration), a **mechanical permit** and a licensed HVAC contractor [S19], the fire code official | IFC 2024 §2203.2 (dust-handling equipment "shall be listed"), §2203.3.1.1 (dust collectors outside buildings unless built to IMC 510 or the NFPA standards of Table 2205.1, e.g. NFPA 484), §2203.4.2 bonding [S7]; IMC 2024 §509.2 hazardous exhaust (labs excepted unless > 25 % LFL) [S14]; OSHA PEL for Al [S34] | Fire Marshal / fire code official; EHS / employer |
 | **Class 4 laser controls** | BYU's Laser Safety program (the LSO's office): registration, SOP, training, eyewear, signs. **Its pages need a BYU login** [S37][S38] | The employer runs the program: appoint or contract an LSO (e.g. a BLS-certified CLSO [S52]), write the SOP, train, buy eyewear | ANSI Z136.1-2022 (current edition) [S30]; voluntary, but OSHA points to it [S26]. Enclosed and interlocked: **no controlled area in normal operation**; a **temporary controlled area** for alignment and service [S28] | LSO / the employer (UOSH enforces generally) |
 | **State laser registration** | None | None | Utah has no non-ionizing radiation rules [S23]; R313-16-230 registers "ionizing radiation producing machines" only [S24] | — |
-| **FDA (21 CFR 1040.10)** | Not "manufacturing" for a one-off built and run by its builders (FDA's reading of its Laser Notice 14) [S27] | same; it changes if the lab builds them "on a continuing basis" for others to run, or sells or gives one away [S27] | 21 CFR 1040.10 [R5] | — |
+| **FDA (21 CFR 1040.10)** | Not "manufacturing" for a one-off built and run by its builders (FDA's reading of its Laser Notice 14) [S27] | same; it changes if the lab builds them "on a continuing basis" for others to run, or sells or gives one away [S27] | 21 CFR 1040.10 (`desktop-lpbf/notes/2026-11-20-safety-sources.md` §2) | — |
 | **AM operational permit, listing** | BYU's Fire Marshal Office manages "authority-having-jurisdiction fire permits" [S38]; Provo Fire & Rescue is the local fire authority [S18] | The city's fire authority (Provo Fire & Rescue, Orem, Salt Lake City and so on) | IFC 2024 §105.5.1 (operational permit for AM) and §319.3: FT-1 is "industrial" AM because it uses an inert gas supply and combustible metal powder [S11]; **UL 2011 listing or a field evaluation by an approved agency** (§319.3.2) [S6]; possibly also §105.5.7, the combustible-dust permit [S4] | fire code official |
 | **Aluminum powder**: testing, DHA, SOPs, emergency plan, training, housekeeping, bonding | Fire Marshal Office and EHS; BYU's metal-AM lab (an LPBF machine running aluminum) has the nearest DHA and SOPs [S38] | The fire code official, who approves the plans; the employer under UOSH | IFC 2024 §319.3.3–319.3.7, ch. 22 (§2203.1 1/32 in. dust layer, §2203.5, §2203.6 SOPs submitted for approval, §2203.7, §2203.8 annual training, §2205.1.1 DHA per NFPA 652 when required) [S6][S7]; NFPA 484-22 and 652-19 as referenced [S13]; NFPA 660-2025 is NFPA's current consolidated standard [S15][S16] | fire code official; EHS / employer |
 | **Powder storage (MAQ)** | per control area, counting the building's other stock of the same class | same | IFC 2024 Table 5003.1.1(1): flammable solid 125 lb stored / 25 lb open use; water-reactive Class 2 50 / 10 lb; combustible dust "see Note p" (no number) [S9]. A few hundred grams is far under | fire code official |
@@ -541,12 +542,13 @@ suppliers' sizes and delivery; insurance and lease terms.
 
 Not edited in this pass; for a follow-up.
 
-- **`parts.csv` L1:** the eBay listing ended on 2026-12-06. The same unit is on OCO Industrial's own store as SKU M6860.
+- **`parts.csv` L1:** the eBay listing was ended on 2026-12-06, "because the item is no longer available". The same
+  unit is still listed on OCO Industrial's own store as SKU M6860, "1 in stock".
 - **`parts.csv` L2:** IPG P30-001277 is a water-cooled D50, f = 120 mm, > 10 kW collimator, not a 5 mm one. M6860 has
   its own 5 mm collimator, so L2 can go.
 - **`README.md` §3.2** names Thorlabs' QS20XY-Y1 as the new alternative to the scan head. It takes analog ±5 V, which
   the RTC4 can't give, and Thorlabs publishes no CW rating for its mirrors.
-- **MK-02a's seat floor:** README's round-2 table says 0.01 mm and 16 RMS; `pieces.json` and the drawing say 0.02 mm
+- **MK-02a's seat floor:** `fab/README.md`'s round-2 table of critical tolerances says 0.01 mm and 16 RMS; `fab/out/pieces.json` and the drawing say 0.02 mm
   and Ra 0.8.
 - **`fab/drawings/`** are process sheets with internal notes; suppliers need clean drawings and one STEP per piece.
 - **`parts.csv` L9:** EKSMA's dump is out of stock; Ophir's BD5000W-BB-50 is in stock at $2,744.
