@@ -100,13 +100,16 @@ STAGE_CAM = {"S1": "optics", "S2": "box", "FT-0": "core", "FT-1": "core", "FT-1T
 _SIG = []
 
 
+NOT_MODEL = {"ft_checks.py"}            # under cad/ but builds nothing that is drawn: the checks (v2.1)
+
+
 def model_sig():
     """A hash of every .py under cad/ (the model and its vendor libraries), taken once per process: the model module is
     imported once, so the meshes of one run all come from one version of the code."""
     if not _SIG:
         h = hashlib.blake2b(digest_size=6)
         for p in sorted((FT / "cad").rglob("*.py")):
-            if "__pycache__" not in p.parts:
+            if "__pycache__" not in p.parts and p.name not in NOT_MODEL:
                 h.update(p.read_bytes())
         _SIG.append(h.hexdigest())
     return _SIG[0]
@@ -1523,8 +1526,11 @@ class Story:
                     if c == -1:
                         continue
                     cnt[b] = cnt.get(b, 0) + 1
+                above = [j for j in dep[i] if j in rem]
                 if -1 in blk[i]:
                     why = f"its place overlaps {self._short(blk[i][-1])}"
+                elif not cnt and above and sol[above[0]]:     # never free to try: a part still on it
+                    why = f"held in by {self._short(sol[above[0]][0])}, itself held"
                 elif cnt:
                     b = max(cnt, key=cnt.get)
                     who = self._short(b)
@@ -1598,7 +1604,7 @@ class Story:
             temp = set(cached["temp"])
             self._why.update(cached.get("why", {}))
             for world, done, stk in ((end, seq_in, st_in), (start, seq_out, st_out)):
-                if all(g[0] in self._why for g in stk):
+                if all(self._why.get(g[0], "no straight path out") != "no straight path out" for g in stk):
                     continue
                 self._world_parts(world)                 # an older cache: the reasons, from the straight ways only
                 for g, _, _ in done:
@@ -1606,6 +1612,8 @@ class Story:
                         tl.world.drop(k)
                 own = {k: j for j, g in enumerate(stk) for k in g}
                 for j, g in enumerate(stk):
+                    if self._why.get(g[0], "no straight path out") != "no straight path out":
+                        continue
                     sol_ = [k for k in g if tl.actors[k].solid and k in tl.world.g]
                     cnt = {}
                     for nm, way in candidates(prefs):

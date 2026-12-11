@@ -223,8 +223,9 @@ if __name__ == "__main__":
     chs = [int(x) for x in sys.argv[1:]] or [int(p.name[2:]) for p in sorted(FR.glob("ch*")) if (p / "audit.pkl").exists()]
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "audit.json"
-    res = json.loads(path.read_text()) if path.exists() else {}
-    for c in chs:
+    for c in chs:                      # one chapter at a time, re-reading the file, so two runs can share it
         if (FR / f"ch{c}" / "audit.pkl").exists():
-            res[f"ch{c}"] = run(c)
-    path.write_text(json.dumps(res, indent=1, default=str) + "\n")
+            r = run(c)
+            res = json.loads(path.read_text()) if path.exists() else {}
+            res[f"ch{c}"] = r
+            path.write_text(json.dumps(res, indent=1, default=str) + "\n")

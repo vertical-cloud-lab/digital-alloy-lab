@@ -214,6 +214,12 @@ The checks on the real parts (`out/checks.md`, [`out/ef-checks.md`](out/ef-check
   collectors now touch the cover slide at the top of theirs (200 mm), so the holder comes off for every bed, not only
   for T3 as round 3 found. The check now starts each block's rise 5 mm behind the real door opening's collar, which
   is 7.8 mm further back than the old envelope's lip; with the old lip the blocks' nozzles caught under the collar.
+  On the T3 block the exhaust collector's port stubs sit inside the exhaust lines' SS-810-6-6 reducing unions, so the
+  unions come off the stubs before the block rises (the full run of 2026-12-11 counted 49 contacts from the first step
+  with them on; `ft_checks.py swaps` re-runs the bed swap and the tube removal with them off: 0 with the holder off).
+- **Tube removal:** each half-shell of the beam tube's centre section slides clear of its own width plus 5 mm. In
+  FT-1 the −x half (47.6 mm wide) slides 54 mm before it meets the camera port ring (MK-19b); the +x half and both
+  of FT-1V's slide the full 60 mm.
 - **g4b and g4 on these parts:** see [g4b and g4](#g4b-and-g4-bracing-the-portals-round-3-not-the-default). Their
   diagonals meet the lid interlock, the fan and the cube's door knobs.
 
