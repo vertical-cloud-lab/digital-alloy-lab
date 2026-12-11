@@ -16,7 +16,7 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 | S2 | 228 | 6 | 46 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 21.76, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
 | FT-0 | 439 | 6 | 101 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
 | FT-1 | 530 | 6 | 133 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 547 | 5 | 158 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1V | 552 | 5 | 158 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
 | FT-1 (Thorlabs piston) | 525 | 6 | 131 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
 | FT-1 (bed d40) | 523 | 6 | 127 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
 | FT-1 (bed d25) | 525 | 6 | 128 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
@@ -664,7 +664,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | FT-0 | 18 | 0 | 30 | 46 | 44 | 2 | 0 | 0 | 0 of 11 | 4 of 18 | 0 of 0 |
 | FT-1 | 22 | 0 | 33 | 50 | 48 | 1 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
-| FT-1V | 17 | 0 | 26 | 41 | 37 | 4 | 0 | 0 | 0 of 9 | 4 of 19 | 0 of 11 |
+| FT-1V | 17 | 0 | 26 | 41 | 37 | 4 | 0 | 0 | 0 of 9 | 3 of 19 | 0 of 11 |
 | FT-1 (bed d40) | 20 | 0 | 30 | 51 | 49 | 1 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
 | FT-1 (bed d25) | 20 | 0 | 30 | 51 | 49 | 1 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
 

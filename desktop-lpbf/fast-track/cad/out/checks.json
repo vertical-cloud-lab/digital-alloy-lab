@@ -2687,7 +2687,7 @@
    }
   },
   "FT-1V": {
-   "n_parts": 547,
+   "n_parts": 552,
    "clashes": [
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -6945,7 +6945,7 @@
     "bench_blocked_in_place": 4,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 26
+    "seconds": 27
    },
    "bends": [
     {
@@ -8217,7 +8217,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 46
+    "seconds": 40
    },
    "bends": [
     {
@@ -9626,10 +9626,10 @@
     "backups": 9,
     "backups_blocked": 0,
     "bench": 19,
-    "bench_blocked_in_place": 4,
+    "bench_blocked_in_place": 3,
     "by_hand": 11,
     "by_hand_blocked": 0,
-    "seconds": 42
+    "seconds": 43
    },
    "bends": [
     {
@@ -10010,7 +10010,7 @@
      "route": "FT-1V bellows hose, KF25, 1 in. ID, 304 (McMaster 3497N23), length set by the route",
      "kind": "hose",
      "od_mm": 36.5,
-     "length_mm": 2093.9,
+     "length_mm": 2311.5,
      "bends": "-",
      "min_r_mm": 190.5,
      "smallest_r_mm": 190.5,
@@ -10829,9 +10829,9 @@
      "role": "nut",
      "af_mm": 20.64,
      "status": "combination wrench",
-     "combination_free_deg": 165.0,
-     "stubby_free_deg": 175.0,
-     "blockers": "FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21), Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+     "combination_free_deg": 155.0,
+     "stubby_free_deg": 150.0,
+     "blockers": "FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): block, FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): grip",
      "note": "-"
     },
     {
@@ -10840,9 +10840,9 @@
      "role": "bench",
      "af_mm": 26.99,
      "status": "combination wrench",
-     "combination_free_deg": 165.0,
-     "stubby_free_deg": 170.0,
-     "blockers": "FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21), Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+     "combination_free_deg": 185.0,
+     "stubby_free_deg": 185.0,
+     "blockers": "FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): motor, FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): grip",
      "note": "-"
     },
     {
@@ -10850,10 +10850,10 @@
      "hex": "P101972 hex (made up on the bench)",
      "role": "bench",
      "af_mm": 23.7,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21), Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+     "status": "combination wrench",
+     "combination_free_deg": 120.0,
+     "stubby_free_deg": 120.0,
+     "blockers": "FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): motor, FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): grip",
      "note": "-"
     },
     {
@@ -10918,7 +10918,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 41
+    "seconds": 36
    },
    "bends": [
     {
@@ -12291,7 +12291,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 35
+    "seconds": 36
    },
    "bends": [
     {
