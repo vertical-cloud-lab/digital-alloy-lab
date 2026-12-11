@@ -1,0 +1,935 @@
+{
+ "models": [
+  {
+   "key": "dsc_sta",
+   "model": "NETZSCH STA 449 F5 Jupiter",
+   "title": "Simultaneous thermal analyser (TG-DSC)",
+   "published_mm": [
+    600,
+    700,
+    650
+   ],
+   "model_mm": [
+    680,
+    702,
+    663
+   ],
+   "source": "NETZSCH key technical data (600 x 700 x 650/900 mm); look from NETZSCH's video and a lab's operating video, fitted with register.py",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "front_raised",
+     "holdout": false,
+     "before": 5.03,
+     "after": 2.75,
+     "picks": 19
+    },
+    {
+     "view": "lab_front",
+     "holdout": false,
+     "before": 6.59,
+     "after": 5.42,
+     "picks": 11
+    },
+    {
+     "view": "lab_left",
+     "holdout": true,
+     "before": 6.26,
+     "after": 6.06,
+     "picks": 9
+    }
+   ]
+  },
+  {
+   "key": "microbalance",
+   "model": "Sartorius Cubis II MCA6.6S-2S00-M",
+   "title": "Micro balance, 1 ug",
+   "published_mm": [
+    139,
+    340,
+    129
+   ],
+   "model_mm": [
+    439,
+    366,
+    129
+   ],
+   "source": "Sartorius Cubis II data sheet (module 340 x 139 x 129 mm, electronics 355 x 260 x 61 mm); the look from Sartorius's video",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "sartorius_109",
+     "holdout": false,
+     "before": 3.87,
+     "after": 1.73,
+     "picks": 9
+    }
+   ]
+  },
+  {
+   "key": "riffle_splitter",
+   "model": "Humboldt H-3971C (Jones type, 16 x 3.2 mm chutes)",
+   "title": "Micro riffle splitter",
+   "published_mm": [
+    110,
+    114,
+    148
+   ],
+   "model_mm": [
+    149,
+    152,
+    166
+   ],
+   "source": "Humboldt H-3971C page (chutes, hopper, pans); Gilson SP-171X photos for the look",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "gilson_3q",
+     "holdout": false,
+     "before": 10.34,
+     "after": 8.04,
+     "picks": 5
+    },
+    {
+     "view": "gilson_front",
+     "holdout": true,
+     "before": 6.01,
+     "after": 4.52,
+     "picks": 6
+    }
+   ]
+  },
+  {
+   "key": "lpbf_chamber",
+   "model": "Aconity MIDI build platform (170 mm), layout typical",
+   "title": "LPBF build area",
+   "published_mm": [
+    580,
+    565,
+    230
+   ],
+   "model_mm": [
+    604,
+    577,
+    430
+   ],
+   "source": "plate and tracks at real size (DAL PR #169, #243); the chamber's inside is a typical layout",
+   "origin": "this PR"
+  },
+  {
+   "key": "precision_saw",
+   "model": "LECO VC50 Vari/Cut (low-speed diamond saw)",
+   "title": "Precision sectioning saw",
+   "published_mm": [
+    432,
+    457,
+    330
+   ],
+   "model_mm": [
+    440,
+    456,
+    331
+   ],
+   "source": "LECO brochure 200-952 REV12 (2026) for the envelope, blade and speed; LECO's product photos and two videos of the machine for the layout (refs/precision_saw)",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "front_62",
+     "holdout": false,
+     "before": 10.89,
+     "after": 5.78,
+     "picks": 15
+    },
+    {
+     "view": "leco_photo",
+     "holdout": false,
+     "before": 11.6,
+     "after": 9.45,
+     "picks": 19
+    },
+    {
+     "view": "bid_02",
+     "holdout": true,
+     "before": 29.16,
+     "after": 28.36,
+     "picks": 13
+    },
+    {
+     "view": "side_70",
+     "holdout": true,
+     "before": 27.83,
+     "after": 26.12,
+     "picks": 8
+    }
+   ]
+  },
+  {
+   "key": "mount_press",
+   "model": "LECO MX400",
+   "title": "Hot mounting press",
+   "published_mm": [
+    203,
+    460,
+    546
+   ],
+   "model_mm": [
+    203,
+    464,
+    672
+   ],
+   "source": "the lab's video 'Making Bakelite Polishing Puck' (youtu.be/9m_hdgmu2Jw); LECO: 8 in wide, 1.25/1.5 in, 30/40/50 mm molds; depth and height read off the video (estimates)",
+   "origin": "byu-vcl (LECO MX400, from the lab's own video)"
+  },
+  {
+   "key": "polisher",
+   "model": "LECO PX500 semi-automatic",
+   "title": "Metallographic grinder-polisher",
+   "published_mm": [
+    558,
+    711,
+    677
+   ],
+   "model_mm": [
+    632,
+    729,
+    677
+   ],
+   "source": "the lab's SOP videos (BYU Vertical Cloud Lab channel), fitted with register.py; LECO's PX400/PX500 brochure (form 209-254) for the features; 533 x 711 x 635 mm is a reseller's series figure",
+   "origin": "byu-vcl (LECO PX500, fitted to the lab's SOP videos)"
+  },
+  {
+   "key": "fumehood",
+   "model": "Labconco Protector XStream 4 ft",
+   "title": "Ducted fume hood, on the floor beside the VLM",
+   "published_mm": [
+    1219,
+    958,
+    2431
+   ],
+   "model_mm": [
+    1219,
+    959,
+    2581
+   ],
+   "source": "Labconco's XStream page (18 in sash stop, 325 mm collar); 4 ft size from Fisher's and Labrepco's listings (1219 x 958 x 1499 mm); base cabinet estimated",
+   "origin": "byu-vcl (Labconco XStream)"
+  },
+  {
+   "key": "vhx",
+   "model": "Keyence VHX-7000 (VHX-S750E free-angle stand)",
+   "title": "Digital microscope, free-angle, 3-D",
+   "published_mm": [
+    630,
+    625,
+    716
+   ],
+   "model_mm": [
+    630,
+    625,
+    716
+   ],
+   "source": "Keyence VHX-7000N brochure KA1-1099 pp. 34-38 (EA-300 280 x 210 x 375 mm, 7.2 kg, 355 nm Nd:YAG, 10 um spot, H-U; VHX-S750E stage 171 x 168 mm, XY +-20 mm; controller 625 x 460 x 180 mm); EA-300 model page; the look from Keyence's VHX-7000N video, fitted with register.py",
+   "origin": "byu-vcl (Keyence VHX-7000, fitted)"
+  },
+  {
+   "key": "sem",
+   "model": "Hitachi TM4000PlusII",
+   "title": "Tabletop SEM with EDS and EBSD",
+   "published_mm": [
+    330,
+    614,
+    547
+   ],
+   "model_mm": [
+    832,
+    653,
+    547
+   ],
+   "source": "Hitachi High-Tech TM4000PlusII specifications (main unit 330 W x 614 D x 547 H mm, 54 kg; pump 144 x 270 x 216 mm); Hitachi's EDS brochure (AZtecOne analyser 290 x 260 x 330 mm); proportions fitted with register.py to Hitachi's TM4000II/PlusII product shot and CCEM's TM4000Plus videos; the 17 cm drawer travel from ac-dev-lab #132's TM4000II model",
+   "origin": "byu-vcl (Hitachi TM4000PlusII, fitted)"
+  },
+  {
+   "key": "density_balance",
+   "model": "Mettler Toledo XPR225DR + density kit 30460852",
+   "title": "Analytical balance with an Archimedes density kit",
+   "published_mm": [
+    170,
+    486,
+    292
+   ],
+   "model_mm": [
+    195,
+    494,
+    292
+   ],
+   "source": "Mettler Toledo, Reference Manual XPR Analytical Balances and Comparators (30419844), 9.4.1 'XPR analytical balances, full-height draft shield' drawing (PDF p. 206, printed 204), which lists the XPR225DR, and the technical data (PDF p. 203): https://www.mt.com/dam/P5/labtec/02_Analytical_Balances/10_Excellence_Line/RM_XPR_Analytical_and_Comparators_EN.pdf; Mettler Toledo, Reference Manual 'Density Kit for Analytical Balances, XPR, XPR Essential' (30419895C): https://www.mt.com/dam/P5/labtec/13_Accessories/Density_determination/03_Documentation/RM_DensityKit_XPR-XSR-analytical_en.pdf; the look from Mettler Toledo, 'How to mount XPR/XSR Analytical density kit' (youtu.be/b9Lm_9UVVzQ)",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "kit",
+     "holdout": false,
+     "before": 11.23,
+     "after": 7.57,
+     "picks": 17
+    },
+    {
+     "view": "wide",
+     "holdout": false,
+     "before": 4.46,
+     "after": 4.91,
+     "picks": 9
+    },
+    {
+     "view": "pan",
+     "holdout": true,
+     "before": 12.86,
+     "after": 13.96,
+     "picks": 6
+    }
+   ]
+  },
+  {
+   "key": "ultrasonic_bath",
+   "model": "Branson Bransonic CPX2800H",
+   "title": "Ultrasonic cleaner",
+   "published_mm": [
+    337,
+    304,
+    302
+   ],
+   "model_mm": [
+    337,
+    304,
+    303
+   ],
+   "source": "Branson spec sheet BCL-0002-12; manual 100-214-294; the look from Branson's CPX video",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "front",
+     "holdout": false,
+     "before": 9.32,
+     "after": 5.78,
+     "picks": 8
+    },
+    {
+     "view": "hand",
+     "holdout": false,
+     "before": 19.92,
+     "after": 4.88,
+     "picks": 6
+    }
+   ]
+  },
+  {
+   "key": "drying_oven",
+   "model": "Memmert UN30",
+   "title": "Drying oven",
+   "published_mm": [
+    585,
+    490,
+    704
+   ],
+   "model_mm": [
+    590,
+    510,
+    704
+   ],
+   "source": "memmert.com UN30 product PDF (dimensions and drawing); the look from frames of a UN30 video",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "front",
+     "holdout": false,
+     "before": 9.72,
+     "after": 2.45,
+     "picks": 7
+    },
+    {
+     "view": "left3q",
+     "holdout": false,
+     "before": 5.88,
+     "after": 6.04,
+     "picks": 7
+    },
+    {
+     "view": "open",
+     "holdout": true,
+     "before": 5.07,
+     "after": 4.89,
+     "picks": 8
+    }
+   ]
+  },
+  {
+   "key": "he_pycnometer",
+   "model": "Micromeritics AccuPyc II 1345",
+   "title": "Helium gas pycnometer",
+   "published_mm": [
+    222,
+    362,
+    200
+   ],
+   "model_mm": [
+    222,
+    363,
+    239
+   ],
+   "source": "AccuPyc II 1345 operator manual Rev B (envelope and cups); not registered",
+   "origin": "this PR"
+  },
+  {
+   "key": "furnace",
+   "model": "Nabertherm NAT 15/65",
+   "title": "Heat treatment and ageing furnace",
+   "published_mm": [
+    470,
+    790,
+    460
+   ],
+   "model_mm": [
+    510,
+    824,
+    510
+   ],
+   "source": "Nabertherm forced-convection chamber furnaces, tabletop (NAT 15/65: 470 x 790 x 460 mm, 60 kg, 650 C); the look from Nabertherm's NAT video, measured with register.py",
+   "origin": "byu-vcl (Nabertherm NAT 15/65, fitted)"
+  },
+  {
+   "key": "quench_tank",
+   "model": "Water tank with a lift basket (our design)",
+   "title": "Quench tank",
+   "published_mm": [
+    240,
+    200,
+    210
+   ],
+   "model_mm": [
+    240,
+    238,
+    326
+   ],
+   "source": "a stainless tank of water beside the furnace, for the T6's quench, with a basket that drops the rack in; size assumed",
+   "origin": "byu-vcl (our design)"
+  },
+  {
+   "key": "hardness",
+   "model": "Mitutoyo HM-220 Type D (AVPAK)",
+   "title": "Automatic micro-Vickers hardness tester",
+   "published_mm": [
+    533,
+    672,
+    595
+   ],
+   "model_mm": [
+    533,
+    696,
+    595
+   ],
+   "source": "Mitutoyo catalogue section K (HM-210/220: 315 x 671 x 595 mm, 43 kg; Type D motorized XY stage and autofocus; motorized turret); layout from Mitutoyo's photos",
+   "origin": "byu-vcl (Mitutoyo HM-220, catalogue)"
+  },
+  {
+   "key": "eddy_meter",
+   "model": "Foerster SIGMATEST 2.070",
+   "title": "Eddy-current conductivity meter",
+   "published_mm": [
+    102,
+    211,
+    40
+   ],
+   "model_mm": [
+    102,
+    235,
+    44
+   ],
+   "source": "Foerster datasheet (211 x 102 x 40 mm, 0.62 kg); the look from Foerster's setup video, fitted with register.py",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "product34",
+     "holdout": false,
+     "before": 5.07,
+     "after": 4.84,
+     "picks": 38
+    },
+    {
+     "view": "top",
+     "holdout": false,
+     "before": 2.02,
+     "after": 2.16,
+     "picks": 42
+    }
+   ]
+  },
+  {
+   "key": "laser_flash",
+   "model": "NETZSCH LFA 717 HyperFlash",
+   "title": "Flash thermal diffusivity analyser (contract lab)",
+   "published_mm": [
+    620,
+    626,
+    577
+   ],
+   "model_mm": [
+    620,
+    645,
+    583
+   ],
+   "source": "NETZSCH LFA 717 specification sheet (ranges, changer); dimensions not published: estimated from NETZSCH's videos and fitted with register.py",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "front",
+     "holdout": false,
+     "before": 2.1,
+     "after": 2.15,
+     "picks": 18
+    },
+    {
+     "view": "angle",
+     "holdout": true,
+     "before": 4.62,
+     "after": 4.78,
+     "picks": 18
+    }
+   ]
+  },
+  {
+   "key": "aging_rack",
+   "model": "Stainless tray and boats (our layout)",
+   "title": "Aging rack: tray, five boats, 20 coupons",
+   "published_mm": [
+    160,
+    142,
+    16
+   ],
+   "model_mm": [
+    160,
+    142,
+    16
+   ],
+   "source": "sized to the NAT 15/65's chamber (about 300 x 340 x 150 mm) and to 10 x 10 x 3 mm coupons; our layout",
+   "origin": "this PR"
+  },
+  {
+   "key": "icp_oes",
+   "model": "Agilent 5900 ICP-OES (SVDV) + SPS 4",
+   "title": "ICP-OES with autosampler",
+   "published_mm": [
+    625,
+    740,
+    887
+   ],
+   "model_mm": [
+    625,
+    741,
+    887
+   ],
+   "source": "Agilent 5800/5900 Site Preparation Guide G8020-90003 (W x D x H, chimney, SPS 4); look from two labs' videos of a 5900 (youtu.be/SU6AoWTDZcY, youtu.be/VkMy6cp2-Y0), fitted with register.py",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "front24",
+     "holdout": false,
+     "before": 4.54,
+     "after": 3.3,
+     "picks": 16
+    },
+    {
+     "view": "front79",
+     "holdout": false,
+     "before": 4.09,
+     "after": 2.46,
+     "picks": 15
+    },
+    {
+     "view": "asu56",
+     "holdout": true,
+     "before": 3.36,
+     "after": 3.65,
+     "picks": 8
+    }
+   ]
+  },
+  {
+   "key": "onh_analyzer",
+   "model": "LECO ONH836",
+   "title": "Inert gas fusion O/N/H analyzer",
+   "published_mm": [
+    762,
+    711,
+    928
+   ],
+   "model_mm": [
+    784,
+    777,
+    928
+   ],
+   "source": "LECO's published W x D x H; look from LECO's and a dealer's ONH836 videos, fitted with register.py",
+   "origin": "this PR",
+   "fit": [
+    {
+     "view": "leco14",
+     "holdout": false,
+     "before": 26.49,
+     "after": 5.72,
+     "picks": 5
+    },
+    {
+     "view": "leco22",
+     "holdout": false,
+     "before": 20.39,
+     "after": 2.96,
+     "picks": 10
+    },
+    {
+     "view": "dealer40",
+     "holdout": true,
+     "before": 6.39,
+     "after": 13.91,
+     "picks": 12
+    }
+   ]
+  },
+  {
+   "key": "microwave_digester",
+   "model": "CEM MARS 6",
+   "title": "Microwave digestion system",
+   "published_mm": [
+    533,
+    635,
+    635
+   ],
+   "model_mm": [
+    533,
+    705,
+    680
+   ],
+   "source": "CEM's published W x D x H; look from CEM's product photos",
+   "origin": "this PR"
+  },
+  {
+   "key": "heat_sealer",
+   "model": "Uline H-163 class, 8 in",
+   "title": "Impulse heat sealer",
+   "published_mm": [
+    320,
+    81,
+    150
+   ],
+   "model_mm": [
+    320,
+    81,
+    150
+   ],
+   "source": "Uline H-163's published size (12.6 x 3.2 x 5.9 in); look from Uline's photos",
+   "origin": "this PR"
+  },
+  {
+   "key": "ship_box",
+   "model": "corrugated box with a foam insert",
+   "title": "Insulated shipper",
+   "published_mm": [
+    305,
+    230,
+    150
+   ],
+   "model_mm": [
+    305,
+    230,
+    150
+   ],
+   "source": "a standard 12 x 9 x 6 in box (estimate)",
+   "origin": "this PR"
+  },
+  {
+   "key": "bench_drill",
+   "model": "small bench drill press (8 in class)",
+   "title": "Bench drill press",
+   "published_mm": [
+    230,
+    360,
+    560
+   ],
+   "model_mm": [
+    350,
+    430,
+    540
+   ],
+   "source": "estimate from 8 in bench drill presses' catalogue sizes",
+   "origin": "this PR"
+  },
+  {
+   "key": "gas_supply",
+   "model": "Ar 5.0, US size 300 cylinder",
+   "title": "Argon cylinder and regulator",
+   "published_mm": [
+    355,
+    275,
+    1647
+   ],
+   "model_mm": [
+    315,
+    315,
+    1538
+   ],
+   "source": "cylinder charts (size 300)",
+   "origin": "this PR"
+  },
+  {
+   "key": "vacuum_pump",
+   "model": "Edwards RV5",
+   "title": "Rotary vane vacuum pump",
+   "published_mm": [
+    430,
+    158,
+    225
+   ],
+   "model_mm": [
+    440,
+    160,
+    220
+   ],
+   "source": "Edwards RV brochure",
+   "origin": "this PR"
+  },
+  {
+   "key": "tongs",
+   "model": "Crucible tongs, 16 in (400 mm), plated steel",
+   "title": "Furnace tongs",
+   "published_mm": [
+    400,
+    30,
+    40
+   ],
+   "model_mm": [
+    398,
+    13,
+    56
+   ],
+   "source": "a common 16 in crucible / furnace tongs; proportions estimated",
+   "origin": "this PR"
+  },
+  {
+   "key": "quench_bath",
+   "model": "Stainless bath with a lift-out basket (our layout)",
+   "title": "Water quench bath",
+   "published_mm": [
+    240,
+    200,
+    210
+   ],
+   "model_mm": [
+    248,
+    208,
+    258
+   ],
+   "source": "byu-vcl's quench tank's 240 x 200 x 210 mm, filled to 165 mm with tap water; the basket and its bail are ours, for a quench by hand",
+   "origin": "this PR"
+  },
+  {
+   "key": "hv_manual",
+   "model": "Mitutoyo HM-220 Type D (AVPAK)",
+   "title": "Micro-Vickers hardness tester",
+   "published_mm": [
+    533,
+    672,
+    595
+   ],
+   "model_mm": [
+    618,
+    672,
+    595
+   ],
+   "source": "byu-vcl's HM-220 (instruments_r7): Mitutoyo catalogue section K (main unit 315 x 671 x 595 mm, 43 kg) and Mitutoyo's photos; the stage made manual here",
+   "origin": "this PR"
+  },
+  {
+   "key": "furnace_hinged",
+   "model": "Nabertherm NAT 15/65",
+   "title": "Heat treatment and ageing furnace",
+   "published_mm": [
+    470,
+    790,
+    460
+   ],
+   "model_mm": [
+    508,
+    824,
+    510
+   ],
+   "source": "Nabertherm forced-convection chamber furnaces, tabletop (NAT 15/65: 470 x 790 x 460 mm, 60 kg, 650 C); the look from Nabertherm's NAT video, measured with register.py",
+   "origin": "this PR"
+  },
+  {
+   "key": "lpbf_exterior",
+   "model": "Aconity3D AconityMIDI (byu-vcl's model)",
+   "title": "Metal LPBF printer",
+   "published_mm": [
+    2450,
+    1500,
+    2320
+   ],
+   "model_mm": [
+    2472,
+    1234,
+    2324
+   ],
+   "source": "Aconity's spec (envelope, build space), configurator layers and front photos (layout); depths inferred",
+   "origin": "this PR"
+  }
+ ],
+ "audits": {
+  "sop01_c1": {
+   "frames_in_collision": 9,
+   "pairs": 3,
+   "every": 3
+  },
+  "sop01_c2": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop01_c3": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop01_c4": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop01_c5": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop01_c6": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop02_c1": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop02_c2": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop02_c3": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop02_c4": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop02_c5": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop02_c6": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop02_c7": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop03_c1": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop03_c2": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop03_c3": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop03_c4": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop03_c5": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop04_c1": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop04_c2": {
+   "frames_in_collision": 3,
+   "pairs": 4,
+   "every": 3
+  },
+  "sop04_c3": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop04_c4": {
+   "frames_in_collision": 9,
+   "pairs": 3,
+   "every": 3
+  },
+  "sop04_c5": {
+   "frames_in_collision": 2,
+   "pairs": 2,
+   "every": 3
+  },
+  "sop04_c6": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop05_c1": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop05_c2": {
+   "frames_in_collision": 1,
+   "pairs": 1,
+   "every": 3
+  },
+  "sop05_c3": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop05_c4": {
+   "frames_in_collision": 12,
+   "pairs": 2,
+   "every": 3
+  },
+  "sop05_c5": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  },
+  "sop05_c6": {
+   "frames_in_collision": 0,
+   "pairs": 0,
+   "every": 3
+  }
+ }
+}

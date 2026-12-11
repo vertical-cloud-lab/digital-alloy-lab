@@ -1,0 +1,147 @@
+{
+ "scene": "sop05_c2",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 1,
+ "allow": [
+  [
+   "op/glove*",
+   "jar/*"
+  ],
+  [
+   "op/glove*",
+   "spatula/*"
+  ],
+  [
+   "op/glove*",
+   "nozzle/*"
+  ],
+  [
+   "op/glove*",
+   "heat_sealer:arm*"
+  ],
+  [
+   "op/glove*",
+   "bench_drill:*"
+  ],
+  [
+   "op/glove*",
+   "crm/*"
+  ],
+  [
+   "op/glove*",
+   "boat/*"
+  ],
+  [
+   "op/glove*",
+   "cap/*"
+  ],
+  [
+   "op/glove*",
+   "bag*/*"
+  ],
+  [
+   "nozzle/*",
+   "bag/*"
+  ],
+  [
+   "bag*/*",
+   "heat_sealer:*"
+  ],
+  [
+   "cube/*",
+   "bench_drill:*"
+  ],
+  [
+   "feedstock/*",
+   "bench_drill:*"
+  ],
+  [
+   "spatula/*",
+   "riffle_splitter:*"
+  ],
+  [
+   "spatula/*",
+   "boat*"
+  ],
+  [
+   "bench_drill:quill*",
+   "bench_drill:body*"
+  ],
+  [
+   "cap/*",
+   "vial/*"
+  ],
+  [
+   "boat/*",
+   "balance/*"
+  ],
+  [
+   "boatpowder/*",
+   "boat/*"
+  ],
+  [
+   "riffle_splitter:split*",
+   "riffle_splitter:pan*"
+  ],
+  [
+   "riffle_splitter:feed*",
+   "*"
+  ],
+  [
+   "riffle_splitter:stream*",
+   "*"
+  ],
+  [
+   "vialfill/*",
+   "vial/*"
+  ],
+  [
+   "bag_sealed/*",
+   "bag/*"
+  ],
+  [
+   "hose/*",
+   "*"
+  ],
+  [
+   "op/glove*",
+   "vial*"
+  ],
+  [
+   "op/glove*",
+   "jarcap/*"
+  ],
+  [
+   "jarcap/*",
+   "jar/*"
+  ],
+  [
+   "riffle_splitter:split*",
+   "riffle_splitter:body*"
+  ],
+  [
+   "spatula/*",
+   "toolcup/*"
+  ],
+  [
+   "op/glove*",
+   "boatpowder/*"
+  ],
+  [
+   "feedstock_v/*",
+   "bench_drill:*"
+  ]
+ ],
+ "pairs": {
+  "feedstock_v/al_metal0 | cube/al_part0": {
+   "frames": 1,
+   "first": 3308,
+   "last": 3308,
+   "max_depth_mm": 12.43,
+   "steps": [
+    "Send 4"
+   ]
+  }
+ }
+}

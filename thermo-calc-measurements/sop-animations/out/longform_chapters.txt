@@ -1,0 +1,32 @@
+0:00 Intro
+0:14 SOP 01 · DSC
+1:58 SOP 01 · Equipment and set-up
+3:07 SOP 01 · Calibration
+3:39 SOP 01 · The program
+4:47 SOP 01 · After the run and the analysis
+5:49 SOP 01 · Acceptance, export, open questions
+6:23 SOP 02 · Single tracks
+7:44 SOP 02 · Preparation 1 · Image first
+8:22 SOP 02 · Preparation 2 · Section and hot-mount
+9:58 SOP 02 · Preparation 3 · Grind and polish
+11:05 SOP 02 · Preparation 4 · Etch
+11:47 SOP 02 · Preparation 5 · Image and measure
+12:28 SOP 02 · Analysis and acceptance
+13:22 SOP 03 · Density
+15:21 SOP 03 · Archimedes (ASTM B962-type)
+16:54 SOP 03 · Weighing: three times in air, three in water
+18:31 SOP 03 · Sections: porosity, pore type and cracks
+19:51 SOP 03 · Notes
+20:21 SOP 04 · Hardness, conductivity, aging
+21:04 SOP 04 · Aging
+23:33 SOP 04 · Vickers hardness (ASTM E384)
+24:59 SOP 04 · Eddy-current conductivity (%IACS)
+26:27 SOP 04 · Thermal conductivity by laser flash (ASTM E1461)
+27:55 SOP 04 · Analysis
+28:43 SOP 05 · Composition, O/N/H
+29:23 SOP 05 · Send
+31:39 SOP 05 · Handling
+32:39 SOP 05 · At the contract lab: digestion and ICP-OES
+34:10 SOP 05 · At the contract lab: O, N and H
+35:30 SOP 05 · Analysis
+36:26 What is checked, and what is not
