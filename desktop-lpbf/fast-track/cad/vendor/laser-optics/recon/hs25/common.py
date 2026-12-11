@@ -20,5 +20,12 @@ PHOTO_ID = {"04": "gycAAeSwjEBqotiu", "06": "i6EAAeSwpRJqotiu", "08": "vZwAAeSwP
 X0, YIN, ZIN = -57.15, -29.88, 30.0
 
 
+def fitted():
+    """The stack fit lo_parts.py adopts (stackfit3.py: photos 06, 08 and 09) as {name: value} over stackfit2.NAMES."""
+    import json  # noqa: PLC0415
+    d = json.loads((CAL / "stackfit3.json").read_text())
+    return dict(zip(d["names"], d["p"]))
+
+
 def photo(view):
     return SRC / f"L3_{PHOTO_ID[view]}.jpg"

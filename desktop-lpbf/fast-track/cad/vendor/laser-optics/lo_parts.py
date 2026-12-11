@@ -472,41 +472,47 @@ def hurryscan25():
 #    on its chamfer, input plate and the rail it bolts to (grade B at the drawn face it bolts to; its bodies C, fitted
 #    to calibrated listing photos, since no drawing of the stack is public)
 # --------------------------------------------------------------------------------------------------
-# Fitted to the seller's photos 06 and 08, with the cameras calibrated on the housing (section 2), and laid out from
-# photo 04's 4-up of the stack taken apart; recon/hs25/README.md has the method, each fit and its residuals (photo
-# 09, held out of the fit, sees 10 of the stack's features within 4.4 px RMS, about 1.5 mm, IoU 0.930). Stack
-# coordinates: a out from the head's entrance face (-x), b along +z from the input axis, c along +y from it.
-# - Block: 11 dimensions fitted to 14 corners (9 seen in both views; 2.25 px RMS in 08, 3.2 px in 06), 1 sigma with
-#   the cameras' share: a 68.9 +- 0.7 to 152.1 +- 1.0, b -40.0 +- 1.1 to 43.4 +- 1.4, c -42.0 +- 1.7 to 44.3 +- 1.3;
-#   a 45 deg chamfer across its far, -z edge, legs 58.8 +- 1.0, carries the mount. A Ø44 boss under it takes the turret's lens cell.
-# - Input plate on the block's +z face: 6.1 +- 2.0 thick, c -39.0 +- 2.0 to 41.7 +- 2.8, from the head's face to the
-#   block's top. Back-projected onto its face in photo 08: the port Ø48.8 +- 1.2 (rim 0.6 mm RMS) on the input axis at
-#   a 110.3 +- 1.0; 4 counterbored M4 into the block on a 48 x 50 rectangle round it; 4 tapped holes for the
-#   collimator's flange on a Ø70 circle on the a and c axes (+-0.5); 3 counterbored M4 at a 14.6 into the rail, 30
+# Fitted to the seller's photos 06, 08 and 09, with the cameras calibrated on the housing (section 2), and laid out
+# from photo 04's 4-up of the stack taken apart; recon/hs25/README.md has the method, each fit and its residuals. Photo
+# 09 was first held out: the 06-and-08 fit predicted 10 of its features to 4.4 px RMS (about 1.5 mm), IoU 0.930.
+# Stack coordinates: a out from the head's entrance face (-x), b along +z from the input axis, c along +y from it.
+# - Block and plate: 12 dimensions (recon/hs25/stackfit3.py) fitted to 20 corners in 06, 08 and 09 and the 4 tapped
+#   holes round the port in 08 (2.2 px sigma; 3.3, 2.6 and 1.9 px RMS per corner in 06, 08 and 09, the holes 1.0),
+#   photo 09's camera fitted with them, tied to its housing corners. 1 sigma with cameras 06 and 08's share: block a
+#   68.6 +- 0.5 to 151.3 +- 0.7, b -40.6 +- 0.9 to 42.5 +- 0.9, c -42.5 +- 1.4 to 43.2 +- 0.9 (82.6 x 83.1 x 85.8,
+#   +-0.7 / 0.7 / 1.0); a 45 deg chamfer across its far, -z edge, legs 57.5 +- 0.6, carries the mount. A Ø44 boss under
+#   it takes the turret's lens cell.
+# - Input plate on the block's +z face: 7.3 +- 0.8 thick (its outer face at b 49.8 +- 0.6), c -38.7 +- 0.9 to
+#   42.3 +- 1.0, from the head's face to a 152.3 +- 0.8. The port is on the input axis (the beam turns there) at a
+#   110.4 +- 0.5, inside the 4 tapped holes for the collimator's flange, on a Ø70 circle on the a and c axes (+-0.5);
+#   back-projected onto the face in photo 08 (recon/hs25/bp.py): the port's rim Ø48.7 +- 1.2 (0.6 mm RMS), 4
+#   counterbored M4 into the block on a 48 x 50 rectangle round it, 3 counterbored M4 at a 14.8 into the rail, 30
 #   apart about c 9.5.
-# - The mirror is under the port (a 110.3), 15.8 below the chamfer face, seen through the mount's oval window
+# - The mirror is under the port (a 110.4), about 17 below the chamfer face, seen through the mount's oval window
 #   (photos 04, 06): the chamfer face is not the mirror's plane.
 # - Turret (its silhouettes in 06 and 08, a cylinder on the input axis): a sleeve Ø54 +- 1.1 from the base plate to a
 #   27.5, a brass focus ring Ø55.5 to 34, a knurled lock ring Ø55 to 41.4 (heights +-2), the black lens cell Ø32
 #   (photo 04) above it, into the block's boss.
-# - Rail: on the entrance face's two M6 (b 34.93; c -38.1 and 57.15), 17 tall (b 26.4 up to the plate), 30 +- 4 out
-#   from the face (photo 08's picks give 33-36), its ends cut at 45 deg (photos 04, 06, 08). Base plate: under the turret on the face's 4 x M4 and 2 x 4H7,
-#   6 +- 2 thick (its outline is an estimate).
+# - Rail: on the entrance face's two M6 (b 34.93; c -38.1 and 57.15), from b 28.5 up to the plate (14 tall: its foot
+#   clears the turret's Ø55.5 brass ring by 0.75; at b 26.4 it cut 136 mm3 into the turret), 30 +- 4 out from the
+#   face (photo 08's picks give 33-36), its ends cut at 45 deg (photos 04, 06, 08). Base plate: under the
+#   turret on the face's 4 x M4 and 2 x 4H7, 6 +- 2 thick (its outline is an estimate).
 # - Mount: 6 thick, 74 x 82 with 45 deg corners, an oval window 44 x 20 over the mirror; 2 knurled thumbscrews (their
-#   heads 19-20 off the chamfer), 4 spring screws and a pivot screw (+-3).
+#   heads 18-19 off the chamfer), 4 spring screws and a pivot screw (+-3).
 # clock_deg turns the stack about the input axis (90: the port faces +z, as delivered).
 STACK = dict(clock_deg=90.0, base=(6.0, -29.0, 25.0, 40.0),
              turret=((6.0, 27.5, 54.0), (27.5, 34.0, 55.5), (34.0, 41.4, 55.0)), cell=(41.4, 71.5, 32.0),
-             boss=(47.0, 44.0, 33.0), block=(68.9, 152.1, -40.0, 43.4, -42.0, 44.3), chamfer=58.8,
-             plate=(6.1, -39.0, 41.7, 152.1), port=(110.3, 48.8), plate_screws=((85.7, 133.7), 24.9),
-             mount=(6.0, 8.0, 82.0, -40.0, 42.3, 8.0), window=(44.0, 20.0), mirror=(38.0, 6.0),
-             rail=(30.0, 26.4, -46.5, 65.5, 10.0))
+             boss=(47.0, 44.0, 33.0), block=(68.6, 151.3, -40.6, 42.5, -42.5, 43.2), chamfer=57.5,
+             plate=(7.3, -38.7, 42.3, 152.3), port=(110.4, 48.7), plate_screws=((85.9, 133.8), 24.9),
+             mount=(6.0, 7.8, 81.8, -40.7, 41.5, 8.0), window=(44.0, 20.0), mirror=(38.0, 6.0),
+             rail=(30.0, 28.5, -46.5, 65.5, 10.0))
 # (up the chamfer from its bottom edge, c): the thumbscrews' heads triangulated in 06 and 08 (0.8-2.5 px), the spring
-# and pivot screws back-projected in 06 at their heads' height, the 4th spring (hidden in 06) from photo 04
-STACK_MOUNT_HW = dict(thumb=((68.7, 29.0), (70.0, -22.1)), spring=((70.5, 15.2), (57.0, 29.1), (30.9, 26.1), (65.0, -4.7)),
-                      pivot=((17.8, 29.6),))
-STACK_SIDE_HOLES = dict(c1=((142.7, 33.1), (94.8, -5.7), (79.8, -30.4), (79.7, 33.8)),   # (a, b): photo 08
-                        c0=((78.9, -32.0), (113.7, 37.7)))                                # photo 06
+# and pivot screws back-projected in 06 at their heads' height, the 4th spring (hidden in 06) from photo 04, moved
+# with the rest of the mount (recon/hs25/mount.py on the chamfer of stackfit3.py)
+STACK_MOUNT_HW = dict(thumb=((68.8, 29.0), (70.1, -22.1)), spring=((70.2, 14.4), (56.7, 28.3), (30.7, 25.3), (64.7, -5.5)),
+                      pivot=((17.6, 28.8),))
+STACK_SIDE_HOLES = dict(c1=((142.3, 32.2), (94.4, -6.6), (79.3, -31.3), (79.2, 32.9)),   # (a, b): photo 08
+                        c0=((79.2, -32.5), (113.9, 37.2)))                                # photo 06
 
 
 def stack_axes(clock_deg=None):
@@ -602,7 +608,7 @@ def input_stack(clock_deg=None):
     holes = [(am + 35.0, 0.0), (am - 35.0, 0.0), (am, 35.0), (am, -35.0)]                 # M4 for the collimator
     for aa, cc in holes:
         plate = plate.cut(scyl(1.65, (aa, b1 - 1, cc), (0, 1, 0), tp_ + 2))
-    for aa, cc in [(aa, cc) for aa in (pa0, pa1) for cc in (-pc, pc)] + [(14.6, cc) for cc in (-20.5, 9.5, 39.5)]:
+    for aa, cc in [(aa, cc) for aa in (pa0, pa1) for cc in (-pc, pc)] + [(14.8, cc) for cc in (-20.5, 9.5, 39.5)]:
         plate = plate.cut(scyl(2.25, (aa, b1 - 1, cc), (0, 1, 0), tp_ + 2))
         plate = plate.cut(scyl(3.75, (aa, b1 + tp_ - 4.0, cc), (0, 1, 0), 5.0))          # counterbores
     rh, rb0, rc0, rc1, re = S["rail"]
@@ -613,7 +619,7 @@ def input_stack(clock_deg=None):
     for cc in (-38.1, 57.15):                                                              # 2 x M6 into the face
         rail = rail.cut(scyl(3.3, (-1, 34.93, cc), (1, 0, 0), rh + 2)).cut(scyl(5.5, (rh - 6.5, 34.93, cc), (1, 0, 0), 7))
     for cc in (-20.5, 9.5, 39.5):                                                          # 3 x M4 for the plate
-        rail = rail.cut(scyl(1.65, (14.6, b1 + 1, cc), (0, -1, 0), 11.0))
+        rail = rail.cut(scyl(1.65, (14.8, b1 + 1, cc), (0, -1, 0), 11.0))
     port_pt = P(am, b1 + tp_, 0)
     return dict(base=base, turret=turret, cell=cell, block=blk, mirror_glass=glass, mount=mount, plate=plate, rail=rail,
                 port=((port_pt.x, port_pt.y, port_pt.z), (-u.x, -u.y, -u.z)),
@@ -659,7 +665,8 @@ ADAPTER = dict(flange=(84.0, 8.0, 4.0), sleeve=(42.0, 28.0), holes=35.0, lip=3.0
 def collimator_adapter():
     """MK-22b, redrawn for the input plate: an 84 x 84 x 8 flange on the plate's 4 tapped holes round the port, measured
     on a Ø70 circle on the stack's a and c axes (#363, recon/hs25/bp.py, +-0.5; was 56 x 56 on a 44 mm square, est.),
-    so it overhangs the plate's 80.6 width by about 2 mm a side, and a slit sleeve Ø42 x 28 bored to the collimator (Ø27.1, cut to the measured diameter) with an
+    so it overhangs the plate's -c edge by 3.3 mm (the plate spans c -38.7 to 42.3 about the port), and a slit sleeve
+    Ø42 x 28 bored to the collimator (Ø27.1, cut to the measured diameter) with an
     M4 clamp boss. Local frame as ipg_collimator(): the beam along +z, the flange's plate face on z = 0, the sleeve
     toward -z; local x along the stack's s (away from the head), y along v. The boss runs the sleeve's full length (no
     undercut under it), and the slit runs from the bore out through the boss, stopping 2 mm short of the flange; the

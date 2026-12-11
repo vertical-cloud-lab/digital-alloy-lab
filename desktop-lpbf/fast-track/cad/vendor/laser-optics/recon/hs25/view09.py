@@ -1,6 +1,7 @@
 """Photo 09 as a third, held-out view. It shows the input stack past the head, from the head's far end: the block's +y face
 (its pentagon, with the chamfer and the 4 side holes) and the input plate's outer face with the port. None of its
-pixels went into the fit (stackfit2.py used photos 06 and 08).
+pixels went into stackfit2.py's fit (photos 06 and 08), so steps 1-3 test that fit on it. Afterwards stackfit3.py put
+its 6 block and plate corners (S1-S6) into the fit, which lo_parts.py now uses: step 4 measures that model.
 
 1. Its camera is calibrated on the housing alone: 7 corners, each the meeting of two edge lines that OpenCV's LSD found
    (their pixels below), with the principal point at the image's center and a loose prior on f (2700 +- 250 px, from
@@ -9,8 +10,9 @@ pixels went into the fit (stackfit2.py used photos 06 and 08).
 2. The fitted stack (lo_parts.input_stack()) is projected through that camera and compared with 10 features picked in
    the photo: 5 corners of the block's +y face, its 4 side holes and the plate's far corner.
 3. A camera fitted to the housing and the stack together, the stack held at the model, checks that the two agree.
-4. With --iou: SAM 2.1's mask of the visible stack against the model's stack silhouette less the housing's (the housing
-   stands in front of the stack here), through the housing-only camera; the housing's own pixels are left out.
+4. With --iou: SAM 2.1's mask of the visible stack against the model's (lo_parts.input_stack(): since stackfit3.py,
+   not held out) stack silhouette less the housing's (the housing stands in front of the stack here), through the
+   housing-only camera; the housing's own pixels are left out. The 2-view model, held out, gave 0.930.
 
 Writes CAL/view09.json (and CAL/iou_09.png with --iou: an overlay on the seller's photo, so it stays in /tmp)."""
 import json
@@ -78,7 +80,7 @@ HOUSING = {   # (head point, pixel, weight)
     "Kc (xf, y1, 0)": ((XF, Y1, 0.0), meet(seg_line(36, 7), hline(RIGHT)), 0.3),
     "Kf (xf, y0, 0)": ((XF, Y0, 0.0), meet(seg_line(0), hline(RIGHT)), 0.3),
 }
-A0, A1, B0, B1, C1, CH = 68.9, 152.1, -40.0, 43.4, 44.3, 58.8    # lo_parts.STACK["block"], ["chamfer"]
+A0, A1, B0, B1, C1, CH = 68.9, 152.1, -40.0, 43.4, 44.3, 58.8    # the 2-view fit (stackfit2.py), as held out
 STACK = {     # (head point, pixel); holes by eye on a 2.4x crop, S3 on the chamfer's line where the b0 edge leaves it
     "S1 block (a1, b1)": (H(A1, B1, C1), meet(seg_line(33), seg_line(17))),
     "S2 block (a1, b0 + ch)": (H(A1, B0 + CH, C1), meet(seg_line(33), seg_line(21))),

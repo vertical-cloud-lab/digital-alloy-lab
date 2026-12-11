@@ -1,13 +1,14 @@
 """Back-projection: a pixel's ray from a calibrated camera, cut with a known plane of the stack. Measures the input
 plate's port (a circle fitted to 8 rim points on the plate's outer face, at its fitted height and +-1.9 mm) and the
 plate's holes (4 counterbored M4 into the block, 4 tapped holes round the port, 3 counterbored M4 into the rail) in
-photo 08. Prints (a, c) on the face b = b1 + tp of stackfit2.py (43.42 + 6.11)."""
+photo 08. Prints (a, c) on the face b = b1 + tp of the adopted fit (common.fitted(): stackfit3.py)."""
 import sys
 
 import cv2
 import numpy as np
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+from common import fitted  # noqa: E402
 from tri import CAM, X0, YIN, ZIN  # noqa: E402
 
 
@@ -38,7 +39,9 @@ def circle_fit(pts):
 
 
 if __name__ == "__main__":
-    B = 43.42 + 6.11
+    F = fitted()
+    B = F["b1"] + F["tp"]
+    print(f"plate's outer face b = {B:.2f}")
     rim_px = [(400.5, 150), (410, 115), (432, 102), (460, 125), (472, 160), (468, 200), (455, 219), (418, 200)]
     for bb in (B - 1.9, B, B + 1.9):
         rim = np.array([on_plane_b("08", uv, bb)[[0, 2]] for uv in rim_px])

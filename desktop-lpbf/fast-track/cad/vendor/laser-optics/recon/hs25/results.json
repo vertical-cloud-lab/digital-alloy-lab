@@ -525,24 +525,122 @@
     "corner": "P_out_cp0_a0",
     "error_px": 0.29
    }
-  ]
+  ],
+  "superseded_by": "stack_fit3 (photo 09 and the tapped holes added); kept as the fit photo 09 was held out of"
  },
  "port_and_plate_holes": {
-  "plane": "the plate's outer face, b = 49.53 +- 2.03 (b1 + tp); results at b 47.6 / 49.5 / 51.4",
+  "two_view": {
+   "plane": "the plate's outer face, b = 49.53 +- 2.03 (b1 + tp); results at b 47.6 / 49.5 / 51.4",
+   "port_rim_fit": {
+    "a": [
+     110.0,
+     111.1,
+     112.1
+    ],
+    "c": [
+     -2.2,
+     0.4,
+     3.0
+    ],
+    "d": [
+     48.9,
+     48.8,
+     48.6
+    ],
+    "rim_rms_mm": 0.57,
+    "n_points": 8
+   },
+   "tapped_4_round_port (a, c)": [
+    [
+     144.8,
+     -0.1
+    ],
+    [
+     110.5,
+     -35.2
+    ],
+    [
+     110.7,
+     35.4
+    ],
+    [
+     75.3,
+     -0.1
+    ]
+   ],
+   "counterbored_4_into_block (a, c)": [
+    [
+     134.6,
+     -24.6
+    ],
+    [
+     132.7,
+     25.3
+    ],
+    [
+     86.0,
+     -24.7
+    ],
+    [
+     85.4,
+     25.1
+    ]
+   ],
+   "counterbored_3_into_rail (a, c)": [
+    [
+     14.5,
+     -20.6
+    ],
+    [
+     14.7,
+     9.9
+    ],
+    [
+     14.5,
+     39.2
+    ]
+   ],
+   "model": {
+    "port": {
+     "a": 110.3,
+     "c": 0.0,
+     "d": 48.8,
+     "a_sd": 1.0,
+     "d_sd": 1.2,
+     "note": "a from the 4 tapped holes' center (110.33, 0.0), on the input axis; d from the rim; the tapped holes on a \u00d870 circle on the a and c axes (+-0.5)"
+    },
+    "plate_screws_into_block": {
+     "a": [
+      85.7,
+      133.7
+     ],
+     "c": 24.9
+    },
+    "plate_screws_into_rail": {
+     "a": 14.6,
+     "c": [
+      -20.5,
+      9.5,
+      39.5
+     ]
+    }
+   }
+  },
+  "plane": "the plate's outer face, b = 49.80 +- 0.55 (stackfit3.py: b1 + tp); bp.py's results at b 47.9 / 49.8 / 51.7",
   "port_rim_fit": {
    "a": [
-    110.0,
-    111.1,
-    112.1
+    110.1,
+    111.2,
+    112.3
    ],
    "c": [
-    -2.2,
-    0.4,
-    3.0
+    -1.8,
+    0.8,
+    3.4
    ],
    "d": [
     48.9,
-    48.8,
+    48.7,
     48.6
    ],
    "rim_rms_mm": 0.57,
@@ -550,72 +648,72 @@
   },
   "tapped_4_round_port (a, c)": [
    [
-    144.8,
-    -0.1
-   ],
-   [
-    110.5,
-    -35.2
+    144.9,
+    0.3
    ],
    [
     110.7,
-    35.4
+    -34.8
    ],
    [
-    75.3,
-    -0.1
+    110.8,
+    35.8
+   ],
+   [
+    75.5,
+    0.3
    ]
   ],
   "counterbored_4_into_block (a, c)": [
    [
-    134.6,
-    -24.6
+    134.7,
+    -24.2
    ],
    [
-    132.7,
-    25.3
+    132.8,
+    25.7
    ],
    [
-    86.0,
-    -24.7
+    86.2,
+    -24.4
    ],
    [
-    85.4,
-    25.1
+    85.6,
+    25.5
    ]
   ],
   "counterbored_3_into_rail (a, c)": [
    [
-    14.5,
-    -20.6
+    14.7,
+    -20.3
+   ],
+   [
+    14.9,
+    10.2
    ],
    [
     14.7,
-    9.9
-   ],
-   [
-    14.5,
-    39.2
+    39.6
    ]
   ],
   "model": {
    "port": {
-    "a": 110.3,
+    "a": 110.4,
     "c": 0.0,
-    "d": 48.8,
-    "a_sd": 1.0,
+    "d": 48.7,
+    "a_sd": 0.5,
     "d_sd": 1.2,
-    "note": "a from the 4 tapped holes' center (110.33, 0.0), on the input axis; d from the rim; the tapped holes on a \u00d870 circle on the a and c axes (+-0.5)"
+    "note": "a from stackfit3.py (the 4 tapped holes fitted with the port on the input axis); d from the rim at b 49.8; the holes' back-projected center lands 0.4 off the axis in c at that plane (it was 1.4 off at the 3-view plane without the holes, b 50.53, which is what added them)"
    },
    "plate_screws_into_block": {
     "a": [
-     85.7,
-     133.7
+     85.9,
+     133.8
     ],
     "c": 24.9
    },
    "plate_screws_into_rail": {
-    "a": 14.6,
+    "a": 14.8,
     "c": [
      -20.5,
      9.5,
@@ -700,78 +798,78 @@
   }
  },
  "mount": {
-  "frame": "(up the chamfer's slope from its bottom edge, c); the chamfer K = a1 - b0 - ch = 133.4, slope length 83.1",
+  "frame": "(up the chamfer's slope from its bottom edge, c); the chamfer K = a1 - b0 - ch = 134.4, slope length 81.3 (stackfit3.py)",
   "plate_outline_06 (offset 0 / 5 / 8 mm)": {
    "top-right": [
     [
-     84.3,
-     -39.6
+     84.0,
+     -40.3
     ],
     [
-     81.9,
-     -44.8
+     81.6,
+     -45.5
     ],
     [
-     80.5,
-     -47.8
+     80.2,
+     -48.6
     ]
    ],
    "bottom-right": [
     [
-     9.5,
-     -36.7
+     9.3,
+     -37.4
     ],
     [
-     7.7,
-     -41.8
+     7.5,
+     -42.6
     ],
     [
-     6.6,
-     -45.0
+     6.4,
+     -45.7
     ]
    ],
    "bottom-left": [
     [
-     11.6,
-     45.3
+     11.4,
+     44.5
     ],
     [
-     9.7,
-     39.6
+     9.5,
+     38.7
     ],
     [
-     8.6,
-     36.1
+     8.4,
+     35.3
     ]
    ]
   },
   "window_06 (offset 0 / 5 / 8 mm)": {
    "top": [
     [
-     64.6,
-     19.5
+     64.3,
+     18.7
     ],
     [
-     62.3,
-     13.9
+     62.1,
+     13.1
     ],
     [
-     61.0,
-     10.6
+     60.7,
+     9.8
     ]
    ],
    "bottom": [
     [
-     21.2,
-     6.4
+     21.0,
+     5.6
     ],
     [
-     19.3,
-     0.9
+     19.0,
+     0.1
     ],
     [
-     18.1,
-     -2.4
+     17.9,
+     -3.2
     ]
    ]
   },
@@ -792,9 +890,9 @@
      0.9
     ],
     "up_c_n": [
-     68.7,
+     68.8,
      29.0,
-     20.0
+     19.2
     ]
    },
    "B": {
@@ -813,9 +911,9 @@
      2.5
     ],
     "up_c_n": [
-     70.0,
+     70.1,
      -22.1,
-     18.6
+     17.8
     ]
    },
    "swapped pairing": {
@@ -836,110 +934,266 @@
    "note": "cut at the heads' height off the chamfer (springs 13, pivot and screws 7)",
    "springs": [
     [
-     70.5,
-     15.2
+     70.2,
+     14.4
     ],
     [
-     57.0,
-     29.1
+     56.7,
+     28.3
     ],
     [
-     30.9,
-     26.1
+     30.7,
+     25.3
     ]
    ],
    "pivot": [
-    17.8,
-    29.6
+    17.6,
+    28.8
    ],
    "other screws": [
     [
+     20.3,
+     36.8
+    ],
+    [
+     74.8,
+     -41.3
+    ],
+    [
+     61.7,
+     -37.7
+    ],
+    [
      20.6,
-     37.6
-    ],
-    [
-     75.1,
-     -40.6
-    ],
-    [
-     61.9,
-     -36.9
-    ],
-    [
-     20.8,
-     -37.8
+     -38.6
     ]
    ]
   },
   "model": {
-   "plate": "6 thick, up 8..82, c -40.0..42.3, 45 deg corners 8",
+   "plate": "6 thick, up 7.8..81.8, c -40.7..41.5, 45 deg corners 8 (the 2-view outline moved with the chamfer: -0.2 up, -0.8 c)",
    "window": "oval 44 x 20, centered over the mirror",
    "thumbscrews": [
     [
-     68.7,
+     68.8,
      29.0
     ],
     [
-     70.0,
+     70.1,
      -22.1
     ]
    ],
    "springs": [
     [
-     70.5,
-     15.2
+     70.2,
+     14.4
     ],
     [
-     57.0,
-     29.1
+     56.7,
+     28.3
     ],
     [
-     30.9,
-     26.1
+     30.7,
+     25.3
     ],
     [
-     65.0,
-     -4.7
+     64.7,
+     -5.5
     ]
    ],
    "pivot": [
     [
-     17.8,
-     29.6
+     17.6,
+     28.8
     ]
    ],
    "sd": 3.0,
-   "note": "the 4th spring (hidden in photo 06) is placed from photo 04's 4-up"
+   "note": "the 4th spring (hidden in photo 06) is placed from photo 04's 4-up, moved with the rest of the mount"
+  },
+  "two_view": {
+   "frame": "(up the chamfer's slope from its bottom edge, c); the chamfer K = a1 - b0 - ch = 133.4, slope length 83.1",
+   "plate_outline_06 (offset 0 / 5 / 8 mm)": {
+    "top-right": [
+     [
+      84.3,
+      -39.6
+     ],
+     [
+      81.9,
+      -44.8
+     ],
+     [
+      80.5,
+      -47.8
+     ]
+    ],
+    "bottom-right": [
+     [
+      9.5,
+      -36.7
+     ],
+     [
+      7.7,
+      -41.8
+     ],
+     [
+      6.6,
+      -45.0
+     ]
+    ],
+    "bottom-left": [
+     [
+      11.6,
+      45.3
+     ],
+     [
+      9.7,
+      39.6
+     ],
+     [
+      8.6,
+      36.1
+     ]
+    ]
+   },
+   "window_06 (offset 0 / 5 / 8 mm)": {
+    "top": [
+     [
+      64.6,
+      19.5
+     ],
+     [
+      62.3,
+      13.9
+     ],
+     [
+      61.0,
+      10.6
+     ]
+    ],
+    "bottom": [
+     [
+      21.2,
+      6.4
+     ],
+     [
+      19.3,
+      0.9
+     ],
+     [
+      18.1,
+      -2.4
+     ]
+    ]
+   },
+   "springs_and_pivot_06": {
+    "note": "cut at the heads' height off the chamfer (springs 13, pivot and screws 7)",
+    "springs": [
+     [
+      70.5,
+      15.2
+     ],
+     [
+      57.0,
+      29.1
+     ],
+     [
+      30.9,
+      26.1
+     ]
+    ],
+    "pivot": [
+     17.8,
+     29.6
+    ],
+    "other screws": [
+     [
+      20.6,
+      37.6
+     ],
+     [
+      75.1,
+      -40.6
+     ],
+     [
+      61.9,
+      -36.9
+     ],
+     [
+      20.8,
+      -37.8
+     ]
+    ]
+   },
+   "model": {
+    "plate": "6 thick, up 8..82, c -40.0..42.3, 45 deg corners 8",
+    "window": "oval 44 x 20, centered over the mirror",
+    "thumbscrews": [
+     [
+      68.7,
+      29.0
+     ],
+     [
+      70.0,
+      -22.1
+     ]
+    ],
+    "springs": [
+     [
+      70.5,
+      15.2
+     ],
+     [
+      57.0,
+      29.1
+     ],
+     [
+      30.9,
+      26.1
+     ],
+     [
+      65.0,
+      -4.7
+     ]
+    ],
+    "pivot": [
+     [
+      17.8,
+      29.6
+     ]
+    ],
+    "sd": 3.0,
+    "note": "the 4th spring (hidden in photo 06) is placed from photo 04's 4-up"
+   }
   }
  },
  "faces": {
   "block_side_holes (a, b)": {
-   "c1 face, photo 08": [
+   "c1 face (c 43.2), photo 08": [
     [
-     142.7,
-     33.1
+     142.3,
+     32.2
     ],
     [
-     94.8,
-     -5.7
+     94.4,
+     -6.6
     ],
     [
-     79.8,
-     -30.4
+     79.3,
+     -31.3
     ],
     [
-     79.7,
-     33.8
+     79.2,
+     32.9
     ]
    ],
-   "c0 face, photo 06": [
+   "c0 face (c -42.5), photo 06": [
     [
-     78.9,
-     -32.0
+     79.2,
+     -32.5
     ],
     [
-     113.7,
-     37.7
+     113.9,
+     37.2
     ]
    ]
   },
@@ -947,36 +1201,78 @@
    "values": [
     34.2,
     32.9,
-    35.6
+    35.5
    ],
    "sd_each": 0.7,
    "residual_px": [
-    4.4,
-    6.4,
-    4.3
+    1.6,
+    3.7,
+    1.6
    ],
-   "note": "the rail's depth at c 41.7 from photo 08 (4-6 px residuals); the model's 30 +- 4 is the least certain of the rail's numbers"
+   "note": "the rail's depth at the plate's +c edge (c 42.3, b 42.5) from photo 08; the model's 30 +- 4 is the least certain of the rail's numbers"
   },
   "plate_outer_bottom_left (a, c)": [
    [
-    -31.7,
-    -44.4
+    -31.5,
+    -44.0
    ],
    [
-    -34.7,
-    -43.3
+    -34.4,
+    -42.9
    ]
   ],
   "rail_model": {
    "depth_a": 30.0,
-   "b_from": 26.4,
+   "b_from": 28.5,
    "c": [
     -46.5,
     65.5
    ],
    "end_chamfer": 10.0,
    "sd": 4.0,
-   "note": "on the entrance face's two M6 (b 34.93; c -38.1 and 57.15)"
+   "note": "on the entrance face's two M6 (b 34.93; c -38.1 and 57.15), from b 28.5 up to the plate: its foot clears the turret's \u00d855.5 brass ring by 0.75 (at b 26.4, an estimate centering it on the M6 row, it cut 136 mm3 into the turret, which ft_checks had passed as a designed contact)"
+  },
+  "two_view": {
+   "block_side_holes (a, b)": {
+    "c1 face, photo 08": [
+     [
+      142.7,
+      33.1
+     ],
+     [
+      94.8,
+      -5.7
+     ],
+     [
+      79.8,
+      -30.4
+     ],
+     [
+      79.7,
+      33.8
+     ]
+    ],
+    "c0 face, photo 06": [
+     [
+      78.9,
+      -32.0
+     ],
+     [
+      113.7,
+      37.7
+     ]
+    ]
+   },
+   "plate_outer_bottom_left (a, c)": [
+    [
+     -31.7,
+     -44.4
+    ],
+    [
+     -34.7,
+     -43.3
+    ]
+   ]
   }
  },
  "housing_features": {
@@ -1126,35 +1422,46 @@
  },
  "iou": {
   "06": {
-   "iou": 0.943,
-   "sam_score": 0.833,
-   "model_px": 91506,
-   "sam_px": 95340
+   "iou": 0.947,
+   "sam_score": 0.841,
+   "model_px": 91913,
+   "sam_px": 95399
   },
   "08": {
-   "iou": 0.926,
+   "iou": 0.924,
    "sam_score": 0.878,
-   "model_px": 77474,
-   "sam_px": 74670
+   "model_px": 78111,
+   "sam_px": 74825
+  },
+  "09": {
+   "iou": 0.941,
+   "sam_score": 0.926,
+   "model_px": 40023,
+   "sam_px": 40089
   }
  },
- "iou_note": "iou.py: SAM 2.1 hiera-small mask of the stack against the model's projected silhouette, the housing and the stack below a = 30 left out; sam_score is SAM's own predicted IoU for the mask it chose",
+ "iou_note": "iou.py: SAM 2.1 hiera-small mask of the stack against the model's projected silhouette, the housing and the stack below a = 30 left out; sam_score is SAM's own predicted IoU for the mask it chose. 'iou' is the adopted model (stackfit3.py), photo 09 through its housing-only camera (view09.py --iou); 'iou_two_view_model' is the 2-view model's, photo 09's held out (view09_held_out)",
  "per_view": {
   "06": {
    "camera_rms_px": 2.29,
-   "stack_corners_rms_px": 3.19,
-   "iou": 0.943
+   "stack_corners_rms_px": 3.33,
+   "max_px": 4.02,
+   "iou": 0.947
   },
   "08": {
    "camera_rms_px": 1.27,
-   "stack_corners_rms_px": 2.25,
-   "iou": 0.926
+   "stack_corners_rms_px": 2.58,
+   "max_px": 3.82,
+   "tapped_holes_rms_px": 1.03,
+   "iou": 0.924
   },
   "09": {
    "camera_rms_px": 6.94,
-   "stack_corners_rms_px": 4.43,
-   "iou": 0.93,
-   "note": "held out of the fit: camera on 7 housing corners (weighted RMS; 8.68 px over all 7), the stack predicted at 10 features (5 block corners, 4 side holes, the plate's corner), about 1.5 mm at 2.91 px/mm"
+   "camera_joint_housing_rms_px": 8.95,
+   "stack_corners_rms_px": 1.92,
+   "max_px": 2.58,
+   "iou": 0.941,
+   "note": "in the fit since stackfit3.py: its camera fitted with the stack (8.95 px RMS on its 7 housing corners, the rounded frame's); held out before that, the 2-view fit predicted 10 of its features to 4.43 px RMS (view09_held_out), IoU 0.930; camera_rms_px is the housing-only camera's weighted RMS"
   }
  },
  "view09_held_out": {
@@ -1272,6 +1579,351 @@
    "sam_score": 0.926,
    "model_px": 40213,
    "sam_px": 40072
+  },
+  "then": "photo 09 joined the fit (stack_fit3); this is the 2-view fit's prediction, made before"
+ },
+ "stack_fit3": {
+  "method": "stackfit3.py: 12 parameters (stackfit2.py's 11 and the port's a) fitted to the 14 corners of photos 06 and 08, the 6 corners of photo 09 that they place (view09.py's S1-S6) and photo 08's 4 tapped holes round the port (bp.py's picks; on a \u00d870 circle on the a and c axes, the port on the input axis). Cameras 06 and 08 held; photo 09's camera (f and pose, principal point at the center) fitted with the stack, tied to its 7 housing corners (view09.py's weights) and to a prior f 2700 +- 250 px. Each group's sigma from its own residuals (variance components over the redundancy, iterated): the stack's picks in all three photos pooled, the housing corners of 09 apart. sd_cameras: cameras 06 and 08 refitted with f at +-1 sigma, as camsens.py.",
+  "why_pooled": "given a sigma of its own, photo 09's 6 corners came out at 0.86 px from 4 degrees of freedom, which weighted them 12x the others and worsened 06 and 08 (3.8 and 3.2 px): too few to estimate a sigma from, and they are the same kind of pick as 06 and 08's corners",
+  "sigma_px": {
+   "stack_picks": 2.17,
+   "photo09_housing_per_unit_weight": 4.37
+  },
+  "redundancy": {
+   "photos_06_08_and_holes": 24.1,
+   "photo09_housing": 10.3,
+   "photo09_stack": 6.8
+  },
+  "rms_per_corner_px": {
+   "06": 3.33,
+   "08": 2.58,
+   "08 tapped holes": 1.03,
+   "09": 1.92
+  },
+  "max_px": {
+   "06": 4.02,
+   "08": 3.82,
+   "09": 2.58
+  },
+  "per_point_px": {
+   "photo09": {
+    "S1 block (a1, b1)": 0.37,
+    "S2 block (a1, b0 + ch)": 2.18,
+    "S3 block (a1 - ch, b0)": 2.58,
+    "S4 block (a0, b0)": 2.52,
+    "S5 block (a0, b1)": 1.1,
+    "S6 plate (a1, c 41.7, b 49.5)": 1.73
+   },
+   "photo08_tapped_holes": [
+    1.34,
+    0.68,
+    1.34,
+    0.44
+   ],
+   "photos_06_08": [
+    [
+     "08",
+     "P_top_out_cp0",
+     3.2
+    ],
+    [
+     "08",
+     "P_top_out_cp1",
+     1.77
+    ],
+    [
+     "08",
+     "B_top_b1_c1",
+     2.44
+    ],
+    [
+     "08",
+     "B_chtop_c1",
+     3.82
+    ],
+    [
+     "08",
+     "B_chbot_c1",
+     3.57
+    ],
+    [
+     "08",
+     "B_bot_b0_c1",
+     1.35
+    ],
+    [
+     "08",
+     "B_bot_b1_c1",
+     1.92
+    ],
+    [
+     "08",
+     "P_out_cp1_a0",
+     1.09
+    ],
+    [
+     "06",
+     "B_bot_b0_c0",
+     3.39
+    ],
+    [
+     "06",
+     "B_chbot_c0",
+     3.91
+    ],
+    [
+     "06",
+     "B_bot_b0_c1",
+     3.17
+    ],
+    [
+     "06",
+     "B_chbot_c1",
+     4.02
+    ],
+    [
+     "06",
+     "P_top_out_cp0",
+     3.67
+    ],
+    [
+     "06",
+     "P_out_cp0_a0",
+     0.31
+    ]
+   ]
+  },
+  "camera09": {
+   "f_px": 2808.6,
+   "f_sd_px": 125.5,
+   "distance_mm": 967.2,
+   "housing_rms_px": 8.95,
+   "housing_per_corner_px": [
+    2.16,
+    7.12,
+    1.99,
+    10.23,
+    18.13,
+    3.2,
+    7.57
+   ]
+  },
+  "parameters": {
+   "a0": {
+    "value": 68.63,
+    "sd_fit": 0.42,
+    "sd_cameras": 0.3,
+    "sd_total": 0.51,
+    "model": 68.6,
+    "two_view": {
+     "value": 68.94,
+     "sd_total": 0.65
+    },
+    "shift_in_two_view_sigma": -0.48,
+    "what": "block's face toward the head (the lens cell's boss below it reaches a 47)"
+   },
+   "a1": {
+    "value": 151.25,
+    "sd_fit": 0.51,
+    "sd_cameras": 0.48,
+    "sd_total": 0.71,
+    "model": 151.3,
+    "two_view": {
+     "value": 152.09,
+     "sd_total": 1.0
+    },
+    "shift_in_two_view_sigma": -0.84,
+    "what": "block's far face"
+   },
+   "b0": {
+    "value": -40.61,
+    "sd_fit": 0.57,
+    "sd_cameras": 0.68,
+    "sd_total": 0.89,
+    "model": -40.6,
+    "two_view": {
+     "value": -40.05,
+     "sd_total": 1.14
+    },
+    "shift_in_two_view_sigma": -0.49,
+    "what": "block's -z face (below the input axis)"
+   },
+   "b1": {
+    "value": 42.46,
+    "sd_fit": 0.68,
+    "sd_cameras": 0.52,
+    "sd_total": 0.85,
+    "model": 42.5,
+    "two_view": {
+     "value": 43.42,
+     "sd_total": 1.35
+    },
+    "shift_in_two_view_sigma": -0.71,
+    "what": "block's +z face (under the input plate)"
+   },
+   "c0": {
+    "value": -42.53,
+    "sd_fit": 0.94,
+    "sd_cameras": 1.08,
+    "sd_total": 1.44,
+    "model": -42.5,
+    "two_view": {
+     "value": -42.02,
+     "sd_total": 1.67
+    },
+    "shift_in_two_view_sigma": -0.31,
+    "what": "block's -y face"
+   },
+   "c1": {
+    "value": 43.23,
+    "sd_fit": 0.66,
+    "sd_cameras": 0.65,
+    "sd_total": 0.93,
+    "model": 43.2,
+    "two_view": {
+     "value": 44.34,
+     "sd_total": 1.32
+    },
+    "shift_in_two_view_sigma": -0.84,
+    "what": "block's +y face"
+   },
+   "ch": {
+    "value": 57.47,
+    "sd_fit": 0.55,
+    "sd_cameras": 0.26,
+    "sd_total": 0.61,
+    "model": 57.5,
+    "two_view": {
+     "value": 58.77,
+     "sd_total": 1.01
+    },
+    "shift_in_two_view_sigma": -1.29,
+    "what": "45 deg chamfer's leg across the block's (a1, b0) edge"
+   },
+   "tp": {
+    "value": 7.35,
+    "sd_fit": 0.72,
+    "sd_cameras": 0.23,
+    "sd_total": 0.76,
+    "model": 7.3,
+    "two_view": {
+     "value": 6.11,
+     "sd_total": 1.99
+    },
+    "shift_in_two_view_sigma": 0.62,
+    "what": "input plate's thickness"
+   },
+   "cp0": {
+    "value": -38.71,
+    "sd_fit": 0.83,
+    "sd_cameras": 0.2,
+    "sd_total": 0.85,
+    "model": -38.7,
+    "two_view": {
+     "value": -38.98,
+     "sd_total": 1.97
+    },
+    "shift_in_two_view_sigma": 0.14,
+    "what": "input plate's -y edge"
+   },
+   "dcp1": {
+    "value": -0.92,
+    "sd_fit": 0.88,
+    "sd_cameras": 0.2,
+    "sd_total": 0.9,
+    "model": -0.9,
+    "two_view": {
+     "value": -2.68,
+     "sd_total": 2.56
+    },
+    "shift_in_two_view_sigma": 0.69,
+    "what": "input plate's +y edge, from the block's c1"
+   },
+   "dap1": {
+    "value": 1.09,
+    "sd_fit": 0.66,
+    "sd_cameras": 0.19,
+    "sd_total": 0.68,
+    "model": 1.0,
+    "two_view": {
+     "value": 0.04,
+     "sd_total": 1.1
+    },
+    "shift_in_two_view_sigma": 0.95,
+    "what": "input plate's far end, from the block's a1"
+   },
+   "am": {
+    "value": 110.37,
+    "sd_fit": 0.47,
+    "sd_cameras": 0.21,
+    "sd_total": 0.51,
+    "model": 110.4,
+    "two_view": {
+     "value": 110.33,
+     "sd_total": 1.0
+    },
+    "shift_in_two_view_sigma": 0.04,
+    "what": "the port's center, on the input axis (c = 0), inside the 4 tapped holes on a \u00d870 circle"
+   }
+  },
+  "derived": {
+   "block length a1 - a0": {
+    "value": 82.63,
+    "sd_fit": 0.63,
+    "sd_cam": 0.3,
+    "sd_total": 0.7
+   },
+   "block height b1 - b0": {
+    "value": 83.06,
+    "sd_fit": 0.66,
+    "sd_cam": 0.17,
+    "sd_total": 0.68
+   },
+   "block width c1 - c0": {
+    "value": 85.77,
+    "sd_fit": 0.94,
+    "sd_cam": 0.44,
+    "sd_total": 1.04
+   },
+   "plate's outer face b1 + tp": {
+    "value": 49.8,
+    "sd_fit": 0.46,
+    "sd_cam": 0.3,
+    "sd_total": 0.55
+   },
+   "plate's +c edge c1 + dcp1": {
+    "value": 42.31,
+    "sd_fit": 0.88,
+    "sd_cam": 0.46,
+    "sd_total": 1.0
+   },
+   "plate width c1 + dcp1 - cp0": {
+    "value": 81.02,
+    "sd_fit": 1.04,
+    "sd_cam": 0.54,
+    "sd_total": 1.17
+   },
+   "plate's far end a1 + dap1": {
+    "value": 152.34,
+    "sd_fit": 0.49,
+    "sd_cam": 0.58,
+    "sd_total": 0.75
+   }
+  },
+  "note": "adopted in lo_parts.py; every parameter is within 1.3 sigma of the 2-view fit (stack_fit), the largest the chamfer's leg (-1.3 mm); the plate's outer face, where MK-22b seats, is 49.80 +- 0.55 (was 49.53 +- 2.03)"
+ },
+ "iou_two_view_model": {
+  "06": {
+   "iou": 0.943,
+   "sam_score": 0.833,
+   "model_px": 91506,
+   "sam_px": 95340
+  },
+  "08": {
+   "iou": 0.926,
+   "sam_score": 0.878,
+   "model_px": 77474,
+   "sam_px": 74670
   }
  }
 }

@@ -1082,9 +1082,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                 fb += [box(xf0 + 10, xf0 + 50, ya, yb_, z_beam - 15, z_beam - 11),
                        box(xf0 + 10, xf0 + 14, ya, yb_, z_beam - 15, z_beam + 15)]
             add("Far-side support angle brackets (MK-09)", comp(fb), C["alu_dark"], "MK-09", "optics")
-    # #348, #363: the unit's input stack (lo_parts.input_stack, fitted to two calibrated listing photos): base plate,
+    # #348, #363: the unit's input stack (lo_parts.input_stack, fitted to three calibrated listing photos): base plate,
     # focusing turret, a 45 deg mirror block square to the housing with the mirror's kinematic mount on its chamfer, an
-    # input plate on the block's top face whose Ø48.8 port faces up (clock 90 deg), so the beam comes down into the
+    # input plate on the block's top face whose Ø48.7 port faces up (clock 90 deg), so the beam comes down into the
     # block, and the rail the plate bolts to. Moved 12 mm out from the head's face onto MK-09's outer face (MK-09
     # covers the face where the base plate and rail sat). With a short-pass dichroic in place of the input mirror, the
     # melt-pool light passes straight through it and out through the mount's oval window (MON4).
@@ -1098,7 +1098,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     add("hurrySCAN input mirror (in the block)", st["mirror_glass"].translate(SX), C["lens"], "L3", "optics")
     add("hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 spring screws", st["mount"].translate(SX),
         C["ss"], "L3", "optics")
-    add("hurrySCAN input plate (Ø48.8 port, facing up)", st["plate"].translate(SX), C["alu"], "L3", "optics")
+    add("hurrySCAN input plate (Ø48.7 port, facing up)", st["plate"].translate(SX), C["alu"], "L3", "optics")
     add("hurrySCAN input plate's rail (on the head's 2 x M6)", st["rail"].translate(SX), C["alu"], "L3", "optics")
     s_, u_, v_ = st["axes"]
     a0_, a1_, _, _, c0_, _ = LO.STACK["block"]                               # the block, in the stack's (a, b, c)
