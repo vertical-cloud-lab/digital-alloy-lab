@@ -13,7 +13,8 @@
    45.5 W of absorbed laser heat, and the Ø40 plate at 14.5 W. With no dwell between layers the plates end 19 to
    61 K and 40 to 107 K over the set point. Holding 10 K makes the three-bar build 5.6 to 11.2 h and the Ø40 bed's
    first coupons 1.4 to 2.9 h, depending on how much of the laser's energy the plate absorbs (30 to 60 %). A better
-   heat path out of the plate would buy more build time than any laser on the list.
+   heat path out of the plate would buy more build time than any laser on the list: holding the block 20 K cooler
+   than the plate, for one, about doubles the heat the plate can shed and roughly halves the dwell (section 2).
 3. **The frame is under its 60 Hz minimum, and the flat redesign is not the reason.** The flat-stacked head mount is
    as stiff as the machined one (48.6 against 48.7 Hz), and PR 364's gusset fix costs nothing, so the flat route's
    saving of about 90 shop hours comes at no cost in stiffness. But with bolted joints the frame as drawn sits at 43.7

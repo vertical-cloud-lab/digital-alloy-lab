@@ -61,7 +61,8 @@ Every record carries one of these:
    45.5 W of absorbed laser heat, and the Ø40 plate at 14.5 W. With no dwell between layers the plates end 19 to
    61 K and 40 to 107 K over the set point. Holding 10 K makes the three-bar build 5.6 to 11.2 h and the Ø40 bed's
    first coupons 1.4 to 2.9 h, depending on how much of the laser's energy the plate absorbs (30 to 60 %). A better
-   heat path out of the plate would buy more build time than any laser on the list.
+   heat path out of the plate would buy more build time than any laser on the list: holding the block 20 K cooler
+   than the plate, for one, about doubles the heat the plate can shed and roughly halves the dwell (section 2).
 3. **The frame is under its 60 Hz minimum, and the flat redesign is not the reason.** The flat-stacked head mount is
    as stiff as the machined one (48.6 against 48.7 Hz), and PR 364's gusset fix costs nothing, so the flat route's
    saving of about 90 shop hours comes at no cost in stiffness. But with bolted joints the frame as drawn sits at 43.7
@@ -81,7 +82,7 @@ numbers are good to about 5 % (section 8), and 316L is an estimate throughout.
 
 ## The table at a glance
 
-33 rows and 182 columns in `configurations.csv`; 9,821 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
+33 rows and 182 columns in `configurations.csv`; 9,824 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
 `metrics.csv` says what each column means and where it came from.
 
 ### Machines
@@ -287,12 +288,14 @@ heats the box, and the heating of the window and cover slide, which moves the fo
 - **The heaters have power to spare.** Holding 200 °C takes 57 W on the Ø40 bed (58 W in the vacuum cube, and 57 to
   62 W on `FT-0`'s bench, in 39 °C box air and in 25 °C room air) and 108 W on the three-bar bed, against 300 W and
   400 W of cartridges. From 20 °C the Ø40 plate reaches 199 °C in 6.4 min and its block in 9.5 min; the three-bar
-  plate takes 8.9 min and its block 15.1 min.
+  plate takes 8.9 min and its block 15.1 min. The Ø25 sleeve in the Ø40 well holds 200 °C with 58 W and warms up in
+  8.4 min (block 11.4 min).
 - **The box fan is needed, not optional.** With it on, the recoater stage's hottest point is 39 °C in the box and
   36 °C in the cube, under the stage's 50 °C rating. With it off the model gives 71 °C and 61 °C.
 - **The plate's cooling, not the laser, sets the build time.** The Ø40 plate runs 10 K hot at 14.5 W of absorbed
-  laser heat, and the three-bar plate at 45.5 W. A build with no dwell puts in two to five times that: the Ø40 plate
-  ends 40 to 107 K hot and the three-bar plate 19 to 61 K hot (30 to 60 % of the laser energy absorbed).
+  laser heat, and the three-bar plate at 45.5 W. A build with no dwell puts in more, 35 to 69 W on the Ø40 bed and
+  63 to 125 W on the three-bar bed (30 to 60 % of the laser energy absorbed), so the Ø40 plate ends 40 to 107 K hot
+  and the three-bar plate 19 to 61 K hot.
 - **Layer-by-layer runs agree with those steady values and show how fast the plate gets there.** At 30 % absorbed
   the plate is 40.6 K hot after 110 layers on the Ø40 bed (steady: 40.4 K) and 18.9 K hot after 24 layers on the
   three-bar bed (steady: 18.6 K). At 60 % it is 96 K and 53 K hot at the end of those runs and still rising toward
@@ -301,6 +304,10 @@ heats the box, and the heating of the window and cover slide, which moves the fo
   in AlSi10Mg at 30 % absorbed, against 3.0 to 5.2 h with no dwell, and 1.4 to 1.6 h for the Ø40 bed's first
   coupons, against 0.5 to 0.7 h. A stronger laser shortens the scan and lengthens the dwell by the same amount. At
   60 % absorbed the times double.
+- **A cooler block lets the plate shed about twice the heat.** With the block held 20 K below the plate and the
+  plate's own heater off during the build, the laser heat that keeps the plate within 10 K rises from 14.5 to
+  26.6 W on the Ø40 bed and from 45.5 to 81.7 W on the three-bar bed, which roughly halves the dwell. These two cases
+  are in [`thermal/README.md`](thermal/README.md), not in the table.
 - **Heat into the box:** the heaters put 52 to 56 W into the box air. The laser light the bed does not absorb adds 70
   to 105 W on the Ø40 bed and 114 to 220 W on the three-bar bed, averaged over a layer with no dwell.
 - **A clean window moves the focus by under 1 mm at any power,** against a Rayleigh range of 3.9 mm: 0.09 to
@@ -357,7 +364,7 @@ range where loose powder starts to lift, the share of fume that reaches the coll
   range runs from 0.053 to 0.118 Pa. The peak is 0.064 Pa on the Ø40 bed in the box and 0.067 Pa in the cube, a
   little over the bottom. On the three-bar bed it is 0.106 Pa on the repo's fine mesh and 0.109 Pa on today's CAD at
   the medium mesh, 90 to 92 % of the top. The three-bar bed's flow has the least margin against lifting powder.
-- **The gas cuts the spatter that falls back on the part by a factor of ten or more.** On the Ø40 bed 3.3 % of
+- **The gas cuts the spatter that falls back on the part by a factor of 6 to 16.** On the Ø40 bed 3.3 % of
   AlSi10Mg droplets land back on the build area, against 52 % in still argon, and 3.0 % of 316L against 37 %. On the
   three-bar bed 5.9 % and 6.5 % land back, against 59 % and 42 %.
 - **Large droplets are the ones that escape the sheet.** Droplets of 60 µm and less are almost all carried off. Of
@@ -421,7 +428,7 @@ the range of bolted-joint stiffness, a stiffer frame, and the mass and fiber pul
   parts (10.37 kg) the first natural frequency is 43.1 Hz on the frame as drawn and 55.4 Hz on the stiffer frame
   (43.0 and 55.3 Hz with the flat-stacked mount). The one bolted frame over 60 Hz with the full head is the stiffer
   frame with its feet held as if fixed to a rigid bench: 61.5 Hz. With every joint at the stiff end of the bolted
-  range instead, it sits at the line (60.0 Hz). Rigid joints would give 74.7 Hz, and 57.7 Hz on the frame as drawn.
+  range instead, it is just under the line (59.96 Hz). Rigid joints would give 74.7 Hz, and 57.7 Hz on the frame as drawn.
 - **The slot-and-nut joints inside the flat-stacked mount do not matter for the first mode.** With the mount's
   pieces meshed apart and joined at each slot by springs, going from rigid to loose slots changes the first natural
   frequency by 0.003 Hz and the lens's drop by 0.08 µm.
@@ -704,7 +711,7 @@ State at 23:00 UTC on 2026-12-11. Cases marked "running" land in later commits o
 | Gas | A fourth mesh for the cube, whose sheet speed still rises 3 % a refinement. | The cube's gas numbers are good to about 5 %; the box's sheet speed is settled to 1.4 %. |
 | Gas | A fine mesh for the three-bar bed on today's CAD. Its peak shear fell 12 % from coarse to medium. | The table quotes the repo's fine mesh of the same nozzle fix (0.106 Pa); today's medium mesh gives 0.109 Pa. |
 | Gas | `PR266`'s flow; 316L's lift range; flow rates other than the design's (one case at 120 % in the cube). | |
-| Thermal | The Ø25 sleeve, a block held below 200 °C, a 15 mm tall build, and a third mesh level for the warm-ups (running). | |
+| Thermal | Layer-by-layer runs for each class of laser (the per-laser drift comes from the steady sweeps), and mesh checks of the Ø25 sleeve and the cooler-block cases. `FT-1V`'s and `FT-0`'s set points rest on the Ø40 bed's mesh check. | |
 | Thermal | `FT-0` beyond its heater set point: it has no recoater, piston stage or build cycle in the model. | |
 | Structure | Mesh checks of 36 probe and variant cases, which ran at 12 mm only ([`struct/README.md`](struct/README.md) lists them). The fully bonded frame did not mesh. | Every case in the table has a mesh check; the probes differ from checked cases only in a spring stiffness or a point mass. |
 | Structure | `FT-1V`'s cube and `PR266`'s frame. | |
@@ -769,7 +776,7 @@ All are 1920 × 1080 px, with the message in the title.
 | [`struct-gusset-fix.png`](plots/struct-gusset-fix.png) | what PR 364's gusset fix changes on the head mount |
 | [`struct-spot-shift-vs-fiber-pull.png`](plots/struct-spot-shift-vs-fiber-pull.png) | spot shift at the bed against the pull of the fiber |
 | [`struct-tnut-joint-range.png`](plots/struct-tnut-joint-range.png) | first natural frequency and lens drop with the flat-stacked mount's slot-and-nut joints from loose to rigid |
-| [`thermal-heater-power-by-bed.png`](plots/thermal-heater-power-by-bed.png) | heater power to hold 200 °C against the heaters' rating, for each bed |
+| [`thermal-heater-power-by-bed.png`](plots/thermal-heater-power-by-bed.png) | heater power to hold 200 °C against the heaters' rating, for both beds and the Ø25 sleeve |
 | [`thermal-plate-over-build.png`](plots/thermal-plate-over-build.png) | plate temperature layer by layer with no dwell, on both beds, at 30 and 60 % absorbed |
 | [`thermal-plate-rise-vs-laser-heat.png`](plots/thermal-plate-rise-vs-laser-heat.png) | how hot the plate runs against the laser heat it absorbs, for each bed |
 | [`thermal-t3-build-time-by-laser.png`](plots/thermal-t3-build-time-by-laser.png) | three-bar build time by laser, with and without the dwell that holds the plate within 10 K |

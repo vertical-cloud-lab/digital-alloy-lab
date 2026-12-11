@@ -7,7 +7,7 @@ State at 23:00 UTC on 2026-12-11. Cases marked "running" land in later commits o
 | Gas | A fourth mesh for the cube, whose sheet speed still rises 3 % a refinement. | The cube's gas numbers are good to about 5 %; the box's sheet speed is settled to 1.4 %. |
 | Gas | A fine mesh for the three-bar bed on today's CAD. Its peak shear fell 12 % from coarse to medium. | The table quotes the repo's fine mesh of the same nozzle fix (0.106 Pa); today's medium mesh gives 0.109 Pa. |
 | Gas | `PR266`'s flow; 316L's lift range; flow rates other than the design's (one case at 120 % in the cube). | |
-| Thermal | The Ø25 sleeve, a block held below 200 °C, a 15 mm tall build, and a third mesh level for the warm-ups (running). | |
+| Thermal | Layer-by-layer runs for each class of laser (the per-laser drift comes from the steady sweeps), and mesh checks of the Ø25 sleeve and the cooler-block cases. `FT-1V`'s and `FT-0`'s set points rest on the Ø40 bed's mesh check. | |
 | Thermal | `FT-0` beyond its heater set point: it has no recoater, piston stage or build cycle in the model. | |
 | Structure | Mesh checks of 36 probe and variant cases, which ran at 12 mm only ([`struct/README.md`](struct/README.md) lists them). The fully bonded frame did not mesh. | Every case in the table has a mesh check; the probes differ from checked cases only in a spring stiffness or a point mass. |
 | Structure | `FT-1V`'s cube and `PR266`'s frame. | |

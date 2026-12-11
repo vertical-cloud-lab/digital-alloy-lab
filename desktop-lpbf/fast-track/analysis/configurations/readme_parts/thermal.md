@@ -15,12 +15,14 @@ heats the box, and the heating of the window and cover slide, which moves the fo
 - **The heaters have power to spare.** Holding 200 °C takes 57 W on the Ø40 bed (58 W in the vacuum cube, and 57 to
   62 W on `FT-0`'s bench, in 39 °C box air and in 25 °C room air) and 108 W on the three-bar bed, against 300 W and
   400 W of cartridges. From 20 °C the Ø40 plate reaches 199 °C in 6.4 min and its block in 9.5 min; the three-bar
-  plate takes 8.9 min and its block 15.1 min.
+  plate takes 8.9 min and its block 15.1 min. The Ø25 sleeve in the Ø40 well holds 200 °C with 58 W and warms up in
+  8.4 min (block 11.4 min).
 - **The box fan is needed, not optional.** With it on, the recoater stage's hottest point is 39 °C in the box and
   36 °C in the cube, under the stage's 50 °C rating. With it off the model gives 71 °C and 61 °C.
 - **The plate's cooling, not the laser, sets the build time.** The Ø40 plate runs 10 K hot at 14.5 W of absorbed
-  laser heat, and the three-bar plate at 45.5 W. A build with no dwell puts in two to five times that: the Ø40 plate
-  ends 40 to 107 K hot and the three-bar plate 19 to 61 K hot (30 to 60 % of the laser energy absorbed).
+  laser heat, and the three-bar plate at 45.5 W. A build with no dwell puts in more, 35 to 69 W on the Ø40 bed and
+  63 to 125 W on the three-bar bed (30 to 60 % of the laser energy absorbed), so the Ø40 plate ends 40 to 107 K hot
+  and the three-bar plate 19 to 61 K hot.
 - **Layer-by-layer runs agree with those steady values and show how fast the plate gets there.** At 30 % absorbed
   the plate is 40.6 K hot after 110 layers on the Ø40 bed (steady: 40.4 K) and 18.9 K hot after 24 layers on the
   three-bar bed (steady: 18.6 K). At 60 % it is 96 K and 53 K hot at the end of those runs and still rising toward
@@ -29,6 +31,10 @@ heats the box, and the heating of the window and cover slide, which moves the fo
   in AlSi10Mg at 30 % absorbed, against 3.0 to 5.2 h with no dwell, and 1.4 to 1.6 h for the Ø40 bed's first
   coupons, against 0.5 to 0.7 h. A stronger laser shortens the scan and lengthens the dwell by the same amount. At
   60 % absorbed the times double.
+- **A cooler block lets the plate shed about twice the heat.** With the block held 20 K below the plate and the
+  plate's own heater off during the build, the laser heat that keeps the plate within 10 K rises from 14.5 to
+  26.6 W on the Ø40 bed and from 45.5 to 81.7 W on the three-bar bed, which roughly halves the dwell. These two cases
+  are in [`thermal/README.md`](thermal/README.md), not in the table.
 - **Heat into the box:** the heaters put 52 to 56 W into the box air. The laser light the bed does not absorb adds 70
   to 105 W on the Ø40 bed and 114 to 220 W on the three-bar bed, averaged over a layer with no dwell.
 - **A clean window moves the focus by under 1 mm at any power,** against a Rayleigh range of 3.9 mm: 0.09 to

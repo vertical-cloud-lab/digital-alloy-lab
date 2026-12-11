@@ -1179,6 +1179,15 @@
    "A": 0.6
   },
   {
+   "config": "FT-1-d40",
+   "metric": "laser_heat_allowed_plus10K_block_minus20K",
+   "value": 26.59,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lever_d40",
+   "note": "the same with the block held at 180 °C and the plate heater off during the build"
+  },
+  {
    "config": "FT-1V",
    "metric": "laser_heat_allowed_plus10K",
    "value": 14.48,
@@ -1348,6 +1357,15 @@
    "A": 0.6
   },
   {
+   "config": "FT-1V",
+   "metric": "laser_heat_allowed_plus10K_block_minus20K",
+   "value": 26.59,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lever_d40",
+   "note": "the same with the block held at 180 °C and the plate heater off during the build; the Ø40 cassette's case (thermal.md: FT-1V carries case 3 over)"
+  },
+  {
    "config": "FT-1T3",
    "metric": "laser_heat_allowed_plus10K",
    "value": 45.46,
@@ -1515,6 +1533,15 @@
    "source": "analysis/fea/ft_thermal.py",
    "note": "T3 three bars, 11 mm at 39.9 s a layer",
    "A": 0.6
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "laser_heat_allowed_plus10K_block_minus20K",
+   "value": 81.67,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lever_t3",
+   "note": "the same with the block held at 180 °C and the plate heater off during the build"
   },
   {
    "config": "L1",
@@ -59719,6 +59746,8 @@
    "laser_t3",
    "lasertr_d40",
    "lasertr_t3",
+   "lever_d40",
+   "lever_t3",
    "steady_d25",
    "steady_d40",
    "steady_ft0",
@@ -59732,7 +59761,7 @@
   "fe_model": {
    "model": "current",
    "ft_model": "fast-track/cad/ft_model.py",
-   "updated_utc": "2026-12-11 22:55:26"
+   "updated_utc": "2026-12-11 23:02:35"
   },
   "window_lens": true,
   "reference_builds": {

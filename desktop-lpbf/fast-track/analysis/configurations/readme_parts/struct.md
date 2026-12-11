@@ -22,7 +22,7 @@ the range of bolted-joint stiffness, a stiffer frame, and the mass and fiber pul
   parts (10.37 kg) the first natural frequency is 43.1 Hz on the frame as drawn and 55.4 Hz on the stiffer frame
   (43.0 and 55.3 Hz with the flat-stacked mount). The one bolted frame over 60 Hz with the full head is the stiffer
   frame with its feet held as if fixed to a rigid bench: 61.5 Hz. With every joint at the stiff end of the bolted
-  range instead, it sits at the line (60.0 Hz). Rigid joints would give 74.7 Hz, and 57.7 Hz on the frame as drawn.
+  range instead, it is just under the line (59.96 Hz). Rigid joints would give 74.7 Hz, and 57.7 Hz on the frame as drawn.
 - **The slot-and-nut joints inside the flat-stacked mount do not matter for the first mode.** With the mount's
   pieces meshed apart and joined at each slot by springs, going from rigid to loose slots changes the first natural
   frequency by 0.003 Hz and the lens's drop by 0.08 µm.

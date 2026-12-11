@@ -277,7 +277,7 @@ PLOT_NOTE = {
                                    "2.0 layers' worth, the Ø40's 3.0 mm slot is at 22 and still pouring at 0.4 s (90 over a stroke)",
     "powder-layer-quality-by-spreader.png": "share of the plate covered after one pass at a 40 µm gap, with packing, by spreader",
     "powder-load-and-dose-by-bed.png": "smallest powder load and dose per stroke for each bed",
-    "thermal-heater-power-by-bed.png": "heater power to hold 200 °C against the heaters' rating, for each bed",
+    "thermal-heater-power-by-bed.png": "heater power to hold 200 °C against the heaters' rating, for both beds and the Ø25 sleeve",
     "thermal-plate-rise-vs-laser-heat.png": "how hot the plate runs against the laser heat it absorbs, for each bed",
     "thermal-t3-build-time-by-laser.png": "three-bar build time by laser, with and without the dwell that holds the plate within 10 K",
     "thermal-plate-over-build.png": "plate temperature layer by layer with no dwell, on both beds, at 30 and 60 % absorbed",

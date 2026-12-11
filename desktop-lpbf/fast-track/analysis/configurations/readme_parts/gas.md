@@ -22,7 +22,7 @@ range where loose powder starts to lift, the share of fume that reaches the coll
   range runs from 0.053 to 0.118 Pa. The peak is 0.064 Pa on the Ø40 bed in the box and 0.067 Pa in the cube, a
   little over the bottom. On the three-bar bed it is 0.106 Pa on the repo's fine mesh and 0.109 Pa on today's CAD at
   the medium mesh, 90 to 92 % of the top. The three-bar bed's flow has the least margin against lifting powder.
-- **The gas cuts the spatter that falls back on the part by a factor of ten or more.** On the Ø40 bed 3.3 % of
+- **The gas cuts the spatter that falls back on the part by a factor of 6 to 16.** On the Ø40 bed 3.3 % of
   AlSi10Mg droplets land back on the build area, against 52 % in still argon, and 3.0 % of 316L against 37 %. On the
   three-bar bed 5.9 % and 6.5 % land back, against 59 % and 42 %.
 - **Large droplets are the ones that escape the sheet.** Droplets of 60 µm and less are almost all carried off. Of
