@@ -2,7 +2,7 @@
 
 Every part of the monitoring subsystem in the FT-1 model, with the source it was drawn from. `mon_parts.py` holds the
 builders (our own code, from the makers' numbers) and its `SOURCES` table; `fetch.py` and `sources.csv` fetch the makers
-files (94, with sha256) into `/tmp/ft-vcad/monitoring/`; `verify.py` compares the builders with the makers' STEP files
+files (99, with sha256) into `/tmp/ft-vcad/monitoring/`; `verify.py` compares the builders with the makers' STEP files
 (`out/verify.json`). No maker grants redistribution of its CAD, so none of those files is in the repo.
 
 **Grades:**
@@ -64,7 +64,7 @@ Thorlabs' pages are `https://www.thorlabs.com/item/<part>`, with "/" written as 
 | MISTRAS R15I-AST AE sensor | B | [product sheet](https://pdf.directindustry.com/pdf/physical-acoustics/r15i-ast/27111-396911.html): 1.13 in. × 1.23 in., side BNC | USA (the PXR15 low option ships from China) | Ø28.7 × 31.2, the BNC to −y |
 | AE hold-down (MK-15d), 0.080 in. 5052 bridge with a nylon M4 | ours | `ae_hold_down`, fab `mk15_ae_hold_down` | made | a tab on MK-15's AE face above the sensor (one M3 into a new tap), a leg out 0.5 under the block's top face, a leg down over the sensor's back. The first L lay on the block's top face, which comes within 3 mm of the rod gland plate at the top of the stroke, and left 1.0. |
 | AE cable, drawn as a Pomona BNC-C-36 (RG58C/U, BNC plugs; any RG-58 BNC cable will do, and none is in `parts.csv`) | B | Pomona's [BNC-C data sheet](https://www.pomonaelectronics.com/files/datasheets/bnc-m-on-50-ohm-rg58c-u-cable.pdf) (D1094963 rev 101): plug Ø0.57 × 1.10 in. max, cable OD 0.195 in., 80 °C max | USA | the plug Ø14.4 × 27.9 on the sensor's jack (its sleeve 8 over the jack: ours), the cable Ø4.95. The route is ours: cables are routed by hand. |
-| PicoScope 4824A | C | Pico's [specifications page](https://www.picotech.com/oscilloscope/4000/picoscope-4000-specifications) (190 × 170 × 40) and Pico's photo `4000-series-stack.jpg`, scaled from the 190 mm width | GBR | bumpers, recessed front panel, eight BNCs on 18.5 mm pitch. **Resume:** a dimensioned drawing, if Pico publishes one. |
+| PicoScope 4824A | C | **Why not B:** Pico publishes no dimensioned drawing and no CAD for the 4000A series, so every number here is scaled, from a drawing or from a photo. The front and rear panels are from Pico's [user's guide](https://www.picotech.com/download/manuals/ps4000a.en-9.pdf) (ps4000a.en-9), p. 17, drawn to scale but undimensioned (raster), scaled by the [data sheet](https://www.picotech.com/download/datasheets/picoscope-4000a-series-oscilloscope-data-sheet.pdf)'s 190 mm width (p. 24: 190 × 170 × 40 mm including connectors). The depths come from Batronix's [product photo](https://www.batronix.com/images/generated/4824a-frei-1667x1000-White-min.jpg) with its camera solved (`fit/picoscope_4824a.py`; [the fits](#the-fits-363-fidelity-wave-2) below). Read 2026-12-11. | GBR | The two end frames have the drawn outline: the corner pads reach 38.8, the top bar 37.0, and the side bars sit at ±93.3. Each frame is 17.1 deep, with the panel's opening recessed 1.29. The body between the frames is 33.4 high, with 15 grooves on 10.0 pitch across its top: the outer 4 at each side run from 32.0 to 115.8 behind the front face, and the middle 7 break off between 59.0 and 89.4. The eight BNCs are on 20.03 pitch at z 20.54, Ø9.43, with their necks 11.1 proud, plus their label pads and the LED. At the rear are the Gen BNC at x 70, the M4 ground stud at the center, and the USB 3.0 B port at x −22.8, z 21.8 (`pico_usb_port()`). Four feet, Ø11.7 × 3.4, stand on the bench. It was 190 × 170 × 40, with the BNCs on 18.5. **Joints:** the feet stand on the bench top. The MON10 box rests on the corner pads' crests: its base is 115.4 deep and the gap between the frames 113.4, so it bears on about 1 mm of each frame (a shelf, or turning the box 90°, would seat it). The USB port faces the Dell tower's front 21 mm away, too close for a straight USB 3.0 B plug (about 35 mm to where the cable can bend): it needs a right-angle plug, or the scope moved forward. **Resume:** measure the unit on arrival (the depth, the frames' depth, the recess, the BNC necks, the grooves). |
 
 ## MON6, the thermocouples
 
@@ -75,7 +75,9 @@ picks them.
 | Part | Grade | Source | Origin | Drawn as |
 |---|---|---|---|---|
 | 1/16 in. sheathed type K probes (plate, block, box air) | B | the sheath is Ø1.59 by its size; its length is ours | – | the box-air probe 60 into the box, through the union, 20 past it |
-| Labfacility XE-3450-001 silicone patch thermocouples (2: the beam tube's center section, the window ring) | C | Labfacility's [product page](https://www.labfacility.com/silicone-patch-thermocouple-with-miniature-plug-type-k-iec-1m) and data sheet: a molded silicone patch 30 × 15, self-adhesive with an aluminum foil backing, type K, a PFA twin-twist lead to a miniature plug, −50 to 150 °C. The data sheet is generated on each request, so `sources.csv` lists the product photo instead. | GBR | wrapped round the surface, 30 round and 15 along: a 1 mm pad, the molding stepped to 24 × 8 at 5 mm (ours, from the photo), the lead's sleeve Ø2.8 at one end. The beam tube's center section on FT-1V is 23.7 long, too short for the patch lengthwise. On T3 the window ring and the flange on it are 13.5 tall together, so the patch's top 2 mm stands free. These replace the 12 × 2 × 10 boxes in `ft_model` (shared file, MON6). |
+| Labfacility XE-3450-001 silicone patch thermocouples (2: the beam tube's center section, the window ring) | B | Labfacility's data sheet [TC-57](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5784/5425_XE-3450-001.pdf) (Jan-24, as DigiKey serves it), p. 2: "Length 40mm x Width 13mm x Height 5mm Rubber patch", self-adhesive aluminum foil backing, PFA twin-twist 1/0.2 mm, 1 m, −50 to 150 °C. The dome and the lead's sleeve are scaled from its photo by the 40 (`fit/xe3450.py`, [below](#the-fits-363-fidelity-wave-2)). Read 2026-12-11. | GBR | Wrapped round the surface, 40 round and 13 along: the 0.1 foil, a 2.0 pad, and the dome, 19.5 × 7.9, to the 5.0 overall from 20.2 to 39.7 along it. The lead's sleeve, Ø3.1 × 11.5, comes out of the dome's end. The dome's rounded ends and the pad's corners are left square. The beam tube's patch is centered on the center section; the window ring's sits 0.5 above the ring's base, on its −y side. It was 30 × 15, from the product page. **Conflicts:** the [product page](https://www.labfacility.com/silicone-patch-thermocouple-with-miniature-plug-type-k-iec-1m) says 30 × 15. The TC-57's own photo is 14.3 ± 0.3 wide by its 40 (top-view IoU 0.919 drawn at 13, 0.946 at 14.3). The TC-57 gives the termination as "Bare tails" (maker's code SRS-K-1M-T-I), while the product page sells it with a miniature plug: if the tails come bare, fit them with an IM-K-M (it takes cable up to 4 mm). The white tab 8.9 past the patch's other end in the photo is taken as the adhesive's release liner, and isn't drawn. **Resume:** measure one on arrival. |
+| The patches' plugs: Labfacility IM-K-M miniature flat-pin plug, type K (2) | B | Labfacility's drawing [FAR007/0313](https://www.farnell.com/datasheets/2646663.pdf) (as Farnell serves it): 20.15 × 16.60 × 8.00, the pins 7.90 apart. Read 2026-12-11. | GBR | the body with its edges rounded 1; two flat pins 10.1 × 3.2 × 0.9 (scaled off the drawing's schematic); the cable's boot Ø3.2 (ours). Both lie on the surface the window ring sits on, +x of the ring, pins to +x, 25 apart in y. **Hand-off:** an IM-K-F socket on a type K extension lead to the MCC 134 (ch0 the window, ch1 the beam tube) isn't drawn. |
+| The patches' leads: PFA twin-twist, type K, 1/0.2 mm, 1 m (2) | B | RS's [data sheet](https://docs.rs-online.com/6840/0900766b816701e7.pdf) for the same lead: "Overall diameter (approx.) 1.0mm" (RS's site refuses scripts, so it was read in a browser). Read 2026-12-11. | GBR | Ø1.0 along our route (`patch_leads`), bent at R 5 and over (ours: 5 × its 1.0; no maker gives one). The beam tube's lead leaves along the patch's tangent, drops beside the tube to 4 above the window flange, runs out past the ring and down to its plug: 100.9 mm in FT-1 (88.4 in FT-1V). The window ring's lead runs round the ring 3 off its face, down to its plug: 87.9 mm (72.6). So 0.07 to 0.10 m of each 1 m is drawn (888 to 916 mm spare past the 11.5 sleeve), and the rest is to coil, or to run on toward the MCC 134 (hand-off). Nearest other parts: the window ring 2.0 from the leads, and the plugs 0.3 above the door (FT-1) or the cube's top plate (FT-1V). |
 | Box-air probe's fitting: Swagelok SS-100-61BT, 1/16 in. bulkhead union, bored through | B | [Swagelok MS-01-140](https://www.swagelok.com/downloads/webcatalogs/en/MS-01-140.pdf) rev AJ, p. 16: A 1.24 in. over the nuts, both hexes 5/16 in., panel hole 13/64 in., panel 0.06–0.12 in.; BT from its ordering table, p. 70 | not stated | the union through the box's 0.075 in. back wall: the body hex inside, 13 in from the wall, and the locknut outside. The nut, hex and shank lengths along A are scaled from the catalog's figure. The wall's hole is now 13/64 in. (it was Ø6.4). A male connector would need a 1/8 NPT tapped hole, which the 1.9 mm wall can't carry. |
 
 ## MON10, the closed-loop box (option, new)
@@ -114,6 +116,57 @@ into 50 Ω, 1 mV into 1 kΩ. So the fixture has no ND filter, and it reads throu
 terminator (50 Ω to 100 kΩ, in `parts.csv`) set near 1 kΩ, which with a meter of RG-58 (about 100 pF) still gives
 about 1.6 MHz: enough for a fiber laser's rise of tens of µs. The 1 % is a guess, so the first run sets the load. The
 BNC cable leaves the box along the dump's water lines; it is not drawn.
+
+## The fits (#363, fidelity wave 2)
+
+Uncertainties are 1 sigma. Every value is in `fit/out/*.json`, written by the scripts in `fit/` from the files in
+`sources.csv` (`python3 fetch.py` first; RS's sheet needs a browser).
+
+**PicoScope 4824A** (`python -m vendor.monitoring.fit.picoscope_4824a`, from `cad/`). The p. 17 drawings (3,673 ×
+1,115 px each) are scaled by the 190 ± 0.5 width; the front and rear outlines match. The photo (1,667 × 1,000 px) is
+solved with a pinhole camera from 58 points with known x and z (the eight BNC rims as ellipses, the 15 grooves' ends,
+the frames' edges, the LED) and unknown depths. The rims' aspect constrains the view (sigma 0.025), and Pico's 170 mm
+over the connectors (the rear Gen BNC taken as proud as the front ones, ±1.5) is a prior on the depth.
+
+| Dimension | Value | From |
+|---|---|---|
+| Width over the frames | 189.94 (the scale) | data sheet |
+| Height over the corner pads | 38.74 ± 0.11 (drawn 38.79) | drawing |
+| Top bar | 37.14 ± 0.11 (drawn 37.03) | drawing |
+| Frames' bottom pad, above the soles | 1.32 ± 0.05 | drawing |
+| Side bars, x | ±93.32 ± 0.25 | drawing |
+| Panel opening, z | 9.15 ± 0.06 to 30.63 ± 0.10 | drawing |
+| BNC pitch | 20.026 ± 0.069 | drawing |
+| BNC axis, z | 20.54 ± 0.08 | drawing |
+| BNC rim | Ø9.43 ± 0.07 | drawing |
+| LED | x 0, z 16.22, Ø2.91 | drawing |
+| Rear: Gen BNC, M4 stud, USB | x 69.9 z 20.3; x 0.1 z 19.3 (head Ø8.6); x −22.8 z 21.8 (12.2 × 13.5) | drawing |
+| Depth over the frames, D | 147.62 ± 0.67 | photo, with the prior |
+| End frames' depth | 17.13 ± 0.18 | photo |
+| Front panel's recess | 1.29 ± 0.27 | photo |
+| BNC necks, proud of the frame | 11.09 ± 0.17 | photo |
+| Body's top, z | 33.43 ± 0.20 | photo |
+| Groove pitch | 10.005 ± 0.013 | photo |
+| Grooves, behind the front face | 32.01 ± 0.29 to 115.82 ± 0.56; the middle 7 break off from 58.98 ± 0.35 to 89.40 ± 0.46 | photo |
+
+Reprojection error: 0.525 px rms, 1.35 px max (sigma0 0.495). IoU of the model's silhouette: 0.969 against the
+photo's mask, through the solved camera; 0.992 and 0.993 against the front and rear drawings' filled outlines.
+What the model misses is at the four corner bumpers: the photo shows them up to 40 px bigger at the rear and 57 px at the front (about 5 and 7 mm across the line of sight; the front band probably includes the photo's soft shadow). The real bumpers are rounded blocks that probably stand a few mm proud of the frames' faces, which the face-on drawings can't show, so they are drawn as the outline's prism. Their depth is the one thing to measure first when the unit arrives. Without the prior,
+D is 143.7 ± 3.2 (0.518 px rms). D held at 170 fits worse (sigma0 0.743, against 0.495), and so is rejected.
+
+**XE-3450-001** (`python -m vendor.monitoring.fit.xe3450`). The TC-57's top-view photo (579 × 424 px) is scaled by the
+40: the red patch's long side, as a minimum-area rectangle, is 203.69 px, so 0.1964 ± 0.0014 mm/px. Its edges are
+read ±1 px on the red mask, and the dome, sleeve and tab ±1.5 px by eye on a 3× crop.
+
+| Dimension | Measured | Drawn |
+|---|---|---|
+| Width | 14.34 ± 0.30 | 13.0 (the TC-57's text) |
+| Dome length × width | 19.50 ± 0.44 × 7.85 ± 0.42 | 19.5 × 7.9 |
+| Dome, along the patch | 20.22 ± 0.38 to 39.72 ± 0.45 | 20.2 to 39.7 |
+| Lead's sleeve: past the end × Ø | 11.54 ± 0.29 × 3.34 ± 0.28 | 11.5 × 3.1 |
+| White tab past the other end | 8.91 ± 0.36 | not drawn (the liner) |
+
+The plug's 20.15 × 16.60 × 8.00 and 7.90 pitch are the drawing's numbers; the lead's 1.0 is RS's.
 
 ## What `verify.py` found
 

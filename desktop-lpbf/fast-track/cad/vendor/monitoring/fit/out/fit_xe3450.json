@@ -3,7 +3,7 @@
  "sources": {
   "tc57": {
    "file": "5425_XE-3450-001.pdf",
-   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5425/XE-3450-001.pdf",
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5784/5425_XE-3450-001.pdf",
    "sha256": "b18a5c0148cb0efb7783150c1c92519f03f3446fe29335b2a5c2874fbc4cae53"
   },
   "plug": {
@@ -13,7 +13,7 @@
   },
   "rs_lead": {
    "file": "rs_0900766b816701e7.pdf",
-   "url": "https://docs.rs-online.com/01e7/0900766b816701e7.pdf",
+   "url": "https://docs.rs-online.com/6840/0900766b816701e7.pdf",
    "sha256": "b77f524289f25042f6403b111c289a2c62fb4f6f0f712c413d5791b657a9ee00"
   }
  },
@@ -167,17 +167,17 @@
   },
   {
    "key": "dome_x[0]",
-   "drawn": 19.8,
+   "drawn": 20.2,
    "measured": 20.22,
    "sd": 0.38,
-   "differs": true
+   "differs": false
   },
   {
    "key": "dome_x[1]",
-   "drawn": 39.0,
+   "drawn": 39.7,
    "measured": 39.72,
    "sd": 0.45,
-   "differs": true
+   "differs": false
   },
   {
    "key": "sleeve[0] diameter",

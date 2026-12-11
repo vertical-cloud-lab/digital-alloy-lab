@@ -223,12 +223,17 @@ SOURCES = {
                      read=READ, origin="USA (made in USA, per the data sheet)",
                      dims="plug Ø14.4 x 27.9 mated 8 over the sensor's jack; cable Ø4.95 along a route of ours"),
     "picoscope_4824a": dict(mon="MON8", vendor="Pico Technology", pn="PicoScope 4824A", grade="C",
-                            src="Pico's specifications page (190 x 170 x 40 mm including connectors, M4 ground terminal "
-                                "on the rear) and Pico's photo 4000-series-stack.jpg for the bumpers and the eight front "
-                                "BNCs, scaled from the 190 mm width",
-                            url="https://www.picotech.com/oscilloscope/4000/picoscope-4000-specifications",
-                            read=READ, origin="GBR (Pico Technology, St Neots)",
-                            dims="190 x 170 x 40; eight BNCs on 18.5 mm pitch in the recessed front panel"),
+                            src="Pico's user's guide ps4000a.en-9 p. 17: the front and rear panels drawn to scale but "
+                                "undimensioned (raster), scaled by the data sheet's 190 mm width (p. 24: 190 x 170 x 40 "
+                                "mm including connectors); the depths from Batronix's product photo with its camera "
+                                "solved (fit/picoscope_4824a.py: 58 points, 0.53 px rms, IoU 0.969). Not B: Pico "
+                                "publishes no dimensioned drawing and no CAD, so every number is scaled",
+                            url="https://www.picotech.com/download/manuals/ps4000a.en-9.pdf",
+                            read="2026-12-11", origin="GBR (Pico Technology, St Neots)",
+                            dims="190.0 x 147.6 (+-0.7) x 38.8 over the frames' corner pads, the end frames 17.1 "
+                                 "(+-0.2) deep, the body between them 33.4 high with 15 grooves on 10.0 pitch; eight "
+                                 "BNCs on 20.03 (+-0.07) pitch at z 20.54 in a panel recessed 1.29, their necks 11.1 "
+                                 "proud; at the rear the Gen BNC, the M4 ground stud and USB 3.0 B at x -22.8"),
     # ---- MON6 ----
     "swagelok_100_61bt": dict(mon="MON6", vendor="Swagelok", pn="SS-100-61BT (1/16 in. bulkhead union, bored through)",
                               grade="B", src="Swagelok catalog MS-01-140 rev AJ (Gaugeable Tube Fittings and Adapter "
@@ -239,14 +244,28 @@ SOURCES = {
                                    "flats, panel hole 13/64 in. (5.2), panel 0.06-0.12 in. (the box wall's 0.075 "
                                    "fits); the split along A scaled from the figure"),
     "patch_tc": dict(mon="MON6", vendor="Labfacility", pn="XE-3450-001 (silicone patch thermocouple, type K, IEC, 1 m, "
-                                                          "miniature plug)", grade="C",
-                     src="Labfacility's product page and data sheet (30 x 15 patch, self-adhesive, aluminum foil "
-                         "backing, PFA twin-twist lead, 150 C max) and its product photo, scaled from the 30",
-                     url="https://www.labfacility.com/silicone-patch-thermocouple-with-miniature-plug-type-k-iec-1m",
-                     read=READ, origin="GBR (Labfacility, Bognor Regis)",
-                     dims="30 x 15 x 1 pad wrapped round the beam tube or the window ring (30 round, 15 along), "
-                          "a molding stepped to 24 x 8 at 5 (ours, from the photo), the lead's sleeve Ø2.8 at one "
-                          "short end"),
+                                                          "miniature plug)", grade="B",
+                     src="Labfacility's data sheet TC-57 (Jan-24, as DigiKey serves it): 'Length 40mm x Width 13mm x "
+                         "Height 5mm'; the dome and the lead's sleeve scaled from its photo by the 40 (fit/xe3450.py)",
+                     url="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5784/5425_XE-3450-001.pdf",
+                     read="2026-12-11", origin="GBR (Labfacility, Bognor Regis)",
+                     dims="40 x 13 x 5 wrapped round the beam tube or the window ring (40 round, 13 along): a 2.0 pad "
+                          "on a 0.1 foil, a dome 19.5 x 7.9 from 20.2 to 39.7 along it, the lead's sleeve 3.1 x 11.5 "
+                          "out of its end. Not the product page's 30 x 15; the TC-57's own photo is 14.3 (+-0.3) wide "
+                          "by its 40: measure one on arrival"),
+    "mini_plug": dict(mon="MON6", vendor="Labfacility", pn="IM-K-M (miniature flat-pin plug, type K, IEC)", grade="B",
+                      src="Labfacility's drawing FAR007/0313 (as Farnell serves it): 20.15 x 16.60 x 8.00, the flat "
+                          "pins 7.90 apart; the pins' length and section scaled off its schematic",
+                      url="https://www.farnell.com/datasheets/2646663.pdf", read="2026-12-11", origin="GBR",
+                      dims="20.15 x 16.60 x 8.00, two pins 10.1 x 3.2 x 0.9 (scaled) 7.90 apart; the cable's boot "
+                           "3.2 across (ours)"),
+    "patch_lead": dict(mon="MON6", vendor="RS Components (the same lead Labfacility fits)",
+                       pn="PFA twin-twist thermocouple lead, type K, 1/0.2 mm", grade="B",
+                       src="RS's data sheet: 'Overall diameter (approx.) 1.0mm' (RS refuses scripts: read in a "
+                           "browser)",
+                       url="https://docs.rs-online.com/6840/0900766b816701e7.pdf", read="2026-12-11", origin="GBR",
+                       dims="1.0 across along a route of ours (patch_leads): bends R 5 and over, about 0.1 m of the "
+                            "1 m used, the rest to coil or to run on toward the MCC 134"),
     # ---- MON10 closed-loop box (new) ----
     "pomona_3846": dict(mon="MON10", vendor="Pomona", pn="3846 (isolated BNC jack-to-jack bulkhead adapter)", grade="B",
                         src="Pomona data sheet D1094119 rev 100 (Model 3846)",
