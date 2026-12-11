@@ -196,8 +196,9 @@ CABLE = {
     # K extension cable on to the MCC 134 (ch0 the window ring, ch1 the beam tube). Twin twisted 7/0.2, PVC, Ø4.0 (est.;
     # the IM-K-F takes up to 4), bend 5 x OD; cut from a 10 m reel. The run inside the cabinet, gland to terminals
     # along its ducts, is added to each one's length (inside_mm)
-    "tc_ext": dict(what="Type K extension cable, twin twisted 7/0.2 PVC", d=4.0, r_min=20.0, stock=(5000, 10000),
-                   pid="C3", color="#2e9e4f"),                     # IEC 60584-3's type K green
+    "tc_ext": dict(what="Type K extension cable, Labfacility XS-752-D: PFA twin twisted pair, 7/0.2, unscreened", d=4.0,
+                   r_min=20.0, stock=(5000, 10000),         # d: the IM-K-FS's largest cable (the pair's OD unpublished)
+                   pid="C7", color="#2e9e4f"),                     # IEC 60584-3's type K green
 }
 # the cables, plugs and hoses that end on the scan head (name prefixes): unplugged before it comes off
 # (ft_head_service.GONE), as the base model's "Head cables" envelope was
@@ -756,14 +757,15 @@ def tc_extensions(out, parts, gl):
         pl = it.placed(face, (0, 1, 0), (1, 0, 0))
         what = ("window ring" if ch == "ch0" else "beam tube")
         nm = f"Thermocouple socket, Labfacility IM-K-F, on the {what} patch's plug (MCC 134 {ch})"
-        out.plugs.append(dict(names=out.item(pl, nm, "C3"), port=pl.ports["cable"], name=nm, key="tc_ext"))
+        out.plugs.append(dict(names=out.item(pl, nm, "C7"), port=(face, (1.0, 0.0, 0.0)), name=nm,   # pulled off +x;
+                              key="tc_ext"))                     # the IM-K-M under the face is its receptacle
         out.contact(out.plugs[-1]["names"], tp.name, "the socket on the plug's flat pins (slotted for them)")
         a = pl.ports["cable"]
         g = gl[f"tc_{ch}"]
         # down at x 200, between the box's +x wall (175.2) and the gantry's right diagonal (x 217-247; it falls toward
         # +y, to z 146 at y 33), and on at z 90: under the diagonal and the stand's tie bars (z 165), over the PC
         x1, zl = 200.0, 90.0
-        cn = f"Type K extension cable, {what} patch to the MCC 134 {ch} (C3)"
+        cn = f"Type K extension cable, {what} patch to the MCC 134 {ch} (C7)"
         cable(out, "tc_ext", a, g, [(x1, a[0][1], a[0][2]), (x1, a[0][1], zl), (g[0][0], g[0][1], zl)], name=cn,
               ends=(f"IM-K-F on the {what} patch", f"MCC 134 {ch}"))
         if pi_term is not None:                # inside: up from the gland, along the ducts to the HAT's terminals
@@ -930,6 +932,17 @@ def cable_table(state):
     return rows
 
 
+ACCESS_NOTES = {   # why a plug the check flags is still usable, and what would clear it
+    "+-15 V plug at the head (DB-9)":
+        "#364: POWER IN (DE-9) now faces -x at hb + 100.9, under MK-09's top flange (hb + 105 to 117). The plug "
+        "(48.4 long) ends 7.6 mm short of the flange's 9 mm bridge (x = entrance face - 63 to - 72), and its hood "
+        "(31.8 tall, to hb + 116.8) stands above the bridge's underside, so it comes 7.6 mm straight off: past its "
+        "D's 6 mm engagement, so it unplugs, then lifts out up through the flange's slot. Clearing the full 30 mm "
+        "is ft_model.py's (MK-09): the bridge 23 mm further -x (head_flange 60 -> 83), or POWER IN on a 90-degree "
+        "hood with its cable up through the slot instead of under the bridge.",
+}
+
+
 def access(parts, plugs, clear=30.0):
     """Each plug's hood swept `clear` mm along its withdrawal direction: what else is in that space?"""
     import ft_checks as K                                                   # noqa: PLC0415
@@ -1020,6 +1033,12 @@ def write_md(res):
             flag = "" if c["ok"] else " **(check)**"
             L.append(f"| {c['name'][:70]}{flag} | {c['route_mm']} | {c['need_mm']} | "
                      f"{c['stock_mm'] or 'none long enough'} | {c['min_bend']} | {c['design_r']} | {c['maker_r']} |")
+        notes = [c for c in r["cables"] if c.get("extra_mm") or c.get("fixed")]
+        if notes:
+            L += [""] + [f"- {c['name'][:70]}: " + ", ".join(
+                ([f"{c['extra_mm']} mm more counted ({c['extra_what']})"] if c.get("extra_mm") else []) +
+                (["a made-up cord: 5 % slack, no ends to terminate"] if c.get("fixed") else [])) + "."
+                for c in notes]
         if r["pm15_drop"]:
             d = r["pm15_drop"][0]
             L += ["", f"+-15 V at 6 A over {d['m']} m of 1.5 mm2: **{d['dV']} V** drop each way (set the HDR-150-15s "
@@ -1029,25 +1048,35 @@ def write_md(res):
                   f"{len(r['access']) - len(blocked)} of {len(r['access'])}."]
         for a in blocked:
             L.append(f"- {a['plug']}: " + ", ".join(f"{n} ({v} mm3)" for n, v in a["blocked_by"]))
+            if a["plug"] in ACCESS_NOTES:
+                L.append(f"  {ACCESS_NOTES[a['plug']]}")
         L.append("")
     pk = {k: r["power"] for k, r in res["states"].items()}
-    over = [k for k, p in pk.items() if p["mains_A"] > 12.0]
-    if over:
-        top = max(p["mains_A"] for p in pk.values())
-        held = max(p.get("held_mains_A", p["mains_A"]) for p in pk.values())
-        lrs = SUPPLY["LRS-350-24"]
-        hrp = SUPPLY["HRP-600-24"]
-        n, w = HEATERS["lrs350"]
-        save = n * w / lrs["eta"] / (MAINS_V * lrs["pf"]) - n * w / hrp["eta"] / (MAINS_V * hrp["pf"])
-        L += ["## Mains: the 15 A branch", "",
-              f"{', '.join(over)} peak at up to **{top} A**, with every heater on in the warm-up and the PC and the Zaber supply at "
-              "their nameplate maximum input. A load that runs 3 h or more may take only 80 % of its breaker (NEC "
-              "210.20(A)): 12 A on a 15 A branch. The warm-up lasts 10-15 min, and with the heaters held the branch "
-              f"carries at most {held} A, so this is a peak, not a continuous load. It "
-              f"{'still sits at' if top <= 15.0 else 'goes past'} the 15 A breaker's limit, so either:", "",
-              "- run the cabinet from a 20 A branch (NEMA 5-20), or",
-              f"- give the Ø40 bed the HRP-600-24 as well. Its power factor is 0.99, against the LRS-350-24's 0.55 "
-              f"(it has no PFC), so it draws {save:.1f} A less for the same {n * w:.0f} W.", ""]
+    lrs, hrp = SUPPLY["LRS-350-24"], SUPPLY["HRP-600-24"]
+    n, w = HEATERS["d40"]
+    save = n * w / lrs["eta"] / (MAINS_V * lrs["pf"]) - n * w / hrp["eta"] / (MAINS_V * hrp["pf"])
+    top = max(p["mains_A"] for p in pk.values())
+    held = max(p.get("held_mains_A", p["mains_A"]) for p in pk.values())
+    ok = top < 15.0 and held < 12.0
+    L += ["## Mains: the 15 A branch (#364: the HRP-600-24 for the Ø40 bed too)", "",
+          "With the LRS-350-24 on the Ø40 bed, FT-1V and FT-1 with the Ø40 bed peaked at 15.3 A in the warm-up (every "
+          "heater on, the PC and the Zaber supply at their nameplate maximum input), past the 15 A breaker. The two ways "
+          "out were a 20 A branch (NEMA 5-20) or the HRP-600-24 for the Ø40 bed as well. The HRP-600-24's power factor "
+          f"is 0.99 against the LRS-350-24's 0.55 (it has no PFC), so it draws {save:.1f} A less for the same "
+          f"{n * w:.0f} W. **Chosen: the HRP-600-24 in FT-1 (either bed) and FT-1V.** With it, every state's warm-up "
+          f"peak is {'under' if top < 15.0 else 'not under'} 15 A (at most {top} A) and its held load "
+          f"{'under' if held < 12.0 else 'not under'} 12 A (at most {held} A), 80 % of the breaker, NEC 210.20(A)'s "
+          "limit for a continuous load (3 h or more; the warm-up lasts 10-15 min). "
+          + ("So the machine stays on any standard 15 A, 120 V outlet (NEMA 5-15) with no facilities work at the bench, "
+             "which a 20 A branch would need." if ok else "So a 20 A branch is still needed."), "",
+          "| State | Heater supply | Warm-up peak | Held |", "|---|---|---|---|"]
+    for k, r in res["states"].items():
+        p, c = r["power"], r["contents"]
+        L.append(f"| {k} | {PSU_NAME.get(c.get('heater_psu'), 'none')} | {p['mains_A']} A | "
+                 f"{p.get('held_mains_A', p['mains_A'])} A |")
+    L += ["", "FT-0 keeps the LRS-350-24: it has neither the Zaber supply nor the fan, and peaks at "
+              f"{pk.get('FT-0', {}).get('mains_A', '?')} A. The HRP-600-24 is the one FT-1's T3 bed already has, at the same "
+              "place on the back panel (side-mounted under rail C), so the cabinet's layout doesn't change.", ""]
     (OUT / "electrical.md").write_text("\n".join(L))
 
 
@@ -1234,6 +1263,7 @@ def _library():
         ("c13", "IEC C13 plug", lambda: CON.iec_c13_plug(), "B", "B"),
         ("rj45", "RJ45 plug", lambda: CON.rj45_plug(), "A", "A"),
         ("gland", "HUMMEL HSK-K M20 gland", lambda: CON.cable_gland("M20", (6.0, 12.0), wall_t=2.0), "B", "B"),
+        ("imkf", "Labfacility IM-K-FS socket, type K", lambda: CON.mini_tc_socket(), "B", "B"),
     ]
 
 
