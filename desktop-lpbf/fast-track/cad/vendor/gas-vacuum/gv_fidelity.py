@@ -22,7 +22,7 @@ USED = {   # where each part is in the model
     "mcm_5169K72": "exhaust HEPA", "hepa_cradle": "under the HEPA", "ox6": "G-06 (exhaust), G-07 (room)",
     "ao3000": "trace O2 (G5)", "ptfe_sample_line": "CB75 tap to G-04", "pmp24": "not drawn (inside the AO 3000 option)",
     "kf25_stub": "FT-1V ports", "kf25_ring": "FT-1V KF joints", "kf25_clamp": "FT-1V KF joints",
-    "kf25_tee": "not used (kept for the P&ID)", "mcm_4123K45": "FT-1V pump valve", "bellows_3497N23": "FT-1V",
+    "kf25_tee": "not used (kept for the P&ID)", "mcm_4123K45": "FT-1V pump valve", "bellows_kf25": "FT-1V pump line, the valve to the pump (80 in.)",
     "mcm_4396K21": "FT-1V pump (floor)", "kf25_flare_adapter": "FT-1V pump intake", "kf_iso": "FT-1V gauge reducer",
     "pvg500": "FT-1V gauge", "accuglass_9CK25": "FT-1V back plate (2)", "kf25_tube_ft": "FT-1V right plate (2)",
     "kf25_nipple": "FT-1V pump line, between the left plate and the elbow (3 in.)",
@@ -62,7 +62,11 @@ def main():
     md += ["", "Count: " + ", ".join(f"{n.get(x, 0)} {x}" for x in ORDER) + ".", ""]
     md += ["## Still D, and what would lift each", "",
            "- The NPS to CGA 580 header adapter: needed because the 25GX's inlet is CGA 580 and the Harris "
-           "header's outlet is 1.00-11.5 NPS; no part number found yet (Western Enterprises makes the class).",
+           "header's outlet is 1.00-11.5 NPS. Chosen (#363's integration): Harris's 9005708 union bushing, a 1/2 NPT "
+           "coupling and the 9005700 valve, which keep child 3's 25GX and hose and add a shutoff at the header's "
+           "outlet; still one 55 mm envelope, since Harris publishes none of their lengths (Airgas lists the "
+           "bushing at 2-3/16 in.). Measuring the three on arrival lifts it: then the 25GX turns 90 deg onto the "
+           "valve's side outlet and the 7915A3 is laid again.",
            "- The KF25 tube feedthroughs (FT-1V): not chosen. INFICON 211-477 (KF25 to 1/4 in. Swagelok, A 37) is "
            "the outside-only alternative; MDC and Kurt J. Lesker sell KF25 blanks with a welded tube.",
            "- The PMP-24 sample pump is listed but not drawn (an AO 3000 option inside its case).", "",

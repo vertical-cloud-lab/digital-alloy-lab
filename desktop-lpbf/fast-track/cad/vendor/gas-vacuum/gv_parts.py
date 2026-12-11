@@ -658,12 +658,16 @@ src("mcm_78595A5", vendor="McMaster-Carr", pn="78595A5", grade="A", read="2026-1
          "Ø41.0 x 44.6 and bonnet Ø42.6 x 46.2 on one axis (the flow tube's), Ø31.5 x 108.8 flow-tube guard with a "
          "Ø17.1 tube, Ø41.1 cylinder gauge (Ø44.7 bezel) on a Ø10.8 stem, 1-1/8 in. (28.7) inlet nut with its nipple to "
          "73.0 from the axis, 5/8-18 outlet 52.9 to the other side. Drawn from each solid's extents; the hose is left "
-         "out (the model routes its own)", license="McMaster-Carr's CAD: not redistributed (fetch_vendor.py)")
+         "out (the model routes its own). The outlet is female (CGA 032: the hose's nuts are male), so its port is "
+         "the seat 8 mm in from the face, bored Ø15.0 x 12.4 as McMaster's 7919A26 draws the same thread (#363)",
+    license="McMaster-Carr's CAD: not redistributed (fetch_vendor.py)")
 
 
 def mcm_78595A5():
     """Frame (McMaster's): the body's axis is local y (the flow tube up, +y), the inlet nut toward +x (the CGA 580
-    nipple's tip at x 73.0), the outlet toward -x, the cylinder gauge facing +z. In use y is up."""
+    nipple's tip at x 73.0), the outlet toward -x, the cylinder gauge facing +z. In use y is up. The outlet is a 5/8-18
+    female (CGA 032; the hose that ships with it has male nuts): its face at x -52.88, 'outlet' the seat where a male
+    nut's tip lands, 8 mm in (as on the 7919A26), and a Ø15.0 bore 12.4 deep as McMaster draws that thread there."""
     b = {}
     b["body"] = fuse([cyl(20.51, (0, -16.92, 0), (0, 1, 0), 44.64), cyl(21.31, (0, -61.11, 0), (0, 1, 0), 46.2),
                       hex_prism(14.22, 12.2, (0, -73.03, 0), (0, 1, 0), rot=90), cyl(4.83, (0, 0, -24.32), (0, 0, 1), 7.0)])
@@ -675,10 +679,10 @@ def mcm_78595A5():
                            cyl(12.2, (55.0, 0, 0), (1, 0, 0), 7.87), cone(9.2, 3.6, (62.8, 0, 0), (1, 0, 0), 10.23)])
     b["outlet"] = fuse([cyl(8.43, (-52.88, 0, 0), (1, 0, 0), 35.6), hex_prism(16.86, 9.0, (-48.0, 0, 0), (1, 0, 0)),
                         cyl(10.0, (-44.45, -36.09, 0), (0, 1, 0), 24.0), cyl(7.33, (-44.45, 12.06, 0), (0, 1, 0), 12.2),
-                        cyl(9.4, (-44.45, 22.99, 0), (0, 1, 0), 11.55)])
+                        cyl(9.4, (-44.45, 22.99, 0), (0, 1, 0), 11.55)]).cut(cyl(7.5, (-52.98, 0, 0), (1, 0, 0), 12.5))
     colors = dict(body=BLACK, flow_tube_guard=RED, flow_tube=GLASS, gauge=BLUE, inlet_nut=BRASS, outlet=GRAY)
     ports = {"inlet": Port((73.03, 0, 0), (1, 0, 0), "cga580_nut", 0.965),
-             "outlet": Port((-52.88, 0, 0), (-1, 0, 0), "5/8-18_m", 0.625)}
+             "outlet": Port((-52.88 + 8.0, 0, 0), (-1, 0, 0), "5/8-18_f", 0.625)}
     return GP("mcm_78595A5", b, colors, ports, [Hex("inlet nut", (45.0, 0, 0), (1, 0, 0), 28.66, 21.0),
                                                   Hex("outlet", (-43.5, 0, 0), (1, 0, 0), 16.86, 9.0)])
 
@@ -1144,12 +1148,17 @@ def pvg500():
               {"kf16": Port((0, 0, 0), (0, 0, -1), "kf", 16)}, [])
 
 
-src("bellows_3497N23", vendor="McMaster-Carr", pn="3497N23", grade="B", read="2026-12-10 (the page, through a lab Pi)",
-    url="https://www.mcmaster.com/3497N23/", price="in parts.csv E3",
-    dims="KF25 flanges (1.57 in. OD), 1 in. ID, 1-7/16 in. (36.5) OD, 0.008 in. wall, minimum bend radius 7-1/2 in. "
-         "(190.5), 24 in. long (the page: 'for 1\" Tube OD, 24\" Long'; no CAD offered). The drawn route needs about "
-         "64 in., so 3497N23 itself is too short: a longer one of the family, or the pump nearer the cube. Ideal "
-         "Vacuum's P101238 STEP: corrugations Ø34.0 OD, Ø26.6-26.9 ID", license="not redistributed")
+src("bellows_kf25", vendor="Kurt J. Lesker", pn="MH-QF-B80 (hydroformed bellows, standard unbraided wall, QF25 = KF25 "
+    "flanges both ends, 80 in. OAL, 1 in. ID, 0.008 in. wall)", grade="B", read="2026-12-11",
+    url="https://www.lesker.com/newweb/flanges/bellows_kf_hydraulicallyformed.cfm?pgid=standard",
+    price="$335.00 (Lesker's table, 2026-12-11)",
+    dims="Lesker's table: 'FLEX HOSE, SS, 80\"OAL, QF25 FLGS, 1\"ID, .008\"WALL', 80 in. (2032) face to face, the "
+         "longest KF25 bellows of the three makers read (Lesker's QF25 tables stop at 80 in.; McMaster's 3497N at 39 "
+         "in., 3497N25; Ideal Vacuum's at 1000 mm). Lesker gives no OD or bend radius: drawn at McMaster 3497N23's "
+         "(the same 1 in. ID and 0.008 in. wall): 1-7/16 in. (36.5) OD, laid at its 7-1/2 in. (190.5) least bend "
+         "radius. #363's integration: it replaces 3497N23 (24 in.), which couldn't reach the pump on the floor: the "
+         "drawn route is the hose's 80 in. and the pump stands where it reaches (gv_model.cube_outside)",
+    license="maker's table (facts)")
 src("accuglass_9CK25", vendor="Accu-Glass Products", pn="9C-K25 (100016), 9-pin Subminiature-C on ISO NW25", grade="B",
     read="2026-12-10", url="https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100016_2.pdf",
     price="in parts.csv E5", dims="drawing rev A 2014-08-18: Ø40 304 flange, 15.0 from the sealing face to the "
@@ -1422,16 +1431,18 @@ def cga580_end(check=False):
               [Hex("CGA 580 nut", (0, 0, 6.0), (0, 0, 1), 28.6, 12.0)])
 
 
-src("nps_cga580_adapter", vendor="(none makes one; Harris's parts would do it in three)", pn="1.00-11.5 NPS female to "
-    "CGA 580 adapter", grade="D", read="2026-12-11",
+src("nps_cga580_adapter", vendor="Harris (Lincoln Electric), three parts drawn as one envelope", pn="9005708 union bushing "
+    "(1.00-11.5 NPS RH x 1/2 MNPT, brass) + a 1/2 NPT brass coupling + 9005700 valve (1/2 MNPT x CGA 580, the header's "
+    "own station valve): the header's 1.00-11.5 NPS outlet to the 25GX's CGA 580 nut", grade="D", read="2026-12-11",
     url="https://ch-delivery.lincolnelectric.com/api/public/content/39505c6182c64bc4ad815ef6580f19dc", price="not read",
-    dims="drawn as a Ø32 body 55 long with a 1-5/8 in. hex nut. Not raised (#363 child 4): no maker lists a single "
-    "1.00-11.5 NPS to CGA 580 adapter. Harris's catalog (pp. 22-26) puts the 9103309 header's 1.00-11.5 NPS union "
-    "outlet on its 3510 line regulator; with the 25GX it takes the 9005708 union bushing (NPS x 1/2 NPT), a 1/2 NPT "
-    "coupling and the 9005700 packed valve (1/2 MNPT x CGA 580 outlet). The catalog gives no lengths, but three parts "
-    "run well past the 55 drawn and move child 3's 25GX and supply hose: a call for the regulator's owner (the 3510, "
-    "or the chain), left to integration",
-    license="no CAD")
+    dims="drawn as a Ø32 body 55 long with a 1-5/8 in. hex nut. No maker lists a single 1.00-11.5 NPS to CGA 580 "
+    "adapter. #363's integration takes Harris's three-part route (catalog pp. 22-26): the 9005708 union bushing on the "
+    "header's union outlet, a 1/2 NPT coupling and the 9005700 packed valve, whose CGA 580 takes the 25GX. It keeps "
+    "child 3's fitted 25GX and its hose (Harris's 3510 line regulator, the other route, would replace both) and puts a "
+    "shutoff at the header's outlet. Lengths: Airgas lists the 9005708 at 2-3/16 in. (55.6) overall, 3000 psig; Harris "
+    "publishes none for the three, so the 55 envelope stays (the chain will put the 25GX further out, and the "
+    "9005700's CGA 580 leaves its side, so the regulator turns 90 deg: measure on arrival, then redraw it and re-lay "
+    "the 7915A3)", license="no CAD")
 
 
 def nps_cga580_adapter():
