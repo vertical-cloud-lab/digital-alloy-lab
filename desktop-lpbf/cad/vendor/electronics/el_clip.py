@@ -179,8 +179,9 @@ def render(out, base):
                     d.text((x0, H - 52 + 24 * j), t, font=f_sm, fill=(70, 70, 70), anchor="mm")
             save(img)
         pl.close()
-    card(["Sources: PCI Express CEM r2.0, SCANLAB's RTC4 data sheet and manual,",
-          "Dell's owner's manual, Digilent's drawings and STEP files (fetched, sha256-checked, never committed)",
+    card(["Sources",
+          "PCI Express CEM r2.0; SCANLAB's RTC4 data sheet and manual; Dell's owner's manual;",
+          "Digilent's drawings and STEP files (fetched and sha256-checked, never committed)",
           "grades and uncertainties: cad/vendor/electronics/FIDELITY.md"], 3.0)
     mp4 = out / "el_clip.mp4"
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(frames / "%05d.png"),

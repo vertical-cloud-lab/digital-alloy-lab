@@ -19,6 +19,7 @@ fast-track machines.
 | [`dell_tower.py`](dell_tower.py) | the Dell Pro Tower QCT1250, drawn from Dell's owner's manual: its front, back and top views, its slot plane and card-retention rail (#363, wave 2) |
 | [`rtc4.py`](rtc4.py) | the SCANLAB RTC4 PCIe card, its x1 edge and I/O bracket to the PCI Express CEM r2.0, its DB-25 and DE-9 placed from SCANLAB's photo (#363, wave 2) |
 | [`mcc_hat.py`](mcc_hat.py) | the MCC 134 and MCC 128 HATs and their stack on the Pi, from Digilent's drawings and STEP files (#363, wave 2) |
+| [`el_clip.py`](el_clip.py) | the before-and-after clip of #363's child 6: the RTC4, the RTC4 in its slot from behind, the tower, and the Pi with its HATs, each as drawn at 184e3951 beside today's, under one camera ([unlisted on YouTube](https://youtu.be/8sLPN_9ydrM)) |
 | [`fan.py`](fan.py) | the ebm-papst 4414 F fan, its LZ30-4 guard and the bent bracket |
 | [`connectors.py`](connectors.py) | D-sub plugs and hoods, IEC C13, RJ45, USB-A, M8, cable glands |
 | [`vendor_cad.py`](vendor_cad.py), [`fetch_vendor.py`](fetch_vendor.py) | the makers' files (see below) |
@@ -59,6 +60,8 @@ xvfb-run -a python vendor/electronics/el_clip.py           # the before-and-afte
 D-subs' axes and the headers from it; `dell_views` renders the tower at the views' scale and scores the openings
 (back: IoU 0.874, 445 of 526 matched at 0.09 mm) and the front's I/O inset (IoU 0.931). The overlays go to `/tmp`:
 Dell's and SCANLAB's images are not committed.
+
+[`rtc4-slot-clip.png`](../../../fast-track/img/electrical/rtc4-slot-clip.png), a frame of the clip: the RTC4 in its slot from behind, at 184e3951 (left: its bracket at the rear panel) and now (right: the slot plane 10.57 inside the panel, between the covers).
 
 ## Renders
 
