@@ -384,6 +384,86 @@ def convergence(fe):
     return out
 
 
+H_SUB = {"d40": 2.0, "t3": 2.5, "d25": 1.6}     # ft_thermal.bodies(): the substrate's element size (mm) at mesh scale 1
+PAIRS = [  # (check, coarse case, fine case, kind)
+    ("steady_d40", "conv_steady_d40_1.3", "steady_d40", "steady"), ("steady_d40", "steady_d40", "conv_steady_d40_0.7", "steady"),
+    ("steady_t3", "conv_steady_t3_1.3", "steady_t3", "steady"), ("steady_t3", "steady_t3", "conv_steady_t3_0.8", "steady"),
+    ("steady_d25", "conv_steady_d25_1.3", "steady_d25", "steady"), ("steady_d25", "steady_d25", "conv_steady_d25_0.7", "steady"),
+    ("warmup_d40", "warmup_d40", "conv_warmup_d40_1.0", "warm"), ("warmup_d40", "conv_warmup_d40_1.0", "conv_warmup_d40_0.8", "warm"),
+    ("warmup_d40", "warmup_d40", "conv_warmup_d40_dt1", "warm"),
+    ("warmup_t3", "warmup_t3", "conv_warmup_t3_1.0", "warm"), ("warmup_t3", "conv_warmup_t3_1.0", "conv_warmup_t3_0.85", "warm"),
+    ("warmup_t3", "warmup_t3", "conv_warmup_t3_dt1", "warm"),
+    ("warmup_d25", "warmup_d25", "conv_warmup_d25_1.0", "warm"), ("warmup_d25", "conv_warmup_d25_1.0", "conv_warmup_d25_0.8", "warm"),
+    ("laser_d40", "laser_d40", "conv_laser_d40_1.0", "laser"), ("laser_t3", "laser_t3", "conv_laser_t3_1.0", "laser"),
+    ("lasertr_d40", "lasertr_d40", "conv_lasertr_d40_1.0", "tr"), ("lasertr_t3", "lasertr_t3", "conv_lasertr_t3_1.0", "tr"),
+]
+CONV_HEADER = ["case", "metric", "coarse_h_mm", "fine_h_mm", "coarse", "fine", "change_pct", "coarse_nodes", "fine_nodes", "note"]
+
+
+def _bed(name):
+    return "t3" if "t3" in name else "d25" if "d25" in name else "d40"
+
+
+def conv_quantities(c, kind, variant=None):
+    """{metric: value} of one case for the check."""
+    if kind == "steady":
+        x = c["runs"]["gason_fan"]
+        return {"heater_power_total_W": x["Q_total"], "heater_power_plate_W": x["Q_plate"], "heater_power_block_W": x["Q_block"],
+                "plate_tc_reading_C": x["sensors"].get("tc_plate"), "block_mean_C": x["block_mean"]}
+    if kind == "warm":
+        v = c["variants"].get(variant) if variant else next(iter(c["variants"].values()))
+        if v is None:
+            return {}
+        f = lambda s: None if s is None else s / 60.0  # noqa: E731
+        return {"warmup_substrate_199C_min": f(v["t_sub_199_s"]), "warmup_block_199C_min": f(v["t_block_199_s"]),
+                "warmup_substrate_overshoot_K": v["sub_overshoot_K"]}
+    if kind == "laser":
+        ref = "blanks_mean" if c.get("bed") == "t3" else "sub_top"
+        return {f"plate_rise_at_{x['P_abs_W']:g}W_K": x[ref] - SET for x in c["rows"]}
+    if kind == "tr":
+        o = {}
+        for k, v in c["runs"].items():
+            o[f"{k}_drift_end_of_build_K"] = v["rise_last_K"]
+            o[f"{k}_swing_in_a_layer_K"] = v["swing_last2_K"]
+        return o
+    return {}
+
+
+def convergence_csv(fe):
+    lines = []
+    for check, a, b, kind in PAIRS:
+        if a not in fe or b not in fe:
+            continue
+        ca, cb = fe[a], fe[b]
+        var = None
+        if kind == "warm":
+            common = [v for v in cb["variants"] if v in ca["variants"]]
+            if not common:
+                continue
+            var = common[0]
+        qa, qb = conv_quantities(ca, kind, var), conv_quantities(cb, kind, var)
+        h = H_SUB[_bed(check)]
+        note = f"{a} against {b}"
+        if kind == "warm":
+            note += f"; {var} cartridges; time steps {ca['variants'][var]['dt_s']:g} s and {cb['variants'][var]['dt_s']:g} s"
+        if kind == "tr":
+            note += f"; time step {ca.get('dt_s')} s"
+        note += "; h is the substrate's element size"
+        for k in qa:
+            if k not in qb or qa[k] is None or qb[k] is None:
+                continue
+            ch = (qb[k] - qa[k]) / abs(qa[k]) * 100.0 if qa[k] else None
+            lines.append([check, k, r(h * ca.get("mesh_scale", 1.0), 3), r(h * cb.get("mesh_scale", 1.0), 3), r(qa[k], 5), r(qb[k], 5),
+                          None if ch is None else round(ch, 2), ca.get("nodes"), cb.get("nodes"), note])
+    tmp = OUT / "convergence.tmp"
+    with open(tmp, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(CONV_HEADER)
+        w.writerows(lines)
+    os.replace(tmp, OUT / "convergence.csv")
+    return lines
+
+
 # ------------------------------------------------------------------------------------------------
 def build():
     fe = load_json(OUT / "fe_cases.json")
@@ -401,6 +481,7 @@ def build():
     tmp = OUT / "results.tmp"
     tmp.write_text(json.dumps(res, indent=1, default=float, ensure_ascii=False))
     os.replace(tmp, OUT / "results.json")
+    convergence_csv(fe)
     return res
 
 

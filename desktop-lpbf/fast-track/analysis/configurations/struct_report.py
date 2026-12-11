@@ -332,7 +332,10 @@ def build(cases):
                 if a.get(metric) and b.get(metric):
                     conv.append(dict(case=label, metric=f"{metric}" + ("" if metric.endswith("um") or metric.endswith("urad") else f"_{unit}"),
                                      coarse_h_mm=a["h"], fine_h_mm=b["h"], coarse=round(a[metric], 3), fine=round(b[metric], 3),
-                                     change_pct=round((b[metric] - a[metric]) / a[metric] * 100, 2), coarse_nodes=a["nodes"], fine_nodes=b["nodes"]))
+                                     change_pct=round((b[metric] - a[metric]) / a[metric] * 100, 2), coarse_nodes=a["nodes"], fine_nodes=b["nodes"],
+                                     note=("CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; "
+                                           + {"f1": "mode 1", "f2": "mode 2", "f3": "mode 3", "lens_sag_um": "lens drop under gravity",
+                                              "spot_gravity_um": "spot shift at the bed under gravity", "lens_tilt_urad": "lens tilt under gravity"}[metric])))
     extra["convergence_series"] = series
     # ---------------- T-nut-slot joints ----------------
     tn = {}
@@ -464,7 +467,7 @@ def write_results(quiet=False):
     res = dict(records=R, sweeps=sweeps, convergence=conv, tnut_range=extra.get("tnut", {}), convergence_series=extra.get("convergence_series", {}), meta=meta(cases))
     tmp = OUT / "results.json.tmp"
     tmp.write_text(json.dumps(res, indent=1, default=float))
-    tmp.rename(OUT / "results.json")
+    os.replace(tmp, OUT / "results.json")
     slim = {}
     for k, c in cases.items():
         c2 = {kk: vv for kk, vv in c.items() if kk not in ("joints", "stiffness")}
@@ -474,7 +477,7 @@ def write_results(quiet=False):
     tmp = OUT / "cases.json.tmp"
     tmp.write_text(json.dumps(dict(note="raw results of every case run by struct_cfg.py (frequencies, the head body's mode vectors, its 6 x 6 static compliance, "
                                         "its motion under gravity); results.json is derived from this by struct_report.py", cases=slim), default=float, separators=(",", ":")))
-    tmp.rename(OUT / "cases.json")
+    os.replace(tmp, OUT / "cases.json")
     with open(OUT / "summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["config", "metric", "value", "unit", "status", "source", "note", "load_class"])
         w.writeheader()
@@ -498,7 +501,7 @@ def write_results(quiet=False):
                     for p, v in zip(PULL_N, vv):
                         w.writerow([label, p, kk.replace("spot_shift_um_pull_", ""), v])
     with open(OUT / "convergence.csv", "w", newline="") as f:
-        cols = ["case", "metric", "coarse_h_mm", "fine_h_mm", "coarse", "fine", "change_pct", "coarse_nodes", "fine_nodes"]
+        cols = ["case", "metric", "coarse_h_mm", "fine_h_mm", "coarse", "fine", "change_pct", "coarse_nodes", "fine_nodes", "note"]
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(conv)
@@ -523,7 +526,7 @@ def write_results(quiet=False):
 # README
 # --------------------------------------------------------------------------------------------
 def fnum(x, n=1):
-    return "–" if x is None else f"{x:.{n}f}"
+    return "n/a" if x is None else f"{x:.{n}f}"
 
 
 def _v(res, cfg, metric):
@@ -542,8 +545,9 @@ def notes_text(cases, res):
          "Part of the configuration comparison of PR 294 (2026-12-11). Scripts: "
          "[`struct_cfg.py`](../../../configurations/struct_cfg.py) runs the cases, "
          "[`struct_report.py`](../../../configurations/struct_report.py) writes this folder and `plots/struct-*.png`, and "
-         "[`columns_struct.py`](../../../configurations/columns_struct.py) picks the columns of `configurations.csv`.", "",
-         "## What was run", "",
+         "[`columns_struct.py`](../../../configurations/columns_struct.py) picks the columns of `configurations.csv`.", ""]
+    T = list(L)
+    L = ["## How the numbers are made", "",
          f"- **Model:** `cad/ft_model.py` of the working tree (commit {meta_.get('model_commit')}), state FT-1, gantry "
          f"`{meta_.get('gantry_default')}` (g3), with PR 364's gusset fix on MK-09 as drawn (the two gussets over the input stack are "
          "trapezoids that stop above it). The wrapper reuses `analysis/fea/ft_joints.py` and `ft_struct.py` unchanged: every frame "
@@ -596,37 +600,49 @@ def notes_text(cases, res):
     # headline and verdicts
     f_mid, f_bond, f_soft, f_rig = v("FT-1-machined", "gantry_f1"), v("FT-1-machined", "gantry_f1_bonded"), v("FT-1-machined", "gantry_f1_joints_soft"), v("FT-1-machined", "gantry_f1_joints_rigid")
     f_g4b, f_flat, f_flat_g4b = v("FT-1-machined", "gantry_f1_g4b"), v("FT-1-flat", "gantry_f1"), v("FT-1-flat", "gantry_f1_g4b")
-    L += ["## Findings", ""]
-    if f_mid:
-        L.append(f"- **g3 as drawn, machined MK-09:** mode 1 is {f_mid:.1f} Hz with bolted joints of middle stiffness"
-                 + (f", {f_soft:.1f} Hz at the soft end" if f_soft else "") + (f", {f_rig:.1f} Hz with rigid springs" if f_rig else "")
-                 + (f" and {f_bond:.1f} Hz bonded" if f_bond else "") + ". The repo's round 3 (struct-joints.json, the model before PR 364) "
-                 "had 48.8 Hz (middle), 43.9 (soft), 64.6 (rigid) and 61.9 Hz bonded: "
-                 + (lambda d: f"the largest difference here is {d:.2f} Hz, so the gusset fix and the pivoted braces leave mode 1 where it was."
-                    if d < 1 else f"the largest difference here is {d:.2f} Hz.")(
-                     max(abs(a - b) for a, b in ((f_mid, 48.76), (f_soft, 43.92), (f_rig, 64.61), (f_bond, 61.91)) if a))
-                 + " " + (mode_text(ok(cases, key("g3", "asdrawn", 12, "mid"))["modal"]["modes"][0]).capitalize() + "." if ok(cases, key("g3", "asdrawn", 12, "mid")) else ""))
-    if f_g4b:
-        L.append(f"- **g4b with stiff brace ends and thick foot plates:** {f_g4b:.1f} Hz (repo: 61.6 Hz), the only frame here over the 60 Hz minimum"
-                 + ("." if f_g4b >= 60 else ", which is now under the 60 Hz minimum."))
-    if f_flat and f_mid:
-        L.append(f"- **Flat-cut MK-09:** {f_flat:.1f} Hz on g3 bolted ({f_flat - f_mid:+.1f} Hz against machined)"
-                 + (f" and {f_flat_g4b:.1f} Hz on g4b ({f_flat_g4b - f_g4b:+.1f} Hz)" if f_flat_g4b and f_g4b else "") + ".")
-    for cid in ("FT-1-machined", "FT-1-flat"):
-        gf = v(cid, "gantry_f1_gusset_fix_minus_full_gussets")
-        if gf is not None:
-            L.append(f"- **Gusset fix ({cid}):** mode 1 with PR 364's trapezoid gussets less with three full triangles: {gf:+.2f} Hz (g3 bolted).")
     sg, sp = v("FT-1-machined", "lens_sag_gravity"), v("FT-1-machined", "spot_shift_gravity")
     pw = v("FT-1-machined", "spot_shift_per_N_fiber_worst")
+    dr = max([abs(a - b) for a, b in ((f_mid, 48.76), (f_soft, 43.92), (f_rig, 64.61), (f_bond, 61.91), (f_g4b, 61.61)) if a] or [0])
+    W = ["## What it shows", ""]
+    lz = lasers()
+    by_cls = {c_: [la["laser_id"] for la in lz if la["head_load"].split(":")[0].strip().lower() == c_] for c_ in LOAD_CLASS}
+    if f_mid:
+        x = f"- **Machined against flat-stacked head mount:** on the frame as drawn with bolted joints, the first natural frequency is {f_mid:.1f} Hz with the machined mount"
+        if f_flat:
+            x += f" and {f_flat:.1f} Hz with the flat-stacked one ({f_flat - f_mid:+.1f} Hz)"
+        if f_g4b:
+            x += f"; on the frame with two more diagonals and stiff feet, {f_g4b:.1f} Hz machined" + (f" and {f_flat_g4b:.1f} Hz flat" if f_flat_g4b else "")
+        W.append((x + ". " + ("The flat redesign costs no stiffness that matters." if f_flat and abs(f_flat - f_mid) < 1.5 and (not f_flat_g4b or abs(f_flat_g4b - f_g4b) < 1.5)
+                              else "")).strip())
+    gm, gfl = v("FT-1-machined", "gantry_f1_gusset_fix_minus_full_gussets"), v("FT-1-flat", "gantry_f1_gusset_fix_minus_full_gussets")
+    if gm is not None or gfl is not None:
+        W.append("- **PR 364's gusset fix** (two gussets cut back to clear the input stack) changes the first natural frequency by "
+                 + " and ".join(t for t in ((f"{gm:+.2f} Hz on the machined mount" if gm is not None else ""), (f"{gfl:+.2f} Hz on the flat one" if gfl is not None else "")) if t)
+                 + " against three full triangular gussets" + (": it costs nothing measurable." if max(abs(x_) for x_ in (gm, gfl) if x_ is not None) < 1 else "."))
+    if f_mid and f_soft:
+        W.append(f"- **Bolted joints decide whether the frame passes the 60 Hz floor:** on the frame as drawn the first natural frequency runs from {f_soft:.1f} Hz "
+                 f"(soft joints) through {f_mid:.1f} Hz (middle)" + (f" to {f_rig:.1f} Hz (rigid joints)" if f_rig else "")
+                 + (f"; {f_bond:.1f} Hz as one welded piece" if f_bond else "") + ". With bolted joints it stays under 60 Hz. "
+                 + (f"Two more diagonals with stiff brace ends and thick foot plates give {f_g4b:.1f} Hz, " + ("over the floor. " if f_g4b >= 60 else "still under it. ") if f_g4b else "")
+                 + f"These match the repo's earlier results (struct-joints.json, before PR 364) within {dr:.2f} Hz.")
     if sg:
-        L.append(f"- **Gravity (g3 bolted, machined):** the lens drops {sg:.1f} µm and the focus moves {sp:.1f} µm sideways; both are fixed offsets "
-                 "that focusing and the scan calibration remove.")
+        W.append(f"- **Gravity:** the lens drops {sg:.1f} µm and the spot at the bed moves {sp:.1f} µm sideways (frame as drawn, bolted, machined). "
+                 "Both are fixed offsets that focusing and the scan calibration remove.")
     if pw:
-        L.append(f"- **Fiber pull:** {pw:.2f} µm of spot shift per newton in the worst direction (g3 bolted, machined): about "
-                 + ", ".join(f"{pw * p_:.1f} µm for the {c_} class ({p_:g} N)" for c_, (_, p_, _) in LOAD_CLASS.items()) + ".")
+        x = (f"- **Spot shift per laser:** each newton of pull on the fiber moves the spot {pw:.2f} µm in the worst direction. With the pulls assumed per head-load class, "
+             + ", ".join(f"{c_} {pw * p_:.1f} µm ({p_:g} N)" for c_, (_, p_, _) in LOAD_CLASS.items()) + ".")
+        f_cls = {c_: v(by_cls[c_][0], "gantry_f1_with_head_load") if by_cls.get(c_) else None for c_ in LOAD_CLASS}
+        if all(f_cls.values()):
+            x += " The added collimator mass lowers the first natural frequency to " + ", ".join(f"{f_cls[c_]:.1f} Hz ({c_}, {LOAD_CLASS[c_][0]:g} kg)" for c_ in LOAD_CLASS) + "."
+        W.append(x)
+    if by_cls.get("heavy"):
+        W.append(f"- **Which lasers' loads matter:** the heavy class ({', '.join(by_cls['heavy'])}: a QBH collimator and armored cable) gives the largest shift "
+                 f"and the lowest frequency; the light class ({', '.join(by_cls['light'])}: an affixed collimator) the smallest. The fiber must be held "
+                 "off the head (a riser or strain relief on the frame), since its pull, not gravity, moves the spot during a build.")
+    W.append("")
     # mesh check
     ser = res.get("convergence_series", {})
-    L += ["", "## Mesh check", ""]
+    L += ["", "## Convergence checks", ""]
     rows = ser.get("g3 as drawn, bolted joints (middle)", [])
     if len(rows) >= 2:
         r12 = next((r_ for r_ in rows if r_["h"] == 12), None)
@@ -648,6 +664,10 @@ def notes_text(cases, res):
         L.append(f"(From {coarse['h']:g} to 12 mm, mode 1 moved {((r12['f1'] - coarse['f1']) / coarse['f1'] * 100):+.2f} %.)" if r12 and coarse is not r12 else "")
     else:
         L.append("Not finished at the time of writing: the h 16 and h 9 mm runs of g3 bolted (middle) are queued (`struct_cfg.py run conv_a`).")
+    multi = {key("g3", "asdrawn", r_["h"], "mid" if "bolted" in lab_ else "bonded") for lab_, rs in ser.items() if len(rs) >= 2 for r_ in rs}
+    single = sorted(k_ for k_, c_ in cases.items() if c_.get("status") == "ok" and k_ not in multi)
+    L += ["", f"Cases run on one mesh only (h 12 mm), so with no convergence row of their own ({len(single)}): "
+          + (", ".join(f"`{k_}`" for k_ in single) if single else "none") + "."]
     L += ["", "The flat, gusset and laser cases use the same 12 mm mesh; the check is run on the machined g3 model only. "
           "gmsh does not give the same mesh twice: two meshes of the same 12 mm model had 97,742 and 97,834 nodes, and mode 1 agreed to 0.01 Hz.", "",
           "## Limits", "",
@@ -660,12 +680,18 @@ def notes_text(cases, res):
           "- The flat mount is modeled as one bonded piece unless it is the `split` model, which brackets the T-nut-slot joints between "
           "1 kN m/rad and rigid.",
           "- Gravity offsets are static and removed by focusing and calibration; only the fiber pull and the modes act during a build.",
-          "- No damping, no forced response: the 60 Hz minimum is the repo's criterion, not a computed spot vibration.", ""]
-    return "\n".join(L)
+          "- No damping, no forced response: the 60 Hz minimum is the repo's criterion, not a computed spot vibration."]
+    if not any(c_.get("bonded") and c_.get("status") == "ok" for c_ in cases.values()):
+        L.append("- **The fully bonded model did not mesh** on the current CAD: gmsh's HXT and Delaunay meshers both stop on overlapping "
+                 "surface facets where the pivoted braces are run on into the posts, and the frontal fallback in ft_struct.py returns no "
+                 "elements. The stiff end of the range is therefore the rigid-spring case; the repo's bonded result on the model before "
+                 "PR 364 was 61.9 Hz (struct-joints.json), 2.7 Hz under its rigid-spring case.")
+    L.append("")
+    return "\n".join(T + W), "\n".join(L)
 
 
 def write_readme(cases, res):
-    head = notes_text(cases, res)
+    head, tail = notes_text(cases, res)
     L = [head.rstrip(), "", "## Tables (written by `struct_report.py` from the finished cases)", ""]
     h0 = 12
     L += ["### Modes 1 / 2 / 3 and the head under gravity, 12 mm mesh", "",
@@ -679,9 +705,9 @@ def write_readme(cases, res):
                 continue
             f = c.get("modal", {}).get("freqs_hz")
             st = statics(c) if "static" in c else None
-            L.append(f"| `{cid}` | {vt[suf]} | " + (" / ".join(f"{x:.1f}" for x in f[:3]) if f else "–") + " | " +
+            L.append(f"| `{cid}` | {vt[suf]} | " + (" / ".join(f"{x:.1f}" for x in f[:3]) if f else "n/a") + " | " +
                      (f"{st['lens_sag_um']:.1f} | {st['lens_tilt_urad']:.0f} | {st['spot_gravity_um']:.1f} | {st['pull_along']:.3f} / {st['pull_across_max']:.3f} |" if st and 'pull' in st
-                      else "– | – | – | – |"))
+                      else "n/a | n/a | n/a | n/a |"))
     L += ["", "### g3 as drawn (`FT-1-machined`): the joint-stiffness range, 12 mm mesh", "", "| Joints | Modes 1 / 2 / 3, Hz |", "|---|---|"]
     for s in ("bonded", "rigid", "stiffend", "mid", "soft", "mid_thick", "mid_plate"):
         f = freqs(cases, key("g3", "asdrawn", h0, s))
@@ -718,7 +744,7 @@ def write_readme(cases, res):
         L += ["", "### Mesh convergence (g3 as drawn)", "", "| Case | Element size, mm | Nodes | Modes 1 / 2 / 3, Hz | Lens sag, µm | Spot shift under gravity, µm | ccx time modal / static, s |", "|---|---:|---:|---|---:|---:|---|"]
         for label, rows in ser.items():
             for r_ in rows:
-                L.append(f"| {label} | {r_['h']:g} | {r_['nodes']} | {r_['f1']:.2f} / {r_['f2']:.2f} / {r_['f3']:.2f} | {fnum(r_.get('lens_sag_um'), 2)} | {fnum(r_.get('spot_gravity_um'), 2)} | {r_['ccx_s'][0]} / {r_['ccx_s'][1] if r_['ccx_s'][1] is not None else '–'} |")
+                L.append(f"| {label} | {r_['h']:g} | {r_['nodes']} | {r_['f1']:.2f} / {r_['f2']:.2f} / {r_['f3']:.2f} | {fnum(r_.get('lens_sag_um'), 2)} | {fnum(r_.get('spot_gravity_um'), 2)} | {r_['ccx_s'][0]} / {r_['ccx_s'][1] if r_['ccx_s'][1] is not None else 'n/a'} |")
         L += ["", "| Case | Metric | From, mm | To, mm | Change, % |", "|---|---|---:|---:|---:|"]
         for c_ in res.get("convergence", []):
             if c_["metric"] in ("f1_Hz", "lens_sag_um", "spot_gravity_um"):
@@ -732,28 +758,63 @@ def write_readme(cases, res):
     if failed:
         L += ["", "### Cases that failed", ""] + [f"- `{x['key']}`: {x['error'][:200]}" for x in failed]
     L += ["", f"Written {res['meta']['utc']} UTC; {res['meta']['n_cases_ok']} cases; model commit {res['meta'].get('model_commit')}.", ""]
+    L += ["", tail.rstrip(), ""]
     tmp = OUT / "README.md.tmp"
     tmp.write_text("\n".join(L))
-    tmp.rename(OUT / "README.md")
+    os.replace(tmp, OUT / "README.md")
 
 
 # --------------------------------------------------------------------------------------------
 # plots
 # --------------------------------------------------------------------------------------------
+FRAME_AS_DRAWN = "frame as drawn"
+FRAME_BRACED = "frame with two more diagonals\nand stiff feet"
+
+
+def _minline(ax, st, x_left):
+    ax.axhline(F_MIN, color=st.C["black"], ls="--", lw=3)
+    ax.text(x_left, F_MIN + 0.6, "60 Hz minimum", fontsize=st.TICK, ha="left", va="bottom")
+
+
 def plots():
+    """Plots for the decision video: one message each, plain words (no frame codes), 1920 x 1080 (cfgstyle)."""
     sys.path.insert(0, str(HERE))
     import cfgstyle as st
     cases = load_cases()
     res = json.loads((OUT / "results.json").read_text())
     h0 = 12
     made = []
-    # 1. machined against flat, with and without the gusset fix
-    views = [("_bonded", "g3 as drawn,\nbonded joints"), ("", "g3 as drawn,\nbolted joints"), ("_g4b", "g4b: two more diagonals,\nstiff brace ends, thick feet")]
-    cfgs = [("FT-1-machined-fullgussets", "machined, three full gussets (before the fix)", st.C["sky"]), ("FT-1-machined", "machined, gusset fix (as drawn now)", st.C["blue"]),
-            ("FT-1-flat-fullgussets", "flat-cut, three full gussets", st.C["yellow"]), ("FT-1-flat", "flat-cut, gusset fix", st.C["orange"])]
     val = {(r["config"], r["metric"]): r["value"] for r in res["records"]}
+    SUB = "CalculiX 2.21, 10-node tetrahedra, 12 mm; scan head and lens 7.14 kg; struct_cfg.py"
+    # 1. joint stiffness range on the machined mount
+    bars = [("bolted joints,\nsoft", ("FT-1-machined", "gantry_f1_joints_soft")), ("bolted joints,\nmiddle", ("FT-1-machined", "gantry_f1")),
+            ("bolted joints,\nstiff", ("FT-1-machined", "gantry_f1_joints_stiffend")), ("joints\nrigid", ("FT-1-machined", "gantry_f1_joints_rigid")),
+            ("one welded\npiece", ("FT-1-machined", "gantry_f1_bonded")), ("two more diagonals,\nstiff feet", ("FT-1-machined", "gantry_f1_g4b"))]
+    bars = [(l_, val[k_]) for l_, k_ in bars if k_ in val]
+    if len(bars) >= 3:
+        fig, ax = st.fig()
+        cols = [st.C["orange"] if l_.startswith("two") else (st.C["gray"] if "rigid" in l_ or "welded" in l_ else st.C["blue"]) for l_, _ in bars]
+        ax.bar(range(len(bars)), [v_ for _, v_ in bars], 0.65, color=cols, edgecolor="black", linewidth=1.2)
+        for i, (_, v_) in enumerate(bars):
+            ax.text(i, v_ + 0.8, f"{v_:.1f}", ha="center", va="bottom", fontsize=st.LABEL)
+        ax.set_xticks(range(len(bars)))
+        ax.set_xticklabels([l_ for l_, _ in bars], fontsize=st.TICK)
+        ax.set_xlim(-0.6, len(bars) - 0.4)
+        _minline(ax, st, -0.55)
+        ax.set_ylabel("first natural frequency, Hz")
+        ax.set_ylim(0, 84)
+        ax.grid(axis="x", visible=False)
+        bolted = [v_ for l_, v_ in bars if l_.startswith("bolted")]
+        ax.set_title(f"How tight the bolted joints are sets the frequency: {min(bolted):.0f} to {max(bolted):.0f} Hz" if len(bolted) >= 2
+                     else "First natural frequency of the gantry")
+        made.append(st.save(fig, "struct-f1-joint-range.png", sub=SUB + "; machined head mount with the gusset fix"))
+    # 2. machined against flat, with and without the gusset fix
+    views = [("", f"{FRAME_AS_DRAWN},\nbolted joints"), ("_bonded", f"{FRAME_AS_DRAWN},\none welded piece"), ("_g4b", FRAME_BRACED)]
+    cfgs = [("FT-1-machined", "machined, gusset fix (as drawn)", st.C["blue"]), ("FT-1-flat", "flat-cut, gusset fix", st.C["orange"]),
+            ("FT-1-machined-fullgussets", "machined, three full gussets", st.C["sky"]), ("FT-1-flat-fullgussets", "flat-cut, three full gussets", st.C["yellow"])]
+    views = [(s_, t_) for s_, t_ in views if any((c_, f"gantry_f1{s_}") in val for c_, _, _ in cfgs)]
     have = [(cid, lab, col) for cid, lab, col in cfgs if any((cid, f"gantry_f1{s}") in val for s, _ in views)]
-    if have and ("FT-1-machined", "gantry_f1") in val:
+    if views and ("FT-1-machined", "gantry_f1") in val:
         fig, ax = st.fig()
         w = 0.8 / len(have)
         for i, (cid, lab, col) in enumerate(have):
@@ -766,54 +827,60 @@ def plots():
             ax.bar(xs, ys, w * 0.92, color=col, label=lab, edgecolor="black", linewidth=1.2)
             for x, y in zip(xs, ys):
                 ax.text(x, y + 0.8, f"{y:.1f}", ha="center", va="bottom", fontsize=st.NOTE + 2)
-        ax.axhline(F_MIN, color=st.C["black"], ls="--", lw=3)
-        ax.text(len(views) - 0.52, F_MIN + 0.8, "60 Hz minimum", fontsize=st.TICK, ha="right", va="bottom")
+        ax.set_xlim(-0.55, len(views) - 0.45)
+        _minline(ax, st, -0.5)
         ax.set_xticks(range(len(views)))
         ax.set_xticklabels([t for _, t in views], fontsize=st.TICK)
         ax.set_ylabel("first natural frequency, Hz")
-        ax.set_ylim(0, 84)
+        ax.set_ylim(0, 92)
         ax.grid(axis="x", visible=False)
         ax.legend(loc="upper left", ncol=2, fontsize=st.LEGEND - 1)
-        d = [abs(val[(a, f"gantry_f1{s}")] - val[(b, f"gantry_f1{s}")]) for s, _ in views for a, b in (("FT-1-machined", "FT-1-flat"), ("FT-1-machined-fullgussets", "FT-1-flat-fullgussets"))
-             if (a, f"gantry_f1{s}") in val and (b, f"gantry_f1{s}") in val]
-        ax.set_title(f"Flat-cut head mount: mode 1 within {max(d):.1f} Hz of the machined one" if d else "Mode 1 of the gantry, machined head mount")
-        made.append(st.save(fig, "struct-f1-machined-vs-flat.png", sub="CalculiX 2.21, C3D10, 12 mm; head and lens 7.14 kg; struct_cfg.py"))
-    # 2. f1 against the added mass at the collimator
+        d = [val[("FT-1-flat", f"gantry_f1{s}")] - val[("FT-1-machined", f"gantry_f1{s}")] for s, _ in views
+             if ("FT-1-flat", f"gantry_f1{s}") in val and ("FT-1-machined", f"gantry_f1{s}") in val]
+        if d:
+            big = max(d, key=abs)
+            ax.set_title(f"Flat-cut head mount: within {abs(big):.1f} Hz of the machined one" if abs(big) < 1.5 else
+                         f"Flat-cut head mount: {abs(big):.1f} Hz {'stiffer' if big > 0 else 'softer'} than the machined one")
+        else:
+            ax.set_title("First natural frequency, machined head mount")
+        made.append(st.save(fig, "struct-f1-machined-vs-flat.png", sub=SUB))
+    # 3. f1 against the added mass at the collimator
     det = (res.get("sweeps") or {}).get("detail", {})
-    if det and any(any(x is not None for x in d.get("fea_payload_7.14kg", {}).get("f1_Hz", [])[1:]) for d in det.values()):
+    if det and any(sum(x is not None for x in d.get("fea_payload_7.14kg", {}).get("f1_Hz", [])) >= 2 for d in det.values()):
         fig, ax = st.fig()
-        styles = [("g4b_bolted_thick_plates", "g4b frame, stiff brace ends, thick feet", st.C["blue"]), ("g3_bolted", "g3 frame as drawn, bolted joints", st.C["orange"])]
+        styles = [("g4b_bolted_thick_plates", FRAME_BRACED.replace("\n", " "), st.C["blue"]), ("g3_bolted", f"{FRAME_AS_DRAWN}, bolted joints", st.C["orange"])]
         ymin, ymax = 1e9, 0
         for label, lab, col in styles:
             d = det.get(label)
             if not d:
                 continue
-            for pay, ls, mk, pl in (("fea_payload_7.14kg", "-", "o", "head and lens alone (7.14 kg)"), ("vendor_payload_10.37kg", "--", "s", "vendor-true head (10.37 kg)")):
+            for pay, ls, mk, pl in (("fea_payload_7.14kg", "-", "o", "scan head and lens"), ("vendor_payload_10.37kg", "--", "s", "all of the head's parts")):
                 ys = d.get(pay, {}).get("f1_Hz", [])
                 pts = [(m, y) for m, y in zip(MASS_KG, ys) if y is not None]
                 if len(pts) > 1:
-                    ax.plot([p[0] for p in pts], [p[1] for p in pts], ls=ls, marker=mk, color=col, lw=st.LW, ms=st.MS, label=f"{lab}, {pl}")
+                    ax.plot([p[0] for p in pts], [p[1] for p in pts], ls=ls, marker=mk, color=col, lw=st.LW, ms=st.MS, label=f"{lab}; {pl}")
                     ymin, ymax = min(ymin, *[p[1] for p in pts]), max(ymax, *[p[1] for p in pts])
+        lo = min(ymin, F_MIN) - 4
+        hi = max(ymax, F_MIN) + 9
+        for c_, (m_, _, _) in LOAD_CLASS.items():
+            ax.axvline(m_, color=st.C["gray"], ls=":", lw=3)
+            ax.text(m_ + 0.02, lo + 0.5, f"{c_} laser head load", fontsize=st.NOTE, rotation=90, ha="left", va="bottom", color=st.C["gray"])
         ax.axhline(F_MIN, color=st.C["black"], ls="--", lw=3)
-        ax.text(2.0, F_MIN + 0.3, "60 Hz minimum", fontsize=st.TICK, ha="right", va="bottom")
-        lo = min(ymin, F_MIN) - 3
-        hi = max(ymax, F_MIN) + 7
-        ax.axvspan(0.2, 0.4, color=st.C["green"], alpha=0.18, lw=0)
-        ax.axvspan(0.8, 2.0, color=st.C["purple"], alpha=0.15, lw=0)
-        ax.text(0.3, lo + 0.6, "IPG fixed\ncollimator", fontsize=st.NOTE, ha="center", va="bottom")
-        ax.text(1.4, lo + 0.6, "QBH or HLC-8 collimator module\nwith armored cable", fontsize=st.NOTE, ha="center", va="bottom")
+        ax.text(2.02, F_MIN + 0.3, "60 Hz minimum", fontsize=st.TICK, ha="right", va="bottom")
         ax.set_xlabel("mass added at the collimator, kg")
         ax.set_ylabel("first natural frequency, Hz")
-        ax.set_xlim(-0.05, 2.05)
+        ax.set_xlim(-0.05, 2.08)
         ax.set_ylim(lo, hi)
         ax.legend(loc="upper right", fontsize=st.LEGEND - 2, ncol=1)
         g4 = det.get("g4b_bolted_thick_plates", {}).get("fea_payload_7.14kg", {}).get("f1_Hz", [None] * 4)
         g3 = det.get("g3_bolted", {}).get("fea_payload_7.14kg", {}).get("f1_Hz", [None] * 4)
         ref = g4 if g4[0] and g4[-1] else g3
         if ref[0] and ref[-1]:
-            ax.set_title(f"A 2 kg collimator module costs mode 1 {ref[0] - ref[-1]:.1f} Hz ({ref[0]:.1f} to {ref[-1]:.1f} Hz)")
-        made.append(st.save(fig, "struct-f1-vs-head-load.png", sub="CalculiX 2.21, C3D10, 12 mm; point mass on the head body at the collimator's center; struct_cfg.py"))
-    # 3. spot shift against fiber pull
+            ax.set_title(f"A heavy collimator and cable cost {ref[0] - ref[-1]:.0f} Hz ({ref[0]:.0f} to {ref[-1]:.0f} Hz)")
+        else:
+            ax.set_title("First natural frequency with mass at the collimator")
+        made.append(st.save(fig, "struct-f1-vs-head-load.png", sub=SUB + "; mass as a point on the head at the collimator's center"))
+    # 4. spot shift against fiber pull
     if det and any("fiber_pull_N" in d for d in det.values()):
         fig, ax = st.fig()
         d = det.get("g3_bolted") if "fiber_pull_N" in det.get("g3_bolted", {}) else next(v for v in det.values() if "fiber_pull_N" in v)
@@ -822,72 +889,80 @@ def plots():
         for kk, vv in d.items():
             if kk.startswith("spot_shift_um_pull_"):
                 nm = kk.replace("spot_shift_um_pull_", "")
-                lab = "pull along the beam axis (up the fiber)" if nm.startswith("along") else f"pull across the beam axis, along {nm[-1]}"
+                lab = "pull up along the fiber" if nm.startswith("along") else f"pull sideways ({'along the cross-beams' if nm[-1] == 'x' else 'front to back'})"
                 ax.plot(PULL_N, vv, marker="o", color=cols["along" if nm.startswith("along") else nm[-1]], lw=st.LW, ms=st.MS, label=lab)
                 top = max(top, vv[-1])
-        d4 = det.get("g4b_bolted_thick_plates", {})
-        for kk, vv in d4.items():
-            if kk.startswith("spot_shift_um_pull_") and d4 is not d:
-                nm = kk.replace("spot_shift_um_pull_", "")
-                ax.plot(PULL_N, vv, ls=":", color=cols["along" if nm.startswith("along") else nm[-1]], lw=st.LW - 1)
-        if d4 and d4 is not d:
-            ax.plot([], [], ls=":", color=st.C["gray"], lw=st.LW - 1, label="the same on the g4b frame")
-        ax.set_xlabel("fiber pull at the collimator, N")
+        for c_, (_, p_, _) in LOAD_CLASS.items():
+            ax.axvline(p_, color=st.C["gray"], ls=":", lw=3)
+            ax.text(p_ + 0.15, top * 1.2, f"{c_}\nlaser", fontsize=st.NOTE, ha="left", va="top", color=st.C["gray"])
+        ax.set_xlabel("pull on the fiber at the collimator, N")
         ax.set_ylabel("spot shift at the bed, µm")
         ax.set_xlim(0, 20.5)
         ax.set_ylim(0, top * 1.25 if top else 1)
-        ax.legend(loc="upper left")
-        ax.set_title(f"A 20 N pull on the fiber moves the spot by {top:.1f} µm at most")
-        made.append(st.save(fig, "struct-spot-shift-vs-fiber-pull.png", sub="CalculiX 2.21, static, C3D10, 12 mm; g3 frame as drawn with bolted joints; struct_cfg.py"))
-    # 4. convergence
+        ax.legend(loc="lower right")
+        pw = d.get("spot_shift_um_per_N", {})
+        worst = max([v for k_, v in pw.items() if k_.startswith("across")] or [0])
+        ax.set_title(f"Fiber pull moves the spot {worst * LOAD_CLASS['light'][1]:.0f} to {worst * LOAD_CLASS['heavy'][1]:.0f} µm, light to heavy laser"
+                     if worst else "Spot shift from pull on the fiber")
+        made.append(st.save(fig, "struct-spot-shift-vs-fiber-pull.png", sub="CalculiX 2.21, static, 12 mm; frame as drawn, bolted joints, machined head mount; "
+                                                                           "pulls per laser class are estimates; struct_cfg.py"))
+    # 5. convergence
     ser = res.get("convergence_series", {})
     if any(len(v) >= 2 for v in ser.values()):
         fig, ax = st.fig()
+        names = {"g3 as drawn, bolted joints (middle)": "bolted joints", "g3 as drawn, bonded": "one welded piece"}
         for (label, rows), col in zip(ser.items(), (st.C["blue"], st.C["orange"])):
             if len(rows) < 2:
                 continue
-            ax.plot([r["h"] for r in rows], [r["f1"] for r in rows], marker="o", color=col, lw=st.LW, ms=st.MS, label=label)
+            ax.plot([r["h"] for r in rows], [r["f1"] for r in rows], marker="o", color=col, lw=st.LW, ms=st.MS, label=names.get(label, label))
             for r in rows:
-                ax.text(r["h"], r["f1"] + 0.5, f"{r['f1']:.1f}", ha="center", va="bottom", fontsize=st.NOTE + 2)
+                ax.text(r["h"], r["f1"] + 0.6, f"{r['f1']:.1f}", ha="center", va="bottom", fontsize=st.NOTE + 2)
         ax.invert_xaxis()
-        ax.set_xlabel("largest element size, mm (finer to the right)")
+        ax.set_xlabel("element size, mm (finer to the right)")
         ax.set_ylabel("first natural frequency, Hz")
         rows = ser.get("g3 as drawn, bolted joints (middle)", [])
         allv = [r["f1"] for v in ser.values() for r in v]
-        ax.set_ylim(min(allv) - 6, max(allv) + 6)
+        ax.set_ylim(min(allv) - 8, max(allv) + 8)
         ax.legend(loc="center right")
-        if len(rows) >= 2:
-            ax.set_title(f"Mesh check: mode 1 moves {abs(rows[-1]['f1'] - rows[-2]['f1']) / rows[-2]['f1'] * 100:.1f} % from {rows[-2]['h']:g} to {rows[-1]['h']:g} mm elements")
-        made.append(st.save(fig, "struct-convergence.png", sub="CalculiX 2.21, C3D10; g3 frame as drawn, machined MK-09; struct_cfg.py"))
-    # 5. T-nut-slot joints
+        r12 = next((r for r in rows if r["h"] == 12), None)
+        if r12 and rows[-1]["h"] < 12:
+            ch = abs(rows[-1]["f1"] - r12["f1"]) / r12["f1"] * 100
+            ax.set_title(f"Finer mesh changes the frequency by {ch:.1f} %: {'settled' if ch < 2 else 'not settled'}")
+        else:
+            ax.set_title("Mesh check of the first natural frequency")
+        made.append(st.save(fig, "struct-convergence.png", sub="CalculiX 2.21, 10-node tetrahedra; frame as drawn, machined head mount; struct_cfg.py"))
+    # 6. T-nut-slot joints
     tn = res.get("tnut_range", {})
     rows = tn.get("g3 bolted (middle), flat MK-09 split") or []
     if len(rows) >= 3:
         fig, ax = st.fig()
         order = ["1e6", "3e6", "1e7", "1e8", "rigid"]
-        lab = {"1e6": "1 kN·m/rad\n10 kN/mm", "3e6": "3 kN·m/rad\n20 kN/mm", "1e7": "10 kN·m/rad\n50 kN/mm", "1e8": "100 kN·m/rad\n100 kN/mm", "rigid": "rigid"}
+        lab = {"1e6": "loose", "3e6": "medium", "1e7": "firm", "1e8": "very firm", "rigid": "rigid"}
+        names = {"g3 bolted (middle), flat MK-09 split": f"{FRAME_AS_DRAWN}, flat-cut mount",
+                 "g4b bolted, thick plates, flat MK-09 split": FRAME_BRACED.replace("\n", " ") + ", flat-cut mount",
+                 "g3 bolted (middle), machined-thickness MK-09 split": f"{FRAME_AS_DRAWN}, machined thicknesses"}
         for (label, rws), col in zip(tn.items(), (st.C["orange"], st.C["blue"], st.C["gray"])):
             by = {r["tnut"]: r for r in rws}
             xs = [i for i, t in enumerate(order) if t in by]
             if len(xs) < 2:
                 continue
-            ax.plot(xs, [by[order[i]]["f1"] for i in xs], marker="o", color=col, lw=st.LW, ms=st.MS, label=label.replace(", flat MK-09 split", "").replace("MK-09 split", "MK-09"))
+            ax.plot(xs, [by[order[i]]["f1"] for i in xs], marker="o", color=col, lw=st.LW, ms=st.MS, label=names.get(label, label))
             for i in xs:
                 ax.text(i, by[order[i]]["f1"] + 0.6, f"{by[order[i]]['f1']:.1f}", ha="center", va="bottom", fontsize=st.NOTE + 2)
         ax.axhline(F_MIN, color=st.C["black"], ls="--", lw=3)
         ax.text(len(order) - 1, F_MIN + 0.4, "60 Hz minimum", fontsize=st.TICK, ha="right", va="bottom")
         ax.set_xticks(range(len(order)))
         ax.set_xticklabels([lab[t] for t in order])
-        ax.set_xlabel("stiffness of each T-nut-slot joint in the flat head mount")
+        ax.set_xlabel("how tight each slot-and-nut joint inside the flat-cut mount is")
         ax.set_ylabel("first natural frequency, Hz")
         by = {r["tnut"]: r for r in rows}
         lo_ = min(r["f1"] for v in tn.values() for r in v)
         hi_ = max(r["f1"] for v in tn.values() for r in v)
-        ax.set_ylim(min(lo_, F_MIN) - 6, max(hi_, F_MIN) + 8)
+        ax.set_ylim(min(lo_, F_MIN) - 6, max(hi_, F_MIN) + 10)
         ax.legend(loc="upper left")
         if "rigid" in by and "1e6" in by:
-            ax.set_title(f"T-nut-slot joints in the flat mount cost mode 1 at most {by['rigid']['f1'] - by['1e6']['f1']:.1f} Hz")
-        made.append(st.save(fig, "struct-tnut-joint-range.png", sub="CalculiX 2.21, C3D10, 12 mm; flange plate, top flange and gussets meshed apart, one spring set per interface; struct_cfg.py"))
+            ax.set_title(f"Loose slot joints in the flat-cut mount cost up to {by['rigid']['f1'] - by['1e6']['f1']:.1f} Hz")
+        made.append(st.save(fig, "struct-tnut-joint-range.png", sub="CalculiX 2.21, 12 mm; the flat mount's pieces meshed apart and joined by springs at each slot; struct_cfg.py"))
     for p in made:
         print("wrote", p)
     return made

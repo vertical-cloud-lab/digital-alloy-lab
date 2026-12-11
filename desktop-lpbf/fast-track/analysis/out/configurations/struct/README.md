@@ -2,7 +2,59 @@
 
 Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_cfg.py`](../../../configurations/struct_cfg.py) runs the cases, [`struct_report.py`](../../../configurations/struct_report.py) writes this folder and `plots/struct-*.png`, and [`columns_struct.py`](../../../configurations/columns_struct.py) picks the columns of `configurations.csv`.
 
-## What was run
+## What it shows
+
+- **Machined against flat-stacked head mount:** on the frame as drawn with bolted joints, the first natural frequency is 48.7 Hz with the machined mount.
+- **Bolted joints decide whether the frame passes the 60 Hz floor:** on the frame as drawn the first natural frequency runs from 43.7 Hz (soft joints) through 48.7 Hz (middle) to 64.5 Hz (rigid joints). With bolted joints it stays under 60 Hz. These match the repo's earlier results (struct-joints.json, before PR 364) within 0.25 Hz.
+- **Gravity:** the lens drops 10.5 µm and the spot at the bed moves 9.1 µm sideways (frame as drawn, bolted, machined). Both are fixed offsets that focusing and the scan calibration remove.
+- **Spot shift per laser:** each newton of pull on the fiber moves the spot 0.71 µm in the worst direction. With the pulls assumed per head-load class, light 1.4 µm (2 N), medium 3.6 µm (5 N), heavy 7.1 µm (10 N).
+- **Which lasers' loads matter:** the heavy class (L1p1, L1p8, L1p7, L1p2, L1p3, L1p4, L1p5, L1p6, L1v8, L1v9: a QBH collimator and armored cable) gives the largest shift and the lowest frequency; the light class (L1, L1b, L1d, L1j, L1v1, L1v2, L1v3: an affixed collimator) the smallest. The fiber must be held off the head (a riser or strain relief on the frame), since its pull, not gravity, moves the spot during a build.
+
+## Tables (written by `struct_report.py` from the finished cases)
+
+### Modes 1 / 2 / 3 and the head under gravity, 12 mm mesh
+
+| Configuration | Frame and joints | Modes 1 / 2 / 3, Hz | Lens sag, µm | Lens tilt, µrad | Spot shift under gravity, µm | Spot shift per N of fiber pull: along / across, µm/N |
+|---|---|---|---:|---:|---:|---|
+| `FT-1-machined` | g3, bolted (middle), feet fixed | 48.7 / 69.0 / 128.7 | 10.5 | 24 | 9.1 | 0.440 / 0.712 |
+
+### g3 as drawn (`FT-1-machined`): the joint-stiffness range, 12 mm mesh
+
+| Joints | Modes 1 / 2 / 3, Hz |
+|---|---|
+| rigid springs (the joint model's stiff end), feet fixed | 64.5 / 105.0 / 174.8 |
+| single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed | 54.7 / 79.4 / 146.9 |
+| single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed | 48.7 / 69.0 / 128.7 |
+| single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed | 43.7 / 60.7 / 112.2 |
+| middle, feet on thick plates (100 kN m/rad, 100 kN/mm) | 41.5 / 63.5 / 114.3 |
+| middle, feet on bolted plates (30 kN m/rad, 50 kN/mm) | 34.7 / 58.5 / 102.2 |
+
+### Added mass at the collimator (mode 1, Hz) and the spot shift from its weight (µm)
+
+| Frame and joints | Payload | +0 kg | +0.5 kg | +1 kg | +2 kg |
+|---|---|---:|---:|---:|---:|
+| g3 bolted | 7.14 kg (the FEA's head and lens) | 48.74 Hz (0.00 µm) | n/a Hz (2.16 µm) | n/a Hz (4.32 µm) | n/a Hz (8.64 µm) |
+
+### Fiber pull at the collimator boot's end: spot shift, µm
+
+| Frame and joints | Direction | 5 N | 10 N | 20 N |
+|---|---|---:|---:|---:|
+| g3 bolted | along beam axis | 2.20 | 4.40 | 8.81 |
+| g3 bolted | across x | 3.56 | 7.12 | 14.24 |
+| g3 bolted | across y | 2.40 | 4.81 | 9.61 |
+
+### The model before PR 364: the repo's numbers and this wrapper's re-run (12 mm mesh)
+
+| Metric | Hz | Status |
+|---|---:|---|
+| gantry_f1_bonded | 61.91 | from repo |
+| gantry_f1 | 48.76 | from repo |
+| gantry_f1_g4b | 61.61 | from repo |
+
+Written 2026-12-11 19:49 UTC; 6 cases; model commit bd13fb26.
+
+
+## How the numbers are made
 
 - **Model:** `cad/ft_model.py` of the working tree (commit bd13fb26), state FT-1, gantry `four_post_braced_front_g3` (g3), with PR 364's gusset fix on MK-09 as drawn (the two gussets over the input stack are trapezoids that stop above it). The wrapper reuses `analysis/fea/ft_joints.py` and `ft_struct.py` unchanged: every frame member, the brace pivots and the two halves of the head mount are meshed on their own with gmsh (10-node tetrahedra, C3D10, largest element h, smallest 1.5 mm), and each bolted joint is a rigid patch on each side joined by three translational and three rotational springs. The "bonded" cases fuse every member into one mesh.
 - **Braces:** since #350 the model draws the side diagonals and back knee braces cut square between 80/20 14014 pivots, 40 to 60 mm short of the posts. `fix_braces` runs each such brace on along its center line into the member (54 to 68 mm), as ft_joints did before; its end joints take the brace stiffness.
@@ -10,7 +62,7 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 - **Jobs on each mesh:** a modal job (6 modes) and a static job with unit forces and moments on the head body (its 6 x 6 compliance at the center of mass) and one gravity step (frame weight plus the head). Any load on the head is then a product with that matrix: a fiber's pull at the collimator boot's end (z 572 mm, the collimator's axis is vertical) and the weight of a mass at the collimator's center (z 488 mm). The spot shift is the horizontal motion of the focus 297 mm under the lens, because the collimator rides on the head and the whole beam path moves with it.
 - **Mount options:** `asdrawn` (machined MK-09 with the fix), `fullgussets` (three full triangles, MK-09 before PR 364), `nogussets` (a bound), `flat` (flat/README.md's stock thicknesses: flange plate and top flange 1/2 in., gussets 3/8 in., far-side plate 3/8 in., brackets from bought 1-1/2 x 1 x 3/16 in. angle, the plate's outer face 0.7 mm further -x), and `split` (the flat mount's pieces meshed apart and joined at the T-nut slots by springs of their own class).
 - **Frames:** g3 as drawn, and g4b (g3 plus a low front diagonal and a back portal diagonal, struct.md's recommendation).
-- **Solver:** CalculiX 2.21, SPOOLES, one core. 3 cases finished; meshes of 12 mm.
+- **Solver:** CalculiX 2.21, SPOOLES, one core. 6 cases finished; meshes of 12 mm.
 
 ## Configurations
 
@@ -48,15 +100,12 @@ Per joint, as in struct.md round 3 (2026-11-28) and `ft_joints.SWEEP`; the singl
 
 The mode-1 frequency of a laser row is read between the modal runs at 0, 0.5, 1 and 2 kg; its spot shift from the fiber is the simulated compliance (worst direction) times the assumed pull, so it is an estimate.
 
-## Findings
 
-- **g3 as drawn, machined MK-09:** mode 1 is 48.7 Hz with bolted joints of middle stiffness, 43.7 Hz at the soft end, 64.5 Hz with rigid springs. The repo's round 3 (struct-joints.json, the model before PR 364) had 48.8 Hz (middle), 43.9 (soft), 64.6 (rigid) and 61.9 Hz bonded: the gusset fix and the pivoted braces change mode 1 by less than 1 Hz. The head swings along the cross-beams (x) with the front left post.
-- **Gravity (g3 bolted, machined):** the lens drops 10.5 µm and the focus moves 9.1 µm sideways; both are fixed offsets that focusing and the scan calibration remove.
-- **Fiber pull:** 0.71 µm of spot shift per newton in the worst direction (g3 bolted, machined): about 1.4 µm for the light class (2 N), 3.6 µm for the medium class (5 N), 7.1 µm for the heavy class (10 N).
-
-## Mesh check
+## Convergence checks
 
 Not finished at the time of writing: the h 16 and h 9 mm runs of g3 bolted (middle) are queued (`struct_cfg.py run conv_a`).
+
+Cases run on one mesh only (h 12 mm), so with no convergence row of their own (6): `cur_g3_asdrawn_h12_mid`, `cur_g3_asdrawn_h12_mid_plate`, `cur_g3_asdrawn_h12_mid_thick`, `cur_g3_asdrawn_h12_rigid`, `cur_g3_asdrawn_h12_soft`, `cur_g3_asdrawn_h12_stiffend`.
 
 The flat, gusset and laser cases use the same 12 mm mesh; the check is run on the machined g3 model only. gmsh does not give the same mesh twice: two meshes of the same 12 mm model had 97,742 and 97,834 nodes, and mode 1 agreed to 0.01 Hz.
 
@@ -69,43 +118,4 @@ The flat, gusset and laser cases use the same 12 mm mesh; the check is run on th
 - The flat mount is modeled as one bonded piece unless it is the `split` model, which brackets the T-nut-slot joints between 1 kN m/rad and rigid.
 - Gravity offsets are static and removed by focusing and calibration; only the fiber pull and the modes act during a build.
 - No damping, no forced response: the 60 Hz minimum is the repo's criterion, not a computed spot vibration.
-
-## Tables (written by `struct_report.py` from the finished cases)
-
-### Modes 1 / 2 / 3 and the head under gravity, 12 mm mesh
-
-| Configuration | Frame and joints | Modes 1 / 2 / 3, Hz | Lens sag, µm | Lens tilt, µrad | Spot shift under gravity, µm | Spot shift per N of fiber pull: along / across, µm/N |
-|---|---|---|---:|---:|---:|---|
-| `FT-1-machined` | g3, bolted (middle), feet fixed | 48.7 / 69.0 / 128.7 | 10.5 | 24 | 9.1 | 0.440 / 0.712 |
-
-### g3 as drawn (`FT-1-machined`): the joint-stiffness range, 12 mm mesh
-
-| Joints | Modes 1 / 2 / 3, Hz |
-|---|---|
-| rigid springs (the joint model's stiff end), feet fixed | 64.5 / 105.0 / 174.8 |
-| single brackets, middle (3 kN m/rad, 20 kN/mm), feet fixed | 48.7 / 69.0 / 128.7 |
-| single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed | 43.7 / 60.7 / 112.2 |
-
-### Added mass at the collimator (mode 1, Hz) and the spot shift from its weight (µm)
-
-| Frame and joints | Payload | +0 kg | +0.5 kg | +1 kg | +2 kg |
-|---|---|---:|---:|---:|---:|
-| g3 bolted | 7.14 kg (the FEA's head and lens) | 48.74 Hz (0.00 µm) | – Hz (2.16 µm) | – Hz (4.32 µm) | – Hz (8.64 µm) |
-
-### Fiber pull at the collimator boot's end: spot shift, µm
-
-| Frame and joints | Direction | 5 N | 10 N | 20 N |
-|---|---|---:|---:|---:|
-| g3 bolted | along beam axis | 2.20 | 4.40 | 8.81 |
-| g3 bolted | across x | 3.56 | 7.12 | 14.24 |
-| g3 bolted | across y | 2.40 | 4.81 | 9.61 |
-
-### The model before PR 364: the repo's numbers and this wrapper's re-run (12 mm mesh)
-
-| Metric | Hz | Status |
-|---|---:|---|
-| gantry_f1_bonded | 61.91 | from repo |
-| gantry_f1 | 48.76 | from repo |
-| gantry_f1_g4b | 61.61 | from repo |
-
-Written 2026-12-11 19:44 UTC; 3 cases; model commit bd13fb26.
+- **The fully bonded model did not mesh** on the current CAD: gmsh's HXT and Delaunay meshers both stop on overlapping surface facets where the pivoted braces are run on into the posts, and the frontal fallback in ft_struct.py returns no elements. The stiff end of the range is therefore the rigid-spring case; the repo's bonded result on the model before PR 364 was 61.9 Hz (struct-joints.json), 2.7 Hz under its rigid-spring case.

@@ -381,7 +381,19 @@ def build_model(frame, mount, h, bonded):
     tag = f"{MODEL_TAG}_{frame}_{mount.replace('+', '-')}_h{h:g}"
     mats = [mt for g in G for mt in g["mats"]]
     if bonded:
-        m = S.mesh_bodies([b for g in G for b in g["bodies"]], f"{tag}_bonded", hmax=h, hmin=1.5, curv=8)
+        bl = [b for g in G for b in g["bodies"]]
+        try:
+            m = S.mesh_bodies(bl, f"{tag}_bonded", hmax=h, hmin=1.5, curv=8)
+        except Exception as e:  # noqa: BLE001
+            # on the model after PR 364 (pivoted braces run on into the posts) HXT fails on the fused volume and
+            # ft_struct's frontal fallback returns no tetrahedra; gmsh's Delaunay mesher (1) is tried next
+            print(f"  bonded mesh failed with HXT/frontal ({str(e)[:120]}); retrying with Delaunay", flush=True)
+            try:
+                import gmsh
+                gmsh.finalize()
+            except Exception:  # noqa: BLE001
+                pass
+            m = S.mesh_bodies(bl, f"{tag}_bonded_d", hmax=h, hmin=1.5, curv=8, alg=1)
         joints = []
     else:
         meshes = []
@@ -701,6 +713,9 @@ STAGES = {
     "conv_a": [("g3", "asdrawn", 16, False, [("mid", {})]), ("g3", "asdrawn", 9, False, [("mid", {})])],
     "conv_b": [("g3", "asdrawn", 16, True, [("bonded", {})]), ("g3", "asdrawn", 9, True, [("bonded", {})])],
     "conv7": [("g3", "asdrawn", 7, False, [("mid", {})])],
+    # the bonded mesh fails on the current model (overlapping facets where the braces run on into the posts), so the
+    # stiff end of the range is the rigid-spring case; this adds it for the flat mount
+    "flat_rigid": [("g3", "flat", 12, False, [("rigid", dict(do=("modal",)))])],
     "extra": [
         ("g3", "flat+far12", 12, False, [("mid", {})]),
         ("g4b", "flat+far12", 12, False, [("br_thick", {})]),
@@ -760,6 +775,11 @@ def main():
                 mdl = build_model(frame, mount, h, bonded)
             except Exception as e:  # noqa: BLE001
                 print(f"  model {frame} {mount} h{h} {'bonded' if bonded else 'joints'} FAILED: {str(e)[:1500]}", flush=True)
+                try:                 # a failed mesh leaves gmsh initialized, and every later mesh then fails too
+                    import gmsh
+                    gmsh.finalize()
+                except Exception:  # noqa: BLE001
+                    pass
                 continue
             for s, o in todo:
                 run_case(mdl, s, **o)

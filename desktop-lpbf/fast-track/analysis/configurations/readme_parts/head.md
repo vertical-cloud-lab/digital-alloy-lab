@@ -28,7 +28,7 @@ from the areas' `results.json`.
 |---|---|---|
 | Machine | `FT-0`, `FT-1-d40`, `FT-1T3`, `FT-1V`, `PR266` | the single-track bench; FT-1 with the Ø40 bed; FT-1 with the 112 × 51 mm three-bar bed; the Ø40 bed in the 12 in. vacuum cube; PR 266's full machine, for reference |
 | Made parts | `FT-1-machined`, `FT-1-flat` | FT-1's made parts milled and turned in the BYU shop (`fab/`), against the laser-cut flat redesign (`flat/`) |
-| Laser | `L1`, `L1b`, `L1c`–`L1j`, `L1p1`–`L1p8`, `L1v1`–`L1v9` | the planned used 400 W IPG; the 200 W backup; eight used 400–500 W units (PR 375); eight PRC-made units (PR 374); eight units that run on 120 V (PR 376). The ids are `parts.csv`'s |
+| Laser | `L1`, `L1b`, `L1c`–`L1j`, `L1p1`–`L1p8`, `L1v1`–`L1v9` | the planned used 400 W IPG; the 200 W backup; eight used 400–500 W units (PR 375); eight PRC-made units (PR 374); eight units that run on 120 V (PR 376; there is no `L1v7`). The ids are `parts.csv`'s |
 
 A laser row puts that laser on FT-1. Where a machine-level result depends on the laser (plate drift, head load,
 circuits), the laser row reads it at that laser's own power, load or supply. Each column's line in `metrics.csv` says

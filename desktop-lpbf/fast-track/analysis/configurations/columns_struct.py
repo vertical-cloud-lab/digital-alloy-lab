@@ -55,8 +55,9 @@ C.col("struct_f1_bolted_Hz", "Hz", f"{M}|{MP}|{LZ}",
       "at the collimator", by_kind("gantry_f1", "gantry_f1", "gantry_f1_with_head_load"))
 C.col("struct_f1_soft_joints_Hz", "Hz", f"{M}|{MP}", "as struct_f1_bolted_Hz with every bolted joint at the soft end (1 kN m/rad, 10 kN/mm): "
       "the low end of the range", by_kind("gantry_f1_joints_soft", "gantry_f1_joints_soft"))
-C.col("struct_f1_bonded_Hz", "Hz", f"{M}|{MP}", "as struct_f1_bolted_Hz with every joint bonded (one fused mesh): the upper bound of the range",
-      by_kind("gantry_f1_bonded", "gantry_f1_bonded"))
+C.col("struct_f1_rigid_joints_Hz", "Hz", f"{M}|{MP}", "as struct_f1_bolted_Hz with every joint rigid (rigid springs between the "
+      "joint patches): the upper end of the range. The fully bonded mesh fails on the current model; the repo's bonded value "
+      "before PR 364 was 61.9 Hz", by_kind("gantry_f1_joints_rigid", "gantry_f1_joints_rigid"))
 C.col("struct_f1_g4b_Hz", "Hz", f"{M}|{MP}|{LZ}", "first natural frequency on g4b (g3 plus a low front and a back portal diagonal), bolted, "
       "brace ends stiffened (100 kN m/rad, 100 kN/mm), feet on 12-15 mm plates (struct.md's 61.6 Hz case); lasers with their head-load mass. "
       "FT-1V: none (the back diagonal runs through its cube)", by_kind("gantry_f1_g4b", "gantry_f1_g4b", "gantry_f1_g4b_with_head_load"))

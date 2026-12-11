@@ -146,6 +146,33 @@
   },
   {
    "config": "FT-1-machined",
+   "metric": "gantry_f1_joints_stiffend",
+   "value": 54.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f2_joints_stiffend",
+   "value": 79.41,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f3_joints_stiffend",
+   "value": 146.89,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
    "metric": "gantry_f1_joints_soft",
    "value": 43.67,
    "unit": "Hz",
@@ -170,6 +197,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_joints_mid_thick",
+   "value": 41.52,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f2_joints_mid_thick",
+   "value": 63.51,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f3_joints_mid_thick",
+   "value": 114.27,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f1_joints_mid_plate",
+   "value": 34.71,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f2_joints_mid_plate",
+   "value": 58.5,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "gantry_f3_joints_mid_plate",
+   "value": 102.24,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
   },
   {
    "config": "FT-1-machined-round3",
@@ -344,6 +425,33 @@
   },
   {
    "config": "FT-0",
+   "metric": "gantry_f1_joints_stiffend",
+   "value": 54.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f2_joints_stiffend",
+   "value": 79.41,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f3_joints_stiffend",
+   "value": 146.89,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
    "metric": "gantry_f1_joints_soft",
    "value": 43.67,
    "unit": "Hz",
@@ -368,6 +476,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1_joints_mid_thick",
+   "value": 41.52,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f2_joints_mid_thick",
+   "value": 63.51,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f3_joints_mid_thick",
+   "value": 114.27,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f1_joints_mid_plate",
+   "value": 34.71,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f2_joints_mid_plate",
+   "value": 58.5,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-0",
+   "metric": "gantry_f3_joints_mid_plate",
+   "value": 102.24,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-0 carries FT-1's g3 gantry and machined MK-09 (README: FT-0 is FT-1's first half); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
   },
   {
    "config": "FT-1-d40",
@@ -515,6 +677,33 @@
   },
   {
    "config": "FT-1-d40",
+   "metric": "gantry_f1_joints_stiffend",
+   "value": 54.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f2_joints_stiffend",
+   "value": 79.41,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f3_joints_stiffend",
+   "value": 146.89,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
    "metric": "gantry_f1_joints_soft",
    "value": 43.67,
    "unit": "Hz",
@@ -539,6 +728,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_joints_mid_thick",
+   "value": 41.52,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f2_joints_mid_thick",
+   "value": 63.51,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f3_joints_mid_thick",
+   "value": 114.27,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f1_joints_mid_plate",
+   "value": 34.71,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f2_joints_mid_plate",
+   "value": 58.5,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "gantry_f3_joints_mid_plate",
+   "value": 102.24,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1 with the \u00d840 bed: g3 gantry, machined MK-09; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
   },
   {
    "config": "FT-1T3",
@@ -686,6 +929,33 @@
   },
   {
    "config": "FT-1T3",
+   "metric": "gantry_f1_joints_stiffend",
+   "value": 54.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f2_joints_stiffend",
+   "value": 79.41,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f3_joints_stiffend",
+   "value": 146.89,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
    "metric": "gantry_f1_joints_soft",
    "value": 43.67,
    "unit": "Hz",
@@ -710,6 +980,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_joints_mid_thick",
+   "value": 41.52,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f2_joints_mid_thick",
+   "value": 63.51,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f3_joints_mid_thick",
+   "value": 114.27,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f1_joints_mid_plate",
+   "value": 34.71,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f2_joints_mid_plate",
+   "value": 58.5,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "gantry_f3_joints_mid_plate",
+   "value": 102.24,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1T3: the same g3 gantry and machined MK-09; the bed does not change the frame; same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
   },
   {
    "config": "FT-1V",
@@ -857,6 +1181,33 @@
   },
   {
    "config": "FT-1V",
+   "metric": "gantry_f1_joints_stiffend",
+   "value": 54.74,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f2_joints_stiffend",
+   "value": 79.41,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f3_joints_stiffend",
+   "value": 146.89,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, stiff end (10 kN m/rad, 50 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
    "metric": "gantry_f1_joints_soft",
    "value": 43.67,
    "unit": "Hz",
@@ -881,6 +1232,60 @@
    "status": "simulated",
    "source": "analysis/configurations/struct_cfg.py",
    "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), single brackets, soft end (1 kN m/rad, 10 kN/mm), feet fixed; 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f1_joints_mid_thick",
+   "value": 41.52,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f2_joints_mid_thick",
+   "value": 63.51,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f3_joints_mid_thick",
+   "value": 114.27,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on thick plates (100 kN m/rad, 100 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f1_joints_mid_plate",
+   "value": 34.71,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f2_joints_mid_plate",
+   "value": 58.5,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "gantry_f3_joints_mid_plate",
+   "value": 102.24,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "FT-1V: the g3 gantry and machined MK-09 over the cube (g4b's back diagonal runs through the cube, so no g4b number); same result as FT-1-machined. g3 frame, machined MK-09 as the model draws it now, with PR 364's gusset fix (the two gussets over the input stack are trapezoids that stop above it, the third is a full triangle), middle, feet on bolted plates (30 kN m/rad, 50 kN/mm); 12 mm C3D10"
   },
   {
    "config": "L1",
@@ -2857,9 +3262,9 @@
   "hmax_mm": [
    12
   ],
-  "n_cases_ok": 3,
+  "n_cases_ok": 6,
   "failed": [],
-  "utc": "2026-12-11 19:44",
+  "utc": "2026-12-11 19:49",
   "model": "desktop-lpbf/fast-track/cad/ft_model.py of the working tree (PR 364's integration merged), state FT-1; keys starting 'old_' used the model of commit 959dc7f6",
   "head": "SCANLAB hurrySCAN 5.8 kg + LINOS f = 254 mm lens 1.34 kg = 7.14 kg, one rigid body with its rotary inertia, on both support plates (as ft_joints.py)",
   "f_min_hz": 60.0,
