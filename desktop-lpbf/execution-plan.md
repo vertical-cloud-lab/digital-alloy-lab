@@ -9,7 +9,8 @@ How this was made:
   or "quote needed" where nothing is published.
 - **Nobody was contacted:** no vendor, shop or office. No quote was asked for, and no account was used.
 - **Lasers, optics and control electronics:** none made in the PRC ([`decisions.md`](decisions.md) item 3 and D8).
-- **Names:** no people are named. Companies appear only as vendors and shops.
+- **Names:** no one is named but Sterling. Companies appear only as vendors and shops; §5 also names the public agencies,
+  standards bodies and universities whose published rules it cites.
 - **What this plan covers:** this machine (PR 266) only. FT-1 ([PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294)), the
   fast-track machine that [`decisions.md`](decisions.md) item 1 builds first, has its own plan.
 
