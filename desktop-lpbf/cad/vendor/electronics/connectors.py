@@ -114,6 +114,31 @@ def m8_plug(cable_d=5.0, L=42.0):
     return it
 
 
+# Labfacility's miniature in-line socket, drawing FAR009/0313 ("Miniature In-Line Sockets", as Farnell serves it:
+# https://www.farnell.com/datasheets/2646662.pdf, read 2026-12-11): 26.65 long, 16.60 x 8.0 across, the contacts 7.90
+# apart, as the IM-K-M plug it takes (FAR007/0313: 16.60 x 8.00, flat pins 10.1 x 3.2 x 0.9, 7.90 apart). The sheet's
+# type K number reads IM-K-LCF; the IM-K-F is taken to be the same body. Its 6.00 (a step at the mating end) and the
+# cable's boot are not drawn to a number: the boot, Ø3.2 x 4.5, is the plug's (ours). Takes cable up to 4 mm.
+MINI_TC = dict(L=26.65, W=16.60, T=8.0, pitch=7.90, slot=(3.8, 1.5, 10.6), boot=(1.6, 4.5))
+
+
+def mini_tc_socket(color="term_green"):
+    """Labfacility IM-K-F miniature in-line thermocouple socket (type K, IEC green): mating face at z = 0, the body to
+    z = 26.65, x across its 16.60 (the contacts' spacing), y across its 8.0; two slots take the plug's flat pins."""
+    s = MINI_TC
+    body = rbox(-s["W"] / 2, s["W"] / 2, -s["T"] / 2, s["T"] / 2, 0.0, s["L"], r=1.0, edges="|Z")
+    sw, st, sd = s["slot"]
+    for sx in (-1, 1):
+        body = body.cut(box(sx * s["pitch"] / 2 - sw / 2, sx * s["pitch"] / 2 + sw / 2, -st / 2, st / 2, -1.0, sd))
+    br, bl = s["boot"]
+    boot = cyl(br, (0, 0, s["L"]), "z", bl)
+    it = Item("im_k_f", "Labfacility IM-K-F miniature in-line socket, type K")
+    it.add("socket", comp([body, boot]), color)
+    it.port("cable", (0, 0, s["L"] + bl), (0, 0, 1))
+    it.meta.update(length=s["L"] + bl, source="FAR009/0313")
+    return it
+
+
 def cable_gland(thread="M20", clamp=(6.0, 12.0), wall_t=2.0, through=True):
     """Nylon dome-top cable gland (SKINTOP / HSK-K class): wrench hex, dome, thread stub through the wall and its
     locknut on the wall's inner face. z = 0 is the wall's outer face; the gland's outside is +z, the wall from z = 0 to

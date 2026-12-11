@@ -30,8 +30,8 @@ OUT = HERE / "out"
 # the keep-out compounds' solids in the order lo_parts builds them: (name, what mates, room needed from the panel)
 HEAD = [("DIGITAL_IN (DB-25 female on the head)", "DB-25 male plug and backshell: XY2-100 from the RTC4", 50.0),
         ("POWER IN (DE-9 male on the head)", "DE-9 female plug and backshell: +-15 V supply", 45.0),
-        ("WATER (push-in elbow)", "Ø6 tube, up", 40.0),
-        ("WATER (push-in elbow)", "Ø6 tube, up", 40.0),
+        ("WATER (push-in elbow)", "Ø6 tube, +x (the elbow swivels)", 40.0),
+        ("WATER (push-in elbow)", "Ø6 tube, +x (the elbow swivels)", 40.0),
         ("AIR (straight push-in)", "Ø6 tube, up", 40.0)]
 LASER = [("INTERLOCK (M12-type receptacle)", "M12-type plug", 55.0),
          ("RESET (M12-type receptacle)", "M12-type plug", 55.0),

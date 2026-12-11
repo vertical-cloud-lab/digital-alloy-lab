@@ -394,6 +394,23 @@ def _dsub_local(n, standoffs=True, flange=True):
 # SCANLAB type plate (55 x 49) and the SCAN check sticker (37 x 38).
 HS25 = dict(disp=29.88, conn_y=-31.0, db25_z=148.1, de9_z=100.9, fit_x=8.3, fit_y=(-15.85, -46.5, -65.5),
             obj_plate=(65.0, 4.6), ring_screws=(37.5, 46.85))
+# The WATER elbows' outlets point +x, over the head's top (#364's integration). Push-in elbows swivel on their bodies,
+# so this is how they are installed, not a feature of the head: turned to +y, as first drawn, the second elbow's
+# outlet faced the first elbow's body 4 mm away and no Ø6 tube could leave it at any bend radius.
+HS25_ELBOW = (1.0, 0.0, 0.0)
+
+
+def hurryscan25_ports():
+    """Where the mating halves go, in hurryscan25()'s frame: name -> (point, outward direction). The sockets' fronts
+    (the D shells, 1 + 6 out of the entrance face, long axes along z), the WATER elbows' outlets and the AIR push-in's
+    mouth (ft_electrical's cables, plugs and hoses start here)."""
+    x0, y1 = -HS["obj_x"], HS["side_pos"]
+    yc, xf, H = y1 + HS25["conn_y"], x0 + HS25["fit_x"], HS["H"]
+    e = HS25_ELBOW
+    w = [((xf + 20.0 * e[0], y1 + dy + 20.0 * e[1], H + 21.0), e) for dy in HS25["fit_y"][:2]]
+    return dict(db25=((x0 - 7.0, yc, HS25["db25_z"]), (-1.0, 0.0, 0.0)),
+                de9=((x0 - 7.0, yc, HS25["de9_z"]), (-1.0, 0.0, 0.0)),
+                water_in=w[0], water_out=w[1], air=((xf, y1 + HS25["fit_y"][2], H + 22.0), (0.0, 0.0, 1.0)))
 # entrance face, (b, c) from the input axis (b along +z, c along +y): ((b, c), (drill, depth)), from the drawing
 HS25_ENTRANCE = ([((bb, cc), (3.3, 8.0)) for bb in (-13.0, 13.0) for cc in (-25.0, 25.0)]          # 4 x M4
                  + [((0.0, cc), (4.0, 8.0)) for cc in (-25.0, 25.0)]                                  # 2 x 4H7
@@ -450,15 +467,16 @@ def hurryscan25():
         yf = y1 + dy
         if k < 2:                                                                   # WATER: brass body + push-in elbow
             fits += [_cyl(6.0, (xf, yf, H), (0, 0, 1), 16.0), _cyl(6.5, (xf, yf, H + 16), (0, 0, 1), 10.0),
-                     _cyl(5.5, (xf, yf, H + 21), (0, 1, 0), 20.0)]
+                     _cyl(5.5, (xf, yf, H + 21), HS25_ELBOW, 20.0)]
         else:                                                                       # AIR: hex + straight push-in
             fits += [_hex(12.0, (xf, yf, H), (0, 0, 1), 7.0), _cyl(6.0, (xf, yf, H + 7), (0, 0, 1), 15.0)]
     fittings = cq.Compound.makeCompound(fits)
     keep = [_backshell(25, (x0 - 7, yc, HS25["db25_z"]), out, along_z, 50.0),
             _backshell(9, (x0 - 7, yc, HS25["de9_z"]), out, along_z, 45.0)]
-    for k, dy in enumerate(HS25["fit_y"][:2]):                                       # Ø6 tubes off the elbows, up
-        keep.append(_cyl(3.0, (xf, y1 + dy + 20 + 3.0, H + 21), (0, 0, 1), 40.0))
-    keep.append(_cyl(3.0, (xf, y1 + HS25["fit_y"][2], H + 22), (0, 0, 1), 40.0))
+    pr = hurryscan25_ports()
+    for k in ("water_in", "water_out", "air"):                                       # Ø6 tubes off the push-ins
+        p, d = pr[k]
+        keep.append(_cyl(3.0, p, d, 40.0))
     keepout = cq.Compound.makeCompound(keep)
     Lb = HS25_LABELS
     labels = cq.Compound.makeCompound(
