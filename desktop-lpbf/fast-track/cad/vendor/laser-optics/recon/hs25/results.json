@@ -41,7 +41,7 @@
    }
   },
   "entrance_face_bc": {
-   "beam_entrance": "M39 x 1 over a Ø35 H7 bore, on the input axis",
+   "beam_entrance": "M39 x 1 over a \u00d835 H7 bore, on the input axis",
    "M4 (drill 3.3)": [
     [
      -13,
@@ -94,7 +94,7 @@
      -38.1
     ]
    ],
-   "screw heads Ø9 (y, z)": [
+   "screw heads \u00d89 (y, z)": [
     [
      52.62,
      72.5
@@ -125,7 +125,7 @@
     94.5
    ],
    "DB-25 center z": 148.0,
-   "DB-25 center z note": "148.0 from the Ø3.5 jack-screw holes, 148.13 from the Ø3.0 circles drawn inside them; the model uses 148.1",
+   "DB-25 center z note": "148.0 from the \u00d83.5 jack-screw holes, 148.13 from the \u00d83.0 circles drawn inside them; the model uses 148.1",
    "DE-9 jack screws b": [
     83.4,
     58.4
@@ -177,7 +177,7 @@
      21
     ]
    ],
-   "screw heads Ø9": [
+   "screw heads \u00d89": [
     [
      144.95,
      -71.88
@@ -225,7 +225,7 @@
      -46.84
     ]
    ],
-   "objective bore": "M85 x 1 (drawn Ø84 / Ø86)"
+   "objective bore": "M85 x 1 (drawn \u00d884 / \u00d886)"
   },
   "objective_plate": {
    "R": 65.0,
@@ -605,7 +605,7 @@
     "d": 48.8,
     "a_sd": 1.0,
     "d_sd": 1.2,
-    "note": "a from the 4 tapped holes' center (110.33, 0.0), on the input axis; d from the rim; the tapped holes on a Ø70 circle on the a and c axes (+-0.5)"
+    "note": "a from the 4 tapped holes' center (110.33, 0.0), on the input axis; d from the rim; the tapped holes on a \u00d870 circle on the a and c axes (+-0.5)"
    },
    "plate_screws_into_block": {
     "a": [
@@ -1149,6 +1149,129 @@
    "camera_rms_px": 1.27,
    "stack_corners_rms_px": 2.25,
    "iou": 0.926
+  },
+  "09": {
+   "camera_rms_px": 6.94,
+   "stack_corners_rms_px": 4.43,
+   "iou": 0.93,
+   "note": "held out of the fit: camera on 7 housing corners (weighted RMS; 8.68 px over all 7), the stack predicted at 10 features (5 block corners, 4 side holes, the plate's corner), about 1.5 mm at 2.91 px/mm"
+  }
+ },
+ "view09_held_out": {
+  "about": "photo 09 (wvQAAeSwmlJqotiu), held out of the fit: camera on the housing alone, the fitted stack predicted through it (view09.py)",
+  "camera_housing_only": {
+   "f_px": 2770.1,
+   "distance_mm": 953.2,
+   "rms_px": 8.68,
+   "rms_weighted_points_px": 6.94,
+   "per_corner_px": {
+    "Kb (x0, y1, 0)": 2.47,
+    "Ke (xf, y0, 180)": 6.79,
+    "Ka (x0, y1, 180)": 1.8,
+    "Kg (x0, y0, 180)": 11.72,
+    "Kd (xf, y1, 180)": 14.2,
+    "Kc (xf, y1, 0)": 6.66,
+    "Kf (xf, y0, 0)": 9.41
+   }
+  },
+  "stack_held_out": {
+   "rms_px": 4.43,
+   "max_px": 7.12,
+   "px_per_mm": 2.91,
+   "rms_mm": 1.53,
+   "per_point_px": {
+    "S1 block (a1, b1)": 1.67,
+    "S2 block (a1, b0 + ch)": 3.97,
+    "S3 block (a1 - ch, b0)": 4.75,
+    "S4 block (a0, b0)": 4.9,
+    "S5 block (a0, b1)": 3.05,
+    "S6 plate (a1, c 41.7, b 49.5)": 7.12,
+    "side hole (142.7, 33.1)": 2.85,
+    "side hole (94.8, -5.7)": 4.08,
+    "side hole (79.8, -30.4)": 4.44,
+    "side hole (79.7, 33.8)": 5.2
+   }
+  },
+  "joint": {
+   "f_px": 2810.4,
+   "housing_rms_px": 8.56,
+   "stack_rms_px": 3.85
+  },
+  "picks": {
+   "Kb (x0, y1, 0)": [
+    544.3,
+    99.6
+   ],
+   "Ke (xf, y0, 180)": [
+    501.5,
+    989.2
+   ],
+   "Ka (x0, y1, 180)": [
+    90.0,
+    283.3
+   ],
+   "Kg (x0, y0, 180)": [
+    117.0,
+    606.1
+   ],
+   "Kd (xf, y1, 180)": [
+    487.0,
+    640.6
+   ],
+   "Kc (xf, y1, 0)": [
+    977.7,
+    400.3
+   ],
+   "Kf (xf, y0, 0)": [
+    924.5,
+    739.6
+   ],
+   "S1 block (a1, b1)": [
+    131.8,
+    93.4
+   ],
+   "S2 block (a1, b0 + ch)": [
+    191.1,
+    70.6
+   ],
+   "S3 block (a1 - ch, b0)": [
+    401.0,
+    87.7
+   ],
+   "S4 block (a0, b0)": [
+    444.9,
+    120.6
+   ],
+   "S5 block (a0, b1)": [
+    258.1,
+    194.3
+   ],
+   "S6 plate (a1, c 41.7, b 49.5)": [
+    111.6,
+    99.9
+   ],
+   "side hole (142.7, 33.1)": [
+    167.5,
+    96.3
+   ],
+   "side hole (94.8, -5.7)": [
+    330.0,
+    119.2
+   ],
+   "side hole (79.8, -30.4)": [
+    409.2,
+    115.0
+   ],
+   "side hole (79.7, 33.8)": [
+    265.4,
+    173.3
+   ]
+  },
+  "iou": {
+   "iou": 0.93,
+   "sam_score": 0.926,
+   "model_px": 40213,
+   "sam_px": 40072
   }
  }
 }

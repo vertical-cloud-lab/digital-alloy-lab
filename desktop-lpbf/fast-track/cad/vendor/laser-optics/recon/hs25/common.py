@@ -15,7 +15,8 @@ SRC = pathlib.Path(os.environ.get("LO_SOURCES", "/tmp/lo-sources"))    # ../../f
 SAM_CKPT = pathlib.Path(os.environ.get("HS25_SAM", "/tmp/sam")) / "sam2.1_hiera_small.pt"   # sources.py fetches it
 WB = pathlib.Path(os.environ.get("HS25_WB", "/tmp/hs25-src/wayback"))  # sources.py's SCANLAB sheets
 # the seller's photos of SN 28805 (eBay 358291508540), as ../../fetch_sources.py names them; 1000 x 1000 px
-PHOTO_ID = {"04": "gycAAeSwjEBqotiu", "06": "i6EAAeSwpRJqotiu", "08": "vZwAAeSwPTBqotiu"}
+PHOTO_ID = {"04": "gycAAeSwjEBqotiu", "06": "i6EAAeSwpRJqotiu", "08": "vZwAAeSwPTBqotiu",
+            "09": "wvQAAeSwmlJqotiu"}
 X0, YIN, ZIN = -57.15, -29.88, 30.0
 
 

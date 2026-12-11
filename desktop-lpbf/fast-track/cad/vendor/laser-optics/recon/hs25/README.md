@@ -45,6 +45,11 @@ number below, with its uncertainty, is in [`results.json`](results.json). Uncert
 5. **Silhouettes** ([`iou.py`](iou.py)). A SAM 2.1 mask of the stack in each photo is compared with the model's
    silhouette projected through the calibrated camera. The housing and the stack below a = 30 are left out: there the
    base plate, the turret's foot and the rail are in front of the housing, and SAM can't separate them from it.
+6. **A held-out view** ([`view09.py`](view09.py)). Photo 09 shows the stack past the head, from its far end: the block's +y face
+   (its chamfered pentagon and 4 side holes) and the plate's outer face with the port. None of it went into the fit.
+   Its camera is calibrated on the housing alone (7 corners from LSD edge lines; the frame's rounded edges make this the
+   loosest of the three cameras), and the fitted stack is projected through it and compared with 10 features picked
+   in the photo, and with a SAM 2.1 mask of the visible stack (the housing, in front of it here, is left out).
 
 Frames: the head's frame has the objective axis on z, the housing's bottom face on z = 0 and the entrance face on
 x = −57.15. The input beam runs along y = −29.88, z = 30.0, traveling +x. The stack's frame has a out from the entrance
@@ -118,10 +123,18 @@ Each view:
 |---|---|---|---|---|
 | 06 (`i6EAAeSwpRJqotiu`) | 2.29 px RMS, 12 points | 3.19 px RMS, 6 corners (max 4.44) | **0.943** | 0.833 |
 | 08 (`vZwAAeSwPTBqotiu`) | 1.27 px RMS, 8 points | 2.25 px RMS, 8 corners (max 3.41) | **0.926** | 0.878 |
+| 09 (`wvQAAeSwmlJqotiu`), held out | 6.94 px RMS, 7 corners (weighted; 8.68 over all 7) | predicted, not fitted: 4.43 px RMS at 10 features (max 7.12), about 1.5 mm | **0.930** | 0.926 |
 | 04 (`gycAAeSwjEBqotiu`) | not calibrated: a 4-up of loose parts | none | none | none |
 
 Over both views the stack's corners fit to 1.98 px RMS per coordinate (sigma 2.6 px over 15 degrees of freedom). "SAM's
 own score" is SAM's predicted IoU for the mask it chose, not a comparison with the model.
+
+In the held-out photo 09, the 10 features miss by 1.7 to 7.1 px: the block's corners by 1.7 to 4.9, its side holes by
+2.9 to 5.2, and the plate's far corner by 7.1 (2.4 mm, inside the plate's +y edge's 2.8 mm sigma). That is less than the
+housing's own corners miss by in that camera (6.9 px), so photo 09 finds no error in the fit larger than its camera can
+see, about 2 mm. A camera fitted to the housing and the stack together, the stack held at the model, gives 3.85 px RMS
+on the stack: the two agree. The overlay's only misses are thin: about 2 px along the chamfer's edge (the model
+outside), and a strip at the plate's far end (the photo outside), which fits a plate up to 2 mm longer than 152.1.
 
 ## What stays open
 
@@ -138,8 +151,9 @@ own score" is SAM's predicted IoU for the mask it chose, not a comparison with t
 - **The mirror inside the block.** It sits under the port (a 110.3), seen only through the mount's window. Its holder
   and pocket inside the block are drawn, not measured.
 - **The focal lengths.** Each camera's f trades against its distance (±8 % and ±5 %). `camsens.py` carries that
-  into the stack, adding 0.2–1.8 mm to the fit's own sigma. A third calibrated view would tighten it, but no other
-  photo set of this unit was reachable: other listings were blocked.
+  into the stack, adding 0.2–1.8 mm to the fit's own sigma. Photo 09 is a third view, but its camera, calibrated on
+  the housing's rounded frame, is looser than the other two (6.9 px), so it is used as a check and not in the fit. No
+  other photo set of this unit was reachable: other listings were blocked.
 
 ## Running it
 
@@ -158,4 +172,5 @@ python camsens.py                 # the cameras' share of the uncertainty -> /tm
 python tri.py; python sv.py       # two-view and single-view checks
 python bp.py; python faces.py; python mount.py; python turret.py; python housing.py
 python iou.py                     # SAM 2 silhouettes against lo_parts.input_stack() -> /tmp/cal/iou.json
+python view09.py --iou            # photo 09, held out: its camera, the stack predicted, IoU -> /tmp/cal/view09.json
 ```

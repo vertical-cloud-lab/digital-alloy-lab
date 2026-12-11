@@ -448,10 +448,12 @@ def hurryscan25():
 
 # --------------------------------------------------------------------------------------------------
 # 3. the unit's input stack (L3): base plate, focusing turret, 45 deg mirror block with the mirror's kinematic mount
-#    on its chamfer, input plate and the rail it bolts to (grade B: fitted to two calibrated listing photos)
+#    on its chamfer, input plate and the rail it bolts to (grade B at the drawn face it bolts to; its bodies C, fitted
+#    to calibrated listing photos, since no drawing of the stack is public)
 # --------------------------------------------------------------------------------------------------
 # Fitted to the seller's photos 06 and 08, with the cameras calibrated on the housing (section 2), and laid out from
-# photo 04's 4-up of the stack taken apart; recon/hs25/README.md has the method, each fit and its residuals. Stack
+# photo 04's 4-up of the stack taken apart; recon/hs25/README.md has the method, each fit and its residuals (photo
+# 09, held out of the fit, sees 10 of the stack's features within 4.4 px RMS, about 1.5 mm, IoU 0.930). Stack
 # coordinates: a out from the head's entrance face (-x), b along +z from the input axis, c along +y from it.
 # - Block: 11 dimensions fitted to 14 corners (9 seen in both views; 2.25 px RMS in 08, 3.2 px in 06), 1 sigma with
 #   the cameras' share: a 68.9 +- 0.7 to 152.1 +- 1.0, b -40.0 +- 1.1 to 43.4 +- 1.4, c -42.0 +- 1.7 to 44.3 +- 1.3;
