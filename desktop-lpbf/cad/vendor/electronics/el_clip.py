@@ -166,6 +166,8 @@ def render(out, base):
                 pl.camera_position = [tuple(eye), tuple(c), (0.0, 0.0, 1.0)]
                 pl.camera.view_angle = 30
                 pl.renderer.ResetCameraClippingRange()
+            # PyVista 0.49: screenshot() alone doesn't redraw after a camera move (#364: the uploaded clip was frozen)
+            pl.render()
             img = Image.fromarray(pl.screenshot(return_img=True))
             d = ImageDraw.Draw(img)
             d.rectangle((0, 0, W, 58), fill=(250, 250, 248))
