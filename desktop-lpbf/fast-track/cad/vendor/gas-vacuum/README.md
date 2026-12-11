@@ -24,7 +24,7 @@ state (S2 has the box but no gas; FT-0, FT-1 with each bed, FT-1V).
 | [`gv_fit_25gx.py`](gv_fit_25gx.py) | The 25GX (grade C) fitted to its one public photo: a pinhole camera on the silhouette (IoU 0.873), five marked points' errors, and the outlet's angle measured on the photo (71 deg from straight down; drawn at 70) ([`out/fit_25gx.json`](out/fit_25gx.json)); the photo stays in `/tmp` |
 | [`gv_fit_35306.py`](gv_fit_35306.py) | The Justrite 35306 stand (members grade C) fitted to the brochure's photo: silhouette IoU 0.872, six corners' errors, the panel measured in the photo ([`out/fit_35306.json`](out/fit_35306.json)); the photo stays in `/tmp` |
 | [`gv_fit_header.py`](gv_fit_header.py) | The Harris header (valves grade C) against the catalog photo its valves were scaled from: silhouette IoU 0.815 and six points' errors ([`out/fit_header.json`](out/fit_header.json)); the photo stays in `/tmp` |
-| [`gv_clip_supply.py`](gv_clip_supply.py) | The before-and-after clip of #363's child 3: the argon supply (FT-1 and FT-0 wide, then the valve, header, stand and the panel's two hose connections) as drawn at a base commit beside today's, under one camera ([unlisted on YouTube](https://youtu.be/7uw-TsY7bZE)) |
+| [`gv_clip_supply.py`](gv_clip_supply.py) | The before-and-after clip of #363's child 3: the argon supply (FT-1 and FT-0 wide, then the valve, header, stand and the panel's two hose connections) as drawn at a base commit beside today's, under one camera ([unlisted on YouTube](https://youtu.be/yNWmoD8BWao); it replaces `7uw-TsY7bZE`, made before the 25GX's outlet was angled) |
 
 ## Running it
 

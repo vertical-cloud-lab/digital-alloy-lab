@@ -37,7 +37,7 @@ SHOTS = [
      "B", "Sherwood's drawing; 13.9 mm down the neck, under the 152 mm cap"),
     ("FT-1", "Harris 9103310 header on its 9103308 bracket, the NPS adapter and the 25GX",
      "Harris two-cylinder header", 140.0, 6.0, "C valves, D bracket (right-hand 9103309)",
-     "B/C", "left-hand, so the 25GX's knob faces the room; bracket from a photo"),
+     "B/C", "left-hand (knob to the room); bracket and outlet angle from photos"),
     ("FT-1", "The stand's cylinder bracket and straps (Justrite 35306)", "cylinder stand", -2.0, 6.0,
      "D: 1-5/8 in. strut and a chain bar",
      "B/C", "the maker's envelope (B); members scaled from its brochure photo (C)"),

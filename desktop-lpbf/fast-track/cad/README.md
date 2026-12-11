@@ -128,8 +128,9 @@ PyVista, python-fcl and trimesh.
     FT-1V, the 78595A5's own 10 ft hose runs to a 7919A26. The pigtails pass 30 mm to one side of each cylinder's
     CGA 580 nut, so a wrench swings on it. The 25GX's outlet points the way its photo shows, 70° from straight
     down and away from the inlet, and the 7915A3 runs straight out of it before turning down. Grades are in
-    [`vendor/gas-vacuum/FIDELITY.md`](vendor/gas-vacuum/FIDELITY.md); the before-and-after clip, made before the
-    outlet was angled, is [unlisted on YouTube](https://youtu.be/7uw-TsY7bZE).
+    [`vendor/gas-vacuum/FIDELITY.md`](vendor/gas-vacuum/FIDELITY.md); the before-and-after clip is
+    [unlisted on YouTube](https://youtu.be/yNWmoD8BWao) (it replaces `7uw-TsY7bZE`, made before the outlet was
+    angled).
 - **Grades:** [`out/grades.md`](out/grades.md) lists every part the six `FIDELITY.md` files still grade C or D (23
   rows whose worst grade is C, 12 whose worst is D, of 206), with the reason and what would raise each.
 
