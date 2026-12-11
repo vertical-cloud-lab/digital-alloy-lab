@@ -90,8 +90,12 @@ from the STEP itself (`mp_checks.py`). Scores: `out/fidelity-scores.json`.
 | Well block Ø40 (MK-03); heater plate Ø39.8 (MK-04); substrate disc Ø39.8 (MK-05); overflow cup (MK-16) | FT-0, FT-1 Ø40 / Ø25, FT-1V | **M** | `mk03`, `mk04`, `mk05`, `mk16` | |
 | Ø25 sleeve (MK-29a), disc Ø24.8 (MK-29b), heater plate Ø24.8 (MK-29c) | FT-1 Ø25 | **M** | `mk29` | |
 | Macor standoffs under the well block (4) | FT-0, FT-1, FT-1V | **M** | `mk24` / `mk03` standoffs: 5/16 in. glass-mica ceramic rod (McMaster 8489K75, parts.csv H4b), 12.7 long | The model drew Ø6.35; the rod is Ø7.94 |
-| Well-block and plate heaters: KT-CP0013 cartridges Ø6 x 20, 24 V 50 W, with their leads | all with a bed | **B** | [LulzBot listing](https://buy.lulzbot.com/products/24v-50w-heater-cartridge-215mm) (parts.csv H1): Ø6 x 20, 215 mm leads | Lead Ø1.3 PTFE estimated. Block heaters' leads out 25 mm to the bundle; plate heaters' down the lead groove and the rod to the potted plug |
-| Well-block heater and TC leads (bundle) | all with a bed | **D** | ft_model's Ø6 tube along its route | **Resume:** route the eight heater leads and three TCs as wires |
+| Well-block and plate heaters: KT-CP0013 cartridges Ø6 x 20, 24 V 50 W | all with a bed | **B** | [LulzBot listing](https://buy.lulzbot.com/products/24v-50w-heater-cartridge-215mm) (parts.csv H1): Ø6 x 20, 215 mm leads, 22-24 AWG pins | |
+| KT-CP0013 leads: a Ø3.08 sleeve over the first 41 mm, the Ø1.86 braided lead after it, 215 mm | all with a bed | **B** (length), **C** (diameters, sleeve length) | Length: LulzBot's listing. The rest scaled off the listing's second photo from the body's Ø6 by `fit_leads.py` (photo fetched, not committed): 9.60 ± 0.24 px/mm; sleeve Ø3.08 and Ø3.13 ± 0.17 (the two leads), braid Ø1.86 and Ø1.88 ± 0.10, sleeve 41.1 and 42.1 long | Were Ø1.3 PTFE, estimated. The block heaters' leads now run whole to their splices (`mp_leads.py`, below). The plate heaters' are still drawn as a Ø2.6 pair down the plate's 3.0 x 2.5 lead groove, which the fitted leads don't fit (hand-off). The photo's leads are 158 and 163 mm to the pin: the listing's 215 is used. LulzBot gives no lead size, so the diameters stay C. Measure on arrival: the sleeve's and the braid's diameters and the sleeve's length, with calipers |
+| Well-block heater and TC leads: 8 x M16878/4 type E 18 AWG extensions | FT-1 (all beds), FT-1V | **B** | M16878/4 type E, 18 AWG, PTFE, 200 °C, OD 0.074 in. (Ø1.88) ([IEWC](https://www.iewc.com/product/m16878-slsh-4-bhe-5), [AWC](https://www.awcwire.com/product/e18-19)) | From the splices, laced round the TC, to the back wall's M20 gland (box) or to the cube's 9-pin feedthrough (FT-1V). Least bend R 13.8; rule 6 x OD = 11.3 |
+| Well-block heater and TC leads: Panduit BS18-C butt splices under heat-shrink, two stations of four | FT-1 (all beds), FT-1V | **B** (barrel length), barrel Ø and sleeve estimated | BS18-C: non-insulated, 22-18 AWG, 0.62 in. (15.7 mm) long ([Steiner Electric's listing](https://www.steinerelectric.com/Product/Panduit-BS18-C-Pan-Term-BS-Series-Non-Insulated-Loose-Piece-Butt-Splice22-to-18-AWG-Conductor0-62-in-LCopper-71273)) | The leads are 215 mm and the routes 218-535 mm, so every lead is spliced inside the box. Barrel Ø3.6, heat-shrink Ø4.4 x 25 estimated |
+| Well-block heater and TC leads: block TC, Omega KMTXL-062U-6 (1/16 in. sheath, 152 mm), its molded transition, spring and TT-K-24 lead | all with a bed | **B**, spring Ø estimated | [Omega KMTXL-062U-6](https://www.dwyeromega.com/en-us/high-temp-low-drift-thermocouple-probes-with-lead-wire/KMTXL-NMTXL/p/KMTXL-062U-6); transition Ø9.7 x 28.7 and the 25.4 mm spring from Omega's [JMTSS drawing](https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/JMTSS.pdf); TT-K-24 duplex 1.42 x 2.36 | The sheath runs on out of its hole along the bundle's axis, bent no tighter than R 15.8 (rule 5 x D = 7.9); the rigid transition sits on a straight run (0.01 mm off it) |
+| Well-block heater and TC leads: AS21919WCH05 cushioned loop clamp (5/16 in.) on an M4 x 35 hex standoff from the deck | all with a bed | **B**, cushion and tab estimated | AS21919 (MS21919) clamp table: band 3/8 x 0.032 in., hole 0.204 in. ([AS21919WCH10 sheet](https://military-fasteners.com/catalog/pdf/AS21919WCH10) for the series' band) | Where the bundle turns for the back wall (box) or climbs to the feedthrough (FT-1V); the gland holds it at the wall |
 | Piston rod (MK-06a/b/c/d) | FT-0, FT-1, FT-1V | **M** | `mk06` | Fab's rod length equals the model's (84.6 mm, T3) |
 | Rod gland plate (MK-07) | FT-0, FT-1, FT-1V | **M** | `mk07`: Parker ORD 5700 rod grooves, face groove, c'bores | |
 | Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) | FT-0, FT-1, FT-1V | **B** | AS568 sizes and Parker ORD 5700 gland data (`fab/parts.py` `AS568`, `GLANDS`) | Rod seals as tori in their grooves; the face seal as the squeezed ring |
@@ -101,7 +105,35 @@ from the STEP itself (`mp_checks.py`). Scores: `out/fidelity-scores.json`.
 
 ## What is still D, and why
 
-One part: the heater and TC lead bundle, ft_model's route as a tube, because the wire and thermocouples it carries
-(parts.csv H3) are not chosen yet. The 48 V plug, FT-0's rod collar and the vibration motor's cable went from D to B
-late in the session: a distributor's copy of Phoenix's PDF, a distributor's listing of Ruland's collar, and
-Kabeltronik's data sheet for a Ø3.0 cable that fits the Ø40 hopper's loop.
+None. The well block's lead bundle was the last D: ft_model's Ø6 tube is now the wires themselves (below). One C is
+left in its place: the cartridge leads' diameters, which LulzBot does not give, scaled off its photo. The 48 V plug,
+FT-0's rod collar and the vibration motor's cable went from D to B in #349: a distributor's copy of Phoenix's PDF, a
+distributor's listing of Ruland's collar, and Kabeltronik's data sheet for a Ø3.0 cable that fits the Ø40 hopper's
+loop.
+
+## The well block's leads as wires (`mp_leads.py`, #363 child 8)
+
+Each block cartridge's two leads leave its open end one above the other, run whole to a splice (their crimped pins
+cut off), and an M16878/4 18 AWG extension runs on from the splice. The eight wires lie in a ring of radius 2.75 round
+the block's thermocouple, which runs on out of its hole along the bundle's axis. Each lead takes the free place in
+the ring on its own side, so no lead crosses the bundle to reach it; every lead-in is checked against the others,
+the TC and the clamp (the least gap is reported; it is 0.09 to 0.29 mm short in three lead-ins on the Ø40 and Ø25
+beds, where the real leads push each other aside). The splices sit in two stations of four, 90 degrees apart round
+the ring and 27 mm apart along it, off the bends, the clamp and the TC's rigid transition; where the run is too short
+for that (FT-1V) the stations sit side by side and the ring opens to 7.2. Every wire is a sweep along its own path,
+2 mm points, and its least bend radius is reported against its rule (`mp_leads.LAST[state/bed]`).
+
+| Bed / state | Route | Trunk | Splice stations (along the trunk) | Least bend: leads / extensions / TC sheath (rule 11.2 / 11.3 / 7.9) |
+|---|---|---:|---|---|
+| T3 (FT-1) | forward round the block, under the nozzle, back along x -101, up to the back wall's M20 gland | 535 | 197.6, 488.1 | 11.8 / 13.8 / 15.8 |
+| Ø40, Ø25 (FT-1) | out along -x, back along x -101, to the gland | 230 | 106.8, 177.8 | 12.3 / 13.8 / 25.0 |
+| FT-1V (cube) | out along -x, along x -84, climbs 7.6 mm over the vibration motor's cable, to feedthrough 1's face | 218 | 158.8 (side by side) | 14.0 / 13.9 / 17.6 |
+| FT-0 | the TC alone to the gland (no block heaters) | 230 | none | - / - / 25.0 |
+
+**What the model shows about the design.** (1) The leads are 215 mm and every route is longer, so the leads are
+spliced inside the box, and the hottest lead (T3, heater 3) has no spare length. (2) In FT-1V the eight leads, the TC,
+the M8 cordset (4 cores) and the vibration motor's cable all end on one Accu-Glass 9C-K25, which has 9 pins: the
+leads and TC alone need 10. (3) In FT-1V all three cables end at the feedthrough's face (y 185.8), 40 mm short of its
+vacuum-side plug, which sits in the KF-25 port's bore (y 225.9). (4) A plate heater's leads (Ø3.08 sleeves over the
+first 41 mm, then two Ø1.86) don't fit the plate's 3.0 x 2.5 lead groove (`ft_model.P["lead_groove"]`, fab MK-04,
+MK-25, MK-29c).

@@ -35,6 +35,7 @@ import mp_zaber as Z  # noqa: E402
 
 V = cq.Vector
 ENABLED = os.environ.get("FT_MP_HIFI", "1") != "0"
+LEADS_ON = os.environ.get("FT_LEADS_HIFI", "1") != "0"     # #363 child 8: the block's leads as wires (mp_leads)
 LOG: list[dict] = []
 LAST_CTX: dict = {}                # the last upgrade()'s numbers (cable bends, hopper report), for mp_checks
 
@@ -89,6 +90,8 @@ JOINTS = [
     ("heaters: leads", "heaters,", "leads leave the cartridges"),
     ("heater: leads", "heater,", "leads leave the cartridge"),
     ("heaters: leads", "Well-block heater and TC leads", "leads join the bundle"),
+    ("Well-block heater and TC leads", "Well-block heater and TC leads", "the bundle's own wires, splices and clamp"),
+    ("Well-block heater and TC leads", "Well-block thermocouple", "the probe's sheath runs on out of its hole"),
     ("heaters: leads", "Well block", "leads leave the heater holes"),
     ("heaters: leads", "Heater plate", "leads in the plate's lead grooves"),
     ("heater: leads", "Heater plate", "leads in the plate's lead grooves"),
@@ -513,15 +516,15 @@ def _solids_of(shape):
         return [shape]
 
 
-def _heaters(R, c, start, pid_note, block_c, lead_out, plate=None):
+def _heaters(R, c, start, pid_note, block_c, lead_out, plate=None, routed=False):
     """Swap a heater part (cylinders) for KT-CP0013 cartridges with their leads. Block heaters: the open end is the one
     away from the block's center, leads straight out `lead_out` mm. Plate heaters (vertical, from below): leads down
     into the plate's lead groove and along it to the rod (plate = (socket x, y, groove z, rod_bot + plug_l))."""
     import mp_parts as MPT
     p = R.find(start)
     if p is None:
-        return
-    sheaths, leads = [], []
+        return None
+    sheaths, leads, exits = [], [], []
     for sol in _solids_of(p.shape):
         b = sol.BoundingBox()
         ext = [(b.xlen, 0), (b.ylen, 1), (b.zlen, 2)]
@@ -540,7 +543,9 @@ def _heaters(R, c, start, pid_note, block_c, lead_out, plate=None):
         ax[k] = 1.0 if open_[k] > closed[k] else -1.0
         s_, l_, end = MPT.heater(tuple(closed), tuple(ax), L=L_, lead=lead_out if plate is None else 0.6)
         sheaths.append(s_)
-        if plate is None:
+        if plate is None and routed:                 # mp_leads draws these leads whole, to their splices
+            exits.append((tuple(open_), tuple(ax)))
+        elif plate is None:
             leads.append(l_)
         else:
             sx, sy, zg, z_rod = plate
@@ -550,9 +555,12 @@ def _heaters(R, c, start, pid_note, block_c, lead_out, plate=None):
             sh_, _, _ = Z.cable(pts, 2.6, 2.0)
             leads.append(sh_)
     R.swap(start, _comp(sheaths), f"{pid_note}: Ø6 x 20 sheaths", name=p.name)
+    if routed:
+        return exits
     R.add(f"{p.name.split(',')[0]}: leads (2 x Ø1.3 PTFE each, 215 mm)", _comp(leads), "#d9c9a3", "H1", p.sub, p.group,
           why="the cartridges' own leads; block heaters' run on in the lead bundle, plate heaters' in the grooves and "
               "down the rod")
+    return exits
 
 
 def _standoffs(R, c, start, fn, pid):
@@ -566,6 +574,49 @@ def _standoffs(R, c, start, fn, pid):
         b = sol.BoundingBox()
         out.append(so.translate(V((b.xmin + b.xmax) / 2, (b.ymin + b.ymax) / 2, b.zmin)))
     R.swap(start, _comp(out), f"fab's standoff ({pid}): Ø{so.BoundingBox().xlen:.2f} x {so.BoundingBox().zlen:.1f}")
+
+
+def _leads(R, c, exits):
+    """#363 child 8: the block's heater leads, splices, extensions, its thermocouple and the loop clamp, as wires
+    (mp_leads), in place of ft_model's Ø6 bundle"""
+    import mp_leads as ML
+    if not LEADS_ON:
+        return
+    env = R.find("Well-block heater and TC leads")
+    if env is None:
+        return
+    blk = R.find("Well block")
+    b = blk.shape.BoundingBox() if blk is not None else None
+    boxes = [(b.xmin, b.xmax, b.ymin, b.ymax, b.zmin, b.zmax)] if b is not None else []
+    tcp = R.find("Well-block thermocouple")
+    tc_start = None
+    if tcp is not None:
+        tb = tcp.shape.BoundingBox()
+        tc_start = ((tb.xmin, (tb.ymin + tb.ymax) / 2, (tb.zmin + tb.zmax) / 2), (-1.0, 0.0, 0.0), tb.xlen)
+    if os.environ.get("FT_LEADS_DUMP"):                    # the inputs, for mp_leads' own quick tests
+        import pickle
+        keep = dict(cube=c["cube"], bed=c["bed"], state=c["state"], L={k: c["L"][k] for k in ("deck_top", "cube_c") if k in c["L"]},
+                    P={k: c["P"][k] for k in ("deck_c", "cube_in") if k in c["P"]})
+        with open(os.path.join(os.environ["FT_LEADS_DUMP"], f"{c['state']}_{c['bed']}_{c.get('piston')}.pkl"), "wb") as f:
+            pickle.dump((keep, list(exits or []), tc_start, boxes), f)
+    out, rep = ML.build(c, list(exits or []), tc_start, boxes)
+    to = "the cube's feedthrough" if c["cube"] else "the back-wall gland"
+    if out["ext"]:
+        R.add(f"Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to "
+              f"their splices", _comp(out["leads"]), "#d9c9a3", "H1", "cassette",
+              why="the cartridges' own leads, photo-fit sizes, cut where their splices go")
+        R.swap("Well-block heater and TC leads", _comp(out["ext"] + out["splices"]),
+               f"8 wires on staggered splices, to {to}", name=f"Well-block heater and TC leads: 8 x M16878/4 18 AWG "
+               f"extensions on BS18-C splices, laced, to {to}", color=c["M"].C["cable"])
+    else:
+        R.drop("Well-block heater and TC leads", "no block heaters in this state: the TC's own lead goes to the gland")
+    if out["tc"]:
+        R.add(f"Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead "
+              f"to {to}", _comp(out["tc"]), c["M"].C["mon"], "MON6", "cassette",
+              why="the probe beyond its hole: JMTSS drawing")
+    R.add("Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck",
+          _comp(out["clip"]), c["M"].C["ss"], "H3", "cassette", why="strain relief where the bundle turns to " + to)
+    ML.LAST[c["state"] + ("/" + c["bed"] if c["bed"] else "")] = rep
 
 
 def _bed(R, c):
@@ -584,14 +635,16 @@ def _bed(R, c):
         R.swap("Overflow cup, T3", _piece("mk30", "MK-30").solid.translate(V(0, 0, floor)), "fab's cup (MK-30)")
         _standoffs(R, c, "Macor standoffs under the T3 well block", "mk24", "MK-24s")
         cx, cy = T3["c"]
-        _heaters(R, c, "Well-block heaters, 4 x", "KT-CP0013", (cx, cy, zb0 + 20), 25.0)
+        ex = _heaters(R, c, "Well-block heaters, 4 x", "KT-CP0013", (cx, cy, zb0 + 20), 25.0, routed=LEADS_ON)
+        _leads(R, c, ex)
         gz = hp_z0 + P["lead_groove"][1] / 2
         _heaters(R, c, "Plate heaters, 4 x", "KT-CP0013", None, 0, plate=(0.0, 0.0, gz, c["rod_bot"] + P["plug_l"]))
     else:
         R.swap("Well block, Ø40.00", _piece("mk03", "MK-03").solid.translate(V(0, 0, zb0)), "fab's block (MK-03)")
         R.swap("Overflow cup (MK-16)", _piece("mk16", "MK-16").solid.translate(V(0, 0, floor)), "fab's cup (MK-16)")
         _standoffs(R, c, "Macor standoffs under the well block", "mk03", "MK-03s")
-        _heaters(R, c, "Well-block heaters, 4 x", "KT-CP0013", (0, 0, zb0 + 20), 25.0)
+        ex = _heaters(R, c, "Well-block heaters, 4 x", "KT-CP0013", (0, 0, zb0 + 20), 25.0, routed=LEADS_ON)
+        _leads(R, c, ex)
         gz = hp_z0 + P["lead_groove"][1] / 2
         if bed == "d25":
             R.swap("Ø25 sleeve", _piece("mk29", "MK-29a").solid.translate(V(0, 0, zbed - 44.0)), "fab's sleeve (MK-29a)")

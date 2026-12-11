@@ -256,7 +256,9 @@ def bracket(o, u, v, kind="30-4302", series_nut=(30, 30)):
 # ---------------------------------------------------------------------------------------------------------------------
 # the front knee braces (#350): 80/20's 45 degree support, too short a brace for two 14014 pivots
 # ---------------------------------------------------------------------------------------------------------------------
-SUP45 = dict(C=160.0, seat=8.0, cb=17.0, hole=8.5, washer=(8.51, 16.0, 1.6), screw=16.0)
+# #363 child 8: the counterbores measured off 80/20's own model of the part (ef_support45.py): Ø19.05 (3/4 in.),
+# the seat 6.35 (1/4 in.) below the mitre face, a Ø8.33 (21/64 in.) hole; they were our estimate (Ø17, 8, 8.5)
+SUP45 = dict(C=160.0, seat=6.35, cb=19.05, hole=8.33, washer=(8.51, 16.0, 1.6), screw=16.0)
 SUP45["kf"] = (SUP45["C"] - 30.0) / math.sqrt(2)      # 91.92: the centreline's ends this far from the inside corner
 
 
@@ -283,8 +285,8 @@ def support_45(pa, na, sa, pb, nb, sb, up, series=(45, 30)):
     M8 x 16 SHCS (11-8516), two 8.51 mm washers (11-6042) and two 13025 slide-in T-nuts
     (https://8020.net/30-2565.html, read 2026-12-10). pa, pb: the centreline's ends on the two members' faces; na, nb:
     those faces' normals, out of the member into the support; sa, sb: each member's slot direction. Each end's screw
-    goes square into the member's slot from a counterbore in the support's outer face; the counterbore's depth is
-    ours (the seat 8 mm off the face, Ø17 for the washer). A 45-series face takes a 13049 for the kit's 13025.
+    goes square into the member's slot from a counterbore in the support's outer face: Ø19.05, its seat 6.35 off the
+    mitre face, a Ø8.33 hole (80/20's model, ef_support45.py). A 45-series face takes a 13049 for the kit's 13025.
     Returns (support, screws, washers, nuts)."""
     s = profile_between(30, pa, pb, up=up, miter=(na, nb))
     scr, was, nut = [], [], []
