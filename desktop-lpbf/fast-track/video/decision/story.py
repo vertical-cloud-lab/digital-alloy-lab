@@ -88,19 +88,22 @@ def slides():
         "It ends with six configurations side by side, and a recommendation.")
 
     lo, hi = F("pr266.cost")
+    ulo, uhi = F("pr266.cost_used")
+    wlo, whi = F("pr266.weeks")
     add("why", "intro",
-        f"The full machine costs {usd_range(lo, hi)} and takes months; the fast track aims for weeks",
+        f"The full machine costs {usd_range(lo, hi)} and prints {wlo:g} to {whi:g} weeks after its design freeze; "
+        "the fast track aims for weeks from today",
         "split",
         dict(path=ev("machine-pr266-full-machine.png"), ratio=0.50,
              facts=[dict(label="PR 266's full machine (the reference)", value=usd_range(lo, hi),
-                         note="parts list, low to high"),
-                    dict(value=f"{F('pr266.weeks')[0]:g}–{F('pr266.weeks')[1]:g} weeks",
-                         note=f"to an assembled machine with a used laser; {F('pr266.shop_h')} shop hours"),
-                    dict(value="12–15 weeks", note="for a new laser alone to arrive")]),
-        f"The reference is the full machine from pull request 266. Its parts list comes to {say_k(lo, hi)}. "
-        "A new laser alone takes 12 to 15 weeks to arrive, and with a used laser the shop work still takes about "
-        "ten weeks. The fast track is a smaller machine built from parts that ship in days, and what it buys "
-        "carries over to the full machine.")
+                         note=f"parts list, all new; {usd_range(ulo, uhi)} with used parts"),
+                    dict(value=f"{wlo:g}–{whi:g} weeks",
+                         note="from the design freeze to first prints: used laser to new laser"),
+                    dict(value=f"{F('pr266.shop_h')} shop hours", note="74 machined parts")]),
+        f"The reference is the full machine from pull request 266. Its parts list comes to {say_k(lo, hi)}, "
+        f"or {say_k(ulo, uhi)} with used parts. Its first prints come {wlo:g} to {whi:g} weeks after the design "
+        "is frozen, and the shop work is about 360 hours. The fast track is a smaller machine built from parts "
+        "that ship in days, and what it buys carries over to the full machine.")
 
     add("answer", "intro", "The short answer, before the evidence", "tiles", figs.answer_tiles(),
         figs.answer_narration())

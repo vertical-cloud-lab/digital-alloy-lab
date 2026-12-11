@@ -296,6 +296,49 @@ def stacked_bars(rows, series, xlim=None, ticks=None, tick_labels=None, left=0.2
     return _png(fig)
 
 
+def power_ladder(rows, marks=(), xlim=(0, 560), xlabel="", note=None, left=0.17):
+    """Where a laser's power falls on one line per alloy: too little power (lack of fusion), the usable window, the
+    margin kept below keyholing, and keyholing. One hue: the usable window in the accent, the margin in its light
+    step, the two failure zones in grays; every zone is named in ink under its bar.
+
+    rows: dicts with label, lo, hi (the usable window, W), keyhole (W), and sub (a gray line under the label).
+    marks: (x, text) vertical lines for the lasers' rated powers.
+    """
+    n = len(rows)
+    fig = _fig()
+    ax = fig.add_axes([left, 0.20, 0.97 - left, 0.60])
+    ax.set_xlim(*xlim)
+    ax.set_ylim(n - 0.45, -0.62)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="x")
+    ax.set_axisbelow(True)
+    px = 46
+    h = px * n * 1.07 / (ax.get_position().height * T.PIC_H)
+    gap = 2 * (xlim[1] - xlim[0]) / (ax.get_position().width * T.PIC_W)
+    for i, r in enumerate(rows):
+        zones = [(xlim[0], r["lo"], T.GRID, "too little: lack of fusion"),
+                 (r["lo"], r["hi"], T.ACCENT, f"usable: {r['lo']:.0f}–{r['hi']:.0f} W"),
+                 (r["hi"], r["keyhole"], T.BLUE_LIGHT, "margin"),
+                 (r["keyhole"], xlim[1], T.MUTED, "keyholing")]
+        for x0, x1, color, name in zones:
+            if x1 - x0 <= gap:
+                continue
+            ax.barh(i, x1 - x0 - gap, left=x0 + gap / 2, height=h, color=color, lw=0, zorder=2)
+            if (x1 - x0) / (xlim[1] - xlim[0]) > 0.11:
+                ax.text((x0 + x1) / 2, i + h / 2 + 0.06, _t(name), ha="center", va="top", fontsize=FS, color=T.INK,
+                        fontweight="semibold" if color == T.ACCENT else "regular")
+    ax.set_yticks(range(n))
+    ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=FS_BIG, color=T.INK, fontweight="semibold")
+    for x, text in marks:
+        ax.axvline(x, color=T.INK, lw=2.5, zorder=3)
+        ax.text(x, -0.66, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK, fontweight="semibold")
+    ax.set_xlabel(_t(xlabel), labelpad=12)
+    if note:
+        fig.text(LEFT, 0.025, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
+    return _png(fig)
+
+
 def grouped_bars(groups, series, values, ylabel="", fmt="{:,.0f}", colors=None, ylim=None, note=None, marks=()):
     """Columns for a few groups x two or three series (categorical slots in fixed order, a legend, a value on each cap
     only when there are at most 8 columns)."""

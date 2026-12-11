@@ -261,9 +261,32 @@ def _from_data():
 
 
 def _from_sims():
-    """The simulation run's configurations.csv, when its branch has been merged."""
+    """The simulation run's configurations.csv, when its branch has been merged.
+
+    PR 266's own numbers come from here: the simulation run read them from PR 266's branch
+    (origin/claude/issue-260-20261113-2332), which is newer than this checkout's copy of desktop-lpbf/bom.csv
+    (71 lines and $123,499-196,221 on the branch against 64 lines and $76,339-161,155 here; checked 2026-12-11).
+    """
     SC.clear()
     SC.update(_table(SIMS / "configurations.csv", "config_id"))
+    m = SC.get("PR266")
+    if not m:
+        return
+    p = F.put
+    src = "analysis/out/configurations/configurations.csv row PR266, from PR 266's branch: "
+    p("pr266.cost", (num(m["cost_low_usd"]), num(m["cost_high_usd"])), "computed",
+      src + "desktop-lpbf/bom.csv, 71 lines, all new (2026-12-09)")
+    p("pr266.cost_used", (90000, 152000), "computed",
+      "analysis/out/configurations/configurations_long.csv PR266 cost_used_parts, from PR 266's branch: "
+      "desktop-lpbf/cost-scenarios.md Short answer")
+    p("pr266.weeks", (num(m["first_coupons_weeks_low"]), num(m["first_coupons_weeks_high"])), "estimate",
+      src + "execution-plan.md §4.2, first prints counted from the design freeze (week 8-9 with a used laser, "
+            "13-14 with a new one)")
+    p("pr266.shop_h", round(num(m["shop_hours_expected_h"])), "computed",
+      src + "README.md status block (74 machined parts, 2026-12-09)")
+    p("pr266.laser_weeks", (10, 12), "listed", src + "README.md §3.2: a new IPG YLR-500 arrives 10-12 weeks "
+                                               "after the order")
+    p("o2.pr266", 100, "estimate", src + "README.md §4: under 100 ppm, ideally about 10")
 
 
 def inputs_md():

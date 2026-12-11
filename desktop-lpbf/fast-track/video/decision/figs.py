@@ -57,9 +57,10 @@ def machine_cost_args():
     for mid, key, label in MACHINES:
         lo, hi = F(f"{key}.cost")
         rows.append(dict(label=label, low=lo, high=hi, emph=(key == "t3"), text=usd_range(lo, hi)))
-    return dict(rows=rows, xlim=(0, 215000), ticks=[0, 50000, 100000, 150000],
-                tick_labels=["$0", "$50,000", "$100,000", "$150,000"], left=0.27,
-                note="Bought parts, stock, the monitoring set and shop time at $65/h, on today's parts list.")
+    return dict(rows=rows, xlim=(0, 262000), ticks=[0, 50000, 100000, 150000, 200000],
+                tick_labels=["$0", "$50,000", "$100,000", "$150,000", "$200,000"], left=0.27,
+                note="Fast track: bought parts, stock, the monitoring set and shop time at $65/h. "
+                     "PR 266: its parts list, all new.")
 
 
 def machine_cost_narration():
@@ -75,7 +76,7 @@ def machine_weeks_title():
 
 def machine_weeks_args():
     what = {"ft0": "first tracks", "ft1": "first coupons", "t3": "first bars", "ft1v": "first coupons",
-            "pr266": "assembled (used laser)"}
+            "pr266": "first prints"}
     rows = []
     for mid, key, label in MACHINES:
         lo, hi = F(f"{key}.weeks")
@@ -83,7 +84,8 @@ def machine_weeks_args():
                          text=f"{lo:g}–{hi:g} wk: {what[key]}"))
     return dict(rows=rows, xlabel="Weeks from the order", xlim=(0, 22), ticks=[0, 3, 6, 9, 12, 15],
                 tick_labels=["0", "3", "6", "9", "12", "15"], marks=[(3, "3 weeks")], left=0.27,
-                note="One machinist's time (5 to 8 shop hours a working day); approvals taken as 1 to 3 weeks.")
+                note="Fast track: one machinist's time, approvals taken as 1 to 3 weeks. "
+                     "PR 266: from its design freeze.")
 
 
 def machine_weeks_narration():
@@ -102,8 +104,8 @@ def machine_table():
         dict(label="FT-1, three-bar bed", cells=["112 × 51 mm plate", "3 tensile bars", o2]),
         dict(label="FT-1V, vacuum cube", cells=["Ø40 plate", "5 small cubes, to 15 mm",
                                                 (f"under {F('o2.cube')} ppm", "good")]),
-        dict(label="PR 266, full machine", cells=["Ø25, Ø50, Ø75 modules", "by module, to 40–71 mm",
-                                                  (f"{F('o2.pr266')[0]}–{F('o2.pr266')[1]} ppm", "good")]),
+        dict(label="PR 266, full machine", cells=["5 swappable modules", "by module, to 110 mm",
+                                                  (f"under {F('o2.pr266')} ppm", "good")]),
     ])
 
 
