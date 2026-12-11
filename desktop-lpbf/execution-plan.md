@@ -114,6 +114,52 @@ These are v1's own open items. The first three are purchases with no catalog par
    before ordering; §2 has stocked alternatives.
 9. **The laser for v1** (item 2): wait 12–15 weeks for the new IPG, or also buy a second used single-mode unit (§2).
 
+## 2. Long-lead items
+
+The lead times were read on 2026-12-11 between 02:27 and 02:55 UTC, from the vendors' and distributors' own pages. Every
+row, with its URL, read time and exact wording, is in
+[`lead-times-2026-12-11.csv`](analysis/out/execution/lead-times-2026-12-11.csv). A few pages wouldn't load for an
+automated read: eBay, Langer Engineering, Kele, Digi-Key search and McMaster's part pages. Where one of those mattered,
+the table says so and gives the lab's earlier read
+([`robot-build/lead-times.md`](robot-build/lead-times.md), 2026-11-25, or `cost/used-options.csv`, 2026-12-05).
+"Quote needed" means the page publishes no time. In the "Path?" column, **yes** means the item sets or can set the
+critical path (§4).
+
+### 2.1 The laser path
+
+| Line | Item: v1's pick | Published lead time (2026-12-11) | In stock? | Used or alternate (no PRC lasers, optics or control electronics) | Path? |
+|---|---|---|---|---|---|
+| L1 | Fiber laser: IPG YLR-500-U3-SM-AC | IPG publishes none. The lab's quote of 2026-11-18 says 10–12 weeks after the order, "unlikely to deliver much faster" ([quote](quotes/ipg-ylr-500-u3-sm-ac.md)) | no | **Used:** the YLR-400-SM-EOS in El Paso (eBay 287712672728), $2,099.99 with 30-day returns on 2026-12-05. Today eBay refused the read, but the seller's description still loads ("Most Orders Ship Same Day"). Item 2 gives this unit to FT-1. **New, non-PRC:** nLIGHT CFL-500-SM, TRUMPF TruFiber 50x P compact, Coherent and JK Lasers are all quote only. Langer Engineering's shop shows "Shipping: 2-3 Business Days" in a search snippet, but no single-mode 300–500 W model is confirmed there | **yes** |
+| L3 | Collimator: IPG's, fitted to the laser | comes with the laser | – | Agiltron FCHP (up to 1 kW CW, spliced on, not QBH): "Lead time ~ 5 weeks" | with L1 |
+| L4 | Shutter ≥ 500 W CW: Haas Laser Technologies SSHP-38-AU-HBC-DDD (gold blade into a water-cooled cone, "2KW+ max.", open and closed sensors) | quote needed ("Request a quotation and lead times") | no | nm Laser LST800 (300 W), Lasermet and Steinmeyer are request-for-quote. Thorlabs' in-stock SHBH1T has no CW rating | **yes** (unknown) |
+| L4 | Beam dump: Thorlabs LB2L | "Available: Today", $507.50 | yes | rated 500 W average: enough for a 400 W laser, no margin at 500 W | no |
+| L5 | Scan head: SCANLAB basiCube 20 | quote needed | no | **Used SCANLAB hurrySCAN 25** at NextDay Automation, a US dealer: the head alone, $1,200, "We have 1 in stock!", or with a Sill f = 163 mm lens, $1,500, "We have 2 in stock!". "All Non-Freight Items Ship the Same Day"; 30-day returns. **New:** Thorlabs QS20XY-Y1 + GPWR15 + 2 × CBLS3F, all "Available: Today" ($5,894 + $600 + $212; it takes an analog command and has no published CW rating). RAYLASE SUPERSCAN IV and Novanta LIGHTNING II are quote only | no, with the used head |
+| C1 | Scan card: SCANLAB RTC6 | quote needed | no | **Used RTC5 PCIe** from US sellers: $1,499.99 (Leander TX) on 2026-12-05, unreadable today. York Scientific: refurbished RTC5, "qty 4 ... in stock", price by quote (its title says PCI). Mesa 7I96S: "Availability: 14", $149 (a DIY route). Avoid cards shipped from China or Hong Kong (D8) | no, with a used RTC5 |
+| L6 | F-theta: Thorlabs FTH160-1064 + 2 × FTHW75-1064 | "In Stock Overseas": "Transfers between locations typically take 3-4 weeks" | not in the US | **In stock:** Excelitas LINOS 4401-301-000-21 (160 mm, 1064 nm) at Digi-Key, "In-Stock: 30", $846.44, a "Last Time Buy" item (last-time-buy date 12/23/2026). Edmund 16-769 (Jenoptik, 160 mm, M85 × 1), "6 In Stock", $5,150. Edmund 70-150 (Sill, 163 mm), "2 In Stock", $6,740, which also comes with the used hurrySCAN | no, with a stocked lens |
+| L7 | Window: Edmund 29-631 (Ø100 × 8) | – | **"1 In Stock"**, $635 | Edmund 29-608 (Ø100 × 5, YAG-BBAR), 5 in stock, $920 | no: buy it now |
+| A2 | Cover slides: Edmund 29-621 (Ø100), 6 | "Contact Us" on the US, UK and Canadian sites: quote needed | no | 29-608 as a stand-in, if the drawer's pocket takes 5 mm; 36-299 (the small ports' slides, 12): "20+ In Stock" | possibly |
+| T1 | Power meter: Gentec-EO UP55M-500W-H12-D0 + U-LINK | "CONTACT SALES": quote needed | no | Ophir FL600A-LP2-65 (5–600 W, fan-cooled): "4 Weeks", $3,302, with a Juno interface, "In Stock", $752 | needed at commissioning |
+| T2 | Photodiode and optics (optional in v1) | PDA36A2: "Lead Time", no date | DMSP1000, NB1-K14, BTC30, FESH1000 and FESH0950: "Available: Today" | – | no (optional) |
+| S5, S6, T3 | Viewing window LW1P1/M, eyewear LG1, grid target Edmund 57-983 | – | LW1P1/M and LG1: "Available: Today"; 57-983: "15 In Stock" | VRC2 card: "In Stock Overseas" (3–4 weeks) | no |
+| M6 | Layer camera: Raspberry Pi HQ (C/CS mount) | – | **out of stock** at Adafruit, PiShop.us and CanaKit | the M12-mount HQ (SC0870/SC1221) at PiShop.us: 817 on hand, $50, with an M12 lens; the BOM's lens is still to be matched to the mount | no |
+
+### 2.2 O₂ and gas handling
+
+| Line | Item: v1's pick | Published lead time (2026-12-11) | In stock? | Used or alternate | Path? |
+|---|---|---|---|---|---|
+| G6 | Trace O₂ analyzer: Ntron Microx | Instrumart: "Usually ships in 6-8 weeks", $2,091 | no | **Panametrics oxy.IQ** at Instrumart: "1 in stock", $4,578 (its lowest range is 0–100 ppm, not 0–10). AII GPR-1500: "Usually ships in 4-6 weeks". Drop the SST OXY-FLEX as the alternate: its range starts at 0.1 % | no, with the oxy.IQ |
+| G4 | Recirculation blower, gas-tight: **no part chosen** | AMETEK Rotron **MD101AE23M** (24 V DC, magnetic drive, "Hermetically designed seal-less", made in the USA) at Optimal Distribution: "Not in Stock, but Available for Order", "typically ship within 4-6 weeks", $4,860.92 | no | Rotron **SL2P2 (036000)**: "1 in Stock, Ready to Ship", $5,599.98. AMETEK makes hermetic SL models for gloveboxes, but nothing says this one is: ask before buying. Becker's gas-tight VARIAIR SV is 25 times too big. **The MD101 is about Ø250 × 381 mm, larger than the model's 200 × 180 × 230 mm envelope** | **yes** |
+| G2 | Vacuum pump: Edwards nXDS6i (A73501983) | Marshall Scientific: "Typically ships within Same Business Day", $5,977.85 | yes | Ideal Vacuum no longer sells the Agilent IDP-3 | no |
+| G7 | Relief valve: Accu-Glass PRV-K40 | "Non-Stocked Lead Time: 4 weeks", $460 | no | the same valve on a CF 2.75 in. flange (Accu-Glass 113150) at Ideal Vacuum: "Available Now 6", $1,063, plus a CF-to-KF adapter | no |
+| G7 | Gauges, valves, fittings: McMaster, Vacuum Research 902377 Pirani, KF hardware | McMaster: "98% of items ship from stock, and most orders arrive same or next day" (its part pages wouldn't load) | mostly | Ideal Vacuum: XGC-321 KF-25 Pirani "Available Now 173"; KF-25 bellows hoses in stock | no |
+| G9 | Dew-point sensor: Vaisala DMT143 | Selectum: "2 Weeks Factory Lead Time", made to order | no | Shaw AcuDew-M-ZD at Instrumart: "2 in stock", $2,024.62. PhyMetrix PLMa: "Usually ships in 1-2 weeks" | no |
+| G3, G5, G8, S8, P1 | Regulator 78595A5, filter 5169K72 + 9179K14, seals, Class D 6435T23, glovebox 4083N14 | McMaster's policy (above); part pages wouldn't load | presumably | glovebox: Cleatech 2100-2, "Ready to Ship within 25 days" | no |
+| G3 | Argon, UHP (5.0) cylinders | no Utah supplier publishes a delivery time: quote needed | – | Airgas (Salt Lake City, Ogden), Rocky Mountain Air Solutions (Orem, Salt Lake City, Ogden) | no |
+| S7 | Room O₂ monitor: Macurco OX-6; personal monitor | Next Security Corp: "12 in stock, ready to be shipped", $537.96 | yes | Honeywell BW Clip BWC2-X: PK Safety "Ships next business day", $110 | no |
+| – | Powder, v1: AlSi10Mg, 20–63 µm | Carpenter PowderRange AlSi10Mg "F 20-63 µm", 5 kg, at the UPM Advanced Solutions shop: "Ships within one week" (ordering needs an account) | yes | Höganäs, Elementum 3D and Equispheres: quote needed. Valimet sells aluminum powders | no |
+
+*§2.3 (motion, controls, safety and electrical) and §2.4 (what sets the path) are being filled in.*
+
 ## 3. Machining
 
 ### 3.1 Five work packages for parallel shops
@@ -230,3 +276,126 @@ In order of the risk they carry to the schedule:
    welding, and the posts' tube is closed inside.
 9. **The zero-point posts, plates and B3's arms:** their interface to the SPC-HT pin is drawn from an assumed size (§1.3
    item 6).
+
+## 4. Schedule
+
+Week 0 is the design freeze: the drawings go to the shops and every purchase is ordered. Two cases follow, one at the
+shops' standard lead times and one paying for speed. Both assume the items in §1.3 are closed before week 0 and the
+long-lead orders placed in the weeks before it.
+
+**What the durations rest on.** Purchases use §2's published times. The rest are my estimates, marked "est.":
+- **Utah job shops** publish no lead times (§3.2), so their times are estimates until they quote.
+- **Assembly and commissioning** times are estimates too. [`robot-build/lead-times.md`](robot-build/lead-times.md) gives
+  "about a week" for assembly and the leak check.
+- **At BYU, a purchase over $3,500 needs a PO.** BYU's Capstone office says "Allow ten days to two weeks PLUS shipping
+  time" for one ([capstone.byu.edu](https://capstone.byu.edu/purchase-orders), read 2026-11-25). A company buying
+  on a card skips that.
+- **Holidays:** a freeze in mid-December puts weeks 1–3 over Christmas and New Year. Many shops close for part of
+  that (est.), so expect a week to slip unless the shops confirm otherwise.
+
+### 4.1 Before the freeze (weeks −2 to 0)
+
+- **Order now, before the freeze.** None of these depends on the drawings:
+  - the laser (L1), the shutter (L4) and the blower (G4), whose times are long or unknown;
+  - the in-stock items that could sell out: the one 29-631 window, the LINOS lens on its last-time buy, the used
+    hurrySCAN and RTC5, and the oxy.IQ.
+- **Close §1.3's items:**
+  - the blower and the gas module's layout for it (the MD101 is larger than the model's envelope);
+  - the lid's drawer slot;
+  - the L reservoir's drawings and the SPC-HT pins;
+  - the stocked replacement for S2;
+  - the power-supply decision.
+- **Send every package's drawings to two or three shops** for a design-for-manufacture review and a quote (§3.3), and
+  fold the answers in.
+- **Start the approvals (§5):**
+  - the laser safety officer's review of the classification and the alignment SOP;
+  - the fire marshal or fire department on the powder and argon;
+  - the electrical safety office on whether the machine needs a field evaluation, so that one can be booked now if it
+    does.
+
+### 4.2 Case 1: the shops' standard lead times
+
+| Week | Shops and deliveries | Integration and commissioning | Approvals |
+|---|---|---|---|
+| 0 | freeze; drawings out (A, B, C1, D to Utah shops; C2 to an online service; E to OSH Cut or SendCutSend) | order everything | LSO and fire review under way |
+| 1–2 | C2 online ("3-7 business days" at Xometry) and E's sheet (about 3 business days at OSH Cut) arrive; stocked purchases arrive | wire PB1, the control drawer and the safety controller (2–3 weeks, est.) | SOPs drafted |
+| 2–5 | A, B, C1, D at Utah shops (3–5 weeks, est.); E's weldments TIG'd (1 week, est.); B3's body by wire EDM; passivation and anodize | bench tests: PLC I/O, servo moves, heaters on the bench | |
+| 5–6 | last packages in; the blower arrives (MD101, 4–6 weeks) and is helium leak tested | mechanical assembly; pump-down and rate-of-rise test; gas loop down to ppm O₂ | |
+| 6–8 | – | dry commissioning: recoating and dosing powder, the heated plate at 200 °C, every interlock tested with the laser off | safety walk-through; the LSO's Class 1 review of the guard |
+| 8–12 | **waiting for the new laser** | – | – |
+| 12–13 | the IPG laser arrives (10–12 weeks after the order, plus freight; est. 1 week) | laser in; alignment under a temporary laser controlled area; power and scan-field calibration (1 week, est.) | the LSO signs off the alignment SOP and the machine's class |
+| 13–14 | – | **first single tracks, then cubes, then three bars** (2.9 h a build) | |
+
+- **First prints:** about **week 13–14** with a new IPG laser. At BYU, add the PO's 10–14 days if the laser's order waits
+  for the freeze: about week 15–16, which matches `robot-build/lead-times.md`'s 12.9–16.0 weeks.
+- **With a used single-mode laser instead,** the shops and the blower set the date: first prints in about **week 8–9**.
+
+### 4.3 Case 2: paying for speed
+
+What it buys:
+- rush and overtime at the Utah shops;
+- the online services' fastest tiers ("Milled parts as fast as 1 business day" at Xometry, "Ships within 24 hours" at
+  SendCutSend, "as quick as 1 business day" at OSH Cut);
+- in-stock alternates for every slow purchase (§2);
+- a used laser for v1, tested inside its return window, alongside the new IPG on order (§4.4).
+
+| Week | Shops and deliveries | Integration and commissioning | Approvals |
+|---|---|---|---|
+| 0 | freeze; drawings out with expedite; rush shipping on every order | – | LSO, fire and electrical reviews under way since week −2 |
+| 1 | C2 and E's sheet arrive (1–4 days); the used laser, hurrySCAN, RTC5, lens, oxy.IQ, pump and electrical parts arrive | wire PB1, the drawer and the safety controller with two people (est. 1.5 weeks); bench-test the used laser into the dump with the power meter, inside its 30-day return window | temporary laser controlled area approved for the bench test |
+| 1–2.5 | A and B at Utah shops on rush (1.5–2.5 weeks, est.); C1 and D (1–1.5 weeks, est.); E's weldments | bench tests | |
+| 3 | last packages in | assembly; leak test; motion, recoating, heaters, interlocks | the LSO's Class 1 review |
+| 4 | – | dry commissioning done; laser, shutter and scan head in place; alignment and calibration | sign-off |
+| **5–7** | **the blower** (MD101: 4–6 weeks, plus the leak test) | gas loop down to ppm O₂ | – |
+| 6–8 | – | **first tracks, cubes and bars** | |
+
+- **First prints:** about **week 6–8**, set by the blower.
+- **They move to about week 4–5 if the blower is taken off the path.** There are two ways:
+  - AMETEK confirms that the in-stock SL2P2 (036000) is a hermetic build, so it arrives in week 1;
+  - v1 runs once-through for its first builds (§1.3; its site costs are in §5).
+
+  Either way the shutter has to be in hand by week 4, and it has no published lead time.
+
+### 4.4 The critical path, and the risks to it
+
+**The path:**
+- **New laser only:** the laser, at 10–12 weeks after the order. Nothing else comes close.
+- **With a used laser:**
+  - at standard lead times, the chamber package (A) and the blower;
+  - expedited, the blower, then the shutter.
+
+**The risks, roughly in order:**
+
+1. **A used single-mode laser for v1 isn't confirmed.** The one known listing (El Paso, YLR-400-SM-EOS) went to FT-1 in
+   item 2, and eBay couldn't be read today. Money isn't the constraint, so:
+   - order the new IPG now for the long term;
+   - look in a browser for a second used single-mode YLR-300/400/500, or decide to lend FT-1's laser to v1 for its
+     commissioning.
+
+   An EOS-variant unit needs its control interface (analog power, TTL gate, interlock), cooling and fiber end
+   confirmed before it is counted on.
+2. **The gas-tight blower:**
+   - **Chosen part:** none yet.
+   - **Best fit:** it ships in 4–6 weeks and doesn't fit the model's envelope.
+   - **The in-stock one:** not confirmed hermetic.
+   - **No published leak rate** for either, so each needs a helium leak test on arrival.
+3. **The shutter:**
+   - **Published time:** none for a ≥ 500 W CW shutter.
+   - **Fallback, if it is late:** the LSO decides whether first light may rely on the laser's own hard-wired interlock
+     and the guard lock while the shutter is on order. Don't plan on that.
+4. **Package A at an outside shop:**
+   - **The frame:** a 5-1/2 in. block cut on a 4th axis, with Ra 0.8 µm seal lands, and the CAM has to be redone.
+   - **The lid:** its drawer slot can't be cut as drawn.
+   - **What protects the date:** a design-for-manufacture review before the freeze, and two shops quoting.
+5. **B3's bore:** no Utah EDM shop states a tolerance. A bore out of tolerance means a second block, a week or two
+   (est.).
+6. **Approvals:**
+   - **The LSO:** has to classify a self-built machine as Class 1. This can't start until the guard and interlocks
+     exist.
+   - **An electrical field evaluation:** if one is required (§5), it could be the longest item that nobody can buy their
+     way out of.
+7. **The holidays:** a freeze in mid-December loses about a week (est.).
+8. **Small parts that sold out:**
+   - the C/CS HQ camera (out of stock today);
+   - the Ø100 cover slides ("Contact Us");
+   - the last-time-buy LINOS lens.
