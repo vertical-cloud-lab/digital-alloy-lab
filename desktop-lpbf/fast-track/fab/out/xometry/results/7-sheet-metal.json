@@ -1,0 +1,1486 @@
+{
+ "batch": "7-sheet-metal",
+ "started_utc": "2026-12-11T17:19:54Z",
+ "parts": {
+  "MK-08a.step": {
+   "part": "MK-08a.step",
+   "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+   "drawing_reads": {},
+   "start": "$172.24 | $248.67 | Save 31% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "set": [
+    "process: Sheet Metal (already)",
+    "material: Stainless Steel 304, 2B/HRAP Finish",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$183.78 | $265.34 | Save 31% | Arrives by Mon, Jan 4 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 32,
+   "earlier": {
+    "part": "MK-08a.step",
+    "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+    "drawing_reads": {},
+    "start": "$172.24 | $248.67 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "set": [
+     "process: Sheet Metal (already)",
+     "threads: 0",
+     "notes"
+    ],
+    "end": "$172.24 | $248.67 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "drawing_reads_after": {
+     "Finish": "matches",
+     "Threads and Tapped Holes": "matches",
+     "Inserts": "matches"
+    },
+    "seconds": 27
+   }
+  },
+  "MK-08b.step": {
+   "part": "MK-08b.step",
+   "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+   "drawing_reads": {},
+   "start": "$164.24 | $235.82 | Save 30% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "set": [
+    "process: Sheet Metal (already)",
+    "material: Stainless Steel 304, 2B/HRAP Finish",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$174.08 | $249.95 | Save 30% | Arrives by Mon, Jan 4 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 36,
+   "earlier": {
+    "part": "MK-08b.step",
+    "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+    "drawing_reads": {
+     "Finish": "matches",
+     "Threads and Tapped Holes": "matches",
+     "Inserts": "matches"
+    },
+    "start": "$164.24 | $235.82 | Save 30% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "set": [
+     "process: Sheet Metal (already)",
+     "threads: 0",
+     "notes"
+    ],
+    "end": "$164.24 | $235.82 | Save 30% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "drawing_reads_after": {
+     "Finish": "matches",
+     "Threads and Tapped Holes": "matches",
+     "Inserts": "matches"
+    },
+    "seconds": 27
+   }
+  },
+  "MK-12.step": {
+   "part": "MK-12.step",
+   "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+   "drawing_reads": {},
+   "start": "$170.08 | $247.34 | Save 31% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "set": [
+    "process: Sheet Metal (already)",
+    "material: Stainless Steel 304, 2B/HRAP Finish",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$183.04 | $266.18 | Save 31% | Arrives by Mon, Jan 4 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 47,
+   "earlier": {
+    "part": "MK-12.step",
+    "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+    "drawing_reads": {
+     "Finish": "matches",
+     "Threads and Tapped Holes": "matches",
+     "Inserts": "matches"
+    },
+    "start": "$170.08 | $247.34 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "set": [
+     "process: Sheet Metal (already)",
+     "threads: 0",
+     "notes"
+    ],
+    "end": "$170.08 | $247.34 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "drawing_reads_after": {
+     "Finish": "matches",
+     "Threads and Tapped Holes": "matches",
+     "Inserts": "matches"
+    },
+    "seconds": 31
+   }
+  },
+  "MK-12b.step": {
+   "part": "MK-12b.step",
+   "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+   "drawing_reads": {},
+   "start": "$168.77 | $246.97 | Save 32% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "set": [
+    "process: Sheet Metal (already)",
+    "material: Stainless Steel 304, 2B/HRAP Finish",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$180.74 | $264.48 | Save 32% | Arrives by Mon, Jan 4 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 39,
+   "earlier": {
+    "part": "MK-12b.step",
+    "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+    "drawing_reads": {},
+    "start": "$168.77 | $246.97 | Save 32% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "set": [
+     "process: Sheet Metal (already)",
+     "threads: 0",
+     "notes"
+    ],
+    "end": "$168.77 | $246.97 | Save 32% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "drawing_reads_after": {
+     "Finish": "matches",
+     "Threads and Tapped Holes": "matches",
+     "Inserts": "matches"
+    },
+    "seconds": 26
+   }
+  },
+  "MK-17b.step": {
+   "part": "MK-17b.step",
+   "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+   "drawing_reads": {},
+   "start": "$168.21 | $242.43 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "set": [
+    "process: Sheet Metal (already)",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$168.21 | $242.43 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "shows 2",
+    "Inserts": "matches"
+   },
+   "seconds": 26
+  },
+  "MK-18b.step": {
+   "part": "MK-18b.step",
+   "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+   "drawing_reads": {
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "start": "$186.02 | $93.01 ea. | $279.12 | Save 33% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Config",
+   "set": [
+    "process: Sheet Metal (already)",
+    "material: Aluminum 6061-T6",
+    "finish: Black Anodize (already)",
+    "threads: 0",
+    "notes",
+    "qty: 1"
+   ],
+   "end": "$167.76 | $242.39 | Save 31% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 38,
+   "earlier": {
+    "part": "MK-18b.step",
+    "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+    "drawing_reads": {},
+    "start": "$158.44 | $229.15 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "set": [
+     "process: Sheet Metal (was CNC)",
+     "finish: Black Anodize",
+     "threads: 0",
+     "notes"
+    ],
+    "end": "$175.58 | $253.69 | Save 31% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+    "drawing_reads_after": {},
+    "seconds": 48
+   }
+  },
+  "MK-28a.step": {
+   "part": "MK-28a.step",
+   "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+   "drawing_reads": {},
+   "start": "$172.94 | $250.73 | Save 31% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "set": [
+    "process: Sheet Metal (already)",
+    "material: Stainless Steel 304, 2B/HRAP Finish",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$185.71 | $269.24 | Save 31% | Arrives by Mon, Jan 4 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 35,
+   "earlier": {
+    "part": "MK-28a.step",
+    "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+    "drawing_reads": {
+     "Finish": "matches",
+     "Threads and Tapped Holes": "matches",
+     "Inserts": "matches"
+    },
+    "start": "$172.94 | $250.73 | Save 31% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+    "set": [
+     "process: Sheet Metal (already)",
+     "threads: 0",
+     "notes"
+    ],
+    "end": "$172.94 | $250.73 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "drawing_reads_after": {
+     "Finish": "matches",
+     "Threads and Tapped Holes": "matches",
+     "Inserts": "matches"
+    },
+    "seconds": 28
+   }
+  },
+  "MK-28b.step": {
+   "part": "MK-28b.step",
+   "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+   "drawing_reads": {
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "start": "$161.81 | $231.97 | Save 30% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "set": [
+    "process: Sheet Metal (already)",
+    "material: Stainless Steel 304, 2B/HRAP Finish",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$171.64 | $246.06 | Save 30% | Arrives by Mon, Jan 4 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 34,
+   "earlier": {
+    "part": "MK-28b.step",
+    "dfm": "DFM Check | 15/15 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed | Forming Tool Warning | Passed | Large Flat Sheet Part | Passed | Large Formed Sheet Part | Passed | Sheet Material | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Bending operations not supported | Passed | Material Thickness | Passed | Small Part | Passed",
+    "drawing_reads": {},
+    "start": "$161.81 | $231.97 | Save 30% | Arrives by Wed, Jan 6 | Least Expensive | Get Volume Discounts | Save Configuration to co",
+    "set": [
+     "process: Sheet Metal (already)",
+     "threads: 0",
+     "notes"
+    ],
+    "end": "$161.81 | $231.97 | Save 30% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+    "drawing_reads_after": {
+     "Finish": "matches",
+     "Threads and Tapped Holes": "matches",
+     "Inserts": "matches"
+    },
+    "seconds": 27
+   }
+  }
+ },
+ "quote": "Q55-1810-0809",
+ "upload_s": 116,
+ "drawings": {
+  "MK-08a.step": "paired by name (13 s after upload)",
+  "MK-12.step": "paired by name (13 s after upload)",
+  "MK-12b.step": "paired by name (13 s after upload)",
+  "MK-18b.step": "paired by name (13 s after upload)",
+  "MK-28b.step": "paired by name (13 s after upload)",
+  "MK-08b.step": "paired by name (45 s after upload)",
+  "MK-28a.step": "paired by name (45 s after upload)",
+  "MK-17b.step": "paired by name (78 s after upload)"
+ },
+ "drawings_s": 194,
+ "configured_s": 434,
+ "qty1": {
+  "MK-18b.step": {
+   "part": "MK-18b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Aluminum 6061-T6",
+    "Measurement": "80.00 mm × 80.00 mm × 3.17 mm, 20116.82 mm³ ｜ 3.150 in × 3.150 in × 0.125 in, 1.228 in³",
+    "Finish": "Black Anodize",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 167.76,
+     "total": 167.76,
+     "list": 242.39
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 247.68,
+     "total": 247.68,
+     "list": 346.72
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 308.46,
+     "total": 308.46,
+     "list": 436.62
+    }
+   },
+   "qty": 1
+  },
+  "MK-28b.step": {
+   "part": "MK-28b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "93.98 mm × 60.16 mm × 14.79 mm, 4958.62 mm³ ｜ 3.700 in × 2.369 in × 0.582 in, 0.303 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 171.64,
+     "total": 171.64,
+     "list": 246.06
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 256.18,
+     "total": 256.18,
+     "list": 354.92
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 337.92,
+     "total": 337.92,
+     "list": 471.44
+    }
+   },
+   "qty": 1
+  },
+  "MK-08a.step": {
+   "part": "MK-08a.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "49.16 mm × 34.09 mm × 20.00 mm, 2307.52 mm³ ｜ 1.935 in × 1.342 in × 0.787 in, 0.141 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 183.78,
+     "total": 183.78,
+     "list": 265.34
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 302.24,
+     "total": 302.24,
+     "list": 422.1
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 401.71,
+     "total": 401.71,
+     "list": 562.58
+    }
+   },
+   "qty": 1
+  },
+  "MK-12.step": {
+   "part": "MK-12.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "216.80 mm × 61.00 mm × 29.91 mm, 13933.20 mm³ ｜ 8.535 in × 2.402 in × 1.178 in, 0.850 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 183.04,
+     "total": 183.04,
+     "list": 266.18
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 282.91,
+     "total": 282.91,
+     "list": 397.2
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 420.55,
+     "total": 420.55,
+     "list": 595.83
+    }
+   },
+   "qty": 1
+  },
+  "MK-12b.step": {
+   "part": "MK-12b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "166.00 mm × 61.00 mm × 29.91 mm, 10751.42 mm³ ｜ 6.535 in × 2.402 in × 1.178 in, 0.656 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 180.74,
+     "total": 180.74,
+     "list": 264.48
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 279.54,
+     "total": 279.54,
+     "list": 394.76
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 415.36,
+     "total": 415.36,
+     "list": 590.46
+    }
+   },
+   "qty": 1
+  },
+  "MK-17b.step": {
+   "part": "MK-17b.step",
+   "drawing": "MK-17b.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Aluminum 5052-H32",
+    "Measurement": "60.00 mm × 40.00 mm × 34.00 mm, 6847.32 mm³ ｜ 2.362 in × 1.575 in × 1.339 in, 0.418 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 168.21,
+     "total": 168.21,
+     "list": 242.43
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 248.06,
+     "total": 248.06,
+     "list": 346.03
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 366.11,
+     "total": 366.11,
+     "list": 509.3
+    }
+   },
+   "qty": 1
+  },
+  "MK-28a.step": {
+   "part": "MK-28a.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "94.00 mm × 60.16 mm × 30.00 mm, 8129.15 mm³ ｜ 3.701 in × 2.369 in × 1.181 in, 0.496 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 185.71,
+     "total": 185.71,
+     "list": 269.24
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 300.59,
+     "total": 300.59,
+     "list": 420.82
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 399.27,
+     "total": 399.27,
+     "list": 564.55
+    }
+   },
+   "qty": 1
+  },
+  "MK-08b.step": {
+   "part": "MK-08b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "49.16 mm × 34.09 mm × 9.03 mm, 1658.30 mm³ ｜ 1.935 in × 1.342 in × 0.355 in, 0.101 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 174.08,
+     "total": 174.08,
+     "list": 249.95
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 269.44,
+     "total": 269.44,
+     "list": 374.36
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 356.35,
+     "total": 356.35,
+     "list": 497.42
+    }
+   },
+   "qty": 1
+  }
+ },
+ "qty1_text": "Dashboard / Quotes / Q55-1810-0809\nQ55-1810-0809\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n8 Parts Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-18b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-18b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 80.00 mm × 80.00 mm × 3.17 mm, 20116.82 mm³ ｜ 3.150 in × 3.150 in × 0.125 in, 1.228 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.125 in\nFinish: Black Anodize\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nCertificates and Supplier Qualifications: Finishing Certification\nNotes: Per attached drawing MK-18b: 6061-T6 sheet 1/8 in., 80 x 80, 4 countersunk holes; black anodize. 2 alike.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$175.58 ea.\n$175.58\n$253.69 (Save $78.11)\nStandard\nArrives by Dec 31\n$276.00 ea.\n$276.00\n$386.37 (Save $110.37)\nFastest\nArrives by Dec 22\n$370.06 ea.\n$370.06\n$522.01 (Save $151.95)\n2\nMK-28b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-28b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 93.98 mm × 60.16 mm × 14.79 mm, 4958.62 mm³ ｜ 3.700 in × 2.369 in × 0.582 in, 0.303 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.031102 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-28b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$161.81 ea.\n$161.81\n$231.97 (Save $70.16)\nStandard\nArrives by Dec 31\n$226.72 ea.\n$226.72\n$314.10 (Save $87.38)\nFastest\nArrives by Dec 22\n$297.24 ea.\n$297.24\n$414.69 (Save $117.45)\n3\nMK-08a.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-08a.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 49.16 mm × 34.09 mm × 20.00 mm, 2307.52 mm³ ｜ 1.935 in × 1.342 in × 0.787 in, 0.141 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.031102 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$172.24 ea.\n$172.24\n$248.67 (Save $76.43)\nStandard\nArrives by Dec 31\n$264.31 ea.\n$264.31\n$369.12 (Save $104.81)\nFastest\nArrives by Dec 22\n$349.26 ea.\n$349.26\n$489.13 (Save $139.87)\n4\nMK-12.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-12.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 216.80 mm × 61.00 mm × 29.91 mm, 13933.20 mm³ ｜ 8.535 in × 2.402 in × 1.178 in, 0.850 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.036 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-12: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$170.08 ea.\n$170.08\n$247.34 (Save $77.26)\nStandard\nArrives by Dec 31\n$251.20 ea.\n$251.20\n$352.68 (Save $101.48)\nFastest\nArrives by Dec 22\n$370.96 ea.\n$370.96\n$525.58 (Save $154.62)\n5\nMK-12b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-12b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 166.00 mm × 61.00 mm × 29.91 mm, 10751.42 mm³ ｜ 6.535 in × 2.402 in × 1.178 in, 0.656 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.036 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-12b: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$168.77 ea.\n$168.77\n$246.97 (Save $78.20)\nStandard\nArrives by Dec 31\n$248.11 ea.\n$248.11\n$350.37 (Save $102.26)\nFastest\nArrives by Dec 22\n$366.13 ea.\n$366.13\n$520.48 (Save $154.35)\n6\nMK-17b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-17b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMatches your drawing\nMeasurement: 60.00 mm × 40.00 mm × 34.00 mm, 6847.32 mm³ ｜ 2.362 in × 1.575 in × 1.339 in, 0.418 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.08 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-17b: Bent 5052-H32 sheet 0.080 in., 2 bends.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$168.21 ea.\n$168.21\n$242.43 (Save $74.22)\nStandard\nArrives by Dec 31\n$248.06 ea.\n$248.06\n$346.03 (Save $97.97)\nFastest\nArrives by Dec 22\n$366.11 ea.\n$366.11\n$509.30 (Save $143.19)\n7\nMK-28a.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-28a.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 94.00 mm × 60.16 mm × 30.00 mm, 8129.15 mm³ ｜ 3.701 in × 2.369 in × 1.181 in, 0.496 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.031102 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-28a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$172.94 ea.\n$172.94\n$250.73 (Save $77.79)\nStandard\nArrives by Dec 31\n$263.92 ea.\n$263.92\n$369.48 (Save $105.56)\nFastest\nArrives by Dec 22\n$348.67 ea.\n$348.67\n$493.00 (Save $144.33)\n8\nMK-08b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-08b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 49.16 mm × 34.09 mm × 9.03 mm, 1658.30 mm³ ｜ 1.935 in × 1.342 in × 0.355 in, 0.101 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.031102 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$164.24 ea.\n$164.24\n$235.82 (Save $71.58)\nStandard\nArrives by Dec 31\n$236.77 ea.\n$236.77\n$328.97 (Save $92.20)\nFastest\nArrives by Dec 22\n$311.18 ea.\n$311.18\n$434.38 (Save $123.20)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder within the next 11 hours, 31 minutes (11:59PM ET) to arrive by Jan 6.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nTariffs\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "qty_ft1": {
+  "MK-18b.step": {
+   "part": "MK-18b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Aluminum 6061-T6",
+    "Measurement": "80.00 mm × 80.00 mm × 3.17 mm, 20116.82 mm³ ｜ 3.150 in × 3.150 in × 0.125 in, 1.228 in³",
+    "Finish": "Black Anodize",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 88.71,
+     "total": 177.42,
+     "list": 266.22
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 136.19,
+     "total": 272.38,
+     "list": 394.92
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 170.18,
+     "total": 340.36,
+     "list": 499.44
+    }
+   },
+   "qty": 2
+  },
+  "MK-28b.step": {
+   "part": "MK-28b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "93.98 mm × 60.16 mm × 14.79 mm, 4958.62 mm³ ｜ 3.700 in × 2.369 in × 0.582 in, 0.303 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 171.64,
+     "total": 171.64,
+     "list": 246.06
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 256.18,
+     "total": 256.18,
+     "list": 354.92
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 337.92,
+     "total": 337.92,
+     "list": 471.44
+    }
+   },
+   "qty": 1
+  },
+  "MK-08a.step": {
+   "part": "MK-08a.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "49.16 mm × 34.09 mm × 20.00 mm, 2307.52 mm³ ｜ 1.935 in × 1.342 in × 0.787 in, 0.141 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 183.78,
+     "total": 183.78,
+     "list": 265.34
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 302.24,
+     "total": 302.24,
+     "list": 422.1
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 401.71,
+     "total": 401.71,
+     "list": 562.58
+    }
+   },
+   "qty": 1
+  },
+  "MK-12.step": {
+   "part": "MK-12.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "216.80 mm × 61.00 mm × 29.91 mm, 13933.20 mm³ ｜ 8.535 in × 2.402 in × 1.178 in, 0.850 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 183.04,
+     "total": 183.04,
+     "list": 266.18
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 282.91,
+     "total": 282.91,
+     "list": 397.2
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 420.55,
+     "total": 420.55,
+     "list": 595.83
+    }
+   },
+   "qty": 1
+  },
+  "MK-12b.step": {
+   "part": "MK-12b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "166.00 mm × 61.00 mm × 29.91 mm, 10751.42 mm³ ｜ 6.535 in × 2.402 in × 1.178 in, 0.656 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 180.74,
+     "total": 180.74,
+     "list": 264.48
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 279.54,
+     "total": 279.54,
+     "list": 394.76
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 415.36,
+     "total": 415.36,
+     "list": 590.46
+    }
+   },
+   "qty": 1
+  },
+  "MK-17b.step": {
+   "part": "MK-17b.step",
+   "drawing": "MK-17b.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Aluminum 5052-H32",
+    "Measurement": "60.00 mm × 40.00 mm × 34.00 mm, 6847.32 mm³ ｜ 2.362 in × 1.575 in × 1.339 in, 0.418 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 168.21,
+     "total": 168.21,
+     "list": 242.43
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 248.06,
+     "total": 248.06,
+     "list": 346.03
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 366.11,
+     "total": 366.11,
+     "list": 509.3
+    }
+   },
+   "qty": 1
+  },
+  "MK-28a.step": {
+   "part": "MK-28a.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "94.00 mm × 60.16 mm × 30.00 mm, 8129.15 mm³ ｜ 3.701 in × 2.369 in × 1.181 in, 0.496 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 185.71,
+     "total": 185.71,
+     "list": 269.24
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 300.59,
+     "total": 300.59,
+     "list": 420.82
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 399.27,
+     "total": 399.27,
+     "list": 564.55
+    }
+   },
+   "qty": 1
+  },
+  "MK-08b.step": {
+   "part": "MK-08b.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "Sheet Metal",
+    "Material": "Stainless Steel 304, 2B/HRAP Finish",
+    "Measurement": "49.16 mm × 34.09 mm × 9.03 mm, 1658.30 mm³ ｜ 1.935 in × 1.342 in × 0.355 in, 0.101 in³",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 6",
+     "each": 174.08,
+     "total": 174.08,
+     "list": 249.95
+    },
+    "Standard": {
+     "arrives": "Dec 31",
+     "each": 269.44,
+     "total": 269.44,
+     "list": 374.36
+    },
+    "Fastest": {
+     "arrives": "Dec 23",
+     "each": 356.35,
+     "total": 356.35,
+     "list": 497.42
+    }
+   },
+   "qty": 1
+  }
+ },
+ "qty_ft1_text": "Dashboard / Quotes / Q55-1810-0809\nQ55-1810-0809\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n8 Parts Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-18b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-18b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 80.00 mm × 80.00 mm × 3.17 mm, 20116.82 mm³ ｜ 3.150 in × 3.150 in × 0.125 in, 1.228 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.125 in\nFinish: Black Anodize\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nCertificates and Supplier Qualifications: Finishing Certification\nNotes: Per attached drawing MK-18b: 6061-T6 sheet 1/8 in., 80 x 80, 4 countersunk holes; black anodize. 2 alike.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$93.01 ea.\n$186.02\n$279.12 (Save $93.10)\nStandard\nArrives by Dec 31\n$151.80 ea.\n$303.60\n$440.18 (Save $136.58)\nFastest\nArrives by Dec 22\n$204.32 ea.\n$408.64\n$597.39 (Save $188.75)\n2\nMK-28b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-28b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 93.98 mm × 60.16 mm × 14.79 mm, 4958.62 mm³ ｜ 3.700 in × 2.369 in × 0.582 in, 0.303 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.031102 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-28b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$161.81 ea.\n$161.81\n$231.97 (Save $70.16)\nStandard\nArrives by Dec 31\n$226.72 ea.\n$226.72\n$314.10 (Save $87.38)\nFastest\nArrives by Dec 22\n$297.24 ea.\n$297.24\n$414.69 (Save $117.45)\n3\nMK-08a.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-08a.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 49.16 mm × 34.09 mm × 20.00 mm, 2307.52 mm³ ｜ 1.935 in × 1.342 in × 0.787 in, 0.141 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.031102 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$172.24 ea.\n$172.24\n$248.67 (Save $76.43)\nStandard\nArrives by Dec 31\n$264.31 ea.\n$264.31\n$369.12 (Save $104.81)\nFastest\nArrives by Dec 22\n$349.26 ea.\n$349.26\n$489.13 (Save $139.87)\n4\nMK-12.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-12.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 216.80 mm × 61.00 mm × 29.91 mm, 13933.20 mm³ ｜ 8.535 in × 2.402 in × 1.178 in, 0.850 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.036 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-12: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$170.08 ea.\n$170.08\n$247.34 (Save $77.26)\nStandard\nArrives by Dec 31\n$251.20 ea.\n$251.20\n$352.68 (Save $101.48)\nFastest\nArrives by Dec 22\n$370.96 ea.\n$370.96\n$525.58 (Save $154.62)\n5\nMK-12b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-12b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 166.00 mm × 61.00 mm × 29.91 mm, 10751.42 mm³ ｜ 6.535 in × 2.402 in × 1.178 in, 0.656 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.036 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-12b: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$168.77 ea.\n$168.77\n$246.97 (Save $78.20)\nStandard\nArrives by Dec 31\n$248.11 ea.\n$248.11\n$350.37 (Save $102.26)\nFastest\nArrives by Dec 22\n$366.13 ea.\n$366.13\n$520.48 (Save $154.35)\n6\nMK-17b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-17b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMatches your drawing\nMeasurement: 60.00 mm × 40.00 mm × 34.00 mm, 6847.32 mm³ ｜ 2.362 in × 1.575 in × 1.339 in, 0.418 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.08 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-17b: Bent 5052-H32 sheet 0.080 in., 2 bends.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$168.21 ea.\n$168.21\n$242.43 (Save $74.22)\nStandard\nArrives by Dec 31\n$248.06 ea.\n$248.06\n$346.03 (Save $97.97)\nFastest\nArrives by Dec 22\n$366.11 ea.\n$366.11\n$509.30 (Save $143.19)\n7\nMK-28a.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-28a.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 94.00 mm × 60.16 mm × 30.00 mm, 8129.15 mm³ ｜ 3.701 in × 2.369 in × 1.181 in, 0.496 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.031102 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-28a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$172.94 ea.\n$172.94\n$250.73 (Save $77.79)\nStandard\nArrives by Dec 31\n$263.92 ea.\n$263.92\n$369.48 (Save $105.56)\nFastest\nArrives by Dec 22\n$348.67 ea.\n$348.67\n$493.00 (Save $144.33)\n8\nMK-08b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-08b.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Metal\nMaterial: Aluminum 5052-H32\nMeasurement: 49.16 mm × 34.09 mm × 9.03 mm, 1658.30 mm³ ｜ 1.935 in × 1.342 in × 0.355 in, 0.101 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.031102 in\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nWelding: Specify the total number of weld requirements.: 0\nInspection: Standard Inspection\nNotes: Per attached drawing MK-08b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg.\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 6\n$164.24 ea.\n$164.24\n$235.82 (Save $71.58)\nStandard\nArrives by Dec 31\n$236.77 ea.\n$236.77\n$328.97 (Save $92.20)\nFastest\nArrives by Dec 22\n$311.18 ea.\n$311.18\n$434.38 (Save $123.20)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder within the next 11 hours, 31 minutes (11:59PM ET) to arrive by Jan 6.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nTariffs\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "total_s": 466,
+ "finished_utc": "2026-12-11T17:27:40Z",
+ "reread_utc": "2026-12-11T17:34:22Z",
+ "own": {
+  "quote": "Q55-1810-0809",
+  "read_utc": "2026-12-11T17:39:07Z",
+  "lead_time_days": 13,
+  "transit_days": 4,
+  "delivery": [
+   "By Wednesday, Jan. 06"
+  ],
+  "parts": {
+   "MK-18b.step": {
+    "qty": 2,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 7,
+      "price": 340.36,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 10,
+      "price": 272.38,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 13,
+      "price": 177.42,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 16,
+      "price": 240.08,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 10,
+      "price": 272.38,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 177.42,
+      "each": 88.71,
+      "lead_days": 13,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 272.38,
+      "each": 136.19,
+      "lead_days": 10,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 340.36,
+      "each": 170.18,
+      "lead_days": 7,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-28b.step": {
+    "qty": 1,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 5,
+      "price": 337.92,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 256.18,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 171.64,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 213.54,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 256.18,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 171.64,
+      "each": 171.64,
+      "lead_days": 13,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 256.18,
+      "each": 256.18,
+      "lead_days": 10,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 337.92,
+      "each": 337.92,
+      "lead_days": 7,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-08a.step": {
+    "qty": 1,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 5,
+      "price": 401.71,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 302.24,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 183.78,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 250.35,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 302.24,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 183.78,
+      "each": 183.78,
+      "lead_days": 13,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 302.24,
+      "each": 302.24,
+      "lead_days": 10,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 401.71,
+      "each": 401.71,
+      "lead_days": 7,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-12.step": {
+    "qty": 1,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 4,
+      "price": 420.55,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 282.91,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 183.04,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 235.03,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 282.91,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 183.04,
+      "each": 183.04,
+      "lead_days": 13,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 282.91,
+      "each": 282.91,
+      "lead_days": 10,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 420.55,
+      "each": 420.55,
+      "lead_days": 7,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-12b.step": {
+    "qty": 1,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 4,
+      "price": 415.36,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 279.54,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 180.74,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 232.29,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 279.54,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 180.74,
+      "each": 180.74,
+      "lead_days": 13,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 279.54,
+      "each": 279.54,
+      "lead_days": 10,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 415.36,
+      "each": 415.36,
+      "lead_days": 7,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-17b.step": {
+    "qty": 1,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 4,
+      "price": 366.11,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 248.06,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 10,
+      "price": 168.21,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 207.0,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 248.06,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 168.21,
+      "each": 168.21,
+      "lead_days": 13,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 248.06,
+      "each": 248.06,
+      "lead_days": 10,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 366.11,
+      "each": 366.11,
+      "lead_days": 7,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-28a.step": {
+    "qty": 1,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 5,
+      "price": 399.27,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 300.59,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 185.71,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 249.11,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 300.59,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 185.71,
+      "each": 185.71,
+      "lead_days": 13,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 300.59,
+      "each": 300.59,
+      "lead_days": 10,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 399.27,
+      "each": 399.27,
+      "lead_days": 7,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-08b.step": {
+    "qty": 1,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 5,
+      "price": 356.35,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 269.44,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 174.08,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 224.09,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 269.44,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 174.08,
+      "each": 174.08,
+      "lead_days": 13,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 269.44,
+      "each": 269.44,
+      "lead_days": 10,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 356.35,
+      "each": 356.35,
+      "lead_days": 7,
+      "made": "us-domestic"
+     }
+    }
+   }
+  }
+ }
+}

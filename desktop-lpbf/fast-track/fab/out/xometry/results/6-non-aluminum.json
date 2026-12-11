@@ -65,7 +65,7 @@
   },
   "MK-27d.step": {
    "part": "MK-27d.step",
-   "dfm": "DFM Check | 10/10 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Possibly Sheet Metal Forming | Passed | Large Flat Sheet Part | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Small Part | Passed",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
    "drawing_reads": {},
    "start": "$45.06 | $72.96 | Save 38% | Arrives by Tue, Dec 22 | Standard | Get Volume Discounts | Save Configuration to compare sp",
    "set": [
@@ -90,7 +90,8 @@
     "end": "$45.06 | $72.96 | Save 38% | Arrives by Mon, Dec 21 | Standard | Get Volume Discounts | Save Configuration to compare sp",
     "drawing_reads_after": {},
     "seconds": 36
-   }
+   },
+   "dfm_first_process": "DFM Check | 10/10 | Confined Hollow | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Possibly Sheet Metal Forming | Passed | Large Flat Sheet Part | Passed | Process Check | Passed | Non-Sheet Features Detected | Passed | Small Part | Passed"
   }
  },
  "quote": "Q40-5948-6033",
@@ -471,5 +472,134 @@
  "qty_ft1_text": "Dashboard / Quotes / Q40-5948-6033\nQ40-5948-6033\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n4 Parts Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-27b.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: PEEK\nMatches your drawing\nMeasurement: 135.00 mm × 28.00 mm × 2.00 mm, 7337.81 mm³ ｜ 5.315 in × 1.102 in × 0.079 in, 0.448 in³\nPreferred Subprocess: No Preference\nColor: Beige\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.010″ (±0.25mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-27b: Unfilled PEEK, 2.0 mm sheet (thickness 2.00 +-0.05 as bought, not machined); outline and 4 x M2 clearance holes. Material PEEK, unfilled, 2.0 mm extruded sheet. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 4\n$179.81 ea.\n$179.81\n$270.14 (Save $90.33)\nStandard\nArrives by Dec 22\n$349.75 ea.\n$349.75\n$608.83 (Save $259.08)\nFastest\nArrives by Dec 17\n$615.35 ea.\n$615.35\n$1,025.59 (Save $410.24)\n2\nMK-03s.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 12.70 mm × 7.94 mm × 7.94 mm, 513.13 mm³ ｜ 0.500 in × 0.313 in × 0.313 in, 0.031 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.001″ (±0.03mm), Locations with tightest tolerance: 1\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-03s: Machinable glass-ceramic (Macor) standoffs, 4 alike: length 12.70 +-0.02, all four within 0.01; drilled 3.4 through. Material Macor (from H4's 5/16 in. rod). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 4\n$45.76 ea.\n$183.04\n$301.62 (Save $118.58)\nStandard\nArrives by Dec 22\n$80.58 ea.\n$322.31\n$561.05 (Save $238.74)\nFastest\nArrives by Dec 17\n$117.56 ea.\n$470.24\n$783.71 (Save $313.47)\n3\nMK-24s.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 12.70 mm × 7.94 mm × 7.94 mm, 513.13 mm³ ｜ 0.500 in × 0.313 in × 0.313 in, 0.031 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.001″ (±0.03mm), Locations with tightest tolerance: 1\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-24s: Machinable glass-ceramic (Macor) standoffs, 4 alike: length 12.70 +-0.02, all four within 0.01; drilled 3.4 through. Material Macor (from H4's 5/16 in. rod). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 4\n$45.76 ea.\n$183.04\n$301.62 (Save $118.58)\nStandard\nArrives by Dec 22\n$80.58 ea.\n$322.31\n$561.05 (Save $238.74)\nFastest\nArrives by Dec 17\n$117.56 ea.\n$470.24\n$783.71 (Save $313.47)\n4\nMK-27d.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: Sheet Cutting\nMaterial: Aluminum 5052-H32\nMatches your drawing\nMeasurement: 135.00 mm × 20.00 mm × 2.00 mm, 5381.90 mm³ ｜ 5.315 in × 0.787 in × 0.079 in, 0.328 in³\nSheet Stock Note: May be made from the closest metric gauge if ordered internationally.\nSheet Stock Thickness: 0.08 in\nFinish: Standard\nMatches your drawing\nSheet Cutting De-tab and Deburr: Separated with Tabs, Burrs, Scratches, and Discoloration Removed\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nInspection: Standard Inspection\nNotes: Per attached drawing MK-27d: Unfilled PEEK, 2.0 mm sheet (thickness 2.00 +-0.05 as bought, not machined); outline and 2 x M2 clearance holes. Material PEEK, unfilled, 2.0 mm extruded sheet. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 4\n$31.52 ea.\n$31.52\n$52.54 (Save $21.02)\nStandard\nArrives by Dec 22\n$45.06 ea.\n$45.06\n$72.96 (Save $27.90)\nFastest\nArrives by Dec 17\n$62.96 ea.\n$62.96\n$104.94 (Save $41.98)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder within the next 12 hours, 2 minutes (11:59PM ET) to arrive by Dec 22.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
  "total_s": 287,
  "finished_utc": "2026-12-11T16:57:01Z",
- "reread_utc": "2026-12-11T17:09:48Z"
+ "reread_utc": "2026-12-11T17:09:48Z",
+ "own": {
+  "quote": "Q40-5948-6033",
+  "read_utc": "2026-12-11T17:38:58Z",
+  "lead_time_days": 5,
+  "transit_days": 2,
+  "delivery": [
+   "Tuesday, Dec. 22"
+  ],
+  "parts": {
+   "MK-27b.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 3,
+      "price": 615.35,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 5,
+      "price": 349.75,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 8,
+      "price": 179.81,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 8,
+      "price": 284.66,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 5,
+      "price": 388.61,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 179.81,
+      "each": 179.81,
+      "lead_days": 8,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 349.75,
+      "each": 349.75,
+      "lead_days": 5,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 615.35,
+      "each": 615.35,
+      "lead_days": 3,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-27d.step": {
+    "qty": 1,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 3,
+      "price": 431.83,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 5,
+      "price": 257.75,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 8,
+      "price": 161.66,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 8,
+      "price": 214.58,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 5,
+      "price": 286.39,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 161.66,
+      "each": 161.66,
+      "lead_days": 8,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 257.75,
+      "each": 257.75,
+      "lead_days": 5,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 431.83,
+      "each": 431.83,
+      "lead_days": 3,
+      "made": "us-domestic"
+     }
+    }
+   }
+  }
+ }
 }

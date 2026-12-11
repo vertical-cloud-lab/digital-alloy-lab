@@ -523,7 +523,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-08a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
@@ -547,7 +547,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-08b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
@@ -931,7 +931,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-12: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2."
  },
@@ -955,7 +955,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-12b: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2."
  },
@@ -1171,7 +1171,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": "black",
-  "set_material": null,
+  "set_material": "Aluminum 6061-T6",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-18b: 6061-T6 sheet 1/8 in., 80 x 80, 4 countersunk holes; black anodize. 2 alike."
  },
@@ -1531,7 +1531,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-28a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
@@ -1555,7 +1555,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-28b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },

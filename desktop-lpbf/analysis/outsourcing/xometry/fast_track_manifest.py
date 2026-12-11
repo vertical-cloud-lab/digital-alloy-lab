@@ -164,6 +164,8 @@ ROUGH_N = {"MK-02g": 2, "MK-03": 2}
 # Xometry's own names, where its guess from the drawing isn't the material (6061 is read right by itself).
 # Macor is searched for so the quote records what Xometry offers instead (it is not among its CNC materials).
 SET_MATERIAL = {"304": "Stainless Steel 304/304L", "PEEK": "PEEK", "Macor": "Macor"}
+# Sheet Metal starts every part in 5052-H32 and takes the gauge from the model (no thickness control).
+SHEET_MATERIAL = {"304": "Stainless Steel 304, 2B", "6061": "Aluminum 6061-T6"}
 # Xometry files the tube pieces under Laser Tube Cutting (A513 DOM steel, or extruded 6061) on upload; they are
 # lathe and mill work, so their process is set back to CNC.
 TUBE = {"MK-06a", "MK-06b", "MK-06c", "MK-06d", "MK-10a", "MK-10b",
@@ -278,8 +280,8 @@ def build() -> list[dict]:
                      f"desktop-lpbf/fast-track/fab/drawings/MK-22b.pdf at PR 364's {PR364}"),
             tight=tight, tight_n=n, rough_uin=rough, rough_n=(ROUGH_N.get(pid, 1) if rough else None),
             threads=threads, finish=finish,
-            set_material=next((v for k, v in SET_MATERIAL.items() if p["material"].startswith(k) and pid not in SHEET),
-                              None),
+            set_material=(next((v for k, v in SHEET_MATERIAL.items() if p["material"].startswith(k)), None) if pid in SHEET
+                          else next((v for k, v in SET_MATERIAL.items() if p["material"].startswith(k)), None)),
             set_process="Sheet Metal" if pid in SHEET else "CNC" if pid in TUBE else None,
             notes=f"Per attached drawing {pid}: {note} Material {p['material']}. Elsewhere ISO 2768-m; as machined "
                   f"Ra 3.2 um unless stated." if pid not in SHEET else f"Per attached drawing {pid}: {note}",
