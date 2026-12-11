@@ -633,7 +633,9 @@ def notes_text(cases, res):
     if gm is not None or gfl is not None:
         W.append("- **PR 364's gusset fix** (two gussets cut back to clear the input stack) changes the first natural frequency by "
                  + " and ".join(t for t in ((f"{gm:+.2f} Hz on the machined mount" if gm is not None else ""), (f"{gfl:+.2f} Hz on the flat one" if gfl is not None else "")) if t)
-                 + " against three full triangular gussets" + (": it costs nothing measurable." if max(abs(x_) for x_ in (gm, gfl) if x_ is not None) < 1 else "."))
+                 + " against three full triangular gussets" + (": it costs nothing measurable." if max(abs(x_) for x_ in (gm, gfl) if x_ is not None) < 1 else ".")
+                 + (f" With no gussets at all the machined mount gives {v('FT-1-machined', 'gantry_f1_no_gussets'):.1f} Hz, so for the first mode the "
+                    "gussets add mass, not stiffness (stresses in the mount were not checked here)." if v("FT-1-machined", "gantry_f1_no_gussets") else ""))
     if f_mid and f_soft:
         W.append(f"- **Bolted joints decide whether the frame passes the 60 Hz floor:** on the frame as drawn the first natural frequency runs from {f_soft:.1f} Hz "
                  f"(soft joints) through {f_mid:.1f} Hz (middle)" + (f" to {f_rig:.1f} Hz (rigid joints)" if f_rig else "")
@@ -997,8 +999,8 @@ def plots():
                             rect=(0.0, 0.03, 1.0, 1.0)))
     # 7. the gusset fix
     gv = [(lab_, val.get((c_, "gantry_f1")), val.get((c_, "lens_sag_gravity")), col) for lab_, c_, col in
-          (("machined,\nthree full gussets", "FT-1-machined-fullgussets", st.C["sky"]), ("machined,\ngusset fix", "FT-1-machined", st.C["blue"]),
-           ("flat-cut,\nthree full gussets", "FT-1-flat-fullgussets", st.C["yellow"]), ("flat-cut,\ngusset fix", "FT-1-flat", st.C["orange"]))]
+          (("machined,\nfull gussets", "FT-1-machined-fullgussets", st.C["sky"]), ("machined,\ngusset fix", "FT-1-machined", st.C["blue"]),
+           ("flat-cut,\nfull gussets", "FT-1-flat-fullgussets", st.C["yellow"]), ("flat-cut,\ngusset fix", "FT-1-flat", st.C["orange"]))]
     gv = [g_ for g_ in gv if g_[1] is not None]
     nog = val.get(("FT-1-machined", "gantry_f1_no_gussets"))
     if len(gv) >= 3:
@@ -1009,7 +1011,7 @@ def plots():
             a1.text(i, g_[1] + 0.6, f"{g_[1]:.1f}", ha="center", va="bottom", fontsize=st.LABEL - 2)
         if nog:
             a1.axhline(nog, color=st.C["red"], ls=":", lw=3)
-            a1.text(-0.4, nog + 0.6, f"no gussets at all: {nog:.1f} Hz", color=st.C["red"], fontsize=st.NOTE, ha="left", va="bottom")
+            a1.text(-0.4, nog + 5.5, f"dotted: no gussets at all, {nog:.1f} Hz", color=st.C["red"], fontsize=st.NOTE, ha="left", va="bottom")
         a1.set_xticks(list(xs)); a1.set_xticklabels([g_[0] for g_ in gv], fontsize=st.NOTE)
         a1.set_ylabel("First natural frequency (Hz)"); a1.set_ylim(0, 66); a1.grid(axis="x", visible=False)
         sv = [g_ for g_ in gv if g_[2] is not None]

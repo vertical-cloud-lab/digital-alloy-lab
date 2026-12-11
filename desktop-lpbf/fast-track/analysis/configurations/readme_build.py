@@ -105,11 +105,14 @@ def machines_tables(R):
     t2 = table(M, [
         ("Machine", ident, "l"),
         ("Heater power to hold 200 °C, W", c("thermal_heater_held_200C_W"), "r"),
-        ("Warm-up, min", c("thermal_warmup_min"), "r"),
+        ("Warm-up, min", c("thermal_warmup_min", 1), "r"),
         ("Plate drift over the reference build, no dwell, K (30 % / 60 % absorbed)",
          lambda r: pair(r, "thermal_plate_drift_no_dwell_A0.3_K", "thermal_plate_drift_no_dwell_A0.6_K", 1), "r"),
         ("Gas sheet over the bed, m/s", c("gas_sheet_speed_mean_m_s", 2), "r"),
         ("Peak shear at the powder, Pa", c("gas_bed_shear_max_Pa", 3), "r"),
+        ("Peak shear, % of the lift range's top", c("gas_peak_shear_over_band_top_pct"), "r"),
+        ("AlSi10Mg spatter back on the build area, % (gas on / still argon)",
+         lambda r: pair(r, "gas_spatter_alsi10mg_back_on_build_pct", "gas_spatter_alsi10mg_back_on_build_still_pct", 1), "r"),
         ("Fume caught at the outlet, %", c("gas_fume_caught_pct"), "r"),
         ("First mode, bolted joints, Hz", c("struct_f1_bolted_Hz", 1), "r"),
         ("Spot shift under gravity, µm", c("struct_spot_shift_gravity_um", 1), "r"),
@@ -205,27 +208,44 @@ def lasers_tables(R):
 AREA_NAME = {"thermal": "Thermal (finite elements)", "struct": "Structure (CalculiX)", "gas": "Gas (OpenFOAM)"}
 
 
+HEADLINE = ("f1_Hz", "lens_sag", "spot_gravity", "heater_power_total", "warmup", "warm_up", "drift", "plate_rise",
+            "top_center", "sheet_speed_3mm_mean", "bed_shear_max", "fume_caught", "spatter_back_on_build_area")
+
+
 def convergence_table():
-    out, n = [], 0
+    """The headline quantity of every checked case; each area's convergence.csv has every quantity and the notes."""
+    out, n, total = [], 0, 0
     for area in ("struct", "thermal", "gas"):
         rows = read_csv(OUT / area / "convergence.csv")
+        total += len(rows)
+        last = None
         for r in rows:
+            if not any(k in r.get("metric", "") for k in HEADLINE):
+                continue
             n += 1
             ch = fnum(r.get("change_pct", ""))
+            hs = [num(r.get(k, ""), 2).rstrip("0").rstrip(".") if fnum(r.get(k, "")) is not None else DASH
+                  for k in ("coarse_h_mm", "fine_h_mm")]
+            case = r.get("case", "")
             out.append("| " + " | ".join([
-                AREA_NAME[area] if not out or out[-1].split(" | ")[0].strip("| ") != AREA_NAME[area] else "",
-                r.get("case", ""), r.get("metric", ""),
-                f"{num(r.get('coarse_h_mm', ''), 2).rstrip('0').rstrip('.')} → {num(r.get('fine_h_mm', ''), 2).rstrip('0').rstrip('.')}",
+                AREA_NAME[area] if last is None else "",
+                case if case != last else "",
+                r.get("metric", "").replace("_", " "),
+                f"{hs[0]} → {hs[1]}",
                 f"{num(r.get('coarse_nodes', ''))} → {num(r.get('fine_nodes', ''))}",
                 f"{sig(r.get('coarse', ''))} → {sig(r.get('fine', ''))}",
-                DASH if ch is None else f"{ch:+.1f} %",
-                r.get("note", "") or "",
+                DASH if ch is None else ("0.0 %" if abs(ch) < 0.05 else f"{ch:+.1f} %"),
+                (r.get("note", "") or "").split(";")[0].strip(),
             ]) + " |")
+            last = case
     if not n:
         return "_No convergence check has finished yet._"
     head = ["| Area | Case | Quantity | Mesh size, mm | Nodes or cells | Value | Change | Note |",
             "|---|---|---|---:|---:|---:|---:|---|"]
-    return "\n".join(head + out)
+    tail = (f"\n\n{n} of the {total} checked quantities are shown. The rest, with the full notes, are in "
+            "[`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) "
+            "and [`gas/convergence.csv`](gas/convergence.csv).")
+    return "\n".join(head + out) + tail
 
 
 def sig(v, n=4):
@@ -248,6 +268,21 @@ PLOT_NOTE = {
     "powder-deposit-evenness.png": "how even the hopper's deposit is along the stroke",
     "powder-layer-quality-by-spreader.png": "layer packing and coverage by spreader",
     "powder-load-and-dose-by-bed.png": "smallest powder load and dose per stroke for each bed",
+    "thermal-heater-power-by-bed.png": "heater power to hold 200 °C against the heaters' rating, for each bed",
+    "thermal-plate-rise-vs-laser-heat.png": "how hot the plate runs against the laser heat it absorbs, for each bed",
+    "thermal-t3-build-time-by-laser.png": "three-bar build time by laser, with and without the dwell that holds the plate within 10 K",
+    "thermal-window-focus-shift.png": "focus shift from window heating against laser power, for the box, the cube and the three-bar bed",
+    "struct-f1-machined-vs-flat.png": "first natural frequency with the machined and the flat-cut head mount",
+    "struct-f1-joint-range.png": "first natural frequency over the range of bolted-joint stiffness",
+    "struct-f1-vs-head-load.png": "first natural frequency against the mass each laser adds at the head",
+    "struct-gusset-fix.png": "what PR 364's gusset fix changes on the head mount",
+    "struct-spot-shift-vs-fiber-pull.png": "spot shift at the bed against the pull of the fiber",
+    "struct-convergence.png": "mesh check of the first natural frequency",
+    "gas-bed-shear-vs-pickup.png": "gas shear on the powder for each bed against the band where powder starts to lift",
+    "gas-mesh-check-sheet-speed.png": "gas speed over the bed on each mesh",
+    "gas-spatter-alsi10mg-d40.png": "where AlSi10Mg spatter lands on the Ø40 bed, by droplet size, with the gas off and on",
+    "gas-spatter-316l-d40.png": "where 316L spatter lands on the Ø40 bed, by droplet size, with the gas off and on",
+    "gas-spatter-alsi10mg-t3.png": "where AlSi10Mg spatter lands on the three-bar bed, by droplet size, with the gas off and on",
 }
 
 

@@ -24,6 +24,7 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | `FT-1-flat` | g3, bolted (middle), feet fixed | 48.6 / 69.3 / 129.1 | 10.5 | 24 | 9.9 | 0.445 / 0.707 |
 | `FT-1-flat` | g4b, bolted, stiff brace ends, thick foot plates | 61.9 / 71.0 / 130.8 | 7.8 | 18 | 4.8 | 0.288 / 0.394 |
 | `FT-1-flat-fullgussets` | g3, bolted (middle), feet fixed | 48.5 / 69.0 / 129.0 | 10.6 | 25 | 10.1 | 0.445 / 0.707 |
+| `FT-1-flat-fullgussets` | g4b, bolted, stiff brace ends, thick foot plates | 61.7 / 70.7 / 130.7 | 7.9 | 18 | 4.9 | 0.288 / 0.394 |
 
 ### g3 as drawn (`FT-1-machined`): the joint-stiffness range, 12 mm mesh
 
@@ -59,6 +60,18 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | g4b bolted thick plates | across x | 1.85 | 3.69 | 7.38 |
 | g4b bolted thick plates | across y | 2.01 | 4.01 | 8.03 |
 
+### T-nut-slot joints inside the flat mount (split model)
+
+| Model | Per T-nut-slot joint | Modes 1 / 2 / 3, Hz | Lens sag, µm | Lens tilt, µrad | Spot shift under gravity, µm |
+|---|---|---|---:|---:|---:|
+| g3 bolted (middle), flat MK-09 split | rigid | 49.6 / 71.2 / 130.6 | 9.4 | 20 | 7.9 |
+| g3 bolted (middle), flat MK-09 split | 100 kN m/rad, 100 kN/mm | 49.6 / 71.2 / 130.6 | 9.4 | 20 | 8.0 |
+| g3 bolted (middle), flat MK-09 split | 10 kN m/rad, 50 kN/mm | 49.6 / 71.2 / 130.6 | 9.5 | 20 | 8.0 |
+| g3 bolted (middle), flat MK-09 split | 3 kN m/rad, 20 kN/mm | 49.6 / 71.2 / 130.6 | 9.5 | 20 | 8.0 |
+| g3 bolted (middle), flat MK-09 split | 1 kN m/rad, 10 kN/mm | 49.6 / 71.2 / 130.6 | 9.5 | 20 | 8.0 |
+| g4b bolted, thick plates, flat MK-09 split | rigid | 62.9 / 73.1 / 133.1 | 7.0 | 15 | 4.7 |
+| g4b bolted, thick plates, flat MK-09 split | 10 kN m/rad, 50 kN/mm | 62.9 / 73.1 / 133.1 | 7.0 | 16 | 4.7 |
+
 ### Mesh convergence (g3 as drawn)
 
 | Case | Element size, mm | Nodes | Modes 1 / 2 / 3, Hz | Lens sag, µm | Spot shift under gravity, µm | ccx time modal / static, s |
@@ -93,7 +106,7 @@ Part of the configuration comparison of PR 294 (2026-12-11). Scripts: [`struct_c
 | gantry_f1 | 48.76 | from repo |
 | gantry_f1_g4b | 61.61 | from repo |
 
-Written 2026-12-11 20:35 UTC; 33 cases; model commit bd13fb26.
+Written 2026-12-11 20:58 UTC; 43 cases; model commit bd13fb26.
 
 
 ## How the numbers are made
@@ -104,7 +117,7 @@ Written 2026-12-11 20:35 UTC; 33 cases; model commit bd13fb26.
 - **Jobs on each mesh:** a modal job (6 modes) and a static job with unit forces and moments on the head body (its 6 x 6 compliance at the center of mass) and one gravity step (frame weight plus the head). Any load on the head is then a product with that matrix: a fiber's pull at the collimator boot's end (z 572 mm, the collimator's axis is vertical) and the weight of a mass at the collimator's center (z 488 mm). The spot shift is the horizontal motion of the focus 297 mm under the lens, because the collimator rides on the head and the whole beam path moves with it.
 - **Mount options:** `asdrawn` (machined MK-09 with the fix), `fullgussets` (three full triangles, MK-09 before PR 364), `nogussets` (a bound), `flat` (flat/README.md's stock thicknesses: flange plate and top flange 1/2 in., gussets 3/8 in., far-side plate 3/8 in., brackets from bought 1-1/2 x 1 x 3/16 in. angle, the plate's outer face 0.7 mm further -x), and `split` (the flat mount's pieces meshed apart and joined at the T-nut slots by springs of their own class).
 - **Frames:** g3 as drawn, and g4b (g3 plus a low front diagonal and a back portal diagonal, struct.md's recommendation).
-- **Solver:** CalculiX 2.21, SPOOLES, one core. 33 cases finished; meshes of 9, 12, 16 mm.
+- **Solver:** CalculiX 2.21, SPOOLES, one core. 43 cases finished; meshes of 9, 12, 16 mm.
 
 ## Configurations
 
@@ -153,7 +166,7 @@ The mode-1 frequency of a laser row is read between the modal runs at 0, 0.5, 1 
 The 9 mm mesh finds a joint the coarser meshes do not: knee brace 5 / head mount, far side (support plate and brackets) (3 and 3 nodes). On the finer surface mesh, a few nodes of that front knee brace fall within ft_joints' contact tolerance of the far-side plate, and ft_joints then ties them with a full bracket spring set. That extra tie stiffens the frame, so this series mixes mesh refinement with a change of model. A second series (`CFG_JMIN=10`) leaves touches of fewer than 10 nodes a side out, so it shows the mesh effect alone. Whether the brace and the plate actually touch or nearly touch is worth a look in the CAD.
 
 
-Cases run on one mesh only (h 12 mm), so with no convergence row of their own (30): `cur_g3_asdrawn_h12_mid_mc0.5`, `cur_g3_asdrawn_h12_mid_mc1`, `cur_g3_asdrawn_h12_mid_mc2`, `cur_g3_asdrawn_h12_mid_mv`, `cur_g3_asdrawn_h12_mid_mv+c0.5`, `cur_g3_asdrawn_h12_mid_mv+c1`, `cur_g3_asdrawn_h12_mid_mv+c2`, `cur_g3_asdrawn_h12_mid_plate`, `cur_g3_asdrawn_h12_mid_thick`, `cur_g3_asdrawn_h12_rigid`, `cur_g3_asdrawn_h12_soft`, `cur_g3_asdrawn_h12_stiffend`, `cur_g3_asdrawn_h9_mid_jmin10`, `cur_g3_flat-fullgussets_h12_mid`, `cur_g3_flat_h12_mid`, `cur_g3_flat_h12_soft`, `cur_g3_flat_h12_stiffend`, `cur_g3_fullgussets_h12_mid`, `cur_g4b_asdrawn_h12_br`, `cur_g4b_asdrawn_h12_br_plate`, `cur_g4b_asdrawn_h12_br_thick`, `cur_g4b_asdrawn_h12_br_thick_mc0.5`, `cur_g4b_asdrawn_h12_br_thick_mc1`, `cur_g4b_asdrawn_h12_br_thick_mc2`, `cur_g4b_asdrawn_h12_br_thick_mv`, `cur_g4b_asdrawn_h12_br_thick_mv+c0.5`, `cur_g4b_asdrawn_h12_br_thick_mv+c1`, `cur_g4b_asdrawn_h12_br_thick_mv+c2`, `cur_g4b_flat_h12_br_thick`, `cur_g4b_fullgussets_h12_br_thick`.
+Cases run on one mesh only (h 12 mm), so with no convergence row of their own (40): `cur_g3_asdrawn_h12_mid_mc0.5`, `cur_g3_asdrawn_h12_mid_mc1`, `cur_g3_asdrawn_h12_mid_mc2`, `cur_g3_asdrawn_h12_mid_mv`, `cur_g3_asdrawn_h12_mid_mv+c0.5`, `cur_g3_asdrawn_h12_mid_mv+c1`, `cur_g3_asdrawn_h12_mid_mv+c2`, `cur_g3_asdrawn_h12_mid_plate`, `cur_g3_asdrawn_h12_mid_thick`, `cur_g3_asdrawn_h12_rigid`, `cur_g3_asdrawn_h12_soft`, `cur_g3_asdrawn_h12_stiffend`, `cur_g3_asdrawn_h9_mid_jmin10`, `cur_g3_flat-fullgussets_h12_mid`, `cur_g3_flat-split_h12_mid_tnut1e6`, `cur_g3_flat-split_h12_mid_tnut1e7`, `cur_g3_flat-split_h12_mid_tnut1e8`, `cur_g3_flat-split_h12_mid_tnut3e6`, `cur_g3_flat-split_h12_mid_tnutrigid`, `cur_g3_flat_h12_mid`, `cur_g3_flat_h12_rigid`, `cur_g3_flat_h12_soft`, `cur_g3_flat_h12_stiffend`, `cur_g3_fullgussets_h12_mid`, `cur_g3_nogussets_h12_mid`, `cur_g4b_asdrawn_h12_br`, `cur_g4b_asdrawn_h12_br_plate`, `cur_g4b_asdrawn_h12_br_thick`, `cur_g4b_asdrawn_h12_br_thick_mc0.5`, `cur_g4b_asdrawn_h12_br_thick_mc1`, `cur_g4b_asdrawn_h12_br_thick_mc2`, `cur_g4b_asdrawn_h12_br_thick_mv`, `cur_g4b_asdrawn_h12_br_thick_mv+c0.5`, `cur_g4b_asdrawn_h12_br_thick_mv+c1`, `cur_g4b_asdrawn_h12_br_thick_mv+c2`, `cur_g4b_flat-fullgussets_h12_br_thick`, `cur_g4b_flat-split_h12_br_thick_tnut1e7`, `cur_g4b_flat-split_h12_br_thick_tnutrigid`, `cur_g4b_flat_h12_br_thick`, `cur_g4b_fullgussets_h12_br_thick`.
 
 The flat, gusset and laser cases use the same 12 mm mesh; the check is run on the machined g3 model only. gmsh does not give the same mesh twice: two meshes of the same 12 mm model had 97,742 and 97,834 nodes, and mode 1 agreed to 0.01 Hz.
 

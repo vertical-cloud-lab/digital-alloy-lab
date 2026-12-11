@@ -53,21 +53,21 @@ def black(ax):
 
 
 def mesh_title():
-    """The largest change of the mean sheet speed between the two finest meshes of a case, in percent of the finer
-    value: the same number as change_pct in convergence.csv for that pair."""
-    ch, pair = [], ""
-    for which in ("box", "cube"):
+    """The change of the mean sheet speed between the two finest meshes of each case, in percent of the finer value:
+    the same numbers as change_pct in convergence.csv for those pairs."""
+    parts, big = [], 0.0
+    for which, nm in (("box", "box"), ("cube", "cube")):
         got = [(lv, load(f"{which}-{lv}")) for lv in LV]
         got = [(lv, g["speed_over_build_area"]["z3"]["mean"]) for lv, g in got if g]
         if len(got) >= 2:
             (la, a), (lb, b) = got[-2], got[-1]
-            ch.append(abs(100 * (b - a) / b))
-            pair = f"{la} to {lb}"
-    if not ch:
+            c = 100 * (b - a) / b
+            big = max(big, abs(c))
+            parts.append(f"{c:+.1f} % {la} to {lb} in the {nm}")
+    if not parts:
         return "Sheet speed over the bed"
-    if max(ch) <= 2:
-        return f"Sheet speed over the bed changes {max(ch):.1f} % or less from the {pair} mesh:\nsettled at about 2.5 m/s"
-    return f"Sheet speed over the bed still changes up to {max(ch):.1f} % from the {pair} mesh"
+    head = "Sheet speed settles with the mesh" if big <= 2 else "Sheet speed still rises with each finer mesh"
+    return head + ":\n" + ", ".join(parts)
 
 
 def plot_mesh():
@@ -111,8 +111,6 @@ def plot_shear():
     f, ax = st.fig()
     x = np.arange(len(rows))
     ax.axhspan(R.PICKUP_LO, R.PICKUP_HI, color=st.C["red"], alpha=0.12, lw=0)
-    ax.text(len(rows) - 0.5, R.PICKUP_HI + 0.002, "63 µm powder can start to lift inside this band", ha="right", va="bottom",
-            fontsize=st.NOTE, color=st.C["red"])
     ax.bar(x - 0.18, [r[1] for r in rows], 0.34, color=st.C["sky"], label="average on the build area")
     ax.bar(x + 0.18, [r[2] for r in rows], 0.34, color=st.C["blue"], label="highest on the build area")
     for i, r in enumerate(rows):
@@ -120,14 +118,19 @@ def plot_shear():
     ax.set_xticks(x, [r[0] for r in rows], fontsize=st.NOTE)
     ax.set_ylabel("Gas shear on the powder (Pa)")
     black(ax)
-    ax.set_ylim(0, 0.14)
+    ax.set_ylim(0, 0.16)
     ax.grid(axis="x", visible=False)
-    ax.legend(loc="upper left")
-    top = max(rows, key=lambda r: r[2])
-    f.suptitle("Shear on every bed is inside the band where powder can start to lift.\n"
-               f"The three-bar bed's peak, {top[2]:.3f} Pa, is closest to the top ({R.PICKUP_HI:.3f} Pa).",
+    from matplotlib.patches import Patch
+    h, _ = ax.get_legend_handles_labels()
+    h.append(Patch(color=st.C["red"], alpha=0.12, lw=0,
+                   label=f"63 µm powder can start to lift in this range ({R.PICKUP_LO + 1e-9:.3f} to {R.PICKUP_HI:.3f} Pa)"))
+    ax.legend(handles=h, loc="upper left")
+    t3p = sorted(r[2] for r in rows if r[0].startswith("three-bar"))
+    span = f"{t3p[0]:.3f} Pa" if len(t3p) == 1 else f"{t3p[0]:.3f} to {t3p[-1]:.3f} Pa"
+    f.suptitle("Gas shear on every bed is in the range where powder can start to lift.\n"
+               f"The three-bar bed is at its top: {span} against {R.PICKUP_HI:.3f} Pa.",
                fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
-    return st.save(f, "gas-bed-shear-vs-pickup.png", rect=(0, 0.03, 1, 0.89),
+    return st.save(f, "gas-bed-shear-vs-pickup.png",
                    sub="Ø40: 27 L/min, re-run today; three-bar bed: 86 L/min, fine mesh of the fix from analysis/out/cfd/ft1t3.json; band: Shao & Lu (2000) for 63 µm AlSi10Mg, 0.053-0.118 Pa")
 
 
@@ -171,7 +174,7 @@ def plot_spatter(field, alloy, name, where):
 if __name__ == "__main__":
     print(plot_mesh())
     print(plot_shear())
-    for fld, where in (("box-medium", "Ø40 bed in the Saginaw box, 27 L/min, medium mesh"),):
+    for fld, where in (("box-fine", "Ø40 bed in the Saginaw box, 27 L/min, fine mesh"),):
         print(plot_spatter(fld, "AlSi10Mg", "gas-spatter-alsi10mg-d40.png", where))
         print(plot_spatter(fld, "316L", "gas-spatter-316l-d40.png", where))
     print(plot_spatter("t3-coarse", "AlSi10Mg", "gas-spatter-alsi10mg-t3.png", "three-bar bed, 86 L/min, coarse mesh, today's drawing"))

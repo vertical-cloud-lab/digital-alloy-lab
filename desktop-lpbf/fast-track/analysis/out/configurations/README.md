@@ -48,22 +48,38 @@ Every record carries one of these:
 
 ## What changes the decision
 
-_Draft: the thermal, structure and gas-flow findings are added when their cases finish._
+1. **The laser's rating hardly matters above 300 W; what it plugs into does.** At the design's 76 µm spot the scan
+   head's speed limit and the keyhole margin stop the power at 258 W in AlSi10Mg, so every 300, 400 and 500 W laser
+   gives the same 13.7 cm³/h (section 1). Then the plate's cooling takes over: to hold the plate within 10 K of
+   200 °C, the three-bar build takes 5.5 to 6.2 h with any laser, the 200 W backup included (section 2). An
+   air-cooled 300 W laser on 120 V gives that build time from two ordinary circuits with no chiller, where the
+   planned 400 W laser needs a two-pole 208/240 V circuit and a chiller on a third circuit (section 6). The costs of
+   the smaller laser: it runs at 86 % of its rating, so it loses 6 to 7 % of the build rate if the powder absorbs
+   20 % less than fitted, and it cannot use a larger spot and thicker layers the way a 400 or 500 W laser could
+   (+89 % and +146 %).
+2. **Build time is set by how fast the plate sheds heat, not by the scan.** The three-bar plate runs 10 K hot at
+   45.5 W of absorbed laser heat, and the Ø40 plate at 14.5 W. With no dwell between layers the plates end 19 to
+   61 K and 40 to 107 K over the set point. Holding 10 K makes the three-bar build 5.6 to 11.2 h and the Ø40 bed's
+   first coupons 1.4 to 2.9 h, depending on how much of the laser's energy the plate absorbs (30 to 60 %). A better
+   heat path out of the plate would buy more build time than any laser on the list.
+3. **The frame is under its 60 Hz minimum, and the flat redesign is not the reason.** The flat-stacked head mount is
+   as stiff as the machined one (48.6 against 48.7 Hz), and PR 364's gusset fix costs nothing, so the flat route's
+   saving of about 90 shop hours comes at no cost in stiffness. But with bolted joints the frame as drawn sits at 43.7
+   to 54.7 Hz. Two more diagonals and stiff feet reach 62.0 Hz with the scan head and lens alone, and 55.4 Hz with
+   everything the mount really carries (10.37 kg), so no frame modeled clears 60 Hz with the full head (section 4).
+4. **Each bed has one open risk, and the cube adds one.** The Ø40 bed's hopper cannot run a build as drawn: in PR
+   355's DEM its 3.0 mm slot keeps flowing after the vibrator stops and drops 90 layers' worth a stroke, where the
+   three-bar hopper's 1.5 mm slit drops 2.0 (section 5). The three-bar bed's gas flow has the least margin against
+   lifting powder: its peak shear is 0.106 to 0.122 Pa against a lift range that tops out at 0.118 Pa (section 3).
+   The vacuum cube gives the same gas sheet as the box, but its window sits about 100 mm higher, so window heating
+   moves the focus 3.3 times as far (section 2), and its pump needs a fourth circuit (section 6).
 
-1. **Laser power above 300 W buys nothing at the design's spot.** The scan head's 1.25 m/s limit and the keyhole
-   margin stop the power at 258 W in AlSi10Mg and 291 W in 316L, so every 300, 400 and 500 W laser with a 76 µm spot
-   gives the same 13.7 and 9.7 cm³/h. A 200 W laser adds about an hour to a three-bar build in AlSi10Mg (4.9 h
-   against 4.0 h) and over two in 316L (7.6 h against 5.4 h).
-2. **A 120 V air-cooled laser removes a circuit and the chiller.** The planned laser needs a two-pole 208/240 V
-   circuit, a chiller on its own 120 V circuit and the machine's outlet. A 300 W, 120 V air-cooled unit needs two
-   ordinary circuits, and gives the same build rate.
-3. **The Ø40 bed's hopper cannot run a build as drawn; the three-bar bed's can.** In PR 355's DEM the Ø40 hopper's
-   3.0 mm slot keeps flowing after the vibrator stops and drops 90 layers' worth a stroke, so it empties in 7 strokes.
-   The three-bar hopper's 1.5 mm slit drops 2.0 layers' worth.
+Every number above is a model result or a hand calculation. Nothing has been built or measured, the Ø40 box's gas
+flow is not mesh-converged (section 8), and 316L is an estimate throughout.
 
 ## The table at a glance
 
-33 rows and 181 columns in `configurations.csv`; 8,893 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
+33 rows and 181 columns in `configurations.csv`; 9,261 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
 `metrics.csv` says what each column means and where it came from.
 
 ### Machines
@@ -80,13 +96,13 @@ _Draft: the thermal, structure and gas-flow findings are added when their cases 
 
 **Thermal, gas, structure, powder and power**
 
-| Machine | Heater power to hold 200 °C, W | Warm-up, min | Plate drift over the reference build, no dwell, K (30 % / 60 % absorbed) | Gas sheet over the bed, m/s | Peak shear at the powder, Pa | Fume caught at the outlet, % | First mode, bolted joints, Hz | Spot shift under gravity, µm | Dose a stroke, layers (pulsed) | Machine's own 120 V branch, A peak | Circuits with the planned laser | Typical draw, W |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `FT-0` | – | – | – | 2.49 | 0.070 | 94 | 48.7 | 9.1 | – | 12.3 | 3 | 2,070 |
-| `FT-1-d40` | 57 | 10 | 40.4 / 107.0 | 2.49 | 0.070 | 94 | 48.7 | 9.1 | 90.3 | 13.0 | 3 | 2,090 |
-| `FT-1T3` | 108 | 15 | 18.6 / 60.6 | 2.85 | 0.106 | 93 | 48.7 | 9.1 | 2.0 | 14.0 | 3 | 2,150 |
-| `FT-1V` | 58 | 10 | 40.4 / 107.0 | 2.49 | 0.070 | 96 | 48.7 | 9.1 | 90.3 | 13.0 | 4 | 2,090 |
-| `PR266` | – | – | – | – | – | – | – | – | – | – | 1 | 1,519 |
+| Machine | Heater power to hold 200 °C, W | Warm-up, min | Plate drift over the reference build, no dwell, K (30 % / 60 % absorbed) | Gas sheet over the bed, m/s | Peak shear at the powder, Pa | Peak shear, % of the lift range's top | AlSi10Mg spatter back on the build area, % (gas on / still argon) | Fume caught at the outlet, % | First mode, bolted joints, Hz | Spot shift under gravity, µm | Dose a stroke, layers (pulsed) | Machine's own 120 V branch, A peak | Circuits with the planned laser | Typical draw, W |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `FT-0` | – | – | – | 2.63 | 0.064 | 55 | 3.3 / 52.2 | 100 | 48.7 | 9.1 | – | 12.3 | 3 | 2,070 |
+| `FT-1-d40` | 57 | 9.5 | 40.4 / 107.0 | 2.63 | 0.064 | 55 | 3.3 / 52.2 | 100 | 48.7 | 9.1 | 90.3 | 13.0 | 3 | 2,090 |
+| `FT-1T3` | 108 | 15.1 | 18.6 / 60.6 | 2.85 | 0.106 | 90 | 6.2 / 58.9 | 93 | 48.7 | 9.1 | 2.0 | 14.0 | 3 | 2,150 |
+| `FT-1V` | 58 | 9.5 | 40.4 / 107.0 | 2.49 | 0.070 | 59 | 2.8 / 52.2 | 96 | 48.7 | 9.1 | 90.3 | 13.0 | 4 | 2,090 |
+| `PR266` | – | – | – | – | – | – | – | – | – | – | – | – | 1 | 1,519 |
 
 The first-mode, spot-shift and powder columns repeat across machines that share the part in question: every FT-1
 machine has the same gantry and head, and `FT-1V` uses the Ø40 bed's hopper.
@@ -252,17 +268,157 @@ no random numbers, so there is no seed and no mesh check for this area.
 - The spot is computed from the laser's M², the beam diameter at the scan head and the f = 254.4 mm lens. M² is a
   maker's figure for most units and an assumption for some (`laser_M2_basis`).
 
-## thermal
+## 2. Thermal: heaters, plate drift over a build, heat into the box and the window
 
-_This section is being written: the cases are running. See the area folder for what has finished._
+Scripts: `thermal_fe.py`, `thermal_window.py`, `thermal_table.py`, `thermal_plots.py`. Data and the full write-up:
+[`thermal/README.md`](thermal/README.md). Status: `simulated` for the finite-element cases run today,
+`hand calculation` for the per-laser scaling and the window, `from repo` where a case has not been re-run.
 
-## gas
+**What was computed.** The heated bed of each machine in the repo's thermal finite-element code: the heater power
+that holds 200 °C, the warm-up, and how far the plate runs above 200 °C for a given laser heat. From that, for each
+laser at its own process point: the plate's rise over a build with no pause between layers, the pause (dwell) that
+keeps it within 10 K, and the build time with that dwell. Separately: the laser light the bed does not absorb, which
+heats the box, and the heating of the window and cover slide, which moves the focus.
 
-_This section is being written: the cases are running. See the area folder for what has finished._
+**What it shows.**
 
-## struct
+- **The heaters have power to spare.** Holding 200 °C takes 57 W on the Ø40 bed and 108 W on the three-bar bed,
+  against 300 W and 400 W of cartridges. The Ø40 plate reaches 199 °C in 6.4 min and its block in 9.5 min.
+- **The plate's cooling, not the laser, sets the build time.** The Ø40 plate runs 10 K hot at 14.5 W of absorbed
+  laser heat, and the three-bar plate at 45.5 W. A build with no dwell puts in two to five times that: the Ø40 plate
+  ends 40 to 107 K hot and the three-bar plate 19 to 61 K hot (30 to 60 % of the laser energy absorbed).
+- **With the dwell that holds 10 K, every laser gives about the same build time:** 5.5 to 6.2 h for the three bars
+  in AlSi10Mg at 30 % absorbed, against 3.0 to 5.2 h with no dwell, and 1.4 to 1.6 h for the Ø40 bed's first
+  coupons, against 0.5 to 0.7 h. A stronger laser shortens the scan and lengthens the dwell by the same amount. At
+  60 % absorbed the times double.
+- **Heat into the box:** the heaters put 52 to 56 W into the box air. The laser light the bed does not absorb adds 70
+  to 105 W on the Ø40 bed and 114 to 220 W on the three-bar bed, averaged over a layer with no dwell.
+- **A clean window moves the focus by under 1 mm at any power,** against a Rayleigh range of 3.9 mm: 0.09 to
+  0.23 mm in the box, 0.05 to 0.11 mm on the three-bar bed and 0.30 to 0.75 mm in the vacuum cube, from 200 to
+  500 W.
+- **The vacuum cube is the weak point for the optics.** Its window sits about 100 mm higher, so the same heating
+  moves the focus 3.3 times as far. With a coating at the bound for "clean" (0.1 % absorbed a face) the focus moves
+  3.65 mm at 500 W, where the spot would be about 40 % wider.
 
-_This section is being written: the cases are running. See the area folder for what has finished._
+![Three-bar build time by laser](plots/thermal-t3-build-time-by-laser.png)
+
+**How the numbers are made.** Steady and transient heat conduction on linear tetrahedra, each body meshed from the
+CAD, heaters under their control loops, argon and box air as heat-transfer coefficients, radiation to the box, and
+the laser as a uniform flux over the scanned area. Mesh sizes, node counts and time steps are in the area's README.
+The numbers agree with the repo's earlier thermal results to within 4 %.
+
+**Limits.**
+
+- The share of the laser energy the plate absorbs is a range (30 to 60 %), not a measurement, and every drift and
+  dwell number scales with it. It is a different quantity from the melt-pool model's absorptivity (0.20 for
+  AlSi10Mg), which describes the track and not the whole plate.
+- 10 K is the band chosen here. A lab that accepts a hotter plate needs less dwell.
+- The melt pool is not resolved, so the swing within a layer (11 to 22 K on the bare Ø40 substrate in the repo's
+  earlier runs) is not in the drift numbers, which are layer means.
+- The window numbers depend on a coating absorption that has not been measured.
+- `FT-1V`'s cassette and `FT-0` are not re-run yet (`FT-1V`'s 57.7 W is from the repo). `PR266` has no thermal
+  number in the repo.
+
+## 3. Gas flow: the argon sheet, shear at the powder, and spatter
+
+Scripts: `gas_cases.py`, `gas_run_case.sh`, `gas_post.py`, `gas_spatter.py`, `gas_plots.py`. Data and the full
+write-up: [`gas/README.md`](gas/README.md). Status: `simulated` for the Ø40 bed in the box and in the cube, the
+three-bar bed's coarse case and all spatter; `from repo` for the three-bar bed's headline numbers and mesh study.
+
+**What was computed.** The argon cross-flow over the bed in OpenFOAM, on today's CAD: the Ø40 bed in the purge box
+(three meshes) and in the vacuum cube (two meshes so far), and the three-bar bed (coarse mesh). From each flow field:
+the speed of the gas sheet 3 mm over the build area, the shear at the powder against the range where loose powder
+starts to lift, the share of fume that reaches the collector, and where spatter droplets of 10 to 150 µm land.
+
+**What it shows.**
+
+- **The cube and the box give the same gas sheet.** Over the Ø40 bed the sheet runs at 2.5 to 2.6 m/s in both, and
+  on the same mesh the two differ by less than 0.01 m/s. The enclosure is not a reason to pick one over the other.
+- **The three-bar bed runs faster,** 2.85 to 2.91 m/s over the blanks at its 86 L/min.
+- **The shear at the powder is inside the range where loose 63 µm powder can start to lift, on every bed.** That
+  range runs from 0.053 to 0.118 Pa. The peak is 0.064 to 0.070 Pa on the Ø40 bed, a little over the bottom. On the
+  three-bar bed it is 0.106 Pa on the repo's fine mesh, 90 % of the top, and 0.122 Pa on today's coarse case, just
+  over the top on 0.4 % of the blanks' area. The three-bar bed's flow has the least margin against lifting powder.
+- **The gas cuts the spatter that falls back on the part by a factor of ten or more.** On the Ø40 bed 3.3 % of
+  AlSi10Mg droplets land back on the build area, against 52 % in still argon, and 3.0 % of 316L against 37 %. On the
+  three-bar bed about 6 % land back, against 59 % and 42 %.
+- **Large droplets are the ones that escape the sheet.** Droplets of 60 µm and less are almost all carried off. Of
+  the 100 and 150 µm droplets about a third fly up out of the sheet to the walls and roof, and 9 % (AlSi10Mg) to
+  19 % (316L) reach the cover slide.
+- **Fume reaches the collector on the first pass:** 94 to 100 % in the box, 96 % in the cube and 86 % on the
+  three-bar bed's coarse case.
+
+![Where AlSi10Mg spatter lands on the Ø40 bed](plots/gas-spatter-alsi10mg-d40.png)
+
+**How the numbers are made.** Steady `simpleFoam` with the k-ω SST model, argon at 27 L/min on the Ø40 bed and
+86 L/min on the three-bar bed. Spatter droplets are tracked through the finished flow field with drag and gravity:
+launch speeds of 1, 3 and 10 m/s at 30, 60 and 90° from random points of the build area, seed 20261211.
+
+**Limits.**
+
+- **The Ø40 box is not mesh-converged.** The sheet speed rises by about 5 % and the peak shear falls by 7 to 9 % at
+  each of the two refinements, with no sign of leveling off, so 2.63 m/s and 0.064 Pa carry at least that much
+  uncertainty. The spatter shares are settled (under 0.3 points between the two finest meshes).
+- The three-bar bed on today's CAD was run on one coarse mesh only. Its headline numbers in the table are still the
+  repo's fine mesh of the same nozzle fix, whose own three-mesh study settles within 2 % for speed and 5 % for shear.
+  Today's coarse case has a 17 % higher peak shear than the repo's coarse case; whether that is the new CAD or the
+  mesh is not known.
+- The lift range is one published correlation for 63 µm powder. Finer powder, 316L and a real spread layer's
+  cohesion are not covered.
+- Spatter has no bounce, break-up or cooling in flight, and the launch speeds and angles have equal weights instead
+  of a measured distribution.
+- `FT-0` uses the Ø40 box's flow. `PR266`'s flow was not modeled here.
+
+## 4. Structure: gantry and head mount
+
+Scripts: `struct_cfg.py`, `struct_report.py`. Data and the full write-up: [`struct/README.md`](struct/README.md).
+Status: `simulated` (CalculiX), with each laser's fiber pull and added mass as `estimate`.
+
+**What was computed.** The gantry frame with the scan head and lens (7.14 kg) on its mount, in CalculiX: the first
+three natural frequencies, the lens's drop and the spot's shift at the bed under gravity, and the spot's shift for a
+pull on the fiber. The cases cover the head mount machined and flat-stacked, with and without PR 364's gusset fix,
+the range of bolted-joint stiffness, a stiffer frame, and the mass and fiber pull each laser adds at the head.
+
+**What it shows.**
+
+- **The flat-stacked head mount is as stiff as the machined one:** 48.6 Hz against 48.7 Hz for the first natural
+  frequency on the frame as drawn, and 61.9 Hz against 62.0 Hz on the stiffer frame.
+- **PR 364's gusset fix costs nothing measurable:** cutting two gussets back to clear the input stack changes the
+  first natural frequency by +0.1 to +0.2 Hz against three full gussets.
+- **The frame, not the mount, is the soft part, and as drawn it is under the 60 Hz minimum.** With bolted joints
+  the first natural frequency is 43.7 to 54.7 Hz, depending on how stiff the joints turn out, and 48.7 Hz in the
+  middle. Only rigid joints (64.5 Hz) or two more diagonals with stiff feet (62.0 Hz) clear 60 Hz.
+- **With everything the mount really carries, no frame modeled reaches 60 Hz.** The cases above carry the scan head
+  and lens, 7.14 kg, as the repo's earlier analysis did. With all of the head's parts (10.37 kg) the first natural
+  frequency is 43.1 Hz on the frame as drawn and 55.4 Hz on the stiffer frame.
+- **Gravity** drops the lens 10.5 µm and moves the spot 9.1 µm at the bed. Both are fixed offsets that focusing and
+  the scan calibration remove.
+- **The fiber's pull is what moves the spot during a build:** 0.71 µm for each newton in the worst direction. With
+  the pull assumed for each kind of fiber end, that is 1.4 µm for a laser with an affixed collimator (2 N), 3.6 µm
+  for a medium one (5 N) and 7.1 µm for a QBH collimator on an armored cable (10 N), against a 76 µm spot.
+- **A heavier collimator lowers the frequency a little:** 47.5 Hz with 0.64 kg added, 46.9 Hz with 1 kg and 45.2 Hz
+  with 2 kg, from 48.7 Hz. On the stiffer frame the same masses give 60.6, 59.9 and 57.9 Hz, so only a laser with a
+  light fiber end keeps it over 60 Hz.
+
+![First natural frequency over the joint stiffness range](plots/struct-f1-joint-range.png)
+
+**How the numbers are made.** The frame and mount from the CAD as second-order tetrahedra at 12 mm, the head and
+lens as one rigid body with its rotary inertia, the bolted joints as springs (3 kN m/rad and 20 kN/mm for the middle
+case, with a soft and a stiff end), and the feet fixed. The results match the repo's earlier ones, from before PR
+364, within 0.4 Hz.
+
+**Limits.**
+
+- The joint stiffness is the largest unknown. It is a range from handbook values for single brackets, not a
+  measurement, and it moves the answer by 11 Hz.
+- The fiber pull and added mass for each laser are estimates by kind of fiber end (`laser_head_load`), not maker's
+  figures.
+- Every FT-1 machine has the same gantry, so the machine rows repeat these numbers. `FT-1V`'s cube and `PR266`'s
+  frame were not modeled.
+- The 9 mm mesh finds one more touching pair of parts than the 12 mm mesh (a knee brace against a side plate), which
+  alone moves the first natural frequency by 1.9 %. With that pair left out on both meshes the change is under 0.1 %
+  (section 8). Whether those two parts touch is worth a check in the CAD.
+- The fully bonded frame did not mesh, so the rigid-joint case stands in as the upper bound.
 
 ## 5. Powder: hopper dose and layer quality
 
@@ -371,80 +527,45 @@ quantity on two meshes of the same case; the change is the finer mesh's value ag
 
 | Area | Case | Quantity | Mesh size, mm | Nodes or cells | Value | Change | Note |
 |---|---|---|---:|---:|---:|---:|---|
-| Structure (CalculiX) | g3 as drawn, bolted joints (middle) | f1_Hz | 16 → 12 | 69,759 → 97,742 | 48.63 → 48.74 | +0.2 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1 |
-|  | g3 as drawn, bolted joints (middle) | f2_Hz | 16 → 12 | 69,759 → 97,742 | 68.86 → 69.01 | +0.2 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2 |
-| Structure (CalculiX) | g3 as drawn, bolted joints (middle) | f3_Hz | 16 → 12 | 69,759 → 97,742 | 128.1 → 128.7 | +0.5 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3 |
-|  | g3 as drawn, bolted joints (middle) | lens_sag_um | 16 → 12 | 69,759 → 97,742 | 10.67 → 10.53 | -1.3 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity |
-| Structure (CalculiX) | g3 as drawn, bolted joints (middle) | spot_gravity_um | 16 → 12 | 69,759 → 97,742 | 9.392 → 9.06 | -3.5 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity |
-|  | g3 as drawn, bolted joints (middle) | lens_tilt_urad | 16 → 12 | 69,759 → 97,742 | 24.31 → 23.57 | -3.0 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity |
-| Structure (CalculiX) | g3 as drawn, bolted joints (middle) | f1_Hz | 12 → 9 | 97,742 → 162,269 | 48.74 → 49.68 | +1.9 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1 |
-|  | g3 as drawn, bolted joints (middle) | f2_Hz | 12 → 9 | 97,742 → 162,269 | 69.01 → 69.66 | +0.9 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2 |
-| Structure (CalculiX) | g3 as drawn, bolted joints (middle) | f3_Hz | 12 → 9 | 97,742 → 162,269 | 128.7 → 128.9 | +0.2 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3 |
-|  | g3 as drawn, bolted joints (middle) | lens_sag_um | 12 → 9 | 97,742 → 162,269 | 10.53 → 10.18 | -3.3 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity |
-| Structure (CalculiX) | g3 as drawn, bolted joints (middle) | spot_gravity_um | 12 → 9 | 97,742 → 162,269 | 9.06 → 9.769 | +7.8 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity |
-|  | g3 as drawn, bolted joints (middle) | lens_tilt_urad | 12 → 9 | 97,742 → 162,269 | 23.57 → 24.76 | +5.0 % | CalculiX 2.21, C3D10; frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity |
-| Structure (CalculiX) | g3 as drawn, bolted (middle), touches under 10 nodes left out | f1_Hz | 16 → 12 | 69,759 → 97,742 | 48.63 → 48.74 | +0.2 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1 |
-|  | g3 as drawn, bolted (middle), touches under 10 nodes left out | f2_Hz | 16 → 12 | 69,759 → 97,742 | 68.86 → 69.01 | +0.2 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2 |
-| Structure (CalculiX) | g3 as drawn, bolted (middle), touches under 10 nodes left out | f3_Hz | 16 → 12 | 69,759 → 97,742 | 128.1 → 128.7 | +0.5 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3 |
-|  | g3 as drawn, bolted (middle), touches under 10 nodes left out | lens_sag_um | 16 → 12 | 69,759 → 97,742 | 10.67 → 10.53 | -1.3 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity |
-| Structure (CalculiX) | g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_gravity_um | 16 → 12 | 69,759 → 97,742 | 9.392 → 9.06 | -3.5 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity |
-|  | g3 as drawn, bolted (middle), touches under 10 nodes left out | lens_tilt_urad | 16 → 12 | 69,759 → 97,742 | 24.31 → 23.57 | -3.0 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity |
-| Structure (CalculiX) | g3 as drawn, bolted (middle), touches under 10 nodes left out | f1_Hz | 12 → 9 | 97,742 → 162,269 | 48.74 → 48.74 | -0.0 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 1 |
-|  | g3 as drawn, bolted (middle), touches under 10 nodes left out | f2_Hz | 12 → 9 | 97,742 → 162,269 | 69.01 → 69.23 | +0.3 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 2 |
-| Structure (CalculiX) | g3 as drawn, bolted (middle), touches under 10 nodes left out | f3_Hz | 12 → 9 | 97,742 → 162,269 | 128.7 → 128.4 | -0.2 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; mode 3 |
-|  | g3 as drawn, bolted (middle), touches under 10 nodes left out | lens_sag_um | 12 → 9 | 97,742 → 162,269 | 10.53 → 10.55 | +0.2 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens drop under gravity |
-| Structure (CalculiX) | g3 as drawn, bolted (middle), touches under 10 nodes left out | spot_gravity_um | 12 → 9 | 97,742 → 162,269 | 9.06 → 9.306 | +2.7 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; spot shift at the bed under gravity |
-|  | g3 as drawn, bolted (middle), touches under 10 nodes left out | lens_tilt_urad | 12 → 9 | 97,742 → 162,269 | 23.57 → 24.06 | +2.1 % | CalculiX 2.21, C3D10; touch joints with fewer than 10 nodes a side left out (the 9 mm mesh finds a 3-node touch of knee brace 5 on the far-side plate); frame g3 as drawn, machined MK-09 with PR 364's gusset fix; every reported case uses h 12 mm; lens tilt under gravity |
-| Thermal (finite elements) | steady_d40 | heater_power_total_W | 2.6 → 2 | 36,748 → 56,120 | 56.8 → 56.73 | -0.1 % | conv_steady_d40_1.3 against steady_d40; h is the substrate's element size |
-|  | steady_d40 | heater_power_plate_W | 2.6 → 2 | 36,748 → 56,120 | 10.79 → 10.78 | -0.1 % | conv_steady_d40_1.3 against steady_d40; h is the substrate's element size |
-| Thermal (finite elements) | steady_d40 | heater_power_block_W | 2.6 → 2 | 36,748 → 56,120 | 46.01 → 45.96 | -0.1 % | conv_steady_d40_1.3 against steady_d40; h is the substrate's element size |
-|  | steady_d40 | plate_tc_reading_C | 2.6 → 2 | 36,748 → 56,120 | 201.7 → 201.7 | +0.0 % | conv_steady_d40_1.3 against steady_d40; h is the substrate's element size |
-| Thermal (finite elements) | steady_d40 | block_mean_C | 2.6 → 2 | 36,748 → 56,120 | 197.8 → 197.7 | -0.0 % | conv_steady_d40_1.3 against steady_d40; h is the substrate's element size |
-|  | steady_t3 | heater_power_total_W | 3.25 → 2.5 | 51,842 → 78,897 | 107.8 → 107.8 | -0.1 % | conv_steady_t3_1.3 against steady_t3; h is the substrate's element size |
-| Thermal (finite elements) | steady_t3 | heater_power_plate_W | 3.25 → 2.5 | 51,842 → 78,897 | 30.48 → 30.57 | +0.3 % | conv_steady_t3_1.3 against steady_t3; h is the substrate's element size |
-|  | steady_t3 | heater_power_block_W | 3.25 → 2.5 | 51,842 → 78,897 | 77.36 → 77.22 | -0.2 % | conv_steady_t3_1.3 against steady_t3; h is the substrate's element size |
-| Thermal (finite elements) | steady_t3 | plate_tc_reading_C | 3.25 → 2.5 | 51,842 → 78,897 | 201.6 → 201.6 | +0.0 % | conv_steady_t3_1.3 against steady_t3; h is the substrate's element size |
-|  | steady_t3 | block_mean_C | 3.25 → 2.5 | 51,842 → 78,897 | 199.1 → 199 | -0.1 % | conv_steady_t3_1.3 against steady_t3; h is the substrate's element size |
-| Gas (OpenFOAM) | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | sheet_speed_3mm_mean (m/s) | 11.7 → 7.28 | 74,331 → 256,478 | 2.372 → 2.491 | +4.8 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-|  | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | sheet_speed_3mm_min (m/s) | 11.7 → 7.28 | 74,331 → 256,478 | 2.195 → 2.277 | +3.6 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-| Gas (OpenFOAM) | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | sheet_speed_1mm_mean (m/s) | 11.7 → 7.28 | 74,331 → 256,478 | 1.663 → 1.685 | +1.3 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-|  | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | bed_shear_max (Pa) | 11.7 → 7.28 | 74,331 → 256,478 | 0.07545 → 0.07046 | -7.1 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-| Gas (OpenFOAM) | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | bed_shear_mean (Pa) | 11.7 → 7.28 | 74,331 → 256,478 | 0.05231 → 0.05501 | +4.9 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-|  | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | fume_caught (%) | 11.7 → 7.28 | 74,331 → 256,478 | 87.91 → 94.36 | +6.8 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-| Gas (OpenFOAM) | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | box_pressure (Pa) | 11.7 → 7.28 | 74,331 → 256,478 | 115.5 → 88.74 | -30.2 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-|  | FT-1-d40: spatter through the coarse and the medium flow | spatter_into_collector, AlSi10Mg, mean of 10-150 um (%) | 11.7 → 7.28 | 74,331 → 256,478 | 32.18 → 34.93 | +7.9 % | same 18000 launches on both fields (seed 20261211); change in points +2.76 |
-| Gas (OpenFOAM) | FT-1-d40: spatter through the coarse and the medium flow | spatter_carried_off, AlSi10Mg, mean of 10-150 um (%) | 11.7 → 7.28 | 74,331 → 256,478 | 75.8 → 72.17 | -5.0 % | same 18000 launches on both fields (seed 20261211); change in points -3.63 |
-|  | FT-1-d40: spatter through the coarse and the medium flow | spatter_back_on_build_area, AlSi10Mg, mean of 10-150 um (%) | 11.7 → 7.28 | 74,331 → 256,478 | 1.811 → 3.289 | +44.9 % | same 18000 launches on both fields (seed 20261211); change in points +1.48 |
-| Gas (OpenFOAM) | FT-1-d40: spatter through the coarse and the medium flow | spatter_into_collector, 316L, mean of 10-150 um (%) | 11.7 → 7.28 | 74,331 → 256,478 | 22.34 → 25.11 | +11.0 % | same 18000 launches on both fields (seed 20261211); change in points +2.77 |
-|  | FT-1-d40: spatter through the coarse and the medium flow | spatter_carried_off, 316L, mean of 10-150 um (%) | 11.7 → 7.28 | 74,331 → 256,478 | 59.82 → 57.39 | -4.2 % | same 18000 launches on both fields (seed 20261211); change in points -2.43 |
-| Gas (OpenFOAM) | FT-1-d40: spatter through the coarse and the medium flow | spatter_back_on_build_area, 316L, mean of 10-150 um (%) | 11.7 → 7.28 | 74,331 → 256,478 | 2.222 → 3.233 | +31.3 % | same 18000 launches on both fields (seed 20261211); change in points +1.01 |
-|  | FT-1V: Ø40 bed in the 12 in. cube, 27 L/min, current CAD (coarse to medium) | sheet_speed_3mm_mean (m/s) | 11.6 → 7.31 | 69,056 → 237,119 | 2.329 → 2.486 | +6.3 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-| Gas (OpenFOAM) | FT-1V: Ø40 bed in the 12 in. cube, 27 L/min, current CAD (coarse to medium) | sheet_speed_3mm_min (m/s) | 11.6 → 7.31 | 69,056 → 237,119 | 2.169 → 2.265 | +4.3 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-|  | FT-1V: Ø40 bed in the 12 in. cube, 27 L/min, current CAD (coarse to medium) | sheet_speed_1mm_mean (m/s) | 11.6 → 7.31 | 69,056 → 237,119 | 1.644 → 1.671 | +1.6 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-| Gas (OpenFOAM) | FT-1V: Ø40 bed in the 12 in. cube, 27 L/min, current CAD (coarse to medium) | bed_shear_max (Pa) | 11.6 → 7.31 | 69,056 → 237,119 | 0.06585 → 0.07011 | +6.1 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-|  | FT-1V: Ø40 bed in the 12 in. cube, 27 L/min, current CAD (coarse to medium) | bed_shear_mean (Pa) | 11.6 → 7.31 | 69,056 → 237,119 | 0.04954 → 0.05501 | +9.9 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-| Gas (OpenFOAM) | FT-1V: Ø40 bed in the 12 in. cube, 27 L/min, current CAD (coarse to medium) | fume_caught (%) | 11.6 → 7.31 | 69,056 → 237,119 | 96.04 → 96.15 | +0.1 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-|  | FT-1V: Ø40 bed in the 12 in. cube, 27 L/min, current CAD (coarse to medium) | box_pressure (Pa) | 11.6 → 7.31 | 69,056 → 237,119 | 87.61 → 84.79 | -3.3 % | re-run today; nodes = cells; h = geometric mean of the background cell |
-| Gas (OpenFOAM) | FT-1V: spatter through the coarse and the medium flow | spatter_into_collector, AlSi10Mg, mean of 10-150 um (%) | 11.6 → 7.31 | 69,056 → 237,119 | 34.94 → 35.13 | +0.5 % | same 18000 launches on both fields (seed 20261211); change in points +0.19 |
-|  | FT-1V: spatter through the coarse and the medium flow | spatter_carried_off, AlSi10Mg, mean of 10-150 um (%) | 11.6 → 7.31 | 69,056 → 237,119 | 74.49 → 72.82 | -2.3 % | same 18000 launches on both fields (seed 20261211); change in points -1.67 |
-| Gas (OpenFOAM) | FT-1V: spatter through the coarse and the medium flow | spatter_back_on_build_area, AlSi10Mg, mean of 10-150 um (%) | 11.6 → 7.31 | 69,056 → 237,119 | 2.744 → 2.756 | +0.4 % | same 18000 launches on both fields (seed 20261211); change in points +0.01 |
-|  | FT-1V: spatter through the coarse and the medium flow | spatter_into_collector, 316L, mean of 10-150 um (%) | 11.6 → 7.31 | 69,056 → 237,119 | 25.39 → 24.56 | -3.4 % | same 18000 launches on both fields (seed 20261211); change in points -0.83 |
-| Gas (OpenFOAM) | FT-1V: spatter through the coarse and the medium flow | spatter_carried_off, 316L, mean of 10-150 um (%) | 11.6 → 7.31 | 69,056 → 237,119 | 59.28 → 58.06 | -2.1 % | same 18000 launches on both fields (seed 20261211); change in points -1.22 |
-|  | FT-1V: spatter through the coarse and the medium flow | spatter_back_on_build_area, 316L, mean of 10-150 um (%) | 11.6 → 7.31 | 69,056 → 237,119 | 2.778 → 2.856 | +2.7 % | same 18000 launches on both fields (seed 20261211); change in points +0.08 |
-| Gas (OpenFOAM) | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (coarse to medium) | sheet_speed_3mm_mean (m/s) | 11.6 → 7.27 | 218,598 → 769,507 | 2.864 → 2.861 | -0.1 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (coarse to medium) | sheet_speed_3mm_min (m/s) | 11.6 → 7.27 | 218,598 → 769,507 | 2.217 → 2.273 | +2.5 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-| Gas (OpenFOAM) | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (coarse to medium) | sheet_speed_1mm_mean (m/s) | 11.6 → 7.27 | 218,598 → 769,507 | 2.057 → 1.972 | -4.3 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (coarse to medium) | bed_shear_max (Pa) | 11.6 → 7.27 | 218,598 → 769,507 | 0.1042 → 0.1035 | -0.8 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-| Gas (OpenFOAM) | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (coarse to medium) | bed_shear_mean (Pa) | 11.6 → 7.27 | 218,598 → 769,507 | 0.06382 → 0.0605 | -5.5 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (coarse to medium) | fume_caught (%) | 11.6 → 7.27 | 218,598 → 769,507 | 83.95 → 89.73 | +6.5 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-| Gas (OpenFOAM) | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (coarse to medium) | box_pressure (Pa) | 11.6 → 7.27 | 218,598 → 769,507 | 276.9 → 240.7 | -15.1 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (medium to fine) | sheet_speed_3mm_mean (m/s) | 7.27 → 5.81 | 769,507 → 1,484,313 | 2.861 → 2.849 | -0.4 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-| Gas (OpenFOAM) | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (medium to fine) | sheet_speed_3mm_min (m/s) | 7.27 → 5.81 | 769,507 → 1,484,313 | 2.273 → 2.11 | -7.8 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (medium to fine) | sheet_speed_1mm_mean (m/s) | 7.27 → 5.81 | 769,507 → 1,484,313 | 1.972 → 2.007 | +1.8 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-| Gas (OpenFOAM) | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (medium to fine) | bed_shear_max (Pa) | 7.27 → 5.81 | 769,507 → 1,484,313 | 0.1035 → 0.1059 | +2.3 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (medium to fine) | bed_shear_mean (Pa) | 7.27 → 5.81 | 769,507 → 1,484,313 | 0.0605 → 0.06391 | +5.3 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-| Gas (OpenFOAM) | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (medium to fine) | fume_caught (%) | 7.27 → 5.81 | 769,507 → 1,484,313 | 89.73 → 93.12 | +3.6 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
-|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (medium to fine) | box_pressure (Pa) | 7.27 → 5.81 | 769,507 → 1,484,313 | 240.7 → 244.7 | +1.6 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today; fields averaged over the last 250 of 500 iterations |
+| Structure (CalculiX) | g3 as drawn, bolted joints (middle) | f1 Hz | 16 → 12 | 69,759 → 97,742 | 48.63 → 48.74 | +0.2 % | CalculiX 2.21, C3D10 |
+|  |  | lens sag um | 16 → 12 | 69,759 → 97,742 | 10.67 → 10.53 | -1.3 % | CalculiX 2.21, C3D10 |
+|  |  | spot gravity um | 16 → 12 | 69,759 → 97,742 | 9.392 → 9.06 | -3.5 % | CalculiX 2.21, C3D10 |
+|  |  | f1 Hz | 12 → 9 | 97,742 → 162,269 | 48.74 → 49.68 | +1.9 % | CalculiX 2.21, C3D10 |
+|  |  | lens sag um | 12 → 9 | 97,742 → 162,269 | 10.53 → 10.18 | -3.3 % | CalculiX 2.21, C3D10 |
+|  |  | spot gravity um | 12 → 9 | 97,742 → 162,269 | 9.06 → 9.769 | +7.8 % | CalculiX 2.21, C3D10 |
+|  | g3 as drawn, bolted (middle), touches under 10 nodes left out | f1 Hz | 16 → 12 | 69,759 → 97,742 | 48.63 → 48.74 | +0.2 % | CalculiX 2.21, C3D10 |
+|  |  | lens sag um | 16 → 12 | 69,759 → 97,742 | 10.67 → 10.53 | -1.3 % | CalculiX 2.21, C3D10 |
+|  |  | spot gravity um | 16 → 12 | 69,759 → 97,742 | 9.392 → 9.06 | -3.5 % | CalculiX 2.21, C3D10 |
+|  |  | f1 Hz | 12 → 9 | 97,742 → 162,269 | 48.74 → 48.74 | 0.0 % | CalculiX 2.21, C3D10 |
+|  |  | lens sag um | 12 → 9 | 97,742 → 162,269 | 10.53 → 10.55 | +0.2 % | CalculiX 2.21, C3D10 |
+|  |  | spot gravity um | 12 → 9 | 97,742 → 162,269 | 9.06 → 9.306 | +2.7 % | CalculiX 2.21, C3D10 |
+| Thermal (finite elements) | steady_d40 | heater power total W | 2.6 → 2 | 36,748 → 56,120 | 56.8 → 56.73 | -0.1 % | conv_steady_d40_1.3 against steady_d40 |
+|  |  | heater power total W | 2 → 1.4 | 56,120 → 114,090 | 56.73 → 56.66 | -0.1 % | steady_d40 against conv_steady_d40_0.7 |
+|  | steady_t3 | heater power total W | 3.25 → 2.5 | 51,842 → 78,897 | 107.8 → 107.8 | -0.1 % | conv_steady_t3_1.3 against steady_t3 |
+|  |  | heater power total W | 2.5 → 2 | 78,897 → 125,337 | 107.8 → 106.9 | -0.8 % | steady_t3 against conv_steady_t3_0.8 |
+| Gas (OpenFOAM) | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | sheet speed 3mm mean (m/s) | 11.7 → 7.28 | 74,331 → 256,478 | 2.372 → 2.491 | +4.8 % | re-run today |
+|  |  | bed shear max (Pa) | 11.7 → 7.28 | 74,331 → 256,478 | 0.07545 → 0.07046 | -7.1 % | re-run today |
+|  |  | fume caught (%) | 11.7 → 7.28 | 74,331 → 256,478 | 87.91 → 94.36 | +6.8 % | re-run today |
+|  | FT-1-d40: spatter through the coarse and the medium flow | spatter back on build area, AlSi10Mg, mean of 10-150 um (%) | 11.7 → 7.28 | 74,331 → 256,478 | 1.811 → 3.289 | +44.9 % | same 18000 launches on both fields (seed 20261211) |
+|  |  | spatter back on build area, 316L, mean of 10-150 um (%) | 11.7 → 7.28 | 74,331 → 256,478 | 2.222 → 3.233 | +31.3 % | same 18000 launches on both fields (seed 20261211) |
+|  | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (medium to fine) | sheet speed 3mm mean (m/s) | 7.28 → 5.83 | 256,478 → 475,156 | 2.491 → 2.629 | +5.2 % | re-run today |
+|  |  | bed shear max (Pa) | 7.28 → 5.83 | 256,478 → 475,156 | 0.07046 → 0.06441 | -9.4 % | re-run today |
+|  |  | fume caught (%) | 7.28 → 5.83 | 256,478 → 475,156 | 94.36 → 100 | +5.6 % | re-run today |
+|  | FT-1-d40: spatter through the medium and the fine flow | spatter back on build area, AlSi10Mg, mean of 10-150 um (%) | 7.28 → 5.83 | 256,478 → 475,156 | 3.289 → 3.256 | -1.0 % | same 18000 launches on both fields (seed 20261211) |
+|  |  | spatter back on build area, 316L, mean of 10-150 um (%) | 7.28 → 5.83 | 256,478 → 475,156 | 3.233 → 2.989 | -8.2 % | same 18000 launches on both fields (seed 20261211) |
+|  | FT-1V: Ø40 bed in the 12 in. cube, 27 L/min, current CAD (coarse to medium) | sheet speed 3mm mean (m/s) | 11.6 → 7.31 | 69,056 → 237,119 | 2.329 → 2.486 | +6.3 % | re-run today |
+|  |  | bed shear max (Pa) | 11.6 → 7.31 | 69,056 → 237,119 | 0.06585 → 0.07011 | +6.1 % | re-run today |
+|  |  | fume caught (%) | 11.6 → 7.31 | 69,056 → 237,119 | 96.04 → 96.15 | +0.1 % | re-run today |
+|  | FT-1V: spatter through the coarse and the medium flow | spatter back on build area, AlSi10Mg, mean of 10-150 um (%) | 11.6 → 7.31 | 69,056 → 237,119 | 2.744 → 2.756 | +0.4 % | same 18000 launches on both fields (seed 20261211) |
+|  |  | spatter back on build area, 316L, mean of 10-150 um (%) | 11.6 → 7.31 | 69,056 → 237,119 | 2.778 → 2.856 | +2.7 % | same 18000 launches on both fields (seed 20261211) |
+|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (coarse to medium) | sheet speed 3mm mean (m/s) | 11.6 → 7.27 | 218,598 → 769,507 | 2.864 → 2.861 | -0.1 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
+|  |  | bed shear max (Pa) | 11.6 → 7.27 | 218,598 → 769,507 | 0.1042 → 0.1035 | -0.8 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
+|  |  | fume caught (%) | 11.6 → 7.27 | 218,598 → 769,507 | 83.95 → 89.73 | +6.5 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
+|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (medium to fine) | sheet speed 3mm mean (m/s) | 7.27 → 5.81 | 769,507 → 1,484,313 | 2.861 → 2.849 | -0.4 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
+|  |  | bed shear max (Pa) | 7.27 → 5.81 | 769,507 → 1,484,313 | 0.1035 → 0.1059 | +2.3 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
+|  |  | fume caught (%) | 7.27 → 5.81 | 769,507 → 1,484,313 | 89.73 → 93.12 | +3.6 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
+
+37 of the 97 checked quantities are shown. The rest, with the full notes, are in [`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) and [`gas/convergence.csv`](gas/convergence.csv).
 
 **Meshes.**
 
@@ -472,7 +593,22 @@ runs used one thread each.
 
 ## Not done
 
-_Draft._
+State at 21:00 UTC on 2026-12-11. Cases marked "running" land in later commits on the same branch.
+
+| Area | Not done | Why it matters |
+|---|---|---|
+| Gas | The cube's fine mesh (running). A finer mesh for the Ø40 box, whose sheet speed and shear still move 5 to 9 % a refinement. | The Ø40 gas numbers are good to about 10 %, not better. |
+| Gas | The three-bar bed on today's CAD at medium and fine meshes; today's case is coarse only. | Its peak shear (0.122 Pa) is the one number over the lift range's top, and it rests on one coarse mesh. |
+| Gas | The cube at 120 % flow; `PR266`'s flow. | |
+| Thermal | The three-bar bed's warm-up (running; the table has the repo's 8.9 and 15.1 min), `FT-1V`'s and `FT-0`'s set points (running), the Ø25 sleeve. | |
+| Thermal | The layer-by-layer transients over a build, and the mesh and time-step checks of the laser sweeps and warm-ups (running). | The plate-drift numbers come from steady sweeps; they are checked against the repo's earlier runs (within 4 %), not yet against a finer mesh. |
+| Structure | The slot-and-nut joints inside the flat-stacked mount, the 7 mm mesh, and the last joint cases (running). The fully bonded frame did not mesh. | The flat mount's 48.6 Hz treats its stack as one solid piece. |
+| Structure | `FT-1V`'s cube and `PR266`'s frame. | |
+| Powder | Any new DEM run: 316L, the Ø40 hopper with a 1.5 mm slot or a shutter, layers of 30 µm or of 50 µm and more. | The powder columns are PR 355's AlSi10Mg results and hand scaling. |
+| Process | 316L beyond an estimate; optics losses; a keyhole or spatter model. | |
+| `PR266` | Thermal, gas and structure numbers. Its row has only what its own branch reports: cost, schedule, shop hours, power. | The reference machine is compared on cost and time, not on physics. |
+
+pycalphad, which the request allowed, was not used: no column depends on phase equilibria.
 
 ## Running it again
 
@@ -505,10 +641,11 @@ All are 1920 × 1080 px, with the message in the title.
 
 | Plot | What it shows |
 |---|---|
-| [`gas-bed-shear-vs-pickup.png`](plots/gas-bed-shear-vs-pickup.png) |  |
-| [`gas-mesh-check-sheet-speed.png`](plots/gas-mesh-check-sheet-speed.png) |  |
-| [`gas-spatter-316l-d40.png`](plots/gas-spatter-316l-d40.png) |  |
-| [`gas-spatter-alsi10mg-d40.png`](plots/gas-spatter-alsi10mg-d40.png) |  |
+| [`gas-bed-shear-vs-pickup.png`](plots/gas-bed-shear-vs-pickup.png) | gas shear on the powder for each bed against the band where powder starts to lift |
+| [`gas-mesh-check-sheet-speed.png`](plots/gas-mesh-check-sheet-speed.png) | gas speed over the bed on each mesh |
+| [`gas-spatter-316l-d40.png`](plots/gas-spatter-316l-d40.png) | where 316L spatter lands on the Ø40 bed, by droplet size, with the gas off and on |
+| [`gas-spatter-alsi10mg-d40.png`](plots/gas-spatter-alsi10mg-d40.png) | where AlSi10Mg spatter lands on the Ø40 bed, by droplet size, with the gas off and on |
+| [`gas-spatter-alsi10mg-t3.png`](plots/gas-spatter-alsi10mg-t3.png) | where AlSi10Mg spatter lands on the three-bar bed, by droplet size, with the gas off and on |
 | [`machines-cost-range.png`](plots/machines-cost-range.png) | what each machine costs with the planned laser, low to high |
 | [`machines-shop-hours.png`](plots/machines-shop-hours.png) | shop hours for each machine's made parts |
 | [`machines-weeks-to-first-coupons.png`](plots/machines-weeks-to-first-coupons.png) | weeks to first tracks, coupons and bars |
@@ -521,13 +658,13 @@ All are 1920 × 1080 px, with the message in the title.
 | [`process-build-rate-by-laser-power.png`](plots/process-build-rate-by-laser-power.png) | build rate against rated power for every laser: the plateau above 300 W |
 | [`process-three-bar-build-time-by-laser.png`](plots/process-three-bar-build-time-by-laser.png) | hours for the three-bar build with a 200, 300, 400 and 500 W laser |
 | [`process-where-200-and-300-W-stop.png`](plots/process-where-200-and-300-W-stop.png) | the widest hatch each power allows at full scan speed, by layer thickness |
-| [`struct-convergence.png`](plots/struct-convergence.png) |  |
-| [`struct-f1-joint-range.png`](plots/struct-f1-joint-range.png) |  |
-| [`struct-f1-machined-vs-flat.png`](plots/struct-f1-machined-vs-flat.png) |  |
-| [`struct-f1-vs-head-load.png`](plots/struct-f1-vs-head-load.png) |  |
-| [`struct-gusset-fix.png`](plots/struct-gusset-fix.png) |  |
-| [`struct-spot-shift-vs-fiber-pull.png`](plots/struct-spot-shift-vs-fiber-pull.png) |  |
-| [`thermal-heater-power-by-bed.png`](plots/thermal-heater-power-by-bed.png) |  |
-| [`thermal-plate-rise-vs-laser-heat.png`](plots/thermal-plate-rise-vs-laser-heat.png) |  |
-| [`thermal-t3-build-time-by-laser.png`](plots/thermal-t3-build-time-by-laser.png) |  |
-| [`thermal-window-focus-shift.png`](plots/thermal-window-focus-shift.png) |  |
+| [`struct-convergence.png`](plots/struct-convergence.png) | mesh check of the first natural frequency |
+| [`struct-f1-joint-range.png`](plots/struct-f1-joint-range.png) | first natural frequency over the range of bolted-joint stiffness |
+| [`struct-f1-machined-vs-flat.png`](plots/struct-f1-machined-vs-flat.png) | first natural frequency with the machined and the flat-cut head mount |
+| [`struct-f1-vs-head-load.png`](plots/struct-f1-vs-head-load.png) | first natural frequency against the mass each laser adds at the head |
+| [`struct-gusset-fix.png`](plots/struct-gusset-fix.png) | what PR 364's gusset fix changes on the head mount |
+| [`struct-spot-shift-vs-fiber-pull.png`](plots/struct-spot-shift-vs-fiber-pull.png) | spot shift at the bed against the pull of the fiber |
+| [`thermal-heater-power-by-bed.png`](plots/thermal-heater-power-by-bed.png) | heater power to hold 200 °C against the heaters' rating, for each bed |
+| [`thermal-plate-rise-vs-laser-heat.png`](plots/thermal-plate-rise-vs-laser-heat.png) | how hot the plate runs against the laser heat it absorbs, for each bed |
+| [`thermal-t3-build-time-by-laser.png`](plots/thermal-t3-build-time-by-laser.png) | three-bar build time by laser, with and without the dwell that holds the plate within 10 K |
+| [`thermal-window-focus-shift.png`](plots/thermal-window-focus-shift.png) | focus shift from window heating against laser power, for the box, the cube and the three-bar bed |

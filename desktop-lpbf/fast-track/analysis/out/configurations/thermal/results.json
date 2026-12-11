@@ -185,6 +185,190 @@
    "note": "of the heater power, what the box air and walls take inside, the argon's share excluded (gason_fan)"
   },
   {
+   "config": "FT-1V",
+   "metric": "heater_power_held_200C",
+   "value": 57.78,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "plate 10.7 W + block 47.0 W to hold the substrate top center and the block TC at 200 °C; argon on, box air 36 °C (cube air); 83093 nodes, mesh scale 1"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_power_held_200C_case",
+   "value": 57.78,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "plate 10.7 + block 47.0 W; box air 36 °C",
+   "case": "gason_fan"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_power_held_200C_case",
+   "value": 48.45,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "plate 9.2 + block 39.2 W; box air 61 °C",
+   "case": "gason_still"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_power_held_200C_case",
+   "value": 54.27,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "plate 9.2 + block 45.1 W; box air 36 °C",
+   "case": "gasoff_fan"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_power_held_200C_case",
+   "value": 45.39,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "plate 7.8 + block 37.6 W; box air 61 °C",
+   "case": "gasoff_still"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_power_idle_200C",
+   "value": 54.27,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "argon off (idle purge), fan on"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_power_still_air_200C",
+   "value": 48.45,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "argon on, fan off (box air 61 °C)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_supply_full_power",
+   "value": 300.0,
+   "unit": "W",
+   "status": "from repo",
+   "source": "analysis/fea/ft_thermal.py:BED_SPEC",
+   "note": "2 x 50 W plate + 4 x 50 W block cartridges, 24 V"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_supply_current_24V",
+   "value": 12.5,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/thermal_table.py",
+   "note": "full power of every cartridge at 24 V"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_supply_over_held",
+   "value": 5.192,
+   "unit": "x",
+   "status": "hand calculation",
+   "source": "analysis/configurations/thermal_table.py",
+   "note": "full cartridge power over the power held at 200 °C (gason_fan)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "plate_mean_temperature",
+   "value": 201.7,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "substrate and heater plate, volume mean (gason_fan)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "plate_tc_reading",
+   "value": 201.8,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "what the plate thermocouple reads with the substrate top center at 200 °C (the plate loop's set point)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "block_mean_temperature",
+   "value": 197.5,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "gason_fan"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "block_spread",
+   "value": 6.46,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "194.7-201.2 °C (gason_fan)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "build_area_spread",
+   "value": 0.22,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "substrate top over the Ø30 build area"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "recoater_stage_max",
+   "value": 36.0,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "recoater stage (50 °C rating), hottest point (gason_fan)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "recoater_stage_max_still_air",
+   "value": 61.0,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "fan off"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "piston_platform_mean",
+   "value": 26.04,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "piston stage platform (X-VSR20A, 0-50 °C), mean (gason_fan)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "deck_mean",
+   "value": 32.66,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "deck, mean (gason_fan)"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_heat_to_box_air",
+   "value": 53.49,
+   "unit": "W",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:steady_ft1v",
+   "note": "of the heater power, what the box air and walls take inside, the argon's share excluded (gason_fan)"
+  },
+  {
    "config": "FT-1T3",
    "metric": "heater_power_held_200C",
    "value": 107.8,
@@ -376,42 +560,6 @@
    "status": "simulated",
    "source": "analysis/configurations/thermal_fe.py:steady_t3",
    "note": "carried out by the argon"
-  },
-  {
-   "config": "FT-1V",
-   "metric": "heater_power_held_200C",
-   "value": 57.7,
-   "unit": "W",
-   "status": "from repo",
-   "source": "analysis/out/fea/thermal.md:Case 1",
-   "note": "10.9 W plate + 46.8 W block, cube air 36 °C with the fan (CAD v2 model; this run's steady_ft1v has not landed)"
-  },
-  {
-   "config": "FT-1V",
-   "metric": "recoater_stage_max",
-   "value": 36.0,
-   "unit": "C",
-   "status": "from repo",
-   "source": "analysis/out/fea/thermal.md:Case 1",
-   "note": "cube air 36 °C with the fan"
-  },
-  {
-   "config": "FT-1V",
-   "metric": "recoater_stage_max_still_air",
-   "value": 61.0,
-   "unit": "C",
-   "status": "from repo",
-   "source": "analysis/out/fea/thermal.md:Case 1",
-   "note": "fan off"
-  },
-  {
-   "config": "FT-1V",
-   "metric": "heater_supply_full_power",
-   "value": 300.0,
-   "unit": "W",
-   "status": "from repo",
-   "source": "analysis/fea/ft_thermal.py:BED_SPEC",
-   "note": "2 x 50 W plate + 4 x 50 W block cartridges, 24 V"
   },
   {
    "config": "FT-1-d40",
@@ -734,6 +882,26 @@
   },
   {
    "config": "FT-1-d40",
+   "metric": "plate_drift_no_dwell_transient",
+   "value": 40.64,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_d40",
+   "note": "after 110 layers (12 min), cycle mean; swing within a layer 10.67 K; +10 K at layer 2",
+   "A": 0.3
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "block_tc_max_no_dwell",
+   "value": 200.7,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_d40",
+   "note": "",
+   "A": 0.3
+  },
+  {
+   "config": "FT-1-d40",
    "metric": "block_heater_no_dwell",
    "value": 24.29,
    "unit": "W",
@@ -790,6 +958,26 @@
    "status": "simulated",
    "source": "analysis/configurations/thermal_fe.py:laser_d40",
    "note": "Ø40 first coupons (3 x 10 mm + 2 x 5 mm cubes), 10 mm, 6.46 s layers, A = 0.6 (69.3 W absorbed): steady rise of the substrate top center's cycle mean",
+   "A": 0.6
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "plate_drift_no_dwell_transient",
+   "value": 96.09,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_d40",
+   "note": "after 110 layers (12 min), cycle mean; swing within a layer 21.31 K; +10 K at layer 1",
+   "A": 0.6
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "block_tc_max_no_dwell",
+   "value": 205.4,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_d40",
+   "note": "",
    "A": 0.6
   },
   {
@@ -863,6 +1051,26 @@
   },
   {
    "config": "FT-1V",
+   "metric": "plate_drift_no_dwell_transient",
+   "value": 40.64,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_d40",
+   "note": "after 110 layers (12 min), cycle mean; swing within a layer 10.67 K; +10 K at layer 2; the Ø40 cassette's case (thermal.md: FT-1V carries case 3 over)",
+   "A": 0.3
+  },
+  {
+   "config": "FT-1V",
+   "metric": "block_tc_max_no_dwell",
+   "value": 200.7,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_d40",
+   "note": "; the Ø40 cassette's case (thermal.md: FT-1V carries case 3 over)",
+   "A": 0.3
+  },
+  {
+   "config": "FT-1V",
    "metric": "block_heater_no_dwell",
    "value": 24.29,
    "unit": "W",
@@ -919,6 +1127,26 @@
    "status": "simulated",
    "source": "analysis/configurations/thermal_fe.py:laser_d40",
    "note": "Ø40 first coupons (3 x 10 mm + 2 x 5 mm cubes), 10 mm, 6.46 s layers, A = 0.6 (69.3 W absorbed): steady rise of the substrate top center's cycle mean; the Ø40 cassette's case (thermal.md: FT-1V carries case 3 over)",
+   "A": 0.6
+  },
+  {
+   "config": "FT-1V",
+   "metric": "plate_drift_no_dwell_transient",
+   "value": 96.09,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_d40",
+   "note": "after 110 layers (12 min), cycle mean; swing within a layer 21.31 K; +10 K at layer 1; the Ø40 cassette's case (thermal.md: FT-1V carries case 3 over)",
+   "A": 0.6
+  },
+  {
+   "config": "FT-1V",
+   "metric": "block_tc_max_no_dwell",
+   "value": 205.4,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_d40",
+   "note": "; the Ø40 cassette's case (thermal.md: FT-1V carries case 3 over)",
    "A": 0.6
   },
   {
@@ -992,6 +1220,26 @@
   },
   {
    "config": "FT-1T3",
+   "metric": "plate_drift_no_dwell_transient",
+   "value": 18.86,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_t3",
+   "note": "after 24 layers (16 min), cycle mean; swing within a layer 4.05 K; +10 K at layer 3",
+   "A": 0.3
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "block_tc_max_no_dwell",
+   "value": 200.8,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_t3",
+   "note": "",
+   "A": 0.3
+  },
+  {
+   "config": "FT-1T3",
    "metric": "block_heater_no_dwell",
    "value": 48.11,
    "unit": "W",
@@ -1048,6 +1296,26 @@
    "status": "simulated",
    "source": "analysis/configurations/thermal_fe.py:laser_t3",
    "note": "T3 three bars, 11 mm, 39.9 s layers, A = 0.6 (125.1 W absorbed): steady rise of the mean of the three blanks' top's cycle mean",
+   "A": 0.6
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "plate_drift_no_dwell_transient",
+   "value": 52.86,
+   "unit": "K",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_t3",
+   "note": "after 24 layers (16 min), cycle mean; swing within a layer 8.56 K; +10 K at layer 1",
+   "A": 0.6
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "block_tc_max_no_dwell",
+   "value": 204.7,
+   "unit": "C",
+   "status": "simulated",
+   "source": "analysis/configurations/thermal_fe.py:lasertr_t3",
+   "note": "",
    "A": 0.6
   },
   {
@@ -58951,6 +59219,17 @@
      "block_mean_C": 197.77,
      "plate_tc_C": 201.72,
      "deck_mean_C": 36.35
+    },
+    {
+     "case": "conv_steady_d40_0.7",
+     "mesh_scale": 0.7,
+     "nodes": 114090,
+     "Q_total_W": 56.662,
+     "Q_plate_W": 10.716,
+     "Q_block_W": 45.946,
+     "block_mean_C": 197.77,
+     "plate_tc_C": 201.73,
+     "deck_mean_C": 36.39
     }
    ]
   },
@@ -58979,6 +59258,17 @@
      "block_mean_C": 199.11,
      "plate_tc_C": 201.56,
      "deck_mean_C": 36.07
+    },
+    {
+     "case": "conv_steady_t3_0.8",
+     "mesh_scale": 0.8,
+     "nodes": 125337,
+     "Q_total_W": 106.902,
+     "Q_plate_W": 30.655,
+     "Q_block_W": 76.247,
+     "block_mean_C": 198.96,
+     "plate_tc_C": 201.57,
+     "deck_mean_C": 36.12
     }
    ]
   },
@@ -59022,22 +59312,31 @@
   },
   {
    "check": "lasertr_d40",
-   "status": "base case not run",
-   "cases": []
+   "status": "not run",
+   "cases": [
+    "lasertr_d40"
+   ]
   },
   {
    "check": "lasertr_t3",
-   "status": "base case not run",
-   "cases": []
+   "status": "not run",
+   "cases": [
+    "lasertr_t3"
+   ]
   }
  ],
  "meta": {
   "fe_cases": [
+   "conv_steady_d40_0.7",
    "conv_steady_d40_1.3",
+   "conv_steady_t3_0.8",
    "conv_steady_t3_1.3",
    "laser_d40",
    "laser_t3",
+   "lasertr_d40",
+   "lasertr_t3",
    "steady_d40",
+   "steady_ft1v",
    "steady_t3",
    "warmup_d40",
    "warmup_t3"
@@ -59046,7 +59345,7 @@
   "fe_model": {
    "model": "current",
    "ft_model": "fast-track/cad/ft_model.py",
-   "updated_utc": "2026-12-11 20:35:04"
+   "updated_utc": "2026-12-11 20:58:24"
   },
   "window_lens": true,
   "reference_builds": {
