@@ -12,108 +12,108 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
-| S1 | 142 | 6 | 18 | 0 | - |
-| S2 | 228 | 6 | 46 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 21.76, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
-| FT-0 | 439 | 6 | 99 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 530 | 6 | 131 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 552 | 5 | 156 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 525 | 6 | 129 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 523 | 6 | 125 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 525 | 6 | 126 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
+| S1 | 142 | 6 | 17 | 0 | - |
+| S2 | 228 | 6 | 45 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 21.76, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
+| FT-0 | 439 | 6 | 98 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 530 | 6 | 130 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 552 | 5 | 154 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 525 | 6 | 128 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 523 | 6 | 124 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 525 | 6 | 125 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
 
 **S1 clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3570.8 |
+| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
 | Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
 | hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
 | Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.8 port, facing up) | 717.1 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 6744.0 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
 
 
 **S2 clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3570.8 |
+| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
 | Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
 | hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
 | Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.8 port, facing up) | 717.1 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 6744.0 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
 
 
 **FT-0 clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3570.8 |
+| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
 | Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
 | hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
 | Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.8 port, facing up) | 717.1 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 6744.0 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
 
 
 **FT-1 clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3570.8 |
+| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
 | Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
 | hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
 | Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.8 port, facing up) | 717.1 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 6744.0 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
 
 
 **FT-1V clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 2099.7 |
+| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 2063.3 |
 | hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
 | Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.8 port, facing up) | 717.1 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 6744.0 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
 
 
 **FT-1 (Thorlabs piston) clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3570.8 |
+| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
 | Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
 | hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
 | Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.8 port, facing up) | 717.1 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 6744.0 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
 
 
 **FT-1 (bed d40) clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3570.8 |
+| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
 | Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
 | hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
 | Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.8 port, facing up) | 717.1 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 6744.0 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
 
 
 **FT-1 (bed d25) clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3570.8 |
+| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
 | Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
 | hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
 | Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.8 port, facing up) | 717.1 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 6744.0 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
+| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
 
 
 Designed contacts (FT-1):
@@ -130,7 +130,6 @@ Designed contacts (FT-1):
 | hurrySCAN push-ins: water in and out, air | Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | 32.2 | plugs and tubes on the head's sockets and push-ins |
 | LINOS label | Beam-tube lens collar, clamped on the lens (MK-10) | 21.7 | #348: the lens's printed label is under the collar: note its serial before fitting MK-10 |
 | Scan-head flange plate (MK-09) | Head-plate top flange on both cross-beams (MK-09) | 38908.8 | top flange welded to the flange plate |
-| hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | hurrySCAN input plate's rail (on the head's 2 x M6) | 136.2 | plate and gusset on the base plate |
 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Fibre bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip) | 1608.5 | restrictor on the laser's rear connector strip |
 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Keep-out: the laser's mating plugs and water hose ends | 7087.0 | plugs on the strip's sockets, hoses on the water fittings |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Poured-in-place door gasket | 4704.6 | the bead pressed on the collar's rolled edge, as Saginaw's STEP has it |
@@ -362,11 +361,11 @@ Designed contacts (FT-1):
 
 | state | length_mm | bends | min_R_mm | unstressed_ok | stressed_ok | spare_at_5m_mm | high_run_above_bench_mm |
 |---|---|---|---|---|---|---|---|
-| S1 | 1869.0 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3131.0 | 1139.4 |
-| S2 | 1869.0 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3131.0 | 1139.4 |
-| FT-0 | 1869.0 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3131.0 | 1139.4 |
-| FT-1 | 1869.0 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3131.0 | 1139.4 |
-| FT-1V | 1883.8 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3116.2 | 1154.1 |
+| S1 | 1869.3 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3130.7 | 1139.7 |
+| S2 | 1869.3 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3130.7 | 1139.7 |
+| FT-0 | 1869.3 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3130.7 | 1139.7 |
+| FT-1 | 1869.3 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3130.7 | 1139.7 |
+| FT-1V | 1884.1 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3115.9 | 1154.4 |
 
 
 The spare fiber is drawn as a keep-out coil (R 150) hung on the riser behind the laser. Nothing holds the riser or the high run yet: see `vendor/laser-optics/out/keepouts.md` for the room they take behind the bench.

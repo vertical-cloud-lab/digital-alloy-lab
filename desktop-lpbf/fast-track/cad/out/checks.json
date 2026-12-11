@@ -7,7 +7,7 @@
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
      "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3570.8
+     "volume_mm3": 3494.9
     },
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -26,13 +26,13 @@
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.8 port, facing up)",
-     "volume_mm3": 717.1
+     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+     "volume_mm3": 929.2
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 6744.0
+     "volume_mm3": 5425.7
     }
    ],
    "contacts": [
@@ -89,12 +89,6 @@
      "b": "Head-plate top flange on both cross-beams (MK-09)",
      "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
-    },
-    {
-     "a": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 136.2,
-     "why": "plate and gusset on the base plate"
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
@@ -154,7 +148,7 @@
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
      "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3570.8
+     "volume_mm3": 3494.9
     },
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -173,13 +167,13 @@
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.8 port, facing up)",
-     "volume_mm3": 717.1
+     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+     "volume_mm3": 929.2
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 6744.0
+     "volume_mm3": 5425.7
     }
    ],
    "contacts": [
@@ -242,12 +236,6 @@
      "b": "Head-plate top flange on both cross-beams (MK-09)",
      "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
-    },
-    {
-     "a": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 136.2,
-     "why": "plate and gusset on the base plate"
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
@@ -702,7 +690,7 @@
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
      "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3570.8
+     "volume_mm3": 3494.9
     },
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -721,13 +709,13 @@
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.8 port, facing up)",
-     "volume_mm3": 717.1
+     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+     "volume_mm3": 929.2
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 6744.0
+     "volume_mm3": 5425.7
     }
    ],
    "contacts": [
@@ -790,12 +778,6 @@
      "b": "Head-plate top flange on both cross-beams (MK-09)",
      "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
-    },
-    {
-     "a": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 136.2,
-     "why": "plate and gusset on the base plate"
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
@@ -1380,7 +1362,7 @@
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
      "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3570.8
+     "volume_mm3": 3494.9
     },
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -1399,13 +1381,13 @@
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.8 port, facing up)",
-     "volume_mm3": 717.1
+     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+     "volume_mm3": 929.2
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 6744.0
+     "volume_mm3": 5425.7
     }
    ],
    "contacts": [
@@ -1468,12 +1450,6 @@
      "b": "Head-plate top flange on both cross-beams (MK-09)",
      "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
-    },
-    {
-     "a": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 136.2,
-     "why": "plate and gusset on the base plate"
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
@@ -2668,7 +2644,7 @@
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
      "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 2099.7
+     "volume_mm3": 2063.3
     },
     {
      "a": "hurrySCAN labels: type plate, SCAN check, socket names",
@@ -2682,13 +2658,13 @@
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.8 port, facing up)",
-     "volume_mm3": 717.1
+     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+     "volume_mm3": 929.2
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 6744.0
+     "volume_mm3": 5425.7
     }
    ],
    "contacts": [
@@ -2751,12 +2727,6 @@
      "b": "Head-plate top flange on both cross-beams (MK-09)",
      "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
-    },
-    {
-     "a": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 136.2,
-     "why": "plate and gusset on the base plate"
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
@@ -2901,12 +2871,6 @@
      "b": "Window-stack screws, M4 x 12 flat head, flush (6)",
      "volume_mm3": 443.2,
      "why": "screws"
-    },
-    {
-     "a": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
-     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
-     "volume_mm3": 0.7,
-     "why": "leads leave the cartridges"
     },
     {
      "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
@@ -4022,7 +3986,7 @@
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
      "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3570.8
+     "volume_mm3": 3494.9
     },
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -4041,13 +4005,13 @@
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.8 port, facing up)",
-     "volume_mm3": 717.1
+     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+     "volume_mm3": 929.2
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 6744.0
+     "volume_mm3": 5425.7
     }
    ],
    "contacts": [
@@ -4110,12 +4074,6 @@
      "b": "Head-plate top flange on both cross-beams (MK-09)",
      "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
-    },
-    {
-     "a": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 136.2,
-     "why": "plate and gusset on the base plate"
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
@@ -4886,7 +4844,7 @@
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
      "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3570.8
+     "volume_mm3": 3494.9
     },
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -4905,13 +4863,13 @@
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.8 port, facing up)",
-     "volume_mm3": 717.1
+     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+     "volume_mm3": 929.2
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 6744.0
+     "volume_mm3": 5425.7
     }
    ],
    "contacts": [
@@ -4974,12 +4932,6 @@
      "b": "Head-plate top flange on both cross-beams (MK-09)",
      "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
-    },
-    {
-     "a": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 136.2,
-     "why": "plate and gusset on the base plate"
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
@@ -5969,7 +5921,7 @@
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
      "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3570.8
+     "volume_mm3": 3494.9
     },
     {
      "a": "Gantry braces: a diagonal per side, two knee braces at the back",
@@ -5988,13 +5940,13 @@
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.8 port, facing up)",
-     "volume_mm3": 717.1
+     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+     "volume_mm3": 929.2
     },
     {
      "a": "Head-plate gussets, 3 (MK-09)",
      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 6744.0
+     "volume_mm3": 5425.7
     }
    ],
    "contacts": [
@@ -6057,12 +6009,6 @@
      "b": "Head-plate top flange on both cross-beams (MK-09)",
      "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
-    },
-    {
-     "a": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 136.2,
-     "why": "plate and gusset on the base plate"
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
@@ -6873,7 +6819,7 @@
     "bench_blocked_in_place": 4,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 49
+    "seconds": 33
    },
    "bends": [
     {
@@ -8145,7 +8091,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 40
+    "seconds": 43
    },
    "bends": [
     {
@@ -9557,7 +9503,7 @@
     "bench_blocked_in_place": 3,
     "by_hand": 11,
     "by_hand_blocked": 0,
-    "seconds": 96
+    "seconds": 54
    },
    "bends": [
     {
@@ -10846,7 +10792,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 35
+    "seconds": 34
    },
    "bends": [
     {
@@ -12219,7 +12165,7 @@
     "bench_blocked_in_place": 7,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 35
+    "seconds": 39
    },
    "bends": [
     {
@@ -13579,7 +13525,7 @@
  },
  "fiber": {
   "S1": {
-   "length_mm": 1869.0,
+   "length_mm": 1869.3,
    "n_bends": 3,
    "min_R_mm": 145.0,
    "bends": [
@@ -13604,15 +13550,15 @@
     -36.8
    ],
    "end": [
-    -179.4,
+    -179.6,
     -59.9,
-    571.8
+    572.1
    ],
-   "spare_at_5m_mm": 3131.0,
-   "high_run_above_bench_mm": 1139.4
+   "spare_at_5m_mm": 3130.7,
+   "high_run_above_bench_mm": 1139.7
   },
   "S2": {
-   "length_mm": 1869.0,
+   "length_mm": 1869.3,
    "n_bends": 3,
    "min_R_mm": 145.0,
    "bends": [
@@ -13637,15 +13583,15 @@
     -36.8
    ],
    "end": [
-    -179.4,
+    -179.6,
     -59.9,
-    571.8
+    572.1
    ],
-   "spare_at_5m_mm": 3131.0,
-   "high_run_above_bench_mm": 1139.4
+   "spare_at_5m_mm": 3130.7,
+   "high_run_above_bench_mm": 1139.7
   },
   "FT-0": {
-   "length_mm": 1869.0,
+   "length_mm": 1869.3,
    "n_bends": 3,
    "min_R_mm": 145.0,
    "bends": [
@@ -13670,15 +13616,15 @@
     -36.8
    ],
    "end": [
-    -179.4,
+    -179.6,
     -59.9,
-    571.8
+    572.1
    ],
-   "spare_at_5m_mm": 3131.0,
-   "high_run_above_bench_mm": 1139.4
+   "spare_at_5m_mm": 3130.7,
+   "high_run_above_bench_mm": 1139.7
   },
   "FT-1": {
-   "length_mm": 1869.0,
+   "length_mm": 1869.3,
    "n_bends": 3,
    "min_R_mm": 145.0,
    "bends": [
@@ -13703,15 +13649,15 @@
     -36.8
    ],
    "end": [
-    -179.4,
+    -179.6,
     -59.9,
-    571.8
+    572.1
    ],
-   "spare_at_5m_mm": 3131.0,
-   "high_run_above_bench_mm": 1139.4
+   "spare_at_5m_mm": 3130.7,
+   "high_run_above_bench_mm": 1139.7
   },
   "FT-1V": {
-   "length_mm": 1883.8,
+   "length_mm": 1884.1,
    "n_bends": 3,
    "min_R_mm": 145.0,
    "bends": [
@@ -13736,12 +13682,12 @@
     -36.8
    ],
    "end": [
-    -179.4,
+    -179.6,
     -59.9,
-    586.5
+    586.8
    ],
-   "spare_at_5m_mm": 3116.2,
-   "high_run_above_bench_mm": 1154.1
+   "spare_at_5m_mm": 3115.9,
+   "high_run_above_bench_mm": 1154.4
   }
  },
  "tube_removal": {
