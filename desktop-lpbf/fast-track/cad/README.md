@@ -117,8 +117,11 @@ PyVista, python-fcl and trimesh.
     the right exhaust line, and the union goes in from inside with the bed out. Union 2's inside nut (FT-1) takes a
     7/8 in. crowfoot on a 3/8 in. drive, no extension: `gv_checks.py` now tries #361's crowfoot set on any nut neither
     wrench can swing on. The exhaust tee is made up before the cables are routed past it (`BEFORE_CABLES`); no
-    cables moved. FT-1V's elbow clamp has its wing nut to the front, and the bellows clamp on the pump to +y. Blocked
-    nuts, backups and hand-turned joints are 0 in FT-0, FT-1 and FT-1V.
+    cables moved. FT-1V's elbow clamp has its wing nut to the front, and the bellows clamp on the pump toward the
+    room. Blocked nuts, backups and hand-turned joints are 0 in FT-0, FT-1 (each bed) and FT-1V. FT-1V's pump is
+    fitted to McMaster's product image (`vendor/gas-vacuum/gv_pump_fit.py`: silhouette IoU 0.910, still C), which puts
+    its intake under the grip: the flare adapter lies along +x on the cross's side branch, taken to be the 3/8 in.
+    one, and the pump stands about 370 mm farther left, so the drawn bellows is 91 in. (3497N23 is 24 in.).
   - *The argon supply is drawn from its makers' parts (#363, child 3).* The cylinders stand in a Justrite 35306
     stand, and their Sherwood GSV58061 valves fit under the 152 mm cap. FT-1's left-hand Harris 9103310 header sits
     on its 9103308 bracket, and McMaster's 7915A3 hose and adapters run from the 25GX to the RMC-104. In FT-0 and
