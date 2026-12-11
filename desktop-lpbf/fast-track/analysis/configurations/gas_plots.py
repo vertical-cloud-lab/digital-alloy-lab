@@ -135,9 +135,12 @@ def plot_shear():
     f.suptitle("Gas shear on every bed is in the range where powder can start to lift.\n"
                f"The three-bar bed is {near}: {span} against {R.PICKUP_HI:.3f} Pa.",
                fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
+    xf = [(nm, load(f"{w}-xfine")) for w, nm in (("box", "box"), ("cube", "cube"))]
+    xf = "; ".join(f"{nm} {r['bed_shear_Pa']['build_area_d30']['max']:.3f} Pa" for nm, r in xf if r)
+    xf = f"\nHighest on the x 0.63 mesh check: {xf}." if xf else ""
     return st.save(f, "gas-bed-shear-vs-pickup.png",
-                   sub="Ø40: 27 L/min, fine meshes; three-bar bed: 86 L/min, the fix's fine mesh (ft1t3.json) and today's drawing (medium mesh).\n"
-                       "Range: Shao & Lu (2000) for 63 µm AlSi10Mg, 0.053 to 0.118 Pa")
+                   sub="Ø40: 27 L/min, fine meshes; three-bar bed: 86 L/min, the fix's fine mesh (ft1t3.json) and today's drawing (medium mesh)."
+                       + xf + " Range: Shao & Lu (2000) for 63 µm AlSi10Mg, 0.053 to 0.118 Pa")
 
 
 def plot_spatter(field, alloy, name, where):

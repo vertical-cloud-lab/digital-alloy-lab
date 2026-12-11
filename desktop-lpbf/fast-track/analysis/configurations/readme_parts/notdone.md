@@ -1,10 +1,10 @@
 ## Not done
 
-State at 23:00 UTC on 2026-12-11. Cases marked "running" land in later commits on the same branch.
+State at 23:45 UTC on 2026-12-11. One case is still running: the fine mesh of the three-bar bed's gas flow on today's CAD. If it finishes, it lands in a later commit on the same branch.
 
 | Area | Not done | Why it matters |
 |---|---|---|
-| Gas | A fourth mesh for the cube, whose sheet speed still rises 3 % a refinement. | The cube's gas numbers are good to about 5 %; the box's sheet speed is settled to 1.4 %. |
+| Gas | A mesh fine enough near the powder to settle the peak shear on the Ø40 bed. It still moves 4 % (box) and 11 % (cube) between the two finest meshes. | Sheet speeds are settled to 1.0 to 1.4 %. The peak shear is given as a range: 0.064 to 0.067 Pa in the box, 0.067 to 0.076 Pa in the cube. |
 | Gas | A fine mesh for the three-bar bed on today's CAD. Its peak shear fell 12 % from coarse to medium. | The table quotes the repo's fine mesh of the same nozzle fix (0.106 Pa); today's medium mesh gives 0.109 Pa. |
 | Gas | `PR266`'s flow; 316L's lift range; flow rates other than the design's (one case at 120 % in the cube). | |
 | Thermal | Layer-by-layer runs for each class of laser (the per-laser drift comes from the steady sweeps), and mesh checks of the Ø25 sleeve and the cooler-block cases. `FT-1V`'s and `FT-0`'s set points rest on the Ø40 bed's mesh check. | |

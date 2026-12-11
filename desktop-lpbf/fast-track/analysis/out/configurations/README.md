@@ -74,15 +74,15 @@ Every record carries one of these:
    three-bar hopper's 1.5 mm slit drops 2.0 (section 5). The three-bar bed's gas flow has the least margin against
    lifting powder: its peak shear is 0.106 to 0.109 Pa, 90 to 92 % of the top of the range where loose powder can
    start to lift (section 3).
-   The vacuum cube gives the same gas sheet as the box, but its window sits about 100 mm higher, so window heating
-   moves the focus 3.3 times as far (section 2), and its pump needs a fourth circuit (section 6).
+   The vacuum cube's gas sheet is within 3 % of the box's, but its window sits about 100 mm higher, so window
+   heating moves the focus 3.3 times as far (section 2), and its pump needs a fourth circuit (section 6).
 
-Every number above is a model result or a hand calculation. Nothing has been built or measured, the gas-flow
-numbers are good to about 5 % (section 8), and 316L is an estimate throughout.
+Every number above is a model result or a hand calculation. Nothing has been built or measured. In the gas flow the
+sheet speeds are good to about 2 % and the peak shears to about 10 % (section 3). 316L is an estimate throughout.
 
 ## The table at a glance
 
-33 rows and 182 columns in `configurations.csv`; 9,824 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
+33 rows and 182 columns in `configurations.csv`; 9,923 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
 `metrics.csv` says what each column means and where it came from.
 
 ### Machines
@@ -348,33 +348,37 @@ three-bar bed on today's CAD and all spatter; `from repo` for the three-bar bed'
 mesh study.
 
 **What was computed.** The argon cross-flow over the bed in OpenFOAM, on today's CAD: the Ø40 bed in the purge box
-(four meshes) and in the vacuum cube (three meshes), the three-bar bed (two meshes), and the cube once more at 120 %
-flow. From each flow field: the speed of the gas sheet 3 mm over the build area, the shear at the powder against the
+and in the vacuum cube (four meshes each), the three-bar bed (two meshes), and the cube once more at 120 % flow.
+From each flow field: the speed of the gas sheet 3 mm over the build area, the shear at the powder against the
 range where loose powder starts to lift, the share of fume that reaches the collector, and where spatter droplets of
 10 to 150 µm land.
 
 **What it shows.**
 
-- **The cube and the box give the same gas sheet.** Over the Ø40 bed the sheet runs at 2.63 m/s in the box and
-  2.56 m/s in the cube on their fine meshes, and the two differ by less than 0.01 m/s on the medium ones. That
-  0.07 m/s is no more than the cube still changes with its mesh. The enclosure is not a reason to pick one over the
-  other.
+- **The cube's gas sheet is about 3 % slower than the box's.** Over the Ø40 bed the sheet runs at 2.63 m/s in the
+  box and 2.56 m/s in the cube on their fine meshes, and at 2.65 and 2.58 m/s on the finest ones, so the gap holds
+  as the meshes are refined. Both averages are over the 2.5 m/s target, but the sheet is at the target or faster
+  over 84 % of the build area in the box and over 65 % in the cube. Going by the 120 % case below, about 1 L/min
+  more argon would close the gap (an estimate; that case was not run), so the gas flow is not a reason to pick one
+  enclosure over the other.
 - **The three-bar bed runs faster,** 2.85 to 2.93 m/s over the blanks at its 86 L/min.
 - **The shear at the powder is inside the range where loose 63 µm powder can start to lift, on every bed.** That
-  range runs from 0.053 to 0.118 Pa. The peak is 0.064 Pa on the Ø40 bed in the box and 0.067 Pa in the cube, a
-  little over the bottom. On the three-bar bed it is 0.106 Pa on the repo's fine mesh and 0.109 Pa on today's CAD at
-  the medium mesh, 90 to 92 % of the top. The three-bar bed's flow has the least margin against lifting powder.
-- **The gas cuts the spatter that falls back on the part by a factor of 6 to 16.** On the Ø40 bed 3.3 % of
-  AlSi10Mg droplets land back on the build area, against 52 % in still argon, and 3.0 % of 316L against 37 %. On the
-  three-bar bed 5.9 % and 6.5 % land back, against 59 % and 42 %.
+  range runs from 0.053 to 0.118 Pa. On the Ø40 bed the peak is 0.064 to 0.067 Pa in the box and 0.067 to 0.076 Pa
+  in the cube (the fine and the finest mesh of each), 55 to 64 % of the top. On the three-bar bed it is 0.106 Pa on
+  the repo's fine mesh and 0.109 Pa on today's CAD at the medium mesh, 90 to 92 % of the top. The three-bar bed's
+  flow has the least margin against lifting powder.
+- **The gas cuts the spatter that falls back on the part by a factor of 6 to 20.** On the Ø40 bed about 3 % of the
+  droplets of either alloy land back on the build area (2.6 to 3.3 % across the box, the cube and their two finest
+  meshes), against 52 % of AlSi10Mg and 37 % of 316L in still argon. On the three-bar bed 5.9 % and 6.5 % land
+  back, against 59 % and 42 %.
 - **Large droplets are the ones that escape the sheet.** Droplets of 60 µm and less are almost all carried off. Of
   the 100 and 150 µm droplets about a third fly up out of the sheet to the walls and roof, and 9 % (AlSi10Mg) to
   19 % (316L) reach the cover slide.
-- **Fume reaches the collector on the first pass:** 99 to 100 % in the box, 98 % in the cube and 90 to 93 % on the
-  three-bar bed.
-- **More flow buys little and costs margin.** At 120 % flow in the cube (32.4 L/min, medium mesh) the sheet speeds
-  up by 19 %, to 2.96 m/s, and the peak shear rises by 31 %, to 0.092 Pa, 78 % of the lift range's top. Spatter back
-  on the build area falls only from 2.8 to 2.2 % (AlSi10Mg).
+- **Fume reaches the collector on the first pass:** 99 to 100 % in the box, 98 to 99 % in the cube and 90 to 93 %
+  on the three-bar bed.
+- **More flow buys little spatter and costs margin.** At 120 % flow in the cube (32.4 L/min, medium mesh) the sheet
+  speeds up by 19 %, to 2.96 m/s, and all of the build area is over the target. The peak shear rises by 31 %, to
+  0.092 Pa, 78 % of the lift range's top. Spatter back on the build area falls only from 2.8 to 2.2 % (AlSi10Mg).
 
 ![Where AlSi10Mg spatter lands on the Ø40 bed](plots/gas-spatter-alsi10mg-d40.png)
 
@@ -384,15 +388,18 @@ launch speeds of 1, 3 and 10 m/s at 30, 60 and 90° from random points of the bu
 
 **Limits.**
 
-- **The Ø40 box needed a fourth mesh to settle.** Its sheet speed rose 4.8 % and 5.3 % over the first two
-  refinements and 0.7 % at the third, to 2.65 m/s on 899,285 cells. The table quotes the fine mesh, 2.63 m/s, so
-  that the box and the cube compare on the same level; with the expected order of 2 the estimated error is 1.4 %
-  (2.61 to 2.69 m/s). The peak shear moves back and forth within 5 % (0.064 Pa fine, 0.067 Pa finest). The share
-  of spatter that lands back on the build area moves by under 0.3 points.
-- **The cube is within 5 % but still rising:** at the last refinement its sheet speed rises 3.1 % and its peak shear
-  falls 4.0 %, after rising 6.1 % at the one before. A fourth mesh was not run for it. The likely reason both
-  cases converge slowly is the sheet itself: it is 4 mm tall and has only 5, 8 and 10 cells across its height on the
-  coarse, medium and fine meshes.
+- **The sheet speed over the Ø40 bed is settled, in the box and in the cube, and each needed a fourth mesh to show
+  it.** Over the three refinements it rose 4.8 %, 5.3 % and 0.7 % in the box, to 2.65 m/s on 899,285 cells, and
+  6.3 %, 3.1 % and 0.5 % in the cube, to 2.58 m/s on 852,078 cells. The table quotes the fine meshes (2.63 and
+  2.56 m/s). With the expected order of 2 the estimated error is 1.4 % in the box (2.61 to 2.69 m/s) and 1.0 % in
+  the cube (2.55 to 2.61 m/s). The likely reason both cases converge slowly is the sheet itself: it is 4 mm tall and
+  has only 5, 8 and 10 cells across its height on the coarse, medium and fine meshes.
+- **The peak shear on the Ø40 bed is not settled to better than about 10 %.** It goes back and forth with the mesh:
+  0.070, 0.064 and 0.067 Pa on the box's three finest meshes, and 0.070, 0.067 and 0.076 Pa on the cube's. The last
+  step is +3.7 % in the box and +11 % in the cube, which is why the peak is given as a range above. Between the two
+  finest meshes the mean shear on the build area moves by 4 to 7 % and the speed 1 mm over the bed by 5 to 7 %: the
+  layer nearest the powder is the least resolved part of these flows. The share of spatter that lands back on the
+  build area moves by 0.2 points or less in the box and by 0.5 to 0.7 points in the cube.
 - **The three-bar bed on today's CAD was run on two meshes.** Its sheet speed is settled (+0.9 % from coarse to
   medium). Its peak shear is not: it fell 12 %, from 0.122 Pa (coarse, over the lift range's top) to 0.109 Pa
   (medium), so the 0.122 Pa was the coarse mesh and not the new CAD. No fine mesh was run. The table's headline flow
@@ -661,6 +668,11 @@ one's value against the coarser one's.
 |  |  | fume caught (%) | 7.31 → 5.85 | 237,119 → 446,655 | 96.15 → 97.98 | +1.9 % | re-run today |
 |  | FT-1V: spatter through the medium and the fine flow | spatter back on build area, AlSi10Mg, mean of 10-150 um (%) | 7.31 → 5.85 | 237,119 → 446,655 | 2.756 → 2.611 | -5.5 % | same 18000 launches on both fields (seed 20261211) |
 |  |  | spatter back on build area, 316L, mean of 10-150 um (%) | 7.31 → 5.85 | 237,119 → 446,655 | 2.856 → 2.711 | -5.3 % | same 18000 launches on both fields (seed 20261211) |
+|  | FT-1V: Ø40 bed in the 12 in. cube, 27 L/min, current CAD (fine to xfine) | sheet speed 3mm mean (m/s) | 5.85 → 4.63 | 446,655 → 852,078 | 2.565 → 2.578 | +0.5 % | re-run today |
+|  |  | bed shear max (Pa) | 5.85 → 4.63 | 446,655 → 852,078 | 0.06739 → 0.07583 | +11.1 % | re-run today |
+|  |  | fume caught (%) | 5.85 → 4.63 | 446,655 → 852,078 | 97.98 → 99.23 | +1.3 % | re-run today |
+|  | FT-1V: spatter through the fine and the xfine flow | spatter back on build area, AlSi10Mg, mean of 10-150 um (%) | 5.85 → 4.63 | 446,655 → 852,078 | 2.611 → 3.278 | +20.3 % | same 18000 launches on both fields (seed 20261211) |
+|  |  | spatter back on build area, 316L, mean of 10-150 um (%) | 5.85 → 4.63 | 446,655 → 852,078 | 2.711 → 3.244 | +16.4 % | same 18000 launches on both fields (seed 20261211) |
 |  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min, current CAD (coarse to medium) | sheet speed 3mm mean (m/s) | 11.7 → 7.28 | 227,542 → 804,594 | 2.907 → 2.934 | +0.9 % | re-run today |
 |  |  | bed shear max (Pa) | 11.7 → 7.28 | 227,542 → 804,594 | 0.1222 → 0.1089 | -12.2 % | re-run today |
 |  |  | fume caught (%) | 11.7 → 7.28 | 227,542 → 804,594 | 86.12 → 89.57 | +3.9 % | re-run today |
@@ -673,7 +685,7 @@ one's value against the coarser one's.
 |  |  | bed shear max (Pa) | 7.27 → 5.81 | 769,507 → 1,484,313 | 0.1035 → 0.1059 | +2.3 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 |  |  | fume caught (%) | 7.27 → 5.81 | 769,507 → 1,484,313 | 89.73 → 93.12 | +3.6 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 
-94 of the 288 checked quantities are shown. The rest, with the full notes, are in [`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) and [`gas/convergence.csv`](gas/convergence.csv).
+99 of the 301 checked quantities are shown. The rest, with the full notes, are in [`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) and [`gas/convergence.csv`](gas/convergence.csv).
 
 For the structure cases the table shows the first natural frequency. The lens's drop changes by up to 3 % between
 meshes and the spot shift under gravity by up to 5 %; those rows are in `struct/convergence.csv`.
@@ -688,8 +700,8 @@ meshes and the spot shift under gravity by up to 5 %; those rows are in `struct/
   cases and 1.0 for the steady ones, with 0.7 to 0.85 for the checks. Node counts and time steps are in
   [`thermal/README.md`](thermal/README.md).
 - **Gas:** OpenFOAM v2406, steady `simpleFoam` with the k-ω SST model. One factor scales the cell size at every
-  refinement level: coarse 1.6, medium 1.0 (the mesh of the repo's earlier cases), fine 0.8 and, for the Ø40 box only,
-  extra fine 0.63. Cell counts and the Richardson estimate for each case are in [`gas/README.md`](gas/README.md).
+  refinement level: coarse 1.6, medium 1.0 (the mesh of the repo's earlier cases), fine 0.8 and, for the Ø40 bed in the box and in
+  the cube, extra fine 0.63. Cell counts and the Richardson estimate for each case are in [`gas/README.md`](gas/README.md).
 
 **Seeds.**
 
@@ -704,11 +716,11 @@ runs used one thread each.
 
 ## Not done
 
-State at 23:00 UTC on 2026-12-11. Cases marked "running" land in later commits on the same branch.
+State at 23:45 UTC on 2026-12-11. One case is still running: the fine mesh of the three-bar bed's gas flow on today's CAD. If it finishes, it lands in a later commit on the same branch.
 
 | Area | Not done | Why it matters |
 |---|---|---|
-| Gas | A fourth mesh for the cube, whose sheet speed still rises 3 % a refinement. | The cube's gas numbers are good to about 5 %; the box's sheet speed is settled to 1.4 %. |
+| Gas | A mesh fine enough near the powder to settle the peak shear on the Ø40 bed. It still moves 4 % (box) and 11 % (cube) between the two finest meshes. | Sheet speeds are settled to 1.0 to 1.4 %. The peak shear is given as a range: 0.064 to 0.067 Pa in the box, 0.067 to 0.076 Pa in the cube. |
 | Gas | A fine mesh for the three-bar bed on today's CAD. Its peak shear fell 12 % from coarse to medium. | The table quotes the repo's fine mesh of the same nozzle fix (0.106 Pa); today's medium mesh gives 0.109 Pa. |
 | Gas | `PR266`'s flow; 316L's lift range; flow rates other than the design's (one case at 120 % in the cube). | |
 | Thermal | Layer-by-layer runs for each class of laser (the per-laser drift comes from the steady sweeps), and mesh checks of the Ø25 sleeve and the cooler-block cases. `FT-1V`'s and `FT-0`'s set points rest on the Ø40 bed's mesh check. | |
@@ -728,16 +740,28 @@ image `opencfd/openfoam-run:2406`. From `desktop-lpbf/fast-track/analysis/config
 
 ```bash
 python lasers.py                      # lasers.csv
-python machines_ref.py                # machines/
+python machines_ref.py                # machines/ and its three plots
 python process_window.py && python process_plots.py
 python powder_table.py && python powder_plots.py
 python power_table.py && python power_plots.py
-python thermal_fe.py run stage1       # finite-element cases, about an hour on one core; then stage2, conv, xcheck
+
+# thermal: finite-element cases by name or by group (stage1 is about an hour on one core)
+python thermal_fe.py list
+python thermal_fe.py run stage1 && python thermal_fe.py run stage2 && python thermal_fe.py run conv
 python thermal_window.py && python thermal_table.py && python thermal_plots.py
-python struct_cfg.py baseline flat gusset loads tnut conv   # CalculiX cases, minutes each at 12 mm
-python struct_report.py
-python gas_cases.py --help            # builds an OpenFOAM case; gas_run_case.sh runs it in Docker
-python gas_table.py
+
+# structure: CalculiX cases, minutes each at 12 mm; the conv* stages are the mesh checks
+python struct_cfg.py baseline flat gusset loads tnut fullhead conv conv16x conv9x conv_fh conv16y conv16s
+python struct_report.py all
+
+# gas: one OpenFOAM case at a time (box, cube or t3; coarse, medium, fine or xfine), solved in Docker
+python gas_table.py                                    # the cases already in the repo
+python gas_cases.py case box fine                      # writes /tmp/cfg-gas/box-fine
+./gas_run_case.sh /tmp/cfg-gas/box-fine mesh solve
+python gas_post.py case /tmp/cfg-gas/box-fine          # needs pyvista on PYTHONPATH
+python gas_spatter.py --help                           # spatter through a solved case
+python gas_post.py study && python gas_plots.py        # mesh study, results.json, plots
+
 python build_table.py                 # configurations.csv, configurations_long.csv, metrics.csv
 python readme_build.py                # this file
 ```

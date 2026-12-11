@@ -26,8 +26,8 @@
    three-bar hopper's 1.5 mm slit drops 2.0 (section 5). The three-bar bed's gas flow has the least margin against
    lifting powder: its peak shear is 0.106 to 0.109 Pa, 90 to 92 % of the top of the range where loose powder can
    start to lift (section 3).
-   The vacuum cube gives the same gas sheet as the box, but its window sits about 100 mm higher, so window heating
-   moves the focus 3.3 times as far (section 2), and its pump needs a fourth circuit (section 6).
+   The vacuum cube's gas sheet is within 3 % of the box's, but its window sits about 100 mm higher, so window
+   heating moves the focus 3.3 times as far (section 2), and its pump needs a fourth circuit (section 6).
 
-Every number above is a model result or a hand calculation. Nothing has been built or measured, the gas-flow
-numbers are good to about 5 % (section 8), and 316L is an estimate throughout.
+Every number above is a model result or a hand calculation. Nothing has been built or measured. In the gas flow the
+sheet speeds are good to about 2 % and the peak shears to about 10 % (section 3). 316L is an estimate throughout.

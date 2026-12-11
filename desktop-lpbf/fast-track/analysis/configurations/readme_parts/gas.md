@@ -6,33 +6,37 @@ three-bar bed on today's CAD and all spatter; `from repo` for the three-bar bed'
 mesh study.
 
 **What was computed.** The argon cross-flow over the bed in OpenFOAM, on today's CAD: the Ø40 bed in the purge box
-(four meshes) and in the vacuum cube (three meshes), the three-bar bed (two meshes), and the cube once more at 120 %
-flow. From each flow field: the speed of the gas sheet 3 mm over the build area, the shear at the powder against the
+and in the vacuum cube (four meshes each), the three-bar bed (two meshes), and the cube once more at 120 % flow.
+From each flow field: the speed of the gas sheet 3 mm over the build area, the shear at the powder against the
 range where loose powder starts to lift, the share of fume that reaches the collector, and where spatter droplets of
 10 to 150 µm land.
 
 **What it shows.**
 
-- **The cube and the box give the same gas sheet.** Over the Ø40 bed the sheet runs at 2.63 m/s in the box and
-  2.56 m/s in the cube on their fine meshes, and the two differ by less than 0.01 m/s on the medium ones. That
-  0.07 m/s is no more than the cube still changes with its mesh. The enclosure is not a reason to pick one over the
-  other.
+- **The cube's gas sheet is about 3 % slower than the box's.** Over the Ø40 bed the sheet runs at 2.63 m/s in the
+  box and 2.56 m/s in the cube on their fine meshes, and at 2.65 and 2.58 m/s on the finest ones, so the gap holds
+  as the meshes are refined. Both averages are over the 2.5 m/s target, but the sheet is at the target or faster
+  over 84 % of the build area in the box and over 65 % in the cube. Going by the 120 % case below, about 1 L/min
+  more argon would close the gap (an estimate; that case was not run), so the gas flow is not a reason to pick one
+  enclosure over the other.
 - **The three-bar bed runs faster,** 2.85 to 2.93 m/s over the blanks at its 86 L/min.
 - **The shear at the powder is inside the range where loose 63 µm powder can start to lift, on every bed.** That
-  range runs from 0.053 to 0.118 Pa. The peak is 0.064 Pa on the Ø40 bed in the box and 0.067 Pa in the cube, a
-  little over the bottom. On the three-bar bed it is 0.106 Pa on the repo's fine mesh and 0.109 Pa on today's CAD at
-  the medium mesh, 90 to 92 % of the top. The three-bar bed's flow has the least margin against lifting powder.
-- **The gas cuts the spatter that falls back on the part by a factor of 6 to 16.** On the Ø40 bed 3.3 % of
-  AlSi10Mg droplets land back on the build area, against 52 % in still argon, and 3.0 % of 316L against 37 %. On the
-  three-bar bed 5.9 % and 6.5 % land back, against 59 % and 42 %.
+  range runs from 0.053 to 0.118 Pa. On the Ø40 bed the peak is 0.064 to 0.067 Pa in the box and 0.067 to 0.076 Pa
+  in the cube (the fine and the finest mesh of each), 55 to 64 % of the top. On the three-bar bed it is 0.106 Pa on
+  the repo's fine mesh and 0.109 Pa on today's CAD at the medium mesh, 90 to 92 % of the top. The three-bar bed's
+  flow has the least margin against lifting powder.
+- **The gas cuts the spatter that falls back on the part by a factor of 6 to 20.** On the Ø40 bed about 3 % of the
+  droplets of either alloy land back on the build area (2.6 to 3.3 % across the box, the cube and their two finest
+  meshes), against 52 % of AlSi10Mg and 37 % of 316L in still argon. On the three-bar bed 5.9 % and 6.5 % land
+  back, against 59 % and 42 %.
 - **Large droplets are the ones that escape the sheet.** Droplets of 60 µm and less are almost all carried off. Of
   the 100 and 150 µm droplets about a third fly up out of the sheet to the walls and roof, and 9 % (AlSi10Mg) to
   19 % (316L) reach the cover slide.
-- **Fume reaches the collector on the first pass:** 99 to 100 % in the box, 98 % in the cube and 90 to 93 % on the
-  three-bar bed.
-- **More flow buys little and costs margin.** At 120 % flow in the cube (32.4 L/min, medium mesh) the sheet speeds
-  up by 19 %, to 2.96 m/s, and the peak shear rises by 31 %, to 0.092 Pa, 78 % of the lift range's top. Spatter back
-  on the build area falls only from 2.8 to 2.2 % (AlSi10Mg).
+- **Fume reaches the collector on the first pass:** 99 to 100 % in the box, 98 to 99 % in the cube and 90 to 93 %
+  on the three-bar bed.
+- **More flow buys little spatter and costs margin.** At 120 % flow in the cube (32.4 L/min, medium mesh) the sheet
+  speeds up by 19 %, to 2.96 m/s, and all of the build area is over the target. The peak shear rises by 31 %, to
+  0.092 Pa, 78 % of the lift range's top. Spatter back on the build area falls only from 2.8 to 2.2 % (AlSi10Mg).
 
 ![Where AlSi10Mg spatter lands on the Ø40 bed](plots/gas-spatter-alsi10mg-d40.png)
 
@@ -42,15 +46,18 @@ launch speeds of 1, 3 and 10 m/s at 30, 60 and 90° from random points of the bu
 
 **Limits.**
 
-- **The Ø40 box needed a fourth mesh to settle.** Its sheet speed rose 4.8 % and 5.3 % over the first two
-  refinements and 0.7 % at the third, to 2.65 m/s on 899,285 cells. The table quotes the fine mesh, 2.63 m/s, so
-  that the box and the cube compare on the same level; with the expected order of 2 the estimated error is 1.4 %
-  (2.61 to 2.69 m/s). The peak shear moves back and forth within 5 % (0.064 Pa fine, 0.067 Pa finest). The share
-  of spatter that lands back on the build area moves by under 0.3 points.
-- **The cube is within 5 % but still rising:** at the last refinement its sheet speed rises 3.1 % and its peak shear
-  falls 4.0 %, after rising 6.1 % at the one before. A fourth mesh was not run for it. The likely reason both
-  cases converge slowly is the sheet itself: it is 4 mm tall and has only 5, 8 and 10 cells across its height on the
-  coarse, medium and fine meshes.
+- **The sheet speed over the Ø40 bed is settled, in the box and in the cube, and each needed a fourth mesh to show
+  it.** Over the three refinements it rose 4.8 %, 5.3 % and 0.7 % in the box, to 2.65 m/s on 899,285 cells, and
+  6.3 %, 3.1 % and 0.5 % in the cube, to 2.58 m/s on 852,078 cells. The table quotes the fine meshes (2.63 and
+  2.56 m/s). With the expected order of 2 the estimated error is 1.4 % in the box (2.61 to 2.69 m/s) and 1.0 % in
+  the cube (2.55 to 2.61 m/s). The likely reason both cases converge slowly is the sheet itself: it is 4 mm tall and
+  has only 5, 8 and 10 cells across its height on the coarse, medium and fine meshes.
+- **The peak shear on the Ø40 bed is not settled to better than about 10 %.** It goes back and forth with the mesh:
+  0.070, 0.064 and 0.067 Pa on the box's three finest meshes, and 0.070, 0.067 and 0.076 Pa on the cube's. The last
+  step is +3.7 % in the box and +11 % in the cube, which is why the peak is given as a range above. Between the two
+  finest meshes the mean shear on the build area moves by 4 to 7 % and the speed 1 mm over the bed by 5 to 7 %: the
+  layer nearest the powder is the least resolved part of these flows. The share of spatter that lands back on the
+  build area moves by 0.2 points or less in the box and by 0.5 to 0.7 points in the cube.
 - **The three-bar bed on today's CAD was run on two meshes.** Its sheet speed is settled (+0.9 % from coarse to
   medium). Its peak shear is not: it fell 12 %, from 0.122 Pa (coarse, over the lift range's top) to 0.109 Pa
   (medium), so the 0.122 Pa was the coarse mesh and not the new CAD. No fine mesh was run. The table's headline flow
