@@ -166,6 +166,10 @@ P = dict(
     knee_front=80.0,              # front knee braces ("four_post_braced_front"): clear of the collimator
     head_flange=60.0, head_gussets_y=(-10.0, 40.0, 90.0),   # MK-09's top flange depth (-x) on both beams, gusset positions
     head_gussets_y_g2=(-100.6, -15.0, 22.0),     # "four_post_braced_front_g2": under the head, down to the plate's bottom
+    head_gusset_stop=2.0,        # #364: the gussets over the input stack (y -100.6, -15) stop this far above its input
+                                 # plate (the stack is the bought unit's, fitted to its photos); the one at y 22 runs full
+    diag_top_drop=(70.0, 0.0),   # #364: the left side diagonal's top pivot this far below the front post's top -30 (it
+                                 # crossed MON4's fold cube); (left, right)
                                                   # (#348: the third moved from 15 to 22, off the POWER IN plug)
                                                   # (#348: were -100.6, -15, 15; the real input stack's plate takes
                                                   # -118..-60 and the sockets' plugs -3..14, so two moved: #350 FEA)
@@ -971,8 +975,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                 ends.append(e_)
             return EFT.profile_between(30, ends[0], ends[1], up=up)
 
-        for x in ux:                                  # a diagonal per side: front post's top to back post's base
-            br.append(pivoted((x, y_f + hp, z_up_top - 30.0), (0, 1, 0), (0, 0, 1), 45,
+        for x, dd_ in zip(ux, P["diag_top_drop"]):     # a diagonal per side: front post's top to back post's base;
+            br.append(pivoted((x, y_f + hp, z_up_top - 30.0 - dd_), (0, 1, 0), (0, 0, 1), 45,   # #364: the left one lower
                               (x, ry[1] - hp, z_rail_top + 30.0), (0, -1, 0), (0, 0, 1), 45, (1, 0, 0)))
         kb = P["knee"]                                # knee braces at the back, in the back frame's plane: 30-3030
         for x, s_ in ((ux[0] + hp, 1), (ux[1] - hp, -1)):
@@ -1059,7 +1063,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         # plate) passes its -x edge: a slot over the sockets' plugs (a 9 mm bridge left at the -x edge) and a notch for
         # the adapter's sleeve (#350 to re-check)
         yk_ = lay + P["head_side"][1] + LO.HS25["conn_y"]
-        tf = tf.cut(box(fl_x0 - P["head_flange"] + 9.0, fl_x1 + 1, yk_ - 12.0, yk_ + 12.0, zt_ - 1, zt_ + 13.0))
+        tf = tf.cut(box(fl_x0 - P["head_flange"] + 9.0, fl_x1 + 1, yk_ - 12.0, yk_ + 13.0, zt_ - 1, zt_ + 13.0))  # #364: +1 on +y, the POWER IN label
         tf = tf.cut(box(fl_x0 - P["head_flange"] - 1, fl_x0 - P["head_flange"] + 10.0, y_in - 26.0, y_in + 26.0,
                         zt_ - 1, zt_ + 13.0))
         add("Head-plate top flange on both cross-beams (MK-09)", tf, C["alu"], "MK-09", "optics")
@@ -1068,11 +1072,26 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         # down to the plate's bottom edge, 8 mm thick; y -100.6 sits between the front bracket and the mirror block,
         # and -55 is taken by the input turret; #348: 22 clears the POWER IN plug (was 15)
         gy, gt, zb_g = ((P["head_gussets_y_g2"], 4.0, hb + 5.0) if g2 else (P["head_gussets_y"], 5.0, zt_ - 55.0))
+        # #364 (integration of #363's fidelity wave 2): the input stack, fitted to three calibrated photos, fills y -106.4
+        # to 5.6 on MK-09's face, so the gussets at y -100.6 and -15 crossed its rail, input plate and turret. They now
+        # stop head_gusset_stop above the input plate (a trapezoid: the triangle's tip below that height cut off); the
+        # far-side plate (g3) holds the head's lower part, and the one at y 22 runs full length (MK-09's FEA to re-run)
+        st_ = LO.input_stack()
+        sx_ = AX + V(-(fl_x1 - fl_x0), 0, 0)
+        sbb = comp([st_[k] for k in ("plate", "rail", "turret", "base", "block", "mount")]).translate(sx_).BoundingBox()
+        z_cut = sbb.zmax + P["head_gusset_stop"]
+        wg = P["head_flange"] - 5
         for yg in gy:                                 # clear of the input turret and mirror block (y -95..-25)
-            tri = (cq.Workplane("XZ").polyline([(fl_x0, zt_), (fl_x0 - P["head_flange"] + 5, zt_), (fl_x0, zb_g)])
-                   .close().extrude(gt, both=True).val())
+            over = g2 and sbb.ymin - gt < yg < sbb.ymax + gt
+            if over:
+                xc_ = fl_x0 - wg * (z_cut - zb_g) / (zt_ - zb_g)
+                pts = [(fl_x0, zt_), (fl_x0 - wg, zt_), (xc_, z_cut), (fl_x0, z_cut)]
+            else:
+                pts = [(fl_x0, zt_), (fl_x0 - wg, zt_), (fl_x0, zb_g)]
+            tri = cq.Workplane("XZ").polyline(pts).close().extrude(gt, both=True).val()
             gs.append(tri.translate(V(0, yg, 0)))
-        add("Head-plate gussets, 3 (MK-09)", comp(gs), C["alu"], "MK-09", "optics")
+        add("Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)", comp(gs), C["alu"], "MK-09",
+            "optics")
         if g3:     # FEA on g2: the head yawed on a plate held near its top; hold its far face too, from both beams
             xf0 = xe + P["head"][0]                   # the head's far face (x 149.6)
             fp = box(xf0, xf0 + 10.0, y_f + h, ry[1] - h, hb + 5, hb + 125)
