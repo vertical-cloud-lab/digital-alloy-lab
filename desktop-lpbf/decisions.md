@@ -465,9 +465,17 @@ and for this machine. Nothing was bought and nobody was contacted.
   that is where the clones are sold. The check is about counterfeits, not about where a card was made.
 - **D8's open questions are moot:** whether the rule covered the monitoring cameras and lenses, the fiber amplifier, the
   D-sub cable and the power supplies. Nothing has to be swapped for being PRC-made.
-- **Candidates.** PRC-made candidates for FT-1 are being collected on
-  [PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294), in PR 294's
-  `desktop-lpbf/fast-track/sourcing/2026-12-11-prc-candidates.md`.
+- **Candidates.** PRC-made candidates for FT-1 are in PR 294's
+  `desktop-lpbf/fast-track/sourcing/2026-12-11-prc-candidates.md`
+  ([PR 374](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/374), into
+  [PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294)'s branch). Three PRC makers state M² ≤ 1.1
+  for a 500 W laser sold for metal printing:
+  - Maxphotonics' Elite MFSC 500, on a 10 µm core;
+  - Huaray's YFCW500, on a 14 µm core;
+  - Raycus's RFL-C500AM, on a 25 µm core (a reseller's figure).
+
+  All three are water-cooled and sold by quote, so none has a price yet. The same file covers PRC options for the other
+  parts. The only clear saving there is a JGS2 cover slide.
 
 ## 1. Which machine is built first
 
