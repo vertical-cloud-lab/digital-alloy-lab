@@ -69,7 +69,9 @@ def vendor_day_from_quotes(option=None):
     p = FT / "quotes" / "quotes.csv"
     if not p.exists():
         return None, "no quotes/quotes.csv"
-    rows = [r for r in csv.DictReader(open(p)) if "osh" in r.get("site", "").lower()]
+    # the flat request's own reads (OSH Cut's API); the browser carts of the quotes request are other designs
+    rows = [r for r in csv.DictReader(open(p)) if "osh" in r.get("site", "").lower()
+            and r.get("source", "API") == "API"]
     sets = [r for r in rows if r.get("part", "").startswith("FT-1 flat set") and _ship_workdays(r) is not None
             and (option is None or r.get("option") == option)]
     if sets:

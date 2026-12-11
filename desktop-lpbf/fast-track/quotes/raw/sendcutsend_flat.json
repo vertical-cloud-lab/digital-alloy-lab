@@ -1,0 +1,112 @@
+{
+ "MK-28c-3": {
+  "file": "MK_28c_3.dxf",
+  "material": "5052 H32 Aluminum",
+  "thk": ".032",
+  "q1": "8.12",
+  "q2": "6.25",
+  "q10": "5.76",
+  "arrives": "Wed, Dec 16",
+  "warnings": [],
+  "read": "2026-12-11T04:29:18Z"
+ },
+ "MK-28a": {
+  "file": "MK_28a.dxf",
+  "material": "Stainless Steel (304 series)",
+  "thk": ".030",
+  "q1": "9.62",
+  "q2": "7.02",
+  "q10": "5.43",
+  "arrives": "Tue, Dec 15",
+  "warnings": [],
+  "read": "2026-12-11T04:29:35Z"
+ },
+ "MK-28c-1": {
+  "file": "MK_28c_1.dxf",
+  "material": "5052 H32 Aluminum",
+  "thk": ".032",
+  "q1": "8.12",
+  "q2": "6.25",
+  "q10": "5.76",
+  "arrives": "Wed, Dec 16",
+  "warnings": [],
+  "read": "2026-12-11T04:30:06Z"
+ },
+ "MK-08c-1": {
+  "file": "MK_08c_1.dxf",
+  "material": "5052 H32 Aluminum",
+  "thk": ".032",
+  "q1": "2.55",
+  "q2": "1.96",
+  "q10": "1.86",
+  "arrives": "Wed, Dec 16",
+  "warnings": [],
+  "read": "2026-12-11T04:30:23Z"
+ },
+ "MK-28b": {
+  "file": "MK_28b.dxf",
+  "material": "Stainless Steel (304 series)",
+  "thk": ".030",
+  "q1": "5.82",
+  "q2": "4.65",
+  "q10": "3.45",
+  "arrives": "Tue, Dec 15",
+  "warnings": [],
+  "read": "2026-12-11T04:30:40Z"
+ },
+ "MK-08c-3": {
+  "file": "MK_08c_3.dxf",
+  "material": "5052 H32 Aluminum",
+  "thk": ".032",
+  "q1": "2.55",
+  "q2": "1.96",
+  "q10": "1.86",
+  "arrives": "Wed, Dec 16",
+  "warnings": [],
+  "read": "2026-12-11T04:30:57Z"
+ },
+ "MK-08b": {
+  "file": "MK_08b.dxf",
+  "material": "Stainless Steel (304 series)",
+  "thk": ".030",
+  "q1": "2.59",
+  "q2": "2.07",
+  "q10": "1.64",
+  "arrives": "Tue, Dec 15",
+  "warnings": [],
+  "read": "2026-12-11T04:31:14Z"
+ },
+ "MK-08a": {
+  "file": "MK_08a.dxf",
+  "material": "Stainless Steel (304 series)",
+  "thk": ".030",
+  "q1": "3.74",
+  "q2": "2.99",
+  "q10": "2.38",
+  "arrives": "Tue, Dec 15",
+  "warnings": [],
+  "read": "2026-12-11T04:31:32Z"
+ },
+ "MK-28c-2": {
+  "file": "MK_28c_2.dxf",
+  "material": "6061 T6 Aluminum",
+  "thk": ".100",
+  "q1": "4.86",
+  "q2": "3.94",
+  "q10": "3.26",
+  "arrives": "Wed, Dec 16",
+  "warnings": [],
+  "read": "2026-12-11T04:31:54Z"
+ },
+ "MK-08c-2": {
+  "file": "MK_08c_2.dxf",
+  "material": "6061 T6 Aluminum",
+  "thk": ".100",
+  "q1": "2.22",
+  "q2": "1.80",
+  "q10": "1.55",
+  "arrives": "Wed, Dec 16",
+  "warnings": [],
+  "read": "2026-12-11T04:32:12Z"
+ }
+}
