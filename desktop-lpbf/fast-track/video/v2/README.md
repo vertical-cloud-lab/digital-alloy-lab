@@ -311,15 +311,15 @@ display (`xvfb-run -n N`), with `FT_V2_EARLY_GL=1` (the render window opened bef
   argon supply hose into cylinder 2 and the laser chassis). Fittings and nuts laid with a line are grown the same way,
   and their caps cross the tube already seated in them. The v2 audit filed all of these as "at rest", because nothing
   had moved; the audit now counts a part drawn with other than the model's own vertices as moving. The uploaded video
-  has them. A fix tested offline but not rendered (collapse onto the centroid of the laid corners of the triangles
-  the cut crosses; put fittings, nuts and other pieces under 100 mm in whole) clears the lines with ring-by-ring
-  tessellations: the argon feed line on the gantry upright went from 32.8 to 0 mm, the trace sample line on the O2
-  analyzer from 35.9 to 0, the heater harness from 5.2 to 0. It does not clear the argon supply hose, whose long
-  triangles put the collapse point up to 300 mm off it, nor the exhaust and sample lines' ends in their fittings
-  (9-19 mm). **To resume:** grow a line by clipping it, not collapsing it (a clip plane per laid actor in the
-  renderer, moving along the route), or subdivide each laid line's mesh into short triangles before
-  `_lay_frames`. Then redraw chapters 3, 4, 5 and 7 (`render2.py 3 4 5 7`, then `compose2.py --seg 3 4 5 7` and
-  `--concat`, and the steps above) and run `audit2.py`.
+  has them. **A fix, not yet in the video:** [`patches/lay-fix.patch`](patches/lay-fix.patch). It gives each point
+  of a line the arc length of the nearest point of its spine (the argon supply hose is 24 patches whose seams share no
+  vertices, so distances over the mesh ran up one patch and back down another, putting the collapse point up to
+  210 mm off the hose). It also subdivides the line to 4 mm edges, collapses onto the laid corners of the triangles
+  the cut crosses, and puts fittings and small pieces in whole. Chapter 5, drawn with it into a scratch folder and audited, has 0 moving pairs (6 before). Its first draw left 3, all fittings laid on their own and still grown, hence the rule that every piece under 100 mm goes in whole. Tested offline, each laid line against the other part of its pair as drawn: the 19 of chapter 7's 30 pairs that the test reached all clear. The hose on cylinder 2 and the laser chassis went from 53.1 and 43.8 mm to 0, the sample line on the O2 analyzer from 35.9 to 0, the argon feed line on the gantry upright from 32.8 to 0, the exhaust lines on their unions from 19.3-13.6 to 0, and the bellows' KF25 clamps from 10.5 to 0. Chapter 4's three hose pairs clear too. Chapter 3's pairs are the same lines as chapter 7's, and weren't run on their own. **To resume:** `git apply
+  desktop-lpbf/fast-track/video/v2/patches/lay-fix.patch`, redraw chapters 3, 4, 5 and 7 (`render2.py 3 4 5 7`,
+  `compose2.py --seg 3 4 5 7`, `--concat`, then the narration and QA steps above), and run `audit2.py 3 4 5 7`.
+  Subdivided lines are bigger meshes (the hose goes from 6,360 vertices to 480,000), so watch chapter 7's memory
+  (3.8 GB at its peak before).
 - **Fades are not zero** (271 groups; version 2: 771). Nearly all are parts inside something the planner
   cannot open, because it only moves parts in straight lines: the box under its hinged lid, the control cabinet
   behind its door and wiring ducts, and the vacuum cube. In chapter 7 the optics column (scan head, lens, beam tube,
@@ -349,7 +349,10 @@ display (`xvfb-run -n N`), with `FT_V2_EARLY_GL=1` (the render window opened bef
   the line tube, in its own box, and no stage bar of its own); rerun `mock_orders.py`, `narration2.py tts 0 6 7 9`,
   and chapters 0 and 6-9 (`render2.py`, `compose2.py --seg`, then the steps above).
 - **Not reproducible bit for bit:** the planning order depends on Python's string hashing (`PYTHONHASHSEED=0` was set
-  for this run). The plans are cached per chapter under the model's hash (`$FT_VIDEO/cache/v2-seq-chN-<hash>.json`);
+  for this run). Chapters 0, 2-6, 8 and 9 were drawn before the last change to `story2.py`'s timing (f063e37a: a part
+  dropping onto another waits for it to land), and chapters 1 and 7 after it. Drawn again with the committed code,
+  the earlier chapters would run a little longer: chapter 5 runs 48.3 s instead of 46.5 s. Their audits found no
+  part dropping into another. The plans are cached per chapter under the model's hash (`$FT_VIDEO/cache/v2-seq-chN-<hash>.json`);
   chapter 7's plan takes about 40 minutes.
 - **The schedule's boxes predate two late changes:** `orders/` was run before the dump glands (E8) and the KF25 elbow
   were added, so neither is in a box (each well under $500).

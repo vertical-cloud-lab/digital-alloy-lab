@@ -1,0 +1,128 @@
+--- a/desktop-lpbf/fast-track/video/v2/story2.py
++++ b/desktop-lpbf/fast-track/video/v2/story2.py
+@@ -664,10 +664,18 @@
+     return d <= gap
+ 
+ 
++_FINE = set()            # actors whose mesh _lay has subdivided
++
++
+ def _lay_frames(V, F, K=24):
+-    """K + 1 vertex sets for a cable laid along its route: a parameter 0..1 along each connected piece (the geodesic
+-    distance over the mesh's edges from one end of a farthest pair), and for a share q of it laid, every vertex past q
+-    pulled back onto the laid end's ring (the triangles past it collapse there). frames[K] is the part as built."""
++    """K + 1 vertex sets for a cable laid along its route: a parameter 0..1 along each connected piece (the arc length of
++    the nearest point of its spine, the shortest path over the mesh between its two farthest points), and for a share q
++    of it laid, every vertex past q pulled back onto the laid end (the triangles past it collapse there). frames[K] is
++    the part as built.
++    v2.2 (not rendered yet): the laid end is the centroid of the laid corners of the triangles the cut crosses, so the cap stays inside
++    the tube. It was the centroid of every vertex in the last 4 % of the length, which on a bend lies off the tube: the
++    cap's triangles reached up to 53 mm into the parts the line runs past (the audit's cylinder 2 and the laser
++    chassis in chapter 4, a gantry upright in chapter 3)."""
+     from scipy.sparse import coo_matrix
+     from scipy.sparse.csgraph import connected_components, dijkstra
+     V = np.asarray(V, np.float64)
+@@ -678,6 +686,11 @@
+     W = V[first]
+     Fw = inv[F]
+     e = np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]
++    # v2.2 (not rendered yet): join vertices closer than 0.5 mm, so the distance along the part follows it across the seams of a mesh
++    # made of separate patches (the argon supply hose: 24, with seams that share no vertices)
++    from scipy.spatial import cKDTree
++    pr = cKDTree(W).query_pairs(0.5, output_type="ndarray")
++    e = np.r_[e, pr]
+     wt = np.linalg.norm(W[e[:, 0]] - W[e[:, 1]], axis=1) + 1e-6
+     nW = len(W)
+     G = coo_matrix((np.r_[wt, wt], (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(nW, nW)).tocsr()
+@@ -689,20 +702,37 @@
+             continue
+         d0 = dijkstra(G, indices=int(idx[0]), limit=np.inf)
+         a = int(idx[np.argmax(np.where(np.isfinite(d0[idx]), d0[idx], -1))])
+-        da = dijkstra(G, indices=a)
+-        dd = da[idx]
+-        dd = np.where(np.isfinite(dd), dd, 0.0)
+-        s[idx] = dd / max(float(dd.max()), 1e-9)
++        da, pred = dijkstra(G, indices=a, return_predecessors=True)
++        dd = np.where(np.isfinite(da[idx]), da[idx], -1.0)
++        b = int(idx[np.argmax(dd)])
++        # the spine: the shortest path over the mesh between the part's two farthest points; each vertex takes the arc
++        # length of the nearest spine vertex, so s runs along the part even where the mesh's own distances do not
++        path = [b]
++        while path[-1] != a and pred[path[-1]] >= 0:
++            path.append(int(pred[path[-1]]))
++        path = np.array(path[::-1])
++        arc = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(W[path], axis=0), axis=1))]
++        from scipy.spatial import cKDTree as _T
++        _, j = _T(W[path]).query(W[idx])
++        s[idx] = arc[j] / max(float(arc[-1]), 1e-9)
++    # v2.2 (not rendered yet): a small piece of the part (a nut or ferrule on the tube: under 100 mm and under half the largest piece) is
++    # shown whole: grown, its cap crossed the fitting it is threaded onto
++    ext = np.array([float(np.ptp(W[lab == c], axis=0).max()) for c in range(nc)])
++    small = ext < min(100.0, 0.5 * float(ext.max()))
+     frames = []
+     for q in np.linspace(0.0, 1.0, K + 1):
+         Wq = W.copy()
+         if q < 1.0:
++            pf = (s > q)[Fw]
++            cut = pf.any(1) & ~pf.all(1)                   # triangles the cut crosses
++            front = np.zeros(nW, bool)
++            front[Fw[cut][~pf[cut]]] = True                # their laid corners
+             for c in range(nc):
+                 idx = np.nonzero(lab == c)[0]
+                 past = idx[s[idx] > q]
+-                if not len(past):
++                if not len(past) or small[c]:
+                     continue
+-                ring = idx[(s[idx] <= q) & (s[idx] >= q - 0.04)]
++                ring = idx[front[idx]]
+                 if not len(ring):
+                     ring = idx[np.argsort(s[idx])[:max(1, min(8, len(idx)))]] if q <= 0.0 else \
+                         idx[s[idx] <= q][-1:] if np.any(s[idx] <= q) else idx[:1]
+@@ -1758,25 +1788,40 @@
+ 
+     def _lay(self, g, out=False):
+         """A cable, hose or tube laid along its own route from one end (out=True: taken up from the far end): the
+-        drawn part grows along its length and never leaves its place in the model, so it passes through nothing."""
++        drawn part grows along its length and never leaves its place in the model, so it passes through nothing
++        (_lay_frames keeps the growing end's cap inside the tube)."""
+         tl = self.tl
+         t0 = tl.t
+         K = 24
+-        L = 0.0
++        ext = {k: float(np.ptp(tl.actors[k].V, axis=0).max()) for k in g}
++        L = max(ext.values())
+         evs = []
++        # v2.2: a fitting (a piece under 100 mm, laid alone or with its line) goes in whole: grown, its cap closed the
++        # bore round the tube already seated in it (the audit read 4.9-17.7 mm)
++        whole = [k for k in g if ext[k] < 100.0]
+         for k in g:
+-            a_ = tl.actors[k]
+-            s, frames = _lay_frames(a_.V, a_.F, K)
+-            L = max(L, float(np.ptp(a_.V, axis=0).max()))
+-            evs.append((k, frames))
++            if k not in whole:
++                a_ = tl.actors[k]
++                if k not in _FINE:
++                    # short edges (4 mm), so the cut crosses small triangles and the cap stays at the line; the actor
++                    # is drawn (and recorded for the audit) with the finer mesh, the same surface
++                    import trimesh
++                    V2, F2 = trimesh.remesh.subdivide_to_size(np.asarray(a_.V, np.float64), np.asarray(a_.F),
++                                                             max_edge=4.0, max_iter=14)
++                    a_.V, a_.F = V2.astype(np.float32), F2.astype(np.int64)
++                    _FINE.add(k)
++                s, frames = _lay_frames(a_.V, a_.F, K)
++                evs.append((k, frames))
+         dur = float(np.clip(L / 400.0, 0.8, 2.0))
+ 
+-        def fn(st, t, evs=evs, t0=t0, dur=dur, out=out):
++        def fn(st, t, evs=evs, t0=t0, dur=dur, out=out, whole=whole):
+             if t < t0:
+                 return
+             p = min(1.0, (t - t0) / dur)
+             q = 1.0 - p if out else p
+             i = int(round(q * K))
++            for k in whole:
++                st[k]["vis"] = not (out and p >= 1.0)
+             for k, frames in evs:
+                 if out and p >= 1.0:
+                     st[k]["vis"] = False
