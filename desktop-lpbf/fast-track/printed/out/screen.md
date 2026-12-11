@@ -26,8 +26,8 @@
 | MK-09f | S1 | CNC mill | 4.8 | 0.00 | **flat (metal)** | as MK-09a | waterjet 6061 |
 | MK-10a | S2 | saw + lathe + CNC mill + slitting saw | 6.6 | 0.00 | **keep metal** | the beam enclosure; the slide's ghosts focus on its wall (44 kW/cm2 per watt of ghost); 9-10 % of a polished plate's return; carries the stray-beam thermostats | 6061 tube |
 | MK-10c | S2 | CNC mill | 5.4 | 0.00 | **keep metal** | clamps the lens; ghosts at the lens's nose; beam enclosure | 6061 |
-| MK-11a | FT-0 | CNC mill | 6.4 | 2.79 | **keep metal** | on the 200 C block 10 mm from the build area: scatter, spatter, plume; the slot's 4 mm sets the gas sheet | 6061 (DMLS AlSi10Mg possible, no faster) |
-| MK-11b | FT-0 | CNC mill | 6.4 | 2.79 | **keep metal** | as MK-11a, and it swallows the fume and spatter | 6061 (DMLS possible) |
+| MK-11a | FT-0 | CNC mill | 6.4 | 2.79 | **keep metal** | on the 200 C block 10 mm from the build area: scatter, spatter, plume; the slot's 4 mm sets the gas sheet | 6061 as drawn; or DMLS AlSi10Mg from a service, $60-82 and 7-17 business days (Craftcloud, 2026-12-11), leaving ~1 h of shop (face the base, ream, tap; estimate), but FT-0 needs it by working day 9: only the fastest offer, ordered on day 0, makes it |
+| MK-11b | FT-0 | CNC mill | 6.4 | 2.79 | **keep metal** | as MK-11a, and it swallows the fume and spatter | 6061 as drawn; or DMLS AlSi10Mg, as MK-11a |
 | MK-12 | FT-1 | sheet: laser-cut and bent (SendCutSend) | 0.8 | 0.05 | **flat (metal)** | already bent 304; powder falls on it | bent sheet as drawn |
 | MK-15a | FT-1 | CNC mill | 4.8 | 0.05 | **flat (metal)** | a 180 x 297 x 10 plate: as a flat part it is a cut profile; printed it is ~530 cm3 and 1-2 days | waterjet 10 mm 6061 |
 | MK-15b | FT-1 | CNC mill | 3.6 | 0.05 | **keep metal** | FEA: printed plate and riser move 6-33 um under 10 N on the riser, against 0.8 um in 6061 (7.5-40x softer); the rod's O-ring friction (estimated 5-20 N) would move the plate by a fifth of a 30 um layer to more than one, and the screws' preload creeps out of a polymer | 6061 (or a stack of waterjet plates) |
@@ -46,9 +46,9 @@
 | MK-24s | FT-1T3 | lathe (carbide, slow) or diamond saw + drill | 2.2 | 0.05 | **keep metal** | as MK-03s | Macor |
 | MK-25 | FT-1T3 | CNC mill | 5.6 | 0.05 | **keep metal** | 200 C | 6061 |
 | MK-26 | FT-1T3 | CNC mill | 3.9 | 0.05 | **keep metal** | the alloy is melted onto them | 6061 |
-| MK-27a | FT-1T3 | CNC mill | 7.0 | 1.30 | **keep metal** | FEA: a printed body's exit face, 10 mm from the near blank, reaches 131-187 C against 54 C in 6061 (150-222 C in the bounding case), and its lowest 2 mm about 74 C; spatter lands on that face, what it outgasses crosses the melt pool next, and FDM won't hold the 30 Ø1.5 holes | 6061 as drawn; DMLS AlSi10Mg is possible (7-10 days expedited) if the shop is full. Print an SLA or FDM copy for a cold-flow anemometer check |
+| MK-27a | FT-1T3 | CNC mill | 7.0 | 1.30 | **keep metal** | FEA: a printed body's exit face, 10 mm from the near blank, reaches 131-187 C against 54 C in 6061 (150-222 C in the bounding case), and its lowest 2 mm about 74 C; spatter lands on that face, what it outgasses crosses the melt pool next, and FDM won't hold the 30 Ø1.5 holes | 6061 as drawn; or DMLS AlSi10Mg from a service, $60-84 and 7-17 business days (Craftcloud, 2026-12-11), well before the T3 bars in weeks 6-7, leaving ~1 h of shop (face the base that seals on the PEEK, ream the 30 holes, tap; estimate) instead of 7.0 h. Print an SLA or FDM copy for a cold-flow anemometer check |
 | MK-27b | FT-1T3 | CNC mill | 2.5 | 1.30 | **keep metal** | already a polymer: 197-199 C on the block; a 2 mm printed plate is porous and not flat enough | PEEK sheet, milled (or waterjet) |
-| MK-27c | FT-1T3 | CNC mill | 8.1 | 1.30 | **keep metal** | as MK-27a, and it takes the fume and spatter | 6061 as drawn (DMLS possible); a printed copy for the cold-flow check |
+| MK-27c | FT-1T3 | CNC mill | 8.1 | 1.30 | **keep metal** | as MK-27a, and it takes the fume and spatter | 6061 as drawn; or DMLS AlSi10Mg, as MK-27a (8.1 h machined); a printed copy for the cold-flow check |
 | MK-27d | FT-1T3 | CNC mill | 2.4 | 1.30 | **keep metal** | as MK-27b | PEEK sheet |
 | MK-27e | FT-1T3 | hand: cut from bought wire cloth | 0.8 | 1.30 | **buy** | woven wire cloth, cut by hand | bought cloth |
 | MK-27f | FT-1T3 | buy | 0.1 | 1.30 | **buy** | a dowel | bought |

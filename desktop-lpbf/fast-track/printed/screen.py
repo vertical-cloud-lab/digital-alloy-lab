@@ -81,9 +81,11 @@ V = {
                "6061 tube"),
     "MK-10c": (KM, "lens collar", "clamps the lens; ghosts at the lens's nose; beam enclosure", "6061"),
     "MK-11a": (KM, "Ø40 slot nozzle, on the 200 C block", "on the 200 C block 10 mm from the build area: scatter, "
-               "spatter, plume; the slot's 4 mm sets the gas sheet", "6061 (DMLS AlSi10Mg possible, no faster)"),
+               "spatter, plume; the slot's 4 mm sets the gas sheet", "6061 as drawn; or DMLS AlSi10Mg from a service, $60-82 and 7-17 business "
+               "days (Craftcloud, 2026-12-11), leaving ~1 h of shop (face the base, ream, tap; estimate), but FT-0 "
+               "needs it by working day 9: only the fastest offer, ordered on day 0, makes it"),
     "MK-11b": (KM, "Ø40 exhaust collector, on the 200 C block", "as MK-11a, and it swallows the fume and spatter",
-               "6061 (DMLS possible)"),
+               "6061 as drawn; or DMLS AlSi10Mg, as MK-11a"),
     "MK-12": (FL, "stage shield", "already bent 304; powder falls on it", "bent sheet as drawn"),
     "MK-15a": (FL, "piston-stage bracket plate (under the box)", "a 180 x 297 x 10 plate: as a flat part it is a cut "
                "profile; printed it is ~530 cm3 and 1-2 days", "waterjet 10 mm 6061"),
@@ -121,10 +123,12 @@ V = {
     "MK-26": (KM, "T3 substrates", "the alloy is melted onto them", "6061"),
     "MK-27a": (KM, "T3 slot nozzle, on the 200 C block", "FEA: a printed body's exit face, 10 mm from the near blank, reaches 131-187 C "
                "against 54 C in 6061 (150-222 C in the bounding case), and its lowest 2 mm about 74 C; spatter lands "
-               "on that face, what it outgasses crosses the melt pool next, and FDM won't hold the 30 Ø1.5 holes", "6061 as drawn; DMLS AlSi10Mg is possible "
-               "(7-10 days expedited) if the shop is full. Print an SLA or FDM copy for a cold-flow anemometer check"),
+               "on that face, what it outgasses crosses the melt pool next, and FDM won't hold the 30 Ø1.5 holes", "6061 as drawn; or DMLS AlSi10Mg from a service, $60-84 and 7-17 business days (Craftcloud, 2026-12-11), "
+               "well before the T3 bars in weeks 6-7, leaving ~1 h of shop (face the base that seals on the PEEK, ream "
+               "the 30 holes, tap; estimate) instead of 7.0 h. Print an SLA or FDM copy for a cold-flow anemometer check"),
     "MK-27c": (KM, "T3 exhaust collector, on the 200 C block", "as MK-27a, and it takes the fume and spatter",
-               "6061 as drawn (DMLS possible); a printed copy for the cold-flow check"),
+               "6061 as drawn; or DMLS AlSi10Mg, as MK-27a (8.1 h machined); a printed copy "
+               "for the cold-flow check"),
     "MK-27b": (KM, "PEEK base plate under the nozzle", "already a polymer: 197-199 C on the block; a 2 mm "
                "printed plate is porous and not flat enough", "PEEK sheet, milled (or waterjet)"),
     "MK-27d": (KM, "PEEK base plate under the collector", "as MK-27b", "PEEK sheet"),

@@ -51,9 +51,17 @@ candidates for the lab's printer, and compares time and cost with machining and 
   beam's clearance before metal is cut, and copies of the nozzle and collector for the cold-flow check. Add a jig
   for setting the blade's height, and mounts for cables, thermocouples and the camera: about 20 h of printer time,
   and none of it in the shop.
-- **Services:** none of the four print parts needs one. A local FDM service (Xtrued in Lehi has an instant quote
-  with no login and a $30 minimum) or an SLA service (JLC3DP, Craftcloud's vendors) would take 2–8 days, against
-  a few hours on the H2D. Their quotes are in §6.
+- **Services:** the four print parts don't need one. Instant quotes (Craftcloud and JLC3DP; Xometry and Protolabs
+  want an e-mail or an account first, so they weren't quoted) put them at $3–27 arriving in about three weeks from
+  China, or $140–170 for delivery in 1–4 business days, where a US vendor's minimum order sets the price. The H2D
+  does them the same day for about $5 of filament (§6).
+- **Metal printing is the one service worth using, for the gas parts.** DMLS AlSi10Mg for the nozzles and
+  collectors (MK-11a/b on the Ø40 bed, MK-27a/c on T3) is $60–84 a part, arriving 7–17 business days after the order.
+  That leaves about 1 h of shop work on each (face the base, ream the holes, tap; estimate), instead of 6.4–8.1 h.
+  - On T3 it takes about 13 h off FT-1T3's queue, with weeks to spare before the T3 bars (weeks 6–7).
+  - On the Ø40 it would take about 11 h off FT-1's path. But the shop calendar wants FT-0's pieces by working day 9,
+    so only the fastest offers, ordered on day 0, would make it, with no slack over the holidays.
+  - AlSi10Mg conducts nearly as well as 6061: the FEA puts the T3 body at 54 °C, against 52 °C.
 - **One finding for the metal design:** even in 6061, the T3 recoater's 8 mm upright (MK-28e) makes the blade rise
   10 µm per newton of upward force from the powder, and 19 µm as the hopper empties. The X-LSM's carriage
   isn't in that number. It doesn't change any verdict here, but it is worth a stiffer upright (§7).
@@ -152,8 +160,8 @@ The full table, with the low and high hours and the scatter each part sees, is [
 | MK-09f | S1 | CNC mill | 4.8 | flat | as MK-09a | waterjet 6061 |
 | MK-10a | S2 | saw + lathe + CNC mill + slitting saw | 6.6 | keep metal | the beam enclosure; the slide's ghosts focus on its wall (44 kW/cm2 per watt of ghost); 9-10 % of a polished plate's return; carries the stray-beam thermostats | 6061 tube |
 | MK-10c | S2 | CNC mill | 5.4 | keep metal | clamps the lens; ghosts at the lens's nose; beam enclosure | 6061 |
-| MK-11a | FT-0 | CNC mill | 6.4 | keep metal | on the 200 C block 10 mm from the build area: scatter, spatter, plume; the slot's 4 mm sets the gas sheet | 6061 (DMLS AlSi10Mg possible, no faster) |
-| MK-11b | FT-0 | CNC mill | 6.4 | keep metal | as MK-11a, and it swallows the fume and spatter | 6061 (DMLS possible) |
+| MK-11a | FT-0 | CNC mill | 6.4 | keep metal | on the 200 C block 10 mm from the build area: scatter, spatter, plume; the slot's 4 mm sets the gas sheet | 6061 as drawn; or DMLS AlSi10Mg from a service, $60-82 and 7-17 business days (Craftcloud, 2026-12-11), leaving ~1 h of shop (face the base, ream, tap; estimate), but FT-0 needs it by working day 9: only the fastest offer, ordered on day 0, makes it |
+| MK-11b | FT-0 | CNC mill | 6.4 | keep metal | as MK-11a, and it swallows the fume and spatter | 6061 as drawn; or DMLS AlSi10Mg, as MK-11a |
 | MK-12 | FT-1 | sheet: laser-cut and bent (SendCutSend) | 0.8 | flat | already bent 304; powder falls on it | bent sheet as drawn |
 | MK-15a | FT-1 | CNC mill | 4.8 | flat | a 180 x 297 x 10 plate: as a flat part it is a cut profile; printed it is ~530 cm3 and 1-2 days | waterjet 10 mm 6061 |
 | MK-15b | FT-1 | CNC mill | 3.6 | keep metal | FEA: printed plate and riser move 6-33 um under 10 N on the riser, against 0.8 um in 6061 (7.5-40x softer); the rod's O-ring friction (estimated 5-20 N) would move the plate by a fifth of a 30 um layer to more than one, and the screws' preload creeps out of a polymer | 6061 (or a stack of waterjet plates) |
@@ -172,9 +180,9 @@ The full table, with the low and high hours and the scatter each part sees, is [
 | MK-24s | FT-1T3 | lathe (carbide, slow) or diamond saw + drill | 2.2 | keep metal | as MK-03s | Macor |
 | MK-25 | FT-1T3 | CNC mill | 5.6 | keep metal | 200 C | 6061 |
 | MK-26 | FT-1T3 | CNC mill | 3.9 | keep metal | the alloy is melted onto them | 6061 |
-| MK-27a | FT-1T3 | CNC mill | 7.0 | keep metal | FEA: a printed body's exit face, 10 mm from the near blank, reaches 131-187 C against 54 C in 6061 (150-222 C in the bounding case), and its lowest 2 mm about 74 C; spatter lands on that face, what it outgasses crosses the melt pool next, and FDM won't hold the 30 Ø1.5 holes | 6061 as drawn; DMLS AlSi10Mg is possible (7-10 days expedited) if the shop is full. Print an SLA or FDM copy for a cold-flow anemometer check |
+| MK-27a | FT-1T3 | CNC mill | 7.0 | keep metal | FEA: a printed body's exit face, 10 mm from the near blank, reaches 131-187 C against 54 C in 6061 (150-222 C in the bounding case), and its lowest 2 mm about 74 C; spatter lands on that face, what it outgasses crosses the melt pool next, and FDM won't hold the 30 Ø1.5 holes | 6061 as drawn; or DMLS AlSi10Mg from a service, $60-84 and 7-17 business days (Craftcloud, 2026-12-11), well before the T3 bars in weeks 6-7, leaving ~1 h of shop (face the base that seals on the PEEK, ream the 30 holes, tap; estimate) instead of 7.0 h. Print an SLA or FDM copy for a cold-flow anemometer check |
 | MK-27b | FT-1T3 | CNC mill | 2.5 | keep metal | already a polymer: 197-199 C on the block; a 2 mm printed plate is porous and not flat enough | PEEK sheet, milled (or waterjet) |
-| MK-27c | FT-1T3 | CNC mill | 8.1 | keep metal | as MK-27a, and it takes the fume and spatter | 6061 as drawn (DMLS possible); a printed copy for the cold-flow check |
+| MK-27c | FT-1T3 | CNC mill | 8.1 | keep metal | as MK-27a, and it takes the fume and spatter | 6061 as drawn; or DMLS AlSi10Mg, as MK-27a (8.1 h machined); a printed copy for the cold-flow check |
 | MK-27d | FT-1T3 | CNC mill | 2.4 | keep metal | as MK-27b | PEEK sheet |
 | MK-27e | FT-1T3 | hand: cut from bought wire cloth | 0.8 | buy | woven wire cloth, cut by hand | bought cloth |
 | MK-27f | FT-1T3 | buy | 0.1 | buy | a dowel | bought |
@@ -338,8 +346,33 @@ The services were read from their public pages on 2026-12-11 ([`sources/print-se
 | GoEngineer | Midvale, UT | FDM, PolyJet, SLA, SAF | often the same business day | request for quote; $200 minimum |
 | Forgely3D | Roy and Murray, UT | FDM | 2–5 business days | request for quote |
 
-Instant quotes for the four print parts and the cold-flow copies, from the pages that give one without an
-account, were still being collected when this was committed; they follow in a later commit.
+Instant quotes, read on 2026-12-11 between 02:55 and 03:30 UTC for 12 parts, shipping to the US
+([`quotes/`](quotes/README.md)). Craftcloud (about 200 vendors) and JLC3DP price an uploaded STL without an
+account. **Xometry asks for a business e-mail and Protolabs for a sign-in before showing any price, so they
+weren't quoted.** No account was made, no e-mail entered and nothing ordered. If you want those two quoted, say
+which account or e-mail to use. A selection of the 3,094 offers ([`quotes/summary.md`](quotes/summary.md) has
+all 51 part-and-material rows):
+
+| Part | As | Cheapest (part + shipping), arrives by | Fastest arrives, at | Against |
+|---|---|---:|---:|---|
+| MK-18a | FDM (PLA) | $22.87, by 12-30 | 12-14, $159.91 | H2D: 5.2 h, ~$4 of PC; machined 3.7 h |
+| MK-20a | SLA resin | $3.44, by 12-30 | 12-17, $140.01 | H2D: 0.15 h; machined 1.6 h |
+| MK-20c | SLA resin, all three | $4.08, by 12-30 | 12-17, $147.04 | H2D: 1.5 h; machined 3.4 h + anodizing |
+| MK-11a | DMLS AlSi10Mg | $59.41, by 01-05 | 12-22, $81.75 | machined 6.4 h (~$420 at $65/h) |
+| MK-11b | DMLS AlSi10Mg | $59.41, by 01-05 | 12-22, $81.75 | machined 6.4 h |
+| MK-27a | DMLS AlSi10Mg | $59.41, by 01-05 | 12-22, $83.61 | machined 7.0 h (~$460) |
+| MK-27c | DMLS AlSi10Mg | $59.41, by 01-05 | 12-22, $81.75 | machined 8.1 h (~$530) |
+| MK-27a | SLA resin (cold-flow copy) | $5.24, by 12-30 | 12-17, $149.24 | H2D, PC: 1.2 h |
+| MK-28e | CF nylon FDM (rejected by FEA) | $18.57, by 12-30 | 12-15, $132.81 | machined 5.2 h |
+| MK-28e | ULTEM 9085 (rejected by FEA) | $113.40, by 12-24 | 12-16, $197.19 | machined 5.2 h |
+
+Craftcloud gives dated delivery estimates (the later date is shown). For JLC3DP, the arrival is the build time
+plus the carrier's business days from 2026-12-11, without holidays. The cheapest offers are JLC3DP's, shipped
+from China by its 8–10 business day line. The fastest come from US vendors, and most of their price is the
+vendor's minimum order: one $1.93 PLA part is quoted at $62.74. Several parts on one order would cost little
+more than one. JLC3DP's FDM has a 30 × 30 × 10 mm minimum, which MK-20a and MK-20c are under. Its aluminium is
+6061 (SLM), not AlSi10Mg, and its 316L is also offered by binder jetting; [`quotes/README.md`](quotes/README.md)
+has the details.
 
 ## 7. What carries to the full machine (PR 266)
 
@@ -354,8 +387,9 @@ account, were still being collected when this was committed; they follow in a la
   blade cartridge's pocket, can't be printed polymer. Worth checking on the full machine's own recoater:
   T3's 8 mm upright, even in 6061, gives 10 µm per newton of lift and a 19 µm rise as the hopper empties.
 - **The nozzle and collector conclusion carries:** steady temperature doesn't rule out ULTEM 1010 or Rigid 10K, but
-  spatter, outgassing into the gas sheet, and the holes' precision do. DMLS AlSi10Mg is a real option for the full
-  machine's gas parts if their internal shape can't be milled.
+  spatter, outgassing into the gas sheet, and the holes' precision do. DMLS AlSi10Mg does carry: at $60–84 for
+  parts this size, with 2–3 weeks' lead, it suits the full machine's gas parts, and any part whose inside can't be
+  milled.
 - **The outside parts carry:** camera feet and wedges, terminal brackets, cable clips, sensor and Pi mounts, and the
   robot cell's cradles, cap stands and fingertip caps (PR 266's [`robot-tooling.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-260-20261113-2332/desktop-lpbf/robot-tooling.csv)
   lists several as "two small machined parts") could be PC or PA-CF on the H2D. Those near powder need to be
@@ -376,8 +410,9 @@ account, were still being collected when this was committed; they follow in a la
 - **Print times are PrusaSlicer's estimates**, not Bambu Studio's, and none of the parts has been printed. Before a
   print on the H2D, check the nozzles as [`CLAUDE.md`](../../../CLAUDE.md) says: every nozzle the print uses must be
   0.2 or 0.4 mm.
-- **Quotes:** only the services' public pages were read. No account was made and nothing was ordered. See §6 for
-  what came back.
+- **Quotes:** only pages that price without an account were used; Xometry and Protolabs weren't quoted (§6).
+  The DMLS parts' printability (orientation, supports, the Ø1.5 holes) was judged from the drawings, not checked in a
+  DFM tool, and the ~1 h of finishing each is an estimate.
 
 ## Files
 
@@ -387,6 +422,7 @@ account, were still being collected when this was committed; they follow in a la
 | [`fea_printed.py`](fea_printed.py), [`fea_report.py`](fea_report.py) | the CalculiX cases (scatter, recoater, nozzle, nozzle_cal, riser); writes `out/fea.json`, `out/fea.md`, `out/ccx/` |
 | [`materials.py`](materials.py) | the materials' properties, knock-downs and creep factors, with sources |
 | [`slice.py`](slice.py) | PrusaSlicer runs on the print parts, rejected parts and fit-check copies; writes `out/slice.csv` |
+| [`quotes_summary.py`](quotes_summary.py), [`quotes/`](quotes/README.md) | the instant quotes (all offers, gzipped), the summary per part and material, the access gates |
 | [`sources/`](sources/) | datasheets, services and notes, from public pages only |
 
 ```
