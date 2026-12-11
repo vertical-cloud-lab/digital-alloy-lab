@@ -1,0 +1,26 @@
+{
+ "least": {
+  "pieces": 13,
+  "cheapest_mix_usd": 2681.14,
+  "bought": 10,
+  "made": 3,
+  "all_xometry_usd": 2708.95,
+  "all_in_house_usd": 3637.0
+ },
+ "standard": {
+  "pieces": 13,
+  "cheapest_mix_usd": 3046.4,
+  "bought": 7,
+  "made": 6,
+  "all_xometry_usd": 3385.54,
+  "all_in_house_usd": 3637.0
+ },
+ "fastest": {
+  "pieces": 13,
+  "cheapest_mix_usd": 3213.31,
+  "bought": 5,
+  "made": 8,
+  "all_xometry_usd": 3997.86,
+  "all_in_house_usd": 3637.0
+ }
+}

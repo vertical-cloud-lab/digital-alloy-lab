@@ -16,8 +16,11 @@
   "tight": "±.002″",
   "tight_n": 2,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 15,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-01: Thickness 10.00 +-0.05 and flatness 0.1 over the plate; holes located +-0.1 from the rod hole. 15 tapped holes (4 x M5, 11 x M3). Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -37,8 +40,11 @@
   "tight": "±.002″",
   "tight_n": 2,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 15,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-01c: Thickness 10.00 +-0.05 and flatness 0.1; holes located +-0.1 from the rod hole. 15 tapped holes. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -58,8 +64,11 @@
   "tight": "±.0005″",
   "tight_n": 1,
   "rough_uin": 32,
+  "rough_n": 1,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02a: Window seat floor flatness 0.02 mm and Ra 0.8 um (32 uin); seat bore 100.50 +0.10/0; base face flatness 0.05. The 8 x M3 holes are clearance, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -79,8 +88,11 @@
   "tight": "±.001″",
   "tight_n": 2,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02b: Recess depth 0.70 +0.05/0; bore and spigot concentric within 0.05; spigot OD 91.00 -0.10/0. Countersunk M3 clearance holes, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -100,8 +112,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 12,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02c: 12 tapped holes (8 x M3, 4 x M4). Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -121,8 +136,11 @@
   "tight": "±.002″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02d: Slide pocket depth 1.30 +0.10/0. M4 clearance holes, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -142,8 +160,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02e: M4 clearance holes, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -163,8 +184,11 @@
   "tight": "±.0005″",
   "tight_n": 2,
   "rough_uin": 16,
+  "rough_n": 2,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02g: Window seat floor flatness 0.01 (tighter than entered) and base face flatness 0.02, both Ra 0.4 um (16 uin); O-ring groove floor Ra 0.8; seat bore 51.30 +0.10/0. M5 clearance holes, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -184,8 +208,11 @@
   "tight": "±.001″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02h: Recess depth 2.20 +0.05/0; spigot OD 53.00 -0.10/0. Countersunk M5 clearance holes, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -205,8 +232,11 @@
   "tight": "±.002″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02i: Slide pocket depth 1.20 +0.10/0. M4 clearance holes, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -226,8 +256,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02j: M4 clearance holes, not tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -247,8 +280,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 3,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-02f: Turned tube with two flanges; 3 x M4 tapped through the flange, 4 x M4 clearance. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -268,8 +304,11 @@
   "tight": "±.0005″",
   "tight_n": 2,
   "rough_uin": 32,
+  "rough_n": 2,
   "threads": 11,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-03: Bore 40.000 +0.025/0 (H7), cylindricity 0.01, Ra 0.8 um, perpendicular to the top within 0.02; top face flatness 0.02, Ra 0.8, height 40.00 +-0.02; heater holes 6.10 +0.05/0. 11 x M3 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -289,8 +328,11 @@
   "tight": "±.001″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-03s: Machinable glass-ceramic (Macor) standoffs, 4 alike: length 12.70 +-0.02, all four within 0.01; drilled 3.4 through. Material Macor (from H4's 5/16 in. rod). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -310,8 +352,11 @@
   "tight": "±.0005″",
   "tight_n": 3,
   "rough_uin": 63,
+  "rough_n": 1,
   "threads": 4,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-04: OD 39.80 0/-0.025; top face flatness 0.02, Ra 1.6, parallel to the bottom within 0.03; length 24.00 +-0.05; rod socket 12.95 +0.05/0; heater holes 6.10 +0.05/0. 4 tapped (3 x M2, 1 x M3). Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -331,8 +376,11 @@
   "tight": "±.0005″",
   "tight_n": 2,
   "rough_uin": 63,
+  "rough_n": 1,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-05: OD 39.80 0/-0.025 per drawing (the STEP is the flat study's 39.60 version); thickness 6.00 +-0.03; top face flatness 0.02, Ra 1.6. 3 x M2 countersunk clearance holes. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -352,8 +400,11 @@
   "tight": "±.001″",
   "tight_n": 2,
   "rough_uin": 16,
+  "rough_n": 1,
   "threads": 0,
   "finish": null,
+  "set_material": "Stainless Steel 304/304L",
+  "set_process": null,
   "notes": "Per attached drawing MK-06a: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05; notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -373,8 +424,11 @@
   "tight": "±.001″",
   "tight_n": 2,
   "rough_uin": 16,
+  "rough_n": 1,
   "threads": 0,
   "finish": null,
+  "set_material": "Stainless Steel 304/304L",
+  "set_process": null,
   "notes": "Per attached drawing MK-06b: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 105.6 +-0.1, ends square within 0.05; notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -394,8 +448,11 @@
   "tight": "±.001″",
   "tight_n": 2,
   "rough_uin": 16,
+  "rough_n": 1,
   "threads": 0,
   "finish": null,
+  "set_material": "Stainless Steel 304/304L",
+  "set_process": null,
   "notes": "Per attached drawing MK-06c: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05; 5 notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -415,8 +472,11 @@
   "tight": "±.001″",
   "tight_n": 2,
   "rough_uin": 16,
+  "rough_n": 1,
   "threads": 0,
   "finish": null,
+  "set_material": "Stainless Steel 304/304L",
+  "set_process": null,
   "notes": "Per attached drawing MK-06d: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -436,8 +496,11 @@
   "tight": "±.0005″",
   "tight_n": 3,
   "rough_uin": 16,
+  "rough_n": 1,
   "threads": 2,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-07: Throat 12.95 +0.05/0; two AS568-112 rod-seal grooves 17.17 +0.05/0 x 3.62 +0.13/0, Ra 0.8, concentric with the throat within 0.03; top face flatness 0.02, Ra 0.4 um (16 uin, face seal). 2 x M3 tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -457,8 +520,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-08a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
  {
@@ -478,8 +544,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-08b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
  {
@@ -499,8 +568,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 2,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-08c: 2 x M2 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -520,8 +592,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 2,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-08d: 2 x M3 tapped; 1 M3 counterbore. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -541,8 +616,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 2,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-08f: 2 x M3 tapped; 1 M3 counterbore. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -562,8 +640,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 1,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-08e: 1 x M3 tapped; 4 M3 counterbores. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -583,8 +664,11 @@
   "tight": "±.001″",
   "tight_n": 2,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 8,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-09a: Thickness 12.0 +-0.05; head face flatness 0.05; top edge square to the head face within 0.05. 8 x M5 tapped. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -604,8 +688,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-09c: 4 alike. The STEP is the flat study's version on a bought 1-1/2 x 1 in. 6061-T6 angle, sawn and drilled. Clearance holes only. Material 6061-T6 angle. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -625,8 +712,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-09d: Counterbored clearance holes only, no threads. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -646,8 +736,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 4,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-09e: 3 alike; 4 x M5 tapped in the edges of each. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -667,8 +760,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 4,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-09f: 4 x M5 tapped; 4 M5 counterbores. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -688,8 +784,11 @@
   "tight": "±.002″",
   "tight_n": 4,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 8,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-10a: Machined from 3-3/4 x 0.125 in. 6061-T6 tube, then slit in two halves (the STEP is the tube before slitting; the slit is on the drawing). Ends square within 0.1; counterbore 92.0 +0.1/0 concentric within 0.1. 8 x M3 tapped. Black anodize inside optional; quoted as machined. Material 6061-T6 tube 3-3/4 x 0.125 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -709,8 +808,11 @@
   "tight": "±.002″",
   "tight_n": 2,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 8,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-10b: Machined from 2-3/8 x 0.125 in. 6061-T6 tube, then slit in two halves (the STEP is the tube before slitting; the slit is on the drawing). Ends square within 0.1. 8 x M3 tapped. Black anodize inside optional; quoted as machined. Material 6061-T6 tube 2-3/8 x 0.125 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -730,8 +832,11 @@
   "tight": "±.002″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 4,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-10c: Spigot OD 87 -0.10/0; lens bore 121.2 +0.3/0. 4 tapped (2 x M3, 2 x M4). Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -751,8 +856,11 @@
   "tight": "±.002″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 4,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-10d: Spigot OD 53 -0.10/0; lens bore 121.2 +0.3/0. 4 tapped (2 x M3, 2 x M4). Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -772,8 +880,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-11a: Slot nozzle; M3 counterbores, no threads. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -793,8 +904,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-11b: Exhaust collector; M3 counterbores, no threads. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -814,8 +928,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-12: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2."
  },
  {
@@ -835,8 +952,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-12b: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2."
  },
  {
@@ -856,8 +976,11 @@
   "tight": "±.0005″",
   "tight_n": 1,
   "rough_uin": 16,
+  "rough_n": 1,
   "threads": 16,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-13: Made from a bought Ideal Vacuum P108171 plate in the lab's plan; quoted here as made from 6061 stock. Spot face 104 x 0.3 flatness 0.02, Ra 0.4 um (16 uin); bore 53 +0.2/0. 16 tapped (8 x M5, 4 x M4, 4 x M3). Material 6061 (Ideal Vacuum blank). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -877,8 +1000,11 @@
   "tight": "±.0005″",
   "tight_n": 1,
   "rough_uin": 16,
+  "rough_n": 1,
   "threads": 4,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-14: Made from a bought Ideal Vacuum P108171 plate in the lab's plan; quoted here as made from 6061 stock. Spot face 56 x 0.3 flatness 0.02, Ra 0.4 um (16 uin). 4 x M6 tapped. Material 6061 (Ideal Vacuum blank). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -898,8 +1024,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-15a: Clearance and counterbored holes only, no threads. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -919,8 +1048,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 8,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-15b: 8 tapped (4 x M5, 4 x M6). Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -940,8 +1072,11 @@
   "tight": "±.0005″",
   "tight_n": 2,
   "rough_uin": 63,
+  "rough_n": 1,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-15c: Rod bore 12.95 +0.05/0, perpendicular to the base within 0.02; +x face flat within 0.02, Ra 1.6. STEP is the flat study's simplified version (lead pocket open to the bottom). Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -961,8 +1096,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-16: Overflow cup: pocket 7.5 x 46.5 x 20.7 deep. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -982,8 +1120,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-17b: Bent 5052-H32 sheet 0.080 in., 2 bends."
  },
  {
@@ -1003,8 +1144,11 @@
   "tight": "±.0005″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 4,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-18a: Height 51.43 +-0.05; top parallel to the base within 0.03. 4 x M3 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1024,8 +1168,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": "black",
+  "set_material": null,
+  "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-18b: 6061-T6 sheet 1/8 in., 80 x 80, 4 countersunk holes; black anodize. 2 alike."
  },
  {
@@ -1045,8 +1192,11 @@
   "tight": "±.0005″",
   "tight_n": 2,
   "rough_uin": 16,
+  "rough_n": 1,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-19: Face inside the O-ring groove flatness 0.02 mm, Ra 0.4 um (16 uin); window seat floor flatness 0.02. The 4 x 3.4 M3 holes are clearance, not tapped. 3 alike. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1066,8 +1216,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 1,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-20a: Turned disc, 1 x M6 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1087,8 +1240,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 2,
   "finish": "black",
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-20c: Three wedges, one each with the wedge face at 1.67, 3.39 and 2.34 deg (the STEP is the ring before the wedge face is cut). C-mount 1-32 UN thread inside and male C-mount on the other side. Black anodize. Material 6061-T6511, black anodized. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1108,8 +1264,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-21c: In the lab's plan these are bores in two bought Ideal Vacuum E2 plates (left plate and door); quoted here as two plates made from 6061 stock. Bore direction +-0.5 deg. Material 6061 (Ideal Vacuum plates). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1129,8 +1288,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 1,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-22a: SM1 (1.035-40) thread in the 25.6 bore: 1 thread. 4 x 6.1 plain, 4 M4 counterbores. Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1150,8 +1312,11 @@
   "tight": "±.001″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 1,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-22b: PENDING: the 84 mm flange on the 70 mm bolt circle (PR 364) replaces this geometry. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1171,8 +1336,11 @@
   "tight": "±.0005″",
   "tight_n": 2,
   "rough_uin": 32,
+  "rough_n": 1,
   "threads": 8,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-24: Bore 112.20 x 51.20 +0.03/0, R5.0 corners, 40 deep, walls square to the top within 0.02, Ra 1.6 (the plan cuts it by wire EDM with two skims); top face flatness 0.02, Ra 0.8 um, height 40.00 +-0.02; heater holes 6.10 +0.05/0. 8 tapped (4 x M3, 4 x M2). Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1192,8 +1360,11 @@
   "tight": "±.001″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-24s: Machinable glass-ceramic (Macor) standoffs, 4 alike: length 12.70 +-0.02, all four within 0.01; drilled 3.4 through. Material Macor (from H4's 5/16 in. rod). Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1213,8 +1384,11 @@
   "tight": "±.0005″",
   "tight_n": 5,
   "rough_uin": 63,
+  "rough_n": 1,
   "threads": 1,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-25: Outline 112.00 x 51.00 0/-0.03, R4.9; top face flatness 0.02, parallel to the bottom within 0.03, Ra 1.6; thickness 24.00 +-0.05; rod socket 12.95 +0.05/0; dowel holes 4.0 H7 (2). 1 x M3 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1234,8 +1408,11 @@
   "tight": "±.0005″",
   "tight_n": 2,
   "rough_uin": 63,
+  "rough_n": 1,
   "threads": 4,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-26: Outline 112.00 x 51.00 0/-0.03 per drawing (the STEP is the flat study's 111.4 x 50.4 version); thickness 6.00 +-0.03; top face flatness 0.02, Ra 1.6. 4 x M3 tapped. 4 alike. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1255,8 +1432,11 @@
   "tight": "±.0005″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 2,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-27a: Underside flatness 0.03; slot channel height 4.00 +-0.05, straight within 0.05; 30 x 1.5 distributor holes. 2 x M2 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1276,8 +1456,11 @@
   "tight": "±.0005″",
   "tight_n": 1,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-27c: Underside flatness 0.03; opening height 6.00 +-0.05; 25 x 3.0 baffle holes. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1297,8 +1480,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": "PEEK",
+  "set_process": null,
   "notes": "Per attached drawing MK-27b: Unfilled PEEK, 2.0 mm sheet (thickness 2.00 +-0.05 as bought, not machined); outline and 4 x M2 clearance holes. Material PEEK, unfilled, 2.0 mm extruded sheet. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1318,8 +1504,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": "PEEK",
+  "set_process": null,
   "notes": "Per attached drawing MK-27d: Unfilled PEEK, 2.0 mm sheet (thickness 2.00 +-0.05 as bought, not machined); outline and 2 x M2 clearance holes. Material PEEK, unfilled, 2.0 mm extruded sheet. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1339,8 +1528,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-28a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
  {
@@ -1360,8 +1552,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-28b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
  {
@@ -1381,8 +1576,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 2,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-28c: 2 x M2 tapped. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1402,8 +1600,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 2,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-28d: 2 x M3 tapped; 1 M3 counterbore. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1423,8 +1624,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 1,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-28e: 1 x M3 tapped; 4 M3 counterbores. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1444,8 +1648,11 @@
   "tight": "±.0005″",
   "tight_n": 3,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-29a: OD 39.80 0/-0.025; bore 25.000 +0.021/0 (H7), concentric within 0.02; length to the flange 40.00 +-0.02. M3 clearance holes. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1465,8 +1672,11 @@
   "tight": "±.0005″",
   "tight_n": 2,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-29b: OD 24.80 0/-0.021 per drawing (the STEP is the flat study's 24.6 version); thickness 6.00 +-0.03; top face flatness 0.02. 10 alike. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1486,8 +1696,11 @@
   "tight": "±.0005″",
   "tight_n": 2,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 3,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-29c: OD 24.80 0/-0.021; top face flatness 0.02; length 24.00 +-0.05; socket 12.95 +0.05/0. 3 tapped (2 x M2, 1 x M3). Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1507,8 +1720,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-29d: 2 alike. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1528,8 +1744,11 @@
   "tight": null,
   "tight_n": 0,
   "rough_uin": null,
+  "rough_n": null,
   "threads": 0,
   "finish": null,
+  "set_material": null,
+  "set_process": null,
   "notes": "Per attached drawing MK-30: Overflow cup: pocket 7.4 x 58 x 20.7 deep. Material 6061-T6511. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  }
 ]

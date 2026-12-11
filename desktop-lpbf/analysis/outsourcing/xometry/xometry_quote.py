@@ -55,6 +55,7 @@ TOL = "option-select-tolerances-radio-metal"  # ±.005″ / ±.010″ / "require
 TIGHT = "under-tolerances-radio-metal-tolerances-true-metal-nest-0-nested-select-tolerance-select-metals"
 TIGHT_N = "under-tolerances-radio-metal-tolerances-true-metal-nest-0-nest-q-tolerances-quantity-metal"
 ROUGH = "option-select-surface-roughness-select"  # 125 / 63 / 32 / 16 uin Ra
+ROUGH_ROW = "row-surface-roughness-select"  # its "Entire Part?" switch; off, a "Locations" box appears
 FINISH = "finish-select-finish-multiselect"
 THREADS_SW = "binary-sw-threads-and-tapped-holes-checkbox"  # a role=switch button; its label doesn't toggle it
 THREADS_N = "binary-nest-threads-and-tapped-holes-checkbox-nest-0-nest-q-threads-and-tapped-holes-quantity"
@@ -522,6 +523,14 @@ def configure_part(page: Page, part: str, cfg: dict) -> dict:
         done.append(f"at {cfg.get('tight_n') or 1}")
     if cfg.get("rough"):
         done.append("roughness: " + pick(page, ROUGH, cfg["rough"]))
+        if cfg.get("rough_n"):  # held at N locations, not the entire part
+            sw = page.locator(f"#{ROUGH_ROW} [role=switch]").first
+            if sw.get_attribute("aria-checked") == "true":
+                sw.scroll_into_view_if_needed()
+                sw.click()
+                page.wait_for_timeout(3000)
+            set_text(page, f"#{ROUGH_ROW} input[id$='-entire-part-quantity']", cfg["rough_n"])
+            done.append(f"at {cfg['rough_n']} location(s)")
     if cfg.get("threads") is not None:
         sw = page.locator(f"[id='{THREADS_SW}']").first
         on = sw.get_attribute("aria-checked") == "true"
@@ -569,6 +578,14 @@ def set_qty_inline(page: Page, part: str, qty: int) -> bool:
     return False
 
 
+def manifest_cfg(r: dict, qty: int | None = None) -> dict:
+    """A manifest record (fast_track_manifest.py) as configure_part() settings."""
+    return dict(notes=r["notes"], threads=r["threads"], tight=r["tight"], tight_n=r["tight_n"],
+                rough=f"{r['rough_uin']}uin" if r.get("rough_uin") else None, rough_n=r.get("rough_n"),
+                finish={"black": "Black Anodize"}.get(r.get("finish") or "", None),
+                material=r.get("set_material"), process=r.get("set_process"), qty=qty)
+
+
 def batch(page: Page, manifest: list, name: str, files_dir: str, out: str, quote: str | None,
           export_control_no: bool) -> dict:
     """One quote for one batch of the manifest, end to end: upload STEP + drawing per part, pair the drawings,
@@ -590,10 +607,7 @@ def batch(page: Page, manifest: list, name: str, files_dir: str, out: str, quote
     res["drawings_s"] = round(time.time() - t0)
     for r in parts:
         k = f"{r['pid']}.step"
-        cfg = dict(notes=r["notes"], threads=r["threads"], tight=r["tight"], tight_n=r["tight_n"],
-                   rough=f"{r['rough_uin']}uin" if r.get("rough_uin") else None,
-                   finish={"black": "Black Anodize"}.get(r.get("finish") or "", None),
-                   material=r.get("set_material"), process=r.get("set_process"))
+        cfg = manifest_cfg(r)
         try:
             res["parts"][k] = configure_part(page, k, cfg)
         except Stop:
@@ -658,6 +672,12 @@ def main() -> None:
     bt.add_argument("--quote", help="continue an existing quote instead of uploading")
     bt.add_argument("--export-control-no", action="store_true",
                     help="answer Xometry's export-control question with its default, No (EAR99)")
+    fx = sub.add_parser("part", help="re-apply one manifest part's settings on an open quote")
+    fx.add_argument("manifest")
+    fx.add_argument("pid")
+    fx.add_argument("--qty", type=int)
+    rd = sub.add_parser("read", help="re-read the open quote's cards into a batch's results JSON")
+    rd.add_argument("results")
     pr = sub.add_parser("prices")
     pr.add_argument("--out")
     tx = sub.add_parser("text")
@@ -684,6 +704,21 @@ def main() -> None:
                 upload(page, args.files, args.export_control_no)
             elif args.cmd == "configure":
                 configure(page, args.part, args)
+            elif args.cmd == "part":
+                r = next(x for x in json.loads(Path(args.manifest).read_text()) if x["pid"] == args.pid)
+                print(json.dumps(configure_part(page, f"{r['pid']}.step", manifest_cfg(r, args.qty)), ensure_ascii=False))
+            elif args.cmd == "read":
+                res = json.loads(Path(args.results).read_text())
+                page.reload(wait_until="domcontentloaded")
+                page.wait_for_timeout(12000)
+                cs = cards(page)
+                for k, c in cs.items():  # parts now at quantity 1 refresh both reads; others only the FT-1 one
+                    res.setdefault("qty_ft1", {})[k] = c
+                    if (c.get("qty") or 1) == 1:
+                        res.setdefault("qty1", {})[k] = c
+                res["reread_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                Path(args.results).write_text(scrub(json.dumps(res, indent=1, ensure_ascii=False)))
+                print("re-read", len(cs), "parts into", args.results)
             elif args.cmd == "batch":
                 batch(page, json.loads(Path(args.manifest).read_text()), args.name, args.dir, args.out, args.quote,
                       args.export_control_no)

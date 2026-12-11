@@ -158,6 +158,10 @@ C = {
                "2 alike."),
 }
 
+# Roughness callouts hold at these many surfaces (Xometry's "Locations"); 1 unless listed.
+ROUGH_N = {"MK-02g": 2, "MK-03": 2}
+# Xometry's own names, where its guess from the drawing isn't the material (6061 is read right by itself).
+SET_MATERIAL = {"304": "Stainless Steel 304/304L", "PEEK": "PEEK"}
 SHEET = {"MK-08a", "MK-08b", "MK-12", "MK-12b", "MK-17b", "MK-18b", "MK-28a", "MK-28b"}
 # Quotes, grouped by process (batch name -> pieces). MK-22b waits for PR 364's 84 mm flange.
 BATCHES = {
@@ -218,7 +222,11 @@ def build() -> list[dict]:
             process="Sheet Metal" if pid in SHEET else "CNC Machining", xometry_material=xometry_material(p),
             step=str(pathlib.Path(step).relative_to(REPO)) if step.startswith(str(REPO)) else step, step_source=src,
             drawing=f"desktop-lpbf/fast-track/fab/drawings/{pid}.pdf",
-            tight=tight, tight_n=n, rough_uin=rough, threads=threads, finish=finish,
+            tight=tight, tight_n=n, rough_uin=rough, rough_n=(ROUGH_N.get(pid, 1) if rough else None),
+            threads=threads, finish=finish,
+            set_material=next((v for k, v in SET_MATERIAL.items() if p["material"].startswith(k) and pid not in SHEET),
+                              None),
+            set_process="Sheet Metal" if pid in SHEET else None,
             notes=f"Per attached drawing {pid}: {note} Material {p['material']}. Elsewhere ISO 2768-m; as machined "
                   f"Ra 3.2 um unless stated." if pid not in SHEET else f"Per attached drawing {pid}: {note}",
         ))
