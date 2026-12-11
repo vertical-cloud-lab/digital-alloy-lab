@@ -22,20 +22,21 @@
    "usb_port_to_pc": {
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]": 25.3,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]": 22.48,
-    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]": 313.4,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]": 309.16,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [supply face]": 316.57,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [diagnostic light]": 320.24,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts]": 340.21,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights]": 353.16,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [service tag]": 348.81,
-    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]": 184.56,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]": 184.97,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]": 96.86,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [board]": 179.34,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [fingers, header pins]": 178.36,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers]": 180.48,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black]": 181.23,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [chips]": 198.79,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]": 313.9
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [board]": 170.38,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [fingers, header pins]": 168.9,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers]": 171.24,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]": 172.17,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [chips]": 188.98,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]": 313.6,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [dsub nuts (thread-locked)]": 312.27
    },
    "lead_nearest": [
     [
@@ -199,20 +200,21 @@
    "usb_port_to_pc": {
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]": 25.3,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]": 22.48,
-    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]": 313.4,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]": 309.16,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [supply face]": 316.57,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [diagnostic light]": 320.24,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts]": 340.21,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights]": 353.16,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [service tag]": 348.81,
-    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]": 184.56,
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]": 184.97,
     "PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]": 96.86,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [board]": 179.34,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [fingers, header pins]": 178.36,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers]": 180.48,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black]": 181.23,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [chips]": 198.79,
-    "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]": 313.9
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [board]": 170.38,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [fingers, header pins]": 168.9,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers]": 171.24,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]": 172.17,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [chips]": 188.98,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]": 313.6,
+    "PC with the RTC4: SCANLAB RTC4 PCIe board [dsub nuts (thread-locked)]": 312.27
    },
    "lead_nearest": [
     [
