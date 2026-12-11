@@ -865,32 +865,146 @@ def ae_hold_down(y_top):
     return _fuse([tab, out, down, screw, m3])
 
 
-PICO = dict(L=190.0, D=170.0, H=40.0, bump=16.0, recess=9.0, bnc_pitch=18.5, n=8)
+# PicoScope 4824A (MON8), rebuilt for #363 (fidelity wave 2, child 7) from Pico's own figures (fit/picoscope_4824a.py
+# measures them; out/fit_picoscope_4824a.json has every number with its uncertainty):
+#  - the user's guide ps4000a.en-9, p. 17: to-scale orthographic drawings of the front and rear panels, 3,671 px
+#    across the 190 mm width (both end frames trace to the same outline);
+#  - the data sheet, p. 24: 190 x 170 x 40 mm "including connectors"; p. 2: BNCs "a minimum 20 mm" apart;
+#  - Batronix's top-front photo, its camera solved from features the drawing places: the depths along y.
+# Local frame: x across (channel A at -x), y from front to back (the inputs at -y), z up from the feet's soles.
+PICO = dict(
+    D=148.2,                     # frame face to frame face (fit 148.2 +- 0.7, Pico's 170 over the connectors included)
+    Lb=17.06,                    # each end frame's depth (fit 17.06 +- 0.18; +-0.4 for its rounded back edge)
+    top=37.03, H=38.79,          # the frames' top bars and the corner pads' crests (drawing)
+    z_top=33.2,                  # the blue top's surface (fit 33.2 +- 0.2)
+    body=dict(hw=90.5, z0=4.0, r=3.0),   # the case between the frames: half-width, bottom, the top's long edges (photos)
+    opening=(88.8, 9.0, 30.6, 2.0),      # the frames' openings: half-width, z0, z1, corner radius (drawing)
+    panel=1.3,                   # the panels behind the frames' faces (fit 1.3 +- 0.3)
+    bnc=dict(pitch=20.02, z=20.05, d=9.55, out=10.74, flange=(12.0, 1.5), lug=(1.5, 1.2, 2.5)),
+    grooves=dict(pitch=10.0, w=4.8, depth=0.8, long=(32.2, 116.4), top=(89.9, 116.4), bot=(32.2, 59.3)),
+    pads=((-76.65, -58.33), (-56.78, -38.46), (-37.11, -18.79), (-17.34, 0.98), (2.43, 20.75), (22.15, 40.47),
+          (42.03, 60.35), (61.64, 79.96)),          # the colored channel labels A-H, x extents (drawing)
+    pad_z=(13.85, 30.56), led=(0.0, 16.0, 2.9),
+    feet=dict(x=71.05, d=11.7, h=3.44),
+    gen=(70.0, 20.2), m4=(0.0, 19.1, 8.7, 8.5, 2.0, 3.0), usb=(-22.8, 21.6, 12.2, 13.5, 11.6, 12.5, 9.0),
+)
+# The end frames' outline (both ends, drawing): the corner from the side (x -95) over the top pad (crest 38.79 at
+# x -84) to the top bar (37.03), and from the side under the bottom pad (1.37 at x -86) to the bottom bar (3.44);
+# (x, z) pairs, the other corner mirrored.
+PICO_TOP = ((-95.0, 30.61), (-94.5, 30.98), (-94.0, 32.01), (-93.5, 32.74), (-93.0, 33.41), (-92.5, 34.03),
+            (-92.0, 34.50), (-91.5, 34.96), (-91.0, 35.38), (-90.5, 35.69), (-90.0, 36.00), (-89.5, 36.26),
+            (-89.0, 36.51), (-88.5, 36.83), (-88.0, 37.14), (-87.5, 37.39), (-87.0, 37.70), (-86.5, 37.96),
+            (-86.0, 38.17), (-85.5, 38.38), (-85.0, 38.58), (-84.5, 38.69), (-84.0, 38.79), (-83.5, 38.79),
+            (-83.0, 38.69), (-82.5, 38.33), (-82.0, 37.76), (-81.5, 37.34), (-81.0, 37.08), (-80.5, 37.03))
+PICO_BOT = ((-95.0, 8.98), (-94.5, 8.57), (-94.0, 7.22), (-93.5, 6.39), (-93.0, 5.62), (-92.5, 4.94), (-92.0, 4.48),
+            (-91.5, 3.96), (-91.0, 3.55), (-90.5, 3.18), (-90.0, 2.82), (-89.5, 2.51), (-89.0, 2.25), (-88.5, 2.04),
+            (-88.0, 1.79), (-87.5, 1.63), (-87.0, 1.48), (-86.5, 1.42), (-86.0, 1.37), (-85.5, 1.42), (-85.0, 1.58),
+            (-84.5, 1.79), (-84.0, 2.04), (-83.5, 2.25), (-83.0, 2.46), (-82.5, 2.72), (-82.0, 3.23), (-81.0, 3.29),
+            (-80.0, 3.34), (-79.0, 3.39), (-77.5, 3.44))
+
+
+def _xz_prism(pts, y0, y1):
+    """A prism of the closed (x, z) polygon pts from y0 to y1."""
+    w = cq.Wire.makePolygon([V(x, y0, z) for x, z in pts], close=True)
+    return cq.Solid.extrudeLinear(cq.Face.makeFromWires(w), V(0.0, y1 - y0, 0.0))
+
+
+def pico_outline():
+    """The end frames' outline in (x, z), closed: left to right over the top, right to left under the bottom."""
+    top = list(PICO_TOP) + [(-x, z) for x, z in reversed(PICO_TOP)]
+    bot = list(PICO_BOT) + [(-x, z) for x, z in reversed(PICO_BOT)]
+    return top + list(reversed(bot))
+
+
+def _xz_rrect(hw, z0, z1, r, n=4):
+    """A rectangle |x| <= hw, z0..z1 with its corners rounded r, as (x, z) points."""
+    pts = []
+    for cx, cz, a0 in ((hw - r, z1 - r, 0), (-hw + r, z1 - r, 90), (-hw + r, z0 + r, 180), (hw - r, z0 + r, 270)):
+        pts += [(cx + r * math.cos(math.radians(a0 + 90 * j / n)), cz + r * math.sin(math.radians(a0 + 90 * j / n)))
+                for j in range(n + 1)]
+    return pts
+
+
+def _stadium_z(x, y0, y1, w, z0, z1):
+    """A slot along y (x across), rounded ends, from y0 to y1 overall, z0..z1."""
+    r = w / 2
+    s = [_box(x - r, x + r, y0 + r, y1 - r, z0, z1), _zc(r, z0, z1, x, y0 + r), _zc(r, z0, z1, x, y1 - r)]
+    return _fuse(s)
+
+
+def _bnc_jack(face_y, x, z, out_dir):
+    """A BNC jack on a panel at y = face_y, its rim PICO['bnc']['out'] past the frame's face, along out_dir (-1 front,
+    +1 rear): the flange on the panel, the Ø9.55 barrel, two bayonet lugs at the top and bottom, the rim's recess."""
+    b = PICO["bnc"]
+    L = PICO["panel"] + b["out"]
+    fd, ft = b["flange"]
+    d = (0.0, float(out_dir), 0.0)
+    parts = [_cyl(fd / 2, (x, face_y, z), d, ft), _cyl(b["d"] / 2, (x, face_y, z), d, L)]
+    lr, lh, lz = b["lug"]
+    for sz in (1, -1):
+        parts.append(_cyl(lr / 2, (x, face_y + out_dir * (L - lz), z + sz * (b["d"] / 2 - 0.5)), (0.0, 0.0, sz), lh + 0.5))
+    jack = _fuse(parts)
+    return jack.cut(_cyl(3.75, (x, face_y + out_dir * (L - 1.0), z), d, 2.0))      # the insulator's recess
 
 
 def picoscope_4824a():
-    """PicoScope 4824A: 190 (x) x 170 (y) x 40 (z) over its gray corner bumpers, the blue shell inside them, eight BNC
-    inputs on 18.5 mm pitch in the recessed front (-y) panel, USB 3.0 and the M4 ground terminal on the rear. z = 0 on
-    the bench. Grade C: Pico's photo scaled from the 190 mm width; everything stays inside the 190 x 170 x 40 Pico
-    gives "including connectors"."""
-    L, D, H, b = PICO["L"] / 2, PICO["D"] / 2, PICO["H"], PICO["bump"]
-    shell = _rbox(-L + 6, L - 6, -D + 4, D - 4, 3.0, H - 3.0, 4.0)
-    bumps = []
+    """PicoScope 4824A in its local frame (see PICO): two gray end frames (the drawing's outline, Lb deep) around the
+    blue case, whose top carries 15 grooves on a 10 mm pitch; the front panel 1.3 behind the front frame's face with
+    eight BNCs (20.02 apart, rims 10.74 past the face), their colored labels and the LED; the rear panel with the
+    generator's BNC, the M4 earth terminal and the USB 3.0 type-B port; four feet. Over the connectors 148.2 + 2 x 10.74
+    = 169.7 (Pico: 170)."""
+    D, Lb, pn = PICO["D"], PICO["Lb"], PICO["panel"]
+    yf, yr = -D / 2, D / 2
+    ol = pico_outline()
+    ox, oz0, oz1, orr = PICO["opening"]
+    shapes = []
+    for y0 in (yf, yr - Lb):                                  # the two end frames, their openings cut pn deep
+        fr = _xz_prism(ol, y0, y0 + Lb)
+        cut_y0, cut_y1 = (yf - 1.0, yf + pn) if y0 == yf else (yr - pn, yr + 1.0)
+        shapes.append(fr.cut(_xz_prism(_xz_rrect(ox, oz0, oz1, orr), cut_y0, cut_y1)))
+    bd = PICO["body"]
+    hw, r, zt = bd["hw"], bd["r"], PICO["z_top"]
+    prof = [(-hw, bd["z0"]), (hw, bd["z0"]), (hw, zt - r)]
+    prof += [(hw - r + r * math.cos(math.radians(a)), zt - r + r * math.sin(math.radians(a))) for a in range(15, 91, 15)]
+    prof += [(-hw + r - r * math.cos(math.radians(a)), zt - r + r * math.sin(math.radians(a))) for a in range(90, -1, -15)]
+    body = _xz_prism(prof, yf + Lb - 1.0, yr - Lb + 1.0)
+    g = PICO["grooves"]
+    slots = []
+    for k in range(15):
+        x = (k - 7) * g["pitch"]
+        spans = (g["long"],) if (k < 4 or k > 10) else (g["top"], g["bot"])
+        for a, b in spans:
+            slots.append(_stadium_z(x, yf + a, yf + b, g["w"], zt - g["depth"], zt + 1.0))
+    body = body.cut(_comp(slots))
+    shapes.append(body)
+    fp, rp = yf + pn, yr - pn                                  # the panels' planes
+    b = PICO["bnc"]
+    for i in range(8):
+        shapes.append(_bnc_jack(fp, (i - 3.5) * b["pitch"], b["z"], -1))
+    z0, z1 = PICO["pad_z"]
+    for x0, x1 in PICO["pads"]:                                # the channel labels, 0.3 proud of the panel
+        shapes.append(_box(x0, x1, fp - 0.3, fp, z0, min(z1, oz1 - 0.05)))
+    lx, lz, ld = PICO["led"]
+    shapes.append(_cyl(ld / 2, (lx, fp, lz), (0, -1, 0), 0.3))
+    gx, gz = PICO["gen"]
+    shapes.append(_bnc_jack(rp, gx, gz, 1))
+    mx, mz, hd, sq, sh, hh = PICO["m4"]
+    shapes += [_box(mx - sq / 2, mx + sq / 2, rp, rp + sh, mz - sq / 2, mz + sq / 2),
+               _cyl(hd / 2, (mx, rp + sh, mz), (0, 1, 0), hh)]
+    ux, uz, uw, uh, iw, ih, idp = PICO["usb"]
+    shapes.append(_box(ux - uw / 2, ux + uw / 2, rp, rp + 0.3, uz - uh / 2, uz + uh / 2))     # the shell's lip
+    ft = PICO["feet"]
     for sx in (-1, 1):
         for sy in (-1, 1):
-            x0, x1 = (L - b, L) if sx > 0 else (-L, -L + b)
-            y0, y1 = (D - b, D) if sy > 0 else (-D, -D + b)
-            bumps.append(_rbox(x0, x1, y0, y1, 0.0, H, 3.0))
-    s = _fuse([shell, *bumps])
-    s = s.cut(_box(-L + b, L - b, -D - 1, -D + 4 + PICO["recess"], 6.0, H - 6.0))       # the recessed front panel
-    bncs = []
-    for k in range(PICO["n"]):
-        x = (k - (PICO["n"] - 1) / 2) * PICO["bnc_pitch"]
-        bncs.append(_cyl(4.8, (x, -D + 4 + PICO["recess"], H / 2 - 2.0), (0, -1, 0), PICO["recess"] + 3.5))
-        bncs.append(_cyl(7.0, (x, -D + 4 + PICO["recess"], H / 2 - 2.0), (0, -1, 0), 2.0))   # colored collar
-    usb = _box(30.0, 42.0, D - 4.5, D - 0.5, 14.0, 25.0)
-    gnd = _cyl(3.0, (-60.0, D - 4.5, 20.0), (0, 1, 0), 4.0)
-    return _fuse([s, *bncs, usb, gnd])
+            shapes.append(_zc(ft["d"] / 2, 0.0, ft["h"] + 0.5, sx * ft["x"], sy * (D / 2 - Lb / 2)))
+    s = _fuse(shapes)
+    return s.cut(_box(ux - iw / 2, ux + iw / 2, rp - idp, rp + 1.0, uz - ih / 2, uz + ih / 2))   # the port's opening
+
+
+def pico_usb_port():
+    """Where a USB 3.0 type-B plug goes in (local frame): the opening's center on the rear panel's plane, and +y."""
+    ux, uz = PICO["usb"][:2]
+    return (ux, PICO["D"] / 2 - PICO["panel"], uz), (0.0, 1.0, 0.0)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -930,43 +1044,167 @@ def box_air_parts(O, inward, panel_t, inside=60.0, outside=20.0):
             ("Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)", f, "ss_dark", "MON6", 1.0)]
 
 
-# Labfacility XE-3450-001 (type K, IEC colors): a molded silicone patch 30 x 15 on a self-adhesive aluminum foil
-# backing, a PFA twin-twist lead to a miniature plug, -50 to 150 C (its product page and data sheet). The height, the
-# taper of the molding and the lead's exit at one short end are ours, read from the maker's photo (scaled from 30).
-PATCH = dict(L=30.0, W=15.0, base=1.0, h=5.0, top=(24.0, 8.0), sleeve=(1.4, 8.0))     # its 30 wraps round
+# Labfacility XE-3450-001 (type K, IEC colors), rebuilt for #363 (fidelity wave 2, child 7). Labfacility's data sheet
+# TC-57 (Jan-24, as DigiKey serves it for this order code) dimensions the molded patch: "Length 40mm x Width 13mm x
+# Height 5mm", on a self-adhesive aluminum foil backing, the lead PFA-insulated 1/0.2 mm twin-twist, 1 m. Its photo
+# (fit/xe3450.py, scaled from the 40) places the oval dome, 19.5 x 7.9, from 19.8 to 39.0 along the length, and the
+# lead's black sleeve, Ø3.1 x 11.5, leaving that end on the center line. The lead: RS's data sheet for the same 1/0.2
+# PFA twin-twist (type K), 1.0 mm overall. The plug: Labfacility's miniature in-line plug IM-K-M (FAR007/0313):
+# 20.15 x 16.60 x 8.00, flat pins 7.90 apart, about 10 out (scaled). Labfacility's product page sells the same order
+# code as "30 x 15mm" with that plug (its photo shows a tapered tent molding): measure the patch on arrival.
+PATCH = dict(L=40.0, W=13.0, H=5.0, pad=2.0, foil=0.1, dome=(19.5, 7.9), dome_x=(19.8, 39.0), sleeve=(3.1, 11.5),
+             lead=1.0, sleeve_h=2.6)
+PLUG = dict(L=20.15, W=16.60, T=8.00, pin_pitch=7.90, pin=(10.1, 3.2, 0.9), cable_r=1.6)
 
 
-def _sector(r0, r1, half_ang, z0, z1):
-    """A ring sector about local z: radii r0..r1, angles -half_ang..half_ang about +x (radians), z0..z1."""
+def _sector(r0, r1, a0, a1, z0, z1):
+    """A ring sector about local z: radii r0..r1, angles a0..a1 (radians, from +x toward +y), z0..z1."""
     ring = _ztube(r1, r0, z0, z1)
     d = 4.0 * r1
     keep = cq.Solid.makeBox(d, d, z1 - z0 + 2.0, V(0.0, -d / 2, z0 - 1.0))
-    a = half_ang
-    cut_hi = keep.rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(a) + 90.0)   # removes angles beyond +a
-    cut_lo = keep.rotate(V(0, 0, 0), V(0, 0, 1), -math.degrees(a) - 90.0)  # removes angles below -a
-    return ring.cut(cut_hi).cut(cut_lo)
+    hi = keep.rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(a1) + 90.0)      # removes angles beyond a1
+    lo = keep.rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(a0) - 90.0)      # removes angles below a0
+    return ring.cut(hi).cut(lo)
 
 
 def patch_tc(r):
-    """The patch wrapped on a cylinder of radius r about local z (the foil follows it): its 30 around, centered on +x,
-    its 15 along z centered on z = 0; the pad 1 thick, the molding stepped down to 24 x 8 at 5 (its taper); the lead's
-    sleeve leaves the +angle end along the tangent."""
-    L, W, b, h = PATCH["L"], PATCH["W"], PATCH["base"], PATCH["h"]
-    tl, tw = PATCH["top"]
-    pad = _sector(r, r + b, L / 2 / r, -W / 2, W / 2)
-    m1 = _sector(r + b - 0.01, r + 3.0, (L - 3.0) / 2 / r, -(W - 3.0) / 2, (W - 3.0) / 2)
-    m2 = _sector(r + 3.0 - 0.01, r + h, tl / 2 / r, -tw / 2, tw / 2)
-    sr, sl = PATCH["sleeve"]
-    a = (L / 2 - 2.0) / r
-    rr = r + 2.2
-    p0 = (rr * math.cos(a), rr * math.sin(a), 0.0)
-    lead = _cyl(sr, p0, (-math.sin(a), math.cos(a), 0.0), sl + 2.0)
-    return _fuse([pad, m1, m2, lead])
+    """The patch on a cylinder of radius r about local z: its 40 around (centered on +x, the dome's end toward +angle),
+    its 13 along z centered on z = 0. The foil 0.1, the pad 2.0, the dome to the 5.0 overall (the dome's rounded ends
+    and the pad's corners are left square). Returns (patch, sleeve end, lead direction) in the local frame."""
+    L, W, H, pad, foil = PATCH["L"], PATCH["W"], PATCH["H"], PATCH["pad"], PATCH["foil"]
+    dl, dw = PATCH["dome"]
+    d0, d1 = PATCH["dome_x"]
+    a = lambda s: (s - L / 2) / r                                         # arc length from the patch's start -> angle
+    parts = [_sector(r, r + foil, a(0.0), a(L), -W / 2, W / 2),
+             _sector(r + foil - 0.01, r + foil + pad, a(0.0), a(L), -W / 2, W / 2),
+             _sector(r + foil + pad - 0.01, r + H, a(d0), a(min(d1, L - 0.2)), -dw / 2, dw / 2)]
+    sd, sl = PATCH["sleeve"]
+    ae = a(L - 1.0)                                                       # the sleeve starts 1 inside the dome's end
+    rr = r + foil + PATCH["sleeve_h"]
+    p0 = (rr * math.cos(ae), rr * math.sin(ae), 0.0)
+    t = (-math.sin(ae), math.cos(ae), 0.0)
+    parts.append(_cyl(sd / 2, p0, t, sl + 1.0))
+    end = tuple(p + (sl + 1.0) * u for p, u in zip(p0, t))
+    return _fuse(parts), end, t
 
 
 def patch_on(axis_pt, axis, toward, r):
-    """A patch wrapped on a cylinder of radius r (axis through axis_pt along `axis`), centered on the side `toward`."""
-    return place_xz(patch_tc(r), axis_pt, _unit(toward), _unit(axis))
+    """A patch wrapped on a cylinder of radius r (axis through axis_pt along `axis`), centered on the side `toward`.
+    Returns (shape, sleeve end, the lead's direction there) in the model's frame."""
+    sh, end, t = patch_tc(r)
+    xd, zd = _unit(toward), _unit(axis)
+    yd = _cross(zd, xd)
+    to_w = lambda p: tuple(o + p[0] * a + p[1] * b + p[2] * c for o, a, b, c in zip(axis_pt, xd, yd, zd))
+    to_d = lambda v: tuple(v[0] * a + v[1] * b + v[2] * c for a, b, c in zip(xd, yd, zd))
+    return place_xz(sh, axis_pt, xd, zd), to_w(end), to_d(t)
+
+
+def mini_plug():
+    """Labfacility's miniature flat-pin plug (IM-K-M) in its local frame: the body 20.15 (x) x 16.60 (y) x 8.00 (z)
+    on z = 0, the cable entering its -x end (Ø3.2 boot, ours), the two flat pins out of its +x end 7.90 apart."""
+    L, W, T = PLUG["L"], PLUG["W"], PLUG["T"]
+    pl, pw, pt = PLUG["pin"]
+    body = _rbox(-L / 2, L / 2, -W / 2, W / 2, 0.0, T, 1.0)
+    parts = [body, _cyl(PLUG["cable_r"], (-L / 2 - 4.0, 0.0, T / 2), (1, 0, 0), 4.5)]
+    for sy in (-1, 1):
+        parts.append(_box(L / 2 - 0.5, L / 2 + pl, sy * PLUG["pin_pitch"] / 2 - pw / 2, sy * PLUG["pin_pitch"] / 2 + pw / 2,
+                          T / 2 - pt / 2, T / 2 + pt / 2))
+    return _fuse(parts)
+
+
+def plug_at(origin, xdir, zdir):
+    """The plug placed with its cable entry at origin (the cable's axis), pins along xdir, its 8.00 along zdir."""
+    L, T = PLUG["L"], PLUG["T"]
+    sh = mini_plug().translate(V(L / 2 + 4.0, 0.0, -T / 2))               # the cable entry to the origin
+    return place_xz(sh, origin, _unit(xdir), _unit(zdir))
+
+
+def lead_path(points, radii, r=None, seg_deg=10.0):
+    """The PFA twin-twist (Ø1.0) through points, each corner on its bend radius (as lo_parts.filleted_path). Returns
+    (shape, info) with the length and each bend."""
+    r = PATCH["lead"] / 2 if r is None else r
+    P = [V(*p) for p in points]
+    n = len(P)
+    assert len(radii) == n - 2, (len(radii), n)
+    tang = []
+    for i in range(1, n - 1):
+        u = (P[i - 1] - P[i]).normalized()
+        w = (P[i + 1] - P[i]).normalized()
+        th = math.acos(max(-1.0, min(1.0, u.dot(w))))
+        R = radii[i - 1]
+        tang.append((u, w, th, R, R / math.tan(th / 2) if th < math.pi - 1e-9 else 0.0))
+    for i in range(n - 1):
+        L = (P[i + 1] - P[i]).Length
+        need = (tang[i - 1][4] if i >= 1 else 0.0) + (tang[i][4] if i < n - 2 else 0.0)
+        if need > L + 1e-6:
+            raise ValueError(f"lead leg {i} ({L:.1f} mm) is shorter than its bends need ({need:.1f} mm)")
+    pts, bends, length = [P[0]], [], 0.0
+    for i in range(1, n - 1):
+        u, w, th, R, t = tang[i - 1]
+        a, b = P[i] + u * t, P[i] + w * t
+        length += (a - pts[-1]).Length
+        pts.append(a)
+        c = P[i] + (u + w).normalized() * (R / math.sin(th / 2))
+        turn = math.pi - th
+        k = max(1, int(math.ceil(math.degrees(turn) / seg_deg)))
+        ra, rb = a - c, b - c
+        for j in range(1, k + 1):
+            f = j / k
+            pts.append(c + ra * (math.sin((1 - f) * turn) / math.sin(turn)) + rb * (math.sin(f * turn) / math.sin(turn)))
+        length += R * turn
+        bends.append(dict(R=R, deg=round(math.degrees(turn), 1)))
+    length += (P[-1] - pts[-1]).Length
+    pts.append(P[-1])
+    sol = [cq.Solid.makeCylinder(r, (b - a).Length, a, (b - a).normalized()) for a, b in zip(pts[:-1], pts[1:])
+           if (b - a).Length > 1e-6]
+    sol += [cq.Solid.makeSphere(r, p, V(0, 0, 1), -90, 90, 360) for p in pts[1:-1]]
+    return cq.Compound.makeCompound(sol), dict(length_mm=round(length, 1), bends=bends,
+                                               min_R=min([b["R"] for b in bends], default=None))
+
+
+PARK = dict(dx=12.0, dy=(15.0, 40.0), gap=0.3, R=5.0)   # the plugs' cable entries: ro + dx out in x, wy + dy (ours)
+
+
+def patch_leads(ring, flange_top, tube, tcs):
+    """The two patches' leads and plugs (MON6), drawn: ring = (wx, wy, z, ro), the window ring's center, base (the
+    door's or the top plate's top) and radius; flange_top, the window flange's top; tube = (tx, ty, z_mid, r); tcs the
+    two patch_on() results (tube, ring). Each lead leaves its sleeve, runs at R 5 bends (5 x its 1.0) to its plug,
+    which lies on the surface the ring sits on, +x of the ring, pins to +x: the window ring's at wy + 15, the beam
+    tube's at wy + 40. Returns (lead shapes, plug shapes, info)."""
+    wx, wy, z, ro = ring
+    tx, ty, zm, rt = tube
+    gap, R = PARK["gap"], PARK["R"]
+    zc = z + gap + PLUG["T"] / 2                     # the plugs' cable axis, lying on the surface
+    xe = wx + ro + PARK["dx"]                        # their cable entries (the boot's end)
+    ent = [(xe, wy + PARK["dy"][1], zc), (xe, wy + PARK["dy"][0], zc)]     # tube's, ring's
+    leads, plugs, info = [], [], {}
+    # the tube's: along the tangent, down beside the tube to 4 over the flange, out past the ring, down, to its plug
+    (_, e, t) = tcs[0]
+    p1 = tuple(a + 8.0 * b for a, b in zip(e, t))
+    ang = math.atan2(p1[1] - wy, p1[0] - wx)
+    zt = flange_top + 4.0
+    p3 = (wx + (ro + 6.0) * math.cos(ang), wy + (ro + 6.0) * math.sin(ang), zt)
+    pts = [e, p1, (p1[0], p1[1], zt), p3, (p3[0], p3[1], zc), ent[0]]
+    sh, inf = lead_path(pts, [R] * (len(pts) - 2))
+    leads.append(sh); info["beam tube"] = inf
+    # the window ring's: along the tangent, round the ring 3 off its face, descending to the plugs' axis
+    (_, e, t) = tcs[1]
+    a0 = math.atan2(e[1] - wy, e[0] - wx)
+    a1 = math.atan2(ent[1][1] - wy, (wx + ro + 3.0) - wx) - math.radians(8.0)
+    rr = ro + 3.0
+    p1 = tuple(a + 4.0 * b for a, b in zip(e, t))
+    a0 = math.atan2(p1[1] - wy, p1[0] - wx) + math.radians(8.0)
+    n = max(2, int(math.degrees(a1 - a0) / 12.0))
+    arc = [(wx + rr * math.cos(a0 + (a1 - a0) * k / n), wy + rr * math.sin(a0 + (a1 - a0) * k / n),
+            e[2] + (zc - e[2]) * k / n) for k in range(n + 1)]
+    pts = [e, p1] + arc + [(ent[1][0] - 7.0, ent[1][1], zc), ent[1]]
+    sh, inf = lead_path(pts, [R] + [0.9 * rr] * n + [R, R])      # the arc's corners just inside it
+    leads.append(sh); info["window ring"] = inf
+    for p in ent:
+        plugs.append(plug_at(p, (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)))
+    for k in info:
+        info[k]["spare_mm"] = round(1000.0 - info[k]["length_mm"] - PATCH["sleeve"][1], 0)
+    return leads, plugs, info
 
 
 # --------------------------------------------------------------------------------------------------
@@ -1467,7 +1705,7 @@ def bench_parts(zb):
     rows = [("Digitizer: PicoScope 4824A (MON8)", picoscope_4824a().translate(V(px, py, zb)), "blue", "MON8", 1.0)]
     for name, shp in mon10_box().items():
         col = "alu" if "Hammond" in name or "lid" in name else ("pcb" if "board" in name or "Pitaya" in name else "black")
-        rows.append((name, shp.translate(V(px, py, zb + PICO["H"])), col, "MON10", 1.0))
+        rows.append((name, shp.translate(V(px, py, zb + PICO["H"])), col, "MON10", 1.0))     # on the corner pads' crests
     ld = [ledd1b().translate(V(x, y, zb)) for x, y in BENCH["ledd"]]
     rows.append(("LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3", _comp(ld), "thor", "MON2", 1.0))
     return rows

@@ -1462,9 +1462,14 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
             box(lax + 68, lax + 92, lay - 10, lay + 10, lb - 2, lb + 16), C["yellow"], "S5", "safety")
         if monitoring and mon("MON6"):                  # Labfacility XE-3450-001 patches (mon_parts.py, issue 353)
-            tcs = [MOP.patch_on((tx, ty, t0 + cs_len / 2), (0, 0, 1), (1, 0, 0), tube_ro),    # wrapped: 30 round, 15 along
+            tcs = [MOP.patch_on((tx, ty, t0 + cs_len / 2), (0, 0, 1), (1, 0, 0), tube_ro),    # wrapped: 40 round, 13 along
                    MOP.patch_on((wx, wy, z + 0.5 + MOP.PATCH["W"] / 2), (0, 0, 1), (0, -1, 0), ro)]
-            add("Surface thermocouples: beam tube, window ring (MON6)", comp(tcs), C["silicone"], "MON6", "monitoring")
+            add("Surface thermocouples: beam tube, window ring (MON6)", comp([t[0] for t in tcs]), C["silicone"], "MON6",
+                "monitoring")
+            leads, plugs, _ = MOP.patch_leads((wx, wy, z, ro), zf + 6, (tx, ty, t0 + cs_len / 2, tube_ro), tcs)
+            add("Surface thermocouples' leads, PFA twin-twist Ø1.0 (MON6)", comp(leads), C["green"], "MON6", "monitoring")
+            add("Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)", comp(plugs), C["green"], "MON6",
+                "monitoring")
 
     # ---------------- cassette (FT-0 on) ----------------
     if has_cassette:
