@@ -64,9 +64,9 @@ def passages():
     fv_end = D(fv["finish"])
     a0, a1 = fv_end + dt.timedelta(weeks=10), fv_end + dt.timedelta(weeks=11.5)
     return {
-        0: (f"This is version two of the fast-track progression. The machine is the merged model: PR 294's branch with "
-            f"the six reconstructions of the laser and beam path, motion and powder, the enclosure and frame, gas and "
-            f"vacuum, electronics, and monitoring. The calendar is a mock order schedule. On {DAY0:%A}, "
+        0: (f"This is version two point one of the fast-track progression. The machine is the merged model: PR 294's "
+            f"branch with the six reconstructions of the laser and beam path, motion and powder, the enclosure and "
+            f"frame, gas and vacuum, electronics, and monitoring. The calendar is a mock order schedule. On {DAY0:%A}, "
             f"{say_date(DAY0)}, every order goes out: {ch.get('PCard', 0)} card purchases, {ch.get('eBay', 0)} on eBay, "
             f"{ch.get('PO', 0)} purchase orders, and the lab's own PC. The chart gives each vendor's lead time and "
             f"transit, and which arrivals hold up which stage. The boxes arrive on their days, each with its cost and "

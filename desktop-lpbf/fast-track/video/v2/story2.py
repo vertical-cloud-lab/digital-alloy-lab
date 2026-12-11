@@ -616,6 +616,8 @@ def plan2(world, group, prefs=None):
 _JOINTS, _FADES, _LAYS = [], [], []
 LAYS = S.SCRATCH / f"v2-lays-{os.getpid()}.json"
 SEQ = os.environ.get("FT_V2_SEQ", "1") != "0"   # v2.1: the order from taking the finished scene apart (0: v2's)
+PID_JOIN = os.environ.get("FT_V2_PID", "0") == "lids"   # FT_V2_PID=lids (chapter 1): a parts line's pieces together,
+                                                       # except lids, doors, covers and ducts
 REST_GAP = 0.6                       # mm: two parts this close touch (one may rest on the other)
 REST_DZ = 1.0                        # mm: ... if its lowest point is this much higher
 
@@ -844,8 +846,8 @@ class Story:
             if a_.group in ("piston", "recoater"):
                 by.setdefault(("g", a_.group), []).append(k)
                 continue
-            if a_.pid and not SEQ:                 # v2.1: a parts line's pieces go in one at a time (a lid after its box)
-                by.setdefault(("p", a_.pid), []).append(k)
+            if a_.pid and (not SEQ or (PID_JOIN and not self.LID.search(re.split(r"[\[(]", a_.label)[0]))):
+                by.setdefault(("p", a_.pid), []).append(k)   # v2.1, FT_V2_PID=lids: a lid, door or duct goes on its own
             by.setdefault(("a", self.assembly(a_.label)), []).append(k)
         for ks in by.values():
             for k in ks[1:]:
