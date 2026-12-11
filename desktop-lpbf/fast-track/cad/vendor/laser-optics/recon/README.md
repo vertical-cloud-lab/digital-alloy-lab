@@ -69,10 +69,22 @@ python recon/strip_vz.py && python recon/strip_pose.py && python recon/strip_mea
 python recon/strip_features.py && python recon/strip_edges.py
 python recon/gland_fit.py && python recon/gland_scan.py
 python recon/fig28.py                        # IPG Figure 2-8: masks and the cable/body ratio
+python recon/mk22_holes.py                   # MK-22b's flange on the input plate's Ø70 taps (hs25/bp.py's)
 ```
 
 `front_cable.py` tried to measure the cable on the coil lying on the top face. The strands overlap and a color
 threshold can't separate them, so it gave no number. It is kept as a record.
+
+## MK-22b's flange on the plate's measured holes
+
+Child 2's `hs25/bp.py` (the hurrySCAN and its input stack are in `hs25/`) back-projects photo 08 onto the input plate
+and puts the 4 tapped M4 for MK-22b's flange on a Ø70 circle on the stack's a and c axes (±0.5). The 44 mm square that
+`collimator_adapter()` was drilled on came from the same photo, and was the plate's own 4 counterbored M4 into the
+block, which sit on the same circle at 45°. Child 2 grew the flange to 84 × 84 with its 4 clearance holes on those
+taps (41c2543c). `mk22_holes.py` places the adapter on `input_stack()`'s port as `ft_model.py` does and probes each
+tap: 0 of 9 points on and round its axis (r 2.0) fall in the flange, and 8 of 8 points at r 3.0 (under the M4 head)
+do. The adapter (209 g) meets none of the stack's 8 parts. With the 56 mm flange the same probes give 0 of 8 seat
+points: it didn't reach the taps.
 
 ## The clip
 
