@@ -30,35 +30,64 @@ def pc_tower(key="pc"):
     it = DT.dell_tower(s)
     it.key = key
     it.meta.update(W=DT.W, D=DT.D, H=DT.H, slots_x=DT.COVER_X, slot_z0=DT.SLOT_Z0, card_slot=DT.CARD_SLOT,
-                   mb_x=s["mb_x"])
+                   mb_x=s["mb_x"], card_x=DT.CARD_X)
     return it
 
 
 def rtc4_card(key="rtc4"):
-    """The board (PCB with its main chips), its full-height bracket with the SCAN HEAD and LASER D-subs.
+    """The SCANLAB RTC4 PCIe board: its PCB with the x1 edge tab and gold fingers, the pin headers and main chips, and
+    its full-height bracket with the SCAN HEAD (DB-25) and LASER (DE-9) receptacles (#363, wave 2).
+
+    Sources: SCANLAB's data sheet (https://www.scanlab.de/sites/default/files/2026-11/SCANLAB-RTC4-PCIe-Ethernet-EN.pdf:
+    161 x 106 mm) and its product photo, which SCANLAB calls non-binding. The photo was rectified onto the card with a
+    homography from the PCB's top corners (161 apart, 111.15 above the fingers' tips: CEM full height) and the x1
+    fingers' tips (u 44.0-64.3); its camera then sits about 21 deg off the card's normal, so a part's top shows about
+    0.4 mm farther up per mm of height and each header's lower base edge was used. Checks: the headers' 2.54 mm
+    pitch reads 1.3 % short, and through the camera model the D-subs' jackscrew posts read 2.8-3.6 % long (47.04 and
+    24.99 apart): positions are good to +-1.5 mm (grade C). Pin counts are read off the photo. The RTC4 manual (rev.
+    1.3e, the PCI board) names the headers and gives VB2 as a 25-pin and VB3 as a 9-pin D-SUB, both female. No
+    dimensioned drawing of the PCIe board is public, and the corner the photo's Ethernet board hides is left bare.
 
     Card frame: the bracket's outer face in the plane y = 0, facing -y (out of the PC's rear); z up the bracket from
-    the PCIe edge (z = 0, the motherboard) to the bracket's screw tab; the PCB in the y-z plane at x 0..1.6, running
-    +y (into the PC) for its length, its components on +x. The bracket spans x -3.0..15.42 (18.42 wide); the D-subs
-    sit on its center line, x = 6.21, at the heights s["connectors"] gives. Ports at the receptacles' mating faces."""
+    the PCB's bottom edge (z = 0; the x1 tab and its fingers go 4.5 below); the PCB in the y-z plane at x 0..1.6,
+    running +y (into the PC) for its length, its components on +x. The bracket spans x -3.0..15.42 (18.42 wide); the
+    D-subs sit on its center line, x = 6.21, at the heights s["connectors"] gives. Ports at the receptacles' mating
+    faces."""
     s = dict(SPEC[key])
     L, Hb = s["board"]
     t = s["bracket"][2]
-    pcb = box(0.0, 1.6, t + 1.0, t + 1.0 + L, 0.0, Hb)
-    fingers = box(0.0, 1.6, t + s["pcie_y"][0], t + s["pcie_y"][1], -s.get("finger_d", 8.0), 0.0)
-    chips = [box(1.6, 1.6 + h, t + y - w / 2, t + y + w / 2, z - d / 2, z + d / 2) for y, z, w, d, h in s.get("chips", ())]
+    y0 = t + 1.0                                               # the PCB's bracket end: u = 0 in the catalog's numbers
+    fd = s.get("finger_d", 8.0)
+    k0, k1 = s["key_u"]
+    pcb = box(0.0, 1.6, y0, y0 + L, 0.0, Hb)
+    tab = box(0.0, 1.6, t + s["pcie_y"][0], t + s["pcie_y"][1], -fd, 0.0)
+    tab = tab.cut(box(-0.1, 1.7, y0 + k0, y0 + k1, -fd - 0.1, -fd + 3.5))      # the x1 key
+    pads = []
+    for x0 in (-0.03, 1.6):                                    # 18 a side at 1.0 mm: 11, the key, 7
+        for j in range(18):
+            yc = t + s["pcie_y"][0] + 0.5 + j + (k1 - k0 if j >= 11 else 0.0)
+            pads.append(box(x0, x0 + 0.03, yc - 0.35, yc + 0.35, -fd + 0.3, -fd + 4.0))
+    hdr = {"term_green": [], "black": []}
+    pins = []
+    for (_label, ncol, nrow, uc, vlow, col) in s.get("headers", ()):
+        ya = y0 + uc - ncol * 2.54 / 2
+        hdr[col].append(box(1.6, 1.6 + 2.54, ya, ya + ncol * 2.54, vlow, vlow + nrow * 2.54))
+        pins += [box(1.6 + 2.54, 1.6 + 8.5, ya + 1.27 + i * 2.54 - 0.32, ya + 1.27 + i * 2.54 + 0.32,
+                     vlow + 1.27 + r * 2.54 - 0.32, vlow + 1.27 + r * 2.54 + 0.32) for i in range(ncol) for r in range(nrow)]
+    chips = [box(1.6, 1.6 + h, y0 + u0, y0 + u1, v0, v1) for (_label, u0, u1, v0, v1, h) in s.get("chips", ())]
+    caps = [cyl(r, (1.6, y0 + u, v), "x", h) for (u, v, r, h) in s.get("caps", ())]
     hbr = s["bracket"][0]
     xc = 6.21
     bracket = box(-3.0, 15.42, 0.0, t, -4.0, hbr)
-    tab = box(-3.0, 15.42, t, t + 11.43, hbr - 1.0, hbr)          # the 21.59 x 11.43 flange, bent in at the top
-    headers = [box(1.6, 1.6 + 8.5, t + x0, t + x1, z0, z1) for (x0, x1, z0, z1) in s.get("headers", ())]
+    flange = box(-3.0, 15.42, t, t + 11.43, hbr - 1.0, hbr)    # the 21.59 x 11.43 flange, bent in at the top
     it = Item(key, s["pn"])
-    it.add("board", comp([pcb, fingers]), "pcb_blue")
-    if headers:
-        it.add("headers", comp(headers), "black")
-    if chips:
-        it.add("chips", comp(chips), "dark")
-    recs, cuts = [], []
+    it.add("board", comp([pcb, tab]), "pcb")
+    it.add("fingers", comp(pads), "brass")
+    it.add("headers", comp(hdr["term_green"]), "term_green")
+    it.add("headers, black", comp(hdr["black"]), "black")
+    it.add("header pins", comp(pins), "brass")
+    it.add("chips", comp(chips + caps), "dark")
+    recs = []
     for name, (shell, z) in s["connectors"].items():
         d = DSUB[shell]
         fl = box(xc - d["fh"] / 2, xc + d["fh"] / 2, -1.0, 0.0, z - d["fw"] / 2, z + d["fw"] / 2)
@@ -66,7 +95,7 @@ def rtc4_card(key="rtc4"):
         posts = [cyl(2.5, (xc, -5.5, z + sgn * d["hole"] / 2), "y", 4.5) for sgn in (-1, 1)]
         recs += [fl, sh] + posts
         it.port(name, (xc, -7.0, z), (0, -1, 0))
-    it.add("bracket", comp([bracket, tab]), "steel")
+    it.add("bracket", comp([bracket, flange]), "steel")
     it.add("dsubs", comp(recs), "steel")
     it.meta.update(xc=xc, t=t)
     return it

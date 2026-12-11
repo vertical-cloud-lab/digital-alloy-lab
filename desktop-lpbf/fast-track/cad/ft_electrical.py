@@ -421,8 +421,9 @@ def pc(out, zb):
     card = COMP.rtc4_card("rtc4")
     zc = s["slot_z0"] + s["card_slot"] * 20.32
     # card frame -> PC frame: card y -> -y (its bracket's outer face flush with the rear at y = D), card z -> -x (away
-    # from the motherboard on the right wall), card x -> -z
-    cp = card.placed((tw.meta["mb_x"], s["D"], zc + card.meta["xc"]), (0, 0, -1), (-1, 0, 0))
+    # from the motherboard on the right wall), card x -> -z. Its PCB edge sits at card_x, which puts its bracket on
+    # the slot covers' face as Dell's back view shows it (dell_tower.py)
+    cp = card.placed((tw.meta["card_x"], s["D"], zc + card.meta["xc"]), (0, 0, -1), (-1, 0, 0))
     org = (PC_X0, PC_Y0, zb)
     tw_w = tw.translated(org)
     cp_w = cp.translated(org)

@@ -278,11 +278,26 @@ SPEC = {
     # ---- computing ----
     "pc": dict(pn="Dell Pro Tower QCT1250 (or OptiPlex Tower 7020: same case), a free full-height PCIe x16 slot", W=154.0,
                D=293.0, H=324.3, slot_z0=91.04, n_slots=4, card_slot=1, mb_x=141.0),   # drawn in dell_tower.py
-    "rtc4": dict(pn="SCANLAB RTC4 PCIe board (used, tested)", board=(161.0, 106.65), pcie_y=(45.0, 65.3),
-                 bracket=(100.36, 18.42, 0.86), finger_d=4.5,
-                 chips=((60.0, 55.0, 27.0, 27.0, 2.5), (110.0, 40.0, 20.0, 20.0, 2.0), (120.0, 80.0, 14.0, 10.0, 2.0)),
-                 headers=((37.5, 55.0, 100.0, 103.0), (37.9, 68.6, 92.0, 95.0), (74.5, 122.9, 100.0, 103.0),
-                          (132.5, 154.8, 101.0, 104.0), (126.7, 157.8, 93.0, 96.0)),
+    "rtc4": dict(pn="SCANLAB RTC4 PCIe board (used, tested)", board=(161.0, 106.65), pcie_y=(45.0, 65.3), key_u=(55.0, 56.9),
+                 # the bracket's flange 1 mm above the PCB's top edge, level with it in the photo (est.; 100.36 before,
+                 # which left the PCB's corner 6.3 above the flange)
+                 bracket=(107.65, 18.42, 0.86), finger_d=4.5,
+                 # read off SCANLAB's data sheet photo, rectified onto the card (computing.rtc4_card): u from the PCB's
+                 # bracket end, v up from its bottom edge, +-1.5 mm. Headers: (label, columns, rows, u of the center,
+                 # v of the base's lower edge, color), 2.54 mm pitch, pin counts from the photo
+                 headers=(("EXTENSION 1", 20, 2, 100.19, 99.28, "term_green"), ("MARKING ON THE FLY", 8, 2, 46.25, 99.03, "term_green"),
+                          ("2. SCANHEAD", 13, 2, 53.44, 89.15, "term_green"), ("LASER EXTENSION", 13, 2, 141.63, 90.03, "term_green"),
+                          ("EXTENSION 2", 10, 2, 144.63, 98.78, "black"), ("J1", 7, 2, 122.37, 65.53, "term_green"),
+                          ("J401", 5, 2, 62.19, 58.78, "black"), ("X5", 1, 4, 37.8, 35.6, "black")),
+                 # chips: (label, u0, u1, v0, v1, height); the corner hidden by the Ethernet board in the photo is bare
+                 chips=(("U600 Cyclone IV E (BGA)", 73.0, 90.4, 49.1, 66.3, 1.9), ("U5 TI DSP (LQFP-144)", 105.3, 127.6, 40.7, 62.3, 1.6),
+                        ("U2 (LQFP)", 79.9, 101.0, 14.1, 37.0, 1.6), ("U401", 65.5, 77.4, 9.6, 22.1, 1.4),
+                        ("U209", 72.1, 85.5, 86.1, 96.7, 2.65), ("U210", 92.4, 105.4, 86.1, 96.7, 2.65),
+                        ("U23", 124.0, 137.5, 72.1, 83.3, 2.65), ("U208", 111.0, 119.7, 89.2, 96.1, 1.75),
+                        ("U12a", 32.1, 40.2, 75.4, 87.7, 1.75), ("U12b", 41.7, 49.8, 75.4, 87.7, 1.75),
+                        ("U14", 51.7, 63.6, 77.3, 85.9, 1.75), ("U215", 17.5, 30.2, 61.6, 70.3, 1.75),
+                        ("U9", 14.4, 25.8, 48.0, 56.0, 1.75), ("U13", 17.5, 30.1, 95.8, 102.6, 1.75)),
+                 caps=((135.9, 31.2, 4.5, 8.0),),          # (u, v, radius, height): the round part by the DSP (est.)
                  connectors={"scan_head": ("B", 62.3), "laser": ("E", 19.9)}),
 }
 

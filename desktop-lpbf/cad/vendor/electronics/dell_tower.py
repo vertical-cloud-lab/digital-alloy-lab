@@ -43,7 +43,10 @@ N_SLOTS = 4                                   # bottom first: the blank, the x16
 CARD_SLOT = 1
 COVER_X = (33.5, 138.0)                       # a slot cover's visible face
 COVER_HALF = 8.9                              # half its height: chassis bars 2.5 between covers
-SEAT_X = (33.3, 145.3)                        # the open slot: a cover's opening and the RTC4 bracket's outline
+SEAT_X = (28.6, 140.8)                        # the open slot: the RTC4 bracket's face, x 28.85..140.5
+CARD_X = 136.5                                # the RTC4's PCB edge (its z = 0), +-3: its bracket's flange (z 107.65)
+                                              # under the retention latch (x 27.5-32.4), its lower end (z -4) behind
+                                              # the panel 2.5 past the covers' face (x 33.5-138.0)
 VENTS_TOP_BOTTOM = (129.96, 124.54, 119.12, 113.60, 108.08, 102.66, 97.14,     # 7 + 7 on the top and bottom covers
                     70.39, 64.97, 59.45, 53.93, 48.51, 43.09, 37.57)
 VENTS_MIDDLE = (127.36, 121.94, 116.53, 111.11, 105.70, 100.28, 68.11, 62.70, 57.28, 51.87, 46.45, 41.04)
