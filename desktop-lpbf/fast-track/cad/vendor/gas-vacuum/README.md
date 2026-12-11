@@ -18,7 +18,8 @@ state (S2 has the box but no gas; FT-0, FT-1 with each bed, FT-1V).
 | [`gv_probe.py`](gv_probe.py) | How far `gv_checks.py`'s wrench fits around a hex in 24 directions, and what stops it; with a distance, the hex moved back along its axis first (a what-if for a longer fitting); with `--crowfoot`, a crowfoot on a ratchet, with no extension, 3 in. or 6 in. (`--reach` and `--head` set its size) |
 | [`gv_fidelity.py`](gv_fidelity.py) | Writes [`FIDELITY.md`](FIDELITY.md): every part's grade, source, date read and where it's used |
 | [`gv_verify.py`](gv_verify.py) | Our parts against the vendors' STEP files, where one was read (`out/verify.md`) |
-| [`fetch_vendor.py`](fetch_vendor.py) | The 64 vendor files read, by URL and sha256 |
+| [`fetch_vendor.py`](fetch_vendor.py) | Every vendor file read (81 rows), by URL and sha256 |
+| [`gv_clip.py`](gv_clip.py) | The before-and-after clip of #363's child 4: each rebuilt part as drawn at a base commit beside today's, under one camera ([unlisted on YouTube](https://youtu.be/lU4IdGDgd_Y)) |
 
 ## Running it
 
@@ -34,12 +35,13 @@ python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_probe.py FT-1 "Exhaust b
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/fetch_vendor.py --dir /tmp/gv-vendor    # then gv_verify.py
 git worktree add /tmp/gvbase 99c41ed5 && python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py cache /tmp/gvbase
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py
+xvfb-run -a python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_clip.py --out /tmp/gv-clip   # -> gv_clip.mp4
 ```
 
 ## Licenses
 
 No vendor file is in this repository. McMaster-Carr, Ideal Vacuum, Accu-Glass, Swagelok, Brennan, Dwyer, ASCO,
-Alicat, Harris, INFICON, Macurco and Alpha Omega publish CAD and drawings for their customers' use, not for
+Alicat, Harris, INFICON, Macurco, Alpha Omega, Parker, Dixon, Pexco and Control Devices publish CAD and drawings for their customers' use, not for
 redistribution. Every part here is our own geometry, built from their dimensions, and `fetch_vendor.py` lists each file
 we read with its URL and sha256 so anyone can fetch the same file and check it. McMaster's CAD needs a browser, so
 those rows say how they were fetched (through a lab Pi) instead of downloading.
@@ -55,5 +57,7 @@ and what would lift each.
 `gv_checks.py` tests every tube and hose against its bender's radius (or the hose maker's minimum) and against
 Swagelok's straight length at each compression fitting, then every hex with an open-end wrench of its size: 30 degrees
 of swing in 72 directions, a fist on the handle, the lid or door open and the recoater clear. A backup wrench needs one
-free position; parts turned by hand (KF wing nuts, the 4123K45's lever) need room for a hand. The method and its
-assumptions are in its docstring.
+free position; parts turned by hand (KF wing nuts, the 4123K45's lever) need room for a hand. A nut neither wrench
+can swing on is tried with #361's crowfoot set (on a 3/8 in. drive, no extension, 3 in. or 6 in.). Hexes made up on
+the bench are listed, not counted as blocked. The exhaust tee is made up before the cables are routed past it
+(`BEFORE_CABLES`), so its test leaves the cables out. The method and its assumptions are in its docstring.

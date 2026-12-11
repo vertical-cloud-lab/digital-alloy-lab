@@ -111,11 +111,14 @@ PyVista, python-fcl and trimesh.
     meter's reading about 10 %. The panel should run regulator, G-01 (G-02's bypass around it), the main needle
     valve and the RMC-104, G-03's tee, then the feed. To make that change: re-plumb `gv_model.gas_panel()`, then re-run
     `gv_flow.py`, `ft_checks.py` and `gv_render.py zones`.
-  - *The right-wall bulkhead's inside nut* (1/2 in., a 7/8 in. wrench) is boxed in under the rim's lip. A 7/8 in.
-    crowfoot straight on a 3/8 in. drive ratchet, with no extension, turns it 60° in the model
-    (`gv_probe.py FT-1 "Exhaust bulkhead union 1" --crowfoot --reach=30 --head=32`) if the ratchet's head clears
-    the nut's corners. Measure the real crowfoot and ratchet; a bulkhead union whose inside end is 10 mm longer is
-    the other fix.
+  - *The wrench-access findings in section 9 are cleared (#363, child 4).* The right-wall bulkhead's inside nut
+    (union 1, 1/2 in.) sits under the box's 31 mm top flange, where no wrench, stubby or crowfoot turns it, and a
+    10 mm longer inside end isn't enough: the nut would have to sit 15 mm farther in. It is made up on the bench on
+    the right exhaust line, and the union goes in from inside with the bed out. Union 2's inside nut (FT-1) takes a
+    7/8 in. crowfoot on a 3/8 in. drive, no extension: `gv_checks.py` now tries #361's crowfoot set on any nut neither
+    wrench can swing on. The exhaust tee is made up before the cables are routed past it (`BEFORE_CABLES`); no
+    cables moved. FT-1V's elbow clamp has its wing nut to the front, and the bellows clamp on the pump to +y. Blocked
+    nuts, backups and hand-turned joints are 0 in FT-0, FT-1 and FT-1V.
 - **Grades:** [`out/grades.md`](out/grades.md) lists every part the six `FIDELITY.md` files still grade C or D (23
   rows whose worst grade is C, 12 whose worst is D, of 206), with the reason and what would raise each.
 
