@@ -1,5 +1,7 @@
 # CubXL poster: photos of the gantry and the stir module's CAD
 
+**The poster itself is in [`better-poster/`](better-poster/README.md)** (11 Dec 2026): the #betterposter layout with the billboard on the left and four panels, as a PDF for HIYER's page and for a 48 × 36 in board. The folders below are the pieces made for it earlier: [`schematic/`](schematic/README.md) (the annotated CubXL with the stirrer), [`workflow/`](workflow/README.md) (how a run goes) and [`stir-module/`](stir-module/) (renders and a STEP of the v2 stir module).
+
 Asked for on [#306](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/306) (2026-12-01):
 the newest pictures of the CubXL gantry and the latest CAD of the stirrers, for Jarrett's ME EN 497R
 poster, which Ben, Sterling and Jarrett may reuse at TMS 2027 (Orlando, March 14–18).
