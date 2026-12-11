@@ -77,6 +77,7 @@ V = {
     "Lab PC":                 ("BYU", (0, 5), (0, 3), "a lab spare (0 days) or a new PC (estimate)"),
     "Chiller vendor":         ("US", (3, 10), (2, 4), "not read (estimate)"),
     "Wire-EDM shop":          ("local", (5, 15), (0, 1), "not quoted: the schedule's 1-3 weeks (day0/ §4, fast_track.py)"),
+    "Doser line parts":       ("US", (1, 3), (2, 5), "M5, #354: a hobby lead-screw slide, two NEMA 11s and a driver, a load cell and NAU7802 from stock sellers; the printed tube and the milled post, cradle and hangers are made in-house (estimate)"),
 }
 
 # parts.csv line -> its vendor key above (a line with several vendors goes under the one that ships last or most)
@@ -94,8 +95,12 @@ VENDOR = {
     "G10": "McMaster", "S1": "Digi-Key", "S2": "Thorlabs", "S3": "McMaster", "S4": "Kele", "S5": "Digi-Key",
     "S6": "Digi-Key", "F1": "McMaster", "F1t": "Speedy Metals", "F1e": "Wire-EDM shop", "P1": "Cleatech",
     "MON1": "Digi-Key", "MON1b": "Machine Vision Direct", "MON2": "Thorlabs", "MON4": "Thorlabs", "MON6": "Labfacility",
-    "MON8": "Pico Technology",
+    "MON8": "Pico Technology", "M5": "Doser line parts",
 }
+# Lines bought later, on a date the build sets (#364): parts.csv line -> (the task it follows, working days after it,
+# why). Each is its own box, counted in the stage it upgrades once it is ordered, with no stage bar of its own.
+LATER = {"M5": ("FT-1 FIRST BARS", 2, "FT-1's planned upgrade (#354): ordered after FT-1T3's first bars and a bench day "
+                                      "that proves the line tube (the first working day after the milestone)")}
 SHIPS_NOT_BEFORE = {"MON1": np.datetime64("2026-12-28")}   # Digi-Key SC1220: 'In-Stock 0, 90 expected 28-Dec-2026'
 
 # The stage each line is bought for (ft_progression.FIRST_STATE, with FT-1T3's lines split out of FT-1)
@@ -189,9 +194,11 @@ def lines():
         if i in SHOP:
             continue
         q = max(float(r["FT0"] or 0), float(r["FT1"] or 0), float(r["FT1V"] or 0))
+        if i in LATER:                               # quantity 0 in every state: bought later, once (#364)
+            q = 1.0
         if not q:
             continue
-        st = stage_of(i, r)
+        st = "FT-1T3" if i in LATER else stage_of(i, r)
         if st == "FT-1V":
             q = float(r["FT1V"] or 0)
         lo, hi = q * float(r["unit_low"]), q * float(r["unit_high"])
@@ -208,7 +215,10 @@ def lines():
             vk = vk + " (backorder)"
         if vk is None:                               # a line added after this table: match the vendor string
             vk = next((k for k in V if k.split(":")[0].lower() in r["vendor"].lower()), "McMaster")
-        out.append(dict(id=i, item=r["item"], vendor=vk, stage=st, gate=gate_of(i, st), qty=q, lo=lo, hi=hi, note=note))
+        if i in LATER:
+            note = LATER[i][2]
+        out.append(dict(id=i, item=r["item"], vendor=vk, stage=st, gate="" if i in LATER else gate_of(i, st), qty=q,
+                        lo=lo, hi=hi, note=note, later=i in LATER))
     return out
 
 
@@ -250,7 +260,8 @@ def plan():
     tasks = {k: (v[0], list(v[1]), v[2], v[3]) for k, v in FP.tasks_for(SCENARIO).items()}
     held = {}
     for x in L:
-        held.setdefault(x["gate"], []).append(x)
+        if not x["later"]:                           # a later purchase holds no task
+            held.setdefault(x["gate"], []).append(x)
     for g, xs in held.items():
         rel = [x for x in xs if x["rel"]]
         a0 = [x for x in xs if not x["rel"]]
@@ -286,8 +297,12 @@ def plan():
     # FT-1V's lines: their offsets were relative to FT-0's O2 log
     for x in L:
         x["order_lo"] = x["order_hi"] = x["order_wd"]
-        if x["rel"]:
-            base = (f[O2_LOG][2], f[O2_LOG][3])
+        if x["rel"] or x["later"]:
+            if x["later"]:                           # the working days after the task it follows (#364)
+                after, wd, _ = LATER[x["id"]]
+                base = (f[after][2] + wd, f[after][3] + wd)
+            else:
+                base = (f[O2_LOG][2], f[O2_LOG][3])
             x["order_lo"], x["order_hi"] = base
             for p in ("out", "ship", "arr"):
                 x[p + "_lo"] += base[0]
@@ -342,11 +357,12 @@ def write(L, boxes, tasks, f):
     S = []
     for st in STAGES:
         t0, t1 = FIRST_TASK[st], LAST_TASK[st]
-        mine = [x for x in L if x["stage"] == st]
+        mine = [x for x in L if x["stage"] == st and not x["later"]]
         late = max(mine, key=lambda x: x["arr_lo"])  # the latest arrival among the lines bought for this stage
         deps = tasks[t0][1]
         binding = max(deps, key=lambda d: f[d][2]) if deps else ""
-        committed = [x for x in L if STAGES.index(x["stage"]) <= STAGES.index(st)]
+        committed = [x for x in L if STAGES.index(x["stage"]) <= STAGES.index(st)
+                     and (not x["later"] or x["order_lo"] <= f[t1][2])]   # a later purchase once it is ordered
         arrived = [x for x in L if x["arr_lo"] <= f[t1][2]]
         S.append(dict(stage=st, gated_by=f"{late['id']} ({late['vendor']}), in {fmt(wd_date(late['arr_lo']))}",
                       binding=binding, start=fmt(wd_date(f[t0][0])), start_late=fmt(wd_date(f[t0][1])),
@@ -482,7 +498,10 @@ def schedule_md(L, B, S, tasks, f):
            f"- **Order day** {DAY0} (a Monday). Everything S1 to FT-1T3 needs is ordered that day (README §3.10). "
            "FT-1V's lines (the cube, its pump and feedthroughs, the X-LSM100B, the Ø50.8 window) are ordered when FT-0's "
            "O2 log is in, as in `ft_progression.py`'s scenario C, which also puts both Zaber stages on one PO, as "
-           "parts.csv does (M2 is the X-VSR20A).",
+           "parts.csv does (M2 is the X-VSR20A). "
+           "The doser line on its fixed bridge (M5, #354; about $1,000) is FT-1's planned upgrade, bought later: ordered "
+           "the second working day after FT-1T3's first bars (a bench day proves the line tube first), in its own box, "
+           "with no stage bar of its own; it counts in what is bought once it is ordered.",
            f"- **Channels.** eBay listings are their own boxes (whether a BYU card may pay eBay is day0/ §4's open "
            f"question). A box of ${F.PO_LIMIT:,.0f} or more at the high price is a PO (BYU's card limit, "
            f"fast_track.py), which waits {PO_DAYS[0]}-{PO_DAYS[1]} working days before it goes out (capstone.byu.edu's "
