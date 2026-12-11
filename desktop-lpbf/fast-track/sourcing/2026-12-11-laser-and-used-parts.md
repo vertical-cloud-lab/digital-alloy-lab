@@ -9,8 +9,12 @@ I took one screenshot and left the site (§8).
 
 **PRC-made parts.** This search left out PRC-made lasers, as the request asked. At 15:48 UTC Sterling allowed PRC-made
 parts ([comment 7626071357](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7626071357)).
-A separate run records that decision and adds the PRC candidates in `2026-12-11-prc-candidates.md` (rows `L1p1`,
-`MON5p`, on its own branch until it merges). This file stays non-PRC. The PRC file uses this file's ranking scheme (§2).
+A separate run records that decision and adds the PRC candidates in `2026-12-11-prc-candidates.md`
+([PR #374](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/374), rows `L1p1`–`L1p6`). This file stays
+non-PRC. The PRC file uses this file's ranking scheme (§2). A third run
+([comment 7627057235](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7627057235)) looks
+for lasers that run on 120 V, in `2026-12-11-120v-lasers.md`. Of the units here, the YLR-AC models already take
+100–240 V (§6).
 
 ## 1. Short answer
 
@@ -93,6 +97,10 @@ Each unit that passes then scores 0–2 on each of seven criteria, 14 at most. T
 
 "Known extras" are $500 for LTL freight to Provo, $1,500 for a chiller if the laser is water-cooled (L10's high end), and
 any shipping or import charge the listing shows. Neither the freight nor the chiller figure was quoted; both are allowances.
+For scale, a used, tested Thermo NESLAB ThermoFlex 1400 (US-made, 115 V, 1.4 kW of cooling) is $1,596 OBO plus $495
+freight, with 30-day returns ([eBay 198793275355](https://www.ebay.com/itm/198793275355), 16:29 UTC). That is about $600
+over the chiller allowance, which moves no unit across a cost band. Nobody on eBay listed an HLC-8 collimator (the
+receiver that rank 2 needs); the HLC-8 hits were feeding fibers and protective caps.
 
 ## 3. Laser candidates, ranked
 

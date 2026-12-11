@@ -272,3 +272,10 @@ read_utc,site,url,title,status,note
 2026-12-11T16:26:15Z,www.google.com,https://www.google.com/search?q=site%3Aebay.com+SPI+SP-500C+laser,site:ebay.com SPI SP-500C laser - Google Search,ok,google: site:ebay.com SPI SP-500C laser
 2026-12-11T16:26:23Z,www.google.com,https://www.google.com/,Google,ok,
 2026-12-11T16:26:28Z,www.google.com,https://www.google.com/search?q=site%3Aebay.com+%22single+mode%22+fiber+laser+500W+IPG,"site:ebay.com ""single mode"" fiber laser 500W IPG - Google Search",ok,"google: site:ebay.com ""single mode"" fiber laser 500W IPG"
+2026-12-11T16:28:42Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=HLC-8+collimator,Hlc-8 Collimator for sale | eBay,ok,ebs9-hlc8-collimator
+2026-12-11T16:28:50Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=IPG+collimator+HLC-8,Ipg Collimator Hlc-8 for sale | eBay,ok,ebs9-ipg-hlc8
+2026-12-11T16:28:59Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=ThermoFlex+1400+chiller,Thermoflex 1400 Chiller for sale | eBay,ok,ebs9-thermoflex1400
+2026-12-11T16:29:09Z,www.ebay.ca,https://www.ebay.ca/sch/i.html?_nkw=laser+chiller+1.5+kW+recirculating,Laser Chiller 1.5kW Recirculating for sale | eBay,ok,ebs9-chiller-1p5kw
+2026-12-11T16:29:25Z,www.ebay.ca,https://www.ebay.ca/itm/198793275355,Thermo Scientific NESLAB ThermoFlex 1400 Recirculating Chiller 1400W 115V Tested | eBay,ok,eb-chiller-tf1400-a
+2026-12-11T16:29:34Z,www.ebay.ca,https://www.ebay.ca/itm/297648898777,THERMOFLEX 1400 CHILLER / THERMO FISHER 1137C32120400400 90-DAY WARRANTY | eBay,ok,eb-chiller-tf1400-b
+2026-12-11T16:29:43Z,www.ebay.ca,https://www.ebay.ca/itm/364056349082,Thermo Electron ThermoFlex 1400 Recirculating Chiller | eBay,ok,eb-chiller-tf1400-c
