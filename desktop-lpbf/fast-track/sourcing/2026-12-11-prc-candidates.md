@@ -43,8 +43,9 @@ A PRC-made part is judged on its specifications like any other.
    at OCO Industrial ($2,099.99) first, Laser Resale's IPG YLR-500-AC-Y11 ($14,000) second.
 2. **Three PRC makers sell a 500 W laser for metal 3D printing at M² ≤ 1.1**, the earlier run's single-mode gate:
    - Maxphotonics' Elite MFSC 500, on a 10 µm core (the maker's page);
-   - Huaray's YFCW500, on a 14 µm core (the maker's page). It switches in under 15 µs;
-   - Raycus's RFL-C500AM, on a 25 µm core (a reseller's page, because Raycus's own site didn't load from BYU).
+   - Raycus's RFL-C500AM, on a 14 µm core (a German distributor's data sheet). The sheet also lists back-reflection
+     protection, and Ethernet, RS-232 and analog control;
+   - Huaray's YFCW500, on a 14 µm core (the maker's page). It switches in under 15 µs.
 
    All three are water-cooled and sold by quote. Ask all three.
 3. **Where a quote would put them.** Before price, Maxphotonics' Elite scores 9 of the scheme's other 12 points.
@@ -114,19 +115,19 @@ Two more effects of the 1080 nm wavelength:
 - two interlock loops, one per G9SE-201 output channel.
 
 The PRC candidates differ:
-- **Serial or fieldbus.** Raycus and BWT state "RS232/AD" (serial and analog). GW and Huaray state no interface.
-  Maxphotonics' Elite states digital I/O, with EtherCAT or PROFINET as options. Each maker's protocol needs its own
+- **Serial or fieldbus.** Raycus and BWT state "RS232/AD" (serial and analog), and Raycus's RFL-C500AM adds Ethernet.
+  GW and Huaray state no interface. Maxphotonics' Elite states digital I/O, with EtherCAT or PROFINET as options. Each maker's protocol needs its own
   driver beside `hw/ipg.py`.
 - **Analog power input.** The RTC4's 0–10 V output and closed-loop control both need one. Raycus and BWT state "AD";
   ask Maxphotonics and Huaray.
-- **Gate.** BWT states a 5 kHz maximum modulation and GW 10 kHz (response < 25 µs). Raycus's resellers state 20 kHz and
-  Maxphotonics 50 kHz. Huaray states switching in under 15 µs and a power ramp settable in 0.01 ms steps. Vector-end
+- **Gate.** BWT states a 5 kHz maximum modulation and GW 10 kHz (response < 25 µs). Raycus states 20 kHz (the RFL-C500AM's
+  data sheet) and Maxphotonics 50 kHz. Huaray states switching in under 15 µs and a power ramp settable in 0.01 ms steps. Vector-end
   gating needs about 100 µs or better: ask for the rise and fall times.
 - **Interlock.** If a unit has only one loop, the G9SE-201's second channel has to cut something else, for example the
   laser's 24 V enable or a contactor on its mains feed. Check that against the unit's manual before wiring.
   Maxphotonics states Performance Level d for the Elite, which usually means a two-channel safety input.
-- **Back-reflection protection.** None of the pages or manuals read states it. Ask each maker, as for the used IPG:
-  aluminum at focus returns a large share of the beam.
+- **Back-reflection protection.** Only the RFL-C500AM's data sheet lists it ("anti-reflection"), with no limits. Ask
+  each maker, as for the used IPG: aluminum at focus returns a large share of the beam.
 
 **BWT's interface, from its manual.** BWT's public download portal has the manual for its 1–1.5 kW air-cooled CW lasers
 (BFL-ACW10S-1 and BFL-ACW15S-2, V1.0; [portal](http://gxshdownload.bwt-tj.com:8770/BWT11/V1.html), read 16:17). It
@@ -167,8 +168,10 @@ them unchanged, except:
 - **units sold by quote** have no cost score yet, so their scores are out of 12 until a quote arrives.
 
 The earlier run doesn't rank a unit that misses a gate, and every PRC unit misses at least one. So this table puts the
-single-mode gate first: the maker's own M² ≤ 1.1, then a reseller's, then no M² stated, then a stated M² above 1.1. Next
-come the price gate and then the score. The two gates that matter here:
+single-mode gate first: M² ≤ 1.1 on a maker's page or a distributor's data sheet, then no M² stated, then a stated M²
+above 1.1. Next come the price gate and then the score. Raycus's and Huaray's scores tie, and the earlier run breaks ties
+on cost, which isn't known yet. Raycus's goes first: its data sheet covers the analog input, RS-232 and back-reflection
+protection that `control/` needs, and Huaray's page covers none of them. The two gates that matter here:
 - **SM:** single-mode by the maker's specification (M² ≤ 1.1);
 - **Price:** a readable price today, in the US or the EU.
 
@@ -177,8 +180,8 @@ Every unit below passes the other gates: a CW fiber laser from an established ma
 | Rank | `parts.csv` | Unit | Gates missed | Delivery end | Lases | Recourse | Seller | Cooling | Mains | Cost | Score |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | L1p1 | **Maxphotonics Elite MFSC 500**, new | Price (by quote) | 1: QBH or QCS | 2 | 2: 2-year warranty | 2 | 1: water | 1: 220 V, range not stated | – | **9 of 12** |
-| 2 | L1p7 | **Huaray YFCW500**, new | Price | 1: connector not stated | 2 | 1: not stated | 2 | 1: water | 1: not stated | – | **8 of 12** |
-| 3 | L1p8 | **Raycus RFL-C500AM**, new | Price. SM is a reseller's figure | 1: not stated | 2 | 1: not stated | 2 | 1: probably water | 1: not stated | – | **8 of 12** |
+| 2 | L1p8 | **Raycus RFL-C500AM**, new | Price (by quote; a distributor in Germany) | 1: QBH or QCS | 2 | 1: not stated | 2 | 1: water | 1: 230 V ± 10 %, so 208 V is at the bottom edge | – | **8 of 12** |
+| 3 | L1p7 | **Huaray YFCW500**, new | Price | 1: connector not stated | 2 | 1: not stated | 2 | 1: water | 1: not stated | – | **8 of 12** |
 | 4 | L1p2 | **BWT Ventus BFL-ACW500-1**, new | SM (M² not stated), Price | 1: QBH or QCS | 2 | 1: not stated | 2 | **2: air** | **2: 200–240 V, 1.8 kW** | – | **10 of 12** |
 | 5 | L1p3 | **Raycus RFL-C500/B/15/W**, used, Laser Resale 7529 | SM (resellers give the model M² < 1.3) | 1: QBH | 0: nothing offered | 0: no warranty | 2: broker | 1: water | 1: 220–240 V listed; ask about 208 V | 1: $7,000 with freight and chiller | **6 of 14** |
 | 6 | L1p4 | **GW Laser YLLS-500-F**, new | SM (M² ≤ 1.3), Price | 1: RQB or QBH | 2 | 1: not stated | 2 | 2: air | 1: 220 V, range not stated | – | 9 of 12 |
@@ -189,7 +192,7 @@ Every unit below passes the other gates: a CW fiber laser from an established ma
 count $500 for freight and $1,500 for a chiller on the water-cooled units, as that run does:
 - **Maxphotonics' Elite:** up to $4,000 for the laser gives 11, so second after L1's own unit. Up to $16,000 gives 10,
   level with the YLR-500-AC ($14,500 with freight); the tie goes to the lower total.
-- **Huaray's YFCW500 and Raycus's RFL-C500AM:** up to $4,000 gives 10, level with the YLR-500-AC. Up to $16,000 gives
+- **Raycus's RFL-C500AM and Huaray's YFCW500:** up to $4,000 gives 10, level with the YLR-500-AC. Up to $16,000 gives
   9, between ranks 2 and 3.
 - **BWT's Ventus,** if BWT states M² ≤ 1.1: up to $5,500 gives 12, level with L1's own unit. L1's unit still wins the
   tie at about $4,100 with freight and a chiller. Up to $17,500 gives 11.
@@ -201,8 +204,8 @@ US duty on PRC-origin goods comes on top of all of these. Its rate wasn't checke
 | Rank | `parts.csv` | Laser | Power, beam | Fiber, output | Cooling | Mains | Control | Price; time to a working unit | Seller; reputation | Source (read UTC) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **1** | L1p1 | **Maxphotonics Elite MFSC 500**, new | 500 W, **M² ≤ 1.1 at a 10 µm core** (maker's page), 1080 ± 10 nm, 5–100 %, ±1 % over an hour; sold "for precision 3D printing" | QBH or QCS; length not stated | **water** | single-phase 220 V, 1.5 kW typical (about 7 A) | digital I/O, EtherCAT or PROFINET optional; modulation ≤ 50 kHz; analog input not stated | **by quote** (no price published); lead time not published | the maker, Shenzhen (made in the PRC). US office in Westborough, MA; 2-year warranty (extendable to 5); CE, FDA, ETL, PL-d | [maxlasers.com](https://en.maxlasers.com/products/elite-mfsc-500) (15:59–16:00) |
-| **2** | L1p7 | **Huaray YFCW500**, new | 500 W (the YFCW series runs 500–1,500 W), **M² < 1.1 on a 14 µm core**, 1080 nm, power fluctuation < 1 %. The page's title calls it a single-mode laser for 3D printing | not stated | **water** | not stated | **switching < 15 µs**; a power ramp settable in 0.01 ms steps; interface not stated | **by quote**; lead time not published | the maker, Wuhan Huaray Precision Laser Co., Ltd. (Wuhan); US presence not checked | [huaraylaser.com](https://www.huaraylaser.com/YFCW500-1500.html) (16:21). Its download center has no YFCW data sheet (16:21) |
-| **3** | L1p8 | **Raycus RFL-C500AM**, new | 500 W, **M² < 1.1 on a 25 µm core** (a reseller's page); for SLM and LENS printing of titanium, aluminum and stainless steel; "fast modulation", no figure | not stated (the used RFL-C500 at rank 5 has a QBH) | not stated (Raycus's RFL-C500 is water-cooled) | not stated | not stated (Raycus's RFL-C units: RS-232 and analog, per a reseller) | **by quote** | Raycus, Wuhan. Raycus's own site didn't load from BYU, so the figures are from Soar Laser, a PRC reseller | [soar-laser.cn](https://www.soar-laser.cn/product/rfl-c500am/) (16:25) |
+| **2** | L1p8 | **Raycus RFL-C500AM**, new | 500 W, **M² < 1.1 on a 14 µm core**, "singlemode", 1075–1085 nm, 10–100 %, instability < 1.5 %; sold for 3D printing, with "anti-reflection" | QBH or QCS, 5 m | **water** | **230 V ± 10 % AC** | **Ethernet, RS-232 and analog (AD)**; modulation ≤ 20 kHz | **by quote** | Raycus, Wuhan. The data sheet is Innotech Laser's (Hilden, Germany), so there is an EU distributor. Soar Laser, a PRC reseller, gives a 25 µm core instead: get the core in writing | [Innotech data sheet V1.0 (PDF)](https://www.innotech-laser.de/wp-content/uploads/2026/08/RFL-C500AM.pdf) (16:37); [soar-laser.cn](https://www.soar-laser.cn/product/rfl-c500am/) (16:25) |
+| **3** | L1p7 | **Huaray YFCW500**, new | 500 W (the YFCW series runs 500–1,500 W), **M² < 1.1 on a 14 µm core**, 1080 nm, power fluctuation < 1 %. The page's title calls it a single-mode laser for 3D printing | not stated | **water** | not stated | **switching < 15 µs**; a power ramp settable in 0.01 ms steps; interface not stated | **by quote**; lead time not published | the maker, Wuhan Huaray Precision Laser Co., Ltd. (Wuhan); US presence not checked | [huaraylaser.com](https://www.huaraylaser.com/YFCW500-1500.html) (16:21). Its download center has no YFCW data sheet (16:21) |
 | **4** | L1p2 | **BWT Ventus BFL-ACW500-1**, new | 500 W, **14 µm core**, M² not stated ("close to the diffraction limit"), 1080 ± 10 nm, 10–100 %, < 3 % over 2 h | QBH or QCS, 8 m; **the QBH needs N₂ or Ar at ≥ 10 L/min** (the box's argon will do) | **air** | single-phase 220 ± 20 V, 50/60 Hz, 1.8 kW (about 8.7 A at 208 V) | **RS-232 and analog (AD)**; modulation ≤ 5 kHz; 24 V gate and enable, and two safety loops (interlock and E-stop) in the manual of BWT's 1–1.5 kW air-cooled lasers | **by quote**; lead time not published | the maker (BWT, Beijing; the data sheet is BWT Tianjin's). Laser 10 kg plus a 3 kg supply | [bwt-bj.com product page](https://www.bwt-bj.com/en/content/details79_7207.html) and [data sheet PDF](https://www.bwt-bj.com/en/Upload/File/202603/1b52b7f1af184422add4b82c43478bd7.pdf) (16:04–16:05) |
 | **5** | L1p3 | **Raycus RFL-C500/B/15/W**, 2018, "New or Like New", used | 500 W; the listing says "TEMoo". Raycus's RFL-C500 has a 25 µm core; two resellers give "M² below 1.3" and "beam quality 1.1" (unit not given) | QBH, 10 m (the listing) | **water** | 220–240 VAC (the listing); single-phase per Raycus's resellers | RS-232 and analog ("external RS232, external AD") per a reseller; modulation 20 kHz | **$5,000 asking** (new $12,000); in Pittsburgh, PA, so freight in days (estimate) | **Laser Resale** (US broker) listing #7529; seller not named; undated. **Only "Manual" is ticked** under included extras: no warranty, not demonstrable | [laserresale.com 7529](https://www.laserresale.com/?fa=app.view&it=7529) (16:06; screenshot 16:13); spec: [sannylaser.com](https://www.sannylaser.com/products/raycus-rfl500) (16:09), [soar-laser.cn](https://www.soar-laser.cn/en/product/rfl-c500) (DuckDuckGo snippet, 15:56) |
 | 6 | L1p4 | **GW Laser YLLS-500-F**, new | 500 W, **M² ≤ 1.3, 20 µm core**, 1080 ± 10 nm, 1–100 %, < 5 % | RQB or QBH, 10 m | **air** | AC 220 V, 50/60 Hz | modulation ≤ 10 kHz, response < 25 µs; interface not stated | **by quote** | the maker, Shanghai (Qingpu District) | [gwlaser.tech id 223](https://www.gwlaser.tech/en/productCenter/productDetails?id=223) (16:05) |
@@ -245,6 +248,9 @@ US duty on PRC-origin goods comes on top of all of these. Its rate wasn't checke
 - **Raycus's "500W Single Module CW 3D Printing Fiber Lasers"** on Raycus's own Made-in-China store. Made-in-China
   showed a Cloudflare check, so the specifications weren't read. It is probably the RFL-C500AM above. Raycus's English
   site lists no CW laser under 1,200 W (15:56–15:57).
+- **Raycus RFL-C500AM ABP** (2022), a version with "dual laser emission" against spatter. Its printing beam is M² < 1.1
+  ([Demark (Wuhan)](https://www.demarkchina.cn/info/raycus-500am-abp-3d-printing-laser-generator-68607861.html), a
+  reseller, 16:38). The plain RFL-C500AM is enough for FT-1.
 - **PRC-built IPG units:** none found. IPG's PRC subsidiary, IPG Photonics (Beijing) Fiber Laser Technology, handles
   marketing, application development, system integration, sales and service. Its Wuhan office (2015) holds an
   application lab, a repair lab and a spares center ([Laser Focus World China](https://www.laserfocusworld.com.cn/DeIN.asp?id=2982),
@@ -255,6 +261,8 @@ US duty on PRC-origin goods comes on top of all of these. Its rate wasn't checke
   CW laser is 1.5 kW. Both read 16:01–16:06.
 
 ![Maxphotonics' page for the Elite MFSC 500 (16:12)](2026-12-11-prc/max-elite-500-specs.png)
+
+![The RFL-C500AM's data sheet, from Innotech Laser's PDF, cropped (read 16:37)](2026-12-11-prc/raycus-rfl-c500am-datasheet.png)
 
 ![BWT's data sheet for the Ventus BFL-ACW500-1, page 2, cropped (read 16:05)](2026-12-11-prc/bwt-ventus-bfl-acw500-1.png)
 
@@ -267,7 +275,8 @@ As in the earlier run's §6, which describes the circuits:
 | Candidate | Supply (maker's spec or listing) | Laser outlet | Other circuits |
 |---|---|---|---|
 | Maxphotonics Elite MFSC 500 (1) | single-phase 220 V, 1.5 kW typical | circuit A (about 7 A at 208 V), if 208 V is in its range: ask | B, and C for the chiller |
-| Huaray YFCW500 (2), Raycus RFL-C500AM (3) | not stated | ask | B and C (water-cooled) |
+| Raycus RFL-C500AM (2) | 230 V ± 10 % AC, so 207–253 V | circuit A. On 208 V it is 1 V inside the range: measure the outlet under load, or ask Raycus | B and C (water-cooled) |
+| Huaray YFCW500 (3) | not stated | ask | B and C (water-cooled) |
 | BWT Ventus (4) | single-phase 220 ± 20 V, 50/60 Hz, 1.8 kW | circuit A (about 8.7 A at 208 V, which is inside 200–240 V) | B only: air-cooled, so no chiller and no C |
 | used Raycus RFL-C500 (5) | 220–240 VAC (listing); 200–240 V single-phase (Raycus's resellers) | circuit A, if it runs on 208 V: ask | B and C |
 | GW YLLS-500-F (6) | AC 220 V, 50/60 Hz | circuit A, if 208 V is in its range: ask | B only (air-cooled) |
@@ -291,12 +300,14 @@ What it changes:
 
 It runs on the same single-phase 220 V class supply as the IPG, at about 7 A.
 
+**Raycus's RFL-C500AM is the best documented after Maxphotonics.** Its data sheet gives M² < 1.1 on a 14 µm core,
+back-reflection protection, Ethernet, RS-232 and analog control, and 20 kHz modulation, which is the closest of the PRC
+units to what `control/` was written for. It is water-cooled and takes 230 V ± 10 %, so 208 V is at the bottom of its
+range. A stock f = 50 mm collimator gives about 5.2–5.8 mm from its fiber. A distributor in Germany carries it.
+
 **Huaray's YFCW500 has the beam and the fastest switching.** Its maker states M² < 1.1 on a 14 µm core and switching in
 under 15 µs, and it sells the laser for 3D printing. Its page gives no supply, connector or interface, so ask for the
-manual before comparing it with Maxphotonics. A stock f = 50 mm collimator gives about 5.2–5.8 mm from its fiber.
-
-**Raycus's RFL-C500AM is the third with a printing-grade beam,** but only on a reseller's word. A 25 µm core suits a
-stock f = 55–57 mm collimator. Raycus's RFL-C manual (RS-232 and analog) probably applies; check it.
+manual before comparing it with the other two.
 
 **BWT's Ventus is the pick if the chiller or its circuit is the problem.** It is air-cooled and on a 14 µm core, with
 RS-232, analog control and two safety loops. Its M² isn't published, and its 5 kHz modulation limit needs checking against
@@ -363,7 +374,9 @@ To Huaray:
 - whether it sells to the US, and through whom.
 
 To Raycus:
-- the RFL-C500AM's M² and core in writing (the figures here are a reseller's), its cooling and its interface.
+- the RFL-C500AM's core in writing (Innotech's data sheet says 14 µm, a PRC reseller 25 µm);
+- the limits of its back-reflection protection, and its manual;
+- whether it is sold in the US, or only through distributors such as Innotech Laser in Germany.
 
 To BWT and GW Laser:
 - the Ventus's and the YLLS-500's M²;
@@ -405,7 +418,8 @@ alleriastore.com (a US seller of the S&A chiller) timed out once. Neither was re
   score yet.
 - eBay, Alibaba and Made-in-China refused the tunnel, so their PRC listings weren't read this time. That includes the
   five YLR-500-WC units that the earlier run passed to this file.
-- Raycus's RFL-C500AM figures come from a reseller, because Raycus's own site didn't load. BCX publishes no figures.
+- Raycus's own site didn't load, so the RFL-C500AM's figures come from a German distributor's data sheet and a PRC
+  reseller's page. The two disagree on the core (14 or 25 µm). BCX publishes no figures.
 - Only BWT's interface manual was read, and that for its 1–1.5 kW air-cooled family. Raycus's manual sat behind checks on
   ManualsLib and Manualzz, and Maxphotonics' brochure behind a form, so their control notes come from data pages and a
   reseller's summary. Huaray's and GW's interfaces weren't found.
