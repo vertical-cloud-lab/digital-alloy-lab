@@ -41,7 +41,8 @@ Freestyle draws 2 px outlines at 55% opacity so the shapes hold up when printed 
 - The propellers are drawn about 1.5 times the size of a real destroyer's (7.8 m across against
   about 5.2 m), and the shafts angle 4 degrees outboard, so the starboard propeller faces the
   camera a little more.
-- The pipes are 3 to 4 times their real diameter.
+- The pipes are drawn far thicker than real ones: the fire main is about 1.4 m across here,
+  against roughly 0.2 m on a real ship.
 - The cutaway's end walls are angled along the camera's line of sight, so neither wall hides the
   pipes.
 - The machinery is a simplified diagram of a seawater system: a sea chest with a grating on the
