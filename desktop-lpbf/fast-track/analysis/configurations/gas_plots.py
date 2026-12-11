@@ -63,7 +63,7 @@ def mesh_title():
             (la, a), (lb, b) = got[-2], got[-1]
             c = 100 * (b - a) / b
             big = max(big, abs(c))
-            parts.append(f"{c:+.1f} % {la} to {lb} in the {nm}")
+            parts.append(f"{nm} {c:+.1f} % ({la} to {lb})")
     if not parts:
         return "Sheet speed over the bed"
     head = "Sheet speed settles with the mesh" if big <= 2 else "Sheet speed still rises with each finer mesh"
@@ -165,8 +165,10 @@ def plot_spatter(field, alloy, name, where):
     f.legend(h, lab, loc="lower center", ncol=3, fontsize=st.NOTE, frameon=False, bbox_to_anchor=(0.5, 0.045))
     back_on = np.mean([r["build"] for r in rows])
     back_off = np.mean([r["still"]["build"] for r in rows])
-    f.suptitle(f"{alloy} spatter back on the part: {back_off:.0f} % in still argon, {back_on:.0f} % with the gas on",
-               fontsize=st.TITLE - 2, fontweight="bold", x=0.5, y=0.975)
+    bed = "Three-bar bed" if where.lower().startswith("three-bar") else "Ø40 bed"
+    f.suptitle(f"{bed}: {back_on:.0f} % of {alloy} spatter falls back on the part\n"
+               f"with the gas on, against {back_off:.0f} % in still argon",
+               fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
     return st.save(f, name, rect=(0, 0.15, 1, 0.93),
                    sub=f"{where}; {d['n'] // 2} {alloy} droplets launched at 1, 3 and 10 m/s, 30-90 deg, from the build area; seed 20261211.\nOutlet side: into the collector, or onto any surface past the plate's downstream edge (in still argon only by the launch itself)")
 

@@ -1558,6 +1558,33 @@
    "note": "g4b bolted, thick plates, flat MK-09 split, T-nut-slot joints 10 kN m/rad, 50 kN/mm"
   },
   {
+   "config": "FT-1-flat",
+   "metric": "gantry_f1_g4b_tnut_joints_3e6",
+   "value": 62.92,
+   "unit": "Hz",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b bolted, thick plates, flat MK-09 split: flange plate, top flange and each gusset meshed apart and joined by one spring set per interface (3 kN m/rad, 20 kN/mm per T-nut-slot joint); compare with the 'rigid' row of the same split model, not with the bonded mount"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "spot_shift_gravity_g4b_tnut_joints_3e6",
+   "value": 4.7,
+   "unit": "um",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b bolted, thick plates, flat MK-09 split, T-nut-slot joints 3 kN m/rad, 20 kN/mm"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "lens_tilt_gravity_g4b_tnut_joints_3e6",
+   "value": 15.59,
+   "unit": "urad",
+   "status": "simulated",
+   "source": "analysis/configurations/struct_cfg.py",
+   "note": "g4b bolted, thick plates, flat MK-09 split, T-nut-slot joints 3 kN m/rad, 20 kN/mm"
+  },
+  {
    "config": "FT-1-machined",
    "metric": "gantry_f1_gusset_fix_minus_full_gussets",
    "value": 0.11,
@@ -7775,6 +7802,18 @@
     "spot_gravity_um": 4.704470191997392,
     "pull_across_max": 0.36151187691025927,
     "n_tnut_joints": 7
+   },
+   {
+    "tnut": "3e6",
+    "text": "3 kN m/rad, 20 kN/mm",
+    "f1": 62.916,
+    "f2": 73.104,
+    "f3": 133.093,
+    "lens_sag_um": 7.036963881442569,
+    "lens_tilt_urad": 15.587157150758314,
+    "spot_gravity_um": 4.701303323786646,
+    "pull_across_max": 0.36126335538850096,
+    "n_tnut_joints": 7
    }
   ]
  },
@@ -7885,9 +7924,9 @@
    12,
    16
   ],
-  "n_cases_ok": 43,
+  "n_cases_ok": 44,
   "failed": [],
-  "utc": "2026-12-11 20:58",
+  "utc": "2026-12-11 21:01",
   "model": "desktop-lpbf/fast-track/cad/ft_model.py of the working tree (PR 364's integration merged), state FT-1; keys starting 'old_' used the model of commit 959dc7f6",
   "head": "SCANLAB hurrySCAN 5.8 kg + LINOS f = 254 mm lens 1.34 kg = 7.14 kg, one rigid body with its rotary inertia, on both support plates (as ft_joints.py)",
   "f_min_hz": 60.0,
