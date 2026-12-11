@@ -133,6 +133,38 @@ SOURCES = {
     "edac_catalog": dict(file="edac-catalogo.pdf", bytes=5083044, url="https://digimax.it/assets/cataloghi/edac-catalogo.pdf",
                          sha256="6773ae68605288a7384e01e1fb3df34ca1c2a2dd89505ed01cd580e73f60767b",
                          gives="EDAC's catalog, PDF page 11: EA1170, 130-180 W, 12-56 V, 179 x 64.2 x 40"),
+    # ---- SCANLAB RTC4 PCIe and the Dell Pro Tower QCT1250 (child 6) ----
+    "rtc4_datasheet": dict(file="SCANLAB-RTC4-PCIe-Ethernet-EN.pdf", bytes=281770,
+                           url="https://www.scanlab.de/sites/default/files/2026-11/SCANLAB-RTC4-PCIe-Ethernet-EN.pdf",
+                           sha256="291c7ea43a85c7a566c3bcdb73f6a0edd303104c65dc868f1fa0335dc11f7035",
+                           gives="SCANLAB's RTC4 data sheet (11/2026): 'Mechanical dimensions (161 x 106) mm', PCIe; page 1's "
+                                 "product photo (xref 47, 1328 x 887, 'non-binding'): the card's component side and bracket"),
+    "rtc4_manual": dict(file=None, bytes=None, url="https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html",
+                        gives="RTC4 Installation and Operation Manual rev. 1.3e (the PCI board; read on ManualsLib): legend "
+                              "p. 8 (VB2 primary scan head D-SUB 25-pin female, VB3 laser D-SUB 9-pin female, EXTENSION 1, "
+                              "EXTENSION 2, LASER EXTENSION, 2. SCANHEAD, MARKING ON THE FLY; board length 160 mm); "
+                              "pp. 53-56: EXTENSION 1 is 40-pin, 2. SCANHEAD 26-pin, LASER EXTENSION 26-pin"),
+    "pcie_cem_r2": dict(file="pci-express-card-electromechanical-specification-revision-2.pdf", bytes=1335352,
+                        url="https://tecsmith.github.io/homeassistant-pc-switch/specs/"
+                            "pci-express-card-electromechanical-specification-revision-2.pdf",
+                        sha256="414e71003be3c7c1a325df1793ea4c33267beb48dfe25d88b1beec21e5bf2f4a",
+                        gives="PCI Express CEM r2.0 (PCI-SIG, a third party's copy): Fig. 5-3 the x1 edge (12.15 / 8.15 "
+                              "about the key, 1.90 key, pads 0.70 on 1.00); Fig. 6-1 the card (111.15 / 106.65, datum A "
+                              "57.15 from the end, holes 7.50 in at 4.85 and 90.25, main edge 8.25 up); Fig. 6-2 (59.05 "
+                              "+-0.25 bracket face to datum A, 1.03 card end to the bracket's inside, opening 89.90 x "
+                              "12.06 from 10.16 below the top, flange top 100.36); Fig. 6-4 the bracket (0.86 thick, "
+                              "18.42 / 21.59, 112.75 / 120.02, flange 11.43 with a 4.42 slot, tabs 12.57 with #4-40 at "
+                              "9.40, 85.40 apart, 10.11 below the top; tongue 10.19 wide from 4.11); Fig. 6-16 (the tips "
+                              "3.40 above the system board)"),
+    "dell_manual": dict(file="dell-pro-tower-qct1250-owners-manual.pdf", bytes=41446076,
+                        url="https://dl.dell.com/content/manual20644456-dell-pro-tower-qct1250-owner-s-manual.pdf"
+                            "?language=en-us",
+                        sha256="eb84c7394ecc257ea7d27885aabde52311b58c899029161de25e9d3cf3f8542e",
+                        gives="Dell's owner's manual: Table 2 (324.30 x 154 x 293); Figures 1, 2 and 4 (front, back, top) "
+                              "as orthographic renders, 1800 x 1560 px (xrefs 1254, 1380, 1675); Figures 34 and 35 "
+                              "(pp. 59-60, xrefs 9648, 9706): the card-retention bracket, hinged inside the case at "
+                              "the rear, closing over the slot covers' and cards' flanges, and a blanking plate's "
+                              "flange"),
 }
 
 

@@ -44,9 +44,31 @@ CARD_SLOT = 1
 COVER_X = (33.5, 138.0)                       # a slot cover's visible face
 COVER_HALF = 8.9                              # half its height: chassis bars 2.5 between covers
 SEAT_X = (28.6, 140.8)                        # the open slot: the RTC4 bracket's face, x 28.85..140.5
-CARD_X = 136.5                                # the RTC4's PCB edge (its z = 0), +-3: its bracket's flange (z 107.65)
-                                              # under the retention latch (x 27.5-32.4), its lower end (z -4) behind
-                                              # the panel 2.5 past the covers' face (x 33.5-138.0)
+MB_X = 141.0                                  # the system board's face (catalog "mb_x", est. from the case's depth)
+CARD_X = MB_X - 3.40 - 4.50                   # the RTC4's lowest edge (its z = 0), 133.10: the CEM puts the fingers'
+                                              # tips 3.40 above the system board (Fig. 6-16) and the lowest edge 4.50
+                                              # above the tips (Fig. 6-1). The bracket's flange top (CEM: z 100.36)
+                                              # is then at x 32.74, against the retention latch (x 27.5-32.4, read off
+                                              # the back view +-0.5), and its tongue's tip (z -19.66) at x 152.76,
+                                              # 0.44 inside the right wall: both agree with the CEM seat
+FLANGE_OUT = 10.57                            # a bracket's flange runs 11.43 out from its plate's inside face, 10.57
+                                              # past its outside face, away from the card (PCI Express CEM r2.0,
+                                              # Fig. 6-4: the mounting tabs bend toward the card, the flange the other
+                                              # way)
+SLOT_Y = D - WALL - FLANGE_OUT                # 281.63: the slot covers' and the RTC4 bracket's outside face, set in so
+                                              # that the flanges end at the rear panel's inside (est. +-0.8). Dell's
+                                              # Figures 34-35 (pp. 59-60) show the card-retention bracket closing over the flanges
+                                              # inside the case, the top view (Figure 4) shows nothing behind the back
+                                              # face at the slots (only the thumbscrew and the padlock ring), and the
+                                              # back view shows a dark gap beside the latch in each slot, x 32.0-33.3
+                                              # and 1.5-7.5 above the slot's center, about where the CEM puts the
+                                              # flange's V-notch (x 32.74-33.60, 1.71-4.76 above)
+CARD_Y = SLOT_Y
+RAIL_X = (33.60, 34.40)                       # the rail the flanges rest on, under them, from the slot plane to the
+                                              # panel (est.: hidden in every view; 0.8 sheet like the panel)
+FLANGE_NOTCH = (28.6, 34.2, 9.0, 12.8)        # x0, x1, and z above the slot's center: the RTC4's flange is 21.59
+                                              # wide, 3.17 past its plate toward the next slot up (CEM Fig. 6-4), so
+                                              # the next cover is cut there (the real covers' flanges overlap theirs)
 VENTS_TOP_BOTTOM = (129.96, 124.54, 119.12, 113.60, 108.08, 102.66, 97.14,     # 7 + 7 on the top and bottom covers
                     70.39, 64.97, 59.45, 53.93, 48.51, 43.09, 37.57)
 VENTS_MIDDLE = (127.36, 121.94, 116.53, 111.11, 105.70, 100.28, 68.11, 62.70, 57.28, 51.87, 46.45, 41.04)
@@ -208,21 +230,27 @@ def dell_tower(spec):
         if k == CARD_SLOT:
             continue
         zc = SLOT_Z0 + k * SLOT_PITCH
-        cv = box(COVER_X[0] - 0.2, COVER_X[1] + 0.2, D - WALL - 0.86, D - WALL, zc - COVER_HALF - 0.2, zc + COVER_HALF + 0.2)
+        cv = box(COVER_X[0] - 0.2, COVER_X[1] + 0.2, SLOT_Y - 0.86, SLOT_Y, zc - COVER_HALF - 0.2, zc + COVER_HALF + 0.2)
         edge = k in (0, N_SLOTS - 1)
         xs = VENTS_TOP_BOTTOM if edge else VENTS_MIDDLE
-        vc = [box(x - VENT["w"] / 2, x + VENT["w"] / 2, D - WALL - 1.0, D, zc + s * VENT["dz"] - VENT["h"] / 2,
+        vc = [box(x - VENT["w"] / 2, x + VENT["w"] / 2, SLOT_Y - 1.0, SLOT_Y + 0.1, zc + s * VENT["dz"] - VENT["h"] / 2,
                   zc + s * VENT["dz"] + VENT["h"] / 2) for x in xs for s in (-1, 1)]
         if edge:
             a0, a1, h = COVER_SLOT
-            vc.append(box(a0, a1, D - WALL - 1.0, D, zc - h, zc + h))
-            vc += [box(80.4, 87.6, D - WALL - 1.0, D, zc - 0.9, zc + 0.9), box(83.1, 84.9, D - WALL - 1.0, D, zc - 3.6, zc + 3.6)]
+            vc.append(box(a0, a1, SLOT_Y - 1.0, SLOT_Y + 0.1, zc - h, zc + h))
+            vc += [box(80.4, 87.6, SLOT_Y - 1.0, SLOT_Y + 0.1, zc - 0.9, zc + 0.9), box(83.1, 84.9, SLOT_Y - 1.0, SLOT_Y + 0.1, zc - 3.6, zc + 3.6)]
+        if k == CARD_SLOT + 1:                                             # the RTC4's flange
+            vc.append(box(FLANGE_NOTCH[0], FLANGE_NOTCH[1], SLOT_Y - 1.0, SLOT_Y + 0.1, zc_card + FLANGE_NOTCH[2],
+                          zc_card + FLANGE_NOTCH[3]))
         cv = cut_all(cv, vc)
-        plate = rbox(COVER_PLATE[0], COVER_PLATE[1], D - WALL, D - WALL + 0.3, zc - 4.3, zc + 4.3, r=1.5, edges="|Y")
+        plate = rbox(COVER_PLATE[0], COVER_PLATE[1], SLOT_Y, SLOT_Y + 0.3, zc - 4.3, zc + 4.3, r=1.5, edges="|Y")
         if edge:                                                            # embossed 0.3 on the cover's face
-            plate = plate.cut(box(80.4, 87.6, D - WALL - 0.1, D, zc - 0.9, zc + 0.9)).cut(
-                box(83.1, 84.9, D - WALL - 0.1, D, zc - 3.6, zc + 3.6))
+            plate = plate.cut(box(80.4, 87.6, SLOT_Y - 0.1, SLOT_Y + 0.4, zc - 0.9, zc + 0.9)).cut(
+                box(83.1, 84.9, SLOT_Y - 0.1, SLOT_Y + 0.4, zc - 3.6, zc + 3.6))
         covers += [cv, plate]
+    rz0 = SLOT_Z0 - 9.5                                    # the flanges span -9.21..+12.38 about their
+    rz1 = SLOT_Z0 + (N_SLOTS - 1) * SLOT_PITCH + 12.5      # slots' centers
+    covers.append(box(RAIL_X[0], RAIL_X[1], SLOT_Y, D - WALL, rz0, rz1))   # the flanges' rail
     bx0, bx1, bz0, bz1 = LATCH_BAR
     covers.append(rbox(bx0, bx1, D, D + 2.0, bz0, bz1, r=1.0, edges="|Y"))
     it.add("slot covers", comp(covers), "steel")
@@ -371,7 +399,8 @@ def dell_tower(spec):
 def check_spec(spec):
     """The catalog's numbers that other code reads (slots, motherboard plane) against this module's."""
     bad = []
-    for k, v in (("W", W), ("D", D), ("H", H), ("slot_z0", SLOT_Z0), ("n_slots", N_SLOTS), ("card_slot", CARD_SLOT)):
+    for k, v in (("W", W), ("D", D), ("H", H), ("slot_z0", SLOT_Z0), ("n_slots", N_SLOTS), ("card_slot", CARD_SLOT),
+                 ("mb_x", MB_X)):
         if abs(float(spec[k]) - v) > 1e-6:
             bad.append(f"{k}: catalog {spec[k]} vs dell_tower {v}")
     return bad

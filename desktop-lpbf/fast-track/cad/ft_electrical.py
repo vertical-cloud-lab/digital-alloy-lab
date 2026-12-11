@@ -420,10 +420,10 @@ def pc(out, zb):
     s = CAT.SPEC["pc"]
     card = COMP.rtc4_card("rtc4")
     zc = s["slot_z0"] + s["card_slot"] * 20.32
-    # card frame -> PC frame: card y -> -y (its bracket's outer face flush with the rear at y = D), card z -> -x (away
-    # from the motherboard on the right wall), card x -> -z. Its PCB edge sits at card_x, which puts its bracket on
-    # the slot covers' face as Dell's back view shows it (dell_tower.py)
-    cp = card.placed((tw.meta["card_x"], s["D"], zc + card.meta["xc"]), (0, 0, -1), (-1, 0, 0))
+    # card frame -> PC frame: card y -> -y (its bracket's outside face against the rear panel's inside, card_y), card
+    # z -> -x (away from the motherboard on the right wall), card x -> -z. Its lowest edge sits at card_x, 7.90 from
+    # the motherboard's face as the PCI Express CEM seats it (dell_tower.py)
+    cp = card.placed((tw.meta["card_x"], tw.meta["card_y"], zc + card.meta["xc"]), (0, 0, -1), (-1, 0, 0))
     org = (PC_X0, PC_Y0, zb)
     tw_w = tw.translated(org)
     cp_w = cp.translated(org)

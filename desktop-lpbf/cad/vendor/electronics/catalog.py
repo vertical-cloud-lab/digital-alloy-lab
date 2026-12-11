@@ -283,27 +283,31 @@ SPEC = {
     # ---- computing ----
     "pc": dict(pn="Dell Pro Tower QCT1250 (or OptiPlex Tower 7020: same case), a free full-height PCIe x16 slot", W=154.0,
                D=293.0, H=324.3, slot_z0=91.04, n_slots=4, card_slot=1, mb_x=141.0),   # drawn in dell_tower.py
-    "rtc4": dict(pn="SCANLAB RTC4 PCIe board (used, tested)", board=(161.0, 106.65), pcie_y=(45.0, 65.3), key_u=(55.0, 56.9),
-                 # the bracket's flange 1 mm above the PCB's top edge, level with it in the photo (est.; 100.36 before,
-                 # which left the PCB's corner 6.3 above the flange)
-                 bracket=(107.65, 18.42, 0.86), finger_d=4.5,
-                 # read off SCANLAB's data sheet photo, rectified onto the card (computing.rtc4_card): u from the PCB's
-                 # bracket end, v up from its bottom edge, +-1.5 mm. Headers: (label, columns, rows, u of the center,
-                 # v of the base's lower edge, color), 2.54 mm pitch, pin counts from the photo
-                 headers=(("EXTENSION 1", 20, 2, 100.19, 99.28, "term_green"), ("MARKING ON THE FLY", 8, 2, 46.25, 99.03, "term_green"),
-                          ("2. SCANHEAD", 13, 2, 53.44, 89.15, "term_green"), ("LASER EXTENSION", 13, 2, 141.63, 90.03, "term_green"),
-                          ("EXTENSION 2", 10, 2, 144.63, 98.78, "black"), ("J1", 7, 2, 122.37, 65.53, "term_green"),
-                          ("J401", 5, 2, 62.19, 58.78, "black"), ("X5", 1, 4, 37.8, 35.6, "black")),
+    "rtc4": dict(pn="SCANLAB RTC4 PCIe board (used, tested)", board=(161.0, 106.65),    # drawn in rtc4.py (CEM r2.0)
+                 # read off SCANLAB's data sheet photo solved on the CEM's datums (fit/rtc4_photo.py, 0.55 px RMS):
+                 # u from the card's end, v (z) up from its lowest edge, +-1.0 mm. Headers: (label, columns, rows, u of
+                 # the center, v of the base's lower edge, color), 2.54 mm pitch; pin counts from the photo, the manual
+                 # agreeing where it gives them (EXTENSION 1 40, 2. SCANHEAD 26, LASER EXTENSION 26)
+                 headers=(
+                     ("EXTENSION 1", 20, 2, 100.26, 99.28, "term_green"), ("MARKING ON THE FLY", 8, 2, 46.32, 99.03, "term_green"),
+                     ("2. SCANHEAD", 13, 2, 53.60, 89.15, "term_green"), ("LASER EXTENSION", 13, 2, 141.78, 90.03, "term_green"),
+                     ("EXTENSION 2", 10, 2, 144.70, 98.78, "black"), ("J1", 7, 2, 122.74, 65.53, "term_green"),
+                     ("J401", 5, 2, 62.62, 58.78, "black"), ("X5", 1, 4, 38.44, 35.60, "black"),
+                 ),
                  # chips: (label, u0, u1, v0, v1, height); the corner hidden by the Ethernet board in the photo is bare
-                 chips=(("U600 Cyclone IV E (BGA)", 73.0, 90.4, 49.1, 66.3, 1.9), ("U5 TI DSP (LQFP-144)", 105.3, 127.6, 40.7, 62.3, 1.6),
-                        ("U2 (LQFP)", 79.9, 101.0, 14.1, 37.0, 1.6), ("U401", 65.5, 77.4, 9.6, 22.1, 1.4),
-                        ("U209", 72.1, 85.5, 86.1, 96.7, 2.65), ("U210", 92.4, 105.4, 86.1, 96.7, 2.65),
-                        ("U23", 124.0, 137.5, 72.1, 83.3, 2.65), ("U208", 111.0, 119.7, 89.2, 96.1, 1.75),
-                        ("U12a", 32.1, 40.2, 75.4, 87.7, 1.75), ("U12b", 41.7, 49.8, 75.4, 87.7, 1.75),
-                        ("U14", 51.7, 63.6, 77.3, 85.9, 1.75), ("U215", 17.5, 30.2, 61.6, 70.3, 1.75),
-                        ("U9", 14.4, 25.8, 48.0, 56.0, 1.75), ("U13", 17.5, 30.1, 95.8, 102.6, 1.75)),
-                 caps=((135.9, 31.2, 4.5, 8.0),),          # (u, v, radius, height): the round part by the DSP (est.)
-                 connectors={"scan_head": ("B", 62.3), "laser": ("E", 19.9)}),
+                 chips=(
+                     ("U600 Cyclone IV E (BGA)", 73.5, 90.8, 49.1, 66.3, 1.9), ("U5 TI DSP (LQFP-144)", 105.9, 128.0, 40.7, 62.3, 1.6),
+                     ("U2 (LQFP)", 80.7, 101.6, 14.1, 37.0, 1.6), ("U401", 66.4, 78.2, 9.6, 22.1, 1.4),
+                     ("U209", 72.3, 85.6, 86.1, 96.7, 2.65), ("U210", 92.6, 105.5, 86.1, 96.7, 2.65),
+                     ("U23", 124.3, 137.7, 72.1, 83.3, 2.65), ("U208", 111.2, 119.8, 89.2, 96.1, 1.75),
+                     ("U12a", 32.4, 40.4, 75.4, 87.7, 1.75), ("U12b", 42.0, 50.0, 75.4, 87.7, 1.75),
+                     ("U14", 52.0, 63.8, 77.3, 85.9, 1.75), ("U215", 17.9, 30.5, 61.6, 70.3, 1.75),
+                     ("U9", 14.9, 26.3, 48.0, 56.0, 1.75), ("U13", 17.6, 30.1, 95.8, 102.6, 1.75),
+                 ),
+                 caps=((136.7, 31.0, 4.5, 8.0),),          # (u, v, radius, height): the round part by the DSP (est.)
+                 holes=((3.7, 97.6), (2.1, 9.5)),   # the two holes by the card's end (photo, +-1)
+                 # the D-subs' center heights on the bracket, from the jackscrew axes in the photo (+-1.0)
+                 connectors={"scan_head": ("B", 64.45), "laser": ("E", 20.00)}),
 }
 
 SOURCES = {}
