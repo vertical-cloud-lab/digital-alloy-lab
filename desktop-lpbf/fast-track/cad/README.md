@@ -126,9 +126,10 @@ PyVista, python-fcl and trimesh.
     stand, and their Sherwood GSV58061 valves fit under the 152 mm cap. FT-1's left-hand Harris 9103310 header sits
     on its 9103308 bracket, and McMaster's 7915A3 hose and adapters run from the 25GX to the RMC-104. In FT-0 and
     FT-1V, the 78595A5's own 10 ft hose runs to a 7919A26. The pigtails pass 30 mm to one side of each cylinder's
-    CGA 580 nut, so a wrench swings on it. Grades are in
-    [`vendor/gas-vacuum/FIDELITY.md`](vendor/gas-vacuum/FIDELITY.md); the before-and-after clip is
-    [unlisted on YouTube](https://youtu.be/7uw-TsY7bZE).
+    CGA 580 nut, so a wrench swings on it. The 25GX's outlet points the way its photo shows, 70° from straight
+    down and away from the inlet, and the 7915A3 runs straight out of it before turning down. Grades are in
+    [`vendor/gas-vacuum/FIDELITY.md`](vendor/gas-vacuum/FIDELITY.md); the before-and-after clip, made before the
+    outlet was angled, is [unlisted on YouTube](https://youtu.be/7uw-TsY7bZE).
 - **Grades:** [`out/grades.md`](out/grades.md) lists every part the six `FIDELITY.md` files still grade C or D (23
   rows whose worst grade is C, 12 whose worst is D, of 206), with the reason and what would raise each.
 

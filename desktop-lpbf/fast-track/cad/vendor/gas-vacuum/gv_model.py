@@ -666,18 +666,20 @@ def supply(zb, two=True, inlet_port=None):
         ea, eb = hose_ends
         pa, da = np.array(ea.ports["hose"].p), np.array(ea.ports["hose"].d)
         pb = np.array(eb.ports["hose"].p)
-        if two:     # down from the 25GX beside the stand's left upright, a jog to the left clear of its gusset (as far
-            # as the slack takes it), along the floor in front of the stand, up beside the bench's left end (x -880)
-            # and over the bench top into the RMC-104's adapter from behind the panel
+        if two:     # straight out of the 25GX's angled outlet (toward -y, away from the stand, 20 deg below level) as
+            # far as the slack takes it, down clear of the stand's left side to the floor, along the floor in front
+            # of the stand, up beside the bench's left end (x -880) and over the bench top into the RMC-104's adapter
+            # from behind the panel
             # (between the panel's back and the IPG chassis on the bench (its front at y -170) there are 124 mm: the
             # hose leaves the adapter, turns up at r 55 and runs at y -182 above the adapter, 5 mm in front of the
             # chassis)
             od, idia, r, r_min, L = 14.28, 6.35, 55.0, 55.0, HOSE_1 - 2 * 38.6
-            zl, zj, xr, yr, zu = zf + od / 2, zf + 400.0, -880.0, pb[1] + 55.6, pb[2] + 120.0
+            zl, xr, yr, zu = zf + od / 2, -880.0, pb[1] + 55.6, pb[2] + 120.0
 
-            def route(w):
-                return [tuple(pa), (pa[0], pa[1], zj), (pa[0], pa[1] - w, zj), (pa[0], pa[1] - w, zl),
-                        (xr, pa[1] - w, zl), (xr, yr, zl), (xr, yr, zu), (pb[0], yr, zu), (pb[0], yr, pb[2]), tuple(pb)]
+            def route(w):                       # w: the straight run out of the nut (the turn down takes 39 of it)
+                q = pa + w * da
+                return [tuple(pa), tuple(q), (q[0], q[1], zl), (xr, q[1], zl), (xr, yr, zl), (xr, yr, zu),
+                        (pb[0], yr, zu), (pb[0], yr, pb[2]), tuple(pb)]
             name = "Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)"
             lbl = "Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3)"
         else:       # out of the 78595A5 past the stand's left side, the slack in a U hanging toward the floor, up
@@ -692,7 +694,7 @@ def supply(zb, two=True, inlet_port=None):
                         tuple(pb)]
             name = "Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)"
             lbl = "Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator)"
-        pts = fit_length(route, r, L, lo=2.2 * r if two else 0.0)
+        pts = fit_length(route, r, L, lo=45.0 if two else 0.0)
         lay.part(lbl, G.GP("he", {"a": G.comp(list(ea.bodies.values())), "b": G.comp(list(eb.bodies.values()))},
                             {"a": GP_.BRASS, "b": GP_.BRASS}, {}, ea.hexes + eb.hexes), "G1b" if two else "G1")
         hs = G.hose_bent(pts, od, idia, r, r_min, "supply hose")

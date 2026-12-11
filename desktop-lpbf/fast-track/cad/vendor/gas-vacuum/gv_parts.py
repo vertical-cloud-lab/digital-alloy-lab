@@ -870,18 +870,26 @@ src("harris_25gx", vendor="Harris (Lincoln Electric)", pn="25GX-145-580 (3000540
          "(1851 x 1708 px, 3/4 perspective: low confidence). harrisproductsgroup.com returns 403, direct and through a "
          "lab Pi; neither Harris's catalogs nor its resellers publish a drawing or CAD (searched 2026-12-11), so it "
          "stays C. Fitted to Airgas's HCL3000540 photo (gv_fit_25gx.py, out/fit_25gx.json; one view, a pinhole camera "
-         "of f 1874 px at 209 mm): silhouette IoU 0.879, the gauge hubs within 2.9 and 23.8 px (0.3 and 2.9 mm), but "
-         "the knob's center 222 px (16 mm) off and the outlet's tip 649 px off. Harris angles the outlet ('Outlet angle "
-         "improved for LP cylinder clearance', catalog p. 2) and the photo shows it leaving the body's underside away "
-         "from the inlet; it is drawn straight down, and one view can't fix its angle or the knob's place. To lift it "
-         "to B: measure the delivered unit (the outlet's angle and height, the inlet nut's reach, the gauges' and knob's "
-         "positions).",
+         "of f 3103 px at 354 mm, fitted without the outlet): silhouette IoU 0.873 for the whole part, the gauge hubs "
+         "within 8.1 and 19.1 px (1.0 and 2.3 mm), the knob's center 179 px (16 mm) off. Harris angles the outlet "
+         "('Outlet angle improved for LP cylinder clearance', catalog p. 2): on the photo it leaves the body's "
+         "underside away from the inlet, its axis matching ours at 71 deg from straight down (68.5-74 within 3 deg; "
+         "other camera fits gave 70 and 74). So it is drawn at 70 deg (+8/-5), square to the body's axis (a tilt toward "
+         "or away from the knob can't be seen in one view): a 5/8 in. hex 8.5 long on the body and the 9/16-18 thread "
+         "9.5 long, 18 out from the body (scaled from the photo, +-3). Its base and tip land 62 and 72 px (7.5 and 8.6 "
+         "mm) off, mostly the body sitting low against the gauges, as the knob does; drawn straight down and 42 long "
+         "before, its tip was 80 mm off. To lift it to B: measure the delivered unit (the outlet's angle and length, "
+         "the inlet nut's reach, the gauges' and knob's positions).",
     license="no CAD found")
+
+
+OUTLET_25GX_DEG = 70.0                                          # from straight down toward -x (+8/-5, one photo)
 
 
 def harris_25gx():
     """Frame: the inlet (CGA 580 nut) on local +x, its nipple's tip at x 0 ('inlet', facing +x): the regulator hangs off
-    the cylinder valve to -x; the bonnet and knob toward -y (the operator), gauges above in a V, outlet down."""
+    the cylinder valve to -x; the bonnet and knob toward -y (the operator), gauges above in a V, the outlet down and
+    away from the inlet (toward -x, 20 deg below level)."""
     b = {}
     bx = -95.0                                                  # body center, 95 from the nipple's tip
     b["body"] = fuse([cyl(30.0, (bx, 25.0, 0), (0, -1, 0), 50.0), cyl(35.0, (bx, -25.0, 0), (0, -1, 0), 45.0)])
@@ -898,13 +906,19 @@ def harris_25gx():
     b["gauges"] = fuse(gauges)
     b["inlet"] = fuse([cyl(6.5, (bx + 28.0, 0, 0), (1, 0, 0), 42.0), hex_prism(28.6, 20.0, (-40.0, 0, 0), (1, 0, 0)),
                        cyl(12.1, (-20.0, 0, 0), (1, 0, 0), 9.0), cone(9.5, 4.0, (-11.0, 0, 0), (1, 0, 0), 11.0)])
-    b["outlet"] = fuse([cyl(7.0, (bx, 0, -28.0), (0, 0, -1), 22.0), hex_prism(17.5, 10.0, (bx, 0, -50.0), (0, 0, -1)),
-                        cyl(7.1, (bx, 0, -60.0), (0, 0, -1), 12.0)])
+    # the outlet leaves the body's underside 70 deg from straight down, away from the inlet (20 deg below level), as
+    # measured on Airgas's photo (gv_fit_25gx.py): a 5/8 in. hex 8.5 long on the body and the 9/16-18 thread 9.5 long
+    th = math.radians(OUTLET_25GX_DEG)
+    d = (-math.sin(th), 0.0, -math.cos(th))
+
+    def at(r):
+        return (bx + d[0] * r, 0.0, d[2] * r)
+    b["outlet"] = fuse([cyl(9.0, at(20.0), d, 10.5), hex_prism(15.9, 8.5, at(30.5), d), cyl(7.14, at(39.0), d, 9.5)])
     colors = dict(body=ALU, knob=BLACK, gauges=DARK, inlet=BRASS, outlet=BRASS)
     ports = {"inlet": Port((0, 0, 0), (1, 0, 0), "cga580_nut", 0.965),
-             "outlet": Port((bx, 0, -72.0), (0, 0, -1), "9/16-18_m", 0.5625)}
+             "outlet": Port(at(48.5), d, "9/16-18_m", 0.5625)}
     return GP("harris_25gx", b, colors, ports, [Hex("inlet nut (1-1/8 in.)", (-30.0, 0, 0), (1, 0, 0), 28.6, 20.0),
-                                                  Hex("outlet nut", (bx, 0, -55.0), (0, 0, 1), 17.5, 10.0)])
+                                                  Hex("outlet nut", at(34.75), tuple(-v for v in d), 15.9, 8.5)])
 
 
 # ==================================================================================================
