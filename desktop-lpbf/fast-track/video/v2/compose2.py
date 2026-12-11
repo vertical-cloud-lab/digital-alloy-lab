@@ -394,7 +394,7 @@ def _compose(metas, total, ticks, k0, mp4, stills=False, segment=False):
         for j, (cn, i, fr) in enumerate(sheet):
             fr.save(SEG / f"sheet-ch{cn}-{j}.jpg", quality=90)
         (SEG / f"ch{n}.json").write_text(json.dumps(dict(chapter=n, chap_txt=chap_txt, shots=shots, k0=k0, k1=k,
-                                                         composed_s=round(time.time() - t0, 1)), indent=1))
+                                                         total=total, composed_s=round(time.time() - t0, 1)), indent=1))
         print(f"segment ch{n}: frames {k0}-{k}, {time.time() - t0:.0f} s", flush=True)
         return
     _finish(mp4, k, chap_txt, shots, round(time.time() - t0, 1), sheet if stills else None)
@@ -436,6 +436,17 @@ def concat():
     """Join the per-chapter MP4s (--seg) into the video, without re-encoding, and write chapters.txt, compose.json,
     the stills and the contact sheet from the segments' records."""
     infos = [json.loads(p.read_text()) for p in sorted(SEG.glob("ch*.json"), key=lambda p: int(p.stem[2:]))]
+    # v2.1: a segment carries its first frame and the video's length (the time bar, the chapter list's times), so one
+    # composed before another chapter changed length is stale (v2.1's first segments started up to 2,148 frames off)
+    nfr = {n: json.loads((d / "plan.json").read_text())["frames"] for n, d in chapters()}
+    want, stale = 0, []
+    for i in infos:
+        if (i["k0"], i["k1"], i.get("total")) != (want, want + nfr.get(i["chapter"], -1), sum(nfr.values())):
+            stale.append(i["chapter"])
+        want += nfr.get(i["chapter"], 0)
+    if stale or [i["chapter"] for i in infos] != sorted(nfr):
+        sys.exit(f"segments stale or missing (chapters {stale}; rendered {sorted(nfr)}): "
+                 f"compose2.py --seg {' '.join(map(str, stale or sorted(nfr)))}, then --concat")
     lst = SEG / "list.txt"
     lst.write_text("".join(f"file '{SEG / ('ch%d.mp4' % i['chapter'])}'\n" for i in infos))
     mp4 = OUT / "fast-track-progression-v2.mp4"

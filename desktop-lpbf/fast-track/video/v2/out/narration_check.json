@@ -1,52 +1,52 @@
 {
  "0": {
-  "said": "This is version two of the fast-track progression. The machine is the merged model: PR 294's branch with the six reconstructions of the laser and beam path, motion and powder, the enclosure and frame, gas and vacuum, electronics, and monitoring. The calendar is a mock order schedule. On Monday, December 14, every order goes out: 33 card purchases, 6 on eBay, 3 purchase orders, and the lab's own PC. The chart gives each vendor's lead time and transit, and which arrivals hold up which stage. The boxes arrive on their days, each with its cost and the running total.",
-  "heard": "This is version two of the fast track progression. The machine is the merged model. PR294s branch with the six reconstructions of the laser and beam path, motion and powder, the enclosure and frame, gas and vacuum, electronics and monitoring. The calendar is a mock order schedule. On Monday, December 14, every order goes out. 33 card purchases, six on eBay, three purchase orders, and the labs own PC. The chart gives each vendor's lead time and transit, and which arrivals hold up which stage. The boxes arrive on their days, each with its cost and the running total.",
-  "word_match": 0.904
+  "said": "This is version two point one of the fast-track progression. The machine is the merged model: PR 294's branch with the six reconstructions of the laser and beam path, motion and powder, the enclosure and frame, gas and vacuum, electronics, and monitoring. The calendar is a mock order schedule. On Monday, December 14, every order goes out: 33 card purchases, 6 on eBay, 3 purchase orders, and the lab's own PC. The chart gives each vendor's lead time and transit, and which arrivals hold up which stage. The boxes arrive on their days, each with its cost and the running total.",
+  "heard": "This is version 2.1 of the fast-track progression. The machine is the merged model. PR294s branch with the six reconstructions of the laser and beam path, motion and powder, the enclosure and frame, gas and vacuum, electronics and monitoring. The calendar is a mock order schedule. On Monday, December 14, every order goes out. 33 card purchases, six on eBay, three purchase orders, and the lab's own PC. The chart gives each vendor's lead time and transit, and which arrivals hold up which stage. The boxes arrive on their days, each with its cost and the running total.",
+  "word_match": 0.896
  },
  "1": {
-  "said": "S1, the optics bench, starts on December 21. Its boxes are unpacked, and each part goes in along a path checked every two millimeters against what is already there; a part with no clear path fades in, and the panel says so. Then the guide laser traces the scanner's field on the target. S1's checks are done on December 28.",
-  "heard": "S1, the optics bench, starts on December 21. Its boxes are unpacked, and each part goes in along a path checked every two millimeters against what is already there, apart with no clear path fades in, and the panel says so. Then the guide laser traces the scanners' field on the target. S1's checks are done on December 28.",
-  "word_match": 0.903
+  "said": "S1, the optics bench, starts on December 21. Its boxes are unpacked, and each part goes in along a path checked every two millimeters against what is already there. A part with no clear path fades in, and the panel says what blocks it. Then the guide laser traces the scanner's field on the target. S1's checks are done on December 28.",
+  "heard": "S1, the optics bench, starts on December 21. Its boxes are unpacked, and each part goes in along a path checked every two millimeters against what is already there. A part with no clear path fades in, and the panel says what blocks it. Then the guide laser traces the scanners' field on the target. S1's checks are done on December 28.",
+  "word_match": 0.93
  },
  "2": {
-  "said": "S2 closes a stainless box round the beam: the window stack, the beam tube and the interlocks. Then four hundred watts goes through the window into the water-cooled dump, with the box interlocked. Full power into the dump on January 7, or January 28 in the late case.",
-  "heard": "S2 closes a stainless box around the beam, the window stack, the beam tube, and the interlocks. Then 400 watts goes through the window into the water-cooled dump, with the box interlocked. Full power into the dump on January 7 or January 28 in the late case.",
-  "word_match": 0.918
+  "said": "S2 closes a stainless box round the beam: the window stack, the beam tube and the interlocks. From here on, the parts go in in the reverse of the order the finished stage comes apart, so each goes in after what it mounts on. Then four hundred watts goes through the window into the water-cooled dump, with the box interlocked. Full power into the dump on January 7, or January 28 in the late case.",
+  "heard": "S2 closes a stainless box around the beam, the window stack, the beam tube, and the interlocks. From here on, the parts go in and the reverse of the order the finished stage comes apart, so each goes in after what it mounts on. Then 400 watts goes through the window into the water cooled dump, with the box interlocked. Full power into the dump on January 7 or January 28 in the late case.",
+  "word_match": 0.934
  },
  "3": {
   "said": "FT-0 adds the heated plate, the argon purge, the oxygen analyzers and the first monitoring parts. The laser draws the process program's twenty-five single tracks, one power and speed pair each, on a fifty micron layer, shown slowed down. First tracks on January 8, week 3.6.",
-  "heard": "FT-0 adds the heated plate, the argon purge, the oxygen analyzers, and the first monitoring parts. The laser draws the process program's 25 single tracks, 1 power and speed pair each, on a 50 micron layer shown slowed down. First tracks on January 8, Week 3.6.",
-  "word_match": 0.88
+  "heard": "FT-0 adds the heated plate, the argon purge, the oxygen analyzers, and the first monitoring parts. The laser draws the process program's 25 single tracks, 1 power and speed pair each, on a 50 micron layer, shown slowed down. Keep tracks on January 8, week 3, 6.",
+  "word_match": 0.86
  },
  "4": {
   "said": "FT-1 puts the forty-millimeter plate on a Zaber stage under the box, and the hopper on a linear stage. The hopper study found that, with its vibrator on for the whole stroke, it lays about twenty-five times a layer. So the controller now pulses it: on for zero point one five seconds, then a relay brakes the motor, for zero point six grams, about twice a layer. The laser hatches the process program's first layer, and five hundred layers of thirty microns build the first coupons, on January 15.",
-  "heard": "FT1 puts the 40 millimeter plate on a zebra stage under the box, and the hopper on a linear stage. The hopper study found that, with its vibrator on for the whole stroke, it lays about 25 times a layer, so the controller now pulses it. On for 0.15 seconds, then a relay breaks the motor for 0.6 grams, about twice a layer. The laser hatches the process program's first layer, and 500 layers of 30 microns build the first coupons on January 15.",
-  "word_match": 0.84
+  "heard": "FT1 puts the 40mm plate on a zaper stage under the box and the hopper on a linear stage. The hopper study found that, with its vibrator on for the whole stroke, it lays about 25 times a layer, so the controller now pulses it, on for 0.15 seconds then a relay breaks the motor for 0.6 grams about twice a layer. The laser hatches the process program's first layer, and 500 layers of 30 microns build the first coupons on January 15.",
+  "word_match": 0.833
  },
  "5": {
-  "said": "FT-1T3 swaps in the three-bar plate: a one hundred twelve by fifty-one millimeter substrate in a heated well block. Three tensile-bar blanks grow eleven millimeters tall. This hatch is drawn by the video; there is no process program for it yet. First bars on January 20.",
-  "heard": "FT-1T3 swaps in the 3-bar plate, a 112 by 51 millimeter substrate in a heated well block. Three tensile bar blanks grow 11 millimeters tall. This hatch is drawn by the video, there is no process program for it yet. This bar is on January 20th.",
-  "word_match": 0.752
+  "said": "FT-1T3 swaps in the three-bar plate: a one hundred twelve by fifty-one millimeter substrate in a heated well block. The laser hatches the T3 build program, and three tensile-bar blanks grow eleven millimeters tall in three hundred sixty-six layers. First bars on January 20.",
+  "heard": "FT-1T3 swaps in the 3-bar plate, a 112x51mm substrate in a heated well block. The laser hatches the T3 build program and three tensile bar blanks grow 11mm tall in 366 layers. It bars on January 20th.",
+  "word_match": 0.681
  },
  "6": {
   "said": "The hopper is the fallback. The doser-line study recommends, once a bench day proves it, a doser on a fixed bridge that lays a weighed line of powder for the blade to spread, for about a thousand dollars. It is drawn here as FT-1's planned upgrade, see-through, because this schedule doesn't buy it.",
-  "heard": "The hopper is the fallback. The dozer line study recommends once a bench day proves it, a dozer on a fixed bridge that lays a weighed line of powder for the blade to spread for about $1,000. It is drawn here as FT1's planned upgrade see-through because this schedule doesn't buy it.",
+  "heard": "The hopper is the fallback. The dozer line study recommends, once a bench day proves it, a dozer on a fixed bridge that lays a weighed line of powder for the blade to spread for about $1,000. It is drawn here as FT1's planned upgrade see-through because this schedule doesn't buy it.",
   "word_match": 0.887
  },
  "7": {
   "said": "For FT-1V the cassette moves into a twelve-inch vacuum cube, with the pump, valve and bellows outside it. Pumping down and back-filling with argon takes the oxygen below one hundred parts per million. Low-oxygen coupons on February 4, or April 1 in the late case. Bought by then: about 48,500 to 66,500 dollars, before shop time.",
-  "heard": "For FT-1V, the cassette moves into a 12-inch vacuum cube with the pump, valve and bellows outside it. Pumping down and backfilling with argon takes the oxygen below 100 parts per million. Low oxygen coupons on February 4 or April 1 in the late case. Bought by then, about $48,500 to $66,500 before shop time.",
+  "heard": "For FT-1V, the cassette moves into a 12-inch vacuum cube, with the pump, valve and bellows outside it. Pumping down and backfilling with argon takes the oxygen below 100 parts per million. Low oxygen coupons on February 4 or April 1 in the late case. Bought by then, about $48,500 to $66,500 before shop time.",
   "word_match": 0.878
  },
  "8": {
   "said": "Then the step to the full machine, PR 266's design: a welded chamber, a servo-driven build module, a ball-screw recoater and doser, a recirculating gas loop and a laser guard. In orange are the parts whose jobs FT-1's purchases already do: the laser chain, the oxygen analyzer, the safety relay and its interlocks, the stack light and the camera. FT-1's heater control, stages and monitoring set carry over too. With those in hand, fabrication sets the date: about ten to eleven and a half weeks, so an assembled machine around April 15 to April 25, if its fabrication starts when FT-1V is done.",
-  "heard": "Then the step to the full machine, PR-266's design, a welded chamber, a servo-driven build module, a ball screw recoder and dozer, a recirculating gas loop and a laser guard. In orange are the parts whose jobs FT-1's purchases already do. The laser chain, the oxygen analyzer, the safety relay and its interlocks, the stack light and the camera. FT-1's heater control, stages and monitoring set carry over two. With those in hand, fabrication sets the date. About 10 to 11 and a half weeks, so an assembled machine around April 15 to April 25, if its fabrication starts when FT-1V is done.",
-  "word_match": 0.856
+  "heard": "Then the step to the full machine, PR266's design. A welded chamber, a servo-driven build module, a ball screw recoder and dozer, a recirculating gas loop, and a laser guard. In orange are the parts whose jobs FT1's purchases already do. The laser chain, the oxygen analyzer, the safety relay and its interlocks, the stack light and the camera. FT1's heater control, stages, and monitoring set carry over two. With those in hand, fabrication sets the date. About 10 to 11 and a half weeks, so an assembled machine around April 15 to April 25, if its fabrication starts when FT1V is done.",
+  "word_match": 0.871
  },
  "9": {
   "said": "In this mock schedule, S1's checks come 2 weeks after the order day, first tracks at 3.6, first coupons at 4.6, the first bars at 5.3, and FT-1V's low-oxygen coupons at 7.4 weeks, or 15.4 in the late case. Prices are rounded to the nearest five hundred dollars, and nothing here has been ordered.",
-  "heard": "In this mock schedule, S1's checks come two weeks after the order day, first tracks at 3.6, first coupons at 4.6, the first bars at 5.3, and FT1 V's low-oxygen coupons at 7.4 weeks or 15.4 in the late case. Prices are rounded to the nearest $500 and nothing here has been ordered.",
-  "word_match": 0.898
+  "heard": "In this mock schedule, S1's checks come two weeks after the order day, first tracks at three, six first coupons at four, six the first bars at five, three and FT1 V's low oxygen coupons at seven, four weeks or fifteen, four in the late case. Prices are rounded to the nearest five hundred dollars and nothing here has been ordered.",
+  "word_match": 0.775
  }
 }

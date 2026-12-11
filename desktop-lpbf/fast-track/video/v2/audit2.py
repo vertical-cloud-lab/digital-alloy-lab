@@ -132,6 +132,19 @@ def run(ch):
     fx = {}
     cache, gcache, latest = {}, {}, {}
     viol, rigid_rel, allow_hits = {}, {}, {}
+    built = {}
+
+    def as_built(name):
+        """Drawn with the model's own vertices: not a cable mid-lay or mid-flex (no translation, but not at rest)."""
+        st = cur.get(name)
+        if st is None or st.get("V") is None:
+            return True
+        k = (name, st.get("morph"))
+        if k not in built:
+            V0 = np.asarray(meshes[name]["V"])
+            V1 = np.asarray(st["V"])
+            built[k] = V1.shape == V0.shape and bool(np.allclose(V1, V0, atol=0.01))
+        return built[k]
     frames = 0
     for rec in stream(d / "audit.pkl"):
         frames += 1
@@ -183,8 +196,10 @@ def run(ch):
                 if dep > lim:
                     v = viol.setdefault(pair, dict(worst=0.0, frame=n, frames=[], labels=(la, lb), lim=lim, moving=0))
                     # both drawn at their places in the model (a part fading in, or the frame it seats): the model's
-                    # own overlap, not a part passing through another on its way
-                    v["moving"] += int(not (np.allclose(ta, 0.0, atol=0.01) and np.allclose(tb, 0.0, atol=0.01)))
+                    # own overlap, not a part passing through another on its way. v2.1: and as built; a line mid-lay
+                    # has no translation, but its growing end is not where the model has it
+                    v["moving"] += int(not (np.allclose(ta, 0.0, atol=0.01) and np.allclose(tb, 0.0, atol=0.01)
+                                            and as_built(a) and as_built(b)))
                     v["frames"].append(n)
                     if dep > v["worst"]:
                         v["worst"], v["frame"] = dep, n
