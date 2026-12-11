@@ -24,10 +24,11 @@ The layout (world mm, ft_model's frame: +x the recoat direction, +y to the back,
 - Argon: the gas panel stands on the bench's front-left (front face y -300, x -760..-380): FT-1's RMC-104 on its
   face, G-01 on the main line, G-02 and the needle valve in a bypass, G-03 (vent) teed in after them, G-07 on the face.
   3/8 in. tube from the panel past the front-left post to the left wall's bulkhead. The cylinders stand on the floor
-  left of the bench in a strut rack: FT-1 two size 300s on the Harris header with the 25GX; FT-0 and FT-1V one with the
-  78595A5 on its valve. An inert-gas hose to the panel.
+  left of the bench in a Justrite 35306 stand: FT-1 two size 300s on the Harris 9103310 header with the 25GX; FT-0 and
+  FT-1V one with the 78595A5 on its valve. McMaster's hoses to the panel (7915A3 on FT-1, the 78595A5's own on FT-0).
 - FT-1V: argon in and exhaust out through KF25 tube feedthroughs on the cube's right plate; the pump on the left plate
-  through the 4123K45 valve and the 3497N23 bellows; the PVG-500 on a KF25-KF16 reducer; the two 9C-K25 on the back.
+  through the 4123K45 valve and an 80 in. bellows (Kurt J. Lesker MH-QF-B80), the pump on the floor where it reaches;
+  the PVG-500 on a KF25-KF16 reducer; the two 9C-K25 on the back.
 """
 from __future__ import annotations
 
@@ -644,7 +645,10 @@ def supply(zb, two=True, inlet_port=None):
             lay.route(f"Argon supply: pigtail {k + 1}, 24 in. stainless-braided PTFE (Harris 9103361)", hs, "G2b",
                       "#9aa3ab")
         ad = face_to(GP_.nps_cga580_adapter(), "nps", hd.ports["outlet"])
-        lay.part("Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580 (not identified)", ad, "G2b")
+        # #363's integration: Harris's three parts (9005708 union bushing, a 1/2 NPT coupling, the 9005700 valve: a
+        # shutoff at the header's outlet), drawn as one envelope until their lengths are measured (Harris gives none)
+        lay.part("Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580 (Harris 9005708 + 1/2 NPT coupling + "
+                 "9005700, one envelope)", ad, "G2b")
         rg = face_to(GP_.harris_25gx(), "inlet", ad.ports["cga"], up=(0, 0, 1))
         lay.part("Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)", rg, "G1b")
         reg_out = rg.ports["outlet"]
@@ -657,9 +661,8 @@ def supply(zb, two=True, inlet_port=None):
         rg = face_to(GP_.mcm_78595A5(), "inlet", c.ports["outlet"], up=(1, 0, 0))     # flow tube up, gauge to the room
         lay.part("Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5)", rg, "G1")
         reg_out = rg.ports["outlet"]
-        if inlet_port is not None:              # the hose's male nut 8 mm into the regulator's 5/8-18 female outlet
-            ea = GP_.mcm_78595A5_hose_end().at_port("tip", tuple(np.array(reg_out.p) - 8.0 * np.array(reg_out.d)),
-                                                    tuple(-np.array(reg_out.d)))
+        if inlet_port is not None:              # the hose's male nuts on the seats of the two 5/8-18 female ports
+            ea = face_to(GP_.mcm_78595A5_hose_end(), "tip", reg_out)
             eb = face_to(GP_.mcm_78595A5_hose_end(), "tip", inlet_port)
             hose_ends = [ea, eb]
     if hose_ends:
@@ -817,7 +820,10 @@ def cube_inside(zbed, xs_r):
 
 VALVE_UP, VALVE_LEVER = (-1, 0, 0), "+x"     # FT-1V's 4123K45, standing on the elbow: its stem toward -x (over the
                                              # laser), its lever up along the outlet (#363)
-PUMP_RUN_Z = 380.0                           # FT-1V bellows: its run over the laser to the pump (#363)
+BELLOWS_L = 80 * 25.4                        # FT-1V bellows face to face: Kurt J. Lesker MH-QF-B80 (#363)
+BELLOWS_R = 190.5                            # its least bend radius as laid (McMaster's 7-1/2 in. for 3497N23, the
+#                                              same 1 in. ID, 0.008 in. wall; Lesker's tables give none)
+BENCH_X0 = -860.0                            # ft_model's bench top: its left edge
 
 
 def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
@@ -842,7 +848,7 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     ex, cb, he = box_exhaust_outside(zb, None, None, tee=dict(x=xr, y=TEE["y"], z=fb.ports["air"].p[2]),
                                      line1_from=rb.ports["big"])
     lay.add(ex)
-    # the pump train on the left plate's first port: KF25 joint, 4123K45, joint, 3497N23 bellows, the flare adapter, pump
+    # the pump train on the left plate's first port: KF25 joint, 4123K45, joint, the 80 in. bellows, the flare adapter, pump
     (y1_, z1_), (y2_, z2_) = kf_left
     p1 = G.Port((xs_l, y1_, z1_), (-1, 0, 0), "kf", 25)
     kf_joint(lay, "FT-1V pump nipple on the left plate", p1)
@@ -862,9 +868,23 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     zf = zb - FLOOR_DROP
     pu = GP_.mcm_4396K21()
     ip = pu.ports["intake"].p
-    # #363 child 4: the bellows comes down where it did (x -1155, left of the bench's edge at -860) and turns into the
-    # adapter on its 190.5 bend, so the pump sits that far left of the drop with its 3/8 in. flare toward the bench
-    x_drop = -1155.0
+    # #363's integration: the bellows is Kurt J. Lesker's MH-QF-B80, 80 in. face to face, the longest stock KF25
+    # bellows of the three makers read (McMaster's 3497N stops at 39 in., Ideal Vacuum's at 1000 mm), and the pump
+    # sits on the floor where it reaches. No floor spot is within a stock 24-48 in. one: the valve's outlet faces up
+    # 1116 mm above the pump's KF face and the line must clear the bench's edge, so the shortest floor route is about
+    # 75 in. (behind or in front of the bench); on the bench the pump would shake the optics. The line turns toward
+    # the laser straight off the valve's stub and comes down just left of the bench (x_drop, from the length), so the
+    # pump stands about 270 mm nearer the bench than child 4's (drop at x -1155, 92 in. face to face)
+    fa_ = face_to(GP_.kf25_stub(12.7), "kf", va.ports["b"])
+    a = np.array(fa_.ports["tube"].p)
+    z_run = a[2] + BELLOWS_R + 0.5
+    zi = zf + ip[2]
+
+    def run_(w):                                 # w: the run's length over the laser, valve to the drop
+        xd = a[0] - w
+        return [tuple(a), (a[0], a[1], z_run), (xd, a[1], z_run), (xd, y1_, zi), (xd - 200.0, y1_, zi)]
+    x_drop = fit_length(run_, BELLOWS_R, BELLOWS_L - 2 * 12.7, lo=300.0, hi=1500.0)[2][0]
+    assert x_drop + 36.5 / 2 < BENCH_X0 - 5.0, (x_drop, "the drop must clear the bench's left edge")
     x_in = x_drop - 200.0 - (kf25_flare_adapter().ports["kf"].p[2] + 12.7)    # the adapter and the hose's KF stub
     pu = pu.placed((x_in - ip[0], y1_ - ip[1], zf))
     lay.part("FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21)", pu, "E3")
@@ -874,19 +894,20 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     lay.part("FT-1V pump intake adapter, 3/8 in. flare to KF25 (class)", ad, "E3")
     kf_joint(lay, "FT-1V bellows on the pump", ad.ports["kf"], wing=(0, -1, 0))   # toward the room: up it meets
     #                                                                     the grip, down the motor (gv_checks.py)
-    fa_ = face_to(GP_.kf25_stub(12.7), "kf", va.ports["b"])
     fb_ = face_to(GP_.kf25_stub(12.7), "kf", ad.ports["kf"])
-    lay.part("FT-1V bellows hose ends, KF25 (McMaster 3497N23)", G.GP("bf", {"a": fa_.bodies["stub"],
-                                                                         "b": fb_.bodies["stub"]},
-                                                                   {"a": GP_.SS, "b": GP_.SS}), "E3")
-    a, b = np.array(fa_.ports["tube"].p), np.array(fb_.ports["tube"].p)
-    hs = G.hose_bent([tuple(a), (a[0], a[1], PUMP_RUN_Z), (x_drop, a[1], PUMP_RUN_Z), (x_drop, b[1], b[2]),
-                      tuple(b)], 36.5, 25.4, 190.5, 190.5, "bellows")
-    # #363 child 4: up from the valve, over the laser, down beside the pump and into its adapter from +x
-    lay.route("FT-1V bellows hose, KF25, 1 in. ID, 304 (McMaster 3497N23), length set by the route", hs, "E3", GP_.SS)
-    lay.notes.append(f"FT-1V's bellows runs {hs.length / 25.4:.0f} in. from the valve up, over the laser and the "
-                     "bench's left edge, down beside the pump on the floor and into its adapter; 3497N23 is 24 in. "
-                     "(McMaster's page), so the drawn run needs a longer one, or the pump nearer the cube.")
+    lay.part("FT-1V bellows hose ends, KF25 (Kurt J. Lesker MH-QF-B80)", G.GP("bf", {"a": fa_.bodies["stub"],
+                                                                                 "b": fb_.bodies["stub"]},
+                                                                           {"a": GP_.SS, "b": GP_.SS}), "E3")
+    b = np.array(fb_.ports["tube"].p)
+    pts = run_(a[0] - x_drop)
+    assert np.allclose(pts[-1], b, atol=0.01), (pts[-1], b)
+    hs = G.hose_bent(pts, 36.5, 25.4, BELLOWS_R, BELLOWS_R, "bellows")
+    # up off the valve and over the laser in one bend, down just left of the bench, into the pump's adapter from +x
+    lay.route("FT-1V bellows hose, KF25, 1 in. ID, 0.008 in. wall, 80 in. (Kurt J. Lesker MH-QF-B80)", hs, "E3", GP_.SS)
+    lay.notes.append(f"FT-1V's bellows is {(hs.length + 2 * 12.7) / 25.4:.1f} in. face to face (Kurt J. Lesker "
+                     f"MH-QF-B80, 80 in.): from the valve over the laser, down {BENCH_X0 - x_drop - 36.5 / 2:.1f} mm "
+                     f"clear of the bench's left edge (x {x_drop:.0f}) and into the pump's adapter; the pump stands "
+                     f"where it reaches (x {x_in:.0f} at its intake).")
     # the gauge on the second port: KF25-KF16 reducer, KF16 joint, PVG-500
     p2 = G.Port((xs_l, y2_, z2_), (-1, 0, 0), "kf", 25)
     kf_joint(lay, "FT-1V gauge reducer on the left plate", p2)

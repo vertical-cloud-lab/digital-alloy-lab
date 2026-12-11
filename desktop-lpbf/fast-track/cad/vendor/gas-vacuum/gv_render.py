@@ -74,7 +74,7 @@ ZONES = [
      (-1250, -180, -450, 250, -1200, 450), (-0.9, -1.6, 0.7)),
     ("box-ft-0", "FT-0", "FT-0 (Ø40 bed): feed and exhaust inside the box",
      (-280, 230, -110, 210, -50, 150), (-0.5, -1.1, 1.6)),
-    ("vacuum-ft-1v", "FT-1V", "FT-1V: KF25 nipple, 4123K45, 3497N23 bellows to the 4396K21, PVG-500, 9C-K25",
+    ("vacuum-ft-1v", "FT-1V", "FT-1V: KF25 nipple, 4123K45, MH-QF-B80 bellows to the 4396K21, PVG-500, 9C-K25",
      (-1300, -150, -200, 300, -1200, 160), (-0.8, -1.5, 0.8), ("FT-1V", "KF-25 ports")),
     ("cube-ft-1v", "FT-1V", "FT-1V: feedthroughs on the cube's right plate, unions inside, feed and exhaust outside",
      (-60, 420, -330, 330, -280, 120), (0.9, -1.4, 0.9)),
