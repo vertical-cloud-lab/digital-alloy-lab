@@ -22,7 +22,7 @@ from __future__ import annotations
 import csv
 import json
 import pathlib
-from datetime import date
+from datetime import date, timedelta
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
 FT = REPO / "desktop-lpbf" / "fast-track"
@@ -35,13 +35,24 @@ LEADS = ("Least Expensive", "Standard", "Fastest")
 NEED = {"S1": date(2026, 12, 18), "S2": date(2026, 12, 18), "FT-0": date(2026, 12, 21), "FT-1": date(2026, 12, 23),
         "FT-1V": date(2027, 1, 6), "FT-1T3": date(2027, 1, 6)}
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+# Each part's own arrival date. Xometry's quote page gives every part the same date per option, the slowest part's
+# (the quote's own record has each part's lead time in production days, per tier). A part's own date is its lead time
+# plus the tier's shipping days, in business days from the order (weekends, Dec 25 and Jan 1 off). Shipping days per
+# tier are read off each quote (card date minus its slowest part's lead time); where a tier isn't on a quote's cards,
+# these defaults (the values every quote gave) apply. Orders go in on the schedule's day, Mon Dec 14 (the dates
+# Xometry shows are for an order on Dec 11, one business day earlier).
+HOLIDAYS = {date(2026, 12, 25), date(2027, 1, 1)}
+TRANSIT = {"expedite": 1, "super_expedite": 1, "standard": 2, "domestic_economy": 3, "economy": 4}
+QUOTED_ON, ORDER = date(2026, 12, 11), date(2026, 12, 14)
 # MK-22b is quoted as PR 364 redrew it (84 mm flange), so its hours come from PR 364's fab/out/hours.csv at 1a303249
 # (fab/hours.py on the new block), and SendCutSend's price, read for the old clamp block, is left out.
 HOURS_OVERRIDE = {"MK-22b": dict(total_h="5.23", low_h="2.29", high_h="7.59",
                                  source="PR 364's fab/out/hours.csv at 1a303249 (the 84 mm flange)")}
 SCS_STALE = {"MK-22b": "SendCutSend's $385 was for the old clamp block (80 x 67.5 x 25), not PR 364's 84 mm flange"}
 # Pieces Xometry gave no instant price for, and why (filled in from the runs; see xometry-quotes.md).
-NOT_PRICED: dict[str, str] = {}
+MACOR = ("Macor is not among Xometry's 62 CNC materials (no ceramic or glass; 'Other' covers metal and "
+         "plastic only); uploaded in Q40-5948-6033, then removed from it so its aluminum price can't be ordered")
+NOT_PRICED: dict[str, str] = {"MK-03s": MACOR, "MK-24s": MACOR}
 
 
 def arrival(s: str | None) -> date | None:
@@ -65,15 +76,57 @@ def iso_date(s: str | None) -> date | None:
         return None
 
 
+def add_bd(d: date, n: int) -> date:
+    while n > 0:
+        d += timedelta(days=1)
+        if d.weekday() < 5 and d not in HOLIDAYS:
+            n -= 1
+    return d
+
+
+def bd_between(a: date, b: date) -> int:
+    n = 0
+    while a < b:
+        a += timedelta(days=1)
+        if a.weekday() < 5 and a not in HOLIDAYS:
+            n += 1
+    return n
+
+
+def calibrate(r: dict) -> tuple[dict, dict]:
+    """Per quote: which Xometry tier each card option is (matched by price), and each tier's shipping days."""
+    own = (r.get("own") or {}).get("parts") or {}
+    votes = {}
+    for part, c in (r.get("qty_ft1") or {}).items():
+        tiers = (own.get(part) or {}).get("tiers") or {}
+        for lab, o in (c.get("options") or {}).items():
+            for k, t in tiers.items():
+                if t.get("price") is not None and o.get("total") is not None and abs(t["price"] - o["total"]) < 0.02:
+                    votes.setdefault(lab, {}).setdefault(k, 0)
+                    votes[lab][k] += 1
+    lab2key = {lab: max(v, key=v.get) for lab, v in votes.items()}
+    transit = dict(TRANSIT)
+    for lab, k in lab2key.items():
+        lmax = max((p["tiers"][k]["lead_days"] for p in own.values() if k in p.get("tiers", {})), default=None)
+        first = next(iter((r.get("qty_ft1") or {}).values()), {})
+        a = arrival(((first.get("options") or {}).get(lab) or {}).get("arrives"))
+        if lmax is not None and a:
+            transit[k] = bd_between(QUOTED_ON, a) - lmax
+    return lab2key, transit
+
+
 def load_results() -> dict:
     out = {}
     for f in sorted((X / "results").glob("*.json")):
         r = json.loads(f.read_text())
+        lab2key, transit = calibrate(r)
+        own = (r.get("own") or {}).get("parts") or {}
         for part, c in (r.get("qty1") or {}).items():
             pid = part.rsplit(".", 1)[0]
             out[pid] = dict(quote=r["quote"], date=r["started_utc"][:10], q1=c,
                             qft1=(r.get("qty_ft1") or {}).get(part), cfg=(r.get("parts") or {}).get(part, {}),
-                            drawing=(r.get("drawings") or {}).get(part), batch=r["batch"])
+                            drawing=(r.get("drawings") or {}).get(part), batch=r["batch"],
+                            own=own.get(part) or {}, lab2key=lab2key, transit=transit)
     return out
 
 
@@ -99,25 +152,23 @@ def scs_prices(pid: str, qty: int, sheet: bool, rows: list) -> tuple:
     return (float(r1["price_usd"]) if r1 else None, float(rq["price_usd"]) if rq else None, lead)
 
 
-DFM_CHECKS = ("Void Check", "Large Part Dimension", "Wall Thickness Check", "Model Fidelity", "Floating Parts Check",
-              "File Type", "Model Shell Count", "Part Exceeds Maximum Size for This Finish")
-
-
 def dfm_summary(dfm: str) -> str:
-    """'8/8 passed', or the checks that did not pass, e.g. 'Wall Thickness Check: Warning (thicken to 0.024″)'."""
+    """'8/8 passed' (CNC) or '15/15 passed' (sheet), or the checks that did not pass, e.g.
+    'Wall Thickness Check: Warning (thicken to 0.024″)'."""
     if not dfm:
         return ""
     t = [x.strip() for x in dfm.split("|")]
+    n = next((x for x in t if "/" in x and x.replace("/", "").isdigit()), "")
     bad = []
-    for i, x in enumerate(t[:-1]):
-        if x in DFM_CHECKS and t[i + 1] != "Passed":
+    for i, x in enumerate(t[1:-1], 1):
+        if t[i + 1] in ("Warning", "Failed", "Needs review") and x not in ("Needs review", "DFM Check") and \
+                not x.startswith(","):
             note = ""
             for y in t[i + 2:i + 6]:
                 if "at least" in y:
                     note = " (thicken to " + y.split("at least", 1)[1].split()[0].rstrip(".") + ")"
             bad.append(f"{x}: {t[i + 1]}{note}")
-    n = sum(1 for x in t if x in DFM_CHECKS)
-    return "; ".join(bad) if bad else f"{n}/{n} passed" if n else dfm[:80]
+    return "; ".join(dict.fromkeys(bad)) if bad else (f"{n} passed" if n else dfm[:80])
 
 
 def drawing_threads(cfg: dict, card: dict) -> str:
@@ -148,7 +199,8 @@ def settings_check(m: dict, card: dict) -> str:
             bad.append(f"tolerance {tol[:12]} (drawing {m['tight']})")
         elif f"tightest tolerance: {m.get('tight_n') or 1}" not in tol:
             bad.append(f"tolerance locations {tol.split(':')[-1].strip()} (drawing {m.get('tight_n') or 1})")
-    elif tol and not tol.startswith("±.005"):
+    elif tol and not tol.startswith("±.005") and not (tol.startswith("±.010") and "PEEK" in st.get("Material", "")):
+        # (±.010″ is Xometry's standard for plastics, about ISO 2768-m at these sizes)
         bad.append(f"tolerance {tol[:12]} (drawing standard)")
     ro = st.get("Precision Surface Roughness", "")
     if m.get("rough_uin"):
@@ -291,8 +343,19 @@ def main() -> None:
                        xometry_settings_check=settings_check(m, qf),
                        xometry_dfm=cfg.get("dfm", ""),
                        xometry_error=cfg.get("error", ""), xometry_config_s=cfg.get("seconds"))
+            own, lab2key, transit = r["own"], r["lab2key"], r["transit"]
+            tiers = own.get("tiers") or {}
             for lead, key in zip(LEADS, ("least", "standard", "fastest")):
                 o1, of = q1.get("options", {}).get(lead, {}), qf.get("options", {}).get(lead, {})
+                if row["xometry_not_priced"]:
+                    o1 = of = {}
+                tk = lab2key.get(lead, "")
+                t = tiers.get(tk) or {}
+                row[f"xometry_{key}_tier"] = tk
+                row[f"xometry_{key}_made"] = t.get("made", "")
+                row[f"xometry_{key}_own_lead_days"] = t.get("lead_days")
+                row[f"xometry_ft1_{key}_own_arrives"] = (str(add_bd(ORDER, t["lead_days"] + transit.get(tk, 2)))
+                                                         if t.get("lead_days") is not None and of else "")
                 row[f"xometry_qty1_{key}_usd"] = o1.get("total")
                 row[f"xometry_qty1_{key}_arrives"] = str(arrival(o1.get("arrives")) or "")
                 row[f"xometry_ft1_{key}_usd"] = of.get("total")
@@ -300,6 +363,10 @@ def main() -> None:
                 row[f"xometry_ft1_{key}_list_usd"] = of.get("list")
                 row[f"xometry_ft1_{key}_arrives"] = str(arrival(of.get("arrives")) or "")
                 row[f"xometry_ft1_{key}_other"] = "; ".join(of.get("other", []))[:200]
+            # Xometry's expedite tier is on the cards only of the small quotes (1, 2 and 8 parts here); on the 10-14-part
+            # CNC quotes it isn't selectable, its record there just repeats standard's lead time, and the cards' Fastest
+            # is Xometry's standard tier.
+            row["xometry_expedite_offered"] = bool((tiers.get("expedite") or {}).get("selectable"))
         rows.append(row)
     # make or buy
     for row in rows:
@@ -315,7 +382,8 @@ def main() -> None:
         need = date.fromisoformat(row["need_by"])
         opts = []
         for key in ("least", "standard", "fastest"):
-            p, a = row.get(f"xometry_ft1_{key}_usd"), row.get(f"xometry_ft1_{key}_arrives")
+            p, a = row.get(f"xometry_ft1_{key}_usd"), (row.get(f"xometry_ft1_{key}_own_arrives") or
+                                                       row.get(f"xometry_ft1_{key}_arrives"))
             if p and a:
                 opts.append((p, key, date.fromisoformat(a)))
         row["xometry_cheapest_any_usd"] = min(opts)[0] if opts else None
@@ -330,7 +398,7 @@ def main() -> None:
         elif not opts:
             call = "make (Xometry gave no instant price)"
         elif not in_time:
-            call = f"make (Xometry's fastest arrives {min(o[2] for o in opts)}, after {need})"
+            call = f"make (Xometry's earliest arrives {min(o[2] for o in opts)}, after {need})"
         elif ih is None or min(in_time)[0] < ih:
             call = f"buy (Xometry {min(in_time)[1]})"
         else:
@@ -356,7 +424,7 @@ def main() -> None:
             w.writerow(r)
     # totals: the cheapest mix at each lead time (per piece, the cheaper of in house and that Xometry option)
     tot = {}
-    quoted = [r for r in rows if r.get("xometry_quote") and r.get("in_house_usd_at_65")]
+    quoted = [r for r in rows if r.get("xometry_quote") and r.get("in_house_usd_at_65") and not r["xometry_not_priced"]]
     for key in ("least", "standard", "fastest"):
         mix, n_buy, xo, inh = 0.0, 0, 0.0, 0.0
         for r in quoted:
@@ -406,9 +474,10 @@ def main() -> None:
     quotes = []
     for f in sorted((X / "results").glob("*.json")):
         q = json.loads(f.read_text())
-        c = next(iter((q.get("qty1") or {}).values()), {})
+        on = {p: c for p, c in (q.get("qty1") or {}).items() if p.split(".")[0] not in NOT_PRICED}  # Macor: removed
+        c = next(iter(on.values()), {})
         arr = " / ".join(((c.get("options") or {}).get(k) or {}).get("arrives", "-") for k in LEADS)
-        quotes.append(dict(quote=q["quote"], batch=q["batch"], n=len(q.get("qty1") or {}), date=q["started_utc"][:10],
+        quotes.append(dict(quote=q["quote"], batch=q["batch"], n=len(on), date=q["started_utc"][:10],
                            upload_s=q.get("upload_s"), configured_s=q.get("configured_s"), arrives=arr))
     bl = blocks(rows, tot, quotes)
     (X / "tables.md").write_text("<!-- written by desktop-lpbf/analysis/outsourcing/xometry/fast_track_tables.py -->\n\n"
@@ -416,7 +485,8 @@ def main() -> None:
     splice(FT / "fab" / "out" / "xometry-quotes.md", bl)
     (X / "totals.json").write_text(json.dumps(tot, indent=1))
     print(json.dumps(tot, indent=1))
-    print(len(rows), "rows;", sum(1 for r in rows if r.get("xometry_quote")), "quoted")
+    print(len(rows), "rows;", sum(1 for r in rows if r.get("xometry_quote")), "uploaded;",
+          sum(1 for r in rows if r.get("xometry_quote") and not r.get("xometry_not_priced")), "priced")
 
 
 if __name__ == "__main__":

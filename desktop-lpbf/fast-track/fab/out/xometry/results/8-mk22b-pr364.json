@@ -131,5 +131,75 @@
  },
  "total_s": 118,
  "finished_utc": "2026-12-11T16:18:46Z",
- "reread_utc": "2026-12-11T16:21:36Z"
+ "reread_utc": "2026-12-11T16:21:36Z",
+ "own": {
+  "quote": "Q72-4189-4101",
+  "read_utc": "2026-12-11T17:37:42Z",
+  "lead_time_days": 8,
+  "transit_days": 4,
+  "delivery": [
+   "By Wednesday, Dec. 30"
+  ],
+  "parts": {
+   "MK-22b.step": {
+    "qty": 1,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 3,
+      "price": 821.65,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "standard": {
+      "lead_days": 5,
+      "price": 466.88,
+      "selectable": true,
+      "made": "us-domestic"
+     },
+     "economy": {
+      "lead_days": 8,
+      "price": 219.05,
+      "selectable": true,
+      "made": "international"
+     },
+     "domestic_economy": {
+      "lead_days": 8,
+      "price": 357.16,
+      "selectable": false,
+      "made": "us-domestic"
+     },
+     "super_expedite": {
+      "lead_days": 5,
+      "price": 509.34,
+      "selectable": false,
+      "made": "us-domestic"
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 219.05,
+      "each": 219.05,
+      "lead_days": 8,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 466.88,
+      "each": 466.88,
+      "lead_days": 5,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 821.65,
+      "each": 821.65,
+      "lead_days": 3,
+      "made": "us-domestic"
+     }
+    }
+   }
+  }
+ }
 }

@@ -404,7 +404,7 @@
   "threads": 0,
   "finish": null,
   "set_material": "Stainless Steel 304/304L",
-  "set_process": null,
+  "set_process": "CNC",
   "notes": "Per attached drawing MK-06a: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05; notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -428,7 +428,7 @@
   "threads": 0,
   "finish": null,
   "set_material": "Stainless Steel 304/304L",
-  "set_process": null,
+  "set_process": "CNC",
   "notes": "Per attached drawing MK-06b: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 105.6 +-0.1, ends square within 0.05; notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -452,7 +452,7 @@
   "threads": 0,
   "finish": null,
   "set_material": "Stainless Steel 304/304L",
-  "set_process": null,
+  "set_process": "CNC",
   "notes": "Per attached drawing MK-06c: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05; 5 notches per drawing. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -476,7 +476,7 @@
   "threads": 0,
   "finish": null,
   "set_material": "Stainless Steel 304/304L",
-  "set_process": null,
+  "set_process": "CNC",
   "notes": "Per attached drawing MK-06d: Seamless 304 tube 1/2 x 0.035 in. (no weld seam). OD 12.62-12.73, gland zone polished to Ra 0.4 um (16 uin); length 84.6 +-0.1, ends square within 0.05. Material 304 seamless tube 1/2 x 0.035 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -523,7 +523,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-08a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
@@ -547,7 +547,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-08b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
@@ -788,7 +788,7 @@
   "threads": 8,
   "finish": null,
   "set_material": null,
-  "set_process": null,
+  "set_process": "CNC",
   "notes": "Per attached drawing MK-10a: Machined from 3-3/4 x 0.125 in. 6061-T6 tube, then slit in two halves (the STEP is the tube before slitting; the slit is on the drawing). Ends square within 0.1; counterbore 92.0 +0.1/0 concentric within 0.1. 8 x M3 tapped. Black anodize inside optional; quoted as machined. Material 6061-T6 tube 3-3/4 x 0.125 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -812,7 +812,7 @@
   "threads": 8,
   "finish": null,
   "set_material": null,
-  "set_process": null,
+  "set_process": "CNC",
   "notes": "Per attached drawing MK-10b: Machined from 2-3/8 x 0.125 in. 6061-T6 tube, then slit in two halves (the STEP is the tube before slitting; the slit is on the drawing). Ends square within 0.1. 8 x M3 tapped. Black anodize inside optional; quoted as machined. Material 6061-T6 tube 2-3/8 x 0.125 in.. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -931,7 +931,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-12: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2."
  },
@@ -955,7 +955,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-12b: Bent 304 2B sheet 0.036 in. (20 ga), 2 bends; slot 12 +-0.3; holes +-0.2."
  },
@@ -1171,7 +1171,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": "black",
-  "set_material": null,
+  "set_material": "Aluminum 6061-T6",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-18b: 6061-T6 sheet 1/8 in., 80 x 80, 4 countersunk holes; black anodize. 2 alike."
  },
@@ -1484,7 +1484,7 @@
   "threads": 0,
   "finish": null,
   "set_material": "PEEK",
-  "set_process": null,
+  "set_process": "CNC",
   "notes": "Per attached drawing MK-27b: Unfilled PEEK, 2.0 mm sheet (thickness 2.00 +-0.05 as bought, not machined); outline and 4 x M2 clearance holes. Material PEEK, unfilled, 2.0 mm extruded sheet. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1508,7 +1508,7 @@
   "threads": 0,
   "finish": null,
   "set_material": "PEEK",
-  "set_process": null,
+  "set_process": "CNC",
   "notes": "Per attached drawing MK-27d: Unfilled PEEK, 2.0 mm sheet (thickness 2.00 +-0.05 as bought, not machined); outline and 2 x M2 clearance holes. Material PEEK, unfilled, 2.0 mm extruded sheet. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated."
  },
  {
@@ -1531,7 +1531,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-28a: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
@@ -1555,7 +1555,7 @@
   "rough_n": null,
   "threads": 0,
   "finish": null,
-  "set_material": null,
+  "set_material": "Stainless Steel 304, 2B",
   "set_process": "Sheet Metal",
   "notes": "Per attached drawing MK-28b: Bent 304 sheet 0.031 in. (22 ga), 3 bends; bend angles +-1 deg."
  },
