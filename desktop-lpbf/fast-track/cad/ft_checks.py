@@ -1038,6 +1038,8 @@ def main():
             res["states"].setdefault(k, {}).update(v)
         for k, v in part.get("gas_vacuum", {}).items():
             res.setdefault("gas_vacuum", {})[k] = v
+        for k, v in part.get("fiber", {}).items():   # #363: the process fiber's route in each state the partial built
+            res.setdefault("fiber", {})[k] = v
         (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
         write_md(res)
         print(f"merged {', '.join(part['states'])} from out/checks-partial.json into out/checks.json, out/checks.md")
