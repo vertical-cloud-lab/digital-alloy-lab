@@ -1,0 +1,2939 @@
+{
+ "ch0": {
+  "chapter": 0,
+  "frames_checked": 203,
+  "movers": 56,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 0,
+  "worst_mm": 0.0,
+  "pairs": [],
+  "rigid_pairs": [],
+  "at_rest_overlaps": [],
+  "allowed": [],
+  "seconds": 0.1
+ },
+ "ch9": {
+  "chapter": 9,
+  "frames_checked": 1,
+  "movers": 0,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 0,
+  "worst_mm": 0.0,
+  "pairs": [],
+  "rigid_pairs": [],
+  "at_rest_overlaps": [],
+  "allowed": [],
+  "seconds": 0.1
+ },
+ "ch1": {
+  "chapter": 1,
+  "frames_checked": 734,
+  "movers": 151,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 0,
+  "worst_mm": 0.0,
+  "pairs": [],
+  "rigid_pairs": [
+   {
+    "a": "Gantry uprights",
+    "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+    "worst_mm": 20.9,
+    "worst_frame": 220,
+    "frames": 626,
+    "first": 220,
+    "last": 1522,
+    "frames_moving": 18
+   },
+   {
+    "a": "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",
+    "b": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+    "worst_mm": 20.1,
+    "worst_frame": 220,
+    "frames": 626,
+    "first": 220,
+    "last": 1522,
+    "frames_moving": 18
+   },
+   {
+    "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "worst_mm": 15.2,
+    "worst_frame": 220,
+    "frames": 626,
+    "first": 220,
+    "last": 1522,
+    "frames_moving": 18
+   },
+   {
+    "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+    "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+    "worst_mm": 13.6,
+    "worst_frame": 220,
+    "frames": 626,
+    "first": 220,
+    "last": 1522,
+    "frames_moving": 18
+   },
+   {
+    "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+    "worst_mm": 11.2,
+    "worst_frame": 220,
+    "frames": 626,
+    "first": 220,
+    "last": 1522,
+    "frames_moving": 18
+   },
+   {
+    "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+    "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+    "worst_mm": 10.1,
+    "worst_frame": 906,
+    "frames": 289,
+    "first": 906,
+    "last": 1522,
+    "frames_moving": 29
+   },
+   {
+    "a": "XY2-100 plug at the head (DB-25) [plug]",
+    "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+    "worst_mm": 10.1,
+    "worst_frame": 906,
+    "frames": 289,
+    "first": 906,
+    "last": 1522,
+    "frames_moving": 29
+   },
+   {
+    "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+    "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+    "worst_mm": 10.1,
+    "worst_frame": 906,
+    "frames": 289,
+    "first": 906,
+    "last": 1522,
+    "frames_moving": 29
+   },
+   {
+    "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+    "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+    "worst_mm": 10.1,
+    "worst_frame": 906,
+    "frames": 289,
+    "first": 906,
+    "last": 1522,
+    "frames_moving": 29
+   },
+   {
+    "a": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+    "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+    "worst_mm": 4.5,
+    "worst_frame": 210,
+    "frames": 631,
+    "first": 210,
+    "last": 1522,
+    "frames_moving": 16
+   },
+   {
+    "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+    "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+    "worst_mm": 1.8,
+    "worst_frame": 210,
+    "frames": 631,
+    "first": 210,
+    "last": 1522,
+    "frames_moving": 16
+   }
+  ],
+  "at_rest_overlaps": [],
+  "allowed": [
+   {
+    "reason": "drawn overlapping in the model at rest (a joint): allowed to that depth, no deeper",
+    "pairs": [
+     "+-15 V plug at the head (DB-9) [plug] / +-15 V plug at the head (DB-9) [jackscrews]",
+     "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws / Bench top",
+     "Gantry braces: a diagonal per side, two knee braces at the back / Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "Scan-head flange plate (MK-09) / Head-plate top flange on both cross-beams (MK-09)"
+    ],
+    "pair_frames": 1944,
+    "worst_mm": 16.1
+   }
+  ],
+  "seconds": 10.5
+ },
+ "ch2": {
+  "chapter": 2,
+  "frames_checked": 569,
+  "movers": 117,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 0,
+  "worst_mm": 0.0,
+  "pairs": [],
+  "rigid_pairs": [
+   {
+    "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+    "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+    "worst_mm": 10.1,
+    "worst_frame": 1026,
+    "frames": 114,
+    "first": 1026,
+    "last": 1418,
+    "frames_moving": 14
+   },
+   {
+    "a": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "b": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "worst_mm": 6.4,
+    "worst_frame": 982,
+    "frames": 136,
+    "first": 982,
+    "last": 1418,
+    "frames_moving": 14
+   },
+   {
+    "a": "SDR-240-24, 24 V control supply [case]",
+    "b": "SDR-240-24, 24 V control supply [label]",
+    "worst_mm": 3.4,
+    "worst_frame": 828,
+    "frames": 210,
+    "first": 828,
+    "last": 1418,
+    "frames_moving": 8
+   },
+   {
+    "a": "SDR-240-24, 24 V control supply [case]",
+    "b": "SDR-240-24, 24 V control supply [screws]",
+    "worst_mm": 2.2,
+    "worst_frame": 828,
+    "frames": 210,
+    "first": 828,
+    "last": 1418,
+    "frames_moving": 8
+   }
+  ],
+  "at_rest_overlaps": [
+   {
+    "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel]",
+    "b": "Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws]",
+    "worst_mm": 12.8,
+    "worst_frame": 614,
+    "frames": 316,
+    "first": 614,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "b": "Quarter-turn latch cams (2, under the flange)",
+    "worst_mm": 12.0,
+    "worst_frame": 630,
+    "frames": 308,
+    "first": 630,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks]",
+    "b": "RESET push button (blue), IDEC HW1B-M1F10-S [adapter]",
+    "worst_mm": 11.6,
+    "worst_frame": 614,
+    "frames": 316,
+    "first": 614,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "Key switch, 2 position, IDEC HW1K-2PB11 [adapter]",
+    "b": "Key switch, 2 position, IDEC HW1K-2PB11 [blocks]",
+    "worst_mm": 11.6,
+    "worst_frame": 614,
+    "frames": 316,
+    "first": 614,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "Concealed hinges SCE-3918SS (2)",
+    "b": "Concealed hinges' L-pins (2)",
+    "worst_mm": 10.9,
+    "worst_frame": 630,
+    "frames": 308,
+    "first": 630,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+    "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel]",
+    "worst_mm": 10.5,
+    "worst_frame": 614,
+    "frames": 316,
+    "first": 614,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+    "b": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel]",
+    "worst_mm": 9.4,
+    "worst_frame": 614,
+    "frames": 316,
+    "first": 614,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+    "b": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel]",
+    "worst_mm": 9.4,
+    "worst_frame": 614,
+    "frames": 316,
+    "first": 614,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "Concealed hinges SCE-3918SS (2)",
+    "b": "Concealed hinges' screws (4)",
+    "worst_mm": 9.4,
+    "worst_frame": 630,
+    "frames": 308,
+    "first": 630,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [housing]",
+    "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [screws]",
+    "worst_mm": 8.6,
+    "worst_frame": 614,
+    "frames": 316,
+    "first": 614,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "Poured-in-place door gasket",
+    "b": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "worst_mm": 7.9,
+    "worst_frame": 630,
+    "frames": 308,
+    "first": 630,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks]",
+    "b": "RESET push button (blue), IDEC HW1B-M1F10-S [screws]",
+    "worst_mm": 6.8,
+    "worst_frame": 614,
+    "frames": 316,
+    "first": 614,
+    "last": 1418,
+    "frames_moving": 0
+   },
+   {
+    "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+    "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel]",
+    "worst_mm": 5.8,
+    "worst_frame": 614,
+    "frames": 316,
+    "first": 614,
+    "last": 1418,
+    "frames_moving": 0
+   }
+  ],
+  "allowed": [
+   {
+    "reason": "drawn overlapping in the model at rest (a joint): allowed to that depth, no deeper",
+    "pairs": [
+     "Beam tube centre section, split, long (MK-10) (half 1) / Beam tube centre section, split, long (MK-10) (half 2)",
+     "Beam-tube lens collar, clamped on the lens (MK-10) / LINOS label",
+     "Box door (the lid): window bore, camera port / Concealed hinges SCE-3918SS (2)",
+     "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports / Dump water lines",
+     "Dump water lines / Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: the 3/8 in. lines through them",
+     "Dump water lines / Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 barbs, in the dump's return line"
+    ],
+    "pair_frames": 2192,
+    "worst_mm": 26.6
+   }
+  ],
+  "seconds": 19.1
+ },
+ "ch5": {
+  "chapter": 5,
+  "frames_checked": 611,
+  "movers": 121,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 6,
+  "worst_mm": 19.3,
+  "pairs": [
+   {
+    "a": "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",
+    "b": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+    "worst_mm": 19.3,
+    "worst_frame": 890,
+    "frames": 5,
+    "first": 888,
+    "last": 896,
+    "frames_moving": 5
+   },
+   {
+    "a": "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "b": "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",
+    "worst_mm": 17.7,
+    "worst_frame": 922,
+    "frames": 5,
+    "first": 914,
+    "last": 922,
+    "frames_moving": 5
+   },
+   {
+    "a": "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "b": "Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+    "worst_mm": 13.6,
+    "worst_frame": 908,
+    "frames": 5,
+    "first": 904,
+    "last": 912,
+    "frames_moving": 5
+   },
+   {
+    "a": "Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "b": "Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+    "worst_mm": 13.6,
+    "worst_frame": 926,
+    "frames": 4,
+    "first": 920,
+    "last": 926,
+    "frames_moving": 4
+   },
+   {
+    "a": "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",
+    "b": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
+    "worst_mm": 10.1,
+    "worst_frame": 234,
+    "frames": 6,
+    "first": 226,
+    "last": 240,
+    "frames_moving": 6
+   },
+   {
+    "a": "Slot nozzle 45 x 4 mm (MK-11)",
+    "b": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
+    "worst_mm": 3.8,
+    "worst_frame": 248,
+    "frames": 3,
+    "first": 248,
+    "last": 252,
+    "frames_moving": 3
+   }
+  ],
+  "rigid_pairs": [
+   {
+    "a": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "b": "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union",
+    "worst_mm": 12.8,
+    "worst_frame": 202,
+    "frames": 1,
+    "first": 202,
+    "last": 202,
+    "frames_moving": 1
+   },
+   {
+    "a": "Piston rod (MK-06)",
+    "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+    "worst_mm": 7.5,
+    "worst_frame": 652,
+    "frames": 296,
+    "first": 652,
+    "last": 1260,
+    "frames_moving": 92
+   },
+   {
+    "a": "Lead terminal block, 10-way pluggable, on the rod-end block",
+    "b": "Lead pigtail, 8 heater + 2 TC wires",
+    "worst_mm": 3.8,
+    "worst_frame": 652,
+    "frames": 296,
+    "first": 652,
+    "last": 1260,
+    "frames_moving": 92
+   },
+   {
+    "a": "Plate heaters, 4 x \u00d86 x 20, 50 W (T3)",
+    "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+    "worst_mm": 1.9,
+    "worst_frame": 652,
+    "frames": 296,
+    "first": 652,
+    "last": 1260,
+    "frames_moving": 92
+   }
+  ],
+  "at_rest_overlaps": [
+   {
+    "a": "HRP-600-24 heater supply (24 V 27 A) [case]",
+    "b": "HRP-600-24 heater supply (24 V 27 A) [terminals, fan]",
+    "worst_mm": 21.8,
+    "worst_frame": 752,
+    "frames": 246,
+    "first": 752,
+    "last": 1260,
+    "frames_moving": 0
+   },
+   {
+    "a": "HRP-600-24 heater supply (24 V 27 A) [terminals, fan]",
+    "b": "HRP-600-24 heater supply (24 V 27 A) [screws]",
+    "worst_mm": 12.8,
+    "worst_frame": 752,
+    "frames": 246,
+    "first": 752,
+    "last": 1260,
+    "frames_moving": 0
+   },
+   {
+    "a": "Heater plate \u00d839.8 x 24 (MK-04)",
+    "b": "Fibreglass rope wiper",
+    "worst_mm": 7.1,
+    "worst_frame": 0,
+    "frames": 210,
+    "first": 0,
+    "last": 436,
+    "frames_moving": 0
+   },
+   {
+    "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+    "b": "Lead pigtail, 4 heater + 2 TC wires",
+    "worst_mm": 3.8,
+    "worst_frame": 0,
+    "frames": 210,
+    "first": 0,
+    "last": 436,
+    "frames_moving": 0
+   },
+   {
+    "a": "LRS-350-24 heater supply (24 V 14.6 A) [case]",
+    "b": "LRS-350-24 heater supply (24 V 14.6 A) [terminals, fan]",
+    "worst_mm": 2.7,
+    "worst_frame": 0,
+    "frames": 245,
+    "first": 0,
+    "last": 506,
+    "frames_moving": 0
+   },
+   {
+    "a": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+    "worst_mm": 2.2,
+    "worst_frame": 0,
+    "frames": 199,
+    "first": 0,
+    "last": 414,
+    "frames_moving": 0
+   },
+   {
+    "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+    "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+    "worst_mm": 1.9,
+    "worst_frame": 0,
+    "frames": 210,
+    "first": 0,
+    "last": 436,
+    "frames_moving": 0
+   }
+  ],
+  "allowed": [
+   {
+    "reason": "drawn overlapping in the model at rest (a joint): allowed to that depth, no deeper",
+    "pairs": [
+     "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5) / AE cable to the decoupler, RG58C/U (MON5)",
+     "Well-block heater and TC leads (T3) / IP68 cable glands M20, back wall (well-block leads)",
+     "Well-block heater and TC leads (T3) / Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "Well-block heater and TC leads / IP68 cable glands M20, back wall (well-block leads)",
+     "X-LSM carriage / Zaber X-LSM150B-E03 recoater stage"
+    ],
+    "pair_frames": 1480,
+    "worst_mm": 9.0
+   }
+  ],
+  "seconds": 48.5
+ },
+ "ch4": {
+  "chapter": 4,
+  "frames_checked": 799,
+  "movers": 148,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 7,
+  "worst_mm": 53.1,
+  "pairs": [
+   {
+    "a": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: cylinder",
+    "b": "Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)",
+    "worst_mm": 53.1,
+    "worst_frame": 842,
+    "frames": 11,
+    "first": 832,
+    "last": 852,
+    "frames_moving": 11
+   },
+   {
+    "a": "Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)",
+    "b": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+    "worst_mm": 43.8,
+    "worst_frame": 836,
+    "frames": 11,
+    "first": 832,
+    "last": 852,
+    "frames_moving": 11
+   },
+   {
+    "a": "Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)",
+    "b": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: cylinder",
+    "worst_mm": 20.9,
+    "worst_frame": 856,
+    "frames": 5,
+    "first": 824,
+    "last": 856,
+    "frames_moving": 5
+   },
+   {
+    "a": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a",
+    "b": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: valve",
+    "worst_mm": 13.6,
+    "worst_frame": 964,
+    "frames": 1,
+    "first": 964,
+    "last": 964,
+    "frames_moving": 1
+   },
+   {
+    "a": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "b": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "worst_mm": 5.2,
+    "worst_frame": 258,
+    "frames": 3,
+    "first": 258,
+    "last": 262,
+    "frames_moving": 3
+   },
+   {
+    "a": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "b": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "worst_mm": 5.2,
+    "worst_frame": 858,
+    "frames": 3,
+    "first": 858,
+    "last": 862,
+    "frames_moving": 3
+   },
+   {
+    "a": "Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)",
+    "b": "IPG labels: warnings, model, type plate",
+    "worst_mm": 2.8,
+    "worst_frame": 834,
+    "frames": 1,
+    "first": 834,
+    "last": 834,
+    "frames_moving": 1
+   }
+  ],
+  "rigid_pairs": [
+   {
+    "a": "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): header",
+    "b": "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): valves",
+    "worst_mm": 28.1,
+    "worst_frame": 676,
+    "frames": 472,
+    "first": 676,
+    "last": 1692,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): header",
+    "b": "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): wall bracket",
+    "worst_mm": 21.8,
+    "worst_frame": 676,
+    "frames": 472,
+    "first": 676,
+    "last": 1692,
+    "frames_moving": 19
+   },
+   {
+    "a": "Heater plate \u00d839.8 x 24 (MK-04)",
+    "b": "Fibreglass rope wiper",
+    "worst_mm": 7.1,
+    "worst_frame": 0,
+    "frames": 799,
+    "first": 0,
+    "last": 1692,
+    "frames_moving": 284
+   },
+   {
+    "a": "120 mm fan blowing on the enclosure (E7) [frame]",
+    "b": "120 mm fan blowing on the enclosure (E7) [rotor]",
+    "worst_mm": 6.8,
+    "worst_frame": 738,
+    "frames": 441,
+    "first": 738,
+    "last": 1692,
+    "frames_moving": 18
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube guard",
+    "worst_mm": 6.4,
+    "worst_frame": 0,
+    "frames": 139,
+    "first": 0,
+    "last": 294,
+    "frames_moving": 18
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube",
+    "worst_mm": 6.4,
+    "worst_frame": 0,
+    "frames": 139,
+    "first": 0,
+    "last": 294,
+    "frames_moving": 18
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): gauge",
+    "worst_mm": 5.8,
+    "worst_frame": 0,
+    "frames": 139,
+    "first": 0,
+    "last": 294,
+    "frames_moving": 18
+   },
+   {
+    "a": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: valve",
+    "b": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: handwheel",
+    "worst_mm": 5.8,
+    "worst_frame": 676,
+    "frames": 472,
+    "first": 676,
+    "last": 1692,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+    "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges",
+    "worst_mm": 5.8,
+    "worst_frame": 676,
+    "frames": 472,
+    "first": 676,
+    "last": 1692,
+    "frames_moving": 19
+   },
+   {
+    "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+    "b": "Lead pigtail, 4 heater + 2 TC wires",
+    "worst_mm": 3.8,
+    "worst_frame": 450,
+    "frames": 585,
+    "first": 450,
+    "last": 1692,
+    "frames_moving": 284
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
+    "worst_mm": 3.0,
+    "worst_frame": 0,
+    "frames": 139,
+    "first": 0,
+    "last": 294,
+    "frames_moving": 18
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): inlet nut",
+    "worst_mm": 2.9,
+    "worst_frame": 0,
+    "frames": 139,
+    "first": 0,
+    "last": 294,
+    "frames_moving": 18
+   },
+   {
+    "a": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+    "worst_mm": 2.2,
+    "worst_frame": 500,
+    "frames": 560,
+    "first": 500,
+    "last": 1692,
+    "frames_moving": 188
+   },
+   {
+    "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+    "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+    "worst_mm": 1.9,
+    "worst_frame": 0,
+    "frames": 799,
+    "first": 0,
+    "last": 1692,
+    "frames_moving": 284
+   },
+   {
+    "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+    "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
+    "worst_mm": 1.9,
+    "worst_frame": 676,
+    "frames": 472,
+    "first": 676,
+    "last": 1692,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+    "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet",
+    "worst_mm": 1.8,
+    "worst_frame": 676,
+    "frames": 472,
+    "first": 676,
+    "last": 1692,
+    "frames_moving": 19
+   }
+  ],
+  "at_rest_overlaps": [
+   {
+    "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+    "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float",
+    "worst_mm": 15.2,
+    "worst_frame": 476,
+    "frames": 572,
+    "first": 476,
+    "last": 1692,
+    "frames_moving": 0
+   },
+   {
+    "a": "Zaber X-LSM150B-E03 recoater stage",
+    "b": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+    "worst_mm": 15.2,
+    "worst_frame": 500,
+    "frames": 560,
+    "first": 500,
+    "last": 1692,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+    "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): scale",
+    "worst_mm": 12.8,
+    "worst_frame": 476,
+    "frames": 572,
+    "first": 476,
+    "last": 1692,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+    "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float tube",
+    "worst_mm": 11.6,
+    "worst_frame": 476,
+    "frames": 572,
+    "first": 476,
+    "last": 1692,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gas panel: inlet coupling, 1/4 FNPT, on the valve bracket (brass, class)",
+    "b": "Gas panel: inlet adapter, 1/4 MNPT x 5/8-18 inert-gas male (brass, class)",
+    "worst_mm": 10.1,
+    "worst_frame": 0,
+    "frames": 136,
+    "first": 0,
+    "last": 288,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gas panel: inlet coupling, 1/4 FNPT, on the valve bracket (brass, class)",
+    "b": "Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)",
+    "worst_mm": 10.1,
+    "worst_frame": 0,
+    "frames": 136,
+    "first": 0,
+    "last": 288,
+    "frames_moving": 0
+   },
+   {
+    "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+    "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+    "worst_mm": 8.6,
+    "worst_frame": 500,
+    "frames": 560,
+    "first": 500,
+    "last": 1692,
+    "frames_moving": 0
+   },
+   {
+    "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+    "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+    "worst_mm": 5.4,
+    "worst_frame": 472,
+    "frames": 574,
+    "first": 472,
+    "last": 1692,
+    "frames_moving": 0
+   },
+   {
+    "a": "SOLO SL4848-VR-D, zone 2 (block) (door) [case]",
+    "b": "SOLO SL4848-VR-D, zone 2 (block) (door) [terminals]",
+    "worst_mm": 4.9,
+    "worst_frame": 620,
+    "frames": 500,
+    "first": 620,
+    "last": 1692,
+    "frames_moving": 0
+   },
+   {
+    "a": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",
+    "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [screws]",
+    "worst_mm": 2.2,
+    "worst_frame": 526,
+    "frames": 547,
+    "first": 526,
+    "last": 1692,
+    "frames_moving": 0
+   },
+   {
+    "a": "SSR zone 2: Crydom D1D20 on heat sink [cover]",
+    "b": "SSR zone 2: Crydom D1D20 on heat sink [screws]",
+    "worst_mm": 1.9,
+    "worst_frame": 616,
+    "frames": 502,
+    "first": 616,
+    "last": 1692,
+    "frames_moving": 0
+   }
+  ],
+  "allowed": [
+   {
+    "reason": "drawn overlapping in the model at rest (a joint): allowed to that depth, no deeper",
+    "pairs": [
+     "120 mm fan blowing on the enclosure (E7) [frame] / 120 mm fan blowing on the enclosure (E7) [leads]",
+     "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5) / AE cable to the decoupler, RG58C/U (MON5)",
+     "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): valves / Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+     "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): valves / Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+     "Argon supply: cylinder rack, 1-5/8 in. strut channel, chain at 2/3 height (class) / Room: floor",
+     "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a / Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: valve"
+    ],
+    "pair_frames": 4060,
+    "worst_mm": 14.4
+   }
+  ],
+  "seconds": 101.5
+ },
+ "ch6": {
+  "chapter": 6,
+  "frames_checked": 61,
+  "movers": 19,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 0,
+  "worst_mm": 0.0,
+  "pairs": [],
+  "rigid_pairs": [],
+  "at_rest_overlaps": [
+   {
+    "a": "Doser tube: funnel and \u00d82.5 exit, \u00d810 metering section (2-start flight), cone, \u00d832 reservoir",
+    "b": "Doser cradle, bearing hangers and the hanger under the load cell",
+    "worst_mm": 3.9,
+    "worst_frame": 28,
+    "frames": 49,
+    "first": 28,
+    "last": 124,
+    "frames_moving": 0
+   },
+   {
+    "a": "Doser tube's 44T gear and fill cap",
+    "b": "Doser NEMA 11 and 20T pinion",
+    "worst_mm": 3.8,
+    "worst_frame": 76,
+    "frames": 25,
+    "first": 76,
+    "last": 124,
+    "frames_moving": 0
+   }
+  ],
+  "allowed": [
+   {
+    "reason": "drawn overlapping in the model at rest (a joint): allowed to that depth, no deeper",
+    "pairs": [
+     "Carriage bracket and arm, cut down to a low arm for the cord (doser upgrade: MK-28d/e, #354) / Bracket screws to the carriage, 4 x M3 x 6 (MK-28)"
+    ],
+    "pair_frames": 14,
+    "worst_mm": 5.4
+   }
+  ],
+  "seconds": 2.5
+ },
+ "ch8": {
+  "chapter": 8,
+  "frames_checked": 262,
+  "movers": 120,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 0,
+  "worst_mm": 0.0,
+  "pairs": [],
+  "rigid_pairs": [
+   {
+    "a": "Full machine: Vacuum pump (4396K21, 1e-2 Torr, 3 cfm)",
+    "b": "Full machine: Pump line (KF-25 hose 3497N23)",
+    "worst_mm": 75.0,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Deck plate (6061, 1/2 in.)",
+    "b": "Full machine: O2 sample line (1/4 in. 316 SS)",
+    "worst_mm": 50.0,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Pump-line filter (3394N12, KF-25, 8 um)",
+    "b": "Full machine: Pump line (KF-25 hose 3497N23)",
+    "worst_mm": 34.4,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Recirculation blower (sealed side-channel, quote)",
+    "b": "Full machine: Gas-loop hoses (KF-25 SS bellows, 3497N22/23)",
+    "worst_mm": 32.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Recoater ball screw (4566N101, M12 x 10 mm lead, cut)",
+    "b": "Full machine: Recoater feedthrough + fixed bearing housing",
+    "worst_mm": 31.2,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Draw latches (1807A61, 304 SS)",
+    "b": "Full machine: Pump isolation valve (4123K45, KF-25 ball valve)",
+    "worst_mm": 22.6,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Z bellows coupling (6446K781)",
+    "b": "Full machine: Z servo (ClearPath-SD, NEMA 23)",
+    "worst_mm": 21.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Roller shaft seal housing",
+    "b": "Full machine: Dosing stepper (6627T91, NEMA 17)",
+    "worst_mm": 21.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Z ball screw (6638K11, M12 x 2 mm lead, cut to 220 mm)",
+    "b": "Full machine: Z fixed support (BK10 type) + standoff",
+    "worst_mm": 20.9,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: T-slot frame (30 mm, 5537T97)",
+    "b": "Full machine: Pump line (KF-25 hose 3497N23)",
+    "worst_mm": 20.1,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Recirculation HEPA filter (5169K72 + 9179K14)",
+    "b": "Full machine: Gas-loop hoses (KF-25 SS bellows, 3497N22/23)",
+    "worst_mm": 17.7,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Recoater bellows coupling (6446K781)",
+    "b": "Full machine: Recoater servo (ClearPath-SD, NEMA 23)",
+    "worst_mm": 16.9,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Pump isolation valve (4123K45, KF-25 ball valve)",
+    "b": "Full machine: Pump line (KF-25 hose 3497N23)",
+    "worst_mm": 16.1,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Dosing block (fluted roller inside)",
+    "b": "Full machine: Dosing stepper (6627T91, NEMA 17)",
+    "worst_mm": 14.4,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Z ball screw (6638K11, M12 x 2 mm lead, cut to 220 mm)",
+    "b": "Full machine: Z bellows coupling (6446K781)",
+    "worst_mm": 13.6,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Z carriage plate",
+    "b": "Full machine: Z lift arm",
+    "worst_mm": 7.9,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Recoater arm",
+    "b": "Full machine: Blade holder",
+    "worst_mm": 7.9,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Chamber lid (6061, 3/4 in.)",
+    "b": "Full machine: Camera viewport boss + \u00d81 in. window",
+    "worst_mm": 7.1,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Vacuum port (KF-25, 5786N23)",
+    "b": "Full machine: Pump isolation valve (4123K45, KF-25 ball valve)",
+    "worst_mm": 6.4,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Overflow port (KF-40, 5786N25)",
+    "b": "Full machine: Overflow clamp (4518K73)",
+    "worst_mm": 5.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Overflow jar (KF-40 half nipple + blank)",
+    "b": "Full machine: Overflow clamp (4518K73)",
+    "worst_mm": 5.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Dosing block (fluted roller inside)",
+    "b": "Full machine: Dosing KF-50 port",
+    "worst_mm": 5.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Dosing block (fluted roller inside)",
+    "b": "Full machine: KF-50 clamp",
+    "worst_mm": 5.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Dosing KF-50 port",
+    "b": "Full machine: KF-50 clamp",
+    "worst_mm": 5.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Hopper cartridge (8989K418 tube + 4518K43 KF-50 ferrule)",
+    "b": "Full machine: KF-50 clamp",
+    "worst_mm": 5.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Process chamber body (welded 1/2 in. 6061, ~6.2 L)",
+    "b": "Full machine: Recoater carriage (6709K12)",
+    "worst_mm": 5.4,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Recoater ball screw (4566N101, M12 x 10 mm lead, cut)",
+    "b": "Full machine: Recoater bellows coupling (6446K781)",
+    "worst_mm": 5.1,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Lid screws (M5 SHCS, 91292A126)",
+    "b": "Full machine: Dosing stepper (6627T91, NEMA 17)",
+    "worst_mm": 4.1,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Z fixed support (BK10 type) + standoff",
+    "b": "Full machine: Z bellows coupling (6446K781)",
+    "worst_mm": 3.9,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Inlet plenum KF-25 port",
+    "b": "Full machine: Gas-loop hoses (KF-25 SS bellows, 3497N22/23)",
+    "worst_mm": 3.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: T-slot frame (30 mm, 5537T97)",
+    "b": "Full machine: Overflow clamp (4518K73)",
+    "worst_mm": 3.4,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Collimator (QBH) on V-mount",
+    "b": "Full machine: Process fiber (armoured)",
+    "worst_mm": 3.4,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Outlet plenum KF-25 port",
+    "b": "Full machine: Gas-loop hoses (KF-25 SS bellows, 3497N22/23)",
+    "worst_mm": 3.0,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: T-slot frame (30 mm, 5537T97)",
+    "b": "Full machine: O2 sample line (1/4 in. 316 SS)",
+    "worst_mm": 2.8,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   },
+   {
+    "a": "Full machine: Trace O2 analyzer (Ntron Microx class)",
+    "b": "Full machine: O2 sample line (1/4 in. 316 SS)",
+    "worst_mm": 2.7,
+    "worst_frame": 0,
+    "frames": 262,
+    "first": 0,
+    "last": 465,
+    "frames_moving": 19
+   }
+  ],
+  "at_rest_overlaps": [],
+  "allowed": [],
+  "seconds": 8.9
+ },
+ "ch3": {
+  "chapter": 3,
+  "frames_checked": 1241,
+  "movers": 273,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 14,
+  "worst_mm": 35.9,
+  "pairs": [
+   {
+    "a": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "b": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "worst_mm": 35.9,
+    "worst_frame": 1784,
+    "frames": 2,
+    "first": 1784,
+    "last": 1786,
+    "frames_moving": 2
+   },
+   {
+    "a": "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+    "b": "Gantry uprights",
+    "worst_mm": 32.8,
+    "worst_frame": 1774,
+    "frames": 1,
+    "first": 1774,
+    "last": 1774,
+    "frames_moving": 1
+   },
+   {
+    "a": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
+    "b": "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+    "worst_mm": 17.7,
+    "worst_frame": 2180,
+    "frames": 6,
+    "first": 2172,
+    "last": 2182,
+    "frames_moving": 6
+   },
+   {
+    "a": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
+    "b": "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",
+    "worst_mm": 17.7,
+    "worst_frame": 2206,
+    "frames": 5,
+    "first": 2200,
+    "last": 2208,
+    "frames_moving": 5
+   },
+   {
+    "a": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+    "b": "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+    "worst_mm": 13.6,
+    "worst_frame": 1886,
+    "frames": 2,
+    "first": 1884,
+    "last": 1886,
+    "frames_moving": 2
+   },
+   {
+    "a": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "b": "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union",
+    "worst_mm": 12.8,
+    "worst_frame": 2158,
+    "frames": 1,
+    "first": 2158,
+    "last": 2158,
+    "frames_moving": 1
+   },
+   {
+    "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+    "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
+    "worst_mm": 11.2,
+    "worst_frame": 2168,
+    "frames": 1,
+    "first": 2168,
+    "last": 2168,
+    "frames_moving": 1
+   },
+   {
+    "a": "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+    "b": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "worst_mm": 10.1,
+    "worst_frame": 1770,
+    "frames": 8,
+    "first": 1758,
+    "last": 1786,
+    "frames_moving": 8
+   },
+   {
+    "a": "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",
+    "b": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
+    "worst_mm": 10.1,
+    "worst_frame": 1896,
+    "frames": 7,
+    "first": 1892,
+    "last": 1908,
+    "frames_moving": 7
+   },
+   {
+    "a": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in",
+    "b": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "worst_mm": 9.0,
+    "worst_frame": 1790,
+    "frames": 1,
+    "first": 1790,
+    "last": 1790,
+    "frames_moving": 1
+   },
+   {
+    "a": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "b": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "worst_mm": 5.2,
+    "worst_frame": 1946,
+    "frames": 3,
+    "first": 1946,
+    "last": 1950,
+    "frames_moving": 3
+   },
+   {
+    "a": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "b": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "worst_mm": 4.7,
+    "worst_frame": 1762,
+    "frames": 1,
+    "first": 1762,
+    "last": 1762,
+    "frames_moving": 1
+   },
+   {
+    "a": "Slot nozzle 45 x 4 mm (MK-11)",
+    "b": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
+    "worst_mm": 3.8,
+    "worst_frame": 1856,
+    "frames": 3,
+    "first": 1856,
+    "last": 1860,
+    "frames_moving": 3
+   },
+   {
+    "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "b": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+    "worst_mm": 1.8,
+    "worst_frame": 1876,
+    "frames": 1,
+    "first": 1876,
+    "last": 1876,
+    "frames_moving": 1
+   }
+  ],
+  "rigid_pairs": [
+   {
+    "a": "Gas panel: inlet coupling, 1/4 FNPT, on the valve bracket (brass, class)",
+    "b": "Gas panel: inlet adapter, 1/4 MNPT x 5/8-18 inert-gas male (brass, class)",
+    "worst_mm": 10.1,
+    "worst_frame": 1620,
+    "frames": 444,
+    "first": 1620,
+    "last": 2656,
+    "frames_moving": 16
+   },
+   {
+    "a": "Gas panel: inlet coupling, 1/4 FNPT, on the valve bracket (brass, class)",
+    "b": "Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)",
+    "worst_mm": 10.1,
+    "worst_frame": 1620,
+    "frames": 444,
+    "first": 1620,
+    "last": 2656,
+    "frames_moving": 16
+   },
+   {
+    "a": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body",
+    "b": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+    "worst_mm": 10.1,
+    "worst_frame": 1620,
+    "frames": 444,
+    "first": 1620,
+    "last": 2656,
+    "frames_moving": 16
+   },
+   {
+    "a": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body",
+    "b": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+    "worst_mm": 10.1,
+    "worst_frame": 1620,
+    "frames": 444,
+    "first": 1620,
+    "last": 2656,
+    "frames_moving": 16
+   },
+   {
+    "a": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",
+    "b": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+    "worst_mm": 9.0,
+    "worst_frame": 1620,
+    "frames": 444,
+    "first": 1620,
+    "last": 2656,
+    "frames_moving": 16
+   },
+   {
+    "a": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",
+    "b": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+    "worst_mm": 9.0,
+    "worst_frame": 1620,
+    "frames": 444,
+    "first": 1620,
+    "last": 2656,
+    "frames_moving": 16
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube guard",
+    "worst_mm": 6.4,
+    "worst_frame": 1370,
+    "frames": 566,
+    "first": 1370,
+    "last": 2656,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube",
+    "worst_mm": 6.4,
+    "worst_frame": 1370,
+    "frames": 566,
+    "first": 1370,
+    "last": 2656,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: valve",
+    "b": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: handwheel",
+    "worst_mm": 5.8,
+    "worst_frame": 1370,
+    "frames": 566,
+    "first": 1370,
+    "last": 2656,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): gauge",
+    "worst_mm": 5.8,
+    "worst_frame": 1370,
+    "frames": 566,
+    "first": 1370,
+    "last": 2656,
+    "frames_moving": 19
+   },
+   {
+    "a": "SDR-240-24, 24 V control supply [case]",
+    "b": "SDR-240-24, 24 V control supply [label]",
+    "worst_mm": 3.4,
+    "worst_frame": 0,
+    "frames": 187,
+    "first": 0,
+    "last": 388,
+    "frames_moving": 13
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
+    "worst_mm": 3.0,
+    "worst_frame": 1370,
+    "frames": 566,
+    "first": 1370,
+    "last": 2656,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): inlet nut",
+    "worst_mm": 2.9,
+    "worst_frame": 1370,
+    "frames": 566,
+    "first": 1370,
+    "last": 2656,
+    "frames_moving": 19
+   },
+   {
+    "a": "SDR-240-24, 24 V control supply [case]",
+    "b": "SDR-240-24, 24 V control supply [screws]",
+    "worst_mm": 2.2,
+    "worst_frame": 0,
+    "frames": 187,
+    "first": 0,
+    "last": 388,
+    "frames_moving": 13
+   }
+  ],
+  "at_rest_overlaps": [
+   {
+    "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [clip, connectors]",
+    "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+    "worst_mm": 25.0,
+    "worst_frame": 1076,
+    "frames": 713,
+    "first": 1076,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+    "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips",
+    "worst_mm": 20.9,
+    "worst_frame": 590,
+    "frames": 956,
+    "first": 590,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "16-channel opto input board [case]",
+    "b": "16-channel opto input board [terminals]",
+    "worst_mm": 20.9,
+    "worst_frame": 1098,
+    "frames": 702,
+    "first": 1098,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): sensor housing",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
+    "worst_mm": 11.6,
+    "worst_frame": 594,
+    "frames": 954,
+    "first": 594,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+    "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): hepa element",
+    "worst_mm": 7.9,
+    "worst_frame": 1246,
+    "frames": 628,
+    "first": 1246,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "Heater plate \u00d839.8 x 24 (MK-04)",
+    "b": "Fibreglass rope wiper",
+    "worst_mm": 7.1,
+    "worst_frame": 798,
+    "frames": 852,
+    "first": 798,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",
+    "b": "SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals]",
+    "worst_mm": 4.9,
+    "worst_frame": 1278,
+    "frames": 612,
+    "first": 1278,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "CN708 limit controller (K2, latching) (door) [case]",
+    "b": "CN708 limit controller (K2, latching) (door) [terminals]",
+    "worst_mm": 4.9,
+    "worst_frame": 1280,
+    "frames": 611,
+    "first": 1280,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+    "b": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
+    "worst_mm": 3.6,
+    "worst_frame": 1074,
+    "frames": 714,
+    "first": 1074,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "SDR-240-24, 24 V control supply [case]",
+    "b": "SDR-240-24, 24 V control supply [label]",
+    "worst_mm": 3.4,
+    "worst_frame": 1150,
+    "frames": 676,
+    "first": 1150,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "LRS-350-24 heater supply (24 V 14.6 A) [case]",
+    "b": "LRS-350-24 heater supply (24 V 14.6 A) [terminals, fan]",
+    "worst_mm": 2.7,
+    "worst_frame": 946,
+    "frames": 778,
+    "first": 946,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "SDR-240-24, 24 V control supply [case]",
+    "b": "SDR-240-24, 24 V control supply [screws]",
+    "worst_mm": 2.2,
+    "worst_frame": 1150,
+    "frames": 676,
+    "first": 1150,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): lid hinges",
+    "worst_mm": 2.2,
+    "worst_frame": 1242,
+    "frames": 630,
+    "first": 1242,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+    "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+    "worst_mm": 1.9,
+    "worst_frame": 798,
+    "frames": 852,
+    "first": 798,
+    "last": 2656,
+    "frames_moving": 0
+   },
+   {
+    "a": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
+    "b": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
+    "worst_mm": 1.9,
+    "worst_frame": 1274,
+    "frames": 614,
+    "first": 1274,
+    "last": 2656,
+    "frames_moving": 0
+   }
+  ],
+  "allowed": [
+   {
+    "reason": "drawn overlapping in the model at rest (a joint): allowed to that depth, no deeper",
+    "pairs": [
+     "Argon supply: cylinder rack, 1-5/8 in. strut channel, chain at 2/3 height (class) / Room: floor",
+     "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: cylinder / Room: floor",
+     "Box door (the lid): window bore, camera port / Concealed hinges SCE-3918SS (2)",
+     "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports / Dump water lines",
+     "Dump water lines / Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: the 3/8 in. lines through them",
+     "Dump water lines / Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 barbs, in the dump's return line"
+    ],
+    "pair_frames": 6642,
+    "worst_mm": 20.9
+   }
+  ],
+  "seconds": 45.6
+ },
+ "ch7": {
+  "chapter": 7,
+  "frames_checked": 2649,
+  "movers": 464,
+  "threshold_mm": 1.5,
+  "opaque_min": 0.3,
+  "violations": 30,
+  "worst_mm": 53.1,
+  "pairs": [
+   {
+    "a": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: cylinder",
+    "b": "Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)",
+    "worst_mm": 53.1,
+    "worst_frame": 548,
+    "frames": 11,
+    "first": 538,
+    "last": 558,
+    "frames_moving": 11
+   },
+   {
+    "a": "Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)",
+    "b": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+    "worst_mm": 43.8,
+    "worst_frame": 554,
+    "frames": 11,
+    "first": 538,
+    "last": 558,
+    "frames_moving": 11
+   },
+   {
+    "a": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "worst_mm": 35.9,
+    "worst_frame": 752,
+    "frames": 2,
+    "first": 752,
+    "last": 754,
+    "frames_moving": 2
+   },
+   {
+    "a": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "worst_mm": 34.4,
+    "worst_frame": 4778,
+    "frames": 1,
+    "first": 4778,
+    "last": 4778,
+    "frames_moving": 1
+   },
+   {
+    "a": "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+    "b": "Gantry uprights",
+    "worst_mm": 32.8,
+    "worst_frame": 720,
+    "frames": 1,
+    "first": 720,
+    "last": 720,
+    "frames_moving": 1
+   },
+   {
+    "a": "Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)",
+    "b": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: cylinder",
+    "worst_mm": 20.9,
+    "worst_frame": 534,
+    "frames": 4,
+    "first": 534,
+    "last": 566,
+    "frames_moving": 4
+   },
+   {
+    "a": "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",
+    "b": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+    "worst_mm": 19.3,
+    "worst_frame": 678,
+    "frames": 5,
+    "first": 678,
+    "last": 686,
+    "frames_moving": 5
+   },
+   {
+    "a": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
+    "b": "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",
+    "worst_mm": 17.7,
+    "worst_frame": 302,
+    "frames": 5,
+    "first": 302,
+    "last": 310,
+    "frames_moving": 5
+   },
+   {
+    "a": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
+    "b": "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+    "worst_mm": 17.7,
+    "worst_frame": 328,
+    "frames": 5,
+    "first": 328,
+    "last": 336,
+    "frames_moving": 5
+   },
+   {
+    "a": "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "b": "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",
+    "worst_mm": 17.7,
+    "worst_frame": 652,
+    "frames": 5,
+    "first": 652,
+    "last": 660,
+    "frames_moving": 5
+   },
+   {
+    "a": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
+    "b": "Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthrough to the tee (FT-1V)",
+    "worst_mm": 17.7,
+    "worst_frame": 5168,
+    "frames": 5,
+    "first": 5160,
+    "last": 5168,
+    "frames_moving": 5
+   },
+   {
+    "a": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a",
+    "b": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: valve",
+    "worst_mm": 13.6,
+    "worst_frame": 198,
+    "frames": 1,
+    "first": 198,
+    "last": 198,
+    "frames_moving": 1
+   },
+   {
+    "a": "Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket",
+    "b": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+    "worst_mm": 13.6,
+    "worst_frame": 664,
+    "frames": 4,
+    "first": 662,
+    "last": 668,
+    "frames_moving": 4
+   },
+   {
+    "a": "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "b": "Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+    "worst_mm": 13.6,
+    "worst_frame": 664,
+    "frames": 4,
+    "first": 664,
+    "last": 670,
+    "frames_moving": 4
+   },
+   {
+    "a": "Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "b": "Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+    "worst_mm": 13.6,
+    "worst_frame": 672,
+    "frames": 3,
+    "first": 672,
+    "last": 676,
+    "frames_moving": 3
+   },
+   {
+    "a": "FT-1V bellows on the pump: KF25 centering ring: o ring",
+    "b": "FT-1V bellows on the pump: KF25 wing-nut clamp",
+    "worst_mm": 10.5,
+    "worst_frame": 4982,
+    "frames": 5,
+    "first": 4976,
+    "last": 4984,
+    "frames_moving": 5
+   },
+   {
+    "a": "FT-1V pump valve to the bellows: KF25 centering ring: o ring",
+    "b": "FT-1V pump valve to the bellows: KF25 wing-nut clamp",
+    "worst_mm": 10.5,
+    "worst_frame": 5284,
+    "frames": 4,
+    "first": 5282,
+    "last": 5288,
+    "frames_moving": 4
+   },
+   {
+    "a": "FT-1V pump valve to the bellows: KF25 centering ring: ring",
+    "b": "FT-1V pump valve to the bellows: KF25 wing-nut clamp",
+    "worst_mm": 10.5,
+    "worst_frame": 5286,
+    "frames": 3,
+    "first": 5284,
+    "last": 5288,
+    "frames_moving": 3
+   },
+   {
+    "a": "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+    "b": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "worst_mm": 10.1,
+    "worst_frame": 752,
+    "frames": 8,
+    "first": 752,
+    "last": 780,
+    "frames_moving": 8
+   },
+   {
+    "a": "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+    "b": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "worst_mm": 10.1,
+    "worst_frame": 4758,
+    "frames": 8,
+    "first": 4752,
+    "last": 4778,
+    "frames_moving": 8
+   },
+   {
+    "a": "FT-1V argon feedthrough, KF25 blank with a 1/4 in. tube welded through (class)",
+    "b": "FT-1V argon feed union inside the cube, 1/4 in. (Swagelok SS-400-6)",
+    "worst_mm": 10.1,
+    "worst_frame": 4872,
+    "frames": 5,
+    "first": 4868,
+    "last": 4876,
+    "frames_moving": 5
+   },
+   {
+    "a": "FT-1V argon feed union inside the cube, 1/4 in. (Swagelok SS-400-6)",
+    "b": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket), FT-1V",
+    "worst_mm": 10.1,
+    "worst_frame": 4884,
+    "frames": 4,
+    "first": 4880,
+    "last": 4886,
+    "frames_moving": 4
+   },
+   {
+    "a": "FT-1V bellows on the pump: KF25 centering ring: ring",
+    "b": "FT-1V bellows on the pump: KF25 wing-nut clamp",
+    "worst_mm": 10.1,
+    "worst_frame": 4982,
+    "frames": 2,
+    "first": 4980,
+    "last": 4982,
+    "frames_moving": 2
+   },
+   {
+    "a": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "b": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in",
+    "worst_mm": 9.4,
+    "worst_frame": 4784,
+    "frames": 1,
+    "first": 4784,
+    "last": 4784,
+    "frames_moving": 1
+   },
+   {
+    "a": "FT-1V pump intake adapter, 3/8 in. flare to KF25 (class)",
+    "b": "FT-1V bellows on the pump: KF25 wing-nut clamp",
+    "worst_mm": 7.9,
+    "worst_frame": 4980,
+    "frames": 5,
+    "first": 4976,
+    "last": 4984,
+    "frames_moving": 5
+   },
+   {
+    "a": "FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)",
+    "b": "FT-1V pump valve to the bellows: KF25 wing-nut clamp",
+    "worst_mm": 7.9,
+    "worst_frame": 5284,
+    "frames": 5,
+    "first": 5282,
+    "last": 5290,
+    "frames_moving": 5
+   },
+   {
+    "a": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "b": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "worst_mm": 4.7,
+    "worst_frame": 776,
+    "frames": 1,
+    "first": 776,
+    "last": 776,
+    "frames_moving": 1
+   },
+   {
+    "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "b": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+    "worst_mm": 3.9,
+    "worst_frame": 658,
+    "frames": 2,
+    "first": 658,
+    "last": 660,
+    "frames_moving": 2
+   },
+   {
+    "a": "Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)",
+    "b": "IPG labels: warnings, model, type plate",
+    "worst_mm": 2.8,
+    "worst_frame": 556,
+    "frames": 1,
+    "first": 556,
+    "last": 556,
+    "frames_moving": 1
+   },
+   {
+    "a": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+    "b": "Argon feed line, 3/8 in. x 0.035 304, gas panel to the cube, under the door's swing (FT-1V)",
+    "worst_mm": 2.3,
+    "worst_frame": 4952,
+    "frames": 2,
+    "first": 4952,
+    "last": 4954,
+    "frames_moving": 2
+   }
+  ],
+  "rigid_pairs": [
+   {
+    "a": "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): header",
+    "b": "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): valves",
+    "worst_mm": 28.1,
+    "worst_frame": 0,
+    "frames": 763,
+    "first": 0,
+    "last": 1540,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): header",
+    "b": "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): wall bracket",
+    "worst_mm": 21.8,
+    "worst_frame": 0,
+    "frames": 763,
+    "first": 0,
+    "last": 1540,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+    "b": "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+    "worst_mm": 12.0,
+    "worst_frame": 650,
+    "frames": 2,
+    "first": 650,
+    "last": 652,
+    "frames_moving": 2
+   },
+   {
+    "a": "XY2-100 plug at the head (DB-25) [plug]",
+    "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+    "worst_mm": 10.1,
+    "worst_frame": 0,
+    "frames": 395,
+    "first": 0,
+    "last": 796,
+    "frames_moving": 12
+   },
+   {
+    "a": "XY2-100 plug at the head (DB-25) [plug]",
+    "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+    "worst_mm": 10.1,
+    "worst_frame": 4692,
+    "frames": 323,
+    "first": 4692,
+    "last": 5338,
+    "frames_moving": 12
+   },
+   {
+    "a": "120 mm fan blowing on the enclosure (E7) [frame]",
+    "b": "120 mm fan blowing on the enclosure (E7) [rotor]",
+    "worst_mm": 6.8,
+    "worst_frame": 0,
+    "frames": 579,
+    "first": 0,
+    "last": 1166,
+    "frames_moving": 15
+   },
+   {
+    "a": "120 mm fan blowing on the enclosure (E7) [frame]",
+    "b": "120 mm fan blowing on the enclosure (E7) [rotor]",
+    "worst_mm": 6.8,
+    "worst_frame": 4342,
+    "frames": 497,
+    "first": 4342,
+    "last": 5338,
+    "frames_moving": 14
+   },
+   {
+    "a": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "b": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "worst_mm": 6.4,
+    "worst_frame": 0,
+    "frames": 420,
+    "first": 0,
+    "last": 846,
+    "frames_moving": 14
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube guard",
+    "worst_mm": 6.4,
+    "worst_frame": 3742,
+    "frames": 790,
+    "first": 3742,
+    "last": 5338,
+    "frames_moving": 18
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube",
+    "worst_mm": 6.4,
+    "worst_frame": 3742,
+    "frames": 790,
+    "first": 3742,
+    "last": 5338,
+    "frames_moving": 18
+   },
+   {
+    "a": "Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",
+    "b": "Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "worst_mm": 6.4,
+    "worst_frame": 4598,
+    "frames": 370,
+    "first": 4598,
+    "last": 5338,
+    "frames_moving": 16
+   },
+   {
+    "a": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: valve",
+    "b": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: handwheel",
+    "worst_mm": 5.8,
+    "worst_frame": 0,
+    "frames": 763,
+    "first": 0,
+    "last": 1540,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+    "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges",
+    "worst_mm": 5.8,
+    "worst_frame": 0,
+    "frames": 763,
+    "first": 0,
+    "last": 1540,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): gauge",
+    "worst_mm": 5.8,
+    "worst_frame": 3742,
+    "frames": 790,
+    "first": 3742,
+    "last": 5338,
+    "frames_moving": 18
+   },
+   {
+    "a": "FT-1V pump valve on the elbow: KF25 centering ring: ring",
+    "b": "FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)",
+    "worst_mm": 3.9,
+    "worst_frame": 4302,
+    "frames": 517,
+    "first": 4302,
+    "last": 5338,
+    "frames_moving": 21
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
+    "worst_mm": 3.0,
+    "worst_frame": 3742,
+    "frames": 790,
+    "first": 3742,
+    "last": 5338,
+    "frames_moving": 18
+   },
+   {
+    "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): inlet nut",
+    "worst_mm": 2.9,
+    "worst_frame": 3742,
+    "frames": 790,
+    "first": 3742,
+    "last": 5338,
+    "frames_moving": 18
+   },
+   {
+    "a": "FT-1V pump valve on the elbow: KF25 centering ring: o ring",
+    "b": "FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)",
+    "worst_mm": 2.3,
+    "worst_frame": 4302,
+    "frames": 517,
+    "first": 4302,
+    "last": 5338,
+    "frames_moving": 21
+   },
+   {
+    "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+    "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
+    "worst_mm": 1.9,
+    "worst_frame": 0,
+    "frames": 763,
+    "first": 0,
+    "last": 1540,
+    "frames_moving": 19
+   },
+   {
+    "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+    "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet",
+    "worst_mm": 1.8,
+    "worst_frame": 0,
+    "frames": 763,
+    "first": 0,
+    "last": 1540,
+    "frames_moving": 19
+   }
+  ],
+  "at_rest_overlaps": [
+   {
+    "a": "Ideal Vacuum 12 in. Cube frame P107540",
+    "b": "Cube O-rings P108428 (6, Viton)",
+    "worst_mm": 45.3,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "HRP-600-24 heater supply (24 V 27 A) [case]",
+    "b": "HRP-600-24 heater supply (24 V 27 A) [terminals, fan]",
+    "worst_mm": 21.8,
+    "worst_frame": 0,
+    "frames": 1097,
+    "first": 0,
+    "last": 2212,
+    "frames_moving": 0
+   },
+   {
+    "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+    "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips",
+    "worst_mm": 20.9,
+    "worst_frame": 0,
+    "frames": 914,
+    "first": 0,
+    "last": 1846,
+    "frames_moving": 0
+   },
+   {
+    "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+    "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips",
+    "worst_mm": 20.9,
+    "worst_frame": 2758,
+    "frames": 1282,
+    "first": 2758,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",
+    "b": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+    "worst_mm": 20.1,
+    "worst_frame": 0,
+    "frames": 1212,
+    "first": 0,
+    "last": 2442,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",
+    "b": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+    "worst_mm": 20.1,
+    "worst_frame": 3232,
+    "frames": 1045,
+    "first": 3232,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "worst_mm": 15.2,
+    "worst_frame": 0,
+    "frames": 1310,
+    "first": 0,
+    "last": 2638,
+    "frames_moving": 0
+   },
+   {
+    "a": "Zaber X-LSM150B-E03 recoater stage",
+    "b": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+    "worst_mm": 15.2,
+    "worst_frame": 0,
+    "frames": 996,
+    "first": 0,
+    "last": 2010,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+    "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float",
+    "worst_mm": 15.2,
+    "worst_frame": 0,
+    "frames": 917,
+    "first": 0,
+    "last": 1852,
+    "frames_moving": 0
+   },
+   {
+    "a": "Zaber X-LSM100B-E03 recoater stage",
+    "b": "Zaber X-LSM100B-E03 knob, M8 receptacles, terminal block, LED",
+    "worst_mm": 15.2,
+    "worst_frame": 2854,
+    "frames": 1234,
+    "first": 2854,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "worst_mm": 15.2,
+    "worst_frame": 3516,
+    "frames": 903,
+    "first": 3516,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+    "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+    "worst_mm": 13.6,
+    "worst_frame": 0,
+    "frames": 1212,
+    "first": 0,
+    "last": 2442,
+    "frames_moving": 0
+   },
+   {
+    "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+    "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+    "worst_mm": 13.6,
+    "worst_frame": 3232,
+    "frames": 1045,
+    "first": 3232,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+    "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): scale",
+    "worst_mm": 12.8,
+    "worst_frame": 0,
+    "frames": 917,
+    "first": 0,
+    "last": 1852,
+    "frames_moving": 0
+   },
+   {
+    "a": "HRP-600-24 heater supply (24 V 27 A) [terminals, fan]",
+    "b": "HRP-600-24 heater supply (24 V 27 A) [screws]",
+    "worst_mm": 12.8,
+    "worst_frame": 0,
+    "frames": 1097,
+    "first": 0,
+    "last": 2212,
+    "frames_moving": 0
+   },
+   {
+    "a": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "b": "Quarter-turn latch cams (2, under the flange)",
+    "worst_mm": 12.0,
+    "worst_frame": 0,
+    "frames": 1274,
+    "first": 0,
+    "last": 2566,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+    "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float tube",
+    "worst_mm": 11.6,
+    "worst_frame": 0,
+    "frames": 917,
+    "first": 0,
+    "last": 1852,
+    "frames_moving": 0
+   },
+   {
+    "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+    "worst_mm": 11.2,
+    "worst_frame": 0,
+    "frames": 1343,
+    "first": 0,
+    "last": 2704,
+    "frames_moving": 0
+   },
+   {
+    "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+    "worst_mm": 11.2,
+    "worst_frame": 3584,
+    "frames": 869,
+    "first": 3584,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Concealed hinges SCE-3918SS (2)",
+    "b": "Concealed hinges' L-pins (2)",
+    "worst_mm": 10.9,
+    "worst_frame": 0,
+    "frames": 1274,
+    "first": 0,
+    "last": 2566,
+    "frames_moving": 0
+   },
+   {
+    "a": "Door hinges P106868 (2), on the door's left edge",
+    "b": "Door hinge screws, 1/4-20 x 5/16 in. SHCS (8)",
+    "worst_mm": 10.5,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gas panel: inlet coupling, 1/4 FNPT, on the valve bracket (brass, class)",
+    "b": "Gas panel: inlet adapter, 1/4 MNPT x 5/8-18 inert-gas male (brass, class)",
+    "worst_mm": 10.1,
+    "worst_frame": 2760,
+    "frames": 1281,
+    "first": 2760,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Gas panel: inlet coupling, 1/4 FNPT, on the valve bracket (brass, class)",
+    "b": "Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)",
+    "worst_mm": 10.1,
+    "worst_frame": 2760,
+    "frames": 1281,
+    "first": 2760,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Concealed hinges SCE-3918SS (2)",
+    "b": "Concealed hinges' screws (4)",
+    "worst_mm": 9.4,
+    "worst_frame": 0,
+    "frames": 1274,
+    "first": 0,
+    "last": 2566,
+    "frames_moving": 0
+   },
+   {
+    "a": "Zaber X-LSM100B-E03 recoater stage",
+    "b": "X-LSM carriage",
+    "worst_mm": 9.0,
+    "worst_frame": 2854,
+    "frames": 1234,
+    "first": 2854,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+    "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+    "worst_mm": 8.6,
+    "worst_frame": 0,
+    "frames": 996,
+    "first": 0,
+    "last": 2010,
+    "frames_moving": 0
+   },
+   {
+    "a": "Zaber X-LSM100B-E03 knob, M8 receptacles, terminal block, LED",
+    "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+    "worst_mm": 8.6,
+    "worst_frame": 2854,
+    "frames": 1234,
+    "first": 2854,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Poured-in-place door gasket",
+    "b": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "worst_mm": 7.9,
+    "worst_frame": 0,
+    "frames": 1274,
+    "first": 0,
+    "last": 2566,
+    "frames_moving": 0
+   },
+   {
+    "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+    "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): hepa element",
+    "worst_mm": 7.9,
+    "worst_frame": 0,
+    "frames": 1273,
+    "first": 0,
+    "last": 2564,
+    "frames_moving": 0
+   },
+   {
+    "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+    "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): hepa element",
+    "worst_mm": 7.9,
+    "worst_frame": 3402,
+    "frames": 960,
+    "first": 3402,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Piston rod (MK-06)",
+    "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+    "worst_mm": 7.5,
+    "worst_frame": 0,
+    "frames": 1007,
+    "first": 0,
+    "last": 2032,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube left plate P108171 (pump and gauge ports), light port",
+    "b": "KF-25 bulkhead U-clamps P108102 with their #10 screws",
+    "worst_mm": 7.5,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube left plate P108171 (pump and gauge ports), light port",
+    "b": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "worst_mm": 7.5,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube right plate P108171 (argon in, exhaust, vent)",
+    "b": "KF-25 bulkhead U-clamps P108102 with their #10 screws",
+    "worst_mm": 7.5,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Heater plate \u00d839.8 x 24 (MK-04)",
+    "b": "Fibreglass rope wiper",
+    "worst_mm": 7.1,
+    "worst_frame": 2898,
+    "frames": 1212,
+    "first": 2898,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+    "b": "Door quick knobs P107936 (4)",
+    "worst_mm": 7.1,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+    "b": "Door hinge screws, 1/4-20 x 5/16 in. SHCS (8)",
+    "worst_mm": 6.8,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube left plate P108171 (pump and gauge ports), light port",
+    "b": "Door hinge screws, 1/4-20 x 5/16 in. SHCS (8)",
+    "worst_mm": 6.8,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Door quick knobs P107936 (4)",
+    "b": "Door quick-knob studs in the frame's inserts (4)",
+    "worst_mm": 5.8,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube right plate P108171 (argon in, exhaust, vent)",
+    "b": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "worst_mm": 5.1,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "b": "FT-1V argon feedthrough: KF25 centering ring: ring",
+    "worst_mm": 3.9,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "b": "FT-1V exhaust feedthrough: KF25 centering ring: ring",
+    "worst_mm": 3.9,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "b": "FT-1V pump nipple on the left plate: KF25 centering ring: ring",
+    "worst_mm": 3.9,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "b": "FT-1V gauge reducer on the left plate: KF25 centering ring: ring",
+    "worst_mm": 3.9,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "b": "FT-1V electrical feedthrough 1: KF25 centering ring: ring",
+    "worst_mm": 3.9,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "b": "FT-1V electrical feedthrough 2: KF25 centering ring: ring",
+    "worst_mm": 3.9,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "FT-1V electrical feedthrough 1: KF25 centering ring: ring",
+    "b": "FT-1V electrical feedthrough 1, 9-pin on KF25 (Accu-Glass 9C-K25): feedthrough",
+    "worst_mm": 3.9,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "FT-1V electrical feedthrough 2: KF25 centering ring: ring",
+    "b": "FT-1V electrical feedthrough 2, 9-pin on KF25 (Accu-Glass 9C-K25): feedthrough",
+    "worst_mm": 3.9,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Lead terminal block, 10-way pluggable, on the rod-end block",
+    "b": "Lead pigtail, 8 heater + 2 TC wires",
+    "worst_mm": 3.8,
+    "worst_frame": 0,
+    "frames": 1007,
+    "first": 0,
+    "last": 2032,
+    "frames_moving": 0
+   },
+   {
+    "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+    "b": "Lead pigtail, 4 heater + 2 TC wires",
+    "worst_mm": 3.8,
+    "worst_frame": 2898,
+    "frames": 1212,
+    "first": 2898,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube right plate P108171 (argon in, exhaust, vent)",
+    "b": "Cube O-rings P108428 (6, Viton)",
+    "worst_mm": 3.8,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)",
+    "b": "Cube O-rings P108428 (6, Viton)",
+    "worst_mm": 3.6,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube bottom plate P108171, bored for the rod gland (MK-14)",
+    "b": "Cube O-rings P108428 (6, Viton)",
+    "worst_mm": 3.6,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "FT-1V argon feedthrough, KF25 blank with a 1/4 in. tube welded through (class)",
+    "b": "FT-1V argon feedthrough: KF25 centering ring: ring",
+    "worst_mm": 3.4,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded through (class)",
+    "b": "FT-1V exhaust feedthrough: KF25 centering ring: ring",
+    "worst_mm": 3.4,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+    "b": "Cube O-rings P108428 (6, Viton)",
+    "worst_mm": 3.2,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube back plate P108171 (KF-25 bulkhead ports)",
+    "b": "Cube O-rings P108428 (6, Viton)",
+    "worst_mm": 3.2,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Cube left plate P108171 (pump and gauge ports), light port",
+    "b": "Cube O-rings P108428 (6, Viton)",
+    "worst_mm": 3.2,
+    "worst_frame": 3404,
+    "frames": 959,
+    "first": 3404,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "LRS-350-24 heater supply (24 V 14.6 A) [case]",
+    "b": "LRS-350-24 heater supply (24 V 14.6 A) [terminals, fan]",
+    "worst_mm": 2.7,
+    "worst_frame": 3110,
+    "frames": 1106,
+    "first": 3110,
+    "last": 5338,
+    "frames_moving": 0
+   },
+   {
+    "a": "Beam tube centre section, split, short (MK-10) (half 1)",
+    "b": "Beam tube centre section, split, short (MK-10) (half 2)",
+    "worst_mm": 2.5,
+    "worst_frame": 3300,
+    "frames": 1011,
+    "first": 3300,
+    "last": 5338,
+    "frames_moving": 0
+   }
+  ],
+  "allowed": [
+   {
+    "reason": "drawn overlapping in the model at rest (a joint): allowed to that depth, no deeper",
+    "pairs": [
+     "+-15 V plug at the head (DB-9) [plug] / +-15 V plug at the head (DB-9) [jackscrews]",
+     "120 mm fan blowing on the enclosure (E7) [frame] / 120 mm fan blowing on the enclosure (E7) [leads]",
+     "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): valves / Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+     "Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): valves / Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+     "Argon supply: cylinder rack, 1-5/8 in. strut channel, chain at 2/3 height (class) / Room: floor",
+     "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a / Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: valve"
+    ],
+    "pair_frames": 23345,
+    "worst_mm": 29.7
+   }
+  ],
+  "seconds": 112.6
+ }
+}

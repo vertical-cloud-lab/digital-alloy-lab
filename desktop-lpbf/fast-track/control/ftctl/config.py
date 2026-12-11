@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import asdict, dataclass, field, replace
+from typing import Optional, Tuple
 
 
 @dataclass
@@ -114,15 +115,23 @@ class Motion:
     return_speed: float = 104.0         # the X-LSM150B-E03's maximum (104 mm/s, as the X-LSM100B-E03)
     recoater_accel: float = 1000.0      # estimate
     settle_s: float = 0.10              # after the plate step (process/scan_program.py)
+    # The hopper's dose (#355, desktop-lpbf/powder-deposit.md section 8): the vibrator is pulsed and braked, not left
+    # on for the whole stroke. It switches on at the left park, the stage starts dose_lead_s later, and the supervisor
+    # switches it off dose_s after it switched on; the relay's NC contact then shorts the motor, which stops in 0.09 s
+    # instead of coasting 0.46 s (README §4). None keeps it on for the whole stroke, as before #363 (bench check 2).
+    dose_s: Optional[float] = 0.15      # T3, 12 V: 0.60 g a stroke, 2.0x a layer in the DEM; set per bed and per lot
+                                        # from bench check 3 (DOSE_S below for the other beds)
+    dose_lead_s: float = 0.05           # the stage starts this long after the vibrator, as in the DEM
     move_timeout_margin_s: float = 5.0  # a move that takes this much longer than planned is a fault
 
     def stage_x(self, x_machine: float) -> float:
         return x_machine + self.recoater_offset_mm
 
     def for_bed(self, bed: str) -> "Motion":
-        """The same stage with the hopper parks of a bed FT-1 carries (PARKS: 't3', 'd40', 'd25')."""
+        """The same stage with the hopper parks and the dose pulse of a bed FT-1 carries (PARKS, DOSE_S: 't3', 'd40',
+        'd25')."""
         left, right = PARKS[bed]
-        return replace(self, park_left_x=left, park_right_x=right)
+        return replace(self, park_left_x=left, park_right_x=right, dose_s=DOSE_S[bed])
 
     def x_lsm100b(self) -> "Motion":
         """FT-1V: the X-LSM100B-E03 (101.6 mm) in the 245 mm cassette, with the Ø40 bed. The CAD puts its mid-travel
@@ -137,6 +146,16 @@ class Motion:
 # plate's (T3["park"]: the outlet 8 mm left of the plate, the blade 1.5 mm into the overflow slot) and the Ø40's (CAD
 # v2), which the Ø25 sleeve shares: it sits in the Ø40 well and uses the Ø40's hopper with an insert in its outlet.
 PARKS = {"t3": (-64.0, 76.5), "d40": (-31.1, 35.5), "d25": (-31.1, 35.5)}
+
+# Vibrator on-time a spread stroke (s from switching on to the brake) for each bed, desktop-lpbf/powder-deposit.md
+# section 8 (#355's DEM, 12 V):
+# - t3: braked at 0.15 s the slit lays 10.8 mg/mm over the first 12 mm and then arches: 0.60 g, 2.0x a layer. A plate
+#   well filled with parts needs up to ~0.6 g a layer (section 6): brake at ~0.25 s (~0.85 g by the fit) for a full plate.
+# - d40, d25 (the Ø25 sleeve uses the Ø40's hopper): placeholders. Braked at 0.15 s, the Ø40's 3.0 mm slot keeps
+#   leaking at 78 mg/mm/s (6.0 g a stroke, ~90x its layer), so the pulse alone doesn't set its dose: it needs the
+#   shutter under the slot (open, README §11) or a slot near the T3's 1.5 mm. The pulse still stops the arm shaking
+#   before the cord reaches the plate. Set all three per lot from bench check 3 (powder-deposit.md section 10).
+DOSE_S = {"t3": 0.15, "d40": 0.15, "d25": 0.15}
 
 
 @dataclass
@@ -154,7 +173,10 @@ class Laser:
 
     def setpoint_pct(self, P: float) -> float:
         """Laser setpoint (% of maximum current) for P watts, interpolated in the calibration table and clamped to
-        [min_setpoint_pct, 100]. P <= 0 returns 0 (the gate is off anyway)."""
+        [min_setpoint_pct, 100]. P <= 0 returns 0 (the gate is off anyway). A power that is not a finite number is
+        an error: NaN compares False with everything, and would come out as full power."""
+        if not math.isfinite(P):
+            raise ValueError(f"laser power {P!r} W is not a finite number")
         if P <= 0:
             return 0.0
         pts = sorted(self.calibration, key=lambda t: t[1])
@@ -194,6 +216,65 @@ class Scan:
         return 2 ** 20 / (2.0 * self.focal_mm * self.field_angle_rad)
 
 
+@dataclass(frozen=True)
+class ScanField:
+    """Where the scan card may mark in one state, with one bed (#357's note for #356; #363).
+
+    Frame: the scan program's, i.e. cad/ft_model.py's machine frame at the bed's top face (mm; origin at the substrate's
+    top centre, +X recoat, +Y back), before Scan's offsets turn it into the card's field coordinates (field y =
+    machine y + 30 mm, the lens axis being 30 mm toward -Y). The offsets don't enter the check: the field limits were
+    computed in the machine frame, with the lens axis where the CAD puts it.
+
+    Two limits, both checked on every vector's ends (both shapes are convex, so a vector with both ends inside is
+    inside):
+    - optics: the largest round field, centred on the bed's field, that every aperture of the state passes (the
+      window, the cover-slide holder, the dump's aperture), over the process worker's range of pivot heights:
+      cad/ft_checks.py field_limits() on the merged model (#363). `limit` names the aperture that sets it.
+    - area: the bed itself, so a recipe for a bigger bed is refused: ("circle", d) about the field's centre, or
+      ("rect", x0, x1, y0, y1) for the T3 plate's three blanks (cad/ft_model.py field_rect). None where there is no
+      bed (S2: the beam goes into the dump).
+    """
+    state: str
+    bed: Optional[str]
+    d_mm: float
+    limit: str
+    center: Tuple[float, float] = (0.0, 0.0)
+    area: Optional[tuple] = None
+
+    def describe(self) -> str:
+        a = "" if self.area is None else (f", bed Ø{self.area[1]:g}" if self.area[0] == "circle" else
+                                          f", bed x {self.area[1]:g}..{self.area[2]:g}, y {self.area[3]:g}..{self.area[4]:g}")
+        return (f"{self.state}{'' if self.bed is None else ' ' + self.bed}: Ø{self.d_mm:g} about "
+                f"({self.center[0]:g}, {self.center[1]:g}) ({self.limit}){a}")
+
+
+# cad/ft_checks.py field_limits() on the merged model (#363), the smallest over the pivot range ("field_d_max_over_
+# pivot_range_mm"); the CAD pivot alone gives S2 62.2, FT-0 and the Ø40/Ø25 108.3, T3 125.3, FT-1V 54.6. Every one
+# passes its bed (the Ø40 needs Ø40; the T3 blanks 104 x 45 mm, Ø113.3 round their centre).
+_T3_RECT = (-52.0, 52.0, -14.0, 31.0)
+FIELDS = {
+    ("S2", None): ScanField("S2", None, 62.1, "the dump's aperture, Ø66.3 (EKSMA 990-0820)"),
+    ("FT-0", "d40"): ScanField("FT-0", "d40", 106.0, "the cover-slide holder, Ø92", area=("circle", 39.8)),
+    ("FT-1", "t3"): ScanField("FT-1", "t3", 120.3, "the cover-slide holder, Ø92",
+                              center=((_T3_RECT[0] + _T3_RECT[1]) / 2, (_T3_RECT[2] + _T3_RECT[3]) / 2),
+                              area=("rect",) + _T3_RECT),
+    ("FT-1", "d40"): ScanField("FT-1", "d40", 106.0, "the cover-slide holder, Ø92", area=("circle", 39.8)),
+    ("FT-1", "d25"): ScanField("FT-1", "d25", 106.0, "the cover-slide holder, Ø92", area=("circle", 24.8)),
+    ("FT-1V", "d40"): ScanField("FT-1V", "d40", 49.0, "the cover-slide holder, Ø44", area=("circle", 39.8)),
+}
+
+
+def scan_field(state: str, bed: Optional[str] = None) -> ScanField:
+    """The field of a state and bed. FT-0 and FT-1V always carry the Ø40 (cad/ft_model.py); FT-1's default is the Ø40,
+    as the rest of Config's defaults. S1 has no field: nothing there is meant to be marked."""
+    if bed is None and state != "S2":
+        bed = "d40"
+    try:
+        return FIELDS[(state, bed)]
+    except KeyError:
+        raise KeyError(f"no scan field for {state} with bed {bed!r}; known: {sorted(FIELDS, key=str)}") from None
+
+
 @dataclass
 class Config:
     gas: Gas = field(default_factory=Gas)
@@ -208,14 +289,26 @@ class Config:
     flow_settle_s: float = 2.0          # main flow back on this long before a scan that follows a dwell (estimate)
     camera: bool = True
     vent_after_build: bool = True
+    scan_field: ScanField = field(default_factory=lambda: scan_field("FT-1", "d40"))   # ScanField; for_bed, for_state
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), indent=1, default=str)
 
     def for_bed(self, bed: str) -> "Config":
-        """FT-1 with one of its beds ('t3', 'd40', 'd25'): the gas, the heat and the hopper's parks."""
+        """FT-1 with one of its beds ('t3', 'd40', 'd25'): the gas, the heat, the hopper's parks and dose, and the
+        scan field."""
         return replace(self, gas=self.gas.for_bed(bed), thermal=self.thermal.for_bed(bed),
-                       motion=self.motion.for_bed(bed))
+                       motion=self.motion.for_bed(bed), scan_field=scan_field("FT-1", bed))
+
+    def for_state(self, state: str, bed: Optional[str] = None) -> "Config":
+        """A state other than FT-1's default: 'FT-1' with a bed is for_bed(bed); 'FT-1V' is the X-LSM100B with the
+        Ø40 and its own field; 'FT-0' and 'S2' change only the scan field (single tracks on the Ø40, and the beam into
+        the dump)."""
+        if state == "FT-1":
+            return self.for_bed(bed or "d40")
+        if state == "FT-1V":
+            return replace(self.for_bed("d40"), motion=self.motion.x_lsm100b(), scan_field=scan_field("FT-1V", "d40"))
+        return replace(self, scan_field=scan_field(state, bed))
 
 
 def perfect_mixing_minutes(gas: Gas, target_ppm: float, flow_Lpm: float | None = None) -> float:

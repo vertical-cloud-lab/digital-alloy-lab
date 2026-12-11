@@ -99,9 +99,9 @@ SOURCES = {
         vendor="SCANLAB", pn="hurrySCAN 25 (drawn as the hurrySCAN 20/30 housing)", file="SCANLAB-hurrySCAN-EN.pdf",
         url="https://www.scanlab.de/sites/default/files/2026-11/SCANLAB-hurrySCAN-EN.pdf",
         dims="drawing p. 3: housing 206.9 x 140 x 180, entrance-face mounting (customer flange, M6 screws, Ø6 h6 "
-             "pins), objective under the housing near the entrance end, beam displacement 25.25 (20) / 35.53 (30); "
-             "measured off the bottom view: objective 57.3 from the entrance face, 55.1 / 84.9 from the sides. "
-             "Estimates: the 25 uses this housing; displacement 30.4; input 43.5 above the bottom face. 5.8 kg"),
+             "pins). SCANLAB's hurrySCAN 25 sheets (2002, 2003; Wayback Machine), read off their vector paths: "
+             "objective 57.15 from the entrance face, 79.88 / 60.12 from the sides, displacement 29.88, input axis "
+             "30.0 above the bottom face, objective plate R65 x 4.6 below it. 5.8 kg"),
     "linos_ftheta_254": dict(
         vendor="Excelitas (LINOS)", pn="F-Theta-Ronar 4401-288-000-20", file="4401-288-000-20_2021.12-V4.pdf",
         url="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1068/4401-288-000-20_2021.12-V4.pdf",
@@ -307,20 +307,22 @@ def thorlabs_mts50_z8(pos=0.0, parts=False):
 
 
 # --------------------------------------------------------------------------------------------------
-# SCANLAB hurrySCAN 25 (housing of the hurrySCAN 20/30, which the 25 most likely shares: an assumption)
+# SCANLAB hurrySCAN 25 (the 25's own drawings, 2002 and 2003; the model is vendor/laser-optics/lo_parts.py)
 # --------------------------------------------------------------------------------------------------
-# Brochure drawing (SCANLAB-hurrySCAN-EN.pdf p. 3, read 2026-11-27): housing 206.9 (along the input beam) x 140 x 180;
-# beam displacement 25.25 mm (20) and 35.53 mm (30). Measured off the drawing's bottom view (scale checked on the
-# 206.9/140 ratio, 1.475 vs 1.478): objective axis 57.3 mm from the entrance face, 55.1 and 84.9 mm from the side walls,
-# objective bore ~Ø85 (the lens's M85 x 1). Interpolated for the 25 (estimate): displacement 30.4 mm. Input axis height
-# above the bottom face (estimate): 43.5 mm = the LINOS nose (20.5) + its recommended Y-mirror distance m2 (23.0).
-HS = dict(L=206.9, W=140.0, H=180.0, obj_x=57.3, side_neg=84.9, side_pos=55.1, disp=30.4, in_z=43.5, bore=85.0,
+# Brochure drawing (SCANLAB-hurrySCAN-EN.pdf p. 3, read 2026-11-27): housing 206.9 (along the input beam) x 140 x 180.
+# #363 (wave 2): SCANLAB's own hurrySCAN 25 sheets of 2002 and 2003 (Wayback Machine; vendor/laser-optics/fetch_sources.py)
+# dimension the 25 itself, read off their vector paths: objective axis 57.15 from the entrance face and 79.88 / 60.12
+# from the side faces, beam displacement 29.88, input axis 30.0 above the bottom face (was 57.3, 84.9 / 55.1, 30.4 and
+# 43.5, measured off the 20/30 drawing or estimated); a round objective plate stands 4.6 below the bottom face
+# (vendor/laser-optics/lo_parts.py HS25). Objective bore Ø85 (the lens's M85 x 1).
+HS = dict(L=206.9, W=140.0, H=180.0, obj_x=57.15, side_neg=79.88, side_pos=60.12, disp=29.88, in_z=30.0, bore=85.0,
           mass_kg=5.8)
 
 
 def scanlab_hurryscan25():
-    """Local frame: objective axis on the z axis, the housing's bottom face on z = 0 (the lens's flange A seats here),
-    the input beam travelling +x into the entrance face at x = -57.3, at y = -30.4 (est.) and z = 43.5 (est.).
+    """Local frame: objective axis on the z axis, the housing's bottom face on z = 0, the input beam travelling +x into
+    the entrance face at x = -57.15, at y = -29.88 and z = 30.0 (SCANLAB's drawing; the old envelope, kept for the
+    drawings-only check: lo_parts.hurryscan25() is the model).
     Connectors, as in the seller's photos of this unit (by eye): POWER IN (DB-9), DIGITAL_IN (DB-25) and three push-in
     fittings (water in/out, air) on the -y side face, near the entrance end."""
     L, W, H = HS["L"], HS["W"], HS["H"]

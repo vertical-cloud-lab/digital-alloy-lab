@@ -86,7 +86,7 @@ def topviews(cases):
                      f"packing {r['packing_fraction']:.2f}", loc="left", fontsize=8, color=INK)
         ax.set_yticks([0, 0.4])
         ax.set_ylabel("y (mm)")
-    axs[-1].set_xlabel("x along the spread (mm); grey = bare substrate")
+    axs[-1].set_xlabel("x along the spread (mm); gray = bare substrate")
     cax = fig.add_axes([0.25, 0.035, 0.5, 0.012])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal")
     cb.set_label("powder top height (µm)")

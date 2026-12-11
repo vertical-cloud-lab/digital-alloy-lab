@@ -21,7 +21,7 @@ sections after it are round 2's, on the round-1 (v1) geometry, and are labelled 
 | [`optics_v2.py`](optics_v2.py) → [`out/optics_v2.json`](out/optics_v2.json) | round 3: the optics re-checked on CAD v2, reading the geometry from `cad/ft_model.py` (clearance of every part, scan angles, back-reflection chain and ray cast, irradiance, thermal lens, ghosts, sight lines) |
 | [`rtc4_list.py`](rtc4_list.py) → [`out/rtc4_layer1.txt`](out/rtc4_layer1.txt), [`out/rtc4_rung1_bare_plate.txt`](out/rtc4_rung1_bare_plate.txt), [`out/rtc4_rung2_single_tracks.txt`](out/rtc4_rung2_single_tracks.txt), [`out/rtc4.json`](out/rtc4.json) | round 3: the rungs 1–3 and the first layer as RTC4 lists, in the order `control/ftctl/hw/rtc4.py` loads them |
 | [`build_time_v2.py`](build_time_v2.py) → [`out/build_times_v2.csv`](out/build_times_v2.csv), [`out/build_time_v2.json`](out/build_time_v2.json) | round 3: build times on CAD v2 (X-LSM100B between v2's parks) with the thermal FEA's dwell |
-| [`optics_t3.py`](optics_t3.py) → [`out/ft1t3-optics.md`](out/ft1t3-optics.md), [`out/ft1t3-optics.json`](out/ft1t3-optics.json), [`out/heat_input_t3.csv`](out/heat_input_t3.csv), [`img/ft1t3-field.png`](img/ft1t3-field.png) | FT-1T3: the Ø100 window stack's openings, focus shift and ghosts, three tensile bars' build time, heat input and RTC4 lists, the 8 mm layer camera ([§FT-1T3](#ft-1t3-2026-12-09-the-100-mm-window-stack-and-three-tensile-bars)) |
+| [`optics_t3.py`](optics_t3.py) → [`out/ft1t3-optics.md`](out/ft1t3-optics.md), [`out/ft1t3-optics.json`](out/ft1t3-optics.json), [`out/heat_input_t3.csv`](out/heat_input_t3.csv), [`img/ft1t3-field.png`](img/ft1t3-field.png), [`out/build_t3_three_bars_11mm.npz`](out/build_t3_three_bars_11mm.npz) | FT-1T3: the Ø100 window stack's openings, focus shift and ghosts, three tensile bars' build time, heat input and RTC4 lists, the 8 mm layer camera ([§FT-1T3](#ft-1t3-2026-12-09-the-100-mm-window-stack-and-three-tensile-bars)) |
 
 ```bash
 python desktop-lpbf/fast-track/process/meltpool.py        # 42 s, 150 MB
@@ -329,6 +329,12 @@ Build time (h), absorptivity 0.3 / 0.45 / 0.6, spreading at 40 mm/s, 1000 mm/s²
 FT-1T3 builds three 104 × 13 mm blanks, 11 mm tall including their 3 mm bases, on the 112 × 51 mm T3 plate (PR 339),
 through a Ø100 window stack in the box. [`optics_t3.py`](optics_t3.py) reads `P['win_t3']` and `T3` from
 `cad/ft_model.py` and reuses the solvers above. The full write-up is [`out/ft1t3-optics.md`](out/ft1t3-optics.md).
+- **The build program** (2026-12-11, #363): [`out/build_t3_three_bars_11mm.npz`](out/build_t3_three_bars_11mm.npz),
+  in the coupons' format (`save_build`; `control/ftctl/scanprog.load_npz` reads it): the three blanks at the
+  nominal set, hatch 0.10 mm at 255 W and 1.25 m/s turning 67° a layer (skipping 30° either side of the gas flow),
+  each blank's contour at 150 W and 0.8 m/s, 366 layers of 30 µm, 666,456 vectors (646 kB). It is the file the
+  build-time and thermal-lens numbers were computed from (they were run on a scratch copy before), and video v2's
+  chapter 5 draws its layers. `python optics_t3.py program` writes it alone in 5 s.
 - **Field:** 0.204 / 0.240 rad on galvo 1 / 2 (limits 0.26 / 0.40). The LINOS's ±78.5 mm has 26.5 / 17.5 mm to spare.
   The blanks' front edge sits exactly at the 16 mm keep-off from the lens axis.
 - **Openings** (beam to 2w, k 0.58). As first drawn, two were too tight: the cover-slide holder's Ø88 lower lip had
@@ -337,11 +343,11 @@ through a Ø100 window stack in the box. [`optics_t3.py`](optics_t3.py) reads `P
   spigot). **Re-run on that stack, every opening has at least 2.21 mm**, the least at the flange's lower face.
   `ft_model.beam_need_r` now counts 2w through the glass: at its one pivot it reports 1.3–3.2 mm more, and
   `cad/ft_checks.py` also runs it at both pivot ends (+2.09 at the flange).
-- **Focus:** 6.1 mm of glass shifts it 1.89 mm, not 3.27. The box's lens WD becomes 298.1 mm (FFL 346.7). FT-1V keeps
-  299.5.
+- **Focus:** 6.0 mm of glass (the 1.0 mm slide, #348) shifts it 1.86 mm, not 3.27. The box's lens WD becomes 298.1 mm
+  (FFL 346.7); the CAD keeps the head where 6.1 mm put it (298.09), 0.03 mm high. FT-1V keeps 299.5.
 - **Back-reflection:** nothing from the blanks reaches the fiber core. An off-axis return is also tilted 2u against the
   fiber's mode, which §1.5 left out for the faces: 10⁻²⁴ at 16 mm.
-  - The NIR II window's 4 W ghosts a face (at 400 W) focus 7–14 mm above the lens's exit, 12–40 kW/cm² on its nose.
+  - The NIR II window's 4 W ghosts a face (at 400 W) focus 7–14 mm above the lens's exit, 12–39 kW/cm² on its nose.
   - **Use a V-coated slide.** An uncoated one costs 6.6 % of the power and focuses 13.5 W ghosts inside the beam tube.
 - **Thermal lens of the Ø100 window, scanning at 400 W:** 0.05–0.25 mm (≤ 0.07 z_R). A sooted slide is still the risk:
   2.0 mm at 2 %.

@@ -1,0 +1,29 @@
+{
+ "name": "A2_rig_tip1_cg11",
+ "mode": "calib",
+ "cg": 11.0,
+ "gamma_real": 0.0,
+ "rpm": 60,
+ "incline_deg": 22.5,
+ "dt": 1.8256230681646734e-05,
+ "wall_min": 21.612494162718455,
+ "d_parcel_mm": [
+  0.288146049246708,
+  0.40549097742243295,
+  0.5701670192190338
+ ],
+ "n_init": 18238,
+ "per_rev_mg": [
+  187.11687854706818
+ ],
+ "whole_run_mg_per_rev": 212.6014724783184,
+ "after_first_quarter_mg_per_rev": 236.16759308233455,
+ "quarter_block_se_mg_per_rev": 53.46527147828708,
+ "afterflow_mg": 99.63253926173297,
+ "cv_15deg": 0.5173791494472053,
+ "empty_15deg": 0.0,
+ "cv_45deg": 0.48742997293555923,
+ "empty_45deg": 0.0,
+ "exit_flux_peak_hz": 0.9995604333038566,
+ "auger_hz": 1.0
+}

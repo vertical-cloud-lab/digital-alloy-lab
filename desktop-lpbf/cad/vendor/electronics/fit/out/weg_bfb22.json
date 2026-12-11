@@ -1,0 +1,73 @@
+{
+ "source": "AutomationDirect STEP BFB-22.STEP (WEG BFB-22, SolidWorks 2019, 2020-08-11) and 2D drawing bfb-22.pdf; AutomationDirect 2D drawing CWBS12-33-30C03.pdf (9/23/2025); WEG CWBS catalog 50070878, p. 21",
+ "scale_pt_per_mm": 1.41715,
+ "px_per_mm": 20.0,
+ "step_bbox": [
+  45.08,
+  46.0,
+  42.08
+ ],
+ "side_fit": {
+  "as the file": {
+   "du": 109.485,
+   "dv": 39.345,
+   "iou_from_101_5": 0.9875,
+   "iou_from_98_7": 0.9874
+  },
+  "mirrored top to bottom": {
+   "du": 109.493,
+   "dv": 39.273,
+   "iou_from_101_5": 0.9786,
+   "iou_from_98_7": 0.9715
+  }
+ },
+ "side_fit_note": "the BFB-22's silhouette projected along its width against the drawing's side view, compared from x_d 101.5 (in front of the contactor's body) and from the block's dimensioned back, 98.7",
+ "seat_xd_fitted": 98.88,
+ "seat_xd_drawing": 98.7,
+ "front_plate_xd": 137.49,
+ "front_xd_drawing": 137.5,
+ "tab_front_xd": 139.19,
+ "tab": {
+  "depth": 1.7,
+  "din_x": [
+   33.8,
+   40.8
+  ],
+  "din_y": [
+   -0.69,
+   2.81
+  ]
+ },
+ "screws": {
+  "n": 8,
+  "head_dia": 5.84,
+  "top_below_plate": 6.99,
+  "vs_drawing_mm": {
+   "median": 0.019,
+   "max": 0.032
+  },
+  "pitch_along_rail": [
+   10.1
+  ],
+  "rows_apart": 25.0
+ },
+ "placement": {
+  "R": "x = cx - Z, y = cy - X, z = Y + tz (the contactor file's rotation)",
+  "cx": 22.399,
+  "cy": 1.061,
+  "cy_side_fit": 1.015,
+  "tz": 111.752,
+  "tz_side_fit": 111.985,
+  "note": "tz seats the housing's back on the contactor STEP's front face (z 101.15); the side fit puts it 0.23 further out"
+ },
+ "depths": {
+  "seat_to_plate": 38.6,
+  "seat_to_tab": 40.3,
+  "drawing_block": 38.8,
+  "weg_catalog_block": 40.5,
+  "overall_to_plate": 137.25,
+  "overall_to_tab": 138.95,
+  "overall_drawing": 137.5,
+  "overall_weg_catalog_dc": 139.2
+ }
+}

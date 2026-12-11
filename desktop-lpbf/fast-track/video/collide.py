@@ -139,16 +139,38 @@ def winding(P, V, F):
                     np.ascontiguousarray(F, np.int64))
 
 
+def closed(V, F):
+    """Every edge (vertices merged to 1 um, degenerate triangles dropped) shared by exactly two triangles: a closed
+    surface, the only kind whose winding number says inside or outside (#363: the X-VSR20A body with its travel slot
+    cut is tessellated open, and read its own platform as inside it)."""
+    if not len(F):
+        return False
+    key = np.round(np.asarray(V, float) * 1000.0).astype(np.int64)
+    _, inv = np.unique(key, axis=0, return_inverse=True)
+    Fw = inv.ravel()[np.asarray(F, np.int64)]
+    Fw = Fw[(Fw[:, 0] != Fw[:, 1]) & (Fw[:, 1] != Fw[:, 2]) & (Fw[:, 0] != Fw[:, 2])]
+    if not len(Fw):
+        return False
+    e = np.sort(np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]], axis=1)
+    _, cnt = np.unique(e, axis=0, return_counts=True)
+    return bool(np.all(cnt == 2))
+
+
 class Geom:
     """One mesh (local coordinates): its BVH, its shrunk BVH, corners and representative points, built lazily."""
-    __slots__ = ("V", "F", "lo", "hi", "_m", "_e", "_r", "_scaled", "_ve", "_er")
+    __slots__ = ("V", "F", "lo", "hi", "_m", "_e", "_r", "_scaled", "_ve", "_er", "_c")
 
     def __init__(self, V, F):
         self.V = np.asarray(V, np.float64)
         self.F = np.asarray(F, np.int32)
         self.lo, self.hi = self.V.min(0), self.V.max(0)
-        self._m = self._e = self._r = self._ve = self._er = None
+        self._m = self._e = self._r = self._ve = self._er = self._c = None
         self._scaled = {}
+
+    def closed(self):
+        if self._c is None:
+            self._c = closed(self.V, self.F)
+        return self._c
 
     def model(self):
         if self._m is None:
@@ -212,7 +234,9 @@ def _collide(oa, ob):
 def _contained(ga, ta, gb, tb):
     """A piece of a (shrunk) wholly inside b, or a piece of b inside the shrunk a (their surfaces apart). Using the shrunk
     mesh on a's side keeps two parts drawn face to face from reading as one inside the other."""
-    for P, (V, F), ty in ((ga.erep() + ta, (gb.V, gb.F), tb), (gb.rep() + tb, (ga.ve(), ga.F), ta)):
+    for P, (V, F), ty, gq in ((ga.erep() + ta, (gb.V, gb.F), tb, gb), (gb.rep() + tb, (ga.ve(), ga.F), ta, ga)):
+        if not gq.closed():
+            continue                    # an open mesh has no inside to be in: only the surface test applies to it
         lo, hi = V.min(0) + ty, V.max(0) + ty
         P = P[np.all((P >= lo) & (P <= hi), axis=1)]
         if not len(P):
@@ -224,7 +248,13 @@ def _contained(ga, ta, gb, tb):
 
 def depth(ga, ta, gb, tb, need=DEPTH_MM):
     """Translational penetration depth of mesh a (shrunk TOUCH_MM, at translation ta) into mesh b (at tb): 0 if apart,
-    <= need if a translation of `need` frees it, else the refined smallest freeing translation (DEEP past 100 mm)."""
+    <= need if a translation of `need` frees it, else the smallest freeing translation, refined along every direction that
+    frees it at the first ladder step that frees any (DEEP past 100 mm). Refining only the first four found could miss
+    the straight way out: wood screws 1 mm above their seat in the bench top read 20.9 mm deep (along a diagonal), against
+    16.1 mm seated. The shrunk mesh is a closed one where only one of the two is: an open mesh has no inside to shrink
+    towards."""
+    if not ga.closed() and gb.closed():
+        return depth(gb, tb, ga, ta, need)
     fcl = _fcl()
     oa = fcl.CollisionObject(ga.emodel(), fcl.Transform(np.eye(3), np.asarray(ta, float)))
     ob = fcl.CollisionObject(gb.model(), fcl.Transform(np.eye(3), np.asarray(tb, float)))
@@ -248,7 +278,7 @@ def depth(ga, ta, gb, tb, need=DEPTH_MM):
         for i in order:
             if not hit(np.asarray(ta) + step * _DIRS[i]):
                 free.append(i)
-                if step <= need or len(free) >= 4:
+                if step <= need:
                     break
         if free:
             if step <= need:

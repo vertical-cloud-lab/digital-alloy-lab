@@ -69,7 +69,9 @@ CHANGES = {
                "(SCANLAB's drawing), a 52 bore for the input turret, hung from the gantry cross-beam by MK-09c",
                dict(holes=10, taps=4, prog=18.0, fc=27.0, dims=(288, 130, 12.7))),
     "MK-09b": ("moved", "the collimator saddle moves to MK-22 (coaxial branch adapter); same piece, its height follows "
-               "the input axis (head_in_z 60 -> 43.5)", dict(pid="MK-22b", mk="MK-22")),
+               "the input axis (head_in_z 60 -> 43.5). Since this estimate: #348 made MK-22b the collimator adapter "
+               "on the hurrySCAN's input plate, and #363 set head_in_z to 30 (SCANLAB's drawing) and raised the head "
+               "4.6 mm (the lens seats on its objective plate)", dict(pid="MK-22b", mk="MK-22")),
     "MK-10a": ("redesigned", "the long tube becomes a centre section 60 x 54 split lengthwise into two half-shells "
                "with 2 toggle clamps, seated on the window flange and in the collar's socket", "SPLIT"),
     "MK-10b": ("redesigned", "as MK-10a, short", "SPLIT"),

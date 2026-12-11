@@ -41,7 +41,7 @@ not-done list; §0a lists what round 2's detailed design changed.
   ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). FT-1's default bed is now a 112 × 51 mm plate in a
   136 × 91 × 40 mm heated well block, on an X-LSM150B, under a Ø100 window. 86 L/min of argon crosses it from a
   120 mm slot nozzle, which needs a screen pack and a deflector pin to make an even sheet (CFD). The Ø40 stays as a
-  hand swap, and a Ø25 sleeve takes 15 g loads. **FT-1 now costs $36,500–61,000** (nearest $500), and its **first
+  hand swap, and a Ø25 sleeve takes 15 g loads. **FT-1 now costs $37,500–61,500** (nearest $500), and its **first
   bars come at 4.6–12.0 weeks**, after its first coupons on the Ø40 at 4.2–11.0. FT-1V keeps the Ø40 bed: the
   X-LSM150B doesn't fit the cube.
 
@@ -62,10 +62,10 @@ not-done list; §0a lists what round 2's detailed design changed.
     STEP showed round 1's X-LSQ075B is 285.9 mm long, too long for the deck. Since FT-1T3, FT-1's default bed is the
     112 × 51 mm three-bar plate, on the X-LSM150B.
   - **Custom parts:** 41 kinds of piece to FT-1 on CAD v2 (47 with FT-1V's), every machined one programmed in
-    FreeCAD CAM: **81–165 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
+    FreeCAD CAM: **81–164 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
     guessed 25–40) ([`fab/`](fab/)). A separate review found fixes the programs needed before they run; round 3 made them, and the review's own hours for FT-1 on v2 are 107–137 h with a machinist. No honing, no vacuum seals, no 4th axis.
-  - **Cost:** **$36,500–61,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
-    digitizer) and FT-1T3's bed, **$31,500–53,000 without the monitoring set** (nearest $500), against $70.5k–154.1k for PR 266's BOM.
+  - **Cost:** **$37,500–61,500** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
+    digitizer) and FT-1T3's bed, **$32,000–53,500 without the monitoring set** (nearest $500), against $70.5k–154.1k for PR 266's BOM.
     Round 3, before FT-1T3, had $30.6k–49.8k; its rise was the shop time on v2's pieces.
   - **Time:** first tracks at 3.2–9.0 weeks, **first coupons at 4.2–11.0 weeks** and FT-1T3's first bars at
     4.6–12.0 weeks, with the shop giving 5–8 hours a working day. The shop, not the parts, sets the date, so how the stages are bought no longer matters. At 12 shop
@@ -73,7 +73,7 @@ not-done list; §0a lists what round 2's detailed design changed.
     11 working days, every piece is ready when the build needs it: first coupons at 3.5 weeks at the expected hours,
     4.6 at the high ones** ([`fab/out/plan.md`](fab/out/plan.md)). One person gives 5.5 weeks.
 - **FT-0 is FT-1's first half:** the same optics, box and heated plate without the stages, spread by hand with a 48 mm
-  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $23,500–40,500** ($18,500–34,000
+  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $24,500–41,000** ($19,500–34,500
   without monitoring), and it is worth doing even if FT-1 follows, because it checks the used laser chain inside its
   return windows.
 - **What FT-1 gives up**, all of which can come back later:
@@ -82,7 +82,7 @@ not-done list; §0a lists what round 2's detailed design changed.
     the lid seated and the box at +5–10 mbar, leaks set a floor of a few ppm (0-D estimate). EOS M 290 work on Al
     uses a 1000 ppm threshold and small commercial machines purge to 1000–3000 ppm (PR 266 §2.3), and PR 266's own
     review found O₂ matters less than the powder's water ([`vacuum-and-purge.md`](../vacuum-and-purge.md)).
-    FT-1V, the same machine in a stock vacuum cube (with the Ø40 bed), keeps pump-purge for $43,000–65,500, with
+    FT-1V, the same machine in a stock vacuum cube (with the Ø40 bed), keeps pump-purge for $44,000–66,000, with
     first coupons at 5.2–13.9 weeks.
   - One 112 × 51 mm three-bar plate (FT-1T3), with the Ø40 and a Ø25 as hand swaps, instead of Ø25/50/75 modules;
     11 mm bars, and builds up to 15 mm on the Ø40.
@@ -148,7 +148,7 @@ under the Ø50.8 window.
 | **Recoater** | Zaber X-LSM150B-E03 (152.4 mm; 140.5 mm used, parks at x −64 and 76.5) on a 306 × 245 mm deck on the box's four studs | X-LSM100B on a 245 mm deck |
 | **Hopper** | 30 × 57 mm, ~125 cm³ for the 164 g smallest load, 57 mm cord blade | ~30 cm³, 46 mm blade |
 | **Gas** | 120 × 4 mm slot nozzle: a plenum fed at its center, 30 Ø1.5 distributor holes, a Ø4 deflector pin in the plenum on the feed's axis, and three 100 mesh 304 screens across the slot channel (the CFD's fix, MK-27e/f); 125 × 6 mm collector with a baffle, a rear manifold and two end ports. Both are 6061 on 2 mm PEEK base plates (the insulating spacers the thermal FE asks for). ½ in. branches to a tee, ¾ in. main to a new bulkhead; the feed tube and the exhaust move with the nozzle and collector; **86 L/min** | 45 × 4 mm slot, one hose, ~27 L/min |
-| **Window** | Edmund #29-606, Ø100 × 5 mm fused silica, broadband NIR II, in a Ø120 ring held by M3 flat heads at r 55; a Ø120 cover-slide holder with a Ø92 opening for a Ø101.6 × 1.1 mm slide; beam tube Ø95 × Ø88; the head 1.4 mm lower (the thinner glass shifts focus 1.89 mm) | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
+| **Window** | Edmund #29-606, Ø100 × 5 mm fused silica, broadband NIR II, in a Ø120 ring held by M3 flat heads at r 55; a Ø120 cover-slide holder with a Ø92 opening for a Ø101.6 × 1.0 mm slide; beam tube Ø95 × Ø88; the head 1.4 mm lower (the thinner glass shifts focus 1.86 mm; the head is set for 1.89) | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
 | **Camera** | 8 mm lens (MON1b): 160 × 120 mm field, 39.5 µm/px, 1.7° Scheimpflug wedge | 16 mm lens |
 | **Small loads** | a Ø25 sleeve in the Ø40 well, a Ø24.8 plate with one cartridge, and a 30 mm insert in the Ø40 hopper's outlet, for 15 g | |
 
@@ -232,7 +232,7 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   - The field fits: 26.5 / 17.5 mm to spare in the lens's flat field, 14 mm of galvo 1's angle.
   - Nothing from the blanks gets back into the fiber's core.
   - The window's NIR II coat (≤ 1 % a face) makes a 4 W ghost a face. Over 44–48 % of the blanks it focuses on
-    the lens's nose or collar at 12–40 kW/cm²: **look at the nose after the first full-power build.**
+    the lens's nose or collar at 12–39 kW/cm²: **look at the nose after the first full-power build.**
   - **Use a V-coated cover slide.** An uncoated one costs 6.2 % of the power and makes a 13.5 W ghost a face.
   - The window's thermal lens while scanning is 0.05–0.25 mm, a few percent of the Rayleigh length. A sooted slide
     (1.0–2.0 mm) is still the larger risk.
@@ -249,11 +249,15 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   - 0 clashes and 0 beam hits in all eight runs: S1, S2, FT-0, FT-1 with each of its three beds, FT-1 with the
     Thorlabs piston, and FT-1V.
   - The X-LSM150B's hopper over its whole travel and the plate over its stroke touch nothing.
-  - The door swings free to 25°, and the beam tube's half-shells slide out sideways with no contact.
+  - The door swings free to 26° (25° before #348 drew the head's real input stack: the camera met the old mirror-block
+    envelope), and the beam tube's half-shells slide out sideways with no contact.
   - Each plate-and-rod lifts 104 mm out of its bore clear. **The T3 block, with its nozzle and collector, comes out
     only with the cover-slide holder off.**
   - The worst beam margin over the blanks, counted to 2w at the far end of the pivot's range, is 2.1 mm, at the
     window flange's lower face.
+  - **The scan field the openings pass** (#348, [`cad/out/checks.md`](cad/out/checks.md)): a round field up to Ø106 on
+    the Ø40 bed (the cover-slide holder limits it), Ø49 in the cube, Ø61.7 into S2's dump; the T3 blanks pass as their
+    rectangle. The lens's own field is 157 × 157 mm, so the scan card needs a field limit; `ftctl` has none yet (#352).
   - The 306 mm deck leaves 48 mm to the box's walls along x, and the box holds 23.6 L of gas with FT-1T3's parts in.
 - **What the checks changed:**
   - The first pass found four clashes (the deck over the studs' bases, the door's latch against a Ø140 window
@@ -277,8 +281,8 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 
 | | FT-0 | FT-1 | FT-1V |
 |---|---:|---:|---:|
-| **Total** | **$23,500–40,500** | **$36,500–61,000** | **$43,000–65,500** |
-| Without the monitoring group | $18,500–34,000 | $31,500–53,000 | $38,000–57,500 |
+| **Total** | **$24,500–41,000** | **$37,500–61,500** | **$44,000–66,000** |
+| Without the monitoring group | $19,500–34,500 | $32,000–53,500 | $38,500–58,000 |
 | Round 3 (2026-11-28) | $22.7k–39.7k | $30.6k–49.8k | $42.1k–63.5k |
 
 - **FT-1T3's lines in FT-1 come to $10.4k–16.2k, some of them in place of the Ø40's:** the X-LSM150B, the Ø100 window,
@@ -318,8 +322,8 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   20 L/min). Whether a purge alone is enough is still for FT-0's O₂ log to answer.
 - **4, staffing the shop:** FT-1T3's pieces add 44–90 shop hours (139 at the high allowances), and the block's bore
   goes out for wire EDM (6–16 working days, estimated, not quoted).
-- **6, monitoring from FT-0:** the T3 plate needs the 8 mm camera lens (MON1b, $164–250); the 16 mm one stays for the
-  Ø40.
+- **6, monitoring from FT-0:** the T3 plate needs the 8 mm camera lens and a shorter post (MON1b, $170–256); the 16 mm
+  lens stays for the Ø40.
 - **8, the Ø40 plate and 15 mm builds:** FT-1T3 makes the 112 × 51 mm plate FT-1's default, with 11 mm builds. The
   Ø40 stays as a hand swap and a Ø25 sleeve is new.
 - **10, who sends the day-0 requests:** [`day0/`](day0/README.md) has new ones: a wire-EDM quote, the Harris
@@ -440,13 +444,14 @@ The parts that make the machine slow come from requirements a first machine does
 | **FT-0** | **Single-track bench**: used laser chain over a heated plate in a stainless box, hand-spread layers | **$22.7k–39.7k** ($18.0k–33.3k without monitoring) | **2.4–6.9 wk** | single layers and pads only | 100–1000 ppm (flow) | Ø40, 200 °C | the used laser's condition | **do first** |
 | **FT-1** | **Purge-box LPBF**: FT-0 plus a heated well, a piston stage and a hopper-blade stage | **$30.6k–49.8k** ($25.4k–42.2k without monitoring) | **3.2–9.0 wk** | **4.2–11.0 wk** at 5–8 shop h a day; 3.5 wk with two people full time in the shop for 11 days | 100–1000 ppm (flow) | Ø40 well, 200 °C | shop hours; approvals; hopper flow with fine Al | **recommended** |
 | FT-1V | FT-1 in a stock vacuum cube with a pump-purge kit | $42.1k–63.5k | 3.9–10.8 wk | 4.9–12.8 wk | < 100 ppm in 2–3 cycles | Ø40 well, 200 °C | stages and grease under vacuum; two POs | if O₂ below 100 ppm is required from day 1 |
-| E | Laser engraver as the base (PR 266 §1b) | $7.5k–9.5k for a 200 W MOPA engraver | – | – | – | add-on | pulsed only: Monport's GT 200W has no CW or quasi-CW mode, and its board is closed (Sterling's 2026-11-19 update) | no: with a CW laser swapped in it becomes FT-0 with marking-grade optics |
-| F | Buy a commercial desktop unit (AO Metal A30, Xact XM200C, ...) | $59k–130k (PR 266 §2.2) | vendor lead time + PO and any bid steps | – | ≤ 1000–3000 ppm typical | none listed on the desktop units | lead times not published; no heated plate | the go/no-go fallback, not a 6-week route |
+| E | Laser engraver as the base (PR 266 §1b) | $7.5k–9.5k for a 200 W MOPA engraver | – | – | – | add-on | pulsed only: Monport's GT 200W has no CW or quasi-CW mode, and its board is closed (Sterling's 2026-11-19 update) | **dropped** (PR 266's [`decisions.md`](../decisions.md) items 22 and 3, 2026-12-09): pulsed only, and the engravers' sources are PRC-made |
+| F | Buy a commercial desktop unit (AO Metal A30, Xact XM200C, ...) | $59k–130k (PR 266 §2.2) | vendor lead time + PO and any bid steps | – | ≤ 1000–3000 ppm typical | none listed on the desktop units | lead times not published; no heated plate | a cost comparison only: there is no go/no-go point and no commercial fallback; the lab builds its own machines (PR 266's [`decisions.md`](../decisions.md) item 6) |
 | G | Reduced-build-volume insert in BYU's Concept Laser M2 | an insert, ~$1k–5k (estimate) | 2–6 wk (estimate; depends on that lab) | same | the M2's | check whether the M2 has one | the lab's willingness, warranty and schedule | ask this week |
 | H | Outside builds (service bureau with a reduced build volume; the University of Utah's Aconity MIDI, ~1 kg fill) | per build | 1–3 wk per build (estimate) | same | theirs | theirs | 0.25–1 kg of powder per alloy; no in-situ data | only for one specific alloy |
 
 A's weeks are `lead-times.md`'s 10.3–11.5 weeks to an assembled machine plus 1–2 weeks of commissioning (estimate). FT-0,
-FT-1 and FT-1V come from `fast_track.py`. E, F, G and H are not costed in detail.
+FT-1 and FT-1V come from `fast_track.py`. E, F, G and H are not costed in detail. FT-1's coupons feed PR 266's open
+questions (section 4); they don't decide whether PR 266's machine is built.
 
 ## 3. FT-1 in detail
 
@@ -489,12 +494,13 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
 - **The window** (FT-1T3, from S2 on: Edmund #29-606, Ø100 × 5 mm fused silica with the broadband NIR II coating,
   $905) sits in a Ø120 ring in the lid, about 152 mm above the bed and centered 6.5 mm in front of the plate's
   center, because the head and lens sit 30 mm in front of it (back reflection, [`process/`](process/README.md)). A
-  Ø101.6 × 1.1 mm cover slide below it takes the spatter, in a holder with a Ø92 opening. At a 5 mm collimated beam
+  Ø101.6 × 1.0 mm cover slide below it takes the spatter, in a holder with a Ø92 opening. At a 5 mm collimated beam
   the beam is 3.0 mm across at the window: 5.7 kW/cm² at 400 W. The scan over the three bar blanks sweeps a 74 × 38 mm
-  patch of the window's Ø90 clear aperture (4.2 mm a side to spare); the tightest openings, at the worst pivot of the
+  patch of the window's Ø90 clear aperture (4.3 mm a side to spare); the tightest openings, at the worst pivot of the
   scan mirrors, are the window flange's Ø88 bore (2.2 mm a side), the inner clamp ring (2.8 mm) and the holder (2.9 mm)
   ([`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md)).
-  The thinner window moves the focus 1.89 mm, so the lens sits 1.4 mm lower than with round 3's window. FT-1V keeps
+  The thinner window moves the focus 1.86 mm, so the lens sits 1.4 mm lower than with round 3's window (the head is
+  set for 1.89 mm, from the 1.1 mm slide first drawn; commissioning's focus ladder takes up the 0.03 mm). FT-1V keeps
   round 3's Edmund 38-990 (Ø50.8 × 9.53 mm, 1064 nm V-coat) in the cube.
 
 ### 3.2 The laser chain, used
@@ -508,6 +514,40 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
 | LINOS F-Theta-Ronar f = 254 mm, 1064 nm | [eBay 298724791756](https://www.ebay.com/itm/298724791756) | $539.99 or Best Offer | "Free shipping and returns"; 30-day warranty | "Estimated between Mon, Nov 30 and Thu, Dec 3" |
 | Backup laser: IPG YLR-200-SM-EOS, "Refurbished by the original Manufacturer" | [eBay 257041174571](https://www.ebay.com/itm/257041174571) | $2,450.00 | "Returns accepted" | not shown |
 
+- **#348 redrew these parts from their drawings, the listings' photos and, for the beam dump, its maker's CAD
+  (2026-12-10)** and found
+  ([`cad/vendor/laser-optics/FIDELITY.md`](cad/vendor/laser-optics/FIDELITY.md)):
+  - **L1's listing has ended:** "ended by the seller on Sun, Dec 6 ... because the item is no longer available". The
+    backup, L1b (YLR-200-SM-EOS, $2,450), was still listed on 2026-12-10. Its photos show L1's 6U water-cooled chassis
+    and connector strip (not the 4RU of IPG's brochure for the standard YLR-200), made in June 2009 for 230 VAC, 10 A;
+    `P["laser"] = "L1b"` draws it in L1's place.
+  - **L1 is a 6U (266 mm), water-cooled chassis** with no fans, its water in and out on the back, so the chiller
+    (L10) is needed. Its process fiber leaves from the back through a ribbed bend restrictor and ends in IPG's own
+    collimator, so L2 (a QBH collimator) isn't needed. MK-22b, now an adapter on the scan head's input plate, holds
+    the collimator, bored to its measured diameter.
+  - **The fiber's minimum bend radius is 100 mm unstressed, 200 mm stressed** (IPG's YLR user guide, p. 92). Its route,
+    up from the laser's back, over the laser and down into the collimator, is 2.07 m with four bends at R 145, so lay
+    it without tension, and coil the rest loosely at R ≥ 150 (IPG's YLS-SM datasheet offers 5–20 m; L1's length isn't
+    stated). `ft_checks.py` checks the bends.
+  - **The bench can't stand against a wall at its left end.** The laser stands with its back near the bench's back
+    edge, so its rear block reaches 91 mm past that edge, its plugs and hoses 151 mm, the fiber's riser 172 mm and the
+    spare coil (drawn as a keep-out: 2.9 m of a 5 m fiber at R 150) 179 mm
+    ([`keepouts.md`](cad/vendor/laser-optics/out/keepouts.md)). The riser and the fiber's high run, 1.15 m above the
+    bench, hang free in the model: a post or wall hook behind the bench must hold the riser and the coil, and something
+    must hold the run's corner over the laser, so the fiber's weight doesn't hang on the collimator. Or the laser goes
+    on a cart behind the bench.
+  - **The beam dump is Standa's 10BDWC01-2, and Standa publishes its CAD.** EKSMA's 990-0820 has Standa's description
+    word for word and the same drawing, so the dump is now drawn from Standa's STEP (grade A; ours differs from it
+    only by the water passages inside, [`vendor_cad.md`](cad/vendor/laser-optics/out/vendor_cad.md)), and Standa is a
+    second source while EKSMA's is out of stock. Its water ports are M8 × 1.25, and the barbed elbows sold with an M8
+    thread are M8 × 1, so in S2 each port takes a Parker 34982-8-4 banjo for 1/4 in. hose on a 3 mm spacer and an
+    M8 × 1.25 × 20 banjo bolt (Stafford Vehicle Components M8x1.25-SBBP): 20 mm under the dump, where 28 is free. The
+    spacer is there for the hose: the axis port's barb ends inside the dump's footprint, and its Push-Lok hose (Ø12.7)
+    would sit 1.35 mm into the dump on the eye alone; with it, 2.65 mm clear. Its M6 sits on the barbs' line, not 90°
+    round.
+  - **The head's input mirror block takes the beam straight down** (L3's listing photos 06 and 08), so the
+    collimator stands vertically over the head's entrance side. SCANLAB gives the beam displacement as 29.88 mm (the
+    model had 30.4).
 - **What the sellers' own descriptions say** (read today in the listings' description frames):
   - **hurrySCAN 25:** "removed from a system that we saw working before it was decommissioned several years ago. That
     system used a 400 watt laser. We did not test this scanner separately." It comes with an objective of unknown focal
@@ -531,7 +571,9 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   3. whether the fibre ends in a collimator, and its beam diameter. IPG's standard beams are 5 mm (76 µm spot at
      f = 254 mm) and 7.5 mm (51 µm). A used IPG collimator was listed at $495 on 2026-11-20;
   4. output power against setpoint, with a calorimetric check: a 1 kW water-cooled dump (EKSMA 990-0820, $376, out of
-     stock on 2026-11-27; round 1's Thorlabs LB2 is an 80 W block), a flowmeter and two thermocouples (power = flow ×
+     stock on 2026-11-27, and Standa's 10BDWC01-2 under its maker's name, a second source; round 1's Thorlabs LB2 is
+     an 80 W block), a flowmeter (Gems FT-110 173931, #348) and two
+     type-T probes (Omega TC-T-NPT-U-72, in Parker 2203P-4 tees) (power = flow ×
      heat capacity × temperature rise). Then the spot: burn a focus ladder of
      short lines on anodised aluminium at low power, stepping the plate height, and measure the line widths. Edison
      found no published acceptance test of ex-EOS IPG lasers, and recommends exactly these checks plus a fibre
@@ -540,7 +582,17 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
      RTC4, its water-cooled aperture, and the focal length of its own objective, with the guide laser only;
   6. back reflection (round 2): with the head 30 mm in front of the plate's centre, 50 W on a bead-blasted plate while
      the supervisor watches the laser's back-reflection status bit; ask IPG, with the serial number, whether this unit
-     has back-reflection protection.
+     has back-reflection protection;
+  7. the country of manufacture on its rating label (2026-12-09: no PRC-made laser, new or used; used purchases are
+     fine, PR 266's [`decisions.md`](../decisions.md) item 3). The listing states neither the country nor which IPG
+     plant built the unit, so ask the seller for a photo of the label before paying, and read it again on arrival;
+  8. the analog power input's step response (2026-12-09, for closed-loop control): whether this unit has the input at
+     all, or takes its power only over RS-232 ([`control/`](control/README.md) §5), and how fast its output follows a
+     10–90 % step, timed with a fast photodiode into the dump (NIST measured 50–60 µs on a YLR-1000-SM; the 2007 YLR-SM
+     sheet lists the YLR-500-SM at only 0–5 kHz modulation). Without the input, the in-layer mode acts on the gate
+     instead ([`control/`](control/README.md) §12).
+- **This laser is FT-1's** (PR 266's [`decisions.md`](../decisions.md) item 2): it is tested inside its return window
+  as above, and PR 266's machine budgets a new single-mode laser later.
 - **Scan-card software** (the RTC4 DLL and correXion) comes from SCANLAB's download portal after registration. **A
   64-bit RTC4 DLL exists** (round 3): SCANLAB's own loader `RTC4expl.cpp` (2013) loads `RTC4DLLx64.DLL` on 64-bit
   Windows, and SCANLAB's download page still carries an RTC4 package (2023.11.02); see [`control/`](control/README.md)
@@ -735,13 +787,28 @@ sit on 2 mm PEEK base plates. Its 4 + 4 cartridges need a Mean Well HRP-600-24, 
   only to 10,000 ppm).
 - **Alignment and service are Class 4:** a written SOP, the guide laser for alignment, Thorlabs LG1 glasses (confirm
   their OD at 1070 nm with the LSO), and a controlled area.
-- **Aluminium powder** (PR 266 §3.7, NFPA 484):
+- **Aluminium powder** (PR 266 §3.7; NFPA 484 is now NFPA 660, 2025: Chapter 7 for the dust hazard analysis,
+  Chapter 22 for metals, 22.15 for AM):
   - a Class D extinguisher (McMaster 6435T23);
   - the box and stages bonded to ground;
   - powder loaded in a glovebox;
   - the HEPA element bagged out under argon;
   - a respirator when the lid is opened after a build;
-  - a small powder inventory.
+  - a small powder inventory; anyone storing or processing 5 lb or more notifies the local emergency response agency
+    and keeps a written emergency plan (NFPA 660 22.10.1.1);
+  - a vacuum listed for aluminum dust;
+  - fines kept under argon in small, labeled, bonded containers until passivated (PR 266's
+    [`powder-spec.md`](../powder-spec.md) §6, [`safety.md`](../safety.md) §7.4).
+- **What FT-1's powder is held to** (PR 266's [`powder-spec.md`](../powder-spec.md), 2026-12-09): 20–63 µm, at most
+  5 wt% over 63 µm by sieve and 5 vol% under 20 µm by laser diffraction, O ≤ 0.10 %; size, O and H on every atomizer
+  run before runs are blended; flow and density on every lot. A lot that fails the fines cap goes to development
+  builds. FT-1's builds are development builds, so such a lot is still usable here, but its record says so.
+  - FT-1 is the first machine to melt our powder, so its first lots set the specification's provisional numbers. The
+    lot record (powder-spec.md §8) starts with FT-1's first lot: weigh every sieve fraction of the first aluminum run,
+    which replaces the yield estimate (17 % of a run in the cut, PR 175's interval 8–30 %).
+  - The spreading numbers on 20–63 µm are in powder-spec.md §10. Our powder is expected to be coarser than the
+    distribution they assume (D10 36–45 µm), and FT-1's hopper and blade run on the same cut, so FT-1's first layers
+    are the check.
 - **Argon:** a room O₂-deficiency monitor (Macurco OX-6) and the exhaust to the building exhaust.
 - **Ask the LSO and EHS on day 0.** BYU's laser-safety pages need a BYU login; BYU's metal-AM lab already runs a Class 4
   machine on aluminium, so its SOPs and dust hazard analysis are the closest template.
@@ -755,7 +822,7 @@ keep the Ø40.
 
 | Group | FT-0 | FT-1 (FT-1T3 bed) | FT-1V |
 |---|---:|---:|---:|
-| Laser and optics (used) | $5,500–8,500 | $5,500–8,500 | $5,000–8,000 |
+| Laser and optics (used) | $6,500–9,000 | $6,500–9,000 | $5,500–8,500 |
 | Scan control and computing | $1,000–2,500 | $1,500–3,000 | $1,500–3,000 |
 | Motion | $0–0 | $6,000–6,000 | $6,000–6,000 |
 | Enclosure and chamber | $1,500–2,000 | $1,500–2,000 | $11,500–13,500 |
@@ -765,8 +832,8 @@ keep the Ø40.
 | Stock and shop time ($65/h) | $4,500–9,000 | $9,500–19,000 | $7,500–15,500 |
 | Glovebox (if the lab has none free) | $0–2,500 | $0–2,500 | $0–2,500 |
 | Monitoring (camera, lights, photodiode, AE, digitizer) | $4,500–6,500 | $5,500–8,000 | $5,000–7,500 |
-| **Total** | **$23,500–40,500** | **$36,500–61,000** | **$43,000–65,500** |
-| Total without monitoring | $18,500–34,000 | $31,500–53,000 | $38,000–57,500 |
+| **Total** | **$24,500–41,000** | **$37,500–61,500** | **$44,000–66,000** |
+| Total without monitoring | $19,500–34,500 | $32,000–53,500 | $38,500–58,000 |
 | Round 3 (2026-11-28), before FT-1T3 | $22.7k–39.7k | $30.6k–49.8k | $42.1k–63.5k |
 
 - **Purchase orders.** FT-1 needs one only if both Zaber stages go on one order ($6,029 with the X-LSM150B; FT-1V's
@@ -837,6 +904,12 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
   - order the McMaster, Digi-Key, Thorlabs and Edmund items and the box;
   - book an argon cylinder;
   - send the LSO the layout and interlock list, and send EHS the powder plan;
+  - **export control** (2026-12-09): FT-1 has a laser (ECCN 2B910.a) and an argon purge (b: an inert gas
+    atmosphere); its coaxial photodiode may count under c.3 as a "radiometer", which the office decides; with
+    closed-loop software (d) FT-1 would meet 2B910 too. Send PR 266's question 8 in
+    [`export-control-closed-loop.md`](../drafts/export-control-closed-loop.md) (and its
+    [`closed-loop.md`](../monitoring/closed-loop.md) §6) to BYU's export control office before FT-1's closed-loop
+    hardware (parts.csv MON10) is ordered. Nobody has been contacted;
   - check the room's power for the laser: it needs its own 208/240 V, 15 A two-pole circuit (rating label 200–240 V,
     10 A); if there is none, file the Physical Facilities request the same day;
   - book the shop: 81–165 hours to FT-1 on CAD v2 ([`fab/`](fab/)), so two people for the first 11 working days if
@@ -848,11 +921,45 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
   laser chain arrives. Check it with the guide laser and the RTC4 as soon as the LSO allows and the circuit is in.
 - **Weeks 2–3:** the stages arrive; assemble; purge and heat to 200 °C while logging O₂; commission the interlocks. First
   tracks on bare 6061 plate, then on powder.
+  - **The gas lines' assembly order** (#363, [`cad/vendor/gas-vacuum/`](cad/vendor/gas-vacuum/README.md#assembly-order)):
+    make up exhaust bulkhead union 1's inside nut on the bench with the right exhaust line, then fit the union from
+    inside with the bed out; make up the exhaust tee before the electrical cables are routed past it; FT-1's union 2
+    nut takes a 7/8 in. crowfoot on a 3/8 in. drive; make up the RMC-104's inlet bushing and adapter on the bench
+    before the meter goes on the panel.
 - **Weeks 3–6:** dose and spread; single-layer pads; then cubes 5–10 mm tall in AlSi10Mg first, then the alloys to
   screen.
 - **After the first coupons (FT-1T3):** the T3 bed in by hand, the 86 L/min line commissioned (the HEPA element's
   drop measured, the passive relief set), then three E8 bars a build: 4.1–6.2 h for their 11 mm with the block
   20 K under the plate, 5.5–11.0 h with both at 200 °C (the thermal FE's dwell).
+
+### 3.10a Measure on arrival (#364)
+
+The parts the CAD could only scale from photos, or whose maker publishes no drawing, are drawn to estimates. Each
+FIDELITY.md says what to measure when the part arrives; this is the one list of them, by subsystem. A measurement
+lifts the part's grade (usually C to B) once it is redrawn, so the grades in
+[`cad/out/grades.md`](cad/out/grades.md) don't count on any of these yet.
+
+- **Laser and optics** ([FIDELITY](cad/vendor/laser-optics/FIDELITY.md)):
+  - the collimator on L1's fiber: its diameter, **before MK-22b's bore is cut** to it (drawn Ø27.4 +2.1/−1.8);
+  - the beam dump's banjos (L9): the eye, the bolt's head, and the hose's outside over the barb;
+  - the laser's chassis (L1, or L1b): its rear plugs and front features, which are scaled from photos.
+- **Motion and powder** ([FIDELITY](cad/vendor/motion-powder/FIDELITY.md)): the KT-CP0013 cartridges' leads, with
+  calipers: the sleeve's and the braid's diameters and the sleeve's length (they set the 7.0 × 3.5 lead groove).
+- **Gas and vacuum** ([FIDELITY](cad/vendor/gas-vacuum/FIDELITY.md)):
+  - the Justrite 35306 stand: the panel's height and holes, the bracket's height and depth;
+  - the Harris 9103310 header and its 9103308 bracket: the valve's CGA 580 height over the pipe, the bracket's legs
+    and holes; the 25GX regulator's body;
+  - the header outlet's three Harris parts (9005708 union bushing, 1/2 NPT coupling, 9005700 valve): their lengths.
+    Then the 25GX turns 90° onto the valve's side outlet and the 7915A3 hose is laid again;
+  - the Alpha Omega PMP-24 sample pump's outline, unless AOI sends a drawing.
+- **Electronics** ([FIDELITY](../cad/vendor/electronics/FIDELITY.md)):
+  - the Dell tower: the slot plane's depth behind the panel and the system board's face;
+  - the used RTC4: its revision, and the D-subs' heights on the bracket;
+  - the Zaber PS14S-48V37 supply: the label's model code, the feet and the DC boot.
+- **Monitoring** ([FIDELITY](cad/vendor/monitoring/FIDELITY.md)):
+  - the PicoScope 4824A: the depth, the bumpers, the frames' depth, the recess, the BNC necks and the grooves;
+  - the L-com CA3A-90UB-1M cable: which way "up" is on L-com's orientation sheet, against the scope's port;
+  - one Labfacility XE-3450-001 patch thermocouple.
 
 ### 3.11 The commissioning ladder
 
@@ -1013,13 +1120,30 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
 
 ![The five states](img/cad-progression.png)
 
+**Still open after #363's merge** ([`cad/README.md`](cad/README.md#the-merged-model-363-2026-12-10-the-doser-bridge-the-dumps-glands-and-what-is-still-open)):
+
+- **The frame under MK-09's real 9.67 kg** (not the FEA's 7.14): re-run the structural FEA once #362's pivoted
+  braces are modeled. Scaling alone gives about 53 Hz against the 60 Hz minimum, an upper bound on the drop.
+- **#361's gas findings:** the box at +21.3 mbar while lasing (measure the HEPA's drop first), the gas panel's order
+  (re-plumb G-01 between the regulator and the meter) and the bulkheads' nuts (since #363 the right-wall union's
+  inside nut is made up on the bench and the back-wall union 2's takes a 7/8 in. crowfoot on a 3/8 in. drive ratchet
+  in the model; measure the real one).
+- **The Ø40 hopper's shutter** (#355, ~$20–40): needed before the Ø40 hopper builds with a pulsed dose. Not designed.
+- **The doser line** (#354, ~$1,000): drawn as FT-1's planned upgrade (`build("FT-1", bed="t3", doser=True)`); buy it
+  once a bench day proves the line tube.
+
 ## 7. Decisions for Sterling
 
 1. FT-0 then FT-1, or straight to FT-1V if below 100 ppm O₂ is required from the start?
 2. Is a purge-only O₂ of 100–1000 ppm acceptable for the first coupons? EOS M 290 work on Al uses a 1000 ppm threshold.
-3. Buy the used laser chain now? The laser, the hurrySCAN 25, the LINOS lens and the **RTC4** (not the RTC5) come to
+3. **Answered (2026-12-09): yes.** Used purchases are allowed on the funds, and the used IPG is FT-1's laser (PR 266's
+   [`decisions.md`](../decisions.md) items 2 and 3); read the country on its label before paying (§3.2, check 7). The
+   purchase's mechanics (PCard or PO, the return) are in PR 266's
+   [`purchasing-used-laser.md`](../drafts/purchasing-used-laser.md), optional. The question was: buy the used laser
+   chain now? The laser, the hurrySCAN 25, the LINOS lens and the **RTC4** (not the RTC5) come to
    about $4.1k–5.5k with freight and a collimator if needed; three of the four are returnable, and every route uses
-   them, including PR 266's. SCANLAB's RTC4 package has a 64-bit DLL (round 3); ask the seller whether the card's
+   them, including PR 266's. **L1's listing ended on 2026-12-06** (#348); the backup L1b was still listed on
+   2026-12-10. Both are water-cooled, so either needs the chiller (L10). SCANLAB's RTC4 package has a 64-bit DLL (round 3); ask the seller whether the card's
    driver package comes with it.
 4. **Staff the shop.** FT-1's parts are 81–166 shop hours on CAD v2 ([`fab/`](fab/)). Two people who program and cut
    full time for the first 11 working days keep FT-1's first coupons at 3.5 weeks (4.6 at the high hours); one person

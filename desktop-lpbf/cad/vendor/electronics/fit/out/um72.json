@@ -1,0 +1,67 @@
+{
+ "part": "eletechsup 24DIA16_R on a Phoenix UM 72 carrier",
+ "views": [
+  {
+   "view": "side element (UM 72-SEFE-R, 2959353), along the rail",
+   "frame_check": {
+    "x_left_ink_rows": 25,
+    "x_right_ink_rows": 19,
+    "row_top_ink_cols": 29,
+    "px_per_mm": 3.4785
+   },
+   "iou_above_rail": 0.9794,
+   "traced_to_ink_mm": {
+    "median": 0.141,
+    "p95": 0.666,
+    "max": 1.399,
+    "within_0_5": 0.914
+   },
+   "drawing_to_traced_mm": {
+    "median": 0.33,
+    "p95": 0.618,
+    "max": 1.242,
+    "within_0_5": 0.908
+   },
+   "drawn_px": 29475,
+   "traced_px": 29155
+  },
+  {
+   "view": "profile (UM 72-PROFIL, 2906225), section",
+   "frame_check": {
+    "x_left_ink_rows": 39,
+    "x_right_ink_rows": 20,
+    "row_top_ink_cols": 30,
+    "px_per_mm": 2.9185
+   },
+   "traced_walls_to_ink_mm": {
+    "median": 0.491,
+    "p95": 1.165,
+    "max": 1.548,
+    "within_0_5": 0.567
+   },
+   "dims": {
+    "width": 86.8,
+    "grooves_apart": 71.9,
+    "lips_apart": 68.5,
+    "groove_1_below_top": 3.7,
+    "groove_2_below_top": 12.3,
+    "floor_below_top": 15.4,
+    "top_off_panel": 37.5
+   }
+  }
+ ],
+ "uncertainty_mm": {
+  "sefe_outline": 0.5,
+  "profile_walls": 0.5,
+  "board": 0.3,
+  "blocks_dims": 0.2,
+  "blocks_places": 3.0,
+  "components": 3.0
+ },
+ "consistency": {
+  "eletechsup_size": "70*88*47 (with case)",
+  "model_length": 70.5,
+  "model_across": 89.6,
+  "model_top_above_rail": 47.6
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "part": "eletechsup 24DIA16_R on its UM 72 carrier (eletechsup's 'with Rail Box' photo)",
+ "photo": "eletechsup_photo_rail (fit/sources.py)",
+ "mask_px": 356453,
+ "camera": {
+  "model": "pinhole, principal point at the center, no distortion",
+  "focal_px": 3526.2,
+  "distance_mm": 469.9,
+  "mm_per_px_at_module": 0.1333
+ },
+ "fit": {
+  "contour_distance_px": 15.25,
+  "contour_distance_mm": 2.03,
+  "silhouette_iou": 0.8746,
+  "starts_tried": 910,
+  "starts_refined": 8,
+  "refined": [
+   {
+    "start": {
+     "azimuth": 235,
+     "elevation": 34,
+     "roll": 0,
+     "distance_mm": 500.0
+    },
+    "contour_px": 15.25
+   },
+   {
+    "start": {
+     "azimuth": 221,
+     "elevation": 28,
+     "roll": 10,
+     "distance_mm": 500.0
+    },
+    "contour_px": 15.28
+   },
+   {
+    "start": {
+     "azimuth": 235,
+     "elevation": 28,
+     "roll": 0,
+     "distance_mm": 500.0
+    },
+    "contour_px": 15.39
+   },
+   {
+    "start": {
+     "azimuth": 235,
+     "elevation": 28,
+     "roll": 5,
+     "distance_mm": 500.0
+    },
+    "contour_px": 15.56
+   },
+   {
+    "start": {
+     "azimuth": 228,
+     "elevation": 34,
+     "roll": 5,
+     "distance_mm": 500.0
+    },
+    "contour_px": 15.7
+   },
+   {
+    "start": {
+     "azimuth": 228,
+     "elevation": 28,
+     "roll": 5,
+     "distance_mm": 500.0
+    },
+    "contour_px": 15.78
+   },
+   {
+    "start": {
+     "azimuth": 228,
+     "elevation": 28,
+     "roll": 10,
+     "distance_mm": 500.0
+    },
+    "contour_px": 15.86
+   },
+   {
+    "start": {
+     "azimuth": 235,
+     "elevation": 28,
+     "roll": 0,
+     "distance_mm": 1500.0
+    },
+    "contour_px": 16.95
+   }
+  ]
+ },
+ "stretched": {
+  "scale_xyz": [
+   1.029,
+   1.006,
+   0.942
+  ],
+  "contour_distance_px": 14.41,
+  "silhouette_iou": 0.8803,
+  "note": "the model stretched along x (the rail), y and z about its center, pose re-fitted"
+ },
+ "note": "no points hand-picked; the pose from the outline alone. The residual sits at the carrier's two ends and below the front blocks; stretching the model barely reduces it, so it is not a size error."
+}

@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-09 16:42:14.664356)
+(Output Time:2026-12-11 15:11:18.189406)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -12,11 +12,11 @@ M6 T25
 G43 H25 
 M3 S8100 
 (finish operation: TC25_Job_MK_06c_B)
-(begin operation: Drill 1 x 2.50 2.5, z 6.35 to 4.41)
+(begin operation: Drill 1 x 2.50 2.5, z 6.35 to 4.043)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Drill 1 x 2.50 2.5, z 6.35 to 4.41) 
+(Drill 1 x 2.50 2.5, z 6.35 to 4.043) 
 (Begin Drilling) 
 G0 Z11.350 
 G90 
@@ -25,7 +25,7 @@ G0 X0.000 Y81.605
 G83 X0.000 Y81.605 Z4.410 F502.200 Q2.500 R8.350 
 G80 
 G0 Z11.350 
-(finish operation: Drill 1 x 2.50 2.5, z 6.35 to 4.41)
+(finish operation: Drill 1 x 2.50 2.5, z 6.35 to 4.043)
 (Coolant Off:Flood)
 M9
 (begin postamble)
