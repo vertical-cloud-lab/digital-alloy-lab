@@ -1,0 +1,6 @@
+quote,pieces,least_usd,least_usd_r500,fastest_usd,fastest_usd_r500,arrives_least,arrives_fastest,over_card_limit,source,status
+Q01-4892-9379,13,2708.95,2500,3997.86,4000,2026-12-31,2026-12-24,yes,desktop-lpbf/fast-track/fab/out/xometry-quotes.csv: rows with xometry_quote = Q01-4892-9379,quoted
+Q18-9555-8063,13,2496.67,2500,3574.39,3500,2026-12-30,2026-12-22,yes,desktop-lpbf/fast-track/fab/out/xometry-quotes.csv: rows with xometry_quote = Q18-9555-8063,quoted
+Q41-3987-0570,10,1974.29,2000,3191.22,3000,2026-12-31,2026-12-23,no,desktop-lpbf/fast-track/fab/out/xometry-quotes.csv: rows with xometry_quote = Q41-3987-0570,quoted
+Q64-1916-5987,10,3357.44,3500,4592.81,4500,2027-01-05,2026-12-28,yes,desktop-lpbf/fast-track/fab/out/xometry-quotes.csv: rows with xometry_quote = Q64-1916-5987,quoted
+Q72-4189-4101,1,219.05,under $250,821.65,1000,2026-12-30,2026-12-17,no,desktop-lpbf/fast-track/fab/out/xometry-quotes.csv: rows with xometry_quote = Q72-4189-4101,quoted

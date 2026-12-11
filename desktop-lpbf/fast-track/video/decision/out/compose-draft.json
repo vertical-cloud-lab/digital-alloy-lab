@@ -1,0 +1,22 @@
+{
+ "file": "decision-draft.mp4",
+ "frames": 846,
+ "seconds": 28.2,
+ "fps": 30,
+ "size": "960x540",
+ "segment_first_frame": {
+  "s00": 0,
+  "s10": 130,
+  "s11": 459,
+  "s90": 674
+ },
+ "chapter_first_frame": {
+  "intro": 0,
+  "machines": 130,
+  "end": 674
+ },
+ "estimated_passages": [],
+ "clips_missing": [
+  "ft1"
+ ]
+}

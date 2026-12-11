@@ -149,8 +149,11 @@ def k_image(img, spec):
     d = ImageDraw.Draw(img)
     x0, y0, x1, y1 = CONTENT
     cap = spec.get("caption")
+    chips = list(spec.get("chips", ()))
     if cap:
         y1 -= 70
+    if chips:
+        y1 -= 84
     src = Image.open(spec["path"])
     if spec.get("crop"):
         src = src.crop(tuple(spec["crop"]))
@@ -158,10 +161,14 @@ def k_image(img, spec):
                   align=spec.get("align", "center"))
     if cap:
         put(d, ((x0 + x1) // 2, y1 + 18), cap, 36, "regular", fill=T.INK2, anchor="ma")
-    y = y0 + 8
-    for c in spec.get("chips", ()):
-        b = chip(d, (x1, y), c, anchor="r")
-        y = b[3] + 12
+    if chips:                                    # a row of chips under the image, centered: never over its text
+        gap, pad = 18, 18
+        ws = [width(c, 34, "medium") + 2 * pad for c in chips]
+        x = (x0 + x1 - sum(ws) - gap * (len(chips) - 1)) // 2
+        yy = y1 + (88 if cap else 22)
+        for c, w_ in zip(chips, ws):
+            chip(d, (x, yy), c, anchor="l")
+            x += w_ + gap
     return r
 
 
@@ -229,6 +236,10 @@ def k_table(img, spec):
     if hl is not None:
         hx = x0 + lab_w + hl * cw
         d.rounded_rectangle([hx + 4, y0, hx + cw - 4, y0 + head_h + rh * len(rows) + 6], radius=16, fill=T.BLUE_LIGHT)
+    hr = spec.get("highlight_row")
+    if hr is not None and (upto is None or hr < upto):
+        ry = y0 + head_h + hr * rh
+        d.rounded_rectangle([x0 - 20, ry + 3, x1 + 20, ry + rh - 3], radius=16, fill=T.BLUE_LIGHT)
     for j, c in enumerate(cols):
         cx = x0 + lab_w + j * cw + cw // 2
         lines = c.split("\n")
@@ -242,8 +253,10 @@ def k_table(img, spec):
         if upto is not None and i >= upto:
             break
         ry = y0 + head_h + i * rh
-        d.line([x0, ry, x1, ry], fill=T.GRID, width=1)
-        put(d, (x0, ry + (rh - px) // 2 - 4), row["label"], px, "medium", fill=T.INK2)
+        if hr is None or i not in (hr, hr + 1):
+            d.line([x0, ry, x1, ry], fill=T.GRID, width=1)
+        put(d, (x0, ry + (rh - px) // 2 - 4), row["label"], px, "semibold" if i == hr else "medium",
+            fill=T.INK if i == hr else T.INK2)
         for j, cell in enumerate(row["cells"]):
             txt, mark = (cell if isinstance(cell, (tuple, list)) else (cell, None))
             cx = x0 + lab_w + j * cw + cw // 2
@@ -290,7 +303,16 @@ def k_split(img, spec):
         y += 44
 
 
-KINDS = {"hero": k_hero, "image": k_image, "images": k_images, "tiles": k_tiles, "table": k_table,
+def k_full(img, spec):
+    """A plot that already carries its own title and labels (the simulation run's 1920 x 1080 figures): shown whole,
+    under the title band, scaled to fit. Its own text must still be 24 pt or more after scaling."""
+    src = Image.open(spec["path"]).convert("RGB")
+    if spec.get("crop"):
+        src = src.crop(tuple(spec["crop"]))
+    paste_fit(img, src, (0, T.BAND + 6, T.W, T.H - 10), upscale=spec.get("upscale", 1.6))
+
+
+KINDS = {"full": k_full, "hero": k_hero, "image": k_image, "images": k_images, "tiles": k_tiles, "table": k_table,
          "chart": k_chart, "clip": k_clip, "split": k_split}
 
 

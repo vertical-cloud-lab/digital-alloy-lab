@@ -54,8 +54,9 @@ def spoken(t: str) -> str:
     t = t.replace("–", " to ").replace("—", ", ").replace("≥", "at least ").replace("≤", "at most ")
     t = t.replace("≈", "about ").replace("×", " by ").replace("°C", " degrees Celsius").replace("%", " percent")
     t = t.replace("<", "under ").replace(">", "over ").replace("+", " plus ").replace("&", " and ")
-    t = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)\s*k\b", lambda m: f"{m.group(1)} thousand dollars", t)
-    t = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)", lambda m: f"{m.group(1)} dollars", t)
+    NUM = r"(\d{1,3}(?:,\d{3})+|\d+)((?:\.\d+)?)"           # 61,000 or 2,285.82; a trailing comma is punctuation
+    t = re.sub(r"\$" + NUM + r"\s*k\b", lambda m: f"{m.group(1)}{m.group(2)} thousand dollars", t)
+    t = re.sub(r"\$" + NUM, lambda m: f"{m.group(1)}{m.group(2)} dollars", t)
     t = re.sub(r"(\d)\s*/\s*(\d)", r"\1 slash \2", t) if False else t
     for k in sorted(SAY, key=len, reverse=True):
         if k in UNIT_AFTER_NUMBER:                       # a unit: only right after a number

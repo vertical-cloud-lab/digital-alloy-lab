@@ -1,0 +1,203 @@
+"""The six configurations the video compares, each computed from data/*.csv (PR 294).
+
+B is the base. Every other configuration changes one thing, so a difference in the table has one cause:
+
+    A  as written      FT-1 (Ø40 bed, then the three-bar bed), the planned used 400 W laser, every piece machined at BYU
+    B  flat and rush   A with the flat redesign cut at OSH Cut's Priority Rush (the shop does the fits)
+    C  200 W first     B with the refurbished 200 W backup on 120 V; a 500 W laser later
+    D  300 W on 120 V  B with an air-cooled IPG YLR-300-AC (used, from abroad; new is by quote)
+    E  new 500 W       B with a new PRC-made 500 W single-mode laser (by quote)
+    F  vacuum cube     FT-1V: the Ø40 bed in the vacuum cube, with the planned laser
+
+Cost = bought parts (with the monitoring set) + made parts (stock and outside orders) + shop time at $65/h, each
+low to high as fast_track.py gives them (shop time: the low hours to the expected hours). A laser swap takes out
+parts.csv's L1 line (and the chiller L10 when the new laser is air-cooled) and puts in the other laser's price with
+freight. Dates: first coupons for an order on Mon 2026-12-14, early and late end.
+
+`python configs.py` writes out/configurations.csv and out/configurations.md (the table the report shows).
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import re
+from pathlib import Path
+
+import facts as FA
+from facts import D, F, L, M, R, num, pair, r500, usd_range
+
+HERE = Path(__file__).resolve().parent
+RATE = 65.0
+PO_WAIT_WD = (10, 14)                 # a purchase order waits 10-14 working days (data/lasers.csv: payment)
+HOLIDAYS = [dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 31), dt.date(2027, 1, 1),
+            dt.date(2027, 1, 18)]
+
+
+def holidays():
+    p = FA.FT / "flat" / "out" / "schedule_flat.json"
+    if p.exists():
+        import json
+        return [D(x) for x in json.loads(p.read_text())["holidays"]]
+    return HOLIDAYS
+
+
+def add_wd(d: dt.date, n: float) -> dt.date:
+    """The date n BYU working days after d (weekends and the schedule's holidays skipped)."""
+    hol = set(holidays())
+    k = int(round(n))
+    while k > 0:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5 and d not in hol:
+            k -= 1
+    return d
+
+
+def flat_hours_t3():
+    """Shop hours with the three-bar bed, flat and machined (low, expected, high), from made_parts.csv route b."""
+    m = re.search(r"with the T3 bed ([\d.]+) / ([\d.]+) / ([\d.]+) against ([\d.]+) / ([\d.]+) / ([\d.]+)",
+                  R["b"]["shop_hours_note"])
+    v = [float(x) for x in m.groups()]
+    return tuple(v[:3]), tuple(v[3:])
+
+
+def flat_hours_fc():
+    """Shop hours to first coupons, flat and machined (low, expected, high)."""
+    b = R["b"]
+    m = re.search(r"against ([\d.]+) / ([\d.]+) / ([\d.]+) machined", b["shop_hours_note"])
+    return ((num(b["shop_hours_low"]), num(b["shop_hours_expected"]), num(b["shop_hours_high"])),
+            tuple(float(x) for x in m.groups()))
+
+
+def laser_cost(lid):
+    """(low, high) with freight, and the chiller's (low, high) if this laser needs one."""
+    l = L[lid]
+    lo, hi = num(l.get("price_with_freight_low")), num(l.get("price_with_freight_high"))
+    ch = (num(l.get("chiller_low"), 0.0), num(l.get("chiller_high"), 0.0))
+    return (lo, hi), ch
+
+
+def build():
+    t3, v = M["FT-1T3"], M["FT-1V"]
+    bought = tuple(a + b for a, b in zip(pair(t3, "cost_bought_parts"), pair(t3, "cost_monitoring")))
+    stock = pair(t3, "cost_made_parts_stock")
+    shop_mach = pair(t3, "cost_shop_time")
+    (fl, fe, fh), _ = flat_hours_t3()
+    shop_flat = (fl * RATE, fe * RATE)
+    flat_out = num(R["b"]["price_total"])
+    (l1, l1h), (c1, c1h) = laser_cost("L1")
+    fc_flat = (D(R["b"]["first_coupons_two_people"]), D(R["b"]["first_coupons_two_people_late"]))
+    fc_mach = (D(R["a"]["first_coupons_two_people"]), D(R["a"]["first_coupons_one_person_late"]))
+    order = FA.ORDER_DAY
+    after_laser = 6                   # working days from full power into the dump to first coupons (flat schedule)
+
+    def swap(lid):
+        (a, b), (ca, cb) = laser_cost(lid)
+        if a is None:
+            return None
+        return (bought[0] - l1 - c1 + a + ca, bought[1] - l1h - c1h + b + cb)
+
+    out = []
+
+    def cfg(**k):
+        k["made"] = k.pop("made", (stock[0] + flat_out, stock[1] + flat_out))
+        k["shop"] = k.pop("shop", shop_flat)
+        if k.get("bought") is not None:
+            k["total"] = tuple(k["bought"][i] + k["made"][i] + k["shop"][i] for i in (0, 1))
+        else:
+            k["total"] = None
+            k["rest"] = tuple((bought[i] - (l1, l1h)[i]) + k["made"][i] + k["shop"][i] for i in (0, 1))
+        out.append(k)
+
+    cfg(id="A", name="As written", change="every piece machined at BYU",
+        machine="FT-1, Ø40 then three-bar bed", laser="L1", laser_s="used 400 W", power=400, route="a",
+        bought=bought, made=stock, shop=shop_mach, fc=fc_mach, fc_note="two people; one person: "
+        + FA.date_s(D(R["a"]["first_coupons_one_person"])), sets="the shop",
+        circuit="new 208/240 V", cooling="chiller", o2="100–1,000 ppm", pay="cards; PO for the stages",
+        risk="shop hours")
+    cfg(id="B", name="Flat and rush", change="flat parts cut at rush speed",
+        machine="FT-1, Ø40 then three-bar bed", laser="L1", laser_s="used 400 W", power=400, route="b",
+        bought=bought, fc=fc_flat, fc_note="two people", sets="approvals",
+        circuit="new 208/240 V", cooling="chiller", o2="100–1,000 ppm", pay="cards; PO for the stages",
+        risk="one used unit")
+    cfg(id="C", name="200 W first", change="the 200 W backup now, 500 W later",
+        machine="FT-1, Ø40 then three-bar bed", laser="L1b", laser_s="used 200 W", power=200, route="b",
+        bought=swap("L1b"), fc=fc_flat, fc_note="two people; no new circuit to wait for", sets="approvals",
+        circuit="120 V, 20 A", cooling="chiller", o2="100–1,000 ppm", pay="cards; PO for the stages",
+        risk="label unread")
+    po = (add_wd(order, PO_WAIT_WD[0]), add_wd(order, PO_WAIT_WD[1]))
+    ship = (5, 15)                    # working days of international shipping: an estimate, the listing gives none
+    d_fc = (add_wd(po[0], ship[0] + after_laser), add_wd(po[1], ship[1] + after_laser))
+    cfg(id="D", name="300 W on 120 V", change="an air-cooled 300 W laser",
+        machine="FT-1, Ø40 then three-bar bed", laser="L1v2", laser_s="used 300 W", power=300, route="b",
+        bought=swap("L1v2"), fc=d_fc, fc_est=True,
+        fc_note="used unit on a purchase order; a new one is 10–12 weeks", sets="the laser's delivery",
+        circuit="120 V, 20 A", cooling="air", o2="100–1,000 ppm", pay="PO for the laser",
+        risk="sold as is")
+    cfg(id="E", name="New 500 W", change="a new PRC-made 500 W laser",
+        machine="FT-1, Ø40 then three-bar bed", laser="L1p1", laser_s="new 500 W", power=500, route="b",
+        bought=None, fc=None, fc_est=True, fc_note="by quote: no price or lead time yet",
+        sets="the laser's quote", circuit="new 208/240 V", cooling="chiller", o2="100–1,000 ppm",
+        pay="PO for the laser", risk="no price yet")
+    vb = tuple(a + b for a, b in zip(pair(v, "cost_bought_parts"), pair(v, "cost_monitoring")))
+    fcv = F("ft1v.orders")
+    cfg(id="F", name="Vacuum cube", change="FT-1V instead of FT-1",
+        machine="FT-1V, Ø40 bed in the cube", laser="L1", laser_s="used 400 W", power=400, route="a",
+        bought=vb, made=pair(v, "cost_made_parts_stock"), shop=pair(v, "cost_shop_time"), fc=fcv,
+        fc_note="as scheduled with machined parts", sets="the cube's parts and pump-down",
+        circuit="new 208/240 V", cooling="chiller", o2="under 100 ppm", pay="POs: stages and cube",
+        risk="cost and weeks")
+    for c in out:
+        c["bed"] = "5 cubes" if c["id"] == "F" else "5 cubes, then 3 bars"
+        c["spot"] = num(L[c["laser"]].get("spot_um_f254"))
+    return out
+
+
+def cost_text(c):
+    if c["total"] is None:
+        return usd_range(*c["rest"]) + " + laser"
+    return usd_range(*c["total"])
+
+
+def fc_text(c):
+    if c["fc"] is None:
+        return "by quote"
+    a, b = c["fc"]
+    return f"{FA.date_s(a)} to {FA.date_s(b)}"
+
+
+def table_rows(cs=None):
+    cs = cs or build()
+    rows = []
+    for c in cs:
+        rows.append({
+            "Configuration": f"{c['id']}  {c['name']}", "Machine": c["machine"], "Laser": c["laser_s"],
+            "Spot (µm)": f"{c['spot']:.0f}" if c["spot"] else "not stated",
+            "Made parts": {"a": "machined at BYU", "b": "flat, OSH Cut rush"}[c["route"]],
+            "Bought parts": usd_range(*c["bought"]) if c["bought"] else "by quote",
+            "Made parts and stock": usd_range(*c["made"]), "Shop time at $65/h": usd_range(*c["shop"]),
+            "Total": cost_text(c), "First coupons (early to late)": fc_text(c), "What sets the date": c["sets"],
+            "Circuit in CB 154": c["circuit"], "Cooling": c["cooling"], "Oxygen": c["o2"],
+            "One build makes": c["bed"], "Main risk": c["risk"],
+        })
+    return rows
+
+
+def write():
+    rows = table_rows()
+    out = HERE / "out"
+    out.mkdir(exist_ok=True)
+    with open(out / "configurations.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    cols = list(rows[0])
+    md = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    md += ["| " + " | ".join(str(r[c]) for c in cols) + " |" for r in rows]
+    (out / "configurations.md").write_text("\n".join(md) + "\n")
+    return rows
+
+
+if __name__ == "__main__":
+    for r in write():
+        print(r["Configuration"], "|", r["Total"], "|", r["First coupons (early to late)"], "|", r["Bought parts"],
+              "|", r["Made parts and stock"], "|", r["Shop time at $65/h"])

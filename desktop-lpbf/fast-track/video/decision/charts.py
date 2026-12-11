@@ -59,7 +59,8 @@ def _rbar(ax, y, x0, x1, color, h=0.34, px=30):
     r = (px / 2) * (xr[1] - xr[0]) / (ax.get_position().width * T.PIC_W)
     a_, b_ = x0 + r, x1 - r
     if b_ <= a_:
-        a_ = b_ = (x0 + x1) / 2
+        ax.plot([(x0 + x1) / 2], [y], marker="o", ms=px * 72 / 100, color=color, mew=0, zorder=2)
+        return
     ax.plot([a_, b_], [y, y], color=color, lw=px * 72 / 100, solid_capstyle="round", zorder=2)
 
 
@@ -90,7 +91,7 @@ def range_bars(rows, xlabel="", xlim=None, fmt="${:,.0f}", ticks=None, tick_labe
     """
     n = len(rows)
     fig = _fig()
-    ax = _rows_axes(fig, n, left=left)
+    ax = _rows_axes(fig, n, left=left, bottom=0.22 if (note and xlabel) else 0.16)
     lo = min(r["low"] for r in rows)
     hi = max(r["high"] for r in rows)
     if xlim is None:
@@ -128,7 +129,7 @@ def bars(rows, xlabel="", fmt="{:,.0f}", xlim=None, marks=(), left=0.30, note=No
     """Horizontal bars from zero, one hue; the emphasized row in the accent, the rest gray; the value at the tip."""
     n = len(rows)
     fig = _fig()
-    ax = _rows_axes(fig, n, left=left)
+    ax = _rows_axes(fig, n, left=left, bottom=0.22 if (note and xlabel) else 0.16)
     hi = max(r["value"] for r in rows)
     ax.set_xlim(*(xlim or (0, hi * 1.28)))
     gap = (ax.get_xlim()[1]) * 0.012
@@ -166,7 +167,6 @@ def gantt(tasks, ticks, tick_labels, xlim, marks=(), left=0.33, legend=("on the 
     if shade:
         for x0, x1, text in shade:
             ax.axvspan(x0, x1, color=T.WASH, zorder=0)
-            ax.text((x0 + x1) / 2, n - 0.55, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK2)
     for i, t in enumerate(tasks):
         color = T.ACCENT if t.get("critical") else T.MUTED
         if t.get("late_end") and t["late_end"] > t["end"]:
@@ -193,10 +193,15 @@ def gantt(tasks, ticks, tick_labels, xlim, marks=(), left=0.33, legend=("on the 
         ax.text(x, -0.75, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK, fontweight="semibold")
     if legend:
         import matplotlib.lines as mlines
+        import matplotlib.patches as mpatches
         h = [mlines.Line2D([], [], color=T.ACCENT, lw=14, solid_capstyle="round", label=legend[0]),
              mlines.Line2D([], [], color=T.MUTED, lw=14, solid_capstyle="round", label=legend[1])]
-        fig.legend(handles=h, loc="upper left", bbox_to_anchor=(LEFT - 0.005, 1.0), ncol=2, fontsize=FS,
-                   handlelength=1.2, columnspacing=2.0)
+        if len(legend) > 2:
+            h.append(mlines.Line2D([], [], color=T.MUTED, lw=3, solid_capstyle="round", label=legend[2]))
+        if shade:
+            h.append(mpatches.Patch(facecolor=T.WASH, edgecolor=T.AXIS, label=shade[0][2]))
+        fig.legend(handles=h, loc="upper left", bbox_to_anchor=(LEFT - 0.005, 1.0), ncol=len(h), fontsize=FS,
+                   handlelength=1.2, columnspacing=1.8)
     if note:
         fig.text(LEFT, 0.025, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
     return _png(fig)
@@ -238,6 +243,56 @@ def window(curves, xlabel, ylabel, xlim, ylim, bands=(), vlines=(), points=(), n
     ax.set_ylabel(_t(ylabel), labelpad=14)
     if note:
         fig.text(0.11, 0.02, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
+    return _png(fig)
+
+
+def stacked_bars(rows, series, xlim=None, ticks=None, tick_labels=None, left=0.27, note=None, colors=None,
+                 xlabel=""):
+    """Horizontal bars split into two to four kinds (categorical slots in fixed order, a 2 px surface gap between
+    segments, a legend), each followed by a thin gray extension to a high estimate and the total written at its end.
+
+    rows: dicts with label, parts (one value per series: the low estimate), high (the high total), text, emph.
+    """
+    import matplotlib.patches as mpatches
+    colors = colors or [T.BLUE, T.ORANGE, T.AQUA, T.YELLOW]
+    n = len(rows)
+    fig = _fig()
+    ax = _rows_axes(fig, n, left=left, top=0.86, bottom=0.15, pitch=118)
+    hi = max(r.get("high") or sum(r["parts"]) for r in rows)
+    xlim = xlim or (0, hi * 1.45)
+    ax.set_xlim(*xlim)
+    px = 34
+    yr = ax.get_ylim()
+    h = px * abs(yr[1] - yr[0]) / (ax.get_position().height * T.PIC_H)
+    gap = 2 * (xlim[1] - xlim[0]) / (ax.get_position().width * T.PIC_W)        # 2 px in data units
+    for i, r in enumerate(rows):
+        x = 0.0
+        for j, v in enumerate(r["parts"]):
+            w = max(v - gap, 0)
+            ax.barh(i, w, left=x, height=h, color=colors[j], lw=0, zorder=2)
+            x += v
+        total = x
+        if r.get("high") and r["high"] > total:
+            ax.plot([total + gap, r["high"]], [i, i], color=T.MUTED, lw=6, solid_capstyle="round", zorder=1)
+        end = max(total, r.get("high") or 0)
+        ax.text(end + (xlim[1] - xlim[0]) * 0.012, i, _t(r["text"]), va="center", ha="left", fontsize=FS, color=T.INK,
+                fontweight="semibold" if r.get("emph") else "regular")
+    ax.set_yticks(range(n))
+    ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=FS_BIG, color=T.INK)
+    for i, r in enumerate(rows):
+        if r.get("emph"):
+            ax.get_yticklabels()[i].set_fontweight("semibold")
+    if ticks is not None:
+        ax.set_xticks(ticks)
+        if tick_labels is not None:
+            ax.set_xticklabels([_t(x) for x in tick_labels])
+    ax.set_xlabel(_t(xlabel), labelpad=12)
+    hnd = [mpatches.Patch(color=colors[j], label=s) for j, s in enumerate(series)]
+    hnd.append(mpatches.Patch(color=T.MUTED, label="up to the high estimate"))
+    fig.legend(handles=hnd, loc="upper left", bbox_to_anchor=(LEFT - 0.005, 1.0), ncol=len(hnd), fontsize=FS,
+               handlelength=1.0, handleheight=0.8, columnspacing=1.6)
+    if note:
+        fig.text(LEFT, 0.025, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
     return _png(fig)
 
 
