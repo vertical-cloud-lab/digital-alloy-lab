@@ -6,13 +6,13 @@ Collected by [`../ft_grades.py`](../ft_grades.py) (`python desktop-lpbf/fast-tra
 
 | Subsystem | A | B | C | D | M | rows |
 |---|---|---|---|---|---|---|
-| laser-optics (#357) | 1 | 11 | 6 | 0 | 0 | 18 |
+| laser-optics (#357) | 1 | 12 | 6 | 0 | 0 | 19 |
 | motion-powder (#359) | 4 | 20 | 1 | 0 | 16 | 41 |
 | enclosure-frame (#362) | 15 | 11 | 1 | 0 | 0 | 27 |
 | gas-vacuum (#361) | 14 | 21 | 4 | 2 | 0 | 41 |
 | electronics (#356) | 1 | 42 | 3 | 0 | 0 | 46 |
 | monitoring (#360) | 22 | 16 | 1 | 0 | 0 | 39 |
-| **all** | 57 | 121 | **16** | **2** | 16 | 212 |
+| **all** | 57 | 122 | **16** | **2** | 16 | 213 |
 
 ## The C and D rows
 
@@ -24,8 +24,8 @@ Collected by [`../ft_grades.py`](../ft_grades.py) (`python desktop-lpbf/fast-tra
 | laser-optics (#357) | IPG YLR-200-SM-EOS chassis, the backup (L1b) | B overall, C details | ylr_sm_6u("L1b"); P["laser"] = "L1b" in ft_model.py As L1 for the 6U cabinet. IPG's YLR-SM brochure gives the standard YLR-200 as 4RU, 40 kg, air or water cooled. Photos of this unit: eBay 257041174571, 10 photos, read 2026-12-10 (listed at $2,450) Scaled ... | the maker drawing or CAD, or measuring it on arrival |
 | laser-optics (#357) | Process fiber (L1, L1b) | B bend radius, C cable | filleted_path(), routed in ft_model.py IPG YLR-Series user guide P21-010078, p. 92: minimum bend radius 100 mm unstressed, 200 mm stressed (third-party copy, read 2026-12-10). Fiber lengths offered: 5, 10, 15, 20 m (YLS-SM datasheet) Cable Ø5.7 ±0.5, measured ... | the maker drawing or CAD, or measuring it on arrival |
 | laser-optics (#357) | Collimator affixed to the fiber (L1) | C | ipg_collimator() User guide P21-010078, Figure 8, "Fiber End with Collimator" (shape only, no dimensions); L1 photo VysAAeSwqxRq7o61 Ø27.4 +2.1/−1.8, measured (#363). The front photo was calibrated from its three vanishing points (f 787 px) and posed on the ... | Measure on arrival: MK-22b's bore is cut to the measured diameter. |
-| laser-optics (#357) | hurrySCAN connectors, push-ins, labels (L3) | B layout, C places | hurryscan25() Brochure drawing p. 3 (connectors on the entrance face, W/W/A ports opposite the objective); pin-out PDF; photos of this unit (SN 28805): eBay 358291508540, 9 photos, read 2026-12-10 Photo 08 (vZwAAeSwPTBqotiu), scaled from the DB-25's 53.04 mm ... | the maker drawing or CAD, or measuring it on arrival |
-| laser-optics (#357) | hurrySCAN input stack: base plate, focusing turret, 45° mirror block, kinematic mirror mount, input plate (L3) | C | input_stack() Photos 04, 06, 08 of eBay 358291508540 (gycAAeSwjEBqotiu, i6EAAeSwpRJqotiu, vZwAAeSwPTBqotiu), read 2026-12-10 Scaled from the housing's 140 and 180 mm faces and the DB-25's 53.04 flange. The turret is Ø50, with a brass focus ring Ø56 and a ... | the maker drawing or CAD, or measuring it on arrival |
+| laser-optics (#357) | hurrySCAN labels: type plate, SCANcheck sticker, socket names (L3) | C | hurryscan25()["labels"] Photos 06 and 08 of SN 28805 (eBay 358291508540, i6EAAeSwpRJqotiu, vZwAAeSwPTBqotiu), read 2026-12-10, each camera calibrated on the drawn housing (06: f 2772 ± 225 px, 2.29 px RMS; 08: f 2661 ± 144 px, 1.27 px RMS) Stays C: no drawing ... | the maker drawing or CAD, or measuring it on arrival |
+| laser-optics (#357) | hurrySCAN input stack: base plate, focusing turret and its lens cell, 45° mirror block and mirror, kinematic mirror mount, input plate and ... | B interfaces, C bodies (fitted, ±0.7 to ±2.8 mm) | input_stack() Photos 04, 06, 08 of eBay 358291508540 (gycAAeSwjEBqotiu, i6EAAeSwpRJqotiu, vZwAAeSwPTBqotiu), read 2026-12-10; the 2002 and 2003 sheets for the face it bolts to Its bodies stay C: no drawing of this stack is public. SCANLAB's sheets stop at the ... | the maker drawing or CAD, or measuring it on arrival |
 | motion-powder (#359) | KT-CP0013 leads: a Ø3.08 sleeve over the first 41 mm, the Ø1.86 braided lead after it, 215 mm | B (length), C (diameters, sleeve length) | all with a bed Length: LulzBot's listing. The rest scaled off the listing's second photo from the body's Ø6 by fit_leads.py (photo fetched, not committed): 9.60 ± 0.24 px/mm; sleeve Ø3.08 and Ø3.13 ± 0.17 (the two leads), braid Ø1.86 and Ø1.88 ± 0.10, sleeve ... | the maker drawing or CAD, or measuring it on arrival |
 | enclosure-frame (#362) | Front knee braces: 80/20 30-2565 45° supports (×2), 160 mm on the long edge, mitred both ends; an M8 × 16 SHCS and an 8.51 mm washer in a ... | B for the outline and hardware, C for the counterbores (our estimate: the seat 8 mm off the face, Ø17) | 80/20's page ($27.23 with the screws, washers and two 13025s) | the maker drawing or CAD, or measuring it on arrival |
 | gas-vacuum (#361) | Justrite: 35306 gas-cylinder process stand, 2 cylinders, 11-gauge steel, panel on top (cylinder_rack) | B (envelope: the maker's table) / C (members: scaled photo) | beside the bench (FT-0, FT-1V one cylinder; FT-1 two) link (2026-12-11) Justrite gas-cylinder brochure p. 15 table and the product page: 72 x 28 x 10.5 in. (1829 x 705 x 267; the page gives 27.75 in. wide), welded 11-gauge (3.04) steel, powder-coated; ... | To lift them to B: measure the stand on arrival (the panel's height and holes, the bracket's height and depth). |
