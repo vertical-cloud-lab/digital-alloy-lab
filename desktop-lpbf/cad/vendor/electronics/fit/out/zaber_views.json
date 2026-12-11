@@ -1,0 +1,96 @@
+{
+ "source": "Wall Industries DTEA1170 mechanical drawing (2015-10-07), 917 x 593 px",
+ "px_per_mm": 1.637,
+ "model": "supplies.desktop_brick('ps14s'): body, feet, label and LED (no cords, plug, boot or pins)",
+ "views": {
+  "top": {
+   "iou": 0.9956,
+   "other_flip_iou": 0.9956,
+   "outline_mm": {
+    "median": 0.0,
+    "p95": 0.61,
+    "max": 1.22
+   },
+   "drawing_extent_mm": [
+    180.2,
+    66.0
+   ],
+   "model_extent_mm": [
+    179.6,
+    66.0
+   ],
+   "flipped": false,
+   "shift_px": [
+    -1,
+    -1
+   ]
+  },
+  "c14_end": {
+   "iou": 0.9849,
+   "other_flip_iou": 0.9607,
+   "outline_mm": {
+    "median": 0.0,
+    "p95": 0.61,
+    "max": 1.22
+   },
+   "drawing_extent_mm": [
+    66.0,
+    42.2
+   ],
+   "model_extent_mm": [
+    66.0,
+    42.2
+   ],
+   "flipped": false,
+   "shift_px": [
+    2,
+    1
+   ]
+  },
+  "side": {
+   "iou": 0.9792,
+   "other_flip_iou": 0.9639,
+   "outline_mm": {
+    "median": 0.61,
+    "p95": 0.61,
+    "max": 1.83
+   },
+   "drawing_extent_mm": [
+    182.0,
+    42.2
+   ],
+   "model_extent_mm": [
+    179.6,
+    42.2
+   ],
+   "flipped": false,
+   "shift_px": [
+    1,
+    1
+   ]
+  },
+  "bottom": {
+   "iou": 0.9946,
+   "other_flip_iou": 0.9946,
+   "outline_mm": {
+    "median": 0.0,
+    "p95": 0.61,
+    "max": 1.93
+   },
+   "drawing_extent_mm": [
+    180.2,
+    66.0
+   ],
+   "model_extent_mm": [
+    179.6,
+    66.0
+   ],
+   "flipped": false,
+   "shift_px": [
+    0,
+    0
+   ]
+  }
+ },
+ "note": "the drawing was the model's source, so this tests the transcription at about 0.6 mm a pixel; a crop's cut through the cords' exits and the 0.6 mm pixels bound the IoU"
+}
