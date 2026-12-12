@@ -1833,6 +1833,7 @@ def write_md():
         L += md_screen(data)
     if "fea" in data:
         L += md_fea(data)
+        L += md_pr266()
     MD.write_text("\n".join(L) + "\n")
     print(f"wrote {MD}")
 
@@ -2281,6 +2282,28 @@ def md_fea(data):
               "The cabinet's own mesh (8 mm panel, 20 mm body) is coarse at the studs and bolts: its peaks there are "
               "for comparing runs, and the verdicts that rest on them (the crate's cushion) carry SF 1.55 or more.", ""]
     return L
+
+
+def md_pr266():
+    """What section 4 says about the full machine's boxes (PR 266), which share these parts (no new FEA)."""
+    return ["## 5. The full machine's boxes (PR 266): what carries over", "",
+            "PR 266's power box PB1 (a 16 x 12 x 6 in steel NEMA 12 box on the tray, beside the rack; its `electrical.md` "
+            "section 1) holds several of these parts on DIN rails on a vertical back panel: the SDR-240-24 and SDR-240-48, "
+            "K1 and K2 (WEG CWBS12, as here), KM0-KM2 (WEG CWB9), the LRS-350-24 and the SSR. Its inside isn't drawn yet, "
+            "so this is a transfer of section 4's local models, not an FEA of PB1. The transfer holds for the same part on "
+            "the same rail and screws, if the machine ships in a crate cushioned like the cabinet's (the parts here saw "
+            "3.2-3.7 g in that crate):", "",
+            "- **SDR-240-24 and SDR-240-48** (Mean Well's one SDR-240 sheet gives both 1.03 kg): on TS35 x 7.5 screwed every "
+            "100 mm (or 50 mm), the rail yields at its screws as rail A's did here (SF 0.73, 0.85). TS35 x 15 fixes it "
+            "(SF 2.23), but in a 6 in deep box it stands the supply about 135 mm off the back panel: check the door "
+            "clears it before choosing it.",
+            "- **K1, K2**: screw their rail every 50 mm (SF 1.67, 72 Hz). **KM0-KM2** share K1's 45 mm frame; K1's "
+            "result covers them if WEG gives them no more than K1's 0.545 kg.",
+            "- **LRS-350-24**: don't hang it by one side's row of 2 M4. Screw it flat to the panel by its 4 bottom M4 "
+            "(30 mm out from the panel, which a 6 in box suits), or use this report's shelf.",
+            "- **The 4U drawer's** rails lie flat on its floor, so its parts stand on their clips: 1 g loads them along "
+            "the clip, not as a moment. Transport is another matter: a horizontal shock does load them as moments, and "
+            "that needs the drawer's own model (not done here).", ""]
 
 
 def load():
