@@ -1,0 +1,5 @@
+config,heater_supply,branch_peak_A,branch_held_A,fits_15A_outlet,branch_typical_W,total_typical_W,total_max_VA,circuits
+FT-0,LRS-350-24,12.3,8.0,yes,415,2070.0,3890.0,"3: 208/240 V two-pole for the laser, 120 V for the machine, 120 V for the chiller"
+FT-1-d40,HRP-600-24,13.0,10.5,yes,437,2090.0,3970.0,"3: 208/240 V two-pole for the laser, 120 V for the machine, 120 V for the chiller"
+FT-1T3,HRP-600-24,14.0,10.8,yes,498,2150.0,4080.0,"3: 208/240 V two-pole for the laser, 120 V for the machine, 120 V for the chiller"
+FT-1V,HRP-600-24,13.0,10.5,yes,437,2090.0,5100.0,"4: as FT-1, plus an outlet on another 120 V circuit for the vacuum pump"
