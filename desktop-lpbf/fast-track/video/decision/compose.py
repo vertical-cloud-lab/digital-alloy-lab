@@ -33,6 +33,7 @@ LEAD, GAP, TAIL = 0.45, 0.32, 0.65        # s: before the first passage, between
 XFADE = 8                                 # frames of cross-fade from one slide to the next
 WPS = 2.55                                # words per second, for a passage that has no audio yet
 STEP_LEAD, STEP_TAIL = 0.15, 0.35         # s: a step's sentence starts this long after the step; and ends before the next
+CAPTION_GAP = 1.0                         # s: a step's caption leaves when the next step is further off than this
 
 
 def pdur(text: str) -> tuple[float, bool]:
@@ -97,8 +98,15 @@ def plan() -> dict:
                     at = wall + (st.get("t_start", c0) - c0 if steps else 0.0) + STEP_LEAD
                     seg["passages"].append({"text": p["text"], "at": at, "dur": d})
                     hold = max(0.0, (at + d + STEP_TAIL) - (wall + play))
-                sched.append({"wall": wall, "c0": c0, "c1": c1, "hold": hold, "label": st.get("label", ""),
-                              "section": bool(st.get("section"))})
+                entry = {"wall": wall, "c0": c0, "c1": c1, "hold": hold, "label": st.get("label", ""),
+                         "section": bool(st.get("section"))}
+                t_end = st.get("t_end")
+                if entry["label"] and t_end is not None and t_end > c0 and c1 - t_end > CAPTION_GAP:
+                    # the step is over well before the next one starts (a camera move, or the clip's closing
+                    # shots): its caption goes with it, and the hold stays at the end
+                    sched.append(dict(entry, c1=t_end, hold=0.0))
+                    entry = dict(entry, wall=wall + (t_end - c0), c0=t_end, label="", section=False)
+                sched.append(entry)
                 wall += play + hold
                 c_prev = c1
             seg["schedule"] = sched

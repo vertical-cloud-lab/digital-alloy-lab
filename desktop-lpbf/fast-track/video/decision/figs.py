@@ -502,7 +502,8 @@ def decide_slides():
          "two-pole circuit is free. If not, switch to C, the 200 watt laser on 120 volts: with the dwell, it "
          "builds just as fast.",
          f"Either way: about {say_k(*b['total'])}, and first coupons on {say_date(b['fc'][0])} at the earliest. "
-         "And ask IPG to quote the air-cooled 300 watt laser: the simulations make it the laser to keep."])
+         "And ask IPG to quote the air-cooled 300 watt laser: it gives all the power the process can use, with "
+         "no chiller."])
 
     add("otherwise", "A different choice wins if one of these is true", "table",
         dict(cols=["Then choose"], label_w=1120, row_h=124, px=35, rows=[

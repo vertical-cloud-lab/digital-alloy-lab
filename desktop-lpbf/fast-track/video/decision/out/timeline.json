@@ -1,5 +1,5 @@
 {
- "total": 889.3333333333334,
+ "total": 890.2666666666668,
  "fps": 30,
  "segments": [
   {
@@ -139,10 +139,18 @@
     {
      "wall": 25.02766666666666,
      "c0": 16.1,
-     "c1": 24.3,
-     "hold": 1.5872499999999974,
+     "c1": 19.8,
+     "hold": 0.0,
      "label": "The spreader bar parks beside the bed: powder is spread by hand",
      "section": true
+    },
+    {
+     "wall": 28.72766666666666,
+     "c0": 19.8,
+     "c1": 24.3,
+     "hold": 1.5872499999999974,
+     "label": "",
+     "section": false
     }
    ],
    "dur": 35.46666666666667
@@ -199,9 +207,17 @@
     {
      "wall": 4.449999999999999,
      "c0": 4.0,
-     "c1": 11.2,
+     "c1": 7.3,
      "hold": 0.0,
      "label": "The piston stage goes in under it, on its bracket plate",
+     "section": false
+    },
+    {
+     "wall": 7.749999999999999,
+     "c0": 7.3,
+     "c1": 11.2,
+     "hold": 0.0,
+     "label": "",
      "section": false
     },
     {
@@ -223,10 +239,18 @@
     {
      "wall": 18.879291666666663,
      "c0": 17.9,
-     "c1": 24.6,
+     "c1": 20.6,
      "hold": 0.0,
      "label": "The hopper and its blade go onto the recoater stage's carriage",
      "section": true
+    },
+    {
+     "wall": 21.579291666666666,
+     "c0": 20.6,
+     "c1": 24.6,
+     "hold": 0.0,
+     "label": "",
+     "section": false
     }
    ],
    "dur": 26.233333333333334
@@ -280,10 +304,18 @@
     {
      "wall": 4.45,
      "c0": 4.0,
-     "c1": 7.5,
-     "hold": 0.36008333333333287,
+     "c1": 6.4,
+     "hold": 0.0,
      "label": "The \u00d840 plate lifts out of its well on its rod",
      "section": true
+    },
+    {
+     "wall": 6.8500000000000005,
+     "c0": 6.4,
+     "c1": 7.5,
+     "hold": 0.36008333333333287,
+     "label": "",
+     "section": false
     },
     {
      "wall": 8.310083333333333,
@@ -312,10 +344,18 @@
     {
      "wall": 19.248583333333336,
      "c0": 18.4,
-     "c1": 25.5,
+     "c1": 21.1,
      "hold": 0.0,
      "label": "The longer hopper goes onto the carriage",
      "section": true
+    },
+    {
+     "wall": 21.94858333333334,
+     "c0": 21.1,
+     "c1": 25.5,
+     "hold": 0.0,
+     "label": "",
+     "section": false
     }
    ],
    "dur": 27.0
@@ -987,23 +1027,23 @@
      "dur": 22.113
     },
     {
-     "text": "Either way: about 44 to 62 and a half thousand dollars, and first coupons on January 6 at the earliest. And ask IPG to quote the air-cooled 300 watt laser: the simulations make it the laser to keep.",
+     "text": "Either way: about 44 to 62 and a half thousand dollars, and first coupons on January 6 at the earliest. And ask IPG to quote the air-cooled 300 watt laser: it gives all the power the process can use, with no chiller.",
      "at": 22.883,
-     "dur": 13.988166666666666
+     "dur": 14.925458333333333
     }
    ],
    "beats": [
     0.0
    ],
    "estimated": false,
-   "dur": 37.53333333333333
+   "dur": 38.46666666666667
   },
   {
    "id": "otherwise",
    "chapter": "decide",
    "title": "A different choice wins if one of these is true",
    "kind": "table",
-   "start": 835.9333333333334,
+   "start": 836.8666666666668,
    "passages": [
     {
      "text": "A different choice wins in five cases. The circuit is not free, or the 400 watt unit is gone: choose C. First coupons can wait ten to twelve weeks for a new laser, with no chiller and no electrical work: choose D. A new laser with a warranty: E. Oxygen under 100 parts per million from the first build: F. And with two people free and no outside orders, configuration A works, about a week slower.",
@@ -1022,7 +1062,7 @@
    "chapter": "decide",
    "title": "What to do on Monday, December 14",
    "kind": "table",
-   "start": 861.0000000000001,
+   "start": 861.9333333333335,
    "passages": [
     {
      "text": "So on Monday: phone the laser's seller, and ask Facilities whether the heat exchanger's circuit is free. Those two answers choose between B and C. File the laser registration and the powder review. Order the flat sets at rush speed. Ask IPG to quote the 300 watt laser. And add the two diagonals and the hopper's shutter to the drawings.",
@@ -1041,7 +1081,7 @@
    "chapter": "decide",
    "title": "",
    "kind": "hero",
-   "start": 883.0333333333334,
+   "start": 883.9666666666668,
    "passages": [
     {
      "text": "The sources, the data, and what is still an estimate are in the description. Thank you for watching.",
