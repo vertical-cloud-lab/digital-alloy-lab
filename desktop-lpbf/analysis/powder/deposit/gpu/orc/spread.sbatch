@@ -17,4 +17,5 @@ source "$ORC_HERE/env.sh"
 activate
 echo "job $SLURM_JOB_ID, case $CASE, width ${WIDTH:-0.0004} m, $(nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader)"
 echo "repo $(git -C "$REPO" rev-parse --short HEAD), deme $(python -c 'import deme; print(deme.__version__)')"
+ulimit -c 0
 python "$GPU_DIR/spread_deme.py" run --case "$CASE" --width "${WIDTH:-0.0004}" --parts "${PARTS:-1}" --part "${PART:-0}"

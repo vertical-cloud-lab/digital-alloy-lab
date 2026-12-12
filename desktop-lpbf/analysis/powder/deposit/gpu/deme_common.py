@@ -38,6 +38,7 @@ PAIR_PROPS = ("p_E", "p_Kt", "p_eta", "p_xt", "p_mu", "p_g", "p_kr", "p_gr", "p_
 MAT_PROPS = ("p_Rw",)
 WILDCARDS = ("ht_x", "ht_y", "ht_z", "hr_x", "hr_y", "hr_z", "h_tw", "jtouch")
 
+ROLL_CAP = None        # off: LAMMPS's kr and gr. A number caps them at that fraction of the explicit limit (JKR_MODEL)
 JKR_MODEL = r"""
 // LAMMPS 2025 granular: jkr + damping viscoelastic + tangential mindlin + rolling sds + twisting marshall
 // (see deme_common.py). Pairwise: p_E (E_mix), p_Kt (8 G_mix), p_eta (eta_n0), p_xt, p_mu, p_g (LAMMPS gamma =
@@ -134,8 +135,16 @@ JKR_MODEL = r"""
         // SDS rolling
         const float3 relrot = wA - wB;
         const float3 vrl = Reff * cross(relrot, n);
-        const float kr = p_kr[bodyAMatType][bodyBMatType];
-        const float gr = p_gr[bodyAMatType][bodyBMatType];
+        // Optional cap (off unless DEME_ROLL_CAP is set): the explicit step follows the rolling spring and damper only
+        // while kr R*^2 dt^2 / I and gr R*^2 dt / I stay well under 1 (I: the pair's reduced moment of inertia).
+        // LAMMPS's single kr and gr, set for a D50 pair, give 1.3 and 1.8 for a 20 um sphere on a wall at dt = 0.2 t_R.
+        // Capped, D50 and larger spheres keep LAMMPS's values and the Coulomb cap mu_r F_ncrit is untouched. It did not
+        // stop the aborts it was written for (a squeezed pile; ORC, 2026-12-12), so the runs leave it off.
+        const float invI = (wallA ? 0.f : 2.5f / (AOwnerMass * ARadius * ARadius)) +
+                           (wallB ? 0.f : 2.5f / (BOwnerMass * BRadius * BRadius));
+        const float rr = fmaxf(Reff * Reff * invI, 1e-30f);
+        const float kr = fminf(p_kr[bodyAMatType][bodyBMatType], ROLL_CAP / (rr * ts * ts));
+        const float gr = fminf(p_gr[bodyAMatType][bodyBMatType], ROLL_CAP / (rr * ts));
         const float Frcrit = p_mur[bodyAMatType][bodyBMatType] * Fncrit;
         float3 hr = make_float3(hr_x, hr_y, hr_z);
         {
@@ -271,6 +280,8 @@ def make_solver(device_ids=(0,), verbosity="INFO"):
     solver.DisableJitifyMassProperties()
     solver.DisableJitifyClumpTemplates()
     src = JKR_MODEL.replace("        //NANCHECK\n", NANCHECK if os.environ.get("DEME_NANCHECK") else "")
+    cap = os.environ.get("DEME_ROLL_CAP", ROLL_CAP)                    # e.g. DEME_ROLL_CAP=0.15
+    src = src.replace("ROLL_CAP", "1e30f" if cap in (None, "", "none") else f"{float(cap):.6g}f")
     model = solver.DefineContactForceModel(src)
     model.SetMustHaveMatProp(set(PAIR_PROPS + MAT_PROPS))
     model.SetMustPairwiseMatProp(set(PAIR_PROPS))

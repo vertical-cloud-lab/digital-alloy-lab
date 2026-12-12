@@ -240,15 +240,24 @@ def run(name, width, device=0, sub=1.0e-4, frames=None, part=0, parts=1):
     print(f"initialized in {t_init:.0f} s, settled at {(time.time() - t0) / 60:.1f} min", flush=True)
     advance(t_settle, t_settle + t_sp, every=t_sp / frames, tag_dump=True)
     print(f"spread done at {(time.time() - t0) / 60:.1f} min", flush=True)
-    advance(t_settle + t_sp, t_settle + t_sp + 0.004)                 # the tool stays where the stroke ended
+
+    def final(t_end, tail):
+        s = dc.owner_state(solver, {F_POWDER, F_BUMP}, type_of={F_POWDER: 1, F_BUMP: sd.T_BUMP})
+        order = np.argsort(s["id"])
+        cols = {k: s[k][order] for k in ("id", "type", "x", "y", "z", "radius", "vx", "vy", "vz")}
+        dc.write_lammps_dump(os.path.join(cdir, "final.txt"), int(round(t_end / dt)), box6, cols)
+        dc.write_json(os.path.join(cdir, "wall.json"), dict(wall_s=time.time() - t0, init_s=t_init, returncode=0,
+                                                           tail_s=tail, engine="deme " + getattr(deme, "__version__", "?")))
+
+    # spread_dem.py runs 4 ms more with the tool still moving at V. That pushes the pile left in front of the tool
+    # into the end wall at LX, where DEME aborts on the squeezed spheres (all 8 plate strips, ORC 2026-12-12; LAMMPS
+    # ignores lost atoms). So the state at the end of the stroke is written first and replaced if the tail survives.
+    # The measured zone ends 0.6 mm behind the tool's end point.
+    final(t_settle + t_sp, 0.0)
+    advance(t_settle + t_sp, t_settle + t_sp + 0.004)
     pg.close()
-    s = dc.owner_state(solver, {F_POWDER, F_BUMP}, type_of={F_POWDER: 1, F_BUMP: sd.T_BUMP})
-    order = np.argsort(s["id"])
-    cols = {k: s[k][order] for k in ("id", "type", "x", "y", "z", "radius", "vx", "vy", "vz")}
-    dc.write_lammps_dump(os.path.join(cdir, "final.txt"), int(round((t_settle + t_sp + 0.004) / dt)), box6, cols)
+    final(t_settle + t_sp + 0.004, 0.004)
     wall = time.time() - t0
-    dc.write_json(os.path.join(cdir, "wall.json"), dict(wall_s=wall, init_s=t_init, returncode=0,
-                                                       engine="deme " + getattr(deme, "__version__", "?")))
     solver.ShowTimingStats()
     print(f"{name}: done in {wall / 60:.1f} min", flush=True)
     return cdir

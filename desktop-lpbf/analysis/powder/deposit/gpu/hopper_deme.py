@@ -225,7 +225,8 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
     solver.SetTimeStepSize(dt)
     solver.SetGravitationalAcceleration([0, 0, -dem.G])
     solver.SetMaxVelocity(2.0)
-    solver.SetErrorOutVelocity(50.0)
+    debug = bool(os.environ.get("DEME_DEBUG_FAST"))    # report the fastest owners instead of aborting at 50 m/s
+    solver.SetErrorOutVelocity(1.0e4 if debug else 50.0)
     solver.SetExpandSafetyType("auto")
     solver.SetExpandSafetyAdder(0.2)                 # m/s: walls and vibration on top of the particles' own speed
     solver.SetErrorOutAvgContacts(200)
@@ -305,6 +306,26 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
     pg = open(os.path.join(cdir, "progress.tsv"), "w")
     pg.write("chunk\tsim_t\twall_s\tn_owners\tn_contacts\n")
     print(f"initialized in {t_init:.0f} s; settle {t_settle} s took {t_settle_wall:.0f} s", flush=True)
+    n_reports, n_first = 0, solver.GetNumOwners()
+
+    def report_fast(t, detail=True):
+        st = dc.owner_state(solver, {F_POWDER})
+        sp = np.sqrt(st["vx"] ** 2 + st["vy"] ** 2 + st["vz"] ** 2)
+        if sp.max() < 1.0:
+            return 0
+        fast = sp > 1.0
+        if not detail:
+            print(f"t {t:.5f}: {int(fast.sum())} above 1 m/s ({int((fast & (st['id'] - 1 >= n_first)).sum())} refilled), "
+                  f"max {sp.max():.3g} m/s", flush=True)
+            return 1
+        print(f"t {t:.5f}: {int((sp > 1.0).sum())} owners above 1 m/s; walls " + ", ".join(
+            f"{k} {np.round(np.asarray(tr.Pos()) * 1e3, 3).tolist()} mm v {np.round(np.asarray(tr.Vel()), 3).tolist()}"
+            for k, tr in trk.items()), flush=True)
+        for i in np.argsort(-sp)[:6]:
+            print(f"  owner {st['id'][i] - 1} fam {st['family'][i]} {'new' if st['id'][i] - 1 >= n_first else 'old'} "
+                  f"r {st['radius'][i] * 1e6:.1f} um at {np.round([st['x'][i] * 1e3, st['y'][i] * 1e3, st['z'][i] * 1e3], 3).tolist()} mm, "
+                  f"|v| {sp[i]:.3g}", flush=True)
+        return 1
     t2 = time.time()
     for k in range(n_chunks):
         for j in range(n_sub):
@@ -313,6 +334,8 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
                 drv.step(t, h)
             trk["bed"].SetVel([-col(1, t - t_settle + 0.5 * h), 0.0, 0.0])
             solver.DoDynamicsThenSync(h)
+            if debug and n_reports < 400:
+                n_reports += report_fast(t + h, detail=n_reports < 3)
         tt = t_settle + (k + 1) * CHUNK
         mb, mf = q["back"].GetValue(), q["front_exit"].GetValue()
         fam = np.asarray(solver.GetOwnerFamily(0, solver.GetNumOwners()), int)
