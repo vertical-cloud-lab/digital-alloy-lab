@@ -1,0 +1,16 @@
+{
+ "video_id": "KZq7omeYP78",
+ "url": "https://youtu.be/KZq7omeYP78",
+ "channel": "BYU Vertical Cloud Lab",
+ "uploaded_utc": "2026-12-12T03:05:36Z",
+ "privacy": "public",
+ "notify_subscribers": false,
+ "duration": "14:35",
+ "file": "decision.mp4",
+ "file_bytes": 66212002,
+ "file_sha256": "088dc915d8f08591818572275090e1982efe6d98cb849461df43f58f5d4ac7a1",
+ "title": "Desktop LPBF fast track: which machine, laser and parts route? (decision video, PR 294)",
+ "description": "out/description.txt, with the helper's line \"Requested in <the triggering comment>\" added; its links are at commit 88eb36cbef1d",
+ "uploaded_with": "youtube/yt_service.py on main (upload_video, the upload-only token)",
+ "note": "The upload token cannot change a video's privacy, title or description afterwards, or add it to a playlist."
+}

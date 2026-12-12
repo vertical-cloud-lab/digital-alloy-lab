@@ -31,13 +31,13 @@ Xometry priced 74 of 76 machined pieces: $17,000 when each is bought only where 
 Still estimates: every 316L number; the share of the beam the plate absorbs (30 to 60 %); a new 300 W laser's lead time (10 to 12 weeks); the chiller's price ($1,000 to $2,500); the vacuum cube's oxygen level (under 100 ppm, on paper); the PRC lasers' price, duty and lead time (sold by quote); the approvals' turnaround; D's shipping time.
 
 Sources (public, in the repository):
-Video scripts, data tables, narration text and QA: https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/de0ea4a7b264/desktop-lpbf/fast-track/video/decision
-The fast-track design study: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/de0ea4a7b264/desktop-lpbf/fast-track/README.md
-Simulations of every configuration: https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/de0ea4a7b264/desktop-lpbf/fast-track/analysis/out/configurations
-Parts, prices and the three sourcing runs: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/de0ea4a7b264/desktop-lpbf/fast-track/parts.csv and https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/de0ea4a7b264/desktop-lpbf/fast-track/sourcing
-Instant quotes (OSH Cut, SendCutSend, JLCCNC): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/de0ea4a7b264/desktop-lpbf/fast-track/quotes/README.md
-Xometry quotes: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/de0ea4a7b264/desktop-lpbf/fast-track/fab/out/xometry/tables.md
-Flat-part redesign and its schedule: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/de0ea4a7b264/desktop-lpbf/fast-track/flat/README.md
-Room and power (CB 154): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/de0ea4a7b264/desktop-lpbf/fast-track/day0/cb154-facility.md
+Video scripts, data tables, narration text and QA: https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/88eb36cbef1d/desktop-lpbf/fast-track/video/decision
+The fast-track design study: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/88eb36cbef1d/desktop-lpbf/fast-track/README.md
+Simulations of every configuration: https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/88eb36cbef1d/desktop-lpbf/fast-track/analysis/out/configurations
+Parts, prices and the three sourcing runs: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/88eb36cbef1d/desktop-lpbf/fast-track/parts.csv and https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/88eb36cbef1d/desktop-lpbf/fast-track/sourcing
+Instant quotes (OSH Cut, SendCutSend, JLCCNC): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/88eb36cbef1d/desktop-lpbf/fast-track/quotes/README.md
+Xometry quotes: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/88eb36cbef1d/desktop-lpbf/fast-track/fab/out/xometry/tables.md
+Flat-part redesign and its schedule: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/88eb36cbef1d/desktop-lpbf/fast-track/flat/README.md
+Room and power (CB 154): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/88eb36cbef1d/desktop-lpbf/fast-track/day0/cb154-facility.md
 
 Narration: Kokoro-82M (voice af_heart), an open text-to-speech model, not a recording of a person. Assembly animations: from the CadQuery model, with collision-checked paths and each joint's visibility measured (out/qa.md).
