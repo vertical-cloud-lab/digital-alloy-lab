@@ -53,11 +53,15 @@ def test_laser_numbers_300w():
     n = gate.laser_numbers(300)
     assert math.isclose(n["od_window_class1_full_beam"], 5.19, abs_tol=0.01)
     assert math.isclose(n["od_eyewear_direct"], 5.19, abs_tol=0.01)
-    assert 135 < n["nhz_direct_from_focus_m"] < 145
+    # 1.6: Z136.1's NHZ uses 1/e divergence; with 1/e^2 values it is sqrt(2) short (1.0-1.5 and day0/lso_numbers.py
+    # gave 140 m at 300 W and 162 m at 400 W). Check against the gate's own Gaussian peak: at the NHZ it equals the MPE.
+    assert 195 < n["nhz_direct_from_focus_m"] < 202
+    e = gate.beam_irradiance_w_cm2(300, n["nhz_direct_from_focus_m"])
+    assert math.isclose(e, gate.MPE_EYE_W_CM2, rel_tol=0.02)
+    assert 26 < n["nhz_bare_fiber_m"] < 30 and 185 < n["nhz_specular_m"] < 192
     assert math.isclose(n["spot_diameter_um"], 76, abs_tol=1)
-    # same method as day0/lso_numbers.py at 400 W: 162 m and OD 5.3
     n4 = gate.laser_numbers(400)
-    assert round(n4["nhz_direct_from_focus_m"]) == 162 and round(n4["od_eyewear_direct"], 1) == 5.3
+    assert round(n4["nhz_direct_from_focus_m"]) == round(162 * math.sqrt(2)) and round(n4["od_eyewear_direct"], 1) == 5.3
 
 
 def test_o2_arithmetic():
@@ -74,8 +78,12 @@ def test_laser_rules():
     assert not _fails({"enclosure": {"class1_claim": "maker_certified", "rated_power_w": 500}}, "LAS-02")
     win = {"name": "panel", "od_1070": 7, "eye_accessible": True, "sees": "direct", "distance_m": 0.3, "rated_for": "diffuse"}
     assert _fails({"enclosure": {"windows": [win]}}, "LAS-03")
-    assert not _fails({"enclosure": {"windows": [dict(win, rated_for="direct")]}}, "LAS-03")
-    assert _fails({"enclosure": {"windows": [dict(win, od_1070=4, rated_for="direct")]}}, "LAS-03")
+    # 1.6: "rated_for: direct" without numbers no longer passes; a rating that covers 2,190 W/cm² at 0.3 m for 100 s does
+    assert _fails({"enclosure": {"windows": [dict(win, rated_for="direct")]}}, "LAS-03")
+    assert not _fails({"enclosure": {"windows": [dict(win, rated_for="direct", rated_w_cm2=4000, rated_s=100)]}}, "LAS-03")
+    assert _fails({"enclosure": {"windows": [dict(win, rated_for="direct", rated_w_cm2=300, rated_s=100)]}}, "LAS-03")
+    assert _fails({"enclosure": {"windows": [dict(win, od_1070=4, rated_for="direct", rated_w_cm2=4000, rated_s=100)]}},
+                  "LAS-03")
     assert _fails({"laser": {"fiber_termination": "bare_connector"}}, "LAS-04")
     assert _fails({"enclosure": {"access_panels": [{"name": "lid", "tool_free": True, "interlocked": False}]}}, "LAS-05")
     assert _fails({"interlocks": {"devices": [{"part": "reed", "kind": "plain_reed", "channels": 1, "on": "lid"},
@@ -172,6 +180,135 @@ def test_need_keys_stable():
             assert n.get("variant", n["key"]) in gate.NEED_WEEKS
     lso = [n for n in gate.check(gate.baseline())["needs"] if n["key"] == "LSO"]
     assert len(lso) == 1 and lso[0].get("variant") == "LSO_CUSTOM" and lso[0]["weeks"] == [1, 3, 8]
+
+
+NAN = float("nan")
+# 1.6: inputs an independent review (2026-12-12) found passing or crashing in 1.5. Each must fail, with the rule named
+# or the area's -00 rule (schema), and none may raise.
+FAIL_CLOSED_CASES = [
+    ({"interlocks": {"key_switch": 0}}, "LAS-09"),
+    ({"interlocks": {"key_switch": "no"}}, "LAS-09"),
+    ({"interlocks": {"estop": "false"}}, "LAS-12"),
+    ({"enclosure": {"beam_path_enclosed": "no"}}, "LAS-04"),
+    ({"interlocks": {"outputs_to_laser_hardware_interlock": 0}}, "LAS-07"),
+    ({"interlocks": {"logic": {"manual_reset": "auto"}}}, "LAS-08"),
+    ({"laser": {"hardware_interlock": "none"}}, "LAS-11"),
+    ({"service": {"signs_labels": "planned"}}, "LAS-16"),
+    ({"service": {"controlled_area_plan": "no"}}, "LAS-14"),
+    ({"gas": {"supply": {"secured": "no"}}}, "GAS-04"),
+    ({"gas": {"chamber_o2_trace": "none"}}, "GAS-06"),
+    ({"gas": {"laser_o2_permissive": False}}, "GAS-06"),
+    ({"gas": {"hepa_on_exhaust": 0}}, "GAS-07"),
+    ({"powder": {"bonded_grounded": "no"}}, "POW-04"),
+    ({"electrical": {"equipment_grounded": "false"}}, "ELE-04"),
+    ({"electrical": {"heater_independent_limit": "none"}}, "ELE-06"),
+    ({"enclosure": {"class1_claim": "certified"}}, "LAS-02"),
+    ({"enclosure": {"class1_claim": True}}, "LAS-02"),
+    ({"laser": {"fiber_termination": "bare_fiber"}}, "LAS-04"),
+    ({"enclosure": {"wall_material": "lexan"}}, "LAS-01"),
+    ({"enclosure": {"wall_material": "PMMA "}}, "LAS-01"),
+    ({"service": {"sop": "draft"}}, "LAS-14"),
+    ({"service": {"lso_registration": "no"}}, "LAS-15"),
+    ({"gas": {"exhaust_to": "recirculated"}}, "GAS-03"),
+    ({"powder": {"dha": "no"}}, "POW-01"),
+    ({"powder": {"handling": "poured"}}, "POW-03"),
+    ({"powder": {"handling": "open_with_lev"}}, "POW-03"),
+    ({"powder": {"listing": "CE_marked"}}, "POW-11"),
+    ({"powder": {"permit": "applied"}}, "POW-12"),
+    ({"electrical": {"control_panel": "homemade"}}, "ELE-03"),
+    ({"electrical": {"isolation": "switch"}}, "ELE-05"),
+    ({"electrical": {"safety_supply": "other"}}, "ELE-07"),
+    ({"electrical": {"acceptance": "CE"}}, "ELE-08"),
+    ({"service": {"eyewear_od_1070": 4.5, "alignment_power_hw_limited": "false"}}, "LAS-14"),
+    ({"room": {"o2_monitor": {"relay_to_supply": "no", "entry_alarm": "no"}}, "gas": {"supply": {"connected": 2}}}, "GAS-01"),
+    ({"room": {"o2_monitor": {"alarm_pct": 23.5}}, "gas": {"supply": {"connected": 2}}}, "GAS-01"),
+    ({"powder": {"class_d": {"present": "no", "travel_ft": 30}}}, "POW-06"),
+    ({"powder": {"class_d": {"present": True, "travel_ft": None}}}, "POW-06"),
+    ({"electrical": {"circuits": []}}, "ELE-01"),
+    ({"electrical": {"circuits": [{"id": "x", "breaker_a": 20, "receptacle_a": 20}]}}, "ELE-01"),
+    ({"enclosure": {"access_panels": []}, "interlocks": {"devices": []}}, "LAS-05"),
+    ({"enclosure": {"windows": None}}, "LAS-03"),
+    ({"gas": {"inert_gas": "none"}}, "GAS-06"),
+    ({"interlock": {"key_switch": False}}, "LAS-00"),
+    ({"enclosure": {"class1claim": "none"}}, "LAS-00"),
+    ({"service": {"eyewear_od": 2}}, "LAS-00"),
+    ({"enclosure": {"type": "metal_cabinet", "wall_material": "steel", "wall_thickness_mm": 1.2}}, "LAS-00"),
+    ({"gas": {"supply": {"kind": "liquid_dewar"}}}, "GAS-00"),
+    ({"interlocks": {"logic": {"part": "generic relay", "kind": "safety_relay"}}}, "LAS-00"),
+    ({"enclosure": {"type": "commercial_class1", "wall_material": "acrylic", "scan_cone_surfaces": "thick_metal",
+                    "wall_thickness_mm": 3, "access_panels": [{"name": "lid", "tool_free": True, "interlocked": True},
+                                                              {"name": "beam tube", "tool_free": True, "interlocked": True}],
+                    "windows": [], "beam_path_enclosed": True}}, "LAS-01"),
+    ({"enclosure": {"wall_material": "polycarbonate"}}, "LAS-01"),
+    ({"laser": {"power_w": 500}}, "LAS-13"),
+    ({"laser": {"power_w": 3000}}, "LAS-13"),
+    ({"laser": {"wavelength_nm": 532}}, "LAS-00"),
+    ({"laser": {"power_w": NAN}}, "LAS-00"),
+    ({"enclosure": {"class1_claim": "maker_certified", "rated_power_w": NAN}}, "LAS-00"),
+    ({"service": {"eyewear_od_1070": NAN}}, "LAS-00"),
+    ({"room": {"machine_space_m3": NAN}, "gas": {"supply": {"connected": 6}}}, "GAS-00"),
+    ({"enclosure": {"windows": [{"name": "port", "od_1070": 0, "eye_accessible": True, "sees": "Direct",
+                                 "distance_m": 0.1}]}}, "LAS-00"),
+    ({"enclosure": {"windows": [{"name": "port", "od_1070": 7, "eye_accessible": True, "sees": "direct",
+                                 "distance_m": 0.05, "rated_for": "direct"}]}}, "LAS-03"),
+    ({"gas": {"supply": {"space": "other"}}, "room": {"supply_space_m3": 40}}, "GAS-01"),
+    ({"gas": {"supply": {"max_release_lpm": -1}}, "room": {"o2_monitor": {"relay_to_supply": False}}}, "GAS-00"),
+    ({"gas": {"exhaust_to": "room", "process_flow_lpm": 20, "build_hours": None}}, "GAS-03"),
+    ({"service": {"eyewear_od_1070": 3.5, "alignment_power_w": 3, "alignment_power_hw_limited": True}}, "LAS-14"),
+    ({"electrical": {"circuits": [{"id": "1PA-12", "volts": 120, "breaker_a": 20, "receptacle_a": 20, "loads_a": [8.8],
+                                   "assigned_to": "MX120", "confirmed_free": "unknown"}]}}, "ELE-02"),
+    ({"powder": {"inventory_kg": 5000}}, "POW-07"),
+    ({"interlocks": {"devices": [{"part": "x", "kind": "coded", "channels": 1, "on": "lid"},
+                                 {"part": "y", "kind": "coded", "channels": 1, "on": "beam tube"}]}}, "LAS-07"),
+    ({"interlocks": {"logic": {"pl": "de"}, "achieved_pl": "de"}}, "LAS-07"),
+    # 1.5 crashed on these
+    ({"laser": {"power_w": 0}}, "LAS-00"),
+    ({"laser": {"power_w": "300"}}, "LAS-00"),
+    ({"interlocks": {"logic": {"pl": "PLd"}}}, "LAS-07"),
+    ({"interlocks": {"logic": {"pl": "D"}}}, "LAS-07"),
+    ({"room": {"machine_space_m3": 0}}, "GAS-00"),
+    ({"enclosure": {"windows": [{"name": "port", "od_1070": 7, "eye_accessible": True, "sees": "diffuse",
+                                 "distance_m": None}]}}, "LAS-03"),
+    ({"electrical": {"circuits": [{"id": "c", "volts": 120, "breaker_a": 20, "receptacle_a": 20, "loads_a": 15.2,
+                                   "assigned_to": None, "new": True}]}}, "ELE-00"),
+    ({"room": {"o2_monitor": True}}, "GAS-00"),
+]
+
+
+def test_fail_closed():
+    for changes, rule in FAIL_CLOSED_CASES:
+        r = gate.check(gate.with_changes(changes))
+        assert not r["pass"], changes
+        assert rule in r["failed_rules"], (changes, rule, r["failed_rules"])
+    # whole-design inputs that crashed 1.5
+    for design in ([], "FT-1", None, 3):
+        r = gate.check(design)
+        assert not r["pass"] and all(f"{p}-00" in r["failed_rules"] for p in ("LAS", "GAS", "POW", "ELE"))
+    d = gate.baseline()
+    del d["enclosure"]["windows"]
+    assert "LAS-03" in gate.check(d)["failed_rules"]
+    d = gate.baseline()
+    del d["gas"]["supply"]["connected"]
+    assert "GAS-02" in gate.check(d)["failed_rules"]
+    r = gate.check(gate.bought_machine("odd inputs", class1_certified="unknown", listed_ul2011="false"))
+    assert not r["pass"]
+    r = gate.check(gate.bought_machine("odd PL", interlock_pl="PLd"))
+    assert not r["pass"] and "LAS-07" in r["failed_rules"]
+    try:
+        gate.check(gate.baseline(), areas=())
+        raise AssertionError("areas=() must raise")
+    except ValueError:
+        pass
+    # a failing design has no time to first print; a passing one takes a number or a list
+    assert gate.first_print_weeks(gate.with_changes({"powder": {"listing": "none"}}), [3, 4, 6]) is None
+    assert gate.first_print_weeks(gate.baseline(), 4) == gate.first_print_weeks(gate.baseline(), [4, 4, 4])
+    # restating every type-dependent field clears the inheritance failure
+    ok = {"enclosure": {"type": "vacuum_chamber", "wall_material": "aluminum", "wall_thickness_mm": 12.7,
+                        "scan_cone_surfaces": "thick_metal", "beam_path_enclosed": True, "windows": [],
+                        "access_panels": [{"name": "front door", "tool_free": True, "interlocked": True}]},
+          "interlocks": {"devices": [{"part": "D4NS", "kind": "tongue_direct_opening", "channels": 2, "on": "front door"}]}}
+    r = gate.check(gate.with_changes(ok))
+    assert r["pass"], r["failed_rules"]
 
 
 def test_missing_keys_fail_closed():

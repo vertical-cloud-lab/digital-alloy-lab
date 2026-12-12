@@ -56,7 +56,7 @@ The laser is an IPG YLR-300-AC: 300 W CW at 1070 nm, M² 1.1, with an affixed 5 
 scan head and an f = 254 mm f-theta lens into a closed stainless box flushed with argon. Our screening numbers
 ([`out/nhz-300w.md`](../out/nhz-300w.md); method from FT-1's `lso-numbers.md`):
 
-- NHZ: 140 m for the direct beam from the focus, 1.4 m for diffuse light off the powder.
+- NHZ: 199 m for the direct beam from the focus, 1.4 m for diffuse light off the powder. (FT-1's day0/lso_numbers.py gives 140 m: it puts 1/e² beam angles into Z136.1's formula, which takes 1/e angles, so its NHZs are √2 short.)
 - Eyewear: OD ≥ 5.2 at 1070 nm for the full beam, ≥ 4.2 for 30 W alignment. We plan Thorlabs LG1 (OD 7+ at
   950–1080 nm) for both, because the alignment power cap is set in software.
 - Window: a camera port seeing only diffuse light needs OD ≥ 1.8. We plan OD 7+ (NoIR YAGW125, rated 300 W/cm² for

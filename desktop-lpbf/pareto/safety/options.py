@@ -110,7 +110,9 @@ def cam(**kw) -> dict:
 
 def outer(kind: str, **kw) -> dict:
     """A bought or panel-built laser enclosure around the machine; the argon chamber inside it is not the laser guard."""
+    # gate 1.6: a new enclosure type restates every field that depends on it; None means "not stated" and fails
     e = {"type": kind, "beam_path_enclosed": True, "class1_claim": "design", "rated_power_w": None,
+         "wall_material": None, "wall_thickness_mm": None, "scan_cone_surfaces": None,
          "access_panels": [{"name": "lid", "tool_free": True, "interlocked": True},
                            {"name": "beam tube", "tool_free": True, "interlocked": True}],
          "windows": [{"name": "viewing window", "od_1070": 7.0, "eye_accessible": True, "sees": "diffuse",
@@ -254,7 +256,7 @@ opt(id="SAF-ENC-LSI-HARDWALL", group="laser_enclosure", role="alt",
     vendor="Laser Safety Industries + NoIR + (T-slot supplier)", parts="100-SW-001 24x36 x5 + YAGW125-1 + frame and hinges",
     read=[R(L, "100-SW-001"), R(L, "YAGW125-1")], price=(5 * 325 + 175 + 450, 5 * 325 + 175 + 700, 5 * 325 + 175 + 1050),
     ship=(40, 70, 120), lead=(5, 9, 14), byu_hours=12,
-    gate=outer("laser_panel_kit", wall_material="laser_panel", scan_cone_surfaces="rated_panel",
+    gate=outer("laser_panel_kit", wall_material="laser_panel", wall_thickness_mm=3.2, scan_cone_surfaces="rated_panel",
                scan_cone_min_distance_m=0.3, panel_rated_w_cm2=4000),
     safety_notes="LAS-01/02/13: 2,190 W/cm² at 0.3 m is under the sheets' 4,000 W/cm² (tested with a 1 mm beam; the 6 mm "
                  "spot at 0.3 m is harsher per W/cm², so ask LSI to confirm for 300 W); Class 1 by design, measured",

@@ -6,10 +6,10 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (07:50 UTC):** `gate.py` 1.5 with its stable API, the rule list and tests; `options.csv` v2 with 77 safety
-options, 62 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the gate; and the 300 W
-hazard numbers for the box and for bought enclosures (`nhz.py`); what assembling changes, the approval path in weeks,
-and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
+**Status (08:10 UTC):** `gate.py` 1.6, which fails closed, with its stable API, the rule list and tests; `options.csv`
+v2 with 77 safety options, 62 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
+gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 15 architectures
+through the gate; what assembling changes, the approval path in weeks, and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
 Marshal; it is a design gate, not an approval.
 
 ## Answer first
@@ -51,6 +51,12 @@ Marshal; it is a design gate, not an approval.
 - **No seller publishes a price for a Class 1 enclosure rated for 300 W.** Building one from LSI's rated hardwall
   sheets (4,000 W/cm² for 100 s) costs an expected $2,756 and arrives in about 9 days, if every wall is at least 0.3 m
   from the focus.
+- **The direct beam's NHZ at 300 W is 199 m, not 140 m** ([`out/nhz-300w.md`](out/nhz-300w.md)). Z136.1's formula
+  takes 1/e beam angles; FT-1's `day0/lso_numbers.py` (and this gate before 1.6) gave it 1/e² angles, which puts
+  every NHZ √2 short. Either way the whole room is inside it, so the controlled area, eyewear and interlocks don't
+  change, but the numbers sent to the LSO should be the corrected ones.
+- **Every architecture the chamber run considers passes the gate except the acrylic glovebox (CH-11)**, which fails
+  the opaque-wall and interlocked-panel rules (LAS-01, LAS-05); see "The chamber run's architectures through the gate".
 - **FT-1's calorimetric beam dump (L9, EKSMA 990-0820) is out of stock.** Thorlabs' LB2L ($507.50, 500 W with water)
   ships today.
 
@@ -60,10 +66,39 @@ Marshal; it is a design gate, not an approval.
 ```python
 import sys; sys.path.insert(0, "desktop-lpbf/pareto/safety"); import gate
 
-r = gate.check(gate.with_changes({"enclosure": {"type": "commercial_class1", "class1_claim": "maker_certified",
-                                                "rated_power_w": 500}}))
+r = gate.check(gate.with_changes({
+    "enclosure": {"type": "commercial_class1", "class1_claim": "maker_certified", "rated_power_w": 500,
+                  # 1.6: a new enclosure type restates what depends on it, or LAS-00 fails
+                  "wall_material": "steel", "wall_thickness_mm": None, "scan_cone_surfaces": "thick_metal",
+                  "beam_path_enclosed": True, "windows": [],
+                  "access_panels": [{"name": "door", "tool_free": True, "interlocked": True}]},
+    "interlocks": {"devices": [{"part": "maker's door switch", "kind": "coded", "channels": 2, "on": "door"}]}}))
 r["pass"], r["failed_rules"], r["approval_weeks"]
 ```
+
+**1.6 fails closed, and that can turn a caller's pass into a fail.** An independent review of 1.5 found about 40
+inputs that passed and a dozen that crashed: `key_switch: 0`, `secured: "no"`, `listing: "CE_marked"`, a misspelled
+key, `inert_gas: "none"`, NaN, a window "rated for direct" with no rating numbers, 500 W against the 300 W
+`thick_metal` result, and more. Now `check()` validates the design first (`gate.SCHEMA`, `gate.validate()`), and each
+problem fails the area's new -00 rule (LAS-00, GAS-00, POW-00, ELE-00); an area that raises fails its -00 rule
+instead of crashing. All of the review's probes are tests now (`test_fail_closed`). What a caller may notice:
+- **Changing `enclosure.type` alone now fails LAS-00.** Restate `wall_material`, `wall_thickness_mm`,
+  `scan_cone_surfaces`, `access_panels`, `windows` and `beam_path_enclosed` (`gate.TYPE_DEPENDENT`; `None` counts
+  as stated). Ready-made `changes` for 15 chamber architectures, including the 12 in. cube (CH-07), are in
+  [`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json). The same holds for `gas.supply.kind` and
+  `interlocks.logic.part`/`kind`.
+- `first_print_weeks()` returns `None` for a design that fails (a failing design drops the needs of the rules it
+  fails, so its weeks looked shorter), and it accepts one number for `build_weeks`.
+- `check(d, areas=())` raises `ValueError`.
+- New optional fields: `room.supply_space_monitor` (cylinders in another space need their own monitor) and
+  `powder.maq_kg` (needed at 5 lb or more of powder).
+- Stricter rules: POW-03 fails `open_with_lev` as its text says; ELE-07 fails a non-Class 2 safety supply; LAS-07
+  fails a single-channel device; a deficiency alarm must be set at 19.5–20.9 % O₂; the hardware-capped eyewear check
+  uses `laser.min_stable_power_w` too.
+- **The NHZ was √2 short.** Z136.1's formula takes 1/e beam angles and 1.0–1.5 gave it 1/e² ones (as PR 266's
+  `safety_calcs.py` and FT-1's `day0/lso_numbers.py` do): at 300 W it is 199 m from the focus, not 140 m; 188 m
+  specular; 28 m from a bare fiber; 13 km collimated. No rule used the NHZ, and the ODs and irradiances were
+  right.
 
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
   design still needs (with week estimates), `approval_weeks` (`parallel`: the longest approval track, which runs
@@ -85,13 +120,16 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
   (`rated_w_cm2`, `rated_s`; 1.2): one that can see the direct or specular beam passes only if its rating covers the
   beam's irradiance at its distance for 100 s.
 - The design schema is at the top of [`gate.py`](gate.py). The API is version 1.x: names and return shapes stay.
-- Versions (the API hasn't changed since 1.0; later versions add keys and change estimates):
+- Versions (names and return shapes are the same since 1.0; later versions add keys and change estimates, and 1.6
+  rejects input that 1.5 let through):
   - 1.1: `parallel` / `after_assembly` and `first_print_weeks()`.
   - 1.2: `bought_machine()`, window and panel ratings, and a pre-booked field evaluation.
   - 1.3: eyewear covers the full beam, and the meaning of `max_release_lpm` is fixed.
   - 1.4: wider approval estimates after Edison's query, and `LSO_CUSTOM` for a lab-built enclosure.
   - 1.5: `LSO_CUSTOM` is reported under the key `LSO`, with `"variant": "LSO_CUSTOM"`, so callers that group needs by
     key (the optimizer's `gatelink.needs_weeks`) still count it. Need keys are always from `gate.NEED_KEYS`.
+  - 1.6: fails closed (schema validation and the -00 rules, above), the NHZ corrected by √2, and the rule fixes the
+    independent review asked for.
   
   [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
@@ -110,10 +148,11 @@ the "How it was read" column says.
 <!-- BEGIN rules -->
 | Rule | Area | Requirement | Source | How it was read |
 |---|---|---|---|---|
+| LAS-00 | laser | The design states this area's inputs in the gate's schema: booleans are true or false, every choice is one of the listed values, numbers are finite and in range, no key is unknown (a misspelling is not ignored), and nothing is inherited across a change of type. Anything else fails, and so does an input the gate can't evaluate. The laser numbers hold for 1050-1150 nm only. | gate.py design schema (1.6: fail closed, after an independent review found inputs that passed by default) | repo |
 | LAS-01 | laser | The beam is inside an opaque enclosure in operation (program rule: Class 1 in operation, Class 4 only for service). A clear polymer box or polymer glovebox is not a laser enclosure. | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.3 engineering controls (enclosed beam path); ANSI Z136.9-2013 (manufacturing environments; paywalled, not read); IEC 60825-4 guards (paywalled); Edison review of Heriot-Watt's polymer box (fast-track README §3.7) | secondary |
 | LAS-02 | laser | The design claims Class 1 in operation, either certified by the enclosure's maker for this laser power or by our own construction (then measured at every seam and window before first powder). | [21 CFR 1040.10(f)(1) protective housing; IEC 60825-1:2014 Class 1 (AEL 1.95 mW at 1070 nm, t > 100 s)](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR); IEC paywalled |
 | LAS-03 | laser | Every window an eye can reach has OD at 1070 nm >= what it can see: the full beam's Class 1 OD if it can see the direct or specular beam (and a rating for the direct beam), else the diffuse OD at its distance. | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.6 / Appendix optical density; IEC 60825-4 (window rating); OD = log10(H0/MPE) | secondary |
-| LAS-04 | laser | The beam path is enclosed from the fiber to the plate, and the fiber ends in an affixed collimator or an interlocked connector (a bare fiber end is a ~20 m hazard). | [21 CFR 1040.10(f)(1); ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) enclosed beam path; IPG YLR data sheet (affixed 5 mm collimator up to 400 W)](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR) |
+| LAS-04 | laser | The beam path is enclosed from the fiber to the plate, and the fiber ends in an affixed collimator or an interlocked connector (a bare fiber end is a ~28 m hazard). | [21 CFR 1040.10(f)(1); ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) enclosed beam path; IPG YLR data sheet (affixed 5 mm collimator up to 400 W)](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR) |
 | LAS-05 | laser | Every enclosure panel that opens without tools is interlocked so that opening it stops emission. | [21 CFR 1040.10(f)(2) safety interlocks](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
 | LAS-06 | laser | Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. Plain reed switches, microswitches and software do not count. | [ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md §2](https://www.fa.omron.co.jp/data_pdf/cat/d4ns_d4ns-sk_ds_e_9_9_csm1235.pdf) | secondary |
 | LAS-07 | laser | A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission. | ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops) | secondary |
@@ -126,6 +165,7 @@ the "How it was read" column says.
 | LAS-14 | laser | Service with the guard open is Class 4: eyewear OD at 1070 nm >= the full beam's OD (the alignment power's OD only if a hardware cap holds the laser there), a temporary controlled area and a written SOP (alignment with the guide laser or the lowest stable power). | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.4 (controlled area), §4.6 (PPE), alignment procedures; ANSI Z136.9-2013 (manufacturing environments; paywalled, not read) | secondary |
 | LAS-15 | laser | The laser is registered with BYU's laser safety program before first light. | [BYU Risk Management and Safety, Laser Safety program (page needs a BYU login; not read)](https://risk.byu.edu/ehs/shp/laser-safety) | not read (login) |
 | LAS-16 | laser | Warning signs and labels are on the machine and at the room or area entry. | [21 CFR 1040.10(g) labels; ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.7 signs](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR) |
+| GAS-00 | gas | The design states this area's inputs in the gate's schema: booleans are true or false, every choice is one of the listed values, numbers are finite and in range, no key is unknown (a misspelling is not ignored), and nothing is inherited across a change of type. Anything else fails, and so does an input the gate can't evaluate. | gate.py design schema (1.6: fail closed, after an independent review found inputs that passed by default) | repo |
 | GAS-01 | gas | Where a release can make the space O2-deficient, a fixed O2 monitor alarms at 19.5 % or higher, audibly and visibly inside and at the entry, and its relay closes the argon supply. | [IFC 2024 §319.3.9 -> §5307.2: ventilation per §5004.3 (not read), or a gas detection system or approved O2-depletion alarm, audible and visible in the room (§5307.2.1); OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-53-compressed-gases/section-5307-compressed-gases-not-otherwise-regulated) | read (§319.3.9; §5307 via the 2025 California Fire Code) |
 | GAS-02 | gas | A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation. | OSHA 29 CFR 1910.134(b); IFC 2024 §5307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md §5 (LBNL effects table) | secondary |
 | GAS-03 | gas | Process exhaust goes to the building exhaust or outdoors, unless the room's confirmed fresh air keeps it >= 19.5 % through a whole build. | [IFC 2024 §319.3.9 (ventilation); FT-1 day-0 plan (exhaust to the building exhaust)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.9) |
@@ -133,19 +173,21 @@ the "How it was read" column says.
 | GAS-05 | gas | The chamber can't be pressurized past its rating: a rated relief, a vent that can't be closed, or a pressure switch in the supply chain. | Design rule (FT-1 README: blocked exhaust takes the box from +10 to +22 mbar in 0.23 s; structural FEA, door opens at +22 mbar) | repo |
 | GAS-06 | gas | With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point. | [IFC 2024 §319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | secondary |
 | GAS-07 | gas | The exhaust passes a HEPA filter before it leaves the machine (condensate stays in a filter that can be changed under argon). | [IFC 2024 §319.3.7 (ancillary equipment approved for combustible powders); NFPA 484 (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.7) |
+| POW-00 | powder | The design states this area's inputs in the gate's schema: booleans are true or false, every choice is one of the listed values, numbers are finite and in range, no key is unknown (a misspelling is not ignored), and nothing is inherited across a change of type. Anything else fails, and so does an input the gate can't evaluate. | gate.py design schema (1.6: fail closed, after an independent review found inputs that passed by default) | repo |
 | POW-01 | powder | A dust hazard analysis (DHA) covers the powder, the machine and its filter before first powder. | NFPA 660 (2025) Ch. 7 (DHA) and Ch. 22 (metals, 22.15 AM), which absorbed NFPA 652 and 484 (paywalled; free read needs an NFPA account) | not read (account) |
 | POW-02 | powder | The powder's combustibility is tested (or test data accepted by the fire code official). | [IFC 2024 §319.3.4 powder evaluation (NFPA 484 or 652 tests)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read |
 | POW-03 | powder | Powder is loaded and unloaded in a glovebox, glove bag or enclosed transfer; never poured open. | NFPA 660 Ch. 22 (not read); FT-1 plan (glovebox); PR 266 safety.md §7 | secondary |
 | POW-04 | powder | Every conductive part in the powder path is bonded and grounded. | NFPA 77 and NFPA 660 Ch. 22 (paywalled; values as usually quoted, PR 266 safety.md §7.3) | not read (paywalled) |
 | POW-05 | powder | Cleanup uses a vacuum listed for combustible metal dust (Class II Div 1 Group E) or a wet separator; never a shop vacuum. | [IFC 2024 §319.3.7 (vacuuming equipment designed and approved); NFPA 660 Ch. 22 (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.7) |
 | POW-06 | powder | A Class D extinguisher is within 75 ft of travel; no water on a metal fire. | NFPA 10 Class D travel distance (paywalled; BYU Fire Marshal: 'an extinguisher within 75 feet', read by PR 266) | secondary |
-| POW-07 | powder | Inventory: at 5 lb (2.27 kg) or more, notify the local emergency response agency and keep a written emergency plan; stay within the IFC Chapter 50 maximum allowable quantities. | [NFPA 660 22.10.1.1 (as quoted in FT-1 day0/README.md); IFC 2024 §319.3.8](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | secondary |
+| POW-07 | powder | Inventory: at 5 lb (2.27 kg) or more, notify the local emergency response agency and keep a written emergency plan; stay within the IFC Chapter 50 maximum allowable quantities. Above 5 lb the gate needs the Fire Marshal's MAQ for this powder (powder.maq_kg): Chapter 50's limit depends on how the powder is classified. | [NFPA 660 22.10.1.1 (as quoted in FT-1 day0/README.md); IFC 2024 §319.3.8; IFC Chapter 50 tables (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | secondary |
 | POW-08 | powder | The filter and condensate are changed under argon and bagged out, or passivated by a written controlled procedure. | EOS condensate notice and Sintavia practice (via PR 266 safety.md §7.2); NFPA 660 (not read) | secondary |
 | POW-09 | powder | Anyone opening the chamber or handling powder outside the glovebox is in BYU's respiratory protection program. | [OSHA 29 CFR 1910.134](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134) | read |
 | POW-10 | powder | Powder is stored in closed, labeled, grounded containers, away from water. | NFPA 660 Ch. 22 (not read); PR 266 safety.md §7.3 | secondary |
 | POW-11 | powder | The printer is listed to UL 2011, or approved after a field evaluation by an approved agency. | [IFC 2024 §319.3.2 (an LPBF on argon is 'industrial': §319.2.1 item 4 excludes inert gas)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read |
 | POW-12 | powder | An operational permit from the fire code official before industrial AM begins. | [IFC 2024 §319.3.1](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read |
 | POW-13 | powder | Industrial AM only in an occupancy associated with manufacturing and within Chapter 50 quantities: the Fire Marshal's reading for a university lab (Group B) is needed for any LPBF, bought or assembled. | [IFC 2024 §319.3.12](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read |
+| ELE-00 | electrical | The design states this area's inputs in the gate's schema: booleans are true or false, every choice is one of the listed values, numbers are finite and in range, no key is unknown (a misspelling is not ignored), and nothing is inherited across a change of type. Anything else fails, and so does an input the gate can't evaluate. | gate.py design schema (1.6: fail closed, after an independent review found inputs that passed by default) | repo |
 | ELE-01 | electrical | Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). | NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted) | secondary |
 | ELE-02 | electrical | Every circuit the design uses is free: not assigned to another instrument on R4939's sheet E1.0 unless Facilities confirms it, or new. | CB 154 sheet E1.0 (fast-track day0/cb154-facility.md) | repo |
 | ELE-03 | electrical | The control panel is UL 508A listed, or built to UL 508A practice (listed parts, branch protection, SCCR marked) and accepted by field evaluation or OSHA's custom-equipment route. | NEC 409 (industrial control panels; not read); UL 508A (paywalled) | not read (paywalled) |
@@ -166,13 +208,13 @@ the "How it was read" column says.
 | LAS-03 | camera port: OD at 1070 nm not specified | camera-port window with OD >= 6 at 1070 nm (NoIR YAGW125: OD 7+, rated 300 W/cm² for 100 s) behind a baffle so it sees no direct or specular beam, or a camera housing that covers the port with tools [SAF-WIN-CAM] |
 | LAS-07 | achieved PL for the guard function not estimated | estimate the achieved PL for the lid function (one D4NS with fault exclusion + G9SE-201 -> PL d) and record it |
 | LAS-13 | surfaces reachable through the window are 'unknown': add a thick beam-catch plate or a stray-beam sensor in the chain | run the CAD's beam-hit check over the card's full ±88.9 mm field through the Ø90 window; if the feed tube or the floor in front of the deck is reachable, add a 1/4 in. 6061 beam-catch strip over them [SAF-BEAMCATCH] |
-| LAS-16 | no signs or labels | Class 4 signs and labels [SAF-SIGNS] |
+| LAS-16 | no signs or labels (service.signs_labels = False) | Class 4 signs and labels [SAF-SIGNS] |
 | GAS-01 | a full release (19.0 m3) takes the space to 19.1 % O2 and the fixed monitor is missing or incomplete (alarm >= 19.5 %, entry alarm, relay closing the supply) | horn/strobe at the entry on the OX-6's relay [SAF-O2-STROBE] |
-| POW-02 | no combustibility data planned | send published AlSi10Mg combustibility data to the Fire Marshal (test only if asked) |
-| POW-11 | not listed and no field evaluation planned | plan a field evaluation of the assembled machine [SAF-FIELD-EVAL] |
-| POW-12 | no operational permit planned | apply for the IFC §319.3.1 operational permit |
+| POW-02 | no combustibility data planned (powder_tested = 'none') | send published AlSi10Mg combustibility data to the Fire Marshal (test only if asked) |
+| POW-11 | not listed and no field evaluation planned (listing = 'none') | plan a field evaluation of the assembled machine [SAF-FIELD-EVAL] |
+| POW-12 | no operational permit planned (permit = 'none') | apply for the IFC §319.3.1 operational permit |
 | ELE-02 | 1PA-12 is assigned to Mastrex MX120 (planned) on E1.0; Facilities hasn't confirmed it is free | Facilities confirms 1PA-12 is free (the MX120 wasn't bought) and runs a new 20 A circuit for circuit B, or frees a second assigned circuit |
-| ELE-08 | no route to OSHA acceptance | keep a custom-equipment test record (OSHA 1910.399) or use the field evaluation |
+| ELE-08 | no route to OSHA acceptance (acceptance = 'none') | keep a custom-equipment test record (OSHA 1910.399) or use the field evaluation |
 
 `baseline()`: **PASS**. Approvals it still needs (all estimates, weeks low / expected / high):
 
@@ -195,10 +237,46 @@ the "How it was read" column says.
 The longest approval track runs 4 weeks (range 2–8) alongside ordering and assembly; after assembly the steps add 5.0 weeks (range 2.4–14).
 <!-- END asdrawn -->
 
+## The chamber run's architectures through the gate
+
+In FT-1 the argon chamber is also the laser enclosure, so every chamber the chamber run (issue #387) proposes
+changes LAS-01, LAS-03, LAS-05/06, LAS-13 and GAS-05. Its `options.csv` (at `fdffba3d`) leaves 14 of 15 rows at
+`safety_pass = na`. [`siblings.py`](siblings.py) reads each row's description, writes down what it assumes, and
+runs the gate on FT-1's baseline with that chamber in place
+([`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json), with each row's `changes` dict). **All but the
+acrylic glovebox pass, on conditions:**
+- FT-1's fixes carry over;
+- every door or lid that opens without tools carries a safety switch;
+- a box with walls under 3 mm of steel keeps a beam catch;
+- any stock glass viewport on a vacuum chamber is blanked or covered.
+
+The chamber run's own notes already say CH-11 fails and CH-12 needs its covers. This is the safety run's reading,
+not the chamber run's verdict, and wall thicknesses marked "not read" are assumptions.
+
+<!-- BEGIN chambers -->
+| Chamber row | Architecture | Gate | Failed rules, or what it needs to pass |
+|---|---|---|---|
+| CH-01 | FT-1's Saginaw 16x12x8 box (as drawn) | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
+| CH-02 | CH-01 with the braced g4b gantry | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
+| CH-03 | CH-01 with a welded g4b gantry | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
+| CH-04 | Wiegmann SSN4161208 16x12x8, 4 clamps | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
+| CH-05 | Wiegmann SSN4201608 20x16x8, 4 clamps | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
+| CH-06 | Saginaw SCE-16148CHNFSS 16x14x8, 2 clamps, 16 ga | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
+| CH-07 | Ideal Vacuum 12 in. aluminum cube, head on a closed riser | pass | safety switches on: front door |
+| CH-08 | Ideal Vacuum welded 304 chamber 12x12x16 in. | pass | safety switches on: front door |
+| CH-09 | Lesker BX1616S 16 in. box chamber | pass | safety switches on: front door |
+| CH-10 | LACO 18x20 in. top-loading pot, clamped lid | pass | safety switches on: lid, beam tube |
+| CH-11 | Cleatech 2500-2-A acrylic glovebox | fail | LAS-01: enclosure type 'clear_polymer' is not an opaque laser enclosure; LAS-05: glove ports opens without tools and is not interlocked; LAS-05: antechamber door opens without tools and is not interlocked |
+| CH-12 | MTI VGB-1 stainless vacuum glovebox, covered window, capped glove ports | pass | safety switches on: beam tube, viewing window cover, antechamber inner door, glove port caps |
+| CH-13 | 80/20 frame with 6.35 mm 6061 panels, front door | pass | safety switches on: front door, beam tube |
+| CH-14 | Outsourced 1.9 mm 304 sheet tub, 9.5 mm 6061 lid | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
+| CH-15 | Outsourced welded 304 box, 6 mm top, front door, closed riser | pass | safety switches on: front door |
+<!-- END chambers -->
+
 ## What assembling, rather than buying, changes
 
 **Approval time decides time to first print more than parts do.** The safety parts arrive within 14 days, while the
-approvals run 4 weeks alongside ordering and then up to 5 weeks after assembly (gate 1.5, all estimates; no BYU office
+approvals run 4 weeks alongside ordering and then up to 5 weeks after assembly (gate 1.6, all estimates; no BYU office
 publishes a timeline, and Edison's literature query found no published timelines either):
 
 <!-- BEGIN routes -->
@@ -208,7 +286,7 @@ publishes a timeline, and Edison's literature query found no published timelines
 | Assembled; field evaluation booked during procurement | pass | 4 (2–8) | 2.5 (0.9–8) | 6.5 (3.9–16) |
 | Bought, listed to UL 2011, Class 1 certified by its maker (interlock PL d, window OD 7 documented) | pass | 4 (2–8) | 1 (0.5–2) | 5 (3.5–10) |
 | Bought, not listed, maker documents Class 1, PL d and window OD; field evaluation booked during procurement | pass | 4 (2–8) | 2.5 (1–8) | 6.5 (4–16) |
-| Bought, not listed, nothing documented | **fail** LAS-03, LAS-07, LAS-13 | 4 (2–8) | 4.5 (2.2–13) | 8.5 (5.2–21) |
+| Bought, not listed, nothing documented | **fail** LAS-03, LAS-07, LAS-13 | 4 (2–8) | 4.5 (2.2–13) | none: fails the gate |
 <!-- END routes -->
 
 The parallel track is set by the new CB 154 circuit (2–8 weeks), the LSO's review of a lab-built enclosure and the
@@ -481,10 +559,10 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | Class 1 accessible emission limit (MPE x 7 mm pupil) | 1.92 mW | derived; IEC 60825-1:2014 gives 1.95 mW at 1070 nm |
 | Focused spot (1/e² diameter), Rayleigh range | 76 µm, 3.9 mm | Gaussian, M² 1.1 |
 | Peak irradiance at focus | 1.3e+07 W/cm² | same |
-| NHZ, collimated 5 mm beam (head off) | 9.2 km | divergence 0.30 mrad full |
-| NHZ, direct beam through the f-theta, from the focus | 140 m | 19.7 mrad full angle |
-| NHZ, specular off a bare Al plate (R 0.9) | 133 m | from the focus |
-| NHZ, fiber end if the collimator came off | 20 m | 140 mrad full angle; the YLR-300-AC's collimator is affixed, so this needs a broken fiber |
+| NHZ, collimated 5 mm beam (head off) | 13.0 km | divergence 0.30 mrad full at 1/e²; 1/e² angle ÷ √2 = the 1/e angle Z136.1's formula takes (gate 1.6; 1.0-1.5 and day0/lso_numbers.py used 1/e², √2 short) |
+| NHZ, direct beam through the f-theta, from the focus | 199 m | 19.7 mrad full angle at 1/e²; 1/e² angle ÷ √2 = the 1/e angle Z136.1's formula takes (gate 1.6; 1.0-1.5 and day0/lso_numbers.py used 1/e², √2 short) |
+| NHZ, specular off a bare Al plate (R 0.9) | 188 m | from the focus, as above |
+| NHZ, fiber end if the collimator came off | 28 m | 140 mrad full angle (taken as 1/e²); the YLR-300-AC's collimator is affixed, so this needs a broken fiber |
 | NHZ, diffuse off powder (rho 0.5 / rho 1) | 0.98 / 1.38 m | Lambertian, normal viewing |
 | Eyewear OD, direct 300 W / specular 270 W | >= 5.2 / >= 5.1 | OD = log10(H0/MPE), 7 mm pupil |
 | Eyewear OD, alignment at 30 W (10 %) | >= 4.2 | same; IPG states no minimum stable power on the sheet read |
@@ -574,7 +652,9 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
 | [`options.py`](options.py) → [`options.csv`](options.csv) | every safety option, in the shared format (`area = safety`) |
 | [`out/bundles.json`](out/bundles.json) | FT-1's safety items as drawn, with the fixes, and the parts alone |
 | [`out/option-gate.json`](out/option-gate.json) | each option's `with_changes()` dict and the gate's verdict |
-| [`reads/`](reads) | the three vendor-read passes of 2026-12-12 (laser, interlocks, gas and powder): price text, stock or lead text, URL, read time, method, and every blocked or hidden read |
+| [`reads/`](reads) | the vendor reads of 2026-12-12: three web passes (laser, interlocks, gas and powder), Uline and sand (`misc.csv`), and the lab-Pi browser's Edmund and Kentek reads (`rig.csv`); price text, stock or lead text, URL, read time, method, and every blocked or hidden read |
+| [`siblings.py`](siblings.py) → [`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json) | the chamber run's 15 architectures through the gate, with each one's assumptions and `changes` dict |
+| [`out/routes.json`](out/routes.json) | approval weeks and weeks to first print for the assembled and bought routes |
 | [`nhz.py`](nhz.py) → [`out/nhz-300w.md`](out/nhz-300w.md), [`.csv`](out/nhz-300w.csv) | the 300 W hazard numbers for the box and a bought enclosure |
 | [`tables.py`](tables.py) | refreshes this README's generated tables |
 | [`sources.md`](sources.md) | every code, regulation, institutional page and paper used, how each was read, what wasn't readable, and the spot checks of the vendor reads |
@@ -587,3 +667,9 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
   LSO, EHS and the Fire Marshal decide.
 - PL d as the required level for the lid function is our ISO 13849-1 risk-graph estimate (S2, F1, P2).
 - The burn-through, O₂ and approval-time numbers are estimates, labeled as such in the tables.
+- The gate checks that a design is well formed and meets the rules; it can't tell that a well-formed value is wrong
+  (a window's OD typed as 7 when it is 5). An independent review of 1.5 (2026-12-12) found inputs that passed by
+  default; 1.6 fails them, and the review's probes are tests. It also found the √2 error in the NHZ, which 1.6
+  corrects. The review's other notes:
+  - FT-1's optics are inherited unless a design restates them (f = 420 mm would change the LSI panel check);
+  - `thick_metal` is a declared category, not a calculation from `wall_thickness_mm`.

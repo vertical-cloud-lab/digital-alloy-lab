@@ -1,6 +1,6 @@
 {
- "gate_version": "1.5",
- "note": "all weeks are estimates; holidays not counted",
+ "gate_version": "1.6",
+ "note": "all weeks are estimates; holidays not counted; first_print_weeks is null for a route that fails the gate (gate 1.6)",
  "routes": [
   {
    "route": "Assembled (FT-1 with the fixes); field evaluation requested after assembly",
@@ -167,11 +167,7 @@
      13
     ]
    },
-   "first_print_weeks_if_build_3_4_6": [
-    5.2,
-    8.5,
-    21
-   ],
+   "first_print_weeks_if_build_3_4_6": null,
    "needs": [
     "CLASS1_MEASURE",
     "SOP",
