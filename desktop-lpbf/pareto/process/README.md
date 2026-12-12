@@ -221,6 +221,19 @@ facility condition is two 120 V 20 A circuits, or the controls run's plan C (208
   optics loop fed the head; the head can run dry (§8), but add tap water through L11 (≈ $100, estimate) for an
   even match.
 
+**For the control software (the controls run's `ftctl`):** the sets here and the fast track's scan programs
+(`process/scan_program.py` `PSETS`, 255 W nominal) are powers **at the powder**, the melt-pool model's incident power.
+The laser's setpoint is its output. With the optics as drawn the powder gets 0.87 of it, so the nominal set needs
+293 W at the laser (98 %) and the defocused 110 µm set needs the full 300 W.
+- **Calibrate the setpoint at the build plane:** the calorimetric dump of the S2 power ladder sits under the window
+  and the slide, and the scan programs' powers map to setpoints through that curve. Re-measure after each slide
+  change, since a sooted slide loses more.
+- **Compare against what reaches the powder:** `lasers.power_check` should compare a program's highest power with
+  the maximum delivered at the powder, 261 W as drawn (274 W with the NIR II slide), not the 300 W rating.
+- **If the curve were taken at the laser instead,** the 255 W set would reach the powder as 222 W. That is still
+  inside the AlSi10Mg window (lack of fusion at 137 W for that speed and hatch), but it is a different set, at
+  King about 19.
+
 ## Process window per plate at 300 W
 
 The usable window at the design spot (76 µm), 30 µm layers, plate at 200 °C, optics as drawn
