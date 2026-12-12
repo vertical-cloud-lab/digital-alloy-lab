@@ -10,6 +10,7 @@ Scenarios (each one change):
   recut_pickup    one re-cut of the flat parts after fit-up, OSH Cut Priority Rush picked up
   recut_shipped   the same re-cut, shipped
   chiller         a water-cooled laser on the TEYU CW-6000DN with its own circuit (Facilities says no to the loop)
+  stagger10       a vendor's second card order two weeks after its first instead of one
 """
 from __future__ import annotations
 
@@ -32,6 +33,9 @@ SCEN = {
     "recut_shipped": ({"FRONT_OSH_RECUT": "1", "FRONT_OSH_PICKUP": "0"}, {},
                       "the same re-cut shipped instead of picked up (+3 / +5 days)"),
     "chiller": ({}, {"cooling": "chiller"}, "Facilities says no to the loop: the TEYU CW-6000DN on its own circuit"),
+    "stagger10": ({"FRONT_STAGGER_WD": "10"}, {},
+                  "a vendor's second card order (the T3 pieces) two weeks after its first instead of one "
+                  "(mock_orders.py's STAGGER puts FT-1T3's own order on day 10)"),
     "cool_fast": ({"FRONT_PATCH": "cool_fast"}, {},
                   "Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4)"),
     "laser_ok": ({"FRONT_PATCH": "laser_ok"}, {},

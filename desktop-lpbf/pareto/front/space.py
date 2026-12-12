@@ -254,7 +254,9 @@ def bed_levels():
     h1 = PARTS["H1"]
     t3_add.append(line("H1t3", 8, "FT-1T3", "Cartridge heaters for the T3 bed (8)", "LulzBot", 8 * float(h1["unit_low"]),
                        8 * float(h1["unit_high"]), "the T3 bed's eight cartridges (lean: they come later)",
-                       f"{PARTS_SRC} H1 x 8", gate="FT-1T3 pieces made", status="quote"))
+                       f"{PARTS_SRC} H1 x 8", gate="FT-1T3 bed in, 86 L/min commissioning", status="quote"))
+    # (gated on the bed going in, not on the pieces: the pieces are an outside vendor's arrival from day 0, and a gate
+    # on them made the plan add that arrival to the heaters' delivery; reviewer finding of 2026-12-12)
     t3_meta = dict(coupon="e8_subsize", coupon_text="three sub-size ASTM E8 flat bars a build (11 mm tall blanks)",
                    plate="112 x 51 mm", gas=gas_meta("FT-1T3"), dose_layers_per_stroke=cfg("FT-1T3", "dose_factor_pulsed"),
                    layer_text=cfg("FT-1T3", "deposit_even_line"), heater_W=cfg("FT-1T3", "thermal_heater_held_200C_W"),
@@ -430,8 +432,10 @@ def d40_gas_levels():
     with no part of the bed at 2.5 m/s (mean 2.26 m/s), so the drawn nozzle runs at the repo's 32.4 L/min case."""
     rec = _gas_line("GZD40", "Ø40 slot nozzle to the gas run's recipe: laser-cut 5052 stack (MK-11a redrawn), 55 x 5 mm "
                     "slot with the deck as its floor, exit 15 mm before the plate, perforated layer and cloth "
-                    "(GAS-D40-OPT-OSHCUT)", 145.06 - 110.39, 262.51 - 110.39, "FT-0 -> FT-1 upgrade",
-                    "the gas run's Ø40 recipe, less the drawn MK-11a's OSH Cut price it replaces", GAS_SRC)
+                    "(GAS-D40-OPT-OSHCUT)", 145.06 - 13.56, 262.51 - 13.56, "FT-0 -> FT-1 upgrade",
+                    "the gas run's Ø40 recipe, less the drawn MK-11a it replaces at the made-part route's price "
+                    "(JLC3DP $13.56, lean/out/made-parts.csv; the credit was OSH Cut's $110.39 before a reviewer's "
+                    "finding of 2026-12-12)", GAS_SRC)
     return [
         Level("d40_gas", "na", "not the Ø40 bed", (), (), {}, "na", ""),
         Level("d40_gas", "drawn32", "the drawn MK-11 flat nozzle at 32.4 L/min", (), (),

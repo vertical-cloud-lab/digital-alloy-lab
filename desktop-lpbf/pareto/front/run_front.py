@@ -270,7 +270,7 @@ def _vendor_table(rows, full, d):
             "less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order "
             "with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. "
             "A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 "
-            "pieces go a week later as their own card order (mock_orders.py's stagger), or on a PO if they alone "
+            "pieces go a week later as their own card order (evaluate.STAGGER_WD), or on a PO if they alone "
             "are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the "
             "all-in carries the set as its level's lump sum."]
     return out
@@ -341,7 +341,7 @@ def bom(r, folder):
             for p in S.T3_PIECES:
                 xr = S.XOM[p]
                 if d["t3_route"] == "xometry":
-                    rows.append(dict(id=p, item=xr["name"][:120], vendor="Xometry (lowest tier)", qty=xr["qty_ft1"],
+                    rows.append(dict(id=p, item=xr["name"][:100] + " (Xometry's lowest tier)", vendor="Xometry", qty=xr["qty_ft1"],
                                      low_usd=float(xr["xometry_ft1_least_usd"]), high_usd=float(xr["xometry_ft1_least_usd"]),
                                      stage="FT-1T3", status="quote", group="made part: T3",
                                      source=f"{S.XOM_SRC} {xr['xometry_quote'] if 'xometry_quote' in xr else ''}"))

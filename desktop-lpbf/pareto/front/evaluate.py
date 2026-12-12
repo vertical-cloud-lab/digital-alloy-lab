@@ -198,9 +198,10 @@ def task_patch(d, t3pieces_wd=None, cube_wd=None):
         if cube:
             n = "cube frame and plates arrive (PO)"
             t[n] = (t[n][0], [], "ordered on day 0 (this design)", t[n][3])
-            if cube_wd is not None:
-                t["cube plates machined"] = (tuple(cube_wd), ["cube frame and plates arrive (PO)"],
-                                             "cube pieces outside (Xometry), fitted", "FT-1V")
+            if cube_wd is not None:      # an outside vendor's arrival from day 0, in parallel with the frame's
+                t["cube plates machined"] = (tuple(cube_wd), [], "cube pieces outside (Xometry), in hand", "FT-1V")
+                tr = "FT-1 -> FT-1V transfer"
+                t[tr] = (t[tr][0], t[tr][1] + ["cube frame and plates arrive (PO)"], t[tr][2], t[tr][3])
         for n in list(t):
             if n in scale and n in t:
                 (a, b), deps, bb, st = t[n]
@@ -517,14 +518,16 @@ def _labor_tasks(d):
 
 
 
-STAGGER_WD = 5      # mock_orders.py's stagger: a vendor's later order goes a week after its first
+STAGGER_WD = int(__import__("os").environ.get("FRONT_STAGGER_WD", "5"))   # a vendor's second card order goes a week
+# after its first (the week mock_orders.py puts between a vendor's stage orders; its STAGGER puts FT-1T3's own order
+# on day 10, two weeks: FRONT_STAGGER_WD=10 is that reading, a sensitivity)
 
 
 def card_rule(v, extra_usd, arr_wd):
     """Arrival (working days) of a second set of made pieces under the order model's card rule (lean_cost: an order's
     goods at the high price under $3,201, i.e. $3,500 with tax and $60 of shipping, go on a card; else a PO of 10-14
     working days). A vendor that also has the route's made-part order on day 0 takes the pieces in the same order
-    if the two still fit a card; if not, the pieces go a week later as their own order (mock_orders.py's stagger),
+    if the two still fit a card; if not, the pieces go a week later as their own order (STAGGER_WD),
     or on a PO requested on day 0 if they alone are over. Reviewer finding of 2026-12-12: the model had placed two
     card orders with Xometry on day 0."""
     if arr_wd is None:

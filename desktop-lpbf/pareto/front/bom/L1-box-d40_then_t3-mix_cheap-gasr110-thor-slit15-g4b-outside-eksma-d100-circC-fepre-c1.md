@@ -111,7 +111,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | lab | 2 | $0 | $0 | BYU (no purchase) | MK-03s, MK-24s |
 | lab H2D | 2 | $0 | $0 | BYU (no purchase) | MK-17b, MK-18a |
 
-Before tax and the shipping allowance. A vendor's order whose goods reach $3,201 at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 pieces go a week later as their own card order (mock_orders.py's stagger), or on a PO if they alone are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
+Before tax and the shipping allowance. A vendor's order whose goods reach $3,201 at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 pieces go a week later as their own card order (evaluate.STAGGER_WD), or on a PO if they alone are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
 
 ## BYU-side work
 

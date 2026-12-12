@@ -1,6 +1,6 @@
 # L1c-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2
 
-- Function score 0.979; weeks 5.1 / 6.6 / 15.1 (first print 2027-01-26 / 2027-02-04 / 2027-04-06, FT-1 FIRST BARS)
+- Function score 0.979; weeks 4.7 / 6.6 / 15.1 (first print 2027-01-22 / 2027-02-04 / 2027-04-06, FT-1 FIRST BARS)
 - All-in $81,199 / $102,541 / $136,109, with CB 154's facility work apart (R-FACILITY-APART); with it $84,609 / $110,681 / $161,629
 - Safety: pass
 
@@ -111,7 +111,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | lab | 2 | $0 | $0 | BYU (no purchase) | MK-03s, MK-24s |
 | lab H2D | 2 | $0 | $0 | BYU (no purchase) | MK-17b, MK-18a |
 
-Before tax and the shipping allowance. A vendor's order whose goods reach $3,201 at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 pieces go a week later as their own card order (mock_orders.py's stagger), or on a PO if they alone are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
+Before tax and the shipping allowance. A vendor's order whose goods reach $3,201 at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 pieces go a week later as their own card order (evaluate.STAGGER_WD), or on a PO if they alone are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
 
 ## BYU-side work
 
@@ -138,10 +138,9 @@ Before tax and the shipping allowance. A vendor's order whose goods reach $3,201
 
 ## Critical chain (early end, working days from Mon Dec 14)
 
-- FT-1T3 pieces made: parts in: day 2
-- FT-1T3 pieces made: day 24
-- FT-1T3 bed in, 86 L/min commissioning: day 24.6
-- FT-1 FIRST BARS: day 25.3
+- FT-1T3 pieces made: day 22
+- FT-1T3 bed in, 86 L/min commissioning: day 22.6
+- FT-1 FIRST BARS: day 23.3
 
 ## Critical chain (late end)
 

@@ -1,7 +1,7 @@
 # L1-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1
 
 - Function score 0.784; weeks 4.9 / 7.4 / 15.4 (first print 2027-01-25 / 2027-02-10 / 2027-04-08, FT-1 FIRST COUPONS)
-- All-in $62,430 / $78,887 / $96,450, with CB 154's facility work apart (R-FACILITY-APART); with it $66,390 / $88,402 / $124,170
+- All-in $62,544 / $79,001 / $96,565, with CB 154's facility work apart (R-FACILITY-APART); with it $66,504 / $88,516 / $124,285
 - Safety: pass
 
 ## The levels
@@ -34,7 +34,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 
 | Line | Low | Expected | High | Note |
 |---|---:|---:|---:|---|
-| Bought parts (listing prices) | $39,960 | $48,618 | $57,277 | lines below |
+| Bought parts (listing prices) | $40,057 | $48,715 | $57,374 | lines below |
 | Freight inside listing prices (not taxed) | $354 | $504 | $654 | lasers' and scan head's freight |
 | Made parts (outside vendors) | $3,696 | $3,696 | $3,696 | [lean/out/made-parts.csv](../../../../desktop-lpbf/fast-track/lean/out/made-parts.csv) |
 | Filament: 1 kg PC, 1 kg PETG | $41 | $49 | $57 | [lean/prices.csv](../../../../desktop-lpbf/fast-track/lean/prices.csv) |
@@ -43,7 +43,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | Powder's hazmat freight (not taxed) | $50 | $100 | $150 | estimate |
 | Consumables | $100 | $200 | $300 | estimate |
 | Shipping not in the listings (allowance) | $676 | $1,356 | $2,036 | lean_cost.SHIP_EST a vendor order |
-| Sales tax, 7.45 % (Provo) | $3,312 | $4,057 | $4,802 | on goods |
+| Sales tax, 7.45 % (Provo) | $3,319 | $4,064 | $4,809 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
 | CB 154 circuits, estimate (*facility work*) | $300 | $600 | $1,200 | plan C: EL-CIRC-C ([desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (merged)) |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping | $448 | $462 | $490 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
@@ -52,12 +52,12 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate (*facility work*) | $2,500 | $6,000 | $20,000 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged); IFC 2024 319.3.2 |
 | Cabinet power supplies, right-sized (EL-PSU-RIGHT), with tax | $397 | $420 | $525 | [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (merged) EL-PSU-RIGHT |
 | CB 154 cooling work: Facilities' chilled-water tie-in, estimate (*facility work*) | $500 | $1,250 | $2,000 | [desktop-lpbf/fast-track/cooling/README.md](../../../../desktop-lpbf/fast-track/cooling/README.md) §4 ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411)): an allowance |
-| Contingency, 10 % | $5,338 | $7,012 | $9,846 | not on labor |
+| Contingency, 10 % | $5,348 | $7,023 | $9,856 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $6,177 | $8,742 | $11,307 | 18.0-35.0 days x 8 h x 1, 16 h hand work, 16-40 h changes, 44 orders, 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | [desktop-lpbf/pareto/controls/hours.py](../../../../desktop-lpbf/pareto/controls/hours.py) and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
-| **All-in, facility work apart** | **$62,430** | **$78,887** | **$96,450** | |
-| **With facility work** | **$66,390** | **$88,402** | **$124,170** | |
+| **All-in, facility work apart** | **$62,544** | **$79,001** | **$96,565** | |
+| **With facility work** | **$66,504** | **$88,516** | **$124,285** | |
 
 ## Vendors (each line's vendor; how the order is bought)
 
@@ -79,9 +79,9 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | eBay: scan head | 1 | $1,286 | $1,360 | eBay (card) | L3 |
 | Global Industrial | 3 | $1,251 | $1,251 | card | S15, S17, B1 |
 | OSH Cut | 16 | $1,029 | $1,029 | made-part order $1,029: card | MK-01, MK-02b, MK-02c, MK-02d, MK-02e, MK-08d, MK-08e, MK-09a, MK-09d, MK-09e, MK-09f, MK-12 ... |
+| OSH Cut (fixturing plates) | 4 | $592 | $999 | card | B2, B5, B9, GZD40 |
 | Digilent | 1 | $815 | $965 | card | C3 |
 | TRC Electronics | 2 | $598 | $918 | card | L6, H2b |
-| OSH Cut (fixturing plates) | 4 | $495 | $902 | card | B2, B5, B9, GZD40 |
 | Safety Emporium | 1 | $796 | $796 | card | S19 |
 | Alpha Omega | 1 | $0 | $791 | card | G8 |
 | eBay: O2 analyzer | 1 | $650 | $780 | eBay (card) | G5 |
@@ -107,7 +107,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | lab | 1 | $0 | $0 | BYU (no purchase) | MK-03s |
 | lab H2D | 2 | $0 | $0 | BYU (no purchase) | MK-17b, MK-18a |
 
-Before tax and the shipping allowance. A vendor's order whose goods reach $3,201 at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 pieces go a week later as their own card order (mock_orders.py's stagger), or on a PO if they alone are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
+Before tax and the shipping allowance. A vendor's order whose goods reach $3,201 at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 pieces go a week later as their own card order (evaluate.STAGGER_WD), or on a PO if they alone are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
 
 ## BYU-side work
 

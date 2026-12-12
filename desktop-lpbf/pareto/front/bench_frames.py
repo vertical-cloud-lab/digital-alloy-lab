@@ -95,7 +95,8 @@ def main():
     def req_picks(mask, col):
         f = d[mask].copy()
         f["function_score"] = f[col]
-        f["s_frame"] = f["s_frame_bench"] if col == "function_bench" else f["s_frame"]
+        f["s_frame"] = f[{"function_bench": "s_frame_bench", "function_bench_fine": "s_frame_bench_fine"}.get(
+            col, "s_frame")]
         rows = []
         for _, r in f.iterrows():
             row = {k: (str(v) if not isinstance(v, str) else v) for k, v in r.items()}
@@ -128,21 +129,23 @@ def main():
     bench2 = {k: series(v[0], F_BENCH_FINE) for k, v in RIGID_FINE.items()}
     s2 = d["frame"].map(lambda k: s_frame(bench2[k]) if k in bench2 else np.nan)
     ok2 = s2.notna() & (d["s_frame"] > 0)
-    d["function_bench"] = d["function_score"]
-    d.loc[ok2, "function_bench"] = d.loc[ok2, "function_score"] * (s2[ok2] / d.loc[ok2, "s_frame"]) ** E.WEIGHTS["frame"]
-    d["s_frame_bench"] = s2.where(ok2, d["s_frame"])
-    fine_front = RF.nondominated(obj("function_bench"))
-    fine_picks = req_picks(fine_front, "function_bench")
-    drop2 = (d["function_score"] - d["function_bench"])[plan_front]
+    # its own columns: the 12/25 mm case's "function_bench" stays for the tables below (reviewer finding, 2026-12-12)
+    d["function_bench_fine"] = d["function_score"]
+    d.loc[ok2, "function_bench_fine"] = (d.loc[ok2, "function_score"]
+                                         * (s2[ok2] / d.loc[ok2, "s_frame"]) ** E.WEIGHTS["frame"])
+    d["s_frame_bench_fine"] = s2.where(ok2, d["s_frame"])
+    fine_front = RF.nondominated(obj("function_bench_fine"))
+    fine_picks = req_picks(fine_front, "function_bench_fine")
+    drop2 = (d["function_score"] - d["function_bench_fine"])[plan_front]
     res["fine_mesh"] = dict(
         f_bench_Hz=round(F_BENCH_FINE, 1), rigid_as_drawn_Hz=FINE_RIGID, bench_as_drawn_Hz=FINE_BENCH,
         frames={k: dict(rigid_Hz=round(RIGID_FINE[k][0], 1), bench_Hz=round(bench2[k], 1),
                         s_frame_bench=round(s_frame(bench2[k]), 3)) for k in RIGID_FINE},
-        front=int(fine_front.sum()), knee=knee(fine_front, "function_bench"), picks=fine_picks,
+        front=int(fine_front.sum()), knee=knee(fine_front, "function_bench_fine"), picks=fine_picks,
         front_drop=dict(min=round(float(drop2.min()), 3), max=round(float(drop2.max()), 3)),
         left_front=sorted(set(d[plan_front]["id"]) - set(d[fine_front]["id"])),
         joined_front=sorted(set(d[fine_front]["id"]) - set(d[plan_front]["id"])),
-        pick_function=dict(zip(d[plan_front]["id"], d[plan_front]["function_bench"].round(3))))
+        pick_function=dict(zip(d[plan_front]["id"], d[plan_front]["function_bench_fine"].round(3))))
     (HERE / "bench_frames.json").write_text(json.dumps(res, indent=1))
 
     by_id = d.set_index("id")
