@@ -692,8 +692,10 @@ HEADS += [
         listing(1500.0, 50.0, 400.0), LEAD_US, 10.0, "yes",
         "Rated 1,000 W at 1064 nm with air cooling at 100 % duty (SCANLAB), over three times the laser, so the head "
         "needs no water; its 1080 nm coating suits the 1070 nm lasers. Listed as new, open box, but seen only in photos: check "
-        "both axes with the guide laser before full power, and measure k, since its mirror spacing differs from the "
-        "hurrySCAN 25's.",
+        "both axes with the guide laser before full power. Back reflection: its new mount must hold the Y mirror no more "
+        "than 31.5 mm before the lens's first surface (the hurrySCAN 25 as drawn: 18.6) for the Ø40 to stay under 1 uW "
+        "along galvo 2; SCANLAB's drawing doesn't give the mirror's height, so measure it, and k, on the head "
+        "(telecentricity.py).",
         dict(aperture_mm=20, rated_W="1000 @ 1064 nm, air-cooled, 100 % duty (SCANLAB)",
              cooling="air standard, water optional", coating="1080 nm (listing title)",
              protocol="digital SL2-100 or XY2-100 Enhanced, by build (the listing's generic text names both and "
@@ -701,6 +703,8 @@ HEADS += [
              supply="30 or 48 V DC, 6 A max (SCANLAB; the listing's generic text: '+- 15V DC (max 6A) or a 30V/48V "
                     "DC rail depending on the specific integration revision block'; a supply is in the high cost)",
              scan_angle_rad="+-0.35 optical, typical", beam_displacement_mm=25.25,
+             y_mirror_max_mm_before_lens_d40="31.5 (corner reading, 300 W, 5 mm beam; telecentricity.py)",
+             k_galvo1_y_mirror_as_hurryscan="0.502 (0.483 on the hurrySCAN 25)",
              mark_speed_m_s_f160=1.0, mark_speed_m_s_f254="1.59 (1.55 on the model's 0.05 m/s grid)",
              position_speed_m_s_f160=11.0, typical_field_mm_f160="60 x 60 (SCANLAB)",
              drift="offset < 20 urad/K, gain < 15 ppm/K", repeatability_urad_rms=2, weight_kg=5.8,
@@ -723,7 +727,10 @@ HEADS += [
         "settle this unit's build. Its build sets the card: XY2-100 Enhanced for the RTC4 (LO-CARD-01), SL2-100 for an "
         "RTC5 (LO-CARD-03/04). High adds a 48 V 6 A supply, cables and a return risk ($400, ESTIMATE). The "
         "air-cooled alternative to LO-HEAD-01, and faster: the model's AlSi10Mg rate rises about 11 % in focus "
-        "and 10 % at 110 um, and the three-bar build drops about 9 % (head_speed.py)."),
+        "and 10 % at 110 um, and the three-bar build drops about 9 % (head_speed.py). SCANLAB's intelliSCAN data sheet "
+        "(https://www.scanlab.de/sites/default/files/2025-07/SCANLAB-intelliSCAN-EN.pdf, p. 5, read 10:16Z) draws the "
+        "20/30 housing at 180 x 140 x 206.9 mm with the same 25.25 mm beam displacement, but doesn't dimension the "
+        "beam-in height above the exit face, which sets k along galvo 2 with the new mount (telecentricity.py)."),
 ]
 
 LENSES += [

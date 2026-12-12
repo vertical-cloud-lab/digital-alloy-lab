@@ -29,7 +29,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
   collimator fail it, and four chamber options' stainless catches fail it at 300 W with any optics.
 - **One option worth weighing:** an air-cooled intelliSCAN III 20 (rated 1 kW, ≈ $1,500, listed new and open box)
   takes the water off the head and is 10–11 % faster in the model, at the cost of a 30/48 V supply, a new mount
-  and the right interface build.
+  (its Y mirror within 31.5 mm of the lens, for back reflection) and the right interface build.
 
 ## The answer
 
@@ -294,8 +294,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      What it costs: a 30 or 48 V, 6 A supply instead of the fast track's ±15 V (SCANLAB's figure); the right build
      for the card (XY2-100 Enhanced for the RTC4, SL2-100 for an RTC5), which the listing doesn't settle (its
      description reads as generic model text: it names both builds, says the head "pairs directly with SCANLAB
-     RTC5 or RTC6", and gives "± 15V DC (max 6A) or a 30V/48V DC rail"); a new head mount in the CAD; and
-     a k check, since its mirror spacing differs (beam displacement 25.25 mm against the hurrySCAN 25's 29.9).
+     RTC5 or RTC6", and gives "± 15V DC (max 6A) or a 30V/48V DC rail"); and a new head mount in the CAD,
+     which must hold the head's Y mirror no more than 31.5 mm before the lens's first surface (the hurrySCAN 25 as
+     drawn: 18.6) to keep the Ø40 under 1 µW along galvo 2. SCANLAB's drawing gives the mirror spacing (25.25 mm,
+     against 29.9) but not the mirror's height, so measure it on the head. With the Y mirror where the hurrySCAN
+     25's is, galvo 1's k rises from 0.48 to 0.50 ([`out/telecentricity.md`](out/telecentricity.md)).
      The older intelliSCAN 20 is rated 2,000 W air-cooled ([LO-HEAD-04](options.csv), ≈ $2,500; that listing wasn't
      on PicClick's mirror at 08:47Z). Of 31 intelliSCAN 20 titles on PicClick's search page, 16 are the III
      generation; the cheapest, at $499, is listed "Won't Move In X", and the next is $899.
@@ -319,7 +322,8 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   - `PR-<plate>-R300d110-AL` / `-SS`, defocused, optics as drawn: the recommended set.
   - `R300d110s`, the same with the NIR II slide: AlSi10Mg 14.6 cm³/h, 316L 9.5.
   - `R300d110i`, the same on the air-cooled intelliSCAN III 20 (LO-HEAD-08): AlSi10Mg 15.4 cm³/h and three bars in
-    5.0 h (30 % absorbed); 316L 9.0, as before. Its back-reflection margins assume the hurrySCAN 25's k.
+    5.0 h (30 % absorbed); 316L 9.0, as before. Its back-reflection margins assume the hurrySCAN 25's k, which
+    holds if its mount keeps the Y mirror within 31.5 mm of the lens's first surface (§8).
   - `R300`, in focus: the baseline.
   - `R200`, the 200 W laser.
 - **The other routes** (`R300c`, `R300c40` with 40 µm layers, `R300f330`, `R400m`, `RQ300`) carry the alternatives.

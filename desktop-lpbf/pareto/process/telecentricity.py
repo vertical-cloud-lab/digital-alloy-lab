@@ -93,6 +93,11 @@ def k_edmund(E, dt=None):
 # optics_v2.py v2_pupil): the Y mirror (galvo 2) 18.6 mm before the lens's first surface, the X mirror (galvo 1) 29.88
 # mm beyond it (SCANLAB's beam displacement b). LINOS recommends m2 23.0 and m1 25.6 for this lens.
 HEAD_AS_DRAWN = dict(m2=18.6, m1=29.88)
+# SCANLAB's intelliSCAN III 20 (LO-HEAD-08): its X mirror 25.25 mm beyond the Y mirror (beam displacement, dimension a,
+# in the intelliSCAN data sheet's drawing, p. 5, read 2026-12-12T10:16Z; the 2019 edition gives the same). The drawing
+# doesn't dimension the beam-in height above the exit face, so where its Y mirror sits before the lens is set by the new
+# mount; here it is put where the hurrySCAN 25's is.
+IS3_20 = dict(m1=25.25, url="https://www.scanlab.de/sites/default/files/2025-07/SCANLAB-intelliSCAN-EN.pdf")
 
 
 def transfer_288(reading, m2=None, m1=None):
@@ -122,6 +127,7 @@ def main():
     for rd in ("corner", "edge"):
         res["transfer"][rd] = transfer_288(rd, **HEAD_AS_DRAWN)
         res["transfer"][rd + ", LINOS spacing"] = transfer_288(rd)
+        res["transfer"][rd + ", intelliSCAN III 20"] = transfer_288(rd, m2=HEAD_AS_DRAWN["m2"], m1=IS3_20["m1"])
     for name, L in LENSES.items():
         if L["DT"] is None:
             continue
@@ -135,6 +141,7 @@ def main():
           "288 as drawn, edge, galvo 2": tr["edge"]["k_288_galvo2"],
           "288 as drawn, edge, galvo 1": tr["edge"]["k_288_galvo1"],
           "288 at LINOS's spacing, corner, galvo 2": tr["corner, LINOS spacing"]["k_288_galvo2"],
+          "288 on the intelliSCAN III 20, corner, galvo 1": tr["corner, intelliSCAN III 20"]["k_288_galvo1"],
           "499 at its spacing, corner, galvo 2": res["sheets"]["4401-499-000-26"]["corner"]["galvo2"]}
     res["edmund"] = {n: dict(k_ep=k_edmund(E), k_ep_with_scanner=k_edmund(E, E["DT_scanner"]),
                              k_galvo2_head=k_edmund(E) + HEAD_AS_DRAWN["m1"] / 2 / E["f"]) for n, E in EDMUND.items()}
@@ -218,6 +225,18 @@ def main():
            "galvo 2; turning the head or the plate layout by 90 degrees would put the Ø40's near edge inside it.",
            f"- **The edge reading gives k {e['k_288_galvo2']:.2f} along galvo 2** ({e['k_288_galvo1']:.2f} along galvo "
            "1), and every plate passes by 2 mm or more.",
+           f"- **On the intelliSCAN III 20 (LO-HEAD-08)** the X mirror is {IS3_20['m1']} mm beyond the Y mirror "
+           f"({HEAD_AS_DRAWN['m1']} on the hurrySCAN 25; [SCANLAB's data sheet]({IS3_20['url']}), p. 5). Along galvo 2 k "
+           "depends only on how far the Y mirror sits before the lens's first surface, which the new mount sets: the "
+           f"Ø40's near edge stays under 1 uW up to {c['m2_max_d40_mm']:.1f} mm on the corner reading, "
+           f"{c['m2_max_d40_mm'] + c['z_first_288'] - L288['FFL']:.1f} mm above flange A (the hurrySCAN 25 as drawn: "
+           f"{HEAD_AS_DRAWN['m2']} and {HEAD_AS_DRAWN['m2'] + c['z_first_288'] - L288['FFL']:.1f}). SCANLAB's drawing "
+           "doesn't dimension the beam-in height above the exit face, so measure it on the head. With the Y mirror "
+           f"where the hurrySCAN 25's is, galvo 2 keeps k {c['k_288_galvo2']:.2f} and galvo 1 rises from "
+           f"{c['k_288_galvo1']:.3f} to {t['corner, intelliSCAN III 20']['k_288_galvo1']:.3f}, and its 1 uW circle "
+           f"from {D.br_r_limit(300.0, 5.0, c['k_288_galvo1']):.1f} to "
+           f"{D.br_r_limit(300.0, 5.0, t['corner, intelliSCAN III 20']['k_288_galvo1']):.1f} mm, still past the Ø40's "
+           "near edge, so the plates' offset stays along galvo 2.",
            "- First order: a point pupil, no pupil aberration, and the 526's principal plane moved to the 288 by "
            "scaling with f.",
            "- **Measure k on the real head before the first full-power layer.** With the main laser locked out, put a "

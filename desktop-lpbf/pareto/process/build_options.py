@@ -70,7 +70,8 @@ ROUTES = [   # (route id, laser, optic, layer um, transmission key or None = as 
      "LO-LAS-01|LO-COL-01|LO-HEAD-01|LO-LENS-01|LO-CARD-01"),
     ("R300d110i", "YLR-300-AC", "f254_d110_is3", 30.0, None,
      "YLR-300-AC on the air-cooled intelliSCAN III 20 (1.0 m/s at f = 160), f = 254.4 defocused to 110 um, 30 um "
-     "layers (back-reflection k as for the hurrySCAN 25: unmeasured for this head)",
+     "layers (back-reflection k as for the hurrySCAN 25, which holds if its mount keeps the Y mirror within 31.5 mm "
+     "of the lens's first surface: SCANLAB's drawing doesn't give the height; measure it)",
      "LO-LAS-01|LO-COL-01|LO-HEAD-08|LO-LENS-01|LO-CARD-01"),
     ("R300d110s", "YLR-300-AC", "f254_d110", 30.0, "NIR II slide (Edmund 29-621)",
      "YLR-300-AC, 110 um spot by defocus, with the NIR II cover slide (optics 0.913)",
