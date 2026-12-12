@@ -432,17 +432,20 @@ LASERS = [
          new_used="refurbished (the listing's condition field; parts.csv says seller refurbished)",
          origin="not recorded; ships from Houston TX", power_W=200, wavelength_nm=1070, M2=1.1,
          M2_basis="IPG's YLR-SM series figure", core_um="", beam_mm=5.0, beam_basis="affixed collimator, as L1",
-         cooling="water (probable, from a reseller's page for the model)", chiller_needed="probably",
-         mains="110-230 V, 800 W typical, per IPG's older YLR-SM sheet and a reseller's page; this unit's label not read",
-         mains_V="110-230 (label to confirm)", mains_phase=1, mains_A=4.0, mains_A_basis="800 W at 208 V, pf 0.95",
+         cooling="water (the listing's photos show water fittings under a WATER label; parts.csv: it needs the chiller, L10)",
+         chiller_needed="yes",
+         mains="230 V, 10 A on this unit's type plate (listing photos read 2026-12-10: parts.csv L1b, "
+               "cad/vendor/laser-optics/FIDELITY.md); IPG's older YLR-SM sheet gives the model 110-230 V, 800 W typical",
+         mains_V="230 (type plate); 110-230 for the model", mains_phase=1, mains_A=4.0,
+         mains_A_basis="800 W at 208 V, pf 0.95",
          input_W=800, input_W_basis="IPG's older sheet (typical)", amps_120_key="L1b", cb154_circuit=V120,
-         cb154_note="a 120 V 20 A circuit of its own (7.0 A): an existing NEMA 5-20 only if Facilities frees one "
-                    "(1PA-12), else a new single-pole circuit; plus circuit C if water-cooled. On 208/240 V it uses circuit A",
+         cb154_note="its type plate reads 230 V, so circuit A (208/240 V, two-pole) as L1, plus circuit C for its "
+                    "chiller; a 120 V 20 A circuit of its own (7.0 A) only if IPG confirms this unit takes 110-120 V",
          listing_usd=2450.0, price_note="listed", report_total_usd="",
          lead_text="shipping within the US (3-8 working days, as L1)", lead_wd=(3, 8), returns="30-day returns",
          ft1_change="none (same series as L1); the hatch narrows to 0.08 mm: 77 % of the area rate",
          run="PR 376 (120 V run)", rank=2, score="", score_max="",
-         risk="Its label hasn't been read: 120 V operation rests on the series' older sheet; probably needs a chiller",
+         risk="Its type plate reads 230 V: it runs on 120 V only if IPG confirms it; water-cooled, so it needs a chiller",
          screenshot="", source=src(C_, "§3 rank 2, §8") + "; " + src(A_, "§3 L1b") + "; parts.csv L1b",
          status="listed"),
     # ---------------- PRC-made (PR 374) ----------------
@@ -772,8 +775,9 @@ RISKS = [
     dict(id="R5", risk="A 120 V laser trades the electrical work for the laser's own lead time",
          affects="first light", configurations="the 120 V lasers (L1v1 and the rest)",
          how_likely="the new YLR-300-AC is by quote and 'probably 10-12 weeks'; the one used unit found is as-is from abroad",
-         how_bad="10-12 weeks if bought new; the fastest 120 V path is L1b, if its label reads 110-230 V (77 % of the area rate)",
-         mitigation="Ask IPG for a quote and ask L1b's seller for its label, both on day 0",
+         how_bad="10-12 weeks if bought new; the 200 W backup (L1b) is no 120 V path unless IPG confirms it: its type "
+                 "plate reads 230 V (listing photos; parts.csv L1b)",
+         mitigation="Ask IPG for a quote, and whether L1b's 230 V unit takes 110-120 V, both on day 0",
          source=src(C_, "§8 Recommendation"), status="listed"),
     dict(id="R6", risk="PRC-made lasers: no price, duty or lead time until quoted",
          affects="cost and first light; also a new driver, a QBH collimator and a coating check at 1080 nm",
@@ -2210,8 +2214,8 @@ def build_power():
                     f"{amp:.1f} A at 120 V: over a 20 A circuit's 16 A continuous limit, so a new 30 A circuit, about "
                     "as much work as the 208/240 V circuit")
                 if L["id"] == "L1b":
-                    row["check_conclusion"] += ("; this rests on the series' older sheet (110-230 V): the unit's label "
-                                                "hasn't been read. On 208/240 V it would use circuit A instead")
+                    row["check_conclusion"] += ("; but this unit's type plate reads 230 V (listing photos), so it "
+                                                "uses circuit A unless IPG confirms it takes 110-120 V")
             else:
                 row["laser_circuit"] = "circuit A: 208/240 V single-phase, two-pole 15 A, with a lockable disconnect"
                 for k in ("fits_own_20A", "fits_own_30A", "fits_20A_shared_with_other_loads",

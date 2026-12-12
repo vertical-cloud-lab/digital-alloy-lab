@@ -1,29 +1,31 @@
 {
- "video_id": "kzvd8kmrozY",
- "url": "https://youtu.be/kzvd8kmrozY",
- "version": 2,
- "replaces": "KZq7omeYP78 (out/upload-v1.json), which should be set to private; the upload token cannot do that",
+ "video_id": "oSsRTbREyzc",
+ "url": "https://youtu.be/oSsRTbREyzc",
+ "version": "3.1",
+ "supersedes": "kzvd8kmrozY (version 2, out/upload-v2.json); it also corrects JgtzrobaLdU (version 3, out/upload-v3.json). Both are left as they are: the upload token cannot change a video's privacy, and Sterling's session handles version 2 and the playlist",
  "channel": "BYU Vertical Cloud Lab",
- "uploaded_utc": "2026-12-12T03:34:08Z",
- "published_utc": "2026-12-12T03:34:48Z",
+ "uploaded_utc": "2026-12-12T12:43:59Z",
+ "published_utc": "2026-12-12T12:44:56Z",
  "privacy": "public",
  "notify_subscribers": false,
- "duration": "14:54",
- "read_back_utc": "2026-12-12T03:36:24Z",
+ "duration": "28:39",
+ "title_file": "out/title.txt",
+ "description_file": "out/description.txt (the helper appends 'Requested in' and the triggering comment's link)",
+ "read_back_utc": "2026-12-12T12:45:03Z",
  "read_back": {
   "privacyStatus": "public",
   "uploadStatus": "processed",
   "processingStatus": "succeeded",
-  "duration": "PT14M54S",
+  "duration": "PT28M40S",
   "definition": "hd",
-  "description_characters": 4891,
-  "chapter_lines": 9
+  "description_characters": 4935,
+  "chapter_lines": 9,
+  "title": "Desktop LPBF fast track: which machine, laser and parts route? (decision video v3.1, PR 294)"
  },
- "file": "decision.mp4",
- "file_bytes": 67083822,
- "file_sha256": "7d9427659ce18d7a739d00ec0f39ab2a216d859c718b5ce9743770d5f91eb760",
- "title": "Desktop LPBF fast track: which machine, laser and parts route? (decision video v2, PR 294)",
- "description": "out/description.txt, with the helper's line \"Requested in <the triggering comment>\" added; its links are at commit 046af90363e1",
- "uploaded_with": "youtube/yt_service.py on main (upload_video, the upload-only token)",
- "note": "The upload token cannot change a video's privacy, title or description afterwards, or add it to a playlist."
+ "commits": {
+  "video_files": "7553d96",
+  "sources_md": "b3b372e",
+  "description": "707bbee",
+  "analysis_files": "256a710"
+ }
 }
