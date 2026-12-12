@@ -543,9 +543,13 @@ class NetworkQLogEI(AcquisitionFunction):
         z = self.base_samples(X.shape[-2])
         f = self.network.samples(X, z)[..., -1]  # n x batch x C x q
         if self.log:
-            # log improvement per sample, smoothed as in qLogExpectedImprovement
-            obj = fatmax(f, dim=-1, tau=self.tau_max)  # n x batch x C
-            log_imp = log_fatplus(obj - self.best_f, tau=self.tau_relu)
+            # as in qLogExpectedImprovement: log improvement per point, then a smooth
+            # max over the q points in log space (a relative error of at most q**tau_max).
+            # The step 3 runs in results/mcmc_batch used an earlier version that smoothed
+            # the max in output units, which adds up to tau_max * log(q) to the improvement
+            # and so rewards a candidate whose value is close to a pending point's.
+            log_imp = log_fatplus(f - self.best_f, tau=self.tau_relu)  # n x batch x C x q
+            log_imp = fatmax(log_imp, dim=-1, tau=self.tau_max)  # n x batch x C
             log_imp = log_imp.movedim(-1, 1)  # n x C x batch
             return logmeanexp(log_imp.reshape(-1, *log_imp.shape[2:]), dim=0)
         imp = (f.max(dim=-1).values - self.best_f).clamp_min(0)

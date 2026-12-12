@@ -617,7 +617,9 @@ def stage_run(args: argparse.Namespace) -> None:
     for seed in args.seeds:
         for fam in args.families:
             for method in args.methods:
-                path = OUT / fam / f"{method}_seed{seed}.json"
+                # RUN_OUT redirects the per-seed results (not the cached initial fits),
+                # e.g. to rerun one method after a fix without touching the recorded runs
+                path = Path(os.environ.get("RUN_OUT", OUT)) / fam / f"{method}_seed{seed}.json"
                 if path.exists() and not args.force:
                     print(f"skip {fam}/{path.name} (exists)")
                     continue
