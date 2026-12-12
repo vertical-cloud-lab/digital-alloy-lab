@@ -177,26 +177,24 @@ def fig_tower(recs) -> None:
     bins = [0.0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4]
     for name, col, ls, lab in (("fitted_noise", COL["fitted"], "--", "fantasies conditioned with the fitted noise (before)"),
                                ("noiseless", COL["fixed"], "-", "fantasies conditioned without noise (fixed)")):
-        per_seed = []
-        for r in recs:
-            d, J, e = np.array(r["distance"][:40]), np.array(r["joint_qei"][:40]), r["ei_pending"]
-            g = (J - np.array(r[f"fantasy_ei_{name}"][:40])) / e
-            per_seed.append([g[np.isclose(d, b, atol=1e-6) | ((b == 0) & (d < 1e-9))].mean() for b in bins])
-        M = np.array(per_seed)
+        # the first 40 points are 5 random directions at each nominal distance in ``bins``
+        # (clipped to the box, so some lie closer); group them by that nominal distance
+        M = np.array([((np.array(r["joint_qei"][:40]) - np.array(r[f"fantasy_ei_{name}"][:40]))
+                       / r["ei_pending"]).reshape(len(bins), 5).mean(-1) for r in recs])
         x = np.array([1e-3] + bins[1:])  # distance 0 drawn at 1e-3 on the log axis
         for row in M:
             ax.plot(x, row, color=col, lw=0.8, ls=ls, alpha=0.35)
         ax.plot(x, M.mean(0), color=col, lw=2.2, ls=ls, marker="o", ms=4, label=lab)
     ax.axhline(1.0, color=A.TEXT2, lw=0.8)
-    ax.text(0.45, 1.0, " EI(x_p)", color=A.TEXT2, fontsize=7, va="bottom", ha="right")
+    ax.text(0.42, 0.997, "tower property: exactly 1", color=A.TEXT2, fontsize=7, va="top", ha="right")
     ax.set_xscale("log")
     ax.set_xticks([1e-3, 1e-2, 1e-1, 0.4])
     ax.set_xticklabels(["0 (at x_p)", "0.01", "0.1", "0.4"])
-    ax.set_xlabel("distance of x from the pending point x_p (inputs in [-1, 1]^4)", fontsize=8)
+    ax.set_xlabel("distance of x from the pending point x_p (inputs in [-1, 1]^4; 5 directions per distance)", fontsize=8)
     ax.set_ylabel("(qEI([x, x_p]) - fantasy EI(x)) / EI(x_p)", fontsize=8)
     ax.set_title(f"Tower property next to a pending point, EIFN on Manu ({len(recs)} seeds; thin: one seed)",
                  fontsize=9, color=A.TEXT, loc="left")
-    ax.legend(fontsize=7, frameon=False, loc="lower right")
+    ax.legend(fontsize=7, frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.93))
     fig.tight_layout()
     fig.savefig(FIG / "mcmc_tower_check.png", dpi=150)
     plt.close(fig)

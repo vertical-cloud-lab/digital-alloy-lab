@@ -5,47 +5,96 @@ Xavier's question: sampling a `SaasFullyBayesianSingleTaskGP` posterior gives
 the `M` dimension be carried down the DAG, keeping gradients and fixed base samples, without a new
 `M` dimension at every node? And is SAASBO's built-in mixture mean and variance the right tool?
 
-The BoTorch internals behind this note, with line citations at `v0.17.2`, are in
-[`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERNALS.md). The code is
-[`mcmc_network.py`](mcmc_network.py) (the options, fantasy networks, acquisition functions),
-[`mcmc_compare.py`](mcmc_compare.py) (step 2), [`mcmc_batch.py`](mcmc_batch.py) (step 3) and
-[`mcmc_plots.py`](mcmc_plots.py) (figures and [`results/tables.md`](results/tables.md)).
+This note is the single summary of PR 381's answer. It combines the hosted runs (the five options
+on fixed models, the knowledge-gradient check, the fantasy-conditioning fix and its rerun) with the
+runs on BYU's ORC supercomputer (batches at 48 seeds, the options inside the BO loop, scaling, the
+greedy bound). [`orc/RESULTS.md`](orc/RESULTS.md) has the ORC runs in full: every table, the
+diagnostics, the Slurm jobs and the data. The BoTorch internals behind this note, with line
+citations at `v0.17.2`, are in [`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERNALS.md).
+
+The code: [`mcmc_network.py`](mcmc_network.py) (the options, fantasy networks, acquisition
+functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
+[`mcmc_batch.py`](mcmc_batch.py) (step 3 and its checks), [`mcmc_plots.py`](mcmc_plots.py) and
+[`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py) (hosted tables and figures), and
+[`orc/`](orc/) (the ORC jobs and their analysis).
 
 ## Recommendation
 
-1. **Carry one configuration dimension, not one MCMC dimension per node.** A configuration is one
-   hyperparameter draw per node. Use **(a) aligned draws**: configuration `i` uses draw `i` at every
-   node (zip, not outer product), so there are `C = M` configurations however deep the DAG is.
-   Evaluate each child with the plain batched GP posterior, so that configuration `i` of the child
-   sees the samples produced by configuration `i` of its parents (`FullyBayesianNetwork(...,
-   mode="aligned")`). Average the *utility* over MC samples and configurations at the very end,
-   exactly as BoTorch does for a single SAAS model. This is unbiased (each node's chain is fitted
-   independently, so draw `i` of every node is a draw from the joint posterior), costs `M` times a
-   single-GP network, and keeps fixed base samples, determinism and exact gradients.
-2. **(b) One draw per MC sample is equally unbiased and its cost does not grow with `M`.** For
-   EI-type acquisitions it is a fine choice when `M` is large; at equal cost it matches (a). Keep
-   (a)'s explicit configuration dimension for knowledge-gradient methods such as pKGFN, whose inner
-   value is the maximum of the *mixture* posterior mean: the average over configurations has to
-   happen inside that maximum.
-3. **Do not use SAASBO's mixture mean and variance at each node (c), or a point estimate (d), to
-   pass information down the DAG.** (c) matches each node's mean and variance but hands the child a
-   Gaussian instead of the mixture, so skewed outputs come out with the wrong tails; it also costs as
-   much as (a), because the moments need all `M` GPs. (d) understates the final output's spread by
-   11-13% and ranks candidates differently.
-4. **(e) The full outer product is exact for the given draws but costs `M^K`.** Use it only to check
-   the others on small DAGs, as here.
-5. **Batches: use Monte Carlo pending points (`X_pending` with sequential greedy), not fantasy
-   models.** For EI both target the same function in expectation (the tower property), but a fantasy
-   model only does if it is conditioned exactly on each fantasy, which ours was not (see the
-   correction below); MC pending points need no conditioning and no `fantasize()`, which SAAS
-   models lack. On EIFN regret, 12 seeds did not separate the two: our flawed fantasy method ended
-   ahead on most seeds, within 2 SE. For pKGFN, fantasize the pending evaluations jointly with
-   each candidate, as `qKnowledgeGradient` does with `X_pending`: that gives the same knowledge
-   gradient as nested fantasy models and was 4 to 16 times faster; over ten pKGFN batches it reached
-   the same regret in 28% less wall-clock time.
-6. **Draw every node's QMC normals from one Sobol sequence.** Separate samplers per node, as
-   `GaussianProcessNetwork.fantasize(X, samplers)` takes them, correlate the nodes' draws (see the
-   caveats).
+1. **Carry one configuration dimension: (a), aligned draws.** A configuration is one
+   hyperparameter draw per node, and configuration `i` uses draw `i` at every node (zip, not outer
+   product), so there are `C = M` configurations however deep the DAG is
+   (`FullyBayesianNetwork(models, dag, active_input_indices, mode="aligned")`). Each child is
+   evaluated with the plain batched GP posterior, so configuration `i` of the child sees the
+   samples produced by configuration `i` of its parents. Average the *utility* over MC samples and
+   configurations at the very end, as BoTorch does for a single SAAS model (`NetworkQLogEI`). This
+   is unbiased, keeps fixed base samples and exact gradients, and costs time and memory linear in
+   `M` at any depth: one network qLogEI pass takes 0.77 s and 1.2 GB at `M = 8` with 6 nodes, and
+   63 s and 28 GB at `M = 256`.
+2. **(d), one GP per node from the median of the same NUTS draws, is a cheap fallback.** On fixed
+   models it understates the final output's spread by 11-13% and ranks candidates differently,
+   but inside the BO loop it ended level with (a) for EIFN and pKGFN, on Manu and on a 20-input
+   version of it. Use it where `M` or the depth makes (a) too slow.
+3. **Keep the SAAS prior.** On the 20-input Manu, a MAP GP with the usual priors ended 8 times
+   (EIFN) and 16 times (pKGFN) higher than SAAS. On these problems the regret came from the
+   prior's fit, not from how the draws are carried down the DAG.
+4. **Don't pass moments down the DAG.** (c), SAASBO's mixture mean and variance at each node,
+   hands each child a Gaussian instead of the mixture, so skewed outputs get the wrong tails, and
+   it costs as much as (a). It ended 2 times higher than (a) in the loop. (b), one draw per MC
+   sample, is unbiased and flat in `M`, but needs about `M` times the MC samples to match (a):
+   with the same 64 it ended 2.9 times higher. (e), the outer product, costs `M^K`; use it only to
+   check the others on small DAGs.
+5. **Batches: MC pending points (`X_pending` with sequential greedy), with local starts for the
+   later greedy steps.** `greedy_batch_local_starts` keeps BoTorch's default search for a batch's
+   first point and adds, at every later step, raw samples near the best observed points and the
+   points already picked. With those starts, MC pending points tie fantasy models for EIFN at
+   0.6-0.8 times the compute, and match or beat them for pKGFN at 0.5-0.8 times. With BoTorch's
+   default starts alone, late EIFN batches missed the best region and MC pending points ended 6
+   times higher than fantasy models at q = 4. MC pending points need no conditioning and no
+   `fantasize()`, which SAAS models lack.
+6. **If you condition fantasy models, use `condition_noiseless`.** In GPyTorch 1.15.2,
+   `condition_on_observations(X, Y, noise=...)` on a GP with an inferred-noise likelihood (every
+   SAAS GP) uses `noise` for the conditioned covariance but each draw's fitted noise for the mean,
+   so the model does not pass through the values it was conditioned on (see below).
+   `fantasize_network` now conditions exactly. <!--TBD:fixed-rerun one-liner-->
+7. **Draw every node's QMC normals from one Sobol sequence** (`draw_base_samples`). Separate
+   samplers per node, as `GaussianProcessNetwork.fantasize(X, samplers)` takes them, correlate the
+   nodes' draws (see the caveats).
+8. **Greedy batches are fine.** Exact greedy found the best batch in 71 of 72 cases (Wilson et al.
+   2018). Where greedy fell short in the loop, its first step had missed a better point: an
+   optimizer miss, which better starts address, not a limit of greedy selection.
+
+## Using it
+
+```python
+from benchmarks.partial_kgfn.mcmc_network import (
+    FullyBayesianNetwork, NetworkQLogEI, fit_saas_node, greedy_batch_local_starts)
+
+# one SAAS GP per node, all with the same number of draws (num_samples // thinning = 8)
+models = [fit_saas_node(train_X[k], train_Y[k], warmup_steps=128, num_samples=64, thinning=8)
+          for k in range(n_nodes)]
+net = FullyBayesianNetwork(models, dag, active_input_indices, mode="aligned")   # C = M configurations
+best_f = Y[:, -1].max()
+
+def acq_for(X_pending):                    # qLogEI of [x, X_pending]: MC pending points
+    acq = NetworkQLogEI(net, best_f=best_f, n_mc=64)                            # fixed base samples
+    if X_pending is not None:
+        acq.set_X_pending(X_pending)
+    return acq
+
+X_best = X[Y[:, -1].topk(4).indices]       # later steps also start near these and the picked points
+X_next = greedy_batch_local_starts(acq_for, bounds, q=4, X_best=X_best, seed=0)
+```
+
+`greedy_batch_local_starts` finds the first point with `optimize_acqf` (4 restarts, 128 raw
+samples) and each later point with L-BFGS-B from the best 4 of 128 Sobol points plus 16 Gaussian
+perturbations (sd 2.5% of each input's range) of every point in `X_best` and every point picked so
+far. `optimize_acqf(acq, bounds, q=4, num_restarts=4, raw_samples=128, sequential=True)` builds the
+same kind of batch with the default starts only. For a fantasy network (e.g. a knowledge-gradient
+method), `fantasize_network` conditions every node of every configuration on joint fantasies
+(exactly, through `condition_noiseless`), `mixture_fantasy_condition` conditions all
+configurations of a node on one fantasized value, and `grid_value` returns the maximum of the
+mixture posterior mean. `mcmc_batch.py` (`eifn_batch`, `pkgfn_batch`) shows both batch methods in
+a full loop.
 
 ## Why the dimension multiplies, and how one configuration dimension avoids it
 
@@ -79,7 +128,7 @@ after the `q` reduction, so it averages **utilities** over MC samples and draws.
 over draws first gives different values (probe section B). `NetworkQLogEI` does the same over MC
 samples and configurations.
 
-## Step 2: the five options against the outer product
+## Step 2: the five options against the outer product, on fixed models
 
 Setup: the four-node Manu network of Buathong et al. (2024) (`ManufacturingGPNetwork`: nodes
 `0 -> 1 -> 3 <- 2`, inputs `x1, x2 -> node 0`, `x3, x4 -> node 2`), the synthetic BOFN benchmark
@@ -123,166 +172,181 @@ with (a) and (c) as the best any option found; (b) at 128 base samples and the p
 a few percent lower; (e) needed 6-12 s per optimization against 0.2-1.8 s for the others, and had to
 drop to 4 base samples per configuration to fit, which cost it accuracy.
 
-![Runtime and memory of one network qLogEI evaluation against nodes and draws](figures/mcmc_scaling.png)
+### Scaling with the draws `M` and the depth `K` (ORC)
 
-Runtime and memory of one forward and backward pass of the network qLogEI (32 candidates, 128 base
-samples), on chain DAGs of synthetic SAAS draws, each cell in its own process with a 6 GB cap (full
-table in [`results/tables.md`](results/tables.md)):
+One network qLogEI forward and backward pass on a chain of `K` SAAS nodes, 32 candidates, 128 base
+samples, one thread, every `M` in 8-256 and `K` in 2-6
+([`orc/RESULTS.md`](orc/RESULTS.md#scaling-of-options-a-e-with-the-mcmc-draws-m-and-the-dag-depth-k)):
 
-| draws `M`, nodes `K` | (a) aligned | (b) per MC sample | (c) moment-matched | (d) point estimate | (e) outer product |
+![Runtime and memory of one network qLogEI pass against M and K](orc/figures/orc_scaling.png)
+
+| | M = 8, K = 6 | M = 64, K = 6 | M = 256, K = 6 | M = 64, K = 2 |
+|---|---|---|---|---|
+| (a) aligned | 0.77 s, 1.2 GB | 15.4 s, 7.0 GB | 62.8 s, 28 GB | 2.3 s, 1.5 GB |
+| (b) one draw per MC sample | 0.11 s, 0.24 GB | 0.12 s, 0.22 GB | 0.12 s, 0.25 GB | 0.02 s, 0.07 GB |
+| (c) moment-matched | 0.82 s, 0.87 GB | 11.0 s, 6.4 GB | 48.6 s, 25 GB | 1.9 s, 1.4 GB |
+| (d) point estimate | 0.07 s, 0.10 GB | 0.07 s, 0.09 GB | 0.08 s, 0.09 GB | 0.02 s, 0.03 GB |
+| (e) outer product | skipped (3e5 configurations) | skipped | skipped | 226 s, 90 GB |
+
+(a) and (c) grow linearly in `M` and mildly in `K`, since every node evaluates all `M` GPs; (b)
+and (d) do not grow with `M`; (e) grows as `M^K` and fails at `K = 4` for `M = 8` and at
+`M = 128` for `K = 2`. The hosted measurement under a 6 GB cap
+([`figures/mcmc_scaling.png`](figures/mcmc_scaling.png)) also covers `K = 8` at `M = 8`: 0.66 s
+and 1.5 GB for (a). With more draws than that, thin the chains (`subset_draws`) or use (d).
+
+## Step 3: batches, MC pending points vs. fantasy models (ORC, 48 seeds)
+
+Setup ([`orc/RESULTS.md`](orc/RESULTS.md#setup)). Maximize Manu's final node over `[-1, 1]^4`
+(`f* = 1.2417`). Every method of a seed starts from the same 8-point Sobol design (cost 560) and
+the same initial NUTS fit (128 warmup, 64 samples, thinning 8: `M = 8`), refits after every batch,
+and spends 1680 more: 24 full evaluations for EIFN (in `24 / q` batches), and partial evaluations
+(node costs 5, 10, 10, 45) up to cost 2240 for pKGFN. The draws are carried by (a). Regret is
+averaged in log10 over seeds (a geometric mean), with 95% percentile bootstrap intervals that
+resample the same seeds for every method; differences are paired per seed. ORC ran each run on
+one core.
+
+- **EIFN**: network qLogEI of the final node, 64 MC samples per configuration, 4 restarts from
+  128 raw samples. *MC pending points*: the next point maximizes the joint qLogEI of
+  `[x, X_pending]`. *Fantasy models*: the network is conditioned on 8 joint fantasies at the
+  pending points (in every configuration), and the next point maximizes q = 1 LogEI averaged over
+  the fantasy networks, each with its own incumbent.
+- **pKGFN**: each pick is the node and input with the largest knowledge gradient per unit cost
+  among 16 candidates per node, with a 64-point grid for the inner maximum and 8 mixture
+  fantasies. *MC pending points*: the pending evaluations are fantasized jointly with each
+  candidate, as `qKnowledgeGradient` does with `X_pending`. *Fantasy models*: 4 fantasies of the
+  pending evaluations, and the candidate's fantasies drawn on each (nested).
+
+For EI both batch methods maximize the same function in expectation (the tower property:
+`qEI([x, x_p]) = E[EI of the fantasy network at x] + EI(x_p)`), provided each fantasy network
+passes through its fantasy.
+
+### EIFN: the optimizer's starting points decided it
+
+![EIFN regret against cost, default and local starts](orc/figures/orc_step3_local.png)
+
+| q | MC pending points, default starts | fantasy models, default starts | paired log10 at 2240 | MC pending points, local starts | fantasy models, local starts | paired log10 at 2240 | compute, pending / fantasy (local) |
+|---|---|---|---|---|---|---|---|
+| 1 (sequential) | 2.85e-05 | | | | | | |
+| 2 | 8.84e-05 | 7.28e-05 | +0.08 [-0.20, +0.38] | 1.82e-05 | 2.43e-05 | -0.12 [-0.44, +0.20] | 0.78 |
+| 4 | 7.28e-04 | 1.15e-04 | **+0.80 [+0.50, +1.09]** | 4.82e-05 | 5.58e-05 | -0.06 [-0.41, +0.29] | 0.62 |
+| 8 | 3.45e-03 | 9.05e-04 | **+0.58 [+0.34, +0.82]** | 4.90e-04 | 5.04e-04 | -0.01 [-0.29, +0.26] | 0.57 |
+
+(Final regret, geometric mean over 48 seeds; paired log10 regret is MC pending points minus fantasy
+models, so positive means fantasy models are better; bold intervals exclude 0. Both fantasy
+columns are the fitted-noise conditioning; the fixed method is below.)
+
+- **With BoTorch's default starts** (128 Sobol raw samples, 4 restarts), the two methods tie for
+  the first half of the budget, then fantasy models pull ahead: 6 times lower final regret at
+  q = 4 and 4 times at q = 8.
+- **The cause is the starting points, not the acquisition.** On rebuilt run states
+  ([`orc/batch_check.py`](orc/batch_check.py), [`orc/grad_check.py`](orc/grad_check.py)), early
+  batches of the two methods have the same qEI, but after 16 evaluations the MC-pending batch has
+  0.35 (q = 4) and 0.44 (q = 8) of the fantasy batch's qEI on the same SAAS network. Its gradients
+  don't vanish (at most 3% of raw points below 1e-3), and 8 times the MC samples doesn't help
+  (0.30-0.68), but starting the later greedy steps near the best observed and already-picked points
+  does (0.98-1.63). Late in a run the qEI-best next points lie near the incumbent or the batch so
+  far, where 128 Sobol points rarely land.
+- **With local starts for both methods, they end level at every q**, MC pending points at 0.57-0.78
+  times the compute. Local starts cut the final regret 5, 15 and 7 times for MC pending points and
+  3, 2 and 1.8 times for fantasy models (q = 2, 4, 8).
+- **Keep the global search for the first point.** Local starts for every point (q = 1) left 3 of
+  48 runs stuck in a poor region.
+- **Small batches cost EIFN little.** With local starts, q = 2 and 4 end -0.21 [-0.56, +0.16] and
+  +0.21 [-0.09, +0.53] log10 against sequential q = 1 with local starts, at half and a third of
+  its compute (one NUTS refit per batch). q = 8, 3 batches in this budget, ends +1.22
+  [+0.86, +1.57].
+
+### Fantasy models conditioned exactly (hosted rerun)
+
+<!--TBD:fixed-rerun section-->
+
+### pKGFN: MC pending points as good or better, at half the compute
+
+pKGFN's regret is that of its recommendation, the maximizer of the final node's posterior mean.
+The runs recorded it over a fixed 1024-point set whose best point has regret 0.0601, so every run
+ended at that floor; [`orc/pkgfn_rec.py`](orc/pkgfn_rec.py) rebuilt each run's models exactly at 7
+costs and refined the recommendation with L-BFGS-B. These are those regrets.
+
+![pKGFN and EIFN regret against cost and q](orc/figures/orc_step3_regret_cost.png)
+
+| q | MC pending points | fantasy models | paired log10 at 2240 | compute, pending / fantasy | median compute to within 1e-3 of f*, s (pending, fantasy) |
 |---|---|---|---|---|---|
-| 8, 2 | 0.10 s, 0.2 GB | 0.02 s, 0.07 GB | 0.14 s, 0.2 GB | 0.01 s, 0.02 GB | 1.4 s, 1.5 GB (64 configurations) |
-| 8, 4 | 0.27 s, 0.6 GB | 0.04 s, 0.13 GB | 0.24 s, 0.6 GB | 0.03 s, 0.05 GB | out of memory (4096) |
-| 8, 8 | 0.66 s, 1.5 GB | 0.09 s, 0.29 GB | 0.55 s, 1.4 GB | 0.06 s, 0.10 GB | not run |
-| 16, 4 | 0.54 s, 1.3 GB | 0.05 s, 0.14 GB | 0.46 s, 1.2 GB | 0.03 s, 0.05 GB | not run |
-| 64, 4 | 4.3 s, 4.3 GB | 0.05 s, 0.14 GB | 3.4 s, 3.9 GB | 0.03 s, 0.05 GB | not run |
+| 1 (sequential) | 3.57e-04 | | | | 430 |
+| 2 | 2.58e-04 | 3.00e-04 | -0.07 [-0.20, +0.06] | 0.78 | 430, 560 |
+| 4 | 2.59e-04 | 3.41e-04 | **-0.12 [-0.24, -0.02]** | 0.63 | 323, 650 |
+| 8 | 4.14e-04 | 4.43e-04 | -0.03 [-0.08, +0.02] | 0.50 | 262, 573 |
 
-(a) and (c) grow linearly in both `M` and `K`, since every node evaluates all `M` GPs, and reached
-the 6 GB cap at the largest sizes: (a) at `M = 32, K = 8` and `M = 64, K >= 6`, (c) at
-`M = 64, K >= 6`. (b) and (d) do not grow with `M`. (e) grows as `M^K`: 64 configurations took 1.4
-to 2.9 s and 1.5 to 2.9 GB, every cell with 256 or more ran out of memory, and cells past 4096 were
-not run. In practice (a) is cheap up to about 16 draws for a handful of nodes; with more draws, thin
-the chains (`subset_draws`) or switch to (b).
+(Final regret, geometric mean over 48 seeds; negative paired differences favor MC pending points.)
+Below about 5e-4, pKGFN's regret mostly says whether a run found the optimum's basin: a corner
+point with `x4 = -1` has regret 5.14e-4. Batches cost pKGFN little up to q = 12 (24 seeds;
+[`orc/RESULTS.md`](orc/RESULTS.md#pkgfn-48-seeds)).
 
-## Step 3: batches (q > 1), MC pending points vs. fantasy models
-
-Setup. The same Manu network, now optimized: maximize the final node over `x` in `[-1, 1]^4`
-(`f* = 1.2417`, from a dense scan plus L-BFGS-B, in
-[`results/mcmc_batch/optimum.json`](results/mcmc_batch/optimum.json)). Each seed starts from 8 Sobol
-full evaluations. Every method of a seed shares that design and its initial NUTS fit (128 warmup, 64
-samples, thinning 8: `M = 8` draws per node), and the nodes are refitted with NUTS after every batch.
-Batches have `q = 3`, and the MCMC dimension is carried with (a), aligned draws.
-
-- **EIFN**: qLogEI of the final node, 64 QMC base samples (shared by the configurations), 4 restarts
-  from 128 raw samples. *MC pending points*: `optimize_acqf(sequential=True)` with `NetworkQLogEI`,
-  BoTorch's `X_pending`. *Fantasy models*: after each pick, the whole network is conditioned on 8 joint
-  fantasies at the points picked so far (in every configuration, so 64 fantasy networks), and the
-  next point maximizes the q = 1 LogEI averaged over them, each with its own incumbent. Four batches,
-  12 full evaluations (cost 840 on top of the initial 560).
-- **pKGFN**: each pick is the node and input with the largest knowledge gradient per unit cost (node
-  costs 5, 10, 10, 45) among 16 candidates per node: Sobol points for the root nodes, and for the
-  others, parent outputs already observed but not yet evaluated at that node. The inner value is the
-  maximum of the mixture posterior mean over a 64-point grid, with 8 mixture fantasies per candidate.
-  *MC pending points*: the pending evaluations are fantasized jointly with the candidate, which is
-  what `qKnowledgeGradient` does with `X_pending`. *Fantasy models*: the pending evaluations get 4
-  joint fantasies (4 fantasy networks), and the candidate's 8 fantasies are drawn on each of them
-  (nested). Ten batches, 30 node evaluations.
-
-EIFN is scored by the simple regret of the best observed final output. pKGFN is scored at its
-recommended point, since a partial evaluation yields no final output: the maximizer, over 1024 fixed
-Sobol points and the initial design, of the network's plug-in posterior mean averaged over
-configurations. Wall-clock time counts the NUTS refits and the acquisition, on 2 threads, after the
-shared initial fit. Each curve stops at the end of that method's shortest run, in cost or in time,
-so every point on it averages all 12 seeds; the table gives each run's own final values, which is
-why pKGFN's final regret in the table sits below the ends of its curves.
-
-![Simple regret against cumulative cost and wall-clock time, EIFN and pKGFN, MC pending points vs. fantasy models](figures/mcmc_batch_regret.png)
-
-| family | method | final cost | final regret (mean ± SE, 12 seeds) | acquisition s per batch | NUTS refit s per batch | wall-clock s after the initial fit |
-|---|---|---|---|---|---|---|
-| EIFN | MC pending points | 1400 | 0.0125 ± 0.0038 | 7.3 | 33.5 | 163 |
-| EIFN | fantasy models | 1400 | 0.0086 ± 0.0026 | 7.8 | 32.5 | 161 |
-| EIFN | MC pending points, fixed qLogEI (rerun) | 1400 | 0.0268 ± 0.0132 | 6.5 | 33.2 | 159 |
-| pKGFN | MC pending points | 845 | 0.0782 ± 0.0074 (refined: 0.0041 ± 0.0014) | 2.0 | 14.4 | 163 |
-| pKGFN | fantasy models | 872 | 0.0873 ± 0.0078 (refined: 0.0089 ± 0.0036) | 7.6 | 15.0 | 225 |
-
-**Correction, found by an independent review after the runs.** Two flaws affect the EIFN rows
-above. (1) The fantasy-model method draws its fantasies without observation noise but conditions
-each node on them with the node's fitted noise (`fantasize_network` passes no `noise`), which is
-large at the root nodes (largest draw per seed 0.24 to 0.71 in standardized units at node 0). So
-its fantasy networks do not pass through the fantasized values, and a point next to a pending one
-keeps a spurious improvement: 5 of its 96 second and third picks landed within 0.05 of an earlier
-pick in the same batch (seed 7 evaluated the same corner twice in batch 1), against none for MC
-pending points (closest 0.078). Passing `noise` close to 0 pinned the variance at the conditioned
-point in a check at node 0, but not the mean (still 0.32 off); that is not resolved here, so the
-fantasy-model rows compare MC pending points against a flawed fantasy method. (2) `NetworkQLogEI`
-smoothed the maximum over the batch in output units, before taking logs, where BoTorch's qLogEI
-smooths it in log space. That adds up to `tau_max * log(q)` (0.011 at q = 3) to the improvement
-when the batch's values are close, so it rewards matching a pending point: at batch 1 of seeds 0,
-3 and 7, duplicating the pending point gained 0.004 to 0.007 of qEI, against true gains of 0.006 to
-0.012 for the second picks the runs made. The smoothing is now done in log space
-(`test_duplicating_a_pending_point_adds_nothing`). Rerun with the fix from the same 12 initial fits
-([`results/mcmc_batch/logspace_qlogei/`](results/mcmc_batch/logspace_qlogei/), without the Wilson
-check; the third row of the table and the green curves), MC pending points ended at
-0.0268 ± 0.0132 (median 0.0128; seed 5 stalled at 0.176), against 0.0125 ± 0.0038 (median 0.0080)
-as recorded: worse on 8 of 12 seeds, paired difference +0.014 (SE 0.011), and still no
-near-duplicate picks (closest 0.13). So the fix did not help here. The runs diverge after the first
-batch, and 12 seeds do not separate these versions. The fantasy-model rows were not rerun.
-
-**EIFN: no difference that holds up.** After four batches the regret is 0.0125 ± 0.0038 with MC
-pending points and 0.0086 ± 0.0026 with fantasy models (mean ± SE over 12 seeds). Fantasy models
-were ahead after the last batch in 10 of 12 seeds, but MC pending points were ahead after the first
-(0.154 vs. 0.181, in 8 of the 11 seeds that differ). The paired differences change sign and stay
-within 2 SE at every batch. Against the rerun with the fixed qLogEI, fantasy models were ahead in 9
-of 12 seeds (paired difference -0.018, SE 0.014). Both cost the same: 7.3 and 7.8 s of acquisition per batch, while the
-NUTS refits take 33 s per batch.
-
-**The tower property holds numerically, away from the pending point.** At the first fantasy step
-of every seed, the joint qEI of `[x, x_p]` minus the fantasy-model EI at `x` is the same for 128
-random `x` and equals `EI(x_p)`: mean difference over `EI(x_p)` is 1.000 (median of 12 seeds), and
-the two correlate at 0.990. The difference varies by 0.16 of the joint value's spread, which is
-Monte Carlo error from the 8 fantasies. So for EI both methods maximize the same function, the
-fantasy version being the noisier estimate of it, wherever the conditioning flaw above does not
-matter: random `x` mostly lie far from `x_p`, so this check cannot see it.
-
-![qEI of the greedy batch over the best jointly optimized batch](figures/mcmc_wilson_ratio.png)
-
-**Greedy against joint optimization (Wilson et al. 2018).** For every MC-pending EIFN batch, the
-same qLogEI was also optimized jointly over all three points, from random starts and from the greedy
-batch, and all batches were scored with 1024 fresh base samples. The greedy batch reached a median of
-0.988 of the best joint batch and beat the joint optimizer from random starts in 39 of 48 batches. It
-fell below `1 - 1/e` in 5 of 48. In 3 of those 5, the best joint batch's qEI exceeds 3 times the
-greedy first point's EI, and since a batch's qEI is at most the sum of its points' EI, the joint
-batch holds a point with higher EI than the first greedy pick: the greedy step's optimizer (4
-restarts) missed the maximizer. The bound assumes each greedy step is solved exactly, so more
-restarts per step is the first thing to try, before joint optimization.
-
-**pKGFN: joint and nested fantasies give the same knowledge gradient, and joint is far cheaper.**
-On each seed's initial fit, with the best node-0 evaluation pending, the knowledge gradient of every
-node-0 and node-2 candidate was computed both ways
-([`mcmc_batch.py kg-check`](mcmc_batch.py)). At 64 fantasies per candidate (16 per pending
-evaluation) the two estimates correlate at 0.98 (median of 12 seeds) and pick the same candidate in
-10 of 12 seeds; at the run's 8 and 4 fantasies, 0.87 and 11 of 12. The joint estimate took 5 s per
-seed against 81 s at 64 fantasies, and 0.5 s against 2.3 s at 8.
+**Joint and nested fantasies give the same knowledge gradient, and joint is far cheaper** (hosted,
+[`mcmc_batch.py kg-check`](mcmc_batch.py)). On each seed's initial fit, with the best node-0
+evaluation pending, the knowledge gradient of every node-0 and node-2 candidate was computed both
+ways. At 64 fantasies per candidate the two estimates correlate at 0.98 (median of 12 seeds) and
+pick the same candidate in 10 of 12 seeds; at the runs' 8 and 4 fantasies, 0.87 and 11 of 12. The
+joint estimate took 5 s per seed against 81 s at 64 fantasies.
 
 ![Knowledge gradient from joint fantasies against nested fantasy models](figures/mcmc_kg_check.png)
 
-**pKGFN: the same regret, and 28% less wall-clock with joint fantasies.** Over ten batches (30
-node evaluations, final cost 845 and 872 on average, most of them at the cheapest node: 232 and 215
-of 360 picks at node 0), the recommended point's regret falls from 0.280 to 0.078 ± 0.007 with MC
-pending points and 0.087 ± 0.008 with fantasy models. The paired differences change sign from batch
-to batch and stay within 1.5 SE, and the regret averaged over the ten batches is 0.136 for both.
-Because the recommendation comes from that fixed set, the recorded regret moves in steps and cannot
-go below 0.060, the regret of the set's best point (no initial point is within 0.129). So
-`pkgfn-final` rebuilt each run's
-final node models from its recorded evaluations with the run's own NUTS seeds (which reproduces the
-recorded recommendation in all 24 runs) and refined the recommendation with L-BFGS-B: the final
-regret is then 0.0041 ± 0.0014 with MC pending points and 0.0089 ± 0.0036 with fantasy models,
-each method better on 6 of 12 seeds. Joint fantasies took 2.0 s of acquisition per batch against
-7.6 s for nested fantasy models, so the runs took 163 s against 225 s after the initial fit; the
-NUTS refits (14 to 15 s per batch) are the same for both.
+### Greedy against the best batch (Wilson et al. 2018)
 
-## Using it
+Sample-average qEI over fixed joint samples is monotone submodular in the batch, so the exact
+greedy batch has at least `1 - 1/e = 0.632` of the best batch's qEI
+([`orc/wilson.py`](orc/wilson.py), 24 seeds):
 
-```python
-from botorch.optim import optimize_acqf
-from benchmarks.partial_kgfn.mcmc_network import FullyBayesianNetwork, NetworkQLogEI, fit_saas_node
+- **Exact, discrete**: greedy found the best batch in 71 of 72 cases (q = 2, 3, 4); the one miss
+  is at 0.982.
+- **Continuous, BoTorch's optimizer, before batch 1**: greedy is within 3% of the best batch
+  found (median) and never below the bound (0 of 216), and it beats joint optimization of all q
+  points at the same restarts in 15 to 23 of 24 seeds.
+- **In the BO loop**, greedy fell below `1 - 1/e` of a joint batch in 115 of 576 batches at
+  q = 2, 43 of 288 at q = 4 and 7 of 144 at q = 8 (default starts), mostly where qEI was small. In
+  108 of the 115 (27 of 43 at q = 4) the joint batch's qEI exceeds q times the EI of greedy's
+  first point, so greedy's first step, a q = 1 search, missed a better point.
 
-# one SAAS GP per node, all with the same number of draws (num_samples // thinning)
-models = [fit_saas_node(train_X[k], train_Y[k], warmup_steps=256, num_samples=128, thinning=16)
-          for k in range(n_nodes)]
-net = FullyBayesianNetwork(models, dag, active_input_indices, mode="aligned")   # C = M configurations
-acq = NetworkQLogEI(net, best_f=Y[:, -1].max(), n_mc=64)                       # fixed base samples
-X_next, _ = optimize_acqf(acq, bounds, q=3, num_restarts=4, raw_samples=128, sequential=True)
-```
+![Greedy batch against the best batch](orc/figures/orc_wilson.png)
 
-`sequential=True` is BoTorch's sequential greedy batch: after each pick it sets `X_pending`, which
-`NetworkQLogEI` samples jointly with the next candidate. For a fantasy network (e.g. a
-knowledge-gradient method), `fantasize_network` conditions every node of every configuration on
-joint fantasies, `mixture_fantasy_condition` conditions all configurations of a node on one
-fantasized value, and `grid_value` returns the maximum of the mixture posterior mean. Draw the
-fantasy normals of all nodes from one Sobol sequence (`draw_base_samples`, or `fantasy_normals` in
-`mcmc_batch.py`).
+## Conditioning on noise-free fantasies: a GPyTorch cache bug
+
+PR 381's first fantasy-model method conditioned each node on noise-free fantasies with the node's
+fitted noise, so its fantasy networks missed the fantasized values. Passing `noise` close to 0 to
+`condition_on_observations` collapsed the variance at the fantasized point but left the mean where
+it was, most visibly at the root nodes. The cause is in GPyTorch 1.15.2, the latest release:
+
+- `DefaultPredictionStrategy.get_fantasy_strategy` computes the updated mean cache with the given
+  `noise`, but stores it under the key `("mean_cache", ())`
+  ([`exact_prediction_strategies.py:260`](https://github.com/cornellius-gp/gpytorch/blob/v1.15.2/gpytorch/models/exact_prediction_strategies.py#L260)).
+  Predictions read `_mean_cache(nan_policy)`, keyed `("mean_cache", ("ignore",))`
+  ([`:272-277`](https://github.com/cornellius-gp/gpytorch/blob/v1.15.2/gpytorch/models/exact_prediction_strategies.py#L272-L277)),
+  so the stored cache is never read.
+- The mean cache is then recomputed from the fantasy model's likelihood, a copy of the
+  homoskedastic `GaussianLikelihood`
+  ([`likelihood.py:57-58`](https://github.com/cornellius-gp/gpytorch/blob/v1.15.2/gpytorch/likelihoods/likelihood.py#L57-L58)),
+  which applies the fitted noise at every point. The covariance cache, keyed without arguments, is
+  read, and it uses the given `noise`.
+- So with an inferred-noise likelihood (every SAAS GP, and `SingleTaskGP` without `train_Yvar`),
+  `condition_on_observations(X, Y, noise=small)` returns the fitted-noise mean with the
+  small-noise covariance. The miss is largest where the fitted noise is largest: here the root
+  nodes, with noise draws of 0.06-0.31 in standardized units on seed 0, where the mean missed the
+  fantasy by up to 0.17. Fixed-noise models (`FixedNoiseGaussianLikelihood`) are unaffected, and
+  BoTorch's `fantasize()` passes no noise for inferred-noise models, so it conditions consistently
+  with the fitted noise. The cache-key mismatch is GPyTorch issue
+  [2669](https://github.com/cornellius-gp/gpytorch/issues/2669) (open, reported as a wasted
+  computation; open fix in PR [2771](https://github.com/cornellius-gp/gpytorch/pull/2771)); the
+  wrong mean under `noise` is a consequence not noted there.
+
+**The fix** ([`mcmc_network.condition_noiseless`](mcmc_network.py)): condition with `noise` 1e-6,
+then give the conditioned model a `FixedNoiseGaussianLikelihood` with one noise per point (the
+fitted noise for the training data, 1e-6 for the fantasies) and rebuild its caches, so the mean
+and covariance agree. `fantasize_network` uses it by default (`noise=None` restores the old
+conditioning). Tests in [`test_mcmc_network.py`](test_mcmc_network.py): the conditioned mean
+matches the exact GP formula to 1e-8, every node of a fantasy network passes through its fantasy
+(the largest miss on seed 0 fell from 0.17 to 5e-5), and next to a pending point the fantasy EI
+now differs from the joint qEI by `EI(x_p)`.
+
+<!--TBD:tower section-->
 
 ## What changes in the fully Bayesian BOFN scripts
 
@@ -296,7 +360,7 @@ spread between draws below the root, and a mean pushed through a nonlinear child
 function.
 
 - For acquisition, build `FullyBayesianNetwork(models, dag, active_input_indices, mode="aligned")`
-  and use `NetworkQLogEI`, as above.
+  and use `NetworkQLogEI` with `greedy_batch_local_starts`, as above.
 - For a cheap deterministic prediction that keeps the draws apart, use
   `propagate_mean(models, dag, active_input_indices, X, batch_ndim=1)`: configuration `c` of each
   child gets configuration `c`'s parent means, and the final node is averaged over configurations
@@ -305,51 +369,115 @@ function.
   needs nothing special: each output has its own chain, so configuration `c` uses draw `c` of every
   output.
 
+## The options inside the BO loop, and SAASBO with 20 inputs (ORC)
+
+Step 2 compares the options on fixed models. On ORC each one drove whole runs at q = 1 (same designs
+and initial fits as step 3), next to two point-estimate node GPs: (d), the element-wise median of
+the same NUTS draws, and a MAP GP with the same Matern-5/2 ARD kernel and no NUTS. Options (b) and
+(c) change only how an acquisition propagates samples, so they were run for EIFN; pKGFN's fantasies
+need configurations. Final regret (geometric mean) and paired log10 regret against (a) at cost
+2240:
+
+| node GPs | EIFN, Manu (24 seeds) | pKGFN, Manu (48 seeds) | EIFN, 20 inputs (24 seeds) | pKGFN, 20 inputs (24 seeds) |
+|---|---|---|---|---|
+| (a) SAAS draws, aligned | 2.11e-05 | 3.57e-04 | 6.89e-04 | 3.54e-04 |
+| (b) one draw per MC sample | 6.14e-05, **+0.46 [+0.15, +0.81]** | | | |
+| (c) moment-matched | 4.20e-05, **+0.30 [+0.05, +0.55]** | | | |
+| (d) median point estimate | 2.08e-05, -0.00 [-0.31, +0.30] | 3.84e-04, +0.03 [-0.04, +0.12] | 6.67e-04, -0.01 [-0.47, +0.46] | 4.10e-04, +0.06 [-0.07, +0.19] |
+| MAP GP, no SAAS prior | 2.30e-05, +0.04 [-0.37, +0.47] | 6.26e-04, **+0.24 [+0.07, +0.44]** | 5.51e-03, **+0.90 [+0.28, +1.54]** | 5.58e-03, **+1.20 [+0.82, +1.59]** |
+
+![End-to-end BO at q = 1 with each option and point estimate](orc/figures/orc_bo_options_saasbo.png)
+
+- (b) used the same 64 MC samples as (a), one configuration each, so its acquisition saw 8 times
+  fewer network samples than (a)'s; step 2's "(b) matches (a) at equal cost" would give it 512.
+- (d) ended level with (a) everywhere. Midway it was 0.27 decades ahead for EIFN (cost 1260) and
+  0.12 behind for pKGFN (cost 1120) on Manu. It still runs NUTS, so it saves only acquisition
+  time: 0.83-0.97 times (a)'s compute.
+- The 20-input Manu adds 8 irrelevant inputs to each root node ([`orc/highdim.py`](orc/highdim.py)),
+  the usual SAASBO setting. There, the MAP GP is 8 and 16 times worse, while (d) still matches (a).
+
 ## Caveats
 
+- **One benchmark.** Manu has 4 nodes with one or two inputs each (20 inputs in the SAASBO
+  variant), noiseless node functions, and `M = 8` NUTS draws per node, kept small (128 to 256
+  warmup steps). The batch results are for this problem and these settings; the scaling cells are
+  the only part that goes deeper or to more draws. The bias of (c) and (d) on fixed models depends
+  on how non-Gaussian the outputs are and how spread the hyperparameter draws are; both grow with
+  fewer data (compare `n_init = 8` and `16` in step 2).
+- **The local starts are one untuned heuristic** (16 perturbations, sd 2.5% of the range, of the 4
+  best observed and the picked points; the best 4 of them and 128 Sobol points as restarts).
+  BoTorch's `sample_around_best` initializer option is a similar idea and was not tried.
+- **ORC's fantasy-model runs used the fitted-noise conditioning.** The exact conditioning was
+  rerun on a GitHub runner for q = 2 and 4 (above); [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh)
+  is a ready-to-run ORC job for all 48 seeds at q = 2, 4 and 8.
 - **Draw every node's QMC normals from one Sobol sequence.** Index-paired draws from separately
   seeded scrambled Sobol sequences are strongly correlated: the first coordinates of two sequences
   with random seeds have |corr| of about 0.65 (median of 200 seed pairs) at 8, 64 and 256 points
   alike, against 0.17, 0.013 and 0.004 for two coordinates of one sequence; two default
   `SobolQMCNormalSampler`s give 0.63
-  ([`results/mcmc_batch/sobol_pairing.json`](results/mcmc_batch/sobol_pairing.json)). So fantasizing
-  several nodes jointly with one sampler per node, which `GaussianProcessNetwork.fantasize(X,
-  samplers, ...)` invites, correlates their fantasies. The first version of the pKGFN batch code here
-  did exactly that: its joint and nested knowledge gradients disagreed on some seeds even at 64
-  fantasies (correlation -0.5 on seed 0) and agreed once all nodes' normals came from one sequence
-  (0.98). `draw_base_samples` and `fantasy_normals` draw one sequence over all nodes and points.
-- **One benchmark, small nodes.** Manu has four nodes with one or two inputs each, and `M = 8`
-  draws. The bias of (c) and (d) depends on how non-Gaussian the outputs are and how spread the
-  hyperparameter draws are; both grow with fewer data (compare `n_init = 8` and `16`).
+  ([`results/mcmc_batch/sobol_pairing.json`](results/mcmc_batch/sobol_pairing.json)). The first
+  pKGFN batch code here used one sampler per node, and its joint and nested knowledge gradients
+  disagreed on some seeds even at 64 fantasies (correlation -0.5 on seed 0) until all nodes'
+  normals came from one sequence (0.98).
 - **Aligned pairing needs equal `M` at every node** (`configuration_indices` raises otherwise). Fit
-  every node with the same `num_samples` and `thinning`, or subsample the larger chains.
-- **With few draws the pairing itself adds variance.** At `n_init = 8`, (a) sits slightly above the
-  noise floor (W1/sd 0.023 vs. 0.014): eight configurations are a small sample of 4096. More draws,
-  or (b), reduce it.
-- **Draws are weighted equally** and fantasies do not reweight them (BoTorch does the same). An
-  observation that should shift the hyperparameter posterior only does so at the next NUTS fit. For
-  the knowledge gradient this matters: without reweighting, the mixture posterior mean is not a
-  martingale under the fantasy distribution, so a knowledge gradient can come out negative: some do
-  in the KG check, for both estimators and at 64 fantasies too. Weighting configuration `c` by the
-  likelihood of the fantasy under `c` would remove that bias; it is not done here.
-- **NUTS was kept small** (128 to 256 warmup steps) to keep the runner alive; the conclusions are
-  about how the draws are combined, not about the quality of the chains.
+  every node with the same `num_samples` and `thinning`, or subsample the larger chains. With few
+  draws the pairing itself adds variance: at `n_init = 8`, (a) sits slightly above the noise floor
+  (W1/sd 0.023 vs. 0.014).
+- **Draws are weighted equally** and fantasies do not reweight them (BoTorch does the same). For
+  the knowledge gradient this means the mixture posterior mean is not a martingale under the
+  fantasy distribution, so a knowledge gradient can come out negative; some do in the KG check,
+  for both estimators. Weighting configuration `c` by the likelihood of the fantasy under `c`
+  would remove that bias; it is not done here.
 - **pKGFN here is a simplified port**: discrete candidates (16 per node), a 64-point grid for the
-  inner maximum, plug-in means through the network for the inner value, and mixture fantasies for
-  the knowledge gradient of a fully Bayesian model (BoTorch has no reference implementation, because
-  SAAS models cannot fantasize). Its recorded recommendation comes from a fixed set of 1024 points,
-  which floors the recorded regret at 0.060; `pkgfn_final.jsonl` has the refined recommendations.
+  inner maximum, plug-in means through the network for the inner value, and mixture fantasies
+  (BoTorch has no reference implementation, because SAAS models cannot fantasize). In its
+  fantasy-model method the 4 pending fantasies use configurations 0 to 3 only, and candidate sets
+  and fantasy normals repeat across batches; neither changes a result within a batch.
+- **Compute times** are one core per run on ORC (AMD EPYC 7763) and 2 threads on a GitHub runner
+  for the hosted runs; compare them within a machine. Function evaluations cost nothing here, so
+  batches gain compute only from refitting NUTS once per batch.
+- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time, with no
+  correction for the number of comparisons.
+- **Superseded hosted runs.** The first step 3 runs on the GitHub runner (12 seeds, q = 3,
+  BoTorch's default starts, the old qLogEI and fantasy conditioning) are kept in
+  [`results/mcmc_batch/`](results/mcmc_batch/) with their figures (`figures/mcmc_batch_regret.png`,
+  `figures/mcmc_wilson_ratio.png`); ORC's 48-seed runs replace their numbers.
 - **Bugs found along the way and fixed in this PR**: the issue 104 extra dimension (`rsample()`'s
-  default sample shape in `partial_kgfn.py`), the double input transform in
-  `GaussianProcessNetwork.condition_on_observations`, the base-sample path of
-  `MultivariateNormalNetwork` (raises at the root, ignores base samples below it; not fixed, since
-  `mcmc_network.propagate` replaces it), and `NetworkQLogEI`'s smoothing of the batch maximum in
-  output units (fixed after the step 3 runs; see the correction in step 3).
-- **Open after review**: `fantasize_network` conditions noise-free fantasies with the fitted noise,
-  and with `noise` near 0 the conditioned mean still missed the fantasy at a root node (step 3).
-  In the pKGFN fantasy-model method, the 4 pending fantasies use configurations 0 to 3 only
-  (`arange(Fp) % C`), and candidate sets and fantasy normals repeat across batches (node 0's
-  candidates in batch `b + 1` are node 2's in batch `b`); neither changes a result within a batch.
+  default sample shape in `partial_kgfn.py`); the double input transform in
+  `GaussianProcessNetwork.condition_on_observations`; `NetworkQLogEI` smoothing the batch maximum in
+  output units, where BoTorch's qLogEI smooths it in log space (it rewarded matching a pending
+  point; `test_duplicating_a_pending_point_adds_nothing`); and the fantasy conditioning above. The
+  base-sample path of `MultivariateNormalNetwork` (raises at the root, ignores base samples below
+  it) is not fixed, since `mcmc_network.propagate` replaces it.
+
+## Reproducing
+
+Everything hosted reruns from the repo root; ORC's jobs, their settings and the data are in
+[`orc/RESULTS.md`](orc/RESULTS.md#files-and-reproduction).
+
+```bash
+# step 2, the knowledge-gradient and Sobol checks, and their figures
+python -m benchmarks.partial_kgfn.mcmc_compare fit && python -m benchmarks.partial_kgfn.mcmc_compare compare
+python -m benchmarks.partial_kgfn.mcmc_compare scaling --draws 4 8 16 32 64 --nodes 1 2 3 4 6 8 --max-outer 4096
+python -m benchmarks.partial_kgfn.mcmc_batch kg-check && python -m benchmarks.partial_kgfn.mcmc_batch sobol-check
+python -m benchmarks.partial_kgfn.mcmc_plots
+# the fantasy conditioning: tower check and timing on the initial fits
+python -m benchmarks.partial_kgfn.mcmc_batch tower-check --seeds 0 1 2 3
+python -m benchmarks.partial_kgfn.mcmc_batch fantasy-timing --seeds 0 1 2 3
+# the rerun reads the committed initial fits and optimum from its output folder
+R=benchmarks/partial_kgfn/results/mcmc_batch/fixed_fantasy
+mkdir -p $R/init && cp benchmarks/partial_kgfn/results/mcmc_batch/init/seed*.json benchmarks/partial_kgfn/orc/results/step3/init/seed*.json $R/init/
+cp benchmarks/partial_kgfn/orc/results/step3/optimum.json $R/
+python -m benchmarks.partial_kgfn.orc.step3 run --out $R --family eifn --method fantasy --q 2 --seed 0 \
+    --local-starts --no-wilson --tag _local          # each q in 2 4 and seed
+python -m benchmarks.partial_kgfn.mcmc_fixed_fantasy
+python -m pytest benchmarks/partial_kgfn/test_mcmc_network.py benchmarks/partial_kgfn/test_gp_network_fixes.py
+```
+
+`--fantasy-noise fitted` reproduces the old conditioning: with it, the rerun's code reproduces
+ORC's recorded seed-0 picks exactly on the GitHub runner (both methods, two batches, NUTS refits
+included). On ORC, [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh) runs the fixed method for all 48
+seeds at q = 2, 4 and 8.
 
 ## References
 
@@ -359,3 +487,4 @@ function.
 - Eriksson and Jankowiak (2021), High-dimensional Bayesian optimization with sparse axis-aligned subspaces (SAASBO), UAI, [arXiv:2103.00349](https://arxiv.org/abs/2103.00349).
 - Astudillo and Frazier (2021), Bayesian optimization of function networks, NeurIPS, [arXiv:2112.15311](https://arxiv.org/abs/2112.15311).
 - Buathong et al. (2024), Bayesian optimization of function networks with partial evaluations, ICML, [arXiv:2311.02146](https://arxiv.org/abs/2311.02146).
+- GPyTorch issue [2669](https://github.com/cornellius-gp/gpytorch/issues/2669), "`mean_cache` not attached with correct `args` in `get_fantasy_model`", and PR [2771](https://github.com/cornellius-gp/gpytorch/pull/2771).
