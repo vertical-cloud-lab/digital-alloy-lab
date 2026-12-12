@@ -1,0 +1,53 @@
+{
+ "checked": "2026-12-12T09:41Z",
+ "merged": 0,
+ "open": 9,
+ "prs": {
+  "395": {
+   "merged": false,
+   "state": "open",
+   "title": "Pareto study: safety gate (gate.py) and ready-made safety parts (#386)"
+  },
+  "396": {
+   "merged": false,
+   "state": "open",
+   "title": "Pareto optimizer: design space, evaluator and front for the desktop LPBF (#394)"
+  },
+  "397": {
+   "merged": false,
+   "state": "open",
+   "title": "Pareto study: gas flow over the bed with bought or outsourced nozzles (OpenFOAM, #389)"
+  },
+  "399": {
+   "merged": false,
+   "state": "open",
+   "title": "Pareto: laser, optics and process at 120 V and 300 W (#390)"
+  },
+  "400": {
+   "merged": false,
+   "state": "open",
+   "title": "Pareto study: bed, piston and recoater from ready-made parts (#388)"
+  },
+  "403": {
+   "merged": false,
+   "state": "open",
+   "title": "Pareto study: controls and electrical from bought parts, on CB 154's 120 V circuits (#392)"
+  },
+  "404": {
+   "merged": false,
+   "state": "open",
+   "title": "Pareto study, every made part outsourced: simplified parts, CAM time, fresh instant quotes (#391)"
+  },
+  "405": {
+   "merged": false,
+   "state": "open",
+   "title": "Pareto commercial (#393): commercial, used and kit LPBF machines as points on the front"
+  },
+  "410": {
+   "merged": false,
+   "state": "open",
+   "title": "Pareto study: chamber and frame from ready-made parts (#387)"
+  }
+ },
+ "note": "The Pareto study's pull requests (issues 386-394), checked before the v3 render; figs.py's pareto_status() reads this file."
+}

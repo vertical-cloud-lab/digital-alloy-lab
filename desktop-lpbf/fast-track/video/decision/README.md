@@ -36,25 +36,31 @@ version's notes when it is uploaded.
 
 ## The six configurations, as the video shows them
 
-A is the plan as written. B changes its parts route, C, D and E change B's laser, and F changes A's machine, so a
-difference has one cause. Costs are low to high, to the nearest $500 (bought parts with the monitoring set, made
-parts and stock, shop time at $65 an hour). First coupons are for an order on Monday, Dec 14, 2026, early to late
-end.
+Each configuration is named by its machine as well as its letter (Sterling's
+[follow-up](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/378#issuecomment-7648590723)). B changes A's
+parts route, C, D and E change B's laser, and F changes A's machine, so a difference has one cause. Costs are low to
+high, to the nearest $500 (bought parts with the monitoring set, made parts and stock, shop time at $65 an hour).
+First coupons are for an order on Monday, Dec 14, 2026, early to late end.
 
 | Configuration | Machine | Laser | Made parts | Cost | First coupons | cm³/h, Al / 316L | Three bars, with the dwell | Circuits, cooling | Oxygen, expected |
 |---|---|---|---|---|---|---|---|---|---|
-| **A** As written | FT-1 | used 400 W | machined at BYU | $42,500–67,500 | Jan 12 to Feb 5 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |
-| **B** Flat and rush | FT-1 | used 400 W | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |
-| **C** 200 W first | FT-1 | used 200 W | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 10.7 / 6.5 | 5.5 h | 3, chiller | 100–1,000 ppm |
-| **D** 300 W on 120 V | FT-1 | used 300 W | flat, cut at rush | $44,500–62,000 | Jan 19 to Feb 8 (estimate) | 13.7 / 9.7 | 5.6 h | 2, no chiller | 100–1,000 ppm |
-| **E** New 500 W | FT-1 | new 500 W | flat, cut at rush | $41,500–59,500 + the laser | by quote | 10–14 / 7–10 | 5.5–5.6 h | 3, chiller | 100–1,000 ppm |
-| **F** Vacuum cube | FT-1V, vacuum cube | used 400 W | machined at BYU | $49,000–71,500 | Jan 20 to Feb 26 (estimate) | 13.7 / 9.7 | cubes only | 4, chiller | under 100 ppm |
+| **A** | FT-1 | used 400 W | machined at BYU | $42,500–67,500 | Jan 12 to Feb 5 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |
+| **B** | FT-1 | used 400 W | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |
+| **C** | FT-1 | used 200 W on 120 V | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 10.7 / 6.5 | 5.5 h | 3, chiller | 100–1,000 ppm |
+| **D, the plan** | FT-1 | IPG YLR-300-AC, 300 W on 120 V | flat, cut at rush | $44,500–62,000 | Jan 19 to Feb 8 with the used unit, Mar 18 to Apr 9 with a new one (estimates) | 13.7 / 9.7 | 5.6 h | 2, no chiller | 100–1,000 ppm |
+| **E** | FT-1 | new PRC 500 W | flat, cut at rush | $41,500–59,500 + the laser | by quote | 10–14 / 7–10 | 5.5–5.6 h | 3, chiller | 100–1,000 ppm |
+| **F** | FT-1V, vacuum cube | used 400 W | machined at BYU | $49,000–71,500 | Jan 20 to Feb 26 (estimate) | 13.7 / 9.7 | cubes only | 4, chiller | under 100 ppm |
 
 The rate is the build rate while scanning. "Three bars" is the time for three tensile bars in AlSi10Mg with the dwell
 that holds the plate within 10 K of 200 °C. "Circuits" counts what CB 154 has to provide: the laser's circuit, the
 machine's 120 V outlet, one for a chiller, and for F one more for the vacuum pump. The oxygen column is the expected
 level, not a simulation result.
 
+- **D's cost and early dates are the one used YLR-300-AC found** (L1v2: $3,000 plus $1,500 shipping from abroad,
+  sold as is, power-on tested only). At $4,500 it is over the $3,500 card limit, so it waits 10 to 14 working days
+  for a purchase order, then ships in an assumed 5 to 15 working days. A new one is by quote, probably 10 to 12
+  weeks after the order, so its dates are an estimate too
+  ([the 120 V report](../../sourcing/2026-12-11-120v-lasers.md), sections 3 and 8; `configs.py`).
 - **A 120 V laser (C, D) still needs a 20 A circuit of its own.** CB 154 has six 120 V 20 A circuits, each assigned
   to an instrument, so the laser's is one of those if Facilities frees it, or a new single-pole circuit
   ([`../../day0/cb154-facility.md`](../../day0/cb154-facility.md); section 4 of
@@ -66,21 +72,20 @@ level, not a simulation result.
   ([`../../orders/out/stages.csv`](../../orders/out/stages.csv)) the cube is ordered only after FT-0's oxygen log,
   and first coupons in the cube then come Feb 5 to Apr 5; the chart's note gives those dates too.
 
-**Recommendation: B.** Build FT-0 and grow it into FT-1 (the Ø40 bed first, the three-bar bed after its gas check),
-have the flat parts cut at OSH Cut's Priority Rush, and put two people in the shop for the first two weeks. Buy the
-planned used 400 W laser if its seller confirms it and circuit 1PA-3,5 is free. If either answer is no, switch to
-**C**: the 200 W laser on 120 V, which builds three bars just as fast once the dwell is counted. Ask IPG to quote
-the air-cooled YLR-300-AC as the laser to keep.
+**The plan: D** (the 120 V report's section 8). Build FT-0 and grow it into FT-1 on 120 V with IPG's air-cooled
+300 W YLR-300-AC: at the 76 µm spot it gives all the power the process can use (the window tops out near 258 W),
+with no chiller and no two-pole circuit, just a 20 A circuit of its own. Have the flat parts cut at OSH Cut's
+Priority Rush, and put two people in the shop. The laser's delivery sets the date, so ask IPG on Monday to quote a
+new one.
 
-A different choice wins if:
+Another configuration is faster if:
 
 | If | Then |
 |---|---|
-| circuit 1PA-3,5 is not free, or the 400 W unit is gone | C: the 200 W on 120 V |
-| first coupons can wait 10 to 12 weeks for a new laser, with no chiller and no two-pole circuit | D: the air-cooled 300 W |
-| a new laser with a warranty matters most | E: quote a PRC-made 500 W |
-| oxygen must stay under 100 ppm from the first build | F: the vacuum cube |
-| the shop has two people and no outside budget | A: machine every piece at BYU, about a week later |
+| circuit 1PA-3,5 is free and the used 400 W is still for sale | B: FT-1, used 400 W, first coupons from Jan 6 |
+| the 200 W's label reads 110–230 V | C: FT-1, 200 W on 120 V, the fastest start on 120 V, at 78 % of the scan rate, probably with a chiller |
+| oxygen must stay under 100 ppm from the first build | F: FT-1V, the vacuum cube |
+| the shop has two people and no outside budget | A: FT-1, every piece machined at BYU, about a week after B |
 
 The full table, with what sets each date, the payment route and the main risk, is
 [`out/configurations.md`](out/configurations.md). Every number the video states is in
@@ -91,27 +96,31 @@ The full table, with what sets each date, the payment route and the main risk, i
 Nothing has been built or measured. Every number is a model result, a hand calculation, a quote or a listing.
 
 - **The final simulations** ([`../../analysis/out/configurations/`](../../analysis/out/configurations/README.md),
-  PR 377, `f27181c4`). The video shows four findings as that run states them:
-  1. The plate's cooling, not the laser, sets the build time. Holding the plate within 10 K, three bars take about
-     5.6 h with any laser, the 200 W included, and up to 11.2 h if the plate absorbs 60 % of the beam.
-  2. The frame is under its 60 Hz minimum: 48.7 Hz as drawn (48.6 Hz with the flat-stacked head mount), 43.1 Hz
-     with everything the head carries, 55.4 Hz with two more diagonals on thick foot plates, and 61.5 Hz only with
-     the feet held rigid.
-  3. The three-bar bed's peak gas shear is not settled: 0.106 to 0.142 Pa over the meshes run, against 0.053 to
-     0.118 Pa where loose powder can start to lift. The video says so in the slide's title and gives no error
-     estimate.
-  4. The Ø40 hopper drops 90 layers' worth of powder a stroke as drawn. The fix (a 1.5 mm slot or a shutter) is not
-     simulated.
-- **The simulation chapter's charts are redrawn** from that run's tables with this folder's chart code, because the
-  run's own plots have tick, legend and note text under the video's 24 pt floor. `figs_sims.py` reads
-  `configurations.csv`, `gas/convergence.csv` and `struct/README.md`.
+  PR 377). Version 3 shows five models, each with its tool, setup, a reading guide and its source on screen
+  (`methods.py` holds the panels, with the file and section each line comes from):
+
+  | Result | Tool | Setup on screen | What the video says |
+  |---|---|---|---|
+  | Build time, FT-1T3 | the repo's own 3D heat-conduction code, `analysis/fea/ft_thermal.py` (Python 3.12, gmsh, SciPy; not CalculiX) | bodies from the CAD joined by contact conductances; 3.25 mm tetrahedra on the plate, 2.5 and 2.0 mm within 0.8 %; heaters at 200 °C; 30 % of the beam absorbed (60 % high end, an estimate) | holding the plate within 10 K, three bars take about 5.6 h with each laser, 200 W to 500 W; 11.2 h if the plate absorbs 60 % |
+  | Frame, FT-1 | CalculiX 2.21 | the frame from the CAD in 12 mm tetrahedra (16, 9 and 7 mm give 48.6 to 48.7 Hz); T-slot bars as tubes with the catalog's stiffness; head and lens one 7 kg rigid body; joint and foot stiffness from Huth's formula and assumed foot plates (estimates) | under the 60 Hz minimum carried over from PR 266: 48.7 Hz as drawn, 43.1 Hz with the full head, 55.4 Hz with two more diagonals on thick foot plates, 61.5 Hz only with the feet clamped |
+  | Gas, FT-1 and FT-1T3 | OpenFOAM v2406, simpleFoam, k-ω SST | steady argon at room temperature over a smooth cold bed with no powder; 27 L/min on the Ø40 bed, 86 L/min on the three-bar bed; 3 or 4 snappyHexMesh meshes a case, 70,000 to 1.5 million cells | FT-1T3's peak shear, 0.106 to 0.142 Pa over the meshes, is not settled and reaches past 0.053 to 0.118 Pa, where powder can start to lift (Shao and Lu 2000) |
+  | Spatter | the run's own droplet tracker (`gas_spatter.py`) on OpenFOAM's flow | 18,000 aluminum droplets, 10 to 150 µm, 1 to 10 m/s (assumed sizes and speeds, an estimate); drag, gravity, buoyancy | the argon sheet cuts the share that falls back on the part from over half to 3 to 6 % |
+  | Powder dose, FT-1 | LAMMPS DEM from PR 355, not run again | a 1 mm slice across the hopper's slot; grains six times the real size (four times within 8 %); contacts softened to 5 MPa; adhesion and friction assumed (estimates) | the Ø40 hopper drops 90 layers' worth a stroke as drawn, so it needs a narrower slot or a shutter |
+
+  The process window and build rate come from the Eagar–Tsai melt-pool model (`process/meltpool.py`), fitted to
+  15 published AlSi10Mg tracks (absorptivity 0.20), with King's keyhole criterion and Tang's lack-of-fusion
+  criterion; every 316L number is an estimate.
+- **The charts are redrawn** from the run's tables with this folder's chart code, because the run's own plots have
+  tick, legend and note text under the video's 24 pt floor. `figs_sims.py` reads `configurations.csv`,
+  `gas/convergence.csv` and `struct/README.md`; `figs_process.py` reads `process/process_by_laser.csv`.
 - **Quoted or listed on 2026-12-11:** laser prices (the three sourcing reports in [`../../sourcing/`](../../sourcing/)),
   the OSH Cut, SendCutSend and JLCCNC carts ([`../../quotes/`](../../quotes/README.md)), and Xometry's final quotes
   ([`../../fab/out/xometry/tables.md`](../../fab/out/xometry/tables.md): 74 of 76 pieces priced; $17,000 when each
   piece is bought only where it arrives by its need date).
-- **Still estimates:** every 316L number; the share of the beam the plate absorbs (30 to 60 %); a new 300 W laser's
-  lead time (10 to 12 weeks); the chiller's price ($1,000 to $2,500); the vacuum cube's oxygen level; the PRC
-  lasers' price, duty and lead time; the approvals' turnaround; D's shipping time; and F's dates.
+- **Still estimates** (tagged on screen): every 316L number; the share of the beam the plate absorbs (30 to 60 %);
+  joint and foot stiffness in the frame model; the droplets' sizes and speeds; a new 300 W laser's lead time (10 to
+  12 weeks); the chiller's price ($1,000 to $2,500); the vacuum cube's oxygen level; the PRC lasers' price, duty and
+  lead time; assembly labor (at a $30/h placeholder); the approvals' turnaround; D's shipping time; and F's dates.
 
 ## How it is built
 
