@@ -8,6 +8,28 @@ Pareto runs. **Work in progress: the answer section is filled in as the studies 
 
 (to come)
 
+## The bought and outsourced hardware
+
+From [`vendor/vendor_reads.csv`](vendor/vendor_reads.csv) (live reads, 2026-12-12 07:04–07:23 UTC) unless a row says
+otherwise:
+
+- **Air knives.** EXAIR's 6 in. Super Air Knife lists at $322 (aluminum, 110006), $589 (303 stainless, 110006SS)
+  and $869 (316, 110006SS-316; $829 at Global Industrial, ships in 3 business days). Aluminum with plastic shims is
+  rated to 180 °F, stainless with stainless shims to 800 °F, so only the stainless ones can sit by the 200 °C plate.
+  EXAIR's data start at 20 psig (187 L/min for 6 in.); at 25 L/min the 0.002 in. gap passes argon at about
+  50 m/s.
+- **Flat-fan nozzles.** Loc-Line's 1/4 in. flat nozzles are $8.15 for four and a modular manifold kit $17.17, but
+  acetal is rated to 170 °F. The stainless flat-fan nozzles (Spraying Systems WindJet AA727-SS, Lechler
+  600.130.1Y) publish flows but no prices; EXAIR's 316 flat nozzles are $133 (1 in.) and $173 (2 in.).
+- **Perforated sheet and cloth.** McMaster's perforated 304 shows specs but no price to a non-browser read; TWP's
+  100-mesh 304 cloth starts at $10. SendCutSend and OSH Cut both cut 0.4–0.8 mm holes in 0.030–0.060 in. 304 from
+  an instant quote (a file is needed; none was uploaded).
+- **Porous sintered metal.** Reichelt Chemietechnik's 125 × 125 × 3 mm 316L plates (13, 20 or 32 µm) are EUR 251
+  net; Mott's rolled sheet is quote-only, but its data sheet gives the pressure-drop law used here.
+- **Tube.** 3/8 in. × 0.035 in. 316 seamless, 6 ft, $29.85 (U.S. Plastic).
+- **Welding trailing shields** (Arc-Zone: CK, Argweld) are $550–1,025 and blow down onto a weld, not across a
+  plate; not modelled.
+
 ## What was run
 
 - **One parametric OpenFOAM v2406 case for every nozzle family** ([`gcfd.py`](gcfd.py)). A structured blockMesh of
@@ -40,4 +62,25 @@ Pareto runs. **Work in progress: the answer section is filled in as the studies 
 
 ## Limits
 
-(to come)
+- **A reduced geometry.** The bed is a flat wall at the powder plane; the nozzle and collector are boxes with the
+  exit and the opening cut in; the chamber is an empty box (FT-1's Saginaw box unless a case says otherwise). The
+  scan head's tube, the window, the recoater and the hopper are left out. On the even 120 × 4 slot this reads the
+  sheet about 8 % slower than the repo's full-CAD run of the same slot (2.65 against 2.88 m/s 3 mm up) and the
+  spatter and fume within a point or two (`analysis/out/configurations/README.md` §3).
+- **The nozzle's inside is not modelled.** Each family's exit is a boundary condition: an even slot (what a
+  perforated, mesh or porous face, or a printed straightener, is there to make), the repo's measured fix-2 profile
+  for the current nozzle, square holes of the drilled holes' area, flat-fan orifices of an assumed 6 × 1.5 mm, or a
+  knife's momentum through a 0.6 mm slot. Whether a given straightener really gives an even exit is a bench check
+  (as `ft1t3.md` asks of the screen pack).
+- **Hole rows and flat fans are one pitch of an endless row** (symmetry planes each side of a jet), so their
+  numbers leave out the row's ends; the knife is the 2D centre plane. Both are cheaper models than the 3D slot
+  cases; the slot cases show what the ends add (the peak shear at the plate's side margin).
+- **The sweep is 2D.** On the even 120 × 4 slot the 2D model reads the mean sheet within 3 % of 3D, and the peak shear on
+  the bars within 3 %, but it cannot see the slot's end vortex, which sets the 3D peak on the plate's margin.
+- **Steady RANS (k-ω SST)** with fields averaged over the last iterations: unsteady shedding at the slot's ends or
+  behind the collector's lip is averaged out, so a peak shear may flicker above its mean.
+- **Prices:** live list prices and instant quotes, not checkout totals, with Provo's 7.45 % tax added. Parts that
+  need a new drawing (a redrawn DMLS nozzle, a laser-cut stack for the T3) are priced from the nearest quoted part
+  and marked `estimate` in their row. EUR prices use 1.10 USD/EUR.
+- **Pressure drops** of screens, perforated plates and porous media are correlations (Armour & Cannon, Idelchik,
+  Mott's data-sheet law), not measurements.

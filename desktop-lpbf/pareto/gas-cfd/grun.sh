@@ -26,6 +26,6 @@ else
   CMD+='reconstructPar -latestTime > log.reconstructPar 2>&1; rm -rf processor*; '
 fi
 CMD+='postProcess -func writeCellCentres -latestTime > log.cellCentres 2>&1 || true; '
-docker run --rm --memory="$MEM" --cpus="$NP" --shm-size=256m --user "$(id -u):$(id -g)" -e HOME=/tmp -e OMP_NUM_THREADS=1 \
+docker run --rm --memory="$MEM" --cpus="$NP" --cpu-shares="${CPUSHARES:-1024}" --shm-size=256m --user "$(id -u):$(id -g)" -e HOME=/tmp -e OMP_NUM_THREADS=1 \
   -e OMPI_MCA_btl_vader_single_copy_mechanism=none -e OMPI_MCA_rmaps_base_oversubscribe=1 \
   "${MOUNTS[@]}" -w /case "$IMG" bash -c "$CMD"

@@ -1,0 +1,99 @@
+{
+ "name": "OPT_T3",
+ "levels": {
+  "coarse": {
+   "cells": 249136,
+   "metrics": {
+    "sheet_mean_3mm_m_s": 2.5529098535476806,
+    "sheet_min_3mm_m_s": 1.358816792541713,
+    "share_plate_ge_2p5_3mm": 0.6941526610644257,
+    "sheet_mean_1mm_m_s": 1.9447585387253574,
+    "sheet_mean_5mm_m_s": 1.9356211265826744,
+    "tau_max_plate_Pa": 0.0794063183519077,
+    "tau_p99_plate_Pa": 0.07872596931032308,
+    "tau_mean_plate_Pa": 0.04817937835987465,
+    "frac_plate_tau_gt_0p118": 0.0,
+    "fume_caught": 1.0,
+    "p_exit_total_Pa": 6.293614719554464,
+    "share_build_ge_2p5_3mm": 0.6776380670611439,
+    "tau_max_build_Pa": 0.07318363522304816,
+    "tau_mean_build_Pa": 0.04804443059566177,
+    "tau_max_upstream_Pa": 0.6479589071469068,
+    "spatter_back_on_build_AlSi10Mg": 0.047,
+    "spatter_back_on_build_316L": 0.05255555555555556
+   },
+   "p_residual_last": 0.006734859,
+   "yplus_floor_max": 1.341032,
+   "checkMesh_ok": true,
+   "clock_s": 726.8
+  }
+ },
+ "spec": {
+  "mode": "3d",
+  "plate": {
+   "shape": "rect",
+   "w": 112.0,
+   "l": 51.0
+  },
+  "build": {
+   "kind": "rects",
+   "rects": [
+    [
+     -52,
+     52,
+     -22.5,
+     -9.5
+    ],
+    [
+     -52,
+     52,
+     -6.5,
+     6.5
+    ],
+    [
+     -52,
+     52,
+     9.5,
+     22.5
+    ]
+   ]
+  },
+  "noz": {
+   "kind": "slot",
+   "w": 128.0,
+   "h": 5.0,
+   "z0": 0.0,
+   "theta": 0.0,
+   "gap": 15.0,
+   "lpm": 100.0,
+   "tu": 0.05,
+   "lm": null,
+   "profile": null,
+   "body_h": 14.0,
+   "body_d": 28.0,
+   "body_margin": 7.5,
+   "n": 1,
+   "pitch": 4.0,
+   "fan_deg": 0.0
+  },
+  "col": {
+   "w": 133.0,
+   "z0": 0.6,
+   "z1": 10.6,
+   "gap": 11.0,
+   "body_h": 15.0,
+   "body_d": 20.0,
+   "body_margin": 5.0
+  },
+  "chamber": {
+   "xh": 200.0,
+   "y0": -150.0,
+   "y1": 150.0,
+   "zt": 148.0
+  },
+  "iters": 600,
+  "avg": 250,
+  "family": "SLOT",
+  "plate_id": "T3"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "name": "REF_T3",
+ "levels": {
+  "coarse": {
+   "cells": 201814,
+   "metrics": {
+    "sheet_mean_3mm_m_s": 2.599300100933347,
+    "sheet_min_3mm_m_s": 0.10604848045896896,
+    "share_plate_ge_2p5_3mm": 0.6730567226890757,
+    "sheet_mean_1mm_m_s": 1.8592656547700368,
+    "sheet_mean_5mm_m_s": 1.9748696675740456,
+    "tau_max_plate_Pa": 0.1399893551881508,
+    "tau_p99_plate_Pa": 0.11281653250142652,
+    "tau_mean_plate_Pa": 0.05995975969095088,
+    "frac_plate_tau_gt_0p118": 0.0009920634920634855,
+    "fume_caught": 0.9807142857142858,
+    "p_exit_total_Pa": 8.84185172341225,
+    "share_build_ge_2p5_3mm": 0.6701183431952663,
+    "tau_max_build_Pa": 0.11458013535774039,
+    "tau_mean_build_Pa": 0.06277084907337574,
+    "tau_max_upstream_Pa": 0.14951019179767464,
+    "spatter_back_on_build_AlSi10Mg": 0.051555555555555556,
+    "spatter_back_on_build_316L": 0.058666666666666666
+   },
+   "p_residual_last": 0.006029796,
+   "yplus_floor_max": 0.6165275,
+   "checkMesh_ok": true,
+   "clock_s": 680.4
+  },
+  "medium": {
+   "cells": 485272,
+   "metrics": {
+    "sheet_mean_3mm_m_s": 2.6292434680893066,
+    "sheet_min_3mm_m_s": 2.117225919128807,
+    "share_plate_ge_2p5_3mm": 0.708420868347339,
+    "sheet_mean_1mm_m_s": 1.882722890015973,
+    "sheet_mean_5mm_m_s": 1.9700618377730192,
+    "tau_max_plate_Pa": 0.12823494239433206,
+    "tau_p99_plate_Pa": 0.11382477215783776,
+    "tau_mean_plate_Pa": 0.06079847149461837,
+    "frac_plate_tau_gt_0p118": 0.0032679738562091387,
+    "fume_caught": 0.9842857142857143,
+    "p_exit_total_Pa": 8.812299976725544,
+    "share_build_ge_2p5_3mm": 0.713387573964497,
+    "tau_max_build_Pa": 0.11560501986852663,
+    "tau_mean_build_Pa": 0.06454170404546324,
+    "tau_max_upstream_Pa": 0.17195286180299463,
+    "spatter_back_on_build_AlSi10Mg": 0.04933333333333333,
+    "spatter_back_on_build_316L": 0.06044444444444443
+   },
+   "p_residual_last": 0.003603636,
+   "yplus_floor_max": 0.4675382,
+   "checkMesh_ok": true,
+   "clock_s": 1141.1
+  }
+ },
+ "spec": {
+  "mode": "3d",
+  "plate": {
+   "shape": "rect",
+   "w": 112.0,
+   "l": 51.0
+  },
+  "build": {
+   "kind": "rects",
+   "rects": [
+    [
+     -52,
+     52,
+     -22.5,
+     -9.5
+    ],
+    [
+     -52,
+     52,
+     -6.5,
+     6.5
+    ],
+    [
+     -52,
+     52,
+     9.5,
+     22.5
+    ]
+   ]
+  },
+  "noz": {
+   "kind": "slot",
+   "w": 120.0,
+   "h": 4.0,
+   "z0": 2.0,
+   "theta": 0.0,
+   "gap": 7.0,
+   "lpm": 86.0,
+   "tu": 0.05,
+   "lm": 0.5,
+   "profile": {
+    "edges": [
+     0.0,
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0,
+     44.0,
+     48.0,
+     52.0,
+     56.0,
+     60.0
+    ],
+    "f": [
+     1.0787809028301563,
+     1.131154079358474,
+     0.9887071392808657,
+     0.9547880567263825,
+     0.9508524746623063,
+     0.9507072014988671,
+     0.9549685476264129,
+     0.9604801234029492,
+     0.968892760231193,
+     0.9845338374947983,
+     1.0112552951334375,
+     1.0344990012836868,
+     1.0494357238154666,
+     1.05805086262911,
+     0.9228939940258982
+    ],
+    "cov": 0.05674342146077103,
+    "source": "analysis/out/cfd/ft1t3.json, fix2_fine slot_exit profile_1mm, symmetrized, 4 mm bins"
+   },
+   "body_h": 14.0,
+   "body_d": 28.0,
+   "body_margin": 7.5,
+   "n": 1,
+   "pitch": 4.0,
+   "fan_deg": 0.0
+  },
+  "col": {
+   "w": 125.0,
+   "z0": 2.0,
+   "z1": 8.0,
+   "gap": 7.0,
+   "body_h": 15.0,
+   "body_d": 20.0,
+   "body_margin": 5.0
+  },
+  "chamber": {
+   "xh": 200.0,
+   "y0": -150.0,
+   "y1": 150.0,
+   "zt": 148.0
+  },
+  "iters": 600,
+  "avg": 250,
+  "family": "REF",
+  "plate_id": "T3"
+ }
+}

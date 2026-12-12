@@ -293,6 +293,48 @@ HW.append(dict(
     lpm=27, byu_hours=2.0, byu_note="as the Ø40 (the sleeve is a bed part)", supply=("feed", 1500.0), family="SLOT"))
 
 
+# ------------------------------------------------------------------- the sweep's best geometry, built three ways
+OPT_DESC = ("a 128 x 5 mm slot whose floor is flush with the bed and runs on as a solid lip to 15 mm before the plate, no "
+            "angle, 100 L/min (2.6 m/s at the exit); collector 133 x 10 at z 0.6-10.6, 11 mm behind the plate")
+HW.append(dict(
+    key="OPT-DMLS", plate="T3", study="OPT_T3",
+    desc="DMLS AlSi10Mg slot nozzle redrawn to the sweep's best: " + OPT_DESC + "; a printed flow straightener (lattice "
+         "or honeycomb strip) in place of the screens and pin; the collector printed to match",
+    parts=[part("Craftcloud (estimate: MK-27a's fastest DMLS offer)", "redrawn T3 nozzle (128 x 5 flush slot), DMLS AlSi10Mg",
+                1, 59.41, 83.61, 120.0, (9, 11, 25), "estimate", PRINTED + " (MK-27a, a similar envelope)", "2026-12-11",
+                "a new part needs its own quote; MK-27a's offers are the basis, +40 % at the high end"),
+           part("Craftcloud (estimate: MK-27c's DMLS offer)", "redrawn T3 collector (133 x 10 window), DMLS AlSi10Mg", 1,
+                59.41, 81.75, 115.0, (9, 11, 25), "estimate", PRINTED + " (MK-27c, a similar envelope)", "2026-12-11")]
+    + P_peek(),
+    lpm=100, byu_hours=3.5, byu_note="face the bases, ream, tap (about 1 h a part), fit and check (1.5 h); estimate",
+    supply=("feed", 2000.0),
+    notes="The block top or the base plate must let the slot's floor sit flush with the powder plane (FT-1's slot floor "
+          "is 2 mm up, on the PEEK base): a redesign of MK-27a/b, not a drop-in.",
+    family="SLOT"))
+HW.append(dict(
+    key="OPT-PERF-LASER", plate="T3", study="OPT_T3",
+    desc="Laser-cut 5052 layer-stack nozzle built to the sweep's best: " + OPT_DESC + "; a laser-cut 304 perforated layer "
+         "(about 30 % open) with 100-mesh cloth behind it makes the exit even; collector as a flat stack",
+    parts=[P_stack("T3 nozzle stack, 128 x 5 flush slot with a perforated layer (new drawing)", 2.6,
+                   "a new part needs its own quote"),
+           P_stack("T3 collector stack, 133 x 10 window (new drawing)", 2.4, "a new part needs its own quote"),
+           vpart("3_wire_cloth", "100X100S0045", 1, (4, 6, 10), high_factor=3.5, ship=10.0,
+                 note="TWP's 'from' price is the smallest size; a 12 x 12 in. piece up to 3.5 times that")],
+    lpm=100, byu_hours=2.5, byu_note="cut the cloth, stack and bond the layers (1.5 h), fit and check (1 h); estimate",
+    supply=("perf", 100 * 120 / 128 * 4 / 5, 0.30),
+    family="SLOT"))
+HW.append(dict(
+    key="OPT-DMLS", plate="BAR1", study="OPT_BAR1",
+    desc="The sweep's best nozzle and collector (DMLS, as GAS-T3-OPT-DMLS) over a single-bar plate (112 x 21, one 104 x 13 "
+         "blank), the collector 30 mm closer than on the T3; 100 L/min",
+    parts=[part("Craftcloud (estimate: MK-27a's fastest DMLS offer)", "redrawn nozzle (128 x 5 flush slot), DMLS AlSi10Mg",
+                1, 59.41, 83.61, 120.0, (9, 11, 25), "estimate", PRINTED + " (MK-27a, a similar envelope)", "2026-12-11"),
+           part("Craftcloud (estimate: MK-27c's DMLS offer)", "redrawn collector (133 x 10 window), DMLS AlSi10Mg", 1,
+                59.41, 81.75, 115.0, (9, 11, 25), "estimate", PRINTED + " (MK-27c, a similar envelope)", "2026-12-11")]
+    + P_peek(),
+    lpm=100, byu_hours=3.5, byu_note="as GAS-T3-OPT-DMLS", supply=("feed", 2000.0), family="SLOT"))
+
+
 def build_rows(studies: dict, extra_rows=()):
     rows = []
     for hw in HW:
