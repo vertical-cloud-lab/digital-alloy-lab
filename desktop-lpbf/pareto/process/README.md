@@ -265,6 +265,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      the Ø40's near edge (about 80 µW there). Turning the head or the plate layout by 90° would do that.
    - **Keep the second mirror within 31.5 mm of the lens's first surface.** It is drawn 18.6 mm before it. Below
      k = 0.55 the Ø40 fails, which on the corner reading is where a thicker adapter ring or spacer would take it.
+     Within 23.9 mm k stays at 0.58 or more, which keeps the rows' 0.5 mm margin at the Ø40.
    - **Measure k on the real head before the first full-power layer.** Lock out the main laser, put a flat mirror
      on the build plane, and point the guide laser 3, 5 and 8 mm from the lens axis along each galvo. On a card
      with a hole for the outgoing beam, between the collimator and the head, the return lands 2kr from it
