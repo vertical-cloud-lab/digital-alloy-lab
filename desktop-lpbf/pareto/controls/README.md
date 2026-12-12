@@ -251,8 +251,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   - Machine-readable figures: [`out/controls-schedule.json`](out/controls-schedule.json).
 - **Laser integration hours** are in the `CTL-SW-*` rows (14.8 h for the YLR-AC series).
 - **Circuit B's current.** Use 12.9 A (right-sized supplies, PC on the laser's circuit) or 15.9 A (with the PC), from
-  [`EL-PSU-RIGHT`](options.csv). The 15.2 A in the gate's baseline and the optimizer's `gatelink.py` is mostly peak
-  load, not rated input (item 2). It passes ELE-01 like 15.9 A does, so no front point changes, but the cabinet as
+  [`EL-PSU-RIGHT`](options.csv), or 15.2 A for the all-DIN-rail set ([`EL-PSU-RIGHT-DIN`](options.csv), PC on the
+  laser's circuit). The optimizer adds EL-PSU-RIGHT's cost and now 2 h of BYU work to each design. The 15.2 A in
+  the gate's baseline and the optimizer's `gatelink.py` is mostly peak load, not rated input (item 2). It passes ELE-01 like 15.9 A does, so no front point changes, but the cabinet as
   drawn (23.1 A) fails it. The 120 V study's "30 A shared with B: just fits (24.0 of 24 A)" is 8.8 + 15.9 =
   24.7 A by nameplate, which is over. On a 35 A circuit it still fits (24.7 of 28 A).
 - **The commercial run's comparison.** It costs each bought machine's electrical work "beyond the existing 120 V
@@ -260,8 +261,11 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   too: $0 with borrowed circuits or plan C's receptacle change, or a new circuit ([`EL-CIRC-*`](options.csv)).
 - **The laser runs near its limit.** The process run's fastest AlSi10Mg set needs 297 W, 99 % of the
   YLR-300-AC (item 7). The laser's own circuit (12.8 A with the PC and monitor) doesn't change with the set.
-- **The chamber run's glovebox** (CH-12) adds three D4NS door switches to the G9SE chain. Switches wired in series
-  into one relay input can hide each other's faults. [ISO/TR 24119](https://www.iso.org/standard/63160.html) limits
+- **The chamber run's glovebox** (CH-12) adds three D4NS door switches to the G9SE chain. The interlock check still
+  holds with ten devices: the model ANDs each channel's series contacts
+  ([`interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py) `step`), so the relay sees the same
+  channel pairs whatever the count. What it can't show is fault masking: switches wired in series into one relay
+  input can hide each other's faults. [ISO/TR 24119](https://www.iso.org/standard/63160.html) limits
   the diagnostic coverage such a chain may claim, and its table wasn't read here. The SC10-2roe gives each door its
   own input ([`CTL-SAFE-SC10`](options.csv)), so the safety run should decide which to use if the glovebox is chosen.
 - **Same parts as the safety run's rows:** count them once. The `same_parts_as_safety_run` field in
