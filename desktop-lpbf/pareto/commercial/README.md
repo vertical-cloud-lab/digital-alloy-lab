@@ -76,8 +76,10 @@ constants are given as published.
      reports Class 1 statements in the big makers' literature, but only from reviews, so they aren't credited here.
    - **Field evaluation:** no UL 2011 listing was found for any compact machine, so every one is costed with the
      IFC 2024 §319.3.2 field evaluation after installation, just as FT-1 is. Edison reports UL claims by Xact Metal
-     and 3D Systems for some US configurations, but it found no directory record, and TÜV Rheinland's public
-     directory has no product certificate for Xact Metal or Mastrex. Xact question 3 asks for the listing mark. The gate adds 5 weeks (2.5–14) after installation for the
+     and 3D Systems for some US configurations, but it found no directory record. Two NRTLs' public directories,
+     searched here, have none either: TÜV Rheinland's Certipedia has no certificate for Xact Metal or Mastrex, and
+     CSA Group's product listing has no record for Xact Metal, Mastrex, 3D Systems, FastForm or Sisma. UL's
+     Product iQ needs an account, so it wasn't searched. Xact question 3 asks for the listing mark. The gate adds 5 weeks (2.5–14) after installation for the
      field evaluation and the inspection.
 5. **Used machines cost about twice their asking price by the time they print.** The priced compact units come to
    **$101,000–147,000 all-in** and first print at **13.4–17.6 weeks**:
@@ -569,10 +571,11 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 ## Limits
 
 - **This run's web-search allowance ran out at 07:09 UTC**, used up by its two research passes on new machines
-  and three narrower follow-ups. Later reads went only to known pages, marketplaces' own catalogs and one
-  certificate directory, through the lab Pi rig (exit AS6510, BYU), except the FastForm X1's maker page and
+  and three narrower follow-ups. Later reads went only to known pages, marketplaces' own catalogs and
+  two NRTLs' public directories, through the lab Pi rig (exit AS6510, BYU), except the FastForm X1's maker page and
   press article, read with WebFetch at 08:32.
-  So the used-frame search and a check of each maker's Class 1 statement weren't done. The Edison literature check
+  So a web search for used research frames and a check of each maker's Class 1 statement weren't done; the
+  marketplaces read showed no frame. The Edison literature check
   covered part of that gap (see [What the literature check added](#what-the-literature-check-added)), but it reached
   no maker documents or directories.
 - **Seller reputations** are the marketplaces' own records (years listed, listing counts, two star ratings, badges).
