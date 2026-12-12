@@ -158,6 +158,8 @@ def build(G, gate_src, pb, reads):
     cab_right_sdr = np_right["t3|SDR-480-24"] - PCM            # cabinet without the PC and monitor, right-sized
     cab_drawn = np_drawn["t3|HRP-600-24"] - PCM                 # cabinet without the PC and monitor, as drawn
     laser_pc = 8.8 + PC_A + MONITOR_A
+    RECIRC_A = 5.6                    # CW-5000DI's rated maximum at 110 V (reads.csv cw5000di_signin: 0.4-5.6 A)
+    FT1V_PUMP_A = 7.0                                            # EL-PUMP-FT1V (McMaster 4396K21, 7 A at 115 V)
     ylr = [L for L in pb["lasers"] if L["id"] == "L1v1"][0]
 
     common_el_notes = ("Load-based currents from fast-track/cad/out/electrical.json (FT-1, T3 bed) at 115 VAC; "
@@ -243,6 +245,28 @@ def build(G, gate_src, pb, reads):
                "a tag on that receptacle; the cabinet moves to a new circuit before the instrument arrives",
          {"laser_circuit_A": f"{laser_pc:.1f} A", "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A",
           "temporary": "yes: a new 20 A circuit (EL-CIRC-A-PC) follows"}),
+        ("EL-CIRC-BORROW-RECIRC", "As BORROW, with the cooling run's CW-5000DI recirculator for the scan head and "
+         "the beam dump (PR #417): the recirculator on 1PA-12 beside the YLR-300-AC, the PC and monitor on the "
+         "counter circuit 1PA-20, the cabinet on the borrowed circuit. Beside the PC and monitor it fits on neither "
+         f"circuit: {laser_pc + RECIRC_A:.1f} A on the laser's, {cab_right_sdr + RECIRC_A:.1f} A on the cabinet's",
+         [circ("1PA-12", [8.8, RECIRC_A], assigned=MX120, pending=True),
+          circ("1PA-10 or 1PA-14 (borrowed)", [round(cab_right_sdr, 1)], assigned="tensile tester or particle sizer",
+               pending=True),
+          circ("1PA-20 (GFCI counter, general use)", [PC_A + MONITOR_A], assigned="counter receptacles",
+               pending=True)],
+         3, 0, f"as BORROW, plus {PCM:.1f} A free on the counter circuit 1PA-20; the laser's label at "
+               f"{16 - RECIRC_A:.1f} A or less, else the recirculator goes on 1PA-20 beside the PC and monitor "
+               f"({PCM + RECIRC_A:.1f} A)",
+         {"laser_circuit_A": f"{8.8 + RECIRC_A:.1f} A (8.8 laser + {RECIRC_A} recirculator, its rated maximum at "
+                             "110 V; reads.csv cw5000di_signin)",
+          "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A",
+          "pc_circuit_A": f"{PCM:.1f} A on 1PA-20; {PCM + FT1V_PUMP_A:.1f} A with FT-1V's 7 A pump (EL-PUMP-FT1V)",
+          "recirculator_inrush": "10-15 A at start-up (the cooling run's figure), momentary, not counted against 16 A",
+          "on_plan_C": f"the laser at 208 V, so the recirculator goes on 1PA-20 beside the PC and monitor "
+                       f"({PCM + RECIRC_A:.1f} A); FT-1V's pump then needs another circuit "
+                       f"({PCM + RECIRC_A + FT1V_PUMP_A:.1f} A); on 1PA-12 beside the cabinet it is "
+                       f"{cab_right_sdr + RECIRC_A:.1f} A",
+          "temporary": "yes: as BORROW"}),
         ("EL-CIRC-D", "Two new 120 V 20 A circuits: YLR-300-AC + PC + monitor on one, cabinet on the other",
          [circ("new 120 V 20 A (laser)", [8.8, PC_A, MONITOR_A], new=True),
           circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1)], new=True)],

@@ -2,13 +2,13 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 93 rows. The 59 that change something the safety run's gate (`gate.py` 1.13) models were checked with it
-(56 calls). Four more are marked as passing without a call, because the gate's baseline already assumes them: the
+There are 94 rows. The 60 that change something the safety run's gate (`gate.py` 1.13) models were checked with it
+(57 calls). Four more are marked as passing without a call, because the gate's baseline already assumes them: the
 plug lockouts, the 12 AWG cord, the test record (the baseline's acceptance route) and the contactor stage (what makes
 the baseline's PL d true, item 6). The other 30 change nothing it models. Nine are marked as failing: eight fail the
 gate (four on purpose, kept so the reason is on record, and four as findings), and the LG5924 passes it on its
 maker's rating but is marked as failing for the lid (item 6). Costs and lead times are reads from Dec 9-12, most of
-them today ([`reads.csv`](reads.csv), 138 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
+them today ([`reads.csv`](reads.csv), 139 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -37,6 +37,15 @@ gives is labeled an estimate.
    4396K21, 7 A) fits neither circuit, so it goes on the counter circuit 1PA-20
    ([`EL-PUMP-FT1V`](options.csv): 11.5 A there with the PC and monitor of plan C). Facilities decides; the asks are under
    [Day 0](#day-0-what-to-ask-and-order).
+
+   **The cooling run's recirculator moves the PC and monitor.** The cooling run (PR #417) recommends a CW-5000DI
+   recirculator for the scan head and the beam dump with the air-cooled YLR-300-AC: up to 5.6 A at 110 V
+   ([`reads.csv`](reads.csv) `cw5000di_signin`, opened), with a 10-15 A start-up inrush (the cooling run's figure).
+   Beside the PC and monitor it fits on neither circuit: 18.9 A on the laser's, 18.5 A on the cabinet's. So put it
+   beside the laser on 1PA-12 (14.4 A) and the PC and monitor on 1PA-20 (4.5 A, or 11.5 A with FT-1V's pump), which
+   passes the gate and needs no new circuit ([`EL-CIRC-BORROW-RECIRC`](options.csv)). That holds while the laser's
+   label shows 10.4 A or less; above that, the recirculator joins the PC and monitor on 1PA-20 (10.1 A). On plan C,
+   with the laser at 208 V, it goes on 1PA-20 too, and FT-1V's pump would then need a circuit of its own (17.1 A).
 2. **Buy right-sized supplies.** By strict nameplate sum, the cabinet as drawn is 20.1 A, over the 16 A that one
    cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). The PC and monitor add 4.5 A wherever they plug
    in. By load the cabinet is 11.0 A at warm-up and 8.0 A held (15.5 and 12.5 A with the PC, and the monitor at its
@@ -284,7 +293,8 @@ Ask Facilities (one request, by Dec 14):
 5. Do they want the cabinet built and labeled to UL 508A, or a field evaluation (NFPA 791) of the machine? The safety
    run's gate has the field evaluation as a need before powder.
 6. Only if the FT-1V vacuum cube is chosen: may its 7 A pump use the counter circuit 1PA-20, with up to 11.5 A there in
-   all?
+   all? And if the cooling run's CW-5000DI is bought: may it share 1PA-12 with the laser (14.4 A), with the PC and
+   monitor on 1PA-20?
 7. Can Facilities (or a department) lend a 500 V insulation tester with a 200 mA bond test for the machine's test
    record? The gate's baseline accepts the assembled machine as custom equipment with test data BYU keeps (OSHA
    1910.399; its TEST_DATA need), which takes about 3 h (estimate). If no one can lend one, a Fluke 1507 is $809.25
@@ -376,6 +386,19 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **The process run's air-cooled head** (LO-HEAD-08, intelliSCAN III 20) needs a 30 or 48 V supply in place of
   ±15 V. One HRP-300-48 does it, and the circuits don't change ([`EL-PSU-HEAD-48V`](options.csv): cabinet 13.0 A
   right-sized). Its card build has to match the card (XY2-100 Enhanced for the RTC4, per the process run).
+- **The cooling run's recirculator** (PR #417's CW-5000DI for the scan head and the beam dump, up to 5.6 A at 110 V)
+  fits beside the laser on 1PA-12 only with the PC and monitor on 1PA-20 ([`EL-CIRC-BORROW-RECIRC`](options.csv),
+  item 1); the process run asks Facilities the same question. On plan C ([`EL-CIRC-C`](options.csv)) the PC and
+  monitor are already on 1PA-20, and the recirculator joins them there (10.1 A), but then FT-1V's 7 A pump no
+  longer fits (17.1 A).
+- **The cooling run's K5** (its §2.5) puts a force-guided relay, held by its flow, level, temperature and leak
+  string, in series in the safety relay's two input channels. Checked as an eighth device
+  ([`interlock_cooling.py`](interlock_cooling.py) → [`interlock-cooling.txt`](out/interlock-cooling.txt)): the
+  LG5925 and the G9SE-201 each pass all 4,194,304 transitions with the YLR's two loops, and all 18 single faults are
+  safe and caught when the faulty device opens alone. A lid opening doesn't catch a stuck K5 contact, though; only a
+  cooling trip on its own does, so trip the cooling string by itself at each proof test. Like the E-stop, key and
+  bimetal switches, it isn't a guard in the ISO/TR 24119 count. The control README already uses the name K5 for the
+  one-loop laser's relay, so one of the two needs a new name.
 - **The chamber run's glovebox** (CH-12) adds three tongue switches to the series chain: the viewing window's steel
   cover and the two glove-port caps. Checked with ten devices (20 contacts;
   [`interlock_run.py`](interlock_run.py) → [`interlock-bought.txt`](out/interlock-bought.txt)): the G9SE-201 and the
@@ -537,19 +560,20 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 | File | What |
 |---|---|
-| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 93 rows; `out/gate-results.json` has each gate call |
+| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 94 rows; `out/gate-results.json` has each gate call |
 | [`power_budget.py`](power_budget.py) → [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
 | [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |
 | [`schedule.py`](schedule.py) → [`out/controls-schedule.md`](out/controls-schedule.md), `.json` | controls and circuits against `flat/`'s dates |
 | [`interlock_run.py`](interlock_run.py) → [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (also `python -m ftctl interlock --bought`), the glovebox's, and the own-input fixes on the SC10-2roe |
+| [`interlock_cooling.py`](interlock_cooling.py) → [`out/interlock-cooling.txt`](out/interlock-cooling.txt), `.json` | the cooling run's K5 as an eighth device in the bought chain (LG5925 and G9SE-201, 2 loops) |
 | [`pl_estimate.py`](pl_estimate.py) → [`out/pl-estimate.md`](out/pl-estimate.md), `.json` | the lid function's PL by subsystem (ISO 13849-1, IFA method); `options.py` runs it |
 | [`cabinet_fit.py`](cabinet_fit.py) → [`out/cabinet-fit.md`](out/cabinet-fit.md), `.json` | the DIN-rail supplies' ventilation clearance on the back panel (2-D, from the CAD's numbers) |
 | [`out/lasers.txt`](out/lasers.txt) | the laser presets and what each needs (`python -m ftctl lasers`) |
 | [`edison/`](edison/) | three Edison rubber-duck queries with their answers and every artifact: wiring hours and a panel's full-load current (`wiring-hours-and-fla/`), series fault masking (`series-fault-masking/`), and crediting the laser's interlock loops as the output stage (`laser-interlock-output/`) |
 | `../../fast-track/control/ftctl/hw/ylr_ac.py`, `ftctl/lasers.py`, `ftctl/interlock_bought.py`, `tests/test_ylr_ac.py`, `tests/test_interlock_bought.py` | the software, additive to `ftctl` |
 
-Rebuild: `python3 interlock_run.py && python3 cabinet_fit.py && python3 power_budget.py && python3 options.py && python3 schedule.py &&
+Rebuild: `python3 interlock_run.py && python3 interlock_cooling.py && python3 cabinet_fit.py && python3 power_budget.py && python3 options.py && python3 schedule.py &&
 python3 options.py`. The second
 `options.py` copies the schedule check into the rows. `options.py` reads the gate from `../safety/gate.py`, or else from the safety run's
 branch.

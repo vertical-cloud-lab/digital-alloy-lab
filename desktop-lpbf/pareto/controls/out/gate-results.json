@@ -440,6 +440,62 @@
    }
   },
   {
+   "option_id": "EL-CIRC-BORROW-RECIRC",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        5.6
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-10 or 1PA-14 (borrowed)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        12.9
+       ],
+       "assigned_to": "tensile tester or particle sizer",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.5
+       ],
+       "assigned_to": "counter receptacles",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
    "option_id": "EL-CIRC-D",
    "changes": {
     "electrical": {
