@@ -42,8 +42,11 @@ def walls_fn(Tw):
     return f
 
 
-def main(A, a_ss, eps, iters=2, src="heat_xcoarse", tbed=200.0):
-    tag = f"A{A}_a{a_ss}_e{eps}"
+def main(A, a_ss, eps, iters=2, src="heat_xcoarse", tbed=200.0, h_fan=0.0, duty=1.0):
+    """h_fan: the box fan's forced convection outside (box.H_FAN); duty: the share of the planned layer-mean light
+    (ftctl's dwell stretches the cycle: box.DWELL_DUTY)."""
+    tag = f"A{A}_a{a_ss}_e{eps}" + (f"_fan{h_fan:g}" if h_fan else "") + (f"_duty{duty:.2f}" if duty != 1.0 else "")
+    PL = box.P_DEL_LAYER_MEAN * duty
     o = ROOT / src
     g0 = PH.wall_groups(o, fio.latest_time(o))
     gas = {k: (v["h"] or 1.9, v["T_gas_near_C"]) for k, v in g0.items()}
@@ -52,7 +55,7 @@ def main(A, a_ss, eps, iters=2, src="heat_xcoarse", tbed=200.0):
     fb = box.first_bounce()
     prev = src
     for it in range(1, iters + 1):
-        bw = box.walls(A, a_ss, eps, gas=gas, fb=fb)
+        bw = box.walls(A, a_ss, eps, gas=gas, fb=fb, P_layer=PL, h_fan=h_fan)
         Tw = bw["T_C"]
         case = ROOT / f"box_{tag}_it{it}"
         GC.write(os.environ.get("CPL_RES", "xcoarse"), str(case), str(ROOT / prev), tbed=tbed, walls_T=walls_fn(Tw))
@@ -72,8 +75,8 @@ def main(A, a_ss, eps, iters=2, src="heat_xcoarse", tbed=200.0):
         print(it, json.dumps({k: (round(v, 2) if isinstance(v, float) else v) for k, v in Tw.items()}),
               s.get("gas_box_mean_C"), s.get("gas_under_slide_C"), s.get("outlet_T_C"), flush=True)
         prev = case.name
-    bw = box.walls(A, a_ss, eps, gas=gas, fb=fb)
-    hist.append(dict(iteration="final box solve", walls_C=bw["T_C"]))
+    bw = box.walls(A, a_ss, eps, gas=gas, fb=fb, P_layer=PL, h_fan=h_fan)
+    hist.append(dict(iteration="final box solve", walls_C=bw["T_C"], h_fan=h_fan, duty=duty))
     out = CPL / "out/q4"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"box_cfd_{tag}.json").write_text(json.dumps(hist, indent=1, default=float))
@@ -82,4 +85,5 @@ def main(A, a_ss, eps, iters=2, src="heat_xcoarse", tbed=200.0):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    main(float(a[0]), float(a[1]), float(a[2]), int(a[3]) if len(a) > 3 else 2, src=a[4] if len(a) > 4 else "heat_xcoarse")
+    main(float(a[0]), float(a[1]), float(a[2]), int(a[3]) if len(a) > 3 else 2, src=a[4] if len(a) > 4 else "heat_xcoarse",
+         h_fan=float(a[5]) if len(a) > 5 else 0.0, duty=float(a[6]) if len(a) > 6 else 1.0)

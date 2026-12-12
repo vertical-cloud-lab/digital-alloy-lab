@@ -271,12 +271,13 @@ def gas_cases(coupled: dict | None = None):
     """One-way: the box gas at 35 C with natural convection under the slide and the bed at 200 C (FE set point).
     Coupled: from the heated CFD (under the slide, with the cross-flow on and at the 5 L/min hold), and the bed at
     Q1's coupled plateau temperature."""
-    rows = [GasSide("one-way: 35 C box, h 4 W/m2K, bed 200 C")]
+    rows = [(GasSide("one-way: 35 C box, h 4 W/m2K, bed 200 C"), 1.0)]
     if coupled:
         for k, v in coupled.items():
-            rows.append(GasSide(k, T_gas_C=v["T_gas_C"], h_low=v["h_low"], T_lid_C=v.get("T_lid_C", 40.0),
-                                T_bed_C=v.get("T_bed_C", 200.0), T_walls_C=v.get("T_walls_C", 40.0)))
-    rows.append(GasSide("slide purge (design option): 25 C argon across the slide, h 12 W/m2K", T_gas_C=25.0, h_low=12.0))
+            rows.append((GasSide(k, T_gas_C=v["T_gas_C"], h_low=v["h_low"], T_lid_C=v.get("T_lid_C", 40.0),
+                                 T_bed_C=v.get("T_bed_C", 200.0), T_walls_C=v.get("T_walls_C", 40.0)),
+                         float(v.get("duty_scale", 1.0))))
+    rows.append((GasSide("slide purge (design option): 25 C argon across the slide, h 12 W/m2K", T_gas_C=25.0, h_low=12.0), 1.0))
     return rows
 
 
@@ -298,10 +299,12 @@ LOADS = [
 def run(coupled=None):
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
-    for gs in gas_cases(coupled):
+    for gs, sc in gas_cases(coupled):
         for lw, ls in LOADS:
+            if sc != 1.0 and not lw.parked:      # ftctl's dwell: the same layer's light over a longer cycle
+                lw, ls = replace(lw, duty=lw.duty * sc), replace(ls, duty=ls.duty * sc)
             rw, rsl, pw, ps = solve_stack(lw, ls, gs)
-            rows.append(dict(case=lw.label, gas=gs.label, window=rw, slide=rsl))
+            rows.append(dict(case=lw.label, gas=gs.label, duty=lw.duty, window=rw, slide=rsl))
             print(f"{gs.label[:28]:28s} | {lw.label[:44]:44s} | win {rw['T_max_C']:6.1f} C {rw['sigma_max_MPa']:6.3f} MPa "
                   f"dz {rw['focus_shift_mm']:7.4f} | slide {rsl['T_max_C']:6.1f} C {rsl['sigma_max_MPa']:6.3f} MPa dz {rsl['focus_shift_mm']:7.4f}"
                   f" edge {rsl['focus_shift_edge_mm']}")

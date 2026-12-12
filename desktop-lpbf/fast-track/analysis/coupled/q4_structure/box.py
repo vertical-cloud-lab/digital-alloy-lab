@@ -108,8 +108,9 @@ def cavity(A_bed=0.45, a_ss=0.35, a_al=0.15, fb=None, t_optics=0.95):
     return absorbed, {k: v[0] for k, v in S.items()}
 
 
-def h_out(dT, face, eps=0.2, T=T_ROOM):
-    """Outside film coefficient (W/m2K): natural convection (laminar plates) plus linearized radiation."""
+def h_out(dT, face, eps=0.2, T=T_ROOM, h_fan=0.0):
+    """Outside film coefficient (W/m2K): natural convection (laminar plates), combined with the box fan's forced
+    convection h_fan as (h_nat^3 + h_fan^3)^(1/3) (Churchill's mixed-convection rule), plus linearized radiation."""
     dT = max(dT, 0.1)
     if face == "lid":
         hc = 1.32 * (dT / 0.086) ** 0.25
@@ -117,11 +118,12 @@ def h_out(dT, face, eps=0.2, T=T_ROOM):
         return 5.0
     else:
         hc = 1.42 * (dT / 0.211) ** 0.25
+    hc = (hc ** 3 + h_fan ** 3) ** (1.0 / 3.0)
     Tm = T + 273.15 + dT / 2
     return hc + 4 * eps * SIGMA * Tm ** 3
 
 
-def walls(A_bed=0.45, a_ss=0.35, eps_out=0.2, gas=None, P_layer=None, fb=None):
+def walls(A_bed=0.45, a_ss=0.35, eps_out=0.2, gas=None, P_layer=None, fb=None, h_fan=0.0):
     """Steady wall temperatures. gas: {face: (h_in W/m2K, T_gas C)} on the inside (default: the CFD's 45 C box, 3)."""
     Pd = P_DEL_LAYER_MEAN if P_layer is None else P_layer
     Qr = (1 - A_bed) * Pd
@@ -135,7 +137,7 @@ def walls(A_bed=0.45, a_ss=0.35, eps_out=0.2, gas=None, P_layer=None, fb=None):
         hi, Tg = gas.get(face, (3.0, 45.0))
         T = T_ROOM + 10.0
         for _ in range(50):
-            ho = h_out(T - T_ROOM, face, eps_out)
+            ho = h_out(T - T_ROOM, face, eps_out, h_fan=h_fan)
             T_new = (Q + hi * A * Tg + ho * A * T_ROOM) / (hi * A + ho * A)
             if abs(T_new - T) < 1e-4:
                 break
@@ -146,7 +148,41 @@ def walls(A_bed=0.45, a_ss=0.35, eps_out=0.2, gas=None, P_layer=None, fb=None):
     return out
 
 
-if __name__ == "__main__":
+# The design's 120 mm box fan (fast-track README, "Put a fan on the box"): about 2 m/s across a 0.3-0.4 m face gives a
+# laminar flat-plate h of about 9 W/m2K. ftctl's dwell stretches the build (Q1: 4.0 -> 8.3 / 10.5 h at A 0.45 / 0.6),
+# which cuts the time-mean light by the same factor (the walls' time constant, about 10 min, is many layers).
+H_FAN = 9.0
+DWELL_DUTY = {0.3: 4.03 / 5.75, 0.45: 4.03 / 8.14, 0.6: 4.03 / 10.31}     # Q1 two-way build hours with the 5 K dwell
+
+
+def fan_dwell(gas=None):
+    """Wall temperatures with and without the fan, at the planned duty and at ftctl's dwell duty."""
+    fb = first_bounce()
+    rows = []
+    for A in (0.3, 0.45, 0.6):
+        for eps in (0.2, 0.9):
+            for fan in (0.0, H_FAN):
+                for duty, lab in ((1.0, "planned duty"), (DWELL_DUTY[A], "ftctl's dwell")):
+                    r = walls(A, 0.35, eps, gas=gas, P_layer=P_DEL_LAYER_MEAN * duty, fb=fb, h_fan=fan)
+                    rows.append(dict(A=A, eps_out=eps, h_fan=fan, duty=duty, duty_label=lab,
+                                     T_C={k: round(v, 2) for k, v in r["T_C"].items()}))
+    return rows
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "fan":
+    import json as _j
+    g2 = None
+    pth = HERE.parent / "out/q4" / "box_cfd_A0.45_a0.35_e0.2.json"
+    if pth.exists():
+        last = [h for h in _j.loads(pth.read_text()) if h.get("wall_groups")][-1]["wall_groups"]
+        g2 = {k: (max(v["h"] or 1.9, 0.5), v["T_gas_near_C"]) for k, v in last.items()}
+        g2["floor"] = (1.0, 40.0)
+    rows = fan_dwell(g2)
+    (HERE.parent / "out/q4" / "box_fan_dwell.json").write_text(_j.dumps(dict(rows=rows, h_fan=H_FAN, dwell_duty=DWELL_DUTY,
+        gas_side="two-way (box_cfd pass 2)" if g2 else "default"), indent=1))
+    for r in rows:
+        print(r["A"], r["eps_out"], r["h_fan"], r["duty_label"], r["T_C"])
+elif __name__ == "__main__":
     fb = first_bounce()
     print("first bounce", json.dumps({k: round(v, 4) for k, v in fb.items()}))
     rows = []

@@ -1,0 +1,607 @@
+{
+ "mesh": {
+  "levels": {
+   "medium": {
+    "cells": 485272,
+    "Q_plate_W": 17.025,
+    "h_plate": 18.218,
+    "tau_mean_plate_Pa": 0.056218374030996526,
+    "tau_p99_plate_Pa": 0.11560990521494668,
+    "tau_max_plate_Pa": 0.12089486758205986,
+    "frac_plate_tau_gt_0p118": 0.007936507936274508,
+    "tau_max_upstream_Pa": 0.1667831531684008,
+    "sheet_mean_3mm_m_s": 2.6446804901956966,
+    "share_plate_ge_2p5_3mm": 0.7533263305322129,
+    "fume_caught": 0.9757142857142858,
+    "spatter_back_on_build_AlSi10Mg": 0.06522222222222222,
+    "outlet_T_C": 57.66,
+    "gas_under_slide_C": 35.52
+   },
+   "coarse": {
+    "cells": 201814,
+    "Q_plate_W": 16.977,
+    "h_plate": 18.168,
+    "tau_mean_plate_Pa": 0.05643551659342418,
+    "tau_p99_plate_Pa": 0.11631295287672287,
+    "tau_max_plate_Pa": 0.12027778970861185,
+    "frac_plate_tau_gt_0p118": 0.005952380966386557,
+    "tau_max_upstream_Pa": 0.16512501427707654,
+    "sheet_mean_3mm_m_s": 2.6351561428174506,
+    "share_plate_ge_2p5_3mm": 0.7354691876750701,
+    "fume_caught": 0.9671428571428572,
+    "spatter_back_on_build_AlSi10Mg": 0.06388888888888888,
+    "outlet_T_C": 57.52,
+    "gas_under_slide_C": 35.57
+   },
+   "xcoarse": {
+    "cells": 86526,
+    "Q_plate_W": 16.929,
+    "h_plate": 18.116,
+    "tau_mean_plate_Pa": 0.056566875037157134,
+    "tau_p99_plate_Pa": 0.11472445302519318,
+    "tau_max_plate_Pa": 0.1188524082434759,
+    "frac_plate_tau_gt_0p118": 0.0027472527450980375,
+    "tau_max_upstream_Pa": 0.14744068338010383,
+    "sheet_mean_3mm_m_s": 2.6374670186062756,
+    "share_plate_ge_2p5_3mm": 0.7415966386554622,
+    "fume_caught": 0.9582142857142857,
+    "spatter_back_on_build_AlSi10Mg": 0.07566666666666667,
+    "outlet_T_C": 63.79,
+    "gas_under_slide_C": 36.97
+   }
+  },
+  "gci": {
+   "Q_plate_W": {
+    "f_fine": 17.025,
+    "f_medium": 16.977,
+    "f_coarse": 16.929,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "monotone, no order found",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     16.929,
+     17.025
+    ],
+    "half_range_rel": 0.002819383259911897
+   },
+   "h_plate": {
+    "f_fine": 18.218,
+    "f_medium": 18.168,
+    "f_coarse": 18.116,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "monotone, no order found",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     18.116,
+     18.218
+    ],
+    "half_range_rel": 0.0027994291360193303
+   },
+   "tau_mean_plate_Pa": {
+    "f_fine": 0.056218374030996526,
+    "f_medium": 0.05643551659342418,
+    "f_coarse": 0.056566875037157134,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "monotone, not converging",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     0.056218374030996526,
+     0.056566875037157134
+    ],
+    "half_range_rel": 0.0030995293991289974,
+    "converging_ratio": 1.653
+   },
+   "tau_p99_plate_Pa": {
+    "f_fine": 0.11560990521494668,
+    "f_medium": 0.11631295287672287,
+    "f_coarse": 0.11472445302519318,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "oscillatory",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     0.11472445302519318,
+     0.11631295287672287
+    ],
+    "half_range_rel": 0.006870085433321146
+   },
+   "tau_max_plate_Pa": {
+    "f_fine": 0.12089486758205986,
+    "f_medium": 0.12027778970861185,
+    "f_coarse": 0.1188524082434759,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "monotone",
+    "p": 3.044,
+    "f_ext": 0.12132469154748689,
+    "gci_fine": 0.004444191614826963,
+    "gci_fine_roy": 0.01926551732171544,
+    "converging_ratio": 0.433
+   },
+   "frac_plate_tau_gt_0p118": {
+    "f_fine": 0.007936507936274508,
+    "f_medium": 0.005952380966386557,
+    "f_coarse": 0.0027472527450980375,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "monotone",
+    "p": 1.794,
+    "f_ext": 0.010811554475963365,
+    "gci_fine": 0.4528198300143131,
+    "gci_fine_roy": 1.0867675920343514,
+    "converging_ratio": 0.619
+   },
+   "tau_max_upstream_Pa": {
+    "f_fine": 0.1667831531684008,
+    "f_medium": 0.16512501427707654,
+    "f_coarse": 0.14744068338010383,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "monotone, no order found",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     0.14744068338010383,
+     0.1667831531684008
+    ],
+    "half_range_rel": 0.05798688123124435
+   },
+   "sheet_mean_3mm_m_s": {
+    "f_fine": 2.6446804901956966,
+    "f_medium": 2.6351561428174506,
+    "f_coarse": 2.6374670186062756,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "oscillatory",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     2.6351561428174506,
+     2.6446804901956966
+    ],
+    "half_range_rel": 0.0018006612544605091
+   },
+   "share_plate_ge_2p5_3mm": {
+    "f_fine": 0.7533263305322129,
+    "f_medium": 0.7354691876750701,
+    "f_coarse": 0.7415966386554622,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "oscillatory",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     0.7354691876750701,
+     0.7533263305322129
+    ],
+    "half_range_rel": 0.011852196142226311
+   },
+   "fume_caught": {
+    "f_fine": 0.9757142857142858,
+    "f_medium": 0.9671428571428572,
+    "f_coarse": 0.9582142857142857,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "monotone, no order found",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     0.9582142857142857,
+     0.9757142857142858
+    ],
+    "half_range_rel": 0.008967789165446596
+   },
+   "spatter_back_on_build_AlSi10Mg": {
+    "f_fine": 0.06522222222222222,
+    "f_medium": 0.06388888888888888,
+    "f_coarse": 0.07566666666666667,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "oscillatory",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     0.06388888888888888,
+     0.07566666666666667
+    ],
+    "half_range_rel": 0.09028960817717215
+   },
+   "outlet_T_C": {
+    "f_fine": 57.66,
+    "f_medium": 57.52,
+    "f_coarse": 63.79,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "oscillatory",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     57.52,
+     63.79
+    ],
+    "half_range_rel": 0.05437044745057229
+   },
+   "gas_under_slide_C": {
+    "f_fine": 35.52,
+    "f_medium": 35.57,
+    "f_coarse": 36.97,
+    "r21": 1.34,
+    "r32": 1.326,
+    "kind": "monotone, no order found",
+    "p": null,
+    "f_ext": null,
+    "gci_fine": null,
+    "band": [
+     35.52,
+     36.97
+    ],
+    "half_range_rel": 0.020411036036035973
+   }
+  }
+ },
+ "isothermal_study": {
+  "coarse": {
+   "tau_mean_plate_Pa": 0.05995975969095088,
+   "tau_p99_plate_Pa": 0.11281653250142652,
+   "tau_max_plate_Pa": 0.1399893551881508,
+   "frac_plate_tau_gt_0p118": 0.0009920634920634855,
+   "tau_max_upstream_Pa": 0.14951019179767464,
+   "sheet_mean_3mm_m_s": 2.599300100933347,
+   "share_plate_ge_2p5_3mm": 0.6730567226890757,
+   "fume_caught": 0.9807142857142858,
+   "spatter_back_on_build_AlSi10Mg": 0.051555555555555556
+  },
+  "medium": {
+   "tau_mean_plate_Pa": 0.06079847149461837,
+   "tau_p99_plate_Pa": 0.11382477215783776,
+   "tau_max_plate_Pa": 0.12823494239433206,
+   "frac_plate_tau_gt_0p118": 0.0032679738562091387,
+   "tau_max_upstream_Pa": 0.17195286180299463,
+   "sheet_mean_3mm_m_s": 2.6292434680893066,
+   "share_plate_ge_2p5_3mm": 0.708420868347339,
+   "fume_caught": 0.9842857142857143,
+   "spatter_back_on_build_AlSi10Mg": 0.04933333333333333
+  },
+  "fine": {
+   "tau_mean_plate_Pa": 0.060232529064287346,
+   "tau_p99_plate_Pa": 0.1129949759403484,
+   "tau_max_plate_Pa": 0.1319674091879399,
+   "frac_plate_tau_gt_0p118": 0.0037726358148893312,
+   "tau_max_upstream_Pa": 0.1929327734041771,
+   "sheet_mean_3mm_m_s": 2.6496781569117727,
+   "share_plate_ge_2p5_3mm": 0.7510504201680672,
+   "fume_caught": 0.9896428571428572,
+   "spatter_back_on_build_AlSi10Mg": 0.05588888888888889
+  },
+  "cells": {
+   "coarse": 201814,
+   "medium": 485272,
+   "fine": 1178598
+  },
+  "note": "simpleFoam, constant density, no heat (DAL Pareto study)"
+ },
+ "pickup_threshold_Pa": {
+  "AlSi10Mg_20um": {
+   "gamma_0.000165": 0.1079184042,
+   "gamma_0.0003": 0.1909434042,
+   "gamma_0.0005": 0.31394340420000005
+  },
+  "AlSi10Mg_40um": {
+   "gamma_0.000165": 0.0636243084,
+   "gamma_0.0003": 0.1051368084,
+   "gamma_0.0005": 0.16663680840000003
+  },
+  "AlSi10Mg_63um": {
+   "gamma_0.000165": 0.05251100894428572,
+   "gamma_0.0003": 0.07886815180142857,
+   "gamma_0.0005": 0.11791577084904763
+  },
+  "316L_20um": {
+   "gamma_0.000165": 0.1207328148,
+   "gamma_0.0003": 0.2037578148,
+   "gamma_0.0005": 0.32675781480000005
+  },
+  "316L_40um": {
+   "gamma_0.000165": 0.0892531296,
+   "gamma_0.0003": 0.1307656296,
+   "gamma_0.0005": 0.19226562960000002
+  },
+  "316L_63um": {
+   "gamma_0.000165": 0.09287640233428573,
+   "gamma_0.0003": 0.11923354519142858,
+   "gamma_0.0005": 0.15828116423904762
+  }
+ },
+ "literature": {
+  "shen2020": {
+   "doi": "10.1007/s11837-020-04020-y",
+   "al_pickup_min_m_s": 3.5,
+   "al_upper_limit_m_s": 2.5,
+   "best_parts_m_s": 2.1,
+   "attenuation_below_m_s": 1.0
+  },
+  "weaver2021": {
+   "doi": "10.6028/NIST.AMS.100-43",
+   "peak_m_s": 3.5,
+   "at_mm": 25,
+   "mid_plate_peak_m_s": 2.0
+  },
+  "schniedenharn2018": {
+   "doi": "10.1108/RPJ-07-2017-0149",
+   "range_m_s": [
+    1.0,
+    4.0
+   ]
+  },
+  "philo2017": {
+   "note": "SFF 2017 pp. 1203-1219",
+   "plate_mean_m_s": [
+    0.6,
+    1.68
+   ],
+   "probe_mm": 3
+  }
+ },
+ "wall_jet": {
+  "case": "h200_m",
+  "U_slot_m_s": 2.986111111111111,
+  "Re_slot": 796.7033776531356,
+  "M0": 0.035667438271604936,
+  "nu": 1.4992335641439633e-05,
+  "rho": 1.5727189504360555,
+  "profile": [
+   {
+    "y_mm": -25.0,
+    "x_from_slot_mm": 7.5,
+    "x_over_h": 1.875,
+    "tau_cfd_mean_Pa": 0.056180733857268655,
+    "tau_cfd_max_Pa": 0.12268275727137888,
+    "tau_wygnanski1992_Pa": 0.41013138942774163,
+    "tau_naqavi2018_dns_Pa": 0.3560226683824855
+   },
+   {
+    "y_mm": -22.5,
+    "x_from_slot_mm": 10.0,
+    "x_over_h": 2.5,
+    "tau_cfd_mean_Pa": 0.06448365922364813,
+    "tau_cfd_max_Pa": 0.08357452972813134,
+    "tau_wygnanski1992_Pa": 0.3014661545117545,
+    "tau_naqavi2018_dns_Pa": 0.2695640002778866
+   },
+   {
+    "y_mm": -20.0,
+    "x_from_slot_mm": 12.5,
+    "x_over_h": 3.125,
+    "tau_cfd_mean_Pa": 0.10292469448109369,
+    "tau_cfd_max_Pa": 0.11899572265569484,
+    "tau_wygnanski1992_Pa": 0.23743505963057987,
+    "tau_naqavi2018_dns_Pa": 0.21724506016685993
+   },
+   {
+    "y_mm": -17.5,
+    "x_from_slot_mm": 15.0,
+    "x_over_h": 3.75,
+    "tau_cfd_mean_Pa": 0.10727067684350336,
+    "tau_cfd_max_Pa": 0.12089486758205986,
+    "tau_wygnanski1992_Pa": 0.19535337287971113,
+    "tau_naqavi2018_dns_Pa": 0.18213006604847848
+   },
+   {
+    "y_mm": -15.0,
+    "x_from_slot_mm": 17.5,
+    "x_over_h": 4.375,
+    "tau_cfd_mean_Pa": 0.09923398810476947,
+    "tau_cfd_max_Pa": 0.1176205312879199,
+    "tau_wygnanski1992_Pa": 0.16564863024913237,
+    "tau_naqavi2018_dns_Pa": 0.15690764330656407
+   },
+   {
+    "y_mm": -12.5,
+    "x_from_slot_mm": 20.0,
+    "x_over_h": 5.0,
+    "tau_cfd_mean_Pa": 0.08938644848987547,
+    "tau_cfd_max_Pa": 0.10641177919782531,
+    "tau_wygnanski1992_Pa": 0.14359405695604108,
+    "tau_naqavi2018_dns_Pa": 0.1379005145879043
+   },
+   {
+    "y_mm": -10.0,
+    "x_from_slot_mm": 22.5,
+    "x_over_h": 5.625,
+    "tau_cfd_mean_Pa": 0.08050326611851179,
+    "tau_cfd_max_Pa": 0.0987111475519339,
+    "tau_wygnanski1992_Pa": 0.1265911271442295,
+    "tau_naqavi2018_dns_Pa": 0.12305560432634784
+   },
+   {
+    "y_mm": -7.5,
+    "x_from_slot_mm": 25.0,
+    "x_over_h": 6.25,
+    "tau_cfd_mean_Pa": 0.07306745099437305,
+    "tau_cfd_max_Pa": 0.08879816644154605,
+    "tau_wygnanski1992_Pa": 0.11309482993595925,
+    "tau_naqavi2018_dns_Pa": 0.11113578058571276
+   },
+   {
+    "y_mm": -5.0,
+    "x_from_slot_mm": 27.5,
+    "x_over_h": 6.875,
+    "tau_cfd_mean_Pa": 0.06713973840993989,
+    "tau_cfd_max_Pa": 0.08341660413435303,
+    "tau_wygnanski1992_Pa": 0.10212982288333185,
+    "tau_naqavi2018_dns_Pa": 0.10135079919904005
+   },
+   {
+    "y_mm": -2.5,
+    "x_from_slot_mm": 30.0,
+    "x_over_h": 7.5,
+    "tau_cfd_mean_Pa": 0.06222395468918957,
+    "tau_cfd_max_Pa": 0.07696817841663317,
+    "tau_wygnanski1992_Pa": 0.09305052302562941,
+    "tau_naqavi2018_dns_Pa": 0.09317204746970263
+   },
+   {
+    "y_mm": 0.0,
+    "x_from_slot_mm": 32.5,
+    "x_over_h": 8.125,
+    "tau_cfd_mean_Pa": 0.05808713416287892,
+    "tau_cfd_max_Pa": 0.07346547179981,
+    "tau_wygnanski1992_Pa": 0.08541287980156634,
+    "tau_naqavi2018_dns_Pa": 0.08623244151362496
+   },
+   {
+    "y_mm": 2.5,
+    "x_from_slot_mm": 35.0,
+    "x_over_h": 8.75,
+    "tau_cfd_mean_Pa": 0.05429159633723626,
+    "tau_cfd_max_Pa": 0.06883449300979473,
+    "tau_wygnanski1992_Pa": 0.07890158974962694,
+    "tau_naqavi2018_dns_Pa": 0.08026904457733537
+   },
+   {
+    "y_mm": 5.0,
+    "x_from_slot_mm": 37.5,
+    "x_over_h": 9.375,
+    "tau_cfd_mean_Pa": 0.050538619793165714,
+    "tau_cfd_max_Pa": 0.06588378133606027,
+    "tau_wygnanski1992_Pa": 0.07328668957558059,
+    "tau_naqavi2018_dns_Pa": 0.07508853941015484
+   },
+   {
+    "y_mm": 7.5,
+    "x_from_slot_mm": 40.0,
+    "x_over_h": 10.0,
+    "tau_cfd_mean_Pa": 0.04655257907334814,
+    "tau_cfd_max_Pa": 0.061257106344687146,
+    "tau_wygnanski1992_Pa": 0.06839657747480504,
+    "tau_naqavi2018_dns_Pa": 0.07054559178527227
+   },
+   {
+    "y_mm": 10.0,
+    "x_from_slot_mm": 42.5,
+    "x_over_h": 10.625,
+    "tau_cfd_mean_Pa": 0.04202326084517093,
+    "tau_cfd_max_Pa": 0.05783068570299992,
+    "tau_wygnanski1992_Pa": 0.06410064595102802,
+    "tau_naqavi2018_dns_Pa": 0.06652881642469358
+   },
+   {
+    "y_mm": 12.5,
+    "x_from_slot_mm": 45.0,
+    "x_over_h": 11.25,
+    "tau_cfd_mean_Pa": 0.03682189956653932,
+    "tau_cfd_max_Pa": 0.05182567005486061,
+    "tau_wygnanski1992_Pa": 0.06029775896640217,
+    "tau_naqavi2018_dns_Pa": 0.06295139982355048
+   },
+   {
+    "y_mm": 15.0,
+    "x_from_slot_mm": 47.5,
+    "x_over_h": 11.875,
+    "tau_cfd_mean_Pa": 0.03074180174552924,
+    "tau_cfd_max_Pa": 0.047066258296575195,
+    "tau_wygnanski1992_Pa": 0.05690840306702625,
+    "tau_naqavi2018_dns_Pa": 0.059744670748778095
+   },
+   {
+    "y_mm": 17.5,
+    "x_from_slot_mm": 50.0,
+    "x_over_h": 12.5,
+    "tau_cfd_mean_Pa": 0.02396410828477741,
+    "tau_cfd_max_Pa": 0.03862686427247496,
+    "tau_wygnanski1992_Pa": 0.053869216189655886,
+    "tau_naqavi2018_dns_Pa": 0.056853590672713575
+   },
+   {
+    "y_mm": 20.0,
+    "x_from_slot_mm": 52.5,
+    "x_over_h": 13.125,
+    "tau_cfd_mean_Pa": 0.01677720786939863,
+    "tau_cfd_max_Pa": 0.032189145429210406,
+    "tau_wygnanski1992_Pa": 0.051129095098998475,
+    "tau_naqavi2018_dns_Pa": 0.054233526640974264
+   },
+   {
+    "y_mm": 22.5,
+    "x_from_slot_mm": 55.0,
+    "x_over_h": 13.75,
+    "tau_cfd_mean_Pa": 0.00985049219248662,
+    "tau_cfd_max_Pa": 0.021789126409014727,
+    "tau_wygnanski1992_Pa": 0.04864637500607958,
+    "tau_naqavi2018_dns_Pa": 0.051847900124034174
+   },
+   {
+    "y_mm": 25.0,
+    "x_from_slot_mm": 57.5,
+    "x_over_h": 14.375,
+    "tau_cfd_mean_Pa": 0.004763605473599489,
+    "tau_cfd_max_Pa": 0.014951607649220666,
+    "tau_wygnanski1992_Pa": 0.046386752324146664,
+    "tau_naqavi2018_dns_Pa": 0.04966644630200501
+   }
+  ],
+  "note": "the slot is 2 mm above the bed and x/h <= 21: short of the self-similar wall jet these laws fit"
+ },
+ "nist_temperature": {
+  "case": "h200_m",
+  "heights_mm": [
+   4.1,
+   8.1,
+   12.1,
+   16.1,
+   20.1,
+   46.1
+  ],
+  "nist_T_C": [
+   38.6,
+   31.6,
+   29.8,
+   28.8,
+   27.9,
+   26.4
+  ],
+  "nist_theta": [
+   0.2276119402985075,
+   0.09701492537313437,
+   0.06343283582089557,
+   0.044776119402985114,
+   0.027985074626865673,
+   0.0
+  ],
+  "cfd_T_C": [
+   36.850665174825224,
+   35.363705314685376,
+   35.08334357124846,
+   35.153248444003964,
+   35.13195253102958,
+   35.39671249965329
+  ],
+  "cfd_theta": [
+   0.008833071910358236,
+   -0.00020052567278065333,
+   -0.0019037829265965741,
+   -0.0014790959484865306,
+   -0.0016084731516868977,
+   0.0
+  ],
+  "T_plate_C": 200.0,
+  "note": "theta = (T - T at 46.1 mm) / (T_plate - T at 46.1 mm). NIST: nozzle centered 22.5 mm up, 3.5 m/s peak; here a 4 mm slot 2 mm up, so the heated layer should be thinner here"
+ }
+}

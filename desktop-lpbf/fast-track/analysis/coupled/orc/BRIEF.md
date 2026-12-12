@@ -20,7 +20,7 @@ CLAUDE.md's ORC section ("ORC provenance and data retention"). Everything below 
 - **About 38 GB** of fields on ORC, with every written time kept.
 - Each job uses 8 cores and 4, 8 or 16 GB of memory (medium, fine, xfine). Set no QOS. Jobs with no constraint land on
   m8. `--constraint=zen3` gets the AMD nodes on m12, which should run faster. No GPU is needed.
-- **The cost model**: buoyantSimpleFoam took 3.6e-6 to 7.2e-6 core-seconds per cell-iteration on the runner, measured
+- **The cost model**: buoyantSimpleFoam took 3.6e-6 to 6.7e-6 core-seconds per cell-iteration on the runner, measured
   on three meshes (xcoarse 86,526 cells, coarse 201,814, medium 485,272). The sizing uses 8e-6 to cover slower m8
   cores and 80 % parallel efficiency. A preCICE case costs its fluid run × 1.3, and a box case × 2 (two passes).
 - **Wall time**: with 12 jobs at a time, the campaign takes about 2 hours of fine-mesh work plus the 3 xfine jobs
@@ -55,6 +55,32 @@ sbatch --array=45-47 cht_sweep.sbatch         # C, the hold flows with the hot w
 sbatch --array=48-53 precice_bed.sbatch       # D, the bed two ways through preCICE
 sbatch --array=54-56 cht_sweep.sbatch         # E, the box walls and the gas
 ```
+
+## Watch, bring back, report
+
+1. **Watch.** Use `squeue --me`, and read each `campaign/runs/<case>/driver.log` as it lands. If a case fails, read
+   its `log.buoyantSimpleFoam` and `driver.log`, fix the cause in the repo on the thread's branch, and resubmit that
+   row alone. Cancel nothing you didn't submit.
+2. **Close the campaign.** Run `python3 -I repo/desktop-lpbf/fast-track/analysis/coupled/orc/provenance.py manifest campaign`,
+   then `... provenance.py scan campaign/runs/*/*.json campaign/runs/*/log.* campaign/MANIFEST.csv`, which must print
+   `clean`.
+3. **Bundle.** Make one `tar --zstd` per job of its run folder and its checkpoints, each under 5 GB:
+   `tar --zstd -cf bundles/<case>.tar.zst -C campaign runs/<case> $(cd campaign && ls checkpoints/<case>_* 2> /dev/null)`.
+   Add the bundles' sizes and sha256 to the report's data table.
+4. **Bring back.** Copy the small files to the runner with `scp`: each run's `PROVENANCE.json`, `env_lock-*.txt`,
+   `<case>.json` and `driver.log`, plus `MANIFEST.csv`. They go into `coupled/out/orc/` (about 2 MB). Upload the
+   bundles to Box and OneDrive as CLAUDE.md says.
+5. **Analyze on the runner:**
+   - `python validate/validate.py` with the fine and xfine levels added to `LADDER` (the GCI on the finest three);
+   - `python sweep/rs.py gas` with `GAS_CASES` pointed at the fine rows (the response surface at 1.17 M cells);
+   - Q2's purge-off row from group C, Q1's from group D, and Q4's from group E, as the table below says.
+6. **Report** in the thread, kept short:
+   - the GCI and the shear verdict;
+   - the refit surfaces;
+   - what changed in the README's answer table;
+   - the data table: file, size, sha256, where each copy lives, and what is still only on ORC.
+
+  Never print the ORC username, home paths, the numeric user id or hostnames.
 
 ## Data kept (CLAUDE.md, "ORC provenance and data retention")
 

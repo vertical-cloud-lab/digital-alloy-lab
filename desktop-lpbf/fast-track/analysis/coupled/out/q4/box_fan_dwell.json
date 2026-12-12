@@ -1,0 +1,347 @@
+{
+ "rows": [
+  {
+   "A": 0.3,
+   "eps_out": 0.2,
+   "h_fan": 0.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 68.29,
+    "x_side": 55.72,
+    "y_noz": 54.34,
+    "y_col": 53.88,
+    "floor": 54.22
+   }
+  },
+  {
+   "A": 0.3,
+   "eps_out": 0.2,
+   "h_fan": 0.0,
+   "duty": 0.7008695652173913,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 58.19,
+    "x_side": 48.55,
+    "y_noz": 47.58,
+    "y_col": 47.37,
+    "floor": 46.23
+   }
+  },
+  {
+   "A": 0.3,
+   "eps_out": 0.2,
+   "h_fan": 9.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 57.11,
+    "x_side": 44.56,
+    "y_noz": 43.56,
+    "y_col": 43.45,
+    "floor": 54.22
+   }
+  },
+  {
+   "A": 0.3,
+   "eps_out": 0.2,
+   "h_fan": 9.0,
+   "duty": 0.7008695652173913,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 48.79,
+    "x_side": 39.39,
+    "y_noz": 38.73,
+    "y_col": 38.77,
+    "floor": 46.23
+   }
+  },
+  {
+   "A": 0.3,
+   "eps_out": 0.9,
+   "h_fan": 0.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 55.19,
+    "x_side": 44.99,
+    "y_noz": 44.07,
+    "y_col": 43.96,
+    "floor": 54.22
+   }
+  },
+  {
+   "A": 0.3,
+   "eps_out": 0.9,
+   "h_fan": 0.0,
+   "duty": 0.7008695652173913,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 48.0,
+    "x_side": 40.15,
+    "y_noz": 39.52,
+    "y_col": 39.55,
+    "floor": 46.23
+   }
+  },
+  {
+   "A": 0.3,
+   "eps_out": 0.9,
+   "h_fan": 9.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 48.9,
+    "x_side": 39.27,
+    "y_noz": 38.56,
+    "y_col": 38.56,
+    "floor": 54.22
+   }
+  },
+  {
+   "A": 0.3,
+   "eps_out": 0.9,
+   "h_fan": 9.0,
+   "duty": 0.7008695652173913,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 42.74,
+    "x_side": 35.52,
+    "y_noz": 35.04,
+    "y_col": 35.13,
+    "floor": 46.23
+   }
+  },
+  {
+   "A": 0.45,
+   "eps_out": 0.2,
+   "h_fan": 0.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 61.01,
+    "x_side": 50.49,
+    "y_noz": 49.4,
+    "y_col": 49.12,
+    "floor": 48.3
+   }
+  },
+  {
+   "A": 0.45,
+   "eps_out": 0.2,
+   "h_fan": 0.0,
+   "duty": 0.4950859950859951,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 46.86,
+    "x_side": 40.46,
+    "y_noz": 39.99,
+    "y_col": 40.09,
+    "floor": 37.8
+   }
+  },
+  {
+   "A": 0.45,
+   "eps_out": 0.2,
+   "h_fan": 9.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 51.09,
+    "x_side": 40.77,
+    "y_noz": 40.01,
+    "y_col": 40.01,
+    "floor": 48.3
+   }
+  },
+  {
+   "A": 0.45,
+   "eps_out": 0.2,
+   "h_fan": 9.0,
+   "duty": 0.4950859950859951,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 39.83,
+    "x_side": 33.87,
+    "y_noz": 33.56,
+    "y_col": 33.78,
+    "floor": 37.8
+   }
+  },
+  {
+   "A": 0.45,
+   "eps_out": 0.9,
+   "h_fan": 0.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 50.01,
+    "x_side": 41.46,
+    "y_noz": 40.74,
+    "y_col": 40.73,
+    "floor": 48.3
+   }
+  },
+  {
+   "A": 0.45,
+   "eps_out": 0.9,
+   "h_fan": 0.0,
+   "duty": 0.4950859950859951,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 39.95,
+    "x_side": 34.75,
+    "y_noz": 34.45,
+    "y_col": 34.64,
+    "floor": 37.8
+   }
+  },
+  {
+   "A": 0.45,
+   "eps_out": 0.9,
+   "h_fan": 9.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 44.44,
+    "x_side": 36.52,
+    "y_noz": 35.97,
+    "y_col": 36.04,
+    "floor": 48.3
+   }
+  },
+  {
+   "A": 0.45,
+   "eps_out": 0.9,
+   "h_fan": 9.0,
+   "duty": 0.4950859950859951,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 36.07,
+    "x_side": 31.49,
+    "y_noz": 31.27,
+    "y_col": 31.46,
+    "floor": 37.8
+   }
+  },
+  {
+   "A": 0.6,
+   "eps_out": 0.2,
+   "h_fan": 0.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 53.46,
+    "x_side": 45.09,
+    "y_noz": 44.33,
+    "y_col": 44.24,
+    "floor": 42.48
+   }
+  },
+  {
+   "A": 0.6,
+   "eps_out": 0.2,
+   "h_fan": 0.0,
+   "duty": 0.39088263821532493,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 40.39,
+    "x_side": 35.86,
+    "y_noz": 35.68,
+    "y_col": 35.99,
+    "floor": 33.36
+   }
+  },
+  {
+   "A": 0.6,
+   "eps_out": 0.2,
+   "h_fan": 9.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 45.0,
+    "x_side": 36.99,
+    "y_noz": 36.47,
+    "y_col": 36.59,
+    "floor": 42.48
+   }
+  },
+  {
+   "A": 0.6,
+   "eps_out": 0.2,
+   "h_fan": 9.0,
+   "duty": 0.39088263821532493,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 34.97,
+    "x_side": 30.91,
+    "y_noz": 30.8,
+    "y_col": 31.11,
+    "floor": 33.36
+   }
+  },
+  {
+   "A": 0.6,
+   "eps_out": 0.9,
+   "h_fan": 0.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 44.64,
+    "x_side": 37.84,
+    "y_noz": 37.34,
+    "y_col": 37.43,
+    "floor": 42.48
+   }
+  },
+  {
+   "A": 0.6,
+   "eps_out": 0.9,
+   "h_fan": 0.0,
+   "duty": 0.39088263821532493,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 35.39,
+    "x_side": 31.72,
+    "y_noz": 31.61,
+    "y_col": 31.91,
+    "floor": 33.36
+   }
+  },
+  {
+   "A": 0.6,
+   "eps_out": 0.9,
+   "h_fan": 9.0,
+   "duty": 1.0,
+   "duty_label": "planned duty",
+   "T_C": {
+    "lid": 39.92,
+    "x_side": 33.77,
+    "y_noz": 33.39,
+    "y_col": 33.53,
+    "floor": 42.48
+   }
+  },
+  {
+   "A": 0.6,
+   "eps_out": 0.9,
+   "h_fan": 9.0,
+   "duty": 0.39088263821532493,
+   "duty_label": "ftctl's dwell",
+   "T_C": {
+    "lid": 32.45,
+    "x_side": 29.33,
+    "y_noz": 29.25,
+    "y_col": 29.5,
+    "floor": 33.36
+   }
+  }
+ ],
+ "h_fan": 9.0,
+ "dwell_duty": {
+  "0.3": 0.7008695652173913,
+  "0.45": 0.4950859950859951,
+  "0.6": 0.39088263821532493
+ },
+ "gas_side": "two-way (box_cfd pass 2)"
+}

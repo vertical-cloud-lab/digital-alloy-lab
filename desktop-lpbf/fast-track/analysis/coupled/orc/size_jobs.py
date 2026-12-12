@@ -4,8 +4,8 @@ The cost model is measured on the GitHub runner. These are buoyantSimpleFoam run
 OpenCFD v2406 image, on two ranks:
   xcoarse  86,526 cells x 600 iterations in 94 s,
   coarse   201,814 cells x 800 iterations in 538 s (the runner shared with other jobs),
-  medium   485,272 cells, 179 iterations in 313 s (the first 22 % of its 800).
-That is 3.6e-6 to 7.2e-6 core-seconds per cell-iteration. ORC's m8 Xeons are taken as 1.3x slower per core, and eight
+  medium   485,272 cells x 800 iterations in 1,303 s (the runner shared with two preCICE cases for most of it).
+That is 3.6e-6 to 6.7e-6 core-seconds per cell-iteration. ORC's m8 Xeons are taken as 1.3x slower per core, and eight
 ranks at 80 % parallel efficiency, so the sizing uses 8e-6 core-s per cell-iteration. A coupled preCICE case costs its
 fluid run x 1.3 (the CalculiX bed is ~1 s a window; the coupling iterations add fluid work).
 
@@ -18,7 +18,7 @@ import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 COST = 8e-6            # core-s per cell-iteration on ORC (see above)
-CELLS = {"medium": 485_272, "fine": 1_165_000, "xfine": 2_800_000}    # gcfd's ladder, x2.40 a step (measured c -> m)
+CELLS = {"medium": 485_272, "fine": 1_165_000, "xfine": 2_800_000}    # gcfd's ladder, x2.40 a step (measured coarse -> medium)
 ITERS = {"medium": 800, "fine": 1000, "xfine": 1200}
 MEM_GB = {"medium": 4, "fine": 8, "xfine": 16}
 CORES = 8
