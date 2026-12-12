@@ -164,9 +164,22 @@ def xometry_rows(inv, byu):
                 if not t.get("price"):
                     continue
                 if tier == "super_expedite" and not t.get("selectable"):
-                    continue        # never selectable on any quote here (109 of 109), often below expedite
+                    continue        # never selectable on any quote here (112 of 112), often below expedite
                 prod = t["lead_days"]
                 lo, ex, hi = lead_from_bd(prod + XSHIP[tier])
+                card = None
+                if not check:
+                    # the card Xometry showed at this tier and price (read Dec 11, a Friday: one business day later
+                    # for a Monday Dec 14 order); issue 391's as-drawn control matched this to the day
+                    xr = xq.get(pid, {})
+                    for c in ("least", "standard", "fastest"):
+                        if (xr.get(f"xometry_{c}_tier") == tier and xr.get(f"xometry_ft1_{c}_arrives")
+                                and abs(num(xr.get(f"xometry_ft1_{c}_usd"), -1) - t["price"]) < 0.01):
+                            card = (c, d(xr[f"xometry_ft1_{c}_arrives"]))
+                    if card:
+                        a = busday_add(card[1], 1)
+                        ex = cal_days(ORDER_DAY, a)
+                        lo, hi = ex, cal_days(ORDER_DAY, busday_add(a, SLIP_BD))
                 status = "quote" if t.get("selectable") else "estimate"
                 p_lo = p_ex = float(t["price"])
                 p_hi = t["price"] * XQUOTE_SPREAD
@@ -191,7 +204,10 @@ def xometry_rows(inv, byu):
                     source_url=f"https://www.xometry.com/quoting/quote/{q}/ (signed-in account only); "
                                f"{REL}fab/out/xometry/results/{f.split('/')[-1]}",
                     read_utc=read,
-                    notes=("tier not selectable on this quote (Xometry's own record lists it; PR 379: a quote seems to "
+                    notes=(f"Xometry's '{card[0]}' card arrives {card[1].isoformat()} for a Dec 11 order; +1 business "
+                       f"day for Dec 14; " if card else f"{prod} production days + {XSHIP[tier]} shipping (PR 379's "
+                       f"rule); ") +
+                      ("tier not selectable on this quote (Xometry's own record lists it; PR 379: a quote seems to "
                            "offer expedite only when every part on it qualifies, so a smaller quote may)" if
                            status == "estimate" else "") +
                           (f"; listed ${t['price']:.2f}, raised x{1 / nf['factor']:.2f} (fresh.py: on issue 391's "

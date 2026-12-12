@@ -80,6 +80,31 @@ Five Xometry instant quotes read 2026-12-12 (07:17 to 07:40 UTC) through the lab
 | MK-29c-S | 1 | expedite | 529.12 | 322.14 | 1.64 |
 | MK-29c-S | 1 | standard | 301.85 | 289.32 | 1.04 |
 
+## Simplified against as drawn
+
+Each simplified piece's fresh price against its base piece's own quote (PR 379, Dec 11; the control shows the day-to-day drift is nil at economy and standard), same tier, same quantity, both tiers selectable. `simplified_vs_as_drawn.csv`.
+
+| piece | qty | economy as drawn → simplified | standard as drawn → simplified | expedite as drawn → simplified |
+|---|---|---|---|---|
+| MK-10c-S | 1 | 278.09 → 221.91 (-20%) | 707.62 → 387.44 (-45%) | not both selectable |
+| MK-22b-S | 1 | 219.05 → 205.19 (-6%) | 466.88 → 371.99 (-20%) | 821.65 → 599.81 (-27%) |
+| MK-03-S | 1 | 237.38 → 222.28 (-6%) | 405.37 → 353.53 (-13%) | not both selectable |
+| MK-04-S | 1 | 210.54 → 205.64 (-2%) | 383.20 → 363.13 (-5%) | 688.70 → 548.26 (-20%) |
+| MK-15c-S | 1 | 244.28 → 226.54 (-7%) | 498.35 → 404.76 (-19%) | not both selectable |
+| MK-10a-S | 1 | 343.79 → 318.09 (-7%) | 1018.49 → 850.03 (-17%) | not both selectable |
+| MK-24-S | 1 | 260.58 → 256.99 (-1%) | 495.18 → 415.45 (-16%) | not both selectable |
+| MK-29c-S | 1 | 202.33 → 194.24 (-4%) | 340.10 → 301.85 (-11%) | not both selectable |
+| MK-25-S | 1 | 235.37 → 239.41 (+2%) | 406.97 → 408.89 (+0%) | not both selectable |
+| MK-20c-S | 3 | 178.54 → 183.23 (+3%) | 393.36 → 291.01 (-26%) | 667.80 → 430.59 (-36%) |
+| MK-19b-S | 2 | 297.98 → 290.59 (-2%) | 1167.98 → 902.03 (-23%) | 2537.76 → 1674.36 (-34%) |
+| MK-21a-S | 2 | 241.76 → 238.37 (-1%) | 804.10 → 652.54 (-19%) | 1378.74 → 1151.70 (-16%) |
+
+economy: 12 pieces, median -3%, range -20% to +3%
+
+standard: 12 pieces, median -18%, range -45% to +0%
+
+expedite: 5 pieces, median -27%, range -36% to -17%
+
 ## Day-to-day drift (the control)
 
 MK-22b as drawn, same STEP geometry, drawing and settings as PR 379's Q72-4189-4101 (2026-12-11):

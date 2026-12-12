@@ -209,6 +209,47 @@ def main():
     for r in sorted(cmp_rows, key=lambda r: (r["vid"], r["qty"], r["tier"])):
         lines.append(f"| {r['vid']} | {r['qty']} | {r['tier'].replace('_', ' ')} | {r['quoted_usd']:.2f} | "
                      f"{r['predicted_usd']:.2f} | {r['ratio']:.2f} |")
+    # simplified against as drawn: the same tier at the same quantity, both selectable
+    lines += ["", "## Simplified against as drawn", "",
+              "Each simplified piece's fresh price against its base piece's own quote (PR 379, Dec 11; the control "
+              "shows the day-to-day drift is nil at economy and standard), same tier, same quantity, both tiers "
+              "selectable. `simplified_vs_as_drawn.csv`.", "",
+              "| piece | qty | economy as drawn → simplified | standard as drawn → simplified | expedite as drawn → "
+              "simplified |", "|---|---|---|---|---|"]
+    xres = {}
+    for f in glob.glob(str(FAB / "out" / "xometry" / "results" / "*.json")):
+        o = json.load(open(f)).get("own") or {}
+        for part, rec in (o.get("parts") or {}).items():
+            xres.setdefault(part.replace(".step", ""), {})[o.get("quote")] = rec
+    sav = []
+    for f in sorted(glob.glob(str(OUT / "xometry" / "results" / "391-*.json"))):
+        own = json.load(open(f))["own"]
+        for part, rec in own["parts"].items():
+            vid = part[:-5]
+            v = sim.get(vid)
+            if not v:
+                continue
+            bq = xq.get(v["base"], {}).get("xometry_quote")
+            brec = (xres.get(v["base"], {}).get(bq) or {})
+            if brec.get("qty") != rec["qty"]:
+                continue
+            cells = {}
+            for tier in ("economy", "standard", "expedite"):
+                a, b = (brec.get("tiers") or {}).get(tier, {}), rec["tiers"].get(tier, {})
+                if a.get("price") and b.get("price") and a.get("selectable") and b.get("selectable"):
+                    sav.append(dict(vid=vid, base=v["base"], qty=rec["qty"], tier=tier, as_drawn_usd=a["price"],
+                                    as_drawn_quote=bq, simplified_usd=b["price"], simplified_quote=own["quote"],
+                                    ratio=round(b["price"] / a["price"], 3)))
+                    cells[tier] = f"{a['price']:.2f} → {b['price']:.2f} ({b['price'] / a['price'] - 1:+.0%})"
+                else:
+                    cells[tier] = "not both selectable"
+            lines.append(f"| {vid} | {rec['qty']} | {cells['economy']} | {cells['standard']} | {cells['expedite']} |")
+    write_csv(OUT / "simplified_vs_as_drawn.csv", sav)
+    for tier in ("economy", "standard", "expedite"):
+        rr = sorted(r["ratio"] for r in sav if r["tier"] == tier)
+        if rr:
+            lines.append(f"\n{tier}: {len(rr)} pieces, median {np.median(rr) - 1:+.0%}, range {rr[0] - 1:+.0%} to "
+                         f"{rr[-1] - 1:+.0%}")
     # drift: the as-drawn control against its own Dec 11 quote
     x = xq.get("MK-22b", {})
     ctl = {r["tier"]: r["quoted_usd"] for r in cmp_rows if r["vid"] == "MK-22b"}
@@ -266,6 +307,26 @@ def main():
                    added=len(fresh_fit), summary_vs_predicted=summary),
               open(OUT / "fit_with_fresh.json", "w"), indent=1)
     (OUT / "fresh_vs_predicted.md").write_text("\n".join(lines) + "\n")
+
+    # out/simplified.md: what each variant changes, what BYU does instead, and what it saved
+    sv = {(r["vid"], r["tier"]): r for r in sav}
+    sm = ["# The simplified pieces (issue 391)", "",
+          "Built by `simplify.py` from fab/parts.py's own builders with the listed features left out; STEP in `step/`, "
+          "drawings in `drawings/`, records in `simplified.json`, FreeCAD CAM in `cam_variants.json`. Prices: "
+          "`simplified_vs_as_drawn.csv` (same tier, same quantity as the base piece's Dec 11 quote).", "",
+          "| variant | qty | setups as drawn → simplified | tightest callout | at BYU instead (min) | economy | "
+          "standard | why |", "|---|---|---|---|---|---|---|---|"]
+    for vid, v in sim.items():
+        vr = vrows.get(vid, {})
+        cell = {}
+        for tier in ("economy", "standard"):
+            r = sv.get((vid, tier))
+            cell[tier] = (f"{r['as_drawn_usd']:.0f} → {r['simplified_usd']:.0f}" if r else "quoted at another qty")
+        tol = v["xometry"].get("tight") or "standard (±.005″)"
+        sm.append(f"| {vid} | {', '.join(str(q) for q in v['qty'])} | {vr.get('base_setups', '?')} → "
+                  f"{vr.get('setups', '?')} | {tol} | {'; '.join(b[0] for b in v['byu']) or '-'} ({v['byu_min']}) | "
+                  f"{cell['economy']} | {cell['standard']} | {v['why']} |")
+    (OUT / "simplified.md").write_text("\n".join(sm) + "\n")
     print(f"{len(opts)} fresh option rows; {len(cmp_rows)} compared")
     for tier, s in summary.items():
         print(tier, s)

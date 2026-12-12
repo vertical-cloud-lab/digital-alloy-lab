@@ -1,15 +1,170 @@
 # Pareto study: every made part outsourced (issue 391, 2026-12-12)
 
-**Status: first pass, in progress.** `options.csv` holds one row per made piece × outsourcing route from the quotes
-already on `claude/desktop-lpbf-fast-track` (PR 379's Xometry quotes, the flat study's OSH Cut and SendCutSend quotes,
-SendCutSend CNC, JLCCNC, Craftcloud and JLC3DP printing, the lean run's lab routes), with each piece's complexity
-metrics from `out/inventory.csv`. Fits, simplified parts, fresh quotes and the interference checks follow in this
-branch's later commits; this README will then lead with the answer.
+BYU only assembles: every custom piece of the fast-track machine (MK-01 to MK-30, 79 pieces in
+[`fab/out/pieces.json`](../../fast-track/fab/out/pieces.json)) is bought from an outside shop or a catalog, and
+BYU does at most drill-press and hand work. This folder finds the cheapest route for each piece that arrives in
+time, prices what simplifying a piece saves, and fits price and lead time to the piece's machining so an unquoted
+variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 663 rows, the shared
+Pareto format).
 
-- `inventory.py` → `out/inventory.csv`: stock, finished and removed volume, setups, features, FreeCAD CAM minutes,
-  callouts and need date for all 79 pieces in `fast-track/fab/out/pieces.json`.
-- `options.py` → `options.csv`: the shared Pareto format (`area = made_parts`).
+## Answer
 
-Conventions (details in `options.py`'s docstring): lead days are calendar days from an order on Mon Dec 14 to the
-first BYU working day the part is in hand; costs are the vendor's price with shipping where shown, no Utah sales tax;
-order-level fees are rows of their own with `part_numbers = order`.
+All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 order. Utah sales tax is not included.
+
+| scope | pieces | outside price | BYU hours | last piece in hand | source |
+|---|---:|---:|---:|---|---|
+| S1 | 11 | $1,164.49 | 4.7 | Dec 28 (day 14) | [`out/best.md`](out/best.md) |
+| S1 + S2 | 18 | $2,605.66 | 9.7 | Dec 28 (day 14) | same |
+| through FT-0 | 33 | $4,272.24 | 22.6 | Jan 4 (day 21) | same |
+| **through FT-1, the first print** | **43** | **$4,885.23** | **27.2** | **Jan 6 (day 23)** | same |
+| FT-1T3 add-on (T3 bed) | 21 of 22 | $2,328.39 | 14.2 | Jan 6 | same (MK-27e's wire cloth is part estimate) |
+| FT-1V add-on | 14 | $3,885.59 | 4.5 | Jan 6 | same |
+| all 79 pieces | 78 of 79 | $11,096.66 | 46.0 | Jan 6 | same |
+
+1. **Through FT-1, every made piece bought outside comes to $4,885 with 27 BYU hours**, each piece in hand by its
+   need date ([`lean/README.md`](../../fast-track/lean/README.md)'s early-end dates). Each pick is the cheapest
+   quote that had the drawing's tolerances in front of the vendor (Xometry as drawn or simplified, OSH Cut and
+   SendCutSend for the flat redesign, catalog parts) and that passes the safety screen. Quotes made from the model
+   alone (JLCCNC, SendCutSend CNC) and the prints bring it to a floor of $3,205
+   ([`out/best.md`](out/best.md), "Floors").
+2. **The schedule, not the part, sets most of the price** ([`out/best_tradeoff.csv`](out/best_tradeoff.csv)):
+
+   | every need date moved by | through FT-1, at the vendor's date | with 2 business days of slack |
+   |---|---:|---:|
+   | −3 days | $7,104.06 | $7,632.20 |
+   | as planned | **$4,885.23** | $6,675.39 |
+   | +3 days | $4,880.54 | $4,885.23 |
+   | +5 days | $3,924.76 | $4,880.54 |
+   | +7 days or more | $3,924.76 | $3,924.76 |
+
+   The step is Xometry's economy tier, made abroad, which lands most CNC pieces on Dec 31. BYU is closed that day
+   and on Jan 1, so the parts are in hand Jan 4. S1 and S2 (need Dec 30) miss economy and pay standard. With five
+   more days, every piece takes its cheapest quote.
+3. **Simplifying a piece cuts the domestic-tier price, not the economy price**
+   ([`out/simplified.md`](out/simplified.md), [`out/simplified_vs_as_drawn.csv`](out/simplified_vs_as_drawn.csv)).
+   Fifteen pieces were redrawn without what only a drill press or a bought fit needs: a setup that only drilled a
+   side hole, a ±.0005″ callout on a split clamp or an O-ring face, black anodize on a port. They were re-quoted
+   against the same pieces as drawn, at the same tier and quantity:
+
+   | tier | pieces | median change | range |
+   |---|---:|---:|---|
+   | economy (made abroad) | 12 | −3 % | −20 % to +3 % |
+   | standard (US) | 12 | −18 % | −45 % to 0 % |
+   | expedite (US) | 5 | −27 % | −36 % to −17 % |
+
+   The fit says the same thing ([`out/fit.md`](out/fit.md)). At standard, one more setup adds 16 % and a ±.001″
+   or tighter callout adds 39 %; at economy they add 4 % and 14 %. Taking the anodize off MK-19b, MK-21a and MK-20c
+   also moved their economy delivery from Jan 5 (in hand Jan 6) to Dec 31 (in hand Jan 4), inside FT-0's need
+   date. FT-0 then pays $712.19 for the three instead of $2,365.44 at the as-drawn standard price.
+4. **Price is predictable from the machining.** A log-price model on stock volume, removed volume, setups, FreeCAD
+   CAM minutes, threads, the tightest callout and material ([`fit.py`](fit.py), 74 pieces and 285 prices from PR
+   379) was fitted before the fresh quotes were run. Against those quotes it was off by a median of 4 % at economy
+   (17 of 18 inside its leave-one-out band) and 12 % at standard
+   ([`out/fresh_vs_predicted.md`](out/fresh_vs_predicted.md)). Expedite was 26 % off. That error traces to the data:
+   Xometry's own record lists an expedite price even when the quote can't offer expedite, and that listed price
+   runs ×0.60 of what expedite costs once it can be selected. With a flag for it, the expedite fit's leave-one-out
+   error drops from 23 % to 15 % ([`out/fit_with_fresh.json`](out/fit_with_fresh.json)). `options.csv` raises
+   those rows to match and leaves out super expedite (never selectable on any of 112 part records).
+5. **Nothing collides.** With the simplified pieces swapped in, `ft_checks.py`'s state runs find 0 clashes and 0
+   beam hits in FT-0, FT-1 and FT-1 on the Ø40 bed ([`out/checks/checks_swap.md`](out/checks/checks_swap.md)).
+   The only simplified piece whose finished shape changes is the substrate disc, Ø39.60 instead of Ø39.80. The
+   others leave BYU as drawn once BYU has drilled the holes the vendor skipped.
+
+## Fresh quotes
+
+Six Xometry instant quotes, read 2026-12-12 between 07:11 and 07:59 UTC through the lab Pi rig (headed Chrome on
+the runner, its traffic through a lab Pi), signed in as [PR 379](../../analysis/outsourcing/xometry/README.md) did.
+Quotes only: no cart, no checkout. Each part's drawing was attached and Xometry's read of it checked; tolerance,
+roughness and thread callouts were entered by hand. The export-control question was left at its default, "No"
+(EAR99). Each quote's own record, with every tier, is in [`out/xometry/results/`](out/xometry/results/), and
+[`out/xometry/manifest.json`](out/xometry/manifest.json) has the settings and notes entered.
+
+| quote | pieces | qty |
+|---|---|---|
+| Q10-2537-7373 | MK-22b-S, MK-22b as drawn (the control), MK-10c-S | 1 |
+| Q69-4792-0165 | MK-03-S, MK-04-S, MK-05-S | 1; MK-05-S also 20 |
+| Q96-2492-4648 | MK-06a-S, MK-06a-S2 (the wear rods) | 1 and 2 |
+| Q86-2114-6235 | MK-10a-S, MK-15c-S | 1 |
+| Q23-3973-3309 | MK-24-S, MK-25-S, MK-29c-S | 1 |
+| Q48-3809-9448 | MK-19b-S, MK-21a-S (2 each), MK-20c-S (3) | 1, and 2 or 3 |
+
+The as-drawn MK-22b, re-quoted with PR 379's file and settings, came back at the same economy and standard price
+as on Dec 11 ($219.05 and $466.88). Expedite was $753.46 against $821.65, so day-to-day drift is nil except at
+expedite. No bot check or code prompt appeared. The browser signed out after each session.
+
+The catalog parts (`catalog.py`): Ruland's CL-8-A collar for MK-17 ($6.26, read through the rig because Ruland
+returns 403 to the runner), plus the dowel pins, wire cloth and Macor rod that earlier runs read
+([`out/catalog_options.csv`](out/catalog_options.csv)).
+
+## BYU's work
+
+Every option row carries `byu_hours`: receiving and checking a part (0.25 h, 0.5 h for a sealing part), the steps
+a simplified piece moves to BYU (each listed with its minutes in [`out/simplified.md`](out/simplified.md): drilling
+and tapping a radial set screw, side heater holes, the clamp-screw hole across a slit), the flat study's
+assembly hours for a laser-cut stack ([`flat/out/hours_flat.csv`](../../fast-track/flat/out/hours_flat.csv), less
+its CAM), and about an hour of finishing a printed metal part. Through FT-1 the picks add up to 27.2 hours.
+Most of it is drill press, taps, a cut-off disc and file for MK-06a-S2's notches, and potting. Two pieces go
+further. MK-10a's two seams need a 0.8 mm slitting saw with the tube in a fixture, as drawn too: PR 379's quote of
+it was for the unslit tube. MK-03s and MK-24s, the Macor standoffs, need a diamond saw and a drill, as the fab plan
+already had them.
+
+## Method
+
+| step | script | output |
+|---|---|---|
+| per-piece inventory: blank and finished volume, removed volume, setups, features, holes, taps, FreeCAD CAM minutes, callouts, need date | [`inventory.py`](inventory.py) | [`out/inventory.csv`](out/inventory.csv) |
+| price and production-day fits, leave-one-out errors | [`fit.py`](fit.py) | [`out/fit.md`](out/fit.md), `out/fit.json`, `out/fit_data.csv` |
+| simplified pieces: STEP, drawing, record | [`simplify.py`](simplify.py) | `out/step/`, `out/drawings/`, `out/simplified.json` |
+| FreeCAD CAM for them (fab/cam.py, headless) | [`cam_variants.py`](cam_variants.py) | `out/cam_variants.json`, `out/gcode/` |
+| predicted prices, before quoting | [`variants.py`](variants.py) | `out/variants.csv`, `out/predicted_options.csv` |
+| quote batches | [`xometry_batches.py`](xometry_batches.py) | `out/xometry/manifest.json` |
+| fresh quotes into rows; prediction check; refit | [`fresh.py`](fresh.py) | `out/fresh_options.csv`, `out/fresh_vs_predicted.md`, `out/simplified.md` |
+| catalog parts | [`catalog.py`](catalog.py) | `out/catalog_options.csv` |
+| every route | [`options.py`](options.py) | [`options.csv`](options.csv) |
+| best route per piece, the schedule sweep | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv` |
+| interference and beam with the swap | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
+
+Run them in that order. The quotes themselves were run with
+`desktop-lpbf/analysis/outsourcing/xometry/xometry_quote.py batch <manifest> <batch>` and `leads`.
+
+- **Lead days** are calendar days from the Dec 14 order to the first BYU working day the part is in hand. BYU is
+  closed Dec 24, 25 and 31 and Jan 1; vendors close Dec 24, 25 and Jan 1. For the fresh quotes, where Xometry showed
+  an "arrives by" date for the same price, that date is used (read on a Saturday, so it holds for a Monday order
+  before the cut-off). Otherwise it's PR 379's rule: production days from Xometry's own record plus 1 to 4
+  shipping days by tier. The high end adds two business days.
+- **Costs** are the vendor's price at the quantity FT-1 needs, with shipping where the vendor shows it. Xometry's
+  include shipping; OSH Cut's order charge and JLCCNC's UPS are rows of their own (`part_numbers = order`). Low is
+  the price; high is ×1.09 for Xometry (PR 379 saw that spread between quotes) and ×1.5 for a quote made without
+  the drawing's tolerances. Predictions and the raised expedite rows carry the fit's leave-one-out band.
+- **Need dates** come from [`lean/README.md`](../../fast-track/lean/README.md)'s early-end plan: S1 and S2 Dec 30,
+  FT-0 Jan 4, FT-1 Jan 6 (FT-1T3 and FT-1V given FT-1's).
+- **Safety** (`safety_pass`): a piece in the beam enclosure, on the argon boundary or touching aluminum powder must
+  stay metal, as drawn or simplified with its function unchanged. A polymer print of it fails, for the reasons in
+  [`printed/README.md`](../../fast-track/printed/README.md). The simplified pieces keep every sealing surface's
+  finish (16 µin on the rod seals and the O-ring faces) and the FESH1000 that blocks 1070 nm in the camera port.
+- **Status**: `quote` for a vendor's price read from its page. `estimate` for a tier the quote could not select, a
+  prediction from the fit, a lab route, or MK-27e's unread 12-mesh price.
+
+## Limits
+
+- **Xometry quotes are instant quotes.** A person may still review an order, and an instant price can change. The
+  as-drawn control held steady day to day at economy and standard.
+- **Economy at zero slack.** Through FT-1 at the planned dates, several picks arrive on the need date itself. With
+  two business days of slack the total is $6,675.39 (the table above).
+- **The flat parts' prices are from Dec 11** (the flat study's OSH Cut set cart and SendCutSend's configurator) and
+  were not re-read here. OSH Cut's line prices leave out its order charge, which is added once.
+- **Not quoted:** Protolabs and Fictiv need an account before they show a price (`quotes/README.md`). JLCCNC's
+  instant price is reviewed by a person within 2–4 hours and had no tolerances, so it counts only as a floor. Wire
+  EDM wasn't quoted separately: MK-24's EDM bore and slot are inside Xometry's CNC price. Nor was extrusion cut to
+  length: no piece is a plain extrusion, and the nearest, MK-10a's tube, would put lathe facing at BYU. Some catalog
+  replacements weren't priced: an 80/20 bracket for MK-09c (the flat SendCutSend part is $27.28) and a bulkhead
+  fitting for MK-07.
+- **Two variants carry a judgment that FT-0 should confirm.** MK-19b-S and MK-21a-S seal their O-ring faces at 0.05
+  flatness instead of 0.02. The O₂ monitor and a leak-down test at FT-0 would show a leak. MK-05-S's Ø39.60 substrate leaves
+  0.2 mm a side in the Ø40.00 bore instead of 0.1 mm. The heater plate guides it and the rope seals below it, but
+  more powder will sit in the gap.
+- **`ft_checks.py` was re-run for its states only** (interference, beam, gas lines, fiber), not its tail (the
+  recoater sweeps, door, camera, gas tables). None of those touches the substrate's rim, and the other simplified
+  pieces finish as drawn.
+- **Model-only floors are not like for like.** A quote made without tolerances, threads or finish is a floor for
+  the drawing's part, not a price for it.
