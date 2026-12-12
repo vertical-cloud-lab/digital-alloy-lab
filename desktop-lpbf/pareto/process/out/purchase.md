@@ -13,3 +13,14 @@ Made by [`build_options.py`](../build_options.py) from [`options.csv`](../option
 
 - **Laser, collimator, head, lens and card:** $6,495 / $6,978 / $7,878, 7 / 12 / 28 days.
 - **With the NIR II slides:** $8,005 / $8,601 / $9,701, 7 / 13 / 42 days.
+
+## Before ordering
+
+From the README's questions and conditions (nothing here has been asked or sent):
+
+- **LO-LAS-02, sold as is:** ask the seller what caused the "Error: Fiber Interlock" on its display in one photo, and whether it clears with the collimator connected; for a photo of the fiber's end (the collimator, 5 mm if IPG's standard) and its window; its hours, and whether it was seen lasing, with a power reading; and the mains cord's length. The cord ends bare, so an electrician fits a NEMA 5-20P (a 6-20P on plan C's 208 V). Its label reads 1,250 VA: 10.4 A at 120 V.
+- **LO-HEAD-01:** ask the focal length of the lens in its input turret, and whether both axes were seen moving. The spots and back-reflection margins assume IPG's collimated 5 mm beam into the head, so measure the beam after the turret, or take the lens out.
+- **LO-LENS-01:** ask for photos of both faces (scratches or burn marks) and its reflectance at 1070-1080 nm (it is coated for 1064 nm).
+- **LO-CARD-01:** install SCANLAB's RTC4 driver on the PC first: its current package lists Windows 10, 8 and 7, not 11.
+- **Facilities:** two 120 V 20 A circuits (or the controls run's plan C at 208 V), and a receptacle with 6 A to spare for the recirculator, which neither of FT-1's two circuits has in the controls run's plan.
+- **On arrival:** measure the laser's output at 100 % (the controls run's `ftctl` checks each program against it). The recommended defocused set needs the full 300 W at the laser, 261 W at the powder with the optics as drawn.
