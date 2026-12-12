@@ -635,7 +635,7 @@ class Clip:
 
     # ---- one step
     def insert(self, label, group, ways, ghost_extra=(), mates=None, fade_if_blocked=True, carry=CARRY, sid=None,
-               budget=60.0, ride=(), note="", appear=0.0):
+               budget=60.0, ride=(), note="", appear=0.0, t_max=2.2):
         """One step: the group comes in along the first clear way and is set down. ride: parts that travel with it
         (checked with it, drawn with it) but are not the step's subject: they stay muted and are not measured."""
         group = [n for n in group if n in self.parts]
@@ -700,7 +700,7 @@ class Clip:
         else:
             L = length(way)
             Lc = max(L - SEAT_MM, 0.0)
-            T1 = min(max(Lc / carry, 1.0), 2.2)
+            T1 = min(max(Lc / carry, 1.0), t_max)
             n1, n2 = int(round(T1 * FPS)), int(round(SEAT_S * FPS))
             n_r = int(RAMP * FPS)
             if appear and fresh:                         # it comes into the picture at the start of its checked way
@@ -790,7 +790,7 @@ class Clip:
             f"{'PASS' if step['pass'] else 'pass on the facing side' if step['pass_facing_side'] else 'FAIL'} {step['why']}")
         return step
 
-    def swing(self, label, group, point, axis, deg, sec=2.4, ignore=(), sid=None, note="", check_deg=2.0):
+    def swing(self, label, group, point, axis, deg, sec=2.4, ignore=(), sid=None, note="", check_deg=2.0, pivot=()):
         """One step: the group (a door and what rides on it) turned by deg about a real hinge, from where it is now to
         its place. The swing is checked every check_deg degrees against everything in the scene but the parts whose
         names start with `ignore` (the pivot's own), with the surface test of a carried path; the group's visible
@@ -828,7 +828,7 @@ class Clip:
                   f"({bad[1][2]:.1f} mm deep)")
         for n in group:
             self.X[n] = end[n]
-        mates = self.mates_of(group)
+        mates = [m for m in self.mates_of(group, extra_skip=[n for n in self.order if pivot and n.startswith(tuple(pivot))])]
         cam = self.cam
         seat = self.measure(group, mates, cam, off=end[group[0]])
         ghost = list(seat["ghost"])
@@ -837,6 +837,9 @@ class Clip:
                     section=bool(self.cuts), cut=sorted(self.cuts), ghosted=ghost, camera=cam.name,
                     path=f"swung {abs(deg):.0f} deg about its hinge" if bad is None else "fade in at its place",
                     path_check=why, t_start=round(t_begin, 2), about=[list(map(float, point)), list(map(float, axis))])
+        if pivot:
+            step["not_mates"] = (f"parts named {', '.join(pivot)}: the group turns on them and is joined to them before "
+                                 "and after the step")
         if note:
             step["note"] = note
         k_step = len(self.steps)

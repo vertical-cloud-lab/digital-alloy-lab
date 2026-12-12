@@ -590,7 +590,7 @@ def ft1v():
             return fn()
         finally:
             clip.X = save
-    cands = cams_around((xc, -30.0, 60.0), frame_dist(420, 0.34), azimuths=(-30, -40, -50), elevations=(16, 24, 32),
+    cands = cams_around((xc, 0.0, 85.0), frame_dist(330, 0.34), azimuths=(-30, -38, -46), elevations=(26, 32, 38),
                         tag="into the cube from the front right, ")
     cam = door_open(lambda: scored_in_section(clip, fixed, [cas], cands, add=cas, plane=plane))
     clip.cam = cam
@@ -598,21 +598,21 @@ def ft1v():
     sw = clip.swing_fn(door, pin, (0.0, 0.0, 1.0), -DOOR_DEG,
                        label=f"the cube's door, knobs undone, swings open {DOOR_DEG:.0f} deg on its two hinges "
                              "(ef-checks.md: free to 120 deg)")
-    clip.run(int(2.0 * A.FPS), [sw])
+    clip.run(int(2.4 * A.FPS), [sw])
     sw.done()
     made = clip.cut_on(fixed, *plane)
     clip.notes.append(dict(t=round(clip.t() - A.RAMP, 2), what="section: the cube's frame, its plates, O-rings, plate "
                            "screws and KF-25 port hardware are cut by a vertical plane just right of the cassette; the "
                            "right side is taken away", names=made, normal=list(plane[0]), origin=list(plane[1])))
     log(f"  section: plane normal {plane[0]} through {plane[1]}, cutting {len(made)} parts")
-    front = clip.region_occluders((-190.0, -420.0, -60.0), (130.0, 200.0, 250.0), cam, skip=set(door))
+    front = clip.region_occluders((-190.0, -420.0, -60.0), (130.0, 200.0, 250.0), cam, share=0.008, skip=set(door))
     clip.ghost_shot(front)
     log(f"  ghosted for the shot: {len(front)}: {[n[:36] for n in front]}")
     ways = [(f"carried level through the door with its mid-height at the opening's, {lift + d:.0f} mm above its place, "
              "then lowered onto the floor (ft_cassette.door_path)", [(0, -FAR, lift + d), (0, 0, lift + d), (0, 0, 0)])
             for d in (0.0, -8.0, 8.0, -16.0, 16.0)]
     clip.insert("The cassette (deck, bed, recoater and hopper) is carried in through the door and set down on the "
-                "cube's floor", cas, ways, appear=0.4, budget=150.0,
+                "cube's floor", cas, ways, appear=0.4, budget=240.0, carry=160.0, t_max=4.2,
                 note="as cad/ft_cassette.py takes it: the heater plate and its rod out, the cables and gas lines "
                      "unplugged, the deck screws not in yet")
     clip.cut_off()
@@ -620,7 +620,8 @@ def ft1v():
                                    "its long rod, the argon and exhaust feedthroughs with their tubes, the leads and "
                                    "cables, and the cover-slide drop tube from the top plate")
     clip.swing("The door swings shut and its four quick knobs clamp it", door, pin, (0.0, 0.0, 1.0), DOOR_DEG,
-               ignore=DOOR_IGNORE, note="the knobs ride on the door; their studs stay in the frame's inserts")
+               ignore=DOOR_IGNORE, pivot=("Door hinges", "Door hinge screws"), sec=3.0,
+               note="the knobs ride on the door; their studs stay in the frame's inserts")
     clip.ghost_shot(front, to=0.0)
-    clip.hold(0.8)
+    clip.hold(1.2)
     return clip
