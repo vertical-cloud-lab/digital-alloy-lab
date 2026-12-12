@@ -857,8 +857,12 @@ def build(G, gate_src, pb, reads):
              "temperature-switch channels on one module (station as S1)", (594.00, 628.00, 700.00), (3, 5, 10),
              "safety_sc10", "Digi-Key $628, 397 in stock, 4-week factory lead (price agent, opened). Its inputs can "
              "take a guard each, the fix ISO/TR 24119 points to for series fault masking (interlock_run.py own_inputs: "
-             "the glovebox's cover and caps, or FT-1's beam tube, each on its own two-channel input; each input's latch "
-             "assumed as the G9SE's)."),
+             "the glovebox's cover and caps, or FT-1's beam tube, each on its own two-channel input). Banner's manual "
+             "174868 Rev. P gives each input's latch: a channel that drops and comes back while the other stays "
+             "closed is a concurrency fault (code 2.1), cleared only by cycling the input off and on (section "
+             "12.5). A two-terminal two-channel input meets up to Category 3 with safety-rated switches (the "
+             "manual's note 2 to Figure 15); the glovebox's four inputs take 8 of the 10 input terminals and the "
+             "reset button a ninth."),
             ("CTL-SAFE-XS26", "xs26_2", "safety_controller", "Banner XS26-2", "e",
              "Banner XS26-2 programmable safety controller base (station as S1)", (1034.01, 1034.01, 1200.00),
              (5, 14, 42), "safety_xs26", "Base only (search result); expansion modules not priced.")):

@@ -8,8 +8,14 @@ Relays (all two-channel, manual reset, PL e by their makers; the model only need
 - "LG5925" (Dold LG5925-48-61-24, the safety run's cheaper pick; S2 set to manual start): the same latch, from Dold's
   operating instructions: after a one-channel switch-off, K1 or K2 stays off until the other channel is switched off
   too ("Troubleshooting"); manual start with line-fault detection on the On-button.
-- "PNOZ s4", "LG5924", "SC10-2roe": the same behavior is assumed for two-channel wiring with cross-monitoring (each
-  maker's manual describes a restart only after both channels have opened); confirm in the manual of the one bought.
+- "SC10-2roe" (Banner, one two-channel input): the same latch, from Banner's instruction manual 174868 Rev. P: with
+  both channels in Run, one channel going to Stop and back is a concurrency fault (fault code 2.1, "Cycle Input"),
+  and an input lockout clears only once the fault is repaired and the input cycled off and on (section 12.5). So a
+  stuck channel keeps the outputs off until it is repaired. Its "Simultaneous" setting also lets the channels reach
+  Run up to 3 s apart, which a model without time can't show; latching on every mismatch is stricter than that, and
+  only on closing.
+- "PNOZ s4", "LG5924": the same behavior is assumed for two-channel wiring with cross-monitoring (each maker's
+  manual describes a restart only after both channels have opened); confirm in the manual of the one bought.
 - "no cross-monitoring": a counter-example (a relay wired or configured without mismatch detection: any open input
   drops the outputs, and they re-arm as soon as both inputs close again).
 
@@ -43,7 +49,9 @@ RELAYS = {
                    source="Dold LG 5925 operating instructions, Troubleshooting: a 1-channel switch-off keeps the "
                           "other relay off until that channel is switched off too"),
     "SC10-2roe": dict(latch=True, part="Banner SC10-2roe (two-channel input, manual reset)",
-                      source="assumed as the G9SE; confirm in Banner's configuration"),
+                      source="Banner instruction manual 174868 Rev. P: a channel going to Stop and back while the "
+                             "other stays in Run is a concurrency fault (code 2.1), cleared only by cycling the "
+                             "input off and on (section 12.5)"),
     "no cross-monitoring": dict(latch=False, part="counter-example", source="-"),
 }
 # The chamber run's glovebox (CH-12, claude/pareto-chamber-20261212): three more tongue switches in the same series
@@ -210,8 +218,8 @@ def check_all() -> List[dict]:
 # ---- A configurable safety controller with one two-channel input per device group (SC10-2roe) ----------------------
 # The fix that ISO/TR 24119 points to for series fault masking: each guard on its own two-channel input, so a stuck
 # contact is caught when its own guard opens, whatever else opens with it. Each input has the relay's mismatch latch
-# (assumed as the G9SE for the SC10-2roe; confirm in Banner's configuration); the outputs close on reset only when every
-# input is closed and none is latched. The laser side is step()'s.
+# (for the SC10-2roe, Banner's manual 174868 Rev. P: fault code 2.1 and section 12.5, as in RELAYS); the outputs close
+# on reset only when every input is closed and none is latched. The laser side is step()'s.
 
 @dataclass
 class StM:

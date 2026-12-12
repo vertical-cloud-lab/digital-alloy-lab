@@ -5,7 +5,7 @@ are in [`options.csv`](options.csv): `area = electrical` for circuits and suppli
 There are 90 rows. The 59 that change something the safety run's gate (`gate.py` 1.9) models were checked with it
 (55 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
 and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 125 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 126 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -140,11 +140,13 @@ gives is labeled an estimate.
    [`ftctl/interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py)). For each of the G9SE-201,
    PNOZ s4, LG5924, LG5925 and SC10-2roe, with the YLR's two interlock loops, all **1,048,576** transitions keep
    emission off whenever a contact is open, and all 16 single faults are safe and detected. The mismatch latch is from
-   the maker's instructions for the G9SE and the LG5925: after one channel opens, the relay stays off until the other
-   opens too. The other three are assumed to latch the same way, so check that in the manual of whichever one is
-   bought. A laser with one interlock loop (JPT, Raycus) needs a contactor K5 with feedback on the relay's
-   second output. With K5, every single fault is still safe, but a welded first output goes undetected, so it needs a
-   proof test. Without K5 it fails. A relay without cross-monitoring (the check's counter-example) is still safe
+   the maker's instructions for the G9SE, the LG5925 and the SC10-2roe: after one channel opens, the relay stays off
+   until the other opens too (Banner's [manual](https://www.turck.de/attachment/XS26_SC26_SC10%20Manual.pdf),
+   174868 Rev. P, calls it a concurrency fault, code 2.1, cleared only by cycling the input off and on, §12.5). The
+   PNOZ s4 and LG5924 are assumed to latch the same way, so check that in the manual if one of them is bought. A laser
+   with one interlock loop (JPT, Raycus) needs a contactor K5 with feedback on the relay's second output. With K5,
+   every single fault is still safe, but a welded first output goes undetected, so it needs a proof test. Without K5
+   it fails. A relay without cross-monitoring (the check's counter-example) is still safe
    on any single fault with a two-loop laser, but no stuck contact is detected, so a second fault can defeat it;
    with a one-loop laser it fails. The relays are rated PL e (Category 4), but the chain isn't: with every switch in
    one series string, ISO/TR 24119's simplified method allows at most Medium diagnostic coverage for FT-1's two
@@ -329,9 +331,10 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   not the glovebox, so this matters only if the synthesis picks CH-12. These are the fixes, strongest first:
   - one interlocked door over the window and both ports, so the three become one guard (the chamber run's call);
   - their own inputs: on the SC10-2roe ([`CTL-SAFE-SC10`](options.csv), 10 input terminals), the window cover and
-    each cap on its own two-channel input, with the rest of the chain on a fourth. The controller then checks
+    each cap on its own two-channel input, with the rest of the chain on a fourth (8 of the 10 terminals, plus one
+    for the reset button; Banner rates a two-terminal two-channel input up to Category 3). The controller then checks
     each input's two channels separately, which is the measure Edison's sources describe. Checked
-    ([`interlock_run.py`](interlock_run.py) `own_inputs`, with each input's latch assumed as the G9SE's): all 22
+    ([`interlock_run.py`](interlock_run.py) `own_inputs`, with each input's latch from Banner's manual): all 22
     single faults are safe, and none is hidden when the caps, or the cover and both caps, come off together;
   - weakest: take the caps off one at a time and add the cover and both caps to the daily proof test
     (`commission.chain_proof_test`'s device list). Edison notes that a written rule doesn't make opening them
