@@ -745,8 +745,10 @@ LIN = dict(nose=20.5, thread_d=85.0, tip_d=80.0, tip_l=3.0, ap=70.0, seat=(89.5,
            ring_l=14.0, below=48.6, glass_t=3.0, ring_ap=104.0)
 
 
-def linos_4401_288():
-    """Local frame: flange A (seats on the scan head's bottom face) on z = 0, the lens below; the nose above z = 0."""
+def linos_4401_288(glass=False):
+    """Local frame: flange A (seats on the scan head's bottom face) on z = 0, the lens below; the nose above z = 0.
+    glass=True (#407): also return the protective glass 4401-288-005-01 as its own solid, (lens, label, glass), and leave
+    the aperture open through the barrel (it had a 1 mm disc of the barrel across it, where the glass sits)."""
     Ln = LIN
     cone_h = (Ln["body_d"] - Ln["seat"][0]) / 2                       # 45 deg: 14.25
     nose = _fuse([_cyl(Ln["thread_d"] / 2, (0, 0, 0), (0, 0, 1), Ln["nose"] - Ln["tip_l"]),
@@ -764,7 +766,12 @@ def linos_4401_288():
     lens = lens.cut(_cone(Ln["ap"] / 2, Ln["ap"] / 2 + 4.0, (0, 0, Ln["nose"] - 4.0), (0, 0, 1), 4.0001))   # 45 deg
     lens = lens.cut(_cyl(Ln["ring_ap"] / 2, (0, 0, -Ln["below"] - 1), (0, 0, 1), Ln["glass_t"] - 1.0 + 1))   # glass
     label = _plate((0, -Ln["body_d"] / 2, -24.0), (0, -1, 0), (1, 0, 0), 40, 9)
-    return lens, label
+    if not glass:
+        return lens, label
+    z0 = -Ln["below"]                                 # #407: the glass in the ring's Ø104 seat, 1.5 thick (thickness est.)
+    lens = lens.cut(_cyl(Ln["ap"] / 2, (0, 0, z0 + Ln["glass_t"] - 1.5), (0, 0, 1), 2.0))
+    pg = _cyl(Ln["ring_ap"] / 2 - 0.1, (0, 0, z0 + 0.5), (0, 0, 1), Ln["glass_t"] - 1.0 - 0.5)
+    return lens, label, pg
 
 
 # --------------------------------------------------------------------------------------------------

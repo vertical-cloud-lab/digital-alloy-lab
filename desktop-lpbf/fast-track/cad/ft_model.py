@@ -400,6 +400,7 @@ C = dict(
     hose="#7f8890", white="#f2f2f2", cube="#b4bcc4", powder="#8b8d8f", copper="#c87533", target="#30343a",
     water="#3d8fd1", gas="#6cb6e0", thor="#1d1f22", epoxy="#2b2420", mon="#8a4fbf", cable="#202326", peek="#cdb88f",
     satin="#b4ada2", brass="#b8963c",   # #407: the hurrySCAN's satin stainless cover and brass push-in bodies (photos)
+    anodized="#232528",                 # #407: black anodized aluminum (the LINOS lens's barrel)
 )
 
 
@@ -1055,8 +1056,11 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     add("hurrySCAN labels: SCAN check sticker", h25["label_check"].translate(AX), C["ss"], "L3", "optics")
     add("Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's)", h25["keepout"].translate(AX),
         C["cable"], "", "keepout", opacity=0.35)
-    lens_, lens_lbl = LO.linos_4401_288()
-    add("LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)", lens_.translate(AX), C["lens"], "L4", "optics")
+    lens_, lens_lbl, lens_pg = LO.linos_4401_288(glass=True)
+    # #407: black anodized, as the datasheet's photo shows (was drawn mid-gray), with its protective glass in the ring
+    add("LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)", lens_.translate(AX), C["anodized"], "L4", "optics")
+    add("LINOS F-Theta-Ronar protective glass 4401-288-005-01, in the knurled ring", lens_pg.translate(AX), C["glass"],
+        "L4", "optics", opacity=0.55)
     add("LINOS label", lens_lbl.translate(AX), C["white"], "L4", "optics")
     xe = lax - P["head_obj_x"]                        # entrance face
     y_in, z_in = lay - P["head_disp"], hb + P["head_in_z"]   # input beam axis (SCANLAB's drawing)
