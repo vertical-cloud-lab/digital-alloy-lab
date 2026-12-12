@@ -6,7 +6,7 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (09:55 UTC):** `gate.py` 1.9, which fails closed after three independent reviews and screens beam-catch plates
+**Status (09:30 UTC):** `gate.py` 1.9, which fails closed after three independent reviews and screens beam-catch plates
 at the laser's power, with its stable API, the rule list and tests; `options.csv`
 v2 with 77 safety options, 63 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
 gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 17 architectures
