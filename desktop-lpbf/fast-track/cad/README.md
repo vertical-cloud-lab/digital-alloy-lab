@@ -144,6 +144,20 @@ PyVista, python-fcl and trimesh.
   nuts a build stubby only; union 2's inside nut (FT-1, every bed) takes the 7/8 in. crowfoot. The fiber runs
   1,869 mm (1,884 in FT-1V) with 3 bends at R 145: past the 100 mm unstressed minimum, under the 200 mm stressed one,
   as before (it is laid slack).
+  The tail re-ran in parts afterwards (merged at 07:20 UTC; `checks.json`'s `tail_parts` lists them). The door still
+  swings free to 25° (the lens collar at 26°). Each bed's plate and rod lift 104 mm clear, and each block still comes
+  out only with the cover-slide holder off: the T3's collector meets the holder 172 mm up, the Ø40's and Ø25's meet
+  the cover slide at 200 mm. FT-1V's recoater sweep has 0 clashes over 13 positions; its 0.0 mm gap is the vibration
+  motor's cable at feedthrough 1's plug, which it is wired to. The apertures' need radii moved by at most 0.27 mm, and
+  each build's limiting scan field is unchanged (Ø120.3 on T3, Ø106 on the Ø40, Ø49.0 in the cube, Ø62.1 into S2's
+  dump, over the pivot range). Tube removal and the camera, travel, gas, purge and heat tables match the previous full
+  run to within 0.01. The fit table puts the head's top 4.6 mm higher than that run did: 532.7 mm above the bed in the
+  cube, 531.3 in the box. Two check artifacts were fixed first. The patches' thermocouple sockets and extension
+  cables, counted as fixed parts, had stopped the door at 0°. The T3 cartridges' leads, moved as rigid parts, had met
+  the argon feed tube. FT-1's, the Ø40's and the Ø25's recoater, piston, fcl and sight-line sweeps, and FT-1V's
+  piston, fcl and sight-line sweeps, are still the previous full run's. `ft_electrical.py check` re-ran too
+  ([`out/electrical.md`](out/electrical.md)): in all six builds every plug has 30 mm to pull it, the head's ±15 V plug
+  included, with 0 cable issues.
 
 ## The enclosure, frame and gantry from their makers' files (#350, 2026-12-10)
 
