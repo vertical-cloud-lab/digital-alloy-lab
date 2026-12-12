@@ -1,0 +1,18 @@
+Bought-parts laser safety chain: each safety relay with each laser interlock (contact-level model)
+
+relay                laser        states  transitions open+emit no-reset unsafe  undetected single faults -> verdict
+G9SE-201             2 loops           4    1,048,576         0        0   0/16  none -> PASS
+G9SE-201             1 loop + K5       4    1,048,576         0        0   0/17  welded:relay output 1 -> SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)
+G9SE-201             1 loop            4    1,048,576         0        0   1/16  welded:relay output 1, welded:relay output 2 -> FAIL
+PNOZ s4              2 loops           4    1,048,576         0        0   0/16  none -> PASS
+PNOZ s4              1 loop + K5       4    1,048,576         0        0   0/17  welded:relay output 1 -> SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)
+PNOZ s4              1 loop            4    1,048,576         0        0   1/16  welded:relay output 1, welded:relay output 2 -> FAIL
+LG5924               2 loops           4    1,048,576         0        0   0/16  none -> PASS
+LG5924               1 loop + K5       4    1,048,576         0        0   0/17  welded:relay output 1 -> SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)
+LG5924               1 loop            4    1,048,576         0        0   1/16  welded:relay output 1, welded:relay output 2 -> FAIL
+SC10-2roe            2 loops           4    1,048,576         0        0   0/16  none -> PASS
+SC10-2roe            1 loop + K5       4    1,048,576         0        0   0/17  welded:relay output 1 -> SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)
+SC10-2roe            1 loop            4    1,048,576         0        0   1/16  welded:relay output 1, welded:relay output 2 -> FAIL
+no cross-monitoring  2 loops           3      786,432         0        0   0/16  stuck_closed:estop:ch1, stuck_closed:estop:ch2, stuck_closed:lid_a:ch1, stuck_closed:lid_a:ch2, stuck_closed:lid_b:ch1, stuck_closed:lid_b:ch2, stuck_closed:beam_tube:ch1, stuck_closed:beam_tube:ch2, stuck_closed:key:ch1, stuck_closed:key:ch2, stuck_closed:ts_tube:ch1, stuck_closed:ts_tube:ch2, stuck_closed:ts_window:ch1, stuck_closed:ts_window:ch2 -> SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)
+no cross-monitoring  1 loop + K5       3      786,432         0        0   0/17  stuck_closed:estop:ch1, stuck_closed:estop:ch2, stuck_closed:lid_a:ch1, stuck_closed:lid_a:ch2, stuck_closed:lid_b:ch1, stuck_closed:lid_b:ch2, stuck_closed:beam_tube:ch1, stuck_closed:beam_tube:ch2, stuck_closed:key:ch1, stuck_closed:key:ch2, stuck_closed:ts_tube:ch1, stuck_closed:ts_tube:ch2, stuck_closed:ts_window:ch1, stuck_closed:ts_window:ch2, welded:relay output 1 -> SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)
+no cross-monitoring  1 loop            3      786,432         0        0   1/16  stuck_closed:estop:ch1, stuck_closed:estop:ch2, stuck_closed:lid_a:ch1, stuck_closed:lid_a:ch2, stuck_closed:lid_b:ch1, stuck_closed:lid_b:ch2, stuck_closed:beam_tube:ch1, stuck_closed:beam_tube:ch2, stuck_closed:key:ch1, stuck_closed:key:ch2, stuck_closed:ts_tube:ch1, stuck_closed:ts_tube:ch2, stuck_closed:ts_window:ch1, stuck_closed:ts_window:ch2, welded:relay output 1, welded:relay output 2 -> FAIL

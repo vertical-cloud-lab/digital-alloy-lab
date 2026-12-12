@@ -6,6 +6,9 @@
   python -m ftctl simulate --layers 5 --state FT-1 --bed t3   # the T3 bed's field, parks and pulse
   python -m ftctl info                                 # the scan program's layers and planned list times
   python -m ftctl interlock                            # exhaustive check of the hard-wired safety chain model
+  python -m ftctl interlock --bought                   # the same for each bought safety relay and laser interlock
+  python -m ftctl lasers                               # laser options and what each needs (issue #392)
+  python -m ftctl simulate --layers 5 --laser ylr-300-ac   # a simulated build with a laser preset
   python -m ftctl envelope --signer "NAME" --out env.json   # a starting closed-loop envelope: the recipe +- 10 %
   python -m ftctl simulate --layers 20 --envelope env.json  # the recipe checked against it before every layer
 
@@ -52,10 +55,23 @@ def load_program(arg):
 
 def cmd_simulate(a):
     cfg = Config().for_state(a.state, a.bed)
+    if getattr(a, "laser", None):
+        from .lasers import preset
+        cfg.laser = preset(a.laser)
+        print(f"laser preset: {cfg.laser.model}, {cfg.laser.p_max_W:.0f} W")
     print(f"scan field {cfg.scan_field.describe()}; vibrator pulse {cfg.motion.dose_s} s")
     if a.no_vent:
         cfg.vent_after_build = False
     prog = load_program(a.program)
+    if getattr(a, "laser", None):
+        from .lasers import power_check
+        pc = power_check(getattr(prog, "meta", None), cfg.laser)
+        if not pc["ok"]:
+            print(f"refused: the program asks for {pc['max_W']:.0f} W ({', '.join(pc['over'])}) and "
+                  f"{cfg.laser.model} gives {pc['p_max_W']:.0f} W", file=sys.stderr)
+            return 2
+        if pc["known"]:
+            print(f"highest power in the program {pc['max_W']:.0f} W = {pc['use_pct']} % of the laser's maximum")
     n = prog.n_layers
     if a.height:
         a.layers = int(round(a.height / prog.layer_mm))
@@ -139,7 +155,15 @@ def cmd_plot(a):
 
 
 def cmd_interlock(a):
-    from .interlock import report
+    if getattr(a, "bought", False):
+        from .interlock_bought import report
+    else:
+        from .interlock import report
+    print(report())
+
+
+def cmd_lasers(a):
+    from .lasers import report
     print(report())
 
 
@@ -166,6 +190,8 @@ def main(argv=None):
                    help="the envelope's sha256 as the signer recorded it elsewhere; a file that differs is refused")
     s.add_argument("--mode", type=int, default=0, choices=(0, 1, 2),
                    help="closed-loop mode 0-2 (needs --envelope; no planner here)")
+    s.add_argument("--laser", default=None,
+                   help="a laser preset from ftctl.lasers (e.g. ylr-300-ac); default: config.Laser (YLR-400-SM-EOS)")
     s.set_defaults(fn=cmd_simulate)
     e = sub.add_parser("envelope", help="write a starting closed-loop envelope from the recipe")
     e.add_argument("--program", default=None)
@@ -194,7 +220,10 @@ def main(argv=None):
     pl.add_argument("--out", default=str(pathlib.Path(__file__).resolve().parents[1] / "img" / "sim-build-2mm.png"))
     pl.set_defaults(fn=cmd_plot)
     il = sub.add_parser("interlock")
+    il.add_argument("--bought", action="store_true", help="each bought safety relay with each laser interlock type")
     il.set_defaults(fn=cmd_interlock)
+    la = sub.add_parser("lasers", help="laser options, their presets and what ftctl needs for each")
+    la.set_defaults(fn=cmd_lasers)
     a = p.parse_args(argv)
     return a.fn(a)
 

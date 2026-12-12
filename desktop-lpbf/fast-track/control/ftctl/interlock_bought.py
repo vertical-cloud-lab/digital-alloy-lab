@@ -1,0 +1,201 @@
+"""The laser safety chain built from bought parts, for each safety relay and each kind of laser interlock (issue #392).
+
+Same contact-level model and exhaustive check as ftctl.interlock (7 devices x 2 channels = 14 contacts; every
+combination of contacts, RESET, START, EMON and LASERON at every step), with the parts as variants:
+
+Relays (all two-channel, manual reset, PL e by their makers; the model only needs how they treat a channel mismatch):
+- "G9SE-201" (Omron, as drawn): a mismatch between the inputs latches until both are off (instruction sheet 4022078).
+- "PNOZ s4", "LG5924", "SC10-2roe": the same behavior is assumed for two-channel wiring with cross-monitoring (each
+  maker's manual describes a restart only after both channels have opened); confirm in the manual of the one bought.
+- "no cross-monitoring": a counter-example (a relay wired or configured without mismatch detection: any open input
+  drops the outputs, and they re-arm as soon as both inputs close again).
+
+Lasers:
+- "2 loops" (IPG YLR, the YLR-300-AC assumed the same): the laser's own channel mismatch latches until both open,
+  and it needs START after the loops close (IPG YLR guide, "Interlock Description").
+- "1 loop + K5": a laser with one interlock loop (JPT/Raycus type) on safety output 1; output 2 drives a contactor
+  K5 in the laser's 48 V supply, with K5's mirror contact in the relay's reset (feedback) loop, so a welded K5 blocks
+  re-arming.
+- "1 loop": a counter-example, output 2 not used.
+
+Emission = laser supply active AND K5 closed (if any) AND EMON AND LASERON.
+"""
+from __future__ import annotations
+
+import itertools
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
+
+from .interlock import CONTACTS, DEVICES, LID_CYCLE, N_C
+
+RELAYS = {
+    "G9SE-201": dict(latch=True, part="Omron G9SE-201", source="Omron instruction sheet 4022078 (as interlock.py)"),
+    "PNOZ s4": dict(latch=True, part="Pilz PNOZ s4 (750104)", source="assumed as the G9SE; confirm in Pilz's manual"),
+    "LG5924": dict(latch=True, part="Dold LG5924-02-61-24", source="assumed as the G9SE; confirm in Dold's manual"),
+    "SC10-2roe": dict(latch=True, part="Banner SC10-2roe (two-channel input, manual reset)",
+                      source="assumed as the G9SE; confirm in Banner's configuration"),
+    "no cross-monitoring": dict(latch=False, part="counter-example", source="-"),
+}
+LASERS = {
+    "2 loops": dict(channels=2, k5=False, part="IPG YLR (YLR-300-AC assumed the same)"),
+    "1 loop + K5": dict(channels=1, k5=True, part="one-loop laser, K5 on output 2 with feedback"),
+    "1 loop": dict(channels=1, k5=False, part="counter-example: one-loop laser, output 2 unused"),
+}
+
+
+@dataclass
+class St:
+    g: bool = False            # relay outputs closed
+    lock: bool = False         # relay mismatch latched
+    ps: bool = False           # laser supply active
+    llock: bool = False        # laser's channel mismatch latched (2 loops)
+    k5: bool = False           # contactor K5 closed
+
+    def key(self):
+        return (self.g, self.lock, self.ps, self.llock, self.k5)
+
+
+def step(st: St, contacts: Dict[Tuple[str, int], bool], reset: bool, start: bool, emon: bool, laseron: bool,
+         relay: dict, laser: dict, welded=(False, False), k5_welded: bool = False) -> Tuple[St, bool]:
+    c1 = all(v for (d, ch), v in contacts.items() if ch == 1)
+    c2 = all(v for (d, ch), v in contacts.items() if ch == 2)
+    g, lock = st.g, st.lock
+    if c1 != c2:
+        g, lock = False, relay["latch"]
+    elif not c1:
+        g, lock = False, False
+    elif reset and not lock:
+        feedback_ok = (not st.k5) if laser["k5"] else True       # K5's mirror contact: K5 must be open to re-arm
+        if feedback_ok:
+            g = True
+    o1, o2 = g or welded[0], g or welded[1]
+    ps, llock = st.ps, st.llock
+    if laser["channels"] == 2:
+        if o1 != o2:
+            ps, llock = False, True
+        elif not o1:
+            ps, llock = False, False
+        elif start and not llock:
+            ps = True
+    else:
+        if not o1:
+            ps = False
+        elif start:
+            ps = True
+        llock = False
+    k5 = (o2 or k5_welded) if laser["k5"] else False
+    new = St(g, lock, ps, llock, k5)
+    gate_ok = k5 if laser["k5"] else True
+    return new, bool(ps and gate_ok and emon and laseron)
+
+
+def reachability(relay: str, laser: str) -> dict:
+    R, L = RELAYS[relay], LASERS[laser]
+    seen = {St().key()}
+    frontier = [St()]
+    transitions = violations = out_without_reset = 0
+    emitted = False
+    while frontier:
+        nxt = []
+        for st in frontier:
+            for bits in range(1 << N_C):
+                contacts = {c: bool(bits >> i & 1) for i, c in enumerate(CONTACTS)}
+                all_closed = bits == (1 << N_C) - 1
+                for reset, start, emon, laseron in itertools.product((False, True), repeat=4):
+                    new, em = step(st, contacts, reset, start, emon, laseron, R, L)
+                    transitions += 1
+                    if em:
+                        emitted = True
+                        if not all_closed:
+                            violations += 1
+                    if new.g and not st.g and not reset:
+                        out_without_reset += 1
+                    if new.key() not in seen:
+                        seen.add(new.key())
+                        nxt.append(new)
+        frontier = nxt
+    return dict(relay=relay, laser=laser, states=len(seen), transitions=transitions, emission_reachable=emitted,
+                emission_with_a_contact_open=violations, outputs_closed_without_reset=out_without_reset)
+
+
+def _armed(R, L, contacts_list, welded, k5w):
+    allc = {c: True for c in contacts_list}
+    st = St()
+    st, _ = step(st, allc, True, False, False, False, R, L, welded, k5w)
+    st, _ = step(st, allc, False, True, True, True, R, L, welded, k5w)
+    return st
+
+
+def single_faults(relay: str, laser: str, devices=None) -> List[dict]:
+    """Each contact stuck closed, each relay output welded, K5 welded: does every demand stop the beam, and is the
+    fault found when the device is operated alone (otherwise it can accumulate)?"""
+    R, L = RELAYS[relay], LASERS[laser]
+    devices = devices or DEVICES
+    contacts_list = [(d, ch) for d in devices for ch in (1, 2)]
+    faults = [("stuck_closed", c) for c in contacts_list] + [("welded", 0), ("welded", 1)]
+    if L["k5"]:
+        faults.append(("k5_welded", None))
+    subsets = [x for r in range(1, len(devices) + 1) for x in itertools.combinations(devices, r)]
+    lid_cycle = tuple(d for d in LID_CYCLE if d in devices)
+    rows = []
+    for kind, where in faults:
+        welded = (where == 0, where == 1) if kind == "welded" else (False, False)
+        k5w = kind == "k5_welded"
+        unsafe, masked = [], []
+        for opened in subsets:
+            st = _armed(R, L, contacts_list, welded, k5w)
+            contacts = {c: (c[0] not in opened) for c in contacts_list}
+            if kind == "stuck_closed":
+                contacts[where] = True
+            st, em = step(st, contacts, False, False, True, True, R, L, welded, k5w)
+            if em:
+                unsafe.append(opened)
+            allc = {c: True for c in contacts_list}
+            st, _ = step(st, allc, False, False, True, True, R, L, welded, k5w)    # close everything
+            st, _ = step(st, allc, True, False, True, True, R, L, welded, k5w)     # RESET
+            st, em2 = step(st, allc, False, True, True, True, R, L, welded, k5w)   # START
+            if em2:
+                masked.append(opened)
+        if kind == "stuck_closed":
+            name, alone = f"stuck_closed:{where[0]}:ch{where[1]}", (where[0],) in masked
+        elif kind == "welded":
+            name, alone = f"welded:relay output {where + 1}", bool(masked)
+        else:
+            name, alone = "welded:K5", bool(masked)
+        rows.append(dict(fault=name, unsafe_demands=len(unsafe), demands=len(subsets),
+                         detected_when_operated_alone=not alone, detected_by_lid_cycle=lid_cycle not in masked,
+                         masked_by_n=len(masked)))
+    return rows
+
+
+def check_all() -> List[dict]:
+    out = []
+    for relay, laser in itertools.product(RELAYS, LASERS):
+        r = reachability(relay, laser)
+        sf = single_faults(relay, laser)
+        r["single_faults"] = len(sf)
+        r["single_fault_unsafe"] = sum(1 for x in sf if x["unsafe_demands"])
+        r["single_fault_undetected"] = [x["fault"] for x in sf if not x["detected_when_operated_alone"]]
+        safe = (r["emission_with_a_contact_open"] == 0 and r["outputs_closed_without_reset"] == 0 and
+                r["single_fault_unsafe"] == 0)
+        r["passes"] = safe and not r["single_fault_undetected"]
+        r["verdict"] = ("PASS" if r["passes"] else
+                        "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)" if safe else "FAIL")
+        out.append(r)
+    return out
+
+
+def report() -> str:
+    lines = ["Bought-parts laser safety chain: each safety relay with each laser interlock (contact-level model)", "",
+             f"{'relay':20s} {'laser':12s} {'states':>6s} {'transitions':>12s} {'open+emit':>9s} {'no-reset':>8s} "
+             f"{'unsafe':>6s}  undetected single faults -> verdict"]
+    for r in check_all():
+        und = ", ".join(r["single_fault_undetected"]) or "none"
+        lines.append(f"{r['relay']:20s} {r['laser']:12s} {r['states']:>6d} {r['transitions']:>12,d} "
+                     f"{r['emission_with_a_contact_open']:>9d} {r['outputs_closed_without_reset']:>8d} "
+                     f"{r['single_fault_unsafe']:>3d}/{r['single_faults']:<2d}  {und} -> {r['verdict']}")
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    print(report())
