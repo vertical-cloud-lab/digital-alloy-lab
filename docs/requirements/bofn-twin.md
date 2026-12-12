@@ -80,6 +80,7 @@ As of 2026-12-12, compiled for [issue 401](https://github.com/vertical-cloud-lab
 - **Batches:** for EIFN and pKGFN, sequential greedy with Monte Carlo pending points vs fantasy models; fix the issue 104 extra dimension. ([issue 343, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/343#issuecomment-7640142755))
 - **On ORC:** batches at q = 2, 4, 8 over ≥ 24 seeds; scaling in MCMC draws (8–256) and DAG depth (2–6); SAASBO pKGFN; an empirical check of the Wilson et al. greedy bound. ([issue 343, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/343#issuecomment-7646637167))
 - ~~**Batch seeds:** step 3 over at least 12 seeds on the hosted runner.~~ ([issue 343, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/343#issuecomment-7640142755)) Superseded by ≥ 24 seeds on ORC, whose results supersede the hosted step-3 numbers ([issue 343, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/343#issuecomment-7646637167)).
+- **One MCMC dimension:** his unverified lead for Xavier: fold the MCMC draws into the Monte Carlo integration, pairing draw i across nodes rather than the outer product; ORC runs default to these index-aligned draws. ([issue 343, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/343#issuecomment-7640141450); [issue 343, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/343#issuecomment-7646637167))
 
 ### Digital twin, simulation and HPC
 

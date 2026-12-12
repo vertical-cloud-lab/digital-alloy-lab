@@ -33,6 +33,7 @@ As of 2026-12-12, compiled for [issue 401](https://github.com/vertical-cloud-lab
 - **Pareto front:** map AM Al alloys across many properties in scope for Pareto optimality. ([issue 50, 2026-04-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/50))
 - **Measure Thermo-Calc quantities:** measure what Thermo-Calc calculates, to check Thermo-Calc, pycalphad and cheaper models against reality. ([issue 262, 2026-11-14](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/262))
 - **Search-space count:** should reflect each element's bounds and the NChooseK constraint. ([issue 92, 2026-06-04](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/92))
+- **Processing dimensions:** define the 24 or more parameters that bound feasible LPBF regions (layer thickness, powder condition, etc.), "not just laser power and scan speed" (Adam Clare's point); PR 20 answers it, still open. ([issue 19, 2026-03-16](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/19))
 
 ### Testing
 
