@@ -1,0 +1,52 @@
+# Log of the pkgfn-final stage (rebuilt final models, refined recommendations).
+== 08:44:23 free -m before:
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1079       14223          40        1055       14903
+pkgfn/pending seed 0: recorded 0.0601, rebuilt grid 0.0601, refined 0.0085 (26 s of NUTS)
+pkgfn/fantasy seed 0: recorded 0.0601, rebuilt grid 0.0601, refined 0.0031 (34 s of NUTS)
+pkgfn/pending seed 1: recorded 0.0601, rebuilt grid 0.0601, refined 0.0006 (31 s of NUTS)
+pkgfn/fantasy seed 1: recorded 0.0601, rebuilt grid 0.0601, refined 0.0088 (34 s of NUTS)
+pkgfn/pending seed 2: recorded 0.0601, rebuilt grid 0.0601, refined 0.0176 (37 s of NUTS)
+pkgfn/fantasy seed 2: recorded 0.1144, rebuilt grid 0.1144, refined 0.0139 (25 s of NUTS)
+pkgfn/pending seed 3: recorded 0.0601, rebuilt grid 0.0601, refined 0.0018 (35 s of NUTS)
+pkgfn/fantasy seed 3: recorded 0.0601, rebuilt grid 0.0601, refined 0.0008 (24 s of NUTS)
+pkgfn/pending seed 4: recorded 0.1144, rebuilt grid 0.1144, refined 0.0033 (32 s of NUTS)
+pkgfn/fantasy seed 4: recorded 0.1144, rebuilt grid 0.1144, refined 0.0163 (34 s of NUTS)
+pkgfn/pending seed 5: recorded 0.0601, rebuilt grid 0.0601, refined 0.0007 (36 s of NUTS)
+pkgfn/fantasy seed 5: recorded 0.1144, rebuilt grid 0.1144, refined 0.0007 (33 s of NUTS)
+pkgfn/pending seed 6: recorded 0.1144, rebuilt grid 0.1144, refined 0.0028 (25 s of NUTS)
+pkgfn/fantasy seed 6: recorded 0.1144, rebuilt grid 0.1144, refined 0.0017 (27 s of NUTS)
+pkgfn/pending seed 7: recorded 0.0601, rebuilt grid 0.0601, refined 0.0018 (32 s of NUTS)
+pkgfn/fantasy seed 7: recorded 0.0601, rebuilt grid 0.0601, refined 0.0008 (36 s of NUTS)
+pkgfn/pending seed 8: recorded 0.1144, rebuilt grid 0.1144, refined 0.0082 (26 s of NUTS)
+pkgfn/fantasy seed 8: recorded 0.1144, rebuilt grid 0.1144, refined 0.0148 (33 s of NUTS)
+pkgfn/pending seed 9: recorded 0.1144, rebuilt grid 0.1144, refined 0.0028 (25 s of NUTS)
+pkgfn/fantasy seed 9: recorded 0.1144, rebuilt grid 0.1144, refined 0.0448 (24 s of NUTS)
+pkgfn/pending seed 10: recorded 0.0601, rebuilt grid 0.0601, refined 0.0007 (34 s of NUTS)
+pkgfn/fantasy seed 10: recorded 0.0601, rebuilt grid 0.0601, refined 0.0005 (36 s of NUTS)
+pkgfn/pending seed 11: recorded 0.0601, rebuilt grid 0.0601, refined 0.0005 (28 s of NUTS)
+pkgfn/fantasy seed 11: recorded 0.0601, rebuilt grid 0.0601, refined 0.0006 (24 s of NUTS)
+	Command being timed: "/tmp/venv/bin/python -m benchmarks.partial_kgfn.mcmc_batch pkgfn-final --seeds 0 1 2 3 4 5 6 7 8 9 10 11"
+	User time (seconds): 1528.98
+	System time (seconds): 75.61
+	Percent of CPU this job got: 200%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:20.75
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 790660
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 36968822
+	Voluntary context switches: 2216
+	Involuntary context switches: 10695
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 304
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 08:57:44 exit 0

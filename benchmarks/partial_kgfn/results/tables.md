@@ -69,15 +69,27 @@ Autograd, determinism and `optimize_acqf` (LogEI, q = 1, 4 restarts, 64 raw samp
 |---|---|---|---|---|---|---|---|---|
 | EIFN | MC pending points | 12 | 1400 | 0.0125 +- 0.0038 | 0.0125 | 7.3 | 33.5 | 163 |
 | EIFN | fantasy models | 12 | 1400 | 0.0086 +- 0.0026 | 0.0086 | 7.8 | 32.5 | 161 |
+| pKGFN | MC pending points | 12 | 845 | 0.0782 +- 0.0074 | 0.1109 | 2.0 | 14.4 | 163 |
+| pKGFN | fantasy models | 12 | 872 | 0.0873 +- 0.0078 | 0.1128 | 7.6 | 15.0 | 225 |
 
 Paired difference per seed (fantasy minus pending) at the common final cost:
 
 - EIFN: mean -0.0040, SE 0.0037, fantasy better in 10 of 12 seeds, tied in 0
+- pKGFN: mean +0.0019, SE 0.0163, fantasy better in 2 of 12 seeds, tied in 7
 
 Wilson et al. check (EIFN, q = 3, 48 batches): greedy / best joint qEI median 0.988, min 0.166, max 1.423; below 1 - 1/e = 0.632 in 5 batches; greedy beat the joint optimizer from random starts in 39 of 48 batches.
 In 3 of the 5 batches below 1 - 1/e, qEI(best joint batch) > q * EI(first greedy point); since qEI(batch) <= sum of the points' EI, the joint batch has a point with higher EI than the first greedy pick, so the greedy step's optimizer missed the maximizer.
 
 Tower-property check (EIFN, first fantasy step, 12 seeds, 128 random x): corr(joint qEI, fantasy EI) median 0.990; mean(joint - fantasy) / EI(x_p) median 1.000; sd(joint - fantasy) / sd(joint) median 0.161.
+
+### pKGFN final recommendation, refined with L-BFGS-B
+
+| method | seeds | final cost | regret, 1024-point grid (as recorded) | regret, refined | rebuilt models reproduce the recorded regret |
+|---|---|---|---|---|---|
+| MC pending points | 12 | 845 | 0.0782 +- 0.0074 | 0.0041 +- 0.0014 | 12 of 12 |
+| fantasy models | 12 | 872 | 0.0873 +- 0.0078 | 0.0089 +- 0.0036 | 12 of 12 |
+
+Paired difference of the refined regret (fantasy minus pending), 12 seeds: mean +0.0048, SE 0.0036, fantasy better in 6, pending better in 6.
 
 ### pKGFN: joint fantasies (MC pending) vs. nested fantasy models
 

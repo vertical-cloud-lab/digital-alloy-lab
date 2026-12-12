@@ -39,7 +39,8 @@ The BoTorch internals behind this note, with line citations at `v0.17.2`, are in
    and they gave the same regret over 12 seeds at the same cost, while MC pending points need no
    `fantasize()`, which SAAS models lack. For pKGFN, fantasize the pending evaluations jointly with
    each candidate, as `qKnowledgeGradient` does with `X_pending`: that gives the same knowledge
-   gradient as nested fantasy models and was 4 to 16 times faster. PKGFN_SUMMARY
+   gradient as nested fantasy models and was 4 to 16 times faster; over ten pKGFN batches it reached
+   the same regret in 28% less wall-clock time.
 6. **Draw every node's QMC normals from one Sobol sequence.** Separate samplers per node, as
    `GaussianProcessNetwork.fantasize(X, samplers)` takes them, correlate the nodes' draws (see the
    caveats).
@@ -165,14 +166,19 @@ Batches have `q = 3`, and the MCMC dimension is carried with (a), aligned draws.
   (nested). Ten batches, 30 node evaluations.
 
 EIFN is scored by the simple regret of the best observed final output. pKGFN is scored at its
-recommended point, since a partial evaluation yields no final output: the maximizer, over 1024 Sobol
-points and the observed inputs, of the network's plug-in posterior mean averaged over
+recommended point, since a partial evaluation yields no final output: the maximizer, over 1024 fixed
+Sobol points and the initial design, of the network's plug-in posterior mean averaged over
 configurations. Wall-clock time counts the NUTS refits and the acquisition, on 2 threads, after the
 shared initial fit.
 
 ![Simple regret against cumulative cost and wall-clock time, EIFN and pKGFN, MC pending points vs. fantasy models](figures/mcmc_batch_regret.png)
 
-STEP3_TABLE
+| family | method | final cost | final regret (mean ± SE, 12 seeds) | acquisition s per batch | NUTS refit s per batch | wall-clock s after the initial fit |
+|---|---|---|---|---|---|---|
+| EIFN | MC pending points | 1400 | 0.0125 ± 0.0038 | 7.3 | 33.5 | 163 |
+| EIFN | fantasy models | 1400 | 0.0086 ± 0.0026 | 7.8 | 32.5 | 161 |
+| pKGFN | MC pending points | 845 | 0.0782 ± 0.0074 (refined: 0.0041 ± 0.0014) | 2.0 | 14.4 | 163 |
+| pKGFN | fantasy models | 872 | 0.0873 ± 0.0078 (refined: 0.0089 ± 0.0036) | 7.6 | 15.0 | 225 |
 
 **EIFN: no difference that holds up.** After four batches the regret is 0.0125 ± 0.0038 with MC
 pending points and 0.0086 ± 0.0026 with fantasy models (mean ± SE over 12 seeds). Fantasy models
@@ -210,7 +216,20 @@ seed against 81 s at 64 fantasies, and 0.5 s against 2.3 s at 8.
 
 ![Knowledge gradient from joint fantasies against nested fantasy models](figures/mcmc_kg_check.png)
 
-PKGFN_RESULTS
+**pKGFN: the same regret, and 28% less wall-clock with joint fantasies.** Over ten batches (30
+node evaluations, final cost 845 and 872 on average, most of them at the cheapest node: 232 and 215
+of 360 picks at node 0), the recommended point's regret falls from 0.280 to 0.078 ± 0.007 with MC
+pending points and 0.087 ± 0.008 with fantasy models. The paired differences change sign from batch
+to batch and stay within 1.5 SE, and the regret averaged over the ten batches is 0.136 for both.
+Because the recommendation comes from that fixed set, the recorded regret moves in steps and cannot
+go below 0.060, the regret of the set's best point (no initial point is within 0.129). So
+`pkgfn-final` rebuilt each run's
+final node models from its recorded evaluations with the run's own NUTS seeds (which reproduces the
+recorded recommendation in all 24 runs) and refined the recommendation with L-BFGS-B: the final
+regret is then 0.0041 ± 0.0014 with MC pending points and 0.0089 ± 0.0036 with fantasy models,
+each method better on 6 of 12 seeds. Joint fantasies took 2.0 s of acquisition per batch against
+7.6 s for nested fantasy models, so the runs took 163 s against 225 s after the initial fit; the
+NUTS refits (14 to 15 s per batch) are the same for both.
 
 ## Using it
 
@@ -287,7 +306,8 @@ function.
 - **pKGFN here is a simplified port**: discrete candidates (16 per node), a 64-point grid for the
   inner maximum, plug-in means through the network for the inner value, and mixture fantasies for
   the knowledge gradient of a fully Bayesian model (BoTorch has no reference implementation, because
-  SAAS models cannot fantasize).
+  SAAS models cannot fantasize). Its recorded recommendation comes from a fixed set of 1024 points,
+  which floors the recorded regret at 0.060; `pkgfn_final.jsonl` has the refined recommendations.
 - **Bugs found along the way and fixed in this PR**: the issue 104 extra dimension (`rsample()`'s
   default sample shape in `partial_kgfn.py`), the double input transform in
   `GaussianProcessNetwork.condition_on_observations`, and the base-sample path of
@@ -301,4 +321,4 @@ function.
 - Wilson, Hutter and Deisenroth (2018), Maximizing acquisition functions for Bayesian optimization, NeurIPS, [arXiv:1805.10196](https://arxiv.org/abs/1805.10196).
 - Eriksson and Jankowiak (2021), High-dimensional Bayesian optimization with sparse axis-aligned subspaces (SAASBO), UAI, [arXiv:2103.00349](https://arxiv.org/abs/2103.00349).
 - Astudillo and Frazier (2021), Bayesian optimization of function networks, NeurIPS, [arXiv:2112.15311](https://arxiv.org/abs/2112.15311).
-- Buathong, Astudillo, Frazier et al. (2024), Bayesian optimization of function networks with partial evaluations, ICML, [arXiv:2311.02146](https://arxiv.org/abs/2311.02146).
+- Buathong et al. (2024), Bayesian optimization of function networks with partial evaluations, ICML, [arXiv:2311.02146](https://arxiv.org/abs/2311.02146).
