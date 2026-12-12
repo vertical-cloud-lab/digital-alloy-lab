@@ -626,8 +626,10 @@ def donor_row():
         "lean_ft1_bought_parts_usd": dict(zip(("low", "exp", "high"), LEAN_BOUGHT)),
         "donor_in_hand_days": dict(zip(("low", "exp", "high"), (round(x) for x in e["in_hand"]))),
         "ft1_earliest_made_parts": LEAN_FIRST_MADE,
-        "shortens_ft1_build": "no: FT-1's schedule is set by made parts and approvals, and its laser chain is already "
-                              "used parts in stock (parts.csv L1, L3, L4, L5b)",
+        "shortens_ft1_build": "no: FT-1's schedule is set by made parts, the laser and approvals. Its scan head, lens "
+                              "and scan card are already used parts on resale listings (parts.csv L3, L4, L5b), and a "
+                              "used 120 V YLR-300-AC (parts.csv L1v2, about $4,300-4,800 delivered) is a far cheaper "
+                              "used laser than a donor machine",
         "laser_power": "1 x 200 W (Mlab 200R)",
         "build_volume": fmt_dims(r),
     }

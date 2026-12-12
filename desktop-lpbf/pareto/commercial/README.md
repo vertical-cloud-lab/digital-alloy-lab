@@ -119,9 +119,11 @@ constants are given as published.
      - Two listings may be stale: the Banja Luka M 100 dental was last updated in May 2026, and the Dutch M 100
        refurbisher's in April 2026. The first question for used sellers asks whether the machine is still for sale.
      - The Dutch M 100 refurbisher includes transport and installation.
-6. **Partial buys don't shorten FT-1.**
-   - FT-1's laser chain is already pulled-machine parts that are in stock, for about $5,000: an ex-EOS YLR-400-SM, a
-     hurrySCAN 25, a LINOS f-theta lens and an RTC4.
+6. **The partial buy that matters is a used laser.**
+   - FT-1's bill of materials already takes its scan head, lens and scan card from resale listings of pulled parts
+     (`fast-track/parts.csv`: a hurrySCAN 25, a LINOS f-theta lens and an RTC4, about $2,300 together).
+   - The plan now assumes IPG's 120 V YLR-300-AC. A used one (from Seoul, about $4,300–4,800 delivered, sold as-is)
+     puts the optimizer's first print at 8.4 weeks, and a new one at 18.5 weeks (`00bcc3e`).
    - A donor machine (the untested Mlab 200R) costs about $60,000 stripped. That is more than lean FT-1's whole
      bought-part list ($28,500 expected), and it arrives after FT-1's first made parts.
    - No used research LPBF frame was found.
@@ -323,16 +325,29 @@ found had sold, and no used MYSINT100 or XM200G was listed. No used research LPB
 
 ## Partial buys
 
-- **The laser chain is already a partial buy.** FT-1's laser, scan head, lens and scan card are pulled from machines
-  and are in stock (`fast-track/parts.csv`):
-  - L1: an ex-EOS IPG YLR-400-SM, $2,400 at OCO Industrial;
-  - L3: a SCANLAB hurrySCAN 25, "removed from a working system";
+- **The laser chain is already bought used, part by part.** FT-1's bill of materials
+  ([`fast-track/parts.csv`](../../fast-track/parts.csv), read Dec 11) takes its scan head, lens and scan card from
+  resale listings of pulled parts:
+  - L3: a SCANLAB hurrySCAN 25, "removed from a working system", about $1,300;
   - L4: a LINOS f-theta lens, f = 254 mm, $540;
   - L5b: an RTC4, $400.
+
+  Its first laser, L1 (an ex-EOS YLR-400-SM, $2,400), was ended by its seller on Dec 6.
+- **The laser is the partial buy that sets FT-1's date.** The plan now assumes IPG's 120 V YLR-300-AC:
+  - used (L1v2, from Seoul, about $4,300–4,800 delivered, sold as-is; the listing couldn't be opened): first print
+    at 8.4 weeks in the optimizer's `00bcc3e` run;
+  - new: 18.5 weeks. IPG publishes no price or lead time for it; the process run estimates $16,000 and 77–105 days
+    (`LO-LAS-01` in the process run's
+    [`options.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-process-20261212/desktop-lpbf/pareto/process/options.csv)).
+
+  CAE's used IPG category also had one offer each for a YLR-200-LP-AC-Y14 (an air-cooled 200 W model; IPG's 200 and
+  300 W air-cooled lasers take 100–240 V), a YLR-300-SM and a YLR-500-WC. No prices were shown, and the offers
+  weren't opened. The controls run already plans circuits for a used YLR-200-AC (`EL-LASER-L1v3`).
 - **A donor machine doesn't help** (`P-DONOR-MLAB200R-US`, dominated). The untested Mlab 200R, with freight, tax and
   80 h of stripping, costs about $60,000 ($56,500–64,500). That is more than lean FT-1's bought parts at listing
   prices ($24,900 / $28,500 / $32,000, `lean/README.md`). It is in hand in about 29 days, after FT-1's earliest made
-  parts land (Jan 4–5). FT-1's schedule is set by made parts and approvals, not by the parts a donor would replace.
+  parts land (Jan 4–5). FT-1's schedule is set by made parts, approvals and the laser, and a used laser costs a
+  small fraction of a donor.
   The ORLAS CREATOR (Germany, price on request) and the sold Realizer SLM 50 (€27,500) would be the same trade.
 - **No used research LPBF frame was found.** This run's web-search allowance ran out before that search, so this is
   not a finding that none exists.
