@@ -68,6 +68,9 @@ CASES = {
     "opt100_xc": dict(res="xcoarse", tbed=200.0, spec=lambda: opt_spec(100.0), src="opt70_xc"),
     "opt130_xc": dict(res="xcoarse", tbed=200.0, spec=lambda: opt_spec(130.0), src="opt70_xc"),
     "opt100_255_xc": dict(res="xcoarse", tbed=255.0, spec=lambda: opt_spec(100.0), src="opt70_xc"),
+    # the OPT nozzle's mesh check (the Pareto pick's numbers above are x-coarse)
+    "opt100_c": dict(res="coarse", tbed=200.0, spec=lambda: opt_spec(100.0), iters=800),
+    "opt100_m": dict(res="medium", tbed=200.0, spec=lambda: opt_spec(100.0), iters=800),
     # Provo: 85.6 kPa absolute (the same 86 L/min in the box, so the same velocities and less dense argon)
     "h200_provo_xc": dict(res="xcoarse", tbed=200.0, src="heat_xcoarse", p0=85600.0),
     # the cross-flow off (5 L/min hold) with the walls the scattered light heats (Q4's two-way box, A 0.45, bare 304)

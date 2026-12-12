@@ -45,7 +45,9 @@ def walls_fn(Tw):
 def main(A, a_ss, eps, iters=2, src="heat_xcoarse", tbed=200.0, h_fan=0.0, duty=1.0):
     """h_fan: the box fan's forced convection outside (box.H_FAN); duty: the share of the planned layer-mean light
     (ftctl's dwell stretches the cycle: box.DWELL_DUTY)."""
-    tag = f"A{A}_a{a_ss}_e{eps}" + (f"_fan{h_fan:g}" if h_fan else "") + (f"_duty{duty:.2f}" if duty != 1.0 else "")
+    res = os.environ.get("CPL_RES", "xcoarse")
+    tag = (f"A{A}_a{a_ss}_e{eps}" + (f"_fan{h_fan:g}" if h_fan else "") + (f"_duty{duty:.2f}" if duty != 1.0 else "")
+           + (f"_{res}" if res != "xcoarse" else ""))      # x-coarse keeps the names of the runner's first runs
     PL = box.P_DEL_LAYER_MEAN * duty
     o = ROOT / src
     g0 = PH.wall_groups(o, fio.latest_time(o))
@@ -58,7 +60,7 @@ def main(A, a_ss, eps, iters=2, src="heat_xcoarse", tbed=200.0, h_fan=0.0, duty=
         bw = box.walls(A, a_ss, eps, gas=gas, fb=fb, P_layer=PL, h_fan=h_fan)
         Tw = bw["T_C"]
         case = ROOT / f"box_{tag}_it{it}"
-        GC.write(os.environ.get("CPL_RES", "xcoarse"), str(case), str(ROOT / prev), tbed=tbed, walls_T=walls_fn(Tw))
+        GC.write(res, str(case), str(ROOT / prev), tbed=tbed, walls_T=walls_fn(Tw))
         for lg in ("log.checkMesh", "log.blockMesh"):
             if (ROOT / src / lg).exists():
                 (case / lg).write_text((ROOT / src / lg).read_text())
