@@ -411,7 +411,14 @@ All figures are low / expected / high:
   | Two-pole 208/240 V | $500 / 2,500 / 5,500 | 7 / 28 / 56 |
   | 400 V three-phase, with a transformer | $12,000 / 20,000 / 35,000 | 42 / 70 / 120 |
 
-  All estimates.
+  All estimates. They bracket the controls run's circuit plans
+  ([`controls/options.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-controls-20261212/desktop-lpbf/pareto/controls/options.csv)):
+  - a new 120 V 20 A circuit: $800 / 2,000 / 4,000, in 14 / 28 / 56 days (EL-CIRC-A);
+  - 1PA-3,5 at 208 V with its Type F receptacle changed to a 6-20R: $300 / 600 / 1,200, in 7 / 14 / 28 days
+    (EL-CIRC-C);
+  - a new two-pole 208 V circuit: $800–1,600 / 2,000–4,000 / 4,000–8,000, in 14 / 28 / 56 days.
+
+  This folder's two-pole row also allows a buck-boost transformer for a machine that wants 230 V.
 - **Installation:**
   - New machine: $0 / 2,500 / 8,000, plus 30–80 BYU hours.
   - Used machine, recommissioning visit by the maker or an independent technician: $5,000 / 10,000 / 18,000, and

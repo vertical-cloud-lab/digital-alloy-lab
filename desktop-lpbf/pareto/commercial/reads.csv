@@ -82,3 +82,9 @@ read_utc,url,final_url,result,found
 2026-12-12T07:55:56Z,https://www.troostwijkauctions.com/en/c/3d-printers,https://www.troostwijkauctions.com/en/c/3d-printers,empty,194 characters: nothing listed or loaded
 2026-12-12T07:56:10Z,https://www.gsaauctions.gov/auctions/auctions-list?searchType=KEYWORD&keyword=3D%20printer,https://www.gsaauctions.gov/auctions/not-found,404,GSA Auctions search URL not found
 2026-12-12T07:56:21Z,https://www.publicsurplus.com/sms/browse/search?posting=y&keyword=laser+sintering,https://www.publicsurplus.com/sms/browse/search?posting=y&keyword=laser+sintering,ok,no results for 'laser sintering'
+2026-12-12T08:38:37Z,https://www.machinio.com/3d-systems/3d-printers,https://www.machinio.com/3d-systems/3d-printers,no brand page,falls back to the general 3D printer category: no 3D Systems metal listing
+2026-12-12T08:38:46Z,https://www.machinio.com/trumpf/3d-printers,https://www.machinio.com/trumpf/3d-printers,ok,"TruPrint 1000 x2 (St-Malo FR, Serbia: both already here) and TruPrint 3000 x2 (Germany, too large)"
+2026-12-12T08:38:55Z,https://www.machinio.com/xact-metal/3d-printers,https://www.machinio.com/xact-metal/3d-printers,no brand page,falls back to the general category: the two South Elgin XM200G listings have ended
+2026-12-12T08:39:05Z,https://www.machinio.com/renishaw/3d-printers,https://www.machinio.com/renishaw/3d-printers,ok,"AM400 x2-3 (Spain 2018, price on request; a US auction lot of a 2017 unit): 250 mm machines, not compact"
+2026-12-12T08:39:14Z,https://www.machinio.com/slm-solutions/3d-printers,https://www.machinio.com/slm-solutions/3d-printers,ok,"SLM 280/500 units (DE, CH, IT, FR; too large); one more SLM125 in Switzerland, price on request; a PSM 100 is a powder sieve"
+2026-12-12T08:39:24Z,https://www.machinio.com/sisma/3d-printers,https://www.machinio.com/sisma/3d-printers,no brand page,falls back to the general category: no used MYSINT100
