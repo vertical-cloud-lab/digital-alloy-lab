@@ -1,5 +1,12 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Update (2026-12-12, PR 381's integration run).** [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md) is
+> now the single summary of issue 343 and links here for detail. The EIFN fantasy method compared
+> below conditions noise-free fantasies with each node's fitted noise. That is now fixed
+> (`mcmc_network.condition_noiseless`, which works around a GPyTorch cache bug), and the method was
+> rerun with local starts at q = 2 and 4 on a GitHub runner, paired with the runs here.
+> [`fixed_fantasy.sh`](fixed_fantasy.sh) is a ready-to-run ORC job for all 48 seeds and q = 8.
+
 This folder holds the compute-heavy part of issue 343's groundwork for PR 381, run on BYU's
 Office of Research Computing (ORC) supercomputer on 2026-12-12. It extends the hosted run's
 note, [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md), which compares the five ways (a)-(e) of
