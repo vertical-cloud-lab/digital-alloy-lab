@@ -108,9 +108,13 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    | Ø25: two 8 mm cubes, 10 mm tall | 8.1 W (FE, this run) | 0.4 h (drifts +35 K) | 0.9 / 1.9 h | 0.5 h |
    | Ø40: five density cubes, 10 mm tall | 14.5 W (configurations FE) | 0.6 h (+41 K) | 1.4 / 2.9 h | 0.8 h |
    | One sub-size E8 bar, 11 mm tall, on the 112 × 51 plate | 43.1 W (FE, this run) | 1.7 h (+13 K) | 2.0 / 3.9 h | 1.7 h |
+   | One sub-size E8 bar on its own 112 × 22 mm plate (the bed run's B1) | 30.4 W (bed run's scaling, estimate) | 1.7 h (+16 K, linear) | 2.8 / 5.6 h | 1.7 h |
    | Three sub-size E8 bars, 112 × 51 plate | 45.5 W (configurations FE) | 4.0 h (+19 K) | 5.6 / 11.2 h | 4.0 h |
 
-   316L: Ø40 2.3 / 4.6 h, three bars 8.9 / 17.9 h, one bar 3.1 / 6.3 h. The 200 W laser builds the three bars in
+   A bar on its own narrow plate takes 40 % longer than the same bar on the wide plate, because the smaller plate
+   sheds less heat. The bed run scales that plate's limit by area and perimeter from the two FE beds; the same
+   scaling gives the Ø25 8.1 W, which this run's FE matches. 316L: Ø40 2.3 / 4.6 h, three bars 8.9 / 17.9 h, one
+   bar 3.1 / 6.3 h (4.5 / 8.9 h on its own plate). The 200 W laser builds the three bars in
    5.7 h with the dwell, about the same as 300 W (5.6 h), because the plate takes the same heat per layer either
    way. **A used 200 W laser is as fast to the first coupons** as a 300 W one. The 300 W buys a wider window
    (124 W against 75 W wide for AlSi10Mg) and 316L at 8.7 cm³/h against 5.6.
@@ -172,7 +176,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 (≈ $2,500): the 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks, if the listing is live) or the 200 W (LO-LAS-03, ≈ $3,000,
 1–2 weeks). Add a coated slide (LO-WIN-01, ≈ $1,500 for two), and set the focus 4 mm off for a 110 µm spot. The
 facility condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA-3,5, no new circuit).
-- **Process rows to use:**
+- **Process rows to use** (`<plate>` is `D25`, `D40`, `T3`, `BAR1` for one bar on the 112 × 51 plate, or `BAR1N` for
+  one bar on its own 112 × 22 mm plate, whose heat limit is the bed run's estimate):
   - `PR-<plate>-R300d110-AL` / `-SS`, defocused, optics as drawn: the recommended set.
   - `R300d110s`, the same with the NIR II slide: AlSi10Mg 14.6 cm³/h, 316L 9.5.
   - `R300`, in focus: the baseline.
@@ -353,7 +358,7 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
 - **Build time:** layer energy, laser-on time and overheads are scaled from the repo's reference scans of each plate.
   - **Ø40 and three bars:** `process_model.BUILDS`.
   - **Ø25 (estimate):** two 8 mm cubes, scaled from the Ø40's contour share.
-  - **One bar:** a third of the three-bar build, on the same plate.
+  - **One bar:** a third of the three-bar build, on the same plate or on its own 112 × 22 mm plate.
 
   The dwell holds the plate's heat at the FE limit. **The absorbed share (30–60 %) is not measured**, and it
   doubles the dwell between its ends.
@@ -362,7 +367,11 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
   - **Ø25:** the plate in its sleeve in the Ø40 well, the laser on the two cube footprints. Its +10 K limit is
     8.6 W on the coarse mesh and 8.1 W on the fine one; the fine value is used.
   - **One bar:** the 112 × 51 plate with only the middle bar heated, 43.2 W and 43.1 W on the two meshes.
-  - **Not computed:** a bar on its own narrow plate.
+  - **A bar on its own narrow plate (`bar1n`, the `PR-BAR1N-*` rows):** not computed by FE. Its limit, 30.4 W (56.0 W
+    with the block 20 K low), is the bed run's scaled estimate for its 112 × 22 mm B1 plate
+    (`sim/thermal/thermal_scaling.py` on `claude/pareto-bed-recoater-20261212`, at `7c369502`). That scaling fits
+    area and perimeter through the Ø40 and three-bar FE and gives the Ø25 8.1 W, the same as this run's FE. The
+    no-dwell drift for this plate is linear in the heat, which understates it past +10 K.
 - **Back reflection:** `process/optics.py`'s cat's-eye model for a specular plate, with η = exp(−(2kr/(D/2))²),
   R = 0.90 and T = 0.95 for the round trip. The 1 µW limit is the repo's line. k for lenses other than the LINOS is
   scaled with the same mirror-to-lens distance, an estimate until their pupil data is read. Diffuse powder returns

@@ -65,7 +65,9 @@ ROUTES = [   # (route id, laser, optic, layer um, transmission key or None = as 
      "YLR-300-AC, 110 um spot by defocus, with the NIR II cover slide (optics 0.913)",
      "LO-LAS-01|LO-COL-01|LO-HEAD-01|LO-LENS-01|LO-CARD-01|LO-WIN-01"),
 ]
-PLATE_IDS = {"d25": "D25", "d40": "D40", "t3": "T3", "bar1": "BAR1"}   # bar1n (a narrow plate) has no FE yet
+PLATE_IDS = {"d25": "D25", "d40": "D40", "t3": "T3", "bar1": "BAR1", "bar1n": "BAR1N"}   # bar1n: scaled Q10 (bed run)
+Q10_SRC_EST = {"bar1n": "the bed run's scaled estimate for its B1 plate (claude/pareto-bed-recoater-20261212, "
+                        "sim/thermal/thermal_scaling.py; ESTIMATE, no FE)"}
 NEAREST = {"d25": D.NEAREST_MM["d25"], "d40": D.NEAREST_MM["d40"], "t3": D.NEAREST_MM["t3"],
            "bar1": D.NEAREST_MM["bar1"], "bar1n": D.NEAREST_MM["bar1"]}
 DEV_HOURS = {"AlSi10Mg": 12.0, "316L": 16.0}    # estimate: single tracks, a density-cube ladder and a check, per alloy
@@ -136,7 +138,7 @@ def process_rows(res, therm):
                          back_reflection_nearest_mm=NEAREST[plate],
                          back_reflection_core_W=float(f"{br_core:.2e}"),
                          back_reflection_margin_mm=r(NEAREST[plate] - br_lim, 1))
-                Qsrc = (therm or {}).get("source", {}).get(plate if plate != "bar1n" else "", "")
+                Qsrc = Q10_SRC_EST.get(plate) or (therm or {}).get("source", {}).get(plate, "")
                 notes = (f"{alloy} {'simulated (Eagar-Tsai calibrated on 15 tracks)' if alloy == 'AlSi10Mg' else 'ESTIMATE (316L properties rounded; A fitted to Kamath 2014)'}; "
                          f"margin rule King <= {res['meta']['rules'][alloy][0]}, Tang <= {res['meta']['rules'][alloy][1]}; "
                          f"optics transmission {c['optics_T']:.3f} ({Tk or 'uncoated cover slide as drawn'}). Build time with the dwell "
@@ -153,7 +155,8 @@ def process_rows(res, therm):
                                                + (" (under the 1 uW line)" if br_core < D.P_CORE_LIMIT else
                                                   " (over the 1 uW line: move the lens axis further off)")),
                                  function_metrics=json.dumps(m, ensure_ascii=False),
-                                 status="simulation" if alloy == "AlSi10Mg" else "estimate",
+                                 status=("simulation" if alloy == "AlSi10Mg" and plate not in Q10_SRC_EST
+                                         else "estimate"),
                                  source_url="desktop-lpbf/pareto/process/out/process_results.json",
                                  read_utc="", notes=notes))
     return rows

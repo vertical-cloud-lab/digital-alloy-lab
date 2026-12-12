@@ -128,10 +128,15 @@ PLATES = {
                  coupons="1 sub-size E8 bar blank", n_bars=1, height_mm=11.0,
                  scan_mm2=8321.0 / P_REF * RATE_REF / 3, overhead_s=(34.3 - 8321.0 / P_REF) / 3, recoat_s=5.6,
                  Q10=45.5, Q10_cool=81.7, note="one of the T3's three blanks on the same plate and block"),
-    "bar1n": dict(label="Single bar on its own narrow plate (about 112 x 20 mm): one 104 x 13 mm blank, 11 mm tall",
+    # The bed run's B1 (claude/pareto-bed-recoater-20261212, sim/thermal/thermal_scaling.py, commit 7c369502): a 112 x 22 mm
+    # plate on a narrowed block. Its Q10 is scaled (area + perimeter through the Ø40 and T3 FE), an ESTIMATE; the same
+    # scaling gives the Ø25 8.1 W, which thermal_pareto.py's FE matches (8.1 W, fine mesh).
+    "bar1n": dict(label="Single bar on its own 112 x 22 mm plate (the bed run's B1): one 104 x 13 mm blank, 11 mm tall",
                   coupons="1 sub-size E8 bar blank", n_bars=1, height_mm=11.0,
                   scan_mm2=8321.0 / P_REF * RATE_REF / 3, overhead_s=(34.3 - 8321.0 / P_REF) / 3, recoat_s=5.6,
-                  Q10=None, Q10_cool=None, note="a narrow plate the bed run may define; Q10 from thermal_pareto.py"),
+                  Q10=30.4, Q10_cool=56.0,
+                  note="the bed run's B1 plate (112 x 22 mm, narrowed T3 block); Q10 30.4 W and 56.0 W with the block "
+                       "20 K low are that run's scaled estimates (thermal_scaling.py), not FE"),
 }
 ABSORBED = (0.30, 0.60)       # share of the laser energy the plate takes (configurations thermal: a range, not measured)
 

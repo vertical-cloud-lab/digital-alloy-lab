@@ -375,6 +375,48 @@
    ]
   },
   {
+   "alloy": "AlSi10Mg",
+   "plate": "bar1n",
+   "set_W_at_powder": 258.3,
+   "laser_W": 297.0,
+   "layers": 367,
+   "E_layer_J": 2776,
+   "no_dwell_layer_s": 16.9,
+   "Q10_W": 30.4,
+   "Q10_cool_W": 56.0,
+   "Q10_fine_W": null,
+   "heat_no_dwell_W_30_60": [
+    49.3,
+    98.5
+   ],
+   "drift_no_dwell_K_30_60": [
+    16.2,
+    32.4
+   ],
+   "dwell_layer_s_30_60": [
+    27.4,
+    54.8
+   ],
+   "build_h_no_dwell": 1.72,
+   "build_h_dwell_30_60": [
+    2.79,
+    5.59
+   ],
+   "build_h_cooler_block_30": 1.72,
+   "box_light_W_no_dwell": 115,
+   "optics_loss_W_no_dwell": 24.6,
+   "heaters_box_W": 56.0,
+   "heaters_argon_W": 47.0,
+   "window_scan_shift_mm_clean_bound": [
+    0.039,
+    0.191
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.148,
+    1.483
+   ]
+  },
+  {
    "alloy": "316L",
    "plate": "d25",
    "set_W_at_powder": 260.9,
@@ -529,6 +571,48 @@
     6.29
    ],
    "build_h_cooler_block_30": 2.36,
+   "box_light_W_no_dwell": 134,
+   "optics_loss_W_no_dwell": 28.7,
+   "heaters_box_W": 56.0,
+   "heaters_argon_W": 47.0,
+   "window_scan_shift_mm_clean_bound": [
+    0.039,
+    0.191
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.148,
+    1.483
+   ]
+  },
+  {
+   "alloy": "316L",
+   "plate": "bar1n",
+   "set_W_at_powder": 260.9,
+   "laser_W": 300.0,
+   "layers": 367,
+   "E_layer_J": 4432,
+   "no_dwell_layer_s": 23.1,
+   "Q10_W": 30.4,
+   "Q10_cool_W": 56.0,
+   "Q10_fine_W": null,
+   "heat_no_dwell_W_30_60": [
+    57.4,
+    114.9
+   ],
+   "drift_no_dwell_K_30_60": [
+    18.9,
+    37.8
+   ],
+   "dwell_layer_s_30_60": [
+    43.7,
+    87.5
+   ],
+   "build_h_no_dwell": 2.36,
+   "build_h_dwell_30_60": [
+    4.46,
+    8.92
+   ],
+   "build_h_cooler_block_30": 2.42,
    "box_light_W_no_dwell": 134,
    "optics_loss_W_no_dwell": 28.7,
    "heaters_box_W": 56.0,

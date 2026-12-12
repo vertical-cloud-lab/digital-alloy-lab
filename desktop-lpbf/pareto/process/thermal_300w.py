@@ -30,8 +30,10 @@ R_VCOAT = 0.0025
 # 52 W into the box; three-bar bed 107.8 W held, 56 W into the box plus 47 W carried out by the argon.
 HEATERS = {"d40": dict(held_W=56.7, box_W=52.0, argon_W=None),
            "t3": dict(held_W=107.8, box_W=56.0, argon_W=47.0)}
-PLATE_OF = {"d25": "d40", "d40": "d40", "t3": "t3", "bar1": "t3"}     # the bed each plate sits in
-STACK_OF = {"d25": "d50.8-box", "d40": "d50.8-box", "t3": "d100-t3", "bar1": "d100-t3"}
+# the bed each plate sits in; bar1n (the bed run's 112 x 22 mm B1 on a narrowed T3 block) borrows the T3's heater
+# figures, an upper bound for its smaller block
+PLATE_OF = {"d25": "d40", "d40": "d40", "t3": "t3", "bar1": "t3", "bar1n": "t3"}
+STACK_OF = {"d25": "d50.8-box", "d40": "d50.8-box", "t3": "d100-t3", "bar1": "d100-t3", "bar1n": "d100-t3"}
 
 
 def main():
@@ -65,7 +67,7 @@ def main():
     for alloy in ("AlSi10Mg", "316L"):
         c = next(c for c in pr["cases"] if c["alloy"] == alloy and c["laser"] == "YLR-300-AC" and c["optic"] == "f254"
                  and c["layer_um"] == 30.0 and abs(c["optics_T"] - Td) < 1e-6)
-        for p in ("d25", "d40", "t3", "bar1"):
+        for p in ("d25", "d40", "t3", "bar1", "bar1n"):
             b = c["builds"][p]
             q = th["q10"].get(p, {})
             bed = PLATE_OF[p]
