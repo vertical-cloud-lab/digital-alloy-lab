@@ -84,11 +84,11 @@ PSU_RIGHT = "EL-PSU-RIGHT"     # the cabinet fits one 20 A circuit by nameplate 
 
 # Safety rows added to every assembled design: the gate's fixes and the gate baseline's items the lean FT-1 lacks
 SAFETY_FIX_IDS = ["SAF-BEAMCATCH", "SAF-WIN-CAM", "SAF-SIGNS", "SAF-O2-STROBE"]
-SAFETY_EXTRA_IDS = ["SAF-SAND", "SAF-BOND", "SAF-BAGOUT", "SAF-RESP", "SAF-FR"]
+SAFETY_EXTRA_IDS = ["SAF-SAND", "SAF-BOND", "SAF-BAGOUT", "SAF-RESP", "SAF-FR", "SAF-EXHAUST-RUN"]
 FIELD_EVAL_ID = "SAF-FIELD-EVAL"
 
 # Where the gate's needs sit in the fast track's order network
-BEFORE_LIGHT = ("LSO", "SOP")
+BEFORE_LIGHT = ("LSO", "LSO_CUSTOM", "SOP")
 BEFORE_POWDER = ("EHS", "DHA", "POWDER_TEST", "PERMIT", "EXHAUST", "ERP", "RESPIRATOR")
 
 

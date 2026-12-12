@@ -39,10 +39,14 @@ def commercial_levels(Level):
             coupon, ctext = "mini_bars", f"E8 bar only tilted ({e8}): smaller bars (commercial run's bars.py)"
         else:
             coupon, ctext = "cubes", "no E8 bar fits (commercial run's bars.py)"
-        w = fm.get("time_to_first_print_weeks_no_holidays") or {}
+        # weeks without the field evaluation (evaluate.py adds the gate's): the commercial run's "lean basis" since
+        # its 07:50 push, "no_holidays" before
+        w = fm.get("time_to_first_print_weeks_lean_basis") or fm.get("time_to_first_print_weeks_no_holidays") or {}
         weeks = (_f(w.get("low"), 10), _f(w.get("exp"), 20), _f(w.get("high"), 40))
         notes = (r.get("safety_notes") or "")
-        class1 = True if "Class 1 per the maker" in notes else None
+        c1 = str(fm.get("class1", ""))
+        class1 = True if (c1.lower().startswith(("yes", "certified", "class 1 certified")) or
+                          ("class1" not in fm and "Class 1 per the maker" in notes)) else None
         o2 = str(fm.get("o2_spec", "not published"))
         o2m = re.search(r"(\d+)\s*ppm", o2)
         rate = 13.65 * min(power / 258.0, 1.0)

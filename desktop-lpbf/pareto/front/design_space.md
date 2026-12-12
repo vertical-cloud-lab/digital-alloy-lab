@@ -8,7 +8,7 @@ constraints) and [`evaluate.py`](evaluate.py) (objectives); [`run_front.py`](run
 **Status of every number.** Each level, line and sub-score carries one of: `quote` (a price or date read from a
 vendor's page, cart or quote), `datasheet` (a maker's published figure), `simulation` (a model run in this repo:
 OpenFOAM, CalculiX, DEM, the process window), or `estimate` (anything else, said so). The source column names the
-file, the row and, where there is one, the URL. `pareto.csv` and `bom/*.csv` carry them per design and per line.
+file, the row and, where there is one, the URL. `pareto.csv.gz` and `bom/*.csv` carry them per design and per line.
 
 ## 1. How a design is built
 
@@ -86,7 +86,7 @@ A design **passes strictly** when nothing is missing and no condition is open. C
 rely on something not yet confirmed: CB 154's own extinguisher or O₂ monitor (EHS must confirm they reach the bench
 and that the monitor's relay can hold K4), no sample pump (the analyzer's flow at +5 mbar must be shown), a laser
 whose interlock input isn't documented (the PRC and 48 V units), and every commercial machine until its maker states
-the enclosure class, interlocks and O₂ monitoring. `safety_pass_if_confirmed` in `pareto.csv` shows the designs that
+the enclosure class, interlocks and O₂ monitoring. `safety_pass_if_confirmed` in `pareto.csv.gz` shows the designs that
 would pass once those come back. **`front.csv` uses the strict gate.**
 
 ### 3.2 Function score: does it print a real part
@@ -171,3 +171,22 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
     near-identical points, a $460 difference counted as the full price range.
   - The front sort is vectorized (92,930 designs).
 
+- **07:50-08:15 UTC: sibling check 2 (the siblings' own levels, gate 1.5, the commercial run's 38 machines).**
+  - Bed-recoater `BR-Z-MTS50`: the Thorlabs MTS50 carries the T3 piston (33.5 N against a 25.6 N load, margin 1.31),
+    so the rule that barred Thorlabs from T3 is gone.
+  - Outsourced-parts: two new `t3_route` levels, `mix_cheap` (the cheapest vendor per piece, $1,631, about 24 days)
+    and `mix_fast` (the fastest, $3,925, about 14 days), with BYU hand-finishing 3.3 h each.
+  - Chamber `CH-03`: a new `frame` level `welded` (welded gantry, 74.7 Hz first mode), costed $451-2,385 with a
+    welder's lead of 7-21 working days.
+  - Process: the new 120 V YLR-300-AC (L1v1) at $12,000 / $16,000 / $23,000 and 55-75 working days (`LO-LAS-01`);
+    150-250 W lasers capped at 9.05 cm³/h (`LO-LAS-03`). Why: the sibling runs priced or simulated each of these.
+  - Commercial: the commercial run's 38 machines replace the two MX levels (`siblings.py`). Weeks come from its
+    `time_to_first_print_weeks_lean_basis`, and Class 1 from its `class1` field. Only the Xact Metal XM200G states
+    Class 1 on its spec sheet, so it is the one bought machine that passes the strict gate; the rest pass only if
+    the maker's Class 1 report is read (the *if confirmed* front).
+  - Gate 1.5 (safety `16588240`): the field evaluation is now 2 / 4 / 12 weeks after assembly (0.5 / 1.5 / 6 if
+    booked during procurement) at $2,500 / $6,000 / $20,000; the BYU laser-safety review of a lab-built Class 1
+    enclosure is its own track (`LSO_CUSTOM`, 1 / 3 / 8 weeks); and the exhaust run to the machine
+    (`SAF-EXHAUST-RUN`, $300-2,000) is in every price.
+  - `pareto.csv` became `pareto.csv.gz` (77 MB as plain text), the evaluation runs on 4 processes (about 4 minutes),
+    and the README's answer is written by `answer.py` from the run, so it can't lag the CSVs.

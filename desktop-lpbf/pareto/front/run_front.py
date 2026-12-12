@@ -4,7 +4,7 @@
     python run_front.py --all-toggles  # also enumerate the toggles (site, handling, cylinder, pump, controls, ...)
 
 Writes, in this folder:
-    pareto.csv       every evaluated design: levels, the four objectives (low / expected / high), sub-scores,
+    pareto.csv.gz    every evaluated design (gzip): levels, the four objectives (low / expected / high), sub-scores,
                      safety (strict and if-confirmed) with reasons, and whether it is dominated
     front.csv        the non-dominated designs that pass the strict safety gate
     front.png        function score against expected weeks, price as color; 3- and 6-week lines, the $35,000 mark
@@ -74,15 +74,24 @@ def objectives(r):
     return np.array([-r["function"], r["weeks"][1], r["price"][1]])
 
 
+def _eval_one(d):
+    r = E.evaluate(d)
+    r["id"] = design_id(d)
+    return r
+
+
 def run(all_toggles=False, extra_fix=None, quiet=False):
     t0 = time.time()
     fix = {} if all_toggles else dict(HELD)
     fix.update(extra_fix or {})
-    res = []
-    for d in S.designs(fix=fix):
-        r = E.evaluate(d)
-        r["id"] = design_id(d)
-        res.append(r)
+    ds = list(S.designs(fix=fix))
+    import multiprocessing as mp
+    n = max(1, min(4, mp.cpu_count()))
+    if n > 1 and len(ds) > 2000:
+        with mp.get_context("fork").Pool(n) as pool:
+            res = pool.map(_eval_one, ds, chunksize=500)
+    else:
+        res = [_eval_one(d) for d in ds]
     if not quiet:
         print(f"{len(res)} designs in {time.time() - t0:.1f} s")
     return res
@@ -129,7 +138,10 @@ def write_pareto(res, path):
             ["weeks_low", "weeks_expected", "weeks_high", "milestone", "price_low_usd", "price_expected_usd", "price_high_usd", "byu_shop_h_expected",
              "byu_labor_h_expected", "under_35k_expected", "within_6_weeks_expected", "within_3_weeks_expected",
              "dominated"])
-    with open(path, "w", newline="") as fh:
+    import gzip
+    opener = (lambda p: gzip.open(p, "wt", newline="", compresslevel=6)) if str(path).endswith(".gz") else \
+        (lambda p: open(p, "w", newline=""))
+    with opener(path) as fh:
         w = csv.writer(fh)
         w.writerow(cols)
         for r in res:
@@ -301,7 +313,7 @@ def plot(res, front, kn, path):
              f"drawn); {len(front)} on the front. Weeks: the fast track's network with the gate's approvals.",
              fontsize=15, color=ink2)
     fig.text(0.07, 0.018, "Price: the lean FT-1's all-in lines with each design's changes; bought machines: the commercial "
-             "run's all-in plus the field evaluation. Sources: pareto.csv, bom/.", fontsize=15, color=ink2)
+             "run's all-in plus the field evaluation. Sources: pareto.csv.gz, bom/.", fontsize=15, color=ink2)
     fig.savefig(path, dpi=100)
     plt.close(fig)
 
@@ -367,7 +379,8 @@ def main():
     front = mark_front(res, "safety")
     front_c = mark_front(res, "safety_if_confirmed")
     kn, dist = knee(front)
-    write_pareto(res, HERE / "pareto.csv")
+    write_pareto(res, HERE / "pareto.csv.gz")      # gzip: 215,000+ rows are ~77 MB as plain text
+    (HERE / "pareto.csv").unlink(missing_ok=True)
     with open(HERE / "front.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["id", "function_score", "weeks_low", "weeks_expected", "weeks_high", "first_print_expected",
@@ -393,7 +406,13 @@ def main():
             old.unlink()
         for r in front:
             bom(r, HERE / "bom")
-    summ = dict(run_utc=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), n=len(res), n_safe=sum(r["safety"] for r in res), n_front=len(front),
+    import subprocess
+    sib = {}
+    for area in ("safety", "controls", "chamber", "process", "outsourced-parts", "bed-recoater", "gas-cfd", "commercial"):
+        ref = f"origin/claude/pareto-{area}-20261212"
+        sha = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", ref], capture_output=True, text=True)
+        sib[area] = sha.stdout.strip() or "not fetched"
+    summ = dict(run_utc=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), siblings_read=sib, n=len(res), n_safe=sum(r["safety"] for r in res), n_front=len(front),
                 n_front_if_confirmed=len(front_c), knee=kn["id"], knee_price=kn["price"], knee_weeks=kn["weeks"],
                 knee_function=kn["function"], knee_shares=kc, sensitivity_candidates=n_cand, held=HELD,
                 weights=E.WEIGHTS, coupon=E.COUPON, labor_rate=E.LABOR_RATE, shop_rate=E.SHOP_RATE,
@@ -408,6 +427,8 @@ def main():
         print(f"  {r['id'][:80]:80s} F={r['function']:.3f} wk={r['weeks'][1]:5.2f} ${r['price'][1]:>9,.0f}")
     import knee as KN
     KN.main()
+    import answer as AN
+    AN.main()
     return res, front, kn
 
 

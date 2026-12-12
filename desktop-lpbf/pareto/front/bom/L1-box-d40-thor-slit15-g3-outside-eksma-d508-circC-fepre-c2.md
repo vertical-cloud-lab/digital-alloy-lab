@@ -1,6 +1,6 @@
 # L1-box-d40-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2
 
-- Function score 0.746; weeks 4.2 / 6.2 / 12.6 (first print 2027-01-19 / 2027-02-03 / 2027-03-18, FT-1 FIRST COUPONS); all-in $44,978 / $57,242 / $73,046
+- Function score 0.746; weeks 4.2 / 6.2 / 13.8 (first print 2027-01-19 / 2027-02-03 / 2027-03-29, FT-1 FIRST COUPONS); all-in $46,605 / $60,646 / $88,095
 - Safety: pass
 
 ## The levels
@@ -40,17 +40,17 @@
 | Shipping not in the listings (allowance) | $371 | $711 | $1,051 | lean_cost.SHIP_EST a vendor order |
 | Sales tax, 7.45 % (Provo) | $2,061 | $2,378 | $2,695 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
-| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at ebe82415: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
-| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $237 | $420 | $877 | desktop-lpbf/pareto/safety/options.csv (merged) |
-| Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR), with tax and shipping | $771 | $1,180 | $1,651 | desktop-lpbf/pareto/safety/options.csv (merged) |
-| Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,000 | $4,000 | $8,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $3,418 | $4,245 | $5,369 | not on labor |
+| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at 418496e3: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
+| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $532 | $574 | $655 | desktop-lpbf/pareto/safety/options.csv (merged) |
+| Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR, SAF-EXHAUST-RUN), with tax and shipping | $1,429 | $2,093 | $3,526 | desktop-lpbf/pareto/safety/options.csv (merged) |
+| Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
+| Contingency, 10 % | $3,563 | $4,552 | $6,734 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
-| Assembly and commissioning labor at $30/h | $7,383 | $10,485 | $13,587 | 11.7-22.8 days x 8 h x 2, 16 h hand work, 14-36 h changes, 32 orders, 20 h for the safety and circuit rows |
+| Assembly and commissioning labor at $30/h | $7,413 | $10,515 | $13,617 | 11.7-22.8 days x 8 h x 2, 16 h hand work, 14-36 h changes, 32 orders, 22 h for the safety and circuit rows |
 
 ## BYU-side work
 
-- Assembly, commissioning, orders and hand work: 246 / 350 / 453 h at $30/h
+- Assembly, commissioning, orders and hand work: 247 / 351 / 454 h at $30/h
 - BYU shop: 0.0 / 0.0 / 0.0 h at $65/h
 
 ## Critical chain (expected durations; the gate's approvals at their expected weeks)
@@ -79,16 +79,13 @@
 
 ## Critical chain (late end)
 
-- window stack and beam tube made: day 11
-- box cut and fitted: day 12.3
-- FT-0 assembled in the box: day 13.6
-- FT-0 purge and heat (O2 log): day 14.9
-- FT-0 -> FT-1 upgrade: day 16.2
-- FT-1 re-commission: day 17.5
-- GATE: field evaluation by an approved agency (IFC 319.3.2): day 42.5
-- FT-0 FIRST TRACKS: day 43.8
-- FT-1 powder layers: dose, spread, pads: day 47.0
-- FT-1 FIRST COUPONS: day 50.3
+- LSO registration and SOP: day 40
+- S1 guide-laser and scanner checks: day 42.6
+- S2 FULL POWER INTO THE DUMP: day 43.9
+- GATE: Class 1 emission measured at full power with the LSO: day 48.9
+- FT-0 FIRST TRACKS: day 50.2
+- FT-1 powder layers: dose, spread, pads: day 53.4
+- FT-1 FIRST COUPONS: day 56.7
 
 ## Function sub-scores
 

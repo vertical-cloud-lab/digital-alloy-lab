@@ -1,8 +1,8 @@
 id,share_of_weight_draws_on_front,share_as_knee
 L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-ophir-d508-circC-fepre-c2,1.000,0.000
-L1-box-d40-thor-slit15-g3-byu_shop-ophir-d508-circC-fepre-c2,1.000,0.009
-L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2,1.000,0.191
-L1-box-d40-thor-slit15-welded-byu_shop-ophir-d508-circC-fepre-c2,1.000,0.800
+L1-box-d40-thor-slit15-g3-byu_shop-ophir-d508-circC-fepre-c2,1.000,0.035
+L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2,1.000,0.437
+L1-box-d40-thor-slit15-welded-byu_shop-ophir-d508-circC-fepre-c2,1.000,0.528
 L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-eksma-d508-circC-fepre-c2,1.000,0.000
 L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c2,1.000,0.000
 L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c2,1.000,0.000
@@ -36,7 +36,4 @@ L1-box-d40_then_t3-mix_cheap-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1,0
 L1-box-d40_then_t3-mix_cheap-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1,0.560,0.000
 L1-box-t3-mix_cheap-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c1,0.550,0.000
 L1-box-t3-mix_cheap-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c1,0.580,0.000
-U-PROXDMP200-US-c1-buy-fepre,0.782,0.000
-U-MLAB200R-US-c1-buy-fepre,0.464,0.000
-U-SLM125HL-DE-ocean-c1-buy-fepre,0.787,0.000
-U-PROXDMP320-US-c1-buy-fepre,0.825,0.000
+N-XM200G-c1-buy-fepre,0.464,0.000

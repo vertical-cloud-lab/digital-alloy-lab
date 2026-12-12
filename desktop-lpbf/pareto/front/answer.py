@@ -1,0 +1,104 @@
+"""Write the README's answer section from the last run (pareto.csv.gz, summary.json), so it never lags the CSVs.
+
+python answer.py   (run_front.py calls it last)   ->  README.md between <!-- BEGIN answer --> and <!-- END answer -->
+Prices are rounded to $500, as in the issue thread; exact figures stay in the CSVs.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+
+import pandas as pd
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+
+def r5(x):
+    return f"${int(round(float(x) / 500.0) * 500):,}"
+
+
+def wk(x):
+    return f"{float(x):.1f}"
+
+
+def main():
+    s = json.loads((HERE / "summary.json").read_text())
+    p = pd.read_csv(HERE / "pareto.csv.gz", dtype={"crew": str}, low_memory=False)
+    safe = p[p.safety_pass.eq("yes")]
+    front = safe[safe.dominated.eq("no")]
+    diy = front[front.family.eq("diy")]
+    bought = front[~front.family.eq("diy")]
+    k = p[p.id.eq(s["knee"])].iloc[0]
+    cheap = front.sort_values(["price_expected_usd", "weeks_expected"]).iloc[0]
+    fast = front.sort_values(["weeks_expected", "price_expected_usd"]).iloc[0]
+    w6 = front[front.weeks_expected <= 6.0]
+    best = front.sort_values(["function_score", "price_expected_usd"], ascending=[False, True]).iloc[0]
+    t3 = diy[diy.bed.isin(["t3", "d40_then_t3"])].sort_values(["weeks_expected", "price_expected_usd"])
+    lean = p[(p.family == "diy") & (p.laser == "L1") & (p.bed == "d40") & (p.piston == "thorlabs") &
+             (p.powder == "slot3_as_drawn") & (p.frame == "g3") & (p.route == "outside") & (p.dump == "eksma") &
+             (p.window == "d100") & (p.crew == "1") & (p.circuits == "C") & (p.field_eval == "prebooked")]
+    strict_fail = p[p.family.eq("diy") & p.safety_pass.eq("no")].laser.value_counts().to_dict()
+    l1v1 = safe[safe.laser.eq("L1v1")].weeks_expected.min()
+    l1v2 = safe[safe.laser.eq("L1v2")].weeks_expected.min()
+    shares = s.get("knee_shares", {})
+    kshare = shares.get(s["knee"], 0.0)
+    others = [f"`{i}` {v:.0%}" for i, v in shares.items() if i != s["knee"]]
+    conf = pd.DataFrame(s.get("front_if_confirmed", []))
+    conf_b = conf[~conf.id.str.match(r"^L1")] if len(conf) else conf
+
+    def lv(row, v):
+        return str(row[v])
+
+    L = [f"Run of {s.get('run_utc', '?')}: {s['n']:,} designs, {s['n_safe']:,} pass the strict safety gate, "
+         f"{s['n_front']} on the front ({len(diy)} assembled, {len(bought)} bought). Siblings read: "
+         + ", ".join(f"{a} `{h}`" for a, h in s.get("siblings_read", {}).items()) + ".", ""]
+    L.append(f"1. **No design that passes the safety gate comes in under $35,000 all-in at expected prices.** The "
+             f"cheapest front point is `{cheap.id}`: {r5(cheap.price_expected_usd)} expected ({r5(cheap.price_low_usd)} "
+             f"low), {wk(cheap.weeks_expected)} weeks.")
+    if len(lean):
+        x = lean.iloc[0]
+        L.append(f"   The lean FT-1 itself, run through the gate (no new circuit, field evaluation booked early), costs "
+                 f"{r5(x.price_expected_usd)} expected ({r5(x.price_low_usd)}-{r5(x.price_high_usd)}) and takes "
+                 f"{wk(x.weeks_expected)} weeks ({wk(x.weeks_low)}-{wk(x.weeks_high)}).")
+    L.append(f"2. **Nothing reaches the 3-week goal, even at the low end** (the best low end is "
+             f"{wk(safe.weeks_low.min())} weeks). **{len(w6)} front design{'s' if len(w6) != 1 else ''} reach the "
+             f"6-week threshold at expected durations**; the fastest is `{fast.id}` at {wk(fast.weeks_expected)} "
+             f"weeks ({r5(fast.price_expected_usd)}).")
+    L.append(f"3. **The knee** is `{s['knee']}`: **{r5(k.price_expected_usd)} expected** ({r5(k.price_low_usd)} low, "
+             f"{r5(k.price_high_usd)} high), **{wk(k.weeks_expected)} weeks** ({wk(k.weeks_low)}-{wk(k.weeks_high)}), "
+             f"function {k.function_score:.2f}. It was the knee in {kshare:.0%} of 1,000 random weightings of the "
+             f"function score" + (f" (the rest: {', '.join(others)})" if others else "") + ". See [`knee.md`](knee.md).")
+    L.append(f"4. **Best function on the front: {best.function_score:.2f}**, `{best.id}`, {r5(best.price_expected_usd)} "
+             f"and {wk(best.weeks_expected)} weeks." + (
+                 f" The fastest sub-size E8 bar design assembled at BYU is `{t3.iloc[0].id}`: function "
+                 f"{t3.iloc[0].function_score:.2f}, {wk(t3.iloc[0].weeks_expected)} weeks, "
+                 f"{r5(t3.iloc[0].price_expected_usd)}. It rests on the unsettled T3 gas shear (0.106-0.142 Pa "
+                 f"against the 0.118 Pa lift threshold)." if len(t3) else ""))
+    L.append("5. **What the safety gate does to time and price.** Before any powder, an approved agency must "
+             "field-evaluate the assembled machine (IFC 2024 §319.3.2). The permit, the dust hazard analysis, the "
+             "exhaust hookup and BYU's laser-safety review run alongside. Strict-gate failures by laser (the fact the "
+             "seller hasn't shown yet): " + ", ".join(f"{a} {n:,}" for a, n in strict_fail.items()) + ".")
+    L.append(f"6. **Circuits:** every assembled front point uses plan "
+             f"{'/'.join(sorted(diy.circuits.unique()))}; plan C needs Facilities to confirm 1PA-3,5 (planned for "
+             f"the atomizer's heat exchanger) and 1PA-12 (planned for the MX120) are free.")
+    L.append(f"7. **A new 120 V YLR-300-AC puts first print at about {wk(l1v1)} weeks**; the used one (L1v2) at "
+             f"{wk(l1v2)} weeks.")
+    if len(bought):
+        L.append("8. **Bought machines on the strict front:** " + "; ".join(
+            f"`{r.id}` (function {r.function_score:.2f}, {wk(r.weeks_expected)} weeks, {r5(r.price_expected_usd)})"
+            for r in bought.itertuples()) + ".")
+    if len(conf_b):
+        L.append("   Pass if the maker's Class 1 report is read (on the *if confirmed* front): " + "; ".join(
+            f"`{r.id}` ({wk(r.w)} weeks, {r5(r.p)})" for r in conf_b.itertuples()) + ".")
+    txt = "\n".join(L)
+    rd = (HERE / "README.md").read_text()
+    a, b = "<!-- BEGIN answer -->", "<!-- END answer -->"
+    if a in rd and b in rd:
+        rd = rd[:rd.index(a) + len(a)] + "\n" + txt + "\n" + rd[rd.index(b):]
+        (HERE / "README.md").write_text(rd)
+    (HERE / "answer.md").write_text("# The answer, generated by answer.py\n\n" + txt + "\n")
+    print(txt)
+
+
+if __name__ == "__main__":
+    main()

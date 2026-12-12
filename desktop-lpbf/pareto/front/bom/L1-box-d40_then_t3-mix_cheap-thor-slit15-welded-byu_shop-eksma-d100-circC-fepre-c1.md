@@ -1,6 +1,6 @@
 # L1-box-d40_then_t3-mix_cheap-thor-slit15-welded-byu_shop-eksma-d100-circC-fepre-c1
 
-- Function score 0.822; weeks 4.7 / 7.6 / 14.5 (first print 2027-01-22 / 2027-02-11 / 2027-04-01, FT-1 FIRST BARS); all-in $50,118 / $66,095 / $86,756
+- Function score 0.822; weeks 4.7 / 7.6 / 16.1 (first print 2027-01-22 / 2027-02-11 / 2027-04-13, FT-1 FIRST BARS); all-in $51,745 / $69,500 / $101,805
 - Safety: pass
 
 ## The levels
@@ -41,17 +41,17 @@
 | Shipping not in the listings (allowance) | $391 | $771 | $1,151 | lean_cost.SHIP_EST a vendor order |
 | Sales tax, 7.45 % (Provo) | $2,310 | $2,814 | $3,318 | on goods |
 | BYU shop time at $65/h | $1,867 | $2,738 | $4,648 | 28.7 / 42.1 / 71.5 h |
-| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at ebe82415: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
-| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $237 | $420 | $877 | desktop-lpbf/pareto/safety/options.csv (merged) |
-| Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR), with tax and shipping | $771 | $1,180 | $1,651 | desktop-lpbf/pareto/safety/options.csv (merged) |
-| Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,000 | $4,000 | $8,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $3,966 | $5,154 | $6,743 | not on labor |
+| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at 418496e3: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
+| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $532 | $574 | $655 | desktop-lpbf/pareto/safety/options.csv (merged) |
+| Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR, SAF-EXHAUST-RUN), with tax and shipping | $1,429 | $2,093 | $3,526 | desktop-lpbf/pareto/safety/options.csv (merged) |
+| Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
+| Contingency, 10 % | $4,112 | $5,461 | $8,108 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
-| Assembly and commissioning labor at $30/h | $6,488 | $9,338 | $12,188 | 20.0-40.0 days x 8 h x 1, 14 h hand work, 14-36 h changes, 32 orders, 20 h for the safety and circuit rows |
+| Assembly and commissioning labor at $30/h | $6,518 | $9,368 | $12,218 | 20.0-40.0 days x 8 h x 1, 14 h hand work, 14-36 h changes, 32 orders, 22 h for the safety and circuit rows |
 
 ## BYU-side work
 
-- Assembly, commissioning, orders and hand work: 216 / 311 / 406 h at $30/h
+- Assembly, commissioning, orders and hand work: 217 / 312 / 407 h at $30/h
 - BYU shop: 28.7 / 42.1 / 71.5 h at $65/h
 
 ## Critical chain (expected durations; the gate's approvals at their expected weeks)
@@ -81,17 +81,15 @@
 
 ## Critical chain (late end)
 
-- FT-0 parts made: day 10
-- FT-0 assembled in the box: day 12.0
-- FT-0 purge and heat (O2 log): day 14.0
-- FT-0 -> FT-1 upgrade: day 16.0
-- FT-1 re-commission: day 18.0
-- GATE: field evaluation by an approved agency (IFC 319.3.2): day 43.0
-- FT-0 FIRST TRACKS: day 45.0
-- FT-1 powder layers: dose, spread, pads: day 50.0
-- FT-1 FIRST COUPONS: day 55.0
-- FT-1T3 bed in, 86 L/min commissioning: day 58.0
-- FT-1 FIRST BARS: day 60.0
+- LSO registration and SOP: day 40
+- S1 guide-laser and scanner checks: day 44.0
+- S2 FULL POWER INTO THE DUMP: day 46.0
+- GATE: Class 1 emission measured at full power with the LSO: day 51.0
+- FT-0 FIRST TRACKS: day 53.0
+- FT-1 powder layers: dose, spread, pads: day 58.0
+- FT-1 FIRST COUPONS: day 63.0
+- FT-1T3 bed in, 86 L/min commissioning: day 66.0
+- FT-1 FIRST BARS: day 68.0
 
 ## Function sub-scores
 
