@@ -244,8 +244,24 @@ def plot(res, front, kn, path):
     fy = np.array([r["function"] for r in front])
     fc = np.array([r["price"][1] for r in front])
     under = fc <= TARGET_PRICE
-    ax.scatter(fx[~under], fy[~under], s=170, c=fc[~under], cmap=cmap, norm=norm, edgecolors="white", linewidths=2,
-               zorder=3, label="Pareto front, over $35,000")
+    bought = np.array([r["design"]["family"] != "diy" for r in front])
+    sel = ~under & ~bought
+    ax.scatter(fx[sel], fy[sel], s=170, c=fc[sel], cmap=cmap, norm=norm, edgecolors="white", linewidths=2,
+               zorder=3, label="front: assembled at BYU (all over $35,000)")
+    if (bought & ~under).any():
+        sel = bought & ~under
+        ax.scatter(fx[sel], fy[sel], s=200, marker="s", c=fc[sel], cmap=cmap, norm=norm, edgecolors="white",
+                   linewidths=2, zorder=3, label="front: bought machine (all over $35,000)")
+        names = {"PROXDMP200": "used ProX DMP 200", "PROXDMP320": "used ProX DMP 320", "MLAB200R": "used Mlab 200R",
+                 "SLM125HL": "used SLM 125 HL", "MX100": "MX100", "MX120": "MX120", "MX100PRO": "MX100 PRO"}
+        groups = {}
+        for r in [r for r in front if r["design"]["family"] != "diy"]:
+            groups.setdefault((round(r["weeks"][1], 1), round(r["function"], 2)), []).append(r)
+        for (gx, gy), rs in groups.items():
+            txt = "\n".join(f"{names.get(r['design']['family'].split('-')[1], r['design']['family'])} "
+                             f"${r['price'][1] / 1000:,.0f}k" for r in sorted(rs, key=lambda r: r["price"][1]))
+            ax.annotate(txt, (gx, gy), xytext=(12, -4 - 9 * (len(rs) - 1)), textcoords="offset points", fontsize=15,
+                        color=ink2, va="center")
     if under.any():
         ax.scatter(fx[under], fy[under], s=230, marker="D", c=fc[under], cmap=cmap, norm=norm, edgecolors=ink,
                    linewidths=2, zorder=4, label="Pareto front, $35,000 or less")
@@ -262,7 +278,7 @@ def plot(res, front, kn, path):
                 color=ink, arrowprops=dict(arrowstyle="-", color=ink2, lw=1.5))
     ax.set_xlabel("Weeks to first print, expected (working weeks from Mon Dec 14, holidays not counted)", color=ink)
     ax.set_ylabel("Function score (0-1)", color=ink)
-    ax.set_title("Desktop LPBF, assemble-only: the Pareto front (safety pass only)", color=ink, loc="left", pad=40)
+    ax.set_title("Desktop LPBF: the Pareto front (strict safety gate pass only)", color=ink, loc="left", pad=40)
     ax.grid(True, color=grid, lw=1)
     ax.set_axisbelow(True)
     for s_ in ax.spines.values():
@@ -272,7 +288,8 @@ def plot(res, front, kn, path):
     ax.set_xlim(0, xmax)
     ax.set_ylim(0, 1.0)
     ax.legend(loc="lower right", fontsize=18, frameon=False)
-    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax)
+    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax,
+                      extend="max" if max(prices) > norm.vmax else "neither")
     cb.set_label("All-in price, expected (USD)", color=ink, labelpad=18)
     cb.ax.axhline(TARGET_PRICE, color=ink, lw=3)
     cb.ax.text(-0.3, TARGET_PRICE, "$35,000 ", va="center", ha="right", fontsize=18, color=ink,
@@ -281,10 +298,10 @@ def plot(res, front, kn, path):
     cb.ax.tick_params(colors=ink2)
     n_safe, n_unsafe = len(safe), len(unsafe)
     fig.text(0.07, 0.045, f"{len(res):,} designs evaluated; {n_safe:,} pass the safety gate ({n_unsafe:,} fail it and are not "
-             f"drawn); {len(front)} on the front. Weeks: the fast track's order network.",
+             f"drawn); {len(front)} on the front. Weeks: the fast track's network with the gate's approvals.",
              fontsize=15, color=ink2)
-    fig.text(0.07, 0.018, "Price: the lean FT-1's all-in lines (lean_cost.py) with each design's changes. Every number's "
-             "status and source: pareto.csv, bom/, design_space.md.", fontsize=15, color=ink2)
+    fig.text(0.07, 0.018, "Price: the lean FT-1's all-in lines with each design's changes; bought machines: the commercial "
+             "run's all-in plus the field evaluation. Sources: pareto.csv, bom/.", fontsize=15, color=ink2)
     fig.savefig(path, dpi=100)
     plt.close(fig)
 

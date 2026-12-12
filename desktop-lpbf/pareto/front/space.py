@@ -89,7 +89,7 @@ LASERS = {
             "second YLR-400-SM-EOS, $3,995 OBO + LTL; no fiber in the photos"),
     "L1g": ("eBay: L1g Vallejo", (1, 3), (2, 6), "water", "208", "no returns", 0,
             "YLR-500-WC, $1,300 OBO + freight; no label, fiber end not shown (lean cut path's last step)"),
-    "L1v1": ("IPG Photonics (new, by quote)", (50, 60), (2, 5), "air", "120V20", "new, warranty", 0,
+    "L1v1": ("IPG Photonics (new, by quote)", (55, 75), (2, 5), "air", "120V20", "new, warranty", 0,
              "new YLR-300-AC on 120 V: price by quote (estimate $15,000-20,000 from IPG's ~$23k 500 W quote of "
              "2026-11-18), 10-12 weeks ARO as IPG quoted the 500 W"),
     "L1v2": ("L1v2 seller, import (PO: over the card limit)", (2, 5), (8, 15), "air", "120V20", "as-is, no returns", 0,
@@ -106,7 +106,7 @@ LASERS = {
     "L1c": ("Laser Resale (SF), L1c (PO)", (1, 3), (2, 5), "air", "208", "video of it running", 0,
             "YLR-500 air-cooled, $14,000"),
 }
-LASER_PRICE_OVERRIDE = {"L1v1": (15000.0, 20000.0)}       # estimate: by quote
+LASER_PRICE_OVERRIDE = {"L1v1": (12000.0, 23000.0)}       # estimate: process run LO-LAS-01 ($12,000/16,000/23,000)
 # Used-laser risk (estimate): the chance the unit isn't usable on arrival, and what that costs. With returns or a
 # guarantee only time is lost; without, the unit's price too. Time: execution-plan.md §4.3, "fails, no backup bought:
 # +2-3 weeks" (2.5 used). Added to the expected value (p x loss) and in full to the high end.
@@ -148,6 +148,8 @@ def laser_levels():
                     spot_um=cfg(lid, "spot_um", 76.2),
                     interlock_documented=lid.startswith("L1") and not lid.startswith("L1p") and lid != "L1v9",
                     time_text=CONFIG.get(lid, {}).get("laser_time_to_working_unit", ""))
+        if 150 <= power <= 250:                  # process run LO-LAS-03: 9.05 cm3/h at 200 W after the optics' 0.87
+            meta["build_rate"] = min(meta["build_rate"], 9.05)
         out.append(Level("laser", lid, f"{lid}: {why.split(':')[0].split(',')[0]}", tuple(remove), tuple(add), meta,
                          st, f"{PARTS_SRC} {lid}; {CFG_SRC} row {lid}", why))
     return out
@@ -254,6 +256,17 @@ def t3_route_levels():
               dict(usd=(0.0, 0.0), arr_wd=None, shop_h=tuple(h), hand_h=1.0), "estimate",
               f"{XOM_SRC} in_house_h_low/expected/high for the T3 pieces (FreeCAD CAM + PR 266 allowances)",
               "fast_track.py's T3 shop task after FT-1's pieces"),
+        Level("t3_route", "mix_cheap", "T3 pieces, cheapest mix of vendors (outsourced-parts run)", (), (),
+              dict(usd=(1631.0, 1773.0), arr_wd=(17, 18), shop_h=(0, 0, 0), hand_h=2.3 + 1.0), "quote",
+              "desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): "
+              "the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, 24 days (17 wd)",
+              "flat pieces MK-26, MK-28a-e, MK-30 at SendCutSend or OSH Cut; machined ones at Xometry economy",
+              origin="outsourced-parts"),
+        Level("t3_route", "mix_fast", "T3 pieces, fastest mix of vendors (outsourced-parts run)", (), (),
+              dict(usd=(3925.0, 4271.0), arr_wd=(10, 12), shop_h=(0, 0, 0), hand_h=2.3 + 1.0), "quote",
+              "desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): "
+              "the 14 T3 pieces at the fastest safe route each: $3,925-4,271, 14-16 days (10-12 wd)",
+              "Xometry expedite where it is selectable", origin="outsourced-parts"),
         Level("t3_route", "na", "no T3 bed", (), (), {}, "na", ""),
     ]
 
@@ -298,6 +311,11 @@ def frame_levels():
                "brings the bolted frame's first mode from 48.7 to 62.0 Hz (head and lens) and 43.1 to 55.4 Hz (full head)",
                f"{CFG_SRC} struct_f1_g4b_Hz, struct_f1_full_head_g4b_Hz; price estimate", gate="S1 optics bench assembled",
                status="estimate")
+    welded = line("FRW", 1, "S1", "Welded g4b gantry (chamber run CH-03): the cost over CH-02's bolted g4b frame",
+                  vendor("welder (chamber run CH-03, estimate)", (7, 21), (0, 1), "chamber run: 10/18/30 days"),
+                  451.0, 2385.0, "a welded frame clears 60 Hz with the full head (74.7 Hz, upper bound)",
+                  "desktop-lpbf/pareto/chamber/options.csv CH-03 minus CH-02 (estimate)", gate="S1 optics bench assembled",
+                  status="estimate")
     return [
         Level("frame", "g3", "gantry as drawn (g3)", (), (),
               dict(f1_Hz=cfg("FT-1-d40", "struct_f1_full_head_Hz"), f1_head_lens_Hz=cfg("FT-1-d40", "struct_f1_bolted_Hz"),
@@ -306,6 +324,12 @@ def frame_levels():
               dict(f1_Hz=cfg("FT-1-d40", "struct_f1_full_head_g4b_Hz"),
                    f1_head_lens_Hz=cfg("FT-1-d40", "struct_f1_g4b_Hz"), hours=(3.0, 6.0)), "simulation",
               f"{CFG_SRC} struct_f1_full_head_g4b_Hz (CalculiX, bolted joints)"),
+        Level("frame", "welded", "welded g4b gantry (chamber run CH-03)", (), (welded,),
+              dict(f1_Hz=74.7, f1_head_lens_Hz=74.7, hours=(4.0, 8.0)), "estimate",
+              "desktop-lpbf/pareto/chamber/options.csv CH-03 (claude/pareto-chamber-20261212 fdffba3d): 74.7 Hz "
+              "(CalculiX, an upper bound), $4,556/6,629/9,922 against CH-02's $4,105/5,479/7,537, 10/18/30 days",
+              "the chamber run: bolted 80/20 joints test at or below the soft end, so g4b's 55.4 Hz may be high",
+              origin="chamber"),
     ]
 
 
@@ -504,8 +528,8 @@ def feasible(d) -> tuple[bool, str]:
         return False, "the Ø40 bed comes first: its own hopper"
     if not t3 and d["powder"] == "t3_hopper":
         return False, "the T3 hopper needs the T3 bed"
-    if t3 and d["piston"] == "thorlabs":
-        return False, "Thorlabs' 44 N stage is checked for the Ø40 rod only (struct.md); the T3 bed keeps the X-VSR20A"
+    # Thorlabs' 44 N stage with the T3 bed: the bed-recoater run checks the worst load at 33.5 N (margin 1.31 against
+    # its 1.25 gate; claude/pareto-bed-recoater-20261212 d1eaba17 BR-Z-MTS50), so the pairing is allowed since 07:55.
     if t3 and d["window"] == "d508":
         return False, "the T3 bed needs the Ø100 window"
     if ch == "cube" and bed != "d40":

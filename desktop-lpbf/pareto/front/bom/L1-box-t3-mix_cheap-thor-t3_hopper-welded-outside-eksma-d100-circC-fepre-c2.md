@@ -1,6 +1,6 @@
-# L1-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2
+# L1-box-t3-mix_cheap-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2
 
-- Function score 0.784; weeks 4.8 / 7.2 / 14.4 (first print 2027-01-22 / 2027-02-09 / 2027-03-31, FT-1 FIRST COUPONS); all-in $54,074 / $68,218 / $85,903
+- Function score 0.829; weeks 5.6 / 7.9 / 14.4 (first print 2027-01-28 / 2027-02-15 / 2027-03-31, FT-1 FIRST COUPONS); all-in $52,420 / $68,173 / $87,467
 - Safety: pass
 
 ## The levels
@@ -9,10 +9,10 @@
 - **laser**: L1: used YLR-400-SM-EOS from OCO's store (the lean FT-1's laser) (quote; desktop-lpbf/fast-track/parts.csv L1; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv row L1)
 - **chamber**: stock 304 NEMA 4X box, argon flow purge (FT-1) (simulation; desktop-lpbf/fast-track/README.md; analysis/out/cfd (purge CFD: 1000 ppm in ~3.1 min, 100 ppm in ~5 min))
 - **bed**: T3 three-bar bed first (Ø40 kept as a hand swap) (simulation; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv row FT-1T3; desktop-lpbf/fast-track/fab/out/xometry-quotes.csv)
-- **t3_route**: T3 pieces at Xometry's lowest tier (quote; desktop-lpbf/fast-track/fab/out/xometry-quotes.csv (MK-06c, MK-24, MK-25, MK-26, MK-27a, MK-27b, MK-27c, MK-27d, MK-28a, MK-28b, MK-28c, MK-28d, MK-28e, MK-30): xometry_ft1_least_usd, arrivals for a Dec 14 order)
-- **piston**: Zaber X-VSR20A (100 N) (quote; desktop-lpbf/fast-track/parts.csv M2; desktop-lpbf/fast-track/lean/README.md 'The X-VSR20A is a line')
+- **t3_route**: T3 pieces, cheapest mix of vendors (outsourced-parts run) (quote; desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, 24 days (17 wd))
+- **piston**: Thorlabs KMTS50E/M bundle, one O-ring (quote; desktop-lpbf/fast-track/lean/README.md 'Piston stage: Thorlabs'; desktop-lpbf/fast-track/analysis/out/fea/struct.md)
 - **powder**: T3 hopper as drawn (1.5 mm slit, pulsed) (simulation; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv FT-1T3 dose_factor_pulsed (PR 355 DEM))
-- **frame**: gantry as drawn (g3) (simulation; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv struct_f1_full_head_Hz (CalculiX, bolted joints))
+- **frame**: welded g4b gantry (chamber run CH-03) (estimate; desktop-lpbf/pareto/chamber/options.csv CH-03 (claude/pareto-chamber-20261212 fdffba3d): 74.7 Hz (CalculiX, an upper bound), $4,556/6,629/9,922 against CH-02's $4,105/5,479/7,537, 10/18/30 days)
 - **route**: all made parts outside (lean variant 1) (quote; desktop-lpbf/fast-track/lean/README.md variant 1; desktop-lpbf/fast-track/lean/out/made-parts.csv)
 - **dump**: EKSMA 1 kW dump (out of stock; lean L9) (quote; desktop-lpbf/fast-track/parts.csv L9)
 - **window**: Ø100 window stack (as drawn) (quote; desktop-lpbf/fast-track/parts.csv L8b)
@@ -30,54 +30,56 @@
 
 | Line | Low | Expected | High | Note |
 |---|---:|---:|---:|---|
-| Bought parts (listing prices) | $27,070 | $31,421 | $35,771 | lines below |
+| Bought parts (listing prices) | $26,502 | $31,872 | $37,242 | lines below |
 | Freight inside listing prices (not taxed) | $354 | $504 | $654 | lasers' and scan head's freight |
-| Made parts (outside vendors) | $6,479 | $6,479 | $6,479 | lean/out/made-parts.csv; T3, Ø25 and cube pieces: fab/out/xometry-quotes.csv lowest tier |
+| Made parts (outside vendors) | $5,327 | $5,398 | $5,469 | lean/out/made-parts.csv; T3, Ø25 and cube pieces: fab/out/xometry-quotes.csv lowest tier |
 | Filament: 1 kg PC, 1 kg PETG | $41 | $49 | $57 | lean/prices.csv |
 | Argon refills and cylinder rental | $1,226 | $2,585 | $3,944 | T3 at 86 L/min: 5 builds at 14.9-15.3 m3 (configurations.csv argon_per_build_m3) + commissioning; 122-257 std m3 (estimate) |
 | AlSi10Mg powder | $140 | $264 | $388 | 1055-1681 g for commissioning and 5 builds |
 | Powder's hazmat freight (not taxed) | $50 | $100 | $150 | estimate |
 | Consumables | $100 | $200 | $300 | estimate |
-| Shipping not in the listings (allowance) | $401 | $786 | $1,171 | lean_cost.SHIP_EST a vendor order |
-| Sales tax, 7.45 % (Provo) | $2,612 | $3,054 | $3,497 | on goods |
+| Shipping not in the listings (allowance) | $411 | $811 | $1,211 | lean_cost.SHIP_EST a vendor order |
+| Sales tax, 7.45 % (Provo) | $2,483 | $3,007 | $3,531 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
 | CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at ebe82415: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $237 | $420 | $877 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR), with tax and shipping | $771 | $1,180 | $1,651 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,000 | $4,000 | $8,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $4,215 | $5,228 | $6,538 | not on labor |
+| Contingency, 10 % | $4,031 | $5,163 | $6,591 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
-| Assembly and commissioning labor at $30/h | $7,709 | $10,648 | $13,587 | 13.0-24.7 days x 8 h x 2, 20 h hand work, 0-0 h changes, 35 orders, 20 h for the safety and circuit rows |
+| Assembly and commissioning labor at $30/h | $8,076 | $11,319 | $14,562 | 13.0-24.7 days x 8 h x 2, 20 h hand work, 12-32 h changes, 36 orders, 20 h for the safety and circuit rows |
 
 ## BYU-side work
 
-- Assembly, commissioning, orders and hand work: 257 / 355 / 453 h at $30/h
+- Assembly, commissioning, orders and hand work: 269 / 377 / 485 h at $30/h
 - BYU shop: 0.0 / 0.0 / 0.0 h at $65/h
 
 ## Critical chain (expected durations; the gate's approvals at their expected weeks)
 
-- stages arrive: day 17.0
-- FT-0 -> FT-1 upgrade: day 18.0
-- FT-1 re-commission: day 19.9
-- GATE: field evaluation by an approved agency (IFC 319.3.2): day 27.4
-- FT-0 FIRST TRACKS: day 28.4
-- FT-1 powder layers: dose, spread, pads: day 31.0
-- FT-1 FIRST COUPONS: day 33.9
+- FT-1T3 pieces made: parts in: day 3.0
+- FT-1T3 pieces made: day 20.5
+- FT-0 -> FT-1 upgrade: day 21.5
+- FT-1 re-commission: day 23.4
+- GATE: field evaluation by an approved agency (IFC 319.3.2): day 30.9
+- FT-0 FIRST TRACKS: day 31.9
+- FT-1 powder layers: dose, spread, pads: day 34.5
+- FT-1 FIRST COUPONS: day 37.4
 
 ## Critical chain (early end, working days from Mon Dec 14)
 
 - FT-1T3 pieces made: parts in: day 2
-- FT-1T3 pieces made: day 15
-- FT-0 -> FT-1 upgrade: day 15.7
-- FT-1 re-commission: day 16.9
-- GATE: field evaluation by an approved agency (IFC 319.3.2): day 19.4
-- FT-0 FIRST TRACKS: day 20.1
-- FT-1 powder layers: dose, spread, pads: day 22.0
-- FT-1 FIRST COUPONS: day 24.0
+- FT-1T3 pieces made: day 19
+- FT-0 -> FT-1 upgrade: day 19.6
+- FT-1 re-commission: day 20.9
+- GATE: field evaluation by an approved agency (IFC 319.3.2): day 23.4
+- FT-0 FIRST TRACKS: day 24.1
+- FT-1 powder layers: dose, spread, pads: day 26.0
+- FT-1 FIRST COUPONS: day 28.0
 
 ## Critical chain (late end)
 
-- stages arrive: day 22
+- FT-1T3 pieces made: parts in: day 4
+- FT-1T3 pieces made: day 22
 - FT-0 -> FT-1 upgrade: day 23.3
 - FT-1 re-commission: day 25.9
 - GATE: field evaluation by an approved agency (IFC 319.3.2): day 50.9
@@ -93,7 +95,7 @@
 - sheet: 1.00 (81.8 % of the bed at >= 2.5 m/s (OpenFOAM); 1 at >= 80 %)
 - fume: 0.66 (93 % of the fume caught at the outlet (OpenFOAM); 0 at 80 %, 1 at 100 %)
 - layer: 0.90 (T3 hopper as drawn (1.5 mm slit, pulsed): 1.96 layers a stroke (PR 355 DEM where simulated))
-- frame: 0.58 (first mode 43.1 Hz with the full head, bolted (CalculiX); 0.5 at 40 Hz, 1 at 60 Hz)
+- frame: 1.00 (first mode 74.7 Hz with the full head, bolted (CalculiX); 0.5 at 40 Hz, 1 at 60 Hz)
 - o2: 0.90 (O2 100-1000 ppm (purge CFD / pump-purge))
 
-Lines with vendor, status and source: [`L1-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2.csv`](L1-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2.csv)
+Lines with vendor, status and source: [`L1-box-t3-mix_cheap-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2.csv`](L1-box-t3-mix_cheap-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2.csv)

@@ -517,8 +517,9 @@ def evaluate(d, detail=False):
     cube_wd = None
     if d["bed"] in ("t3", "d40_then_t3"):
         tr = lv(d, "t3_route").meta
-        if d["t3_route"] == "xometry":
-            made_extra = [m + tr["usd"][0] for m in made_extra]
+        if d["t3_route"] in ("xometry", "mix_cheap", "mix_fast"):
+            u = (tr["usd"][0], (tr["usd"][0] + tr["usd"][1]) / 2, tr["usd"][1])
+            made_extra = [made_extra[i] + u[i] for i in range(3)]
             t3pieces_wd = tr["arr_wd"]
         else:
             shop = [shop[i] + tr["shop_h"][i] for i in range(3)]

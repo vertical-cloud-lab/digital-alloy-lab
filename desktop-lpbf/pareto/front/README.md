@@ -128,7 +128,7 @@ Every level in `space.py` and every price line in `bom/` carries a status (`quot
 
 - **Done:** a full enumeration of the trade-off variables, 92,966 designs at about 1 ms each. The six toggles
   that only add or remove a known line (site safety items, powder handling, cylinder restraint, sample pump, control
-  PC, monitoring) are held at the lean FT-1's choice. With them, the feasible space has 1.49 million designs.
+  PC, monitoring) are held at the lean FT-1's choice. With them free, the feasible space has about 8.9 million assembled designs (1,486,850 before the circuit plan and field evaluation were added, times 6).
 - **Done:** Sobol + NSGA-II (pymoo 0.6.2; population 256, 100 generations, 3 seeds) over all 20 variables. That is
   about 78 million combinations before the constraints. It evaluated 23,323 designs in 29 s and found the same front
   shape ([`nsga/README.md`](nsga/README.md)).
