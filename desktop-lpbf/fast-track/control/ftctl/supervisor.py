@@ -207,6 +207,8 @@ class Supervisor:
                 raise Fault(Code.LASER_FAULT, "laser power supply dropped with the interlock closed", t)
             if not s["WATER_OK"]:
                 raise Fault(Code.COOLING_FAULT, "scan head cooling water flow lost", t)
+            if s["SAFETY_OK"] and not s["SIGN_LIT"]:
+                raise Fault(Code.DOOR_SIGN_DARK, "the lit door sign went dark (SIGN_LIT low, SAFETY_OK high)", t)
             period = 0.2 if self.scanning else 1.0
             if not s["LASER_READY"] or t - self._t_sta >= period:
                 self._t_sta = t
@@ -388,6 +390,9 @@ class Supervisor:
         if not self.snap.get("SAFETY_OK"):
             self.ask("safety_reset", "Close the lid, turn the key on, press SAFETY RESET",
                      lambda: self.snap["SAFETY_OK"], 600.0)
+        if not self.snap.get("SIGN_LIT"):     # #412: never arm with the door sign dark
+            raise Fault(Code.DOOR_SIGN_DARK, "the lit door sign is dark with the chain closed (SIGN_LIT low)",
+                        self.clock.now())
         if not self.snap.get("LASER_PS_ACTIVE"):
             self.ask("laser_start", "Press LASER START", lambda: self.snap["LASER_PS_ACTIVE"], 600.0)
         self.m.laser.configure()

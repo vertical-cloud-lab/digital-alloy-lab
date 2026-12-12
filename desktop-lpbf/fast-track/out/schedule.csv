@@ -1,7 +1,7 @@
 alternative,task,start_low_d,start_high_d,finish_low_d,finish_high_d,basis
 FT-0 single-track bench,used optics chain arrives,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 FT-0 single-track bench,McMaster stock and hardware,0,0,1,2,McMaster: most orders arrive same or next day
-FT-0 single-track bench,safety parts and eyewear,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
+FT-0 single-track bench,safety parts and eyewear,0,0,3,10,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1, LSS10, LSS10N 'Today' / Uline 'ships today' (2026-12-12); the service barrier (parts.csv S9) is over the card limit, so a Workday requisition: estimate (#412)"
 FT-0 single-track bench,O2 analyzers arrive,0,0,4,10,"eBay window Dec 1-7 (Alpha Omega Series 3000, read 2026-11-27); Kele OX-6 lead time not read (estimate)"
 FT-0 single-track bench,argon cylinder and regulator,0,0,2,5,estimate (gas supplier delivery; McMaster regulator next day)
 FT-0 single-track bench,RTC4 card + PC and software,0,0,3,7,"eBay 366737163447 'Estimated between Wed, Dec 2 and Tue, Dec 8' (read 2026-11-27); lab PC with a PCIe slot"
@@ -19,7 +19,7 @@ FT-0 single-track bench,FIRST TRACKS,12.0,33.599999999999994,13.0,35.59999999999
 FT-0 single-track bench,hand-spread single layers and pads,13.0,35.599999999999994,15.0,39.599999999999994,estimate
 FT-1 purge-box LPBF (stages on one PO),used optics chain arrives,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 FT-1 purge-box LPBF (stages on one PO),McMaster stock and hardware,0,0,1,2,McMaster: most orders arrive same or next day
-FT-1 purge-box LPBF (stages on one PO),safety parts and eyewear,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
+FT-1 purge-box LPBF (stages on one PO),safety parts and eyewear,0,0,3,10,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1, LSS10, LSS10N 'Today' / Uline 'ships today' (2026-12-12); the service barrier (parts.csv S9) is over the card limit, so a Workday requisition: estimate (#412)"
 FT-1 purge-box LPBF (stages on one PO),O2 analyzers arrive,0,0,4,10,"eBay window Dec 1-7 (Alpha Omega Series 3000, read 2026-11-27); Kele OX-6 lead time not read (estimate)"
 FT-1 purge-box LPBF (stages on one PO),argon cylinder and regulator,0,0,2,5,estimate (gas supplier delivery; McMaster regulator next day)
 FT-1 purge-box LPBF (stages on one PO),RTC4 card + PC and software,0,0,3,7,"eBay 366737163447 'Estimated between Wed, Dec 2 and Tue, Dec 8' (read 2026-11-27); lab PC with a PCIe slot"
@@ -46,7 +46,7 @@ FT-1 purge-box LPBF (stages on one PO),"T3 bed in, 86 L/min commissioning",22.0,
 FT-1 purge-box LPBF (stages on one PO),FIRST BARS,23.0,59.3,24.0,61.3,"milestone: one build of three E8 blanks, 4.1 h with no dwell (PR 339 §10.2); 4.1-6.2 h with the block 20 K under the plate, 5.5-10.9 h at 200 C (analysis/out/fea/thermal_t3.md)"
 FT-1 purge-box LPBF (stages on PCards),used optics chain arrives,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 FT-1 purge-box LPBF (stages on PCards),McMaster stock and hardware,0,0,1,2,McMaster: most orders arrive same or next day
-FT-1 purge-box LPBF (stages on PCards),safety parts and eyewear,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
+FT-1 purge-box LPBF (stages on PCards),safety parts and eyewear,0,0,3,10,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1, LSS10, LSS10N 'Today' / Uline 'ships today' (2026-12-12); the service barrier (parts.csv S9) is over the card limit, so a Workday requisition: estimate (#412)"
 FT-1 purge-box LPBF (stages on PCards),O2 analyzers arrive,0,0,4,10,"eBay window Dec 1-7 (Alpha Omega Series 3000, read 2026-11-27); Kele OX-6 lead time not read (estimate)"
 FT-1 purge-box LPBF (stages on PCards),argon cylinder and regulator,0,0,2,5,estimate (gas supplier delivery; McMaster regulator next day)
 FT-1 purge-box LPBF (stages on PCards),RTC4 card + PC and software,0,0,3,7,"eBay 366737163447 'Estimated between Wed, Dec 2 and Tue, Dec 8' (read 2026-11-27); lab PC with a PCIe slot"
@@ -73,7 +73,7 @@ FT-1 purge-box LPBF (stages on PCards),"T3 bed in, 86 L/min commissioning",22.0,
 FT-1 purge-box LPBF (stages on PCards),FIRST BARS,23.0,59.3,24.0,61.3,"milestone: one build of three E8 blanks, 4.1 h with no dwell (PR 339 §10.2); 4.1-6.2 h with the block 20 K under the plate, 5.5-10.9 h at 200 C (analysis/out/fea/thermal_t3.md)"
 "FT-1V same, in a stock vacuum chamber",used optics chain arrives,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 "FT-1V same, in a stock vacuum chamber",McMaster stock and hardware,0,0,1,2,McMaster: most orders arrive same or next day
-"FT-1V same, in a stock vacuum chamber",safety parts and eyewear,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
+"FT-1V same, in a stock vacuum chamber",safety parts and eyewear,0,0,3,10,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1, LSS10, LSS10N 'Today' / Uline 'ships today' (2026-12-12); the service barrier (parts.csv S9) is over the card limit, so a Workday requisition: estimate (#412)"
 "FT-1V same, in a stock vacuum chamber",O2 analyzers arrive,0,0,4,10,"eBay window Dec 1-7 (Alpha Omega Series 3000, read 2026-11-27); Kele OX-6 lead time not read (estimate)"
 "FT-1V same, in a stock vacuum chamber",argon cylinder and regulator,0,0,2,5,estimate (gas supplier delivery; McMaster regulator next day)
 "FT-1V same, in a stock vacuum chamber",RTC4 card + PC and software,0,0,3,7,"eBay 366737163447 'Estimated between Wed, Dec 2 and Tue, Dec 8' (read 2026-11-27); lab PC with a PCIe slot"

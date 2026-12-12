@@ -119,20 +119,41 @@ def floor_z():
 
 
 def room():
-    """{name: dict(V, F, color, opacity)}: floor, back wall, the bench's legs and shelf. The bench top is ft_model's."""
+    """{name: dict(V, F, color, opacity)}: floor, back wall, the bench's legs and shelf. The bench top is ft_model's.
+    The back wall comes from cad/ft_safety.py (#412), cut for CB 154's strip doors, with the lit sign and the posted
+    procedures outside them, and the eyewear cabinet, Class D extinguisher, first aid kit, lockout station, eyewash,
+    powder cabinet and spill kit inside. The strips are drawn at opacity 0.35; v3's story3.py draws every room actor
+    opaque, which still reads as a strip door."""
+    import ft_safety as FS
     zb = bench_z()
     zf = floor_z()
     out = {}
     out["Room: floor"] = dict(mesh=_box(-2600, 2200, -2400, 2400, zf - 20, zf), color="#d9dcdf", opacity=1.0)
-    out["Room: back wall"] = dict(mesh=_box(-2600, 2200, 2400, 2420, zf, zf + 2700), color="#eef0f2", opacity=1.0)
     legs = []
     for x in (-830, 570):
         for y in (-330, 400):
             legs.append(_box(x - 25, x + 25, y - 25, y + 25, zf, zb - 40))
     out["Room: bench legs"] = dict(mesh=_merge(legs), color="#6d7378", opacity=1.0)
     out["Room: bench shelf"] = dict(mesh=_box(-860, 600, -330, 400, zf + 140, zf + 160), color="#b7a27a", opacity=1.0)
-    return {k: dict(V=v["mesh"][0], F=v["mesh"][1], color=v["color"], opacity=v["opacity"], pid="", sub="room", group="")
-            for k, v in out.items()}
+    res = {k: dict(V=v["mesh"][0], F=v["mesh"][1], color=v["color"], opacity=v["opacity"], pid="", sub="room", group="")
+           for k, v in out.items()}
+    res.update(FS.meshes(zf, ("room",)))
+    return res
+
+
+def service_barrier():
+    """#412: the ring of laser barrier panels set up around the bench only while the beam path is open (alignment, power
+    checks, head service), with the ANSI NOTICE sign of the temporary laser controlled area on its entry panel; the
+    same {name: dict(V, F, ...)} as room(). cad/ft_safety.py CAMS has cameras for it ('service') and for the strip doors
+    from outside ('door') and inside ('inside')."""
+    import ft_safety as FS
+    return FS.meshes(floor_z(), ("service",))
+
+
+def safety_cams():
+    """{name: (pos, focal point, view angle)} for the safety shots (cad/ft_safety.py CAMS)."""
+    import ft_safety as FS
+    return dict(FS.CAMS)
 
 
 def _merge(ms):

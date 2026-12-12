@@ -654,7 +654,7 @@ COMMON = {
     # procurement (PCard orders go out on day 0)
     "used optics chain arrives": ((3, 8), [], "eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)"),
     "McMaster stock and hardware": ((1, 2), [], "McMaster: most orders arrive same or next day"),
-    "safety parts and eyewear": ((2, 5), [], "Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"),
+    "safety parts and eyewear": ((3, 10), [], "Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1, LSS10, LSS10N 'Today' / Uline 'ships today' (2026-12-12); the service barrier (parts.csv S9) is over the card limit, so a Workday requisition: estimate (#412)"),
     "O2 analyzers arrive": ((4, 10), [], "eBay window Dec 1-7 (Alpha Omega Series 3000, read 2026-11-27); Kele OX-6 lead time not read (estimate)"),
     "argon cylinder and regulator": ((2, 5), [], "estimate (gas supplier delivery; McMaster regulator next day)"),
     "RTC4 card + PC and software": ((3, 7), [], "eBay 366737163447 'Estimated between Wed, Dec 2 and Tue, Dec 8' (read 2026-11-27); lab PC with a PCIe slot"),
