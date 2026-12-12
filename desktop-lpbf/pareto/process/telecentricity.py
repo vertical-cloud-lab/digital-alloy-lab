@@ -240,7 +240,11 @@ def main():
            f"{c['k_288_galvo1']:.3f} to {t['corner, intelliSCAN III 20']['k_288_galvo1']:.3f}, and its 1 uW circle "
            f"from {D.br_r_limit(300.0, 5.0, c['k_288_galvo1']):.1f} to "
            f"{D.br_r_limit(300.0, 5.0, t['corner, intelliSCAN III 20']['k_288_galvo1']):.1f} mm, still past the Ø40's "
-           "near edge, so the plates' offset stays along galvo 2.",
+           "near edge, so the plates' offset stays along galvo 2. All of this takes IPG's 5 mm beam: the listing's "
+           "photos show an EOS 1:1.6 beam expander on the head's input, which makes it 8 mm and moves the 1 uW circle "
+           f"at k {D.K_MIN} from {D.br_r_limit(300.0, 5.0, D.K_MIN):.1f} to {D.br_r_limit(300.0, 8.0, D.K_MIN):.1f} mm, "
+           f"past the Ø40's near edge ({D.br_core_w(D.NEAREST_MM['d40'], 300.0, 8.0, D.K_MIN):.1e} W into the core), "
+           "so the expander comes off.",
            "- First order: a point pupil, no pupil aberration, and the 526's principal plane moved to the 288 by "
            "scaling with f.",
            "- **Measure k on the real head before the first full-power layer.** With the main laser locked out, put a "
