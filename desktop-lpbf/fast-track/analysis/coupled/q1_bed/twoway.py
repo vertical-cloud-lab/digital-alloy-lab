@@ -33,24 +33,35 @@ def cfd_gas():
         dict(Q200=a["Q_W"], Q255=b["Q_W"], h=h, T_ref=T_ref)
 
 
+def cfd_gas_opt(T_ref):
+    """The OPT nozzle (128 x 5 mm slot, 100 L/min): one heated case (out/q3/opt100_xc.json), so its h is taken through
+    the REF fit's reference temperature."""
+    a = json.loads((Q3 / "opt100_xc.json").read_text())["heat"]["plate"]
+    h = a["Q_W"] / (a["area_mm2"] * 1e-6 * (a["T_wall_C"] - T_ref))
+    return C.Gas(h_top=round(h, 3), T_gas_C=round(T_ref, 2), label=f"two-way, OPT 100 L/min: h {h:.2f} W/m2K to {T_ref:.1f} C"), \
+        dict(Q200=a["Q_W"], h=h, T_ref=T_ref)
+
+
 KEYS = ("Tp_rise_K", "Tb_max_C", "growth_total_um", "growth_max_layer_um", "layers_over_3um",
         "plate_bore_closure_max_um", "build_h", "Qgas_mean_W")
 
 
 def main():
     g2, fit = cfd_gas()
+    g3, fit3 = cfd_gas_opt(fit["T_ref"])
     rows = []
     for A in P.ABSORPTIVITY:
         for dwell in (None, 5.0):
             tag = f"A{A:g}_" + ("nodwell" if dwell is None else "dwell5")
             r = dict(case=tag)
-            for lab, kw in (("oneway", {}), ("twoway", dict(gas=g2)), ("box+10K", dict(T_box_C=P.BOX_AIR_C + 10.0))):
+            for lab, kw in (("oneway", {}), ("twoway", dict(gas=g2)), ("twoway_OPT100", dict(gas=g3)),
+                            ("box+10K", dict(T_box_C=P.BOX_AIR_C + 10.0))):
                 s, _ = C.simulate(C.Case(A=A, dwell_band_K=dwell, name=tag, **kw))
                 r[lab] = {k: s.get(k) for k in KEYS}
             rows.append(r)
             print(tag, {k: (r["oneway"][k], r["twoway"][k], r["box+10K"][k]) for k in KEYS[:4]})
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "twoway_column.json").write_text(json.dumps(dict(gas_fit=fit, rows=rows), indent=1))
+    (OUT / "twoway_column.json").write_text(json.dumps(dict(gas_fit=fit, gas_fit_OPT100=fit3, rows=rows), indent=1))
     return rows
 
 

@@ -1,10 +1,10 @@
 """Validation of the coupled chamber model's gas side: the mesh study, the DAL isothermal study, and published LPBF
 chamber measurements and wall-jet laws. Writes out/validation.json.
 
-    python validate.py            # needs the solved cases h200_xc, h200_c, h200_m under $CPL_RUNS (default /tmp/cpl)
+    python validate.py            # needs the solved cases h200_xc, h200_c, h200_m (and h200_f) under $CPL_RUNS (default /tmp/cpl)
 
-1. Mesh convergence of the heated case (bed 200 C, REF nozzle, 86 L/min): xcoarse, coarse, medium (86.5 k, 202 k, 485 k
-   cells), with the Pareto study's GCI (Celik et al. 2008; pareto/gas-cfd/gci.py).
+1. Mesh convergence of the heated case (bed 200 C, REF nozzle, 86 L/min): xcoarse, coarse, medium, fine (86.5 k, 202 k,
+   485 k, 1.17 M cells), with the Pareto study's GCI (Celik et al. 2008; pareto/gas-cfd/gci.py) on the finest three.
 2. The DAL isothermal study on the same meshes (pareto/gas-cfd/out/studies/REF_T3.json: simpleFoam, constant density).
 3. The plate's shear along the flow against plane turbulent wall-jet laws: Wygnanski, Katz & Horev (1992) via Naqavi,
    Tyacke & Tucker (2018, doi:10.1017/jfm.2018.503): tau nu^2/(rho M0^2) = A (x M0/nu^2)^g, A 0.146, g -1.070
@@ -34,7 +34,7 @@ import post_heat as PH  # noqa: E402
 from gci import gci  # noqa: E402
 
 ROOT = pathlib.Path(os.environ.get("CPL_RUNS", "/tmp/cpl"))
-LADDER = (("h200_m", "medium"), ("h200_c", "coarse"), ("h200_xc", "xcoarse"))
+LADDER = (("h200_f", "fine"), ("h200_m", "medium"), ("h200_c", "coarse"), ("h200_xc", "xcoarse"))
 STUDY = REPO / "desktop-lpbf/pareto/gas-cfd/out/studies/REF_T3.json"
 SLOT_EXIT_Y = -32.5       # mm: the REF nozzle's exit plane (gcfd.json layout); the plate spans y -25.5..25.5
 SLOT_W, SLOT_H = 120.0, 4.0
@@ -67,12 +67,18 @@ def plate_metrics(name):
 
 
 def mesh_study():
+    """GCI on the finest three levels there are (fine, medium, coarse once the fine run exists), and on the coarser
+    triplet (medium, coarse, xcoarse) for comparison."""
     rows = {lab: plate_metrics(n) for n, lab in LADDER if (ROOT / n).exists() and (CPL / "out/q3" / f"{n}.json").exists()}
     out = dict(levels=rows)
-    if len(rows) == 3:
-        f, m, c = rows["medium"], rows["coarse"], rows["xcoarse"]
-        out["gci"] = {k: gci(f[k], m[k], c[k], f["cells"], m["cells"], c["cells"]) for k in f if k != "cells"
-                      and isinstance(f[k], (int, float))}
+    order = [lab for _, lab in LADDER if lab in rows]
+    for i, key in ((0, "gci"), (1, "gci_coarser")):
+        trip = order[i:i + 3]
+        if len(trip) == 3:
+            f, m, c = (rows[t] for t in trip)
+            out[key] = {k: gci(f[k], m[k], c[k], f["cells"], m["cells"], c["cells"]) for k in f if k != "cells"
+                        and isinstance(f[k], (int, float))}
+            out[key + "_levels"] = trip
     return out
 
 
@@ -90,7 +96,8 @@ def argon(T):
     return mu, rho, mu / rho
 
 
-def wall_jet(name="h200_m"):
+def wall_jet(name=None):
+    name = name or ("h200_f" if (ROOT / "h200_f" / "floor_geom.npz").exists() and (CPL / "out/q3/h200_f.json").exists() else "h200_m")
     case = ROOT / name
     fr = GC.floor_results(case)
     x, y, A, tau = fr["x"], fr["y"], fr["A"], fr["tau"]
@@ -113,7 +120,8 @@ def wall_jet(name="h200_m"):
                 note="the slot is 2 mm above the bed and x/h <= 21: short of the self-similar wall jet these laws fit")
 
 
-def nist_profile(name="h200_m"):
+def nist_profile(name=None):
+    name = name or ("h200_f" if (CPL / "out/q3/h200_f.json").exists() else "h200_m")
     case = ROOT / name
     tl = fio.latest_time(case)
     C = PH.read_cells(case, tl) * 1e3

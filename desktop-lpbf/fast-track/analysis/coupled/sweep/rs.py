@@ -236,7 +236,7 @@ def plots():
             cs = ax.contourf(X, Y, Z, levels=12, cmap=cmap)
             if m == "win_T_max_C":
                 cl = ax.contour(X, Y, Z, levels=[55.0, 65.0], colors=[WARN, CRIT], linewidths=1.6, linestyles="--")
-                ax.clabel(cl, fmt={55.0: "ftctl warn 55", 65.0: "fault 65"}, fontsize=7)
+                ax.clabel(cl, fmt={55.0: "55 °C", 65.0: "65 °C"}, fontsize=7)
             pts = [r for r in d["rows"] if r["lid_C"] == lid]
             ax.scatter([r["P_W"] for r in pts], [r["soot"] * 100 for r in pts], s=10, c=INK, zorder=3)
             ax.set_title(f"{lab}\n(quadratic fit R² {f['r2']:.3f}, worst miss {f['max_abs_resid']:.2g})", fontsize=8.5, color=INK)
@@ -245,7 +245,8 @@ def plots():
             _style(ax)
             cb = fig.colorbar(cs, ax=ax, shrink=0.9); cb.ax.tick_params(labelsize=7, colors=INK2)
         fig.suptitle("SIMULATED: fused-silica window Ø100×5 over a Ø101.6×1 cover slide, layer-mean scanning beam", fontsize=10, color=INK)
-        _stamp(fig, "window.py: CalculiX CAX8 disks, pocket conduction + radiation, gas under the slide 37 °C (heated CFD), seats on the lid; quadratic response surface over 12 runs a panel")
+        _stamp(fig, "window.py: CalculiX CAX8 disks, pocket conduction + radiation, gas under the slide 37 °C (heated CFD), seats on the lid; quadratic fit over 12 runs a panel. "
+                    "Dashed: 55 / 65 °C on the window's center (ftctl's thresholds, which it reads on the ring)")
         fig.savefig(FIG / "rs_q2_window.png", dpi=150); plt.close(fig); made.append("rs_q2_window.png")
     # Q4 head
     p = OUT / "head.json"
@@ -270,24 +271,33 @@ def plots():
     if p.exists():
         d = json.loads(p.read_text())
         if d["rows"]:
-            fig, axs = plt.subplots(1, 2, figsize=(9.2, 3.6), constrained_layout=True)
+            fig, axs = plt.subplots(1, 3, figsize=(12.5, 3.7), constrained_layout=True)
             for ax, (m, lab, scale) in zip(axs, (("spatter_back_Al", "AlSi10Mg spatter back on the plate and part (%)", 100),
+                                                  ("fume_caught", "fume caught by the collector (%)", 100),
                                                   ("tau_max_plate_Pa", "peak shear on the plate (Pa)", 1))):
                 for fam, col in (("REF", S1), ("OPT", S2)):
                     r = sorted([q for q in d["rows"] if q["nozzle"] == fam], key=lambda q: q["lpm"])
                     if not r:
                         continue
-                    ax.plot([q["lpm"] for q in r], [q[m] * scale for q in r], color=col, lw=2, marker="o", ms=6,
+                    fk = f"{fam}_{m}"
+                    if fk in d["fits"]:            # the fitted quadratic through the three runs
+                        xs = np.linspace(r[0]["lpm"], r[-1]["lpm"], 60)
+                        ax.plot(xs, np.polyval(d["fits"][fk]["coef"], xs) * scale, color=col, lw=2)
+                    ax.plot([q["lpm"] for q in r], [q[m] * scale for q in r], color=col, lw=0, marker="o", ms=7,
                             mec="white", label={"REF": "REF slot 120×4 (as drawn)", "OPT": "OPT slot 128×5 (Pareto pick)"}[fam])
+                    wp = {"REF": 86.0, "OPT": 100.0}[fam]
+                    for q in r:
+                        if q["lpm"] == wp:
+                            ax.plot([wp], [q[m] * scale], marker="*", ms=13, color=col, mec="white", zorder=5)
                 if m == "tau_max_plate_Pa":
-                    ax.axhspan(0.0525, 0.1179, color=WARN, alpha=0.15, lw=0)
-                    ax.text(ax.get_xlim()[0] if False else 62, 0.1179, " 63 µm pick-up band (Shao & Lu 2000)", fontsize=7, color=INK2, va="bottom")
+                    ax.axhspan(0.0525, 0.1179, color=WARN, alpha=0.15, lw=0, label="63 µm AlSi10Mg pick-up band\n(Shao & Lu 2000)")
+                    ax.legend(handles=[ax.get_legend_handles_labels()[0][-1]], fontsize=7, frameon=False, loc="upper left")
                 ax.set_xlabel("argon flow (L/min)", fontsize=8, color=INK2)
                 ax.set_title(lab, fontsize=9, color=INK)
                 _style(ax)
             axs[0].legend(fontsize=7, frameon=False)
-            fig.suptitle("SIMULATED: heated half-chamber CFD, bed 200 °C, buoyantSimpleFoam k-ω SST (xcoarse)", fontsize=10, color=INK)
-            _stamp(fig, "q3_gas/runs.py + the Pareto study's gpost.py spatter tracker (2 alloys x 5 sizes x 1,800 a size)")
+            fig.suptitle("SIMULATED: heated half-chamber CFD, bed 200 °C, buoyantSimpleFoam k-ω SST (xcoarse: 86.5 k REF / 123 k OPT cells)", fontsize=10, color=INK)
+            _stamp(fig, "q3_gas/runs.py + the Pareto study's gpost.py spatter tracker (2 alloys x 5 sizes x 1,800 a size); lines: quadratic through the 3 runs a nozzle; stars: 86 / 100 L/min working points")
             fig.savefig(FIG / "rs_q3_gas.png", dpi=150); plt.close(fig); made.append("rs_q3_gas.png")
     return made
 

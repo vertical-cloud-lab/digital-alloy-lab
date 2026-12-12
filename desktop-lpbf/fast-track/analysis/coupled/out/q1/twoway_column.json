@@ -5,6 +5,11 @@
   "h": 17.21415839062898,
   "T_ref": 27.830066568047386
  },
+ "gas_fit_OPT100": {
+  "Q200": 10.645,
+  "h": 10.824308350655414,
+  "T_ref": 27.830066568047386
+ },
  "rows": [
   {
    "case": "A0.3_nodwell",
@@ -27,6 +32,16 @@
     "plate_bore_closure_max_um": 39.2,
     "build_h": 4.03,
     "Qgas_mean_W": 23.1
+   },
+   "twoway_OPT100": {
+    "Tp_rise_K": 17.47,
+    "Tb_max_C": 200.94,
+    "growth_total_um": 20.7,
+    "growth_max_layer_um": 3.21,
+    "layers_over_3um": 1,
+    "plate_bore_closure_max_um": 46.2,
+    "build_h": 4.03,
+    "Qgas_mean_W": 14.9
    },
    "box+10K": {
     "Tp_rise_K": 15.7,
@@ -61,6 +76,16 @@
     "build_h": 5.75,
     "Qgas_mean_W": 22.3
    },
+   "twoway_OPT100": {
+    "Tp_rise_K": 5.0,
+    "Tb_max_C": 200.53,
+    "growth_total_um": 6.5,
+    "growth_max_layer_um": 3.21,
+    "layers_over_3um": 1,
+    "plate_bore_closure_max_um": 13.2,
+    "build_h": 6.54,
+    "Qgas_mean_W": 14.3
+   },
    "box+10K": {
     "Tp_rise_K": 5.0,
     "Tb_max_C": 200.62,
@@ -93,6 +118,16 @@
     "plate_bore_closure_max_um": 77.2,
     "build_h": 4.03,
     "Qgas_mean_W": 24.4
+   },
+   "twoway_OPT100": {
+    "Tp_rise_K": 32.05,
+    "Tb_max_C": 201.7,
+    "growth_total_um": 38.0,
+    "growth_max_layer_um": 5.37,
+    "layers_over_3um": 5,
+    "plate_bore_closure_max_um": 84.7,
+    "build_h": 4.03,
+    "Qgas_mean_W": 15.8
    },
    "box+10K": {
     "Tp_rise_K": 30.05,
@@ -127,6 +162,16 @@
     "build_h": 8.14,
     "Qgas_mean_W": 22.4
    },
+   "twoway_OPT100": {
+    "Tp_rise_K": 5.0,
+    "Tb_max_C": 200.58,
+    "growth_total_um": 7.0,
+    "growth_max_layer_um": 4.66,
+    "layers_over_3um": 1,
+    "plate_bore_closure_max_um": 13.4,
+    "build_h": 9.21,
+    "Qgas_mean_W": 14.3
+   },
    "box+10K": {
     "Tp_rise_K": 5.0,
     "Tb_max_C": 200.69,
@@ -160,6 +205,16 @@
     "build_h": 4.03,
     "Qgas_mean_W": 27.3
    },
+   "twoway_OPT100": {
+    "Tp_rise_K": 76.49,
+    "Tb_max_C": 232.14,
+    "growth_total_um": 91.4,
+    "growth_max_layer_um": 7.62,
+    "layers_over_3um": 8,
+    "plate_bore_closure_max_um": 117.2,
+    "build_h": 4.03,
+    "Qgas_mean_W": 18.7
+   },
    "box+10K": {
     "Tp_rise_K": 68.89,
     "Tb_max_C": 226.78,
@@ -192,6 +247,16 @@
     "plate_bore_closure_max_um": 13.5,
     "build_h": 10.31,
     "Qgas_mean_W": 22.4
+   },
+   "twoway_OPT100": {
+    "Tp_rise_K": 5.0,
+    "Tb_max_C": 200.59,
+    "growth_total_um": 7.4,
+    "growth_max_layer_um": 5.32,
+    "layers_over_3um": 1,
+    "plate_bore_closure_max_um": 13.6,
+    "build_h": 11.6,
+    "Qgas_mean_W": 14.3
    },
    "box+10K": {
     "Tp_rise_K": 5.0,

@@ -1,0 +1,156 @@
+{
+ "rows": [
+  {
+   "nozzle": "REF",
+   "lpm": 60.0,
+   "spatter_back_Al": 0.11944444444444445,
+   "spatter_back_316L": 0.10155555555555557,
+   "spatter_collector_Al": 0.3671111111111111,
+   "fume_caught": 0.9660714285714286,
+   "sheet_3mm": 1.8279382407466926,
+   "tau_max_plate_Pa": 0.07,
+   "tau_mean_plate_Pa": 0.0333,
+   "h_plate": 14.644
+  },
+  {
+   "nozzle": "REF",
+   "lpm": 86.0,
+   "spatter_back_Al": 0.07566666666666667,
+   "spatter_back_316L": 0.07511111111111111,
+   "spatter_collector_Al": 0.4064444444444444,
+   "fume_caught": 0.9582142857142857,
+   "sheet_3mm": 2.6374670186062756,
+   "tau_max_plate_Pa": 0.1189,
+   "tau_mean_plate_Pa": 0.0566,
+   "h_plate": 18.116
+  },
+  {
+   "nozzle": "REF",
+   "lpm": 110.0,
+   "spatter_back_Al": 0.05,
+   "spatter_back_316L": 0.05633333333333334,
+   "spatter_collector_Al": 0.39922222222222226,
+   "fume_caught": 0.9614285714285714,
+   "sheet_3mm": 3.388927463761167,
+   "tau_max_plate_Pa": 0.1722,
+   "tau_mean_plate_Pa": 0.0825,
+   "h_plate": 21.071
+  },
+  {
+   "nozzle": "OPT",
+   "lpm": 70.0,
+   "spatter_back_Al": 0.11122222222222222,
+   "spatter_back_316L": 0.095,
+   "spatter_collector_Al": 0.4788888888888888,
+   "fume_caught": 0.9778571428571429,
+   "sheet_3mm": 1.8307774813871855,
+   "tau_max_plate_Pa": 0.0456,
+   "tau_mean_plate_Pa": 0.0266,
+   "h_plate": 9.564
+  },
+  {
+   "nozzle": "OPT",
+   "lpm": 100.0,
+   "spatter_back_Al": 0.06411111111111112,
+   "spatter_back_316L": 0.0701111111111111,
+   "spatter_collector_Al": 0.5364444444444445,
+   "fume_caught": 0.9878571428571429,
+   "sheet_3mm": 2.6317339700490163,
+   "tau_max_plate_Pa": 0.0765,
+   "tau_mean_plate_Pa": 0.0434,
+   "h_plate": 11.391
+  },
+  {
+   "nozzle": "OPT",
+   "lpm": 130.0,
+   "spatter_back_Al": 0.04555555555555556,
+   "spatter_back_316L": 0.051333333333333335,
+   "spatter_collector_Al": 0.5544444444444444,
+   "fume_caught": 0.9939285714285714,
+   "sheet_3mm": 3.4100785112957968,
+   "tau_max_plate_Pa": 0.1126,
+   "tau_mean_plate_Pa": 0.0635,
+   "h_plate": 13.054
+  }
+ ],
+ "fits": {
+  "REF_spatter_back_Al": {
+   "coef": [
+    1.2286324786324783e-05,
+    -0.003477564102564104,
+    0.2838675213675216
+   ],
+   "terms": [
+    "x^2",
+    "x",
+    "1"
+   ],
+   "note": "exact quadratic through 3 runs"
+  },
+  "REF_fume_caught": {
+   "coef": [
+    8.72252747252766e-06,
+    -0.0015756868131868503,
+    1.0292115384615403
+   ],
+   "terms": [
+    "x^2",
+    "x",
+    "1"
+   ],
+   "note": "exact quadratic through 3 runs"
+  },
+  "REF_tau_max_plate_Pa": {
+   "coef": [
+    6.801282051282097e-06,
+    0.000887782051282043,
+    -0.007751538461538069
+   ],
+   "terms": [
+    "x^2",
+    "x",
+    "1"
+   ],
+   "note": "exact quadratic through 3 runs"
+  },
+  "OPT_spatter_back_Al": {
+   "coef": [
+    1.5864197530864237e-05,
+    -0.004267283950617301,
+    0.33219753086419884
+   ],
+   "terms": [
+    "x^2",
+    "x",
+    "1"
+   ],
+   "note": "exact quadratic through 3 runs"
+  },
+  "OPT_fume_caught": {
+   "coef": [
+    -2.1825396825397303e-06,
+    0.0007043650793650929,
+    0.9392460317460308
+   ],
+   "terms": [
+    "x^2",
+    "x",
+    "1"
+   ],
+   "note": "exact quadratic through 3 runs"
+  },
+  "OPT_tau_max_plate_Pa": {
+   "coef": [
+    2.8888888888889136e-06,
+    0.0005388888888888848,
+    -0.006277777777777565
+   ],
+   "terms": [
+    "x^2",
+    "x",
+    "1"
+   ],
+   "note": "exact quadratic through 3 runs"
+  }
+ }
+}
