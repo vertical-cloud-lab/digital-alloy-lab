@@ -1,0 +1,225 @@
+{
+ "note": "sums of options.csv rows (tax and shipping included); lead_days_max is the longest single item; other_area rows (beam dumps) are excluded",
+ "as_drawn": {
+  "cost_usd": [
+   7304.47,
+   8363.63,
+   10315.63
+  ],
+  "lead_days_max": [
+   14,
+   28,
+   42
+  ],
+  "longest_lead_option": "SAF-EXHAUST-RUN",
+  "byu_hours": 33.0,
+  "all_pass": true,
+  "options": [
+   "SAF-SW-D4NS",
+   "SAF-RELAY-G9SE",
+   "SAF-INTERLOCK-STATION",
+   "SAF-BIMETAL",
+   "SAF-EYEWEAR",
+   "SAF-O2-ROOM",
+   "SAF-O2-TRACE",
+   "SAF-O2-PCT-EXH",
+   "SAF-AR-REG",
+   "SAF-AR-STAND",
+   "SAF-RELIEF",
+   "SAF-HEPA",
+   "SAF-EXHAUST-RUN",
+   "SAF-CLASSD",
+   "SAF-SAND",
+   "SAF-BOND",
+   "SAF-BAGOUT",
+   "SAF-RESP",
+   "SAF-FR"
+  ]
+ },
+ "baseline_with_fixes": {
+  "cost_usd": [
+   11143.69,
+   16418.85,
+   33903.85
+  ],
+  "lead_days_max": [
+   14,
+   28,
+   84
+  ],
+  "longest_lead_option": "SAF-EXHAUST-RUN",
+  "byu_hours": 47.5,
+  "all_pass": true,
+  "options": [
+   "SAF-SW-D4NS",
+   "SAF-RELAY-G9SE",
+   "SAF-INTERLOCK-STATION",
+   "SAF-BIMETAL",
+   "SAF-BEAMCATCH",
+   "SAF-WIN-CAM",
+   "SAF-EYEWEAR",
+   "SAF-SIGNS",
+   "SAF-O2-ROOM",
+   "SAF-O2-STROBE",
+   "SAF-O2-TRACE",
+   "SAF-O2-PCT-EXH",
+   "SAF-AR-REG",
+   "SAF-AR-STAND",
+   "SAF-RELIEF",
+   "SAF-HEPA",
+   "SAF-EXHAUST-RUN",
+   "SAF-CLASSD",
+   "SAF-SAND",
+   "SAF-BOND",
+   "SAF-BAGOUT",
+   "SAF-RESP",
+   "SAF-FR",
+   "SAF-FIELD-EVAL",
+   "SAF-CIRCUIT-NEW"
+  ]
+ },
+ "parts_only_with_fixes": {
+  "cost_usd": [
+   7543.69,
+   8118.85,
+   8903.85
+  ],
+  "lead_days_max": [
+   12,
+   14,
+   17
+  ],
+  "longest_lead_option": "SAF-WIN-CAM",
+  "byu_hours": 37.5,
+  "all_pass": true,
+  "options": [
+   "SAF-SW-D4NS",
+   "SAF-RELAY-G9SE",
+   "SAF-INTERLOCK-STATION",
+   "SAF-BIMETAL",
+   "SAF-BEAMCATCH",
+   "SAF-WIN-CAM",
+   "SAF-EYEWEAR",
+   "SAF-SIGNS",
+   "SAF-O2-ROOM",
+   "SAF-O2-STROBE",
+   "SAF-O2-TRACE",
+   "SAF-O2-PCT-EXH",
+   "SAF-AR-REG",
+   "SAF-AR-STAND",
+   "SAF-RELIEF",
+   "SAF-HEPA",
+   "SAF-CLASSD",
+   "SAF-SAND",
+   "SAF-BOND",
+   "SAF-BAGOUT",
+   "SAF-RESP",
+   "SAF-FR"
+  ]
+ },
+ "cheapest_passing": {
+  "cost_usd": [
+   9931.79,
+   15132.32,
+   32572.32
+  ],
+  "lead_days_max": [
+   14,
+   28,
+   56
+  ],
+  "longest_lead_option": "SAF-EXHAUST-RUN",
+  "byu_hours": 50.0,
+  "all_pass": true,
+  "options": [
+   "SAF-INTERLOCK-STATION",
+   "SAF-BIMETAL",
+   "SAF-SW-INCH",
+   "SAF-RELAY-DOLD",
+   "SAF-BEAMCATCH",
+   "SAF-WIN-KENTEK",
+   "SAF-EYEWEAR-NYG3",
+   "SAF-SIGNS",
+   "SAF-O2-ROOM",
+   "SAF-O2-STROBE",
+   "SAF-O2-TRACE",
+   "SAF-O2-PCT-SST",
+   "SAF-AR-REG",
+   "SAF-RELIEF",
+   "SAF-HEPA",
+   "SAF-EXHAUST-RUN",
+   "SAF-CYL-RACKS",
+   "SAF-CLASSD",
+   "SAF-SAND",
+   "SAF-BOND",
+   "SAF-BAGOUT",
+   "SAF-RESP",
+   "SAF-FR",
+   "SAF-FIELD-EVAL-PREBOOKED",
+   "SAF-CIRCUIT-NEW"
+  ],
+  "swaps": {
+   "SAF-SW-D4NS": "SAF-SW-INCH",
+   "SAF-RELAY-G9SE": "SAF-RELAY-DOLD",
+   "SAF-WIN-CAM": "SAF-WIN-KENTEK",
+   "SAF-EYEWEAR": "SAF-EYEWEAR-NYG3",
+   "SAF-O2-PCT-EXH": "SAF-O2-PCT-SST",
+   "SAF-AR-STAND": "SAF-CYL-RACKS",
+   "SAF-FIELD-EVAL": "SAF-FIELD-EVAL-PREBOOKED"
+  },
+  "note": "SAF-CYL-RACKS assumes a free place in the atomizer's racks; SAF-WIN-LSI438 has no power rating, so it needs the baffle like the NoIR window"
+ },
+ "fastest_passing": {
+  "cost_usd": [
+   14968.93,
+   20179.46,
+   37482.42
+  ],
+  "lead_days_max": [
+   14,
+   28,
+   56
+  ],
+  "longest_lead_option": "SAF-EXHAUST-RUN",
+  "byu_hours": 50.0,
+  "all_pass": true,
+  "options": [
+   "SAF-INTERLOCK-STATION",
+   "SAF-BIMETAL",
+   "SAF-SW-INCH",
+   "SAF-RELAY-DOLD",
+   "SAF-BEAMCATCH",
+   "SAF-WIN-LS11",
+   "SAF-EYEWEAR-NYG3",
+   "SAF-SIGNS",
+   "SAF-O2-ROOM",
+   "SAF-O2-STROBE",
+   "SAF-O2-TRACE-PUREAIRE",
+   "SAF-O2-PCT-SST",
+   "SAF-AR-REG",
+   "SAF-RELIEF",
+   "SAF-HEPA",
+   "SAF-EXHAUST-RUN",
+   "SAF-CYL-RACKS",
+   "SAF-CLASSD",
+   "SAF-SAND",
+   "SAF-BOND",
+   "SAF-BAGOUT",
+   "SAF-RESP",
+   "SAF-FR",
+   "SAF-FIELD-EVAL-PREBOOKED",
+   "SAF-CIRCUIT-NEW"
+  ],
+  "swaps": {
+   "SAF-SW-D4NS": "SAF-SW-INCH",
+   "SAF-RELAY-G9SE": "SAF-RELAY-DOLD",
+   "SAF-WIN-CAM": "SAF-WIN-LS11",
+   "SAF-EYEWEAR": "SAF-EYEWEAR-NYG3",
+   "SAF-O2-TRACE": "SAF-O2-TRACE-PUREAIRE",
+   "SAF-O2-PCT-EXH": "SAF-O2-PCT-SST",
+   "SAF-AR-STAND": "SAF-CYL-RACKS",
+   "SAF-FIELD-EVAL": "SAF-FIELD-EVAL-PREBOOKED"
+  },
+  "note": "SAF-CYL-RACKS assumes a free place in the atomizer's racks; SAF-WIN-LSI438 has no power rating, so it needs the baffle like the NoIR window"
+ }
+}
