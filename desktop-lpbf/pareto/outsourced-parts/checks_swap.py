@@ -12,7 +12,8 @@ its own axis (holes kept), for the states that carry the Ø40 bed.
 The gusset lanes (g-s1, g-s2, g-ft0, g-ft1) check MK-09g cut from 3/8 in. plate at OSH Cut (oshcut_more.py): the two
 trapezoid gussets over the input stack (y -100.6 and -15) drawn 8.0 thick become 9.525, 0.7625 more on each face.
 `g-near` measures each one's nearest parts, as drawn and cut, centered and grown to one side only
-(-> out/checks/gusset_clearance.json).
+(-> out/checks/gusset_clearance.json). The hold-down lanes (h-ft1, h-ft1v) put MK-15d in as quoted at OSH Cut: bent
+from 0.080 in. sheet at OSH Cut's inside radius on the model's mold lines, for mon_parts' square-cornered 2.0 boxes.
 
 Each lane is ft_checks.py's own state run (interference with OpenCascade's exact booleans, the scanned-beam cone, the
 gas and vacuum lines, the fiber route), the same calls as fast-track/cad/out/checks.json's run r3; the sweeps, door,
@@ -34,6 +35,7 @@ LANES = {"ft0": ("FT-0", "FT-0"), "ft1": ("FT-1", "FT-1"), "d40": ("FT-1", "FT-1
 G_LANES = {"g-s1": ("S1", "S1"), "g-s2": ("S2", "S2"), "g-ft0": ("FT-0", "FT-0"), "g-ft1": ("FT-1", "FT-1")}
 G_Y = (-100.6, -15.0)      # ft_model P["head_gussets_y_g2"]: the two trapezoids (MK-09g); the one at y 22 is MK-09e
 G_T_DRAWN, G_T_NEW = 8.0, 25.4 * 3 / 8
+H_LANES = {"h-ft1": ("FT-1", "FT-1"), "h-ft1v": ("FT-1V", "FT-1V")}   # MK-15d as quoted at OSH Cut (oshcut_more.py)
 
 
 def install(M, log):
@@ -88,14 +90,40 @@ def install_gussets(M, log):
     M.build = build
 
 
+def install_holddown(M, log):
+    """MK-15d as quoted: the bridge bent from 0.080 in. sheet at OSH Cut's inside radius on the model's mold lines
+    (oshcut_more._bridge), with the model's M4 thumbscrew and M3 head kept, in place of mon_parts.ae_hold_down's
+    square-cornered 2.0 mm boxes"""
+    import cadquery as cq
+    sys.path.insert(0, str(HERE))
+    import oshcut_more as OM
+    MOP = M.MOP
+    orig = MOP.ae_hold_down
+
+    def ae_hold_down(y_top):
+        ae = MOP.AE
+        hb = ae["h"] + 1.0
+        y0, y1 = ae["d"] / 2 + 0.5, y_top - 0.5
+        bent = OM._bridge(0.080 * 25.4, OM.R_OSH_5052_080, y0, y1, hb + 2.0, -6.0,
+                          [("tab", y0 + 3.2, 3.4), ("down", 0.0, 4.5)])
+        screw = MOP._zc(2.0, ae["h"], hb + 8.0)
+        m3 = MOP._zc(2.75, 2.0, 4.6, 0.0, y0 + 3.2)
+        shape = MOP._fuse([bent, screw, m3])
+        model = orig(y_top)
+        log.append(dict(state="?", name="MK-15d", y_top=round(y_top, 3), vol_model=round(model.Volume(), 1),
+                        vol_quoted=round(shape.Volume(), 1), outside_model_mm3=round(shape.cut(model).Volume(), 2)))
+        return shape
+    MOP.ae_hold_down = ae_hold_down
+
+
 def lane(name):
-    st, key = (LANES.get(name) or G_LANES[name])
+    st, key = (LANES.get(name) or G_LANES.get(name) or H_LANES[name])
     sys.path.insert(0, str(CAD))
     os.chdir(CAD)
     import ft_model as M
     import ft_checks as C
     log = []
-    (install_gussets if name in G_LANES else install)(M, log)
+    (install_gussets if name in G_LANES else install_holddown if name in H_LANES else install)(M, log)
     OUTC.mkdir(parents=True, exist_ok=True)
     C.OUT = OUTC
     C.PARTIAL = f"checks-{name}.json"
@@ -204,6 +232,23 @@ def merge():
                                          swapped=r.get("swap_log"), runtime_s=r.get("runtime_s"))
         md.append(f"| {key} | {s['n_parts']} | {len(r.get('swap_log') or [])} | {len(s['clashes'])} | "
                   f"{len(s['contacts'])} | {len(s['beam_hits'])} | {len(gc)} |")
+    md += ["", "## MK-15d as quoted at OSH Cut: bent 0.080 in. sheet on the model's mold lines", "",
+           "| state | parts | clashes | designed contacts | beam hits | quoted part outside the model's |",
+           "|---|---|---|---|---|---|"]
+    out["holddown_lanes"] = {}
+    for name, (st, key) in H_LANES.items():
+        p = OUTC / f"checks-{name}.json"
+        if not p.exists():
+            md.append(f"| {key} | not run | | | | |")
+            continue
+        r = json.loads(p.read_text())
+        s = r["states"][key]
+        sw = (r.get("swap_log") or [{}])[0]
+        out["holddown_lanes"][name] = dict(key=key, n_parts=s["n_parts"], clashes=s["clashes"],
+                                           n_contacts=len(s["contacts"]), beam_hits=s["beam_hits"],
+                                           swapped=r.get("swap_log"), runtime_s=r.get("runtime_s"))
+        md.append(f"| {key} | {s['n_parts']} | {len(s['clashes'])} | {len(s['contacts'])} | {len(s['beam_hits'])} | "
+                  f"{sw.get('outside_model_mm3', '?')} mm3 of {sw.get('vol_quoted', '?')} |")
     gn = OUTC / "gusset_clearance.json"
     if gn.exists():
         g = json.loads(gn.read_text())
@@ -229,7 +274,7 @@ def merge():
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
-    if arg in LANES or arg in G_LANES:
+    if arg in LANES or arg in G_LANES or arg in H_LANES:
         lane(arg)
     elif arg == "g-near":
         gusset_near()

@@ -17,6 +17,13 @@ What changes in the assembled machine. Eleven of the 12 simplified pieces leave 
 | FT-0 | 457 | 2 | 0 | 107 | 0 | 0 |
 | FT-1 | 551 | 2 | 0 | 137 | 0 | 0 |
 
+## MK-15d as quoted at OSH Cut: bent 0.080 in. sheet on the model's mold lines
+
+| state | parts | clashes | designed contacts | beam hits | quoted part outside the model's |
+|---|---|---|---|---|---|
+| FT-1 | 551 | 0 | 137 | 0 | 25.71 mm3 of 1539.0 |
+| FT-1V | 573 | 0 | 165 | 0 | 25.71 mm3 of 1539.0 |
+
 Nearest parts to each trapezoid gusset that it doesn't bolt to (`g-near`, exact distances; the same in S1, S2, FT-0 and FT-1). "Cut, one side" keeps the drawn face next to the nearest part where it is and puts all 1.525 mm on the other face, with the M5 edge holes drilled 4.0 mm from the kept face instead of on the plate's mid-plane:
 
 | gusset at y | nearest part | drawn, 8.0 thick | cut, centered | cut, one side | grown toward |

@@ -90,6 +90,8 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    the flange-to-beam angle bracket and 0.86 mm of the head's plug keep-out (1.25 and 1.62 as drawn). Drilling
    the edge holes 4.0 mm from the face toward that part, instead of on the plate's mid-plane, puts all the extra
    1.5 mm on the open side and keeps every drawn gap. Both gussets are then the same part, one mounted flipped.
+   MK-15d as quoted (bent sheet on the model's mold lines, below) gives 0 clashes and 0 beam hits in FT-1 and
+   FT-1V.
 
 ## Fresh quotes
 
@@ -160,7 +162,7 @@ a diamond saw and a drill, as the fab plan already had them.
 | OSH Cut for MK-09g (3/8″ plate) and MK-15d (bent sheet), public API: quote and DFM check; `rows` rewrites the rows from the saved record | [`oshcut_more.py`](oshcut_more.py) | `out/oshcut_options.csv`, [`out/oshcut/oshcut_more.json`](out/oshcut/oshcut_more.json), `out/flat/` |
 | every route | [`options.py`](options.py) | [`options.csv`](options.csv) |
 | best route per piece, the schedule sweep, the bundle rows (run after `options.py`) | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv`, `out/best_bundles.csv`, the `MP-bundle-*` rows of `options.csv` |
-| interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
+| interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`); MK-15d as quoted (`h-*`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
 
 Run them in that order. The quotes themselves were run with
 `desktop-lpbf/analysis/outsourcing/xometry/xometry_quote.py batch <manifest> <batch>` and `leads`.

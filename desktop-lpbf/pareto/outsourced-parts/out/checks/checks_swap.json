@@ -285,6 +285,44 @@
    "runtime_s": 503
   }
  },
+ "holddown_lanes": {
+  "h-ft1": {
+   "key": "FT-1",
+   "n_parts": 551,
+   "clashes": [],
+   "n_contacts": 137,
+   "beam_hits": [],
+   "swapped": [
+    {
+     "state": "?",
+     "name": "MK-15d",
+     "y_top": 25.6,
+     "vol_model": 1580.7,
+     "vol_quoted": 1539.0,
+     "outside_model_mm3": 25.71
+    }
+   ],
+   "runtime_s": 436
+  },
+  "h-ft1v": {
+   "key": "FT-1V",
+   "n_parts": 573,
+   "clashes": [],
+   "n_contacts": 165,
+   "beam_hits": [],
+   "swapped": [
+    {
+     "state": "?",
+     "name": "MK-15d",
+     "y_top": 25.6,
+     "vol_model": 1580.7,
+     "vol_quoted": 1539.0,
+     "outside_model_mm3": 25.71
+    }
+   ],
+   "runtime_s": 680
+  }
+ },
  "gusset_clearance": {
   "note": "the nearest parts to each MK-09g trapezoid, as drawn (8.0) and as cut (9.525): exact distances (OpenCascade's BRepExtrema through cadquery's Shape.distance) to every other part whose box comes within `reach` mm",
   "t_drawn": 8.0,
