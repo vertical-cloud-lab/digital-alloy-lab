@@ -458,6 +458,12 @@ CASES = {
     "conv_lasertr_t3_1.0": lambda: laser_transient_case("t3", scale=1.0, runs=NODWELL[1:]),
     "conv_laser_d40_1.0": lambda: laser_sweep_case("d40", scale=1.0, powers=(14.0, 34.6, 69.3)),
     "conv_laser_t3_1.0": lambda: laser_sweep_case("t3", scale=1.0, powers=(46.0, 62.6, 125.2)),
+    # convergence of the extra cases (2026-12-11, late): the cooler-block sweeps on the powers that bracket +10 K, the Ø25
+    # set point one level finer, and the Ø25 warm-up at half the time step
+    "conv_lever_d40_0.8": lambda: laser_sweep_case("d40", scale=0.8, lever=True, main=False, powers=(20.0, 27.5)),
+    "conv_lever_t3_0.8": lambda: laser_sweep_case("t3", scale=0.8, lever=True, main=False, powers=(75.0, 90.0)),
+    "conv_steady_d25_0.8": lambda: steady_case("d25", scale=0.8, gases=(True,), airs=("fan",)),
+    "conv_warmup_d25_dt1": lambda: warmup_case("d25", scale=1.3, t_end=1200.0, dt=1.0),
     # cross-check of the two CAD models (run with CFG_THERMAL_MODEL=959dc7f6): the set point at mesh scale 1.0
     "xcheck_d40": lambda: steady_case("d40", gases=(True,), airs=("fan",)),
     "xcheck_t3": lambda: steady_case("t3", gases=(True, False), airs=("fan",)),

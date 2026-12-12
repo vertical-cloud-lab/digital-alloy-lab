@@ -1,0 +1,203 @@
+{
+ "batch": "9f-expedite-probe-mk09e",
+ "started_utc": "2026-12-11T19:04:48Z",
+ "parts": {
+  "MK-09e.step": {
+   "part": "MK-09e.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$164.62 | $239.20 | Save 31% | Arrives by Wed, Dec 30 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "set": [
+    "threads: 4",
+    "notes"
+   ],
+   "end": "$164.62 | $239.20 | Save 31% | Arrives by Wed, Dec 30 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 42
+  }
+ },
+ "quote": "Q58-2541-8474",
+ "upload_s": 37,
+ "drawings": {
+  "MK-09e.step": "paired by name (13 s after upload)"
+ },
+ "drawings_s": 50,
+ "configured_s": 92,
+ "qty1": {
+  "MK-09e.step": {
+   "part": "MK-09e.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "100.00 mm × 55.00 mm × 7.94 mm, 21139.80 mm³ ｜ 3.937 in × 2.165 in × 0.313 in, 1.290 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "4",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 30",
+     "each": 164.62,
+     "total": 164.62,
+     "list": 239.2
+    },
+    "Standard": {
+     "arrives": "Dec 21",
+     "each": 195.51,
+     "total": 195.51,
+     "list": 339.45
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 298.31,
+     "total": 298.31,
+     "list": 497.19
+    }
+   },
+   "qty": 1
+  }
+ },
+ "qty1_text": "Dashboard / Quotes / Q58-2541-8474\nQ58-2541-8474\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n1 Part Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-09e.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 100.00 mm × 55.00 mm × 7.94 mm, 21139.80 mm³ ｜ 3.937 in × 2.165 in × 0.313 in, 1.290 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 4\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Per attached drawing MK-09e: 4 x M5 tapped in the edges (one full triangle now; the two over the input stack are MK-09g). Material 6061-T651. Elsewhere ISO 2768-m; as machined Ra 3.2 um unless stated.\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Dec 30\n$164.62 ea.\n$164.62\n$239.20 (Save $74.58)\nStandard\nArrives by Dec 21\n$195.51 ea.\n$195.51\n$339.45 (Save $143.94)\nFastest\nArrives by Dec 18\n$298.31 ea.\n$298.31\n$497.19 (Save $198.88)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder within the next 9 hours, 52 minutes (11:59PM ET) to arrive by Dec 30.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nTariffs\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "qty_ft1": {
+  "MK-09e.step": {
+   "part": "MK-09e.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "100.00 mm × 55.00 mm × 7.94 mm, 21139.80 mm³ ｜ 3.937 in × 2.165 in × 0.313 in, 1.290 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "4",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 30",
+     "each": 164.62,
+     "total": 164.62,
+     "list": 239.2
+    },
+    "Standard": {
+     "arrives": "Dec 21",
+     "each": 195.51,
+     "total": 195.51,
+     "list": 339.45
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 298.31,
+     "total": 298.31,
+     "list": 497.19
+    }
+   },
+   "qty": 1
+  }
+ },
+ "total_s": 105,
+ "finished_utc": "2026-12-11T19:06:32Z",
+ "own": {
+  "quote": "Q58-2541-8474",
+  "read_utc": "2026-12-11T19:06:41Z",
+  "lead_time_days": 8,
+  "transit_days": 4,
+  "delivery": [
+   "By Wednesday, Dec. 30"
+  ],
+  "parts": {
+   "MK-09e.step": {
+    "qty": 1,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 3,
+      "price": 298.31,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 840
+     },
+     "standard": {
+      "lead_days": 4,
+      "price": 195.51,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 8,
+      "price": 164.62,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 8,
+      "price": 173.88,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 4,
+      "price": 215.9,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 164.62,
+      "each": 164.62,
+      "lead_days": 8,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 195.51,
+      "each": 195.51,
+      "lead_days": 4,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 298.31,
+      "each": 298.31,
+      "lead_days": 3,
+      "made": "us-domestic"
+     }
+    }
+   }
+  }
+ }
+}

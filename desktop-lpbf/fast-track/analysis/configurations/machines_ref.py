@@ -307,7 +307,7 @@ def main(plots=True):
         ROW[cfg]["schedule_source"] = S_SCH + " (generated 2026-12-10; fast_track.py forward pass)"
     if resched:
         for cfg, alt, tasks in (("FT-0", A0, ["FIRST TRACKS"]), ("FT-1-d40", A1, ["FIRST TRACKS", "FIRST COUPONS"]),
-                                ("FT-1T3", A1, ["FIRST COUPONS", "FIRST BARS"]), ("FT-1V", AV, ["FIRST TRACKS", "FIRST COUPONS"])):
+                                ("FT-1T3", A1, ["FIRST TRACKS", "FIRST COUPONS", "FIRST BARS"]), ("FT-1V", AV, ["FIRST TRACKS", "FIRST COUPONS"])):
             for t in tasks:
                 d = resched[alt][t]
                 add(cfg, t.lower().replace(" ", "_") + "_rerun", rng(d[2] / 5, d[3] / 5), "weeks", "hand calculation",
@@ -761,9 +761,29 @@ def main(plots=True):
         for x in DISAGREEMENTS:
             wr.writerow(dict(what=x["what"], one_file=x["a"], another_file=x["b"], newer=x["newer"], used_here=x["used"]))
     os.replace(tmp, OUT / "disagreements.csv")
-    write_readme(meta, cost_plot, sched_plot, cf, cum, rerun, resched, (A0, A1, AV), ms)
+    # The plots and the README's short table show what configurations.csv shows: fast_track.py on today's parts.csv
+    # and fab hours where the in-memory re-run worked, the committed out/ of 2026-12-10 otherwise. (The 2026-12-10
+    # values stay in the cost_low / cost_high and first_*_low / _high records and in the cost_dec10_* columns.)
+    cost_tab, sched_tab = dict(cost_plot), dict(sched_plot)
+    sched_tab["FT-1T3 coupons"] = ms[(A1, "FIRST COUPONS")]
+    if rerun:
+        for cfg, opt in opt_of.items():
+            rr = rerun[opt]
+            rm = rr["groups"].get("Monitoring", (0, 0))
+            cost_tab[cfg] = (rr["low_r"], rr["high_r"], rr["low"] - rm[0], rr["high"] - rm[1])
+        rr = rerun["FT1"]
+        rm = rr["groups"].get("Monitoring", (0, 0))
+        t_lo, t_hi, t_mon = t3_delta(parts, T3_ONLY_TODAY)
+        cost_tab["FT-1-d40"] = (rr["low"] - t_lo, rr["high"] - t_hi, rr["low"] - t_lo - (rm[0] - t_mon[0]),
+                                rr["high"] - t_hi - (rm[1] - t_mon[1]))
+    if resched:
+        for key, alt, t in (("FT-0", A0, "FIRST TRACKS"), ("FT-1-d40", A1, "FIRST COUPONS"), ("FT-1T3", A1, "FIRST BARS"),
+                            ("FT-1V", AV, "FIRST COUPONS"), ("FT-1T3 coupons", A1, "FIRST COUPONS")):
+            d = resched[alt][t]
+            sched_tab[key] = (d[2] / 5, d[3] / 5)
+    write_readme(meta, cost_tab, sched_tab, cf, cum, rerun, resched, (A0, A1, AV), ms)
     if plots:
-        make_plots(cost_plot, sched_plot, cf)
+        make_plots(cost_tab, sched_tab, cf)
     print(f"{len(RECORDS)} records -> {OUT / 'results.json'}")
     return cost_plot, sched_plot
 
@@ -880,7 +900,7 @@ def write_readme(meta, cost_plot, sched_plot, cf, cum, rerun, resched, alts, ms)
     L.append(f"| FT-1-d40 | {money(*c['FT-1-d40'][:2])} (hand calculation) | {money(*c['FT-1-d40'][2:])} | coupons at "
              f"{rng(*sched_plot['FT-1-d40'])} weeks | Ø40 disc, 15 mm builds, 30 g a 10 mm build | "
              f"100-1000 ppm | 27 L/min, 2.8-3.9 m³ a 10 mm build | {sh('FT-1')} |")
-    L.append(f"| FT-1T3 | {money(*c['FT-1T3'][:2])} | {money(*c['FT-1T3'][2:])} | coupons at {rng(*ms[(A1, 'FIRST COUPONS')])} "
+    L.append(f"| FT-1T3 | {money(*c['FT-1T3'][:2])} | {money(*c['FT-1T3'][2:])} | coupons at {rng(*sched_plot['FT-1T3 coupons'])} "
              f"weeks on the Ø40, bars at {rng(*sched_plot['FT-1T3'])} | 112 × 51 mm plate, three E8 bars 11 mm tall, 164 g "
              f"smallest load (15 g in its Ø25 sleeve) | 100-1000 ppm | 86 L/min, about 15 std m³ a build | {sh('FT-1T3')} |")
     L.append(f"| FT-1V | {money(*c['FT-1V'][:2])} | {money(*c['FT-1V'][2:])} | coupons at {rng(*sched_plot['FT-1V'])} weeks | "
@@ -955,7 +975,9 @@ def write_readme(meta, cost_plot, sched_plot, cf, cum, rerun, resched, alts, ms)
              "that day and are rounded to the nearest $500 here. The exact figures are in `quotes/README.md`.\n"
              "- `out/` was generated on 2026-12-10, before `parts.csv` and `fab/out/hours.json` changed on 2026-12-11. The "
              "`cost_rerun_*` columns and the `*_rerun` records give `fast_track.py`'s result on today's files, computed in "
-             "memory; `out/` itself was not regenerated here.\n"
+             "memory; `out/` itself was not regenerated here. The short table above, the three plots and "
+             "`configurations.csv` show those re-run values for the fast-track rows (the 2026-12-10 values are up to $1,000 "
+             "and 0.4 weeks lower, and are in the `cost_low`, `cost_high` and `first_*_low` / `_high` records).\n"
              "- Not found: `FT-0`'s powder load in grams (one hand-spread layer), and the powder load of `PR266`'s Ø25 module as "
              "drawn today.\n"
              "- `PR266` without monitoring is its BOM less two lines chosen in the script (T2, the melt-pool photodiode, and "

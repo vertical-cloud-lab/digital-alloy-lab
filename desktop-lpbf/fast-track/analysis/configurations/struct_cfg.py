@@ -64,6 +64,8 @@ import ft_joints as J  # noqa: E402
 M, P = S.M, S.P
 CASES_DIR = SCRATCH / "cases"
 MODEL_TAG = "old" if OLDCAD else "cur"
+JMIN = int(os.environ.get("CFG_JMIN", "0"))                        # see build_model
+JSUF = f"_jmin{JMIN}" if JMIN else ""
 # never touch the committed FEA results
 S.OUT = J.OUT = SCRATCH / "out-fea"
 J.JSON = S.OUT / "struct-joints.json"
@@ -154,6 +156,7 @@ TNUT = {                                               # per T-nut-slot joint (o
     "1e7": (1e7, 5e4),
     "3e6": (3e6, 2e4),
     "1e6": (1e6, 1e4),
+    "1e3": (1e3, 10.0),                                # a probe: 1,000 times softer than the soft end
 }
 
 
@@ -249,7 +252,7 @@ def fix_braces(geo):
 def apply_mount(geo, mount):
     """Rebuild the two head-mount groups of ft_joints.g3_geometry() for a mount option. Returns a description."""
     opts = set(mount.split("+")) - {"asdrawn"}
-    bad = opts - {"fullgussets", "nogussets", "flat", "split", "far12"}
+    bad = opts - {"fullgussets", "nogussets", "flat", "split", "far12", "short"}
     if bad:
         raise ValueError(bad)
     G = geo["G"]
@@ -310,6 +313,9 @@ def apply_mount(geo, mount):
         i = G.index(near)
         G[i:i + 1] = new
     else:
+        if "short" in opts:   # the split model's plate (stops under the top flange), but the mount kept as one fused group
+            fb_ = bbl(fl)
+            fl = fl.intersect(box(fb_[0] - 1, fb_[1] + 1, fb_[2] - 1, fb_[3] + 1, fb_[4] - 1, bbl(tf)[4]))
         near["bodies"] = [(n_fl, fl), (n_ang, ang), (n_tf, tf)] + ([(n_gs, cq.Compound.makeCompound(gus))] if gus else [])
         near["mats"] = [al] * len(near["bodies"])
     far["bodies"] = [(n_fp, fp), (n_fb, fbr)]
@@ -381,7 +387,19 @@ def build_model(frame, mount, h, bonded):
     tag = f"{MODEL_TAG}_{frame}_{mount.replace('+', '-')}_h{h:g}"
     mats = [mt for g in G for mt in g["mats"]]
     if bonded:
-        m = S.mesh_bodies([b for g in G for b in g["bodies"]], f"{tag}_bonded", hmax=h, hmin=1.5, curv=8)
+        bl = [b for g in G for b in g["bodies"]]
+        try:
+            m = S.mesh_bodies(bl, f"{tag}_bonded", hmax=h, hmin=1.5, curv=8)
+        except Exception as e:  # noqa: BLE001
+            # on the model after PR 364 (pivoted braces run on into the posts) HXT fails on the fused volume and
+            # ft_struct's frontal fallback returns no tetrahedra; gmsh's Delaunay mesher (1) is tried next
+            print(f"  bonded mesh failed with HXT/frontal ({str(e)[:120]}); retrying with Delaunay", flush=True)
+            try:
+                import gmsh
+                gmsh.finalize()
+            except Exception:  # noqa: BLE001
+                pass
+            m = S.mesh_bodies(bl, f"{tag}_bonded_d", hmax=h, hmin=1.5, curv=8, alg=1)
         joints = []
     else:
         meshes = []
@@ -395,6 +413,10 @@ def build_model(frame, mount, h, bonded):
     feet = J.feet_nodes(m, geo)
     if not bonded:
         joints = J.find_joints(m, geo, np.union1d(foot, np.concatenate(list(feet.values()))))
+        if JMIN:          # drop touches with fewer nodes than JMIN on a side (the h 9 mesh finds a 3-node touch of a knee brace)
+            dropped = [j["cls"] for j in joints if min(len(j["A"]), len(j["B"])) < JMIN]
+            joints = [j for j in joints if min(len(j["A"]), len(j["B"])) >= JMIN]
+            print(f"  CFG_JMIN {JMIN}: dropped {len(dropped)} joints {dropped}", flush=True)
     cls = {}
     for j in joints:
         cls[j["cls"]] = cls.get(j["cls"], 0) + 1
@@ -595,7 +617,7 @@ def case_key(mdl, sname, tnut=None, mass=None):
         k += f"_tnut{tnut}"
     if mass:
         k += f"_m{mass}"
-    return k
+    return k + JSUF
 
 
 def mass_spec(name, pts):
@@ -697,10 +719,43 @@ STAGES = {
         ("g3", "asdrawn", 7, False, [("mid", {})]),
     ],
     "conv7b": [("g3", "asdrawn", 7, True, [("bonded", {})])],
+    # the same cases split so that the minimum check (bolted, h 16 and 9) runs first
+    "conv_a": [("g3", "asdrawn", 16, False, [("mid", {})]), ("g3", "asdrawn", 9, False, [("mid", {})])],
+    "conv_b": [("g3", "asdrawn", 16, True, [("bonded", {})]), ("g3", "asdrawn", 9, True, [("bonded", {})])],
+    "conv7": [("g3", "asdrawn", 7, False, [("mid", {})])],
+    # run with CFG_JMIN=10: the same mesh check without touches of fewer than 10 nodes a side
+    "conv_j9": [("g3", "asdrawn", 9, False, [("mid", {})])],
+    "conv_j7": [("g3", "asdrawn", 7, False, [("mid", {})])],
+    # the bonded mesh fails on the current model (overlapping facets where the braces run on into the posts), so the
+    # stiff end of the range is the rigid-spring case; this adds it for the flat mount
+    # why the split flat mount is 1 Hz above the fused one (see struct README)
+    "tnut_probe": [("g3", "flat+split", 12, False, [("mid", dict(tnut="1e3"))])],
+    "short": [("g3", "flat+short", 12, False, [("mid", {})]), ("g4b", "flat+short", 12, False, [("br_thick", dict(do=("modal",)))])],
+    # the full head (10.37 kg) on the stiffer bolted frames
+    "fullhead": [("g4b", "asdrawn", 12, False, [("stiffend", dict(do=("modal",), mass="v")), ("br", dict(do=("modal",), mass="v")),
+                                                ("rigid", dict(do=("modal",), mass="v"))]),
+                 ("g3", "asdrawn", 12, False, [("stiffend", dict(do=("modal",), mass="v")), ("rigid", dict(do=("modal",), mass="v"))])],
+    # mesh checks of the other reported cases (run with CFG_JMIN=10, like the baseline's series)
+    "conv16x": [("g3", "flat", 16, False, [("mid", {})]),
+                ("g4b", "asdrawn", 16, False, [("br_thick", {}), ("br_thick", dict(do=("modal",), mass="v"))]),
+                ("g3", "asdrawn", 16, False, [("mid", dict(do=("modal",), mass="v"))]),
+                ("g3", "fullgussets", 16, False, [("mid", {})])],
+    "conv9x": [("g3", "flat", 9, False, [("mid", {})]), ("g4b", "asdrawn", 9, False, [("br_thick", {})])],
+    # round 3 of mesh checks (CFG_JMIN=10): the full head on g4b's stiffer joints, then every other reported case at 16 mm
+    "conv_fh": [("g4b", "asdrawn", 16, False, [("br", dict(do=("modal",), mass="v")), ("stiffend", dict(do=("modal",), mass="v"))]),
+                ("g4b", "asdrawn", 9, False, [("br", dict(do=("modal",), mass="v"))])],
+    "conv16y": [("g4b", "asdrawn", 16, False, [("br_thick", dict(do=("modal",), mass=ms)) for ms in ("c0.5", "c1", "c2")]),
+                ("g3", "asdrawn", 16, False, [("soft", {}), ("stiffend", {}), ("rigid", {})]
+                 + [("mid", dict(do=("modal",), mass=ms)) for ms in ("c0.5", "c1", "c2")]),
+                ("g3", "flat+split", 16, False, [("mid", dict(tnut=t)) for t in ("rigid", "1e6")])],
+    # the split mount at 16 mm with every touch tied: its gusset-to-plate touches are real joints of 5 to 9 nodes a side
+    "conv16s": [("g3", "flat+split", 16, False, [("mid", dict(tnut=t)) for t in ("rigid", "1e6")])],
+    "flat_rigid": [("g3", "flat", 12, False, [("rigid", dict(do=("modal",)))])],
     "extra": [
         ("g3", "flat+far12", 12, False, [("mid", {})]),
         ("g4b", "flat+far12", 12, False, [("br_thick", {})]),
         ("g4b", "flat", 12, False, [("br_thick", dict(do=("modal",), mass=ms)) for ms in ("v", "v+c2")]),
+        ("g3", "flat", 12, False, [("mid", dict(do=("modal",), mass="v"))]),
     ],
     # the model the repo's struct-joints.json was run on (CFG_STRUCT_OLDCAD): reproduces its numbers
     "old": [
@@ -749,13 +804,18 @@ def main():
                     if os.environ.get("CFG_FORCE") or not (CASES_DIR / (f"{MODEL_TAG}_{frame}_{mount.replace('+', '-')}_h{h:g}_"
                                                                           f"{'bonded' if bonded else s}"
                                                                           f"{'_tnut' + o['tnut'] if o.get('tnut') else ''}"
-                                                                          f"{'_m' + o['mass'] if o.get('mass') else ''}.json")).exists()]
+                                                                          f"{'_m' + o['mass'] if o.get('mass') else ''}{JSUF}.json")).exists()]
             if not todo:
                 continue
             try:
                 mdl = build_model(frame, mount, h, bonded)
             except Exception as e:  # noqa: BLE001
                 print(f"  model {frame} {mount} h{h} {'bonded' if bonded else 'joints'} FAILED: {str(e)[:1500]}", flush=True)
+                try:                 # a failed mesh leaves gmsh initialized, and every later mesh then fails too
+                    import gmsh
+                    gmsh.finalize()
+                except Exception:  # noqa: BLE001
+                    pass
                 continue
             for s, o in todo:
                 run_case(mdl, s, **o)

@@ -19,7 +19,15 @@ while [ $# -gt 0 ]; do
   case "$1" in
     mesh)
       CMD+='blockMesh > log.blockMesh 2>&1; surfaceFeatureExtract > log.surfaceFeatureExtract 2>&1; '
-      CMD+='snappyHexMesh -overwrite > log.snappyHexMesh 2>&1; topoSet > log.topoSet 2>&1; '
+      if [ "$NP" -le 1 ]; then
+        CMD+='snappyHexMesh -overwrite > log.snappyHexMesh 2>&1; '
+      else   # same dictionaries, snappyHexMesh on NP ranks, then one mesh again
+        CMD+="foamDictionary -entry numberOfSubdomains -set $NP system/decomposeParDict > /dev/null; "
+        CMD+='rm -rf processor*; decomposePar -force > log.decomposePar.mesh 2>&1; '
+        CMD+="mpirun -np $NP snappyHexMesh -parallel -overwrite > log.snappyHexMesh 2>&1; "
+        CMD+='reconstructParMesh -constant > log.reconstructParMesh 2>&1; rm -rf processor*; '
+      fi
+      CMD+='topoSet > log.topoSet 2>&1; '
       CMD+='createPatch -overwrite > log.createPatch 2>&1; checkMesh > log.checkMesh 2>&1 || true; '
       shift ;;
     mapfrom)

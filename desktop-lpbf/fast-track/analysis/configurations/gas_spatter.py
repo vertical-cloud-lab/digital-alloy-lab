@@ -275,13 +275,13 @@ def track(F: Fields, p0, v0, d, rho_p, ds_near=0.2e-3, ds_far=None, still=False,
         dt = np.minimum(np.where(inn, ds_near, ds_far) / np.maximum(sp, 1e-4), DT_MAX)
         dt = np.minimum(dt, t_end - t[act] + 1e-9)
         # half step with the start's gas velocity and drag time, then the full step with the midpoint's
-        vt = u1 + (t1 * geff)[:, None] * gv
+        vt = u1 + (t1 * geff[act])[:, None] * gv
         e = np.exp(-0.5 * dt / t1)[:, None]
         ph = pa + vt * (0.5 * dt)[:, None] + (va - vt) * (t1[:, None] * (1 - e))
         vh = vt + (va - vt) * e
         u2 = np.zeros_like(pa) if still else F.gas(ph)[0]
         t2 = tau(u2 - vh, act)
-        vt = u2 + (t2 * geff)[:, None] * gv
+        vt = u2 + (t2 * geff[act])[:, None] * gv
         e = np.exp(-dt / t2)[:, None]
         pn = pa + vt * dt[:, None] + (va - vt) * (t2[:, None] * (1 - e))
         vn = vt + (va - vt) * e
@@ -416,7 +416,7 @@ def cmd_run(a):
             "launches": "1, 3, 10 m/s x 30, 60, 90 deg x 8 azimuths (90 deg: 8 x the points), random points of the build area",
             "n_points": a.n_pts, "step_near_mm": a.ds, "step_far_mm": 5 * a.ds, "t_end_s": T_END, "drag": "Schiller-Naumann",
             "gas": "argon, 25 C: 1.65 kg/m3, 22.6 uPa s", "alloys_kg_m3": MATERIALS, "cleared_below_pct": CLEAR_PCT}})
-        with open(R.OUT / f"spatter_{cfg}_{mesh}.csv", "w", newline="") as fh:
+        with open(R.OUT / f"spatter_{cfg}_{a.field.split('-', 1)[1]}.csv", "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(["config", "field", "alloy", "d_um", "speed_m_s", "elevation_deg", "n"] + [f"{k}_pct" for k in FATES] +
                        [f"still_{k}_pct" for k in ("build", "bed", "collector", "downstream")] + ["top_mm_median"])

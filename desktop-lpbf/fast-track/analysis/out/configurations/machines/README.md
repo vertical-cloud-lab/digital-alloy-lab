@@ -15,10 +15,10 @@ For PR 294, 2026-12-11. One row per machine (`FT-0`, `FT-1-d40`, `FT-1T3`, `FT-1
 
 | Config | Cost (nearest $500) | Without monitoring | First result | Bed and build | Expected O₂ | Argon while lasing | Shop hours, low / expected / high |
 |---|---|---|---|---|---|---|---|
-| FT-0 | $28,500-46,000 | $22,500-38,500 | tracks at 2.5-6.8 weeks; no coupons | Ø40 plate, hand-spread single layers | 100-1000 ppm (flow purge) | 27 L/min | 72 / 138 / 210 |
-| FT-1-d40 | $36,500-56,000 (hand calculation) | $30,000-47,500 | coupons at 4.2-10.9 weeks | Ø40 disc, 15 mm builds, 30 g a 10 mm build | 100-1000 ppm | 27 L/min, 2.8-3.9 m³ a 10 mm build | 88 / 172 / 257 |
-| FT-1T3 | $42,000-66,500 | $35,000-57,500 | coupons at 4.2-10.9 weeks on the Ø40, bars at 4.6-11.9 | 112 × 51 mm plate, three E8 bars 11 mm tall, 164 g smallest load (15 g in its Ø25 sleeve) | 100-1000 ppm | 86 L/min, about 15 std m³ a build | 132 / 262 / 396 |
-| FT-1V | $48,000-70,500 | $41,500-62,000 | coupons at 5.2-13.8 weeks | the Ø40 bed in a 12 in. vacuum cube | under 100 ppm (pump-purge) | 27 L/min | 120 / 235 / 348 |
+| FT-0 | $29,000-46,500 | $23,000-39,000 | tracks at 2.6-7.1 weeks; no coupons | Ø40 plate, hand-spread single layers | 100-1000 ppm (flow purge) | 27 L/min | 72 / 138 / 210 |
+| FT-1-d40 | $37,500-57,000 (hand calculation) | $30,500-48,000 | coupons at 4.4-11.3 weeks | Ø40 disc, 15 mm builds, 30 g a 10 mm build | 100-1000 ppm | 27 L/min, 2.8-3.9 m³ a 10 mm build | 88 / 172 / 257 |
+| FT-1T3 | $42,500-67,500 | $35,500-58,500 | coupons at 4.4-11.3 weeks on the Ø40, bars at 4.8-12.3 | 112 × 51 mm plate, three E8 bars 11 mm tall, 164 g smallest load (15 g in its Ø25 sleeve) | 100-1000 ppm | 86 L/min, about 15 std m³ a build | 132 / 262 / 396 |
+| FT-1V | $49,000-71,500 | $42,000-63,000 | coupons at 5.4-14.2 weeks | the Ø40 bed in a 12 in. vacuum cube | under 100 ppm (pump-purge) | 27 L/min | 120 / 235 / 348 |
 | PR266 | $123,500-196,000 all new ($90,000-152,000 with used parts) | $112,000-180,500 (hand calculation) | first prints 8-14 weeks after the design freeze (used laser to new laser) | Ø25 / Ø50 / Ø75 modules, a 110 mm stroke, a 112 × 51 mm three-bar module | under 100, ideally about 10 ppm | 240 L/min, recirculated | 359 (74 machined parts) |
 | FT-1-machined | shop time only | | first coupons Tue Jan 12 2027 with two people, Wed Jan 27 with one (early end) | all 40 kinds of piece to the first coupons milled or turned | | | 81 / 165 / 248 |
 | FT-1-flat | flat order $1,500-2,500 at OSH Cut (ships in 4 to 2 business days), $1,500 at SendCutSend | | first coupons Wed Jan 6 2027 with two people, Mon Jan 11 with one (early end) | 20 of 40 cut flat; 9 stay machined to the first coupons | | | 61 / 76 / 111 |
@@ -82,7 +82,7 @@ Paths are under `desktop-lpbf/fast-track/`. The date is each file's last commit.
 
 - Nothing has been bought, built, quoted by a person or measured. O₂ levels, purge times and build times are model results or estimates.
 - The flat-part prices are instant quotes read on 2026-12-11 with no account; they were valid until 17:30 UTC that day and are rounded to the nearest $500 here. The exact figures are in `quotes/README.md`.
-- `out/` was generated on 2026-12-10, before `parts.csv` and `fab/out/hours.json` changed on 2026-12-11. The `cost_rerun_*` columns and the `*_rerun` records give `fast_track.py`'s result on today's files, computed in memory; `out/` itself was not regenerated here.
+- `out/` was generated on 2026-12-10, before `parts.csv` and `fab/out/hours.json` changed on 2026-12-11. The `cost_rerun_*` columns and the `*_rerun` records give `fast_track.py`'s result on today's files, computed in memory; `out/` itself was not regenerated here. The short table above, the three plots and `configurations.csv` show those re-run values for the fast-track rows (the 2026-12-10 values are up to $1,000 and 0.4 weeks lower, and are in the `cost_low`, `cost_high` and `first_*_low` / `_high` records).
 - Not found: `FT-0`'s powder load in grams (one hand-spread layer), and the powder load of `PR266`'s Ø25 module as drawn today.
 - `PR266` without monitoring is its BOM less two lines chosen in the script (T2, the melt-pool photodiode, and T4, in-situ monitoring steps 0-6); no file gives that figure.
 - The README's Short answer and §3.8 still print the 2026-12-09 totals.

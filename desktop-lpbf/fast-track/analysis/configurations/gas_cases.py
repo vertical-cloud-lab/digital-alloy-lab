@@ -32,7 +32,7 @@ import make_case as MC  # noqa: E402
 
 SCR = pathlib.Path("/tmp/cfg-gas")
 GEOM = {"box": ("FT-1", ["--bed", "d40"]), "cube": ("FT-1V", []), "t3": ("FT-1", ["--bed", "t3"])}
-LEVELS = {"coarse": 1.6, "mid": 1.26, "medium": 1.0, "fine": 0.8}
+LEVELS = {"coarse": 1.6, "mid": 1.26, "medium": 1.0, "fine": 0.8, "xfine": 0.63}
 for _k, _v in LEVELS.items():
     MC.RES.setdefault(_k, _v)
 
@@ -62,7 +62,52 @@ def geom(which: str):
             parts.append(types.SimpleNamespace(name=name, shape=p.shape))
         return parts
 
-    G.M.build = build
+    def build_t3(*a, **k):
+        """Today's CAD (PR 364) runs the exhaust as two separate lines: a 3/8 in. stub bonded in each end port, an
+        SS-810-6-6 reducing union, and a 1/2 in. line to a bulkhead in the wall; the tee and main are outside the box.
+        geom.py (written for the older 'Exhaust branches / tee / main') wants solid obstacles that start at the port
+        ends, whose end discs are the outlets. So: the stubs (hollow, inside the port bores) are left out; each union
+        becomes a solid Ø22 cylinder on the port's axis from the port end (|x| 73.5) to the union's far end (|x| 123),
+        both fused as 'Exhaust branches'; the right and left 1/2 in. lines stand in for 'Exhaust tee' and 'Exhaust
+        main'; the parts outside the box are renamed so that nothing picks them."""
+        import cadquery as cq
+
+        parts = build(*a, **k)
+        if k.get("bed") != "t3":
+            return parts
+        g = G.M.t3_gas()
+        cyl = None
+        for pt in g["col"]["ports"]:
+            x0, x1 = pt["x"]
+            s = 1.0 if x1 > 0 else -1.0
+            c = cq.Solid.makeCylinder(11.0, 123.0 - abs(x1), cq.Vector(x1, pt["y"], pt["z"]), cq.Vector(s, 0, 0))
+            cyl = c if cyl is None else cyl.fuse(c)
+        out, lines = [], {}
+        for p in parts:
+            n = p.name
+            if n.startswith("Argon feed tube to the nozzle"):
+                # the same for the feed: today's tube is hollow and bonded into a socket in the feed boss (its end at
+                # y -54), so the Ø6.6 bore no longer ends on a face at y -60, geom.py's inlet disc. A solid Ø9.5 plug
+                # along the tube's first leg (y -54 to FEED['y'], 8 mm up) with the Ø6.6 bore carried on through it to
+                # y -60 is fused to the tube, so the bore again ends on a Ø6.6 disc at y -60: the inlet.
+                yb = G.M.GV.FEED["y"]
+                c = cq.Solid.makeCylinder(0.375 * 25.4 / 2, -54.0 - yb, cq.Vector(0.0, -54.0, 8.0), cq.Vector(0, -1, 0))
+                c = c.cut(cq.Solid.makeCylinder(3.3, 6.01, cq.Vector(0.0, -54.0 + 0.01, 8.0), cq.Vector(0, -1, 0)))
+                out.append(types.SimpleNamespace(name=n, shape=p.shape.fuse(c)))
+                continue
+            if n.startswith("Exhaust line, right: 1/2"):
+                lines["Exhaust tee (today's CAD: the right 1/2 in. line)"] = p.shape
+            elif n.startswith("Exhaust line, left: 1/2"):
+                lines["Exhaust main (today's CAD: the left 1/2 in. line)"] = p.shape
+            elif n.startswith("Exhaust collector's") or n.startswith("Exhaust line, ") or n.startswith("Exhaust tee"):
+                continue
+            else:
+                out.append(p)
+        out.append(types.SimpleNamespace(name="Exhaust branches (today's CAD: the two reducing unions as solid Ø22 cylinders)", shape=cyl))
+        out += [types.SimpleNamespace(name=nm, shape=sh) for nm, sh in lines.items()]
+        return out
+
+    G.M.build = build_t3 if which == "t3" else build
     argv, sys.argv = sys.argv, ["geom.py", "--state", state, *extra, "--out", str(out)]
     try:
         G.main()

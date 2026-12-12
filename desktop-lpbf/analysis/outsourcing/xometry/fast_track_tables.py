@@ -114,12 +114,17 @@ def calibrate(r: dict) -> tuple[dict, dict]:
                     votes[lab][k] += 1
     lab2key = {lab: max(v, key=v.get) for lab, v in votes.items()}
     transit = dict(TRANSIT)
+    # Expedite's order cutoff is 840 min after midnight, 2 pm Eastern (19:00 UTC in December). Cards read after it
+    # date expedite from the next business day: Q58-2541-8474 (MK-09e alone, read at 19:06) shows Dec 18 where
+    # Q42-8246-4876 (read at 18:58) shows Dec 17 for the same 3 production days. That day isn't shipping.
+    late = (r.get("finished_utc") or "")[11:16] >= "19:00"
     for lab, k in lab2key.items():
         lmax = max((p["tiers"][k]["lead_days"] for p in own.values() if k in p.get("tiers", {})), default=None)
         first = next(iter((r.get("qty_ft1") or {}).values()), {})
         a = arrival(((first.get("options") or {}).get(lab) or {}).get("arrives"))
         if lmax is not None and a:
-            transit[k] = bd_between(QUOTED_ON, a) - lmax
+            start = add_bd(QUOTED_ON, 1) if (k == "expedite" and late) else QUOTED_ON
+            transit[k] = bd_between(start, a) - lmax
     return lab2key, transit
 
 
@@ -133,7 +138,8 @@ def load_results() -> dict:
         own = (r.get("own") or {}).get("parts") or {}
         for part, c in (r.get("qty1") or {}).items():
             pid = part.rsplit(".", 1)[0]
-            out.setdefault(pid, {})[r["batch"]] = dict(quote=r["quote"], date=r["started_utc"][:10], q1=c,
+            out.setdefault(pid, {})[r["batch"]] = dict(quote=r["quote"], date=r["started_utc"][:10],
+                            started=r["started_utc"], q1=c,
                             qft1=(r.get("qty_ft1") or {}).get(part), cfg=(r.get("parts") or {}).get(part, {}),
                             drawing=(r.get("drawings") or {}).get(part), batch=r["batch"],
                             own=own.get(part) or {}, lab2key=lab2key, transit=transit)
@@ -141,8 +147,9 @@ def load_results() -> dict:
 
 
 def load_checks() -> dict:
-    """Check quotes (fab/out/xometry/checks/): pieces quoted again on a small quote, where Xometry offers its expedite
-    tier (the 10-14-part quotes don't). Per piece: the expedite tier's price, production days and own arrival date."""
+    """Check quotes (fab/out/xometry/checks/): pieces quoted again on a small quote, where Xometry may offer its
+    expedite tier (the 10-14-part quotes don't). Per piece, a list of every check quote's selectable expedite offer:
+    price, production days and own arrival date. main() takes the cheapest one for the piece as it is now."""
     out = {}
     for f in sorted((X / "checks").glob("*.json")):
         r = json.loads(f.read_text())
@@ -150,9 +157,9 @@ def load_checks() -> dict:
         for part, p in ((r.get("own") or {}).get("parts") or {}).items():
             t = (p.get("tiers") or {}).get("expedite") or {}
             if t.get("selectable") and t.get("price") is not None and (p.get("qty") or 1) >= 1:
-                out[part.rsplit(".", 1)[0]] = dict(
-                    quote=r["quote"], qty=p.get("qty"), usd=t["price"], lead_days=t["lead_days"],
-                    arrives=str(add_bd(ORDER, t["lead_days"] + transit.get("expedite", TRANSIT["expedite"]))))
+                out.setdefault(part.rsplit(".", 1)[0], []).append(dict(
+                    quote=r["quote"], started=r["started_utc"], qty=p.get("qty"), usd=t["price"], lead_days=t["lead_days"],
+                    arrives=str(add_bd(ORDER, t["lead_days"] + transit.get("expedite", TRANSIT["expedite"])))))
     return out
 
 
@@ -426,10 +433,15 @@ def main() -> None:
             # CNC quotes it isn't selectable, its record there just repeats standard's lead time, and the cards' Fastest
             # is Xometry's standard tier.
             row["xometry_expedite_offered"] = bool((tiers.get("expedite") or {}).get("selectable"))
-        ck = checks.get(pid)
-        if ck and ck["qty"] == qty and r and not row.get("xometry_expedite_offered") and pid not in RESHAPED:
+        # The cheapest check-quote expedite for the piece as it is now: same quantity, and not a check quote made
+        # before the piece's re-quote, which priced its earlier shape (Q49-7105-8688's MK-09a).
+        cands = sorted((c for c in checks.get(pid, []) if r and c["qty"] == qty
+                        and not (pid in RESHAPED and c["started"] < r["started"])), key=lambda c: c["usd"])
+        if cands and not row.get("xometry_expedite_offered"):
+            ck = cands[0]
             row.update(xometry_expedite_check_quote=ck["quote"], xometry_expedite_check_usd=ck["usd"],
-                       xometry_expedite_check_lead_days=ck["lead_days"], xometry_expedite_check_own_arrives=ck["arrives"])
+                       xometry_expedite_check_lead_days=ck["lead_days"], xometry_expedite_check_own_arrives=ck["arrives"],
+                       xometry_expedite_check_other="; ".join(f"{c['quote']}: ${c['usd']:,.2f}" for c in cands[1:]))
         row["xometry_superseded_quotes"] = "; ".join(((res.get(pid) or {}).get(b) or {}).get("quote", b)
                                                      for b in m.get("superseded") or [])
         rows.append(row)
@@ -556,12 +568,15 @@ def main() -> None:
                                            for k in ("least", "standard", "fastest")})
     quotes = []
     latest = {m["pid"]: m["batch"] for m in man}
-    requoted = {m["pid"] for m in man if m.get("superseded")}
+    # a check quote's piece that was quoted again after the check (its latest quote started later)
+    requoted_at = {m["pid"]: ((res.get(m["pid"]) or {}).get(m["batch"]) or {}).get("started", "")
+                   for m in man if m.get("superseded")}
     for f in sorted((X / "results").glob("*.json")) + sorted((X / "checks").glob("*.json")):
         q = json.loads(f.read_text())
         on = {p: c for p, c in (q.get("qty1") or {}).items() if p.split(".")[0] not in NOT_PRICED}  # Macor: removed
         pids = [p.split(".")[0] for p in on]
-        later = [p for p in pids if p in latest and (p in requoted if f.parent.name == "checks" else latest[p] != q["batch"])]
+        later = [p for p in pids if p in latest and (requoted_at.get(p, "") > q["started_utc"] if f.parent.name == "checks"
+                                                     else latest[p] != q["batch"])]
         gone = [p for p in pids if p not in latest]
         c = next(iter(on.values()), {})
         arr = " / ".join(((c.get("options") or {}).get(k) or {}).get("arrives", "-") for k in LEADS)
