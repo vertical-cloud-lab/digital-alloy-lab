@@ -1,0 +1,551 @@
+{
+ "meta": {
+  "script": "desktop-lpbf/pareto/process/thermal_300w.py",
+  "laser_W": 300.0,
+  "z_rayleigh_mm": 3.88,
+  "optics_T_as_drawn": 0.869674,
+  "sources": [
+   "desktop-lpbf/fast-track/analysis/out/configurations/thermal/window_lens.json",
+   "desktop-lpbf/pareto/process/out/thermal_results.json",
+   "desktop-lpbf/pareto/process/out/process_results.json"
+  ]
+ },
+ "optics": [
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "case": "clean, 200 ppm a face (plausible)",
+   "absorbed_W": 0.126,
+   "height_mm": 151.7,
+   "scanning_focus_shift_mm": 0.083,
+   "scanning_x_zR": 0.021,
+   "scanning_T_max_K": 1.0,
+   "parked_focus_shift_mm": 1.46,
+   "parked_dT_K": 4.8
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "window",
+   "case": "clean, 0.1 % a face (bound)",
+   "absorbed_W": 0.606,
+   "height_mm": 151.7,
+   "scanning_focus_shift_mm": 0.4,
+   "scanning_x_zR": 0.103,
+   "scanning_T_max_K": 4.8,
+   "parked_focus_shift_mm": 6.77,
+   "parked_dT_K": 23.0
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "case": "clean, 200 ppm a face (plausible)",
+   "absorbed_W": 0.121,
+   "height_mm": 130.0,
+   "scanning_focus_shift_mm": 0.056,
+   "scanning_x_zR": 0.015,
+   "scanning_T_max_K": 5.1,
+   "parked_focus_shift_mm": 1.37,
+   "parked_dT_K": 36.4
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "case": "clean, 0.1 % a face (bound)",
+   "absorbed_W": 0.601,
+   "height_mm": 130.0,
+   "scanning_focus_shift_mm": 0.281,
+   "scanning_x_zR": 0.072,
+   "scanning_T_max_K": 25.2,
+   "parked_focus_shift_mm": 6.54,
+   "parked_dT_K": 181.3
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "case": "contaminated, 1 % at the lower face",
+   "absorbed_W": 3.001,
+   "height_mm": 130.0,
+   "scanning_focus_shift_mm": 1.402,
+   "scanning_x_zR": 0.361,
+   "scanning_T_max_K": 126.0,
+   "parked_focus_shift_mm": 27.21,
+   "parked_dT_K": 905.7
+  },
+  {
+   "stack": "d50.8-box",
+   "configs": [
+    "FT-0",
+    "FT-1-d40"
+   ],
+   "element": "slide",
+   "case": "contaminated, 2 % at the lower face",
+   "absorbed_W": 6.001,
+   "height_mm": 130.0,
+   "scanning_focus_shift_mm": 2.803,
+   "scanning_x_zR": 0.722,
+   "scanning_T_max_K": 252.0,
+   "parked_focus_shift_mm": 45.0,
+   "parked_dT_K": 1811.2
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "case": "clean, 200 ppm a face (plausible)",
+   "absorbed_W": 0.123,
+   "height_mm": 167.4,
+   "scanning_focus_shift_mm": 0.039,
+   "scanning_x_zR": 0.01,
+   "scanning_T_max_K": 1.4,
+   "parked_focus_shift_mm": 1.42,
+   "parked_dT_K": 9.0
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "window",
+   "case": "clean, 0.1 % a face (bound)",
+   "absorbed_W": 0.603,
+   "height_mm": 167.4,
+   "scanning_focus_shift_mm": 0.191,
+   "scanning_x_zR": 0.049,
+   "scanning_T_max_K": 6.8,
+   "parked_focus_shift_mm": 6.75,
+   "parked_dT_K": 43.9
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "case": "clean, 200 ppm a face (plausible)",
+   "absorbed_W": 0.121,
+   "height_mm": 130.0,
+   "scanning_focus_shift_mm": 0.03,
+   "scanning_x_zR": 0.008,
+   "scanning_T_max_K": 2.1,
+   "parked_focus_shift_mm": 1.38,
+   "parked_dT_K": 36.7
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "case": "clean, 0.1 % a face (bound)",
+   "absorbed_W": 0.601,
+   "height_mm": 130.0,
+   "scanning_focus_shift_mm": 0.148,
+   "scanning_x_zR": 0.038,
+   "scanning_T_max_K": 10.5,
+   "parked_focus_shift_mm": 6.58,
+   "parked_dT_K": 182.6
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "case": "contaminated, 1 % at the lower face",
+   "absorbed_W": 3.001,
+   "height_mm": 130.0,
+   "scanning_focus_shift_mm": 0.742,
+   "scanning_x_zR": 0.191,
+   "scanning_T_max_K": 52.3,
+   "parked_focus_shift_mm": 27.33,
+   "parked_dT_K": 912.3
+  },
+  {
+   "stack": "d100-t3",
+   "configs": [
+    "FT-1T3"
+   ],
+   "element": "slide",
+   "case": "contaminated, 2 % at the lower face",
+   "absorbed_W": 6.001,
+   "height_mm": 130.0,
+   "scanning_focus_shift_mm": 1.483,
+   "scanning_x_zR": 0.382,
+   "scanning_T_max_K": 104.5,
+   "parked_focus_shift_mm": 45.16,
+   "parked_dT_K": 1824.4
+  }
+ ],
+ "ghosts": {
+  "uncoated_slide_W_a_face": 10.1,
+  "vcoat_slide_W_a_face": 0.75,
+  "uncoated_ghost_focus_kW_cm2": 442,
+  "uncoated_on_axis_core_mW": 9.0,
+  "note": "ft1t3-optics.md 4.1 at 400 W, scaled to 300 W: an uncoated slide's ghost focuses inside the beam tube at about 590 kW/cm2 (400 W); on the lens axis it would put 12 mW into the core, but from the plate's field (16 mm and more off the axis) the tilt cuts it below 1e-20 W"
+ },
+ "plates": [
+  {
+   "alloy": "AlSi10Mg",
+   "plate": "d25",
+   "set_W_at_powder": 258.3,
+   "laser_W": 297.0,
+   "layers": 334,
+   "E_layer_J": 273,
+   "no_dwell_layer_s": 4.3,
+   "Q10_W": 8.1,
+   "Q10_cool_W": 16.2,
+   "Q10_fine_W": 8.1,
+   "heat_no_dwell_W_30_60": [
+    19.0,
+    38.0
+   ],
+   "drift_no_dwell_K_30_60": [
+    35.1,
+    81.6
+   ],
+   "dwell_layer_s_30_60": [
+    10.1,
+    20.2
+   ],
+   "build_h_no_dwell": 0.4,
+   "build_h_dwell_30_60": [
+    0.94,
+    1.87
+   ],
+   "build_h_cooler_block_30": 0.47,
+   "box_light_W_no_dwell": 44,
+   "optics_loss_W_no_dwell": 9.5,
+   "heaters_box_W": 52.0,
+   "heaters_argon_W": null,
+   "window_scan_shift_mm_clean_bound": [
+    0.083,
+    0.4
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.281,
+    2.803
+   ]
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "plate": "d40",
+   "set_W_at_powder": 258.3,
+   "laser_W": 297.0,
+   "layers": 334,
+   "E_layer_J": 747,
+   "no_dwell_layer_s": 6.4,
+   "Q10_W": 14.5,
+   "Q10_cool_W": 26.6,
+   "Q10_fine_W": null,
+   "heat_no_dwell_W_30_60": [
+    34.8,
+    69.6
+   ],
+   "drift_no_dwell_K_30_60": [
+    40.6,
+    108.0
+   ],
+   "dwell_layer_s_30_60": [
+    15.5,
+    30.9
+   ],
+   "build_h_no_dwell": 0.6,
+   "build_h_dwell_30_60": [
+    1.43,
+    2.87
+   ],
+   "build_h_cooler_block_30": 0.78,
+   "box_light_W_no_dwell": 81,
+   "optics_loss_W_no_dwell": 17.4,
+   "heaters_box_W": 52.0,
+   "heaters_argon_W": null,
+   "window_scan_shift_mm_clean_bound": [
+    0.083,
+    0.4
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.281,
+    2.803
+   ]
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "plate": "t3",
+   "set_W_at_powder": 258.3,
+   "laser_W": 297.0,
+   "layers": 367,
+   "E_layer_J": 8329,
+   "no_dwell_layer_s": 39.5,
+   "Q10_W": 45.5,
+   "Q10_cool_W": 81.7,
+   "Q10_fine_W": null,
+   "heat_no_dwell_W_30_60": [
+    63.2,
+    126.5
+   ],
+   "drift_no_dwell_K_30_60": [
+    18.9,
+    62.6
+   ],
+   "dwell_layer_s_30_60": [
+    55.0,
+    109.9
+   ],
+   "build_h_no_dwell": 4.03,
+   "build_h_dwell_30_60": [
+    5.6,
+    11.21
+   ],
+   "build_h_cooler_block_30": 4.03,
+   "box_light_W_no_dwell": 148,
+   "optics_loss_W_no_dwell": 31.6,
+   "heaters_box_W": 56.0,
+   "heaters_argon_W": 47.0,
+   "window_scan_shift_mm_clean_bound": [
+    0.039,
+    0.191
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.148,
+    1.483
+   ]
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "plate": "bar1",
+   "set_W_at_powder": 258.3,
+   "laser_W": 297.0,
+   "layers": 367,
+   "E_layer_J": 2776,
+   "no_dwell_layer_s": 16.9,
+   "Q10_W": 43.1,
+   "Q10_cool_W": 77.5,
+   "Q10_fine_W": 43.1,
+   "heat_no_dwell_W_30_60": [
+    49.3,
+    98.5
+   ],
+   "drift_no_dwell_K_30_60": [
+    13.2,
+    39.2
+   ],
+   "dwell_layer_s_30_60": [
+    19.3,
+    38.6
+   ],
+   "build_h_no_dwell": 1.72,
+   "build_h_dwell_30_60": [
+    1.97,
+    3.94
+   ],
+   "build_h_cooler_block_30": 1.72,
+   "box_light_W_no_dwell": 115,
+   "optics_loss_W_no_dwell": 24.6,
+   "heaters_box_W": 56.0,
+   "heaters_argon_W": 47.0,
+   "window_scan_shift_mm_clean_bound": [
+    0.039,
+    0.191
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.148,
+    1.483
+   ]
+  },
+  {
+   "alloy": "316L",
+   "plate": "d25",
+   "set_W_at_powder": 260.9,
+   "laser_W": 300.0,
+   "layers": 334,
+   "E_layer_J": 436,
+   "no_dwell_layer_s": 4.9,
+   "Q10_W": 8.1,
+   "Q10_cool_W": 16.2,
+   "Q10_fine_W": 8.1,
+   "heat_no_dwell_W_30_60": [
+    26.5,
+    53.0
+   ],
+   "drift_no_dwell_K_30_60": [
+    53.6,
+    118.6
+   ],
+   "dwell_layer_s_30_60": [
+    16.1,
+    32.2
+   ],
+   "build_h_no_dwell": 0.46,
+   "build_h_dwell_30_60": [
+    1.49,
+    2.99
+   ],
+   "build_h_cooler_block_30": 0.75,
+   "box_light_W_no_dwell": 62,
+   "optics_loss_W_no_dwell": 13.2,
+   "heaters_box_W": 52.0,
+   "heaters_argon_W": null,
+   "window_scan_shift_mm_clean_bound": [
+    0.083,
+    0.4
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.281,
+    2.803
+   ]
+  },
+  {
+   "alloy": "316L",
+   "plate": "d40",
+   "set_W_at_powder": 260.9,
+   "laser_W": 300.0,
+   "layers": 334,
+   "E_layer_J": 1192,
+   "no_dwell_layer_s": 8.1,
+   "Q10_W": 14.5,
+   "Q10_cool_W": 26.6,
+   "Q10_fine_W": null,
+   "heat_no_dwell_W_30_60": [
+    44.1,
+    88.1
+   ],
+   "drift_no_dwell_K_30_60": [
+    54.5,
+    167.4
+   ],
+   "dwell_layer_s_30_60": [
+    24.7,
+    49.4
+   ],
+   "build_h_no_dwell": 0.75,
+   "build_h_dwell_30_60": [
+    2.29,
+    4.58
+   ],
+   "build_h_cooler_block_30": 1.25,
+   "box_light_W_no_dwell": 103,
+   "optics_loss_W_no_dwell": 22.0,
+   "heaters_box_W": 52.0,
+   "heaters_argon_W": null,
+   "window_scan_shift_mm_clean_bound": [
+    0.083,
+    0.4
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.281,
+    2.803
+   ]
+  },
+  {
+   "alloy": "316L",
+   "plate": "t3",
+   "set_W_at_powder": 260.9,
+   "laser_W": 300.0,
+   "layers": 367,
+   "E_layer_J": 13295,
+   "no_dwell_layer_s": 58.2,
+   "Q10_W": 45.5,
+   "Q10_cool_W": 81.7,
+   "Q10_fine_W": null,
+   "heat_no_dwell_W_30_60": [
+    68.5,
+    137.0
+   ],
+   "drift_no_dwell_K_30_60": [
+    21.5,
+    78.7
+   ],
+   "dwell_layer_s_30_60": [
+    87.7,
+    175.5
+   ],
+   "build_h_no_dwell": 5.94,
+   "build_h_dwell_30_60": [
+    8.94,
+    17.89
+   ],
+   "build_h_cooler_block_30": 5.94,
+   "box_light_W_no_dwell": 160,
+   "optics_loss_W_no_dwell": 34.2,
+   "heaters_box_W": 56.0,
+   "heaters_argon_W": 47.0,
+   "window_scan_shift_mm_clean_bound": [
+    0.039,
+    0.191
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.148,
+    1.483
+   ]
+  },
+  {
+   "alloy": "316L",
+   "plate": "bar1",
+   "set_W_at_powder": 260.9,
+   "laser_W": 300.0,
+   "layers": 367,
+   "E_layer_J": 4432,
+   "no_dwell_layer_s": 23.1,
+   "Q10_W": 43.1,
+   "Q10_cool_W": 77.5,
+   "Q10_fine_W": 43.1,
+   "heat_no_dwell_W_30_60": [
+    57.4,
+    114.9
+   ],
+   "drift_no_dwell_K_30_60": [
+    17.5,
+    47.8
+   ],
+   "dwell_layer_s_30_60": [
+    30.8,
+    61.7
+   ],
+   "build_h_no_dwell": 2.36,
+   "build_h_dwell_30_60": [
+    3.14,
+    6.29
+   ],
+   "build_h_cooler_block_30": 2.36,
+   "box_light_W_no_dwell": 134,
+   "optics_loss_W_no_dwell": 28.7,
+   "heaters_box_W": 56.0,
+   "heaters_argon_W": 47.0,
+   "window_scan_shift_mm_clean_bound": [
+    0.039,
+    0.191
+   ],
+   "slide_scan_shift_mm_1_2pct": [
+    0.148,
+    1.483
+   ]
+  }
+ ],
+ "room": {
+  "laser_input_W": 1000.0,
+  "laser_waste_heat_W": 700.0,
+  "note": "the YLR-300-AC is air-cooled: about 700 W of its 1,000 W input leaves through its own fans into the room, not the box (estimate from the 1,000 W consumption)"
+ }
+}

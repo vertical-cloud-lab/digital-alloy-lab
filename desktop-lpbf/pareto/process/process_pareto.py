@@ -138,6 +138,9 @@ def load_q10():
         return {}
     d = json.loads(p.read_text())
     q = {k: dict(v) for k, v in d.get("q10", {}).items()}
+    for v in q.values():                       # the finer mesh's limit where a mesh check ran (the lower: conservative)
+        if v.get("Q10_fine"):
+            v["Q10_coarse"], v["Q10"] = v["Q10"], min(v["Q10"], v["Q10_fine"])
     for k, c in d.get("curves", {}).items():
         q.setdefault(k, {})["curve"] = c
     return q
