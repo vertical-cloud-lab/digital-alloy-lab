@@ -494,11 +494,11 @@ def test_fail_closed_19():
               "AlCu4Mg", "AlCrFeNi", "2219", "AA2219", "1100", "5754", "A380", "Elektron 43", "CP titanium", "Ti64",
               "Al7075", "Scalmalloy", "Mg", "tantalum", "6061-T6", "2024", "steel and 2024 blend"):
         assert gate.names_reactive_metal(m) and not gate.known_non_reactive(m), m
-    for m in ("316L", "SS316L", "1.4404", "IN718", "Inconel 718", "alloy 625", "CoCrMo", "MS1", "18Ni300", "H13",
-              "CuCrZr", "GRCop-42", "C18150", "tungsten", "steel"):
+    for m in ("316L", "SS316L", "1.4404", "IN718", "Inconel 718", "Inconel 625", "CoCrMo", "MS1", "18Ni300", "H13",
+              "CuCrZr", "GRCop-42", "C18150", "tungsten"):
         assert gate.known_non_reactive(m) and not gate.names_reactive_metal(m), m
     # 1.12: a lot or a date in the name, or an alloy left off the closed list, makes it unknown (taken as reactive)
-    for m in ("316L (Carpenter lot 2024-118)", "17-4PH, received 2024", "Haynes 282"):
+    for m in ("316L (Carpenter lot 2024-118)", "17-4PH, received 2024", "Haynes 282", "alloy 625", "steel"):
         assert not gate.known_non_reactive(m) and not gate.names_reactive_metal(m), m
     for m in (None, "", "brass", "CuAl10", "FeTi", "IN718 (Ni-Cr-Fe-Nb-Mo-Ti-Al)", b"316L", 316):
         assert not gate.known_non_reactive(m), m
@@ -759,6 +759,52 @@ def test_beam_size_factor_113():
     assert "LAS-03" not in r["failed_rules"], r["failed_rules"]
     # the baseline and FT-1's results don't change
     assert gate.check(gate.baseline())["pass"] and not gate.check(gate.ft1_as_drawn())["pass"]
+
+
+def test_fail_closed_114():
+    """1.14: the four gaps an independent review of 1.12 and 1.13 found (its probes, /tmp/gate-review7/repro.py)."""
+    probe = {"gas": {"inert_gas": "none", "process_flow_lpm": 0, "supply": {"connected": 0}}}
+    # 2. "Alloy 718" is also 4047's old brazing name (Al-12Si), "Alloy 625" also C62500 (aluminum bronze);
+    # 4. the generic steel names take in 17-7PH, A-286 and maraging grades, over the list's 1 % line
+    for m in ("Alloy 718", "alloy-718 powder", "Alloy 625", "ALLOY 625", "Steel", "Stainless", "Stainless steel",
+              "Tool steel", "steel powder", "SS"):
+        assert not gate.known_non_reactive(m), m
+        r = gate.check(gate.with_changes(dict(probe, powder={"material": m, "reactive_metal": False})))
+        assert "GAS-06" in r["failed_rules"], (m, r["failed_rules"])
+    for m in ("Inconel 718", "IN718", "UNS N07718", "Inconel 625", "IN625", "2.4856", "316L stainless steel", "SS 17-4PH"):
+        assert gate.known_non_reactive(m), m
+    # 3. a test beam under 1 mm is refused: the schema fails LAS-00, and the helper raises
+    win = {"name": "port", "od_1070": 7.0, "eye_accessible": True, "sees": "direct", "distance_m": 1.0,
+           "rated_for": "direct", "rated_w_cm2": 5000, "rated_s": 100}
+    assert "LAS-03" not in gate.check(gate.with_changes({"enclosure": {"windows": [win]}}), areas=["laser"])["failed_rules"]
+    for rb in (0.2, 0.999, 1e-320):
+        r = gate.check(gate.with_changes({"enclosure": {"windows": [dict(win, rated_beam_mm=rb)]}}), areas=["laser"])
+        assert "LAS-00" in r["failed_rules"], (rb, r["failed_rules"])
+        r = gate.check(gate.with_changes({"enclosure": {"scan_cone_surfaces": "rated_panel", "scan_cone_min_distance_m": 1.2,
+                                                        "panel_rated_w_cm2": 4000, "panel_rated_beam_mm": rb}}),
+                       areas=["laser"])
+        assert "LAS-00" in r["failed_rules"], (rb, r["failed_rules"])
+        try:
+            gate.rating_irradiance_w_cm2(300, 1.0, rb)
+            raise AssertionError(f"rated_beam_mm={rb} must raise ValueError")
+        except ValueError:
+            pass
+    assert gate.rating_irradiance_w_cm2(300, 1.0, 1.0) == gate.rating_irradiance_w_cm2(300, 1.0)
+    # 1. a base's stated test beam doesn't carry over to new panels after an enclosure.type change
+    panels = {"scan_cone_surfaces": "rated_panel", "scan_cone_min_distance_m": 0.3, "panel_rated_w_cm2": 4000}
+    base = gate.with_changes({"enclosure": dict(panels, panel_rated_beam_mm=3.0)})
+    assert "LAS-13" not in gate.check(base, areas=["laser"])["failed_rules"]            # 3 mm test: holds at 0.3 m
+    enc = dict(gate.baseline()["enclosure"], type="laser_panel_kit", wall_material="laser_panel", **panels)
+    enc.pop("panel_rated_beam_mm", None)
+    moved = gate.with_changes({"enclosure": enc}, base=base)
+    assert "enclosure.panel_rated_beam_mm" in moved.get("_inherited", []), moved.get("_inherited")
+    assert not gate.check(moved)["pass"]
+    # restating it (None: a 1 mm test) is accepted, and then LAS-13 fails on the 1 mm equivalent
+    restated = gate.with_changes({"enclosure": dict(enc, panel_rated_beam_mm=None)}, base=base)
+    r = gate.check(restated, areas=["laser"])
+    assert "LAS-00" not in r["failed_rules"] and "LAS-13" in r["failed_rules"], r["failed_rules"]
+    # callers building on baseline(), which doesn't state it, are unaffected by a type change
+    assert "panel_rated_beam_mm" not in gate.baseline()["enclosure"]
 
 
 def test_missing_keys_fail_closed():

@@ -116,7 +116,7 @@ digits). LAS-05's duplicate check is linear, and od_needed doesn't go below 0.
 SIXTH PASS (1.12), after a sixth independent review found 27 more names that 1.11's parser read as non-reactive:
 aluminum bronzes ("Alloy 954"), beryllium copper ("Copper Alloy 25 -325 mesh"), zirconium ("Alloy 702"), 6061 split
 by an invisible character, symbol letters ("316L (🆃🅸)") and "316L + TiN". 1.12 drops the parser: a non-reactive flag
-counts only on a name from the closed list NON_REACTIVE_POWDERS (74 iron, steel, nickel, cobalt, copper,
+counts only on a name from the closed list NON_REACTIVE_POWDERS (69 since 1.14; iron, steel, nickel, cobalt, copper,
 tungsten and molybdenum alloys with at most about 1 % aluminum or titanium), matched whole, give or take case, spaces,
 hyphens, periods, slashes, a trademark sign, a steel's AISI/SS/stainless words and a trailing "powder", in printable
 ASCII. A listed name with a size, lot, supplier or note added is unknown, so taken as reactive: keep those in a key of
@@ -129,6 +129,14 @@ them): rating_irradiance_w_cm2, beam_size_factor. A rating tested with a wider b
 (enclosure.panel_rated_beam_mm, windows[].rated_beam_mm). At 300 W through FT-1's optics, LSI's 4,000 W/cm² hardwall
 holds a stalled beam from about 1.16 m past the focus, not 0.3 m (at 0.3 m only if its rating was tested with a beam
 of 2.6 mm or more). No run calls the gate with rated panels or windows in the beam, so no other run's result changed.
+
+SEVENTH PASS (1.14), after an independent review of 1.12 and 1.13 found four gaps. NON_REACTIVE_POWDERS drops "Alloy
+718" (also 4047's old name, an Al-Si brazing alloy) and "Alloy 625" (also C62500, an aluminum bronze), and the generic
+"Steel", "Stainless" and "Tool steel" (they take in 17-7PH, A-286 and maraging grades over the list's 1 % line); a
+test beam under 1 mm is refused (schema, and ValueError from rating_irradiance_w_cm2), since the factor isn't fitted
+there and clamping it to 1 mm overstated the rating; and enclosure.panel_rated_beam_mm is type-dependent, so a base's
+stated test beam doesn't carry over to new panels after an enclosure.type change (baseline() doesn't state it, so no
+caller that builds on it has to restate it).
 
 DESIGN SCHEMA (all lengths in mm unless named otherwise; booleans mean "in the design", not "bought yet")
 ------------------------------------------------------------------------------------------------------
@@ -150,7 +158,8 @@ enclosure:  type: "metal_box" | "metal_cabinet" | "commercial_class1" | "laser_p
             beam_path_enclosed: bool          (fiber to plate, no open beam outside the enclosure)
             scan_cone_surfaces: "thick_metal" | "watched" | "rated_panel" | "thin_unwatched" | "unknown"
                           (rated_panel: give scan_cone_min_distance_m and panel_rated_w_cm2, the panel's 100 s rating;
-                           1.13: and panel_rated_beam_mm, the 1/e diameter of its test beam, if wider than 1 mm)
+                           1.13: and panel_rated_beam_mm, the 1/e diameter of its test beam, if wider than 1 mm;
+                           1.14: type-dependent, and at least 1 mm)
                           (thick_metal: give scan_cone_material, "aluminum" | "steel" | "stainless" | "copper", and
                            scan_cone_thickness_mm; the gate screens that plate at the laser's power (guard_screen))
                           (every surface a stalled or misdirected beam can reach through the process window:
@@ -160,7 +169,7 @@ enclosure:  type: "metal_box" | "metal_cabinet" | "commercial_class1" | "laser_p
             windows: [{"name", "od_1070": float | None, "eye_accessible": bool, "sees": "direct" | "specular" |
                        "diffuse" | "none", "distance_m": float, "rated_for": "direct" | "diffuse",
                        "rated_w_cm2": float, "rated_s": float, "rated_beam_mm": float (1.13: the rating's test
-                       beam, 1/e diameter; 1 mm unless stated)}]   (a window rating at 1070 nm, e.g. NoIR YAGW125:
+                       beam, 1/e diameter, >= 1 mm; 1 mm unless stated)}]   (a window rating at 1070 nm, e.g. NoIR YAGW125:
                        300 W/cm² for 100 s; it passes a direct view only if that covers the irradiance at its distance.
                        1.8: "sees" unstated = "direct"; "eye_accessible" unstated = true; a window in the direct or
                        specular beam needs the rating even if no eye reaches it. 1.9: "none" on a window an eye can
@@ -238,7 +247,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 
-GATE_VERSION = "1.13"
+GATE_VERSION = "1.14"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -407,9 +416,13 @@ def rating_irradiance_w_cm2(power_w: float, distance_m: float, rated_beam_mm: fl
     """What a panel's or window's 100 s rating (W/cm²) must cover at distance_m past the focus (1.13): the beam's
     power density (the power over its 1/e area, equal to the Gaussian's peak irradiance, which 1.2-1.12 compared) times
     the beam-size factor F(d)/F(rated_beam_mm), at least 1. rated_beam_mm is the 1/e diameter of the beam the rating
-    was tested with: 1 mm (EN 12254's) unless the maker states it."""
+    was tested with: 1 mm (EN 12254's) unless the maker states it, and at least 1 mm (1.14: the fit starts there, and
+    a narrower test beam would overstate the rating, so ValueError)."""
     peak = beam_irradiance_w_cm2(power_w, distance_m, m2, wavelength_nm, beam_diameter_mm, focal_length_mm)
     k_test = beam_size_factor(rated_beam_mm)
+    if float(rated_beam_mm) < BEAM_SIZE_D_MM[0]:
+        raise ValueError(f"rating_irradiance_w_cm2: rated_beam_mm {_r(rated_beam_mm)} is under 1 mm, where the beam-size "
+                         "factor isn't fitted; give a rating tested with a beam of 1 mm or more")
     if peak == 0:
         return 0.0
     w_mm = math.sqrt(2 * float(power_w) / (PI * peak)) * 10          # 1/e² radius, from the peak
@@ -883,13 +896,13 @@ SCHEMA = {
                   "beam_path_enclosed": B,
                   "scan_cone_surfaces": _E("thick_metal", "watched", "rated_panel", "thin_unwatched", "unknown"),
                   "scan_cone_min_distance_m": _N(0, 100, open_lo=True), "panel_rated_w_cm2": _N(0, 1e9, open_lo=True),
-                  "panel_rated_beam_mm": _N(0, 1000, open_lo=True),
+                  "panel_rated_beam_mm": _N(1, 1000),
                   "scan_cone_material": _E(*GUARD_METALS), "scan_cone_thickness_mm": _N(0, 1000, open_lo=True),
                   "access_panels": _L({"name": S, "tool_free": B, "interlocked": B}),
                   "windows": _L({"name": S, "od_1070": _N(0, 30), "eye_accessible": B,
                                  "sees": _E("direct", "specular", "diffuse", "none"), "distance_m": _N(0, 100, open_lo=True),
                                  "rated_for": _E("direct", "diffuse"), "rated_w_cm2": _N(0, 1e9), "rated_s": _N(0, 1e7),
-                                 "rated_beam_mm": _N(0, 1000, open_lo=True)})},
+                                 "rated_beam_mm": _N(1, 1000)})},
     "interlocks": {"devices": _L({"part": S, "kind": _E("tongue_direct_opening", "coded", "guard_lock", "hinge_safety",
                                                         "plain_reed", "microswitch", "software_only"),
                                   "channels": _N(0, 10, integer=True), "on": S}),
@@ -943,7 +956,7 @@ AREA_PREFIX = {"laser": "LAS", "gas": "GAS", "powder": "POW", "electrical": "ELE
 TYPE_DEPENDENT = {
     "enclosure.type": ("enclosure", ["wall_material", "wall_thickness_mm", "scan_cone_surfaces", "scan_cone_material",
                                      "scan_cone_thickness_mm", "scan_cone_min_distance_m", "panel_rated_w_cm2",
-                                     "access_panels", "windows", "beam_path_enclosed"]),
+                                     "panel_rated_beam_mm", "access_panels", "windows", "beam_path_enclosed"]),
     "gas.supply.kind": ("gas.supply", ["gas_m3_each", "max_release_lpm", "connected", "regulator_rated", "secured",
                                        "space"]),
     "interlocks.logic.part": ("interlocks.logic", ["kind", "pl", "manual_reset"]),
@@ -1397,18 +1410,18 @@ _DATE_WORDS = {"lot", "batch", "received", "bought", "purchased", "dated", "date
 # 1.12: the closed list. Iron, steel, nickel, cobalt, copper, tungsten and molybdenum alloys that LPBF machines print,
 # with no more than about 1 % aluminum or titanium (IN718: Ti up to 1.15 %) and no beryllium, magnesium or lithium;
 # CuCrZr's zirconium is a trace (0.05-0.25 %), and niobium is only an alloying addition (IN718 ~5 %, IN625 ~3.6 %,
-# GRCop's bound in Cr2Nb). There are 74 names. Left out on purpose, so taken as reactive: gamma-prime nickel alloys
+# GRCop's bound in Cr2Nb). There are 69 names. Left out on purpose, so taken as reactive: gamma-prime nickel alloys
 # with a few percent of aluminum and titanium (Haynes 282, IN738LC, IN939, Monel K-500), aluminum bronzes, beryllium,
 # zirconium and titanium coppers (C17200, C15000, C19900), brasses, and names too vague to rule those out ("bronze",
-# "copper alloy", "nickel alloy", "maraging steel"). Add a name only after checking its composition.
+# "copper alloy", "nickel alloy", "maraging steel", and since 1.14 "steel", "stainless" and "tool steel", which take
+# in 17-7PH, A-286 or maraging grades), and "Alloy 718" and "Alloy 625" (1.14: also an Al-Si brazing alloy, 4047's
+# old name, and the aluminum bronze C62500). Add a name only after checking its composition and its other meanings.
 NON_REACTIVE_POWDERS = {
     "steels": ("316L", "316", "316LN", "316Ti", "304L", "304", "17-4PH", "15-5PH", "420", "410", "430", "440C", "PH1",
                "GP1", "1.4404", "1.4401", "1.4542", "1.4545", "UNS S31603", "UNS S17400", "X2CrNiMo17-12-2", "4140",
-               "4340", "8620", "H13", "1.2344", "MS1", "18Ni300", "Maraging 300", "1.2709", "Stainless", "Steel",
-               "Tool steel"),
-    "nickel": ("IN718", "Inconel 718", "Alloy 718", "UNS N07718", "2.4668", "IN625", "Inconel 625", "Alloy 625",
-               "UNS N06625", "2.4856", "Hastelloy X", "Hastelloy C-276", "Nickel 200", "Monel 400", "Invar 36",
-               "Nickel", "Ni"),
+               "4340", "8620", "H13", "1.2344", "MS1", "18Ni300", "Maraging 300", "1.2709"),
+    "nickel": ("IN718", "Inconel 718", "UNS N07718", "2.4668", "IN625", "Inconel 625", "UNS N06625", "2.4856",
+               "Hastelloy X", "Hastelloy C-276", "Nickel 200", "Monel 400", "Invar 36", "Nickel", "Ni"),
     "cobalt": ("CoCrMo", "CoCr", "CoCrW", "MP1", "F75", "Stellite 6", "Stellite 21", "Cobalt", "Co"),
     "copper": ("Copper", "Cu", "CuCrZr", "CuCr1Zr", "C18150", "GRCop-42", "GRCop-84", "CuNi2SiCr", "CuSn10"),
     "refractory": ("Tungsten", "W", "Molybdenum", "Mo"),

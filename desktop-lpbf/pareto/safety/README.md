@@ -6,7 +6,7 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (12:00 UTC):** `gate.py` 1.13, which fails closed after six independent reviews, screens beam-catch plates
+**Status (12:00 UTC):** `gate.py` 1.14, which fails closed after seven independent reviews, screens beam-catch plates
 at the laser's power, credits a non-reactive powder only by a closed list of names (1.12) and rates panels and windows
 with the EN 12254 beam-size factor (1.13, from PR 419), with its stable API, the rule list and tests; `options.csv` v2 with 77 safety options, 63 of them priced from today's vendor reads
 ([`reads/`](reads)), each one checked by the gate; the 300 W hazard numbers for the box and for bought enclosures
@@ -94,10 +94,10 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
 **The gate fails closed (since 1.6).** A design that leaves out, misspells or contradicts an input fails that area's
 -00 rule or the rule that needs it, instead of passing by default; a type change (`enclosure.type`,
 `gas.supply.kind`) must restate the fields that depend on it (`gate.TYPE_DEPENDENT`), and a non-reactive powder counts
-only by name (`gate.NON_REACTIVE_POWDERS`, 1.12). Six independent reviews probed it for false passes and crashes, and
+only by name (`gate.NON_REACTIVE_POWDERS`, 1.12). Seven independent reviews probed it for false passes and crashes, and
 their probes are tests. Since 1.13 a panel's or window's rating is compared with the beam's power density times the
 EN 12254 beam-size factor (`gate.rating_irradiance_w_cm2`), as PR 419 rates its barriers. [Version notes](#version-notes-what-each-gate-version-changed-for-callers) at the end say what
-each version changed and what it did to the other runs' results; 1.12 and 1.13 changed none of them.
+each version changed and what it did to the other runs' results; 1.12, 1.13 and 1.14 changed none of them.
 
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
   design still needs (with week estimates), `approval_weeks` (`parallel`: the longest approval track, which runs
@@ -148,6 +148,8 @@ each version changed and what it did to the other runs' results; 1.12 and 1.13 c
     `gate.NON_REACTIVE_POWDERS`, matched whole; the name parser of 1.8–1.11 is gone.
   - 1.13: panel and window ratings with the EN 12254 beam-size factor (`rating_irradiance_w_cm2`,
     `beam_size_factor`; optional `enclosure.panel_rated_beam_mm` and `windows[].rated_beam_mm`), from PR 419.
+  - 1.14: the seventh review's 4 findings: "Alloy 718", "Alloy 625" and the generic steel names leave the list, a
+    test beam under 1 mm is refused, and `panel_rated_beam_mm` is type-dependent.
   
   [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
@@ -619,7 +621,7 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
-### B2. Beam-catch screening at the laser's power (gate 1.13, guard_screen; Edison task d071c346 in sources.md)
+### B2. Beam-catch screening at the laser's power (gate 1.14, guard_screen; Edison task d071c346 in sources.md)
 
 | Quantity | Value | Basis |
 |---|---|---|
@@ -656,7 +658,7 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 4.4 s; melts at cold absorptance | PR 266 §2 screening |
 | Reading | a cabinet's sheet-steel walls hold a stationary 300 W beam for seconds at most by this screen, so a bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the beam held inside an inner opaque chamber (as in the box) | estimate |
 
-### D2. Rated panels and windows with the EN 12254 beam-size factor (gate 1.13, rating_irradiance_w_cm2; PR 419's method)
+### D2. Rated panels and windows with the EN 12254 beam-size factor (gate 1.14, rating_irradiance_w_cm2; PR 419's method)
 
 | Quantity | Value | Basis |
 |---|---|---|
@@ -735,12 +737,12 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
   corrects. A second independent review, of 1.7, found 15 more (see "Version notes" at the end); 1.8 fails or
   handles them, and their probes are tests too. A third, of 1.8, found 10 more (see "Version notes"),
   which 1.9 fails or handles, a fourth, of 1.9, found 11 more, which 1.10 fails or handles, a fifth, of 1.10,
-  found 9 more, which 1.11 fails or handles, and a sixth, of 1.11, found 27 more powder names, which 1.12's closed
-  list fails. What remains:
+  found 9 more, which 1.11 fails or handles, a sixth, of 1.11, found 27 more powder names, which 1.12's closed
+  list fails, and a seventh, of 1.12 and 1.13, found 4 more, which 1.14 fixes. What remains:
   - a design merged onto the baseline inherits FT-1's optics unless it restates them (f = 420 mm would change the
     LSI panel check); since 1.8 an optic left as `None` fails instead;
   - the powder check reads the name, not a materials database. Since 1.12 a non-reactive flag counts only on one of
-    the 74 names in `gate.NON_REACTIVE_POWDERS`, matched whole, so any other name, or a listed one with a size or lot
+    the 69 names in `gate.NON_REACTIVE_POWDERS` (1.14), matched whole, so any other name, or a listed one with a size or lot
     added, is taken as reactive (a false fail that only asks for argon). A name that is simply false ("316L" for an
     aluminum powder) is still believed. The list's line between non-reactive and reactive (at most about 1 %
     aluminum or titanium) is this run's, not a standard's: NFPA 484 wasn't read. A non-reactive powder still gets
@@ -1029,9 +1031,33 @@ comparing it with a barrier's rating. 1.2–1.12 compared the rating with the pe
   - the controls run's 93 options at `82049627`: identical;
   - the commercial run's 51 rows at `fef88f78`: identical;
   - the chamber run's own check of its 18 options at `0976fe31`: identical;
-  - this folder's 18 chambers, routes, bundles and NHZ tables: identical; of its 77 options only `SAF-ENC-LSI-HARDWALL`
-    changes.
+  - this folder's 18 chambers, routes, bundles and NHZ tables: identical (`nhz.py` gains a section, D2, with the 1 mm
+    equivalents and where each rated barrier holds); of its 77 options only `SAF-ENC-LSI-HARDWALL` changes.
 
   No run calls the gate with rated panels or windows in the beam. The process run's `options_data.py` copies 1.11's
   panel check (`GATE18_PANEL_M`, `GATE18_PANEL_W_CM2`: the LSI sheets at 0.3 m) as a constraint on its optics. Under
   1.13 that constraint holds only with a rating for a wider beam, so that run (or the synthesis) should recheck it.
+
+**1.14 closes 4 gaps that a seventh independent review found in 1.12 and 1.13.** It found no crashes, and its
+recomputation of the beam-size numbers (12,586 W/cm² at 0.3 m, 1.16 m, 2.6 mm) matched. The probes are tests
+(`test_fail_closed_114`; 22 tests pass). What a caller may notice:
+- **"Alloy 718" and "Alloy 625" leave `NON_REACTIVE_POWDERS`.** "718" is also the original brazing name of 4047
+  (BAlSi-4, aluminum with 12 % silicon; [Airgas](https://www.airgas.com/product/Welding-Products/Filler-Metal/TIG-Rod-%28GTAW%29/TIG-Rod---Aluminum/p/ATC404736062)),
+  and "625" the old number of C62500, an aluminum bronze
+  ([MakeItFrom](https://www.makeitfrom.com/material-properties/UNS-C62500-Aluminum-Iron-Bronze)). "Inconel 718",
+  "IN718", "UNS N07718", "Inconel 625", "IN625" and the W.Nr. numbers stay.
+- **So do the generic "Steel", "Stainless" and "Tool steel"** (and with them "stainless steel"). They take in grades
+  over the list's 1 % line, such as maraging 350 (about 1.4 % Ti), A-286 (about 2 % Ti), 17-7PH and PH 13-8 Mo (about
+  1.1–1.5 % Al) and FeCrAl, while "Maraging steel" was already refused. Give the grade. The list has 69 names now.
+- **A rating's test beam under 1 mm is refused** (`rated_beam_mm` and `panel_rated_beam_mm` fail LAS-00, and
+  `rating_irradiance_w_cm2` raises `ValueError`). 1.13 held it to 1 mm, which credits a narrower test beam's higher
+  rating at our wider beam; the factor isn't fitted below 1 mm.
+- **`enclosure.panel_rated_beam_mm` is type-dependent.** A base that states it no longer passes its test beam on to new
+  panels after an `enclosure.type` change (the change has to restate it; `None` means a 1 mm test). `baseline()`
+  doesn't state it, so callers that build on it are unaffected.
+- **Effect on the other runs, re-run in `/tmp` at their newest heads with 1.13 and with 1.14:**
+  - the optimizer's 132 gate cases at `a76ab841`: identical (72 strict passes, all 132 if confirmed);
+  - the controls run's 94 options at `9384d39a`: identical;
+  - the commercial run's 51 rows at `ceb794db`: identical;
+  - the chamber run's own check of its 18 options at `bb36672c`: identical;
+  - this folder's 77 options, 18 chambers, routes, bundles and NHZ tables: identical apart from the version string.
