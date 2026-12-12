@@ -30,8 +30,9 @@ def gas_text(row):
         return (f"Its gas is the T3 BO's best case ({lv.meta['case']}: {lv.meta['lpm']:g} L/min, slot "
                 f"{lv.meta['slot_h']:g} mm, collector opening {lv.meta['col_h']:g} mm, {lv.meta['screens']} screens): "
                 f"peak shear {g['shear_Pa']:.3f}-{g['shear_hi_Pa']:.3f} Pa against the 0.118 Pa top of the lift "
-                f"range, {g['sheet_share']:.0f} % of the bars at 2.5 m/s 3 mm up, {g['fume_pct']:.0f} % of the fume "
-                f"caught (OpenFOAM, coarse mesh, scaled; [`bo_t3gas/README.md`](bo_t3gas/README.md)).")
+                f"range, {g['sheet_share']:.0f} % of the bars at 2.5 m/s 3 mm up (coarse, not scaled), "
+                f"{g['fume_coarse_pct']:.0f} % of the fume caught on the coarse mesh ({g['fume_pct']:.0f} % with the drawn "
+                f"case's fine-mesh offset) (OpenFOAM; [`bo_t3gas/README.md`](bo_t3gas/README.md)).")
     return ("It rests on the unsettled T3 gas shear of the drawn nozzle at 86 L/min (0.106-0.142 Pa against the "
             "0.118 Pa top of the lift range).")
 

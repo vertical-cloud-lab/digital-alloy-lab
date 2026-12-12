@@ -287,15 +287,18 @@ def plot(res, front, kn, path):
     kd = k["design"]
     klab = (f"knee: {kd.get('laser', kd['family'])}, {kd.get('bed', '')}, crew {kd['crew']}\n"
             f"${k['price'][1] / 1000:,.1f}k expected, {k['weeks'][1]:.1f} wk, F = {k['function']:.2f}")
-    ax.annotate(klab, (k["weeks"][1], k["function"]), xytext=(0.015, 0.30), textcoords="axes fraction", fontsize=19,
+    ax.annotate(klab, (k["weeks"][1], k["function"]), xytext=(0.38, 0.12), textcoords="axes fraction", fontsize=19,
                 color=ink, arrowprops=dict(arrowstyle="-", color=ink2, lw=1.5))
     t3f = [r for r in front if r["design"].get("bed") in ("t3", "d40_then_t3")]
     if t3f:                                          # the sub-size E8 bar designs: label the fastest one
-        b = min(t3f, key=lambda r: (r["weeks"][1], -r["function"]))
+        w0 = min(r["weeks"][1] for r in t3f)
+        fast = sorted((r for r in t3f if r["weeks"][1] <= w0 + 0.05), key=lambda r: r["price"][1])
+        b, hi = fast[0], max(fast, key=lambda r: r["function"])
         gas = S.LEVELS["t3_gas"].get(b["design"].get("t3_gas", "drawn"))
         lpm = gas.meta.get("lpm", 86.0) if gas is not None else 86.0
-        tlab = (f"sub-size E8 bars (T3 bed), argon {lpm:g} L/min\n"
-                f"fastest: ${b['price'][1] / 1000:,.1f}k, {b['weeks'][1]:.1f} wk, F = {b['function']:.2f}")
+        rng = (f"F = {b['function']:.2f} at ${b['price'][1] / 1000:,.1f}k" + (
+            f" to {hi['function']:.2f} at ${hi['price'][1] / 1000:,.1f}k" if hi is not b else ""))
+        tlab = f"sub-size E8 bars (T3 bed), argon {lpm:g} L/min\nfastest, {w0:.1f} wk: {rng}"
         ax.annotate(tlab, (b["weeks"][1], b["function"]), xytext=(0.52, 0.965), textcoords="axes fraction",
                     fontsize=19, color=ink, va="top", arrowprops=dict(arrowstyle="-", color=ink2, lw=1.5))
     ax.set_xlabel("Weeks to first print, expected (working weeks from Mon Dec 14, holidays not counted)", color=ink)

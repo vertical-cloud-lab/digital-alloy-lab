@@ -278,6 +278,8 @@ def t3_route_levels():
 # --------------------------------------------------------------------------------------------------------------
 BO_RUNS = HERE / "bo_t3gas" / "runs.csv"
 BO_MED_F, BO_FINE_F = 0.109 / 0.122, 0.142 / 0.122   # the drawn case's medium/coarse and fine/coarse peak shear (86 L/min)
+BO_FUME_ADD = 95.821 - 86.125    # the drawn case's fume caught, fine minus coarse (86 L/min): the drawn level is scored on
+                                 # the fine mesh's 93 %, so a coarse BO case gets the same offset (capped at 100 %)
 
 
 def bo_best():
@@ -300,7 +302,7 @@ def bo_best():
         s_sh = (clip01((1.2 - lo) / 0.4) + clip01((1.2 - hi) / 0.4)) / 2
         s_sh = max(s_sh, 1e-6)
         s_sp = max(clip01(r.coverage_pct / 80.0), 1e-6)
-        s_fu = max(clip01((r.fume_caught_pct - 80.0) / 20.0), 1e-6)
+        s_fu = max(clip01((min(100.0, r.fume_caught_pct + BO_FUME_ADD) - 80.0) / 20.0), 1e-6)
         return 0.15 * math.log(s_sh) + 0.05 * math.log(s_sp) + 0.05 * math.log(s_fu)
 
     df = df.assign(_s=[score(r) for r in df.itertuples()]).sort_values(["_s", "lpm"], ascending=[False, True])
@@ -316,7 +318,8 @@ def t3_gas_levels():
     if b is not None:
         g = dict(sheet_mean=b["sheet_mean_m_s"], sheet_share=b["coverage_pct"],
                  shear_Pa=b["shear_coarse_Pa"] * BO_MED_F, shear_hi_Pa=b["shear_coarse_Pa"] * BO_FINE_F,
-                 fume_pct=b["fume_caught_pct"], flow_L_min=b["lpm"])
+                 fume_pct=min(100.0, b["fume_caught_pct"] + BO_FUME_ADD), fume_coarse_pct=b["fume_caught_pct"],
+                 flow_L_min=b["lpm"])
         out.append(Level("t3_gas", "bo", (f"best of the T3 gas BO's cases ({b['case']}): {b['lpm']:g} L/min, slot {b['slot_h']:g} mm, collector "
                                           f"opening {b['col_h']:g} mm, {int(b['screens'])} screens"), (), (),
                          dict(lpm=float(b["lpm"]), gas=g, case=b["case"], slot_h=b["slot_h"], col_h=b["col_h"],

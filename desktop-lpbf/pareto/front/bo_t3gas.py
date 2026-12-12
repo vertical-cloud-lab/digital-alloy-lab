@@ -291,6 +291,34 @@ def cmd_report(a):
               f"({b.shear_fine_est_Pa:.3f} Pa scaled), fume {b.fume_caught_pct:.0f} %.", ""]
     else:
         L += ["**No design run so far passes** (fine-scaled shear ≤ 0.118 Pa with fume ≥ 80 %).", ""]
+    drawn = df[df.case.eq("t3-coarse-q86")]
+    if len(best) and len(drawn):
+        b, d0 = best.iloc[0], drawn.iloc[0]
+        L += ["**What the cases show:**", "",
+              f"- The drawn nozzle at its 86 L/min puts {d0.shear_fine_est_Pa:.3f} Pa on the bars once scaled to the fine "
+              f"mesh ({d0.shear_coarse_Pa:.3f} Pa coarse; the repo's own fine mesh read 0.142 Pa), over the lift "
+              f"range's top. Turning the flow down to 70 L/min brings it under (0.097 Pa) but leaves only 33 % of the "
+              f"bars in the 2.5 m/s sheet.",
+              "- A taller slot is the lever. At 5 mm, the same 80-90 L/min leaves the slot slower and thicker, so the "
+              "sheet 3 mm up keeps its speed while the shear at the powder falls by about a third. The SAAS fits put "
+              "the flow and the slot height first for coverage and shear, and the collector's opening first for the "
+              "fume (a 4 mm opening let a third of the fume escape).",
+              f"- Best that passes: `{b.case}` ({b.lpm:g} L/min, {b.slot_h:g} mm slot, {b.col_h:g} mm collector "
+              f"opening, {int(b.screens)} screens): {b.coverage_pct:.0f} % of the bars at 2.5 m/s, "
+              f"{b.shear_fine_est_Pa:.3f} Pa scaled, {b.fume_caught_pct:.0f} % of the fume (coarse). The change from the "
+              "drawn nozzle is two dimensions on the MK-27 drawings (and a 1 mm taller screen pack), made before the "
+              "pieces are ordered."]
+        try:
+            import space as S
+            fb = S.bo_best()
+            if fb is not None:
+                L.append(f"- The front's `t3_gas = bo` level uses `{fb['case']}`: the best of the passing cases on the "
+                         "function score's own gas terms (shear 0.15, sheet 0.05, fume 0.05), with the drawn case's "
+                         "fine-mesh fume offset (+9.7 points) so that it is scored like the drawn level "
+                         "(`space.bo_best`).")
+        except Exception as e:                                              # noqa: BLE001
+            L.append(f"- (space.bo_best not read: {e})")
+        L.append("")
     if ls_last:
         L += ["**What matters (SAAS median lengthscales of the last fit; short = the output depends on it):**", "",
               "| output | " + " | ".join(NAMES) + " |", "|---|" + "---|" * len(NAMES)]

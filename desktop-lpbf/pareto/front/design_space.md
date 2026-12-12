@@ -225,3 +225,13 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
     with the safety switch, the head on a bolted closed riser, 12.7 mm aluminium. This replaces the 08:30 restatement.
   - Not folded: the chamber run's CH-16 (a stock Wiegmann box with a bolted plate portal, 74 Hz, $5,641-9,405,
     4-21 days). It replaces box and frame together, and the chamber is not on the knee's critical path.
+- **09:31-09:40 UTC: sibling check 5 (gate 1.9) and a fair score for the BO's gas cases.**
+  - Gate 1.9 merged (safety `e4a70a13`, its 17 tests pass). The safety run re-ran this branch's 132 gate cases at
+    `6069ad85` under 1.9: identical, with 72 strict passes and all 132 passing if confirmed. Bought machines here carry
+    a generic 120 V 20 A cord-and-plug circuit, and the commercial run's all-in prices their real electrical work. So
+    1.9's lockable-disconnect rule for hardwired circuits does not reach them.
+  - The `bo` gas level now scores fume capture with the drawn case's fine-minus-coarse offset (+9.7 points, 86.1 %
+    coarse against 95.8 % fine at 86 L/min). Why: the `drawn` level is scored on the fine mesh's 93 %, so the coarse
+    BO cases were penalized about 10 points for the mesh alone. The BO's own constraint (fume >= 80 %) stays on the
+    coarse value, the stricter of the two. Coverage at 2.5 m/s is not offset, because a share can't be scaled
+    (the gas runs' note), so the BO cases' coverage is the coarse mesh's, which is lower than the fine mesh's.
