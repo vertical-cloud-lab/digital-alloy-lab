@@ -1434,6 +1434,45 @@ def step(state="FT-1"):
           f"({path.stat().st_size / 1e6:.1f} MB)")
 
 
+# #408: the LRS-350 shelf's flat pattern, for SendCutSend (H2c). The shelf as cabinet() draws it, in its own frame:
+# s along the supply (0 at u0 + 10), the leg under the supply 97 out from the panel, the upright leg 62 up from the
+# under-leg's bottom face; every hole an M4 clearance (4.5). Cut file only: outline and holes, as fab/parts.py's
+# export_dxf; the bend is given in SHELF_FLAT["bend"] and the parts list.
+SHELF = dict(t=2.03, L=195.0, under=97.0, up=62.0, hole=4.5, r=2.03, k=0.44,      # 0.080 in. 5052-H32
+             under_holes=[(s_, w_) for s_ in (22.5, 172.5) for w_ in (34.5, 84.5)],  # up into the supply's bottom
+             up_holes=[(22.5, 14.5), (172.5, 14.5), (30.0, 50.0), (165.0, 50.0)])   # its side M4; M4 into the panel
+
+
+def shelf_flat():
+    """The shelf's flat pattern: outline, holes (x, y, d) and the bend line, y from the under-leg's free edge."""
+    t, r, k = SHELF["t"], SHELF["r"], SHELF["k"]
+    ba = math.pi / 2 * (r + k * t)                     # 90 deg bend allowance
+    a = SHELF["under"] - (t + r)                       # the under-leg's flat part
+    b = SHELF["up"] - (t + r)                          # the upright leg's flat part
+    holes = [(s_, SHELF["under"] - w_, SHELF["hole"]) for s_, w_ in SHELF["under_holes"]]
+    holes += [(s_, a + ba + (h_ - (t + r)), SHELF["hole"]) for s_, h_ in SHELF["up_holes"]]
+    W = SHELF["L"]
+    return dict(outline=[(0.0, 0.0), (W, 0.0), (W, a + ba + b), (0.0, a + ba + b)], holes=holes,
+                bend=dict(y=a + ba / 2, angle=90.0, inside_r=r, k=k, allowance=round(ba, 3)), size=(W, a + ba + b))
+
+
+def shelf_dxf(path=None):
+    """Write the shelf's cut file (outline and holes, mm) to out/H2c-shelf.dxf."""
+    import ezdxf
+    f = shelf_flat()
+    path = path or OUT / "H2c-shelf.dxf"
+    doc = ezdxf.new("R2010")
+    doc.units = ezdxf.units.MM
+    msp = doc.modelspace()
+    msp.add_lwpolyline(f["outline"], close=True)
+    for x, y, d in f["holes"]:
+        msp.add_circle((x, y), d / 2)
+    doc.saveas(str(path))
+    print(f"wrote {path}: {f['size'][0]:.1f} x {f['size'][1]:.2f} mm flat, {len(f['holes'])} holes, bend at y "
+          f"{f['bend']['y']:.2f} (90 deg, inside R {f['bend']['inside_r']:g}, K {f['bend']['k']:g})")
+    return path
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "check":
@@ -1451,8 +1490,10 @@ def main():
     elif cmd == "step":
         for st in (sys.argv[2:] or ["FT-1"]):
             step(st)
+    elif cmd == "shelf-dxf":
+        shelf_dxf()
     else:
-        raise SystemExit(f"unknown command {cmd} (check, render, parts, step)")
+        raise SystemExit(f"unknown command {cmd} (check, render, parts, step, shelf-dxf)")
 
 
 if __name__ == "__main__":
