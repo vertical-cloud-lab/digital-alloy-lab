@@ -1,5 +1,5 @@
 {
- "read": "2026-12-12, 11:03-11:15 UTC",
+ "read": "2026-12-12, 11:03-11:15 UTC (MK-09g at 5/16 in.: 11:20)",
  "site": "https://app.sendcutsend.com (no login)",
  "how": "headed Chrome on the runner, its traffic through a lab Pi (exit network BYU's), a fresh profile deleted afterwards; the same files OSH Cut quoted; 'Add to cart' never pressed, no field typed but the quantity",
  "parts": {
@@ -26,7 +26,34 @@
    "arrives": "2026-12-15",
    "read_utc": "2026-12-12T11:05:46Z",
    "shot": "MK-09g-F_q2.png",
-   "note": "cut only, as at OSH Cut: BYU drills and taps the 3 M5 edge holes in each. SendCutSend also stocks 5/16 in. (.313) 6061-T6, the drawn thickness, which OSH Cut doesn't: its list showed $5.58 for one at .313 against $6.41 at .375 (not read at qty 2). Cut at .313, the gussets need no off-center edge holes"
+   "note": "cut only, as at OSH Cut: BYU drills and taps the 3 M5 edge holes in each. SendCutSend also stocks 5/16 in., the drawn thickness, which OSH Cut doesn't: MP-MK-09g-sendcutsend-flat-5-16in"
+  },
+  "MK-09g-5/16": {
+   "file": "MK-09g-F.dxf",
+   "osh_row": "MP-MK-09g-F-oshcut-flat-standard",
+   "oid": "MP-MK-09g-sendcutsend-flat-5-16in",
+   "material": "6061 T6 Aluminum",
+   "thickness_in": ".313",
+   "qty": 2,
+   "units": "mm (confirmed; read as 55 x 23.2 mm)",
+   "services": [],
+   "finishing": "none (default)",
+   "price_each": 3.91,
+   "subtotal": 7.82,
+   "price_q1": 5.58,
+   "breaks": {
+    "2": 3.91,
+    "10": 3.16,
+    "50": 2.52,
+    "100": 2.2,
+    "1000": 2.03
+   },
+   "arrives": "2026-12-15",
+   "read_utc": "2026-12-12T11:20:56Z",
+   "shot": "MK-09g-F_313_q2.png",
+   "description": "MK-09g: the two trapezoid gussets laser-cut from 5/16 in. 6061-T6, the drawn thickness (7.94; 8.0 in ft_model), at SendCutSend; BYU drills and taps the 3 M5 edge holes in each on the plate's mid-plane, as drawn",
+   "thickness": "7.94 mm (5/16 in.), as drawn (8.0 in ft_model): the state runs as drawn apply",
+   "note": "cut only: BYU drills and taps the 3 M5 edge holes in each, as drawn. OSH Cut stocks no 5/16 in., so its rows are 3/8 in."
   },
   "MK-15d": {
    "file": "MK-15d.step",

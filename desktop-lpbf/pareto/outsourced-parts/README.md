@@ -4,7 +4,7 @@ BYU only assembles: every custom piece of the fast-track machine (MK-01 to MK-30
 [`fab/out/pieces.json`](../../fast-track/fab/out/pieces.json)) is bought from an outside shop or a catalog, and
 BYU does at most drill-press and hand work. This folder finds the cheapest route for each piece that arrives in
 time, prices what simplifying a piece saves, and fits price and lead time to the piece's machining so an unquoted
-variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 723 rows, the shared
+variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 724 rows, the shared
 Pareto format, plus 7 bundle rows).
 
 ## Answer
@@ -13,33 +13,33 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
 
 | scope | pieces | outside price | BYU hours | last piece in hand | source |
 |---|---:|---:|---:|---|---|
-| S1 | 11 | $635.13 | 5.3 | Dec 28 (day 14) | [`out/best.md`](out/best.md) |
-| S1 + S2 | 18 | $1,035.34 | 10.3 | Dec 28 (day 14) | same |
-| through FT-0 | 33 | $2,541.64 | 23.2 | Jan 4 (day 21) | same |
-| **through FT-1, the first print** | **43** | **$2,841.32** | **27.9** | **Jan 5 (day 22)** | same |
+| S1 | 11 | $633.09 | 5.3 | Dec 28 (day 14) | [`out/best.md`](out/best.md) |
+| S1 + S2 | 18 | $1,033.30 | 10.3 | Dec 28 (day 14) | same |
+| through FT-0 | 33 | $2,539.60 | 23.2 | Jan 4 (day 21) | same |
+| **through FT-1, the first print** | **43** | **$2,839.28** | **27.9** | **Jan 5 (day 22)** | same |
 | FT-1T3 add-on (T3 bed) | 22 | $2,147.77 | 15.1 | Jan 6 (day 23) | same |
 | FT-1V add-on | 14 | $2,382.92 | 5.1 | Jan 6 (day 23) | same |
-| all 79 pieces | 79 | $7,316.93 | 48.1 | Jan 6 (day 23) | same |
+| all 79 pieces | 79 | $7,314.89 | 48.1 | Jan 6 (day 23) | same |
 
-1. **Through FT-1, every made piece bought outside comes to $2,841 with 28 BYU hours**, each piece in hand by its
+1. **Through FT-1, every made piece bought outside comes to $2,839 with 28 BYU hours**, each piece in hand by its
    need date ([`lean/README.md`](../../fast-track/lean/README.md)'s early-end dates). Each pick is the cheapest
    quote that had the drawing's tolerances in front of the vendor and that passes the safety screen: Xometry as
    drawn or simplified, JLCCNC with the drawing attached for 13 pieces (finding 6), OSH Cut and SendCutSend for the
    flat redesign and for the five pieces this study moved to sheet (finding 5), and catalog parts. Quotes made
-   from the model alone (JLCCNC's Dec 11 prices, SendCutSend CNC) and the prints bring it to a floor of $2,052
-   ([`out/best.md`](out/best.md), "Floors"). All 79 pieces come to $7,317, down from $10,165 before JLCCNC's
+   from the model alone (JLCCNC's Dec 11 prices, SendCutSend CNC) and the prints bring it to a floor of $2,050
+   ([`out/best.md`](out/best.md), "Floors"). All 79 pieces come to $7,315, down from $10,165 before JLCCNC's
    drawing-attached quotes.
 2. **The planned dates now cost little; earlier dates or slack still cost a lot**
    ([`out/best_tradeoff.csv`](out/best_tradeoff.csv)):
 
    | every need date moved by | through FT-1, at the vendor's date | with 2 business days of slack |
    |---|---:|---:|
-   | −3 days | $4,530.93 | $7,658.04 |
-   | as planned | **$2,841.32** | $4,530.93 |
-   | +3 days | $2,832.60 | $2,922.21 |
-   | +5 days | $2,832.60 | $2,832.60 |
-   | +7 days | $2,808.34 | $2,832.60 |
-   | +10 days or more | $2,808.34 | $2,808.34 |
+   | −3 days | $4,528.89 | $7,656.00 |
+   | as planned | **$2,839.28** | $4,528.89 |
+   | +3 days | $2,830.56 | $2,920.17 |
+   | +5 days | $2,830.56 | $2,830.56 |
+   | +7 days | $2,806.30 | $2,830.56 |
+   | +10 days or more | $2,806.30 | $2,806.30 |
 
    S1 and S2's three costliest machined pieces now go to JLCCNC's Standard build (made in China, in hand Dec 28),
    and most of FT-0's to Xometry's economy tier (made abroad, in Dec 31, in hand Jan 4 because BYU is closed Dec 31
@@ -101,10 +101,10 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    taps the six edge holes (0.9 h with receiving). MK-15d, the AE sensor hold-down, is a 2 mm strip bent twice:
    $23.69 at OSH Cut's Standby, in hand Jan 4, against $168.17 at Xometry economy, in hand Jan 6. SendCutSend's
    configurator, read later with the same files ([`sendcutsend_more.py`](sendcutsend_more.py),
-   [`out/sendcutsend/`](out/sendcutsend/)), came in lower for both: $9.86 the pair, in hand Dec 16, and $15.98,
-   in hand Dec 17. So those are the picks, and through FT-1 the two take $407 off the Xometry prices. SendCutSend
-   also stocks 5/16″ 6061-T6, the gussets' drawn thickness; cut from that, they would need no off-center edge holes
-   (its list showed $5.58 for one, not read for two).
+   [`out/sendcutsend/`](out/sendcutsend/)), came in lower for both. SendCutSend stocks 5/16″ 6061-T6, the
+   gussets' drawn thickness, and cuts the pair from it for $7.82, in hand Dec 16 ($9.86 in 3/8″). MK-15d is
+   $15.98, in hand Dec 17. So those are the picks: the gussets as drawn, with their edge holes on the mid-plane,
+   and through FT-1 the two take $409 off the Xometry prices.
 
    The cube's own pieces (FT-1V) never went through the flat study. Three of them are box pieces at the cube's
    sizes, so the flat study's builders make them as they made the box's ([`oshcut_cube.py`](oshcut_cube.py),
@@ -177,6 +177,7 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    the flange-to-beam angle bracket and 0.86 mm of the head's plug keep-out (1.25 and 1.62 as drawn). Drilling
    the edge holes 4.0 mm from the face toward that part, instead of on the plate's mid-plane, puts all the extra
    1.5 mm on the open side and keeps every drawn gap. Both gussets are then the same part, one mounted flipped.
+   That matters only for OSH Cut's 3/8″ plate: the pick is now SendCutSend's 5/16″, the drawn thickness.
    MK-15d as quoted (bent sheet on the model's mold lines, below) gives 0 clashes and 0 beam hits in FT-1 and
    FT-1V. So do the cube's flat pieces in FT-1V (573 parts). That lane also swaps in the bent 1/4″ 304 carriage
    bracket, MK-08e: it is FT-1's pick, and the cube shares it. Swept over the X-LSM100B's full travel (13
@@ -255,7 +256,7 @@ $47.56 each for ten. In the second session the four simplified pieces were set u
 the same prices. MK-10c-S showed $79.00 for a moment while the dialog re-priced, then $93.44. No bot check
 appeared. The rig was stopped after each session and its browser profile deleted.
 
-SendCutSend (`sendcutsend_more.py`) was read 2026-12-12 at 11:03–11:15 UTC in its configurator
+SendCutSend (`sendcutsend_more.py`) was read 2026-12-12 at 11:03–11:15 UTC (MK-09g in 5/16″ at 11:20) in its configurator
 (`app.sendcutsend.com`), with no login, through the lab Pi rig in a fresh browser profile. It got the same DXF and
 STEP files OSH Cut quoted ([`out/flat/`](out/flat/)), the same material and thickness (304 at 0.030″ for MK-12b),
 the services OSH Cut was given where SendCutSend offers them, finishing at its default (none, except the
@@ -267,6 +268,7 @@ which sit behind checkout, were not read. Screenshots and the record are in [`ou
 
 | piece | SendCutSend settings | price | arrives (for the Dec 14 order) | OSH Cut's pick for it |
 |---|---|---:|---|---:|
+| MK-09g, two gussets | 6061-T6 0.313″ (5/16″, as drawn), cut only | $7.82 | Dec 16 | $25.71, Standard (3/8″) |
 | MK-09g-F, two gussets | 6061-T6 0.375″, cut only | $9.86 | Dec 16 | $25.71, Standard |
 | MK-15d, AE hold-down | 5052-H32 0.080″, the 2 bends found in the STEP | $15.98 | Dec 17 | $23.69, Standby |
 | MK-01c-F, the cube's deck | 6061-T6 0.375″, M5 taps on the 4 Ø4.2 holes, M3 90° countersinks on the 4 Ø3.4, its default deburring | $194.14 | Dec 17 | $79.38, Standby |
@@ -339,7 +341,7 @@ Run them in that order. The quotes themselves were run with
   ([`out/xometry/results/391-f-ports.json`](out/xometry/results/391-f-ports.json)). That line is the most likely
   to be re-priced at order.
 - **Economy at zero slack.** Through FT-1 at the planned dates, several picks arrive on the need date itself. With
-  two business days of slack the total is $4,530.93 (the table above).
+  two business days of slack the total is $4,528.89 (the table above).
 - **JLCCNC's 13 prices are references until a person reviews them,** which its page says takes 2–4 hours. If its
   engineers ask a question, the build waits for the answer. The parts are made in China and come by UPS Express
   Saver, duties paid, across Christmas. At Standard they are in hand Dec 28, two days before S1 and S2's date, but
@@ -377,7 +379,8 @@ Run them in that order. The quotes themselves were run with
   and `oshcut_cube.py`'s MK-12b, are the ones quoted. They are drawn from the mold lines and are right. OSH Cut's one warning on MK-15d is
   reduced flange support at one bend, most likely the tab's (7.1 mm straight, with the M3 hole in it); the part is
   still marked manufacturable.
-- **The 3/8″ gussets are 20 % thicker than drawn.** That adds in-plane stiffness and takes none away. The two
+- **The 3/8″ gussets, if they come from OSH Cut, are 20 % thicker than drawn** (the pick, SendCutSend's 5/16″,
+  is as drawn). That adds in-plane stiffness and takes none away. The two
   weigh 9 g more together (29.0 g each against 24.4 g drawn) on a plate that carries the 7.1 kg head and lens, so the
   gantry's modes can't drop by any amount that matters. MK-09's FEA was still not re-run with them: gmsh and
   CalculiX aren't on this runner.

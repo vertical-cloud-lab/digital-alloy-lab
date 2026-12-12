@@ -1,6 +1,7 @@
 """SendCutSend's configurator for the five flat pieces only OSH Cut had priced here (issue 391, Dec 12).
 
-MK-09g (oshcut_more.py), MK-15d (oshcut_more.py) and the cube's MK-01c, MK-08f and MK-12b (oshcut_cube.py) were
+MK-09g (oshcut_more.py; also at 5/16 in., the drawn thickness, which OSH Cut doesn't stock), MK-15d
+(oshcut_more.py) and the cube's MK-01c, MK-08f and MK-12b (oshcut_cube.py) were
 uploaded to app.sendcutsend.com, with no login, through the lab Pi rig: the same DXF and STEP files OSH Cut quoted
 (out/flat/). Each was set to the material and thickness OSH Cut had (304 at .030 in. for MK-12b: SendCutSend has no
 .036), with the services OSH Cut was given where SendCutSend offers them, finishing left at its default (none,
@@ -38,9 +39,19 @@ READS = {
         breaks={"2": 4.93, "10": 3.91, "50": 2.88, "100": 2.51, "1000": 2.30}, arrives="2026-12-15",
         read_utc="2026-12-12T11:05:46Z", shot="MK-09g-F_q2.png",
         note="cut only, as at OSH Cut: BYU drills and taps the 3 M5 edge holes in each. SendCutSend also stocks "
-             "5/16 in. (.313) 6061-T6, the drawn thickness, which OSH Cut doesn't: its list showed $5.58 for one "
-             "at .313 against $6.41 at .375 (not read at qty 2). Cut at .313, the gussets need no off-center edge "
-             "holes"),
+             "5/16 in., the drawn thickness, which OSH Cut doesn't: MP-MK-09g-sendcutsend-flat-5-16in"),
+    "MK-09g-5/16": dict(
+        file="MK-09g-F.dxf", osh_row="MP-MK-09g-F-oshcut-flat-standard", oid="MP-MK-09g-sendcutsend-flat-5-16in",
+        material="6061 T6 Aluminum", thickness_in=".313", qty=2, units="mm (confirmed; read as 55 x 23.2 mm)",
+        services=[], finishing="none (default)", price_each=3.91, subtotal=7.82, price_q1=5.58,
+        breaks={"2": 3.91, "10": 3.16, "50": 2.52, "100": 2.20, "1000": 2.03}, arrives="2026-12-15",
+        read_utc="2026-12-12T11:20:56Z", shot="MK-09g-F_313_q2.png",
+        description="MK-09g: the two trapezoid gussets laser-cut from 5/16 in. 6061-T6, the drawn thickness (7.94; "
+                    "8.0 in ft_model), at SendCutSend; BYU drills and taps the 3 M5 edge holes in each on the "
+                    "plate's mid-plane, as drawn",
+        thickness="7.94 mm (5/16 in.), as drawn (8.0 in ft_model): the state runs as drawn apply",
+        note="cut only: BYU drills and taps the 3 M5 edge holes in each, as drawn. OSH Cut stocks no 5/16 in., "
+             "so its rows are 3/8 in."),
     "MK-15d": dict(
         file="MK-15d.step", osh_row="MP-MK-15d-oshcut-flat-standard", oid="MP-MK-15d-sendcutsend-flat",
         material="5052 H32 Aluminum", thickness_in=".080", qty=1, units="from the STEP (1.347 x 1.224 x 0.394 in.)",
@@ -117,7 +128,7 @@ def rows():
     for f in ("oshcut_options.csv", "oshcut_cube_options.csv"):
         for r in csv.DictReader(open(OUT / f)):
             osh[r["option_id"]] = r
-    rec = dict(read="2026-12-12, 11:03-11:15 UTC", site="https://app.sendcutsend.com (no login)",
+    rec = dict(read="2026-12-12, 11:03-11:15 UTC (MK-09g at 5/16 in.: 11:20)", site="https://app.sendcutsend.com (no login)",
                how="headed Chrome on the runner, its traffic through a lab Pi (exit network BYU's), a fresh profile "
                    "deleted afterwards; the same files OSH Cut quoted; 'Add to cart' never pressed, no field typed "
                    "but the quantity",
@@ -142,6 +153,8 @@ def rows():
             fm["cut_only_usd"] = r["price_cut_only"]
         if pid == "MK-12b":
             fm["thickness"] = "0.762 mm (.030 in.; drawn 0.91)"
+        if "thickness" in r:
+            fm["thickness"] = r["thickness"]
         byu = float(base["byu_hours"]) + (BYU_CSK_H if pid == "MK-08f" else 0.0)
         srcs = [f"{REL}out/sendcutsend/{r['shot']}"] + ([f"{REL}out/sendcutsend/{r['shot2']}"] if "shot2" in r else [])
         row = dict(base)
@@ -164,6 +177,8 @@ def rows():
                    f"Monday Dec 14 order ({n_bd} business days); shipping is added in the cart (free on set-sized "
                    f"carts, quotes/README.md); expedited options sit behind checkout and were not read; {r['note']}"),
         )
+        if "description" in r:
+            row["description"] = r["description"]
         if pid == "MK-08f":
             row["description"] = ("MK-08f-F: the cube's hopper arm laser-cut from 1/4 in. 6061-T6 at SendCutSend; "
                                   "BYU countersinks its M3 hole (SendCutSend offers no service on a part under "

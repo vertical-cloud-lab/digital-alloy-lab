@@ -1,7 +1,7 @@
 {
  "S1": {
   "n": 11,
-  "usd": 607.76,
+  "usd": 605.72,
   "order_fees": 27.37,
   "byu_h": 5.33,
   "lead_days": 14,
@@ -13,7 +13,7 @@
  },
  "S1 + S2": {
   "n": 18,
-  "usd": 992.5,
+  "usd": 990.46,
   "order_fees": 42.84,
   "byu_h": 10.3,
   "lead_days": 14,
@@ -25,7 +25,7 @@
  },
  "through FT-0": {
   "n": 33,
-  "usd": 2498.8,
+  "usd": 2496.76,
   "order_fees": 42.84,
   "byu_h": 23.2,
   "lead_days": 21,
@@ -37,7 +37,7 @@
  },
  "through FT-1 (first print)": {
   "n": 43,
-  "usd": 2798.48,
+  "usd": 2796.44,
   "order_fees": 42.84,
   "byu_h": 27.88,
   "lead_days": 22,
@@ -72,7 +72,7 @@
  },
  "all 79 pieces": {
   "n": 79,
-  "usd": 7261.51,
+  "usd": 7259.47,
   "order_fees": 55.42,
   "byu_h": 48.07,
   "lead_days": 23,
@@ -84,7 +84,7 @@
  },
  "floor: through FT-1 (first print)": {
   "n": 43,
-  "usd": 1997.01,
+  "usd": 1994.97,
   "order_fees": 55.42,
   "byu_h": 26.17,
   "lead_days": 21,
@@ -96,7 +96,7 @@
  },
  "floor: all 79 pieces": {
   "n": 79,
-  "usd": 5481.25,
+  "usd": 5479.21,
   "order_fees": 55.42,
   "byu_h": 49.27,
   "lead_days": 23,
