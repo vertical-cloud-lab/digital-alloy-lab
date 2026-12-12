@@ -206,23 +206,101 @@ def test_duplicating_a_pending_point_adds_nothing():
 # ---------------------------------------------------------------------------
 
 
+def _noisy_root(models, noise=(0.3, 0.1, 0.05, 0.2)):
+    """Give the root node the large fitted noise of Manu's root nodes (standardized units)."""
+    from benchmarks.partial_kgfn.mcmc_network import get_mcmc_samples, model_from_mcmc_samples
+
+    s = get_mcmc_samples(models[0])
+    s["noise"] = torch.tensor(noise[: s["noise"].shape[0]])
+    return [model_from_mcmc_samples(models[0], s)] + list(models[1:])
+
+
+def _exact_mean(model, draw, x_new, y_new, new_noise, x_eval):
+    """Posterior mean of one draw at ``x_eval`` after observing ``y_new`` at ``x_new``
+    with noise ``new_noise`` (the training data keep the draw's fitted noise), from the GP
+    formulas (Matern-5/2 ARD, constant mean). Raw input and output units."""
+    from benchmarks.partial_kgfn.mcmc_network import get_mcmc_samples
+
+    s = {k: v[draw] for k, v in get_mcmc_samples(model).items()}
+    tf, of = model.transform_inputs, model.outcome_transform
+    X = model._original_train_inputs
+    Y = of.untransform(model.train_targets.reshape(-1, X.shape[0])[0].unsqueeze(-1))[0]
+    yt = (torch.cat([Y, y_new]) - of.means[0]) / of.stdvs[0]
+
+    def k(a, b):
+        r = ((a[:, None, :] - b[None, :, :]) / s["lengthscale"]).pow(2).sum(-1).sqrt()
+        return s["outputscale"] * (1 + 5**0.5 * r + 5 / 3 * r**2) * torch.exp(-(5**0.5) * r)
+
+    XX = tf(torch.cat([X, x_new]))
+    noise = torch.cat([torch.full((X.shape[0],), float(s["noise"])), torch.full((x_new.shape[0],), new_noise)])
+    alpha = torch.linalg.solve(k(XX, XX) + torch.diag(noise), yt[:, 0] - s["mean"])
+    return float((s["mean"] + k(tf(x_eval), XX) @ alpha) * of.stdvs[0, 0] + of.means[0, 0])
+
+
+def test_condition_noiseless_passes_through_the_observations():
+    """``condition_noiseless`` gives the new points their own noise. The fitted-noise
+    conditioning it replaces, and GPyTorch's ``noise`` argument, do not (see its docstring)."""
+    from benchmarks.partial_kgfn.mcmc_network import condition_noiseless
+    from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
+
+    dag, aii, models = _chain(K=2, M=4)
+    root = _noisy_root(models)[0]
+    x_new, x_other = torch.tensor([[0.37]]), torch.tensor([[0.8]])
+    y_new = torch.tensor([[2.5]])  # far from the posterior mean (the data lie in [-1, 1])
+    Xc, Yc = x_new.expand(4, 1, 1), y_new.expand(4, 1, 1)
+
+    def mean(m, x):
+        return BatchedMultiOutputGPyTorchModel.posterior(m, x.expand(4, 1, 1)).mean[..., 0, 0].detach()
+
+    def exact(new_noise, x_eval):
+        noises = new_noise if isinstance(new_noise, list) else [new_noise] * 4
+        return torch.tensor([_exact_mean(root, c, x_new, y_new, noises[c], x_eval) for c in range(4)])
+
+    fixed = condition_noiseless(root, Xc, Yc, noise=1e-6)
+    assert (mean(fixed, x_new) - y_new).abs().max() < 1e-3  # noise 1e-6 leaves ~1e-4 here
+    for x in (x_new, x_other):
+        assert torch.allclose(mean(fixed, x), exact(1e-6, x), atol=1e-8)
+    # the conditioning it replaces: the fitted noise at the new point, so it misses
+    fitted = [float(v) for v in root.likelihood.noise.reshape(-1)]
+    plain = root.condition_on_observations(X=Xc, Y=Yc)
+    assert torch.allclose(mean(plain, x_new), exact(fitted, x_new), atol=1e-8)
+    assert (mean(plain, x_new) - y_new).abs().min() > 0.05
+    # GPyTorch 1.15.2: a ``noise`` argument shrinks the variance but leaves the mean, whose
+    # updated cache is stored under a key that predictions never read
+    tiny = root.condition_on_observations(X=Xc, Y=Yc, noise=torch.full_like(Yc, 1e-8))
+    assert BatchedMultiOutputGPyTorchModel.posterior(tiny, Xc).variance.max() < 1e-6
+    keys = {key[:2] for key in tiny.prediction_strategy._memoize_cache}
+    if keys >= {("mean_cache", ()), ("mean_cache", ("ignore",))}:
+        assert torch.allclose(mean(tiny, x_new), exact(fitted, x_new), atol=1e-8)
+
+
 def test_fantasize_network_conditions_every_node_on_its_fantasy():
     from benchmarks.partial_kgfn.mcmc_network import config_batch_shape, fantasize_network
     from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
 
     dag, aii, models = _chain(K=3, M=4)
+    models = _noisy_root(models)
     Xp = torch.rand(2, 3)
-    fm, s = fantasize_network(models, dag, aii, Xp, num_fantasies=6, seed=0)
-    assert s.shape == (6, 4, 2, 3)
-    assert all(config_batch_shape(m) == torch.Size([6, 4]) for m in fm)
-    # node 1 of fantasy f, configuration c, predicts its own fantasy at its own inputs
-    x1 = torch.cat([Xp[:, [1]].expand(6, 4, 2, 1), s[..., [0]]], dim=-1)
-    mean = BatchedMultiOutputGPyTorchModel.posterior(fm[1], x1).mean[..., 0]
-    assert (mean - s[..., 1]).abs().max() < 0.05
+    for noise, tol in [(1e-6, 1e-3), (None, None)]:
+        fm, s = fantasize_network(models, dag, aii, Xp, num_fantasies=6, seed=0, noise=noise)
+        assert s.shape == (6, 4, 2, 3)
+        assert all(config_batch_shape(m) == torch.Size([6, 4]) for m in fm)
+        miss = []
+        for k in range(3):  # node k of fantasy f, configuration c, at its own fantasized inputs
+            x = Xp[:, [k]].expand(6, 4, 2, 1)
+            if k:
+                x = torch.cat([x, s[..., [k - 1]]], dim=-1)
+            mean = BatchedMultiOutputGPyTorchModel.posterior(fm[k], x).mean[..., 0]
+            miss.append(float((mean - s[..., k]).abs().max() / s[..., k].std()))
+        if noise is None:
+            assert miss[0] > 0.05  # fitted noise at the root: the fantasy network misses
+        else:
+            assert max(miss) < tol
 
 
 def test_pending_points_and_fantasy_models_differ_by_a_constant():
-    """Tower property for EI: qEI([x, x_p]) - E_fantasies[EI(x)] = EI(x_p) for every x."""
+    """Tower property for EI: qEI([x, x_p]) - E_fantasies[EI(x)] = EI(x_p) for every x,
+    including x next to x_p, where conditioning with the fitted noise breaks it."""
     from benchmarks.partial_kgfn.mcmc_network import (
         fantasize_network,
         network_qei_value,
@@ -230,26 +308,33 @@ def test_pending_points_and_fantasy_models_differ_by_a_constant():
     )
 
     dag, aii, models = _chain(K=2, M=3)
+    models = _noisy_root(models)
     net = FullyBayesianNetwork(models, dag, aii, mode="aligned")
-    Xp = torch.rand(1, 2)
-    best_f = 0.6
-    fm, s = fantasize_network(models, dag, aii, Xp, num_fantasies=256, seed=1)
-    inc = torch.maximum(torch.tensor(best_f), s[..., -1].max(-1).values)
-    X = torch.rand(32, 1, 2)
+    Xp = torch.rand(1, 2, generator=torch.Generator().manual_seed(2))
+    with torch.no_grad():
+        f = net.samples(Xp.unsqueeze(0), draw_base_samples(1024, 1, 2, seed=1))[..., -1]
+    best_f = float(f.mean())  # EI(x_p) is a sizable part of qEI near x_p
+    g = torch.Generator().manual_seed(3)
+    near = (Xp + 0.01 * torch.randn(8, 2, generator=g)).clamp(0, 1)
+    X = torch.cat([near, torch.rand(24, 2, generator=g)]).unsqueeze(-2)
     with torch.no_grad():
         joint = network_qei_value(net, torch.cat([X, Xp.expand(32, 1, 2)], -2), best_f,
                                   draw_base_samples(4096, 2, 2, seed=2))
-        z = draw_base_samples(256, 1, 2, seed=3).reshape(256, 1, 1, 1, 1, 2)
-        # equal chunks of MC samples, so the mean is the same but memory stays < 1 GB
-        fant = torch.stack([
-            (propagate(fm, dag, aii, X, zc, model_batch_ndim=2)[..., 0, -1] - inc)
-            .clamp_min(0).mean(dim=(0, 2, 3))
-            for zc in z.split(32)
-        ]).mean(0)
         ei_p = network_qei_value(net, Xp.unsqueeze(0), best_f, draw_base_samples(4096, 1, 2, seed=4))
-    diff = joint - fant
-    assert diff.std() < 0.2 * joint.std()
-    assert torch.allclose(diff.mean(), ei_p, rtol=0.05, atol=2e-3)
+        z = draw_base_samples(256, 1, 2, seed=3).reshape(256, 1, 1, 1, 1, 2)
+        gaps = {}
+        for noise in (1e-6, None):
+            fm, s = fantasize_network(models, dag, aii, Xp, num_fantasies=256, seed=1, noise=noise)
+            inc = torch.maximum(torch.tensor(best_f), s[..., -1].max(-1).values)
+            # equal chunks of MC samples, so the mean is the same but memory stays < 1 GB
+            fant = torch.stack([
+                (propagate(fm, dag, aii, X, zc, model_batch_ndim=2)[..., 0, -1] - inc)
+                .clamp_min(0).mean(dim=(0, 2, 3))
+                for zc in z.split(32)
+            ]).mean(0)
+            gaps[noise] = (joint - fant - ei_p) / ei_p
+    assert gaps[1e-6].abs().max() < 0.03  # near and far
+    assert gaps[None][:8].mean() < -0.05  # fitted noise: spurious improvement next to x_p
 
 
 def test_fantasy_network_logei_is_differentiable():

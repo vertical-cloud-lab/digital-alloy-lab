@@ -581,6 +581,67 @@ def config_batch_shape(model: Model) -> torch.Size:
     return torch.broadcast_shapes(model.train_inputs[0].shape[:-2], C)
 
 
+# Noise variance (in the model's standardized output units) given to noise-free
+# fantasies; the floor of BoTorch's inferred noise (``MIN_INFERRED_NOISE_LEVEL``).
+FANTASY_NOISE = 1e-6
+
+
+def condition_noiseless(model: Model, X: Tensor, Y: Tensor, noise: float = FANTASY_NOISE) -> Model:
+    """Condition a GP on observations ``Y`` at ``X`` that carry no observation noise.
+
+    The training points keep the noise the model was fitted with (each draw its own);
+    the new points get the variance ``noise`` (standardized units), so the conditioned
+    posterior passes through ``Y`` at ``X`` (to about ``noise`` over the predictive
+    variance there).
+
+    ``model.condition_on_observations(X, Y, noise=...)`` alone does not do this for a
+    homoskedastic ``GaussianLikelihood`` in GPyTorch 1.15.2. ``get_fantasy_strategy``
+    computes the updated mean cache with ``noise`` but stores it under the cache key
+    ``("mean_cache", ())`` (``exact_prediction_strategies.py:260``), while predictions
+    read ``_mean_cache(nan_policy)``, keyed ``("mean_cache", ("ignore",))``
+    (``:272-277``). The update is never read, and the mean cache is recomputed from the
+    fantasy likelihood, a copy of the homoskedastic likelihood
+    (``likelihood.py:57-58``) that applies the fitted noise to every point and has
+    nowhere to keep ``noise``. The covariance cache is keyed ``("covar_cache", ())`` and
+    does use ``noise``. So the variance at ``X`` collapses while the mean stays the
+    posterior mean with the fitted noise at the new points, which misses ``Y`` by an
+    amount that grows with the fitted noise.
+
+    Here the conditioned model gets a ``FixedNoiseGaussianLikelihood`` with one noise
+    per training point (the fitted noise for the old points, ``noise`` for the new
+    ones), and both caches are rebuilt from it. The returned model is meant for
+    noise-free posteriors (``observation_noise=False``), which is all the network
+    code uses.
+
+    Args:
+        model: a GP in eval mode, e.g. a SAAS node model with batch shape ``C`` or a
+            configuration model from ``subset_draws``.
+        X: ``batch x p x d`` raw inputs; ``batch`` must broadcast with the model's.
+        Y: ``batch x p x 1`` observations in the model's original output units.
+        noise: variance of the new observations in standardized units.
+    """
+    from gpytorch.likelihoods import FixedNoiseGaussianLikelihood
+
+    if getattr(model, "prediction_strategy", None) is None:
+        # GPyTorch conditions through the cached prediction strategy; build it first
+        with torch.no_grad():
+            BatchedMultiOutputGPyTorchModel.posterior(model, X[..., :1, :])
+    fitted = model.likelihood.noise.detach()  # (batch) x 1, or (batch) x n for fixed noise
+    fm = model.condition_on_observations(X=X, Y=Y, noise=torch.full_like(Y, noise))
+    batch, n_all = fm.train_targets.shape[:-1], fm.train_targets.shape[-1]
+    p = Y.shape[-2]
+    n = n_all - p
+    if fitted.shape[-1] != n:
+        fitted = fitted.expand(fitted.shape[:-1] + (n,))
+    per_point = torch.cat([fitted.expand(batch + (n,)),
+                           torch.full(batch + (p,), noise, dtype=fitted.dtype)], dim=-1)
+    fm.likelihood = FixedNoiseGaussianLikelihood(noise=per_point)
+    fm.prediction_strategy = None  # rebuild the mean and covariance caches with it
+    with torch.no_grad():
+        BatchedMultiOutputGPyTorchModel.posterior(fm, X)
+    return fm
+
+
 def fantasize_network(
     node_models: Sequence[Model],
     dag: DAG,
@@ -588,6 +649,7 @@ def fantasize_network(
     X_pending: Tensor,
     num_fantasies: int,
     seed: int = 0,
+    noise: float | None = FANTASY_NOISE,
 ) -> tuple[list[Model], Tensor]:
     """Condition every node of a configuration network on joint fantasies at ``X_pending``.
 
@@ -599,6 +661,18 @@ def fantasize_network(
     outputs. Returns the conditioned models (batch ``F x C``) and the fantasized node
     values ``F x C x p x K``. This is what a fantasy-model batch method conditions on;
     ``NetworkQLogEI`` with ``X_pending`` samples the same points jointly instead.
+
+    The fantasies are noise-free network values, the same random variables that
+    ``NetworkQLogEI`` samples at pending points, so every node is conditioned on them
+    without noise (``condition_noiseless``) and each fantasy network passes through its
+    fantasy. Then, by the tower property, ``qEI([x, X_pending])`` minus the fantasy
+    networks' EI at ``x`` (each with incumbent ``max(best_f, fantasized outputs)``) is
+    ``qEI(X_pending)`` at every ``x``, including next to a pending point.
+
+    ``noise=None`` reproduces the runs recorded before this fix: each node is
+    conditioned with its fitted noise (up to 0.3 at Manu's root nodes, in standardized
+    units), so the fantasy networks miss their fantasies and keep a spurious
+    improvement next to the pending points.
     """
     K = dag.get_n_nodes()
     p = X_pending.shape[-2]
@@ -614,7 +688,10 @@ def fantasize_network(
             parents = dag.get_parent_nodes(k)
             if parents:
                 x_in = torch.cat([x_in, s[..., parents]], dim=-1)
-            out.append(node_models[k].condition_on_observations(X=x_in, Y=s[..., [k]]))
+            if noise is None:
+                out.append(node_models[k].condition_on_observations(X=x_in, Y=s[..., [k]]))
+            else:
+                out.append(condition_noiseless(node_models[k], x_in, s[..., [k]], noise=noise))
     return out, s
 
 
@@ -755,6 +832,7 @@ def grid_value(
 
 
 __all__ = [
+    "FANTASY_NOISE",
     "MODES",
     "FantasyNetworkLogEI",
     "FullyBayesianNetwork",
@@ -762,6 +840,7 @@ __all__ = [
     "balanced_draw_indices",
     "batched_mean_chol",
     "config_batch_shape",
+    "condition_noiseless",
     "configuration_indices",
     "draw_base_samples",
     "fantasize_fully_bayesian",
