@@ -242,6 +242,21 @@ def main():
     add(s, "LSI hardwall at 0.3 m: the test beam its rating would need", f">= {hi:.2f} mm (1/e)",
         "solved with rating_irradiance_w_cm2(300, 0.3, d) = 4,000 W/cm²; day0/requests.md asks LSI")
 
+    def holds_from_uncapped(rating):
+        lo, hi = 0.01, 200.0
+        for _ in range(100):
+            mid = (lo + hi) / 2
+            d = (2 ** 0.5) * w_at(mid) * 1e3
+            lo, hi = (mid, hi) if peak(P, mid) * max(1.0, d) ** gate.BEAM_SIZE_EXP > rating else (lo, mid)
+        return hi
+    add(s, "Sensitivity: if F(d) kept growing past 15 mm, the same barriers would hold a stalled 300 W beam from",
+        "; ".join(f"{lab} {holds_from_uncapped(r):.2f} m" for lab, r in (
+            ("LSI hardwall 4,000 W/cm²", 4000), ("D AB6 2,500 W/cm² (PR 419's reading)", 2500),
+            ("window 300 W/cm²", 300))),
+        "not the gate's rule: the gate holds F at its 15 mm value, as PR 419 does. In 100 s heat spreads only a few mm "
+        "in a plastic, so a wider beam plausibly adds little (our reading); nothing at 0.17-0.86 m changes, because "
+        "the beam there is under 15 mm")
+
     s = "E. Argon in CB 154 (well mixed, no fresh-air credit)"
     spaces = {"CB 154, 9 ft ceiling (assumed)": gate.CB154_FLOOR_M2 * 2.74,
               "CB 154, 12 ft ceiling": gate.CB154_FLOOR_M2 * 3.66,

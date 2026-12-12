@@ -6,7 +6,7 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (11:45 UTC):** `gate.py` 1.14, which fails closed after seven independent reviews, screens beam-catch plates
+**Status (11:47 UTC):** `gate.py` 1.14, which fails closed after seven independent reviews, screens beam-catch plates
 at the laser's power, credits a non-reactive powder only by a closed list of names (1.12) and rates panels and windows
 with the EN 12254 beam-size factor (1.13, from PR 419), with its stable API, the rule list and tests; `options.csv` v2 with 77 safety options, 63 of them priced from today's vendor reads
 ([`reads/`](reads)), each one checked by the gate; the 300 W hazard numbers for the box and for bought enclosures
@@ -674,6 +674,7 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | NoIR YAGW125 or Kentek ACR-A5151G window, 300 W/cm² for 100 s: holds a stalled 300 W beam from | 4.25 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
 | EN 12254 D AB6 curtain or panel, 2,500 W/cm² as PR 419 reads it: holds a stalled 300 W beam from | 1.47 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
 | LSI hardwall at 0.3 m: the test beam its rating would need | >= 2.55 mm (1/e) | solved with rating_irradiance_w_cm2(300, 0.3, d) = 4,000 W/cm²; day0/requests.md asks LSI |
+| Sensitivity: if F(d) kept growing past 15 mm, the same barriers would hold a stalled 300 W beam from | LSI hardwall 4,000 W/cm² 1.31 m; D AB6 2,500 W/cm² (PR 419's reading) 2.40 m; window 300 W/cm² 36.85 m | not the gate's rule: the gate holds F at its 15 mm value, as PR 419 does. In 100 s heat spreads only a few mm in a plastic, so a wider beam plausibly adds little (our reading); nothing at 0.17-0.86 m changes, because the beam there is under 15 mm |
 
 ### E. Argon in CB 154 (well mixed, no fresh-air credit)
 
@@ -761,6 +762,11 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
     windows is an estimate, PR 419's and this gate's. The makers' test reports at our beam sizes decide, and a rating
     with no stated test beam is taken as a 1 mm one. The two runs also read EN 12254's AB6 differently (about
     100 W/cm² here, 2,500 W/cm² in PR 419); the Thorlabs fabric fails at 300 W either way;
+  - for beams wider than 15 mm (a stalled beam more than about 1.1 m past the focus), the factor is held at its
+    15 mm value, as in PR 419. In 100 s heat spreads only a few mm in a plastic, so a wider beam plausibly adds
+    little (our reading, not a test). If the factor kept growing, LSI's sheets would hold from 1.31 m rather than
+    1.16 m, a 2,500 W/cm² AB6 barrier from 2.40 m rather than 1.47 m, and a 300 W/cm² window from about 37 m rather
+    than 4.25 m ([`nhz.py` §D2](out/nhz-300w.md)). Nothing at FT-1's distances changes;
   - eyewear is checked for its OD, not its damage rating. PR 419 found that FT-1's LG1 glasses (EN 207 D LB6) hold the
     collimated 300 W beam only up to 98 W, and that no 1 µm eyewear it read is rated higher, so its rule is to keep
     the laser at 30 W or less with the beam path open. The gate can't check a procedure; `day0/requests.md` asks the

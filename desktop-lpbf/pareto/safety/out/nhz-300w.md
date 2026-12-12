@@ -94,6 +94,7 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 | NoIR YAGW125 or Kentek ACR-A5151G window, 300 W/cm² for 100 s: holds a stalled 300 W beam from | 4.25 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
 | EN 12254 D AB6 curtain or panel, 2,500 W/cm² as PR 419 reads it: holds a stalled 300 W beam from | 1.47 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
 | LSI hardwall at 0.3 m: the test beam its rating would need | >= 2.55 mm (1/e) | solved with rating_irradiance_w_cm2(300, 0.3, d) = 4,000 W/cm²; day0/requests.md asks LSI |
+| Sensitivity: if F(d) kept growing past 15 mm, the same barriers would hold a stalled 300 W beam from | LSI hardwall 4,000 W/cm² 1.31 m; D AB6 2,500 W/cm² (PR 419's reading) 2.40 m; window 300 W/cm² 36.85 m | not the gate's rule: the gate holds F at its 15 mm value, as PR 419 does. In 100 s heat spreads only a few mm in a plastic, so a wider beam plausibly adds little (our reading); nothing at 0.17-0.86 m changes, because the beam there is under 15 mm |
 
 ## E. Argon in CB 154 (well mixed, no fresh-air credit)
 
