@@ -76,6 +76,24 @@ def objectives(r):
     return np.array([-r["function"], r["weeks"][1], r["price"][1]])
 
 
+# "The desktop LPBF machine BYU only assembles" (the synthesis request; R-BYU-ASSEMBLES in the requirements audit,
+# issue 401): every made part from outside, BYU doing assembly and at most minor machining. The BYU-shop routes
+# (28.7-71.5 shop hours) are more than minor, so the front is built from the other routes. `--with-shop` puts them
+# back, for the comparison in the README.
+ASSEMBLE_ONLY = True
+OUTSIDE_ROUTES = ("outside", "outside_rush")
+OUTSIDE_T3 = ("na", "xometry", "mix_cheap", "mix_fast")
+
+
+def byu_assembles(d):
+    return d["family"] != "diy" or (d["route"] in OUTSIDE_ROUTES and d.get("t3_route", "na") in OUTSIDE_T3)
+
+
+def _ex_fac(r):
+    f = r.get("price_facility", (0.0, 0.0, 0.0))
+    return tuple(r["price"][i] - f[i] for i in range(3))
+
+
 def _eval_one(d):
     r = E.evaluate(d)
     r["id"] = design_id(d)
@@ -87,6 +105,8 @@ def run(all_toggles=False, extra_fix=None, quiet=False):
     fix = {} if all_toggles else dict(HELD)
     fix.update(extra_fix or {})
     ds = list(S.designs(fix=fix))
+    if ASSEMBLE_ONLY:
+        ds = [d for d in ds if byu_assembles(d)]
     import multiprocessing as mp
     n = max(1, min(4, mp.cpu_count()))
     if n > 1 and len(ds) > 2000:
@@ -139,7 +159,9 @@ def write_pareto(res, path):
             [f"s_{k}" for k in E.WEIGHTS] +
             ["weeks_low", "weeks_expected", "weeks_high", "milestone", "price_low_usd", "price_expected_usd", "price_high_usd", "byu_shop_h_expected",
              "byu_labor_h_expected", "under_35k_expected", "within_6_weeks_expected", "within_3_weeks_expected",
-             "dominated"])
+             "dominated", "price_ex_facility_low_usd", "price_ex_facility_expected_usd", "price_ex_facility_high_usd",
+             "price_facility_expected_usd", "price_labor_expected_usd", "card_orders_high_usd", "po_vendors",
+             "argon_cylinders", "byu_assembles"])
     import gzip
     opener = (lambda p: gzip.open(p, "wt", newline="", compresslevel=6)) if str(path).endswith(".gz") else \
         (lambda p: open(p, "w", newline=""))
@@ -159,7 +181,11 @@ def write_pareto(res, path):
                                                            "yes" if r["price"][1] <= TARGET_PRICE else "no",
                                                            "yes" if r["weeks"][1] <= TARGET_WEEKS[1] else "no",
                                                            "yes" if r["weeks"][1] <= TARGET_WEEKS[0] else "no",
-                                                           "unsafe" if dom is None else ("yes" if dom else "no")])
+                                                           "unsafe" if dom is None else ("yes" if dom else "no")] +
+                       [f"{x:.0f}" for x in _ex_fac(r)] +
+                       [f"{r.get('price_facility', (0, 0, 0))[1]:.0f}", f"{r.get('price_labor', (0, 0, 0))[1]:.0f}",
+                        f"{r.get('card_usd', 0):.0f}", " / ".join(r.get("po_vendors", ())), r.get("cylinders", ""),
+                        "yes" if byu_assembles(d) else "no"])
 
 
 def bom(r, folder):
@@ -388,7 +414,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--all-toggles", action="store_true")
     ap.add_argument("--no-bom", action="store_true")
+    ap.add_argument("--with-shop", action="store_true", help="also the BYU-shop routes (not 'BYU only assembles')")
     a = ap.parse_args()
+    global ASSEMBLE_ONLY
+    if a.with_shop:
+        ASSEMBLE_ONLY = False
     res = run(all_toggles=a.all_toggles)
     front = mark_front(res, "safety")
     front_c = mark_front(res, "safety_if_confirmed")
@@ -399,7 +429,10 @@ def main():
         w = csv.writer(fh)
         w.writerow(["id", "function_score", "weeks_low", "weeks_expected", "weeks_high", "first_print_expected",
                     "price_low_usd", "price_expected_usd", "price_high_usd", "byu_shop_h_expected", "byu_labor_h_expected",
-                    "under_35k_expected", "within_6_weeks_expected", "knee_distance", "bom"] +
+                    "under_35k_expected", "within_6_weeks_expected", "knee_distance", "bom",
+                    "price_ex_facility_low_usd", "price_ex_facility_expected_usd", "price_ex_facility_high_usd",
+                    "price_facility_expected_usd", "price_labor_expected_usd", "card_orders_high_usd", "po_vendors",
+                    "argon_cylinders", "safety_pass_if_confirmed", "sub_scores"] +
                    [v for v in VARS])
         for r in front:
             w.writerow([r["id"], f"{r['function']:.4f}"] + [f"{x:.2f}" for x in r["weeks"]] + [r["date"][1]] +
@@ -407,6 +440,11 @@ def main():
                                                            "yes" if r["price"][1] <= TARGET_PRICE else "no",
                                                            "yes" if r["weeks"][1] <= TARGET_WEEKS[1] else "no",
                                                            dist.get(r["id"], ""), f"bom/{r['id']}.md"] +
+                       [f"{x:.0f}" for x in _ex_fac(r)] +
+                       [f"{r.get('price_facility', (0, 0, 0))[1]:.0f}", f"{r.get('price_labor', (0, 0, 0))[1]:.0f}",
+                        f"{r.get('card_usd', 0):.0f}", " / ".join(r.get("po_vendors", ())), r.get("cylinders", ""),
+                        "yes" if r["safety_if_confirmed"] else "no",
+                        " ".join(f"{k}={v:.2f}" for k, v in r["sub"].items())] +
                        [r["design"].get(v, "na") for v in VARS])
     plot(res, front, kn, HERE / "front.png")
     stay, kc, n_cand = sensitivity(res, front)

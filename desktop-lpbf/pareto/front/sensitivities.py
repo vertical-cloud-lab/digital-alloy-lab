@@ -7,6 +7,8 @@ Scenarios (each one change):
   osh_shipped     OSH Cut's parts shipped (1-2 days in transit) instead of picked up in Spanish Fork
   barrier_later   the LSO lets alignment run on the guide laser, so the barrier (S9) is needed only for service
   cab3            three people on the control cabinet instead of two (controls run's crew sensitivity)
+  recut_pickup    one re-cut of the flat parts after fit-up, OSH Cut Priority Rush picked up
+  recut_shipped   the same re-cut, shipped
   chiller         a water-cooled laser on the TEYU CW-6000DN with its own circuit (Facilities says no to the loop)
 """
 from __future__ import annotations
@@ -25,12 +27,43 @@ SCEN = {
     "barrier_later": ({"FRONT_BARRIER_TASK": "later"}, {},
                       "the barrier needed only for service (alignment on the guide laser; the LSO decides)"),
     "cab3": ({"FRONT_CAB_PEOPLE": "3"}, {}, "three people on the control cabinet instead of two"),
+    "recut_pickup": ({"FRONT_OSH_RECUT": "1"}, {},
+                     "one re-cut of the flat parts after fit-up, OSH Cut Priority Rush picked up (+2 / +3 days)"),
+    "recut_shipped": ({"FRONT_OSH_RECUT": "1", "FRONT_OSH_PICKUP": "0"}, {},
+                      "the same re-cut shipped instead of picked up (+3 / +5 days)"),
     "chiller": ({}, {"cooling": "chiller"}, "Facilities says no to the loop: the TEYU CW-6000DN on its own circuit"),
+    "cool_fast": ({"FRONT_PATCH": "cool_fast"}, {},
+                  "Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4)"),
+    "laser_ok": ({"FRONT_PATCH": "laser_ok"}, {},
+                 "the used laser passes its bench test (the used-laser risk allowance taken out)"),
+    "both": ({"FRONT_PATCH": "cool_fast,laser_ok"}, {}, "both of the last two"),
+    "dump_fast": ({"FRONT_PATCH": "dump_fast"}, {},
+                  "EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run)"),
+    "field_fast": ({"FRONT_PATCH": "field_fast"}, {},
+                   "the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5)"),
+    "all_five": ({"FRONT_PATCH": "cool_fast,laser_ok,dump_fast,field_fast", "FRONT_BARRIER_TASK": "later"}, {},
+                 "all at once: Facilities in 2 weeks, the laser passes, the dump in stock, the field evaluation "
+                 "the day assembly ends, the barrier only for service"),
+}
+# what-ifs that change a level's numbers, applied in the child before it evaluates (estimates, for "what would change
+# the pick"; not levels of the design space)
+PATCHES = {
+    "cool_fast": lambda S: [S.LEVELS["cooling"][k].meta.__setitem__("fac_wd", (5.0, 10.0, 20.0))
+                            for k in S.LEVELS["cooling"]],
+    "laser_ok": lambda S: [L.meta.__setitem__("risk_p", 0.0) for L in S.LEVELS["laser"].values()],
+    "dump_fast": lambda S: __import__("mock_orders").V.__setitem__(
+        "EKSMA Optics", ("Vilnius, Lithuania", (2, 4), (3, 6), "what-if: back in stock")),
+    "field_fast": lambda S: __import__("gate").NEED_WEEKS.__setitem__(
+        "FIELD_EVAL_PREBOOKED", __import__("gate").NEED_WEEKS["FIELD_EVAL_PREBOOKED"][:2] + ((0.5, 0.5, 6),) +
+        __import__("gate").NEED_WEEKS["FIELD_EVAL_PREBOOKED"][3:]),
 }
 
 
 def _child(ids_designs, changes):
     import evaluate as E
+    import space as S
+    for name in filter(None, os.environ.get("FRONT_PATCH", "").split(",")):
+        PATCHES[name](S)
     out = {}
     for pid, d in ids_designs.items():
         dd = dict(d)
@@ -53,6 +86,11 @@ def main():
     six = [r for r in bars if float(r["weeks_expected"]) <= 6.0] or bars
     if six:
         picks["first bars"] = max(six, key=lambda r: (float(r["function_score"]), -float(r["price_expected_usd"])))["id"]
+    rq = HERE / "requirements_summary.json"
+    if rq.exists():                    # requirements_check.py's picks (the requirements applied)
+        for role, pid in json.loads(rq.read_text()).get("picks", {}).get("picks", {}).items():
+            if pid in front and role != "cheapest":
+                picks[role] = pid
     cheapest = min(front.values(), key=lambda r: float(r["price_expected_usd"]))
     fastest = min(front.values(), key=lambda r: float(r["weeks_expected"]))
     picks["cheapest"], picks["fastest"] = cheapest["id"], fastest["id"]

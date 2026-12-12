@@ -1,0 +1,665 @@
+{
+ "run_utc": "2026-12-12 19:20 UTC",
+ "siblings_read": {
+  "safety": "c261bff3",
+  "controls": "beaa398f",
+  "chamber": "48ec127e",
+  "process": "2d71c88c",
+  "outsourced-parts": "758494c2",
+  "bed-recoater": "a1ea434b",
+  "gas-cfd": "0a9ab989",
+  "commercial": "35ee34ac"
+ },
+ "n": 887091,
+ "n_safe": 483841,
+ "n_front": 72,
+ "n_front_if_confirmed": 99,
+ "knee": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+ "knee_price": [
+  73937.49992499998,
+  98074.16414549999,
+  135960.73036599997
+ ],
+ "knee_weeks": [
+  4.459999999999999,
+  6.695000000000002,
+  15.080000000000002
+ ],
+ "knee_function": 0.9516763676411589,
+ "knee_shares": {
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": 0.316,
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2": 0.251,
+  "L1-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2": 0.201,
+  "L1-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2": 0.193,
+  "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2": 0.022,
+  "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": 0.013,
+  "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": 0.003,
+  "L1-box-d40_then_t3-mix_cheap-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": 0.001
+ },
+ "sensitivity_candidates": 177,
+ "held": {
+  "cooling": "loop",
+  "site": "buy",
+  "handling": "glove_bag",
+  "cylinder": "wall",
+  "pump": "yes",
+  "controls": "rtc4_refurb_pc",
+  "monitoring": "deferred"
+ },
+ "weights": {
+  "coupon": 0.3,
+  "process": 0.15,
+  "shear": 0.15,
+  "sheet": 0.05,
+  "fume": 0.05,
+  "layer": 0.15,
+  "frame": 0.1,
+  "o2": 0.05
+ },
+ "coupon": {
+  "e8_subsize": 1.0,
+  "mini_bars": 0.5,
+  "cubes": 0.25,
+  "tracks": 0.05
+ },
+ "labor_rate": 30.0,
+ "shop_rate": 65.0,
+ "front_under_35k": [],
+ "front_within_6": [],
+ "front_if_confirmed": [
+  {
+   "id": "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.66,
+   "w": 6.13,
+   "p": 99146
+  },
+  {
+   "id": "L1c-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.689,
+   "w": 6.13,
+   "p": 99606
+  },
+  {
+   "id": "L1c-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.751,
+   "w": 6.13,
+   "p": 99957
+  },
+  {
+   "id": "L1c-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.784,
+   "w": 6.13,
+   "p": 100417
+  },
+  {
+   "id": "L1c-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.794,
+   "w": 6.13,
+   "p": 101851
+  },
+  {
+   "id": "L1-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.66,
+   "w": 6.24,
+   "p": 88950
+  },
+  {
+   "id": "L1-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.689,
+   "w": 6.24,
+   "p": 89410
+  },
+  {
+   "id": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.751,
+   "w": 6.24,
+   "p": 89761
+  },
+  {
+   "id": "L1-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.784,
+   "w": 6.24,
+   "p": 90221
+  },
+  {
+   "id": "L1-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.794,
+   "w": 6.24,
+   "p": 91655
+  },
+  {
+   "id": "L1c-box-t3-mix_fast-gasbo-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.912,
+   "w": 6.44,
+   "p": 111081
+  },
+  {
+   "id": "L1c-box-t3-mix_fast-gasbo-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.952,
+   "w": 6.44,
+   "p": 111541
+  },
+  {
+   "id": "L1c-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.967,
+   "w": 6.44,
+   "p": 112745
+  },
+  {
+   "id": "L1c-box-t3-mix_fast-gasr110-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.979,
+   "w": 6.44,
+   "p": 114179
+  },
+  {
+   "id": "L1g-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.66,
+   "w": 6.49,
+   "p": 88091
+  },
+  {
+   "id": "L1g-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.689,
+   "w": 6.49,
+   "p": 88551
+  },
+  {
+   "id": "L1g-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.751,
+   "w": 6.49,
+   "p": 88902
+  },
+  {
+   "id": "L1g-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.784,
+   "w": 6.49,
+   "p": 89362
+  },
+  {
+   "id": "L1g-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.794,
+   "w": 6.49,
+   "p": 90797
+  },
+  {
+   "id": "L1-box-t3-mix_fast-gasbo-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.912,
+   "w": 6.56,
+   "p": 100885
+  },
+  {
+   "id": "L1-box-t3-mix_fast-gasbo-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.952,
+   "w": 6.56,
+   "p": 101345
+  },
+  {
+   "id": "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.967,
+   "w": 6.56,
+   "p": 102549
+  },
+  {
+   "id": "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.979,
+   "w": 6.56,
+   "p": 103983
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.912,
+   "w": 6.7,
+   "p": 97614
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.952,
+   "w": 6.7,
+   "p": 98074
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.967,
+   "w": 6.7,
+   "p": 98859
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.979,
+   "w": 6.7,
+   "p": 100293
+  },
+  {
+   "id": "L1v3-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.611,
+   "w": 6.74,
+   "p": 87429
+  },
+  {
+   "id": "L1v3-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.637,
+   "w": 6.74,
+   "p": 87889
+  },
+  {
+   "id": "L1v3-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.695,
+   "w": 6.74,
+   "p": 88240
+  },
+  {
+   "id": "L1v3-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.726,
+   "w": 6.74,
+   "p": 88700
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.912,
+   "w": 6.95,
+   "p": 96756
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.952,
+   "w": 6.95,
+   "p": 97216
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.967,
+   "w": 6.95,
+   "p": 98000
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.979,
+   "w": 6.95,
+   "p": 99435
+  },
+  {
+   "id": "L1v3-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.844,
+   "w": 7.2,
+   "p": 96093
+  },
+  {
+   "id": "L1v3-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.881,
+   "w": 7.2,
+   "p": 96553
+  },
+  {
+   "id": "L1-box-d40-gas32-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.66,
+   "w": 7.28,
+   "p": 87221
+  },
+  {
+   "id": "L1-box-d40-gas32-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.689,
+   "w": 7.28,
+   "p": 87681
+  },
+  {
+   "id": "L1-box-d40-gasr47-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.751,
+   "w": 7.28,
+   "p": 88032
+  },
+  {
+   "id": "L1-box-d40-gasr47-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.784,
+   "w": 7.28,
+   "p": 88492
+  },
+  {
+   "id": "L1-box-d40-gasr47-thor-slit15-welded-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.794,
+   "w": 7.28,
+   "p": 89927
+  },
+  {
+   "id": "L1-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.66,
+   "w": 7.38,
+   "p": 87042
+  },
+  {
+   "id": "L1-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.689,
+   "w": 7.38,
+   "p": 87502
+  },
+  {
+   "id": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.751,
+   "w": 7.38,
+   "p": 87853
+  },
+  {
+   "id": "L1-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.784,
+   "w": 7.38,
+   "p": 88313
+  },
+  {
+   "id": "L1-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.794,
+   "w": 7.38,
+   "p": 89747
+  },
+  {
+   "id": "L1g-box-d40-gas32-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.66,
+   "w": 7.53,
+   "p": 86363
+  },
+  {
+   "id": "L1g-box-d40-gas32-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.689,
+   "w": 7.53,
+   "p": 86823
+  },
+  {
+   "id": "L1g-box-d40-gasr47-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.751,
+   "w": 7.53,
+   "p": 87173
+  },
+  {
+   "id": "L1g-box-d40-gasr47-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.784,
+   "w": 7.53,
+   "p": 87633
+  },
+  {
+   "id": "L1g-box-d40-gasr47-thor-slit15-welded-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.794,
+   "w": 7.53,
+   "p": 89068
+  },
+  {
+   "id": "L1g-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.66,
+   "w": 7.62,
+   "p": 86183
+  },
+  {
+   "id": "L1g-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.689,
+   "w": 7.62,
+   "p": 86643
+  },
+  {
+   "id": "L1g-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.751,
+   "w": 7.62,
+   "p": 86994
+  },
+  {
+   "id": "L1g-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.784,
+   "w": 7.62,
+   "p": 87454
+  },
+  {
+   "id": "L1g-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.794,
+   "w": 7.62,
+   "p": 88889
+  },
+  {
+   "id": "L1v3-box-d40-gas32-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.611,
+   "w": 7.78,
+   "p": 85700
+  },
+  {
+   "id": "L1v3-box-d40-gas32-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.637,
+   "w": 7.78,
+   "p": 86160
+  },
+  {
+   "id": "L1v3-box-d40-gasr47-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.695,
+   "w": 7.78,
+   "p": 86511
+  },
+  {
+   "id": "L1v3-box-d40-gasr47-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.726,
+   "w": 7.78,
+   "p": 86971
+  },
+  {
+   "id": "L1v3-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.611,
+   "w": 7.88,
+   "p": 85521
+  },
+  {
+   "id": "L1v3-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.637,
+   "w": 7.88,
+   "p": 85981
+  },
+  {
+   "id": "L1v3-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.695,
+   "w": 7.88,
+   "p": 86332
+  },
+  {
+   "id": "L1v3-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.726,
+   "w": 7.88,
+   "p": 86792
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.912,
+   "w": 7.97,
+   "p": 95722
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.952,
+   "w": 7.97,
+   "p": 96182
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.967,
+   "w": 7.97,
+   "p": 97055
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.979,
+   "w": 7.97,
+   "p": 98490
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.912,
+   "w": 8.07,
+   "p": 95543
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.952,
+   "w": 8.07,
+   "p": 96003
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.967,
+   "w": 8.07,
+   "p": 96876
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.979,
+   "w": 8.07,
+   "p": 98311
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.912,
+   "w": 8.22,
+   "p": 94864
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.952,
+   "w": 8.22,
+   "p": 95324
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.967,
+   "w": 8.22,
+   "p": 96197
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.979,
+   "w": 8.22,
+   "p": 97631
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.912,
+   "w": 8.32,
+   "p": 94684
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.952,
+   "w": 8.32,
+   "p": 95144
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.967,
+   "w": 8.32,
+   "p": 96017
+  },
+  {
+   "id": "L1g-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.979,
+   "w": 8.32,
+   "p": 97452
+  },
+  {
+   "id": "L1v3-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.844,
+   "w": 8.47,
+   "p": 94201
+  },
+  {
+   "id": "L1v3-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-byu_shop-eksma-d100-circC-fepre-c1",
+   "f": 0.881,
+   "w": 8.47,
+   "p": 94661
+  },
+  {
+   "id": "L1v3-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.844,
+   "w": 8.57,
+   "p": 94022
+  },
+  {
+   "id": "L1v3-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.881,
+   "w": 8.57,
+   "p": 94482
+  },
+  {
+   "id": "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.656,
+   "w": 8.93,
+   "p": 85353
+  },
+  {
+   "id": "L1v2-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.685,
+   "w": 8.93,
+   "p": 85813
+  },
+  {
+   "id": "L1v2-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.747,
+   "w": 8.93,
+   "p": 86164
+  },
+  {
+   "id": "L1v2-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.78,
+   "w": 8.93,
+   "p": 86624
+  },
+  {
+   "id": "L1v2-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.789,
+   "w": 8.93,
+   "p": 88059
+  },
+  {
+   "id": "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.907,
+   "w": 9.62,
+   "p": 93854
+  },
+  {
+   "id": "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.947,
+   "w": 9.62,
+   "p": 94314
+  },
+  {
+   "id": "L1v2-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.962,
+   "w": 9.62,
+   "p": 95187
+  },
+  {
+   "id": "L1v2-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.974,
+   "w": 9.62,
+   "p": 96622
+  },
+  {
+   "id": "N-FUSIONX-c1-buy-fepre",
+   "f": 0.9,
+   "w": 11.4,
+   "p": 93646
+  },
+  {
+   "id": "N-MATRIX-SLM120D-c1-buy-fepre",
+   "f": 0.9,
+   "w": 13.4,
+   "p": 93009
+  },
+  {
+   "id": "K-METAL1-c1-buy-fepre",
+   "f": 0.712,
+   "w": 26.7,
+   "p": 51749
+  },
+  {
+   "id": "K-SCRAP1-c1-buy-fepre",
+   "f": 0.853,
+   "w": 37.2,
+   "p": 55040
+  },
+  {
+   "id": "K-SNOWPOD-c1-buy-fepre",
+   "f": 0.693,
+   "w": 44.8,
+   "p": 46458
+  }
+ ]
+}

@@ -46,6 +46,8 @@ CUBE_TASKS = ["FT-1 -> FT-1V transfer", "FT-1V leak check and pump-purge", "FT-1
 RUSH_ARRIVE = (3, 4)       # OSH Cut Priority Rush ships Dec 15 against Standard's Dec 17 (lean/oshcut/lean_carts.csv)
 if ftlib.OSH_PICKUP:       # picked up in Spanish Fork on the ship day (the synthesis): Tue Dec 15, or the next morning
     RUSH_ARRIVE = (LC.wd(__import__("datetime").date(2026, 12, 15)), LC.wd(__import__("datetime").date(2026, 12, 15)) + 1)
+if ftlib.RECUT:
+    RUSH_ARRIVE = (RUSH_ARRIVE[0] + ftlib.RECUT_ADD[0], RUSH_ARRIVE[1] + ftlib.RECUT_ADD[1])
 
 # The control cabinet's build (controls run, issue 392: hours.py, staged build; schedule.py at 2 people, 6 h a day).
 # Neither the fast track's network nor lean_cost has a task for it; "S2 interlocks wired and proven" covers only the
@@ -520,6 +522,41 @@ def circuit_cost(d, las):
     return usd, h, f"plan {d.get('circuits', 'A')}: {', '.join(found)} ({GLK.options('controls')[1]})"
 
 
+# R-FACILITY-APART (Sterling, 2026-12-12: "CB 154 work (circuit, exhaust, argon plumbing, LSO, EHS) is a separate
+# list, outside the all-in total"): the rows that are facility or approval work, so the $35,000 test can leave them out.
+# The field evaluation is an approval of the assembled machine, counted with them (an interpretation).
+FACILITY_ROW_KEYS = ("CB 154 circuits", "SAF-EXHAUST-RUN", "Field evaluation")
+
+
+def price_split(rows):
+    """(low, exp, high) of the facility and approval rows with their 10 % contingency, of the labor rows, and of the
+    sales tax, out of a design's all-in rows."""
+    fac, lab, tax = [0.0] * 3, [0.0] * 3, [0.0] * 3
+    for r in rows:
+        name = r[0]
+        if any(k in name for k in FACILITY_ROW_KEYS):
+            fac = [fac[i] + r[i + 1] * (1 + CONTINGENCY) for i in range(3)]
+        elif "labor" in name or "cabinet build" in name or "shop time" in name:
+            lab = [lab[i] + r[i + 1] for i in range(3)]
+        elif name.startswith("Sales tax"):
+            tax = [tax[i] + r[i + 1] for i in range(3)]
+    return dict(facility=tuple(fac), labor=tuple(lab), tax=tuple(tax))
+
+
+def card_orders(Lb):
+    """R-CARDS-POS: the card orders' total at the high prices with tax (for the $10,000 a card a month), and the
+    vendors on a purchase order."""
+    card, po = 0.0, set()
+    for x in Lb:
+        if x.get("later"):
+            continue
+        if x.get("channel") == "PO":
+            po.add(x["vendor"])
+        elif x.get("channel") in ("PCard", "card"):
+            card += x["hi"] * (1 + TAX)
+    return dict(card_usd=card, po_vendors=tuple(sorted(po)))
+
+
 def kit_usd(extra_s2_pairs=0):
     """The safety kit's lines (#412, parts.csv S7-S28, and S2's extra pairs) with tax and an allowance for shipping:
     (low, exp, high), for a bought machine, whose bill has no kit lines of its own."""
@@ -650,12 +687,17 @@ def evaluate(d, detail=False):
     s, basis = subscores(d)
     fs = function_score(s)
     strict, if_conf, fails, conds = gate_safety(d, las)
+    split = price_split(rows)
+    cards = card_orders(sched["Lb"])
     rw = S.RISK_WEEKS * 5
     wd = (sched["wd"][0], sched["wd"][1] + las["risk_p"] * rw, sched["wd"][2] + (rw if las["risk_p"] >= 0.1 else 0.0))
     out = dict(design=d0, safety=strict, safety_if_confirmed=if_conf, safety_fails=fails, safety_conditions=conds,
                function=fs, sub=s, weeks=(wd[0] / 5, wd[1] / 5, wd[2] / 5), price=tuple(total),
                shop_h=shop_t, labor_h=tuple(hrs), milestone=sched["ms"],
-               date=(str(ftlib.date_of_wd(wd[0])), str(ftlib.date_of_wd(wd[1])), str(ftlib.date_of_wd(wd[2]))))
+               date=(str(ftlib.date_of_wd(wd[0])), str(ftlib.date_of_wd(wd[1])), str(ftlib.date_of_wd(wd[2]))),
+               price_facility=split["facility"], price_labor=split["labor"], price_tax=split["tax"],
+               card_usd=cards["card_usd"], po_vendors=cards["po_vendors"],
+               cylinders=2 if any(x["id"] == "G2b" for x in L) else 1)
     if detail:
         out.update(lines=L, rows=rows, sched=sched, basis=basis, ap=ap, n_orders=n_orders,
                    chain_early=chain_of(sched["tasks"], sched["f"], sched["ms"], 0),

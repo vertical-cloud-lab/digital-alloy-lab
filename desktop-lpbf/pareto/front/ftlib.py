@@ -149,7 +149,16 @@ def _place_new_lines():
         ship = LC.FRESH_OSH[1][1] if LC.FRESH_OSH else None
         LC.FLAT_ARRIVE = (LC.wd(__import__("datetime").date.fromisoformat(ship)), LC.wd(
             __import__("datetime").date.fromisoformat(ship)) + 1) if ship else (4, 5)
+    if RECUT:                 # one re-cut of the flat parts after fit-up (a sensitivity, estimate)
+        LC.FLAT_ARRIVE = (LC.FLAT_ARRIVE[0] + RECUT_ADD[0], LC.FLAT_ARRIVE[1] + RECUT_ADD[1])
 
+
+# One re-cut of the flat parts after fit-up (the synthesis request: "faster re-cuts after fit-up"). A day to find the
+# misfit and fix the drawing, then OSH Cut's Priority Rush (ships the next working day, lean/oshcut/lean_carts.csv;
+# Expedited two) picked up in Spanish Fork: +2 / +3 working days. Shipped instead: the same plus 1-2 days in transit.
+# Estimate; a sensitivity only (FRONT_OSH_RECUT=1).
+RECUT = os.environ.get("FRONT_OSH_RECUT", "0") == "1"
+RECUT_ADD = (2, 3) if OSH_PICKUP else (3, 5)
 
 _place_new_lines()
 

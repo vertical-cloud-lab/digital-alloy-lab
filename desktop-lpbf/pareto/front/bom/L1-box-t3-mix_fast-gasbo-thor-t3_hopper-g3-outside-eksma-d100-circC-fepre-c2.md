@@ -1,12 +1,13 @@
 # L1-box-t3-mix_fast-gasbo-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2
 
-- Function score 0.912; weeks 4.5 / 6.6 / 14.2 (first print 2027-01-21 / 2027-02-04 / 2027-03-30, FT-1 FIRST COUPONS); all-in $56,316 / $72,768 / $102,604
+- Function score 0.912; weeks 4.5 / 6.6 / 14.8 (first print 2027-01-21 / 2027-02-04 / 2027-04-05, FT-1 FIRST COUPONS); all-in $76,642 / $100,885 / $138,878
 - Safety: pass
 
 ## The levels
 
 - **family**: assemble-only FT-1 family (quote; desktop-lpbf/fast-track/lean/README.md)
 - **laser**: L1: used YLR-400-SM-EOS from OCO's store (the lean FT-1's laser) (quote; desktop-lpbf/fast-track/parts.csv L1; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv row L1)
+- **cooling**: building chilled water through a loop of its own (water-cooled lasers) (estimate; desktop-lpbf/fast-track/cooling/README.md (#411, PR 417))
 - **chamber**: stock 304 NEMA 4X box, argon flow purge (FT-1) (simulation; desktop-lpbf/fast-track/README.md; analysis/out/cfd (purge CFD: 1000 ppm in ~3.1 min, 100 ppm in ~5 min))
 - **bed**: T3 three-bar bed first (Ø40 kept as a hand swap) (simulation; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv row FT-1T3; desktop-lpbf/fast-track/fab/out/xometry-quotes.csv)
 - **t3_route**: T3 pieces, fastest mix of vendors (outsourced-parts run) (quote; desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): the 14 T3 pieces at the fastest safe route each: $3,925-4,271, 14-16 days (10-12 wd))
@@ -31,7 +32,7 @@
 
 | Line | Low | Expected | High | Note |
 |---|---:|---:|---:|---|
-| Bought parts (listing prices) | $26,051 | $30,454 | $34,857 | lines below |
+| Bought parts (listing prices) | $42,808 | $52,983 | $63,158 | lines below |
 | Freight inside listing prices (not taxed) | $354 | $504 | $654 | lasers' and scan head's freight |
 | Made parts (outside vendors) | $7,621 | $7,794 | $7,967 | lean/out/made-parts.csv; T3, Ø25 and cube pieces: fab/out/xometry-quotes.csv lowest tier |
 | Filament: 1 kg PC, 1 kg PETG | $41 | $49 | $57 | lean/prices.csv |
@@ -39,20 +40,22 @@
 | AlSi10Mg powder | $140 | $264 | $388 | 1055-1681 g for commissioning and 5 builds |
 | Powder's hazmat freight (not taxed) | $50 | $100 | $150 | estimate |
 | Consumables | $100 | $200 | $300 | estimate |
-| Shipping not in the listings (allowance) | $401 | $786 | $1,171 | lean_cost.SHIP_EST a vendor order |
-| Sales tax, 7.45 % (Provo) | $2,629 | $3,090 | $3,551 | on goods |
+| Shipping not in the listings (allowance) | $706 | $1,431 | $2,156 | lean_cost.SHIP_EST a vendor order |
+| Sales tax, 7.45 % (Provo) | $3,877 | $4,768 | $5,659 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
-| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at 5d8611a4: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
-| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $539 | $555 | $588 | desktop-lpbf/pareto/safety/options.csv (merged) |
-| Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR, SAF-EXHAUST-RUN), with tax and shipping | $1,429 | $2,093 | $3,526 | desktop-lpbf/pareto/safety/options.csv (merged) |
+| CB 154 circuits and cabinet supplies, estimate | $670 | $991 | $1,688 | plan C: EL-CIRC-C, EL-PSU-RIGHT (desktop-lpbf/pareto/controls/options.csv (merged)) |
+| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping | $448 | $462 | $490 | desktop-lpbf/pareto/safety/options.csv (merged) |
+| Safety gate's baseline items the lean FT-1 doesn't list (SAF-EXHAUST-RUN), with tax and shipping | $300 | $800 | $2,000 | desktop-lpbf/pareto/safety/options.csv (merged) |
+| Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate | $84 | $116 | $149 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $4,386 | $5,585 | $7,974 | not on labor |
+| Contingency, 10 % | $6,104 | $7,918 | $10,891 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
-| Assembly and commissioning labor at $30/h | $8,069 | $11,278 | $14,487 | 13.0-24.7 days x 8 h x 2, 20 h hand work, 9-27 h changes, 35 orders, 24 h for the safety and circuit rows |
+| Assembly and commissioning labor at $30/h | $8,009 | $11,263 | $14,517 | 13.0-24.7 days x 8 h x 2, 20 h hand work, 9-27 h changes, 47 orders, 18 h for the safety and circuit rows |
+| Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | desktop-lpbf/pareto/controls/hours.py and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
 
 ## BYU-side work
 
-- Assembly, commissioning, orders and hand work: 269 / 376 / 483 h at $30/h
+- Assembly, commissioning, orders and hand work: 317 / 458 / 623 h at $30/h
 - BYU shop: 0.0 / 0.0 / 0.0 h at $65/h
 
 ## Critical chain (expected durations; the gate's approvals at their expected weeks)
@@ -80,14 +83,14 @@
 
 ## Critical chain (late end)
 
-- FT-1T3 pieces made: parts in: day 4
-- FT-1T3 pieces made: day 16
-- FT-0 -> FT-1 upgrade: day 17.3
-- FT-1 re-commission: day 19.9
-- GATE: field evaluation by an approved agency (IFC 319.3.2): day 49.9
-- FT-0 FIRST TRACKS: day 51.2
-- FT-1 powder layers: dose, spread, pads: day 54.5
-- FT-1 FIRST COUPONS: day 58.4
+- cabinet wired: heaters, O2, gas (controls run): parts in: day 9
+- cabinet wired: heaters, O2, gas (controls run): day 14.3
+- the rest of the cabinet (controls run): day 20.6
+- FT-1 re-commission: day 23.2
+- GATE: field evaluation by an approved agency (IFC 319.3.2): day 53.2
+- FT-0 FIRST TRACKS: day 54.5
+- FT-1 powder layers: dose, spread, pads: day 57.7
+- FT-1 FIRST COUPONS: day 61.6
 
 ## Function sub-scores
 
