@@ -69,7 +69,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      - a smaller spot: IPG's 7.5 mm collimator (51 µm) or an f = 160 lens (48 µm);
      - 60 µm layers at spots under 95 µm.
 
-     316L keeps a thin window with those, at 2–3 cm³/h.
+     316L keeps a thin window with the smaller spots, at 2–3 cm³/h.
    - **Beyond a 240 µm spot** the laser runs out of power, the speed has to drop, and the rate falls below the
      in-focus rate.
    - **Defocusing to 100–190 µm** raises AlSi10Mg only from 13.7 to **13.9–14.5 cm³/h** (+2 to +6 %), and 316L
