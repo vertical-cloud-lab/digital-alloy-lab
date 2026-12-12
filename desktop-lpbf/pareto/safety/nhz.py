@@ -49,11 +49,13 @@ CABINET = {"wall_near_m": 0.30, "wall_far_m": 0.60, "roof_m": 0.60}
 
 # Burn-through screening (PR 266 safety_calcs.py §2): rho, c, Tmelt, L, k, a_cold, a_hot, thickness
 MATS = {
-    "304 stainless 1.9 mm (Saginaw box wall and floor)": (8000, 500, 1400, 270e3, 16, 0.35, 0.60, 1.9e-3),
-    "304 tube wall 0.9 mm (3/8 in. argon feed tube)": (8000, 500, 1400, 270e3, 16, 0.35, 0.60, 0.89e-3),
+    # absorptances as gate.GUARD_METALS (1.8): 304 cold-rolled 0.37 (Bergström et al. 2007), hot 0.60 (PR 266)
+    "304 stainless 1.9 mm (Saginaw box wall and floor)": (8000, 500, 1400, 270e3, 16, 0.37, 0.60, 1.9e-3),
+    "304 tube wall 0.9 mm (3/8 in. argon feed tube)": (8000, 500, 1400, 270e3, 16, 0.37, 0.60, 0.89e-3),
     "6061 9.5 mm (FT-1's deck, MK-01)": (2700, 900, 600, 397e3, 167, 0.08, 0.40, 9.525e-3),
     "6061 6.35 mm (beam-catch plate)": (2700, 900, 600, 397e3, 167, 0.08, 0.40, 6.35e-3),
-    "cold-rolled steel 1.2 mm (typical cabinet panel)": (7850, 490, 1500, 270e3, 50, 0.35, 0.60, 1.2e-3),
+    # mild steel: 0.52 cold-rolled, 0.86 with scale or oxide (Bergström et al. 2007; gate 1.8)
+    "cold-rolled steel 1.2 mm (typical cabinet panel)": (7850, 490, 1500, 270e3, 50, 0.52, 0.86, 1.2e-3),
 }
 T0 = 20.0
 R_SINK = 0.25
@@ -158,6 +160,35 @@ def main():
         "watched beam tube; the lid sees it only at the window's edge")
     e_d = 0.5 * P / (PI * 15.0 ** 2)
     add(s, "Box walls, diffuse (rho 0.5) at 150 mm", f"{e_d * 1e3:.0f} mW/cm²", "harmless to steel; this is what a viewing window sees")
+
+    s = (f"B2. Beam-catch screening at the laser's power (gate {gate.GATE_VERSION}, guard_screen; Edison task d071c346 "
+         "in sources.md)")
+    z = BOX["deck_below_bed_mm"] / 1e3
+    al = gate.GUARD_METALS["aluminum"]
+    for pw in (300.0, 400.0, 500.0):
+        g = gate.guard_screen(pw, "aluminum", 6.35)
+        e_kw = peak(pw, z) / 1e3
+        p_over_d = pw / 1e3 / (2 * w_at(z) * 1e3)            # kW/mm, with the 1/e² diameter
+        add(s, f"1/4 in. aluminum beam catch, {pw:.0f} W, 52.7 mm past focus ({e_kw:.0f} kW/cm², P/d {p_over_d:.2f} kW/mm)",
+            f"{'holds' if g['pass'] else 'fails'} (to {g['p_max_w']:,.0f} W): plate +{g['sheet_rise_hot_k']:.0f} K, "
+            f"melt pool {g['melt_pool_mm']:.2f} mm",
+            f"the gate's aluminum envelope (k {al[4]} W/mK as 5083, solidus {al[2]} °C as 7075; FT-1's 6061 bar holds to "
+            f"~2.2 kW), hot absorptance {al[6]:.2f}; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, "
+            "Guo et al. 2020)")
+    for mat, t, pw in (("stainless", 3.0, 300.0), ("stainless", 4.8, 300.0), ("stainless", 6.0, 300.0),
+                       ("steel", 3.0, 300.0), ("steel", 3.0, 500.0)):
+        g = gate.guard_screen(pw, mat, t)
+        a_hot = gate.GUARD_METALS[mat][6]
+        basis = (f"hot absorptance {a_hot:.2f} (PR 266); cold-rolled 304 measures 0.37 and hot-rolled 0.56 (Bergström et "
+                 "al. 2007)" if mat == "stainless" else
+                 f"hot absorptance {a_hot:.2f}: mild steel with mill scale or oxide (Bergström et al. 2007; cold-rolled "
+                 "0.52)")
+        add(s, f"{t:g} mm {'304 stainless' if mat == 'stainless' else 'mild steel'}, {pw:.0f} W",
+            f"{'holds' if g['pass'] else 'fails'} (to {g['p_max_w']:,.0f} W)", basis)
+    p_kh = 300.0 * 100e3 / peak(300.0, z)
+    add(s, "Steel keyhole threshold vs the stalled beam at 52.7 mm", f"{peak(300.0, z) / 1e3:.0f} kW/cm² at 300 W, "
+        f"{peak(500.0, z) / 1e3:.0f} kW/cm² at 500 W", f"about 100 kW/cm² for steels at 1 µm (Kleine 2010): a steel catch "
+        f"above ~{p_kh:.0f} W at this distance is outside the screening's conduction model")
 
     s = "C. Window OD: the box and a bought enclosure"
     for lab, dist, sees in (("Box camera port, sees the direct or specular beam, 0.17 m", 0.17, "direct"),

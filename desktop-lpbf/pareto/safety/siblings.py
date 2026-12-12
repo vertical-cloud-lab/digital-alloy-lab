@@ -2,9 +2,10 @@
 
 In FT-1 the argon chamber is also the laser enclosure, so a chamber option changes LAS-01 (what the walls are), LAS-03
 (windows), LAS-05/06 (which panels open without tools and carry a safety switch), LAS-13 (what a stalled beam hits)
-and GAS-05 (the relief). The chamber run (issue #387, branch claude/pareto-chamber-20261212, options.csv at fdffba3d)
-left 14 of its 15 rows at safety_pass = na. This script reads each row's description as the safety run understands
-it, states what it assumes, and runs gate.check() on FT-1's baseline with that chamber swapped in.
+and GAS-05 (the relief). The chamber run (issue #387, branch claude/pareto-chamber-20261212) left 14 of its 15 rows
+at safety_pass = na at fdffba3d; by 783f1777 it ran gate 1.7 on every row itself and added CH-16 and CH-17. This
+script reads each row's description as the safety run understands it, states what it assumes, and runs gate.check()
+on FT-1's baseline with that chamber swapped in, as a cross-check on the chamber run's own calls.
 
     python desktop-lpbf/pareto/safety/siblings.py     -> out/sibling-chamber-gate.json, and a table on stdout
 
@@ -28,8 +29,9 @@ gate = importlib.util.module_from_spec(_spec)
 sys.modules["safety_gate_siblings"] = gate
 _spec.loader.exec_module(gate)
 
-SOURCE = {"run": "chamber (issue #387)", "branch": "claude/pareto-chamber-20261212", "commit": "fdffba3d",
-          "file": "desktop-lpbf/pareto/chamber/options.csv"}
+SOURCE = {"run": "chamber (issue #387)", "branch": "claude/pareto-chamber-20261212", "commit": "783f1777",
+          "file": "desktop-lpbf/pareto/chamber/options.csv",
+          "note": "CH-01 to CH-15 as read at fdffba3d; CH-16 and CH-17 added at 783f1777"}
 
 D4NS = "Omron D4NS-2CF"
 
@@ -129,6 +131,19 @@ CHAMBERS = [
          changes={"enclosure": _enc("metal_box", "stainless", 3.0, panels=FRONT_DOOR_RISER),
                   "interlocks": {"devices": _devices("front door")}, "gas": {"chamber_volume_l": 23.0}},
          assume=["as CH-07; side walls >= 3 mm 304 (only the 6 mm top is stated), else keep SAF-BEAMCATCH"]),
+    dict(id="CH-16", short="CH-04's Wiegmann box under a bolted 1/2 in. 6061 plate portal", catch=True,
+         changes={"enclosure": _enc(t=1.9), "gas": {"chamber_volume_l": 24.0}},
+         assume=["the portal stands outside the box and carries the head; the box keeps FT-1's window, lid and split "
+                 "tube, and the lid and tube carry the switches, as FT-1",
+                 "1.9 mm 304 walls (as the chamber run's own gate call), so it keeps SAF-BEAMCATCH"]),
+    dict(id="CH-17", short="Wiegmann 20x16x10 box standing upright, front door, head on a closed riser", catch=True,
+         changes={"enclosure": _enc("metal_box", "stainless", 1.9, panels=FRONT_DOOR_RISER),
+                  "interlocks": {"devices": _devices("front door")}, "gas": {"chamber_volume_l": 52.4}},
+         assume=["the front door on clamps opens without tools, so it carries the safety switch",
+                 "the riser is bolted to the 1/2 in. 6061 stiffener plate and encloses the beam from the head to the "
+                 "Ø100 top window: no tube to switch",
+                 "1.9 mm 304 walls (as the chamber run's own gate call), so it keeps SAF-BEAMCATCH; 20 x 16 x 10 in. "
+                 "is 52.4 L"]),
 ]
 
 

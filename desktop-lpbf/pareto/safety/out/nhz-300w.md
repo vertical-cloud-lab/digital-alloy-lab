@@ -41,6 +41,20 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
+## B2. Beam-catch screening at the laser's power (gate 1.8, guard_screen; Edison task d071c346 in sources.md)
+
+| Quantity | Value | Basis |
+|---|---|---|
+| 1/4 in. aluminum beam catch, 300 W, 52.7 mm past focus (71 kW/cm², P/d 0.29 kW/mm) | holds (to 1,278 W): plate +107 K, melt pool 0.36 mm | the gate's aluminum envelope (k 117 W/mK as 5083, solidus 477 °C as 7075; FT-1's 6061 bar holds to ~2.2 kW), hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
+| 1/4 in. aluminum beam catch, 400 W, 52.7 mm past focus (94 kW/cm², P/d 0.38 kW/mm) | holds (to 1,278 W): plate +143 K, melt pool 0.48 mm | the gate's aluminum envelope (k 117 W/mK as 5083, solidus 477 °C as 7075; FT-1's 6061 bar holds to ~2.2 kW), hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
+| 1/4 in. aluminum beam catch, 500 W, 52.7 mm past focus (118 kW/cm², P/d 0.48 kW/mm) | holds (to 1,278 W): plate +179 K, melt pool 0.60 mm | the gate's aluminum envelope (k 117 W/mK as 5083, solidus 477 °C as 7075; FT-1's 6061 bar holds to ~2.2 kW), hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
+| 3 mm 304 stainless, 300 W | fails (to 141 W) | hot absorptance 0.60 (PR 266); cold-rolled 304 measures 0.37 and hot-rolled 0.56 (Bergström et al. 2007) |
+| 4.8 mm 304 stainless, 300 W | fails (to 249 W) | hot absorptance 0.60 (PR 266); cold-rolled 304 measures 0.37 and hot-rolled 0.56 (Bergström et al. 2007) |
+| 6 mm 304 stainless, 300 W | holds (to 328 W) | hot absorptance 0.60 (PR 266); cold-rolled 304 measures 0.37 and hot-rolled 0.56 (Bergström et al. 2007) |
+| 3 mm mild steel, 300 W | holds (to 329 W) | hot absorptance 0.86: mild steel with mill scale or oxide (Bergström et al. 2007; cold-rolled 0.52) |
+| 3 mm mild steel, 500 W | fails (to 329 W) | hot absorptance 0.86: mild steel with mill scale or oxide (Bergström et al. 2007; cold-rolled 0.52) |
+| Steel keyhole threshold vs the stalled beam at 52.7 mm | 71 kW/cm² at 300 W, 118 kW/cm² at 500 W | about 100 kW/cm² for steels at 1 µm (Kleine 2010): a steel catch above ~425 W at this distance is outside the screening's conduction model |
+
 ## C. Window OD: the box and a bought enclosure
 
 | Quantity | Value | Basis |
@@ -58,9 +72,9 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 
 | Quantity | Value | Basis |
 |---|---|---|
-| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.3 m (w 3.0 mm, 2190 W/cm²) | t_1D >= 0.71 s; melts once absorptance rises | PR 266 §2 screening |
+| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.3 m (w 3.0 mm, 2190 W/cm²) | t_1D >= 0.5 s; melts at cold absorptance | PR 266 §2 screening |
 | 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.3 m (w 3.0 mm, 2190 W/cm²) | t_1D >= 1.1 s; melts at cold absorptance | PR 266 §2 screening |
-| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 2.9 s; melts once absorptance rises | PR 266 §2 screening |
+| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 2 s; melts at cold absorptance | PR 266 §2 screening |
 | 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 4.4 s; melts at cold absorptance | PR 266 §2 screening |
 | Reading | a cabinet's sheet-steel walls hold a stationary 300 W beam for seconds at most by this screen, so a bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the beam held inside an inner opaque chamber (as in the box) | estimate |
 

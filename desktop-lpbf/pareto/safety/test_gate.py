@@ -75,7 +75,11 @@ def test_laser_rules():
     assert _fails({"enclosure": {"wall_material": "polycarbonate"}}, "LAS-01")
     assert _fails({"enclosure": {"class1_claim": "none"}}, "LAS-02")
     assert _fails({"enclosure": {"class1_claim": "maker_certified", "rated_power_w": 100}}, "LAS-02")
-    assert not _fails({"enclosure": {"class1_claim": "maker_certified", "rated_power_w": 500}}, "LAS-02")
+    # 1.8: a maker's certification counts only on a commercial_class1 enclosure (the baseline is a box we build)
+    assert _fails({"enclosure": {"class1_claim": "maker_certified", "rated_power_w": 500}}, "LAS-02")
+    cert = gate.bought_machine("certified", class1_certified=True, power_w=300)
+    assert "LAS-02" not in gate.check(gate.with_changes({"enclosure": {"rated_power_w": 500}}, base=cert))["failed_rules"]
+    assert "LAS-02" in gate.check(gate.with_changes({"enclosure": {"rated_power_w": 100}}, base=cert))["failed_rules"]
     win = {"name": "panel", "od_1070": 7, "eye_accessible": True, "sees": "direct", "distance_m": 0.3, "rated_for": "diffuse"}
     assert _fails({"enclosure": {"windows": [win]}}, "LAS-03")
     # 1.6: "rated_for: direct" without numbers no longer passes; a rating that covers 2,190 W/cm² at 0.3 m for 100 s does
@@ -156,14 +160,26 @@ def test_window_and_panel_ratings():
 def test_guard_screen():
     # 1.7: PR 266's steady-state screening at the design's power replaces 1.6's flat 300 W limit on "thick_metal"
     g = gate.guard_screen(300, "aluminum", 6.35)
-    assert g["pass"] and 2200 < g["p_max_w"] < 2400 and g["melt_pool_mm"] < 0.5
+    # 1.8: "aluminum" is an envelope (5083's conductivity, 7075's solidus): ~1.3 kW, where 1.7's 6061 gave ~2.3 kW
+    assert g["pass"] and 1200 < g["p_max_w"] < 1350 and g["melt_pool_mm"] < 0.5
     assert not gate.guard_screen(300, "stainless", 3.0)["pass"]          # holds only to ~140 W
     assert 130 < gate.guard_screen(300, "stainless", 3.0)["p_max_w"] < 150
+    # mild steel at Bergström's 0.86 (mill scale): 3 mm holds to ~330 W
     assert gate.guard_screen(300, "steel", 3.0)["pass"] and not gate.guard_screen(500, "steel", 3.0)["pass"]
+    assert 300 < gate.guard_screen(300, "steel", 3.0)["p_max_w"] < 350
     assert gate.guard_screen(500, "stainless", 6.0)["pass"] is False      # 6 mm 304 holds to ~330 W
-    # the baseline's 1/4 in. 6061 beam catch passes at 400 and 500 W, and fails at 2.5 kW
-    for p_w, ok in ((300, True), (400, True), (500, True), (2500, False)):
+    assert 1900 < gate.guard_screen(300, "copper", 3.0)["p_max_w"] < 2100  # oxidized copper, absorptance 0.80
+    # the baseline's 1/4 in. aluminum beam catch passes at 400 and 500 W, and fails at 1.5 kW
+    for p_w, ok in ((300, True), (400, True), (500, True), (1000, True), (1500, False), (2500, False)):
         assert _fails({"laser": {"power_w": p_w}}, "LAS-13") is (not ok), p_w
+    # 1.8: bad arguments raise ValueError rather than returning nan or a pass
+    for args in ((NAN, "stainless", 3.0), (300, "stainless", NAN), (-300, "stainless", 0.5),
+                 (300, "stainless", float("inf")), (300, "stainless", 0), (300, "lead", 3.0)):
+        try:
+            gate.guard_screen(*args)
+            raise AssertionError(f"guard_screen{args} must raise")
+        except ValueError:
+            pass
     # a maker-certified Class 1 enclosure: the maker's certification covers a stalled beam
     b = gate.bought_machine("certified", class1_certified=True, power_w=500)
     assert "LAS-13" not in {f["rule"] for f in gate.check(b)["areas"]["laser"]["failed"]}
@@ -293,6 +309,126 @@ FAIL_CLOSED_CASES = [
                                    "assigned_to": None, "new": True}]}}, "ELE-00"),
     ({"room": {"o2_monitor": True}}, "GAS-00"),
 ]
+
+
+# 1.8: inputs the second independent review (2026-12-12) found passing in 1.7
+_CERT_BOX = {"laser": {"power_w": 2000}, "enclosure": {"class1_claim": "maker_certified", "rated_power_w": 2000,
+                                                       "scan_cone_material": "stainless", "scan_cone_thickness_mm": 0.5}}
+_RP = {"scan_cone_surfaces": "rated_panel", "scan_cone_min_distance_m": 0.3, "panel_rated_w_cm2": 4000}
+_C30 = {"id": "1PA-14", "volts": 120, "breaker_a": 30, "receptacle_a": 20, "loads_a": [20.0], "assigned_to": None,
+        "new": False}
+FAIL_CLOSED_CASES_18 = [
+    (_CERT_BOX, "LAS-02"),                                                  # a lab-built box can't be maker-certified
+    (_CERT_BOX, "LAS-13"),                                                  # ... nor skip the plate screening
+    ({"enclosure": {"windows": [{"name": "port", "od_1070": 0, "eye_accessible": True, "sees": None,
+                                 "distance_m": 0.05}]}}, "LAS-03"),
+    ({"enclosure": {"windows": [{"name": "port", "od_1070": 0, "eye_accessible": True, "distance_m": 0.05}]}}, "LAS-03"),
+    ({"enclosure": {"windows": [{"name": "rear port", "od_1070": 0, "eye_accessible": False, "sees": "direct",
+                                 "distance_m": 0.05}]}}, "LAS-03"),
+    ({"enclosure": {"windows": [{"name": "panel", "od_1070": 7, "eye_accessible": True, "sees": "direct",
+                                 "distance_m": 0.3, "rated_for": "diffuse", "rated_w_cm2": 4000, "rated_s": 100}]}},
+     "LAS-03"),
+    ({"laser": {"wavelength_nm": None}}, "LAS-00"),
+    ({"enclosure": _RP, "laser": {"focal_length_mm": None}}, "LAS-00"),
+    ({"enclosure": _RP, "laser": {"beam_diameter_mm": None}}, "LAS-00"),
+    ({"laser": {"m2": None}}, "LAS-00"),
+    ({"enclosure": _RP, "laser": {"focal_length_mm": 420}}, "LAS-13"),      # stated optics are used
+    ({"service": {"eyewear_od_1070": 3.5, "alignment_power_w": 3, "alignment_power_hw_limited": True},
+      "laser": {"min_stable_power_w": None}}, "LAS-14"),
+    ({"gas": {"supply": {"space": None}}, "room": {"supply_space_m3": 15}}, "GAS-02"),
+    ({"electrical": {"circuits": [_C30]}}, "ELE-01"),
+    ({"electrical": {"circuits": [dict(_C30, receptacle_a=None)]}}, "ELE-01"),
+    ({"electrical": {"circuits": [{"id": "1PA-14", "volts": 120, "breaker_a": 20, "receptacle_a": 20,
+                                   "loads_a": [8.8]}]}}, "ELE-02"),
+    ({"enclosure": {"scan_cone_surfaces": "rated_panel", "scan_cone_min_distance_m": 0.5, "panel_rated_w_cm2": 4000}}, None),
+    ({"gas": {"supply": {"kind": "liquid_dewar", "gas_m3_each": 1.0, "connected": 1, "max_release_lpm": None}}},
+     "GAS-00"),
+    ({"gas": {"inert_gas": "none", "supply": {"connected": 10}}, "powder": {"reactive_metal": False}}, "GAS-00"),
+    ({"gas": {"inert_gas": "none", "supply": {"connected": 0}}, "powder": {"reactive_metal": False}}, "GAS-06"),
+    ({"room": {"machine_space_m3": 30}, "gas": {"supply": {"connected": 0}}}, "GAS-02"),
+    ({"laser": {"interlock_channels": 0}}, "LAS-11"),
+    ({"laser": {"interlock_channels": None}}, "LAS-11"),
+    ({"electrical": {"acceptance": "listed"}}, "ELE-08"),
+    ({"powder": {"inventory_kg": 2.268}}, "POW-07"),
+    ({"enclosure": {"access_panels": [{"name": "lid", "tool_free": False, "interlocked": False}]},
+      "interlocks": {"devices": []}}, "LAS-05"),
+    ({"name": 10 ** 5000}, "LAS-00"),
+    ({"interlocks": {"key_switch": 10 ** 5000}}, "LAS-00"),
+    ({"laser": {"power_w": 10 ** 400}}, "LAS-00"),
+    ({"gas": {"supply": {"connected": 10 ** 400}}}, "GAS-00"),
+]
+
+
+def test_fail_closed_18():
+    for changes, rule in FAIL_CLOSED_CASES_18:
+        if rule is None:
+            continue
+        r = gate.check(gate.with_changes(changes))
+        assert not r["pass"], changes
+        assert rule in r["failed_rules"], (changes, rule, r["failed_rules"])
+    # a rated-panel distance from one enclosure is not inherited by another
+    big = gate.with_changes({"enclosure": _RP})
+    small = {"enclosure": {"type": "laser_panel_kit", "wall_material": "laser_panel", "wall_thickness_mm": 2.0,
+                           "scan_cone_surfaces": "rated_panel", "scan_cone_material": None,
+                           "scan_cone_thickness_mm": None, "beam_path_enclosed": True, "windows": [],
+                           "access_panels": [{"name": "lid", "tool_free": True, "interlocked": True}]},
+             "interlocks": {"devices": [{"part": "D4NS", "kind": "tongue_direct_opening", "channels": 2, "on": "lid"}]}}
+    d = gate.with_changes(small, base=big)
+    assert "enclosure.scan_cone_min_distance_m" in d["_inherited"] and "LAS-00" in gate.check(d)["failed_rules"]
+    # a certified machine's claim can't move to a box we build
+    b = gate.bought_machine("cert", class1_certified=True, power_w=1000)
+    d = gate.with_changes({"enclosure": {"type": "metal_box", "wall_material": "stainless", "wall_thickness_mm": 1.0,
+                                         "scan_cone_surfaces": "thick_metal", "scan_cone_material": "stainless",
+                                         "scan_cone_thickness_mm": 1.0, "beam_path_enclosed": True, "windows": [],
+                                         "access_panels": [{"name": "door", "tool_free": True, "interlocked": True}]}},
+                          base=b)
+    assert {"LAS-02", "LAS-13"} <= set(gate.check(d)["failed_rules"])
+    # a powder named for aluminum is reactive whatever the flag says
+    assert gate.names_reactive_metal("AlSi10Mg") and gate.names_reactive_metal("Ti-6Al-4V")
+    assert gate.names_reactive_metal("6061") and not gate.names_reactive_metal("316L stainless")
+    assert not gate.names_reactive_metal("Inconel alloy 718") and not gate.names_reactive_metal(None)
+    # a hardwired circuit needs no receptacle; an explicit None assignment means free
+    hw = dict(_C30, receptacle_a=None, hardwired=True, breaker_a=35, loads_a=[20.0], new=True)
+    assert "ELE-01" not in gate.check(gate.with_changes({"electrical": {"circuits": [hw]}}))["failed_rules"]
+    # crash cases: nothing raises from check(); malformed bookkeeping fails every area's -00 rule
+    for bad in ({"_inherited": 1}, {"_inherited": [1]}, {"_inherited": True}, {"_replaced": 1},
+                {"_replaced": ["x"]}, {"_replaced": {"a": 5}}):
+        r = gate.check(dict(gate.baseline(), **bad))
+        assert all(f"{p}-00" in r["failed_rules"] for p in ("LAS", "GAS", "POW", "ELE")), bad
+    assert gate.check(dict(gate.baseline(), _replaced=1), areas=("gas",))["failed_rules"] == ["GAS-00"]
+    for bad in (1, [1]):
+        try:
+            gate.with_changes({}, base=dict(gate.baseline(), _inherited=bad))
+            raise AssertionError("a malformed base _inherited must raise TypeError")
+        except TypeError:
+            pass
+    # numpy scalars and tuples are read as numbers, booleans and lists
+    try:
+        import numpy as np
+    except ImportError:
+        np = None
+    if np is not None:
+        for ch in ({"gas": {"supply": {"connected": np.int64(1)}}}, {"laser": {"power_w": np.float32(300)}},
+                   {"interlocks": {"estop": np.bool_(True)}}, {"laser": {"power_w": np.float64(300)}}):
+            assert gate.check(gate.with_changes(ch))["pass"], ch
+        assert gate.first_print_weeks(gate.baseline(), np.int64(4)) == gate.first_print_weeks(gate.baseline(), 4)
+    c0 = dict(gate.baseline()["electrical"]["circuits"][0], loads_a=(8.8,))
+    assert gate.check(gate.with_changes({"electrical": {"circuits": [c0, gate.baseline()["electrical"]["circuits"][1]]}}))["pass"]
+    # helpers: bad arguments raise ValueError or fail the schema, not TypeError deep inside
+    for bw in ((4, 5), NAN, -1, "4", None, True):
+        try:
+            gate.first_print_weeks(gate.baseline(), bw)
+            raise AssertionError(f"first_print_weeks(..., {bw!r}) must raise")
+        except ValueError:
+            pass
+    for kw in ({"power_w": None}, {"argon_lpm": None}, {"build_hours": "4 h"}):
+        assert not gate.check(gate.bought_machine("x", **kw))["pass"], kw
+    for args in ((300, NAN), (300, -0.1)):
+        try:
+            gate.beam_irradiance_w_cm2(*args)
+            raise AssertionError("must raise")
+        except ValueError:
+            pass
 
 
 def test_fail_closed():

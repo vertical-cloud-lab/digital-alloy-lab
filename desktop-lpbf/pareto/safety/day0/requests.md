@@ -65,7 +65,10 @@ scan head and an f = 254 mm f-theta lens into a closed stainless box flushed wit
   laser's two hardware interlock loops. We estimate the guard function at PL d (ISO 13849-1, S2-F1-P2). Bimetal
   switches watch the beam tube and the window ring.
 - Stalled beam: it can reach 96–105 mm in front of the lens axis at deck level. That is past the deck's edge, onto the
-  argon feed tube and the 1.9 mm floor, so a 1/4 in. 6061 beam-catch strip goes there.
+  argon feed tube and the 1.9 mm floor, so a 1/4 in. 6061 beam-catch strip goes there. A steady-state screening
+  (PR 266's model at the hot absorptance) has that plate holding to about 2.2 kW as 6061, and about 1.3 kW if it were
+  the weakest common aluminum alloy, which is what our gate assumes. The same screening says 3 mm 304 stainless holds
+  only to about 140 W, so we don't count the box's own walls. This is a calculation, not a burn test.
 
 Questions:
 
@@ -80,6 +83,8 @@ Questions:
 6. BYU's laser-safety pages need a BYU login, so we couldn't read them. Please send the requirements that apply to a
    lab-built enclosure with an embedded Class 4 laser.
 7. How long does registration usually take for a lab-built enclosure, and for a commercial Class 1 machine?
+8. Do you accept the beam-catch plate on that screening, or do you want a burn test (IEC 60825-4 style) or a
+   stray-beam sensor in the chain?
 
 ## C. BYU EHS: powder, respirators and oxygen
 
