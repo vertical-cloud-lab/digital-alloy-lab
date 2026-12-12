@@ -415,10 +415,12 @@ Run them in that order. The quotes themselves were run with
   and lights' view of the plate). Its recoater and piston sweeps were re-run in short form for FT-1V with every swap
   (`r-key`): each recoater part against the swapped shield, MK-15d and the substrate at three hopper positions, and
   MK-15d and the substrate against every static part at the stroke's ends. The full sweeps (`r-ft1`, `r-ft1v`, 13
-  boolean positions and the fcl sweeps) were started but took longer than the run had left. The rest of the tail (door,
-  tube removal, bed swaps, gas tables) wasn't re-run. A smaller substrate can't add a contact in those, the picked
-  gussets are as drawn, and the other simplified pieces finish as drawn. MK-15d as quoted and the cube's flat pieces
-  haven't been through them.
+  boolean positions and the fcl sweeps) were started but stopped at the runner's 45 min limit for a background job. Only
+  FT-1's boolean recoater sweep with MK-05-S and MK-15d finished, with 0 clashes in 38 min
+  ([`out/checks/sweeps-r-ft1-partial.txt`](out/checks/sweeps-r-ft1-partial.txt)). The rest of the tail (door, tube
+  removal, bed swaps, gas tables) wasn't re-run. A smaller substrate can't add a contact in those, the picked gussets
+  are as drawn, and the other simplified pieces finish as drawn. MK-15d as quoted and the cube's flat pieces haven't
+  been through them.
 - **Xometry proposed tube cutting** for MK-10a-S and the MK-06a rods when they were uploaded. Neither can take it:
   MK-10a needs a Ø92 counterbore for the flange's spigot and ends square within 0.1, and MK-06a needs faced,
   polished ends for its rod seal. Both stay on a lathe (the quotes were set to CNC).
