@@ -453,7 +453,7 @@ def f_mk09d():
 def f_mk09e():
     f = FR
     H = f["zt"] - (f["hb"] + 5.0)
-    W = P["head_flange"] - 5.0
+    W = P["head_gusset_w"]                     # #364: the gussets stay 55 wide; the flange grew to 83
     tt = 0.375 * IN
 
     def outline(t):

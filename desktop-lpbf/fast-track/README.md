@@ -26,6 +26,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 | [`fab/`](fab/) | rounds 2–3: fabrication-ready parts (CAD v2 since round 3), FreeCAD CAM and G-code, voxel checks, drawings, shop hours |
 | [`../edison/ft-round2-review/`](../edison/ft-round2-review/answer.md) | Edison round 2: seven design risks and the top five with first-week checks |
 | [`video/`](video/README.md) | round 2: the progression video, S1 → FT-1V on the round-1 model with the real scan programs ([YouTube](https://youtu.be/kdaj7jzdJyI)), its pipeline, QA and frame audit |
+| [`video/v3/`](video/v3/README.md) | 2026-12-12: the progression video, version 3, on #364's merged model ([YouTube](https://youtu.be/FVzxie8CCY8)): lids and doors swung on their hinges, every step checked against the assembly-animation skill's visibility rule, its QA, frame audit and a 720p copy |
 | [`day0/`](day0/README.md) | round 3: every request a person has to send on day 0 (LSO, EHS and the Fire Marshal, Physical Facilities, sellers and makers, BYU Purchasing), and FT-1's laser-hazard numbers for the LSO |
 | [`live-reads-2026-11-28.csv`](live-reads-2026-11-28.csv), [`…-notes.md`](live-reads-2026-11-28-notes.md) | round 3's reads through the lab Pi: SCANLAB's RTC4 package, PicoScope, the Pi HQ camera, the AE chain, Digi-Key, the cube's face opening, BYU's card rules and laser-safety pages |
 | [`fab/review-r3.md`](fab/review-r3.md) | round 3: a separate review of the fabrication programs and the shop-hour allowances |
@@ -289,9 +290,10 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 - **FT-1T3's lines in FT-1 come to $10.4k–16.2k, some of them in place of the Ø40's:** the X-LSM150B, the Ø100 window,
   15 cartridges, the 600 W heater control, the 86 L/min regulator and flowmeter, a second cylinder and manifold, the
   ⅜–¾ in. gas line, the T3 stock, wire EDM, 44–90 shop hours and the 8 mm lens.
-- **Schedule:** FT-1's first coupons stay at 4.2–11.0 weeks, and **its first bars come at 4.6–12.0 weeks**
-  ([`out/summary.md`](out/summary.md)). On the progression's path (FT-0 first), they come at 3.7–9.8 and 4.1–11.6
-  weeks ([`cad/out/progression.md`](cad/out/progression.md)).
+- **Schedule:** FT-1's first coupons come at 4.4–11.3 weeks, and **its first bars at 4.8–12.3 weeks**
+  ([`out/summary.md`](out/summary.md), regenerated 2026-12-12 on the shop hours after #364's integration; they were
+  4.2–11.0 and 4.6–12.0). On the progression's path (FT-0 first), they come at 3.8–10.1 and 4.2–11.9 weeks
+  ([`cad/out/progression.md`](cad/out/progression.md); were 3.7–9.8 and 4.1–11.6).
 - **Orders:** the two Zaber stages on one order come to $6,029, over the $3,500 card limit. FT-1's card orders come
   to about $38,500 at the high prices, 3.8 times one card's monthly limit.
 
@@ -1113,9 +1115,18 @@ drawings, and took the other workers' findings:
   the CFD's screen pack and deflector pin, and bored the window flange Ø88 about the tube's center: as first drawn,
   it left a 1 mm light path out of the beam enclosure.
 
+- **Checks after #364's integration** (2026-12-12, model hash `c0b997bfa4a2`,
+  [`cad/out/checks.md`](cad/out/checks.md)): 0 clashes and 0 beam hits in all eight builds: S1 (142 parts), S2 (229),
+  FT-0 (438), FT-1 with the T3 bed (526), with the Ø40 (519) and Ø25 (521) beds and with the Thorlabs piston (520),
+  and FT-1V (548). The gas and vacuum lines (17-22 routes a build) have no failing bend, and no nut, backup or
+  hand-turned fitting is blocked: 2-4 nuts a build need a stubby wrench, and FT-1's back-wall union 2 a 7/8 in.
+  crowfoot.
+
 **The progression's schedule** (`cad/out/progression.md`, on `fast_track.py`'s tasks and, since round 3, v2's shop
-hours): FT-0's first tracks at 2.5–6.9 weeks, FT-1's first coupons at 3.7–9.8 weeks and its first bars (FT-1T3) at
-4.1–11.6, FT-1V's coupons at 4.3–11.0 weeks if the cube is ordered on day 0 (6.3–14.4 if it waits for FT-0's O₂ log). Round 2 had 1.9–5.2, 3.1–8.1 and 3.7–9.3 weeks on
+hours; regenerated 2026-12-12 on the shop hours after #364's integration): FT-0's first tracks at 2.6–7.1 weeks,
+FT-1's first coupons at 3.8–10.1 weeks and its first bars (FT-1T3) at 4.2–11.9, FT-1V's coupons at 4.4–11.3 weeks if
+the cube is ordered on day 0 (6.4–14.6 if it waits for FT-0's O₂ log); 0.1–0.4 weeks later than before, since the
+integration's made parts take more shop hours (S1's 20.9–49.3, was 18.9–44.5). Round 2 had 1.9–5.2, 3.1–8.1 and 3.7–9.3 weeks on
 the round-1 set's hours. How the stages are bought no longer moves FT-1, because the shop sets its date. Building FT-0
 first does not delay FT-1: its commissioning happens while the shop makes FT-1's parts.
 

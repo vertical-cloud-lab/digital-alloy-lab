@@ -1,0 +1,1342 @@
+{
+ "chapter": 4,
+ "title": "FT-1: purge-box LPBF on the \u00d840",
+ "seconds": 74.28,
+ "frames": 2228,
+ "plan": [
+  {
+   "t": 0.0,
+   "what": "arriving",
+   "names": [
+    "Box 36: Zaber",
+    "Box 36: Zaber tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 0.45,
+   "what": "arriving",
+   "names": [
+    "Box 37: EKSMA Optics",
+    "Box 37: EKSMA Optics tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 0.9,
+   "what": "arriving",
+   "names": [
+    "Box 38: Cleatech",
+    "Box 38: Cleatech tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 2.35,
+   "what": "unpacking",
+   "names": [
+    "Box 30: Digi-Key Marketplace",
+    "Box 30: Digi-Key Marketplace tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1500.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 2.6,
+   "what": "unpacking",
+   "names": [
+    "Box 36: Zaber",
+    "Box 36: Zaber tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 3.64,
+   "what": "unpacking",
+   "names": [
+    "Box 27: Tameson",
+    "Box 27: Tameson tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 3.89,
+   "what": "unpacking",
+   "names": [
+    "Box 35: McMaster",
+    "Box 35: McMaster tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 4.93,
+   "what": "unpacking",
+   "names": [
+    "Box 26: SendCutSend",
+    "Box 26: SendCutSend tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 5.18,
+   "what": "unpacking",
+   "names": [
+    "Box 31: eBay: AE sensor",
+    "Box 31: eBay: AE sensor tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 7.82,
+   "what": "swing open",
+   "names": [
+    "A|Box door (the lid): window bore, camera port",
+    "A|Box door ground stud, 1/4 in.",
+    "A|Box door label, 2 x 3 in. (inside)",
+    "A|Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "A|Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "A|Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "A|Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "A|Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "A|Cover-slide holder, \u00d892 opening (MK-02)",
+    "A|Inner clamp ring, \u00d8120 (MK-02)",
+    "A|Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "A|Layer camera wedge, 2.9 deg (MK-20c)",
+    "A|Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "A|Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "A|Poured-in-place door gasket",
+    "A|Quarter-turn latch cams (2, under the flange)",
+    "A|Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "A|Window retaining flange (MK-02)",
+    "A|Window ring, \u00d8100 seat (MK-02)",
+    "A|Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "A|Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "how": "about its hinge, 21 deg",
+   "seconds": 1.8
+  },
+  {
+   "t": 6.62,
+   "what": "slide off",
+   "names": [
+    "A|Beam tube centre section, split, long (MK-10) (half 1)",
+    "A|Beam tube centre section, split, long (MK-10) (half 2)",
+    "A|Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "A|Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "A|Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "how": "straight, sideways",
+   "seconds": 1.2
+  },
+  {
+   "t": 9.82,
+   "what": "taking out",
+   "names": [
+    "A|Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): a"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.56
+  },
+  {
+   "t": 10.12,
+   "what": "taking out",
+   "names": [
+    "A|Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): b"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.96
+  },
+  {
+   "t": 10.42,
+   "what": "take up",
+   "names": [
+    "A|Lead pigtail, 4 heater + 2 TC wires"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 11.28,
+   "what": "take up",
+   "names": [
+    "A|Lead terminal block, 6-way pluggable"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 12.13,
+   "what": "taking out",
+   "names": [
+    "A|FT-0 lead terminal bracket (MK-17)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -100.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     -100.0
+    ]
+   ],
+   "seconds": 1.15
+  },
+  {
+   "t": 13.33,
+   "what": "take up",
+   "names": [
+    "A|Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve"
+   ],
+   "how": "along its route",
+   "seconds": 1.24
+  },
+  {
+   "t": 13.43,
+   "what": "taking out",
+   "names": [
+    "A|Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 13.73,
+   "what": "lifting out",
+   "names": [
+    "A|SOLO SL4848-VR-D, zone 1 (plate) (door)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1500.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.82
+  },
+  {
+   "t": 14.72,
+   "what": "taking out",
+   "names": [
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bracket",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bumper",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): channel",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): straps",
+    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
+    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band",
+    "A|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "A|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube guard",
+    "A|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube",
+    "A|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): gauge",
+    "A|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): inlet nut",
+    "A|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 15.02,
+   "what": "taking out",
+   "names": [
+    "A|FT-0 spreader bar, 48 mm, ground edge, parked (M4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -12.0,
+     -48.0,
+     168.0
+    ],
+    [
+     -12.0,
+     -1548.0,
+     168.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 15.32,
+   "what": "fade out",
+   "names": [
+    "A|Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+    "A|Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the valve bracket (McMaster 7919A26)",
+    "A|Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)",
+    "A|Gas panel: 3/8 in. 304 tube, inlet to tee 1",
+    "A|Gas panel: valve brackets, 3 mm 6061 angle (made)"
+   ],
+   "how": "fade",
+   "why": "held in by Bench top, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 16.31,
+   "what": "fade out",
+   "names": [
+    "A|FT-0 rod collar (MK-17)"
+   ],
+   "how": "fade",
+   "why": "held in by Heater plate \u00d839.8 x 24, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 16.41,
+   "what": "fade out",
+   "names": [
+    "A|LRS-350-24 heater supply (24 V 14.6 A) [terminal blocks]",
+    "A|LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]"
+   ],
+   "how": "fade",
+   "why": "held in by Control cabinet, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 16.51,
+   "what": "fade out",
+   "names": [
+    "A|End clamp, rail D right"
+   ],
+   "how": "fade",
+   "why": "held in by Control cabinet, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 17.26,
+   "what": "fade out",
+   "names": [
+    "A|End clamp, rail C right"
+   ],
+   "how": "fade",
+   "why": "held in by Wiring duct, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 18.01,
+   "what": "fade out",
+   "names": [
+    "A|Field terminals, DN-T12-A"
+   ],
+   "how": "fade",
+   "why": "held in by Wiring duct, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 18.11,
+   "what": "fade out",
+   "names": [
+    "A|Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "how": "fade",
+   "why": "held in by CN708 limit controller, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 19.01,
+   "what": "fade in",
+   "names": [
+    "B|Piston-stage bracket plate and riser (MK-15)"
+   ],
+   "how": "fade",
+   "why": "held in by Zaber X-VSR20A-E01 piston stage, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 19.76,
+   "what": "fade in",
+   "names": [
+    "B|Zaber X-VSR20A-E01 piston stage"
+   ],
+   "how": "fade",
+   "why": "held in by X-VSR20A platform, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 19.86,
+   "what": "fade in",
+   "names": [
+    "B|Standoffs, M3 x 8 (MON10)"
+   ],
+   "how": "fade",
+   "why": "held in by Front-end board, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 20.61,
+   "what": "fade in",
+   "names": [
+    "B|Front-end board: 0-10 V stage, buffers, ceiling clamp, watchdog, enable relay (MON10)"
+   ],
+   "how": "fade",
+   "why": "held in by Closed-loop box panel parts, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 20.71,
+   "what": "fade in",
+   "names": [
+    "B|Recoater M8 cordset outside the box, to the X-VSR20A"
+   ],
+   "how": "fade",
+   "why": "held in by T-slot base and support rails, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 20.81,
+   "what": "fade in",
+   "names": [
+    "B|X-VSR20A platform",
+    "B|Lead pigtail, 4 heater + 2 TC wires",
+    "B|AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "B|Rod-end block: clamp, lead pocket, AE face (MK-15)",
+    "B|Lead terminal block, 6-way pluggable, on the rod-end block",
+    "B|AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+    "B|Rod clamp screw M4"
+   ],
+   "how": "fade",
+   "why": "held in by Zaber X-VSR20A-E01 piston stage, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 21.56,
+   "what": "fade in",
+   "names": [
+    "B|X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+    "B|Zaber X-VSR20A knob, M8 receptacles, terminal block, LED"
+   ],
+   "how": "fade",
+   "why": "held in by Recoater M8 cordset outside the box, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 21.66,
+   "what": "fade in",
+   "names": [
+    "B|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): back",
+    "B|Gas panel: RMC-104 inlet bushing, 1/2 MNPT x 3/8 FNPT (McMaster 50785K66)",
+    "B|Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA 022 (McMaster 79215A713)",
+    "B|Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+    "B|Gas panel: 3/8 in. 304 tube, flowmeter to tee 1",
+    "B|Gas panel: valve brackets, 3 mm 6061 angle (made)",
+    "B|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+    "B|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float",
+    "B|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): scale",
+    "B|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float tube",
+    "B|Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT (Swagelok SS-600-1-8)"
+   ],
+   "how": "fade",
+   "why": "held in by Gas panel, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 21.76,
+   "what": "fade in",
+   "names": [
+    "B|Stage shield (MK-12)"
+   ],
+   "how": "fade",
+   "why": "held in by Vibration motor cable, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 22.51,
+   "what": "fade in",
+   "names": [
+    "B|X-LSM carriage",
+    "B|Zaber X-LSM150B-E03 recoater stage",
+    "B|Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+    "B|Carriage bracket and arm (MK-08)",
+    "B|Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+    "B|Cord clamp (MK-08)",
+    "B|Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+    "B|Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "B|Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+    "B|Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+    "B|Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+    "B|Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+    "B|Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+    "B|Silicone-cord blade, 3 mm, 46 long",
+    "B|Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+    "B|Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)"
+   ],
+   "how": "fade",
+   "why": "held in by Deck plate, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 22.61,
+   "what": "fade in",
+   "names": [
+    "B|HRP-600-24 heater supply (24 V 27 A) [terminal blocks]",
+    "B|HRP-600-24 heater supply (24 V 27 A) [maker CAD]"
+   ],
+   "how": "fade",
+   "why": "held in by K1 heater contactor, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 22.71,
+   "what": "fade in",
+   "names": [
+    "B|DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+    "B|DDR-30G-12, 12 V for the hopper's vibration motor (M3) [hardware]"
+   ],
+   "how": "fade",
+   "why": "held in by End clamp, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 23.46,
+   "what": "fade in",
+   "names": [
+    "B|End clamp, rail D right"
+   ],
+   "how": "fade",
+   "why": "held in by Cabinet gland M25, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 24.21,
+   "what": "fade in",
+   "names": [
+    "B|End clamp, rail C right"
+   ],
+   "how": "fade",
+   "why": "held in by Wiring duct, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 24.96,
+   "what": "fade in",
+   "names": [
+    "B|Field terminals, DN-T12-A"
+   ],
+   "how": "fade",
+   "why": "held in by Wiring duct, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 25.06,
+   "what": "fade in",
+   "names": [
+    "B|Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "how": "fade",
+   "why": "held in by CN708 limit controller, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 25.71,
+   "what": "fade in",
+   "names": [
+    "B|SSR zone 2: Crydom D1D20 on heat sink [cover]",
+    "B|SSR zone 2: Crydom D1D20 on heat sink [screws]",
+    "B|SSR zone 2: Crydom D1D20 on heat sink [sink]",
+    "B|SSR zone 2: Crydom D1D20 on heat sink [ssr]"
+   ],
+   "how": "fade",
+   "why": "held in by Wiring duct, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 25.81,
+   "what": "fade in",
+   "names": [
+    "B|Closed-loop box: Hammond 1590E (MON10)"
+   ],
+   "how": "fade",
+   "why": "held in by Closed-loop box panel parts, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 26.56,
+   "what": "fade in",
+   "names": [
+    "B|Closed-loop box shelf: 1.6 mm 5052, bent, on the PicoScope's corner pads (MON10)"
+   ],
+   "how": "fade",
+   "why": "held in by Closed-loop box, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 27.31,
+   "what": "fade in",
+   "names": [
+    "B|Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)"
+   ],
+   "how": "fade",
+   "why": "held in by Closed-loop box, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 27.41,
+   "what": "putting back",
+   "names": [
+    "A|SOLO SL4848-VR-D, zone 1 (plate) (door)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     1500.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.82
+  },
+  {
+   "t": 28.06,
+   "what": "adding",
+   "names": [
+    "B|Red Pitaya STEMlab 125-14 Gen 2 (MON10)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1512.0,
+     336.0
+    ],
+    [
+     0.0,
+     12.0,
+     96.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.04
+  },
+  {
+   "t": 28.36,
+   "what": "adding",
+   "names": [
+    "B|Well-block heaters, 4 x \u00d86 x 20, 50 W"
+   ],
+   "how": "given",
+   "path": [
+    [
+     12.0,
+     -1512.0,
+     204.0
+    ],
+    [
+     12.0,
+     -12.0,
+     204.0
+    ],
+    [
+     -24.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.59
+  },
+  {
+   "t": 28.66,
+   "what": "adding",
+   "names": [
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+    "B|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+    "B|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): u bolt",
+    "B|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): wall bracket",
+    "B|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+    "B|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): outlet union",
+    "B|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
+    "B|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges",
+    "B|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): knob",
+    "B|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",
+    "B|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+    "B|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): straps",
+    "B|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band",
+    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
+    "B|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): handwheels",
+    "B|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bracket",
+    "B|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): header",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bumper",
+    "B|Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580 (Harris 9005708 + 1/2 NPT coupling + 9005700, one envelope)",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): channel",
+    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 28.96,
+   "what": "adding",
+   "names": [
+    "B|Zaber PS14S-48V37 supply (C5) [label]",
+    "B|Zaber PS14S-48V37 supply (C5) [body]",
+    "B|Zaber PS14S-48V37 supply (C5) [C14 inlet pins]",
+    "B|Zaber PS14S-48V37 supply (C5) [feet]",
+    "B|Zaber PS14S-48V37 supply (C5) [LED]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.07
+  },
+  {
+   "t": 29.26,
+   "what": "adding",
+   "names": [
+    "B|120 mm fan blowing on the enclosure: bracket",
+    "B|120 mm fan blowing on the enclosure: finger guard"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     1500.0,
+     100.0
+    ],
+    [
+     0.0,
+     0.0,
+     100.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.41
+  },
+  {
+   "t": 30.72,
+   "what": "adding",
+   "names": [
+    "B|120 mm fan blowing on the enclosure (E7) [dark parts]",
+    "B|120 mm fan blowing on the enclosure (E7) [maker CAD]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     1500.0,
+     150.0
+    ],
+    [
+     0.0,
+     0.0,
+     150.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.46
+  },
+  {
+   "t": 31.02,
+   "what": "adding",
+   "names": [
+    "B|SOLO SL4848-VR-D, zone 2 (block) (door)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     1500.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.77
+  },
+  {
+   "t": 31.32,
+   "what": "adding",
+   "names": [
+    "B|Bracket-plate screws to the base rails, M6 (4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.02
+  },
+  {
+   "t": 31.62,
+   "what": "adding",
+   "names": [
+    "B|Closed-loop box lid (MON10)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.87
+  },
+  {
+   "t": 31.92,
+   "what": "lay",
+   "names": [
+    "B|Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)"
+   ],
+   "how": "along its route",
+   "seconds": 2.0
+  },
+  {
+   "t": 32.02,
+   "what": "adding",
+   "names": [
+    "B|Zaber AC cord, IEC C13 to NEMA 5-15P (C5)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.11
+  },
+  {
+   "t": 33.19,
+   "what": "lay",
+   "names": [
+    "B|Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)"
+   ],
+   "how": "along its route",
+   "seconds": 1.44
+  },
+  {
+   "t": 34.67,
+   "what": "lay",
+   "names": [
+    "B|X-VSR20A power plug and 48 V cable (PS14S-48V37)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 35.52,
+   "what": "lay",
+   "names": [
+    "B|X-VSR20A M8 cable: X-USBDC to the PC"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 36.37,
+   "what": "lay",
+   "names": [
+    "B|Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve"
+   ],
+   "how": "along its route",
+   "seconds": 1.19
+  },
+  {
+   "t": 36.47,
+   "what": "lay",
+   "names": [
+    "B|Zaber PS14S-48V37 supply (C5) [DC boot and cable, AC cord's C13 plug]"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 36.57,
+   "what": "lay",
+   "names": [
+    "B|Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): b"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 37.61,
+   "what": "adding",
+   "names": [
+    "B|AE cable to the decoupler, RG58C/U (MON5)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.98
+  },
+  {
+   "t": 37.91,
+   "what": "lay",
+   "names": [
+    "B|Fan cable, 2 x 0.5 mm2"
+   ],
+   "how": "along its route",
+   "seconds": 1.17
+  },
+  {
+   "t": 38.01,
+   "what": "lay",
+   "names": [
+    "B|Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 38.86,
+   "what": "lay",
+   "names": [
+    "B|Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 39.71,
+   "what": "lay",
+   "names": [
+    "B|Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 39.81,
+   "what": "adding",
+   "names": [
+    "B|Argon supply: pigtail 2, 24 in. stainless-braided PTFE (Harris 9103361)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.13
+  },
+  {
+   "t": 40.99,
+   "what": "adding",
+   "names": [
+    "B|Argon supply: pigtail 1, 24 in. stainless-braided PTFE (Harris 9103361)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.04
+  },
+  {
+   "t": 41.29,
+   "what": "lay",
+   "names": [
+    "B|Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): a"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 42.08,
+   "what": "lay",
+   "names": [
+    "B|Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 42.18,
+   "what": "lay",
+   "names": [
+    "B|Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): b"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 42.28,
+   "what": "lay",
+   "names": [
+    "B|Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): b"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 42.38,
+   "what": "lay",
+   "names": [
+    "B|Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): a"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 43.38,
+   "what": "swing shut",
+   "names": [
+    "A|Box door (the lid): window bore, camera port",
+    "A|Box door ground stud, 1/4 in.",
+    "A|Box door label, 2 x 3 in. (inside)",
+    "A|Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "A|Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "A|Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "A|Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "A|Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "A|Cover-slide holder, \u00d892 opening (MK-02)",
+    "A|Inner clamp ring, \u00d8120 (MK-02)",
+    "A|Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "A|Layer camera wedge, 2.9 deg (MK-20c)",
+    "A|Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "A|Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "A|Poured-in-place door gasket",
+    "A|Quarter-turn latch cams (2, under the flange)",
+    "A|Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "A|Window retaining flange (MK-02)",
+    "A|Window ring, \u00d8100 seat (MK-02)",
+    "A|Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "A|Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "how": "about its hinge, 21 deg",
+   "seconds": 1.8
+  },
+  {
+   "t": 45.18,
+   "what": "slide back",
+   "names": [
+    "A|Beam tube centre section, split, long (MK-10) (half 1)",
+    "A|Beam tube centre section, split, long (MK-10) (half 2)",
+    "A|Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "A|Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "A|Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "how": "straight, sideways",
+   "seconds": 1.2
+  }
+ ],
+ "end_state_problems": [],
+ "never_placed": [],
+ "shots": [
+  [
+   0.0,
+   6.62,
+   "staging"
+  ],
+  [
+   6.62,
+   46.58,
+   "core"
+  ],
+  [
+   46.58,
+   74.28,
+   "well"
+  ]
+ ],
+ "planning_s": 714.8
+}

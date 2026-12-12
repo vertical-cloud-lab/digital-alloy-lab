@@ -123,6 +123,53 @@ def model_sig():
 _MS = {}
 
 
+def _atomic(path, data):
+    """Write a cache file so that a process reading it never sees it half written (#364: lanes share the cache)."""
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+
+TRI_CAP = int(os.environ.get("FT_V3_TRI_CAP", "120000") or 0)   # #364: a part's mesh over this many triangles, decimated
+# to about this many before the planner, the director or the renderer sees it. FT-1V's argon supply hose alone was 4.9 M of
+# chapter 7's 14.7 M triangles, and drawing took 97 % of each frame. Seams merged first; 0.001 mm from the original. 0: off
+
+
+def _cap(key, out):
+    """#364: meshes over TRI_CAP triangles, decimated (quadric) to about TRI_CAP, cached per variant. The vibration
+    motor's cable keeps its own mesh: motor_cable.py's frames must have its vertices."""
+    big = [k for k, d in out.items() if TRI_CAP and len(d["F"]) > TRI_CAP and not k.startswith("Vibration motor cable")]
+    if not big:
+        return out
+    path = S.CACHE / f"v3-cap{TRI_CAP}-{key}-{model_sig()}{'-seq' if SEQ else ''}.pkl"
+    dec = pickle.loads(path.read_bytes()) if path.exists() else {}
+    if not all(k in dec for k in big):
+        import pyvista as pv
+        for k in big:
+            if k in dec:
+                continue
+            V, F = out[k]["V"], out[k]["F"]
+            try:
+                pd = pv.PolyData(np.asarray(V, float), np.c_[np.full(len(F), 3), F].ravel().astype(np.int64)).clean()
+                pd = pv.PolyData(pd.points, pd.faces)        # degenerate triangles come out of clean() as lines: drop them
+                m = pd.decimate(1.0 - TRI_CAP / pd.n_cells, volume_preservation=True) if pd.n_cells > TRI_CAP else pd
+                f4 = np.asarray(m.faces).reshape(-1, 4)
+            except Exception as e:                          # keep the tessellation as it is
+                print(f"  {key}: {k[:70]}: not decimated ({type(e).__name__})", flush=True)
+                dec[k] = None
+                continue
+            if m.n_cells < 4 or not (f4[:, 0] == 3).all():
+                dec[k] = None
+                continue
+            dec[k] = (np.asarray(m.points, np.float32), f4[:, 1:].astype(np.int32))
+            print(f"  {key}: {k[:70]}: {len(F)} -> {len(dec[k][1])} triangles", flush=True)
+        _atomic(path, pickle.dumps(dec, protocol=4))
+    for k in big:
+        if dec.get(k) is not None:
+            out[k] = dict(out[k], V=dec[k][0], F=dec[k][1])
+    return out
+
+
 def meshes(key):
     """{name: dict(V, F, color, opacity, pid, sub, group)} of ft_model.build for a variant (cached)."""
     if key in _MS:
@@ -151,10 +198,11 @@ def meshes(key):
                 k += 1
             out[name] = dict(V=m[0], F=m[1], color=p.color, opacity=float(p.opacity), pid=p.pid or "", sub=p.sub or "",
                              group=p.group or "")
-        path.write_bytes(pickle.dumps(out, protocol=4))
+        _atomic(path, pickle.dumps(out, protocol=4))      # #364: two lanes may build the same state at once
     out = _split_doors(out)
     if SEQ:
         out = _split_halves(out)
+    out = _cap(key, out)
     _MS[key] = out
     return out
 
@@ -278,7 +326,7 @@ def full_machine():
             name = f"{p.name} #{k}"
             k += 1
         out[name] = dict(V=m[0], F=m[1], color=p.color, opacity=float(p.opacity or 1.0), pid="", sub="full", group="")
-    path.write_bytes(pickle.dumps(out, protocol=4))
+    _atomic(path, pickle.dumps(out, protocol=4))
     return out
 
 
@@ -705,6 +753,9 @@ def _near(ga, gb, gap=REST_GAP):
 
 
 _FINE = set()            # actors whose mesh _lay has subdivided
+LAY_EDGE = float(os.environ.get("FT_V3_LAY_EDGE", "16"))   # #364: mm, the longest edge _lay leaves (v2.2: 4). A swept
+# tube's long sliver triangles split 4-way until every edge is this short: 4 mm made FT-1V's argon supply hose 4.9 M
+# triangles (drawing then took 97 % of each frame); 16 mm is 16 times fewer, and the growing end is within 16 mm of its cut
 
 
 def _lay_frames(V, F, K=24):
@@ -1786,7 +1837,7 @@ class Story:
                 tl.events.append((tw, tw + SWING_S, fn))
             lab = self._short(hg["keys"][0])
             tl.overlay("adding", ("opening on its hinges" if opening else "shutting on its hinges",
-                                  f"{hg['name']} ({lab})"), t0, t0 + SWING_S + (SLIDE_S if sl else 0.0) + 0.3)
+                                  [(f"{hg['name']} ({lab})", "")]), t0, t0 + SWING_S + (SLIDE_S if sl else 0.0) + 0.3)
             tl.notes.append(dict(t=round(tw, 2), what="swing open" if opening else "swing shut", names=hg["keys"],
                                  how=f"about its hinge, {abs(hg['deg']):.0f} deg", seconds=round(SWING_S, 2)))
             if hg["slides"]:
@@ -1973,7 +2024,7 @@ class Story:
                     # is drawn (and recorded for the audit) with the finer mesh, the same surface
                     import trimesh
                     V2, F2 = trimesh.remesh.subdivide_to_size(np.asarray(a_.V, np.float64), np.asarray(a_.F),
-                                                             max_edge=4.0, max_iter=14)
+                                                             max_edge=LAY_EDGE, max_iter=14)
                     a_.V, a_.F = V2.astype(np.float32), F2.astype(np.int64)
                     _FINE.add(k)
                 s, frames = _lay_frames(a_.V, a_.F, K)

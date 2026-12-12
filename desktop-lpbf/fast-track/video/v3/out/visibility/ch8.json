@@ -1,0 +1,17 @@
+{
+ "summary": {
+  "steps": 0,
+  "ok": 0,
+  "active_min": null,
+  "active_median": null,
+  "feature_min": null,
+  "camera_moves": 0,
+  "searches": 0,
+  "groups": 0,
+  "sections": 0,
+  "mate_sections": 0,
+  "ghosted_steps": 0,
+  "seconds": 0.0
+ },
+ "steps": []
+}

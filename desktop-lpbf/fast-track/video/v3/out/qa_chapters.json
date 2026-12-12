@@ -1,0 +1,77 @@
+{
+ "fps": 30,
+ "youtube_chapters": [
+  {
+   "at": "0:00",
+   "title": "Day 0: the orders go out"
+  },
+  {
+   "at": "0:43",
+   "title": "S1: optics bench"
+  },
+  {
+   "at": "1:33",
+   "title": "S2: box closed round the beam"
+  },
+  {
+   "at": "2:27",
+   "title": "FT-0: single tracks"
+  },
+  {
+   "at": "4:01",
+   "title": "FT-1: purge-box LPBF on the \u00d840"
+  },
+  {
+   "at": "5:15",
+   "title": "FT-1T3: the three-bar plate"
+  },
+  {
+   "at": "6:16",
+   "title": "FT-1's upgrade: the doser bridge"
+  },
+  {
+   "at": "6:40",
+   "title": "FT-1V: the same cassette in a 12 in. vacuum cube, pump-purge"
+  },
+  {
+   "at": "10:00",
+   "title": "The step to the full machine (PR 266)"
+  },
+  {
+   "at": "10:44",
+   "title": "Milestones and spend"
+  }
+ ],
+ "chapters": [
+  {
+   "frames": 1311
+  },
+  {
+   "frames": 1499
+  },
+  {
+   "frames": 1602
+  },
+  {
+   "frames": 2836
+  },
+  {
+   "frames": 2228
+  },
+  {
+   "frames": 1812
+  },
+  {
+   "frames": 722
+  },
+  {
+   "frames": 6002
+  },
+  {
+   "frames": 1314
+  },
+  {
+   "frames": 732
+  }
+ ]
+}

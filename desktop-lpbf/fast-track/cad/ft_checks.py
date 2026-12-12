@@ -19,6 +19,9 @@
 Run:  python desktop-lpbf/fast-track/cad/ft_checks.py     # writes out/checks.json and out/checks.md
       python desktop-lpbf/fast-track/cad/ft_checks.py FT-1V && python desktop-lpbf/fast-track/cad/ft_checks.py merge
                                                           # one state again (#363), into the full run's outputs
+      python desktop-lpbf/fast-track/cad/ft_checks.py tail   # the sweeps, swaps and tables after the states (#364)
+      for p in ft1 ft1v d40 d25 rest; do python desktop-lpbf/fast-track/cad/ft_checks.py tail-part $p & done; wait
+      python desktop-lpbf/fast-track/cad/ft_checks.py tail-merge     # the same tail as five parallel parts
 """
 from __future__ import annotations
 
@@ -1060,6 +1063,30 @@ def main():
         res["gantry"] = P["gantry"]
         _tail(res, gas, t0)
         return
+    if only[:1] == ["tail-part"] and len(only) == 2 and only[1] in TAIL_PARTS:   # #364 second resume: one of the
+        st_, top = _tail_part(only[1])          # tail's five parts, so they run in parallel lanes
+        (OUT / f"tail-{only[1]}.json").write_text(json.dumps(dict(part=only[1], states=st_, top=top,
+                                                                  runtime_s=round(time.time() - t0),
+                                                                  finished=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())),
+                                                             indent=1, default=str))
+        print(f"wrote out/tail-{only[1]}.json in {time.time() - t0:.0f} s")
+        return
+    if only == ["tail-merge"]:                  # #364 second resume: the parts that finished, into out/checks.json
+        res = json.loads((OUT / "checks.json").read_text())
+        done = []
+        for p in sorted(OUT.glob("tail-*.json")):
+            part = json.loads(p.read_text())
+            for k, v in part["states"].items():
+                res["states"].setdefault(k, {}).update(v)
+            res.update(part["top"])
+            done.append(dict(part=part["part"], runtime_s=part["runtime_s"], finished=part["finished"]))
+        res["tail_parts"] = dict(merged=done, missing=sorted(set(TAIL_PARTS) - {d["part"] for d in done}),
+                                 note="a missing part's numbers are the previous full run's")
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"merged {[d['part'] for d in done]} into out/checks.json, out/checks.md; missing "
+              f"{res['tail_parts']['missing']}")
+        return
     if only == ["apertures"]:                   # #348: redo the apertures and field limits (they need no parts)
         res = json.loads((OUT / "checks.json").read_text())
         for st, bed in (("S2", None), ("FT-1", None), ("FT-1V", None), ("FT-1", "d40")):
@@ -1076,6 +1103,10 @@ def main():
                                                      ("FT-1", "zaber", "d25")]
     if only:
         runs = [r for r in runs if r[0] in only]
+    keys = [k for k in os.environ.get("FT_CHECKS_KEYS", "").split("|") if k]   # #364: exact result keys, e.g.
+    if keys:                                    # FT_CHECKS_KEYS="FT-1 (bed d40)" FT-1: one build of a state at a time
+        runs = [r for r in runs if ((r[0] if r[2] is None else f"{r[0]} (bed {r[2]})") if r[1] == "zaber"
+                                    else f"{r[0]} (Thorlabs piston)") in keys]
     for st, pist, bed in runs:
         key = (st if bed is None else f"{st} (bed {bed})") if pist == "zaber" else f"{st} (Thorlabs piston)"
         parts = M.build(st, piston=pist, bed=bed)
@@ -1096,6 +1127,54 @@ def main():
         (OUT / PARTIAL).write_text(json.dumps(res, indent=1, default=str))
         return
     _tail(res, gas, t0)
+
+
+TAIL_PARTS = ("ft1", "ft1v", "d40", "d25", "rest")
+
+
+def _tail_part(part):
+    """One of _tail's five parts, the same calls in the same order (#364 second resume): ft1 (the apertures and field
+    limits, then FT-1's recoater sweep, piston, fcl sweeps and sight lines), ft1v (the same for FT-1V), d40 and d25
+    (FT-1's recoater sweep on that bed; d40's sight lines; d25 also the Thorlabs piston and FT-0's sight lines), rest
+    (tube removal, door swing, bed swap, camera, travel, fit, gas, purge and heat). Returns (states, top-level keys).
+    On a 4-vCPU runner with the parts in parallel, a recoater sweep took about 7 min a position (13 of them)."""
+    st_, top = {}, {}
+    S = lambda k: st_.setdefault(k, {})        # noqa: E731
+    if part == "ft1":
+        for st, bed in (("S2", None), ("FT-1", None), ("FT-1V", None), ("FT-1", "d40")):
+            k = st if bed is None else f"{st} (bed {bed})"
+            S(k)["apertures"] = aperture_check(st, bed)
+            S(k)["field_limits"] = field_limits(st, bed)
+    if part in ("ft1", "ft1v"):
+        st = "FT-1" if part == "ft1" else "FT-1V"
+        c, g = recoater_sweep(st)
+        S(st)["recoater_clashes"] = c
+        S(st)["recoater_gaps"] = g[:10]
+        S(st)["piston"] = piston_checks(st)
+        S(st)["mesh"] = mesh_sweeps(st)
+        S(st)["sight"] = sight_lines(st)
+    if part in ("d40", "d25"):
+        k = f"FT-1 (bed {part})"
+        c, g = recoater_sweep("FT-1", bed=part)
+        S(k)["recoater_clashes"] = c
+        S(k)["recoater_gaps"] = g[:10]
+        S(k)["sight"] = sight_lines("FT-1", part) if part == "d40" else {}
+        if part == "d25":
+            S("FT-1 (Thorlabs piston)")["piston"] = piston_checks("FT-1", "thorlabs")
+            S("FT-0")["sight"] = sight_lines("FT-0")
+    if part == "rest":
+        top["tube_removal"] = {st: tube_removal(st) for st in ("FT-1", "FT-1V")}
+        top["removal"] = removal_numbers()
+        top["door"] = door_swing("FT-1")
+        top["door_no_camera"] = door_swing("FT-1", camera=False)
+        top["bed_swap"] = bed_swap()
+        top["camera"] = {st: camera_numbers(st) for st in ("FT-0", "FT-1", "FT-1V")}
+        top["travel"] = {"FT-1": travel_needed("FT-1"), "FT-1 (bed d40)": travel_needed("FT-1", "d40"),
+                         "FT-1V": travel_needed("FT-1V")}
+        top["fit"] = fit_checks()
+        gas = {st: inside_volume(st, M.build(st)) for st in ("FT-0", "FT-1", "FT-1V")}
+        top.update(gantry=P["gantry"], gas=gas, purge=purge_table(gas), heat=heat_table())
+    return st_, top
 
 
 def _tail(res, gas, t0):

@@ -1,0 +1,90 @@
+{
+ "fps": 5,
+ "size": [
+  160,
+  120
+ ],
+ "threshold_gray": 0.5,
+ "chapters": [
+  {
+   "chapter": "Day 0: the orders go out",
+   "start_s": 0.0,
+   "seconds": 43.7,
+   "moving_share": 0.323,
+   "longest_still_s": 18.6,
+   "mean_change": 0.97
+  },
+  {
+   "chapter": "S1: optics bench",
+   "start_s": 43.7,
+   "seconds": 50.0,
+   "moving_share": 0.799,
+   "longest_still_s": 5.0,
+   "mean_change": 6.96
+  },
+  {
+   "chapter": "S2: box closed round the beam",
+   "start_s": 93.67,
+   "seconds": 53.4,
+   "moving_share": 0.812,
+   "longest_still_s": 4.6,
+   "mean_change": 6.84
+  },
+  {
+   "chapter": "FT-0: single tracks",
+   "start_s": 147.07,
+   "seconds": 94.5,
+   "moving_share": 0.811,
+   "longest_still_s": 13.6,
+   "mean_change": 7.76
+  },
+  {
+   "chapter": "FT-1: purge-box LPBF on the \u00d840",
+   "start_s": 241.6,
+   "seconds": 74.3,
+   "moving_share": 0.63,
+   "longest_still_s": 12.8,
+   "mean_change": 6.97
+  },
+  {
+   "chapter": "FT-1T3: the three-bar plate",
+   "start_s": 315.87,
+   "seconds": 60.4,
+   "moving_share": 0.714,
+   "longest_still_s": 10.6,
+   "mean_change": 6.59
+  },
+  {
+   "chapter": "FT-1's upgrade: the doser bridge",
+   "start_s": 376.27,
+   "seconds": 24.1,
+   "moving_share": 0.833,
+   "longest_still_s": 2.4,
+   "mean_change": 9.82
+  },
+  {
+   "chapter": "FT-1V: the same cassette in a 12 in. vacuum cube, pump-purge",
+   "start_s": 400.33,
+   "seconds": 200.1,
+   "moving_share": 0.95,
+   "longest_still_s": 3.2,
+   "mean_change": 7.04
+  },
+  {
+   "chapter": "The step to the full machine (PR 266)",
+   "start_s": 600.4,
+   "seconds": 43.8,
+   "moving_share": 0.22,
+   "longest_still_s": 28.2,
+   "mean_change": 1.64
+  },
+  {
+   "chapter": "Milestones and spend",
+   "start_s": 644.2,
+   "seconds": 24.4,
+   "moving_share": 0.033,
+   "longest_still_s": 21.0,
+   "mean_change": 0.14
+  }
+ ]
+}

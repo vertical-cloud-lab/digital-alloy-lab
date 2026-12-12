@@ -16,9 +16,9 @@
 | MK-03s | Macor standoffs (4) | FT-0 | 4 | lathe (carbide, slow) or diamond saw + drill | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 0.53 | 0.40 | 2.3 | **2.2** | 3.5 |
 | MK-04 | Heater plate | FT-0 | 1 | lathe + CNC mill | 3 / 2 | 7 (4) | 0.4 | 3.40 | 3.25 | 0.11 | 0.25 | 2.7 | **7.0** | 10.3 |
 | MK-05 | Substrate discs (10) | FT-0 | 10 | lathe + CNC mill | 1 / 2 | 3 (0) | 1.1 | 2.15 | 1.75 | 0.50 | 0.70 | 2.9 | **5.1** | 7.1 |
-| MK-06a | Piston rod, box (84.6 long) | FT-0 | 1 | cut-off saw + lathe + CNC mill | 2 / 2 | 1 (0) | 11.7 | 2.71 | 2.50 | 0.85 | 0.25 | 3.1 | **6.3** | 9.2 |
-| MK-06b | Piston rod, cube, 13 mm longer (97.9 long) | FT-1V | 1 | cut-off saw + lathe + CNC mill | 2 / 2 | 1 (0) | 11.7 | 2.71 | 2.50 | 0.85 | 0.25 | 3.1 | **6.3** | 9.2 |
-| MK-06c | Piston rod, box, T3 bed (84.6 long) | FT-1T3 | 1 | cut-off saw + lathe + CNC mill | 2 / 2 | 1 (0) | 19.5 | 2.71 | 2.50 | 1.12 | 0.25 | 3.4 | **6.6** | 9.6 |
+| MK-06a | Piston rod, box (84.6 long) | FT-0 | 1 | cut-off saw + lathe + CNC mill | 2 / 2 | 1 (0) | 18.1 | 2.71 | 2.50 | 0.96 | 0.25 | 3.2 | **6.4** | 9.3 |
+| MK-06b | Piston rod, cube, 13 mm longer (97.9 long) | FT-1V | 1 | cut-off saw + lathe + CNC mill | 2 / 2 | 1 (0) | 18.1 | 2.71 | 2.50 | 0.96 | 0.25 | 3.2 | **6.4** | 9.3 |
+| MK-06c | Piston rod, box, T3 bed (84.6 long) | FT-1T3 | 1 | cut-off saw + lathe + CNC mill | 2 / 2 | 1 (0) | 30.1 | 2.71 | 2.50 | 1.29 | 0.25 | 3.6 | **6.8** | 9.8 |
 | MK-06d | Piston rod, box, Ø25 bed (84.6 long) | FT-1T3 | 1 | cut-off saw + lathe + CNC mill | 1 / 2 | 1 (0) | 0.0 | 2.12 | 1.75 | 0.59 | 0.25 | 2.5 | **4.7** | 6.8 |
 | MK-07 | Rod gland plate, 2 x AS568-112 rod seals | FT-0 | 1 | CNC mill + lathe (4-jaw) | 2 / 1 | 6 (2) | 13.1 | 2.79 | 2.00 | 0.28 | 1.00 | 3.0 | **6.1** | 13.4 |
 | MK-08a | Hopper wall A (with both end walls) | FT-1 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.33 | 0.25 | 1.1 | **1.1** | 1.2 |
@@ -29,7 +29,7 @@
 | MK-08e | Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright) | FT-1 | 1 | CNC mill | 3 / 0 | 5 (1) | 10.1 | 2.38 | 2.25 | 0.18 | 0.25 | 2.1 | **5.0** | 7.5 |
 | MK-09a | Scan-head flange plate (on the head's entrance face, between the cross-beams) | S1 | 1 | CNC mill | 3 / 0 | 16 (8) | 26.2 | 2.54 | 3.75 | 0.47 | 0.25 | 2.4 | **7.0** | 9.2 |
 | MK-09c | Angle brackets, plates to the cross-beams (4: 2 flange plate, 2 far-side plate) | S1 | 4 | saw + CNC mill | 2 / 0 | 3 (0) | 0.2 | 1.74 | 1.50 | 0.01 | 0.40 | 1.8 | **3.7** | 5.2 |
-| MK-09d | Head-plate top flange on both cross-beams | S1 | 1 | CNC mill | 2 / 0 | 14 (0) | 39.7 | 1.91 | 2.50 | 0.67 | 0.25 | 2.3 | **5.3** | 6.9 |
+| MK-09d | Head-plate top flange on both cross-beams | S1 | 1 | CNC mill | 2 / 0 | 14 (0) | 40.3 | 1.91 | 2.50 | 0.68 | 0.25 | 2.3 | **5.3** | 6.9 |
 | MK-09e | Head-plate gusset, full triangle (1) | S1 | 1 | CNC mill | 3 / 0 | 4 (4) | 2.3 | 2.36 | 2.25 | 0.06 | 0.25 | 2.0 | **4.9** | 7.2 |
 | MK-09g | Head-plate gussets over the input stack, trapezoids (2) | S1 | 2 | CNC mill | 3 / 0 | 3 (3) | 1.3 | 2.34 | 2.25 | 0.05 | 0.30 | 2.0 | **4.9** | 7.2 |
 | MK-09f | Head far-side support plate, between both cross-beams (g3) | S1 | 1 | CNC mill | 2 / 0 | 8 (4) | 12.1 | 1.82 | 2.50 | 0.22 | 0.25 | 1.8 | **4.8** | 6.3 |
@@ -82,13 +82,13 @@
 
 | State | Pieces | Low / expected / high h | Cumulative low / expected / high h | Study | Cumulative at $65/h, low / expected / high | Outsourced split, BYU h (cumulative) |
 |---|---:|---|---|---|---|---:|
-| S1 | 11 | 20.9 / 49.3 / 67.8 | 20.9 / **49.3** / 67.8 | - | $1,360 / 3,200 / 4,410 | 33.7 (33.7) |
-| S2 | 7 | 14.9 / 27.7 / 43.2 | 35.8 / **77.0** / 111.0 | - | $2,320 / 5,010 / 7,210 | 24.5 (58.2) |
-| FT-0 | 15 | 35.8 / 61.1 / 98.6 | 71.6 / **138.1** / 209.5 | 10-15 h | $4,650 / 8,980 / 13,620 | 61.1 (119.3) |
-| FT-1 | 10 | 16.1 / 33.7 / 47.2 | 87.7 / **171.8** / 256.8 | 25-40 h | $5,700 / 11,170 / 16,690 | 28.4 (147.7) |
-| FT-1T3 (after FT-1) | 22 | 44.4 / 90.1 / 139.4 | 132.1 / **261.9** / 396.2 | 40-60 h | $8,590 / 17,030 / 25,750 | 90.1 (237.8) |
-| FT-1V (after FT-1) | 14 | 32.4 / 62.8 / 91.4 | 120.2 / **234.6** / 348.1 | 30-48 h | $7,810 / 15,250 / 22,630 | 57.5 (205.2) |
-| every piece | 79 | | 164.5 / **324.8** / 487.5 | | $10,690 / 21,110 / 31,690 | 295.3 |
+| S1 | 11 | 20.9 / 49.3 / 67.8 | 20.9 / **49.3** / 67.8 | - | $1,360 / 3,210 / 4,410 | 33.7 (33.7) |
+| S2 | 7 | 14.9 / 27.7 / 43.2 | 35.8 / **77.1** / 111.0 | - | $2,330 / 5,010 / 7,210 | 24.5 (58.2) |
+| FT-0 | 15 | 36.0 / 61.2 / 98.7 | 71.7 / **138.2** / 209.6 | 10-15 h | $4,660 / 8,980 / 13,630 | 61.2 (119.4) |
+| FT-1 | 10 | 16.1 / 33.7 / 47.2 | 87.8 / **171.9** / 256.9 | 25-40 h | $5,710 / 11,170 / 16,700 | 28.4 (147.8) |
+| FT-1T3 (after FT-1) | 22 | 44.5 / 90.3 / 139.6 | 132.4 / **262.2** / 396.4 | 40-60 h | $8,600 / 17,050 / 25,770 | 90.3 (238.1) |
+| FT-1V (after FT-1) | 14 | 32.5 / 62.9 / 91.5 | 120.4 / **234.8** / 348.3 | 30-48 h | $7,820 / 15,260 / 22,640 | 57.6 (205.4) |
+| every piece | 79 | | 164.9 / **325.2** / 487.9 | | $10,720 / 21,140 / 31,710 | 295.7 |
 
 FT-1T3 and FT-1V each build on FT-1, so their cumulative figures do not include each other. Outside work (not in the hours): MK-24: wire EDM, outside: the 112.2 x 51.2 R5 bore (318 mm of path) and the 5 x 57 overflow slot (124 mm) through 40 mm of 6061, rough and two skims, $350-1,250, 6-16 working days (estimate, no shop asked: wire time from PR 339 §4.1 (FT-1T's 112.2 x 34.2 bore, 3-5 h) scaled by the cut length (x 1.56, same 40 mm); cost parts.csv F1e's $250-900 for the bore scaled by the cut area (x 1.39 with the slot); lead time fast_track.py's 6-16 working days).
 
@@ -97,9 +97,9 @@ Round 3, the reviewed case (review-r3.md section 4 per piece; programs fixed and
 | State | Mill / lathe setups (cumulative) | Machinist, cumulative h | Machinist and student, cumulative h | The set's low / expected / high, cumulative h |
 |---|---|---|---|---|
 | S1 | 24 / 0 | 29.4-37.5 | 34.9-47.3 | 20.9 / 49.3 / 67.8 |
-| S2 | 36 / 2 | 47.9-61.0 | 57.5-78.0 | 35.8 / 77.0 / 111.0 |
-| FT-0 | 57 / 15 | 94.6-127.3 | 116.3-169.6 | 71.6 / 138.1 / 209.5 |
-| FT-1 | 74 / 15 | 116.0-154.8 | 141.0-203.3 | 87.7 / 171.8 / 256.8 |
-| FT-1T3 | 114 / 27 | 174.8-233.8 | 212.9-307.3 | 132.1 / 261.9 / 396.2 |
-| FT-1V | 98 / 21 | 159.4-213.2 | 195.1-282.3 | 120.2 / 234.6 / 348.1 |
-| FT-1T3 alone | 40 / 12 | 58.8-79.0 | 71.9-104.1 | 44.4 / 90.1 / 139.4 |
+| S2 | 36 / 2 | 47.9-61.0 | 57.5-78.0 | 35.8 / 77.1 / 111.0 |
+| FT-0 | 57 / 15 | 94.7-127.5 | 116.4-169.7 | 71.7 / 138.2 / 209.6 |
+| FT-1 | 74 / 15 | 116.1-154.9 | 141.2-203.4 | 87.8 / 171.9 / 256.9 |
+| FT-1T3 | 114 / 27 | 175.1-234.1 | 213.2-307.7 | 132.4 / 262.2 / 396.4 |
+| FT-1V | 98 / 21 | 159.7-213.5 | 195.4-282.5 | 120.4 / 234.8 / 348.3 |
+| FT-1T3 alone | 40 / 12 | 59.0-79.2 | 72.1-104.3 | 44.5 / 90.3 / 139.6 |

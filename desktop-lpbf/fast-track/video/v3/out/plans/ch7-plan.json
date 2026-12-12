@@ -1,0 +1,4834 @@
+{
+ "chapter": 7,
+ "title": "FT-1V: the same cassette in a 12 in. vacuum cube, pump-purge",
+ "seconds": 200.07,
+ "frames": 6002,
+ "plan": [
+  {
+   "t": 0.0,
+   "what": "arriving",
+   "names": [
+    "Box 43: Ideal Vacuum",
+    "Box 43: Ideal Vacuum tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 0.45,
+   "what": "arriving",
+   "names": [
+    "Box 44: Doser line parts",
+    "Box 44: Doser line parts tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 1.9,
+   "what": "unpacking",
+   "names": [
+    "Box 43: Ideal Vacuum",
+    "Box 43: Ideal Vacuum tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 2.15,
+   "what": "unpacking",
+   "names": [
+    "Box 41: Zaber",
+    "Box 41: Zaber tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 3.44,
+   "what": "unpacking",
+   "names": [
+    "Box 40: Edmund Optics",
+    "Box 40: Edmund Optics tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 3.69,
+   "what": "unpacking",
+   "names": [
+    "Box 42: Kurt J. Lesker",
+    "Box 42: Kurt J. Lesker tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 4.73,
+   "what": "unpacking",
+   "names": [
+    "Box 39: McMaster",
+    "Box 39: McMaster tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 6.17,
+   "what": "take up",
+   "names": [
+    "A|Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): a"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 6.27,
+   "what": "take up",
+   "names": [
+    "A|Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): b"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 6.37,
+   "what": "take up",
+   "names": [
+    "A|Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): b"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 6.47,
+   "what": "take up",
+   "names": [
+    "A|Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 6.57,
+   "what": "take up",
+   "names": [
+    "A|Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): a"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 7.32,
+   "what": "taking out",
+   "names": [
+    "A|Argon supply: pigtail 1, 24 in. stainless-braided PTFE (Harris 9103361)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ]
+   ],
+   "seconds": 1.13
+  },
+  {
+   "t": 8.5,
+   "what": "taking out",
+   "names": [
+    "A|Argon supply: pigtail 2, 24 in. stainless-braided PTFE (Harris 9103361)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ]
+   ],
+   "seconds": 1.21
+  },
+  {
+   "t": 8.8,
+   "what": "take up",
+   "names": [
+    "A|Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 9.65,
+   "what": "take up",
+   "names": [
+    "A|Type K extension cable, window ring patch to the MCC 134 ch0 (C7)"
+   ],
+   "how": "along its route",
+   "seconds": 0.9
+  },
+  {
+   "t": 10.6,
+   "what": "take up",
+   "names": [
+    "A|Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)"
+   ],
+   "how": "along its route",
+   "seconds": 0.9
+  },
+  {
+   "t": 11.55,
+   "what": "take up",
+   "names": [
+    "A|+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield"
+   ],
+   "how": "along its route",
+   "seconds": 1.8
+  },
+  {
+   "t": 13.4,
+   "what": "take up",
+   "names": [
+    "A|Deflector pin \u00d84 x 12, in the plenum on the feed's axis (MK-27f)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 14.25,
+   "what": "take up",
+   "names": [
+    "A|Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 mesh spacers, across the slot channel (MK-27e)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 14.35,
+   "what": "take up",
+   "names": [
+    "A|Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 14.45,
+   "what": "take up",
+   "names": [
+    "A|Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 15.3,
+   "what": "take up",
+   "names": [
+    "A|Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 15.4,
+   "what": "taking out",
+   "names": [
+    "A|IP68 cable glands M20, back wall (well-block leads)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     60.0
+    ],
+    [
+     0.0,
+     1500.0,
+     60.0
+    ]
+   ],
+   "seconds": 1.36
+  },
+  {
+   "t": 16.81,
+   "what": "take up",
+   "names": [
+    "A|Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 17.66,
+   "what": "take up",
+   "names": [
+    "A|Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 18.51,
+   "what": "take up",
+   "names": [
+    "A|Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 18.61,
+   "what": "take up",
+   "names": [
+    "A|Well-block heater and TC cable, back-wall gland to the cabinet (H2)"
+   ],
+   "how": "along its route",
+   "seconds": 1.48
+  },
+  {
+   "t": 19.36,
+   "what": "take up",
+   "names": [
+    "A|Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 20.14,
+   "what": "take up",
+   "names": [
+    "A|IP68 cable glands M16, back wall (spare)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 20.24,
+   "what": "take up",
+   "names": [
+    "A|Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 20.34,
+   "what": "take up",
+   "names": [
+    "A|Fan cable, 2 x 0.5 mm2"
+   ],
+   "how": "along its route",
+   "seconds": 1.17
+  },
+  {
+   "t": 21.56,
+   "what": "taking out",
+   "names": [
+    "A|XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     1500.0,
+     30.0
+    ]
+   ],
+   "seconds": 1.46
+  },
+  {
+   "t": 21.86,
+   "what": "take up",
+   "names": [
+    "A|Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): b"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 23.07,
+   "what": "taking out",
+   "names": [
+    "A|Head cooling water out hose, \u00d86 PU (L7)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.12
+  },
+  {
+   "t": 24.24,
+   "what": "taking out",
+   "names": [
+    "A|Head purge air hose, \u00d86 PU (L7)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.13
+  },
+  {
+   "t": 25.42,
+   "what": "taking out",
+   "names": [
+    "A|Head cooling water in hose, \u00d86 PU (L7)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.12
+  },
+  {
+   "t": 25.72,
+   "what": "take up",
+   "names": [
+    "A|Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)"
+   ],
+   "how": "along its route",
+   "seconds": 2.0
+  },
+  {
+   "t": 26.59,
+   "what": "take up",
+   "names": [
+    "A|Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 26.69,
+   "what": "take up",
+   "names": [
+    "A|Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 26.79,
+   "what": "take up",
+   "names": [
+    "A|Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in."
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 27.44,
+   "what": "take up",
+   "names": [
+    "A|Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in."
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 27.54,
+   "what": "take up",
+   "names": [
+    "A|Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 27.64,
+   "what": "take up",
+   "names": [
+    "A|Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 27.74,
+   "what": "take up",
+   "names": [
+    "A|Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 28.59,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1500.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 28.89,
+   "what": "take up",
+   "names": [
+    "A|Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 29.89,
+   "what": "take up",
+   "names": [
+    "A|Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04"
+   ],
+   "how": "along its route",
+   "seconds": 1.32
+  },
+  {
+   "t": 29.99,
+   "what": "taking out",
+   "names": [
+    "A|Box door label, 2 x 3 in. (inside)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     100.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     100.0
+    ]
+   ],
+   "seconds": 1.33
+  },
+  {
+   "t": 30.29,
+   "what": "taking out",
+   "names": [
+    "A|hurrySCAN push-ins: water in and out, air"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.77
+  },
+  {
+   "t": 30.59,
+   "what": "taking out",
+   "names": [
+    "A|XY2-100 plug at the head (DB-25) [plug]",
+    "A|XY2-100 plug at the head (DB-25) [jackscrews]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.81
+  },
+  {
+   "t": 31.44,
+   "what": "taking out",
+   "names": [
+    "A|hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.82
+  },
+  {
+   "t": 32.32,
+   "what": "taking out",
+   "names": [
+    "A|+-15 V plug at the head (DB-9) [plug]",
+    "A|+-15 V plug at the head (DB-9) [jackscrews]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.83
+  },
+  {
+   "t": 32.62,
+   "what": "taking out",
+   "names": [
+    "A|hurrySCAN labels: type plate, SCAN check, socket names"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.85
+  },
+  {
+   "t": 33.19,
+   "what": "taking out",
+   "names": [
+    "A|hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 spring screws"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -60.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     -60.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 33.49,
+   "what": "taking out",
+   "names": [
+    "A|Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "A|Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ]
+   ],
+   "seconds": 1.0
+  },
+  {
+   "t": 33.79,
+   "what": "taking out",
+   "names": [
+    "A|Collimator strain relief (fiber boot)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.09
+  },
+  {
+   "t": 34.93,
+   "what": "taking out",
+   "names": [
+    "A|Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, the P500K in it, on an SM1T2 (MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.82
+  },
+  {
+   "t": 35.8,
+   "what": "taking out",
+   "names": [
+    "A|Photodiode branch standoffs: 2 x \u00d86 x 17, M4, MK-22a to the mirror block's back face (est.; MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ]
+   ],
+   "seconds": 1.09
+  },
+  {
+   "t": 36.1,
+   "what": "taking out",
+   "names": [
+    "A|Far-side support angle brackets (MK-09)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.83
+  },
+  {
+   "t": 36.4,
+   "what": "taking out",
+   "names": [
+    "A|Flange-to-beam angle brackets (MK-09)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -150.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     -150.0
+    ]
+   ],
+   "seconds": 1.37
+  },
+  {
+   "t": 36.94,
+   "what": "taking out",
+   "names": [
+    "A|Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.86
+  },
+  {
+   "t": 37.84,
+   "what": "taking out",
+   "names": [
+    "A|Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.85
+  },
+  {
+   "t": 38.75,
+   "what": "taking out",
+   "names": [
+    "A|Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.87
+  },
+  {
+   "t": 39.67,
+   "what": "taking out",
+   "names": [
+    "A|Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.87
+  },
+  {
+   "t": 39.97,
+   "what": "taking out",
+   "names": [
+    "A|Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ]
+   ],
+   "seconds": 1.02
+  },
+  {
+   "t": 40.27,
+   "what": "taking out",
+   "names": [
+    "A|Saginaw ground stud on the hinge wall, 1/4 in."
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -60.0
+    ],
+    [
+     0.0,
+     1500.0,
+     -60.0
+    ]
+   ],
+   "seconds": 1.36
+  },
+  {
+   "t": 40.57,
+   "what": "taking out",
+   "names": [
+    "A|Raking light from -y, 30 deg: SM1T2 coupler (MON3)",
+    "A|Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.05
+  },
+  {
+   "t": 40.87,
+   "what": "taking out",
+   "names": [
+    "A|Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1500.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 41.17,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 0.99
+  },
+  {
+   "t": 42.21,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.0
+  },
+  {
+   "t": 42.51,
+   "what": "taking out",
+   "names": [
+    "A|120 mm fan blowing on the enclosure (E7) [dark parts]",
+    "A|120 mm fan blowing on the enclosure (E7) [maker CAD]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.0
+  },
+  {
+   "t": 43.57,
+   "what": "taking out",
+   "names": [
+    "A|120 mm fan blowing on the enclosure: finger guard",
+    "A|120 mm fan blowing on the enclosure: bracket"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.01
+  },
+  {
+   "t": 43.87,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.01
+  },
+  {
+   "t": 44.17,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.05
+  },
+  {
+   "t": 45.27,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.07
+  },
+  {
+   "t": 46.38,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.06
+  },
+  {
+   "t": 47.49,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     1500.0,
+     10.0
+    ]
+   ],
+   "seconds": 1.22
+  },
+  {
+   "t": 48.76,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     1500.0,
+     10.0
+    ]
+   ],
+   "seconds": 1.22
+  },
+  {
+   "t": 50.03,
+   "what": "taking out",
+   "names": [
+    "A|OX-6 stand (made: 6061 angle on the bench)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     1500.0,
+     10.0
+    ]
+   ],
+   "seconds": 1.22
+  },
+  {
+   "t": 50.33,
+   "what": "taking out",
+   "names": [
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bracket",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bumper",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): channel",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",
+    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): straps",
+    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
+    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band",
+    "A|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+    "A|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+    "A|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
+    "A|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band",
+    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): header",
+    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): outlet union",
+    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves",
+    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): handwheels",
+    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): wall bracket",
+    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): u bolt",
+    "A|Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580 (Harris 9005708 + 1/2 NPT coupling + 9005700, one envelope)",
+    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): knob",
+    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges",
+    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet",
+    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 51.62,
+   "what": "taking out",
+   "names": [
+    "A|Raking light from -x, 15 deg: SM1T2 coupler (MON2)",
+    "A|Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -1500.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.99
+  },
+  {
+   "t": 51.92,
+   "what": "taking out",
+   "names": [
+    "A|Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -12.0,
+     0.0,
+     0.0
+    ],
+    [
+     -12.0,
+     0.0,
+     1512.0
+    ]
+   ],
+   "seconds": 1.03
+  },
+  {
+   "t": 53.0,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.03
+  },
+  {
+   "t": 54.08,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.04
+  },
+  {
+   "t": 54.38,
+   "what": "taking out",
+   "names": [
+    "A|Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     84.0,
+     0.0,
+     0.0
+    ],
+    [
+     84.0,
+     72.0,
+     0.0
+    ],
+    [
+     72.0,
+     96.0,
+     36.0
+    ],
+    [
+     72.0,
+     96.0,
+     1536.0
+    ]
+   ],
+   "seconds": 1.36
+  },
+  {
+   "t": 55.79,
+   "what": "taking out",
+   "names": [
+    "A|Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -24.0,
+     96.0,
+     0.0
+    ],
+    [
+     -1524.0,
+     96.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.2
+  },
+  {
+   "t": 57.04,
+   "what": "taking out",
+   "names": [
+    "A|Well-block thermocouple, 1/16 in. type K (MON6)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -12.0,
+     0.0,
+     0.0
+    ],
+    [
+     -12.0,
+     0.0,
+     1512.0
+    ]
+   ],
+   "seconds": 1.01
+  },
+  {
+   "t": 58.1,
+   "what": "fade out",
+   "names": [
+    "A|Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)"
+   ],
+   "how": "fade",
+   "why": "held in by Bracket screws, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 58.85,
+   "what": "fade out",
+   "names": [
+    "A|Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "A|Fiber supports: 80/20 30-4302 brackets (5) (L12)",
+    "A|Fiber supports: M6 button heads (8) (L12)",
+    "A|Fiber supports: 13117 T-nuts (8) (L12)",
+    "A|Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)",
+    "A|Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)"
+   ],
+   "how": "fade",
+   "why": "held in by Process fiber, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 58.95,
+   "what": "fade out",
+   "names": [
+    "A|Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+    "A|Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips",
+    "A|Exhaust HEPA cradle (made: 6061, a V on the bench)"
+   ],
+   "how": "fade",
+   "why": "held in by Exhaust HEPA housing and element, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 59.05,
+   "what": "fade out",
+   "names": [
+    "A|Recoater M8 cordset outside the box, to the X-VSR20A"
+   ],
+   "how": "fade",
+   "why": "held in by T-slot base and support rails, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 59.15,
+   "what": "fade out",
+   "names": [
+    "A|Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+    "A|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): back",
+    "A|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+    "A|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float tube",
+    "A|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float",
+    "A|Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): scale",
+    "A|Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT (Swagelok SS-600-1-8)",
+    "A|Gas panel: RMC-104 inlet bushing, 1/2 MNPT x 3/8 FNPT (McMaster 50785K66)",
+    "A|Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA 022 (McMaster 79215A713)",
+    "A|Gas panel: 3/8 in. 304 tube, flowmeter to tee 1",
+    "A|Gas panel: valve brackets, 3 mm 6061 angle (made)"
+   ],
+   "how": "fade",
+   "why": "held in by Bench top, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 59.25,
+   "what": "fade out",
+   "names": [
+    "A|Substrate 112 x 51 x 6 (MK-26)",
+    "A|Heater plate 112 x 51 x 24 (MK-25)",
+    "A|Fiberglass rope wiper, round the T3 plate",
+    "A|Plate heaters, 4 x \u00d86 x 20, 50 W (T3)",
+    "A|Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+    "A|Substrate screws, M3 x 25 socket head from below (4)",
+    "A|Plate thermocouple, 1/16 in. type K (MON6)",
+    "A|Piston rod (MK-06)",
+    "A|Lead terminal block, 10-way pluggable, on the rod-end block",
+    "A|Lead pigtail, 8 heater + 2 TC wires",
+    "A|Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "A|Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 59.8,
+   "what": "fade out",
+   "names": [
+    "A|Process fiber"
+   ],
+   "how": "fade",
+   "why": "held in by Fiber supports, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 60.55,
+   "what": "fade out",
+   "names": [
+    "A|Deck plate, 306 x 245 (MK-01)"
+   ],
+   "how": "fade",
+   "why": "held in by Stage shield, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 61.3,
+   "what": "fade out",
+   "names": [
+    "A|Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)"
+   ],
+   "how": "fade",
+   "why": "held in by PEEK base plate under the slot nozzle, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 62.05,
+   "what": "fade out",
+   "names": [
+    "A|Stage shield (MK-12)"
+   ],
+   "how": "fade",
+   "why": "held in by Vibration motor cable, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 62.15,
+   "what": "fade out",
+   "names": [
+    "A|Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)"
+   ],
+   "how": "fade",
+   "why": "held in by Deck clamp cups on the front panel studs, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 62.9,
+   "what": "fade out",
+   "names": [
+    "A|Macor standoffs under the T3 well block (4)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 63.65,
+   "what": "fade out",
+   "names": [
+    "A|Deck clamp cups on the front panel studs (2, our turned 6061)"
+   ],
+   "how": "fade",
+   "why": "held in by Stud nuts, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 64.4,
+   "what": "fade out",
+   "names": [
+    "A|Overflow cup, T3 (MK-30)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 65.15,
+   "what": "fade out",
+   "names": [
+    "A|Zaber X-LSM150B-E03 recoater stage",
+    "A|X-LSM carriage",
+    "A|Carriage bracket and arm (MK-28)",
+    "A|Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)",
+    "A|Silicone-cord blade, 3 mm, 57 long",
+    "A|Cord clamp (MK-28)",
+    "A|Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+    "A|Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+    "A|Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+    "A|Hopper rivets, 4 x 3/32 in. blind (MK-28)",
+    "A|Cord-clamp screws, 2 x M2 x 3 button head (MK-28)",
+    "A|Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-28)",
+    "A|Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
+    "A|Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+    "A|Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+    "A|Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 65.9,
+   "what": "fade out",
+   "names": [
+    "A|Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)"
+   ],
+   "how": "fade",
+   "why": "held in by Macor standoffs under the T3 well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 66.65,
+   "what": "fade out",
+   "names": [
+    "A|Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 66.75,
+   "what": "fade out",
+   "names": [
+    "A|Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)"
+   ],
+   "how": "fade",
+   "why": "held in by Saginaw SCE-16EL1208SSLP 304 box, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 66.85,
+   "what": "fade out",
+   "names": [
+    "A|Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)"
+   ],
+   "how": "fade",
+   "why": "held in by Saginaw SCE-16EL1208SSLP 304 box, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 66.95,
+   "what": "fade out",
+   "names": [
+    "A|Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)"
+   ],
+   "how": "fade",
+   "why": "held in by Exhaust collector's right port stub, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 67.4,
+   "what": "fade out",
+   "names": [
+    "A|PEEK base plate under the slot nozzle, 2 mm (MK-27)"
+   ],
+   "how": "fade",
+   "why": "held in by Slot nozzle 120 x 4 mm, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 67.7,
+   "what": "fade out",
+   "names": [
+    "A|PEEK base plate under the exhaust collector, 2 mm (MK-27)"
+   ],
+   "how": "fade",
+   "why": "held in by Exhaust collector 125 x 6 mm, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 67.8,
+   "what": "fade out",
+   "names": [
+    "A|Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)"
+   ],
+   "how": "fade",
+   "why": "held in by Saginaw SCE-16EL1208SSLP 304 box, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 68.45,
+   "what": "fade out",
+   "names": [
+    "A|Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c"
+   ],
+   "how": "fade",
+   "why": "held in by Vibration motor, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 68.55,
+   "what": "fade out",
+   "names": [
+    "A|Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c"
+   ],
+   "how": "fade",
+   "why": "held in by Saginaw SCE-16EL1208SSLP 304 box, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 68.65,
+   "what": "fade out",
+   "names": [
+    "A|Light port ring and window (MK-21, MON3)"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 68.75,
+   "what": "fade out",
+   "names": [
+    "A|Light port ring and window (MK-21, MON2)"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 69.4,
+   "what": "fade out",
+   "names": [
+    "A|Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 70.15,
+   "what": "fade out",
+   "names": [
+    "A|Light port ring and window (MK-21, MON3): the window, \u00d825.4 x 3 fused silica"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 70.25,
+   "what": "fade out",
+   "names": [
+    "A|Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pass with an SM1RR"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 71.0,
+   "what": "fade out",
+   "names": [
+    "A|Light port ring and window (MK-21, MON2): the window, \u00d825.4 x 3 fused silica"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 71.1,
+   "what": "fade out",
+   "names": [
+    "A|Beam tube centre section, split, long (MK-10) (half 1)"
+   ],
+   "how": "fade",
+   "why": "held in by LINOS label, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 71.85,
+   "what": "fade out",
+   "names": [
+    "A|Beam tube centre section, split, long (MK-10) (half 2)"
+   ],
+   "how": "fade",
+   "why": "held in by LINOS label, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 72.6,
+   "what": "fade out",
+   "names": [
+    "A|Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "how": "fade",
+   "why": "held in by Beam tube centre section, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 73.35,
+   "what": "fade out",
+   "names": [
+    "A|Window retaining flange (MK-02)"
+   ],
+   "how": "fade",
+   "why": "held in by Beam tube centre section, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 74.1,
+   "what": "fade out",
+   "names": [
+    "A|Window ring, \u00d8100 seat (MK-02)"
+   ],
+   "how": "fade",
+   "why": "held in by Window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 74.2,
+   "what": "fade out",
+   "names": [
+    "A|Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm, AP25E6M (MK-20)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 74.85,
+   "what": "fade out",
+   "names": [
+    "A|Inner clamp ring, \u00d8120 (MK-02)"
+   ],
+   "how": "fade",
+   "why": "held in by Cover-slide holder, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 75.6,
+   "what": "fade out",
+   "names": [
+    "A|Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera lens, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 76.35,
+   "what": "fade out",
+   "names": [
+    "A|Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera wedge, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 77.1,
+   "what": "fade out",
+   "names": [
+    "A|Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)"
+   ],
+   "how": "fade",
+   "why": "held in by Camera port window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 77.85,
+   "what": "fade out",
+   "names": [
+    "A|Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)"
+   ],
+   "how": "fade",
+   "why": "held in by Window retaining flange, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 78.6,
+   "what": "fade out",
+   "names": [
+    "A|Layer camera wedge, 1.4 deg (MK-20c)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 79.35,
+   "what": "fade out",
+   "names": [
+    "A|Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera lens, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 79.45,
+   "what": "fade out",
+   "names": [
+    "A|Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 80.2,
+   "what": "fade out",
+   "names": [
+    "A|LINOS label",
+    "A|Beam-tube lens collar, clamped on the lens (MK-10)"
+   ],
+   "how": "fade",
+   "why": "held in by SCANLAB hurrySCAN 25, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 80.95,
+   "what": "fade out",
+   "names": [
+    "A|SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+    "A|LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)"
+   ],
+   "how": "fade",
+   "why": "held in by Scan-head flange plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 81.7,
+   "what": "fade out",
+   "names": [
+    "A|hurrySCAN 45 deg input-mirror block (fitted to listing photos)"
+   ],
+   "how": "fade",
+   "why": "held in by hurrySCAN turret's lens cell, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 82.45,
+   "what": "fade out",
+   "names": [
+    "A|Scan-head flange plate (MK-09)",
+    "A|Head-plate top flange on both cross-beams (MK-09)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 82.55,
+   "what": "fade out",
+   "names": [
+    "A|Head far-side support plate, between both cross-beams (MK-09)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 83.2,
+   "what": "fade out",
+   "names": [
+    "A|hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)"
+   ],
+   "how": "fade",
+   "why": "held in by hurrySCAN turret's lens cell, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 83.95,
+   "what": "fade out",
+   "names": [
+    "A|hurrySCAN turret's lens cell"
+   ],
+   "how": "fade",
+   "why": "held in by hurrySCAN input turret, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 84.7,
+   "what": "fade out",
+   "names": [
+    "A|hurrySCAN input mirror (in the block)"
+   ],
+   "how": "fade",
+   "why": "held in by Collimator adapter on the input plate's port, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 84.8,
+   "what": "fade out",
+   "names": [
+    "A|Gantry cross-beam (clamped at the head height)"
+   ],
+   "how": "fade",
+   "why": "held in by Frame corner brackets, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 85.45,
+   "what": "fade out",
+   "names": [
+    "A|Gantry cross-beam, front (under the head plate's front end)"
+   ],
+   "how": "fade",
+   "why": "held in by Frame corner brackets, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 86.2,
+   "what": "fade out",
+   "names": [
+    "A|Collimator adapter on the input plate's port (MK-22b)"
+   ],
+   "how": "fade",
+   "why": "held in by Collimator, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 86.95,
+   "what": "fade out",
+   "names": [
+    "A|hurrySCAN input plate (\u00d848.7 port, facing up)"
+   ],
+   "how": "fade",
+   "why": "held in by Collimator adapter on the input plate's port, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 87.7,
+   "what": "fade out",
+   "names": [
+    "A|Collimator (IPG, affixed to the process fiber; \u00d827, 27.4 measured from a photo: measure on arrival)"
+   ],
+   "how": "fade",
+   "why": "held in by Collimator adapter on the input plate's port, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 87.8,
+   "what": "fade out",
+   "names": [
+    "A|hurrySCAN input plate's rail (on the head's 2 x M6)"
+   ],
+   "how": "fade",
+   "why": "held in by hurrySCAN input plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 87.9,
+   "what": "fade out",
+   "names": [
+    "A|Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+    "A|Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): hepa element"
+   ],
+   "how": "fade",
+   "why": "held in by Bench top, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 88.0,
+   "what": "fade out",
+   "names": [
+    "A|Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "A|Poured-in-place door gasket",
+    "A|Box door (the lid): window bore, camera port",
+    "A|Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "A|Quarter-turn latch cams (2, under the flange)",
+    "A|Concealed hinges SCE-3918SS (2)",
+    "A|Concealed hinges' L-pins (2)",
+    "A|Concealed hinges' screws (4)"
+   ],
+   "how": "fade",
+   "why": "held in by Deck plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 88.75,
+   "what": "fade out",
+   "names": [
+    "A|Cover-slide holder, \u00d892 opening (MK-02)"
+   ],
+   "how": "fade",
+   "why": "held in by Inner clamp ring, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 89.5,
+   "what": "fade out",
+   "names": [
+    "A|Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide"
+   ],
+   "how": "fade",
+   "why": "held in by Camera port window's filter, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 89.6,
+   "what": "fade out",
+   "names": [
+    "A|Box door ground stud, 1/4 in."
+   ],
+   "how": "fade",
+   "why": "held in by Box door, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 90.35,
+   "what": "fade out",
+   "names": [
+    "A|Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "A|Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 91.1,
+   "what": "fade out",
+   "names": [
+    "A|Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts"
+   ],
+   "how": "fade",
+   "why": "held in by Saginaw SCE-16EL1208SSLP 304 box, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 91.85,
+   "what": "fade out",
+   "names": [
+    "A|Stud nuts, 3/8-16 (2)"
+   ],
+   "how": "fade",
+   "why": "held in by Saginaw SCE-16EL1208SSLP 304 box, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 92.6,
+   "what": "fade out",
+   "names": [
+    "A|Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "A|Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 93.35,
+   "what": "fade out",
+   "names": [
+    "A|Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "how": "fade",
+   "why": "held in by Beam-tube lens collar, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 94.1,
+   "what": "fade out",
+   "names": [
+    "A|Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)"
+   ],
+   "how": "fade",
+   "why": "held in by SCANLAB hurrySCAN 25, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 94.85,
+   "what": "fade out",
+   "names": [
+    "A|Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)"
+   ],
+   "how": "fade",
+   "why": "held in by Surface thermocouples' miniature plugs, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 95.6,
+   "what": "fade out",
+   "names": [
+    "A|Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)"
+   ],
+   "how": "fade",
+   "why": "held in by Surface thermocouples' miniature plugs, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 95.7,
+   "what": "fade out",
+   "names": [
+    "A|Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+    "A|Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 96.6,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): base"
+   ],
+   "how": "fade",
+   "why": "held in by FT-1V rotary-vane pump on the floor, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 97.35,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): block"
+   ],
+   "how": "fade",
+   "why": "held in by FT-1V rotary-vane pump on the floor, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 98.1,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): motor"
+   ],
+   "how": "fade",
+   "why": "held in by FT-1V rotary-vane pump on the floor, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 98.85,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): intake"
+   ],
+   "how": "fade",
+   "why": "held in by FT-1V pump intake adapter, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 99.6,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V pump intake adapter, 3/8 in. flare to KF25 (class): kf"
+   ],
+   "how": "fade",
+   "why": "held in by FT-1V pump intake adapter, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 100.35,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V pump intake adapter, 3/8 in. flare to KF25 (class): coupling"
+   ],
+   "how": "fade",
+   "why": "held in by FT-1V pump intake adapter, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 101.1,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V pump intake adapter, 3/8 in. flare to KF25 (class): flare"
+   ],
+   "how": "fade",
+   "why": "held in by FT-1V pump intake adapter, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 101.2,
+   "what": "fade in",
+   "names": [
+    "B|Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 101.95,
+   "what": "fade in",
+   "names": [
+    "B|Fiber supports: 80/20 30-4302 brackets (5) (L12)",
+    "B|Fiber supports: 13117 T-nuts (8) (L12)",
+    "B|Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)",
+    "B|Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)",
+    "B|Fiber supports: M6 button heads (8) (L12)",
+    "B|Fiber supports: 80/20 30-3030 mast, boom and drop (L12)"
+   ],
+   "how": "fade",
+   "why": "held in by Process fiber, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 102.05,
+   "what": "fade in",
+   "names": [
+    "B|Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips",
+    "B|Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing"
+   ],
+   "how": "fade",
+   "why": "held in by Exhaust HEPA housing and element, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 102.15,
+   "what": "fade in",
+   "names": [
+    "B|Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+    "B|Gas panel: valve brackets, 3 mm 6061 angle (made)",
+    "B|Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the valve bracket (McMaster 7919A26)",
+    "B|Gas panel: 3/8 in. 304 tube, inlet to tee 1",
+    "B|Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)"
+   ],
+   "how": "fade",
+   "why": "held in by Gas panel, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 102.7,
+   "what": "fade in",
+   "names": [
+    "B|Process fiber"
+   ],
+   "how": "fade",
+   "why": "held in by Fiber supports, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 103.45,
+   "what": "fade in",
+   "names": [
+    "B|Deck plate for the cube, 245 x 245 (MK-01)"
+   ],
+   "how": "fade",
+   "why": "held in by Deck screws into the bottom plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 104.2,
+   "what": "fade in",
+   "names": [
+    "B|Stage shield (MK-12)"
+   ],
+   "how": "fade",
+   "why": "held in by Vibration motor cable, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 104.95,
+   "what": "fade in",
+   "names": [
+    "B|Macor standoffs under the well block (4)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 105.7,
+   "what": "fade in",
+   "names": [
+    "B|Overflow cup (MK-16)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 106.45,
+   "what": "fade in",
+   "names": [
+    "B|X-LSM carriage",
+    "B|Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+    "B|Zaber X-LSM100B-E03 knob, M8 receptacles, terminal block, LED",
+    "B|Carriage bracket and arm (MK-08)",
+    "B|Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+    "B|Cord clamp (MK-08)",
+    "B|Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+    "B|Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "B|Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+    "B|Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+    "B|Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+    "B|Zaber X-LSM100B-E03 recoater stage",
+    "B|Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+    "B|Silicone-cord blade, 3 mm, 46 long",
+    "B|Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+    "B|Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 107.2,
+   "what": "fade in",
+   "names": [
+    "B|Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "how": "fade",
+   "why": "held in by Slot nozzle 45 x 4 mm, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 107.95,
+   "what": "fade in",
+   "names": [
+    "B|Plate heaters, 2 x \u00d86 x 20, 50 W",
+    "B|Lead pigtail, 4 heater + 2 TC wires",
+    "B|Fibreglass rope wiper",
+    "B|Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+    "B|Plate thermocouple, 1/16 in. type K (MON6)",
+    "B|Piston rod, long, for the cube (MK-06)",
+    "B|Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "B|Lead terminal block, 6-way pluggable, on the rod-end block",
+    "B|Heater plate \u00d839.8 x 24 (MK-04)",
+    "B|Substrate disc \u00d839.8 x 6 (MK-05)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 108.7,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6)"
+   ],
+   "how": "fade",
+   "why": "held in by Ideal Vacuum 12 in. Cube frame P107540, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 109.45,
+   "what": "fade in",
+   "names": [
+    "B|Slot nozzle 45 x 4 mm (MK-11)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 110.2,
+   "what": "fade in",
+   "names": [
+    "B|Well-block heaters, 4 x \u00d86 x 20, 50 W"
+   ],
+   "how": "fade",
+   "why": "held in by Exhaust collector, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 110.95,
+   "what": "fade in",
+   "names": [
+    "B|Exhaust collector (MK-11)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 111.7,
+   "what": "fade in",
+   "names": [
+    "B|Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 112.45,
+   "what": "fade in",
+   "names": [
+    "B|Well-block thermocouple, 1/16 in. type K (MON6)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 112.55,
+   "what": "fade in",
+   "names": [
+    "B|Light port ring and window (MK-21, MON3)"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 112.65,
+   "what": "fade in",
+   "names": [
+    "B|Light port ring and window (MK-21, MON2)"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 113.3,
+   "what": "fade in",
+   "names": [
+    "B|Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 114.05,
+   "what": "fade in",
+   "names": [
+    "B|Light port ring and window (MK-21, MON3): the window, \u00d825.4 x 3 fused silica"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 114.15,
+   "what": "fade in",
+   "names": [
+    "B|Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pass with an SM1RR"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 114.9,
+   "what": "fade in",
+   "names": [
+    "B|Light port ring and window (MK-21, MON2): the window, \u00d825.4 x 3 fused silica"
+   ],
+   "how": "fade",
+   "why": "held in by Light port ring and window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 115.0,
+   "what": "fade in",
+   "names": [
+    "B|Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "how": "fade",
+   "why": "held in by Window retaining flange, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 115.1,
+   "what": "fade in",
+   "names": [
+    "B|Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 115.75,
+   "what": "fade in",
+   "names": [
+    "B|Window ring (MK-02)"
+   ],
+   "how": "fade",
+   "why": "held in by Window retaining flange, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 116.5,
+   "what": "fade in",
+   "names": [
+    "B|Window retaining flange (MK-02)"
+   ],
+   "how": "fade",
+   "why": "held in by Beam tube centre section, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 117.25,
+   "what": "fade in",
+   "names": [
+    "B|Layer camera lens: Computar M2514-MP2, 25 mm f/1.4 (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 118.0,
+   "what": "fade in",
+   "names": [
+    "B|Camera port ring: MK-19b block bored 24.8 deg off vertical (MK-19)"
+   ],
+   "how": "fade",
+   "why": "held in by Camera port window, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 118.75,
+   "what": "fade in",
+   "names": [
+    "B|Window, \u00d850.8 x 9.53 fused silica, 1064 V-coat"
+   ],
+   "how": "fade",
+   "why": "held in by Window retaining flange, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 118.85,
+   "what": "fade in",
+   "names": [
+    "B|Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera lens, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 118.95,
+   "what": "fade in",
+   "names": [
+    "B|Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 119.7,
+   "what": "fade in",
+   "names": [
+    "B|Beam-tube lens collar, clamped on the lens (MK-10)",
+    "B|LINOS label"
+   ],
+   "how": "fade",
+   "why": "held in by SCANLAB hurrySCAN 25, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 120.45,
+   "what": "fade in",
+   "names": [
+    "B|Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Camera post, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 120.55,
+   "what": "fade in",
+   "names": [
+    "B|Beam tube centre section, split, short (MK-10) (half 1)"
+   ],
+   "how": "fade",
+   "why": "held in by Beam-tube lens collar, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 121.3,
+   "what": "fade in",
+   "names": [
+    "B|Beam tube centre section, split, short (MK-10) (half 2)"
+   ],
+   "how": "fade",
+   "why": "held in by Beam-tube lens collar, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 121.4,
+   "what": "fade in",
+   "names": [
+    "B|Layer camera wedge, 2.5 deg (MK-20c)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 122.15,
+   "what": "fade in",
+   "names": [
+    "B|SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+    "B|LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)"
+   ],
+   "how": "fade",
+   "why": "held in by Scan-head flange plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 122.9,
+   "what": "fade in",
+   "names": [
+    "B|hurrySCAN 45 deg input-mirror block (fitted to listing photos)"
+   ],
+   "how": "fade",
+   "why": "held in by hurrySCAN turret's lens cell, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 123.65,
+   "what": "fade in",
+   "names": [
+    "B|Scan-head flange plate (MK-09)",
+    "B|Head-plate top flange on both cross-beams (MK-09)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 123.75,
+   "what": "fade in",
+   "names": [
+    "B|Head far-side support plate, between both cross-beams (MK-09)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 124.4,
+   "what": "fade in",
+   "names": [
+    "B|hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)"
+   ],
+   "how": "fade",
+   "why": "held in by Scan-head flange plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 125.15,
+   "what": "fade in",
+   "names": [
+    "B|hurrySCAN turret's lens cell"
+   ],
+   "how": "fade",
+   "why": "held in by hurrySCAN 45 deg input-mirror block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 125.9,
+   "what": "fade in",
+   "names": [
+    "B|hurrySCAN input mirror (in the block)"
+   ],
+   "how": "fade",
+   "why": "held in by Collimator, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 126.65,
+   "what": "fade in",
+   "names": [
+    "B|Gantry cross-beam, front (under the head plate's front end)"
+   ],
+   "how": "fade",
+   "why": "held in by Bracket screws, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 126.75,
+   "what": "fade in",
+   "names": [
+    "B|Gantry cross-beam (clamped at the head height)"
+   ],
+   "how": "fade",
+   "why": "held in by Bracket screws, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 127.4,
+   "what": "fade in",
+   "names": [
+    "B|Collimator adapter on the input plate's port (MK-22b)"
+   ],
+   "how": "fade",
+   "why": "held in by Collimator, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 128.15,
+   "what": "fade in",
+   "names": [
+    "B|hurrySCAN input plate (\u00d848.7 port, facing up)"
+   ],
+   "how": "fade",
+   "why": "held in by Collimator adapter on the input plate's port, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 128.9,
+   "what": "fade in",
+   "names": [
+    "B|Collimator (IPG, affixed to the process fiber; \u00d827, 27.4 measured from a photo: measure on arrival)"
+   ],
+   "how": "fade",
+   "why": "held in by Collimator adapter on the input plate's port, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 129.0,
+   "what": "fade in",
+   "names": [
+    "B|hurrySCAN input plate's rail (on the head's 2 x M6)"
+   ],
+   "how": "fade",
+   "why": "held in by hurrySCAN input plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 129.1,
+   "what": "fade in",
+   "names": [
+    "B|Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+    "B|Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): hepa element"
+   ],
+   "how": "fade",
+   "why": "held in by Exhaust HEPA housing and element, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 129.2,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V pump nipple on the left plate: KF25 centering ring: o ring",
+    "B|FT-1V gauge reducer on the left plate: KF25 wing-nut clamp",
+    "B|FT-1V argon feedthrough, KF25 blank with a 1/4 in. tube welded through (class)",
+    "B|Door hinge screws, 1/4-20 x 5/16 in. SHCS (8)",
+    "B|Cube bottom plate P108171, bored for the rod gland (MK-14)",
+    "B|FT-1V pump nipple on the left plate: KF25 centering ring: ring",
+    "B|FT-1V pump nipple on the left plate: KF25 wing-nut clamp",
+    "B|FT-1V gauge KF16 joint, ring and clamp: o ring",
+    "B|FT-1V exhaust feedthrough: KF25 centering ring: o ring",
+    "B|FT-1V electrical feedthrough 2: KF25 wing-nut clamp",
+    "B|FT-1V gauge reducer on the left plate: KF25 centering ring: ring",
+    "B|FT-1V electrical feedthrough 1: KF25 wing-nut clamp",
+    "B|FT-1V argon feedthrough: KF25 centering ring: ring",
+    "B|FT-1V exhaust feedthrough: KF25 centering ring: ring",
+    "B|KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "B|Cube right plate P108171 (argon in, exhaust, vent)",
+    "B|FT-1V electrical feedthrough 1, 9-pin on KF25 (Accu-Glass 9C-K25): feedthrough",
+    "B|Cube O-rings P108428 (6, Viton)",
+    "B|KF-25 bulkhead U-clamps P108102 with their #10 screws",
+    "B|FT-1V argon feedthrough: KF25 wing-nut clamp",
+    "B|Door quick-knob studs in the frame's inserts (4)",
+    "B|FT-1V exhaust feedthrough: KF25 wing-nut clamp",
+    "B|Door quick knobs P107936 (4)",
+    "B|FT-1V gauge reducer on the left plate: KF25 centering ring: o ring",
+    "B|Cube back plate P108171 (KF-25 bulkhead ports)",
+    "B|Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+    "B|FT-1V electrical feedthrough 2: KF25 centering ring: o ring",
+    "B|Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)",
+    "B|FT-1V gauge KF16 joint, ring and clamp: ring",
+    "B|FT-1V gauge KF16 joint, ring and clamp: clamp",
+    "B|Cube left plate P108171 (pump and gauge ports), light port",
+    "B|FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded through (class)",
+    "B|FT-1V electrical feedthrough 1: KF25 centering ring: o ring",
+    "B|Door hinges P106868 (2), on the door's left edge",
+    "B|FT-1V electrical feedthrough 2, 9-pin on KF25 (Accu-Glass 9C-K25): feedthrough",
+    "B|FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): flange",
+    "B|Ideal Vacuum 12 in. Cube frame P107540",
+    "B|FT-1V electrical feedthrough 1: KF25 centering ring: ring",
+    "B|FT-1V gauge reducer, KF25 to KF16 (Ideal Vacuum P101227)",
+    "B|FT-1V electrical feedthrough 2: KF25 centering ring: ring",
+    "B|FT-1V argon feedthrough: KF25 centering ring: o ring"
+   ],
+   "how": "fade",
+   "why": "held in by Deck plate for the cube, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 129.95,
+   "what": "fade in",
+   "names": [
+    "B|Cover-slide holder, \u00d844 opening (MK-02)"
+   ],
+   "how": "fade",
+   "why": "held in by Cover-slide drop tube from the top plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 130.7,
+   "what": "fade in",
+   "names": [
+    "B|Cover slide, \u00d850 x 1 mm"
+   ],
+   "how": "fade",
+   "why": "held in by Cover-slide drop tube from the top plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 131.45,
+   "what": "fade in",
+   "names": [
+    "B|Cover-slide drop tube from the top plate (MK-02)"
+   ],
+   "how": "fade",
+   "why": "held in by Cube top plate, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 132.2,
+   "what": "fade in",
+   "names": [
+    "B|Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide"
+   ],
+   "how": "fade",
+   "why": "held in by Camera port window's filter, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 132.95,
+   "what": "fade in",
+   "names": [
+    "B|Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "B|Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 133.7,
+   "what": "fade in",
+   "names": [
+    "B|Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)"
+   ],
+   "how": "fade",
+   "why": "held in by T-slot base and support rails, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 134.45,
+   "what": "fade in",
+   "names": [
+    "B|Deck screws into the bottom plate, M6 (4)"
+   ],
+   "how": "fade",
+   "why": "held in by Cube bottom plate P108171, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 135.2,
+   "what": "fade in",
+   "names": [
+    "B|Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+    "B|Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 135.95,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V electrical feedthrough 2, 9-pin on KF25 (Accu-Glass 9C-K25): vacuum plug"
+   ],
+   "how": "fade",
+   "why": "held in by FT-1V electrical feedthrough 2, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 136.05,
+   "what": "fade in",
+   "names": [
+    "B|FT-1V electrical feedthrough 1, 9-pin on KF25 (Accu-Glass 9C-K25): vacuum plug"
+   ],
+   "how": "fade",
+   "why": "held in by FT-1V electrical feedthrough 1, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 136.15,
+   "what": "fade in",
+   "names": [
+    "B|Window-stack screws, M4 x 12 flat head, flush (6)"
+   ],
+   "how": "fade",
+   "why": "held in by LINOS F-Theta-Ronar f = 254 mm, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 136.9,
+   "what": "fade in",
+   "names": [
+    "B|Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)"
+   ],
+   "how": "fade",
+   "why": "held in by Beam-tube lens collar, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 137.65,
+   "what": "fade in",
+   "names": [
+    "B|Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)"
+   ],
+   "how": "fade",
+   "why": "held in by Ideal Vacuum 12 in. Cube frame P107540, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 138.4,
+   "what": "fade in",
+   "names": [
+    "B|Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)"
+   ],
+   "how": "fade",
+   "why": "held in by Ideal Vacuum 12 in. Cube frame P107540, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 138.5,
+   "what": "fade in",
+   "names": [
+    "B|Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+    "B|Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)"
+   ],
+   "how": "fade",
+   "why": "held in by Gantry cross-beam, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 138.6,
+   "what": "adding",
+   "names": [
+    "B|Exhaust HEPA cradle (made: 6061, a V on the bench)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1512.0,
+     168.0
+    ],
+    [
+     0.0,
+     -12.0,
+     168.0
+    ],
+    [
+     -72.0,
+     0.0,
+     168.0
+    ],
+    [
+     -72.0,
+     0.0,
+     36.0
+    ],
+    [
+     -60.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.73
+  },
+  {
+   "t": 139.25,
+   "what": "adding",
+   "names": [
+    "B|FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -24.0,
+     -156.0,
+     1872.0
+    ],
+    [
+     -24.0,
+     -156.0,
+     372.0
+    ],
+    [
+     24.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.52
+  },
+  {
+   "t": 139.55,
+   "what": "adding",
+   "names": [
+    "B|Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -1524.0,
+     96.0,
+     0.0
+    ],
+    [
+     -24.0,
+     96.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.2
+  },
+  {
+   "t": 140.79,
+   "what": "adding",
+   "names": [
+    "B|Flange-to-beam angle brackets (MK-09)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -84.0,
+     0.0,
+     1512.0
+    ],
+    [
+     -84.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.99
+  },
+  {
+   "t": 141.09,
+   "what": "adding",
+   "names": [
+    "B|Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.04
+  },
+  {
+   "t": 142.19,
+   "what": "adding",
+   "names": [
+    "B|Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.03
+  },
+  {
+   "t": 143.27,
+   "what": "adding",
+   "names": [
+    "B|Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -12.0,
+     0.0,
+     1512.0
+    ],
+    [
+     -12.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.02
+  },
+  {
+   "t": 143.57,
+   "what": "adding",
+   "names": [
+    "B|hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 spring screws"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -1524.0,
+     0.0,
+     12.0
+    ],
+    [
+     -24.0,
+     0.0,
+     12.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.18
+  },
+  {
+   "t": 144.8,
+   "what": "adding",
+   "names": [
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): gauge",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
+    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): straps",
+    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube",
+    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube guard",
+    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bracket",
+    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bumper",
+    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): channel",
+    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): inlet nut",
+    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 145.1,
+   "what": "adding",
+   "names": [
+    "B|FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): handle"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.56
+  },
+  {
+   "t": 145.71,
+   "what": "adding",
+   "names": [
+    "B|FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): grip"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.56
+  },
+  {
+   "t": 146.01,
+   "what": "adding",
+   "names": [
+    "B|OX-6 stand (made: 6061 angle on the bench)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.22
+  },
+  {
+   "t": 147.27,
+   "what": "adding",
+   "names": [
+    "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.22
+  },
+  {
+   "t": 148.54,
+   "what": "adding",
+   "names": [
+    "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.22
+  },
+  {
+   "t": 149.81,
+   "what": "adding",
+   "names": [
+    "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.06
+  },
+  {
+   "t": 150.91,
+   "what": "adding",
+   "names": [
+    "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.07
+  },
+  {
+   "t": 152.03,
+   "what": "adding",
+   "names": [
+    "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.05
+  },
+  {
+   "t": 152.33,
+   "what": "adding",
+   "names": [
+    "B|FT-1V pump elbow on the nipple: KF25 centering ring: ring",
+    "B|FT-1V pump elbow on the nipple: KF25 centering ring: o ring",
+    "B|FT-1V pump elbow on the nipple: KF25 wing-nut clamp"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -1500.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.19
+  },
+  {
+   "t": 152.63,
+   "what": "adding",
+   "names": [
+    "B|Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.01
+  },
+  {
+   "t": 153.69,
+   "what": "adding",
+   "names": [
+    "B|Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.0
+  },
+  {
+   "t": 154.74,
+   "what": "adding",
+   "names": [
+    "B|Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.99
+  },
+  {
+   "t": 155.04,
+   "what": "adding",
+   "names": [
+    "B|FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): body"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -1500.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.2
+  },
+  {
+   "t": 156.3,
+   "what": "adding",
+   "names": [
+    "B|Raking light from -x, 15 deg: SM1T2 coupler (MON2)",
+    "B|Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -1500.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.01
+  },
+  {
+   "t": 157.35,
+   "what": "adding",
+   "names": [
+    "B|FT-1V pump valve on the elbow: KF25 centering ring: ring",
+    "B|FT-1V pump valve on the elbow: KF25 centering ring: o ring",
+    "B|FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)",
+    "B|FT-1V pump valve on the elbow: KF25 wing-nut clamp"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.0
+  },
+  {
+   "t": 157.65,
+   "what": "adding",
+   "names": [
+    "B|120 mm fan blowing on the enclosure: bracket",
+    "B|120 mm fan blowing on the enclosure: finger guard"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.97
+  },
+  {
+   "t": 157.95,
+   "what": "adding",
+   "names": [
+    "B|Raking light from -y, 30 deg: SM1T2 coupler (MON3)",
+    "B|Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.04
+  },
+  {
+   "t": 158.67,
+   "what": "adding",
+   "names": [
+    "B|120 mm fan blowing on the enclosure (E7) [dark parts]",
+    "B|120 mm fan blowing on the enclosure (E7) [maker CAD]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.96
+  },
+  {
+   "t": 158.97,
+   "what": "adding",
+   "names": [
+    "B|Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.02
+  },
+  {
+   "t": 159.27,
+   "what": "adding",
+   "names": [
+    "B|Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.87
+  },
+  {
+   "t": 160.19,
+   "what": "adding",
+   "names": [
+    "B|Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.87
+  },
+  {
+   "t": 161.11,
+   "what": "adding",
+   "names": [
+    "B|Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.85
+  },
+  {
+   "t": 162.0,
+   "what": "adding",
+   "names": [
+    "B|Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.85
+  },
+  {
+   "t": 162.3,
+   "what": "adding",
+   "names": [
+    "B|Far-side support angle brackets (MK-09)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.82
+  },
+  {
+   "t": 162.9,
+   "what": "adding",
+   "names": [
+    "B|Photodiode branch standoffs: 2 x \u00d86 x 17, M4, MK-22a to the mirror block's back face (est.; MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.08
+  },
+  {
+   "t": 164.03,
+   "what": "adding",
+   "names": [
+    "B|Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, the P500K in it, on an SM1T2 (MON4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.82
+  },
+  {
+   "t": 164.9,
+   "what": "adding",
+   "names": [
+    "B|Collimator strain relief (fiber boot)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.08
+  },
+  {
+   "t": 165.2,
+   "what": "adding",
+   "names": [
+    "B|Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "B|Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.06
+  },
+  {
+   "t": 165.5,
+   "what": "adding",
+   "names": [
+    "B|FT-1V electrical feedthrough 1, 9-pin on KF25 (Accu-Glass 9C-K25): air plug"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -1500.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.0
+  },
+  {
+   "t": 166.55,
+   "what": "adding",
+   "names": [
+    "B|FT-1V electrical feedthrough 2, 9-pin on KF25 (Accu-Glass 9C-K25): air plug"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -1500.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.28
+  },
+  {
+   "t": 166.85,
+   "what": "adding",
+   "names": [
+    "B|FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): rj45 plug"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.02
+  },
+  {
+   "t": 167.15,
+   "what": "adding",
+   "names": [
+    "B|hurrySCAN labels: type plate, SCAN check, socket names"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.84
+  },
+  {
+   "t": 167.45,
+   "what": "adding",
+   "names": [
+    "B|+-15 V plug at the head (DB-9) [plug]",
+    "B|+-15 V plug at the head (DB-9) [jackscrews]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.82
+  },
+  {
+   "t": 168.31,
+   "what": "adding",
+   "names": [
+    "B|hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.82
+  },
+  {
+   "t": 169.18,
+   "what": "adding",
+   "names": [
+    "B|XY2-100 plug at the head (DB-25) [jackscrews]",
+    "B|XY2-100 plug at the head (DB-25) [plug]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.8
+  },
+  {
+   "t": 169.48,
+   "what": "adding",
+   "names": [
+    "B|hurrySCAN push-ins: water in and out, air"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.76
+  },
+  {
+   "t": 169.78,
+   "what": "adding",
+   "names": [
+    "B|FT-1V bellows on the pump: KF25 centering ring: o ring"
+   ],
+   "how": "given",
+   "path": [
+    [
+     1500.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.22
+  },
+  {
+   "t": 171.04,
+   "what": "adding",
+   "names": [
+    "B|FT-1V bellows on the pump: KF25 centering ring: ring"
+   ],
+   "how": "given",
+   "path": [
+    [
+     1500.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 171.34,
+   "what": "lay",
+   "names": [
+    "B|Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04"
+   ],
+   "how": "along its route",
+   "seconds": 1.36
+  },
+  {
+   "t": 172.75,
+   "what": "lay",
+   "names": [
+    "B|Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthrough to the tee (FT-1V)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 172.85,
+   "what": "lay",
+   "names": [
+    "B|FT-1V pump line: KF25 90 deg elbow, turning up (class)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 173.7,
+   "what": "lay",
+   "names": [
+    "B|FT-1V pump line: KF25 full nipple, 3 in. (class)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 173.8,
+   "what": "adding",
+   "names": [
+    "B|Exhaust tee's line 2 port plugged (Swagelok SS-1210-P), FT-1V"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     1500.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 174.1,
+   "what": "adding",
+   "names": [
+    "B|FT-1V argon feed: reducing union on the feedthrough, 3/8 x 1/4 in. (Swagelok SS-600-6-4)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     1500.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.1
+  },
+  {
+   "t": 174.4,
+   "what": "lay",
+   "names": [
+    "B|Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket), FT-1V"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 175.25,
+   "what": "lay",
+   "names": [
+    "B|FT-1V argon feed union inside the cube, 1/4 in. (Swagelok SS-400-6)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 175.35,
+   "what": "adding",
+   "names": [
+    "B|FT-1V pump valve to the bellows: KF25 centering ring: o ring"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.96
+  },
+  {
+   "t": 176.36,
+   "what": "adding",
+   "names": [
+    "B|FT-1V pump valve to the bellows: KF25 centering ring: ring"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.96
+  },
+  {
+   "t": 176.66,
+   "what": "lay",
+   "names": [
+    "B|Argon feed line, 3/8 in. x 0.035 304, gas panel to the cube, under the door's swing (FT-1V)"
+   ],
+   "how": "along its route",
+   "seconds": 1.69
+  },
+  {
+   "t": 176.76,
+   "what": "adding",
+   "names": [
+    "B|Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 177.06,
+   "what": "lay",
+   "names": [
+    "B|FT-1V bellows on the pump: KF25 wing-nut clamp"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 177.91,
+   "what": "adding",
+   "names": [
+    "B|FT-1V bellows hose, KF25, 1 in. ID, 0.008 in. wall, 80 in. (Kurt J. Lesker MH-QF-B80)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 179.2,
+   "what": "lay",
+   "names": [
+    "B|FT-1V bellows hose ends, KF25 (Kurt J. Lesker MH-QF-B80): b"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 179.3,
+   "what": "adding",
+   "names": [
+    "B|Head cooling water in hose, \u00d86 PU (L7)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.12
+  },
+  {
+   "t": 180.48,
+   "what": "adding",
+   "names": [
+    "B|Head purge air hose, \u00d86 PU (L7)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.13
+  },
+  {
+   "t": 181.66,
+   "what": "adding",
+   "names": [
+    "B|Head cooling water out hose, \u00d86 PU (L7)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.12
+  },
+  {
+   "t": 182.83,
+   "what": "adding",
+   "names": [
+    "B|XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     1500.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.46
+  },
+  {
+   "t": 184.34,
+   "what": "lay",
+   "names": [
+    "B|Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 185.19,
+   "what": "lay",
+   "names": [
+    "B|Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 186.04,
+   "what": "lay",
+   "names": [
+    "B|Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the cube's feedthrough 1"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 186.89,
+   "what": "lay",
+   "names": [
+    "B|Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 186.99,
+   "what": "lay",
+   "names": [
+    "B|Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 187.09,
+   "what": "lay",
+   "names": [
+    "B|Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss to the union, FT-1V"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 187.94,
+   "what": "lay",
+   "names": [
+    "B|+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield"
+   ],
+   "how": "along its route",
+   "seconds": 1.8
+  },
+  {
+   "t": 189.79,
+   "what": "lay",
+   "names": [
+    "B|Fan cable, 2 x 0.5 mm2"
+   ],
+   "how": "along its route",
+   "seconds": 1.26
+  },
+  {
+   "t": 189.89,
+   "what": "lay",
+   "names": [
+    "B|Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)"
+   ],
+   "how": "along its route",
+   "seconds": 0.92
+  },
+  {
+   "t": 190.87,
+   "what": "lay",
+   "names": [
+    "B|Type K extension cable, window ring patch to the MCC 134 ch0 (C7)"
+   ],
+   "how": "along its route",
+   "seconds": 0.92
+  },
+  {
+   "t": 191.11,
+   "what": "lay",
+   "names": [
+    "B|Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the cube's feedthrough 2"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 191.21,
+   "what": "lay",
+   "names": [
+    "B|FT-1V pump valve to the bellows: KF25 wing-nut clamp"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 191.31,
+   "what": "adding",
+   "names": [
+    "B|Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): b"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.0
+  },
+  {
+   "t": 192.06,
+   "what": "lay",
+   "names": [
+    "B|FT-1V bellows hose ends, KF25 (Kurt J. Lesker MH-QF-B80): a"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 192.16,
+   "what": "adding",
+   "names": [
+    "B|Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     1500.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.22
+  },
+  {
+   "t": 192.46,
+   "what": "adding",
+   "names": [
+    "B|Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): a"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.9
+  }
+ ],
+ "end_state_problems": [],
+ "never_placed": [],
+ "shots": [
+  [
+   0.0,
+   6.17,
+   "staging"
+  ],
+  [
+   6.17,
+   193.57,
+   "cube"
+  ],
+  [
+   193.57,
+   200.07,
+   "cube"
+  ]
+ ],
+ "planning_s": 132.9
+}

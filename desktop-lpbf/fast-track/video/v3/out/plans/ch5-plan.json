@@ -1,0 +1,1010 @@
+{
+ "chapter": 5,
+ "title": "FT-1T3: the three-bar plate",
+ "seconds": 60.41,
+ "frames": 1812,
+ "plan": [
+  {
+   "t": 0.0,
+   "what": "arriving",
+   "names": [
+    "Box 39: McMaster",
+    "Box 39: McMaster tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 0.45,
+   "what": "arriving",
+   "names": [
+    "Box 40: Edmund Optics",
+    "Box 40: Edmund Optics tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 0.9,
+   "what": "arriving",
+   "names": [
+    "Box 41: Zaber",
+    "Box 41: Zaber tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 1.35,
+   "what": "arriving",
+   "names": [
+    "Box 42: Kurt J. Lesker",
+    "Box 42: Kurt J. Lesker tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 2.8,
+   "what": "unpacking",
+   "names": [
+    "Box 28: Global Test Supply",
+    "Box 28: Global Test Supply tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 4.09,
+   "what": "unpacking",
+   "names": [
+    "Box 21: Speedy Metals",
+    "Box 21: Speedy Metals tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 5.38,
+   "what": "unpacking",
+   "names": [
+    "Box 20: Machine Vision Direct",
+    "Box 20: Machine Vision Direct tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 5.63,
+   "what": "unpacking",
+   "names": [
+    "Box 32: Wire-EDM shop",
+    "Box 32: Wire-EDM shop tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 8.27,
+   "what": "swing open",
+   "names": [
+    "A|Box door (the lid): window bore, camera port",
+    "A|Box door ground stud, 1/4 in.",
+    "A|Box door label, 2 x 3 in. (inside)",
+    "A|Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "A|Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "A|Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "A|Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "A|Cover-slide holder, \u00d892 opening (MK-02)",
+    "A|Inner clamp ring, \u00d8120 (MK-02)",
+    "A|Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "A|Poured-in-place door gasket",
+    "A|Quarter-turn latch cams (2, under the flange)",
+    "A|Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "A|Window retaining flange (MK-02)",
+    "A|Window ring, \u00d8100 seat (MK-02)",
+    "A|Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "A|Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "how": "about its hinge, 21 deg",
+   "seconds": 1.8
+  },
+  {
+   "t": 7.07,
+   "what": "slide off",
+   "names": [
+    "A|Beam tube centre section, split, long (MK-10) (half 1)",
+    "A|Beam tube centre section, split, long (MK-10) (half 2)",
+    "A|Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "A|Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "A|Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "how": "straight, sideways",
+   "seconds": 1.2
+  },
+  {
+   "t": 10.27,
+   "what": "take up",
+   "names": [
+    "A|Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 10.37,
+   "what": "take up",
+   "names": [
+    "A|Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 11.22,
+   "what": "take up",
+   "names": [
+    "A|Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 12.07,
+   "what": "take up",
+   "names": [
+    "A|Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 12.93,
+   "what": "take up",
+   "names": [
+    "A|Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 13.03,
+   "what": "take up",
+   "names": [
+    "A|Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 13.12,
+   "what": "take up",
+   "names": [
+    "A|Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 13.88,
+   "what": "take up",
+   "names": [
+    "A|Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in."
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 13.98,
+   "what": "take up",
+   "names": [
+    "A|Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 14.83,
+   "what": "taking out",
+   "names": [
+    "A|Slot nozzle 45 x 4 mm (MK-11)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     200.0
+    ],
+    [
+     0.0,
+     -1500.0,
+     200.0
+    ]
+   ],
+   "seconds": 1.26
+  },
+  {
+   "t": 16.14,
+   "what": "taking out",
+   "names": [
+    "A|Well-block thermocouple, 1/16 in. type K (MON6)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -24.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1512.0,
+     204.0
+    ]
+   ],
+   "seconds": 1.18
+  },
+  {
+   "t": 17.37,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust collector (MK-11)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -12.0,
+     0.0,
+     168.0
+    ],
+    [
+     0.0,
+     -1512.0,
+     168.0
+    ]
+   ],
+   "seconds": 1.26
+  },
+  {
+   "t": 18.68,
+   "what": "taking out",
+   "names": [
+    "A|Well-block heaters, 4 x \u00d86 x 20, 50 W"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -24.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -12.0,
+     204.0
+    ],
+    [
+     12.0,
+     -1512.0,
+     204.0
+    ]
+   ],
+   "seconds": 1.59
+  },
+  {
+   "t": 18.98,
+   "what": "taking out",
+   "names": [
+    "A|Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -24.0,
+     -156.0,
+     204.0
+    ],
+    [
+     -36.0,
+     -168.0,
+     204.0
+    ],
+    [
+     -36.0,
+     -1704.0,
+     204.0
+    ]
+   ],
+   "seconds": 1.43
+  },
+  {
+   "t": 20.32,
+   "what": "taking out",
+   "names": [
+    "A|Overflow cup (MK-16)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     24.0,
+     0.0,
+     0.0
+    ],
+    [
+     36.0,
+     -12.0,
+     228.0
+    ],
+    [
+     0.0,
+     -24.0,
+     228.0
+    ],
+    [
+     0.0,
+     -1524.0,
+     228.0
+    ]
+   ],
+   "seconds": 1.85
+  },
+  {
+   "t": 22.22,
+   "what": "fade out",
+   "names": [
+    "A|Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "how": "fade",
+   "why": "held in by Hopper, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 22.97,
+   "what": "fade out",
+   "names": [
+    "A|Macor standoffs under the well block (4)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 23.72,
+   "what": "fade out",
+   "names": [
+    "A|X-LSM carriage",
+    "A|Carriage bracket and arm (MK-08)",
+    "A|Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "A|Silicone-cord blade, 3 mm, 46 long",
+    "A|Cord clamp (MK-08)",
+    "A|Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+    "A|Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+    "A|Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+    "A|Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+    "A|Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+    "A|Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+    "A|Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+    "A|Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 24.47,
+   "what": "fade out",
+   "names": [
+    "A|Substrate disc \u00d839.8 x 6 (MK-05)",
+    "A|Heater plate \u00d839.8 x 24 (MK-04)",
+    "A|Fibreglass rope wiper",
+    "A|Plate heaters, 2 x \u00d86 x 20, 50 W",
+    "A|Plate thermocouple, 1/16 in. type K (MON6)",
+    "A|Piston rod (MK-06)",
+    "A|Lead terminal block, 6-way pluggable, on the rod-end block",
+    "A|Lead pigtail, 4 heater + 2 TC wires",
+    "A|Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "A|Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 24.57,
+   "what": "fade out",
+   "names": [
+    "A|Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 25.32,
+   "what": "fade out",
+   "names": [
+    "A|Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 26.07,
+   "what": "fade out",
+   "names": [
+    "A|Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Poured-in-place door gasket, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 26.82,
+   "what": "fade out",
+   "names": [
+    "A|Layer camera wedge, 2.9 deg (MK-20c)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 27.72,
+   "what": "fade in",
+   "names": [
+    "B|Substrate 112 x 51 x 6 (MK-26)",
+    "B|Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+    "B|Piston rod (MK-06)",
+    "B|Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+    "B|Plate thermocouple, 1/16 in. type K (MON6)",
+    "B|Fiberglass rope wiper, round the T3 plate",
+    "B|Heater plate 112 x 51 x 24 (MK-25)",
+    "B|Substrate screws, M3 x 25 socket head from below (4)",
+    "B|Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "B|Lead terminal block, 10-way pluggable, on the rod-end block",
+    "B|Lead pigtail, 8 heater + 2 TC wires",
+    "B|Plate heaters, 4 x \u00d86 x 20, 50 W (T3)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 28.47,
+   "what": "fade in",
+   "names": [
+    "B|Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)"
+   ],
+   "how": "fade",
+   "why": "held in by Well-block heaters, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 29.22,
+   "what": "fade in",
+   "names": [
+    "B|Macor standoffs under the T3 well block (4)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 29.97,
+   "what": "fade in",
+   "names": [
+    "B|Overflow cup, T3 (MK-30)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 30.72,
+   "what": "fade in",
+   "names": [
+    "B|X-LSM carriage",
+    "B|Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+    "B|Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-28)",
+    "B|Carriage bracket and arm (MK-28)",
+    "B|Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
+    "B|Silicone-cord blade, 3 mm, 57 long",
+    "B|Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+    "B|Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+    "B|Cord clamp (MK-28)",
+    "B|Cord-clamp screws, 2 x M2 x 3 button head (MK-28)",
+    "B|Hopper rivets, 4 x 3/32 in. blind (MK-28)",
+    "B|Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+    "B|Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 31.47,
+   "what": "fade in",
+   "names": [
+    "B|Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)"
+   ],
+   "how": "fade",
+   "why": "held in by Macor standoffs under the T3 well block, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 32.22,
+   "what": "fade in",
+   "names": [
+    "B|Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 32.32,
+   "what": "fade in",
+   "names": [
+    "B|Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)"
+   ],
+   "how": "fade",
+   "why": "held in by Well block 136 x 91 x 40, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 32.97,
+   "what": "fade in",
+   "names": [
+    "B|PEEK base plate under the slot nozzle, 2 mm (MK-27)"
+   ],
+   "how": "fade",
+   "why": "held in by Slot nozzle 120 x 4 mm, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 33.07,
+   "what": "fade in",
+   "names": [
+    "B|PEEK base plate under the exhaust collector, 2 mm (MK-27)"
+   ],
+   "how": "fade",
+   "why": "held in by Exhaust collector 125 x 6 mm, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 33.17,
+   "what": "fade in",
+   "names": [
+    "B|Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm, AP25E6M (MK-20)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 33.92,
+   "what": "fade in",
+   "names": [
+    "B|Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Camera post, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 34.67,
+   "what": "fade in",
+   "names": [
+    "B|Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera wedge, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 35.42,
+   "what": "fade in",
+   "names": [
+    "B|Layer camera wedge, 1.4 deg (MK-20c)"
+   ],
+   "how": "fade",
+   "why": "held in by Layer camera, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 36.17,
+   "what": "adding",
+   "names": [
+    "B|Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -72.0,
+     -1608.0,
+     228.0
+    ],
+    [
+     -72.0,
+     -108.0,
+     228.0
+    ],
+    [
+     -12.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.48
+  },
+  {
+   "t": 36.47,
+   "what": "adding",
+   "names": [
+    "B|Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c"
+   ],
+   "how": "given",
+   "path": [
+    [
+     36.0,
+     -1524.0,
+     204.0
+    ],
+    [
+     36.0,
+     -12.0,
+     204.0
+    ],
+    [
+     24.0,
+     0.0,
+     96.0
+    ],
+    [
+     12.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.68
+  },
+  {
+   "t": 37.7,
+   "what": "adding",
+   "names": [
+    "B|Well-block thermocouple, 1/16 in. type K (MON6)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     -12.0,
+     0.0,
+     1512.0
+    ],
+    [
+     -12.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.97
+  },
+  {
+   "t": 38.71,
+   "what": "lay",
+   "names": [
+    "B|Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 38.81,
+   "what": "lay",
+   "names": [
+    "B|Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 39.56,
+   "what": "lay",
+   "names": [
+    "B|Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in."
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 39.66,
+   "what": "lay",
+   "names": [
+    "B|Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in."
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 40.51,
+   "what": "lay",
+   "names": [
+    "B|Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 40.61,
+   "what": "lay",
+   "names": [
+    "B|Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 41.46,
+   "what": "lay",
+   "names": [
+    "B|Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 42.31,
+   "what": "lay",
+   "names": [
+    "B|Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 43.16,
+   "what": "lay",
+   "names": [
+    "B|Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 44.01,
+   "what": "lay",
+   "names": [
+    "B|Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 mesh spacers, across the slot channel (MK-27e)"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 44.86,
+   "what": "adding",
+   "names": [
+    "B|Deflector pin \u00d84 x 12, in the plenum on the feed's axis (MK-27f)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1500.0,
+     200.0
+    ],
+    [
+     0.0,
+     0.0,
+     200.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.25
+  },
+  {
+   "t": 46.31,
+   "what": "swing shut",
+   "names": [
+    "A|Box door (the lid): window bore, camera port",
+    "A|Box door ground stud, 1/4 in.",
+    "A|Box door label, 2 x 3 in. (inside)",
+    "A|Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "A|Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "A|Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "A|Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "A|Cover-slide holder, \u00d892 opening (MK-02)",
+    "A|Inner clamp ring, \u00d8120 (MK-02)",
+    "A|Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "A|Poured-in-place door gasket",
+    "A|Quarter-turn latch cams (2, under the flange)",
+    "A|Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "A|Window retaining flange (MK-02)",
+    "A|Window ring, \u00d8100 seat (MK-02)",
+    "A|Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "A|Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "how": "about its hinge, 21 deg",
+   "seconds": 1.8
+  },
+  {
+   "t": 48.11,
+   "what": "slide back",
+   "names": [
+    "A|Beam tube centre section, split, long (MK-10) (half 1)",
+    "A|Beam tube centre section, split, long (MK-10) (half 2)",
+    "A|Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "A|Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "A|Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "how": "straight, sideways",
+   "seconds": 1.2
+  }
+ ],
+ "end_state_problems": [],
+ "never_placed": [],
+ "shots": [
+  [
+   0.0,
+   7.07,
+   "staging"
+  ],
+  [
+   7.07,
+   49.51,
+   "core"
+  ],
+  [
+   49.51,
+   60.41,
+   "well (T3)"
+  ]
+ ],
+ "planning_s": 513.5
+}

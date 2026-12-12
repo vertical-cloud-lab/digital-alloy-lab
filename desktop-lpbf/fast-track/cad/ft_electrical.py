@@ -586,7 +586,8 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
     if ko:
         out.contact(out.plugs[-1]["names"], ko, "the plug on POWER IN, in the head's keep-out for it")
     z9 = b[0][2]
-    x9 = b[0][0] - 92.0                    # straight out past the flange's -x edge (16.6 past the plug), then up at R 60
+    x9 = b[0][0] - 115.0                   # straight out past the flange's -x edge (#364: 23 mm further, with head_flange
+                                           # 60 -> 83), then up at R 60
     g = gl["pm15"][0]
     cable(out, "pm15", gl["pm15"], b, [(g[0], g[1], 50.0), (260.0, 212.0, 50.0),     # #363: at z 50, over the exhaust
                                        (260.0, 212.0, ztop + 15.0), (x9, 212.0, ztop + 15.0),   # tee (FT-1V's to 33.6)
@@ -933,13 +934,10 @@ def cable_table(state):
 
 
 ACCESS_NOTES = {   # why a plug the check flags is still usable, and what would clear it
-    "+-15 V plug at the head (DB-9)":
-        "#364: POWER IN (DE-9) now faces -x at hb + 100.9, under MK-09's top flange (hb + 105 to 117). The plug "
-        "(48.4 long) ends 7.6 mm short of the flange's 9 mm bridge (x = entrance face - 63 to - 72), and its hood "
-        "(31.8 tall, to hb + 116.8) stands above the bridge's underside, so it comes 7.6 mm straight off: past its "
-        "D's 6 mm engagement, so it unplugs, then lifts out up through the flange's slot. Clearing the full 30 mm "
-        "is ft_model.py's (MK-09): the bridge 23 mm further -x (head_flange 60 -> 83), or POWER IN on a 90-degree "
-        "hood with its cable up through the slot instead of under the bridge.",
+    # "+-15 V plug at the head (DB-9)": cleared in #364's resume. It had 7.6 mm before MK-09's 9 mm bridge over the
+    # POWER IN slot; the top flange is now 83 deep (head_flange, was 60), so the bridge sits 30.6 mm past the plug,
+    # and a notch in the flange clears MK-22b. A 90-degree hood could not work: the XY2-100 plug sits 4.1 mm above the
+    # flange over the same socket column, the rail 12.5 mm below, and the gussets 2.4 and 11.2 mm to either side.
 }
 
 

@@ -137,6 +137,14 @@ PyVista, python-fcl and trimesh.
   raise each. What to measure when parts arrive is one list in the fast-track README
   ([§3.10a](../README.md#310a-measure-on-arrival-364)).
 
+- **Checks after #364's integration** (2026-12-12, model hash `c0b997bfa4a2`, [`out/checks.md`](out/checks.md)): 0
+  clashes and 0 beam hits in all eight builds (S1 142 parts, S2 229, FT-0 438, FT-1 with the T3 bed 526, the Ø40 519,
+  the Ø25 521, the Thorlabs piston 520, FT-1V 548; 38-176 designed contacts). Gas and vacuum: 18, 22, 20, 20 and 17
+  routes in FT-0, FT-1 (T3, Ø40, Ø25) and FT-1V, none failing; 0 nuts, backups or hand-turned fittings blocked; 2-4
+  nuts a build stubby only; union 2's inside nut (FT-1, every bed) takes the 7/8 in. crowfoot. The fiber runs
+  1,869 mm (1,884 in FT-1V) with 3 bends at R 145: past the 100 mm unstressed minimum, under the 200 mm stressed one,
+  as before (it is laid slack).
+
 ## The enclosure, frame and gantry from their makers' files (#350, 2026-12-10)
 
 The box, the cube, the T-slot frame, the two interlocks and the fan are now drawn from their makers' STEP files
@@ -1139,7 +1147,9 @@ Green: added. Blue: moved. Red: removed (faint). Grey: unchanged. The part lists
   braces at the back (120 mm) and at the front (80 mm, short enough to clear the collimator), the structural FEA's
   frame. In FT-1V both cross-beams slide up 21.0 mm with the head.
 - **Optics:** the hurrySCAN hangs by its entrance face from a 12 mm flange plate (MK-09) bolted to both cross-beams
-  with angle brackets, stiffened against the head's pitch by a 60 x 12 mm top flange that lies on both beams and three
+  with angle brackets, stiffened against the head's pitch by an 83 x 12 mm top flange (60 until #364's resume: it
+  grew 23 mm so the ±15 V plug on POWER IN comes 30 mm straight off before the slot's bridge, and a notch now clears
+  MK-22b's 84 mm flange by 1.5 mm) that lies on both beams and three
   8 mm triangular gussets between it and the plate, under the head's footprint (at y = -100.6, -15 and 22, clear of
   the input turret at y -55 and, since #348, of the POWER IN plug). A 10 mm support plate (MK-09) lies against the head's far (+x) face, x 149.6 to 159.6,
   from the front cross-beam to the back one, with its own angle brackets on both beams; the head's far face has no

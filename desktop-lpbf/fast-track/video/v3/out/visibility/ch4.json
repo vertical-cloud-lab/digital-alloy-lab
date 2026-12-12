@@ -1,0 +1,1910 @@
+{
+ "summary": {
+  "steps": 69,
+  "ok": 24,
+  "active_min": 0.0,
+  "active_median": 0.855,
+  "feature_min": 0.0,
+  "camera_moves": 4,
+  "searches": 4,
+  "groups": 4,
+  "sections": 44,
+  "mate_sections": 4,
+  "ghosted_steps": 54,
+  "seconds": 278.6
+ },
+ "steps": [
+  {
+   "t0": 7.82,
+   "t1": 9.62,
+   "what": "swing open",
+   "how": "about its hinge, 21 deg",
+   "active": "Box door (the lid): window bore, camera port",
+   "n_parts": 21,
+   "mates": [],
+   "active_min": 0.764,
+   "active_median": 0.768,
+   "feature_min": null,
+   "alone_px": 1784,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Gantry uprights"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": {
+    "to": "az225 el25",
+    "score": 0.515,
+    "shot_score": 0.088,
+    "at": 6.62,
+    "seconds": 4.17
+   },
+   "ok": true
+  },
+  {
+   "t0": 9.82,
+   "t1": 10.38,
+   "what": "taking out",
+   "how": "given",
+   "active": "Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): a",
+   "n_parts": 1,
+   "mates": [
+    "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
+    "Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)"
+   ],
+   "active_min": 0.821,
+   "active_median": 0.867,
+   "feature_min": 0.2,
+   "alone_px": 104,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+    "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 10.12,
+   "t1": 11.08,
+   "what": "taking out",
+   "how": "given",
+   "active": "Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): b",
+   "n_parts": 1,
+   "mates": [
+    "Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the valve bracket (McMaster 7919A26)",
+    "Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)"
+   ],
+   "active_min": 0.856,
+   "active_median": 0.911,
+   "feature_min": 0.0,
+   "alone_px": 88,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 10.42,
+   "t1": 11.22,
+   "what": "take up",
+   "how": "along its route",
+   "active": "Lead pigtail, 4 heater + 2 TC wires",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 6,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "FT-0 lead terminal bracket (MK-17)",
+    "Lead terminal block, 6-way pluggable",
+    "T-slot base and support rails"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 11.28,
+   "t1": 12.08,
+   "what": "take up",
+   "how": "along its route",
+   "active": "Lead terminal block, 6-way pluggable",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 25,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "T-slot base and support rails"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 12.13,
+   "t1": 13.28,
+   "what": "taking out",
+   "how": "given",
+   "active": "FT-0 lead terminal bracket (MK-17)",
+   "n_parts": 1,
+   "mates": [
+    "Rod gland plate, 2 O-rings (MK-07)"
+   ],
+   "active_min": 0.947,
+   "active_median": 0.973,
+   "feature_min": 0.219,
+   "alone_px": 75,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing",
+    "T-slot base and support rails"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 13.33,
+   "t1": 14.57,
+   "what": "take up",
+   "how": "along its route",
+   "active": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.816,
+   "active_median": 0.85,
+   "feature_min": null,
+   "alone_px": 214,
+   "in_frame_min": 0.933,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Deck plate, 306 x 245 (MK-01)",
+    "Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)",
+    "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "FT-0 spreader bar, 48 mm, ground edge, parked (M4)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 13.43,
+   "t1": 14.67,
+   "what": "taking out",
+   "how": "given",
+   "active": "Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.524,
+   "active_median": 0.54,
+   "feature_min": null,
+   "alone_px": 1053,
+   "in_frame_min": 0.536,
+   "ghost": [
+    "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+    "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 13.73,
+   "t1": 14.55,
+   "what": "lifting out",
+   "how": "given",
+   "active": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+   "n_parts": 1,
+   "mates": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 14.72,
+   "t1": 15.96,
+   "what": "taking out",
+   "how": "given",
+   "active": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+   "n_parts": 17,
+   "mates": [],
+   "active_min": 0.175,
+   "active_median": 0.193,
+   "feature_min": null,
+   "alone_px": 2578,
+   "in_frame_min": 0.175,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 15.02,
+   "t1": 16.26,
+   "what": "taking out",
+   "how": "given",
+   "active": "FT-0 spreader bar, 48 mm, ground edge, parked (M4)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 58,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Gantry uprights"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 15.32,
+   "t1": 16.02,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+   "n_parts": 5,
+   "mates": [],
+   "active_min": 0.995,
+   "active_median": 0.998,
+   "feature_min": null,
+   "alone_px": 3434,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+    "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 16.31,
+   "t1": 17.01,
+   "what": "fade out",
+   "how": "fade",
+   "active": "FT-0 rod collar (MK-17)",
+   "n_parts": 1,
+   "mates": [
+    "Deck plate, 306 x 245 (MK-01)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 1.0,
+   "alone_px": 27,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Heater plate \u00d839.8 x 24 (MK-04)",
+    "Piston rod (MK-06)",
+    "Plate heaters, 2 x \u00d86 x 20, 50 W",
+    "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "Well block, \u00d840.00 bore (MK-03)",
+    "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+    "Well-block thermocouple, 1/16 in. type K (MON6)"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 16.41,
+   "t1": 17.11,
+   "what": "fade out",
+   "how": "fade",
+   "active": "LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 16.51,
+   "t1": 17.21,
+   "what": "fade out",
+   "how": "fade",
+   "active": "End clamp, rail D right",
+   "n_parts": 1,
+   "mates": [
+    "DC distribution"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 17.26,
+   "t1": 17.96,
+   "what": "fade out",
+   "how": "fade",
+   "active": "End clamp, rail C right",
+   "n_parts": 1,
+   "mates": [
+    "Field terminals, DN-T12-A"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": {
+    "to": "az90 el25",
+    "score": 0.828,
+    "shot_score": 0.379,
+    "at": 10.79,
+    "seconds": 15.27
+   },
+   "ok": false
+  },
+  {
+   "t0": 18.01,
+   "t1": 18.71,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Field terminals, DN-T12-A",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 18.11,
+   "t1": 18.81,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)",
+   "n_parts": 1,
+   "mates": [
+    "CN708 limit controller (K2, latching) (door) [case]"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 19.01,
+   "t1": 19.71,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Piston-stage bracket plate and riser (MK-15)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.909,
+   "active_median": 0.921,
+   "feature_min": null,
+   "alone_px": 1675,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)",
+    "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+    "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "Gantry uprights",
+    "IP68 cable glands M16, back wall (spare)",
+    "IP68 cable glands M20, back wall (well-block leads)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 19.76,
+   "t1": 20.46,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Zaber X-VSR20A-E01 piston stage",
+   "n_parts": 1,
+   "mates": [
+    "Piston-stage bracket plate and riser (MK-15)"
+   ],
+   "active_min": 0.964,
+   "active_median": 0.972,
+   "feature_min": 0.694,
+   "alone_px": 280,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Concealed hinges SCE-3918SS (2)",
+    "Concealed hinges' L-pins (2)",
+    "Concealed hinges' screws (4)",
+    "Deck plate, 306 x 245 (MK-01)",
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)",
+    "Process fiber",
+    "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 19.86,
+   "t1": 20.56,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Standoffs, M3 x 8 (MON10)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 10,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Gantry uprights",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+    "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)",
+    "Poured-in-place door gasket"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 20.61,
+   "t1": 21.31,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Front-end board: 0-10 V stage, buffers, ceiling clamp, watchdog, enable relay (MON10)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.992,
+   "active_median": 0.996,
+   "feature_min": null,
+   "alone_px": 121,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Gantry uprights",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+    "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)",
+    "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 20.71,
+   "t1": 21.41,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Recoater M8 cordset outside the box, to the X-VSR20A",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 75,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+    "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "T-slot base and support rails",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): handle",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): lid hinges",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 20.81,
+   "t1": 21.51,
+   "what": "fade in",
+   "how": "fade",
+   "active": "X-VSR20A platform",
+   "n_parts": 7,
+   "mates": [],
+   "active_min": 0.552,
+   "active_median": 0.553,
+   "feature_min": null,
+   "alone_px": 212,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Piston rod (MK-06)",
+    "Potted lead plug, vacuum epoxy (MK-06)",
+    "Rod gland plate, 2 O-rings (MK-07)"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 21.56,
+   "t1": 22.26,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+   "n_parts": 2,
+   "mates": [
+    "Zaber X-VSR20A-E01 piston stage"
+   ],
+   "active_min": 0.84,
+   "active_median": 0.86,
+   "feature_min": 0.216,
+   "alone_px": 25,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "IP68 cable glands M20, back wall (well-block leads)",
+    "T-slot base and support rails",
+    "Well-block heater and TC cable, back-wall gland to the cabinet (H2)"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [
+    "Zaber X-VSR20A-E01 piston stage"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 21.66,
+   "t1": 22.36,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+   "n_parts": 11,
+   "mates": [],
+   "active_min": 0.787,
+   "active_median": 0.79,
+   "feature_min": null,
+   "alone_px": 5350,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): coil housing",
+    "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): coil",
+    "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+    "Process fiber"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 21.76,
+   "t1": 22.46,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Stage shield (MK-12)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 333,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 22.51,
+   "t1": 23.21,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+   "n_parts": 16,
+   "mates": [
+    "Recoater M8 cordset outside the box, to the X-VSR20A"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.1,
+   "alone_px": 61,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 22.61,
+   "t1": 23.31,
+   "what": "fade in",
+   "how": "fade",
+   "active": "HRP-600-24 heater supply (24 V 27 A) [terminal blocks]",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.341,
+   "active_median": 0.347,
+   "feature_min": null,
+   "alone_px": 252,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "DIN rail D",
+    "End clamp, rail D left",
+    "K2 heater contactor (CN708 limit) [maker CAD]",
+    "Mains terminals, UT 4 [blocks]",
+    "Mains terminals, UT 4 [pe]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 22.71,
+   "t1": 23.41,
+   "what": "fade in",
+   "how": "fade",
+   "active": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+   "n_parts": 2,
+   "mates": [
+    "DC distribution"
+   ],
+   "active_min": 0.981,
+   "active_median": 0.982,
+   "feature_min": 0.833,
+   "alone_px": 312,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail D",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 23.46,
+   "t1": 24.16,
+   "what": "fade in",
+   "how": "fade",
+   "active": "End clamp, rail D right",
+   "n_parts": 1,
+   "mates": [
+    "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]"
+   ],
+   "active_min": 0.99,
+   "active_median": 0.99,
+   "feature_min": 0.625,
+   "alone_px": 98,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail D",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 24.21,
+   "t1": 24.91,
+   "what": "fade in",
+   "how": "fade",
+   "active": "End clamp, rail C right",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 102,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 24.96,
+   "t1": 25.66,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Field terminals, DN-T12-A",
+   "n_parts": 1,
+   "mates": [
+    "End clamp, rail C right"
+   ],
+   "active_min": 0.798,
+   "active_median": 0.798,
+   "feature_min": 0.222,
+   "alone_px": 438,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "Wiring duct, between rails B and C",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 25.06,
+   "t1": 25.76,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)",
+   "n_parts": 1,
+   "mates": [
+    "CN708 limit controller (K2, latching) (door) [case]"
+   ],
+   "active_min": 0.265,
+   "active_median": 0.266,
+   "feature_min": 0.0,
+   "alone_px": 2172,
+   "in_frame_min": 0.28,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "HDR-60-5, 5 V for the Pi node [maker CAD]",
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors]",
+    "Wiring duct, between rails A and B",
+    "Wiring duct, between rails B and C",
+    "Wiring duct, top",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 25.71,
+   "t1": 26.41,
+   "what": "fade in",
+   "how": "fade",
+   "active": "SSR zone 2: Crydom D1D20 on heat sink [sink]",
+   "n_parts": 4,
+   "mates": [
+    "SSR zone 1: Crydom D1D20 on heat sink [sink]"
+   ],
+   "active_min": 0.995,
+   "active_median": 0.996,
+   "feature_min": 0.667,
+   "alone_px": 426,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail B",
+    "DIN rail C",
+    "Wiring duct, between rails B and C",
+    "Field terminals, DN-T12-A"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 25.81,
+   "t1": 26.51,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Closed-loop box: Hammond 1590E (MON10)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.959,
+   "active_median": 0.961,
+   "feature_min": null,
+   "alone_px": 892,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+    "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)",
+    "Well-block heater and TC cable, back-wall gland to the cabinet (H2)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": {
+    "to": "az0 el25",
+    "score": 0.727,
+    "shot_score": 0.019,
+    "at": 26.06,
+    "seconds": 11.77
+   },
+   "ok": true
+  },
+  {
+   "t0": 26.56,
+   "t1": 27.26,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Closed-loop box shelf: 1.6 mm 5052, bent, on the PicoScope's corner pads (MON10)",
+   "n_parts": 1,
+   "mates": [
+    "Digitizer: PicoScope 4824A (MON8)"
+   ],
+   "active_min": 0.987,
+   "active_median": 0.987,
+   "feature_min": 0.233,
+   "alone_px": 598,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+    "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)",
+    "Well-block heater and TC cable, back-wall gland to the cabinet (H2)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Closed-loop box: Hammond 1590E (MON10)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 27.31,
+   "t1": 28.01,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.952,
+   "active_median": 0.962,
+   "feature_min": null,
+   "alone_px": 180,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet gland M16, stack",
+    "Cabinet gland M20, block",
+    "Cabinet gland M20, pm15",
+    "Cabinet gland M25, heater",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Closed-loop box: Hammond 1590E (MON10)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 27.41,
+   "t1": 28.23,
+   "what": "putting back",
+   "how": "given",
+   "active": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+   "n_parts": 1,
+   "mates": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "active_min": 0.119,
+   "active_median": 0.122,
+   "feature_min": 0.0,
+   "alone_px": 58,
+   "in_frame_min": 0.119,
+   "ghost": [
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 28.06,
+   "t1": 29.1,
+   "what": "adding",
+   "how": "given",
+   "active": "Red Pitaya STEMlab 125-14 Gen 2 (MON10)",
+   "n_parts": 1,
+   "mates": [
+    "Standoffs, M3 x 8 (MON10)"
+   ],
+   "active_min": 0.971,
+   "active_median": 0.986,
+   "feature_min": 0.688,
+   "alone_px": 173,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet gland M20, block",
+    "Cabinet gland M25, heater",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Closed-loop box: Hammond 1590E (MON10)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 28.66,
+   "t1": 29.9,
+   "what": "adding",
+   "how": "given",
+   "active": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+   "n_parts": 27,
+   "mates": [],
+   "active_min": 0.012,
+   "active_median": 0.016,
+   "feature_min": null,
+   "alone_px": 1563,
+   "in_frame_min": 0.268,
+   "ghost": [
+    "Bench top",
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)",
+    "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 28.36,
+   "t1": 29.95,
+   "what": "adding",
+   "how": "given",
+   "active": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+   "n_parts": 1,
+   "mates": [
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "active_min": 0.783,
+   "active_median": 0.891,
+   "feature_min": 0.0,
+   "alone_px": 23,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Exhaust collector (MK-11)",
+    "Fibreglass rope wiper",
+    "Heater plate \u00d839.8 x 24 (MK-04)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+    "Well-block thermocouple, 1/16 in. type K (MON6)",
+    "120 mm fan blowing on the enclosure: bracket",
+    "120 mm fan blowing on the enclosure: finger guard"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 28.96,
+   "t1": 30.03,
+   "what": "adding",
+   "how": "given",
+   "active": "Zaber PS14S-48V37 supply (C5) [body]",
+   "n_parts": 5,
+   "mates": [],
+   "active_min": 0.943,
+   "active_median": 0.95,
+   "feature_min": null,
+   "alone_px": 383,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts",
+    "Deck clamp cups on the front panel studs (2, our turned 6061)",
+    "Deck plate, 306 x 245 (MK-01)",
+    "Exhaust collector (MK-11)",
+    "Heater plate \u00d839.8 x 24 (MK-04)",
+    "Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+    "Stud nuts, 3/8-16 (2)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 29.26,
+   "t1": 30.67,
+   "what": "adding",
+   "how": "given",
+   "active": "120 mm fan blowing on the enclosure: bracket",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.847,
+   "active_median": 0.855,
+   "feature_min": null,
+   "alone_px": 511,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 31.02,
+   "t1": 31.79,
+   "what": "adding",
+   "how": "given",
+   "active": "SOLO SL4848-VR-D, zone 2 (block) (door)",
+   "n_parts": 1,
+   "mates": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "active_min": 0.774,
+   "active_median": 0.887,
+   "feature_min": 0.5,
+   "alone_px": 676,
+   "in_frame_min": 0.774,
+   "ghost": [
+    "CN708 limit controller (K2, latching) (door) [bezel]",
+    "CN708 limit controller (K2, latching) (door) [case]",
+    "CN708 limit controller (K2, latching) (door) [display]"
+   ],
+   "cut": [],
+   "through": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 30.72,
+   "t1": 32.18,
+   "what": "adding",
+   "how": "given",
+   "active": "120 mm fan blowing on the enclosure (E7) [maker CAD]",
+   "n_parts": 2,
+   "mates": [
+    "120 mm fan blowing on the enclosure: finger guard",
+    "120 mm fan blowing on the enclosure: bracket"
+   ],
+   "active_min": 0.782,
+   "active_median": 0.786,
+   "feature_min": 0.454,
+   "alone_px": 555,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [],
+   "through": [
+    "120 mm fan blowing on the enclosure: finger guard"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 31.32,
+   "t1": 32.34,
+   "what": "adding",
+   "how": "given",
+   "active": "Bracket-plate screws to the base rails, M6 (4)",
+   "n_parts": 1,
+   "mates": [
+    "Piston-stage bracket plate and riser (MK-15)"
+   ],
+   "active_min": 0.647,
+   "active_median": 0.674,
+   "feature_min": 0.362,
+   "alone_px": 17,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Deck plate, 306 x 245 (MK-01)",
+    "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+    "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4",
+    "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 31.62,
+   "t1": 32.49,
+   "what": "adding",
+   "how": "given",
+   "active": "Closed-loop box lid (MON10)",
+   "n_parts": 1,
+   "mates": [
+    "Closed-loop box: Hammond 1590E (MON10)"
+   ],
+   "active_min": 0.866,
+   "active_median": 0.896,
+   "feature_min": 0.5,
+   "alone_px": 1026,
+   "in_frame_min": 0.866,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+    "PicoScope USB 3.0 cable's plugs: L-com CA3A-90UB-1M, up-angle B in the scope, straight A in the tower's front 5 Gbps port (MON8b)",
+    "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 32.02,
+   "t1": 33.13,
+   "what": "adding",
+   "how": "given",
+   "active": "Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.333,
+   "active_median": 0.35,
+   "feature_min": null,
+   "alone_px": 39,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail B",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+    "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+    "Wiring duct, between rails B and C"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 31.92,
+   "t1": 33.92,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.585,
+   "active_median": 0.592,
+   "feature_min": null,
+   "alone_px": 883,
+   "in_frame_min": 0.822,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier]",
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Bench top",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "CN708 limit controller (K2, latching) (door) [bezel]",
+    "CN708 limit controller (K2, latching) (door) [case]",
+    "CN708 limit controller (K2, latching) (door) [display]"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 33.19,
+   "t1": 34.63,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.684,
+   "active_median": 0.7,
+   "feature_min": null,
+   "alone_px": 155,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "Cabinet gland M20, block",
+    "Cabinet gland M20, pm15",
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DC distribution",
+    "DIN rail D"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 34.67,
+   "t1": 35.47,
+   "what": "lay",
+   "how": "along its route",
+   "active": "X-VSR20A power plug and 48 V cable (PS14S-48V37)",
+   "n_parts": 1,
+   "mates": [
+    "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)"
+   ],
+   "active_min": 0.986,
+   "active_median": 0.993,
+   "feature_min": 0.212,
+   "alone_px": 72,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4",
+    "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
+    "Gantry uprights",
+    "OX-6 stand (made: 6061 angle on the bench)",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+    "T-slot base and support rails"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 35.52,
+   "t1": 36.32,
+   "what": "lay",
+   "how": "along its route",
+   "active": "X-VSR20A M8 cable: X-USBDC to the PC",
+   "n_parts": 1,
+   "mates": [
+    "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.269,
+   "alone_px": 65,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "Gantry uprights",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "T-slot base and support rails",
+    "X-VSR20A power plug and 48 V cable (PS14S-48V37)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": {
+    "to": "az45 el25",
+    "score": 0.838,
+    "shot_score": 0.0,
+    "at": 37.83,
+    "seconds": 6.97
+   },
+   "ok": false
+  },
+  {
+   "t0": 36.47,
+   "t1": 37.27,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Zaber PS14S-48V37 supply (C5) [DC boot and cable, AC cord's C13 plug]",
+   "n_parts": 1,
+   "mates": [
+    "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "Zaber AC cord, IEC C13 to NEMA 5-15P (C5)"
+   ],
+   "active_min": 0.981,
+   "active_median": 0.981,
+   "feature_min": 0.188,
+   "alone_px": 53,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Head cooling water in hose, \u00d86 PU (L7)",
+    "Head cooling water out hose, \u00d86 PU (L7)",
+    "Head purge air hose, \u00d86 PU (L7)",
+    "Zaber PS14S-48V37 supply (C5) [C14 inlet pins]",
+    "Zaber PS14S-48V37 supply (C5) [body]"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 36.57,
+   "t1": 37.37,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): b",
+   "n_parts": 1,
+   "mates": [
+    "Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",
+    "Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA 022 (McMaster 79215A713)"
+   ],
+   "active_min": 0.913,
+   "active_median": 0.957,
+   "feature_min": 0.235,
+   "alone_px": 23,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 36.37,
+   "t1": 37.56,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.677,
+   "active_median": 0.688,
+   "feature_min": null,
+   "alone_px": 587,
+   "in_frame_min": 0.691,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+    "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)",
+    "T-slot base and support rails",
+    "Closed-loop box lid (MON10)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Closed-loop box: Hammond 1590E (MON10)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 37.61,
+   "t1": 38.59,
+   "what": "adding",
+   "how": "given",
+   "active": "AE cable to the decoupler, RG58C/U (MON5)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 27,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "T-slot base and support rails",
+    "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 38.01,
+   "t1": 38.81,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+   "n_parts": 1,
+   "mates": [
+    "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+    "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck",
+    "Well block, \u00d840.00 bore (MK-03)",
+    "Well-block heaters, 4 x \u00d86 x 20, 50 W"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 66,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "HRP-600-24 heater supply (24 V 27 A) [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 37.91,
+   "t1": 39.08,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Fan cable, 2 x 0.5 mm2",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.975,
+   "active_median": 0.98,
+   "feature_min": null,
+   "alone_px": 126,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet gland M16, fan",
+    "Cabinet stand: tie bars",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 38.86,
+   "t1": 39.66,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+   "n_parts": 1,
+   "mates": [
+    "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+    "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.386,
+   "feature_min": 0.0,
+   "alone_px": 41,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Gantry uprights",
+    "HRP-600-24 heater supply (24 V 27 A) [maker CAD]",
+    "SSR zone 2: Crydom D1D20 on heat sink [cover]",
+    "SSR zone 2: Crydom D1D20 on heat sink [screws]",
+    "SSR zone 2: Crydom D1D20 on heat sink [sink]",
+    "SSR zone 2: Crydom D1D20 on heat sink [ssr]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 39.71,
+   "t1": 40.51,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+   "n_parts": 1,
+   "mates": [
+    "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+    "Recoater M8 cordset outside the box, to the X-VSR20A",
+    "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 28,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "Field terminals, DN-T12-A"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 39.81,
+   "t1": 40.94,
+   "what": "adding",
+   "how": "given",
+   "active": "Argon supply: pigtail 2, 24 in. stainless-braided PTFE (Harris 9103361)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.039,
+   "feature_min": null,
+   "alone_px": 29,
+   "in_frame_min": 0.154,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "HDR-150-15, the head's -15 V rail [hardware]",
+    "HDR-150-15, the head's -15 V rail [maker CAD]",
+    "HDR-60-5, 5 V for the Pi node [hardware]",
+    "HDR-60-5, 5 V for the Pi node [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 40.99,
+   "t1": 42.03,
+   "what": "adding",
+   "how": "given",
+   "active": "Argon supply: pigtail 1, 24 in. stainless-braided PTFE (Harris 9103361)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.493,
+   "active_median": 0.572,
+   "feature_min": null,
+   "alone_px": 76,
+   "in_frame_min": 0.5,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges]",
+    "Wiring duct, top",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 41.29,
+   "t1": 42.09,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): a",
+   "n_parts": 1,
+   "mates": [
+    "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+    "Argon supply: pigtail 2, 24 in. stainless-braided PTFE (Harris 9103361)"
+   ],
+   "active_min": 0.833,
+   "active_median": 0.839,
+   "feature_min": 0.175,
+   "alone_px": 42,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Gantry uprights"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 42.08,
+   "t1": 42.88,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a",
+   "n_parts": 1,
+   "mates": [
+    "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+    "Argon supply: pigtail 1, 24 in. stainless-braided PTFE (Harris 9103361)"
+   ],
+   "active_min": 0.816,
+   "active_median": 0.83,
+   "feature_min": 0.188,
+   "alone_px": 45,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Gantry uprights"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 42.18,
+   "t1": 42.98,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+   "n_parts": 1,
+   "mates": [
+    "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 42.28,
+   "t1": 43.08,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+   "n_parts": 1,
+   "mates": [
+    "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 42.38,
+   "t1": 43.18,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): a",
+   "n_parts": 1,
+   "mates": [
+    "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
+    "Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 43.38,
+   "t1": 45.18,
+   "what": "swing shut",
+   "how": "about its hinge, 21 deg",
+   "active": "Box door (the lid): window bore, camera port",
+   "n_parts": 21,
+   "mates": [],
+   "active_min": 0.822,
+   "active_median": 0.84,
+   "feature_min": null,
+   "alone_px": 3767,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Gantry uprights"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  }
+ ]
+}

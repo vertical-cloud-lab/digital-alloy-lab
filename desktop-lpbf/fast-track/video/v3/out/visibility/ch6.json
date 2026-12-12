@@ -1,0 +1,459 @@
+{
+ "summary": {
+  "steps": 18,
+  "ok": 1,
+  "active_min": 0.0,
+  "active_median": 0.0,
+  "feature_min": 0.0,
+  "camera_moves": 2,
+  "searches": 2,
+  "groups": 2,
+  "sections": 5,
+  "mate_sections": 1,
+  "ghosted_steps": 7,
+  "seconds": 49.6
+ },
+ "steps": [
+  {
+   "t0": 6.59,
+   "t1": 8.39,
+   "what": "swing open",
+   "how": "about its hinge, 21 deg",
+   "active": "Box door (the lid): window bore, camera port",
+   "n_parts": 21,
+   "mates": [],
+   "active_min": 0.032,
+   "active_median": 0.101,
+   "feature_min": null,
+   "alone_px": 544,
+   "in_frame_min": 0.032,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": {
+    "to": "az180 el25",
+    "score": 0.405,
+    "shot_score": 0.0,
+    "at": 5.39,
+    "seconds": 18.5
+   },
+   "ok": false
+  },
+  {
+   "t0": 6.59,
+   "t1": 8.39,
+   "what": "swing open",
+   "how": "about its hinge, 95 deg",
+   "active": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+   "n_parts": 8,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 8.59,
+   "t1": 9.16,
+   "what": "taking out",
+   "how": "given",
+   "active": "K2 heater contactor (CN708 limit) [maker CAD]",
+   "n_parts": 4,
+   "mates": [
+    "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+    "SSR zone 1: Crydom D1D20 on heat sink [ssr]"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 9.21,
+   "t1": 10.06,
+   "what": "taking out",
+   "how": "given",
+   "active": "HRP-600-24 heater supply (24 V 27 A) [terminal blocks]",
+   "n_parts": 1,
+   "mates": [
+    "HRP-600-24 heater supply (24 V 27 A) [maker CAD]"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 9.51,
+   "t1": 10.21,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+   "n_parts": 10,
+   "mates": [
+    "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+    "Recoater M8 cordset outside the box, to the X-VSR20A"
+   ],
+   "active_min": 0.605,
+   "active_median": 0.607,
+   "feature_min": 0.0,
+   "alone_px": 766,
+   "in_frame_min": 0.935,
+   "ghost": [
+    "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+    "Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+    "Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+    "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in."
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 10.1,
+   "t1": 10.8,
+   "what": "fade out",
+   "how": "fade",
+   "active": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+   "n_parts": 2,
+   "mates": [
+    "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
+    "End clamp, rail C left"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 11.0,
+   "t1": 11.7,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Doser tube: funnel and \u00d82.5 exit, \u00d810 metering section (2-start flight), cone, \u00d832 reservoir",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.559,
+   "active_median": 0.579,
+   "feature_min": null,
+   "alone_px": 3838,
+   "in_frame_min": 0.876,
+   "ghost": [
+    "Light port ring and window (MK-21, MON3)",
+    "Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR",
+    "Light port ring and window (MK-21, MON3): the window, \u00d825.4 x 3 fused silica",
+    "Raking light from -y, 30 deg: SM1T2 coupler (MON3)",
+    "Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 11.1,
+   "t1": 11.8,
+   "what": "fade in",
+   "how": "fade",
+   "active": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+   "n_parts": 2,
+   "mates": [
+    "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
+    "End clamp, rail C left"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.45,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Doser tube's 44T gear and fill cap",
+   "n_parts": 2,
+   "mates": [
+    "Doser tube: funnel and \u00d82.5 exit, \u00d810 metering section (2-start flight), cone, \u00d832 reservoir",
+    "Doser cradle, bearing hangers and the hanger under the load cell"
+   ],
+   "active_min": 0.972,
+   "active_median": 0.977,
+   "feature_min": 0.062,
+   "alone_px": 1444,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Light port ring and window (MK-21, MON3)",
+    "Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR",
+    "Light port ring and window (MK-21, MON3): the window, \u00d825.4 x 3 fused silica",
+    "Raking light from -y, 30 deg: SM1T2 coupler (MON3)"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [
+    "Doser cradle, bearing hangers and the hanger under the load cell",
+    "Doser tube: funnel and \u00d82.5 exit, \u00d810 metering section (2-start flight), cone, \u00d832 reservoir"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 12.6,
+   "t1": 13.17,
+   "what": "adding",
+   "how": "given",
+   "active": "K2 heater contactor (CN708 limit) [maker CAD]",
+   "n_parts": 3,
+   "mates": [
+    "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+    "SSR zone 1: Crydom D1D20 on heat sink [ssr]"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 12.5,
+   "t1": 13.2,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Carriage bracket and arm, cut down to a low arm for the cord (doser upgrade: MK-28d/e, #354)",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.998,
+   "active_median": 0.998,
+   "feature_min": null,
+   "alone_px": 2503,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+    "PEEK base plate under the exhaust collector, 2 mm (MK-27)",
+    "Stage shield (MK-12)",
+    "Doser NEMA 11 and 20T pinion"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 13.22,
+   "t1": 13.79,
+   "what": "putting back",
+   "how": "given",
+   "active": "K2 heater contactor (CN708 limit) [marker tag]",
+   "n_parts": 1,
+   "mates": [
+    "K2 heater contactor (CN708 limit) [aux block]"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 13.52,
+   "t1": 14.62,
+   "what": "adding",
+   "how": "given",
+   "active": "Doser load cell, 1 kg single point",
+   "n_parts": 1,
+   "mates": [
+    "Doser cradle, bearing hangers and the hanger under the load cell"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 14.67,
+   "t1": 15.76,
+   "what": "adding",
+   "how": "given",
+   "active": "Doser bridge's slide carriage",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 14.97,
+   "t1": 15.82,
+   "what": "adding",
+   "how": "given",
+   "active": "HRP-600-24 heater supply (24 V 27 A) [terminal blocks]",
+   "n_parts": 1,
+   "mates": [
+    "HRP-600-24 heater supply (24 V 27 A) [maker CAD]"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 365,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Gantry cross-beam, front (under the head plate's front end)",
+    "Gantry uprights",
+    "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)",
+    "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+    "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+    "hurrySCAN input plate (\u00d848.7 port, facing up)",
+    "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 15.81,
+   "t1": 16.61,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Doser bridge (planned upgrade, #354): post on the deck, cross-arm, 120 mm lead-screw y slide with its NEMA 11",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": {
+    "to": "az0 el25",
+    "score": 0.667,
+    "shot_score": 0.382,
+    "at": 23.89,
+    "seconds": 12.83
+   },
+   "ok": false
+  },
+  {
+   "t0": 16.81,
+   "t1": 18.61,
+   "what": "swing shut",
+   "how": "about its hinge, 21 deg",
+   "active": "Box door (the lid): window bore, camera port",
+   "n_parts": 21,
+   "mates": [],
+   "active_min": 0.081,
+   "active_median": 0.095,
+   "feature_min": null,
+   "alone_px": 6988,
+   "in_frame_min": 0.085,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Collimator adapter on the input plate's port (MK-22b)",
+    "Concealed hinges SCE-3918SS (2)",
+    "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)",
+    "Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)",
+    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 16.81,
+   "t1": 18.61,
+   "what": "swing shut",
+   "how": "about its hinge, 95 deg",
+   "active": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+   "n_parts": 8,
+   "mates": [],
+   "active_min": 0.233,
+   "active_median": 0.263,
+   "feature_min": null,
+   "alone_px": 960,
+   "in_frame_min": 0.25,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "+-15 V plug at the head (DB-9) [plug]",
+    "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+    "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DC distribution"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  }
+ ]
+}

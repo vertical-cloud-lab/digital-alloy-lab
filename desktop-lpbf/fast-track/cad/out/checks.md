@@ -12,109 +12,14 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
-| S1 | 143 | 6 | 16 | 0 | - |
-| S2 | 229 | 6 | 44 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 21.76, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
-| FT-0 | 442 | 6 | 97 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 533 | 6 | 129 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 555 | 5 | 153 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 528 | 6 | 127 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 526 | 6 | 123 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 528 | 6 | 124 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
-
-**S1 clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**S2 clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-0 clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-1 clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-1V clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 2063.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-1 (Thorlabs piston) clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-1 (bed d40) clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-1 (bed d25) clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
+| S1 | 142 | 0 | 38 | 0 | - |
+| S2 | 229 | 0 | 66 | 0 | Beam-tube lens collar, clamped on the lens 16.64, Beam tube centre section, split, long 20.91, Cover-slide holder, Ø92 opening 21.77, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
+| FT-0 | 438 | 0 | 121 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 526 | 0 | 148 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.58 |
+| FT-1V | 548 | 0 | 176 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.44, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 520 | 0 | 146 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.58 |
+| FT-1 (bed d40) | 519 | 0 | 145 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.44, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 521 | 0 | 144 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.44 |
 
 Designed contacts (FT-1):
 
@@ -127,11 +32,17 @@ Designed contacts (FT-1):
 | Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4) | Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2) | 1321.1 | screws threaded into the T-nuts |
 | Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10) | Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10) | 8370.3 | screws threaded into the T-nuts |
 | SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos) | LINOS F-Theta-Ronar f = 254 mm (datasheet drawing) | 5913.7 | lens nose screwed into the head (M85 x 1) |
-| hurrySCAN push-ins: water in and out, air | Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | 32.2 | plugs and tubes on the head's sockets and push-ins |
+| Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | XY2-100 plug at the head (DB-25) [plug] | 34703.1 | the plug on DIGITAL_IN, in the head's keep-out for it |
+| Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | XY2-100 plug at the head (DB-25) [jackscrews] | 1218.4 | the plug on DIGITAL_IN, in the head's keep-out for it |
+| Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | +-15 V plug at the head (DB-9) [plug] | 17875.3 | the plug on POWER IN, in the head's keep-out for it |
+| Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | +-15 V plug at the head (DB-9) [jackscrews] | 1094.6 | the plug on POWER IN, in the head's keep-out for it |
+| Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | Head cooling water in hose, Ø6 PU (L7) | 1131.0 | the hose on its push-in, in the head's keep-out for it |
+| Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | Head cooling water out hose, Ø6 PU (L7) | 1131.0 | the hose on its push-in, in the head's keep-out for it |
 | LINOS label | Beam-tube lens collar, clamped on the lens (MK-10) | 21.7 | #348: the lens's printed label is under the collar: note its serial before fitting MK-10 |
 | Scan-head flange plate (MK-09) | Head-plate top flange on both cross-beams (MK-09) | 38908.8 | top flange welded to the flange plate |
-| IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Fibre bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip) | 1608.5 | restrictor on the laser's rear connector strip |
+| IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip) | 1608.5 | restrictor on the laser's rear connector strip |
 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Keep-out: the laser's mating plugs and water hose ends | 7087.0 | plugs on the strip's sockets, hoses on the water fittings |
+| Fiber supports: M6 button heads (8) (L12) | Fiber supports: 13117 T-nuts (8) (L12) | 1271.2 | screws threaded into the T-nuts |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Poured-in-place door gasket | 4704.6 | the bead pressed on the collar's rolled edge, as Saginaw's STEP has it |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring | 15.4 | latch cam behind the rim's lip |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Concealed hinges SCE-3918SS (2) | 553.9 | hinge on the body |
@@ -147,13 +58,13 @@ Designed contacts (FT-1):
 | Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3) | Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices | 0.7 | leads leave the cartridges |
 | Heater plate 112 x 51 x 24 (MK-25) | Dowel pins Ø4 x 8, heater plate to substrate (2) | 3.0 | pins pressed in the heater plate |
 | Heater plate 112 x 51 x 24 (MK-25) | Substrate screws, M3 x 25 socket head from below (4) | 93.9 | screw heads in their counterbores |
-| Heater plate 112 x 51 x 24 (MK-25) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 2.8 | heaters in their holes |
-| Plate heaters, 4 x Ø6 x 20, 50 W (T3) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 60.0 | leads leave the cartridges |
+| Heater plate 112 x 51 x 24 (MK-25) | Plate heaters: leads (KT-CP0013: 2 each, Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), along the grooves and down the rod to the potted plug | 1.8 | heaters in their holes |
+| Plate heaters, 4 x Ø6 x 20, 50 W (T3) | Plate heaters: leads (KT-CP0013: 2 each, Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), along the grooves and down the rod to the potted plug | 9.4 | leads leave the cartridges |
 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) | Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c | 2.2 | 3/8 in. stub bonded in the collector's end port |
 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) | Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c | 2.2 | 3/8 in. stub bonded in the collector's end port |
-| Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland | Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices | 84.1 | leads from the heaters |
-| Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland | IP68 cable glands M20, back wall (well-block leads) | 134.2 | leads through the gland |
-| Piston rod (MK-06) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 14.7 | leads down the rod's bore |
+| Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland | Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices | 63.3 | leads from the heaters |
+| Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland | IP68 cable glands M20, back wall (well-block leads) | 137.2 | leads through the gland |
+| Potted lead plug, vacuum epoxy (MK-06) | Plate heaters: leads (KT-CP0013: 2 each, Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), along the grooves and down the rod to the potted plug | 5.1 | leads into the potted plug |
 | Zaber X-LSM150B-E03 recoater stage | X-LSM carriage | 25.7 | the stage's own carriage |
 | Zaber X-LSM150B-E03 recoater stage | Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED | 681.5 | knob and connectors in the controller housing |
 | X-LSM carriage | Bracket screws to the carriage, 4 x M3 x 6 (MK-28) | 20.0 | M3 in the carriage's taps (hole positions: mp_checks) |
@@ -206,33 +117,48 @@ Designed contacts (FT-1):
 | Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland | IP68 cable glands M20, back wall (well-block leads) | 8.7 | leads through the gland |
 | Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED | Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101) | 267.2 | plug on the stage's connector |
 | Zaber X-VSR20A knob, M8 receptacles, terminal block, LED | X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset | 324.0 | plug on the stage's 'next' receptacle |
-| SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel] | SOLO SL4848-VR-D, zone 1 (plate) (door) [display] | 320.0 | one bought part's own bodies (#352) |
-| SOLO SL4848-VR-D, zone 1 (plate) (door) [case] | SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals] | 494.7 | one bought part's own bodies (#352) |
-| SOLO SL4848-VR-D, zone 2 (block) (door) [bezel] | SOLO SL4848-VR-D, zone 2 (block) (door) [display] | 320.0 | one bought part's own bodies (#352) |
-| SOLO SL4848-VR-D, zone 2 (block) (door) [case] | SOLO SL4848-VR-D, zone 2 (block) (door) [terminals] | 494.7 | one bought part's own bodies (#352) |
+| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] | SOLO SL4848-VR-D, zone 1 (plate) (door) | 1.4 | in its door cutout, its brackets on the door's inner face |
+| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] | SOLO SL4848-VR-D, zone 2 (block) (door) | 1.4 | in its door cutout, its brackets on the door's inner face |
+| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel] | HRP-600-24 heater supply (24 V 27 A) [maker CAD] | 30.3 | screwed to the back panel by its side M4 holes |
 | CN708 limit controller (K2, latching) (door) [bezel] | CN708 limit controller (K2, latching) (door) [display] | 428.8 | one bought part's own bodies (#352) |
 | CN708 limit controller (K2, latching) (door) [case] | CN708 limit controller (K2, latching) (door) [terminals] | 197.9 | one bought part's own bodies (#352) |
+| DIN rail A | End clamp, rail A left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | Q1 main breaker, 2-pole 20 A | 4.6 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD] | 2.3 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD] | 2.3 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD] | 2.3 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | HDR-150-15, the head's +15 V rail [maker CAD] | 73.9 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | HDR-150-15, the head's -15 V rail [maker CAD] | 73.9 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | HDR-60-5, 5 V for the Pi node [maker CAD] | 74.6 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | End clamp, rail A right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail B | End clamp, rail B left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail B | End clamp, rail B right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail C | End clamp, rail C left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
 | DIN rail C | K1 heater contactor (E-stop, HEAT_EN) [maker CAD] | 4.4 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
 | DIN rail C | K2 heater contactor (CN708 limit) [maker CAD] | 4.4 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [screws] | 30.2 | one bought part's own bodies (#352) |
-| SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [label] | 636.9 | one bought part's own bodies (#352) |
-| SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [led] | 33.7 | one bought part's own bodies (#352) |
+| DIN rail C | Field terminals, DN-T12-A | 48.0 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail C | End clamp, rail C right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | End clamp, rail D left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | Mains terminals, UT 4 [blocks] | 8.0 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | DC distribution | 16.0 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD] | 77.9 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | End clamp, rail D right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| SDR-240-24, 24 V control supply [bracket] | SDR-240-24, 24 V control supply [maker CAD] | 0.6 | one bought part's own bodies (#352) |
+| HDR-150-15, the head's +15 V rail [maker CAD] | HDR-150-15, the head's +15 V rail [hardware] | 26.9 | one bought part's own bodies (#352) |
+| HDR-150-15, the head's -15 V rail [maker CAD] | HDR-150-15, the head's -15 V rail [hardware] | 26.9 | one bought part's own bodies (#352) |
 | Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings] | Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [screws] | 821.3 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails] | 259.5 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 2.2 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 9.0 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | 106.7 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 134 posts] | 21.7 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | 55.8 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards] | 25.5 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 headers, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, SSQ-120-03-T-D under the MCC 134 tails] | 209.9 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 headers, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 2.2 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, SSQ-120-03-T-D under the MCC 134 tails] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 5.1 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors] | 94.8 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors] | 36.4 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards] | 25.5 | one bought part's own bodies (#352) |
 | K1 heater contactor (E-stop, HEAT_EN) [aux block] | K1 heater contactor (E-stop, HEAT_EN) [aux block screws] | 143.0 | one bought part's own bodies (#352) |
 | K2 heater contactor (CN708 limit) [aux block] | K2 heater contactor (CN708 limit) [aux block screws] | 143.0 | one bought part's own bodies (#352) |
 | SSR zone 1: Crydom D1D20 on heat sink [cover] | SSR zone 1: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
 | SSR zone 2: Crydom D1D20 on heat sink [cover] | SSR zone 2: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
-| DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [screws] | 40.4 | one bought part's own bodies (#352) |
-| DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [led] | 3.5 | one bought part's own bodies (#352) |
-| HRP-600-24 heater supply (24 V 27 A) [case] | HRP-600-24 heater supply (24 V 27 A) [terminals, fan] | 1178.1 | one bought part's own bodies (#352) |
-| HRP-600-24 heater supply (24 V 27 A) [terminals, fan] | HRP-600-24 heater supply (24 V 27 A) [screws] | 570.2 | one bought part's own bodies (#352) |
+| DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [hardware] | 8.0 | one bought part's own bodies (#352) |
+| HRP-600-24 heater supply (24 V 27 A) [terminal blocks] | HRP-600-24 heater supply (24 V 27 A) [maker CAD] | 6.6 | one bought part's own bodies (#352) |
 | Safety relay box: interlock station, IDEC FB3W-413Z [cover] | Safety relay box: interlock station, IDEC FB3W-413Z [screws] | 51.0 | one bought part's own bodies (#352) |
 | RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks] | RESET push button (blue), IDEC HW1B-M1F10-S [adapter] | 6254.9 | one bought part's own bodies (#352) |
 | RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks] | RESET push button (blue), IDEC HW1B-M1F10-S [screws] | 79.3 | one bought part's own bodies (#352) |
@@ -241,8 +167,6 @@ Designed contacts (FT-1):
 | Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws] | Key switch, 2 position, IDEC HW1K-2PB11 [blocks] | 158.5 | one bought part's own bodies (#352) |
 | Key switch, 2 position, IDEC HW1K-2PB11 [adapter] | Key switch, 2 position, IDEC HW1K-2PB11 [blocks] | 12509.7 | one bought part's own bodies (#352) |
 | E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [housing] | E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [screws] | 95.0 | one bought part's own bodies (#352) |
-| 120 mm fan blowing on the enclosure (E7) [frame] | 120 mm fan blowing on the enclosure (E7) [rotor] | 1.3 | one bought part's own bodies (#352) |
-| 120 mm fan blowing on the enclosure (E7) [frame] | 120 mm fan blowing on the enclosure (E7) [leads] | 28.8 | one bought part's own bodies (#352) |
 | XY2-100 plug at the RTC4 (DB-25) [plug] | XY2-100 plug at the RTC4 (DB-25) [jackscrews] | 1216.5 | one bought part's own bodies (#352) |
 | XY2-100 plug at the head (DB-25) [plug] | XY2-100 plug at the head (DB-25) [jackscrews] | 1216.5 | one bought part's own bodies (#352) |
 | +-15 V plug at the head (DB-9) [plug] | +-15 V plug at the head (DB-9) [jackscrews] | 1094.5 | one bought part's own bodies (#352) |
@@ -250,7 +174,7 @@ Designed contacts (FT-1):
 | Laser control plug at the laser (DB-25, socket position est.) [plug] | Laser control plug at the laser (DB-25, socket position est.) [jackscrews] | 1216.5 | one bought part's own bodies (#352) |
 | Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug] | Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews] | 1094.5 | one bought part's own bodies (#352) |
 
-**Apertures round the scanned beam** (lens axis at (0, -30); envelope = chief rays from the mirrors, est. 392.9 mm above the bed, to the field, plus the beam's own half-width; the field is the T3 plate's three blanks (104 x 45 mm at (0, 8.5)) in the box states and the Ø40 in the cube and for the Ø40 swapped into FT-1; the last column takes the worst of the CAD's pivot and the process worker's 296-439 mm):
+**Apertures round the scanned beam** (lens axis at (0, -30); envelope = chief rays from the mirrors, est. 394.3 mm above the bed, to the field, plus the beam's own half-width; the field is the T3 plate's three blanks (104 x 45 mm at (0, 8.5)) in the box states and the Ø40 in the cube and for the Ø40 swapped into FT-1; the last column takes the worst of the CAD's pivot and the process worker's 296-439 mm):
 
 | state | element | height_above_bed_mm | opening_r_mm | need_r_mm | margin_mm | margin_over_pivot_range_mm |
 |---|---|---|---|---|---|---|
@@ -367,7 +291,7 @@ Designed contacts (FT-1):
 | FT-1V | 1884.1 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3115.9 | 1154.4 |
 
 
-The spare fiber is drawn as a keep-out coil (R 150) hung on the riser behind the laser. Nothing holds the riser or the high run yet: see `vendor/laser-optics/out/keepouts.md` for the room they take behind the bench.
+The fiber's supports are drawn (#363 integration, parts.csv L12; `lo_parts.fiber_supports`): an 80/20 30-3030 mast on the bench top right of the laser, a boom along the high run and a drop beside the riser, with cushioned loop clamps on the riser (3) and the run (2). The spare is wound slack on a reel on the mast (inside R 162). See `vendor/laser-optics/out/keepouts.md` for the room behind the bench.
 
 ## 2. Recoater and piston travel
 
@@ -658,11 +582,11 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 
 | State | Routes | Failing | Fitting ends | Nuts | Combination | Stubby only | Crowfoot | Blocked | Backups blocked | Bench, blocked in place | By hand blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| FT-0 | 18 | 0 | 30 | 46 | 44 | 2 | 0 | 0 | 0 of 11 | 4 of 18 | 0 of 0 |
-| FT-1 | 22 | 0 | 33 | 50 | 48 | 1 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
+| FT-0 | 18 | 0 | 30 | 46 | 43 | 3 | 0 | 0 | 0 of 11 | 4 of 18 | 0 of 0 |
+| FT-1 | 22 | 0 | 33 | 50 | 47 | 2 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
 | FT-1V | 17 | 0 | 26 | 41 | 37 | 4 | 0 | 0 | 0 of 9 | 3 of 19 | 0 of 11 |
-| FT-1 (bed d40) | 20 | 0 | 30 | 51 | 49 | 1 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
-| FT-1 (bed d25) | 20 | 0 | 30 | 51 | 49 | 1 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
+| FT-1 (bed d40) | 20 | 0 | 30 | 51 | 48 | 2 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
+| FT-1 (bed d25) | 20 | 0 | 30 | 51 | 48 | 2 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
 
 **FT-0: nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
@@ -670,6 +594,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---|---|---|---|---|---|---|---|
 | Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 150.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) | - |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 110.0 | Gantry uprights, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) | - |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails | - |
 
 **FT-0: made up before the cables are routed past them** (status with the cables left out):
@@ -687,6 +612,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---|---|---|---|---|---|---|---|
 | Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 50.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) | - |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 110.0 | Gantry uprights, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) | - |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | crowfoot | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights | 7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg |
 
 **FT-1: made up before the cables are routed past them** (status with the cables left out):
@@ -694,7 +620,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | part | hex | role | status | combination_free_deg |
 |---|---|---|---|---|
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 65.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 65.0 |
 
@@ -704,7 +630,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---|---|---|---|---|---|---|---|
 | FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 150.0 | Deck plate for the cube, 245 x 245 (MK-01), Cube bottom plate P108171, bored for the rod gland (MK-14) | - |
 | FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 90.0 | Ideal Vacuum 12 in. Cube frame P107540, Cube O-rings P108428 (6, Viton) | - |
-| FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 70.0 | Gantry uprights, Gantry braces: a diagonal per side, two knee braces at the back | - |
+| FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 45.0 | Gantry uprights, Gantry braces: a diagonal per side, two knee braces at the back | - |
 | Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 205.0 | Cube back plate P108171 (KF-25 bulkhead ports), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier] | - |
 
 **FT-1V: made up before the cables are routed past them** (status with the cables left out):
@@ -722,6 +648,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---|---|---|---|---|---|---|---|
 | Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 150.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) | - |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 110.0 | Gantry uprights, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) | - |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | crowfoot | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights | 7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg |
 
 **FT-1 (bed d40): made up before the cables are routed past them** (status with the cables left out):
@@ -729,7 +656,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | part | hex | role | status | combination_free_deg |
 |---|---|---|---|---|
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 65.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 65.0 |
 
@@ -739,6 +666,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---|---|---|---|---|---|---|---|
 | Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 150.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) | - |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 110.0 | Gantry uprights, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) | - |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | crowfoot | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights | 7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg |
 
 **FT-1 (bed d25): made up before the cables are routed past them** (status with the cables left out):
@@ -746,7 +674,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | part | hex | role | status | combination_free_deg |
 |---|---|---|---|---|
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 65.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 65.0 |
 
