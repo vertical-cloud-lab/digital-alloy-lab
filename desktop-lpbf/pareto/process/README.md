@@ -163,7 +163,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
    - **The stalled beam under the safety gate (1.8, LAS-13) depends on the optics too.** A longer lens or a smaller
-     beam converges more slowly, so a beam stalled by a fault is more intense 0.3 m past its focus. Against the
+     beam makes a narrower cone, which spreads more slowly past its focus, so a beam stalled by a fault is more
+     intense 0.3 m on. Against the
      safety run's LSI hardwall panels (rated 4,000 W/cm² for 100 s at 0.3 m), at 300 W: f = 254.4 gives
      2,200 W/cm², f = 330 3,700 (passes by 7 %), and **f = 420 (6,000) and the 2.5 mm collimator (8,800) fail**. A
      5 mm beam passes up to f ≈ 343 mm. With a thick-metal beam catch, the gate's baseline and every chamber option,
