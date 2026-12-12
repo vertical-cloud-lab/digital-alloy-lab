@@ -6,8 +6,8 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (07:50 UTC):** `gate.py` 1.4 with its stable API, the rule list and tests; `options.csv` v2 with 75 safety
-options, 58 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the gate; and the 300 W
+**Status (07:50 UTC):** `gate.py` 1.4 with its stable API, the rule list and tests; `options.csv` v2 with 77 safety
+options, 62 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the gate; and the 300 W
 hazard numbers for the box and for bought enclosures (`nhz.py`); what assembling changes, the approval path in weeks,
 and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
 Marshal; it is a design gate, not an approval.
@@ -32,10 +32,11 @@ Marshal; it is a design gate, not an approval.
 - **§319.3.12 limits industrial AM to occupancies "associated with manufacturing operation".** CB 154 is a
   university lab. This applies to every LPBF, bought or assembled, so it doesn't move a design off the front, but it
   is the first question for the Fire Marshal.
-- **FT-1's safety items with the fixes cost an expected $16,364 (range $11,002–33,948, tax and shipping in).** The
-  parts are $8,064 ($7,402–8,948) and all arrive within 14 days of ordering (17 at worst). The longest is the NoIR camera
-  window, which is made to order. The rest is the field evaluation (an estimated $2,500–20,000), a new circuit and the
-  exhaust run, all estimates ([`out/bundles.json`](out/bundles.json)). As drawn, without the fixes, it is $8,290.
+- **FT-1's safety items with the fixes cost an expected $16,438 (range $11,136–33,971, tax and shipping in).** The
+  parts are $8,138 ($7,536–8,971) and all arrive within 14 days of ordering (17 at worst). The longest is the NoIR camera
+  window, which is made to order; Kentek's ACR-A5151G has the same rating at 1070 nm, is in stock, and costs $61
+  against $203. The rest is the field evaluation (an estimated $2,500–20,000), a new circuit and the exhaust run, all
+  estimates ([`out/bundles.json`](out/bundles.json)). As drawn, without the fixes, it is $8,364.
 - **Approvals, not parts, set the time to first print.** With a 4-week build, the gate's estimate is 9 weeks to first
   print for the assembled machine (6.5 if the field evaluation is booked during procurement), against 5 for a machine
   listed to UL 2011 and certified Class 1 by its maker. Every one of these numbers is an estimate (see "What
@@ -291,6 +292,8 @@ lead text is in the CSV's notes.
 | SAF-BIMETAL | beam_watch | FT-1 | Stray-beam backstop: 4 bimetal NC 75 °C switches on the beam tube and window ring, in the safety chain | Digi-Key: Sensata-Airpax 67L075 x 4 | $40 ($35–$43) | 5 (3–9) | pass | [quote, 2026-12-11](https://www.digikey.com/en/products/detail/sensata-airpax/67L075/1631974) |
 | SAF-BEAMCATCH | beam_catch | fix | Beam-catch strip: 1/4 in. 6061 over the box floor and the argon feed tube in front of the deck (y -77.5 to the wall), plus one more 67L075 on it, if the CAD's full-field beam-hit check finds them reachable | McMaster / Speedy Metals: 6061 plate 1/4 x 3 x 12 in. + 67L075 | $58 ($27–$117) | 4 (2–7) | pass | estimate |
 | SAF-WIN-CAM | camera_window | fix | Camera-port window, OD 7+ at 850-1100 nm, rated 300 W/cm² for 100 s at 1070 nm, 12 x 12 in. acrylic cut to the port, behind a baffle so it sees no direct or specular beam | NoIR LaserShields: YAGW125-1 (12 x 12 in., 0.125 in.) | $203 ($198–$213) | 14 (10–17) | pass | [quote, 2026-12-12](https://www.noirinsight.com/yagw125) |
+| SAF-WIN-KENTEK | camera_window | alt | Camera-port window, OD 7 at 1064 and 1070 nm, rated 3,000 kW/m² (300 W/cm²) for 100 s at 1070 nm (EN 60825-4 T2), 6 x 6 in. acrylic, 3.2 mm, cut to the port, behind the baffle | Kentek: ACR-A5151G (6 x 6 in.) | $61 ($56–$71) | 10 (9–11) | pass | [quote, 2026-12-12](https://www.kenteklaserstore.com/acr-a5151g-laser-safety-window) |
+| SAF-WIN-LS11 | camera_window | alt | Camera-port window, OD > 7 at 1064 and 1070 nm, EN 207 D LB6 at 790-1080 nm (a 5 s test, not 100 s), 100 x 200 mm polymer, 3 mm, behind the baffle | Edmund Optics: LS11 #29-377 | $153 ($148–$163) | 8 (7–10) | pass | [quote, 2026-12-12](https://www.edmundoptics.com/p/laser-safety-window-ls11-ml1-100-x-200mm/53138/) |
 | SAF-WIN-LSI438 | camera_window | alt | Laser window, OD 7+ at 1060-1100 nm, 12 x 12 in. acrylic (no power rating: diffuse views only) | Laser Safety Industries: 100-438-001 | $236 ($231–$246) | 8 (5–10) | pass | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-window-acrylic-438-diode-ir-fiber) |
 | SAF-WIN-KG5 | camera_window | alt | KG-5 laser glass, OD 6+ at 1000-1086 nm, 6.5 x 6.5 in., 3.2 mm | Phillips Safety: POL-KG5-0-165X165 | $664 ($654–$679) | 14 (7–28) | pass | [quote, 2026-12-12](https://phillips-safety.com/shop/laser/laser-safety-windows/glass-laser-window/kg-5-laser-glass-window/) |
 | SAF-WIN-FILM | camera_window | alt | 1064 nm window film, 0.5 m x 1 m (water-adhered onto polycarbonate) | OptoSigma: YLC-1Plus(0.5M) | $865 ($855–$880) | 18 (14–21) | **fail** | [quote, 2026-12-12](https://www.optosigma.com/us_en/laser-shield-window-film-266-355nm-808nm-12um.html) |
@@ -340,14 +343,14 @@ lead text is in the CSV's notes.
 | SAF-VAC-DYNA-120V | vacuum | alt | Electric (120 V) immersion vacuum for combustible metal dust | A&M Industrial: Dynabrade 61495 | $14,156 ($14,106–$14,206) | 12 (12–12) | pass | [quote, 2026-12-12](https://www.am-ind.com/product/6050911) |
 | SAF-ENCLOSURE-AIR | room | **have** | The ~1,300 ft³ containment enclosure's dehumidifier air, 337-391 CFM through MERV 13 (15-18.5 ACH) | (in CB 154): (R4939) | $0 ($0–$0) | 0 (0–0) | n/a | datasheet |
 | SAF-CLASSD | class_d | FT-1 | Class D extinguisher, sodium chloride, 30 lb | McMaster: 6435T23 | $1,019 ($989–$1,049) | 3 (1–5) | pass | [quote, 2026-12-11](https://www.mcmaster.com/6435T23/) |
-| SAF-SAND | class_d | FT-1 | Covered steel pail of dry sand by the machine | local: steel pail + sand | $86 ($64–$107) | 2 (1–4) | pass | estimate |
+| SAF-SAND | class_d | FT-1 | Covered steel pail of dry sand by the machine | Uline + Lowe's: Uline S-20030GR pail x 3 (minimum order) + S-21135 lever-lock lid x 3 + 2 x 50 lb dried play sand | $117 ($107–$132) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.uline.com/Product/Detail/S-20030GR/Pails/Steel-Pail-5-Gallon-Open-Top-Unlined-Gray) |
 | SAF-CLASSD-ULINE | class_d | alt | Class D extinguisher, sodium chloride, 30 lb | Uline: S-25948 | $1,290 ($1,260–$1,330) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.uline.com/Product/Detail/S-25948/Fire-Protection/Class-D-Fire-Extinguisher-30-lb) |
 | SAF-CLASSD-B570 | class_d | alt | Amerex B570 Class D extinguisher, 30 lb (Super D, NaCl) | Safety Emporium: 09590 (Amerex B570) | $1,679 ($1,278–$1,679) | 5 (3–26) | pass | [quote, 2026-12-12](https://www.safetyemporium.com/09590) |
 | SAF-CLASSD-PAIL | class_d | alt | Ansul Super D Class D agent, 50 lb pail, applied with a scoop | Safety Emporium: 09530 | $584 ($584–$584) | 8 (5–14) | pass | [quote, 2026-12-12](https://safetyemporium.com/09530) |
 | SAF-BOND | bonding | FT-1 | Bonding and grounding: three 10 ft coiled bonding wires with clamps, a bus bar and a continuity tester | Global Industrial + (tester): Justrite 08496 x 3 + 1-ohm continuity tester | $362 ($303–$484) | 12 (12–12) | pass | [quote, 2026-12-12](https://www.globalindustrial.com/p/10-coiled-flexible-antistatic-wire-hand-clamp-with-1-4-terminal) |
-| SAF-BAGOUT | bonding | FT-1 | Filter-change bag-out kit: grounded transfer can, bags, sand | local: (kit) | $242 ($161–$322) | 4 (1–7) | pass | estimate |
+| SAF-BAGOUT | bonding | FT-1 | Filter-change bag-out kit: conductive bags, butyl gloves, a non-sparking scoop; the transfer can is a SAF-SAND pail | (several): (kit) | $242 ($161–$322) | 4 (1–7) | pass | estimate |
 | SAF-RESP | ppe | FT-1 | Full-facepiece respirator (medium) with a pair of P100 filters | Global Industrial: 3M 6800 + 3M 2091 | $315 ($305–$320) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.globalindustrial.com/p/3m-reusable-respirator-full-facepiece-medium) |
-| SAF-FR | ppe | FT-1 | Flame-resistant coveralls and heat-resistant gloves | local: (Nomex class) | $215 ($161–$269) | 5 (2–7) | pass | estimate |
+| SAF-FR | ppe | FT-1 | Flame-resistant coveralls and heat-resistant gloves, for two operators | Uline: S-25126 FR coveralls (NFPA 2112) x 2 + Showa 8814 Charguard gloves (500 F) x 2 pairs | $258 ($253–$268) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.uline.com/Product/Detail/S-25126-L/Work-Wear/Flame-Resistant-Coveralls-Large) |
 | SAF-FIELD-EVAL | approval | fix | Field evaluation of the assembled machine by an approved agency (IFC 2024 §319.3.2), requested after assembly | (an NRTL's field-evaluation service): (service) | $6,000 ($2,500–$20,000) | 28 (14–84) | pass | estimate |
 | SAF-CIRCUIT-NEW | approval | fix | A new 120 V 20 A branch circuit in CB 154 by Facilities (revision to R4939), for the non-laser loads | BYU Physical Facilities: (work order) | $1,500 ($800–$3,000) | 28 (14–56) | pass | estimate |
 | SAF-FIELD-EVAL-PREBOOKED | approval | alt | The same field evaluation, with documents sent and the visit booked during procurement for the week after assembly | (an NRTL's field-evaluation service): (service) | $6,000 ($2,500–$20,000) | 11 (4–42) | pass | estimate |
@@ -358,21 +361,23 @@ lead text is in the CSV's notes.
 **Cheapest and fastest passing sets** ([`out/bundles.json`](out/bundles.json)). These swap gate-passing alternatives
 into FT-1's safety items.
 
-- **Cheapest:** $15,219 expected, against $16,364. The swaps:
+- **Cheapest:** $15,151 expected, against $16,438. The swaps:
+  - Kentek's ACR-A5151G camera window for the NoIR one (same OD and 100 s rating; in stock);
   - IDEM INCH switches for the D4NS;
   - a Dold relay for the G9SE;
   - Newport glasses;
   - an SST O₂ board on the exhaust;
   - the atomizer's cylinder racks, if a place is free;
   - the field evaluation booked during procurement.
-- **Fastest:** also uses the LSI 438 window, which ships in 1–3 days, and PureAire's trace analyzer, which is in stock.
-  With the window the part with the longest lead is no longer made to order, but the Facilities work still sets the
-  longest lead.
+- **Fastest:** $20,198 expected. It uses Edmund's LS11 window (two in stock) and PureAire's trace analyzer, which is in
+  stock. With those, no part is made to order, but the Facilities work still sets the longest lead.
 
 Changing the relay or the switches changes FT-1's wiring drawings, so the controls run should agree first.
 
 **Sites that blocked the reads or showed no price.** These were not bypassed. Several would need an account
-(McMaster's prices, Airgas, Swagelok) or a quote request, which this run doesn't make.
+(McMaster's prices, Airgas, Swagelok) or a quote request, which this run doesn't make. McMaster also stopped the
+lab-Pi browser at its first page ("Access has been restricted"), so its parts keep PR 266's prices, and eBay
+returned 403.
 
 <!-- BEGIN blocked -->
 | Category | Vendor | Part | Why no price |
@@ -449,6 +454,13 @@ Changing the relay or the switches changes FT-1's wiring drawings, so the contro
 | Combustible metal dust vacuum | Fisher Scientific | 19-200-108 | blocked: timeout (no data in 30 s) |
 | HEPA exhaust filtration | McMaster-Carr | 5169K72 + 9179K14 | WebFetch (price hidden) |
 | Grounding/bonding | McMaster-Carr | 6955K5 (also 6955K6, 6955K541, 7610K21, 6997K55, 7223K15) | WebFetch (price hidden) |
+| fire suppression | McMaster-Carr | 6435T23 | blocked: bot check - McMaster served 'Access has been restricted. We apologize for the int |
+| dust control | McMaster-Carr | 5572N116 | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| dust control | McMaster-Carr | 5169K72 | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| dust control | McMaster-Carr | 9179K14 | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| inert gas venting | McMaster-Carr | (search) | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| enclosure material | McMaster-Carr | (search) | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| gas monitoring | eBay | 327057111430 | blocked: HTTP 403 eBay error page 'SORRY / Something went wrong on our end / Please go bac |
 <!-- END blocked -->
 
 ## Numbers at 300 W, for the box and a bought enclosure

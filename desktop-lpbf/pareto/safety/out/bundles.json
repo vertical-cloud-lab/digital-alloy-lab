@@ -2,9 +2,9 @@
  "note": "sums of options.csv rows (tax and shipping included); lead_days_max is the longest single item; other_area rows (beam dumps) are excluded",
  "as_drawn": {
   "cost_usd": [
-   7170.62,
-   8289.99,
-   10292.2
+   7304.47,
+   8363.63,
+   10315.63
   ],
   "lead_days_max": [
    14,
@@ -38,9 +38,9 @@
  },
  "baseline_with_fixes": {
   "cost_usd": [
-   11002.23,
-   16364.09,
-   33947.65
+   11136.08,
+   16437.73,
+   33971.08
   ],
   "lead_days_max": [
    14,
@@ -80,9 +80,9 @@
  },
  "parts_only_with_fixes": {
   "cost_usd": [
-   7402.23,
-   8064.09,
-   8947.65
+   7536.08,
+   8137.73,
+   8971.08
   ],
   "lead_days_max": [
    12,
@@ -119,9 +119,9 @@
  },
  "cheapest_passing": {
   "cost_usd": [
-   9932.17,
-   15219.4,
-   32757.96
+   9924.18,
+   15151.2,
+   32639.55
   ],
   "lead_days_max": [
    14,
@@ -137,7 +137,7 @@
    "SAF-SW-INCH",
    "SAF-RELAY-DOLD",
    "SAF-BEAMCATCH",
-   "SAF-WIN-CAM",
+   "SAF-WIN-KENTEK",
    "SAF-EYEWEAR-NYG3",
    "SAF-SIGNS",
    "SAF-O2-ROOM",
@@ -161,6 +161,7 @@
   "swaps": {
    "SAF-SW-D4NS": "SAF-SW-INCH",
    "SAF-RELAY-G9SE": "SAF-RELAY-DOLD",
+   "SAF-WIN-CAM": "SAF-WIN-KENTEK",
    "SAF-EYEWEAR": "SAF-EYEWEAR-NYG3",
    "SAF-O2-PCT-EXH": "SAF-O2-PCT-SST",
    "SAF-AR-STAND": "SAF-CYL-RACKS",
@@ -170,9 +171,9 @@
  },
  "fastest_passing": {
   "cost_usd": [
-   14911.28,
-   20208.51,
-   37610.03
+   14961.32,
+   20198.34,
+   37549.65
   ],
   "lead_days_max": [
    14,
@@ -188,7 +189,7 @@
    "SAF-SW-INCH",
    "SAF-RELAY-DOLD",
    "SAF-BEAMCATCH",
-   "SAF-WIN-LSI438",
+   "SAF-WIN-LS11",
    "SAF-EYEWEAR-NYG3",
    "SAF-SIGNS",
    "SAF-O2-ROOM",
@@ -212,7 +213,7 @@
   "swaps": {
    "SAF-SW-D4NS": "SAF-SW-INCH",
    "SAF-RELAY-G9SE": "SAF-RELAY-DOLD",
-   "SAF-WIN-CAM": "SAF-WIN-LSI438",
+   "SAF-WIN-CAM": "SAF-WIN-LS11",
    "SAF-EYEWEAR": "SAF-EYEWEAR-NYG3",
    "SAF-O2-TRACE": "SAF-O2-TRACE-PUREAIRE",
    "SAF-O2-PCT-EXH": "SAF-O2-PCT-SST",

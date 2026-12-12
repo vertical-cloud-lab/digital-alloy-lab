@@ -81,7 +81,9 @@ def blocked_table() -> str:
     """Read rows with no usable price: the site blocked the read, hid the price, or sells by quote."""
     import csv
     out = ["| Category | Vendor | Part | Why no price |", "|---|---|---|---|"]
-    for name in ("laser", "interlock", "gas_powder"):
+    for name in ("laser", "interlock", "gas_powder", "misc", "rig"):
+        if not (HERE / "reads" / f"{name}.csv").exists():
+            continue
         for r in csv.DictReader(open(HERE / "reads" / f"{name}.csv", newline="")):
             if r["unit_price_usd"].strip():
                 continue

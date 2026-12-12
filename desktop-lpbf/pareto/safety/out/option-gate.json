@@ -223,6 +223,50 @@
    "pass": true,
    "failed": []
   },
+  "SAF-WIN-KENTEK": {
+   "changes": {
+    "enclosure": {
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 7.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse",
+       "rated_w_cm2": 300,
+       "rated_s": 100
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-WIN-LS11": {
+   "changes": {
+    "enclosure": {
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 7.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
   "SAF-WIN-LSI438": {
    "changes": {
     "enclosure": {

@@ -42,7 +42,8 @@ sys.modules["safety_gate_local"] = gate        # dataclasses need the module reg
 _spec.loader.exec_module(gate)
 BASE = gate.baseline()
 
-READS = {n: list(csv.DictReader(open(HERE / "reads" / f"{n}.csv", newline=""))) for n in ("laser", "interlock", "gas_powder")}
+READS = {n: list(csv.DictReader(open(HERE / "reads" / f"{n}.csv", newline="")))
+         for n in ("laser", "interlock", "gas_powder", "misc", "rig") if (HERE / "reads" / f"{n}.csv").exists()}
 
 
 def R(file: str, part: str, vendor: str | None = None) -> dict:
@@ -123,7 +124,7 @@ def devices(part: str, kind: str) -> dict:
                                        {"part": part, "kind": kind, "channels": 2, "on": "beam tube"}]}}
 
 
-L, I, G = "laser", "interlock", "gas_powder"
+L, I, G, X, K = "laser", "interlock", "gas_powder", "misc", "rig"
 
 # ================================================================== LASER: interlock chain =========================
 opt(id="SAF-SW-D4NS", group="interlock_switch", role="baseline",
@@ -215,6 +216,22 @@ opt(id="SAF-WIN-CAM", group="camera_window", role="fix",
                  "6,818 W/cm² at 0.17 m, so the baffle is what keeps it Class 1",
     metrics={"od_1070": "7+", "rated_w_cm2_100s": 300, "vlt_pct": 50},
     notes="made to order, 7-10 days to ship; best-documented window found")
+opt(id="SAF-WIN-KENTEK", group="camera_window", role="alt",
+    desc="Camera-port window, OD 7 at 1064 and 1070 nm, rated 3,000 kW/m² (300 W/cm²) for 100 s at 1070 nm "
+         "(EN 60825-4 T2), 6 x 6 in. acrylic, 3.2 mm, cut to the port, behind the baffle",
+    vendor="Kentek", parts="ACR-A5151G (6 x 6 in.)", read=R(K, "ACR-A5151G (6 x 6 in)"), ship=(10, 15, 25), byu_hours=1,
+    gate=cam(od_1070=7.0, sees="diffuse", rated_w_cm2=300, rated_s=100),
+    safety_notes="LAS-03: the same OD and 100 s rating as the NoIR window, so it also needs the baffle",
+    metrics={"od_1070": "7", "rated_w_cm2_100s": 300, "vlt_pct": 50},
+    notes="read through the lab Pi; Edmund's LS24 (#75-521, 12 x 12 in., $179) has the same specs line for line")
+opt(id="SAF-WIN-LS11", group="camera_window", role="alt",
+    desc="Camera-port window, OD > 7 at 1064 and 1070 nm, EN 207 D LB6 at 790-1080 nm (a 5 s test, not 100 s), "
+         "100 x 200 mm polymer, 3 mm, behind the baffle",
+    vendor="Edmund Optics", parts="LS11 #29-377", read=R(K, "29-377"), ship=(10, 15, 25), byu_hours=1,
+    gate=cam(od_1070=7.0, sees="diffuse"),
+    safety_notes="LAS-03 for a baffled, diffuse-only port (its 5 s rating doesn't count toward the gate's 100 s test)",
+    metrics={"od_1070": ">7", "en207": "D LB6 790-1080 nm", "vlt_pct": 45},
+    notes="read through the lab Pi; '2 In Stock'")
 opt(id="SAF-WIN-LSI438", group="camera_window", role="alt",
     desc="Laser window, OD 7+ at 1060-1100 nm, 12 x 12 in. acrylic (no power rating: diffuse views only)",
     vendor="Laser Safety Industries", parts="100-438-001", read=R(L, "100-438-001"), ship=(10, 15, 25), byu_hours=1,
@@ -242,7 +259,8 @@ opt(id="SAF-ENC-LSI-HARDWALL", group="laser_enclosure", role="alt",
     safety_notes="LAS-01/02/13: 2,190 W/cm² at 0.3 m is under the sheets' 4,000 W/cm² (tested with a 1 mm beam; the 6 mm "
                  "spot at 0.3 m is harsher per W/cm², so ask LSI to confirm for 300 W); Class 1 by design, measured",
     metrics={"panel_rated_w_cm2_100s": 4000, "min_wall_distance_m": 0.3},
-    notes="sheet price $325 each from the page's 24x36 option; frame and hinges estimated $450-1,050")
+    notes="sheet price $325 each from the page's 24x36 option; frame and hinges estimated $450-1,050; Kentek's "
+          "ACR-A5151G 12 x 12 in. ($173, in stock) has the NoIR window's rating and could replace it")
 opt(id="SAF-ENC-CLASS1-BOUGHT", group="laser_enclosure", role="alt",
     desc="A Class 1 enclosure certified by its maker for >= 300 W (e.g. Lasermet Laser Castle Lite or Active Lucas table-top)",
     vendor="Lasermet (quote only)", parts="(quote)", price=(4500, 12000, 30000), ship=(300, 800, 1500), lead=(28, 56, 84),
@@ -477,23 +495,31 @@ opt(id="SAF-CLASSD-B570", group="class_d", role="alt", desc="Amerex B570 Class D
 opt(id="SAF-CLASSD-PAIL", group="class_d", role="alt", desc="Ansul Super D Class D agent, 50 lb pail, applied with a scoop",
     vendor="Safety Emporium", parts="09530", read=R(G, "09530"), ship=(20, 20, 20), lead=(5, 8, 14), byu_hours=0.5,
     safety_pass="yes", safety_notes="POW-06 supplement: names powdered aluminum; beside the extinguisher, not instead of it")
-opt(id="SAF-SAND", group="class_d", role="baseline", desc="Covered steel pail of dry sand by the machine", vendor="local",
-    parts="steel pail + sand", price=(60, 80, 100), lead=(1, 2, 4), byu_hours=0.5, gate={}, safety_notes="POW-06",
-    status="estimate", notes="PR 266 SP21")
+opt(id="SAF-SAND", group="class_d", role="baseline", desc="Covered steel pail of dry sand by the machine", vendor="Uline + Lowe's",
+    parts="Uline S-20030GR pail x 3 (minimum order) + S-21135 lever-lock lid x 3 + 2 x 50 lb dried play sand",
+    read=[R(X, "S-20030GR"), R(X, "S-21135"), R(X, "Quikrete")], price=(3 * 15 + 3 * 11 + 2 * 5.98,) * 3,
+    ship=(10, 20, 35), byu_hours=0.5, gate={}, safety_notes="POW-06",
+    notes="PR 266 SP21; the other two pails serve the bag-out kit (SAF-BAGOUT); shipping estimated")
 opt(id="SAF-BOND", group="bonding", role="baseline",
     desc="Bonding and grounding: three 10 ft coiled bonding wires with clamps, a bus bar and a continuity tester",
     vendor="Global Industrial + (tester)", parts="Justrite 08496 x 3 + 1-ohm continuity tester", read=R(G, "08496"),
     price=(3 * 57.56 + 100, 3 * 57.56 + 150, 3 * 57.56 + 250), ship=(10, 15, 30), byu_hours=3, gate={}, safety_notes="POW-04",
     notes="tester and bus bar estimated (PR 266 SP26)")
-opt(id="SAF-BAGOUT", group="bonding", role="baseline", desc="Filter-change bag-out kit: grounded transfer can, bags, sand",
-    vendor="local", parts="(kit)", price=(150, 225, 300), lead=(1, 4, 7), byu_hours=1, gate={}, safety_notes="POW-08",
-    status="estimate", notes="PR 266 SP27")
+opt(id="SAF-BAGOUT", group="bonding", role="baseline",
+    desc="Filter-change bag-out kit: conductive bags, butyl gloves, a non-sparking scoop; the transfer can is a SAF-SAND pail",
+    vendor="(several)", parts="(kit)", price=(150, 225, 300), lead=(1, 4, 7), byu_hours=1, gate={}, safety_notes="POW-08",
+    status="estimate",
+    notes="PR 266 SP27. Search snippets (unverified; Zoro returned 403 and Airgas hides prices): 4 mil black conductive "
+          "bags $47-100 per 100, Showa 874 butyl gloves $37-49 a pair, an Ampco aluminum scoop $159")
 opt(id="SAF-RESP", group="ppe", role="baseline", desc="Full-facepiece respirator (medium) with a pair of P100 filters",
     vendor="Global Industrial", parts="3M 6800 + 3M 2091", read=[R(G, "7000002030"), R(G, "7000051991")], ship=(0, 10, 15),
     byu_hours=1, gate={}, safety_notes="POW-09 (with fit testing in BYU's respirator program)")
-opt(id="SAF-FR", group="ppe", role="baseline", desc="Flame-resistant coveralls and heat-resistant gloves", vendor="local",
-    parts="(Nomex class)", price=(150, 200, 250), lead=(2, 5, 7), gate={}, safety_notes="POW-08 change-outs",
-    status="estimate", notes="PR 266 SP29")
+opt(id="SAF-FR", group="ppe", role="baseline", desc="Flame-resistant coveralls and heat-resistant gloves, for two operators",
+    vendor="Uline", parts="S-25126 FR coveralls (NFPA 2112) x 2 + Showa 8814 Charguard gloves (500 F) x 2 pairs",
+    read=[R(X, "S-25126-L"), R(X, "S-13387L")], price=(2 * 95 + 2 * 18,) * 3, ship=(10, 15, 25), gate={},
+    safety_notes="POW-08 change-outs",
+    notes="PR 266 SP29 asks for Nomex-class; this is FR cotton meeting NFPA 2112, which is the flash-fire standard either "
+          "way; shipping estimated")
 
 # ================================================================== approvals and services ========================
 opt(id="SAF-FIELD-EVAL", group="approval", role="fix",
@@ -602,7 +628,7 @@ def main():
     # passing row, or the fastest, per slot; the rest of the bundle is unchanged.
     swaps = {"SAF-SW-D4NS": ["SAF-SW-INCH", "SAF-SW-RFID", "SAF-SW-LOCK"],
              "SAF-RELAY-G9SE": ["SAF-RELAY-DOLD", "SAF-RELAY-SCR21", "SAF-CTRL-SC10"],
-             "SAF-WIN-CAM": ["SAF-WIN-LSI438", "SAF-WIN-KG5", "SAF-WIN-FILM"],
+             "SAF-WIN-CAM": ["SAF-WIN-KENTEK", "SAF-WIN-LS11", "SAF-WIN-LSI438", "SAF-WIN-KG5", "SAF-WIN-FILM"],
              "SAF-EYEWEAR": ["SAF-EYEWEAR-NYG3", "SAF-EYEWEAR-MSE", "SAF-EYEWEAR-IPG", "SAF-EYEWEAR-OD5"],
              "SAF-O2-ROOM": ["SAF-O2-ROOM-OX12", "SAF-O2-ROOM-ZR"],
              "SAF-O2-TRACE": ["SAF-O2-TRACE-PUREAIRE", "SAF-O2-TRACE-GPR"],
