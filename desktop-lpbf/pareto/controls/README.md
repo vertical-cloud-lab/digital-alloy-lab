@@ -152,7 +152,7 @@ gives is labeled an estimate.
      It now checks against the lower of the rating and the top of the measured calibration. So once a used unit
      is measured at, say, 285 W at 100 %, a 297 W program is refused instead of quietly running at 285 W.
      **Measure the output at 100 % on arrival** and put it in `config.Laser.calibration`.
-   - **117 ftctl tests pass**, 19 of them new.
+   - **118 ftctl tests pass**, 20 of them new.
 
    What each other option needs ([`CTL-SW-*`](options.csv),
    [`ftctl/lasers.py`](../../fast-track/control/ftctl/lasers.py); all hours are estimates):
@@ -290,13 +290,16 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   too: $0 with borrowed circuits or plan C's receptacle change, or a new circuit ([`EL-CIRC-*`](options.csv)).
 - **The laser runs near its limit.** The process run's fastest AlSi10Mg set needs 297 W, 99 % of the
   YLR-300-AC (item 7). The laser's own circuit (12.8 A with the PC and monitor) doesn't change with the set.
-- **The chamber run's glovebox** (CH-12) adds three D4NS door switches to the G9SE chain. The interlock check still
-  holds with ten devices: the model ANDs each channel's series contacts
-  ([`interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py) `step`), so the relay sees the same
-  channel pairs whatever the count. What it can't show is fault masking: switches wired in series into one relay
-  input can hide each other's faults. [ISO/TR 24119](https://www.iso.org/standard/63160.html) limits
-  the diagnostic coverage such a chain may claim, and its table wasn't read here. The SC10-2roe gives each door its
-  own input ([`CTL-SAFE-SC10`](options.csv)), so the safety run should decide which to use if the glovebox is chosen.
+- **The chamber run's glovebox** (CH-12) adds three tongue switches to the series chain: the viewing window's steel
+  cover and the two glove-port caps. Checked with ten devices (20 contacts;
+  [`interlock_run.py`](interlock_run.py) → [`interlock-bought.txt`](out/interlock-bought.txt)): the G9SE-201 and the
+  LG5925 each pass all **67,108,864** transitions with the YLR's two loops. All 22 single faults are safe and are
+  caught when the faulty device opens alone. But if both caps always come off together, a stuck contact in either
+  is never caught. That is the series-chain fault masking that
+  [ISO/TR 24119](https://www.iso.org/standard/63160.html) limits (its table wasn't read here), and the reason FT-1
+  has one lid switch, not two. So take the caps off one at a time, and add the cover and both caps to the daily
+  proof test (`commission.chain_proof_test`'s device list). The SC10-2roe gives each switch its own input
+  ([`CTL-SAFE-SC10`](options.csv)); the safety run should decide which to use if the glovebox is chosen.
 - **The safety run's fixes** that the optimizer adds to every design change little here. The OX-6's horn/strobe
   (SAF-O2-STROBE) is a few watts at 24 V on the OX-6's relay. The beam-catch strip's extra switch (SAF-BEAMCATCH) is
   one more contact in the series chain, which the interlock check already covers. Wiring both is about 1 h (estimate).
@@ -342,7 +345,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   model of the bought chain. It covers 7 devices × 2 channels, the relay's monitoring and latch, and the laser's
   loops. From every reachable state (4), it tries every combination of the 14 contacts (2^14) with every combination
   of RESET, START, EMON and LASERON (16). It also injects every single fault: each contact stuck closed and each
-  relay output welded.
+  relay output welded. The glovebox run repeats this with 10 devices (2^20 contact states, 67,108,864 transitions)
+  and also records which faults stay hidden when devices that open together in use (the lid's two switches, the two
+  caps) are opened together.
 - **Driver** ([`ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py),
   [`test_ylr_ac.py`](../../fast-track/control/tests/test_ylr_ac.py)). The interfaces come from IPG's YLR data sheet
   (rev 2/26) and the YLR-series command set already in `ftctl/hw/ipg.py`. The TCP port is the one two MIT-licensed

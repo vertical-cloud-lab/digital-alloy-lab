@@ -14,6 +14,7 @@
   {
    "relay": "G9SE-201",
    "laser": "2 loops",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -28,6 +29,7 @@
   {
    "relay": "G9SE-201",
    "laser": "1 loop + K5",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -44,6 +46,7 @@
   {
    "relay": "G9SE-201",
    "laser": "1 loop",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -61,6 +64,7 @@
   {
    "relay": "PNOZ s4",
    "laser": "2 loops",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -75,6 +79,7 @@
   {
    "relay": "PNOZ s4",
    "laser": "1 loop + K5",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -91,6 +96,7 @@
   {
    "relay": "PNOZ s4",
    "laser": "1 loop",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -108,6 +114,7 @@
   {
    "relay": "LG5924",
    "laser": "2 loops",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -122,6 +129,7 @@
   {
    "relay": "LG5924",
    "laser": "1 loop + K5",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -138,6 +146,7 @@
   {
    "relay": "LG5924",
    "laser": "1 loop",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -155,6 +164,7 @@
   {
    "relay": "LG5925",
    "laser": "2 loops",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -169,6 +179,7 @@
   {
    "relay": "LG5925",
    "laser": "1 loop + K5",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -185,6 +196,7 @@
   {
    "relay": "LG5925",
    "laser": "1 loop",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -202,6 +214,7 @@
   {
    "relay": "SC10-2roe",
    "laser": "2 loops",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -216,6 +229,7 @@
   {
    "relay": "SC10-2roe",
    "laser": "1 loop + K5",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -232,6 +246,7 @@
   {
    "relay": "SC10-2roe",
    "laser": "1 loop",
+   "devices": 7,
    "states": 4,
    "transitions": 1048576,
    "emission_reachable": true,
@@ -249,6 +264,7 @@
   {
    "relay": "no cross-monitoring",
    "laser": "2 loops",
+   "devices": 7,
    "states": 3,
    "transitions": 786432,
    "emission_reachable": true,
@@ -278,6 +294,7 @@
   {
    "relay": "no cross-monitoring",
    "laser": "1 loop + K5",
+   "devices": 7,
    "states": 3,
    "transitions": 786432,
    "emission_reachable": true,
@@ -308,6 +325,7 @@
   {
    "relay": "no cross-monitoring",
    "laser": "1 loop",
+   "devices": 7,
    "states": 3,
    "transitions": 786432,
    "emission_reachable": true,
@@ -335,6 +353,60 @@
    ],
    "passes": false,
    "verdict": "FAIL"
+  }
+ ],
+ "glovebox_devices": [
+  "estop",
+  "lid_a",
+  "lid_b",
+  "beam_tube",
+  "key",
+  "ts_tube",
+  "ts_window",
+  "window_cover",
+  "glove_cap_1",
+  "glove_cap_2"
+ ],
+ "glovebox": [
+  {
+   "relay": "G9SE-201",
+   "laser": "2 loops",
+   "devices": 10,
+   "states": 4,
+   "transitions": 67108864,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 22,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected_alone": [],
+   "masked_when_both_caps_open_together": [
+    "stuck_closed:glove_cap_1:ch1",
+    "stuck_closed:glove_cap_1:ch2",
+    "stuck_closed:glove_cap_2:ch1",
+    "stuck_closed:glove_cap_2:ch2"
+   ],
+   "passes": true
+  },
+  {
+   "relay": "LG5925",
+   "laser": "2 loops",
+   "devices": 10,
+   "states": 4,
+   "transitions": 67108864,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 22,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected_alone": [],
+   "masked_when_both_caps_open_together": [
+    "stuck_closed:glove_cap_1:ch1",
+    "stuck_closed:glove_cap_1:ch2",
+    "stuck_closed:glove_cap_2:ch1",
+    "stuck_closed:glove_cap_2:ch2"
+   ],
+   "passes": true
   }
  ]
 }

@@ -28,3 +28,13 @@ def test_a_relay_without_cross_monitoring_hides_stuck_contacts():
     sf = ib.single_faults("no cross-monitoring", "2 loops")
     assert all(x["unsafe_demands"] == 0 for x in sf)                    # still stops on each demand...
     assert not any(x["detected_when_operated_alone"] for x in sf if x["fault"].startswith("stuck_closed"))
+
+
+def test_glovebox_switches_keep_every_single_fault_safe_but_caps_opened_together_mask_each_other():
+    """The chamber run's glovebox adds a window cover and two glove-port caps to the series chain (10 devices)."""
+    sf = ib.single_faults("G9SE-201", "2 loops", devices=ib.GLOVEBOX_DEVICES,
+                          cycles={"cap_cycle": ("glove_cap_1", "glove_cap_2")})
+    assert len(sf) == 22 and all(x["unsafe_demands"] == 0 for x in sf)
+    assert all(x["detected_when_operated_alone"] for x in sf)
+    caps = [x for x in sf if "glove_cap" in x["fault"]]
+    assert len(caps) == 4 and not any(x["detected_by_cap_cycle"] for x in caps)   # caps off together: masked

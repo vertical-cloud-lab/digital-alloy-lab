@@ -42,6 +42,10 @@ RELAYS = {
                       source="assumed as the G9SE; confirm in Banner's configuration"),
     "no cross-monitoring": dict(latch=False, part="counter-example", source="-"),
 }
+# The chamber run's glovebox (CH-12, claude/pareto-chamber-20261212): three more tongue switches in the same series
+# chain, on the viewing window's steel cover and the two glove-port caps. 10 devices x 2 channels = 20 contacts.
+GLOVEBOX_DEVICES = DEVICES + ["window_cover", "glove_cap_1", "glove_cap_2"]
+
 LASERS = {
     "2 loops": dict(channels=2, k5=False, part="IPG YLR (YLR-300-AC assumed the same)"),
     "1 loop + K5": dict(channels=1, k5=True, part="one-loop laser, K5 on output 2 with feedback"),
@@ -95,8 +99,10 @@ def step(st: St, contacts: Dict[Tuple[str, int], bool], reset: bool, start: bool
     return new, bool(ps and gate_ok and emon and laseron)
 
 
-def reachability(relay: str, laser: str) -> dict:
+def reachability(relay: str, laser: str, devices=None) -> dict:
     R, L = RELAYS[relay], LASERS[laser]
+    contacts_list = [(d, ch) for d in (devices or DEVICES) for ch in (1, 2)]
+    n_c = len(contacts_list)
     seen = {St().key()}
     frontier = [St()]
     transitions = violations = out_without_reset = 0
@@ -104,9 +110,9 @@ def reachability(relay: str, laser: str) -> dict:
     while frontier:
         nxt = []
         for st in frontier:
-            for bits in range(1 << N_C):
-                contacts = {c: bool(bits >> i & 1) for i, c in enumerate(CONTACTS)}
-                all_closed = bits == (1 << N_C) - 1
+            for bits in range(1 << n_c):
+                contacts = {c: bool(bits >> i & 1) for i, c in enumerate(contacts_list)}
+                all_closed = bits == (1 << n_c) - 1
                 for reset, start, emon, laseron in itertools.product((False, True), repeat=4):
                     new, em = step(st, contacts, reset, start, emon, laseron, R, L)
                     transitions += 1
@@ -120,8 +126,9 @@ def reachability(relay: str, laser: str) -> dict:
                         seen.add(new.key())
                         nxt.append(new)
         frontier = nxt
-    return dict(relay=relay, laser=laser, states=len(seen), transitions=transitions, emission_reachable=emitted,
-                emission_with_a_contact_open=violations, outputs_closed_without_reset=out_without_reset)
+    return dict(relay=relay, laser=laser, devices=len(contacts_list) // 2, states=len(seen), transitions=transitions,
+                emission_reachable=emitted, emission_with_a_contact_open=violations,
+                outputs_closed_without_reset=out_without_reset)
 
 
 def _armed(R, L, contacts_list, welded, k5w):
@@ -132,9 +139,10 @@ def _armed(R, L, contacts_list, welded, k5w):
     return st
 
 
-def single_faults(relay: str, laser: str, devices=None) -> List[dict]:
+def single_faults(relay: str, laser: str, devices=None, cycles=None) -> List[dict]:
     """Each contact stuck closed, each relay output welded, K5 welded: does every demand stop the beam, and is the
-    fault found when the device is operated alone (otherwise it can accumulate)?"""
+    fault found when the device is operated alone (otherwise it can accumulate)? `cycles` names groups of devices
+    that open together in normal use (default: the lid's two switches); each gets a detected_by_<name> field."""
     R, L = RELAYS[relay], LASERS[laser]
     devices = devices or DEVICES
     contacts_list = [(d, ch) for d in devices for ch in (1, 2)]
@@ -143,6 +151,7 @@ def single_faults(relay: str, laser: str, devices=None) -> List[dict]:
         faults.append(("k5_welded", None))
     subsets = [x for r in range(1, len(devices) + 1) for x in itertools.combinations(devices, r)]
     lid_cycle = tuple(d for d in LID_CYCLE if d in devices)
+    cyc = {name: tuple(d for d in devices if d in group) for name, group in (cycles or {}).items()}
     rows = []
     for kind, where in faults:
         welded = (where == 0, where == 1) if kind == "welded" else (False, False)
@@ -168,9 +177,12 @@ def single_faults(relay: str, laser: str, devices=None) -> List[dict]:
             name, alone = f"welded:relay output {where + 1}", bool(masked)
         else:
             name, alone = "welded:K5", bool(masked)
-        rows.append(dict(fault=name, unsafe_demands=len(unsafe), demands=len(subsets),
-                         detected_when_operated_alone=not alone, detected_by_lid_cycle=lid_cycle not in masked,
-                         masked_by_n=len(masked)))
+        row = dict(fault=name, unsafe_demands=len(unsafe), demands=len(subsets),
+                   detected_when_operated_alone=not alone, detected_by_lid_cycle=lid_cycle not in masked,
+                   masked_by_n=len(masked))
+        for cname, group in cyc.items():
+            row[f"detected_by_{cname}"] = group not in masked
+        rows.append(row)
     return rows
 
 
