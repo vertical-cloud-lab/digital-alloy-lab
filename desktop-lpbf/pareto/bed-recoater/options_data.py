@@ -261,7 +261,7 @@ def components(R, xq, osh, PLATES):
     put("BR-D-HOP40-FIX", "delivery", "Moving hopper MK-08 re-cut by the same sheet shop with the T3 hopper's 1.5 mm slit and "
         "1.0 mm lips; the vibrator pulsed with the stage parked beside the plate, then the stroke (the Ø40 hopper's fix)", "SendCutSend", "MK-08a, MK-08b (re-cut)",
         1, taxed(17.51 + 16.32, 1, (0, 15)), (3, 4, 7), 1.2,
-        {"dose": "see the DEM (sim/dem/out/hopper_d40_*slit0.0015*.json)"}, "simulation",
+        {"dem": "sim/dem/out/hopper_d40_12V_slit0.0015_*.json (parked pulse; pulse, brake, then the stroke)"}, "simulation",
         notes="Same flat pattern with the slit narrowed and the lips bent down: SendCutSend's quote is per part, not per "
               "feature, so the price stays (estimate).", dose="d40_fix")
     put("BR-D-HOPT3", "delivery", "Moving hopper MK-28 (T3 bed): 1.5 mm slit 55.4 mm long, lips 1.0 mm up, pulsed and braked",
@@ -392,6 +392,37 @@ def dose_for(kind, pid, PLATES, layer_g, SIM):
     return dict(g=g, layers=g / lay, src=src)
 
 
+def hopper_runs(SIM):
+    """This study's Ø40 hopper DEM (sim/dem/hopper_fix.py): the parked pulse as drawn and re-cut, and the re-cut's
+    pulse, brake and motor-off stroke. Pulse lengths are counted from the plug pull (0.04 s)."""
+    import numpy as np
+    out = {}
+    for key, pat in (("as_drawn_parked", "hopper_d40_12V_l6_t_end0.3_z_top0.007_t_stage5.json"),
+                     ("recut_parked", "hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.3_z_top0.007_t_stage5.json"),
+                     ("recut_sequence", "hopper_d40_12V_slit0.0015_z_lip0.001_l6_*t_off0.1_t_stage0.12*.json")):
+        fs = sorted((SIM / "dem" / "out").glob(pat))
+        if not fs:
+            continue
+        d = json.loads(fs[-1].read_text())
+        t = np.array(d["series"]["tf"]) - 0.04
+        m = np.array(d["series"]["discharged_mg_per_mm"])
+        r = dict(case=d["name"], discharged_mg_per_mm=round(d["discharged_mg_per_mm"], 2),
+                 rate_late_mg_mm_s=round(d["discharge_rate_late_mg_mm_s"], 1))
+        if key.endswith("parked"):
+            r["mg_per_mm_by_pulse_s"] = {f"{tp:g}": round(float(np.interp(tp, t, m)), 2)
+                                         for tp in (0.06, 0.08, 0.11, 0.16, 0.26, 0.295)}
+        else:
+            r.update(t_off_s=d.get("t_off"), t_stage_s=d.get("t_stage"), travel_mm=round(d["travel_mm"], 1),
+                     passed_cord_mg_per_mm=round(d["passed_cord_mg_per_mm"], 2),
+                     riding_pile_mg_per_mm=round(d["riding_pile_mg_per_mm"], 2),
+                     spilled_front_mg_per_mm=round(d["spilled_front_mg_per_mm"], 2),
+                     at_brake_mg_per_mm=round(float(np.interp(d.get("t_off") or 0, t, m)), 2),
+                     after_brake_mg_per_mm=round(float(m[-1] - np.interp(d.get("t_off") or 0, t, m)), 2),
+                     laid_cv_1mm=d.get("laid_cv_1mm"), gaps_1mm=d.get("gaps_1mm"))
+        out[key] = r
+    return out
+
+
 def enrich(C, PLATES, SIM, layer_g):
     """Per-plate numbers on the component rows themselves, in the terms the front's optimizer uses: the piston's worst
     load and its share of the rating; each delivery's dose in layers a stroke at 30 and at 40 µm."""
@@ -419,6 +450,13 @@ def enrich(C, PLATES, SIM, layer_g):
                                 layers_40um=round(d["g"] / layer_g(PLATES[pid], um=40.0), 2))
                 m["dose_source"] = d["src"]
             m["dose_by_plate"] = per
+            hr = hopper_runs(SIM)
+            if c["attr"]["dose"] == "d40_fix" and hr.get("recut_parked"):
+                m["dem_parked_pulse"] = hr["recut_parked"]
+                if hr.get("recut_sequence"):
+                    m["dem_pulse_brake_stroke"] = hr["recut_sequence"]
+            if c["attr"]["dose"] == "d40_asdrawn" and hr.get("as_drawn_parked"):
+                m["dem_parked_pulse"] = hr["as_drawn_parked"]
         if m != c["metrics"]:
             c["metrics"] = m
             c["row"]["function_metrics"] = json.dumps(m, ensure_ascii=False)

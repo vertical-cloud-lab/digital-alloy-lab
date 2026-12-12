@@ -10,6 +10,8 @@ All rows are in [`options.csv`](options.csv) (`area = bed_recoater`, the shared 
 option, the combinations on the front, the per-plate picks and the repo's own designs as references. Every
 combination, with its gate notes, is in [`out/combos.csv.gz`](out/combos.csv.gz); the front is in
 [`out/front.md`](out/front.md) and [`out/front.csv`](out/front.csv); the picks are in [`out/picks.md`](out/picks.md).
+The custom pieces each bed still needs, with every outside-shop route the repo has quoted, are in
+[`out/made_pieces.md`](out/made_pieces.md).
 `bed_recoater.py` writes all of them from [`reads.csv`](reads.csv), the repo's made-piece quotes and `sim/`.
 Prices in this README are rounded; the CSVs keep them exact.
 
@@ -44,9 +46,19 @@ Prices in this README are rounded; the CSVs keep them exact.
    11 days, and the whole Ø40 bed, piston and recoater to about 16 days. Xometry's expedite on the gland MK-07
    (Dec 18, $514) is used where it helps.
 
-3. **The Ø40 hopper as drawn is off the front, and the ready-made fix is FIX_SUMMARY** It drops about 6 g a stroke,
-   120 layers' worth at 30 µm (PR 355's DEM, `powder_by_config.csv`). This study's hopper DEM is in
-   [`sim/dem/out/`](sim/dem/out/) (`hopper_d40_*.json`).
+3. **The Ø40 hopper as drawn is off the front. The ready-made fix is the T3 hopper's slit: the same sheet shop
+   re-cuts MK-08 with a 1.5 mm slit and 1.0 mm lips, the vibrator is pulsed with the stage parked beside the plate,
+   and the stroke runs with the vibrator off.** As drawn, the hopper drops about 6 g a stroke, 120 layers' worth at
+   30 µm (PR 355's DEM, `powder_by_config.csv`), because its 3 mm slot keeps flowing after the vibrator stops. Even
+   with the stage parked, the 3 mm slot lets out 11.3 mg per mm of slot in 0.3 s (0.5 g, 10 layers' worth) before
+   its own heap chokes it
+   ([`hopper_d40_12V_l6_t_end0.3_z_top0.007_t_stage5.json`](sim/dem/out/hopper_d40_12V_l6_t_end0.3_z_top0.007_t_stage5.json)).
+   Re-cut, the parked slit lets out 1.4 mg/mm in a 0.06 s pulse, 2.0 in 0.11 s and 3.0 in 0.3 s, and then the heap
+   under it chokes it. So the pulse length sets the dose at 1.3-2.7 layers' worth at 30 µm on the Ø40 (0.06-0.14 g)
+   ([`hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.3_z_top0.007_t_stage5.json`](sim/dem/out/hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.3_z_top0.007_t_stage5.json);
+   PR 355 estimated 3.2 mg/mm for the same slit on the T3 hopper). SEQ_RESULT The re-cut is the same flat pattern
+   with a narrower slit, and SendCutSend quotes per part, so the price stays (estimate). A spring-closed shutter
+   under the slit (`BR-D-SHUTTER`) is the backup for a free-flowing lot.
 
 4. **The silicone cord spreads the best layer of the four tools simulated**, at both gaps:
 
