@@ -34,7 +34,7 @@ Pareto runs.
   - Both recipes sit just over 2.5 m/s. In 2D, 10 % less argon, or the slot's floor 0.5 mm proud of the deck, slows
     the sheet 5–10 % and takes most of the plate under 2.5 m/s.
   - In 3D at the higher flows, the whole plate is at 2.5 m/s on every mesh, and the peak rises about 15 %:
-    0.088–0.093 Pa on the Ø40 (0.099 Pa extrapolated) and 0.089–0.094 Pa on the T3. That is still under the lift
+    0.088–0.095 Pa on the Ø40 (0.099 Pa extrapolated) and 0.089–0.094 Pa on the T3. That is still under the lift
     threshold.
 
 Every number below is from a study of three or four meshes in [`out/studies/`](out/studies/); the tables are in
@@ -190,17 +190,18 @@ Every number below is from a study of three or four meshes in [`out/studies/`](o
 
    So set the argon 10 % over the design point (110 L/min on the T3, 47 L/min on the Ø40), meter it with a
    mass-flow controller or a calibrated rotameter, and keep the slot's floor flush with the deck (a 0.5 mm step
-   costs 5 % of the sheet). In 3D at those flows, on the three lower meshes:
+   costs 5 % of the sheet). In 3D at those flows:
    - **The Ø40 recipe at 47.3 L/min** ([`GAS-D40-OPT-OSHCUT-47`](options.csv);
-     [`OPT_D40_47`](out/studies/OPT_D40_47.json)) puts the whole plate at 2.5 m/s on all three meshes. The mean is
-     2.84–2.87 m/s, and the slowest point is 2.66–2.72 m/s. It peaks at 0.088 / 0.091 / 0.093 Pa (GCI 8 %;
-     0.099 Pa extrapolated), against 0.076 / 0.079 / 0.081 Pa at 43 L/min, and catches all the fume.
+     [`OPT_D40_47`](out/studies/OPT_D40_47.json), four meshes) puts the whole plate at 2.5 m/s on every mesh. The
+     mean is 2.84–2.89 m/s, and the slowest point is 2.66–2.72 m/s. It peaks at 0.088 / 0.091 / 0.093 / 0.095 Pa
+     (GCI 4.7 %, or 11 % on Roy's basis; 0.099 Pa extrapolated), against 0.076 / 0.079 / 0.081 / 0.083 Pa at
+     43 L/min, and catches all the fume.
    - **The T3 recipe at 110 L/min** ([`GAS-T3-OPT-PERF-LASER-110`](options.csv);
-     [`OPT_T3_110`](out/studies/OPT_T3_110.json)): puts the whole plate at 2.5 m/s on all three
-     meshes, against 69 / 76 % on the coarse and medium meshes at 100 L/min. The mean is 2.79–2.82 m/s, and the
+     [`OPT_T3_110`](out/studies/OPT_T3_110.json), the three lower meshes) puts the whole plate at 2.5 m/s on all
+     three meshes, against 69 / 76 % on the coarse and medium meshes at 100 L/min. The mean is 2.79–2.82 m/s, and the
      slowest point is 2.53–2.59 m/s. It peaks at 0.089 / 0.091 / 0.094 Pa at the plate's front corner, 15 % over
-     100 L/min on the matching meshes, which puts the fine mesh at about 0.095 Pa. It catches all the fume, and
-     3.9–4.4 % of the AlSi10Mg spatter falls back on the bars.
+     100 L/min on the matching meshes, so the fine mesh would read about 0.095 Pa (an estimate; not run). It catches
+     all the fume, and 3.9–4.4 % of the AlSi10Mg spatter falls back on the bars.
 
    Even a 10 % shortfall from these settings leaves the sheet at about the design point.
 
@@ -237,7 +238,7 @@ prices are expected costs with Provo tax, and the rows marked `estimate` in the 
 | `GAS-D40-OPT-OSHCUT` | D40 | 164 | 7 | 43.0 | 0.083 / 0.072 | 99 | 100.0 | 1.7 | 1.7 | yes |
 | `GAS-D40-MK11-OSHCUT` | D40 | 110 | 5 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
 | `GAS-D40-MK11-XOMETRY` | D40 | 540 | 10 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
-| `GAS-D40-OPT-OSHCUT-47` | D40 | 164 | 7 | 47.3 | 0.093 / 0.082 | 100 | 100.0 | 1.1 | 1.7 | yes |
+| `GAS-D40-OPT-OSHCUT-47` | D40 | 164 | 7 | 47.3 | 0.095 / 0.083 | 100 | 100.0 | 1.0 | 1.7 | yes |
 | `GAS-D40-MK11-OSHCUT-32` | D40 | 110 | 5 | 32.4 | 0.119 / 0.087 | 93 | 98.1 | 1.8 | 2.0 | yes |
 | `GAS-D25-OPT-OSHCUT` | D25 | 164 | 7 | 43.0 | 0.067 / 0.064 | 100 | 100.0 | 0.4 | 1.7 | yes |
 | `GAS-D25-MK11-OSHCUT` | D25 | 110 | 5 | 27.0 | 0.067 / 0.066 | 0 | 100.0 | 0.9 | 1.5 | yes |
@@ -339,7 +340,7 @@ one with [`surrogate.py`](surrogate.py):
 - **Three meshes for every reported case** ([`study.py`](study.py), [`cases.py`](cases.py)): mesh factors 1.4,
   1.0 and 0.71 (coarse, medium, fine; the fine has about 2.4 times the medium's cells). The flat fans and the cases
   added late in the run (the single bar, the Ø40 variants, the widened slot and the chamber checks) use 1.96, 1.4
-  and 1.0 (xcoarse, coarse, medium) to fit the six hours; three of them then added the fine mesh (`cases.EXTRA`).
+  and 1.0 (xcoarse, coarse, medium) to fit the six hours; four of them then added the fine mesh (`cases.EXTRA`).
   Each finer mesh starts from the coarser one's solution,
   and every field is averaged over its last 150–500 iterations. The Ø25 is the Ø40's flow read over the smaller plate
   ([`study.repost_plate`](study.py)). The grid convergence index
@@ -364,9 +365,9 @@ one with [`surrogate.py`](surrogate.py):
 ## Mesh convergence
 
 Every reported case ran on three meshes, each finer mesh starting from the coarser one's solution. The cases added
-late in the run used the three lower meshes. Three of them then also ran the fine mesh, and their GCI uses the three
+late in the run used the three lower meshes. Four of them then also ran the fine mesh, and their GCI uses the three
 finest: the Ø40 flat parts at 32.4 L/min (the rim's peak was still rising), the 128 mm slot (its extra-coarse mesh did
-not converge) and the sweep's recipe on the Ø40. Per study ([`out/report.md`](out/report.md) has every metric, the
+not converge), and the sweep's recipe on the Ø40 at 43 and 47.3 L/min (the optimizer's Ø40 machine). Per study ([`out/report.md`](out/report.md) has every metric, the
 residuals and y+):
 
 <!-- mesh-table -->
@@ -378,7 +379,7 @@ residuals and y+):
 | [`OPT_BAR1`](out/studies/OPT_BAR1.json) | xcoarse / coarse / medium | 95 / 190 / 444 | 0.076 / 0.078 / 0.081 | GCI 11.9 %; 29 % Roy | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_D25`](out/studies/OPT_D25.json) | xcoarse / coarse / medium / fine | 84 / 169 / 388 / 950 | 0.063 / 0.064 / 0.066 / 0.067 | GCI 2.1 %; 5.8 % Roy | 100 / 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_D40`](out/studies/OPT_D40.json) | xcoarse / coarse / medium / fine | 84 / 169 / 388 / 950 | 0.076 / 0.079 / 0.081 / 0.083 | GCI 6.0 %; 14 % Roy | 87 / 92 / 97 / 99 | GCI 0.4 %; 5.0 % Roy | 100.0 / 100.0 / 100.0 / 100.0 | flat |
-| [`OPT_D40_47`](out/studies/OPT_D40_47.json) | xcoarse / coarse / medium | 84 / 169 / 388 | 0.088 / 0.091 / 0.093 | GCI 8.0 %; 19 % Roy | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
+| [`OPT_D40_47`](out/studies/OPT_D40_47.json) | xcoarse / coarse / medium / fine | 84 / 169 / 388 / 950 | 0.088 / 0.091 / 0.093 / 0.095 | GCI 4.7 %; 11 % Roy | 100 / 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_T3`](out/studies/OPT_T3.json) | coarse / medium / fine | 249 / 600 / 1445 | 0.079 / 0.082 / 0.083 | GCI 0.9 %; 4.1 % Roy | 69 / 76 / 82 | not converging | 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_T3_110`](out/studies/OPT_T3_110.json) | xcoarse / coarse / medium | 123 / 249 / 600 | 0.089 / 0.091 / 0.094 | not converging | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_T3_CH05`](out/studies/OPT_T3_CH05.json) | xcoarse / coarse / medium | 140 / 286 / 699 | 0.076 / 0.079 / 0.081 | GCI 6.8 %; 16 % Roy | 64 / 68 / 76 | not converging | 100.0 / 100.0 / 100.0 | flat |
