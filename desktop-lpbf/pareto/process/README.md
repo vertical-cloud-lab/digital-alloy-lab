@@ -220,7 +220,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    ([`out/thermal_300w.md`](out/thermal_300w.md), from the configurations run's
    [`window_lens.json`](../../fast-track/analysis/out/configurations/thermal/window_lens.json)).
    - **Focus shift:** a clean window and slide move the focus by **0.03–0.08 mm** while a layer scans, and by at
-     most **0.40 mm** at the 0.1 %-a-face bound. That is ≤ 0.1 of the 3.9 mm Rayleigh range.
+     most **0.40 mm** at the 0.1 %-a-face bound. That is about 0.1 (0.103) of the 3.9 mm Rayleigh range.
    - **A sooted slide is the risk.** At 2 % absorption it moves the focus 1.5 mm on the three-bar bed and 2.8 mm
      in the Ø40 box (0.4–0.7 z_R): replace slides on a schedule.
    - **Ghosts:** an uncoated slide sends back **10 W a face** at 300 W, focusing in the beam tube at about
@@ -532,7 +532,7 @@ and the right interface build.
 | [LO-HEAD-01](options.csv) | SCANLAB hurrySCAN 25, used (Leander TX) | 1,500 W; water and air standard | XY2-100; ±15 V | ≈ $1,500 | 4–14 | yes | listing 12-11; still up 08:43, 10:34 and 11:55Z (PicClick) |
 | [LO-HEAD-02](options.csv) | SCANLAB hurrySCAN 25, used (Next Day Automation, US), 1 in stock, 30-day returns | as above | as above | ≈ $1,500 | 4–14 | yes | [live (rig), 08:23Z](https://www.nextdayautomation.com/products/used-scanlab-hurryscan-25-yag-laser-scan-write-head-1500w-1064nm-25mm-aperture) |
 | [LO-HEAD-03](options.csv) | SCANLAB intelliSCAN 14, used, "tested OK" (eBay, seller in China) | 440 W | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $1,000 | 11–37 | yes | PicClick's eBay mirror, 08:46Z: 2 left, 5 sold |
-| [LO-HEAD-04](options.csv) | SCANLAB intelliSCAN 20, used (IndustryMall, eBay) | 2,000 W, air-cooled | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $2,500 | 9–28 | yes | snippet, not on PicClick at 08:47Z; maker page read live |
+| [LO-HEAD-04](options.csv) | SCANLAB intelliSCAN 20, used (eBay, seller in Germany) | 2,000 W, air-cooled | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $2,500 | 9–28 | yes | snippet, not on PicClick at 08:47Z; maker page read live |
 | [LO-HEAD-05](options.csv) | Greenstone LC2830-GST, new, 30 mm | 3,000 W, 1064–1080 nm, water | XY2-100; ±24 V | ≈ $2,500 (estimate) | 21–56 | yes | [maker page](https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/), no price |
 | [LO-HEAD-06](options.csv) | 10 mm marking heads (Sino-Galvo SG7110 set, RC1001, Cloudray) | 100 W or unstated | XY2-100; ±15 V | ≈ $500 | 11–37 | **no** | AliExpress search page |
 | [LO-HEAD-07](options.csv) | ScannerMAX Saturn 9B dual-axis, new (Edmund #21-969): 10 mm, dielectric mirrors, "tuned for small-signal applications, such as laser marking" | unstated, no cooling | XY2-100; ±24 V | ≈ $4,500 | 7–56 | **no** | [live (rig), 08:29Z](https://www.edmundoptics.com/p/10mm-aperture-ndyag-5321064nm-dielectric-saturn-9b-dual-axis-galvanometer-scanner/47757/), clearance, no stock shown |

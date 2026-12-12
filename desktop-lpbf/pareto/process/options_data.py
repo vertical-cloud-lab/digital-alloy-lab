@@ -717,8 +717,8 @@ HEADS += [
         "with 61 ratings (100 %) in Guangdong, China (not Germany, as the eBay.de snippet suggested), ships "
         "worldwide, '1064nm or 1030nm, TESTED OK'. Cost adds a 48 V supply ($150, ESTIMATE); high adds $400 for an "
         "interface surprise. Cheapest head seen with a known rating over 300 W."),
-    row("LO-HEAD-04", "head", "SCANLAB intelliSCAN 20, used (eBay, IndustryMall GmbH): 20 mm, 1064 nm, 2,000 W air-cooled",
-        "IndustryMall GmbH (Germany), eBay", "SCANLAB intelliSCAN 20 (eBay 235914895415) + a 30/48 V DC supply",
+    row("LO-HEAD-04", "head", "SCANLAB intelliSCAN 20, used (eBay, seller in Germany): 20 mm, 1064 nm, 2,000 W air-cooled",
+        "eBay seller in Germany", "SCANLAB intelliSCAN 20 (eBay 235914895415) + a 30/48 V DC supply",
         listing(2145.17 + 150.0, 80.0, 400.0), LEAD_EU, 8.0, "yes",
         "Rated 2,000 W air-cooled (SCANLAB): no water needed at 300 W. XY2-100 Enhanced build needed for an RTC4.",
         dict(aperture_mm=20, rated_W_1064=2000, tracking_error_ms=0.32, mark_speed_m_s=1.0, position_speed_m_s=11.0,
@@ -894,8 +894,8 @@ LENSES += [
         "Price from AliExpress's search-results page ('Free shipping'); the item page redirects to login. Field, "
         "telecentricity and the rating's basis unknown."
         " Through the lab rig (2026-12-12T08:58Z) the item page loads under a sign-in dialog and the price never shows, so the read stopped there, as the run's rules ask for a site that wants an account."),
-    row("LO-LENS-09", "lens", "LINOS F-Theta-Ronar f = 254, used, 'tested' (eBay.de, ECM Equipment Sales)",
-        "ECM Equipment Sales Inc (Homosassa FL), eBay", "LINOS f = 254 1064 nm (part number not in the title)",
+    row("LO-LENS-09", "lens", "LINOS F-Theta-Ronar f = 254, used, 'tested' (eBay.de, seller in Florida)",
+        "eBay seller in Homosassa FL", "LINOS f = 254 1064 nm (part number not in the title)",
         listing(749.0, 40.0, 150.0), LEAD_US, 1.0, "yes", "As LO-LENS-01 if it is the 4401-288.",
         lens_metrics(254.4, "157 x 157 if 4401-288", k_note=K288_NOTE), "quote",
         "https://picclick.com/Came-out-of-a-Control-Laser-w-Linos-127300510405.html", "2026-12-12T08:46Z",
