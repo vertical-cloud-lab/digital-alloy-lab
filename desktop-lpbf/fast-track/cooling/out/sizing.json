@@ -1199,12 +1199,12 @@
    "case": "correlation U",
    "dp_tap_bar": 0.3,
    "prim_lpm": 2.82,
-   "line_m": 18.0,
-   "dp_line_bar": 0.018,
+   "line_m": 17.3,
+   "dp_line_bar": 0.017,
    "v_line_ms": 0.24,
    "dp_bphe_bar": 0.001,
    "dp_parts_bar": 0.012,
-   "dp_valve_bar": 0.27,
+   "dp_valve_bar": 0.271,
    "kv_needed": 0.325,
    "valve_kv_pct": 47.0,
    "min_tap_bar": 0.089
@@ -1213,12 +1213,12 @@
    "case": "correlation U",
    "dp_tap_bar": 0.7,
    "prim_lpm": 2.82,
-   "line_m": 18.0,
-   "dp_line_bar": 0.018,
+   "line_m": 17.3,
+   "dp_line_bar": 0.017,
    "v_line_ms": 0.24,
    "dp_bphe_bar": 0.001,
    "dp_parts_bar": 0.012,
-   "dp_valve_bar": 0.67,
+   "dp_valve_bar": 0.671,
    "kv_needed": 0.206,
    "valve_kv_pct": 30.0,
    "min_tap_bar": 0.089
@@ -1227,12 +1227,12 @@
    "case": "correlation U",
    "dp_tap_bar": 1.5,
    "prim_lpm": 2.82,
-   "line_m": 18.0,
-   "dp_line_bar": 0.018,
+   "line_m": 17.3,
+   "dp_line_bar": 0.017,
    "v_line_ms": 0.24,
    "dp_bphe_bar": 0.001,
    "dp_parts_bar": 0.012,
-   "dp_valve_bar": 1.47,
+   "dp_valve_bar": 1.471,
    "kv_needed": 0.139,
    "valve_kv_pct": 20.0,
    "min_tap_bar": 0.089
@@ -1241,48 +1241,168 @@
    "case": "half U",
    "dp_tap_bar": 0.3,
    "prim_lpm": 7.29,
-   "line_m": 18.0,
-   "dp_line_bar": 0.094,
+   "line_m": 17.3,
+   "dp_line_bar": 0.091,
    "v_line_ms": 0.61,
    "dp_bphe_bar": 0.003,
    "dp_parts_bar": 0.077,
-   "dp_valve_bar": 0.126,
-   "kv_needed": 1.234,
-   "valve_kv_pct": 178.0,
-   "min_tap_bar": 0.574
+   "dp_valve_bar": 0.128,
+   "kv_needed": 1.221,
+   "valve_kv_pct": 176.0,
+   "min_tap_bar": 0.571
   },
   {
    "case": "half U",
    "dp_tap_bar": 0.7,
    "prim_lpm": 7.29,
-   "line_m": 18.0,
-   "dp_line_bar": 0.094,
+   "line_m": 17.3,
+   "dp_line_bar": 0.091,
    "v_line_ms": 0.61,
    "dp_bphe_bar": 0.003,
    "dp_parts_bar": 0.077,
-   "dp_valve_bar": 0.526,
-   "kv_needed": 0.603,
+   "dp_valve_bar": 0.528,
+   "kv_needed": 0.602,
    "valve_kv_pct": 87.0,
-   "min_tap_bar": 0.574
+   "min_tap_bar": 0.571
   },
   {
    "case": "half U",
    "dp_tap_bar": 1.5,
    "prim_lpm": 7.29,
-   "line_m": 18.0,
-   "dp_line_bar": 0.094,
+   "line_m": 17.3,
+   "dp_line_bar": 0.091,
    "v_line_ms": 0.61,
    "dp_bphe_bar": 0.003,
    "dp_parts_bar": 0.077,
-   "dp_valve_bar": 1.326,
+   "dp_valve_bar": 1.328,
    "kv_needed": 0.38,
    "valve_kv_pct": 55.0,
-   "min_tap_bar": 0.574
+   "min_tap_bar": 0.571
   }
  ],
  "route": {
-  "primary_m": 9.0,
-  "source": "default (cad/ft_cooling.py not run)"
+  "primary_m": 8.66,
+  "source": "cad/out/cooling-route.json",
+  "primary_one_way_m": 8.66,
+  "supply_m": 8.74,
+  "return_m": 8.58,
+  "loop_hoses_m": {
+   "Loop hose to the laser (supply)": 1.59,
+   "Loop hose from the laser (return)": 1.26,
+   "Loop hose to the scan head (supply)": 1.59,
+   "Loop hose from the scan head (return)": 1.82
+  },
+  "supply_points": [
+   [
+    -5350.0,
+    640.0,
+    -587.0
+   ],
+   [
+    -5350.0,
+    640.0,
+    -587.0
+   ],
+   [
+    -5350.0,
+    640.0,
+    1113.0
+   ],
+   [
+    -930.0,
+    640.0,
+    1113.0
+   ],
+   [
+    -930.0,
+    640.0,
+    -683.0
+   ],
+   [
+    -930.0,
+    214.6,
+    -683.0
+   ],
+   [
+    -535.0,
+    214.6,
+    -683.0
+   ]
+  ],
+  "return_points": [
+   [
+    -5260.0,
+    640.0,
+    -587.0
+   ],
+   [
+    -5260.0,
+    550.0,
+    -587.0
+   ],
+   [
+    -5260.0,
+    550.0,
+    1023.0
+   ],
+   [
+    -840.0,
+    550.0,
+    1023.0
+   ],
+   [
+    -840.0,
+    550.0,
+    -793.0
+   ],
+   [
+    -840.0,
+    214.6,
+    -793.0
+   ],
+   [
+    -535.0,
+    214.6,
+    -793.0
+   ]
+  ],
+  "layout": {
+   "wall_y": 700.0,
+   "atomizer_valves_x": -5500.0,
+   "valves_z": -587.0,
+   "high_z": 1113.0,
+   "off_wall": 60.0,
+   "pitch": 90.0,
+   "drop_x": -930.0,
+   "skid": [
+    -835.0,
+    -310.0
+   ]
+  },
+  "floor_z": -1187.0,
+  "assumed": "CB 154's public floor plan places no equipment: the atomizer's position, the wall and the 2.3 m run are assumptions; change LAY and re-run",
+  "skid_ports": {
+   "building_supply_in": [
+    -535.0,
+    214.6,
+    -683.0
+   ],
+   "building_return_out": [
+    -535.0,
+    214.6,
+    -793.0
+   ],
+   "loop_out": [
+    -65.0,
+    271.6,
+    -978.0
+   ],
+   "loop_in": [
+    -275.0,
+    271.6,
+    -923.0
+   ]
+  }
  },
  "design": {
   "n_plates": 40,

@@ -77,16 +77,16 @@ The warmest building supply that still holds 22 °C (40 plates):
 
 ## 4. The building side: control valve, lines and the atomizer
 
-Route from the atomizer's chilled-water valves to the skid: 9.0 m each way (default (cad/ft_cooling.py not run)). Design duty 2,500 W at a 7 °C supply: 2.82 L/min of building water (7.29 L/min with half U), returning at 19.7 °C. Parts in series with the control valve are taken as Kv values (strainer 7, solenoid 3.5, globe 2.5, rotameter 3, check 6, balls 20; estimates for their class). The control valve is the Belimo B209 (1/2 in., Cv 0.8), Kv 0.69.
+Route from the atomizer's chilled-water valves to the skid: 8.7 m each way (cad/out/cooling-route.json). Design duty 2,500 W at a 7 °C supply: 2.82 L/min of building water (7.29 L/min with half U), returning at 19.7 °C. Parts in series with the control valve are taken as Kv values (strainer 7, solenoid 3.5, globe 2.5, rotameter 3, check 6, balls 20; estimates for their class). The control valve is the Belimo B209 (1/2 in., Cv 0.8), Kv 0.69.
 
 | Case | Supply − return at the tap, bar | Building flow, L/min | Line (both ways), m | Line ΔP, bar | Heat exchanger ΔP, bar | Other parts ΔP, bar | Left for the valve, bar | Kv needed | Valve opening (share of its Kv) | Lowest tap ΔP that works, bar |
 |---|---|---|---|---|---|---|---|---|---|---|
-| correlation U | 0.3 | 2.82 | 18 | 0.018 | 0.001 | 0.012 | 0.270 | 0.33 | 47 % | 0.089 |
-| correlation U | 0.7 | 2.82 | 18 | 0.018 | 0.001 | 0.012 | 0.670 | 0.21 | 30 % | 0.089 |
-| correlation U | 1.5 | 2.82 | 18 | 0.018 | 0.001 | 0.012 | 1.470 | 0.14 | 20 % | 0.089 |
-| half U | 0.3 | 7.29 | 18 | 0.094 | 0.003 | 0.077 | 0.126 | 1.23 | 178 % | 0.574 |
-| half U | 0.7 | 7.29 | 18 | 0.094 | 0.003 | 0.077 | 0.526 | 0.60 | 87 % | 0.574 |
-| half U | 1.5 | 7.29 | 18 | 0.094 | 0.003 | 0.077 | 1.326 | 0.38 | 55 % | 0.574 |
+| correlation U | 0.3 | 2.82 | 17.3 | 0.017 | 0.001 | 0.012 | 0.271 | 0.33 | 47 % | 0.089 |
+| correlation U | 0.7 | 2.82 | 17.3 | 0.017 | 0.001 | 0.012 | 0.671 | 0.21 | 30 % | 0.089 |
+| correlation U | 1.5 | 2.82 | 17.3 | 0.017 | 0.001 | 0.012 | 1.471 | 0.14 | 20 % | 0.089 |
+| half U | 0.3 | 7.29 | 17.3 | 0.091 | 0.003 | 0.077 | 0.128 | 1.22 | 176 % | 0.571 |
+| half U | 0.7 | 7.29 | 17.3 | 0.091 | 0.003 | 0.077 | 0.528 | 0.60 | 87 % | 0.571 |
+| half U | 1.5 | 7.29 | 17.3 | 0.091 | 0.003 | 0.077 | 1.328 | 0.38 | 55 % | 0.571 |
 
 The atomizer takes 15 L/min for 10 kW (a 9.5 K rise). At the design duty the fast track adds 2.82 L/min, 19 % of the atomizer's flow and 25 % of its heat. If both come off the same branch, the branch's own friction loss rises by about 41 % while both run (flow squared). A globe valve on our supply, set once against the rotameter, caps our draw so the atomizer always gets its share.
 
