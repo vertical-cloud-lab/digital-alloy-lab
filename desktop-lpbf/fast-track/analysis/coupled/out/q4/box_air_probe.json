@@ -1,0 +1,110 @@
+{
+ "points_mm": {
+  "y90": [
+   110.0,
+   90.0,
+   30.0
+  ],
+  "y127": [
+   110.0,
+   127.0,
+   30.0
+  ],
+  "y-90": [
+   110.0,
+   -90.0,
+   30.0
+  ]
+ },
+ "ftctl": {
+  "box_air_hold_C": 45.0,
+  "box_air_resume_C": 42.0,
+  "box_air_fault_C": 50.0
+ },
+ "cases": {
+  "heat_xcoarse": {
+   "what": "one-way: walls cooled from outside only (h 10 W/m2K to 25 C), x-coarse mesh",
+   "time": 600,
+   "cells": 86526,
+   "y90": 35.82,
+   "y127": 35.85,
+   "y-90": 35.0,
+   "probe_range_C": [
+    35.0,
+    35.85
+   ]
+  },
+  "h200_c": {
+   "what": "one-way, coarse mesh",
+   "time": 800,
+   "cells": 201814,
+   "y90": 36.79,
+   "y127": 36.85,
+   "y-90": 35.45,
+   "probe_range_C": [
+    35.45,
+    36.85
+   ]
+  },
+  "h200_m": {
+   "what": "one-way, medium mesh",
+   "time": 800,
+   "cells": 485272,
+   "y90": 37.24,
+   "y127": 37.44,
+   "y-90": 34.54,
+   "probe_range_C": [
+    34.54,
+    37.44
+   ]
+  },
+  "box_A0.45_a0.35_e0.2_it2": {
+   "what": "two-way bound: no box fan, planned duty, bare 304, x-coarse",
+   "time": 600,
+   "cells": 86526,
+   "y90": 46.17,
+   "y127": 45.99,
+   "y-90": 44.52,
+   "probe_range_C": [
+    44.52,
+    46.17
+   ]
+  },
+  "box_A0.45_a0.35_e0.2_fan9_duty0.49_it2": {
+   "what": "two-way as designed: box fan, ftctl's dwell, bare 304, x-coarse",
+   "time": 600,
+   "cells": 86526,
+   "y90": 38.55,
+   "y127": 38.65,
+   "y-90": 38.17,
+   "probe_range_C": [
+    38.17,
+    38.65
+   ]
+  },
+  "hold5_xc": {
+   "what": "ftctl's 5 L/min dwell hold, laser off, fan-cooled walls, x-coarse",
+   "time": 1200,
+   "cells": 86526,
+   "y90": 36.43,
+   "y127": 36.93,
+   "y-90": 35.23,
+   "probe_range_C": [
+    35.23,
+    36.93
+   ]
+  },
+  "hold5_walls_xc": {
+   "what": "5 L/min hold with the bound's hot walls (no fan), x-coarse",
+   "time": 1200,
+   "cells": 86526,
+   "y90": 51.64,
+   "y127": 51.88,
+   "y-90": 52.3,
+   "probe_range_C": [
+    51.64,
+    52.3
+   ]
+  }
+ }
+}
