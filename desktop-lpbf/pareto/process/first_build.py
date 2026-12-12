@@ -42,7 +42,10 @@ def main():
          "",
          "Made by [`first_build.py`](../first_build.py) with the process model as in [`process_pareto.py`](../process_pareto.py)"
          " (calibrated Eagar-Tsai, King <= 22.5, Tang <= 0.45, hatch >= 50 um, 30 um layers, plate 200 C, optics as drawn "
-         "0.87). Defocus is from the f = 254.4 focus (Rayleigh range 3.9 mm); either side of focus gives the same spot.",
+         "0.87). Defocus is from the f = 254.4 focus (Rayleigh range 3.9 mm); either side of focus gives the same spot. "
+         "Put the focus above the powder (the plate farther from the lens): a stalled beam then reaches the deck and "
+         "floor 52.7 mm down wider, at 0.86 times the irradiance the safety run screened (focus on the powder); with the "
+         "focus 4 mm below the powder it would be 1.17 times.",
          "",
          "| Cube | Spot (um) | Defocus (mm) | Power at the powder / at the laser (W) | Speed (m/s) | Hatch (um) | "
          "Pool W x D (um), D/W | King | E_v (J/mm3) | Rate (cm3/h) | Why |",

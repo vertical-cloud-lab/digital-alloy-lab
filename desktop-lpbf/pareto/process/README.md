@@ -88,6 +88,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      100–120 µm**. In the model that costs no rate: at 110 µm (4.0 mm of defocus) the set is 261 W, 1.25 m/s,
      104 µm hatch, 14.0 cm³/h, and **King's number falls from 22.5 to 13.1**, far from keyhole at 30. So the first
      build should run with the focus 3.5–4.5 mm off the plate. That needs no part, only a different focus setting.
+     **Put the focus above the powder** (the plate farther from the lens), not below it. The spot is the same
+     either way, but a stalled beam then reaches the deck and the box floor, 52.7 mm down, wider: at 0.86 times
+     the irradiance the safety run's burn-through screening assumed (`nhz-300w.md`, focus on the powder), where
+     a focus 4 mm below the powder would give 1.17 times.
      [`out/first_build.md`](out/first_build.md) lays out a five-cube ladder for the Ø40 plate: in focus,
      110 µm at full and 90 % power, 150 µm, and a low-King in-focus reference. Measuring their density settles
      the spot before any bars are built.
@@ -174,7 +178,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 
 **For the optimizer:** the cheapest route that meets the time goal is a used laser on the used head, lens and card
 (≈ $2,500): the 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks, if the listing is live) or the 200 W (LO-LAS-03, ≈ $3,000,
-1–2 weeks). Add a coated slide (LO-WIN-01, ≈ $1,500 for two), and set the focus 4 mm off for a 110 µm spot. The
+1–2 weeks). Add a coated slide (LO-WIN-01, ≈ $1,500 for two), and set the focus 4 mm above the powder for a 110 µm spot. The
 facility condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA-3,5, no new circuit).
 - **Process rows to use** (`<plate>` is `D25`, `D40`, `T3`, `BAR1` for one bar on the 112 × 51 plate, or `BAR1N` for
   one bar on its own 112 × 22 mm plate, whose heat limit is the bed run's estimate):
