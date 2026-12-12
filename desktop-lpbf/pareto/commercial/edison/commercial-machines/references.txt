@@ -1,0 +1,25 @@
+1. (khorasani2020areviewof pages 8-11): AmirMahyar Khorasani, Ian Gibson, Jithin Kozhuthala Veetil, and Amir Hossein Ghasemi. A review of technological improvements in laser-based powder bed fusion of metal printers. The International Journal of Advanced Manufacturing Technology, 108:191-209, May 2020. URL: https://doi.org/10.1007/s00170-020-05361-3, doi:10.1007/s00170-020-05361-3. This article has 331 citations.
+
+2. (trevisan2018studyandcharacterisation pages 54-58): FRANCESCO TREVISAN. Study and characterisation of different metal alloys processed through laser powder bed fusion. ArXiv, Jun 2018. URL: https://doi.org/10.6092/polito/porto/2709711, doi:10.6092/polito/porto/2709711. This article has 7 citations.
+
+3. (khorasani2020areviewof pages 13-16): AmirMahyar Khorasani, Ian Gibson, Jithin Kozhuthala Veetil, and Amir Hossein Ghasemi. A review of technological improvements in laser-based powder bed fusion of metal printers. The International Journal of Advanced Manufacturing Technology, 108:191-209, May 2020. URL: https://doi.org/10.1007/s00170-020-05361-3, doi:10.1007/s00170-020-05361-3. This article has 331 citations.
+
+4. (friedo2026developmentofintelligent pages 3-5): M. H. Friedo, M. T. Hauschultz, T. Doehler, T. Erhardt, H. Jacobs, M. Richetta, A. Boehme, and R. Krenz-Baath. Development of intelligent process automation strategies to enhance selective laser melting performance and resource efficiency. In Mechatronische Systeme für die Automatisierung: Fortschritt durch Präzision und Qualität, AALE 2026. Hochschule für Technik, Wirtschaft und Kultur Leipzig, Mar 2026. URL: https://doi.org/10.33968/2026.29, doi:10.33968/2026.29. This article has 0 citations.
+
+5. (asnafi2021applicationoflaserbased pages 5-6): Nader Asnafi. Application of laser-based powder bed fusion for direct metal tooling. ArXiv, 11:458, Mar 2021. URL: https://doi.org/10.3390/met11030458, doi:10.3390/met11030458. This article has 48 citations.
+
+6. (ferreira2024technologicalcapabilitiesand pages 30-32): Bruna Torres Ferreira, António Alves de Campos, Ricardo Casati, Afonso Gonçalves, Marco Leite, and Inês Ribeiro. Technological capabilities and sustainability aspects of metal additive manufacturing. Progress in Additive Manufacturing, 9:1737-1773, Nov 2023. URL: https://doi.org/10.1007/s40964-023-00534-4, doi:10.1007/s40964-023-00534-4. This article has 37 citations and is from a peer-reviewed journal.
+
+7. (ferreira2024technologicalcapabilitiesand pages 25-26): Bruna Torres Ferreira, António Alves de Campos, Ricardo Casati, Afonso Gonçalves, Marco Leite, and Inês Ribeiro. Technological capabilities and sustainability aspects of metal additive manufacturing. Progress in Additive Manufacturing, 9:1737-1773, Nov 2023. URL: https://doi.org/10.1007/s40964-023-00534-4, doi:10.1007/s40964-023-00534-4. This article has 37 citations and is from a peer-reviewed journal.
+
+8. (martucci2021anautomaticon pages 2-4): Alessandra Martucci, Fabrizio Marinucci, Antonio Sivo, Alberta Aversa, Diego Manfredi, Federica Bondioli, Paolo Fino, and Mariangela Lombardi. An automatic on top analysis of single scan tracks to evaluate the laser powder bed fusion building parameters. Materials, 14:5171, Sep 2021. URL: https://doi.org/10.3390/ma14185171, doi:10.3390/ma14185171. This article has 15 citations.
+
+9. (brock2020laserpowderbed pages 25-28): L Brock. Laser powder bed fusion of alsi10mg for fabrication of fluid power components. Unknown journal, 2020.
+
+10. (akturk2021numericalandexperimental pages 2-3): Murat Aktürk, Mehmet Boy, Munish Kumar Gupta, Saad Waqar, Grzegorz M. Krolczyk, and Mehmet Erdi Korkmaz. Numerical and experimental investigations of built orientation dependent johnson-cook model for selective laser melting manufactured alsi10mg. Journal of Materials Research and Technology, 15:6244-6259, Nov 2021. URL: https://doi.org/10.1016/j.jmrt.2021.11.062, doi:10.1016/j.jmrt.2021.11.062. This article has 82 citations and is from a peer-reviewed journal.
+
+11. (liang2025laserpowderbed pages 1-5): Yanzhen Liang, Quanquan Han, Zhongyang Sui, Zhenhua Zhang, Han Zhang, Heng Gu, Defan Wu, Liqiao Wang, Hanlian Liu, and Rossitza Setchi. Laser powder bed fusion of high-strength crack-free al7075 alloy with the in-situ formation of tib2/al3ti-reinforced phases and nucleation agents. Composites Part B: Engineering, 289:111940, Jan 2025. URL: https://doi.org/10.1016/j.compositesb.2024.111940, doi:10.1016/j.compositesb.2024.111940. This article has 68 citations and is from a highest quality peer-reviewed journal.
+
+12. (brock2020laserpowderbed pages 28-32): L Brock. Laser powder bed fusion of alsi10mg for fabrication of fluid power components. Unknown journal, 2020.
+
+13. (girnth2025optimizationofselective pages 8-9): Simon Girnth, Christian Wacker, Nils Waldt, Günter Klawitter, and Klaus Dröder. Optimization of selective powder deposition for multi-material powder bed fusion: process innovations and applications. Progress in Additive Manufacturing, Dec 2024. URL: https://doi.org/10.1007/s40964-024-00911-7, doi:10.1007/s40964-024-00911-7. This article has 1 citations and is from a peer-reviewed journal.

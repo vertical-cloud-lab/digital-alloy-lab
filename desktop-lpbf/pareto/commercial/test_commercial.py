@@ -126,6 +126,20 @@ def test_optimizer_interface():
         assert (m["e8_subsize"] == "flat") == (m["bars_per_build"] >= 1), r["option_id"]
 
 
+def test_aluminum_and_service_fields():
+    rows = list(csv.DictReader(open(os.path.join(HERE, "options.csv"), newline="")))
+    levels = {"published", "maker lists", "other Al", "not listed", "not found", "not checked"}
+    for r in rows:
+        if r["option_id"].startswith("P-"):
+            continue
+        m = json.loads(r["function_metrics"])
+        assert m["aluminum"]["level"] in levels, r["option_id"]
+        if m["aluminum"]["level"] == "published":
+            assert m["aluminum"]["source"].startswith("https://doi.org/"), r["option_id"]
+        if r["option_id"].startswith("U-"):
+            assert {"seller", "service", "software"} <= set(m["seller_service"]), r["option_id"]
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

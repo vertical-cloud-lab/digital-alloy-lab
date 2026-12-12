@@ -22,7 +22,7 @@ import types
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from bars import bars  # noqa: E402
-from listings import LISTINGS  # noqa: E402
+from listings import ALUMINUM, LISTINGS, SERVICE  # noqa: E402
 
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
@@ -565,7 +565,11 @@ def option_rows():
                 "class1": r.get("class1"),
                 "freight_mode": mode if r["location"] != "US" else "domestic",
                 "cb154_fit": facility_fit(r),
+                "aluminum": dict(zip(("level", "evidence", "source"), ALUMINUM[r["id"]])),
             }
+            if r["id"] in SERVICE:
+                metrics["seller_service"] = dict(SERVICE[r["id"]], condition=r.get("tested"), year=r.get("year"),
+                                                 hours=r.get("hours"))
             sp, sn, gm = safety_fields(r, e)
             metrics["safety_gate"] = gm
             metrics["front_level"] = front_level(r, e, gm)
@@ -753,8 +757,8 @@ def write(rows, details):
     docpass = {row["option_id"] for row in rows
                if json.loads(row["function_metrics"]).get("safety_gate", {}).get("pass_if_documented")}
     md = ["| Option | Machine | Laser | Build | E8 bars a build (blank / near-net / upright) | Power in CB 154 | "
-          "All-in, low / exp / high | Machine in hand | First print (weeks, no holidays) | Safety gate | Front |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
+          "All-in, low / exp / high | Machine in hand | First print (weeks, no holidays) | Aluminum | Safety gate | Front |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for row in rows:
         if row["option_id"] not in by:          # the partial-buy row has no machine model
             continue
@@ -767,10 +771,39 @@ def write(rows, details):
         md.append(f"| `{row['option_id']}` | {r['make']} {r['model']} ({r['location']}) | {r['laser_n']} x {r['laser_w']} W | "
                   f"{fmt_dims(r)} | {e8} | {r['supply_class']} | {r500(e['total'][0])} / {r500(e['total'][1])} / "
                   f"{r500(e['total'][2])} | {e['in_hand'][1]:.0f} d | {wk[0]:.1f} / {wk[1]:.1f} / {wk[2]:.1f} | "
+                  f"{ALUMINUM[r['id']][0]} | "
                   f"{'passes' if row['safety_pass'] == 'yes' else 'passes once documented' if row['option_id'] in docpass else 'fails'} | "
                   f"{'yes' if row['option_id'] in strict else 'if documented' if row['option_id'] in doc else ''} |")
     (OUT / "summary.md").write_text("\n".join(md) + "\n")
+    write_used(rows, by)
     return rows
+
+
+def write_used(rows, by):
+    """out/used.md: each used or maker-refurbished listing's seller, condition, maker service, software and aluminum
+    evidence, beside its all-in and weeks (air freight where there are two rows)."""
+    md = ["| Option | Machine, year, hours | Seller | Condition (listing) | Maker service | Software | Aluminum | "
+          "All-in, expected | First print, weeks |", "|---|---|---|---|---|---|---|---|---|"]
+    seen = set()
+    for row in sorted(rows, key=lambda x: x["cost_exp_usd"]):
+        oid = row["option_id"]
+        if oid not in by:
+            continue
+        r, e = by[oid]
+        if r["id"] not in SERVICE or r["id"] in seen:
+            continue
+        seen.add(r["id"])
+        sv, al = SERVICE[r["id"]], ALUMINUM[r["id"]]
+        al_txt = f"{al[0]}: {al[1]}" + (f" ([source]({al[2]}))" if al[2] else "")
+        yh = [] if r.get("year") and str(r["year"]) in r["model"] else [str(r.get("year") or "year not stated")]
+        if not (r.get("hours") and f"{r['hours']:,} h" in r["model"]):
+            yh.append(f"{r['hours']:,} h" if r.get("hours") else "hours not stated")
+        yh = f"; {', '.join(yh)}" if yh else ""
+        md.append(f"| `{oid}` | {r['make']} {r['model']} ({r['location']}){yh} | {sv['seller']} | {r.get('tested')} | "
+                  f"{sv['service']} | {sv['software']} | {al_txt} | {r500(e['total'][1])} | {e['first_wk'][1]:.1f} |")
+    (OUT / "used.md").write_text("Used and maker-refurbished machines: who sells them, what the listing says, who "
+                                 "services them and whether they print aluminum. Sorted by expected all-in; one row "
+                                 "per listing (the cheaper freight mode).\n\n" + "\n".join(md) + "\n")
 
 
 # Optimizer's knee (claude/pareto-optimizer-20261212 at fe50820, front/README.md): the assemble-only FT-1 that the

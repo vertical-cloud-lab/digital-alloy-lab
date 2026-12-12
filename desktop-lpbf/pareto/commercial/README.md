@@ -36,6 +36,8 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
    - All three Mastrex figures depend on two things Mastrex hasn't published:
      - a lead time: 1 to 10 weeks is assumed;
      - Class 1 documents: see the next point.
+   - No aluminum process is published for any Mastrex machine: the literature check found no AlSi10Mg parameters or
+     paper. Seller question 9 asks for them.
 4. **The safety gate passes only the Xact Metal XM200G on what its maker publishes.** It is
    [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py)
    1.6 (commit `e595a77`), run through its `bought_machine()` template.
@@ -51,6 +53,8 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
 
      With those documents each machine passes. Kits and crowdfunded machines also need a ppm-range chamber O₂
      sensor that stops the laser.
+   - The literature check (Edison) found no NRTL listing and no CDRH accession number for any of these machines. It
+     reports Class 1 statements in the big makers' literature, but only from reviews, so they aren't credited here.
    - **Field evaluation:** no compact machine has a UL 2011 listing, so every one needs the IFC 2024 §319.3.2 field
      evaluation after installation, just as FT-1 does. The gate adds 5 weeks (2.5–14) after installation for the
      field evaluation and the inspection.
@@ -63,6 +67,21 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
 
    The rest of the cost is import duty, air freight, rigging, a recommissioning visit, a software license transfer
    and contingency, all estimates. US units are in hand soonest (29–33 days), but most US listings give no price.
+
+   Seller, service, software and aluminum for each listing are in [`out/used.md`](out/used.md):
+   - **Aluminum:** published AlSi10Mg work exists only for the Mlab cusing R and 200R and the EOSINT M 270
+     ([Martucci et al. 2021](https://doi.org/10.3390/ma14185171),
+     [Aktürk et al. 2021](https://doi.org/10.1016/j.jmrt.2021.11.062)). 3D Systems' compact DMP machines (the DMP
+     Dental 100 and the ProX DMP 100) don't list aluminum at all.
+   - **Service:** EOS phases out M 100 support in September 2027 (EOS Store), about six months after an M 100 bought
+     now would first print. The ORLAS CREATOR is discontinued and has no maker service. A US M 270 was replaced "to
+     maintain compatibility with EOS service program requirements", so EOS may not service it.
+   - **Software and inspection:** makers usually inspect a resold machine for a fee before they service it, and
+     software licenses follow the serial number (Edison's summary of industry practice, without sources). Only the
+     EOS-refurbished M 100 says its software is included and current.
+   - **Sellers:** only one rating was read: BPAI, the Mlab 200R's seller, has 4.5 stars on Machinio. The Mlab 100R's
+     seller says the maker authorizes it, and the third-party M 100 refurbisher includes transport and
+     installation. The other sellers' reputations weren't checked.
 6. **Partial buys don't shorten FT-1.**
    - FT-1's laser chain is already pulled-machine parts that are in stock, for about $5,000: an ex-EOS YLR-400-SM, a
      hurrySCAN 25, a LINOS f-theta lens and an RTC4.
@@ -206,6 +225,43 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
   The ORLAS CREATOR (Germany, price on request) and the sold Realizer SLM 50 (€27,500) would be the same trade.
 - **No used research LPBF frame was found.** This run's web-search allowance ran out before that search, so this is
   not a finding that none exists.
+
+## What the literature check added
+
+Edison's LITERATURE_HIGH task ([`edison/commercial-machines/`](edison/commercial-machines): query, answer,
+references and the full trajectory) ran from 08:04 to 08:21. It worked from papers and reviews. It did not reach the
+makers' site guides, the NRTL directories or the FDA accession database, so it fills gaps but settles none of the
+seller questions.
+
+- **NRTL listings: none found for any of these machines.** That matches this run's `ul2011 = none found`, so the
+  field evaluation stays on every machine. Some US-configured EOSINT M 270s were reportedly ETL-marked, so a used
+  M 270 or M 280 seller should be asked what marks are on the nameplate.
+- **Class 1:** Edison reports Class 1 statements in the literature of EOS, TRUMPF, Concept Laser, 3D Systems, Xact
+  Metal, Renishaw and One Click Metal. It infers them from reviews, though, and it found no CDRH accession number for
+  any machine. It found no Class 1 statement for the Mastrex machines, the MYSINT100 or the ORLAS, and the Scrap 1 is
+  not Class 1 as supplied. So the gate here still credits Class 1 only to the XM200G, whose data sheet was read. For
+  the big makers' used machines the documents probably exist; the question is whether the seller still has the manual
+  and the laser-product report.
+- **Interlock PL and window OD:** none found for any machine.
+- **Aluminum** is now `aluminum` in `function_metrics` and a column in [`out/summary.md`](out/summary.md). Each
+  machine gets a level: published, maker lists, other Al, not listed, not found or not checked.
+  - Published AlSi10Mg work: the Mlab cusing R and 200R, and the EOSINT M 270.
+  - On the maker's list, according to reviews: the XM200G, the TruPrint 1000 and the EOS M 100.
+  - No aluminum on 3D Systems' compact DMP list.
+  - Nothing found for the Mastrex machines, the ORLAS, the MPRINT (nitrogen by default) or the Scrap 1.
+  - The MYSINT100 listing says its RM pack (a glovebox, under 100 ppm O₂) is needed for aluminum.
+- **Used market:** Edison's industry figures, given without sources, are $5,000–25,000 for recommissioning, licenses
+  and parts, and 4–12 weeks from delivery to first print with a maker inspection. This run allows $5,000–38,000 for
+  the recommissioning visit and the software, and 10–42 days of installation before the gate's steps. Its ranges
+  cover Edison's.
+- **Lead times:** Edison's trade figures, also without sources, are 8–16 weeks to ship for the big makers' compact
+  machines and 4–8 weeks for the XM200G. This run keeps the XM200G's 11–12 weeks, read from its reseller.
+- **Where Edison is wrong or out of date:**
+  - It gives the XM200G as 100 W and 125 mm on 208–240 V. Those look like the older XM200C's figures. Xact's 2025 data
+    sheet gives 200 W, 150 mm and 100–120 or 200–240 V, and Edison's own "3.38 dm³" matches 150 mm.
+  - It puts the Mastrex at $14,000–18,000 without a source, against Mastrex's published $39,000 and $49,000.
+  - It says any 70 × 70 mm plate takes a sub-size E8 bar. `bars.py` finds that a 70 × 70 × 80 mm build fits one only
+    tilted 38°.
 
 ## Questions for sellers (not sent: this run contacted no one)
 
@@ -389,8 +445,10 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 
 - **This run's web-search allowance ran out at 07:09 UTC**, used up by its two research passes on new machines.
   Later reads went only to known pages and to marketplaces' own catalogs, through the lab Pi rig (exit AS6510, BYU).
-  So the used-frame search and a check of each maker's Class 1 statement weren't done. An Edison literature query
-  on certification, site needs and used-market service policy is in [`edison/`](edison).
+  So the used-frame search and a check of each maker's Class 1 statement weren't done. The Edison literature check
+  covered part of that gap (see [What the literature check added](#what-the-literature-check-added)), but it reached
+  no maker documents or directories.
+- **Seller reputations** weren't checked beyond the one Machinio rating read.
 - **Blocked:**
   - eBay showed an error page to the BYU network ([screenshot](img/block-ebay-2026-12-12.png)).
   - BidSpotter showed a human check ([screenshot](img/block-bidspotter-2026-12-12.png)). It was not solved; the run
@@ -412,7 +470,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | File | What it is |
 |---|---|
 | [`commercial.py`](commercial.py) | The model: cost, time, the gate run, CB 154 fit, the front; writes everything below (about 10 s) |
-| [`listings.py`](listings.py) | Every machine and listing as read: price and basis, laser, build volume, O₂, gas, supply, weight, size, source URLs, read time |
+| [`listings.py`](listings.py) | Every machine and listing as read: price and basis, laser, build volume, O₂, gas, supply, weight, size, source URLs, read time; aluminum evidence and the used sellers' service |
 | [`bars.py`](bars.py) | E8 bar packing (`python3 bars.py` prints the checked cases) |
 | [`test_commercial.py`](test_commercial.py) | Tests: bar packing, the gate verdicts, the cost and time arithmetic, `options.csv`'s shape (`python3 test_commercial.py`) |
 | [`options.csv`](options.csv) | 44 rows in the shared Pareto format (43 machine options, one partial buy) |
@@ -420,10 +478,11 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
+| [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller, condition, maker service, software, aluminum |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |
 | [`reads/`](reads) | The ECB reference rates used |
-| [`edison/`](edison) | The Edison query and, when fetched, its answer and references |
+| [`edison/`](edison) | The Edison literature check: query, answer, references, artifact and full trajectory |
 
 Run: `git fetch origin claude/pareto-safety-20261212` (for the gate until the branches merge), then
 `python3 commercial.py`.

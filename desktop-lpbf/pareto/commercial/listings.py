@@ -395,3 +395,109 @@ LISTINGS = [
          read="2026-12-12T06:55:30Z (rig)", status="estimate",
          notes="'Only 0 in stock' when read; the EUR 36,500 price is from a search extract."),
 ]
+
+# ---------------------------------------------------------------- aluminum, and the used market
+# From the Edison literature check (edison/commercial-machines/answer.md, LITERATURE_HIGH, 2026-12-12) and the
+# listings themselves. Edison worked from papers and reviews, not from makers' material lists, so "maker lists" means
+# a review says so and nothing here was read from the maker. Levels:
+#   published   a paper printed AlSi10Mg (or the alloy named) on this model
+#   maker lists a review says the maker lists aluminum; no paper on this model found
+#   other Al    another aluminum alloy was printed on it; AlSi10Mg not found
+#   not listed  the maker's compact material list (per a review) has no aluminum
+#   not found   Edison found no aluminum paper or parameter set
+#   not checked outside Edison's query, and not in the listing
+DOI = {
+    "martucci2021": "https://doi.org/10.3390/ma14185171",
+    "akturk2021": "https://doi.org/10.1016/j.jmrt.2021.11.062",
+    "khorasani2020": "https://doi.org/10.1007/s00170-020-05361-3",
+    "asnafi2021": "https://doi.org/10.3390/met11030458",
+    "ferreira2023": "https://doi.org/10.1007/s40964-023-00534-4",
+}
+_M100 = ("maker lists", "aluminum reported on the M 100 (Edison, from a 2020 review and a 2018 thesis; not read here)",
+         DOI["khorasani2020"])
+_TP1000 = ("maker lists", "the maker lists aluminum alloys (Edison, from two reviews); no AlSi10Mg paper on this model found",
+           DOI["ferreira2023"])
+_M270 = ("published", "AlSi10Mg single tracks on an EOSINT M 270 at 200 W (Martucci et al. 2021, as cited by Edison)",
+         DOI["martucci2021"])
+_DMP100 = ("not listed", "3D Systems' compact DMP material list gives CoCr, 17-4PH and 316L, not aluminum (Edison, from "
+           "Asnafi 2021)", DOI["asnafi2021"])
+_NF = ("not found", "no aluminum paper or parameter set found (Edison)", "")
+_NC = ("not checked", "outside this run's literature check; ask the maker", "")
+ALUMINUM = {
+    "N-MX100": _NF, "N-MX100PRO": _NF, "N-MX120": _NF,
+    "N-XM200G": ("maker lists", "the maker lists aluminum alloys (Edison, from a 2023 review); the published work on it "
+                 "that Edison found is 316L", DOI["ferreira2023"]),
+    "N-MPRINT": ("not found", "nitrogen by default, and aluminum needs argon; no AlSi10Mg parameter set found (Edison)", ""),
+    "N-MYSINT100": ("other Al", "Scalmalloy (Al-Mg-Sc) printed at INFN-LNGS (Edison); the listing says the RM pack (glovebox, "
+                    "< 100 ppm O2) is needed for Al", DOI["khorasani2020"]),
+    "N-FUSIONS": _NC, "N-METALONE": _NC, "N-XBUILD1000": _TP1000, "N-EOSM100R": _M100, "N-RITON-MLAB": _NC,
+    "N-ZRAPID-ISLM160": _NC, "N-MATRIX-SLM120D": _NC, "K-SNOWPOD": _NC,
+    "K-METAL1": ("not found", "a 60 W 445 nm diode: far below the 200-300 W the process run uses for AlSi10Mg", ""),
+    "K-SCRAP1": ("not found", "no validated aluminum process or aluminum-rated filter found (Edison)", ""),
+    "U-MLAB200R-US": ("published", "AlSi10Mg on an Mlab cusing 200R (Akturk et al. 2021)", DOI["akturk2021"]),
+    "U-EOSM270-US": _M270, "U-EOSM270-DE": _M270,
+    "U-EOSM280-US": ("published", "AlSi10Mg on the EOSINT M 270/M 280 family (Edison); the M 280 itself not checked",
+                     DOI["martucci2021"]),
+    "U-DMPD100-US": _DMP100, "U-PROXDMP100-GB": _DMP100,
+    "U-PROXDMP200-US": ("not listed", "not confirmed on the compact ProX DMP models (Edison, from Asnafi 2021)",
+                        DOI["asnafi2021"]),
+    "U-PROXDMP320-US": ("not checked", "3D Systems lists aluminum for its 300 mm machines (Edison: DMP Flex 350 and up); "
+                        "the ProX DMP 320 itself not checked", DOI["asnafi2021"]),
+    "U-MLAB100R-CZ": ("published", "AlSi10Mg on an Mlab cusing R (100 W) at 75-95 W, 20-25 um layers (Martucci et al. "
+                      "2021); this unit ran CoCr only", DOI["martucci2021"]),
+    "U-EOSM100D-BA": (_M100[0], _M100[1] + "; a Dental unit may be limited to dental CoCr until converted", _M100[2]),
+    "U-EOSM100-NL": _M100,
+    "U-TP1000-RO": _TP1000, "U-TP1000-FR": (_TP1000[0], _TP1000[1] + "; this unit did dental work", _TP1000[2]),
+    "U-TP1000-RS": _TP1000,
+    "U-ORLAS-DE": _NF, "U-SLM125HL-DE": _NC, "U-LT30SLM-DE": _NC, "U-SLM280-US": _NC,
+    "X-REALIZER50-DE": ("other Al", "EN AW-2618 and Al-Cu alloys printed on an SLM 50 at 100 W (Edison)", ""),
+    "X-AM250-DE": ("published", "AlSi10Mg on the AM250/AM400 (Edison, from a 2020 thesis)", ""),
+}
+
+# Seller, condition, maker service and software, per used or maker-refurbished listing. From the listing (or the
+# maker's own page) where it says so. "Not checked" means no rating or review was read: this run's search allowance
+# was gone. The service lines marked (Edison) are Edison's summary of industry practice, which it gave without sources.
+_EOS_SVC = "EOS: a paid inspection before it services a resold machine is usual (Edison)"
+_3DS_SVC = "3D Systems: a paid inspection and a software-entitlement review are usual (Edison)"
+_CL_SVC = "Colibrium Additive (ex-GE Concept Laser): license transfer not guaranteed; confirm in writing (Edison)"
+_TP_SVC = "TRUMPF's TruPrint 1000 is now sold by ATLIX (Southlake TX) as the xBUILD 1000: ask ATLIX whether it services it"
+_SLM_SVC = "Nikon SLM: inspection and license transfer may be required (Edison)"
+SERVICE = {
+    "N-EOSM100R": dict(seller="EOS itself (EOS Store, maker-refurbished)", service="EOS, until it phases out M 100 support "
+                       "in September 2027 (EOS Store)", software="latest software included (listing)"),
+    "U-MLAB100R-CZ": dict(seller="a Czech metal-AM reseller authorized by the maker (listing); reputation not checked",
+                          service=_CL_SVC, software="not stated: ask"),
+    "U-MLAB200R-US": dict(seller="BPAI LLC, a general surplus dealer: 4.5 stars on Machinio", service=_CL_SVC,
+                          software="not stated: ask"),
+    "U-EOSM100D-BA": dict(seller="machinery dealer, Banja Luka (Machineseeker); not checked",
+                          service="EOS phases out M 100 support in September 2027 (EOS Store). " + _EOS_SVC,
+                          software="EOSPRINT is licensed to the serial number (Edison): ask"),
+    "U-EOSM100-NL": dict(seller="Inframotion 3D, a third-party refurbisher run by ex-EOS technicians (listing); not checked",
+                         service="the refurbisher; EOS support for the M 100 ends September 2027", software="not stated: ask"),
+    "U-TP1000-RO": dict(seller="machinery dealer, Botosani (Machineseeker); not checked", service=_TP_SVC,
+                        software="not stated: ask"),
+    "U-TP1000-FR": dict(seller="used-AM dealer, St-Malo, offering inspection, training and refurbishing (listing)",
+                        service="the dealer's refurbishing; " + _TP_SVC, software="not stated: ask"),
+    "U-TP1000-RS": dict(seller="appraisal and valuation dealer, Serbia (Machinio); not checked", service=_TP_SVC,
+                        software="not stated: ask"),
+    "U-ORLAS-DE": dict(seller="machinery dealer, Emmelshausen (Machineseeker); not checked",
+                       service="discontinued: no maker service", software="ask for the software keys"),
+    "U-SLM125HL-DE": dict(seller="machinery dealer, Gueglingen; also on Exapro as-is, where-is; not checked",
+                          service=_SLM_SVC, software="not stated: ask"),
+    "U-EOSM270-DE": dict(seller="machinery dealer, Borken (Machineseeker; also Exapro, Turkey); not checked",
+                         service=_EOS_SVC, software="software included (listing); transfer: ask"),
+    "U-EOSM270-US": dict(seller="dealer on MachineTools.com; not checked",
+                         service="replaced 'to maintain compatibility with EOS service program requirements' (listing), so "
+                         "EOS may not service it", software="not stated: ask"),
+    "U-EOSM280-US": dict(seller="several dealers (MachineTools.com, Machinio); not checked", service=_EOS_SVC,
+                         software="not stated: ask"),
+    "U-DMPD100-US": dict(seller="dealer on MachineTools.com; not checked", service=_3DS_SVC,
+                         software="the dental version may be locked to dental alloys: ask"),
+    "U-PROXDMP200-US": dict(seller="dealer on MachineTools.com; not checked", service=_3DS_SVC, software="not stated: ask"),
+    "U-PROXDMP320-US": dict(seller="dealer on MachineTools.com; not checked", service=_3DS_SVC, software="not stated: ask"),
+    "U-PROXDMP100-GB": dict(seller="UniGreenScheme, a UK reseller of university surplus (LabX); no warranty (listing)",
+                            service=_3DS_SVC, software="not stated: ask"),
+    "U-LT30SLM-DE": dict(seller="machinery dealer, Borken (Machineseeker); not checked",
+                         service="DMG MORI (the Realizer line): not checked; ask", software="not stated: ask"),
+    "U-SLM280-US": dict(seller="dealer, Lafayette LA (Machinio); not checked", service=_SLM_SVC, software="not stated: ask"),
+}
