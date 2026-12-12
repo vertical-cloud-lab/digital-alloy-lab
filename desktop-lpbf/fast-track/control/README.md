@@ -73,7 +73,8 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
      Error/Ready output low; the supervisor polls the first at 5 Hz while scanning and watches the second, and stops
      on either. Whether this unit has back-reflection protection is a question for IPG with the serial number.
 - **Power:** the laser on its own 208/240 V, 15 A 2-pole circuit (label: 200-240 V, 10 A); everything else ~560 W
-  typical and 15.2 A at most (sum of rated inputs) on one 120 V 20 A circuit; a third circuit only if the laser turns
+  typical and 15.2 A at most (peak load; only the heater supply is counted at its rated input, and the rated inputs
+  sum to 23.1 A, see `pareto/controls/` and §13) on one 120 V 20 A circuit; a third circuit only if the laser turns
   out to be water-cooled (§3). FT-1T3 (2026-12-09) put the heaters on a Mean Well HRP-600-24: the T3 bed's eight
   cartridges draw 16.7 A at 24 V, over the LRS-350-24's 14.6 A (`../analysis/out/fea/thermal_t3.md`).
 
@@ -285,7 +286,7 @@ What that means:
 | Circuit | Loads | Typical | Max |
 |---|---|---:|---:|
 | A: 208 or 240 V 1-phase, 2-pole 15 A | IPG YLR-400-SM-EOS (label 200-240 V 10 A) | ~1.4 kW (estimate) | 10 A |
-| B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (sum of rated inputs; 16 A continuous allowed) |
+| B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (peak load, with the heater supply at its rated 7.6 A; 16 A continuous allowed). The rated inputs sum to 23.1 A, over 16 A, unless the supplies are right-sized (§13) |
 | C: 120 V 15-20 A (only if water-cooled) | chiller ~1.4 kW cooling (TEYU CW-5200 class) | ~0.6 kW | 6.7 A |
 
 **What the room must provide:**
@@ -651,6 +652,10 @@ existing changed apart from two new subcommands and a `--laser` option. There ar
   top of the calibration table: once the arrival measurement goes into `config.Laser.calibration`, a unit that
   gives 285 W at 100 % refuses a 297 W program instead of running it at 285 W, which `setpoint_pct` would do
   without saying so (`tests/test_ylr_ac.py`).
+
+**Power at 120 V** (`desktop-lpbf/pareto/controls/out/power-budget.md`): the YLR-300-AC draws about 8.8 A, so the
+laser and circuit B need two 20 A circuits. By the supplies' rated inputs, circuit B is 23.1 A as drawn. Right-sized
+supplies bring it to 15.9 A with the PC, or 12.9 A with the PC moved to the laser's circuit.
 
 **Arrival checks for a YLR-300-AC**, in addition to §5's (IPG's data sheet, rev 2/26, gives no pinout or protocol):
 - the serial port or IP address;
