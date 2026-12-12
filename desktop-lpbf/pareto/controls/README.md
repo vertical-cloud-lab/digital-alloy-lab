@@ -2,7 +2,7 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 86 rows, and each one was checked with the safety run's gate (`gate.py` 1.5). Eight fail it: four on
+There are 87 rows, and each one was checked with the safety run's gate (`gate.py` 1.7). Eight fail it: four on
 purpose, kept so the reason is on record, and four as findings. Costs and lead times are today's reads
 ([`reads.csv`](reads.csv), 118 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
@@ -28,7 +28,9 @@ gives is labeled an estimate.
    0.95. If the label shows more than 12.0 A, the PC and monitor can't share its circuit. They go on the counter
    circuit 1PA-20; a PC alone leaks less than a GFCI's 5 mA trip. A lab or retail PC in place of the Dell (3 A) must
    show at most 6.2 A beside the laser, or 3.1 A beside the right-sized cabinet. Everything on one circuit fails
-   ([`EL-CIRC-ONE`](options.csv)). Facilities decides; the asks are under
+   ([`EL-CIRC-ONE`](options.csv)). If the chamber is the FT-1V vacuum cube, its pump-purge pump (McMaster
+   4396K21, 7 A) fits neither circuit, so it goes on the counter circuit 1PA-20
+   ([`EL-PUMP-FT1V`](options.csv): 11 A there with the PC and monitor of plan C). Facilities decides; the asks are under
    [Day 0](#day-0-what-to-ask-and-order).
 2. **Buy right-sized supplies.** By strict nameplate sum, the cabinet as drawn is 23.1 A, over the 16 A that one
    cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). By load it is 14.0 A at warm-up and 11.0 A held.
@@ -288,8 +290,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   power factor 0.95, because IPG publishes no input current.
 - **Safety gate.** Each row that changes something the gate models is merged onto `gate.baseline()` with
   `gate.with_changes()` and checked with `gate.check()`. The gate is the safety run's
-  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.5 at `16588240`), and
-  [`out/gate-results.json`](out/gate-results.json) keeps every call. Gates 1.0, 1.4 and 1.5 give the same passes and
+  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.7 at `dac2b25f`), and
+  [`out/gate-results.json`](out/gate-results.json) keeps every call. Gates 1.0, 1.4, 1.5 and 1.7 give the same passes and
   failures for these rows. `schedule.py` also merges each bundle's rows into one design and checks that, over every
   area. All nine bundles pass ([`controls-schedule.md`](out/controls-schedule.md)).
 - **Reads** ([`reads.csv`](reads.csv)): opened pages (WebFetch), the lab Pi rig (headed Chrome through a lab Pi) for
@@ -345,7 +347,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 | File | What |
 |---|---|
-| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 86 rows; `out/gate-results.json` has each gate call |
+| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 87 rows; `out/gate-results.json` has each gate call |
 | [`power_budget.py`](power_budget.py) → [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
 | [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |

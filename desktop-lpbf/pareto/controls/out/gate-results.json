@@ -1,6 +1,6 @@
 {
- "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at 16588240",
- "gate_version": "1.5",
+ "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at dac2b25f",
+ "gate_version": "1.7",
  "results": [
   {
    "option_id": "EL-CIRC-A-PC",
@@ -1373,6 +1373,129 @@
    }
   },
   {
+   "option_id": "EL-PUMP-FT1V",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        7.0,
+        3.0,
+        1.0
+       ],
+       "assigned_to": "counter receptacles",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-PUMP-FT1V-ON-LASER",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.0,
+        7.0
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "ELE-01"
+    ],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "ELE-01",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "why": "1PA-12: 19.8 A continuous on a 20 A breaker (limit 16.0 A)",
+      "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
+     }
+    ]
+   }
+  },
+  {
+   "option_id": "EL-PUMP-FT1V-ON-CABINET",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        12.9,
+        7.0
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "ELE-01"
+    ],
+    "needs": [
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "ELE-01",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "why": "new 120 V 20 A (cabinet): 19.9 A continuous on a 20 A breaker (limit 16.0 A)",
+      "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
+     }
+    ]
+   }
+  },
+  {
    "option_id": "EL-PSU-RIGHT-DIN",
    "changes": {
     "electrical": {
@@ -1730,7 +1853,7 @@
      {
       "rule": "LAS-07",
       "text": "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
-      "why": "achieved PL b < PLr d",
+      "why": "achieved PL 'b' is not 'd' or 'e' (PLr d)",
       "source": "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops)"
      }
     ]
@@ -2037,7 +2160,7 @@
      {
       "rule": "GAS-06",
       "text": "With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point.",
-      "why": "no ppm-range chamber O2 measurement",
+      "why": "no ppm-range chamber O2 measurement (gas.chamber_o2_trace = False)",
       "source": "IFC 2024 \u00a7319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2)"
      }
     ]

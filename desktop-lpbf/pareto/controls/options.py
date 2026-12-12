@@ -384,6 +384,46 @@ def build(G, gate_src, pb, reads):
                "supplies: they go on the back panel where the HRP-600-24 was, not on rail A (check the layout in "
                "CAD). EL-PSU-RIGHT-DIN keeps everything on DIN rail, with less margin."))
 
+    # ---------------- FT-1V's pump-purge pump: a 120 V motor load the other rows don't carry ----------------
+    PUMP_A, PUMP_TABLE_A = 7.0, 9.8          # McMaster 4396K21 listing (1/2 hp, 7 A at 115 V); NEC Table 430.248, 1/2 hp
+    ok_pump, note_pump = gate_eval(G, "EL-PUMP-FT1V", {"electrical": {"circuits": [
+        circ("1PA-20 (GFCI counter, general use)", [PUMP_A, PC_A, MONITOR_A], assigned="counter receptacles",
+             pending=True)]}}, areas=("electrical",))
+    ok_pl, note_pl = gate_eval(G, "EL-PUMP-FT1V-ON-LASER", {"electrical": {"circuits": [
+        circ("1PA-12", [8.8, PC_A, MONITOR_A, PUMP_A], assigned=MX120, pending=True)]}}, areas=("electrical",))
+    ok_pc, note_pc = gate_eval(G, "EL-PUMP-FT1V-ON-CABINET", {"electrical": {"circuits": [
+        circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1), PUMP_A], new=True)]}}, areas=("electrical",))
+    add(option_id="EL-PUMP-FT1V", area="electrical",
+        description="FT-1V's pump-purge pump (McMaster 4396K21 rotary vane, 1/2 hp, 7 A at 115 V, NEMA 5-15 plug) on "
+                    "the counter circuit 1PA-20, with the PC and monitor in plan C; not on the laser's or the "
+                    "cabinet's circuit",
+        vendor="BYU Facilities (an existing receptacle)", part_numbers="1PA-20 receptacle", qty=1, cost_low_usd=0,
+        cost_exp_usd=0, cost_high_usd=0, lead_days_low=4, lead_days_exp=7, lead_days_high=14, byu_hours=0.2,
+        safety_pass=ok_pump,
+        safety_notes=note_pump + f" (1PA-20: pump {PUMP_A} A + PC {PC_A} A + monitor {MONITOR_A} A). On the laser's "
+                                 f"circuit with the PC: {note_pl.split(';')[0]}. On the right-sized cabinet's "
+                                 f"circuit: {note_pc.split(';')[0]}.",
+        function_metrics=metrics(circuits_needed=0, peak_current=f"{PUMP_A} A running (McMaster); a 1/2 hp motor's "
+                                                                 "start draws several times that for a fraction of a "
+                                                                 "second (estimate)",
+                                 integration_hours="0.2 h (estimate: plug in, label)",
+                                 circuit_1PA_20_A=f"{PUMP_A + PC_A + MONITOR_A:.1f} A with the PC and monitor (plan C); "
+                                                  f"{PUMP_A} A alone",
+                                 if_unmarked_A=f"{PUMP_TABLE_A} A (NEC Table 430.248, 1/2 hp at 115 V): "
+                                               f"{PUMP_TABLE_A + PC_A + MONITOR_A:.1f} A on 1PA-20, still under 16 A",
+                                 on_laser_circuit=f"{8.8 + PC_A + MONITOR_A + PUMP_A:.1f} A with the PC and monitor: "
+                                                  f"{'pass' if ok_pl == 'yes' else 'fails'}; {8.8 + PUMP_A:.1f} A "
+                                                  "without them",
+                                 on_cabinet_circuit=f"{cab_right_sdr + PUMP_A:.1f} A: "
+                                                    f"{'pass' if ok_pc == 'yes' else 'fails'}"),
+        status="datasheet", source_url="https://www.mcmaster.com/4396K21/", read_utc="2026-11-17T20:44Z",
+        notes="Only if the chamber is the FT-1V vacuum cube (parts.csv E3; the optimizer's pump_circuit flag). The "
+              "pump's 7 A is McMaster's listing as recorded in desktop-lpbf/mcmaster-parts.csv (read 2026-11-17), "
+              "not re-read today. It runs during pump-purge, before the laser is enabled, but a branch circuit is "
+              "sized for what can run at once. The counter circuit is a GFCI: a small motor leaks well under 5 mA, "
+              "and a trip there stops the purge or the PC, never the hardware safety chain. Facilities confirms "
+              "the counter circuit has 11 A to spare.")
+
     # ---------------- all-DIN-rail variant: keeps the HDR-150-15 pair; the PC must go on the laser's circuit ----------------
     din_cab = round(np_drawn["t3|SDR-480-24"] - PC_A - (2.6 - 1.4) - (2.5 - 1.4), 1)   # SDR-240->SDR-120-24, PS14S->SDR-120-48
     ok_din, note_din = gate_eval(G, "EL-PSU-RIGHT-DIN", {"electrical": {"circuits": [
