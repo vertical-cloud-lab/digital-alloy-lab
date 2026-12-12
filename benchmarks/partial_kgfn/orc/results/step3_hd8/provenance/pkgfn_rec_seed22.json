@@ -1,0 +1,80 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16315819",
+  "SLURM_ARRAY_JOB_ID": "16315797",
+  "SLURM_ARRAY_TASK_ID": "22",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "8",
+  "SLURM_MEM_PER_NODE": "24576",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-pkgfn-rec"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-12T09:29:38Z",
+ "utc_end": "2026-12-12T09:35:32Z",
+ "commit": "d5160b8f18e323bc55089410243b888ec32ad335",
+ "code_snapshot": "code/d5160b8f18e3",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.pkgfn_rec --root out/step3_hd8 --seed 22 --workers 8"
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/step3_hd8/init/seed22.json",
+   "bytes": 5893,
+   "sha256": "14053348c2dc038522ff8fdc9d8c2150cd63295c1fadf8fa2d027715b7cf7bc3"
+  },
+  {
+   "path": "out/step3_hd8/optimum.json",
+   "bytes": 131,
+   "sha256": "c1d590d3c7951953e60964d31db802c7ba0376e9c4d2c42365020040661a26e2"
+  },
+  {
+   "path": "out/step3_hd8/pkgfn/q1/pending_map_seed22.json",
+   "bytes": 68263,
+   "sha256": "cb6c458dd6f2094716ff99e44eabffc5127952fa3480e21e9e40b3c2b69afea8"
+  },
+  {
+   "path": "out/step3_hd8/pkgfn/q1/pending_point_seed22.json",
+   "bytes": 72078,
+   "sha256": "a45b076b8807c05f04e77e1ba34f49ea9bfe420fdc37eb2ae0201328bea4ce8c"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/step3_hd8/pkgfn_rec/q1/pending_map_seed22.json",
+   "bytes": 5603,
+   "sha256": "932ef56f0a9877f0eb71bf7fe9e3877fd52b7c084fbabb46a1d19ea0697b96b0"
+  },
+  {
+   "path": "out/step3_hd8/pkgfn_rec/q1/pending_point_seed22.json",
+   "bytes": 4257,
+   "sha256": "27311a8031b50072dc1c295b87936c8744c6a8484d34edce8b2a7181e17e4476"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/step3_hd8/pkgfn_rec/logs/pkgfn_rec_seed22.log",
+   "bytes": 1072,
+   "sha256": "bcf1a0da27d3b21831aaa4c3cd507abebffec74f540a3381c0533ae6eb5844cc"
+  }
+ ]
+}

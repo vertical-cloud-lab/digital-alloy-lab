@@ -10,7 +10,8 @@ methods are compared seed by seed: intervals are percentile bootstraps over seed
 (2000 resamples), resampling the same seeds for every curve, and differences are
 bootstrapped as paired per-seed differences. Regret is the simple regret ``f* - f``
 (EIFN: best observed final output; pKGFN: the true value at its recommended point,
-since a partial evaluation yields no final output). Curves average ``log10(regret)``
+since a partial evaluation yields no final output, where the recommendation is the
+posterior-mean maximizer found by ``pkgfn_rec.py``, every 280 of cost). Curves average ``log10(regret)``
 (floored at 1e-6), i.e. a geometric mean, because regret spans several decades.
 """
 
@@ -58,15 +59,37 @@ def style(ax):
 # ---------------------------------------------------------------------------
 
 
-def load_step3(root: Path) -> dict:
+def load_step3(root: Path, refined_only: bool = True) -> dict:
     """``runs[(family, q, method, variant)][seed] = record``; ``variant`` is the node GPs
-    (``saas``, ``point``, ``map``, ``per_sample``, ``moment``) plus any control-run tag."""
+    (``saas``, ``point``, ``map``, ``per_sample``, ``moment``) plus any control-run tag.
+
+    A pKGFN run's regret is its refined recommendation (``pkgfn_rec.py``) at the costs it
+    was scored at: its ``history`` becomes those checkpoints and the run's own per-batch
+    history moves to ``history_full``. The run's recorded regret is the best of a fixed
+    1024-point grid, which floors at 0.0601 on Manu. With ``refined_only``, pKGFN runs not
+    scored yet are left out."""
     runs: dict = defaultdict(dict)
-    for p in sorted(root.glob("*/q*/*_seed*.json")):
-        r = json.loads(p.read_text())
-        variant = r.get("nodes", "saas") + r.get("settings", {}).get("tag", "")
-        runs[(r["family"], r["q"], r["method"], variant)][r["seed"]] = r
+    for fam in ("eifn", "pkgfn"):
+        for p in sorted((root / fam).glob("q*/*_seed*.json")):
+            r = json.loads(p.read_text())
+            if fam == "pkgfn":
+                rp = root / "pkgfn_rec" / p.relative_to(root / fam)
+                if rp.exists():
+                    rr = json.loads(rp.read_text())
+                    r["history_full"] = r["history"]
+                    r["history"] = [{"cost": c["cost"], "wall": c["wall"], "regret_recommended": c["regret"],
+                                     "regret_grid": c["regret_grid"]} for c in rr["checkpoints"]]
+                    r["grid_match"] = rr["grid_match"]
+                elif refined_only:
+                    continue
+            variant = r.get("nodes", "saas") + r.get("settings", {}).get("tag", "")
+            runs[(r["family"], r["q"], r["method"], variant)][r["seed"]] = r
     return runs
+
+
+def hist(r: dict) -> list:
+    """The run's own per-batch history (a pKGFN run's ``history`` holds its checkpoints)."""
+    return r.get("history_full", r["history"])
 
 
 def regret_key(family: str) -> str:
@@ -96,7 +119,8 @@ def curve(rec: dict, family: str, grid: np.ndarray, axis: str, key: str | None =
 
 
 def wall_total(rec: dict) -> float:
-    return rec["history"][-1]["wall"] - rec["history"][0]["wall"]
+    h = hist(rec)
+    return h[-1]["wall"] - h[0]["wall"]
 
 
 def boot_mean(M: np.ndarray, idx: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -122,6 +146,9 @@ def seeds_common(runs: dict, keys: list) -> list[int]:
 
 
 NAMES = {"eifn": "EIFN", "pkgfn": "pKGFN"}
+# costs for the paired comparisons: EIFN's regret moves at every full evaluation (70);
+# pKGFN's refined recommendation is scored every 280 (pkgfn_rec.CHECK_COSTS)
+MID_COSTS = {"eifn": (1260.0, 1750.0), "pkgfn": (1120.0, 1680.0)}
 COST_GRID = np.arange(INIT_COST, INIT_COST + 24 * FULL + 1, 10.0)
 FINAL = COST_GRID[-1:]
 
@@ -175,9 +202,9 @@ def comparison_table(runs, fam, keys, ref, seeds, lines, mid_cost=None, title=""
                     row += f" {dm:+.2f} [{dlo:+.2f}, {dhi:+.2f}] |"
             d = fin - fin_ref
             row += " |" if k == ref else f" {int((d < -1e-12).sum())} of {len(seeds)} ({int((np.abs(d) <= 1e-12).sum())}) |"
-        acq = np.mean([np.mean([e["acq_seconds"] for e in r["history"][1:]]) for r in rs])
-        fit = np.mean([np.mean([e["fit_seconds"] for e in r["history"][1:]]) for r in rs])
-        nb = np.mean([len(r["history"]) - 1 for r in rs])
+        acq = np.mean([np.mean([e["acq_seconds"] for e in hist(r)[1:]]) for r in rs])
+        fit = np.mean([np.mean([e["fit_seconds"] for e in hist(r)[1:]]) for r in rs])
+        nb = np.mean([len(hist(r)) - 1 for r in rs])
         tr = sum(bool(r.get("truncated")) for r in rs)
         row += f" {np.mean([wall_total(r) for r in rs]):.0f} | {acq:.1f} | {fit:.1f} | {nb:.1f} | {tr} |"
         lines.append(row)
@@ -210,6 +237,11 @@ def step3(runs: dict, lines: list[str]) -> None:
                  "8-point design (560) plus 1680, i.e. 24 full evaluations for EIFN. Seeds are matched: every "
                  "method of a seed starts from the same design and the same initial NUTS fit. Log10 differences "
                  "are paired per seed (negative: the row is better than the reference).\n")
+    lines.append("EIFN's regret is that of the best full evaluation so far. pKGFN's is that of its recommendation, the "
+                 "maximizer of the final node's posterior mean (L-BFGS-B from the best 8 of 1024 Sobol points), "
+                 "rebuilt after the run every 280 of cost by `pkgfn_rec.py`: the run's own record took the best of the "
+                 "1024 points, and the best of those has regret 0.0601. So pKGFN curves are steps at 560, 840, ..., "
+                 "2240.\n")
     main_keys = {fam: [(fam, 1, "pending", "saas")] + [(fam, q, m, "saas") for q in (2, 4, 8) for m in ("pending", "fantasy")]
                  for fam in ("eifn", "pkgfn")}
     for fam in ("eifn", "pkgfn"):
@@ -223,14 +255,15 @@ def step3(runs: dict, lines: list[str]) -> None:
         comparison_table(runs, fam, keys, None, seeds, lines,
                          title=f"**{NAMES[fam]}**, {len(seeds)} seeds (seeds {seeds[0]}-{seeds[-1]}, every run finished):")
         lines.append(f"Paired, MC pending points minus fantasy models (log10 regret; negative: pending is better), {NAMES[fam]}:\n")
-        lines.append("| q | at cost 1260 | at cost 1750 | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |")
+        c1, c2 = MID_COSTS[fam]
+        lines.append(f"| q | at cost {c1:.0f} | at cost {c2:.0f} | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |")
         lines.append("|---|---|---|---|---|---|")
         idx = RNG.integers(0, len(seeds), size=(B, len(seeds)))
         for q in (2, 4, 8):
             a = [runs[(fam, q, "pending", "saas")][s] for s in seeds]
             f = [runs[(fam, q, "fantasy", "saas")][s] for s in seeds]
             cells = []
-            for c in (1260.0, 1750.0, 2240.0):
+            for c in (c1, c2, 2240.0):
                 d = np.array([curve(x, fam, np.array([c]), "cost")[0] - curve(y, fam, np.array([c]), "cost")[0] for x, y in zip(a, f)])
                 m, lo, hi = boot_ci(d, idx)
                 cells.append(f"{m:+.2f} [{lo:+.2f}, {hi:+.2f}]")
@@ -355,9 +388,9 @@ def options_and_saasbo(runs: dict, runs_hd: dict, lines: list[str]) -> None:
             variants = ["saas", "per_sample", "moment", "point", "map"] if fam == "eifn" else ["saas", "point", "map"]
             keys = [(fam, 1, "pending", v) for v in variants if rr.get((fam, 1, "pending", v))]
             seeds = seeds_common(rr, keys)
-            if len(keys) < 2 or not seeds:
+            if len(keys) < 2 or not seeds or (fam, 1, "pending", "saas") not in keys:
                 continue
-            comparison_table(rr, fam, keys, (fam, 1, "pending", "saas"), seeds, lines, mid_cost=1260.0,
+            comparison_table(rr, fam, keys, (fam, 1, "pending", "saas"), seeds, lines, mid_cost=MID_COSTS[fam][0],
                              title=f"**{NAMES[fam]}, {title}**, {len(seeds)} seeds; reference: SAAS draws with (a)",
                              labels={(fam, 1, "pending", "saas"): "(a) SAAS draws, aligned"})
             panels.append((title, fam, rr, keys, seeds))
@@ -396,7 +429,7 @@ def pkgfn_nodes(runs: dict, lines: list[str]) -> None:
         rs = list(runs[k].values())
         counts = np.zeros(4)
         for r in rs:
-            for e in r["history"][1:]:
+            for e in hist(r)[1:]:
                 for c in e.get("chosen", []):
                     counts[c["node"]] += 1
         share = counts / max(1, counts.sum())
@@ -545,7 +578,7 @@ def wilson(lines: list[str]) -> None:
     ax.set_title("discrete, exact: greedy / best batch", fontsize=9, color=TEXT, loc="left")
     ax = axes[1]
     style(ax)
-    cols = {R: c for R, c in zip(Rs, [ORANGE, AQUA, BLUE])}
+    cols = {R: c for R, c in zip(Rs, ["#84b9f3", "#257de0", "#0e3d7e"])}  # ordinal: a light-to-dark blue ramp
     for i, q in enumerate(sorted(C)):
         for j, R in enumerate(Rs):
             g = np.array([x["ratio_to_best_any"] for x in C[q][R] if x["ratio_to_best_any"] is not None])
@@ -636,7 +669,7 @@ def main() -> None:
         runs = load_step3(RES / "step3")
         runs_hd = load_step3(RES / "step3_hd8")
         step3(runs, lines)
-        pkgfn_nodes(runs, lines)
+        pkgfn_nodes(load_step3(RES / "step3", refined_only=False), lines)
         options_and_saasbo(runs, runs_hd, lines)
         equivalence(runs, lines)
     if args.part in ("all", "scaling"):
