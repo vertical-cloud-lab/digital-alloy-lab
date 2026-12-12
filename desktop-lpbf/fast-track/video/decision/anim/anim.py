@@ -444,6 +444,9 @@ class Clip:
             cs = np.einsum("ij,ij->i", nrm @ R.T, to) / np.maximum(np.linalg.norm(to, axis=1), 1e-9)
             facing = cs >= math.sin(math.radians(10.0))
             vis = np.asarray(r["visible"], bool)
+            cut = self.cuts.get(n)
+            if cut is not None and "normal" in cut:      # points on the half the section takes away are not drawn
+                vis = vis & (((Pw - np.asarray(cut["origin"], float)) @ np.asarray(cut["normal"], float)) <= 0.0)
             feats.append(dict(mate=n, strict=float(vis.mean()), facing_share=float(facing.mean()),
                               facing=float(vis.sum() / max(1, facing.sum()))))
         return dict(fraction=float(v["fraction"]), in_frame=float(v["in_frame"]), unoccluded=float(v["unoccluded"]),
@@ -498,8 +501,11 @@ class Clip:
                 continue
             p = self.parts[n]
             pd = VZ.to_polydata(apply(self.X.get(n), p.V).astype(np.float32), p.F)
-            kept = VZ.section([pd], normal, origin, cap=True)[0]
-            gone = pd.clip(normal=tuple(map(float, normal)), origin=tuple(map(float, origin)), invert=False)
+            try:
+                kept = VZ.section([pd], normal, origin, cap=True)[0]
+                gone = pd.clip(normal=tuple(map(float, normal)), origin=tuple(map(float, origin)), invert=False)
+            except Exception:                            # a mesh the cap cannot close: left whole
+                continue
             if gone.n_cells == 0:
                 continue
             if kept.n_cells:
@@ -758,7 +764,8 @@ class Clip:
                     feature_min_facing=facing, joint_frames_measured=len(fr),
                     feature_definition="each mate's vertices within 2 mm of the group at its place whose surface faces "
                                        "the group (direct3's feature, plus the facing filter), up to 160 points with "
-                                       "their outward normals; hidden by anything but the group going onto it")
+                                       "their outward normals; hidden by anything but the group going onto it, and "
+                                       "points on a half that the section takes away count as hidden")
         ok_a = min(fr) >= NEED_A
         ok_f = strict is None or strict >= NEED_F
         ok_ff = facing is None or facing >= NEED_F
@@ -779,6 +786,161 @@ class Clip:
         step["t_end"] = round(self.t(), 2)
         self.steps.append(step)
         log(f"  step {step['id']}: {label} | path {step['path']} | visible {step['visible_min']:.2f}/"
+            f"{step['visible_median']:.2f} | feat strict {strict} facing {facing} | ghost {len(ghost)} | "
+            f"{'PASS' if step['pass'] else 'pass on the facing side' if step['pass_facing_side'] else 'FAIL'} {step['why']}")
+        return step
+
+    def swing(self, label, group, point, axis, deg, sec=2.4, ignore=(), sid=None, note="", check_deg=2.0):
+        """One step: the group (a door and what rides on it) turned by deg about a real hinge, from where it is now to
+        its place. The swing is checked every check_deg degrees against everything in the scene but the parts whose
+        names start with `ignore` (the pivot's own), with the surface test of a carried path; the group's visible
+        fraction and its mates' features are measured over the last quarter of the swing and the hold. A blocked
+        swing is not drawn: the group fades out where it is and in at its place, and the step says so."""
+        group = [n for n in group if n in self.shown]
+        t_begin = self.t()
+        base = {n: self.X.get(n) for n in group}
+        self.dynamic |= set(group)
+        ign = [n for n in self.order if n in self.shown and n.startswith(tuple(ignore))] if ignore else []
+
+        def pose(a):
+            Mh = VZ.hinge(point, axis, a)
+            return {n: (Mh if base[n] is None else Mh @ VZ._xform_matrix(base[n])) for n in group}
+
+        def put(Xs):
+            for n in group:
+                self.world.put(n, apply(Xs[n], self.parts[n].V).astype(np.float32), self.parts[n].F)
+        end = pose(deg)
+        home = all(np.allclose(np.asarray(end[n], float), np.eye(4), atol=1e-6) for n in group)
+        put(end)
+        at = self.rest_ok(group)
+        k_chk = max(1, int(math.ceil(abs(deg) / check_deg)))
+        bad = None
+        for i in range(k_chk, -1, -1):
+            put(pose(deg * i / k_chk))
+            h = self.world.hits(group, np.zeros(3), ign, contain=False)
+            if h:
+                bad = (deg * (k_chk - i) / k_chk, h[0])
+                break
+        why = (f"clear, checked every {abs(deg) / k_chk:.1f} deg of the swing" +
+               (f" against everything but {', '.join(ignore)} (the pivot's own parts)" if ignore else "") +
+               (f" ({len(at)} pairs the model draws overlapping at rest allowed that deep)" if at else "")) if bad is None \
+            else (f"blocked {abs(bad[0]):.0f} deg before its place: {bad[1][0][:44]} meets {bad[1][1][:54]} "
+                  f"({bad[1][2]:.1f} mm deep)")
+        for n in group:
+            self.X[n] = end[n]
+        mates = self.mates_of(group)
+        cam = self.cam
+        seat = self.measure(group, mates, cam, off=end[group[0]])
+        ghost = list(seat["ghost"])
+        mate_names = [m[0] for m in mates]
+        step = dict(id=sid or f"{self.name}-{len(self.steps) + 1}", label=label, active=group, mates=mate_names,
+                    section=bool(self.cuts), cut=sorted(self.cuts), ghosted=ghost, camera=cam.name,
+                    path=f"swung {abs(deg):.0f} deg about its hinge" if bad is None else "fade in at its place",
+                    path_check=why, t_start=round(t_begin, 2), about=[list(map(float, point)), list(map(float, axis))])
+        if note:
+            step["note"] = note
+        k_step = len(self.steps)
+        focus = set(group) | set(mate_names)
+        self.dynamic |= set(ghost) | focus
+        self.accent = frozenset(group)
+
+        def styles(g):
+            st = {n: (self.gm, self.parts[n].op * (1 - g) + min(self.parts[n].op, GHOST_OP) * g) for n in ghost}
+            for n in focus:
+                st[n] = (self.gm * (1 - g), self.parts[n].op)
+            return st
+        n_r = int(RAMP * FPS)
+        joint = []
+        if bad is None:
+            n = max(2, int(round(sec * FPS)))
+            for k in range(1, n + 1):
+                Xs = pose(deg * ease(k / n))
+                for nm in group:
+                    self.X[nm] = Xs[nm]
+                self.style = styles(ease(min(1.0, k / n_r)))
+                self.emit(k_step)
+                self.audit["frames"] += 1
+                if k >= 0.75 * n:
+                    joint.append((len(self.frames) - 1, Xs[group[0]]))
+                if k % 3 == 0 or k == n:                 # the frame audit: the drawn angles, re-checked
+                    put(Xs)
+                    h = self.world.hits(group, np.zeros(3), ign, contain=False)
+                    self.audit["moving"] += 1
+                    if h:
+                        self.audit["pairs"].append(dict(step=step["id"], frame=len(self.frames) - 1, mover=h[0][0],
+                                                        other=h[0][1], depth=round(float(h[0][2]), 2)))
+            t_joint = joint[0][0] / FPS
+        else:
+            for nm in group:
+                self.X[nm] = base[nm] if base[nm] is not None else np.eye(4)
+            n_f = int(0.6 * FPS)
+            for k in range(1, n_f + 1):
+                self.style = styles(ease(k / n_f))
+                for nm in group:
+                    self.style[nm] = (0.0, self.parts[nm].op * (1 - ease(k / n_f)))
+                self.emit(k_step)
+            for nm in group:
+                self.X[nm] = end[nm]
+            t_joint = self.t()
+            for k in range(1, n_f + 1):
+                for nm in group:
+                    self.style[nm] = (0.0, self.parts[nm].op * ease(k / n_f))
+                self.emit(k_step)
+            self.style = styles(1.0)
+        for nm in group:
+            self.X[nm] = end[nm]
+        put(end)
+        hold0 = len(self.frames)
+        self.hold(HOLD_S, k_step)
+        joint += [(hold0 + 2, end[group[0]]), (len(self.frames) - 1, end[group[0]])]
+        fr, feats = [], {}
+        for i, (kf, Xg) in enumerate(joint):
+            if 0 < i < len(joint) - 2 and i % 3:
+                continue
+            for nm in group:
+                self.X[nm] = Xg
+            r = self.measure(group, mates, cam, off=Xg, ghost=ghost)
+            fr.append(r["fraction"])
+            for f in r["features"]:
+                feats.setdefault(f["mate"], []).append((f["strict"], f["facing"], f["facing_share"]))
+        for nm in group:
+            if home:
+                self.X.pop(nm, None)
+            else:
+                self.X[nm] = end[nm]
+        if home:
+            for nm in group:
+                self.world.put(nm, self.parts[nm].V, self.parts[nm].F)
+        fmin = {m: dict(strict_min=round(min(x[0] for x in v), 3), facing_min=round(min(x[1] for x in v), 3),
+                        facing_share=round(min(x[2] for x in v), 3)) for m, v in feats.items()}
+        strict = min([v["strict_min"] for v in fmin.values()], default=None)
+        facing = min([v["facing_min"] for v in fmin.values()], default=None)
+        step.update(t_joint_start=round(t_joint, 2), visible_min=round(min(fr), 3),
+                    visible_median=round(float(np.median(fr)), 3), features=fmin, feature_min_strict=strict,
+                    feature_min_facing=facing, joint_frames_measured=len(fr),
+                    feature_definition="each mate's vertices within 2 mm of the group at its place whose surface faces "
+                                       "the group, up to 160 points with their outward normals; hidden by anything but "
+                                       "the group closing onto it, and points on a half that the section takes away "
+                                       "count as hidden")
+        ok_a = min(fr) >= NEED_A
+        ok_f = strict is None or strict >= NEED_F
+        ok_ff = facing is None or facing >= NEED_F
+        step["pass"] = bool(ok_a and ok_f)
+        step["pass_facing_side"] = bool(ok_a and ok_ff)
+        step["why"] = ("" if step["pass"] else
+                       "; ".join(x for x in [None if ok_a else f"the group is {min(fr):.0%} visible",
+                                             None if ok_f else f"a feature is {strict:.0%} visible over all its points"
+                                             + (f" ({facing:.0%} of the side that faces the camera)" if ok_ff else "")]
+                                 if x))
+        n_r = int(0.4 * FPS)
+        for k in range(1, n_r + 1):
+            self.style = styles(1 - ease(k / n_r))
+            self.emit(k_step)
+        self.style = {}
+        self.accent = frozenset()
+        step["t_end"] = round(self.t(), 2)
+        self.steps.append(step)
+        log(f"  step {step['id']}: {label} | {step['path']} ({why[:90]}) | visible {step['visible_min']:.2f}/"
             f"{step['visible_median']:.2f} | feat strict {strict} facing {facing} | ghost {len(ghost)} | "
             f"{'PASS' if step['pass'] else 'pass on the facing side' if step['pass_facing_side'] else 'FAIL'} {step['why']}")
         return step

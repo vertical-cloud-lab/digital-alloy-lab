@@ -313,11 +313,45 @@ def inside_cam(clip, st, groups, prev=None, tag=" B", lift=(0.0, -25.0, 25.0), s
         clip.shown |= set(gone)
 
 
+BORE_N, BORE_O = (0.0, -1.0, 0.0), (0.0, 0.0, 0.0)   # the bore's section: the vertical plane through the rod's axis,
+#                                                      what is in front of it (-y) taken away
+
+
+def scored_in_section(clip, cut_names, groups, cands, add=(), drop=(), prev=None, tag=""):
+    """The best of `cands` for `groups`, scored with the bore's section already cut, `add` in the scene and `drop`
+    out of it (as they will be when the steps run). Nothing is drawn."""
+    hid = [n for n in add if n not in clip.shown]
+    out = [n for n in drop if n in clip.shown]
+    clip.shown |= set(hid)
+    clip.shown -= set(out)
+    n0, dyn = len(clip.frames), set(clip.dynamic)
+    made = clip.cut_on([n for n in cut_names if n in clip.shown], BORE_N, BORE_O, sec=0.0)
+    try:
+        return clip.choose_cam([(g, clip.mates_of(g)) for g in groups], cands, prev=prev, tag=tag)
+    finally:
+        for n in made:
+            clip.cuts.pop(n, None)
+        del clip.frames[n0:]
+        clip.dynamic = dyn
+        clip.shown -= set(hid)
+        clip.shown |= set(out)
+
+
+def bed_ways(fwd, backward=False):
+    """The bed swap's checked legs for a well block (cad/out/checks.md, "FT-1's bed swapped by hand"): up 60 mm, forward
+    to behind the rim's lip, up 124 mm until its underside is 5 mm over the rim. Offsets from its place, far end first."""
+    return [(f"the bed swap's checked legs{', backward' if backward else ''}: up 60 mm, forward {f} mm to behind the rim's "
+             f"lip, up {124 + dz} mm until its underside is {5 + dz} mm over the rim",
+             [(0, -f, 184 + dz), (0, -f, 60), (0, 0, 60), (0, 0, 0)]) for dz in (0, 4) for f in fwd]
+
+
 def t3():
     """The Ø40 bed out of FT-1's box and the three-bar (T3) bed in, by the bed swap that cad/out/checks.md checks
     ("FT-1's bed swapped by hand"): lid open 21 deg, the beam tube's half-shells and the cover-slide holder off; the
-    plate on its rod straight up 104 mm; the well block with its nozzle and collector up 60 mm, forward to behind the
-    rim's lip, up until it clears the rim; the new bed the same ways backward."""
+    plate on its rod straight up until the rod's end is over the block; the well block with its nozzle and collector
+    up 60 mm, forward to behind the rim's lip, up until its underside is 5 mm over the rim; the new bed the same legs
+    backward. Drawn in section: the box, its lid, the rod's gland and (while a plate moves) the well block are cut by
+    the vertical plane through the rod's axis, and the camera looks in from the front."""
     P1, ST = A.load_variant("FT-1")
     P3, _ = A.load_variant("FT-1T3")
     same, new = split_new(P1, P3, ())
@@ -330,32 +364,39 @@ def t3():
     shift = P3[car].lo - P1[car].lo
     car_ok = len(P3[car].V) == len(P1[car].V) and np.allclose(P1[car].V + shift, P3[car].V, atol=0.05)
     o = lambda *pats, **kw: [n + OLD for n in pick(gone, *pats, **kw)]   # noqa: E731
-    o_plate = o(r"^Substrate disc", r"^Heater plate", r"^Fibreglass rope wiper", r"^Plate heaters", r"^Plate thermocouple",
-                r"^Piston rod")
+    plate_pats = (r"^Substrate", r"^Heater plate", r"^Fibreglass rope wiper", r"^Fiberglass rope wiper", r"^Plate heaters",
+                  r"^Plate thermocouple", r"^Dowel pins", r"^Piston rod", r"^Potted lead plug")
+    o_plate = o(*plate_pats)
     o_block = o(r"^Well block", r"^Macor standoffs", r"^Well-block heaters, 4", r"^Slot nozzle", r"^Exhaust collector",
                 r"^Well-block thermocouple")
     o_hop = [n + OLD for n in gone if P1[n].group == "recoater" and n != car]
     o_misc = [n + OLD for n in gone if n + OLD not in o_plate + o_block + o_hop and n != car and not lidp(n)]
     n_block = pick(new, r"^Well block", r"^Macor standoffs", r"^Well-block heaters, 4", r"^Slot nozzle", r"^PEEK base plate",
                    r"^Deflector pin", r"^Porous strip", r"^Exhaust collector", r"^Well-block thermocouple")
-    n_plate = pick(new, r"^Substrate", r"^Heater plate", r"^Fiberglass rope wiper", r"^Plate heaters", r"^Plate thermocouple",
-                   r"^Dowel pins", r"^Piston rod")
+    n_plate = pick(new, *plate_pats)
     n_hop = [n for n in new if P3[n].group == "recoater" and n != car]
     n_misc = [n for n in new if n not in n_block + n_plate + n_hop and n != car and not lidp(n)]
+    plug = pick(same, r"^Potted lead plug")              # potted into the rod's end: it goes with each plate's rod
     lid_new = [n for n in new if lidp(n)]                # the layer camera's lens and post change with the bed: on the
     #                                                      lid from the first frame (not part of this clip's story)
     start = same + o_plate + o_block + o_hop + o_misc + lid_new + ([car] if car_ok else [car + OLD])
     holder = pick(start, r"^Cover-slide holder", r"^Cover slide")
     log(f"t3: {len(parts)} parts; out: plate {len(o_plate)}, block {len(o_block)}, hopper {len(o_hop)}, other {len(o_misc)}; "
         f"in: block {len(n_block)}, plate {len(n_plate)}, hopper {len(n_hop)}, other {len(n_misc)}; carriage moves "
-        f"{np.round(shift, 1).tolist()} ({'same part' if car_ok else 'swapped'}); lid parts of T3 from the start {len(lid_new)}")
+        f"{np.round(shift, 1).tolist()} ({'same part' if car_ok else 'swapped'}); lid parts of T3 from the start "
+        f"{len(lid_new)}; the rod's plug stays the same part: {bool(plug)}")
     clip = A.Clip("t3", "FT-1T3", parts, start, wide_cam(), sig=ST.model_sig())
     clip.gm = 1.0
     if car_ok:
         clip.place([car], -shift)
     st = lid_state(clip, ST, "FT-1T3")
     olds = o_plate + o_block + o_hop + o_misc
-    cam = inside_cam(clip, st, [n_block, n_plate, n_hop], hidden=olds + holder, tag="", lift=(0.0, -20.0, 35.0), size=360.0)
+    fixed = [n for n in clip.order if n in clip.shown and (A.HOUSING.search(n) or n in st["lid"])
+             and n not in holder] + pick(start, r"^Rod gland plate", r"^Gland O-rings", r"^Gland screws")
+    cands = cams_around((0.0, 5.0, 38.0), frame_dist(290, 0.34), azimuths=(-112, -90, -68), elevations=(22, 32, 42),
+                        tag="in section from the front, ")
+    cam = with_lid_open(clip, st, lambda: scored_in_section(
+        clip, fixed + n_block, [n_plate + plug, n_block, n_hop], cands, add=n_block + n_plate + n_hop, drop=olds + holder))
     clip.cam = cam
     clip.hold(0.6)
     open_lid(clip, st, also=[clip.fade_fn(holder, 1.0, 0.0, window=(0.55, 1.0))])
@@ -363,21 +404,29 @@ def t3():
     clip.notes.append(dict(t=round(clip.t(), 2), what="the cover-slide holder and its slide are taken off the lid first "
                                                     "(faded): the well blocks only pass with them off (cad/README.md)",
                            names=holder))
-    section_for(clip, [n_block, n_plate, n_hop, o_block], cam)
-    UP = 104.0
-    clip.remove("The Ø40 plate lifts out of its well on its rod", o_plate,
-                [("straight up 104 mm, until the rod's end is over the block (the bed swap's first leg)",
-                  [(0, 0, UP), (0, 0, 0)])], vanish=0.4,
+    made = clip.cut_on(fixed + o_block, BORE_N, BORE_O)
+    clip.notes.append(dict(t=round(clip.t() - A.RAMP, 2), what="section: the box, its lid with what is mounted on it, the "
+                           "rod's gland and the Ø40 well block with its nozzle are cut by the vertical plane through the "
+                           "rod's axis; what is in front of the plane is taken away", names=made,
+                           normal=list(BORE_N), origin=list(BORE_O)))
+    log(f"  section: plane normal {BORE_N} through {BORE_O}, cutting {len(made)} parts")
+    front = clip.region_occluders((-100.0, -80.0, -130.0), (100.0, 70.0, 215.0), cam, skip=set(olds))
+    clip.ghost_shot(front)
+    log(f"  ghosted for the shot: {len(front)}: {[n[:36] for n in front]}")
+
+    def lift(group):
+        rod = pick(group, r"^Piston rod")[0]
+        return math.ceil((0.0 - parts[rod].lo[2] + 2.0) / 2.0) * 2.0
+    up = lift(o_plate)
+    clip.remove("The Ø40 plate lifts out of its well on its rod", o_plate + plug,
+                [(f"straight up {up:.0f} mm, until the rod's end is 2 mm over the block top (the bed swap's first leg)",
+                  [(0, 0, up), (0, 0, 0)])], vanish=0.4,
                 note="from there it is turned and carried out by hand: not drawn")
     clip.fade_out(o_hop + o_misc, 0.6, reason="the Ø40 hopper set off its carriage, the feed tube and exhaust lines "
                                               "undone, the leads unplugged: taken away, not drawn leaving")
-
-    def block_ways(fwd):
-        return [(f"in over the front wall with its underside {5 + dz} mm above the rim, down {124 + dz} mm behind the "
-                 f"rim's lip, back {f} mm, down the last 60 mm (the bed swap's legs, backward)",
-                 [(0, -(f + FAR), 184 + dz), (0, -f, 184 + dz), (0, -f, 60), (0, 0, 60), (0, 0, 0)])
-                for dz in (0, 4, 8) for f in fwd]
-    clip.remove("The Ø40 well block comes out with its nozzle and collector", o_block, block_ways((18, 14, 22)))
+    clip.cut_off(names=o_block)                          # whole again before it moves
+    clip.remove("The Ø40 well block comes out with its nozzle and collector", o_block, bed_ways((18, 14, 22)),
+                vanish=0.4, note="from 5 mm over the rim it is carried out by hand: not drawn")
     if car_ok:
         sl = clip.slide_fn([car], shift, label="the recoater's carriage parks 40 mm further along for the longer hopper",
                            check=False)
@@ -387,13 +436,19 @@ def t3():
         clip.fade_out([car + OLD], 0.3)
         clip.fade_in([car], 0.3)
     clip.insert("The three-bar well block, 136 x 91 x 40, comes in with its slot nozzle and collector", n_block,
-                block_ways((10, 6, 14)))
-    clip.insert("The three-bar heater plate and its 112 x 51 substrate go down into the bore", n_plate,
-                [("straight down 104 mm into the bore (the bed swap's first leg, backward)", [(0, 0, UP), (0, 0, 0)])],
-                appear=0.4, note="it is carried in by hand to 104 mm above its place: not drawn")
+                bed_ways((10, 6, 14), backward=True), appear=0.4,
+                note="it is carried in by hand to 5 mm over the rim: not drawn")
+    made = clip.cut_on(n_block, BORE_N, BORE_O)
+    clip.notes.append(dict(t=round(clip.t() - A.RAMP, 2), what="section: the three-bar well block, now in its place, cut "
+                           "by the same plane for the plate's step", names=made, normal=list(BORE_N), origin=list(BORE_O)))
+    up = lift(n_plate)
+    clip.insert("The three-bar heater plate and its 112 x 51 substrate go down into the bore", n_plate + plug,
+                [(f"straight down {up:.0f} mm into the bore (the bed swap's first leg, backward)", [(0, 0, up), (0, 0, 0)])],
+                appear=0.4, note="it is carried in by hand to where the rod's end is 2 mm over the block top: not drawn")
     clip.insert("The longer hopper goes onto the carriage", n_hop,
                 wedge_ways(*bbox(parts, n_hop), over=(5,), margins=(0,), cruise=(3, 60), sides=("front",)), budget=30.0)
     clip.cut_off()
+    clip.ghost_shot(front, to=0.0)
     clip.fade_in(n_misc, 0.6, reason="the three-bar bed's feed tube, exhaust lines, leads and overflow cup: not laid along "
                                      "their runs in this clip")
     clip.show(holder, opacity=0.0)
@@ -402,5 +457,81 @@ def t3():
     for n in holder:
         clip.style.pop(n, None)
         clip.world.put(n, parts[n].V, parts[n].F)
+    clip.hold(0.8)
+    return clip
+
+
+# ------------------------------------------------------------------------------------------------ ft0
+def ft0():
+    """S2 -> FT-0 (cad/out/progression.md): the box's working parts go in with the lid open 21 deg. The well block on
+    its Macor standoffs, the heated Ø40 plate down the bore on its rod, the slot nozzle and the exhaust collector, and
+    the spreader bar. Drawn in section from the front, as t3 is. S2's beam dump, which stood where the well goes, is
+    already out, and FT-0's box with its ports, the rod's gland under the floor and the overflow cup are in place
+    from the first frame (said in the clip's notes)."""
+    P0, ST = A.load_variant("FT-0")
+    PS, _ = A.load_variant("S2")
+    same, new = split_new(PS, P0, ())
+    block = pick(new, r"^Macor standoffs", r"^Well block", r"^Well-block thermocouple")
+    plate = [n for n in new if P0[n].group == "piston"]
+    gas = pick(new, r"^Slot nozzle", r"^Exhaust collector")
+    bar = pick(new, r"^FT-0 spreader bar")
+    late = pick(new, r"^Argon feed (reducer|tube)", r"^Exhaust (line|hose)", r"^Well-block heater and TC leads",
+                r"^FT-0 rod collar", r"^FT-0 lead terminal", r"^Lead terminal block", r"^Lead pigtail")
+    moved = block + plate + gas + bar
+    start = [n for n in P0 if n not in moved and n not in late]
+    fitted = pick(start, r"^Rod gland plate", r"^Gland O-rings", r"^Gland screws", r"^Overflow cup")
+    log(f"ft0: {len(P0)} parts, {len(same)} as in S2, {len(new)} new or changed; groups: block {len(block)}, plate on its "
+        f"rod {len(plate)}, nozzle and collector {len(gas)}, spreader {len(bar)}; faded in at the end {len(late)}; "
+        f"already fitted {len(fitted)}")
+    clip = A.Clip("ft0", "FT-0", P0, start, wide_cam(), sig=ST.model_sig())
+    clip.gm = 1.0
+    clip.notes.append(dict(t=0.0, what="in place from the first frame, not drawn going in: FT-0's box and lid with their "
+                           "ports, the rod's gland under the floor and the overflow cup in the deck. S2's water-cooled "
+                           "beam dump, its stand and water lines, which stood where the well goes, are already out",
+                           names=fitted))
+    st = lid_state(clip, ST, "FT-0")
+    holder = pick(start, r"^Cover-slide holder", r"^Cover slide")
+    fixed = [n for n in clip.order if n in clip.shown and (A.HOUSING.search(n) or n in st["lid"])] + \
+        pick(start, r"^Rod gland plate", r"^Gland O-rings", r"^Gland screws")
+    cands = cams_around((0.0, 0.0, 30.0), frame_dist(250, 0.34), azimuths=(-112, -90, -68), elevations=(22, 32, 42),
+                        tag="in section from the front, ")
+    cam = with_lid_open(clip, st, lambda: scored_in_section(
+        clip, fixed + block, [block, plate, gas, bar], cands, add=moved))
+    clip.cam = cam
+    clip.hold(0.6)
+    open_lid(clip, st)
+    made = clip.cut_on(fixed, BORE_N, BORE_O)
+    clip.notes.append(dict(t=round(clip.t() - A.RAMP, 2), what="section: the box, its lid with what is mounted on it and "
+                           "the rod's gland are cut by the vertical plane through the rod's axis; what is in front of "
+                           "the plane is taken away", names=made, normal=list(BORE_N), origin=list(BORE_O)))
+    log(f"  section: plane normal {BORE_N} through {BORE_O}, cutting {len(made)} parts")
+    front = clip.region_occluders((-100.0, -80.0, -130.0), (100.0, 70.0, 215.0), cam)
+    clip.ghost_shot(front)
+    log(f"  ghosted for the shot: {len(front)}: {[n[:36] for n in front]}")
+    lo, hi = bbox(P0, block)
+    clip.insert("The well block goes onto the deck on its Macor standoffs", block,
+                wedge_ways(lo, hi, over=(5, 10), margins=(0, 6), cruise=(70, 90, 50)) + bed_ways((18, 14, 22), backward=True),
+                appear=0.4, budget=90.0)
+    made = clip.cut_on(block, BORE_N, BORE_O)
+    clip.notes.append(dict(t=round(clip.t() - A.RAMP, 2), what="section: the well block, now in its place, cut by the "
+                           "same plane for the plate's step", names=made, normal=list(BORE_N), origin=list(BORE_O)))
+    rod = pick(plate, r"^Piston rod")[0]
+    up = math.ceil((0.0 - P0[rod].lo[2] + 2.0) / 2.0) * 2.0
+    clip.insert("The heated Ø40 plate goes down into the well on its rod", plate,
+                [(f"straight down {up:.0f} mm into the bore, from where the rod's end is 2 mm over the block top",
+                  [(0, 0, up), (0, 0, 0)])], appear=0.4,
+                note="it is carried in by hand to where the rod's end is 2 mm over the block top: not drawn")
+    clip.cut_off(names=block)                            # whole again: the nozzle goes on its front edge
+    clip.insert("The slot nozzle and the exhaust collector go onto the block, either side of the bed", gas,
+                wedge_ways(*bbox(P0, gas), over=(5, 10), margins=(0, 6), cruise=(70, 90, 50)) +
+                [("straight down from 150 mm above", [(0, 0, 150), (0, 0, 0)])], appear=0.4, budget=60.0)
+    clip.insert("The spreader bar parks beside the bed: powder is spread by hand", bar,
+                wedge_ways(*bbox(P0, bar), over=(5, 10), margins=(0, 6), cruise=(70, 90, 50)) +
+                [("straight down from 150 mm above", [(0, 0, 150), (0, 0, 0)])], appear=0.4, budget=60.0)
+    clip.cut_off()
+    clip.ghost_shot(front, to=0.0)
+    clip.fade_in(late, 0.7, reason="the argon feed tube, the exhaust line, the leads, the rod's collar and its terminal "
+                                   "bracket: not laid along their runs in this clip")
+    shut_lid(clip, st)
     clip.hold(0.8)
     return clip
