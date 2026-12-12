@@ -664,9 +664,25 @@ def r500(x):
     return f"${int(round(x / 500.0) * 500):,}"
 
 
-# FT-1T3 on this file's time basis, from the optimizer's first front (front/README.md item 4: the T3 three-bar bed,
-# about $66,500-67,000 expected and 5.5 weeks before the gate's after-assembly steps).
-FT1_T3 = {"usd_exp": 67000, "weeks_exp": 5.5}
+# FT-1 reference points, from the optimizer's run at 6069ad8 (claude/pareto-optimizer-20261212, run 2026-12-12 09:19
+# UTC with gate 1.8 inside its schedule; front/pareto.csv.gz, read with git show). The optimizer evaluates every design
+# with the field evaluation after assembly ("feafter", this folder's basis) and booked ahead ("fepre"), counting weeks
+# from the same Dec 14 order with BYU's holidays left out. Both designs use FT-1's used 400 W laser (parts.csv L1) and
+# circuit plan C (1PA-3,5 and 1PA-12).
+OPT_SRC = "claude/pareto-optimizer-20261212 at 6069ad8, front/pareto.csv.gz"
+FT1_KNEE = {"id": "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-feafter-c2", "what": "the optimizer's knee "
+            "(Ø40 bed, first coupons; no E8 bars)", "usd": (49409, 64582, 94283), "weeks": (5.10, 8.22, 19.10),
+            "weeks_prebooked": (3.60, 5.72, 13.84), "src": OPT_SRC}
+FT1_T3 = {"id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-ophir-d100-circC-feafter-c2",
+          "what": "the optimizer's fastest design assembled at BYU that makes sub-size E8 bars (first bars)",
+          "usd": (55742, 72782, 104349), "weeks": (5.36, 8.68, 19.75), "weeks_prebooked": (4.06, 6.18, 14.49),
+          "src": OPT_SRC}
+
+
+def more_less(x):
+    """'$1,500 more' / '$1,500 less' / 'the same' at $500 rounding."""
+    v = int(round(x / 500.0) * 500)
+    return "the same cost" if v == 0 else (f"${abs(v):,} more" if v > 0 else f"${abs(v):,} less")
 
 
 def whatif():
@@ -687,12 +703,9 @@ def whatif():
         ("10 % education discount", {"price": base["price"] * 0.90}, False),
     ]
     ref = ft1_reference()
-    aw_b = GATE.check(GATE.baseline())["approval_weeks"]
-    pre = GATE.check(GATE.with_changes({"powder": {"field_eval_prebooked": True}}))["approval_weeks"]
-    t3 = max(FT1_T3["weeks_exp"], aw_b["parallel"][1]) + aw_b["after_assembly"][1]
-    t3_pre = max(FT1_T3["weeks_exp"], pre["parallel"][1]) + pre["after_assembly"][1]
+    t3, t3_pre, t3_usd = FT1_T3["weeks"][1], FT1_T3["weeks_prebooked"][1], FT1_T3["usd"][1]
     lines = ["| Case | MX120 all-in, expected | MX120 first print, weeks (low / exp / high) | Against FT-1T3 "
-             f"(${FT1_T3['usd_exp']:,}, {t3:.1f} weeks; {t3_pre:.1f} if its field evaluation is booked ahead) |",
+             f"({r500(t3_usd)}, {t3:.1f} weeks; {t3_pre:.1f} if its field evaluation is booked ahead) |",
              "|---|---|---|---|"]
     out = []
     for label, ch, prebooked in cases:
@@ -700,15 +713,15 @@ def whatif():
         e = evaluate(r, prebooked=prebooked)
         wk = e["first_wk"]
         ref_wk = t3_pre if prebooked else t3
+        d = wk[1] - ref_wk
         lines.append(f"| {label} | {r500(e['total'][1])} | {wk[0]:.1f} / {wk[1]:.1f} / {wk[2]:.1f} | "
-                     f"{r500(e['total'][1] - FT1_T3['usd_exp'])} more, {wk[1] - ref_wk:+.1f} weeks |")
+                     f"{more_less(e['total'][1] - t3_usd)}, {abs(d):.1f} weeks {'later' if d >= 0 else 'sooner'} |")
         out.append({"case": label, "usd_exp": round(e["total"][1]), "weeks": [round(x, 1) for x in wk]})
     lines.append("")
-    lines.append(f"FT-1T3 is the optimizer's T3 three-bar bed ({FT1_KNEE['src']}): about ${FT1_T3['usd_exp']:,} and "
-                 f"{FT1_T3['weeks_exp']} weeks, plus the gate's steps after assembly for baseline() "
-                 f"({aw_b['after_assembly'][1]} weeks expected; {pre['after_assembly'][1]} if the field evaluation is booked "
-                 "ahead). The optimizer's knee (Ø40 bed, no E8 bars) is about "
-                 f"${FT1_KNEE['usd'][1]:,} and {ref['weeks'][1]:.1f} weeks on the same basis.")
+    lines.append(f"FT-1T3 is {FT1_T3['what']}, `{FT1_T3['id']}` ({FT1_T3['src']}): about {r500(t3_usd)} and "
+                 f"{t3:.1f} weeks with the field evaluation after assembly ({t3_pre:.1f} if it is booked ahead). "
+                 f"The optimizer's knee (Ø40 bed, no E8 bars) is about {r500(ref['usd'][1])} and {ref['weeks'][1]:.1f} "
+                 "weeks on the same basis. Both use FT-1's used 400 W laser (L1).")
     (OUT / "whatif.md").write_text("\n".join(lines) + "\n")
     return out
 
@@ -827,19 +840,9 @@ def write_used(rows, by):
                                  "and its review count, badges), not an independent review.\n\n" + "\n".join(md) + "\n")
 
 
-# Optimizer's knee (claude/pareto-optimizer-20261212 at fe50820, front/README.md): the assemble-only FT-1 that the
-# front picks, $44,500 / $56,000 / $68,000 and 3.6 / 4.9 / 8.3 weeks before the gate's after-assembly steps.
-FT1_KNEE = {"usd": (44500, 56000, 68000), "weeks": (3.6, 4.9, 8.3), "src": "pareto-optimizer fe50820, front/README.md"}
-
-
 def ft1_reference():
-    """The optimizer's knee on this file's time basis: max(its build, the gate's parallel approvals) + the gate's
-    after-assembly steps for baseline() (FT-1 with the gate's fixes). None without the gate."""
-    if GATE is None:
-        return None
-    aw = GATE.check(GATE.baseline())["approval_weeks"]
-    wk = [max(FT1_KNEE["weeks"][i], aw["parallel"][i]) + aw["after_assembly"][i] for i in range(3)]
-    return {"usd": FT1_KNEE["usd"], "weeks": wk, "after_assembly": aw["after_assembly"], "parallel": aw["parallel"]}
+    """The optimizer's knee on this folder's basis (field evaluation after assembly), from 6069ad8's own evaluation."""
+    return {"usd": FT1_KNEE["usd"], "weeks": FT1_KNEE["weeks"], "id": FT1_KNEE["id"], "src": FT1_KNEE["src"]}
 
 
 # Chart tokens (dataviz reference palette, light): slots 1-3 checked all-pairs with validate_palette.js
@@ -852,7 +855,7 @@ LABEL = {"N-MX100": "Mastrex MX100", "N-MX120": "Mastrex MX120 and MX100 PRO",
          "U-MLAB-TR-air": "Cheapest used: a 2013 Mlab cusing in Turkey, by air (by ocean: the point to its right)",
          "K-SCRAP1": "Scrap 1 kit", "K-SNOWPOD": "SnowPod", "K-METAL1": "Metal 1.0",
          "N-MATRIX-SLM120D": "Matrix SLM 120D (China)", "N-FASTFORM-X1": "FastForm DeskFab X1 (China)"}
-OFFSET = {"N-MX120": (10, 20), "N-MX100": (-97, 63), "N-FASTFORM-X1": (246, -12), "U-MLAB100R-CZ-air": (230, -40), "K-SCRAP1": (10, -4),
+OFFSET = {"N-MX120": (10, 20), "N-MX100": (40, -35), "N-FASTFORM-X1": (246, -12), "U-MLAB100R-CZ-air": (230, -40), "K-SCRAP1": (10, -4),
           "K-SNOWPOD": (10, -4), "K-METAL1": (10, 4), "N-MATRIX-SLM120D": (10, -6), "N-XM200G": (10, 4),
           "U-MLAB-TR-air": (200, 10)}
 LEADER = {"U-MLAB100R-CZ-air", "N-FASTFORM-X1", "N-MX100", "U-MLAB-TR-air", "N-MX120"}     # labels placed away from a crowded cluster, with a leader line
@@ -901,15 +904,17 @@ def plot(rows, details):
             arrow = dict(arrowstyle="-", color=INK2, lw=0.8) if row["option_id"] in LEADER else None
             ax.annotate(lab, (x[1], y[1]), textcoords="offset points", xytext=(dx, dy), fontsize=12, color=INK,
                         ha="left" if dx >= 0 else "right", va="center" if arrow else "baseline", zorder=4,
-                        arrowprops=arrow)
-    ref = ft1_reference()
-    if ref:
+                        arrowprops=arrow,
+                        bbox=dict(boxstyle="round,pad=0.15", facecolor="#ffffff", edgecolor="none", alpha=0.85))
+    for ref, lab, dy in ((FT1_KNEE, "FT-1 assembled: the optimizer's knee", -3),
+                         (FT1_T3, "FT-1T3 assembled: first E8 bars", 3)):
         x, y = ref["weeks"], [v / 1000 for v in ref["usd"]]
         ax.plot([x[0], x[2]], [y[1], y[1]], color=INK, alpha=0.35, lw=1.5, zorder=1)
         ax.plot([x[1], x[1]], [y[0], y[2]], color=INK, alpha=0.35, lw=1.5, zorder=1)
         ax.scatter([x[1]], [y[1]], s=170, marker="D", facecolor=INK, edgecolor="#ffffff", linewidth=2, zorder=3)
-        ax.annotate("FT-1 assembled (the optimizer's knee, for reference)", (x[1], y[1]), textcoords="offset points",
-                    xytext=(10, -18), fontsize=12, color=INK, zorder=4)
+        ax.annotate(lab, (x[1], y[1]), textcoords="offset points", xytext=(-12, dy), fontsize=12, color=INK,
+                    ha="right", va="center", zorder=4,
+                    bbox=dict(boxstyle="round,pad=0.15", facecolor="#ffffff", edgecolor="none", alpha=0.9))
     ax.set_xlabel("Weeks from a Dec 14 order to first print, holidays not counted (safety gate's approvals and field "
                   "evaluation included); lines span low to high", fontsize=13)
     ax.set_ylabel("All-in cost, thousand USD (lean FT-1 basis); lines span low to high", fontsize=13)

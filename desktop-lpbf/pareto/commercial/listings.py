@@ -374,7 +374,9 @@ LISTINGS = [
          dims_mm=(705, 1220, 1848), ul2011="none found", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
          src=["https://www.exapro.com/concept-laser-m-lab-cusing-100w-p230911091/"],
          read="2026-12-12T09:43:13Z (rig)", status="estimate",
-         notes="€14,500, Turkey. The build volume, supply, weight and size are the Mlab cusing R's (U-MLAB100R-CZ); the "
+         notes="€14,500, Turkey; costed as fixed, since the seller didn't mark it 'Price is negotiable' as other Exapro "
+               "sellers do (its page shows Exapro's own 'Make an offer' button, which the M 270's price-on-request page "
+               "and a TruPrint 1000's negotiable one also show). The build volume, supply, weight and size are the Mlab cusing R's (U-MLAB100R-CZ); the "
                "listing gives none of them, and no hours. Its product id suggests it was first listed in September 2023, "
                "and availability was last confirmed 2026-02-02, so it may be gone. Ask what the protective-glass "
                "problem is, and whether this 2013 unit is the R version."),

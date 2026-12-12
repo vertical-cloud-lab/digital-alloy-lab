@@ -199,6 +199,19 @@ CHECKED = [
          shape="rect", bx=200, by=200, bz=None, gas="np", supply="np", size="np", price="€212,000", lead="np",
          why="about $230,000 before any cost of ownership, far over the budget, and a 200 mm production machine",
          src=["https://www.exapro.com/printing-machines-c7-3d-printer/?page=7"], read="2026-12-12T09:41:49Z (rig)"),
+    dict(make="SLM Solutions (DE), Machineseeker", model="SLM 125 (2020)",
+         status="used (listing; Switzerland; 'good (used)', 'fully functional'; updated 2026-04-16)", laser="np",
+         shape="rect", bx=125, by=125, bz=125, gas="np", supply="np", size="np",
+         price="not shown (behind the site's 'Price info' button)", lead="np",
+         why="no price shown, and the seller is shown only to registered users; the build volume is the SLM 125's, "
+             "the same 400 V three-phase machine as the SLM 125 HL costed here (U-SLM125HL-DE, $130,000 or more all-in)",
+         src=["https://www.machineseeker.com/slm-125/i-21729668"], read="2026-12-12T10:04:41Z (rig)"),
+    dict(make="EOS (DE), Machineseeker", model="EOSINT M 280 (2011)", status="used (listing; Germany; updated 2026-10-14)",
+         laser="1 x 200 W and 1 x 400 W (listing)", shape="rect", bx=250, by=250, bz=325, gas="np", supply="np",
+         size="np", price="not shown (behind the site's 'Price info' button)", lead="np",
+         why="no price shown; the same 250 mm production machine as the US M 280s costed here (U-EOSM280-US, "
+             "about $146,000 all-in)",
+         src=["https://www.machineseeker.com/eos+gmbh-eosint+m+280/i-22969957"], read="2026-12-12T10:05:00Z (rig)"),
     # ------------------------------------------------------------------ open designs (not sold)
     dict(make="DTU (DK)", model="OpenAM-PBF (open design, CERN-OHL-P)", status="open design, updated Jan 2024; not sold",
          laser="300 W", shape="rect", bx=250, by=150, bz=None, gas="nf", supply="nf", size="nf",
