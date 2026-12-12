@@ -150,10 +150,11 @@ gets equal weight), but its size grows as `M` to the number of nodes.
 
 Two more problems in our port's `MultivariateNormalNetwork.rsample_from_base_samples` (probe E): it
 passes `base_samples[..., [k]]`, one trailing dimension too many, at the root nodes
-([`gp_network.py:281-284`](gp_network.py)), which raises; and it draws non-root nodes with
-`rsample()`, ignoring the base samples
-([`gp_network.py:299-301`](gp_network.py)), so the network's samples are not a deterministic function
-of `X` even when the root is fixed. `mcmc_network.propagate` uses `base_samples[..., k]` at every node.
+([`gp_network.py:286-289`](gp_network.py#L286-L289)), which raises; and it draws non-root nodes with
+`rsample()`, ignoring the base samples ([`gp_network.py:304-306`](gp_network.py#L304-L306)), so the
+network's samples are not a deterministic function of `X` even when the root is fixed. (The probe
+output cites these lines as they were before this PR's fix to `condition_on_observations`, 281-284
+and 299-301.) `mcmc_network.propagate` uses `base_samples[..., k]` at every node.
 
 ## 5. Why one configuration dimension is enough
 
@@ -194,7 +195,7 @@ for two default `SobolQMCNormalSampler`s, against 0.013 between two coordinates 
 [`results/mcmc_batch/sobol_pairing.json`](results/mcmc_batch/sobol_pairing.json)).
 
 `GaussianProcessNetwork.fantasize(X, samplers, evaluation_mask)` takes one sampler per fantasized
-node and pairs their fantasies by index ([`gp_network.py:147-173`](gp_network.py)), so fantasizing
-more than one node at once, as a pKGFN batch with pending evaluations at other nodes would, gives
-correlated fantasies. Draw the normals for all nodes from one sequence instead
+node and pairs their fantasies by index
+([`gp_network.py:147-173`](gp_network.py#L147-L173)), so fantasizing more than one node at once, as
+a pKGFN batch with pending evaluations at other nodes would, gives correlated fantasies. Draw the normals for all nodes from one sequence instead
 (`mcmc_network.draw_base_samples`, `mcmc_batch.fantasy_normals`).
