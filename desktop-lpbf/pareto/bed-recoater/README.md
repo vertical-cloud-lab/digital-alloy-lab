@@ -65,7 +65,9 @@ Prices in this README are rounded; the CSVs keep them exact.
    [`sim/fea/blade_fe.py`](sim/fea/blade_fe.py)) puts the blade line's lift at **11.0 µm/N (worst point 14.8) on the
    Ø40 and 16.8 µm/N (26.1) on the T3**. The T3's hopper is 95 mm tall on a 121 mm upright. So 2.0 N and 1.15 N lift
    the blade a full 30 µm layer ([`blade_d40.json`](sim/fea/out/blade_d40.json),
-   [`blade_t3.json`](sim/fea/out/blade_t3.json)). The 3 mm silicone cord adds 45 µm/N over 46 mm and 36 µm/N over
+   [`blade_t3.json`](sim/fea/out/blade_t3.json)). Drag along the stroke pushes the blade line back 6.4 µm/N on the
+   Ø40 and 19 µm/N on the T3, and moves it up or down only 0.3 and 1.6 µm/N on average (at most 0.6 and 2.0), so
+   the drag itself barely changes the gap: the powder's upward push is what lifts the blade. The 3 mm silicone cord adds 45 µm/N over 46 mm and 36 µm/N over
    57 mm (plane strain, CalculiX, [`cord.json`](sim/fea/out/cord.json)). The powder's own push on the cord, 2.8 N/m in
    the DEM, lifts it about 7-8 µm a stroke, a quarter of a layer. About 0.5 N spread along the blade lifts the cord
    a full layer. On the 13 mm edge of one bar standing proud it takes about 0.2 N (the cord gives 159 µm/N over
@@ -112,7 +114,10 @@ Prices in this README are rounded; the CSVs keep them exact.
    - The doser line (PR 355's auger line) and a dose piston both lose to the hopper on cost and time. They are worth
      having only if the hopper fix fails on the bench.
    - A spring-closed shutter under the slot ($20-40) is the backup for a free-flowing lot.
-   - No bought blade holder for a desktop LPBF recoater was found.
+   - No bought blade holder for a desktop LPBF recoater was found. EOS's store lists blades for its M 100 (an HSS
+     blade 110 x 12 x 10 mm, a ceramic blade and a strip brush) but no holder, and shows no price: "Contact Sales",
+     businesses only ([store.eos.info](https://store.eos.info/collections/recoater-blades), read 2026-12-12 08:15 UTC).
+     A bought blade would still need a made holder, so the cord on the hopper as drawn stays the pick.
 
 ## What each option is
 
@@ -169,7 +174,8 @@ Combinations that fail, and why, are counted at the end of [`out/front.md`](out/
   l = 6, vibration from MuJoCo) on the Ø40 hopper with its outlet as drawn and re-cut, the stage parked.
 - **FEA** (CalculiX 2.21, gmsh 4.14):
   - The blade carrier: quadratic tetrahedra, 48,000 elements on the Ø40 and 142,000 on the T3, with 1 N spread
-    along the blade line.
+    along the blade line, up and along the stroke in turn. The cross terms of the two load cases agree (the lift
+    under 1 N of drag equals the drag-wise move under 1 N of lift, as reciprocity requires), a check on the solve.
   - The O-ring: axisymmetric CAX8R, Mooney-Rivlin from struct.md's E, surface-to-surface penalty contact with
     steel strips, squeezed to 20 %.
   - The cord: the same model in plane strain, silicone 60A.
