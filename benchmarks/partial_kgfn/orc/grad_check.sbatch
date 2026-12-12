@@ -17,7 +17,7 @@ SEED="${SLURM_ARRAY_TASK_ID:?run as an array task}"
 cd "$RUN"
 source "$RUN/venv/bin/activate"
 export PYTHONPATH="$CODE" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
-OUT="out/grad_check"
+OUT="out/grad_check2"
 mkdir -p "$OUT/logs" "$OUT/provenance"
 START="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 pids=(); cmds=(); globs=(); logs=(); inputs=()

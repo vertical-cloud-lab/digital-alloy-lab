@@ -24,7 +24,7 @@ cp "$TMP/sums.txt" "$TMP/x/sums.txt"
 mkdir -p "$DEST"
 [ -d "$TMP/x/out/step3" ] && rsync -a --exclude='init/seed[0-9].json' --exclude='init/seed1[01].json' \
     "$TMP/x/out/step3/" "$DEST/step3/"
-for part in step3_hd8 scaling wilson wilson_logmax batch_check grad_check; do
+for part in step3_hd8 scaling wilson wilson_logmax batch_check grad_check grad_check2; do
     [ -d "$TMP/x/out/$part" ] && rsync -a "$TMP/x/out/$part/" "$DEST/$part/"
 done
 mkdir -p "$DEST/smoke" "$DEST/slurm" "$DEST/env"
@@ -58,7 +58,7 @@ def repo_path(p: str) -> Path:
     m = re.fullmatch(r"out/(step3|smoke|smoke2)/init/seed(\d+)\.json", p)
     if m and (m.group(1) == "step3" and int(m.group(2)) < 12 or m.group(1) != "step3"):
         return hosted_init / f"seed{m.group(2)}.json"  # the hosted run's fits, copied to ORC
-    for part in ("step3_hd8", "step3", "scaling", "wilson_logmax", "wilson", "batch_check", "grad_check"):
+    for part in ("step3_hd8", "step3", "scaling", "wilson_logmax", "wilson", "batch_check", "grad_check2", "grad_check"):
         if p.startswith(f"out/{part}/"):
             return dest / part / p[len(f"out/{part}/"):]
     for part in ("smoke2", "smoke", "wilson_smoke"):

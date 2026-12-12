@@ -9,11 +9,23 @@ hardly changes with x and its gradient vanishes; L-BFGS-B then stops where it st
 fantasy version takes the log of x's own expected improvement over each fantasy's raised
 incumbent, so it keeps LogEI's informative gradients.
 
+Another: the pending version estimates x's small marginal value, qEI([x, x1]) - EI(x1), from
+the same 64 joint samples in which x1 mostly wins, while the fantasy version conditions on
+x1's outcome (8 fantasies x 64 samples), which removes that part of the variance.
+
 At the same late state as ``batch_check.py`` (after 16 full evaluations of the seed's first
 MC-pending run), with x1 the shared first point of the batch, this compares, for the second
 point: the gradients of both acquisition functions at 128 Sobol points, and what L-BFGS-B
 (BoTorch's ``gen_candidates_scipy``) does from the best 4 of them: how far it moves and how
 much it gains. Both second points are then scored by qEI([x1, x2]) with 4096 shared samples.
+
+Then it builds two more full q-point batches with corrected MC pending points, scored with
+``batch_check.py``'s 4096 samples for that state (so they compare with its fantasy batch):
+
+- ``pending_mc512``: 512 MC samples instead of 64 (tests the variance explanation);
+- ``pending_local``: the run's 64 samples and 4 restarts, but the raw samples add 16
+  Gaussian perturbations (sd 0.05) around each of the 4 best observed points and each
+  pending point, and the restarts are the best 4 raw samples (tests the starting points).
 
 Run from the repo root::
 
@@ -57,6 +69,29 @@ def climb(acq, starts: torch.Tensor, prob) -> dict:
     moved = (X - starts).reshape(starts.shape[0], -1).norm(dim=-1)
     return {"moved": moved.tolist(), "gain": (v.detach() - v0).tolist(), "value": v.detach().tolist(),
             "seconds": dt, "best": X[v.argmax()].detach()}
+
+
+def pending_local(net, prob, best_f, x1, X_best, q, args, s) -> torch.Tensor:
+    """Sequential greedy with MC pending points, with raw samples that include perturbations
+    of the best observed points and of the points picked so far."""
+    d = prob.bounds.shape[-1]
+    g = torch.Generator().manual_seed(s + 5)
+    picked = [x1]
+    for i in range(1, q):
+        acq = mb.NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=s)
+        acq.set_X_pending(torch.cat(picked))
+        sob = draw_sobol_samples(bounds=prob.bounds, n=args.raw, q=1, seed=s + 100 + i).squeeze(-2)
+        centers = torch.cat([X_best, torch.cat(picked)])
+        loc = centers.repeat_interleave(16, 0) + 0.05 * torch.randn(centers.shape[0] * 16, d, generator=g,
+                                                                     dtype=centers.dtype)
+        raw = torch.cat([sob, loc.clamp(prob.bounds[0], prob.bounds[1])]).unsqueeze(-2)
+        with torch.no_grad():
+            v = acq(raw)
+        starts = raw[v.topk(args.restarts).indices]
+        Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=prob.bounds[0], upper_bounds=prob.bounds[1],
+                                       options={"maxiter": args.maxiter})
+        picked.append(Xc[val.argmax()].reshape(1, -1).detach())
+    return torch.cat(picked)
 
 
 def main() -> None:
@@ -110,6 +145,22 @@ def main() -> None:
                      "climb": {k: v2 for k, v2 in c.items() if k != "best"}, "x2": c["best"].tolist(), "qei_pair": qei}
         print(f"seed {seed} q {q} {name}: grad < 1e-5 at {res[name]['frac_grad_below_1e-5']:.2f} of raw points, "
               f"median move {torch.tensor(c['moved']).median():.3f}, qEI pair {qei:.3e}", flush=True)
+    # full batches: more MC samples, and starts near the incumbent and the pending points
+    zq = mb.draw_base_samples(4096, q, K, seed=100 * seed + b)  # batch_check.py's samples for this state
+    aa = Namespace(**vars(args))
+    aa.n_mc = 512
+    t0 = time.perf_counter()
+    Xm = mb.eifn_batch(models, prob, best_f, "pending", aa, seed=s, diag=None)
+    tm = time.perf_counter() - t0
+    t0 = time.perf_counter()
+    Xl = pending_local(net, prob, best_f, x1, X[Y[:, -1].topk(4).indices], q, args, s)
+    tl = time.perf_counter() - t0
+    with torch.no_grad():
+        for name, Xb, dt in (("pending_mc512", Xm, tm), ("pending_local", Xl, tl)):
+            res[name] = {"X": Xb.tolist(), "seconds": dt,
+                         "qei": float(mb.network_qei_value(net, Xb.unsqueeze(0), best_f, zq))}
+    print(f"seed {seed} q {q}: batch qEI pending 512 MC {res['pending_mc512']['qei']:.3e}, pending local starts "
+          f"{res['pending_local']['qei']:.3e}", flush=True)
     out.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".tmp")
     tmp.write_text(json.dumps(res))
