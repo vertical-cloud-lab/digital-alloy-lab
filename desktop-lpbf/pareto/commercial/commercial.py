@@ -666,16 +666,16 @@ def r500(x):
     return f"${int(round(x / 500.0) * 500):,}"
 
 
-# FT-1 reference points, from the optimizer's run at a76ab84 (claude/pareto-optimizer-20261212, run 2026-12-12 11:32
-# UTC with gate 1.13 inside its schedule and the T3 gas BO's best case on its fine mesh; front/pareto.csv.gz, read with
-# git show). Its 11:03 (a7e5372) and 09:49 (d3ec915, gate 1.9) runs gave the same prices and weeks for both; its 09:19
-# run (6069ad8) the same weeks, and FT-1T3 at $55,742 / 72,782 / 104,349. Since a7e5372 its own bar pick is FT-1T3's
-# twin with the g4b frame ($56,139 / 73,484 / 105,356, the same weeks, function 0.94 against 0.90); FT1_T3 keeps the
-# g3, its pick at d3ec915. The optimizer evaluates every design
+# FT-1 reference points, from the optimizer's run at 65c242a (claude/pareto-optimizer-20261212, run 2026-12-12 12:00
+# UTC, its last, with gate 1.14 and the T3 gas BO's best case on its fine mesh; front/pareto.csv.gz, read with git
+# show). Its 11:32 (a76ab84, gate 1.13), 11:03 (a7e5372) and 09:49 (d3ec915, gate 1.9) runs gave the same prices and
+# weeks for both; its 09:19 run (6069ad8) the same weeks, and FT-1T3 at $55,742 / 72,782 / 104,349. Since a7e5372 its
+# own bar pick is FT-1T3's twin with the g4b frame ($56,139 / 73,484 / 105,356, the same weeks, function 0.94 against
+# 0.90); FT1_T3 keeps the g3, its pick at d3ec915. The optimizer evaluates every design
 # with the field evaluation after assembly ("feafter", this folder's basis) and booked ahead ("fepre"), counting weeks
 # from the same Dec 14 order with BYU's holidays left out. Both designs use FT-1's used 400 W laser (parts.csv L1) and
 # circuit plan C (1PA-3,5 and 1PA-12).
-OPT_SRC = "claude/pareto-optimizer-20261212 at a76ab84, front/pareto.csv.gz"
+OPT_SRC = "claude/pareto-optimizer-20261212 at 65c242a, front/pareto.csv.gz"
 FT1_KNEE = {"id": "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-feafter-c2", "what": "the optimizer's knee "
             "(Ø40 bed, first coupons; no E8 bars)", "usd": (49409, 64582, 94283), "weeks": (5.10, 8.22, 19.10),
             "weeks_prebooked": (3.60, 5.72, 13.84), "src": OPT_SRC}
@@ -847,7 +847,7 @@ def write_used(rows, by):
 
 
 def ft1_reference():
-    """The optimizer's knee on this folder's basis (field evaluation after assembly), from a76ab84's own evaluation."""
+    """The optimizer's knee on this folder's basis (field evaluation after assembly), from 65c242a's own evaluation."""
     return {"usd": FT1_KNEE["usd"], "weeks": FT1_KNEE["weeks"], "id": FT1_KNEE["id"], "src": FT1_KNEE["src"]}
 
 
