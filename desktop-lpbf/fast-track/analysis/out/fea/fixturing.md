@@ -35,8 +35,9 @@ the table? Is that stable?" This note answers both for FT-1 (FT-0 and FT-1V stan
     the cabinet on #408's table, every post on a B9 plate (§2a).
 - **Stiff: not to the 60 Hz minimum, on this bench.** Round 3 set the 60 Hz minimum for modes that move the head
   against the bed. On the anchored bench, the design as drawn has its first mode in which the focused spot moves on
-  the bed by half the motion or more at **33.7 Hz**. That is 36.4 Hz before the merge with #408: the cabinet, now
-  47.6 kg on its stand's B9 plates, comes down nearer the gantry (§3). Modes at 18, 25 and 30 Hz move the spot by a
+  the bed by half the motion or more at **33.7 Hz** (on a finer mesh that mode moves the spot by 0.43, and the next,
+  38.8 Hz, by 0.54). That is 36.4 Hz before the merge with #408: the cabinet, now 47.6 kg on its stand's B9 plates,
+  comes down nearer the gantry (§3). Modes at 18, 25 and 30 Hz move the spot by a
   fifth to a third of the motion. Four modes that move the spot (24.8, 29.9, 33.7 and 38.6 Hz) sit in the fans' and
   pump's band, 23–40 Hz.
   Nothing tried on the bench passes. The best is 56.5 Hz, from a welded steel frame on a 2 in. steel plate set into
@@ -103,8 +104,8 @@ $500 lower at the top).
 [`cad/out/fixture-clashes.json`](../../../cad/out/fixture-clashes.json)). Every fixturing part, plus the mast's ties
 and the reel, was intersected with every part it touches in S1, S2, FT-0, FT-1 and FT-1V: **no clashes**, and 27–30
 designed contacts a state (bolts through plates, anchors through clips, brackets on posts; `ef_fixture.JOINTS`). Rerun
-after the merge with #408 (2026-12-12), with #408's table on B9 plates: still no clashes. The check found these on the
-way:
+after the merge with #408 (2026-12-12), with #408's table on B9 plates and the left rail on its spacer: still no
+clashes (197, 287, 507, 599 and 621 parts). The check found these on the way:
 - B9's back plate overlapped FT-1V's exhaust HEPA cradle by 357 mm³. A 25 mm corner chamfer on the plate clears it.
 - The table's left leg, on a B9 plate turned end for end, put the plate's heel under the PicoScope (x 440–630,
   y −210 to −40) and its bolts through the interlock-station cable, which ran along the old bench's edge at x 635.5.
@@ -217,7 +218,8 @@ spot's share of the motion:
 The 60 Hz minimum is for modes that move them apart. This note calls a mode "head against bed" when the spot moves on
 the bed by half the motion or more. The plot shows every mode's share, because on the bench several modes sit at
 0.2–0.3, where any lower line would be fragile. The bench top's 18.3 Hz twist on the design as drawn
-([plot](struct-fixture-g4b_anchor_braces-mode3.png)) reads 0.27 on the 12/25 mm mesh and 0.30 on 9/18.
+([plot](struct-fixture-g4b_anchor_braces-mode3.png), the run before the merge) reads 0.18 on the 12/25 mm mesh and
+0.21 on 9/18 (0.27 and 0.30 before the merge).
 
 **The solve.** The eigensolve is shifted to a 1 Hz lower bound. Unshifted, the case with a 3/4 in. plate in the top
 returned a spurious negative eigenvalue, with the motion on a few scattered nodes of the top whose elements are sound.
@@ -309,14 +311,19 @@ The bench, not the head's mass, sets the number. This answers the README's still
 |---|---|---|---|
 | g4b_rigid_bench_braces | 12 / 25 | 239142 | 32.2 (0.18), 46.5 (0.78) |
 | g4b_rigid_bench_braces | 9 / 18 | 405270 | 31.4 (0.12), 47.8 (0.70) |
-| g4b_anchor_braces | 12 / 25 | 258251 | 9.4 (0.03), 10.5 (0.02), 18.3 (0.27), 23.1 (0.25), 31.1 (0.28), 36.4 (0.64), 38.3 (0.48), 45.1 (0.82) |
-| g4b_anchor_braces | 9 / 18 | 446589 | 9.4 (0.02), 10.4 (0.01), 18.2 (0.30), 23.0 (0.22), 31.2 (0.22), 36.3 (0.58), 38.3 (0.39), 45.6 (0.75) |
+| g4b_anchor_braces | 12 / 25 | 258385 | 9.4 (0.03), 10.4 (0.02), 18.3 (0.18), 24.8 (0.30), 29.9 (0.26), 33.7 (0.53), 38.6 (0.61), 46.5 (0.80) |
+| g4b_anchor_braces | 9 / 18 | 446869 | 9.3 (0.02), 10.4 (0.01), 18.3 (0.21), 24.7 (0.27), 29.9 (0.19), 33.7 (0.43), 38.8 (0.54), 47.1 (0.76) |
 
 (Machine modes only; the share in brackets.)
 <!-- /mesh-table -->
 
-The frequencies agree within 2.8 %. The spot's share agrees within 0.1, so the modes at 0.2–0.3 stay there, and the
-half-motion mode (36.4 → 36.3 Hz) is the same mode on both meshes.
+The frequencies agree within 2.8 % (1.2 % on the bench). The spot's share agrees within about 0.1, so the modes at
+0.2–0.3 stay there. That is enough to move the design as drawn's 33.7 Hz mode across the half line, though: it reads
+0.53 on the 12/25 mm mesh and 0.43 on 9/18, where the first mode past half is the next one, 38.8 Hz (0.54). So the
+design as drawn has two modes in the fans' and pump's band that move the spot by about half the motion, at 33.7 and
+38.6 Hz, and which of them is first past 0.5 is within the mesh's error. Before the merge the half-motion mode was the
+same mode on both meshes (36.4 → 36.3 Hz). The finer bench run is the merged model's (2026-12-12); the rigid-base
+pair didn't change.
 
 **Against the forcing** (the brief's sources, each ±20 %):
 
