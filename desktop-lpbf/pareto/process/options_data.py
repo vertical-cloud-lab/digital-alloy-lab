@@ -631,6 +631,39 @@ HEADS += [
         "$2,940, 3 in stock), but silver absorbs a few percent at 1064 nm, several watts on each uncooled mirror at "
         "300 W. Edmund's RAYLASE SUPERSCAN IV (LO-KIT-03) is no longer available. Listed so the optimizer sees why new "
         "marking galvos are out."),
+    row("LO-HEAD-08", "head", "SCANLAB intelliSCAN III 20, used, 1080 nm coating, 30-day warranty (eBay, seller in "
+        "Michigan): 20 mm, rated 1,000 W at 1064 nm with air cooling",
+        "eBay seller in Michigan (5,639 ratings, 99.8 %)", "SCANLAB intelliSCAN III 20 (eBay 336484951966)",
+        listing(1500.0, 50.0, 400.0), LEAD_US, 10.0, "yes",
+        "Rated 1,000 W at 1064 nm with air cooling at 100 % duty (SCANLAB), over three times the laser, so the head "
+        "needs no water; its 1080 nm coating suits the 1070 nm lasers. Used and seen only in photos: check both axes "
+        "with the guide laser before full power, and measure k, since its mirror spacing differs from the "
+        "hurrySCAN 25's.",
+        dict(aperture_mm=20, rated_W="1000 @ 1064 nm, air-cooled, 100 % duty (SCANLAB)",
+             cooling="air standard, water optional", coating="1080 nm (listing title)",
+             protocol="digital SL2-100 or XY2-100 Enhanced, by build (not in the listing: ask)",
+             supply="30 or 48 V DC, 6 A max (not in the listing; in the high cost)",
+             scan_angle_rad="+-0.35 optical, typical", beam_displacement_mm=25.25,
+             mark_speed_m_s_f160=1.0, mark_speed_m_s_f254="1.59 (1.55 on the model's 0.05 m/s grid)",
+             position_speed_m_s_f160=11.0, typical_field_mm_f160="60 x 60 (for a full 20 mm beam)",
+             drift="offset < 20 urad/K, gain < 15 ppm/K", repeatability_urad_rms=2, weight_kg=5.8,
+             rate_AlSi10Mg_cm3_h_f254="15.21 in focus, 15.43 at 110 um, optics as drawn (head_speed.py; 13.66 and "
+                                      "13.99 with the hurrySCAN 25); 316L unchanged (laser-limited)",
+             build_three_bars_h_30_60="5.01 / 10.02 at 110 um (5.53 / 11.05 with the hurrySCAN 25)",
+             spot_um_f254=spot_um(5.0)),
+        "quote", "https://picclick.com/ScanLab-Scanner-IntelliscanIII-20-1080nM-336484951966.html", "2026-12-12T08:48Z",
+        "PicClick's mirror of eBay item 336484951966, read through the lab rig at 2026-12-12T08:48:11Z: 'ScanLab "
+        "Scanner IntelliscanIII 20 / 1080nM See Pics 30 Day Warranty', $1,500.00 Buy It Now or Best Offer, shipping "
+        "not shown ($50, ESTIMATE), 30-day returns, 'Only 1 left', 2 watchers, 0 sold, 271 days listed, a top-rated "
+        "seller with 5,639 ratings (99.8 %) in Michigan that ships to the US. The same seller lists more intelliSCAN "
+        "III 20s at $499-1,900 (one 'Won't Move In X'). SCANLAB's comparison page "
+        "(https://www.scanlab.de/en/print-product/622, read 09:26Z): 1,000 W at 1064 nm with air cooling, water "
+        "optional, digital SL2-100 or XY2-100 Enhanced, 30 or 48 V DC at 6 A max, beam displacement 25.25 mm, "
+        "+-0.35 rad typical, 1.0 m/s marking and 11 m/s positioning at f = 160, typical field 60 x 60 mm at f = 160 "
+        "for a full 20 mm beam. Its build sets the card: XY2-100 Enhanced for the RTC4 (LO-CARD-01), SL2-100 for an "
+        "RTC5 (LO-CARD-03/04). High adds a 48 V 6 A supply, cables and a return risk ($400, ESTIMATE). The "
+        "air-cooled alternative to LO-HEAD-01, and faster: the model's AlSi10Mg rate rises about 11 %, and the "
+        "three-bar build drops about 9 % (head_speed.py)."),
 ]
 
 LENSES += [

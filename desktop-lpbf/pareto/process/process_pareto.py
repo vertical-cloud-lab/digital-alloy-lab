@@ -174,7 +174,8 @@ def v_grid(vcap):
     return np.round(np.arange(M.V_MIN, vcap + 1e-9, 0.05), 3)
 
 
-def case(alloy, laser, optic, layer_um=30.0, spot_override_um=None, P_cap=None, A=None, T_opt=None):
+def case(alloy, laser, optic, layer_um=30.0, spot_override_um=None, P_cap=None, A=None, T_opt=None,
+         mark_f160=HEAD_MARK_F160):
     L = LASERS[laser]
     O = OPTICS[optic]
     D = O["D"] or L["D"]
@@ -187,7 +188,7 @@ def case(alloy, laser, optic, layer_um=30.0, spot_override_um=None, P_cap=None, 
     A = A or A0[alloy]
     mat = M.MATS[alloy]
     w0 = spot * 1e-6 / 2
-    vg = v_grid(vcap_for(f))
+    vg = v_grid(vcap_for(f, mark_f160))   # the head's marking speed at f = 160 sets the ceiling (head_speed.py varies it)
     kmax, tmax = RULES[alloy]
     bp = M.best_point(mat, w0, A, T0, P_cap, layer_um, king_max=kmax, tang_max=tmax, v_grid=vg)
     out = dict(alloy=alloy, laser=laser, optic=optic, f_mm=f, beam_mm=D, spot_um=spot, spot_focus_um=d_focus,

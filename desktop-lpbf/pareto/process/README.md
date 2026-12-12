@@ -98,8 +98,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **Beyond a 240 µm spot** the laser runs out of power, the speed has to drop, and the rate falls below the
      in-focus rate.
    - **Defocusing to 100–190 µm** raises AlSi10Mg only from 13.7 to **13.9–14.5 cm³/h** (+2 to +6 %), and 316L
-     from 8.6 to 9.0–9.3. At 300 W the laser power runs out before the head's speed does. A longer lens helps
-     more, because the head is faster in a longer lens's field: **f = 330 gives 15.7 cm³/h** (99 µm, 1.65 m/s).
+     from 8.6 to 9.0–9.3. From 85 to 240 µm the head's 1.25 m/s binds along with the laser's power, so a faster
+     head or a longer lens helps more: **f = 330 gives 15.7 cm³/h** (99 µm, 1.65 m/s), and an intelliSCAN III 20
+     (1.0 m/s at f = 160, against the hurrySCAN 25's 0.8) gives **15.2 in focus and 15.4 at 110 µm** on the same
+     lens ([`out/head_speed.md`](out/head_speed.md)). 316L is held by the laser's power, so the faster head doesn't help it.
    - **The larger spot still matters for density.** At the 76 µm set the model's pool is 178 µm wide and 84 µm
      deep (depth/width 0.47, King 22.5 of 30). That is the edge of transition mode. Edison's review independently
      says the margin against keyhole porosity is narrow there. Its one recommended change is to **defocus to
@@ -198,7 +200,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      316L drops to 8.0 (8.3). Ask IPG for a collimator-mounted isolator first (Edison's precedent).
 8. **Scan head, lens and card:** the used set the fast track chose, a hurrySCAN 25 + LINOS f = 254.4 + RTC4 PCIe
    ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. The
-   market survey (26 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money.
+   market survey (27 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money, and
+   one head as good: the air-cooled intelliSCAN III 20 (LO-HEAD-08, under Cooling).
    - **The head, lens and card are still listed.** eBay refuses this runner, and a Google search for the head's
      and card's item numbers found no match at 07:32Z, but PicClick's mirror of the three listings, read through the
      rig at 08:43Z, shows each still up with 1 left: the head at $1,286.29 (0 sold, 30-day returns), the lens at
@@ -226,11 +229,21 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      But SCANLAB gives its drift figures "without water cooling" at constant load, so it can run dry; the water
      holds it steady under varying load. Dry, its offset drift is 15 µrad/K, 3.8 µm per kelvin at f = 254.4, which
      is small next to a 100 µm hatch. So the chiller can go. Tap water through L11 is the cheap insurance, and the
-     mirror air needs a clean, filtered supply either way. SCANLAB's page gives the intelliSCAN 20 2,000 W with air
-     cooling ([LO-HEAD-04](options.csv), ≈ $2,500, but it needs a 30/48 V supply and an XY2-100 Enhanced build for
-     an RTC4). That listing wasn't on PicClick's eBay mirror at 08:47Z, but many other used intelliSCAN 20s are,
-     from about $500; 17 of the 32 titles on its search page are the III generation, whose rating wasn't read. Whether the hurrySCAN 25 needs water at
-     300 W CW is a question for SCANLAB (below).
+     mirror air needs a clean, filtered supply either way. Whether the hurrySCAN 25 needs water at 300 W CW is a
+     question for SCANLAB (below).
+   - **An air-cooled head is listed used for about the same money: the intelliSCAN III 20**
+     ([LO-HEAD-08](options.csv), ≈ $1,500, a top-rated US seller, 30-day warranty, 1080 nm coating; PicClick's
+     eBay mirror at 08:48Z). SCANLAB rates it **1,000 W at 1064 nm with air cooling** at 100 % duty, water optional
+     ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:26Z), so with an air-cooled laser
+     nothing in the machine needs water. Its 1.0 m/s marking speed at f = 160 (0.8 for the hurrySCAN 25) raises the
+     model's AlSi10Mg rate about 11 %, to 15.4 cm³/h at 110 µm, and cuts the three bars from 5.5 to 5.0 h (30 %
+     absorbed), because each layer then puts less heat into the plate ([`out/head_speed.md`](out/head_speed.md)).
+     What it costs: a 30 or 48 V, 6 A supply instead of the fast track's ±15 V; the right build for the card (XY2-100
+     Enhanced for the RTC4, SL2-100 for an RTC5), which the listing doesn't state; a new head mount in the CAD; and
+     a k check, since its mirror spacing differs (beam displacement 25.25 mm against the hurrySCAN 25's 29.9).
+     The older intelliSCAN 20 is rated 2,000 W air-cooled ([LO-HEAD-04](options.csv), ≈ $2,500; that listing wasn't
+     on PicClick's mirror at 08:47Z). Of 32 intelliSCAN 20 titles on PicClick's search page, 17 are the III
+     generation, from about $500.
    - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head
      (Raytools BG03S, [LO-KIT-02](options.csv): $4,736 and in stock, read through the rig at 08:56Z; its 100 mm
      collimator makes a 7.5–12 mm beam, which pushes the 1 µW back-reflection line from 9.5 mm out to
@@ -282,6 +295,10 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
   optics loop fed the head; the head can run dry (§8), but add tap water through L11 (well under $500, estimate)
   for an even match.
+- **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500 used, air-cooled, rated 1 kW): with
+  it the 300 W AlSi10Mg rates are 15.2 cm³/h in focus and 15.4 at 110 µm (13.7 and 14.0 with the hurrySCAN 25),
+  316L is unchanged, and no part of the machine needs water with an air-cooled laser
+  ([`out/head_speed.json`](out/head_speed.json)). The process rows keep the hurrySCAN 25.
 - **Two more rows to price in.** [LO-LAS-11](options.csv) is L1's seller's second YLR-400-SM-EOS at $1,299.99
   (live, 2 in stock), for the L1-type levels; L1's own price is unchanged ($2,099.99, 1 in stock, new URL).
   [LO-ISO-02](options.csv) is the one isolator that fits, if the front wants one: multiply the optics'
@@ -349,7 +366,9 @@ over its item pages even through the rig (08:58Z), so its three rows stay snippe
 (LO-*-01) and 2026-12-12, 06:52–08:59 UTC (through the lab rig from 07:32).
 
 **Heads.** The hurrySCAN 25 stays first: it is the only 25 mm head seen near $1,500, and its rating, XY2-100 and
-±15 V supply match the fast track. The intelliSCAN 20 is the one to buy if the head's water has to go.
+±15 V supply match the fast track. The intelliSCAN III 20 is the one to buy if the head's water has to go: rated
+1 kW air-cooled, about the same price used, and faster, but it needs a 30/48 V supply, a new mount and the right
+interface build.
 
 | Row | Head | Rating at 1064 nm | Interface, supply | Cost | Lead days | Safety | Source |
 |---|---|---|---|---:|---|---|---|
@@ -360,6 +379,7 @@ over its item pages even through the rig (08:58Z), so its three rows stay snippe
 | [LO-HEAD-05](options.csv) | Greenstone LC2830-GST, new, 30 mm | 3,000 W, 1064–1080 nm, water | XY2-100; ±24 V | ≈ $2,500 (estimate) | 21–56 | yes | [maker page](https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/), no price |
 | [LO-HEAD-06](options.csv) | 10 mm marking heads (Sino-Galvo SG7110 set, RC1001, Cloudray) | 100 W or unstated | XY2-100; ±15 V | ≈ $500 | 11–37 | **no** | AliExpress search page |
 | [LO-HEAD-07](options.csv) | ScannerMAX Saturn 9B dual-axis, new (Edmund #21-969): 10 mm, dielectric mirrors, "tuned for small-signal applications, such as laser marking" | unstated, no cooling | XY2-100; ±24 V | ≈ $4,500 | 7–56 | **no** | [live (rig), 08:29Z](https://www.edmundoptics.com/p/10mm-aperture-ndyag-5321064nm-dielectric-saturn-9b-dual-axis-galvanometer-scanner/47757/), clearance, no stock shown |
+| [LO-HEAD-08](options.csv) | SCANLAB intelliSCAN III 20, used, 1080 nm coating, 30-day warranty (eBay, seller in Michigan) | 1,000 W, air-cooled (water optional) | SL2-100 or XY2-100 Enhanced, by build; 30 or 48 V | ≈ $1,500 | 4–14 | yes | PicClick's eBay mirror, 08:48Z: 1 left; [SCANLAB's ratings](https://www.scanlab.de/en/print-product/622), 09:26Z |
 
 Also seen and left out (not rows, so not in the CSV). From search results: an intelliSCAN III 20 on eBay.de (about
 $1,500), SCANcube 10 and basiCube 10 (150–200 W), an intelliSCAN SE 20 (SL2-100 only, about $6,000), a Ray-Motion
@@ -544,8 +564,8 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 **SCANLAB (hurrySCAN 25, a used 2003 unit):**
 1. Can it run at 300 W CW without its cooling water, and with or without the mirror air?
 2. Whether a used head needs re-tuning for an RTC4 PCIe, and which XY2-100 build it is.
-3. For the intelliSCAN III 20 (about half the used intelliSCAN 20s listed): its rated CW power at 1064–1080 nm, its
-   cooling, and whether it runs from an RTC4 over XY2-100 or needs an RTC5 (SL2-100).
+3. For the intelliSCAN III 20 (rated 1,000 W at 1064 nm, air-cooled): whether that rating holds at 1070 nm, and how
+   to tell from the label whether a used unit is the XY2-100 Enhanced build (for an RTC4) or SL2-100.
 
 **OCO Industrial (YLR-400-SM-EOS, M6860 and M6861), for the 208 V route:**
 1. Hours on each unit and the date of manufacture, and whether it was seen lasing, with a power reading.
@@ -579,6 +599,7 @@ corner or the edge of the square field), and the 4401-288's own value with the h
 | [`thermal_300w.py`](thermal_300w.py) | window, slide, plate drift and dwell, box heat at 300 W; writes `out/thermal_300w.json`, `out/thermal_300w.md` |
 | [`first_build.py`](first_build.py) | the five-cube first-build ladder; writes `out/first_build.md`, `.json` |
 | [`optimizer_levels.py`](optimizer_levels.py) | the optimizer's 26 laser levels at the optics' real transmission; writes `out/optimizer_laser_levels.csv`, `.md` |
+| [`head_speed.py`](head_speed.py) | the 300 W sets with the hurrySCAN 25's and the intelliSCAN III 20's speed limits; writes `out/head_speed.json`, `.md` |
 | [`telecentricity.py`](telecentricity.py) | k from LINOS's published telecentric errors and the back-reflection line it gives each plate; writes `out/telecentricity.md`, `.json` |
 | [`plots.py`](plots.py) | the four plots in `plots/` |
 | [`edison/`](edison/) | the Edison query, answer, references, artifacts and trajectory |
@@ -593,6 +614,7 @@ python3 desktop-lpbf/pareto/process/process_pareto.py      # again, to pick up t
 python3 desktop-lpbf/pareto/process/thermal_300w.py
 python3 desktop-lpbf/pareto/process/first_build.py
 python3 desktop-lpbf/pareto/process/optimizer_levels.py      # ~50 s with an empty pool cache (/tmp/cfg-process/cache), ~2 s after
+python3 desktop-lpbf/pareto/process/head_speed.py
 python3 desktop-lpbf/pareto/process/telecentricity.py
 python3 desktop-lpbf/pareto/process/plots.py
 python3 desktop-lpbf/pareto/process/build_options.py
