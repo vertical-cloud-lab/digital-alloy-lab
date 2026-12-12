@@ -13,6 +13,256 @@
   "safety",
   "pc"
  ],
+ "gate": {
+  "source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at 16588240",
+  "version": "1.5"
+ },
+ "bundle_gate": {
+  "as drawn, base Dell PC": {
+   "passed": true,
+   "failed_rules": [],
+   "needs": [
+    "CLASS1_MEASURE",
+    "SOP",
+    "LSO",
+    "EXHAUST",
+    "DHA",
+    "EHS",
+    "POWDER_TEST",
+    "RESPIRATOR",
+    "FIELD_EVAL",
+    "PERMIT",
+    "CIRCUIT_CONFIRM",
+    "CIRCUIT_NEW",
+    "TEST_DATA"
+   ],
+   "rows": [
+    "EL-CIRC-A-PC",
+    "CTL-PANEL-DIY",
+    "CTL-SAFE-G9SE",
+    "CTL-ILK-D4NS",
+    "CTL-O2-TRACE-AO3000-USED",
+    "CTL-IO-*",
+    "CTL-O2-ROOM-OX6"
+   ]
+  },
+  "as drawn, the Dell that ships this week": {
+   "passed": true,
+   "failed_rules": [],
+   "needs": [
+    "CLASS1_MEASURE",
+    "SOP",
+    "LSO",
+    "EXHAUST",
+    "DHA",
+    "EHS",
+    "POWDER_TEST",
+    "RESPIRATOR",
+    "FIELD_EVAL",
+    "PERMIT",
+    "CIRCUIT_CONFIRM",
+    "CIRCUIT_NEW",
+    "TEST_DATA"
+   ],
+   "rows": [
+    "EL-CIRC-A-PC",
+    "CTL-PANEL-DIY",
+    "CTL-SAFE-G9SE",
+    "CTL-ILK-D4NS",
+    "CTL-O2-TRACE-AO3000-USED",
+    "CTL-IO-*",
+    "CTL-O2-ROOM-OX6"
+   ]
+  },
+  "as drawn, lab spare PC, borrowed circuits": {
+   "passed": true,
+   "failed_rules": [],
+   "needs": [
+    "CLASS1_MEASURE",
+    "SOP",
+    "LSO",
+    "EXHAUST",
+    "DHA",
+    "EHS",
+    "POWDER_TEST",
+    "RESPIRATOR",
+    "FIELD_EVAL",
+    "PERMIT",
+    "CIRCUIT_CONFIRM",
+    "TEST_DATA"
+   ],
+   "rows": [
+    "EL-CIRC-BORROW",
+    "CTL-PANEL-DIY",
+    "CTL-SAFE-G9SE",
+    "CTL-ILK-D4NS",
+    "CTL-O2-TRACE-AO3000-USED",
+    "CTL-IO-*",
+    "CTL-O2-ROOM-OX6"
+   ]
+  },
+  "premade cables, lab PC, borrowed circuits": {
+   "passed": true,
+   "failed_rules": [],
+   "needs": [
+    "CLASS1_MEASURE",
+    "SOP",
+    "LSO",
+    "EXHAUST",
+    "DHA",
+    "EHS",
+    "POWDER_TEST",
+    "RESPIRATOR",
+    "FIELD_EVAL",
+    "PERMIT",
+    "CIRCUIT_CONFIRM",
+    "TEST_DATA"
+   ],
+   "rows": [
+    "EL-CIRC-BORROW",
+    "CTL-PANEL-PREMADE",
+    "CTL-SAFE-G9SE",
+    "CTL-ILK-D4NS",
+    "CTL-O2-TRACE-AO3000-USED",
+    "CTL-IO-*",
+    "CTL-O2-ROOM-OX6"
+   ]
+  },
+  "as drawn, staged build, lab PC, borrowed circuits": {
+   "passed": true,
+   "failed_rules": [],
+   "needs": [
+    "CLASS1_MEASURE",
+    "SOP",
+    "LSO",
+    "EXHAUST",
+    "DHA",
+    "EHS",
+    "POWDER_TEST",
+    "RESPIRATOR",
+    "FIELD_EVAL",
+    "PERMIT",
+    "CIRCUIT_CONFIRM",
+    "TEST_DATA"
+   ],
+   "rows": [
+    "EL-CIRC-BORROW",
+    "CTL-PANEL-DIY",
+    "CTL-SAFE-G9SE",
+    "CTL-ILK-D4NS",
+    "CTL-O2-TRACE-AO3000-USED",
+    "CTL-IO-*",
+    "CTL-O2-ROOM-OX6"
+   ]
+  },
+  "as drawn, staged build, fast Dell, new cabinet circuit": {
+   "passed": true,
+   "failed_rules": [],
+   "needs": [
+    "CLASS1_MEASURE",
+    "SOP",
+    "LSO",
+    "EXHAUST",
+    "DHA",
+    "EHS",
+    "POWDER_TEST",
+    "RESPIRATOR",
+    "FIELD_EVAL",
+    "PERMIT",
+    "CIRCUIT_CONFIRM",
+    "CIRCUIT_NEW",
+    "TEST_DATA"
+   ],
+   "rows": [
+    "EL-CIRC-A-PC",
+    "CTL-PANEL-DIY",
+    "CTL-SAFE-G9SE",
+    "CTL-ILK-D4NS",
+    "CTL-O2-TRACE-AO3000-USED",
+    "CTL-IO-*",
+    "CTL-O2-ROOM-OX6"
+   ]
+  },
+  "CLICK I/O, lab PC, borrowed circuits": {
+   "passed": true,
+   "failed_rules": [],
+   "needs": [
+    "CLASS1_MEASURE",
+    "SOP",
+    "LSO",
+    "EXHAUST",
+    "DHA",
+    "EHS",
+    "POWDER_TEST",
+    "RESPIRATOR",
+    "FIELD_EVAL",
+    "PERMIT",
+    "CIRCUIT_CONFIRM",
+    "TEST_DATA"
+   ],
+   "rows": [
+    "EL-CIRC-BORROW",
+    "CTL-PANEL-DIY",
+    "CTL-SAFE-G9SE",
+    "CTL-ILK-D4NS",
+    "CTL-O2-TRACE-AO3000-USED",
+    "CTL-IO-*",
+    "CTL-O2-ROOM-OX6"
+   ]
+  },
+  "UL 508A panel shop, lab PC, borrowed circuits": {
+   "passed": true,
+   "failed_rules": [],
+   "needs": [
+    "CLASS1_MEASURE",
+    "SOP",
+    "LSO",
+    "EXHAUST",
+    "DHA",
+    "EHS",
+    "POWDER_TEST",
+    "RESPIRATOR",
+    "FIELD_EVAL",
+    "PERMIT",
+    "CIRCUIT_CONFIRM",
+    "TEST_DATA"
+   ],
+   "rows": [
+    "EL-CIRC-BORROW",
+    "CTL-PANEL-SHOP",
+    "CTL-O2-TRACE-AO3000-USED",
+    "CTL-IO-*",
+    "CTL-O2-ROOM-OX6"
+   ]
+  },
+  "as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit)": {
+   "passed": true,
+   "failed_rules": [],
+   "needs": [
+    "CLASS1_MEASURE",
+    "SOP",
+    "LSO",
+    "EXHAUST",
+    "DHA",
+    "EHS",
+    "POWDER_TEST",
+    "RESPIRATOR",
+    "FIELD_EVAL",
+    "PERMIT",
+    "CIRCUIT_CONFIRM",
+    "TEST_DATA"
+   ],
+   "rows": [
+    "EL-CIRC-C",
+    "CTL-PANEL-DIY",
+    "CTL-SAFE-G9SE",
+    "CTL-ILK-D4NS",
+    "CTL-O2-TRACE-AO3000-USED",
+    "CTL-IO-*",
+    "CTL-O2-ROOM-OX6"
+   ]
+  }
+ },
  "results": {
   "as drawn, base Dell PC": {
    "low/1p": {

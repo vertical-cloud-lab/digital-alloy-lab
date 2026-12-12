@@ -59,6 +59,20 @@ Orders out 2026-12-14; working days skip weekends and 2026-12-24, 2026-12-25, 20
 | as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | EL-CIRC-C | high | 1p | laser Jan 11, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-02-03 / 2027-02-03 | -21 | -43 | -37 | 2027-01-06 -> 2027-02-12 -> 2027-02-12 |
 | as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | EL-CIRC-C | high | 2p | laser Jan 11, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-15 / 2027-01-15 | -21 | -24 | -18 | 2027-01-06 -> 2027-01-27 -> 2027-01-27 |
 
+Each bundle as one design through the safety gate (1.5, origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at 16588240): its rows' changes merged onto gate.baseline(), checked over every area.
+
+| Bundle | Gate | Failed rules | Rows merged |
+|---|---|---|---|
+| as drawn, base Dell PC | pass | - | EL-CIRC-A-PC, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| as drawn, the Dell that ships this week | pass | - | EL-CIRC-A-PC, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| as drawn, lab spare PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| premade cables, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-PREMADE, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| as drawn, staged build, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| as drawn, staged build, fast Dell, new cabinet circuit | pass | - | EL-CIRC-A-PC, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| CLICK I/O, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| UL 508A panel shop, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-SHOP, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | pass | - | EL-CIRC-C, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+
 Need-by dates (expected case): laser on a circuit, scan card and PC (S1 checks start): 2026-12-21; cabinet wired: heaters, O2, gas (FT-0 purge and heat starts): 2026-12-22; the rest of the cabinet (FT-1 re-commission starts): 2026-12-28
 
 First coupons, parts limit: the schedule's expected early-end date (its 2 people) moved by the latest of the lateness figures, in working days, as if a second pair of hands built the cabinet. Same crew: moved by the larger of that and the cabinet's own working days, since the schedule's two people are busy cutting parts until about working day 4.9 (plan_flat.py) and then on the critical path. Both are rough knock-ons: they assume the delay passes straight down the critical path and nothing else moves.

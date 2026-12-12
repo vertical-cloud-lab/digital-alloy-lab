@@ -2,7 +2,7 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 82 rows, and each one was checked with the safety run's gate (`gate.py` 1.4). Eight fail it: four on
+There are 82 rows, and each one was checked with the safety run's gate (`gate.py` 1.5). Eight fail it: four on
 purpose, kept so the reason is on record, and four as findings. Costs and lead times are today's reads
 ([`reads.csv`](reads.csv), 115 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
@@ -218,9 +218,10 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   monitor (1.0 A).
 - **Safety gate.** Each row that changes something the gate models is merged onto `gate.baseline()` with
   `gate.with_changes()` and checked with `gate.check()`. The gate is the safety run's
-  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.4 at `a1e4554e`), and
-  [`out/gate-results.json`](out/gate-results.json) keeps every call. Gates 1.0 and 1.4 give the same passes and
-  failures for these rows.
+  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.5 at `16588240`), and
+  [`out/gate-results.json`](out/gate-results.json) keeps every call. Gates 1.0, 1.4 and 1.5 give the same passes and
+  failures for these rows. `schedule.py` also merges each bundle's rows into one design and checks that, over every
+  area. All nine bundles pass ([`controls-schedule.md`](out/controls-schedule.md)).
 - **Reads** ([`reads.csv`](reads.csv)): opened pages (WebFetch), the lab Pi rig (headed Chrome through a lab Pi) for
   sites that block the runner, and a price agent. The `how` column says which. Sites that blocked or needed an
   account were stopped at once, without retrying: eBay (403, even through the rig), Digi-Key (a bot check through

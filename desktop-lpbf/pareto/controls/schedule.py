@@ -81,6 +81,26 @@ CIRCUIT_LEADS = {"EL-CIRC-A-PC": (CONFIRM, NEW), "EL-CIRC-A": (CONFIRM, NEW), "E
                  "EL-CIRC-D": (NEW, NEW)}
 
 
+# The whole bundle through the safety gate: the rows' gate changes (out/gate-results.json, written by options.py) merged
+# onto gate.baseline() in turn, then one gate.check over every area. EL-PSU-RIGHT is left out: the circuit plans' rows
+# already carry the right-sized cabinet's currents, and its own circuits list would replace theirs.
+GATE_ALWAYS = ("CTL-IO-*", "CTL-O2-ROOM-OX6")
+
+
+def gate_bundle(bundle: dict, G, gate_log: dict) -> dict:
+    ids = [bundle["circuits"]] + [p for p in bundle["parts"] if p != "EL-PSU-RIGHT"] + list(GATE_ALWAYS)
+    design, used = G.baseline(), []
+    for oid in ids:
+        r = gate_log.get(oid)
+        if r and r.get("changes"):
+            design = G.with_changes(r["changes"], base=design)
+            used.append(oid)
+    design["name"] = "bundle: " + ", ".join(used)
+    res = G.check(design, G.AREAS)
+    return dict(passed=bool(res["pass"]), failed_rules=res["failed_rules"], needs=[n["key"] for n in res["needs"]],
+                rows=used)
+
+
 def read_options():
     with open(HERE / "options.csv", newline="") as f:
         return {r["option_id"]: r for r in csv.DictReader(f)}
@@ -204,14 +224,19 @@ def plan(bundle: dict, opts: dict, d: dict, tasks: dict, hol, people: int, case:
 def main():
     d, tasks, hol = load_schedule()
     opts = read_options()
-    res = {}
+    import options as OPT                                   # the same gate options.py used
+    G, gate_src = OPT.load_gate()
+    gate_log = {r["option_id"]: r for r in json.loads((OUT / "gate-results.json").read_text())["results"]}
+    res, gates = {}, {}
     for name, b in BUNDLES.items():
         res[name] = {f"{case}/{people}p": plan(b, opts, d, tasks, hol, people, i)
                      for i, case in enumerate(("low", "exp", "high")) for people in (1, 2)}
+        gates[name] = gate_bundle(b, G, gate_log)
     OUT.mkdir(exist_ok=True)
     (OUT / "controls-schedule.json").write_text(json.dumps(dict(
         schedule=str(SCHED.relative_to(HERE.parents[2])), order_day=d["order_day"], holidays=d["holidays"],
-        h_per_day=H_PER_DAY, in_schedule=IN_SCHEDULE, results=res), indent=1))
+        h_per_day=H_PER_DAY, in_schedule=IN_SCHEDULE, gate=dict(source=gate_src, version=G.GATE_VERSION),
+        bundle_gate=gates, results=res), indent=1))
     lines = ["# Controls and circuits against the fast-track schedule (written by schedule.py)", "",
              f"Orders out {d['order_day']}; working days skip weekends and {', '.join(d['holidays'])} "
              f"(flat/schedule_flat.py). Need-by dates are the starts of the schedule's tasks (expected case, its own "
@@ -232,6 +257,12 @@ def main():
                          f"{s1:+d} | {ft0:+d} | {ft1:+d} | "
                          f"{r['first_coupons_schedule']} -> {r['first_coupons_with_controls']} -> "
                          f"{r['first_coupons_same_crew']} |")
+    lines += ["", f"Each bundle as one design through the safety gate ({G.GATE_VERSION}, {gate_src}): its rows' changes "
+                  "merged onto gate.baseline(), checked over every area.", "",
+              "| Bundle | Gate | Failed rules | Rows merged |", "|---|---|---|---|"]
+    for name, gr in gates.items():
+        lines.append(f"| {name} | {'pass' if gr['passed'] else 'FAIL'} | {', '.join(gr['failed_rules']) or '-'} | "
+                     f"{', '.join(gr['rows'])} |")
     need = res[next(iter(res))]["exp/2p"]["need"]
     lines += ["", "Need-by dates (expected case): " + "; ".join(f"{k}: {v}" for k, v in need.items()), "",
               "First coupons, parts limit: the schedule's expected early-end date (its 2 people) moved by the "
@@ -242,6 +273,8 @@ def main():
               "moves.", ""]
     (OUT / "controls-schedule.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:3]))
+    for name, gr in gates.items():
+        print(f"gate {name:52s} {'pass' if gr['passed'] else 'FAIL ' + ','.join(gr['failed_rules'])}")
     for name, runs in res.items():
         r = runs["exp/2p"]
         print(f"{name:52s} exp/2p: circuits {r['circ_ready']}, PC {r['pc_ready']}, cabinet {r['cabinet_ready']} "
