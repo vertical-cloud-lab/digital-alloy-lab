@@ -73,8 +73,10 @@ mixture
 
 
 def write(res="xcoarse", out="/tmp/cpl/heat", src=None, spec=None, tbed=None, floor_T=None, lpm=None,
-          h_ext=10.0, iters=600, avg=200, gravity=True, tin=T_IN, t_deck=T_DECK):
-    """floor_T: callable (x_mm, y_mm) -> K for the floor faces, or None for a uniform bed at tbed (C)."""
+          h_ext=10.0, iters=600, avg=200, gravity=True, tin=T_IN, t_deck=T_DECK, walls_T=None):
+    """floor_T: callable (x_mm, y_mm) -> K for the floor faces, or None for a uniform bed at tbed (C).
+    walls_T: callable (x_mm, y_mm, z_mm) -> K for the chamber's walls and lid (fixed; Q4's box model), or None for
+    the 1.9 mm 304 wall with h_ext to the 25 C room outside."""
     spec = spec or (F.spec("REF", "T3", lpm=lpm) if lpm else F.spec("REF", "T3"))
     spec = dict(spec)
     spec["iters"], spec["avg"] = iters, avg
@@ -97,6 +99,13 @@ def write(res="xcoarse", out="/tmp/cpl/heat", src=None, spec=None, tbed=None, fl
     np.savez(o / "floor_geom.npz", C=C, S=S)
     files = {}
     inl = [p for p in (fio.read_boundary(o) if (o / "constant/polyMesh/boundary").exists() else {}) if p.startswith("in")]
+    if walls_T is None:
+        walls_bc = (f"walls {{ type externalWallHeatFluxTemperature; mode coefficient; h uniform {h_ext}; Ta uniform {T_ROOM};\n"
+                    f"             thicknessLayers (0.001905); kappaLayers (16.2); kappaMethod fluidThermo; value uniform {T_ROOM + 10:.6g}; }}")
+    else:
+        Cw, _ = fio.patch_geometry(o, "walls")
+        Tw = np.asarray(walls_T(Cw[:, 0] * 1e3, Cw[:, 1] * 1e3, Cw[:, 2] * 1e3), dtype=float)
+        walls_bc = f"walls {{ type fixedValue; value {fio.nonuniform_scalar(Tw)}; }}"
     sym = "    sym { type symmetryPlane; }\n"
     walls_noz = "    nozzle { type fixedValue; value uniform %.6g; }\n    collector { type fixedValue; value uniform %.6g; }\n" % (T_NOZ, T_COL)
     files["0/T"] = hdr("volScalarField", "T") + f"""dimensions [0 0 0 1 0 0 0];
@@ -106,8 +115,7 @@ boundaryField
     "in.*" {{ type fixedValue; value uniform {tin:.6g}; }}
     outlet {{ type inletOutlet; inletValue uniform {tin:.6g}; value uniform {tin:.6g}; }}
     floor {{ type fixedValue; value {fio.nonuniform_scalar(Tf)}; }}
-{walls_noz}    walls {{ type externalWallHeatFluxTemperature; mode coefficient; h uniform {h_ext}; Ta uniform {T_ROOM};
-             thicknessLayers (0.001905); kappaLayers (16.2); kappaMethod fluidThermo; value uniform {T_ROOM + 10:.6g}; }}
+{walls_noz}    {walls_bc}
 {sym}}}
 """
     files["0/p"] = hdr("volScalarField", "p") + f"""dimensions [1 -1 -2 0 0 0 0];

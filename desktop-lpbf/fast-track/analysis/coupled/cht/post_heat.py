@@ -55,6 +55,34 @@ def masks(x, y):
     return plate, build, block
 
 
+def wall_groups(o, tl, zt=148.0, near_mm=12.0):
+    """The walls patch by face of the box (the lid z = zt, the x side, the nozzle side y-, the collector side y+): area
+    (whole box, doubled), the heat into the gas (W), the wall's and the nearby gas's mean temperatures, and h."""
+    Cw, Sw = fio.patch_geometry(o, "walls")
+    Aw = np.linalg.norm(Sw, axis=1)
+    q = fio.read_patch_scalar(tl / ("wallHeatFluxMean" if (tl / "wallHeatFluxMean").exists() else "wallHeatFlux"), "walls")
+    Tw = np.broadcast_to(fio.read_patch_scalar(tl / "T", "walls"), Aw.shape)
+    c = Cw * 1e3
+    xmax, ymax = c[:, 0].max(), np.abs(c[:, 1]).max()
+    grp = {"lid": c[:, 2] > zt - 0.5, "x_side": (c[:, 0] > xmax - 0.5) & (c[:, 2] <= zt - 0.5),
+           "y_noz": (c[:, 1] < -ymax + 0.5) & (c[:, 2] <= zt - 0.5), "y_col": (c[:, 1] > ymax - 0.5) & (c[:, 2] <= zt - 0.5)}
+    C = read_cells(o, tl) * 1e3
+    Tc = read_internal_scalar(tl / ("TMean" if (tl / "TMean").exists() else "T"))
+    near = {"lid": C[:, 2] > zt - near_mm, "x_side": C[:, 0] > xmax - near_mm,
+            "y_noz": C[:, 1] < -ymax + near_mm, "y_col": C[:, 1] > ymax - near_mm}
+    res = {}
+    for k, m in grp.items():
+        if not m.any():
+            continue
+        A = 2 * Aw[m].sum()
+        Q = 2 * float((np.broadcast_to(q, Aw.shape)[m] * Aw[m]).sum())
+        T_wall = float((Tw[m] * Aw[m]).sum() / Aw[m].sum()) - 273.15
+        T_gas = float(np.mean(Tc[near[k]])) - 273.15
+        res[k] = dict(area_m2=round(A, 4), Q_into_gas_W=round(Q, 2), T_wall_C=round(T_wall, 2), T_gas_near_C=round(T_gas, 2),
+                      h=round(-Q / (A * (T_gas - T_wall)), 2) if abs(T_gas - T_wall) > 0.5 else None)
+    return res
+
+
 def summarize(case, T_ref_C=None, slide_xy=(0.0, -6.5), slide_dz=15.0, zt=148.0):
     o = pathlib.Path(case)
     info = json.loads((o / "heat.json").read_text())
@@ -92,6 +120,10 @@ def summarize(case, T_ref_C=None, slide_xy=(0.0, -6.5), slide_dz=15.0, zt=148.0)
         out["gas_box_mean_C"] = round(float(np.mean(Tc)) - 273.15, 2)
         hot = Tc > T_in + 5
         out["gas_over_inlet_plus5K_share"] = round(float(hot.mean()), 4)
+    try:
+        out["wall_groups"] = wall_groups(o, tl, zt)
+    except Exception as e:  # noqa: BLE001
+        out["wall_groups"] = repr(e)
     try:
         To = fio.read_patch_scalar(tl / "T", "outlet")
         out["outlet_T_C"] = round(float(np.mean(To)) - 273.15, 2)
