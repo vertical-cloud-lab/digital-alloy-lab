@@ -217,7 +217,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass back reflection with
      room to spare (the gate's panel check is next).
-   - **The stalled beam under the safety gate (LAS-13, the same in gates 1.8 to 1.10) depends on the optics too.**
+   - **The stalled beam under the safety gate (LAS-13, the same in gates 1.8 to 1.11) depends on the optics too.**
      A longer lens or a smaller beam makes a narrower cone, which spreads more slowly past its focus, so a beam
      stalled by a fault is more intense 0.3 m on. Against the safety run's LSI hardwall panels (rated 4,000 W/cm² for
      100 s at 0.3 m), at 300 W: f = 254.4 gives 2,200 W/cm², f = 330 3,700 (passes by 7 %), and **f = 420 (6,000)
@@ -229,8 +229,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      holds 300 W every optic here passes: the baseline's 6.35 mm aluminum (and the chamber options that keep it),
      the cube's 12.7 mm aluminum (CH-07) and CH-09's 6 mm stainless. **The 4.8 mm stainless of CH-08 and CH-10 and
      the 3 mm stainless of CH-12 and CH-15 fail LAS-13 at 300 W with any optics** (4.8 mm holds to 249 W and 3 mm to
-     141 W; the safety run's `out/sibling-chamber-gate.json`, now at 1.10). CH-09's 6 mm holds to 328 W, so it fails the
-     400 W laser.
+     141 W; the safety run's `out/sibling-chamber-gate.json`, now at 1.11). CH-09's 6 mm holds to 328 W, so it fails the
+     400 W laser. The chamber run's new portal options, CH-16 and CH-18, keep the re-sized beam catch and pass.
    - **The rows carry their optics for the gate.** A design merged onto `gate.baseline()`, as the optimizer's
      `gatelink` does, keeps FT-1's 254 mm and 5 mm unless it restates them (since 1.8 a design that states no optics
      fails LAS-00). So the PR rows carry `focal_length_mm` (the sheet's EFL, 331.4 mm, for the f = 330 lens; the
