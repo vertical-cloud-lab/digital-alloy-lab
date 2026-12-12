@@ -105,6 +105,9 @@ EQUIP = {
     "gas panel": (6.0, (-740.0, -400.0, -300.0, -243.6), 230.0),
     "trace O2 analyzer (Alpha Omega 3000)": (6.0, (-139.8, 19.8, 265.0, 356.4), 120.0),
 }
+# the cabinet's entry before the merge with #408 (43.6 kg on #408's 6 mm plates' strip): cases with cab_pre=True, to
+# tell the cabinet's part in the merged runs' changes from the rest of the merge's
+EQUIP_CAB_PRE = (43.6, (377.0, 467.0, -134.0, 383.0), (513.0, 106.0, 690.0))
 # the cabinet's four B9 plates (ft_electrical STAND_PLATE, LEG_PLATE): the uprights' two and the table's legs' two
 EQUIP_CAB4 = [(310.0, 439.0, -148.8, -58.8), (310.0, 439.0, 308.4, 398.4), (592.5, 721.5, -288.0, -198.0),
               (592.5, 721.5, 370.0, 460.0)]
@@ -165,6 +168,9 @@ CASES = {
     # the design as drawn with the cabinet's mass locking all four of its stand's B9 plates together (an upper bound)
     "g4b_anchor_braces_cab4": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff",
                                    base="mid", backpost="mid", basebrace="mid", cab4=True),
+    # the same with the cabinet as the runs before the merge had it (EQUIP_CAB_PRE)
+    "g4b_anchor_braces_cabpre": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff",
+                                     base="mid", backpost="mid", basebrace="mid", cab_pre=True),
     "g4b_rigid_bench_braces_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
                                         base="mid", backpost="mid", basebrace="mid", mk09=True),
     "g4b_rigid_bench_steel_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
@@ -632,6 +638,8 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
     eq_used = {}
     if case["floor"] != "rigid_top":
         for k, (nm, (kg, fps, zc)) in enumerate(EQUIP.items()):
+            if nm.startswith("control cabinet") and case.get("cab_pre"):
+                kg, fps, zc = EQUIP_CAB_PRE
             fps = fps if isinstance(fps, list) else [fps]           # one footprint, or several (the cabinet's plates)
             if nm.startswith("control cabinet") and case.get("cab4"):
                 fps = EQUIP_CAB4

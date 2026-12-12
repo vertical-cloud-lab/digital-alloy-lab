@@ -35,11 +35,13 @@ the table? Is that stable?" This note answers both for FT-1 (FT-0 and FT-1V stan
     the cabinet on #408's table, every post on a B9 plate (§2a).
 - **Stiff: not to the 60 Hz minimum, on this bench.** Round 3 set the 60 Hz minimum for modes that move the head
   against the bed. On the anchored bench, the design as drawn has its first mode in which the focused spot moves on
-  the bed by half the motion or more at **36.4 Hz**. Modes at 18, 23 and 31 Hz move the spot by a fifth to a third of
-  the motion. Four modes that move the spot (23.1, 31.1, 36.4 and 38.3 Hz) sit in the fans' and pump's band, 23–40 Hz.
-  Nothing tried on the bench passes. The best is 54 Hz, from a welded steel frame on a 1 in. steel plate set into the
-  top. On a rigid base a welded steel frame reaches 70 Hz, so the bench sets the ceiling (§3). With MK-09's real 10.37 kg (round 3 hung 7.14 kg) these
-  numbers fall to 35.7 Hz on the bench, 42.9 Hz on a rigid base and 66.9 Hz for welded steel, which still clears 60 Hz.
+  the bed by half the motion or more at **33.7 Hz**. That is 36.4 Hz before the merge with #408: the cabinet, now
+  47.6 kg on its stand's B9 plates, comes down nearer the gantry (§3). Modes at 18, 25 and 30 Hz move the spot by a
+  fifth to a third of the motion. Four modes that move the spot (24.8, 29.9, 33.7 and 38.6 Hz) sit in the fans' and
+  pump's band, 23–40 Hz.
+  Nothing tried on the bench passes. The best is 56.5 Hz, from a welded steel frame on a 2 in. steel plate set into
+  the top (53 Hz on a 1 in. plate). On a rigid base a welded steel frame reaches 70 Hz, so the bench sets the ceiling (§3). With MK-09's real 10.37 kg (round 3 hung 7.14 kg) these
+  numbers fall to 33.2 Hz on the bench, 42.9 Hz on a rigid base and 66.9 Hz for welded steel, which still clears 60 Hz.
 - **The fiber mast:** 2.3–2.4 Hz as drawn. With the base plate, the boom's tie to the wall, a tie from the drop to the
   mast and a 1/4 in. reel disc it reaches **33.6 Hz**, mesh-converged within 1.4 %. Its first mode, the reel flapping,
   is in the fans' band. That matters little: the mast carries the fiber, not the beam (§4).
@@ -200,7 +202,7 @@ Saginaw's real feet are 5.08 mm plates, so this is conservative (`cabinet.md`'s 
 - **The base frame** under the box and the back posts. Round 3 left it out and fixed the back posts at the support
   rail.
 - **Fasteners:** B2's foot plates, B3's hold-downs and the box (15 kg) on its four M6.
-- **The bench**, with the laser (50 kg), the cabinet on its stand and #408's table (47.6 kg, on the four B9 plates), the PC (10 kg), the gas panel (6 kg) and
+- **The bench**, with the laser (50 kg), the cabinet on its stand and #408's table (47.6 kg, on the uprights' two B9 plates), the PC (10 kg), the gas panel (6 kg) and
   the O2 analyzer (6 kg) as rigid masses on their footprints.
 - **The floor:** glides, anchors, or anchors plus two ties from the top's back edge to the wall.
 - **The head and lens:** one rigid body with their inertia, 7.14 kg as in round 3. MK-09's real 10.37 kg is run
@@ -236,19 +238,19 @@ by 0.2 Hz at most.
 | rigid bench top | welded or doweled aluminum (every joint 1e9 N mm/rad, 1e6 N/mm) | 48.4, 59.8, 87.1, 103.0 | **59.8** (0.80) | none | 48.4 (0.11), 59.8 (0.80) |
 | rigid bench top | welded steel (the same joints, steel members) | 52.1, 70.1, 102.1, 109.5 | **70.1** (0.74) | none | 52.1 (0.12), 70.1 (0.74) |
 | rigid bench top | the same, MK-09 at 10.37 kg | 49.9, 66.9, 99.2, 108.3 | **66.9** (0.76) | none | 49.9 (0.16), 66.9 (0.76) |
-| Global bench | on its glides, unanchored | 9.2, 10.1, 18.1, 19.2 | **39.6** (1.07) | 23.7 (0.10), 32.9 (0.12), 36.6 (0.35), 39.6 (1.07) | 49.0 (1.46), 54.0 (1.79) |
-| Global bench | anchored (B7) | 9.4, 10.2, 18.3, 19.2 | **39.5** (1.06) | 23.7 (0.10), 32.9 (0.12), 36.6 (0.34), 39.5 (1.06) | 49.0 (1.46), 54.0 (1.79), 55.9 (1.70) |
-| Global bench | **anchored, + B10 (the design as drawn)** | 9.4, 10.5, 18.3, 23.1 | **36.4** (0.64) | 23.1 (0.25), 31.1 (0.28), 36.4 (0.64), 38.3 (0.48) | 59.1 (1.63), 70.6 (1.88) |
-| Global bench | **the same, MK-09 at 10.37 kg** | 9.4, 10.4, 18.3, 22.8 | **35.7** (0.71) | 29.4 (0.37), 35.7 (0.71), 37.6 (0.53) | 57.3 (1.57), 69.2 (1.96) |
-| Global bench | anchored, + B10, every base and back-post joint doubled | 9.4, 10.5, 18.3, 23.4 | **35.4** (0.60) | 23.4 (0.27), 35.4 (0.60), 37.6 (0.43) | 46.6 (0.81) |
-| Global bench | anchored, the top's back edge tied to the wall (2 ties) | 9.4, 16.2, 22.5, 25.7 | **37.9** (1.26) | 25.7 (0.11), 33.3 (0.14), 37.9 (1.26), 39.6 (0.50) | 47.6 (1.29), 51.8 (1.93), 54.6 (1.60) |
-| Global bench | the same, base and back-post joints doubled | 9.5, 20.6, 23.1, 30.2 | **39.9** (0.74) | 23.1 (0.25), 30.2 (0.19), 38.3 (0.31), 39.9 (0.74) | 60.5 (1.33), 67.7 (1.49) |
-| Global bench | the same, + B10, every base joint doubled | 9.5, 21.7, 23.4, 34.6 | **42.2** (0.67) | 23.4 (0.27), 34.6 (0.30), 38.7 (0.27) | 63.7 (1.04) |
-| Global bench | anchored, + B10, joints doubled, 3/4 in. aluminum plate in the top | 9.2, 10.3, 18.4, 25.4 | **37.0** (0.63) | 25.3 (0.29), 37.0 (0.63), 37.9 (0.44) | 47.9 (0.83) |
-| Global bench | anchored, welded aluminum, 3/4 in. aluminum plate in the top | 9.2, 10.4, 18.4, 25.5 | **37.9** (1.27) | 25.5 (0.22), 37.9 (1.27), 38.9 (0.43) | 46.8 (0.20), 52.8 (0.74) |
-| Global bench | anchored, welded aluminum, 1 in. steel plate in the top | 8.5, 9.6, 18.2, 25.4 | **53.1** (0.72) | 25.4 (0.24), 36.0 (0.41), 38.7 (0.38) | 48.6 (0.33), 53.1 (0.72) |
-| Global bench | anchored, welded steel, 1 in. steel plate in the top | 8.2, 9.2, 18.0, 24.4 | **54.1** (0.53) | 24.3 (0.18), 35.2 (0.14), 37.7 (0.33) | 49.9 (0.29), 54.1 (0.53) |
-| Global bench | anchored, welded steel, 2 in. steel plate in the top | 7.5, 8.5, 17.8, 25.0 | **53.3** (0.52) | 25.0 (0.19), 34.1 (0.02), 39.7 (0.21) | 53.3 (0.52), 57.9 (0.40) |
+| Global bench | on its glides, unanchored | 9.2, 10.0, 18.1, 19.5 | **40.4** (0.81) | 24.7 (0.10), 32.9 (0.11), 33.3 (0.38) | 49.0 (1.47), 54.2 (1.80) |
+| Global bench | anchored (B7) | 9.4, 10.1, 18.3, 19.5 | **40.4** (0.81) | 24.7 (0.09), 32.9 (0.10), 33.2 (0.32) | 49.0 (1.46), 54.1 (1.80), 55.9 (1.72) |
+| Global bench | **anchored, + B10 (the design as drawn)** | 9.4, 10.4, 18.3, 24.8 | **33.7** (0.53) | 24.8 (0.30), 29.9 (0.26), 33.7 (0.53), 38.6 (0.61) | 46.5 (0.80), 59.2 (1.64), 70.9 (1.93) |
+| Global bench | **the same, MK-09 at 10.37 kg** | 9.3, 10.3, 18.3, 24.5 | **33.2** (0.86) | 24.5 (0.36), 28.4 (0.34), 33.2 (0.86), 37.0 (0.70) | 57.5 (1.60), 69.6 (1.97) |
+| Global bench | anchored, + B10, every base and back-post joint doubled | 9.4, 10.4, 18.3, 25.1 | **35.6** (0.59) | 25.1 (0.31), 32.5 (0.40), 35.6 (0.59) | 48.1 (0.76) |
+| Global bench | anchored, the top's back edge tied to the wall (2 ties) | 9.4, 16.2, 24.3, 26.4 | **47.6** (1.30) | 24.3 (0.07), 26.4 (0.08), 32.9 (0.10), 34.2 (0.33), 39.4 (0.42) | 47.6 (1.30), 51.7 (1.86), 54.6 (1.65) |
+| Global bench | the same, base and back-post joints doubled | 9.4, 20.8, 25.0, 30.1 | **39.8** (0.81) | 25.0 (0.29), 30.1 (0.20), 34.8 (0.15), 39.8 (0.81) | 60.8 (1.23), 68.2 (1.49) |
+| Global bench | the same, + B10, every base joint doubled | 9.4, 22.1, 25.2, 32.1 | **42.0** (0.66) | 25.2 (0.32), 32.1 (0.32), 37.3 (0.27) | 64.4 (0.93) |
+| Global bench | anchored, + B10, joints doubled, 3/4 in. aluminum plate in the top | 9.2, 10.3, 18.4, 28.5 | **37.2** (0.57) | 28.5 (0.38), 34.5 (0.39), 37.2 (0.57) | 50.1 (0.70) |
+| Global bench | anchored, welded aluminum, 3/4 in. aluminum plate in the top | 9.2, 10.3, 18.4, 28.7 | **49.8** (0.51) | 28.7 (0.30), 34.6 (0.23) | 49.8 (0.51), 53.8 (0.70) |
+| Global bench | anchored, welded aluminum, 1 in. steel plate in the top | 8.5, 9.5, 18.2, 28.6 | **51.7** (0.64) | 28.6 (0.37), 34.9 (0.17) | 51.7 (0.64), 54.9 (0.60) |
+| Global bench | anchored, welded steel, 1 in. steel plate in the top | 8.1, 9.1, 18.0, 27.2 | **53.2** (0.55) | 27.2 (0.31), 34.6 (0.09), 39.0 (0.30) | 53.2 (0.55), 57.7 (0.25) |
+| Global bench | anchored, welded steel, 2 in. steel plate in the top | 7.5, 8.4, 17.8, 27.0 | **56.5** (0.61) | 27.0 (0.33), 37.6 (0.16) | 56.5 (0.61), 64.5 (0.15) |
 
 (`ft_fixture.py tables`; the share in brackets. MK-09 at 7.14 kg unless a row says 10.37.)
 <!-- /gantry-table -->
@@ -262,23 +264,37 @@ by 0.2 Hz at most.
    against a push, but the head-against-bed mode, the posts and beams racking, stays where it was (48.3 → 46.5 Hz).
    Round 3 found 54.5–70.3 Hz because it fixed the back posts at the support rail. The real base frame, four 148 mm
    support posts on one bracket each, is softer than that.
-3. **The bench takes about 10 Hz off.** The anchored bench gives 36.4 Hz for the design as drawn, against 46.5 Hz on a
-   rigid base. In that mode ([plot](struct-fixture-g4b_anchor_braces-mode6.png)) the gantry racks, and the bench top
-   twists with it under the foot plates.
-4. **Nothing on this bench passes.** B10 with every base and back-post joint doubled gives 35.4 Hz, a wall tie
-   37.9 Hz (42.2 Hz with B10 and the joints doubled too), and a welded
-   aluminum frame on a 3/4 in. aluminum plate in the top 37.9 Hz. A 1 in. steel plate in the top gives 53–54 Hz,
-   aluminum or steel frame alike; a 2 in. steel plate gives no more (53.3 Hz). The bench's legs and aprons set the
-   ceiling.
+3. **The bench takes about 13 Hz off.** The anchored bench gives 33.7 Hz for the design as drawn, against 46.5 Hz on a
+   rigid base. In that mode ([plot](struct-fixture-g4b_anchor_braces-mode6.png), the run before the merge, at 36.4
+   Hz) the gantry racks, and the bench top twists with it under the foot plates. So the bench top beside the gantry's
+   right posts, where the cabinet stands, is part of the mode (below).
+4. **Nothing on this bench passes.** B10 with every base and back-post joint doubled gives 35.6 Hz. A wall tie
+   gives 47.6 Hz, though its 39.4 Hz mode moves the spot by 0.42 of the motion; with B10 and the joints doubled too
+   it gives 42.0 Hz. A welded aluminum frame on a 3/4 in. aluminum plate in the top gives 49.8 Hz, just over the half
+   line (0.51); before the merge a 37.9 Hz mode crossed it first. A 1 in. steel plate in the top gives 52–53 Hz,
+   aluminum or steel frame alike, and a 2 in. steel plate 56.5 Hz. The bench's legs and aprons set the ceiling. The
+   first half-motion mode can jump when a mode near 0.5 crosses the line, so read these runs with their 23–40 Hz
+   modes (table).
 5. **Only a welded steel frame on a rigid base passes: 70.1 Hz.** A welded or doweled aluminum frame on a rigid base
    reaches 59.8 Hz, at the line.
+
+**The cabinet's stand on the bench (the merge with #408, 2026-12-12).** The bench runs model the cabinet as a
+rigid mass on its footprint. Before the merge it was 43.6 kg on a strip under #408's 6 mm plates (x 377–467). Now it
+is 47.6 kg with #408's table, on the uprights' two B9 plates (x 310–439, `ft_fixture.EQUIP`): 57 mm nearer the
+gantry's right posts, its center of mass 47 mm lower. That moves the design as drawn's half-motion mode from 36.4 to
+33.7 Hz. A control run on the merged model with the old entry (`g4b_anchor_braces_cabpre`) gives 36.4 Hz again, so
+nothing else in the merge moves the gantry. A rigid mass over all four of the stand's plates
+(`g4b_anchor_braces_cab4`) gives 41.2 Hz (0.71), but it locks 0.4 × 0.75 m of the top together, which a bolted
+T-slot table doesn't. The two runs bracket how the stand might tie into the top, and both stay well under 60 Hz. The rows above use
+the uprights' plates, which put the cabinet's whole weight nearest the gantry. Where the cabinet's weight comes down
+beside the machine is worth a tap test too.
 
 **MK-09's real mass.** Round 3 hung 7.14 kg on MK-09: the head and the lens. As reconstructed
 ([laser-optics `FIDELITY.md`](../../../cad/vendor/laser-optics/FIDELITY.md#what-the-head-plate-carries-for-350)),
 MK-09 carries 10.37 kg in FT-1. Its center of gravity is 56 mm toward −x, 5 mm forward and 8 mm lower. The model puts
 the extra 3.23 kg in a 60 mm box placed to shift the center by that much (`mk09=True`). With that mass:
-- the design as drawn on the anchored bench gives **35.7 Hz** (36.4 at 7.14 kg), and its 22.8 and 29.4 Hz modes now
-  move the spot by 0.31 and 0.37 of the motion;
+- the design as drawn on the anchored bench gives **33.2 Hz** (33.7 at 7.14 kg), and its 24.5 and 28.4 Hz modes now
+  move the spot by 0.36 and 0.34 of the motion;
 - the same frame on a rigid base gives 42.9 Hz (46.5);
 - welded steel on a rigid base gives 66.9 Hz (70.1), still over 60 Hz.
 
@@ -315,10 +331,10 @@ half-motion mode (36.4 → 36.3 Hz) is the same mode on both meshes.
 The cabinet's fan, an ebm-papst 4414 F, has no speed in the repo, so it isn't placed. On the bench the 12 modes
 computed reach only 70–80 Hz, so the gantry's modes near 120 Hz weren't looked for. The hum there is weak.
 
-- **The fans' and pump's band (23–40 Hz).** In the design as drawn, the 23.1, 31.1, 36.4 and 38.3 Hz modes are all in
-  it, moving the spot by 0.25, 0.28, 0.64 and 0.48 of the motion.
-- **The 46–72 Hz band.** Two base-frame modes are in it (59.1 and 70.6 Hz, spot 1.6–1.9). So are two modes of the
-  bench and its equipment alone, 52.3 and 56.0 Hz, in which the machine moves under 20 % of the peak.
+- **The fans' and pump's band (23–40 Hz).** In the design as drawn, the 24.8, 29.9, 33.7 and 38.6 Hz modes are all in
+  it, moving the spot by 0.30, 0.26, 0.53 and 0.61 of the motion.
+- **The 46–72 Hz band.** Three machine modes are in it (46.5, 59.2 and 70.9 Hz, spot 0.8–1.9). So are two modes of
+  the bench and its equipment alone, 52.3 and 56.0 Hz, in which the machine moves under 20 % of the peak.
 
 Every configuration on the bench has head-against-bed modes in at least one band.
 
@@ -476,17 +492,17 @@ welded or doweled frame?" With the base frame and the real bench in the model, t
 
 | Frame | Rigid base | On the anchored Global bench |
 |---|---|---|
-| T-slot as drawn, B10 braces | 46.5 Hz | **36.4 Hz** |
-| T-slot, B10 and every base and back-post joint doubled | 50.1 Hz | 35.4 Hz |
-| welded or doweled aluminum | 59.8 Hz | 37.9 Hz (3/4 in. Al plate in the top), 53.1 Hz (1 in. steel plate) |
-| welded steel | **70.1 Hz** | 54.1 Hz (1 in. steel plate), 53.3 Hz (2 in.) |
+| T-slot as drawn, B10 braces | 46.5 Hz | **33.7 Hz** |
+| T-slot, B10 and every base and back-post joint doubled | 50.1 Hz | 35.6 Hz |
+| welded or doweled aluminum | 59.8 Hz | 49.8 Hz (3/4 in. Al plate in the top), 51.7 Hz (1 in. steel plate) |
+| welded steel | **70.1 Hz** | 53.2 Hz (1 in. steel plate), 56.5 Hz (2 in.) |
 
 (The first mode in which the spot moves on the bed by half the motion or more, with MK-09 at 7.14 kg. With its real
-10.37 kg: the T-slot as drawn gives 42.9 Hz on a rigid base and 35.7 Hz on the bench, and welded steel on a rigid base
+10.37 kg: the T-slot as drawn gives 42.9 Hz on a rigid base and 33.2 Hz on the bench, and welded steel on a rigid base
 gives 66.9 Hz.)
 
 **What the FE says.** The frame isn't the limit on this bench; the bench is. Neither welding nor doweling the aluminum
-frame reaches 60 Hz on it, and a welded steel frame gets 54 Hz on a steel plate in the top. 60 Hz needs both a welded
+frame reaches 60 Hz on it, and a welded steel frame gets 53–57 Hz on a steel plate in the top. 60 Hz needs both a welded
 steel frame and a rigid stand: a welded steel machine stand with a thick steel top, or a pedestal, in place of the
 bench. That route wasn't priced here.
 
@@ -513,7 +529,8 @@ stand. More brackets, welding the aluminum or a plate in the bench top don't do 
 - Stability by IEC 61010-1 7.4, ASCE 7-22 chapter 13 with USGS's values, and BYU's and the fire code's cylinder rules.
   Everything that failed as drawn is fixed and passes.
 - The merge with #408 (2026-12-12): one cabinet stand, #408's table on B9 plates (§2a); its clash checks, stability,
-  the cabinet's FE and the gantry's bench runs re-run on it.
+  the cabinet's FE and all 13 of the gantry's bench runs re-run on it, with two more that bracket how the stand's
+  weight comes down on the top (`g4b_anchor_braces_cab4` and `_cabpre`, §3).
 
 **Not done:**
 
@@ -528,5 +545,8 @@ stand. More brackets, welding the aluminum or a plate in the bench top don't do 
   - the welded steel stand, which is only bounded here by a rigid base.
 - **The mast's first mode is in the fans' band.** Damping the reel or moving it to the wall is not done.
 - **Rerun outputs:** `fast_track.py`'s tables and the shop-hour estimate for B2's, B5's and B9's plates (four of B9's
-  now) are not regenerated.
+  now) are not regenerated. The gantry's two mode plots (`struct-fixture-g4b_anchor_braces-mode3.png` and `-mode6`)
+  are from the run before the merge, and so are two of the cabinet FE's plots, which failed to render in this run
+  (`cabinet/ft1_drawn_h8_20_1g.png` and `cabinet/ft1_table2_h8_20_shock_disp.png`); `cabinet.md`'s numbers are
+  current.
 - **Check the 30-4336's gusseted joint (B9):** its 345 N·m slip capacity is an estimate. Check it against 80/20's data.

@@ -69,8 +69,8 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
   - **Stable: yes.** Every tip, push, earthquake (ASCE 7-22, seismic design category D at Provo) and BYU cylinder
     check passes with these parts.
   - **Stiff: no.** On the bench, the first mode that moves the spot on the bed by half the motion or more is at
-    36.4 Hz, against the 60 Hz minimum, and several modes sit in the fans' and pump's band. With MK-09's real
-    10.37 kg it is 35.7 Hz. Only a welded steel frame on a rigid stand clears 60 Hz: see decision 9.
+    33.7 Hz, against the 60 Hz minimum, and several modes sit in the fans' and pump's band. With MK-09's real
+    10.37 kg it is 33.2 Hz. Only a welded steel frame on a rigid stand clears 60 Hz: see decision 9.
 
 - **FT-1T3 (2026-12-09): three sub-size E8 tensile bars a build on FT-1**
   ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). FT-1's default bed is now a 112 × 51 mm plate in a
@@ -1137,7 +1137,7 @@ spot works.
 | The RTC4 won't run with this head (the 64-bit DLL exists: round 3) | ask the seller for the card's driver package; guide-laser test in week 1; correXion grid | the RTC5 with SCANLAB's XY2-100 converter (quote), or a Teensy XY2-100 controller (OPAL / DTU) |
 | Back reflection damages the used laser | the 30 mm lens offset; 50 W test on a bead-blasted plate watching the status bit; ask IPG about protection | tilt the head 3° (defocuses the edges ±1 mm) |
 | The shop can't give 8–12 hours a working day | book it on day 0 | send the plates and sheet parts out (fab/'s outsourced split) |
-| The scan-head frame rings: on the anchored bench, the first mode that moves the spot on the bed by half the motion or more is at 36.4 Hz as drawn, against the 60 Hz minimum, with modes in the fans' and pump's band ([`fixturing.md`](analysis/out/fea/fixturing.md), #409) | tap-test the built frame on the anchored bench with the head on; an accelerometer on the head with the fans and the pump running | set the fans' speed away from the measured modes and keep the pump and chiller off the bench; for 60 Hz, a welded steel frame on a rigid stand (70 Hz in the FE) |
+| The scan-head frame rings: on the anchored bench, the first mode that moves the spot on the bed by half the motion or more is at 33.7 Hz as drawn, against the 60 Hz minimum, with modes in the fans' and pump's band ([`fixturing.md`](analysis/out/fea/fixturing.md), #409) | tap-test the built frame on the anchored bench with the head on; an accelerometer on the head with the fans and the pump running | set the fans' speed away from the measured modes and keep the pump and chiller off the bench; for 60 Hz, a welded steel frame on a rigid stand (70 Hz in the FE) |
 | LSO or EHS approval takes longer than 3 weeks | ask on day 0 with the Class 1 layout | FT-0's bench work waits; mechanics go on |
 | The flow purge stalls above ~500 ppm | O₂ log on the first purge | better gasket; FT-1V's vacuum cube |
 | Fine Al powder won't feed from the moving hopper | test the hopper on the bench with the real powder in week 1–2 | a second vertical stage as a supply piston (one more Zaber X-VSR20A) |
@@ -1273,7 +1273,7 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
   braces are modeled. Scaling alone gives about 53 Hz against the 60 Hz minimum, an upper bound on the drop.
   **#409 ran it** with FIDELITY.md's current 10.37 kg, on the real base frame and bench
   ([`fixturing.md`](analysis/out/fea/fixturing.md) §3). The first mode that moves the spot on the bed by half the
-  motion or more is 42.9 Hz on a rigid base (46.5 at 7.14 kg) and 35.7 Hz on the anchored bench (36.4). The pivoted
+  motion or more is 42.9 Hz on a rigid base (46.5 at 7.14 kg) and 33.2 Hz on the anchored bench (33.7). The pivoted
   braces are still not modeled.
 - **#361's gas findings:** the box at +21.3 mbar while lasing (measure the HEPA's drop first), the gas panel's order
   (re-plumb G-01 between the regulator and the meter) and the bulkheads' nuts (since #363 the right-wall union's
@@ -1314,9 +1314,9 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
    **#409 ([`fixturing.md`](analysis/out/fea/fixturing.md) §6):**
    - **The 62 Hz doesn't hold.** It fixed the back posts at the support rail and took the feet as springs. With the
      base frame and the real bench, the frame as drawn (with B10's knee braces) reaches 46.5 Hz on a rigid base and
-     36.4 Hz on the anchored bench.
+     33.7 Hz on the anchored bench.
    - **The bench is the limit.** Neither more brackets, welding or doweling the aluminum frame, nor a steel plate in
-     the bench top reaches 60 Hz on it (35–54 Hz). A welded steel frame on a rigid stand does (70.1 Hz); that stand
+     the bench top reaches 60 Hz on it (36–57 Hz). A welded steel frame on a rigid stand does (70.1 Hz); that stand
      isn't priced.
    - **Recommended:** build the T-slot frame as drawn on the anchored bench for the first coupons, tap-test it on
      arrival, and set the fans' speed away from its modes. Go to welded steel on a rigid stand only if the test or the
