@@ -204,11 +204,21 @@ PORTAL_HW = it("43 aluminum angles, 2 x 2 x 1/4 in. 6061: 23 of 100 mm (12 at th
                "the plates' taps (M8 x 16 into 3/8 in. aluminum, M8 x 14 into 1/4 in. steel, M8 x 20 into the head plate); 40 bench anchors",
                180.0, 300.0, 500.0,
                "estimate (McMaster-class hardware)", "estimate")
+# The head's flange and gussets (cad/head_flange.py, cad/out/ch16/head_*.dxf), priced at SendCutSend the same way, 1/2 in.
+# (12.7 mm) 6061-T6, untapped, read 2026-12-12 11:40-11:42Z, each "Arrives as soon as: Tue, Dec 15". The flange at qty 1; the
+# gussets at the page's qty-2 price (4 outer and 2 inner are needed, and the price per part only falls with qty).
+FLANGE_SCS = dict(flange=112.74, outer=22.53, inner=19.02, n_outer=4, n_inner=2, arrives="Tue, Dec 15", read="2026-12-12 11:40-11:42Z")
+_FL_CUT = round(FLANGE_SCS["flange"] + FLANGE_SCS["n_outer"] * FLANGE_SCS["outer"] + FLANGE_SCS["n_inner"] * FLANGE_SCS["inner"], 2)
 HEAD_FLANGE = it("the scan head's flange (the head hangs by its entrance face, as on FT-1's MK-09a): 1/2 in. 6061, a 278 x 120 flange with FT-1's "
-                 "turret opening and 6 gussets (4 outside, 120 mm deep; 2 beside the head, 100 mm deep), laser-cut with the plates, TIG-welded "
-                 "at BYU or a local shop, the head face skimmed flat after welding; M6 and 6 mm pin holes to SCANLAB's drawing; screws into "
-                 "the head plate (not drawn)", 250.0, 450.0, 900.0,
-                 "estimate (laser-cut parts and a weld job; neither quoted)", "estimate")
+                 "turret opening and a 56 x 32 window in its top edge for the head's plugs, and 6 gussets (4 outside, 120 x 100; 2 beside the "
+                 "head, 100 x 100), laser-cut at SendCutSend from cad/out/ch16/head_*.dxf (cad/head_flange.py) "
+                 f"(${FLANGE_SCS['flange']:.2f} the flange, ${FLANGE_SCS['outer']:.2f} an outer and ${FLANGE_SCS['inner']:.2f} an inner gusset: ${_FL_CUT:.2f} the set); "
+                 "TIG-welded at BYU or a local shop and the head face skimmed flat after welding (estimate: $60 of rod and gas at BYU, "
+                 "about $250 at a local shop, $650 with a rush); M6 and 6 mm pin holes to SCANLAB's drawing, drilled at BYU; screws into the "
+                 "head plate (not drawn)",
+                 round(_FL_CUT + 60.0, 2), round(_FL_CUT + 250.0, 2), round(_FL_CUT * 1.1 + 650.0, 2),
+                 f"{SCS}, {FLANGE_SCS['read']}: 'Arrives as soon as: {FLANGE_SCS['arrives']}' for each part; free US shipping over $39 "
+                 "(sendcutsend.com); the weld and skim are an estimate (no quote: a weld shop needs a person); high: +10 % for a re-quote", "estimate")
 
 
 def options():
@@ -536,9 +546,10 @@ def options():
             "AutomationDirect (Hubbell-Wiegmann); SendCutSend (portal plates, laser-cut); Edmund Optics; McMaster (angles, screws); Digi-Key",
             f"SSN4161208; portal plates PP-1..5 ({q['walls']} walls; cad/portal_plates.py, "
             + (f"cad/out/{tq['set']}/portal_*.dxf, drilled and tapped" if tq else "cad/out/portal_*.dxf") + "); "
-            + ("head flange (frame_fea MK09W2; not drawn); " if hfl else "") + "Edmund 29-606; MK-02; MK-10; D4NS-2CF",
+            + ("head flange and 6 gussets (cad/head_flange.py, cad/out/ch16/head_*.dxf; frame_fea MK09W2); " if hfl else "") + "Edmund 29-606; MK-02; MK-10; D4NS-2CF",
             items, (70, 160, 270), (6, 11, 25) if hfl else (4, 9, 21),
-            ("the head flange: cut with the plates, then welded (2-7 days at a local shop, or sooner at BYU) and skimmed flat (1 day) (estimate); " if hfl else "")
+            (f"the head flange: 'Arrives as soon as: {FLANGE_SCS['arrives']}' at SendCutSend (read {FLANGE_SCS['read']}), then welded (2-7 days "
+             "at a local shop, or sooner at BYU) and skimmed flat (1 day) (estimate); " if hfl else "")
             + "box '11 Available' at AutomationDirect; plates "
             + (f"'Arrives as soon as: {tq['arrives']}' at SendCutSend, drilled and tapped (4 days, read {tq['read']}); " if tq else
                f"'Arrives as soon as: Tue, Dec 15' at SendCutSend (3 days, read {q['read']}); ")
@@ -564,7 +575,10 @@ def options():
                               "angle, none reaches the head, the beam cone clears them all (92.6 mm at the nearest), and the lid still opens to 24 degrees; "
                               "the back wall's foot angles stand where the bench items that move anyway stood; 5 cables re-route over foot angles; the +x "
                               "wall's back foot angle lands 17 mm on the exhaust HEPA's cradle and 3 mm under the HEPA, so the cradle is cut 20 mm shorter "
-                              "at its -x end and the HEPA raised 6 mm (the tee's 3/4 in. stub cut 6 mm shorter, a 6 mm shim under the cradle)",
+                              "at its -x end and the HEPA raised 6 mm (the tee's 3/4 in. stub cut 6 mm shorter, a 6 mm shim under the cradle)"
+                              + ("; the head's flange (cad/head_flange.py), placed at FT-1's head (entrance face at x -57.15) with its six gussets and "
+                                 "the window for the head's plugs: no clash with FT-1's parts or the head, clear of the plugs' keep-out, the beam cone "
+                                 "clear by 61.9 mm (out/fit_checks.md, the flange check)" if hfl else ""),
              "frame_first_mode_hz": fd.get("middle"), "frame_first_mode_head_only_hz": hfh["mk09w2"] if hfl else ph.get("middle"),
              "head_attachment": (("the hurrySCAN hangs by its entrance face (M6 screws and 6 h6 pins, FT-1's MK-09a), from a 12 mm 6061 flange "
                                   "278 x 120 standing on the head plate, tied to the flange only (frame_fea _mk09 runs). Full head, soft/middle/stiff, "

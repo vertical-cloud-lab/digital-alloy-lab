@@ -283,7 +283,8 @@ def flange_parts(mk):
     import frame_fea as F
     g = F.geo_plate_portal(slots=True, brackets=True, front=F.FT1_FRONT_OPENING, nbrk=5, tw=9.53, edges=3, layout=True,
                            foot_l=80.0, mk09=mk, **F.FT1_PORTAL)
-    dv = cq.Vector(HEAD_ENTRANCE_X + F.S.HEAD["size"][0] / 2.0, AXIS_Y, HEAD_BOTTOM - F.Z_HB)
+    xh = g["head_face"]["x"]                          # the flange's head face in frame_fea (moved already for _mk09w2r)
+    dv = cq.Vector(HEAD_ENTRANCE_X - xh, AXIS_Y, HEAD_BOTTOM - F.Z_HB)
     return [P_(m["name"], m["bodies"][0][1].translate(dv)) for m in g["G"] if m["name"].startswith("head flange")]
 
 
@@ -296,7 +297,7 @@ def run_flange(R, tw=9.53):
     kept = [p for p in built() if getattr(p, "pid", "") not in REPLACED_BY_PORTAL]
     own = portal_parts(tw) + angle_parts(tw)[0]
     V = {}
-    for key, mk in (("mk09", True), ("mk09w", F.MK09W), ("mk09w2", F.MK09W2)):
+    for key, mk in (("mk09", True), ("mk09w", F.MK09W), ("mk09w2", F.MK09W2), ("mk09w2r", F.MK09W2R)):
         fl = flange_parts(mk)
         cl = clashes_of(fl, kept)
         head = [c for c in cl if c["b"].startswith(("SCANLAB hurrySCAN", "LINOS"))]
@@ -425,7 +426,8 @@ def write_md(R):
     fq = R.get("flange")
     if fq:
         names = {"mk09": "FT-1's way: 2 gussets 80 mm deep, bolted", "mk09w": "4 gussets 120 mm deep outside, welded",
-                 "mk09w2": "the same and 2 gussets 100 mm deep beside the head, welded"}
+                 "mk09w2": "the same and 2 gussets 100 mm deep beside the head, welded",
+                 "mk09w2r": "the six-gusset flange with the window for the head's plugs (the design)"}
         L += ["## The head flange: the scan head hung by its entrance face on the portal's head plate", "",
               "The hurrySCAN mounts by its entrance face (M6 screws and 6 h6 pins, FT-1's MK-09a), so on the portal it hangs from "
               "a 12 mm 6061 flange (278 x 120, FT-1's turret opening through its bottom edge) standing on the head plate, as "

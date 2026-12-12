@@ -21,7 +21,8 @@ Two sets:
   notch, the feedthrough openings, the front frame's opening): cad/out/portal_*.dxf at 1/2 in. and the head plate for
   thinner walls, cad/out/portal_head_plate_walls_<t>mm.dxf. These were the first quotes' files.
 
-Not drawn in either: the head plate's tapped holes for the scan head's flange (FT-1's head mount, MK-09), the back
+Not drawn in either: the head plate's tapped holes for the scan head's flange (FT-1's head mount, MK-09; the flange
+itself is head_flange.py), the back
 wall's hole for exhaust line 2, and the bench's holes under the foot angles.
 
 Run:  /tmp/venv/bin/python desktop-lpbf/pareto/chamber/cad/portal_plates.py [drilled|outlines]

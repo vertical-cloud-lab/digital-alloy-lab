@@ -1442,9 +1442,61 @@
       "clearance_mm": 76.4
      }
     ]
+   },
+   "mk09w2r": {
+    "parts": [
+     "head flange (MK-09a style)",
+     "head flange gusset y-133",
+     "head flange gusset y-94",
+     "head flange gusset y54",
+     "head flange gusset y133",
+     "head flange gusset in y-89",
+     "head flange gusset in y86"
+    ],
+    "clashes": [],
+    "head": [],
+    "flexible_routing": [],
+    "own_overlaps": [],
+    "beam": [
+     {
+      "part": "head flange (MK-09a style)",
+      "hit_mm3": 0.0,
+      "clearance_mm": 61.9
+     },
+     {
+      "part": "head flange gusset y-133",
+      "hit_mm3": 0.0,
+      "clearance_mm": 143.3
+     },
+     {
+      "part": "head flange gusset y-94",
+      "hit_mm3": 0.0,
+      "clearance_mm": 110.9
+     },
+     {
+      "part": "head flange gusset y54",
+      "hit_mm3": 0.0,
+      "clearance_mm": 74.9
+     },
+     {
+      "part": "head flange gusset y133",
+      "hit_mm3": 0.0,
+      "clearance_mm": 126.9
+     },
+     {
+      "part": "head flange gusset in y-89",
+      "hit_mm3": 0.0,
+      "clearance_mm": 94.5
+     },
+     {
+      "part": "head flange gusset in y86",
+      "hit_mm3": 0.0,
+      "clearance_mm": 76.4
+     }
+    ]
    }
   },
-  "seconds": 165,
-  "utc": "2026-12-12 11:16"
+  "seconds": 130,
+  "utc": "2026-12-12 11:41"
  }
 }
