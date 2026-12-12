@@ -75,6 +75,7 @@ def case_config(name):
 def setup(name):
     c = case_config(name)
     tool = c["tool"]
+    sd.W = c.get("W", 0.40e-3)                                  # periodic width: __W=0.0008 doubles it (width check)
     sd.LX = 10.0e-3 if tool == "roller" else 6.0e-3            # the roller pushes its heap ~3 mm ahead of its lowest point
     cdir = dem.fresh(os.path.join(dem.WORK, "spread", name))
     gap, E = c["gap"], c["E"]
@@ -215,6 +216,7 @@ def post_more(name):
     cdir = os.path.join(dem.WORK, "spread", name)
     meta = json.load(open(os.path.join(cdir, "meta.json")))
     sd.LX = meta.get("LX", 6.0e-3)
+    sd.W = meta.get("W", 0.40e-3)
     # spread_dem.post reads meta['tool'] only for the label; it handles any tool name
     res = sd.post(name)
     d = dem.read_dump(os.path.join(cdir, "final.txt"))
