@@ -21,7 +21,12 @@ single layers with a 48 mm bar for single tracks and pads, so the question start
   - ftctl's own simulated builds agree: 2–9 min on the three-bar build and 0–1 min on the Ø40.
   - Whatever the heat does, the most a build can save is its layer count times the return: 8.8 min on the three-bar
     build and 4.1 min on the Ø40.
-- **DEM:** see [§3](#3-dem-two-layers-in-a-row).
+- **DEM (§3): the direction doesn't change the layer.** Two layers in a row on PR 355's spreading model give the
+  same second layer either way: about 11 µm of solid, 40% coverage, an Sa of 25 µm, and no short feed at the far
+  edge with a full pile. But the return, as FT-1 runs it at the spread's height, drags 99% of the fresh layer's
+  grains (median 0.5 mm) and takes 21% of it out of the middle. The next layer puts most of that back: the two-layer
+  stack ends 4% thinner than two-sided. **Stepping the plate before the return** keeps layer 1 within 3% and matches
+  two-sided, at no cost in time or hardware.
 - **What a two-sided FT-1 needs.** The next dose has to land between the plate and the overflow, or the cord would
   push it into the overflow slot. So each side needs its own dose point and overflow slot, outboard of where they are
   today. The cord rides 12–17 mm behind the hopper's outlet, and whatever waits at an end during the scan has to clear
@@ -41,9 +46,10 @@ single layers with a 48 mm bar for single tracks and pads, so the question start
   recoat both ways too. Renishaw hides the recoat a different way (TEMPUS fires the lasers while the recoater moves)
   and says a recoat typically takes under 10 s a layer. On those machines the recoat is a large share of every
   layer. On FT-1 it mostly is not, because the small plate's heat sets the pace.
-- **Recommendation: keep the one-sided recoat.** A two-sided recoat saves at most minutes a build and costs a new
-  block, a second overflow, a new hopper or second dose point, ftctl changes and fresh dose calibration. On the T3 it
-  also costs stage travel FT-1 does not have. Two-sided is a later upgrade. These would reopen it (§5):
+- **Recommendation: keep the one-sided recoat, and test stepping the plate before the return.** A two-sided recoat
+  saves at most minutes a build and costs a new block, a second overflow, a new hopper or second dose point, ftctl
+  changes and fresh dose calibration. On the T3 it also costs stage travel FT-1 does not have. The reorder is free and
+  answers the one layer-quality point the DEM raises. Two-sided is a later upgrade. These would reopen it (§5):
   - FT-1 takes the doser line (#354). Its one-sided sequence adds 5–7 s a layer that a second line could hide inside
     the scan, worth 39–52 min on a three-bar build whenever the scan, not the heat, sets the pace.
   - Larger plates or cooler blocks make builds scan-paced.
@@ -202,7 +208,45 @@ The return, at the same set height with no pile, then runs into the top of that 
 depends on the silicone's grip and the grains' stiffness, which this DEM softens. On a scanned layer, the parts' tops
 have shrunk below the powder, so the cord mostly meets loose powder, raised edges and spatter.
 
-(layer 2: written when the 1 mm² pile's layer-2 runs finish)
+**Layer 2: the same layer either way, a slightly thicker and more even stack two-sided**
+([`out/dem/summary.md`](out/dem/summary.md); every run in [`out/dem/table.md`](out/dem/table.md)). With the 1 mm² pile,
+where two pile draws give a range:
+
+| Run | Layer 1 before layer 2: solid (µm) | Layer 2: solid (µm), coverage, Sa (µm) | Layer 2's far edge ÷ its zone | Both layers, x 3.8–6.2: solid (µm), coverage, holes | Both layers along the whole stroke: CV |
+|---|---:|---|---:|---|---:|
+| one-sided, as FT-1 runs it (2 draws) | 8.6 | 10.9 (10.8–10.9), 39–40%, 24.7 | 1.57 (1.40–1.74) | 16.3 (16.1–16.5), 56%, 7% | 0.41–0.42 |
+| one-sided, plate stepped before the return (1 draw) | 10.6 | 10.8, 40%, 25.9 | 1.02 | 17.1, 58%, 5% | 0.43 |
+| two-sided (2 draws) | 10.9 | 11.1 (10.8–11.5), 40%, 24.6 | 1.09 (1.05–1.13) | 16.9 (16.8–17.0), 59%, 6% | 0.25–0.29 |
+
+- **Layer 2 itself is the same in every run**: about 11 µm of solid, 40% coverage and an Sa of 25 µm, within the
+  scatter between pile draws. Its density and roughness don't depend on the direction.
+- **Both layers in the middle of the stroke:** 16.3 µm one-sided against 16.9 two-sided, about 4% less. The return
+  took 2.3 µm of layer 1 out of the middle, and layer 2 put back most of it but not all. Layer 2 lays extra where the
+  return scraped layer 1, which is why its far edge runs 40–74% above its zone one-sided. Stepping the plate first
+  gives 17.1 µm, the same as two-sided.
+- **Along the whole stroke, two-sided is more even** (CV 0.25–0.29 against 0.41–0.43). Every stroke lays little in
+  its first 0.6 mm (layer 1: 2.8 µm in its first mm against 11.8 in the middle) and a bit extra where it stops.
+  Alternating the direction puts the thin start of one layer over the thick end of the other. This is the "sweep both
+  ways to even the layer" effect Sterling guessed at, but on FT-1 it should mostly fall off the plate. FT-1's strokes
+  start 8 mm before the plate, so the pile is already moving when it reaches the plate's edge, and they stop 3.5 mm
+  past the plate, over the overflow slot. Away from the ends, the 0.6 mm blocks of the two-layer stack scatter alike
+  in all three runs.
+- **Short feed at the far edge:** none with the 1 mm² pile, in any run. With the piles that run short, the
+  two-sided stroke ran shorter at its far edge (0.27 and 0.84 of its zone, against 0.88–1.20 one-sided). The one-sided
+  return had dragged some of layer 1 back to the start, where layer 2's pile picked it up. FT-1 doses about 2× a layer
+  on purpose, so its piles are the 1 mm² kind.
+- **The small piles** (one run each) scatter more than these differences: their two-layer stacks in the middle are
+  7.2 / 7.9 / 11.2 µm (0.05 mm²: one-sided, stepped first, two-sided) and 9.1 / 11.0 / 9.1 µm (0.1 mm²).
+
+![Two layers in a row, 1 mm² pile](out/dem/dem_profile_p1_a.png)
+
+*Solid laid along the 4.8 mm stroke, 1 mm² pile, first pile draw. Top: layer 1, and layer 1 after each kind of return.
+Middle: layer 2 in each run. Bottom: both layers. Gray: x 3.8–6.2 mm, where the two directions are compared.*
+
+**What the DEM says for FT-1:** the direction doesn't change the layer. The return, as FT-1 runs it, disturbs the
+loose powder it crosses and leaves the two-layer stack about 4% thinner. Stepping the plate before the return avoids
+that for free, with no hardware and no time. It is worth a look at commissioning: photograph a spread layer under the
+raking lights before and after a return, both ways.
 
 ## 4. The two-sided option
 
@@ -284,8 +328,8 @@ line's job (C). That leaves C on the T3 and B on the Ø40.
     (5.2–6.8 shop hours).
   - The X-LSM200B should be about 51 mm longer, as the X-LSM150B is 50.8 mm longer than the X-LSM100B (290 against
     239.2 mm, both from Zaber's STEP files); not read from its own drawing. The deck would grow to ~357 mm, leaving
-    ~22 mm to each wall. The stage shield (MK-12), the glands and MON2's port at the box ends
-    would all need checking.
+    ~22 mm to each wall. The stage shield (MK-12), the glands and MON2's port at the box ends would all need
+    checking.
   - FT-1V's cube: layout B fits the X-LSM100B's travel as mounted (−45.8 to +55.8), but its −x park, at −42.5, is
     11 mm further out than today's −31.1. Not clash-checked against the 245 mm cassette.
 - **The Ø40 block.** Its four heaters go in from the −x face at y ±15 and ±30 (`P["blk_heaters"]`), 20 mm deep. A −x
@@ -344,38 +388,47 @@ scan, not the heat, paces. On FT-1 the recoat is 3.4–5.7 s, and the plate's he
 
 **Keep the one-sided recoat as drawn.** The reasons:
 
-1. It saves little: at most 9 min of a 4–11 h three-bar build and 4 min of a Ø40 build, and nothing at all whenever
+1. It saves little: at most 9 min of a 4–18 h three-bar build and 4 min of a Ø40 build, and nothing at all whenever
    the block runs at its set point.
 2. It isn't cheap. Every layout needs a new well block with a second overflow slot, a second cup, a new hopper or
-   dose point, ftctl changes and dose calibration in both directions. The T3 needs 146–167 mm of carriage travel
-   against the X-LSM150B's 152.4 mm, and with a hopper parked at −x, every other powder photo loses its −x raking
-   light.
+   dose point, ftctl changes and dose calibration in both directions. The T3 needs 146–186 mm of carriage travel
+   against the X-LSM150B's 152.4 mm. With the carriage at the −x end after every other spread, those powder photos
+   lose the −x raking light.
 3. Neither FT-1's gas nor its blade needs it. Both stroke directions run across the gas flow, and the round cord
    wears the same either way.
+4. The layer doesn't need it. In the DEM the second layer is the same either way. The one cost of the return it finds,
+   a disturbed loose layer, goes away for free by stepping the plate first.
+
+**One free change worth testing at commissioning:** step the plate before the return (`PLATE_STEP` before
+`RECOAT_RETURN` in `supervisor.py build()`). It takes the same time and gives the return 30 µm of clearance over the
+scanned layer. In the DEM it keeps the fresh layer within 3% instead of losing 21% of it, and the two-layer stack
+matches two-sided. Left as a test, not changed in ftctl: check it with the layer camera and raking lights first.
 
 **What would change that:**
 
 - **FT-1 adopts the doser line (#354).** Its one-sided sequence adds 5–7 s a layer that a second line could hide in
   the scan: up to 39–52 min of a three-bar build, if the build is scan-paced. Layout C then fits the X-LSM150B
-  re-centered, with no hopper at −x. Decide it when the doser line is bought: at that point the second bridge, the
-  longer block and the second slot cost least.
+  re-centered, with no hopper on the carriage, though its cord carrier still shades the −x light. Decide it when the
+  doser line is bought: at that point the second bridge, the longer block and the second slot cost least.
 - **Builds become scan-paced.** A cooler block, a larger plate (PR 266's machine) or a faster laser set would make
   scan + recoat set the layer, and every second of return would count. Re-run `layer_time.py` with the new P10 or scan
   list.
-- **A faster recoat stage** shortens both the spread and the return. The return's share stays about a quarter, so it
-  doesn't change the answer.
+- **A faster stage** would not. The spread's 40 mm/s is set by the powder, not the stage, so a faster stage only
+  shortens the return. The X-LSQ075B's 280 mm/s takes the Ø40's return from 0.74 to 0.52 s
+  ([`process/README.md`](../process/README.md) §R3.3), which makes two-sided worth even less.
 
 ## 6. Draft reply to Ronnie (for Sterling to post; not posted)
 
-> Thanks, Ronnie, we checked this with numbers. On our design the return trip is only about a quarter of the recoat,
-> not half: the blade spreads at 40 mm/s but comes back empty at the stage's top speed, 104 mm/s. That's 1.5 s of a
-> 5.7 s recoat on the tensile-bar plate. Also, most of our layers are paced by heat: the small plate needs time to
-> shed each layer's heat, and the recoat happens inside that wait. So spreading on both passes would save 0 to 9
-> minutes on a 4 to 11 hour build. It would also need a second dose point and overflow on the other side, and on the
-> larger plate more stage travel than our recoater has. Big commercial machines do it (SLM Solutions sells a
-> bi-directional recoater and has claimed 30% shorter builds), because on them the recoat is a bigger share of each
-> layer. We'll keep one-way spreading for now and revisit it if our builds become limited by scan time rather than
-> heat.
+> Thanks, Ronnie, good question, so we ran the numbers. On our design the return trip is about a quarter of the
+> recoat, not half: the blade spreads at 40 mm/s but comes back empty at the stage's top speed of 104 mm/s. That's
+> 1.5 s of a 5.7 s recoat on the tensile-bar plate. And most of our layers are paced by heat, not motion: the small
+> plate needs time to shed each layer's heat, and the recoat happens inside that wait. So spreading on both passes
+> would save 0 to 9 minutes on a 4 to 18 hour build, and on the bigger plate it would need more stage travel than our
+> recoater has. Big commercial machines do spread both ways (SLM Solutions has claimed 30% shorter builds), because
+> there the recoat is a bigger share of each layer. On evening out the layer: in a powder simulation the layer comes
+> out the same either way. Our empty return does drag the fresh powder a little, though, so we'll try lowering the
+> plate before the return, which costs nothing. We'll revisit two-sided feeding if our builds become limited by scan
+> time rather than heat.
 
 ## 7. Files and how to re-run
 

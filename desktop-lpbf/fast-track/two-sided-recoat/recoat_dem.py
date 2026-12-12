@@ -526,7 +526,38 @@ def table():
             row(p, lab, "1+2", zc, r2["common_stack"])
     (OUT / "table.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
+    summary(rows)
     figures(rows)
+
+
+def summary(rows):
+    """out/dem/summary.md: each arm's layer 2 and both layers, averaged over its pile draws (range in brackets)."""
+    names = {"one": "one-sided, as FT-1 runs it", "ones": "one-sided, plate stepped before the return",
+             "two": "two-sided"}
+    before = {"one": "L1_after_return", "ones": "L1_after_return_stepped", "two": "L1"}
+
+    def mr(vals, fmt, pct=False):
+        v = np.array(vals, dtype=float)
+        f = (lambda x: f"{x:.0%}") if pct else (lambda x: format(x, fmt))
+        return f(v.mean()) if len(v) == 1 else f"{f(v.mean())} ({f(v.min())}-{f(v.max())})"
+    L = ["| Pile (mm² a unit width) | Run | Pile draws | Layer 1 before layer 2: solid (µm) | Layer 2: solid (µm) | "
+         "Layer 2: coverage | Layer 2: Sa (µm) | Layer 2: far edge ÷ zone | Both layers, x 3.8-6.2: solid (µm) | "
+         "coverage | holes > D50 |", "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for r in rows:
+        for arm in ("one", "ones", "two"):
+            rs = [r2 for r2 in r["L2"].values() if r2["arm"] == arm]
+            if not rs:
+                continue
+            b1 = r.get(before[arm], {}).get("solid_um")
+            L.append(f"| {r['pile_mm2']:g} | {names[arm]} | {len(rs)} | {'' if b1 is None else f'{b1:.1f}'} | "
+                     f"{mr([x['layer2']['solid_um'] for x in rs], '.1f')} | "
+                     f"{mr([x['layer2']['coverage'] for x in rs], '', pct=True)} | "
+                     f"{mr([x['layer2']['Sa_um'] for x in rs], '.1f')} | {mr([x['far_edge_ratio'] for x in rs], '.2f')} | "
+                     f"{mr([x['common_stack']['solid_um'] for x in rs], '.1f')} | "
+                     f"{mr([x['common_stack']['coverage'] for x in rs], '', pct=True)} | "
+                     f"{mr([x['common_stack']['holes_D50'] for x in rs], '', pct=True)} |")
+    (OUT / "summary.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
 
 
 def figures(rows):

@@ -1288,7 +1288,9 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
 - **A two-sided recoat** (#422, [`two-sided-recoat/`](two-sided-recoat/README.md)): not adopted. Spreading on both
   passes would save at most 9 min of a three-bar build and 4 min of a Ø40 build, because the plate's heat sets most
   layers. On the T3 it needs more travel than the X-LSM150B has, unless it doses with a doser line at each end. Decide
-  it again with the doser line, where a second line would hide the doser's 5–7 s a layer in the scan.
+  it again with the doser line, where a second line would hide the doser's 5–7 s a layer in the scan. To test at
+  commissioning: step the plate before the return. In the DEM, the return at the spread's height drags the fresh
+  layer, and stepping first stops that at no cost.
 
 ## 7. Decisions for Sterling
 

@@ -26,3 +26,22 @@
 | 0.1 | two-sided: step, -X | 2 | 3.2-6.2 | 0.082 | 6.3 | 23% | 42% | 22.7 | 0.84 | 6 |
 | 0.1 | two-sided: step, -X | 2 | 3.8-6.2 | 0.069 | 6.0 | 22% | 43% | 19.6 |  |  |
 | 0.1 | two-sided: step, -X | 1+2 | 3.8-6.2 | 0.113 | 9.1 | 34% | 24% | 19.6 |  |  |
+| 1 | layer 1 (+X) | 1 | 3.8-6.8 | 0.202 | 10.9 | 41% | 16% | 20.3 | 1.45 | 37 |
+| 1 | control: restarted, cord held still | 1 | 3.8-6.8 | 0.202 | 10.9 | 41% | 16% | 20.3 |  | 1 |
+| 1 | after the return (one-sided, as FT-1 runs it) | 1 | 3.8-6.8 | 0.187 | 8.6 | 35% | 17% | 15.6 |  | 1 |
+| 1 | after the return, plate stepped first | 1 | 3.8-6.8 | 0.215 | 10.6 | 41% | 13% | 18.3 |  | 2 |
+| 1 | one-sided: return, step, +X | 2 | 3.8-6.8 | 0.132 | 10.9 | 40% | 17% | 23.9 | 1.74 | 70 |
+| 1 | one-sided: return, step, +X | 2 | 3.8-6.2 | 0.144 | 11.6 | 42% | 14% | 24.0 |  |  |
+| 1 | one-sided: return, step, +X | 1+2 | 3.8-6.2 | 0.206 | 16.5 | 58% | 6% | 24.0 |  |  |
+| 1 | one-sided: return, step, +X, pile draw b | 2 | 3.8-6.8 | 0.133 | 10.8 | 39% | 18% | 25.5 | 1.40 | 70 |
+| 1 | one-sided: return, step, +X, pile draw b | 2 | 3.8-6.2 | 0.143 | 11.0 | 39% | 17% | 25.9 |  |  |
+| 1 | one-sided: return, step, +X, pile draw b | 1+2 | 3.8-6.2 | 0.194 | 16.1 | 54% | 8% | 25.9 |  |  |
+| 1 | one-sided, stepped first: step, return, +X | 2 | 3.8-6.8 | 0.138 | 10.8 | 40% | 15% | 25.9 | 1.02 | 70 |
+| 1 | one-sided, stepped first: step, return, +X | 2 | 3.8-6.2 | 0.145 | 11.0 | 40% | 15% | 25.9 |  |  |
+| 1 | one-sided, stepped first: step, return, +X | 1+2 | 3.8-6.2 | 0.205 | 17.1 | 58% | 5% | 25.9 |  |  |
+| 1 | two-sided: step, -X | 2 | 3.2-6.2 | 0.143 | 11.5 | 42% | 15% | 26.0 | 1.05 | 70 |
+| 1 | two-sided: step, -X | 2 | 3.8-6.2 | 0.149 | 11.2 | 41% | 15% | 25.9 |  |  |
+| 1 | two-sided: step, -X | 1+2 | 3.8-6.2 | 0.205 | 17.0 | 58% | 6% | 25.9 |  |  |
+| 1 | two-sided: step, -X, pile draw b | 2 | 3.2-6.2 | 0.131 | 10.8 | 39% | 17% | 23.1 | 1.13 | 70 |
+| 1 | two-sided: step, -X, pile draw b | 2 | 3.8-6.2 | 0.134 | 11.3 | 41% | 16% | 23.0 |  |  |
+| 1 | two-sided: step, -X, pile draw b | 1+2 | 3.8-6.2 | 0.210 | 16.8 | 59% | 5% | 23.0 |  |  |
