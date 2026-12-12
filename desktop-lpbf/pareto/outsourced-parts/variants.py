@@ -74,7 +74,7 @@ def main():
         rec = v["record"]
         cfg = v["xometry"]
         qb = max(num(b["qty"], 1), 1)
-        mill = len(rec["setups"])
+        mill = len(rec["setups"]) + v.get("manual_setups", 0)     # + a kept manual setup (the sine plate)
         lathe = int(num(b["lathe_setups"], 0))
         tapped = sum(h["n"] for h in rec["holes"] if h["kind"] == "tap")
         part = rec["volume_cm3"]
@@ -123,7 +123,9 @@ def main():
                     lead_days_low=lo, lead_days_exp=ex, lead_days_high=hi,
                     byu_hours=round(0.25 + (0.25 if b.get("seal") == "True" else 0) + v["byu_min"] / 60, 2),
                     safety_pass=sp, safety_notes=sn,
-                    function_metrics=jdump({"variant": v["vid"], "stock_volume": f"{stock:.1f} cm3",
+                    function_metrics=jdump({"variant": v["vid"], "route": "CNC, simplified, as drawn (predicted)",
+                                            "fits_quoted": True, "xometry_tier": tier,
+                                            "stock_volume": f"{stock:.1f} cm3",
                                             "removed_volume": f"{stock - part:.1f} cm3", "setups": mill + lathe,
                                             "setups_as_drawn": m["base_setups"], "features": m["features"],
                                             "cam_min_freecad": f"{cam_each:.1f} min",

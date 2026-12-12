@@ -4,10 +4,10 @@ Five Xometry instant quotes read 2026-12-12 (07:17 to 07:40 UTC) through the lab
 
 | tier | n | median quote / predicted | median abs error | within the fit's LOO band |
 |---|---|---|---|---|
-| economy | 15 | 0.99 | 5% | 14 of 15 (×/÷ 1.14) |
-| domestic economy | 13 | 1.07 | 14% | 11 of 13 (×/÷ 1.25) |
-| standard | 13 | 1.10 | 14% | 11 of 13 (×/÷ 1.28) |
-| expedite | 15 | 1.29 | 29% | 9 of 15 (×/÷ 1.39) |
+| economy | 18 | 1.02 | 4% | 17 of 18 (×/÷ 1.14) |
+| domestic economy | 16 | 1.03 | 13% | 13 of 16 (×/÷ 1.25) |
+| standard | 16 | 1.03 | 12% | 13 of 16 (×/÷ 1.28) |
+| expedite | 18 | 1.22 | 25% | 11 of 18 (×/÷ 1.39) |
 
 | piece | qty | tier | quoted $ | predicted $ | quote / predicted |
 |---|---|---|---|---|---|
@@ -47,6 +47,18 @@ Five Xometry instant quotes read 2026-12-12 (07:17 to 07:40 UTC) through the lab
 | MK-15c-S | 1 | economy | 226.54 | 232.20 | 0.98 |
 | MK-15c-S | 1 | expedite | 661.76 | 463.55 | 1.43 |
 | MK-15c-S | 1 | standard | 404.76 | 422.69 | 0.96 |
+| MK-19b-S | 2 | domestic economy | 729.00 | 747.76 | 0.97 |
+| MK-19b-S | 2 | economy | 290.59 | 279.71 | 1.04 |
+| MK-19b-S | 2 | expedite | 1674.36 | 2103.76 | 0.80 |
+| MK-19b-S | 2 | standard | 902.03 | 992.33 | 0.91 |
+| MK-20c-S | 3 | domestic economy | 259.39 | 328.66 | 0.79 |
+| MK-20c-S | 3 | economy | 183.23 | 178.54 | 1.03 |
+| MK-20c-S | 3 | expedite | 430.59 | 667.79 | 0.65 |
+| MK-20c-S | 3 | standard | 291.01 | 393.35 | 0.74 |
+| MK-21a-S | 2 | domestic economy | 506.59 | 567.34 | 0.89 |
+| MK-21a-S | 2 | economy | 238.37 | 226.93 | 1.05 |
+| MK-21a-S | 2 | expedite | 1151.70 | 1142.95 | 1.01 |
+| MK-21a-S | 2 | standard | 652.54 | 683.17 | 0.95 |
 | MK-22b | 1 | domestic economy | 357.16 | 322.15 | 1.11 |
 | MK-22b | 1 | economy | 219.05 | 224.10 | 0.98 |
 | MK-22b | 1 | expedite | 753.46 | 488.69 | 1.54 |

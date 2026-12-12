@@ -119,7 +119,8 @@ def main():
                 p_id = f"MP-{vid}-xometry-{tier}-q{qty}-predicted"
                 p_tot = num(pred[p_id]["cost_exp_usd"]) if p_id in pred else (
                     fit.predict(fv, tier, fits=fits)["price"] if tier in fit.TIERS and qty == 1 else None)
-                fm = dict(fm_base, xometry_tier=tier, selectable_on_quote=bool(t.get("selectable")),
+                fm = dict(fm_base, route="CNC, simplified, as drawn" if v else "CNC, as drawn", fits_quoted=True,
+                          xometry_tier=tier, selectable_on_quote=bool(t.get("selectable")),
                           production_bd=t["lead_days"], made=t.get("made"), state=b["state"], need_by=b["need_by"],
                           meets_need=bool(ex <= int(num(b["need_days"], 99))))
                 if p_tot:
@@ -158,7 +159,8 @@ def main():
                     tier = CARD_TIER.get(lab)
                     p_id = f"MP-{vid}-xometry-{tier}-q1-predicted"
                     p1 = num(pred[p_id]["cost_exp_usd"]) if p_id in pred else None
-                    fm = dict(fm_base, xometry_card=lab, state=b["state"], need_by=b["need_by"],
+                    fm = dict(fm_base, route="CNC, simplified, as drawn", fits_quoted=True, xometry_card=lab,
+                              xometry_tier=tier or "", state=b["state"], need_by=b["need_by"],
                               meets_need=bool(ex <= int(num(b["need_days"], 99))))
                     if p1:
                         fm["predicted_usd"] = round(p1, 2)

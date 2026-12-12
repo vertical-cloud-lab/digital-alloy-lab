@@ -55,3 +55,15 @@ MK-25-S,MK-25,expedite,1,Q23-3973-3309,750.82,386.26,1.944,ratio,True
 MK-25-S,MK-25,standard,1,Q23-3973-3309,408.89,346.86,1.179,ratio,True
 MK-25-S,MK-25,economy,1,Q23-3973-3309,239.41,223.67,1.07,ratio,True
 MK-25-S,MK-25,domestic_economy,1,Q23-3973-3309,334.33,292.44,1.143,ratio,False
+MK-20c-S,MK-20c,expedite,3,Q48-3809-9448,430.59,667.79,0.645,ratio,True
+MK-20c-S,MK-20c,standard,3,Q48-3809-9448,291.01,393.35,0.74,ratio,True
+MK-20c-S,MK-20c,economy,3,Q48-3809-9448,183.23,178.54,1.026,ratio,True
+MK-20c-S,MK-20c,domestic_economy,3,Q48-3809-9448,259.39,328.66,0.789,ratio,False
+MK-19b-S,MK-19b,expedite,2,Q48-3809-9448,1674.36,2103.76,0.796,ratio,True
+MK-19b-S,MK-19b,standard,2,Q48-3809-9448,902.03,992.33,0.909,ratio,True
+MK-19b-S,MK-19b,economy,2,Q48-3809-9448,290.59,279.71,1.039,ratio,True
+MK-19b-S,MK-19b,domestic_economy,2,Q48-3809-9448,729.0,747.76,0.975,ratio,False
+MK-21a-S,MK-21a,expedite,2,Q48-3809-9448,1151.7,1142.95,1.008,ratio,True
+MK-21a-S,MK-21a,standard,2,Q48-3809-9448,652.54,683.17,0.955,ratio,True
+MK-21a-S,MK-21a,economy,2,Q48-3809-9448,238.37,226.93,1.05,ratio,True
+MK-21a-S,MK-21a,domestic_economy,2,Q48-3809-9448,506.59,567.34,0.893,ratio,False

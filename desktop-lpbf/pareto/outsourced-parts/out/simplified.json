@@ -3207,5 +3207,286 @@
   "dropped_setups": [
    "+X"
   ]
+ },
+ {
+  "vid": "MK-19b-S",
+  "base": "MK-19b",
+  "why": "Two blocks, the boss at 33.9 deg (box door) and 24.8 deg (cube); the STEP is the 33.9 deg one, so the price is for two alike. Black anodize with the groove and seat masked is an outside service on top of the machining, and the ±.0005″ came from 0.02 flatness on the seat and the face. An O-ring face seal squeezes its section by a fifth or more, so 0.05 flatness seals; the filter rests on the seat under its retaining ring. The SM1 thread, the tilt and the 16 RMS groove stay.",
+  "byu": [
+   [
+    "blacken the bore of the 2 blocks if the camera shows flare: black flocking (Thorlabs BKF12 class) or matte black paint on the camera side of the window",
+    20
+   ]
+  ],
+  "byu_min": 20,
+  "moved": [
+   "blacken the bore of the 2 blocks if the camera shows flare: black flocking (Thorlabs BKF12 class) or matte black paint on the camera side of the window (20 min)"
+  ],
+  "qty": [
+   2
+  ],
+  "xometry": {
+   "tight": "±.002″",
+   "tight_n": 2,
+   "rough_uin": 16,
+   "rough_n": 1,
+   "threads": 1,
+   "finish": null,
+   "set_material": null,
+   "set_process": null,
+   "notes": "Simplified MK-19b (MK-19b-S): Two blocks, the boss at 33.9 deg (box door) and 24.8 deg (cube); the STEP is the 33.9 deg one, so the price is for two alike. Black anodize with the groove and seat masked is an outside service on top of the machining, and the ±.0005″ came from 0.02 flatness on the seat and the face. An O-ring face seal squeezes its section by a fifth or more, so 0.05 flatness seals; the filter rests on the seat under its retaining ring. The SM1 thread, the tilt and the 16 RMS groove stay. Tolerances: boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard tolerance); seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 and its retaining ring rest on it); face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-028 groove (Parker Chart 4-3: 16 RMS for gas face seals) Left to the buyer: blacken the bore of the 2 blocks if the camera shows flare: black flocking (Thorlabs BKF12 class) or matte black paint on the cam"
+  },
+  "record": {
+   "pid": "MK-19b-S",
+   "mk": "MK-19",
+   "name": "Camera port block: Ø50 flange, Ø30.5 boss bored Ø23 along the camera's axis, window seat, SM1 thread for the FESH1000 (2: 33.9 deg box door, 24.8 deg cube) (simplified for outsourcing)",
+   "material": "6061-T6511",
+   "qty": 2,
+   "route": "lathe + sine plate on the mill",
+   "state": "FT-0",
+   "stock": "6061 round bar 2 in. (50.8), 50 long each",
+   "stock_pn": "6061 round bar 2 in. (PN not read)",
+   "blank": {
+    "type": "cyl",
+    "r": 25.4,
+    "z": [
+     -16.0,
+     32.12528671896074
+    ]
+   },
+   "seal": true,
+   "pos": "part z 0 = the face on the enclosure (the boss's axis through its center, tilted 33.9 deg)",
+   "bbox": [
+    -25.0,
+    25.0,
+    -25.0,
+    25.0,
+    0.0,
+    25.21
+   ],
+   "volume_cm3": 10.79,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [
+    [
+     "33.9 deg: face, turn the Ø50.5 collar and the Ø30.48 boss, drill and bore 23 (22 for the light), bore the seat 25.6 x 4.1, single-point the SM1 thread (1.035-40) inside, part off",
+     14.46
+    ],
+    [
+     "24.8 deg: face, turn the Ø50.5 collar and the Ø30.48 boss, drill and bore 23 (22 for the light), bore the seat 25.6 x 4.1, single-point the SM1 thread (1.035-40) inside, part off",
+     14.46
+    ]
+   ],
+   "manual": [
+    [
+     "on a sine plate at each piece's tilt (33.9, 24.8 deg): face the flange plane, mill its outline (Ø50), the AS568-028 face groove and 4 x M3 with c'bores for the heads (set-up 30 min, 25 min each); estimate, not programmed",
+     80.0
+    ]
+   ],
+   "tol": [
+    "boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard tolerance)",
+    "seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 and its retaining ring rest on it)",
+    "face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-028 groove (Parker Chart 4-3: 16 RMS for gas face seals)"
+   ],
+   "notes": [],
+   "changes": [
+    "issue 353: replaces MK-19's flat ring at the camera port. Its level Ø20 aperture vignetted FT-1T3's field with the 8 mm lens at 33.9 deg; the bore along the axis clears every aperture by >= 1.8 mm (cad/vendor/monitoring/out/optics.json). The FESH1000 sits in the port, so the port blocks 1070 nm with the camera off it. The box's block is bored for the T3 view; the Ø40 views look 2.5 deg off its axis. The boss is kept to an SM1 tube's wall (Ø30.5) and the thread to the filter and its ring (5.6), so the beam tube's -x half-shell slides 56 mm out before it meets the block; it leaves by turning 180 deg about the tube's axis once the +x half is out, then sliding +x (cad/vendor/monitoring/out/tube_path.json)"
+   ],
+   "finish": "as machined (no anodize); BYU blackens the bore if the camera shows flare",
+   "sheet": null,
+   "buy": null,
+   "outside": null,
+   "n_holes": 0,
+   "start_volume_cm3": 97.54
+  },
+  "manual_setups": 1,
+  "dropped_holes": [],
+  "dropped_setups": []
+ },
+ {
+  "vid": "MK-21a-S",
+  "base": "MK-21a",
+  "why": "Two blocks, the boss at 15 deg (MON2) and 30 deg (MON3); the STEP is the 15 deg one, so the price is for two alike. The light shines out through the bore, so the black anodize only dressed it; the masked anodize is an outside service. The ±.0005″ came from 0.02 flatness on the seat and the face: 0.05 seals an O-ring face seal and seats the filter. The SM1 thread, the tilt and the 16 RMS groove stay.",
+  "byu": [],
+  "byu_min": 0,
+  "moved": [],
+  "qty": [
+   2
+  ],
+  "xometry": {
+   "tight": "±.002″",
+   "tight_n": 2,
+   "rough_uin": 16,
+   "rough_n": 1,
+   "threads": 1,
+   "finish": null,
+   "set_material": null,
+   "set_process": null,
+   "notes": "Simplified MK-21a (MK-21a-S): Two blocks, the boss at 15 deg (MON2) and 30 deg (MON3); the STEP is the 15 deg one, so the price is for two alike. The light shines out through the bore, so the black anodize only dressed it; the masked anodize is an outside service. The ±.0005″ came from 0.02 flatness on the seat and the face: 0.05 seals an O-ring face seal and seats the filter. The SM1 thread, the tilt and the 16 RMS groove stay. Tolerances: boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard tolerance); seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 rests on it); face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-026 groove (Parker Chart 4-3)"
+  },
+  "record": {
+   "pid": "MK-21a-S",
+   "mk": "MK-21",
+   "name": "Light-port block: 46 x 46 x 6 flange, Ø36 boss bored Ø22 along the light's axis, window seat, SM1 thread for the FESH1000 and the LED's SM1T2 (2: 15 deg MON2, 30 deg MON3; the box's walls, then the cube's plates) (simplified for outsourcing)",
+   "material": "6061-T6511",
+   "qty": 2,
+   "route": "lathe + sine plate on the mill",
+   "state": "FT-0",
+   "stock": "6061 round bar 2.5 in. (63.5), 50 long each",
+   "stock_pn": "6061 round bar 2.5 in. (PN not read)",
+   "blank": {
+    "type": "cyl",
+    "r": 31.75,
+    "z": [
+     -16.0,
+     37.74140674557887
+    ]
+   },
+   "seal": true,
+   "pos": "part z 0 = the face on the enclosure (the boss's axis through its center, tilted 15.0 deg)",
+   "bbox": [
+    -23.0,
+    23.0,
+    -23.0,
+    24.05,
+    0.0,
+    29.52
+   ],
+   "volume_cm3": 19.52,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [
+    [
+     "15.0 deg: face, turn the Ø62 collar and the Ø36 boss, drill and bore 23 (22 for the light), bore the seat 25.6 x 4.1, single-point the SM1 thread (1.035-40) inside, part off",
+     16.92
+    ],
+    [
+     "30.0 deg: face, turn the Ø62 collar and the Ø36 boss, drill and bore 23 (22 for the light), bore the seat 25.6 x 4.1, single-point the SM1 thread (1.035-40) inside, part off",
+     16.92
+    ]
+   ],
+   "manual": [
+    [
+     "on a sine plate at each piece's tilt (15.0, 30.0 deg): face the flange plane, mill its outline (46 x 46), the AS568-026 face groove and 4 x M3 with c'bores for the heads (set-up 30 min, 25 min each); estimate, not programmed",
+     80.0
+    ]
+   ],
+   "tol": [
+    "boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard tolerance)",
+    "seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 rests on it)",
+    "face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-026 groove (Parker Chart 4-3)"
+   ],
+   "notes": [],
+   "changes": [
+    "issue 353: replaces MK-19's flat ring at the light ports, so each light screws in on its axis (MCWHL7 on an SM1T2, no condenser) behind a FESH1000"
+   ],
+   "finish": "as machined (no anodize)",
+   "sheet": null,
+   "buy": null,
+   "outside": null,
+   "n_holes": 0,
+   "start_volume_cm3": 170.19
+  },
+  "manual_setups": 1,
+  "dropped_holes": [],
+  "dropped_setups": []
+ },
+ {
+  "vid": "MK-20c-S",
+  "base": "MK-20c",
+  "why": "Three wedges, 1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one, so the price is for three alike. They sit between the lens and the camera, outside the enclosure: black anodize only cut stray reflections, which paint does too. The threads and the angles stay.",
+  "byu": [
+   [
+    "paint the 3 wedges matte black (they sit between the C-mount lens and the camera, outside the enclosure)",
+    10
+   ]
+  ],
+  "byu_min": 10,
+  "moved": [
+   "paint the 3 wedges matte black (they sit between the C-mount lens and the camera, outside the enclosure) (10 min)"
+  ],
+  "qty": [
+   3
+  ],
+  "xometry": {
+   "tight": null,
+   "tight_n": 0,
+   "rough_uin": null,
+   "rough_n": null,
+   "threads": 2,
+   "finish": null,
+   "set_material": null,
+   "set_process": null,
+   "notes": "Simplified MK-20c (MK-20c-S): Three wedges, 1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one, so the price is for three alike. They sit between the lens and the camera, outside the enclosure: black anodize only cut stray reflections, which paint does too. The threads and the angles stay. Tolerances: wedge face angle +-0.1 deg (1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one); C-mount 1-32 UN-2B inside, 1-32 UN-2A outside Left to the buyer: paint the 3 wedges matte black (they sit between the C-mount lens and the camera, outside the enclosure)"
+  },
+  "record": {
+   "pid": "MK-20c-S",
+   "mk": "MK-20",
+   "name": "Scheimpflug wedges, C-mount (3: 1.4 deg T3, 2.9 deg box, 2.5 deg cube) (simplified for outsourcing)",
+   "material": "6061-T6511",
+   "qty": 3,
+   "route": "lathe + sine vise",
+   "state": "FT-0",
+   "stock": "6061 round bar 1-3/4 in. (44.45), 12 long each",
+   "stock_pn": "6061 round bar 1-3/4 in. (PN not read)",
+   "blank": {
+    "type": "cyl",
+    "r": 22.2,
+    "z": [
+     -1.0,
+     9.0
+    ]
+   },
+   "seal": false,
+   "pos": "part z 0 = the lens side",
+   "bbox": [
+    -19.0,
+    19.0,
+    -19.0,
+    19.0,
+    0.0,
+    5.95
+   ],
+   "volume_cm3": 3.77,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [
+    [
+     "face, turn 38, bore 22, single-point the C-mount (1-32 UN) inside, each",
+     12.41
+    ],
+    [
+     "second op: the male C-mount thread on the other side, each",
+     12.15
+    ]
+   ],
+   "manual": [
+    [
+     "wedge face on a sine vise: 1.42, 2.87 and 2.48 deg, a facing pass each (set-up 20 min, 5 min each)",
+     35.0
+    ]
+   ],
+   "tol": [
+    "wedge face angle +-0.1 deg (1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one)",
+    "C-mount 1-32 UN-2B inside, 1-32 UN-2A outside"
+   ],
+   "notes": [],
+   "changes": [
+    "new in v2 (ft_model MK-20): the Scheimpflug angles from camera_geometry",
+    "FT-1T3: three wedges: 1.42 deg (8 mm lens on the T3 plate, FT-1), 2.87 deg (16 mm lens in the box: FT-0 and the Ø40 and Ø25 swaps) and 2.48 deg (cube, 25 mm). One batch in FT-0: the lathe work is shared, so the T3 wedge is made with the others"
+   ],
+   "finish": "as machined; BYU paints the 3 wedges matte black",
+   "sheet": null,
+   "buy": null,
+   "outside": null,
+   "n_holes": 0,
+   "start_volume_cm3": 15.48
+  },
+  "manual_setups": 1,
+  "dropped_holes": [],
+  "dropped_setups": []
  }
 ]

@@ -33,6 +33,7 @@ BATCHES = {
     "391-c-rods": ["MK-06a-S", "MK-06a-S2"],
     "391-d-tube-rodend": ["MK-10a-S", "MK-15c-S"],
     "391-e-t3": ["MK-24-S", "MK-25-S", "MK-29c-S"],
+    "391-f-ports": ["MK-19b-S", "MK-21a-S", "MK-20c-S"],      # second round: no anodize, eased flatness
 }
 STAGE = pathlib.Path("/tmp/xq391")
 

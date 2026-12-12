@@ -553,31 +553,31 @@
  "added": 40,
  "summary_vs_predicted": {
   "economy": {
-   "n": 15,
-   "median_ratio": 0.986,
-   "median_abs_err_pct": 4.9,
-   "within_band": 14,
+   "n": 18,
+   "median_ratio": 1.015,
+   "median_abs_err_pct": 4.4,
+   "within_band": 17,
    "band": 1.139
   },
   "domestic_economy": {
-   "n": 13,
-   "median_ratio": 1.075,
-   "median_abs_err_pct": 14.3,
-   "within_band": 11,
+   "n": 16,
+   "median_ratio": 1.026,
+   "median_abs_err_pct": 13.3,
+   "within_band": 13,
    "band": 1.248
   },
   "standard": {
-   "n": 13,
-   "median_ratio": 1.102,
-   "median_abs_err_pct": 13.6,
-   "within_band": 11,
+   "n": 16,
+   "median_ratio": 1.03,
+   "median_abs_err_pct": 12.4,
+   "within_band": 13,
    "band": 1.278
   },
   "expedite": {
-   "n": 15,
-   "median_ratio": 1.288,
-   "median_abs_err_pct": 28.8,
-   "within_band": 9,
+   "n": 18,
+   "median_ratio": 1.217,
+   "median_abs_err_pct": 25.5,
+   "within_band": 11,
    "band": 1.395
   }
  }

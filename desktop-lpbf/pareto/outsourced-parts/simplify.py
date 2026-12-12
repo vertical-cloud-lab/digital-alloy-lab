@@ -13,7 +13,8 @@ For each variant this writes:
   out/simplified.json       the piece record (features, setups, holes, tolerances), the changes, BYU's steps, the
                             Xometry configuration and the quantities to quote
 
-    python desktop-lpbf/pareto/outsourced-parts/simplify.py
+    python desktop-lpbf/pareto/outsourced-parts/simplify.py              # every variant
+    python desktop-lpbf/pareto/outsourced-parts/simplify.py MK-19b-S     # just these, merged into the outputs
 """
 from __future__ import annotations
 
@@ -34,6 +35,13 @@ import drawings as DR  # noqa: E402
 
 SCR = pathlib.Path("/tmp/pareto-fab")
 MANIFEST = {r["pid"]: r for r in json.load(open(FAB / "out" / "xometry" / "manifest.json"))}
+
+
+BASE_PIECES = {r["pid"]: r for r in json.load(open(FAB / "out" / "pieces.json"))["pieces"]}
+
+
+def n_taps(rec: dict) -> int:
+    return sum(len(f.get("pts") or []) for f in rec.get("features", []) if f.get("hole_kind") == "tap")
 
 
 def base_cfg(pid: str) -> dict:
@@ -137,6 +145,48 @@ VARIANTS = [
          byu=[("drill 2.5 and tap the radial M3 set-screw hole in a V-block (drill press)", 15)],
          qty=[1],
          why="The side setup only made the radial set-screw tap: drill-press work."),
+    # issue 391, second round: the three anodized lathe pieces, whose standard-lead price drives FT-0's bill
+    dict(vid="MK-19b-S", base="MK-19b", build="mk19b", drop_holes=set(), drop_setups=set(),
+         manual_setups=1,   # the sine-plate (or sine-vise) setup stays: manual in parts.py, not programmed
+         cfg=dict(tight="±.002″", tight_n=2, rough_uin=16, rough_n=1, finish=None),
+         material="6061-T6511", finish="as machined (no anodize); BYU blackens the bore if the camera shows flare",
+         tol=["boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard "
+              "tolerance)", "seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 and its retaining "
+              "ring rest on it)", "face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-028 groove (Parker "
+              "Chart 4-3: 16 RMS for gas face seals)"],
+         byu=[("blacken the bore of the 2 blocks if the camera shows flare: black flocking (Thorlabs BKF12 class) or "
+               "matte black paint on the camera side of the window", 20)],
+         qty=[2],
+         why="Two blocks, the boss at 33.9 deg (box door) and 24.8 deg (cube); the STEP is the 33.9 deg one, so the "
+             "price is for two alike. Black anodize with the groove and seat masked is an outside service on top of "
+             "the machining, and the ±.0005″ came from 0.02 flatness on the seat and the face. An O-ring face seal "
+             "squeezes its section by a fifth or more, so 0.05 flatness seals; the filter rests on the seat under its "
+             "retaining ring. The SM1 thread, the tilt and the 16 RMS groove stay."),
+    dict(vid="MK-21a-S", base="MK-21a", build="mk21a", drop_holes=set(), drop_setups=set(),
+         manual_setups=1,   # the sine-plate (or sine-vise) setup stays: manual in parts.py, not programmed
+         cfg=dict(tight="±.002″", tight_n=2, rough_uin=16, rough_n=1, finish=None),
+         material="6061-T6511", finish="as machined (no anodize)",
+         tol=["boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard "
+              "tolerance)", "seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 rests on it)",
+              "face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-026 groove (Parker Chart 4-3)"],
+         byu=[],
+         qty=[2],
+         why="Two blocks, the boss at 15 deg (MON2) and 30 deg (MON3); the STEP is the 15 deg one, so the price is for "
+             "two alike. The light shines out through the bore, so the black anodize only dressed it; the masked "
+             "anodize is an outside service. The ±.0005″ came from 0.02 flatness on the seat and the face: 0.05 "
+             "seals an O-ring face seal and seats the filter. The SM1 thread, the tilt and the 16 RMS groove stay."),
+    dict(vid="MK-20c-S", base="MK-20c", build="mk20c", drop_holes=set(), drop_setups=set(),
+         manual_setups=1,   # the sine-plate (or sine-vise) setup stays: manual in parts.py, not programmed
+         cfg=dict(finish=None),
+         material="6061-T6511", finish="as machined; BYU paints the 3 wedges matte black",
+         tol=["wedge face angle +-0.1 deg (1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one)",
+              "C-mount 1-32 UN-2B inside, 1-32 UN-2A outside"],
+         byu=[("paint the 3 wedges matte black (they sit between the C-mount lens and the camera, outside the "
+               "enclosure)", 10)],
+         qty=[3],
+         why="Three wedges, 1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one, so the price is for three alike. "
+             "They sit between the lens and the camera, outside the enclosure: black anodize only cut stray "
+             "reflections, which paint does too. The threads and the angles stay."),
 ]
 
 
@@ -178,6 +228,12 @@ def build(v: dict):
             pc.features, pc.holes, pc.setups = [], [], []
         elif b == "mk29c":
             pc = next(p for p in PT.mk29() if p.pid == "MK-29c")
+        elif b == "mk19b":
+            pc = PT.mk19b_block()
+        elif b == "mk21a":
+            pc = PT.mk21a_block()
+        elif b == "mk20c":
+            pc = next(p for p in PT.mk20_parts() if p.pid == "MK-20c")
         else:
             pc = b()
     if v.get("cam_solid") and pc.cam_solid is not None:
@@ -187,6 +243,10 @@ def build(v: dict):
         su["name"] = v["vid"] + su["name"][len(v["base"]):]
     if v.get("tol"):
         pc.tol = list(v["tol"])
+    if v.get("material"):
+        pc.material = v["material"]
+    if v.get("finish"):
+        pc.finish = v["finish"]
     pc.name = pc.name + " (simplified for outsourcing)"
     return pc
 
@@ -197,8 +257,11 @@ def main():
     (SCR / "pieces").mkdir(parents=True, exist_ok=True)
     (SCR / "drawings").mkdir(exist_ok=True)
     DR.SCR = SCR
+    only = set(sys.argv[1:])            # e.g. simplify.py MK-19b-S: build just these, merged into the outputs
     recs, out = [], []
     for v in VARIANTS:
+        if only and v["vid"] not in only:
+            continue
         pc = build(v)
         rec = pc.record()
         cs = pc.cam_solid if pc.cam_solid is not None else pc.solid
@@ -212,9 +275,11 @@ def main():
         DR.sheet(rec, OUT / "drawings" / f"{pc.pid}.pdf")
         cfg = base_cfg(v["base"])
         cfg.update(v["cfg"])
-        # the thread count entered at Xometry is the tapped holes left on the model (the base pieces' manifest
-        # counts equal their modelled taps; a dropped tapped hole must come off the count too)
-        n_tap = sum(len(f.get("pts") or []) for f in rec.get("features", []) if f.get("hole_kind") == "tap")
+        # the thread count entered at Xometry is the tapped holes left on the model, plus the base's threads that
+        # are not tapped holes (a single-point SM1 or C-mount thread on the lathe); a dropped tap comes off the count
+        base_rec = BASE_PIECES.get(v["base"])
+        extra = max((base_cfg(v["base"]).get("threads") or 0) - n_taps(base_rec), 0) if base_rec else 0
+        n_tap = n_taps(rec) + extra
         if cfg.get("threads") != n_tap:
             print(f"{pc.pid}: threads {cfg.get('threads')} -> {n_tap} (modelled tapped holes)")
         cfg["threads"] = n_tap
@@ -223,10 +288,16 @@ def main():
                         + (" Left to the buyer: " + "; ".join(s[0] for s in v["byu"]) if v["byu"] else ""))[:1000]
         recs.append(rec)
         out.append(dict(vid=pc.pid, base=v["base"], why=v["why"], byu=v["byu"], byu_min=sum(s[1] for s in v["byu"]),
-                        moved=moved, qty=v["qty"], xometry=cfg, record=rec,
+                        moved=moved, qty=v["qty"], xometry=cfg, record=rec, manual_setups=v.get("manual_setups", 0),
                         dropped_holes=sorted(v["drop_holes"]), dropped_setups=sorted(v["drop_setups"])))
         print(f"{pc.pid}: {rec['volume_cm3']} cm3, {len(pc.setups)} mill setups, {pc.n_holes()} holes; "
               f"BYU {sum(s[1] for s in v['byu'])} min")
+    if only:
+        old_recs = json.loads((SCR / "pieces.json").read_text())["pieces"] if (SCR / "pieces.json").exists() else []
+        recs = [r for r in old_recs if r["pid"] not in only] + recs
+        old_out = json.load(open(OUT / "simplified.json")) if (OUT / "simplified.json").exists() else []
+        order = [v["vid"] for v in VARIANTS]
+        out = sorted([o for o in old_out if o["vid"] not in only] + out, key=lambda o: order.index(o["vid"]))
     (SCR / "pieces.json").write_text(json.dumps(dict(made="issue 391", pieces=recs), indent=1))
     json.dump(out, open(OUT / "simplified.json", "w"), indent=1, ensure_ascii=False)
 

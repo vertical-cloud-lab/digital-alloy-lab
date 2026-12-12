@@ -1,0 +1,170 @@
+{
+ "note": "What changes in the assembled machine. Eleven of the 12 simplified pieces leave BYU with the geometry they were drawn with: the holes, slits and notches taken off the vendor's job come back by hand at BYU (simplified.json, \"byu\"), and an eased tolerance moves no nominal surface. The one shape that changes is the \u00d840 substrate disc, MK-05-S: \u00d839.60 instead of \u00d839.80 in the \u00d840.00 bore. So the checks run with every MK-05 part in ft_model cut down to \u00d839.60 about its own axis (holes kept), for the states that carry the \u00d840 bed.",
+ "d_new_mm": 39.6,
+ "lanes": {
+  "ft0": {
+   "key": "FT-0",
+   "n_parts": 457,
+   "clashes": [],
+   "n_contacts": 107,
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "FT-0 spreader bar, 48 mm, ground edge, parked (M4)",
+     "clearance_mm": 5.9
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    },
+    {
+     "part": "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "clearance_mm": 8.72
+    },
+    {
+     "part": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "clearance_mm": 9.5
+    }
+   ],
+   "swapped": [
+    {
+     "state": "FT-0",
+     "bed": null,
+     "name": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "d_old": 39.8,
+     "d_new": 39.6,
+     "vol_old": 7368.7,
+     "vol_new": 7293.9
+    }
+   ],
+   "runtime_s": 309,
+   "as_drawn": {
+    "clashes": 0,
+    "beam_hits": 0,
+    "n_contacts": 121
+   }
+  },
+  "ft1": {
+   "key": "FT-1",
+   "n_parts": 551,
+   "clashes": [],
+   "n_contacts": 137,
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Substrate 112 x 51 x 6 (MK-26)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "clearance_mm": 2.76
+    },
+    {
+     "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "clearance_mm": 3.0
+    },
+    {
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 3.58
+    },
+    {
+     "part": "Cord clamp (MK-28)",
+     "clearance_mm": 5.53
+    },
+    {
+     "part": "Heater plate 112 x 51 x 24 (MK-25)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 57 long",
+     "clearance_mm": 6.02
+    },
+    {
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 6.5
+    }
+   ],
+   "swapped": [],
+   "runtime_s": 563,
+   "as_drawn": {
+    "clashes": 0,
+    "beam_hits": 0,
+    "n_contacts": 148
+   }
+  },
+  "d40": {
+   "key": "FT-1 (bed d40)",
+   "n_parts": 544,
+   "clashes": [],
+   "n_contacts": 134,
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Cord clamp (MK-08)",
+     "clearance_mm": 3.44
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 46 long",
+     "clearance_mm": 3.94
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    },
+    {
+     "part": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+     "clearance_mm": 7.51
+    }
+   ],
+   "swapped": [
+    {
+     "state": "FT-1",
+     "bed": "d40",
+     "name": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "d_old": 39.8,
+     "d_new": 39.6,
+     "vol_old": 7368.7,
+     "vol_new": 7293.9
+    }
+   ],
+   "runtime_s": 518,
+   "as_drawn": {
+    "clashes": 0,
+    "beam_hits": 0,
+    "n_contacts": 145
+   }
+  }
+ }
+}
