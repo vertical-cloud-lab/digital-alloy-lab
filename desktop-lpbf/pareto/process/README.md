@@ -194,16 +194,17 @@ facility condition is two 120 V 20 A circuits, or the controls run's plan C (208
   | Laser | `configurations.csv` (all power at the powder) | This study, optics as drawn | With the NIR II slide |
   |---|---|---|---|
   | 300 W (L1v1, L1v2) | 13.65 cm³/h, load 0.86 | 13.66 cm³/h, load 0.99; 261 W at the powder | 13.66, load 0.94 |
-  | 200 W (L1b, L1v3) | 10.7 cm³/h, load 1.0 | **9.05 cm³/h**, load 1.0; 174 W | 9.5 |
+  | 200 W (L1b, L1v3) | 10.7 cm³/h, load 1.0 | **9.05 cm³/h**, load 1.0; 174 W | 9.6 |
   | 400 W (L1, L1d) | 13.65 cm³/h, load 0.645 | 13.65 cm³/h, load 0.74; 348 W | 13.65, load 0.71 |
   | 300 W defocused to 110 µm | — | **14.0 cm³/h**, King 13 (not 22.5) | 14.6 |
 
   In `_process_score` (`evaluate.py`), `head = power / 258` should use the power at the powder: 1.01 for 300 W,
   a margin factor of 0.90 rather than 0.97. The factor stands for keyhole room, which the defocus gives better
   than spare power: at 110 µm the set sits at King 13, inside published dense sets (King 6–15). Rates are
-  AlSi10Mg at 30 µm layers from the `PR-*-R300-AL`, `-R200-AL` and `-R300d110-AL` rows (simulation). The 400 W
-  YLR runs the 300 W set, which the keyhole margin and the head's speed hold, not the power. The 200 W with the
-  slide is scaled by its power (an estimate).
+  AlSi10Mg at 30 µm layers from the `PR-*-R300-AL`, `-R200-AL` and `-R300d110-AL` rows, and the slide column
+  from `sensitivity` in `out/process_results.json` (all simulation; its "no loss" rows reproduce
+  `configurations.csv`'s 13.65 and 10.7). The 400 W YLR runs the 300 W set, which the keyhole margin and the head's
+  speed hold, not the power.
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
   optics loop fed the head; the head can run dry (§8), but add tap water through L11 (≈ $100, estimate) for an
   even match.
