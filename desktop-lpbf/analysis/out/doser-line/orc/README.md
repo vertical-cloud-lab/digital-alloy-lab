@@ -3,7 +3,7 @@
 #354's three DEM-Engine cases (`strip`, `push4`, `doser4`, in
 [`../../../doser-line/orc/`](../../../doser-line/orc/README.md)) ran on 12 December 2026 in the same ORC session as
 #346's real-size hopper and spreading runs (PR 355's branch). **None of them gives a result yet.** In every case the
-particles heat up (speeds of 10–24 m/s), and DEME stops on a non-finite force. Five variants did not cure it. The
+particles heat up (speeds of 10–24 m/s), and DEME stops on a non-finite force. Seven variants did not cure it. The
 runner's coarse-grained results in `doser-line.md` are therefore still unchecked at real size and at CG 4.
 
 ## Set-up
@@ -58,6 +58,8 @@ All of this is in [`orc_fixes.patch`](orc_fixes.patch), against `deme_doser.py` 
 | 16311731 | `push4` | `--safe --rr capped` | 3 min | sphere–sphere contact (type 17) |
 | 16311842 | `push4` | `--safe --ext-floor` | 3 min | type 20 (an external plane is also an analytical contact) |
 | 16312081 | `push4` | `--safe --sync` | 1 min | type 20 |
+| 16312337 | `push4` | `--dt-frac 0.05` (a third of the step) | 11 min | type 20 |
+| 16312338 | `push4` | `--cd-freq 1` (contact detection every step) | 10 min | type 20 |
 
 The frames show the heating before the abort:
 
@@ -70,7 +72,8 @@ Ruled out as the cause:
 
 - the rolling resistance (`--crr 0` heats too);
 - the floor as an `AddBCPlane` (`--ext-floor` heats too);
-- the contact detection interval and margin as written (`--safe` fails sooner);
+- the contact detection interval and margin (`--safe` fails sooner, and `--cd-freq 1` fails within 2 frames);
+- the time step (`--dt-frac 0.05` heats the same way);
 - the host stepping (`--sync` fails as fast).
 
 The same DEME build, the same P100s and the same modulus (1 MPa) run #346's spreading strips stably, at real size
@@ -83,15 +86,18 @@ doser uses DEME's built-in Hertz–Mindlin with CoR damping and a constant rolli
 1. **Run the doser on #346's contact model.** `deme_common.make_solver` and its materials carry over, and Γ = 0 gives
    #354's cohesionless powder. Its SDS rolling is the spring-dashpot rolling of LIGGGHTS's `epsd2`, which the
    runner's DEM used, so it is the closer match to the runner anyway.
-2. **Two tests submitted at 06:28 UTC**, `push4 --smoke --E 1e6` with:
-   - a time step a third as long (`--dt-frac 0.05`): job 16312337;
-   - contact detection at every step (`--cd-freq 1`): job 16312338.
+2. **Two more `push4` smoke tests ruled out the time step and the contact detection** (`--smoke --E 1e6`):
+   - a time step a third as long (`--dt-frac 0.05`, job 16312337) heats the same way: 10.5 m/s and 5,982 parcels
+     faster than 0.5 m/s by frame 7, some thrown 55 mm up, then type 20 after 8 frames;
+   - contact detection at every step (`--cd-freq 1`, job 16312338) is at 11.2 m/s in frame 0 and stops with type 20
+     after 2 frames.
 
-   Results: still running when this was written; see the PR thread.
+   So the heating doesn't come from the step or from contacts found late. It comes from the contact model or
+   the materials it is given. DEME's Hertz model copied into a custom model (`--rr capped`) heats too.
 3. If the built-in model has to stay, report it to DEME's forum with a rendering of the frames before the abort, as
    DEME's error message asks.
 
-GPU time: the 11 batch jobs above took 1.1 GPU-hours on P100s. Some of the variants were first tried in an
+GPU time: the 13 batch jobs above took 1.5 GPU-hours on P100s. Some of the variants were first tried in an
 interactive P100 allocation shared with #346's tests; that allocation's 2.8 GPU-hours are counted with #346's runs.
 
 ## Resume

@@ -623,9 +623,9 @@ on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `st
 
 **The first ORC runs (12 December 2026) give no result yet.** The three smoke cases ran on ORC's P100s (the L40S
 partition was full) at 1 MPa. Each heats up, with the fastest particles at 10–24 m/s, and DEME stops on a non-finite
-force within 1–19 min. That happens with DEME's built-in Hertz–Mindlin model in all five variants tried: no rolling
-resistance, #346's contact-detection settings, a capped rolling couple, the floor as an external object, and
-synchronized stepping. #346's own JKR model runs stably on the same GPUs at real size, in spreading strips of up to
+force within 1–19 min. That happens with DEME's built-in Hertz–Mindlin model in all seven variants tried: no rolling
+resistance, #346's contact-detection settings, a capped rolling couple, the floor as an external object,
+synchronized stepping, a third of the time step, and contact detection at every step. #346's own JKR model runs stably on the same GPUs at real size, in spreading strips of up to
 4.5e5 spheres and hopper slices of 2e5–4e5 over 0.3 s. So the next step is to run these cases on that model.
 [`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) has the runs, the fixes the cases needed to start (as a
 patch to `orc/`) and how to resume. The coarse-grained results above are therefore still unchecked at real size and
