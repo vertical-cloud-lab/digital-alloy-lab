@@ -562,7 +562,8 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
 1. Price and lead time ARO for a YLR-300-AC with the 5 mm collimator. And with the 2.5 mm collimator option: what
    price difference?
 2. Its input current at 120 V and full output, the inrush current, and the plug or cord it ships with (NEMA 5-15 or
-   5-20).
+   5-20), or whether it has an IEC C20 inlet, which would take the controls run's 5-20P to C19 12 AWG cord (its
+   `EL-CORD-12AWG` note).
 3. Its back-reflection tolerance, and whether an isolator can be fitted to the affixed collimator (and its effect on
    beam size and M²).
 4. Interface details: interlock loops, emission-on and fault outputs, and the analog 0–10 V and gate inputs on the
