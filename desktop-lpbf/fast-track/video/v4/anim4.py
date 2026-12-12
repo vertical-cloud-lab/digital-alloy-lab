@@ -466,6 +466,33 @@ class Item:
         return self.lo + off, self.hi + off
 
 
+SIMPLIFY_ABOVE = 4000          # triangles: bigger meshes are simplified for the software renderer (1.8M -> ~0.6M in
+                               # FT-1V, mostly the heater leads' tubes), which is triangle-bound
+
+
+def simplify(V, F, kind):
+    """A mesh over SIMPLIFY_ABOVE triangles, decimated (quadric): lines to ~15 %, parts to ~40 %, never below the
+    threshold. Deterministic, so every chapter draws the same mesh."""
+    n = len(F)
+    if n <= SIMPLIFY_ABOVE:
+        return V, F
+    import pyvista as pv
+    keep = max(SIMPLIFY_ABOVE / n, 0.15 if kind == "line" else 0.4)
+    try:
+        m = pv.PolyData(np.asarray(V, np.float32), faces_vtk(np.asarray(F))).clean(tolerance=1e-6)
+        m = pv.PolyData(m.points, m.faces)          # polygons only: clean() turns slivers into lines
+        if not m.is_all_triangles:
+            m = m.triangulate()
+        d = m.decimate(max(0.0, 1.0 - keep * n / max(m.n_cells, 1)))
+        F2 = np.asarray(d.faces).reshape(-1, 4)[:, 1:].astype(np.int32)
+        V2 = np.asarray(d.points, np.float32)
+        if len(F2) < 50:
+            return V, F
+        return V2, F2
+    except Exception:
+        return V, F
+
+
 def line_order(V, F):
     """Each face's place along a line (0 at one end, 1 at the other): graph distance from the end farthest from the
     centroid, over the mesh's edges."""
@@ -552,7 +579,8 @@ class Build:
         return it
 
     def unit_item(self, u, prefix=""):
-        it = Item(prefix + u["name"], u["V"], u["F"], u["color"], u["kind"], opacity=u.get("opacity", 1.0) or 1.0,
+        V, F = simplify(u["V"], u["F"], u["kind"])
+        it = Item(prefix + u["name"], V, F, u["color"], u["kind"], opacity=u.get("opacity", 1.0) or 1.0,
                   unit=u)
         if u["kind"] == "fastener" and u.get("axis") is not None:
             it.axis = np.asarray(u["axis"], float)
@@ -2234,7 +2262,13 @@ def plan(ns):
         B = build(n)
         out[n] = dict(title=B.ch["title"], length_s=round(B.T, 1), events=len(B.events), shots=len(B.shots),
                       steps=len(getattr(B, "steps", []) or []),
-                      shot_lengths=[round(s["t1"] - s["t0"], 1) for s in B.shots])
+                      shot_lengths=[round(s["t1"] - s["t0"], 1) for s in B.shots],
+                      shots_t=[[round(s["t0"], 2), round(s["t1"], 2)] for s in B.shots],
+                      ev=[dict(t0=round(e["t0"], 2), t1=round(e.get("t1", e["t0"]), 2), kind=(e.get("step") or {}).get("kind", ""),
+                               id=(e.get("step") or {}).get("id", ""), section=(e.get("step") or {}).get("section", ""),
+                               title=(e.get("step") or {}).get("title", ""), what=(e.get("step") or {}).get("what", ""),
+                               module=(e.get("step") or {}).get("module", ""))
+                          for e in B.events])
         print(n, out[n]["title"], out[n]["length_s"], "s", out[n]["events"], "events", out[n]["shots"], "shots",
               flush=True)
     return out

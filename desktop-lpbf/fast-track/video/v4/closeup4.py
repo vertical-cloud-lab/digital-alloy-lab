@@ -201,7 +201,7 @@ class Textures:
         self.fbox = fine_box
         fx0, fx1, fy0, fy1 = fine_box
         fw, fh = int((fx1 - fx0) * self.fs), int((fy1 - fy0) * self.fs)
-        im = Image.new("RGB", (fw, fh), (120, 117, 111))
+        im = Image.new("RGB", (fw, fh), (150, 146, 139))      # the gaps: close to the coarse powder's mean
         d = ImageDraw.Draw(im)
         area = (fx1 - fx0) * (fy1 - fy0)
         ng = int(area / (0.028 ** 2) * 0.95)
@@ -223,7 +223,7 @@ class Textures:
         w, h = size
         out = None
         for img, sc, (x0, x1, y0, y1) in ((self.coarse, self.cs, self.ext), (self.fine, self.fs, self.fbox)):
-            if img is self.fine and s < 60:
+            if img is self.fine and s < 120:
                 continue
             # the world rect of the view
             wx0, wx1 = cx - w / 2 / s, cx + w / 2 / s
@@ -233,13 +233,15 @@ class Textures:
             if out is None:
                 out = layer
             else:
-                a = ease((s - 60) / 60)
+                a = ease((s - 120) / 120)
                 # only where the fine texture covers the view
                 m = Image.new("L", (w, h), 0)
                 md = ImageDraw.Draw(m)
                 fx0, fy0 = (x0 - cx) * s + w / 2, (cy - y1) * s + h / 2
                 fx1, fy1 = (x1 - cx) * s + w / 2, (cy - y0) * s + h / 2
-                md.rectangle((fx0, fy0, fx1, fy1), fill=int(255 * a))
+                fe = 40                                       # a feathered edge, so the region has no border
+                md.rectangle((fx0 + fe, fy0 + fe, fx1 - fe, fy1 - fe), fill=int(255 * a))
+                m = m.filter(ImageFilter.GaussianBlur(fe / 2))
                 out = Image.composite(layer, out, m)
         return out
 
@@ -257,11 +259,11 @@ class View:
         return (a[0], a[1], b[0], b[1])
 
 
-def band(d, v, x0, y0, x1, y1, wmm, fill):
+def band(d, v, x0, y0, x1, y1, wmm, fill, caps=True):
     a, b = v.p(x0, y0), v.p(x1, y1)
     wpx = max(wmm * v.s, 1.0)
     d.line((a, b), fill=fill, width=int(round(wpx)))
-    if wpx >= 4:
+    if wpx >= 4 and caps:
         r = wpx / 2
         for q in (a, b):
             d.ellipse((q[0] - r, q[1] - r, q[0] + r, q[1] + r), fill=fill)
@@ -499,7 +501,7 @@ def track_section(im, box, Wum, Dum, layer_um, on, P, v, T0):
     d.text((x0 + 10, y0 + 30), f"beam Ø{2 * W0_UM:.0f} µm (1/e², optics model)", font=f, fill=(210, 180, 255))
     d.text((x0 + 10, zt + 14), f"pool {Wum:.0f} µm wide,", font=f, fill=(255, 214, 140))
     d.text((x0 + 10, zt + 32), f"{Dum:.0f} µm deep (model)", font=f, fill=(255, 214, 140))
-    d.text((x0 + 10, zt - layer_um * s - 22), f"powder layer {layer_um:.0f} µm", font=f, fill=(200, 196, 188))
+    label(d, (x0 + 10, y0 + 52), f"powder layer {layer_um:.0f} µm", f, fill=(220, 216, 208))
     # 50 um bar
     bx0, by = x1 - 20 - 50 * s, y1 - 16
     d.line((bx0, by, x1 - 20, by), fill=(255, 255, 255), width=3)
@@ -535,7 +537,7 @@ def draw_marks(im, v, arr, tau, k_slow, upto=None, wscale=1.0, cold_only=False):
             age = (tau - tb) / g
             ua, ub = (ta - t0) / max(t1 - t0, 1e-12), (tb - t0) / max(t1 - t0, 1e-12)
             band(d, v, x0 + (x1 - x0) * ua, y0 + (y1 - y0) * ua, x0 + (x1 - x0) * ub, y0 + (y1 - y0) * ub, wm,
-                 hot(0.3 + 0.7 * age))
+                 hot(0.3 + 0.7 * age), caps=(j == 0 or j == nseg - 1))
     if v.s > 150:                                     # ripples on the fused track
         for i in range(n):
             t0, t1, x0, y0, x1, y1, P, vv, wmm, lmm, dum = arr[i]
@@ -1045,6 +1047,11 @@ class Clip:
     def lase_lines(self, kind, row, arr, tau):
         c = self.c
         out = []
+        if kind == "zoomin":
+            out.append(("h", "Into the first track"))
+            out.append(("t", "Down to the scale of the melt pool: the powder grains are ~20-60 µm (D50 ~30 µm, "
+                             "drawn), the scale bar is in the corner."))
+            return out
         if kind == "intro":
             out.append(("h", "The program, as the controller will run it"))
             out.append(("k", ("Scan program", f"process/out/{c['prog']}.npz: {len(arr)} marks in layer 1, "
