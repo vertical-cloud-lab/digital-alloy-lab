@@ -139,6 +139,28 @@ LISTINGS = [
          src=["https://starcona.com/products/riton-mlab-desktop-dental-metal-3d-printer", "https://3dprint.com/333880/push-button-metal-market-overview-2026/"],
          read="2026-12-12 (research pass; the dealer page was rate-limited on a re-check)", status="datasheet",
          notes="Dental machine; 'Ø100 x 80' read as the build. Laser 250 W (dealer) or 200 W (press)."),
+    dict(id="N-FUSIONX", kind="new", make="Lasefinity (Sheffield, UK)", model="FusionX FX-500 (500 W)",
+         seller="Lasefinity, direct ('enquire to order'; no US office or distributor found)",
+         location="GB", origin="GB", year=2026, hours=None, tested="new",
+         price=24999, cur="GBP", price_basis="from",
+         includes="commissioning and installation support, operator training, 12-month warranty, the slicing software "
+                  "license, technical support (maker's page)",
+         laser_w=500, laser_n=1, spot_um="50-200", shape="rect", bx=100, by=100, bz=80, o2_ppm=500, gas="N2 or Ar",
+         supply="not published ('power output 1.5 kW'; the same maker's 100X takes single-phase 110/220 V and its "
+                "LaseX1 500 W source 220 V AC, 1.5 kW)",
+         supply_class="240V-1ph", weight_kg=120, dims_mm=(600, 650, 860),
+         ul2011="none found",
+         class1="unknown (no laser class, interlock or FDA report published)", lead_weeks=None,
+         src=["https://www.lasefinity.com/fusionx", "https://www.lasefinity.com/products",
+              "https://www.tctmagazine.com/lasefinity-fusionx-compact-desktop-metal-3d-printer-launches-at-tct-3sixty/"],
+         read="2026-12-12T10:59Z (maker's pages and TCT, through the Pi rig; found by this run's retry)",
+         status="datasheet",
+         notes="'Starting from £24,999' on the maker's page (its schema.org offer says in stock, new); launched at "
+               "TCT 3Sixty in June 2026 at £19,999 early-bird (TCT). O2 below 500 ppm in N2 or Ar; the maker's shop "
+               "sells a replacement chamber O2 sensor. Soft-blade upper-feed recoater; permanent filter rated "
+               "30,000 h; layer-by-layer monitoring. The maker lists SS, Ti, superalloys and HEA, not aluminum. No "
+               "laser class, interlock, supply or lead time published. A UK maker launched in 2026, developed by "
+               "academics from UK universities (TCT)."),
     dict(id="N-FASTFORM-X1", kind="new", make="FastForm (Suzhou, China)", model="DeskFab X1",
          seller="FastForm, direct import (no US office or distributor found)",
          location="CN", origin="CN", year=2026, hours=None, tested="new",
@@ -508,6 +530,9 @@ ALUMINUM = {
                     "< 100 ppm O2) is needed for Al", DOI["khorasani2020"]),
     "N-FASTFORM-X1": ("not listed", "the maker lists Ti, CoCr and TC4 only; a 2025 press article says FastForm's "
                       "machines can print aluminum", "https://www.fastform3d.com/product/deskfab-x1/"),
+    "N-FUSIONX": ("not listed", "the maker lists SS, Ti, superalloys and HEA; Metal AM's launch article on its 100X "
+                  "lists aluminum among the 100X's materials",
+                  "https://www.metal-am.com/lasefinity-introduces-compact-100x-metal-am-machine-with-integrated-nitrogen-generation/"),
     "N-FUSIONS": _NC, "N-METALONE": _NC, "N-XBUILD1000": _TP1000, "N-EOSM100R": _M100, "N-RITON-MLAB": _NC,
     "N-ZRAPID-ISLM160": _NC, "N-MATRIX-SLM120D": _NC, "K-SNOWPOD": _NC,
     "K-METAL1": ("not found", "a 60 W 445 nm diode: far below the 200-300 W the process run uses for AlSi10Mg", ""),

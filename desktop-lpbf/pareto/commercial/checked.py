@@ -86,6 +86,25 @@ CHECKED = [
          shape="rect", bx=256, by=256, bz=185, gas="nf", supply="nf", size="nf",
          price="np; Aniwaa shows '> $250,000' (s)", lead="nf", why="above $150,000",
          src=["https://www.matsuura.co.jp/english/pdf/2017/Matsuura_Press_Release_LUMEX_Avance-25_20170322E.pdf"]),
+    dict(make="Lasefinity (UK)", model="X-Series 100X and 150X", status="pre-order (maker's page); shown at Formnext 2026",
+         laser="500 W fiber, galvo, 70-150 um (maker; Metal AM's launch article says 300 W air-cooled single-mode)",
+         shape="rect", bx=100, by=100, bz=100,
+         gas="built-in N2 generator; an argon inlet for other materials (Metal AM)",
+         supply="single-phase 110/220 V (Metal AM)",
+         size="100X: 460 x 460 x 720 mm, 100 kg; 150X: 560 x 560 x 1000 mm, 150 kg", price="on request", lead="np",
+         why="no price ('quoted per enquiry'; the maker's page sells it as a pre-order). Its 120 V option and in-cabinet "
+             "N2 generator would suit CB 154 if a price appears; the same maker's FusionX is costed (N-FUSIONX)",
+         src=["https://www.lasefinity.com/x-series",
+              "https://www.metal-am.com/lasefinity-introduces-compact-100x-metal-am-machine-with-integrated-nitrogen-generation/"],
+         read="2026-12-12T11:00:44Z (rig)"),
+    dict(make="Studio 3e8 (US)", model="Mesa 1", status="Kickstarter to 2027-01-15; first shipments expected Q4 2027",
+         laser="none: not LPBF (metal and a ceramic scaffold powder are laid down in a crucible, then sintered in a "
+               "built-in furnace)", shape=None, bx=None, by=None, bz=None, gas="nf", supply="nf", size="nf",
+         price="$3,500 early-bird pledge", lead="Q4 2027 (maker, per Metal AM)",
+         why="not laser powder bed fusion: furnace-sintered copper and carbon steel (over 96 % dense, per the maker), "
+             "24-72 h a cycle, so not a point on this front",
+         src=["https://www.metal-am.com/studio-3e8-launches-3500-desktop-metal-am-machine-on-kickstarter/"],
+         read="2026-12-12T11:04:15Z (rig; found by this run's retry)"),
     # ------------------------------------------------------------------ Chinese and other Asian makers
     dict(make="Farsoon (CN)", model="FS121M", status="probably discontinued (gone from the maker's list); a reseller "
          "lists it on backorder", laser="1 x 200 W fiber, ~40 um", shape="rect", bx=120, by=120, bz=100,
@@ -212,6 +231,12 @@ CHECKED = [
          why="no price shown; the same 250 mm production machine as the US M 280s costed here (U-EOSM280-US, "
              "about $146,000 all-in)",
          src=["https://www.machineseeker.com/eos+gmbh-eosint+m+280/i-22969957"], read="2026-12-12T10:05:00Z (rig)"),
+    dict(make="Concept Laser (DE), Exapro", model="Mlab cusing R (2015, with a glove-box trolley)",
+         status="used (listing; Sweden; marked sold)", laser="np", shape="rect", bx=90, by=90, bz=80, gas="np",
+         supply="np", size="705 x 955 x 1833 mm, 500 kg", price="on request; marked sold", lead="np",
+         why="marked sold on the listing page; as-is, where-is, still installed, buyer collects",
+         src=["https://www.exapro.com/concept-laser-gmbh-mlab-cusing-r-lpbf-p261106108/"],
+         read="2026-12-12T10:57:08Z (rig; found by this run's retry)"),
     # ------------------------------------------------------------------ open designs (not sold)
     dict(make="DTU (DK)", model="OpenAM-PBF (open design, CERN-OHL-P)", status="open design, updated Jan 2024; not sold",
          laser="300 W", shape="rect", bx=250, by=150, bz=None, gas="nf", supply="nf", size="nf",

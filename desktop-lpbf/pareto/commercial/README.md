@@ -6,7 +6,7 @@ Sterling's objectives, in order: safe operation (never traded), a real part (sub
 first print within 3 weeks (6 at most, holidays not counted), and under $35,000 all-in. This folder asks whether
 buying a machine (new, used, a kit or a crowdfunded one) beats assembling FT-1 on those terms.
 
-Every row is in [`options.csv`](options.csv) (`area = commercial`, the shared Pareto format). The table of all 48
+Every row is in [`options.csv`](options.csv) (`area = commercial`, the shared Pareto format). The table of all 49
 machine options is [`out/summary.md`](out/summary.md), and every cost line and time step is in
 [`out/breakdown.csv`](out/breakdown.csv). This folder's all-in figures are rounded to $500 in prose (exact figures are in the CSVs); listing prices and
 constants are given as published.
@@ -24,7 +24,8 @@ constants are given as published.
      None of the three documents a laser class or a chamber O₂ sensor.
    - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 12 weeks. Low ends
      get under 6 weeks only for the new machines sold in the US whose makers publish no lead time (4.6 weeks, from
-     an assumed 1-week lead; the imported FastForm X1 and metalONE and the EOS-refurbished M 100 start at 6.1) and
+     an assumed 1-week lead; the imported FastForm X1, Lasefinity FusionX and metalONE and the EOS-refurbished
+     M 100 start at 6.1) and
      for three used US units (5.5–5.8 weeks: the Mlab 200R, the DMP Dental 100 and the ProX DMP 200).
 2. **Assembling FT-1 with a used laser is sooner than every machine you can buy, at expected values and the lead
    times assumed here, and costs about the same as the closest of them.** The optimizer's latest run (`d3ec915`,
@@ -42,14 +43,16 @@ constants are given as published.
      brings its own laser, so that choice changes only FT-1's figures; the table gives the optimizer's figures for
      each laser, all on its circuit plan C.
    - The fastest machines you can buy (eight new ones, the three Mastrex machines among them) take 12 weeks at
-     expected values, and the XM200G, the only one that passes the gate today, 19.4. With a new YLR-300-AC, 29 of
-     the 37 machines (by air, where both are costed) would print before FT-1's knee and 33 before FT-1T3, if their
+     expected values, and the XM200G, the only one that passes the gate today, 19.4. With a new YLR-300-AC, 30 of
+     the 38 machines (by air, where both are costed) would print before FT-1's knee and 34 before FT-1T3, if their
      makers' Class 1 documents are read and accepted.
    - Only the Scrap 1, the SnowPod, the Metal 1.0, the FastForm X1 ($58,500), the MX100 ($61,500) and the Matrix SLM
-     120D ($64,000) cost less than the knee. Of the machines that cost less than FT-1T3, those that make E8 bars
-     flat are the Scrap 1 and the Metal 1.0 (40–47 weeks out), the Matrix SLM 120D (15.9 weeks; an Alibaba listing)
-     and the Turkish Mlab by ocean ($69,000, 18.6 weeks; it may be gone). The X1, the MX100 and the SnowPod fit a
-     bar only tilted. The MX120 and the MX100 PRO cost about the same as FT-1T3 ($73,000) and take 12 weeks.
+     120D ($64,000) cost less than the knee; Lasefinity's FusionX costs about the same ($65,000, $250 more). Of the
+     machines that cost less than FT-1T3, those that make E8 bars flat are the Scrap 1 and the Metal 1.0 (40–47
+     weeks out), the FusionX (13.9 weeks; the maker's list price), the Matrix SLM 120D (15.9 weeks; an Alibaba
+     listing) and the Turkish Mlab by ocean ($69,000, 18.6 weeks; it may be gone). The X1, the MX100 and the SnowPod
+     fit a bar only tilted. The MX120 and the MX100 PRO cost about the same as FT-1T3 ($73,000) and take 12 weeks.
+     The optimizer's runs so far predate the FusionX row (found by this run's retry at 10:59 UTC).
    - With the field evaluation booked ahead, the optimizer gives FT-1 with L1 5.7 weeks (knee) and 6.2 weeks
      (FT-1T3). No bought machine is on its strict front: the XM200G passes the gate but, at $143,500 and 16.9 weeks,
      is dominated. If the makers' Class 1 reports are read, its front adds only the Scrap 1, the SnowPod and the
@@ -68,6 +71,18 @@ constants are given as published.
      [3DPrint.com](https://3dprint.com/320049/push-button-metal-fastform-sells-1000-lpbf-machines/) reported them,
      are right: "starts at $14,000" for the X1, and "the printer starts at $25,000". The article's author doubts both.
      The maker lists no aluminum, and no US office or distributor was found.
+   - **Lasefinity's FusionX FX-500** (Sheffield, UK; 500 W, 100 × 100 × 80 mm, O₂ below 500 ppm in N₂ or Ar) lists
+     at £24,999 on [the maker's page](https://www.lasefinity.com/fusionx), with commissioning and installation
+     support, training, a 12-month warranty and its software included. Imported by air it comes to about
+     **$65,000** ($50,500–92,500) and **13.9 weeks** (6.1–34.3), with 2 E8 blanks flat or 4 near-net bars a build.
+     - It is the cheapest new machine that arrives working, at a maker's published price, that makes E8 bars flat,
+       and it is on this area's front if documented. Against the MX120 it costs about $8,500 less and takes about
+       2 weeks longer.
+     - It publishes no supply, laser class, interlock or lead time ("enquire to order"). Its maker lists stainless
+       steel, titanium, superalloys and high-entropy alloys, not aluminum. It launched in June 2026
+       ([TCT](https://www.tctmagazine.com/lasefinity-fusionx-compact-desktop-metal-3d-printer-launches-at-tct-3sixty/)),
+       so it has no track record, and no US office or distributor was found. The Lasefinity questions below cover
+       these.
    - All three Mastrex figures depend on two things Mastrex hasn't published:
      - a lead time: 1 to 10 weeks is assumed;
      - Class 1 documents: see the next point.
@@ -113,8 +128,9 @@ constants are given as published.
    - **The cheapest is a 2013 Mlab cusing (100 W) in Turkey, at €14,500:** about **$69,000 by ocean (18.6 weeks) or
      $73,000 by air (14.3 weeks)**. Its seller says it works, with "some problem at protective glass", and it stands
      unplugged. The listing dates from 2023 and its availability was last confirmed on Feb 2, 2026, so it may be
-     gone. By air it is on this area's front if documented, but only by $220: the MX120 costs that much more and
-     prints 2.3 weeks sooner.
+     gone. By air it was on this area's front if documented, by $220 against the MX120, until the FusionX row was
+     added: the FusionX costs about $8,000 less and prints 0.4 weeks sooner, so neither of its rows is on the front
+     now.
    - The next four priced compact units on single-phase power come to **$101,000–147,000 all-in** and first print
      at **13.4–17.6 weeks**:
      - Mlab 100R, Czech Republic: €40,000 fixed.
@@ -170,13 +186,17 @@ constants are given as published.
      point 2).
    - A donor machine (the untested Mlab 200R) costs about $60,000 stripped. That is more than lean FT-1's whole
      bought-part list ($28,500 expected), and it arrives after FT-1's first made parts.
-   - No used research LPBF frame was found.
+   - A new 500 W source turned up: Lasefinity's LaseX1, £3,999 early-bird and shown in stock (220 V AC, 1.5 kW;
+     RS232 or analog control, modulation to 5 kHz; QBH fiber). It is listed under partial buys below for the
+     process run's laser options; it isn't costed here.
+   - No used research LPBF frame was found, in the marketplaces or in four web searches by this run's retry.
 7. **CB 154 limits the choice:**
    - **Mastrex:** it asks for a dedicated 120 V 35 A circuit, which the room doesn't have. Facilities would add a
      hardwired one with a lockable disconnect, which gate 1.9 asks of a hardwired machine (estimate: about $3,000
      and 4 weeks).
    - **The XM200G and the ORLAS:** they can use 1PA-12 (120 V 20 A) if the MX120 isn't coming.
-   - **The 230 V European machines:** they need 1PA-3,5, if it is free and they run at 208 V.
+   - **The 230 V European machines:** they need 1PA-3,5, if it is free and they run at 208 V. That includes the
+     British FusionX, whose supply isn't published (its maker's LaseX1 500 W source takes 220 V).
    - **The 400 V three-phase machines** (M 270, M 280, SLM 125/280, ProX DMP 320, LASERTEC 30 SLM) need a new
      feed and transformer, about $20,000 expected. Those with published or estimated sizes are wider than a 36 in.
      door.
@@ -234,19 +254,19 @@ Two more things about how the optimizer reads this folder:
 | `N-MX100PRO` Mastrex MX100 PRO, 500 W, 100 × 100 × 80 mm | $73,000 ($63,000–93,000) | 12.0 (4.6–30.6) | 2 / 4 / 0 | passes once documented | if documented |
 | `N-MX100` Mastrex MX100, 300 W, Ø100 × 80 mm | $61,500 ($51,500–80,500) | 12.0 (4.6–30.6) | tilted 22° only | passes once documented | if documented |
 | `N-MATRIX-SLM120D` Matrix 'SLM 120D', 500 W, Ø120 × 80 mm (China, Alibaba) | $64,000 ($50,500–90,500) | 15.9 (9.9–33.3) | 3 / 4 / 0 | passes once documented | if documented |
+| `N-FUSIONX` Lasefinity FusionX FX-500, 500 W, 100 × 100 × 80 mm (UK, £24,999 list, by air) | $65,000 ($50,500–92,500) | 13.9 (6.1–34.3) | 2 / 4 / 0 | passes once documented | if documented |
 | `N-FASTFORM-X1` FastForm DeskFab X1, 300 W, Ø100 × 80 mm (China, direct import; price claimed in press) | $58,500 ($31,000–105,000) | 13.9 (6.1–34.3) | tilted 22° only | passes once documented | if documented |
 | `K-METAL1` Metal 1.0 (Kickstarter), 60 W 445 nm diode, 128 × 100 × 150 mm | $21,500 ($17,000–35,000) | 47.1 (29.5–76.0) | 6 / 7 / 99 | passes once documented, with an O₂ sensor | if documented |
 | `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 39.7 (30.2–60.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
 | `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 46.3 (28.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
-| `U-MLAB-TR-air` Concept Laser Mlab cusing, 100 W, 90 × 90 × 80 mm (2013, Turkey, €14,500, by air; may be gone) | $73,000 ($43,500–127,000) | 14.3 (6.8–36.9) | 1 / 2 / 0 | passes once documented | if documented (by $220 against the MX120) |
 | *Reference: FT-1 assembled with the used 400 W laser (L1), the optimizer's knee (`d3ec915`)* | *$64,500 ($49,500–94,500)* | *8.2 (5.1–19.1)* | *Ø40 bed: smaller bars* | *passes* | *(other areas)* |
 | *Reference: FT-1T3 with L1, the optimizer's fastest E8 design (`d3ec915`)* | *$73,000 ($56,000–104,500)* | *8.7 (5.4–19.8)* | *3 blanks (T3 bed)* | *passes* | *(other areas)* |
 
-The cheapest machines off the front, under $120,000 expected (all 48 options are in [`out/summary.md`](out/summary.md)):
+The cheapest machines off the front, under $120,000 expected (all 49 options are in [`out/summary.md`](out/summary.md)):
 
 | Option | All-in, expected (low–high) | First print, weeks | E8 bars a build | Machine in hand |
 |---|---|---|---|---|
-| `U-MLAB-TR-ocean` the Turkish Mlab cusing above, by ocean | $69,000 ($40,500–121,000) | 18.6 | 1 / 2 / 0 | 70 days |
+| `U-MLAB-TR` Concept Laser Mlab cusing, 100 W, 90 × 90 × 80 mm (2013, Turkey, €14,500; may be gone; ocean / air). The FusionX dominates it by air | $69,000 / $73,000 | 18.6 / 14.3 | 1 / 2 / 0 | 70 / 40 days |
 | `N-RITON-MLAB` Riton MLAB (China), 250 W, Ø100 × 80 mm, $65,000 list from a US dental dealer | $91,500 ($79,500–113,500) | 12.0 | tilted 22° | 44 days |
 | `U-MLAB100R-CZ` Mlab 100R 2021, 800 h, €40,000 fixed (ocean / air) | $101,000 / $105,000 | 17.6 / 13.4 | 1 / 2 / 0 | 70 / 40 days |
 | `U-ORLAS-DE` ORLAS CREATOR 2018, price on request (ocean / air) | $102,000 / $106,000 | 19.1 / 14.9 | upright only (0 / 0 / 48) | 74 / 44 days |
@@ -324,19 +344,23 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
 
 ## Machines checked but not costed
 
-The research passes and the marketplace reads found 40 machines and listings that this folder doesn't cost. They are in
+The research passes and the marketplace reads found 43 machines and listings that this folder doesn't cost. They are in
 [`out/checked.md`](out/checked.md) (and [`out/checked.csv`](out/checked.csv)), written from [`checked.py`](checked.py) with `bars.py`'s E8 fit for each one.
 
 - **No published price:**
   - Europe: Aconity's MINI and MICRO, AltForm's (ex-Prima Additive) Print Sharp 100, and DMG MORI's LASERTEC 12 SLM.
+  - UK: Lasefinity's X-Series 100X and 150X (500 W on the maker's page, 300 W in Metal AM's launch article; 100 or
+    150 mm cube; sold as a pre-order, "quoted per enquiry"). Metal AM reports the 100X takes single-phase 110/220 V
+    and has its own N₂ generator and an argon inlet, so it would suit CB 154 if a price appears. Its sibling, the
+    FusionX, is costed.
   - US: 3D Systems' DMP Flex 200.
   - China: Farsoon's FS191M, Eplus3D's EP-M150, BLT's S210 and A160, ZRapid's iSLM80P, HBD's 150, Han's Laser's
     HANS M100, Laseradd's DiMetal-100, Thunder Laser's SLM-175, Beijing Longyuan's AFS-M120 and Wuhan Huake's
     HK M125 (whose site looks abandoned).
   - India: INTECH's iFusion150 and amace's STLR-120.
 
-  None of these is published for 120 V. Every one that gives a supply needs 200–240 V single-phase or
-  three-phase.
+  Apart from the 100X (110/220 V, per Metal AM), none of these is published for 120 V. Every other one that gives
+  a supply needs 200–240 V single-phase or three-phase.
 - **Not current:** Xact Metal's XM200C and XM200S, Prima's Print Sharp 150, Farsoon's FS121M and 3D Systems' DMP Flex
   100. The XM200C ran on 120 V and started at $65,000 in 2021, so a demo or used one is worth asking Xact about.
 - **Three-phase or about $150,000 and up:** Kurtz Ersa's ALPHA 140 (400 V), Open Additive's PANDA ($199,000 in
@@ -352,6 +376,9 @@ The research passes and the marketplace reads found 40 machines and listings tha
   - a FastForm FF-M140 from a trader, $40,200;
   - an Avimetal MT100 whose $2,900 is a deposit;
   - a Chamlion NCL-M1100 at "$10,000–100,000".
+- **Sold:** a 2015 Mlab cusing R in Sweden (Exapro, price on request, with a glove-box trolley) is marked sold.
+- **Not LPBF:** Studio 3e8's Mesa 1 ($3,500 on Kickstarter to Jan 15, 2027; first shipments expected in Q4 2027)
+  sinters metal powder in a built-in furnace, with no laser.
 - **Open designs, not sold:** DTU's OpenAM-PBF and TUM's reAM250.
 
 Eplus3D, BLT and (on a dealer's brochure) FastForm show an FDA laser registration. That suggests a laser product
@@ -372,7 +399,7 @@ on any site.
 | Machineseeker | Its metal 3D printer category had 10 listings. Costed here: the Mlab 100R, two M 100s, a TruPrint 1000 (Romania), the ORLAS CREATOR, the SLM 125 HL, an M 270 and the LASERTEC 30 SLM listed beside it. A ProX 300 (400/480 V) is in the checked list. Another TruPrint 1000, an ORLAS, an M 080, two M 270s, an M 280 and a Realizer SLM 50 had ended or sold. The site's own search for 'Mlab', 'cusing', 'selective laser melting', 'laser sintering' and 'metal 3d printer' found no other compact metal machine: it adds M2 cusings, SLM 280s and 500s and a Beamtec MODULO 400, plus a 2020 SLM 125 and a 2011 M 280 with no price shown (both in the checked list). |
 | MachineTools.com | All 107 3D printer listings (three pages). US metal LPBF: an M 270, five M 280s, a DMP Dental 100, a ProX DMP 200 and two ProX DMP 320s. Only the 320s show a price ($67,500). Also two X Line 2000Rs (far too large), an SLM 280 in Italy and three Sodick OPM250L hybrids (three-phase). |
 | Machinio | The Mlab 200R (Baltimore, $44,000, untested), TruPrint 1000s in France and Serbia, an SLM 280HL (Louisiana) and three US M 280s, all but the Mlab with price on request. The two XM200G listings (South Elgin IL), a Realizer SLM 50, a Renishaw AM 250 and an AM400 lot had ended. The Renishaw and SLM brand pages show only larger machines, plus one more SLM 125 in Switzerland (price on request). |
-| Exapro | All 249 3D printer listings (13 pages), mostly polymer, plus its DMLS / SLM filter (32 listings, which missed several metal machines). Costed here: a 2013 Mlab cusing in Turkey (€14,500, the cheapest used machine found), a 2014 ProX 100 V2 in Istanbul (price on request), the SLM 125 HL (as-is) and an M 270 in Turkey (probably the Borken unit). Checked: a 2024 EP-M150Pro in Spain (380 V) and a 2019 Sisma EVEMET 200 in Bulgaria (€212,000). Also a 2022 TruPrint 1000 in Luxembourg (€153,000), dearer than the three TruPrint 1000s costed here, and three-phase production machines: three M 280s (Germany 2011 and 2012, Turkey 2014), a Concept Laser M2, an Eplus3D EP-M260, an SLM 280 and a Matsuura LUMEX Avance-25. One M 280 listing page had gone. |
+| Exapro | All 249 3D printer listings (13 pages), mostly polymer, plus its DMLS / SLM filter (32 listings, which missed several metal machines). Costed here: a 2013 Mlab cusing in Turkey (€14,500, the cheapest used machine found), a 2014 ProX 100 V2 in Istanbul (price on request), the SLM 125 HL (as-is) and an M 270 in Turkey (probably the Borken unit). Checked: a 2024 EP-M150Pro in Spain (380 V) and a 2019 Sisma EVEMET 200 in Bulgaria (€212,000). Also a 2022 TruPrint 1000 in Luxembourg (€153,000), dearer than the three TruPrint 1000s costed here, and three-phase production machines: three M 280s (Germany 2011 and 2012, Turkey 2014), a Concept Laser M2, an Eplus3D EP-M260, an SLM 280 and a Matsuura LUMEX Avance-25. One M 280 listing page had gone. A 2015 Mlab cusing R in Sweden, found later by a web search, is marked sold. |
 | LabX | "3d printer": 86 listings over four pages, all read: polymer printers, a Markforged Metal X (bound metal, not LPBF) and the ProX DMP 100. "laser sintering": the same ProX DMP 100 (Wales, listed at £75,000). |
 | CAE | Its 3D printer category redirects to its general listings page. Its laser category has used IPG fiber lasers (a YLR-300-SM and others, no prices shown) but nothing LPBF. |
 | GovDeals | Two Concept Laser X Line 2000Rs (Hawthorne CA), far too large. |
@@ -416,8 +443,21 @@ on any site.
   parts land (Jan 4–5). FT-1's schedule is set by made parts, approvals and the laser, and a used laser costs a
   small fraction of a donor.
   The ORLAS CREATOR (Germany, price on request) and the sold Realizer SLM 50 (€27,500) would be the same trade.
-- **No used research LPBF frame was found.** This run's web-search allowance ran out before that search, so this is
-  not a finding that none exists.
+- **A new 500 W source turned up: Lasefinity's LaseX1** ([maker's page](https://www.lasefinity.com/lasex1), read
+  through the rig at 11:01 UTC). It is £3,999 early-bird (about $5,000 before freight and duty) and shown in stock:
+  1080 nm, a 14, 20, 25 or 50 µm core, a 12 m QBH cable, CW or modulated to 5 kHz, 10–100 % power, RS232 or analog
+  control, 220 V AC at 1.5 kW, 14.5 kg and a 12-month warranty. Its cooling, beam quality, laser class and lead time
+  aren't published. It isn't costed here, because FT-1's laser is the process run's choice (`LO-LAS-*`). On its face
+  it is a new 500 W laser for about the price of a used one, but it would need:
+  - a two-pole 208/240 V circuit, as L1 does (and a buck-boost transformer if it won't run at 208 V);
+  - an FDA Form 2877 declaration at entry, as a laser product;
+  - a check that its analog and modulation inputs suit FT-1's RTC4 scan card.
+- **No used research LPBF frame was found.** The first attempt's web-search allowance ran out before that search.
+  This run's retry then ran four web searches: used or open-architecture LPBF research machines for sale, Aconity
+  machines for sale, EOS M 270/M 280 scanners or lasers sold apart from the machine, and university surplus
+  auctions of SLM machines. They found only whole machines already covered here, a 2015 Mlab cusing R in Sweden
+  that is marked sold, an ended resale.info auction of a MYSINT 100 (its page now says "not found") and the open
+  designs already listed. That still isn't proof that none exists.
 
 ## What the literature check added
 
@@ -495,6 +535,23 @@ so it fills gaps but settles none of the seller questions.
    IL, were listed and have ended. Is a demo or used XM200C available? It ran on 120 V, had a 127 mm cube build (7
    blanks a build) and started at $65,000 in 2021.
 5. Are there AlSi10Mg parameters? What filter is used for aluminum?
+
+**Lasefinity (FusionX FX-500; also the 100X and the LaseX1):**
+
+1. What does the FusionX need from the wall: voltage, phase, continuous and peak current, plug or hardwired? Will it
+   run at 208 V? Is there a 120 V version, as Metal AM reports for the 100X?
+2. Is it a Class 1 laser product at 500 W? Please send the 21 CFR 1040.10 report or CDRH accession number (needed for
+   US entry), or an IEC 60825-1 report, plus the interlock's ISO 13849-1 PL and the window's OD at 1064–1070 nm.
+3. Is it CE or UKCA marked, and is it listed by an NRTL (UL 2011, UL 61010-1, ETL)? If not, will Lasefinity send
+   schematics for a US field evaluation?
+4. What is the lead time from a purchase order to delivery in Utah, and what does the £24,999 starting price include
+   and leave out (argon option, export crating, freight, VAT)? Does "commissioning and installation support" include
+   a visit to the US?
+5. Are there AlSi10Mg parameters? How does the chamber reach and hold O₂ below 500 ppm in argon, where is the O₂
+   sensor, and does it stop the laser? What filter is used for aluminum, and is it passivated?
+6. How many FusionX machines are installed, and is any in the US? Who services it in the US?
+7. For the LaseX1: cooling (air or water), M², the laser class of the source itself, lead time to the US, and the
+   pinout of its analog and modulation inputs.
 
 **Used-machine sellers (each listing):**
 
@@ -657,14 +714,16 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 
 ## Limits
 
-- **This run's web-search allowance ran out at 07:09 UTC**, used up by its research passes on new machines and
-  follow-up searches. Later reads went only to known pages, marketplaces' own catalogs and
+- **The first attempt's web-search allowance ran out at 07:09 UTC**, used up by its research passes on new machines
+  and follow-up searches. Its later reads went only to known pages, marketplaces' own catalogs and
   four NRTLs' public directories, through the lab Pi rig (exit AS6510, BYU), except the FastForm X1's maker page and
-  press article, read with WebFetch at 08:32.
-  So a web search for used research frames and a check of each maker's Class 1 statement weren't done; the
-  marketplaces read showed no frame. The Edison literature check
+  press article, read with WebFetch at 08:32. The Edison literature check
   covered part of that gap (see [What the literature check added](#what-the-literature-check-added)), but it reached
-  no maker documents or directories.
+  no maker documents or directories. That attempt then ran out of usage credits at 10:53, and a retry on another
+  seat took over. The retry's six web searches (around 10:56) found what the research passes had missed:
+  Lasefinity's FusionX (now costed), its X-Series and LaseX1, Studio 3e8's Mesa 1 and a sold Swedish Mlab cusing R.
+  Each page was then read through the rig. So the new-machine list may still miss a recent launch, and a check of
+  each maker's Class 1 statement wasn't done.
 - **Seller reputations** are the marketplaces' own records (years listed, listing counts, two star ratings, badges).
   No reviews outside the marketplaces were read: no business registries, court records or forums.
 - **Blocked:**
@@ -673,8 +732,9 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
     moved on.
   - Many US used listings give no price. Several listings had ended or returned 404 when opened
     ([`reads.csv`](reads.csv)).
-- **Prices on request:** 13 listings (18 rows, counting the air and ocean variants) use this run's bands. The new
-  machines' lead times are not published except the XM200G's (11–12 weeks, from its reseller), the ZRapid
+- **Prices on request:** 13 listings (18 rows, counting the air and ocean variants) use this run's bands. The
+  FusionX's "starting from" price is a maker's list price, but what the starting configuration leaves out isn't
+  published (Lasefinity question 4). The new machines' lead times are not published except the XM200G's (11–12 weeks, from its reseller), the ZRapid
   iSLM160's (about a month, listing) and the Matrix SLM 120D's (31 days, listing). For the Matrix SLM 120D's
   unverified Alibaba listing this run allows 5–7 weeks to ship (35 / 42 / 63 days with the 2 weeks added at the high
   end; estimate). The kit and crowdfunding lead times (26–34 weeks for the Scrap 1, 26–52 for the SnowPod and the
@@ -700,12 +760,12 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`listings.py`](listings.py) | Every machine and listing as read: price and basis, laser, build volume, O₂, gas, supply, weight, size, source URLs, read time; aluminum evidence, the used sellers' service and their marketplace records |
 | [`bars.py`](bars.py) | E8 bar packing (`python3 bars.py` prints the checked cases) |
 | [`test_commercial.py`](test_commercial.py) | Tests: bar packing, the gate verdicts, the cost and time arithmetic, `options.csv`'s shape (`python3 test_commercial.py`) |
-| [`options.csv`](options.csv) | 49 rows in the shared Pareto format (48 machine options, one partial buy) |
+| [`options.csv`](options.csv) | 50 rows in the shared Pareto format (49 machine options, one partial buy) |
 | [`out/summary.md`](out/summary.md) | The table of all machine options, with the gate verdict and the front |
 | [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
-| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 40 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
+| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 43 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
 | [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller and its marketplace record, condition, maker service, software, aluminum |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |
