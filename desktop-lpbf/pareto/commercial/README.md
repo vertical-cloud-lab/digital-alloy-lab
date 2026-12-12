@@ -288,7 +288,7 @@ The cheapest machines off the front, under $120,000 expected (all 50 options are
 | Option | All-in, expected (low–high) | First print, weeks | E8 bars a build | Machine in hand |
 |---|---|---|---|---|
 | `K-SCRAP1` Scrap 1 kit (US), 200 W, 100³ mm. The Metal 1.0 now costs less, prints sooner and fits more bars, but with a 60 W diode | $26,000 ($22,500–37,500) | 39.7 | 2 / 4 / 0 | 226 days |
-| `U-MLAB-TR` Concept Laser Mlab cusing, 100 W, 90 × 90 × 80 mm (2013, Turkey, €14,500; may be gone; ocean / air). The FusionX dominates it by air | $69,000 / $73,000 | 18.6 / 14.3 | 1 / 2 / 0 | 70 / 40 days |
+| `U-MLAB-TR` Concept Laser Mlab cusing, 100 W, 90 × 90 × 80 mm (2013, Turkey, €14,500; may be gone; ocean / air). The FusionX dominates it both ways; by air it was on the front until the FusionX was added | $69,000 / $73,000 | 18.6 / 14.3 | 1 / 2 / 0 | 70 / 40 days |
 | `N-AO-A30` AO Metal A30-200 (US), 200 W, Ø30 × 60 mm, $59,000 list, 120 V 20 A | $83,500 ($72,500–103,500) | 14.9 | none (small coupons only) | 65 days |
 | `N-RITON-MLAB` Riton MLAB (China), 250 W, Ø100 × 80 mm, $65,000 list from a US dental dealer | $91,500 ($79,500–113,500) | 12.0 | tilted 22° | 44 days |
 | `U-MLAB100R-CZ` Mlab 100R 2021, 800 h, €40,000 fixed (ocean / air) | $101,000 / $105,000 | 17.6 / 13.4 | 1 / 2 / 0 | 70 / 40 days |
