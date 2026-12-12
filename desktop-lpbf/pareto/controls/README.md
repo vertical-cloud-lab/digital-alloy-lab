@@ -2,12 +2,12 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 92 rows. The 61 that change something the safety run's gate (`gate.py` 1.11) models were checked with it
-(57 calls). Two more, the plug lockouts and the 12 AWG cord, are marked as passing without a call, because they are
+There are 93 rows. The 62 that change something the safety run's gate (`gate.py` 1.11) models were checked with it
+(59 calls). Two more, the plug lockouts and the 12 AWG cord, are marked as passing without a call, because they are
 what the gate's baseline already assumes; the other 29 change nothing it models. Nine are marked as failing: eight
 fail the gate (four on purpose, kept so the reason is on record, and four as findings), and the LG5924 passes it on
 its maker's rating but fails this run's interlock check (item 6). Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 132 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 134 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -62,7 +62,9 @@ gives is labeled an estimate.
    Switching every supply on at once draws about 170 A of cold-start inrush as drawn, or 210 A with the right-sized
    set, which has one supply more (data sheets). Switch Q1-Q4 on in turn, which also
    protects the panel's 20 A breaker. A D-curve Q1 ([`EL-Q1-DCURVE`](options.csv), $145.17) protects only the
-   cabinet's own breaker.
+   cabinet's own breaker. If the process run's air-cooled intelliSCAN III 20 (its LO-HEAD-08) replaces the
+   hurrySCAN 25, one 48 V HRP-300-48 takes the place of the head's two 15 V supplies: the cabinet is then 13.0 A
+   right-sized, or 12.7 A with the DIN-rail set, and both still pass ([`EL-PSU-HEAD-48V`](options.csv)).
 3. **Heater supply by plate** ([`power-budget.md`](out/power-budget.md), Mean Well data sheets):
 
    | Plate | Heaters | LRS-350-24 ($34.81) | HRP-600-24 ($153.19) | SDR-480-24 ($151.10) | RSP-1000-24 ($298.21) |
@@ -360,6 +362,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   maker doesn't rate its interlock.
 - **The laser runs near its limit.** The process run's fastest AlSi10Mg set needs 297 W, 99 % of the
   YLR-300-AC (item 7). The laser's own circuit (13.3 A with the PC and monitor) doesn't change with the set.
+- **The process run's air-cooled head** (LO-HEAD-08, intelliSCAN III 20) needs a 30 or 48 V supply in place of
+  ±15 V. One HRP-300-48 does it, and the circuits don't change ([`EL-PSU-HEAD-48V`](options.csv): cabinet 13.0 A
+  right-sized). Its card build has to match the card (XY2-100 Enhanced for the RTC4, per the process run).
 - **The chamber run's glovebox** (CH-12) adds three tongue switches to the series chain: the viewing window's steel
   cover and the two glove-port caps. Checked with ten devices (20 contacts;
   [`interlock_run.py`](interlock_run.py) → [`interlock-bought.txt`](out/interlock-bought.txt)): the G9SE-201 and the
@@ -510,7 +515,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 | File | What |
 |---|---|
-| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 92 rows; `out/gate-results.json` has each gate call |
+| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 93 rows; `out/gate-results.json` has each gate call |
 | [`power_budget.py`](power_budget.py) → [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
 | [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |

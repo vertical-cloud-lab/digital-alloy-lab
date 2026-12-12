@@ -1647,6 +1647,100 @@
    }
   },
   {
+   "option_id": "EL-PSU-HEAD-48V",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.5
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        13.0
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-PSU-HEAD-48V (with EL-PSU-RIGHT-DIN)",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.5
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        12.7
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
    "option_id": "EL-TEST-RECORD",
    "changes": {
     "electrical": {

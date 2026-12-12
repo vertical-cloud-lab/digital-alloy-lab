@@ -499,6 +499,48 @@ def build(G, gate_src, pb, reads):
                "on rail A need the same cuts (out/cabinet-fit.md). Its front stands 141 mm off the panel, inside the "
                "187 mm to the door."))
 
+    # ---------------- the process run's air-cooled head (LO-HEAD-08, intelliSCAN III 20): one 48 V supply ----------------
+    # SCANLAB's intelliSCAN III 20 takes 30 or 48 V at up to 6 A instead of the hurrySCAN 25's +-15 V (process run,
+    # claude/pareto-process-20261212 README, LO-HEAD-08). One HRP-300-48 (7 A) replaces the head's two 15 V supplies.
+    rh, rp = reads["meanwell_hrp300_spec"], reads["hrp30048_search"]
+    HRP300_IN_A, HRP300_INRUSH_A = 3.5, 35.0      # Mean Well HRP-300 data sheet: 3.5 A/115 VAC; 35 A cold start
+    head_right = round(cab_right_sdr - 2 * 1.7 + HRP300_IN_A, 1)   # EL-PSU-RIGHT less its 2 x HRP-150-15
+    head_din = round(din_cab - 2 * 3.0 + HRP300_IN_A, 1)           # EL-PSU-RIGHT-DIN less its 2 x HDR-150-15
+    ok_h, note_h = gate_eval(G, "EL-PSU-HEAD-48V", {"electrical": {"circuits": [
+        circ("1PA-12", [8.8, PC_A, MONITOR_A], assigned=MX120, pending=True),
+        circ("new 120 V 20 A (cabinet)", [head_right], new=True)]}}, areas=("electrical",))
+    ok_hd, note_hd = gate_eval(G, "EL-PSU-HEAD-48V (with EL-PSU-RIGHT-DIN)", {"electrical": {"circuits": [
+        circ("1PA-12", [8.8, PC_A, MONITOR_A], assigned=MX120, pending=True),
+        circ("new 120 V 20 A (cabinet)", [head_din], new=True)]}}, areas=("electrical",))
+    assert ok_h == ok_hd == "yes"
+    h300 = float(rp["price_usd"])
+    add(option_id="EL-PSU-HEAD-48V", area="electrical",
+        description="Only if the process run's air-cooled intelliSCAN III 20 (LO-HEAD-08) replaces the hurrySCAN 25: "
+                    "one Mean Well HRP-300-48 (48 V, 7 A, PFC) for the head in place of its two 15 V supplies",
+        vendor="Mean Well (distributors)", part_numbers="HRP-300-48", qty=1, cost_low_usd=79.80,
+        cost_exp_usd=h300, cost_high_usd=120.00, lead_days_low=3, lead_days_exp=7, lead_days_high=14,
+        byu_hours=0.5, safety_pass=ok_h,
+        safety_notes=note_h + f" (cabinet {head_right} A by nameplate with EL-PSU-RIGHT, or {head_din} A with "
+                              f"EL-PSU-RIGHT-DIN, also checked: {'pass' if ok_hd == 'yes' else 'fail'}; laser, PC and "
+                              f"monitor {laser_pc:.1f} A on 1PA-12)",
+        function_metrics=metrics(circuits_needed=0,
+                                 peak_current=f"{head_right} A cabinet nameplate with EL-PSU-RIGHT (was "
+                                              f"{round(cab_right_sdr, 1)} A); {head_din} A with EL-PSU-RIGHT-DIN (was "
+                                              f"{din_cab} A)",
+                                 inrush=f"one {HRP300_INRUSH_A:.0f} A cold start in place of two "
+                                        "(Mean Well data sheets)",
+                                 head_supply="30 or 48 V, up to 6 A (SCANLAB, through the process run); the "
+                                             "HRP-300-48 gives 7 A at 48 V",
+                                 integration_hours="0.5 h (estimate: one supply in place of two, and the head's "
+                                                   "power cable)"),
+        status="datasheet", source_url=rh["url"], read_utc=rh["read_utc"],
+        notes=(f"Input current from Mean Well's HRP-300 data sheet (opened). Prices from search results, not opened "
+               f"(estimates): Mouser ${h300:.2f} (18 in stock), Jameco $79.80, Avnet $82.80; Digi-Key US no longer "
+               f"carries it. It saves the two HRP-150-15 (${2 * rs['h15'][1]:.2f} at Mouser) or HDR-150-15 it "
+               "replaces. Enclosed, so it is screwed to the back panel like EL-PSU-RIGHT's HRP-150s (footprint not "
+               "checked). The head's card build must match the card (the process run: XY2-100 Enhanced for the "
+               "RTC4, SL2-100 for an RTC5); check it before buying. The circuits don't change."))
+
     # ---------------- cords, plugs, lockout, disconnect, inrush ----------------
     r = reads["masterlock487"]
     add(option_id="EL-LOCKOUT", area="electrical",
