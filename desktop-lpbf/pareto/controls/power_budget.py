@@ -77,7 +77,9 @@ NAMEPLATE_B = [
     ("Photodiode, AE decoupler and other adapters", 0.2, "power-budget.csv: LDS12B ~6 W, DCPL2 70 mA at 28 V"),
 ]
 PC_A = 3.0          # the PC's label (NAMEPLATE_B's first row); the load model in electrical.json counts it too
-MONITOR_A = 1.0     # estimate: a 24 in. monitor's label current at 120 V; in neither list nor electrical.json
+MONITOR_A = 1.5     # a common 24 in. monitor's rated input: Dell's P2225H/P2425H/P2725H user guide, 100-240 VAC,
+#                     1.5 A typical (reads.csv dell_p2425h_ug); the lab's own monitor's label governs. In neither list
+#                     above nor electrical.json
 # The same machine with every supply right-sized and power-factor corrected: what a strict nameplate sum can reach
 NAMEPLATE_B_RIGHT = [
     ("PC (Dell Pro Tower QCT1250, 180 W supply)", 3.0, "as above"),
@@ -354,7 +356,7 @@ NEC = [
      "rated input current, not a measured one: 409.20 sizes a control panel's supply from the sum of its loads' "
      "full-load ratings, and NFPA 79 marks a power supply by its input-current rating (Edison check, "
      "edison/wiring-hours-and-fla/). So the cabinet counts 20.1 A as drawn and 12.9 A right-sized, and the PC and "
-     "monitor add about 4.0 A wherever they plug in."),
+     "monitor add about 4.5 A wherever they plug in."),
     ("Equipment fastened in place", "NEC 210.23(B)(2)", "If the laser or the cabinet is fastened in place (bolted to a "
      "bench or rack) on a circuit that also feeds cord-and-plug equipment, it may take only 50 % of the circuit (10 A on "
      "20 A). The laser's 8.8 A passes; its label current isn't published. Keep both cord-and-plug and not fastened, or "
@@ -439,7 +441,8 @@ def report(r):
           "HRP-600-24's rated 7.6 A) is a rated input. The other rows are peak loads at the supply (the PC and monitor "
           "400 W, the scan head 200 W, 24 V control 140 W, the stages 70 W, the Pi 27 W, the adapters 15 W). It "
           "passes the 16 A limit like the right-sized cabinet does, but the cabinet as drawn does not.", "",
-          f"The table gives the cabinet alone. The PC ({PC_A} A label) and its monitor (about {MONITOR_A} A, estimate) "
+          f"The table gives the cabinet alone. The PC ({PC_A} A label) and its monitor ({MONITOR_A} A, Dell's rating for a "
+          "common 24 in. monitor) "
           f"add {PC_A + MONITOR_A} A wherever they plug in, which no cabinet here can take beside it on 16 A, so they go "
           "on the laser's circuit or the counter circuit 1PA-20. The load columns are `electrical.json`'s model less "
           "the PC's 3.0 A. The 20 A columns test the 16 A continuous limit; the by-load one also keeps the warm-up "

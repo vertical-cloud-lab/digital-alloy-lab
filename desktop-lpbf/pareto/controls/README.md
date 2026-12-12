@@ -5,7 +5,7 @@ are in [`options.csv`](options.csv): `area = electrical` for circuits and suppli
 There are 89 rows. The 58 that change something the safety run's gate (`gate.py` 1.7) models were checked with it
 (54 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
 and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 121 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 122 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -16,7 +16,7 @@ gives is labeled an estimate.
 
    | Plan | Laser (+ PC and monitor) | Cabinet | New circuits | Facilities work | Lead (days) |
    |---|---|---|---:|---|---|
-   | [`EL-CIRC-BORROW`](options.csv) | 1PA-12, 12.8 A | 1PA-10 or 1PA-14, 12.9 A, until its instrument arrives | 0 | confirm both circuits are free | 4 / 7 / 14 |
+   | [`EL-CIRC-BORROW`](options.csv) | 1PA-12, 13.3 A | 1PA-10 or 1PA-14, 12.9 A, until its instrument arrives | 0 | confirm both circuits are free | 4 / 7 / 14 |
    | [`EL-CIRC-C`](options.csv) | laser on 1PA-3,5 at 208 V (5.1 A), with its Type F receptacle changed to a 6-20R; PC on 1PA-20 | 1PA-12 | 0 | receptacle change; breaker and voltage confirmed | 7 / 14 / 28 |
    | [`EL-CIRC-A-PC`](options.csv) | 1PA-12 | new 1-pole 20 A circuit | 1 | new branch circuit (an R4939 revision) | 14 / 28 / 56 |
    | [`EL-CIRC-D`](options.csv) | new circuit | new circuit | 2 | two new branch circuits | 14 / 28 / 56 |
@@ -26,18 +26,18 @@ gives is labeled an estimate.
    coming, 1PA-12 probably gets rebuilt for it anyway. Lead days come from the gate's
    CIRCUIT_CONFIRM and CIRCUIT_NEW weeks; the receptacle change is an estimate. **Read the laser's label first.**
    IPG publishes no input current for the YLR-300-AC: 8.8 A is its 1,000 W AC input (GoPhotonics) at power factor
-   0.95. If the label shows more than 12.0 A, the PC and monitor can't share its circuit. They go on the counter
+   0.95. If the label shows more than 11.5 A, the PC and monitor can't share its circuit. They go on the counter
    circuit 1PA-20; a PC alone leaks less than a GFCI's 5 mA trip. A lab or retail PC in place of the Dell (3 A) must
-   show at most 6.2 A beside the laser and monitor. Beside the right-sized cabinet the limit would be 2.1 A, which no
-   tower meets, so the PC and monitor never join the cabinet ([`EL-CIRC-C-PCWITHCABINET`](options.csv): 16.9 A). Everything on one circuit fails
+   show at most 5.7 A beside the laser and monitor. Beside the right-sized cabinet the limit would be 1.6 A, which no
+   tower meets, so the PC and monitor never join the cabinet ([`EL-CIRC-C-PCWITHCABINET`](options.csv): 17.4 A). Everything on one circuit fails
    ([`EL-CIRC-ONE`](options.csv)). If the chamber is the FT-1V vacuum cube, its pump-purge pump (McMaster
    4396K21, 7 A) fits neither circuit, so it goes on the counter circuit 1PA-20
-   ([`EL-PUMP-FT1V`](options.csv): 11 A there with the PC and monitor of plan C). Facilities decides; the asks are under
+   ([`EL-PUMP-FT1V`](options.csv): 11.5 A there with the PC and monitor of plan C). Facilities decides; the asks are under
    [Day 0](#day-0-what-to-ask-and-order).
 2. **Buy right-sized supplies.** By strict nameplate sum, the cabinet as drawn is 20.1 A, over the 16 A that one
-   cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). The PC and monitor add 4.0 A wherever they plug
+   cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). The PC and monitor add 4.5 A wherever they plug
    in. By load the cabinet is 11.0 A at warm-up and 8.0 A held (14.0 and 11.0 A with the PC).
-   Power-factor-corrected supplies sized to the load bring the cabinet's nameplate sum to **12.9 A** (16.9 A with
+   Power-factor-corrected supplies sized to the load bring the cabinet's nameplate sum to **12.9 A** (17.4 A with
    the PC and monitor beside it, which fails, so they stay on the laser's circuit), for $390.64 at today's prices
    ([`EL-PSU-RIGHT`](options.csv)): SDR-480-24 for the heaters, 2 × HRP-150-15,
    SDR-120-24 and HRP-150-48. The HRP-150s are enclosed supplies, not DIN-rail units, so they are screwed to the back
@@ -54,7 +54,7 @@ gives is labeled an estimate.
    circuit B is used by the 120 V laser study, the gate's baseline and the optimizer. It is not a nameplate sum: only
    its heater row (the HRP-600-24's 7.6 A) is a rated input. The other rows are peak loads: 400 W for the PC and
    monitor, 200 W for the scan head, 140 W for 24 V control, 70 W for the stages. Counted by nameplate, the same loads
-   are 24.1 A as drawn and 16.9 A right-sized: both fail. So circuit B passes only as the right-sized cabinet alone
+   are 24.6 A as drawn and 17.4 A right-sized: both fail. So circuit B passes only as the right-sized cabinet alone
    (12.9 A), with the PC and monitor on the laser's circuit. The cabinet's mains cord must be 12 AWG with a 5-20P, not the 14 AWG drawn in C6 ([`EL-CORD-12AWG`](options.csv)).
    Switching every supply on at once draws about 170 A of cold-start inrush as drawn, or 210 A with the right-sized
    set, which has one supply more (data sheets). Switch Q1-Q4 on in turn, which also
@@ -227,7 +227,7 @@ Ask Facilities (one request, by Dec 14):
    circuit comes first.
 5. Do they want the cabinet built and labeled to UL 508A, or a field evaluation (NFPA 791) of the machine? The safety
    run's gate has the field evaluation as a need before powder.
-6. Only if the FT-1V vacuum cube is chosen: may its 7 A pump use the counter circuit 1PA-20, with up to 11 A there in
+6. Only if the FT-1V vacuum cube is chosen: may its 7 A pump use the counter circuit 1PA-20, with up to 11.5 A there in
    all?
 
 Order from stock on day 0:
@@ -281,19 +281,19 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **Laser integration hours** are in the `CTL-SW-*` rows (14.8 h for the YLR-AC series).
 - **Totals per bundle** (cost low / expected / high, the same without the safety run's overlapping parts, BYU hours)
   are in [`controls-schedule.md`](out/controls-schedule.md) and `controls-schedule.json` (`bundle_cost`).
-- **Circuit B's current.** Use 12.9 A: the right-sized cabinet alone, with the PC and monitor (4.0 A) on the
+- **Circuit B's current.** Use 12.9 A: the right-sized cabinet alone, with the PC and monitor (4.5 A) on the
   laser's circuit ([`EL-PSU-RIGHT`](options.csv)), or 15.2 A for the all-DIN-rail set
-  ([`EL-PSU-RIGHT-DIN`](options.csv)). With the PC and monitor beside it, the right-sized cabinet is 16.9 A, which
+  ([`EL-PSU-RIGHT-DIN`](options.csv)). With the PC and monitor beside it, the right-sized cabinet is 17.4 A, which
   fails. The optimizer adds EL-PSU-RIGHT's cost and now 2 h of BYU work to each design. The 15.2 A in the gate's
   baseline and the optimizer's `gatelink.py` is mostly peak load, not rated input (item 2). It passes ELE-01, and
   so does 12.9 A, so no front point changes as long as the PC and monitor sit with the laser. The same loads by
-  nameplate (24.1 A as drawn, 16.9 A right-sized) fail it. The 120 V study's "30 A shared with B: just fits (24.0 of
-  24 A)" is 8.8 + 16.9 = 25.7 A by nameplate, which is over. On a 35 A circuit it still fits (25.7 of 28 A).
+  nameplate (24.6 A as drawn, 17.4 A right-sized) fail it. The 120 V study's "30 A shared with B: just fits (24.0 of
+  24 A)" is 8.8 + 17.4 = 26.2 A by nameplate, which is over. On a 35 A circuit it still fits (26.2 of 28 A).
 - **The commercial run's comparison.** It costs each bought machine's electrical work "beyond the existing 120 V
   circuit FT-1 assumes". FT-1 needs two 20 A circuits (item 1), so its own electrical row belongs in the comparison
   too: $0 with borrowed circuits or plan C's receptacle change, or a new circuit ([`EL-CIRC-*`](options.csv)).
 - **The laser runs near its limit.** The process run's fastest AlSi10Mg set needs 297 W, 99 % of the
-  YLR-300-AC (item 7). The laser's own circuit (12.8 A with the PC and monitor) doesn't change with the set.
+  YLR-300-AC (item 7). The laser's own circuit (13.3 A with the PC and monitor) doesn't change with the set.
 - **The chamber run's glovebox** (CH-12) adds three tongue switches to the series chain: the viewing window's steel
   cover and the two glove-port caps. Checked with ten devices (20 contacts;
   [`interlock_run.py`](interlock_run.py) → [`interlock-bought.txt`](out/interlock-bought.txt)): the G9SE-201 and the
@@ -323,7 +323,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   for every supply's efficiency, power factor, input current and inrush; IPG's and other makers' data sheets for the
   lasers (via `sourcing/2026-12-11-120v-lasers.md`); CB 154's circuits from R4939 sheet E1.0
   ([`cb154-facility.md`](../../fast-track/day0/cb154-facility.md)). The PC's 3.0 A is the Dell's rated input
-  (owner's manual). The monitor's 1.0 A is an estimate. The YLR-300-AC's 8.8 A is GoPhotonics' 1,000 W input at
+  (owner's manual). The monitor's 1.5 A is Dell's rating for a common 24 in. monitor (the
+  P2425H family's user guide, [`reads.csv`](reads.csv) `dell_p2425h_ug`); the lab's own monitor's label governs. The YLR-300-AC's 8.8 A is GoPhotonics' 1,000 W input at
   power factor 0.95, because IPG publishes no input current.
 - **Safety gate.** Each row that changes something the gate models is merged onto `gate.baseline()` with
   `gate.with_changes()` and checked with `gate.check()`. The gate is the safety run's

@@ -150,7 +150,7 @@ def build(G, gate_src, pb, reads):
     mb = pb["machine_base"]
     m_t3 = [m for m in pb["machine"] if m["bed"] == "t3" and m["supply"] == "HRP-600-24"][0]
     PC_A = 3.0
-    MONITOR_A = 1.0            # estimate: a 24 in. monitor's label current at 120 V
+    MONITOR_A = power_budget.MONITOR_A   # 1.5 A: a common 24 in. monitor's rated input (reads.csv dell_p2425h_ug)
     np_right = {m["bed"] + "|" + m["supply"]: m["nameplate_right_sized_A"] for m in pb["machine"]}
     np_drawn = {m["bed"] + "|" + m["supply"]: m["nameplate_A"] for m in pb["machine"]}
     cab_right_sdr = np_right["t3|SDR-480-24"] - PC_A           # cabinet without the PC, right-sized supplies
@@ -171,12 +171,14 @@ def build(G, gate_src, pb, reads):
          [circ("1PA-12", [8.8, PC_A, MONITOR_A], assigned=MX120, pending=True),
           circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1)], new=True)],
          2, 1, "the MX120 not coming (Facilities confirms 1PA-12 is free)",
-         {"laser_circuit_A": f"{laser_pc:.1f} A (8.8 laser + 3.0 PC + 1.0 monitor, estimate for the monitor)",
+         {"laser_circuit_A": f"{laser_pc:.1f} A (8.8 laser + {PC_A} PC + {MONITOR_A} monitor, Dell's rating for a "
+                             "common 24 in. monitor)",
           "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A", "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PC_A:.1f} A",
           "cabinet_held_by_load_A": f"{m_t3['held_A'] - PC_A:.1f} A"}),
         ("EL-CIRC-A", "YLR-300-AC alone on 1PA-12 (existing 5-20R); PC and monitor on the counter circuit 1PA-20 "
-         "(the fallback if the laser's label shows over 12.0 A); the cabinet on one new 120 V 20 A circuit, with "
-         "right-sized PFC supplies. The PC and monitor can't join the cabinet: 16.9 A (EL-CIRC-C-PCWITHCABINET)",
+         f"(the fallback if the laser's label shows over {16 - PC_A - MONITOR_A:.1f} A); the cabinet on one new 120 V "
+         "20 A circuit, with right-sized PFC supplies. The PC and monitor can't join the cabinet: "
+         f"{cab_right_sdr + PC_A + MONITOR_A:.1f} A (EL-CIRC-C-PCWITHCABINET)",
          [circ("1PA-12", [8.8], assigned=MX120, pending=True),
           circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1)], new=True),
           circ("1PA-20 (GFCI counter, general use)", [PC_A + MONITOR_A], assigned="counter receptacles",
@@ -1152,18 +1154,20 @@ def build(G, gate_src, pb, reads):
 
     # ---------------- the laser's label: IPG publishes no input current for the YLR-300-AC ----------------
     # 8.8 A is 1,000 W of AC input (GoPhotonics) at a power factor of 0.95. If its label (the nameplate a strict reading
-    # uses) shows more than 16 - 3.0 (the Dell's 3 A) - 1.0 (monitor, estimate) = 12.0 A, the PC and monitor leave the
+    # uses) shows more than 16 - 3.0 (the Dell's 3 A) - 1.5 (a common 24 in. monitor) = 11.5 A, the PC and monitor leave the
     # laser's circuit.
     label_note = ("The laser's 8.8 A is its 1,000 W AC input (GoPhotonics) at power factor 0.95: IPG's data sheet gives "
-                  "no input current. If the unit's label shows more than 12.0 A, put the PC and monitor on the counter "
+                  f"no input current. If the unit's label shows more than {16 - PC_A - MONITOR_A:.1f} A, put the PC and "
+                  "monitor on the counter "
                   "circuit 1PA-20 (a PC alone leaks under GFCI's 5 mA trip) and leave the laser alone on its circuit. "
-                  "A lab or retail PC in place of the Dell (3 A) must show at most 6.2 A at 115 V here "
-                  "(16 - 8.8 - 1.0). Beside the right-sized cabinet it would have to show at most 2.1 A (16 - 12.9 - 1.0), which "
+                  f"A lab or retail PC in place of the Dell (3 A) must show at most {16 - 8.8 - MONITOR_A:.1f} A at 115 V "
+                  f"here (16 - 8.8 - {MONITOR_A}). Beside the right-sized cabinet it would have to show at most "
+                  f"{16 - cab_right_sdr - MONITOR_A:.1f} A (16 - {cab_right_sdr:.1f} - {MONITOR_A}), which "
                   "no tower does: EL-CIRC-C-PCWITHCABINET.")
     for r in rows:
         if r["option_id"] in ("EL-CIRC-A-PC", "EL-CIRC-B", "EL-CIRC-BORROW", "EL-CIRC-D"):
             fm = json.loads(r["function_metrics"] or "{}")
-            fm["laser_label_limit_A"] = "12.0 A with the PC and monitor on the same circuit"
+            fm["laser_label_limit_A"] = f"{16 - PC_A - MONITOR_A:.1f} A with the PC and monitor on the same circuit"
             r["function_metrics"] = metrics(**fm)
             r["notes"] = (r["notes"] + " " if r["notes"] else "") + label_note
 
