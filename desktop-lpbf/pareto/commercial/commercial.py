@@ -40,7 +40,7 @@ HOLIDAYS = {dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 31),
 # Lab-side safety items that the safety gate's bought_machine() template assumes the lab supplies (its baseline():
 # a room O2 monitor with a horn/strobe at the entry and a relay that closes the supply, one cylinder on a strapped
 # stand, a Class D extinguisher, OD 7 eyewear for service, Class 4 signs). Priced as the safety run's options.csv
-# (claude/pareto-safety-20261212 at f46957f, unchanged at e595a77, d415fcb, a9b124f, 89f30fa, 893b567 and f95ce76; tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
+# (claude/pareto-safety-20261212 at f46957f, unchanged at e595a77, d415fcb, a9b124f, 89f30fa, 893b567, f95ce76 and 0bae5d8; tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
 # SAF-AR-STAND, SAF-EYEWEAR, SAF-SIGNS. Already taxed, so outside the tax line below.
 LAB_SAFETY = (988.78 + 594.74 + 215.92 + 600.89 + 467.34 + 90.79,
               1018.78 + 594.74 + 219.92 + 640.89 + 467.34 + 92.79,
@@ -115,7 +115,7 @@ ELECTRICAL = {   # cost (low, exp, high), days from the order (low, exp, high), 
 # IFC 2024 §319.3.2 field evaluation (no compact machine has a UL 2011 listing) and the building-exhaust run:
 # safety/options.csv SAF-FIELD-EVAL and SAF-EXHAUST-RUN (estimates). Both apply to FT-1 too and stay outside the
 # total, as fast-track/lean/ leaves them out; their weeks come from the gate (approval_weeks).
-FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 84))   # SAF-FIELD-EVAL at e595a77, 97445c1, d415fcb, a9b124f, 89f30fa, 893b567 and f95ce76 (widened by the
+FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 84))   # SAF-FIELD-EVAL at e595a77, 97445c1, d415fcb, a9b124f, 89f30fa, 893b567, f95ce76 and 0bae5d8 (widened by the
 # safety run's Edison query). The days are used only if the gate can't be read; the gate's own schedule has the field evaluation.
 EXHAUST_RUN = (300, 800, 2000)
 APPROVALS_DAYS = (7, 21, 42)    # lean basis only: LSO, permit and SOPs in parallel, no field evaluation (estimate)
@@ -246,7 +246,7 @@ def own_screen(r):
 
 
 SAFETY_BRANCH = "claude/pareto-safety-20261212"
-SAFETY_PIN = "f95ce761ec18739a41526275fdf485a8646866f3"   # gate 1.12 (its last gate.py change; the branch head at 11:17)
+SAFETY_PIN = "0bae5d8c49e7d37ec11c0f72859dd1b698474514"   # gate 1.14 (its last gate.py change; 11:40)
 
 
 def load_gate():
@@ -666,16 +666,16 @@ def r500(x):
     return f"${int(round(x / 500.0) * 500):,}"
 
 
-# FT-1 reference points, from the optimizer's run at a7e5372 (claude/pareto-optimizer-20261212, run 2026-12-12 11:03
-# UTC with gate 1.11 inside its schedule and the T3 gas BO's best case on its fine mesh; front/pareto.csv.gz, read with
-# git show). Its 09:49 run (d3ec915, gate 1.9) gave the same prices and weeks for both; its 09:19 run (6069ad8) the
-# same weeks, and FT-1T3 at $55,742 / 72,782 / 104,349. At a7e5372 the optimizer's own bar pick is FT-1T3's twin with
-# the g4b frame ($56,139 / 73,484 / 105,356, the same weeks, function 0.94 against 0.90); FT1_T3 keeps the g3, its
-# pick at d3ec915. The optimizer evaluates every design
+# FT-1 reference points, from the optimizer's run at a76ab84 (claude/pareto-optimizer-20261212, run 2026-12-12 11:32
+# UTC with gate 1.13 inside its schedule and the T3 gas BO's best case on its fine mesh; front/pareto.csv.gz, read with
+# git show). Its 11:03 (a7e5372) and 09:49 (d3ec915, gate 1.9) runs gave the same prices and weeks for both; its 09:19
+# run (6069ad8) the same weeks, and FT-1T3 at $55,742 / 72,782 / 104,349. Since a7e5372 its own bar pick is FT-1T3's
+# twin with the g4b frame ($56,139 / 73,484 / 105,356, the same weeks, function 0.94 against 0.90); FT1_T3 keeps the
+# g3, its pick at d3ec915. The optimizer evaluates every design
 # with the field evaluation after assembly ("feafter", this folder's basis) and booked ahead ("fepre"), counting weeks
 # from the same Dec 14 order with BYU's holidays left out. Both designs use FT-1's used 400 W laser (parts.csv L1) and
 # circuit plan C (1PA-3,5 and 1PA-12).
-OPT_SRC = "claude/pareto-optimizer-20261212 at a7e5372, front/pareto.csv.gz"
+OPT_SRC = "claude/pareto-optimizer-20261212 at a76ab84, front/pareto.csv.gz"
 FT1_KNEE = {"id": "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-feafter-c2", "what": "the optimizer's knee "
             "(Ø40 bed, first coupons; no E8 bars)", "usd": (49409, 64582, 94283), "weeks": (5.10, 8.22, 19.10),
             "weeks_prebooked": (3.60, 5.72, 13.84), "src": OPT_SRC}
@@ -847,7 +847,7 @@ def write_used(rows, by):
 
 
 def ft1_reference():
-    """The optimizer's knee on this folder's basis (field evaluation after assembly), from a7e5372's own evaluation."""
+    """The optimizer's knee on this folder's basis (field evaluation after assembly), from a76ab84's own evaluation."""
     return {"usd": FT1_KNEE["usd"], "weeks": FT1_KNEE["weeks"], "id": FT1_KNEE["id"], "src": FT1_KNEE["src"]}
 
 
