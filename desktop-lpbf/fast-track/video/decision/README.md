@@ -22,6 +22,18 @@ them in ways that matter (configuration F's dates, and what a 120 V laser needs 
 - [11:09](https://youtu.be/kzvd8kmrozY?t=669) What is still open, and the risks
 - [11:49](https://youtu.be/kzvd8kmrozY?t=709) Six configurations and the recommendation
 
+## Version 3 (in progress, 2026-12-12)
+
+Asked for on [PR 378](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/378#issuecomment-7648515558):
+version 2's simulation chapter showed its charts with no tool, settings or references. Version 3 gives every chart
+and simulation result in the video its tool and setup on screen (software and version, the model, mesh and its
+check, loads and boundary conditions, materials and their sources, key settings), a reading guide (axes, units,
+colors, the threshold it is judged against), a reference tag, and an "estimate" label on whatever the simulations
+don't cover or rests on an assumed value. It also brings the content up to date: the plan is now FT-1 on 120 V with
+IPG's 300 W YLR-300-AC ([`../../sourcing/2026-12-11-120v-lasers.md`](../../sourcing/2026-12-11-120v-lasers.md)), and
+each configuration is named with its machine as well as its letter. This section is replaced by the finished
+version's notes when it is uploaded.
+
 ## The six configurations, as the video shows them
 
 A is the plan as written. B changes its parts route, C, D and E change B's laser, and F changes A's machine, so a
