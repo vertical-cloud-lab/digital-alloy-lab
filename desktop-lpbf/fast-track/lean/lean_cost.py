@@ -1057,8 +1057,10 @@ def run_variant(bought, M, v, key):
         if M["fresh"] and not v["v1nozzle_flat"]:
             osh = M["fresh"][2][0]
             made = [osh + scs + noz] * 3
+            v["osh_used"] = [osh] * 3
         else:
             made = [osh + scs + noz, osh * 1.05 + scs + noz, osh * 1.10 + scs + noz]
+            v["osh_used"] = [osh, osh * 1.05, osh * 1.10]
         v["shop"] = tri(v["hours"][0] * SHOP_RATE, v["hours"][2] * SHOP_RATE)   # expected: the middle, as elsewhere
     ap = argon_powder()
     lines_, total = costs(bought, v, M, made, v["lab_h"], n_orders, ap, key)
@@ -1103,7 +1105,7 @@ def main():
             one_po[k] = (str(wd_date(f[GOAL][2])), str(wd_date(f[GOAL][3])))
     finally:
         MO.STAGGER.update(real_st)
-    paths = {"1": path(bought, r1), "2": path(bought, r2)}
+    paths = {"1": path(bought, r1, v1, 1), "2": path(bought, r2, v2, 2)}
     # Zaber's order is the largest card order: with tax it leaves ~$100 for shipping. If it goes on a PO instead:
     zab = sum(x["hi"] for x in bought if VENDOR.get(x["id"], x["vendor"]) == "Zaber" or x["vendor"] == "Zaber")
     real_lim = F.PO_LIMIT
@@ -1134,8 +1136,47 @@ def recost(r, d_goods=(0.0, 0.0, 0.0), zero=(), tax=None, cont=None, labor=True)
     return out
 
 
-def path(bought, r):
-    """What would have to give: cuts in turn, the ones that give up least first, with the running all-in total."""
+# Utah Code 59-12-104.1(2)(b) (effective 2026-05-06, read 2026-12-12): a religious or charitable institution's
+# exemption applies at the till to sales of $1,000 or more; below that, the tax is paid and refunded on application to
+# the Tax Commission (4)(a). The cut path's tax step counts the refund; `till` is the same total without it.
+TILL_MIN = 1000.0
+
+
+def small_goods(r, v, key, items, zero):
+    """Taxable goods (low, exp, high) bought in purchases under TILL_MIN, which BYU's exemption doesn't cover at the
+    till: bought orders under it after the cut path's changes so far, the small made-parts orders, and the filament,
+    argon, powder and consumables bought along the way."""
+    new = {it[1]: ((0.0, 0.0) if it[0] == "drop" else it[2]) for it in items}
+    pr = v1_price if key == 1 else (lambda x: (x["lo"], x["hi"]))         # noqa: E731
+    fr = {k: tri(*FREIGHT[k]) for k in FREIGHT}
+    out = [0.0, 0.0, 0.0]
+    for xs in r["boxes"].values():
+        for i in range(3):
+            g = 0.0
+            for x in xs:
+                lo, hi = new.get(x["id"], pr(x))
+                g += (lo, (lo + hi) / 2, hi)[i] - (fr[x["id"]][i] if x["id"] in fr and x["id"] not in new else 0.0)
+            if g < TILL_MIN:
+                out[i] += g
+    made = [l for l in r["lines"] if l[0].startswith("Made parts")][0][1:4]
+    if key == 1:
+        big = [sum(o[k] for o in v["orders"].values() if o["hi"] >= TILL_MIN) for k in ("lo", "hi")]
+        big = [big[0], sum(big) / 2, big[1]]
+    else:
+        big = [o if o >= TILL_MIN else 0.0 for o in v["osh_used"]]
+    for i in range(3):
+        out[i] += made[i] - big[i]
+    for l in r["lines"]:
+        if l[0].startswith(("Filament", "Argon", "AlSi10Mg", "Consumables")) and l[0] not in zero:
+            for i in range(3):
+                out[i] += l[i + 1]
+    return out
+
+
+def path(bought, r, v, key):
+    """What would have to give: cuts in turn, the ones that give up least first, with the running all-in total.
+    From the tax-exempt step on, `till` is the same total if the tax paid on purchases under $1,000 isn't claimed
+    back."""
     by = {x["id"]: x for x in bought}
     P = lambda i: (float(PARTS[i]["unit_low"]), float(PARTS[i]["unit_high"]))            # noqa: E731
 
@@ -1154,7 +1195,7 @@ def path(bought, r):
         ("A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg",
          "nothing, if both exist", [("drop", "C1")], ("AlSi10Mg powder", "Powder's hazmat freight (not taxed)"), None,
          True),
-        ("Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till)",
+        ("Purchases through BYU, tax-exempt (at the till from $1,000, by refund below that)",
          "nothing, if the exemption applies; the request assumes it doesn't", [], (), 0.0, True),
         ("Assembly and commissioning by people not charged to the build",
          "the funder doesn't pay the ~255 h; someone else does", [], (), 0.0, False),
@@ -1169,15 +1210,24 @@ def path(bought, r):
          "returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown", [("swap", "L1", P("L1g"))],
          (), None, True),
     ]
-    out, g, zero, tax, labor = [], [0.0, 0.0, 0.0], (), None, True
+    out, g, zero, tax, labor, done = [], [0.0, 0.0, 0.0], (), None, True, []
     for name, gives, items, z, t, lab in steps:
         dg = d(*items) if items else [0.0, 0.0, 0.0]
         g = [g[j] + dg[j] for j in range(3)]
+        done += items
         zero = tuple(zero) + tuple(z)
         tax = t if t is not None else tax
         labor = labor and lab
         tot = recost(r, g, zero, tax, None, labor)
-        out.append(dict(step=name, gives=gives, total=tot, without_contingency=recost(r, g, zero, tax, 0.0, labor)))
+        noc = recost(r, g, zero, tax, 0.0, labor)
+        if tax == 0.0:
+            sm = small_goods(r, v, key, done, zero)
+            till = [tot[i] + TAX * sm[i] * (1 + CONTINGENCY) for i in range(3)]
+            till_noc = [noc[i] + TAX * sm[i] for i in range(3)]
+        else:
+            till, till_noc = tot, noc
+        out.append(dict(step=name, gives=gives, total=tot, without_contingency=noc, till=till,
+                        till_without_contingency=till_noc))
     return out
 
 
@@ -1508,6 +1558,14 @@ def write(bought, need, f0, M, v1, r1, v2, r2, mixes, key1, other, lev, dump, pa
         for x in paths[k]:
             md.append(f"| {x['step']} | {x['gives']} | {' / '.join(money(t) for t in x['total'])} | "
                       f"{' / '.join(money(t) for t in x['without_contingency'])} |")
+        md += ["", f"From the tax-exempt step on, if the tax paid on purchases under ${TILL_MIN:,.0f} isn't claimed back "
+                   "(Utah Code 59-12-104.1(2)(b): the exemption applies at the till from $1,000, and by a refund from "
+                   "the Tax Commission below that):", "",
+               "| Step | All-in, low / expected / high | Without contingency |", "|---|---|---|"]
+        for x in paths[k]:
+            if x["till"] != x["total"]:
+                md.append(f"| {x['step']} | {' / '.join(money(t) for t in x['till'])} | "
+                          f"{' / '.join(money(t) for t in x['till_without_contingency'])} |")
         md.append("")
     mon_ids = ("MON1", "MON2", "MON4", "MON5", "MON6", "MON8", "MON8b", "C7")
     mon = [sum(num(PARTS[i]["FT1"], 1) * float(PARTS[i][c]) for i in mon_ids) for c in ("unit_low", "unit_high")]

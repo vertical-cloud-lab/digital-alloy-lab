@@ -29,7 +29,7 @@ below are written by the script.
    | The lean FT-1 as costed |  | $48,400 | $56,400 |
    | CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $46,100 | $53,800 |
    | A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $45,300 | $52,700 |
-   | Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till) | nothing, if the exemption applies; the request assumes it doesn't | $42,800 | $49,900 |
+   | Purchases through BYU, tax-exempt (at the till from $1,000, by refund below that) | nothing, if the exemption applies; the request assumes it doesn't | $42,800 | $49,900 |
    | Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~255 h; someone else does | $35,100 | $39,800 |
    | No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $34,100 | $38,500 |
    | The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $33,400 | $37,700 |
@@ -38,6 +38,8 @@ below are written by the script.
    <!-- END cut-path -->
 
    Labor is the step that matters: with the other four changes made and labor still charged, the total is $41,800.
+   The tax step counts the refund Utah pays on purchases under $1,000 ([Purchasing](#purchasing)); without it, the
+   five changes reach $34,800.
 4. **The high end doesn't fit, even with all seven changes ($36,700).** It gets under $35,000 only if the 10 %
    contingency goes too ($33,400), and then the funder carries any overrun. Variant 2's high end stays over even then
    ($35,900), because its shop time runs to 71.5 h.
@@ -149,7 +151,8 @@ The 600 W heater supply, the X-LSM150B and the Ø100 window stay as in B ([below
 ### Piston stage: Thorlabs, with one O-ring
 
 - **Price:** the KMTS50E/M bundle (MTS50/M-Z8 stage, KDC101 controller and KPS101 supply) is **$1,986.20 against
-  $3,025.00 for the X-VSR20A: $1,038.80 less** before tax.
+  $3,025.00 for the X-VSR20A: $1,038.80 less** before tax. Thorlabs showed the bundle "Available Today" at 05:09 UTC
+  on Dec 12.
   - Add a PAA701 extension ($0–75) if the 0.5 m cable is short, and a junction box outside the enclosure for the
     recoater's cordset ($20–50). The net saving is $914–1,019 before tax, or about $1,100 all-in.
   - The Zaber order drops to $3,162 (the X-LSM150B, its supply and the X-USBDC), so it fits on a card, where B's two
@@ -181,7 +184,8 @@ The 600 W heater supply, the X-LSM150B and the Ø100 window stay as in B ([below
   guarantee. It's rank 1 in PR 375's ranking
   ([`../sourcing/2026-12-11-laser-and-used-parts.md`](../sourcing/2026-12-11-laser-and-used-parts.md)). Its eBay
   listing ended Dec 6, but OCO's own store showed the unit in stock on Dec 11, so it's bought there by card.
-  **Phone OCO first.**
+  On Dec 12 (05:09 UTC), Aucto's copy of OCO's listing was still active at $2,099.99 with a checkout button; OCO's
+  own store turned the automated read away. **Phone OCO first.**
 - **The 200 W L1b doesn't pass PR 375's 400–500 W gate, and it isn't cheaper:** $2,450–2,600 with shipping, against
   $2,400–2,700 for L1.
 - **The cheapest unit that passes the gates is rank 6, L1g:** a YLR-500-WC at $1,300 or best offer, plus about $500
@@ -331,8 +335,13 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
   ($20,000 on a department card), so December's orders need two department cards or four individual ones.
 - **The four eBay purchases come to $2,500–3,300 with tax.** Whether a BYU card may pay eBay is `day0/README.md` §4's open
   question.
-- **Sales tax is in, as asked.** If BYU buys and its exemption applies, the total drops by about $2,700. That
-  exemption comes from BYU's tax page as seen through a search index, so it's unconfirmed.
+- **Sales tax is in, as asked.** If BYU buys and its exemption applies, the total drops by about $2,700.
+  - Utah Code [59-12-104.1](https://le.utah.gov/xcode/Title59/Chapter12/C59-12-S104.1_2026050620260506.pdf) (read
+    Dec 12) exempts a 501(c)(3)'s purchases for its regular functions. The exemption applies at the till to purchases
+    of $1,000 or more (on form TC-721RC). On smaller ones the tax is paid, and BYU applies to the Tax Commission for a
+    refund.
+  - The cut path counts that refund. Without it, the tax step saves about $1,800 rather than $2,500, and the five
+    changes reach $34,800 rather than $34,100.
 
 ## Outside the total
 
