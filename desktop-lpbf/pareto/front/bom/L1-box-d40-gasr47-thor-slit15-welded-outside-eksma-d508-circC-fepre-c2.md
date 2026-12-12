@@ -54,7 +54,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | CB 154 cooling work: Facilities' chilled-water tie-in, estimate (*facility work*) | $500 | $1,250 | $2,000 | [desktop-lpbf/fast-track/cooling/README.md](../../../../desktop-lpbf/fast-track/cooling/README.md) §4 ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411)): an allowance |
 | Contingency, 10 % | $5,382 | $7,148 | $10,074 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
-| Assembly and commissioning labor at $30/h | $7,511 | $10,707 | $13,902 | 11.7-22.8 days x 8 h x 2, 16 h hand work, 17-42 h changes, 45 orders, 18 h for the safety and circuit rows |
+| Assembly and commissioning labor at $30/h | $7,511 | $10,707 | $13,902 | 11.7-22.8 days x 8 h x 2, 16 h hand work, 17-42 h changes, 45 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | [desktop-lpbf/pareto/controls/hours.py](../../../../desktop-lpbf/pareto/controls/hours.py) and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
 | **All-in, facility work apart** | **$64,245** | **$82,344** | **$101,550** | |
 | **With facility work** | **$68,205** | **$91,859** | **$129,270** | |
@@ -113,7 +113,7 @@ Before tax and the shipping allowance. A vendor's order whose goods reach $3,201
 ## BYU-side work
 
 - The lab crew's hours in all: 300 / 439 / 602 h at $30/h, of which:
-  - assembly, commissioning, orders and hand work: 250 / 357 / 463 h (11.7-22.8 days x 8 h x 2, 16 h hand work, 17-42 h changes, 45 orders, 18 h for the safety and circuit rows)
+  - assembly, commissioning, orders and hand work: 250 / 357 / 463 h (11.7-22.8 days x 8 h x 2, 16 h hand work, 17-42 h changes, 45 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows)
   - the control cabinet build: 50 / 82 / 139 h (controls run, estimate)
 - BYU shop: 0.0 / 0.0 / 0.0 h at $65/h
 - Made by BYU's own hands, not bought: MK-03s Macor standoffs (4) (lab, hand: diamond saw, drill, lap (H4's Macor rod)); MK-17b FT-0 lead terminal bracket under the gland (bent sheet) (lab H2D, printed on the H2D (PC)); MK-18a Guide-laser target stand (lab H2D, printed on the H2D (PC))

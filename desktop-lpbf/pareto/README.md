@@ -312,7 +312,7 @@ Where the pick's money goes, line by line (from its [BOM](front/bom/L1-box-d40_t
 | Cabinet power supplies, right-sized (EL-PSU-RIGHT), with tax | $500 | $500 | $500 | [desktop-lpbf/pareto/controls/options.csv](../../desktop-lpbf/pareto/controls/options.csv) (merged) EL-PSU-RIGHT |
 | Contingency, 10 % | $5,500 | $7,000 | $8,000 | not on labor; on the facility rows it is listed with them |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | under $250 | $500 | expected value p x loss; the high end has the loss in full |
-| Assembly and commissioning labor at $30/h | $8,000 | $11,500 | $15,500 | 13.0-26.0 days x 8 h x 2, 20 h hand work, 13-34 h changes, 47 orders, 18 h for the safety and circuit rows |
+| Assembly and commissioning labor at $30/h | $8,000 | $11,500 | $15,500 | 13.0-26.0 days x 8 h x 2, 20 h hand work, 13-34 h changes, 47 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,500 | $2,500 | $4,000 | [desktop-lpbf/pareto/controls/hours.py](../../desktop-lpbf/pareto/controls/hours.py) and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
 | **All-in, facility work apart** | **$70,500** | **$89,500** | **$109,500** | |
 | Facility work: CB 154 circuits, estimate | $500 | $500 | $1,000 | plan C: EL-CIRC-C ([desktop-lpbf/pareto/controls/options.csv](../../desktop-lpbf/pareto/controls/options.csv) (merged)) |

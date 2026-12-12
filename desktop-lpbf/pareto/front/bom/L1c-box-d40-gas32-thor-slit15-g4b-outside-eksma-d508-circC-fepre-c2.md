@@ -53,7 +53,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | Cabinet power supplies, right-sized (EL-PSU-RIGHT), with tax | $397 | $420 | $525 | [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (merged) EL-PSU-RIGHT |
 | Contingency, 10 % | $6,181 | $7,755 | $10,487 | not on labor |
 | Used-laser risk allowance: used, shown running on video, no returns stated (p = 0.10), estimate | $0 | $1,425 | $14,250 | expected value p x loss; the high end has the loss in full |
-| Assembly and commissioning labor at $30/h | $7,443 | $10,605 | $13,767 | 11.7-22.8 days x 8 h x 2, 16 h hand work, 15-38 h changes, 44 orders, 18 h for the safety and circuit rows |
+| Assembly and commissioning labor at $30/h | $7,443 | $10,605 | $13,767 | 11.7-22.8 days x 8 h x 2, 16 h hand work, 15-38 h changes, 44 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | [desktop-lpbf/pareto/controls/hours.py](../../../../desktop-lpbf/pareto/controls/hours.py) and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
 | **All-in, facility work apart** | **$73,524** | **$91,657** | **$122,017** | |
 | **With facility work** | **$76,934** | **$99,797** | **$147,537** | |
@@ -111,7 +111,7 @@ Before tax and the shipping allowance. A vendor's order whose goods reach $3,201
 ## BYU-side work
 
 - The lab crew's hours in all: 298 / 436 / 598 h at $30/h, of which:
-  - assembly, commissioning, orders and hand work: 248 / 354 / 459 h (11.7-22.8 days x 8 h x 2, 16 h hand work, 15-38 h changes, 44 orders, 18 h for the safety and circuit rows)
+  - assembly, commissioning, orders and hand work: 248 / 354 / 459 h (11.7-22.8 days x 8 h x 2, 16 h hand work, 15-38 h changes, 44 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows)
   - the control cabinet build: 50 / 82 / 139 h (controls run, estimate)
 - BYU shop: 0.0 / 0.0 / 0.0 h at $65/h
 - Made by BYU's own hands, not bought: MK-03s Macor standoffs (4) (lab, hand: diamond saw, drill, lap (H4's Macor rod)); MK-17b FT-0 lead terminal bracket under the gland (bent sheet) (lab H2D, printed on the H2D (PC)); MK-18a Guide-laser target stand (lab H2D, printed on the H2D (PC))

@@ -505,7 +505,8 @@ def allin(d, L, sched, rkey, made_extra, shop_h, hand_h, changes_h, ap, fac, ext
            asm[1] * HOURS_A_DAY * crew + changes_h[1] + n_orders * per[1] + hand_h + extra_h]
     rows.append((f"Assembly and commissioning labor at ${LABOR_RATE:.0f}/h", *[h * LABOR_RATE for h in hrs], False,
                  f"{asm[0]:.1f}-{asm[1]:.1f} days x {HOURS_A_DAY:g} h x {crew}, {hand_h:.0f} h hand work, "
-                 f"{changes_h[0]:.0f}-{changes_h[1]:.0f} h changes, {n_orders} orders, {extra_h:.0f} h for the "
+                 f"{changes_h[0]:.0f}-{changes_h[1]:.0f} h changes, {n_orders} orders at {per[0]:g}-{per[1]:g} h "
+                 f"(lean_cost.py's allowance), {extra_h:.0f} h for the "
                  f"safety and circuit rows"))
     total = [sum(r[i + 1] for r in rows) for i in range(3)]
     return rows, total, hrs, n_orders
