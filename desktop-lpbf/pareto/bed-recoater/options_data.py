@@ -76,6 +76,25 @@ ROUTES = {
 QUOTE_DAY = "2026-12-11"
 
 
+# Simplified-piece routes from the outsourced-parts run (issue 391, branch claude/pareto-outsourced-parts-20261212,
+# options.csv rows MP-<piece>-S*-xometry-*): Xometry's instant quotes on pieces redrawn so a drill press or a file does
+# what only one mill setup did. The T3's and the Ø25's rods take MK-06a-S2's quote: the vendor delivers the same plain
+# tube, and BYU cuts each rod's own notches.
+ROUTES['MK-03'] += [(521.55, '2026-12-18', "Xometry expedite, simplified MK-03-S: BYU drills the 5 side holes (issue 391's quote, read 2026-12-12)", 0.75), (353.53, '2026-12-23', "Xometry standard, simplified MK-03-S (issue 391's quote, read 2026-12-12)", 0.75)]
+ROUTES['MK-04'] += [(548.26, '2026-12-18', "Xometry expedite, simplified MK-04-S (issue 391's quote, read 2026-12-12)", 0.5), (363.13, '2026-12-23', "Xometry standard, simplified MK-04-S (issue 391's quote, read 2026-12-12)", 0.5)]
+ROUTES['MK-06a'] += [(599.43, '2026-12-18', "Xometry fastest card, MK-06a-S2: the tube cut, faced and polished; BYU cuts the 3 notches and the dimple (issue 391's quote, read 2026-12-12)", 1.5), (374.58, '2026-12-28', "Xometry standard card, MK-06a-S2 (issue 391's quote, read 2026-12-12)", 1.5)]
+ROUTES['MK-06c'] += [(599.43, '2026-12-18', "MK-06a-S2's Xometry fastest card: the same plain 84.6 mm tube; BYU cuts the T3's 5 notches and the dimple (issue 391's quote, read 2026-12-12)", 2.0), (374.58, '2026-12-28', "MK-06a-S2's Xometry standard card, the same plain tube (issue 391's quote, read 2026-12-12)", 2.0)]
+ROUTES['MK-06d'] += [(599.43, '2026-12-18', "MK-06a-S2's Xometry fastest card: the same plain 84.6 mm tube; BYU drills the dimple, no notches (issue 391's quote, read 2026-12-12)", 0.75), (374.58, '2026-12-28', "MK-06a-S2's Xometry standard card, the same plain tube (issue 391's quote, read 2026-12-12)", 0.75)]
+ROUTES['MK-15c'] += [(661.76, '2026-12-18', "Xometry expedite, simplified MK-15c-S: BYU drills the clamp-screw hole and one M3 (issue 391's quote, read 2026-12-12)", 0.58), (404.76, '2026-12-28', "Xometry standard, simplified MK-15c-S (issue 391's quote, read 2026-12-12)", 0.58)]
+ROUTES['MK-24'] += [(688.84, '2026-12-18', "Xometry expedite, simplified MK-24-S (issue 391's quote, read 2026-12-12)", 0.83), (415.45, '2026-12-23', "Xometry standard, simplified MK-24-S (issue 391's quote, read 2026-12-12)", 0.83)]
+ROUTES['MK-25'] += [(750.82, '2026-12-18', "Xometry expedite, simplified MK-25-S: BYU drills and taps the set-screw hole (issue 391's quote, read 2026-12-12)", 0.5), (408.89, '2026-12-23', "Xometry standard, simplified MK-25-S (issue 391's quote, read 2026-12-12)", 0.5)]
+ROUTES['MK-29c'] += [(529.12, '2026-12-18', "Xometry expedite, simplified MK-29c-S (issue 391's quote, read 2026-12-12)", 0.5), (301.85, '2026-12-23', "Xometry standard, simplified MK-29c-S (issue 391's quote, read 2026-12-12)", 0.5)]
+
+
+ROUTE_ARG = {"least": "least", "fast": "fast", "clamp": "fast", "mid": "by:2026-12-28"}
+SUFFIX = {"least": "", "fast": "-FAST", "clamp": "-CLAMP", "mid": "-MID"}
+
+
 def made(pieces, route="least", scale=1.0, drop=()):
     """Sum the quoted made pieces on a route. 'least': find the date the cheapest route of every piece sets (the
     critical path), then take each piece's cheapest route that arrives by then. 'fast': the same with each piece's
@@ -85,6 +104,8 @@ def made(pieces, route="least", scale=1.0, drop=()):
     ps = [p for p in pieces if p not in drop]
     if route == "least":
         due = max(min(ROUTES[p], key=lambda r: (r[0], r[1]))[1] for p in ps)
+    elif route.startswith("by:"):
+        due = max([route[3:]] + [min(ROUTES[p], key=lambda r: (r[1], r[0]))[1] for p in ps])
     else:
         due = max(min(ROUTES[p], key=lambda r: (r[1], r[0]))[1] for p in ps)
     tot, hours, notes = 0.0, 0.0, []
@@ -129,17 +150,17 @@ def components(R, xq, osh, PLATES):
     seal_rope = taxed(1.0, 1, (60.0, 140.0))       # O-rings, fibreglass rope, Macor rod: parts.csv H4/H4b (estimate)
     for pid, p in PLATES.items():
         scale = _scale(pid)
-        for route in ("least", "fast", "clamp"):
+        for route in ("least", "mid", "fast", "clamp"):
             pcs = _pieces(pid) if route != "clamp" else [x for x in _pieces(pid) if x != "MK-15c"] + ["CLAMP"]
-            cost, lead, lab_h, nt = made(pcs, "fast" if route == "clamp" else route, scale)
+            cost, lead, lab_h, nt = made(pcs, ROUTE_ARG[route], scale)
             cost = add(cost, seal_rope)
             st = "quote" if scale == 1.0 and route != "clamp" else "estimate"
-            oid = f"BR-P-{pid}" + {"least": "", "fast": "-FAST", "clamp": "-CLAMP"}[route]
+            oid = f"BR-P-{pid}" + SUFFIX[route]
             area = (math.pi / 4 * p["d"] ** 2) if p["shape"] == "round" else p["a"] * p["b"]
             dims = f"Ø{p['d']:g} mm" if p["shape"] == "round" else f"{p['a']:g} x {p['b']:g} mm"
             put(oid, "plate",
                 f"Bed {dims}: {p['note']}; substrates, heater plate, well block, rod, gland, rod-end block and overflow cup, "
-                f"made pieces on the {'lowest-price' if route == 'least' else 'fastest'} quoted route"
+                f"made pieces on the {dict(least='lowest-price', mid='cheapest-by-Dec-28', fast='fastest', clamp='fastest')[route]} quoted route"
                 + (", with a bought flange-mount shaft clamp in place of the rod-end block MK-15c" if route == "clamp" else ""),
                 "Xometry / SendCutSend / OSH Cut (quoted) + McMaster (seals, rope, Macor)", ", ".join(pcs), 1,
                 cost, lead, round(lab_h + 3.0, 2),
@@ -492,8 +513,8 @@ def combinations(C, PLATES, thermal_for, dem_spread, pr355_spread, layer_g, SIM)
         hoppers = ["BR-D-HOP40", "BR-D-HOP40-FIX"] if round_ else ["BR-D-HOPT3"]
         deliveries = [(h, False) for h in hoppers] + [(h, True) for h in hoppers if h != "BR-D-HOP40"] + \
                      [("BR-D-AUGER", False)] + ([("BR-D-DOSEPISTON", False)] if round_ else [])
-        for route in ("least", "fast", "clamp"):
-            plate = C[f"BR-P-{pid}" + {"least": "", "fast": "-FAST", "clamp": "-CLAMP"}[route]]
+        for route in ("least", "mid", "fast", "clamp"):
+            plate = C[f"BR-P-{pid}" + SUFFIX[route]]
             for pz in pistons:
                 Z = C[pz]
                 fixed = Z["attr"].get("fixed", False)
@@ -529,7 +550,7 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
         drop += ROD_PIECES[pid]
     if drop:                                                     # credit the pieces this choice leaves out
         pcs = _pieces(pid) if route != "clamp" else [x for x in _pieces(pid) if x != "MK-15c"] + ["CLAMP"]
-        rt = "fast" if route == "clamp" else route
+        rt = ROUTE_ARG[route]
         if fixed and route == "clamp":
             drop = [d for d in drop if d != "MK-15c"] + ["CLAMP"]
         full = made(pcs, rt, _scale(pid))

@@ -32,7 +32,7 @@ def main():
         for x, lab, ha, dx in ((21, "3-week goal", "left", 0.5), (42, "6-week\nthreshold", "right", -0.5)):
             ax.axvline(x, color=INK2, lw=0.8, ls=(0, (3, 3)), zorder=0)
             ax.text(x + dx, 0.97, lab, transform=ax.get_xaxis_transform(), color=INK2, fontsize=7.5, va="top", ha=ha)
-        ax.set_xlim(17, 44)
+        ax.set_xlim(8, 44)
         ax.set_title(title, color=INK, fontsize=10, loc="left")
         ax.grid(True, color=GRID, lw=0.6)
         ax.set_axisbelow(True)

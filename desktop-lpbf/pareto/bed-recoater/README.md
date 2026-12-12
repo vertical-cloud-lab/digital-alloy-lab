@@ -19,32 +19,39 @@ Prices in this README are rounded; the CSVs keep them exact.
 
 ## Answer
 
-1. **Three sub-size E8 bars a build fit on the 112 x 51 bed (FT-1T3's) with parts read live today. Pick the made
-   pieces' route by time:**
+1. **Three sub-size E8 bars a build fit on the 112 x 51 bed (FT-1T3's), and with Xometry's expedite tier on the
+   simplified pieces that the outsourced-parts run (issue 391) quoted today, its bed, piston and recoater can be
+   ready in about 12 days.** The made pieces set the time and the price; pick their route by the deadline:
 
-   | | T3 bed, fastest route | T3 bed, cheapest route |
-   |---|---|---|
-   | Made pieces (well block, heater plate, substrates, rod, gland, rod-end block, cup) | Xometry's fastest tier, about $2,400, 19 days | lowest-price routes, about $1,500, 25 days |
-   | Piston | Zaber X-VSR20A, $2,692, 1-5 days: 100 N rated, load margin 3.0 | Thorlabs KMTS50E/M, $1,986, in stock: 44 N rated, margin 1.33 |
-   | Recoater stage | Zaber X-LSM150B, $3,004, 1-5 days | the same |
-   | Spreader and powder | the T3 hopper as drawn with its 3 mm silicone cord: 0.60 g a stroke, 2.6 layers' worth at 30 µm | the same |
-   | Plate heat | well block held 20 K below the plate, a set-point change: no new parts | block left unheated, plate heated by stock bar and bought cartridges; bore drawn 0.12 mm longer |
-   | Bed, piston and recoater | **about $9,700, ready in about 23 days** | **about $7,500, ready in about 30 days** |
-   | First three E8 bars at 300 W (45 % absorbed) | 4.7 h | 4.1 h |
+   | | fastest | fast, cheaper piston | cheapest |
+   |---|---|---|---|
+   | Made pieces (well block, heater plate, substrates, rod, gland, rod-end block, cup) | Xometry expedite on issue 391's simplified pieces, OSH Cut for the flat ones: about $3,600, all in hand Dec 18 | the same | lowest-price routes: about $1,500, in hand Jan 5 |
+   | Piston | Zaber X-VSR20A, $2,692, 1-5 days: 100 N rated, load margin 3.0 | Thorlabs KMTS50E/M, $1,986, in stock: 44 N rated, margin 1.33 | the same Thorlabs |
+   | Recoater stage | Zaber X-LSM150B, $3,004, 1-5 days | the same | the same |
+   | Spreader and powder | the T3 hopper as drawn with its 3 mm silicone cord: 0.60 g a stroke, 2.6 layers' worth at 30 µm | the same | the same |
+   | Plate heat | well block held 20 K below the plate, a set-point change: no new parts | block left unheated, plate heated by stock bar and bought cartridges; bore drawn 0.12 mm longer | the same |
+   | Bed, piston and recoater | **about $11,000, ready in about 12 days** | **about $9,000, in about 13 days** | **about $7,500, in about 30 days** |
+   | First three E8 bars at 300 W (45 % absorbed) | 4.7 h | 4.1 h | 4.1 h |
 
-   Rows `BR-C-T3-FAST-VSR20-LSM150-CORD-HOPT3-minus20K` and `BR-C-T3-LEAST-MTS50-LSM150-CORD-HOPT3-cold` in
-   [`options.csv`](options.csv); [`out/picks.md`](out/picks.md) gives the same two picks for each plate size.
-   Days to a ready bed are the slowest part's lead plus BYU's hours at 6 a working day (estimate).
+   Rows `BR-C-T3-FAST-VSR20-LSM150-CORD-HOPT3-minus20K`, `BR-C-T3-FAST-MTS50-LSM150-CORD-HOPT3-cold` and
+   `BR-C-T3-LEAST-MTS50-LSM150-CORD-HOPT3-cold` in [`options.csv`](options.csv); [`out/picks.md`](out/picks.md)
+   gives the fastest and cheapest picks for each plate size. Days to a ready bed are the slowest part's arrival,
+   counted from the Dec 11 quote date, plus BYU's hours at 6 a working day (estimate). The Thorlabs stage's margin
+   holds only with one O-ring at 10 % squeeze (item 6).
 
 2. **The made bed pieces set the time, not the bought stages.** The Zaber and Thorlabs stages ship in 1-5 days
    ([`reads.csv`](reads.csv), read 06:58-07:08 UTC today). Zaber's pages warn that holiday lead times may be longer
-   until Jan 4. The well block, heater plate, rod, gland and rod-end block take 19 days on Xometry's fastest tier
-   and 25 on the cheapest (quoted 2026-12-11,
-   [`fast-track/fab/out/xometry-quotes.csv`](../../fast-track/fab/out/xometry-quotes.csv)). On the T3 the rod MK-06c,
-   the heater plate MK-25 and the rod-end block MK-15c are all quoted for Dec 30. On the Ø40 only MK-15c holds the bed
-   at 19 days. Buying a flange-mount shaft clamp in its place (an estimate, `BR-P-D40-CLAMP`) brings the Ø40 bed to
-   11 days, and the whole Ø40 bed, piston and recoater to about 16 days. Xometry's expedite on the gland MK-07
-   (Dec 18, $514) is used where it helps.
+   until Jan 4. On the repo's Dec 11 quotes
+   ([`fast-track/fab/out/xometry-quotes.csv`](../../fast-track/fab/out/xometry-quotes.csv)), the T3's rod MK-06c,
+   heater plate MK-25 and rod-end block MK-15c all arrive Dec 30 on Xometry's fastest tier, and Jan 5 at the lowest
+   price. The outsourced-parts run then quoted simplified versions of those pieces, in which a drill press or a file
+   at BYU does what only one mill setup did (`MP-<piece>-S*` rows on `claude/pareto-outsourced-parts-20261212`, read
+   07:22-07:40 UTC today). Their rod is the plain tube, cut, faced and polished, with the notches cut at BYU. The
+   T3's and the Ø25's rods are the same tube, so they take that quote, with five notches and none. On Xometry's
+   expedite tier every one of these pieces arrives Dec 18, and the T3 bed's made pieces cost about $3,600 instead of
+   $1,500 (25 days) or $2,200 (by Dec 28, the `-MID` route). That route also brings the Ø40 bed to about 12 days.
+   The bed rows list each piece's route ([`out/made_pieces.md`](out/made_pieces.md)); the optimizer should take the
+   made pieces from issue 391's rows, not count them twice.
 
 3. **The Ø40 hopper as drawn is off the front. The ready-made fix is the T3 hopper's slit: the same sheet shop
    re-cuts MK-08 with a 1.5 mm slit and 1.0 mm lips, the vibrator is pulsed with the stage parked beside the plate,

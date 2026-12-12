@@ -178,13 +178,15 @@ def write_pieces(path):
     names["CLAMP"] = "bought 1/2 in. flange-mount shaft clamp + laser-cut adapter, in place of MK-15c (estimate)"
     L = ["# Custom pieces each bed still needs, and who can make them", "",
          "Every route below is an instant quote already in the repo (2026-12-11: `fast-track/fab/out/xometry-quotes.csv`, "
-         "`fast-track/quotes/quotes.csv` for the flat versions, `fast-track/lean/out/made-parts.csv`), except the "
-         "lab-made Macor standoffs and the estimated clamp. Days are from the quote date to arrival at BYU. "
+         "`fast-track/quotes/quotes.csv` for the flat versions, `fast-track/lean/out/made-parts.csv`), or one the "
+         "outsourced-parts run (issue 391) read on 2026-12-12 for the simplified pieces (its `options.csv` rows "
+         "`MP-<piece>-S*` on `claude/pareto-outsourced-parts-20261212`), except the lab-made Macor standoffs and the "
+         "estimated clamp. Days are from the Dec 11 quote date to arrival at BYU. "
          "The one- and two-bar beds use the T3's pieces narrowed (prices x0.85 and x0.92, estimate).", ""]
     for pid, title in (("D25", "Ø25 sleeve bed"), ("D40", "Ø40 bed (FT-1)"), ("T3", "112 x 51 three-bar bed (FT-1T3)")):
         L += [f"## {title}", "", "| piece | what | routes (price, arrives, days) | cheapest | fastest |",
               "|---|---|---|---|---|"]
-        for p in _pieces(pid) + (["CLAMP"] if pid == "D40" else []):
+        for p in _pieces(pid) + ["CLAMP"]:
             rs = ROUTES[p]
             txt = "; ".join(f"{r[2]} ${r[0]:.2f}, {r[1]} ({days(r[1], '2026-12-11')} d)" for r in rs)
             ch = min(rs, key=lambda r: (r[0], r[1]))

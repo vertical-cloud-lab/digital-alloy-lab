@@ -78,7 +78,7 @@ def picks(combos, path):
     out = {}
     for pid in ("D25", "D40", "B1", "B2", "T3"):
         for basis, test in (("read live", lambda f: f["piston"] in LIVE_PISTONS and f["stage"] in LIVE_STAGES
-                             and f["route"] in ("least", "fast")), ("with estimates", lambda f: True)):
+                             and f["route"] in ("least", "mid", "fast")), ("with estimates", lambda f: True)):
             cs = [c for c in ok if c["flat"]["plate"] == pid and test(c["flat"])]
             if not cs:
                 continue
