@@ -1,131 +1,178 @@
-"""The decision video's YouTube title and description (PR 294), built from the same files as the video.
+"""The decision video's YouTube title and description (PR 294), and its sources list, built from the same files as
+the video.
 
-    /tmp/venv/bin/python describe.py [commit]     # out/description.txt and out/title.txt
+    /tmp/venv/bin/python describe.py [commit]     # out/description.txt, out/title.txt and out/sources.md
 
-Chapters come from out/chapters.txt (compose.py plan), the six configurations from configs.py, the simulation
-findings from figs_sims.py, the estimates from facts.py's status column. The source links are permalinks to
-`commit` (default: the checkout's HEAD), so they keep working after the branch is merged. YouTube rejects '<' and
-'>' in a description and stops at 5,000 characters, so both are checked here. The upload helper
-(youtube/yt_service.py on main) appends the link to the comment that asked for it.
+Chapters come from out/chapters.txt (compose.py plan), the six configurations from configs.py, the sources from
+methods.py and from every slide's on-screen reference line (story.py). Links to the analysis, sourcing and design
+files point at methods.COMMIT, the fast-track branch when version 3 began (those files are unchanged since); links to
+the video's own files point at `commit` (default: the checkout's HEAD), so they keep working after the branch is
+merged. YouTube rejects '<' and '>' in a description and stops at 5,000 characters, so both are checked here. The
+upload helper (youtube/yt_service.py on main) appends the link to the comment that asked for it.
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 import configs as CF
-import facts as FA
-import figs_sims as FS
-from facts import F, date_s, usd, usd_range
+import methods as MT
+from facts import date_s, usd_range
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
+FT_DIR = HERE.parent.parent                       # desktop-lpbf/fast-track
+REPO_DIR = FT_DIR.parent.parent
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 
-TITLE = "Desktop LPBF fast track: which machine, laser and parts route? (decision video v2, PR 294)"
-# What version 2 corrects in the first upload (KZq7omeYP78, 2026-12-12 03:05 UTC).
-VERSION_NOTE = ("Version 2 (2026-12-12) corrects the first upload's dates for configuration F and what a 120 V laser "
-                "needs from the room: a 20 A circuit of its own.")
+TITLE = "Desktop LPBF fast track: which machine, laser and parts route? (decision video v3, PR 294)"
+V2 = "https://youtu.be/kzvd8kmrozY"
+VERSION_NOTE = [
+    f"Version 3 (2026-12-12). Supersedes version 2: {V2}",
+    "Every chart now shows the tool and setup behind it, how to read it, and its source, and values that rest on "
+    "an assumption are tagged as estimates. The plan is now D: FT-1 with IPG's air-cooled 300 W YLR-300-AC on "
+    "120 V.",
+]
 
-ESTIMATE_WORDS = {
-    "L1v1.lead_weeks": "a new 300 W laser's lead time (10 to 12 weeks)",
-    "chiller.price": "the chiller's price ($1,000 to $2,500)",
-    "o2.cube": "the vacuum cube's oxygen level (under 100 ppm)",
-    "prc.price": "the PRC lasers' price, duty and lead time (sold by quote)",
-}
+
+# Sources left out of the description for its 5,000 characters; out/sources.md links them, with every slide's refs
+DESC_SKIP = {"README.md", "parts.csv", "day0/cb154-facility.md", "fab/out/hours.json", "quotes/README.md"}
 
 
 def head_commit():
-    return subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], cwd=HERE, capture_output=True,
+    return subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], cwd=HERE, capture_output=True,
                           text=True).stdout.strip()
+
+
+def link(path: str, sha: str) -> str:
+    """A link to a repo path at `sha` (the video's own files) or at methods.COMMIT (everything else)."""
+    p = path if path.startswith(("desktop-lpbf/", "youtube/")) else "desktop-lpbf/fast-track/" + path
+    at = sha if p.startswith("desktop-lpbf/fast-track/video/") else MT.COMMIT
+    kind = "tree" if p.endswith("/") else "blob"
+    return f"{REPO}/{kind}/{at}/{p.rstrip('/')}"
 
 
 def config_lines():
     out = []
     for c in CF.build():
-        total = usd_range(*c["total"]) if c["total"] is not None else usd_range(*c["rest"]) + " + the laser"
-        fc = f"{date_s(c['fc'][0])} to {date_s(c['fc'][1])}" if c.get("fc") else ""
-        if c.get("fc_est") and c.get("fc"):
-            fc += " (estimate)"
-        route = {"a": "machined at BYU", "b": "flat parts cut at rush"}[c["route"]]
-        mach = "FT-1V (vacuum cube)" if c["id"] == "F" else "FT-1"
-        fc = f"first coupons {fc}" if c.get("fc") else "no first-coupon date until the laser is quoted"
-        out.append(f"{c['id']}  {c['name']}: {mach}, {c['laser_s']}, {route}. {total}; {fc}.")
+        name = c["label"].split(": ", 1)[1] + ", " + c["sub"].replace(" · ", ", ")
+        total = usd_range(*c["total"]) if c["total"] is not None else usd_range(*c["rest"]) + " plus the laser"
+        if not c.get("fc"):
+            fc = "no date until the laser is quoted"
+        elif c.get("fc_new"):
+            fc = (f"{date_s(c['fc'][0])} to {date_s(c['fc'][1])} with the used unit, {date_s(c['fc_new'][0])} to "
+                  f"{date_s(c['fc_new'][1])} with a new one (estimates)")
+        else:
+            fc = f"{date_s(c['fc'][0])} to {date_s(c['fc'][1])}" + (" (estimate)" if c.get("fc_est") else "")
+        out.append(f"{c['id']}  {name}: {total}; {fc}")
     return out
 
 
-def sim_lines():
-    lo3, hi3 = FS.shear_range("FT-1T3")
-    it = F("xom.in_time")
-    return [
-        "The final simulations (models and hand calculations; nothing has been built or measured):",
-        f"1. The plate's cooling, not the laser, sets the build time: holding the plate within 10 K, three tensile "
-        f"bars take about {F('t3h10.L1'):.1f} h with any laser, the 200 W included.",
-        f"2. The frame is under its 60 Hz minimum: {F('f1.machined'):.1f} Hz as drawn ({F('f1.flat'):.1f} Hz with the "
-        f"flat-stacked head mount), {F('f1.full'):.1f} Hz with the full head, {F('f1.stiffer_full'):.1f} Hz with two "
-        f"more diagonals on thick foot plates, {F('f1.stiffer_full_rigid_feet'):.1f} Hz only with the feet held rigid.",
-        f"3. The three-bar bed's peak gas shear is not settled: {lo3:.3f} to {hi3:.3f} Pa over the meshes run, "
-        f"against {FS.LIFT[0]} to {FS.LIFT[1]} Pa where loose powder can start to lift.",
-        f"4. The Ø40 hopper drops {FS.g('FT-1-d40', 'dose_factor_pulsed'):.0f} layers' worth of powder a stroke as "
-        "drawn; it needs a narrower slot or a shutter.",
-        f"Xometry priced {F('xom.pieces')} of {F('xom.pieces') + F('xom.not_priced')} machined pieces: "
-        f"{usd(it['usd'])} when each is bought only where it arrives by its need date.",
+# ---- every on-screen reference line, resolved to files
+_TOKEN = re.compile(r"[\w./-]+\.(?:py|md|csv|json)\b|[\w-]+(?:/[\w.-]+)+/")
+
+
+def resolve(token: str):
+    """A file or folder named on screen, as a repo path (relative to the fast track where it can be), or None."""
+    token = token.rstrip(".,;")
+    for base, rel in ((FT_DIR, ""), (FT_DIR / "analysis", "analysis/"), (FT_DIR / "analysis" / "fea", "analysis/fea/"),
+                      (FT_DIR / "analysis" / "configurations", "analysis/configurations/"),
+                      (FT_DIR / "video" / "decision", "video/decision/"), (REPO_DIR, None)):
+        if (base / token).exists():
+            if rel is None:
+                return token
+            return rel + token
+    return None
+
+
+def screen_refs():
+    import story
+    rows = []
+    for s in story.slides():
+        refs = [s["spec"].get("ref")] + [b.get("ref") for b in s.get("beats", []) if isinstance(b, dict)]
+        for r in dict.fromkeys(x for x in refs if x):
+            files = []
+            for tok in _TOKEN.findall(r):
+                p = resolve(tok)
+                if p is None:
+                    raise SystemExit(f"slide {s['id']}: the reference names {tok!r}, which is not in the checkout")
+                files.append(p)
+            rows.append((s["id"], s["title"] or s["spec"].get("big", ""), r, files))
+    return rows
+
+
+def write_sources_md(sha: str):
+    lines = [
+        "# Decision video v3: every on-screen source, with links",
+        "",
+        f"Built by `describe.py`. Analysis, sourcing and design files are linked at `{MT.COMMIT}` (the fast-track "
+        f"branch when version 3 began); the video's own files at `{sha}`. The YouTube description carries the short "
+        "list; this file has every slide's reference line.",
+        "",
+        "| Slide | Reference line on screen | Files |",
+        "|---|---|---|",
     ]
+    for sid, title, r, files in screen_refs():
+        fl = ("<br>".join(f"[`{p}`]({link(p, sha)})" for p in dict.fromkeys(files))
+              or "a listing, data sheet or rule; see the reference")
+        lines.append(f"| `{sid}` | {r.replace('|', '/')} | {fl} |")
+    lines += ["", "## Papers and data sheets", ""]
+    for name, where in MT.PAPERS:
+        lines.append(f"- {name}: {where}")
+    lines.append("- IPG YLR-300-AC data sheet: as summarized in "
+                 f"[`sourcing/2026-12-11-120v-lasers.md`]({link('sourcing/2026-12-11-120v-lasers.md', sha)}) "
+                 "section 3")
+    (OUT / "sources.md").write_text("\n".join(lines) + "\n")
 
 
 def main():
-    sha = sys.argv[1] if len(sys.argv) > 1 else head_commit()
-    tree = f"{REPO}/tree/{sha}/desktop-lpbf/fast-track"
-    blob = f"{REPO}/blob/{sha}/desktop-lpbf/fast-track"
+    sha = (sys.argv[1] if len(sys.argv) > 1 else head_commit())[:7]
     chapters = (OUT / "chapters.txt").read_text().strip().splitlines()
-    est = [ESTIMATE_WORDS[k] for k in ESTIMATE_WORDS if k in F]
+    write_sources_md(sha)
+    src = [f"{name}: {link(path, sha)}" for name, path in MT.SOURCES if path not in DESC_SKIP]
     lines = [
-        "Which machine, which laser, and which way to make the parts? A decision video for the desktop laser powder "
-        "bed fusion (LPBF) fast track in vertical-cloud-lab/digital-alloy-lab, pull request 294: cost, schedule, "
-        "performance and risk, six configurations side by side, and a recommendation. Every number on screen is "
-        "read from the repository's files (2026-12-12).",
+        "Which machine, laser and parts route for the desktop laser powder bed fusion (LPBF) fast track (PR 294)? "
+        "Cost, schedule, performance and risk for six configurations, the simulations behind them, and the plan. "
+        "Every number on screen is read from the repository's files.",
         "",
-        VERSION_NOTE,
+        *VERSION_NOTE,
         "",
         "Chapters",
         *chapters,
         "",
-        "The six configurations (cost to the nearest $500; first coupons for an order on Mon Dec 14, 2026, early to "
-        "late end; B changes A's parts route, C to E change B's laser, F changes A's machine):",
+        "The six configurations: machine, laser, parts route; parts and shop time to the nearest $500; first "
+        "coupons for an order on Mon Dec 14, 2026.",
         *config_lines(),
         "",
-        "Recommendation: B. Build FT-0 and grow it into FT-1, with flat parts cut at rush and two people in the shop "
-        "for two weeks. Buy the planned used 400 W laser if its seller confirms it and the room's two-pole circuit "
-        "is free; if not, switch to C (the 200 W laser on 120 V). Ask IPG to quote the air-cooled 300 W laser as "
-        "the one to keep. D wins if first coupons can wait 10 to 12 weeks for that laser, E for a new laser with a "
-        "warranty, F if oxygen must stay under 100 ppm, A with two people and no outside budget.",
+        "The plan: D. Build FT-0 and grow it into FT-1 on 120 V with IPG's air-cooled 300 W laser (no chiller, a "
+        "20 A circuit of its own), flat parts cut at rush, two people in the shop. Otherwise B if circuit 1PA-3,5 is "
+        "free and the used 400 W still for sale; C if the 200 W's label reads 110-230 V; F if oxygen must stay "
+        "under 100 ppm; A with two people and no outside budget.",
         "",
-        *sim_lines(),
+        "Coming next: the Pareto study (issues 386 to 394) was not merged when this was made, so none of its "
+        "results are in this video.",
         "",
-        "Still estimates: every 316L number; the share of the beam the plate absorbs (30 to 60 %); "
-        + "; ".join(est) + "; the approvals' turnaround; D's and F's dates.",
+        "Sources (analysis and sourcing files at commit " + MT.COMMIT + ", the video's files at " + sha + "):",
+        *src,
+        f"Every slide's on-screen reference, with links: {link('video/decision/out/sources.md', sha)}",
         "",
-        "Sources:",
-        f"Scripts, data, narration text and QA: {tree}/video/decision",
-        f"The fast-track design study: {blob}/README.md",
-        f"Simulations of every configuration: {tree}/analysis/out/configurations",
-        f"Parts, prices and the three sourcing runs: {blob}/parts.csv and {tree}/sourcing",
-        f"Instant quotes (OSH Cut, SendCutSend, JLCCNC): {blob}/quotes/README.md",
-        f"Xometry quotes: {blob}/fab/out/xometry/tables.md",
-        f"Flat-part redesign and its schedule: {blob}/flat/README.md",
-        f"Room and power (CB 154): {blob}/day0/cb154-facility.md",
+        "Papers and data sheets:",
+        *[f"{name}: {where}" for name, where in MT.PAPERS],
+        "IPG YLR-300-AC data sheet, as summarized in the 120 V lasers report, section 3",
         "",
         "Narration: Kokoro-82M (voice af_heart), an open text-to-speech model, not a recording of a person.",
     ]
     text = "\n".join(lines)
     for ch in "<>":
         text = text.replace(ch, "")
-    if len(text) > 4850:                 # the upload helper appends about 130 characters
+    if len(text) > 4850 and "--force-print" not in sys.argv:   # the upload helper appends about 130 characters
         raise SystemExit(f"description is {len(text)} characters; YouTube allows 5,000")
     (OUT / "description.txt").write_text(text + "\n")
     (OUT / "title.txt").write_text(TITLE + "\n")
-    print(f"out/description.txt: {len(text)} characters; title {len(TITLE)} characters; links at {sha[:8]}")
+    print(f"out/description.txt: {len(text)} characters; title {len(TITLE)} characters; links at {MT.COMMIT} and "
+          f"{sha}; out/sources.md")
 
 
 if __name__ == "__main__":

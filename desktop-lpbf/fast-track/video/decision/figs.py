@@ -190,7 +190,7 @@ def cooling_table():
         return dict(label=label, cells=[supply, circuit, cooling, (str(n), "good" if n == 2 else "warn")])
     return dict(cols=["Supply", "Laser's circuit", "Cooling", "Circuits in all"], label_w=440, row_h=104,
                 highlight_row=0, rows=[
-        row("The plan: 300 W, air-cooled", "L1v1", "100–240 V", ("120 V, 20 A", "good"), ("air", "good")),
+        row("The plan (D): 300 W", "L1v1", "100–240 V", ("120 V, 20 A", "good"), ("air", "good")),
         row("Used 400 W (B)", "L1", "200–240 V", ("new 208/240 V", "warn"), ("water, likely", "warn")),
         row("200 W backup (C)", "L1b", "110–230 V *", ("120 V, 20 A", "good"), ("water, probably", "warn")),
         row("Used 500 W, air-cooled", "L1c", "sources differ", ("new 208/240 V", "warn"), ("air", "good")),
@@ -266,15 +266,16 @@ def quotes_narration():
 
 
 def routes_title():
-    return ("Rush flat parts arrive in 3 days and put first coupons on "
-            f"{date_s(D(R['b']['first_coupons_two_people']))}; the cheapest set moves them two weeks")
+    return ("Rush flat parts arrive in 3 days: first coupons on "
+            f"{date_s(D(R['b']['first_coupons_two_people']))} with the used 400 W (B); the cheapest set moves them "
+            "two weeks")
 
 
 def routes_table():
     a, b, c, d, e = (R[k] for k in "abcde")
     (_, fe, _), (_, me, _) = CF.flat_hours_fc()
     it = F("xom.in_time")
-    return dict(cols=["Outside price", "Parts in hand", "Shop hours", "First coupons"], label_w=500, row_h=112,
+    return dict(cols=["Outside price", "Parts in hand", "Shop hours", "First coupons"], label_w=500, row_h=100,
                 highlight_row=1, rows=[
         dict(label="Machined at BYU", cells=[usd(num(a["price_total"])) + " (stock)", date_s(D(a["in_hand_date"])),
                                              f"{me:.0f} h", date_s(D(a["first_coupons_two_people"]))]),
@@ -289,9 +290,9 @@ def routes_table():
             usd_range(F("xom.least"), F("xom.fastest")),
             f"{date_s(D(e['in_hand_date']))}–{date_s(F('xom.in_hand_least'))}", "not computed",
             f"{date_s(D(e['first_coupons_two_people']))}–{date_s(D(e['first_coupons_two_people_least_expensive']))}"]),
-    ], foot="Order on Mon Dec 14, two people in the shop, expected hours. Xometry: the machined pieces of every "
-            f"stage, as quoted on Dec 11. Bought only where a piece arrives by its need date: {usd(it['usd'])} "
-            f"({it['xometry']} pieces at Xometry, {it['sendcutsend']} at SendCutSend, {it['made']} made in the shop).",
+    ], foot="Ordered Mon Dec 14; two people in the shop; dates with B's used 400 W laser (FT-1). Xometry quoted "
+            f"every stage's machined pieces Dec 11; buying only pieces that arrive in time: {usd(it['usd'])} "
+            f"({it['xometry']} at Xometry, {it['sendcutsend']} at SendCutSend, {it['made']} made in the shop).",
         ref="video/decision/data/made_parts.csv · flat/README.md · fab/out/xometry/totals.json")
 
 
@@ -449,7 +450,7 @@ def fc_narration():
 # ------------------------------------------------------------------------------------------------ risks
 def risk_table():
     return dict(cols=["What it can move", "The early check"], label_w=520, row_h=140, px=35, rows=[
-        dict(label="The plan's 300 W laser", cells=["the date: no quote yet; the used unit is as is",
+        dict(label="The plan's 300 W laser", cells=["the date: new by quote, used as-is",
                                                     "ask IPG for a quote on Monday"]),
         dict(label="Approvals (LSO, EHS)", cells=["first coupons: up to 4 weeks", "file both requests on day 0"]),
         dict(label="The laser's 120 V circuit", cells=["full power: no turnaround known", "ask Facilities on day 0"]),

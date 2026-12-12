@@ -279,17 +279,18 @@ def slides():
     add("chiller", "power", figs.cooling_title(), "table", figs.cooling_table(), figs.cooling_narration())
 
     # ------------------------------------------------------------------------------------------ 4 made parts
-    flat_title = f"The flat redesign makes {F('pieces.flat')} of the {F('pieces.total')} made pieces from laser-cut plate"
+    flat_title = (f"The flat redesign makes {F('pieces.flat')} of the {F('pieces.total')} made pieces of FT-1 and "
+                  "FT-1T3 from laser-cut plate")
     if clip_steps("flat") and (FA.SCRATCH / "anim" / "flat.mp4").exists():
         flat_kind, flat_spec = "clip", dict(clip="flat", placeholder_s=20)
     else:                                   # no flat clip rendered: the flat study's 55 DXF layers at one scale
         flat_kind, flat_spec = "image", dict(path=ev("flat-dxf-layers.png"),
-                                             chips=["the 55 laser-cut layers, drawn to one scale from flat/out/dxf",
-                                                    "dashed: bend lines"])
+                                             chips=["FT-1 and FT-1T3: the 55 laser-cut layers, to one scale",
+                                                    "dashed: bend lines", "flat/out/dxf"])
     add("flat", "parts", flat_title, flat_kind, flat_spec,
         synced("flat", [
-            (None, f"The machine needs {F('pieces.total')} made pieces, each machined in the BYU shop as first "
-                   "designed."),
+            (None, f"FT-1 and its three-bar bed need {F('pieces.total')} made pieces, each machined in the BYU shop "
+                   "as first designed."),
             (None, f"The flat redesign makes {F('pieces.flat')} of them from laser-cut plate, bent or stacked. "
                    "A vendor cuts and taps them in days, and the shop still machines the bores and the turned "
                    "parts."),
@@ -304,7 +305,7 @@ def slides():
         beats=[dict(path=ev("quote-sendcutsend-cnc-MK-03.png"),
                     chips=["SendCutSend CNC: one machined shape", "no fits or threads in the price"]),
                dict(path=ev("quote-jlccnc-batch1.png"),
-                    chips=["JLCCNC: 10 of its 19 machined pieces", "made in China"])])
+                    chips=["JLCCNC: 10 of the 19 pieces it quoted", "FT-1 and FT-1T3", "made in China"])])
 
     add("routes", "parts", figs.routes_title(), "table", figs.routes_table(), figs.routes_narration())
 
@@ -327,8 +328,9 @@ def slides():
             dict(label="Order day", value="Mon Dec 14"),
             dict(label="The 3-week mark", value="Mon Jan 4", note=f"{F('days.in3wk')} BYU working days later"),
             dict(label="Shortest path to first coupons", value=f"{F('days.path')} working days",
-                 note=f"{FA.date_s(F('fc.flat2'), dow=True)} at the earliest", highlight=True),
-        ], foot="FT-0's first tracks can fall inside the three weeks; FT-1's first coupons cannot."),
+                 note=f"{FA.date_s(F('fc.flat2'), dow=True)} at the earliest, with B's used 400 W", highlight=True),
+        ], foot="FT-0's first tracks can fall inside the three weeks; FT-1's first coupons cannot.",
+            ref="flat/schedule_flat.py (the shortest path) · flat/README.md (BYU working days, Dec 14 to Jan 4)"),
         f"The three-week mark is January 4. With the holiday closure, those weeks hold only "
         f"{F('days.in3wk')} working days, and the shortest path to first coupons needs {F('days.path')}. "
         "So first coupons are out of reach by then, but FT-0's first tracks are not.")
