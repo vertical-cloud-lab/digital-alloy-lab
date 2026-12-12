@@ -594,8 +594,9 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
     OCO Industrial, the Raytools store, JPT's distributor and PicClick (its search pages; one "Popular" page
     returned an HTTP error at 06:54Z).
   - **Blocked or failed, so stopped:** manualshive (a bot check), manuals.online, Equipt and Machinio (404 or
-    errors); AliExpress (a sign-in dialog over the item page, 08:58Z). LabX's search doesn't take a link, so it
-    wasn't searched.
+    errors); AliExpress (a sign-in dialog over the item page, 08:58Z); Langer Engineering's IPG shop page, which
+    the fast track's lead-time lookups list for new YLRs (HTTP 500 through the rig at 10:09Z, as to WebFetch on
+    2026-11-25). LabX's search doesn't take a link, so it wasn't searched.
   - **Prices not published:** the new IPG and SPI prices are estimates scaled from IPG's 500 W single-mode
     budgetary quote.
 
@@ -622,6 +623,7 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 3. Whether the fiber and collimator are undamaged, with a photo of the collimator window.
 4. The label (model, voltage).
 5. Shipping to Provo, and returns.
+6. Whether the interlock and control connectors are intact, with a photo of the rear panel.
 
 **SCANLAB (hurrySCAN 25, a used 2003 unit):**
 1. Can it run at 300 W CW without its cooling water, and with or without the mirror air?
