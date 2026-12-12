@@ -787,9 +787,10 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
   seat took over. The retry's six web searches (around 10:56) found what the research passes had missed:
   Lasefinity's FusionX (now costed), its X-Series and LaseX1, Studio 3e8's Mesa 1 and a sold Swedish Mlab cusing R.
   Seven more searches (around 11:10) found AO Metal's A30 (now costed) and A100, 2oneLab's 2CREATE, Phrozen's FORGE,
-  NPPower's Malachite, Mastrex's MX300 and Xact Metal's XM300G. Three more (around 11:31), on Formnext 2026's
-  launches, found ZRapid's iSLM100, ANiMA's A1 and AM3D's MD 140 (none with a price) and a sold Alpha 140. All3DP's
-  Formnext round-up needs an All3DP Pro account, so it wasn't read.
+  NPPower's Malachite, Mastrex's MX300 and Xact Metal's XM300G. Five more (around 11:31), on Formnext 2026's
+  launches and the machines they turned up, found ZRapid's iSLM100, ANiMA's A1 and AM3D's MD 140 (none with a price) and a sold Alpha 140. All3DP's
+  Formnext round-up needs an All3DP Pro account, so it wasn't read. Three more (around 11:44), on the machines
+  under $35,000, found the SnowPod's delivery estimate and the Metal 1.0's closed campaign and 2027 batch.
   Each page was then read through the rig, except AO Metal's two data sheets, which were fetched from the runner.
   So the new-machine list may still miss a recent launch, and a check of each maker's Class 1 statement wasn't
   done.
