@@ -346,7 +346,20 @@ matches the exact GP formula to 1e-8, every node of a fantasy network passes thr
 (the largest miss on seed 0 fell from 0.17 to 5e-5), and next to a pending point the fantasy EI
 now differs from the joint qEI by `EI(x_p)`.
 
-<!--TBD:tower section-->
+**With the fix, the tower property holds next to the pending point too**
+([`mcmc_batch.py tower-check`](mcmc_batch.py), 4 seeds; table in
+[`results/fixed_fantasy_tables.md`](results/fixed_fantasy_tables.md)). On each seed's initial fit,
+`x_p` is the first point of the runs' first batch. For `x` at distances 0 to 0.4 from `x_p` (5
+random directions each) and at 40 Sobol points, the check compares `qEI([x, x_p])` (8192 QMC
+samples) minus the fantasy networks' EI at `x` (256 fantasies x 256 samples) with `EI(x_p)`. With
+the fix they agree to within 0.08% of `EI(x_p)` everywhere. With the fitted-noise conditioning they
+agree at the Sobol points (within 0.23%), which is why the earlier check at random points saw
+nothing, but at `x_p` itself the fantasy networks still expect an improvement of 7-14% of `EI(x_p)`,
+where an exactly conditioned fantasy network expects none. That spurious improvement shrinks with
+distance (3% of `EI(x_p)` is left at 0.4), and it is what drew the old method's points toward
+pending ones.
+
+![Tower property next to the pending point, before and after the fix](figures/mcmc_tower_check.png)
 
 ## What changes in the fully Bayesian BOFN scripts
 
