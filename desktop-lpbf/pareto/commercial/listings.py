@@ -446,6 +446,32 @@ LISTINGS = [
          notes="'Only 0 in stock' when read; the €36,500 price is from a search extract."),
 ]
 
+# Two more NRTL directories, searched through the rig on 2026-12-12 (reads.csv, 10:14-10:31 UTC) by maker and by model:
+# Intertek's ETL Listed directory and UL Product iQ's abridged (no-login) search. Neither has a machine listing for any
+# maker here. Intertek lists Concept Laser's M2 Cusing (a 250 mm machine) and TRUMPF's lasers, laser cutters and
+# punches to UL 2011, but no Mlab and no TruPrint; Product iQ shows EOS and 3D Systems only for additive-manufacturing
+# plastics (EOS also for an electronics component) and DMG MORI only for control panels. ul2011 stays "none found".
+_NRTL_MORE = {"Concept Laser": "Intertek's ETL directory lists Concept Laser's M2 Cusing to UL 2011, not the Mlab; "
+                               "UL Product iQ's abridged search has no record",
+              "TRUMPF": "Intertek's ETL directory lists TRUMPF's lasers, laser cutters and punches to UL 2011, no "
+                        "TruPrint; UL Product iQ's abridged search shows TRUMPF components only",
+              "EOS": "no record for EOS GmbH in Intertek's ETL directory; UL Product iQ's abridged search shows EOS only "
+                     "for additive-manufacturing plastics and an electronics component",
+              "3D Systems": "no record in Intertek's ETL directory; UL Product iQ's abridged search shows 3D Systems only "
+                            "for additive-manufacturing plastics",
+              "DMG MORI": "no record in Intertek's ETL directory; UL Product iQ's abridged search shows DMG MORI only for "
+                          "industrial control panels",
+              "Nikon": "no record in Intertek's ETL directory; UL Product iQ's abridged search shows Nikon only for "
+                       "healthcare equipment"}
+for _r in LISTINGS:
+    if _r["ul2011"].startswith("none found"):
+        _more = next((v for k, v in _NRTL_MORE.items() if k in _r["make"]),
+                     "no record in Intertek's ETL directory or UL Product iQ's abridged search")
+        if _r["ul2011"].endswith(", searched 2026-12-12)"):
+            _r["ul2011"] = _r["ul2011"][:-len(", searched 2026-12-12)")] + "; " + _more + ", searched 2026-12-12)"
+        else:
+            _r["ul2011"] = "none found (" + _more + ", searched 2026-12-12)"
+
 # ---------------------------------------------------------------- aluminum, and the used market
 # From the Edison literature check (edison/commercial-machines/answer.md, LITERATURE_HIGH, 2026-12-12) and the
 # listings themselves. Edison worked from papers and reviews, not from makers' material lists, so "maker lists" means

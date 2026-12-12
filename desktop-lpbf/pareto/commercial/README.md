@@ -94,9 +94,17 @@ constants are given as published.
    - **Field evaluation:** no UL 2011 listing was found for any compact machine, so every one is costed with the
      IFC 2024 §319.3.2 field evaluation after installation, just as FT-1 is. Edison expected UL listings for some
      US configurations of Xact Metal's and 3D Systems' machines, but it cited reviews, not maker documents, and
-     confirmed no listing file. Two NRTLs' public directories, searched here, have none either: TÜV Rheinland's
-     Certipedia has no certificate for Xact Metal or Mastrex, and CSA Group's product listing has no record for
-     Xact Metal, Mastrex, 3D Systems, FastForm or Sisma. UL's Product iQ and Intertek's directory weren't searched.
+     confirmed no listing file. Four NRTLs' public directories, searched here, have none either:
+     - TÜV Rheinland's Certipedia has no certificate for Xact Metal or Mastrex;
+     - CSA Group's product listing has no record for Xact Metal, Mastrex, 3D Systems, FastForm or Sisma;
+     - Intertek's ETL Listed directory, searched for all 25 makers and for the models, lists no machine costed here.
+       It does list Concept Laser's M2 Cusing (a 250 mm production machine, not the Mlab) and TRUMPF's lasers,
+       laser cutters and punches (no TruPrint) to UL 2011, and other kinds of 3D printer (Markforged's and
+       Flashforge's to UL 2011);
+     - UL Product iQ's abridged search (the full site needs an account) has no machine record for any of these
+       makers. It shows EOS and 3D Systems only for additive-manufacturing plastics, and DMG MORI only for control
+       panels.
+
      Xact question 3 asks for the listing mark. The gate adds 5 weeks (2.5–14) after installation for the field
      evaluation and the inspection.
 5. **A used machine costs $53,500 to $96,500 more than its asking price by the time it prints** (expected
@@ -420,8 +428,9 @@ papers and reviews. It did not reach the makers' site guides, the NRTL directori
 so it fills gaps but settles none of the seller questions.
 
 - **NRTL listings: none found for any of these machines.** That matches this run's `ul2011 = none found`, so the
-  field evaluation stays on every machine. Some US-configured EOSINT M 270s were reportedly ETL-marked, so a used
-  M 270 or M 280 seller should be asked what marks are on the nameplate.
+  field evaluation stays on every machine. Some US-configured EOSINT M 270s were reportedly ETL-marked, though
+  Intertek's ETL directory has no EOS record now, so a used M 270 or M 280 seller should be asked what marks are on
+  the nameplate.
 - **Class 1:** Edison reports Class 1 statements in the literature of EOS, TRUMPF, Concept Laser, 3D Systems, Xact
   Metal, Renishaw and One Click Metal. It infers them from reviews, though, and it found no CDRH accession number for
   any machine. It found no Class 1 statement for the Mastrex machines, the MYSINT100 or the ORLAS, and it infers, without
@@ -650,7 +659,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 
 - **This run's web-search allowance ran out at 07:09 UTC**, used up by its research passes on new machines and
   follow-up searches. Later reads went only to known pages, marketplaces' own catalogs and
-  two NRTLs' public directories, through the lab Pi rig (exit AS6510, BYU), except the FastForm X1's maker page and
+  four NRTLs' public directories, through the lab Pi rig (exit AS6510, BYU), except the FastForm X1's maker page and
   press article, read with WebFetch at 08:32.
   So a web search for used research frames and a check of each maker's Class 1 statement weren't done; the
   marketplaces read showed no frame. The Edison literature check
