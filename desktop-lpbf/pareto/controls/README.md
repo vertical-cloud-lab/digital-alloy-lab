@@ -172,7 +172,9 @@ gives is labeled an estimate.
      their mirror contacts in its feedback loop, so a welded one blocks the next reset
      ([`CTL-OUT-2K`](options.csv): two Schneider LC1D09BD at $128.43 each, 264 at Digi-Key, plus a small box on
      the laser's cord, about $317 and 4.5 h, estimates). This is the output stage of the IFA's Example 17, and it
-     makes the PL independent of the laser, for one-loop lasers too. It needs a relay with a third safety output
+     makes the PL independent of the laser, for one-loop lasers too. The bought-chain check covers it: with the
+     YLR's two loops and the LG5925, SC10-2roe or PNOZ s4, all 1,048,576 transitions pass and all 19 single faults
+     are safe and detected, welded contactors included ([`interlock-bought.txt`](out/interlock-bought.txt)). It needs a relay with a third safety output
      (the LG5925 or the SC10-2roe; the G9SE-201's two drive the loops), and the laser restarts after each lid
      opening, so ask IPG first. Neither row is in the bundles' totals.
 7. **Software: the YLR-300-AC driver is written and tested against a simulated unit.**
@@ -188,7 +190,7 @@ gives is labeled an estimate.
      It now checks against the lower of the rating and the top of the measured calibration. So once a used unit
      is measured at, say, 285 W at 100 %, a 297 W program is refused instead of quietly running at 285 W.
      **Measure the output at 100 % on arrival** and put it in `config.Laser.calibration`.
-   - **121 ftctl tests pass**, 23 of them new.
+   - **125 ftctl tests pass**, 27 of them new.
 
    What each other option needs ([`CTL-SW-*`](options.csv),
    [`ftctl/lasers.py`](../../fast-track/control/ftctl/lasers.py); all hours are estimates):
@@ -419,8 +421,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   - The cabinet is ready when the parts are in plus the hours divided by (people × 6 productive h a day), in working
     days (estimates).
 - **Interlock check** ([`interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py)): a contact-level
-  model of the bought chain. It covers 7 devices × 2 channels, the relay's monitoring and latch, and the laser's
-  loops. From every reachable state (4), it tries every combination of the 14 contacts (2^14) with every combination
+  model of the bought chain. It covers 7 devices × 2 channels, the relay's monitoring and latch, the laser's
+  loops, and the two-contactor stage on a third safety output (K5 and K6 with their mirror contacts in the relay's
+  feedback loop, checked only with relays that have that output). From every reachable state (4), it tries every combination of the 14 contacts (2^14) with every combination
   of RESET, START, EMON and LASERON (16). It also injects every single fault: each contact stuck closed and each
   relay output welded. The glovebox run repeats this with 10 devices (2^20 contact states, 67,108,864 transitions)
   and also records which faults stay hidden when devices that open together in use (the lid's two switches, the two

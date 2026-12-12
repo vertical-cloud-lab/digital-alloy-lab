@@ -78,3 +78,29 @@ def test_beam_tube_opened_with_the_lid_is_masked_in_series_but_not_on_its_own_in
     assert len(tube(series)) == 2 and not any(x["detected_by_service"] for x in tube(series))
     assert len(tube(own)) == 2 and all(x["detected_by_service"] for x in tube(own))
     assert all(x["unsafe_demands"] == 0 for x in own)
+
+
+@pytest.mark.parametrize("relay", ["LG5925", "SC10-2roe"])
+def test_two_contactors_in_the_laser_supply_pass_and_catch_their_own_welds(relay):
+    r = ib.reachability(relay, "2 loops + 2K")
+    assert r["transitions"] == 1_048_576
+    assert r["emission_reachable"] and r["emission_with_a_contact_open"] == 0
+    assert r["outputs_closed_without_reset"] == 0
+    sf = {x["fault"]: x for x in ib.single_faults(relay, "2 loops + 2K")}
+    assert {"welded:K5", "welded:K6", "welded:relay output 3"} <= set(sf)
+    assert all(x["unsafe_demands"] == 0 and x["detected_when_operated_alone"] for x in sf.values())
+
+
+def test_two_contactor_stage_needs_a_third_safety_output():
+    assert not ib.applies("G9SE-201", "2 loops + 2K")          # 13-14 and 23-24 both drive the laser's loops
+    assert ib.applies("LG5925", "2 loops + 2K") and ib.applies("G9SE-201", "2 loops")
+    with pytest.raises(NotImplementedError):
+        ib.step_inputs(ib.StM(), ((True, True),), False, False, False, False, ib.RELAYS["SC10-2roe"],
+                       ib.LASERS["2 loops + 2K"])
+
+
+def test_one_loop_laser_with_two_contactors_is_safe_on_any_single_fault():
+    sf = {x["fault"]: x for x in ib.single_faults("LG5925", "1 loop + 2K")}
+    assert all(x["unsafe_demands"] == 0 for x in sf.values())
+    assert sf["welded:K5"]["detected_when_operated_alone"] and sf["welded:K6"]["detected_when_operated_alone"]
+    assert not sf["welded:relay output 1"]["detected_when_operated_alone"]   # the loop isn't credited; K5/K6 are

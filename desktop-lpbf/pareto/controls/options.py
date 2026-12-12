@@ -966,6 +966,12 @@ def build(G, gate_src, pb, reads):
     rk = reads["dk_lc1d09bd"]
     hk = ple["contactor_stage"]["byu_hours"]
     k = float(rk["price_usd"])
+    kk = [r for r in ilk if r["laser"] == "2 loops + 2K" and r["relay"] != "no cross-monitoring"]
+    kk_pass = [r["relay"] for r in kk if r["passes"]]
+    kk_text = (f"with the YLR's two loops: {', '.join(kk_pass)} PASS ({kk[0]['transitions']:,} transitions; "
+               f"{kk[0]['single_faults']} single faults, each safe and detected, welded K5, K6 and output 3 "
+               f"included); checked only with relays that have a third safety output (out/interlock-bought.txt)")
+    assert len(kk_pass) == len(kk) >= 2
     ok, note = gate_eval(G, "CTL-OUT-2K", {"interlocks": {"achieved_pl": "d"}})
     add(option_id="CTL-OUT-2K", area="controls",
         description="Two contactors in series in the laser's 120 V feed (a small box on its cord: inlet from the "
@@ -980,6 +986,7 @@ def build(G, gate_src, pb, reads):
                                  peak_current="8.8 A at 120 V through the contacts (the laser's own draw; LC1D09: "
                                               "9 A AC-3); coil current not read, check it against the relay output",
                                  integration_hours=hrs(hk), function_pl="d (pl_estimate.py)",
+                                 interlock_check=kk_text,
                                  mttfd_per_contactor_years=ple["outputs"]["YLR loops + two contactors with mirror "
                                                                           "contacts"]["mttfd_per_contactor_years"],
                                  spare_output="LG5925's third NO or the SC10-2roe; the G9SE-201 has none spare"),
