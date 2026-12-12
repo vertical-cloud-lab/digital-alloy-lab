@@ -1,0 +1,1747 @@
+{
+ "note": "What changes in the assembled machine. Eleven of the 12 simplified pieces leave BYU with the geometry they were drawn with: the holes, slits and notches taken off the vendor's job come back by hand at BYU (simplified.json, \"byu\"), and an eased tolerance moves no nominal surface. The one shape that changes is the \u00d840 substrate disc, MK-05-S: \u00d839.60 instead of \u00d839.80 in the \u00d840.00 bore. So the checks run with every MK-05 part in ft_model cut down to \u00d839.60 about its own axis (holes kept), for the states that carry the \u00d840 bed.",
+ "d_new_mm": 39.6,
+ "lanes": {
+  "ft0": {
+   "key": "FT-0",
+   "n_parts": 457,
+   "clashes": [],
+   "n_contacts": 107,
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "FT-0 spreader bar, 48 mm, ground edge, parked (M4)",
+     "clearance_mm": 5.9
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    },
+    {
+     "part": "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "clearance_mm": 8.72
+    },
+    {
+     "part": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "clearance_mm": 9.5
+    }
+   ],
+   "swapped": [
+    {
+     "state": "FT-0",
+     "bed": null,
+     "name": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "d_old": 39.8,
+     "d_new": 39.6,
+     "vol_old": 7368.7,
+     "vol_new": 7293.9
+    }
+   ],
+   "runtime_s": 309,
+   "as_drawn": {
+    "clashes": 0,
+    "beam_hits": 0,
+    "n_contacts": 121
+   }
+  },
+  "ft1": {
+   "key": "FT-1",
+   "n_parts": 551,
+   "clashes": [],
+   "n_contacts": 137,
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Substrate 112 x 51 x 6 (MK-26)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "clearance_mm": 2.76
+    },
+    {
+     "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "clearance_mm": 3.0
+    },
+    {
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 3.58
+    },
+    {
+     "part": "Cord clamp (MK-28)",
+     "clearance_mm": 5.53
+    },
+    {
+     "part": "Heater plate 112 x 51 x 24 (MK-25)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 57 long",
+     "clearance_mm": 6.02
+    },
+    {
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 6.5
+    }
+   ],
+   "swapped": [],
+   "runtime_s": 563,
+   "as_drawn": {
+    "clashes": 0,
+    "beam_hits": 0,
+    "n_contacts": 148
+   }
+  },
+  "d40": {
+   "key": "FT-1 (bed d40)",
+   "n_parts": 544,
+   "clashes": [],
+   "n_contacts": 134,
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Cord clamp (MK-08)",
+     "clearance_mm": 3.44
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 46 long",
+     "clearance_mm": 3.94
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    },
+    {
+     "part": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+     "clearance_mm": 7.51
+    }
+   ],
+   "swapped": [
+    {
+     "state": "FT-1",
+     "bed": "d40",
+     "name": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "d_old": 39.8,
+     "d_new": 39.6,
+     "vol_old": 7368.7,
+     "vol_new": 7293.9
+    }
+   ],
+   "runtime_s": 518,
+   "as_drawn": {
+    "clashes": 0,
+    "beam_hits": 0,
+    "n_contacts": 145
+   }
+  }
+ },
+ "gusset_lanes": {
+  "g-s1": {
+   "key": "S1",
+   "n_parts": 151,
+   "clashes": [],
+   "n_contacts": 22,
+   "gusset_contacts": [],
+   "beam_hits": [],
+   "swapped": [
+    {
+     "state": "S1",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -100.6,
+     "t_old": 8.0,
+     "t_new": 9.525,
+     "vol_old": 9023.9,
+     "vol_new": 10744.0
+    },
+    {
+     "state": "S1",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -15.0,
+     "t_old": 8.0,
+     "t_new": 9.525,
+     "vol_old": 9023.9,
+     "vol_new": 10744.0
+    }
+   ],
+   "runtime_s": 98
+  },
+  "g-s2": {
+   "key": "S2",
+   "n_parts": 241,
+   "clashes": [],
+   "n_contacts": 50,
+   "gusset_contacts": [],
+   "beam_hits": [],
+   "swapped": [
+    {
+     "state": "S2",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -100.6,
+     "t_old": 8.0,
+     "t_new": 9.525,
+     "vol_old": 9023.9,
+     "vol_new": 10744.0
+    },
+    {
+     "state": "S2",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -15.0,
+     "t_old": 8.0,
+     "t_new": 9.525,
+     "vol_old": 9023.9,
+     "vol_new": 10744.0
+    }
+   ],
+   "runtime_s": 194
+  },
+  "g-ft0": {
+   "key": "FT-0",
+   "n_parts": 457,
+   "clashes": [],
+   "n_contacts": 107,
+   "gusset_contacts": [],
+   "beam_hits": [],
+   "swapped": [
+    {
+     "state": "FT-0",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -100.6,
+     "t_old": 8.0,
+     "t_new": 9.525,
+     "vol_old": 9023.9,
+     "vol_new": 10744.0
+    },
+    {
+     "state": "FT-0",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -15.0,
+     "t_old": 8.0,
+     "t_new": 9.525,
+     "vol_old": 9023.9,
+     "vol_new": 10744.0
+    }
+   ],
+   "runtime_s": 322
+  },
+  "g-ft1": {
+   "key": "FT-1",
+   "n_parts": 551,
+   "clashes": [],
+   "n_contacts": 137,
+   "gusset_contacts": [],
+   "beam_hits": [],
+   "swapped": [
+    {
+     "state": "FT-1",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -100.6,
+     "t_old": 8.0,
+     "t_new": 9.525,
+     "vol_old": 9023.9,
+     "vol_new": 10744.0
+    },
+    {
+     "state": "FT-1",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -15.0,
+     "t_old": 8.0,
+     "t_new": 9.525,
+     "vol_old": 9023.9,
+     "vol_new": 10744.0
+    }
+   ],
+   "runtime_s": 503
+  }
+ },
+ "holddown_lanes": {
+  "h-ft1": {
+   "key": "FT-1",
+   "n_parts": 551,
+   "clashes": [],
+   "n_contacts": 137,
+   "beam_hits": [],
+   "swapped": [
+    {
+     "state": "?",
+     "name": "MK-15d",
+     "y_top": 25.6,
+     "vol_model": 1580.7,
+     "vol_quoted": 1539.0,
+     "outside_model_mm3": 25.71
+    }
+   ],
+   "runtime_s": 436
+  },
+  "h-ft1v": {
+   "key": "FT-1V",
+   "n_parts": 573,
+   "clashes": [],
+   "n_contacts": 165,
+   "beam_hits": [],
+   "swapped": [
+    {
+     "state": "?",
+     "name": "MK-15d",
+     "y_top": 25.6,
+     "vol_model": 1580.7,
+     "vol_quoted": 1539.0,
+     "outside_model_mm3": 25.71
+    }
+   ],
+   "runtime_s": 680
+  }
+ },
+ "cube_lanes": {
+  "c-ft1v": {
+   "key": "FT-1V",
+   "n_parts": 573,
+   "clashes": [],
+   "n_contacts": 166,
+   "beam_hits": [],
+   "swapped": [
+    {
+     "state": "FT-1V",
+     "name": "Carriage bracket and arm (MK-08)",
+     "y": null,
+     "xc": 37.5,
+     "z_powder_plane": 13.34,
+     "vol_model": 33196.2,
+     "vol_flat": 28107.3,
+     "outside_model_mm3": 1275.3
+    },
+    {
+     "state": "FT-1V",
+     "name": "Stage shield (MK-12)",
+     "y": null,
+     "z_deck_top": -39.37,
+     "vol_model": 11702.1,
+     "vol_flat": 10751.4,
+     "outside_model_mm3": 85.5
+    }
+   ],
+   "sweep": {
+    "n": 13,
+    "travel": [
+     -45.8,
+     55.8
+    ],
+    "clashes": [],
+    "gaps": [
+     {
+      "part": "Stage shield (MK-12)",
+      "min_gap_mm": 1.65,
+      "at_hx": -45.8
+     },
+     {
+      "part": "Zaber X-LSM100B-E03 recoater stage",
+      "min_gap_mm": 4.01,
+      "at_hx": -45.8
+     },
+     {
+      "part": "FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6)",
+      "min_gap_mm": 9.77,
+      "at_hx": 47.3
+     },
+     {
+      "part": "Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",
+      "min_gap_mm": 11.5,
+      "at_hx": 13.5
+     },
+     {
+      "part": "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss to the union, FT-1V",
+      "min_gap_mm": 13.74,
+      "at_hx": 21.9
+     },
+     {
+      "part": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "min_gap_mm": 14.68,
+      "at_hx": -45.8
+     },
+     {
+      "part": "Exhaust collector (MK-11)",
+      "min_gap_mm": 17.0,
+      "at_hx": -37.3
+     },
+     {
+      "part": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the cube's feedthrough 1",
+      "min_gap_mm": 17.42,
+      "at_hx": -45.8
+     },
+     {
+      "part": "FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded through (class)",
+      "min_gap_mm": 17.85,
+      "at_hx": 55.8
+     },
+     {
+      "part": "Well block, \u00d840.00 bore (MK-03)",
+      "min_gap_mm": 20.0,
+      "at_hx": -45.8
+     }
+    ]
+   },
+   "sweep_as_drawn": {
+    "n": 13,
+    "travel": [
+     -45.8,
+     55.8
+    ],
+    "clashes": [],
+    "gaps": [
+     {
+      "part": "Stage shield (MK-12)",
+      "min_gap_mm": 1.35,
+      "at_hx": -45.8
+     },
+     {
+      "part": "Zaber X-LSM100B-E03 recoater stage",
+      "min_gap_mm": 4.01,
+      "at_hx": -45.8
+     },
+     {
+      "part": "FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6)",
+      "min_gap_mm": 9.77,
+      "at_hx": 47.3
+     },
+     {
+      "part": "Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",
+      "min_gap_mm": 11.5,
+      "at_hx": 13.5
+     },
+     {
+      "part": "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss to the union, FT-1V",
+      "min_gap_mm": 13.74,
+      "at_hx": 21.9
+     },
+     {
+      "part": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "min_gap_mm": 14.36,
+      "at_hx": -45.8
+     },
+     {
+      "part": "Exhaust collector (MK-11)",
+      "min_gap_mm": 17.0,
+      "at_hx": -37.3
+     },
+     {
+      "part": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the cube's feedthrough 1",
+      "min_gap_mm": 17.42,
+      "at_hx": -45.8
+     },
+     {
+      "part": "FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded through (class)",
+      "min_gap_mm": 17.85,
+      "at_hx": 55.8
+     },
+     {
+      "part": "Well block, \u00d840.00 bore (MK-03)",
+      "min_gap_mm": 20.0,
+      "at_hx": -45.8
+     }
+    ]
+   },
+   "runtime_s": 612
+  }
+ },
+ "sight_lanes": {
+  "s-g": {
+   "lane": "s-g",
+   "as_drawn": {
+    "FT-0": {
+     "hopper at the right park (hx 37.5)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     },
+     "hopper at the left park (hx -33.6)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     }
+    },
+    "FT-1": {
+     "hopper at the right park (hx 76.5)": {
+      "camera_sees_pct": 99.5,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 66.7
+     }
+    }
+   },
+   "swapped": {
+    "FT-0": {
+     "hopper at the right park (hx 37.5)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     },
+     "hopper at the left park (hx -33.6)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     }
+    },
+    "FT-1": {
+     "hopper at the right park (hx 76.5)": {
+      "camera_sees_pct": 99.5,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 66.7
+     }
+    }
+   },
+   "swap_log": [
+    {
+     "state": "FT-0",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -100.6,
+     "t_old": 8.0,
+     "t_new": 11.05,
+     "vol_old": 9023.9,
+     "vol_new": 12464.2
+    },
+    {
+     "state": "FT-0",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -15.0,
+     "t_old": 8.0,
+     "t_new": 11.05,
+     "vol_old": 9023.9,
+     "vol_new": 12464.2
+    },
+    {
+     "state": "?",
+     "name": "MK-15d",
+     "y_top": 25.6,
+     "vol_model": 1580.7,
+     "vol_quoted": 1539.0,
+     "outside_model_mm3": 25.71
+    },
+    {
+     "state": "FT-1",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -100.6,
+     "t_old": 8.0,
+     "t_new": 11.05,
+     "vol_old": 9023.9,
+     "vol_new": 12464.2
+    },
+    {
+     "state": "FT-1",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -15.0,
+     "t_old": 8.0,
+     "t_new": 11.05,
+     "vol_old": 9023.9,
+     "vol_new": 12464.2
+    }
+   ],
+   "wall_s": 478
+  },
+  "s-c": {
+   "lane": "s-c",
+   "as_drawn": {
+    "FT-1V": {
+     "hopper at the right park (hx 37.5)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     },
+     "hopper at the left park (hx -33.6)": {
+      "camera_sees_pct": 82.6,
+      "MON2_lights_pct": 0.0,
+      "MON3_lights_pct": 90.8
+     }
+    }
+   },
+   "swapped": {
+    "FT-1V": {
+     "hopper at the right park (hx 37.5)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     },
+     "hopper at the left park (hx -33.6)": {
+      "camera_sees_pct": 82.6,
+      "MON2_lights_pct": 0.0,
+      "MON3_lights_pct": 90.8
+     }
+    }
+   },
+   "swap_log": [
+    {
+     "state": "FT-1V",
+     "name": "Carriage bracket and arm (MK-08)",
+     "y": null,
+     "xc": 37.5,
+     "z_powder_plane": 13.34,
+     "vol_model": 33196.2,
+     "vol_flat": 28107.3,
+     "outside_model_mm3": 1275.3
+    },
+    {
+     "state": "FT-1V",
+     "name": "Stage shield (MK-12)",
+     "y": null,
+     "z_deck_top": -39.37,
+     "vol_model": 11702.1,
+     "vol_flat": 10751.4,
+     "outside_model_mm3": 85.5
+    }
+   ],
+   "wall_s": 517
+  }
+ },
+ "sweep_lanes": {},
+ "key_gaps": {
+  "state": "FT-1V",
+  "recoater": [
+   {
+    "at": "hx=-45.8",
+    "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 0.19
+   },
+   {
+    "at": "hx=-37.3",
+    "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 0.19
+   },
+   {
+    "at": "hx=55.8",
+    "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 0.19
+   },
+   {
+    "at": "hx=-45.8",
+    "mover": "Carriage bracket and arm (MK-08)",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 1.65
+   },
+   {
+    "at": "hx=-37.3",
+    "mover": "Carriage bracket and arm (MK-08)",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 1.65
+   },
+   {
+    "at": "hx=55.8",
+    "mover": "Carriage bracket and arm (MK-08)",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 1.65
+   },
+   {
+    "at": "hx=-45.8",
+    "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 2.4
+   },
+   {
+    "at": "hx=-37.3",
+    "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 2.4
+   },
+   {
+    "at": "hx=55.8",
+    "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 2.4
+   },
+   {
+    "at": "hx=-45.8",
+    "mover": "X-LSM carriage",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 3.09
+   },
+   {
+    "at": "hx=-37.3",
+    "mover": "X-LSM carriage",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 3.09
+   },
+   {
+    "at": "hx=55.8",
+    "mover": "X-LSM carriage",
+    "part": "Stage shield (MK-12)",
+    "volume_mm3": 0.0,
+    "gap_mm": 3.09
+   },
+   {
+    "at": "hx=-37.3",
+    "mover": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "volume_mm3": 0.0,
+    "gap_mm": 9.76
+   },
+   {
+    "at": "hx=-37.3",
+    "mover": "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+    "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "volume_mm3": 0.0,
+    "gap_mm": 20.92
+   },
+   {
+    "at": "hx=-37.3",
+    "mover": "Carriage bracket and arm (MK-08)",
+    "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "volume_mm3": 0.0,
+    "gap_mm": 32.43
+   },
+   {
+    "at": "hx=-45.8",
+    "mover": "Carriage bracket and arm (MK-08)",
+    "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "volume_mm3": 0.0,
+    "gap_mm": 36.7
+   }
+  ],
+  "piston": [
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Well block, \u00d840.00 bore (MK-03)",
+    "volume_mm3": 0.0,
+    "gap_mm": 0.2
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Well block, \u00d840.00 bore (MK-03)",
+    "volume_mm3": 0.0,
+    "gap_mm": 0.2
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Cord clamp (MK-08)",
+    "volume_mm3": 0.0,
+    "gap_mm": 3.7
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+    "volume_mm3": 0.0,
+    "gap_mm": 3.95
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Silicone-cord blade, 3 mm, 46 long",
+    "volume_mm3": 0.0,
+    "gap_mm": 4.2
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Rod gland plate, 2 O-rings (MK-07)",
+    "volume_mm3": 0.0,
+    "gap_mm": 5.26
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Slot nozzle 45 x 4 mm (MK-11)",
+    "volume_mm3": 0.0,
+    "gap_mm": 7.2
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Exhaust collector (MK-11)",
+    "volume_mm3": 0.0,
+    "gap_mm": 7.2
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "volume_mm3": 0.0,
+    "gap_mm": 7.87
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Cube bottom plate P108171, bored for the rod gland (MK-14)",
+    "volume_mm3": 0.0,
+    "gap_mm": 7.88
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Well-block thermocouple, 1/16 in. type K (MON6)",
+    "volume_mm3": 0.0,
+    "gap_mm": 8.1
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Well-block thermocouple, 1/16 in. type K (MON6)",
+    "volume_mm3": 0.0,
+    "gap_mm": 8.1
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+    "volume_mm3": 0.0,
+    "gap_mm": 8.58
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Silicone-cord blade, 3 mm, 46 long",
+    "volume_mm3": 0.0,
+    "gap_mm": 15.96
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Slot nozzle 45 x 4 mm (MK-11)",
+    "volume_mm3": 0.0,
+    "gap_mm": 16.64
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Exhaust collector (MK-11)",
+    "volume_mm3": 0.0,
+    "gap_mm": 16.64
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+    "volume_mm3": 0.0,
+    "gap_mm": 17.37
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",
+    "volume_mm3": 0.0,
+    "gap_mm": 25.92
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Carriage bracket and arm (MK-08)",
+    "volume_mm3": 0.0,
+    "gap_mm": 28.49
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",
+    "volume_mm3": 0.0,
+    "gap_mm": 29.95
+   },
+   {
+    "at": "pz=-15",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "volume_mm3": 0.0,
+    "gap_mm": 32.16
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "volume_mm3": 0.0,
+    "gap_mm": 32.16
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Carriage bracket and arm (MK-08)",
+    "volume_mm3": 0.0,
+    "gap_mm": 42.7
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "T-slot base and support rails",
+    "volume_mm3": 0.0,
+    "gap_mm": 66.35
+   },
+   {
+    "at": "pz=-15",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "T-slot base and support rails",
+    "volume_mm3": 0.0,
+    "gap_mm": 66.76
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Ideal Vacuum 12 in. Cube frame P107540",
+    "volume_mm3": 0.0,
+    "gap_mm": 69.78
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Cube O-rings P108428 (6, Viton)",
+    "volume_mm3": 0.0,
+    "gap_mm": 78.95
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Ideal Vacuum 12 in. Cube frame P107540",
+    "volume_mm3": 0.0,
+    "gap_mm": 80.18
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)",
+    "volume_mm3": 0.0,
+    "gap_mm": 84.51
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Cube O-rings P108428 (6, Viton)",
+    "volume_mm3": 0.0,
+    "gap_mm": 91.81
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)",
+    "volume_mm3": 0.0,
+    "gap_mm": 96.16
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "KF-25 bulkhead U-clamps P108102 with their #10 screws",
+    "volume_mm3": 0.0,
+    "gap_mm": 112.7
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "KF-25 bulkhead U-clamps P108102 with their #10 screws",
+    "volume_mm3": 0.0,
+    "gap_mm": 113.26
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "volume_mm3": 0.0,
+    "gap_mm": 114.43
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "volume_mm3": 0.0,
+    "gap_mm": 114.43
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "volume_mm3": 0.0,
+    "gap_mm": 114.86
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+    "volume_mm3": 0.0,
+    "gap_mm": 116.05
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "volume_mm3": 0.0,
+    "gap_mm": 148.02
+   },
+   {
+    "at": "pz=-15",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "volume_mm3": 0.0,
+    "gap_mm": 150.19
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "volume_mm3": 0.0,
+    "gap_mm": 159.17
+   },
+   {
+    "at": "pz=-15",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "volume_mm3": 0.0,
+    "gap_mm": 161.96
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "volume_mm3": 0.0,
+    "gap_mm": 162.44
+   },
+   {
+    "at": "pz=-15",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "volume_mm3": 0.0,
+    "gap_mm": 164.36
+   },
+   {
+    "at": "pz=-15",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Gantry uprights",
+    "volume_mm3": 0.0,
+    "gap_mm": 186.48
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Gantry uprights",
+    "volume_mm3": 0.0,
+    "gap_mm": 186.48
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "volume_mm3": 0.0,
+    "gap_mm": 214.07
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 0.0,
+    "gap_mm": 217.9
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "volume_mm3": 0.0,
+    "gap_mm": 220.08
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 0.0,
+    "gap_mm": 222.11
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "volume_mm3": 0.0,
+    "gap_mm": 222.94
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "volume_mm3": 0.0,
+    "gap_mm": 223.75
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "volume_mm3": 0.0,
+    "gap_mm": 224.59
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "volume_mm3": 0.0,
+    "gap_mm": 225.75
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Gantry uprights",
+    "volume_mm3": 0.0,
+    "gap_mm": 227.02
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Gantry uprights",
+    "volume_mm3": 0.0,
+    "gap_mm": 227.02
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "volume_mm3": 0.0,
+    "gap_mm": 227.98
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "volume_mm3": 0.0,
+    "gap_mm": 233.49
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "volume_mm3": 0.0,
+    "gap_mm": 235.46
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "volume_mm3": 0.0,
+    "gap_mm": 238.09
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+    "volume_mm3": 0.0,
+    "gap_mm": 258.99
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+    "volume_mm3": 0.0,
+    "gap_mm": 258.99
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "volume_mm3": 0.0,
+    "gap_mm": 312.46
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "volume_mm3": 0.0,
+    "gap_mm": 315.64
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "volume_mm3": 0.0,
+    "gap_mm": 316.15
+   },
+   {
+    "at": "pz=-15",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "volume_mm3": 0.0,
+    "gap_mm": 324.38
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Head cooling water out hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 334.76
+   },
+   {
+    "at": "pz=-15",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Head cooling water out hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 334.8
+   },
+   {
+    "at": "pz=+5",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Head cooling water in hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 340.61
+   },
+   {
+    "at": "pz=-15",
+    "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "part": "Head cooling water in hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 340.64
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Head purge air hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 361.35
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Head purge air hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 361.35
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Head cooling water out hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 367.96
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Head cooling water out hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 367.96
+   },
+   {
+    "at": "pz=-15",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Head cooling water in hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 374.66
+   },
+   {
+    "at": "pz=+5",
+    "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "part": "Head cooling water in hose, \u00d86 PU (L7)",
+    "volume_mm3": 0.0,
+    "gap_mm": 374.66
+   }
+  ],
+  "swap_log": [
+   {
+    "state": "?",
+    "name": "MK-15d",
+    "y_top": 25.6,
+    "vol_model": 1580.7,
+    "vol_quoted": 1539.0,
+    "outside_model_mm3": 25.71
+   },
+   {
+    "state": "FT-1V",
+    "bed": null,
+    "name": "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "d_old": 39.8,
+    "d_new": 39.6,
+    "vol_old": 7368.7,
+    "vol_new": 7293.9
+   },
+   {
+    "state": "FT-1V",
+    "name": "Carriage bracket and arm (MK-08)",
+    "y": null,
+    "xc": -45.8,
+    "z_powder_plane": 13.34,
+    "vol_model": 33196.2,
+    "vol_flat": 28107.3,
+    "outside_model_mm3": 1275.3
+   },
+   {
+    "state": "FT-1V",
+    "name": "Stage shield (MK-12)",
+    "y": null,
+    "z_deck_top": -39.37,
+    "vol_model": 11702.1,
+    "vol_flat": 10751.4,
+    "outside_model_mm3": 85.5
+   }
+  ],
+  "wall_s": 674
+ },
+ "gusset_clearance": {
+  "note": "the nearest parts to each MK-09g trapezoid, as drawn (8.0) and as cut (9.525): exact distances (OpenCascade's BRepExtrema through cadquery's Shape.distance) to every other part whose box comes within `reach` mm",
+  "t_drawn": 8.0,
+  "t_cut": 9.525,
+  "states": {
+   "S1": [
+    {
+     "y": -100.6,
+     "nearest": [
+      {
+       "part": "Scan-head flange plate (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Head-plate top flange on both cross-beams (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Flange-to-beam angle brackets (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 1.25,
+       "cut_mm": 0.487,
+       "cut_grow_plus_y_mm": 1.25,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+       "pid": "L3",
+       "drawn_mm": 2.0,
+       "cut_mm": 2.0,
+       "cut_grow_plus_y_mm": 2.0,
+       "cut_grow_minus_y_mm": 2.0
+      },
+      {
+       "part": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+       "pid": "L3",
+       "drawn_mm": 9.3,
+       "cut_mm": 9.3,
+       "cut_grow_plus_y_mm": 9.3,
+       "cut_grow_minus_y_mm": 9.3
+      },
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+       "pid": "L3",
+       "drawn_mm": 27.579,
+       "cut_mm": 27.579,
+       "cut_grow_plus_y_mm": 27.579,
+       "cut_grow_minus_y_mm": 27.579
+      }
+     ]
+    },
+    {
+     "y": -15.0,
+     "nearest": [
+      {
+       "part": "Scan-head flange plate (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Head-plate top flange on both cross-beams (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+       "pid": "",
+       "drawn_mm": 1.62,
+       "cut_mm": 0.857,
+       "cut_grow_plus_y_mm": 0.095,
+       "cut_grow_minus_y_mm": 1.62
+      },
+      {
+       "part": "+-15 V plug at the head (DB-9) [plug]",
+       "pid": "L6",
+       "drawn_mm": 2.42,
+       "cut_mm": 1.657,
+       "cut_grow_plus_y_mm": 0.895,
+       "cut_grow_minus_y_mm": 2.42
+      },
+      {
+       "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+       "pid": "L3",
+       "drawn_mm": 2.0,
+       "cut_mm": 2.0,
+       "cut_grow_plus_y_mm": 2.0,
+       "cut_grow_minus_y_mm": 2.0
+      },
+      {
+       "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+       "pid": "L6",
+       "drawn_mm": 6.12,
+       "cut_mm": 5.357,
+       "cut_grow_plus_y_mm": 4.595,
+       "cut_grow_minus_y_mm": 6.12
+      }
+     ]
+    }
+   ],
+   "S2": [
+    {
+     "y": -100.6,
+     "nearest": [
+      {
+       "part": "Scan-head flange plate (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Head-plate top flange on both cross-beams (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Flange-to-beam angle brackets (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 1.25,
+       "cut_mm": 0.487,
+       "cut_grow_plus_y_mm": 1.25,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+       "pid": "L3",
+       "drawn_mm": 2.0,
+       "cut_mm": 2.0,
+       "cut_grow_plus_y_mm": 2.0,
+       "cut_grow_minus_y_mm": 2.0
+      },
+      {
+       "part": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+       "pid": "L3",
+       "drawn_mm": 9.3,
+       "cut_mm": 9.3,
+       "cut_grow_plus_y_mm": 9.3,
+       "cut_grow_minus_y_mm": 9.3
+      },
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+       "pid": "L3",
+       "drawn_mm": 27.579,
+       "cut_mm": 27.579,
+       "cut_grow_plus_y_mm": 27.579,
+       "cut_grow_minus_y_mm": 27.579
+      }
+     ]
+    },
+    {
+     "y": -15.0,
+     "nearest": [
+      {
+       "part": "Scan-head flange plate (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Head-plate top flange on both cross-beams (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+       "pid": "",
+       "drawn_mm": 1.62,
+       "cut_mm": 0.857,
+       "cut_grow_plus_y_mm": 0.095,
+       "cut_grow_minus_y_mm": 1.62
+      },
+      {
+       "part": "+-15 V plug at the head (DB-9) [plug]",
+       "pid": "L6",
+       "drawn_mm": 2.42,
+       "cut_mm": 1.657,
+       "cut_grow_plus_y_mm": 0.895,
+       "cut_grow_minus_y_mm": 2.42
+      },
+      {
+       "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+       "pid": "L3",
+       "drawn_mm": 2.0,
+       "cut_mm": 2.0,
+       "cut_grow_plus_y_mm": 2.0,
+       "cut_grow_minus_y_mm": 2.0
+      },
+      {
+       "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+       "pid": "L6",
+       "drawn_mm": 6.12,
+       "cut_mm": 5.357,
+       "cut_grow_plus_y_mm": 4.595,
+       "cut_grow_minus_y_mm": 6.12
+      }
+     ]
+    }
+   ],
+   "FT-0": [
+    {
+     "y": -100.6,
+     "nearest": [
+      {
+       "part": "Scan-head flange plate (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Head-plate top flange on both cross-beams (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Flange-to-beam angle brackets (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 1.25,
+       "cut_mm": 0.487,
+       "cut_grow_plus_y_mm": 1.25,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+       "pid": "L3",
+       "drawn_mm": 2.0,
+       "cut_mm": 2.0,
+       "cut_grow_plus_y_mm": 2.0,
+       "cut_grow_minus_y_mm": 2.0
+      },
+      {
+       "part": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+       "pid": "L3",
+       "drawn_mm": 9.3,
+       "cut_mm": 9.3,
+       "cut_grow_plus_y_mm": 9.3,
+       "cut_grow_minus_y_mm": 9.3
+      },
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+       "pid": "L3",
+       "drawn_mm": 27.579,
+       "cut_mm": 27.579,
+       "cut_grow_plus_y_mm": 27.579,
+       "cut_grow_minus_y_mm": 27.579
+      }
+     ]
+    },
+    {
+     "y": -15.0,
+     "nearest": [
+      {
+       "part": "Scan-head flange plate (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Head-plate top flange on both cross-beams (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+       "pid": "",
+       "drawn_mm": 1.62,
+       "cut_mm": 0.857,
+       "cut_grow_plus_y_mm": 0.095,
+       "cut_grow_minus_y_mm": 1.62
+      },
+      {
+       "part": "+-15 V plug at the head (DB-9) [plug]",
+       "pid": "L6",
+       "drawn_mm": 2.42,
+       "cut_mm": 1.657,
+       "cut_grow_plus_y_mm": 0.895,
+       "cut_grow_minus_y_mm": 2.42
+      },
+      {
+       "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+       "pid": "L3",
+       "drawn_mm": 2.0,
+       "cut_mm": 2.0,
+       "cut_grow_plus_y_mm": 2.0,
+       "cut_grow_minus_y_mm": 2.0
+      },
+      {
+       "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+       "pid": "L6",
+       "drawn_mm": 6.12,
+       "cut_mm": 5.357,
+       "cut_grow_plus_y_mm": 4.595,
+       "cut_grow_minus_y_mm": 6.12
+      }
+     ]
+    }
+   ],
+   "FT-1": [
+    {
+     "y": -100.6,
+     "nearest": [
+      {
+       "part": "Scan-head flange plate (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Head-plate top flange on both cross-beams (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Flange-to-beam angle brackets (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 1.25,
+       "cut_mm": 0.487,
+       "cut_grow_plus_y_mm": 1.25,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+       "pid": "L3",
+       "drawn_mm": 2.0,
+       "cut_mm": 2.0,
+       "cut_grow_plus_y_mm": 2.0,
+       "cut_grow_minus_y_mm": 2.0
+      },
+      {
+       "part": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+       "pid": "L3",
+       "drawn_mm": 9.3,
+       "cut_mm": 9.3,
+       "cut_grow_plus_y_mm": 9.3,
+       "cut_grow_minus_y_mm": 9.3
+      },
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+       "pid": "L3",
+       "drawn_mm": 27.579,
+       "cut_mm": 27.579,
+       "cut_grow_plus_y_mm": 27.579,
+       "cut_grow_minus_y_mm": 27.579
+      }
+     ]
+    },
+    {
+     "y": -15.0,
+     "nearest": [
+      {
+       "part": "Scan-head flange plate (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Head-plate top flange on both cross-beams (MK-09)",
+       "pid": "MK-09",
+       "drawn_mm": 0.0,
+       "cut_mm": 0.0,
+       "cut_grow_plus_y_mm": 0.0,
+       "cut_grow_minus_y_mm": 0.0
+      },
+      {
+       "part": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+       "pid": "",
+       "drawn_mm": 1.62,
+       "cut_mm": 0.857,
+       "cut_grow_plus_y_mm": 0.095,
+       "cut_grow_minus_y_mm": 1.62
+      },
+      {
+       "part": "+-15 V plug at the head (DB-9) [plug]",
+       "pid": "L6",
+       "drawn_mm": 2.42,
+       "cut_mm": 1.657,
+       "cut_grow_plus_y_mm": 0.895,
+       "cut_grow_minus_y_mm": 2.42
+      },
+      {
+       "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+       "pid": "L3",
+       "drawn_mm": 2.0,
+       "cut_mm": 2.0,
+       "cut_grow_plus_y_mm": 2.0,
+       "cut_grow_minus_y_mm": 2.0
+      },
+      {
+       "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+       "pid": "L6",
+       "drawn_mm": 6.12,
+       "cut_mm": 5.357,
+       "cut_grow_plus_y_mm": 4.595,
+       "cut_grow_minus_y_mm": 6.12
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,2275 @@
+{
+ "gantry": "four_post_braced_front_g3",
+ "states": {
+  "FT-1 (bed d40)": {
+   "n_parts": 544,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Bench top",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1120.1,
+     "why": "#10 wood screws into the bench"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1185.4,
+     "why": "M12 into the post's end tap"
+    },
+    {
+     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "b": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "volume_mm3": 1104.1,
+     "why": "M8 into the braces' end taps (80/20 30-7059)"
+    },
+    {
+     "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+     "volume_mm3": 1187.5,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+     "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+     "volume_mm3": 1321.1,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "volume_mm3": 8370.3,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+     "b": "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)",
+     "volume_mm3": 5913.7,
+     "why": "lens nose screwed into the head (M85 x 1)"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [plug]",
+     "volume_mm3": 34703.1,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1218.4,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [plug]",
+     "volume_mm3": 17875.3,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.6,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water in hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water out hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
+    },
+    {
+     "a": "LINOS label",
+     "b": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "volume_mm3": 21.7,
+     "why": "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 38908.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
+     "volume_mm3": 1608.5,
+     "why": "restrictor on the laser's rear connector strip"
+    },
+    {
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7087.0,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
+    },
+    {
+     "a": "Fiber supports: M6 button heads (8) (L12)",
+     "b": "Fiber supports: 13117 T-nuts (8) (L12)",
+     "volume_mm3": 1271.2,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Poured-in-place door gasket",
+     "volume_mm3": 4704.6,
+     "why": "the bead pressed on the collar's rolled edge, as Saginaw's STEP has it"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+     "volume_mm3": 15.4,
+     "why": "latch cam behind the rim's lip"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 553.9,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 394.6,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "IP68 cable glands M16, back wall (spare)",
+     "volume_mm3": 373.5,
+     "why": "gland in the back wall"
+    },
+    {
+     "a": "Poured-in-place door gasket",
+     "b": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+     "volume_mm3": 939.7,
+     "why": "latch inside the gasket line"
+    },
+    {
+     "a": "Box door (the lid): window bore, camera port",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 2979.2,
+     "why": "hinge on the door"
+    },
+    {
+     "a": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+     "b": "Quarter-turn latch cams (2, under the flange)",
+     "volume_mm3": 2747.8,
+     "why": "the cam on the latch's shaft"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' L-pins (2)",
+     "volume_mm3": 989.5,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 1537.8,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+     "b": "Stud nuts, 3/8-16 (2)",
+     "volume_mm3": 1.3,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 0.9,
+     "why": "leads leave the cartridges"
+    },
+    {
+     "a": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "volume_mm3": 0.9,
+     "why": "heaters in their holes"
+    },
+    {
+     "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "volume_mm3": 4.7,
+     "why": "leads leave the cartridges"
+    },
+    {
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+     "b": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+     "volume_mm3": 200.7,
+     "why": "leads from the heaters"
+    },
+    {
+     "a": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 137.2,
+     "why": "leads through the gland"
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "volume_mm3": 0.6,
+     "why": "leads down the rod's bore"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "X-LSM carriage",
+     "volume_mm3": 25.7,
+     "why": "the stage's own carriage"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 681.5,
+     "why": "knob and connectors in the controller housing"
+    },
+    {
+     "a": "X-LSM carriage",
+     "b": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+     "volume_mm3": 20.0,
+     "why": "M3 in the carriage's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Carriage bracket and arm (MK-08)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+     "volume_mm3": 23.3,
+     "why": "M3 in the arm's and bracket's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+     "volume_mm3": 9.1,
+     "why": "through the end wall from inside"
+    },
+    {
+     "a": "Cord clamp (MK-08)",
+     "b": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+     "volume_mm3": 3.6,
+     "why": "M2 in the clamp's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+     "b": "Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+     "volume_mm3": 942.0,
+     "why": "the weight's own sweep"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    },
+    {
+     "a": "X-VSR20A M8 cable: X-USBDC to the PC",
+     "b": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 163.8,
+     "why": "plug on the stage's connector"
+    },
+    {
+     "a": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+     "b": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+     "volume_mm3": 162.5,
+     "why": "the key in its switch's head"
+    },
+    {
+     "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+     "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float tube",
+     "volume_mm3": 8573.3,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+     "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float",
+     "volume_mm3": 2120.5,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+     "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): scale",
+     "volume_mm3": 16092.4,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float tube",
+     "b": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float",
+     "volume_mm3": 21.7,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Gas panel: RMC-104 inlet bushing, 1/2 MNPT x 3/8 FNPT (McMaster 50785K66)",
+     "b": "Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA 022 (McMaster 79215A713)",
+     "volume_mm3": 208.2,
+     "why": "3/8 NPT made up in the bushing"
+    },
+    {
+     "a": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",
+     "b": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+     "volume_mm3": 352.6,
+     "why": "the valve's bodies and its 1/4 NPT fittings"
+    },
+    {
+     "a": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",
+     "b": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+     "volume_mm3": 352.6,
+     "why": "the valve's bodies and its 1/4 NPT fittings"
+    },
+    {
+     "a": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body",
+     "b": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): bonnet",
+     "volume_mm3": 17.0,
+     "why": "the valve's bodies and its 1/4 NPT fittings"
+    },
+    {
+     "a": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body",
+     "b": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+     "volume_mm3": 397.0,
+     "why": "the valve's bodies and its 1/4 NPT fittings"
+    },
+    {
+     "a": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body",
+     "b": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+     "volume_mm3": 397.0,
+     "why": "the valve's bodies and its 1/4 NPT fittings"
+    },
+    {
+     "a": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): bonnet",
+     "b": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): knob",
+     "volume_mm3": 1.5,
+     "why": "the valve's bodies and its 1/4 NPT fittings"
+    },
+    {
+     "a": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing",
+     "b": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): window",
+     "volume_mm3": 35.2,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing",
+     "b": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): display",
+     "volume_mm3": 3.8,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing",
+     "b": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): grille",
+     "volume_mm3": 1.0,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): window",
+     "b": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): display",
+     "volume_mm3": 234.0,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+     "b": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",
+     "volume_mm3": 33953.6,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+     "b": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a",
+     "volume_mm3": 272.6,
+     "why": "CGA 580 nut on the valve's outlet"
+    },
+    {
+     "a": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+     "b": "Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): a",
+     "volume_mm3": 272.6,
+     "why": "CGA 580 nut on the valve's outlet"
+    },
+    {
+     "a": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): header",
+     "b": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves",
+     "volume_mm3": 29931.5,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): header",
+     "b": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): u bolt",
+     "volume_mm3": 957.5,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves",
+     "b": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+     "volume_mm3": 452.4,
+     "why": "CGA 580 nut on the header's inlet"
+    },
+    {
+     "a": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves",
+     "b": "Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+     "volume_mm3": 452.4,
+     "why": "CGA 580 nut on the header's inlet"
+    },
+    {
+     "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+     "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges",
+     "volume_mm3": 779.1,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+     "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet",
+     "volume_mm3": 242.0,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+     "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
+     "volume_mm3": 2457.8,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)",
+     "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+     "volume_mm3": 37.5,
+     "why": "1/2 NPT in the housing's inlet"
+    },
+    {
+     "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+     "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+     "volume_mm3": 28.4,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+     "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips",
+     "volume_mm3": 119.8,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+     "b": "Exhaust HEPA cradle (made: 6061, a V on the bench)",
+     "volume_mm3": 1403.5,
+     "why": "housing resting in its V blocks (line contact)"
+    },
+    {
+     "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+     "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips",
+     "volume_mm3": 11.8,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+     "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): hepa element",
+     "volume_mm3": 15733.3,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
+     "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window",
+     "volume_mm3": 35.2,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
+     "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display",
+     "volume_mm3": 3.8,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
+     "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille",
+     "volume_mm3": 1.0,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window",
+     "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display",
+     "volume_mm3": 234.0,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+     "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): lid hinges",
+     "volume_mm3": 548.0,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+     "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display",
+     "volume_mm3": 32.6,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+     "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay",
+     "volume_mm3": 219.2,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display",
+     "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay",
+     "volume_mm3": 1987.1,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): sensor housing",
+     "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
+     "volume_mm3": 282.4,
+     "why": "bodies of one part"
+    },
+    {
+     "a": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 16.1,
+     "why": "leads through the gland"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+     "volume_mm3": 267.2,
+     "why": "plug on the stage's connector"
+    },
+    {
+     "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+     "volume_mm3": 324.0,
+     "why": "plug on the stage's 'next' receptacle"
+    },
+    {
+     "a": "SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",
+     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door) [display]",
+     "volume_mm3": 320.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",
+     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals]",
+     "volume_mm3": 494.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",
+     "b": "SOLO SL4848-VR-D, zone 2 (block) (door) [display]",
+     "volume_mm3": 320.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SOLO SL4848-VR-D, zone 2 (block) (door) [case]",
+     "b": "SOLO SL4848-VR-D, zone 2 (block) (door) [terminals]",
+     "volume_mm3": 494.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [bezel]",
+     "b": "CN708 limit controller (K2, latching) (door) [display]",
+     "volume_mm3": 428.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [case]",
+     "b": "CN708 limit controller (K2, latching) (door) [terminals]",
+     "volume_mm3": 197.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [case]",
+     "b": "SDR-240-24, 24 V control supply [screws]",
+     "volume_mm3": 30.2,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [case]",
+     "b": "SDR-240-24, 24 V control supply [label]",
+     "volume_mm3": 636.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [case]",
+     "b": "SDR-240-24, 24 V control supply [led]",
+     "volume_mm3": 33.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+     "b": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
+     "volume_mm3": 821.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails]",
+     "volume_mm3": 259.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
+     "volume_mm3": 2.2,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
+     "volume_mm3": 9.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors]",
+     "volume_mm3": 106.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 134 posts]",
+     "volume_mm3": 21.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors]",
+     "volume_mm3": 55.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+     "volume_mm3": 25.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
+     "volume_mm3": 13.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "K1 heater contactor (E-stop, HEAT_EN) [body]",
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
+     "volume_mm3": 221.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
+     "b": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
+     "volume_mm3": 148.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "K2 heater contactor (CN708 limit) [body]",
+     "b": "K2 heater contactor (CN708 limit) [aux block]",
+     "volume_mm3": 13.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "K2 heater contactor (CN708 limit) [body]",
+     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
+     "volume_mm3": 221.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "K2 heater contactor (CN708 limit) [aux block]",
+     "b": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
+     "volume_mm3": 148.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 2: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 2: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [screws]",
+     "volume_mm3": 40.4,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [led]",
+     "volume_mm3": 3.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HRP-600-24 heater supply (24 V 27 A) [case]",
+     "b": "HRP-600-24 heater supply (24 V 27 A) [terminals, fan]",
+     "volume_mm3": 1178.1,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HRP-600-24 heater supply (24 V 27 A) [terminals, fan]",
+     "b": "HRP-600-24 heater supply (24 V 27 A) [screws]",
+     "volume_mm3": 570.2,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+     "volume_mm3": 51.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [adapter]",
+     "volume_mm3": 6254.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [screws]",
+     "volume_mm3": 79.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws]",
+     "volume_mm3": 2555.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+     "volume_mm3": 3.2,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [blocks]",
+     "volume_mm3": 158.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [adapter]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [blocks]",
+     "volume_mm3": 12509.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [housing]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [screws]",
+     "volume_mm3": 95.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "120 mm fan blowing on the enclosure (E7) [frame]",
+     "b": "120 mm fan blowing on the enclosure (E7) [rotor]",
+     "volume_mm3": 1.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "120 mm fan blowing on the enclosure (E7) [frame]",
+     "b": "120 mm fan blowing on the enclosure (E7) [leads]",
+     "volume_mm3": 28.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+     "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Cord clamp (MK-08)",
+     "clearance_mm": 3.44
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 46 long",
+     "clearance_mm": 3.94
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    },
+    {
+     "part": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+     "clearance_mm": 7.51
+    }
+   ]
+  }
+ },
+ "gas_vacuum": {
+  "FT-1 (bed d40)": {
+   "summary": {
+    "routes": 20,
+    "routes_failing": 0,
+    "fitting_ends": 30,
+    "nuts": 51,
+    "nuts_combination": 48,
+    "nuts_stubby_only": 2,
+    "nuts_crowfoot": 1,
+    "nuts_blocked": 0,
+    "backups": 11,
+    "backups_blocked": 0,
+    "bench": 20,
+    "bench_blocked_in_place": 7,
+    "by_hand": 0,
+    "by_hand_blocked": 0,
+    "seconds": 66
+   },
+   "bends": [
+    {
+     "route": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
+     "kind": "tube",
+     "od_mm": 6.35,
+     "length_mm": 231.5,
+     "bends": 2,
+     "min_r_mm": 14.2,
+     "smallest_r_mm": 14.2,
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 27.6,
+       "fitting": "bonded or open",
+       "need_mm": null,
+       "ok": null
+      },
+      {
+       "straight_mm": 75.5,
+       "fitting": "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead (nut)",
+       "need_mm": 20.6,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 133.1,
+     "bends": 3,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": 23.9,
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 6.1,
+       "fitting": "bonded or open",
+       "need_mm": null,
+       "ok": null
+      },
+      {
+       "straight_mm": 33.8,
+       "fitting": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in. (small)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1",
+     "kind": "tube",
+     "od_mm": 12.7,
+     "length_mm": 49.4,
+     "bends": 0,
+     "min_r_mm": 38.1,
+     "smallest_r_mm": "-",
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 49.4,
+       "fitting": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in. (big)",
+       "need_mm": 30.2,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 49.4,
+       "fitting": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) (in)",
+       "need_mm": 30.2,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Gas panel: 3/8 in. 304 tube, flowmeter to tee 1",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 112.5,
+     "bends": 1,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": 23.9,
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 41.6,
+       "fitting": "Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT (Swagelok SS-600-1-8) (tube)",
+       "need_mm": 23.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 33.4,
+       "fitting": "Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3) (a)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Gas panel: 3/8 in. 304 tube, tee 1 to G-01",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 44.6,
+     "bends": 0,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": "-",
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 44.6,
+       "fitting": "Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3) (b)",
+       "need_mm": 23.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 44.6,
+       "fitting": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in (tube)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Gas panel: 3/8 in. 304 tube, G-01 to tee 2",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 44.6,
+     "bends": 0,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": "-",
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 44.6,
+       "fitting": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out (tube)",
+       "need_mm": 23.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 44.6,
+       "fitting": "Gas panel: union tee 2, 3/8 in. (Swagelok SS-600-3) (a)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Gas panel: 3/8 in. 304 tube, tee 1 to the needle valve",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 49.5,
+     "bends": 0,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": "-",
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 49.5,
+       "fitting": "Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3) (branch)",
+       "need_mm": 23.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 49.5,
+       "fitting": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in (tube)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Gas panel: 3/8 in. 304 tube, needle valve to G-02",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 101.1,
+     "bends": 1,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": 23.9,
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 26.3,
+       "fitting": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out (tube)",
+       "need_mm": 23.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 37.3,
+       "fitting": "Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in (tube)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Gas panel: 3/8 in. 304 tube, G-02 to tee 2",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 222.2,
+     "bends": 1,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": 23.9,
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 37.3,
+       "fitting": "Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out (tube)",
+       "need_mm": 23.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 147.4,
+       "fitting": "Gas panel: union tee 2, 3/8 in. (Swagelok SS-600-3) (branch)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Gas panel: 3/8 in. 304 tube, tee 2 to tee 3",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 49.6,
+     "bends": 0,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": "-",
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 49.6,
+       "fitting": "Gas panel: union tee 2, 3/8 in. (Swagelok SS-600-3) (b)",
+       "need_mm": 23.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 49.6,
+       "fitting": "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3) (a)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Gas panel: 3/8 in. 304 tube, tee 3 to G-03",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 88.5,
+     "bends": 0,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": "-",
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 88.5,
+       "fitting": "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3) (branch)",
+       "need_mm": 23.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 88.5,
+       "fitting": "Gas panel: G-03 fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS) (tube)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Argon supply: pigtail 1, 24 in. stainless-braided PTFE (Harris 9103361)",
+     "kind": "hose",
+     "od_mm": 12.0,
+     "length_mm": 489.6,
+     "bends": "-",
+     "min_r_mm": 76.0,
+     "smallest_r_mm": 76.0,
+     "radius_ok": true,
+     "ends": [],
+     "ok": true
+    },
+    {
+     "route": "Argon supply: pigtail 2, 24 in. stainless-braided PTFE (Harris 9103361)",
+     "kind": "hose",
+     "od_mm": 12.0,
+     "length_mm": 489.6,
+     "bends": "-",
+     "min_r_mm": 76.0,
+     "smallest_r_mm": 76.0,
+     "radius_ok": true,
+     "ends": [],
+     "ok": true
+    },
+    {
+     "route": "Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",
+     "kind": "hose",
+     "od_mm": 14.28,
+     "length_mm": 3732.8,
+     "bends": "-",
+     "min_r_mm": 55.0,
+     "smallest_r_mm": 55.0,
+     "radius_ok": true,
+     "ends": [],
+     "ok": true
+    },
+    {
+     "route": "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+     "kind": "tube",
+     "od_mm": 9.53,
+     "length_mm": 330.1,
+     "bends": 3,
+     "min_r_mm": 23.9,
+     "smallest_r_mm": 23.9,
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 28.4,
+       "fitting": "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3) (b)",
+       "need_mm": 23.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 56.8,
+       "fitting": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS) (out)",
+       "need_mm": 23.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",
+     "kind": "tube",
+     "od_mm": 12.7,
+     "length_mm": 237.6,
+     "bends": 1,
+     "min_r_mm": 38.1,
+     "smallest_r_mm": 38.1,
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 44.5,
+       "fitting": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) (out)",
+       "need_mm": 30.2,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 133.3,
+       "fitting": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) (nut)",
+       "need_mm": 30.2,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+     "kind": "tube",
+     "od_mm": 12.7,
+     "length_mm": 649.3,
+     "bends": 2,
+     "min_r_mm": 38.1,
+     "smallest_r_mm": 38.1,
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 132.3,
+       "fitting": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) (out)",
+       "need_mm": 30.2,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 28.5,
+       "fitting": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS) (nut)",
+       "need_mm": 30.2,
+       "ok": "False"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector",
+     "kind": "tube",
+     "od_mm": 19.05,
+     "length_mm": 57.2,
+     "bends": 0,
+     "min_r_mm": 55.9,
+     "smallest_r_mm": "-",
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 57.2,
+       "fitting": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) (branch)",
+       "need_mm": 31.8,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 57.2,
+       "fitting": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS) (tube)",
+       "need_mm": 31.8,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Trace sample: 1/4 in. 316 tube, G-04 to the analyzer's inlet",
+     "kind": "tube",
+     "od_mm": 6.35,
+     "length_mm": 58.1,
+     "bends": 0,
+     "min_r_mm": 14.2,
+     "smallest_r_mm": "-",
+     "radius_ok": true,
+     "ends": [
+      {
+       "straight_mm": 58.1,
+       "fitting": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), out (tube)",
+       "need_mm": 20.6,
+       "ok": "True"
+      },
+      {
+       "straight_mm": 58.1,
+       "fitting": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5) (in)",
+       "need_mm": 20.6,
+       "ok": "True"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "route": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+     "kind": "hose",
+     "od_mm": 6.35,
+     "length_mm": 935.5,
+     "bends": "-",
+     "min_r_mm": 19.1,
+     "smallest_r_mm": 30.0,
+     "radius_ok": true,
+     "ends": [],
+     "ok": true
+    }
+   ],
+   "wrench": [
+    {
+     "part": "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",
+     "hex": "0.25 in. nut",
+     "role": "nut",
+     "af_mm": 14.29,
+     "status": "combination wrench",
+     "combination_free_deg": 35.0,
+     "stubby_free_deg": 45.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Quarter-turn latch cams (2, under the flange)",
+     "note": "-"
+    },
+    {
+     "part": "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",
+     "hex": "body hex (backup)",
+     "role": "backup",
+     "af_mm": 12.7,
+     "status": "combination wrench",
+     "combination_free_deg": 60.0,
+     "stubby_free_deg": 120.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "stubby only",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 150.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01)",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+     "hex": "body hex (backup)",
+     "role": "backup",
+     "af_mm": 20.64,
+     "status": "combination wrench",
+     "combination_free_deg": 45.0,
+     "stubby_free_deg": 100.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01)",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+     "hex": "0.5 in. nut",
+     "role": "nut",
+     "af_mm": 22.23,
+     "status": "combination wrench",
+     "combination_free_deg": 5.0,
+     "stubby_free_deg": 10.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)",
+     "hex": "0.5 in. nut",
+     "role": "nut",
+     "af_mm": 22.23,
+     "status": "combination wrench",
+     "combination_free_deg": 60.0,
+     "stubby_free_deg": 55.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Gantry uprights",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)",
+     "hex": "body hex",
+     "role": "nut",
+     "af_mm": 20.64,
+     "status": "combination wrench",
+     "combination_free_deg": 60.0,
+     "stubby_free_deg": 55.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01)",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT (Swagelok SS-600-1-8)",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 165.0,
+     "stubby_free_deg": 255.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT (Swagelok SS-600-1-8)",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 22.23,
+     "status": "BLOCKED",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 0.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Gas panel: valve brackets, 3 mm 6061 angle (made), Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): back",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: RMC-104 inlet bushing, 1/2 MNPT x 3/8 FNPT (McMaster 50785K66)",
+     "hex": "hex (7/8 in.)",
+     "role": "bench",
+     "af_mm": 22.22,
+     "status": "BLOCKED",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 0.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Bench top, Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): back",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA 022 (McMaster 79215A713)",
+     "hex": "hex (11/16 in.)",
+     "role": "bench",
+     "af_mm": 17.46,
+     "status": "BLOCKED",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 0.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): feet, Bench top, Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "body flats (backup)",
+     "role": "backup",
+     "af_mm": 15.9,
+     "status": "combination wrench",
+     "combination_free_deg": 5.0,
+     "stubby_free_deg": 5.0,
+     "blockers": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body, Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "a: 0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 130.0,
+     "stubby_free_deg": 160.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "b: 0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 125.0,
+     "stubby_free_deg": 160.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "branch: 0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 170.0,
+     "stubby_free_deg": 200.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 2, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "body flats (backup)",
+     "role": "backup",
+     "af_mm": 15.9,
+     "status": "combination wrench",
+     "combination_free_deg": 5.0,
+     "stubby_free_deg": 5.0,
+     "blockers": "Gas panel: 3/8 in. 304 tube, G-02 to tee 2",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 2, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "a: 0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 125.0,
+     "stubby_free_deg": 160.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 2, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "b: 0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 125.0,
+     "stubby_free_deg": 135.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 2, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "branch: 0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 110.0,
+     "stubby_free_deg": 155.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "body flats (backup)",
+     "role": "backup",
+     "af_mm": 15.9,
+     "status": "combination wrench",
+     "combination_free_deg": 5.0,
+     "stubby_free_deg": 5.0,
+     "blockers": "Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022): body, Gas panel: G-03 fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "a: 0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 125.0,
+     "stubby_free_deg": 135.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "b: 0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 245.0,
+     "stubby_free_deg": 250.0,
+     "blockers": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table), Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022): coil housing",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3)",
+     "hex": "branch: 0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 90.0,
+     "stubby_free_deg": 105.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 125.0,
+     "stubby_free_deg": 160.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 16.0,
+     "status": "combination wrench",
+     "combination_free_deg": 125.0,
+     "stubby_free_deg": 210.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 20.0,
+     "stubby_free_deg": 20.0,
+     "blockers": "Gas panel: valve brackets, 3 mm 6061 angle (made), Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 16.0,
+     "status": "BLOCKED",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 0.0,
+     "blockers": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): coil, Gas panel: valve brackets, 3 mm 6061 angle (made), Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76)",
+     "hex": "bonnet nut",
+     "role": "bench",
+     "af_mm": 17.46,
+     "status": "BLOCKED",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 0.0,
+     "blockers": "Gas panel: valve brackets, 3 mm 6061 angle (made), Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): coil housing, Gas panel: 3/8 in. 304 tube, flowmeter to tee 1",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 170.0,
+     "stubby_free_deg": 200.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 16.0,
+     "status": "combination wrench",
+     "combination_free_deg": 170.0,
+     "stubby_free_deg": 205.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): back",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 5.0,
+     "stubby_free_deg": 30.0,
+     "blockers": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table), Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 16.0,
+     "status": "combination wrench",
+     "combination_free_deg": 20.0,
+     "stubby_free_deg": 30.0,
+     "blockers": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table), Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 10.0,
+     "stubby_free_deg": 60.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 16.0,
+     "status": "stubby only",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 30.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): coil housing",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 10.0,
+     "stubby_free_deg": 60.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 16.0,
+     "status": "stubby only",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 30.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): coil housing",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-03 fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 105.0,
+     "stubby_free_deg": 95.0,
+     "blockers": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate, Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-03 fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 16.0,
+     "status": "combination wrench",
+     "combination_free_deg": 85.0,
+     "stubby_free_deg": 80.0,
+     "blockers": "Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022): coil housing, Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+     "note": "-"
+    },
+    {
+     "part": "Gas panel: G-03's inlet breather, 1/4 NPT sintered bronze (Parker EM25)",
+     "hex": "hex",
+     "role": "bench",
+     "af_mm": 14.29,
+     "status": "combination wrench",
+     "combination_free_deg": 15.0,
+     "stubby_free_deg": 15.0,
+     "blockers": "Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022): coil housing, IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308)",
+     "hex": "outlet union nut",
+     "role": "nut",
+     "af_mm": 50.0,
+     "status": "combination wrench",
+     "combination_free_deg": 15.0,
+     "stubby_free_deg": 15.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361)",
+     "hex": "CGA 580 nut",
+     "role": "nut",
+     "af_mm": 28.6,
+     "status": "combination wrench",
+     "combination_free_deg": 10.0,
+     "stubby_free_deg": 10.0,
+     "blockers": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder, Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361)",
+     "hex": "CGA 580 nut",
+     "role": "nut",
+     "af_mm": 28.6,
+     "status": "combination wrench",
+     "combination_free_deg": 150.0,
+     "stubby_free_deg": 205.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361)",
+     "hex": "CGA 580 nut",
+     "role": "nut",
+     "af_mm": 28.6,
+     "status": "combination wrench",
+     "combination_free_deg": 10.0,
+     "stubby_free_deg": 10.0,
+     "blockers": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder, Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361)",
+     "hex": "CGA 580 nut",
+     "role": "nut",
+     "af_mm": 28.6,
+     "status": "combination wrench",
+     "combination_free_deg": 165.0,
+     "stubby_free_deg": 205.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): wall bracket",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580 (Harris 9005708 + 1/2 NPT coupling + 9005700, one envelope)",
+     "hex": "adapter nut",
+     "role": "nut",
+     "af_mm": 41.3,
+     "status": "combination wrench",
+     "combination_free_deg": 55.0,
+     "stubby_free_deg": 55.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel, Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)",
+     "hex": "inlet nut (1-1/8 in.)",
+     "role": "nut",
+     "af_mm": 28.6,
+     "status": "combination wrench",
+     "combination_free_deg": 200.0,
+     "stubby_free_deg": 200.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)",
+     "hex": "outlet nut",
+     "role": "nut",
+     "af_mm": 15.9,
+     "status": "combination wrench",
+     "combination_free_deg": 290.0,
+     "stubby_free_deg": 300.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3)",
+     "hex": "hose nut (11/16 in.)",
+     "role": "nut",
+     "af_mm": 17.14,
+     "status": "combination wrench",
+     "combination_free_deg": 300.0,
+     "stubby_free_deg": 360.0,
+     "blockers": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights, Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+     "note": "-"
+    },
+    {
+     "part": "Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3)",
+     "hex": "hose nut (11/16 in.)",
+     "role": "nut",
+     "af_mm": 17.14,
+     "status": "combination wrench",
+     "combination_free_deg": 45.0,
+     "stubby_free_deg": 195.0,
+     "blockers": "Bench top, Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+     "note": "-"
+    },
+    {
+     "part": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 5.0,
+     "stubby_free_deg": 15.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails",
+     "note": "-"
+    },
+    {
+     "part": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+     "hex": "body hex (backup)",
+     "role": "backup",
+     "af_mm": 19.0,
+     "status": "combination wrench",
+     "combination_free_deg": 30.0,
+     "stubby_free_deg": 35.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails",
+     "note": "-"
+    },
+    {
+     "part": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+     "hex": "locknut",
+     "role": "nut",
+     "af_mm": 19.0,
+     "status": "combination wrench",
+     "combination_free_deg": 220.0,
+     "stubby_free_deg": 205.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Light port ring and window (MK-21, MON2)",
+     "note": "-"
+    },
+    {
+     "part": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+     "hex": "0.375 in. nut",
+     "role": "nut",
+     "af_mm": 17.46,
+     "status": "combination wrench",
+     "combination_free_deg": 235.0,
+     "stubby_free_deg": 220.0,
+     "blockers": "Gantry braces: a diagonal per side, two knee braces at the back, T-slot base and support rails",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+     "hex": "0.5 in. nut, inside (made up on the bench with the right exhaust line)",
+     "role": "bench",
+     "af_mm": 22.23,
+     "status": "BLOCKED",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 0.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+     "hex": "body hex (backup)",
+     "role": "backup",
+     "af_mm": 24.0,
+     "status": "stubby only",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 5.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+     "hex": "locknut",
+     "role": "nut",
+     "af_mm": 24.0,
+     "status": "combination wrench",
+     "combination_free_deg": 100.0,
+     "stubby_free_deg": 145.0,
+     "blockers": "Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on), T-slot base and support rails",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+     "hex": "0.5 in. nut",
+     "role": "nut",
+     "af_mm": 22.23,
+     "status": "stubby only",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 110.0,
+     "blockers": "Gantry uprights, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+     "hex": "0.5 in. nut",
+     "role": "nut",
+     "af_mm": 22.23,
+     "status": "crowfoot",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 0.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights",
+     "note": "7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg"
+    },
+    {
+     "part": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+     "hex": "body hex (backup)",
+     "role": "backup",
+     "af_mm": 24.0,
+     "status": "combination wrench",
+     "combination_free_deg": 15.0,
+     "stubby_free_deg": 15.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+     "hex": "locknut",
+     "role": "nut",
+     "af_mm": 24.0,
+     "status": "combination wrench",
+     "combination_free_deg": 25.0,
+     "stubby_free_deg": 80.0,
+     "blockers": "Gantry uprights, 120 mm fan blowing on the enclosure: bracket",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+     "hex": "0.5 in. nut",
+     "role": "nut",
+     "af_mm": 22.23,
+     "status": "combination wrench",
+     "combination_free_deg": 105.0,
+     "stubby_free_deg": 245.0,
+     "blockers": "120 mm fan blowing on the enclosure: bracket, 120 mm fan blowing on the enclosure (E7) [frame]",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+     "hex": "body flats (backup)",
+     "role": "backup",
+     "af_mm": 27.0,
+     "status": "combination wrench",
+     "combination_free_deg": 5.0,
+     "stubby_free_deg": 5.0,
+     "blockers": "Bench top, Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
+     "note": "made up before the cables are routed past it"
+    },
+    {
+     "part": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+     "hex": "a: 0.75 in. nut",
+     "role": "nut",
+     "af_mm": 28.58,
+     "status": "combination wrench",
+     "combination_free_deg": 60.0,
+     "stubby_free_deg": 90.0,
+     "blockers": "Bench top, PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+     "note": "made up before the cables are routed past it"
+    },
+    {
+     "part": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+     "hex": "b: 0.75 in. nut",
+     "role": "nut",
+     "af_mm": 28.58,
+     "status": "combination wrench",
+     "combination_free_deg": 85.0,
+     "stubby_free_deg": 175.0,
+     "blockers": "Bench top, Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "note": "made up before the cables are routed past it"
+    },
+    {
+     "part": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+     "hex": "branch: 0.75 in. nut",
+     "role": "nut",
+     "af_mm": 28.58,
+     "status": "combination wrench",
+     "combination_free_deg": 65.0,
+     "stubby_free_deg": 95.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+     "note": "made up before the cables are routed past it"
+    },
+    {
+     "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
+     "hex": "0.5 in. nut",
+     "role": "nut",
+     "af_mm": 22.23,
+     "status": "combination wrench",
+     "combination_free_deg": 20.0,
+     "stubby_free_deg": 165.0,
+     "blockers": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier], +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
+     "hex": "body hex (backup)",
+     "role": "backup",
+     "af_mm": 22.2,
+     "status": "combination wrench",
+     "combination_free_deg": 50.0,
+     "stubby_free_deg": 200.0,
+     "blockers": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier], +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
+     "hex": "0.5 in. nut",
+     "role": "nut",
+     "af_mm": 22.23,
+     "status": "combination wrench",
+     "combination_free_deg": 35.0,
+     "stubby_free_deg": 210.0,
+     "blockers": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
+     "hex": "body hex (backup)",
+     "role": "backup",
+     "af_mm": 22.2,
+     "status": "combination wrench",
+     "combination_free_deg": 105.0,
+     "stubby_free_deg": 185.0,
+     "blockers": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
+     "hex": "0.75 in. nut",
+     "role": "nut",
+     "af_mm": 28.58,
+     "status": "combination wrench",
+     "combination_free_deg": 85.0,
+     "stubby_free_deg": 90.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 26.99,
+     "status": "BLOCKED",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 0.0,
+     "blockers": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield, T-slot base and support rails, Gantry uprights",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)",
+     "hex": "inlet hex",
+     "role": "bench",
+     "af_mm": 38.1,
+     "status": "combination wrench",
+     "combination_free_deg": 85.0,
+     "stubby_free_deg": 85.0,
+     "blockers": "T-slot base and support rails, PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)",
+     "hex": "outlet hex",
+     "role": "bench",
+     "af_mm": 38.1,
+     "status": "combination wrench",
+     "combination_free_deg": 85.0,
+     "stubby_free_deg": 95.0,
+     "blockers": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier], Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "note": "-"
+    },
+    {
+     "part": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)",
+     "hex": "hex",
+     "role": "bench",
+     "af_mm": 26.99,
+     "status": "combination wrench",
+     "combination_free_deg": 70.0,
+     "stubby_free_deg": 85.0,
+     "blockers": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing, PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+     "note": "-"
+    },
+    {
+     "part": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5)",
+     "hex": "inlet nut",
+     "role": "nut",
+     "af_mm": 14.29,
+     "status": "combination wrench",
+     "combination_free_deg": 100.0,
+     "stubby_free_deg": 205.0,
+     "blockers": "Bench top, Recoater M8 cordset outside the box, to the X-VSR20A",
+     "note": "-"
+    },
+    {
+     "part": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5)",
+     "hex": "outlet nut",
+     "role": "nut",
+     "af_mm": 14.29,
+     "status": "combination wrench",
+     "combination_free_deg": 160.0,
+     "stubby_free_deg": 205.0,
+     "blockers": "Bench top, X-VSR20A power plug and 48 V cable (PS14S-48V37)",
+     "note": "-"
+    },
+    {
+     "part": "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+     "hex": "0.25 in. nut",
+     "role": "nut",
+     "af_mm": 14.29,
+     "status": "combination wrench",
+     "combination_free_deg": 30.0,
+     "stubby_free_deg": 200.0,
+     "blockers": "T-slot base and support rails, Bench top",
+     "note": "-"
+    },
+    {
+     "part": "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 12.7,
+     "status": "combination wrench",
+     "combination_free_deg": 30.0,
+     "stubby_free_deg": 105.0,
+     "blockers": "T-slot base and support rails, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+     "note": "-"
+    },
+    {
+     "part": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), out",
+     "hex": "0.25 in. nut",
+     "role": "nut",
+     "af_mm": 14.29,
+     "status": "combination wrench",
+     "combination_free_deg": 160.0,
+     "stubby_free_deg": 205.0,
+     "blockers": "Bench top, Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
+     "note": "-"
+    },
+    {
+     "part": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), out",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 14.29,
+     "status": "combination wrench",
+     "combination_free_deg": 60.0,
+     "stubby_free_deg": 60.0,
+     "blockers": "Bench top, Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): coil housing",
+     "note": "-"
+    },
+    {
+     "part": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in",
+     "hex": "0.25 in. nut",
+     "role": "nut",
+     "af_mm": 14.29,
+     "status": "combination wrench",
+     "combination_free_deg": 140.0,
+     "stubby_free_deg": 135.0,
+     "blockers": "Bench top, Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
+     "note": "-"
+    },
+    {
+     "part": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in",
+     "hex": "body hex",
+     "role": "bench",
+     "af_mm": 14.29,
+     "status": "combination wrench",
+     "combination_free_deg": 60.0,
+     "stubby_free_deg": 60.0,
+     "blockers": "Bench top, Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): coil housing",
+     "note": "-"
+    }
+   ]
+  }
+ },
+ "fiber": {
+  "FT-1": {
+   "length_mm": 1869.3,
+   "n_bends": 3,
+   "min_R_mm": 145.0,
+   "bends": [
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ]
+   ],
+   "ok_unstressed": true,
+   "ok_stressed": false,
+   "start": [
+    -446.3,
+    445.0,
+    -36.8
+   ],
+   "end": [
+    -179.6,
+    -59.9,
+    572.1
+   ],
+   "spare_at_5m_mm": 3130.7,
+   "high_run_above_bench_mm": 1139.7
+  }
+ },
+ "runtime_s": 518,
+ "swap_log": [
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "name": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "d_old": 39.8,
+   "d_new": 39.6,
+   "vol_old": 7368.7,
+   "vol_new": 7293.9
+  }
+ ],
+ "lane": "d40",
+ "key": "FT-1 (bed d40)",
+ "wall_s": 519
+}
