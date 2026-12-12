@@ -15,10 +15,10 @@ Removed from FT-1: 23 parts (parts.csv E4 and MK-09). Added: Portal side wall -x
 
 ## CH-16 as costed: 3/8 in. walls and the portal's angles
 
-The 39 angles of `frame_fea.angle_layout()` (the layout the FEA and the plates' holes use) as 2 x 2 x 1/4 in. L-sections 100 mm long: 12 at the vertical corners, 11 under the head plate (2 on the -x wall, behind the notch for the input-mirror block), 16 at the feet. Walls 9.53 mm; the plates' checks are above.
+The 43 angles of `frame_fea.angle_layout()` (the layout the FEA and the plates' holes use) as 2 x 2 x 1/4 in. L-sections: 12 at the vertical corners and 11 under the head plate (2 on the -x wall, behind the notch for the input-mirror block), 100 mm long; 20 at the feet, 80 mm long. Walls 9.53 mm; the plates' checks are above.
 
-- **Angles against rigid FT-1 parts:** 2: Portal foot angle +x 218 / Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing (217.3 mm³); Portal foot angle +x 218 / Exhaust HEPA cradle (made: 6061, a V on the bench) (5400.7 mm³)
-- **Angles against bench items that move anyway, cables and hoses, rigid lines:** 11, 4, 0 (Portal foot angle +x -125 / Heater and thermocouple harness: 4 x 1.5; Portal foot angle -x 218 / Zaber 48 V cord, on from motion-powder's; Portal foot angle front -193 / Zaber 48 V cord, on from motion-powder's; Portal foot angle front -79 / Zaber 48 V cord, on from motion-powder's).
+- **Angles against rigid FT-1 parts:** 2: Portal foot angle +x 228 / Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing (217.3 mm³); Portal foot angle +x 228 / Exhaust HEPA cradle (made: 6061, a V on the bench) (5400.7 mm³)
+- **Angles against bench items that move anyway, cables and hoses, rigid lines:** 11, 5, 0 (Portal foot angle +x -135 / Heater and thermocouple harness: 4 x 1.5; Portal foot angle -x 228 / Zaber 48 V cord, on from motion-powder's; Portal foot angle front -112 / Zaber 48 V cord, on from motion-powder's; Portal foot angle front -203 / Zaber 48 V cord, on from motion-powder's; Portal foot angle front -22 / Zaber 48 V cord, on from motion-powder's).
 - **Angles cutting into the plates or each other** (they should only touch): 0.
 - **Beam cone against the angles:** none inside; the nearest is Portal head angle front -22, 92.6 mm clear
 - **Lid swing with the plates and the angles:** free to 24°; first contact ['Layer camera: Raspberry Pi HQ Camera, CS mount (MON1) / Portal head plate (12.7 mm 6061)']

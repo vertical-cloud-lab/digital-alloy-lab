@@ -692,7 +692,7 @@
   "n_angles": {
    "corner": 12,
    "head": 11,
-   "foot": 16
+   "foot": 20
   },
   "layout": {
    "corner": [
@@ -806,78 +806,114 @@
    "foot": [
     {
      "wall": "-x",
-     "c": -125.0
+     "c": -135.0,
+     "l": 80.0
     },
     {
      "wall": "-x",
-     "c": -10.766666666666666
+     "c": -44.325,
+     "l": 80.0
     },
     {
      "wall": "-x",
-     "c": 103.46666666666667
+     "c": 46.349999999999994,
+     "l": 80.0
     },
     {
      "wall": "-x",
-     "c": 217.7
+     "c": 137.02499999999998,
+     "l": 80.0
+    },
+    {
+     "wall": "-x",
+     "c": 227.7,
+     "l": 80.0
     },
     {
      "wall": "+x",
-     "c": -125.0
+     "c": -135.0,
+     "l": 80.0
     },
     {
      "wall": "+x",
-     "c": -10.766666666666666
+     "c": -44.325,
+     "l": 80.0
     },
     {
      "wall": "+x",
-     "c": 103.46666666666667
+     "c": 46.349999999999994,
+     "l": 80.0
     },
     {
      "wall": "+x",
-     "c": 217.7
+     "c": 137.02499999999998,
+     "l": 80.0
+    },
+    {
+     "wall": "+x",
+     "c": 227.7,
+     "l": 80.0
     },
     {
      "wall": "back",
-     "c": -193.0
+     "c": -203.0,
+     "l": 80.0
     },
     {
      "wall": "back",
-     "c": -78.66666666666667
+     "c": -112.25,
+     "l": 80.0
     },
     {
      "wall": "back",
-     "c": 35.66666666666666
+     "c": -21.5,
+     "l": 80.0
     },
     {
      "wall": "back",
-     "c": 150.0
+     "c": 69.25,
+     "l": 80.0
+    },
+    {
+     "wall": "back",
+     "c": 160.0,
+     "l": 80.0
     },
     {
      "wall": "front",
-     "c": -193.0
+     "c": -203.0,
+     "l": 80.0
     },
     {
      "wall": "front",
-     "c": -78.66666666666667
+     "c": -112.25,
+     "l": 80.0
     },
     {
      "wall": "front",
-     "c": 35.66666666666666
+     "c": -21.5,
+     "l": 80.0
     },
     {
      "wall": "front",
-     "c": 150.0
+     "c": 69.25,
+     "l": 80.0
+    },
+    {
+     "wall": "front",
+     "c": 160.0,
+     "l": 80.0
     }
    ]
   },
   "angle_clashes": [
    {
-    "a": "Portal foot angle +x 218",
+    "a": "Portal foot angle +x 228",
     "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
     "volume_mm3": 217.3
    },
    {
-    "a": "Portal foot angle +x 218",
+    "a": "Portal foot angle +x 228",
     "b": "Exhaust HEPA cradle (made: 6061, a V on the bench)",
     "volume_mm3": 5400.7
    }
@@ -886,24 +922,29 @@
   "angle_head_contacts": [],
   "angle_flexible_routing": [
    {
-    "a": "Portal foot angle -x 218",
+    "a": "Portal foot angle -x 228",
     "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
     "volume_mm3": 997.5
    },
    {
-    "a": "Portal foot angle +x -125",
+    "a": "Portal foot angle +x -135",
     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
     "volume_mm3": 603.5
    },
    {
-    "a": "Portal foot angle front -193",
+    "a": "Portal foot angle front -203",
     "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
-    "volume_mm3": 1374.8
+    "volume_mm3": 1099.8
    },
    {
-    "a": "Portal foot angle front -79",
+    "a": "Portal foot angle front -112",
     "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
-    "volume_mm3": 988.7
+    "volume_mm3": 1099.8
+   },
+   {
+    "a": "Portal foot angle front -22",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 66.6
    }
   ],
   "angle_bench_items": [
@@ -923,44 +964,44 @@
     "volume_mm3": 96.9
    },
    {
-    "a": "Portal foot angle back -79",
+    "a": "Portal foot angle back -112",
     "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
-    "volume_mm3": 60483.8
+    "volume_mm3": 40856.8
    },
    {
-    "a": "Portal foot angle back 36",
+    "a": "Portal foot angle back -22",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "volume_mm3": 48387.0
+   },
+   {
+    "a": "Portal foot angle back 69",
     "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4",
-    "volume_mm3": 1852.1
+    "volume_mm3": 7011.2
    },
    {
-    "a": "Portal foot angle back 36",
+    "a": "Portal foot angle back 69",
     "b": "OX-6 stand (made: 6061 angle on the bench)",
-    "volume_mm3": 6209.7
+    "volume_mm3": 13397.9
    },
    {
-    "a": "Portal foot angle back 36",
-    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
-    "volume_mm3": 20645.1
-   },
-   {
-    "a": "Portal foot angle back 150",
+    "a": "Portal foot angle back 160",
     "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4",
-    "volume_mm3": 6825.2
+    "volume_mm3": 2450.1
    },
    {
-    "a": "Portal foot angle back 150",
+    "a": "Portal foot angle back 160",
     "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
     "volume_mm3": 13990.3
    },
    {
-    "a": "Portal foot angle back 150",
+    "a": "Portal foot angle back 160",
     "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille",
     "volume_mm3": 25.7
    },
    {
-    "a": "Portal foot angle back 150",
+    "a": "Portal foot angle back 160",
     "b": "OX-6 stand (made: 6061 angle on the bench)",
-    "volume_mm3": 25969.0
+    "volume_mm3": 19873.0
    }
   ],
   "angle_rigid_lines": [],
@@ -1081,84 +1122,104 @@
     "clearance_mm": 97.4
    },
    {
-    "part": "Portal foot angle -x -125",
+    "part": "Portal foot angle -x -135",
     "hit_mm3": 0.0,
-    "clearance_mm": 308.4
+    "clearance_mm": 313.0
    },
    {
-    "part": "Portal foot angle -x -11",
+    "part": "Portal foot angle -x -44",
     "hit_mm3": 0.0,
     "clearance_mm": 302.3
    },
    {
-    "part": "Portal foot angle -x 103",
+    "part": "Portal foot angle -x 46",
     "hit_mm3": 0.0,
-    "clearance_mm": 303.1
+    "clearance_mm": 302.3
    },
    {
-    "part": "Portal foot angle -x 218",
+    "part": "Portal foot angle -x 137",
     "hit_mm3": 0.0,
-    "clearance_mm": 331.7
+    "clearance_mm": 309.4
    },
    {
-    "part": "Portal foot angle +x -125",
+    "part": "Portal foot angle -x 228",
     "hit_mm3": 0.0,
-    "clearance_mm": 281.6
+    "clearance_mm": 340.5
    },
    {
-    "part": "Portal foot angle +x -11",
+    "part": "Portal foot angle +x -135",
+    "hit_mm3": 0.0,
+    "clearance_mm": 286.6
+   },
+   {
+    "part": "Portal foot angle +x -44",
     "hit_mm3": 0.0,
     "clearance_mm": 274.9
    },
    {
-    "part": "Portal foot angle +x 103",
+    "part": "Portal foot angle +x 46",
     "hit_mm3": 0.0,
-    "clearance_mm": 275.8
+    "clearance_mm": 274.9
    },
    {
-    "part": "Portal foot angle +x 218",
+    "part": "Portal foot angle +x 137",
     "hit_mm3": 0.0,
-    "clearance_mm": 307.0
+    "clearance_mm": 282.7
    },
    {
-    "part": "Portal foot angle back -193",
+    "part": "Portal foot angle +x 228",
     "hit_mm3": 0.0,
-    "clearance_mm": 340.3
+    "clearance_mm": 316.4
    },
    {
-    "part": "Portal foot angle back -79",
+    "part": "Portal foot angle back -203",
+    "hit_mm3": 0.0,
+    "clearance_mm": 346.2
+   },
+   {
+    "part": "Portal foot angle back -112",
+    "hit_mm3": 0.0,
+    "clearance_mm": 328.6
+   },
+   {
+    "part": "Portal foot angle back -22",
     "hit_mm3": 0.0,
     "clearance_mm": 328.0
    },
    {
-    "part": "Portal foot angle back 36",
+    "part": "Portal foot angle back 69",
     "hit_mm3": 0.0,
     "clearance_mm": 328.0
    },
    {
-    "part": "Portal foot angle back 150",
+    "part": "Portal foot angle back 160",
     "hit_mm3": 0.0,
-    "clearance_mm": 331.5
+    "clearance_mm": 334.9
    },
    {
-    "part": "Portal foot angle front -193",
+    "part": "Portal foot angle front -203",
     "hit_mm3": 0.0,
-    "clearance_mm": 291.5
+    "clearance_mm": 298.4
    },
    {
-    "part": "Portal foot angle front -79",
+    "part": "Portal foot angle front -112",
+    "hit_mm3": 0.0,
+    "clearance_mm": 277.7
+   },
+   {
+    "part": "Portal foot angle front -22",
     "hit_mm3": 0.0,
     "clearance_mm": 277.0
    },
    {
-    "part": "Portal foot angle front 36",
+    "part": "Portal foot angle front 69",
     "hit_mm3": 0.0,
     "clearance_mm": 277.0
    },
    {
-    "part": "Portal foot angle front 150",
+    "part": "Portal foot angle front 160",
     "hit_mm3": 0.0,
-    "clearance_mm": 281.1
+    "clearance_mm": 285.2
    }
   ],
   "lid_swing_with_angles": {
@@ -1170,7 +1231,7 @@
    },
    "last_free_deg": 24.0
   },
-  "seconds": 206,
-  "utc": "2026-12-12 10:08"
+  "seconds": 294,
+  "utc": "2026-12-12 10:34"
  }
 }

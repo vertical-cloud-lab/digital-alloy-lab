@@ -138,13 +138,13 @@ def angle_parts(tw):
             sh = lbox(c - L2, c + L2, y0, y0 + sy * T, zt0 - A, zt0).fuse(lbox(c - L2, c + L2, y0, y0 + sy * A, zt0 - T, zt0))
         out.append(P_(f"Portal head angle {w} {c:.0f}", sh))
     for a in lay["foot"]:
-        c, w = a["c"], a["wall"]
+        c, w, F2 = a["c"], a["wall"], a.get("l", F.ANG_L) / 2.0
         if w in ("-x", "+x"):
             x0, sx = (-xn - t, -1.0) if w == "-x" else (xw + t, 1.0)
-            sh = lbox(x0, x0 + sx * T, c - L2, c + L2, zb, zb + A).fuse(lbox(x0, x0 + sx * A, c - L2, c + L2, zb, zb + T))
+            sh = lbox(x0, x0 + sx * T, c - F2, c + F2, zb, zb + A).fuse(lbox(x0, x0 + sx * A, c - F2, c + F2, zb, zb + T))
         else:
             y0, sy = (yb, 1.0) if w == "back" else (yf, -1.0)
-            sh = lbox(c - L2, c + L2, y0, y0 + sy * T, zb, zb + A).fuse(lbox(c - L2, c + L2, y0, y0 + sy * A, zb, zb + T))
+            sh = lbox(c - F2, c + F2, y0, y0 + sy * T, zb, zb + A).fuse(lbox(c - F2, c + F2, y0, y0 + sy * A, zb, zb + T))
         out.append(P_(f"Portal foot angle {w} {c:.0f}", sh))
     return out, lay
 
@@ -369,10 +369,13 @@ def write_md(R):
     q = R.get("portal16")
     if q:
         bmin = min(q["beam"], key=lambda b: b["clearance_mm"]) if q["beam"] else None
+        flens = ", ".join(sorted({f"{a.get('l', 100.0):.0f}" for a in q["layout"]["foot"]}))
         L += ["## CH-16 as costed: 3/8 in. walls and the portal's angles", "",
               f"The {sum(q['n_angles'].values())} angles of `frame_fea.angle_layout()` (the layout the FEA and the plates' holes use) as 2 x 2 x 1/4 in. "
-              f"L-sections 100 mm long: {q['n_angles']['corner']} at the vertical corners, {q['n_angles']['head']} under the head plate (2 on the -x wall, "
-              f"behind the notch for the input-mirror block), {q['n_angles']['foot']} at the feet. Walls {q['walls_mm']} mm; the plates' checks are above.", "",
+              f"L-sections: {q['n_angles']['corner']} at the vertical corners and {q['n_angles']['head']} under the head plate (2 on the -x wall, "
+              f"behind the notch for the input-mirror block), 100 mm long; {q['n_angles']['foot']} at the feet, "
+              f"{flens} mm long. "
+              f"Walls {q['walls_mm']} mm; the plates' checks are above.", "",
               f"- **Angles against rigid FT-1 parts:** {len(q['angle_clashes'])}" + (": " + "; ".join(f"{c['a']} / {c['b']} ({c['volume_mm3']} mm³)" for c in q["angle_clashes"][:12]) if q["angle_clashes"] else "."),
               f"- **Angles against bench items that move anyway, cables and hoses, rigid lines:** {len(q['angle_bench_items'])}, {len(q['angle_flexible_routing'])}, {len(q['angle_rigid_lines'])}"
               + (" (" + "; ".join(sorted({c['a'] + ' / ' + c['b'][:40] for c in q['angle_flexible_routing'] + q['angle_rigid_lines']}))[:600] + ")" if q['angle_flexible_routing'] or q['angle_rigid_lines'] else "") + ".",

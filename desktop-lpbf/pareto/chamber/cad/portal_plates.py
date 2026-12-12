@@ -7,9 +7,10 @@ put whatever their thickness, so every wall keeps its outline; only the head pla
 Two sets:
 - `python portal_plates.py` (default, "drilled"): the order-ready sets, cad/out/ch16/ (3/8 in. 6061-T6 walls) and
   cad/out/ch18/ (1/4 in. A36/1008 mild steel walls). Each plate carries the screw holes of frame_fea.angle_layout, the
-  one layout the FEA (portal_ft1_front4_*_L3j and _L3) and the fit check (fit_checks.py portal16) use: 39 angles of
-  2 x 2 x 1/4 in. 6061, 100 mm long (12 at the inside corners, 11 under the head plate, 16 outside at the feet), each
-  with two holes a leg at +-30 mm from its middle, 28 mm from its heel. Every plate hole is M8 x 1.25, tapped by
+  one layout the FEA (portal_ft1_front5_*_L3j_f80 and _L3_f80) and the fit check (fit_checks.py portal16) use: 43
+  angles of 2 x 2 x 1/4 in. 6061, 23 of them 100 mm long (12 at the inside corners, 11 under the head plate) and 20
+  foot angles 80 mm long (5 a wall, outside), each with two holes a leg 28 mm from its heel, at +-30 mm from its
+  middle (+-20 mm on the foot angles). Every plate hole is M8 x 1.25, tapped by
   SendCutSend (drawn at its 6.96 mm size), and the screws go in from the angle's side and stop inside the plate: no
   nuts, nothing standing proud of the head plate's top, and an angle on a plate's other face (a corner angle inside
   opposite a foot angle outside) never meets a screw. Both side walls get one hole pattern (one part, quantity 2):
@@ -48,6 +49,12 @@ HOLE_TAP = 6.96         # M8 x 1.25 at SendCutSend's tapping service: draw 0.274
 HOLE_ANGLE = 10.0       # the angles' own holes, drilled at BYU: M8 clearance, coarse (ISO 273), for the plates' tolerance
 HOLE_OFF = 28.0         # a hole's center from the angle's heel (the legs are 50.8 mm)
 HOLE_PITCH = 30.0       # two holes a leg, at +-30 mm from the angle's middle (the angles are 100 mm long)
+
+
+def pitch(length):
+    """A leg's two holes at +-this from the angle's middle: 30 mm on a 100 mm angle, 20 mm on an 80 mm foot angle
+    (20 mm from each end either way)."""
+    return min(HOLE_PITCH, length / 2.0 - 20.0)
 SIDE = {"-x": "side_wall_left", "+x": "side_wall_right"}
 ENDW = {"back": "back_wall", "front": "front_frame"}
 
@@ -85,7 +92,8 @@ def holes(tw=T):
             H["head_plate"] += [(c + d, yib - HOLE_OFF if w == "back" else yif + HOLE_OFF, HOLE_TAP) for d in pm]
     for a in lay["foot"]:
         w = a["wall"]
-        H[SIDE.get(w) or ENDW[w]] += [(a["c"] + d, zb + HOLE_OFF, HOLE_TAP) for d in pm]
+        pf = pitch(a.get("l", F.ANG_L))
+        H[SIDE.get(w) or ENDW[w]] += [(a["c"] + d, zb + HOLE_OFF, HOLE_TAP) for d in (-pf, pf)]
     # one part for both side walls: the union of their holes (they share y and z, so one DXF cuts either wall)
     used = {k: len(H[k]) for k in SIDE.values()}
     u = sorted({(round(p[0], 3), round(p[1], 3), p[2]) for k in SIDE.values() for p in H[k]})
@@ -120,13 +128,13 @@ def angles(lay, tw=T):
             y0, sy = (yib, -1.0) if w == "back" else (yif, 1.0)
             out.append(lb(c - L2, c + L2, y0, y0 + sy * t, zt0 - A, zt0).fuse(lb(c - L2, c + L2, y0, y0 + sy * A, zt0 - t, zt0)))
     for a in lay["foot"]:
-        c, w = a["c"], a["wall"]
+        c, w, F2 = a["c"], a["wall"], a.get("l", F.ANG_L) / 2.0
         if w in SIDE:
             x0, sx = (-xn - tw, -1.0) if w == "-x" else (xw + tw, 1.0)
-            out.append(lb(x0, x0 + sx * t, c - L2, c + L2, zb, zb + A).fuse(lb(x0, x0 + sx * A, c - L2, c + L2, zb, zb + t)))
+            out.append(lb(x0, x0 + sx * t, c - F2, c + F2, zb, zb + A).fuse(lb(x0, x0 + sx * A, c - F2, c + F2, zb, zb + t)))
         else:
             y0, sy = (yb, 1.0) if w == "back" else (yf, -1.0)
-            out.append(lb(c - L2, c + L2, y0, y0 + sy * t, zb, zb + A).fuse(lb(c - L2, c + L2, y0, y0 + sy * A, zb, zb + t)))
+            out.append(lb(c - F2, c + F2, y0, y0 + sy * t, zb, zb + A).fuse(lb(c - F2, c + F2, y0, y0 + sy * A, zb, zb + t)))
     return out
 
 
@@ -308,7 +316,10 @@ def drilled():
             frame="FT-1 (ft_model): lens axis at (0, -30), bench top at z -272.6; (u, v) is (y, z) on a side wall, (x, z) "
                   "on the back wall and front frame, (x, y) on the head plate",
             angles=dict(n, total=sum(n.values()), section="2 x 2 x 1/4 in. 6061 angle", length_mm=F.ANG_L,
-                        holes=f"two a leg, +-30 mm from the middle, 28 mm from the heel, {HOLE_ANGLE:.0f} mm, drilled at BYU from one jig"),
+                        foot_length_mm=sorted({a.get("l", F.ANG_L) for a in lay["foot"]}),
+                        holes=(f"two a leg, 28 mm from the heel, at +-{pitch(F.ANG_L):.0f} mm from the middle "
+                               f"(+-{pitch(min(a.get('l', F.ANG_L) for a in lay['foot'])):.0f} mm on the foot angles), "
+                               f"{HOLE_ANGLE:.0f} mm, drilled at BYU from one jig a length")),
             plates=info, total_mass_kg=round(sum(v["mass_kg"] for v in info.values()), 1),
             hole_rule=("every plate hole is M8 x 1.25, tapped by SendCutSend (drawn 6.96 mm); screws go in from the angle's side "
                        "and stop inside the plate (M8 x 16 into 3/8 in. aluminum, M8 x 14 into 1/4 in. steel, M8 x 20 into the "
