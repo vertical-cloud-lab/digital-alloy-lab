@@ -317,15 +317,16 @@ BORE_N, BORE_O = (0.0, -1.0, 0.0), (0.0, 0.0, 0.0)   # the bore's section: the v
 #                                                      what is in front of it (-y) taken away
 
 
-def scored_in_section(clip, cut_names, groups, cands, add=(), drop=(), prev=None, tag=""):
-    """The best of `cands` for `groups`, scored with the bore's section already cut, `add` in the scene and `drop`
-    out of it (as they will be when the steps run). Nothing is drawn."""
+def scored_in_section(clip, cut_names, groups, cands, add=(), drop=(), prev=None, tag="", plane=None):
+    """The best of `cands` for `groups`, scored with the section already cut (the bore's, or `plane` = (normal,
+    origin)), `add` in the scene and `drop` out of it (as they will be when the steps run). Nothing is drawn."""
+    normal, origin = plane or (BORE_N, BORE_O)
     hid = [n for n in add if n not in clip.shown]
     out = [n for n in drop if n in clip.shown]
     clip.shown |= set(hid)
     clip.shown -= set(out)
     n0, dyn = len(clip.frames), set(clip.dynamic)
-    made = clip.cut_on([n for n in cut_names if n in clip.shown], BORE_N, BORE_O, sec=0.0)
+    made = clip.cut_on([n for n in cut_names if n in clip.shown], normal, origin, sec=0.0)
     try:
         return clip.choose_cam([(g, clip.mates_of(g)) for g in groups], cands, prev=prev, tag=tag)
     finally:
@@ -533,5 +534,93 @@ def ft0():
     clip.fade_in(late, 0.7, reason="the argon feed tube, the exhaust line, the leads, the rod's collar and its terminal "
                                    "bracket: not laid along their runs in this clip")
     shut_lid(clip, st)
+    clip.hold(0.8)
+    return clip
+
+
+# ------------------------------------------------------------------------------------------------ ft1v
+LOOSE = ("Deck screws", "Well-block heater and TC leads", "Recoater M8", "Argon feed tube", "Exhaust hose")   # ft_cassette's
+ON_DECK = ("Slot nozzle", "Exhaust collector", "Well-block thermocouple")
+CUBE_DOOR = ("Cube front plate", "Door quick knobs", "Door interlock key", "Raking light from -y",
+             "Light port ring and window (MK-21, MON3)")                                  # ef_checks.CUBE_DOOR
+DOOR_DEG = 110.0                     # ef-checks.md: the cube's door swings free to 120 deg
+DOOR_IGNORE = ("Ideal Vacuum 12", "Door hinges", "Door hinge screws", "Door quick-knob studs", "Cube O-rings",
+               "Bench top", "Surface thermocouples", "Door interlock:")                   # ef_checks.cube_door_swing's
+
+
+def ft1v():
+    """FT-1 -> FT-1V (cad/out/progression.md; cad/ft_cassette.py): the cube is on the rails with its plates on. Its door
+    swings open on its two hinges; the deck cassette (the 245 mm deck with the well block, nozzle, collector, recoater
+    stage, shield, arm and hopper on it) is carried in level through the door at mid-height of its opening and set
+    down on the floor; the door swings shut. The plate on its long rod, the deck screws, the feedthroughs' tubes, the
+    leads and the cover-slide drop tube go in after the cassette and are faded in."""
+    P, ST = A.load_variant("FT-1V")
+    cas = [n for n, p in P.items() if (p.sub in ("cassette", "recoater") or n.startswith(ON_DECK))
+           and p.group != "piston" and not n.startswith(LOOSE) and not n.startswith("Vibration motor cable")]
+    door = [n for n in P if n.startswith(CUBE_DOOR)]
+    late = [n for n, p in P.items() if n not in cas and (p.group == "piston" or n.startswith(LOOSE) or n.startswith(
+        ("Vibration motor cable", "Cover-slide", "Cover slide", "FT-1V argon", "FT-1V exhaust")))]
+    start = [n for n in P if n not in cas and n not in late]
+    lo, hi = bbox(P, [n for n in cas if A.is_solid(P[n])])
+    L = ST.M.levels("FT-1V")
+    xc, yc = ST.M.P["deck_c"]
+    half_in, half_f = ST.M.P["cube_in"] / 2, ST.M.P["cube_frame"] / 2
+    pin = (xc - half_f - 6.35, yc - half_f - 6.35, 0.0)  # the hinges' pin, vertical, at the door's left edge
+    height = hi[2] - lo[2]
+    lift = half_in - height / 2                          # carried at mid-height of the opening (ft_cassette.door_path)
+    log(f"ft1v: {len(P)} parts; cassette {len(cas)} (solids {np.round(lo, 1).tolist()} to {np.round(hi, 1).tolist()}, "
+        f"{height:.1f} mm tall), door {len(door)}, faded in after {len(late)}; floor {L['floor_top']:.1f}, carried "
+        f"{lift:.1f} mm above its place; pin {np.round(pin[:2], 1).tolist()}")
+    clip = A.Clip("ft1v", "FT-1V", P, start, wide_cam(), sig=ST.model_sig())
+    clip.gm = 1.0
+    clip.notes.append(dict(t=0.0, what="in place from the first frame, not drawn: the cube on its rails with its five "
+                           "closed plates and its door, the box and FT-1's deck already out, the head raised 13.3 mm",
+                           names=[]))
+    x0 = hi[0] + 6.0
+    plane = ((1.0, 0.0, 0.0), (float(x0), 0.0, 0.0))     # the section: the cube's right side taken away
+    hard = pick(start, r"^Cube O-rings", r"^Cube plate screws", r"^KF-25 ")
+    fixed = [n for n in start if A.HOUSING.search(n) and n not in door] + hard
+    Mopen = A.VZ.hinge(pin, (0.0, 0.0, 1.0), -DOOR_DEG)
+
+    def door_open(fn):
+        save = dict(clip.X)
+        for n in door:
+            clip.X[n] = Mopen
+        try:
+            return fn()
+        finally:
+            clip.X = save
+    cands = cams_around((xc, -30.0, 60.0), frame_dist(420, 0.34), azimuths=(-30, -40, -50), elevations=(16, 24, 32),
+                        tag="into the cube from the front right, ")
+    cam = door_open(lambda: scored_in_section(clip, fixed, [cas], cands, add=cas, plane=plane))
+    clip.cam = cam
+    clip.hold(0.6)
+    sw = clip.swing_fn(door, pin, (0.0, 0.0, 1.0), -DOOR_DEG,
+                       label=f"the cube's door, knobs undone, swings open {DOOR_DEG:.0f} deg on its two hinges "
+                             "(ef-checks.md: free to 120 deg)")
+    clip.run(int(2.0 * A.FPS), [sw])
+    sw.done()
+    made = clip.cut_on(fixed, *plane)
+    clip.notes.append(dict(t=round(clip.t() - A.RAMP, 2), what="section: the cube's frame, its plates, O-rings, plate "
+                           "screws and KF-25 port hardware are cut by a vertical plane just right of the cassette; the "
+                           "right side is taken away", names=made, normal=list(plane[0]), origin=list(plane[1])))
+    log(f"  section: plane normal {plane[0]} through {plane[1]}, cutting {len(made)} parts")
+    front = clip.region_occluders((-190.0, -420.0, -60.0), (130.0, 200.0, 250.0), cam, skip=set(door))
+    clip.ghost_shot(front)
+    log(f"  ghosted for the shot: {len(front)}: {[n[:36] for n in front]}")
+    ways = [(f"carried level through the door with its mid-height at the opening's, {lift + d:.0f} mm above its place, "
+             "then lowered onto the floor (ft_cassette.door_path)", [(0, -FAR, lift + d), (0, 0, lift + d), (0, 0, 0)])
+            for d in (0.0, -8.0, 8.0, -16.0, 16.0)]
+    clip.insert("The cassette (deck, bed, recoater and hopper) is carried in through the door and set down on the "
+                "cube's floor", cas, ways, appear=0.4, budget=150.0,
+                note="as cad/ft_cassette.py takes it: the heater plate and its rod out, the cables and gas lines "
+                     "unplugged, the deck screws not in yet")
+    clip.cut_off()
+    clip.fade_in(late, 0.8, reason="what goes in after the cassette, not drawn going in: the deck screws, the plate on "
+                                   "its long rod, the argon and exhaust feedthroughs with their tubes, the leads and "
+                                   "cables, and the cover-slide drop tube from the top plate")
+    clip.swing("The door swings shut and its four quick knobs clamp it", door, pin, (0.0, 0.0, 1.0), DOOR_DEG,
+               ignore=DOOR_IGNORE, note="the knobs ride on the door; their studs stay in the frame's inserts")
+    clip.ghost_shot(front, to=0.0)
     clip.hold(0.8)
     return clip
