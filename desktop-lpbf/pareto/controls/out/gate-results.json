@@ -1,6 +1,6 @@
 {
- "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at bd385b15",
- "gate_version": "1.7",
+ "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at fc69da62",
+ "gate_version": "1.8",
  "results": [
   {
    "option_id": "EL-CIRC-A-PC",
@@ -163,13 +163,13 @@
     "failed": [
      {
       "rule": "ELE-01",
-      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
       "why": "new 120 V 20 A (cabinet): 20.1 A continuous on a 20 A breaker (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      },
      {
       "rule": "ELE-01",
-      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
       "why": "new 120 V 20 A (cabinet): a 20.1 A cord-and-plug load on a 20 A receptacle (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      }
@@ -324,13 +324,13 @@
     "failed": [
      {
       "rule": "ELE-01",
-      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
       "why": "1PA-12: 17.4 A continuous on a 20 A breaker (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      },
      {
       "rule": "ELE-01",
-      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
       "why": "1PA-12: a 17.4 A cord-and-plug load on a 20 A receptacle (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      }
@@ -521,7 +521,7 @@
     "failed": [
      {
       "rule": "ELE-01",
-      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
       "why": "1PA-12: 19.8 A continuous on a 20 A breaker (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      }
@@ -1416,13 +1416,13 @@
     "failed": [
      {
       "rule": "ELE-01",
-      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
       "why": "new 120 V 20 A (cabinet): 19.9 A continuous on a 20 A breaker (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      },
      {
       "rule": "ELE-01",
-      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
       "why": "new 120 V 20 A (cabinet): a 19.9 A cord-and-plug load on a 20 A receptacle (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      }
@@ -1549,7 +1549,7 @@
     "failed": [
      {
       "rule": "ELE-01",
-      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
       "why": "1PA-12: 20.3 A continuous on a 20 A breaker (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      }
@@ -1592,7 +1592,7 @@
     "failed": [
      {
       "rule": "ELE-01",
-      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
       "why": "new 120 V 20 A (cabinet): 19.9 A continuous on a 20 A breaker (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      }
@@ -1991,13 +1991,13 @@
     "failed": [
      {
       "rule": "LAS-07",
-      "text": "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
+      "text": "Each interlock device has two channels (Category 3), a safety relay or safety controller (PL >= d) takes them, and its outputs open the laser's hardware interlock loops (with a single-loop laser the second output must remove power or close a shutter, which the gate notes but can't see); the guard function reaches PLr d (ISO 13849-1), by the designer's estimate. Software may only request emission.",
       "why": "interlock logic 'plc' is not a safety relay or safety controller",
       "source": "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops)"
      },
      {
       "rule": "LAS-07",
-      "text": "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
+      "text": "Each interlock device has two channels (Category 3), a safety relay or safety controller (PL >= d) takes them, and its outputs open the laser's hardware interlock loops (with a single-loop laser the second output must remove power or close a shutter, which the gate notes but can't see); the guard function reaches PLr d (ISO 13849-1), by the designer's estimate. Software may only request emission.",
       "why": "achieved PL 'b' is not 'd' or 'e' (PLr d)",
       "source": "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops)"
      }
@@ -2445,7 +2445,7 @@
     "failed": [
      {
       "rule": "GAS-02",
-      "text": "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation.",
+      "text": "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation. The design says where the supply is and how many cylinders are connected, and the gas it flows comes from them (1.8).",
       "why": "no flow limit, and no fixed monitor whose relay closes a normally closed supply valve",
       "source": "OSHA 29 CFR 1910.134(b); IFC 2024 \u00a75307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md \u00a75 (LBNL effects table)"
      }
