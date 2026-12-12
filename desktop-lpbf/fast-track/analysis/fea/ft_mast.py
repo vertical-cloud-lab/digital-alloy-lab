@@ -9,7 +9,7 @@ Model: the three members are equivalent square tubes with the 30 mm profile's se
 its real mass per length; each is meshed on its own (C3D10) and the joints between them are rigid patches on
 translational and rotational springs, as in ft_joints (the mast to the boom has two 30-4302 brackets, the drop to the
 boom one). The reel's disc and ring are meshed as solids, bonded to each other, with the spare fiber's mass spread
-into the ring; the disc is held to the mast's face by two M6 screws in the slot, 60 mm above and below its centre
+into the ring; the disc is held to the mast's face by two M6 screws in the slot, 60 mm above and below its center
 (est.: the CAD draws the disc touching the face, without screws), each a rigid patch on springs. The mast's foot is
 a rigid patch on springs to ground, set by the base:
 
@@ -27,7 +27,7 @@ boom's back end, s and n held at 2 kN/mm and its yaw by the angle's two M6 in th
 mm^2). `droptie` adds the 30-3030 the CAD draws from the drop's foot to the mast (single brackets). `screws` places
 the disc's M6s along the mast. The mast's frame: s is the run's direction (world -y), n across it (world +x).
 
-Run: python ft_mast.py run <case> [hmax] [hdisc] ; python ft_mast.py all [hmax] [hdisc] ;
+Run: python ft_mast.py run <case> [hmax] [hdisc] ; python ft_mast.py all [hmax] [hdisc] ; python ft_mast.py tables ;
      python ft_mast.py plot [case hmax hdisc] (modes 1-4 from the run's saved fields)
 """
 from __future__ import annotations
@@ -72,7 +72,7 @@ CASES = {
     "plate_kicker": dict(base="plate", brace=dict(z_k=500.0, foot=300.0)),
     "plate_tie": dict(base="plate", brace=None, tie=True),
     # the #409 fix: a 30-3030 tie from the drop's foot to the mast (the four members a closed frame), and the reel's
-    # disc 1/4 in. on four M6 in the mast's slot (z +-60 and +-150 from its centre)
+    # disc 1/4 in. on four M6 in the mast's slot (z +-60 and +-150 from its center)
     "plate_tie_frame": dict(base="plate", brace=None, tie=True, droptie=True),
     "plate_tie_frame_disc": dict(base="plate", brace=None, tie=True, droptie=True, disc_t=6.35, screws=(-150, -60, 60, 150)),
     # as drawn after #409 (the CAD): plate, the boom's back end tied to the wall, the drop tie, the 1/4 in. disc on four
@@ -88,7 +88,7 @@ TIE_K = 2.0e3                       # N/mm in each of s and n: two struts from t
 
 def geometry(case=None):
     """Members and reel in the supports' own frame: s along the run (x here), n across it (y), z world. The mast's
-    centre at s = s_mast, n = n_face + 15."""
+    center at s = s_mast, n = n_face + 15."""
     sm, sd, nm = F["s_mast"], F["e"], F["n_face"] + 15.0
     z_run = ZB + 1136.7 + 15.0 - F["e"]                 # the drawn mast is 1136.7 long (ft_model's FIBER info)
     zt = z_run + F["e"] - 15.0                           # the mast's top, the boom's bottom face
@@ -116,7 +116,7 @@ def geometry(case=None):
     G.append(dict(name="reel", kind="reel", bodies=[("disc", disc), ("ring", ring)], mats=[AL5052, pvc],
                   env=("box", (sm - dd / 2, sm + dd / 2, n0, n0 + dt + r["L"], zc - dd / 2, zc + dd / 2))))
     if case and case.get("droptie"):
-        zt_ = F["z_drop"] + 15.0                          # the tie's centre, 15 over the drop's foot
+        zt_ = F["z_drop"] + 15.0                          # the tie's center, 15 over the drop's foot
         member("drop tie", (sd + 15, sm - 15, nm - 15, nm + 15, zt_ - 15, zt_ + 15), "x")
     info = dict(zt=zt, zc=zc, n0=n0, sm=sm, nm=nm, sd=sd, eq=eq, dt=dt, disc_kg=disc.Volume() * AL5052["rho"] * 1e-9,
                 ring_kg=ring_kg, fiber_kg=FIBER_KG)
@@ -294,7 +294,9 @@ def run(name, hmax=4.0, hdisc=5.0):
                     f"*SOLID SECTION, ELSET=B{k}, MATERIAL=M{k}\n")
         if L_bc:
             f.write("*BOUNDARY\n" + "".join(L_bc))
-        f.write("*STEP\n*FREQUENCY, SOLVER=SPOOLES\n10\n*NODE FILE\nU\n*END STEP\n")
+        # a 1 Hz lower bound shifts ccx's factorization off zero (as ft_fixture.py: unshifted, one of its cases
+        # returned a spurious negative eigenvalue); the drawn mast's first mode is 2.3 Hz, over the bound
+        f.write("*STEP\n*FREQUENCY, SOLVER=SPOOLES\n10, 1.0\n*NODE FILE\nU\n*END STEP\n")
     t = S.run_ccx(job)
     fr = S.read_freqs(job)
     blocks = [b for b in S.read_frd(job) if b["name"] == "DISP"]
@@ -304,7 +306,7 @@ def run(name, hmax=4.0, hdisc=5.0):
         mag = np.linalg.norm(U, axis=1)
         j = int(np.argmax(mag))
         share = {g["name"]: float(mag[m["ngroup"] == gi].max() / (mag.max() + 1e-30)) for gi, g in enumerate(G)}
-        # the reel's rigid tilt against the mast's sway at the reel's centre
+        # the reel's rigid tilt against the mast's sway at the reel's center
         rn = m["ngroup"] == gr
         um = U[m["ngroup"] == gm]
         xm = X[m["ngroup"] == gm]
@@ -331,6 +333,33 @@ def run(name, hmax=4.0, hdisc=5.0):
                      KR_MID=KR_MID, KT_MID=KT_MID, KR_STIFF=KR_STIFF, KT_STIFF=KT_STIFF, PVC=PVC, AL5052=AL5052)
     JSON.write_text(json.dumps(R, indent=1, default=float))
     return r
+
+
+LABELS = {   # case -> what it is, for the table
+    "drawn": "as drawn before #409: two brackets, one #10 wood screw each, the reel on a 3 mm disc",
+    "plate": "on B5's 1/2 in. base plate",
+    "fixed": "the foot rigid (the bound)",
+    "plate_kicker": "plate, a 30-3030 kicker from the bench top",
+    "plate_tie": "plate, the mast's top tied to the wall",
+    "drawn_tie": "as drawn, the mast's top tied to the wall",
+    "plate_tie_frame": "plate, top tied, the drop tied to the mast",
+    "plate_tie_frame_disc": "the same, the reel's disc 1/4 in. on four M6",
+    "plate_frame_disc": "plate, drop tie, 1/4 in. disc, no wall tie",
+    "fixed409": "**as drawn after #409: plate, the boom's end tied to the wall (two M6: yaw held), drop tie, 1/4 in. disc**",
+    "fixed409_noyaw": "the same, the tie without yaw (one M6)",
+}
+
+
+def tables():
+    """fixturing.md's mast table, in Markdown, from struct-mast.json."""
+    R = json.loads(JSON.read_text())["runs"]
+    L = ["| Case | Mesh (members / disc, mm) | Modes 1-4 (Hz) | Mode 1: where it moves most |", "|---|---|---|---|"]
+    for k, r in R.items():
+        md = r["modes"][0]
+        nm = k.rsplit("_h", 1)[0]
+        L.append(f"| {LABELS.get(nm, nm)} | {r['hmax']:g} / {r['hdisc']:g} | "
+                 f"{', '.join(f'{f:.1f}' for f in r['freqs_hz'][:4])} | {md['max_in']} |")
+    print("\n".join(L))
 
 
 def plot_modes(name="fixed409", hmax=8.0, hdisc=6.0, n=4):
@@ -377,6 +406,8 @@ def main():
     elif cmd == "all":
         for nm in CASES:
             run(nm, *(float(a) for a in sys.argv[2:4]))
+    elif cmd == "tables":                     # fixturing.md's mast table
+        tables()
     elif cmd == "plot":                       # plot [case hmax hdisc]: modes 1-4 from the run's saved fields
         plot_modes(*(sys.argv[2:3] or ["fixed409"]), *(float(a) for a in sys.argv[3:5]))
     else:

@@ -427,8 +427,9 @@ def cabinet(out, c, door_open_deg=0.0):
 # in front of the upright (x 439, 2 mm short of the PicoScope under the cabinet) to x 310, and three M8 through-bolts
 # behind the upright (one on the plate's centre line, two beside the back bracket) hold it to the bench top (fender
 # washers and nylon-insert nuts under the top): a bolted heel, so the overturning moment is carried by the bolts'
-# tension and the toe's bearing, not by the plate's reach. B9.
-STAND_PLATE = dict(t=12.7, x=(310.0, 439.0), w=90.0, bolts=((322.0, 0.0), (372.0, -28.0), (372.0, 28.0)))
+# tension and the toe's bearing, not by the plate's reach. B9. The back upright's plate has its corner at x 310 on its
+# -y side chamfered 25 mm, clear of FT-1V's exhaust HEPA cradle (x <= 313, y <= 326 on the bench).
+STAND_PLATE = dict(t=12.7, x=(310.0, 439.0), w=90.0, bolts=((322.0, 0.0), (372.0, -28.0), (372.0, 28.0)), chamfer=25.0)
 
 
 def stand(out, M, zb):
@@ -447,6 +448,11 @@ def stand(out, M, zb):
         pl = G.box(sp["x"][0], sp["x"][1], yc - sp["w"] / 2, yc + sp["w"] / 2, zb, zb + t)
         pl = pl.cut(G.cyl(4.5, (xc, yc, zb - 1.0), (0, 0, 1), t + 2.0)).cut(
             cq.Solid.makeCone(8.5, 4.5, 4.0, cq.Vector(xc, yc, zb - 0.01), cq.Vector(0, 0, 1)))
+        if yc > 0:                                        # the back plate: the corner by FT-1V's HEPA cradle
+            xa, ya, c_ = sp["x"][0], yc - sp["w"] / 2, sp["chamfer"]
+            pl = pl.cut(cq.Workplane("XY").polyline([(xa - 1.0, ya - 1.0), (xa + c_ + 1.0, ya - 1.0),
+                                                      (xa - 1.0, ya + c_ + 1.0)]).close()
+                        .extrude(t + 2.0).translate((0, 0, zb - 1.0)).val())
         for bx, dy in sp["bolts"]:
             by = yc + dy
             pl = pl.cut(G.cyl(4.5, (bx, by, zb - 1.0), (0, 0, 1), t + 2.0))

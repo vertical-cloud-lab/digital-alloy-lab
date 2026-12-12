@@ -120,7 +120,7 @@ def rows():
     cy = sum(m * c[1] for m, c in items.values()) / M
     cz = sum(m * c[2] for m, c in items.values()) / M + FLOOR_TOP      # over the floor
     W = M * G
-    # tipping lines: the legs' centres (ef_fixture: 38 mm in from the edges, 2 in. legs)
+    # tipping lines: the legs' centers (ef_fixture: 38 mm in from the edges, 2 in. legs)
     x0, x1, y0, y1 = -866.0 + 38 + 25.4, -866.0 + 72 * IN - 38 - 25.4, -360.0 + 38 + 25.4, -360.0 + 36 * IN - 38 - 25.4
     # doors and lid open: the cabinet's door (est. 7.5 kg of its 22.7 kg) swung 90 deg moves 300 mm out (+x) and
     # 300 mm along y; the box's door and lid (est. 3 kg) move 150 mm forward (-y)

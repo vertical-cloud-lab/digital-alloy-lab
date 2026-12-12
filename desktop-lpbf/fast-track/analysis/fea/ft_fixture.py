@@ -1,7 +1,7 @@
 """The fast-track gantry on its real fixturing (#409): round 3's bolted-joint gantry model (ft_joints.py) with the
 estimated foot springs replaced by what holds the frame down, and the bench under it.
 
-What is modelled (CalculiX, C3D10, modal):
+What is modeled (CalculiX, C3D10, modal):
 
 - the gantry as ft_joints builds it from the CAD (FT-1, P['gantry'] = g3), with or without round 3's two portal
   diagonals (g4b: the lower front one and the back one), each member meshed on its own and each joint a pair of
@@ -19,7 +19,7 @@ What is modelled (CalculiX, C3D10, modal):
 - the box and what is in it (15 kg) as a rigid body on its four M6 bolts in the support rails;
 - the bench (ef_fixture.BENCH): a 1-3/4 in. maple top (orthotropic, the Wood Handbook's sugar maple), its legs and top
   and lower rails as steel members of equal bending stiffness, bonded to the top (welded frame, top screwed down:
-  bonded is the stiff end); the laser (50 kg), the cabinet on its stand (43.6 kg, #408's inventory, at its centre of
+  bonded is the stiff end); the laser (50 kg), the cabinet on its stand (43.6 kg, #408's inventory, at its center of
   mass), the PC (10 kg), the gas panel (6 kg) and the O2 analyzer (6 kg) as rigid masses on their footprints;
 - the floor: each leg on a leveling foot (pinned, 19 kN/mm sideways from the 1/2-13 stud's bending), or anchored
   (B7: a clip and a 3/8 in. Titen HD at each leg; 100 kN/mm, 3 kN m/rad, est.), or anchored and tied to the wall at
@@ -30,15 +30,18 @@ What is modelled (CalculiX, C3D10, modal):
   or 1-2 in. steel plate set into the bench top under the machine (mplate, mplate_mat).
 
 Each mode is classified by how far the focused spot moves relative to the bed: the head (a rigid body) and the box
-(a rigid body) are each followed to the build plate's centre, and their difference is the spot's error. A mode in
-which the whole bench sways carries the head and the bed together and moves the spot little; the 60 Hz minimum is
-for the modes that move them apart.
+(a rigid body) are each followed to the build plate's center, and their difference is the spot's error, as a share
+of the larger of the two motions (0: they move together; 2: equal and opposite). A mode in which the whole bench sways
+carries the head and the bed together and moves the spot little; the 60 Hz minimum is for the modes that move them
+apart. The summary plots every mode with its share; 'first' is the first in which the spot moves by half or more
+(SB_HALF), because the bench cases have modes at 0.2-0.3 that sit on any lower line.
 
 Run:  cd <repo> && OMP_NUM_THREADS=4 /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/fea/ft_fixture.py <cmd>
   run <case> [hmax] [hbench]   one case from CASES (hmax: the frame's mesh, default 12; hbench: the bench's, 25)
   all [hmax] [hbench]          every case in CASES
   runs <hmax> <hbench> <case...>  several cases in one process
   summary                      struct-fixture-summary.png from struct-fixture.json
+  tables                       fixturing.md's gantry table and mesh check, in Markdown, from struct-fixture.json
   plot <case> <mode> [hmax] [hbench]  a mode shape from the run's .frd (needs the run's scratch files; xvfb-run -a)
 Scratch: /tmp/r4-fixture (env FT_STRUCT_RUN); results: analysis/out/fea/struct-fixture.json.
 """
@@ -86,7 +89,7 @@ LEVELER_KT = 1.9e4                    # a 1/2-13 leveling foot's stud, 25 mm out
 ANCHOR_KT, ANCHOR_KR = 1.0e5, 3.0e6   # a leg's foot plate on two 3/8 in. concrete anchors (est.)
 WALL_KT = 5.0e3                       # each wall tie (a steel angle and a 3/8 in. anchor), along y (est.)
 
-# Rigid masses on the bench top: name -> (kg, footprint (x0, x1, y0, y1), centre of mass z above the top)
+# Rigid masses on the bench top: name -> (kg, footprint (x0, x1, y0, y1), center of mass z above the top)
 EQUIP = {
     "laser (IPG YLR-400-SM, 6U)": (50.0, (-837.7, -389.7, -127.0, 367.0), 133.0),
     # #408's inventory (cabinet.md, FT-1 layout): 40.1 kg + 1.5 kg of wiring, its center of mass at x 513, y 106,
@@ -147,6 +150,14 @@ CASES = {
                                           mplate=50.8, mplate_mat="steel"),
     "g4b_rigid_bench": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff", base="mid",
                             backpost="mid"),
+    # the design as drawn with MK-09's real 10.37 kg (README's still-open item; #362's pivoted braces still not modeled)
+    "g4b_anchor_braces_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff", base="mid",
+                                   backpost="mid", basebrace="mid", mk09=True),
+    "g4b_rigid_bench_braces_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
+                                        base="mid", backpost="mid", basebrace="mid", mk09=True),
+    "g4b_rigid_bench_steel_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
+                                       base="stiff", backpost="stiff", basebrace="stiff", joints="rigid", mat="steel",
+                                       mk09=True),
 }
 
 
@@ -169,7 +180,7 @@ def tube3(bb, t, axis):
 def eq_bar(m, steel, z_top=None, legs_xy=None):
     """A bench member (x0, x1, y0, y1, z0, z1, wall, axis) as a solid bar with the tube's bending stiffness about both
     axes (a_e b_e^3 / 12 = I_a, b_e a_e^3 / 12 = I_b) and its mass (density scaled by the areas). The bars must still
-    meet: a top rail keeps its top face on the bench top's underside (z_top), and rails run on into the legs' centres."""
+    meet: a top rail keeps its top face on the bench top's underside (z_top), and rails run on into the legs' centers."""
     x0, x1, y0, y1, z0, z1, t, ax = m
     a, b = {"x": (y1 - y0, z1 - z0), "y": (x1 - x0, z1 - z0), "z": (x1 - x0, y1 - y0)}[ax]
     Ia = (a * b ** 3 - (a - 2 * t) * (b - 2 * t) ** 3) / 12.0          # bending in the b direction
@@ -263,7 +274,7 @@ def base_frame_groups(parts):
 def connect_braces(geo):
     """Since #350 the braces end on 80/20 14014 pivots, 22.5 mm or more off the faces they hold to, so ft_joints'
     20 mm extension no longer reaches some of them (round 3 drew them ending on the faces). Run each brace end on along
-    its axis until its centre is 5 mm inside a post's or a beam's envelope (at most 120 mm), so every brace end is a
+    its axis until its center is 5 mm inside a post's or a beam's envelope (at most 120 mm), so every brace end is a
     joint again. Returns the extensions made (mm)."""
     G = geo["G"]
     boxes = [g["env"][1] for g in G if g["kind"] in ("post", "beam")]
@@ -305,7 +316,7 @@ def connect_braces(geo):
     return ext
 
 
-BASE_KNEE = 91.92                      # the base frame's knee braces (80/20 30-2565): centreline ends from the corner
+BASE_KNEE = 91.92                      # the base frame's knee braces (80/20 30-2565): centerline ends from the corner
 
 
 def base_knee_braces(Gb):
@@ -494,8 +505,11 @@ def mat_lines(k, mat):
     return s + f"*SOLID SECTION, ELSET=B{k}, MATERIAL=M{k}\n"
 
 
+MK09_KG, MK09_DCG = 10.37, (-55.9, -5.2, -8.0)   # FIDELITY.md "What the head plate carries" (#350, #363)
+
+
 def box_points(c, size, mass):
-    """8 points of m/8 at (+-a, +-b, +-c)/(2 sqrt 3) about c: a uniform box's mass, centre and inertia."""
+    """8 points of m/8 at (+-a, +-b, +-c)/(2 sqrt 3) about c: a uniform box's mass, center and inertia."""
     a, b, cc = size
     out = []
     for sx in (-1, 1):
@@ -557,6 +571,13 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
             ang = q * math.pi / 2 + math.pi / 4
             hpts.append((h["c_lens"] + np.array([R / math.sqrt(2) * math.cos(ang), R / math.sqrt(2) * math.sin(ang),
                                                  sz * hh / (2 * math.sqrt(3))]), ml / 8))
+    if case.get("mk09"):
+        # what MK-09 really carries in FT-1 (laser-optics FIDELITY.md, lo_mass.py): 10.37 kg, not 7.14, the center of
+        # gravity 55.9 mm toward -x, 5.2 mm forward (-y) and 8.0 mm lower; the 3.23 kg more (the input stack, the
+        # collimator, the tube's collar and switch, MON4's branch) as a 60 mm box placed to move the center so
+        m_x = MK09_KG - (mh + ml)
+        c_x = cm + np.array(MK09_DCG) * MK09_KG / m_x
+        hpts += box_points(c_x, (60.0, 60.0, 60.0), m_x)
     htags = []
     for p_, kg in hpts:
         n_ = node(p_)
@@ -687,7 +708,10 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
             f.write(mat_lines(k, mats[int(k)]))
         if L_bc:
             f.write("*BOUNDARY\n" + "".join(L_bc))
-        f.write("*STEP\n*FREQUENCY, SOLVER=SPOOLES\n12\n*NODE FILE\nU\n*END STEP\n")
+        # a 1 Hz lower bound makes ccx shift the factorization off zero: unshifted, the 3/4 in. plate case returned a
+        # spurious negative eigenvalue (-2.2e5, the motion on a few scattered nodes of the top, the elements there sound)
+        # and moved the real modes by up to 1.2 %
+        f.write("*STEP\n*FREQUENCY, SOLVER=SPOOLES\n12, 1.0\n*NODE FILE\nU\n*END STEP\n")
     def members(tags):
         # CalculiX writes only nodes that carry a real or spring element to the .frd, so a rigid body's motion is
         # fitted from its member nodes that it does write (the head's mount-plate nodes, the box's bolt nodes)
@@ -730,7 +754,7 @@ def classify(m, blk, refs, groups):
     mag = np.linalg.norm(U, axis=1)
     uh, th = ref_motion(blk, refs["head_members"], refs["head_cm"])
     ub, tb = ref_motion(blk, refs["box_members"], refs["box_c"])
-    spot = np.zeros(3)                                    # the build plate's centre, on the powder plane
+    spot = np.zeros(3)                                    # the build plate's center, on the powder plane
     dh = uh + np.cross(th, spot - np.asarray(refs["head_cm"]))
     db = ub + np.cross(tb, spot - np.asarray(refs["box_c"]))
     rel = dh - db
@@ -759,91 +783,175 @@ def mesh_cache(case, hmax, hbench):
 # 2,000 rpm, 33.3 Hz), and the chiller's and the pump's 3,450 rpm motors (57.5 Hz) with the mains (60 Hz).
 FORCING = [("pump 28.75 Hz and fans 33.3 Hz, +-20 %", 28.75 * 0.8, 33.3 * 1.2),
            ("chiller and pump 57.5 Hz, mains 60 Hz, +-20 %", 57.5 * 0.8, 60.0 * 1.2)]
-SB_DIFF, PART_MIN = 0.3, 0.2   # a mode counts as head against bed when the spot moves on the bed by 30 % or more of the
-#                                larger of the two motions, and the machine (base or gantry) takes part (20 % of the max)
+SB_HALF, PART_MIN = 0.5, 0.2  # a mode counts as head against bed when the spot moves on the bed by half or more of the
+#                                larger of the two motions, and the machine (base or gantry) takes part (20 % of the max).
+# The line is a judgment, and the bench cases have modes at 18-31 Hz that move the spot by 0.2-0.3 of the motion: those
+# sit right on any lower line (the bench top's 18 Hz mode on the design as drawn reads 0.27 on the 12/25 mesh and 0.31 on
+# 9/18). So the summary plots every mode with its share, and the tables list the modes in each forcing band.
 
 
-def first_diff(r):
+def machine_modes(r, fmax=80.0):
+    """(f, spot-against-bed share, machine takes part) for each mode up to fmax."""
+    out = []
     for i, md in enumerate(r["modes"]):
-        if (md.get("spot_rel_share") or 0) >= SB_DIFF and max(md["share"]["base"], md["share"]["gantry"]) >= PART_MIN:
+        f = md.get("f_hz") or r["freqs_hz"][i]
+        if f > fmax:
+            break
+        out.append((f, md.get("spot_rel_share") or 0.0, max(md["share"]["base"], md["share"]["gantry"]) >= PART_MIN))
+    return out
+
+
+def first_diff(r, sb=SB_HALF):
+    for i, md in enumerate(r["modes"]):
+        if (md.get("spot_rel_share") or 0) >= sb and max(md["share"]["base"], md["share"]["gantry"]) >= PART_MIN:
             return md.get("f_hz") or r["freqs_hz"][i], md
     return None, None
+
+
+def in_bands(r):
+    """For each forcing band, the machine's modes inside it: [(f, share), ...]."""
+    ms = [(f, s_) for f, s_, inm in machine_modes(r, 200.0) if inm]
+    return [[(f, s_) for f, s_ in ms if lo <= f <= hi] for _, lo, hi in FORCING]
 
 
 SUMMARY_ROWS = [   # (label, run), top to bottom
     ("Rigid bench: the frame alone", None),
     ("T-slot as drawn (g4b), base joints one bracket", "g4b_rigid_bench_h12_25"),
     ("+ eight base knee braces (B10), as the CAD draws", "g4b_rigid_bench_braces_h12_25"),
-    ("+ every base and back-post joint doubled", "g4b_rigid_bench_fix_h12_25"),
+    ("+ every base and back-post joint doubled, brace ends too", "g4b_rigid_bench_fix_h12_25"),
     ("welded or doweled aluminum (every joint rigid)", "g4b_rigid_bench_rigidjoints_h12_25"),
     ("welded steel (every joint rigid)", "g4b_rigid_bench_steel_h12_25"),
     ("On the Global 606987BL bench", None),
     ("on its glides, unanchored", "g4b_level_h12_25"),
     ("anchored (B7)", "g4b_anchor_h12_25"),
     ("anchored, + B10: the design as drawn", "g4b_anchor_braces_h12_25"),
-    ("anchored, every base joint doubled", "g4b_anchor_fix_h12_25"),
-    ("anchored, the gantry's top tied to the wall", "g4b_wall_h12_25"),
-    ("welded aluminum, 3/4 in. aluminum plate set in the top", "g4b_anchor_rigidjoints_plate_h12_25"),
-    ("welded aluminum, 1 in. steel plate set in the top", "g4b_anchor_rigid_steelplate_h12_25"),
-    ("welded steel, 1 in. steel plate set in the top", "g4b_anchor_steel_steelplate_h12_25"),
-    ("welded steel, 2 in. steel plate set in the top", "g4b_anchor_steel_steelplate50_h12_25"),
+    ("anchored, + B10, every base and back-post joint doubled", "g4b_anchor_fix_h12_25"),
+    ("anchored, the bench top's back edge tied to the wall", "g4b_wall_h12_25"),
+    ("anchored, welded aluminum, 3/4 in. aluminum plate in the top", "g4b_anchor_rigidjoints_plate_h12_25"),
+    ("anchored, welded aluminum, 1 in. steel plate in the top", "g4b_anchor_rigid_steelplate_h12_25"),
+    ("anchored, welded steel, 1 in. steel plate in the top", "g4b_anchor_steel_steelplate_h12_25"),
+    ("anchored, welded steel, 2 in. steel plate in the top", "g4b_anchor_steel_steelplate50_h12_25"),
 ]
 INK, INK2, GRID, BAND = "#191919", "#666666", "#e6e6e6", "#ececec"
-C_FIRST, C_DIFF = "#257de0", "#f47230"   # validated pair (dataviz validate_palette.js, light): CVD dE 26.6
 
 
 def plot_summary(path=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.colors import ListedColormap, Normalize
     R = json.loads(JSON.read_text())["runs"]
     rows = [(lab, R.get(k) if k else None, k) for lab, k in SUMMARY_ROWS]
     rows = [r for r in rows if r[2] is None or r[1] is not None]
-    fig, ax = plt.subplots(figsize=(11.0, 0.42 * len(rows) + 2.4), dpi=130)
-    for lab, lo, hi in FORCING:
+    cmap = ListedColormap(plt.get_cmap("Blues")(np.linspace(0.22, 1.0, 256)))   # one hue, light to dark
+    norm = Normalize(0.0, 1.0)
+    fig, ax = plt.subplots(figsize=(12.0, 0.42 * len(rows) + 2.9), dpi=130)
+    for (lab, lo, hi), txt in zip(FORCING, ("pump 28.75 Hz, fans 33.3 Hz\n+-20 %%: %.0f-%.0f Hz",
+                                           "chiller, pump 57.5 Hz\nmains 60 Hz, +-20 %%")):
         ax.axvspan(lo, hi, color=BAND, zorder=0, lw=0)
-        ax.text((lo + hi) / 2, -0.75, lab.replace(", +-20 %", "\n+-20 %"), ha="center", va="center", fontsize=8,
+        ax.text(lo + 0.8, -0.75, txt % (lo, hi) if "%." in txt else txt % (), ha="left", va="center", fontsize=8,
                 color=INK2)
-    ax.axvline(60.0, color=INK, lw=1.2, zorder=1)
-    ax.text(60.8, 0.0, "60 Hz minimum\n(round 3, PR 266)", fontsize=8, color=INK, va="center")
+    ax.plot([60.0, 60.0], [len(rows) + 0.3, -0.3], color=INK, lw=1.2, zorder=1)   # stops under the band labels
+    ax.text(60.8, len(rows) - 0.05, "60 Hz minimum (round 3, PR 266)", fontsize=8, color=INK, va="center")
+    ax.text(81.5, -0.75, "first mode with the\nspot moving >= half", fontsize=8, color=INK2, va="center")
     ylab = []
     for i, (lab, r, k) in enumerate(rows):
         if r is None:
             ylab.append(lab.upper())
             continue
         ylab.append(lab)
-        f1 = r["freqs_hz"][0]
-        fd, md = first_diff(r)
-        ax.plot([f1], [i], "o", ms=8, mfc=C_FIRST, mec="white", mew=1.5, zorder=3)
-        if fd is not None:
-            ax.plot([fd], [i], "D", ms=8, mfc=C_DIFF, mec="white", mew=1.5, zorder=4)
-            ax.text(fd + 1.6, i, f"{fd:.1f}" + ("  (also the first mode)" if abs(fd - f1) < 0.05 else ""),
-                    va="center", fontsize=8.5, color=INK)
+        for f, sb, inm in machine_modes(r):
+            if inm:
+                ax.scatter([f], [i], s=58, c=[cmap(norm(min(sb, 1.0)))], edgecolors="white", linewidths=1.2, zorder=3)
+            else:
+                ax.scatter([f], [i], s=40, facecolors="none", edgecolors="#9a9a9a", linewidths=1.0, zorder=2)
+        fd, _ = first_diff(r)
+        if fd is not None and fd <= 80:
+            ax.scatter([fd], [i], s=150, facecolors="none", edgecolors=INK, linewidths=1.3, zorder=4)
+        ax.text(81.5, i, f"{fd:.1f} Hz" if fd is not None else "none under 80 Hz", va="center", fontsize=8.5,
+                color=INK, clip_on=False)
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels(ylab, fontsize=8.5, color=INK)
     for t, (lab, r, k) in zip(ax.get_yticklabels(), rows):
         if r is None:
             t.set_fontweight("bold")
             t.set_color(INK2)
-    ax.set_ylim(len(rows) - 0.5, -1.3)
+    ax.set_ylim(len(rows) + 0.3, -1.3)
     ax.set_xlim(0, 80)
     ax.set_xlabel("frequency (Hz)", color=INK)
     ax.grid(axis="x", color=GRID, lw=0.8, zorder=0)
     ax.tick_params(colors=INK2, length=0)
     for sp in ax.spines.values():
         sp.set_visible(False)
-    h1 = ax.plot([], [], "o", ms=8, mfc=C_FIRST, mec="white", label="first mode (may move head and bed together)")[0]
-    h2 = ax.plot([], [], "D", ms=8, mfc=C_DIFF, mec="white", label="first head-against-bed mode (the spot moves on "
-                 "the bed by 30 % or more of the motion)")[0]
-    fig.legend(handles=[h1, h2], loc="lower center", ncol=2, fontsize=8.5, frameon=False, labelcolor=INK,
-               bbox_to_anchor=(0.5, 0.0))
-    fig.suptitle("Gantry on its table (#409; CalculiX, C3D10, hmax 12 mm, bench 25 mm): no configuration on the bench "
-                 "reaches 60 Hz head against bed;\nonly a welded steel frame on a rigid base does", fontsize=10,
-                 color=INK, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    h1 = ax.scatter([], [], s=150, facecolors="none", edgecolors=INK, linewidths=1.3,
+                    label="the first mode in which the spot moves on the bed by half the motion or more")
+    h2 = ax.scatter([], [], s=40, facecolors="none", edgecolors="#9a9a9a", linewidths=1.0,
+                    label="a mode of the bench or the equipment only (the machine under 20 % of the peak)")
+    fig.legend(handles=[h1, h2], loc="lower left", ncol=1, fontsize=8.5, frameon=False, labelcolor=INK,
+               bbox_to_anchor=(0.01, 0.0))
+    cax = fig.add_axes((0.64, 0.045, 0.22, 0.018))
+    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation="horizontal")
+    cb.set_ticks([0.0, 0.25, 0.5, 0.75, 1.0])
+    cb.set_ticklabels(["0", "0.25", "0.5", "0.75", ">= 1"])
+    cb.ax.tick_params(labelsize=8, colors=INK2, length=0)
+    cb.outline.set_visible(False)
+    cb.set_label("each mode: the spot's motion on the bed / the larger of the two motions", fontsize=8, color=INK)
+    fig.suptitle("Gantry on its table (#409; CalculiX, C3D10, hmax 12 mm, bench 25 mm): every mode to 80 Hz. On the bench, "
+                 "modes that move the spot on the bed\nsit in the fans' and pump's band in every configuration; only a "
+                 "welded steel frame on a rigid base gets its first such mode over 60 Hz", fontsize=10, color=INK, x=0.01,
+                 ha="left")
+    fig.tight_layout(rect=(0, 0.09, 0.9, 1))
     path = path or OUT / "struct-fixture-summary.png"
     fig.savefig(path, facecolor="white")
     print(f"  wrote {path.name}")
+
+
+TABLE_ROWS = [   # (support, frame and fixturing, run) for fixturing.md
+    ("rigid bench top", "T-slot g4b, every base joint one bracket", "g4b_rigid_bench"),
+    ("rigid bench top", "T-slot g4b, base and back-post joints doubled", "g4b_rigid_bench_base_stiff"),
+    ("rigid bench top", "**+ B10 knee braces (as the CAD draws)**", "g4b_rigid_bench_braces"),
+    ("rigid bench top", "+ B10, every base and back-post joint doubled, brace ends too", "g4b_rigid_bench_fix"),
+    ("rigid bench top", "welded or doweled aluminum (every joint 1e9 N mm/rad, 1e6 N/mm)", "g4b_rigid_bench_rigidjoints"),
+    ("rigid bench top", "welded steel (the same joints, steel members)", "g4b_rigid_bench_steel"),
+    ("Global bench", "on its glides, unanchored", "g4b_level"),
+    ("Global bench", "anchored (B7)", "g4b_anchor"),
+    ("Global bench", "**anchored, + B10 (the design as drawn)**", "g4b_anchor_braces"),
+    ("Global bench", "anchored, + B10, every base and back-post joint doubled", "g4b_anchor_fix"),
+    ("Global bench", "anchored, the top's back edge tied to the wall (2 ties)", "g4b_wall"),
+    ("Global bench", "the same, base and back-post joints doubled", "g4b_wall_base_stiff"),
+    ("Global bench", "the same, + B10, every base joint doubled", "g4b_wall_fix"),
+    ("Global bench", "anchored, + B10, joints doubled, 3/4 in. aluminum plate in the top", "g4b_anchor_fix_plate"),
+    ("Global bench", "anchored, welded aluminum, 3/4 in. aluminum plate in the top", "g4b_anchor_rigidjoints_plate"),
+    ("Global bench", "anchored, welded aluminum, 1 in. steel plate in the top", "g4b_anchor_rigid_steelplate"),
+    ("Global bench", "anchored, welded steel, 1 in. steel plate in the top", "g4b_anchor_steel_steelplate"),
+    ("Global bench", "anchored, welded steel, 2 in. steel plate in the top", "g4b_anchor_steel_steelplate50"),
+]
+
+
+def tables(hmax=12.0, hbench=25.0):
+    """The gantry table and the mesh check for fixturing.md, in Markdown."""
+    R = json.loads(JSON.read_text())["runs"]
+    tag = f"_h{hmax:g}_{hbench:g}"
+    fm = lambda ms: ", ".join(f"{f:.1f} ({s_:.2f})" for f, s_ in ms) or "none"
+    L = ["| Support | Frame and fixturing | Modes 1-4 (Hz) | First mode with the spot moving >= half (share) | Machine modes in "
+         "23-40 Hz (share) | Machine modes in 46-72 Hz (share) |", "|---|---|---|---|---|---|"]
+    for sup, lab, k in TABLE_ROWS:
+        r = R.get(k + tag)
+        if r is None:
+            continue
+        fd, md = first_diff(r)
+        b1, b2 = in_bands(r)
+        L.append(f"| {sup} | {lab} | {', '.join(f'{f:.1f}' for f in r['freqs_hz'][:4])} | "
+                 + (f"**{fd:.1f}** ({md['spot_rel_share']:.2f})" if fd else "none") + f" | {fm(b1)} | {fm(b2)} |")
+    L += ["", "| Run | Mesh (frame / bench, mm) | Nodes | Modes to 50 Hz (Hz, share) |", "|---|---|---|---|"]
+    for k in ("g4b_rigid_bench_braces", "g4b_anchor_braces"):
+        for h in ((12, 25), (9, 18)):
+            r = R.get(f"{k}_h{h[0]}_{h[1]}")
+            if r is None:
+                continue
+            ms = [(f, s_) for f, s_, inm in machine_modes(r, 50.0) if inm]
+            L.append(f"| {k} | {h[0]} / {h[1]} | {r.get('nodes', '')} | {fm(ms)} |")
+    print("\n".join(L))
 
 
 def plot_mode(name, k, hmax=12.0, hbench=25.0, view=(-1.2, -1.6, 0.8), zoom=1.0, title=""):
@@ -925,6 +1033,8 @@ def main():
             run_case(nm, float(sys.argv[2]) if len(sys.argv) > 2 else 12.0, float(sys.argv[3]) if len(sys.argv) > 3 else 25.0)
     elif cmd == "summary":                    # the frequency chart from struct-fixture.json
         plot_summary()
+    elif cmd == "tables":                     # fixturing.md's gantry table and mesh check
+        tables()
     elif cmd == "plot":                       # plot <case> <mode> [hmax hbench]: a mode shape from the run's .frd
         plot_mode(sys.argv[2], int(sys.argv[3]), *(float(a) for a in sys.argv[4:6]))
     else:

@@ -4,12 +4,13 @@ second restraint, and the bench's floor anchors and wall ties.
 
 The numbers here are shared by the CAD (ft_model.build adds these parts) and the structural model
 (analysis/fea/ft_fixture.py), so both use the same plates, bolts and bench. Each function returns a list of
-(name, shape, colour key, part id, group) for ft_model's add(); world mm, the bench top at z = zb.
+(name, shape, color key, part id, group) for ft_model's add(); world mm, the bench top at z = zb.
 
 Part ids (parts.csv): B1 the bench, B2 the front-post foot plates and their bolts, B3 the base frame's hold-down
-bolts, B4 the laser's chocks, B5 the fiber mast's base plate, B6 the cylinder stand's anchors and second restraint,
-B7 the bench's floor anchors and wall ties, B8 threaded inserts. The bench's model and every bought part's source are
-in parts.csv and analysis/out/fea/fixturing.md.
+bolts, B4 the laser's chocks, B5 the fiber mast's base plate, brackets and the boom's wall tie, B6 the cylinder
+stand's anchors and second restraint, B7 the bench's floor clips and anchors, B8 the threaded inserts in the top for
+the chocks, B9 the cabinet stand's base plates (drawn in ft_electrical.stand), B10 the base frame's knee braces. The
+bench's model and every bought part's source are in parts.csv and analysis/out/fea/fixturing.md.
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ IN = 25.4
 
 # --------------------------------------------------------------------------------------------------------------------
 # The bench (B1). A steel-frame workbench with a 1-3/4 in. maple butcher-block top, 72 x 36 in., on leveling feet;
-# see BENCH_SRC for the model chosen and where each number was read. The front edge stays where the drawn bench's was
+# parts.csv B1 has the model chosen (Global Industrial 606987BL), its page and the alternatives. The front edge stays where the drawn bench's was
 # (y -360) and the left end too (x -866, 6 mm further out than before, 11 mm clear of the laser's left side), so
 # the bench grows 124 mm to the back (the laser's rear block and plugs come onto it) and 323 mm to the right.
 # --------------------------------------------------------------------------------------------------------------------
@@ -34,7 +35,7 @@ BENCH = dict(
     leg=(2.0 * IN, 0.075 * IN),                         # square tube legs: side, wall (Global: 2 in. square, 14 ga)
     leg_in=(38.0, 38.0),                                # the legs' outer faces in from the top's ends and edges
     rail=(2.0 * IN, 1.0 * IN, 0.075 * IN),              # top rails (aprons) under the top: height, width, wall (14 ga)
-    low_z=6.0 * IN,                                     # the lower rails' (shelf frame's) centre above the floor
+    low_z=6.0 * IN,                                     # the lower rails' (shelf frame's) center above the floor
     low=(1.5 * IN, 1.0 * IN, 0.075 * IN),               # lower rails: height, width, wall
     foot=(2.5 * IN, 0.25 * IN),                         # the legs' foot plates: square, thick (anchor holes)
     leveler=(0.5 * IN, 2.0 * IN, 1.0 * IN),             # leveling foot: thread, pad diameter, thread showing
@@ -54,7 +55,7 @@ def bench_box(zb):
 
 
 def bench_legs_xy():
-    """The four legs' centres (x, y)."""
+    """The four legs' centers (x, y)."""
     b = BENCH
     x0, x1, y0, y1 = b["x0"], b["x0"] + b["L"], b["y0"], b["y0"] + b["D"]
     s = b["leg"][0]
@@ -189,7 +190,7 @@ def front_foot_plates(ux, hp, y_f, ry0, h, zb):
 # The base frame's hold-down bolts (B3): three M6 socket heads a base rail, up through the bench top from under it
 # (fender washers) into 13117 T-nuts in the rail's bottom slot.
 # --------------------------------------------------------------------------------------------------------------------
-BASE_BOLTS_DX = (-250.0, 0.0, 250.0)                    # along each base rail from the frame's centre x
+BASE_BOLTS_DX = (-250.0, 0.0, 250.0)                    # along each base rail from the frame's center x
 
 
 def base_rail_bolts(xc, ry, h, zb):
@@ -222,7 +223,7 @@ CHOCK = dict(a=2.0 * IN, t=0.25 * IN, L=80.0, gap=2.0, small=(1.0 * IN, 0.125 * 
 
 def _angle_chock(face, sg, c, axis, zb, small=False):
     """An angle chock beside a chassis face (world). face: the face's coordinate along axis ('x' or 'y'); sg: +1 or -1,
-    the way out of the chassis along axis; c: the chock's centre along the other axis. Returns (angle, screws)."""
+    the way out of the chassis along axis; c: the chock's center along the other axis. Returns (angle, screws)."""
     a, t = CHOCK["small"] if small else (CHOCK["a"], CHOCK["t"])
     L, g = CHOCK["L"], CHOCK["gap"]
     rs, rh = (2.4, 4.5) if small else (3.2, 5.5)       # #10 or 1/4-20: shank and head radius
@@ -244,7 +245,7 @@ def _angle_chock(face, sg, c, axis, zb, small=False):
 
 
 def laser_chocks(lx, ly, zb, body_w=448.0, depth=497.0, block=(110.0, 358.0), panel_t=3.0):
-    """lx, ly: the chassis' centre x and its front panel's face y (it faces -y); the body runs back +y, the rear block
+    """lx, ly: the chassis' center x and its front panel's face y (it faces -y); the body runs back +y, the rear block
     flush with the chassis' -x side (world), as lo_parts.ylr_sm_6u places it."""
     xl, xr = lx - body_w / 2, lx + body_w / 2
     yb = ly + panel_t
@@ -273,11 +274,11 @@ def laser_chocks(lx, ly, zb, body_w=448.0, depth=497.0, block=(110.0, 358.0), pa
 # members' slots (one M8 x 16 and a 13025 T-nut an end). They clear the piston stage's bracket plate (x -90..90) and its
 # cables, the posts' 30-4302 brackets (5 mm under the support rail's) and the hold-down T-nuts (bottom slots).
 # --------------------------------------------------------------------------------------------------------------------
-BASE_POST_DX = 275.0                                    # the support posts' centres from the frame's centre x
+BASE_POST_DX = 275.0                                    # the support posts' centers from the frame's center x
 
 
 def base_knee_supports(xc, ry, h, zb):
-    """h is ft_model's half profile (15). Returns the parts and, for the FE, the eight centrelines [(p0, p1)]."""
+    """h is ft_model's half profile (15). Returns the parts and, for the FE, the eight centerlines [(p0, p1)]."""
     import ef_tslot as T
     kf = T.SUP45["kf"]
     z0 = zb + 2 * h                                     # the base rails' and cross members' top face
@@ -352,8 +353,8 @@ def mast_base(mx, my, zb, u=(0.0, -1.0)):
 # --------------------------------------------------------------------------------------------------------------------
 # The boom's tie to the wall (B5): the mast alone sways at 6.7 Hz on its plate (ft_mast), so the boom's back end, over
 # the riser, is held to the room's wall: a Unistrut P1000 channel on two 3/8 in. anchors, and a 2 x 2 x 1/4 in. steel
-# angle from the channel onto the boom's top, one M6 into a T-nut in its slot and two 1/2-13 bolts into P1010 spring
-# nuts. WALL_Y is an assumption: the bench's back edge 146 mm off the wall, room for the riser (y 607-622) and its
+# angle from the channel onto the boom's top, over its last 60 mm, with two M6 into T-nuts in its slot 36 mm apart (they
+# hold the boom's yaw: ft_mast's boom_end tie), and two 1/2-13 bolts into P1010 spring nuts. WALL_Y is an assumption: the bench's back edge 146 mm off the wall, room for the riser (y 607-622) and its
 # clamps; measure on site, and with no wall there, a floor-anchored post takes the channel instead.
 # --------------------------------------------------------------------------------------------------------------------
 WALL_Y = 700.0
@@ -369,21 +370,22 @@ def boom_wall_tie(bx, by_end, zb_top, zb):
     ch = ch.cut(_box(bx - c["L"] / 2 - 1, bx + c["L"] / 2 + 1, y_face - 1, WALL_Y - t, zb_top - w + t, zb_top - t))
     ch = ch.cut(_box(bx - c["L"] / 2 - 1, bx + c["L"] / 2 + 1, y_face - 1, y_face + 5, zb_top - w + 11.0, zb_top - 11.0))
     a, ta = 2.0 * IN, 0.25 * IN
-    yb = by_end - 25.0
+    yb = by_end - 60.0                                    # the angle over the boom's last 60 mm
     ang = _box(bx - 30.0, bx + 30.0, y_face - ta, y_face, zb_top - a + ta, zb_top + ta).fuse(
         _box(bx - 30.0, bx + 30.0, yb, y_face, zb_top, zb_top + ta))
     hw = []
     for dx in (-18.0, 18.0):
         hw.append(_cyl(9.5, (bx + dx, y_face - ta - 8.0, zb_top - 20.0), (0, 1, 0), 8.0)
                   .fuse(_cyl(6.35, (bx + dx, y_face - ta, zb_top - 20.0), (0, 1, 0), 30.0)))
-    hw.append(_cyl(5.0, (bx, yb + 12.0, zb_top + ta), (0, 0, 1), 3.3))
+    for dy in (12.0, 48.0):                               # the two M6 button heads, 36 mm apart along the boom
+        hw.append(_cyl(5.0, (bx, yb + dy, zb_top + ta), (0, 0, 1), 3.3))
     anc = [_cyl(9.5, (x, WALL_Y - t - 7.0, zb_top - w / 2), (0, 1, 0), 7.0).fuse(
         _cyl(4.76, (x, WALL_Y - t, zb_top - w / 2), (0, 1, 0), 70.0)) for x in (bx - 110.0, bx + 110.0)]
     return [("Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)", ch, "steel_gray",
              "B5", "optics"),
             ("Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)", ang, "steel_gray", "B5",
              "optics"),
-            ("Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (B5)", _comp(hw),
+            ("Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)", _comp(hw),
              "ss_dark", "B5", "optics"),
             ("Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)", _comp(anc), "ss_dark", "B5", "optics")]
 
@@ -393,7 +395,7 @@ def boom_wall_tie(bx, by_end, zb_top, zb):
 # exemption (ft_stability.py). The legs' 2-1/2 in. foot plates stand only 6 mm proud of the 2 in. legs, too little
 # for an anchor, so each leg gets a clip under the bench on its inner face (the front legs' back faces, the back legs'
 # front faces): 3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide, standing on the floor just clear of the foot plate and 20
-# mm inboard of the leg's centre, so the anchor is clear of the end's lower rail for the drill. A 3/8-16 x 4 in. bolt
+# mm inboard of the leg's center, so the anchor is clear of the end's lower rail for the drill. A 3/8-16 x 4 in. bolt
 # goes through the clip, a 5/16 in. spacer (washers) and both walls of the leg (two 13/32 in. holes, drilled on site
 # after leveling; the clip's hole is slotted 1 in. tall for the glide's travel), with a nylon-insert nut. One 3/8 x 3
 # in. Simpson Titen HD (THD37300H, 2-1/2 in. embedment) goes through the clip's floor leg (1/2 in. hole) into the
