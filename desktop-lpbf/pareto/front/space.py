@@ -206,6 +206,33 @@ D25_X = xometry_set(D25_PIECES)
 CUBE_X = xometry_set(CUBE_PIECES)
 
 
+def vendor_of_route(route):
+    """'Xometry CNC, economy' -> 'Xometry'; 'OSH Cut flat, standard' -> 'OSH Cut'; 'SendCutSend, 28a-...' -> 'SendCutSend'."""
+    v = route.split(",")[0].strip()
+    for tail in (" CNC", " flat"):
+        v = v[:-len(tail)] if v.endswith(tail) else v
+    return v
+
+
+def _t3_vendor_usd():
+    """Each T3 route's spend per vendor (USD, the quotes): the order model needs Xometry's share, which shares a
+    vendor with the made-part order (reviewer finding, 2026-12-12)."""
+    import csv
+    out = {"xometry": {"Xometry": T3_X[0]}, "mix_cheap": {}, "mix_fast": {}}
+    p = HERE.parent / "outsourced-parts" / "out" / "best.csv"
+    if p.exists():
+        best = {x["pid"]: x for x in csv.DictReader(open(p))}
+        for route, k in (("mix_cheap", "cheapest"), ("mix_fast", "fastest")):
+            for pid in T3_PIECES:
+                if pid in best:
+                    v = vendor_of_route(best[pid][f"{k}_route"])
+                    out[route][v] = out[route].get(v, 0.0) + float(best[pid][f"{k}_usd"])
+    return out
+
+
+T3_VENDOR_USD = _t3_vendor_usd()
+
+
 def gas_meta(cid):
     return dict(sheet_mean=cfg(cid, "gas_sheet_speed_mean_m_s"), sheet_share=cfg(cid, "gas_share_at_2p5_m_s_pct"),
                 shear_Pa=cfg(cid, "gas_bed_shear_max_Pa"), fume_pct=cfg(cid, "gas_fume_caught_pct"),
@@ -270,13 +297,14 @@ def t3_route_levels():
         Level("t3_route", "mix_cheap", "T3 pieces, cheapest mix of vendors (outsourced-parts run)", (), (),
               dict(usd=(1631.0, 1773.0), arr_wd=(17, 18), shop_h=(0, 0, 0), hand_h=2.3 + 1.0), "quote",
               "desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): "
-              "the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, 24 days (17 wd)",
+              "the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, in hand by working day 17-18",
               "flat pieces MK-26, MK-28a-e, MK-30 at SendCutSend or OSH Cut; machined ones at Xometry economy",
               origin="outsourced-parts"),
         Level("t3_route", "mix_fast", "T3 pieces, fastest mix of vendors (outsourced-parts run)", (), (),
               dict(usd=(3925.0, 4271.0), arr_wd=(10, 12), shop_h=(0, 0, 0), hand_h=2.3 + 1.0), "quote",
               "desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): "
-              "the 14 T3 pieces at the fastest safe route each: $3,925-4,271, 14-16 days (10-12 wd)",
+              "the 14 T3 pieces at the fastest safe route each: $3,925-4,271, in hand by working day 10-12 (the "
+              "longest, MK-06c, 21 days); Xometry's share, $3,239, is over a card's $3,201 of goods, so a PO",
               "Xometry expedite where it is selectable", origin="outsourced-parts"),
         Level("t3_route", "na", "no T3 bed", (), (), {}, "na", ""),
     ]
@@ -650,9 +678,10 @@ def field_eval_levels():
     return [
         Level("field_eval", "prebooked", "field evaluation booked during procurement for the week after assembly",
               (), (), dict(key="FIELD_EVAL_PREBOOKED"), "estimate", f"{SAFETY_SRC} NEED_WEEKS FIELD_EVAL_PREBOOKED "
-              "0.5/1.5/5 weeks; SAF-FIELD-EVAL $2,000/$4,000/$8,000", origin="safety"),
+              "0.5/1.5/6 weeks; SAF-FIELD-EVAL $2,500/$6,000/$20,000 (safety options.csv)", origin="safety"),
         Level("field_eval", "after", "field evaluation requested after assembly", (), (), dict(key="FIELD_EVAL"),
-              "estimate", f"{SAFETY_SRC} NEED_WEEKS FIELD_EVAL 1.5/3/8 weeks; SAF-FIELD-EVAL $2,000/$4,000/$8,000",
+              "estimate", f"{SAFETY_SRC} NEED_WEEKS FIELD_EVAL 2/4/12 weeks; SAF-FIELD-EVAL $2,500/$6,000/$20,000 "
+              "(safety options.csv)",
               origin="safety"),
     ]
 

@@ -120,6 +120,17 @@ def orders(d):
     return out, full
 
 
+def _bench_hz():
+    """Each frame's first mode on fixturing's bench, from bench_frames.json ({} before bench_frames.py has run)."""
+    p = HERE / "bench_frames.json"
+    if not p.exists():
+        return {}
+    return {k: v["bench_Hz"] for k, v in json.load(open(p))["frames"].items()}
+
+
+BENCH_HZ = _bench_hz()
+
+
 def cards_test(od):
     card = {k: o for k, o in od.items() if o["channel"] != "PO"}
     over = [(o["vendor"], o["total_hi"], o["channel"]) for o in card.values() if o["total_ship_lo"] > CARD_ORDER]
@@ -179,7 +190,13 @@ def check(row):
     T["R-PART-GAS"] = (lambda t: ("pass" if t[0] == "pass" else "miss", t[1]))(gas_test(d))
     T["R-PART-SPREAD"] = ("pass" if d["powder"] != "slot3_as_drawn" else "miss", f"hopper {d['powder']}")
     hz = S.LEVELS["frame"][d["frame"]].meta.get("f1_both_legs_Hz") or S.LEVELS["frame"][d["frame"]].meta["f1_Hz"]
-    T["R-FRAME-60HZ"] = ("pass" if hz >= 60 else "miss", f"frame {d['frame']}: {hz:.1f} Hz first mode, full head")
+    bh = BENCH_HZ.get(d["frame"])
+    if bh is not None:      # "as fixed to its table": fixturing's bench (PR 421) under the frame (bench_frames.py)
+        T["R-FRAME-60HZ"] = ("pass" if bh >= 60 else "miss", f"frame {d['frame']}: {bh:.1f} Hz on fixturing's bench "
+                             f"(bench_frames.md; {hz:.1f} Hz on a rigid base, the level's)")
+    else:
+        T["R-FRAME-60HZ"] = ("pass" if hz >= 60 else "miss", f"frame {d['frame']}: {hz:.1f} Hz first mode, full head "
+                             "(rigid base)")
     e8 = d["bed"] in ("t3", "d40_then_t3")
     T["R-SPECIMEN"] = ("pass" if e8 else "allowed",
                        "three sub-size E8 bars a build" if e8 else

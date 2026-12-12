@@ -1,8 +1,8 @@
 """What fixturing's bench FEA would do to the front: a what-if, not a level of the design space.
 
 The frame sub-score and R-FRAME-60HZ read each frame's first mode with the full head on a rigid base (`space.py`'s
-frame levels: g3 43.1, g4b 55.4, welded 74.7 Hz). Fixturing (#409, PR 421, not merged) re-ran the gantry on the
-anchored bench at `c7f89ad3` (2026-12-12 20:28 UTC, `desktop-lpbf/fast-track/analysis/out/fea/fixturing.md`): the
+frame levels: g3 43.1, g4b 55.4, welded 74.7 Hz). Fixturing (#409, PR 421, merged 2026-12-12 20:48 UTC) re-ran the
+gantry on the anchored bench (`desktop-lpbf/fast-track/analysis/out/fea/fixturing.md`): the
 design as drawn (T-slot g4b with B10's knee braces) moves the head against the bed at 33.7 Hz on the bench, against
 46.5 Hz on a rigid base, and "nothing on this bench passes" 60 Hz.
 
@@ -13,7 +13,9 @@ Each frame's rigid first mode is fixturing's where it has one (g4b 46.5, welded 
 level's own number times fixturing's base-frame correction (46.5 / 55.43: round 3 fixed the back posts at the
 support rail, which the real base frame isn't). Then it re-scores the function (frame weight 0.10 in the geometric
 mean), rebuilds the front from `pareto.csv.gz` with the same objectives and the same knee rule, and re-applies the
-requirements check's picks.
+requirements check's picks. It does this twice: on fixturing's 12/25 mm mesh (above) and on its 9/18 mm mesh, where
+the design as drawn is 47.8 Hz rigid and its first half-motion mode on the bench is 38.8 Hz (fixturing.md's mesh
+table: the 33.7 Hz mode moves the spot by 0.43 there), which gives f_bench = 66.4 Hz.
 
     python bench_frames.py      # after run_front.py: writes bench_frames.md and bench_frames.json
 """
@@ -31,19 +33,34 @@ import run_front as RF
 import space as S
 
 HERE = pathlib.Path(__file__).resolve().parent
-SRC = "desktop-lpbf/fast-track/analysis/out/fea/fixturing.md at c7f89ad3 (origin/claude/ft-fixturing-20261212)"
+SRC = "desktop-lpbf/fast-track/analysis/out/fea/fixturing.md (PR 421, merged 2026-12-12 20:48 UTC)"
 RIGID_AS_DRAWN, BENCH_AS_DRAWN = 46.5, 33.7          # fixturing.md gantry table: rigid bench top / anchored bench, + B10
-F_BENCH = (1.0 / BENCH_AS_DRAWN ** 2 - 1.0 / RIGID_AS_DRAWN ** 2) ** -0.5
+FINE_RIGID, FINE_BENCH = 47.8, 38.8                  # fixturing.md mesh table, 9/18 mm: rigid / first half-motion mode
+
+
+def fit(rigid, bench):
+    return (1.0 / bench ** 2 - 1.0 / rigid ** 2) ** -0.5
+
+
+def rigid_table(as_drawn):
+    corr = as_drawn / S.LEVELS["frame"]["g4b"].meta["f1_Hz"]
+    out = {"g4b": (as_drawn, "fixturing's rigid-base run of the design as drawn"),
+           "welded": (70.1, "fixturing's welded steel frame on a rigid base")}
+    for k in ("g3", "portal", "portal_steel"):
+        out[k] = (S.LEVELS["frame"][k].meta["f1_Hz"] * corr,
+                  f"the level's {S.LEVELS['frame'][k].meta['f1_Hz']:.1f} Hz times {corr:.3f}")
+    return out
+
+
+F_BENCH = fit(RIGID_AS_DRAWN, BENCH_AS_DRAWN)
+F_BENCH_FINE = fit(FINE_RIGID, FINE_BENCH)
 BASE_CORR = RIGID_AS_DRAWN / S.LEVELS["frame"]["g4b"].meta["f1_Hz"]
-RIGID = {"g4b": (RIGID_AS_DRAWN, "fixturing's rigid-base run of the design as drawn"),
-         "welded": (70.1, "fixturing's welded steel frame on a rigid base")}
-for k in ("g3", "portal", "portal_steel"):
-    RIGID[k] = (S.LEVELS["frame"][k].meta["f1_Hz"] * BASE_CORR,
-                f"the level's {S.LEVELS['frame'][k].meta['f1_Hz']:.1f} Hz times {BASE_CORR:.3f}")
+RIGID = rigid_table(RIGID_AS_DRAWN)
+RIGID_FINE = rigid_table(FINE_RIGID)
 
 
-def series(f):
-    return (1.0 / f ** 2 + 1.0 / F_BENCH ** 2) ** -0.5
+def series(f, fb=None):
+    return (1.0 / f ** 2 + 1.0 / (fb or F_BENCH) ** 2) ** -0.5
 
 
 def s_frame(hz):
@@ -106,6 +123,26 @@ def main():
     left = sorted(set(d[plan_front]["id"]) - set(d[new_front]["id"]))
     joined = sorted(set(d[new_front]["id"]) - set(d[plan_front]["id"]))
     res["left_front"], res["joined_front"] = left, joined
+
+    # the same on fixturing's finer mesh (9/18 mm)
+    bench2 = {k: series(v[0], F_BENCH_FINE) for k, v in RIGID_FINE.items()}
+    s2 = d["frame"].map(lambda k: s_frame(bench2[k]) if k in bench2 else np.nan)
+    ok2 = s2.notna() & (d["s_frame"] > 0)
+    d["function_bench"] = d["function_score"]
+    d.loc[ok2, "function_bench"] = d.loc[ok2, "function_score"] * (s2[ok2] / d.loc[ok2, "s_frame"]) ** E.WEIGHTS["frame"]
+    d["s_frame_bench"] = s2.where(ok2, d["s_frame"])
+    fine_front = RF.nondominated(obj("function_bench"))
+    fine_picks = req_picks(fine_front, "function_bench")
+    drop2 = (d["function_score"] - d["function_bench"])[plan_front]
+    res["fine_mesh"] = dict(
+        f_bench_Hz=round(F_BENCH_FINE, 1), rigid_as_drawn_Hz=FINE_RIGID, bench_as_drawn_Hz=FINE_BENCH,
+        frames={k: dict(rigid_Hz=round(RIGID_FINE[k][0], 1), bench_Hz=round(bench2[k], 1),
+                        s_frame_bench=round(s_frame(bench2[k]), 3)) for k in RIGID_FINE},
+        front=int(fine_front.sum()), knee=knee(fine_front, "function_bench"), picks=fine_picks,
+        front_drop=dict(min=round(float(drop2.min()), 3), max=round(float(drop2.max()), 3)),
+        left_front=sorted(set(d[plan_front]["id"]) - set(d[fine_front]["id"])),
+        joined_front=sorted(set(d[fine_front]["id"]) - set(d[plan_front]["id"])),
+        pick_function=dict(zip(d[plan_front]["id"], d[plan_front]["function_bench"].round(3))))
     (HERE / "bench_frames.json").write_text(json.dumps(res, indent=1))
 
     by_id = d.set_index("id")
@@ -141,10 +178,21 @@ def main():
         a = plan_picks[role]
         b = new_picks.get(role)
         L.append(f"| {role} | {fmt(a, 'function_score')} | {fmt(b, 'function_bench') if b else 'none'} |")
+    fm = res["fine_mesh"]
+    same = all(fm["picks"].get(k) == v for k, v in plan_picks.items()) and fm["knee"] == res["plan"]["knee"]
+    L += ["", f"**On fixturing's finer mesh** (9/18 mm: the design as drawn {FINE_RIGID} Hz rigid, {FINE_BENCH} Hz on "
+          f"the bench, so f_bench = {F_BENCH_FINE:.1f} Hz): "
+          + ", ".join(f"{k} {v['bench_Hz']} Hz" for k, v in fm["frames"].items())
+          + f" on the bench. R-FRAME-60HZ still misses on every frame (at most "
+          f"{max(v['bench_Hz'] for v in fm['frames'].values()):.1f} Hz). The function falls by "
+          f"{fm['front_drop']['min']:.3f}-{fm['front_drop']['max']:.3f}; the front has {fm['front']} points "
+          f"({len(fm['left_front'])} leave, {len(fm['joined_front'])} join); "
+          + ("the knee and the picks are the same as run." if same else
+             "the knee or a pick changes: " + json.dumps(fm["picks"]) + ".")]
     if joined:
-        L += ["", "Joined the front: " + ", ".join(f"`{x}`" for x in joined)]
+        L += ["", "Joined the front (12/25 mm mesh): " + ", ".join(f"`{x}`" for x in joined)]
     if left:
-        L += ["", "Left the front: " + ", ".join(f"`{x}`" for x in left)]
+        L += ["", "Left the front (12/25 mm mesh): " + ", ".join(f"`{x}`" for x in left)]
     (HERE / "bench_frames.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

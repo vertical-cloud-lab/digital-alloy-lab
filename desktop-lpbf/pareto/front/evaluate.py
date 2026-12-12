@@ -488,7 +488,7 @@ def allin(d, L, sched, rkey, made_extra, shop_h, hand_h, changes_h, ap, fac, ext
     rows.append((f"BYU shop time at ${SHOP_RATE:.0f}/h", *[h * SHOP_RATE for h in shop_h], False,
                  f"{shop_h[0]:.1f} / {shop_h[1]:.1f} / {shop_h[2]:.1f} h"))
     if INCLUDE_FACILITY:
-        rows.append(("CB 154 circuits and cabinet supplies, estimate", *fac, False, fac_note))
+        rows.append(("CB 154 circuits, estimate", *fac, False, fac_note))
     rows.extend(extra_rows)
     sub = [sum(r[i + 1] for r in rows) for i in range(3)]
     rows.append((f"Contingency, {CONTINGENCY * 100:.0f} %", *[CONTINGENCY * s_ for s_ in sub], False, "not on labor"))
@@ -517,18 +517,66 @@ def _labor_tasks(d):
 
 
 
+STAGGER_WD = 5      # mock_orders.py's stagger: a vendor's later order goes a week after its first
+
+
+def card_rule(v, extra_usd, arr_wd):
+    """Arrival (working days) of a second set of made pieces under the order model's card rule (lean_cost: an order's
+    goods at the high price under $3,201, i.e. $3,500 with tax and $60 of shipping, go on a card; else a PO of 10-14
+    working days). A vendor that also has the route's made-part order on day 0 takes the pieces in the same order
+    if the two still fit a card; if not, the pieces go a week later as their own order (mock_orders.py's stagger),
+    or on a PO requested on day 0 if they alone are over. Reviewer finding of 2026-12-12: the model had placed two
+    card orders with Xometry on day 0."""
+    if arr_wd is None:
+        return None
+    made = {vk: o["hi"] for vk, o in (v.get("orders") or {}).items()}
+    late = (0, 0)
+    for vk, usd in extra_usd.items():
+        if usd >= F.PO_LIMIT:
+            late = max(late, MO.PO_DAYS)
+        elif made.get(vk, 0.0) + usd >= F.PO_LIMIT:
+            late = max(late, (STAGGER_WD, STAGGER_WD))
+    return (arr_wd[0] + late[0], arr_wd[1] + late[1])
+
+
+def card_rule_text(v, extra_usd):
+    """The card rule's verdict for the BOM, per vendor: 'one order', 'a week later' or 'a PO'."""
+    made = {vk: o["hi"] for vk, o in (v.get("orders") or {}).items()}
+    out = {}
+    for vk, usd in extra_usd.items():
+        if usd >= F.PO_LIMIT:
+            out[vk] = "a PO (10-14 working days)"
+        elif vk in made and made[vk] + usd >= F.PO_LIMIT:
+            out[vk] = "its own card order a week after the made-part order"
+        elif vk in made:
+            out[vk] = "with the made-part order (one card order)"
+        else:
+            out[vk] = "card"
+    return out
+
+
 # ---- the siblings' lines (gatelink.py) ---------------------------------------------------------------------------
 def circuit_cost(d, las):
-    """(low, exp, high) USD, BYU hours and a note for the design's circuit plan plus right-sized cabinet supplies
-    (controls run's options.csv). Falls back to space.CIRCUITS if the controls rows aren't there."""
+    """(low, exp, high) USD, BYU hours and a note for the design's circuit plan (controls run's options.csv). Falls
+    back to space.CIRCUITS if the controls rows aren't there. The right-sized cabinet supplies are machine parts, a
+    row of their own (psu_row): reviewer finding of 2026-12-12, they had been counted with the facility work."""
     plan = GLK.CIRCUIT_PLANS[d.get("circuits", "A")]
     oid = plan["opt"]["120" if las["circuit"].startswith("120") else "208"]
-    usd, h, found = GLK.opt_cost("controls", [oid, GLK.PSU_RIGHT])
+    usd, h, found = GLK.opt_cost("controls", [oid])
     if oid not in found:
         c = S.CIRCUITS[las["circuit"]]["usd"]
         return list(tri(*c)), 0.0, "space.CIRCUITS (controls rows not found)"
     # a water-cooled laser's cooling (loop or chiller with its circuit) is a line of the cooling level (#411)
     return usd, h, f"plan {d.get('circuits', 'A')}: {', '.join(found)} ({GLK.options('controls')[1]})"
+
+
+def psu_row():
+    """The right-sized cabinet supplies (controls run's EL-PSU-RIGHT), with tax: a machine row, and its BYU hours."""
+    usd, h, found = GLK.opt_cost("controls", [GLK.PSU_RIGHT])
+    if not found:
+        return None, 0.0
+    return ((f"Cabinet power supplies, right-sized ({GLK.PSU_RIGHT}), with tax", *[u * (1 + TAX) for u in usd],
+             False, f"{GLK.options('controls')[1]} {GLK.PSU_RIGHT}"), h)
 
 
 # R-FACILITY-APART (Sterling, 2026-12-12: "CB 154 work (circuit, exhaust, argon plumbing, LSO, EHS) is a separate
@@ -645,7 +693,7 @@ def evaluate(d, detail=False):
         if d["t3_route"] in ("xometry", "mix_cheap", "mix_fast"):
             u = (tr["usd"][0], (tr["usd"][0] + tr["usd"][1]) / 2, tr["usd"][1])
             made_extra = [made_extra[i] + u[i] for i in range(3)]
-            t3pieces_wd = tr["arr_wd"]
+            t3pieces_wd = card_rule(v, S.T3_VENDOR_USD[d["t3_route"]], tr["arr_wd"])
         else:
             shop = [shop[i] + tr["shop_h"][i] for i in range(3)]
         hand += tr["hand_h"]
@@ -653,14 +701,15 @@ def evaluate(d, detail=False):
         usd, arr, h = S.D25_X
         if rkey.startswith("v1"):
             made_extra = [m + usd for m in made_extra]
-            done["FT-1"] = (max(done["FT-1"][0], arr), max(done["FT-1"][1], arr + 1))
+            a = card_rule(v, {"Xometry": usd}, (arr, arr + 1))
+            done["FT-1"] = (max(done["FT-1"][0], a[0]), max(done["FT-1"][1], a[1]))
         else:
             shop = [shop[i] + h[i] for i in range(3)]
     if d["chamber"] == "cube":
         usd, arr, h = S.CUBE_X
         if rkey.startswith("v1"):
             made_extra = [m + usd for m in made_extra]
-            cube_wd = (arr, arr + 1)
+            cube_wd = card_rule(v, {"Xometry": usd}, (arr, arr + 1))
         else:
             shop = [shop[i] + h[i] for i in range(3)]
     las = lv(d, "laser").meta
@@ -676,9 +725,12 @@ def evaluate(d, detail=False):
     made_extra[1] = (made_extra[0] + made_extra[2]) / 2 if made_extra[1] == 0 else made_extra[1]
     sched = schedule(d, L, done, t3pieces_wd, cube_wd)
     fac, fac_h, fac_note = circuit_cost(d, las)
+    prow, p_h = psu_row()
     if d["chamber"] == "cube":
         fac = [fac[0], fac[1] + 750.0, fac[2] + 1500.0]
     srows, s_h = safety_rows(d)
+    if prow is not None:
+        srows, s_h = list(srows) + [prow], s_h + p_h
     if INCLUDE_FACILITY and las["cooling"] == "water" and d.get("cooling") in S.LEVELS["cooling"]:
         cm = lv(d, "cooling").meta            # #411's allowance for Facilities' side: the tie-in or the new circuit
         if cm.get("fac_usd"):

@@ -45,19 +45,24 @@ for the machine BYU only assembles: [`../pareto/README.md`](../pareto/README.md)
 gate, with #412's kit in every bill), then function, then weeks, then price.
 
 - **Nothing meets either threshold.** No design that passes the gate reaches first print in 6 weeks (expected) or
-  costs under $35,000. The cheapest point is $77,000 all-in with CB 154's facility work apart, and the best low end
+  costs under $35,000. The cheapest point is $77,500 all-in with CB 154's facility work apart, and the best low end
   is 4.2 weeks.
 - **The pick** once the requirements are applied is the used YLR-400 (L1), with Ø40 coupons and then the T3 bed for
-  three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $89,000 all-in ($99,000 with facility
-  work), first E8 bars at 6.7 weeks (4.5–15.1), and a function score of 0.97. Its Ø40 coupons, at about 6.2 weeks,
+  three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $89,500 all-in ($99,000 with facility
+  work), first E8 bars at 6.7 weeks (5.1–15.1), and a function score of 0.97. Its Ø40 coupons, at about 6.2 weeks,
   run on the drawn nozzle and are a shakedown, not the real part.
 - **Four holds tie at days 20–23:** Facilities' cooling tie-in, EKSMA's dump, the barrier's purchase order and the
   field evaluation. Pulled in together, with the used laser passing its bench test, they bring the pick to 5.7 weeks.
   OSH Cut pickup and re-cuts don't move any point.
+- **BYU's card limit holds the T3-first designs back.** Xometry's made parts and its share of the T3 pieces can't
+  both go on cards on day 0. Under the order model's own rule, the pieces go a week later, or on a purchase order
+  when they alone reach a card's $3,201 of goods, as the fastest mix's $3,239 does. The T3-first designs are now
+  7.9 weeks at best and off the front; the pick's weeks don't move.
 - **No frame reaches 60 Hz on the bench.** Fixturing's FEA (PR 421, merged 2026-12-12) puts the design as drawn at
-  33.7 Hz on the anchored bench, against 46.5 Hz on a rigid base. Re-scored on the bench, every point's function falls
-  by 0.05–0.09, and no pick changes.
-- **None of the decision video's configurations is on the front.** A–D and F are each dominated by at least eight
+  33.7 Hz on the anchored bench (38.8 Hz on its finer mesh), against 46.5 Hz on a rigid base. Re-scored on the
+  bench, every point's function falls by 0.05–0.09 and no pick changes. On the finer mesh it falls by 0.03–0.06, and
+  the knee rule would take a Ø40-only point with the steel portal over the pick.
+- **None of the decision video's configurations is on the front.** A–D and F are each dominated by at least seven
   front points, and all six have BYU's shop make the machined parts. E (a new PRC-made 500 W laser, by quote) has no
   price, so it isn't evaluated.
 

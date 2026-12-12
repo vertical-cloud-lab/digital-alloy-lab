@@ -40,9 +40,17 @@ def what_would_change(p, nb, k):
         lo, span = Z.min(0), np.where(np.ptp(Z, 0) > 1e-9, np.ptp(Z, 0), 1.0)
         zt = (np.c_[-tied.function_score, tied.weeks_expected, tied.price_expected_usd] - lo) / span
         b = tied.iloc[int(np.argmin(np.sqrt((zt ** 2).sum(1))))]
-        L.append(f"- **A preference: sub-size E8 bars before the 6-week threshold.** The pick becomes `{b.id}`: "
-                 f"{b.weeks_expected - k.weeks_expected:+.1f} weeks, +${r500(b.price_expected_usd - k.price_expected_usd):,}"
-                 f", function {b.function_score - k.function_score:+.2f} (Ø40 coupons first, then the T3 bed).")
+        first = "the T3 bed from the start" if b.bed == "t3" else "Ø40 coupons first, then the T3 bed"
+        if b.id == k.id:
+            L.append(f"- **A preference: the earliest sub-size E8 bars.** The knee already has them ({first}, "
+                     f"{b.weeks_expected:.1f} weeks expected).")
+        else:
+            dp = b.price_expected_usd - k.price_expected_usd
+            L.append(f"- **A preference: the earliest sub-size E8 bars** ({b.weeks_expected:.1f} weeks expected"
+                     + ("" if b.weeks_expected <= 6.0 else ", still past the 6-week threshold") + f"; {first}). "
+                     f"The pick becomes `{b.id}`: {b.weeks_expected - k.weeks_expected:+.1f} weeks, "
+                     f"{'+' if dp >= 0 else '-'}${r500(abs(dp)):,}, function "
+                     f"{b.function_score - k.function_score:+.2f}.")
     las = nb[(nb.variable == "laser")].sort_values(["d_weeks_expected", "d_price_expected_usd"])
     safe_las = las[las.safety_pass == "yes"]
     if len(las):
@@ -51,7 +59,7 @@ def what_would_change(p, nb, k):
                  + (f". The fastest that passes the strict gate as it stands is {safe_las.iloc[0].swap_to} "
                     f"({_fmt(safe_las.iloc[0])})." if len(safe_las) and safe_las.iloc[0].swap_to != las.iloc[0].swap_to
                     else "."))
-    for v, to, text in (("circuits", "A", "If Facilities can't free 1PA-3,5 and 1PA-12 (plan C)"),
+    for v, to, text in (("circuits", "D", "If Facilities can't free 1PA-3,5 and 1PA-12 (plan D: two new circuits)"),
                         ("field_eval", "after", "If the field evaluation can't be booked before assembly"),
                         ("crew", "1", "If only one person can build it"),
                         ("dump", "eksma", "With the cheaper EKSMA beam dump in place of the Ophir"),
@@ -64,8 +72,12 @@ def what_would_change(p, nb, k):
         r = row(v, to)
         if r is not None:
             L.append(f"- **{text}:** {_fmt(r)}.")
+    six = bool((front.weeks_expected <= 6.0).any())
     L += ["- **The thresholds:** no design that passes the gate reaches 3 weeks even at its low end, or $35,000 "
-          "expected, so neither line moves the knee; the 6-week line does (it limits the candidates).", ""]
+          "expected, so neither line moves the knee; " + (
+              "the 6-week line does (it limits the candidates)." if six else
+              "nor does the 6-week line, since no design that passes the gate reaches it either (the knee is picked "
+              "from the whole front)."), ""]
     return L
 
 
@@ -116,7 +128,8 @@ def main():
     L += what_would_change(p, nb, k)
     L += ["## How stable it is", "",
          "Share of 1,000 random function-weight draws (Dirichlet around the default weights, mini-bar value "
-         "uniform 0.25-0.8; `sensitivity.csv`) in which each design was the knee:", ""]
+         "uniform 0.25-0.8; `sensitivity.csv`, and `summary.json` for designs off the front) in which each design was the "
+         "knee:", ""]
     for d, sh in sorted(shares.items(), key=lambda t: -t[1]):
         L.append(f"- `{d}`: {sh:.1%}")
     L += ["", "## One change at a time", "",

@@ -1,7 +1,7 @@
 # L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1
 
 - Function score 0.967; weeks 5.3 / 8.1 / 16.4 (first print 2027-01-27 / 2027-02-16 / 2027-04-15, FT-1 FIRST BARS)
-- All-in $68,828 / $86,988 / $106,164, with CB 154's facility work apart (R-FACILITY-APART); with it $73,195 / $96,933 / $134,421
+- All-in $69,265 / $87,450 / $106,741, with CB 154's facility work apart (R-FACILITY-APART); with it $73,225 / $96,965 / $134,461
 - Safety: pass
 
 ## The levels
@@ -11,7 +11,7 @@
 - **cooling**: building chilled water through a loop of its own (water-cooled lasers) (estimate; [desktop-lpbf/fast-track/cooling/README.md](../../../../desktop-lpbf/fast-track/cooling/README.md) ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411), [PR 417](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/417)))
 - **chamber**: stock 304 NEMA 4X box, argon flow purge (FT-1) (simulation; [desktop-lpbf/fast-track/README.md](../../../../desktop-lpbf/fast-track/README.md); analysis/out/cfd (purge CFD: 1000 ppm in ~3.1 min, 100 ppm in ~5 min))
 - **bed**: Ø40 coupons, then the T3 bed (FT-1T3 as planned) (simulation; [desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv](../../../../desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv) row FT-1T3)
-- **t3_route**: T3 pieces, cheapest mix of vendors (outsourced-parts run) (quote; [desktop-lpbf/pareto/outsourced-parts/options.csv](../../../../desktop-lpbf/pareto/outsourced-parts/options.csv) (claude/pareto-outsourced-parts-20261212 c80cb04a): the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, 24 days (17 wd))
+- **t3_route**: T3 pieces, cheapest mix of vendors (outsourced-parts run) (quote; [desktop-lpbf/pareto/outsourced-parts/options.csv](../../../../desktop-lpbf/pareto/outsourced-parts/options.csv) (claude/pareto-outsourced-parts-20261212 c80cb04a): the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, in hand by working day 17-18)
 - **t3_gas**: the gas run's T3 recipe at 110 L/min: 128 x 5 mm slot, deck as floor, laser-cut stack (OSH Cut) (simulation; [desktop-lpbf/pareto/gas-cfd/options.csv](../../../../desktop-lpbf/pareto/gas-cfd/options.csv) ([issue 389](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/389), [PR 397](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/397); OpenFOAM, GCI on the finest three meshes) GAS-T3-OPT-PERF-LASER-110)
 - **piston**: Thorlabs KMTS50E/M bundle, one O-ring (quote; [desktop-lpbf/fast-track/lean/README.md](../../../../desktop-lpbf/fast-track/lean/README.md) 'Piston stage: Thorlabs'; [desktop-lpbf/fast-track/analysis/out/fea/struct.md](../../../../desktop-lpbf/fast-track/analysis/out/fea/struct.md))
 - **powder**: Ø40 hopper as re-cut in #413 (1.5 mm slit, 1.0 mm lips), pulsed (simulation; [desktop-lpbf/fast-track/README.md](../../../../desktop-lpbf/fast-track/README.md) §3.3 ([#413](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/413), [PR 418](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/418): AlSi10Mg 2.0 layers a stroke in the DEM); [desktop-lpbf/pareto/bed-recoater](../../../../desktop-lpbf/pareto/bed-recoater) ([issue 388](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/388): 2.2 layers at 30 um))
@@ -20,7 +20,7 @@
 - **dump**: EKSMA 1 kW dump (out of stock; lean L9) (quote; [desktop-lpbf/fast-track/parts.csv](../../../../desktop-lpbf/fast-track/parts.csv) L9)
 - **window**: Ø100 window stack (as drawn) (quote; [desktop-lpbf/fast-track/parts.csv](../../../../desktop-lpbf/fast-track/parts.csv) L8b)
 - **circuits**: plan C: laser on 1PA-3,5 at 208 V (receptacle changed), cabinet on 1PA-12: no new circuit (estimate; [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (claude/pareto-controls-20261212) EL-CIRC-C / EL-CIRC-C; controls options.csv EL-CIRC-C lead 14 days (receptacle change); gate CIRCUIT_CONFIRM 0.5/1/2)
-- **field_eval**: field evaluation booked during procurement for the week after assembly (estimate; [desktop-lpbf/pareto/safety/gate.py](../../../../desktop-lpbf/pareto/safety/gate.py), options.csv (claude/pareto-safety-20261212) NEED_WEEKS FIELD_EVAL_PREBOOKED 0.5/1.5/5 weeks; SAF-FIELD-EVAL $2,000/$4,000/$8,000)
+- **field_eval**: field evaluation booked during procurement for the week after assembly (estimate; [desktop-lpbf/pareto/safety/gate.py](../../../../desktop-lpbf/pareto/safety/gate.py), options.csv (claude/pareto-safety-20261212) NEED_WEEKS FIELD_EVAL_PREBOOKED 0.5/1.5/6 weeks; SAF-FIELD-EVAL $2,500/$6,000/$20,000 (safety options.csv))
 - **site**: Class D extinguisher and room O2 monitor bought (S3, S4) (quote; [desktop-lpbf/fast-track/parts.csv](../../../../desktop-lpbf/fast-track/parts.csv) S3, S4)
 - **handling**: glove bag (AtmosBag) (quote; [lean/prices.csv](../../../../desktop-lpbf/fast-track/lean/prices.csv) glove_bag)
 - **cylinder**: wall bracket and chain (estimate; lean README cut path)
@@ -46,18 +46,19 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | Shipping not in the listings (allowance) | $706 | $1,431 | $2,156 | lean_cost.SHIP_EST a vendor order |
 | Sales tax, 7.45 % (Provo) | $3,709 | $4,539 | $5,369 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
-| CB 154 circuits and cabinet supplies, estimate (*facility work*) | $670 | $991 | $1,688 | plan C: EL-CIRC-C, EL-PSU-RIGHT ([desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (merged)) |
+| CB 154 circuits, estimate (*facility work*) | $300 | $600 | $1,200 | plan C: EL-CIRC-C ([desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (merged)) |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping | $448 | $462 | $490 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-EXHAUST-RUN), with tax and shipping (*facility work*) | $300 | $800 | $2,000 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
 | Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate | $84 | $116 | $149 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate (*facility work*) | $2,500 | $6,000 | $20,000 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged); IFC 2024 319.3.2 |
+| Cabinet power supplies, right-sized (EL-PSU-RIGHT), with tax | $397 | $420 | $525 | [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (merged) EL-PSU-RIGHT |
 | CB 154 cooling work: Facilities' chilled-water tie-in, estimate (*facility work*) | $500 | $1,250 | $2,000 | [desktop-lpbf/fast-track/cooling/README.md](../../../../desktop-lpbf/fast-track/cooling/README.md) §4 ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411)): an allowance |
-| Contingency, 10 % | $5,910 | $7,712 | $10,672 | not on labor |
+| Contingency, 10 % | $5,913 | $7,714 | $10,676 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $6,689 | $9,580 | $12,471 | 20.0-40.0 days x 8 h x 1, 20 h hand work, 13-34 h changes, 47 orders, 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | [desktop-lpbf/pareto/controls/hours.py](../../../../desktop-lpbf/pareto/controls/hours.py) and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
-| **All-in, facility work apart** | **$68,828** | **$86,988** | **$106,164** | |
-| **With facility work** | **$73,195** | **$96,933** | **$134,421** | |
+| **All-in, facility work apart** | **$69,265** | **$87,450** | **$106,741** | |
+| **With facility work** | **$73,225** | **$96,965** | **$134,461** | |
 
 ## Vendors (each line's vendor; how the order is bought)
 
@@ -66,7 +67,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | Laservision USA | 1 | $7,099 | $12,598 | purchase order | S9 |
 | McMaster | 23 | $4,387 | $6,548 | card | F1, H3, H4, G1, G3, G4, G7, G9, G10, G10d, E6, E8 ... |
 | Thorlabs | 5 | $3,787 | $3,862 | card | S2, S7, S10, TH1, TH2 |
-| Xometry | 16 | $3,702 | $3,702 | made-part order $2,797 with tax, card; T3 pieces' order $1,181 with tax, card | MK-02a, MK-03, MK-04, MK-05, MK-06a, MK-07, MK-09c, MK-10a, MK-10c, MK-15c, MK-22b, MK-06c ... |
+| Xometry | 16 | $3,702 | $3,702 | made-part order $2,603: card; T3 pieces $1,099: its own card order a week after the made-part order | MK-02a, MK-03, MK-04, MK-05, MK-06a, MK-07, MK-09c, MK-10a, MK-10c, MK-15c, MK-22b, MK-06c ... |
 | Chilled-water loop parts | 1 | $3,500 | $3,500 | purchase order | L10w |
 | McMaster (dust vacuum) | 1 | $0 | $3,190 | card | S20 |
 | Zaber | 3 | $3,162 | $3,162 | card | M1d, C5a, ZU1 |
@@ -81,7 +82,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | Wire-EDM shop | 1 | $350 | $1,250 | card | F1e |
 | OSH Cut (fixturing plates) | 4 | $739 | $1,227 | card | B2, B5, B9, GZT3 |
 | Edmund Optics | 1 | $1,041 | $1,150 | card | L8b |
-| OSH Cut | 18 | $1,101 | $1,101 | made-part order $1,105 with tax, card; T3 pieces' order $77 with tax, card | MK-01, MK-02b, MK-02c, MK-02d, MK-02e, MK-08d, MK-08e, MK-09a, MK-09d, MK-09e, MK-09f, MK-12 ... |
+| OSH Cut | 18 | $1,101 | $1,101 | made-part order $1,029: card; T3 pieces $72: with the made-part order (one card order) | MK-01, MK-02b, MK-02c, MK-02d, MK-02e, MK-08d, MK-08e, MK-09a, MK-09d, MK-09e, MK-09f, MK-12 ... |
 | Local gas supplier | 2 | $360 | $1,000 | card | G2, G2b |
 | Digilent | 1 | $815 | $965 | card | C3 |
 | TRC Electronics | 2 | $598 | $918 | card | L6, H2b |
@@ -97,28 +98,29 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | eBay: RTC4 card | 1 | $400 | $400 | eBay (card) | L5b |
 | PartsSource | 1 | $387 | $387 | card | S18 |
 | AutomationDirect | 1 | $256 | $276 | card | H5 |
-| JLCCNC | 2 | $151 | $151 | T3 pieces' order $162 with tax, card | MK-27a, MK-27c |
+| JLCCNC | 2 | $151 | $151 | T3 pieces $151: card | MK-27a, MK-27c |
 | Adafruit | 1 | $100 | $140 | card | C2 |
 | Glove bag seller | 1 | $117 | $130 | card | GB1 |
 | Mouser | 1 | $114 | $129 | card | C5b |
-| SendCutSend | 8 | $81 | $81 | made-part order $41 with tax, card; T3 pieces' order $45 with tax, card | MK-08a, MK-08b, MK-08c, MK-28a, MK-28b, MK-28c, MK-28d, MK-30 |
+| SendCutSend | 8 | $81 | $81 | made-part order $39: card; T3 pieces $42: with the made-part order (one card order) | MK-08a, MK-08b, MK-08c, MK-28a, MK-28b, MK-28c, MK-28d, MK-30 |
 | Hopper bits seller | 1 | $30 | $80 | card | M3 |
 | Tameson | 1 | $20 | $61 | card | M1e |
 | Safety sign seller | 1 | $20 | $60 | card | S25 |
 | Woodcraft | 1 | $15 | $35 | card | B8 |
-| JLC3DP | 2 | $26 | $26 | made-part order $27 with tax, card | MK-11a, MK-11b |
-| lab | 1 | $0 | $0 | BYU (no purchase) | MK-03s |
+| JLC3DP | 2 | $26 | $26 | made-part order $26: card | MK-11a, MK-11b |
+| lab | 2 | $0 | $0 | BYU (no purchase) | MK-03s, MK-24s |
 | lab H2D | 2 | $0 | $0 | BYU (no purchase) | MK-17b, MK-18a |
 
-Before tax and the shipping allowance. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
+Before tax and the shipping allowance. A vendor's order whose goods reach $3,201 at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 pieces go a week later as their own card order (mock_orders.py's stagger), or on a PO if they alone are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
 
 ## BYU-side work
 
-- Assembly, commissioning, orders and hand work: 273 / 402 / 554 h at $30/h (20.0-40.0 days x 8 h x 1, 20 h hand work, 13-34 h changes, 47 orders, 18 h for the safety and circuit rows)
+- The lab crew's hours in all: 273 / 402 / 554 h at $30/h, of which:
+  - assembly, commissioning, orders and hand work: 223 / 319 / 416 h (20.0-40.0 days x 8 h x 1, 20 h hand work, 13-34 h changes, 47 orders, 18 h for the safety and circuit rows)
+  - the control cabinet build: 50 / 82 / 139 h (controls run, estimate)
 - BYU shop: 0.0 / 0.0 / 0.0 h at $65/h
-- Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate)
-- Made by BYU's own hands, not bought: MK-03s Macor standoffs (4) (lab, hand: diamond saw, drill, lap (H4's Macor rod)); MK-17b FT-0 lead terminal bracket under the gland (bent sheet) (lab H2D, printed on the H2D (PC)); MK-18a Guide-laser target stand (lab H2D, printed on the H2D (PC))
-- BYU Facilities (not the lab crew; in the price as facility work): plan C: laser on 1PA-3,5 at 208 V (receptacle changed), cabinet on 1PA-12: no new circuit; building chilled water through a loop of its own (water-cooled lasers)
+- Made by BYU's own hands, not bought: MK-03s Macor standoffs (4) (lab, hand: diamond saw, drill, lap (H4's Macor rod)); MK-17b FT-0 lead terminal bracket under the gland (bent sheet) (lab H2D, printed on the H2D (PC)); MK-18a Guide-laser target stand (lab H2D, printed on the H2D (PC)); MK-24s Macor standoffs for the T3 well block, cut by hand from H4's (lab, T3 (hand work, 2.3 h))
+- BYU Facilities (not the lab crew; in the price as facility work): plan C: laser on 1PA-3,5 at 208 V (receptacle changed), cabinet on 1PA-12: no new circuit; Facilities' chilled-water tie-in (the loop's own parts, L10w, are a lab order inside the all-in); the building exhaust run (SAF-EXHAUST-RUN)
 - Outside agency: field evaluation booked during procurement for the week after assembly
 
 ## Critical chain (expected durations; the gate's approvals at their expected weeks)

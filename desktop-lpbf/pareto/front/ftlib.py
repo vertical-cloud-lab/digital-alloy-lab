@@ -68,8 +68,8 @@ KIT = {   # id: (task its arrival holds, vendor key, why)
     "S18": (T_POWDER, "PartsSource", "non-sparking powder tools"),
     "S19": (T_POWDER, "Safety Emporium", "powder spill kit (Class D agent, dry sand)"),
     "S20": (T_POWDER, "McMaster (dust vacuum)", "vacuum for combustible metal dust: bought on its own, and only if "
-            "the room's air-powered vacuum's nameplate doesn't list Class II Div 1 Group E (with McMaster's day-0 "
-            "order its $3,190 high end would put that order on a purchase order)"),
+            "the room's air-powered vacuum's nameplate doesn't list Class II Div 1 Group E; ordered a week after "
+            "McMaster's day-0 box as its own order (with that box its $3,190 high end would make one PO)"),
     "S21": (T_POWDER, "Uline", "sealed powder storage"),
     "S22": (T_PURGE, "Uline", "argon cylinder restraint before the first cylinder is connected"),
     "S23": (T_PURGE, "JMAC Supply", "O2 monitor bump-test kit before the first argon"),
@@ -141,6 +141,9 @@ def _place_new_lines():
         if task == "later":      # sensitivity: bought for service, after first full power; holds no task
             MO.LATER[i] = (T_DUMP, 0, "the barrier only for service (sensitivity)")
     LC.KEEP["S2"] = (float(PARTS["S2"]["FT1"]), "laser safety glasses: six pairs (#412)")
+    # S20 is its own McMaster order a week after McMaster's day-0 box, so the two aren't one order split across cards
+    # (reviewer finding, 2026-12-12); it holds only the first powder, weeks later
+    MO.SHIPS_NOT_BEFORE.setdefault("S20", __import__("numpy").datetime64("2026-12-21"))
     LC.DROP["H2c"] = "#408's shelf for FT-0's LRS-350-24: the lean build runs H2b's 600 W supply from FT-0 on"
     for i, r in FIX_ROWS.items():
         task, vk = FIXTURING[i]

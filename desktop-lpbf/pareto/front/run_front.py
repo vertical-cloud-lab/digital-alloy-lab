@@ -216,22 +216,29 @@ def _outsrc_best():
     return _OB
 
 
-def _vendor_of_route(route):
-    """'Xometry CNC, economy' -> 'Xometry'; 'OSH Cut flat, standard' -> 'OSH Cut'; 'SendCutSend, 28a-...' -> 'SendCutSend'."""
-    v = route.split(",")[0].strip()
-    for tail in (" CNC", " flat"):
-        v = v[:-len(tail)] if v.endswith(tail) else v
-    return v
+_vendor_of_route = S.vendor_of_route
 
 
-def _vendor_table(rows, full):
-    """Each vendor's lines and how its order is bought, as the order model boxes them (fast-track/orders/mock_orders.py:
-    a vendor's lines a box, a box at $3,500 or more before tax a PO); made parts are one order a vendor."""
+def _vendor_table(rows, full, d):
+    """Each vendor's lines and how its order is bought, as the order model boxes them (fast-track/orders/mock_orders.py
+    with lean_cost's limit: a vendor's lines a box, a box whose goods reach $3,201 at the high price a PO, which is
+    $3,500 with tax and $60 of shipping); made parts are one order a vendor, and a second set of made pieces at the
+    same vendor follows evaluate.card_rule."""
+    lim = E.F.PO_LIMIT
     how = defaultdict(set)
     for (vk, rel, grp), xs in full["sched"]["boxes"].items():
+        hi = sum(x["hi"] for x in xs)
         for x in xs:
             ch = x.get("channel", "PCard")
-            how[vk].add({"PCard": "card", "eBay": "eBay (card)", "PO": "purchase order"}.get(ch, ch))
+            if ch == "eBay" and hi >= lim:
+                how[vk].add(f"eBay (card; ${hi * (1 + E.TAX):,.0f} with tax at the high price, over a card's $3,500: "
+                            "a question for purchasing, R-CARDS-POS)")
+            else:
+                how[vk].add({"PCard": "card", "eBay": "eBay (card)", "PO": "purchase order"}.get(ch, ch))
+    rkey, _ = E.route_of(d)
+    route = E.ROUTES[rkey]
+    t3v = E.card_rule_text(route, S.T3_VENDOR_USD.get(d.get("t3_route"), {})) if d.get("bed") in ("t3", "d40_then_t3") \
+        else {}
     made = defaultdict(float)                     # (vendor, T3 stage?) -> the made-part order's high end
     for x in rows:
         if str(x["group"]).startswith("made part"):
@@ -252,12 +259,20 @@ def _vendor_table(rows, full):
             ch = " and ".join(sorted(how[v]))
         else:
             parts = [(t3, made[(v, t3)]) for t3 in (False, True) if made.get((v, t3))]
-            ch = "; ".join(("T3 pieces' order" if t3 else "made-part order") + f" ${x * (1 + E.TAX):,.0f} with tax, " +
-                           ("a PO" if x * (1 + E.TAX) >= 3500 else "card") for t3, x in parts) or "order"
+            ch = "; ".join(
+                (f"T3 pieces ${x:,.0f}: {t3v.get(v, 'card')}" if t3 else
+                 f"made-part order ${x:,.0f}: " + ("a PO" if x >= lim else "card"))
+                for t3, x in parts) or "order"
         out.append(f"| {v} | {n} | ${lo:,.0f} | ${hi:,.0f} | {ch} | {', '.join(ids[:12])}"
                    f"{' ...' if len(ids) > 12 else ''} |")
-    out += ["", "Before tax and the shipping allowance. Prices of the T3 pieces on a mixed route are the outsourced-parts "
-            "run's per-piece quotes; the all-in carries the set as its level's lump sum."]
+    out += ["", "Before tax and the shipping allowance. A vendor's order whose goods reach "
+            f"${lim:,.0f} at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 "
+            "less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order "
+            "with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. "
+            "A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 "
+            "pieces go a week later as their own card order (mock_orders.py's stagger), or on a PO if they alone "
+            "are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the "
+            "all-in carries the set as its level's lump sum."]
     return out
 
 
@@ -346,6 +361,12 @@ def bom(r, folder):
                     rows.append(dict(id=p, item=xr["name"][:120], vendor="BYU shop", qty=xr["qty_ft1"], low_usd=0,
                                      high_usd=0, stage="FT-1T3", status="estimate", group="made part: T3 (BYU shop "
                                      f"{xr['in_house_h_expected']} h)", source=S.XOM_SRC))
+        if d["t3_route"] in ("xometry", "mix_cheap", "mix_fast"):
+            # the T3 route's 2.3 h of hand work (space.t3_route_levels): the Macor standoffs, cut from H4's rod
+            rows.append(dict(id="MK-24s", item="Macor standoffs for the T3 well block, cut by hand from H4's rod",
+                             vendor="lab", qty=1, low_usd=0, high_usd=0, stage="FT-1T3", status="estimate",
+                             group="made part: T3 (hand work, 2.3 h)",
+                             source="desktop-lpbf/pareto/bed-recoater/options.csv (MK-24s lab)"))
     with open(folder / f"{r['id']}.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
@@ -358,8 +379,14 @@ def bom(r, folder):
           f"- Safety: {'pass' if r['safety'] else 'FAIL'}" + (f"; conditions: {'; '.join(r['safety_conditions'])}"
                                                                if r["safety_conditions"] else ""), "",
           "## The levels", ""]
+    air = S.LEVELS["laser"][d["laser"]].meta.get("cooling") != "water"
     for v in VARS:
         if d.get(v) not in (None, "na"):
+            if v == "cooling" and air:
+                # the cooling level applies to water-cooled lasers only (reviewer finding, 2026-12-12)
+                md.append("- **cooling**: none for the laser (air-cooled); the TEYU CW-5000DI recirculator (L10a) "
+                          "cools the scan head and the dump, a line of the bill")
+                continue
             L = S.LEVELS[v][d[v]]
             md.append(f"- **{v}**: {L.label} ({L.status}; {linkify(L.source)})")
     md += ["", "## The price's lines (low / expected / high)", "",
@@ -373,21 +400,32 @@ def bom(r, folder):
     md += [f"| **All-in, facility work apart** | **${ex[0]:,.0f}** | **${ex[1]:,.0f}** | **${ex[2]:,.0f}** | |",
            f"| **With facility work** | **${r['price'][0]:,.0f}** | **${r['price'][1]:,.0f}** | "
            f"**${r['price'][2]:,.0f}** | |"]
-    md += _vendor_table(rows, full)
+    md += _vendor_table(rows, full, d)
     lab_note = next((x[5] for x in full["rows"] if str(x[0]).startswith("Assembly and commissioning labor")), "")
-    cab = next((x[0] for x in full["rows"] if str(x[0]).startswith("Control cabinet build")), "")
     own = [x for x in rows if x["vendor"] in ("lab", "lab H2D", "BYU shop")]
+    cab_h = [E.CAB_H["ft0"][i] + E.CAB_H["rest"][i] for i in range(3)]
+    own_h = [r["labor_h"][i] - cab_h[i] for i in range(3)]
     md += ["", "## BYU-side work", "",
-           f"- Assembly, commissioning, orders and hand work: {r['labor_h'][0]:.0f} / {r['labor_h'][1]:.0f} / "
-           f"{r['labor_h'][2]:.0f} h at ${E.LABOR_RATE:.0f}/h" + (f" ({lab_note})" if lab_note else ""),
+           f"- The lab crew's hours in all: {r['labor_h'][0]:.0f} / {r['labor_h'][1]:.0f} / {r['labor_h'][2]:.0f} h "
+           f"at ${E.LABOR_RATE:.0f}/h, of which:",
+           f"  - assembly, commissioning, orders and hand work: {own_h[0]:.0f} / {own_h[1]:.0f} / {own_h[2]:.0f} h"
+           + (f" ({lab_note})" if lab_note else ""),
+           f"  - the control cabinet build: {cab_h[0]:.0f} / {cab_h[1]:.0f} / {cab_h[2]:.0f} h (controls run, estimate)",
            f"- BYU shop: {r['shop_h'][0]:.1f} / {r['shop_h'][1]:.1f} / {r['shop_h'][2]:.1f} h at ${E.SHOP_RATE:.0f}/h"]
-    if cab:
-        md.append(f"- {cab}")
     if own:
         md.append("- Made by BYU's own hands, not bought: " + "; ".join(
             f"{x['id']} {x['item'][:60]} ({x['vendor']}{', ' + x['group'].split(': ', 1)[-1][:50] if x['group'] else ''})"
             for x in own))
-    fac = [S.LEVELS[v][d[v]].label for v in ("circuits", "cooling") if d.get(v) not in (None, "na")]
+    fac = []
+    if d.get("circuits") not in (None, "na"):
+        fac.append(S.LEVELS["circuits"][d["circuits"]].label)
+    if not air and d.get("cooling") not in (None, "na"):
+        cm = S.LEVELS["cooling"][d["cooling"]].meta
+        fac.append(cm["fac_row"].replace("CB 154 cooling work: ", "")
+                   + (" (the loop's own parts, L10w, are a lab order inside the all-in)" if d["cooling"] == "loop"
+                      else " (the chiller itself, L10c, is a lab order inside the all-in)"))
+    if any("SAF-EXHAUST-RUN" in str(x[0]) for x in full["rows"]):
+        fac.append("the building exhaust run (SAF-EXHAUST-RUN)")
     if fac:
         md.append("- BYU Facilities (not the lab crew; in the price as facility work): " + "; ".join(fac))
     if d.get("field_eval") not in (None, "na"):
