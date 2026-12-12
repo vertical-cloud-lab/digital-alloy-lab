@@ -19,7 +19,7 @@ Mains: **6.2 A** at 115 VAC (HDR-150-15 3.2 A, PC (180 W supply, max input) 3.0 
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 
 +-15 V at 6 A over 2.16 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
@@ -43,7 +43,7 @@ Mains: **6.3 A** at 115 VAC (SDR-240-24 0.06 A, HDR-150-15 3.2 A, PC (180 W supp
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
 | Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser' | 1176 | 1535 | 3000 | 45.0 | 45.0 | 36.0 |
@@ -74,7 +74,7 @@ Mains: **12.3 A** at 115 VAC (SDR-240-24 0.34 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
@@ -112,7 +112,7 @@ Mains: **14.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
@@ -155,7 +155,7 @@ Mains: **13.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Head purge air hose, Ø6 PU (L7) | 1579 | 1958 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
@@ -197,7 +197,7 @@ Mains: **13.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
