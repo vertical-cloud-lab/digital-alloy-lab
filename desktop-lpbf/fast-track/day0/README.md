@@ -77,7 +77,7 @@ These are from `../control/README.md` §2 and `io-list.csv`:
     - with the 300 W YLR-300-AC: ≥ 5.2 for the direct beam and ≥ 4.2 at 30 W ([`safety-kit-numbers.md`](safety-kit-numbers.md));
     - with the 400 W L1: 5.3 and 4.3 at 40 W (`lso-numbers.md`).
   - **Eyewear damage rating:** LG1's D LB6 holds the collimated beam only up to 98 W. So the beam path is opened only
-    at the laser's 10 % minimum or below.
+    with the guide laser or at the laser's 10 % minimum (30 W).
   - **Who decides:** the LSO sets the actual rating and the eyewear.
 - **Lit door sign (#412):** a Thorlabs LSS10 lightbox outside the strip doors, switched by relay K5 on the safety
   relay's X1 output. It is lit exactly while emission is possible. Its contact is a Pi input, and the supervisor won't

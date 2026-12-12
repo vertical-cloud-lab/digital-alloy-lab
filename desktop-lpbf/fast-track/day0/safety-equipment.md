@@ -60,11 +60,11 @@ The LSO and EHS decide all of this. These are the proposals and the reasons to p
 | The 5 mm collimated beam (scan head off) | 3,056 W/cm² |
 
 The ratings are tested differently:
-- **The test.** EN 12254 holds a screen to its rating for 100 s with a 1 mm beam. Almost every priced barrier was tested that way, and a 1 mm test beam carries only about 3–30 W.
+- **The test.** EN 12254 holds a screen to its rating for 100 s with a 1 mm beam. Almost every priced barrier was tested that way, and a 1 mm test beam at 2,500 W/cm² carries only about 20 W.
 - **Correcting for beam size.** A wider beam is harder on a screen, so we multiply by the beam-size factor used to choose EN 207/12254 filters (Gappenach et al. 2015, [doi:10.1515/aot-2015-0043](https://doi.org/10.1515/aot-2015-0043)). That factor was fitted on eyewear plastics, so using it here is our estimate.
 
 On that basis:
-- **At 30 W, every barrier read holds every case** (collimated: 1,432 W/cm² equivalent against 2,250–2,500).
+- **At 30 W, every barrier read holds every case** (collimated: 1,432 W/cm² equivalent against 2,150–2,500).
 - **At 300 W**, the D AB6 panels and curtains hold the f-theta beam only from 1.5 m past the focus, and only the rigid Phillips panels hold the collimated beam.
 
 The barrier therefore works under the same rule as the eyewear.
