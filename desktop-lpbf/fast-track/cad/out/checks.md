@@ -16,8 +16,8 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 | S2 | 229 | 6 | 44 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 21.76, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
 | FT-0 | 442 | 6 | 97 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
 | FT-1 | 533 | 6 | 129 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 555 | 5 | 153 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 528 | 6 | 127 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 548 | 0 | 176 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.44, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 520 | 0 | 146 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.58 |
 | FT-1 (bed d40) | 526 | 6 | 123 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
 | FT-1 (bed d25) | 528 | 6 | 124 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
 
@@ -58,29 +58,6 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 
 
 **FT-1 clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-1V clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 2063.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-1 (Thorlabs piston) clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
@@ -250,7 +227,7 @@ Designed contacts (FT-1):
 | Laser control plug at the laser (DB-25, socket position est.) [plug] | Laser control plug at the laser (DB-25, socket position est.) [jackscrews] | 1216.5 | one bought part's own bodies (#352) |
 | Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug] | Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews] | 1094.5 | one bought part's own bodies (#352) |
 
-**Apertures round the scanned beam** (lens axis at (0, -30); envelope = chief rays from the mirrors, est. 392.9 mm above the bed, to the field, plus the beam's own half-width; the field is the T3 plate's three blanks (104 x 45 mm at (0, 8.5)) in the box states and the Ø40 in the cube and for the Ø40 swapped into FT-1; the last column takes the worst of the CAD's pivot and the process worker's 296-439 mm):
+**Apertures round the scanned beam** (lens axis at (0, -30); envelope = chief rays from the mirrors, est. 394.3 mm above the bed, to the field, plus the beam's own half-width; the field is the T3 plate's three blanks (104 x 45 mm at (0, 8.5)) in the box states and the Ø40 in the cube and for the Ø40 swapped into FT-1; the last column takes the worst of the CAD's pivot and the process worker's 296-439 mm):
 
 | state | element | height_above_bed_mm | opening_r_mm | need_r_mm | margin_mm | margin_over_pivot_range_mm |
 |---|---|---|---|---|---|---|
@@ -367,7 +344,7 @@ Designed contacts (FT-1):
 | FT-1V | 1884.1 | R145/90° R145/90° R145/90° | 145.0 | True | False | 3115.9 | 1154.4 |
 
 
-The spare fiber is drawn as a keep-out coil (R 150) hung on the riser behind the laser. Nothing holds the riser or the high run yet: see `vendor/laser-optics/out/keepouts.md` for the room they take behind the bench.
+The fiber's supports are drawn (#363 integration, parts.csv L12; `lo_parts.fiber_supports`): an 80/20 30-3030 mast on the bench top right of the laser, a boom along the high run and a drop beside the riser, with cushioned loop clamps on the riser (3) and the run (2). The spare is wound slack on a reel on the mast (inside R 162). See `vendor/laser-optics/out/keepouts.md` for the room behind the bench.
 
 ## 2. Recoater and piston travel
 
@@ -704,7 +681,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---|---|---|---|---|---|---|---|
 | FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 150.0 | Deck plate for the cube, 245 x 245 (MK-01), Cube bottom plate P108171, bored for the rod gland (MK-14) | - |
 | FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 90.0 | Ideal Vacuum 12 in. Cube frame P107540, Cube O-rings P108428 (6, Viton) | - |
-| FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 70.0 | Gantry uprights, Gantry braces: a diagonal per side, two knee braces at the back | - |
+| FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 45.0 | Gantry uprights, Gantry braces: a diagonal per side, two knee braces at the back | - |
 | Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 205.0 | Cube back plate P108171 (KF-25 bulkhead ports), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier] | - |
 
 **FT-1V: made up before the cables are routed past them** (status with the cables left out):

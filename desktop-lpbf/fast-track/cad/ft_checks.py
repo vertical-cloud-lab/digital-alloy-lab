@@ -1076,6 +1076,10 @@ def main():
                                                      ("FT-1", "zaber", "d25")]
     if only:
         runs = [r for r in runs if r[0] in only]
+    keys = [k for k in os.environ.get("FT_CHECKS_KEYS", "").split("|") if k]   # #364: exact result keys, e.g.
+    if keys:                                    # FT_CHECKS_KEYS="FT-1 (bed d40)" FT-1: one build of a state at a time
+        runs = [r for r in runs if ((r[0] if r[2] is None else f"{r[0]} (bed {r[2]})") if r[1] == "zaber"
+                                    else f"{r[0]} (Thorlabs piston)") in keys]
     for st, pist, bed in runs:
         key = (st if bed is None else f"{st} (bed {bed})") if pist == "zaber" else f"{st} (Thorlabs piston)"
         parts = M.build(st, piston=pist, bed=bed)

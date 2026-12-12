@@ -123,6 +123,13 @@ def model_sig():
 _MS = {}
 
 
+def _atomic(path, data):
+    """Write a cache file so that a process reading it never sees it half written (#364: lanes share the cache)."""
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+
 def meshes(key):
     """{name: dict(V, F, color, opacity, pid, sub, group)} of ft_model.build for a variant (cached)."""
     if key in _MS:
@@ -151,7 +158,7 @@ def meshes(key):
                 k += 1
             out[name] = dict(V=m[0], F=m[1], color=p.color, opacity=float(p.opacity), pid=p.pid or "", sub=p.sub or "",
                              group=p.group or "")
-        path.write_bytes(pickle.dumps(out, protocol=4))
+        _atomic(path, pickle.dumps(out, protocol=4))      # #364: two lanes may build the same state at once
     out = _split_doors(out)
     if SEQ:
         out = _split_halves(out)
@@ -278,7 +285,7 @@ def full_machine():
             name = f"{p.name} #{k}"
             k += 1
         out[name] = dict(V=m[0], F=m[1], color=p.color, opacity=float(p.opacity or 1.0), pid="", sub="full", group="")
-    path.write_bytes(pickle.dumps(out, protocol=4))
+    _atomic(path, pickle.dumps(out, protocol=4))
     return out
 
 
