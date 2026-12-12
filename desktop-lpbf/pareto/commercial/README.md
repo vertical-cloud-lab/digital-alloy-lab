@@ -24,9 +24,12 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
    optimizer's front, with the safety gate's steps after assembly added so they match this folder's time basis:
    - The optimizer's knee (the Ø40 bed): about **$56,000 and 9.9 weeks**.
    - The T3 bed, which makes three E8 bars a build: about **$67,000 and 10.5 weeks**.
-   - The optimizer's own later run puts the gate inside its schedule and books the field evaluation ahead
-     (`c204d4e`, run at 07:58 UTC with gate 1.2). It gives the same order: its knee is $62,500 and 5.7 weeks,
-     its T3 points $65,500–84,000 and 6.4–8.9 weeks, and the MX120 $77,500 and 9.5 weeks.
+   - The optimizer's own latest run puts the gate inside its schedule and books the field evaluation ahead
+     (`00bcc3e`, run at 08:13 UTC with gate 1.5, reading this folder at `16038c8`). It gives the same order:
+     - its knee is $66,000 and 5.7 weeks (3.6–13.8);
+     - its fastest design that makes E8 bars (T3) is $73,000 and 6.2 weeks;
+     - its only bought machine that passes the strict gate is the XM200G, at $143,500 and 16.9 weeks;
+     - if the makers' Class 1 reports are read, the MX100 PRO comes to $82,500 and 9.5 weeks.
 3. **The closest bought machine is the Mastrex MX120:** about **$73,000 all-in** ($63,000–93,000) and
    **12 weeks** (4.6–30.6).
    - It prints 3 of FT-1T3's 104 × 13 × 11 mm blanks flat, or 4 near-net bars a build.
@@ -141,9 +144,15 @@ whether the machine makes E8 bars. In `options.csv` it is `on_front` / `on_front
 The optimizer's run at `c204d4e` read this folder's first `options.csv` (`f57fc92`). That file marked 21 used and
 refurbished machines Class 1 without a source, and four of them reached the optimizer's front: the ProX DMP 200,
 the Mlab 200R, the SLM 125 HL and the ProX DMP 320. As documented, each fails the gate (LAS-03, LAS-07, LAS-13)
-until its seller sends the Class 1 report, so all four leave the strict front when the optimizer next reads this
-folder. Its `siblings.py` also reads `e8_subsize = "upright"` (the ORLAS and the Fusion S, which fit near-net bars
-only upright) as cubes, and it reads the partial-buy row `P-DONOR-MLAB200R-US` as a machine.
+until its seller sends the Class 1 report. The optimizer's run at `00bcc3e` read this folder at `16038c8`, after
+the fix, and all four left its strict front: the XM200G is the only bought machine there.
+
+Two more things about how the optimizer reads this folder:
+- Its `siblings.py` reads `e8_subsize = "upright"` (the ORLAS and the Fusion S, which fit near-net bars only
+  upright) as cubes.
+- It doesn't skip the partial-buy row `P-DONOR-MLAB200R-US`, which is parts for FT-1, not a machine. `16038c8`
+  didn't have that row yet. Read as a machine, it is dominated by the FastForm X1, which costs less, prints
+  sooner and makes tilted bars.
 
 | Option | All-in, expected (low–high) | First print, weeks (low–high) | E8 bars a build (blanks / near-net / upright) | Safety gate | On the front |
 |---|---|---|---|---|---|
