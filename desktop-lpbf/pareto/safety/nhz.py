@@ -1,0 +1,217 @@
+"""Laser-hazard numbers at 300 W through FT-1's optics, for the box and for a bought enclosure (issue #386, task 3).
+
+    python desktop-lpbf/pareto/safety/nhz.py        # writes out/nhz-300w.md and out/nhz-300w.csv
+
+Method: PR 266's desktop-lpbf/safety_calcs.py (§1 the Z136.1 MPE via the NIU manual, NOHD, OD; §2 the guard
+burn-through screening) with FT-1's inputs from day0/lso_numbers.py, changed to the 300 W IPG YLR-300-AC (5 mm
+affixed collimator, M² < 1.1; fast-track/sourcing/2026-12-11-120v-lasers.md). Geometry of the box from FT-1's CAD
+(fast-track/cad/README.md, process/out/ft1t3-optics.md). Every number is a screening estimate for the design
+study; the LSO's evaluation and an IEC 60825-4 burn test decide.
+"""
+from __future__ import annotations
+
+import csv
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import gate  # noqa: E402
+
+P = 300.0
+LAM = 1070e-9
+M2 = 1.1
+D_COL = 5e-3
+F = 0.254
+PI = math.pi
+W_IN = D_COL / 2
+W0 = M2 * LAM * F / (PI * W_IN)
+HALF = W_IN / F                        # rad: half-angle of the focused cone, also its divergence past the focus
+
+# FT-1's box geometry (CAD v2 and the T3 optics notes)
+BOX = {
+    "window_over_bed_mm": 167.7,       # cad/README.md: the box's window sits 167.7 mm over the bed (real box and lid)
+    "window_clear_mm": 90.0,           # ft1t3-optics.md: window clear aperture Ø90 at 152-157 mm
+    "window_clear_z_mm": 152.0,
+    "window_offset_mm": 11.0,          # ft_model.py win_c box (0, -11): the window stack centre off the lens axis
+    "pupil_mm": (296.0, 439.0),        # ft1t3-optics.md: exit pupil F/k, k 0.86 ... 0.58, above the focus
+    "card_field_mm": 88.9,             # ±32,767 bits at 368.6 bits/mm (ft1t3-optics.md §6): the most the RTC4 can command
+    "lens_field_mm": 78.5,             # LINOS flat field ±78.5 mm an axis (±17.7°)
+    "deck_below_bed_mm": 52.7,         # ft_model.py: powder plane 62.7 mm above the floor, deck 10 mm thick
+    "deck_front_edge_y_mm": -77.5,     # cad/README.md: the box's deck starts at y -77.5
+    "feed_tube_y_mm": -88.0,           # cad/README.md: the 3/8 in. argon feed tube runs along y -88
+    "wall_y_mm": -150.5,               # 12 in. box inside, about ±150 mm (P['box_in'])
+    "lid_over_bed_mm": 163.8,
+}
+# A bought enclosure around the chamber and head (a Class 1 cabinet or a panel kit): distances from the focus
+CABINET = {"wall_near_m": 0.30, "wall_far_m": 0.60, "roof_m": 0.60}
+
+# Burn-through screening (PR 266 safety_calcs.py §2): rho, c, Tmelt, L, k, a_cold, a_hot, thickness
+MATS = {
+    "304 stainless 1.9 mm (Saginaw box wall and floor)": (8000, 500, 1400, 270e3, 16, 0.35, 0.60, 1.9e-3),
+    "304 tube wall 0.9 mm (3/8 in. argon feed tube)": (8000, 500, 1400, 270e3, 16, 0.35, 0.60, 0.89e-3),
+    "6061 9.5 mm (FT-1's deck, MK-01)": (2700, 900, 600, 397e3, 167, 0.08, 0.40, 9.525e-3),
+    "6061 6.35 mm (beam-catch plate)": (2700, 900, 600, 397e3, 167, 0.08, 0.40, 6.35e-3),
+    "cold-rolled steel 1.2 mm (typical cabinet panel)": (7850, 490, 1500, 270e3, 50, 0.35, 0.60, 1.2e-3),
+}
+T0 = 20.0
+R_SINK = 0.25
+
+
+def w_at(z_m: float) -> float:
+    """1/e² beam radius (m) at distance z from the focus."""
+    zr = PI * W0 ** 2 / (M2 * LAM)
+    return W0 * math.sqrt(1 + (z_m / zr) ** 2)
+
+
+def peak(power_w: float, z_m: float) -> float:
+    """Peak irradiance in W/cm² at z from the focus."""
+    w = w_at(z_m) * 100
+    return 2 * power_w / (PI * w ** 2)
+
+
+def burn(name: str, z_m: float, power_w: float = P):
+    rho, c, tm, lat, k, a_c, a_h, d = MATS[name]
+    w = w_at(z_m)
+    e = 2 * power_w / (PI * w ** 2)
+    t1d = rho * (c * (tm - T0) + lat) * d / (a_h * e)          # s, lower bound: no conduction, hot absorptance
+    a_eff = max(w, d)
+    f = (math.log(R_SINK / a_eff) + 0.5) / (2 * PI * k * d)
+    dtc, dth = a_c * power_w * f, a_h * power_w * f
+    verdict = ("melts at cold absorptance" if T0 + dtc > tm else
+               "melts once absorptance rises" if T0 + dth > tm else "does not melt (steady state)")
+    return {"w_mm": w * 1e3, "E_W_cm2": e / 1e4, "t1d_s": t1d, "dT_cold_K": dtc, "dT_hot_K": dth, "verdict": verdict}
+
+
+def reach_mm(pupil_mm: float, z_below_bed_mm: float = 0.0, side: int = -1) -> float:
+    """How far from the lens axis (along y, the window's offset side if side=-1) a beam can land, at depth z below
+    the powder plane: the smaller of the window's chief-ray limit and the card's full-scale field."""
+    rw = BOX["window_clear_mm"] / 2 + (BOX["window_offset_mm"] if side < 0 else -BOX["window_offset_mm"])
+    hw = BOX["window_clear_z_mm"]
+    at_bed_window = rw * pupil_mm / (pupil_mm - hw)
+    at_bed = min(at_bed_window, BOX["card_field_mm"])
+    return at_bed * (pupil_mm + z_below_bed_mm) / pupil_mm
+
+
+def window_od_needed(distance_m: float, sees: str) -> float:
+    """OD for Class 1 behind a window at distance_m from the focus: the power through a 7 mm aperture there."""
+    if sees == "diffuse":
+        return gate.od_diffuse(P, distance_m)
+    w = w_at(distance_m)                                     # m
+    frac = 1 - math.exp(-2 * (3.5e-3 / w) ** 2)              # fraction of a Gaussian inside the 7 mm aperture
+    pw = (0.9 if sees == "specular" else 1.0) * P * frac
+    return math.log10(pw / gate.AEL_CLASS1_W)
+
+
+def main():
+    n = gate.laser_numbers(P)
+    rows: list[tuple[str, str, str, str]] = []   # section, quantity, value, basis
+
+    def add(sec, q, v, b):
+        rows.append((sec, q, v, b))
+
+    s = "A. Hazard numbers at 300 W (for the LSO)"
+    add(s, "MPE, eye, t >= 10 s", f"{n['mpe_eye_w_cm2'] * 1e3:.1f} mW/cm²", "Z136.1 via the NIU manual (PR 266)")
+    add(s, "MPE, skin, t >= 10 s", f"{n['mpe_skin_w_cm2']:.1f} W/cm²", "same")
+    add(s, "Class 1 accessible emission limit (MPE x 7 mm pupil)", f"{n['ael_class1_w'] * 1e3:.2f} mW",
+        "derived; IEC 60825-1:2014 gives 1.95 mW at 1070 nm")
+    add(s, "Focused spot (1/e² diameter), Rayleigh range", f"{n['spot_diameter_um']:.0f} µm, {n['rayleigh_mm']:.1f} mm", "Gaussian, M² 1.1")
+    add(s, "Peak irradiance at focus", f"{n['peak_irradiance_w_cm2']:.1e} W/cm²", "same")
+    add(s, "NHZ, collimated 5 mm beam (head off)", f"{n['nhz_collimated_m'] / 1e3:.1f} km", "divergence 0.30 mrad full")
+    add(s, "NHZ, direct beam through the f-theta, from the focus", f"{n['nhz_direct_from_focus_m']:.0f} m",
+        f"{n['full_angle_after_lens_mrad']:.1f} mrad full angle")
+    add(s, "NHZ, specular off a bare Al plate (R 0.9)", f"{n['nhz_specular_m']:.0f} m", "from the focus")
+    add(s, "NHZ, fiber end if the collimator came off", f"{n['nhz_bare_fiber_m']:.0f} m",
+        "140 mrad full angle; the YLR-300-AC's collimator is affixed, so this needs a broken fiber")
+    add(s, "NHZ, diffuse off powder (rho 0.5 / rho 1)", f"{n['nhz_diffuse_rho_0p5_m']:.2f} / {n['nhz_diffuse_rho_1_m']:.2f} m",
+        "Lambertian, normal viewing")
+    add(s, "Eyewear OD, direct 300 W / specular 270 W", f">= {n['od_eyewear_direct']:.1f} / >= {gate.od_needed(270):.1f}",
+        "OD = log10(H0/MPE), 7 mm pupil")
+    for pw, lab in ((30.0, "alignment at 30 W (10 %)"), (3.0, "alignment at 3 W (1 %)")):
+        add(s, f"Eyewear OD, {lab}", f">= {gate.od_needed(pw):.1f}", "same; IPG states no minimum stable power on the sheet read")
+    for t_ms, lab in ((1, "RTC /STOP via K3 and the laser gate"), (15, "G9SE outputs open (15 ms)"),
+                      (500, "laser removes diode power (IPG guide, 500 ms)")):
+        add(s, f"Energy on a stationary spot before the beam stops: {lab}", f"{P * t_ms / 1e3:.1f} J", "P x t")
+
+    s = "B. What a stalled beam can reach in the box"
+    for k, pup in (("0.86", BOX["pupil_mm"][0]), ("0.58", BOX["pupil_mm"][1])):
+        add(s, f"Reach from the lens axis toward the front (-y), powder plane, k {k}", f"{reach_mm(pup):.0f} mm",
+            "chief ray through the Ø90 window's edge (offset 11 mm to -y), capped by the card's ±88.9 mm")
+        add(s, f"Reach toward the front (-y) at the deck/floor, 52.7 mm lower, k {k}",
+            f"{reach_mm(pup, BOX['deck_below_bed_mm']):.0f} mm", "same ray, continued")
+    add(s, "Deck's front edge / argon feed tube / box wall (y)", f"{BOX['deck_front_edge_y_mm']:.1f} / {BOX['feed_tube_y_mm']:.0f} / "
+        f"{BOX['wall_y_mm']:.0f} mm", "cad/README.md; P['box_in']")
+    add(s, "Reading", "the beam can reach past the deck's front edge, onto the feed tube and the 1.9 mm floor, unless the "
+        "well block, nozzle or hopper shadow it", "check with the CAD's beam-hit test over the card's full field")
+    for name in MATS:
+        if "cabinet" in name:
+            continue
+        b = burn(name, BOX["deck_below_bed_mm"] / 1e3)
+        add(s, f"{name}, 52.7 mm past focus (w {b['w_mm']:.2f} mm, {b['E_W_cm2']:.0f} W/cm²)",
+            f"t_1D >= {b['t1d_s']:.2g} s; {b['verdict']}", "PR 266 §2 screening: t_1D a lower bound, steady state at cold/hot absorptance")
+    b = burn("304 stainless 1.9 mm (Saginaw box wall and floor)", BOX["lid_over_bed_mm"] / 1e3, 0.9 * P)
+    add(s, f"Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w {b['w_mm']:.2f} mm, {b['E_W_cm2']:.0f} W/cm²)",
+        f"t_1D >= {b['t1d_s']:.2g} s; {b['verdict']}", "the specular return goes back up through the window into the "
+        "watched beam tube; the lid sees it only at the window's edge")
+    e_d = 0.5 * P / (PI * 15.0 ** 2)
+    add(s, "Box walls, diffuse (rho 0.5) at 150 mm", f"{e_d * 1e3:.0f} mW/cm²", "harmless to steel; this is what a viewing window sees")
+
+    s = "C. Window OD: the box and a bought enclosure"
+    for lab, dist, sees in (("Box camera port, sees the direct or specular beam, 0.17 m", 0.17, "direct"),
+                            ("Box camera port behind a baffle, diffuse only, 0.17 m", 0.17, "diffuse"),
+                            ("Bought enclosure window, direct beam, 0.3 m", 0.30, "direct"),
+                            ("Bought enclosure window, direct beam, 0.6 m", 0.60, "direct"),
+                            ("Bought enclosure window, diffuse only, 0.5 m", 0.50, "diffuse")):
+        add(s, lab, f"OD >= {window_od_needed(dist, sees):.1f}", "7 mm aperture behind the window; Lambertian rho 1 for diffuse")
+    for lab, dist in (("Irradiance on a window in the direct beam at 0.17 m (box)", 0.17),
+                      ("... at 0.3 m (bought enclosure)", 0.30), ("... at 0.6 m (bought enclosure)", 0.60)):
+        add(s, lab, f"{peak(P, dist):.0f} W/cm²", "peak, Gaussian; a polymer laser window rated for diffuse light burns through "
+            "at this level, so it must not see the beam")
+
+    s = "D. A bought enclosure whose walls can see the beam (no window aperture in the way)"
+    for dist in (CABINET["wall_near_m"], CABINET["wall_far_m"]):
+        for name in ("cold-rolled steel 1.2 mm (typical cabinet panel)", "304 stainless 1.9 mm (Saginaw box wall and floor)"):
+            b = burn(name, dist)
+            add(s, f"{name} at {dist:.1f} m (w {b['w_mm']:.1f} mm, {b['E_W_cm2']:.0f} W/cm²)",
+                f"t_1D >= {b['t1d_s']:.2g} s; {b['verdict']}", "PR 266 §2 screening")
+    add(s, "Reading", "a cabinet's sheet-steel walls hold a stationary 300 W beam for seconds at most by this screen, so a "
+        "bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the "
+        "beam held inside an inner opaque chamber (as in the box)", "estimate")
+
+    s = "E. Argon in CB 154 (well mixed, no fresh-air credit)"
+    spaces = {"CB 154, 9 ft ceiling (assumed)": gate.CB154_FLOOR_M2 * 2.74,
+              "CB 154, 12 ft ceiling": gate.CB154_FLOOR_M2 * 3.66,
+              "containment enclosure (~1,300 ft³)": gate.CB154_CONTAINMENT_M3}
+    releases = {"machine inventory, 24 L": 0.024, "size-80 cylinder, 2.3 m³": 2.27, "size-300 cylinder, 9.5 m³": 9.5,
+                "two size-300 on one manifold, 19 m³": 19.0, "one build's purge vented in, 86 L/min x 4.1 h": 86 * 60 * 4.1 / 1000,
+                "180 L liquid cylinder, ~143 m³": 143.0}
+    for sp, v in spaces.items():
+        for rel, g in releases.items():
+            add(s, f"{sp} ({v:.0f} m³): {rel}", f"{gate.o2_after_release(g, v):.1f} % O₂", "20.9 exp(-V_gas/V_space)")
+    for sp, v in spaces.items():
+        t = v / (86 * 60 / 1000) * math.log(20.9 / 19.5)
+        add(s, f"{sp}: time to 19.5 % with 86 L/min going into it", f"{t:.1f} h", "no ventilation")
+
+    out = HERE / "out"
+    out.mkdir(exist_ok=True)
+    with open(out / "nhz-300w.csv", "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["section", "quantity", "value", "basis"])
+        w.writerows(rows)
+    lines = ["# Laser and argon numbers at 300 W (`nhz.py`)", "",
+             "Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, LINOS f = 254 mm. Method: "
+             "PR 266's `safety_calcs.py` §1–3 and FT-1's `day0/lso_numbers.py`. Screening estimates; the LSO's evaluation "
+             "and a burn test decide.", ""]
+    cur = None
+    for sec, q, v, b in rows:
+        if sec != cur:
+            lines += ["", f"## {sec}", "", "| Quantity | Value | Basis |", "|---|---|---|"]
+            cur = sec
+        lines.append(f"| {q} | {v} | {b} |")
+    (out / "nhz-300w.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
