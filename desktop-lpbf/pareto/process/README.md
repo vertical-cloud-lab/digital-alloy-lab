@@ -400,6 +400,8 @@ and the Mesa card have both; BJJCZ's marking boards and OPAL do not.
   controls run's read). Its RTC5 package is newer (2024-09-27; [downloads page](https://www.scanlab.de/en/downloads/rtc-software)),
   but the page gives no Windows list, so that wasn't read either.
 - **LightBurn** ($199, galvo key $150) drives only BJJCZ-class boards, so it inherits the TTL-only port.
+- Seen and left out: Next Day Automation's used RTC1000 (ISA) and RTC3 cards ($250–850, read live at 08:24Z), too
+  old for a current PC. It has no RTC4 or RTC5.
 
 ## Edison's review
 
