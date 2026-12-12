@@ -55,17 +55,19 @@
 | `jlc.low` | 718.5899999999999 | quoted | desktop-lpbf/fast-track/quotes/quotes.csv (JLCCNC, 19 pieces, Economic, with shipping) |
 | `o2.box` | (100, 1000) | computed | desktop-lpbf/fast-track/README.md, short answer (flow purge; purge CFD) |
 | `o2.cube` | 100 | estimate | desktop-lpbf/fast-track/README.md, short answer (pump-purge in the cube: under 100 ppm) |
-| `o2.pr266` | (1, 10) | computed | desktop-lpbf/fast-track/README.md, short answer |
+| `o2.pr266` | 100 | estimate | analysis/out/configurations/configurations.csv row PR266, from PR 266's branch: README.md §4: under 100 ppm, ideally about 10 |
 | `oshcut.rush` | 2285.82 | quoted | desktop-lpbf/fast-track/quotes/quotes.csv (OSH Cut, FT-1 flat set, Priority Rush) |
 | `oshcut.std` | 1576.44 | quoted | desktop-lpbf/fast-track/quotes/quotes.csv (OSH Cut, FT-1 flat set, Standard) |
 | `pieces.flat` | 25 | computed | desktop-lpbf/fast-track/flat/README.md and flat/out/ |
 | `pieces.total` | 62 | computed | desktop-lpbf/fast-track/flat/README.md and flat/out/ |
-| `pr266.bought` | (68630.69, 140384.6) | computed | video/decision/data/machines.csv row PR266: bought parts plus the monitoring set |
-| `pr266.cost` | (76338.69, 161154.6) | computed | video/decision/data/machines.csv row PR266: cost_total (desktop-lpbf/bom.csv summed (qty x unit low / high), all new; line X1 is the mac) |
-| `pr266.shop` | (7708.0, 20770.0) | computed | video/decision/data/machines.csv row PR266: shop time at $65/h |
-| `pr266.shop_h` | 287 | computed | video/decision/data/machines.csv row PR266: shop_hours_low |
+| `pr266.bought` | (0.0, 0.0) | computed | video/decision/data/machines.csv row PR266: bought parts plus the monitoring set |
+| `pr266.cost` | (123500.0, 196000.0) | computed | analysis/out/configurations/configurations.csv row PR266, from PR 266's branch: desktop-lpbf/bom.csv, 71 lines, all new (2026-12-09) |
+| `pr266.cost_used` | (90000, 152000) | computed | analysis/out/configurations/configurations_long.csv PR266 cost_used_parts, from PR 266's branch: desktop-lpbf/cost-scenarios.md Short answer |
+| `pr266.laser_weeks` | (10, 12) | listed | analysis/out/configurations/configurations.csv row PR266, from PR 266's branch: README.md §3.2: a new IPG YLR-500 arrives 10-12 weeks after the order |
+| `pr266.shop` | (0.0, 0.0) | computed | video/decision/data/machines.csv row PR266: shop time at $65/h |
+| `pr266.shop_h` | 359 | computed | analysis/out/configurations/configurations.csv row PR266, from PR 266's branch: README.md status block (74 machined parts, 2026-12-09) |
 | `pr266.stock` | (0.0, 0.0) | computed | video/decision/data/machines.csv row PR266: stock for the made parts |
-| `pr266.weeks` | (10.0, 11.5) | computed | video/decision/data/machines.csv row PR266: weeks to an assembled machine, laser, scan head and card bought used |
+| `pr266.weeks` | (8.0, 14.0) | estimate | analysis/out/configurations/configurations.csv row PR266, from PR 266's branch: execution-plan.md §4.2, first prints counted from the design freeze (week 8-9 with a used laser, 13-14 with a new one) |
 | `prc.price` | None | estimate | desktop-lpbf/fast-track/sourcing/2026-12-11-prc-candidates.md §1 (sold by quote) |
 | `scs.cnc` | 3111 | quoted | desktop-lpbf/fast-track/quotes/quotes.csv (SendCutSend CNC, 9 pieces, model only) |
 | `scs.flat` | 1290 | quoted | desktop-lpbf/fast-track/quotes/quotes.csv (SendCutSend, FT-1 flat set) |
@@ -79,7 +81,15 @@
 | `t3.shop_h` | (44, 90) | computed | desktop-lpbf/fast-track/README.md, short answer |
 | `t3.stock` | (1120.75, 2450.0) | computed | video/decision/data/machines.csv row FT-1T3: stock for the made parts |
 | `t3.weeks` | (4.8, 12.3) | computed | video/decision/data/machines.csv row FT-1T3: first_bars_weeks |
-| `xom.fastest` | 16177.93 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json (all 47 at the fastest lead option) |
-| `xom.in_house` | 14524.0 | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json (the same 47 pieces in the shop at $65/h) |
-| `xom.least` | 10756.4 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json (all 47 at the cheapest lead option) |
-| `xom.pieces` | 47 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json |
+| `xom.calls` | 17225.08 | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: in_time.cheapest_mix_usd (the run's calls) |
+| `xom.calls_bought` | 31 | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: in_time.bought_xometry |
+| `xom.calls_usd` | 6970.2 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: in_time.xometry_usd |
+| `xom.fastest` | 32465.05 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: fastest.all_xometry_usd |
+| `xom.hours` | (319.4, 155.8) | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: in_time: all_in_house_h_expected, in_house_h_expected |
+| `xom.in_hand_least` | 2027-01-06 | quoted | video/decision/data/made_parts.csv route e: in_hand_note (Xometry's arrival at its least expensive option, as quoted on Dec 11) |
+| `xom.in_house` | 21690.88 | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: least.all_in_house_usd (the fab plan's hours at $65/h, plus SendCutSend for the sheet pieces) |
+| `xom.in_time` | {'usd': 17225.08, 'xometry': 31, 'sendcutsend': 9, 'made': 34} | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: in_time: the cheapest option that arrives by each piece's need date |
+| `xom.least` | 15935.58 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: least.all_xometry_usd (cheapest lead time) |
+| `xom.not_priced` | 2 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: not_priced.pieces (the two Macor standoffs) |
+| `xom.pieces` | 74 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: least.pieces (of 73; the two Macor pieces not offered) |
+| `xom.standard` | 24200.84 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: standard.all_xometry_usd |

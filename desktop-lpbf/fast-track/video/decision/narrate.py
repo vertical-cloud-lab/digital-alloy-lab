@@ -1,5 +1,5 @@
 """Narration for the decision video: one passage per slide (or per animation step), spoken by Kokoro-82M through
-kokoro-onnx (voice af_heart, speed 0.96: the open local voice DAL's progression videos use, not a clone of anyone),
+kokoro-onnx (voice af_heart, the open local voice DAL's progression videos use, not a clone of anyone; speed 1.04),
 each passage leveled, the mixed track normalized to -16 LUFS, and heard back with faster-whisper.
 
     /tmp/venv/bin/python narrate.py tts       # /tmp/dv/narr/<hash>.wav for every passage of story.py (cached by text)
@@ -21,7 +21,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 SCR = Path(os.environ.get("DV_SCRATCH", "/tmp/dv")) / "narr"
-VOICE, SPEED, SR = "af_heart", 0.96, 24000
+VOICE, SPEED, SR = "af_heart", 1.04, 24000
 KOKORO = ("/tmp/kokoro/kokoro-v1.0.onnx", "/tmp/kokoro/voices-v1.0.bin")
 PEAK = 0.89                       # each passage's peak after leveling
 RMS_TARGET = 0.075                # ... and its RMS, whichever is reached first

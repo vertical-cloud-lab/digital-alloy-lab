@@ -29,16 +29,17 @@ def days(d: dt.date) -> float:
 # ------------------------------------------------------------------------------------------------ the answer
 def answer_tiles():
     return dict(tiles=[
-        dict(label="Machine", value="FT-0, then FT-1", note="the Ø40 bed first, the three-bar bed next"),
-        dict(label="Laser", value="used 400 W", note="if the seller still has it; the 200 W backup beside it"),
+        dict(label="Machine", value="FT-0, then FT-1", note="the Ø40 bed first; the three-bar bed after its gas check"),
+        dict(label="Laser", value="used 400 W",
+             note="if its seller has it and circuit 1PA-3,5 is free; otherwise the 200 W on 120 V"),
         dict(label="Made parts", value="flat, cut at rush", note="the BYU shop finishes the fits"),
     ], foot="The rest of the video shows why, and when a different choice would win.")
 
 
 def answer_narration():
-    return ("The short answer: build FT-0 and grow it into FT-1. Buy the planned used 400 watt laser if the seller "
-            "still has it, with the 200 watt unit as the fallback. And have the flat parts cut by a vendor at rush "
-            "speed. Here is why.")
+    return ("The short answer: build FT-0 and grow it into FT-1. Buy the planned used 400 watt laser if its seller "
+            "still has it and the room's two-pole circuit is free. Otherwise, start with the 200 watt laser on "
+            "120 volts. And have the flat parts cut at rush speed. Here is why.")
 
 
 # ------------------------------------------------------------------------------------------------ machines
@@ -64,9 +65,9 @@ def machine_cost_args():
 
 
 def machine_cost_narration():
-    return (f"With parts, stock, monitoring and shop time, FT-0 is {say_k(*F('ft0.cost'))}. FT-1 with the "
-            f"three-bar bed is {say_k(*F('t3.cost'))}, and the vacuum cube version {say_k(*F('ft1v.cost'))}. The "
-            f"full machine starts at {say_usd(F('pr266.cost')[0])}.")
+    return (f"With parts, stock and shop time, FT-0 is {say_k(*F('ft0.cost'))}, FT-1 with the three-bar bed "
+            f"{say_k(*F('t3.cost'))}, and the vacuum cube version {say_k(*F('ft1v.cost'))}. The full machine "
+            f"starts at {say_usd(F('pr266.cost')[0])}.")
 
 
 def machine_weeks_title():
@@ -129,7 +130,7 @@ def sim_slides():
     except ImportError:
         return [pending("sims", "sims", "What the simulations show",
                         "The simulation run checked each configuration with open-source tools.",
-                        "waits for SIMS PARTIAL READY")]
+                        "waits for the simulation run")]
 
 
 # ------------------------------------------------------------------------------------------------ power
@@ -155,18 +156,39 @@ def amps_args():
 def amps_narration():
     a = {lid: num(L[lid]["amps_at_120V"]) for lid, _ in AMP_ROWS}
     return (f"At 120 volts, the 200 watt laser draws about {a['L1b']:.0f} amps and the 300 watt about "
-            f"{a['L1v1']:.0f}, so each fits a 20 amp circuit of its own. A 500 watt air-cooled laser draws about "
-            f"{a['L1v5']:.0f} and needs a 30 amp circuit. The planned 400 watt laser has no 120 volt option.")
+            f"{a['L1v1']:.0f}, so each fits a 20 amp circuit of its own. A 500 watt laser needs a 30 amp circuit.")
+
+
+def circuits(lid):
+    """Circuits the room provides for FT-1 with this laser (the simulation run's power table)."""
+    return int(num(SC[lid]["power_circuits_total"]))
+
+
+def cooling_title():
+    return (f"The planned 400 W laser needs {circuits('L1')} circuits and most likely a chiller; the air-cooled "
+            f"300 W needs {circuits('L1v1')} ordinary circuits")
 
 
 def cooling_table():
-    return dict(cols=["Supply", "Circuit in CB 154", "Cooling"], label_w=420, row_h=118, rows=[
-        dict(label="Planned 400 W, used", cells=["200–240 V", ("new 208/240 V", "warn"), ("water: chiller", "warn")]),
-        dict(label="200 W backup", cells=["110–230 V *", ("120 V, 20 A", "good"), ("water: chiller *", "warn")]),
-        dict(label="300 W, air-cooled", cells=["100–240 V", ("120 V, 20 A", "good"), ("air", "good")]),
-        dict(label="Used 500 W, air-cooled", cells=["sources differ", ("new 208/240 V", "warn"), ("air", "good")]),
-        dict(label="New PRC 500 W", cells=["220 V", ("new 208/240 V", "warn"), ("water: chiller", "warn")]),
-    ], foot="* by the model's data sheet: this unit's label has not been read.")
+    def row(label, lid, supply, circuit, cooling):
+        n = circuits(lid)
+        return dict(label=label, cells=[supply, circuit, cooling, (str(n), "good" if n == 2 else "warn")])
+    return dict(cols=["Supply", "Laser's circuit", "Cooling", "Circuits in all"], label_w=440, row_h=118, rows=[
+        row("Planned 400 W, used", "L1", "200–240 V", ("new 208/240 V", "warn"), ("water, most likely", "warn")),
+        row("200 W backup", "L1b", "110–230 V *", ("120 V, 20 A", "good"), ("water, probably", "warn")),
+        row("300 W, air-cooled", "L1v1", "100–240 V", ("120 V, 20 A", "good"), ("air", "good")),
+        row("Used 500 W, air-cooled", "L1c", "sources differ", ("new 208/240 V", "warn"), ("air", "good")),
+        row("New PRC 500 W", "L1p1", "220 V", ("new 208/240 V", "warn"), ("water", "warn")),
+    ], foot="* by the model's data sheet: this unit's label has not been read. Circuits in all: the laser's, the "
+            f"machine's 120 V outlet, and one for a chiller ({usd_range(*F('chiller.price'))}, an estimate).")
+
+
+def cooling_narration():
+    lo, hi = F("chiller.price")
+    return ("So the circuit and the cooling come with the laser. The planned 400 watt laser needs three circuits: "
+            "the two-pole one, the machine's outlet, and one for the chiller it most likely needs. The 200 watt "
+            "backup runs on 120 volts, but probably needs a chiller too. The air-cooled 300 watt laser needs two "
+            "ordinary circuits and no chiller.")
 
 
 # ------------------------------------------------------------------------------------------------ made parts
@@ -190,17 +212,16 @@ def hours_args():
 def hours_narration():
     (_, fe, _), (_, me, _) = CF.flat_hours_fc()
     (_, te, _), (_, tm, _) = CF.flat_hours_t3()
-    return (f"At the expected estimate, the shop time to first coupons falls from {me:.0f} hours to {fe:.0f}. "
-            f"With the three-bar bed, it falls from {tm:.0f} to {te:.0f}.")
+    return (f"At the expected estimate, the shop time to first coupons falls from {me:.0f} hours to {fe:.0f}, "
+            f"and with the three-bar bed from {tm:.0f} to {te:.0f}.")
 
 
 def quotes_narration():
     return ["The pieces were priced online, from the models. OSH Cut cuts FT-1's flat set for about "
             f"{say_usd(F('oshcut.rush'))} at its two-day rush.",
             f"SendCutSend machines nine of the remaining shapes for about {say_usd(F('scs.cnc'))}.",
-            f"JLCCNC, in China, quotes 19 machined pieces for about {say_usd(F('jlc.high'))}. "
-            f"Xometry priced {F('xom.pieces')} pieces, for every stage, at "
-            f"{say_k(F('xom.least'), F('xom.fastest'))}, against {say_usd(F('xom.in_house'))} in the shop."]
+            f"JLCCNC, in China, quotes 19 machined pieces for about {say_usd(F('jlc.high'))}. And Xometry priced "
+            f"{F('xom.pieces')} of the {F('xom.pieces') + F('xom.not_priced')} machined pieces."]
 
 
 def routes_title():
@@ -211,7 +232,8 @@ def routes_title():
 def routes_table():
     a, b, c, d, e = (R[k] for k in "abcde")
     (_, fe, _), (_, me, _) = CF.flat_hours_fc()
-    return dict(cols=["Outside price", "Parts in hand", "Shop hours", "First coupons"], label_w=500, row_h=118,
+    it = F("xom.in_time")
+    return dict(cols=["Outside price", "Parts in hand", "Shop hours", "First coupons"], label_w=500, row_h=112,
                 highlight_row=1, rows=[
         dict(label="Machined at BYU", cells=[usd(num(a["price_total"])) + " (stock)", date_s(D(a["in_hand_date"])),
                                              f"{me:.0f} h", date_s(D(a["first_coupons_two_people"]))]),
@@ -222,23 +244,27 @@ def routes_table():
         dict(label="Cheapest: SCS + JLCCNC", cells=[usd(num(d["price_total"])), date_s(D(d["in_hand_date"])),
                                                     "not computed",
                                                     "about " + date_s(D(d["first_coupons_two_people"]))]),
-        dict(label=f"Xometry, {F('xom.pieces')} pieces", cells=[usd_range(F("xom.least"), F("xom.fastest")),
-                                                                "Dec 17–Jan 7", "not computed", "not computed"]),
-    ], foot="Order on Mon Dec 14, two people in the shop, expected hours. Flat and rush prices include the "
-            "three-bar bed's set. Xometry: every machined and sheet piece, all stages.")
+        dict(label=f"Xometry, {F('xom.pieces')} pieces", cells=[
+            usd_range(F("xom.least"), F("xom.fastest")),
+            f"{date_s(D(e['in_hand_date']))}–{date_s(F('xom.in_hand_least'))}", "not computed",
+            f"{date_s(D(e['first_coupons_two_people']))}–{date_s(D(e['first_coupons_two_people_least_expensive']))}"]),
+    ], foot="Order on Mon Dec 14, two people in the shop, expected hours. Xometry: the machined pieces of every "
+            f"stage, as quoted on Dec 11. Bought only where a piece arrives by its need date: {usd(it['usd'])} "
+            f"({it['xometry']} pieces at Xometry, {it['sendcutsend']} at SendCutSend, {it['made']} made in the shop).")
 
 
 def routes_narration():
-    a, b, c, d = (R[k] for k in "abcd")
+    a, b, e = (R[k] for k in "abe")
     (_, fe, _), (_, me, _) = CF.flat_hours_fc()
-    more = num(c["price_total"]) - num(b["price_total"])
-    return (f"Machining everything at BYU costs only stock but takes {me:.0f} shop hours: first coupons on "
-            f"{say_date(D(a['first_coupons_two_people']))} with two people. The flat sets at rush speed cost about "
-            f"{say_usd(num(b['price_total']))} and give first coupons on "
-            f"{say_date(D(b['first_coupons_two_people']))}. SendCutSend's machined shapes save no days, and the "
-            "cheapest set costs about two weeks. Xometry is too late for the first stages, but buying the "
-            f"{F('xom.calls_bought')} pieces it makes for less, about {say_usd(F('xom.calls_usd'))}, halves the "
-            "later shop hours.")
+    it = F("xom.in_time")
+    h_all, h_mix = F("xom.hours")
+    assert 0.45 < h_mix / h_all < 0.55, (h_all, h_mix)        # "halves the shop hours"
+    return (f"Machining everything at BYU costs only stock, but takes {me:.0f} shop hours, and gives first "
+            f"coupons on {say_date(D(a['first_coupons_two_people']))}. The flat sets at rush speed cost about "
+            f"{say_usd(num(b['price_total']))} and give {say_date(D(b['first_coupons_two_people']))}. Xometry's "
+            f"fastest parts arrive {say_date(D(e['in_hand_date']))}, too late for the first three stages. But "
+            "buying each later piece where it arrives in time brings all the machined pieces to about "
+            f"{say_usd(it['usd'])}, against {say_usd(F('xom.in_house'))} in the shop, and halves the shop hours.")
 
 
 def cards_tiles():
@@ -258,9 +284,9 @@ def cards_narration():
     t3 = M["FT-1T3"]
     return (f"The purchasing card allows {say_usd(F('card.purchase'))} a purchase and "
             f"{say_usd(F('card.month'))} a month. The flat sets and either used laser each fit one purchase. "
-            f"FT-1's card orders reach {say_usd(num(t3['card_orders_high']))}, or "
+            f"FT-1's card orders reach {say_usd(num(t3['card_orders_high']))}: "
             f"{num(t3['cards_needed_at_10k_a_month']):.0f} cards in one month. The stages, the vacuum cube, or a "
-            "laser over the limit need a purchase order, which adds two to three weeks.")
+            "laser over the limit need a purchase order: two to three weeks more.")
 
 
 # ------------------------------------------------------------------------------------------------ schedule
@@ -327,10 +353,9 @@ def gantt_narration():
     return ["This is the schedule for an order on Monday, December 14, with flat parts and two people. The parts "
             "and the used optics arrive in the first week.",
             "The critical path, in blue, runs from the laser registration through the scanner checks and full "
-            f"power into the beam dump, to FT-0's first tracks on {say_date(ft0)} and FT-1's first coupons on "
-            f"{say_date(fc)}.",
-            "The thin lines show the late end. The registration, the powder review and the new circuit have no "
-            f"published turnaround: at three weeks each, first coupons move to {say_date(late)}."]
+            f"power, to FT-0's first tracks on {say_date(ft0)} and FT-1's first coupons on {say_date(fc)}.",
+            "The thin lines show the late end: if the registration, the powder review and the new circuit take "
+            f"three weeks each, first coupons move to {say_date(late)}."]
 
 
 def fc_title():
@@ -363,7 +388,7 @@ def fc_narration():
     m1h = D(runs[("high", 1)]["machined"][0])
     return (f"Flat parts with two people give {say_date(F('fc.flat2'))}, and with one person "
             f"{say_date(F('fc.flat1'))}. Machined, two people reach {say_date(F('fc.mach2'))}, and one person "
-            f"{say_date(F('fc.mach1'))}, or {say_date(m1h)} if the hours run high.")
+            f"{say_date(F('fc.mach1'))}.")
 
 
 # ------------------------------------------------------------------------------------------------ risks
@@ -373,15 +398,27 @@ def risk_table():
                                             "phone the seller on Monday"]),
         dict(label="Approvals (LSO, EHS)", cells=["first coupons: up to 4 weeks", "file both requests on day 0"]),
         dict(label="The 208/240 V circuit", cells=["full power: up to 3 weeks", "ask if circuit 1PA-3,5 is free"]),
-        dict(label="A quoted laser", cells=["price, duty and lead time unknown", "ask three makers for quotes"]),
+        dict(label="A quoted laser", cells=["price, duty and lead time unknown", "ask the makers for quotes"]),
     ])
 
 
 def risk_narration():
-    return ("Four risks can move the date, and each has an early check. The planned laser is one used unit whose "
-            "two listings disagree: a phone call settles it. The laser registration and the powder review have no "
-            "published turnaround, so both go in on day zero. The circuit may already exist: ask Facilities. And "
-            "the lasers sold by quote have no price or lead time yet.")
+    return ("Four more risks can move the date. The planned laser is one used unit whose two listings disagree: "
+            "a phone call settles it. The registration and the powder review have no published turnaround, so "
+            "both go in on day zero. The circuit may already exist. And the quoted lasers have no price or lead "
+            "time yet.")
+
+
+def open_slide():
+    """What the simulations leave open (the risk chapter's first slide), or nothing before the final run is in."""
+    try:
+        import figs_sims
+    except ImportError:
+        return None
+    return dict(id="risks-open", chapter="risk",
+                title="The simulations leave four things open: the frame, the Ø40 hopper, the three-bar bed's gas "
+                      "and the cube's window",
+                kind="table", spec=figs_sims.open_table(), narration=figs_sims.open_narration())
 
 
 # ------------------------------------------------------------------------------------------------ decide
@@ -399,7 +436,7 @@ def decide_slides():
             dict(label=f"{c['id']}   {c['name']}",
                  cells=[{"A": "FT-1", "F": "FT-1V, vacuum cube"}.get(c["id"], "FT-1"), c["laser_s"],
                         {"a": "machined at BYU", "b": "flat, cut at rush"}[c["route"]]]) for c in cs]),
-        "Six configurations cover the real choices. A is the plan as written: FT-1, the used 400 watt laser, and "
+        "Six configurations cover the real choices. A is the plan as written: FT-1, the used 400 watt laser, "
         "every piece machined at BYU. B is the same with flat parts cut at rush speed. C, D and E change B's "
         "laser: the 200 watt backup, a 300 watt laser on 120 volts, or a new 500 watt laser. F moves the bed "
         "into the vacuum cube.")
@@ -422,10 +459,10 @@ def decide_slides():
                                           tick_labels=["$0", "$20,000", "$40,000", "$60,000"],
                                           note="Colored bar: the low estimate, by kind. Gray: up to the high "
                                                "estimate. E's laser is sold by quote.")),
-        "Cost first. Each bar splits the low estimate into bought parts, made parts and shop time, and the gray "
-        f"runs to the high estimate. A to D all come to about {say_k(*b['total'])}: the laser swaps nearly "
-        "cancel, and the flat parts cost about what they save in shop time. E adds its laser's unknown price, "
-        f"and the vacuum cube costs {say_k(*by['F']['total'])}.")
+        "Cost first. The colors split the low estimate into bought parts, made parts and shop time, and the "
+        f"gray runs to the high estimate. A to D all come to about {say_k(*b['total'])}: the laser swaps nearly "
+        "cancel. E adds its laser's unknown price, and the vacuum cube adds "
+        f"{say_usd(by['F']['total'][0] - b['total'][0])} or more.")
 
     # first coupons
     rows = []
@@ -443,59 +480,66 @@ def decide_slides():
                                              "until it is quoted.")),
         f"For first coupons, B and C come first, on {say_date(b['fc'][0])} at the earliest. A waits for the "
         "shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is "
-        f"quoted. The vacuum cube comes about a month later, on {say_date(by['F']['fc'][0])} at the earliest.")
+        "quoted. The vacuum cube comes about a month later.")
 
     S.extend(performance_slides(cs))
 
-    add("recommend", "Recommendation: B, with C's 200 W laser as the fallback", "tiles",
+    add("recommend", "Recommendation: B, or C if the two-pole circuit is not free; ask for a quote on D's laser",
+        "tiles",
         dict(tiles=[
-            dict(label="Machine", value="FT-0, then FT-1", note="Ø40 bed first, then the three-bar bed"),
+            dict(label="Machine", value="FT-0, then FT-1",
+                 note="Ø40 bed first, with the hopper fix; the three-bar bed after its gas check"),
             dict(label="Laser", value="used 400 W", highlight=True,
-                 note="phone the seller on Monday; if it is gone or the circuit is late, the 200 W backup on 120 V"),
-            dict(label="Made parts", value="flat, cut at rush", note="OSH Cut Priority Rush; two people in the shop"),
+                 note="if its seller has it and circuit 1PA-3,5 is free; otherwise the 200 W on 120 V"),
+            dict(label="Made parts", value="flat, cut at rush",
+                 note="OSH Cut Priority Rush; two people in the shop; later pieces from Xometry"),
         ], foot=f"About {usd_range(*b['total'])}; first coupons {date_s(b['fc'][0])} at the earliest, "
-                f"{date_s(b['fc'][1])} if approvals take three weeks."),
-        "The recommendation is B. Build FT-0 and grow it into FT-1. Buy the planned 400 watt laser if the seller "
-        "confirms it, have the flat parts cut at rush speed, and put two people in the shop for two weeks. "
-        f"That costs about {say_k(*b['total'])}, with first coupons on {say_date(b['fc'][0])} at the earliest. "
-        "If the laser is gone, or the circuit will be late, switch to C: the 200 watt backup on 120 volts.")
+                f"{date_s(b['fc'][1])} if approvals take three weeks. Ask IPG to quote the air-cooled 300 W: "
+                "the laser to keep."),
+        ["The recommendation is B. Build FT-0 and grow it into FT-1. Have the flat parts cut at rush speed, and "
+         "put two people in the shop for two weeks. Buy the used 400 watt laser if its seller confirms it and the "
+         "two-pole circuit is free. If not, switch to C, the 200 watt laser on 120 volts: with the dwell, it "
+         "builds just as fast.",
+         f"Either way: about {say_k(*b['total'])}, and first coupons on {say_date(b['fc'][0])} at the earliest. "
+         "And ask IPG to quote the air-cooled 300 watt laser: the simulations make it the laser to keep."])
 
     add("otherwise", "A different choice wins if one of these is true", "table",
         dict(cols=["Then choose"], label_w=1120, row_h=124, px=35, rows=[
-            dict(label="No 208/240 V circuit by early January", cells=["C: 200 W on 120 V"]),
-            dict(label="No chiller and no electrical work wanted", cells=["D: 300 W, air-cooled"]),
+            dict(label="Circuit 1PA-3,5 is not free, or the 400 W unit is gone", cells=["C: 200 W on 120 V"]),
+            dict(label="First coupons can wait 10 to 12 weeks for a new laser", cells=["D: 300 W, air-cooled"]),
             dict(label="A new laser with a warranty matters most", cells=["E: quote the 500 W"]),
             dict(label="Oxygen must stay under 100 ppm", cells=["F: the vacuum cube"]),
             dict(label="The shop has two people and no outside budget", cells=["A: machine it all"]),
         ]),
-        "A different choice wins in five cases. No 208 or 240 volt circuit by early January: choose C. No "
-        "chiller and no electrical work: choose D, and wait for its laser. A new laser with a warranty: choose E. "
-        "Oxygen under 100 parts per million from the first build: choose F. And with two people free and no "
-        "outside orders, A works, about a week slower.")
+        "A different choice wins in five cases. The circuit is not free, or the 400 watt unit is gone: choose C. "
+        "First coupons can wait ten to twelve weeks for a new laser, with no chiller and no electrical work: "
+        "choose D. A new laser with a warranty: E. Oxygen under 100 parts per million from the first build: F. "
+        "And with two people free and no outside orders, A works, about a week slower.")
 
     add("monday", "What to do on Monday, December 14", "table",
-        dict(cols=["Why"], label_w=1000, row_h=124, px=35, rows=[
-            dict(label="1  Phone the laser's seller", cells=["one unit, 30-day guarantee"]),
-            dict(label="2  File the LSO and EHS requests", cells=["they are the critical path"]),
-            dict(label="3  Ask Facilities about circuit 1PA-3,5", cells=["decides B or C"]),
+        dict(cols=["Why"], label_w=1000, row_h=112, px=35, rows=[
+            dict(label="1  Phone the 400 W laser's seller", cells=["one unit, 30-day guarantee"]),
+            dict(label="2  Ask Facilities about circuit 1PA-3,5", cells=["decides B or C"]),
+            dict(label="3  File the LSO and EHS requests", cells=["they are the critical path"]),
             dict(label="4  Order the flat sets at Priority Rush", cells=["in hand in 3 days"]),
-            dict(label="5  Ask for quotes: 300 W and PRC 500 W", cells=["the upgrade path"]),
+            dict(label="5  Ask IPG to quote the YLR-300-AC", cells=["the laser to keep"]),
+            dict(label="6  Draw two more diagonals and the hopper's shutter", cells=["the simulations' fixes"]),
         ]),
-        "So on Monday: phone the laser's seller. File the laser registration and the powder review. Ask Facilities "
-        "whether the heat exchanger's circuit is free. Order the flat sets at rush speed. And ask for quotes on "
-        "the 300 watt laser and the new 500 watt lasers, as the upgrade path.")
+        "So on Monday: phone the laser's seller, and ask Facilities whether the heat exchanger's circuit is free. "
+        "Those two answers choose between B and C. File the laser registration and the powder review. Order the "
+        "flat sets at rush speed. Ask IPG to quote the 300 watt laser. And add the two diagonals and the "
+        "hopper's shutter to the drawings.")
 
     add("end", "", "hero",
         dict(kicker="Desktop LPBF fast track · PR 294", big="Sources, estimates and the data are in the description",
              small=estimates_line()),
-        "The numbers shown as estimates, the sources and the data files are listed in the description. "
-        "Thank you for watching.")
+        "The sources, the data, and what is still an estimate are in the description. Thank you for watching.")
     return S
 
 
 def estimates_line():
-    return ("Still estimates: the chiller's price, the approvals' turnaround, the quoted lasers' price and lead time, "
-            "and D's shipping time.")
+    return ("Still estimates: every 316L number, the share of the beam the plate absorbs, the chiller's price, the "
+            "approvals' turnaround, the quoted lasers' price and lead time, and D's shipping time.")
 
 
 def performance_slides(cs):

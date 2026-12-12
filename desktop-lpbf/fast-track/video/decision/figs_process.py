@@ -1,9 +1,9 @@
-"""Process-window, build-rate and build-time slides, from the simulation run's partial results (PR 294).
+"""Process-window, build-rate and performance slides, from the final simulation run (PR 294, PR 377).
 
-Source: desktop-lpbf/fast-track/analysis/out/configurations/process/process_by_laser.csv (commit bd13fb26,
-`SIMS PARTIAL READY`): the Eagar-Tsai model in process/meltpool.py with King's keyhole criterion and Tang's
-lack-of-fusion criterion, at the lens's spot for each laser, 30 µm layers, a 200 °C plate and the scan head's
-1.25 m/s. AlSi10Mg is calibrated on 15 published tracks (status: simulated); 316L is an estimate.
+Source: desktop-lpbf/fast-track/analysis/out/configurations/process/process_by_laser.csv (commit f27181c4): the
+Eagar-Tsai model in process/meltpool.py with King's keyhole criterion and Tang's lack-of-fusion criterion, at the
+lens's spot for each laser, 30 µm layers, a 200 °C plate and the scan head's 1.25 m/s. AlSi10Mg is calibrated on 15
+published tracks (status: simulated); 316L is an estimate throughout, as the run's README says.
 """
 from __future__ import annotations
 
@@ -81,11 +81,11 @@ def slides():
             xlabel="Laser power at the bed (W), at the scan head's 1.25 m/s",
             note="Melt-pool model, 30 µm layers, 200 °C plate. AlSi10Mg: simulated. 316L: estimate.")),
         narration=[
-            f"The simulation run placed each laser on the process window. At this spot, and at the scan head's "
-            f"top speed, the aluminum alloy melts fully from about {lo:.0f} watts, and above about {hi:.0f} watts "
-            "the margin against keyholing is used up.",
-            "So 300, 400 and 500 watt lasers all run at the same point. The 200 watt laser is inside the aluminum "
-            "window, but below it for 316 L, where it must scan more slowly."]))
+            f"The simulations placed each laser on the process window. At this spot and the scan head's top "
+            f"speed, the aluminum alloy melts fully from about {lo:.0f} watts, and above {hi:.0f} the keyhole "
+            "margin is used up.",
+            "So 300, 400 and 500 watt lasers all run at the same point. The 200 watt laser fits the aluminum "
+            "window, but falls below the one for 316 L."]))
     S.append(dict(
         id="buildrate", chapter="laser",
         title=f"A 200 W laser builds {drop_al:.0f} % slower in AlSi10Mg and {drop_ss:.0f} % slower in 316L; "
@@ -99,36 +99,57 @@ def slides():
             ylabel="Build rate while scanning (cm³/h)", fmt="{:.1f}", ylim=(0, 24),
             note="76 µm spot except the last group. AlSi10Mg: simulated. 316L: estimate.")),
         narration=
-            f"The 200 watt laser builds about {a200:.0f} cubic centimeters an hour in the aluminum alloy, against "
-            f"about {a400:.0f} for the others: {drop_al:.0f} percent less, and {drop_ss:.0f} percent less in 316 L. "
-            f"More power pays off only with a larger spot: a 500 watt laser at about 100 microns reaches "
-            f"{big_al:.0f}, but that needs new optics."))
+            f"While scanning, the 200 watt laser builds about {a200:.0f} cubic centimeters an hour in the aluminum "
+            f"alloy, against {a400:.0f} for the others: {drop_al:.0f} percent less, and {drop_ss:.0f} percent less "
+            "in 316 L, an estimate. More power pays off only with a larger spot."))
     return S
 
 
 def config_slides(cs):
-    """The side-by-side performance table for the six configurations."""
+    """The side-by-side performance table for the six configurations: the scan rate, the three-bar build time with
+    the dwell that holds the plate within 10 K, the circuits and the chiller (the run's thermal and power tables),
+    and the oxygen level."""
+    SC = FA.SC
+
+    def hours(lid):
+        return num(SC[lid]["thermal_t3_build_time_plus10K_h"])
+
+    def power(lid, chiller):
+        n = int(num(SC[lid]["power_circuits_total"]))
+        return f"{n}, {chiller}"
+
+    PRC = ("L1p1", "L1p8", "L1p2")
     rows = []
     for c in cs:
         lid = c["laser"]
         if c["id"] == "E":
-            spots = [num(T[(k, AL)]["spot_um"]) for k in ("L1p1", "L1p8", "L1p2")]
-            ra = [rate(k, AL) for k in ("L1p1", "L1p8", "L1p2")]
-            rs = [rate(k, SS) for k in ("L1p1", "L1p8", "L1p2")]
-            cell_p = f"500 W, {min(spots):.0f}–{max(spots):.0f} µm"
+            ra, rs = [rate(k, AL) for k in PRC], [rate(k, SS) for k in PRC]
+            hs = [hours(k) for k in PRC]
             cell_rate = f"{min(ra):.0f}–{max(ra):.0f} / {min(rs):.0f}–{max(rs):.0f}"
+            cell_h = f"{min(hs):.1f}–{max(hs):.1f} h" if round(min(hs), 1) != round(max(hs), 1) else f"{hs[0]:.1f} h"
+            cell_p = (power("L1p1", "chiller"), "warn")
         else:
-            cell_p = f"{c['power']} W, {c['spot']:.0f} µm"
             cell_rate = f"{rate(lid, AL):.0f} / {rate(lid, SS):.0f}"
+            cell_h = f"{hours(lid):.1f} h"
+            if c["cooling"] == "air":
+                cell_p = (power(lid, "no chiller"), "good")
+            else:
+                cell_p = (power(lid, "chiller"), "warn")
+        if c["id"] == "F":
+            cell_h = "cubes only"
+            cell_p = (f"{int(num(SC['L1']['power_circuits_total'])) + 1}, chiller", "warn")
         o2 = (c["o2"], "good") if "under" in c["o2"] else c["o2"]
-        rows.append(dict(label=f"{c['id']}   {c['name']}", cells=[cell_p, cell_rate, c["bed"], o2]))
+        rows.append(dict(label=f"{c['id']}   {c['name']}", cells=[cell_rate, cell_h, cell_p, o2]))
+    h_all = [hours(c["laser"]) for c in cs if c["id"] != "F"]
     return [dict(
         id="config-perf", chapter="decide",
-        title="Performance differs in three places: the 200 W laser's rate, the bed, and the cube's oxygen level",
+        title=f"With the dwell, every laser builds three bars in about {max(h_all):.1f} h; the configurations differ "
+              "in circuits, cooling and oxygen",
         kind="table",
-        spec=dict(cols=["Power, spot", "cm³/h, Al / 316L", "One build makes", "Oxygen"], label_w=380,
+        spec=dict(cols=["cm³/h, Al / 316L", "Three bars", "Circuits, cooling", "Oxygen"], label_w=400,
                   row_h=106, highlight_row=1, px=35, rows=rows,
-                  foot="Build rate while scanning: AlSi10Mg simulated, 316L an estimate."),
-        narration="Performance differs in only three places. The 200 watt laser in C builds a fifth to a third "
-                  "slower. Every configuration makes five small cubes a build, and all but the vacuum cube then "
-                  "move to three tensile bars. And only the vacuum cube brings oxygen under 100 parts per million.")]
+                  foot="Scan rate: AlSi10Mg simulated, 316L an estimate. Three bars: AlSi10Mg, with the dwell that "
+                       "holds the plate within 10 K. F adds a circuit for its vacuum pump."),
+        narration="Performance barely separates them. With the dwell, every laser builds three bars in about "
+                  "five and a half hours. D needs only two ordinary circuits and no chiller. Only the vacuum cube "
+                  "brings oxygen under 100 parts per million, on four circuits and with the small bed only.")]

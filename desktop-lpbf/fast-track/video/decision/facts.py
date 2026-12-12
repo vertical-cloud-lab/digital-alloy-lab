@@ -3,7 +3,8 @@
 story.py reads numbers only from here, so a new CSV changes the slides, the charts and the narration together.
 Each fact is (value, status, source). Status is one of:
 
-    simulated   from the simulation run's analysis/out/configurations/
+    simulated   from the simulation run's analysis/out/configurations/ (its own statuses are kept: simulated,
+                hand calculation, from repo, estimate)
     quoted      a vendor's quote or cart read on 2026-12-11
     listed      a listing or a data sheet read on 2026-12-11
     computed    from the repo's schedules, hours and cost scripts
@@ -277,6 +278,18 @@ def _from_data():
         p("xom.calls_usd", it["xometry_usd"], "quoted", X + "in_time.xometry_usd")
         p("xom.hours", (it["all_in_house_h_expected"], it["in_house_h_expected"]), "computed",
           X + "in_time: all_in_house_h_expected, in_house_h_expected")
+        p("xom.not_priced", t["not_priced"]["pieces"], "quoted", X + "not_priced.pieces (the two Macor standoffs)")
+        p("xom.in_time", dict(usd=it["cheapest_mix_usd"], xometry=it["bought_xometry"],
+                              sendcutsend=it["bought_sendcutsend"], made=it["made"]), "computed",
+          X + "in_time: the cheapest option that arrives by each piece's need date")
+    e = R.get("e")
+    if e:
+        import re
+        m = re.search(r"(\d{4}-\d{2}-\d{2}) at the least expensive", e.get("in_hand_note", ""))
+        if m:
+            p("xom.in_hand_least", D(m.group(1)), "quoted",
+              "video/decision/data/made_parts.csv route e: in_hand_note (Xometry's arrival at its least expensive "
+              "option, as quoted on Dec 11)")
 
 
 def _from_sims():

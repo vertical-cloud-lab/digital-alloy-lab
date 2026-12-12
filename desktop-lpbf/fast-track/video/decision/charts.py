@@ -82,16 +82,18 @@ def _t(s):
 
 
 def range_bars(rows, xlabel="", xlim=None, fmt="${:,.0f}", ticks=None, tick_labels=None, marks=(), left=0.30,
-               note=None, value_labels=True, label_gap=None):
+               note=None, value_labels=True, label_gap=None, bands=(), bottom=None, top=0.93, pitch=150):
     """Horizontal low-high ranges, one row each.
 
     rows: dicts with label, low, high, and optionally emph (accent hue), sub (a second, gray line under the label),
     text (the label at the bar's end, instead of the formatted low-high).
     marks: (x, text) vertical reference lines (a limit, a target date).
+    bands: (x0, x1, text) washed ranges behind the bars (a band the values are read against), named above the axes.
     """
     n = len(rows)
     fig = _fig()
-    ax = _rows_axes(fig, n, left=left, bottom=0.22 if (note and xlabel) else 0.16)
+    ax = _rows_axes(fig, n, left=left, top=top, pitch=pitch,
+                    bottom=bottom if bottom is not None else (0.22 if (note and xlabel) else 0.16))
     lo = min(r["low"] for r in rows)
     hi = max(r["high"] for r in rows)
     if xlim is None:
@@ -119,27 +121,35 @@ def range_bars(rows, xlabel="", xlim=None, fmt="${:,.0f}", ticks=None, tick_labe
     for x, text in marks:
         ax.axvline(x, color=T.INK, lw=2, zorder=3)
         ax.text(x, -0.62, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK, fontweight="semibold")
+    for x0, x1, text, *color in bands:
+        ax.axvspan(x0, x1, color=color[0] if color else T.GRID, zorder=0, lw=0)
+        ax.text((x0 + x1) / 2, -0.62, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK,
+                fontweight="semibold")
     ax.set_xlabel(_t(xlabel), labelpad=14)
     if note:
-        fig.text(LEFT, 0.035, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
+        fig.text(LEFT, 0.035, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom", linespacing=1.35)
     return _png(fig)
 
 
-def bars(rows, xlabel="", fmt="{:,.0f}", xlim=None, marks=(), left=0.30, note=None, unit=""):
-    """Horizontal bars from zero, one hue; the emphasized row in the accent, the rest gray; the value at the tip."""
+def bars(rows, xlabel="", fmt="{:,.0f}", xlim=None, marks=(), left=0.30, note=None, unit="", bottom=None, top=0.93,
+         pitch=150, label_px=None, label_min_x=None):
+    """Horizontal bars from zero, one hue; the emphasized row in the accent, the rest gray; the value at the tip
+    (or right of `label_min_x`, so that no value is written across a reference line the bars are read against)."""
     n = len(rows)
     fig = _fig()
-    ax = _rows_axes(fig, n, left=left, bottom=0.22 if (note and xlabel) else 0.16)
+    ax = _rows_axes(fig, n, left=left, top=top, pitch=pitch,
+                    bottom=bottom if bottom is not None else (0.22 if (note and xlabel) else 0.16))
     hi = max(r["value"] for r in rows)
     ax.set_xlim(*(xlim or (0, hi * 1.28)))
     gap = (ax.get_xlim()[1]) * 0.012
     for i, r in enumerate(rows):
         color = T.ACCENT if r.get("emph") else T.MUTED
         _bar0(ax, i, r["value"], color, px=30)
-        ax.text(r["value"] + gap, i, _t(r.get("text") or (fmt.format(r["value"]) + unit)), va="center", ha="left",
+        ax.text(max(r["value"], label_min_x or 0) + gap, i, _t(r.get("text") or (fmt.format(r["value"]) + unit)),
+                va="center", ha="left",
                 fontsize=FS, color=T.INK, fontweight="semibold" if r.get("emph") else "regular")
     ax.set_yticks(range(n))
-    ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=FS_BIG, color=T.INK)
+    ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=T.pt(label_px) if label_px else FS_BIG, color=T.INK)
     for i, r in enumerate(rows):
         if r.get("emph"):
             ax.get_yticklabels()[i].set_fontweight("semibold")
@@ -148,7 +158,7 @@ def bars(rows, xlabel="", fmt="{:,.0f}", xlim=None, marks=(), left=0.30, note=No
         ax.text(x, -0.62, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK, fontweight="semibold")
     ax.set_xlabel(_t(xlabel), labelpad=14)
     if note:
-        fig.text(LEFT, 0.035, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
+        fig.text(LEFT, 0.035, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom", linespacing=1.35)
     return _png(fig)
 
 
@@ -340,13 +350,14 @@ def power_ladder(rows, marks=(), xlim=(0, 560), xlabel="", note=None, left=0.17)
     return _png(fig)
 
 
-def grouped_bars(groups, series, values, ylabel="", fmt="{:,.0f}", colors=None, ylim=None, note=None, marks=()):
+def grouped_bars(groups, series, values, ylabel="", fmt="{:,.0f}", colors=None, ylim=None, note=None, marks=(),
+                 bottom=0.16):
     """Columns for a few groups x two or three series (categorical slots in fixed order, a legend, a value on each cap
     only when there are at most 8 columns)."""
     import numpy as np
     colors = colors or [T.BLUE, T.ORANGE, T.AQUA, T.YELLOW]
     fig = _fig()
-    ax = fig.add_axes([0.10, 0.16, 0.86, 0.70])
+    ax = fig.add_axes([0.10, bottom, 0.86, 0.86 - bottom])
     ng, ns = len(groups), len(series)
     w = 0.8 / ns
     x = np.arange(ng)
@@ -370,7 +381,7 @@ def grouped_bars(groups, series, values, ylabel="", fmt="{:,.0f}", colors=None, 
     fig.legend(loc="upper left", bbox_to_anchor=(0.095, 1.0), ncol=ns, fontsize=FS, handlelength=1.0,
                columnspacing=1.8)
     if note:
-        fig.text(0.10, 0.02, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
+        fig.text(0.10, 0.02, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom", linespacing=1.35)
     return _png(fig)
 
 
