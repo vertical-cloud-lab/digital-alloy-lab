@@ -4,7 +4,7 @@ The bed, the piston drive, the recoater and the powder delivery of a desktop LPB
 part either bought or made by an outside shop. Each option has its price, lead time, BYU hours and function metrics.
 The function metrics come from new spreading and hopper DEM, CalculiX FEA and FE-calibrated thermal scaling.
 
-**Status: HOPPER_STATUS**
+**Status (2026-12-12, 09:55 UTC):** the options, live reads, spreading and hopper DEM, FEA and thermal are done. Spreading checks with a strip twice as wide and a stiffer contact are running and will be added to item 4.
 
 All rows are in [`options.csv`](options.csv) (`area = bed_recoater`, the shared format), with one row per component
 option, the combinations on the front, the per-plate picks and the repo's own designs as references. Every

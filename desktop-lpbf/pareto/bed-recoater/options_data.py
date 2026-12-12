@@ -147,7 +147,7 @@ def components(R, xq, osh, PLATES):
         return (int(x["lead_days_low"]), int(x["lead_days_exp"]), int(x["lead_days_high"]))
 
     # ---------------------------------------------------------------- beds: plate, substrates, well, rod, gland ---
-    seal_rope = taxed(1.0, 1, (60.0, 140.0))       # O-rings, fibreglass rope, Macor rod: parts.csv H4/H4b (estimate)
+    seal_rope = taxed(1.0, 1, (60.0, 140.0))       # O-rings, fiberglass rope, Macor rod: parts.csv H4/H4b (estimate)
     for pid, p in PLATES.items():
         scale = _scale(pid)
         for route in ("least", "mid", "fast", "clamp"):

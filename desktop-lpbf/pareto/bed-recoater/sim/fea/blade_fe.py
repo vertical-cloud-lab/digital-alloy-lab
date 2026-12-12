@@ -70,7 +70,7 @@ def build(bed, h_sheet=1.0, h_solid=3.0):
     frag, fmap = occ.fragment(allv[:1], allv[1:])
     occ.synchronize()
     vols = [v[1] for v in occ.getEntities(3)]
-    # classify volumes by centre of mass: sheet (ss) vs aluminium
+    # classify volumes by center of mass: sheet (ss) vs aluminum
     ss, al = [], []
     for v in vols:
         x, y, z = occ.getCenterOfMass(3, v)
@@ -116,7 +116,7 @@ def write_inp(path, tags, xyz, els, b, load_dir):
     used = np.unique(np.concatenate([e.ravel() for e in els.values()]))
     idx = {int(t): i for i, t in enumerate(tags)}
     P = np.array([xyz[idx[int(t)]] for t in used])
-    # blade line: clamp bottom edge, x within 0.6 of -hl/2-2 (the cord's centre), z = 3
+    # blade line: clamp bottom edge, x within 0.6 of -hl/2-2 (the cord's center), z = 3
     sel = used[(np.abs(P[:, 2] - 3.0) < 1e-6) & (P[:, 0] < -hl / 2 - 0.5) & (P[:, 0] > -hl / 2 - 3.5)]
     fix = used[np.abs(P[:, 2] - b["z_car"]) < 1e-6]
     L = ["*HEADING", "recoater carrier", "*NODE"]
