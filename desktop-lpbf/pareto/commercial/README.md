@@ -109,7 +109,7 @@ constants are given as published.
      paper. Seller question 9 asks for them.
 4. **The safety gate passes only the Xact Metal XM200G on what its maker publishes.** It is
    [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py)
-   1.14 (commit `0bae5d8`), run through its `bought_machine()` template.
+   1.15 (commit `c261bff`), run through its `bought_machine()` template.
    - **XM200G:** its sheet says "Class 1 laser product". It costs about $134,500 ($114,500–170,000) and takes
      19.4 weeks, because it ships in 11–12 weeks.
    - **Every other machine fails three rules until its seller documents three things** (kits and crowdfunded
@@ -306,14 +306,15 @@ EOS M 100 ($147,500) cost more.
 ## How the safety gate is applied
 
 `commercial.py` loads the safety run's `gate.py`. It takes `../safety/gate.py` once the branches merge, and until
-then the safety branch's file at commit `0bae5d8` (gate 1.14), read with `git show`. Gates 1.8 and 1.9 each
+then the safety branch's file at commit `c261bff` (gate 1.15), read with `git show`. Gates 1.8 and 1.9 each
 tightened a rule that the Mastrex's hardwired 35 A circuit has to meet: 1.8's ELE-01 asks each circuit for its
 receptacle rating or `hardwired`, and 1.9's ELE-05 asks a hardwired machine for a lockable disconnect (a breaker
 that takes a lock counts, OSHA 1910.147(b)); 1.10's `bought_machine()` adds that disconnect itself. With both
-declared, every verdict, cost and week is the same as under 1.10 to 1.6. Gates 1.11 to 1.14 change none of them
+declared, every verdict, cost and week is the same as under 1.10 to 1.6. Gates 1.11 to 1.15 change none of them
 either. 1.12 and 1.14 credit a non-reactive powder only by a closed list of names, and every machine here is gated
-on the template's AlSi10Mg, which is reactive. 1.13 rates panels and windows with EN 12254's beam-size factor. For
-each machine it runs `gate.bought_machine()` twice:
+on the template's AlSi10Mg, which is reactive. 1.13 rates panels and windows with EN 12254's beam-size factor, and
+1.15 makes a design that restates a panel's rating restate its test beam too. For each machine it runs
+`gate.bought_machine()` twice:
 
 - **As documented.** `class1_certified` is true only where the maker's own sheet says Class 1. That was read for the
   XM200G only. A first pass here had also marked the used EOS, Concept Laser, 3D Systems, TRUMPF, SLM, Renishaw and DMG
@@ -725,7 +726,7 @@ All figures are low / expected / high:
 - **Labor:** BYU hours at $30/h.
 - **Outside the total**, as in `lean/`, because FT-1 needs them too:
   - the field evaluation: $2,500 / 6,000 / 20,000 (the safety run's SAF-FIELD-EVAL, unchanged at `893b567`,
-    `f95ce76` and `0bae5d8`);
+    `f95ce76`, `0bae5d8` and `c261bff`);
   - the exhaust run: $300 / 800 / 2,000.
 
 **Time to first print** counts weeks from a Monday Dec 14 order, with BYU's holidays not counted. The holidays are
@@ -823,14 +824,16 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 - **The FT-1 reference points** are the optimizer's own evaluations at `65c242a` (branch
   `claude/pareto-optimizer-20261212`, `front/pareto.csv.gz`, the rows with the field evaluation after assembly; its
   last run, at 12:00 UTC with gate 1.14). Its 11:32 (`a76ab84`, gate 1.13), 11:03 (`a7e5372`, gate 1.11) and 09:49
-  (`d3ec915`, gate 1.9) runs gave the same prices and weeks. Since 09:49 only the used YLR-300-AC's (L1v2's) low-case
-  weeks moved, 0.4 sooner, and FT-1T3's function score, from 0.9037 to 0.9041. Since `a7e5372` its own bar pick is
-  FT-1T3's twin with the g4b frame ($73,484 against $73,024, the same weeks, function 0.94 against 0.90); the
-  reference keeps the g3, its pick at `d3ec915`. They are not re-derived here. This folder first used the optimizer's
-  first front (`fe50820`: about $56,000 and 9.9 weeks for the knee and $67,000 and 10.5 for FT-1T3, with the gate's
-  steps added here); the later runs are dearer and sooner. Its 09:19 run (`6069ad8`) gave the same weeks and FT-1T3
-  about $250 cheaper. With the field evaluation after assembly, the optimizer's L1c laser option is 0.1 weeks sooner
-  than L1 for both designs and about $13,000 dearer; the references keep L1, the optimizer's own choice.
+  (`d3ec915`, gate 1.9) runs gave the same prices and weeks. Gate 1.15 came out at 12:07, after the optimizer's last
+  run; the safety run's re-gate of the chamber run's rows under it (`out/sibling-chamber-gate.json` at `c261bff`)
+  changed only the version text. Since 09:49 only the used YLR-300-AC's (L1v2's) low-case weeks moved, 0.4 sooner, and
+  FT-1T3's function score, from 0.9037 to 0.9041. Since `a7e5372` its own bar pick is FT-1T3's twin with the g4b frame
+  ($73,484 against $73,024, the same weeks, function 0.94 against 0.90); the reference keeps the g3, its pick at
+  `d3ec915`. They are not re-derived here. This folder first used the optimizer's first front (`fe50820`: about
+  $56,000 and 9.9 weeks for the knee and $67,000 and 10.5 for FT-1T3, with the gate's steps added here); the later
+  runs are dearer and sooner. Its 09:19 run (`6069ad8`) gave the same weeks and FT-1T3 about $250 cheaper. With the
+  field evaluation after assembly, the optimizer's L1c laser option is 0.1 weeks sooner than L1 for both designs and
+  about $13,000 dearer; the references keep L1, the optimizer's own choice.
 
 ## Files
 

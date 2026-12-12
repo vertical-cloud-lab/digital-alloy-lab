@@ -40,7 +40,7 @@ HOLIDAYS = {dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 31),
 # Lab-side safety items that the safety gate's bought_machine() template assumes the lab supplies (its baseline():
 # a room O2 monitor with a horn/strobe at the entry and a relay that closes the supply, one cylinder on a strapped
 # stand, a Class D extinguisher, OD 7 eyewear for service, Class 4 signs). Priced as the safety run's options.csv
-# (claude/pareto-safety-20261212 at f46957f, unchanged at e595a77, d415fcb, a9b124f, 89f30fa, 893b567, f95ce76 and 0bae5d8; tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
+# (claude/pareto-safety-20261212 at f46957f, unchanged at e595a77, d415fcb, a9b124f, 89f30fa, 893b567, f95ce76, 0bae5d8 and c261bff; tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
 # SAF-AR-STAND, SAF-EYEWEAR, SAF-SIGNS. Already taxed, so outside the tax line below.
 LAB_SAFETY = (988.78 + 594.74 + 215.92 + 600.89 + 467.34 + 90.79,
               1018.78 + 594.74 + 219.92 + 640.89 + 467.34 + 92.79,
@@ -115,7 +115,7 @@ ELECTRICAL = {   # cost (low, exp, high), days from the order (low, exp, high), 
 # IFC 2024 §319.3.2 field evaluation (no compact machine has a UL 2011 listing) and the building-exhaust run:
 # safety/options.csv SAF-FIELD-EVAL and SAF-EXHAUST-RUN (estimates). Both apply to FT-1 too and stay outside the
 # total, as fast-track/lean/ leaves them out; their weeks come from the gate (approval_weeks).
-FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 84))   # SAF-FIELD-EVAL at e595a77, 97445c1, d415fcb, a9b124f, 89f30fa, 893b567, f95ce76 and 0bae5d8 (widened by the
+FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 84))   # SAF-FIELD-EVAL at e595a77, 97445c1, d415fcb, a9b124f, 89f30fa, 893b567, f95ce76, 0bae5d8 and c261bff (widened by the
 # safety run's Edison query). The days are used only if the gate can't be read; the gate's own schedule has the field evaluation.
 EXHAUST_RUN = (300, 800, 2000)
 APPROVALS_DAYS = (7, 21, 42)    # lean basis only: LSO, permit and SOPs in parallel, no field evaluation (estimate)
@@ -246,7 +246,7 @@ def own_screen(r):
 
 
 SAFETY_BRANCH = "claude/pareto-safety-20261212"
-SAFETY_PIN = "0bae5d8c49e7d37ec11c0f72859dd1b698474514"   # gate 1.14 (its last gate.py change; 11:40)
+SAFETY_PIN = "c261bff3cd39ac2ed18c2c1697808de7d339b417"   # gate 1.15 (its last gate.py change; 12:07)
 
 
 def load_gate():
