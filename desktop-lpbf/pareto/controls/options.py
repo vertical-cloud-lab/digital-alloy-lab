@@ -1081,7 +1081,12 @@ def build(G, gate_src, pb, reads):
               "start/feedback loop (Pilz manual 21396-EN-23, p. 10). Not in the bundles' totals.")
 
     # ---------------- O2 and pressure ----------------
-    o2 = [("CTL-O2-TRACE-AO3000-USED", "ao3000_used", "Alpha Omega Series 3000 trace O2 analyzer, used (eBay): "
+    r2 = reads["ao3000_picclick_400"]
+    AO3000_SECOND = (f" A second used unit ({r2['part_number']}, reads.csv ao3000_picclick_400) was listed at "
+                     f"${float(r2['price_usd']):.2f} + ${float(r2['shipping_usd']):.2f} at {r2['read_utc'][11:]}: "
+                     "it powers on but wasn't tested further, has 14-day returns, and its supply voltage isn't "
+                     "stated.")
+    o2 = [("CTL-O2-TRACE-AO3000-USED", "ao3000_picclick_650", "Alpha Omega Series 3000 trace O2 analyzer, used (eBay): "
            "parts.csv G5", True, (5, 8, 14)),
           ("CTL-O2-TRACE-DELTAF-USED", "deltaf_used", "Delta F FA31110A trace O2 analyzer, used, as-is", True,
            (5, 8, 14)),
@@ -1104,7 +1109,8 @@ def build(G, gate_src, pb, reads):
                                                        "check against air and argon)",
                                      range=("ppm (trace)" if trace else "0-25 % only")),
             status="quote", source_url=r["url"], read_utc=r["read_utc"],
-            notes=f"{r['how']}; {r['stock_or_lead']}. Used units: the high cost adds a new sensor cell (estimate).")
+            notes=f"{r['how']}; {r['stock_or_lead']}. Used units: the high cost adds a new sensor cell (estimate)."
+                  + (AO3000_SECOND if oid == "CTL-O2-TRACE-AO3000-USED" else ""))
     for oid, key, desc in (("CTL-O2-ROOM-OX6", "ox6_jmac", "Macurco OX-6 fixed room O2 monitor (relays + 4-20 mA), "
                                                            "with its relay closing the argon supply valve"),
                            ("CTL-O2-ROOM-KGD6", "kgd6_o2", "Kele KGD-6-O2 0-25 % O2 transmitter (4-20 mA)")):

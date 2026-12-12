@@ -8,7 +8,7 @@ plug lockouts, the 12 AWG cord, the test record (the baseline's acceptance route
 the baseline's PL d true, item 6). The other 30 change nothing it models. Nine are marked as failing: eight fail the
 gate (four on purpose, kept so the reason is on record, and four as findings), and the LG5924 passes it on its
 maker's rating but is marked as failing for the lid (item 6). Costs and lead times are reads from Dec 9-12, most of
-them today ([`reads.csv`](reads.csv), 135 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
+them today ([`reads.csv`](reads.csv), 138 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -139,8 +139,10 @@ gives is labeled an estimate.
 
    Nobody sells a catalog UL 508A panel for a machine like this; panel shops quote per job. A standard PLC can't be
    the interlock logic ([`CTL-SAFE-PLC`](options.csv) fails LAS-07). eBay blocked every read today, even through the
-   lab Pi. The process run re-read the used RTC4's listing through PicClick's mirror at 10:34Z (still up, now $340);
-   the used O₂ analyzer's is from Dec 10-11 and unverified today. The safety run's
+   lab Pi, so both used listings in the picks were re-read on PicClick's eBay mirror through the lab Pi rig: the
+   RTC4's by the process run at 10:34Z (still up, now $340), and the O₂ analyzer's by this run at 11:24Z (still up at
+   $650, "Only 1 left"). A second used AO 3000 was listed at $400 plus shipping, but it was only checked to power on
+   and its supply voltage isn't stated ([`reads.csv`](reads.csv) `ao3000_picclick_400`). The safety run's
    `options.csv` prices some of the same parts (the G9SE and the SC10, the station, the Dold relay, the D4NS and
    INCH switches, the OX-6, the trace analyzers and a new circuit); 16 rows here say which, so they are counted once.
 6. **The bought interlock chain passes** ([`interlock-bought.txt`](out/interlock-bought.txt), from
@@ -451,8 +453,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   contactor stage goes in.
 - **Reads** ([`reads.csv`](reads.csv)): opened pages (WebFetch), the lab Pi rig (headed Chrome through a lab Pi) for
   sites that block the runner, and a price agent. The `how` column says which. Sites that blocked or needed an
-  account were stopped at once, without retrying: eBay (403, even through the rig), Digi-Key (a bot check through
-  the rig), Jameco, Zoro, CDW and TrustedParts. No quotes were requested and nothing was added to a cart.
+  account were stopped at once, without retrying: eBay (403, even through the rig, so its listings were read on
+  PicClick's eBay mirror through the rig; PicClick returns 403 to the runner itself), Digi-Key (a bot check through
+  the rig), Jameco, Zoro, CDW, TrustedParts, TRC Electronics (429) and Avnet (400). No quotes were requested and nothing was added to a cart.
 - **Hours** ([`hours.py`](hours.py)): per-subsystem counts of conductor ends, devices, cables and I/O points from
   FT-1's drawings, times rates (3.3 / 4.2 / 7.2 min per end; 6 / 12 / 18 min per device; 30 / 60 / 90 min per
   hand-made cable; 5 / 9 / 15 min per I/O point checked), plus fixed tasks and software. Each option changes some
@@ -509,8 +512,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   HRP-150s aren't laid out, and the HDR supplies' own clearance rule wasn't read.
 - **Neither borrowed circuit is confirmed.** Sheet E1.0 assigns 1PA-10 and 1PA-14 to the tensile tester and the
   particle sizer. Borrowing one works only if its instrument isn't installed yet, and only until it is.
-- **The used AO 3000's listing was not re-read today**, because eBay blocks this runner and the rig. The RTC4's
-  was, by the process run through PicClick's mirror (10:34Z), not on eBay itself.
+- **The used listings were read on PicClick's mirror, not on eBay itself**, because eBay blocks this runner and the
+  rig: the AO 3000's by this run (11:24Z), the RTC4's by the process run (10:34Z). PicClick doesn't show the AO
+  3000's shipping, so the Dec 11 figure is kept.
 - **The panel shop's cost and lead are estimates.** The rules forbid asking for a quote.
 - **Every hours figure is an estimate.** So are the 6 productive hours a day and the knock-on to first coupons.
   `schedule.py` doesn't level the crew; it gives a parts-limited date and a same-crew date.
