@@ -257,6 +257,7 @@ _CFR = "21 CFR 1040.10"
 _CFR_URL = "https://www.law.cornell.edu/cfr/text/21/1040.10"
 _IFC319 = "IFC 2024 §319 (Utah State Fire Code since 2026-07-01, HB 45 (2026)); text read from the 2025 California Fire Code §319, which reproduces it"
 _IFC319_URL = "https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing"
+_IFC5307_URL = "https://gocodebook.com/library/us/ca/ca-fire-code/chapter-53-compressed-gases/section-5307-compressed-gases-not-otherwise-regulated"
 
 RULES: tuple[Rule, ...] = (
     # ---- laser ----
@@ -309,11 +310,11 @@ RULES: tuple[Rule, ...] = (
     # ---- gas ----
     Rule("GAS-01", "gas", "Where a release can make the space O2-deficient, a fixed O2 monitor alarms at 19.5 % or higher, audibly "
          "and visibly inside and at the entry, and its relay closes the argon supply.",
-         "IFC 2024 §319.3.9 -> §5307 (ventilation or gas detection for asphyxiant gases; §5307 text not read, ICC page 403); "
-         "OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)", _IFC319_URL, "read (§319.3.9); §5307 not read"),
+         "IFC 2024 §319.3.9 -> §5307.2: ventilation per §5004.3 (not read), or a gas detection system or approved O2-depletion alarm, audible and visible in the room (§5307.2.1); "
+         "OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)", _IFC5307_URL, "read (§319.3.9; §5307 via the 2025 California Fire Code)"),
     Rule("GAS-02", "gas", "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's "
          "detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation.",
-         "OSHA 29 CFR 1910.134(b); IFC 2024 §5307 (not read); program rule from PR 266 safety.md §5 (LBNL effects table)",
+         "OSHA 29 CFR 1910.134(b); IFC 2024 §5307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md §5 (LBNL effects table)",
          "", "secondary"),
     Rule("GAS-03", "gas", "Process exhaust goes to the building exhaust or outdoors, unless the room's confirmed fresh air keeps it "
          ">= 19.5 % through a whole build.",

@@ -19,6 +19,7 @@ At 2026-12-12T07:39Z, three rows from `reads/` were re-read directly from the ru
 |---|---|---|
 | [Utah HB 45 (2026), enrolled](https://le.utah.gov/Session/2026/bills/enrolled/HB0045.pdf), and [Utah Code 15A-5-103](https://le.utah.gov/xcode/Title15A/Chapter5/C15A-5-S103_2026050620260701.html) | Utah adopts the 2024 IFC as the State Fire Code from 2026-07-01; no amendment to §319 was found | PDF text extracted locally (pdfminer); the code page read directly |
 | [IFC 2024 §319 (additive manufacturing), as carried in the 2025 California Fire Code](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | §319.2.1 item 4 (inert gas means industrial), 319.3.1 permit, 319.3.2 UL 2011 or field evaluation, 319.3.4 powder evaluation, 319.3.6 NFPA 484, 319.3.7 ancillary equipment, 319.3.8 MAQ, 319.3.9 inert gas, 319.3.12 occupancy | read; ICC's own page ([codes.iccsafe.org](https://codes.iccsafe.org/content/IFC2024P1/chapter-3-general-requirements)) returned HTTP 403. California's text matches the model code for these sections, as far as the UL summary below shows |
+| [IFC 2024 §5307 (compressed gases not otherwise regulated), as carried in the 2025 California Fire Code](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-53-compressed-gases/section-5307-compressed-gases-not-otherwise-regulated) | §5307.1 covers asphyxiant gases such as argon. §5307.2 asks for ventilation per §5004.3, run whenever the room is occupied. §5307.2.1: where that ventilation isn't provided, a gas detection system (per §916) or an approved oxygen-depletion alarm, audible and visible in the room. No O₂ set point is given | read (AI-assisted page summary checked against the quoted text) |
 | [21 CFR 1040.10](https://www.law.cornell.edu/cfr/text/21/1040.10) (LII) | (a) applicability; (f)(1) housing, (f)(2) interlocks, (f)(3) remote interlock connector, (f)(4) key, (f)(5) emission indicator, (f)(10) manual reset | read; eCFR redirected to a bot check, which was not bypassed |
 | [FDA, notices to the laser industry](https://www.fda.gov/radiation-emitting-products/laser-products-and-instruments/notices-laser-industry) | Laser Notice 50 (IEC conformance) withdrawn 2024-12-31 and replaced by Laser Notice 56 | search result summary of FDA's pages |
 | [OSHA 1910.399](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399) | "Acceptable": listed, or custom-made equipment shown safe by its maker's test data, which the employer keeps | read |
@@ -36,7 +37,8 @@ At 2026-12-12T07:39Z, three rows from `reads/` were re-read directly from the ru
 - **NFPA 484, 652, 660, 69, 77, 79, 790 and 791:** paywalled. Their content came through IFC §319, the NFPA 484
   committee record (via Edison), and university manuals.
 - **UL 508A and UL 2011:** paywalled.
-- **IFC 2024 §5307 (inert gases):** ICC's page returned HTTP 403, and §5307 isn't in the California page above.
+- **IFC 2024 §5004.3 (ventilation of hazardous-material storage and use areas):** ICC's page returned HTTP 403.
+  §5307.2 points to it.
 
 ## Institutional practice for unlisted lab equipment
 

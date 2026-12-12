@@ -37,10 +37,13 @@ that use inert gas off the nonindustrial path. We'd like your reading before we 
    you need our lot tested?
 5. **Quantities (§319.3.8).** Does 2 kg of AlSi10Mg in closed, grounded containers raise any maximum allowable
    quantity question?
-6. **Inert gas (§319.3.9, §5307).** We plan the following. Does CB 154 need anything more under §5307?
+6. **Inert gas (§319.3.9, §5307.2).** §5307.2 asks for ventilation per §5004.3, or (§5307.2.1) a gas detection system
+   or an approved oxygen-depletion alarm, audible and visible in the room. We plan the alarm route:
    - a fixed O₂ monitor with its alarm at 19.5 %, mounted low near the machine and the cylinder;
-   - a horn and strobe at the entry;
+   - a horn and strobe inside the room at the entry, visible from the door;
    - a relay that closes the argon supply on alarm.
+
+   Do you approve this under §5307.2.1? Or does CB 154's ventilation already meet §5004.3?
 7. **Fire response.** We plan a 30 lb sodium chloride Class D extinguisher within 30 ft, labeled for powdered aluminum,
    and a covered pail of dry sand. Is that acceptable?
 8. **The containment enclosure in CB 154 (~1,300 ft³).** Our plan keeps the argon cylinders outside it, because one
