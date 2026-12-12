@@ -346,6 +346,10 @@ HW.append(dict(
 # ------------------------------------------------------------------- the sweep's best geometry, built three ways
 DECK_NOTE = ("The deck between the exit and the plate sees 0.12-0.26 Pa over its first 5-10 mm in the model (from 2 mm past "
              "the exit; gas_upstream_bed_shear_max_Pa): keep the dose and loose powder off it. ")
+CH05_NOTE = ("In the chamber run's CH-05 box (about 500 x 400 x 200 mm inside) the sheet speed and shear are within 1 % of "
+             "FT-1's box on the matching meshes (study OPT_T3_CH05), and all the fume is still caught. ")
+CH07_NOTE = ("In the chamber run's CH-07 cube (FT-1V's 12 in. cube, 289.6 mm inside) FT-1's flat parts at 27 L/min read "
+             "within 0.5 % of FT-1's box in sheet speed and shear on the medium mesh (study U45_D40_CH07). ")
 OPT_DESC = ("a 128 x 5 mm slot with the deck as its floor (the exit's lower edge at the powder plane), no angle, its exit "
             "15 mm before the plate, 100 L/min (2.6 m/s at the exit); collector 133 x 10 at z 0.6-10.6, 11 mm behind the "
             "plate")
@@ -361,7 +365,7 @@ HW.append(dict(
     + P_peek(),
     lpm=100, byu_hours=3.5, byu_note="face the bases, ream, tap (about 1 h a part), fit and check (1.5 h); estimate",
     supply=("feed", 2000.0),
-    notes=DECK_NOTE + "The block top or the base plate must let the slot's floor sit flush with the powder plane (FT-1's "
+    notes=DECK_NOTE + CH05_NOTE + "The block top or the base plate must let the slot's floor sit flush with the powder plane (FT-1's "
           "slot floor is 2 mm up, on the PEEK base): a redesign of MK-27a/b, not a drop-in.",
     family="SLOT"))
 HW.append(dict(
@@ -375,7 +379,7 @@ HW.append(dict(
                  note="TWP's 'from' price is the smallest size; a 12 x 12 in. piece up to 3.5 times that")],
     lpm=100, byu_hours=2.5, byu_note="cut the cloth, stack and bond the layers (1.5 h), fit and check (1 h); estimate",
     supply=("perf", 100 * 120 / 128 * 4 / 5, 0.30),
-    notes=DECK_NOTE + "The stack's bottom layer is left out so the deck is the slot's floor.",
+    notes=DECK_NOTE + CH05_NOTE + "The stack's bottom layer is left out so the deck is the slot's floor.",
     family="SLOT"))
 HW.append(dict(
     key="OPT-DMLS", plate="BAR1", study="OPT_BAR1",
@@ -513,6 +517,9 @@ def row_from(hw: dict, studies: dict) -> dict:
     status = "simulation" if (st or hw.get("metrics_extra")) else "estimate"
     cost_status = "with estimates" if any(p["status"] == "estimate" for p in parts) else "quotes and live list prices"
     fm = fmt_metrics(hw, st, hw.get("metrics_extra"))
+    cfd = (f"study {hw['study']} on {len(st['levels'])} meshes, the GCI on the finest three (cases.py)" if st
+           else f"study {hw['study']} not yet run")
+    chamber = CH07_NOTE if hw["plate"] in ("D40", "D25") else ""
     reads = sorted({p["read"] for p in parts if p["read"]})
     return dict(
         option_id=f"GAS-{hw['plate']}-{hw['key']}", area="gas", description=hw["desc"],
@@ -525,8 +532,7 @@ def row_from(hw: dict, studies: dict) -> dict:
         function_metrics=json.dumps(fm), status=status,
         source_url=" | ".join(dict.fromkeys(p["src"] for p in parts)), read_utc="; ".join(reads),
         notes=f"costs: {cost_status}; Provo tax 7.45 % added where not shown; BYU hours: {hw.get('byu_note', '')}. "
-              f"CFD: {'three-mesh study ' + hw['study'] + ' (cases.py)' if st else 'study ' + hw['study'] + ' not yet run'}. "
-              + hw.get("notes", ""))
+              f"CFD: {cfd}. " + chamber + hw.get("notes", ""))
 
 
 def load_studies():

@@ -8,7 +8,8 @@ Every case is run on three meshes (study.py: coarse from rest, the next level ma
 spatter tracking on each, and its GCI written to out/studies/<name>.json. The cases use coarse / medium / fine
 (mesh factor 1.4 / 1.0 / 0.71). The flat fans and the cases added later in the run (the chamber checks, the single
 bar, the widened even slot and the two Ø40 variants), read against their base case mesh by mesh, use xcoarse / coarse /
-medium (1.96 / 1.4 / 1.0) to fit the run's six hours.
+medium (1.96 / 1.4 / 1.0) to fit the run's six hours. Two of those also ran the fine mesh afterwards (EXTRA), so their
+GCI uses coarse / medium / fine; and the Ø25 studies are the Ø40 cases' flows read over the Ø24.8 plate (REPOST).
 """
 from __future__ import annotations
 
@@ -112,6 +113,14 @@ def get(name):
     return CASES[name]
 
 
+# a fourth mesh after the three, started from the finest (study.extend; level, cores): U45_D40_32's peak at the rim
+# kept rising on the three lower meshes, U128_T3's xcoarse mesh did not converge (p residual 0.028), and OPT_D40 is the
+# recipe for the optimizer's Ø40 machine
+EXTRA = {"U45_D40_32": ("fine", 2), "U128_T3": ("fine", 2), "OPT_D40": ("fine", 2)}
+# the Ø25 sleeve in the Ø40 well: the Ø40 case's flow read over the Ø24.8 plate (study.repost_plate)
+REPOST = {"U45_D40": "U45_D25", "U45_D40_32": "U45_D25_32", "OPT_D40": "OPT_D25"}
+
+
 def run(names, nps=(2, 2, 2)):
     import study
     for n in names:
@@ -121,6 +130,12 @@ def run(names, nps=(2, 2, 2)):
         npl = it.get("nps") or ((1, 1, 1) if s["mode"] != "3d" else nps)
         print("==", n, levels, flush=True)
         study.run(n, s, nps=npl, iters=it["iters"], avgs=it["avgs"], levels=levels, mems=mems)
+        if n in EXTRA:
+            lev, np_ = EXTRA[n]
+            study.extend(n, s, lev, np_=np_)
+        if n in REPOST:
+            study.repost_plate(n, REPOST[n], "D25")
+            study.summarize(REPOST[n])
 
 
 if __name__ == "__main__":

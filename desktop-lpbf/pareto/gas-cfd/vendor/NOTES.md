@@ -202,3 +202,20 @@ fine-mesh faces over jets.
   15-20 SCFH (7-9 L/min) per shield (TIG Aesthetics, snippet). But they blow down onto a weld, not
   across a plate, and cost $550-900. A cheap $20 gas-lens screen stack, or the
   porous face in item 4, is the better thing to copy.
+
+## 8. Vendor CAD (checked by name only, 2026-12-12 about 10:40 UTC)
+
+Searched by part name with WebSearch only; no files were downloaded and no accounts were made. The study
+does not need vendor CAD, since each nozzle family enters the model as its exit (see the README's Limits).
+
+- **EXAIR** keeps 3D models and 2D drawings of its stock products, the Super Air Knife included, in a CAD
+  library on exair.com that needs a free registration ([EXAIR blog, "CAD" tag](https://blog.exair.com/tag/cad/)).
+  Not opened, by this run's rule against making accounts.
+- **Spraying Systems** has a CAD library, CAD File Central, that lists models for its WindJet air
+  nozzles, the AA727 included ([spray.com CAD Central](https://spray.com/resources/cad-central)). Its
+  product portal returned 403 to the fetcher earlier (above).
+- **Loc-Line:** no CAD was found on Loc-Line's own site by search. McMaster-Carr offers downloadable models
+  of some Loc-Line nozzles (for example its stream-spray nozzle, [10095K24](https://www.mcmaster.com/product/10095K24/)),
+  but none was found for the flat nozzles.
+- **The recommended parts** (the laser-cut stacks and the DMLS nozzles) have no vendor CAD: each needs a new
+  drawing, as their rows in `options.csv` say.

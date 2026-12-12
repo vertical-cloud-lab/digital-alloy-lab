@@ -72,6 +72,17 @@ def run(name: str, spec: dict, nps=(2, 2, 2), iters=(600, 500, 400), avgs=(250, 
 ALL_LEVELS = ("xcoarse", "coarse", "medium", "fine")
 
 
+def extend(name: str, spec: dict, lev: str = "fine", np_: int = 2, iters: int = 400, avg: int = 150, mem: str = "8g"):
+    """One more mesh, started from the finest one run so far, for a case whose third mesh still moved."""
+    done = [l for l in ALL_LEVELS if (batch.OUT / f"{name}_{l}.json").exists() and l != lev]
+    m = batch.run_one(f"{name}_{lev}", dict(spec, iters=iters, avg=avg), lev, np_=np_, mem=mem, spatter=True,
+                      mapfrom=batch.SCR / f"{name}_{done[-1]}")
+    if "error" in m:
+        print(name, lev, "ERROR", m["error"][:300], flush=True)
+        return None
+    return summarize(name)
+
+
 def summarize(name: str):
     ms = {}
     for lev in ALL_LEVELS:
