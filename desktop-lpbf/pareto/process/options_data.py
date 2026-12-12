@@ -383,3 +383,76 @@ CARDS = [
          notes="Listing as read on 2026-12-11 ($1,499.99 + $20.56, last item): not re-read 2026-12-12 (eBay blocked). "
                "High cost adds $500 for the converter (ESTIMATE). Only with a newer SL2-100 head."),
 ]
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Window and cover slide (part "window"): the optics' transmission to the powder. As drawn (parts.csv L8b):
+# Edmund 29-606 Ø100 x 5 NIR II window + uncoated Ø101.6 x 1.0 slides: 0.87 of the laser at the powder with the
+# mirrors (0.99) and the LINOS lens (0.96). process_pareto.py T_STACK carries each option's transmission.
+# --------------------------------------------------------------------------------------------------------------
+SRC.update({
+    "edm_29621": ("https://www.edmundoptics.com/p/100mm-dia-2mm-thick-nir-ii-4-fused-silica-window/55539/",
+                  "2026-12-12T07:25Z"),
+    "edm_29608": ("https://www.edmundoptics.com/p/100mm-dia-5mm-thick-yag-bbar-10-fused-silica-window/55528/",
+                  "2026-12-12T07:25Z"),
+    "newport_iso": ("https://www.newport.com/p/ISO-FRDY-05-1064-N", "2026-12-12T07:27Z"),
+})
+
+
+def stack_T(window_R, slide_R):
+    return round(0.99 * 0.96 * (1 - window_R) ** 2 * (1 - slide_R) ** 2, 3)
+
+
+WINDOWS = [
+    dict(option_id="LO-WIN-01", part="window",
+         description="Cover slide, NIR II coated: Edmund 29-621, Ø100 x 2.00 mm fused silica, λ/4, CA 90 mm "
+                     "(replaces the uncoated Ø101.6 x 1.0 slide; the slide holder's pocket is re-cut for Ø100 x 2)",
+         vendor="Edmund Optics", part_numbers="29-621 (x2, a spare)", qty=2,
+         cost=(1510.0, 1510.0 * (1 + TAX), 1510.0 * (1 + TAX) + 200.0),
+         lead=(PCARD_DAYS[0] + 5, PCARD_DAYS[1] + 10, PCARD_DAYS[2] + 35), byu_hours=2.0, safety_pass="yes",
+         safety_notes="Ghost a face at 300 W: 3.0 W (uncoated: 10.1 W). A sooted slide still has to be replaced.",
+         metrics=dict(slide_R_per_face=0.010, stack_T=stack_T(0.010, 0.010), stack_T_as_drawn=stack_T(0.010, 0.0337),
+                      power_at_powder_W_300=round(300 * stack_T(0.010, 0.010), 1), ghost_W_per_face_300=3.0),
+         status="quote", src="edm_29621",
+         notes="Read live through the lab rig 2026-12-12T07:25:52Z: $755.00 each at 1-5, stock 'CONTACT US' (not "
+               "shown), Rabs <= 1.0 % at 800-1550 nm, Ø100.00 +0/-0.20, 2.00 +/-0.10 mm. Lead is an ESTIMATE since stock "
+               "isn't shown. The slide is a consumable: at $755 a soot-limited life matters (the uncoated Ø101.6 "
+               "slides are $38-122). A V-coat at 1064 nm in Ø101.6 x 1 was not found in a catalogue: custom (LO-WIN-03)."),
+    dict(option_id="LO-WIN-02", part="window",
+         description="Chamber window, YAG-BBAR coated: Edmund 29-608, Ø100 x 5.00 mm fused silica, λ/10, Rabs < 0.25 % "
+                     "at 1064 nm (replaces 29-606, NIR II, the same size)",
+         vendor="Edmund Optics", part_numbers="29-608", qty=1,
+         cost=(920.0, 920.0 * (1 + TAX), 920.0 * (1 + TAX) + 100.0),
+         lead=(PCARD_DAYS[0] + 3, PCARD_DAYS[1] + 5, PCARD_DAYS[2] + 10), byu_hours=0.5, safety_pass="yes",
+         safety_notes="Ghost a face at 300 W: 0.75 W (NIR II: 3.0 W).",
+         metrics=dict(window_R_per_face=0.0025, stack_T_with_uncoated_slide=stack_T(0.0025, 0.0337),
+                      stack_T_with_29621_slide=stack_T(0.0025, 0.010)),
+         status="quote", src="edm_29608",
+         notes="Read live through the lab rig 2026-12-12T07:25:58Z: $920.00 each at 1-5, '5 In Stock'; Rabs < 0.25 % at "
+               "532 and 1064 nm, Ravg < 1.0 % at 500-1100 nm. Same Ø100 x 5 as 29-606, so the ring and flange are "
+               "unchanged. Only worth it together with a coated slide (stack 0.927); with the uncoated slide 0.883."),
+    dict(option_id="LO-WIN-03", part="window",
+         description="Cover slide, V-coated 1064 nm, Ø101.6 x 1.0 mm fused silica (custom order; the holder as drawn)",
+         vendor="custom optics (Edmund, Esco or another coater; not in a catalogue)", part_numbers="custom", qty=4,
+         cost=(600.0, 1200.0, 2400.0), lead=(21, 35, 56), byu_hours=1.0, safety_pass="yes",
+         safety_notes="Ghost a face at 300 W: 0.75 W.",
+         metrics=dict(slide_R_per_face=0.0025, stack_T=stack_T(0.010, 0.0025),
+                      power_at_powder_W_300=round(300 * stack_T(0.010, 0.0025), 1)),
+         status="estimate", src=None, source_url="", read_utc="",
+         notes="ESTIMATE: no catalogue part found (Edmund's 1064 nm V-coat windows stop at Ø76.2, and its Ø100 thin "
+               "windows are broadband). Four slides so there are spares. Lead time and price need a quote."),
+    dict(option_id="LO-ISO-01", part="isolator",
+         description="Free-space Faraday isolator after the collimator: none rated for 300 W found (Newport "
+                     "ISO-FRDY-05-1064-N, 5 mm, is rated 50 W)",
+         vendor="Newport / MKS (nearest found)", part_numbers="ISO-FRDY-05-1064-N (50 W: does not qualify)", qty=1,
+         cost=(1580.0, 1580.0 * (1 + TAX), 4000.0), lead=(5, 10, 42), byu_hours=4.0, safety_pass="no",
+         safety_notes="Rated 50 W forward: not for 300 W. A rated isolator would cut fiber-damage risk from back "
+                      "reflection, at > 5 % transmission loss (> 95 % for the 5 mm unit).",
+         metrics=dict(clear_aperture_mm=5, isolation_dB=33, transmission=">0.95", forward_power_W=50,
+                      stack_T_as_drawn_with_it=round(0.870 * 0.95, 3)),
+         status="quote", src="newport_iso",
+         notes="Read live 2026-12-12T07:27Z: $1,580, 'In Stock'; 1045-1080 nm, 33 dB, > 95 %, 50 W forward. Listed so "
+               "the optimizer sees why no isolator is in the bill: ask IPG for a collimator-mounted isolator rated "
+               "for the YLR-300-AC (Edison's precedent, Tu and Paleocrassas 2010, fitted one to a 300 W single-mode "
+               "laser's collimator)."),
+]

@@ -74,7 +74,13 @@ OPTICS = {   # lens focal length (mm), collimated beam (mm, None = the laser's),
 #   process/optics.py LINOS["T"]), Ø100 window with the NIR II coat 0.98 (<= 1.0 % a face, ft1t3-optics.md), cover
 #   slide uncoated 0.934 (3.37 % a face, ft1t3-optics.md section 4.1) or V-coated 0.995 (0.25 % a face).
 T_STACK = {"as drawn (uncoated slide)": 0.99 * 0.96 * 0.98 * (1 - 0.0337) ** 2,
+           # Edmund 29-621, Ø100 x 2 NIR II slide (Rabs <= 1.0 % at 800-1550 nm), read 2026-12-12: needs a holder change
+           "NIR II slide (Edmund 29-621)": 0.99 * 0.96 * 0.98 * (1 - 0.010) ** 2,
            "V-coated slide": 0.99 * 0.96 * 0.98 * (1 - 0.0025) ** 2,
+           # Edmund 29-608 YAG-BBAR window (Rabs < 0.25 % at 1064 nm) in place of 29-606, with the NIR II slide
+           "YAG-BBAR window + NIR II slide": 0.99 * 0.96 * (1 - 0.0025) ** 2 * (1 - 0.010) ** 2,
+           # a free-space isolator after the collimator (Newport's 5 mm units pass > 95 %; none rated 300 W was found)
+           "as drawn + isolator (0.95)": 0.99 * 0.96 * 0.98 * (1 - 0.0337) ** 2 * 0.95,
            "no loss (configurations run)": 1.0}
 T_DESIGN = T_STACK["as drawn (uncoated slide)"]
 
@@ -275,7 +281,8 @@ def main():
     grid += [("YLM-400-AC", o, t) for o in ("f254_c2p5", "f330") for t in (30.0, 40.0, 50.0)]
     grid = [(lz, o, t, None) for (lz, o, t) in grid]
     grid += [("YLR-300-AC", o, 30.0, T_STACK[k]) for o in ("f254", "f254_c2p5", "f330")
-             for k in ("V-coated slide", "no loss (configurations run)")]
+             for k in ("NIR II slide (Edmund 29-621)", "V-coated slide", "YAG-BBAR window + NIR II slide",
+                       "as drawn + isolator (0.95)", "no loss (configurations run)")]
     grid += [("YLM-400-AC", "f254", 30.0, T_STACK["no loss (configurations run)"])]
     for alloy in ALLOYS:
         for (lz, o, t, T_opt) in grid:
