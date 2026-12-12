@@ -39,7 +39,7 @@ HOLIDAYS = {dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 31),
 # Lab-side safety items that the safety gate's bought_machine() template assumes the lab supplies (its baseline():
 # a room O2 monitor with a horn/strobe at the entry and a relay that closes the supply, one cylinder on a strapped
 # stand, a Class D extinguisher, OD 7 eyewear for service, Class 4 signs). Priced as the safety run's options.csv
-# (claude/pareto-safety-20261212 at f46957f, tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
+# (claude/pareto-safety-20261212 at f46957f and unchanged at e595a77, tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
 # SAF-AR-STAND, SAF-EYEWEAR, SAF-SIGNS. Already taxed, so outside the tax line below.
 LAB_SAFETY = (988.78 + 594.74 + 215.92 + 600.89 + 467.34 + 90.79,
               1018.78 + 594.74 + 219.92 + 640.89 + 467.34 + 92.79,
@@ -108,7 +108,7 @@ ELECTRICAL = {   # cost (low, exp, high), days from the order (low, exp, high), 
 # IFC 2024 §319.3.2 field evaluation (no compact machine has a UL 2011 listing) and the building-exhaust run:
 # safety/options.csv SAF-FIELD-EVAL and SAF-EXHAUST-RUN (estimates). Both apply to FT-1 too and stay outside the
 # total, as fast-track/lean/ leaves them out; their weeks come from the gate (approval_weeks).
-FIELD_EVAL = ((2000, 4000, 8000), (14, 28, 56))
+FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 56))   # SAF-FIELD-EVAL at e595a77 (widened by the safety run's Edison query)
 EXHAUST_RUN = (300, 800, 2000)
 APPROVALS_DAYS = (7, 21, 42)    # lean basis only: LSO, permit and SOPs in parallel, no field evaluation (estimate)
 PO_DAYS = {"US-new": (3, 7, 14), "US-used": (5, 10, 21), "foreign": (10, 15, 30)}   # BYU Purchasing (estimate)
@@ -238,7 +238,7 @@ def own_screen(r):
 
 
 SAFETY_BRANCH = "claude/pareto-safety-20261212"
-SAFETY_PIN = "f46957f67ed128621a2b4c7a57eb19ba9df7d1b8"   # gate 1.3, the safety branch's head when this was run
+SAFETY_PIN = "e595a777fbf5b7990276d336b470c7b2dff60a62"   # gate 1.6, the safety branch's head when this was run
 
 
 def load_gate():
@@ -467,6 +467,9 @@ def safety_fields(r, e):
     kitlike = r["kind"] in ("kit", "crowd")
     parts = [f"Safety gate {GATE.GATE_VERSION} ({GATE_WHERE}), as documented: " +
              ("passes." if strict["pass"] else "fails " + "; ".join(why) + ".")]
+    if str(r.get("class1", "")).startswith("yes"):
+        # the optimizer's siblings.py reads this exact phrase as class1_certified=True
+        parts.append(f"Class 1 per the maker: {r['class1'][3:].strip(' ()')}.")
     if not strict["pass"]:
         parts.append("Passes if the seller documents " + ASK + ("" if not kitlike else
                      ", and a ppm-range chamber O2 sensor that stops the laser") + "." if doc["pass"] else
@@ -542,12 +545,16 @@ def option_rows():
                 "bars_upright": b["upright_net"],
                 "e8_subsize": e8,
                 "time_to_first_print_weeks": {k: round(v, 1) for k, v in zip(("low", "exp", "high"), e["first_wk"])},
-                "time_to_first_print_basis": ("safety gate: max(installed, parallel approvals) + field evaluation and "
-                                              "inspection after installation + first build; weeks, holidays not counted"),
+                "time_to_first_print_basis": ("time_to_first_print_weeks: the safety gate's basis, max(installed, "
+                                              "parallel approvals) + field evaluation and inspection after installation "
+                                              "+ first build. time_to_first_print_weeks_no_holidays: the first pass's "
+                                              "basis, approvals 1/3/6 weeks in parallel and no field evaluation, kept "
+                                              "under its first name because the optimizer's siblings.py reads it and "
+                                              "adds the gate's tracks itself. Both in weeks, holidays not counted"),
                 "time_to_first_print_days": {k: v for k, v in zip(("low", "exp", "high"), e["first"])},
                 "first_print_date": {k: date_after(v) for k, v in zip(("low", "exp", "high"), e["first"])},
-                "time_to_first_print_weeks_lean_basis": {k: round(weeks_no_holidays(v), 1) for k, v in
-                                                         zip(("low", "exp", "high"), e["first_lean"])},
+                "time_to_first_print_weeks_no_holidays": {k: round(weeks_no_holidays(v), 1) for k, v in
+                                                          zip(("low", "exp", "high"), e["first_lean"])},
                 "field_eval_usd_outside_total": dict(zip(("low", "exp", "high"), e["field_eval"])),
                 "exhaust_run_usd_outside_total": dict(zip(("low", "exp", "high"), e["exhaust"])),
                 "facility_electrical_usd_in_total": dict(zip(("low", "exp", "high"), e["electrical"])),
