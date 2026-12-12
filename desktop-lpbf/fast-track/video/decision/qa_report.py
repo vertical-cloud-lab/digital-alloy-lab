@@ -38,7 +38,11 @@ def main():
               f"{ts['strings']} strings drawn. Smallest body text {ts['smallest_body_px']} px "
               f"({ts['smallest_body_pt']} pt at 100 dpi; floor {ts['floor_body_px']} px), smallest title "
               f"{ts['smallest_title_px']} px ({ts['smallest_title_pt']} pt; floor {ts['floor_title_px']} px). "
-              "The slide code refuses any size under the floors.", ""]
+              "The slide code refuses any size under the floors.", "",
+              "A point here is 1/72 in at 100 px to the inch (matplotlib's definition, which the simulation run's "
+              "plots also use), so 24 pt is 33.3 px and 32 pt is 44.4 px on the 1920 x 1080 frame. By a slide "
+              f"program's measure (a 13.33 in wide slide, 144 px to the inch), {ts['smallest_body_px']} px is "
+              f"{ts['smallest_body_px'] / 2:.0f} pt and {ts['smallest_title_px']} px is {ts['smallest_title_px'] / 2:.0f} pt.", ""]
 
     nc = load(OUT / "narration_check.json")
     if nc:

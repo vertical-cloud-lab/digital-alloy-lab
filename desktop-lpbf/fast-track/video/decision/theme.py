@@ -22,8 +22,8 @@ BAND = 180                       # title band height; the picture area is 1920 x
 PIC_W, PIC_H = W, H - BAND
 MARGIN = 80
 PX_PER_PT = 100.0 / 72.0
-MIN_BODY_PX = 33                 # 24 pt
-MIN_TITLE_PX = 44                # 32 pt
+MIN_BODY_PX = 34                 # 24.5 pt: the first whole pixel size over 24 pt (33.3 px)
+MIN_TITLE_PX = 45                # 32.4 pt: the first over 32 pt (44.4 px)
 
 SURFACE = "#ffffff"
 INK = "#191919"

@@ -75,7 +75,7 @@ def title_band(img: Image.Image, title: str, sub: str | None = None, progress: f
     d = ImageDraw.Draw(img)
     max_w = T.W - 2 * T.MARGIN
     if sub:
-        px = fit_px(title, "semibold", max_w, (52, 48, 46, 44))
+        px = fit_px(title, "semibold", max_w, (52, 48, 46))
         d.rectangle([0, 0, T.W, T.BAND], fill=T.SURFACE)
         put(d, (T.MARGIN, 34), title, px, "semibold", role="title", max_w=max_w)
         if width(sub, 36, "regular") > max_w:       # a second line would run under the picture: shorten the caption
@@ -87,7 +87,7 @@ def title_band(img: Image.Image, title: str, sub: str | None = None, progress: f
             px = one[0]
             put(d, (T.MARGIN, (T.BAND - px) // 2 - 4), title, px, "semibold", role="title")
         else:
-            px = 48 if len(wrap(title, 48, "semibold", max_w)) <= 2 else 44
+            px = 48 if len(wrap(title, 48, "semibold", max_w)) <= 2 else 46
             lines = wrap(title, px, "semibold", max_w)
             if len(lines) > 2:
                 raise ValueError(f"{_CUR['slide']}: title needs {len(lines)} lines at {px} px: {title!r}")
@@ -262,7 +262,7 @@ def k_table(img, spec):
         for j, cell in enumerate(row["cells"]):
             txt, mark = (cell if isinstance(cell, (tuple, list)) else (cell, None))
             cx = x0 + lab_w + j * cw + cw // 2
-            cpx = fit_px(txt, "regular", cw - (64 if mark else 28), (px, 35, 34, 33))
+            cpx = fit_px(txt, "regular", cw - (64 if mark else 28), (px, 35, 34))
             tw_ = width(txt, cpx, "regular")
             tx = cx - tw_ // 2 + (14 if mark else 0)
             if mark:

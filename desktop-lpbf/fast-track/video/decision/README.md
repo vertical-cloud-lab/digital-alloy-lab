@@ -1,39 +1,89 @@
 # The fast track's decision video (PR 294)
 
 A narrated video that compares the desktop LPBF fast track's options (the machine, the laser, how the made parts are
-made, power and cooling in CB 154) on cost, dates, performance and risk, and ends with six configurations side by
+made, power and cooling in CB 154) on cost, dates, performance and risk. It ends with six configurations side by
 side and a recommendation.
 
-**Video:** VIDEO_LINK
+**Video:** uploaded right after this commit; the link is in the newest version of this file and in the tracking comment on PR 294
 
 **Chapters**
 
-CHAPTERS
+- 0:00 The decision
+- 0:50 The machine, stage by stage
+- 3:03 The laser
+- 5:38 Power and cooling in CB 154
+- 6:21 The made parts
+- 8:12 The schedule from a Monday order
+- 9:12 What the simulations show
+- 10:58 What is still open, and the risks
+- 11:38 Six configurations and the recommendation
 
 ## The six configurations, as the video shows them
 
 B is the base, and each other configuration changes one thing, so a difference has one cause. Costs are low to
-high, to the nearest $500 (bought parts with the monitoring set, made parts and stock, shop time at $65 an hour);
-first coupons are for an order on Monday, Dec 14, 2026, early to late end. Recommendation: **B**, with C as the
-fallback if the planned laser is gone or the 208/240 V circuit will be late.
+high, to the nearest $500 (bought parts with the monitoring set, made parts and stock, shop time at $65 an hour).
+First coupons are for an order on Monday, Dec 14, 2026, early to late end.
 
-CONFIG_TABLE
+| Configuration | Machine | Laser | Made parts | Cost | First coupons | cm³/h, Al / 316L | Three bars, with the dwell | Circuits, cooling | Oxygen, expected |
+|---|---|---|---|---|---|---|---|---|---|
+| **A** As written | FT-1 | used 400 W | machined at BYU | $42,500–67,500 | Jan 12 to Feb 5 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |
+| **B** Flat and rush | FT-1 | used 400 W | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |
+| **C** 200 W first | FT-1 | used 200 W | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 10.7 / 6.5 | 5.5 h | 3, chiller | 100–1,000 ppm |
+| **D** 300 W on 120 V | FT-1 | used 300 W | flat, cut at rush | $44,500–62,000 | Jan 19 to Feb 8 (estimate) | 13.7 / 9.7 | 5.6 h | 2, no chiller | 100–1,000 ppm |
+| **E** New 500 W | FT-1 | new 500 W | flat, cut at rush | $41,500–59,500 + the laser | by quote | 10–14 / 7–10 | 5.5–5.6 h | 3, chiller | 100–1,000 ppm |
+| **F** Vacuum cube | FT-1V, vacuum cube | used 400 W | machined at BYU | $49,000–71,500 | Feb 5 to Apr 5 | 13.7 / 9.7 | cubes only | 4, chiller | under 100 ppm |
 
-The full table, with circuit, cooling, oxygen, what one build makes and the main risk, is
+The rate is the build rate while scanning. "Three bars" is the time for three tensile bars in AlSi10Mg with the dwell
+that holds the plate within 10 K of 200 °C. "Circuits" counts what CB 154 has to provide: the laser's circuit, the
+machine's 120 V outlet, one for a chiller, and for F one more for the vacuum pump. The oxygen column is the expected
+level, not a simulation result.
+
+**Recommendation: B.** Build FT-0 and grow it into FT-1 (the Ø40 bed first, the three-bar bed after its gas check),
+have the flat parts cut at OSH Cut's Priority Rush, and put two people in the shop for the first two weeks. Buy the
+planned used 400 W laser if its seller confirms it and circuit 1PA-3,5 is free. If either answer is no, switch to
+**C**: the 200 W laser on 120 V, which builds three bars just as fast once the dwell is counted. Ask IPG to quote
+the air-cooled YLR-300-AC as the laser to keep.
+
+A different choice wins if:
+
+| If | Then |
+|---|---|
+| circuit 1PA-3,5 is not free, or the 400 W unit is gone | C: the 200 W on 120 V |
+| first coupons can wait 10 to 12 weeks for a new laser, with no chiller and no electrical work | D: the air-cooled 300 W |
+| a new laser with a warranty matters most | E: quote a PRC-made 500 W |
+| oxygen must stay under 100 ppm from the first build | F: the vacuum cube |
+| the shop has two people and no outside budget | A: machine every piece at BYU |
+
+The full table, with what sets each date, the payment route and the main risk, is
 [`out/configurations.md`](out/configurations.md). Every number the video states is in
-[`out/inputs.md`](out/inputs.md) with its status (simulated, quoted, listed, computed or estimate) and its source.
+[`out/inputs.md`](out/inputs.md) with its status and its source.
 
-## What is final and what is still an estimate
+## What the numbers rest on
 
-- **From the simulation run's partial results** ([`../../analysis/out/configurations/`](../../analysis/out/configurations/),
-  `SIMS PARTIAL READY`, `bd13fb26`): the process window and build rate per laser (Eagar–Tsai; AlSi10Mg calibrated on
-  15 published tracks, 316L an estimate), and the gas and powder numbers that run collected from simulations already
-  in the repository. That run stopped at 17:45 UTC and its retry was refused, so `SIMS FINAL READY` never came: its
-  structure, per-laser thermal, power-and-cooling and new CFD cases did not run, and the video shows none of them.
-- **Quoted or listed on 2026-12-11:** laser prices (the three sourcing reports), the OSH Cut, SendCutSend and JLCCNC
-  carts (`quotes/`), and Xometry's quotes (issue 367's run, merged up to `7b97505e`; that run was still re-quoting 25
-  pieces when the video was rendered).
-- **Estimates, marked on screen:** ESTIMATES
+Nothing has been built or measured. Every number is a model result, a hand calculation, a quote or a listing.
+
+- **The final simulations** ([`../../analysis/out/configurations/`](../../analysis/out/configurations/README.md),
+  PR 377, `f27181c4`). The video shows four findings as that run states them:
+  1. The plate's cooling, not the laser, sets the build time. Holding the plate within 10 K, three bars take about
+     5.6 h with any laser, the 200 W included, and up to 11.2 h if the plate absorbs 60 % of the beam.
+  2. The frame is under its 60 Hz minimum: 48.7 Hz as drawn (48.6 Hz with the flat-stacked head mount), 43.1 Hz
+     with everything the head carries, 55.4 Hz with two more diagonals on thick foot plates, and 61.5 Hz only with
+     the feet held rigid.
+  3. The three-bar bed's peak gas shear is not settled: 0.106 to 0.142 Pa over the meshes run, against 0.053 to
+     0.118 Pa where loose powder can start to lift. The video says so in the slide's title and gives no error
+     estimate.
+  4. The Ø40 hopper drops 90 layers' worth of powder a stroke as drawn. The fix (a 1.5 mm slot or a shutter) is not
+     simulated.
+- **The simulation chapter's charts are redrawn** from that run's tables with this folder's chart code, because the
+  run's own plots have tick, legend and note text under the video's 24 pt floor. `figs_sims.py` reads
+  `configurations.csv`, `gas/convergence.csv` and `struct/README.md`.
+- **Quoted or listed on 2026-12-11:** laser prices (the three sourcing reports in [`../../sourcing/`](../../sourcing/)),
+  the OSH Cut, SendCutSend and JLCCNC carts ([`../../quotes/`](../../quotes/README.md)), and Xometry's final quotes
+  ([`../../fab/out/xometry/tables.md`](../../fab/out/xometry/tables.md): 74 of 76 pieces priced; $17,000 when each
+  piece is bought only where it arrives by its need date).
+- **Still estimates:** every 316L number; the share of the beam the plate absorbs (30 to 60 %); a new 300 W laser's
+  lead time (10 to 12 weeks); the chiller's price ($1,000 to $2,500); the vacuum cube's oxygen level; the PRC
+  lasers' price, duty and lead time; the approvals' turnaround; and D's shipping time.
 
 ## How it is built
 
@@ -42,27 +92,50 @@ Everything reads the repository's files, so a new number changes the slide, the 
 ```bash
 cd desktop-lpbf/fast-track/video/decision
 /tmp/venv/bin/python data/build_data.py          # data/*.csv from parts.csv, fast_track.py, fab/, flat/, quotes/, sourcing/
+/tmp/venv/bin/python configs.py                  # out/configurations*.md and .csv
 xvfb-run -a /tmp/venv/bin/python anim/anim.py ft1 # one assembly clip -> /tmp/dv/anim/ft1.mp4, anim/out/ft1.json (ft0, t3, ft1v too)
 /tmp/venv/bin/python narrate.py tts               # Kokoro-82M, voice af_heart: one cached WAV per passage
 /tmp/venv/bin/python narrate.py check             # every passage heard back by faster-whisper
 /tmp/venv/bin/python compose.py video             # /tmp/dv/out/decision.mp4, out/timeline.json, out/chapters.txt
 /tmp/venv/bin/python describe.py                  # out/title.txt and out/description.txt for YouTube
+/tmp/venv/bin/python final_checks.py              # out/final_checks.json: loudness, black frames, the whole track heard back
 /tmp/venv/bin/python qa_report.py                 # out/qa.md
 ```
+
+The camera gate is PR 266's `desktop-lpbf/cad/robotbuild/video_qa.py` (on `claude/issue-260-20261113-2332`), run as
+`video_qa.py /tmp/dv/out/decision.mp4 --chapters out/chapters.txt --out out/video_qa.json`.
+
+The video file and the narration audio are not committed. The clips' MP4s are in [`anim/out/`](anim/out/); FT-1V's
+is a smaller re-encode of the one the video uses.
 
 | File | What it does |
 |---|---|
 | `story.py` | the storyboard: one message a slide, stated by its title, and the narration |
 | `facts.py`, `figs.py`, `figs_process.py`, `figs_sims.py`, `configs.py` | every number, chart argument and table, read from `data/` and the simulation run's tables |
 | `data/build_data.py` | the configuration tables in `data/`, each row with its source and status |
-| `theme.py`, `slides.py`, `charts.py` | the look: 1920 x 1080, a 180 px title band, text never under 33 px (24 pt), the dataviz skill's palette |
+| `theme.py`, `slides.py`, `charts.py` | the look: 1920 x 1080, a 180 px title band, text never under 34 px (24.5 pt; a point here is 1/72 in at 100 px to the inch), the dataviz skill's palette |
 | `anim/anim.py`, `anim/clips.py` | assembly clips after `.github/skills/assembly-animation`: collision-checked paths, occluders at 20 % opacity, section cuts, one visibility-scored camera per run of steps |
 | `evidence/` | the listing, quote, model and analysis pictures the slides show, cropped with no seller contact details ([`evidence/README.md`](evidence/README.md)); `flat_dxf.py` draws the flat study's 55 laser-cut layers at one scale |
 | `narrate.py`, `compose.py` | narration and the final H.264 + AAC MP4 |
-| `describe.py`, `qa_report.py` | the YouTube description, and the QA table |
+| `describe.py`, `final_checks.py`, `qa_report.py` | the YouTube description, the checks on the finished file, and the QA table |
 
 ## QA
 
-[`out/qa.md`](out/qa.md): the smallest text drawn, the narration heard back, each clip's measured visibility per
-joint (need: the group 0.70 visible, each mate's mating feature 0.90), and PR 266's `video_qa.py` camera gate on the
-final file. QA_SUMMARY
+[`out/qa.md`](out/qa.md) has every number: the smallest text drawn, the narration heard back, each clip's measured
+visibility per joint (need: the group 0.70 visible, each mate's mating feature 0.90), PR 266's `video_qa.py` camera
+gate on the final file, its loudness, and the whole track heard back.
+
+- **Text:** 374 strings drawn; the smallest body text is 34 px (24.5 pt) and the smallest title 48 px (34.6 pt), at 1920 x 1080.
+- **Narration:** 63 passages, each heard back by faster-whisper (median word match 0.95; the low ones are spellings such as "FT 0"). The whole final track heard back end to end matches the script at 0.95, and every difference of four words or more is a spelling.
+- **Sound:** -16.3 LUFS integrated, true peak -0.9 dBFS.
+- **Camera gate:** passes in every chapter (0.1 jumps a minute over the whole video; the fastest chapter's 95th-percentile camera speed is 0.01 frame widths a second against a limit of 0.143).
+- **Assembly clips.** The active part is at least 89.6 % visible at every one of the 16 joints (need 70 %). A mating feature was measured at 8 of them, and the 90 % need is **met at 0 of those 8** when all of a feature's points are counted, and at 2 (`ft0-1`, `ft1v-1`) when only the points facing the camera are counted. Most of the shortfall is the section cut: points on the half that is cut away count as hidden.
+
+  | Clip | Steps, length | Active part visible at its joint (need 70 %) | Mating features visible (need 90 %) | Moving frames with parts passing through each other |
+  |---|---|---|---|---|
+  | FT-0 | 4, 24.3 s | 98.6 % to 100.0 % | 0 of 2 steps with a feature meet it: `ft0-1` 71 % (100 % facing); `ft0-2` 40 % (88 % facing) | 0 of 148 |
+  | FT-1 | 5, 24.6 s | 95.6 % to 100.0 % | 0 of 2 steps with a feature meet it: `ft1-2` 35 % (80 % facing); `ft1-5` 75 % (75 % facing) | 0 of 148 |
+  | FT-1T3 | 5, 25.5 s | 96.5 % to 100.0 % | 0 of 2 steps with a feature meet it: `t3-4` 41 % (88 % facing); `t3-5` 0 % (0 % facing) | 0 of 98 |
+  | FT-1V | 2, 18.2 s | 89.6 % to 94.6 % | 0 of 2 steps with a feature meet it: `ft1v-1` 71 % (92 % facing); `ft1v-2` 57 % (86 % facing) | 0 of 98 |
+
+- **What the clips do not show:** the hopper fades in at its place in FT-1 and FT-1T3 (no clear way in was found under the lid); FT-1's clip clamps the rod-end block before the stage comes in, where the model's order of work has the stage first; tubes, leads and cables fade in at the end of each clip.

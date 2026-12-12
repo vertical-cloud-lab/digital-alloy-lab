@@ -175,7 +175,7 @@ def cooling_table():
         n = circuits(lid)
         return dict(label=label, cells=[supply, circuit, cooling, (str(n), "good" if n == 2 else "warn")])
     return dict(cols=["Supply", "Laser's circuit", "Cooling", "Circuits in all"], label_w=440, row_h=118, rows=[
-        row("Planned 400 W, used", "L1", "200–240 V", ("new 208/240 V", "warn"), ("water, most likely", "warn")),
+        row("Planned 400 W, used", "L1", "200–240 V", ("new 208/240 V", "warn"), ("water, likely", "warn")),
         row("200 W backup", "L1b", "110–230 V *", ("120 V, 20 A", "good"), ("water, probably", "warn")),
         row("300 W, air-cooled", "L1v1", "100–240 V", ("120 V, 20 A", "good"), ("air", "good")),
         row("Used 500 W, air-cooled", "L1c", "sources differ", ("new 208/240 V", "warn"), ("air", "good")),
@@ -406,7 +406,7 @@ def fc_narration():
 # ------------------------------------------------------------------------------------------------ risks
 def risk_table():
     return dict(cols=["What it can move", "The early check"], label_w=520, row_h=140, px=35, rows=[
-        dict(label="The used laser", cells=["the laser choice: one unit, two pages disagree",
+        dict(label="The used laser", cells=["the laser: one unit, two pages disagree",
                                             "phone the seller on Monday"]),
         dict(label="Approvals (LSO, EHS)", cells=["first coupons: up to 4 weeks", "file both requests on day 0"]),
         dict(label="The 208/240 V circuit", cells=["full power: up to 3 weeks", "ask if circuit 1PA-3,5 is free"]),

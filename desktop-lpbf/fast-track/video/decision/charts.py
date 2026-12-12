@@ -4,7 +4,7 @@ Forms follow the dataviz skill: the slide's title states the message, so a chart
 gets one hue; where one row is the point it is drawn in the accent hue and the rest in gray (emphasis); ranges are
 rounded bars from low to high with the two ends labeled; text is ink, never a series color; grid and axes are hairlines.
 Marks are about twice a dashboard's size because the text is: the frame is read from across a room.
-Every text size here is at least 24 pt (33 px on the frame); `theme.mpl_setup` sets the defaults.
+Every text size here is at least 24.5 pt (34 px on the frame); `theme.mpl_setup` sets the defaults.
 """
 from __future__ import annotations
 

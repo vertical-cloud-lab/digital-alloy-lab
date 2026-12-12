@@ -141,6 +141,6 @@ xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/venv/bin/python render_stills.py   
 - **Depth peeling drew no translucent parts on this runner** (VTK 9.6 on Mesa under Xvfb): VTK reported it as used
   and left the box and the cube's plates out. The stills use plain alpha blending instead. Other renders made in
   the same environment with `enable_depth_peeling` are worth a look for missing translucent parts.
-- **Text sizes.** A slide's 24 pt is about 48 px at 1080p. The screenshots here have 20 to 35 px text after
+- **Text sizes.** The video's own text is never under 34 px (`theme.py`). The screenshots here have 20 to 35 px text after
   enlarging, which reads as a picture of a page, not as slide text: put the number that matters in the slide's own
   text. The two T3 maps are enlarged 3 x and are soft.
