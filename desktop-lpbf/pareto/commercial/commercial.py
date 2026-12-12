@@ -40,7 +40,7 @@ HOLIDAYS = {dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 31),
 # Lab-side safety items that the safety gate's bought_machine() template assumes the lab supplies (its baseline():
 # a room O2 monitor with a horn/strobe at the entry and a relay that closes the supply, one cylinder on a strapped
 # stand, a Class D extinguisher, OD 7 eyewear for service, Class 4 signs). Priced as the safety run's options.csv
-# (claude/pareto-safety-20261212 at f46957f, unchanged at e595a77 and d415fcb; tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
+# (claude/pareto-safety-20261212 at f46957f, unchanged at e595a77, d415fcb and a9b124f; tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
 # SAF-AR-STAND, SAF-EYEWEAR, SAF-SIGNS. Already taxed, so outside the tax line below.
 LAB_SAFETY = (988.78 + 594.74 + 215.92 + 600.89 + 467.34 + 90.79,
               1018.78 + 594.74 + 219.92 + 640.89 + 467.34 + 92.79,
@@ -106,7 +106,7 @@ def rigging(kg):
 ELECTRICAL = {   # cost (low, exp, high), days from the order (low, exp, high), what Facilities does (estimate)
     "120V-15A": ((0, 0, 2000), (0, 0, 42), "an existing NEMA 5-20 if one is free; else a new 120 V 20 A circuit"),
     "120V-20A": ((0, 1500, 3500), (0, 21, 56), "1PA-12 if the MX120 isn't coming; else a new 120 V 20 A circuit"),
-    "120V-35A": ((1500, 3000, 5000), (14, 28, 56), "a new 120 V 35 A circuit, hardwired (no NEMA 35 A receptacle)"),
+    "120V-35A": ((1500, 3000, 5000), (14, 28, 56), "a new 120 V 35 A circuit, hardwired (no NEMA 35 A receptacle), with a lockable disconnect or a breaker that takes a lock"),
     "240V-1ph": ((500, 2500, 5500), (7, 28, 56), "1PA-3,5 if free (208 V), or a new two-pole circuit; a buck-boost "
                                                   "transformer if the machine wants 230 V"),
     "400V-3ph": ((12000, 20000, 35000), (42, 70, 120), "a 3-phase feed, transformer and panel; the atomizer's 30 kVA "
@@ -115,7 +115,7 @@ ELECTRICAL = {   # cost (low, exp, high), days from the order (low, exp, high), 
 # IFC 2024 §319.3.2 field evaluation (no compact machine has a UL 2011 listing) and the building-exhaust run:
 # safety/options.csv SAF-FIELD-EVAL and SAF-EXHAUST-RUN (estimates). Both apply to FT-1 too and stay outside the
 # total, as fast-track/lean/ leaves them out; their weeks come from the gate (approval_weeks).
-FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 56))   # SAF-FIELD-EVAL at e595a77, 97445c1 and d415fcb (widened by the safety run's Edison query)
+FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 56))   # SAF-FIELD-EVAL at e595a77, 97445c1, d415fcb and a9b124f (widened by the safety run's Edison query)
 EXHAUST_RUN = (300, 800, 2000)
 APPROVALS_DAYS = (7, 21, 42)    # lean basis only: LSO, permit and SOPs in parallel, no field evaluation (estimate)
 PO_DAYS = {"US-new": (3, 7, 14), "US-used": (5, 10, 21), "foreign": (10, 15, 30)}   # BYU Purchasing (estimate)
@@ -245,7 +245,7 @@ def own_screen(r):
 
 
 SAFETY_BRANCH = "claude/pareto-safety-20261212"
-SAFETY_PIN = "d415fcb2bdd1ad89be418d228d80210c2d82b828"   # gate 1.8 (its last gate.py change; the branch head at 09:02 has the same file)
+SAFETY_PIN = "a9b124f6b14bb1b80110a2057a04dbfd35ea1ece"   # gate 1.9 (its last gate.py change; the branch head at 09:30 has the same file)
 
 
 def load_gate():
@@ -317,6 +317,11 @@ def gate_check(r, prebooked=False):
     o2 = bool(r.get("o2_ppm")) or not kitlike
     strict_d = GATE.bought_machine(name, class1_certified=True if cert else None, chamber_o2_trace=o2, **common)
     doc_d = GATE.bought_machine(name + ", if documented", class1_certified=True, chamber_o2_trace=True, **common)
+    if any(c.get("hardwired") for c in common["circuits"]):
+        # Gate 1.9 (ELE-05): a hardwired machine has no plug to pull, so it needs a lockable disconnect. A breaker that
+        # takes a lock counts (OSHA 1910.147(b)); the 35 A circuit's estimate (FACILITY["120V-35A"]) includes it.
+        for d in (strict_d, doc_d):
+            d["electrical"]["isolation"] = "lockable_disconnect"
     return GATE.check(strict_d), GATE.check(doc_d), strict_d
 
 
