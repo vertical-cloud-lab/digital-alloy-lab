@@ -327,7 +327,7 @@ def gate18_note(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0):
 
 
 # The nearest scanned point to the lens axis on each plate, with the lens axis 30 mm in front of the plate's
-# centre as drawn (process/README.md; ft1t3-optics.md: the T3 blanks start 16 mm from the axis).
+# center as drawn (process/README.md; ft1t3-optics.md: the T3 blanks start 16 mm from the axis).
 NEAREST_MM = {"d25": 30.0 - 12.5, "d40": 30.0 - 20.0, "t3": 16.0, "bar1": 16.0}
 
 
@@ -434,7 +434,7 @@ HEADS = [
          safety_notes="Rated 1,500 W at 25 mm aperture; water-cooled aperture rated for the laser's stray light. Not "
                       "tested alone by the seller: check both axes with the guide laser before full power. The spots, "
                      "focus and back-reflection margins assume IPG's collimated 5 mm beam into the head; its input "
-                     "turret holds an adjustable focusing lens of unknown power (parts.csv L3), so measure the beam "
+                     "turret holds 'an adjustable focusing input lens' (parts.csv L3, no focal length given), so measure the beam "
                      "after it, or take the lens out, and check the focus and spot with the guide laser.",
          metrics=dict(aperture_mm=25, protocol="XY2-100 (2003 build)", supply="+-15 V (parts.csv L6)",
                       mark_speed_m_s_f160=0.8, mark_speed_m_s_f254=1.27, position_speed_m_s_f254=7.95,
@@ -459,7 +459,7 @@ LENSES = [
          vendor="eBay", part_numbers="LINOS 4401-288-000-20 (eBay 298724791756); parts.csv L4", qty=1,
          cost=listing(539.99, 0.0, 150.0), lead=(3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2]),
          byu_hours=1.0, safety_pass="yes",
-         safety_notes="Back reflection with the lens axis 30 mm off the plate's centre: under 1 uW on every plate; "
+         safety_notes="Back reflection with the lens axis 30 mm off the plate's center: under 1 uW on every plate; "
                       "the Ø40's nearest point (10 mm) clears the 9.5 mm line by only 0.5 mm (process rows).",
          metrics=lens_metrics(254.4, "157 x 157", T=0.96, k_note=K288_NOTE),
          status="quote", source_url="https://www.ebay.com/itm/298724791756", read_utc="2026-12-12T08:43Z",
@@ -553,7 +553,7 @@ WINDOWS = [
          notes="Read live through the lab rig 2026-12-12T07:25:52Z: $755.00 each at 1-5, stock 'CONTACT US' (not "
                "shown), Rabs <= 1.0 % at 800-1550 nm, Ø100.00 +0/-0.20, 2.00 +/-0.10 mm. Lead is an ESTIMATE since stock "
                "isn't shown. The slide is a consumable: at $755 a soot-limited life matters (the uncoated Ø101.6 "
-               "slides are $38-122). A V-coat at 1064 nm in Ø101.6 x 1 was not found in a catalogue: custom (LO-WIN-03)."),
+               "slides are $38-122). A V-coat at 1064 nm in Ø101.6 x 1 was not found in a catalog: custom (LO-WIN-03)."),
     dict(option_id="LO-WIN-02", part="window",
          description="Chamber window, YAG-BBAR coated: Edmund 29-608, Ø100 x 5.00 mm fused silica, λ/10, Rabs < 0.25 % "
                      "at 1064 nm (replaces 29-606, NIR II, the same size)",
@@ -569,13 +569,13 @@ WINDOWS = [
                "unchanged. Only worth it together with a coated slide (stack 0.927); with the uncoated slide 0.883."),
     dict(option_id="LO-WIN-03", part="window",
          description="Cover slide, V-coated 1064 nm, Ø101.6 x 1.0 mm fused silica (custom order; the holder as drawn)",
-         vendor="custom optics (Edmund, Esco or another coater; not in a catalogue)", part_numbers="custom", qty=4,
+         vendor="custom optics (Edmund, Esco or another coater; not in a catalog)", part_numbers="custom", qty=4,
          cost=(600.0, 1200.0, 2400.0), lead=(21, 35, 56), byu_hours=1.0, safety_pass="yes",
          safety_notes="Ghost a face at 300 W: 0.75 W.",
          metrics=dict(slide_R_per_face=0.0025, stack_T=stack_T(0.010, 0.0025),
                       power_at_powder_W_300=round(300 * stack_T(0.010, 0.0025), 1)),
          status="estimate", src=None, source_url="", read_utc="",
-         notes="ESTIMATE: no catalogue part found (Edmund's 1064 nm V-coat windows stop at Ø76.2, and its Ø100 thin "
+         notes="ESTIMATE: no catalog part found (Edmund's 1064 nm V-coat windows stop at Ø76.2, and its Ø100 thin "
                "windows are broadband). Four slides so there are spares. Lead time and price need a quote."),
     dict(option_id="LO-ISO-01", part="isolator",
          description="Free-space Faraday isolator after the collimator: none rated for 300 W found (Newport "
@@ -762,7 +762,8 @@ HEADS += [
         "With the expander, IPG's 5 mm beam becomes 8 mm (spot 47.7 um in focus at f = 254.4), and the 1 uW line "
         "moves to 15.2 mm at k 0.58: the Ø40's nearest point (10 mm) gets 5.7e-02 W into the core, while the bars "
         "and T3 (16 mm, 1.1e-07 W) and the Ø25 (17.5 mm, 1.7e-09 W) pass and the LAS-13 panel sees 858 W/cm2. "
-        "So the expander comes off and IPG's collimator mounts on the head (the new mount, in the high cost)."),
+        "So the expander comes off and IPG's collimator mounts on the head (the new mount the CAD needs anyway; not "
+        "priced here)."),
 ]
 
 LENSES += [
@@ -1032,11 +1033,11 @@ LASERS += [
 RECHECK_1034 = {
     "LO-LAS-02": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T09:44:11Z and 10:34:06Z: "
                   "unchanged, $2,999.90 Buy It Now + $1,265.80 shipping, 'Only 1 left', 7 watchers, 0 sold, '695 days "
-                  "for sale on eBay'. Its first photo (PicClick's 640 px copy, read 10:46Z) shows the mains entering "
+                  "for sale on eBay'. Its first photo (PicClick's 640 px copy, downloaded 10:41Z) shows the mains entering "
                   "through a terminal cover marked L1, PE, L2 on a cord with bare brown, blue and green-yellow ends, "
-                  "and no IEC inlet: an electrician fits a plug (NEMA 5-20P at 120 V, 6-20P on plan C); a bought C19 "
-                  "cord, like the controls run's for its cabinet (EL-CORD-12AWG), wouldn't fit it. Its photos (read "
-                  "10:46-10:50Z) also show the rating label (YLR-300-AC; supply 100-120/200-240 VAC, 1-phase, 50/60 Hz; "
+                  "and no IEC inlet: an electrician fits a plug (NEMA 5-20P at 120 V, 6-20P on plan C); a bought 5-20P "
+                  "to C19 cord (the controls run's alternative for its cabinet, in EL-CORD-12AWG's notes) wouldn't "
+                  "fit it. Its photos (downloaded 10:43Z) also show the rating label (YLR-300-AC; supply 100-120/200-240 VAC, 1-phase, 50/60 Hz; "
                   "max rated power 1,250 VA; manufactured Mar 2020), fuses F1 and F2 T 15 A 250 V by the AC line "
                   "input, INTERFACE, REMOTE E-STOP and ETHERNET connectors, and, in one photo, the front display "
                   "reading 'Error: Fiber Interlock'."),

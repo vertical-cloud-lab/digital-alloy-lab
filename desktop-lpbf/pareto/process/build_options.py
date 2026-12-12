@@ -175,7 +175,7 @@ def process_rows(res, therm):
                                  safety_pass="yes" if br_core < D.P_CORE_LIMIT else "no",
                                  safety_notes=(f"Back reflection: a specular plate at the nearest scanned point "
                                                f"({NEAREST[plate]:.0f} mm from the lens axis, axis 30 mm in front of the "
-                                               f"plate's centre) puts {br_core:.1e} W into the fiber core at k "
+                                               f"plate's center) puts {br_core:.1e} W into the fiber core at k "
                                                f"{k:.2f}"
                                                + (" (under the 1 uW line)" if br_core < D.P_CORE_LIMIT else
                                                   " (over the 1 uW line: move the lens axis further off)")
@@ -211,7 +211,7 @@ def main():
 # collimator and the fast track's used head, lens and card; Edmund's NIR II slides are optional (0.87 -> 0.91).
 PURCHASE = (("LO-LAS-02", "LO-COL-01", "LO-HEAD-01", "LO-LENS-01", "LO-CARD-01"), ("LO-WIN-01",))
 LABEL = {"LO-LAS-02": "IPG YLR-300-AC, used, sold as is (eBay, Seoul)",
-         "LO-COL-01": "IPG 5 mm affixed collimator (comes with the laser)",
+         "LO-COL-01": "IPG affixed collimator (part of the laser; 5 mm if standard: ask the seller)",
          "LO-HEAD-01": "SCANLAB hurrySCAN 25, used (eBay, Leander TX)",
          "LO-LENS-01": "LINOS 4401-288-000-20, f = 254.4, used (eBay)",
          "LO-CARD-01": "SCANLAB RTC4 PCIe, used (eBay, Sacramento)",
@@ -225,7 +225,7 @@ def write_purchase(by_id):
         return c, d
     md = ["# The recommended laser-and-optics purchase", "",
           "Made by [`build_options.py`](../build_options.py) from [`options.csv`](../options.csv): the used Seoul "
-          "YLR-300-AC with its affixed 5 mm collimator and the fast track's used head, lens and card, which the "
+          "YLR-300-AC with its affixed collimator (5 mm if standard: ask) and the fast track's used head, lens and card, which the "
           "README's \"In short\" recommends. Costs include shipping and Utah tax where the row does; lead is the "
           "longest row's. Not included: the CW-5000DI recirculator for the head and the beam dump (the cooling run, "
           "#411, about $500), the 120 V circuit, and the parts other runs price.", "",

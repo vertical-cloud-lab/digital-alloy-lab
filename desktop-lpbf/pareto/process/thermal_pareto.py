@@ -6,7 +6,7 @@ size needs the laser heat it can absorb with its substrate within 10 K of 200 C 
 the Ø40 (14.5 W) and the three-bar plate (45.5 W). This script runs the same steady sweep, with the same code, for:
 
   d25   the Ø25 sleeve in the Ø40 well (ft_thermal.py's bed 'd25'), the laser on two 8 mm cubes' footprints
-        (x -9.5..-1.5 and 1.5..9.5, y -4..4 mm from the plate's centre); reading: the mean of those two areas' top
+        (x -9.5..-1.5 and 1.5..9.5, y -4..4 mm from the plate's center); reading: the mean of those two areas' top
   bar1  the 112 x 51 plate (bed 't3', MK-27 as drawn) with the laser on its middle bar only (ft_thermal.T3_BARS[1],
         104 x 13 mm); reading: the mean of that bar's area on the substrate top
   cool  each of the two with the block held 20 K below the plate and the plate heater off (the configurations
@@ -106,7 +106,7 @@ def sweep(which, scale=1.3, powers=None, lever=True):
         T, Q = m.steady(setp=(tc0, ft.SET_TC), laser_W=Pm, laser_vec=m.lvec, T0=T, sensor_plate="tc_plate")
         r = row(m, T, Q, Pm)
         out["rows"].append(r)
-        print(f"  {which} x{scale:g} {Pm:6.1f} W: read {r['read_mean']:.2f}, top centre {r['sub_top']:.2f}, Q plate "
+        print(f"  {which} x{scale:g} {Pm:6.1f} W: read {r['read_mean']:.2f}, top center {r['sub_top']:.2f}, Q plate "
               f"{r['Q_plate']:.1f} block {r['Q_block']:.1f} ({time.time() - t0:.0f} s)", flush=True)
     if lever:
         T = T0

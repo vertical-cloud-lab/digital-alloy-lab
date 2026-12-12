@@ -19,10 +19,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 - **Head, lens and card:** the fast track's used hurrySCAN 25 + LINOS f = 254.4 + RTC4 (≈ $2,500, still listed)
   stays. The optics as drawn pass 0.87, so the in-focus set needs 99 % of the 300 W laser and the recommended
   defocused set all of it; Edmund's NIR II slide raises the transmission to 0.91.
-- **What to buy:** the Seoul laser with the used head, lens and card come to ≈ $7,000 expected ($6,500–8,000 with
-  shipping and tax), the laser the longest at 1–4 weeks; the NIR II slides add ≈ $1,500
-  ([`out/purchase.md`](out/purchase.md)). The cooling run's recirculator (≈ $500) and the circuits are extra, and
-  the recirculator's 6 A fits neither of FT-1's two circuits in the controls run's plan (§8).
+- **What to buy:** the Seoul laser with the used head, lens and card comes to ≈ $7,000 expected ($6,500–8,000 from
+  low to high, the high with risk allowances), the laser the longest at 1–4 weeks; the NIR II slides add ≈ $1,500
+  and, at the high end, two more weeks ([`out/purchase.md`](out/purchase.md)). The cooling run's recirculator
+  (≈ $500) and the circuits are extra, and the recirculator needs 6 A to spare, which neither of FT-1's two circuits
+  has in the controls run's plan (§8).
 - **Process:** defocus about 4 mm to a 110 µm spot, with the focus above the powder: AlSi10Mg 14.0 cm³/h at
   King 13, inside the published dense sets, and 316L 9.0 (estimate). A larger spot buys little, because the
   head's speed and then the laser's power cap the rate.
@@ -93,10 +94,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    at 09:44 and 10:34Z) shows it still up: 1 left, 0 sold, 7 watchers, listed for 695 days, sold as is
    ("power-on tested but not functionally tested" in an ebay.de snippet). Ask the seller about hours, the
    collimator and the interlock before buying. **It has no plug:** the listing's first photo (PicClick's copy,
-   read 10:46Z) shows the mains coming in through a terminal cover marked L1, ⏚, L2 on a cord whose end is bare
-   (brown, blue, green-yellow), as if it was wired into the machine it came from, and no IEC inlet. So an
+   downloaded 10:41Z) shows the mains coming in through a terminal cover marked L1, ⏚, L2 on a cord whose end is
+   bare (brown, blue, green-yellow), as if it was wired into the machine it came from, and no IEC inlet. So an
    electrician fits a plug (a NEMA 5-20P for a 120 V 20 A receptacle, or a 6-20P for plan C's 208 V); a bought
-   C19 cord, like the one the controls run lists for its cabinet (`EL-CORD-12AWG`), wouldn't fit it. Its other
+   5-20P to C19 cord, the alternative the controls run names for its cabinet (in `EL-CORD-12AWG`'s notes),
+   wouldn't fit it. Its other
    photos show the rating label (made in March 2020, 1,250 VA max), fuses F1 and F2 T 15 A 250 V by the AC line
    input, the INTERFACE, REMOTE E-STOP and ETHERNET connectors, and, in one photo, **the front display reading
    "Error: Fiber Interlock"**. Ask the seller what caused it before buying: an open fiber interlock can mean a
@@ -315,13 +317,13 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      run ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411), PR #417,
      `fast-track/cooling/README.md` §4) recommends a CW-5000DI recirculator (about $500, 3–5 days) for the head and
      the dump with the air-cooled YLR-300-AC. The cooling run counts no new circuit for it, only a receptacle with
-     about 6 A to spare (inrush 10–15 A). In the controls run's plan neither of FT-1's two circuits has that: the
-     laser's circuit carries the laser, PC and monitor (13.3 A, or 14.9 A by the laser's nameplate), and the
-     cabinet's carries 12.9 A (right-sized, by nameplate), so 6 A more puts either over the 16 A continuous limit. On
-     plan C the counter circuit 1PA-20 would hold it beside the PC and monitor (10.5 A), but not beside FT-1V's 7 A
-     pump as well (17.5 A), and it is a GFCI circuit, where a trip stops the water. CB 154's 120 V circuits are all
-     assigned (§1), so its receptacle is a question for Facilities. The mirror air needs a clean, filtered supply
-     either way. Whether the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
+     6 A to spare (it draws up to 5.6 A at 110 V; inrush 10–15 A). In the controls run's plan neither of FT-1's two
+     circuits has that: the laser's circuit, which also carries the PC and monitor, has 2.7 A to spare (1.1 A by the
+     laser's nameplate), and the cabinet's 3.1 A (right-sized, by nameplate). On plan C the counter circuit 1PA-20,
+     if nothing else is on it, has 11.5 A to spare beside the PC and monitor, but 4.5 A once FT-1V's 7 A pump joins
+     them, and it is a GFCI circuit, where a trip stops the water. CB 154's 120 V circuits are all assigned (§1), so
+     its receptacle is a question for Facilities. The mirror air needs a clean, filtered supply either way. Whether
+     the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
    - **An air-cooled head is listed for about the same money: the intelliSCAN III 20**
      ([LO-HEAD-08](options.csv), ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US
      seller, 1080 nm coating; PicClick's eBay mirror at 08:48 and 10:34Z). SCANLAB rates it **1,000 W at 1064 nm
@@ -652,8 +654,8 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
   scaled with the same mirror-to-lens distance, an estimate until their pupil data is read. Diffuse powder returns
   and the melt pool's curvature are not in the number. Like the spots and focus, it assumes IPG's collimated 5 mm
   beam reaches the head unchanged (as `ft1t3-optics.md` does). The fast track keeps the hurrySCAN's input stack,
-  whose turret holds an adjustable focusing lens of unknown power (parts.csv L3), so measure the beam after it, or
-  take the lens out, and check the focus and spot with the guide laser before the first build.
+  whose turret holds "an adjustable focusing input lens" (parts.csv L3, with no focal length given), so measure the
+  beam after it, or take the lens out, and check the focus and spot with the guide laser before the first build.
 - **Listings:** eBay refuses this runner and the lab Pi's exit (one screenshot kept, no retry), so eBay prices are
   as read on 2026-12-11 (parts.csv), as Google showed them today, or as PicClick's mirror of the listing showed
   them through the rig (08:39–08:55Z; the Seoul laser and the head, lens, card and intelliSCAN listings again
@@ -674,9 +676,9 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
 1. Price and lead time ARO for a YLR-300-AC with the 5 mm collimator. And with the 2.5 mm collimator option: what
    price difference?
 2. Its input current at 120 V and full output, the inrush current, and the plug or cord it ships with (NEMA 5-15 or
-   5-20), or whether it has an IEC C20 inlet, which would take a bought 5-20P to C19 12 AWG cord like the one the
-   controls run lists for its cabinet (`EL-CORD-12AWG`). The used Seoul unit's photo shows a cord through a terminal
-   cover marked L1, ⏚, L2, with bare ends and no inlet.
+   5-20), or whether it has an IEC C20 inlet, which would take a bought 5-20P to C19 12 AWG cord (the alternative
+   the controls run names for its cabinet, in `EL-CORD-12AWG`'s notes). The used Seoul unit's photo shows a cord
+   through a terminal cover marked L1, ⏚, L2, with bare ends and no inlet.
 3. Its back-reflection tolerance, and whether an isolator can be fitted to the affixed collimator (and its effect on
    beam size and M²).
 4. Interface details: interlock loops, emission-on and fault outputs, and the analog 0–10 V and gate inputs on the
@@ -692,9 +694,10 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 1. Hours on the unit and the date of manufacture (the Seoul unit's label says March 2020).
 2. Whether it was seen lasing, with a power reading.
 3. Whether the fiber and collimator are undamaged, with a photo of the collimator window.
-4. The label (model, voltage).
+4. For the YLR-200-AC: the label (model, voltage). The Seoul unit's photos show its label.
 5. Shipping to Provo, and returns.
-6. Whether the interlock and control connectors are intact, with a photo of the rear panel.
+6. Whether the interlock and control connectors are intact (the Seoul unit's photos show its rear panel; for the
+   YLR-200-AC, ask for a photo).
 7. For the Seoul unit: the mains cord's length (its end is bare in the photos).
 8. For the Seoul unit: what caused the "Error: Fiber Interlock" on its display in one photo, and whether it clears
    with the collimator connected.
@@ -732,8 +735,9 @@ after IPG's 5 mm affixed collimator.
 1. Is the MX120 coming, and if not, can 1PA-12 serve the laser?
 2. Spare spaces in 1PA for one or two new 120 V 20 A circuits.
 3. Can the laser's cord-and-plug count as its disconnect under a lockout procedure?
-4. Where the cooling run's CW-5000DI recirculator (about 6 A, inrush 10–15 A) plugs in: neither of FT-1's two
-   circuits has 6 A to spare in the controls run's plan, and the counter circuit 1PA-20 is a GFCI.
+4. Where the cooling run's CW-5000DI recirculator plugs in: it needs 6 A to spare (inrush 10–15 A), which neither
+   of FT-1's two circuits has in the controls run's plan, and the counter circuit 1PA-20 is a GFCI.
+5. If the used Seoul laser is bought: fitting a NEMA 5-20P (a 6-20P on plan C) to its bare-ended mains cord.
 
 ## Files
 
