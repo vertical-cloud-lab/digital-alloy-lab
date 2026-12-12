@@ -2,7 +2,7 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 94 rows. The 60 that change something the safety run's gate (`gate.py` 1.13) models were checked with it
+There are 94 rows. The 60 that change something the safety run's gate (`gate.py` 1.14) models were checked with it
 (57 calls). Four more are marked as passing without a call, because the gate's baseline already assumes them: the
 plug lockouts, the 12 AWG cord, the test record (the baseline's acceptance route) and the contactor stage (what makes
 the baseline's PL d true, item 6). The other 30 change nothing it models. Nine are marked as failing: eight fail the
@@ -458,21 +458,23 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   power factor 0.95, because IPG publishes no input current.
 - **Safety gate.** Each row that changes something the gate models is merged onto `gate.baseline()` with
   `gate.with_changes()` and checked with `gate.check()`. The gate is the safety run's
-  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.13 at `9e82589b`), and
+  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.14 at `ce7c203e`), and
   [`out/gate-results.json`](out/gate-results.json) keeps every call. Every gate version this run used (1.0, 1.4, 1.5
-  and 1.7 to 1.13; 1.1-1.3 and 1.6 came out between its runs and weren't run) gave the same passes and failures on the
-  rows then present (`out/gate-results.json` at earlier commits keeps each run, e.g. 1.10 at `9636a605`); the one row
-  added after 1.10 (`EL-PSU-HEAD-48V`) was checked with 1.11 to 1.13. 1.8 also wants each circuit's receptacle rating
-  and its E1.0 assignment, 1.9 a lockable disconnect for a hardwired circuit, and 1.10 Facilities' confirmation for a
-  new circuit that E1.0 assigns to an instrument; every circuit here gives its receptacle rating and E1.0 assignment
-  and is cord-and-plug, and no new circuit here is one E1.0 assigns, so each passes on the numbers, not on a default.
-  1.11 changes the powder-name checks, GAS-06's nitrogen rule and LAS-05's duplicate check; these rows reach GAS-06
-  only through its ppm-O₂ clauses, which didn't change, and touch neither of the others. 1.12 credits a non-reactive
-  powder only by a closed list of names, and no rule changed; no row here sets the powder, and every call came out as
-  under 1.11. 1.13 rates panels and windows with EN 12254's beam-size factor; no row here puts a rated panel or window
-  in the beam, and every call came out as under 1.12. The gate takes a relay's PL from its maker and has no field for
-  cross-monitoring, so the LG5924 passes it and is marked as failing here instead (item 6). `schedule.py` also merges
-  each bundle's rows into one design and checks that, over every area. All ten bundles pass
+  and 1.7 to 1.14; 1.1-1.3 and 1.6 came out between its runs and weren't run) gave the same passes and failures on the
+  rows then present (`out/gate-results.json` at earlier commits keeps each run, e.g. 1.10 at `9636a605`); the two rows
+  added after 1.10 were checked only with the later versions: `EL-PSU-HEAD-48V` with 1.11 to 1.14,
+  `EL-CIRC-BORROW-RECIRC` with 1.13 and 1.14. 1.8 also wants each circuit's receptacle rating and its E1.0 assignment,
+  1.9 a lockable disconnect for a hardwired circuit, and 1.10 Facilities' confirmation for a new circuit that E1.0
+  assigns to an instrument; every circuit here gives its receptacle rating and E1.0 assignment and is cord-and-plug,
+  and no new circuit here is one E1.0 assigns, so each passes on the numbers, not on a default. 1.11 changes the
+  powder-name checks, GAS-06's nitrogen rule and LAS-05's duplicate check; these rows reach GAS-06 only through its
+  ppm-O₂ clauses, which didn't change, and touch neither of the others. 1.12 credits a non-reactive powder only by a
+  closed list of names, and no rule changed; no row here sets the powder, and every call came out as under 1.11. 1.13
+  rates panels and windows with EN 12254's beam-size factor; no row here puts a rated panel or window in the beam, and
+  every call came out as under 1.12. 1.14 narrows the powder list and refuses a rating tested with a beam under 1 mm;
+  no row here sets either, and every call came out as under 1.13. The gate takes a relay's PL from its maker and has
+  no field for cross-monitoring, so the LG5924 passes it and is marked as failing here instead (item 6). `schedule.py`
+  also merges each bundle's rows into one design and checks that, over every area. All ten bundles pass
   ([`controls-schedule.md`](out/controls-schedule.md)), on the gate baseline's `achieved_pl = "d"`, which item 6 shows
   isn't established until IPG rates the laser's loops or the contactor stage goes in.
 - **Reads** ([`reads.csv`](reads.csv)): opened pages (WebFetch), the lab Pi rig (headed Chrome through a lab Pi) for

@@ -14,8 +14,8 @@
   "pc"
  ],
  "gate": {
-  "source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at 9e82589b",
-  "version": "1.13"
+  "source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at ce7c203e",
+  "version": "1.14"
  },
  "bundle_gate": {
   "as drawn, base Dell PC": {

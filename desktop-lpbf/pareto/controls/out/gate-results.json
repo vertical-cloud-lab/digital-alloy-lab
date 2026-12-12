@@ -1,6 +1,6 @@
 {
- "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at 9e82589b",
- "gate_version": "1.13",
+ "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at ce7c203e",
+ "gate_version": "1.14",
  "results": [
   {
    "option_id": "EL-CIRC-A-PC",
