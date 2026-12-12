@@ -24,6 +24,7 @@ import pathlib
 import random
 import sys
 import time
+from collections import defaultdict
 
 import numpy as np
 
@@ -188,6 +189,63 @@ def write_pareto(res, path):
                         "yes" if byu_assembles(d) else "no"])
 
 
+OUTSRC_BEST = HERE.parent / "outsourced-parts" / "out" / "best.csv"
+OUTSRC_BEST_SRC = "desktop-lpbf/pareto/outsourced-parts/out/best.csv"
+_OB = {}
+
+
+def _outsrc_best():
+    """The outsourced-parts run's picks per piece (merged in PR 404): best, floor, cheapest and fastest routes."""
+    if not _OB and OUTSRC_BEST.exists():
+        _OB.update({x["pid"]: x for x in csv.DictReader(open(OUTSRC_BEST))})
+    return _OB
+
+
+def _vendor_of_route(route):
+    """'Xometry CNC, economy' -> 'Xometry'; 'OSH Cut flat, standard' -> 'OSH Cut'; 'SendCutSend, 28a-...' -> 'SendCutSend'."""
+    v = route.split(",")[0].strip()
+    for tail in (" CNC", " flat"):
+        v = v[:-len(tail)] if v.endswith(tail) else v
+    return v
+
+
+def _vendor_table(rows, full):
+    """Each vendor's lines and how its order is bought, as the order model boxes them (fast-track/orders/mock_orders.py:
+    a vendor's lines a box, a box at $3,500 or more before tax a PO); made parts are one order a vendor."""
+    how = defaultdict(set)
+    for (vk, rel, grp), xs in full["sched"]["boxes"].items():
+        for x in xs:
+            ch = x.get("channel", "PCard")
+            how[vk].add({"PCard": "card", "eBay": "eBay (card)", "PO": "purchase order"}.get(ch, ch))
+    made = defaultdict(float)                     # (vendor, T3 stage?) -> the made-part order's high end
+    for x in rows:
+        if str(x["group"]).startswith("made part"):
+            made[(x["vendor"], x["stage"] == "FT-1T3")] += float(x["high_usd"])
+    by = defaultdict(lambda: [0, 0.0, 0.0, []])
+    for x in rows:
+        b = by[x["vendor"] or "?"]
+        b[0] += 1
+        b[1] += float(x["low_usd"])
+        b[2] += float(x["high_usd"])
+        b[3].append(x["id"])
+    out = ["", "## Vendors (each line's vendor; how the order is bought)", "",
+           "| Vendor | Lines | Low | High | Bought by | Line ids |", "|---|---:|---:|---:|---|---|"]
+    for v, (n, lo, hi, ids) in sorted(by.items(), key=lambda kv: -kv[1][2]):
+        if v in ("lab", "lab H2D", "BYU shop"):
+            ch = "BYU (no purchase)"
+        elif v in how:
+            ch = " and ".join(sorted(how[v]))
+        else:
+            parts = [(t3, made[(v, t3)]) for t3 in (False, True) if made.get((v, t3))]
+            ch = "; ".join(("T3 pieces' order" if t3 else "made-part order") + f" ${x * (1 + E.TAX):,.0f} with tax, " +
+                           ("a PO" if x * (1 + E.TAX) >= 3500 else "card") for t3, x in parts) or "order"
+        out.append(f"| {v} | {n} | ${lo:,.0f} | ${hi:,.0f} | {ch} | {', '.join(ids[:12])}"
+                   f"{' ...' if len(ids) > 12 else ''} |")
+    out += ["", "Before tax and the shipping allowance. Prices of the T3 pieces on a mixed route are the outsourced-parts "
+            "run's per-piece quotes; the all-in carries the set as its level's lump sum."]
+    return out
+
+
 def bom(r, folder):
     """The front point's lines by vendor, with status and source, and its BYU-side work."""
     d = r["design"]
@@ -221,6 +279,18 @@ def bom(r, folder):
                                      low_usd=float(xr["xometry_ft1_least_usd"]), high_usd=float(xr["xometry_ft1_least_usd"]),
                                      stage="FT-1T3", status="quote", group="made part: T3",
                                      source=f"{S.XOM_SRC} {xr['xometry_quote'] if 'xometry_quote' in xr else ''}"))
+                elif d["t3_route"] in ("mix_cheap", "mix_fast") and p in _outsrc_best():
+                    # the outsourced-parts run's pick for the piece (cheapest or fastest quote with the drawing's fits
+                    # in front of the vendor); the all-in prices the set as the level's lump sum
+                    k = "cheapest" if d["t3_route"] == "mix_cheap" else "fastest"
+                    b = _outsrc_best()[p]
+                    lv_ = S.LEVELS["t3_route"][d["t3_route"]].meta["usd"]
+                    rows.append(dict(id=p, item=xr["name"][:120], vendor=_vendor_of_route(b[f"{k}_route"]),
+                                     qty=xr["qty_ft1"], low_usd=float(b[f"{k}_usd"]), high_usd=float(b[f"{k}_usd"]),
+                                     stage="FT-1T3", status="quote",
+                                     group=f"made part: T3 ({b[f'{k}_route'][:40]}, {b[f'{k}_lead_days']} days)",
+                                     source=f"{OUTSRC_BEST_SRC} {b[f'{k}_option']}; the all-in carries the 14 pieces "
+                                     f"as the level's ${lv_[0]:,.0f}-{lv_[1]:,.0f} (c80cb04a)"))
                 else:
                     rows.append(dict(id=p, item=xr["name"][:120], vendor="BYU shop", qty=xr["qty_ft1"], low_usd=0,
                                      high_usd=0, stage="FT-1T3", status="estimate", group="made part: T3 (BYU shop "
@@ -243,10 +313,25 @@ def bom(r, folder):
            "|---|---:|---:|---:|---|"]
     for row in full["rows"]:
         md.append(f"| {row[0]} | ${row[1]:,.0f} | ${row[2]:,.0f} | ${row[3]:,.0f} | {row[5]} |")
+    md += _vendor_table(rows, full)
+    lab_note = next((x[5] for x in full["rows"] if str(x[0]).startswith("Assembly and commissioning labor")), "")
+    cab = next((x[0] for x in full["rows"] if str(x[0]).startswith("Control cabinet build")), "")
+    own = [x for x in rows if x["vendor"] in ("lab", "lab H2D", "BYU shop")]
     md += ["", "## BYU-side work", "",
            f"- Assembly, commissioning, orders and hand work: {r['labor_h'][0]:.0f} / {r['labor_h'][1]:.0f} / "
-           f"{r['labor_h'][2]:.0f} h at ${E.LABOR_RATE:.0f}/h",
+           f"{r['labor_h'][2]:.0f} h at ${E.LABOR_RATE:.0f}/h" + (f" ({lab_note})" if lab_note else ""),
            f"- BYU shop: {r['shop_h'][0]:.1f} / {r['shop_h'][1]:.1f} / {r['shop_h'][2]:.1f} h at ${E.SHOP_RATE:.0f}/h"]
+    if cab:
+        md.append(f"- {cab}")
+    if own:
+        md.append("- Made by BYU's own hands, not bought: " + "; ".join(
+            f"{x['id']} {x['item'][:60]} ({x['vendor']}{', ' + x['group'].split(': ', 1)[-1][:50] if x['group'] else ''})"
+            for x in own))
+    fac = [S.LEVELS[v][d[v]].label for v in ("circuits", "cooling") if d.get(v) not in (None, "na")]
+    if fac:
+        md.append("- BYU Facilities (not the lab crew; in the price as facility work): " + "; ".join(fac))
+    if d.get("field_eval") not in (None, "na"):
+        md.append(f"- Outside agency: {S.LEVELS['field_eval'][d['field_eval']].label}")
     if full.get("chain_early"):
         md += ["", "## Critical chain (expected durations; the gate's approvals at their expected weeks)", ""]
         md += [f"- {n}: day {x}" for n, x in full.get("chain_mid", [])]
@@ -415,7 +500,19 @@ def main():
     ap.add_argument("--all-toggles", action="store_true")
     ap.add_argument("--no-bom", action="store_true")
     ap.add_argument("--with-shop", action="store_true", help="also the BYU-shop routes (not 'BYU only assembles')")
+    ap.add_argument("--bom-only", action="store_true", help="rewrite bom/ for the points in front.csv, no sweep")
     a = ap.parse_args()
+    if a.bom_only:
+        for old in (HERE / "bom").glob("*"):
+            old.unlink()
+        for row in csv.DictReader(open(HERE / "front.csv")):
+            d = {v: row[v] for v in VARS}
+            r = E.evaluate(d)
+            r["id"] = design_id(d)
+            assert r["id"] == row["id"], (r["id"], row["id"])
+            bom(r, HERE / "bom")
+        print("bom/ rewritten for", len(list((HERE / "bom").glob("*.md"))), "points")
+        return
     global ASSEMBLE_ONLY
     if a.with_shop:
         ASSEMBLE_ONLY = False

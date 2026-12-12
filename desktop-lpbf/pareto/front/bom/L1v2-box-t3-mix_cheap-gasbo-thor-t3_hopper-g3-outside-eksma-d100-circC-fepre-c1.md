@@ -53,10 +53,67 @@
 | Assembly and commissioning labor at $30/h | $6,569 | $9,175 | $11,781 | 20.0-38.0 days x 8 h x 1, 20 h hand work, 9-27 h changes, 47 orders, 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | desktop-lpbf/pareto/controls/hours.py and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
 
+## Vendors (each line's vendor; how the order is bought)
+
+| Vendor | Lines | Low | High | Bought by | Line ids |
+|---|---:|---:|---:|---|---|
+| Laservision USA | 1 | $7,099 | $12,598 | purchase order | S9 |
+| McMaster | 23 | $4,387 | $6,548 | card | F1, H3, H4, G1, G3, G4, G7, G9, G10, G10d, E6, E8 ... |
+| L1v2 seller, import (PO: over the card limit) | 1 | $4,266 | $4,766 | purchase order | L1v2 |
+| Thorlabs | 5 | $3,787 | $3,862 | card | S2, S7, S10, TH1, TH2 |
+| Xometry | 16 | $3,702 | $3,702 | made-part order $2,797 with tax, card; T3 pieces' order $1,181 with tax, card | MK-02a, MK-03, MK-04, MK-05, MK-06a, MK-07, MK-09c, MK-10a, MK-10c, MK-15c, MK-22b, MK-06c ... |
+| McMaster (dust vacuum) | 1 | $0 | $3,190 | card | S20 |
+| Zaber | 3 | $3,162 | $3,162 | card | M1d, C5a, ZU1 |
+| Solutions Direct | 2 | $1,694 | $2,500 | card | C6, E1 |
+| 80/20 Inc. | 4 | $1,368 | $2,468 | card | L12, E4, C6b, B10 |
+| Uline | 11 | $1,539 | $2,040 | card | S11, S12, S13, S14, S16, S21, S22, S24, S26, S27, S28 |
+| Kele | 2 | $1,216 | $1,938 | card | G6, S4 |
+| Digi-Key | 9 | $1,511 | $1,742 | card | L7, L11, S1, S5, S6, C4, E7, S8, JB1 |
+| eBay: scan head | 1 | $1,286 | $1,360 | eBay (card) | L3 |
+| Global Industrial | 3 | $1,251 | $1,251 | card | S15, S17, B1 |
+| Wire-EDM shop | 1 | $350 | $1,250 | card | F1e |
+| Edmund Optics | 1 | $1,041 | $1,150 | card | L8b |
+| OSH Cut | 18 | $1,101 | $1,101 | made-part order $1,105 with tax, card; T3 pieces' order $77 with tax, card | MK-01, MK-02b, MK-02c, MK-02d, MK-02e, MK-08d, MK-08e, MK-09a, MK-09d, MK-09e, MK-09f, MK-12 ... |
+| Local gas supplier | 2 | $360 | $1,000 | card | G2, G2b |
+| Digilent | 1 | $815 | $965 | card | C3 |
+| TRC Electronics | 2 | $598 | $918 | card | L6, H2b |
+| Safety Emporium | 1 | $796 | $796 | card | S19 |
+| Alpha Omega | 1 | $0 | $791 | card | G8 |
+| eBay: O2 analyzer | 1 | $650 | $780 | eBay (card) | G5 |
+| OSH Cut (fixturing plates) | 3 | $460 | $750 | card | B2, B5, B9 |
+| EKSMA Optics | 1 | $526 | $676 | card | L9 |
+| JMAC Supply | 1 | $670 | $670 | card | S23 |
+| Refurbished PC seller | 1 | $415 | $600 | card | C1 |
+| TEYU CW-5000DI seller | 1 | $450 | $600 | card | L10a |
+| eBay: f-theta lens | 1 | $0 | $540 | eBay (card) | L4 |
+| Global Test Supply | 1 | $390 | $467 | card | G1b |
+| LulzBot | 2 | $280 | $420 | card | H1, H1t3 |
+| eBay: RTC4 card | 1 | $400 | $400 | eBay (card) | L5b |
+| PartsSource | 1 | $387 | $387 | card | S18 |
+| AutomationDirect | 1 | $256 | $276 | card | H5 |
+| JLCCNC | 2 | $151 | $151 | T3 pieces' order $162 with tax, card | MK-27a, MK-27c |
+| Adafruit | 1 | $100 | $140 | card | C2 |
+| Glove bag seller | 1 | $117 | $130 | card | GB1 |
+| Mouser | 1 | $114 | $129 | card | C5b |
+| SendCutSend | 8 | $81 | $81 | made-part order $41 with tax, card; T3 pieces' order $45 with tax, card | MK-08a, MK-08b, MK-08c, MK-28a, MK-28b, MK-28c, MK-28d, MK-30 |
+| Hopper bits seller | 1 | $30 | $80 | card | M3 |
+| Tameson | 1 | $20 | $61 | card | M1e |
+| Safety sign seller | 1 | $20 | $60 | card | S25 |
+| Woodcraft | 1 | $15 | $35 | card | B8 |
+| JLC3DP | 2 | $26 | $26 | made-part order $27 with tax, card | MK-11a, MK-11b |
+| lab | 1 | $0 | $0 | BYU (no purchase) | MK-03s |
+| lab H2D | 2 | $0 | $0 | BYU (no purchase) | MK-17b, MK-18a |
+
+Before tax and the shipping allowance. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
+
 ## BYU-side work
 
-- Assembly, commissioning, orders and hand work: 269 / 388 / 531 h at $30/h
+- Assembly, commissioning, orders and hand work: 269 / 388 / 531 h at $30/h (20.0-38.0 days x 8 h x 1, 20 h hand work, 9-27 h changes, 47 orders, 18 h for the safety and circuit rows)
 - BYU shop: 0.0 / 0.0 / 0.0 h at $65/h
+- Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate)
+- Made by BYU's own hands, not bought: MK-03s Macor standoffs (4) (lab, hand: diamond saw, drill, lap (H4's Macor rod)); MK-17b FT-0 lead terminal bracket under the gland (bent sheet) (lab H2D, printed on the H2D (PC)); MK-18a Guide-laser target stand (lab H2D, printed on the H2D (PC))
+- BYU Facilities (not the lab crew; in the price as facility work): plan C: laser on 1PA-3,5 at 208 V (receptacle changed), cabinet on 1PA-12: no new circuit; building chilled water through a loop of its own (water-cooled lasers)
+- Outside agency: field evaluation booked during procurement for the week after assembly
 
 ## Critical chain (expected durations; the gate's approvals at their expected weeks)
 

@@ -98,13 +98,16 @@ def main():
          f"**Knee: `{kid}`**", "",
          f"- All-in price ${r500(k.price_low_usd):,} / ${r500(k.price_expected_usd):,} / ${r500(k.price_high_usd):,} "
          f"(low / expected / high)",
-         f"- Weeks to first coupons {k.weeks_low:.1f} / {k.weeks_expected:.1f} / {k.weeks_high:.1f} working weeks "
-         f"from a Monday Dec 14 order",
+         f"- Weeks to first print ({'first E8 bars' if str(getattr(k, 'bed', '')) in ('t3', 'd40_then_t3') else 'first coupons'}) "
+         f"{k.weeks_low:.1f} / {k.weeks_expected:.1f} / {k.weeks_high:.1f} working weeks from a Monday Dec 14 order",
          f"- Function score {k.function_score:.2f}; safety gate: {k.safety_pass}",
          f"- BOM with a vendor on every line and the BYU-side work: [`bom/{kid}.md`](bom/{kid}.md)", "",
-         "How it is picked: among front points that pass the safety gate and reach first coupons within 6 working "
+         "How it is picked: among front points that pass the safety gate and reach first print within 6 working "
          "weeks (expected), the one nearest the ideal corner after scaling each objective to 0-1 over the whole front "
-         "(function up, weeks down, price down, equal weight).", ""]
+         "(function up, weeks down, price down, equal weight)" + (
+             "; no front point is within 6 weeks, so the whole front is the candidate set" if not any(
+                 float(x["weeks_expected"]) <= 6.0 for x in __import__("csv").DictReader(open(os.path.join(HERE, "front.csv"))))
+             else "") + ".", ""]
     L += what_would_change(p, nb, k)
     L += ["## How stable it is", "",
          "Share of 1,000 random function-weight draws (Dirichlet around the default weights, mini-bar value "

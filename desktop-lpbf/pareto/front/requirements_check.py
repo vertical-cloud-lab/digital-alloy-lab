@@ -104,6 +104,19 @@ def orders(d):
         for vk, hi in made.items():
             out[(vk, "made")] = dict(vendor=vk, total_hi=hi, total_ship_lo=hi,
                                      channel="PO" if hi >= CARD_ORDER else "PCard", order_wd=0)
+        if d.get("t3_route") in ("mix_cheap", "mix_fast") and d["bed"] in ("t3", "d40_then_t3"):
+            # the T3 pieces: the outsourced-parts run's cheapest or fastest quote each, one order a vendor for the T3
+            # stage (the order model splits a vendor's lines by stage)
+            import run_front as RF
+            k = "cheapest" if d["t3_route"] == "mix_cheap" else "fastest"
+            t3 = defaultdict(float)
+            for p in S.T3_PIECES:
+                b = RF._outsrc_best().get(p)
+                if b:
+                    t3[RF._vendor_of_route(b[f"{k}_route"])] += float(b[f"{k}_usd"]) * (1 + E.TAX)
+            for vk, hi in t3.items():
+                out[(vk, "made T3")] = dict(vendor=vk + " (T3 pieces)", total_hi=hi, total_ship_lo=hi,
+                                            channel="PO" if hi >= CARD_ORDER else "PCard", order_wd=0)
     return out, full
 
 

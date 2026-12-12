@@ -20,6 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
+PRICE = "price_ex_facility_expected_usd"   # R-ALLIN with R-FACILITY-APART: circuits, exhaust run, field evaluation apart
 HERE = pathlib.Path(__file__).resolve().parent
 INK, INK2, GRID, CLOUD = "#191919", "#666666", "#e6e6e6", "#c9c9c9"
 BOX = dict(facecolor="white", edgecolor="none", pad=2.0, alpha=1.0)
@@ -43,11 +44,11 @@ def main():
             if r["safety_pass"] == "yes" and r["dominated"] == "yes":
                 cloud_w.append(float(r["weeks_expected"]))
                 cloud_f.append(float(r["function_score"]))
-                cloud_p.append(float(r["price_expected_usd"]))
+                cloud_p.append(float(r["price_ex_facility_expected_usd"]))
     plt.rcParams.update({"font.size": 18, "font.family": "DejaVu Sans", "axes.titlesize": 22, "axes.labelsize": 20})
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(19.2, 10.8), dpi=100, sharex=True)
     fig.subplots_adjust(left=0.06, right=0.985, top=0.80, bottom=0.17, wspace=0.18)
-    for ax, ys, cy in ((a1, "function_score", cloud_f), (a2, "price_expected_usd", cloud_p)):
+    for ax, ys, cy in ((a1, "function_score", cloud_f), (a2, PRICE, cloud_p)):
         ax.scatter(cloud_w, cy, s=6, color=CLOUD, alpha=0.25, lw=0, rasterized=True, zorder=1)
         for key, label, color, mk in GROUPS:
             pts = [r for r in front if group(r["laser"]) == key]
@@ -78,7 +79,7 @@ def main():
     a1.set_title("Function", color=INK, loc="left", pad=34)
     a2.set_ylim(30000, 125000)
     a2.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, p: f"${v / 1000:.0f}k"))
-    a2.set_ylabel("All-in price, expected (USD)", color=INK)
+    a2.set_ylabel("All-in price, expected (facility work apart)", color=INK)
     a2.set_title("Price", color=INK, loc="left", pad=34)
     a2.axhline(35000, color=INK, lw=2, zorder=2)
     a2.text(1.7, 36500, "$35,000 threshold: nothing that passes the gate is under it", color=INK, fontsize=16,
@@ -90,18 +91,18 @@ def main():
     if pk in byid:
         r = byid[pk]
         a1.annotate(f"the pick:\nL1, Ø40 then T3 (E8 bars),\n110 L/min gas recipe\n"
-                    f"{float(r['weeks_expected']):.1f} wk, ${float(r['price_expected_usd']) / 1000:,.1f}k, "
+                    f"{float(r['weeks_expected']):.1f} wk, ${float(r[PRICE]) / 1000:,.1f}k, "
                     f"F = {float(r['function_score']):.2f}", (float(r["weeks_expected"]), float(r["function_score"])),
                     xytext=(1.7, 0.50), fontsize=15, color=INK, bbox=BOX, arrowprops=dict(arrowstyle="-", color=INK2, lw=1.5))
-        a2.annotate("the pick", (float(r["weeks_expected"]), float(r["price_expected_usd"])), xytext=(3.2, 112000),
+        a2.annotate("the pick", (float(r["weeks_expected"]), float(r[PRICE])), xytext=(3.2, 108000),
                     fontsize=15, color=INK, bbox=BOX, arrowprops=dict(arrowstyle="-", color=INK2, lw=1.5))
     if pf in byid:
         r = byid[pf]
         a1.annotate(f"fastest real part:\nL1, Ø40 bed,\n47 L/min gas recipe\n{float(r['weeks_expected']):.1f} wk, "
-                    f"${float(r['price_expected_usd']) / 1000:,.1f}k, F = {float(r['function_score']):.2f}",
+                    f"${float(r[PRICE]) / 1000:,.1f}k, F = {float(r['function_score']):.2f}",
                     (float(r["weeks_expected"]), float(r["function_score"])), xytext=(1.7, 0.18), fontsize=15,
                     color=INK, bbox=BOX, arrowprops=dict(arrowstyle="-", color=INK2, lw=1.5))
-        a2.annotate("fastest real part", (float(r["weeks_expected"]), float(r["price_expected_usd"])),
+        a2.annotate("fastest real part", (float(r["weeks_expected"]), float(r[PRICE])),
                     xytext=(2.0, 70000), fontsize=15, color=INK, bbox=BOX, arrowprops=dict(arrowstyle="-", color=INK2, lw=1.5))
     a2.text(12.4, 31500, "designs with a new laser (15-23 weeks) are off the right edge", color=INK2, fontsize=13,
             ha="right", va="bottom")
@@ -118,8 +119,8 @@ def main():
     fig.text(0.06, 0.045, f"{n} front points where BYU only assembles; all pass the strict safety gate, with the "
              "safety kit (#412) in every bill. Weeks: working weeks from a Monday Dec 14 order, holidays out.",
              fontsize=14, color=INK2)
-    fig.text(0.06, 0.015, "Price: all-in, facility work included. Sources: desktop-lpbf/pareto/front/front.csv, "
-             "pareto.csv.gz; each point's lines and their sources in front/bom/. Made by synthesis_plot.py.",
+    fig.text(0.06, 0.015, "Price: all-in, CB 154 facility work apart (circuits, exhaust run, field evaluation). Sources: "
+             "front/front.csv, pareto.csv.gz; each point's lines in front/bom/. Made by synthesis_plot.py.",
              fontsize=14, color=INK2)
     fig.savefig(HERE / "synthesis_front.png", dpi=100)
     print("synthesis_front.png")

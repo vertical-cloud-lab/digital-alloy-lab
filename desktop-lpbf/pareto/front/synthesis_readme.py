@@ -36,6 +36,12 @@ def usd(x):
     return f"${r500(x):,}"
 
 
+def usd_line(x):
+    """A line of the all-in: to the nearest $500, but a small line says so instead of reading $0."""
+    x = float(x)
+    return "$0" if abs(x) < 0.5 else ("under $250" if x < 250 else usd(x))
+
+
 def short(pid):
     return pid.replace("-thor", "").replace("-eksma", "").replace("-fepre", "")
 
@@ -87,22 +93,23 @@ def main():
         f"([`front/with_shop/`](front/with_shop/)).", "",
         f"- **The pick once the requirements are applied:** [`{short(pk)}`](front/bom/{pk}.md), "
         f"function {float(K['function_score']):.2f}, **{float(K['weeks_expected']):.1f} weeks** to first E8 bars "
-        f"({float(K['weeks_low']):.1f}-{float(K['weeks_high']):.1f}), **{usd(K['price_expected_usd'])} all-in** "
-        f"({usd(K['price_low_usd'])}-{usd(K['price_high_usd'])}), {usd(K['price_ex_facility_expected_usd'])} without "
-        "facility work.",
+        f"({float(K['weeks_low']):.1f}-{float(K['weeks_high']):.1f}), **{usd(K['price_ex_facility_expected_usd'])} "
+        f"all-in** ({usd(K['price_ex_facility_low_usd'])}-{usd(K['price_ex_facility_high_usd'])}) with CB 154's "
+        f"facility work apart; {usd(K['price_expected_usd'])} with it.",
         f"- **The fastest real part:** [`{short(pf)}`](front/bom/{pf}.md), function "
         f"{float(Fp['function_score']):.2f}, {float(Fp['weeks_expected']):.1f} weeks to first coupons on the Ø40 "
-        f"plate, {usd(Fp['price_expected_usd'])} all-in ({usd(Fp['price_ex_facility_expected_usd'])} without facility "
+        f"plate, {usd(Fp['price_ex_facility_expected_usd'])} all-in ({usd(Fp['price_expected_usd'])} with facility "
         "work).",
         f"- **The knee by the optimizer's own rule** (nearest the ideal corner): [`{short(knee)}`](front/bom/{knee}.md), "
-        f"{float(byid[knee]['weeks_expected']):.1f} weeks, {usd(byid[knee]['price_expected_usd'])}, function "
+        f"{float(byid[knee]['weeks_expected']):.1f} weeks, {usd(byid[knee]['price_ex_facility_expected_usd'])} all-in, "
+        f"function "
         f"{float(byid[knee]['function_score']):.2f}. Its gas case isn't mesh-converged (below), so the pick above "
         "swaps in the gas run's recipe.",
         f"- **Fastest on the front:** [`{short(fastest['id'])}`](front/bom/{fastest['id']}.md), "
-        f"{float(fastest['weeks_expected']):.1f} weeks, {usd(fastest['price_expected_usd'])}. **Cheapest:** "
-        f"[`{short(cheapest['id'])}`](front/bom/{cheapest['id']}.md), {usd(cheapest['price_expected_usd'])} "
-        f"({usd(cheapest['price_ex_facility_expected_usd'])} without facility work), "
-        f"{float(cheapest['weeks_expected']):.1f} weeks.",
+        f"{float(fastest['weeks_expected']):.1f} weeks, {usd(fastest['price_ex_facility_expected_usd'])} all-in. "
+        f"**Cheapest:** [`{short(cheapest['id'])}`](front/bom/{cheapest['id']}.md), "
+        f"{usd(cheapest['price_ex_facility_expected_usd'])} all-in ({usd(cheapest['price_expected_usd'])} with facility "
+        f"work), {float(cheapest['weeks_expected']):.1f} weeks.",
     ]
     s = block("headline", "\n".join(head), s)
 
@@ -116,11 +123,12 @@ def main():
             ("cool_fast", "Facilities in 2 weeks"), ("dump_fast", "EKSMA dump in stock"),
             ("field_fast", "field evaluation as assembly ends"), ("laser_ok", "the used laser passes"),
             ("all_five", "all five at once")]
-    P = ["| Scenario | " + " | ".join(f"{role}: `{short(pid)[:38]}`" for role, pid in roles) + " |",
+    P = ["| Scenario | " + " | ".join(f"[{role}](front/bom/{pid}.md)" for role, pid in roles) + " |",
          "|---|" + "---|" * len(roles)]
-    P.append("| **The plan** (weeks low / exp / high; price expected) | " + " | ".join(
+    P.append("| **The plan** (weeks low / exp / high; all-in expected, and with facility work) | " + " | ".join(
         f"{res['plan'][pid]['weeks'][0]:.1f} / **{res['plan'][pid]['weeks'][1]:.1f}** / "
-        f"{res['plan'][pid]['weeks'][2]:.1f}; {usd(res['plan'][pid]['price'][1])}" if pid in res["plan"] else "n/a"
+        f"{res['plan'][pid]['weeks'][2]:.1f}; {usd(res['plan'][pid]['price_ex_facility'][1])} "
+        f"({usd(res['plan'][pid]['price'][1])})" if pid in res["plan"] else "n/a"
         for _, pid in roles) + " |")
     for key, text in scen:
         cells = []
@@ -129,19 +137,23 @@ def main():
                 cells.append("n/a")
                 continue
             a, b = res["plan"][pid], res[key][pid]
-            dw, dp = b["weeks"][1] - a["weeks"][1], b["price"][1] - a["price"][1]
+            dw = b["weeks"][1] - a["weeks"][1]
+            dp = b["price_ex_facility"][1] - a["price_ex_facility"][1]
+            dfac = (b["price"][1] - a["price"][1]) - dp
             dh = b["weeks"][2] - a["weeks"][2]
-            cells.append(("no change" if abs(dw) < 0.005 and abs(dh) < 0.005 and abs(dp) < 250 else
-                          f"{dw:+.2f} wk" + (f" (high {dh:+.1f})" if abs(dh) >= 0.05 else "") +
-                          (f", {'+' if dp > 0 else '-'}${abs(r500(dp)):,}" if abs(dp) >= 250 else "")))
+            cells.append(("no change" if abs(dw) < 0.005 and abs(dh) < 0.005 and abs(dp) < 250 and abs(dfac) < 250
+                          else f"{dw:+.2f} wk" + (f" (high {dh:+.1f})" if abs(dh) >= 0.05 else "") +
+                          (f", {'+' if dp > 0 else '-'}${abs(r500(dp)):,}" if abs(dp) >= 250 else "") +
+                          (f", facility work {'+' if dfac > 0 else '-'}${abs(r500(dfac)):,}" if abs(dfac) >= 250
+                           else "")))
         P.append(f"| {text} | " + " | ".join(cells) + " |")
     s = block("picks", "\n".join(P), s)
 
     # ---- the front ----------------------------------------------------------------------------------------------
     T = ["| # | Point (its BOM) | Laser | Bed | Gas | Frame | Crew | Safety | Function | Weeks: low / **exp** / "
-         "high | Price all-in: low / **exp** / high | Exp. without facility work | Hard thresholds failed | Goals "
-         "and preferences missed |",
-         "|---:|---|---|---|---|---|---:|---|---:|---|---|---:|---|---|"]
+         "high | All-in, facility work apart: low / **exp** / high | Facility work, exp. | With facility work, exp. | "
+         "Hard thresholds failed | Goals and preferences missed |",
+         "|---:|---|---|---|---|---|---:|---|---:|---|---|---:|---:|---|---|"]
     for i, r in enumerate(front, 1):
         pid = r["id"]
         q = req[pid]
@@ -151,9 +163,10 @@ def main():
             f"| {i} | [`{short(pid)}`]({b}.md){mark} | {r['laser']} | {BED.get(r['bed'], r['bed'])} | {gas_of(r)} | "
             f"{FRAME.get(r['frame'], r['frame'])} | {r['crew']} | pass | [{float(r['function_score']):.2f}]"
             f"({b}.md#{ANCH_FN}) | [{float(r['weeks_low']):.1f} / **{float(r['weeks_expected']):.1f}** / "
-            f"{float(r['weeks_high']):.1f}]({b}.md#{ANCH_WK}) | [{usd(r['price_low_usd'])} / "
-            f"**{usd(r['price_expected_usd'])}** / {usd(r['price_high_usd'])}]({b}.md#{ANCH_PR}) | "
-            f"[{usd(r['price_ex_facility_expected_usd'])}]({b}.csv) | {q['hard_fails'].replace(' ', ', ') or 'none'} | "
+            f"{float(r['weeks_high']):.1f}]({b}.md#{ANCH_WK}) | [{usd(r['price_ex_facility_low_usd'])} / "
+            f"**{usd(r['price_ex_facility_expected_usd'])}** / {usd(r['price_ex_facility_high_usd'])}]({b}.md#{ANCH_PR}) | "
+            f"{usd(r['price_facility_expected_usd'])} | [{usd(r['price_expected_usd'])}]({b}.csv) | "
+            f"{q['hard_fails'].replace(' ', ', ') or 'none'} | "
             f"{q['goals_missed'].replace(' ', ', ') or 'none'} |")
     s = block("front", "\n".join(T), s)
 
@@ -176,13 +189,32 @@ def main():
     d = {v: K[v] for v in S.ORDER}
     full = E.evaluate(d, detail=True)
     M = ["| All-in line | Low | Expected | High | Source |", "|---|---:|---:|---:|---|"]
+    fac_rows = [row for row in full["rows"] if any(k in str(row[0]) for k in E.FACILITY_ROW_KEYS)]
+    fac_cont = [E.CONTINGENCY * sum(row[i + 1] for row in fac_rows) for i in range(3)]
     for row in full["rows"]:
-        M.append(f"| {row[0][:110]} | {usd(row[1])} | {usd(row[2])} | {usd(row[3])} | {str(row[5])[:110]} |")
-    M.append(f"| **Total** | **{usd(K['price_low_usd'])}** | **{usd(K['price_expected_usd'])}** | "
+        if row in fac_rows:
+            continue
+        vals = list(row[1:4])
+        note = str(row[5])[:110]
+        if str(row[0]).startswith("Contingency"):          # its share on the facility rows goes with them, below
+            vals = [vals[i] - fac_cont[i] for i in range(3)]
+            note = "not on labor; on the facility rows it is listed with them"
+        M.append(f"| {row[0][:110]} | {usd_line(vals[0])} | {usd_line(vals[1])} | {usd_line(vals[2])} | {note} |")
+    M.append(f"| **All-in, facility work apart** | **{usd(K['price_ex_facility_low_usd'])}** | "
+             f"**{usd(K['price_ex_facility_expected_usd'])}** | **{usd(K['price_ex_facility_high_usd'])}** | |")
+    for row in fac_rows:
+        M.append(f"| Facility work: {row[0][:100]} | {usd_line(row[1])} | {usd_line(row[2])} | {usd_line(row[3])} | "
+                 f"{str(row[5])[:110]} |")
+    M.append(f"| Facility work: its 10 % contingency | {usd_line(fac_cont[0])} | {usd_line(fac_cont[1])} | "
+             f"{usd_line(fac_cont[2])} | |")
+    M.append(f"| **With facility work** | **{usd(K['price_low_usd'])}** | **{usd(K['price_expected_usd'])}** | "
              f"**{usd(K['price_high_usd'])}** | |")
     groups = defaultdict(lambda: [0.0, 0.0, 0])
     for x in csv.DictReader(open(HERE / "bom" / f"{pk}.csv")):
-        g = groups[x["group"] or "other"]
+        gname = x["group"] or "other"
+        if gname.startswith("made part: T3 ("):
+            gname = "made part: T3 pieces (the outsourced-parts run's per-piece quotes)"
+        g = groups[gname]
         g[0] += float(x["low_usd"])
         g[1] += float(x["high_usd"])
         g[2] += 1
@@ -190,7 +222,7 @@ def main():
           f"are in [`front/bom/{short(pk)[:30]}...csv`](front/bom/{pk}.csv)):", "",
           "| Group | Lines | Low | High |", "|---|---:|---:|---:|"]
     for g, (lo, hi, n) in sorted(groups.items(), key=lambda x: -x[1][1]):
-        M.append(f"| {g} | {n} | {usd(lo)} | {usd(hi)} |")
+        M.append(f"| {g} | {n} | {usd_line(lo)} | {usd_line(hi)} |")
     od, _ = RC2.orders(d)
     pos = sorted((o for o in od.values() if o["channel"] == "PO"), key=lambda o: -o["total_hi"])
     cards = [o for o in od.values() if o["channel"] != "PO"]
