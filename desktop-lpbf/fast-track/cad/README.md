@@ -137,6 +137,14 @@ PyVista, python-fcl and trimesh.
   raise each. What to measure when parts arrive is one list in the fast-track README
   ([§3.10a](../README.md#310a-measure-on-arrival-364)).
 
+- **Checks after #364's integration** (2026-12-12, model hash `c0b997bfa4a2`, [`out/checks.md`](out/checks.md)): 0
+  clashes and 0 beam hits in all eight builds (S1 142 parts, S2 229, FT-0 438, FT-1 with the T3 bed 526, the Ø40 519,
+  the Ø25 521, the Thorlabs piston 520, FT-1V 548; 38-176 designed contacts). Gas and vacuum: 18, 22, 20, 20 and 17
+  routes in FT-0, FT-1 (T3, Ø40, Ø25) and FT-1V, none failing; 0 nuts, backups or hand-turned fittings blocked; 2-4
+  nuts a build stubby only; union 2's inside nut (FT-1, every bed) takes the 7/8 in. crowfoot. The fiber runs
+  1,869 mm (1,884 in FT-1V) with 3 bends at R 145: past the 100 mm unstressed minimum, under the 200 mm stressed one,
+  as before (it is laid slack).
+
 ## The enclosure, frame and gantry from their makers' files (#350, 2026-12-10)
 
 The box, the cube, the T-slot frame, the two interlocks and the fan are now drawn from their makers' STEP files

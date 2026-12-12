@@ -1112,6 +1112,13 @@ drawings, and took the other workers' findings:
   the CFD's screen pack and deflector pin, and bored the window flange Ø88 about the tube's center: as first drawn,
   it left a 1 mm light path out of the beam enclosure.
 
+- **Checks after #364's integration** (2026-12-12, model hash `c0b997bfa4a2`,
+  [`cad/out/checks.md`](cad/out/checks.md)): 0 clashes and 0 beam hits in all eight builds: S1 (142 parts), S2 (229),
+  FT-0 (438), FT-1 with the T3 bed (526), with the Ø40 (519) and Ø25 (521) beds and with the Thorlabs piston (520),
+  and FT-1V (548). The gas and vacuum lines (17-22 routes a build) have no failing bend, and no nut, backup or
+  hand-turned fitting is blocked: 2-4 nuts a build need a stubby wrench, and FT-1's back-wall union 2 a 7/8 in.
+  crowfoot.
+
 **The progression's schedule** (`cad/out/progression.md`, on `fast_track.py`'s tasks and, since round 3, v2's shop
 hours): FT-0's first tracks at 2.5–6.9 weeks, FT-1's first coupons at 3.7–9.8 weeks and its first bars (FT-1T3) at
 4.1–11.6, FT-1V's coupons at 4.3–11.0 weeks if the cube is ordered on day 0 (6.3–14.4 if it waits for FT-0's O₂ log). Round 2 had 1.9–5.2, 3.1–8.1 and 3.7–9.3 weeks on
