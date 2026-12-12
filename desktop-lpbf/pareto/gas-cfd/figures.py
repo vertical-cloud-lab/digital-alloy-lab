@@ -64,7 +64,7 @@ def sweep_fig(plate="T3"):
     ax.set_ylim(-3, 112)
     ax.set_xlabel("peak wall shear on the plate (Pa)", color=INK, fontsize=10)
     ax.set_ylabel("plate at ≥ 2.5 m/s, 3 mm up (%)", color=INK, fontsize=10)
-    ax.set_title(f"Even-slot sweep on the {plate} bed: 2D centre-plane cases, medium mesh", color=INK, fontsize=11,
+    ax.set_title(f"Even-slot sweep on the {plate} bed: 2D center-plane cases, medium mesh", color=INK, fontsize=11,
                  loc="left")
     ax.legend(frameon=False, fontsize=8, loc="lower right", bbox_to_anchor=(1.0, 0.12), labelcolor=INK)
     n_off = sum(1 for k in pts for x, _ in pts[k] if x > 0.3)

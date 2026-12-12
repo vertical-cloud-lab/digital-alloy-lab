@@ -3,7 +3,7 @@ reaching the collector, spatter that falls back on the part, and the pressures. 
 
   - Sheet: horizontal speed |(Ux, Uy)| on a 0.5 mm grid over the plate at 1, 3 and 5 mm, from the fieldAverage mean
     (UMean); the share of the plate (and of the build area) at 2.5 m/s or more, as analysis/cfd/post_t3.py.
-  - Shear: wallShearStressMean on the floor faces whose centres are on the plate (and on the build area), times the
+  - Shear: wallShearStressMean on the floor faces whose centers are on the plate (and on the build area), times the
     density, against the 63 um pick-up band 0.0525-0.118 Pa (analysis/out/cfd/ft1t3.json).
   - Fume: massless tracers from 0.5, 1, 2 and 3 mm over the plate on a 2 mm grid, followed through the mean flow
     (RK2, 0.25 mm steps) to the collector's opening ('caught'), out of the region round the bed ('escaped': above
@@ -226,7 +226,7 @@ class Case:
         ys = np.linspace(-l / 2, l / 2, 41)
         u = self.vel(np.column_stack([np.zeros_like(ys), ys, np.full_like(ys, 3.0)]))
         out["profile_y_3mm"] = dict(y_mm=[round(v, 2) for v in ys], speed=[round(float(v), 3) for v in np.hypot(u[:, 0], u[:, 1])])
-        # vertical profile at the plate's centre and its downstream edge
+        # vertical profile at the plate's center and its downstream edge
         zs = np.array([0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20])
         for tag, yy in (("center", 0.0), ("far_edge", l / 2 - 1.0), ("near_edge", -l / 2 + 1.0)):
             u = self.vel(np.column_stack([np.zeros_like(zs), np.full_like(zs, yy), zs]))

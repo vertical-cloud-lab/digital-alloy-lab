@@ -67,8 +67,8 @@ CASES = {
                 "FT-1's Ø40 nozzle and collector as their flat redesign (MK-11a/b): an even 45 x 4.06 slot at z 2.03-6.10, "
                 "7 mm before the Ø40 plate, 27 L/min; collector window 50 x 6.35 at z 2.03-8.38"),
     "KNIFE_T3": (_knife, MAIN, IT2D,
-                 "6 in. air knife (EXAIR 110006SS: 0.002 in. gap, modelled by a 0.6 mm slot of the same momentum) at the bed "
-                 "85 mm before the plate, 25 L/min; the collector draws 25 L/min, a roof vent takes the rest (2D centre "
+                 "6 in. air knife (EXAIR 110006SS: 0.002 in. gap, modeled by a 0.6 mm slot of the same momentum) at the bed "
+                 "85 mm before the plate, 25 L/min; the collector draws 25 L/min, a roof vent takes the rest (2D center "
                  "plane)"),
     "HOLES_T3": (_holes, MAIN, IT2D,
                  "row of Ø1.5 mm holes at 3 mm pitch (drilled tube or laser-cut face), 1.5 mm over the bed, 15 mm before "

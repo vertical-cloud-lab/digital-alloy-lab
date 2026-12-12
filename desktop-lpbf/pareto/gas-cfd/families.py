@@ -1,18 +1,18 @@
 """Nozzle families, plates and collectors as gcfd.py specs, with each family's own pressure-drop model (issue 389).
 
-Plates (mm; the plate's centre at the origin, gas along +y):
+Plates (mm; the plate's center at the origin, gas along +y):
   T3    FT-1T3's 112 x 51 plate, three 104 x 13 blanks (cad/ft_model.py T3)
   D40   the Ø40 plate, Ø30 build area (analysis/configurations/gas_spatter.py)
   D25   the Ø25 sleeve's plate, Ø20 build area (estimate: the Ø40's 5 mm margin)
   BAR1  one 104 x 13 blank on a 112 x 21 plate (estimate: 4 mm margins)
 
-Families (how each exit is modelled in gcfd.py):
+Families (how each exit is modeled in gcfd.py):
   REF     the current slot nozzle, MK-27 with three 100-mesh screens and the Ø4 pin (fix 2): a 120 x 4 slot at
           z 2-6, 7 mm before the plate, with fix 2's slot-exit profile along x from the repo's fine mesh
           (analysis/out/cfd/ft1t3.json, fix2_fine slot_exit profile_1mm, made symmetric), 5 % turbulence at 0.5 mm
   SLOT    an even slot of any height, height above the bed, angle and gap: what a porous-faced diffuser box, a
           DMLS nozzle with a printed straightener, or MK-27 would give if its exit were even. Turbulence 3-10 %
-  KNIFE   a stock compressed-air knife (Coanda): a 0.05 mm (0.002 in.) gap, modelled by a slot 0.6 mm tall that
+  KNIFE   a stock compressed-air knife (Coanda): a 0.05 mm (0.002 in.) gap, modeled by a slot 0.6 mm tall that
           carries the knife's momentum (a plane jet far from its source depends only on its momentum; the extra
           0.6/0.05 of mass is small against what the knife entrains), 20 % turbulence
   JETS    a row of round jets (drilled tube; flat-jet nozzles): square holes of the same area at a pitch, each

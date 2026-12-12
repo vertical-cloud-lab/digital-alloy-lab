@@ -11,7 +11,7 @@ its hyperparameters), its training inputs (scaled to [0, 1] by the sweep's bound
 transform ("log" for shear and pressure). out/surrogate/<plate>/train.csv has the same data in plain units, and
 summary.json each metric's median lengthscales (a short lengthscale marks a variable that matters).
 
-The surrogates are of the 2D centre-plane model on the medium mesh (sweep.py), not of the 3D cases: the 3D studies
+The surrogates are of the 2D center-plane model on the medium mesh (sweep.py), not of the 3D cases: the 3D studies
 (out/studies/) read the sheet up to 5 % faster and the peak shear up to 10 % higher than 2D at the same settings.
 """
 from __future__ import annotations

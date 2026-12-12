@@ -1,5 +1,5 @@
 """Design sweep for an even slot exit (porous-faced diffuser box, DMLS nozzle, or MK-27 with its exit made even):
-a Sobol batch, then SAASBO rounds (BoTorch's SaasFullyBayesianSingleTaskGP), on 2D centre-plane cases on the medium
+a Sobol batch, then SAASBO rounds (BoTorch's SaasFullyBayesianSingleTaskGP), on 2D center-plane cases on the medium
 mesh (issue 389). The 2D model read within 2 % of the 3D one on the even 120 x 4 slot (out/cases/t2d.json vs
 out/cases/U120_T3_coarse.json); the best points are re-run in 3D on three meshes (study.py).
 

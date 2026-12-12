@@ -12,14 +12,14 @@ Modes:
   2d    one cell across, in the y-z plane (front and back 'empty'): the sweep's screening model for slot-like exits.
   cell  one jet's half-pitch between two symmetry planes: rows of jets (drilled tubes, flat-jet nozzles).
 
-Frame (mm): the powder plane is z = 0, the plate's centre is (0, 0), the gas flows along +y. The nozzle exit faces +y
+Frame (mm): the powder plane is z = 0, the plate's center is (0, 0), the gas flows along +y. The nozzle exit faces +y
 at y_n = -plate_l/2 - gap; the collector's opening faces -y at y_c = +plate_l/2 + col_gap.
 
 Mesh: every target cell size scales with one factor (RES: coarse 1.4, medium 1.0, fine 1/1.4), the wall's first cell
 included, so the three meshes of a case are geometrically similar (h ratio 1.4) for a Richardson/GCI estimate.
 
   python gcfd.py write spec.json /tmp/gcfd/case --res medium     # writes the case
-  bash grun.sh /tmp/gcfd/case                                    # blockMesh, simpleFoam, cell centres (Docker)
+  bash grun.sh /tmp/gcfd/case                                    # blockMesh, simpleFoam, cell centers (Docker)
 """
 from __future__ import annotations
 
@@ -340,14 +340,14 @@ def blockmesh_dict(m: dict, mode: str) -> str:
 
 # ---------------------------------------------------------------------------------------------------- inlet velocity
 def inlet_values(s: dict, m: dict):
-    """{patch: (Ux, Uy, Uz) m/s} and the flows (m3/s, in the modelled part) in and out."""
+    """{patch: (Ux, Uy, Uz) m/s} and the flows (m3/s, in the modeled part) in and out."""
     lay = m["layout"]
     n, mode = s["noz"], s["mode"]
     th = math.radians(n["theta"])
     Z = m["Z"]
     hz = lay["zn1"] - lay["zn0"]
     cols = m["inlet_cols"]
-    # flow through the modelled part of the exit
+    # flow through the modeled part of the exit
     q_total = n["lpm"] / 60000.0
     if n["kind"] == "jets":
         if mode == "cell":
@@ -379,7 +379,7 @@ def inlet_values(s: dict, m: dict):
         for c, (x0, x1) in cols.items():
             ux = 0.0
             if fan > 0 and n["kind"] == "jets":
-                # the half-fan: the jet's columns turn outward in proportion to their offset from the jet's centre
+                # the half-fan: the jet's columns turn outward in proportion to their offset from the jet's center
                 p = n["pitch"]
                 off = 0.5 * p if n.get("stagger") else 0.0
                 xm = 0.5 * (x0 + x1)

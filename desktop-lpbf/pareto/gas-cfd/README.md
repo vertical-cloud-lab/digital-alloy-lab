@@ -28,7 +28,7 @@ Every number below is from a three-mesh study in [`out/studies/`](out/studies/);
    - **A row of Ø1.5 mm holes at 3 mm pitch** (a drilled tube or a laser-cut face; 1.5 mm up, 15 mm before the
      plate, 33 L/min; one pitch of an endless row, [`HOLES_T3`](out/studies/HOLES_T3.json)): the 7.8 m/s jets
      merge into a sheet of only 2.11 m/s at 3 mm, so none of the plate is at 2.5 m/s. It puts 0.247 / 0.253 /
-     0.263 Pa on the plate in a streak behind each jet (31 % of the plate over 0.118 Pa on the fine mesh), and
+     0.263 Pa on the plate in streaks where neighboring jets meet (31 % of the plate over 0.118 Pa on the fine mesh), and
      catches 71 / 71 / 68 % of the fume.
    - **Flat-fan nozzles** (6 × 1.5 mm orifices fanned 40°, as Loc-Line's 1/4 in. flat nozzle, at 15 mm pitch,
      40 L/min; one pitch, [`FLAT_T3`](out/studies/FLAT_T3.json)): (three meshes running) Loc-Line's acetal is also rated to only
@@ -131,7 +131,7 @@ otherwise:
   net; Mott's rolled sheet is quote-only, but its data sheet gives the pressure-drop law used here.
 - **Tube.** 3/8 in. × 0.035 in. 316 seamless, 6 ft, $29.85 (U.S. Plastic).
 - **Welding trailing shields** (Arc-Zone: CK, Argweld) are $550–1,025 and blow down onto a weld, not across a
-  plate; not modelled.
+  plate; not modeled.
 
 ## The sweep and the surrogate
 
@@ -139,7 +139,7 @@ The sweep ([`sweep.py`](sweep.py), every point in [`out/sweep_T3.csv`](out/sweep
 the T3 bed in nine variables: the exit's height *h* (3–12 mm), its floor's height over the bed *z0* (0–6 mm), its
 angle down to the bed (0–15°), its gap to the plate (5–30 mm), the argon flow (25–100 L/min per 120 mm of width), the
 exit's turbulence (2–10 %), and the collector's opening (top 6–16 mm, bottom 0–3 mm, gap behind the plate 3–20 mm).
-Each point is a 2D centre-plane case on the medium mesh (6,000–12,000 cells, 30–80 s of solver time on one core). It scored
+Each point is a 2D center-plane case on the medium mesh (6,000–12,000 cells, 30–80 s of solver time on one core). It scored
 each point by
 
     min(slowest 3 mm speed over the plate, 2.7) / 2.5 − 5 × max(0, peak shear − 0.094) / 0.094 − 2 × (1 − fume caught) − 0.1 × flow / 100 L/min
@@ -156,7 +156,7 @@ optimizer run's shear score starts to fall), all the fume must be caught, and ar
   for the sheet; those two, the exit's height over the bed and the gap for the shear; the collector's opening for
   the fume). The best, **`t001`: a 5.3 mm exit with its floor on the bed, no angle, 15 mm before the plate,
   100 L/min: 82 % of the plate at 2.5 m/s, 0.071 Pa, all fume caught.** It is the only point of the 76 with a
-  sheet over 80 %, a peak under 0.094 Pa and over 95 % of the fume. Its neighbours show the trade: the same slot
+  sheet over 80 %, a peak under 0.094 Pa and over 95 % of the fume. Its neighbors show the trade: the same slot
   7 mm before the plate gives 96 % and 0.115 Pa (`t002`), 25 mm before gives 57 % and 0.057 Pa (`t000`). Lifted 1–2 mm off the bed, 7 mm before the
   plate, a 4–5 mm slot at 74–95 L/min puts at most 34 % of the plate at 2.5 m/s in 2D (`t006`–`t009`): the share
   is a steep function of the flow when the mean speed is near 2.5 m/s.
@@ -181,13 +181,13 @@ one with [`surrogate.py`](surrogate.py):
   speed instead.
 - In 2D the plate is a line of about 100 cells, so the 99th-percentile shear equals the peak and its GP repeats the
   peak's.
-- These are fits to 2D centre-plane cases. The 3D cases read the peak shear 12–15 % higher than 2D at the sweep's
+- These are fits to 2D center-plane cases. The 3D cases read the peak shear 12–15 % higher than 2D at the sweep's
   best (the slot's ends), so use the GPs to rank designs and run the pick in 3D, as `cases.py` does.
 
 ## What was run
 
 - **One parametric OpenFOAM v2406 case for every nozzle family** ([`gcfd.py`](gcfd.py)). A structured blockMesh of
-  the argon over the powder plane, half the chamber with a symmetry plane on the bed's centre line. The nozzle and
+  the argon over the powder plane, half the chamber with a symmetry plane on the bed's center line. The nozzle and
   collector bodies are cut out of the mesh. The nozzle's exit is a set of inlet patches (a slot, possibly with the
   repo's measured exit profile; a row of round or flat-fan jets; an air knife as a 0.6 mm slot with the knife's
   momentum). The collector's opening draws the same flow evenly. The solver set-up is the repo's
@@ -213,7 +213,7 @@ one with [`surrogate.py`](surrogate.py):
 - **A design sweep of the even slot** ([`sweep.py`](sweep.py)): 48 scrambled-Sobol points, then SAASBO rounds
   (BoTorch's `SaasFullyBayesianSingleTaskGP`, NUTS, `qLogNoisyExpectedImprovement`), over the exit's height, its
   height over the bed, its angle, its gap to the plate, the argon flow, the exit's turbulence and the collector's
-  opening. Each point is a 2D centre-plane case on the medium mesh. The surrogates (one SAAS GP per metric) are
+  opening. Each point is a 2D center-plane case on the medium mesh. The surrogates (one SAAS GP per metric) are
   saved in [`out/surrogate/`](out/surrogate/) with a loader, [`surrogate.py`](surrogate.py).
 - **Prices and lead times** from live reads on 2026-12-12 ([`vendor/vendor_reads.csv`](vendor/vendor_reads.csv),
   83 rows, 66 read live, notes in [`vendor/NOTES.md`](vendor/NOTES.md)), the sibling run's quotes
@@ -259,13 +259,13 @@ build area it holds at 0.066–0.068 Pa.*
   - the plate's peak shear a little lower: 0.128–0.140 against 0.145–0.155 Pa.
 
   Compare the designs with each other in this model, not with the repo's full-CAD numbers.
-- **The nozzle's inside is not modelled.** Each family's exit is a boundary condition: an even slot (what a
+- **The nozzle's inside is not modeled.** Each family's exit is a boundary condition: an even slot (what a
   perforated, mesh or porous face, or a printed straightener, is there to make), the repo's measured fix-2 profile
   for the current nozzle, square holes of the drilled holes' area, flat-fan orifices of an assumed 6 × 1.5 mm, or a
   knife's momentum through a 0.6 mm slot. Whether a given straightener really gives an even exit is a bench check
   (as `ft1t3.md` asks of the screen pack).
 - **Hole rows and flat fans are one pitch of an endless row** (symmetry planes each side of a jet), so their
-  numbers leave out the row's ends; the knife is the 2D centre plane. Both are cheaper models than the 3D slot
+  numbers leave out the row's ends; the knife is the 2D center plane. Both are cheaper models than the 3D slot
   cases; the slot cases show what the ends add (the peak shear at the plate's side margin).
 - **The sweep is 2D.** On the even 120 × 4 slot, the 2D twin ([`out/cases/U120_T3_2d.json`](out/cases/U120_T3_2d.json))
   reads:
