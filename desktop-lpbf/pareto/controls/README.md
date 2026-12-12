@@ -2,11 +2,12 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 92 rows. The 61 that change something the safety run's gate (`gate.py` 1.10) models were checked with it
+There are 92 rows. The 61 that change something the safety run's gate (`gate.py` 1.11) models were checked with it
 (57 calls). Two more, the plug lockouts and the 12 AWG cord, are marked as passing without a call, because they are
-what the gate's baseline already assumes; the other 29 change nothing it models. Eight fail the gate: four on
-purpose, kept so the reason is on record, and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 130 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
+what the gate's baseline already assumes; the other 29 change nothing it models. Nine are marked as failing: eight
+fail the gate (four on purpose, kept so the reason is on record, and four as findings), and the LG5924 passes it on
+its maker's rating but fails this run's interlock check (item 6). Costs and lead times are reads from Dec 9-12, most of them today
+([`reads.csv`](reads.csv), 132 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -112,7 +113,7 @@ gives is labeled an estimate.
    | Scan card | used RTC4 PCIe (eBay, parts.csv L5b) | $433.80 | 7 | other used RTC4s ($615-765); RTC5 + converter ($2,521, estimate); open XY2-100 board ($152, +139 h); JCZ board ($200, +37 h) |
    | PC | a lab spare with a free PCIe slot | $0 (estimate) | 1 | retail tower ($980, estimate); Dell QCT1250 ($2,482, 5 days: Dec 17 if ordered today); the base config ($1,010) takes a month (Jan 12 if ordered today) |
    | I/O | Pi 5 node with MCC HATs, as drawn | $1,000 | 7 | CLICK PLC ($1,256); LabJack T7 ($743); USB-2408 ($829); Opta ($551, estimate); Revolution Pi ($1,750, estimate); groov RIO ($2,490) |
-   | Safety relay and station | Omron G9SE-201 (Digi-Key 218 in stock at $275.29) + the IDEC station | $1,000 | 5 | Dold LG5925 ($867.71 with the station; the safety run's cheaper pick), PNOZ s4, LG5924, SC10-2roe, XS26 |
+   | Safety relay and station | Omron G9SE-201 (Digi-Key 218 in stock at $275.29) + the IDEC station | $1,000 | 5 | Dold LG5925 ($867.71 with the station; the safety run's cheaper pick), PNOZ s4, SC10-2roe, XS26. The LG5924 fails: it's a one-channel E-stop module |
    | Interlock switches | 2 × D4NS-2CF + keys, 4 × 67L075 | $264.12 | 5 | IDEM INCH-3-223001 + keys ($164.44; the safety run's cheaper pick, same wiring); plain reed switches fail LAS-06 |
    | Chamber O₂ (ppm) | used Alpha Omega Series 3000 (eBay) | $807.65 | 8 | used Delta F ($596); new AO 3000 ($6,219); PureAire ($5,260). A 0-25 % sensor alone fails GAS-06 |
    | Room O₂ | Macurco OX-6, its relay closing the argon supply | $521.90 | 7 | a transmitter with no relay (KGD-6) fails GAS-02 |
@@ -140,12 +141,16 @@ gives is labeled an estimate.
    INCH switches, the OX-6, the trace analyzers and a new circuit); 16 rows here say which, so they are counted once.
 6. **The bought interlock chain passes** ([`interlock-bought.txt`](out/interlock-bought.txt), from
    [`ftctl/interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py)). For each of the G9SE-201,
-   PNOZ s4, LG5924, LG5925 and SC10-2roe, with the YLR's two interlock loops, all **1,048,576** transitions keep
-   emission off whenever a contact is open, and all 16 single faults are safe and detected. The mismatch latch is from
-   the maker's instructions for the G9SE, the LG5925 and the SC10-2roe: after one channel opens, the relay stays off
-   until the other opens too (Banner's [manual](https://www.turck.de/attachment/XS26_SC26_SC10%20Manual.pdf),
-   174868 Rev. P, calls it a concurrency fault, code 2.1, cleared only by cycling the input off and on, §12.5). The
-   PNOZ s4 and LG5924 are assumed to latch the same way, so check that in the manual if one of them is bought. A laser
+   PNOZ s4, LG5925 and SC10-2roe, with the YLR's two interlock loops, all **1,048,576** transitions keep emission off
+   whenever a contact is open, and all 16 single faults are safe and detected. The mismatch latch is from each
+   maker's instructions: after one channel opens, the relay stays off until the other opens too (Banner's
+   [manual](https://www.turck.de/attachment/XS26_SC26_SC10%20Manual.pdf), 174868 Rev. P, calls it a concurrency
+   fault, code 2.1, cleared only by cycling the input off and on, §12.5; Pilz's
+   [manual](https://www.pilz.com/download/open/OM_PNOZ_s4_21396-EN-23.pdf) 21396-EN-23 blocks power-up until both
+   channels open together, p. 20, with the PNOZ s4 set to detect shorts across contacts). **The Dold LG5924 fails.**
+   AutomationDirect's [sheet](https://cdn.automationdirect.com/static/specs/safetyrelay1chestop.pdf) shows a
+   one-channel E-stop module with no cross-monitoring between its two channels, rated PL e only for an E-stop
+   button in the same cabinet, so a stuck contact goes undetected ([`CTL-SAFE-LG5924`](options.csv)). A laser
    with one interlock loop (JPT, Raycus) needs a contactor K5 with feedback on the relay's second output. With K5,
    every single fault is still safe, but a welded first output goes undetected, so it needs a proof test. Without K5
    it fails. A relay without cross-monitoring (the check's counter-example) is still safe
@@ -411,12 +416,15 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   power factor 0.95, because IPG publishes no input current.
 - **Safety gate.** Each row that changes something the gate models is merged onto `gate.baseline()` with
   `gate.with_changes()` and checked with `gate.check()`. The gate is the safety run's
-  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.10 at `6a5774f5`), and
-  [`out/gate-results.json`](out/gate-results.json) keeps every call. Gates 1.0, 1.4, 1.5, 1.7, 1.8, 1.9 and 1.10 give the same
-  passes and failures for these rows. 1.8 also wants each circuit's receptacle rating and its E1.0 assignment, 1.9 a lockable
-  disconnect for a hardwired circuit, and 1.10 Facilities' confirmation for a new circuit that E1.0 assigns to an instrument;
-  every circuit here gives its receptacle rating and E1.0 assignment and is cord-and-plug, and no new circuit here is
-  one E1.0 assigns, so each passes on the numbers, not on a default. `schedule.py` also merges each bundle's rows into one design and checks that, over every
+  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.11 at `888000b4`), and
+  [`out/gate-results.json`](out/gate-results.json) keeps every call. Gates 1.0, 1.4, 1.5, 1.7, 1.8, 1.9, 1.10 and 1.11
+  give the same passes and failures for these rows. 1.8 also wants each circuit's receptacle rating and its E1.0
+  assignment, 1.9 a lockable disconnect for a hardwired circuit, and 1.10 Facilities' confirmation for a new circuit
+  that E1.0 assigns to an instrument; every circuit here gives its receptacle rating and E1.0 assignment and is
+  cord-and-plug, and no new circuit here is one E1.0 assigns, so each passes on the numbers, not on a default. 1.11
+  changes powder names, GAS-06 and LAS-05's checks, none of which these rows touch. The gate takes a relay's PL
+  from its maker and has no field for cross-monitoring, so the LG5924 passes it and is marked as failing on this
+  run's interlock check instead. `schedule.py` also merges each bundle's rows into one design and checks that, over every
   area. All ten bundles pass ([`controls-schedule.md`](out/controls-schedule.md)), on the gate baseline's
   `achieved_pl = "d"`, which item 6 shows isn't established until IPG rates the laser's loops or the contactor
   stage goes in.

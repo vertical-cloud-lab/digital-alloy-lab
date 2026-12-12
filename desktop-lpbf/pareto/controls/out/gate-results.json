@@ -1,6 +1,6 @@
 {
- "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at 6a5774f5",
- "gate_version": "1.10",
+ "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at 888000b4",
+ "gate_version": "1.11",
  "results": [
   {
    "option_id": "EL-CIRC-A-PC",
@@ -2446,7 +2446,7 @@
     "failed": [
      {
       "rule": "GAS-06",
-      "text": "With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point. Titanium, magnesium, zirconium and lithium powders, and any reactive powder the gate can't name as an aluminum alloy, need argon: they react with nitrogen (1.10, a conservative program rule).",
+      "text": "With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point. Reactive powders need argon: titanium, magnesium, zirconium and lithium react with nitrogen, and the gate doesn't try to tell which aluminum alloys nitrogen could inert. Nitrogen counts only for a powder marked non-reactive that the gate knows to be non-reactive (1.10, 1.11; a conservative program rule).",
       "why": "no ppm-range chamber O2 measurement (gas.chamber_o2_trace = False)",
       "source": "IFC 2024 \u00a7319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2); nitrogen: AIST Safety First, Nov. 2020 (some metals react with nitrogen, so argon; via a search summary), NFPA 484 (not read)"
      }

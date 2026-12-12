@@ -3,7 +3,7 @@
 Same contact-level model and exhaustive check as ftctl.interlock (7 devices x 2 channels = 14 contacts; every
 combination of contacts, RESET, START, EMON and LASERON at every step), with the parts as variants:
 
-Relays (all two-channel, manual reset, PL e by their makers; the model only needs how they treat a channel mismatch):
+Relays (manual reset; the model only needs how each treats a mismatch between its two input channels):
 - "G9SE-201" (Omron, as drawn): a mismatch between the inputs latches until both are off (instruction sheet 4022078).
 - "LG5925" (Dold LG5925-48-61-24, the safety run's cheaper pick; S2 set to manual start): the same latch, from Dold's
   operating instructions: after a one-channel switch-off, K1 or K2 stays off until the other channel is switched off
@@ -14,8 +14,13 @@ Relays (all two-channel, manual reset, PL e by their makers; the model only need
   stuck channel keeps the outputs off until it is repaired. Its "Simultaneous" setting also lets the channels reach
   Run up to 3 s apart, which a model without time can't show; latching on every mismatch is stricter than that, and
   only on closing.
-- "PNOZ s4", "LG5924": the same behavior is assumed for two-channel wiring with cross-monitoring (each maker's
-  manual describes a restart only after both channels have opened); confirm in the manual of the one bought.
+- "PNOZ s4" (Pilz 750104, set to two-channel operation with detection of shorts across contacts): the same latch,
+  from Pilz's operating manual 21396-EN-23, p. 20: "Power-up blocked due to short-term interruption at S12; channels
+  in the input circuit not opened simultaneously", cleared by opening both channels and closing them again.
+- "LG5924" (Dold LG5924-02-61-24): a one-channel E-stop module (AutomationDirect's LG5924 sheet, "Single channel
+  operation", 2 NO outputs). Its two-channel E-stop wiring breaks A1(+) and S21(-) with no cross-monitoring between
+  the two, and Dold rates it PL e / Cat. 4 only for an E-stop button in the same cabinet (IEC 60947-5-5). So it has
+  no mismatch latch, like the counter-example below, and a stuck contact goes undetected.
 - "no cross-monitoring": a counter-example (a relay wired or configured without mismatch detection: any open input
   drops the outputs, and they re-arm as soon as both inputs close again).
 
@@ -48,10 +53,13 @@ from .interlock import CONTACTS, DEVICES, LID_CYCLE, N_C
 RELAYS = {
     "G9SE-201": dict(latch=True, part="Omron G9SE-201", source="Omron instruction sheet 4022078 (as interlock.py)",
                      outputs=2),
-    "PNOZ s4": dict(latch=True, part="Pilz PNOZ s4 (750104)", source="assumed as the G9SE; confirm in Pilz's manual",
-                    outputs=3),
-    "LG5924": dict(latch=True, part="Dold LG5924-02-61-24", source="assumed as the G9SE; confirm in Dold's manual",
-                   outputs=None),
+    "PNOZ s4": dict(latch=True, part="Pilz PNOZ s4 (750104), two-channel with detection of shorts across contacts",
+                    source="Pilz operating manual 21396-EN-23, p. 20: power-up blocked after a short interruption of "
+                           "one channel until both channels are opened together and closed again", outputs=3),
+    "LG5924": dict(latch=False, part="Dold LG5924-02-61-24 (a one-channel E-stop module)",
+                   source="AutomationDirect's LG5924 sheet: single channel operation; the two-channel E-stop wiring "
+                          "has no cross-monitoring, and PL e / Cat. 4 holds only for an E-stop in the same cabinet",
+                   outputs=2),
     "LG5925": dict(latch=True, part="Dold LG5925-48-61-24 (S2: manual start)",
                    source="Dold LG 5925 operating instructions, Troubleshooting: a 1-channel switch-off keeps the "
                           "other relay off until that channel is switched off too", outputs=3),

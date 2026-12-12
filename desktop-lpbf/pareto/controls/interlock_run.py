@@ -94,7 +94,7 @@ def main():
     lines += ["", "Two contactors K5 and K6 in the laser's supply (the 2K rows; pl_estimate.py's output stage) need a "
                   "third safety output, so they are checked only with: " +
               ", ".join(k for k in ib.RELAYS if ib.applies(k, "2 loops + 2K")) + " (the G9SE-201's two outputs both "
-              "drive the laser's loops; the LG5924's output count wasn't read)"]
+              "drive the laser's loops; the LG5924-02 has two)"]
     lines += ["", "The chamber run's glovebox (CH-12): " + ", ".join(ib.GLOVEBOX_DEVICES) + " (2 loops)"]
     for r in gb:
         lines.append(f"{r['relay']:20s} {r['devices']} devices {r['states']} states {r['transitions']:>12,d} transitions, "

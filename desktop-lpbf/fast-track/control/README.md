@@ -642,8 +642,9 @@ existing changed apart from two new subcommands and a `--laser` option. There ar
 | [`ftctl/interlock_bought.py`](ftctl/interlock_bought.py) | §2.2's exhaustive check for each bought safety relay (G9SE-201, PNOZ s4, LG5924, LG5925, SC10-2roe) with each kind of laser interlock (2 loops; 1 loop with K5 and feedback; 1 loop; 2 or 1 loops plus two contactors K5 and K6 in the laser's supply on a third safety output, with their mirror contacts in the feedback loop), plus single faults; `GLOVEBOX_DEVICES` adds the chamber run's glovebox switches (10 devices); `reachability_inputs` and `single_faults_inputs` check a controller with one two-channel input per group of devices (the SC10-2roe), the fix ISO/TR 24119 points to for series fault masking | `python -m ftctl interlock --bought` |
 
 **Results** (`desktop-lpbf/pareto/controls/out/`):
-- With a two-loop laser, every relay passes all 1,048,576 transitions, and all 16 single faults are safe and
-  detected.
+- With a two-loop laser, the G9SE-201, PNOZ s4, LG5925 and SC10-2roe each pass all 1,048,576 transitions, and all
+  16 single faults are safe and detected. The LG5924 is a one-channel E-stop module with no cross-monitoring between
+  the two channels, so its stuck contacts go undetected: it's not for the lid.
 - A one-loop laser needs K5 with feedback and a proof test (a welded first output goes undetected); without K5 it
   fails.
 - The as-drawn program's highest power, 255 W, is 85 % of a YLR-300-AC.

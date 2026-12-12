@@ -826,6 +826,12 @@ def build(G, gate_src, pb, reads):
             return ("not in the bought-chain check (interlock_bought.py models fixed-logic relays; a programmable "
                     "controller's logic is BYU's program and needs the same check once written)")
         r2 = ilk_res(oid, "2 loops")
+        if not r2["passes"]:
+            return (f"bought-chain check (ftctl/interlock_bought.py, out/interlock-bought.txt): with the YLR's two "
+                    f"interlock loops, all {r2['transitions']:,} transitions keep emission off with any contact open "
+                    f"and no single fault is unsafe, but {len(r2['single_fault_undetected'])} of "
+                    f"{r2['single_faults']} go undetected (every stuck contact: no cross-monitoring between the two "
+                    f"channels), so a second fault can defeat it")
         return (f"bought-chain check (ftctl/interlock_bought.py, out/interlock-bought.txt): with the YLR's two "
                 f"interlock loops, all {r2['transitions']:,} transitions keep emission off with any contact open, "
                 f"and all {r2['single_faults']} single faults are safe and detected; a one-loop laser needs K5 with "
@@ -842,10 +848,19 @@ def build(G, gate_src, pb, reads):
              "Pilz PNOZ s4 safety relay in place of the G9SE-201 (same wiring idea; station as S1)",
              (210.00, 449.99, 500.00), (3, 7, 84), "safety_pnoz_s4",
              "Low: an earlier search result ($210); expected: Zoro $449.99 (search result, page 403); element14 SG "
-             "250 in stock, 12-week factory lead (search result)."),
-            ("CTL-SAFE-LG5924", "dold_lg5924", "safety_relay", "Dold LG5924-02-61-24", "e",
-             "Dold LG5924 safety relay in place of the G9SE-201 (station as S1)", (112.00, 200.00, 300.00),
-             (5, 10, 28), "safety_lg5924", "Low: an undated price chart ($112); expected and high are estimates."),
+             "250 in stock, 12-week factory lead (search result). Pilz's operating manual 21396-EN-23 (reads.csv "
+             "pilz_pnoz_s4_om): set it to two-channel operation with detection of shorts across contacts (p. 9); "
+             "after one channel drops briefly, power-up is blocked until both channels are opened together and "
+             "closed again (p. 20), the latch the check uses; 3 NO safety contacts and 1 NC auxiliary (p. 7); PL e, "
+             "Cat. 4, PFHD 2.31e-9 (p. 34). Shorts in its start/feedback loop aren't detected (p. 10), so wire that "
+             "loop inside the cabinet."),
+            ("CTL-SAFE-LG5924", "ad_lg5924_sheet", "safety_relay", "Dold LG5924-02-61-24", "e",
+             "Dold LG5924, a one-channel E-stop module, in place of the G9SE-201 (station as S1): not for the lid "
+             "(shown so the reason is on record)", (112.00, 200.00, 300.00),
+             (5, 10, 28), "safety_lg5924", "AutomationDirect's LG5924 sheet ($112.00): 'Single channel operation', 2 "
+             "NO outputs; its two-channel E-stop wiring breaks A1(+) and S21(-) with no cross-monitoring between "
+             "them, and Dold rates it PL e / Cat. 4 only for an E-stop button in the same cabinet (IEC 60947-5-5). "
+             "Expected and high costs are estimates."),
             ("CTL-SAFE-LG5925", "ad_lg5925", "safety_relay", "Dold LG5925-48-61-24", "e",
              "Dold LG5925 safety relay in place of the G9SE-201, the safety run's cheaper pick (station as S1; its "
              "switch S2 set to manual start)", (143.00, 143.00, 160.00), (3, 5, 10), "safety_lg5924",
@@ -872,6 +887,12 @@ def build(G, gate_src, pb, reads):
         h = hours.option_hours(hk)
         ok, note = gate_eval(G, oid, {"interlocks": {"logic": {"part": part, "kind": kind, "pl": pl,
                                                                 "manual_reset": True, "response_ms": 20}}})
+        if oid in ilk_model and not ilk_res(oid, "2 loops")["passes"]:
+            # the gate takes the maker's PL as given and has no field for cross-monitoring
+            ok, note = "no", (f"{note}, on the maker's PL {pl}, which the gate takes as given; but it fails this "
+                              f"run's interlock check" + (", and Dold rates it PL e only for an E-stop button in the "
+                                                          "same cabinet, not for a guard interlock"
+                                                          if oid == "CTL-SAFE-LG5924" else ""))
         add(option_id=oid, area="controls", description=desc, vendor=r["vendor"], part_numbers=part, qty=1,
             cost_low_usd=round(cost[0], 2), cost_exp_usd=round(cost[1], 2), cost_high_usd=round(cost[2], 2),
             lead_days_low=lead[0], lead_days_exp=lead[1], lead_days_high=lead[2], byu_hours=h["own"][1],
@@ -1001,7 +1022,9 @@ def build(G, gate_src, pb, reads):
               "sheet). Box, inlet, outlet and cable $60-150, $100 expected (estimate). The laser restarts after "
               "each lid opening, so ask IPG first (CTL-OUT-IPG). With this stage a one-loop laser's PL no longer "
               "rests on its own loop either, but a welded relay output 1 or 2 then goes undetected "
-              "(out/interlock-bought.txt), so it needs a proof test. Not in the bundles' totals.")
+              "(out/interlock-bought.txt), so it needs a proof test. The mirror contacts' feedback wiring needs a "
+              "fault exclusion (run inside the box and cabinet): the PNOZ s4, for one, doesn't detect shorts in its "
+              "start/feedback loop (Pilz manual 21396-EN-23, p. 10). Not in the bundles' totals.")
 
     # ---------------- O2 and pressure ----------------
     o2 = [("CTL-O2-TRACE-AO3000-USED", "ao3000_used", "Alpha Omega Series 3000 trace O2 analyzer, used (eBay): "
@@ -1339,7 +1362,10 @@ def main():
     (OUT / "gate-results.json").write_text(json.dumps(dict(gate_source=gate_src, gate_version=G.GATE_VERSION,
                                                            results=GATE_LOG), indent=1))
     n_fail = sum(1 for r in rows if r["safety_pass"] == "no")
-    print(f"{len(rows)} rows -> options.csv; gate {G.GATE_VERSION} from {gate_src}; {n_fail} fail the gate")
+    n_gate = sum(1 for r in rows
+                 if r["safety_pass"] == "no" and r["safety_notes"].startswith(f"gate {G.GATE_VERSION}: FAIL"))
+    print(f"{len(rows)} rows -> options.csv; gate {G.GATE_VERSION} from {gate_src}; {n_fail} marked as failing, "
+          f"{n_gate} of them by the gate")
     return rows
 
 
