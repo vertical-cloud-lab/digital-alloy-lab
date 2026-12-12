@@ -189,6 +189,16 @@ CHECKED = [
          why="a 400/480 V, 15 kW production machine: CB 154 has no feed for it (a new 400 V feed), and the build "
              "isn't in the listing",
          src=["https://www.machineseeker.com/phenix+systems-prox300/i-23286828"], read="2026-12-12T08:53:12Z (rig)"),
+    dict(make="Eplus3D (CN), Exapro", model="EP-M150Pro (2024, with EP-MS400 powder station)",
+         status="used, as-is, where-is (listing; Spain)", laser="1 x 500 W IPG fiber", shape="round", bx=150, by=None, bz=240,
+         gas="np", supply="AC 380 V, 50 Hz, 23 A, 7 kW", size="2120 x 980 x 2250 mm, 1,300 kg (machine)",
+         price="on request", lead="np",
+         why="a 380 V three-phase machine of 1,300 kg: CB 154 has no feed for it (a new 400 V feed and transformer)",
+         src=["https://www.exapro.com/eplus3d-ep-m150pro-p260603106/"], read="2026-12-12T09:44:12Z (rig)"),
+    dict(make="Sisma (IT), Exapro", model="EVEMET 200 (2019)", status="used (listing; Bulgaria)", laser="np",
+         shape="rect", bx=200, by=200, bz=None, gas="np", supply="np", size="np", price="€212,000", lead="np",
+         why="about $230,000 before any cost of ownership, far over the budget, and a 200 mm production machine",
+         src=["https://www.exapro.com/printing-machines-c7-3d-printer/?page=7"], read="2026-12-12T09:41:49Z (rig)"),
     # ------------------------------------------------------------------ open designs (not sold)
     dict(make="DTU (DK)", model="OpenAM-PBF (open design, CERN-OHL-P)", status="open design, updated Jan 2024; not sold",
          laser="300 W", shape="rect", bx=250, by=150, bz=None, gas="nf", supply="nf", size="nf",

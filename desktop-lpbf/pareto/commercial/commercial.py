@@ -848,12 +848,14 @@ KIND_COLOR = {"new": "#257de0", "used": "#f47230", "kit": "#00b894", "crowd": "#
 KIND_NAME = {"new": "new", "used": "used", "kit": "kit or crowdfunded", "crowd": "kit or crowdfunded"}
 LABEL = {"N-MX100": "Mastrex MX100", "N-MX120": "Mastrex MX120 and MX100 PRO",
          "N-XM200G": "Xact Metal XM200G: passes the gate as documented",
-         "U-MLAB100R-CZ-air": "Cheapest used: Mlab 100R (CZ), EOS M 100 Dental (BA),\nMlab 200R (US, untested), DMP Dental 100 (US)",
+         "U-MLAB100R-CZ-air": "Next cheapest used: Mlab 100R (CZ), EOS M 100 Dental (BA),\nMlab 200R (US, untested), DMP Dental 100 (US)",
+         "U-MLAB-TR-air": "Cheapest used: a 2013 Mlab cusing in Turkey, by air (by ocean: the point to its right)",
          "K-SCRAP1": "Scrap 1 kit", "K-SNOWPOD": "SnowPod", "K-METAL1": "Metal 1.0",
          "N-MATRIX-SLM120D": "Matrix SLM 120D (China)", "N-FASTFORM-X1": "FastForm DeskFab X1 (China)"}
-OFFSET = {"N-MX120": (10, 5), "N-MX100": (-97, 63), "N-FASTFORM-X1": (246, -12), "U-MLAB100R-CZ-air": (230, -40), "K-SCRAP1": (10, -4),
-          "K-SNOWPOD": (10, -4), "K-METAL1": (10, 4), "N-MATRIX-SLM120D": (10, 7), "N-XM200G": (10, 4)}
-LEADER = {"U-MLAB100R-CZ-air", "N-FASTFORM-X1", "N-MX100"}     # labels placed away from a crowded cluster, with a leader line
+OFFSET = {"N-MX120": (10, 20), "N-MX100": (-97, 63), "N-FASTFORM-X1": (246, -12), "U-MLAB100R-CZ-air": (230, -40), "K-SCRAP1": (10, -4),
+          "K-SNOWPOD": (10, -4), "K-METAL1": (10, 4), "N-MATRIX-SLM120D": (10, -6), "N-XM200G": (10, 4),
+          "U-MLAB-TR-air": (200, 10)}
+LEADER = {"U-MLAB100R-CZ-air", "N-FASTFORM-X1", "N-MX100", "U-MLAB-TR-air", "N-MX120"}     # labels placed away from a crowded cluster, with a leader line
 
 
 def plot(rows, details):

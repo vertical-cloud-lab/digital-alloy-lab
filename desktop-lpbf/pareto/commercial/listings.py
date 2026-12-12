@@ -365,6 +365,32 @@ LISTINGS = [
          src=["https://www.labx.com/item/3d-systems-prox-dmp-100-metal-laser-sintering-system/DIS-225824-ITEM-55628"],
          read="2026-12-12T07:04:41Z (rig)", status="estimate",
          notes="£75,000 for the oldest, lowest-power unit here; laser power (50 W) and weight are this run's estimates for the ProX 100 range, not from the listing."),
+    dict(id="U-MLAB-TR", kind="used", make="Concept Laser", model="Mlab cusing, 100 W (2013; titled 'm lab cusing 100r')", seller="a seller in Turkey, on Exapro",
+         location="TR", origin="DE", year=2013, hours=None,
+         tested="not stated as tested: 'in working conditions', 'still working, some problem at protective glass' (seller); status 'visible but unplugged'",
+         price=14500, cur="EUR", price_basis="fixed", includes=None,
+         laser_w=100, laser_n=1, spot_um=None, shape="rect", bx=90, by=90, bz=80, o2_ppm=None, gas="Ar or N2",
+         supply="not on the listing (the Mlab cusing R takes 1/N/PE AC 230 V, 16 A)", supply_class="240V-1ph", weight_kg=700,
+         dims_mm=(705, 1220, 1848), ul2011="none found", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
+         src=["https://www.exapro.com/concept-laser-m-lab-cusing-100w-p230911091/"],
+         read="2026-12-12T09:43:13Z (rig)", status="estimate",
+         notes="€14,500, Turkey. The build volume, supply, weight and size are the Mlab cusing R's (U-MLAB100R-CZ); the "
+               "listing gives none of them, and no hours. Its product id suggests it was first listed in September 2023, "
+               "and availability was last confirmed 2026-02-02, so it may be gone. Ask what the protective-glass "
+               "problem is, and whether this 2013 unit is the R version."),
+    dict(id="U-PROX100-TR", kind="used", make="3D Systems (Phenix Systems)", model="ProX 100 V2, 50 W (2014; upgraded from V1 in 2016)", seller="a seller in Istanbul, on Exapro",
+         location="TR", origin="FR", year=2014, hours=None,
+         tested="untested since dismantling: 'reported operational before dismantling'; recommissioning and acceptance build 'not yet performed'; as-is, where-is",
+         price=None, cur="EUR", price_basis="request", price_band=(20000, 40000, 85000),
+         includes="Phenix Dental CAM and Phenix Control HMI licences (listing: 'remains active'); original purchase documents",
+         laser_w=50, laser_n=1, spot_um=None, shape="rect", bx=100, by=100, bz=80, o2_ppm=None, gas="N2 or Ar",
+         supply="not on the listing", supply_class="240V-1ph", weight_kg=1000, dims_mm=None,
+         ul2011="none found", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
+         src=["https://www.exapro.com/phenix-systems-3d-systems-prox-100-p260914005/"],
+         read="2026-12-12T09:44:04Z (rig)", status="estimate",
+         notes="Price on request; the band is this run's estimate, between the €14,500 Mlab in Turkey and the £75,000 "
+               "ProX DMP 100 in Wales. Dental CoCr; dismantled for relocation. The listing says 3D Systems confirms "
+               "spare parts and on-site service. Build volume and weight as for the ProX DMP 100 in Wales (estimates)."),
     dict(id="U-TP1000-FR", kind="used", make="TRUMPF", model="TruPrint 1000 Multilaser (2022, dental use)",
          seller="used-AM dealer in St-Malo, France (inspection, training, refurbishing offered), on Machinio",
          location="FR", origin="DE", year=2022, hours=None, tested="not stated",
@@ -463,6 +489,9 @@ ALUMINUM = {
     "U-EOSM280-US": ("published", "AlSi10Mg on the EOSINT M 270/M 280 family (Edison); the M 280 itself not checked",
                      DOI["martucci2021"]),
     "U-DMPD100-US": _DMP100, "U-PROXDMP100-GB": _DMP100,
+    "U-PROX100-TR": (_DMP100[0], _DMP100[1] + "; this unit did dental CoCr", _DMP100[2]),
+    "U-MLAB-TR": ("not checked", "the published AlSi10Mg work is on the Mlab cusing R (Martucci et al. 2021); the listing "
+                  "doesn't say whether this 2013 unit is the R version", DOI["martucci2021"]),
     "U-PROXDMP200-US": ("not listed", "not confirmed on the compact ProX DMP models (Edison, from Asnafi 2021)",
                         DOI["asnafi2021"]),
     "U-PROXDMP320-US": ("not checked", "3D Systems lists aluminum for its 300 mm machines (Edison: DMP Flex 350 and up); "
@@ -522,6 +551,10 @@ SERVICE = {
     "U-PROXDMP320-US": dict(seller="dealer on MachineTools.com", service=_3DS_SVC, software="not stated: ask"),
     "U-PROXDMP100-GB": dict(seller="UniGreenScheme, a UK reseller of university surplus",
                             service=_3DS_SVC, software="not stated: ask"),
+    "U-PROX100-TR": dict(seller="a seller in Istanbul (the listing gives no name)",
+                         service="the listing says 3D Systems confirms spare parts and on-site service support. " + _3DS_SVC,
+                         software="Phenix Dental CAM and Phenix Control HMI licences 'remain active' (listing): ask whether they transfer"),
+    "U-MLAB-TR": dict(seller="a seller in Turkey (the listing gives no name)", service=_CL_SVC, software="not stated: ask"),
     "U-LT30SLM-DE": dict(seller="machinery dealer, Borken",
                          service="DMG MORI (the Realizer line): not checked; ask", software="not stated: ask"),
     "U-SLM280-US": dict(seller="Bayou Machinery, a machinery dealer in Lafayette LA", service=_SLM_SVC, software="not stated: ask"),
@@ -575,6 +608,11 @@ SELLER_RECORD = {
     "U-PROXDMP100-GB": ("LabX: no rating shown; listed 2026-06-02, updated 2026-12-08; no warranty",
                         "https://www.labx.com/item/3d-systems-prox-dmp-100-metal-laser-sintering-system/DIS-225824-ITEM-55628",
                         "2026-12-12T07:04:41Z"),
+    "U-MLAB-TR": ("Exapro: no seller record shown; the product id suggests a September 2023 listing, and availability "
+                  "was last confirmed 2026-02-02, ten months before this read",
+                  "https://www.exapro.com/concept-laser-m-lab-cusing-100w-p230911091/", "2026-12-12T09:43:13Z"),
+    "U-PROX100-TR": ("Exapro: no seller record shown; listed and availability confirmed 2026-09-14",
+                     "https://www.exapro.com/phenix-systems-3d-systems-prox-100-p260914005/", "2026-12-12T09:44:04Z"),
     "U-SLM280-US": ("Machinio: 107 listings, no rating shown",
                     "https://www.machinio.com/listings/114865487-2014-slm-solutions-slm-280hl-in-lafayette-la", "2026-12-12T07:54:30Z"),
 }

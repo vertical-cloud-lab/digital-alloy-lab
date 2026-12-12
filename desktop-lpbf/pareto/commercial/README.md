@@ -6,7 +6,7 @@ Sterling's objectives, in order: safe operation (never traded), a real part (sub
 first print within 3 weeks (6 at most, holidays not counted), and under $35,000 all-in. This folder asks whether
 buying a machine (new, used, a kit or a crowdfunded one) beats assembling FT-1 on those terms.
 
-Every row is in [`options.csv`](options.csv) (`area = commercial`, the shared Pareto format). The table of all 44
+Every row is in [`options.csv`](options.csv) (`area = commercial`, the shared Pareto format). The table of all 48
 machine options is [`out/summary.md`](out/summary.md), and every cost line and time step is in
 [`out/breakdown.csv`](out/breakdown.csv). This folder's all-in figures are rounded to $500 in prose (exact figures are in the CSVs); listing prices and
 constants are given as published.
@@ -93,16 +93,23 @@ constants are given as published.
      Xact Metal, Mastrex, 3D Systems, FastForm or Sisma. UL's Product iQ and Intertek's directory weren't searched.
      Xact question 3 asks for the listing mark. The gate adds 5 weeks (2.5–14) after installation for the field
      evaluation and the inspection.
-5. **Used machines cost about twice their asking price by the time they print.** The four cheapest priced compact
-   units come to **$101,000–147,000 all-in** and first print at **13.4–17.6 weeks**:
-   - Mlab 100R, Czech Republic: €40,000 fixed.
-   - EOS M 100 Dental, Bosnia: €45,000 or near offer.
-   - TruPrint 1000, Romania: €75,000 or near offer.
-   - Mlab 200R, Maryland: $44,000, sold untested.
-
-   The ProX DMP 100 in Wales (listed at £75,000) comes to $182,000–190,500 and 14.3–18.6 weeks. The rest of the cost
-   is import duty, freight, rigging, a recommissioning visit, a software license transfer and contingency, all
-   estimates. US units are in hand soonest (29–33 days), but most US listings give no price.
+5. **A used machine costs $53,000 to $96,000 more than its asking price by the time it prints** (expected
+   values). The rest of the cost is import duty, freight, rigging, a recommissioning visit, a software license
+   transfer, the lab's safety items and contingency, all estimates.
+   - **The cheapest is a 2013 Mlab cusing (100 W) in Turkey, at €14,500:** about **$69,000 by ocean (18.6 weeks) or
+     $73,000 by air (14.3 weeks)**. Its seller says it works, with "some problem at protective glass", and it stands
+     unplugged. The listing dates from 2023 and its availability was last confirmed on Feb 2, 2026, so it may be
+     gone. By air it is on this area's front if documented, but only by $220: the MX120 costs that much more and
+     prints 2.3 weeks sooner.
+   - The next four priced compact units come to **$101,000–147,000 all-in** and first print at **13.4–17.6 weeks**:
+     - Mlab 100R, Czech Republic: €40,000 fixed.
+     - EOS M 100 Dental, Bosnia: €45,000 or near offer.
+     - TruPrint 1000, Romania: €75,000 or near offer.
+     - Mlab 200R, Maryland: $44,000, sold untested.
+   - The ProX DMP 100 in Wales (listed at £75,000) comes to $182,000–190,500 and 14.3–18.6 weeks. A 2014 ProX 100
+     V2 in Istanbul (price on request; dismantled, and not yet recommissioned) comes to about $116,000 by ocean or
+     $125,000 by air on this run's price band.
+   - US units are in hand soonest (29–33 days), but most US listings give no price.
 
    Seller and its marketplace record, service, software and aluminum for each listing are in
    [`out/used.md`](out/used.md):
@@ -111,13 +118,16 @@ constants are given as published.
      [Aktürk et al. 2021](https://doi.org/10.1016/j.jmrt.2021.11.062),
      [Khorasani et al. 2020](https://doi.org/10.1007/s00170-020-05361-3); all as cited by Edison, not read here).
      Aluminum isn't confirmed on 3D Systems' compact DMP machines (the DMP Dental 100 and the ProX DMP 100): a
-     2021 review's material list for the DMP Flex 100 has none.
+     2021 review's material list for the DMP Flex 100 has none. The Turkish Mlab's listing doesn't say whether this
+     2013 unit is the R version, the one the published work used.
    - **Service:** EOS phases out M 100 support in September 2027 (EOS Store), about six months after an M 100 bought
      now would first print. Maker support for the ORLAS CREATOR is unclear (Edison). A US M 270 was replaced "to
-     maintain compatibility with EOS service program requirements", so EOS may not service it.
+     maintain compatibility with EOS service program requirements", so EOS may not service it. The Istanbul ProX
+     100's listing says 3D Systems confirms spare parts and on-site service for it.
    - **Software and inspection:** makers usually inspect a resold machine for a fee before they service it, and
      software licenses follow the serial number (Edison's summary of industry practice, without sources). Only the
-     EOS-refurbished M 100 says its software is included and current.
+     EOS-refurbished M 100 says its software is included and current, and only the Istanbul ProX 100 says its
+     licenses remain active.
    - **Sellers:** each seller's record was read off its marketplace listing. These are the marketplaces' own counts,
      not independent reviews.
      - Ratings were shown for only two sellers. BPAI (the Mlab 200R, Baltimore) has 4.5 stars from 2 reviews on
@@ -128,8 +138,10 @@ constants are given as published.
      - Two European sellers joined Machineseeker in 2026: the Mlab 100R's (which says the maker authorizes it) and
        the Romanian TruPrint 1000's. The Borken dealer (M 270, LASERTEC 30) has been registered since 2012 and has
        644 listings.
-     - Two listings may be stale: the Banja Luka M 100 dental was last updated in May 2026, and the Dutch M 100
-       refurbisher's in April 2026. The first question for used sellers asks whether the machine is still for sale.
+     - The two Turkish listings on Exapro show no seller record.
+     - Three listings may be stale: the Turkish Mlab (listed in 2023, availability last confirmed Feb 2, 2026), the
+       Banja Luka M 100 dental (last updated in May 2026) and the Dutch M 100 refurbisher's (April 2026). The first
+       question for used sellers asks whether the machine is still for sale.
      - The Dutch M 100 refurbisher includes transport and installation.
 6. **The partial buy that matters is a used laser.**
    - FT-1's bill of materials already takes its scan head, lens and scan card from used resale listings
@@ -208,12 +220,14 @@ Two more things about how the optimizer reads this folder:
 | `K-METAL1` Metal 1.0 (Kickstarter), 60 W 445 nm diode, 128 × 100 × 150 mm | $21,500 ($17,000–35,000) | 47.1 (29.5–76.0) | 6 / 7 / 99 | passes once documented, with an O₂ sensor | if documented |
 | `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 39.7 (30.2–60.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
 | `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 46.3 (28.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
+| `U-MLAB-TR-air` Concept Laser Mlab cusing, 100 W, 90 × 90 × 80 mm (2013, Turkey, €14,500, by air; may be gone) | $73,000 ($43,500–127,000) | 14.3 (6.8–36.9) | 1 / 2 / 0 | passes once documented | if documented (by $220 against the MX120) |
 | *Reference: FT-1 assembled with the used 400 W laser (L1), the optimizer's knee* | *$56,000 ($44,500–68,000)* | *9.9 (6.0–22.3)* | *Ø40 bed: smaller bars* | *passes (baseline)* | *(other areas)* |
 
-The cheapest machines off the front, under $120,000 expected (all 44 options are in [`out/summary.md`](out/summary.md)):
+The cheapest machines off the front, under $120,000 expected (all 48 options are in [`out/summary.md`](out/summary.md)):
 
 | Option | All-in, expected (low–high) | First print, weeks | E8 bars a build | Machine in hand |
 |---|---|---|---|---|
+| `U-MLAB-TR-ocean` the Turkish Mlab cusing above, by ocean | $69,000 ($40,500–121,000) | 18.6 | 1 / 2 / 0 | 70 days |
 | `N-RITON-MLAB` Riton MLAB (China), 250 W, Ø100 × 80 mm, $65,000 list from a US dental dealer | $91,500 ($79,500–113,500) | 12.0 | tilted 22° | 44 days |
 | `U-MLAB100R-CZ` Mlab 100R 2021, 800 h, €40,000 fixed (ocean / air) | $101,000 / $105,000 | 17.6 / 13.4 | 1 / 2 / 0 | 70 / 40 days |
 | `U-ORLAS-DE` ORLAS CREATOR 2018, price on request (ocean / air) | $102,000 / $106,000 | 19.1 / 14.9 | upright only (0 / 0 / 48) | 74 / 44 days |
@@ -221,6 +235,7 @@ The cheapest machines off the front, under $120,000 expected (all 44 options are
 | `U-EOSM100D-BA` EOS M 100 Dental 2016, €45,000 or near offer (ocean / air) | $102,500 / $106,500 | 17.6 / 13.4 | tilted 22° | 70 / 40 days |
 | `U-MLAB200R-US` Mlab cusing 200R, Baltimore, $44,000, sold untested | $106,000 ($74,000–166,000) | 13.7 | 2 / 4 / 0 | 29 days |
 | `U-TP1000-RS` TruPrint 1000 2016, 8,000 h, Serbia, price on request (ocean / air) | $114,500 / $118,500 | 19.1 / 14.9 | tilted 25° | 74 / 44 days |
+| `U-PROX100-TR` ProX 100 V2 2014, Istanbul, price on request, untested since dismantling (ocean / air) | $116,000 / $125,000 | 20.1 / 15.9 | 2 / 4 / 0 | 74 / 44 days |
 | `U-EOSM270-US` EOSINT M 270 2007, US, price on request (250 mm, 400 V) | $116,500 ($62,000–197,500) | 17.6 | 15 / 19 / 513 | 33 days |
 
 The Romanian TruPrint 1000 (€75,000, $143,500), the US-sold Sisma MYSINT100 ($146,000) and the maker-refurbished
@@ -282,14 +297,14 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
 | Fit | Machines |
 |---|---|
 | Fits a 36 in. door, under 80 in. tall, no heavier than the atomizer | MX100, MX100 PRO, MX120, Riton MLAB, FastForm X1, Scrap 1, SnowPod |
-| Fits the door, heavier than the atomizer (ask for the floor rating) | XM200G 380 kg, MPRINT 440 kg, MYSINT100 650 kg, Mlab 100R/200R 700 kg, TruPrint 1000 705 kg, ORLAS 350 kg, metalONE 315 kg |
+| Fits the door, heavier than the atomizer (ask for the floor rating) | XM200G 380 kg, MPRINT 440 kg, MYSINT100 650 kg, Mlab cusing, 100R and 200R 700 kg, TruPrint 1000 705 kg, ORLAS 350 kg, metalONE 315 kg |
 | Fits the door but taller than 80 in. (tilt in or remove parts) | EOS M 100 (2,250 mm, about 575 kg), xBUILD 1000 (2,050 mm, 900 kg) |
 | Wider than a 36 in. door | EOS M 270 (1,050 mm) and M 280 (about 1,070 mm, estimated), DMP Dental 100 (1,210 mm), SLM 125 HL (1,100 mm), ZRapid iSLM160 (1,100 mm) |
-| Size not published | Matrix SLM 120D, Metal 1.0, ProX DMP 100/200/320, LASERTEC 30 SLM, SLM 280HL; Fusion S (600 mm wide, height and weight not published) |
+| Size not published | Matrix SLM 120D, Metal 1.0, ProX 100 V2, ProX DMP 100/200/320, LASERTEC 30 SLM, SLM 280HL; Fusion S (600 mm wide, height and weight not published) |
 
 ## Machines checked but not costed
 
-The research passes and the marketplace reads found 36 machines and listings that this folder doesn't cost. They are in
+The research passes and the marketplace reads found 38 machines and listings that this folder doesn't cost. They are in
 [`out/checked.md`](out/checked.md) (and [`out/checked.csv`](out/checked.csv)), written from [`checked.py`](checked.py) with `bars.py`'s E8 fit for each one.
 
 - **No published price:**
@@ -307,7 +322,8 @@ The research passes and the marketplace reads found 36 machines and listings tha
 - **Three-phase or about $150,000 and up:** Kurtz Ersa's ALPHA 140 (400 V), Open Additive's PANDA ($199,000 in
   2020), One Click Metal's MPRINTpro ($149,000, 220–240 V; the costed 200 W MPRINT already comes to $222,500
   all-in), and Sodick's and Matsuura's smallest machines. A used Phenix ProX 300 in France
-  (2015, 33,105 hours, €55,000) runs on 400/480 V and draws 15 kW.
+  (2015, 33,105 hours, €55,000) runs on 400/480 V and draws 15 kW. On Exapro, a 2024 Eplus3D EP-M150Pro in Spain
+  (price on request) takes 380 V, 23 A and weighs 1,300 kg, and a 2019 Sisma EVEMET 200 in Bulgaria asks €212,000.
 - **Unverified marketplace listings:**
   - Matrix's SLM-HM150, $37,500–41,500;
   - an unnamed "M120", $30,000–42,000;
@@ -334,7 +350,7 @@ on any site.
 | Machineseeker | Its metal 3D printer category had 10 listings. Costed here: the Mlab 100R, two M 100s, a TruPrint 1000 (Romania), the ORLAS CREATOR, the SLM 125 HL, an M 270 and the LASERTEC 30 SLM listed beside it. A ProX 300 (400/480 V) is in the checked list. Another TruPrint 1000, an ORLAS, an M 080, two M 270s, an M 280 and a Realizer SLM 50 had ended or sold. |
 | MachineTools.com | All 107 3D printer listings (three pages). US metal LPBF: an M 270, five M 280s, a DMP Dental 100, a ProX DMP 200 and two ProX DMP 320s. Only the 320s show a price ($67,500). Also two X Line 2000Rs (far too large), an SLM 280 in Italy and three Sodick OPM250L hybrids (three-phase). |
 | Machinio | The Mlab 200R (Baltimore, $44,000, untested), TruPrint 1000s in France and Serbia, an SLM 280HL (Louisiana) and three US M 280s, all but the Mlab with price on request. The two XM200G listings (South Elgin IL), a Realizer SLM 50, a Renishaw AM 250 and an AM400 lot had ended. The Renishaw and SLM brand pages show only larger machines, plus one more SLM 125 in Switzerland (price on request). |
-| Exapro | 249 3D printers, mostly polymer (first page read). Its DMLS / SLM filter (32 listings, both pages read) shows the SLM 125 HL costed here (as-is) and no other compact machine: an M 280 (Germany, 2011), a Concept Laser M2, an Eplus3D EP-M260, an SLM 280 and a Matsuura LUMEX Avance-25, all price on request, plus polymer machines tagged the same way. Opened from their own pages: an M 270 in Turkey (probably the Borken unit) and a 2022 TruPrint 1000 in Luxembourg (€153,000). The first page also showed an M 280 (Germany, 2012) with a developer license; one M 280 listing page had gone. |
+| Exapro | All 249 3D printer listings (13 pages), mostly polymer, plus its DMLS / SLM filter (32 listings, which missed several metal machines). Costed here: a 2013 Mlab cusing in Turkey (€14,500, the cheapest used machine found), a 2014 ProX 100 V2 in Istanbul (price on request), the SLM 125 HL (as-is) and an M 270 in Turkey (probably the Borken unit). Checked: a 2024 EP-M150Pro in Spain (380 V) and a 2019 Sisma EVEMET 200 in Bulgaria (€212,000). Also a 2022 TruPrint 1000 in Luxembourg (€153,000), dearer than the three TruPrint 1000s costed here, and three-phase production machines: three M 280s (Germany 2011 and 2012, Turkey 2014), a Concept Laser M2, an Eplus3D EP-M260, an SLM 280 and a Matsuura LUMEX Avance-25. One M 280 listing page had gone. |
 | LabX | "3d printer": 86 listings over four pages, all read: polymer printers, a Markforged Metal X (bound metal, not LPBF) and the ProX DMP 100. "laser sintering": the same ProX DMP 100 (Wales, listed at £75,000). |
 | CAE | Its 3D printer category redirects to its general listings page. Its laser category has used IPG fiber lasers (a YLR-300-SM and others, no prices shown) but nothing LPBF. |
 | GovDeals | Two Concept Laser X Line 2000Rs (Hawthorne CA), far too large. |
@@ -473,6 +489,9 @@ so it fills gaps but settles none of the seller questions.
    points.
 9. Terms: EXW or delivered? Is an inspection period possible? Will you accept a US university purchase order and
    payment after inspection?
+
+For the Mlab cusing in Turkey, also: what is the problem with the protective glass, and is the machine the R
+version? For the ProX 100 V2 in Istanbul: is it sold crated, and will 3D Systems recommission it in the US?
 
 **BYU Physical Facilities (CB 154, work order R4939):**
 
@@ -630,7 +649,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
     moved on.
   - Many US used listings give no price. Several listings had ended or returned 404 when opened
     ([`reads.csv`](reads.csv)).
-- **Prices on request:** 12 listings (16 rows, counting the air and ocean variants) use this run's bands. The new
+- **Prices on request:** 13 listings (18 rows, counting the air and ocean variants) use this run's bands. The new
   machines' lead times are not published except the XM200G's (11–12 weeks, from its reseller), the ZRapid
   iSLM160's (about a month, listing) and the Matrix SLM 120D's (31 days, listing). For the unverified Matrix
   listing this run allows 5–7 weeks to ship (35 / 42 / 63 days with the 2 weeks added at the high end; estimate).
@@ -652,12 +671,12 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`listings.py`](listings.py) | Every machine and listing as read: price and basis, laser, build volume, O₂, gas, supply, weight, size, source URLs, read time; aluminum evidence, the used sellers' service and their marketplace records |
 | [`bars.py`](bars.py) | E8 bar packing (`python3 bars.py` prints the checked cases) |
 | [`test_commercial.py`](test_commercial.py) | Tests: bar packing, the gate verdicts, the cost and time arithmetic, `options.csv`'s shape (`python3 test_commercial.py`) |
-| [`options.csv`](options.csv) | 45 rows in the shared Pareto format (44 machine options, one partial buy) |
+| [`options.csv`](options.csv) | 49 rows in the shared Pareto format (48 machine options, one partial buy) |
 | [`out/summary.md`](out/summary.md) | The table of all machine options, with the gate verdict and the front |
 | [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
-| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 36 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
+| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 38 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
 | [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller and its marketplace record, condition, maker service, software, aluminum |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |
