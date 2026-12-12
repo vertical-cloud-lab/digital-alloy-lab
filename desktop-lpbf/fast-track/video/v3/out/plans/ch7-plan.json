@@ -1373,51 +1373,6 @@
   },
   {
    "t": 50.33,
-   "names": [
-    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
-    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
-    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bracket",
-    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bumper",
-    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): channel",
-    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",
-    "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): straps",
-    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
-    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
-    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
-    "A|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band",
-    "A|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
-    "A|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
-    "A|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
-    "A|Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band",
-    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): header",
-    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): outlet union",
-    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves",
-    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): handwheels",
-    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): wall bracket",
-    "A|Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): u bolt",
-    "A|Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580 (Harris 9005708 + 1/2 NPT coupling + 9005700, one envelope)",
-    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
-    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): knob",
-    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges",
-    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet",
-    "A|Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet"
-   ],
-   "path": [
-    [
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1500.0
-    ]
-   ],
-   "collision": "((np.float64(0.0), np.float64(0.0), np.float64(0.0)), 'A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base', 'Room: floor', 20.125)"
-  },
-  {
-   "t": 50.33,
    "what": "taking out",
    "names": [
     "A|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
@@ -3479,41 +3434,6 @@
   },
   {
    "t": 144.8,
-   "names": [
-    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
-    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): gauge",
-    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
-    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): body",
-    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
-    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",
-    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): straps",
-    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube",
-    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): flow tube guard",
-    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
-    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bracket",
-    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
-    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bumper",
-    "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): channel",
-    "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): inlet nut",
-    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
-    "B|Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band"
-   ],
-   "path": [
-    [
-     0.0,
-     0.0,
-     1500.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0
-    ]
-   ],
-   "collision": "((np.float64(0.0), np.float64(0.0), np.float64(0.0)), 'B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base', 'Room: floor', 20.125)"
-  },
-  {
-   "t": 144.8,
    "what": "adding",
    "names": [
     "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
@@ -4910,5 +4830,5 @@
    "cube"
   ]
  ],
- "planning_s": 2888.0
+ "planning_s": 132.9
 }

@@ -1837,7 +1837,7 @@ class Story:
                 tl.events.append((tw, tw + SWING_S, fn))
             lab = self._short(hg["keys"][0])
             tl.overlay("adding", ("opening on its hinges" if opening else "shutting on its hinges",
-                                  f"{hg['name']} ({lab})"), t0, t0 + SWING_S + (SLIDE_S if sl else 0.0) + 0.3)
+                                  [(f"{hg['name']} ({lab})", "")]), t0, t0 + SWING_S + (SLIDE_S if sl else 0.0) + 0.3)
             tl.notes.append(dict(t=round(tw, 2), what="swing open" if opening else "swing shut", names=hg["keys"],
                                  how=f"about its hinge, {abs(hg['deg']):.0f} deg", seconds=round(SWING_S, 2)))
             if hg["slides"]:

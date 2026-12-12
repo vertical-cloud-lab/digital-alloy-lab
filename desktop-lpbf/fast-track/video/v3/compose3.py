@@ -168,6 +168,8 @@ def panel(ov):
     ad = ov.get("adding")
     if ad:
         verb, items = ad
+        if isinstance(items, str):                     # #364: a swing's overlay gives one label, not (name, pid) pairs
+            items = [(items, "")]
         for ln in wrap(d, verb.upper(), font(13, True), bw)[:3]:   # v2.1: a fade's reason can run long
             d.text((x0, y), ln, font=font(13, True), fill=ACCENT)
             y += 18

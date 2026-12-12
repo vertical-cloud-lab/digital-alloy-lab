@@ -3,15 +3,15 @@
   "steps": 311,
   "ok": 178,
   "active_min": 0.0,
-  "active_median": 0.967,
+  "active_median": 0.969,
   "feature_min": 0.0,
   "camera_moves": 19,
   "searches": 21,
   "groups": 21,
   "sections": 163,
-  "mate_sections": 55,
+  "mate_sections": 53,
   "ghosted_steps": 229,
-  "seconds": 1584.8
+  "seconds": 1027.3
  },
  "steps": [
   {
@@ -380,8 +380,8 @@
    "active": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
    "n_parts": 1,
    "mates": [
-    "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",
-    "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)"
+    "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+    "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee"
    ],
    "active_min": 1.0,
    "active_median": 1.0,
@@ -424,8 +424,8 @@
    ],
    "camera_moved": {
     "to": "az45 el50",
-    "score": 0.78,
-    "shot_score": 0.488,
+    "score": 0.744,
+    "shot_score": 0.464,
     "at": 21.24,
     "seconds": 4.37
    },
@@ -469,11 +469,10 @@
    "active_min": 1.0,
    "active_median": 1.0,
    "feature_min": 0.0,
-   "alone_px": 8,
+   "alone_px": 16,
    "in_frame_min": 1.0,
    "ghost": [
     "120 mm fan blowing on the enclosure: bracket",
-    "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
     "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
     "Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
     "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
@@ -502,20 +501,20 @@
     "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
     "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck"
    ],
-   "active_min": 0.833,
-   "active_median": 0.838,
-   "feature_min": 0.425,
-   "alone_px": 90,
+   "active_min": 0.815,
+   "active_median": 0.823,
+   "feature_min": 0.219,
+   "alone_px": 65,
    "in_frame_min": 1.0,
    "ghost": [
     "120 mm fan blowing on the enclosure (E7) [maker CAD]",
     "120 mm fan blowing on the enclosure: bracket",
-    "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
-    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
     "Cabinet stand: two 30 mm T-slot uprights",
     "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
     "Cover-slide holder, \u00d892 opening (MK-02)",
-    "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in."
+    "Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+    "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)"
    ],
    "cut": [
     "Box door (the lid): window bore, camera port",
@@ -537,8 +536,8 @@
     "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
     "Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)"
    ],
-   "active_min": 0.845,
-   "active_median": 0.871,
+   "active_min": 0.895,
+   "active_median": 0.896,
    "feature_min": 0.325,
    "alone_px": 58,
    "in_frame_min": 1.0,
@@ -570,7 +569,7 @@
    "n_parts": 1,
    "mates": [],
    "active_min": 0.12,
-   "active_median": 0.227,
+   "active_median": 0.215,
    "feature_min": null,
    "alone_px": 29,
    "in_frame_min": 0.12,
@@ -641,10 +640,10 @@
    "mates": [
     "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
    ],
-   "active_min": 0.825,
-   "active_median": 0.825,
-   "feature_min": 0.21,
-   "alone_px": 103,
+   "active_min": 0.702,
+   "active_median": 0.704,
+   "feature_min": 0.344,
+   "alone_px": 112,
    "in_frame_min": 1.0,
    "ghost": [
     "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
@@ -659,9 +658,7 @@
    "cut": [
     "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
    ],
-   "through": [
-    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
-   ],
+   "through": [],
    "camera_moved": null,
    "ok": true
   },
@@ -676,7 +673,7 @@
    "active_min": 0.111,
    "active_median": 0.198,
    "feature_min": null,
-   "alone_px": 11,
+   "alone_px": 12,
    "in_frame_min": 0.111,
    "ghost": [],
    "cut": [],
@@ -791,7 +788,7 @@
    "camera_moved": {
     "to": "az90 el50",
     "score": 0.65,
-    "shot_score": 0.383,
+    "shot_score": 0.373,
     "at": 25.61,
     "seconds": 6.37
    },
@@ -835,18 +832,18 @@
    "active": "Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",
    "n_parts": 1,
    "mates": [],
-   "active_min": 0.675,
-   "active_median": 0.677,
+   "active_min": 0.674,
+   "active_median": 0.747,
    "feature_min": null,
-   "alone_px": 514,
-   "in_frame_min": 0.814,
+   "alone_px": 472,
+   "in_frame_min": 0.806,
    "ghost": [
+    "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
     "Bench top",
     "Box door label, 2 x 3 in. (inside)",
     "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
-    "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "Concealed hinges SCE-3918SS (2)",
     "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
-    "Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)",
     "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
     "Gantry braces: a diagonal per side, two knee braces at the back"
    ],
@@ -896,9 +893,9 @@
    "active": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
    "n_parts": 1,
    "mates": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
     "Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket",
-    "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
-    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+    "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall"
    ],
    "active_min": 1.0,
    "active_median": 1.0,
@@ -927,8 +924,8 @@
    "active": "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
    "n_parts": 1,
    "mates": [
-    "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",
     "Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+    "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",
     "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)"
    ],
    "active_min": 0.943,
@@ -982,10 +979,10 @@
    "mates": [
     "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)"
    ],
-   "active_min": 0.906,
-   "active_median": 0.914,
-   "feature_min": 0.15,
-   "alone_px": 53,
+   "active_min": 0.92,
+   "active_median": 0.92,
+   "feature_min": 0.131,
+   "alone_px": 50,
    "in_frame_min": 1.0,
    "ghost": [
     "Beam tube centre section, split, long (MK-10) (half 1)",
@@ -1014,10 +1011,10 @@
    "mates": [
     "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)"
    ],
-   "active_min": 0.7,
-   "active_median": 0.85,
-   "feature_min": 0.006,
-   "alone_px": 38,
+   "active_min": 0.833,
+   "active_median": 0.849,
+   "feature_min": 0.0,
+   "alone_px": 72,
    "in_frame_min": 1.0,
    "ghost": [
     "Concealed hinges SCE-3918SS (2)",
@@ -1029,9 +1026,7 @@
     "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
     "Saginaw ground stud on the hinge wall, 1/4 in."
    ],
-   "through": [
-    "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)"
-   ],
+   "through": [],
    "camera_moved": null,
    "ok": true
   },
@@ -1092,10 +1087,10 @@
    "mates": [
     "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3)"
    ],
-   "active_min": 0.964,
-   "active_median": 0.982,
-   "feature_min": 0.562,
-   "alone_px": 67,
+   "active_min": 0.976,
+   "active_median": 0.988,
+   "feature_min": 0.512,
+   "alone_px": 65,
    "in_frame_min": 1.0,
    "ghost": [
     "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
@@ -5593,8 +5588,8 @@
    "mates": [
     "Gantry uprights"
    ],
-   "active_min": 0.576,
-   "active_median": 0.589,
+   "active_min": 0.586,
+   "active_median": 0.604,
    "feature_min": null,
    "alone_px": 304,
    "in_frame_min": 1.0,
@@ -7270,13 +7265,13 @@
    "active": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
    "n_parts": 1,
    "mates": [
-    "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in",
-    "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)"
+    "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+    "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in"
    ],
    "active_min": 0.862,
-   "active_median": 0.9,
+   "active_median": 0.904,
    "feature_min": 0.0,
-   "alone_px": 146,
+   "alone_px": 145,
    "in_frame_min": 1.0,
    "ghost": [
     "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
@@ -7310,10 +7305,10 @@
    "mates": [
     "FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6)"
    ],
-   "active_min": 0.927,
-   "active_median": 0.963,
-   "feature_min": 0.062,
-   "alone_px": 61,
+   "active_min": 0.938,
+   "active_median": 0.969,
+   "feature_min": 0.0,
+   "alone_px": 59,
    "in_frame_min": 1.0,
    "ghost": [
     "Gantry uprights",
@@ -7598,9 +7593,9 @@
     "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3)"
    ],
    "active_min": 0.955,
-   "active_median": 0.962,
+   "active_median": 0.961,
    "feature_min": 0.0,
-   "alone_px": 221,
+   "alone_px": 218,
    "in_frame_min": 1.0,
    "ghost": [
     "Gantry uprights",
@@ -7786,10 +7781,10 @@
     "Well-block heaters, 4 x \u00d86 x 20, 50 W",
     "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck"
    ],
-   "active_min": 0.908,
-   "active_median": 0.936,
+   "active_min": 0.924,
+   "active_median": 0.927,
    "feature_min": 0.0,
-   "alone_px": 55,
+   "alone_px": 57,
    "in_frame_min": 1.0,
    "ghost": [],
    "cut": [
@@ -7814,7 +7809,7 @@
    "active_min": 1.0,
    "active_median": 1.0,
    "feature_min": 0.0,
-   "alone_px": 9,
+   "alone_px": 12,
    "in_frame_min": 1.0,
    "ghost": [
     "Cover slide, \u00d850 x 1 mm",
@@ -7869,8 +7864,8 @@
    "active": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
    "n_parts": 1,
    "mates": [
-    "Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthrough to the tee (FT-1V)",
-    "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)"
+    "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+    "Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthrough to the tee (FT-1V)"
    ],
    "active_min": 1.0,
    "active_median": 1.0,
@@ -7960,8 +7955,8 @@
    "mates": [
     "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)"
    ],
-   "active_min": 0.959,
-   "active_median": 0.974,
+   "active_min": 0.975,
+   "active_median": 0.982,
    "feature_min": 0.0,
    "alone_px": 95,
    "in_frame_min": 1.0,
@@ -7984,10 +7979,10 @@
    "active": "Fan cable, 2 x 0.5 mm2",
    "n_parts": 1,
    "mates": [],
-   "active_min": 0.491,
+   "active_min": 0.49,
    "active_median": 0.571,
    "feature_min": null,
-   "alone_px": 53,
+   "alone_px": 52,
    "in_frame_min": 0.5,
    "ghost": [
     "Cabinet stand: tie bars",
@@ -8049,10 +8044,10 @@
     "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the cube's feedthrough 1",
     "FT-1V electrical feedthrough 2, 9-pin on KF25 (Accu-Glass 9C-K25): vacuum plug"
    ],
-   "active_min": 0.903,
+   "active_min": 0.901,
    "active_median": 0.951,
    "feature_min": 0.0,
-   "alone_px": 44,
+   "alone_px": 48,
    "in_frame_min": 1.0,
    "ghost": [
     "Gantry uprights",
