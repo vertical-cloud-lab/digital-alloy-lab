@@ -1,0 +1,699 @@
+"""The fast-track gantry on its real fixturing (#409): round 3's bolted-joint gantry model (ft_joints.py) with the
+estimated foot springs replaced by what holds the frame down, and the bench under it.
+
+What is modelled (CalculiX, C3D10, modal):
+
+- the gantry as ft_joints builds it from the CAD (FT-1, P['gantry'] = g3), with or without round 3's two portal
+  diagonals (g4b: the lower front one and the back one), each member meshed on its own and each joint a pair of
+  rigid patches on 3 translational + 3 rotational springs (single 30-4302 brackets 3 kN m/rad, 20 kN/mm; stiffened
+  brace ends 100 kN m/rad, 100 kN/mm), the head and lens one rigid body with their inertia;
+- the base frame the box and the back posts stand on (2 base rails, 2 cross members, 4 support posts, 2 support
+  rails, all 30-3030), which round 3 left out (its back posts' feet were fixed at the support rail): every joint a
+  single 30-4302 bracket, the back posts on the back support rail through one;
+- the front posts' 5/8 in. foot plates (ef_fixture.FOOT), each post joined to its plate as a stiffened joint (the M12
+  end screw pulled down and two 30-4302 brackets); the plates bonded to the bench top over their footprint (four
+  preloaded M8 through-bolts keep the interface closed at these amplitudes; 'bolts only' ties just the washers'
+  footprints, for the case where the plate rocks on a high spot);
+- the base rails held to the top by three M6 bolts each (ef_fixture.BASE_BOLTS_DX), each a patch joint; the cross
+  members rest on the top unfastened (no tie);
+- the box and what is in it (15 kg) as a rigid body on its four M6 bolts in the support rails;
+- the bench (ef_fixture.BENCH): a 1-3/4 in. maple top (orthotropic, the Wood Handbook's sugar maple), its legs and top
+  and lower rails as steel members of equal bending stiffness, bonded to the top (welded frame, top screwed down:
+  bonded is the stiff end); the laser (50 kg), the cabinet on its stand (32 kg), the PC (10 kg), the gas panel (6 kg)
+  and the O2 analyzer (7 kg) as rigid masses on their footprints;
+- the floor: each leg on a leveling foot (pinned, 19 kN/mm sideways from the 1/2-13 stud's bending), or anchored
+  through its foot plate, or anchored and tied to the wall at the back.
+
+Each mode is classified by how far the focused spot moves relative to the bed: the head (a rigid body) and the box
+(a rigid body) are each followed to the build plate's centre, and their difference is the spot's error. A mode in
+which the whole bench sways carries the head and the bed together and moves the spot little; the 60 Hz minimum is
+for the modes that move them apart.
+
+Run:  cd <repo> && OMP_NUM_THREADS=4 /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/fea/ft_fixture.py <cmd>
+  run <case> [hmax] [hbench]   one case from CASES (hmax: the frame's mesh, default 12; hbench: the bench's, 25)
+  all [hmax] [hbench]          every case in CASES
+  plot                         the plots from struct-fixture.json
+Scratch: /tmp/r4-fixture (env FT_STRUCT_RUN); results: analysis/out/fea/struct-fixture.json.
+"""
+from __future__ import annotations
+
+import json
+import pickle
+import math
+import os
+import pathlib
+import sys
+import time
+
+os.environ.setdefault("FT_STRUCT_RUN", "/tmp/r4-fixture/struct")
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import numpy as np  # noqa: E402
+import cadquery as cq  # noqa: E402
+import ft_struct as S  # noqa: E402
+import ft_joints as J  # noqa: E402
+
+M, P = S.M, S.P
+FIX = M.FIX
+_build = M.build
+_cache = {}
+
+
+def _build_cached(state, *a, **k):
+    key = (state, a, tuple(sorted(k.items())))
+    if key not in _cache:
+        _cache[key] = _build(state, *a, **k)
+    return _cache[key]
+
+
+M.build = _build_cached
+OUT = S.OUT
+RUN = S.RUN
+JSON = OUT / "struct-fixture.json"
+
+KR_MID, KT_MID = 3.0e6, 2.0e4         # a single 30-4302 bracket (round 3's middle estimate), N mm/rad and N/mm
+KR_STIFF, KT_STIFF = 1.0e8, 1.0e5     # a stiffened joint: two brackets or a doweled end plate (round 3)
+BOX_KG, BOX_BOLT_KT = 15.0, 1.0e4     # the box with its deck, stages, bed and window (est.); an M6 in 1.9 mm sheet
+LEVELER_KT = 1.9e4                    # a 1/2-13 leveling foot's stud, 25 mm out, pinned at its swivel pad (3EI/L^3)
+ANCHOR_KT, ANCHOR_KR = 1.0e5, 3.0e6   # a leg's foot plate on two 3/8 in. concrete anchors (est.)
+WALL_KT = 5.0e3                       # each wall tie (a steel angle and a 3/8 in. anchor), along y (est.)
+
+# Rigid masses on the bench top: name -> (kg, footprint (x0, x1, y0, y1), centre of mass z above the top)
+EQUIP = {
+    "laser (IPG YLR-400-SM, 6U)": (50.0, (-837.7, -389.7, -127.0, 367.0), 133.0),
+    "control cabinet on its stand": (32.0, (377.0, 467.0, -134.0, 383.0), 720.0),
+    "PC with the RTC4": (10.0, (470.0, 624.0, -30.0, 262.0), 160.0),
+    "gas panel": (6.0, (-740.0, -400.0, -300.0, -243.6), 230.0),
+    "trace O2 analyzer (Alpha Omega 3000)": (6.0, (-139.8, 19.8, 265.0, 356.4), 120.0),
+}
+
+CASES = {
+    # name: gantry variant (None = g3 as drawn), foot tie ('plate' or 'bolts'), floor ('level', 'anchor', 'wall'),
+    #       frame joint stiffness (brace ends), base frame joints, back posts on the support rail
+    "g3_level": dict(variant=None, tie="plate", floor="level", braces="mid", base="mid", backpost="mid"),
+    "g4b_level": dict(variant="front_lower_back_g4b", tie="plate", floor="level", braces="stiff", base="mid", backpost="mid"),
+    "g4b_anchor": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff", base="mid", backpost="mid"),
+    "g4b_wall": dict(variant="front_lower_back_g4b", tie="plate", floor="wall", braces="stiff", base="mid", backpost="mid"),
+    "g4b_wall_bolts": dict(variant="front_lower_back_g4b", tie="bolts", floor="wall", braces="stiff", base="mid", backpost="mid"),
+    "g4b_wall_base_stiff": dict(variant="front_lower_back_g4b", tie="plate", floor="wall", braces="stiff", base="stiff",
+                                backpost="stiff"),
+    "g3_wall": dict(variant=None, tie="plate", floor="wall", braces="mid", base="mid", backpost="mid"),
+    # the bench taken out: the foot plates and bolt patches fixed (as round 3's 'feet fixed', but on the real base frame)
+    "g4b_rigid_bench": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff", base="mid",
+                            backpost="mid"),
+}
+
+
+# --------------------------------------------------------------------------------------------
+# geometry
+# --------------------------------------------------------------------------------------------
+def tube3(bb, t, axis):
+    """Square or rectangular tube over a bounding box, open along axis (x, y or z)."""
+    x0, x1, y0, y1, z0, z1 = bb
+    b = cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, cq.Vector(x0, y0, z0))
+    if axis == "x":
+        h = cq.Solid.makeBox(x1 - x0 + 2, y1 - y0 - 2 * t, z1 - z0 - 2 * t, cq.Vector(x0 - 1, y0 + t, z0 + t))
+    elif axis == "y":
+        h = cq.Solid.makeBox(x1 - x0 - 2 * t, y1 - y0 + 2, z1 - z0 - 2 * t, cq.Vector(x0 + t, y0 - 1, z0 + t))
+    else:
+        h = cq.Solid.makeBox(x1 - x0 - 2 * t, y1 - y0 - 2 * t, z1 - z0 + 2, cq.Vector(x0 + t, y0 + t, z0 - 1))
+    return b.cut(h)
+
+
+def eq_bar(m, steel, z_top=None, legs_xy=None):
+    """A bench member (x0, x1, y0, y1, z0, z1, wall, axis) as a solid bar with the tube's bending stiffness about both
+    axes (a_e b_e^3 / 12 = I_a, b_e a_e^3 / 12 = I_b) and its mass (density scaled by the areas). The bars must still
+    meet: a top rail keeps its top face on the bench top's underside (z_top), and rails run on into the legs' centres."""
+    x0, x1, y0, y1, z0, z1, t, ax = m
+    a, b = {"x": (y1 - y0, z1 - z0), "y": (x1 - x0, z1 - z0), "z": (x1 - x0, y1 - y0)}[ax]
+    Ia = (a * b ** 3 - (a - 2 * t) * (b - 2 * t) ** 3) / 12.0          # bending in the b direction
+    Ib = (b * a ** 3 - (b - 2 * t) * (a - 2 * t) ** 3) / 12.0          # bending in the a direction
+    r = (Ib / Ia) ** 0.5                                                # a_e / b_e
+    b_e = (12.0 * Ia / r) ** 0.25
+    a_e = r * b_e
+    A_tube = a * b - (a - 2 * t) * (b - 2 * t)
+    mat = dict(steel, rho=steel["rho"] * A_tube / (a_e * b_e))
+    cx, cy, cz = (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2
+    if z_top is not None:
+        cz = z_top - b_e / 2
+    if ax == "x":
+        if legs_xy:
+            x0, x1 = min(p[0] for p in legs_xy), max(p[0] for p in legs_xy)
+        bb = (x0, x1, cy - a_e / 2, cy + a_e / 2, cz - b_e / 2, cz + b_e / 2)
+    elif ax == "y":
+        if legs_xy:
+            y0, y1 = min(p[1] for p in legs_xy), max(p[1] for p in legs_xy)
+        bb = (cx - a_e / 2, cx + a_e / 2, y0, y1, cz - b_e / 2, cz + b_e / 2)
+    else:
+        bb = (cx - a_e / 2, cx + a_e / 2, cy - b_e / 2, cy + b_e / 2, z0, z1)
+    return bb, mat, ax
+
+
+def bench_bodies(parts, zb, with_frame=True):
+    """The bench group's bodies (one conformal mesh): the top, the two foot plates, and the frame members."""
+    B = FIX.BENCH
+    w = B["wood"]
+    wood = dict(E=w["E_L"], nu=0.3, rho=w["rho"], ortho=(w["E_L"], w["E_T"], w["E_R"], w["nu_LT"], w["nu_LR"], 0.349,
+                                                         w["G_LT"], w["G_LR"], w["G_RT"]))
+    steel = dict(B["steel"])
+    al = S.MAT["al6061"]
+    bb = FIX.bench_box(zb)
+    bodies = [("bench top", cq.Solid.makeBox(bb[1] - bb[0], bb[3] - bb[2], bb[5] - bb[4], cq.Vector(bb[0], bb[2], bb[4])))]
+    mats = [wood]
+    for k, s_ in enumerate(S.part(parts, "Front-post foot plates").shape.Solids()):
+        bodies.append((f"foot plate {k}", s_))
+        mats.append(al)
+    eqs = []
+    if with_frame:
+        fm = FIX.bench_frame_members(zb)
+        lxy = FIX.bench_legs_xy()
+        for kind in ("legs", "rails", "low"):
+            for j, mm in enumerate(fm[kind]):
+                bbm, mat, ax = eq_bar(mm, steel, z_top=bb[4] if kind == "rails" else None,
+                                      legs_xy=lxy if kind in ("rails", "low") else None)
+                x0, x1, y0, y1, z0, z1 = bbm
+                if kind == "legs":                     # the legs run up to the top's underside
+                    z1 = bb[4]
+                bodies.append((f"bench {kind} {j}", cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, cq.Vector(x0, y0, z0))))
+                mats.append(mat)
+                eqs.append(dict(kind=kind, bb=[round(v, 1) for v in (x0, x1, y0, y1, z0, z1)], rho_scale=round(mat["rho"] / steel["rho"], 3)))
+    return bodies, mats, eqs
+
+
+def base_frame_groups(parts):
+    """The base frame's ten members as T-slot tubes, one group each."""
+    sec = S.tslot_section()
+    eq = S.equivalent_tube(sec["Ixx"], sec["A"])
+    al = S.MAT["al6061"]
+    frame30 = dict(al, rho=al["rho"] * eq["rho_scale"])
+    G = []
+    for k, s_ in enumerate(S.part(parts, "T-slot base and support rails").shape.Solids()):
+        b = s_.BoundingBox()
+        ext = (b.xlen, b.ylen, b.zlen)
+        ax = "xyz"[int(np.argmax(ext))]
+        bbl = (b.xmin, b.xmax, b.ymin, b.ymax, b.zmin, b.zmax)
+        zc = (b.zmin + b.zmax) / 2
+        if ax == "x":
+            nm = ("base rail" if zc < -200 else "support rail") + (" front" if b.ymax < 50 else " back")
+        elif ax == "y":
+            nm = "cross member " + ("left" if b.xmax < -100 else "right")
+        else:
+            nm = "support post " + ("front" if b.ymax < 50 else "back") + (" left" if b.xmax < -100 else " right")
+        G.append(dict(name=nm, kind="base", bodies=[(nm, tube3(bbl, eq["t"], ax))], mats=[frame30], env=("box", bbl)))
+    return G
+
+
+def connect_braces(geo):
+    """Since #350 the braces end on 80/20 14014 pivots, 22.5 mm or more off the faces they hold to, so ft_joints'
+    20 mm extension no longer reaches some of them (round 3 drew them ending on the faces). Run each brace end on along
+    its axis until its centre is 5 mm inside a post's or a beam's envelope (at most 120 mm), so every brace end is a
+    joint again. Returns the extensions made (mm)."""
+    G = geo["G"]
+    boxes = [g["env"][1] for g in G if g["kind"] in ("post", "beam")]
+    sec = S.tslot_section()
+    r_in = (30.0 ** 4 - 64 * S.I_TSLOT / math.pi) ** 0.25 / 2
+
+    def inside(p, d=5.0):
+        return any(b[0] + d <= p[0] <= b[1] - d and b[2] + d <= p[1] <= b[3] - d and b[4] + d <= p[2] <= b[5] - d
+                   for b in boxes) or any(b[0] <= p[0] <= b[1] and b[2] <= p[1] <= b[3] and b[4] <= p[2] <= b[5]
+                                          and min(p[0] - b[0], b[1] - p[0], p[1] - b[2], b[3] - p[1]) >= 5.0 for b in boxes)
+    ext = []
+    for g in G:
+        if g["kind"] != "brace" or g["env"][0] != "cyl":
+            continue
+        p0, p1, r = g["env"][1]
+        p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+        d = (p1 - p0) / np.linalg.norm(p1 - p0)
+        e = []
+        for end, sgn in ((0, -1), (1, 1)):
+            q = p0 if end == 0 else p1
+            if inside(q):
+                e.append(0.0)
+                continue
+            for sx in np.arange(1.0, 121.0, 1.0):
+                if inside(q + sgn * sx * d):
+                    q = q + sgn * sx * d
+                    break
+            else:
+                sx = None
+            e.append(sx)
+            if end == 0:
+                p0 = q
+            else:
+                p1 = q
+        g["bodies"] = [(g["bodies"][0][0], J.rtube(p0, p1, r_in))]
+        g["env"] = ("cyl", (p0, p1, 15.0))
+        g["ends"] = (p0.round(1).tolist(), p1.round(1).tolist())
+        ext.append(dict(name=g["name"], ext_mm=e))
+    return ext
+
+
+def geometry(case, zb):
+    v = case["variant"]
+    extra = ()
+    if v:
+        geo0 = J.g3_geometry()
+        posts = geo0["posts"]
+        yf = np.mean([g_["c"][1] for g_ in posts if g_["c"][1] < 0])
+        yb = np.mean([g_["c"][1] for g_ in posts if g_["c"][1] > 0])
+        xl = np.mean([g_["c"][0] for g_ in posts if g_["c"][0] < 0])
+        xr = np.mean([g_["c"][0] for g_ in posts if g_["c"][0] > 0])
+        extra = J.VARIANTS[v](yf, yb, xl, xr)
+    geo = J.g3_geometry(extra)
+    geo["brace_ext"] = connect_braces(geo)
+    print("  brace ends run on to the members (mm):", [(e["name"], e["ext_mm"]) for e in geo["brace_ext"]], flush=True)
+    parts = M.build("FT-1")
+    geo["G"] += base_frame_groups(parts)
+    bodies, mats, eqs = bench_bodies(parts, zb, with_frame=case["floor"] != "rigid_top")
+    geo["G"].append(dict(name="bench", kind="bench", bodies=bodies, mats=mats, env=("mesh", None)))
+    geo["bench_eq"] = eqs
+    geo["extra"] = [[list(map(float, a)), list(map(float, b))] for a, b in extra]
+    geo["parts_box"] = S.part(parts, "Saginaw SCE-16EL1208SSLP").shape.BoundingBox()
+    return geo
+
+
+# --------------------------------------------------------------------------------------------
+# meshing and joints
+# --------------------------------------------------------------------------------------------
+def mesh(geo, hmax, hbench, tag):
+    meshes, mats = [], []
+    for gi, g in enumerate(geo["G"]):
+        h = hbench if g["kind"] == "bench" else hmax
+        meshes.append(S.mesh_bodies(g["bodies"], f"fx_{tag}_g{gi}", hmax=h, hmin=1.5 if g["kind"] != "bench" else 3.0, curv=8))
+        mats += g["mats"]
+    m = J.merge(meshes)
+    print(f"  merged: {len(m['ntags'])} nodes, {len(m['tets'])} C3D10, {len(geo['G'])} groups", flush=True)
+    return m, mats
+
+
+def joint_class(ka, kb):
+    s = {ka, kb}
+    if s == {"post", "bench"}:
+        return "foot"
+    if s == {"post", "base"}:
+        return "backpost"
+    if s == {"base"}:
+        return "base"
+    if "bench" in s:
+        return "skip"                    # the base rails and cross members rest on the top: ties are the bolt patches
+    if s == {"beam", "post"}:
+        return "beam-post"
+    if "brace" in s and "base" not in s:
+        return "brace"
+    if "mount" in s:
+        return "mount"
+    return "other"
+
+
+def find_joints(m, geo, exclude):
+    """ft_joints.find_joints with this model's classes; base-rail and cross-member contacts with the bench skipped."""
+    G = geo["G"]
+    tms = {gi: J.group_trimesh(m, gi) for gi, g in enumerate(G) if g["env"][0] == "mesh"}
+    used = set(map(int, exclude))
+    joints = []
+    for a in range(len(G)):
+        for b in range(a + 1, len(G)):
+            cls = joint_class(G[a]["kind"], G[b]["kind"])
+            if cls == "skip":
+                continue
+            na = m["ntags"][m["ngroup"] == a]
+            nb = m["ntags"][m["ngroup"] == b]
+            pa = m["xyz"][m["idx"][na]]
+            pb = m["xyz"][m["idx"][nb]]
+            ina = J.inside_env(G[b]["env"], pa, J.D_TOL, tms.get(b))
+            inb = J.inside_env(G[a]["env"], pb, J.D_TOL, tms.get(a))
+            A = [int(t) for t in na[ina] if int(t) not in used]
+            B = [int(t) for t in nb[inb] if int(t) not in used]
+            if len(A) < 3 or len(B) < 3:
+                continue
+            used.update(A)
+            used.update(B)
+            c = np.vstack([m["xyz"][m["idx"][A]], m["xyz"][m["idx"][B]]]).mean(0)
+            joints.append(dict(a=a, b=b, A=np.array(A), B=np.array(B), c=c, cls=cls, name=f"{G[a]['name']} / {G[b]['name']}"))
+            print(f"  joint {cls:9s} {G[a]['name'][:30]:30s} / {G[b]['name'][:30]:30s}: {len(A)} + {len(B)} nodes", flush=True)
+    return joints
+
+
+def top_surface_nodes(m, gi_bench, zb, pred):
+    """Bench top's upper-surface nodes (z = zb, boundary faces of the bench group) where pred(x, y)."""
+    tags = [t for t, s in m["surfs"].items() if s.get("group") == gi_bench and s["nvol"] == 1
+            and abs(s["bb"][2] - zb) < 0.05 and abs(s["bb"][5] - zb) < 0.05]
+    ids = np.unique(np.vstack([m["surfs"][t]["tri"] for t in tags]).ravel())
+    q = m["xyz"][m["idx"][ids]]
+    return ids[pred(q[:, 0], q[:, 1])]
+
+
+def group_nodes(m, gi):
+    return m["ntags"][m["ngroup"] == gi]
+
+
+def bolt_patches(m, geo, zb, r=20.0, used=()):
+    """The base rails' bolt patches: rail-bottom nodes within r (along x) of each bolt, and the top's nodes under them."""
+    G = geo["G"]
+    gb = [gi for gi, g in enumerate(G) if g["kind"] == "bench"][0]
+    out = []
+    xc = P["deck_c"][0]
+    for gi, g in enumerate(G):
+        if not g["name"].startswith("base rail"):
+            continue
+        x0, x1, y0, y1, z0, z1 = g["env"][1]
+        ids = group_nodes(m, gi)
+        q = m["xyz"][m["idx"][ids]]
+        for dx in FIX.BASE_BOLTS_DX:
+            xb = xc + dx
+            A = ids[(np.abs(q[:, 2] - z0) < 0.05) & (np.abs(q[:, 0] - xb) <= r)]
+            A = np.setdiff1d(A, np.asarray(list(used), dtype=np.int64))
+            B = top_surface_nodes(m, gb, zb, lambda x, y: (np.abs(x - xb) <= r) & (y >= y0 - 0.05) & (y <= y1 + 0.05))
+            out.append(dict(a=gi, b=gb, A=A, B=B, c=np.array([xb, (y0 + y1) / 2, zb]), cls="holddown",
+                            name=f"{g['name']} hold-down bolt at x {xb:.0f}"))
+    return out
+
+
+def plate_tie_nodes(m, geo, zb, mode):
+    """'bolts': cut the plate-to-top bond to the bolts' washers. Returns the plate's bottom-face nodes to keep tied by
+    bolt, or None for the full bond (the conformal mesh already ties the footprint)."""
+    return None if mode == "plate" else "bolts"
+
+
+# --------------------------------------------------------------------------------------------
+# CalculiX input
+# --------------------------------------------------------------------------------------------
+def mat_lines(k, mat):
+    if mat.get("ortho"):
+        E1, E2, E3, n12, n13, n23, G12, G13, G23 = mat["ortho"]
+        s = (f"*MATERIAL, NAME=M{k}\n*ELASTIC, TYPE=ENGINEERING CONSTANTS\n{E1},{E2},{E3},{n12},{n13},{n23},{G12},{G13}\n"
+             f"{G23},293.\n*DENSITY\n{mat['rho'] * 1e-12:.5e}\n")
+    else:
+        s = f"*MATERIAL, NAME=M{k}\n*ELASTIC\n{mat['E']},{mat['nu']}\n*DENSITY\n{mat['rho'] * 1e-12:.5e}\n"
+    return s + f"*SOLID SECTION, ELSET=B{k}, MATERIAL=M{k}\n"
+
+
+def box_points(c, size, mass):
+    """8 points of m/8 at (+-a, +-b, +-c)/(2 sqrt 3) about c: a uniform box's mass, centre and inertia."""
+    a, b, cc = size
+    out = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for sz in (-1, 1):
+                out.append((np.asarray(c) + np.array([sx * a, sy * b, sz * cc]) / (2 * math.sqrt(3)), mass / 8))
+    return out
+
+
+def write_inp(job, m, mats, geo, joints, case, zb, foot):
+    RUN.mkdir(parents=True, exist_ok=True)
+    ne = len(m["tets"])
+    nxt = int(m["ntags"].max()) + 1
+    el = ne + 1
+    L_nodes, L_extra, L_bc = [], [], []
+    springs = {}
+
+    extra_xyz = {}
+
+    def node(p):
+        nonlocal nxt
+        k = nxt
+        nxt += 1
+        L_nodes.append(f"{k},{p[0]:.6f},{p[1]:.6f},{p[2]:.6f}\n")
+        extra_xyz[k] = tuple(float(v) for v in p)
+        return k
+
+    def add_spring(name, dof, k, n1, n2=None):
+        springs.setdefault((name, dof, k, n2 is None), []).append((n1, n2))
+
+    def mass_el(n, kg):
+        nonlocal el
+        L_extra.append(f"*ELEMENT, TYPE=MASS, ELSET=MS{el}\n{el},{n}\n*MASS, ELSET=MS{el}\n{kg * 1e-3:.6E}\n")
+        el += 1
+
+    used = {}
+
+    def rigid(name, ids, ref_p):
+        ids = [int(i) for i in ids]
+        clash = [i for i in ids if i in used]
+        if clash:
+            raise RuntimeError(f"rigid body {name}: {len(clash)} nodes already in {used[clash[0]]}")
+        for i in ids:
+            used[i] = name
+        r1, r2 = node(ref_p), node(ref_p)
+        L_extra.append(S.nset(name, ids) + f"*RIGID BODY, NSET={name}, REF NODE={r1}, ROT NODE={r2}\n")
+        return r1, r2
+
+    # the head and lens: one rigid body on both support plates, with their inertia (as ft_joints)
+    h = geo["head"]
+    mh, ml = S.HEAD["mass"], S.LENS["mass"]
+    cm = (mh * h["c_head"] + ml * h["c_lens"]) / (mh + ml)
+    hpts = box_points(h["c_head"], S.HEAD["size"], mh)
+    R, hh = h["lens_r"], h["lens_h"]
+    for sz in (-1, 1):
+        for q in range(4):
+            ang = q * math.pi / 2 + math.pi / 4
+            hpts.append((h["c_lens"] + np.array([R / math.sqrt(2) * math.cos(ang), R / math.sqrt(2) * math.sin(ang),
+                                                 sz * hh / (2 * math.sqrt(3))]), ml / 8))
+    htags = []
+    for p_, kg in hpts:
+        n_ = node(p_)
+        htags.append(n_)
+        mass_el(n_, kg)
+    head_ref = rigid("HEAD", list(foot) + htags, cm)
+    # the box: a rigid body on four M6 bolts in the support rails (each a patch on springs, pinned)
+    bb = geo["parts_box"]
+    bc = ((bb.xmin + bb.xmax) / 2, (bb.ymin + bb.ymax) / 2, (bb.zmin + bb.zmax) / 2)
+    bpts = box_points(bc, (bb.xlen, bb.ylen, bb.zlen), BOX_KG)
+    btags = []
+    for p_, kg in bpts:
+        n_ = node(p_)
+        btags.append(n_)
+        mass_el(n_, kg)
+    import ef_saginaw as SG
+    hy, hx = SG.S["holes"][0] / 2, SG.S["holes"][1] / 2
+    xc, yc = P["deck_c"]
+    z_under = M.levels("FT-1")["under"]
+    G = geo["G"]
+    rails = [gi for gi, g in enumerate(G) if g["name"].startswith("support rail")]
+    bolt_nodes = []
+    for a in (-1, 1):
+        for b in (-1, 1):
+            x, y = xc + a * hx, yc + b * hy
+            n_box = node((x, y, z_under))
+            btags.append(n_box)
+            ids = np.concatenate([group_nodes(m, gi) for gi in rails])
+            q = m["xyz"][m["idx"][ids]]
+            sel = ids[(np.abs(q[:, 2] - z_under) < 0.05) & (np.hypot(q[:, 0] - x, q[:, 1] - y) <= 12.0)]
+            if len(sel) < 3:
+                raise RuntimeError(f"box bolt at ({x:.0f}, {y:.0f}): {len(sel)} rail nodes")
+            r1, _ = rigid(f"BB{len(bolt_nodes)}", sel, (x, y, z_under))
+            for d in (1, 2, 3):
+                add_spring("BX", d, BOX_BOLT_KT, r1, n_box)
+            bolt_nodes.append(n_box)
+    box_ref = rigid("BOX", btags, bc)
+    # equipment on the bench top: rigid masses on their footprints
+    gb = [gi for gi, g in enumerate(G) if g["kind"] == "bench"][0]
+    eq_used = {}
+    if case["floor"] != "rigid_top":
+        for k, (nm, (kg, (x0, x1, y0, y1), zc)) in enumerate(EQUIP.items()):
+            ids = top_surface_nodes(m, gb, zb, lambda x, y: (x >= x0) & (x <= x1) & (y >= y0) & (y <= y1))
+            if len(ids) < 3:
+                print(f"  {nm}: only {len(ids)} top nodes under it, skipped")
+                continue
+            c = ((x0 + x1) / 2, (y0 + y1) / 2, zb + zc)
+            r1, _ = rigid(f"EQ{k}", ids, c)
+            mass_el(r1, kg)
+            eq_used[nm] = dict(kg=kg, nodes=int(len(ids)))
+    # joints between groups
+    for j, jt in enumerate(joints):
+        refs = []
+        for side in ("A", "B"):
+            refs.append(rigid(f"J{j}{side}", jt[side], jt["c"]))
+        cls = jt["cls"]
+        if cls == "brace":
+            kr, kt = (KR_STIFF, KT_STIFF) if case["braces"] == "stiff" else (KR_MID, KT_MID)
+        elif cls == "foot":
+            kr, kt = KR_STIFF, KT_STIFF
+        elif cls == "base":
+            kr, kt = (KR_STIFF, KT_STIFF) if case["base"] == "stiff" else (KR_MID, KT_MID)
+        elif cls == "backpost":
+            kr, kt = (KR_STIFF, KT_STIFF) if case["backpost"] == "stiff" else (KR_MID, KT_MID)
+        elif cls == "holddown":
+            kr, kt = 3.0e6, 2.0e4                 # one preloaded M6 through 44 mm of maple, fender washer (est.)
+        else:
+            kr, kt = KR_MID, KT_MID
+        jt["k"] = (kr, kt)
+        for d in (1, 2, 3):
+            add_spring("JT", d, kt, refs[0][0], refs[1][0])
+            add_spring("JR", d, kr, refs[0][1], refs[1][1])
+    # the floor
+    floor = case["floor"]
+    if floor == "rigid_top":
+        # no bench frame: the top's underside fixed (the slab stays, so the foot plates and bolt patches sit on wood)
+        tags = [t for t, s in m["surfs"].items() if s.get("group") == gb and s["nvol"] == 1
+                and abs(s["bb"][2] - (zb - FIX.BENCH["top_t"])) < 0.05 and abs(s["bb"][5] - (zb - FIX.BENCH["top_t"])) < 0.05]
+        ids = np.unique(np.vstack([m["surfs"][t]["tri"] for t in tags]).ravel())
+        L_extra.append(S.nset("GROUND", ids))
+        L_bc.append("GROUND,1,3\n")
+    else:
+        fm = FIX.bench_frame_members(zb)
+        ids_g = group_nodes(m, gb)
+        q = m["xyz"][m["idx"][ids_g]]
+        for k, lg in enumerate(fm["legs"]):
+            x0, x1, y0, y1, z0, z1 = lg[:6]
+            sel = ids_g[(q[:, 2] < z0 + 0.05) & (q[:, 0] > x0 - 10) & (q[:, 0] < x1 + 10) & (q[:, 1] > y0 - 10) & (q[:, 1] < y1 + 10)]
+            r1, r2 = rigid(f"LEG{k}", sel, ((x0 + x1) / 2, (y0 + y1) / 2, z0))
+            if floor == "level":
+                add_spring("FLT", 1, LEVELER_KT, r1)
+                add_spring("FLT", 2, LEVELER_KT, r1)
+                add_spring("FLV", 3, 2.0e5, r1)
+            else:
+                for d in (1, 2, 3):
+                    add_spring("FAT", d, ANCHOR_KT, r1)
+                    add_spring("FAR", d, ANCHOR_KR, r2)
+        if floor == "wall":
+            # two ties at the top's back edge, near the ends, along y
+            B = FIX.BENCH
+            y1 = B["y0"] + B["D"]
+            for xw in (B["x0"] + 150.0, B["x0"] + B["L"] - 150.0):
+                ids = top_surface_nodes(m, gb, zb, lambda x, y, xw=xw: (np.abs(x - xw) <= 30.0) & (y >= y1 - 40.0))
+                r1, _ = rigid(f"WALL{int(xw)}", ids, (xw, y1, zb))
+                add_spring("FW", 2, WALL_KT, r1)
+    for i, ((name, dof, k, one), pairs) in enumerate(sorted(springs.items(), key=lambda kv: str(kv[0]))):
+        es = f"S{name}{dof}_{i}"
+        L_extra.append(f"*ELEMENT, TYPE={'SPRING1' if one else 'SPRING2'}, ELSET={es}\n")
+        for n1, n2 in pairs:
+            L_extra.append(f"{el},{n1}\n" if one else f"{el},{n1},{n2}\n")
+            el += 1
+        L_extra.append(f"*SPRING, ELSET={es}\n{dof}\n{k:.6E}\n" if one else f"*SPRING, ELSET={es}\n{dof},{dof}\n{k:.6E}\n")
+    eids = np.arange(1, ne + 1)
+    with open(RUN / f"{job}.inp", "w") as f:
+        f.write("*HEADING\nFT " + job + "\n*NODE, NSET=NALL\n")
+        np.savetxt(f, np.column_stack([m["ntags"], m["xyz"]]), fmt=["%d", "%.6f", "%.6f", "%.6f"], delimiter=",")
+        f.write("".join(L_nodes))
+        for k in np.unique(m["body"]):
+            sel = m["body"] == k
+            f.write(f"*ELEMENT, TYPE=C3D10, ELSET=B{k}\n")
+            np.savetxt(f, np.column_stack([eids[sel], m["tets"][sel]]), fmt="%d", delimiter=",")
+        f.write("".join(L_extra))
+        for k in np.unique(m["body"]):
+            f.write(mat_lines(k, mats[int(k)]))
+        if L_bc:
+            f.write("*BOUNDARY\n" + "".join(L_bc))
+        f.write("*STEP\n*FREQUENCY, SOLVER=SPOOLES\n12\n*NODE FILE\nU\n*END STEP\n")
+    def members(tags):
+        # CalculiX writes only nodes that carry a real or spring element to the .frd, so a rigid body's motion is
+        # fitted from its member nodes that it does write (the head's mount-plate nodes, the box's bolt nodes)
+        out = []
+        for t in tags:
+            t = int(t)
+            if t in extra_xyz:
+                out.append((t, extra_xyz[t]))
+            elif t < len(m["idx"]) and m["idx"][t] >= 0:
+                out.append((t, tuple(m["xyz"][m["idx"][t]])))
+        return out
+    return dict(head_ref=head_ref, box_ref=box_ref, head_cm=cm, box_c=bc, equipment=eq_used,
+                head_members=members(list(foot) + htags), box_members=members(btags))
+
+
+# --------------------------------------------------------------------------------------------
+# modes
+# --------------------------------------------------------------------------------------------
+def ref_motion(blk, members, c):
+    """Translation (at c) and rotation of a rigid body, least-squares fitted to its member nodes' displacements
+    (u_i = u + theta x (x_i - c)); CalculiX leaves REF and ROT nodes without elements out of the .frd."""
+    pos = {int(i): k for k, i in enumerate(blk["ids"])}
+    A, b = [], []
+    for t, x in members:
+        k = pos.get(int(t))
+        if k is None:
+            continue
+        r = np.asarray(x, float) - np.asarray(c, float)
+        rx = np.array([[0, -r[2], r[1]], [r[2], 0, -r[0]], [-r[1], r[0], 0]])
+        A.append(np.hstack([np.eye(3), -rx]))
+        b.append(blk["vals"][k][:3])
+    if len(A) < 3:
+        raise RuntimeError(f"rigid fit: only {len(A)} member nodes in the .frd")
+    sol = np.linalg.lstsq(np.vstack(A), np.concatenate(b), rcond=None)[0]
+    return sol[:3], sol[3:]
+
+
+def classify(m, blk, refs, groups):
+    U = S.field(m, blk, 3)
+    mag = np.linalg.norm(U, axis=1)
+    uh, th = ref_motion(blk, refs["head_members"], refs["head_cm"])
+    ub, tb = ref_motion(blk, refs["box_members"], refs["box_c"])
+    spot = np.zeros(3)                                    # the build plate's centre, on the powder plane
+    dh = uh + np.cross(th, spot - np.asarray(refs["head_cm"]))
+    db = ub + np.cross(tb, spot - np.asarray(refs["box_c"]))
+    rel = dh - db
+    j = int(np.argmax(mag))
+    ng = m["ngroup"]
+    # where the motion is: share of the model's peak in the bench, the base frame and the gantry
+    share = {}
+    for kind in ("bench", "base", "gantry"):
+        sel = np.isin(ng, [gi for gi, g in enumerate(groups) if (g["kind"] == kind if kind != "gantry" else g["kind"] not in ("bench", "base"))])
+        share[kind] = float(mag[sel].max() / (mag.max() + 1e-30)) if sel.any() else 0.0
+    return dict(max_in=groups[int(ng[j])]["name"], max_at=m["xyz"][j].round(0).tolist(),
+                head_move=float(np.linalg.norm(dh[:2])), bed_move=float(np.linalg.norm(db[:2])),
+                spot_rel=float(np.linalg.norm(rel[:2])), spot_rel_share=float(np.linalg.norm(rel[:2]) / (max(np.linalg.norm(dh[:2]), np.linalg.norm(db[:2])) + 1e-30)),
+                head_dir=(dh / (np.linalg.norm(dh) + 1e-30)).round(2).tolist(), share=share)
+
+
+def run_case(name, hmax=12.0, hbench=25.0):
+    case = CASES[name]
+    zb = P["bench_z"]
+    t0 = time.time()
+    geo = geometry(case, zb)
+    J.geo_cache["geo"] = geo
+    tag = f"{name}_h{hmax:g}_{hbench:g}"
+    cache = RUN / f"mesh_{tag}.pkl"
+    if cache.exists() and os.environ.get("FX_REMESH") != "1":
+        m, mats = pickle.loads(cache.read_bytes())
+        print(f"  mesh from {cache.name}: {len(m['ntags'])} nodes", flush=True)
+    else:
+        m, mats = mesh(geo, hmax, hbench, tag)
+        cache.write_bytes(pickle.dumps((m, mats)))
+    foot = J.head_nodes(m, geo)
+    joints = find_joints(m, geo, foot)
+    used = set(int(i) for j in joints for side in ("A", "B") for i in j[side]) | set(map(int, foot))
+    joints += bolt_patches(m, geo, zb, used=used)
+    if case["tie"] == "bolts":
+        raise NotImplementedError("the 'bolts' tie needs the plate meshed apart from the top (see tie_bolts)")
+    job = f"fx_{tag}"
+    refs = write_inp(job, m, mats, geo, joints, case, zb, foot)
+    t = S.run_ccx(job)
+    f = S.read_freqs(job)
+    blocks = [x for x in S.read_frd(job) if x["name"] == "DISP"]
+    modes = []
+    for k, blk in enumerate(blocks[:12]):
+        md = classify(m, blk, refs, geo["G"])
+        md["f_hz"] = f[k] if k < len(f) else None
+        modes.append(md)
+        print(f"  mode {k + 1}: {md['f_hz']:.1f} Hz, max in {md['max_in']}, spot vs bed {md['spot_rel_share']:.2f}, "
+              f"share bench/base/gantry {md['share']['bench']:.2f}/{md['share']['base']:.2f}/{md['share']['gantry']:.2f}", flush=True)
+    r = dict(case=case, hmax=hmax, hbench=hbench, freqs_hz=[round(x, 2) for x in f], modes=modes, ccx_s=round(t),
+             nodes=int(len(m["ntags"])), elements=int(len(m["tets"])), joints=[dict(name=j["name"], cls=j["cls"],
+             nodes=[int(len(j["A"])), int(len(j["B"]))]) for j in joints], equipment=refs["equipment"],
+             bench_members=geo["bench_eq"], extra_braces=geo["extra"], brace_ext=geo["brace_ext"], wall_s=round(time.time() - t0),
+             utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime()), commit=S.model_commit())
+    R = json.loads(JSON.read_text()) if JSON.exists() else {"runs": {}}
+    R["runs"][tag] = r
+    R["meta"] = dict(method=__doc__.split("\n\n")[1][:4000], KR_MID=KR_MID, KT_MID=KT_MID, KR_STIFF=KR_STIFF, KT_STIFF=KT_STIFF,
+                     BOX_KG=BOX_KG, BOX_BOLT_KT=BOX_BOLT_KT, LEVELER_KT=LEVELER_KT, ANCHOR=(ANCHOR_KT, ANCHOR_KR), WALL_KT=WALL_KT,
+                     EQUIP=EQUIP, BENCH={k: v for k, v in FIX.BENCH.items() if k != "z_floor"}, FOOT=FIX.FOOT)
+    JSON.write_text(json.dumps(R, indent=1, default=float))
+    np.save(RUN / f"{job}_xyz.npy", m["xyz"])
+    return r
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    RUN.mkdir(parents=True, exist_ok=True)
+    cmd = sys.argv[1]
+    if cmd == "run":
+        run_case(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 12.0, float(sys.argv[4]) if len(sys.argv) > 4 else 25.0)
+    elif cmd == "all":
+        for nm in CASES:
+            run_case(nm, float(sys.argv[2]) if len(sys.argv) > 2 else 12.0, float(sys.argv[3]) if len(sys.argv) > 3 else 25.0)
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

@@ -618,14 +618,16 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
     b = plug("B", lport, (0, 1, 0), "laser", "Laser control plug at the laser (DB-25, socket position est.)", "L7")
     cable(out, "laser", a, b, [(a[0][0], 445.0, a[0][2]), (380.0, 445.0, -100.0), (-220.0, 445.0, -100.0),
                                (-220.0, 290.0, lz)], ends=("RTC4 LASER", "laser control"))
-    # -- the PC's mains cord, off the bench's back edge to the outlet
+    # -- the PC's mains cord, off the bench's back edge to the outlet (#409: the 36 in. bench's back edge is at
+    #    y 554.4, so both cords drop 25 mm behind it; they dropped at y 450-455 behind the 790 mm slab)
+    y_drop = M.FIX.BENCH["y0"] + M.FIX.BENCH["D"] + 25.0
     a = plug("c13", pcp["iec"], (1, 0, 0), "mains_pc", "PC mains plug (IEC C13)", "C1")
-    cable(out, "mains_pc", a, None, [(a[0][0], 450.0, a[0][2])], free_end=(a[0][0], 450.0, zb - 80.0),
+    cable(out, "mains_pc", a, None, [(a[0][0], y_drop, a[0][2])], free_end=(a[0][0], y_drop, zb - 80.0),
           ends=("PC inlet", "wall outlet"))
     # -- the cabinet's mains cord
     cable(out, "mains_cab", gl["mains"], None, [(gl["mains"][0][0], gl["mains"][0][1], 40.0),
-                                                (625.0, 455.0, 40.0)],
-          free_end=(625.0, 455.0, zb - 80.0), ends=("cabinet Q1", "wall outlet"))
+                                                (625.0, y_drop, 40.0)],
+          free_end=(625.0, y_drop, zb - 80.0), ends=("cabinet Q1", "wall outlet"))
     if c["pi"]:
         a = plug("rj45", pcp["eth"], (1, 0, 0), "eth", "Ethernet plug at the PC", "C2")
         g = gl["eth"][0]
