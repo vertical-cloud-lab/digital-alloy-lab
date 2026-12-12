@@ -844,7 +844,9 @@ Where it is:
   [`day0/safety-equipment.md`](day0/safety-equipment.md).
 - **Parts:** [`parts.csv`](parts.csv) S1–S28.
 - **Numbers:** [`day0/safety_kit.py`](day0/safety_kit.py).
-- **Drawings:** [`cad/ft_safety.py`](cad/ft_safety.py), in the CAD and the video's room model.
+- **Drawings:** [`cad/ft_safety.py`](cad/ft_safety.py), in the CAD and the video's room model
+  ([`img/video-room-safety.png`](img/video-room-safety.png): `video/scene.py`'s `room()` and `service_barrier()`, as the video
+  draws them).
 
 | Outside the strip doors | Inside, by the doors | Service: the barrier ring |
 |---|---|---|

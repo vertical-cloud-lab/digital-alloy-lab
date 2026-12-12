@@ -56,10 +56,12 @@ CAMS = dict(
 )
 
 # colors
-C = dict(wall="#eef0f2", floor="#d9dcdf", strip="#cfe3ea", strip2="#bdd5de", rail="#8d969e", black="#16181b",
+C = dict(wall="#eef0f2", floor="#d9dcdf", rail="#8d969e", black="#16181b",
          white="#ffffff", lit="#fffdf0", red="#d0202a", blue="#1f5aa6", yellow="#f2c21b", green="#1f8a4c",
-         grey="#e6e8ea", steel="#9aa3ab", dark="#30353b", panel="#3a4047", lotored="#c62828", sheet="#fbfbf7",
+         gray="#e6e8ea", steel="#9aa3ab", dark="#30353b", panel="#3a4047", lotored="#c62828", sheet="#fbfbf7",
          cabinet="#7d8b99", ink="#111111")
+# the strips' tints, by i % 4: neighbors differ, so the strips still read as strips where the video draws them opaque
+STRIP_TINTS = ("#cfe3ea", "#a8c4cf", "#bcd4dd", "#93b3c1")
 
 
 def floor_z(bench_z):
@@ -100,12 +102,11 @@ def text(out, name, s, c, h, face, color, where="room", pid="", depth=1.0):
     _p(out, name, "text", where, color, pid, 1.0, s=s, c=tuple(c), h=h, face=face, depth=depth)
 
 
-def sign(out, name, c, face, header, lines, where="room", pid="", kind="danger", w=356.0, h=254.0):
+def sign(out, name, c, face, header, lines, where="room", pid="", kind="danger", w=356.0, h=254.0, lit=False):
     """An ANSI Z535.4 sign, 14 x 10 in.: a header band (DANGER: black with a red panel; NOTICE: blue) and the lettering.
-    c is the center of the sign's back. Returns nothing; adds the plates and the lettering."""
-    r, n = (np.array(v, float) for v in _FACES[face])
+    c is the center of the sign's back; lit, a lightbox's face. Returns nothing; adds the plates and the lettering."""
     c = np.array(c, float)
-    front = np.array(plate(out, f"{name}: sign", c, w, h, 1.5, face, C["lit"] if pid else C["white"], where, pid))
+    front = np.array(plate(out, f"{name}: sign", c, w, h, 1.5, face, C["lit"] if lit else C["white"], where, pid))
     hb = 0.26 * h                                                     # header band height
     hc = front + np.array([0, 0, h / 2 - hb / 2])
     if kind == "danger":
@@ -134,25 +135,26 @@ def items(zf):
     box(out, "Room: back wall, over the strip doors", x0, x1, WALL_Y, OUT_Y, zf + H, zf + ROOM_H, C["wall"])
     box(out, "Room: CB 154 floor, outside the enclosure's strip doors", ROOM_X[0], ROOM_X[1], OUT_Y, OUTSIDE_Y, zf - 20, zf,
         C["floor"])
-    # --- the strip doors: a rail across the top of the doorway and clear strips, every other one set out a little
+    # --- the strip doors: a rail across the top of the doorway and clear strips, set out in four steps of 2.5 mm so
+    # that no two overlapping strips share a plane
     box(out, "Room: strip-door rail", x0, x1, WALL_Y + 2, WALL_Y + 18, zf + H - 60, zf + H, C["rail"])
     n = int(math.ceil((x1 - x0 - STRIP["w"]) / STRIP["pitch"])) + 1
     pitch = (x1 - x0 - STRIP["w"]) / (n - 1)
     for i in range(n):
         xa = x0 + i * pitch
-        y = WALL_Y + 6 + (4 if i % 2 else 0)
+        y = WALL_Y + 5 + 2.5 * (i % 4)
         box(out, f"Room: strip doors, clear PVC strip {i + 1:02d}", xa, xa + STRIP["w"], y, y + STRIP["t"],
-            zf + STRIP["gap"], zf + H - 30, C["strip"] if i % 2 == 0 else C["strip2"], opacity=0.35)
+            zf + STRIP["gap"], zf + H - 30, STRIP_TINTS[i % 4], opacity=0.35)
 
     # --- outside the doors (facing +y): the lit sign, and the procedures and authorized-user list under it
     sx, sz = -760.0, zf + 1630.0
     box(out, "Lit door sign: Thorlabs LSS10 lightbox", sx - 181, sx + 181, OUT_Y, OUT_Y + 50, sz - 128.5, sz + 128.5,
         C["black"], pid="S7")
     sign(out, "Lit door sign", (sx, OUT_Y + 50, sz), "+y", "DANGER",
-         [("LASER IN USE", 30.0), ("DO NOT ENTER", 30.0), ("CLASS 4 LASER - INVISIBLE RADIATION", 10.0)], pid="S7")
+         [("LASER IN USE", 30.0), ("DO NOT ENTER", 30.0), ("CLASS 4 LASER - INVISIBLE RADIATION", 10.0)], pid="S7", lit=True)
     hz = zf + 1220.0
     box(out, "Posted procedures and authorized users: acrylic holder", sx - 240, sx + 240, OUT_Y, OUT_Y + 22,
-        hz - 160, hz + 160, C["grey"], pid="S11")
+        hz - 160, hz + 160, C["gray"], pid="S11")
     for k, (title, sub) in enumerate((("PROCEDURES", "SOP, SERVICE, EMERGENCY"), ("AUTHORIZED USERS", "TRAINED, LSO-APPROVED"))):
         cx = sx + (115 if k == 0 else -115)                              # reading order: left to right, from outside
         f = plate(out, f"Posted procedures and authorized users: sheet {k + 1}", (cx, OUT_Y + 22, hz), 216, 279, 0.5,
@@ -180,7 +182,7 @@ def items(zf):
     cyl(out, "Class D extinguisher: valve", -450, WALL_Y - 20 - 98, 35, zf + 760, zf + 840, C["black"], pid="S3")
     label("Class D extinguisher sign", "CLASS D", -450, zf + 1150, 0, 240, 90, C["red"], C["white"], 40, "S3")
     # the first aid kit (Uline H-6470, ANSI Class B, metal case)
-    wall_box("First aid kit (ANSI Class B) and burn kit", -230, 150, zf + 1350, zf + 1650, 120, C["grey"], "S27")
+    wall_box("First aid kit (ANSI Class B) and burn kit", -230, 150, zf + 1350, zf + 1650, 120, C["gray"], "S27")
     f = plate(out, "First aid kit: cross, upright", (-40, WALL_Y - 120, zf + 1500), 50, 170, 0.8, "-y", C["green"],
               pid="S27")
     plate(out, "First aid kit: cross, bar", f, 170, 50, 0.4, "-y", C["green"], pid="S27")

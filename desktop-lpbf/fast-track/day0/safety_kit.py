@@ -55,7 +55,7 @@ def lb_needed(e_w_m2: float) -> int:
 
 
 def d13_past_focus(z_m: float) -> float:
-    """1/e² diameter (m) of the beam z metres past the f-theta's focus (Gaussian, M² 1.1)."""
+    """1/e² diameter (m) of the beam z meters past the f-theta's focus (Gaussian, M² 1.1)."""
     w_in = D_COL / 2
     w0 = M2 * LAM * F_FT / (PI * w_in)
     zr = PI * w0 ** 2 / (M2 * LAM)
@@ -140,7 +140,7 @@ RATINGS = (("D AB6 panels, curtain", "Laservision BFS and Newport PLSP panels, T
             2500.0),
            ("LSI curtain", "Laser Safety Industries 2,250 W/cm² curtain", 2250.0),
            ("Phillips Rigid", "Phillips LaserEdge Rigid (30 kW/cm² at 3 mm for 100 s)", 30000.0 * 3.0 ** 1.2233))
-# distances from the focus (the plate's centre, x = y = 0) to the barriers drawn in cad/ft_safety.py: the service
+# distances from the focus (the plate's center, x = y = 0) to the barriers drawn in cad/ft_safety.py: the service
 # ring's back, right, front and left panels, and the strip doors (option a)
 RING_M = (("service ring, back panel", 0.86), ("service ring, right and front panels", 1.63),
           ("service ring, left panel", 2.14), ("strip doors (option a)", 2.63))
@@ -182,7 +182,7 @@ def rows_d():
 
 
 def diffuse(rho: float, p_w: float, d_m: float) -> float:
-    """Lambertian irradiance (W/cm²) at d metres, normal viewing: rho P / (pi d²)."""
+    """Lambertian irradiance (W/cm²) at d meters, normal viewing: rho P / (pi d²)."""
     return rho * p_w / (PI * (d_m * 100) ** 2)
 
 

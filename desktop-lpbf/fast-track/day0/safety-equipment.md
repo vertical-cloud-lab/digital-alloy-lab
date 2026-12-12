@@ -9,7 +9,7 @@ This is the full safety kit for FT-1 in CB 154 with the 300 W IPG YLR-300-AC:
 Where the details live:
 - **Parts:** the S lines of [`../parts.csv`](../parts.csv). Those lines keep the exact list prices, with the stock text as read on 2026-12-12; prices here are rounded to the nearest $500.
 - **Numbers:** from [`safety_kit.py`](safety_kit.py), written to [`safety-kit-numbers.md`](safety-kit-numbers.md).
-- **Drawings:** in [`../cad/ft_safety.py`](../cad/ft_safety.py), which also feeds the video's room model.
+- **Drawings:** in [`../cad/ft_safety.py`](../cad/ft_safety.py), which also feeds the video's room model (`../video/scene.py`: `room()`, `service_barrier()` and the cameras in `safety_cams()`). [`../img/video-room-safety.png`](../img/video-room-safety.png) shows them as the video draws them.
 
 The LSO and EHS decide all of this. These are the proposals and the reasons to put to them. Their questions are in §5 and in [`README.md`](README.md) §1 and §2.
 
