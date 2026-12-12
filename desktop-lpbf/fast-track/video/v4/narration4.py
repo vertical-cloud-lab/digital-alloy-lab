@@ -219,7 +219,7 @@ def mix(lengths):
     for n, L in lengths.items():
         track = np.zeros(int((L + 0.5) * SR), np.float32)
         end = 0.0
-        keys = sorted(k for k in info if k.split("-")[0] == str(n))
+        keys = sorted((k for k in info if k.split("-")[0] == str(n)), key=lambda k: info[k]["t"])
         for k in keys:
             d = info[k]
             y, sr = sf.read(os.path.join(SCR, f"ch{k}.wav"), dtype="float32")
@@ -235,7 +235,9 @@ def mix(lengths):
         lufs = meter.integrated_loudness(track) if np.any(track) else -70
         if np.any(track):
             track = pyln.normalize.loudness(track, lufs, -16.0)
-        track = np.clip(track, -0.99, 0.99)[: int(L * SR)]
+        a = np.abs(track)                                  # a soft limit on the few peaks above -1 dBFS
+        track = np.where(a > 0.9, np.sign(track) * (0.9 + 0.09 * np.tanh((a - 0.9) / 0.09)), track)
+        track = track.astype(np.float32)[: int(L * SR)]
         sf.write(os.path.join(SCR, f"ch{n}.wav"), track, SR)
     json.dump(placed, open(os.path.join(OUTD, "narration_mix.json"), "w"), indent=1)
     late = {k: v["late_s"] for k, v in placed.items() if v["late_s"] > 1.0}
