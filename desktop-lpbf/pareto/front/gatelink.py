@@ -84,10 +84,44 @@ CIRCUIT_PLANS = {
 }
 PSU_RIGHT = "EL-PSU-RIGHT"     # the cabinet fits one 20 A circuit by nameplate only with right-sized supplies
 
-# Safety rows added to every assembled design: the gate's fixes and the gate baseline's items the lean FT-1 lacks
-SAFETY_FIX_IDS = ["SAF-BEAMCATCH", "SAF-WIN-CAM", "SAF-SIGNS", "SAF-O2-STROBE"]
-SAFETY_EXTRA_IDS = ["SAF-SAND", "SAF-BOND", "SAF-BAGOUT", "SAF-RESP", "SAF-FR", "SAF-EXHAUST-RUN"]
+# Safety rows added to every assembled design: the gate's fixes and the gate baseline's items the lean FT-1 lacks.
+# The synthesis (2026-12-12): #412's safety kit (parts.csv S7-S28, in every design's lines through ftlib.KIT) now
+# supplies the signs and labels (SAF-SIGNS), the respirators (SAF-RESP), the flame-resistant coats and heat gloves
+# (SAF-FR), bonding (SAF-BOND) and the dry sand (SAF-SAND, in S19's spill kit), so those rows are no longer added;
+# SAF-BAGOUT is counted without its scoop (S18 has one). The rest the kit doesn't have.
+SAFETY_FIX_IDS = ["SAF-BEAMCATCH", "SAF-WIN-CAM", "SAF-O2-STROBE"]
+SAFETY_EXTRA_IDS = ["SAF-BAGOUT", "SAF-EXHAUST-RUN"]
+SAFETY_KIT_REPLACES = ["SAF-SIGNS", "SAF-RESP", "SAF-FR", "SAF-BOND", "SAF-SAND"]
+BAGOUT_LESS_SCOOP = (84.0, 116.5, 149.0)   # SAF-BAGOUT's bags ($47-100) and butyl gloves ($37-49), its notes
 FIELD_EVAL_ID = "SAF-FIELD-EVAL"
+
+# The gate's fields the kit supplies (#412, parts.csv): a design whose lines lack any of a field's kit lines gets the
+# field's failing value, so the gate fails it. That is how the gate includes the kit: it reads it from the bill.
+KIT_FIELDS = {
+    "service.signs_labels": (("S7", "S10", "S25"), False, "LAS-16"),
+    "service.controlled_area_plan": (("S9", "S10"), False, "LAS-14"),
+    "service.eyewear_od_1070": (("S2",), 0.0, "LAS-14"),
+    "powder.bonded_grounded": (("S17",), False, "POW-04"),
+    "powder.vacuum": (("S20",), "none", "POW-05"),
+    "powder.respirator_program": (("S13", "S14"), False, "POW-09"),
+    "powder.storage": (("S21",), "open", "POW-10"),
+}
+KIT_IDS = sorted({i for ids, _, _ in KIT_FIELDS.values() for i in ids})
+
+
+def kit_missing(line_ids) -> tuple:
+    """The kit lines a design's bill lacks (an empty tuple for every design the optimizer builds)."""
+    have = set(line_ids)
+    return tuple(i for i in KIT_IDS if i not in have)
+
+
+def kit_changes(missing) -> dict:
+    out = {}
+    for path, (ids, bad, _rule) in KIT_FIELDS.items():
+        if any(i in missing for i in ids):
+            a, b = path.split(".")
+            out.setdefault(a, {})[b] = bad
+    return out
 
 # Where the gate's needs sit in the fast track's order network
 BEFORE_LIGHT = ("LSO", "LSO_CUSTOM", "SOP")
@@ -188,6 +222,8 @@ def gate_design(d: dict, las_meta: dict, optimistic: bool = False) -> dict:
         ch["gas"] = {"chamber_o2_trace": None}
     if d.get("handling") in ("glove_bag", "glovebox", "lab_glovebox"):
         ch["powder"]["handling"] = "glove_bag" if d["handling"] == "glove_bag" else "glovebox"
+    for a, kv in kit_changes(d.get("_kit_missing", ())).items():     # the safety kit, read from the bill
+        ch.setdefault(a, {}).update(kv)
     return G.with_changes(ch)
 
 
@@ -198,7 +234,7 @@ def _check_cached(key):
     return r
 
 
-GATE_VARS = ("laser", "chamber", "circuits", "field_eval", "site", "pump", "handling")
+GATE_VARS = ("laser", "chamber", "circuits", "field_eval", "site", "pump", "handling", "_kit_missing")
 
 
 def check(d: dict, las_meta: dict, optimistic: bool = False) -> dict:

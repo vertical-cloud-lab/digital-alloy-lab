@@ -44,6 +44,21 @@ T3_FIRST_EXTRA = {"FT-1 re-commission": (2, 4), "FT-1 FIRST COUPONS": (3, 6)}   
 T3_AFTER_TASKS = ["FT-1T3 bed in, 86 L/min commissioning", "FT-1 FIRST BARS"]
 CUBE_TASKS = ["FT-1 -> FT-1V transfer", "FT-1V leak check and pump-purge", "FT-1V FIRST COUPONS (< 100 ppm)"]
 RUSH_ARRIVE = (3, 4)       # OSH Cut Priority Rush ships Dec 15 against Standard's Dec 17 (lean/oshcut/lean_carts.csv)
+if ftlib.OSH_PICKUP:       # picked up in Spanish Fork on the ship day (the synthesis): Tue Dec 15, or the next morning
+    RUSH_ARRIVE = (LC.wd(__import__("datetime").date(2026, 12, 15)), LC.wd(__import__("datetime").date(2026, 12, 15)) + 1)
+
+# The control cabinet's build (controls run, issue 392: hours.py, staged build; schedule.py at 2 people, 6 h a day).
+# Neither the fast track's network nor lean_cost has a task for it; "S2 interlocks wired and proven" covers only the
+# safety chain. FT-0's part (heaters, O2, gas, 30 % of the I/O) holds FT-0's purge and heat; the rest holds FT-1's
+# re-commission. Hours low / expected / high (estimates).
+CAB_H = dict(ft0=(25.0, 38.0, 63.8), rest=(24.8, 44.2, 74.8))
+CAB_PEOPLE, CAB_H_PER_DAY = 2, 6.0
+CAB_T0 = "cabinet wired: heaters, O2, gas (controls run)"
+CAB_T1 = "the rest of the cabinet (controls run)"
+CAB_SRC = ("desktop-lpbf/pareto/controls/hours.py and schedule.py (staged build, 2 people at 6 h a day; "
+           "out/controls-schedule.json crew_sensitivity)")
+CAB_LINES = {"C6": CAB_T0, "C6b": CAB_T0, "C2": CAB_T0, "C3": CAB_T0, "H2b": CAB_T0,     # the build starts when its
+             "C5a": CAB_T1, "C5b": CAB_T1, "H5": CAB_T1}                                 # parts are in
 RUSH_USD = {"v1": 1491.84 - 1028.84, "v2": 1646.60 - 1135.59}
 
 
@@ -91,6 +106,8 @@ def lines_for(d):
         ln.setdefault("freight", tuple(LC.FREIGHT.get(ln["id"], (0.0, 0.0))))
     # the powder-handling line holds FT-1's powder layers (the glove bag or box is needed before any powder goes in)
     for ln in L:
+        if ln["id"] in CAB_LINES and ln["stage"] != "FT-1T3":
+            ln["gate"] = CAB_LINES[ln["id"]]
         if ln["id"] in ("GB1", "GBX"):
             ln["gate"] = "FT-1 powder layers: dose, spread, pads"
         if d.get("bed") == "t3" and (ln["gate"] in T3_AFTER_TASKS or ln["stage"] == "FT-1T3"):
@@ -182,8 +199,16 @@ def task_patch(d, t3pieces_wd=None, cube_wd=None):
             if n in scale and n in t:
                 (a, b), deps, bb, st = t[n]
                 t[n] = ((a * k, b * k), deps, bb, st)
+        per_day = CAB_PEOPLE * CAB_H_PER_DAY
+        t[CAB_T0] = ((CAB_H["ft0"][0] / per_day, CAB_H["ft0"][2] / per_day), [], CAB_SRC, "FT-0")
+        t[CAB_T1] = ((CAB_H["rest"][0] / per_day, CAB_H["rest"][2] / per_day), [CAB_T0], CAB_SRC, "FT-1")
+        for n, c in (("FT-0 purge and heat (O2 log)", CAB_T0), ("FT-1 re-commission", CAB_T1)):
+            dur, deps, b, st = t[n]
+            t[n] = (dur, deps + [c], b, st)
         return t
     tasks_for.exp = {k: v[1] for k, v in gt.items()}
+    tasks_for.exp[CAB_T0] = CAB_H["ft0"][1] / (CAB_PEOPLE * CAB_H_PER_DAY)
+    tasks_for.exp[CAB_T1] = CAB_H["rest"][1] / (CAB_PEOPLE * CAB_H_PER_DAY)
     return tasks_for
 
 
@@ -479,17 +504,44 @@ def circuit_cost(d, las):
                     + ("; chiller receptacle, estimate" if las["cooling"] == "water" else ""))
 
 
+def kit_usd(extra_s2_pairs=0):
+    """The safety kit's lines (#412, parts.csv S7-S28, and S2's extra pairs) with tax and an allowance for shipping:
+    (low, exp, high), for a bought machine, whose bill has no kit lines of its own."""
+    lo = hi = 0.0
+    for i in ftlib.KIT:
+        if not i.startswith("S"):
+            continue
+        r = S.PARTS[i]
+        q = float(r["FT1"] or 0)
+        lo, hi = lo + q * float(r["unit_low"]), hi + q * float(r["unit_high"])
+    r = S.PARTS["S2"]
+    lo, hi = lo + extra_s2_pairs * float(r["unit_low"]), hi + extra_s2_pairs * float(r["unit_high"])
+    ship = (sum(v[0] for k, v in ftlib.NEW_SHIP.items() if "OSH" not in k),
+            sum(v[1] for k, v in ftlib.NEW_SHIP.items() if "OSH" not in k))
+    t = tri(lo * (1 + TAX) + ship[0], hi * (1 + TAX) + ship[1])
+    return t
+
+
 def safety_rows(d, commercial=False):
-    """Rows for the gate's fixes, the gate baseline's items the lean FT-1 lacks, and the field evaluation."""
+    """Rows for the gate's fixes, the gate baseline's items the lean FT-1 lacks, and the field evaluation. The safety
+    kit (#412) is in an assembled design's bill (ftlib.KIT); a bought machine gets it here as one row."""
     rows, hours = [], 0.0
     src = GLK.options("safety")[1]
-    fix_ids = GLK.SAFETY_FIX_IDS if not commercial else ["SAF-SIGNS", "SAF-O2-STROBE"]
+    fix_ids = GLK.SAFETY_FIX_IDS if not commercial else ["SAF-O2-STROBE"]
+    extra_ids = [i for i in GLK.SAFETY_EXTRA_IDS if i != "SAF-BAGOUT"]
     for label, ids in (("Safety gate's fixes", fix_ids),
-                       ("Safety gate's baseline items the lean FT-1 doesn't list", GLK.SAFETY_EXTRA_IDS)):
+                       ("Safety gate's baseline items the lean FT-1 doesn't list", extra_ids)):
         usd, h, found = GLK.opt_cost("safety", ids)
         if found:
             rows.append((f"{label} ({', '.join(found)}), with tax and shipping", *usd, False, src))
             hours += h
+    if "SAF-BAGOUT" in GLK.SAFETY_EXTRA_IDS:
+        rows.append(("Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the "
+                     "scoop), estimate", *GLK.BAGOUT_LESS_SCOOP, False, src))
+        hours += GLK.options("safety")[0]["SAF-BAGOUT"]["hours"]
+    if commercial:
+        rows.append(("Safety kit (#412: parts.csv S7-S28 and four more pairs of S2), with tax and shipping",
+                     *kit_usd(extra_s2_pairs=4), False, "desktop-lpbf/fast-track/parts.csv; day0/safety-equipment.md"))
     usd, h, found = GLK.opt_cost("safety", [GLK.FIELD_EVAL_ID])
     if found:
         rows.append(("Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate", *usd, False,
@@ -512,6 +564,8 @@ def evaluate(d, detail=False):
     if d["family"] != "diy":
         return evaluate_commercial(d, detail)
     L = lines_for(d)
+    d0 = d
+    d = dict(d, _kit_missing=GLK.kit_missing([x["id"] for x in L]))      # the gate reads the kit from the bill
     rkey, rmeta = route_of(d)
     v = ROUTES[rkey]
     done = dict(v["done"])
@@ -572,12 +626,17 @@ def evaluate(d, detail=False):
     rows.insert(len(rows) - 1, (f"Used-laser risk allowance: {las['risk_text']} (p = {las['risk_p']:.2f}), estimate",
                                 *risk_usd, False, "expected value p x loss; the high end has the loss in full"))
     total = [total[i] + risk_usd[i] for i in range(3)]
+    cab = CAB_H["ft0"][0] + CAB_H["rest"][0], CAB_H["ft0"][1] + CAB_H["rest"][1], CAB_H["ft0"][2] + CAB_H["rest"][2]
+    rows.append((f"Control cabinet build at ${LABOR_RATE:.0f}/h: {cab[0]:.0f} / {cab[1]:.0f} / {cab[2]:.0f} h "
+                 "(controls run, estimate)", *[h * LABOR_RATE for h in cab], False, CAB_SRC))
+    total = [total[i] + cab[i] * LABOR_RATE for i in range(3)]
+    hrs = [hrs[i] + cab[i] for i in range(3)]
     s, basis = subscores(d)
     fs = function_score(s)
     strict, if_conf, fails, conds = gate_safety(d, las)
     rw = S.RISK_WEEKS * 5
     wd = (sched["wd"][0], sched["wd"][1] + las["risk_p"] * rw, sched["wd"][2] + (rw if las["risk_p"] >= 0.1 else 0.0))
-    out = dict(design=d, safety=strict, safety_if_confirmed=if_conf, safety_fails=fails, safety_conditions=conds,
+    out = dict(design=d0, safety=strict, safety_if_confirmed=if_conf, safety_fails=fails, safety_conditions=conds,
                function=fs, sub=s, weeks=(wd[0] / 5, wd[1] / 5, wd[2] / 5), price=tuple(total),
                shop_h=shop_t, labor_h=tuple(hrs), milestone=sched["ms"],
                date=(str(ftlib.date_of_wd(wd[0])), str(ftlib.date_of_wd(wd[1])), str(ftlib.date_of_wd(wd[2]))))
