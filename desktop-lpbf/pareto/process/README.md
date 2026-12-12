@@ -263,6 +263,8 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   one bar on its own 112 × 22 mm plate, whose heat limit is the bed run's estimate):
   - `PR-<plate>-R300d110-AL` / `-SS`, defocused, optics as drawn: the recommended set.
   - `R300d110s`, the same with the NIR II slide: AlSi10Mg 14.6 cm³/h, 316L 9.5.
+  - `R300d110i`, the same on the air-cooled intelliSCAN III 20 (LO-HEAD-08): AlSi10Mg 15.4 cm³/h and three bars in
+    5.0 h (30 % absorbed); 316L 9.0, as before. Its back-reflection margins assume the hurrySCAN 25's k.
   - `R300`, in focus: the baseline.
   - `R200`, the 200 W laser.
 - **The other routes** (`R300c`, `R300c40` with 40 µm layers, `R300f330`, `R400m`, `RQ300`) carry the alternatives.
@@ -298,7 +300,8 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
 - **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500 used, air-cooled, rated 1 kW): with
   it the 300 W AlSi10Mg rates are 15.2 cm³/h in focus and 15.4 at 110 µm (13.7 and 14.0 with the hurrySCAN 25),
   316L is unchanged, and no part of the machine needs water with an air-cooled laser
-  ([`out/head_speed.json`](out/head_speed.json)). The process rows keep the hurrySCAN 25.
+  ([`out/head_speed.json`](out/head_speed.json)). Its defocused set has its own rows, `PR-<plate>-R300d110i-*`;
+  the other routes keep the hurrySCAN 25.
 - **Two more rows to price in.** [LO-LAS-11](options.csv) is L1's seller's second YLR-400-SM-EOS at $1,299.99
   (live, 2 in stock), for the L1-type levels; L1's own price is unchanged ($2,099.99, 1 in stock, new URL).
   [LO-ISO-02](options.csv) is the one isolator that fits, if the front wants one: multiply the optics'
@@ -344,6 +347,8 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 | YLR-300-AC with a V-coated slide (or 29-608 + 29-621) | 76 µm | 13.7 | 141 W | 9.2 | 93 % |
 | YLR-300-AC with CASTECH's 93 % isolator ([LO-ISO-02](options.csv)), optics as drawn | 76 µm | 12.9 | 113 W | 8.0 | 100 % |
 | same isolator, with the NIR II slide | 76 µm | 13.5 | 119 W | 8.4 | 100 % |
+| YLR-300-AC, f = 254.4 defocused to 110 µm (`R300d110`), the recommended set | 110 µm | 14.0 | 123 W | 9.0 | 100 % |
+| same, on the air-cooled intelliSCAN III 20 (`R300d110i`, 1.55 m/s cap) | 110 µm | 15.4 | 122 W | 9.0 | 100 % |
 
 Sensitivity (`sensitivity` in the JSON): with AlSi10Mg's absorptivity 20 % lower than fitted, the 300 W set becomes
 laser-limited at 11.2 cm³/h (12.8 with no optics loss). With it 20 % higher, the set drops to 215 W at the same

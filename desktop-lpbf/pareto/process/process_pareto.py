@@ -53,6 +53,9 @@ LASERS = {   # rating, beam quality, wavelength (um), collimated beam (mm)
 # Scan-speed ceiling: SCANLAB gives the hurrySCAN 25 0.8 m/s marking speed at f = 160 mm (scan_program.py), i.e.
 # 1.27 m/s at f = 254.4; the repo stops at 1.25. A longer lens scales it with f (same galvo angular speed).
 HEAD_MARK_F160 = 0.8
+# SCANLAB's intelliSCAN III 20 (LO-HEAD-08, air-cooled, 1,000 W): 1.0 m/s at f = 160 (scanlab.de print-product 622,
+# read 2026-12-12T09:21Z), so 1.55 m/s at f = 254.4 on the grid. Run for the recommended defocused set only.
+HEAD_MARK_F160_IS3 = 1.0
 
 
 def vcap_for(f_mm, mark_f160=HEAD_MARK_F160):
@@ -278,7 +281,8 @@ def main():
     res = dict(meta=dict(script="desktop-lpbf/pareto/process/process_pareto.py",
                          reuses="desktop-lpbf/fast-track/analysis/configurations/process_model.py (process/meltpool.py)",
                          absorptivity=A0, rules=RULES, plate_C=T0, absorbed_share=ABSORBED, optics_T=T_STACK,
-                         head_mark_speed_f160_m_s=HEAD_MARK_F160, plates={k: {kk: vv for kk, vv in v.items()}
+                         head_mark_speed_f160_m_s=HEAD_MARK_F160,
+                         head_mark_speed_f160_m_s_intelliscan_iii_20=HEAD_MARK_F160_IS3, plates={k: {kk: vv for kk, vv in v.items()}
                                                                           for k, v in PLATES.items()},
                          q10_from_thermal_pareto=q10),
                cases=[], spot_sweep=[], stop=[])
@@ -306,6 +310,12 @@ def main():
             if c["window_open"]:
                 c["builds"] = {p: build(c, p, q10) for p in PLATES}
             res["cases"].append(c)
+        # the same set on the faster, air-cooled intelliSCAN III 20 (head_speed.py), optics as drawn
+        c = case(alloy, "YLR-300-AC", "f254", 30.0, spot_override_um=110.0, mark_f160=HEAD_MARK_F160_IS3)
+        c["optic"] = "f254_d110_is3"
+        if c["window_open"]:
+            c["builds"] = {p: build(c, p, q10) for p in PLATES}
+        res["cases"].append(c)
         M.flush()
         print(f"{alloy}: {len(grid)} cases, {time.time() - t0:.0f} s", flush=True)
     res["sensitivity"] = []
