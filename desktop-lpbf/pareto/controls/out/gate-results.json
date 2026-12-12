@@ -497,7 +497,9 @@
        "receptacle_a": 20,
        "loads_a": [
         8.8,
-        11.0
+        3.0,
+        1.5,
+        12.9
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
        "confirmed_free": "pending"
@@ -522,7 +524,7 @@
      {
       "rule": "ELE-01",
       "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
-      "why": "1PA-12: 19.8 A continuous on a 20 A breaker (limit 16.0 A)",
+      "why": "1PA-12: 26.2 A continuous on a 20 A breaker (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      }
     ]

@@ -66,23 +66,26 @@ SUPPLIES = {
                        pfc=True, note="DIN rail, PFC; the 24 V control load is ~3.3 A (electrical.json)"),
 }
 
+PC_A = 3.0          # the PC's label (NAMEPLATE_B's first row); the load model in electrical.json counts it too
+MONITOR_A = 1.5     # a common 24 in. monitor's rated input: Dell's P2225H/P2425H/P2725H user guide, 100-240 VAC,
+#                     1.5 A typical (reads.csv dell_p2425h_ug); the lab's own monitor's label governs. electrical.json
+#                     has no monitor, so machine_currents() adds it to the load-based figures at this rating too.
 # The machine's AC loads other than the laser (circuit B in fast-track/control/power-budget.csv): nameplate input
-# current at 115 VAC and the source. Load-based currents come from electrical.json.
+# current at 115 VAC and the source. Load-based currents come from electrical.json. "Machine" figures below include
+# the PC and monitor; "cabinet" figures leave both out.
 NAMEPLATE_B = [
     ("PC (Dell Pro Tower QCT1250, 180 W supply)", 3.0, "Dell owner's manual: 3 A max input (ft_electrical.PC_A)"),
+    ("Monitor (24 in., Dell P2425H class)", MONITOR_A, "Dell P2225H/P2425H/P2725H user guide: 1.5 A typical"),
     ("2 x HDR-150-15 (scan head +-15 V)", 2 * 3.0, "Mean Well HDR-150: 3 A/115 VAC each"),
     ("HDR-60-5 (Pi 5 and HATs)", 1.2, "Mean Well HDR-60: 1.2 A/115 VAC"),
     ("SDR-240-24 (24 V control: G9SE, PIDs, valves, O2, lamps, fan, vibrator)", 2.6, "Mean Well SDR-240: 2.6 A/115 VAC"),
     ("Zaber PS14S-48V37 (both stages)", 2.5, "EA1170 series max input (ft_electrical.ZABER_A)"),
     ("Photodiode, AE decoupler and other adapters", 0.2, "power-budget.csv: LDS12B ~6 W, DCPL2 70 mA at 28 V"),
 ]
-PC_A = 3.0          # the PC's label (NAMEPLATE_B's first row); the load model in electrical.json counts it too
-MONITOR_A = 1.5     # a common 24 in. monitor's rated input: Dell's P2225H/P2425H/P2725H user guide, 100-240 VAC,
-#                     1.5 A typical (reads.csv dell_p2425h_ug); the lab's own monitor's label governs. In neither list
-#                     above nor electrical.json
 # The same machine with every supply right-sized and power-factor corrected: what a strict nameplate sum can reach
 NAMEPLATE_B_RIGHT = [
     ("PC (Dell Pro Tower QCT1250, 180 W supply)", 3.0, "as above"),
+    ("Monitor (24 in., Dell P2425H class)", MONITOR_A, "as above"),
     ("2 x HRP-150-15 (scan head +-15 V, PFC)", 2 * 1.7, "Mean Well HRP-150: 1.7 A/115 VAC each"),
     ("HDR-60-5 (Pi 5 and HATs)", 1.2, "Mean Well HDR-60: 1.2 A/115 VAC"),
     ("SDR-120-24 (24 V control, PFC)", 1.4, "Mean Well SDR-120: 1.4 A/115 VAC"),
@@ -214,14 +217,18 @@ def choose_heater(rows, bed):
 
 
 def machine_currents(el, heater_rows):
-    """Circuit B (the machine without the laser) per bed and heater supply: load-based peak and held, nameplate."""
+    """Circuit B (the machine without the laser) per bed and heater supply: load-based peak and held, nameplate.
+
+    "Machine" values include the PC and monitor (the monitor added to electrical.json's load figures at its 1.5 A
+    rating, as the load model takes the PC at its label); "cabinet" values leave both out."""
     base = el["FT-1"]                                   # T3 bed, HRP-600-24
     hrp_t3 = dict(base["parts"])["HRP-600-24"]
-    no_heat_peak = base["peak_A"] - hrp_t3              # everything but the heater supply, at its worst
+    no_heat_peak = base["peak_A"] - hrp_t3 + MONITOR_A  # everything but the heater supply, at its worst (+ monitor)
     t3_held_heat = base["peak_A"] - base["held_A"]      # what the heaters' warm-up adds over held, T3
-    no_heat_held = base["held_A"] - (hrp_t3 - t3_held_heat)
+    no_heat_held = base["held_A"] - (hrp_t3 - t3_held_heat) + MONITOR_A
     np_other = sum(a for _, a, _ in NAMEPLATE_B)
     np_right = sum(a for _, a, _ in NAMEPLATE_B_RIGHT)
+    PCM = PC_A + MONITOR_A
     out = []
     for r in heater_rows:
         if not r["fits"]:
@@ -232,14 +239,14 @@ def machine_currents(el, heater_rows):
         right = np_right + r["ac_nameplate_A_115"]
         out.append(dict(bed=r["bed"], supply=r["supply"], peak_A=round(peak, 1), held_A=round(held, 1),
                         nameplate_A=round(nameplate, 1), nameplate_right_sized_A=round(right, 1),
-                        cabinet_peak_A=round(peak - PC_A, 1), cabinet_held_A=round(held - PC_A, 1),
-                        cabinet_nameplate_A=round(nameplate - PC_A, 1),
-                        cabinet_nameplate_right_sized_A=round(right - PC_A, 1),
-                        with_pc_and_monitor_right_sized_A=round(right + MONITOR_A, 1),
-                        fits_20A_cabinet_right_sized=right - PC_A <= CONT * 20 + 1e-9,
-                        fits_20A_cabinet_load=held - PC_A <= CONT * 20 + 1e-9 and peak - PC_A <= 20.0,
-                        fits_20A_cabinet_as_drawn=nameplate - PC_A <= CONT * 20 + 1e-9,
-                        fits_20A_with_pc_and_monitor=right + MONITOR_A <= CONT * 20 + 1e-9,
+                        cabinet_peak_A=round(peak - PCM, 1), cabinet_held_A=round(held - PCM, 1),
+                        cabinet_nameplate_A=round(nameplate - PCM, 1),
+                        cabinet_nameplate_right_sized_A=round(right - PCM, 1),
+                        with_pc_and_monitor_right_sized_A=round(right, 1),
+                        fits_20A_cabinet_right_sized=right - PCM <= CONT * 20 + 1e-9,
+                        fits_20A_cabinet_load=held - PCM <= CONT * 20 + 1e-9 and peak - PCM <= 20.0,
+                        fits_20A_cabinet_as_drawn=nameplate - PCM <= CONT * 20 + 1e-9,
+                        fits_20A_with_pc_and_monitor=right <= CONT * 20 + 1e-9,
                         fits_20A_right_sized=right <= CONT * 20 + 1e-9,
                         fits_20A_load=held <= CONT * 20 + 1e-9 and peak <= 20.0,
                         fits_20A_nameplate=nameplate <= CONT * 20 + 1e-9,
@@ -349,8 +356,9 @@ def shared_check(lasers, machine):
 
 NEC = [
     ("Continuous load", "NEC 210.19, 210.20(A)", "A build runs 2-11 h, so it is a continuous load (3 h or more): each "
-     "circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; machine with the PC "
-     "about 11 A held (T3: 10.8 A in electrical.json, 11.0 A in the table above), 14.0 A for the 10-15 min warm-up."),
+     "circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; the cabinet by load "
+     "8.0 A held and 11.0 A for the 10-15 min warm-up (T3, as drawn; table above); with the PC and the monitor at its "
+     "1.5 A rating, 12.5 and 15.5 A (electrical.json gives 10.8 and 14.0 A with the PC but no monitor)."),
     ("One cord-and-plug load", "NEC 210.23(B)(1); Table 210.21(B)(2); 409.20; NFPA 79", "No single cord-and-plug load "
      "over 80 % of the branch circuit (16 A on 20 A); the sum on a multi-outlet 20 A circuit also 16 A. The load is the "
      "rated input current, not a measured one: 409.20 sizes a control panel's supply from the sum of its loads' "
@@ -432,8 +440,9 @@ def report(r):
     mb = r["machine_base"]
     L += ["## The machine without the laser (circuit B)", "",
           f"From `electrical.json` (FT-1, T3 bed, HRP-600-24): {mb['check_t3_peak']} A at the warm-up peak, "
-          f"{mb['check_t3_held']} A held. Without the heater supply: {mb['no_heat_peak']} A peak, {mb['no_heat_held']} A "
-          f"held. Nameplate inputs other than the heater supply: {mb['nameplate_other']} A as drawn, "
+          f"{mb['check_t3_held']} A held, with the PC but no monitor. Without the heater supply, and with the monitor "
+          f"added at its {MONITOR_A} A rating: {mb['no_heat_peak']} A peak, {mb['no_heat_held']} A held. Nameplate "
+          f"inputs other than the heater supply, with the PC and monitor: {mb['nameplate_other']} A as drawn, "
           f"{mb['nameplate_other_right_sized']} A with PFC supplies sized to the load (2 x HRP-150-15, SDR-120-24, "
           "HRP-150-48 for the stages).", "",
           "`fast-track/control/power-budget.csv` gives circuit B as 15.2 A, and the 120 V laser study, the safety "
@@ -445,7 +454,7 @@ def report(r):
           "common 24 in. monitor) "
           f"add {PC_A + MONITOR_A} A wherever they plug in, which no cabinet here can take beside it on 16 A, so they go "
           "on the laser's circuit or the counter circuit 1PA-20. The load columns are `electrical.json`'s model less "
-          "the PC's 3.0 A. The 20 A columns test the 16 A continuous limit; the by-load one also keeps the warm-up "
+          "the PC's 3.0 A (it has no monitor). The 20 A columns test the 16 A continuous limit; the by-load one also keeps the warm-up "
           "peak under 20 A.", "",
           "| Bed | Heater supply | Cabinet peak (warm-up) | Cabinet held | Cabinet nameplate, as drawn | Cabinet "
           "nameplate, right-sized | With the PC and monitor, right-sized | 20 A, by load | 20 A, as drawn | 20 A, "
@@ -472,7 +481,7 @@ def report(r):
         a120 = f"{x['A_120']} A" if x["A_120"] is not None else "n/a"
         own = f"{x['own_120V_circuit_A']} A" if x["own_120V_circuit_A"] else "none at 120 V"
         L.append(f"| {x['laser']} | {x['supply_V']} V | {x['cooling']} | {a120} | {x['A_208']} A | {own} | {x['plug_120']} |")
-    L += ["", "## Laser and machine on one 20 A circuit", "", "| Laser | Laser | + machine held | + machine peak | Limit | Fits |",
+    L += ["", "## Laser and machine on one 20 A circuit", "", "| Laser | Laser | + machine held (with the PC and monitor) | + machine peak | Limit | Fits |",
           "|---|---:|---:|---:|---:|---|"]
     for s in r["shared"]:
         L.append(f"| {s['laser']} | {s['laser_A']:.1f} A | {s['sum_held']} A | {s['sum_peak']} A | {s['limit']:.0f} A | "

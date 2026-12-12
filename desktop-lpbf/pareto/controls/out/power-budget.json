@@ -6,10 +6,10 @@
   "cb154": "desktop-lpbf/fast-track/day0/cb154-facility.md"
  },
  "machine_base": {
-  "no_heat_peak": 9.87,
-  "no_heat_held": 9.87,
-  "nameplate_other": 15.5,
-  "nameplate_other_right_sized": 10.9,
+  "no_heat_peak": 11.37,
+  "no_heat_held": 11.37,
+  "nameplate_other": 17.0,
+  "nameplate_other_right_sized": 12.4,
   "check_t3_peak": 14.0,
   "check_t3_held": 10.8
  },
@@ -17,10 +17,10 @@
   {
    "bed": "d25",
    "supply": "LRS-350-24",
-   "peak_A": 14.4,
-   "held_A": 10.9,
-   "nameplate_A": 22.3,
-   "nameplate_right_sized_A": 17.7,
+   "peak_A": 15.9,
+   "held_A": 12.4,
+   "nameplate_A": 23.8,
+   "nameplate_right_sized_A": 19.2,
    "cabinet_peak_A": 11.4,
    "cabinet_held_A": 7.9,
    "cabinet_nameplate_A": 19.3,
@@ -33,15 +33,15 @@
    "fits_20A_right_sized": false,
    "fits_20A_load": true,
    "fits_20A_nameplate": false,
-   "fits_15A_load": true
+   "fits_15A_load": false
   },
   {
    "bed": "d25",
    "supply": "HRP-600-24",
-   "peak_A": 12.5,
-   "held_A": 10.5,
-   "nameplate_A": 23.1,
-   "nameplate_right_sized_A": 18.5,
+   "peak_A": 14.0,
+   "held_A": 12.0,
+   "nameplate_A": 24.6,
+   "nameplate_right_sized_A": 20.0,
    "cabinet_peak_A": 9.5,
    "cabinet_held_A": 7.5,
    "cabinet_nameplate_A": 20.1,
@@ -59,10 +59,10 @@
   {
    "bed": "d25",
    "supply": "SDR-480-24",
-   "peak_A": 12.3,
-   "held_A": 10.4,
-   "nameplate_A": 20.5,
-   "nameplate_right_sized_A": 15.9,
+   "peak_A": 13.8,
+   "held_A": 11.9,
+   "nameplate_A": 22.0,
+   "nameplate_right_sized_A": 17.4,
    "cabinet_peak_A": 9.3,
    "cabinet_held_A": 7.4,
    "cabinet_nameplate_A": 17.5,
@@ -72,7 +72,7 @@
    "fits_20A_cabinet_load": true,
    "fits_20A_cabinet_as_drawn": false,
    "fits_20A_with_pc_and_monitor": false,
-   "fits_20A_right_sized": true,
+   "fits_20A_right_sized": false,
    "fits_20A_load": true,
    "fits_20A_nameplate": false,
    "fits_15A_load": true
@@ -80,10 +80,10 @@
   {
    "bed": "d25",
    "supply": "RSP-1000-24",
-   "peak_A": 12.3,
-   "held_A": 10.4,
-   "nameplate_A": 27.5,
-   "nameplate_right_sized_A": 22.9,
+   "peak_A": 13.8,
+   "held_A": 11.9,
+   "nameplate_A": 29.0,
+   "nameplate_right_sized_A": 24.4,
    "cabinet_peak_A": 9.3,
    "cabinet_held_A": 7.4,
    "cabinet_nameplate_A": 24.5,
@@ -101,10 +101,10 @@
   {
    "bed": "d40",
    "supply": "LRS-350-24",
-   "peak_A": 15.3,
-   "held_A": 10.9,
-   "nameplate_A": 22.3,
-   "nameplate_right_sized_A": 17.7,
+   "peak_A": 16.8,
+   "held_A": 12.4,
+   "nameplate_A": 23.8,
+   "nameplate_right_sized_A": 19.2,
    "cabinet_peak_A": 12.3,
    "cabinet_held_A": 7.9,
    "cabinet_nameplate_A": 19.3,
@@ -122,10 +122,10 @@
   {
    "bed": "d40",
    "supply": "HRP-600-24",
-   "peak_A": 13.0,
-   "held_A": 10.5,
-   "nameplate_A": 23.1,
-   "nameplate_right_sized_A": 18.5,
+   "peak_A": 14.5,
+   "held_A": 12.0,
+   "nameplate_A": 24.6,
+   "nameplate_right_sized_A": 20.0,
    "cabinet_peak_A": 10.0,
    "cabinet_held_A": 7.5,
    "cabinet_nameplate_A": 20.1,
@@ -143,10 +143,10 @@
   {
    "bed": "d40",
    "supply": "SDR-480-24",
-   "peak_A": 12.7,
-   "held_A": 10.4,
-   "nameplate_A": 20.5,
-   "nameplate_right_sized_A": 15.9,
+   "peak_A": 14.2,
+   "held_A": 11.9,
+   "nameplate_A": 22.0,
+   "nameplate_right_sized_A": 17.4,
    "cabinet_peak_A": 9.7,
    "cabinet_held_A": 7.4,
    "cabinet_nameplate_A": 17.5,
@@ -156,7 +156,7 @@
    "fits_20A_cabinet_load": true,
    "fits_20A_cabinet_as_drawn": false,
    "fits_20A_with_pc_and_monitor": false,
-   "fits_20A_right_sized": true,
+   "fits_20A_right_sized": false,
    "fits_20A_load": true,
    "fits_20A_nameplate": false,
    "fits_15A_load": true
@@ -164,10 +164,10 @@
   {
    "bed": "d40",
    "supply": "RSP-1000-24",
-   "peak_A": 12.8,
-   "held_A": 10.4,
-   "nameplate_A": 27.5,
-   "nameplate_right_sized_A": 22.9,
+   "peak_A": 14.3,
+   "held_A": 11.9,
+   "nameplate_A": 29.0,
+   "nameplate_right_sized_A": 24.4,
    "cabinet_peak_A": 9.8,
    "cabinet_held_A": 7.4,
    "cabinet_nameplate_A": 24.5,
@@ -185,10 +185,10 @@
   {
    "bed": "t3",
    "supply": "HRP-600-24",
-   "peak_A": 14.0,
-   "held_A": 11.0,
-   "nameplate_A": 23.1,
-   "nameplate_right_sized_A": 18.5,
+   "peak_A": 15.5,
+   "held_A": 12.5,
+   "nameplate_A": 24.6,
+   "nameplate_right_sized_A": 20.0,
    "cabinet_peak_A": 11.0,
    "cabinet_held_A": 8.0,
    "cabinet_nameplate_A": 20.1,
@@ -201,15 +201,15 @@
    "fits_20A_right_sized": false,
    "fits_20A_load": true,
    "fits_20A_nameplate": false,
-   "fits_15A_load": true
+   "fits_15A_load": false
   },
   {
    "bed": "t3",
    "supply": "SDR-480-24",
-   "peak_A": 13.7,
-   "held_A": 10.9,
-   "nameplate_A": 20.5,
-   "nameplate_right_sized_A": 15.9,
+   "peak_A": 15.2,
+   "held_A": 12.4,
+   "nameplate_A": 22.0,
+   "nameplate_right_sized_A": 17.4,
    "cabinet_peak_A": 10.7,
    "cabinet_held_A": 7.9,
    "cabinet_nameplate_A": 17.5,
@@ -219,18 +219,18 @@
    "fits_20A_cabinet_load": true,
    "fits_20A_cabinet_as_drawn": false,
    "fits_20A_with_pc_and_monitor": false,
-   "fits_20A_right_sized": true,
+   "fits_20A_right_sized": false,
    "fits_20A_load": true,
    "fits_20A_nameplate": false,
-   "fits_15A_load": true
+   "fits_15A_load": false
   },
   {
    "bed": "t3",
    "supply": "RSP-1000-24",
-   "peak_A": 13.8,
-   "held_A": 10.9,
-   "nameplate_A": 27.5,
-   "nameplate_right_sized_A": 22.9,
+   "peak_A": 15.3,
+   "held_A": 12.4,
+   "nameplate_A": 29.0,
+   "nameplate_right_sized_A": 24.4,
    "cabinet_peak_A": 10.8,
    "cabinet_held_A": 7.9,
    "cabinet_nameplate_A": 24.5,
@@ -243,15 +243,15 @@
    "fits_20A_right_sized": false,
    "fits_20A_load": true,
    "fits_20A_nameplate": false,
-   "fits_15A_load": true
+   "fits_15A_load": false
   },
   {
    "bed": "p100",
    "supply": "RSP-1000-24",
-   "peak_A": 17.3,
-   "held_A": 11.7,
-   "nameplate_A": 27.5,
-   "nameplate_right_sized_A": 22.9,
+   "peak_A": 18.8,
+   "held_A": 13.2,
+   "nameplate_A": 29.0,
+   "nameplate_right_sized_A": 24.4,
    "cabinet_peak_A": 14.3,
    "cabinet_held_A": 8.7,
    "cabinet_nameplate_A": 24.5,
@@ -840,9 +840,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 8.8,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "D",
@@ -852,9 +852,9 @@
      "needs": "nothing from existing circuits",
      "chiller_on": null,
      "laser_A": 8.8,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "B",
@@ -864,9 +864,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 8.8,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -876,9 +876,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 5.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -888,9 +888,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 5.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -906,9 +906,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 8.8,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "D",
@@ -918,9 +918,9 @@
      "needs": "nothing from existing circuits",
      "chiller_on": null,
      "laser_A": 8.8,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "B",
@@ -930,9 +930,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 8.8,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -942,9 +942,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 5.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -954,9 +954,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 5.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -972,9 +972,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 6.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "D",
@@ -984,9 +984,9 @@
      "needs": "nothing from existing circuits",
      "chiller_on": null,
      "laser_A": 6.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "B",
@@ -996,9 +996,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 6.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1008,9 +1008,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 3.5,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1020,9 +1020,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 3.5,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1038,9 +1038,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 10.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "D",
@@ -1050,9 +1050,9 @@
      "needs": "nothing from existing circuits",
      "chiller_on": null,
      "laser_A": 10.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "B",
@@ -1062,9 +1062,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 10.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1074,9 +1074,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 5.8,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1086,9 +1086,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 5.8,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1104,9 +1104,9 @@
      "needs": "the MX120 not coming; a 30 A circuit is about as much work as a two-pole 208 V one",
      "chiller_on": null,
      "laser_A": 16.7,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "E2",
@@ -1116,9 +1116,9 @@
      "needs": "two breaker spaces",
      "chiller_on": null,
      "laser_A": 16.7,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1128,9 +1128,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 9.6,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1140,9 +1140,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 9.6,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1158,9 +1158,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 5.7,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "D",
@@ -1170,9 +1170,9 @@
      "needs": "nothing from existing circuits",
      "chiller_on": null,
      "laser_A": 5.7,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "B",
@@ -1182,9 +1182,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 5.7,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1194,9 +1194,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 3.3,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1206,9 +1206,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 3.3,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1224,9 +1224,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 8.6,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "D",
@@ -1236,9 +1236,9 @@
      "needs": "nothing from existing circuits",
      "chiller_on": null,
      "laser_A": 8.6,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "B",
@@ -1248,9 +1248,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 8.6,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1260,9 +1260,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 5.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1272,9 +1272,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 5.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1290,9 +1290,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 11.4,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "D",
@@ -1302,9 +1302,9 @@
      "needs": "nothing from existing circuits",
      "chiller_on": null,
      "laser_A": 11.4,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "B",
@@ -1314,9 +1314,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 11.4,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1326,9 +1326,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 6.6,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1338,9 +1338,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 6.6,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1356,9 +1356,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 11.4,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "D",
@@ -1368,9 +1368,9 @@
      "needs": "nothing from existing circuits",
      "chiller_on": null,
      "laser_A": 11.4,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "B",
@@ -1380,9 +1380,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": null,
      "laser_A": 11.4,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1392,9 +1392,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 6.6,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1404,9 +1404,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 6.6,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1422,9 +1422,9 @@
      "needs": "the MX120 not coming; a 30 A circuit is about as much work as a two-pole 208 V one",
      "chiller_on": null,
      "laser_A": 19.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "E2",
@@ -1434,9 +1434,9 @@
      "needs": "two breaker spaces",
      "chiller_on": null,
      "laser_A": 19.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1446,9 +1446,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 11.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1458,9 +1458,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 11.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1476,9 +1476,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": 13.7,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "D",
@@ -1488,9 +1488,9 @@
      "needs": "nothing from existing circuits",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": 13.7,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "B",
@@ -1500,9 +1500,9 @@
      "needs": "the MX120 not coming",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": 13.7,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1512,9 +1512,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": 7.9,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1524,9 +1524,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": 7.9,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1542,9 +1542,9 @@
      "needs": "the MX120 not coming; two breaker spaces in 1PA",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": null,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "F2",
@@ -1554,9 +1554,9 @@
      "needs": "three breaker spaces in 1PA",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": null,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1566,9 +1566,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": 10.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1578,9 +1578,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": 10.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1596,9 +1596,9 @@
      "needs": "the MX120 not coming; two breaker spaces in 1PA",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": null,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "F2",
@@ -1608,9 +1608,9 @@
      "needs": "three breaker spaces in 1PA",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": null,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1620,9 +1620,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": 10.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1632,9 +1632,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
      "laser_A": 10.0,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   },
@@ -1650,9 +1650,9 @@
      "needs": "the MX120 not coming; two breaker spaces in 1PA",
      "chiller_on": null,
      "laser_A": null,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "F2",
@@ -1662,9 +1662,9 @@
      "needs": "three breaker spaces in 1PA",
      "chiller_on": null,
      "laser_A": null,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C",
@@ -1674,9 +1674,9 @@
      "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
      "chiller_on": null,
      "laser_A": 8.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     },
     {
      "plan": "C2",
@@ -1686,9 +1686,9 @@
      "needs": "1PA-3,5 unused",
      "chiller_on": null,
      "laser_A": 8.1,
-     "machine_A_peak": 14.0,
-     "machine_A_held": 11.0,
-     "machine_A_nameplate": 23.1
+     "machine_A_peak": 15.5,
+     "machine_A_held": 12.5,
+     "machine_A_nameplate": 24.6
     }
    ]
   }
@@ -1697,88 +1697,88 @@
   {
    "laser": "IPG YLR-300-AC, new",
    "laser_A": 8.8,
-   "sum_held": 19.8,
-   "sum_peak": 22.8,
+   "sum_held": 21.3,
+   "sum_peak": 24.3,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "IPG YLR-300-AC, used (as-is)",
    "laser_A": 8.8,
-   "sum_held": 19.8,
-   "sum_peak": 22.8,
+   "sum_held": 21.3,
+   "sum_peak": 24.3,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "IPG YLR-200-AC, used",
    "laser_A": 6.1,
-   "sum_held": 17.1,
-   "sum_peak": 20.1,
+   "sum_held": 18.6,
+   "sum_peak": 21.6,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "SPI redPOWER QUBE AC 300",
    "laser_A": 10.0,
-   "sum_held": 21.0,
-   "sum_peak": 24.0,
+   "sum_held": 22.5,
+   "sum_peak": 25.5,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "SPI redPOWER QUBE AC 500",
    "laser_A": 16.7,
-   "sum_held": 27.7,
-   "sum_peak": 30.7,
+   "sum_held": 29.2,
+   "sum_peak": 32.2,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "IPG YLM-200-AC + 48 V supply",
    "laser_A": 5.7,
-   "sum_held": 16.7,
-   "sum_peak": 19.7,
+   "sum_held": 18.2,
+   "sum_peak": 21.2,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "IPG YLM-300-AC + 48 V supply",
    "laser_A": 8.6,
-   "sum_held": 19.6,
-   "sum_peak": 22.6,
+   "sum_held": 21.1,
+   "sum_peak": 24.1,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "IPG YLM-400-AC + 48 V supply",
    "laser_A": 11.4,
-   "sum_held": 22.4,
-   "sum_peak": 25.4,
+   "sum_held": 23.9,
+   "sum_peak": 26.9,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "JPT CW-300 SM + 48 V supply",
    "laser_A": 11.4,
-   "sum_held": 22.4,
-   "sum_peak": 25.4,
+   "sum_held": 23.9,
+   "sum_peak": 26.9,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "JPT CW-500 SM + 48 V supply",
    "laser_A": 19.1,
-   "sum_held": 30.1,
-   "sum_peak": 33.1,
+   "sum_held": 31.6,
+   "sum_peak": 34.6,
    "limit": 16.0,
    "fits": false
   },
   {
    "laser": "Raycus RFL-C330-LM + 48 V supply",
    "laser_A": 13.7,
-   "sum_held": 24.7,
-   "sum_peak": 27.7,
+   "sum_held": 26.2,
+   "sum_peak": 29.2,
    "limit": 16.0,
    "fits": false
   }
@@ -1857,7 +1857,7 @@
   {
    "point": "Continuous load",
    "section": "NEC 210.19, 210.20(A)",
-   "what": "A build runs 2-11 h, so it is a continuous load (3 h or more): each circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; machine with the PC about 11 A held (T3: 10.8 A in electrical.json, 11.0 A in the table above), 14.0 A for the 10-15 min warm-up."
+   "what": "A build runs 2-11 h, so it is a continuous load (3 h or more): each circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; the cabinet by load 8.0 A held and 11.0 A for the 10-15 min warm-up (T3, as drawn; table above); with the PC and the monitor at its 1.5 A rating, 12.5 and 15.5 A (electrical.json gives 10.8 and 14.0 A with the PC but no monitor)."
   },
   {
    "point": "One cord-and-plug load",

@@ -113,7 +113,7 @@ BUNDLES = {
                                    parts=["CTL-PANEL-DIY", "CTL-IO-PINODE", "CTL-SAFE-G9SE", "CTL-ILK-D4NS",
                                           "EL-PSU-RIGHT", "CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B"],
                                    h=dict()),
-    "as drawn, the Dell that ships this week": dict(circuits="EL-CIRC-A-PC", pc="CTL-PC-QCT1250-FAST",
+    "as drawn, the Dell that arrives Dec 17": dict(circuits="EL-CIRC-A-PC", pc="CTL-PC-QCT1250-FAST",
                                                     parts=["CTL-PANEL-DIY", "CTL-IO-PINODE", "CTL-SAFE-G9SE",
                                                            "CTL-ILK-D4NS", "EL-PSU-RIGHT", "CTL-O2-TRACE-AO3000-USED",
                                                            "CTL-SCAN-RTC4-L5B"], h=dict()),

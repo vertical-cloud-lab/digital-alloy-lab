@@ -153,8 +153,9 @@ def build(G, gate_src, pb, reads):
     MONITOR_A = power_budget.MONITOR_A   # 1.5 A: a common 24 in. monitor's rated input (reads.csv dell_p2425h_ug)
     np_right = {m["bed"] + "|" + m["supply"]: m["nameplate_right_sized_A"] for m in pb["machine"]}
     np_drawn = {m["bed"] + "|" + m["supply"]: m["nameplate_A"] for m in pb["machine"]}
-    cab_right_sdr = np_right["t3|SDR-480-24"] - PC_A           # cabinet without the PC, right-sized supplies
-    cab_drawn = np_drawn["t3|HRP-600-24"] - PC_A                # cabinet without the PC, as drawn
+    PCM = PC_A + MONITOR_A                                      # power_budget's machine figures include both
+    cab_right_sdr = np_right["t3|SDR-480-24"] - PCM            # cabinet without the PC and monitor, right-sized
+    cab_drawn = np_drawn["t3|HRP-600-24"] - PCM                 # cabinet without the PC and monitor, as drawn
     laser_pc = 8.8 + PC_A + MONITOR_A
     ylr = [L for L in pb["lasers"] if L["id"] == "L1v1"][0]
 
@@ -173,8 +174,8 @@ def build(G, gate_src, pb, reads):
          2, 1, "the MX120 not coming (Facilities confirms 1PA-12 is free)",
          {"laser_circuit_A": f"{laser_pc:.1f} A (8.8 laser + {PC_A} PC + {MONITOR_A} monitor, Dell's rating for a "
                              "common 24 in. monitor)",
-          "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A", "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PC_A:.1f} A",
-          "cabinet_held_by_load_A": f"{m_t3['held_A'] - PC_A:.1f} A"}),
+          "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A", "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PCM:.1f} A",
+          "cabinet_held_by_load_A": f"{m_t3['held_A'] - PCM:.1f} A"}),
         ("EL-CIRC-A", "YLR-300-AC alone on 1PA-12 (existing 5-20R); PC and monitor on the counter circuit 1PA-20 "
          f"(the fallback if the laser's label shows over {16 - PC_A - MONITOR_A:.1f} A); the cabinet on one new 120 V "
          "20 A circuit, with right-sized PFC supplies. The PC and monitor can't join the cabinet: "
@@ -183,11 +184,11 @@ def build(G, gate_src, pb, reads):
           circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1)], new=True),
           circ("1PA-20 (GFCI counter, general use)", [PC_A + MONITOR_A], assigned="counter receptacles",
                pending=True)],
-         3, 1, "the MX120 not coming; 4 A free on the counter circuit",
+         3, 1, f"the MX120 not coming; {PCM:.1f} A free on the counter circuit",
          {"laser_circuit_A": "8.8 A", "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A (of 16 A)",
           "pc_circuit_A": f"{PC_A + MONITOR_A:.1f} A on 1PA-20",
-          "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PC_A:.1f} A",
-          "cabinet_held_by_load_A": f"{m_t3['held_A'] - PC_A:.1f} A"}),
+          "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PCM:.1f} A",
+          "cabinet_held_by_load_A": f"{m_t3['held_A'] - PCM:.1f} A"}),
         ("EL-CIRC-A-ASDRAWN", "As A, with the supplies as drawn (HRP-600-24, 2 x HDR-150-15, SDR-240-24, Zaber brick): "
          "the cabinet's nameplate sum is over 16 A even without the PC",
          [circ("1PA-12", [8.8], assigned=MX120, pending=True),
@@ -197,8 +198,8 @@ def build(G, gate_src, pb, reads):
          3, 1, "the MX120 not coming",
          {"laser_circuit_A": "8.8 A", "cabinet_nameplate_A": f"{cab_drawn:.1f} A (of 16 A)",
           "with_pc_and_monitor_A": f"{cab_drawn + PC_A + MONITOR_A:.1f} A",
-          "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PC_A:.1f} A",
-          "cabinet_held_by_load_A": f"{m_t3['held_A'] - PC_A:.1f} A"}),
+          "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PCM:.1f} A",
+          "cabinet_held_by_load_A": f"{m_t3['held_A'] - PCM:.1f} A"}),
         ("EL-CIRC-B", "YLR-300-AC, PC and monitor on one new 120 V 20 A circuit; the cabinet on 1PA-12, right-sized "
          "supplies",
          [circ("new 120 V 20 A (laser)", [8.8, PC_A, MONITOR_A], new=True),
@@ -212,23 +213,23 @@ def build(G, gate_src, pb, reads):
           circ("1PA-20 (GFCI counter, general use)", [PC_A + MONITOR_A], assigned="counter receptacles",
                pending=True)],
          3, 0, "1PA-3,5 unused and its breaker <= 20 A (IPG) and >= the laser's label (its size is not on E1.0: "
-               "taken as 20 A); the MX120 not coming; 4 A free on the counter circuit",
+               f"taken as 20 A); the MX120 not coming; {PCM:.1f} A free on the counter circuit",
          {"laser_circuit_A": f"{ylr['A_208']} A at 208 V", "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A",
           "pc_circuit_A": f"{PC_A + MONITOR_A:.1f} A on 1PA-20"}),
-        ("EL-CIRC-C-PCWITHCABINET", "As C, with the PC and monitor on 1PA-12 beside the cabinet: 0.9 A over by "
-         "nameplate (shown so the reason is on record)",
+        ("EL-CIRC-C-PCWITHCABINET", "As C, with the PC and monitor on 1PA-12 beside the cabinet: "
+         f"{np_right['t3|SDR-480-24'] - 16.0:.1f} A over by nameplate (shown so the reason is on record)",
          [circ("1PA-3,5 (208 V)", [ylr["A_208"]], volts=208, assigned=HX, pending=True),
-          circ("1PA-12", [round(np_right["t3|SDR-480-24"] + MONITOR_A, 1)], assigned=MX120, pending=True)],
+          circ("1PA-12", [round(np_right["t3|SDR-480-24"], 1)], assigned=MX120, pending=True)],
          2, 0, "as C",
          {"laser_circuit_A": f"{ylr['A_208']} A at 208 V",
-          "machine_nameplate_A": f"{np_right['t3|SDR-480-24'] + MONITOR_A:.1f} A (with the PC and monitor)"}),
+          "machine_nameplate_A": f"{np_right['t3|SDR-480-24']:.1f} A (with the PC and monitor)"}),
         ("EL-CIRC-C2", "YLR-300-AC on 1PA-3,5 at 208 V (receptacle changed); the cabinet on one new 120 V 20 A "
          "circuit; PC and monitor on the counter circuit 1PA-20 (1PA-12 left to the MX120)",
          [circ("1PA-3,5 (208 V)", [ylr["A_208"]], volts=208, assigned=HX, pending=True),
           circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1)], new=True),
           circ("1PA-20 (GFCI counter, general use)", [PC_A + MONITOR_A], assigned="counter receptacles",
                pending=True)],
-         3, 1, "1PA-3,5 unused; 4 A free on the counter circuit",
+         3, 1, f"1PA-3,5 unused; {PCM:.1f} A free on the counter circuit",
          {"laser_circuit_A": f"{ylr['A_208']} A at 208 V", "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A",
           "pc_circuit_A": f"{PC_A + MONITOR_A:.1f} A on 1PA-20"}),
         ("EL-CIRC-BORROW", "YLR-300-AC, PC and monitor on 1PA-12; the cabinet on an assigned 120 V 20 A circuit "
@@ -246,12 +247,14 @@ def build(G, gate_src, pb, reads):
           circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1)], new=True)],
          2, 2, "nothing from existing circuits; two breaker spaces in 1PA",
          {"laser_circuit_A": f"{laser_pc:.1f} A", "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A"}),
-        ("EL-CIRC-ONE", "Everything (YLR-300-AC, PC, cabinet) on one 120 V 20 A circuit: not allowed (shown so the "
-         "reason is on record)",
-         [circ("1PA-12", [8.8, round(mb["no_heat_held"], 1) + 1.1], assigned=MX120, pending=True)],
+        ("EL-CIRC-ONE", "Everything (YLR-300-AC, PC, monitor, cabinet) on one 120 V 20 A circuit: not allowed "
+         "(shown so the reason is on record)",
+         [circ("1PA-12", [8.8, PC_A, MONITOR_A, round(cab_right_sdr, 1)], assigned=MX120, pending=True)],
          1, 0, "-",
-         {"sum_held_by_load_A": f"{8.8 + m_t3['held_A']:.1f} A", "sum_peak_by_load_A": f"{8.8 + m_t3['peak_A']:.1f} A",
-          "limit_A": "16 A"}),
+         {"sum_nameplate_right_sized_A": f"{8.8 + np_right['t3|SDR-480-24']:.1f} A",
+          "sum_nameplate_as_drawn_A": f"{8.8 + np_drawn['t3|HRP-600-24']:.1f} A",
+          "sum_held_by_load_A": f"{8.8 + m_t3['held_A']:.1f} A (the monitor at its rating)",
+          "sum_peak_by_load_A": f"{8.8 + m_t3['peak_A']:.1f} A", "limit_A": "16 A"}),
     ]
     for pid, desc, circuits, n_circ, n_new, needs, extra in plans:
         ok, note = gate_eval(G, pid, {"electrical": {"circuits": circuits}}, areas=("electrical",))
@@ -339,7 +342,7 @@ def build(G, gate_src, pb, reads):
         fits = {h["bed"]: f"{h['use_pct']} % {'ok' if h['fits'] else 'OVER'}" for h in rows_s}
         beds_ok = [h["bed"] for h in rows_s if h["fits"]]
         # gate: the cabinet (no PC) on its own 20 A circuit with this heater supply's nameplate
-        cab = round(mb["nameplate_other_right_sized"] - PC_A + power_budget.SUPPLIES[sup]["ac_A_115"], 1)
+        cab = round(mb["nameplate_other_right_sized"] - PCM + power_budget.SUPPLIES[sup]["ac_A_115"], 1)
         ok, note = gate_eval(G, f"EL-HTR-{sup}", {"electrical": {"circuits": [
             circ("1PA-12", [8.8, PC_A, MONITOR_A], assigned=MX120, pending=True),
             circ("new 120 V 20 A (cabinet)", [cab], new=True)]}}, areas=("electrical",))
@@ -356,10 +359,10 @@ def build(G, gate_src, pb, reads):
             lead_days_high=(60 if sup == "RSP-1000-24" else 10) if price else "",
             byu_hours=0.5, safety_pass=ok,
             safety_notes=note + f" (cabinet on its own 20 A circuit, nameplate {cab} A with right-sized supplies and "
-                                "the PC on the laser's circuit)",
+                                "the PC and monitor on the laser's circuit)",
             function_metrics=metrics(circuits_needed=1, peak_current=f"{power_budget.SUPPLIES[sup]['ac_A_115']} A "
                                                                      "nameplate input at 115 VAC",
-                                     use_by_bed=fits, machine_peak_by_load=peak_by_bed,
+                                     use_by_bed=fits, machine_peak_by_load_with_pc_and_monitor=peak_by_bed,
                                      inrush=f"{power_budget.SUPPLIES[sup]['inrush_115']} A cold start at 115 VAC",
                                      pfc=power_budget.SUPPLIES[sup]["pfc"], cabinet_nameplate=f"{cab} A",
                                      integration_hours="0.5 h (estimate: swap on the rail)"),
@@ -453,10 +456,10 @@ def build(G, gate_src, pb, reads):
               "not re-read today. It runs during pump-purge, before the laser is enabled, but a branch circuit is "
               "sized for what can run at once. The counter circuit is a GFCI: a small motor leaks well under 5 mA, "
               "and a trip there stops the purge or the PC, never the hardware safety chain. Facilities confirms "
-              "the counter circuit has 11 A to spare.")
+              f"the counter circuit has {PUMP_A + PC_A + MONITOR_A:.1f} A to spare.")
 
     # ---------------- all-DIN-rail variant: keeps the HDR-150-15 pair; the PC must go on the laser's circuit ----------------
-    din_cab = round(np_drawn["t3|SDR-480-24"] - PC_A - (2.6 - 1.4) - (2.5 - 1.4), 1)   # SDR-240->SDR-120-24, PS14S->SDR-120-48
+    din_cab = round(np_drawn["t3|SDR-480-24"] - PCM - (2.6 - 1.4) - (2.5 - 1.4), 1)   # SDR-240->SDR-120-24, PS14S->SDR-120-48
     ok_din, note_din = gate_eval(G, "EL-PSU-RIGHT-DIN", {"electrical": {"circuits": [
         circ("1PA-12", [round(laser_pc, 1)], assigned=MX120, pending=True),
         circ("new 120 V 20 A (cabinet)", [din_cab], new=True)]}}, areas=("electrical",))
@@ -616,7 +619,7 @@ def build(G, gate_src, pb, reads):
     for oid, key, desc, lead in (("CTL-PC-QCT1250", "dell_qct1250_rig", "Dell Pro Tower QCT1250 (i5-14500, 8 GB, "
                                   "256 GB, Windows 11 Pro), as drawn (parts.csv C1)", (28, 31, 38)),
                                  ("CTL-PC-QCT1250-FAST", "dell_qct1250_fast", "Dell Pro Tower QCT1250 (i7-14700, 32 GB, "
-                                  "1 TB, Windows 11 Pro): the configuration Dell ships this week", (5, 5, 10))):
+                                  "1 TB, Windows 11 Pro): the configuration Dell delivers by Dec 17 if ordered Dec 12", (5, 5, 10))):
         r = reads[key]
         add(option_id=oid, area="controls", description=desc + "; a full-height PCIe slot for the RTC card",
             vendor=r["vendor"], part_numbers=r["part_number"], qty=1, cost_low_usd=float(r["price_usd"]),
@@ -1199,7 +1202,7 @@ def build(G, gate_src, pb, reads):
                      "CTL-PANEL-SHOP": "UL 508A panel shop, lab PC, borrowed circuits",
                      "CTL-IO-CLICK": "CLICK I/O, lab PC, borrowed circuits",
                      "CTL-PC-QCT1250": "as drawn, base Dell PC",
-                     "CTL-PC-QCT1250-FAST": "as drawn, the Dell that ships this week",
+                     "CTL-PC-QCT1250-FAST": "as drawn, the Dell that arrives Dec 17",
                      "CTL-PC-LAB": "as drawn, lab spare PC, borrowed circuits",
                      "EL-CIRC-BORROW": "as drawn, lab spare PC, borrowed circuits",
                      "EL-CIRC-C": "as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit)"}

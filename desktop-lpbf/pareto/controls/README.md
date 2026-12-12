@@ -5,19 +5,19 @@ are in [`options.csv`](options.csv): `area = electrical` for circuits and suppli
 There are 89 rows. The 58 that change something the safety run's gate (`gate.py` 1.8) models were checked with it
 (54 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
 and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 122 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 122 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
 
 1. **The machine needs two 20 A circuits, and neither has to be new.** The YLR-300-AC draws 8.8 A at 120 V, so it
-   fits a 20 A circuit (16 A continuous) by itself. It doesn't fit with the rest of the machine: 19.8 A held, 22.8 A
-   at warm-up ([`power-budget.md`](out/power-budget.md)). The plans that pass the gate, fastest first:
+   fits a 20 A circuit (16 A continuous) by itself. It doesn't fit with the rest of the machine: 21.3 A held, 24.3 A
+   at warm-up, by load with the PC and monitor ([`power-budget.md`](out/power-budget.md)). The plans that pass the gate, fastest first:
 
    | Plan | Laser (+ PC and monitor) | Cabinet | New circuits | Facilities work | Lead (days) |
    |---|---|---|---:|---|---|
    | [`EL-CIRC-BORROW`](options.csv) | 1PA-12, 13.3 A | 1PA-10 or 1PA-14, 12.9 A, until its instrument arrives | 0 | confirm both circuits are free | 4 / 7 / 14 |
-   | [`EL-CIRC-C`](options.csv) | laser on 1PA-3,5 at 208 V (5.1 A), with its Type F receptacle changed to a 6-20R; PC on 1PA-20 | 1PA-12 | 0 | receptacle change; breaker and voltage confirmed | 7 / 14 / 28 |
+   | [`EL-CIRC-C`](options.csv) | laser on 1PA-3,5 at 208 V (5.1 A), with its Type F receptacle changed to a 6-20R; PC and monitor on 1PA-20 | 1PA-12 | 0 | receptacle change; breaker and voltage confirmed | 7 / 14 / 28 |
    | [`EL-CIRC-A-PC`](options.csv) | 1PA-12 | new 1-pole 20 A circuit | 1 | new branch circuit (an R4939 revision) | 14 / 28 / 56 |
    | [`EL-CIRC-D`](options.csv) | new circuit | new circuit | 2 | two new branch circuits | 14 / 28 / 56 |
 
@@ -36,7 +36,8 @@ gives is labeled an estimate.
    [Day 0](#day-0-what-to-ask-and-order).
 2. **Buy right-sized supplies.** By strict nameplate sum, the cabinet as drawn is 20.1 A, over the 16 A that one
    cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). The PC and monitor add 4.5 A wherever they plug
-   in. By load the cabinet is 11.0 A at warm-up and 8.0 A held (14.0 and 11.0 A with the PC).
+   in. By load the cabinet is 11.0 A at warm-up and 8.0 A held (15.5 and 12.5 A with the PC, and the monitor at its
+   1.5 A rating; `electrical.json`'s load model has no monitor).
    Power-factor-corrected supplies sized to the load bring the cabinet's nameplate sum to **12.9 A** (17.4 A with
    the PC and monitor beside it, which fails, so they stay on the laser's circuit), for $390.64 at today's prices
    ([`EL-PSU-RIGHT`](options.csv)): SDR-480-24 for the heaters, 2 × HRP-150-15,
@@ -55,7 +56,7 @@ gives is labeled an estimate.
    its heater row (the HRP-600-24's 7.6 A) is a rated input. The other rows are peak loads: 400 W for the PC and
    monitor, 200 W for the scan head, 140 W for 24 V control, 70 W for the stages. Counted by nameplate, the same loads
    are 24.6 A as drawn and 17.4 A right-sized: both fail. So circuit B passes only as the right-sized cabinet alone
-   (12.9 A), with the PC and monitor on the laser's circuit. The cabinet's mains cord must be 12 AWG with a 5-20P, not the 14 AWG drawn in C6 ([`EL-CORD-12AWG`](options.csv)).
+   (12.9 A, or 15.2 A with the all-DIN-rail set), with the PC and monitor on the laser's circuit. The cabinet's mains cord must be 12 AWG with a 5-20P, not the 14 AWG drawn in C6 ([`EL-CORD-12AWG`](options.csv)).
    Switching every supply on at once draws about 170 A of cold-start inrush as drawn, or 210 A with the right-sized
    set, which has one supply more (data sheets). Switch Q1-Q4 on in turn, which also
    protects the panel's 20 A breaker. A D-curve Q1 ([`EL-Q1-DCURVE`](options.csv), $145.17) protects only the
@@ -87,8 +88,8 @@ gives is labeled an estimate.
    | As drawn, lab spare PC, borrowed circuits (or plan C) | Jan 5 | Jan 14-15 |
    | Premade cables (−5 h of cabinet work) | Jan 5 | Jan 14-15 |
    | CLICK PLC as the I/O node (+14 h) | Jan 7 | Jan 19 |
-   | The Dell config that ships Dec 17 ($2,482), new cabinet circuit | Jan 5 | Jan 21 |
-   | The Dell base config ($1,010), which ships **Jan 12** | Jan 5 | Jan 27 |
+   | The Dell config that arrives by Dec 17 ($2,482), new cabinet circuit | Jan 5 | Jan 21 |
+   | The Dell base config ($1,010), which arrives by **Jan 12** | Jan 5 | Jan 27 |
    | UL 508A panel shop (3-6 weeks, estimate) | Jan 26 | Feb 4 |
 
    The first date in each pair assumes another pair of hands builds the cabinet; the second assumes the schedule's own
@@ -105,7 +106,7 @@ gives is labeled an estimate.
    | Function | Pick | Expected cost | Lead | Alternatives that pass the gate |
    |---|---|---:|---:|---|
    | Scan card | used RTC4 PCIe (eBay, parts.csv L5b) | $433.80 | 7 | other used RTC4s ($615-765); RTC5 + converter ($2,521, estimate); open XY2-100 board ($152, +139 h); JCZ board ($200, +37 h) |
-   | PC | a lab spare with a free PCIe slot | $0 (estimate) | 1 | retail tower ($980, estimate); Dell QCT1250 ($2,482, ships Dec 17); the base config ($1,010) ships Jan 12 |
+   | PC | a lab spare with a free PCIe slot | $0 (estimate) | 1 | retail tower ($980, estimate); Dell QCT1250 ($2,482, arrives by Dec 17); the base config ($1,010) arrives by Jan 12 |
    | I/O | Pi 5 node with MCC HATs, as drawn | $1,000 | 7 | CLICK PLC ($1,256); LabJack T7 ($743); USB-2408 ($829); Opta ($551, estimate); Revolution Pi ($1,750, estimate); groov RIO ($2,490) |
    | Safety relay and station | Omron G9SE-201 (Digi-Key 218 in stock at $275.29) + the IDEC station | $1,000 | 5 | Dold LG5925 ($867.71 with the station; the safety run's cheaper pick), PNOZ s4, LG5924, SC10-2roe, XS26 |
    | Interlock switches | 2 × D4NS-2CF + keys, 4 × 67L075 | $264.12 | 5 | IDEM INCH-3-223001 + keys ($164.44; the safety run's cheaper pick, same wiring); plain reed switches fail LAS-06 |
@@ -116,9 +117,9 @@ gives is labeled an estimate.
 
    **The picks above total $6,000** expected ($5,371-7,318) with borrowed circuits, the right-sized supplies, the
    12 AWG cord and the plug lockouts. That is $3,406 without the parts the safety run also prices. BYU work comes to
-   111 h (69-186 h, estimates): `hours.py`'s 106 h for the whole design, plus the supplies' 2 h, the lab PC's 2 h
-   of clearing and set-up, and the lockouts. Every bundle's totals are in
-   [`controls-schedule.md`](out/controls-schedule.md); a new cabinet circuit and the Dell that ships this week bring
+   111 h (69-186 h, estimates): `hours.py`'s 106 h for the whole design, plus the circuit request's 1.5 h, the
+   supplies' 2 h, the lab PC's 2 h of clearing and set-up, and the lockouts. Every bundle's totals are in
+   [`controls-schedule.md`](out/controls-schedule.md); a new cabinet circuit and the Dell that arrives Dec 17 bring
    it to $10,482.
 
    **Check the RTC4 driver on the PC first.** SCANLAB's current RTC4 software package (release 2023-11-02, DLL
@@ -142,7 +143,11 @@ gives is labeled an estimate.
    second output. With K5, every single fault is still safe, but a welded first output goes undetected, so it needs a
    proof test. Without K5 it fails. A relay without cross-monitoring (the check's counter-example) is still safe
    on any single fault with a two-loop laser, but no stuck contact is detected, so a second fault can defeat it;
-   with a one-loop laser it fails.
+   with a one-loop laser it fails. The relays are rated PL e (Category 4), but the chain isn't: with every switch in
+   one series string, ISO/TR 24119's simplified method allows at most Medium diagnostic coverage for FT-1's two
+   guards (the lid and the beam tube, each opened less than once an hour). That is enough for Category 3, which the
+   gate's PL d rests on, and not for Category 4, which needs High ([Kasprzyczak 2023](https://doi.org/10.5604/01.3001.0053.9063)'s reproduction of the report's table, read
+   through [Edison](edison/series-fault-masking/answer.md); neither the report nor the paper was opened here).
 7. **Software: the YLR-300-AC driver is written and tested against a simulated unit.**
    [`ftctl/hw/ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py) talks to the laser over RS-232
    (57,600 8N1) or Ethernet (TCP 10001), with power set by the scan card's analog output (as drawn) or by serial
@@ -208,7 +213,7 @@ gives is labeled an estimate.
    shop 21 h. Neither `fab/` nor `flat/` gives wiring hours, so every figure here is an
    estimate.
 
-   An Edison literature check ([`edison/`](edison/)) found one published per-wire figure: 4.4 min to install a
+   An Edison literature check ([`edison/wiring-hours-and-fla/`](edison/wiring-hours-and-fla/answer.md)) found one published per-wire figure: 4.4 min to install a
    two-ended wire by hand in a production cabinet shop ([Brisse et al. 2025](https://doi.org/10.1007/978-3-031-93891-7_37);
    [Fröhlig et al. 2025](https://doi.org/10.1016/j.procir.2025.02.193)). This model's 4.2 min per conductor end is
    8.4 min per two-ended wire, 1.9× that. Edison judged the expected case defensible for a first-of-a-kind university build, but the old low case
@@ -239,7 +244,7 @@ Order from stock on day 0:
 - a 12 AWG cord with a 5-20P;
 - two plug lockouts.
 
-Use a lab spare PC, or buy one at a store. Don't order the base Dell, which ships Jan 12.
+Use a lab spare PC, or buy one at a store. Don't order the base Dell, which arrives by Jan 12.
 
 Add "control cabinet built and checked" to `flat/`'s schedule. Start it when the panel parts arrive (about Dec 21),
 and do the FT-0 part first: the panel, the heaters and the I/O for O₂, pressure and the argon valves (about 38 h).
@@ -261,7 +266,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | Disconnect | 110.22; OSHA 1910.147(a)(2)(iii) | The plug, under a plug lockout; the laser's receptacle marked as its disconnect |
 | Working space | 110.26(A) | 3 ft in front of the cabinet if it is serviced live |
 | Grounding | 250.114, 250.138 | Through each cord; cabinet, box, frame and stages bonded |
-| GFCI | 210.8(B) | Keep the cabinet and laser off GFCI circuits. In plan C the PC alone is on 1PA-20, where a nuisance trip stops the supervisor but not the hardware chain |
+| GFCI | 210.8(B) | Keep the cabinet and laser off GFCI circuits. In plan C the PC and monitor are on 1PA-20, where a nuisance trip stops the supervisor but not the hardware chain |
 | Hazardous location | 500, 502 | Aluminum powder is Class II Group E dust; the laser, cabinet and PC stay outside any classified area |
 | Inrush | 240 (coordination) | About 170 A cold start as drawn, 210 A right-sized: switch Q1-Q4 on in turn (this also protects the panel's breaker) |
 
@@ -298,15 +303,31 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   cover and the two glove-port caps. Checked with ten devices (20 contacts;
   [`interlock_run.py`](interlock_run.py) → [`interlock-bought.txt`](out/interlock-bought.txt)): the G9SE-201 and the
   LG5925 each pass all **67,108,864** transitions with the YLR's two loops. All 22 single faults are safe and are
-  caught when the faulty device opens alone. But if both caps always come off together, a stuck contact in either
-  is never caught. That is the series-chain fault masking that
-  [ISO/TR 24119](https://www.iso.org/standard/63160.html) limits (its table wasn't read here), and the reason FT-1
-  has one lid switch, not two. So take the caps off one at a time, and add the cover and both caps to the daily
-  proof test (`commission.chain_proof_test`'s device list). The SC10-2roe gives each switch its own input
-  ([`CTL-SAFE-SC10`](options.csv)); the safety run should decide which to use if the glovebox is chosen.
+  caught when the faulty device opens alone. But if both caps come off together, a stuck contact in either is
+  never caught. That is the series-chain fault masking of [ISO/TR 24119](https://www.iso.org/standard/63160.html),
+  and the reason FT-1 has one lid switch, not two. The report's simplified method ([Kasprzyczak 2023](https://doi.org/10.5604/01.3001.0053.9063)'s reproduction, read
+  through [Edison](edison/series-fault-masking/answer.md)) caps a series chain's diagnostic coverage by its number of guards. With none opened more than once
+  an hour, 2-4 guards give at most Medium and 5-30 give Low. Guards foreseeably opened together give None. The
+  E-stop, key and bimetal switches aren't guards in this count. So FT-1 as drawn (two guards) gets Medium, and
+  the glovebox (five) gets Low, or None with the caps opened together. Category 3 needs at least Low, so with the
+  caps opened together the guard function no longer supports the gate's PL d. If the glovebox is chosen, these
+  are the fixes, strongest first:
+  - one interlocked door over the window and both ports, so the three become one guard (the chamber run's call);
+  - their own inputs: on the SC10-2roe ([`CTL-SAFE-SC10`](options.csv), 10 input terminals), the window cover and
+    each cap on its own two-channel input, with the rest of the chain on a fourth;
+  - a relay per cap: a second and third LG5925 or G9SE-201, their outputs in series with the first's in both laser
+    loops, so caps opened together never share a relay (about $150 and 2 h each, estimate);
+  - weakest: take the caps off one at a time and add the cover and both caps to the daily proof test
+    (`commission.chain_proof_test`'s device list). Edison notes that a written rule doesn't make opening them
+    together unforeseeable.
+
+  Edison found nothing published that accepts or rules out bimetal switches in the guards' series chain, and
+  suggests giving thermal detection its own observable input (its engineering advice, not a source's rule). The
+  safety run decides; its gate notes masking only through the daily proof test.
 - **The safety run's fixes** that the optimizer adds to every design change little here. The OX-6's horn/strobe
   (SAF-O2-STROBE) is a few watts at 24 V on the OX-6's relay. The beam-catch strip's extra switch (SAF-BEAMCATCH) is
-  one more contact in the series chain, which the interlock check already covers. Wiring both is about 1 h (estimate).
+  one more contact in the series chain, which the interlock check already covers; as a third guard it keeps the
+  chain within ISO/TR 24119's 2-4 guards (Medium coverage, previous bullet). Wiring both is about 1 h (estimate).
 - **The safety run's cheaper relay and switches.** Its cheapest set swaps the G9SE-201 for a Dold LG5925 and the
   D4NS-2CF for IDEM INCH-3-223001 switches, and asks this run to agree. It does:
   [`CTL-SAFE-LG5925`](options.csv) passes the interlock check, with its latch taken from Dold's instructions. The
@@ -387,6 +408,11 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   PC; `ftctl`'s RTC4 backend has only been checked against SCANLAB's header (`RTC4expl.h`).
 - **The YLR-300-AC's manual is not public.** The driver follows the YLR-series command set, and the arrival checks
   above list what to confirm on the unit.
+- **ISO/TR 24119 itself wasn't read.** Its guard-count table comes from [Kasprzyczak 2023](https://doi.org/10.5604/01.3001.0053.9063), quoted through [Edison](edison/series-fault-masking/answer.md); the paper's
+  site needs JavaScript and the BIS copy of the report returns 404. For the Category 3 and 4 coverage limits Edison
+  cites the BGIA/IFA report on ISO 13849, which it indexes only as "Safety-related block diagram and FMEA" (2009).
+  The coverage figures are maxima from the simplified method, not a PL calculation for this machine, which nobody
+  has done.
 - **The 100 × 100 and 120 × 120 mm plates are scaled by area** from the T3 plate's heaters (estimates).
 
 ## Files
@@ -401,7 +427,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | [`interlock_run.py`](interlock_run.py) → [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (also `python -m ftctl interlock --bought`) |
 | [`cabinet_fit.py`](cabinet_fit.py) → [`out/cabinet-fit.md`](out/cabinet-fit.md), `.json` | the DIN-rail supplies' ventilation clearance on the back panel (2-D, from the CAD's numbers) |
 | [`out/lasers.txt`](out/lasers.txt) | the laser presets and what each needs (`python -m ftctl lasers`) |
-| [`edison/`](edison/) | the Edison rubber-duck query and its answer |
+| [`edison/`](edison/) | two Edison rubber-duck queries with their answers and every artifact: wiring hours and a panel's full-load current (`wiring-hours-and-fla/`), series fault masking (`series-fault-masking/`) |
 | `../../fast-track/control/ftctl/hw/ylr_ac.py`, `ftctl/lasers.py`, `ftctl/interlock_bought.py`, `tests/test_ylr_ac.py`, `tests/test_interlock_bought.py` | the software, additive to `ftctl` |
 
 Rebuild: `python3 interlock_run.py && python3 cabinet_fit.py && python3 power_budget.py && python3 options.py && python3 schedule.py &&
