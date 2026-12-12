@@ -82,6 +82,12 @@ def prep(name, width, part=0, parts=1):
         ok = (P[:, 2] - r > 16e-6) & (P[:, 1] > 1.001 * r) & (P[:, 1] < W - 1.001 * r)   # nothing overlaps at the start
         if c["tool"] == "cord":
             ok &= np.hypot(P[:, 0] - sd.X_START, P[:, 2] - (gap + sd.R_CORD)) >= sd.R_CORD + 1.001 * r
+        elif c["tool"] == "hss":         # the nose and the body above its axis (as first written, the pile filled both)
+            zc = gap + sd.R_NOSE
+            ok &= np.hypot(P[:, 0] - sd.X_START, P[:, 2] - zc) >= sd.R_NOSE + 1.001 * r
+            ok &= ~((P[:, 0] < sd.X_START + sd.R_NOSE + 1.001 * r) & (P[:, 2] > zc))
+        else:                            # in front of the brush's last row of bundles (run(): x + 0.30 mm, r 30 um)
+            ok &= P[:, 0] > sd.X_START + 0.30e-3 + 30e-6 + 1.001 * r
         return ok
 
     t0 = time.time()
