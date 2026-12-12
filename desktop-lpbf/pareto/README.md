@@ -38,7 +38,7 @@ and [`synthesis_readme.py`](front/synthesis_readme.py). The last one writes this
 ## The answer
 
 <!-- BEGIN headline -->
-Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361 pass the strict safety gate, 42 on the front** (all assembled; no bought machine is on it). With BYU's shop allowed as well, the run has 887,091 designs and 51 front points ([`front/with_shop/`](front/with_shop/)).
+Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361 pass the strict safety gate, 42 on the front** (all assembled; no bought machine is on it). With BYU's shop allowed as well, the run has 887,091 designs and 55 front points ([`front/with_shop/`](front/with_shop/)).
 
 - **The pick once the requirements are applied:** [`L1-box-d40_then_t3-mix_cheap-gasr110-slit15-g4b-outside-d100-circC-c2`](front/bom/L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2.md), function 0.97, **6.7 weeks** to first E8 bars (4.7-15.1), **$89,500 all-in** ($70,500-$109,500) with CB 154's facility work apart; $99,000 with it.
 - **The fastest real part, with the requirements applied:** [`L1-box-d40-gasr47-slit15-g3-outside-d508-circC-c2`](front/bom/L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2.md), function 0.75, 6.2 weeks to first coupons on the Ø40 plate, $80,500 all-in ($90,000 with facility work). Without R-USED-OK, [`L1c-box-d40-gasr47-slit15-g3-outside-d508-circC-c2`](front/bom/L1c-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2.md) is 0.1 weeks faster, at $92,000 all-in, but its laser (L1c) has no return window or guarantee.
@@ -70,11 +70,13 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
   (L1v3, an unverified eBay listing), reaches 6.7 weeks but scores at most 0.70 there (0.61 on the drawn Ø40 gas
   case, 0.70 on the gas run's recipe), and at up to $6,500 with tax it is
   over a card's $3,500 (R-CARDS-POS) ([§ The 120 V laser](#the-120-v-ylr-300-ac)).
-- **Letting BYU's shop make parts gains almost nothing.** With the shop allowed
-  ([`front/with_shop/`](front/with_shop/front.csv), 887,091 designs), all 42 points here stay on the front. The shop
-  adds 9 more, all one-person builds with 42 shop hours: each reaches first print 0.1 weeks before its
-  assemble-only twin (7.3 against 7.4 weeks to coupons, 8.0 against 8.1 to bars), at about the same all-in (under
-  $500 more). It makes neither the fastest points faster nor the cheapest cheaper.
+- **BYU's shop would help only by freeing Xometry's card order.** With the shop allowed
+  ([`front/with_shop/`](front/with_shop/front.csv), 887,091 designs), the front has 55 points: 38 of the 42 here and
+  17 with 42 shop hours. Eight of the 17 are T3-first designs with every T3 piece at Xometry. With the shop making the
+  other parts, Xometry's only order is the T3 pieces ($2,783), on a card on day 0, so their first E8 bars come at
+  6.4 weeks (L1c) and 6.6 (L1, $90,000–93,000 all-in), against the pick's 6.7. They push the four L1c Ø40-then-T3
+  points off. The other nine are one-person builds 0.1 weeks before their assemble-only twins (7.3 against 7.4 weeks
+  to coupons, 8.0 against 8.1 to bars) at under $500 more. None of the 17 meets R-BYU-ASSEMBLES, so the pick stays.
 - **Four things each hold the pick's first print at days 20–23, so pulling in any one alone doesn't move it:** Facilities'
   cooling tie-in, EKSMA's out-of-stock dump, the service barrier's purchase order and the field evaluation. With all
   four pulled in and the used laser passing its bench test, the fastest real part reaches **5.3 weeks** and the pick
@@ -88,8 +90,10 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
   card's $3,500 less tax and $60 of shipping). Under it, the T3 pieces now go in their own card order a week later,
   or on a PO if they alone are over ([`card_rule`](front/evaluate.py)). On the fastest mix, Xometry's share is
   $3,239, $38 over, so it goes on a PO. Its 8 T3-first points go from 6.4–6.6 weeks to 8.2–8.4 and leave the front,
-  and four L1c Ø40-then-T3 points join it. The fastest T3-first design in the run is now 7.3 weeks (L1c, every T3
-  piece at Xometry, function 0.67). The pick's expected weeks don't move, because its T3 pieces aren't needed until
+  and four L1c Ø40-then-T3 points join it. The fastest T3-first designs in the run are now 7.3 weeks (L1c, every
+  T3 piece at Xometry, from $101,500 all-in, function up to 0.98) and 7.5 (L1). Ordering the T3 pieces first and
+  Xometry's made parts a week later is slower (7.4–7.6 weeks), since FT-0 waits on the made parts; with BYU's shop
+  making them, the T3 pieces go alone on day 0 (below). The pick's expected weeks don't move, because its T3 pieces aren't needed until
   after the Ø40 coupons, but its low end goes from 4.5 to 4.7 weeks. "A week later" is the week `mock_orders.py`
   puts between a vendor's stage orders; its `STAGGER` table puts FT-1T3's own order on day 10, two weeks after the
   made parts. Read that way, the pick's low end is 5.7 weeks and its expected weeks are still 6.7
@@ -249,8 +253,8 @@ moves, and in the expected all-in. A change to facility work is noted separately
 - **A preference for E8 bars by 6 weeks** isn't reachable either. With the requirements applied, the fastest E8 bars
   are the pick's, at 6.7 weeks. On the front as a whole, L1c's Ø40-then-T3 points reach 6.6 weeks ($100,000–102,500
   all-in), but L1c has no return window or guarantee (R-USED-OK). The T3-first points that were 6.4–6.6 weeks before
-  the card rule (above) are now 8.2–8.4 weeks, and the fastest T3-first design in the run is 7.3 weeks, at a
-  function of 0.67.
+  the card rule (above) are now 8.2–8.4 weeks, and the fastest T3-first designs in the run are 7.3 weeks (6.4 with
+  BYU's shop making the other parts, which R-BYU-ASSEMBLES rules out).
 
 ## Getting under 6 weeks
 
@@ -545,7 +549,7 @@ From `desktop-lpbf/pareto/front/`, on the branch that has the children merged (f
 
 ```bash
 python run_front.py               # the sweep where BYU only assembles: pareto.csv.gz, front.csv, bom/, summary.json (192 s of evaluation on 4 cores)
-python run_front.py --with-shop   # every route, BYU's shop too (413 s; it writes front/'s files, so run it in a copy and move them to with_shop/)
+python run_front.py --with-shop   # every route, BYU's shop too (420 s; it writes front/'s files, so run it in a copy and move them to with_shop/)
 python run_front.py --bom-only    # bom/ again from front.csv, no sweep
 python knee.py                    # knee.md, knee_neighbors.csv
 python requirements_check.py      # requirements.md/.csv, requirements_summary.json (the picks)

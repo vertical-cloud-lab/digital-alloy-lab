@@ -57,7 +57,8 @@ gate, with #412's kit in every bill), then function, then weeks, then price.
 - **BYU's card limit holds the T3-first designs back.** Xometry's made parts and its share of the T3 pieces can't
   both go on cards on day 0. Under the order model's own rule, the pieces go a week later, or on a purchase order
   when they alone reach a card's $3,201 of goods, as the fastest mix's $3,239 does. The T3-first designs are now
-  7.3 weeks at best and off the front. The pick's expected 6.7 weeks don't move, since its T3 pieces aren't needed
+  7.3 weeks at best and off the front (6.4 if BYU's shop made the other parts, so that Xometry's only order is the
+  T3 pieces; R-BYU-ASSEMBLES rules that out). The pick's expected 6.7 weeks don't move, since its T3 pieces aren't needed
   until after the Ø40 coupons; its low end goes from 4.5 to 4.7 weeks (5.7 if purchasing wants the two orders two
   weeks apart).
 - **No frame reaches 60 Hz on the bench.** Fixturing's FEA (PR 421, merged 2026-12-12) puts the design as drawn at
