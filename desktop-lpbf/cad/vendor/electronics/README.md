@@ -14,7 +14,7 @@ fast-track machines.
 | [`supplies.py`](supplies.py) | the enclosed (HRP-600, LRS-350) and DIN (SDR-240) Mean Well supplies, the Zaber brick |
 | [`panel_devices.py`](panel_devices.py) | the SOLO and CN708 controllers, the PATLITE stack light; the 22 mm operators (from `idec.py`) |
 | [`idec.py`](idec.py) | the interlock station: IDEC's FB3W-413Z box, its XW1E E-stop and HW key switch, button and lamp |
-| [`enclosures.py`](enclosures.py) | the control cabinet (Saginaw SCE-24H2408LP with its back panel, door, hinges, latches, feet) |
+| [`enclosures.py`](enclosures.py) | the control cabinet (Saginaw SCE-24H2408LP, drawn to Saginaw's STEP: its back panel, door, hinges, screw clamps, hasp, keyhole feet) |
 | [`computing.py`](computing.py) | the PC, the RTC4 card, the Pi 5 with its HATs on a DIN plate, the DIN boards |
 | [`dell_tower.py`](dell_tower.py) | the Dell Pro Tower QCT1250, drawn from Dell's owner's manual: its front, back and top views, its slot plane and card-retention rail (#363, wave 2) |
 | [`rtc4.py`](rtc4.py) | the SCANLAB RTC4 PCIe card, its x1 edge and I/O bracket to the PCI Express CEM r2.0, its DB-25 and DE-9 placed from SCANLAB's photo (#363, wave 2) |

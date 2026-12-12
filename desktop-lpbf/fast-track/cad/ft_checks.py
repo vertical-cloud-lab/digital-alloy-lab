@@ -179,6 +179,8 @@ JOINTS = [
     # #348: the laser source and beam path as reconstructed (vendor/laser-optics)
     ("hurrySCAN sockets", "SCANLAB hurrySCAN 25", "sockets on the entrance face"),
     ("hurrySCAN push-ins", "SCANLAB hurrySCAN 25", "push-ins in the face opposite the objective"),
+    ("hurrySCAN push-ins: WATER in and out, push-in elbows", "hurrySCAN push-ins: WATER in and out, brass bodies",
+     "each elbow on its brass body (#407: drawn as two parts, by finish)"),
     ("hurrySCAN labels", "SCANLAB hurrySCAN 25", "labels on the housing"),
     ("hurrySCAN labels", "hurrySCAN sockets", "socket names next to the sockets"),
     ("Keep-out: the head's mating plugs", "hurrySCAN", "plugs and tubes on the head's sockets and push-ins"),

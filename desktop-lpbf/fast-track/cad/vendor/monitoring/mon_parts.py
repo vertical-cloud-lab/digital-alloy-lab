@@ -208,6 +208,12 @@ SOURCES = {
                    "from the bottom and the side, BNC and power on top, gain knob on the side (measured on the STEP's "
                    "finite solids; 36 of its 158 are degenerate)", "MON4"),
     "er_rod": _tl("ER2", "0876-E0W.step (ER4; ER2 the same family)", "Ø6.0, 4-40 studs", "MON4"),
+    "ccm1_p01": dict(_tl("CCM1-P01", "TTN050895-E0W.step (and its drawing TTN050895-E0W.pdf, rev C)", "38.1 cube, "
+                         "black anodized aluminum, 1.27 x 45 deg edge chamfers; SM1 ports (Ø25.7 bores) on two adjacent "
+                         "faces; 4-40 cage holes on 30 mm centers and two Ø2.4 location holes on each port face; a "
+                         "2.05 wall on the other faces; an 8-32 post tap in the base; the MRA25-P01 right-angle mirror "
+                         "(25 legs, protected silver) on the base, its hypotenuse facing both ports, a keeper over its "
+                         "back half", "MON4"), read="2026-12-12"),
     # ---- MON5, MON8 ----
     "ae_r15i": dict(mon="MON5", vendor="MISTRAS (Physical Acoustics)", pn="R15I-AST", grade="B",
                     src="the R15I-AST product sheet: 1.13 in. diameter x 1.23 in. high, stainless case, ceramic face, "
@@ -1733,6 +1739,53 @@ def photodiode_parts(origin, axis=(-1.0, 0.0, 0.0), up=(0.0, 0.0, 1.0)):
             ("Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, the P500K in it, on an SM1T2 (MON4)",
              pl(_comp([br["detector"], br["adapter"], br["pinhole"], br["coupler"]])), "thor", "MON4", 1.0)]
     return rows, st
+
+
+# Thorlabs CCM1-P01 (#407): the cage cube that turns the branch up since #363's merge (the model named it "CM1-P01
+# class": Thorlabs replaced the CM1-P01 with the CCM1-P01 in November 2016, the same cube outside), measured on Thorlabs'
+# STEP TTN050895-E0W (fetched 2026-12-12, not committed). a: the cube; cav: the cavity's half-width, its vertical
+# corners' radius and its floor and roof (local y); port: the SM1 bores (drawn at the thread's Ø26.29, as this file
+# draws every SM1 internal thread; the STEP's are Ø25.7) and the wall; cage: 4-40 holes (pitch, tap
+# drill, depth); loc: the location holes (pitch, Ø, depth); tap: the base's 8-32 post tap (CCM1-P01/M: M4), through
+# into the cavity; prism: the MRA25-P01's legs, its right-angle corner (x, z) and its top (y); keeper: the plate over
+# the mirror's back half (y from, to, outline in x-z). Ours against the STEP: the housing 4.8 % fuller (the base's
+# pockets under the mirror, all inside) and 1.5 % short (0.8 % with the STEP's Ø25.7 ports); the mirror 0.1 %.
+CCM1 = dict(a=38.1, ch=1.27, cav=(17.0, 3.17, -12.7, 17.05), port=(SM1["thread"], 2.05),
+            cage=(30.0, 2.26, 3.0), loc=(31.24, 2.4, 2.03), tap=(3.45, 6.35), prism=(25.0, -12.7, -12.7, 12.48),
+            keeper=(12.48, 17.05, ((-17.01, -12.18), (-17.01, 10.66), (-13.83, 13.83), (13.83, -13.83), (10.66, -17.01),
+                                   (-12.18, -17.01))))
+
+
+def ccm1_p01():
+    """Thorlabs CCM1-P01, a 30 mm cage cube with an MRA25-P01 protected silver right-angle mirror. Local frame: the
+    cube's centre on the origin, the input port facing +x, the output port facing +z, the base toward -y; the mirror
+    turns light coming in along -x to +z. Returns (housing, mirror)."""
+    C = CCM1
+    a2 = C["a"] / 2
+    ci, cr, cy0, cy1 = C["cav"]
+    h = cq.Workplane("XY").add(_box(-a2, a2, -a2, a2, -a2, a2)).edges().chamfer(C["ch"]).val()
+    cav = (cq.Workplane("XZ").rect(2 * ci, 2 * ci).extrude(-(cy1 - cy0)).edges("|Y").fillet(cr).val()
+           .translate(V(0, cy0, 0)))
+    h = h.cut(cav)
+    pd = C["port"][0]
+    h = h.cut(cq.Solid.makeCylinder(pd / 2, a2 + 1, V(0, 0, 0), V(1, 0, 0)))
+    h = h.cut(cq.Solid.makeCylinder(pd / 2, a2 + 1, V(0, 0, 0), V(0, 0, 1)))
+    s, dd, dp = C["cage"]
+    ls, ld, lp = C["loc"]
+    for u in (-1, 1):
+        for w in (-1, 1):
+            h = h.cut(cq.Solid.makeCylinder(dd / 2, dp + 1, V(a2 + 1, u * s / 2, w * s / 2), V(-1, 0, 0)))
+            h = h.cut(cq.Solid.makeCylinder(dd / 2, dp + 1, V(u * s / 2, w * s / 2, a2 + 1), V(0, 0, -1)))
+        h = h.cut(cq.Solid.makeCylinder(ld / 2, lp + 1, V(a2 + 1, 0, u * ls / 2), V(-1, 0, 0)))
+        h = h.cut(cq.Solid.makeCylinder(ld / 2, lp + 1, V(u * ls / 2, 0, a2 + 1), V(0, 0, -1)))
+    td, th = C["tap"]
+    h = h.cut(cq.Solid.makeCylinder(td / 2, th + 1, V(0, -a2 - 1, 0), V(0, 1, 0)))
+    k0, k1, pts = C["keeper"]
+    h = h.fuse(cq.Workplane("XZ").polyline(list(pts)).close().extrude(-(k1 - k0)).val().translate(V(0, k0, 0))).clean()
+    L, x0, z0, y1 = C["prism"]
+    pr = (cq.Workplane("XZ").polyline([(x0, z0), (x0 + L, z0), (x0, z0 + L)]).close().extrude(-L).val()
+          .translate(V(0, y1 - L, 0)))
+    return h, pr
 
 
 def ae_parts(face_x, yc, zc, z_top):

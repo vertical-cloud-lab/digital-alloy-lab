@@ -1925,5 +1925,38 @@
    "model_px": 77474,
    "sam_px": 74670
   }
+ },
+ "frame": {
+  "about": "#407: the housing's construction from photos 06 and 08 rectified onto the drawn faces (frame.py): three bare aluminum plates and a satin stainless cover bent round the top and both sides; each seam where the warmth r - b crosses halfway between plate and cover",
+  "seams": {
+   "entrance plate's inner edge, x": {
+    "mean": -37.06,
+    "sd": 0.6,
+    "n": 7
+   },
+   "far-end plate's inner edge, x": {
+    "mean": 142.13,
+    "sd": 1.13,
+    "n": 11
+   },
+   "bottom plate's top edge, z": {
+    "mean": 10.59,
+    "sd": 0.42,
+    "n": 8
+   }
+  },
+  "plates_mm": {
+   "entrance": 20.1,
+   "bottom": 10.6,
+   "far_end": 7.6
+  },
+  "model": {
+   "entrance": 20.1,
+   "bottom": 10.6,
+   "far_end": 7.6,
+   "seam": 0.6,
+   "bend": 3.0
+  },
+  "note": "the cover's top bends (about R 3) and the seams' width (about 0.6, a dark line in every photo) are by eye; the cover's sheet thickness can't be seen and is not drawn (the housing is drawn full)"
  }
 }
