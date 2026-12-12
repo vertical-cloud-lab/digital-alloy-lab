@@ -5,6 +5,9 @@ combination of contacts, RESET, START, EMON and LASERON at every step), with the
 
 Relays (all two-channel, manual reset, PL e by their makers; the model only needs how they treat a channel mismatch):
 - "G9SE-201" (Omron, as drawn): a mismatch between the inputs latches until both are off (instruction sheet 4022078).
+- "LG5925" (Dold LG5925-48-61-24, the safety run's cheaper pick; S2 set to manual start): the same latch, from Dold's
+  operating instructions: after a one-channel switch-off, K1 or K2 stays off until the other channel is switched off
+  too ("Troubleshooting"); manual start with line-fault detection on the On-button.
 - "PNOZ s4", "LG5924", "SC10-2roe": the same behavior is assumed for two-channel wiring with cross-monitoring (each
   maker's manual describes a restart only after both channels have opened); confirm in the manual of the one bought.
 - "no cross-monitoring": a counter-example (a relay wired or configured without mismatch detection: any open input
@@ -32,6 +35,9 @@ RELAYS = {
     "G9SE-201": dict(latch=True, part="Omron G9SE-201", source="Omron instruction sheet 4022078 (as interlock.py)"),
     "PNOZ s4": dict(latch=True, part="Pilz PNOZ s4 (750104)", source="assumed as the G9SE; confirm in Pilz's manual"),
     "LG5924": dict(latch=True, part="Dold LG5924-02-61-24", source="assumed as the G9SE; confirm in Dold's manual"),
+    "LG5925": dict(latch=True, part="Dold LG5925-48-61-24 (S2: manual start)",
+                   source="Dold LG 5925 operating instructions, Troubleshooting: a 1-channel switch-off keeps the "
+                          "other relay off until that channel is switched off too"),
     "SC10-2roe": dict(latch=True, part="Banner SC10-2roe (two-channel input, manual reset)",
                       source="assumed as the G9SE; confirm in Banner's configuration"),
     "no cross-monitoring": dict(latch=False, part="counter-example", source="-"),
@@ -185,11 +191,11 @@ def check_all() -> List[dict]:
     return out
 
 
-def report() -> str:
+def report(results: List[dict] = None) -> str:
     lines = ["Bought-parts laser safety chain: each safety relay with each laser interlock (contact-level model)", "",
              f"{'relay':20s} {'laser':12s} {'states':>6s} {'transitions':>12s} {'open+emit':>9s} {'no-reset':>8s} "
              f"{'unsafe':>6s}  undetected single faults -> verdict"]
-    for r in check_all():
+    for r in (check_all() if results is None else results):
         und = ", ".join(r["single_fault_undetected"]) or "none"
         lines.append(f"{r['relay']:20s} {r['laser']:12s} {r['states']:>6d} {r['transitions']:>12,d} "
                      f"{r['emission_with_a_contact_open']:>9d} {r['outputs_closed_without_reset']:>8d} "

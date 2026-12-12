@@ -9,6 +9,7 @@
 | as drawn, lab spare PC, borrowed circuits | pass | $5,371 / $6,000 / $7,318 | $3,406 | 111.3 (68.5-186.4) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
 | premade cables, lab PC, borrowed circuits | pass | $5,687 / $6,435 / $7,823 | $3,842 | 104.0 (64.1-174.9) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
 | as drawn, staged build, lab PC, borrowed circuits | pass | $5,371 / $6,000 / $7,318 | $3,406 | 111.3 (68.5-186.4) | 2026-12-29 / 2027-01-05 | 2027-01-12 -> 2027-01-15 |
+| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | pass | $5,162 / $5,768 / $7,078 | $3,406 | 111.5 (68.6-186.7) | 2026-12-29 / 2027-01-05 | 2027-01-12 -> 2027-01-15 |
 | as drawn, staged build, fast Dell, new cabinet circuit | pass | $8,653 / $10,482 / $13,750 | $5,888 | 109.3 (66.5-184.4) | 2026-12-29 / 2027-01-05 | 2027-01-21 -> 2027-01-21 |
 | CLICK I/O, lab PC, borrowed circuits | pass | $5,652 / $6,256 / $7,609 | $3,662 | 125.1 (78.0-208.1) | 2027-01-07 / 2027-01-07 | 2027-01-19 -> 2027-01-19 |
 | UL 508A panel shop, lab PC, borrowed circuits | pass | $5,855 / $8,595 / $12,915 | $7,266 | 84.1 (48.0-142.7) | 2027-01-26 / 2027-01-26 | 2027-02-04 -> 2027-02-04 |
@@ -65,6 +66,12 @@ Orders out 2026-12-14; working days skip weekends and 2026-12-24, 2026-12-25, 20
 | as drawn, staged build, lab PC, borrowed circuits | EL-CIRC-BORROW | exp | 2p | laser Dec 21, cabinet Dec 21 | 2026-12-15 | 2026-12-21 / 2026-12-22 | 82.2 | 2026-12-29 / 2027-01-05 | +0 | -7 | -8 | 2027-01-06 -> 2027-01-12 -> 2027-01-15 |
 | as drawn, staged build, lab PC, borrowed circuits | EL-CIRC-BORROW | high | 1p | laser Dec 28, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-14 / 2027-02-03 | -7 | -23 | -37 | 2027-01-06 -> 2027-02-10 -> 2027-02-10 |
 | as drawn, staged build, lab PC, borrowed circuits | EL-CIRC-BORROW | high | 2p | laser Dec 28, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-07 / 2027-01-15 | -7 | -16 | -18 | 2027-01-06 -> 2027-01-25 -> 2027-01-25 |
+| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | EL-CIRC-BORROW | low | 1p | laser Dec 18, cabinet Dec 18 | 2026-12-14 | 2026-12-18 / 2026-12-19 | 49.8 | 2026-12-29 / 2027-01-06 | +3 | -7 | -9 | 2027-01-06 -> 2027-01-13 -> 2027-01-20 |
+| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | EL-CIRC-BORROW | low | 2p | laser Dec 18, cabinet Dec 18 | 2026-12-14 | 2026-12-18 / 2026-12-19 | 49.8 | 2026-12-23 / 2026-12-29 | +3 | -1 | -1 | 2027-01-06 -> 2027-01-07 -> 2027-01-13 |
+| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | EL-CIRC-BORROW | exp | 1p | laser Dec 21, cabinet Dec 21 | 2026-12-15 | 2026-12-21 / 2026-12-22 | 82.2 | 2027-01-05 / 2027-01-14 | +0 | -14 | -17 | 2027-01-06 -> 2027-01-22 -> 2027-01-27 |
+| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | EL-CIRC-BORROW | exp | 2p | laser Dec 21, cabinet Dec 21 | 2026-12-15 | 2026-12-21 / 2026-12-22 | 82.2 | 2026-12-29 / 2027-01-05 | +0 | -7 | -8 | 2027-01-06 -> 2027-01-12 -> 2027-01-15 |
+| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | EL-CIRC-BORROW | high | 1p | laser Dec 28, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-14 / 2027-02-03 | -7 | -23 | -37 | 2027-01-06 -> 2027-02-10 -> 2027-02-10 |
+| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | EL-CIRC-BORROW | high | 2p | laser Dec 28, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-07 / 2027-01-15 | -7 | -16 | -18 | 2027-01-06 -> 2027-01-25 -> 2027-01-25 |
 | as drawn, staged build, fast Dell, new cabinet circuit | EL-CIRC-A-PC | low | 1p | laser Dec 18, cabinet Dec 28 | 2026-12-19 | 2026-12-18 / 2026-12-19 | 49.8 | 2026-12-29 / 2027-01-06 | +2 | -7 | -9 | 2027-01-06 -> 2027-01-13 -> 2027-01-20 |
 | as drawn, staged build, fast Dell, new cabinet circuit | EL-CIRC-A-PC | low | 2p | laser Dec 18, cabinet Dec 28 | 2026-12-19 | 2026-12-18 / 2026-12-19 | 49.8 | 2026-12-23 / 2026-12-29 | +2 | -6 | -1 | 2027-01-06 -> 2027-01-08 -> 2027-01-13 |
 | as drawn, staged build, fast Dell, new cabinet circuit | EL-CIRC-A-PC | exp | 1p | laser Dec 21, cabinet Jan 11 | 2026-12-19 | 2026-12-21 / 2026-12-22 | 82.2 | 2027-01-05 / 2027-01-14 | +0 | -20 | -17 | 2027-01-06 -> 2027-01-22 -> 2027-01-27 |
@@ -90,7 +97,7 @@ Orders out 2026-12-14; working days skip weekends and 2026-12-24, 2026-12-25, 20
 | as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | EL-CIRC-C | high | 1p | laser Jan 11, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-02-03 / 2027-02-03 | -21 | -43 | -37 | 2027-01-06 -> 2027-02-12 -> 2027-02-12 |
 | as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | EL-CIRC-C | high | 2p | laser Jan 11, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-15 / 2027-01-15 | -21 | -24 | -18 | 2027-01-06 -> 2027-01-27 -> 2027-01-27 |
 
-Each bundle as one design through the safety gate (1.7, origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at dac2b25f): its rows' changes merged onto gate.baseline(), checked over every area.
+Each bundle as one design through the safety gate (1.7, origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at bd385b15): its rows' changes merged onto gate.baseline(), checked over every area.
 
 | Bundle | Gate | Failed rules | Rows merged |
 |---|---|---|---|
@@ -99,6 +106,7 @@ Each bundle as one design through the safety gate (1.7, origin/claude/pareto-saf
 | as drawn, lab spare PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
 | premade cables, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-PREMADE, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
 | as drawn, staged build, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-DIY, CTL-SAFE-LG5925, CTL-ILK-INCH, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
 | as drawn, staged build, fast Dell, new cabinet circuit | pass | - | EL-CIRC-A-PC, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
 | CLICK I/O, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
 | UL 508A panel shop, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-SHOP, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |

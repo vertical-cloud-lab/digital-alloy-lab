@@ -762,7 +762,7 @@ def build(G, gate_src, pb, reads):
     # the bought chain's check (fast-track/control/ftctl/interlock_bought.py -> out/interlock-bought.json)
     ilk = json.loads((OUT / "interlock-bought.json").read_text())["results"]
     ilk_model = {"CTL-SAFE-G9SE": "G9SE-201", "CTL-SAFE-PNOZS4": "PNOZ s4", "CTL-SAFE-LG5924": "LG5924",
-                 "CTL-SAFE-SC10": "SC10-2roe"}
+                 "CTL-SAFE-LG5925": "LG5925", "CTL-SAFE-SC10": "SC10-2roe"}
 
     def ilk_res(oid, laser):
         return next(r for r in ilk if r["relay"] == ilk_model[oid] and r["laser"] == laser)
@@ -798,6 +798,13 @@ def build(G, gate_src, pb, reads):
             ("CTL-SAFE-LG5924", "dold_lg5924", "safety_relay", "Dold LG5924-02-61-24", "e",
              "Dold LG5924 safety relay in place of the G9SE-201 (station as S1)", (112.00, 200.00, 300.00),
              (5, 10, 28), "safety_lg5924", "Low: an undated price chart ($112); expected and high are estimates."),
+            ("CTL-SAFE-LG5925", "ad_lg5925", "safety_relay", "Dold LG5925-48-61-24", "e",
+             "Dold LG5925 safety relay in place of the G9SE-201, the safety run's cheaper pick (station as S1; its "
+             "switch S2 set to manual start)", (143.00, 143.00, 160.00), (3, 5, 10), "safety_lg5924",
+             "AutomationDirect $143.00, 370 available, can't be backordered (opened). Three NO safety outputs (one per "
+             "laser loop, one spare) and an NC monitoring output for the I/O node, like the G9SE-201's. Dold's "
+             "instructions: S1 sets cross-fault monitoring, S2 manual or automatic start; PL e / Cat. 4 with manual "
+             "start. Wiring hours as the LG5924 (hours.py safety_lg5924)."),
             ("CTL-SAFE-SC10", "banner_dk", "safety_controller", "Banner SC10-2roe", "e",
              "Banner SC10-2roe configurable safety relay (10 inputs): the lid, beam tube, key, E-stop and the two "
              "temperature-switch channels on one module (station as S1)", (594.00, 628.00, 700.00), (3, 5, 10),
@@ -847,6 +854,28 @@ def build(G, gate_src, pb, reads):
                                                                                         "and align)"),
         status="quote", source_url=rd["url"], read_utc=rd["read_utc"],
         notes=f"D4NS-2CF {rd['stock_or_lead']}; D4DS-K1 {rk['stock_or_lead']}; 67L075 {rt['stock_or_lead']}.")
+    ri, rkey = reads["ad_inch3"], reads["ad_140180"]
+    inch = 2 * (float(ri["price_usd"]) + float(rkey["price_usd"])) + 4 * float(rt["price_usd"])
+    devs = [{"part": "IDEM INCH-3-223001", "kind": "tongue_direct_opening", "channels": 2, "on": "lid"},
+            {"part": "IDEM INCH-3-223001", "kind": "tongue_direct_opening", "channels": 2, "on": "beam tube"}]
+    ok, note = gate_eval(G, "CTL-ILK-INCH", {"interlocks": {"devices": devs}})
+    add(option_id="CTL-ILK-INCH", area="controls",
+        description="IDEM INCH-3-223001 tongue switches (2 NC with positive opening, 1 NO) with 140180 keys in place "
+                    "of the D4NS-2CF, the safety run's cheaper pick (lid, beam tube) + 4 x 67L075 NC bimetal switches",
+        vendor="AutomationDirect", part_numbers="2 x INCH-3-223001 + 2 x 140180 + 4 x 67L075", qty=1,
+        cost_low_usd=round(inch, 2), cost_exp_usd=round(inch + 10, 2), cost_high_usd=round(inch + 30, 2),
+        lead_days_low=3, lead_days_exp=5, lead_days_high=10, byu_hours=3, safety_pass=ok,
+        safety_notes=note + "; the bought-chain check models each door as two NC contacts, one per channel, which "
+                            "the INCH-3 has, so its result is unchanged",
+        function_metrics=metrics(circuits_needed=0, peak_current="-", integration_hours="3 h (2-5, estimate: mount "
+                                                                                        "and align, as the D4NS)",
+                                 contacts="2 NC force-guided, positive opening at 6 mm / 12 N, + 1 NO (IDEM spec "
+                                          "sheet)"),
+        status="quote", source_url=ri["url"], read_utc=ri["read_utc"],
+        notes=f"INCH-3-223001 {ri['stock_or_lead']} and 140180 {rkey['stock_or_lead']} at AutomationDirect (opened); "
+              f"67L075 as CTL-ILK-D4NS. The two NC contacts take the D4NS-2CF's place one for one in the two-channel "
+              "wiring, so only part numbers and terminal labels on FT-1's drawings change. Plastic body with a 316 "
+              "stainless head; IP67; 2.5 A at 24 VDC.")
     ok, note = gate_eval(G, "CTL-ILK-REED", {"interlocks": {"devices": [
         {"part": "generic reed switch", "kind": "plain_reed", "channels": 1, "on": "lid"},
         {"part": "generic reed switch", "kind": "plain_reed", "channels": 1, "on": "beam tube"}]}})
@@ -1098,7 +1127,9 @@ def build(G, gate_src, pb, reads):
     # ---------------- parts the safety run's options.csv also prices: count them once ----------------
     station = "SAF-INTERLOCK-STATION (the station and stack light in this row's cost)"
     overlap = {"CTL-SAFE-G9SE": f"SAF-RELAY-G9SE + {station}", "CTL-SAFE-PNOZS4": station,
-               "CTL-SAFE-LG5924": f"SAF-RELAY-DOLD (LG5925, a sibling) + {station}",
+               "CTL-SAFE-LG5924": f"{station}; its relay is an alternative to SAF-RELAY-DOLD (see CTL-SAFE-LG5925)",
+               "CTL-SAFE-LG5925": f"SAF-RELAY-DOLD + {station}",
+               "CTL-ILK-INCH": "SAF-SW-INCH (the 67L075 bimetal switches are only here)",
                "CTL-SAFE-SC10": f"SAF-CTRL-SC10 + {station}", "CTL-SAFE-XS26": station,
                "CTL-ILK-D4NS": "SAF-SW-D4NS (the 67L075 bimetal switches are only here)",
                "CTL-O2-ROOM-OX6": "SAF-O2-ROOM", "CTL-O2-TRACE-AO3000-USED": "SAF-O2-TRACE (the same eBay unit)",

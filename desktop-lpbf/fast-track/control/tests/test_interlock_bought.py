@@ -4,7 +4,7 @@ import pytest
 from ftctl import interlock_bought as ib
 
 
-@pytest.mark.parametrize("relay", ["G9SE-201", "PNOZ s4", "LG5924", "SC10-2roe"])
+@pytest.mark.parametrize("relay", ["G9SE-201", "PNOZ s4", "LG5924", "LG5925", "SC10-2roe"])
 def test_each_relay_with_two_laser_loops(relay):
     r = ib.reachability(relay, "2 loops")
     assert r["transitions"] == 1_048_576

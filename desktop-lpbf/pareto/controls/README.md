@@ -2,10 +2,10 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 87 rows. The 56 that change something the safety run's gate (`gate.py` 1.7) models were checked with it
-(52 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
+There are 89 rows. The 58 that change something the safety run's gate (`gate.py` 1.7) models were checked with it
+(54 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
 and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 118 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 121 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -103,8 +103,8 @@ gives is labeled an estimate.
    | Scan card | used RTC4 PCIe (eBay, parts.csv L5b) | $433.80 | 7 | other used RTC4s ($615-765); RTC5 + converter ($2,521, estimate); open XY2-100 board ($152, +139 h); JCZ board ($200, +37 h) |
    | PC | a lab spare with a free PCIe slot | $0 (estimate) | 1 | retail tower ($980, estimate); Dell QCT1250 ($2,482, ships Dec 17); the base config ($1,010) ships Jan 12 |
    | I/O | Pi 5 node with MCC HATs, as drawn | $1,000 | 7 | CLICK PLC ($1,256); LabJack T7 ($743); USB-2408 ($829); Opta ($551, estimate); Revolution Pi ($1,750, estimate); groov RIO ($2,490) |
-   | Safety relay and station | Omron G9SE-201 (Digi-Key 218 in stock at $275.29) + the IDEC station | $1,000 | 5 | PNOZ s4, LG5924, SC10-2roe, XS26 |
-   | Interlock switches | 2 × D4NS-2CF + keys, 4 × 67L075 | $264.12 | 5 | plain reed switches fail LAS-06 |
+   | Safety relay and station | Omron G9SE-201 (Digi-Key 218 in stock at $275.29) + the IDEC station | $1,000 | 5 | Dold LG5925 ($867.71 with the station; the safety run's cheaper pick), PNOZ s4, LG5924, SC10-2roe, XS26 |
+   | Interlock switches | 2 × D4NS-2CF + keys, 4 × 67L075 | $264.12 | 5 | IDEM INCH-3-223001 + keys ($164.44; the safety run's cheaper pick, same wiring); plain reed switches fail LAS-06 |
    | Chamber O₂ (ppm) | used Alpha Omega Series 3000 (eBay) | $807.65 | 8 | used Delta F ($596); new AO 3000 ($6,219); PureAire ($5,260). A 0-25 % sensor alone fails GAS-06 |
    | Room O₂ | Macurco OX-6, its relay closing the argon supply | $521.90 | 7 | a transmitter with no relay (KGD-6) fails GAS-02 |
    | Box pressure | Dwyer 616KD (4-20 mA) | $233.92 | 6 | Setra 264; Sensirion SDP810 on the Pi ($47) |
@@ -126,14 +126,15 @@ gives is labeled an estimate.
    Nobody sells a catalog UL 508A panel for a machine like this; panel shops quote per job. A standard PLC can't be
    the interlock logic ([`CTL-SAFE-PLC`](options.csv) fails LAS-07). eBay blocked every read today, even through the
    lab Pi, so the used RTC4's and O₂ analyzer's listings are from Dec 10-11 and unverified today. The safety run's
-   `options.csv` prices some of the same parts (the G9SE and the SC10, the station, the Dold relay, the D4NS, the
-   OX-6, the trace analyzers and a new circuit); 14 rows here say which, so they are counted once.
+   `options.csv` prices some of the same parts (the G9SE and the SC10, the station, the Dold relay, the D4NS and
+   INCH switches, the OX-6, the trace analyzers and a new circuit); 16 rows here say which, so they are counted once.
 6. **The bought interlock chain passes** ([`interlock-bought.txt`](out/interlock-bought.txt), from
    [`ftctl/interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py)). For each of the G9SE-201,
-   PNOZ s4, LG5924 and SC10-2roe, with the YLR's two interlock loops, all **1,048,576** transitions keep emission off
-   whenever a contact is open, and all 16 single faults are safe and detected. The G9SE's mismatch latch is from its
-   instruction sheet. The other three are assumed to latch the same way, so check that in the manual of whichever
-   one is bought. A laser with one interlock loop (JPT, Raycus) needs a contactor K5 with feedback on the relay's
+   PNOZ s4, LG5924, LG5925 and SC10-2roe, with the YLR's two interlock loops, all **1,048,576** transitions keep
+   emission off whenever a contact is open, and all 16 single faults are safe and detected. The mismatch latch is from
+   the maker's instructions for the G9SE and the LG5925: after one channel opens, the relay stays off until the other
+   opens too. The other three are assumed to latch the same way, so check that in the manual of whichever one is
+   bought. A laser with one interlock loop (JPT, Raycus) needs a contactor K5 with feedback on the relay's
    second output. With K5, every single fault is still safe, but a welded first output goes undetected, so it needs a
    proof test. Without K5 it fails. A relay without cross-monitoring (the check's counter-example) is still safe
    on any single fault with a two-loop laser, but no stuck contact is detected, so a second fault can defeat it;
@@ -151,7 +152,7 @@ gives is labeled an estimate.
      It now checks against the lower of the rating and the top of the measured calibration. So once a used unit
      is measured at, say, 285 W at 100 %, a 297 W program is refused instead of quietly running at 285 W.
      **Measure the output at 100 % on arrival** and put it in `config.Laser.calibration`.
-   - **116 ftctl tests pass**, 18 of them new.
+   - **117 ftctl tests pass**, 19 of them new.
 
    What each other option needs ([`CTL-SW-*`](options.csv),
    [`ftctl/lasers.py`](../../fast-track/control/ftctl/lasers.py); all hours are estimates):
@@ -299,6 +300,13 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **The safety run's fixes** that the optimizer adds to every design change little here. The OX-6's horn/strobe
   (SAF-O2-STROBE) is a few watts at 24 V on the OX-6's relay. The beam-catch strip's extra switch (SAF-BEAMCATCH) is
   one more contact in the series chain, which the interlock check already covers. Wiring both is about 1 h (estimate).
+- **The safety run's cheaper relay and switches.** Its cheapest set swaps the G9SE-201 for a Dold LG5925 and the
+  D4NS-2CF for IDEM INCH-3-223001 switches, and asks this run to agree. It does:
+  [`CTL-SAFE-LG5925`](options.csv) passes the interlock check, with its latch taken from Dold's instructions. The
+  INCH-3's two positive-opening NC contacts take the D4NS's place one for one
+  ([`CTL-ILK-INCH`](options.csv)). The wiring drawings change only in part numbers and terminal labels. Set the
+  LG5925's switch S2 to manual start. With both, the staged bundle costs $5,768 instead of $6,000, with the same dates
+  and +0.2 h ([`controls-schedule.md`](out/controls-schedule.md)).
 - **Same parts as the safety run's rows:** count them once. The `same_parts_as_safety_run` field in
   `function_metrics` names the matching row.
 
@@ -312,10 +320,10 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   power factor 0.95, because IPG publishes no input current.
 - **Safety gate.** Each row that changes something the gate models is merged onto `gate.baseline()` with
   `gate.with_changes()` and checked with `gate.check()`. The gate is the safety run's
-  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.7 at `dac2b25f`), and
+  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.7, unchanged since `dac2b25f`), and
   [`out/gate-results.json`](out/gate-results.json) keeps every call. Gates 1.0, 1.4, 1.5 and 1.7 give the same passes and
   failures for these rows. `schedule.py` also merges each bundle's rows into one design and checks that, over every
-  area. All nine bundles pass ([`controls-schedule.md`](out/controls-schedule.md)).
+  area. All ten bundles pass ([`controls-schedule.md`](out/controls-schedule.md)).
 - **Reads** ([`reads.csv`](reads.csv)): opened pages (WebFetch), the lab Pi rig (headed Chrome through a lab Pi) for
   sites that block the runner, and a price agent. The `how` column says which. Sites that blocked or needed an
   account were stopped at once, without retrying: eBay (403, even through the rig), Digi-Key (a bot check through
@@ -370,16 +378,17 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 | File | What |
 |---|---|
-| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 87 rows; `out/gate-results.json` has each gate call |
+| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 89 rows; `out/gate-results.json` has each gate call |
 | [`power_budget.py`](power_budget.py) → [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
 | [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |
 | [`schedule.py`](schedule.py) → [`out/controls-schedule.md`](out/controls-schedule.md), `.json` | controls and circuits against `flat/`'s dates |
-| [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (`python -m ftctl interlock --bought`) |
+| [`interlock_run.py`](interlock_run.py) → [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (also `python -m ftctl interlock --bought`) |
 | [`out/lasers.txt`](out/lasers.txt) | the laser presets and what each needs (`python -m ftctl lasers`) |
 | [`edison/`](edison/) | the Edison rubber-duck query and its answer |
 | `../../fast-track/control/ftctl/hw/ylr_ac.py`, `ftctl/lasers.py`, `ftctl/interlock_bought.py`, `tests/test_ylr_ac.py`, `tests/test_interlock_bought.py` | the software, additive to `ftctl` |
 
-Rebuild: `python3 power_budget.py && python3 options.py && python3 schedule.py && python3 options.py`. The second
+Rebuild: `python3 interlock_run.py && python3 power_budget.py && python3 options.py && python3 schedule.py &&
+python3 options.py`. The second
 `options.py` copies the schedule check into the rows. `options.py` reads the gate from `../safety/gate.py`, or else from the safety run's
 branch.

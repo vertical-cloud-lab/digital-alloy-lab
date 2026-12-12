@@ -45,7 +45,7 @@ H_PER_DAY = 6.0                         # productive hours a person a day (estim
 # rest (stages, recoater, vibrator, the remaining I/O, scan and laser wiring) is needed by "FT-1 re-commission".
 IO_FT0 = 0.3
 # Parts that connect by cable once the panel is built, so they don't hold the start of the wiring
-LATE = ("CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B", "CTL-ILK-D4NS")
+LATE = ("CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B", "CTL-ILK-D4NS", "CTL-ILK-INCH")
 HOOKUP_WD = 0.5
 # hours the schedule already carries as tasks of its own (they are not added again): "S2 interlocks wired and proven"
 # (1-2 days, two people) covers the safety subsystem; "FT-1 re-commission" (1-2 days) covers the supervisor bring-up.
@@ -132,6 +132,10 @@ BUNDLES = {
                                                                      "CTL-ILK-D4NS", "EL-PSU-RIGHT",
                                                                      "CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B"],
                                                               h=dict(), staged=True),
+    "staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits": dict(
+        circuits="EL-CIRC-BORROW", pc="CTL-PC-LAB",
+        parts=["CTL-PANEL-DIY", "CTL-IO-PINODE", "CTL-SAFE-LG5925", "CTL-ILK-INCH", "EL-PSU-RIGHT",
+               "CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B"], h=dict(safety="safety_lg5924"), staged=True),
     "as drawn, staged build, fast Dell, new cabinet circuit": dict(circuits="EL-CIRC-A-PC", pc="CTL-PC-QCT1250-FAST",
                                                                    parts=["CTL-PANEL-DIY", "CTL-IO-PINODE",
                                                                           "CTL-SAFE-G9SE", "CTL-ILK-D4NS",

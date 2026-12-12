@@ -1,5 +1,5 @@
 {
- "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at dac2b25f",
+ "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at bd385b15",
  "gate_version": "1.7",
  "results": [
   {
@@ -1825,6 +1825,47 @@
    }
   },
   {
+   "option_id": "CTL-SAFE-LG5925",
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "Dold LG5925-48-61-24",
+      "kind": "safety_relay",
+      "pl": "e",
+      "manual_reset": true,
+      "response_ms": 20
+     }
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
    "option_id": "CTL-SAFE-SC10",
    "changes": {
     "interlocks": {
@@ -1976,6 +2017,54 @@
       },
       {
        "part": "Omron D4NS-2CF",
+       "kind": "tongue_direct_opening",
+       "channels": 2,
+       "on": "beam tube"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-ILK-INCH",
+   "changes": {
+    "interlocks": {
+     "devices": [
+      {
+       "part": "IDEM INCH-3-223001",
+       "kind": "tongue_direct_opening",
+       "channels": 2,
+       "on": "lid"
+      },
+      {
+       "part": "IDEM INCH-3-223001",
        "kind": "tongue_direct_opening",
        "channels": 2,
        "on": "beam tube"
