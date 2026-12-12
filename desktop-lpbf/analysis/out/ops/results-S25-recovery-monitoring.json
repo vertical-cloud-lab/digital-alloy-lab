@@ -1,0 +1,359 @@
+{
+ "module": "S25",
+ "cad": "desktop-lpbf/cad",
+ "ops": [
+  {
+   "id": "U4",
+   "kind": "use",
+   "name": "Finish a build: brush the floor into the bin, cool down, raise the plate, take it out, swap the overflow bin, return powder",
+   "where": "tray at the access opening",
+   "interval": "each build",
+   "air": true,
+   "minutes": 90.0,
+   "steps": [
+    {
+     "id": "U4.1",
+     "op": "U4",
+     "step": "Cool the plate to < 50 C (door interlock, module_params.T_DOOR_OPEN): ~50 min for \u00d850 (preheat-and-plates.md)",
+     "do": "note",
+     "minutes": 50,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "U4.2",
+     "op": "U4",
+     "step": "Brush pass, when the alloy changes (powder-recovery.md): with the brush cartridge in the arm in place of the blade (M2b), the bed still flush and the gas loop on, six strokes sweep the floor from x -115 to the slot into the bin",
+     "do": "note",
+     "minutes": 3,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "U4.3",
+     "op": "U4",
+     "step": "Vent to air through the filter; passivation per the cleaning SOP (pain-points P35)",
+     "do": "note",
+     "minutes": 10,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "U4.4",
+     "op": "U4",
+     "step": "Hand through the chamber door to the plate (plate top at z = +8 mm; hand centre 37 mm above it)",
+     "do": "reach",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "detail": "hand + forearm clear from the front"
+    },
+    {
+     "id": "U4.5",
+     "op": "U4",
+     "step": "Plate: turned 60 deg off its bayonet, lifted 20 mm (spigot and lugs over the 8 mm door sill), out through the door",
+     "do": "remove",
+     "minutes": 2,
+     "note": "",
+     "status": "PASS",
+     "clearance": 2.0,
+     "detail": "free along (0, 0, 20) -> (0, -520, 20); tightest gap 2.0 mm to Heater block S25 (6061-T6, bayonet socket)"
+    },
+    {
+     "id": "U4.6",
+     "op": "U4",
+     "step": "Shut the chamber door (its drive, or by hand: 6.6-13.7 N at the handle): fully open it lies over the two cranks",
+     "do": "note",
+     "minutes": 0.5,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "U4.7",
+     "op": "U4",
+     "step": "Fingers on the right shaft's crank grip, in front of the door balance",
+     "do": "reach",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "detail": "hand + forearm clear from the front"
+    },
+    {
+     "id": "U4.8",
+     "op": "U4",
+     "step": "Right crank carried half a turn, in - down - out (0.4 N m: analysis/out/mech/overflow_bin.md): the right-hand lobes drop",
+     "do": "note",
+     "minutes": 0.25,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "U4.9",
+     "op": "U4",
+     "step": "Fingers on the left shaft's crank grip, under the floor's front edge (the right crank pointing out)",
+     "do": "reach",
+     "minutes": 0,
+     "note": "",
+     "status": "PASS",
+     "detail": "hand + forearm clear from the front"
+    },
+    {
+     "id": "U4.10",
+     "op": "U4",
+     "step": "Left crank carried half a turn, in - down - out (0.4 N m): the left-hand lobes drop and the bin settles 3 mm off its O-ring onto the lobes' low sides",
+     "do": "note",
+     "minutes": 0.25,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "U4.11",
+     "op": "U4",
+     "step": "Hand on the bin's grip block, under the floor's front edge",
+     "do": "reach",
+     "minutes": 0,
+     "note": "",
+     "status": "PASS",
+     "detail": "hand + forearm clear from the front"
+    },
+    {
+     "id": "U4.12",
+     "op": "U4",
+     "step": "Overflow bin: 3 mm down off its O-ring with both shafts turned, straight out to the front over the two shafts",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.3,
+     "detail": "free along (0, 0, -3) -> (0, -520, -3); tightest gap 0.3 mm to Chamber floor plate (6061-T6, 20 mm, bolted under "
+    },
+    {
+     "id": "U4.13",
+     "op": "U4",
+     "step": "A clean bin for the next alloy in the same way back until its rails stop on the shafts' E-clips; the left crank turned back first, then the right",
+     "do": "note",
+     "minutes": 1,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "U4.14",
+     "op": "U4",
+     "step": "Sieve (63 um) and return powder in the glovebox; log mass",
+     "do": "note",
+     "minutes": 20,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "kind": "maintenance",
+   "name": "Liners out, chamber cleaned (alloy change)",
+   "where": "tray at the access opening",
+   "interval": "each alloy change (~1 h on an Aconity MINI, pain-points)",
+   "air": true,
+   "minutes": 74,
+   "steps": [
+    {
+     "id": "M3.1",
+     "op": "M3",
+     "step": "Passivate condensate (slow air bleed, liner thermocouple watched) before vacuuming (pain-points P35)",
+     "do": "note",
+     "minutes": 30,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "M3.2",
+     "op": "M3",
+     "step": "Right side liner with its pull tab: 4 mm in off the wall, 21 mm forward (the ball screw leaves its slot), in to x 105, down 6 mm, out through the door",
+     "do": "remove",
+     "minutes": 2,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (-4, 0, 0) -> (-4, -21, 0) -> (-35, -21, 0) -> (-35, -21, -6) -> (-35, -541, -6); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.3",
+     "op": "M3",
+     "step": "Back liner, upper right: 3 mm off the wall, forward over the ball screw, left 25 mm, out through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (-25, -40, 0) -> (-25, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.4",
+     "op": "M3",
+     "step": "Back liner, lower right: forward under the ball screw, left 25 mm, out through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (-25, -40, 0) -> (-25, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.5",
+     "op": "M3",
+     "step": "Recoater to the right end of its stroke (x +100), so the carriage block is clear of the left pieces",
+     "do": "note",
+     "minutes": 1,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "M3.6",
+     "op": "M3",
+     "step": "Fingers on the LW purge lever's knob, in front of the chamber's left side",
+     "do": "reach",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "detail": "hand + forearm clear from the front"
+    },
+    {
+     "id": "M3.7",
+     "op": "M3",
+     "step": "Withdraw the LW purge tube: the lever's knob pushed 29 mm to the right, so the lever turns 18 deg on its pin and its fork draws the tube 10 mm to the left (-x); the tube slides in the fitting's O-ring seal, its valve with it, its sleeve out along the stop bracket's slot; the tube's end is then 4.9 mm inside the wall, clear of the left liner's hole (the tube stays in the scene there for the left liner's check). The lever is not an obstacle here, since its fork moves with the sleeve; its own swing is checked by a sweep (decisions.md item 16)",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.06,
+     "detail": "free along (-10, 0, 0); tightest gap 0.06 mm to LW purge stop bracket (316, made: a split collar c"
+    },
+    {
+     "id": "M3.8",
+     "op": "M3",
+     "step": "Left side liner with its pull tab (mirror of the right)",
+     "do": "remove",
+     "minutes": 2,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (4, 0, 0) -> (4, -21, 0) -> (35, -21, 0) -> (35, -21, -6) -> (35, -541, -6); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.9",
+     "op": "M3",
+     "step": "Back liner, upper left: forward over the ball screw to y 54 (behind the dose chute), right 50 mm, out through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.38,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (50, -40, 0) -> (50, -560, 0); tightest gap 0.38 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.10",
+     "op": "M3",
+     "step": "Back liner, lower left: forward under the ball screw, right 26 mm, out under the dose chute and through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.4,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (26, -40, 0) -> (26, -560, 0); tightest gap 0.4 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.11",
+     "op": "M3",
+     "step": "HEPA-vacuum what the brush pass does not reach (powder-recovery.md: the band along the front wall, the strips beside the side walls, the pocket behind the parked recoater, the port's rim), swab the coves, wipe the window side of the cover slide",
+     "do": "note",
+     "minutes": 30,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "M3.12",
+     "op": "M3",
+     "step": "Liners back in (A2's ways in: these ways out, reversed); then the LW purge lever's knob pulled back to the left until the tube's sleeve stops in the slot's closed end. The way in is M3.7's path reversed, which M3.7 checked with the left liner in place",
+     "do": "note",
+     "minutes": 3,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "M8",
+   "kind": "maintenance",
+   "name": "Recoater shaft feedthrough (Ferrotec magnetic-fluid unit) and servo",
+   "where": "tray at the access opening",
+   "interval": "on leak-up rise or feedthrough wear",
+   "air": true,
+   "minutes": 81,
+   "steps": [
+    {
+     "id": "M8.1",
+     "op": "M8",
+     "step": "Hand to the recoater servo, left of the chamber",
+     "do": "reach",
+     "minutes": 1,
+     "note": "",
+     "status": "FAIL",
+     "detail": "blocked: from the front: hand: Side high-speed camera, hand: Side camera wedge; from above: hand: Side high-speed camera, hand: Hood duct"
+    },
+    {
+     "id": "M8.2",
+     "op": "M8",
+     "step": "Servo off its standoff",
+     "do": "remove",
+     "minutes": 5,
+     "note": "",
+     "status": "FAIL",
+     "detail": "(-25, 0, 0) -> (-25, -520, 0) blocked by Side camera hood (1 mm aluminium: sides, back and floor roun after 41.0 mm; also tried (-25, 0, 0) -> (-25, 0, 520): Hood duct: plenum behind the inlet trap' at 83.0 mm; (-25, 0, 0) -> (495, 0, 0): Recoater motor standoff at 51.0 mm; (-25, 0, 0) -> (-545, 0, 0): Laser guard panels (1.5 mm aluminium) at 79.0 mm"
+    },
+    {
+     "id": "M8.3",
+     "op": "M8",
+     "step": "Motor standoff and bracket",
+     "do": "remove",
+     "minutes": 5,
+     "note": "",
+     "status": "FAIL",
+     "detail": "(-10, 0, 0) -> (-10, -520, 0) blocked by Side camera hood (1 mm aluminium: sides, back and floor roun after 26.0 mm; also tried (-10, 0, 0) -> (-10, 0, 520): Hood duct: plenum behind the inlet trap' at 68.0 mm; (-10, 0, 0) -> (510, 0, 0): Process chamber body (6061-T6 through-fr at 98.0 mm; (-10, 0, 0) -> (-530, 0, 0): Guard frame (20 mm T-slot) at 54.0 mm"
+    },
+    {
+     "id": "M8.4",
+     "op": "M8",
+     "step": "Feedthrough unit and coupling off the left wall",
+     "do": "remove",
+     "minutes": 10,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.3,
+     "detail": "free along (-45, 0, 0) -> (-45, 0, -106) -> (-45, -560, -106); tightest gap 0.3 mm to Recoater ball screw (M12, 10 mm lead) (first try (-45, 0, 0) -> (-45, -520, 0) blocked by Side camera hood (1 mm aluminium: sides,)"
+    },
+    {
+     "id": "M8.5",
+     "op": "M8",
+     "step": "New packing; refit; leak check",
+     "do": "note",
+     "minutes": 60,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

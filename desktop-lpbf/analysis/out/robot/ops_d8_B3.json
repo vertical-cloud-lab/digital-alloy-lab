@@ -1,0 +1,822 @@
+{
+ "results": [
+  {
+   "job": "plate_drawbar",
+   "module": "B3",
+   "variant": {
+    "arm_x": 450.0
+   },
+   "ok": true,
+   "planned_to_end": true,
+   "failed_step": null,
+   "steps": [
+    {
+     "label": "to the door (lips 9.5 mm up, over the 8 mm sill)",
+     "ok": true,
+     "why": "",
+     "frames": 104,
+     "secs": 2.56,
+     "branch": 0,
+     "branches": 8,
+     "planned": true,
+     "waypoints": 5,
+     "tried": [
+      {
+       "lookahead": "line to [   0. -300.   22.]: hits Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it) at s = 0.05"
+      },
+      {
+       "lookahead": "line to [ 0.  0. 12.]: hits MiR250 cabinet (UR control box) at s = 0.06"
+      },
+      {
+       "lookahead": "line to [   0. -300.   22.]: hits Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it) at s = 0.05"
+      }
+     ]
+    },
+    {
+     "label": "in over the sill, the plate between the blades",
+     "ok": true,
+     "why": "",
+     "frames": 87,
+     "secs": 8.65,
+     "length_mm": 259.6,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "down beside the plate to the groove",
+     "ok": true,
+     "why": "",
+     "frames": 10,
+     "secs": 0.32,
+     "length_mm": 9.5,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "close the lips into the rim groove at the plate's two ends",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 109.1
+    },
+    {
+     "label": "lift 20 mm: the pull stud's neck past the four detent balls (~50-60 N)",
+     "ok": true,
+     "why": "",
+     "frames": 20,
+     "secs": 0.67,
+     "length_mm": 20.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "out over the sill and the open door",
+     "ok": true,
+     "why": "",
+     "frames": 100,
+     "secs": 10.0,
+     "length_mm": 300.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "up clear of the machine (to the MiR's plate rack)",
+     "ok": true,
+     "why": "",
+     "frames": 53,
+     "secs": 0.7,
+     "length_mm": 104.4,
+     "turn_deg": 0.0
+    }
+   ],
+   "arm_x": 450.0,
+   "n_frames": 379,
+   "robot_time_s": 23.7,
+   "max_force_N": 60.0,
+   "force_mode_N": 100.0,
+   "payload_kg": 0.152,
+   "tool_kg": 1.47,
+   "audit": {
+    "frames": 379,
+    "frames_in_collision": 0,
+    "frames_movers": 0,
+    "first_bad": [],
+    "bad_frames": [],
+    "min_clearance_mm": 1.3,
+    "min_clearance_pair": [
+     "ur/cap/left_finger_tip",
+     "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)"
+    ],
+    "min_clearance_frame": 201,
+    "peak_torque_pct": 52.1,
+    "peak_torque_joint": "elbow",
+    "tip": {
+     "mass_kg": 300.0,
+     "cog_mm": [
+      -15,
+      31,
+      376
+     ],
+     "cog_margin_mm": 194.0,
+     "force_N": 0.0,
+     "tips_at_N": null,
+     "tips_about": null,
+     "slides_at_N": null,
+     "factor": 1.94
+    },
+    "tip_frame": 189
+   },
+   "plan_s": 19.2,
+   "audit_s": 26.3,
+   "note": "",
+   "variants_tried": [
+    {
+     "variant": {
+      "arm_x": 450.0
+     },
+     "ok": true,
+     "failed_step": null,
+     "bad_frames": 0,
+     "bad_movers": 0,
+     "min_clearance_mm": 1.3
+    }
+   ]
+  },
+  {
+   "job": "module_swap",
+   "module": "B3",
+   "variant": {
+    "arm_x": 300.0,
+    "roll": 0.0
+   },
+   "ok": true,
+   "planned_to_end": true,
+   "failed_step": null,
+   "steps": [
+    {
+     "label": "release air opens both zero-point clamps; the Z arm drops 45 mm off the rod end",
+     "ok": true,
+     "why": "",
+     "frames": 10,
+     "secs": 2.0
+    },
+    {
+     "label": "to the module's grip block, in front of the door",
+     "ok": true,
+     "why": "",
+     "frames": 93,
+     "secs": 2.3,
+     "branch": 0,
+     "branches": 8,
+     "planned": true,
+     "waypoints": 3,
+     "tried": [
+      {
+       "lookahead": "line to [   0. -141.  -87.]: hits Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126) at s = 0.33"
+      },
+      {
+       "lookahead": "line to [   0. -141.  -47.]: hits VLM front skin under the opening at s = 0.17"
+      },
+      {
+       "lookahead": "line to [   0. -141.  -87.]: hits Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126) at s = 0.33"
+      }
+     ]
+    },
+    {
+     "label": "in level round the grip block's web",
+     "ok": true,
+     "why": "",
+     "frames": 41,
+     "secs": 2.73,
+     "length_mm": 81.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "close on the 40 mm web, between the flanges",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 40.3
+    },
+    {
+     "label": "module path (0, 0, 0) -> (0, 0, -40)",
+     "ok": true,
+     "why": "",
+     "frames": 14,
+     "secs": 1.33,
+     "length_mm": 40.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "module path (0, 0, -40) -> (1, 0, -40)",
+     "ok": true,
+     "why": "",
+     "frames": 1,
+     "secs": 0.03,
+     "length_mm": 1.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "module path (1, 0, -40) -> (1, -158, -40)",
+     "ok": true,
+     "why": "",
+     "frames": 53,
+     "secs": 5.27,
+     "length_mm": 158.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "module path (1, -158, -40) -> (1, -158, -23)",
+     "ok": true,
+     "why": "",
+     "frames": 6,
+     "secs": 0.57,
+     "length_mm": 17.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "module path (1, -158, -23) -> (1, -190, -23)",
+     "ok": true,
+     "why": "",
+     "frames": 11,
+     "secs": 1.07,
+     "length_mm": 32.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "module path (1, -190, -23) -> (1, -190, 4)",
+     "ok": true,
+     "why": "",
+     "frames": 9,
+     "secs": 0.9,
+     "length_mm": 27.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "module path (1, -190, 4) -> (1, -330, 4)",
+     "ok": true,
+     "why": "",
+     "frames": 47,
+     "secs": 4.67,
+     "length_mm": 140.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "lift clear of the floor's front edge (1, -330, 4) -> (1, -330, 70)",
+     "ok": true,
+     "why": "",
+     "frames": 22,
+     "secs": 2.2,
+     "length_mm": 66.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "out over the guard sill (1, -330, 70) -> (1, -330, 70)",
+     "ok": true,
+     "why": "",
+     "frames": 1,
+     "secs": 0.0,
+     "length_mm": 0.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "up and out (to the MiR's module rack)",
+     "ok": true,
+     "why": "",
+     "frames": 43,
+     "secs": 0.57,
+     "length_mm": 84.9,
+     "turn_deg": 0.0
+    }
+   ],
+   "arm_x": 300.0,
+   "n_frames": 356,
+   "robot_time_s": 24.4,
+   "max_force_N": 158.0,
+   "force_mode_N": 100.0,
+   "payload_kg": 5.2,
+   "tool_kg": 1.23,
+   "audit": {
+    "frames": 356,
+    "frames_in_collision": 0,
+    "frames_movers": 0,
+    "first_bad": [],
+    "bad_frames": [],
+    "min_clearance_mm": 0.7,
+    "min_clearance_pair": [
+     "held: build module",
+     "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)"
+    ],
+    "min_clearance_frame": 165,
+    "peak_torque_pct": 45.5,
+    "peak_torque_joint": "wrist 1",
+    "tip": {
+     "mass_kg": 305.0,
+     "cog_mm": [
+      -15,
+      44,
+      383
+     ],
+     "cog_margin_mm": 181.0,
+     "force_N": 0.0,
+     "tips_at_N": null,
+     "tips_about": null,
+     "slides_at_N": null,
+     "factor": 1.81
+    },
+    "tip_frame": 165
+   },
+   "plan_s": 10.8,
+   "audit_s": 21.8,
+   "note": "",
+   "variants_tried": [
+    {
+     "variant": {
+      "arm_x": 300.0,
+      "roll": 0.0
+     },
+     "ok": true,
+     "failed_step": null,
+     "bad_frames": 0,
+     "bad_movers": 0,
+     "min_clearance_mm": 0.7
+    }
+   ]
+  },
+  {
+   "job": "overflow_bin",
+   "module": "B3",
+   "variant": {
+    "arm_x": -200.0,
+    "roll": 0.0
+   },
+   "ok": true,
+   "planned_to_end": true,
+   "failed_step": null,
+   "steps": [
+    {
+     "label": "to the right shaft's crank, in front of the door balance",
+     "ok": true,
+     "why": "",
+     "frames": 73,
+     "secs": 1.82,
+     "branch": 0,
+     "branches": 8,
+     "planned": true,
+     "waypoints": 3,
+     "tried": [
+      {
+       "lookahead": "line to [ 107. -172.  -52.]: hits VLM front skin under the opening at s = 0.25"
+      },
+      {
+       "lookahead": "line to [ 107. -172.  -52.]: hits VLM front skin under the opening at s = 0.25"
+      },
+      {
+       "lookahead": "line to [ 107. -172.  -52.]: hits VLM front skin under the opening at s = 0.25"
+      }
+     ]
+    },
+    {
+     "label": "round the right crank's grip",
+     "ok": true,
+     "why": "",
+     "frames": 24,
+     "secs": 1.55,
+     "length_mm": 46.4,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "close on the grip",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 8.2
+    },
+    {
+     "label": "carry the right crank half a turn, in - down - out (70 N at the grip, the highest case in overflow_bin.md)",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "right crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "let go",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 18.0
+    },
+    {
+     "label": "back off",
+     "ok": true,
+     "why": "",
+     "frames": 31,
+     "secs": 0.4,
+     "length_mm": 60.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "to the left shaft's crank, under the floor's front edge, the right crank pointing out",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.12,
+     "branch": 0,
+     "branches": 8,
+     "planned": false,
+     "waypoints": 2,
+     "tried": [
+      {
+       "lookahead": "line to [  96. -133.  -52.]: hits VLM front skin under the opening at s = 0.20"
+      },
+      {
+       "lookahead": "line to [  96. -133.  -52.]: hits VLM front skin under the opening at s = 0.20"
+      },
+      {
+       "lookahead": "line to [  96. -133.  -52.]: hits VLM tray 2450 x 864 mm (context) at s = 0.20"
+      }
+     ]
+    },
+    {
+     "label": "round the left crank's grip",
+     "ok": true,
+     "why": "",
+     "frames": 30,
+     "secs": 2.0,
+     "length_mm": 60.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "close on the grip",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 8.2
+    },
+    {
+     "label": "carry the left crank half a turn, in - down - out (70 N at the grip, the highest case in overflow_bin.md)",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "left crank: half a turn",
+     "ok": true,
+     "why": "",
+     "frames": 4,
+     "secs": 0.13,
+     "length_mm": 3.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "let go",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 18.0
+    },
+    {
+     "label": "back off",
+     "ok": true,
+     "why": "",
+     "frames": 31,
+     "secs": 0.4,
+     "length_mm": 60.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "the bin settles 3 mm off its O-ring onto the lobes' low sides",
+     "ok": true,
+     "why": "",
+     "frames": 3,
+     "secs": 1.0
+    },
+    {
+     "label": "to the bin's grip block, under the chamber's front edge",
+     "ok": true,
+     "why": "",
+     "frames": 61,
+     "secs": 1.5,
+     "branch": 0,
+     "branches": 8,
+     "planned": false,
+     "waypoints": 2,
+     "tried": [
+      {
+       "lookahead": "line to [ 88. -89. -91.]: hits VLM front skin under the opening at s = 0.12"
+      },
+      {
+       "lookahead": "line to [ 88. -89. -91.]: hits VLM front skin under the opening at s = 0.12"
+      },
+      {
+       "lookahead": "line to [ 88. -89. -91.]: hits VLM front skin under the opening at s = 0.12"
+      }
+     ]
+    },
+    {
+     "label": "in level round the block's web, under the two cranks",
+     "ok": true,
+     "why": "",
+     "frames": 56,
+     "secs": 3.69,
+     "length_mm": 110.7,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "close on the 24 mm web, between the flanges",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 24.3
+    },
+    {
+     "label": "straight out 234 mm over the two shafts, under the floor's front edge and the hinge knuckles",
+     "ok": true,
+     "why": "",
+     "frames": 78,
+     "secs": 7.8,
+     "length_mm": 234.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "lift 60 mm, the bin in front of the hinge knuckles",
+     "ok": true,
+     "why": "",
+     "frames": 20,
+     "secs": 2.0,
+     "length_mm": 60.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "out 147 mm over the guard sill",
+     "ok": true,
+     "why": "",
+     "frames": 49,
+     "secs": 4.9,
+     "length_mm": 147.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "up and out (to the MiR's bin rack)",
+     "ok": true,
+     "why": "",
+     "frames": 43,
+     "secs": 0.57,
+     "length_mm": 84.9,
+     "turn_deg": 0.0
+    }
+   ],
+   "arm_x": -200.0,
+   "n_frames": 625,
+   "robot_time_s": 34.9,
+   "max_force_N": 70.0,
+   "force_mode_N": 100.0,
+   "payload_kg": 0.576,
+   "tool_kg": 1.23,
+   "audit": {
+    "frames": 625,
+    "frames_in_collision": 0,
+    "frames_movers": 0,
+    "first_bad": [],
+    "bad_frames": [],
+    "min_clearance_mm": 1.0,
+    "min_clearance_pair": [
+     "held: overflow bin + grip fin",
+     "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)"
+    ],
+    "min_clearance_frame": 438,
+    "peak_torque_pct": 57.8,
+    "peak_torque_joint": "elbow",
+    "tip": {
+     "mass_kg": 299.8,
+     "cog_mm": [
+      8,
+      27,
+      375
+     ],
+     "cog_margin_mm": 198.0,
+     "force_N": 0.0,
+     "tips_at_N": null,
+     "tips_about": null,
+     "slides_at_N": null,
+     "factor": 1.98
+    },
+    "tip_frame": 426
+   },
+   "plan_s": 17.7,
+   "audit_s": 39.4,
+   "note": "grip block web 24.0 mm at (88.0, -89.0, -91.0), z -111..-71",
+   "variants_tried": [
+    {
+     "variant": {
+      "arm_x": -200.0,
+      "roll": 0.0
+     },
+     "ok": true,
+     "failed_step": null,
+     "bad_frames": 0,
+     "bad_movers": 0,
+     "min_clearance_mm": 1.0
+    }
+   ]
+  }
+ ],
+ "runtime_s": 252.7
+}

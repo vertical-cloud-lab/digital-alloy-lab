@@ -1,0 +1,2239 @@
+{
+ "machine": "full machine (PR #266): FTH160-1064, basiCube 20, IPG 2.5 mm collimator",
+ "f": 160.0,
+ "D_mm": 2.5,
+ "spot_um": 95.91058842581035,
+ "targets": {
+  "bar to net shape (100 x 10), corner": {
+   "r_mm": 50.24937810560445,
+   "optical_scan_rad": 0.3140586131600278,
+   "optical_scan_deg": 17.994233053801366,
+   "within_galvo": true,
+   "within_lens_field_axis": true,
+   "within_lens_angle": true,
+   "per_k": {
+    "0.33": {
+     "aoi_deg": 5.938096907754452,
+     "elongation_pct": 0.5394697821383021,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 78.46162214243743,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 77.48798527121093,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 77.17568950032457,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 76.44088092161974,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 75.52237929163195,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 73.59906526627762,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 71.71068504235906,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 78.46162214243743
+    },
+    "0.48": {
+     "aoi_deg": 8.637231865824656,
+     "elongation_pct": 1.1471092198789057,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 66.98606068511592,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 65.50558452103613,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 65.0307176734295,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 63.91338894442454,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 62.51673718152013,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 59.59217694940854,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 56.72072040956659,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 66.98606068511592
+    },
+    "0.62": {
+     "aoi_deg": 11.156424493356848,
+     "elongation_pct": 1.9261396569387967,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 56.133234224721164,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 54.17342233406491,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 53.54480631321047,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 52.06571486236381,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 50.21685976761747,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 46.34538597859216,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 42.54419984663158,
+       "passes": true
+      }
+     },
+     "largest_needed_d": 56.133234224721164
+    }
+   }
+  },
+  "bar blank (104 x 13), corner": {
+   "r_mm": 52.40467536394057,
+   "optical_scan_rad": 0.32752922102462856,
+   "optical_scan_deg": 18.766042031918726,
+   "within_galvo": true,
+   "within_lens_field_axis": true,
+   "within_lens_angle": true,
+   "per_k": {
+    "0.33": {
+     "aoi_deg": 6.19279387053318,
+     "elongation_pct": 0.5869713218617401,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 81.69467891882425,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 80.6734506414328,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 80.34588970387688,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 79.57516308831197,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 78.61176391654539,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 76.59443445211855,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 74.61374491023847,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 81.69467891882425
+    },
+    "0.48": {
+     "aoi_deg": 9.007700175320988,
+     "elongation_pct": 1.2486686546322456,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 69.71040738675616,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 68.1598716107136,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 67.66253281497714,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 66.49232891895251,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 65.02958320645918,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 61.96662227258423,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 58.95927663211464,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 69.71040738675616
+    },
+    "0.62": {
+     "aoi_deg": 11.634946059789609,
+     "elongation_pct": 2.0978634877562685,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 58.3629556615341,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 56.31123797933711,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 55.65314274719287,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 54.10468845479241,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 52.16912982363555,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 48.11609887785375,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 44.136650376024065,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 58.3629556615341
+    }
+   }
+  },
+  "\u00d8110 plate edge": {
+   "r_mm": 55.0,
+   "optical_scan_rad": 0.34375,
+   "optical_scan_deg": 19.695424207622047,
+   "within_galvo": true,
+   "within_lens_field_axis": true,
+   "within_lens_angle": true,
+   "per_k": {
+    "0.33": {
+     "aoi_deg": 6.499489988515276,
+     "elongation_pct": 0.6468711994240817,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 85.58649204603604,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 84.50789830889948,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 84.16193713123545,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 83.34791583604202,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 82.33039832015749,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 80.19974506006072,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 78.10778823790127,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 85.58649204603604
+    },
+    "0.48": {
+     "aoi_deg": 9.453803619658583,
+     "elongation_pct": 1.3768645504253163,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 72.98679000026536,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 71.3517070258758,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 70.82724932109366,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 69.59323623368972,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 68.05072904356705,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 64.82074761173305,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 61.64941244864965,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 72.98679000026536
+    },
+    "0.62": {
+     "aoi_deg": 12.21116300872567,
+     "elongation_pct": 2.3149051095193274,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 61.038630513988586,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 58.87583408227734,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 58.18210982341862,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 56.54982253777762,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 54.50947268470063,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 50.237008981500885,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 46.042109855045744,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 61.038630513988586
+    }
+   }
+  },
+  "\u00d8120 plate edge": {
+   "r_mm": 60.0,
+   "optical_scan_rad": 0.375,
+   "optical_scan_deg": 21.48591731740587,
+   "within_galvo": false,
+   "within_lens_field_axis": false,
+   "within_lens_angle": true,
+   "per_k": {
+    "0.33": {
+     "aoi_deg": 7.090352714743937,
+     "elongation_pct": 0.7706195867312804,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 93.07993140417086,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 91.89063083236336,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 91.50915991878226,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 90.61158630993798,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 89.4896284131824,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 87.14027703048272,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 84.83359085802897,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 93.07993140417086
+    },
+    "0.48": {
+     "aoi_deg": 10.313240312354818,
+     "elongation_pct": 1.6421619948686184,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 79.28515046430631,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 77.48657753932046,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 76.90967966922118,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 75.5522779707349,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 73.8555350407544,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 70.30258404456622,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 66.81414035635673,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 79.28515046430631
+    },
+    "0.62": {
+     "aoi_deg": 13.32126873679164,
+     "elongation_pct": 2.765057358778167,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 66.16284140752478,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 63.78469614555809,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 63.02189774635094,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 61.22708309404099,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 58.983574073342304,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 54.28569520024551,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 49.67310108989501,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 66.16284140752478
+    }
+   }
+  },
+  "L75 plate edge (today's largest)": {
+   "r_mm": 38.1,
+   "optical_scan_rad": 0.238125,
+   "optical_scan_deg": 13.643557496552729,
+   "within_galvo": true,
+   "within_lens_field_axis": true,
+   "within_lens_angle": true,
+   "per_k": {
+    "0.33": {
+     "aoi_deg": 4.502373973862401,
+     "elongation_pct": 0.30954703376564474,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 60.22064233401319,
+       "passes": false
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 59.514558008849995,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 59.28808097264022,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 58.755198817034525,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 58.08910519512505,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 56.69433347376683,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 55.32490397923952,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 60.22064233401319
+    },
+    "0.48": {
+     "aoi_deg": 6.548907598345309,
+     "elongation_pct": 0.6567993445233622,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 51.577073593270754,
+       "passes": true
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 50.48923050853847,
+       "passes": false
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 50.140302559285374,
+       "passes": false
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 49.31930062555256,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 48.29305731239175,
+       "passes": false
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 46.14413223560177,
+       "passes": false
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 44.03423518008108,
+       "passes": false
+      }
+     },
+     "largest_needed_d": 51.577073593270754
+    },
+    "0.62": {
+     "aoi_deg": 8.459005647862691,
+     "elongation_pct": 1.0998280439051156,
+     "apertures": {
+      "lid bore": {
+       "drawn_d": 56.0,
+       "needed_d": 43.44934832019608,
+       "passes": true
+      },
+      "drawer opening": {
+       "drawn_d": 46.0,
+       "needed_d": 42.0025292479062,
+       "passes": true
+      },
+      "cover slide clear aperture (Edmund 36-299)": {
+       "drawn_d": 42.5,
+       "needed_d": 41.53845806991163,
+       "passes": true
+      },
+      "field stop (S25, L75; M50 insert \u00d841)": {
+       "drawn_d": 36.0,
+       "needed_d": 40.44653091411312,
+       "passes": false
+      },
+      "window flange bore": {
+       "drawn_d": 42.0,
+       "needed_d": 39.08163111344039,
+       "passes": true
+      },
+      "window clear aperture (Edmund 38-990)": {
+       "drawn_d": 45.72,
+       "needed_d": 36.22355947689185,
+       "passes": true
+      },
+      "window retaining ring": {
+       "drawn_d": 44.0,
+       "needed_d": 33.41738494359214,
+       "passes": true
+      }
+     },
+     "largest_needed_d": 43.44934832019608
+    }
+   }
+  }
+ },
+ "reach_as_drawn": {
+  "0.33": {
+   "lid bore": 35.297241068158556,
+   "drawer opening": 28.98165002127531,
+   "cover slide clear aperture (Edmund 36-299)": 26.718502858404925,
+   "field stop (S25, L75; M50 insert \u00d841)": 22.49837601867711,
+   "window flange bore": 26.910172010457327,
+   "window clear aperture (Edmund 38-990)": 30.231573140868555,
+   "window retaining ring": 29.724821934514384
+  },
+  "0.48": {
+   "lid bore": 41.588074549951465,
+   "drawer opening": 34.48802887779175,
+   "cover slide clear aperture (Edmund 36-299)": 31.8987829530618,
+   "field stop (S25, L75; M50 insert \u00d841)": 27.076051177710013,
+   "window flange bore": 32.756525564410744,
+   "window clear aperture (Edmund 38-990)": 37.72835557033999,
+   "window retaining ring": 38.07883893516324
+  },
+  "0.62": {
+   "lid bore": 50.12981472636342,
+   "drawer opening": 42.07950286221378,
+   "cover slide clear aperture (Edmund 36-299)": 39.07601464434576,
+   "field stop (S25, L75; M50 insert \u00d841)": 33.51054523482444,
+   "window flange bore": 41.274388409084516,
+   "window clear aperture (Edmund 38-990)": 49.504352233728085,
+   "window retaining ring": 52.235828960817315
+  }
+ },
+ "full_footprints": {
+  "B: two 104 x 13 blanks on 112 x 34": {
+   "lid bore": {
+    "drawn_d": 56.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       81.08768802655445,
+       23.979336633844003
+      ],
+      "round_d": 83.8646641182219
+     },
+     "0.48": {
+      "x_by_y": [
+       69.19902149578199,
+       20.82668703027143
+      ],
+      "round_d": 71.53766678826658
+     },
+     "0.62": {
+      "x_by_y": [
+       57.944600015085484,
+       17.88154924450307
+      ],
+      "round_d": 59.85600782267102
+     }
+    },
+    "worst_x_by_y": [
+     81.08768802655445,
+     23.979336633844003
+    ],
+    "worst_round_d": 83.8646641182219
+   },
+   "drawer opening": {
+    "drawn_d": 46.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       80.07539733765746,
+       23.801428853043788
+      ],
+      "round_d": 82.8114608228588
+     },
+     "0.48": {
+      "x_by_y": [
+       67.6616458955834,
+       20.50953707242899
+      ],
+      "round_d": 69.94001881457719
+     },
+     "0.62": {
+      "x_by_y": [
+       55.91015138756271,
+       17.434322173839234
+      ],
+      "round_d": 57.74241696234252
+     }
+    },
+    "worst_x_by_y": [
+     80.07539733765746,
+     23.801428853043788
+    ],
+    "worst_round_d": 82.8114608228588
+   },
+   "cover slide clear aperture (Edmund 36-299)": {
+    "drawn_d": 42.5,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       79.75070317351862,
+       23.74436692724947
+      ],
+      "round_d": 82.4736437483987
+     },
+     "0.48": {
+      "x_by_y": [
+       67.1685282877884,
+       20.407812562864716
+      ],
+      "round_d": 69.4275685612203
+     },
+     "0.62": {
+      "x_by_y": [
+       55.25759528525501,
+       17.290874818439576
+      ],
+      "round_d": 57.06447561984666
+     }
+    },
+    "worst_x_by_y": [
+     79.75070317351862,
+     23.74436692724947
+    ],
+    "worst_round_d": 82.4736437483987
+   },
+   "field stop (S25, L75; M50 insert \u00d841)": {
+    "drawn_d": 36.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       78.98672190672976,
+       23.61010854753664
+      ],
+      "round_d": 81.67878504764303
+     },
+     "0.48": {
+      "x_by_y": [
+       66.00825659774266,
+       20.168465753067537
+      ],
+      "round_d": 68.22180829783885
+     },
+     "0.62": {
+      "x_by_y": [
+       53.722174237934745,
+       16.9533566096143
+      ],
+      "round_d": 55.46932460315574
+     }
+    },
+    "worst_x_by_y": [
+     78.98672190672976,
+     23.61010854753664
+    ],
+    "worst_round_d": 81.67878504764303
+   },
+   "window flange bore": {
+    "drawn_d": 42.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       78.03175442013197,
+       23.4422946212678
+      ],
+      "round_d": 80.68522077237556
+     },
+     "0.48": {
+      "x_by_y": [
+       64.55792614100915,
+       19.869291293404608
+      ],
+      "round_d": 66.71461713254179
+     },
+     "0.62": {
+      "x_by_y": [
+       51.802907160229076,
+       16.5314679065088
+      ],
+      "round_d": 53.47539507745482
+     }
+    },
+    "worst_x_by_y": [
+     78.03175442013197,
+     23.4422946212678
+    ],
+    "worst_round_d": 80.68522077237556
+   },
+   "window clear aperture (Edmund 38-990)": {
+    "drawn_d": 45.72,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       76.03208090194724,
+       23.090920506953857
+      ],
+      "round_d": 78.60472559054453
+     },
+     "0.48": {
+      "x_by_y": [
+       61.52096274734528,
+       19.24284823531051
+      ],
+      "round_d": 63.5585874404514
+     },
+     "0.62": {
+      "x_by_y": [
+       47.78399071832375,
+       15.648061239324374
+      ],
+      "round_d": 49.30013551227256
+     }
+    },
+    "worst_x_by_y": [
+     76.03208090194724,
+     23.090920506953857
+    ],
+    "worst_round_d": 78.60472559054453
+   },
+   "window retaining ring": {
+    "drawn_d": 44.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       74.06872689956421,
+       22.745953909144294
+      ],
+      "round_d": 76.56201661529256
+     },
+     "0.48": {
+      "x_by_y": [
+       58.53914286157473,
+       18.627804408225924
+      ],
+      "round_d": 60.45986199058163
+     },
+     "0.62": {
+      "x_by_y": [
+       43.83803763153934,
+       14.780716962460327
+      ],
+      "round_d": 45.200676521607875
+     }
+    },
+    "worst_x_by_y": [
+     74.06872689956421,
+     22.745953909144294
+    ],
+    "worst_round_d": 76.56201661529256
+   }
+  },
+  "A: three 104 x 13 blanks on \u00d8120": {
+   "lid bore": {
+    "drawn_d": 56.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       81.08771861405546,
+       35.2634319821362
+      ],
+      "round_d": 87.48953761753918
+     },
+     "0.48": {
+      "x_by_y": [
+       69.19912267083394,
+       30.414610808263014
+      ],
+      "round_d": 74.58762508951887
+     },
+     "0.62": {
+      "x_by_y": [
+       57.94482752272032,
+       25.878787897173055
+      ],
+      "round_d": 62.34352323156045
+     }
+    },
+    "worst_x_by_y": [
+     81.08771861405546,
+     35.2634319821362
+    ],
+    "worst_round_d": 87.48953761753918
+   },
+   "drawer opening": {
+    "drawn_d": 46.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       80.07542927681155,
+       34.921404893059446
+      ],
+      "round_d": 86.38286099757998
+     },
+     "0.48": {
+      "x_by_y": [
+       67.66175154070812,
+       29.85842708957701
+      ],
+      "round_d": 72.91111148877712
+     },
+     "0.62": {
+      "x_by_y": [
+       55.91038894600211,
+       25.122271541276493
+      ],
+      "round_d": 60.12622523696472
+     }
+    },
+    "worst_x_by_y": [
+     80.07542927681155,
+     34.921404893059446
+    ],
+    "worst_round_d": 86.38286099757998
+   },
+   "cover slide clear aperture (Edmund 36-299)": {
+    "drawn_d": 42.5,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       79.75073554621574,
+       34.8117009265939
+      ],
+      "round_d": 86.02789210364469
+     },
+     "0.48": {
+      "x_by_y": [
+       67.16863536669703,
+       29.68003137710699
+      ],
+      "round_d": 72.37336471700822
+     },
+     "0.62": {
+      "x_by_y": [
+       55.25783606751537,
+       24.879618194412956
+      ],
+      "round_d": 59.41501934785196
+     }
+    },
+    "worst_x_by_y": [
+     79.75073554621574,
+     34.8117009265939
+    ],
+    "worst_round_d": 86.02789210364469
+   },
+   "field stop (S25, L75; M50 insert \u00d841)": {
+    "drawn_d": 36.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       78.98675529951741,
+       34.55357892459182
+      ],
+      "round_d": 85.19267618344116
+     },
+     "0.48": {
+      "x_by_y": [
+       66.00836705023767,
+       29.260281742916384
+      ],
+      "round_d": 71.10808323992991
+     },
+     "0.62": {
+      "x_by_y": [
+       53.72242260561758,
+       24.308674133301647
+      ],
+      "round_d": 57.741598820038384
+     }
+    },
+    "worst_x_by_y": [
+     78.98675529951741,
+     34.55357892459182
+    ],
+    "worst_round_d": 85.19267618344116
+   },
+   "window flange bore": {
+    "drawn_d": 42.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       78.03178908801338,
+       34.23093547558935
+      ],
+      "round_d": 84.1486653890414
+     },
+     "0.48": {
+      "x_by_y": [
+       64.55804081044559,
+       28.735603763625047
+      ],
+      "round_d": 69.52649056859903
+     },
+     "0.62": {
+      "x_by_y": [
+       51.80316500961973,
+       23.595003132993064
+      ],
+      "round_d": 55.64983242421963
+     }
+    },
+    "worst_x_by_y": [
+     78.03178908801338,
+     34.23093547558935
+    ],
+    "worst_round_d": 84.1486653890414
+   },
+   "window clear aperture (Edmund 38-990)": {
+    "drawn_d": 45.72,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       76.03211823981431,
+       33.555348356679694
+      ],
+      "round_d": 81.9625352123104
+     },
+     "0.48": {
+      "x_by_y": [
+       61.52108624692739,
+       27.636956369342393
+      ],
+      "round_d": 66.21466415748607
+     },
+     "0.62": {
+      "x_by_y": [
+       47.78426842219123,
+       22.100604392140085
+      ],
+      "round_d": 51.269702511655396
+     }
+    },
+    "worst_x_by_y": [
+     76.03211823981431,
+     33.555348356679694
+    ],
+    "worst_round_d": 81.9625352123104
+   },
+   "window retaining ring": {
+    "drawn_d": 44.0,
+    "per_k": {
+     "0.33": {
+      "x_by_y": [
+       74.06876685889773,
+       32.892052293472915
+      ],
+      "round_d": 79.81610822738752
+     },
+     "0.48": {
+      "x_by_y": [
+       58.53927503091832,
+       26.55827737653786
+      ],
+      "round_d": 62.9629692833026
+     },
+     "0.62": {
+      "x_by_y": [
+       43.83833482934126,
+       20.633355830270872
+      ],
+      "round_d": 46.96909103817609
+     }
+    },
+    "worst_x_by_y": [
+     74.06876685889773,
+     32.892052293472915
+    ],
+    "worst_round_d": 79.81610822738752
+   }
+  }
+ },
+ "ft1": {
+  "FT-1 today: \u00d840 plate": {
+   "axis": [
+    0.0,
+    -30.0
+   ],
+   "stack_center": [
+    0.0,
+    -11.0
+   ],
+   "scan_x_rad": 0.07861635220125786,
+   "scan_y_rad": 0.19653792001878115,
+   "scan_r_max_mm": 49.999548109624705,
+   "nearest_to_axis_mm": 10.002259186470056,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 18.736917484561005,
+       "margin_mm": 3.2630825154389953,
+       "needed_d_own_center": 33.319096348326795,
+       "own_center": [
+        0.0,
+        -8.9
+       ],
+       "footprint_x_by_y": [
+        33.25487227786368,
+        33.29837795937669
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 15.283356933183029,
+       "margin_mm": 6.716643066816971,
+       "needed_d_own_center": 30.462948972823874,
+       "own_center": [
+        0.0,
+        -11.05
+       ],
+       "footprint_x_by_y": [
+        30.393452576941534,
+        30.442354060003627
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 16.004202041874322,
+       "margin_mm": 5.995797958125678,
+       "needed_d_own_center": 27.606801648656706,
+       "own_center": [
+        0.0,
+        -13.2
+       ],
+       "footprint_x_by_y": [
+        27.5320328760194,
+        27.586330160630578
+       ]
+      }
+     },
+     "worst_margin_mm": 3.2630825154389953,
+     "worst_needed_d_own": 33.319096348326795,
+     "worst_footprint": [
+      33.25487227786368,
+      33.29837795937669
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 16.66132853037548,
+       "margin_mm": 6.198671469624518,
+       "needed_d_own_center": 32.71119192940974,
+       "own_center": [
+        0.0,
+        -10.51
+       ],
+       "footprint_x_by_y": [
+        32.11318478938875,
+        32.521674928823316
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 16.75051874005277,
+       "margin_mm": 6.109481259947231,
+       "needed_d_own_center": 29.418099889895075,
+       "own_center": [
+        0.0,
+        -13.04
+       ],
+       "footprint_x_by_y": [
+        28.767524831387483,
+        29.228723144922526
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 17.63978151852193,
+       "margin_mm": 5.220218481478071,
+       "needed_d_own_center": 26.125008547506347,
+       "own_center": [
+        0.0,
+        -15.58
+       ],
+       "footprint_x_by_y": [
+        25.421864873386205,
+        25.935771361021732
+       ]
+      }
+     },
+     "worst_margin_mm": 5.220218481478071,
+     "worst_needed_d_own": 32.71119192940974,
+     "worst_footprint": [
+      32.11318478938875,
+      32.521674928823316
+     ]
+    },
+    "beam tube center section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 20.491277558300837,
+       "margin_mm": 6.508722441699163,
+       "needed_d_own_center": 37.75216393215261,
+       "own_center": [
+        0.0,
+        -13.22
+       ],
+       "footprint_x_by_y": [
+        30.919690864137607,
+        35.590270217866085
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 16.667877028006295,
+       "margin_mm": 10.332122971993705,
+       "needed_d_own_center": 34.50532146457989,
+       "own_center": [
+        0.0,
+        -16.42
+       ],
+       "footprint_x_by_y": [
+        27.067779728280883,
+        32.34360552714715
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 18.236342060138043,
+       "margin_mm": 8.763657939861957,
+       "needed_d_own_center": 31.258567668141325,
+       "own_center": [
+        0.0,
+        -19.61
+       ],
+       "footprint_x_by_y": [
+        23.21586859242415,
+        29.09694083642821
+       ]
+      }
+     },
+     "worst_margin_mm": 6.508722441699163,
+     "worst_needed_d_own": 37.75216393215261,
+     "worst_footprint": [
+      30.919690864137607,
+      35.590270217866085
+     ]
+    }
+   }
+  },
+  "FT-1 today: \u00d830 build area": {
+   "axis": [
+    0.0,
+    -30.0
+   ],
+   "stack_center": [
+    0.0,
+    -11.0
+   ],
+   "scan_x_rad": 0.0589622641509434,
+   "scan_y_rad": 0.17688457208955755,
+   "scan_r_max_mm": 44.99962342481331,
+   "nearest_to_axis_mm": 15.001129678294014,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 15.218838598087459,
+       "margin_mm": 6.7811614019125415,
+       "needed_d_own_center": 26.294322709646192,
+       "own_center": [
+        0.0,
+        -8.91
+       ],
+       "footprint_x_by_y": [
+        26.21923867257435,
+        26.273878342513594
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 12.137130532755222,
+       "margin_mm": 9.862869467244778,
+       "needed_d_own_center": 24.156338166477,
+       "own_center": [
+        0.0,
+        -11.06
+       ],
+       "footprint_x_by_y": [
+        24.073173896882743,
+        24.135987776474366
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 13.218435435433893,
+       "margin_mm": 8.781564564566107,
+       "needed_d_own_center": 22.018355526835276,
+       "own_center": [
+        0.0,
+        -13.21
+       ],
+       "footprint_x_by_y": [
+        21.927109121191137,
+        21.99809721043514
+       ]
+      }
+     },
+     "worst_margin_mm": 6.7811614019125415,
+     "worst_needed_d_own": 26.294322709646192,
+     "worst_footprint": [
+      26.21923867257435,
+      26.273878342513594
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 13.394033248135981,
+       "margin_mm": 9.465966751864018,
+       "needed_d_own_center": 26.286047236155895,
+       "own_center": [
+        0.0,
+        -10.56
+       ],
+       "footprint_x_by_y": [
+        25.579085736074234,
+        26.096759650584975
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 14.03731632350647,
+       "margin_mm": 8.82268367649353,
+       "needed_d_own_center": 23.855849784157364,
+       "own_center": [
+        0.0,
+        -13.11
+       ],
+       "footprint_x_by_y": [
+        23.069840767573282,
+        23.66666845416882
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 15.371242124772747,
+       "margin_mm": 7.488757875227252,
+       "needed_d_own_center": 21.425653056564588,
+       "own_center": [
+        0.0,
+        -15.66
+       ],
+       "footprint_x_by_y": [
+        20.560595799072328,
+        21.236577257752653
+       ]
+      }
+     },
+     "worst_margin_mm": 7.488757875227252,
+     "worst_needed_d_own": 26.286047236155895,
+     "worst_footprint": [
+      25.579085736074234,
+      26.096759650584975
+     ]
+    },
+    "beam tube center section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 17.486179453319778,
+       "margin_mm": 9.513820546680222,
+       "needed_d_own_center": 32.99596870600555,
+       "own_center": [
+        0.0,
+        -13.85
+       ],
+       "footprint_x_by_y": [
+        24.909923387887673,
+        30.834160018993977
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 15.700912778361984,
+       "margin_mm": 11.299087221638016,
+       "needed_d_own_center": 31.014855611531615,
+       "own_center": [
+        0.0,
+        -17.19
+       ],
+       "footprint_x_by_y": [
+        22.020990035995126,
+        28.85317093491704
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 18.053565240513212,
+       "margin_mm": 8.946434759486788,
+       "needed_d_own_center": 29.033807479920856,
+       "own_center": [
+        0.0,
+        -20.54
+       ],
+       "footprint_x_by_y": [
+        19.13205668410258,
+        26.8721818508401
+       ]
+      }
+     },
+     "worst_margin_mm": 8.946434759486788,
+     "worst_needed_d_own": 32.99596870600555,
+     "worst_footprint": [
+      24.909923387887673,
+      30.834160018993977
+     ]
+    }
+   }
+  },
+  "FT-1 B: two 104 x 13 blanks on a 112 x 34 plate (axis 30 mm in front)": {
+   "axis": [
+    0.0,
+    -30.0
+   ],
+   "stack_center": [
+    0.0,
+    -11.0
+   ],
+   "scan_x_rad": 0.20440251572327042,
+   "scan_y_rad": 0.17295597484276728,
+   "scan_r_max_mm": 68.11754546370561,
+   "nearest_to_axis_mm": 16.0,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 41.04910288971702,
+       "margin_mm": -19.04910288971702,
+       "needed_d_own_center": 80.90362970281849,
+       "own_center": [
+        0.0,
+        -8.91
+       ],
+       "footprint_x_by_y": [
+        78.28843848563717,
+        24.86971911456582
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 36.604304602686774,
+       "margin_mm": -14.604304602686774,
+       "needed_d_own_center": 73.20073599354134,
+       "own_center": [
+        0.0,
+        -11.06
+       ],
+       "footprint_x_by_y": [
+        70.84818691331012,
+        22.875379491924306
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 33.381873968380184,
+       "margin_mm": -11.381873968380184,
+       "needed_d_own_center": 65.49784497520025,
+       "own_center": [
+        0.0,
+        -13.21
+       ],
+       "footprint_x_by_y": [
+        63.407935340983094,
+        20.881039869282798
+       ]
+      }
+     },
+     "worst_margin_mm": -19.04910288971702,
+     "worst_needed_d_own": 80.90362970281849,
+     "worst_footprint": [
+      78.28843848563717,
+      24.86971911456582
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 38.34001774388399,
+       "margin_mm": -15.480017743883991,
+       "needed_d_own_center": 76.44834068922628,
+       "own_center": [
+        0.0,
+        -10.57
+       ],
+       "footprint_x_by_y": [
+        73.93653700380364,
+        24.812454067442278
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 34.223344954128954,
+       "margin_mm": -11.363344954128955,
+       "needed_d_own_center": 67.46179382354137,
+       "own_center": [
+        0.0,
+        -13.12
+       ],
+       "footprint_x_by_y": [
+        65.23716593462126,
+        22.554844004549203
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 30.647448686543072,
+       "margin_mm": -7.7874486865430725,
+       "needed_d_own_center": 58.47558669294757,
+       "own_center": [
+        0.0,
+        -15.67
+       ],
+       "footprint_x_by_y": [
+        56.53779486543886,
+        20.297233941656117
+       ]
+      }
+     },
+     "worst_margin_mm": -15.480017743883991,
+     "worst_needed_d_own": 76.44834068922628,
+     "worst_footprint": [
+      73.93653700380364,
+      24.812454067442278
+     ]
+    },
+    "beam tube center section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 37.46274763761004,
+       "margin_mm": -10.462747637610043,
+       "needed_d_own_center": 72.76985840194537,
+       "own_center": [
+        0.0,
+        -13.98
+       ],
+       "footprint_x_by_y": [
+        69.38691026731395,
+        29.883439485270735
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 31.25386483036663,
+       "margin_mm": -4.253864830366631,
+       "needed_d_own_center": 62.742721042316774,
+       "own_center": [
+        0.0,
+        -17.35
+       ],
+       "footprint_x_by_y": [
+        59.37118699687372,
+        28.155452063887097
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 25.640075749562193,
+       "margin_mm": 1.3599242504378068,
+       "needed_d_own_center": 52.77569854844502,
+       "own_center": [
+        0.0,
+        -20.72
+       ],
+       "footprint_x_by_y": [
+        49.355463726433456,
+        26.427464642503445
+       ]
+      }
+     },
+     "worst_margin_mm": -10.462747637610043,
+     "worst_needed_d_own": 72.76985840194537,
+     "worst_footprint": [
+      69.38691026731395,
+      29.883439485270735
+     ]
+    }
+   }
+  },
+  "FT-1 B: the whole 112 x 34 plate (axis 30 mm in front)": {
+   "axis": [
+    0.0,
+    -30.0
+   ],
+   "stack_center": [
+    0.0,
+    -11.0
+   ],
+   "scan_x_rad": 0.22012578616352202,
+   "scan_y_rad": 0.18474842767295596,
+   "scan_r_max_mm": 73.10950690573696,
+   "nearest_to_axis_mm": 13.0,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 44.395411995334,
+       "margin_mm": -22.395411995334,
+       "needed_d_own_center": 87.47713468695915,
+       "own_center": [
+        0.0,
+        -8.91
+       ],
+       "footprint_x_by_y": [
+        83.91736930324724,
+        29.084577605131862
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 39.55841670243629,
+       "margin_mm": -17.55841670243629,
+       "needed_d_own_center": 79.10557093444011,
+       "own_center": [
+        0.0,
+        -11.06
+       ],
+       "footprint_x_by_y": [
+        75.90479068689503,
+        26.65934175607525
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 36.06025374267814,
+       "margin_mm": -14.060253742678142,
+       "needed_d_own_center": 70.73400878724878,
+       "own_center": [
+        0.0,
+        -13.21
+       ],
+       "footprint_x_by_y": [
+        67.89221207054284,
+        24.234105907018648
+       ]
+      }
+     },
+     "worst_margin_mm": -22.395411995334,
+     "worst_needed_d_own": 87.47713468695915,
+     "worst_footprint": [
+      83.91736930324724,
+      29.084577605131862
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 41.41083772990201,
+       "margin_mm": -18.550837729902014,
+       "needed_d_own_center": 82.54535183661851,
+       "own_center": [
+        0.0,
+        -10.54
+       ],
+       "footprint_x_by_y": [
+        79.16420995977849,
+        28.667548407064917
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 36.93831237945765,
+       "margin_mm": -14.07831237945765,
+       "needed_d_own_center": 72.77494905713067,
+       "own_center": [
+        0.0,
+        -13.08
+       ],
+       "footprint_x_by_y": [
+        69.79565650065899,
+        25.89220249511524
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 33.02151594439991,
+       "margin_mm": -10.161515944399909,
+       "needed_d_own_center": 63.0047491324248,
+       "own_center": [
+        0.0,
+        -15.63
+       ],
+       "footprint_x_by_y": [
+        60.427103041539496,
+        23.11685658316555
+       ]
+      }
+     },
+     "worst_margin_mm": -18.550837729902014,
+     "worst_needed_d_own": 82.54535183661851,
+     "worst_footprint": [
+      79.16420995977849,
+      28.667548407064917
+     ]
+    },
+    "beam tube center section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 40.390437302254945,
+       "margin_mm": -13.390437302254945,
+       "needed_d_own_center": 78.24369816312777,
+       "own_center": [
+        0.0,
+        -13.6
+       ],
+       "footprint_x_by_y": [
+        74.19508636794289,
+        32.737213070176395
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 33.66971733749197,
+       "margin_mm": -6.669717337491967,
+       "needed_d_own_center": 67.25618697026621,
+       "own_center": [
+        0.0,
+        -16.88
+       ],
+       "footprint_x_by_y": [
+        63.40892284593032,
+        30.249791686528603
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 27.569790804290385,
+       "margin_mm": -0.5697908042903848,
+       "needed_d_own_center": 56.30517287043445,
+       "own_center": [
+        0.0,
+        -20.16
+       ],
+       "footprint_x_by_y": [
+        52.622759323917734,
+        27.762370302880804
+       ]
+      }
+     },
+     "worst_margin_mm": -13.390437302254945,
+     "worst_needed_d_own": 78.24369816312777,
+     "worst_footprint": [
+      74.19508636794289,
+      32.737213070176395
+     ]
+    }
+   }
+  },
+  "FT-1 A: two 104 x 13 blanks at y +/-22.5 on a \u00d8126 plate (axis on the center)": {
+   "axis": [
+    0.0,
+    0.0
+   ],
+   "stack_center": [
+    0.0,
+    0.0
+   ],
+   "scan_x_rad": 0.20440251572327042,
+   "scan_y_rad": 0.1139937106918239,
+   "scan_r_max_mm": 59.53990258641679,
+   "nearest_to_axis_mm": 16.0,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 44.449417996625996,
+       "margin_mm": -22.449417996625996,
+       "needed_d_own_center": 88.89883599325199,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        78.28843848563717,
+        45.92208628437932
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 40.18988094052227,
+       "margin_mm": -18.189880940522272,
+       "needed_d_own_center": 80.37976188104454,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        70.84818691331012,
+        41.77271521519692
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 35.93034388441856,
+       "margin_mm": -13.930343884418562,
+       "needed_d_own_center": 71.86068776883712,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        63.407935340983094,
+        37.62334414601453
+       ]
+      }
+     },
+     "worst_margin_mm": -22.449417996625996,
+     "worst_needed_d_own": 88.89883599325199,
+     "worst_footprint": [
+      78.28843848563717,
+      45.92208628437932
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 41.89528660711379,
+       "margin_mm": -19.03528660711379,
+       "needed_d_own_center": 83.79057321422758,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        73.93653700380364,
+        43.8774175069483
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 36.914904818438686,
+       "margin_mm": -14.054904818438686,
+       "needed_d_own_center": 73.82980963687737,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        65.23716593462126,
+        39.02584517990428
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 31.934523029763564,
+       "margin_mm": -9.074523029763565,
+       "needed_d_own_center": 63.86904605952713,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        56.53779486543886,
+        34.17427285286025
+       ]
+      }
+     },
+     "worst_margin_mm": -19.03528660711379,
+     "worst_needed_d_own": 83.79057321422758,
+     "worst_footprint": [
+      73.93653700380364,
+      43.8774175069483
+     ]
+    },
+    "beam tube center section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 39.2251025607919,
+       "margin_mm": -12.225102560791903,
+       "needed_d_own_center": 78.4502051215838,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        69.38691026731395,
+        41.73989768869761
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 33.49111036988307,
+       "margin_mm": -6.491110369883067,
+       "needed_d_own_center": 66.98222073976613,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        59.37118699687372,
+        36.15420586479824
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 27.757118178974217,
+       "margin_mm": -0.757118178974217,
+       "needed_d_own_center": 55.514236357948434,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        49.355463726433456,
+        30.56851404089887
+       ]
+      }
+     },
+     "worst_margin_mm": -12.225102560791903,
+     "worst_needed_d_own": 78.4502051215838,
+     "worst_footprint": [
+      69.38691026731395,
+      41.73989768869761
+     ]
+    }
+   }
+  },
+  "FT-1 A: the whole \u00d8126 plate (axis on the center)": {
+   "axis": [
+    0.0,
+    0.0
+   ],
+   "stack_center": [
+    0.0,
+    0.0
+   ],
+   "scan_x_rad": 0.24764150943396226,
+   "scan_y_rad": 0.2476321839082172,
+   "scan_r_max_mm": 63.00000000000001,
+   "nearest_to_axis_mm": 0.0,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 46.88399911703243,
+       "margin_mm": -24.88399911703243,
+       "needed_d_own_center": 93.77467417912706,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        93.76132128335193,
+        93.76465969584812
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 42.37692364533431,
+       "margin_mm": -20.37692364533431,
+       "needed_d_own_center": 84.75984445248986,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        84.74784922544717,
+        84.750848201589
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 37.8698481736362,
+       "margin_mm": -15.8698481736362,
+       "needed_d_own_center": 75.74501472585268,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        75.73437716754245,
+        75.7370367073299
+       ]
+      }
+     },
+     "worst_margin_mm": -24.88399911703243,
+     "worst_needed_d_own": 93.77467417912706,
+     "worst_footprint": [
+      93.76132128335193,
+      93.76465969584812
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 44.15631881636723,
+       "margin_mm": -21.296318816367233,
+       "needed_d_own_center": 88.31883768361234,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        88.30643664789358,
+        88.30953708193475
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 38.88650749561253,
+       "margin_mm": -16.026507495612528,
+       "needed_d_own_center": 77.77842138785195,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        77.76760778018959,
+        77.77031133480104
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 33.6166961748578,
+       "margin_mm": -10.756696174857801,
+       "needed_d_own_center": 67.23800509209154,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        67.22877891248557,
+        67.2310855876673
+       ]
+      }
+     },
+     "worst_margin_mm": -21.296318816367233,
+     "worst_needed_d_own": 88.31883768361234,
+     "worst_footprint": [
+      88.30643664789358,
+      88.30953708193475
+     ]
+    },
+    "beam tube center section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 41.30469727202176,
+       "margin_mm": -14.304697272021762,
+       "needed_d_own_center": 82.61509706918324,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        82.60369115988706,
+        82.60654279827068
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 35.23748029088969,
+       "margin_mm": -8.237480290889692,
+       "needed_d_own_center": 70.47974936024858,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        70.47017108193837,
+        70.47256578676804
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 29.170263309757615,
+       "margin_mm": -2.1702633097576154,
+       "needed_d_own_center": 58.3444016513139,
+       "own_center": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        58.33665100398969,
+        58.33858877526541
+       ]
+      }
+     },
+     "worst_margin_mm": -14.304697272021762,
+     "worst_needed_d_own": 82.61509706918324,
+     "worst_footprint": [
+      82.60369115988706,
+      82.60654279827068
+     ]
+    }
+   }
+  }
+ }
+}

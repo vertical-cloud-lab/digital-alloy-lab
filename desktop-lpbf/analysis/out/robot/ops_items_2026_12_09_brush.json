@@ -1,0 +1,444 @@
+{
+ "results": [
+  {
+   "job": "brush_cartridge",
+   "module": "M50",
+   "variant": {
+    "arm_x": -450.0
+   },
+   "ok": true,
+   "planned_to_end": true,
+   "failed_step": null,
+   "steps": [
+    {
+     "label": "to the door",
+     "ok": true,
+     "why": "",
+     "frames": 132,
+     "secs": 3.25,
+     "branch": 0,
+     "branches": 8,
+     "planned": true,
+     "waypoints": 5,
+     "tried": [
+      {
+       "lookahead": "line to [  0. -71.  22.]: hits MiR250 cabinet (UR control box) at s = 0.07"
+      },
+      {
+       "lookahead": "line to [  0. -71.  22.]: hits VLM front skin under the opening at s = 0.07"
+      },
+      {
+       "lookahead": "line to [   0. -388.   34.]: hits ur/gr/camera at s = 0.95"
+      }
+     ]
+    },
+    {
+     "label": "in over the sill, blades either side of the fin",
+     "ok": true,
+     "why": "",
+     "frames": 73,
+     "secs": 7.22,
+     "length_mm": 216.5,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "close on the fin",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 4.1
+    },
+    {
+     "label": "pull 27 mm out of the arm's pocket (40 N over the plungers, the strips' back ends out from under the arm, the bristles sliding on the floor)",
+     "ok": true,
+     "why": "",
+     "frames": 27,
+     "secs": 0.9,
+     "length_mm": 27.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "lift 12 mm (the bristles over the sill)",
+     "ok": true,
+     "why": "",
+     "frames": 12,
+     "secs": 0.4,
+     "length_mm": 12.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "out through the door",
+     "ok": true,
+     "why": "",
+     "frames": 97,
+     "secs": 9.67,
+     "length_mm": 290.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "up clear (to the MiR's tool rack)",
+     "ok": true,
+     "why": "",
+     "frames": 47,
+     "secs": 0.62,
+     "length_mm": 93.0,
+     "turn_deg": 0.0
+    }
+   ],
+   "arm_x": -450.0,
+   "n_frames": 393,
+   "robot_time_s": 22.9,
+   "max_force_N": 40.0,
+   "force_mode_N": 100.0,
+   "payload_kg": 0.244,
+   "tool_kg": 1.41,
+   "audit": {
+    "frames": 393,
+    "frames_in_collision": 0,
+    "frames_movers": 0,
+    "first_bad": [],
+    "bad_frames": [],
+    "min_clearance_mm": 2.0,
+    "min_clearance_pair": [
+     "held: brush cartridge",
+     "Recoater ball nut (flange on the +x face)"
+    ],
+    "min_clearance_frame": 210,
+    "peak_torque_pct": 33.7,
+    "peak_torque_joint": "elbow",
+    "tip": {
+     "mass_kg": 300.0,
+     "cog_mm": [
+      19,
+      26,
+      371
+     ],
+     "cog_margin_mm": 199.0,
+     "force_N": 0.0,
+     "tips_at_N": null,
+     "tips_about": null,
+     "slides_at_N": null,
+     "factor": 1.99
+    },
+    "tip_frame": 198
+   },
+   "plan_s": 28.2,
+   "audit_s": 25.6,
+   "note": "",
+   "variants_tried": [
+    {
+     "variant": {
+      "arm_x": -450.0
+     },
+     "ok": true,
+     "failed_step": null,
+     "bad_frames": 0
+    }
+   ]
+  },
+  {
+   "job": "vacuum_clean",
+   "module": "M50",
+   "variant": {
+    "arm_x": -450.0
+   },
+   "ok": true,
+   "planned_to_end": true,
+   "failed_step": null,
+   "steps": [
+    {
+     "label": "to the wand in its cradle",
+     "ok": true,
+     "why": "",
+     "frames": 121,
+     "secs": 3.0,
+     "branch": 0,
+     "branches": 8,
+     "planned": true,
+     "waypoints": 3,
+     "tried": [
+      {
+       "lookahead": "line to [-710. -902. -162.]: hits MiR250 cabinet (UR control box) at s = 0.25"
+      },
+      {
+       "lookahead": "line to [-710. -902. -162.]: hits MiR250 cabinet (UR control box) at s = 0.25"
+      },
+      {
+       "lookahead": "line to [-710. -902. -162.]: hits MiR250 cabinet (UR control box) at s = 0.25"
+      }
+     ]
+    },
+    {
+     "label": "in round the wand's fin",
+     "ok": true,
+     "why": "",
+     "frames": 30,
+     "secs": 0.39,
+     "length_mm": 58.2,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "close on the fin (30 mm)",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 30.3
+    },
+    {
+     "label": "lift it out of the cradle",
+     "ok": true,
+     "why": "",
+     "frames": 41,
+     "secs": 0.53,
+     "length_mm": 80.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "to the door with the wand",
+     "ok": true,
+     "why": "",
+     "frames": 92,
+     "secs": 2.29,
+     "branch": 0,
+     "branches": 8,
+     "planned": true,
+     "waypoints": 3,
+     "tried": []
+    },
+    {
+     "label": "in to the lane y = -80",
+     "ok": true,
+     "why": "",
+     "frames": 36,
+     "secs": 1.19,
+     "length_mm": 179.2,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "down to 3 mm over the floor",
+     "ok": true,
+     "why": "",
+     "frames": 15,
+     "secs": 1.0,
+     "length_mm": 30.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "out to the lane's end, under the liner's pull tab",
+     "ok": true,
+     "why": "",
+     "frames": 6,
+     "secs": 0.5,
+     "length_mm": 15.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "sweep the lane y = -80",
+     "ok": true,
+     "why": "",
+     "frames": 43,
+     "secs": 5.67,
+     "length_mm": 170.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "back from under the liner's pull tab",
+     "ok": true,
+     "why": "",
+     "frames": 6,
+     "secs": 0.5,
+     "length_mm": 15.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "up",
+     "ok": true,
+     "why": "",
+     "frames": 10,
+     "secs": 1.0,
+     "length_mm": 30.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "in to the lane y = -55",
+     "ok": true,
+     "why": "",
+     "frames": 6,
+     "secs": 0.18,
+     "length_mm": 26.9,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "down to 3 mm over the floor",
+     "ok": true,
+     "why": "",
+     "frames": 15,
+     "secs": 1.0,
+     "length_mm": 30.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "sweep the lane y = -55",
+     "ok": true,
+     "why": "",
+     "frames": 33,
+     "secs": 4.33,
+     "length_mm": 130.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "up",
+     "ok": true,
+     "why": "",
+     "frames": 11,
+     "secs": 1.0,
+     "length_mm": 30.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "in to the lane y = 0",
+     "ok": true,
+     "why": "",
+     "frames": 12,
+     "secs": 0.37,
+     "length_mm": 55.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "down to 3 mm over the floor",
+     "ok": true,
+     "why": "",
+     "frames": 15,
+     "secs": 1.0,
+     "length_mm": 30.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "sweep the lane y = 0",
+     "ok": true,
+     "why": "",
+     "frames": 33,
+     "secs": 4.33,
+     "length_mm": 130.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "up",
+     "ok": true,
+     "why": "",
+     "frames": 10,
+     "secs": 1.0,
+     "length_mm": 30.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "in to the lane y = 50",
+     "ok": true,
+     "why": "",
+     "frames": 11,
+     "secs": 0.33,
+     "length_mm": 50.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "down to 3 mm over the floor",
+     "ok": true,
+     "why": "",
+     "frames": 15,
+     "secs": 1.0,
+     "length_mm": 30.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "sweep the lane y = 50",
+     "ok": true,
+     "why": "",
+     "frames": 33,
+     "secs": 4.33,
+     "length_mm": 130.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "up",
+     "ok": true,
+     "why": "",
+     "frames": 11,
+     "secs": 1.0,
+     "length_mm": 30.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "straight back out through the door",
+     "ok": true,
+     "why": "",
+     "frames": 50,
+     "secs": 1.67,
+     "length_mm": 250.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "clear of the machine",
+     "ok": true,
+     "why": "",
+     "frames": 26,
+     "secs": 0.83,
+     "length_mm": 125.0,
+     "turn_deg": 0.0
+    }
+   ],
+   "arm_x": -450.0,
+   "n_frames": 686,
+   "robot_time_s": 39.3,
+   "max_force_N": 0.0,
+   "force_mode_N": 100.0,
+   "payload_kg": 0.0,
+   "tool_kg": 2.33,
+   "audit": {
+    "frames": 686,
+    "frames_in_collision": 0,
+    "frames_movers": 0,
+    "first_bad": [],
+    "bad_frames": [],
+    "min_clearance_mm": 3.0,
+    "min_clearance_pair": [
+     "wand (ATEX vacuum wand, collar, crevice tool)",
+     "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)"
+    ],
+    "min_clearance_frame": 594,
+    "peak_torque_pct": 35.4,
+    "peak_torque_joint": "elbow",
+    "tip": {
+     "mass_kg": 300.9,
+     "cog_mm": [
+      15,
+      27,
+      379
+     ],
+     "cog_margin_mm": 198.0,
+     "force_N": 0.0,
+     "tips_at_N": null,
+     "tips_about": null,
+     "slides_at_N": null,
+     "factor": 1.98
+    },
+    "tip_frame": 582
+   },
+   "plan_s": 62.1,
+   "audit_s": 34.1,
+   "note": "",
+   "variants_tried": [
+    {
+     "variant": {
+      "arm_x": -450.0
+     },
+     "ok": true,
+     "failed_step": null,
+     "bad_frames": 0
+    }
+   ]
+  }
+ ],
+ "runtime_s": 354.4
+}
