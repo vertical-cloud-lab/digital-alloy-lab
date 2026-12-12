@@ -603,6 +603,10 @@ def supply(zb, two=True, inlet_port=None):
     ym = (Y_CYL[0] + Y_CYL[1]) / 2 if two else -66.5 - GP_.JR["W"] / 2 - 5.0
     st = GP_.justrite_35306(cyl_y=tuple(y - ym for y in ys)).placed((JR_X0, ym, zf))
     lay.part("Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306)", st, "G2")
+    # #409: the stand anchored to the slab and each cylinder held twice (ft_stability.py: loose, it tips at 7.5 deg)
+    fx_ = GP_.justrite_fixings(cyl_y=tuple(y - ym for y in ys)).placed((JR_X0, ym, zf))
+    lay.part("Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6)", fx_,
+             "B6")
     cyls = []
     for k, yc in enumerate(ys):
         c = GP_.cylinder_300().placed((X_CYL, yc, zf + GP_.JR["t"]), xdir=(1, 0, 0) if two else (0, -1, 0))

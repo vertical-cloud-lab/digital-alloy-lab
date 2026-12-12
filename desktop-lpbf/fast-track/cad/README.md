@@ -35,6 +35,8 @@ It extends the study in [`../README.md`](../README.md).
 | [`ft_shutter.py`](ft_shutter.py) → [`out/shutter_check.json`](out/shutter_check.json) | #413: the Ø40 hopper's backup outlet shutter (parts.csv M3s), drawn with `build("FT-1", bed="d40", shutter=True)`; `check` runs it closed and lifted against the model ([above](#the-ø40-hoppers-slit-and-shutter-413-2026-12-12)) |
 | [`ft_hopper_render.py`](ft_hopper_render.py) → [`../img/hopper_413_*.png`](../img/) | #413: the hopper's outlet before and after the re-cut (sections and views) |
 | [`ft_doser.py`](ft_doser.py) | #363: FT-1's planned upgrade, #354's doser line on its fixed bridge, drawn with `build("FT-1", bed="t3", doser=True)` ([below](#the-merged-model-363-2026-12-10-the-doser-bridge-the-dumps-glands-and-what-is-still-open)) |
+| [`vendor/enclosure-frame/ef_fixture.py`](vendor/enclosure-frame/ef_fixture.py) | #409: the bench (Global Industrial 606987BL) and what holds the machine to it and to the room (B1–B8, B10; B9 is in `ft_electrical.stand`), shared with the FE ([below](#fixturing-to-the-bench-and-the-room-409-2026-12-12)) |
+| [`ft_fixture_check.py`](ft_fixture_check.py) → [`out/fixture-clashes.json`](out/fixture-clashes.json) | #409: the fixturing's clash check in every state (quick; `ft_checks.py`'s full run covers every part) |
 | [`out/grades.md`](out/grades.md) | #363: every part the six reconstructions' `FIDELITY.md` files still grade C or D, with why and what would raise it |
 | [`ft_cooling.py`](ft_cooling.py) → `out/ft-cooling.step`, [`out/cooling-route.json`](out/cooling-route.json), [`../img/cad-cooling.png`](../img/cad-cooling.png), [`../img/cad-cooling-skid.png`](../img/cad-cooling-skid.png) | #411: the building chilled-water option, a skid on a drip tray under the laser and its insulated route from the atomizer's chilled-water valves (the room layout is assumed; [`../cooling/README.md`](../cooling/README.md)) |
 | `out/ft-0.step`, `out/ft-1.step`, `out/ft-1v.step`, `out/ft-1-thorlabs.step` | the machines as STEP assemblies |
@@ -72,6 +74,45 @@ PyVista, python-fcl and trimesh.
 ![The five states](../img/cad-progression.png)
 
 ![Each state built up from the one before](../img/cad-progression.gif)
+
+## Fixturing to the bench and the room (#409, 2026-12-12)
+
+[`../analysis/out/fea/fixturing.md`](../analysis/out/fea/fixturing.md) has the parts, the FE and the stability checks.
+
+**The bench.** Every state now stands on a real one, Global Industrial's 606987BL (B1): 72 × 36 in., a 1-3/4 in.
+maple top, 2 in. square legs on glides, 36 in. high. It keeps the drawn bench's front and left edges and grows
+124 mm to the back and 323 mm to the right.
+
+**What holds things to it** (`ef_fixture.py`, one function a part, shared with `analysis/fea/ft_fixture.py`):
+
+| ID | Part | What it holds | Drawn by |
+|---|---|---|---|
+| B2 | foot plates | the front posts, in place of round 3's L feet | `front_foot_plates` |
+| B3 | M6 hold-downs | the base rails | `base_rail_bolts` |
+| B4 | six chocks into B8's inserts | the laser | `laser_chocks` |
+| B5 | a 1/2 in. base plate, and a tie from the wall onto the boom's back end (two M6) | the fiber mast | `mast_base`, `boom_wall_tie` |
+| B6 | anchors and a chain for each cylinder | the argon stand | `gv_parts` |
+| B7 | clips under the bench with Titen HD anchors | the bench, to the floor | `bench_floor_anchors` |
+| B9 | base plates, one under every post | the cabinet stand's uprights and #408's table's legs | `ft_electrical.stand` (`STAND_PLATE`, `LEG_PLATE`) |
+| B10 | eight knee braces | the base frame's support posts | `base_knee_supports` |
+
+`lo_parts.fiber_supports` adds a tie from the drop to the mast and makes the reel's disc 1/4 in. on four M6.
+
+**Clashes.** `ef_fixture.JOINTS` lists the designed contacts: bolts through plates, anchors through clips, brackets
+on posts. `ft_checks.py` reads them. [`ft_fixture_check.py`](ft_fixture_check.py) intersects every fixturing part
+with every part it touches ([`out/fixture-clashes.json`](out/fixture-clashes.json)). The parts are clash-free in
+S1, S2, FT-0, FT-1 and FT-1V. These things moved to get there:
+- the LED drivers on the bench went in front of the right foot plate (`mon_parts.BENCH`);
+- B9's back plate got a 25 mm corner chamfer, for FT-1V's HEPA cradle;
+- in the merge with #408 (2026-12-12), the table's two legs went onto B9 plates too: the uprights' plate turned end
+  for end, its heel toward the bench's right end, which the old bench didn't reach (#408 drew its legs' 6 mm plates
+  inside x 630, y 430). The left leg's plate is notched 39.5 × 14 mm and has no bracket on its inner face, so it
+  stays 1.7 mm clear of the PicoScope. The interlock-station cable ran along the old bench's edge at x 635.5, where
+  the left leg's foot now is; it runs at x 735 instead (`STATION_X`), past the plates.
+
+**Assumed, not measured:**
+- The wall is 146 mm behind the bench (`WALL_Y` 700).
+- The Zaber 48 V cord is drawn lying over a chock, the right foot plate and its bolt heads; it is not rerouted.
 
 ## The Ø40 hopper's slit and shutter (#413, 2026-12-12)
 
@@ -173,7 +214,10 @@ parked dose's heap ahead of the cord.
   and the back knee braces). A re-run needs those modeled in `ft_struct.py` and `ft_joints.py` first. Scaling alone,
   if the head's mass dominated the first mode, would give 62.0 Hz × √(7.14/9.67) ≈ 53 Hz, under the 60 Hz minimum.
   That is an upper bound on the drop (the frame's own mass moves too), but it is enough that the FEA should be re-run
-  before the frame is ordered. The head plate's window, the top flange's slot and notch, and the g2 gusset moved from
+  before the frame is ordered. #409's `ft_fixture.py` runs the frame on its base frame and bench with the current
+  10.37 kg: 42.9 Hz on a rigid base and 33.2 Hz on the anchored bench, for the first mode that moves the spot on the
+  bed by half the motion or more ([`fixturing.md`](../analysis/out/fea/fixturing.md) §3).
+  The head plate's window, the top flange's slot and notch, and the g2 gusset moved from
   y 15 to 22 are not in fab's MK-09a/d/e yet: their setups need re-posting in FreeCAD CAM.
 - **#361's gas findings**, still open ([`vendor/gas-vacuum/FLOW.md`](vendor/gas-vacuum/FLOW.md)):
   - *The box sits at +21.3 mbar while lasing* with a clean HEPA, and +22.8 with a loaded one, so no relief fits
@@ -659,8 +703,8 @@ grades each part A to D with its source; none is D). [`ft_electrical.py`](ft_ele
 through one call at the end of `ft_model.build()`. It takes out the envelopes (the PC box, the head's supply box, the
 safety box, the lamp, the fan, the head cables) and adds what the model didn't draw:
 
-- **The control cabinet**, a Saginaw SCE-24H2408LP (24 x 24 x 8 in.), on its own T-slot stand at the bench's right
-  end with its door to +x. Its four DIN rails carry:
+- **The control cabinet**, a Saginaw SCE-24H2408LP (24 x 24 x 8 in.), on its own T-slot stand toward the bench's
+  right end with its door to +x. The stand is #408's table on #409's B9 plates (merged 2026-12-12). Its four DIN rails carry:
   - the breakers and terminals;
   - the Pi I/O node (a Pi 5 with the MCC 134 and MCC 128, on a DIN plate) and its eight Weidmüller MOS output modules;
   - the G9SE safety relay, the K1 and K2 contactors, the relays, and the SSRs on their heat sinks;
@@ -670,8 +714,10 @@ safety box, the lamp, the fan, the head cables) and adds what the model didn't d
 
   *Mounts checked by FEA in #408* ([`analysis/out/fea/cabinet.md`](../analysis/out/fea/cabinet.md)):
   - The stand's two uprights are braced into a table: front legs, a cross-bar the cabinet's bottom bolts to,
-    and side rails. On the uprights alone, the cabinet rocked at 3.7 Hz. On the table it sags under 1 mm, but
-    with 80/20's bolted joints it still sways fore and aft at about 8.4 Hz (7.9-9.4 Hz), under the stand's 10 Hz
+    and side rails. Since the merge with #409 (2026-12-12) every post stands on a B9 plate through-bolted to the
+    bench ([`fixturing.md`](../analysis/out/fea/fixturing.md) §2a). On the uprights alone, the cabinet rocks at
+    3.6 Hz. On the table it sags under 1 mm (10.9 Hz with rigid joints). With 80/20's bolted joints it still sways
+    fore and aft at about 8.9 Hz (8.3-9.7 Hz; #408's 6 mm plates gave 7.9-9.4 Hz), under the stand's 10 Hz
     criterion. A tap test on the built table gives the real figure.
   - Rail A is TS35 x 15, 1.5 mm, for the SDR-240.
   - Rail C is screwed every 50 mm, for K1, K2 and the SSRs; the other rails every 100 mm. Every rail screw is an
