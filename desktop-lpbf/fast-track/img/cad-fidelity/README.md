@@ -64,5 +64,9 @@ nipple, elbow, feedthroughs and flare adapter (A or B).
   key, whether there are two switches, and where a 96 mm body goes clear of the latch all need a person.
 - **`parts.csv`'s MON4 line has no cage cube.** It lists the rest of the photodiode branch but not the CCM1-P01 the
   branch now turns up through, and it still cuts the rods to 45. On the cube they are 41.
+- **`fab/parts.py`'s MK-22a still sits on the mirror block.** Its position note reads "the face on the mirror
+  block", as before #363's merge. The merge stood the plate 17 mm off the block on two Ø6 × 17 M4 standoffs, which
+  neither `fab/parts.py` nor `parts.csv` lists. Nothing yet says how the cube is fixed to the plate's −x face: no
+  screws or rods are drawn between them.
 - **Video v3's build order.** The head and lens go in at 18.9 s of chapter 1, before the MK-09 flange plate that holds
   them (21.3 s). This is left for video v4 (#363).
