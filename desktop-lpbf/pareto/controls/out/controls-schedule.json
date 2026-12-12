@@ -604,6 +604,78 @@
    ]
   }
  },
+ "crew_sensitivity": {
+  "bundle": "as drawn, staged build, lab PC, borrowed circuits",
+  "case": "exp",
+  "runs": {
+   "expected lead, 2 people": {
+    "parts_ready": "2026-12-21",
+    "cabinet_ready": "2026-12-29",
+    "cabinet_rest_ready": "2027-01-05",
+    "slack_days": {
+     "laser on a circuit, scan card and PC (S1 checks start)": 0,
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -7,
+     "the rest of the cabinet (FT-1 re-commission starts)": -8
+    },
+    "first_coupons": "2027-01-12"
+   },
+   "expected lead, 3 people": {
+    "parts_ready": "2026-12-21",
+    "cabinet_ready": "2026-12-28",
+    "cabinet_rest_ready": "2026-12-30",
+    "slack_days": {
+     "laser on a circuit, scan card and PC (S1 checks start)": 0,
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -6,
+     "the rest of the cabinet (FT-1 re-commission starts)": -2
+    },
+    "first_coupons": "2027-01-08"
+   },
+   "expected lead, 4 people": {
+    "parts_ready": "2026-12-21",
+    "cabinet_ready": "2026-12-23",
+    "cabinet_rest_ready": "2026-12-29",
+    "slack_days": {
+     "laser on a circuit, scan card and PC (S1 checks start)": 0,
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -1,
+     "the rest of the cabinet (FT-1 re-commission starts)": -1
+    },
+    "first_coupons": "2027-01-07"
+   },
+   "expedited panel parts, 2 people": {
+    "parts_ready": "2026-12-18",
+    "cabinet_ready": "2026-12-28",
+    "cabinet_rest_ready": "2027-01-04",
+    "slack_days": {
+     "laser on a circuit, scan card and PC (S1 checks start)": 0,
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -6,
+     "the rest of the cabinet (FT-1 re-commission starts)": -7
+    },
+    "first_coupons": "2027-01-11"
+   },
+   "expedited panel parts, 3 people": {
+    "parts_ready": "2026-12-18",
+    "cabinet_ready": "2026-12-23",
+    "cabinet_rest_ready": "2026-12-29",
+    "slack_days": {
+     "laser on a circuit, scan card and PC (S1 checks start)": 0,
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -1,
+     "the rest of the cabinet (FT-1 re-commission starts)": -1
+    },
+    "first_coupons": "2027-01-07"
+   },
+   "expedited panel parts, 4 people": {
+    "parts_ready": "2026-12-18",
+    "cabinet_ready": "2026-12-23",
+    "cabinet_rest_ready": "2026-12-28",
+    "slack_days": {
+     "laser on a circuit, scan card and PC (S1 checks start)": 0,
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -1,
+     "the rest of the cabinet (FT-1 re-commission starts)": 0
+    },
+    "first_coupons": "2027-01-07"
+   }
+  }
+ },
  "results": {
   "as drawn, base Dell PC": {
    "low/1p": {

@@ -24,6 +24,7 @@ cabinet's working days add to the path; the figure is the larger of the two (a l
 """
 from __future__ import annotations
 
+import copy
 import csv
 import datetime as dt
 import json
@@ -248,6 +249,29 @@ def bundle_cost(bundle: dict, opts: dict) -> dict:
                 overlap_rows=shared, byu_hours=[round(h + extra_h, 1) for h in dh])
 
 
+CREW_SENS = "as drawn, staged build, lab PC, borrowed circuits"
+
+
+def crew_sensitivity(opts: dict, d: dict, tasks: dict, hol) -> dict:
+    """The staged bundle, expected hours, with a dedicated cabinet crew of 2-4 people beside the schedule's own two
+    ("parts limit" knock-on), with the panel parts at their expected lead and expedited to their low lead (2-day
+    shipping; the O2 analyzer, scan card and switches still plug in at the end). Crowding in one cabinet is not
+    modeled: with three or four people, the back panel, the door and the cables are built on the bench in parallel."""
+    b = BUNDLES[CREW_SENS]
+    fast = copy.deepcopy(opts)
+    for p in b["parts"]:
+        if p not in LATE:
+            fast[p]["lead_days_exp"] = fast[p]["lead_days_low"]
+    out = {}
+    for label, o in (("expected lead", opts), ("expedited panel parts", fast)):
+        for people in (2, 3, 4):
+            r = plan(b, o, d, tasks, hol, people, 1)
+            out[f"{label}, {people} people"] = dict(
+                parts_ready=r["parts_ready"], cabinet_ready=r["cabinet_ready"], cabinet_rest_ready=r["cabinet_rest_ready"],
+                slack_days=r["slack_days"], first_coupons=r["first_coupons_with_controls"])
+    return out
+
+
 def main():
     d, tasks, hol = load_schedule()
     opts = read_options()
@@ -260,11 +284,13 @@ def main():
                      for i, case in enumerate(("low", "exp", "high")) for people in (1, 2)}
         gates[name] = gate_bundle(b, G, gate_log)
         costs[name] = bundle_cost(b, opts)
+    sens = crew_sensitivity(opts, d, tasks, hol)
     OUT.mkdir(exist_ok=True)
     (OUT / "controls-schedule.json").write_text(json.dumps(dict(
         schedule=str(SCHED.relative_to(HERE.parents[2])), order_day=d["order_day"], holidays=d["holidays"],
         h_per_day=H_PER_DAY, in_schedule=IN_SCHEDULE, gate=dict(source=gate_src, version=G.GATE_VERSION),
-        bundle_gate=gates, bundle_cost=costs, results=res), indent=1))
+        bundle_gate=gates, bundle_cost=costs, crew_sensitivity=dict(bundle=CREW_SENS, case="exp", runs=sens),
+        results=res), indent=1))
     lines = ["# Controls and circuits against the fast-track schedule (written by schedule.py)", "",
              "## Each bundle in one line (expected case, 2 people)", "",
              "| Bundle | Gate | Cost: low / exp / high | Without the safety run's parts | BYU hours | Cabinet ready for "
@@ -283,6 +309,17 @@ def main():
                   "parts' drops the rows whose parts the safety run's options.csv prices too (G9SE and station, D4NS, "
                   "OX-6, the trace analyzer, a new circuit), for adding to that run's total. BYU hours: hours.py's "
                   "total for all subsystems, plus the circuit and supply rows' own hours (estimates).", "",
+             f"## A dedicated cabinet crew ({CREW_SENS}, expected hours)", "",
+             "| Panel parts | Cabinet crew | Parts in | Cabinet ready for FT-0 / all | First coupons (goal Jan 8, "
+             "threshold Feb 1) |", "|---|---:|---|---|---|"]
+    for k, v in sens.items():
+        lab, crew = k.split(", ")
+        lines.append(f"| {lab} | {crew} | {v['parts_ready']} | {v['cabinet_ready']} / {v['cabinet_rest_ready']} | "
+                     f"{v['first_coupons']} |")
+    lines += ["", "The crew is beside the schedule's own two people (the parts-limit knock-on). Expedited: the panel "
+                  "parts at their low lead in options.csv (2-day shipping, estimate). Crowding in one cabinet is not "
+                  "modeled; with three or four people the back panel, the door and the cables are built on the bench in "
+                  "parallel (estimate).", "",
              "## Details", "",
              f"Orders out {d['order_day']}; working days skip weekends and {', '.join(d['holidays'])} "
              f"(flat/schedule_flat.py). Need-by dates are the starts of the schedule's tasks (expected case, its own "

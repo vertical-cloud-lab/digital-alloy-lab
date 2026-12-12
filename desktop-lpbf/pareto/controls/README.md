@@ -85,7 +85,10 @@ gives is labeled an estimate.
    The first date in each pair assumes another pair of hands builds the cabinet; the second assumes the schedule's own
    two people build it while their other work waits. With holidays not counted, 3 weeks is Jan 8 and 6 weeks is Feb 1
    (15 and 30 working days from Dec 14). So the best bundles take about 3.5-4 weeks, and only the panel shop misses 6.
-   With one person, the staged build gives Jan 22-27. These are rough knock-ons, not a leveled schedule. The safety
+   With one person, the staged build gives Jan 22-27. **The 3-week goal (Jan 8) needs a crew of three on the
+   cabinet** beside the schedule's two, from the day its parts arrive: Jan 8, or Jan 7 with the panel parts shipped
+   2-day. A fourth person adds a day at most ([`controls-schedule.md`](out/controls-schedule.md), crew table;
+   crowding in one cabinet is not modeled). These are rough knock-ons, not a leveled schedule. The safety
    run's field evaluation (IFC §319.3.2) needs the assembled machine, so it can't start until the cabinet is done.
 5. **Ready-made control hardware: stock is fine, and the PC is the risk.** Prices and leads are today's reads
    (expected lead in calendar days to BYU; [`options.csv`](options.csv) has the low and high values):
@@ -258,6 +261,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   - Duration: 82 h of BYU work (50-139 h) divided by the crew's hours. About 38 h of it (25-64 h) comes before
     FT-0's purge and heat, and the rest before FT-1 re-commission.
   - Start: when the panel parts arrive, about 7 calendar days after ordering (working day 5).
+  - Crew: three people on the cabinet beside the schedule's two reach first coupons on Jan 8 (the 3-week goal); two
+    reach Jan 11-12 (`crew_sensitivity` in `controls-schedule.json`).
   - The field evaluation can only start once the cabinet is done.
   - Machine-readable figures: [`out/controls-schedule.json`](out/controls-schedule.json).
 - **Laser integration hours** are in the `CTL-SW-*` rows (14.8 h for the YLR-AC series).

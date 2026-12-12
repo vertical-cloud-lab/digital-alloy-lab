@@ -16,6 +16,19 @@
 
 Cost: the bundle's rows in options.csv (circuits, PC, panel parts, I/O, safety relay and station, switches, O2 analyzers, box pressure, cord and lockouts), at each row's low, expected and high. The laser, the scan head and the safety run's own items are not in it. 'Without the safety run's parts' drops the rows whose parts the safety run's options.csv prices too (G9SE and station, D4NS, OX-6, the trace analyzer, a new circuit), for adding to that run's total. BYU hours: hours.py's total for all subsystems, plus the circuit and supply rows' own hours (estimates).
 
+## A dedicated cabinet crew (as drawn, staged build, lab PC, borrowed circuits, expected hours)
+
+| Panel parts | Cabinet crew | Parts in | Cabinet ready for FT-0 / all | First coupons (goal Jan 8, threshold Feb 1) |
+|---|---:|---|---|---|
+| expected lead | 2 people | 2026-12-21 | 2026-12-29 / 2027-01-05 | 2027-01-12 |
+| expected lead | 3 people | 2026-12-21 | 2026-12-28 / 2026-12-30 | 2027-01-08 |
+| expected lead | 4 people | 2026-12-21 | 2026-12-23 / 2026-12-29 | 2027-01-07 |
+| expedited panel parts | 2 people | 2026-12-18 | 2026-12-28 / 2027-01-04 | 2027-01-11 |
+| expedited panel parts | 3 people | 2026-12-18 | 2026-12-23 / 2026-12-29 | 2027-01-07 |
+| expedited panel parts | 4 people | 2026-12-18 | 2026-12-23 / 2026-12-28 | 2027-01-07 |
+
+The crew is beside the schedule's own two people (the parts-limit knock-on). Expedited: the panel parts at their low lead in options.csv (2-day shipping, estimate). Crowding in one cabinet is not modeled; with three or four people the back panel, the door and the cables are built on the bench in parallel (estimate).
+
 ## Details
 
 Orders out 2026-12-14; working days skip weekends and 2026-12-24, 2026-12-25, 2026-12-31, 2027-01-01, 2027-01-18 (flat/schedule_flat.py). Need-by dates are the starts of the schedule's tasks (expected case, its own 2 people). BYU hours exclude the safety chain and the supervisor bring-up, which the schedule already carries; 6 productive hours a person a day (estimate). Slack is calendar days: negative = late.
