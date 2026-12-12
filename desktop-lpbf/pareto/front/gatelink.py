@@ -161,7 +161,8 @@ def _volts(circuit_key: str) -> str:
     return "120" if circuit_key.startswith("120") else "208"
 
 
-def circuits_for(laser: str, las_circuit: str, cooling: str, plan: str, optimistic: bool) -> list[dict]:
+def circuits_for(laser: str, las_circuit: str, cooling: str, plan: str, optimistic: bool,
+                 cool_level: str = "loop") -> list[dict]:
     """The gate's electrical.circuits for a laser and a circuit plan."""
     g = LASER_GATE[laser]
     v = _volts(las_circuit)
@@ -188,9 +189,9 @@ def circuits_for(laser: str, las_circuit: str, cooling: str, plan: str, optimist
                   assigned_to=None, new=True),
              dict(id="new 120 V 20 A (cabinet)", volts=120, breaker_a=20, receptacle_a=20, loads_a=[machine_a],
                   assigned_to=None, new=True)]
-    if cooling == "water":
-        c.append(dict(id="counter circuit (chiller)", volts=120, breaker_a=20, receptacle_a=20, loads_a=[6.0],
-                      assigned_to=None, confirmed_free="pending"))
+    if cooling == "water" and cool_level == "chiller":      # #411's fallback: the chiller on a circuit of its own
+        c.append(dict(id="new 120 V 20 A (chiller)", volts=120, breaker_a=20, receptacle_a=20, loads_a=[9.0],
+                      assigned_to=None, new=True))
     return c
 
 
@@ -208,7 +209,7 @@ def gate_design(d: dict, las_meta: dict, optimistic: bool = False) -> dict:
                     "fiber_termination": "affixed_collimator" if (g["fiber"] or known) else None},
           "powder": {"field_eval_prebooked": d.get("field_eval") == "prebooked"},
           "electrical": {"circuits": circuits_for(d["laser"], las_meta["circuit"], las_meta["cooling"],
-                                                  d.get("circuits", "A"), optimistic)}}
+                                                  d.get("circuits", "A"), optimistic, d.get("cooling") or "loop")}}
     if d.get("chamber") == "cube":
         # Gate 1.6+ makes a change of enclosure type restate every type-dependent field (gate.TYPE_DEPENDENT). The cube
         # is the chamber run's CH-07 as the safety run encodes it (safety/out/sibling-chamber-gate.json; safety README,
@@ -234,7 +235,7 @@ def _check_cached(key):
     return r
 
 
-GATE_VARS = ("laser", "chamber", "circuits", "field_eval", "site", "pump", "handling", "_kit_missing")
+GATE_VARS = ("laser", "cooling", "chamber", "circuits", "field_eval", "site", "pump", "handling", "_kit_missing")
 
 
 def check(d: dict, las_meta: dict, optimistic: bool = False) -> dict:

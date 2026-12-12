@@ -35,7 +35,7 @@ TARGET_WEEKS = (3.0, 6.0)
 TARGET_PRICE = 35000.0
 
 # the toggles held at one level in the default run (their other levels are costed one at a time in options.md)
-HELD = dict(site="buy", handling="glove_bag", cylinder="wall", pump="yes", controls="rtc4_refurb_pc",
+HELD = dict(cooling="loop", site="buy", handling="glove_bag", cylinder="wall", pump="yes", controls="rtc4_refurb_pc",
             monitoring="deferred")
 
 
@@ -44,7 +44,8 @@ def design_id(d):
     if d["family"] != "diy":
         return f"{d['family']}-c{d['crew']}-{d['site']}" + (f"-{fe}" if fe else "")
     parts = [d["laser"], d["chamber"], d["bed"], d["t3_route"] if d["t3_route"] != "na" else "",
-             "gasbo" if d.get("t3_gas") == "bo" else "",
+             {"bo": "gasbo", "recipe110": "gasr110"}.get(d.get("t3_gas"), ""),
+             {"recipe47": "gasr47", "drawn32": "gas32"}.get(d.get("d40_gas"), ""),
              "thor" if d["piston"] == "thorlabs" else "zab", d["powder"], d["frame"], d["route"], d["dump"],
              d["window"], f"circ{d.get('circuits', 'A')}", fe, f"c{d['crew']}"]
     extra = [f"{k}={d[k]}" for k in HELD if d.get(k) not in (None, "na", HELD[k])]

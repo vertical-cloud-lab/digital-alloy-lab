@@ -52,7 +52,8 @@ if ftlib.OSH_PICKUP:       # picked up in Spanish Fork on the ship day (the synt
 # safety chain. FT-0's part (heaters, O2, gas, 30 % of the I/O) holds FT-0's purge and heat; the rest holds FT-1's
 # re-commission. Hours low / expected / high (estimates).
 CAB_H = dict(ft0=(25.0, 38.0, 63.8), rest=(24.8, 44.2, 74.8))
-CAB_PEOPLE, CAB_H_PER_DAY = 2, 6.0
+CAB_PEOPLE, CAB_H_PER_DAY = int(__import__("os").environ.get("FRONT_CAB_PEOPLE", "2")), 6.0
+FAC_COOL = "Facilities: the water-cooled laser's cooling (loop tie-in or chiller circuit)"
 CAB_T0 = "cabinet wired: heaters, O2, gas (controls run)"
 CAB_T1 = "the rest of the cabinet (controls run)"
 CAB_SRC = ("desktop-lpbf/pareto/controls/hours.py and schedule.py (staged build, 2 people at 6 h a day; "
@@ -90,8 +91,11 @@ def lv(d, var):
 # ---- lines --------------------------------------------------------------------------------------------------------
 def lines_for(d):
     L = copy.deepcopy(BASE["bought"])
+    air = lv(d, "laser").meta["cooling"] == "air"
     for var in S.ORDER:
         if var == "family" or d.get(var) in (None, "na"):
+            continue
+        if var == "cooling" and air:            # an air-cooled laser's recirculator comes with its laser level
             continue
         x = lv(d, var)
         if x.remove:
@@ -199,6 +203,11 @@ def task_patch(d, t3pieces_wd=None, cube_wd=None):
             if n in scale and n in t:
                 (a, b), deps, bb, st = t[n]
                 t[n] = ((a * k, b * k), deps, bb, st)
+        if lv(d, "laser").meta["cooling"] == "water" and d.get("cooling") in S.LEVELS["cooling"]:
+            cm = lv(d, "cooling").meta
+            t[FAC_COOL] = ((cm["fac_wd"][0], cm["fac_wd"][2]), [], cm["fac_text"], "approvals")
+            dur, deps, b, st = t["S2 FULL POWER INTO THE DUMP"]
+            t["S2 FULL POWER INTO THE DUMP"] = (dur, deps + [FAC_COOL], b, st)
         per_day = CAB_PEOPLE * CAB_H_PER_DAY
         t[CAB_T0] = ((CAB_H["ft0"][0] / per_day, CAB_H["ft0"][2] / per_day), [], CAB_SRC, "FT-0")
         t[CAB_T1] = ((CAB_H["rest"][0] / per_day, CAB_H["rest"][2] / per_day), [CAB_T0], CAB_SRC, "FT-1")
@@ -207,6 +216,8 @@ def task_patch(d, t3pieces_wd=None, cube_wd=None):
             t[n] = (dur, deps + [c], b, st)
         return t
     tasks_for.exp = {k: v[1] for k, v in gt.items()}
+    if lv(d, "laser").meta["cooling"] == "water" and d.get("cooling") in S.LEVELS["cooling"]:
+        tasks_for.exp[FAC_COOL] = lv(d, "cooling").meta["fac_wd"][1]
     tasks_for.exp[CAB_T0] = CAB_H["ft0"][1] / (CAB_PEOPLE * CAB_H_PER_DAY)
     tasks_for.exp[CAB_T1] = CAB_H["rest"][1] / (CAB_PEOPLE * CAB_H_PER_DAY)
     return tasks_for
@@ -249,8 +260,12 @@ def argon_powder(d, sched, lines):
     ap = LC.argon_powder()                               # the Ø40 bed: lean_cost's
     bed = lv(d, "bed").meta
     if d["bed"] not in ("t3", "d40_then_t3"):
-        return dict(argon=tri(*ap["argon_usd"]), powder=tri(*ap["powder_usd"]), m3=ap["total_m3"], g=ap["powder_g"],
-                    note=f"lean_cost.argon_powder(): {ap['total_m3'][0]:.0f}-{ap['total_m3'][1]:.0f} std m3")
+        dl = S.LEVELS.get("d40_gas", {}).get(d.get("d40_gas", "na"))
+        k = (dl.meta.get("lpm", 27.0) / 27.0) if dl is not None and dl.meta else 1.0   # lean_cost's 27 L/min
+        return dict(argon=tri(*[x * k for x in ap["argon_usd"]]), powder=tri(*ap["powder_usd"]),
+                    m3=tuple(x * k for x in ap["total_m3"]), g=ap["powder_g"],
+                    note=f"lean_cost.argon_powder() at 27 L/min, x {k:.2f} for the nozzle's flow: "
+                         f"{ap['total_m3'][0] * k:.0f}-{ap['total_m3'][1] * k:.0f} std m3")
     p = F.purge()[-1]
     gl = S.LEVELS.get("t3_gas", {}).get(d.get("t3_gas", "na"))
     lpm = gl.meta.get("lpm", 86.0) if gl is not None else 86.0
@@ -307,8 +322,11 @@ def subscores(d):
     basis["process"] = (f"{las['power_W']:.0f} W: {las['build_rate']:.2f} cm3/h AlSi10Mg at the 76 um spot against the "
                         f"13.65 cm3/h the head's speed allows (configurations.csv, simulated process window)")
     gl = S.LEVELS.get("t3_gas", {}).get(d.get("t3_gas", "na"))
-    if gl is not None and gl.meta.get("gas"):            # this run's SAASBO pick (bo_t3gas.py): coarse, scaled
+    if gl is not None and gl.meta.get("gas"):            # the T3 nozzle setting (gas run, or this run's SAASBO pick)
         g = gl.meta["gas"]
+    dl = S.LEVELS.get("d40_gas", {}).get(d.get("d40_gas", "na"))
+    if dl is not None and dl.meta.get("gas"):            # the Ø40 nozzle setting (gas run, mesh-checked)
+        g = dl.meta["gas"]
     ratio = g["shear_Pa"] / LIFT_PA
     if g.get("shear_hi_Pa"):
         hi_ratio = g["shear_hi_Pa"] / LIFT_PA
@@ -498,10 +516,8 @@ def circuit_cost(d, las):
     if oid not in found:
         c = S.CIRCUITS[las["circuit"]]["usd"]
         return list(tri(*c)), 0.0, "space.CIRCUITS (controls rows not found)"
-    if las["cooling"] == "water":                       # the chiller on a counter circuit Facilities confirms
-        usd = [usd[0], usd[1] + 250.0, usd[2] + 750.0]
-    return usd, h, (f"plan {d.get('circuits', 'A')}: {', '.join(found)} ({GLK.options('controls')[1]})"
-                    + ("; chiller receptacle, estimate" if las["cooling"] == "water" else ""))
+    # a water-cooled laser's cooling (loop or chiller with its circuit) is a line of the cooling level (#411)
+    return usd, h, f"plan {d.get('circuits', 'A')}: {', '.join(found)} ({GLK.options('controls')[1]})"
 
 
 def kit_usd(extra_s2_pairs=0):
@@ -603,7 +619,7 @@ def evaluate(d, detail=False):
             shop = [shop[i] + h[i] for i in range(3)]
     las = lv(d, "laser").meta
     for var, key in (("piston", "changes_h"), ("powder", "redraw_h"), ("window", "redraw_h"), ("frame", "hours"),
-                     ("monitoring", "hours"), ("t3_gas", "redraw_h")):
+                     ("monitoring", "hours"), ("t3_gas", "redraw_h"), ("d40_gas", "redraw_h")):
         x = S.LEVELS[var].get(d.get(var, "na"))
         h = x.meta.get(key, (0.0, 0.0)) if x is not None else (0.0, 0.0)
         changes = [changes[0] + h[0], changes[1] + h[1]]

@@ -47,14 +47,16 @@ XOM = {r["piece"]: r for r in read_csv(FT / "fab" / "out" / "xometry-quotes.csv"
 #   #412 safety kit (S7-S28, and S2 now six pairs), #408 the cabinet's braced table (C6b), and #409's bench and
 #   fixturing (B1-B10), read from its branch (it is still reconciling the cabinet stand with #408, so not merged).
 # Each kit line holds the first task that needs it (the order network's own task names).
-OSH_PICKUP = True            # OSH Cut is in Spanish Fork: BYU picks parts up on the ship day, no transit
+import os  # noqa: E402
+OSH_PICKUP = os.environ.get("FRONT_OSH_PICKUP", "1") == "1"   # OSH Cut is in Spanish Fork: picked up on the ship day
 FIX_REF = "7dd2f8c8"        # origin/claude/ft-fixturing-20261212, read 2026-12-12 ~19:10 UTC
 T_BENCH, T_ARM, T_DUMP = "S1 optics bench assembled", "S2 interlocks wired and proven", "S2 FULL POWER INTO THE DUMP"
 T_PURGE, T_POWDER, T_BOX = "FT-0 purge and heat (O2 log)", "FT-0 FIRST TRACKS", "FT-0 assembled in the box"
 KIT = {   # id: (task its arrival holds, vendor key, why)
     "S7": (T_ARM, "Thorlabs", "lit door sign: the supervisor won't arm with it dark (ftctl DOOR_SIGN_DARK)"),
     "S8": (T_ARM, "Digi-Key", "the door sign's K5 relay, fuse and lead to the Pi"),
-    "S9": (T_DUMP, "Laservision USA", "service barrier ring: the open-path alignment at <= 30 W comes before full power"),
+    "S9": (os.environ.get("FRONT_BARRIER_TASK", T_DUMP), "Laservision USA",
+           "service barrier ring: the open-path alignment at <= 30 W comes before full power"),
     "S10": (T_DUMP, "Thorlabs", "the barrier's NOTICE sign"),
     "S11": (T_ARM, "Uline", "posted procedures and the authorized-user list"),
     "S12": (T_ARM, "Uline", "eyewear dispenser by the strip doors"),
@@ -130,8 +132,10 @@ def _place_new_lines():
         q = float(PARTS[i]["FT1"] or 0)
         LC.KEEP[i] = (q, why)
         LC.VENDOR[i] = vk
-        LC.GATE[i] = task
-        MO.GATE[i] = task
+        LC.GATE[i] = task if task != "later" else T_DUMP
+        MO.GATE[i] = task if task != "later" else T_DUMP
+        if task == "later":      # sensitivity: bought for service, after first full power; holds no task
+            MO.LATER[i] = (T_DUMP, 0, "the barrier only for service (sensitivity)")
     LC.KEEP["S2"] = (float(PARTS["S2"]["FT1"]), "laser safety glasses: six pairs (#412)")
     LC.DROP["H2c"] = "#408's shelf for FT-0's LRS-350-24: the lean build runs H2b's 600 W supply from FT-0 on"
     for i, r in FIX_ROWS.items():
@@ -154,6 +158,11 @@ def bought_lines():
     """lean_cost.bought_lines() with the kit's and fixturing's lines on the task each holds."""
     out = LC.bought_lines()
     for ln in out:
+        if ln["id"] == "S9" and KIT["S9"][0] == "later":    # sensitivity: the barrier only for service
+            ln["later"] = True
+            ln["gate"] = T_DUMP
+            ln["group"] = "safety kit (#412)"
+            continue
         if ln["id"] in KIT:
             ln["gate"] = KIT[ln["id"]][0]
             ln["group"] = "safety kit (#412)" if ln["id"].startswith("S") else "cabinet (#408)"

@@ -10,8 +10,9 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VARS = ["laser", "chamber", "bed", "t3_route", "t3_gas", "piston", "powder", "frame", "route", "dump", "window", "circuits",
-        "field_eval", "site", "handling", "cylinder", "pump", "controls", "monitoring", "crew"]
+VARS = ["laser", "cooling", "chamber", "bed", "t3_route", "t3_gas", "d40_gas", "piston", "powder", "frame", "route",
+        "dump", "window", "circuits", "field_eval", "site", "handling", "cylinder", "pump", "controls", "monitoring",
+        "crew"]
 
 
 def r500(x):
@@ -54,7 +55,11 @@ def what_would_change(p, nb, k):
                         ("field_eval", "after", "If the field evaluation can't be booked before assembly"),
                         ("crew", "1", "If only one person can build it"),
                         ("dump", "eksma", "With the cheaper EKSMA beam dump in place of the Ophir"),
-                        ("powder", "slot3_as_drawn", "If the Ø40 hopper isn't redrawn with the T3 hopper's slit"),
+                        ("powder", "slot3_as_drawn", "If the Ø40 hopper had kept its 3.0 mm slot (before #413)"),
+                        ("d40_gas", "drawn32", "With the drawn Ø40 nozzle at 32.4 L/min in place of the gas run's recipe"),
+                        ("d40_gas", "recipe47", "With the gas run's Ø40 recipe at 47 L/min"),
+                        ("frame", "portal", "With the chamber run's aluminum plate portal (CH-16, 89 Hz)"),
+                        ("frame", "g4b", "With the braced 80/20 gantry (g4b, 55 Hz)"),
                         ("piston", "zaber_vsr20a", "If the Thorlabs piston stage gives way to the Zaber X-VSR20A (100 N)")):
         r = row(v, to)
         if r is not None:
