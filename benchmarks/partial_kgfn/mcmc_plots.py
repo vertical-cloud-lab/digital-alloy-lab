@@ -34,6 +34,7 @@ COLORS = {
     "outer": "#ee7fac",
     "pending": "#257de0",
     "fantasy": "#f47230",
+    "pending_log": "#00b894",
 }
 LABELS = {
     "aligned": "(a) aligned draws",
@@ -44,6 +45,7 @@ LABELS = {
     "outer": "(e) full outer product",
     "pending": "MC pending points",
     "fantasy": "fantasy models",
+    "pending_log": "MC pending points, fixed qLogEI",
 }
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 OPTIONS = ["aligned", "per_sample", "moment", "point"]
@@ -304,7 +306,7 @@ def batch_tables_and_figs(runs: list[dict]) -> str:
         ykey = metric[fam]
         cmax = min(max(h["cost"] for h in r["history"]) for r in rs)
         cmin = min(r["history"][0]["cost"] for r in rs)
-        for method in ["pending", "fantasy"]:
+        for method in ["pending", "fantasy", "pending_log"]:
             mr = [r for r in rs if r["method"] == method]
             if not mr:
                 continue
@@ -350,7 +352,7 @@ def batch_tables_and_figs(runs: list[dict]) -> str:
     fig.savefig(FIG / "mcmc_batch_regret.png")
     plt.close(fig)
     # paired difference per seed
-    lines += ["", "Paired difference per seed (fantasy minus pending) at the common final cost:", ""]
+    lines += ["", "Paired differences per seed at the common final cost:", ""]
     for fam in fams:
         rs = [r for r in runs if r["family"] == fam]
         cmax = min(max(h["cost"] for h in r["history"]) for r in rs)
@@ -358,10 +360,15 @@ def batch_tables_and_figs(runs: list[dict]) -> str:
         for r in rs:
             by_seed.setdefault(r["seed"], {})[r["method"]] = _step_curve(
                 r["history"], "cost", metric[fam], np.array([cmax]))[0]
-        d = [v["fantasy"] - v["pending"] for v in by_seed.values() if len(v) == 2]
+        d = [v["fantasy"] - v["pending"] for v in by_seed.values() if "fantasy" in v and "pending" in v]
         if d:
             lines.append(f"- {fam.upper() if fam == 'eifn' else 'pKGFN'}: mean {np.mean(d):+.4f}, SE "
                          f"{np.std(d) / math.sqrt(len(d)):.4f}, fantasy better in "
+                         f"{sum(x < 0 for x in d)} of {len(d)} seeds, tied in {sum(x == 0 for x in d)}")
+        d = [v["pending_log"] - v["pending"] for v in by_seed.values() if "pending_log" in v and "pending" in v]
+        if d:
+            lines.append(f"- {fam.upper()}, rerun with the qLogEI fix minus the recorded MC pending runs: mean "
+                         f"{np.mean(d):+.4f}, SE {np.std(d) / math.sqrt(len(d)):.4f}, rerun better in "
                          f"{sum(x < 0 for x in d)} of {len(d)} seeds, tied in {sum(x == 0 for x in d)}")
     # Wilson et al. greedy check and the tower-property check
     wil = [w for r in runs if r["family"] == "eifn" and r["method"] == "pending" for w in r.get("wilson", [])]
@@ -480,6 +487,10 @@ def main() -> None:
         cells = [json.loads(line) for line in sc.read_text().splitlines()]
         out.append(fig_scaling(cells))
     runs = _load("mcmc_batch/*/*_seed*.json")
+    # EIFN with MC pending points rerun after the qLogEI smoothing fix (log space)
+    for r in _load("mcmc_batch/logspace_qlogei/*/*_seed*.json"):
+        r["method"] = "pending_log"
+        runs.append(r)
     if runs:
         out.append(batch_tables_and_figs(runs))
     pf = RES / "mcmc_batch" / "pkgfn_final.jsonl"

@@ -70,12 +70,14 @@ Out of memory: the cell's own process was killed at its memory cap (6G). Not run
 |---|---|---|---|---|---|---|---|---|
 | EIFN | MC pending points | 12 | 1400 | 0.0125 +- 0.0038 | 0.0125 | 7.3 | 33.5 | 163 |
 | EIFN | fantasy models | 12 | 1400 | 0.0086 +- 0.0026 | 0.0086 | 7.8 | 32.5 | 161 |
+| EIFN | MC pending points, fixed qLogEI | 12 | 1400 | 0.0268 +- 0.0132 | 0.0268 | 6.5 | 33.2 | 159 |
 | pKGFN | MC pending points | 12 | 845 | 0.0782 +- 0.0074 | 0.1109 | 2.0 | 14.4 | 163 |
 | pKGFN | fantasy models | 12 | 872 | 0.0873 +- 0.0078 | 0.1128 | 7.6 | 15.0 | 225 |
 
-Paired difference per seed (fantasy minus pending) at the common final cost:
+Paired differences per seed at the common final cost:
 
 - EIFN: mean -0.0040, SE 0.0037, fantasy better in 10 of 12 seeds, tied in 0
+- EIFN, rerun with the qLogEI fix minus the recorded MC pending runs: mean +0.0142, SE 0.0114, rerun better in 4 of 12 seeds, tied in 0
 - pKGFN: mean +0.0019, SE 0.0163, fantasy better in 2 of 12 seeds, tied in 7
 
 Wilson et al. check (EIFN, q = 3, 48 batches): greedy / best joint qEI median 0.988, min 0.166, max 1.423; below 1 - 1/e = 0.632 in 5 batches; greedy beat the joint optimizer from random starts in 39 of 48 batches.

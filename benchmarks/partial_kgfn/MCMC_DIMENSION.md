@@ -35,9 +35,11 @@ The BoTorch internals behind this note, with line citations at `v0.17.2`, are in
 4. **(e) The full outer product is exact for the given draws but costs `M^K`.** Use it only to check
    the others on small DAGs, as here.
 5. **Batches: use Monte Carlo pending points (`X_pending` with sequential greedy), not fantasy
-   models.** For EI both maximize the same function (the tower property, checked numerically below)
-   and they gave the same regret over 12 seeds at the same cost, while MC pending points need no
-   `fantasize()`, which SAAS models lack. For pKGFN, fantasize the pending evaluations jointly with
+   models.** For EI both target the same function in expectation (the tower property), but a fantasy
+   model only does if it is conditioned exactly on each fantasy, which ours was not (see the
+   correction below); MC pending points need no conditioning and no `fantasize()`, which SAAS
+   models lack. On EIFN regret, 12 seeds did not separate the two: our flawed fantasy method ended
+   ahead on most seeds, within 2 SE. For pKGFN, fantasize the pending evaluations jointly with
    each candidate, as `qKnowledgeGradient` does with `X_pending`: that gives the same knowledge
    gradient as nested fantasy models and was 4 to 16 times faster; over ten pKGFN batches it reached
    the same regret in 28% less wall-clock time.
@@ -180,22 +182,48 @@ why pKGFN's final regret in the table sits below the ends of its curves.
 |---|---|---|---|---|---|---|
 | EIFN | MC pending points | 1400 | 0.0125 ± 0.0038 | 7.3 | 33.5 | 163 |
 | EIFN | fantasy models | 1400 | 0.0086 ± 0.0026 | 7.8 | 32.5 | 161 |
+| EIFN | MC pending points, fixed qLogEI (rerun) | 1400 | 0.0268 ± 0.0132 | 6.5 | 33.2 | 159 |
 | pKGFN | MC pending points | 845 | 0.0782 ± 0.0074 (refined: 0.0041 ± 0.0014) | 2.0 | 14.4 | 163 |
 | pKGFN | fantasy models | 872 | 0.0873 ± 0.0078 (refined: 0.0089 ± 0.0036) | 7.6 | 15.0 | 225 |
+
+**Correction, found by an independent review after the runs.** Two flaws affect the EIFN rows
+above. (1) The fantasy-model method draws its fantasies without observation noise but conditions
+each node on them with the node's fitted noise (`fantasize_network` passes no `noise`), which is
+large at the root nodes (largest draw per seed 0.24 to 0.71 in standardized units at node 0). So
+its fantasy networks do not pass through the fantasized values, and a point next to a pending one
+keeps a spurious improvement: 5 of its 96 second and third picks landed within 0.05 of an earlier
+pick in the same batch (seed 7 evaluated the same corner twice in batch 1), against none for MC
+pending points (closest 0.078). Passing `noise` close to 0 pinned the variance at the conditioned
+point in a check at node 0, but not the mean (still 0.32 off); that is not resolved here, so the
+fantasy-model rows compare MC pending points against a flawed fantasy method. (2) `NetworkQLogEI`
+smoothed the maximum over the batch in output units, before taking logs, where BoTorch's qLogEI
+smooths it in log space. That adds up to `tau_max * log(q)` (0.011 at q = 3) to the improvement
+when the batch's values are close, so it rewards matching a pending point: at batch 1 of seeds 0,
+3 and 7, duplicating the pending point gained 0.004 to 0.007 of qEI, against true gains of 0.006 to
+0.012 for the second picks the runs made. The smoothing is now done in log space
+(`test_duplicating_a_pending_point_adds_nothing`). Rerun with the fix from the same 12 initial fits
+([`results/mcmc_batch/logspace_qlogei/`](results/mcmc_batch/logspace_qlogei/), without the Wilson
+check; the third row of the table and the green curves), MC pending points ended at
+0.0268 ± 0.0132 (median 0.0128; seed 5 stalled at 0.176), against 0.0125 ± 0.0038 (median 0.0080)
+as recorded: worse on 8 of 12 seeds, paired difference +0.014 (SE 0.011), and still no
+near-duplicate picks (closest 0.13). So the fix did not help here. The runs diverge after the first
+batch, and 12 seeds do not separate these versions. The fantasy-model rows were not rerun.
 
 **EIFN: no difference that holds up.** After four batches the regret is 0.0125 ± 0.0038 with MC
 pending points and 0.0086 ± 0.0026 with fantasy models (mean ± SE over 12 seeds). Fantasy models
 were ahead after the last batch in 10 of 12 seeds, but MC pending points were ahead after the first
 (0.154 vs. 0.181, in 8 of the 11 seeds that differ). The paired differences change sign and stay
-within 2 SE at every batch. Both cost the same: 7.3 and 7.8 s of acquisition per batch, while the
+within 2 SE at every batch. Against the rerun with the fixed qLogEI, fantasy models were ahead in 9
+of 12 seeds (paired difference -0.018, SE 0.014). Both cost the same: 7.3 and 7.8 s of acquisition per batch, while the
 NUTS refits take 33 s per batch.
 
-**The tower property holds numerically.** At the first fantasy step of every seed, the joint qEI of
-`[x, x_p]` minus the fantasy-model EI at `x` is the same for 128 random `x` and equals `EI(x_p)`:
-mean difference over `EI(x_p)` is 1.000 (median of 12 seeds), and the two correlate at 0.990. The
-difference varies by 0.16 of the joint value's spread, which is Monte Carlo error from the
-8 fantasies. So for EI both methods maximize the same function; the fantasy version is the noisier
-estimate of it.
+**The tower property holds numerically, away from the pending point.** At the first fantasy step
+of every seed, the joint qEI of `[x, x_p]` minus the fantasy-model EI at `x` is the same for 128
+random `x` and equals `EI(x_p)`: mean difference over `EI(x_p)` is 1.000 (median of 12 seeds), and
+the two correlate at 0.990. The difference varies by 0.16 of the joint value's spread, which is
+Monte Carlo error from the 8 fantasies. So for EI both methods maximize the same function, the
+fantasy version being the noisier estimate of it, wherever the conditioning flaw above does not
+matter: random `x` mostly lie far from `x_p`, so this check cannot see it.
 
 ![qEI of the greedy batch over the best jointly optimized batch](figures/mcmc_wilson_ratio.png)
 
@@ -313,9 +341,15 @@ function.
   which floors the recorded regret at 0.060; `pkgfn_final.jsonl` has the refined recommendations.
 - **Bugs found along the way and fixed in this PR**: the issue 104 extra dimension (`rsample()`'s
   default sample shape in `partial_kgfn.py`), the double input transform in
-  `GaussianProcessNetwork.condition_on_observations`, and the base-sample path of
+  `GaussianProcessNetwork.condition_on_observations`, the base-sample path of
   `MultivariateNormalNetwork` (raises at the root, ignores base samples below it; not fixed, since
-  `mcmc_network.propagate` replaces it).
+  `mcmc_network.propagate` replaces it), and `NetworkQLogEI`'s smoothing of the batch maximum in
+  output units (fixed after the step 3 runs; see the correction in step 3).
+- **Open after review**: `fantasize_network` conditions noise-free fantasies with the fitted noise,
+  and with `noise` near 0 the conditioned mean still missed the fantasy at a root node (step 3).
+  In the pKGFN fantasy-model method, the 4 pending fantasies use configurations 0 to 3 only
+  (`arange(Fp) % C`), and candidate sets and fantasy normals repeat across batches (node 0's
+  candidates in batch `b + 1` are node 2's in batch `b`); neither changes a result within a batch.
 
 ## References
 
