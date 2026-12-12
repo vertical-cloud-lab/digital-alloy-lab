@@ -84,6 +84,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      [`out/first_build.md`](out/first_build.md) lays out a five-cube ladder for the Ø40 plate: in focus,
      110 µm at full and 90 % power, 150 µm, and a low-King in-focus reference. Measuring their density settles
      the spot before any bars are built.
+   - **A model check points the same way** ([`out/first_build.md`](out/first_build.md)). On this model's scales,
+     the published dense AlSi10Mg sets at 175–250 W that Edison compiled (Zavala-Arredondo et al.,
+     [doi:10.1016/j.matdes.2019.108018](https://doi.org/10.1016/j.matdes.2019.108018)) sit at **King 6–15**. The
+     in-focus set's 22.5 is above them, and the 110 µm set's 13.1 is inside them.
    - **A 400 W laser** (YLM-400 + 48 V, 11.4 A) helps only with a larger spot: 18–23 cm³/h with the 2.5 mm
      collimator or f = 330. At the 76 µm spot it is no faster than 300 W, because King's margin and the head's
      speed set the limit.
