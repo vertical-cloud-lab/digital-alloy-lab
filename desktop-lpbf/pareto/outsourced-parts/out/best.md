@@ -1,6 +1,6 @@
 # The best outside route for each piece (issue 391)
 
-From `options.csv`: per piece, the cheapest vendor quote made with the drawing's fits in front of the vendor (Xometry as drawn or simplified; OSH Cut and SendCutSend for the flat redesign; OSH Cut for MK-09g and MK-15d, and for the cube's MK-01c, MK-08f and MK-12b drawn the flat study's way; catalog parts) that passes safety, covers the quantity and arrives by the piece's need date (lean/README.md's early-end dates, from a Monday Dec 14 order). Simplified variants compete for their base piece. Lab-made rows are left out. Utah sales tax is not added (Xometry's quotes do not show it; OSH Cut's line prices exclude it).
+From `options.csv`: per piece, the cheapest vendor quote made with the drawing's fits in front of the vendor (Xometry as drawn or simplified; JLCCNC with the drawing attached for MK-10a-S, MK-10c-S, MK-22b-S and MK-15c-S; OSH Cut and SendCutSend for the flat redesign; OSH Cut for MK-09g and MK-15d, and for the cube's MK-01c, MK-08f and MK-12b drawn the flat study's way; catalog parts) that passes safety, covers the quantity and arrives by the piece's need date (lean/README.md's early-end dates, from a Monday Dec 14 order). Simplified variants compete for their base piece. Lab-made rows are left out. Utah sales tax is not added (Xometry's quotes do not show it; OSH Cut's line prices exclude it).
 
 | scope | pieces with an in-time quote | parts $ | order charges $ | total $ | BYU hours | latest in hand (days after Dec 14) | no in-time quote |
 |---|---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@ From `options.csv`: per piece, the cheapest vendor quote made with the drawing's
 | FT-1V add-on | 14 | 3,279.82 | 0.00 | 3,279.82 | 5.1 | 23 | - |
 | all 79 pieces | 79 | 8,645.28 | 42.84 | 8,688.12 | 48.0 | 23 | - |
 
-Floors: the same, but also taking the quotes made from the model alone (JLCCNC and SendCutSend CNC, with no tolerances, threads or finish given; JLCCNC has a person review the price within 2-4 hours) and the prints (Craftcloud, JLC3DP):
+Floors: the same, but also taking the quotes made from the model alone (JLCCNC's Dec 11 prices and SendCutSend CNC, with no tolerances, threads or finish given; JLCCNC has a person review the price within 2-4 hours) and the prints (Craftcloud, JLC3DP):
 
 | scope | pieces | parts $ | order charges $ | total $ | BYU hours | latest in hand | no in-time quote |
 |---|---|---|---|---|---|---|---|

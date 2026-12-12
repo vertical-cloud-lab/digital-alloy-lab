@@ -185,7 +185,8 @@ def main():
 
     md = ["# The best outside route for each piece (issue 391)", "",
           "From `options.csv`: per piece, the cheapest vendor quote made with the drawing's fits in front of the "
-          "vendor (Xometry as drawn or simplified; OSH Cut and SendCutSend for the flat redesign; OSH Cut for MK-09g and "
+          "vendor (Xometry as drawn or simplified; JLCCNC with the drawing attached for MK-10a-S, MK-10c-S, MK-22b-S and "
+          "MK-15c-S; OSH Cut and SendCutSend for the flat redesign; OSH Cut for MK-09g and "
           "MK-15d, and for the cube's MK-01c, MK-08f and MK-12b drawn the flat study's way; catalog parts) that passes "
           "safety, "
           "covers the quantity and arrives by the piece's need date (lean/README.md's early-end dates, from a Monday Dec 14 order). Simplified "
@@ -202,7 +203,7 @@ def main():
         md.append(f"| {label} | {t['n']} | {t['usd']:,.2f} | {t['order_fees']:,.2f} | "
                   f"{t['usd'] + t['order_fees']:,.2f} | {t['byu_h']:.1f} | {t['lead_days']} | "
                   f"{', '.join(t['missing']) or '-'} |")
-    md += ["", "Floors: the same, but also taking the quotes made from the model alone (JLCCNC and SendCutSend CNC, "
+    md += ["", "Floors: the same, but also taking the quotes made from the model alone (JLCCNC's Dec 11 prices and SendCutSend CNC, "
                "with no tolerances, threads or finish given; JLCCNC has a person review the price within 2-4 hours) "
                "and the prints (Craftcloud, JLC3DP):", "",
            "| scope | pieces | parts $ | order charges $ | total $ | BYU hours | latest in hand | no in-time quote |",
