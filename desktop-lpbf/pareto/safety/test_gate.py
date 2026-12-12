@@ -23,9 +23,13 @@ def test_api_shape():
     for a in r["areas"].values():
         assert set(a) == {"pass", "failed", "needs", "notes"}
     for n in r["needs"]:
-        assert len(n["weeks"]) == 3 and n["estimate"] is True and n["when"] in ("before_order", "after_assembly")
+        assert len(n["weeks"]) == 3 and n["estimate"] is True and n["when"] in ("parallel", "after_assembly")
     assert gate.passes(gate.baseline()) is True
     assert gate.failed_rules(gate.baseline()) == []
+    aw = r["approval_weeks"]
+    assert aw["before_order"] == aw["parallel"]
+    fp = gate.first_print_weeks(gate.baseline(), [3, 4, 6])
+    assert len(fp) == 3 and fp[1] >= 4 + aw["after_assembly"][1] - 1e-9
 
 
 def test_as_drawn_fails_with_known_gaps():

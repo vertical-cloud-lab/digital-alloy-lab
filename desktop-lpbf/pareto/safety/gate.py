@@ -12,14 +12,21 @@ STABLE API (gate version 1.x; other runs may rely on these names and return shap
         {"gate_version": "1.x", "design": str, "pass": bool,
          "areas": {area: {"pass": bool,
                           "failed": [{"rule", "text", "why", "source"}],
-                          "needs":  [{"rule", "what", "who", "weeks": [low, exp, high], "estimate": bool}],
+                          "needs":  [{"key", "rule", "what", "who", "weeks": [low, exp, high],
+                                      "when": "parallel" | "after_assembly", "estimate": bool}],
                           "notes":  [str]}},
          "failed_rules": ["LAS-05", ...],          # every failed rule id, in RULES order
          "needs": [...],                            # all areas' needs, de-duplicated
-         "approval_weeks": {"before_order": [l, e, h], "after_assembly": [l, e, h]},
+         "approval_weeks": {"parallel": [l, e, h], "after_assembly": [l, e, h]},
+                                                    # parallel: the longest approval track, run alongside ordering and
+                                                    # assembly (it must end before first light; it does not delay the
+                                                    # order); after_assembly: steps that can only start once the machine
+                                                    # is built, in series. ("before_order" = "parallel", kept from 1.0.)
          "numbers": {...}}                          # the laser and argon numbers the rules used
     gate.passes(design) -> bool                     # check(design)["pass"]
     gate.failed_rules(design) -> list[str]
+    gate.first_print_weeks(design, build_weeks=[l, e, h]) -> [l, e, h]
+                                                    # max(build, parallel approvals) + after-assembly steps
     gate.baseline() -> dict                         # FT-1 at 300 W with the gate's fixes: a design that passes
     gate.ft1_as_drawn() -> dict                     # FT-1 as on claude/desktop-lpbf-fast-track (0ec1fe8d+), at 300 W
     gate.with_changes(changes, base=None) -> dict   # deep-merge your option onto baseline() (or onto `base`)
@@ -107,7 +114,7 @@ import math
 import sys
 from dataclasses import dataclass
 
-GATE_VERSION = "1.0"
+GATE_VERSION = "1.1"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -361,16 +368,16 @@ RULE_BY_ID = {r.id: r for r in RULES}
 # Approval and paperwork tracks, in weeks (low, expected, high). No BYU office publishes a timeline: all are estimates.
 NEED_WEEKS = {
     "LSO": ("BYU laser safety program: register the laser, approve the SOP and service rules, walk through before first light",
-            "BYU RMS (laser safety)", (1, 2, 4), "before_order"),
+            "BYU RMS (laser safety)", (1, 2, 4), "parallel"),
     "SOP": ("Write the Class 4 service/alignment SOP and the operating SOP (template from BYU's metal-AM lab)",
-            "lab", (0.5, 1, 2), "before_order"),
+            "lab", (0.5, 1, 2), "parallel"),
     "EHS": ("EHS confirms its aluminum approval covers this machine's powder steps, PPE and storage",
-            "BYU RMS (EHS)", (1, 2, 4), "before_order"),
-    "DHA": ("Dust hazard analysis for the powder, the machine and its filter (NFPA 660 Ch. 7)", "lab + EHS", (1, 3, 6), "before_order"),
+            "BYU RMS (EHS)", (1, 2, 4), "parallel"),
+    "DHA": ("Dust hazard analysis for the powder, the machine and its filter (NFPA 660 Ch. 7)", "lab + EHS", (1, 3, 6), "parallel"),
     "POWDER_TEST": ("Powder combustibility data for the fire code official (IFC §319.3.4): published AlSi10Mg data if accepted, "
-                    "else a lab test (Kst, MIE)", "lab / test lab", (0, 2, 8), "before_order"),
+                    "else a lab test (Kst, MIE)", "lab / test lab", (0, 2, 8), "parallel"),
     "PERMIT": ("IFC §319.3.1 operational permit and the §319.3.12 occupancy reading from the fire code official",
-               "BYU Fire Marshal Office", (1, 3, 8), "before_order"),
+               "BYU Fire Marshal Office", (1, 3, 8), "parallel"),
     "FIELD_EVAL": ("Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), after assembly and before powder",
                    "an NRTL's field-evaluation service, booked by BYU", (2, 4, 8), "after_assembly"),
     "LISTED_INSPECTION": ("Fire Marshal and LSO inspection of a listed machine as installed", "BYU RMS + Fire Marshal", (0.5, 1, 2),
@@ -379,14 +386,14 @@ NEED_WEEKS = {
                        "lab + LSO", (0.2, 0.5, 1), "after_assembly"),
     "TEST_DATA": ("OSHA 1910.399 custom-equipment test record: grounding continuity, insulation, interlock proof tests",
                   "lab", (0.2, 0.5, 1), "after_assembly"),
-    "CIRCUIT_CONFIRM": ("Facilities confirms an assigned CB 154 circuit is free", "BYU Physical Facilities", (0.5, 1, 2), "before_order"),
-    "CIRCUIT_NEW": ("New branch circuit in CB 154 (revision to work order R4939)", "BYU Physical Facilities", (2, 4, 8), "before_order"),
+    "CIRCUIT_CONFIRM": ("Facilities confirms an assigned CB 154 circuit is free", "BYU Physical Facilities", (0.5, 1, 2), "parallel"),
+    "CIRCUIT_NEW": ("New branch circuit in CB 154 (revision to work order R4939)", "BYU Physical Facilities", (2, 4, 8), "parallel"),
     "EXHAUST": ("Connect the machine's exhaust to the building exhaust (duct and a flow check)", "BYU Physical Facilities", (1, 3, 6),
-                "before_order"),
+                "parallel"),
     "ERP": ("Notify the local emergency response agency and write the emergency plan (5 lb or more of powder)", "lab + EHS",
-            (0.5, 1, 2), "before_order"),
+            (0.5, 1, 2), "parallel"),
     "RESPIRATOR": ("Respirator medical clearance and fit test in BYU's respiratory protection program", "BYU RMS", (1, 2, 4),
-                   "before_order"),
+                   "parallel"),
 }
 
 
@@ -755,17 +762,27 @@ _CHECKS = {"laser": _check_laser, "gas": _check_gas, "powder": _check_powder, "e
 
 
 def _approval_weeks(needs: list[dict]) -> dict:
-    """Parallel tracks: the longest need before ordering, and the sum of the after-assembly steps (they are sequential)."""
+    """The longest parallel approval track, and the after-assembly steps added in series."""
     out = {}
-    for when in ("before_order", "after_assembly"):
+    for when in ("parallel", "after_assembly"):
         ws = [n["weeks"] for n in needs if n["when"] == when]
         if not ws:
             out[when] = [0, 0, 0]
-        elif when == "before_order":
+        elif when == "parallel":
             out[when] = [max(w[i] for w in ws) for i in range(3)]
         else:
             out[when] = [round(sum(w[i] for w in ws), 1) for i in range(3)]
+    out["before_order"] = out["parallel"]          # gate 1.0's name, kept as an alias
     return out
+
+
+def first_print_weeks(design: dict, build_weeks) -> list[float]:
+    """Weeks from the order to first print: max(build_weeks, the parallel approvals) + the after-assembly steps.
+
+    build_weeks is [low, exp, high] for ordering, delivery and assembly. Approvals are estimates (no BYU office
+    publishes a timeline)."""
+    aw = check(design)["approval_weeks"]
+    return [round(max(float(build_weeks[i]), aw["parallel"][i]) + aw["after_assembly"][i], 1) for i in range(3)]
 
 
 def check(design: dict, areas=AREAS) -> dict:
@@ -824,9 +841,11 @@ def ft1_as_drawn() -> dict:
         "enclosure": {
             "type": "metal_box", "wall_material": "stainless", "wall_thickness_mm": 1.9, "class1_claim": "design",
             "rated_power_w": None, "beam_path_enclosed": True,
-            # The Ø100 window lets the beam reach the box floor beside the 136 x 91 mm well block (1.9 mm 304), which
-            # nothing watches: the bimetal switches are on the beam tube and window ring only (control/README §2).
-            "scan_cone_surfaces": "thin_unwatched",
+            # nhz.py §B: at the card's full field the beam can land 96-105 mm in front of the lens axis at deck level,
+            # past the 3/8 in. 6061 deck's front edge (y -77.5) onto the argon feed tube (y -88, 0.9 mm wall) and the
+            # 1.9 mm 304 floor. Nothing watches them (the bimetal switches are on the tube and window ring only), and
+            # no check has yet said whether the well block, nozzle or hopper shadow them.
+            "scan_cone_surfaces": "unknown",
             "access_panels": [{"name": "lid", "tool_free": True, "interlocked": True},
                               {"name": "beam tube", "tool_free": True, "interlocked": True},
                               {"name": "box side panels", "tool_free": False, "interlocked": False}],
@@ -873,7 +892,8 @@ def ft1_as_drawn() -> dict:
 
 # The fixes the gate asks of FT-1 as drawn; each is a row in options.csv (option ids in brackets)
 BASELINE_FIXES = {
-    "LAS-13": "6 mm 6061 beam-catch plate over the box floor in the window's scan cone, plus a 67L075 bimetal switch on it [SAF-BEAMCATCH]",
+    "LAS-13": "run the CAD's beam-hit check over the card's full ±88.9 mm field through the Ø90 window; if the feed tube or "
+              "the floor in front of the deck is reachable, add a 1/4 in. 6061 beam-catch strip over them [SAF-BEAMCATCH]",
     "LAS-03": "camera port window with OD >= 6 at 1070 nm behind a baffle so it sees no specular beam, or a camera housing "
               "that covers the port with tools [SAF-WIN-CAM]",
     "LAS-07": "estimate the achieved PL for the lid function (one D4NS with fault exclusion + G9SE-201 -> PL d) and record it",
@@ -948,8 +968,8 @@ def summary(result: dict) -> str:
         for f in r["failed"]:
             lines.append(f"     {f['rule']}: {f['why']}")
     aw = result["approval_weeks"]
-    lines.append(f"  approvals before ordering {aw['before_order']} weeks (parallel, longest); after assembly "
-                 f"{aw['after_assembly']} weeks (in series); all estimates")
+    lines.append(f"  approvals in parallel with ordering and assembly {aw['parallel']} weeks (longest track); after "
+                 f"assembly {aw['after_assembly']} weeks (in series); all estimates")
     return "\n".join(lines)
 
 

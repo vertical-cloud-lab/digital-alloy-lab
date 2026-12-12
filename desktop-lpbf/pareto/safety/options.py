@@ -62,10 +62,12 @@ opt(id="SAF-BIMETAL", group="interlock", role="baseline",
     status="quote", url="https://www.digikey.com/en/products/detail/sensata-airpax/67L075/1631974", read_utc="2026-12-11T16:47Z")
 # ------------------------------------------------------------------ laser: gate fixes ---------------------------
 opt(id="SAF-BEAMCATCH", group="beam", role="fix",
-    desc="Beam-catch plate: 1/4 in. 6061 over the box floor in the window's scan cone around the well block, plus one more 67L075 on it",
-    vendor="McMaster / Speedy Metals", parts="6061 plate 1/4 x 8 x 12 in. + 67L075", price=(35, 55, 90), ship=(0, 10, 20),
+    desc="Beam-catch strip: 1/4 in. 6061 over the box floor and the argon feed tube in front of the deck (y -77.5 to the wall), "
+         "plus one more 67L075 on it, if the CAD's full-field beam-hit check finds them reachable",
+    vendor="McMaster / Speedy Metals", parts="6061 plate 1/4 x 3 x 12 in. + 67L075", price=(25, 45, 90), ship=(0, 10, 20),
     lead=(2, 4, 7), byu_hours=2, safety_pass="yes",
-    safety_notes="LAS-13: closes FT-1's gap (1.9 mm 304 floor reachable through the Ø100 window, unwatched)",
+    safety_notes="LAS-13: nhz.py §B puts the stalled-beam reach 96-105 mm in front of the lens axis at deck level, past the "
+                 "deck's edge (y -77.5) onto the feed tube (0.9 mm wall) and the 1.9 mm floor, which melt at cold absorptance",
     metrics={"thickness_mm": 6.35}, status="estimate", notes="estimate; minor machining (cut to size, two holes)")
 opt(id="SAF-WIN-CAM", group="beam", role="fix",
     desc="Camera-port window with OD >= 6 at 1070 nm behind a baffle so it sees no specular beam",

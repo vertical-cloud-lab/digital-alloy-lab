@@ -1,0 +1,63 @@
+section,quantity,value,basis
+A. Hazard numbers at 300 W (for the LSO),"MPE, eye, t >= 10 s",5.0 mW/cm²,Z136.1 via the NIU manual (PR 266)
+A. Hazard numbers at 300 W (for the LSO),"MPE, skin, t >= 10 s",1.0 W/cm²,same
+A. Hazard numbers at 300 W (for the LSO),Class 1 accessible emission limit (MPE x 7 mm pupil),1.92 mW,derived; IEC 60825-1:2014 gives 1.95 mW at 1070 nm
+A. Hazard numbers at 300 W (for the LSO),"Focused spot (1/e² diameter), Rayleigh range","76 µm, 3.9 mm","Gaussian, M² 1.1"
+A. Hazard numbers at 300 W (for the LSO),Peak irradiance at focus,1.3e+07 W/cm²,same
+A. Hazard numbers at 300 W (for the LSO),"NHZ, collimated 5 mm beam (head off)",9.2 km,divergence 0.30 mrad full
+A. Hazard numbers at 300 W (for the LSO),"NHZ, direct beam through the f-theta, from the focus",140 m,19.7 mrad full angle
+A. Hazard numbers at 300 W (for the LSO),"NHZ, specular off a bare Al plate (R 0.9)",133 m,from the focus
+A. Hazard numbers at 300 W (for the LSO),"NHZ, fiber end if the collimator came off",20 m,"140 mrad full angle; the YLR-300-AC's collimator is affixed, so this needs a broken fiber"
+A. Hazard numbers at 300 W (for the LSO),"NHZ, diffuse off powder (rho 0.5 / rho 1)",0.98 / 1.38 m,"Lambertian, normal viewing"
+A. Hazard numbers at 300 W (for the LSO),"Eyewear OD, direct 300 W / specular 270 W",>= 5.2 / >= 5.1,"OD = log10(H0/MPE), 7 mm pupil"
+A. Hazard numbers at 300 W (for the LSO),"Eyewear OD, alignment at 30 W (10 %)",>= 4.2,same; IPG states no minimum stable power on the sheet read
+A. Hazard numbers at 300 W (for the LSO),"Eyewear OD, alignment at 3 W (1 %)",>= 3.2,same; IPG states no minimum stable power on the sheet read
+A. Hazard numbers at 300 W (for the LSO),Energy on a stationary spot before the beam stops: RTC /STOP via K3 and the laser gate,0.3 J,P x t
+A. Hazard numbers at 300 W (for the LSO),Energy on a stationary spot before the beam stops: G9SE outputs open (15 ms),4.5 J,P x t
+A. Hazard numbers at 300 W (for the LSO),"Energy on a stationary spot before the beam stops: laser removes diode power (IPG guide, 500 ms)",150.0 J,P x t
+B. What a stalled beam can reach in the box,"Reach from the lens axis toward the front (-y), powder plane, k 0.86",89 mm,"chief ray through the Ø90 window's edge (offset 11 mm to -y), capped by the card's ±88.9 mm"
+B. What a stalled beam can reach in the box,"Reach toward the front (-y) at the deck/floor, 52.7 mm lower, k 0.86",105 mm,"same ray, continued"
+B. What a stalled beam can reach in the box,"Reach from the lens axis toward the front (-y), powder plane, k 0.58",86 mm,"chief ray through the Ø90 window's edge (offset 11 mm to -y), capped by the card's ±88.9 mm"
+B. What a stalled beam can reach in the box,"Reach toward the front (-y) at the deck/floor, 52.7 mm lower, k 0.58",96 mm,"same ray, continued"
+B. What a stalled beam can reach in the box,Deck's front edge / argon feed tube / box wall (y),-77.5 / -88 / -150 mm,cad/README.md; P['box_in']
+B. What a stalled beam can reach in the box,Reading,"the beam can reach past the deck's front edge, onto the feed tube and the 1.9 mm floor, unless the well block, nozzle or hopper shadow it",check with the CAD's beam-hit test over the card's full field
+B. What a stalled beam can reach in the box,"304 stainless 1.9 mm (Saginaw box wall and floor), 52.7 mm past focus (w 0.52 mm, 70605 W/cm²)",t_1D >= 0.034 s; melts at cold absorptance,"PR 266 §2 screening: t_1D a lower bound, steady state at cold/hot absorptance"
+B. What a stalled beam can reach in the box,"304 tube wall 0.9 mm (3/8 in. argon feed tube), 52.7 mm past focus (w 0.52 mm, 70605 W/cm²)",t_1D >= 0.016 s; melts at cold absorptance,"PR 266 §2 screening: t_1D a lower bound, steady state at cold/hot absorptance"
+B. What a stalled beam can reach in the box,"6061 9.5 mm (FT-1's deck, MK-01), 52.7 mm past focus (w 0.52 mm, 70605 W/cm²)",t_1D >= 0.084 s; does not melt (steady state),"PR 266 §2 screening: t_1D a lower bound, steady state at cold/hot absorptance"
+B. What a stalled beam can reach in the box,"6061 6.35 mm (beam-catch plate), 52.7 mm past focus (w 0.52 mm, 70605 W/cm²)",t_1D >= 0.056 s; does not melt (steady state),"PR 266 §2 screening: t_1D a lower bound, steady state at cold/hot absorptance"
+B. What a stalled beam can reach in the box,"Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²)",t_1D >= 0.37 s; melts at cold absorptance,the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge
+B. What a stalled beam can reach in the box,"Box walls, diffuse (rho 0.5) at 150 mm",212 mW/cm²,harmless to steel; this is what a viewing window sees
+C. Window OD: the box and a bought enclosure,"Box camera port, sees the direct or specular beam, 0.17 m",OD >= 5.2,7 mm aperture behind the window; Lambertian rho 1 for diffuse
+C. Window OD: the box and a bought enclosure,"Box camera port behind a baffle, diffuse only, 0.17 m",OD >= 1.8,7 mm aperture behind the window; Lambertian rho 1 for diffuse
+C. Window OD: the box and a bought enclosure,"Bought enclosure window, direct beam, 0.3 m",OD >= 5.2,7 mm aperture behind the window; Lambertian rho 1 for diffuse
+C. Window OD: the box and a bought enclosure,"Bought enclosure window, direct beam, 0.6 m",OD >= 4.9,7 mm aperture behind the window; Lambertian rho 1 for diffuse
+C. Window OD: the box and a bought enclosure,"Bought enclosure window, diffuse only, 0.5 m",OD >= 0.9,7 mm aperture behind the window; Lambertian rho 1 for diffuse
+C. Window OD: the box and a bought enclosure,Irradiance on a window in the direct beam at 0.17 m (box),6818 W/cm²,"peak, Gaussian; a polymer laser window rated for diffuse light burns through at this level, so it must not see the beam"
+C. Window OD: the box and a bought enclosure,... at 0.3 m (bought enclosure),2190 W/cm²,"peak, Gaussian; a polymer laser window rated for diffuse light burns through at this level, so it must not see the beam"
+C. Window OD: the box and a bought enclosure,... at 0.6 m (bought enclosure),548 W/cm²,"peak, Gaussian; a polymer laser window rated for diffuse light burns through at this level, so it must not see the beam"
+D. A bought enclosure whose walls can see the beam (no window aperture in the way),"cold-rolled steel 1.2 mm (typical cabinet panel) at 0.3 m (w 3.0 mm, 2190 W/cm²)",t_1D >= 0.71 s; melts once absorptance rises,PR 266 §2 screening
+D. A bought enclosure whose walls can see the beam (no window aperture in the way),"304 stainless 1.9 mm (Saginaw box wall and floor) at 0.3 m (w 3.0 mm, 2190 W/cm²)",t_1D >= 1.1 s; melts at cold absorptance,PR 266 §2 screening
+D. A bought enclosure whose walls can see the beam (no window aperture in the way),"cold-rolled steel 1.2 mm (typical cabinet panel) at 0.6 m (w 5.9 mm, 548 W/cm²)",t_1D >= 2.9 s; melts once absorptance rises,PR 266 §2 screening
+D. A bought enclosure whose walls can see the beam (no window aperture in the way),"304 stainless 1.9 mm (Saginaw box wall and floor) at 0.6 m (w 5.9 mm, 548 W/cm²)",t_1D >= 4.4 s; melts at cold absorptance,PR 266 §2 screening
+D. A bought enclosure whose walls can see the beam (no window aperture in the way),Reading,"a cabinet's sheet-steel walls hold a stationary 300 W beam for seconds at most by this screen, so a bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the beam held inside an inner opaque chamber (as in the box)",estimate
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 9 ft ceiling (assumed) (206 m³): machine inventory, 24 L",20.9 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 9 ft ceiling (assumed) (206 m³): size-80 cylinder, 2.3 m³",20.7 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 9 ft ceiling (assumed) (206 m³): size-300 cylinder, 9.5 m³",20.0 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 9 ft ceiling (assumed) (206 m³): two size-300 on one manifold, 19 m³",19.1 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 9 ft ceiling (assumed) (206 m³): one build's purge vented in, 86 L/min x 4.1 h",18.9 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 9 ft ceiling (assumed) (206 m³): 180 L liquid cylinder, ~143 m³",10.4 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 12 ft ceiling (275 m³): machine inventory, 24 L",20.9 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 12 ft ceiling (275 m³): size-80 cylinder, 2.3 m³",20.7 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 12 ft ceiling (275 m³): size-300 cylinder, 9.5 m³",20.2 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 12 ft ceiling (275 m³): two size-300 on one manifold, 19 m³",19.5 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 12 ft ceiling (275 m³): one build's purge vented in, 86 L/min x 4.1 h",19.4 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 12 ft ceiling (275 m³): 180 L liquid cylinder, ~143 m³",12.4 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","containment enclosure (~1,300 ft³) (37 m³): machine inventory, 24 L",20.9 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","containment enclosure (~1,300 ft³) (37 m³): size-80 cylinder, 2.3 m³",19.7 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","containment enclosure (~1,300 ft³) (37 m³): size-300 cylinder, 9.5 m³",16.1 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","containment enclosure (~1,300 ft³) (37 m³): two size-300 on one manifold, 19 m³",12.5 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","containment enclosure (~1,300 ft³) (37 m³): one build's purge vented in, 86 L/min x 4.1 h",11.8 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","containment enclosure (~1,300 ft³) (37 m³): 180 L liquid cylinder, ~143 m³",0.4 % O₂,20.9 exp(-V_gas/V_space)
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 9 ft ceiling (assumed): time to 19.5 % with 86 L/min going into it",2.8 h,no ventilation
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","CB 154, 12 ft ceiling: time to 19.5 % with 86 L/min going into it",3.7 h,no ventilation
+"E. Argon in CB 154 (well mixed, no fresh-air credit)","containment enclosure (~1,300 ft³): time to 19.5 % with 86 L/min going into it",0.5 h,no ventilation

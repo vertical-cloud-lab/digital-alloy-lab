@@ -6,9 +6,9 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (first push, 07:07 UTC):** `gate.py` with its stable API, the rule list, tests, and a first `options.csv`
-built from prices already in the repo (each row keeps its own read time). Live vendor reads, the 300 W hazard
-numbers for the box and for bought enclosures, and the approval path come in the next pushes. Nothing here has been
+**Status (07:30 UTC):** `gate.py` 1.1 with its stable API, the rule list, tests, a first `options.csv` built from
+prices already in the repo (each row keeps its own read time), and the 300 W hazard numbers for the box and for
+bought enclosures (`nhz.py`). Live vendor reads and the approval path come in the next pushes. Nothing here has been
 seen by BYU's Laser Safety Officer, EHS or Fire Marshal; it is a design gate, not an approval.
 
 ## Answer first
@@ -42,8 +42,11 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
 ```
 
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
-  design still needs (with week estimates), `approval_weeks` (before ordering: the longest parallel track; after
-  assembly: the steps in series), and the laser and argon numbers it used.
+  design still needs (with week estimates), `approval_weeks` (`parallel`: the longest approval track, which runs
+  alongside ordering and assembly and must end before first light; `after_assembly`: the steps that can only start
+  once the machine is built, in series), and the laser and argon numbers it used.
+- `gate.first_print_weeks(design, build_weeks)` turns your build time into weeks to first print:
+  max(build, parallel approvals) + after-assembly steps. (Gate 1.1; 1.0's `before_order` key is kept as an alias.)
 - `gate.baseline()` passes; `gate.ft1_as_drawn()` doesn't. `gate.with_changes(changes)` deep-merges onto the
   baseline. Missing keys fail closed ("not specified").
 - `gate.laser_numbers(power_w=...)`, `gate.o2_after_release(...)`, `gate.o2_steady(...)` give the arithmetic.
@@ -60,6 +63,7 @@ NFPA 79, UL 508A and UL 2011 (all paywalled or behind an account), and IFC 2024 
 Their working parts come from university manuals, PR 266's source log, makers' data sheets and code summaries, as
 the "How it was read" column says.
 
+<!-- BEGIN rules -->
 | Rule | Area | Requirement | Source | How it was read |
 |---|---|---|---|---|
 | LAS-01 | laser | The beam is inside an opaque enclosure in operation (program rule: Class 1 in operation, Class 4 only for service). A clear polymer box or polymer glovebox is not a laser enclosure. | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.3 engineering controls (enclosed beam path); ANSI Z136.9-2013 (manufacturing environments; paywalled, not read); IEC 60825-4 guards (paywalled); Edison review of Heriot-Watt's polymer box (fast-track README §3.7) | secondary |
@@ -106,16 +110,18 @@ the "How it was read" column says.
 | ELE-06 | electrical | Heaters have an independent, latching over-temperature limit. | PR 266 safety.md §8 design rule (CN708 latching limit and 240 °C cutoff); NFPA 79 (not read) | repo |
 | ELE-07 | electrical | The safety circuit runs on a limited-energy 24 VDC supply with the relay maker's fusing. | Omron G9SE data sheet (24 VDC supply, fuse); NEC 725 Class 2 (not read) | secondary |
 | ELE-08 | electrical | The assembled machine is 'acceptable' to OSHA: listed, field-evaluated, or custom-made equipment with test data the employer keeps. | [OSHA 29 CFR 1910.303(a) and 1910.399 'Acceptable' (c)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399) | read |
+<!-- END rules -->
 
 ## FT-1 as drawn against the gate, and the fixes
 
-`python desktop-lpbf/pareto/safety/gate.py` (gate 1.0):
+`python desktop-lpbf/pareto/safety/gate.py`:
 
+<!-- BEGIN asdrawn -->
 | Rule | Why FT-1 as drawn fails | Fix in `baseline()` (option id) |
 |---|---|---|
 | LAS-03 | camera port: OD at 1070 nm not specified | camera port window with OD >= 6 at 1070 nm behind a baffle so it sees no specular beam, or a camera housing that covers the port with tools [SAF-WIN-CAM] |
 | LAS-07 | achieved PL for the guard function not estimated | estimate the achieved PL for the lid function (one D4NS with fault exclusion + G9SE-201 -> PL d) and record it |
-| LAS-13 | surfaces reachable through the window are 'thin_unwatched': add a thick beam-catch plate or a stray-beam sensor in the chain | 6 mm 6061 beam-catch plate over the box floor in the window's scan cone, plus a 67L075 bimetal switch on it [SAF-BEAMCATCH] |
+| LAS-13 | surfaces reachable through the window are 'unknown': add a thick beam-catch plate or a stray-beam sensor in the chain | run the CAD's beam-hit check over the card's full ±88.9 mm field through the Ø90 window; if the feed tube or the floor in front of the deck is reachable, add a 1/4 in. 6061 beam-catch strip over them [SAF-BEAMCATCH] |
 | LAS-14 | eyewear OD at 1070 nm or the alignment power not specified | eyewear with OD >= 5 at 1070 nm (the LG1's OD checked, or OD 7+ eyewear) [SAF-EYEWEAR] |
 | LAS-16 | no signs or labels | Class 4 signs and labels [SAF-SIGNS] |
 | GAS-01 | a full release (19.0 m3) takes the space to 19.1 % O2 and the fixed monitor is missing or incomplete (alarm >= 19.5 %, entry alarm, relay closing the supply) | horn/strobe at the entry on the OX-6's relay [SAF-O2-STROBE] |
@@ -125,21 +131,121 @@ the "How it was read" column says.
 | ELE-02 | 1PA-12 is assigned to Mastrex MX120 (planned) on E1.0; Facilities hasn't confirmed it is free | Facilities confirms 1PA-12 is free (the MX120 wasn't bought) and runs a new 20 A circuit for circuit B, or frees a second assigned circuit |
 | ELE-08 | no route to OSHA acceptance | keep a custom-equipment test record (OSHA 1910.399) or use the field evaluation |
 
-## Numbers at 300 W (first pass)
+`baseline()`: **PASS**. Approvals it still needs (all estimates, weeks low / expected / high):
 
-`gate.laser_numbers(300)`, PR 266's method with FT-1's optics (5 mm beam, f = 254 mm, M² 1.1):
+| Need | Who | Weeks | When |
+|---|---|---|---|
+| Measure accessible emission at every seam and window at full power (power meter), with the LSO | lab + LSO | 0.2 / 0.5 / 1 | after assembly (in series) |
+| Write the Class 4 service/alignment SOP and the operating SOP (template from BYU's metal-AM lab) | lab | 0.5 / 1 / 2 | in parallel with ordering and assembly |
+| BYU laser safety program: register the laser, approve the SOP and service rules, walk through before first light | BYU RMS (laser safety) | 1 / 2 / 4 | in parallel with ordering and assembly |
+| Connect the machine's exhaust to the building exhaust (duct and a flow check) | BYU Physical Facilities | 1 / 3 / 6 | in parallel with ordering and assembly |
+| Dust hazard analysis for the powder, the machine and its filter (NFPA 660 Ch. 7) | lab + EHS | 1 / 3 / 6 | in parallel with ordering and assembly |
+| EHS confirms its aluminum approval covers this machine's powder steps, PPE and storage | BYU RMS (EHS) | 1 / 2 / 4 | in parallel with ordering and assembly |
+| Powder combustibility data for the fire code official (IFC §319.3.4): published AlSi10Mg data if accepted, else a lab test (Kst, MIE) | lab / test lab | 0 / 2 / 8 | in parallel with ordering and assembly |
+| Respirator medical clearance and fit test in BYU's respiratory protection program | BYU RMS | 1 / 2 / 4 | in parallel with ordering and assembly |
+| Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), after assembly and before powder | an NRTL's field-evaluation service, booked by BYU | 2 / 4 / 8 | after assembly (in series) |
+| IFC §319.3.1 operational permit and the §319.3.12 occupancy reading from the fire code official | BYU Fire Marshal Office | 1 / 3 / 8 | in parallel with ordering and assembly |
+| Facilities confirms an assigned CB 154 circuit is free | BYU Physical Facilities | 0.5 / 1 / 2 | in parallel with ordering and assembly |
+| New branch circuit in CB 154 (revision to work order R4939) | BYU Physical Facilities | 2 / 4 / 8 | in parallel with ordering and assembly |
+| OSHA 1910.399 custom-equipment test record: grounding continuity, insulation, interlock proof tests | lab | 0.2 / 0.5 / 1 | after assembly (in series) |
 
-| Quantity | Value |
-|---|---|
-| Class 1 accessible-emission limit (MPE × 7 mm pupil) | 1.92 mW |
-| Focused spot, Rayleigh range | 76 µm, 3.9 mm |
-| NHZ, direct beam from the focus | 140 m |
-| NHZ, specular off bare Al (R 0.9) | 133 m |
-| NHZ, collimated 5 mm beam | 9.2 km |
-| NHZ, diffuse off powder (ρ 0.5 / 1.0) | 0.98 / 1.38 m |
-| Eyewear OD, direct 300 W / alignment at 30 W | ≥ 5.2 / ≥ 4.2 |
-| Window OD for Class 1 behind it, full beam | ≥ 5.2 |
-| Window OD, diffuse light only at 0.1 m | ≥ 2.3 |
+The longest approval track runs 4 weeks (range 2–8) alongside ordering and assembly; after assembly the steps add 5.0 weeks (range 2.4–10).
+<!-- END asdrawn -->
+
+## Numbers at 300 W, for the box and a bought enclosure
+
+From [`nhz.py`](nhz.py) → [`out/nhz-300w.md`](out/nhz-300w.md) and [`out/nhz-300w.csv`](out/nhz-300w.csv): PR 266's
+method (`safety_calcs.py` §1–3) with the YLR-300-AC and FT-1's optics (5 mm beam, f = 254 mm, M² 1.1). All
+screening estimates; the LSO's evaluation and a burn test decide.
+
+<!-- BEGIN numbers -->
+### A. Hazard numbers at 300 W (for the LSO)
+
+| Quantity | Value | Basis |
+|---|---|---|
+| MPE, eye, t >= 10 s | 5.0 mW/cm² | Z136.1 via the NIU manual (PR 266) |
+| MPE, skin, t >= 10 s | 1.0 W/cm² | same |
+| Class 1 accessible emission limit (MPE x 7 mm pupil) | 1.92 mW | derived; IEC 60825-1:2014 gives 1.95 mW at 1070 nm |
+| Focused spot (1/e² diameter), Rayleigh range | 76 µm, 3.9 mm | Gaussian, M² 1.1 |
+| Peak irradiance at focus | 1.3e+07 W/cm² | same |
+| NHZ, collimated 5 mm beam (head off) | 9.2 km | divergence 0.30 mrad full |
+| NHZ, direct beam through the f-theta, from the focus | 140 m | 19.7 mrad full angle |
+| NHZ, specular off a bare Al plate (R 0.9) | 133 m | from the focus |
+| NHZ, fiber end if the collimator came off | 20 m | 140 mrad full angle; the YLR-300-AC's collimator is affixed, so this needs a broken fiber |
+| NHZ, diffuse off powder (rho 0.5 / rho 1) | 0.98 / 1.38 m | Lambertian, normal viewing |
+| Eyewear OD, direct 300 W / specular 270 W | >= 5.2 / >= 5.1 | OD = log10(H0/MPE), 7 mm pupil |
+| Eyewear OD, alignment at 30 W (10 %) | >= 4.2 | same; IPG states no minimum stable power on the sheet read |
+| Eyewear OD, alignment at 3 W (1 %) | >= 3.2 | same; IPG states no minimum stable power on the sheet read |
+| Energy on a stationary spot before the beam stops: RTC /STOP via K3 and the laser gate | 0.3 J | P x t |
+| Energy on a stationary spot before the beam stops: G9SE outputs open (15 ms) | 4.5 J | P x t |
+| Energy on a stationary spot before the beam stops: laser removes diode power (IPG guide, 500 ms) | 150.0 J | P x t |
+
+### B. What a stalled beam can reach in the box
+
+| Quantity | Value | Basis |
+|---|---|---|
+| Reach from the lens axis toward the front (-y), powder plane, k 0.86 | 89 mm | chief ray through the Ø90 window's edge (offset 11 mm to -y), capped by the card's ±88.9 mm |
+| Reach toward the front (-y) at the deck/floor, 52.7 mm lower, k 0.86 | 105 mm | same ray, continued |
+| Reach from the lens axis toward the front (-y), powder plane, k 0.58 | 86 mm | chief ray through the Ø90 window's edge (offset 11 mm to -y), capped by the card's ±88.9 mm |
+| Reach toward the front (-y) at the deck/floor, 52.7 mm lower, k 0.58 | 96 mm | same ray, continued |
+| Deck's front edge / argon feed tube / box wall (y) | -77.5 / -88 / -150 mm | cad/README.md; P['box_in'] |
+| Reading | the beam can reach past the deck's front edge, onto the feed tube and the 1.9 mm floor, unless the well block, nozzle or hopper shadow it | check with the CAD's beam-hit test over the card's full field |
+| 304 stainless 1.9 mm (Saginaw box wall and floor), 52.7 mm past focus (w 0.52 mm, 70605 W/cm²) | t_1D >= 0.034 s; melts at cold absorptance | PR 266 §2 screening: t_1D a lower bound, steady state at cold/hot absorptance |
+| 304 tube wall 0.9 mm (3/8 in. argon feed tube), 52.7 mm past focus (w 0.52 mm, 70605 W/cm²) | t_1D >= 0.016 s; melts at cold absorptance | PR 266 §2 screening: t_1D a lower bound, steady state at cold/hot absorptance |
+| 6061 9.5 mm (FT-1's deck, MK-01), 52.7 mm past focus (w 0.52 mm, 70605 W/cm²) | t_1D >= 0.084 s; does not melt (steady state) | PR 266 §2 screening: t_1D a lower bound, steady state at cold/hot absorptance |
+| 6061 6.35 mm (beam-catch plate), 52.7 mm past focus (w 0.52 mm, 70605 W/cm²) | t_1D >= 0.056 s; does not melt (steady state) | PR 266 §2 screening: t_1D a lower bound, steady state at cold/hot absorptance |
+| Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
+| Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
+
+### C. Window OD: the box and a bought enclosure
+
+| Quantity | Value | Basis |
+|---|---|---|
+| Box camera port, sees the direct or specular beam, 0.17 m | OD >= 5.2 | 7 mm aperture behind the window; Lambertian rho 1 for diffuse |
+| Box camera port behind a baffle, diffuse only, 0.17 m | OD >= 1.8 | 7 mm aperture behind the window; Lambertian rho 1 for diffuse |
+| Bought enclosure window, direct beam, 0.3 m | OD >= 5.2 | 7 mm aperture behind the window; Lambertian rho 1 for diffuse |
+| Bought enclosure window, direct beam, 0.6 m | OD >= 4.9 | 7 mm aperture behind the window; Lambertian rho 1 for diffuse |
+| Bought enclosure window, diffuse only, 0.5 m | OD >= 0.9 | 7 mm aperture behind the window; Lambertian rho 1 for diffuse |
+| Irradiance on a window in the direct beam at 0.17 m (box) | 6818 W/cm² | peak, Gaussian; a polymer laser window rated for diffuse light burns through at this level, so it must not see the beam |
+| ... at 0.3 m (bought enclosure) | 2190 W/cm² | peak, Gaussian; a polymer laser window rated for diffuse light burns through at this level, so it must not see the beam |
+| ... at 0.6 m (bought enclosure) | 548 W/cm² | peak, Gaussian; a polymer laser window rated for diffuse light burns through at this level, so it must not see the beam |
+
+### D. A bought enclosure whose walls can see the beam (no window aperture in the way)
+
+| Quantity | Value | Basis |
+|---|---|---|
+| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.3 m (w 3.0 mm, 2190 W/cm²) | t_1D >= 0.71 s; melts once absorptance rises | PR 266 §2 screening |
+| 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.3 m (w 3.0 mm, 2190 W/cm²) | t_1D >= 1.1 s; melts at cold absorptance | PR 266 §2 screening |
+| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 2.9 s; melts once absorptance rises | PR 266 §2 screening |
+| 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 4.4 s; melts at cold absorptance | PR 266 §2 screening |
+| Reading | a cabinet's sheet-steel walls hold a stationary 300 W beam for seconds at most by this screen, so a bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the beam held inside an inner opaque chamber (as in the box) | estimate |
+
+### E. Argon in CB 154 (well mixed, no fresh-air credit)
+
+| Quantity | Value | Basis |
+|---|---|---|
+| CB 154, 9 ft ceiling (assumed) (206 m³): machine inventory, 24 L | 20.9 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 9 ft ceiling (assumed) (206 m³): size-80 cylinder, 2.3 m³ | 20.7 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 9 ft ceiling (assumed) (206 m³): size-300 cylinder, 9.5 m³ | 20.0 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 9 ft ceiling (assumed) (206 m³): two size-300 on one manifold, 19 m³ | 19.1 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 9 ft ceiling (assumed) (206 m³): one build's purge vented in, 86 L/min x 4.1 h | 18.9 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 9 ft ceiling (assumed) (206 m³): 180 L liquid cylinder, ~143 m³ | 10.4 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 12 ft ceiling (275 m³): machine inventory, 24 L | 20.9 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 12 ft ceiling (275 m³): size-80 cylinder, 2.3 m³ | 20.7 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 12 ft ceiling (275 m³): size-300 cylinder, 9.5 m³ | 20.2 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 12 ft ceiling (275 m³): two size-300 on one manifold, 19 m³ | 19.5 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 12 ft ceiling (275 m³): one build's purge vented in, 86 L/min x 4.1 h | 19.4 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 12 ft ceiling (275 m³): 180 L liquid cylinder, ~143 m³ | 12.4 % O₂ | 20.9 exp(-V_gas/V_space) |
+| containment enclosure (~1,300 ft³) (37 m³): machine inventory, 24 L | 20.9 % O₂ | 20.9 exp(-V_gas/V_space) |
+| containment enclosure (~1,300 ft³) (37 m³): size-80 cylinder, 2.3 m³ | 19.7 % O₂ | 20.9 exp(-V_gas/V_space) |
+| containment enclosure (~1,300 ft³) (37 m³): size-300 cylinder, 9.5 m³ | 16.1 % O₂ | 20.9 exp(-V_gas/V_space) |
+| containment enclosure (~1,300 ft³) (37 m³): two size-300 on one manifold, 19 m³ | 12.5 % O₂ | 20.9 exp(-V_gas/V_space) |
+| containment enclosure (~1,300 ft³) (37 m³): one build's purge vented in, 86 L/min x 4.1 h | 11.8 % O₂ | 20.9 exp(-V_gas/V_space) |
+| containment enclosure (~1,300 ft³) (37 m³): 180 L liquid cylinder, ~143 m³ | 0.4 % O₂ | 20.9 exp(-V_gas/V_space) |
+| CB 154, 9 ft ceiling (assumed): time to 19.5 % with 86 L/min going into it | 2.8 h | no ventilation |
+| CB 154, 12 ft ceiling: time to 19.5 % with 86 L/min going into it | 3.7 h | no ventilation |
+| containment enclosure (~1,300 ft³): time to 19.5 % with 86 L/min going into it | 0.5 h | no ventilation |
+<!-- END numbers -->
 
 Argon, CB 154 as one 206 m³ space (25.8 × 31.4 ft from the public plan, with an **assumed** 9 ft ceiling) and no
 fresh-air credit: one size-300 cylinder (9.5 m³) released takes it to 20.0 % O₂, two to 19.1 %; one build's argon
