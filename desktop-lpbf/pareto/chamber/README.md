@@ -332,6 +332,7 @@ kind of source its metrics rest on.
   with both legs sprung gives 61.7 Hz against 62.0 at 12 mm. The one-leg model of the portal alone would not run at
   14 mm, because ccx rejected an element. The drawn flange's one-leg model (`_mk09w2r`) does run at 14 mm: 88.9 Hz
   against 89.9 at 12 mm (middle joints, full head). At 11 mm ccx rejected an element, so no finer mesh was checked.
+  On CH-18's steel walls the drawn flange gives 91.3 Hz at 12 mm against 90.5 at 14 mm (one leg, middle joints).
 - **One portal run returned a 0 Hz mode** (open portal, soft joints, full head). It sat at a wall corner with 17 % of
   the head's motion, and the same model with the lighter head didn't show it, so it was taken as a solver artifact
   and dropped. The next mode, 22.5 Hz, matches the lighter head's 24.2 Hz.
