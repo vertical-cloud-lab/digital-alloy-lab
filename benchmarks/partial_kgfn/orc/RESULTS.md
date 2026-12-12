@@ -458,7 +458,7 @@ batch, the greedy batch against a joint optimization of all q points.
   logs in `out/batch_check/logs/`, and the rerun's provenance records replaced its own. Its Slurm
   output files are kept in [`results/slurm/`](results/slurm/). CLAUDE.md asks to check before
   deleting files on ORC, and I did not. Nothing else was deleted, apart from this run's own
-  upload tarballs.
+  temporary files (upload tarballs and helper scripts).
 
 ## Files and reproduction
 
