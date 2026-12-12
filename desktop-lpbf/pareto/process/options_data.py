@@ -281,16 +281,17 @@ def br_r_limit(P=300.0, D=5.0, k=K_MIN):
 
 
 # The safety gate's stalled-beam check on rated panels (LAS-13; gate.py beam_irradiance_w_cm2 on
-# claude/pareto-safety-20261212, 1.8 at fc69da62, 1.9 at e4a70a13, 1.10 at 89f30fa4 and 1.11 at 893b5678, the same
-# figures): the peak irradiance of the focused beam 0.3 m past its focus, against the 100 s rating of the LSI
-# hardwall's panels (SAF-ENC-LSI-HARDWALL: 0.3 m, 4,000 W/cm2). A thick-metal beam catch is screened on the power and
-# the plate alone (guard_screen), whatever the optics: GUARD_PMAX_W. A design merged onto gate.baseline(), as the
-# optimizer's gatelink does, carries FT-1's 254 mm and 5 mm unless it restates them; since 1.8 a design that states no
-# optics fails LAS-00.
+# claude/pareto-safety-20261212, 1.8 at fc69da62, 1.9 at e4a70a13, 1.10 at 89f30fa4, 1.11 at 893b5678 and 1.12 at
+# 1fc2666f, the same figures): the peak irradiance of the focused beam 0.3 m past its focus, against the 100 s rating
+# of the LSI hardwall's panels (SAF-ENC-LSI-HARDWALL: 0.3 m, 4,000 W/cm2). A thick-metal beam catch is screened on the
+# power and the plate alone (guard_screen), whatever the optics: GUARD_PMAX_W. A design merged onto gate.baseline(),
+# as the optimizer's gatelink does, carries FT-1's 254 mm and 5 mm unless it restates them; since 1.8 a design that
+# states no optics fails LAS-00.
 GATE18_PANEL_M, GATE18_PANEL_W_CM2 = 0.3, 4000.0
 # guard_screen's highest power for each beam catch the chamber options use (gate 1.9 at e4a70a13, unchanged in 1.10 at
-# 89f30fa4 and 1.11 at 893b5678; the safety run's out/sibling-chamber-gate.json, now at 1.11 (888000b4): CH-08, CH-10,
-# CH-12 and CH-15 fail LAS-13 at 300 W; CH-01 to CH-03 keep the baseline's; CH-16 and CH-18 keep the beam catch)
+# 89f30fa4, 1.11 at 893b5678 and 1.12 at 1fc2666f; the safety run's out/sibling-chamber-gate.json, now at 1.12: CH-08,
+# CH-10, CH-12 and CH-15 fail LAS-13 at 300 W; CH-01 to CH-03 keep the baseline's; CH-16 and CH-18 keep the beam
+# catch)
 GUARD_PMAX_W = (("6.35 mm aluminum (the baseline and most chamber options)", 1278.0),
                 ("12.7 mm aluminum (CH-07, the cube)", 3065.0), ("6 mm stainless (CH-09)", 328.0),
                 ("4.8 mm stainless (CH-08, CH-10)", 249.0), ("3 mm stainless (CH-12, CH-15)", 141.0))
@@ -321,7 +322,7 @@ def catch_note(P=300.0):
 def gate18_note(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0):
     e = panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
     verdict = "passes" if e <= GATE18_PANEL_W_CM2 else "FAILS"
-    return (f"Gate 1.11 (LAS-13, as in 1.8 to 1.10): a stalled {P:.0f} W beam at f = {f_mm:g} mm with a {beam_mm:g} mm beam gives "
+    return (f"Gate 1.12 (LAS-13, as in 1.8 to 1.11): a stalled {P:.0f} W beam at f = {f_mm:g} mm with a {beam_mm:g} mm beam gives "
             f"{e:,.0f} W/cm2 at 0.3 m, so it {verdict} with the LSI hardwall's rated panels (4,000 W/cm2 for 100 s). "
             + catch_note(P) + " Restate focal_length_mm and beam_diameter_mm in the gate design.")
 
