@@ -392,7 +392,7 @@ welded or doweled frame?" With the base frame and the real bench in the model, t
 | Frame | Rigid base | On the anchored Global bench |
 |---|---|---|
 | T-slot as drawn, B10 braces | 46.5 Hz | **36.4 Hz** |
-| T-slot, every base and back-post joint doubled | 50.1 Hz | 35.4 Hz |
+| T-slot, B10 and every base and back-post joint doubled | 50.1 Hz | 35.4 Hz |
 | welded or doweled aluminum | 59.8 Hz | 37.9 Hz (3/4 in. Al plate in the top), 53.1 Hz (1 in. steel plate) |
 | welded steel | **70.1 Hz** | 54.1 Hz (1 in. steel plate), 53.3 Hz (2 in.) |
 
@@ -441,5 +441,5 @@ stand. More brackets, welding the aluminum or a plate in the bench top don't do 
   - the welded steel stand, which is only bounded here by a rigid base.
 - **The mast's first mode is in the fans' band.** Damping the reel or moving it to the wall is not done.
 - **Rerun outputs:** `fast_track.py`'s tables and the shop-hour estimate for B2's, B5's and B9's plates are not
-  regenerated.
+  regenerated, and `ft_checks.py`'s full run (every part against every part, the sweeps) isn't rerun.
 - **Check the 30-4336's gusseted joint (B9):** its 345 N·m slip capacity is an estimate. Check it against 80/20's data.
