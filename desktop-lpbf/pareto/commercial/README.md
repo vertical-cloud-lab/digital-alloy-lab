@@ -221,7 +221,7 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
 ## Machines checked but not costed
 
 The research passes also read 35 machines and listings that this folder doesn't cost. They are in
-[`out/checked.md`](out/checked.md), written from [`checked.py`](checked.py) with `bars.py`'s E8 fit for each one.
+[`out/checked.md`](out/checked.md) (and [`out/checked.csv`](out/checked.csv)), written from [`checked.py`](checked.py) with `bars.py`'s E8 fit for each one.
 
 - **No published price:**
   - Europe: Aconity's MINI and MICRO, AltForm's (ex-Prima Additive) Print Sharp 100, and DMG MORI's LASERTEC 12 SLM.
@@ -524,7 +524,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
-| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md) | The 35 machines and listings checked but not costed, with each one's specs, E8 fit and reason |
+| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 35 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
 | [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller, condition, maker service, software, aluminum |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |

@@ -928,6 +928,7 @@ def write_checked():
     """out/checked.md: the machines checked but not costed (checked.py), with bars.py's E8 fit for each build."""
     md = ["| Machine | Status | Laser | Build | E8 bars a build (blank / near-net / upright) | O2 and gas | Supply | "
           "Size, weight | Price | Lead time | Why not costed | Sources |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    flat = []
     for c in CHECKED:
         if c["shape"] and c["bx"] and c["bz"]:
             b = bars(c["shape"], c["bx"], c["by"], c["bz"])
@@ -939,6 +940,9 @@ def write_checked():
             e8 = "build not published" if not c["bx"] else "build height not published"
             build = "np" if not c["bx"] else f"{c['bx']} x {c['by']} mm (height np)"
         src = " ".join(f"[{i + 1}]({u})" for i, u in enumerate(c["src"])) or "none found"
+        flat.append(dict(make=c["make"], model=c["model"], status=c["status"], laser=c["laser"], build=build, e8=e8,
+                         gas=c["gas"], supply=c["supply"], size=c["size"], price=c["price"], lead=c["lead"],
+                         why_not_costed=c["why"], source_urls=" ".join(c["src"]), read=c["read"]))
         md.append(f"| {c['make']} {c['model']} | {c['status']} | {c['laser']} | {build} | {e8} | {c['gas']} | "
                   f"{c['supply']} | {c['size']} | {c['price']} | {c['lead']} | {c['why']} | {src} |")
     (OUT / "checked.md").write_text(
@@ -946,6 +950,10 @@ def write_checked():
         "unverified listing. Read by this run's research passes on 2026-12-12 from makers' pages, data sheets, "
         "resellers and press; (s) = seen only in a search extract; np = not published; nf = not found. E8 fit from "
         "bars.py, as in summary.md.\n\n" + "\n".join(md) + "\n")
+    with open(OUT / "checked.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(flat[0]))
+        w.writeheader()
+        w.writerows(flat)
 
 
 if __name__ == "__main__":
