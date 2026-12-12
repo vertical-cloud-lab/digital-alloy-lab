@@ -41,6 +41,20 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
+## B2. Beam-catch screening at the laser's power (gate 1.7, guard_screen; Edison task d071c346 in sources.md)
+
+| Quantity | Value | Basis |
+|---|---|---|
+| 1/4 in. 6061 beam catch, 300 W, 52.7 mm past focus (71 kW/cm², P/d 0.29 kW/mm) | holds (to 2,315 W): plate +75 K, melt pool 0.20 mm | hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
+| 1/4 in. 6061 beam catch, 400 W, 52.7 mm past focus (94 kW/cm², P/d 0.38 kW/mm) | holds (to 2,315 W): plate +100 K, melt pool 0.26 mm | hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
+| 1/4 in. 6061 beam catch, 500 W, 52.7 mm past focus (118 kW/cm², P/d 0.48 kW/mm) | holds (to 2,315 W): plate +125 K, melt pool 0.33 mm | hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
+| 3 mm 304 stainless, 300 W | fails (to 141 W) | hot absorptance 0.60; cold-rolled 304 measures 0.37 (Bergström et al. 2007), at which 3 mm holds to ~230 W |
+| 4.8 mm 304 stainless, 300 W | fails (to 249 W) | hot absorptance 0.60; cold-rolled 304 measures 0.37 (Bergström et al. 2007), at which 3 mm holds to ~230 W |
+| 6 mm 304 stainless, 300 W | holds (to 328 W) | hot absorptance 0.60; cold-rolled 304 measures 0.37 (Bergström et al. 2007), at which 3 mm holds to ~230 W |
+| 3 mm mild steel, 300 W | holds (to 472 W) | hot absorptance 0.60; cold-rolled mild steel measures 0.52, with mill scale 0.86 (Bergström et al. 2007) |
+| 3 mm mild steel, 500 W | fails (to 472 W) | hot absorptance 0.60; cold-rolled mild steel measures 0.52, with mill scale 0.86 (Bergström et al. 2007) |
+| Steel keyhole threshold vs the stalled beam at 52.7 mm | 71 kW/cm² at 300 W, 118 kW/cm² at 500 W | about 100 kW/cm² for steels at 1 µm (Kleine 2010): a steel catch above ~425 W at this distance is outside the screening's conduction model |
+
 ## C. Window OD: the box and a bought enclosure
 
 | Quantity | Value | Basis |
