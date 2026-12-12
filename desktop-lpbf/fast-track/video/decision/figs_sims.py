@@ -207,14 +207,19 @@ def slides():
                        text=f"{c_hi:.1f} h", est=True)],
             xlim=(0, 14), ticks=[0, 4, 8, 12], xlabel="Hours for one build, holding the plate within 10 K",
             pitch=150, top=0.92),
-            panel=dict(head="What it rests on", items=[
-                MT.item("Absorbed", "the share of the beam's energy the plate takes in: 30 % in the base case, 60 % "
-                                    "as the high end, not measured", est=True),
-                MT.item("No pause", f"the plate would climb {d_lo:.0f} to {d_hi:.0f} K over its set point, once "
-                                    "steady"),
-                MT.item("In a layer", "the swing within each layer, 4 to 21 K, is not counted"),
-                MT.item("To settle it", "a thermocouple on the plate in the first builds")]),
+            panel=dict(head="How to read it", items=[
+                MT.item("Bars", "hours for one build, with the pause each layer needs to hold the plate within "
+                                "10 K"),
+                MT.item("Blue", "the base case: the plate absorbs 30 % of the beam"),
+                MT.item("Gray", "the high end: 60 % absorbed", est=True),
+                MT.item("Tool", "the same thermal model as the last slide: ft_thermal.py, a run for each share")]),
             ref=MT.ref("thermal")),
+        beats=[dict(panel=dict(head="What it rests on", items=[
+            MT.item("Absorbed", "the share of the beam's energy the plate takes in: 30 % in the base case, 60 % as "
+                                "the high end, not measured", est=True),
+            MT.item("No pause", f"the plate would climb {d_lo:.0f} to {d_hi:.0f} K over its set point, once steady"),
+            MT.item("In a layer", "the swing within each layer, 4 to 21 K, is not counted"),
+            MT.item("To settle it", "a thermocouple on the plate in the first builds")]))],
         narration=[
             "That result rests on the absorbed share. If the plate takes in 60 percent of the beam instead of 30, "
             f"the pause doubles: about {t_hi:.0f} hours for the three bars, and about {c_hi:.0f} hours instead of "
@@ -309,7 +314,7 @@ def slides():
             "buoyancy. The droplets' sizes and speeds are assumed, not measured.",
             "In still argon, over half of them fall back on the part. With the argon sheet, "
             f"{on[0]:.0f} percent do on the 40 millimeter bed, and {on[1]:.0f} percent on the three-bar bed. "
-            "Halving the time step, or changing the mesh, moves these by half a point at most."]))
+            "A time step half as long, or a different mesh, moves these by half a point at most."]))
 
     # ---- 5 powder dose
     S.append(dict(

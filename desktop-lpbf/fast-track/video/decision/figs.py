@@ -576,19 +576,23 @@ def decide_slides():
              panel=dict(head="How it is computed", items=[
                  MT.item("Tool", "lean/lean_cost.py, on parts.csv, the quote files and price reads of Dec 12"),
                  MT.item("Build", "the cheapest FT-1 that makes first coupons on the Ø40 bed: every made part "
-                                  "from outside vendors, the used 400 W laser"),
-                 MT.item("Total", f"{usd(r500(lo_t))} to {usd(r500(hi_t))}, low to high; the plan's 300 W "
-                                  "costs about the same"),
-                 MT.item("Bars", "expected dollars, rounded to $500; blue: what the other cost charts "
-                                 "count")]),
+                                  "from outside vendors, the used 400 W laser and its chiller"),
+                 MT.item("Total", f"{usd(r500(lo_t))} to {usd(r500(hi_t))}, low to high")]),
              ref="lean/lean_cost.py · lean/out/summary.json (variant 1) · lean/README.md"),
-        [f"The costs so far count parts and shop time only. A lean FT-1, costed in full after version 2 of this "
-         f"video, comes to about {say_usd(r500(ex_t))} all-in at expected prices, from "
+        [f"The costs so far count parts and shop time only. Costed in full after version 2 of this video, the "
+         f"lean FT-1 comes to about {say_usd(r500(ex_t))} all-in at expected prices, from "
          f"{say_usd(r500(lo_t))} to {say_usd(r500(hi_t))}.",
          f"On the basis of the other charts, it's about {say_usd(r500(L['rows'][0][2]))}. Assembly and "
          f"commissioning add about {L['hours']:.0f} hours of labor, priced at a placeholder rate; then come a 10 "
          "percent contingency, Provo's sales tax, the argon, powder and consumables, and shipping the listings "
-         "leave out."])
+         "leave out. The plan's used 300 watt laser costs more than the 400, but needs no chiller, so the total "
+         "stays about the same."],
+        beats=[dict(panel=dict(head="How to read it", items=[
+            MT.item("Bars", "expected dollars, rounded to $500"),
+            MT.item("Blue", "what the other cost charts count: bought and made parts, with freight"),
+            MT.item("Gray", f"what a full costing adds; labor at a $30/h placeholder", est=True),
+            MT.item("The plan", "its used 300 W costs $1,500 to $2,000 more than the 400 W, but saves the "
+                                "$1,500 chiller: about the same")]))])
 
     # ---- first coupons
     rows = []
@@ -682,8 +686,8 @@ def decide_slides():
             dict(label="6  Draw two more diagonals and the hopper's shutter", cells=["the simulations' fixes"]),
         ]),
         "So on Monday: ask IPG to quote the 300 watt laser, since its price and lead time set the date. Ask "
-        "Facilities for a 120 volt, 20 amp circuit for it, and whether circuit 1PA-3,5 is free. Ask the 200 watt "
-        "laser's seller what its label says. File the laser registration and the powder review. Order the flat "
+        "Facilities for a 120 volt, 20 amp circuit for it, and whether circuit 1PA-3,5 is free. Ask the seller of the "
+        "200 watt laser what its label says. File the laser registration and the powder review. Order the flat "
         "sets at rush speed. And add the two diagonals and the hopper's shutter to the drawings.")
 
     pareto = pareto_status()
