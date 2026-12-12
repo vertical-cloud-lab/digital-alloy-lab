@@ -118,7 +118,7 @@ gives is labeled an estimate.
    | I/O | Pi 5 node with MCC HATs, as drawn | $1,000 | 7 | CLICK PLC ($1,256); LabJack T7 ($743); USB-2408 ($829); Opta ($551, estimate); Revolution Pi ($1,750, estimate); groov RIO ($2,490) |
    | Safety relay and station | Dold LG5925-48-61-24 (AutomationDirect $143.00, 370 available; the safety run's pick, with a third safety output) + the IDEC station | $867.71 | 5 | Omron G9SE-201 as drawn ($1,000 with the station; no third output), PNOZ s4, SC10-2roe, XS26. The LG5924 passes the gate but not for the lid: it's a one-channel E-stop module |
    | Interlock switches | 2 × IDEM INCH-3-223001 + keys, 4 × 67L075 (the safety run's pick) | $164.44 | 5 | 2 × D4NS-2CF + keys as drawn ($264.12, same wiring); plain reed switches fail LAS-06 |
-   | Chamber O₂ (ppm) | used Alpha Omega Series 3000 (eBay) | $807.65 | 8 | used Delta F ($596); new AO 3000 ($6,219); PureAire ($5,260). A 0-25 % sensor alone fails GAS-06 |
+   | Chamber O₂ (ppm) | used Alpha Omega Series 3000 (eBay, parts.csv G5: $650, still listed on this run's 11:24Z read) | $807.65 | 8 | used Delta F ($596); new AO 3000 ($6,219); PureAire ($5,260). A 0-25 % sensor alone fails GAS-06 |
    | Room O₂ | Macurco OX-6, its relay closing the argon supply | $521.90 | 7 | a transmitter with no relay (KGD-6) fails GAS-02 |
    | Box pressure | Dwyer 616KD (4-20 mA) | $233.92 | 6 | Setra 264; Sensirion SDP810 on the Pi ($47) |
    | Cabinet | built at BYU to UL 508A practice: Saginaw 24 × 24 × 8 in. (AutomationDirect, available in about 1 business day) | $1,250 | 6 | with premade cables ($1,685, −7 h); a UL 508A panel shop ($6,500, estimate; no quote requested) |
