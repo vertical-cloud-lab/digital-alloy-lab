@@ -28,7 +28,7 @@ README's [measure-on-arrival list](../../README.md#310a-measure-on-arrival-364).
 
 | Part | Size | In | How it's modeled | Where better CAD would come from |
 |---|---|---|---|---|
-| Justrite 35306 two-cylinder process stand (G2) | 1829 × 705 × 267 | all four | B envelope (Justrite's table); C members, fitted to the brochure photo (IoU 0.87) | Justrite publishes no CAD, and its site returns 403 to the runner. The distributors' pages (Global Industrial, Cal Pac Lab) give only the envelope, 11 ga, 60 lb and four 5/16–3/8 in. anchors. Measure on arrival (§3.10a). |
+| Justrite 35306 two-cylinder process stand (G2) | 1829 × 705 × 267 | all four | B envelope (Justrite's table) and, since #407, its four Ø0.406 in. anchor holes (the maker's spec as Cal Pac Lab lists it; they were Ø13, guessed); C members, fitted to the brochure photo (IoU 0.87) | Justrite publishes no CAD, and its site returns 403 to the runner. The distributors' pages (Global Industrial, Cal Pac Lab) give only the envelope, 11 ga, about 60 lb and the anchor holes. Measure on arrival (§3.10a). |
 | IPG YLR-400-SM-EOS chassis (L1) | 691 × 483 × 266 | all four | B cabinet (IPG's YLR cabinet table); C front and rear features, from the eBay listing's photos | IPG publishes no CAD. Measure the rear plugs and front features on arrival (§3.10a). |
 | Process fiber (L1) | Ø5.7, a 910 × 661 × 272 route | all four | B bend radius (IPG's user guide); C cable diameter, measured off a photo | Measure the cable (not on §3.10a) |
 | Fiber supports' cushioned loop clamps (L12) | 5 × 1/4 in. | all four | C, after AS21919's form | MS21919's dimension sheet for the size, or the chosen clamp maker's drawing |

@@ -1362,7 +1362,9 @@ src("cylinder_rack", vendor="Justrite", pn="35306 gas-cylinder process stand, 2 
     price="$522 (Justrite, 2026-12-11)",
     dims="Justrite gas-cylinder brochure p. 15 table and the product page: 72 x 28 x 10.5 in. (1829 x 705 x 267; the "
          "page gives 27.75 in. wide), welded 11-gauge (3.04) steel, powder-coated; cylinders 4-12 in.; one 1.5 in. "
-         "polypropylene strap a cylinder; 4 floor-anchor holes in the base. Members scaled from the brochure's 35306 "
+         "polypropylene strap a cylinder; 4 floor-anchor holes in the base, Ø0.406 in. (10.31; 'Mounting Holes: (4) "
+         "0.406\"' in the maker's specs as Cal Pac Lab lists them, read 2026-12-12, #407; Global Industrial's copy: "
+         "four 5/16 or 3/8 in. fasteners). Members scaled from the brochure's 35306 "
          "photo by its 72 in. height along the near upright (2.30 mm/px; a 3/4 view, so +-10 %): the control panel "
          "352 tall across the full width on the uprights' fronts, uprights 38 square, the cylinder bracket 115 tall "
          "(660-775 up) and 28 deep with its bumper, a 40 channel 240-280 up between the uprights, a base plate with "
@@ -1374,7 +1376,8 @@ src("cylinder_rack", vendor="Justrite", pn="35306 gas-cylinder process stand, 2 
          "27.75-28 in. width, which is kept. Justrite publishes the envelope only (no drawing or CAD on its page or in "
          "the brochure), so the members stay C. To lift them to B: measure the stand on arrival (the panel's height "
          "and holes, the bracket's height and depth).", license="maker's table (facts); photo not copied")
-JR = dict(W=705.0, D=267.0, H=1829.0, t=3.04, up=38.0, panel_h=352.0, br_z=(660.0, 775.0), br_d=28.0)
+JR = dict(W=705.0, D=267.0, H=1829.0, t=3.04, up=38.0, panel_h=352.0, br_z=(660.0, 775.0), br_d=28.0,
+          anchor_d=0.406 * 25.4)   # #407: the maker's 0.406 in. mounting holes (was Ø13, guessed)
 
 
 def justrite_35306(cyl_y=(-127.0, 127.0), cyl_r=117.475):
@@ -1399,7 +1402,7 @@ def justrite_35306(cyl_y=(-127.0, 127.0), cyl_r=117.475):
                          box(u - t, u, -yo + u, yo - u, 240.0, 280.0)])
     base = box(0, D, -yo, yo, 0, t)
     for (x, y) in ((19.0, -yo + 60.0), (19.0, yo - 60.0), (D - 25.0, -yo + 25.0), (D - 25.0, yo - 25.0)):
-        base = base.cut(cyl(6.5, (x, y, -1.0), (0, 0, 1), t + 2.0))
+        base = base.cut(cyl(JR["anchor_d"] / 2, (x, y, -1.0), (0, 0, 1), t + 2.0))
     gus = []
     for sy in (-1, 1):
         g = cq.Workplane("XZ").polyline([(0, t), (D, t), (D, 25.0), (u, 150.0), (0, 150.0)]).close().extrude(t).val()
