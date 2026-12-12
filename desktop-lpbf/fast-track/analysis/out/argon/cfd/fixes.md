@@ -12,6 +12,11 @@ Their numbers are averages over that plateau. As a check, the 2D bar case at 100
 m/s, 0.080 Pa) matches PR 397's converged 3D medium-mesh run of the same case (OPT_BAR1: 2.652 / 2.592 m/s, 0.081 Pa,
 444k cells).
 
+The two 3D cases (a bar along the flow) end at a pressure residual of 0.008 on the coarse mesh only. The 29 x 8 mm slot
+at 45.3 L/min reads 3.25 / 2.74 m/s and 0.112 Pa in 3D against 3.18 / 2.55 m/s and 0.107 Pa in 2D, so the narrow
+sheet doesn't spread or fade much over the bar's 112 mm. PR 397's meshes raised the plate's peak 3-5 % from coarse to
+fine, so both 3D cases sit at 0.11-0.12 Pa at their run flows: at the lift threshold, with no margin.
+
 | case | plate | what | slot_h_mm | slot_w_mm | argon_L_min | exit_m_s | sheet_mean_3mm_m_s | sheet_min_3mm_m_s | share_ge_2p5_pct | tau_max_plate_Pa | tau_mean_plate_Pa | fume_caught_pct | exit_total_Pa | cells | p_residual |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | tol_T3_base (PR 397) | T3 | PR 397's 2D base: the recipe at 100 L/min | 5.0 | 128.0 | 100.0 | 2.6 | 2.489 | 2.257 | 52.0 | 0.0711 | 0.0445 | 100.0 | 5.9 | 8436 | 0.0002984672 |
@@ -39,3 +44,5 @@ m/s, 0.080 Pa) matches PR 397's converged 3D medium-mesh run of the same case (O
 | BAR1L_h5_q45.3 | BAR1L | one bar along the flow, a 29 x 5 mm slot at 45.3 L/min | 5.0 | 29.0 | 45.3 | 5.21 | 4.434 | 3.388 | 100.0 | 0.1758 | 0.1272 | 100.0 | 20.4 | 12946 | 0.009258286 |
 | BAR1L_h8_q34 | BAR1L | one bar along the flow, a 29 x 8 mm slot at 34 L/min | 8.0 | 29.0 | 34.0 | 2.44 | 2.373 | 1.815 | 32.1 | 0.0705 | 0.0365 | 100.0 | 4.8 | 14586 | 0.02046191 |
 | BAR1L_h8_q45.3 | BAR1L | one bar along the flow, a 29 x 8 mm slot at 45.3 L/min | 8.0 | 29.0 | 45.3 | 3.25 | 3.18 | 2.554 | 100.0 | 0.107 | 0.0597 | 100.0 | 8.3 | 14586 | 0.02240251 |
+| BAR1L3D_w29_h8_q45.3 | BAR1L | one bar along the flow, 29 x 8 mm slot, 45.3 L/min, 3D coarse | 8.0 | 29.0 | 45.3 | 3.25 | 3.253 | 2.744 | 100.0 | 0.1122 | 0.0661 | 100.0 | 9.5 | 259180 | 0.007898182 |
+| BAR1L3D_w40_h8_q60 | BAR1L | one bar along the flow, 40 x 8 mm slot, 60 L/min, 3D coarse | 8.0 | 40.0 | 60.0 | 3.13 | 3.139 | 2.643 | 100.0 | 0.1056 | 0.0605 | 100.0 | 8.8 | 274704 | 0.008399801 |

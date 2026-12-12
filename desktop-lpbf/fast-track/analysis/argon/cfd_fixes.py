@@ -84,6 +84,11 @@ Their numbers are averages over that plateau. As a check, the 2D bar case at 100
 m/s, 0.080 Pa) matches PR 397's converged 3D medium-mesh run of the same case (OPT_BAR1: 2.652 / 2.592 m/s, 0.081 Pa,
 444k cells).
 
+The two 3D cases (a bar along the flow) end at a pressure residual of 0.008 on the coarse mesh only. The 29 x 8 mm slot
+at 45.3 L/min reads 3.25 / 2.74 m/s and 0.112 Pa in 3D against 3.18 / 2.55 m/s and 0.107 Pa in 2D, so the narrow
+sheet doesn't spread or fade much over the bar's 112 mm. PR 397's meshes raised the plate's peak 3-5 % from coarse to
+fine, so both 3D cases sit at 0.11-0.12 Pa at their run flows: at the lift threshold, with no margin.
+
 """
 
 
