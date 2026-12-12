@@ -100,6 +100,9 @@ gives is labeled an estimate.
    2-day. A fourth person adds a day at most ([`controls-schedule.md`](out/controls-schedule.md), crew table;
    crowding in one cabinet is not modeled). These are rough knock-ons, not a leveled schedule. The safety
    run's field evaluation (IFC §319.3.2) needs the assembled machine, so it can't start until the cabinet is done.
+   Neither can the gate's baseline route to OSHA acceptance, a custom-equipment test record BYU keeps: bond
+   continuity, insulation at 500 VDC and functional tests, about 3 h (estimate), with a borrowed tester or a
+   $809.25 Fluke 1507 ([`EL-TEST-RECORD`](options.csv)).
 5. **Ready-made control hardware: stock is fine, and the PC is the risk.** Prices and leads are reads from Dec 9-12,
    most of them today (expected lead in calendar days to BYU; [`options.csv`](options.csv) has the low and high values):
 
