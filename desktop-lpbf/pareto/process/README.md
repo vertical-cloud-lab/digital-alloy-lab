@@ -234,7 +234,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **An air-cooled head is listed used for about the same money: the intelliSCAN III 20**
      ([LO-HEAD-08](options.csv), ≈ $1,500, a top-rated US seller, 30-day warranty, 1080 nm coating; PicClick's
      eBay mirror at 08:48Z). SCANLAB rates it **1,000 W at 1064 nm with air cooling** at 100 % duty, water optional
-     ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:26Z), so with an air-cooled laser
+     ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:21Z), so with an air-cooled laser
      nothing in the machine needs water. Its 1.0 m/s marking speed at f = 160 (0.8 for the hurrySCAN 25) raises the
      model's AlSi10Mg rate about 11 %, to 15.4 cm³/h at 110 µm, and cuts the three bars from 5.5 to 5.0 h (30 %
      absorbed), because each layer then puts less heat into the plate ([`out/head_speed.md`](out/head_speed.md)).
@@ -379,7 +379,7 @@ interface build.
 | [LO-HEAD-05](options.csv) | Greenstone LC2830-GST, new, 30 mm | 3,000 W, 1064–1080 nm, water | XY2-100; ±24 V | ≈ $2,500 (estimate) | 21–56 | yes | [maker page](https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/), no price |
 | [LO-HEAD-06](options.csv) | 10 mm marking heads (Sino-Galvo SG7110 set, RC1001, Cloudray) | 100 W or unstated | XY2-100; ±15 V | ≈ $500 | 11–37 | **no** | AliExpress search page |
 | [LO-HEAD-07](options.csv) | ScannerMAX Saturn 9B dual-axis, new (Edmund #21-969): 10 mm, dielectric mirrors, "tuned for small-signal applications, such as laser marking" | unstated, no cooling | XY2-100; ±24 V | ≈ $4,500 | 7–56 | **no** | [live (rig), 08:29Z](https://www.edmundoptics.com/p/10mm-aperture-ndyag-5321064nm-dielectric-saturn-9b-dual-axis-galvanometer-scanner/47757/), clearance, no stock shown |
-| [LO-HEAD-08](options.csv) | SCANLAB intelliSCAN III 20, used, 1080 nm coating, 30-day warranty (eBay, seller in Michigan) | 1,000 W, air-cooled (water optional) | SL2-100 or XY2-100 Enhanced, by build; 30 or 48 V | ≈ $1,500 | 4–14 | yes | PicClick's eBay mirror, 08:48Z: 1 left; [SCANLAB's ratings](https://www.scanlab.de/en/print-product/622), 09:26Z |
+| [LO-HEAD-08](options.csv) | SCANLAB intelliSCAN III 20, used, 1080 nm coating, 30-day warranty (eBay, seller in Michigan) | 1,000 W, air-cooled (water optional) | SL2-100 or XY2-100 Enhanced, by build; 30 or 48 V | ≈ $1,500 | 4–14 | yes | PicClick's eBay mirror, 08:48Z: 1 left; [SCANLAB's ratings](https://www.scanlab.de/en/print-product/622), 09:21Z |
 
 Also seen and left out (not rows, so not in the CSV). From search results: an intelliSCAN III 20 on eBay.de (about
 $1,500), SCANcube 10 and basiCube 10 (150–200 W), an intelliSCAN SE 20 (SL2-100 only, about $6,000), a Ray-Motion

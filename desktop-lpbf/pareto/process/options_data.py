@@ -657,7 +657,7 @@ HEADS += [
         "not shown ($50, ESTIMATE), 30-day returns, 'Only 1 left', 2 watchers, 0 sold, 271 days listed, a top-rated "
         "seller with 5,639 ratings (99.8 %) in Michigan that ships to the US. The same seller lists more intelliSCAN "
         "III 20s at $499-1,900 (one 'Won't Move In X'). SCANLAB's comparison page "
-        "(https://www.scanlab.de/en/print-product/622, read 09:26Z): 1,000 W at 1064 nm with air cooling, water "
+        "(https://www.scanlab.de/en/print-product/622, read 09:21Z): 1,000 W at 1064 nm with air cooling, water "
         "optional, digital SL2-100 or XY2-100 Enhanced, 30 or 48 V DC at 6 A max, beam displacement 25.25 mm, "
         "+-0.35 rad typical, 1.0 m/s marking and 11 m/s positioning at f = 160, typical field 60 x 60 mm at f = 160 "
         "for a full 20 mm beam. Its build sets the card: XY2-100 Enhanced for the RTC4 (LO-CARD-01), SL2-100 for an "

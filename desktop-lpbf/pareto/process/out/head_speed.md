@@ -1,6 +1,6 @@
 # The scan head's speed limit at 300 W
 
-Made by [`head_speed.py`](../head_speed.py). The process model caps the scan speed at the head's marking speed scaled from f = 160 to the LINOS f = 254.4 (0.05 m/s grid). The hurrySCAN 25 gives 0.8 m/s at f = 160; SCANLAB's comparison page gives the intelliSCAN III 20 1.0 m/s (read 2026-12-12T09:26Z). Optics as drawn, 30 um layers, plate at 200 C. Build times are to the first coupons with the dwell that holds +10 K, at 30 / 60 % absorbed. AlSi10Mg is a simulation; 316L is an estimate.
+Made by [`head_speed.py`](../head_speed.py). The process model caps the scan speed at the head's marking speed scaled from f = 160 to the LINOS f = 254.4 (0.05 m/s grid). The hurrySCAN 25 gives 0.8 m/s at f = 160; SCANLAB's comparison page gives the intelliSCAN III 20 1.0 m/s (read 2026-12-12T09:21Z). Optics as drawn, 30 um layers, plate at 200 C. Build times are to the first coupons with the dwell that holds +10 K, at 30 / 60 % absorbed. AlSi10Mg is a simulation; 316L is an estimate.
 
 | Head | Alloy | Laser | Spot (um) | Speed cap (m/s) | Set: power at the powder, speed, hatch | J/mm3 | Rate (cm3/h) | King | Limited by | Ø40 (h) | Three bars (h) |
 |---|---|---|---:|---:|---|---:|---:|---:|---|---:|---:|

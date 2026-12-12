@@ -4,7 +4,7 @@
 The process model caps the scan speed at the head's marking speed, scaled from f = 160 to the lens (process_pareto.py
 vcap_for). The fast track's head, SCANLAB's hurrySCAN 25, gives 0.8 m/s at f = 160 (1.25 m/s at f = 254.4 on the
 0.05 m/s grid). SCANLAB's comparison page for the intelliSCAN III 20 (https://www.scanlab.de/en/print-product/622,
-read 2026-12-12T09:26Z) gives 1.0 m/s at f = 160 (1.55 m/s at f = 254.4), and rates the head 1,000 W at 1064 nm with
+read 2026-12-12T09:21Z) gives 1.0 m/s at f = 160 (1.55 m/s at f = 254.4), and rates the head 1,000 W at 1064 nm with
 air cooling. This script runs the same sets with both ceilings: the LINOS f = 254.4, optics as drawn (T_STACK),
 30 um layers, in focus and defocused to 110 um, for AlSi10Mg (simulation) and 316L (estimate), and the first-coupon
 build times on the Ø40 and the three-bar plate with the dwell that holds +10 K.
@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE))
 import process_pareto as PP  # noqa: E402
 
 OUT = HERE / "out"
-READ = "2026-12-12T09:26Z"
+READ = "2026-12-12T09:21Z"
 HEADS = {   # marking speed at f = 160 (m/s)
     "hurrySCAN 25 (LO-HEAD-01)": 0.8,
     "intelliSCAN III 20 (LO-HEAD-08)": 1.0,
