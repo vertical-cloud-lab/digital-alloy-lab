@@ -525,7 +525,7 @@ def circuit_cost(d, las):
 # R-FACILITY-APART (Sterling, 2026-12-12: "CB 154 work (circuit, exhaust, argon plumbing, LSO, EHS) is a separate
 # list, outside the all-in total"): the rows that are facility or approval work, so the $35,000 test can leave them out.
 # The field evaluation is an approval of the assembled machine, counted with them (an interpretation).
-FACILITY_ROW_KEYS = ("CB 154 circuits", "SAF-EXHAUST-RUN", "Field evaluation")
+FACILITY_ROW_KEYS = ("CB 154 circuits", "CB 154 cooling work", "SAF-EXHAUST-RUN", "Field evaluation")
 
 
 def price_split(rows):
@@ -670,6 +670,12 @@ def evaluate(d, detail=False):
     if d["chamber"] == "cube":
         fac = [fac[0], fac[1] + 750.0, fac[2] + 1500.0]
     srows, s_h = safety_rows(d)
+    if INCLUDE_FACILITY and las["cooling"] == "water" and d.get("cooling") in S.LEVELS["cooling"]:
+        cm = lv(d, "cooling").meta            # #411's allowance for Facilities' side: the tie-in or the new circuit
+        if cm.get("fac_usd"):
+            a_, b_ = cm["fac_usd"]
+            srows = list(srows) + [(f"{cm['fac_row']}, estimate", a_, (a_ + b_) / 2, b_, False,
+                                    "desktop-lpbf/fast-track/cooling/README.md §4 (#411): an allowance")]
     ap = argon_powder(d, sched, L)
     shop_t = (shop[0], shop[1], shop[2])
     rows, total, hrs, n_orders = allin(d, L, sched, rkey, made_extra, shop_t, hand, changes, ap, fac,

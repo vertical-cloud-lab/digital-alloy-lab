@@ -20,6 +20,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import pathlib
 import random
 import sys
@@ -73,8 +74,22 @@ def nondominated(F):
     return mask
 
 
+# The price the front ranks on. R-FACILITY-APART (the requirements audit, issue 401): "CB 154 work (circuit, exhaust,
+# argon plumbing, LSO, EHS) is a separate list, outside the all-in total." So the front ranks on the all-in with the
+# facility rows apart (evaluate.FACILITY_ROW_KEYS), and a tie on it goes to the design with less facility work.
+# FRONT_PRICE_WITH_FACILITY=1 ranks on the total instead (the 19:39 run did).
+PRICE_APART = os.environ.get("FRONT_PRICE_WITH_FACILITY", "0") != "1"
+
+
+def pobj(r):
+    p = r["price"][1]
+    if not PRICE_APART:
+        return p
+    return p - r.get("price_facility", (0.0, 0.0, 0.0))[1] + 1e-6 * p
+
+
 def objectives(r):
-    return np.array([-r["function"], r["weeks"][1], r["price"][1]])
+    return np.array([-r["function"], r["weeks"][1], pobj(r)])
 
 
 # "The desktop LPBF machine BYU only assembles" (the synthesis request; R-BYU-ASSEMBLES in the requirements audit,
@@ -133,7 +148,7 @@ def mark_front(res, key="safety"):
         r["dominated_" + key] = not ok
         if ok:
             front.append(r)
-    front.sort(key=lambda r: (r["weeks"][1], r["price"][1]))
+    front.sort(key=lambda r: (r["weeks"][1], pobj(r)))
     return front
 
 
@@ -179,7 +194,7 @@ def write_pareto(res, path):
                        [f"{r['sub'][k]:.3f}" for k in E.WEIGHTS] +
                        [f"{x:.2f}" for x in r["weeks"]] + [r["milestone"]] +
                        [f"{x:.0f}" for x in r["price"]] + [f"{r['shop_h'][1]:.1f}", f"{r['labor_h'][1]:.0f}",
-                                                           "yes" if r["price"][1] <= TARGET_PRICE else "no",
+                                                           "yes" if pobj(r) <= TARGET_PRICE else "no",
                                                            "yes" if r["weeks"][1] <= TARGET_WEEKS[1] else "no",
                                                            "yes" if r["weeks"][1] <= TARGET_WEEKS[0] else "no",
                                                            "unsafe" if dom is None else ("yes" if dom else "no")] +
@@ -359,7 +374,7 @@ def plot(res, front, kn, path):
     ax = fig.add_axes([0.07, 0.16, 0.70, 0.70])
     cax = fig.add_axes([0.83, 0.16, 0.02, 0.70])
     safe = [r for r in res if r["safety"]]
-    prices = [r["price"][1] for r in safe]
+    prices = [pobj(r) for r in safe]
     norm = Normalize(vmin=min(30000.0, min(prices)), vmax=max(min(max(prices), 100000.0), TARGET_PRICE + 5000))
     xs = np.array([r["weeks"][1] for r in safe])
     ys = np.array([r["function"] for r in safe])
@@ -367,7 +382,7 @@ def plot(res, front, kn, path):
     unsafe = [r for r in res if not r["safety"]]
     fx = np.array([r["weeks"][1] for r in front])
     fy = np.array([r["function"] for r in front])
-    fc = np.array([r["price"][1] for r in front])
+    fc = np.array([pobj(r) for r in front])
     under = fc <= TARGET_PRICE
     bought = np.array([r["design"]["family"] != "diy" for r in front])
     sel = ~under & ~bought
@@ -384,7 +399,7 @@ def plot(res, front, kn, path):
             groups.setdefault((round(r["weeks"][1], 1), round(r["function"], 2)), []).append(r)
         for (gx, gy), rs in groups.items():
             txt = "\n".join(f"{names.get(r['design']['family'].split('-')[1], r['design']['family'])} "
-                             f"${r['price'][1] / 1000:,.0f}k" for r in sorted(rs, key=lambda r: r["price"][1]))
+                             f"${r['price'][1] / 1000:,.0f}k" for r in sorted(rs, key=lambda r: pobj(r)))
             ax.annotate(txt, (gx, gy), xytext=(12, -4 - 9 * (len(rs) - 1)), textcoords="offset points", fontsize=15,
                         color=ink2, va="center")
     if under.any():
@@ -398,18 +413,18 @@ def plot(res, front, kn, path):
     ax.scatter([k["weeks"][1]], [k["function"]], s=900, facecolors="none", edgecolors=ink, linewidths=2.5, zorder=5)
     kd = k["design"]
     klab = (f"knee: {kd.get('laser', kd['family'])}, {kd.get('bed', '')}, crew {kd['crew']}\n"
-            f"\\${k['price'][1] / 1000:,.1f}k expected, {k['weeks'][1]:.1f} wk, F = {k['function']:.2f}")
+            f"\\${pobj(k) / 1000:,.1f}k all-in, {k['weeks'][1]:.1f} wk, F = {k['function']:.2f}")
     ax.annotate(klab, (k["weeks"][1], k["function"]), xytext=(0.30, 0.24), textcoords="axes fraction", fontsize=19,
                 color=ink, arrowprops=dict(arrowstyle="-", color=ink2, lw=1.5))
     t3f = [r for r in front if r["design"].get("bed") in ("t3", "d40_then_t3")]
     if t3f:                                          # the sub-size E8 bar designs: label the fastest one
         w0 = min(r["weeks"][1] for r in t3f)
-        fast = sorted((r for r in t3f if r["weeks"][1] <= w0 + 0.05), key=lambda r: r["price"][1])
+        fast = sorted((r for r in t3f if r["weeks"][1] <= w0 + 0.05), key=lambda r: pobj(r))
         b, hi = fast[0], max(fast, key=lambda r: r["function"])
         gas = S.LEVELS["t3_gas"].get(b["design"].get("t3_gas", "drawn"))
         lpm = gas.meta.get("lpm", 86.0) if gas is not None else 86.0
-        rng = (f"F = {b['function']:.2f} at \\${b['price'][1] / 1000:,.1f}k" + (    # \$: not mathtext
-            f" to {hi['function']:.2f} at \\${hi['price'][1] / 1000:,.1f}k" if hi is not b else ""))
+        rng = (f"F = {b['function']:.2f} at \\${pobj(b) / 1000:,.1f}k" + (    # \$: not mathtext
+            f" to {hi['function']:.2f} at \\${pobj(hi) / 1000:,.1f}k" if hi is not b else ""))
         tlab = f"sub-size E8 bars (T3 bed), argon {lpm:g} L/min\nfastest, {w0:.1f} wk: {rng}"
         ax.annotate(tlab, (b["weeks"][1], b["function"]), xytext=(0.52, 0.965), textcoords="axes fraction",
                     fontsize=19, color=ink, va="top", arrowprops=dict(arrowstyle="-", color=ink2, lw=1.5))
@@ -427,7 +442,8 @@ def plot(res, front, kn, path):
     ax.legend(loc="lower right", fontsize=18, frameon=False)
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax,
                       extend="max" if max(prices) > norm.vmax else "neither")
-    cb.set_label("All-in price, expected (USD)", color=ink, labelpad=18)
+    cb.set_label("All-in price, expected (USD; facility work apart)" if PRICE_APART else "All-in price, expected (USD)",
+                 color=ink, labelpad=18)
     cb.ax.axhline(TARGET_PRICE, color=ink, lw=3)
     cb.ax.text(-0.3, TARGET_PRICE, "$35,000 ", va="center", ha="right", fontsize=18, color=ink,
                transform=cb.ax.get_yaxis_transform())
@@ -450,13 +466,13 @@ def _candidates(safe, keys):
         groups.setdefault(tuple(round(r["sub"][k], 6) for k in keys), []).append(i)
     cand = []
     for key, idx in groups.items():                       # 2-D front (weeks, price) inside each sub-score group
-        idx.sort(key=lambda i: (safe[i]["weeks"][1], safe[i]["price"][1]))
+        idx.sort(key=lambda i: (safe[i]["weeks"][1], pobj(safe[i])))
         best = math.inf
         for i in idx:
-            if safe[i]["price"][1] < best - 1e-9:
+            if pobj(safe[i]) < best - 1e-9:
                 cand.append(i)
-                best = safe[i]["price"][1]
-    A = np.array([[-safe[i]["sub"][k] for k in keys] + [safe[i]["weeks"][1], safe[i]["price"][1]] for i in cand])
+                best = pobj(safe[i])
+    A = np.array([[-safe[i]["sub"][k] for k in keys] + [safe[i]["weeks"][1], pobj(safe[i])] for i in cand])
     keep = nondominated(A)
     return [cand[j] for j in np.nonzero(keep)[0]]
 
@@ -472,7 +488,7 @@ def sensitivity(res, front, n=1000, seed=1):
     sub = [safe[i] for i in cidx]
     base = np.array([E.WEIGHTS[k] for k in keys])
     subs = np.array([[r["sub"][k] for k in keys] for r in sub])
-    other = np.array([[r["weeks"][1], r["price"][1]] for r in sub])
+    other = np.array([[r["weeks"][1], pobj(r)] for r in sub])
     ci = keys.index("coupon")
     ids = [r["id"] for r in sub]
     stay = {r["id"]: 0 for r in front}
@@ -534,7 +550,7 @@ def main():
         for r in front:
             w.writerow([r["id"], f"{r['function']:.4f}"] + [f"{x:.2f}" for x in r["weeks"]] + [r["date"][1]] +
                        [f"{x:.0f}" for x in r["price"]] + [f"{r['shop_h'][1]:.1f}", f"{r['labor_h'][1]:.0f}",
-                                                           "yes" if r["price"][1] <= TARGET_PRICE else "no",
+                                                           "yes" if pobj(r) <= TARGET_PRICE else "no",
                                                            "yes" if r["weeks"][1] <= TARGET_WEEKS[1] else "no",
                                                            dist.get(r["id"], ""), f"bom/{r['id']}.md"] +
                        [f"{x:.0f}" for x in _ex_fac(r)] +
@@ -565,10 +581,10 @@ def main():
                 n_front_if_confirmed=len(front_c), knee=kn["id"], knee_price=kn["price"], knee_weeks=kn["weeks"],
                 knee_function=kn["function"], knee_shares=kc, sensitivity_candidates=n_cand, held=HELD,
                 weights=E.WEIGHTS, coupon=E.COUPON, labor_rate=E.LABOR_RATE, shop_rate=E.SHOP_RATE,
-                front_under_35k=[r["id"] for r in front if r["price"][1] <= TARGET_PRICE],
+                front_under_35k=[r["id"] for r in front if pobj(r) <= TARGET_PRICE],
                 front_within_6=[r["id"] for r in front if r["weeks"][1] <= TARGET_WEEKS[1]],
                 front_if_confirmed=[dict(id=r["id"], f=round(r["function"], 3), w=round(r["weeks"][1], 2),
-                                         p=round(r["price"][1])) for r in front_c])
+                                         p=round(pobj(r))) for r in front_c])
     (HERE / "summary.json").write_text(json.dumps(summ, indent=1, default=str))
     print(json.dumps({k: summ[k] for k in ("n", "n_safe", "n_front", "knee", "knee_price", "knee_weeks", "knee_function")},
                      default=str))

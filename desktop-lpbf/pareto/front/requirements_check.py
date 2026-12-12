@@ -303,19 +303,19 @@ def pick_with_requirements(rows, out):
             continue
         keep.append(row)
     F = lambda r: np.array([-float(r["function_score"]), float(r["weeks_expected"]),  # noqa: E731
-                            float(r["price_expected_usd"])])
+                            float(r["price_ex_facility_expected_usd"])])
     allF = np.array([F(r) for r in rows])
     lo, span = allF.min(0), np.where(np.ptp(allF, 0) > 1e-9, np.ptp(allF, 0), 1.0)
     picks = {}
     if keep:
         dist = [float(np.sqrt((((F(r) - lo) / span) ** 2).sum())) for r in keep]
         picks["knee, requirements applied"] = keep[int(np.argmin(dist))]["id"]
-        key = lambda r: (round(float(r["weeks_expected"]), 2), float(r["price_expected_usd"]))  # noqa: E731
+        key = lambda r: (round(float(r["weeks_expected"]), 2), float(r["price_ex_facility_expected_usd"]))  # noqa: E731
         picks["fastest real part"] = min(keep, key=key)["id"]
         bars = [r for r in keep if r["bed"] in ("t3", "d40_then_t3")]
         if bars:
             picks["fastest E8 bars"] = min(bars, key=key)["id"]
-        picks["cheapest"] = min(keep, key=lambda r: float(r["price_expected_usd"]))["id"]
+        picks["cheapest"] = min(keep, key=lambda r: float(r["price_ex_facility_expected_usd"]))["id"]
     return dict(set=[r["id"] for r in keep], picks=picks)
 
 

@@ -58,13 +58,15 @@ PARTS_ROWS = ("Bought parts", "Freight inside listing prices", "Made parts", "BY
 
 
 def dominated_by(r, front):
-    """Front points at least as good on function, expected weeks and expected price, and better on one."""
+    """Front points at least as good on function, expected weeks and expected price (the price the front ranks on,
+    run_front.pobj), and better on one."""
+    import run_front as RF
     out = []
     for f in front:
         ge = (f["function"] >= r["function"] - 1e-9 and f["weeks"][1] <= r["weeks"][1] + 1e-9
-              and f["price"][1] <= r["price"][1] + 1e-9)
+              and RF.pobj(f) <= RF.pobj(r) + 1e-9)
         gt = (f["function"] > r["function"] + 1e-9 or f["weeks"][1] < r["weeks"][1] - 1e-9
-              or f["price"][1] < r["price"][1] - 1e-9)
+              or RF.pobj(f) < RF.pobj(r) - 1e-9)
         if ge and gt:
             out.append(f)
     return out
@@ -107,7 +109,7 @@ def main():
         # items, cooling or field evaluation), for a like-for-like look at its cost column
         basis = [sum(row[i] for row in r["rows"] if row[0].startswith(PARTS_ROWS)) for i in (1, 2, 3)]
         dom = dominated_by(r, front)
-        best = min(dom, key=lambda f: f["price"][1]) if dom else None
+        best = min(dom, key=lambda f: RF.pobj(f)) if dom else None
         rows.append(dict(config=name, machine=c["machine"], text=c["text"], feasible="yes", id=r["id"],
                          safety="pass" if r["safety"] else ("if confirmed" if r["safety_if_confirmed"] else "fail"),
                          function=round(r["function"], 3), weeks_low=round(r["weeks"][0], 1),

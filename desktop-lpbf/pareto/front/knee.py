@@ -71,6 +71,10 @@ def what_would_change(p, nb, k):
 
 def main():
     p = pd.read_csv(os.path.join(HERE, "pareto.csv.gz"), dtype={"crew": str}, low_memory=False)
+    if os.environ.get("FRONT_PRICE_WITH_FACILITY", "0") != "1":
+        # R-FACILITY-APART: the all-in leaves CB 154's facility work apart, and the front ranks on it (run_front.pobj)
+        for c_ in ("low", "expected", "high"):
+            p[f"price_{c_}_usd"] = p[f"price_ex_facility_{c_}_usd"]
     s = json.load(open(os.path.join(HERE, "summary.json")))
     kid = s["knee"]
     k = p[p.id == kid].iloc[0]
@@ -97,7 +101,8 @@ def main():
          f"to $500 here; exact figures in `pareto.csv.gz` and `bom/{kid}.csv`.", "",
          f"**Knee: `{kid}`**", "",
          f"- All-in price ${r500(k.price_low_usd):,} / ${r500(k.price_expected_usd):,} / ${r500(k.price_high_usd):,} "
-         f"(low / expected / high)",
+         f"(low / expected / high), with CB 154's facility work apart (R-FACILITY-APART); "
+         f"${r500(float(k.price_facility_expected_usd)):,} of facility work expected on top",
          f"- Weeks to first print ({'first E8 bars' if str(getattr(k, 'bed', '')) in ('t3', 'd40_then_t3') else 'first coupons'}) "
          f"{k.weeks_low:.1f} / {k.weeks_expected:.1f} / {k.weeks_high:.1f} working weeks from a Monday Dec 14 order",
          f"- Function score {k.function_score:.2f}; safety gate: {k.safety_pass}",
@@ -121,7 +126,7 @@ def main():
           "|---|---|---|---|---:|---:|---:|---|"]
     for _, r in nb.sort_values(["variable", "d_price_expected_usd"]).iterrows():
         L.append(f"| {r.variable} | {r.knee_level} | {r.swap_to} | {r.safety_pass} | {r.d_function:+.3f} | "
-                 f"{r.d_weeks_expected:+.2f} | {'+' if r.d_price_expected_usd >= 0 else '-'}"
+                 f"{r.d_weeks_expected:+.2f} | {'+' if r500(r.d_price_expected_usd) >= 0 else '-'}"
                  f"${abs(r500(r.d_price_expected_usd)):,} | {'yes' if r.on_front else ''} |")
     with open(os.path.join(HERE, "knee.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")

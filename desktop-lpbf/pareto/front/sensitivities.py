@@ -87,13 +87,14 @@ def main():
     bars = [r for r in front.values() if r["bed"] in ("t3", "d40_then_t3")]
     six = [r for r in bars if float(r["weeks_expected"]) <= 6.0] or bars
     if six:
-        picks["first bars"] = max(six, key=lambda r: (float(r["function_score"]), -float(r["price_expected_usd"])))["id"]
+        picks["first bars"] = max(six, key=lambda r: (float(r["function_score"]),
+                                                       -float(r["price_ex_facility_expected_usd"])))["id"]
     rq = HERE / "requirements_summary.json"
     if rq.exists():                    # requirements_check.py's picks (the requirements applied)
         for role, pid in json.loads(rq.read_text()).get("picks", {}).get("picks", {}).items():
             if pid in front and role != "cheapest":
                 picks[role] = pid
-    cheapest = min(front.values(), key=lambda r: float(r["price_expected_usd"]))
+    cheapest = min(front.values(), key=lambda r: float(r["price_ex_facility_expected_usd"]))
     fastest = min(front.values(), key=lambda r: float(r["weeks_expected"]))
     picks["cheapest"], picks["fastest"] = cheapest["id"], fastest["id"]
     designs = {pid: {v: front[pid][v] for v in RF.VARS} for pid in set(picks.values())}

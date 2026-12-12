@@ -1,77 +1,77 @@
 {
- "n": 56,
+ "n": 46,
  "counts": {
   "R-SAFE-GATE": {
-   "pass": 56
+   "pass": 46
   },
   "R-SAFETY-KIT": {
-   "pass": 56
+   "pass": 46
   },
   "A-INERT-CYL": {
-   "pass": 28,
-   "task": 28
+   "pass": 24,
+   "task": 22
   },
   "R-WEEKS-6": {
-   "fail": 56
+   "fail": 46
   },
   "R-PRICE-35K": {
-   "fail": 56
+   "fail": 46
   },
   "R-BYU-ASSEMBLES": {
-   "pass": 56
+   "pass": 46
   },
   "R-D40-OVERDOSE-FIX": {
-   "pass": 46,
-   "n/a": 10
+   "pass": 38,
+   "n/a": 8
   },
   "R-CLOSED-LOOP": {
-   "partly": 56
+   "partly": 46
   },
   "R-CARDS-POS": {
-   "edge": 42,
-   "fail": 14
+   "edge": 40,
+   "fail": 6
   },
   "R-SIEVE": {
-   "pass": 56
+   "pass": 46
   },
   "FM-NO-INHOUSE-LASER": {
-   "pass": 56
+   "pass": 46
   },
   "R-WEEKS-3": {
-   "miss": 56
+   "miss": 46
   },
   "R-PART-POWER": {
-   "pass": 56
+   "pass": 46
   },
   "R-PART-GAS": {
-   "miss": 28,
-   "pass": 28
+   "miss": 22,
+   "pass": 24
   },
   "R-PART-SPREAD": {
-   "pass": 56
+   "pass": 46
   },
   "R-FRAME-60HZ": {
-   "miss": 47,
+   "miss": 37,
    "pass": 9
   },
   "R-SPECIMEN": {
-   "allowed": 28,
-   "pass": 28
+   "allowed": 24,
+   "pass": 22
   },
   "R-E8-3BARS": {
-   "miss": 28,
-   "pass": 28
+   "miss": 24,
+   "pass": 22
   },
   "R-LASER-DEFAULT": {
    "reason": 31,
-   "pass": 25
+   "pass": 15
   },
   "R-COOLING": {
-   "pass": 34,
+   "pass": 24,
    "miss": 22
   },
   "R-USED-OK": {
-   "miss": 34,
+   "miss": 24,
    "pass": 22
   }
  },

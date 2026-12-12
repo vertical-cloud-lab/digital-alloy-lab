@@ -1,6 +1,6 @@
 # L1-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c1
 
-- Function score 0.794; weeks 4.9 / 7.4 / 15.4 (first print 2027-01-25 / 2027-02-10 / 2027-04-08, FT-1 FIRST COUPONS); all-in $66,805 / $89,907 / $126,759
+- Function score 0.794; weeks 4.9 / 7.4 / 15.4 (first print 2027-01-25 / 2027-02-10 / 2027-04-08, FT-1 FIRST COUPONS); all-in $66,764 / $89,805 / $126,595
 - Safety: pass
 
 ## The levels
@@ -31,7 +31,7 @@
 
 | Line | Low | Expected | High | Note |
 |---|---:|---:|---:|---|
-| Bought parts (listing prices) | $40,761 | $51,011 | $61,262 | lines below |
+| Bought parts (listing prices) | $40,261 | $49,761 | $59,262 | lines below |
 | Freight inside listing prices (not taxed) | $354 | $504 | $654 | lasers' and scan head's freight |
 | Made parts (outside vendors) | $3,696 | $3,696 | $3,696 | lean/out/made-parts.csv; T3, Ø25 and cube pieces: fab/out/xometry-quotes.csv lowest tier |
 | Filament: 1 kg PC, 1 kg PETG | $41 | $49 | $57 | lean/prices.csv |
@@ -40,14 +40,15 @@
 | Powder's hazmat freight (not taxed) | $50 | $100 | $150 | estimate |
 | Consumables | $100 | $200 | $300 | estimate |
 | Shipping not in the listings (allowance) | $686 | $1,381 | $2,076 | lean_cost.SHIP_EST a vendor order |
-| Sales tax, 7.45 % (Provo) | $3,372 | $4,235 | $5,099 | on goods |
+| Sales tax, 7.45 % (Provo) | $3,335 | $4,142 | $4,950 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
 | CB 154 circuits and cabinet supplies, estimate | $670 | $991 | $1,688 | plan C: EL-CIRC-C, EL-PSU-RIGHT (desktop-lpbf/pareto/controls/options.csv (merged)) |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping | $448 | $462 | $490 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-EXHAUST-RUN), with tax and shipping | $300 | $800 | $2,000 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate | $84 | $116 | $149 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $5,372 | $7,144 | $10,074 | not on labor |
+| CB 154 cooling work: Facilities' chilled-water tie-in, estimate | $500 | $1,250 | $2,000 | desktop-lpbf/fast-track/cooling/README.md §4 (#411): an allowance |
+| Contingency, 10 % | $5,369 | $7,135 | $10,060 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $6,215 | $8,799 | $11,382 | 18.0-35.0 days x 8 h x 1, 16 h hand work, 17-42 h changes, 45 orders, 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | desktop-lpbf/pareto/controls/hours.py and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
@@ -57,9 +58,9 @@
 | Vendor | Lines | Low | High | Bought by | Line ids |
 |---|---:|---:|---:|---|---|
 | Laservision USA | 1 | $7,099 | $12,598 | purchase order | S9 |
-| Chilled-water loop parts | 1 | $4,000 | $5,500 | purchase order | L10w |
 | McMaster | 20 | $3,610 | $5,308 | card | F1, H3, H4, G1, G3, G4, G7, G9, G10, G10d, E6, E8 ... |
 | Thorlabs | 5 | $3,787 | $3,862 | card | S2, S7, S10, TH1, TH2 |
+| Chilled-water loop parts | 1 | $3,500 | $3,500 | purchase order | L10w |
 | McMaster (dust vacuum) | 1 | $0 | $3,190 | card | S20 |
 | Zaber | 3 | $3,162 | $3,162 | card | M1d, C5a, ZU1 |
 | OCO Industrial (laser, LTL) | 1 | $2,400 | $2,700 | card | L1 |

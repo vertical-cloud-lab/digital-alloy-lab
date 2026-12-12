@@ -671,21 +671,25 @@ def cooling_levels():
                 "valve, flow and leak interlocks, drip tray, insulated PEX to a tee upstream of the atomizer's valves",
                 vendor("Chilled-water loop parts", (0, 3), (2, 5), "parts mostly in stock (cooling/parts-loop.csv); "
                        "one solenoid made to order, an in-stock ASCO works"),
-                4000.0, 5500.0, "#411: a water-cooled laser on building water, if Facilities confirms capacity",
-                f"{PARTS_SRC} L10w; {COOL_SRC} (with Facilities' tie-in)", gate="S2 FULL POWER INTO THE DUMP",
+                3500.0, 3500.0, "#411: a water-cooled laser on building water, if Facilities confirms capacity",
+                f"{PARTS_SRC} L10w; {COOL_SRC} §4 ($3,500 of parts; Facilities' tie-in, $500-2,000, is listed apart "
+                "as CB 154 facility work)", gate="S2 FULL POWER INTO THE DUMP",
                 status="estimate")
-    chiller = line("L10c", 1, "S2", "TEYU CW-6000DN chiller on a dedicated 20 A circuit (the circuit work included)",
+    chiller = line("L10c", 1, "S2", "TEYU CW-6000DN chiller for a dedicated 20 A circuit (the circuit is listed apart)",
                    vendor("TEYU CW-6000DN seller", (0, 2), (2, 5), "stocked in the US, ships in days (#411)"),
-                   2000.0, 4500.0, "#411's fallback if Facilities says no to the loop", COOL_SRC,
-                   gate="S2 FULL POWER INTO THE DUMP", status="estimate")
+                   1700.0, 2333.0, "#411's fallback if Facilities says no to the loop",
+                   f"{COOL_SRC} §4 ($1,700-2,333 for the chiller; the new circuit, $500-2,000, is listed apart as CB 154 "
+                   "facility work)", gate="S2 FULL POWER INTO THE DUMP", status="estimate")
     return [
         Level("cooling", "loop", "building chilled water through a loop of its own (water-cooled lasers)",
-              CHILLER_LINES, (loop,), dict(fac_wd=FAC_COOL_WD, new_circuit=False,
+              CHILLER_LINES, (loop,), dict(fac_wd=FAC_COOL_WD, new_circuit=False, fac_usd=(500.0, 2000.0),
+                                           fac_row="CB 154 cooling work: Facilities' chilled-water tie-in",
                                            fac_text="Facilities: chilled-water tie-in (time unknown: timed as a new "
                                                     "circuit, 2/4/8 weeks)"),
               "estimate", COOL_SRC, "the plan if Facilities answers questions 1-7 favorably"),
         Level("cooling", "chiller", "TEYU CW-6000DN chiller on its own circuit (the fallback)", CHILLER_LINES,
-              (chiller,), dict(fac_wd=FAC_COOL_WD, new_circuit=True,
+              (chiller,), dict(fac_wd=FAC_COOL_WD, new_circuit=True, fac_usd=(500.0, 2000.0),
+                               fac_row="CB 154 cooling work: a dedicated 20 A circuit for the chiller",
                                fac_text="Facilities: a dedicated 20 A circuit for the chiller (2/4/8 weeks)"),
               "estimate", COOL_SRC, "if Facilities says no to the loop"),
     ]

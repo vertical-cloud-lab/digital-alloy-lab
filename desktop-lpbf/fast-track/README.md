@@ -47,12 +47,12 @@ gate, with #412's kit in every bill), then function, then weeks, then price.
   costs under $35,000. The cheapest point is $77,000 all-in with CB 154's facility work apart, and the best low end
   is 4.2 weeks.
 - **The pick** once the requirements are applied is the used YLR-400 (L1), with Ø40 coupons and then the T3 bed for
-  three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $90,500 all-in ($99,000 with facility
+  three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $89,000 all-in ($99,000 with facility
   work), first coupons at about 6.2 weeks, first E8 bars at 6.7 (4.5–15.1), and a function score of 0.97.
 - **Four holds tie at days 20–23:** Facilities' cooling tie-in, EKSMA's dump, the barrier's purchase order and the
   field evaluation. Pulled in together, with the used laser passing its bench test, they bring the pick to 5.7 weeks.
   OSH Cut pickup and re-cuts don't move any point.
-- **None of the decision video's A–F is on the front.** Each is dominated by at least ten front points.
+- **None of the decision video's A–F is on the front.** Each is dominated by at least eight front points.
 
 ## Short answer
 

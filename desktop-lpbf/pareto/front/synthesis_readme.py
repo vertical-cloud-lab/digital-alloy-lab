@@ -84,8 +84,8 @@ def main():
     # ---- headline ------------------------------------------------------------------------------------------------
     pk, pf = picks["knee, requirements applied"], picks["fastest real part"]
     K, Fp = byid[pk], byid[pf]
-    cheapest = min(front, key=lambda r: float(r["price_expected_usd"]))
-    fastest = min(front, key=lambda r: (float(r["weeks_expected"]), float(r["price_expected_usd"])))
+    cheapest = min(front, key=lambda r: float(r["price_ex_facility_expected_usd"]))
+    fastest = min(front, key=lambda r: (float(r["weeks_expected"]), float(r["price_ex_facility_expected_usd"])))
     head = [
         f"Run of {summ['run_utc']}: **{summ['n']:,} designs where BYU only assembles, {summ['n_safe']:,} pass the "
         f"strict safety gate, {summ['n_front']} on the front** (all assembled; no bought machine is on it). With BYU's "
