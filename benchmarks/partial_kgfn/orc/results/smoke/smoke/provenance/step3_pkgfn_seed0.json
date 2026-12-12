@@ -1,0 +1,113 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16314063",
+  "SLURM_ARRAY_JOB_ID": "16314063",
+  "SLURM_ARRAY_TASK_ID": "0",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "9",
+  "SLURM_MEM_PER_NODE": "65536",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-pkgfn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-12T08:04:58Z",
+ "utc_end": "2026-12-12T08:08:49Z",
+ "commit": "353ccd04a11b7e3d1110e14dbce433aad82e3629",
+ "code_snapshot": "code/353ccd04a11b",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/smoke --family pkgfn --method pending --q 2 --nodes saas --seed 0 --warmup 16 --evals 4 --budget 700 --restarts 1 --raw 16 --maxiter 5 --n-cand 4 --grid 8 --n-mc 16 --fantasies 4 --pending-fantasies 2",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/smoke --family pkgfn --method fantasy --q 2 --nodes saas --seed 0 --warmup 16 --evals 4 --budget 700 --restarts 1 --raw 16 --maxiter 5 --n-cand 4 --grid 8 --n-mc 16 --fantasies 4 --pending-fantasies 2",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/smoke --family pkgfn --method fantasy --q 4 --nodes saas --seed 0 --warmup 16 --evals 4 --budget 700 --restarts 1 --raw 16 --maxiter 5 --n-cand 4 --grid 8 --n-mc 16 --fantasies 4 --pending-fantasies 2",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/smoke --family pkgfn --method pending --q 1 --nodes point --seed 0 --warmup 16 --evals 4 --budget 700 --restarts 1 --raw 16 --maxiter 5 --n-cand 4 --grid 8 --n-mc 16 --fantasies 4 --pending-fantasies 2",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/smoke --family pkgfn --method pending --q 1 --nodes map --seed 0 --warmup 16 --evals 4 --budget 700 --restarts 1 --raw 16 --maxiter 5 --n-cand 4 --grid 8 --n-mc 16 --fantasies 4 --pending-fantasies 2"
+ ],
+ "exit_codes": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/smoke/init/seed0.json",
+   "bytes": 3389,
+   "sha256": "8dd35bf5cd160504b8396f0e82caecbd2aecb13c34a7b439bf895041d3eae435"
+  },
+  {
+   "path": "out/smoke/optimum.json",
+   "bytes": 131,
+   "sha256": "c1d590d3c7951953e60964d31db802c7ba0376e9c4d2c42365020040661a26e2"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/smoke/pkgfn/q1/pending_map_seed0.json",
+   "bytes": 2270,
+   "sha256": "710f97d19bc4d1e649b49adf811647caf6d93bfe6c4e7d385789ab5f61f47f74"
+  },
+  {
+   "path": "out/smoke/pkgfn/q1/pending_point_seed0.json",
+   "bytes": 5993,
+   "sha256": "94ae73dd07cfb7f2189ceca5602a3d891839ade74e6f0180d25e4ac67caaa0bf"
+  },
+  {
+   "path": "out/smoke/pkgfn/q2/fantasy_seed0.json",
+   "bytes": 2761,
+   "sha256": "db89f7cf9bb61629f4403b2c8ab532827c2e93a39b59104fdef9595c73263fb5"
+  },
+  {
+   "path": "out/smoke/pkgfn/q2/pending_seed0.json",
+   "bytes": 3174,
+   "sha256": "5c534d0a8461792df265d85472d829a37f2d81ef7ba1d7426b81c2f6d74c5ab6"
+  },
+  {
+   "path": "out/smoke/pkgfn/q4/fantasy_seed0.json",
+   "bytes": 3155,
+   "sha256": "f7f08279fc2b93e9fef688b04f0b2b4aa1e66c7de5251b02aaae8f5c0cead2d8"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/smoke/logs/pkgfn/fantasy_q2_saas_seed0.log",
+   "bytes": 1541,
+   "sha256": "83f6c55e4aff6de2511e15fef52d5eed1ee562ef39816ca40ff9edce63e1b07e"
+  },
+  {
+   "path": "out/smoke/logs/pkgfn/fantasy_q4_saas_seed0.log",
+   "bytes": 1467,
+   "sha256": "38a491dfa90417cbb1349c06573f4fcb842d211ffa10f45f933b6ed28729bc98"
+  },
+  {
+   "path": "out/smoke/logs/pkgfn/pending_q1_map_seed0.log",
+   "bytes": 1521,
+   "sha256": "c8b20caf3a0e750ed99551b5c196be7a4f4f409b04c5518fc789eba540c3c398"
+  },
+  {
+   "path": "out/smoke/logs/pkgfn/pending_q1_point_seed0.log",
+   "bytes": 2677,
+   "sha256": "26b79bb00e72035de63e280381b191a57c222c24440527412e4c966dbfbce661"
+  },
+  {
+   "path": "out/smoke/logs/pkgfn/pending_q2_saas_seed0.log",
+   "bytes": 1643,
+   "sha256": "64b89834b04d516bdeaab3e45e222a7017a1ab768de087efa9bbf317c09e08dd"
+  }
+ ]
+}

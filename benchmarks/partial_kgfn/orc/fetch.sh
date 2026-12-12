@@ -22,12 +22,13 @@ cp "$TMP/sums.txt" "$TMP/x/sums.txt"
 # into the repo: results, logs, provenance, the new initial fits (seeds 0-11 are the hosted
 # run's, already in results/mcmc_batch/init), Slurm output, smoke tests and the environment lock
 mkdir -p "$DEST"
-for part in step3 scaling wilson; do
-    [ -d "$TMP/x/out/$part" ] && rsync -a --exclude='init/seed[0-9].json' --exclude='init/seed1[01].json' \
-        "$TMP/x/out/$part/" "$DEST/$part/"
+[ -d "$TMP/x/out/step3" ] && rsync -a --exclude='init/seed[0-9].json' --exclude='init/seed1[01].json' \
+    "$TMP/x/out/step3/" "$DEST/step3/"
+for part in step3_hd8 scaling wilson; do
+    [ -d "$TMP/x/out/$part" ] && rsync -a "$TMP/x/out/$part/" "$DEST/$part/"
 done
 mkdir -p "$DEST/smoke" "$DEST/slurm" "$DEST/env"
-for part in smoke wilson_smoke; do
+for part in smoke smoke2 wilson_smoke; do
     [ -d "$TMP/x/out/$part" ] && rsync -a --exclude='init/seed0.json' "$TMP/x/out/$part/" "$DEST/smoke/$part/"
 done
 rsync -a "$TMP/x/out/slurm/" "$DEST/slurm/"
@@ -43,26 +44,42 @@ echo "scrub gate: $hits files name the ORC user or user id"
 
 # MANIFEST.csv: every file, its size and sha256, and where each copy lives
 python3 - "$TMP/x/sums.txt" "$DEST" "$RUN_REMOTE" <<'PY'
-import csv, hashlib, sys
+import csv, hashlib, re, sys
 from pathlib import Path
 sums = {}
 for ln in Path(sys.argv[1]).read_text().splitlines():
     h, p = ln.split(maxsplit=1)
     sums[p.strip()] = h
 dest = Path(sys.argv[2])
-repo_of = {}
-for f in dest.rglob("*"):
-    if f.is_file() and f.name != "MANIFEST.csv" and f.name != "tables.md":
-        repo_of.setdefault(hashlib.sha256(f.read_bytes()).hexdigest(), []).append(str(f))
-seed_inits = Path("benchmarks/partial_kgfn/results/mcmc_batch/init")
-for f in seed_inits.glob("seed*.json"):
-    repo_of.setdefault(hashlib.sha256(f.read_bytes()).hexdigest(), []).append(str(f))
+hosted_init = Path("benchmarks/partial_kgfn/results/mcmc_batch/init")
+
+def repo_path(p: str) -> Path:
+    """Where fetch.sh put the ORC file ``p`` (relative to the run folder) in the repo."""
+    m = re.fullmatch(r"out/(step3|smoke|smoke2)/init/seed(\d+)\.json", p)
+    if m and (m.group(1) == "step3" and int(m.group(2)) < 12 or m.group(1) != "step3"):
+        return hosted_init / f"seed{m.group(2)}.json"  # the hosted run's fits, copied to ORC
+    for part in ("step3_hd8", "step3", "scaling", "wilson"):
+        if p.startswith(f"out/{part}/"):
+            return dest / part / p[len(f"out/{part}/"):]
+    for part in ("smoke2", "smoke", "wilson_smoke"):
+        if p.startswith(f"out/{part}/"):
+            return dest / "smoke" / part / p[len(f"out/{part}/"):]
+    if p.startswith("out/slurm/"):
+        return dest / "slurm" / p[len("out/slurm/"):]
+    if p == "out/jobs.txt":
+        return dest / "slurm" / "jobs.txt"
+    if p.startswith("env/"):
+        return dest / "env" / p[len("env/"):]
+    return dest / "unmapped" / p
+
 rows = []
 for p, h in sorted(sums.items()):
     src = Path(sys.argv[1]).parent / p
+    rp = repo_path(p)
+    ok = rp.is_file() and hashlib.sha256(rp.read_bytes()).hexdigest() == h
     rows.append({"orc_path": f"~/dal_hpc/runs/{Path(sys.argv[3]).name}/{p}", "bytes": src.stat().st_size,
-                 "sha256": h, "repo_path": ";".join(sorted(repo_of.get(h, []))) or "",
-                 "copies": "ORC" + (", repo (this branch)" if h in repo_of else "")})
+                 "sha256": h, "repo_path": str(rp) if ok else "",
+                 "copies": "ORC; repo (this branch)" if ok else "ORC only"})
 with (dest / "MANIFEST.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0]))
     w.writeheader()
@@ -70,5 +87,7 @@ with (dest / "MANIFEST.csv").open("w", newline="") as fh:
 only_orc = [r for r in rows if not r["repo_path"]]
 print(f"MANIFEST.csv: {len(rows)} files on ORC, {len(rows) - len(only_orc)} with a matching copy in the repo, "
       f"{len(only_orc)} only on ORC, {sum(r['bytes'] for r in rows) / 1e6:.1f} MB")
+for r in only_orc[:10]:
+    print("  only on ORC:", r["orc_path"])
 PY
 du -sh "$DEST" | cut -f1
