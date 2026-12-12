@@ -26,11 +26,15 @@ Every number below is from a three-mesh study in [`out/studies/`](out/studies/);
      25 L/min can't take that. It also puts 0.139 / 0.141 / 0.154 Pa on the plate (11–17 % of the plate over
      0.118 Pa, not converged) and 2.8–3.1 Pa on the deck in front of it.
    - **A row of Ø1.5 mm holes at 3 mm pitch** (a drilled tube or a laser-cut face; 1.5 mm up, 15 mm before the
-     plate, 33 L/min; one pitch of an endless row, [`HOLES_T3`](out/studies/HOLES_T3.json)): (three meshes running)
+     plate, 33 L/min; one pitch of an endless row, [`HOLES_T3`](out/studies/HOLES_T3.json)): the 7.8 m/s jets
+     merge into a sheet of only 2.11 m/s at 3 mm, so none of the plate is at 2.5 m/s. It puts 0.247 / 0.253 /
+     0.263 Pa on the plate in a streak behind each jet (31 % of the plate over 0.118 Pa on the fine mesh), and
+     catches 71 / 71 / 68 % of the fume.
    - **Flat-fan nozzles** (6 × 1.5 mm orifices fanned 40°, as Loc-Line's 1/4 in. flat nozzle, at 15 mm pitch,
      40 L/min; one pitch, [`FLAT_T3`](out/studies/FLAT_T3.json)): (three meshes running) Loc-Line's acetal is also rated to only
      170 °F, so [`GAS-T3-FLAT-LOCLINE`](options.csv) fails the safety check beside the 200 °C plate.
-2. **An even slot at the current nozzle's place is about as good as the current nozzle, without the hand work.**
+2. **An even slot at the current nozzle's place does a little better than the current nozzle, without its hand-cut
+   screens and pin.**
    The even 120 × 4 slot, 2 mm over the deck, 7 mm before the plate, at 86 L/min
    ([`U120_T3`](out/studies/U120_T3.json)):
    - puts 0.104–0.106 Pa on the bars on all three meshes, and 0.111 / 0.119 / 0.122 Pa at the plate's side
@@ -93,11 +97,11 @@ prices are expected costs with Provo tax, and the rows marked `estimate` in the 
 | `GAS-T3-REF-DMLS` | T3 | 265 | 16 | 86.0 | 0.132 / 0.115 | 75 | 99.0 | 5.6 | 3.4 | yes |
 | `GAS-T3-REF-XOMETRY` | T3 | 938 | 16 | 86.0 | 0.132 / 0.115 | 75 | 99.0 | 5.6 | 3.4 | yes |
 | `GAS-T3-KNIFE-EXAIR` | T3 | 788 | 16 | 25.0 | 0.154 | 68 | 46.0 | 8.4 | 4.2 | yes |
-| `GAS-T3-HOLES-TUBE` | T3 | 173 | 16 |  | running |  |  |  |  | yes |
+| `GAS-T3-HOLES-TUBE` | T3 | 173 | 16 | 33.0 | 0.263 / 0.217 | 0 | 68.0 | 6.6 | 0.5 | yes |
+| `GAS-T3-HOLES-LASER` | T3 | 263 | 6 | 33.0 | 0.263 / 0.217 | 0 | 68.0 | 6.6 | 0.5 | yes |
 | `GAS-T3-FLAT-LOCLINE` | T3 | 224 | 16 | 40 | running |  |  |  |  | no |
-| `GAS-T3-HOLES-LASER` | T3 | 263 | 6 |  | running |  |  |  |  | yes |
 | `GAS-T3-PERF128-LASER` | T3 | 295 | 7 | 91.7 | running |  |  |  |  | yes |
-| `GAS-BAR1-OPT-DMLS` | BAR1 | 207 | 16 | 100 | running |  |  |  |  | yes |
+| `GAS-BAR1-OPT-DMLS` | BAR1 | 207 | 16 | 100.0 | 0.081 / 0.071 | 100 | 100.0 | 1.1 | 2.0 | yes |
 | `GAS-D40-MK11-OSHCUT` | D40 | 110 | 5 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
 | `GAS-D40-MK11-XOMETRY` | D40 | 540 | 10 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
 | `GAS-D40-MK11-OSHCUT-32` | D40 | 110 | 5 | 32.4 | running |  |  |  |  | yes |
@@ -225,7 +229,9 @@ residuals and y+):
 <!-- mesh-table -->
 | study | meshes | cells (thousands) | peak shear on the plate (Pa) | | plate at ≥ 2.5 m/s (%) | | fume caught (%) | |
 |---|---|---|---|---|---|---|---|---|
+| [`HOLES_T3`](out/studies/HOLES_T3.json) | coarse / medium / fine | 21 / 50 / 140 | 0.247 / 0.253 / 0.263 | not converging | 0 / 0 / 0 | flat | 71.0 / 71.0 / 68.0 | monotone, no order |
 | [`KNIFE_T3`](out/studies/KNIFE_T3.json) | coarse / medium / fine | 7 / 13 / 24 | 0.139 / 0.141 / 0.154 | not converging | 64 / 65 / 68 | not converging | 64.0 / 44.0 / 46.0 | oscillates |
+| [`OPT_BAR1`](out/studies/OPT_BAR1.json) | xcoarse / coarse / medium | 95 / 190 / 444 | 0.076 / 0.078 / 0.081 | GCI 11.9 %; 29 % Roy | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_T3`](out/studies/OPT_T3.json) | coarse / medium / fine | 249 / 600 / 1445 | 0.079 / 0.082 / 0.083 | GCI 0.9 %; 4 % Roy | 69 / 76 / 82 | not converging | 100.0 / 100.0 / 100.0 | flat |
 | [`REF_T3`](out/studies/REF_T3.json) | coarse / medium / fine | 202 / 485 / 1179 | 0.140 / 0.128 / 0.132 | oscillates | 67 / 71 / 75 | not converging | 98.1 / 98.4 / 99.0 | not converging |
 | [`U120_T3`](out/studies/U120_T3.json) | coarse / medium / fine | 198 / 453 / 1131 | 0.110 / 0.118 / 0.122 | GCI 2.9 %; 11 % Roy | 73 / 75 / 79 | not converging | 98.2 / 99.3 / 99.6 | GCI 0.2 %; 1 % Roy |
@@ -237,7 +243,8 @@ residuals and y+):
 
 *Peak wall shear on the plate on each mesh of the 3D studies. The even slot's and the sweep's best's peaks converge
 (GCI 2.9 % and 0.9 %). The current slot's oscillates between 0.128 and 0.140 Pa, on a few cells at the plate's side
-margins.*
+margins. The Ø40's keeps rising (0.079 / 0.082 / 0.088 Pa), at the plate's rim beside the slot's ends; over the Ø30
+build area it holds at 0.066–0.068 Pa.*
 
 ## Limits
 

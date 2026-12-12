@@ -76,7 +76,7 @@ def sweep_fig(plate="T3"):
 
 
 def mesh_fig(names=(("REF_T3", "T3, current slot (fix 2)"), ("U120_T3", "T3, even 120 x 4 slot"),
-                    ("OPT_T3", "T3, sweep's best (128 x 5 flush)"), ("U45_D40", "Ø40, flat MK-11 (even 45 x 4)"))):
+                    ("OPT_T3", "T3, sweep's best (128 x 5 on the deck)"), ("U45_D40", "Ø40, flat MK-11 (even 45 x 4)"))):
     fig, ax = plt.subplots(figsize=(7.2, 4.4), dpi=150)
     _style(ax)
     cols = (S1, S2, S3, S4)
@@ -96,11 +96,14 @@ def mesh_fig(names=(("REF_T3", "T3, current slot (fix 2)"), ("U120_T3", "T3, eve
     ax.axhline(TARGET, color=INK2, lw=1.0, ls=(0, (1, 2)))
     ax.text(0.105, TARGET + 0.002, "0.094 Pa", color=INK2, fontsize=8)
     ax.set_xscale("log")
-    ax.set_xlim(0.1, 6)
+    ax.set_xlim(0.1, 5)
+    from matplotlib.ticker import FixedLocator, FixedFormatter, NullFormatter
+    ax.xaxis.set_major_locator(FixedLocator([0.1, 0.2, 0.5, 1, 2]))
+    ax.xaxis.set_major_formatter(FixedFormatter(["0.1", "0.2", "0.5", "1", "2"]))
+    ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel("cells (millions, half the chamber)", color=INK, fontsize=10)
     ax.set_ylabel("peak wall shear on the plate (Pa)", color=INK, fontsize=10)
     ax.set_title("Peak plate shear on three meshes (3D)", color=INK, fontsize=11, loc="left")
-    ax.legend(frameon=False, fontsize=8, loc="lower right", labelcolor=INK)
     fig.tight_layout()
     fig.savefig(OUT / "fig_mesh.png")
     plt.close(fig)
