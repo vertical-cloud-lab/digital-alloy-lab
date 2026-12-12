@@ -1,15 +1,21 @@
 --- a/desktop-lpbf/analysis/doser-line/orc/deme_doser.py
 +++ b/desktop-lpbf/analysis/doser-line/orc/deme_doser.py
-@@ -33,7 +33,7 @@
+@@ -33,7 +33,13 @@
  
  RHO = 2680.0
  NU = 0.3
 -E_GPU = 1.0e7
 +E_GPU = 1.0e7          # default; --E overrides (the ORC runs of 2026-12-12 used 1 MPa, see README)
++CRR = 0.1                       # DEME 3.2 rolling resistance (constant couple, see README); --crr
++SAFE, RR_MODEL = False, "deme"  # --safe, --rr
++EXT_FLOOR = False               # --ext-floor
++SYNC = False                    # --sync
++DT_FRAC = 0.15                  # --dt-frac: dt as a fraction of the smallest particle's Rayleigh time
++CD_FREQ = 15                    # --cd-freq: steps between contact detections (without --safe)
  D50, SIG = 36.0e-6, 0.36
  EDGES = (20e-6, 30e-6, 43e-6, 63e-6)
  
-@@ -74,6 +74,10 @@
+@@ -74,28 +80,145 @@
  def solver_common(DEME, out, dt):
      S = DEME.DEMSolver()
      S.SetVerbosity("INFO")
@@ -20,7 +26,144 @@
      S.SetOutputFormat("CSV")
      S.SetOutputContent(["ABSV"])
      S.SetMeshOutputFormat("VTK")
-@@ -103,7 +107,7 @@
+     S.SetGravitationalAcceleration([0, 0, -9.81])
+     S.SetInitTimeStep(dt)
+-    S.SetCDUpdateFreq(15)
++    if SAFE:
++        # as PR 355's hopper and spread runs: contact detection as often as the speeds need, with headroom for the
++        # cord and the walls, and an abort on runaway speeds rather than a quiet blow-up
++        S.SetMaxVelocity(2.0)
++        S.SetExpandSafetyType("auto")
++        S.SetExpandSafetyAdder(0.2)
++        S.SetErrorOutVelocity(50.0)
++    else:
++        S.SetCDUpdateFreq(CD_FREQ)
++    if RR_MODEL == "capped":
++        m = S.DefineContactForceModel(HERTZ_CAPPED_RR)
++        m.SetMustHaveMatProp({"E", "nu", "CoR", "mu", "Crr"})
++        m.SetMustPairwiseMatProp({"CoR", "mu", "Crr"})
++        m.SetPerContactWildcards({"delta_tan_x", "delta_tan_y", "delta_tan_z"})
+     os.makedirs(out, exist_ok=True)
+     return S
+ 
+ 
++# DEME 3.2's FullHertzianForceModel.cu with one change: its rolling resistance is the constant couple Crr F_n L with a
++# 1e-3 rad/s regularization, which an explicit step can overshoot (reverse the relative roll) for small spheres under
++# load. Here the couple is also capped at half of what stops the relative roll within one step (I: the pair's reduced
++# moment of inertia, 0.4 m r^2 per sphere, infinite for a wall), so it can only slow the roll. No spin resistance.
++HERTZ_CAPPED_RR = r"""
++if (overlapDepth > 0) {
++    float E_cnt, G_cnt, CoR_cnt, mu_cnt, Crr_cnt;
++    {
++        float E_A = E[bodyAMatType];
++        float nu_A = nu[bodyAMatType];
++        float E_B = E[bodyBMatType];
++        float nu_B = nu[bodyBMatType];
++        matProxy2ContactParam<float>(E_cnt, G_cnt, E_A, nu_A, E_B, nu_B);
++        CoR_cnt = CoR[bodyAMatType][bodyBMatType];
++        mu_cnt = mu[bodyAMatType][bodyBMatType];
++        Crr_cnt = Crr[bodyAMatType][bodyBMatType];
++    }
++    float3 rotVelCPA = cross(ARotVel, locCPA);
++    float3 rotVelCPB = cross(BRotVel, locCPB);
++    applyOriQToVector3(rotVelCPA, AOriQ);
++    applyOriQToVector3(rotVelCPB, BOriQ);
++    float mass_eff, beta, cnt_rad;
++    float3 vrel_tan;
++    float3 delta_tan = make_float3(delta_tan_x, delta_tan_y, delta_tan_z);
++    {
++        const float3 velB2A = (ALinVel + rotVelCPA) - (BLinVel + rotVelCPB);
++        const float projection = dot(velB2A, B2A);
++        vrel_tan = velB2A - projection * B2A;
++        {
++            delta_tan += ts * vrel_tan;
++            const float disp_proj = dot(delta_tan, B2A);
++            delta_tan -= disp_proj * B2A;
++        }
++        mass_eff = (AOwnerMass * BOwnerMass) / (AOwnerMass + BOwnerMass);
++        cnt_rad = sqrtf(fmaxf((float)overlapArea, 0.f) / deme::PI);
++        const float Sn = 2.f * E_cnt * cnt_rad;
++        const float loge = (CoR_cnt < DEME_TINY_FLOAT) ? log(DEME_TINY_FLOAT) : log(CoR_cnt);
++        beta = loge / sqrt(loge * loge + deme::PI_SQUARED);
++        const float k_n = (2.f / 3.f) * Sn;
++        const float gamma_n = (2.f * sqrtf(5.f / 6.f)) * beta * sqrtf(Sn * mass_eff);
++        force += (k_n * overlapDepth + gamma_n * projection) * B2A;
++    }
++    if (Crr_cnt > 0.f) {
++        float3 omegaA = ARotVel, omegaB = BRotVel;
++        applyOriQToVector3(omegaA, AOriQ);
++        applyOriQToVector3(omegaB, BOriQ);
++        const float3 relw = omegaA - omegaB;
++        const float3 roll = relw - dot(relw, B2A) * B2A;
++        const float wr = length(roll);
++        const float Fn = fmaxf(dot(force, B2A), 0.f);
++        if (wr > 1e-12f && Fn > 0.f) {
++            const float invI = ((ARadius < 1e14f) ? 2.5f / (AOwnerMass * ARadius * ARadius) : 0.f) +
++                               ((BRadius < 1e14f) ? 2.5f / (BOwnerMass * BRadius * BRadius) : 0.f);
++            const float rad = (ARadius < 1e14f && BRadius < 1e14f) ? ARadius * BRadius / (ARadius + BRadius)
++                                                                   : fminf(ARadius, BRadius);
++            float M = Crr_cnt * Fn * rad;
++            if (invI > 0.f) M = fminf(M, 0.5f * wr / (invI * ts));
++            const float3 tq = (-M / wr) * roll;
++            A_only_torque += tq;
++            B_only_torque -= tq;
++        }
++    }
++    if (mu_cnt > 0.f) {
++        const float kt = 8.f * G_cnt * cnt_rad;
++        const float gt = -2.f * sqrtf(5.f / 3.f) * beta * sqrtf(mass_eff * kt);
++        float3 tangent_force = -kt * delta_tan - gt * vrel_tan;
++        const float ft = length(tangent_force);
++        if (ft > DEME_TINY_FLOAT) {
++            const float ft_max = length(force) * mu_cnt;
++            if (ft > ft_max) {
++                tangent_force = (ft_max / ft) * tangent_force;
++                delta_tan = (tangent_force + gt * vrel_tan) / (-kt);
++            }
++        } else {
++            tangent_force = make_float3(0, 0, 0);
++        }
++        force += tangent_force;
++    }
++    delta_tan_x = delta_tan.x;
++    delta_tan_y = delta_tan.y;
++    delta_tan_z = delta_tan.z;
++} else {
++    delta_tan_x = 0;
++    delta_tan_y = 0;
++    delta_tan_z = 0;
++}
++"""
++
++
+ def sample_box(DEME, center, half, spacing):
+     smp = DEME.HCPSampler(spacing)
+     return smp.SampleBox(list(center), list(half))
+ 
+ 
++def advance(S, t):
++    """DoDynamics(t), or with --sync in steps of 0.1 ms that each end synchronized, as PR 355's hopper and spread
++    runs do: that bounds how far DEME's dynamics thread can run ahead of its contact detection."""
++    if not SYNC:
++        S.DoDynamics(t)
++        return
++    n = max(1, int(round(t / 1.0e-4)))
++    for _ in range(n):
++        S.DoDynamicsThenSync(t / n)
++
++
+ def run_frames(S, out, t_total, n_frames, tag):
+     dtf = t_total / n_frames
+     t0 = time.time()
+     for k in range(n_frames + 1):
+         S.WriteSphereFile(os.path.join(out, f"{tag}_{k:04d}.csv"))
+         if k < n_frames:
+-            S.DoDynamics(dtf)
++            advance(S, dtf)
+     return time.time() - t0
+ 
+ 
+@@ -103,22 +226,28 @@
      """Real size, 4 mm wide (frictionless side walls), 112 mm stroke of the cord at v over a rough substrate."""
      fr, d = psd_bins()
      r = d / 2
@@ -29,8 +172,16 @@
      stroke = (0.004 if a.smoke else 0.112)
      gap = a.gap_um * 1e-6
      mg_per_mm = a.mg_per_mm
-@@ -116,9 +120,15 @@
-     mc = S.LoadMaterial({"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": 0.1})     # silicone cord
+     heap_mass = mg_per_mm * 1e-6 * W * 1e3                      # kg: the line's mass over this 4 mm of blade
+     if a.smoke:
+         heap_mass *= stroke / 0.112
+-    dt = 0.15 * rayleigh(r.min(), E_GPU)
++    dt = DT_FRAC * rayleigh(r.min(), E_GPU)
+     S = solver_common(DEME, a.out, dt)
+-    mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": 0.1})
+-    mc = S.LoadMaterial({"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": 0.1})     # silicone cord
++    mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": CRR})
++    mc = S.LoadMaterial({"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": CRR})     # silicone cord
      L = stroke + 0.02
      S.InstructBoxDomainDimension((-0.006, L), (0.0, W), (-0.0002, 0.006))
 -    S.AddBCPlane([0, 0, 0], [0, 0, 1], mp)                     # the last layer (smooth; bumps below)
@@ -48,7 +199,7 @@
      # fixed 30 um bumps at 35 % cover, as dem_spread.py's substrate
      rng = np.random.default_rng(1)
      nb = int(0.35 * L * W / (math.pi * (13.2e-6) ** 2))
-@@ -128,6 +138,7 @@
+@@ -128,6 +257,7 @@
      bumps.SetFamily(1)
      S.SetFamilyFixed(1)
      S.DisableContactBetweenFamilies(1, 1)
@@ -56,7 +207,7 @@
      # the heap in front of the cord: loose HCP fill of the three sizes, as many layers as the mass needs
      types = [S.LoadSphereType(RHO * 4 / 3 * math.pi * ri ** 3, ri, mp) for ri in r]
      spacing = 2.05 * r.max()
-@@ -135,24 +146,30 @@
+@@ -135,24 +265,30 @@
      n_total = int(heap_mass / RHO / np.sum(fr * 1.0) / np.average(vol_each, weights=fr / vol_each))
      hx = 1.5e-3
      hz = max(0.6e-3, n_total * spacing ** 3 / 0.74 / (2 * hx * W) / 2)
@@ -81,7 +232,8 @@
 +        S.DisableContactBetweenFamilies(f, 10)
 +        S.DisableContactBetweenFamilies(f, 11)
      S.Initialize()
-     S.DoDynamics(0.01)                                          # settle
+-    S.DoDynamics(0.01)                                          # settle
++    advance(S, 0.01)                                            # settle
      S.ChangeFamily(10, 11)
 -    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")
      wall = run_frames(S, a.out, stroke / (a.v * 1e-3), 40, "strip")
@@ -91,7 +243,7 @@
  
  
  def push4(a, DEME):
-@@ -166,7 +183,16 @@
+@@ -166,41 +302,66 @@
      else:                                                        # a raw line_profile.npz from a doser_dem.py work dir
          e, mg = z["edges"], z["mg"]
          yc = 0.5 * (e[:-1] + e[1:])
@@ -107,9 +259,27 @@
 +    else:
 +        yc = yc - 0.5 * (yc[mg > 0.3 * mg.max()].min() + yc[mg > 0.3 * mg.max()].max())
      stroke = 0.006 if a.smoke else 0.120     # the line at x -62 to the overflow slot at +58, as heap_push.py
-     dt = 0.15 * rayleigh(r.min(), E_GPU)
+-    dt = 0.15 * rayleigh(r.min(), E_GPU)
++    dt = DT_FRAC * rayleigh(r.min(), E_GPU)
      S = solver_common(DEME, a.out, dt)
-@@ -180,27 +206,35 @@
+-    mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": 0.1})
+-    mc = S.LoadMaterial({"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": 0.1})
++    mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": CRR})
++    mc = S.LoadMaterial({"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": CRR})
+     S.InstructBoxDomainDimension((-0.01, stroke + 0.03), (-0.048, 0.048), (-0.0005, 0.012))
+-    S.AddBCPlane([0, 0, 0], [0, 0, 1], mp)
++    if EXT_FLOOR:      # the floor as a massive external object (the strip's), not an AddBCPlane
++        fl = S.AddExternalObject()
++        fl.AddPlane([0, 0, 0], [0, 0, 1], mp)
++        fl.SetMass(1.0e3)
++        fl.SetMOI([1.0e3, 1.0e3, 1.0e3])
++        fl.SetFamily(5)
++        S.SetFamilyFixed(5)
++    else:
++        S.AddBCPlane([0, 0, 0], [0, 0, 1], mp)
+     types = [S.LoadSphereType(RHO * 4 / 3 * math.pi * ri ** 3, ri, mp) for ri in r]
+     vol_each = 4 / 3 * math.pi * r ** 3
+     pn = fr / vol_each
      pn /= pn.sum()
      m_avg = RHO * float(np.sum(pn * vol_each))
      rng = np.random.default_rng(2)
@@ -146,7 +316,8 @@
 +    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")   # before Initialize: DEME compiles prescriptions in
 +    S.SetFamilyPrescribedAngVel(11, "0", "0", "0")
      S.Initialize()
-     S.DoDynamics(0.05)
+-    S.DoDynamics(0.05)
++    advance(S, 0.05)
      S.ChangeFamily(10, 11)
 -    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")
      wall = run_frames(S, a.out, stroke / (a.v * 1e-3), 24, "push")
@@ -155,17 +326,42 @@
                open(os.path.join(a.out, "meta.json"), "w"), indent=1)
  
  
-@@ -215,7 +249,8 @@
-     mw = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.4, "Crr": 0.1})
+@@ -209,16 +370,29 @@
+     fr, d = psd_bins()
+     cg = 4.0
+     r = d * cg / 2
+-    dt = 0.15 * rayleigh(r.min(), E_GPU)
++    dt = DT_FRAC * rayleigh(r.min(), E_GPU)
+     S = solver_common(DEME, a.out, dt)
+-    mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": 0.1})
+-    mw = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.4, "Crr": 0.1})
++    mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": CRR})
++    mw = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.4, "Crr": CRR})
      v = a.v * 1e-3
      T = (0.5 if a.smoke else 62e-3 / v)
 -    S.InstructBoxDomainDimension((-0.03, 0.03), (-0.015, 0.015 + v * T + 0.01), (-0.01, 0.06))
 +    # x to 0.05 m: the 6-turn tube, tilted 22.5 deg, reaches x = 0.040 (first written as +-0.03, which cut it off)
 +    S.InstructBoxDomainDimension((-0.03, 0.05), (-0.015, 0.015 + v * T + 0.01), (-0.01, 0.06))
      tilt = math.radians(22.5)
-     S.AddBCPlane([0, 0, -a.deck_mm * 1e-3], [0, 0, 1], mp)    # the deck, world frame (tube tilted, gravity -z)
+-    S.AddBCPlane([0, 0, -a.deck_mm * 1e-3], [0, 0, 1], mp)    # the deck, world frame (tube tilted, gravity -z)
++    if EXT_FLOOR:
++        fl = S.AddExternalObject()
++        fl.AddPlane([0, 0, -a.deck_mm * 1e-3], [0, 0, 1], mp)      # the deck, world frame (tube tilted, gravity -z)
++        fl.SetMass(1.0e3)
++        fl.SetMOI([1.0e3, 1.0e3, 1.0e3])
++        fl.SetFamily(5)
++        S.SetFamilyFixed(5)
++    else:
++        S.AddBCPlane([0, 0, -a.deck_mm * 1e-3], [0, 0, 1], mp)    # the deck, world frame (tube tilted, gravity -z)
      auger = S.AddWavefrontMeshObject(a.tube_obj, mw)           # tube in world coordinates, exit center at the origin
-@@ -232,10 +267,11 @@
++    # DEME 3.2 resolves mesh contacts per patch and expects convex patches; the whole tube as one patch gave a
++    # non-finite force at the first step
++    auger.SplitIntoConvexPatches()
++    print("tube patches:", auger.GetNumPatches(), flush=True)
+     auger.SetFamily(10)
+     w = 2 * math.pi * a.rpm / 60
+     ax = (math.cos(tilt), 0.0, math.sin(tilt))
+@@ -232,10 +406,11 @@
      pn /= pn.sum()
      pick = rng.choice(3, size=len(fill), p=pn)
      for k in range(3):
@@ -179,15 +375,27 @@
                open(os.path.join(a.out, "meta.json"), "w"), indent=1)
  
  
-@@ -253,7 +289,11 @@
+@@ -253,7 +428,23 @@
      ap.add_argument("--fill", help="npy of pre-fill points, meters (doser4)")
      ap.add_argument("--rpm", type=float, default=120.0)
      ap.add_argument("--deck-mm", type=float, default=5.0)
 +    ap.add_argument("--E", type=float, default=None, help="Young's modulus, Pa (default 1e7)")
 +    ap.add_argument("--width-mm", type=float, default=4.0, help="strip width (strip)")
++    ap.add_argument("--crr", type=float, default=None, help="DEME rolling resistance coefficient (default 0.1)")
++    ap.add_argument("--sync", action="store_true", help="advance in synchronized 0.1 ms steps (PR 355's runs)")
++    ap.add_argument("--ext-floor", action="store_true", help="floor/deck as a massive external object, not AddBCPlane")
++    ap.add_argument("--safe", action="store_true", help="adaptive contact detection with headroom, as PR 355's runs")
++    ap.add_argument("--dt-frac", type=float, default=0.15, help="dt as a fraction of the smallest Rayleigh time")
++    ap.add_argument("--cd-freq", type=int, default=15, help="steps between contact detections (without --safe)")
++    ap.add_argument("--rr", choices=["deme", "capped"], default="deme",
++                    help="rolling resistance: DEME 3.2's built-in couple, or the same capped per step")
      a = ap.parse_args()
 +    if a.E:
 +        E_GPU = a.E
++    if a.crr is not None:
++        CRR = a.crr
++    SAFE, RR_MODEL, EXT_FLOOR, SYNC = a.safe, a.rr, a.ext_floor, a.sync
++    DT_FRAC, CD_FREQ = a.dt_frac, a.cd_freq
      if a.v is None:
          a.v = 20.0 if a.case == "doser4" else 40.0
      import DEME  # noqa: E402  (pip install "DEME[cuda12]"; fails on a machine with no NVIDIA driver)

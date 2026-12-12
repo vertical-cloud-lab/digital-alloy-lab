@@ -621,8 +621,15 @@ on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `st
 | `push4` | the heap push at CG 4 on L3's line: is D_y independent of parcel size? | ~0.25 M |
 | `doser4` | the line tube at CG 4 over a deck at 20 mm/s: the line's CV with parcels 2.75× finer | ~0.2–0.4 M |
 
-None has run: the runner has no GPU, and DEM-Engine has no CPU backend. A comment that names the ORC handle starts
-the session that can run them; each case has a 1 % smoke run first.
+**The first ORC runs (12 December 2026) give no result yet.** The three smoke cases ran on ORC's P100s (the L40S
+partition was full) at 1 MPa. Each heats up, with the fastest particles at 10–24 m/s, and DEME stops on a non-finite
+force within 1–19 min. That happens with DEME's built-in Hertz–Mindlin model in all five variants tried: no rolling
+resistance, #346's contact-detection settings, a capped rolling couple, the floor as an external object, and
+synchronized stepping. #346's own JKR model runs stably on the same GPUs at real size, in spreading strips of up to
+4.5e5 spheres and hopper slices of 2e5–4e5 over 0.3 s. So the next step is to run these cases on that model.
+[`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) has the runs, the fixes the cases needed to start (as a
+patch to `orc/`) and how to resume. The coarse-grained results above are therefore still unchecked at real size and
+at CG 4.
 
 
 ## 3. What a line makes possible that a hopper can't
@@ -885,9 +892,11 @@ From `desktop-lpbf/analysis/doser-line/` unless noted.
   bore. It still needs a coupling to the rig's drive at its collar, which depends on the rig. Then run it on
   powder-doser's rig (§4.5, step 1): 20 lines at 120 rpm over a plate moving at 20 mm/s, each weighed in 5 mm slices.
   Then #346's bench check 3 for the pulsed hopper.
-- **Any GPU run.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole stroke, the heap
-  push at CG 4 and the line tube at CG 4. They are written for BYU's ORC and have not run. On an ORC login node:
-  `bash orc/orc_doser.sh setup`, then `smoke`, then `submit`.
+- **A GPU run that finishes.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole
+  stroke, the heap push at CG 4 and the line tube at CG 4. Their smoke runs on ORC (12 December 2026) heat up and abort
+  with DEME's built-in contact model (§2.7). Apply [`out/doser-line/orc/orc_fixes.patch`](analysis/out/doser-line/orc/orc_fixes.patch),
+  then move the cases to #346's JKR model (`analysis/powder/deposit/gpu/deme_common.py`, Γ = 0) and smoke-test them:
+  `SBATCH_PARTITION=m9g SBATCH_GPUS=1 EXTRA_ARGS="--E 1e6" bash orc/orc_doser.sh smoke` on an ORC login node.
 - **Cohesion in the tube and the heap.** The twin runs dry. A cohesive lot (Γ 1) would slow the start-up and change
   the heap's leveling. Add `"gamma_real": 1.0` to a copy of `dem/cases/L4_micro_primed_along.json`, then
   `cd dem && /tmp/venv/bin/python doser_dem.py run cases/<copy>.json --np 2`.
