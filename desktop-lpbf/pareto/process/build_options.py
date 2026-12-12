@@ -253,8 +253,10 @@ def write_purchase(by_id):
            "- **LO-CARD-01:** check the PC can run SCANLAB's RTC4 driver, and install it before the card arrives: "
            "its current package lists Windows 10, 8 and 7, not 11.",
            "- **Facilities:** two 120 V 20 A circuits (or the controls run's plan C at 208 V); and for the "
-           "recirculator, whether it may share 1PA-12 with the laser, with the PC and monitor on the counter circuit "
-           "1PA-20 (the controls run's `EL-CIRC-BORROW-RECIRC`; on plan C it goes on 1PA-20).",
+           "recirculator, whether it may share 1PA-12 with the laser (16.02 A by the Seoul unit's label, just over "
+           "16 A), with the PC and monitor on the counter circuit 1PA-20 (the controls run's "
+           "`EL-CIRC-BORROW-RECIRC`); otherwise, and on plan C, it goes on 1PA-20, a GFCI circuit whose trip stops "
+           "the build.",
            "- **On arrival:** measure the laser's output at 100 % (the controls run's `ftctl` checks each program "
            "against it). The recommended defocused set needs the full 300 W at the laser, 261 W at the powder with "
            "the optics as drawn."]

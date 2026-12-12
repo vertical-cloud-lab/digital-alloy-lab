@@ -23,9 +23,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 - **What to buy:** the Seoul laser with the used head, lens and card comes to ≈ $7,000 expected ($6,500–8,000 from
   low to high, the high with risk allowances), the laser the longest at 1–4 weeks; the NIR II slides add ≈ $1,500
   and, at the high end, two more weeks ([`out/purchase.md`](out/purchase.md), with what to ask and check before
-  ordering). The cooling run's recirculator (≈ $500) and the circuits are extra; the recirculator fits beside the
-  laser on 1PA-12 only with the PC and monitor moved to the counter circuit 1PA-20, as the controls run now plans
-  (§8).
+  ordering). The cooling run's recirculator (≈ $500) and the circuits are extra. On plan C, which the optimizer
+  uses, the recirculator joins the PC and monitor on the counter circuit 1PA-20, a GFCI circuit whose trip stops
+  the build; beside the laser on 1PA-12 it fits only with a label of 10.4 A or less, and the Seoul unit's 1,250 VA
+  is 10.42 A (§8).
 - **Process:** defocus about 4 mm to a 110 µm spot, with the focus above the powder: AlSi10Mg 14.0 cm³/h at
   King 13, inside the published dense sets, and 316L 9.0 (estimate). A larger spot buys little, because the
   head's speed and then the laser's power cap the rate.
@@ -55,7 +56,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      100–120/200–240 VAC, 1-phase, 1,250 VA max (it gives no amps): **10.4 A at 120 V**, which is what an electrician
      sizes the circuit for. Either way it fits one NEMA 5-20 circuit at 16 A continuous. That answers the controls
      run's "read the laser's label first": 10.4 A is under the 11.5 A above which it moves the PC and monitor off the
-     laser's circuit, so they can share it (14.9 A with its 3.0 A PC and 1.5 A monitor).
+     laser's circuit, so they can share it (14.9 A with its 3.0 A PC and 1.5 A monitor) when there is no recirculator
+     (§8).
    - **The unit (same data sheet):** 300 W CW at 1070 nm, single-mode M² < 1.1, a 5 mm affixed collimator (2.5 and
      7.5 mm options), air-cooled, 448 × 500 × 177 mm and under 30 kg. It takes analog, RS-232 or Ethernet control
      and modulates to 50 kHz. IPG publishes no lead time or price (answer 2; [LO-LAS-01](options.csv)).
@@ -195,8 +197,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 5. **The plate's dwell, not the laser, sets the build time to the first coupons**
    ([`build-time-by-plate-300w.png`](plots/build-time-by-plate-300w.png), [`out/thermal_300w.md`](out/thermal_300w.md)).
    The dwell is the pause each layer needs to hold the plate within 10 K, with 30–60 % of the laser energy
-   absorbed by the plate. AlSi10Mg at the in-focus 300 W set (the recommended defocused set is about 1.4 % faster:
-   three bars 5.5 / 11.1 h):
+   absorbed by the plate. AlSi10Mg at the in-focus 300 W set (the recommended defocused set is about 1.4 % faster with
+   the dwell: three bars 5.5 / 11.1 h):
 
    | Plate (first coupons) | Plate limit, +10 K | No dwell (drift at 30 / 60 %) | With dwell, 30 / 60 % | With the block 20 K cooler, 30 / 60 % |
    |---|---:|---:|---:|---:|
@@ -243,13 +245,15 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      (`options_data.panel_rating_w_cm2`, which gives the gate's `rating_irradiance_w_cm2` to the watt on every row).
      - **The safety run's LSI hardwall panels (4,000 W/cm² for 100 s, tested with a 1 mm beam) now fail every optic
        here at 0.3 m.** FT-1's f = 254.4 and 5 mm beam passes there only with a rating for a 2.6 mm or wider beam
-       (f = 330: 3.1 mm), or from 1.17 m past the focus; f = 420 and the 2.5 mm collimator fail at 0.3 m whatever
-       the test beam. The safety run asks LSI for the wider-beam rating.
+       (f = 330: 3.1 mm), or from 1.17 m past the focus; f = 420, the f = 352 kit lens (LO-KIT-01) and the 2.5 mm
+       collimator fail at 0.3 m whatever the test beam. The safety run's day-0 requests (written, not sent) ask LSI
+       for the wider-beam rating.
      - **The bought Class 1 enclosure's panels (`SAF-ENC-CLASS1-BOUGHT`, 17,000 W/cm²) pass f = 254.4 and f = 330
        (by 9 %) but fail f = 420 and the 2.5 mm collimator** (so the `R300c` and `R300c40` routes). With them, a
        5 mm beam passes both this and back reflection at the Ø40 on a lens of about f = 238–374 mm, and a 2.5 mm
-       beam on about f = 147–187 mm (no row pairs those two); the 7.5 mm beam fails back reflection on any lens
-       (k from `options_data.k_for`). Under 1.8 to 1.12 the LSI panels set those upper bounds, at f ≈ 343 and 172 mm.
+       beam on about f = 147–187 mm (no row pairs those two); the 7.5 mm beam fails one or the other on any lens
+       (back reflection below about f = 611 mm, the panels above about 561 mm; k from `options_data.k_for`). Under 1.8
+       to 1.12 the LSI panels set those upper bounds, at f ≈ 343 and 172 mm.
    - **A thick-metal beam catch is screened on the power and the plate alone** (`guard_screen`), so with one that
      holds 300 W every optic here passes: the baseline's 6.35 mm aluminum (and the chamber options that keep it),
      the cube's 12.7 mm aluminum (CH-07) and CH-09's 6 mm stainless. **The 4.8 mm stainless of CH-08 and CH-10 and
@@ -336,13 +340,14 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      the dump with the air-cooled YLR-300-AC. The cooling run counts no new circuit for it, only a receptacle with
      6 A to spare (it draws up to 5.6 A at 110 V; inrush 10–15 A). With the PC and monitor on the laser's circuit,
      neither of FT-1's two circuits has that: the laser's has 2.7 A to spare (1.1 A by the laser's nameplate), and
-     the cabinet's 3.1 A (right-sized, by nameplate). So the controls run's `EL-CIRC-BORROW-RECIRC` (11:35Z) moves
-     the PC and monitor to the counter circuit 1PA-20 (4.5 A, or 11.5 A with FT-1V's 7 A pump) and puts the
-     recirculator beside the laser on 1PA-12: 14.4 A, or 16.0 A by the laser's 10.4 A label, the most that plan
-     allows. On plan C it joins the PC and monitor on 1PA-20 (10.1 A), and FT-1V's pump then needs a circuit of its
-     own. 1PA-20 is a GFCI circuit: a trip there stops the water, and the cooling string then stops the laser
-     mid-build (safe, but the build is lost). Facilities decides (below). The mirror air needs a clean, filtered
-     supply either way. Whether
+     the cabinet's 3.1 A (right-sized, by nameplate). The controls run's `EL-CIRC-BORROW-RECIRC` (11:35Z) moves the
+     PC and monitor to the counter circuit 1PA-20 (4.5 A, or 11.5 A with FT-1V's 7 A pump) and puts the recirculator
+     beside the laser on 1PA-12 (14.4 A), but only while the laser's label shows 10.4 A or less: the Seoul unit's
+     1,250 VA is 10.42 A at 120 V, which makes 16.02 A, just over the 16 A line. Otherwise, and on plan C (which the
+     optimizer uses), the recirculator joins the PC and monitor on 1PA-20 (10.1 A), and FT-1V's pump then needs a
+     circuit of its own. 1PA-20 is a GFCI circuit, so with the recirculator there a trip stops the water, and the
+     cooling string then stops the laser mid-build (safe, but the build is lost). Facilities decides (below). The
+     mirror air needs a clean, filtered supply either way. Whether
      the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
    - **An air-cooled head is listed for about the same money: the intelliSCAN III 20** ([LO-HEAD-08](options.csv),
      ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US seller, 1080 nm coating;
@@ -425,17 +430,19 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   they gain the most: 17.5 cm³/h at 400 W (King 17.5) and 20.5 at 500 W (King 21.9), against 14.0 at 300 W.
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
   optics loop fed the head, and the calorimetric beam dump (L9) needs water during power checks too. The head can
-  run dry (§8), but the dump can't: add the cooling run's CW-5000DI (#411, about $500, 3–5 days) for both, on
-  1PA-12 beside the laser with the PC and monitor on 1PA-20 (the controls run's `EL-CIRC-BORROW-RECIRC`, §8).
+  run dry (§8), but the dump can't: add the cooling run's CW-5000DI (#411, about $500, 3–5 days) for both. On plan C,
+  which the front uses, it goes on 1PA-20 with the PC and monitor (10.1 A), so FT-1V's pump then needs a circuit of
+  its own and a GFCI trip there stops the build (§8).
 - **Pass each route's optics to the gate.** `gatelink.gate_design` merges onto `gate.baseline()`, so every design
   gets FT-1's 254 mm lens and 5 mm beam. For `R300c` and `R300c40` (2.5 mm beam) and `R300f330`, restate
   `laser.focal_length_mm` and `laser.beam_diameter_mm` from the row's metrics. The front's box and cube both use an
   aluminum beam catch that holds 300 W (6.35 and 12.7 mm), so the verdicts don't change today. With rated panels
   instead, gate 1.13 fails every route on the LSI hardwall's at 0.3 m (the 300 W routes on FT-1's optics pass
   there only with a rating for a 2.6 mm or wider beam; `R200` 1.9 mm, `R300f330` 3.1 mm, `R400m` 3.3 mm), and
-  `R300c` and `R300c40` on the bought Class 1 enclosure's too (rows' `gate113_*` metrics, §7). With a stainless
-  catch the laser's power decides, whatever the optics: CH-12's and CH-15's 3 mm fails every route, CH-08's and
-  CH-10's 4.8 mm every route over 249 W, and CH-09's 6 mm the 400 W one (§7).
+  `R300c` and `R300c40` on the bought Class 1 enclosure's too (rows' `gate113_*` metrics, §7). `R400m` passes those
+  panels by 1 %, but that enclosure is rated for 300 W, so the gate fails it there on LAS-02. With a stainless catch the
+  laser's power decides, whatever the optics: CH-12's and CH-15's 3 mm fails every route, CH-08's and CH-10's 4.8 mm
+  every route over 249 W, and CH-09's 6 mm the 400 W one (§7).
 - **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500, listed new and open box, air-cooled,
   rated 1 kW): with it the 300 W AlSi10Mg rates are 15.2 cm³/h in focus and 15.4 at 110 µm (13.7 and 14.0 with the
   hurrySCAN 25), 316L is unchanged, and with an air-cooled laser only the beam dump needs water, during power checks
@@ -761,8 +768,9 @@ after IPG's 5 mm affixed collimator.
 2. Spare spaces in 1PA for one or two new 120 V 20 A circuits.
 3. Can the laser's cord-and-plug count as its disconnect under a lockout procedure?
 4. If the cooling run's CW-5000DI recirculator is bought (up to 5.6 A, inrush 10–15 A): may it share 1PA-12 with the
-   laser (14.4 A, or 16.0 A by the laser's label), with the PC and monitor on the counter circuit 1PA-20, a GFCI?
-   (The controls run's question 7; on plan C it would go on 1PA-20 itself.)
+   laser (14.4 A by the laser's draw, 16.02 A by the Seoul unit's 1,250 VA label), with the PC and monitor on the
+   counter circuit 1PA-20, a GFCI? (The controls run's question 7. On plan C, or if not, it goes on 1PA-20 itself,
+   where a trip stops the build.)
 5. If the used Seoul laser is bought: fitting a NEMA 5-20P (a 6-20P on plan C) to its bare-ended mains cord.
 
 ## Files
