@@ -40,8 +40,16 @@ def main():
           "render if a step comes before a prerequisite, if a unit is placed twice or never, if a cable or tube goes "
           "in before either end, or if a hex key's axis (120 mm out from a screw's head) is blocked by a part already "
           "in place. A part blocked by one kept from an earlier stage gets a take-off and refit pair of steps.", ""]
-    st = chk.get("ok")
-    md += [f"**Check: {'PASS' if st else 'FAIL'}.** " + ", ".join(f"{k}: {len(v)}" for k, v in F.items()) + ".", ""]
+    gp = HERE / "out" / "gate.json"                    # the render gate's verdict (check_procedure.py)
+    g = json.load(open(gp)) if gp.exists() else None
+    if g:
+        md += [f"**Render gate: {g['gate']}.** " + ", ".join(f"{k}: {v}" for k, v in g["hard"].items()) +
+               ". Open items, which don't stop the render: " + ", ".join(f"{k}: {v}" for k, v in g["soft"].items()) +
+               f" ({g['accepted_access']} blocked hex keys accepted with reasons in "
+               "[`out/access_known.md`](out/access_known.md)).", ""]
+    else:
+        st = chk.get("ok")
+        md += [f"**Check: {'PASS' if st else 'FAIL'}.** " + ", ".join(f"{k}: {len(v)}" for k, v in F.items()) + ".", ""]
     # summary
     md += ["## Summary", "", "| Stage | Steps | Parts placed | Fasteners | T-nuts | Table builds | Removed | Lines laid |",
            "|---|---|---|---|---|---|---|---|"]

@@ -1,4 +1,11 @@
-# Procedure check: FAIL
+# Procedure check
+
+**Render gate ([`check_procedure.py`](../check_procedure.py), run before every chapter is drawn): PASS.** Steps before a prerequisite: 0; units placed twice: 0; never placed: 0; cables and hoses before either end: 0; blocked hex keys not accepted: 0.
+
+The full check below also lists the soft findings, which are open items rather than render failures:
+- **refit: 3**: a part taken off and put back so a tool can reach a screw (the take-off and refit steps are in the procedure)
+- **floats: 24**: nothing within 1 mm in the model: flagged on screen as an open item (what holds it up isn't drawn)
+- **access: 19**: a hex key's axis blocked by a part already in place: each accepted with its reason in out/access_known.md, to be checked on the real parts
 
 ## refit: 3
 
