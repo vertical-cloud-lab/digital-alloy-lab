@@ -49,3 +49,17 @@ lasertr_d40,set_A0.6_drift_end_of_build_K,2.6,2.0,96.09,95.8,-0.3,36748,56120,la
 lasertr_d40,set_A0.6_swing_in_a_layer_K,2.6,2.0,21.31,20.55,-3.57,36748,56120,lasertr_d40 against conv_lasertr_d40_1.0; time step 0.5 s; h is the substrate's element size
 lasertr_t3,set_A0.6_drift_end_of_build_K,3.25,2.5,52.86,53.01,0.28,51842,78897,lasertr_t3 against conv_lasertr_t3_1.0; time step 1.0 s; h is the substrate's element size
 lasertr_t3,set_A0.6_swing_in_a_layer_K,3.25,2.5,8.56,8.6,0.47,51842,78897,lasertr_t3 against conv_lasertr_t3_1.0; time step 1.0 s; h is the substrate's element size
+lever_d40,plate_rise_at_20W_K,2.6,1.6,0.05,0.07,40.0,36748,86604,"lever_d40 against conv_lever_d40_0.8; block held 20 K below the plate, plate heater off; +10 K power interpolated on the shared powers 20, 27.5 W only; h is the substrate's element size"
+lever_d40,plate_rise_at_27.5W_K,2.6,1.6,11.38,11.39,0.09,36748,86604,"lever_d40 against conv_lever_d40_0.8; block held 20 K below the plate, plate heater off; +10 K power interpolated on the shared powers 20, 27.5 W only; h is the substrate's element size"
+lever_d40,laser_heat_for_plus10K_W,2.6,1.6,26.586,26.579,-0.03,36748,86604,"lever_d40 against conv_lever_d40_0.8; block held 20 K below the plate, plate heater off; +10 K power interpolated on the shared powers 20, 27.5 W only; h is the substrate's element size"
+lever_t3,plate_rise_at_75W_K,3.25,2.0,6.65,6.73,1.2,51842,125337,"lever_t3 against conv_lever_t3_0.8; block held 20 K below the plate, plate heater off; +10 K power interpolated on the shared powers 75, 90 W only; h is the substrate's element size"
+lever_t3,plate_rise_at_90W_K,3.25,2.0,14.18,14.3,0.85,51842,125337,"lever_t3 against conv_lever_t3_0.8; block held 20 K below the plate, plate heater off; +10 K power interpolated on the shared powers 75, 90 W only; h is the substrate's element size"
+lever_t3,laser_heat_for_plus10K_W,3.25,2.0,81.673,81.48,-0.24,51842,125337,"lever_t3 against conv_lever_t3_0.8; block held 20 K below the plate, plate heater off; +10 K power interpolated on the shared powers 75, 90 W only; h is the substrate's element size"
+steady_d25,heater_power_total_W,1.6,1.28,57.836,57.752,-0.15,60767,95046,steady_d25 against conv_steady_d25_0.8; h is the substrate's element size
+steady_d25,heater_power_plate_W,1.6,1.28,7.34,7.281,-0.8,60767,95046,steady_d25 against conv_steady_d25_0.8; h is the substrate's element size
+steady_d25,heater_power_block_W,1.6,1.28,50.496,50.471,-0.05,60767,95046,steady_d25 against conv_steady_d25_0.8; h is the substrate's element size
+steady_d25,plate_tc_reading_C,1.6,1.28,202.38,202.39,0.0,60767,95046,steady_d25 against conv_steady_d25_0.8; h is the substrate's element size
+steady_d25,block_mean_C,1.6,1.28,197.65,197.7,0.03,60767,95046,steady_d25 against conv_steady_d25_0.8; h is the substrate's element size
+warmup_d25,warmup_substrate_199C_min,2.08,2.08,8.4333,8.4333,0.0,39199,39199,warmup_d25 against conv_warmup_d25_dt1; 5x50 cartridges; time steps 2 s and 1 s; h is the substrate's element size
+warmup_d25,warmup_block_199C_min,2.08,2.08,11.367,11.383,0.15,39199,39199,warmup_d25 against conv_warmup_d25_dt1; 5x50 cartridges; time steps 2 s and 1 s; h is the substrate's element size
+warmup_d25,warmup_substrate_overshoot_K,2.08,2.08,1.38,1.41,2.17,39199,39199,warmup_d25 against conv_warmup_d25_dt1; 5x50 cartridges; time steps 2 s and 1 s; h is the substrate's element size

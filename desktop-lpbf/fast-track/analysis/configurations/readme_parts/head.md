@@ -4,7 +4,7 @@ For PR 294's decision video, 2026-12-11. One table compares the fast track's mac
 parts, and 26 laser candidates, with a column for each metric. Everything here is a model result, a hand calculation
 or a number already in the repo. **Nothing has been built or measured.**
 
-Only open-source tools were used, on a four-core runner: CalculiX 2.22 and gmsh (structure), OpenFOAM v2406 (gas),
+Only open-source tools were used, on a four-core runner: CalculiX 2.21 and gmsh (structure), OpenFOAM v2406 (gas),
 the repo's own thermal finite-element code checked against CalculiX, the Eagar–Tsai melt-pool model in `process/`,
 and the DEM results of PR 355. No university cluster was used.
 

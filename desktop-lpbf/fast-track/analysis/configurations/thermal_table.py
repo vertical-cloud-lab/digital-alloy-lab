@@ -415,6 +415,8 @@ PAIRS = [  # (check, coarse case, fine case, kind)
     ("warmup_d25", "warmup_d25", "conv_warmup_d25_1.0", "warm"), ("warmup_d25", "conv_warmup_d25_1.0", "conv_warmup_d25_0.8", "warm"),
     ("laser_d40", "laser_d40", "conv_laser_d40_1.0", "laser"), ("laser_t3", "laser_t3", "conv_laser_t3_1.0", "laser"),
     ("lasertr_d40", "lasertr_d40", "conv_lasertr_d40_1.0", "tr"), ("lasertr_t3", "lasertr_t3", "conv_lasertr_t3_1.0", "tr"),
+    ("lever_d40", "lever_d40", "conv_lever_d40_0.8", "lever"), ("lever_t3", "lever_t3", "conv_lever_t3_0.8", "lever"),
+    ("steady_d25", "steady_d25", "conv_steady_d25_0.8", "steady"), ("warmup_d25", "warmup_d25", "conv_warmup_d25_dt1", "warm"),
 ]
 CONV_HEADER = ["case", "metric", "coarse_h_mm", "fine_h_mm", "coarse", "fine", "change_pct", "coarse_nodes", "fine_nodes", "note"]
 
@@ -454,6 +456,9 @@ def convergence_csv(fe):
         if a not in fe or b not in fe:
             continue
         ca, cb = fe[a], fe[b]
+        lever = kind == "lever"
+        if lever:                                  # the cooler-block sweep: block at 180 °C, plate heater off
+            ca, cb, kind = dict(ca, rows=ca["lever_rows"]), dict(cb, rows=cb["lever_rows"]), "laser"
         var = None
         if kind == "warm":
             common = [v for v in cb["variants"] if v in ca["variants"]]
@@ -472,7 +477,7 @@ def convergence_csv(fe):
                 q["laser_heat_for_plus10K_W"] = p_at_rise(sweep_curve(sub, ref))
             extra = f"; +10 K power interpolated on the shared powers {', '.join(f'{x:g}' for x in sorted(Pc))} W only"
         h = H_SUB[_bed(check)]
-        note = f"{a} against {b}"
+        note = f"{a} against {b}" + ("; block held 20 K below the plate, plate heater off" if lever else "")
         if kind == "warm":
             note += f"; {var} cartridges; time steps {ca['variants'][var]['dt_s']:g} s and {cb['variants'][var]['dt_s']:g} s"
         if kind == "tr":
@@ -505,12 +510,12 @@ def build():
                 fe_model=fe.get("_meta"), window_lens=bool(win),
                 reference_builds=REF, absorbed_share=list(A_SET), band_K=BAND,
                 note="PR266: no thermal number for PR 266's machine is in the repo; left empty.")
-    res = dict(records=R, convergence=convergence(fe), meta=meta)
     OUT.mkdir(parents=True, exist_ok=True)
+    checks = [dict(zip(CONV_HEADER, x)) for x in convergence_csv(fe)]
+    res = dict(records=R, convergence=convergence(fe), convergence_checks=checks, meta=meta)
     tmp = OUT / "results.tmp"
     tmp.write_text(json.dumps(res, indent=1, default=float, ensure_ascii=False))
     os.replace(tmp, OUT / "results.json")
-    convergence_csv(fe)
     return res
 
 

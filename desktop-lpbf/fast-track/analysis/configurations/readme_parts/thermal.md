@@ -33,8 +33,9 @@ heats the box, and the heating of the window and cover slide, which moves the fo
   60 % absorbed the times double.
 - **A cooler block lets the plate shed about twice the heat.** With the block held 20 K below the plate and the
   plate's own heater off during the build, the laser heat that keeps the plate within 10 K rises from 14.5 to
-  26.6 W on the Ø40 bed and from 45.5 to 81.7 W on the three-bar bed, which roughly halves the dwell. These two cases
-  are in [`thermal/README.md`](thermal/README.md), not in the table.
+  26.6 W on the Ø40 bed and from 45.5 to 81.7 W on the three-bar bed, which roughly halves the dwell. Both numbers
+  hold within 0.3 % on a finer mesh. These two cases are in [`thermal/README.md`](thermal/README.md), not in the
+  table.
 - **Heat into the box:** the heaters put 52 to 56 W into the box air. The laser light the bed does not absorb adds 70
   to 105 W on the Ø40 bed and 114 to 220 W on the three-bar bed, averaged over a layer with no dwell.
 - **A clean window moves the focus by under 1 mm at any power,** against a Rayleigh range of 3.9 mm: 0.09 to
@@ -49,10 +50,11 @@ heats the box, and the heating of the window and cover slide, which moves the fo
 **How the numbers are made.** Steady and transient heat conduction on linear tetrahedra, each body meshed from the
 CAD, heaters under their control loops, argon and box air as heat-transfer coefficients, radiation to the box, and
 the laser as a uniform flux over the scanned area. Mesh sizes, node counts and time steps are in the area's README.
-The numbers agree with the repo's earlier thermal results to within 4 %. The set points, laser sweeps, warm-ups
-and layer-by-layer runs each have a mesh check, and the warm-ups a time-step check (section 8). Powers, times and
-plate rises change by 1.3 % or less. Two small quantities change more: the warm-up's overshoot (1.2 to 1.4 K) by up
-to 5 %, and the swing within a layer on the Ø40 bed by 3.6 %.
+The numbers agree with the repo's earlier thermal results to within 4 %. The set points, laser sweeps, warm-ups,
+layer-by-layer runs, cooler-block cases and the Ø25 sleeve each have a mesh check, and the warm-ups a time-step check
+(section 8). Powers, times and plate rises change by 1.3 % or less. Small quantities change more: the warm-up's
+overshoot (1.2 to 1.4 K) by up to 5 %, the swing within a layer on the Ø40 bed by 3.6 %, and one plate rise of
+0.05 K (the cooler block at 20 W) by 0.02 K.
 
 **Limits.**
 

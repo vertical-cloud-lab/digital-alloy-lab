@@ -4,7 +4,7 @@ For PR 294's decision video, 2026-12-11. One table compares the fast track's mac
 parts, and 26 laser candidates, with a column for each metric. Everything here is a model result, a hand calculation
 or a number already in the repo. **Nothing has been built or measured.**
 
-Only open-source tools were used, on a four-core runner: CalculiX 2.22 and gmsh (structure), OpenFOAM v2406 (gas),
+Only open-source tools were used, on a four-core runner: CalculiX 2.21 and gmsh (structure), OpenFOAM v2406 (gas),
 the repo's own thermal finite-element code checked against CalculiX, the Eagar–Tsai melt-pool model in `process/`,
 and the DEM results of PR 355. No university cluster was used.
 
@@ -306,8 +306,9 @@ heats the box, and the heating of the window and cover slide, which moves the fo
   60 % absorbed the times double.
 - **A cooler block lets the plate shed about twice the heat.** With the block held 20 K below the plate and the
   plate's own heater off during the build, the laser heat that keeps the plate within 10 K rises from 14.5 to
-  26.6 W on the Ø40 bed and from 45.5 to 81.7 W on the three-bar bed, which roughly halves the dwell. These two cases
-  are in [`thermal/README.md`](thermal/README.md), not in the table.
+  26.6 W on the Ø40 bed and from 45.5 to 81.7 W on the three-bar bed, which roughly halves the dwell. Both numbers
+  hold within 0.3 % on a finer mesh. These two cases are in [`thermal/README.md`](thermal/README.md), not in the
+  table.
 - **Heat into the box:** the heaters put 52 to 56 W into the box air. The laser light the bed does not absorb adds 70
   to 105 W on the Ø40 bed and 114 to 220 W on the three-bar bed, averaged over a layer with no dwell.
 - **A clean window moves the focus by under 1 mm at any power,** against a Rayleigh range of 3.9 mm: 0.09 to
@@ -322,10 +323,11 @@ heats the box, and the heating of the window and cover slide, which moves the fo
 **How the numbers are made.** Steady and transient heat conduction on linear tetrahedra, each body meshed from the
 CAD, heaters under their control loops, argon and box air as heat-transfer coefficients, radiation to the box, and
 the laser as a uniform flux over the scanned area. Mesh sizes, node counts and time steps are in the area's README.
-The numbers agree with the repo's earlier thermal results to within 4 %. The set points, laser sweeps, warm-ups
-and layer-by-layer runs each have a mesh check, and the warm-ups a time-step check (section 8). Powers, times and
-plate rises change by 1.3 % or less. Two small quantities change more: the warm-up's overshoot (1.2 to 1.4 K) by up
-to 5 %, and the swing within a layer on the Ø40 bed by 3.6 %.
+The numbers agree with the repo's earlier thermal results to within 4 %. The set points, laser sweeps, warm-ups,
+layer-by-layer runs, cooler-block cases and the Ø25 sleeve each have a mesh check, and the warm-ups a time-step check
+(section 8). Powers, times and plate rises change by 1.3 % or less. Small quantities change more: the warm-up's
+overshoot (1.2 to 1.4 K) by up to 5 %, the swing within a layer on the Ø40 bed by 3.6 %, and one plate rise of
+0.05 K (the cooler block at 20 W) by 0.02 K.
 
 **Limits.**
 
@@ -638,11 +640,22 @@ one's value against the coarser one's.
 |  | laser_d40 | plate rise at 14W K | 2.6 → 2 | 36,748 → 56,120 | 9.27 → 9.2 | -0.8 % | laser_d40 against conv_laser_d40_1.0 |
 |  |  | plate rise at 34.6W K | 2.6 → 2 | 36,748 → 56,120 | 40.3 → 40.14 | -0.4 % | laser_d40 against conv_laser_d40_1.0 |
 |  |  | plate rise at 69.3W K | 2.6 → 2 | 36,748 → 56,120 | 107 → 106.8 | -0.1 % | laser_d40 against conv_laser_d40_1.0 |
+|  |  | laser heat for plus10K W | 2.6 → 2 | 36,748 → 56,120 | 14.48 → 14.53 | +0.3 % | laser_d40 against conv_laser_d40_1.0; +10 K power interpolated on the shared powers 14, 34.6, 69.3 W only |
 |  | laser_t3 | plate rise at 46W K | 3.25 → 2.5 | 51,842 → 78,897 | 10.27 → 10.27 | 0.0 % | laser_t3 against conv_laser_t3_1.0 |
 |  |  | plate rise at 62.6W K | 3.25 → 2.5 | 51,842 → 78,897 | 18.59 → 18.63 | +0.2 % | laser_t3 against conv_laser_t3_1.0 |
 |  |  | plate rise at 125.2W K | 3.25 → 2.5 | 51,842 → 78,897 | 60.71 → 60.88 | +0.3 % | laser_t3 against conv_laser_t3_1.0 |
+|  |  | laser heat for plus10K W | 3.25 → 2.5 | 51,842 → 78,897 | 44.78 → 44.78 | 0.0 % | laser_t3 against conv_laser_t3_1.0; +10 K power interpolated on the shared powers 46, 62.6, 125.2 W only |
 |  | lasertr_d40 | set A0.6 drift end of build K | 2.6 → 2 | 36,748 → 56,120 | 96.09 → 95.8 | -0.3 % | lasertr_d40 against conv_lasertr_d40_1.0 |
 |  | lasertr_t3 | set A0.6 drift end of build K | 3.25 → 2.5 | 51,842 → 78,897 | 52.86 → 53.01 | +0.3 % | lasertr_t3 against conv_lasertr_t3_1.0 |
+|  | lever_d40 | plate rise at 27.5W K | 2.6 → 1.6 | 36,748 → 86,604 | 11.38 → 11.39 | +0.1 % | lever_d40 against conv_lever_d40_0.8 |
+|  |  | laser heat for plus10K W | 2.6 → 1.6 | 36,748 → 86,604 | 26.59 → 26.58 | 0.0 % | lever_d40 against conv_lever_d40_0.8; +10 K power interpolated on the shared powers 20, 27.5 W only |
+|  | lever_t3 | plate rise at 75W K | 3.25 → 2 | 51,842 → 125,337 | 6.65 → 6.73 | +1.2 % | lever_t3 against conv_lever_t3_0.8 |
+|  |  | plate rise at 90W K | 3.25 → 2 | 51,842 → 125,337 | 14.18 → 14.3 | +0.8 % | lever_t3 against conv_lever_t3_0.8 |
+|  |  | laser heat for plus10K W | 3.25 → 2 | 51,842 → 125,337 | 81.67 → 81.48 | -0.2 % | lever_t3 against conv_lever_t3_0.8; +10 K power interpolated on the shared powers 75, 90 W only |
+|  | steady_d25 | heater power total W | 1.6 → 1.28 | 60,767 → 95,046 | 57.84 → 57.75 | -0.1 % | steady_d25 against conv_steady_d25_0.8 |
+|  | warmup_d25 | warmup substrate 199C min | 2.08 (time step 2 → 1 s) | 39,199 → 39,199 | 8.433 → 8.433 | 0.0 % | warmup_d25 against conv_warmup_d25_dt1 |
+|  |  | warmup block 199C min | 2.08 (time step 2 → 1 s) | 39,199 → 39,199 | 11.37 → 11.38 | +0.1 % | warmup_d25 against conv_warmup_d25_dt1 |
+|  |  | warmup substrate overshoot K | 2.08 (time step 2 → 1 s) | 39,199 → 39,199 | 1.38 → 1.41 | +2.2 % | warmup_d25 against conv_warmup_d25_dt1 |
 | Gas (OpenFOAM) | FT-1-d40: Ø40 bed in the Saginaw box, 27 L/min, current CAD (coarse to medium) | sheet speed 3mm mean (m/s) | 11.7 → 7.28 | 74,331 → 256,478 | 2.372 → 2.491 | +4.8 % | re-run today |
 |  |  | bed shear max (Pa) | 11.7 → 7.28 | 74,331 → 256,478 | 0.07545 → 0.07046 | -7.1 % | re-run today |
 |  |  | fume caught (%) | 11.7 → 7.28 | 74,331 → 256,478 | 87.91 → 94.36 | +6.8 % | re-run today |
@@ -685,10 +698,13 @@ one's value against the coarser one's.
 |  |  | bed shear max (Pa) | 7.27 → 5.81 | 769,507 → 1,484,313 | 0.1035 → 0.1059 | +2.3 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 |  |  | fume caught (%) | 7.27 → 5.81 | 769,507 → 1,484,313 | 89.73 → 93.12 | +3.6 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 
-99 of the 301 checked quantities are shown. The rest, with the full notes, are in [`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) and [`gas/convergence.csv`](gas/convergence.csv).
+110 of the 315 checked quantities are shown. The rest, with the full notes, are in [`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) and [`gas/convergence.csv`](gas/convergence.csv).
 
 For the structure cases the table shows the first natural frequency. The lens's drop changes by up to 3 % between
 meshes and the spot shift under gravity by up to 5 %; those rows are in `struct/convergence.csv`.
+
+In the thermal rows, the laser heat for +10 K is interpolated between the powers that both meshes ran. That is why
+the three-bar bed's row reads 44.8 W where the full sweep, with more powers, gives the 45.5 W quoted in section 2.
 
 **Meshes.**
 
@@ -716,14 +732,14 @@ runs used one thread each.
 
 ## Not done
 
-State at 23:45 UTC on 2026-12-11. One case is still running: the fine mesh of the three-bar bed's gas flow on today's CAD. If it finishes, it lands in a later commit on the same branch.
+State at 00:15 UTC on 2026-12-12. One case is still running: the fine mesh of the three-bar bed's gas flow on today's CAD. If it finishes, it lands in a later commit on the same branch.
 
 | Area | Not done | Why it matters |
 |---|---|---|
 | Gas | A mesh fine enough near the powder to settle the peak shear on the Ø40 bed. It still moves 4 % (box) and 11 % (cube) between the two finest meshes. | Sheet speeds are settled to 1.0 to 1.4 %. The peak shear is given as a range: 0.064 to 0.067 Pa in the box, 0.067 to 0.076 Pa in the cube. |
 | Gas | A fine mesh for the three-bar bed on today's CAD. Its peak shear fell 12 % from coarse to medium. | The table quotes the repo's fine mesh of the same nozzle fix (0.106 Pa); today's medium mesh gives 0.109 Pa. |
 | Gas | `PR266`'s flow; 316L's lift range; flow rates other than the design's (one case at 120 % in the cube). | |
-| Thermal | Layer-by-layer runs for each class of laser (the per-laser drift comes from the steady sweeps), and mesh checks of the Ø25 sleeve and the cooler-block cases. `FT-1V`'s and `FT-0`'s set points rest on the Ø40 bed's mesh check. | |
+| Thermal | Layer-by-layer runs for each class of laser (the per-laser drift comes from the steady sweeps), and a build taller than 10 mm on the Ø40 bed (the 15 mm case did not finish). `FT-1V`'s and `FT-0`'s set points rest on the Ø40 bed's mesh check. | |
 | Thermal | `FT-0` beyond its heater set point: it has no recoater, piston stage or build cycle in the model. | |
 | Structure | Mesh checks of 36 probe and variant cases, which ran at 12 mm only ([`struct/README.md`](struct/README.md) lists them). The fully bonded frame did not mesh. | Every case in the table has a mesh check; the probes differ from checked cases only in a spring stiffness or a point mass. |
 | Structure | `FT-1V`'s cube and `PR266`'s frame. | |

@@ -62,10 +62,10 @@ flat_order_oshcut_priority_rush_ship_days,business days,made parts,from repo,"qu
 flat_order_oshcut_standard_usd,USD,made parts,from repo,"quotes/README.md 'Totals' (FT-1 flat set, OSH Cut)","OSH Cut's quote at Standard, nearest $500",1,2
 shop_hours_saved_h,h,made parts,from repo,flat/out/hours_flat.json,shop hours the flat redesign saves: low / expected / high,1,2
 gas_case,,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,"which CFD case the gas columns are from (T3: the nozzle with three 100 mesh screens and a deflector pin, as now drawn)",4,5
-gas_mesh_cells,cells,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,cell count of that case (the finest mesh run),4,5
+gas_mesh_cells,cells,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,cell count of the mesh the gas columns quote (the fine level; the Ø40 cases also ran one level finer as a check),4,5
 gas_sheet_speed_mean_m_s,m/s,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,mean horizontal argon speed 3 mm above the bed over the build area (Ø30 for the Ø40 bed; the three blanks for T3). Target 2.5 m/s,4,5
 gas_sheet_speed_min_m_s,m/s,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,lowest speed in the same area,4,5
-gas_share_at_2p5_m_s_pct,%,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,"share of T3's blank area at 2.5 m/s or more, 3 mm up",4,5
+gas_share_at_2p5_m_s_pct,%,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,"share of the same area at 2.5 m/s or more, 3 mm up",4,5
 gas_bed_shear_max_Pa,Pa,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,peak wall shear on the build area. 63 um powder starts to lift between 0.053 and 0.118 Pa,4,5
 gas_shear_over_pickup_pct,%,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,share of the build area above 0.118 Pa (powder there would lift),4,5
 gas_fume_caught_pct,%,machine,from repo; simulated,analysis/configurations/gas_post.py; analysis/out/cfd/ft1t3.json,massless tracers released 0.5-3 mm over the build area that enter the collector on the first pass,4,5

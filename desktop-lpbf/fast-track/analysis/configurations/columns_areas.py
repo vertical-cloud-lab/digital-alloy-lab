@@ -136,10 +136,10 @@ def gas_field(field):
 
 
 C.col("gas_case", "", M, "which CFD case the gas columns are from (T3: the nozzle with three 100 mesh screens and a deflector pin, as now drawn)", gas_field("variant"))
-C.col("gas_mesh_cells", "cells", M, "cell count of that case (the finest mesh run)", gas_field("cells"))
+C.col("gas_mesh_cells", "cells", M, "cell count of the mesh the gas columns quote (the fine level; the Ø40 cases also ran one level finer as a check)", gas_field("cells"))
 C.col("gas_sheet_speed_mean_m_s", "m/s", M, "mean horizontal argon speed 3 mm above the bed over the build area (Ø30 for the Ø40 bed; the three blanks for T3). Target 2.5 m/s", gas("sheet_speed_3mm_mean"))
 C.col("gas_sheet_speed_min_m_s", "m/s", M, "lowest speed in the same area", gas("sheet_speed_3mm_min"))
-C.col("gas_share_at_2p5_m_s_pct", "%", M, "share of T3's blank area at 2.5 m/s or more, 3 mm up", gas("sheet_speed_3mm_share_ge_2p5"))
+C.col("gas_share_at_2p5_m_s_pct", "%", M, "share of the same area at 2.5 m/s or more, 3 mm up", gas("sheet_speed_3mm_share_ge_2p5"))
 C.col("gas_bed_shear_max_Pa", "Pa", M, "peak wall shear on the build area. 63 um powder starts to lift between 0.053 and 0.118 Pa", gas("bed_shear_max"))
 C.col("gas_shear_over_pickup_pct", "%", M, "share of the build area above 0.118 Pa (powder there would lift)", gas("bed_shear_share_above_pickup_high"))
 C.col("gas_fume_caught_pct", "%", M, "massless tracers released 0.5-3 mm over the build area that enter the collector on the first pass", gas("fume_caught"))

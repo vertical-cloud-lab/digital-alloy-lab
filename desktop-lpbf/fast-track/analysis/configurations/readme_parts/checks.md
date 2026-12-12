@@ -9,6 +9,9 @@ one's value against the coarser one's.
 For the structure cases the table shows the first natural frequency. The lens's drop changes by up to 3 % between
 meshes and the spot shift under gravity by up to 5 %; those rows are in `struct/convergence.csv`.
 
+In the thermal rows, the laser heat for +10 K is interpolated between the powers that both meshes ran. That is why
+the three-bar bed's row reads 44.8 W where the full sweep, with more powers, gives the 45.5 W quoted in section 2.
+
 **Meshes.**
 
 - **Structure:** second-order tetrahedra (C3D10) from gmsh with one largest element size across the frame: 12 mm for

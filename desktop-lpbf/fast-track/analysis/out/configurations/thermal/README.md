@@ -10,8 +10,8 @@ Made by [`thermal_fe.py`](../../../configurations/thermal_fe.py) (the finite-ele
 State at 23:10 UTC: every case the tables use has run. Each has a mesh check (three mesh levels for the Ø40 and
 three-bar set points and warm-ups, two for the laser sweeps and the layer-by-layer runs), and the warm-ups also a
 time-step check. FT-1V's and FT-0's set points are the Ø40 cassette's mesh at scale 1.0 and rest on its check. The run queue stopped at its two-hour limit during the 15 mm built case (`laser_d40_pz-5`); the
-laser-class transients (`lasertr_*_classes`) and the Ø25 sleeve's mesh checks did not run. None of them feeds a table
-column.
+laser-class transients (`lasertr_*_classes`) did not run. The cooler-block and Ø25 cases were checked
+afterwards (00:07 UTC on 2026-12-12). Neither of the two cases that did not run feeds a table column.
 
 ## What it shows
 
@@ -176,6 +176,7 @@ sqrt(1 + (dz / z_R)^2) - 1 with each laser's own Rayleigh range from `lasers.csv
 | Layer-by-layer checks (`conv_lasertr_*_1.0`), 60 % absorbed | 1.0 | 2.0 / 2.5 mm | 56,120 / 78,897 | 0.5 s / 1 s | 348 / 340 s |
 | Ø25 sleeve set point and warm-up (`steady_d25`, `warmup_d25`) | 1.0 / 1.3 | 1.6 / 2.1 mm | 60,767 / 39,199 | steady / 2 s | 200 / 202 s |
 | Block 20 K low (`lever_d40`, `lever_t3`) | 1.3 | 2.6 / 3.25 mm | 36,748 / 51,842 | steady sweeps | 140 / 282 s |
+| Their checks (`conv_lever_*_0.8`, `conv_steady_d25_0.8`, `conv_warmup_d25_dt1`) | 0.8 / 1.3 | 1.6 / 2.0 / 1.3 / 2.1 mm | 86,604 / 125,337 / 95,046 / 39,199 | steady / 1 s | 295 / 620 / 260 / 370 s |
 
 ## Convergence checks
 
@@ -230,6 +231,19 @@ Each row compares a coarser mesh with a finer one (or a longer time step with a 
 |  | swing in a layer, 60 % absorbed | 21.31 K | 20.55 K | -3.57 % |
 | Three-bar layer by layer, mesh 3.25 to 2.5 mm (51,842 to 78,897 nodes) | drift at the end, 60 % absorbed | 52.86 K | 53.01 K | +0.28 % |
 |  | swing in a layer, 60 % absorbed | 8.56 K | 8.6 K | +0.47 % |
+| Ø40 block 20 K low, mesh 2.6 to 1.6 mm (36,748 to 86,604 nodes) | rise at 20 W absorbed | 0.05 K | 0.07 K | +40.00 % |
+|  | rise at 27.5 W absorbed | 11.38 K | 11.39 K | +0.09 % |
+|  | laser heat for +10 K | 26.586 W | 26.579 W | -0.03 % |
+| Three-bar block 20 K low, mesh 3.25 to 2.0 mm (51,842 to 125,337 nodes) | rise at 75 W absorbed | 6.65 K | 6.73 K | +1.20 % |
+|  | rise at 90 W absorbed | 14.18 K | 14.3 K | +0.85 % |
+|  | laser heat for +10 K | 81.673 W | 81.48 W | -0.24 % |
+| Ø25 set point, mesh 1.6 to 1.28 mm (60,767 to 95,046 nodes) | heater power | 57.836 W | 57.752 W | -0.15 % |
+|  | plate heater | 7.34 W | 7.281 W | -0.80 % |
+|  | block heater | 50.496 W | 50.471 W | -0.05 % |
+|  | plate thermocouple | 202.38 °C | 202.39 °C | +0.00 % |
+| Ø25 warm-up, time step 2 s to 1 s | substrate at 199 °C | 8.4333 min | 8.4333 min | +0.00 % |
+|  | block at 199 °C | 11.367 min | 11.383 min | +0.15 % |
+|  | substrate overshoot | 1.38 K | 1.41 K | +2.17 % |
 
 **Verdicts.**
 - *Set point (heater power):* converged. Under 0.3 % from scale 1.3 to 1.0 on both beds, and 0.12 % from 1.0 to 0.7
@@ -254,8 +268,15 @@ Each row compares a coarser mesh with a finer one (or a longer time step with a 
   0.04 K on the three-bar bed; the swing is a surface effect at the footprints and is the least converged number
   here, which is one reason the tables use layer means.
 
-**Not checked:** the extra cases below (the Ø25 sleeve, the block held 20 K low). They are not in `convergence.csv`
-and no table column uses them.
+- *Block held 20 K low (finding: the laser heat allowed for +10 K):* converged. Rerun at scale 0.8 on the two powers
+  that bracket +10 K (Ø40: 20 and 27.5 W, 86,604 nodes, 295 s; three-bar: 75 and 90 W, 125,337 nodes, 620 s), the
+  allowed heat moves from 26.59 to 26.58 W (-0.03 %) on the Ø40 and from 81.67 to 81.48 W (-0.24 %) on the three-bar
+  bed. The rise at 20 W on the Ø40 reads +40 % only because it is 0.05 against 0.07 K.
+- *Ø25 sleeve:* converged. Set point at scale 0.8 (60,767 to 95,046 nodes, 260 s): 57.84 to 57.75 W (-0.15 %), the
+  sleeve's cartridge 7.34 to 7.28 W (-0.8 %). Warm-up at a 1 s step instead of 2 s (39,199 nodes, 370 s): the
+  substrate's time unchanged at 8.4 min, the block's 1 s longer (0.15 %).
+
+**Not checked:** FT-1V's and FT-0's set points (they rest on the Ø40 check).
 
 **Extra cases** (`steady_d25`, `warmup_d25`, `lever_d40`, `lever_t3`):
 - The Ø25 sleeve in the Ø40 well holds 200 °C with 7.3 W in its one 50 W cartridge and 50.5 W in the block

@@ -212,7 +212,7 @@ def lasers_tables(R):
 AREA_NAME = {"thermal": "Thermal (finite elements)", "struct": "Structure (CalculiX)", "gas": "Gas (OpenFOAM)"}
 
 
-HEADLINE = ("f1_Hz", "f1_flat_minus", "heater_power_total", "warmup", "warm_up", "drift", "plate_rise",
+HEADLINE = ("f1_Hz", "f1_flat_minus", "heater_power_total", "warmup", "warm_up", "drift", "plate_rise", "laser_heat_for_plus10K",
             "top_center", "sheet_speed_3mm_mean", "bed_shear_max", "fume_caught", "spatter_back_on_build_area")
 
 
@@ -226,6 +226,9 @@ def convergence_table():
         for r in rows:
             if not any(k in r.get("metric", "") for k in HEADLINE):
                 continue
+            vals = [fnum(r.get(k, "")) for k in ("coarse", "fine")]
+            if "plate_rise" in r.get("metric", "") and None not in vals and max(abs(v) for v in vals) < 0.5:
+                continue                                 # a rise of under 0.5 K: its relative change says nothing
             n += 1
             ch = fnum(r.get("change_pct", ""))
             hs = [num(r.get(k, ""), 2).rstrip("0").rstrip(".") if fnum(r.get(k, "")) is not None else DASH
@@ -243,7 +246,8 @@ def convergence_table():
                 f"{num(r.get('coarse_nodes', ''))} → {num(r.get('fine_nodes', ''))}",
                 f"{sig(r.get('coarse', ''))} → {sig(r.get('fine', ''))}",
                 DASH if ch is None else ("0.0 %" if abs(ch) < 0.05 else f"{ch:+.1f} %"),
-                (r.get("note", "") or "").split(";")[0].strip(),
+                "; ".join([c.strip() for i, c in enumerate((r.get("note", "") or "").split(";"))
+                           if i == 0 or ("interpolated" in c and "plus10K" in r.get("metric", ""))]),
             ]) + " |")
             last = case
     if not n:
