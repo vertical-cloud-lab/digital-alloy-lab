@@ -81,11 +81,11 @@ Mains: **12.3 A** at 115 VAC (SDR-240-24 0.34 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser' | 1176 | 1535 | 3000 | 45.0 | 45.0 | 36.0 |
 | Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K p | 1195 | 1555 | 3000 | 66.0 | 66.0 | 66.0 |
 | Well-block heater and TC cable, back-wall gland to the cabinet (H2) | 677 | 1011 | 3000 | 66.0 | 66.0 | 66.0 |
-| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1276 | 5000 | 20.0 | 20.0 | 16.0 |
-| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1250 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1285 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1258 | 5000 | 20.0 | 20.0 | 16.0 |
 
-- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 491 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
-- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 466 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 499 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 474 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
 
 +-15 V at 6 A over 2.16 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
@@ -122,13 +122,13 @@ Mains: **14.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Fan cable, 2 x 0.5 mm2 | 599 | 928 | 2000 | 23.0 | 23.0 | 18.0 |
 | Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC  | 1191 | 1514 | 1800 | 25.0 | 25.0 | 20.0 |
 | Zaber AC cord, IEC C13 to NEMA 5-15P (C5) | 210 | 221 | 1800 | 38.0 | 38.0 | 30.4 |
-| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1276 | 5000 | 20.0 | 20.0 | 16.0 |
-| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1250 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1285 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1258 | 5000 | 20.0 | 20.0 | 16.0 |
 
 - Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC : 250 mm more counted (motion-powder's first 250 mm, from the terminal block), a made-up cord: 5 % slack, no ends to terminate.
 - Zaber AC cord, IEC C13 to NEMA 5-15P (C5): a made-up cord: 5 % slack, no ends to terminate.
-- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 491 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
-- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 466 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 499 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 474 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
 
 +-15 V at 6 A over 2.16 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
@@ -164,13 +164,13 @@ Mains: **13.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Fan cable, 2 x 0.5 mm2 | 618 | 949 | 2000 | 23.0 | 23.0 | 18.0 |
 | Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC  | 1191 | 1514 | 1800 | 25.0 | 25.0 | 20.0 |
 | Zaber AC cord, IEC C13 to NEMA 5-15P (C5) | 210 | 221 | 1800 | 38.0 | 38.0 | 30.4 |
-| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 539 | 1381 | 5000 | 20.0 | 20.0 | 16.0 |
-| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 539 | 1355 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 539 | 1390 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 539 | 1364 | 5000 | 20.0 | 20.0 | 16.0 |
 
 - Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC : 250 mm more counted (motion-powder's first 250 mm, from the terminal block), a made-up cord: 5 % slack, no ends to terminate.
 - Zaber AC cord, IEC C13 to NEMA 5-15P (C5): a made-up cord: 5 % slack, no ends to terminate.
-- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 491 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
-- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 466 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 499 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 474 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
 
 +-15 V at 6 A over 2.18 m of 1.5 mm2: **0.32 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
@@ -207,13 +207,13 @@ Mains: **13.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Fan cable, 2 x 0.5 mm2 | 599 | 928 | 2000 | 23.0 | 23.0 | 18.0 |
 | Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC  | 1191 | 1514 | 1800 | 25.0 | 25.0 | 20.0 |
 | Zaber AC cord, IEC C13 to NEMA 5-15P (C5) | 210 | 221 | 1800 | 38.0 | 38.0 | 30.4 |
-| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1276 | 5000 | 20.0 | 20.0 | 16.0 |
-| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1250 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1285 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1258 | 5000 | 20.0 | 20.0 | 16.0 |
 
 - Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC : 250 mm more counted (motion-powder's first 250 mm, from the terminal block), a made-up cord: 5 % slack, no ends to terminate.
 - Zaber AC cord, IEC C13 to NEMA 5-15P (C5): a made-up cord: 5 % slack, no ends to terminate.
-- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 491 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
-- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 466 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 499 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 474 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
 
 +-15 V at 6 A over 2.16 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 

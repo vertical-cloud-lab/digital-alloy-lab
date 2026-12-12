@@ -1,0 +1,1059 @@
+{
+ "gate_version": "1.15",
+ "options": {
+  "SAF-SW-D4NS": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-RELAY-G9SE": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-INTERLOCK-STATION": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-BIMETAL": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-SW-INCH": {
+   "changes": {
+    "interlocks": {
+     "devices": [
+      {
+       "part": "IDEM INCH-3-223001",
+       "kind": "tongue_direct_opening",
+       "channels": 2,
+       "on": "lid"
+      },
+      {
+       "part": "IDEM INCH-3-223001",
+       "kind": "tongue_direct_opening",
+       "channels": 2,
+       "on": "beam tube"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-SW-RFID": {
+   "changes": {
+    "interlocks": {
+     "devices": [
+      {
+       "part": "Banner SI-RFDT-LP8",
+       "kind": "coded",
+       "channels": 2,
+       "on": "lid"
+      },
+      {
+       "part": "Banner SI-RFDT-LP8",
+       "kind": "coded",
+       "channels": 2,
+       "on": "beam tube"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-SW-LOCK": {
+   "changes": {
+    "interlocks": {
+     "devices": [
+      {
+       "part": "Banner SI-LS42DMI",
+       "kind": "guard_lock",
+       "channels": 2,
+       "on": "lid"
+      },
+      {
+       "part": "Banner SI-LS42DMI",
+       "kind": "guard_lock",
+       "channels": 2,
+       "on": "beam tube"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-RELAY-DOLD": {
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "Dold LG5925",
+      "kind": "safety_relay",
+      "pl": "e",
+      "manual_reset": true,
+      "response_ms": 20
+     }
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-RELAY-SCR21": {
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "SCR21-280001",
+      "kind": "safety_relay",
+      "pl": "e",
+      "manual_reset": true,
+      "response_ms": 20
+     }
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-CTRL-SC10": {
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "Banner SC10-2ROE",
+      "kind": "safety_controller",
+      "pl": "e",
+      "manual_reset": true,
+      "response_ms": 20
+     }
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-KEY-GCX1420": {
+   "changes": {
+    "interlocks": {
+     "key_switch": false
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": false,
+   "failed": [
+    "LAS-09: interlocks.key_switch is not true (interlocks.key_switch = False)"
+   ]
+  },
+  "SAF-BEAMCATCH": {
+   "changes": {
+    "enclosure": {
+     "scan_cone_surfaces": "thick_metal",
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-WIN-CAM": {
+   "changes": {
+    "enclosure": {
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 7.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse",
+       "rated_w_cm2": 300,
+       "rated_s": 100
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-WIN-KENTEK": {
+   "changes": {
+    "enclosure": {
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 7.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse",
+       "rated_w_cm2": 300,
+       "rated_s": 100
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-WIN-LS11": {
+   "changes": {
+    "enclosure": {
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 7.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-WIN-LSI438": {
+   "changes": {
+    "enclosure": {
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 7.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-WIN-KG5": {
+   "changes": {
+    "enclosure": {
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 6.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-WIN-FILM": {
+   "changes": {
+    "enclosure": {
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": null,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": false,
+   "failed": [
+    "LAS-03: camera port: OD at 1070 nm not specified"
+   ]
+  },
+  "SAF-ENC-LSI-HARDWALL": {
+   "changes": {
+    "enclosure": {
+     "type": "laser_panel_kit",
+     "beam_path_enclosed": true,
+     "class1_claim": "design",
+     "rated_power_w": null,
+     "wall_material": "laser_panel",
+     "wall_thickness_mm": 3.2,
+     "scan_cone_surfaces": "rated_panel",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
+     "access_panels": [
+      {
+       "name": "lid",
+       "tool_free": true,
+       "interlocked": true
+      },
+      {
+       "name": "beam tube",
+       "tool_free": true,
+       "interlocked": true
+      }
+     ],
+     "windows": [
+      {
+       "name": "viewing window",
+       "od_1070": 7.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.5,
+       "rated_for": "diffuse"
+      }
+     ],
+     "scan_cone_min_distance_m": 0.3,
+     "panel_rated_w_cm2": 4000
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": false,
+   "failed": [
+    "LAS-13: panels at 0.3 m see 12586 W/cm\u00b2 (with the EN 12254 beam-size factor for a 1.0 mm test beam, 1.13), over their 4000 W/cm\u00b2 (100 s) rating"
+   ]
+  },
+  "SAF-ENC-CLASS1-BOUGHT": {
+   "changes": {
+    "enclosure": {
+     "type": "commercial_class1",
+     "beam_path_enclosed": true,
+     "class1_claim": "maker_certified",
+     "rated_power_w": 300,
+     "wall_material": "laser_panel",
+     "wall_thickness_mm": null,
+     "scan_cone_surfaces": "rated_panel",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
+     "access_panels": [
+      {
+       "name": "lid",
+       "tool_free": true,
+       "interlocked": true
+      },
+      {
+       "name": "beam tube",
+       "tool_free": true,
+       "interlocked": true
+      }
+     ],
+     "windows": [
+      {
+       "name": "viewing window",
+       "od_1070": 7.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.5,
+       "rated_for": "diffuse"
+      }
+     ],
+     "scan_cone_min_distance_m": 0.3,
+     "panel_rated_w_cm2": 17000
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-ENC-ENGRAVER-COVER": {
+   "changes": {
+    "enclosure": {
+     "type": "metal_cabinet",
+     "beam_path_enclosed": true,
+     "class1_claim": "none",
+     "rated_power_w": null,
+     "wall_material": "steel",
+     "wall_thickness_mm": 1.0,
+     "scan_cone_surfaces": "thin_unwatched",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
+     "access_panels": [
+      {
+       "name": "lid",
+       "tool_free": true,
+       "interlocked": true
+      },
+      {
+       "name": "beam tube",
+       "tool_free": true,
+       "interlocked": true
+      }
+     ],
+     "windows": [
+      {
+       "name": "front window",
+       "od_1070": null,
+       "eye_accessible": true,
+       "sees": "direct",
+       "distance_m": 0.3,
+       "rated_for": "diffuse"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": false,
+   "failed": [
+    "LAS-02: no Class 1 claim: an open Class 4 machine would need CB 154 run as a laser controlled area",
+    "LAS-03: front window: OD at 1070 nm not specified",
+    "LAS-13: surfaces reachable through the window are 'thin_unwatched': add a thick beam-catch plate or a stray-beam sensor in the chain"
+   ]
+  },
+  "SAF-FABRIC-THORLABS": {
+   "changes": {
+    "enclosure": {
+     "type": "laser_panel_kit",
+     "beam_path_enclosed": true,
+     "class1_claim": "design",
+     "rated_power_w": null,
+     "wall_material": "laser_panel",
+     "wall_thickness_mm": null,
+     "scan_cone_surfaces": "rated_panel",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
+     "access_panels": [
+      {
+       "name": "lid",
+       "tool_free": true,
+       "interlocked": true
+      },
+      {
+       "name": "beam tube",
+       "tool_free": true,
+       "interlocked": true
+      }
+     ],
+     "windows": [
+      {
+       "name": "viewing window",
+       "od_1070": 7.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.5,
+       "rated_for": "diffuse"
+      }
+     ],
+     "scan_cone_min_distance_m": 0.3,
+     "panel_rated_w_cm2": 100
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": false,
+   "failed": [
+    "LAS-13: panels at 0.3 m see 12586 W/cm\u00b2 (with the EN 12254 beam-size factor for a 1.0 mm test beam, 1.13), over their 100 W/cm\u00b2 (100 s) rating"
+   ]
+  },
+  "SAF-BARRIER-NEWPORT": {
+   "changes": {
+    "service": {
+     "controlled_area_plan": true
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-CURTAIN-LSI": {
+   "changes": {
+    "service": {
+     "controlled_area_plan": true
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-EYEWEAR": {
+   "changes": {
+    "service": {
+     "eyewear_od_1070": 7.0
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-EYEWEAR-NYG3": {
+   "changes": {
+    "service": {
+     "eyewear_od_1070": 7.0
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-EYEWEAR-MSE": {
+   "changes": {
+    "service": {
+     "eyewear_od_1070": 8.0
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-EYEWEAR-IPG": {
+   "changes": {
+    "service": {
+     "eyewear_od_1070": 7.0
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-EYEWEAR-OD5": {
+   "changes": {
+    "service": {
+     "eyewear_od_1070": 5.0
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": false,
+   "failed": [
+    "LAS-14: eyewear OD 5.0 < 5.2 needed at 300 W (the alignment power cap is not hardware, so the full beam counts)"
+   ]
+  },
+  "SAF-SIGNS": {
+   "changes": {
+    "service": {
+     "signs_labels": true
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-SIGN-LIT": {
+   "changes": {
+    "service": {
+     "signs_labels": true
+    }
+   },
+   "areas": [
+    "laser"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-O2-ROOM": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-O2-STROBE": {
+   "changes": {
+    "room": {
+     "o2_monitor": {
+      "entry_alarm": true
+     }
+    }
+   },
+   "areas": [
+    "gas"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-O2-ROOM-OX12": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-O2-ROOM-ZR": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-O2-TRACE": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-O2-TRACE-PUREAIRE": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-O2-TRACE-GPR": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-O2-PCT-EXH": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-O2-PCT-SST": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-AR-REG": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-AR-REG-2STAGE": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-AR-STAND": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-RELIEF": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-HEPA": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-HEPA-CAP": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-EXHAUST-RUN": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-GLOVEBOX-LAB": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-VAC-LAB": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-CYL-RACKS": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-GLOVEBOX-CLEATECH": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-GLOVEBOX-CS": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-GLOVEBAG": {
+   "changes": {
+    "powder": {
+     "handling": "glove_bag"
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-VAC-5572N116": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-VAC-DYNA-AIR": {
+   "changes": {
+    "powder": {
+     "vacuum": "wet_separator"
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-VAC-DYNA-120V": {
+   "changes": {
+    "powder": {
+     "vacuum": "wet_separator"
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-CLASSD": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-CLASSD-ULINE": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-CLASSD-B570": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-SAND": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-BOND": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-BAGOUT": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-RESP": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-FR": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-FIELD-EVAL": {
+   "changes": {
+    "powder": {
+     "listing": "field_evaluation"
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-FIELD-EVAL-PREBOOKED": {
+   "changes": {
+    "powder": {
+     "listing": "field_evaluation",
+     "field_eval_prebooked": true
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-DHA-OUTSIDE": {
+   "changes": {
+    "powder": {
+     "dha": "done"
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-POWDER-TEST": {
+   "changes": {
+    "powder": {
+     "powder_tested": "done"
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-CIRCUIT-NEW": {
+   "changes": {},
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "pass": true,
+   "failed": []
+  }
+ }
+}

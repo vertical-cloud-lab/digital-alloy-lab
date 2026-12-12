@@ -1,0 +1,226 @@
+{
+ "0": [
+  {
+   "t": 0.6,
+   "text": "Version four of the fast-track build: the whole assembly, step by step, in the order a person at the bench would do it."
+  },
+  {
+   "t": 9.6,
+   "text": "Day zero is Monday, December fourteenth. Every order goes out that day, and each box arrives on its vendor's lead time. OSH Cut's flat parts are picked up in Spanish Fork, fifteen minutes from campus, on their ship day."
+  },
+  {
+   "t": 29.6,
+   "text": "Forty-four boxes and one pickup. Everything bought comes to about fifty to sixty-eight thousand dollars, with the shop time extra."
+  },
+  {
+   "t": 51.6,
+   "text": "Each chapter is one build stage, in the order it's built."
+  }
+ ],
+ "1": [
+  {
+   "t": 0.5,
+   "text": "Stage S1 starts with the boxes. They're drawn see-through, so you can see what's inside each one as it arrives on its mock delivery day."
+  },
+  {
+   "t": 63.7,
+   "text": "OSH Cut's flat set isn't shipped: it's collected in Spanish Fork on its ship day."
+  },
+  {
+   "t": 12.0,
+   "text": "Each box is opened, the packing comes out, and every part goes to its own place on the staging tables before anything is installed. Fasteners stay in their bags until their step."
+  }
+ ],
+ "2": [
+  {
+   "t": 0.5,
+   "text": "The frame, from bare extrusion. The members go down first, then the brackets, each with its T-nuts and button-head screws, driven with a four millimeter hex key."
+  },
+  {
+   "t": 31.36,
+   "text": "The first screw of each kind is shown in full. The rest go faster, but every one goes in, and the count matches the parts list."
+  },
+  {
+   "t": 61.14,
+   "text": "Before the frame is fixed, both diagonals are measured: equal diagonals mean a square frame."
+  },
+  {
+   "t": 257.8,
+   "text": "Each knee brace is built on the table first, with its two pivots, then fitted to the frame."
+  },
+  {
+   "t": 409.91,
+   "text": "Then it's leveled on both rails and shimmed. Only then are the feet screwed to the bench."
+  }
+ ],
+ "3": [
+  {
+   "t": 0.5,
+   "text": "Next, the laser, the cabinet and the optics. Each module is built on the assembly table first: an exploded view, then one part at a time, each named on screen."
+  },
+  {
+   "t": 136.22,
+   "text": "The control cabinet's back panel is laid out and wired on the table before it goes in."
+  },
+  {
+   "t": 313.42,
+   "text": "The scan head, a SCANLAB hurrySCAN, goes onto its flange plate on the table, then up onto the frame."
+  },
+  {
+   "t": 445.4,
+   "text": "S1 ends at a hold point: the frame square, level and plumb under load, every joint reached and tight, and nothing energized yet."
+  }
+ ],
+ "4": [
+  {
+   "t": 0.5,
+   "text": "Stage S2 closes the box around the beam: the window stack, the beam tube and the beam dump, so the laser can run at full power into the dump."
+  },
+  {
+   "t": 104.25,
+   "text": "The window stack is built on the table, one ring and window at a time."
+  },
+  {
+   "t": 164.0,
+   "text": "Then the beam dump on its stand, and the interlock station."
+  },
+  {
+   "t": 339.51,
+   "text": "S2's hold point: protective earth, then the interlock chain with the laser's emission inhibited. Its milestone, full power into the dump, is January seventh in the mid case."
+  }
+ ],
+ "5": [
+  {
+   "t": 0.5,
+   "text": "FT-0 starts with its boxes: the cassette's parts, the gas panel, the cylinders and the monitors."
+  },
+  {
+   "t": 134.6,
+   "text": "The cassette, on the assembly table: the well block on its Macor standoffs, its heaters and thermocouple, the heater plate, the substrate disc and the overflow cup."
+  },
+  {
+   "t": 484.82,
+   "text": "The gas panel is built on the table. Then the argon: the cylinder stand, the cylinders, the regulators, and the hoses only once both of their ends are in place."
+  },
+  {
+   "t": 757.64,
+   "text": "FT-0's hold point: a gas leak check, the oxygen monitors calibrated, the heater cutout proven, and a hot test with no powder."
+  },
+  {
+   "t": 764.1,
+   "text": "Rung two of first light, to scale: twenty-five single tracks, nine millimeters long, over a fifty micron layer of powder."
+  },
+  {
+   "t": 773.4,
+   "text": "Slowed a thousand times. The spot is seventy-six microns across. The melt pool, from the model, is about a hundred and twenty microns wide here. These are estimates until the tracks are cut and measured."
+  },
+  {
+   "t": 787.6,
+   "text": "Five powers, five speeds. Each line's width and depth calibrate the model for the cubes."
+  }
+ ],
+ "6": [
+  {
+   "t": 0.5,
+   "text": "FT-1 adds the piston, the hopper and the recoater on its Zaber stage."
+  },
+  {
+   "t": 108.32,
+   "text": "The piston module: the Zaber X-VSR20A, its bracket and the rod-end block."
+  },
+  {
+   "t": 159.7,
+   "text": "The forty millimeter hopper and its silicone cord blade. Its slit is being re-cut in PR 418: the close-up at the end of this chapter shows the dose as the fix runs it."
+  },
+  {
+   "t": 426.81,
+   "text": "FT-1's hold point: both stages moved with no powder, then a dry run of the dose and the stroke."
+  },
+  {
+   "t": 433.3,
+   "text": "Before every layer, the dose."
+  },
+  {
+   "t": 437.0,
+   "text": "The hopper goes back to its left park, and the plate steps down thirty microns."
+  },
+  {
+   "t": 441.9,
+   "text": "With the new one and a half millimeter slit, it doses parked: a pulse of about a tenth of a second, then the brake, and a quarter second for the heap to choke the slit."
+  },
+  {
+   "t": 449.4,
+   "text": "Then the stroke, with the vibrator off. About nine hundredths of a gram, nearly two layers' worth, from the DEM. The rest goes to the overflow cup."
+  },
+  {
+   "t": 456.8,
+   "text": "Then the laser: two fifty-five watts at one and a quarter meters a second. Each track is about a hundred and seventy-six microns wide, overlapping the last by seventy-six."
+  },
+  {
+   "t": 479.6,
+   "text": "Five hundred layers make the fifteen millimeter coupons. The hatch turns sixty-seven degrees each layer."
+  }
+ ],
+ "7": [
+  {
+   "t": 0.5,
+   "text": "FT-1T3 swaps in the T3 plate for three tensile-bar blanks."
+  },
+  {
+   "t": 84.06,
+   "text": "The T3 cassette is built on the table, the same way as the forty millimeter one."
+  },
+  {
+   "t": 158.07,
+   "text": "And the T3's hopper, with the one and a half millimeter slit the forty millimeter one is getting."
+  },
+  {
+   "t": 251.16,
+   "text": "The FT-1 checks again, for the swapped cassette, nozzle and hopper."
+  },
+  {
+   "t": 257.7,
+   "text": "The T3 keeps the moving pulse: the vibrator starts at the left park, the stage follows, and it's braked at fifteen hundredths of a second. About six tenths of a gram, two layers' worth."
+  },
+  {
+   "t": 275.7,
+   "text": "Then three bars, a hundred and four millimeters long. Three hundred sixty-six layers make eleven millimeters."
+  }
+ ],
+ "8": [
+  {
+   "t": 0.5,
+   "text": "FT-1V moves the same cassette into a twelve inch vacuum cube: its frame and plates, the KF fittings, the pump and gauges, and the argon."
+  },
+  {
+   "t": 311.2,
+   "text": "Each brace is built on the table first, with its two pivots."
+  },
+  {
+   "t": 420.46,
+   "text": "The cube goes together on the table: the frame, its six plates and their O-rings."
+  },
+  {
+   "t": 555.96,
+   "text": "And the same cassette, rebuilt for the cube."
+  },
+  {
+   "t": 1138.73,
+   "text": "FT-1V's hold point: pump down the closed cube and check its leak rate, then the interlock, gas and heater checks again."
+  },
+  {
+   "t": 1145.2,
+   "text": "In the cube, under argon, the same \u00d840 bed, the same parked dose and the same coupons."
+  }
+ ],
+ "9": [
+  {
+   "t": 0.6,
+   "text": "The milestones, mid case: S1's checks on December twenty-eighth, full power into the dump on January seventh, first tracks on the eighth, first coupons on the fifteenth, first bars on the twentieth, and first coupons in the cube on February fifth."
+  },
+  {
+   "t": 24.6,
+   "text": "Still open: nineteen screws whose hex key is blocked in the model, twenty-four parts the model doesn't yet show held up, and the hopper fix, which isn't merged yet."
+  }
+ ]
+}

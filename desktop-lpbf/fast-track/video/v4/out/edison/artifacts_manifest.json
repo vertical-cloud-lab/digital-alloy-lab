@@ -1,0 +1,74 @@
+{
+ "task_id": "ec9a8515-3e82-4b7c-a645-a4b3d560ea6f",
+ "files": [
+  {
+   "name": "assembly_order_review.md",
+   "edison_data_storage_id": "915270eb-8f94-4b0e-b0d6-773bdc01b262",
+   "edison_output_entry_id": "assembly-order-review-md-j5p5",
+   "sandbox_path": "/workspace/lpbf_review/assembly_order_review.md",
+   "created_utc": "2026-12-12T09:19:16.832788Z",
+   "size_bytes": 56744,
+   "sha256": "3e675b7db52283b27eb40c8e4285b6d383a6175838a8e5a33115081e2c559f23",
+   "saved_to": "artifacts/assembly_order_review.md",
+   "sha256_original": "3e675b7db52283b27eb40c8e4285b6d383a6175838a8e5a33115081e2c559f23"
+  },
+  {
+   "name": "bren.pdf",
+   "edison_data_storage_id": "2212fa34-37d4-478c-bb78-45ac10a8ce71",
+   "edison_output_entry_id": "bren-pdf-ttyz",
+   "sandbox_path": "/workspace/lpbf_review/source_work/bren.pdf",
+   "created_utc": "2026-12-12T09:19:21.775833Z",
+   "size_bytes": 2387667,
+   "sha256": "8fb610303d1ae5a8ccecdff7597aa759bfaf7864d0afd8118cb6a4cc77a39cd4",
+   "saved_to": "/tmp/edison_ec9a8515_vendor_pdfs/bren.pdf",
+   "note": "third-party vendor PDF fetched by the agent; kept outside the repo, since CLAUDE.md forbids committing third-party PDFs to this public repo",
+   "sha256_original": "8fb610303d1ae5a8ccecdff7597aa759bfaf7864d0afd8118cb6a4cc77a39cd4"
+  },
+  {
+   "name": "ec9a8515-3e82-4b7c-a645-a4b3d560ea6f.bib",
+   "edison_data_storage_id": "d925b991-2083-42d7-b93a-659fe8b655d1",
+   "edison_output_entry_id": "ec9a8515-3e82-4b7c-a645-a4b3d560ea6f-bib-8ewl",
+   "sandbox_path": "/workspace/citations/default_project/ec9a8515-3e82-4b7c-a645-a4b3d560ea6f.bib",
+   "created_utc": "2026-12-12T09:19:17.292528Z",
+   "size_bytes": 4101,
+   "sha256": "b49d80f9d6fc1305a5ef298b0d0d9eecdd51dd6c6bfd955f5ec550f144af8a32",
+   "saved_to": "artifacts/ec9a8515-3e82-4b7c-a645-a4b3d560ea6f.bib",
+   "sha256_original": "b49d80f9d6fc1305a5ef298b0d0d9eecdd51dd6c6bfd955f5ec550f144af8a32"
+  },
+  {
+   "name": "ec9a8515-3e82-4b7c-a645-a4b3d560ea6f.ipynb",
+   "edison_data_storage_id": "9d7e3c40-d7a2-4b80-bbfd-ae0552937bb6",
+   "edison_output_entry_id": "ec9a8515-3e82-4b7c-a645-a4b3d560ea6f-ipynb-uqzm",
+   "sandbox_path": "/workspace/notebooks/ec9a8515-3e82-4b7c-a645-a4b3d560ea6f.ipynb",
+   "created_utc": "2026-12-12T09:19:12.108762Z",
+   "size_bytes": 481786,
+   "sha256": "5ccfa88c1e3f00d35aad226c7f33580cea1a8900d3f1ee14daeb007d97123664",
+   "saved_to": "artifacts/ec9a8515-3e82-4b7c-a645-a4b3d560ea6f.ipynb",
+   "sha256_original": "1bb106449cbc8101c3038c431690e9797cab7c58e5f02187ed2b7f295ed8e5ad"
+  },
+  {
+   "name": "ec9a8515-3e82-4b7c-a645-a4b3d560ea6f_memory_heron_c0_20261212T091336693361.jsonl",
+   "edison_data_storage_id": "f2467633-a8cf-4780-8c31-cd9a763b168d",
+   "edison_output_entry_id": "ec9a8515-3e82-4b7c-a645-a4b3d560ea6f-memory-her-904p",
+   "sandbox_path": "/workspace/memory/ec9a8515-3e82-4b7c-a645-a4b3d560ea6f_memory_heron_c0_20261212T091336693361.jsonl",
+   "created_utc": "2026-12-12T09:19:14.394587Z",
+   "size_bytes": 354324,
+   "sha256": "6ee0660dcf99fd9032a5c797ae6bd66a627a7e2808768cc7d85959bb55345a7a",
+   "saved_to": "artifacts/ec9a8515-3e82-4b7c-a645-a4b3d560ea6f_memory_heron_c0_20261212T091336693361.jsonl",
+   "sha256_original": "d66a09a350cb8cf401384fcf7085ed7842ae4cebd0d2a6015b9fb6905a4b5d47"
+  },
+  {
+   "name": "swpdf.pdf",
+   "edison_data_storage_id": "0f226744-c9c1-46de-9da2-898e24cee43a",
+   "edison_output_entry_id": "swpdf-pdf-l5b4",
+   "sandbox_path": "/workspace/lpbf_review/source_work/swpdf.pdf",
+   "created_utc": "2026-12-12T09:19:19.386482Z",
+   "size_bytes": 4383672,
+   "sha256": "2952aa949afb44f0eea12b980d4b14a1d96eccccaa3ab8cf0bfe665e07ab5913",
+   "saved_to": "/tmp/edison_ec9a8515_vendor_pdfs/swpdf.pdf",
+   "note": "third-party vendor PDF fetched by the agent; kept outside the repo, since CLAUDE.md forbids committing third-party PDFs to this public repo",
+   "sha256_original": "2952aa949afb44f0eea12b980d4b14a1d96eccccaa3ab8cf0bfe665e07ab5913"
+  }
+ ],
+ "redaction": "byu.edu account e-mail replaced with [e-mail redacted] before commit (public repo); sha256 below is of the redacted file"
+}

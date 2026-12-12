@@ -1,0 +1,184 @@
+{
+ "E_MPa": 3.5999999999999996,
+ "ccx_ok": true,
+ "curve": [
+  {
+   "approach_um": 12.3,
+   "N_per_mm": 0.00284
+  },
+  {
+   "approach_um": 16.6,
+   "N_per_mm": 0.00566
+  },
+  {
+   "approach_um": 20.9,
+   "N_per_mm": 0.00848
+  },
+  {
+   "approach_um": 25.2,
+   "N_per_mm": 0.0113
+  },
+  {
+   "approach_um": 29.5,
+   "N_per_mm": 0.01419
+  },
+  {
+   "approach_um": 33.8,
+   "N_per_mm": 0.01716
+  },
+  {
+   "approach_um": 38.1,
+   "N_per_mm": 0.02016
+  },
+  {
+   "approach_um": 42.4,
+   "N_per_mm": 0.02318
+  },
+  {
+   "approach_um": 46.7,
+   "N_per_mm": 0.02622
+  },
+  {
+   "approach_um": 51.0,
+   "N_per_mm": 0.02933
+  },
+  {
+   "approach_um": 55.3,
+   "N_per_mm": 0.03251
+  },
+  {
+   "approach_um": 59.6,
+   "N_per_mm": 0.03576
+  },
+  {
+   "approach_um": 63.9,
+   "N_per_mm": 0.03906
+  },
+  {
+   "approach_um": 68.2,
+   "N_per_mm": 0.04243
+  },
+  {
+   "approach_um": 72.5,
+   "N_per_mm": 0.04583
+  },
+  {
+   "approach_um": 76.8,
+   "N_per_mm": 0.04926
+  },
+  {
+   "approach_um": 81.1,
+   "N_per_mm": 0.05271
+  },
+  {
+   "approach_um": 85.4,
+   "N_per_mm": 0.05621
+  },
+  {
+   "approach_um": 89.7,
+   "N_per_mm": 0.05977
+  },
+  {
+   "approach_um": 94.0,
+   "N_per_mm": 0.06339
+  },
+  {
+   "approach_um": 98.3,
+   "N_per_mm": 0.06706
+  },
+  {
+   "approach_um": 102.6,
+   "N_per_mm": 0.07078
+  },
+  {
+   "approach_um": 106.9,
+   "N_per_mm": 0.07458
+  },
+  {
+   "approach_um": 111.2,
+   "N_per_mm": 0.07842
+  },
+  {
+   "approach_um": 115.5,
+   "N_per_mm": 0.08228
+  },
+  {
+   "approach_um": 119.8,
+   "N_per_mm": 0.08618
+  },
+  {
+   "approach_um": 124.1,
+   "N_per_mm": 0.09011
+  },
+  {
+   "approach_um": 128.4,
+   "N_per_mm": 0.09411
+  },
+  {
+   "approach_um": 132.7,
+   "N_per_mm": 0.09816
+  },
+  {
+   "approach_um": 137.0,
+   "N_per_mm": 0.10228
+  },
+  {
+   "approach_um": 141.3,
+   "N_per_mm": 0.10647
+  },
+  {
+   "approach_um": 145.6,
+   "N_per_mm": 0.11072
+  },
+  {
+   "approach_um": 149.9,
+   "N_per_mm": 0.11505
+  },
+  {
+   "approach_um": 154.2,
+   "N_per_mm": 0.11946
+  },
+  {
+   "approach_um": 158.5,
+   "N_per_mm": 0.12393
+  },
+  {
+   "approach_um": 162.8,
+   "N_per_mm": 0.12848
+  },
+  {
+   "approach_um": 167.1,
+   "N_per_mm": 0.13311
+  },
+  {
+   "approach_um": 171.4,
+   "N_per_mm": 0.13787
+  },
+  {
+   "approach_um": 175.7,
+   "N_per_mm": 0.14282
+  },
+  {
+   "approach_um": 180.0,
+   "N_per_mm": 0.14812
+  }
+ ],
+ "at_30um": {
+  "N_per_mm": 0.0145,
+  "um_per_N_46mm": 44.87,
+  "um_per_N_57mm": 36.21,
+  "um_per_N_13mm": 158.76
+ },
+ "at_60um": {
+  "N_per_mm": 0.0361,
+  "um_per_N_46mm": 36.16,
+  "um_per_N_57mm": 29.19,
+  "um_per_N_13mm": 127.97
+ },
+ "at_100um": {
+  "N_per_mm": 0.0685,
+  "um_per_N_46mm": 31.72,
+  "um_per_N_57mm": 25.6,
+  "um_per_N_13mm": 112.25
+ }
+}

@@ -11,8 +11,8 @@ Collected by [`../ft_grades.py`](../ft_grades.py) (`python desktop-lpbf/fast-tra
 | enclosure-frame (#362) | 15 | 12 | 0 | 0 | 0 | 27 |
 | gas-vacuum (#361) | 14 | 21 | 4 | 2 | 0 | 41 |
 | electronics (#356) | 1 | 44 | 3 | 0 | 0 | 48 |
-| monitoring (#360) | 22 | 17 | 1 | 0 | 0 | 40 |
-| **all** | 57 | 126 | **16** | **2** | 16 | 217 |
+| monitoring (#360) | 23 | 17 | 1 | 0 | 0 | 41 |
+| **all** | 58 | 126 | **16** | **2** | 16 | 218 |
 
 ## The C and D rows
 

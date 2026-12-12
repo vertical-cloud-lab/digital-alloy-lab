@@ -1,0 +1,419 @@
+{
+ "before": {
+  "read_utc": "2026-12-12T09:16:58Z",
+  "material_sheet_id": 59,
+  "parts": {
+   "MK-08a": {
+    "dfm": {
+     "part_type": "sheetMetal",
+     "material": "Stainless Steel 304, #2B finish",
+     "size": "49.33 mm x 34.17 mm x 20.09 mm",
+     "bend_count": 3,
+     "manufacturable": true,
+     "findings": [
+      {
+       "severity": "warning",
+       "key": "bendRadiiAdjusted",
+       "title": "Bend radii adjusted",
+       "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 49.33 mm x 34.17 mm x 20.09 mm | 49.16 mm x 34.09 mm x 20.00 mm\nThickness | 0.914 mm | 0.790 mm\nInner bend radius* | 1.803 mm | 0.790 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+      },
+      {
+       "severity": "warning",
+       "key": "collidingBendAllowanceWarning",
+       "title": "Missing bend relief",
+       "detail": "Your part has 3 bends that meet without bend relief. We can still bend your part, but there may be deformation where the bends meet. Consider modifying your drawing to add bend relief and re-uploading."
+      },
+      {
+       "severity": "warning",
+       "key": "unsupportedBendsWarning",
+       "title": "Reduced flange support",
+       "detail": "2 bends have reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
+      }
+     ]
+    }
+   },
+   "MK-08b": {
+    "dfm": {
+     "part_type": "sheetMetal",
+     "material": "Stainless Steel 304, #2B finish",
+     "size": "49.33 mm x 34.17 mm x 9.13 mm",
+     "bend_count": 3,
+     "manufacturable": false,
+     "findings": [
+      {
+       "severity": "warning",
+       "key": "smallPositiveFeatures",
+       "title": "Narrow features",
+       "detail": "Your drawing contains 4 narrow or sharp areas. We can still cut your part, but narrow and sharp features may cause excessive heating, which can reduce edge quality or burn away the material in the area."
+      },
+      {
+       "severity": "warning",
+       "key": "bendRadiiAdjusted",
+       "title": "Bend radii adjusted",
+       "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 49.33 mm x 34.17 mm x 9.128 mm | 49.16 mm x 34.09 mm x 9.029 mm\nThickness | 0.914 mm | 0.790 mm\nInner bend radius* | 1.803 mm | 0.790 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+      },
+      {
+       "severity": "warning",
+       "key": "collidingBendAllowanceWarning",
+       "title": "Missing bend relief",
+       "detail": "Your part has 3 bends that meet without bend relief. We can still bend your part, but there may be deformation where the bends meet. Consider modifying your drawing to add bend relief and re-uploading."
+      },
+      {
+       "severity": "error",
+       "key": "unsupportedBends",
+       "title": "Insufficient flange support",
+       "detail": "2 bends do not have sufficient flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nTry decreasing the Inner Bend Radius of the bends in your part."
+      }
+     ]
+    }
+   },
+   "MK-28a": {
+    "dfm": {
+     "part_type": "sheetMetal",
+     "material": "Stainless Steel 304, #2B finish",
+     "size": "94.00 mm x 60.33 mm x 30.09 mm",
+     "bend_count": 3,
+     "manufacturable": true,
+     "findings": [
+      {
+       "severity": "warning",
+       "key": "bendRadiiAdjusted",
+       "title": "Bend radii adjusted",
+       "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 94.00 mm x 60.33 mm x 30.09 mm | 94.00 mm x 60.16 mm x 30.00 mm\nThickness | 0.914 mm | 0.790 mm\nInner bend radius* | 1.803 mm | 0.790 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+      },
+      {
+       "severity": "warning",
+       "key": "collidingBendAllowanceWarning",
+       "title": "Missing bend relief",
+       "detail": "Your part has 3 bends that meet without bend relief. We can still bend your part, but there may be deformation where the bends meet. Consider modifying your drawing to add bend relief and re-uploading."
+      },
+      {
+       "severity": "warning",
+       "key": "unsupportedBendsWarning",
+       "title": "Reduced flange support",
+       "detail": "1 bend has reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
+      }
+     ]
+    }
+   },
+   "MK-28b": {
+    "dfm": {
+     "part_type": "sheetMetal",
+     "material": "Stainless Steel 304, #2B finish",
+     "size": "94.00 mm x 60.33 mm x 14.90 mm",
+     "bend_count": 3,
+     "manufacturable": false,
+     "findings": [
+      {
+       "severity": "warning",
+       "key": "smallPositiveFeatures",
+       "title": "Narrow features",
+       "detail": "Your drawing contains 4 narrow or sharp areas. We can still cut your part, but narrow and sharp features may cause excessive heating, which can reduce edge quality or burn away the material in the area."
+      },
+      {
+       "severity": "warning",
+       "key": "bendRadiiAdjusted",
+       "title": "Bend radii adjusted",
+       "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 94.00 mm x 60.33 mm x 14.90 mm | 93.98 mm x 60.16 mm x 14.79 mm\nThickness | 0.914 mm | 0.790 mm\nInner bend radius* | 1.803 mm | 0.790 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+      },
+      {
+       "severity": "error",
+       "key": "unsupportedBends",
+       "title": "Insufficient flange support",
+       "detail": "2 bends do not have sufficient flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nTry decreasing the Inner Bend Radius of the bends in your part."
+      }
+     ]
+    }
+   }
+  },
+  "notes": []
+ },
+ "after": {
+  "read_utc": "2026-12-12T09:20:49Z",
+  "material_sheet_id": 59,
+  "parts": {
+   "MK-08a": {
+    "dfm": {
+     "part_type": "sheetMetal",
+     "material": "Stainless Steel 304, #2B finish",
+     "size": "47.75 mm x 34.07 mm x 20.09 mm",
+     "bend_count": 3,
+     "manufacturable": true,
+     "findings": [
+      {
+       "severity": "warning",
+       "key": "bendRadiiAdjusted",
+       "title": "Bend radii adjusted",
+       "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 47.75 mm x 34.07 mm x 20.09 mm | 47.58 mm x 34.00 mm x 20.00 mm\nThickness | 0.914 mm | 0.790 mm\nInner bend radius* | 1.803 mm | 0.790 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+      },
+      {
+       "severity": "warning",
+       "key": "collidingBendAllowanceWarning",
+       "title": "Missing bend relief",
+       "detail": "Your part has 3 bends that meet without bend relief. We can still bend your part, but there may be deformation where the bends meet. Consider modifying your drawing to add bend relief and re-uploading."
+      },
+      {
+       "severity": "warning",
+       "key": "unsupportedBendsWarning",
+       "title": "Reduced flange support",
+       "detail": "2 bends have reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
+      }
+     ]
+    },
+    "quote": {
+     "upload": {
+      "type": "sheetMetal",
+      "dfm_errors": [],
+      "dfm_warnings": [
+       "bendRadiiAdjusted",
+       "collidingBendAllowanceWarning",
+       "unsupportedBendsWarning"
+      ],
+      "warnings": []
+     },
+     "lead_options": [
+      {
+       "name": "Priority Rush",
+       "ship_date": "2026-12-15",
+       "business_days": 1,
+       "total_usd": 253.07
+      },
+      {
+       "name": "Expedited",
+       "ship_date": "2026-12-16",
+       "business_days": 2,
+       "total_usd": 208.07
+      },
+      {
+       "name": "Standard",
+       "ship_date": "2026-12-17",
+       "business_days": 3,
+       "total_usd": 43.07
+      },
+      {
+       "name": "Standby",
+       "ship_date": "2026-12-31",
+       "business_days": 11,
+       "total_usd": 28.51
+      }
+     ],
+     "prices_valid_until": "2026-12-14T17:30:00.000Z"
+    }
+   },
+   "MK-08b": {
+    "dfm": {
+     "part_type": "sheetMetal",
+     "material": "Stainless Steel 304, #2B finish",
+     "size": "46.17 mm x 34.07 mm x 9.35 mm",
+     "bend_count": 3,
+     "manufacturable": false,
+     "findings": [
+      {
+       "severity": "warning",
+       "key": "smallPositiveFeatures",
+       "title": "Narrow features",
+       "detail": "Your drawing contains 4 narrow or sharp areas. We can still cut your part, but narrow and sharp features may cause excessive heating, which can reduce edge quality or burn away the material in the area."
+      },
+      {
+       "severity": "warning",
+       "key": "bendRadiiAdjusted",
+       "title": "Bend radii adjusted",
+       "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 46.17 mm x 34.07 mm x 9.347 mm | 46.00 mm x 34.00 mm x 9.249 mm\nThickness | 0.914 mm | 0.790 mm\nInner bend radius* | 1.803 mm | 0.790 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+      },
+      {
+       "severity": "warning",
+       "key": "collidingBendAllowanceWarning",
+       "title": "Missing bend relief",
+       "detail": "Your part has 3 bends that meet without bend relief. We can still bend your part, but there may be deformation where the bends meet. Consider modifying your drawing to add bend relief and re-uploading."
+      },
+      {
+       "severity": "error",
+       "key": "unsupportedBends",
+       "title": "Insufficient flange support",
+       "detail": "2 bends do not have sufficient flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nTry decreasing the Inner Bend Radius of the bends in your part."
+      }
+     ]
+    },
+    "quote": {
+     "upload": {
+      "type": "sheetMetal",
+      "dfm_errors": [
+       "unsupportedBends"
+      ],
+      "dfm_warnings": [
+       "smallPositiveFeatures",
+       "bendRadiiAdjusted",
+       "collidingBendAllowanceWarning"
+      ],
+      "warnings": []
+     },
+     "lead_options": [
+      {
+       "name": "Priority Rush",
+       "ship_date": "2026-12-15",
+       "business_days": 1,
+       "total_usd": 250.39
+      },
+      {
+       "name": "Expedited",
+       "ship_date": "2026-12-16",
+       "business_days": 2,
+       "total_usd": 205.39
+      },
+      {
+       "name": "Standard",
+       "ship_date": "2026-12-17",
+       "business_days": 3,
+       "total_usd": 40.39
+      },
+      {
+       "name": "Standby",
+       "ship_date": "2026-12-31",
+       "business_days": 11,
+       "total_usd": 27.86
+      }
+     ],
+     "prices_valid_until": "2026-12-14T17:30:00.000Z"
+    }
+   },
+   "MK-28a": {
+    "dfm": {
+     "part_type": "sheetMetal",
+     "material": "Stainless Steel 304, #2B finish",
+     "size": "94.02 mm x 58.75 mm x 30.09 mm",
+     "bend_count": 3,
+     "manufacturable": true,
+     "findings": [
+      {
+       "severity": "warning",
+       "key": "bendRadiiAdjusted",
+       "title": "Bend radii adjusted",
+       "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 94.02 mm x 58.75 mm x 30.09 mm | 94.00 mm x 58.58 mm x 30.00 mm\nThickness | 0.914 mm | 0.790 mm\nInner bend radius* | 1.803 mm | 0.790 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+      },
+      {
+       "severity": "warning",
+       "key": "collidingBendAllowanceWarning",
+       "title": "Missing bend relief",
+       "detail": "Your part has 3 bends that meet without bend relief. We can still bend your part, but there may be deformation where the bends meet. Consider modifying your drawing to add bend relief and re-uploading."
+      },
+      {
+       "severity": "warning",
+       "key": "unsupportedBendsWarning",
+       "title": "Reduced flange support",
+       "detail": "1 bend has reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
+      }
+     ]
+    },
+    "quote": {
+     "upload": {
+      "type": "sheetMetal",
+      "dfm_errors": [],
+      "dfm_warnings": [
+       "bendRadiiAdjusted",
+       "collidingBendAllowanceWarning",
+       "unsupportedBendsWarning"
+      ],
+      "warnings": []
+     },
+     "lead_options": [
+      {
+       "name": "Priority Rush",
+       "ship_date": "2026-12-15",
+       "business_days": 1,
+       "total_usd": 257.27
+      },
+      {
+       "name": "Expedited",
+       "ship_date": "2026-12-16",
+       "business_days": 2,
+       "total_usd": 212.27
+      },
+      {
+       "name": "Standard",
+       "ship_date": "2026-12-17",
+       "business_days": 3,
+       "total_usd": 47.27
+      },
+      {
+       "name": "Standby",
+       "ship_date": "2026-12-31",
+       "business_days": 11,
+       "total_usd": 31.82
+      }
+     ],
+     "prices_valid_until": "2026-12-14T17:30:00.000Z"
+    }
+   },
+   "MK-28b": {
+    "dfm": {
+     "part_type": "sheetMetal",
+     "material": "Stainless Steel 304, #2B finish",
+     "size": "94.02 mm x 57.17 mm x 14.37 mm",
+     "bend_count": 3,
+     "manufacturable": false,
+     "findings": [
+      {
+       "severity": "warning",
+       "key": "smallPositiveFeatures",
+       "title": "Narrow features",
+       "detail": "Your drawing contains 4 narrow or sharp areas. We can still cut your part, but narrow and sharp features may cause excessive heating, which can reduce edge quality or burn away the material in the area."
+      },
+      {
+       "severity": "warning",
+       "key": "bendRadiiAdjusted",
+       "title": "Bend radii adjusted",
+       "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 94.02 mm x 57.17 mm x 14.37 mm | 94.00 mm x 57.00 mm x 14.25 mm\nThickness | 0.914 mm | 0.790 mm\nInner bend radius* | 1.803 mm | 0.790 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+      },
+      {
+       "severity": "error",
+       "key": "unsupportedBends",
+       "title": "Insufficient flange support",
+       "detail": "2 bends do not have sufficient flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nTry decreasing the Inner Bend Radius of the bends in your part."
+      }
+     ]
+    },
+    "quote": {
+     "upload": {
+      "type": "sheetMetal",
+      "dfm_errors": [
+       "unsupportedBends"
+      ],
+      "dfm_warnings": [
+       "smallPositiveFeatures",
+       "bendRadiiAdjusted"
+      ],
+      "warnings": []
+     },
+     "lead_options": [
+      {
+       "name": "Priority Rush",
+       "ship_date": "2026-12-15",
+       "business_days": 1,
+       "total_usd": 253.48
+      },
+      {
+       "name": "Expedited",
+       "ship_date": "2026-12-16",
+       "business_days": 2,
+       "total_usd": 208.48
+      },
+      {
+       "name": "Standard",
+       "ship_date": "2026-12-17",
+       "business_days": 3,
+       "total_usd": 43.48
+      },
+      {
+       "name": "Standby",
+       "ship_date": "2026-12-31",
+       "business_days": 11,
+       "total_usd": 30.57
+      }
+     ],
+     "prices_valid_until": "2026-12-14T17:30:00.000Z"
+    }
+   }
+  },
+  "notes": []
+ }
+}

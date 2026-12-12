@@ -1,0 +1,204 @@
+{
+ "gantry": "four_post_braced_front_g3",
+ "states": {
+  "S1": {
+   "n_parts": 151,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Bench top",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1120.1,
+     "why": "#10 wood screws into the bench"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1185.4,
+     "why": "M12 into the post's end tap"
+    },
+    {
+     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "b": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "volume_mm3": 1104.1,
+     "why": "M8 into the braces' end taps (80/20 30-7059)"
+    },
+    {
+     "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+     "volume_mm3": 1187.5,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+     "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+     "volume_mm3": 1321.1,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "volume_mm3": 8370.3,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+     "b": "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)",
+     "volume_mm3": 5913.7,
+     "why": "lens nose screwed into the head (M85 x 1)"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [plug]",
+     "volume_mm3": 34703.1,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1218.4,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [plug]",
+     "volume_mm3": 17875.3,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.6,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water in hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water out hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 38908.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
+     "volume_mm3": 1608.5,
+     "why": "restrictor on the laser's rear connector strip"
+    },
+    {
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7087.0,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
+    },
+    {
+     "a": "Fiber supports: M6 button heads (8) (L12)",
+     "b": "Fiber supports: 13117 T-nuts (8) (L12)",
+     "volume_mm3": 1271.2,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": []
+  }
+ },
+ "fiber": {
+  "S1": {
+   "length_mm": 1869.3,
+   "n_bends": 3,
+   "min_R_mm": 145.0,
+   "bends": [
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ]
+   ],
+   "ok_unstressed": true,
+   "ok_stressed": false,
+   "start": [
+    -446.3,
+    445.0,
+    -36.8
+   ],
+   "end": [
+    -179.6,
+    -59.9,
+    572.1
+   ],
+   "spare_at_5m_mm": 3130.7,
+   "high_run_above_bench_mm": 1139.7
+  }
+ },
+ "runtime_s": 98,
+ "swap_log": [
+  {
+   "state": "S1",
+   "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+   "y": -100.6,
+   "t_old": 8.0,
+   "t_new": 9.525,
+   "vol_old": 9023.9,
+   "vol_new": 10744.0
+  },
+  {
+   "state": "S1",
+   "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+   "y": -15.0,
+   "t_old": 8.0,
+   "t_new": 9.525,
+   "vol_old": 9023.9,
+   "vol_new": 10744.0
+  }
+ ],
+ "lane": "g-s1",
+ "key": "S1",
+ "wall_s": 98
+}

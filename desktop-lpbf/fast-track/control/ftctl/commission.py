@@ -5,6 +5,9 @@
 - hot_piston_test: 10 full strokes at 200 C, then the stall margin: the stroke repeated at falling motor run current
   until it stalls (Zaber flag FS). Thrust scales with current, so the lowest current that still moves the piston
   gives the hot O-ring drag plus the plate's weight, against the X-VSR20A's 100 N continuous thrust.
+- dose_calibration (#413): the hopper's dose weighed at several pulse lengths with the lot to be used, the plate level
+  with the well top so the whole dose reaches the overflow cup; a line fit gives the pulse for the target dose, and
+  the strokes with no pulse show whether the lot runs free through the slit (then fit the shutter, parts.csv M3s).
 - dose_spread_test: 20 dose-and-spread cycles with the real powder; each dose weighed; coefficient of variation < 15 %.
 - chain_proof_test: operate each safety device alone and check the chain opens and re-arms (a stuck contact is only
   revealed by operating its own device alone; ftctl.interlock).
@@ -13,7 +16,8 @@ from __future__ import annotations
 
 import math
 import statistics
-from typing import Callable, List, Optional
+from dataclasses import replace
+from typing import Callable, Iterable, List, Optional
 
 import numpy as np
 
@@ -76,6 +80,73 @@ def hot_piston_test(sup, strokes: int = 10, stroke_mm: float = 15.0,
                drag_upper_bound_N=None if lowest_ok is None else round(lowest_ok * thrust, 1),
                margin=None if lowest_ok is None else round(1.0 / lowest_ok, 1))
     sup.log.event("commission", "HOT_PISTON", str(res))
+    return res
+
+
+def layer_mass_g(plate_d_mm: float = 39.8, layer_mm: float = 0.030, rho_kg_m3: float = 2680.0,
+                 packing: float = 0.5) -> float:
+    """One layer's worth over a round plate (the configurations table's basis: 0.5 packing). Ø40, 30 um: 0.050 g
+    AlSi10Mg, 0.147 g 316L (7,900 kg/m3). Ø25 (24.8): 0.019 g AlSi10Mg."""
+    return math.pi * plate_d_mm ** 2 / 4 * layer_mm * packing * rho_kg_m3 * 1e-6
+
+
+def dose_calibration(sup, weigh: Callable[[float, int], float], layer_g: float,
+                     pulses: Iterable[float] = (0.0, 0.03, 0.06, 0.11, 0.16, 0.25), repeats: int = 3,
+                     target_layers: float = 2.0, free_flow_layers: float = 0.5) -> dict:
+    """#413's bench calibration of the dose against the pulse length, with the lot to be used (README, commissioning).
+
+    The plate stays level with the well top (no layer step), so everything a stroke doses ends in the overflow cup:
+    weigh(pulse_s, k) is the cup's gain over that stroke, in g (a balance under the cup, or the cup emptied onto one).
+    Each stroke is the build's own (Supervisor.spread, parked dosing on the Ø40 and Ø25: the pulse with the hopper at
+    the left park, the brake, choke_s, then the stroke with the vibrator off), at each pulse length in turn, repeats
+    times. A pulse of 0 is the stroke alone: what comes out then is the lot running free through the slit.
+
+    Returns the doses, a least-squares line dose = a + b * pulse over the pulses > 0 (a summary: the DEM's doses
+    flatten as the pulse grows), the pulse that gives target_layers x layer_g, interpolated between the two pulses
+    tried whose mean doses bracket it (None if none do), and runs_free: the strokes with no pulse let out more than
+    free_flow_layers x layer_g on average. The pulses start at 0.03 s for a lot that pours fast while the vibrator
+    runs (by #413's DEM the base AlSi10Mg lot needs ~0.11 s). A lot that runs free can't be dosed by the pulse, and by
+    #413's DEM 316L does at the 1.5 mm slit: with the vibrator off it pours until its own heap chokes the slit, and the
+    stroke drags out more, ~4.5 layers' worth a stroke whatever the pulse. Fit the shutter (parts.csv M3s), which
+    closes the slit when the vibrator stops. Sets nothing: put the pulse in DOSE_S (config.py) for the bed and the lot,
+    then run dose_spread_test with it."""
+    m, mo0 = sup.m, sup.cfg.motion
+    pulses = [float(p) for p in pulses]
+    rows = []
+    try:
+        for p in pulses:
+            sup.cfg.motion = replace(mo0, dose_s=p)
+            for k in range(repeats):
+                sup.move(m.recoater, mo0.stage_x(mo0.park_left_x), mo0.return_speed)
+                on = sup.spread("dose calibration", state=False)
+                rows.append(dict(pulse_s=p, k=k, vibrator_on_s=round(on, 3), dose_g=float(weigh(p, k))))
+    finally:
+        sup.cfg.motion = mo0
+    by = {p: [r["dose_g"] for r in rows if r["pulse_s"] == p] for p in pulses}
+    table = [dict(pulse_s=p, mean_g=round(statistics.mean(v), 4), sd_g=round(statistics.stdev(v), 4) if len(v) > 1
+                  else None, layers=round(statistics.mean(v) / layer_g, 2)) for p, v in by.items()]
+    xs = [r["pulse_s"] for r in rows if r["pulse_s"] > 0]
+    ys = [r["dose_g"] for r in rows if r["pulse_s"] > 0]
+    fit, pulse_for_target = None, None
+    target_g = target_layers * layer_g
+    if len(set(xs)) >= 2:
+        b, a = np.polyfit(xs, ys, 1)
+        pred = [a + b * x for x in xs]
+        ss_res = sum((y - q) ** 2 for y, q in zip(ys, pred))
+        ss_tot = sum((y - statistics.mean(ys)) ** 2 for y in ys)
+        fit = dict(a_g=round(float(a), 4), b_g_per_s=round(float(b), 4),
+                   r2=round(1 - ss_res / ss_tot, 3) if ss_tot > 0 else None)
+    means = sorted((p, statistics.mean(v)) for p, v in by.items() if p > 0)
+    for (p0, m0), (p1, m1) in zip(means, means[1:]):
+        if m0 <= target_g <= m1 and m1 > m0:
+            pulse_for_target = round(p0 + (target_g - m0) * (p1 - p0) / (m1 - m0), 3)
+            break
+    free = by.get(0.0)
+    free_g = statistics.mean(free) if free else None
+    res = dict(layer_g=round(layer_g, 4), target_g=round(target_g, 4), table=table, fit=fit,
+               pulse_for_target_s=pulse_for_target, free_flow_g=None if free_g is None else round(free_g, 4),
+               runs_free=None if free_g is None else free_g > free_flow_layers * layer_g, rows=rows)
+    sup.log.event("commission", "DOSE_CALIBRATION", str({k: v for k, v in res.items() if k != "rows"}))
     return res
 
 

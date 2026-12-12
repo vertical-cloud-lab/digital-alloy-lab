@@ -12,7 +12,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 | [`make_tables.py`](make_tables.py) | writes both CSVs from one source and checks the totals |
 | [`diagrams/`](diagrams/) | `interlock-ladder`, `power-single-line`, `signal-flow` (PNG and SVG), drawn by [`draw.py`](diagrams/draw.py) with schemdraw |
 | [`ftctl/`](ftctl/) | the supervisor package (below) |
-| [`tests/`](tests/) | 67 pytest cases, all in simulation or against stand-ins for the hardware |
+| [`tests/`](tests/) | 99 pytest cases, all in simulation or against stand-ins for the hardware |
 | [`out/dwell-study.csv`](out/dwell-study.csv) | layer period and argon use against the dwell band, plate-block conductance, absorptivity and block offset |
 | [`img/sim-build-2mm.png`](img/sim-build-2mm.png) | one simulated 2 mm build from start-up to safe-to-open |
 
@@ -28,7 +28,7 @@ python -m ftctl study-dwell                   # out/dwell-study.csv
 python -m ftctl plot --height 2               # img/sim-build-2mm.png
 python -m ftctl envelope --signer "NAME" --actions power,speed --max-mode 2 --out env.json   # closed loop, §12
 python -m ftctl simulate --layers 20 --envelope env.json   # the recipe checked against it before every layer
-python -m pytest tests                        # 67 tests, 15-75 s depending on load
+python -m pytest tests                        # 99 tests, 15-75 s depending on load
 python make_tables.py && python diagrams/draw.py
 ```
 
@@ -73,7 +73,8 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
      Error/Ready output low; the supervisor polls the first at 5 Hz while scanning and watches the second, and stops
      on either. Whether this unit has back-reflection protection is a question for IPG with the serial number.
 - **Power:** the laser on its own 208/240 V, 15 A 2-pole circuit (label: 200-240 V, 10 A); everything else ~560 W
-  typical and 15.2 A at most (sum of rated inputs) on one 120 V 20 A circuit; a third circuit only if the laser turns
+  typical and 15.2 A at most (peak load; only the heater supply is counted at its rated input, and the rated inputs
+  sum to 24.6 A with the PC and monitor, see `pareto/controls/` and §13) on one 120 V 20 A circuit; a third circuit only if the laser turns
   out to be water-cooled (§3). FT-1T3 (2026-12-09) put the heaters on a Mean Well HRP-600-24: the T3 bed's eight
   cartridges draw 16.7 A at 24 V, over the LRS-350-24's 14.6 A (`../analysis/out/fea/thermal_t3.md`).
 
@@ -118,7 +119,9 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
   - preflight: O₂ < 1000 ppm and box air < 45 °C, else HOLD;
   - return the hopper-blade over the scanned layer (vibrator off), step the plate down 30 µm, spread forward with the
     vibrator pulsed: on at the left park, braked `dose_s` later (0.15 s on the T3), so the cord crosses the plate
-    with the hopper quiet (§1.5);
+    with the hopper quiet (§1.5). On the Ø40 and Ø25 beds the hopper doses parked (#413): the pulse (0.11 s on the
+    Ø40) with the stage at the left park, the brake, `choke_s` (0.24 s) more while the heap under the slit chokes
+    it, then the stroke with the vibrator off;
   - camera ('powder');
   - dwell if the plate is above 205 °C;
   - the list as released, checked against the scan field again just before it is loaded;
@@ -140,6 +143,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning | the laser, if it has the protection |
 | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`) | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
 | COOLING_FAULT | scan head water flow switch open | - |
+| DOOR_SIGN_DARK | the lit door sign's interlock relay (SIGN_LIT) open while SAFETY_OK is high: refuses to arm, or stops the build (#412) | - (the sign warns; the chain doesn't depend on it) |
 | RTC_ERROR | `get_last_error` ≠ 0, or a list running > 1 s past its plan | - |
 | O2_HIGH | O₂ > 1500 ppm during a scan, or a box O₂ signal lost (4-20 mA < 3.6 mA) | - |
 | O2_TIMEOUT | the purge, or a hold, does not get under 1000 ppm in time | - |
@@ -221,10 +225,33 @@ there is meant to be marked. `python -m ftctl simulate --state FT-1 --bed t3` ru
 starts the stage `dose_lead_s` (0.05 s) later, and switches it off `dose_s` after it went on, as a one-shot inside the
 move's wait (`Supervisor.spread`, `after`); the wait wakes for it, so the brake isn't rounded up to the 50 ms poll.
 `dose_s` is per bed (`config.DOSE_S`): 0.15 s on the T3 (0.60 g a stroke, 2.0× a layer; ~0.25 s for a plate well
-filled with parts). The Ø40's and the Ø25's 0.15 s are placeholders: braked at 0.15 s, the Ø40's 3.0 mm slot keeps
-leaking at 78 mg/mm/s, so its dose waits on the shutter (§11). Set all three per lot from bench check 3
-(`commission.dose_spread_test`, which now strokes with the same pulse). `dose_s = None` keeps the vibrator on for
-the stroke (bench check 2). Each layer's on-time is logged (`vibrator_s`).
+filled with parts). `dose_s = None` keeps the vibrator on for the stroke (bench check 2). Each layer's on-time is
+logged (`vibrator_s`).
+
+**Parked dosing on the Ø40 and Ø25 (#413).** Until #413 the Ø40's hopper (MK-08) had a 3.0 mm slot, which kept
+leaking at 78 mg/mm/s after the brake: ~6 g a stroke, ~120 layers' worth at 30 µm. MK-08 is now re-cut to the T3's
+outlet, a 1.5 mm slit with its lips 1.0 mm up. With the hopper parked, the slit lets out 1.4 mg per mm of slit in a
+0.06 s pulse, 2.0 in 0.11 s and 3.0 in 0.3 s, and then the heap under it chokes it (issue 388's DEM). Moving off with
+the vibrator on would drag a sheet out of the slit instead. So `config.CHOKE_S` sets, per bed, how long the stage waits
+at the park after the brake: with it set, `Supervisor.spread` switches the vibrator on at the left park, brakes it
+`dose_s` later, waits `choke_s` more, and only then starts the stroke, with the vibrator off. The supervisor checks the
+vibrator is off before the hopper leaves the park and faults if it isn't. In the DEM of the whole parked sequence
+(#413), the Ø40's 0.11 s gives the base AlSi10Mg lot «AL_BASE_G» g a stroke, «AL_BASE_LAYERS» layers' worth at 30 µm,
+and three AlSi10Mg lots «AL_LAYERS» between them; the Ø25's outlet is 30 mm behind its inserts, so 0.06 s gives it
+«AL_D25_LAYERS» layers' worth (an estimate from the same run). 316L runs free through the slit (below). The T3 keeps
+the moving pulse (`choke_s` None). The runs are in
+[`../analysis/out/configurations/README.md`](../analysis/out/configurations/README.md) (§5, powder).
+
+**Set the pulse per lot on the bench** (§8): `commission.dose_calibration` weighs the dose at several pulse lengths
+(0, 0.03, 0.06, 0.11, 0.16 and 0.25 s, three strokes each) with the plate level with the well top, so the whole dose
+reaches the overflow cup. The pulse for the target, 2 layers' worth by default (`commission.layer_mass_g`: 0.050 g a
+30 µm layer on the Ø40 in AlSi10Mg, 0.147 g in 316L), is interpolated between the two pulses whose doses bracket it,
+because the dose flattens as the pulse grows. By the DEM, the base AlSi10Mg lot needs about 0.11 s. The strokes
+with no pulse measure what the lot lets out on its own: more than half a layer's worth means the lot runs free through
+the slit, and the pulse can't set its dose. By the DEM 316L does: with the vibrator off it pours through the 1.5 mm
+slit until its own heap chokes it, and the stroke drags out more, about 4.5 layers' worth a stroke whatever the pulse.
+Then fit the shutter (`parts.csv` M3s). Put the pulse in `DOSE_S`, then confirm it with bench check 3
+(`commission.dose_spread_test`, 20 strokes, CV < 15 %).
 
 **The brake is wiring.** Put the motor between the VIBRATOR relay's common contact and 0 V, with +12 V on the
 normally-open contact and 0 V on the normally-closed one. Energized, the motor runs; released, the NC contact shorts it,
@@ -251,6 +278,18 @@ on GPIO 24 (`io-list.csv` G-09, P-03); an H-bridge in brake mode does the same.
   the 24 V heater bus, ahead of the two SOLO-driven SSRs.
 - **Gas:** the room monitor's alarm relay holds K4, and K4 feeds both argon valves, so a room O₂ alarm closes the
   argon with no software involved.
+- **Lit door sign (#412):** a Thorlabs LSS10 lightbox with a Class 4 DANGER sign lettered "LASER IN USE – DO NOT
+  ENTER", outside CB 154's strip doors (`../day0/safety-equipment.md` §3).
+  - K5, a 24 V slim relay in a small box by the door, switches the sign's 120 V. K5's coil hangs on the G9SE's X1 with
+    K3 and the Pi's SAFETY_OK, so the sign is lit whenever the safety outputs are closed, which emission needs: from
+    RESET with the key on until the chain opens.
+  - The same X1 edge drops K3, so the RTC's list stops and the gate closes as the sign goes dark (the laser's diode
+    supply follows within 500 ms). If X1 fails low, the sign is dark and the list is stopped together.
+  - The sign's own interlock relay (closed while it is powered and switched on) goes to a spare opto input,
+    SIGN_LIT (GPIO 5). The supervisor refuses to arm, or stops the build, while SAFETY_OK is high and SIGN_LIT is
+    low (`ftctl` fault DOOR_SIGN_DARK, tested in `tests/test_faults.py`).
+  - The sign is a warning, not a safeguard: nothing in the chain depends on it, so the contact-level check below is
+    unchanged.
 
 ### 2.2 The contact-level check (`python -m ftctl interlock`)
 
@@ -285,8 +324,9 @@ What that means:
 | Circuit | Loads | Typical | Max |
 |---|---|---:|---:|
 | A: 208 or 240 V 1-phase, 2-pole 15 A | IPG YLR-400-SM-EOS (label 200-240 V 10 A) | ~1.4 kW (estimate) | 10 A |
-| B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (sum of rated inputs; 16 A continuous allowed) |
+| B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (peak load, with the heater supply at its rated 7.6 A; 16 A continuous allowed). The rated inputs sum to 24.6 A with the PC and monitor (the cabinet alone 20.1 A), over 16 A; right-sized supplies bring the cabinet alone to 12.9 A (§13) |
 | C: 120 V 15-20 A (only if water-cooled) | chiller ~1.4 kW cooling (TEYU CW-5200 class) | ~0.6 kW | 6.7 A |
+| D: any 120 V receptacle by the strip doors (#412) | the lit door sign, through K5 | 12 W | 0.13 A |
 
 **What the room must provide:**
 - circuit A, dedicated, with a lockable disconnect within reach of the laser: IPG's guide asks for a breaker of no
@@ -302,8 +342,8 @@ available fault current.
 
 | Owner | Rows | What |
 |---|---:|---|
-| SAFETY | 21 | the chain, its outputs into the laser, K3/K4, buttons, lamps, the room-O₂ cut-off |
-| PI | 20 | 8 relays, 9 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128), camera, LEDs |
+| SAFETY | 22 | the chain, its outputs into the laser, K3/K4, buttons, lamps, the room-O₂ cut-off, the door sign's relay K5 |
+| PI | 21 | 8 relays, 10 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128), camera, LEDs, the lit door sign |
 | RTC | 8 | scan head link, LASERON, ANALOG OUT1, layer marker, /STOP, head status |
 | STANDALONE | 8 | two SOLO PIDs, two SSRs, the CN708, K2, heaters |
 | REC | 5 | photodiode, AE, laser power monitor, BUSY, the recorder |
@@ -316,7 +356,8 @@ available fault current.
   (a changeover relay: its NC contact brakes the motor, §1.5),
   HEAT_EN 25, LEDS 4, BEACON 18;
 - opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
-  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`).
+  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the lit door
+  sign's interlock relay; one 16-channel opto board now).
 
 The camera is the Pi HQ camera, which has no external trigger input (the Global Shutter camera has one). Layer images
 are taken in software after each spread and scan, when the bed is still.
@@ -440,7 +481,8 @@ run simulates 67 layers and takes the second half as steady.
 |---|---|---|
 | First light | focus ladder: 50 W, 500 mm/s, 5 mm lines at x = 8 mm, plate at -1 … +1 mm | lines on anodised Al; no back-reflection bit; the narrowest line gives the focus |
 | Hot piston | 10 full strokes at 200 °C, then the stroke repeated at falling motor current until it stalls (Zaber FS); both directions, because the stage must pull the rod down against the O-rings each layer | in simulation, a 23 N drag (estimate) moves at 25 % current: a 4× margin on the X-VSR20A's 100 N. The FEA worker estimates 8-25 N running and up to 42 N at breakout for the two greased O-rings |
-| Dose and spread | 20 cycles with the real powder, each dose weighed | coefficient of variation < 15 % (Edison) |
+| Dose calibration (#413) | `dose_calibration`: with the lot to be used, 3 parked doses at each of 0, 0.03, 0.06, 0.11, 0.16 and 0.25 s of pulse, the plate level with the well top, each dose weighed in the overflow cup; repeat for each lot and each bed | the pulse for 2 layers' worth goes in `config.DOSE_S`; the strokes with no pulse let out under half a layer's worth (else fit the shutter, `parts.csv` M3s) |
+| Dose and spread | 20 cycles with the real powder, each dose weighed, at the calibrated pulse | coefficient of variation < 15 % (Edison) |
 | Window ring | thermocouple on the ring, logged with every build | warning 55 °C, stop 65 °C |
 | Trace O₂ | sample from the exhaust, isolation valve, percent sensor beside it | the purge reaches < 1000 ppm; the cell never sees air (the simulated build logs 0 s in air) |
 | Interlock proof test | each device alone opens the chain | daily |
@@ -500,12 +542,12 @@ Prices as read on 2026-11-27 (by the lead or by the research for this folder); "
   dwell numbers scale with them.
 - Part numbers marked "part to choose" in `io-list.csv` (E-stop, key switch, temperature switches, relay and input
   boards) were not priced.
-- The hopper's pulse (§1.5): `dose_s` is the DEM's, not measured. Set it per bed and per lot from bench check 3
-  (`desktop-lpbf/powder-deposit.md` section 10). **The Ø40's shutter is open:** a spring-closed slide under the
-  hopper's slot, opened by a small solenoid (~$20-40, like PR 266's reservoir shutter), closed when the pulse ends;
-  without it, or a slot near the T3's 1.5 mm, the Ø40 lays ~90× a layer even pulsed. It would take a ninth Pi output
-  (none is free: the eight relays are used) or a second contact on the VIBRATOR relay. Neither is drawn or in
-  `parts.csv`.
+- The hopper's pulse (§1.5): `dose_s` and `choke_s` are the DEM's, not measured. Set the pulse per bed and per lot
+  with `dose_calibration` and confirm it with bench check 3 (`desktop-lpbf/powder-deposit.md` section 10). The
+  Ø40's hopper is re-cut to a 1.5 mm slit and doses parked (#413). The shutter (`parts.csv` M3s) is drawn as the
+  backup for a lot that runs free through the slit: spring-closed, opened by a 12 V pull solenoid wired across the
+  vibrator motor, so it opens and closes with the motor and needs no ninth Pi output (`cad/README.md`). It is not
+  in the first order; fit it if the calibration's strokes with no pulse let out more than half a layer's worth.
 - The scan fields (§1.5) are the CAD's. Recompute them with `cad/ft_checks.py` (`field_limits`) whenever an aperture,
   the lens or the pivot moves, and after the first burned grid sets the lens axis's real offset.
 - Closed loop (§12): the envelope check, the release gate and the `/control` record are written and tested in
@@ -628,3 +670,42 @@ turns on each step after reading the logs of the one before.
 as a "radiometer"; the office decides. With closed-loop software (d), FT-1 would meet 2B910 too. Send PR 266's
 question 8 ([`export-control-closed-loop.md`](../../drafts/export-control-closed-loop.md); closed-loop.md §6) before
 MON10 is ordered. Nobody has been contacted.
+
+## 13. Other lasers, the YLR-300-AC driver and the bought chain (Pareto controls run, 2026-12-12)
+
+Issue #392 (the Pareto study's controls run, `desktop-lpbf/pareto/controls/`) added three modules. Nothing
+existing changed apart from two new subcommands and a `--laser` option. There are now 125 tests, 27 of them new.
+
+| Module | What it does | Command |
+|---|---|---|
+| [`ftctl/hw/ylr_ac.py`](ftctl/hw/ylr_ac.py) | `IpgYlrAc`: the 120 V YLR-300-AC (and the YLR-200/500-AC) over RS-232 (57,600 8N1) or Ethernet (TCP 10001). Power comes from the scan card's analog output, as drawn, or from a serial setpoint (`SDC`, for cards without an analog output). It refuses setpoints below the unit's `RNC` floor, and checks that `EMON` really started emission. `YlrAcSim` and `SimServer` are a simulated unit with the key switch, the interlock, the 3 s start-up and the unit's error replies | `tests/test_ylr_ac.py` |
+| [`ftctl/lasers.py`](ftctl/lasers.py) | A `config.Laser` preset for each laser option (YLR-400-SM-EOS, YLR-300/200/500-AC, YLM-AC, SPI QUBE AC, JPT CW, Raycus C), with what ftctl needs to drive each, and a check of the scan program's highest power against the laser's | `python -m ftctl lasers`; `python -m ftctl simulate --laser ylr-300-ac` (exits 2 if the program needs more power than the laser has: `--laser ylr-200-ac` does) |
+| [`ftctl/interlock_bought.py`](ftctl/interlock_bought.py) | §2.2's exhaustive check for each bought safety relay (G9SE-201, PNOZ s4, LG5924, LG5925, SC10-2roe) with each kind of laser interlock (2 loops; 1 loop with K5 and feedback; 1 loop; 2 or 1 loops plus two contactors K5 and K6 in the laser's supply on a third safety output, with their mirror contacts in the feedback loop), plus single faults; `GLOVEBOX_DEVICES` adds the chamber run's glovebox switches (10 devices); `reachability_inputs` and `single_faults_inputs` check a controller with one two-channel input per group of devices (the SC10-2roe), the fix ISO/TR 24119 points to for series fault masking | `python -m ftctl interlock --bought` |
+
+**Results** (`desktop-lpbf/pareto/controls/out/`):
+- With a two-loop laser, the G9SE-201, PNOZ s4, LG5925 and SC10-2roe each pass all 1,048,576 transitions, and all
+  16 single faults are safe and detected. The LG5924 is a one-channel E-stop module with no cross-monitoring between
+  the two channels, so its stuck contacts go undetected: it's not for the lid.
+- A one-loop laser needs K5 with feedback and a proof test (a welded first output goes undetected); without K5 it
+  fails.
+- The as-drawn program's highest power, 255 W, is 85 % of a YLR-300-AC.
+- The process run's fastest AlSi10Mg set (issue #390) needs 297 W at the laser, 99 % of a YLR-300-AC, with the
+  optics as drawn. The power check passes it with a warning. It checks against the lower of the rating and the
+  top of the calibration table: once the arrival measurement goes into `config.Laser.calibration`, a unit that
+  gives 285 W at 100 % refuses a 297 W program instead of running it at 285 W, which `setpoint_pct` would do
+  without saying so (`tests/test_ylr_ac.py`).
+
+**Power at 120 V** (`desktop-lpbf/pareto/controls/out/power-budget.md`): the YLR-300-AC draws about 8.8 A, so the
+laser and circuit B need two 20 A circuits. By rated inputs, circuit B is 24.6 A as drawn: 20.1 A for the cabinet
+and 4.5 A for the PC and monitor (1.5 A is Dell's rating for a common 24 in. monitor). Right-sized supplies bring the
+cabinet to 12.9 A, but 17.4 A with the PC and monitor, which is over 16 A, so they move to the laser's circuit (13.3 A
+there).
+
+**Arrival checks for a YLR-300-AC**, in addition to §5's (IPG's data sheet, rev 2/26, gives no pinout or protocol):
+- the serial port or IP address;
+- which key-switch position allows `EMON` over RS-232 or Ethernet (the 24-pin guide and a public mock disagree);
+- the analog input's range (the preset assumes 1-10 V = 10-100 %);
+- the interlock pinout and loop count;
+- which `STA` bit shows an open interlock (the simulated unit uses bit 11, power supply off);
+- the `RNC` floor (the mock gives 12 %). The driver reads it on `open()` and refuses setpoints below it, so copy it
+  into the preset's `min_setpoint_pct` (`tests/test_ylr_ac.py` shows how).

@@ -42,7 +42,11 @@ number below, with its uncertainty, is in [`results.json`](results.json). Uncert
    - the block's side holes and the rail ([`faces.py`](faces.py));
    - the mount on the chamfer, and its thumbscrews in both views ([`mount.py`](mount.py));
    - the turret's rings from their silhouettes ([`turret.py`](turret.py));
-   - the labels, the push-ins and the socket names on the housing ([`housing.py`](housing.py)).
+   - the labels, the push-ins and the socket names on the housing ([`housing.py`](housing.py));
+   - **#407:** how the housing is built ([`frame.py`](frame.py)). Photos 06 and 08 are rectified onto the drawn −y,
+     +y and top faces through cameras 06 and 08 (the PNGs stay in scratch). Each plate's band ends where the warmth
+     r − b of the pixels crosses halfway between plate and cover (the cover is warm, the plates are neutral): 26
+     profiles across the three seams, in several bands of rows clear of the labels and the push-ins.
 5. **Silhouettes** ([`iou.py`](iou.py)). A SAM 2.1 mask of the stack in each photo is compared with the model's
    silhouette projected through the calibrated camera. The housing and the stack below a = 30 are left out: there the
    base plate, the turret's foot and the rail are in front of the housing, and SAM can't separate them from it.
@@ -157,6 +161,19 @@ overlay's only misses were thin: about 2 px along the chamfer's edge (the model 
 end (the photo outside), which fits a plate up to 2 mm longer than 152.1. The 3-view fit moves the plate's far end out
 to 152.3 (its +y corner by 1.1 mm, with dap1) and the chamfer's edge in.
 
+The housing's construction (#407, [`frame.py`](frame.py); `results.json` under `frame`): three bare aluminum plates
+and a satin stainless cover bent round the top and both sides between them.
+
+| Seam | Where | n (bands, both photos) | Plate |
+|---|---|---|---|
+| Entrance plate's inner edge | x −37.06 ± 0.60 | 7 | **20.1 ± 0.6** thick |
+| Bottom plate's top edge | z 10.59 ± 0.42 | 8 | **10.6 ± 0.4** |
+| Far-end plate's inner edge | x 142.13 ± 1.13 | 11 | **7.6 ± 1.1** |
+
+The far-end seam reads 1.5 mm apart between the views (143.4 in photo 06, 141.8 in photo 08, 140.9 on the top
+face): the cameras are calibrated on the entrance and bottom faces, so their error grows toward the far end. The
+seams' width (a dark line about 0.6 wide) and the cover's two top bends (about R 3, photo 09) are by eye.
+
 ## What stays open
 
 - **The base plate's outline.** Its thickness (6 ± 2) and its footprint on the face's 4 × M4 and 2 × 4H7 are
@@ -195,6 +212,7 @@ python view09.py                  # photo 09 held out: its camera on the housing
 python stackfit3.py --cameras     # 06, 08, 09 and the tapped holes: the adopted fit -> /tmp/cal/stackfit3.json
 python tri.py; python sv.py       # two-view and single-view checks
 python bp.py; python faces.py; python mount.py; python turret.py; python housing.py
+python frame.py --write           # #407: the plates' thicknesses at the cover's seams -> results.json "frame"
 python iou.py                     # SAM 2 silhouettes against lo_parts.input_stack() -> /tmp/cal/iou.json
 python view09.py --iou            # photo 09: the held-out check again, and the model's IoU -> /tmp/cal/view09.json
 ```

@@ -1,4 +1,6 @@
-"""#363: the hopper's pulsed, braked vibrator (#355) and the per-state scan-field limit (#357's note for #356)."""
+"""#363: the hopper's pulsed, braked vibrator (#355) and the per-state scan-field limit (#357's note for #356). #413: the
+Ø40's parked dosing (pulse with the hopper parked, brake, wait for the heap to choke, stroke with the vibrator off) and
+the bench calibration of the dose against the pulse length."""
 import dataclasses
 import math
 
@@ -6,7 +8,7 @@ import numpy as np
 import pytest
 
 from ftctl import field as F
-from ftctl.config import DOSE_S, FIELDS, PARKS, Config, scan_field
+from ftctl.config import CHOKE_S, DOSE_S, FIELDS, PARKS, Config, scan_field
 from ftctl.scanprog import ScanProgram, synthetic
 from ftctl.states import S
 
@@ -90,11 +92,105 @@ def test_a_stall_mid_spread_leaves_the_vibrator_off(rig):
 
 
 def test_dose_per_bed():
-    assert set(DOSE_S) == set(PARKS)
+    assert set(DOSE_S) == set(PARKS) == set(CHOKE_S)
     assert DOSE_S["t3"] == 0.15                                # powder-deposit.md section 8: 0.60 g, 2.0x a layer
+    assert CHOKE_S["t3"] is None                               # the T3 keeps #355's moving pulse
     for bed in PARKS:
         assert Config().for_bed(bed).motion.dose_s == DOSE_S[bed]
-    assert Config().for_state("FT-1V").motion.dose_s == DOSE_S["d40"]
+        assert Config().for_bed(bed).motion.choke_s == CHOKE_S[bed]
+    for bed in ("d40", "d25"):                                 # #413: the re-cut Ø40 hopper doses parked
+        assert CHOKE_S[bed] > 0 and 0 < DOSE_S[bed] <= 0.2
+    v = Config().for_state("FT-1V").motion
+    assert v.dose_s == DOSE_S["d40"] and v.choke_s == CHOKE_S["d40"]
+
+
+@pytest.mark.parametrize("state, bed", [("FT-1", "d40"), ("FT-1", "d25"), ("FT-1V", None)])
+def test_the_d40_hopper_doses_parked_and_strokes_with_the_vibrator_off(rig, state, bed):
+    cfg = Config().for_state(state, bed)
+    mo = cfg.motion
+    r = rig(cfg, prog=synthetic(3, size=10.0))                 # a 10 mm square: inside the Ø25 bed's field too
+    pulses, starts = record_vibrator(r)
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete", s.get("fault")
+    p = pulses()
+    assert len(p) == 3
+    for t_on, t_off in p:
+        assert abs((t_off - t_on) - mo.dose_s) < 1e-3          # the pulse, braked
+        st = min(t for t in starts if t >= t_on)               # the stroke: at least choke_s after the brake (the
+        assert -1e-6 <= (st - t_off) - mo.choke_s < cfg.poll_s + 1e-6   # wait ends on its next poll), vibrator off
+    assert [round(row["vibrator_s"], 3) for row in r.log.layers] == [mo.dose_s] * 3
+    assert not r.m.io.out["VIBRATOR"]
+
+
+def test_a_parked_dose_never_strokes_with_the_vibrator_on(rig):
+    r = rig(Config().for_bed("d40"))
+    r.sup.after = lambda dt, fn: None                          # the brake is lost
+    starts = []
+    mv = r.m.recoater.move_abs
+    r.m.recoater.move_abs = lambda *a, **k: (starts.append(r.sup.sm.state), mv(*a, **k))[1]
+    s = r.run(2)
+    assert s["result"] == "fault" and s["fault"]["code"] == "INTERNAL_ERROR"
+    assert S.SPREAD not in starts                              # the hopper never left the park with the motor on
+    r.assert_safe()
+
+
+def test_dose_calibration_finds_the_pulse(rig):
+    from ftctl import commission
+    r = rig(Config().for_bed("d40"))
+    r.sup.connect()
+    r.sup.startup()
+    layer = commission.layer_mass_g()
+    assert abs(layer - 0.050) < 5e-4                           # Ø39.8, 30 um, 0.5 packing, AlSi10Mg
+    assert abs(commission.layer_mass_g(rho_kg_m3=7900) / layer - 7900 / 2680) < 1e-9
+    seen = []
+
+    def weigh(p, k):                                           # a lot that doses 5 mg + 0.8 g/s of pulse, +-1 mg
+        seen.append((p, round(r.sup.cfg.motion.dose_s, 3)))
+        return 0.005 + 0.8 * p + 0.001 * (k - 1)
+
+    res = commission.dose_calibration(r.sup, weigh, layer)
+    assert all(p == d for p, d in seen)                        # each stroke ran at the pulse it was weighed for
+    assert abs(res["fit"]["b_g_per_s"] - 0.8) < 1e-3 and abs(res["fit"]["a_g"] - 0.005) < 1e-3
+    assert abs(res["pulse_for_target_s"] - (2 * layer - 0.005) / 0.8) < 2e-3
+    assert res["runs_free"] is False
+    on = {row["pulse_s"]: row["vibrator_on_s"] for row in res["rows"]}
+    assert on[0.0] == 0.0 and abs(on[0.11] - 0.11) < 1e-3
+    assert r.sup.cfg.motion.dose_s == DOSE_S["d40"]            # put back
+
+
+def test_dose_calibration_finds_a_short_pulse_on_a_curve_that_flattens(rig):
+    """a lot that pours fast while the vibrator runs and arches when it stops: most of the dose in the first few
+    hundredths of a second, then it flattens"""
+    from ftctl import commission
+    r = rig(Config().for_bed("d40"))
+    r.sup.connect()
+    r.sup.startup()
+    layer = commission.layer_mass_g(rho_kg_m3=7900)
+    res = commission.dose_calibration(r.sup, lambda p, k: 0.43 * (1 - math.exp(-p / 0.04)), layer, repeats=1)
+    true = -0.04 * math.log(1 - 2 * layer / 0.43)
+    assert 0.03 < res["pulse_for_target_s"] < 0.06 and abs(res["pulse_for_target_s"] - true) < 0.005
+    assert res["runs_free"] is False
+
+
+def test_dose_calibration_flags_a_lot_that_runs_free(rig):
+    from ftctl import commission
+    r = rig(Config().for_bed("d40"))
+    r.sup.connect()
+    r.sup.startup()
+    res = commission.dose_calibration(r.sup, lambda p, k: 0.4 + 0.5 * p, commission.layer_mass_g(), repeats=2)
+    assert res["runs_free"] is True and res["pulse_for_target_s"] is None   # the shutter (parts.csv M3s), not the pulse
+
+
+def test_dose_calibration_flags_316l_at_the_re_cut_slit(rig):
+    """#413's DEM: 316L pours through the 1.5 mm slit with the vibrator off until its heap chokes it, and the stroke
+    drags out more: ~0.66 g a stroke at 0.11 s, and about as much with no pulse (4+ layers' worth of a 0.147 g layer)"""
+    from ftctl import commission
+    r = rig(Config().for_bed("d40"))
+    r.sup.connect()
+    r.sup.startup()
+    layer = commission.layer_mass_g(rho_kg_m3=7900)
+    res = commission.dose_calibration(r.sup, lambda p, k: 0.60 + 0.5 * p, layer, repeats=1)
+    assert res["runs_free"] is True and res["pulse_for_target_s"] is None
 
 
 def test_dose_test_uses_the_build_pulse(rig):

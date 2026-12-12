@@ -269,7 +269,7 @@ def _split_halves(out):
 
 def _split_doors(out):
     """v2.1 (#363 item 1): a vendor enclosure drawn as one mesh with its door shut ('[body, feet, door]', the control
-    cabinet) has its door taken out as a part of its own, '<name> (door)': the thin plate across one face of its box,
+    cabinet) has its door taken out as a part of its own, '<name> (door)': the plate or pan across one face of its box,
     found among the mesh's connected pieces. The door can then be lifted off and put back while parts go in."""
     res = {}
     for n, d in out.items():
@@ -296,7 +296,8 @@ def _split_doors(out):
             ax = int(np.argmin(ext))
             big = np.sort(ext)[1:]
             on_face = abs(phi[ax] - hi[ax]) < 0.5 or abs(plo[ax] - lo[ax]) < 0.5
-            if ext[ax] < 6.0 and np.all(big > 0.6 * np.sort(hi - lo)[1:]) and on_face:
+            # #407: the control cabinet's door is a formed pan with a print pocket, 32.5 deep (Saginaw's STEP), not a plate
+            if ext[ax] < 40.0 and np.all(big > 0.6 * np.sort(hi - lo)[1:]) and on_face:
                 door = c
                 break
         if door is None:
