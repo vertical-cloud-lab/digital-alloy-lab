@@ -152,16 +152,38 @@ PANEL_BOX = it("80/20 panel box 460 x 380 x 330 mm: 30-series frame, 6.35 mm 606
 BRIDGE = it("bridge: 4 post stubs, 2 30-6060-class beams and a 12.7 mm head plate (laser-cut, tapped)", 300.0, 450.0, 700.0, "estimate (80/20 list prices + OSH Cut class plate)", "estimate")
 
 
-PORTAL = it("portal plates, all 1/2 in. (12.7 mm) 6061-T6, laser-cut at SendCutSend from cad/out/portal_*.dxf (36.5 kg): 2 side walls 606.6 x 452.7 with a 200 x 220 "
-            "feedthrough opening each ($382.29 each at qty 2), back wall 453 x 606.6 ($524.23), front frame 453 x 606.6 with a 313 x 434 opening ($487.27), "
-            "head plate 478.4 x 452.7 with the Ø125 lens bore and the mirror-block notch ($471.90); screw holes not drawn (next item)",
-            2247.98, 2247.98, 2472.78,
-            "SendCutSend instant pricing (app.sendcutsend.com, no login, no cart), 2026-12-12 08:40-08:43Z: 6061-T6 .500 in., 'Arrives as soon as: Tue, Dec 15'; "
-            "free US shipping over $39 (sendcutsend.com); high: +10 % for a re-quote", "quote")
-PORTAL_HOLES = it("the portal's screw holes: about 160 through-holes for the edge and foot angles drawn into the DXFs before ordering, and about 30 taps "
+# The portal's plates, priced at SendCutSend's instant pricing (app.sendcutsend.com: DXF upload, material, thickness; no
+# login, no cart) from cad/out/ on 2026-12-12. Every plate read "Arrives as soon as: Tue, Dec 15"; shipping is free in
+# the US over $39 (sendcutsend.com). The side walls are priced at qty 2 (the page's "2 = $x/ea"), the rest at qty 1.
+SCS = "SendCutSend instant pricing (app.sendcutsend.com, no login, no cart)"
+PORTAL_QUOTES = {   # walls: (side each at qty 2, back, front frame), head plate (1/2 in. 6061, sized to span the walls), read UTC
+    "al13": dict(walls="1/2 in. (12.7 mm) 6061-T6", side=382.29, back=524.23, front=487.27, head=471.90, head_mm="478.4 x 452.7", kg=36.5,
+                 read="2026-12-12 08:40-08:43Z"),
+    "al10": dict(walls="3/8 in. (9.53 mm) 6061-T6", side=258.97, back=357.40, front=342.72, head=468.59, head_mm="472.1 x 452.7", kg=29.0,
+                 read="2026-12-12 09:00-09:04Z"),
+    "st6": dict(walls="1/4 in. (6.35 mm) A36/1008 mild steel, HRPO", side=121.70, back=168.13, front=139.63, head=465.19, head_mm="465.7 x 452.7", kg=50.0,
+                read="2026-12-12 08:56-09:05Z"),
+    "st5": dict(walls="3/16 in. (4.76 mm) A36/1008 mild steel, HRPO", side=89.10, back=146.26, front=103.41, head=465.19, head_mm="465.7 x 452.7 (the 6.35 mm walls' plate)",
+                kg=None, read="2026-12-12 08:58-09:05Z"),
+}
+
+
+def portal_item(v):
+    q = PORTAL_QUOTES[v]
+    tot = round(2 * q["side"] + q["back"] + q["front"] + q["head"], 2)
+    return it(f"portal plates, laser-cut at SendCutSend from cad/out/: 2 side walls 606.6 x 452.7 with a 200 x 220 feedthrough opening each, a back wall "
+              f"453 x 606.6 and a front frame 453 x 606.6 with a 313 x 434 opening, all {q['walls']} (${q['side']:.2f} each at qty 2, ${q['back']:.2f}, "
+              f"${q['front']:.2f}); head plate {q['head_mm']}, 1/2 in. 6061-T6, with the Ø125 lens bore and the mirror-block notch (${q['head']:.2f})"
+              + (f"; {q['kg']} kg" if q["kg"] else "") + "; screw holes not drawn (next item)",
+              tot, tot, round(tot * 1.1, 2),
+              f"{SCS}, {q['read']}: 'Arrives as soon as: Tue, Dec 15'; free US shipping over $39 (sendcutsend.com); high: +10 % for a re-quote", "quote")
+
+
+PAINT_ST = it("primer and enamel for the steel walls, sprayed at BYU", 25.0, 40.0, 70.0, "estimate", "estimate")
+PORTAL_HOLES = it("the portal's screw holes: about 180 through-holes for the edge and foot angles drawn into the DXFs before ordering, and about 30 taps "
                   "in the head plate (scan head, lens collar), tapped at BYU or by SendCutSend's tapping service", 100.0, 250.0, 500.0,
                   "estimate: more cut length and pierces on the SendCutSend quote above (not re-quoted with holes)", "estimate")
-PORTAL_HW = it("16 aluminum angle brackets for the plate edges (2 x 2 x 1/4 in., 150 mm), 20 foot angles (5 a wall), M6 and M8 screws, bench anchors", 150.0, 250.0, 420.0,
+PORTAL_HW = it("24 aluminum angles for the plate edges (2 x 2 x 1/4 in., 150 mm; 3 an edge), 20 foot angles (5 a wall), M6 and M8 screws, bench anchors", 180.0, 300.0, 500.0,
                "estimate (McMaster-class hardware)", "estimate")
 
 
@@ -419,15 +441,9 @@ def options():
              laser_enclosure="welded 304; Class 1 with the door switched"),
         "estimate", "https://www.xometry.com/", "",
         "Probably the stiffest head mount with a T3-size chamber, but the price and lead are unquoted estimates.")
-    # ---- CH-16: Wiegmann 16x12x8 with 4 clamps under a bolted plate portal (no gantry)
-    fr = next((g for g in ("portal_ft1_front5", "portal_ft1_front", "portal_ft1_brk") if frame(g, "middle", True)), "portal_ft1_brk")
-    nfeet = 5 if fr.endswith("5") else 3
+    # ---- CH-16 and CH-18: Wiegmann 16x12x8 with 4 clamps under a bolted plate portal (no gantry): 3/8 in. 6061 or
+    # 1/4 in. mild steel walls under a 1/2 in. 6061 head plate, five foot angles a wall
     CASES = ("soft", "middle", "stiff", "plate_edge", "rigid")
-    pf = {c: frame(fr, c, True) for c in CASES}
-    ph = {c: frame(fr, c, False) for c in CASES}
-    p3 = {c: frame("portal_ft1_front", c, True) for c in ("soft", "middle", "stiff")}
-    pfh = {c: frame("portal_ft1_front_held", c, True) for c in ("soft", "middle", "stiff")}
-    po = {c: frame("portal_ft1_brk", c, True) for c in ("middle", "stiff", "plate_edge")}
 
     def slash(d, keys):
         ks = [k for k in keys if d.get(k)]
@@ -435,38 +451,84 @@ def options():
 
     RAILS16 = it("FT-1's 80/20 base rails under the box and the piston-stage bracket (part of parts.csv E4), shortened to 450 mm to stand between the portal's side walls",
                  100.0, 150.0, 250.0, "estimate from parts.csv E4's 80/20 list prices (30-3030 $0.0181/mm, 30-4302 $5.25)", "estimate")
-    items16 = [items4[0]] + COMMON_LID + [PORTAL, PORTAL_HOLES, PORTAL_HW, RAILS16]
-    add("CH-16", "Stock box + bolted plate portal: Hubbell-Wiegmann SSN4161208 16x12x8 in. 304 box (continuous hinge, 4 clamps) on its back with FT-1's window and split tube; "
-        "the head on a portal of five laser-cut 1/2 in. 6061 plates (two side walls, a back wall, a front frame with an opening for the lid and hands, the head plate) "
-        f"bolted to each other and, through {nfeet} foot angles a wall, to the bench, in place of the 80/20 gantry",
-        "AutomationDirect (Hubbell-Wiegmann); SendCutSend (portal plates, laser-cut); Edmund Optics; McMaster (angles, screws); Digi-Key",
-        "SSN4161208; portal plates PP-1..5 (cad/portal_plates.py, cad/out/portal_*.dxf); Edmund 29-606; MK-02; MK-10; D4NS-2CF",
-        items16, (70, 160, 270), (4, 9, 21),
-        "box '11 Available' at AutomationDirect; plates 'Arrives as soon as: Tue, Dec 15' at SendCutSend (3 days, read 2026-12-12 08:4xZ); "
-        "the Edmund window's stock is the risk, as CH-01",
-        14.5, "box holes as CH-01 and 2 floor studs cut (6.5 h); draw the screw holes into the DXFs and order (1 h); portal: 16 edge angles, "
-              f"{4 * nfeet} foot angles, bench anchors, square and shim the head plate (4.5 h); move the bench items behind the box and drill the back wall "
-              "for exhaust line 2 (1.5 h); tube and switch (1 h) (estimate)",
-        {**m1, "interior_mm": "about 400 x 300 x 200 (as CH-04)", **w16, "beds_fit": BED_W16,
-         "fit": FIT_W16 + ". Portal (out/fit_checks.md): no clash with FT-1's rigid parts once FT-1's base rails are kept, shortened between the walls; 11 bench items behind "
-                          "the box (the trace O2 analyzer and its valve, the OX-6 stand, the G-06 transmitter) move beside it; 6 cables pass through the walls' openings; "
-                          "exhaust line 2 needs a hole in the back wall; the beam cone clears every plate (the head plate by 49.6 mm); the lid opens to 24 degrees (25 with FT-1's gantry); "
-                          "the foot and edge angles are not in the fit check",
-         "frame_first_mode_hz": pf.get("middle"), "frame_first_mode_head_only_hz": ph.get("middle"),
-         "frame_first_mode_range_hz": f"full head: {slash(pf, CASES[:4])} at every plate edge and at {nfeet} foot angles a wall"
-                                      + (f"; {pf['rigid']} rigid" if pf.get("rigid") else "")
-                                      + (f". With 3 foot angles a wall: {slash(p3, CASES[:3])}" if nfeet != 3 and p3.get("middle") else "")
-                                      + (f". Feet held along their length: {pfh.get('soft')}-{pfh.get('stiff')} (soft-stiff)" if pfh.get("soft") else "")
-                                      + f". Without the front frame (3 foot angles a wall): {slash(po, ('middle', 'stiff', 'plate_edge'))}",
-         "frame_basis": f"out/frame_fea.json {fr}, portal_ft1_front and portal_ft1_front_held (CalculiX, the repo's ft_joints springs; FT-1's real positions, 608 mm walls from the bench "
-                        "taken as rigid). Expected = the middle case, as for every bolted mount in this table. Each plate edge is a row of M6-M8 screws, which the model lumps into "
-                        "one spring set, so the middle case is probably low for these edges; measured bolt-in-channel stiffness (20-32 kN/mm per M10, Macillo 2013 "
-                        "via Edison) is between middle and stiff for a single bolt",
-         "frame_ok": bool((pf.get("middle") or 0) >= 60), "lid_opening": "as FT-1 (the lid's swing is limited by the head and camera, about 24-26 degrees); see out/fit_checks.md"},
-        "simulation", "https://www.automationdirect.com/pn/SSN4161208", "2026-12-12T07:06Z",
-        "The plates act as shear walls; the open front lets the head plate swing sideways about the back wall (the open portal's first mode), which the front frame closes. "
-        + (f"Five foot angles a wall instead of three raise the middle case from {p3.get('middle')} to {pf.get('middle')} Hz for about $50 of angles. " if nfeet == 5 and p3.get("middle") else "")
-        + "Plates priced live at SendCutSend without holes; holes and taps are an estimate.")
+    p13 = {c: frame("portal_ft1_front5", c, True) for c in ("soft", "middle", "stiff")}
+    p3 = {c: frame("portal_ft1_front", c, True) for c in ("soft", "middle", "stiff")}
+    pfh = {c: frame("portal_ft1_front_held", c, True) for c in ("soft", "middle", "stiff")}
+    po = {c: frame("portal_ft1_brk", c, True) for c in ("middle", "stiff", "plate_edge")}
+    pst5 = {c: frame("portal_ft1_front5_st5", c, True) for c in ("soft", "middle", "stiff")}
+
+    def portal_row(oid, v):
+        q = PORTAL_QUOTES[v]
+        steel = v.startswith("st")
+        fl = f"portal_ft1_front5_{v}"                 # one spring set a plate edge, at its centroid (feet: both legs sprung)
+        # the expected model: every angle its own member with one spring set, 3 angles an edge (the design), else 2
+        fr, ne = next(((f"portal_ft1_front5_{v}_e{n}j", n) for n in (3, 2) if frame(f"portal_ft1_front5_{v}_e{n}j", "middle", True)), (fl, 0))
+        angles = ne > 0
+        pf = {c: frame(fr, c, True) for c in CASES}
+        ph = {c: frame(fr, c, False) for c in CASES}
+        pl = {c: frame(fl, c, True) for c in CASES[:4]}
+        p2 = {c: frame(f"portal_ft1_front5_{v}_e{ne}", c, True) for c in CASES[:3]}           # both legs sprung, same angles
+        no = 2 if ne == 3 else 3
+        pj_o = {c: frame(f"portal_ft1_front5_{v}_e{no}j", c, True) for c in CASES[:3]}      # the other angle count
+        p2_o = {c: frame(f"portal_ft1_front5_{v}_e{no}", c, True) for c in CASES[:3]}
+        items = [items4[0]] + COMMON_LID + [portal_item(v), PORTAL_HOLES, PORTAL_HW, RAILS16] + ([PAINT_ST] if steel else [])
+        walls = "1/4 in. mild steel" if steel else "3/8 in. 6061"
+        others = (f"One spring set a plate edge instead (lumped): {slash(pl, CASES[:4])} with these walls; with 1/2 in. 6061 walls: {slash(p13, CASES[:3])} (the plates ${2 * PORTAL_QUOTES['al13']['side'] + PORTAL_QUOTES['al13']['back'] + PORTAL_QUOTES['al13']['front'] + PORTAL_QUOTES['al13']['head']:,.0f}); "
+                  f"with 1/2 in. walls and 3 foot angles a wall: {slash(p3, CASES[:3])}. "
+                  + (f"With 3/16 in. steel walls: {slash(pst5, CASES[:3])}. " if steel and pst5.get("middle") else "")
+                  + (f"Feet held along their length (1/2 in. walls): {pfh.get('soft')}-{pfh.get('stiff')} (soft-stiff). " if pfh.get("soft") else "")
+                  + f"Without the front frame (1/2 in. walls, 3 foot angles a wall): {slash(po, ('middle', 'stiff', 'plate_edge'))}")
+        add(oid, f"Stock box + bolted plate portal ({walls} walls): Hubbell-Wiegmann SSN4161208 16x12x8 in. 304 box (continuous hinge, 4 clamps) on its back with "
+                 f"FT-1's window and split tube; the head on a portal of laser-cut plates ({walls} side walls, back wall and front frame with an opening for the lid "
+                 "and hands; a 1/2 in. 6061 head plate) joined by 3 angles an edge and bolted to the bench through 5 foot angles a wall, in place of the 80/20 gantry"
+                 + ("; the steel walls primed and painted" if steel else ""),
+            "AutomationDirect (Hubbell-Wiegmann); SendCutSend (portal plates, laser-cut); Edmund Optics; McMaster (angles, screws); Digi-Key",
+            f"SSN4161208; portal plates PP-1..5 ({q['walls']} walls; cad/portal_plates.py, cad/out/portal_*.dxf); Edmund 29-606; MK-02; MK-10; D4NS-2CF",
+            items, (70, 160, 270), (4, 9, 21),
+            f"box '11 Available' at AutomationDirect; plates 'Arrives as soon as: Tue, Dec 15' at SendCutSend (3 days, read {q['read']}); "
+            "the Edmund window's stock is the risk, as CH-01",
+            15.5 if steel else 15.0,
+            "box holes as CH-01 and 2 floor studs cut (6.5 h); draw the screw holes into the DXFs and order (1 h); portal: 24 edge angles, "
+            "20 foot angles, bench anchors, square and shim the head plate (5 h); "
+            + ("prime and paint the steel walls (0.5 h); " if steel else "")
+            + "move the bench items behind the box and drill the back wall for exhaust line 2 (1.5 h); tube and switch (1 h) (estimate)",
+            {**m1, "interior_mm": "about 400 x 300 x 200 (as CH-04)", **w16, "beds_fit": BED_W16,
+             "fit": FIT_W16 + ". Portal (out/fit_checks.md, drawn with 1/2 in. walls; thinner walls keep the inner faces, so they take up less of the same room): "
+                              "no clash with FT-1's rigid parts once FT-1's base rails are kept, shortened between the walls; 11 bench items behind "
+                              "the box (the trace O2 analyzer and its valve, the OX-6 stand, the G-06 transmitter) move beside it; 6 cables pass through the walls' openings; "
+                              "exhaust line 2 needs a hole in the back wall; the beam cone clears every plate (the head plate by 49.6 mm); the lid opens to 24 degrees "
+                              "(25 with FT-1's gantry); the foot and edge angles are not in the fit check",
+             "frame_first_mode_hz": pf.get("middle"), "frame_first_mode_head_only_hz": ph.get("middle"),
+             "frame_first_mode_range_hz": ((f"full head, every angle its own member with one spring set ({8 * ne} edge angles, {ne} an edge, and 20 foot angles): "
+                                           f"{slash(pf, CASES[:3])}"
+                                           + (f". With both legs of every angle sprung (two joints in series): {slash(p2, CASES[:3])}" if p2.get("middle") else "")
+                                           + (f". With {no} angles an edge: {slash(pj_o, CASES[:3])} (one spring set an angle)" if pj_o.get("middle") else "")
+                                           + (f"; {slash(p2_o, CASES[:3])} (both legs sprung)" if p2_o.get("middle") else "")
+                                           + ". ") if angles else
+                                          (f"full head: {slash(pf, CASES[:4])} at every plate edge and at 5 foot angles a wall"
+                                           + (f"; {pf['rigid']} rigid" if pf.get("rigid") else "") + ". ")) + others,
+             "frame_basis": (f"out/frame_fea.json {fr} (CalculiX, the repo's ft_joints springs; FT-1's real positions, 608 mm walls from the bench taken as rigid). "
+                             + ("The plates stand 1 mm apart and meet only through their angles, each its own member with one spring set where it meets the plate it "
+                                "is not on, as the repo's gantry model gives each bracket one joint. " if angles else
+                                "Each plate edge is one spring set at its centroid. ")
+                             + "Expected = the middle case, as for every bolted mount in this table. The joint springs don't depend on the plates' thickness, so the "
+                               "thinner walls' joints are taken as stiff as the 1/2 in. walls'; a thinner plate's real joint is somewhat softer"
+                             + ("; the steel walls' angle runs use 14 mm elements, because ccx rejected the 12 and 13 mm meshes of the 6.35 mm walls" if steel and angles else "")),
+             "frame_ok": bool((pf.get("middle") or 0) >= 60), "lid_opening": "as FT-1 (the lid's swing is limited by the head and camera, about 24-26 degrees); see out/fit_checks.md",
+             "portal_walls": q["walls"], "portal_mass_kg": q["kg"]},
+            "simulation", "https://www.automationdirect.com/pn/SSN4161208", "2026-12-12T07:06Z",
+            "The plates act as shear walls; the open front lets the head plate swing sideways about the back wall (the open portal's first mode), which the front frame closes. "
+            + (f"With every angle its own joint it gives {pf.get('middle')} Hz at middle joints; if both legs of each angle count as joints in series, "
+               f"{p2.get('middle')} Hz. " if angles and p2.get("middle") else "")
+            + (f"Three angles an edge instead of two raise these from {pj_o.get('middle')} and {p2_o.get('middle')} Hz, for about $50 of angles. "
+               if ne == 3 and pj_o.get("middle") and p2_o.get("middle") else "")
+            + (f"Five foot angles a wall instead of three raise the middle case (1/2 in. walls) from {p3.get('middle')} to {p13.get('middle')} Hz. " if p3.get("middle") else "")
+            + ("Steel walls are the cheapest plates. At twice the mass of 3/8 in. aluminum they give the same mode in the angle model, where their stiffness "
+               "makes up for it, and a lower one in the one-joint-an-edge model; they rust unless painted. " if steel else
+               "Thinner (3/8 in.) walls price about $560 below 1/2 in. ones and, being lighter, give a slightly higher mode (one-joint-an-edge model). ")
+            + "Plates priced live at SendCutSend without holes; holes and taps are an estimate.")
+
+    portal_row("CH-16", "al10")
 
     # ---- CH-17: stock 20x16x10 box standing upright (door at the front), head on a closed riser on a stiffened top
     uf = {c: frame("nema_upright10", c, True) for c in ("soft", "middle", "stiff")}
@@ -493,6 +555,8 @@ def options():
              laser_enclosure="304 1.9 mm; Class 1 with the door switched; riser panels bolted"),
         "simulation", "https://www.automationdirect.com/pn/SSN4201610", "2026-12-12T07:06Z",
         "The cheapest stock box that takes the T3 deck standing up. Its head mount is marginal: 53-67 Hz at middle joints, depending on how the box's thin walls are modeled. Those walls' own panel modes, near 72 Hz, set a ceiling unless the box is stiffened.")
+
+    portal_row("CH-18", "st6")
 
     return O
 

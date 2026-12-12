@@ -110,8 +110,9 @@ OPTIONS = {
                "interlocks": {"devices": [sw("door")]}, "gas": {"chamber_volume_l": 36.0}}),
     "CH-14": ("bent 304 tub, flat 6061 lid on clamps + split tube switched", lid_box("stainless", 1.9, 23.0)),
     "CH-15": ("welded 304 box, front door switched, riser bolted", door_box("stainless", 1.9, 23.0)),
-    "CH-16": ("Wiegmann 16x12x8 under a bolted portal of five plates: lid + split tube switched", lid_box("stainless", 1.9, 24.0)),
+    "CH-16": ("Wiegmann 16x12x8 under a bolted portal with 3/8 in. aluminum walls: lid + split tube switched", lid_box("stainless", 1.9, 24.0)),
     "CH-17": ("stock 20x16x10 box standing upright: front door switched, riser bolted", door_box("stainless", 1.9, 48.0)),
+    "CH-18": ("Wiegmann 16x12x8 under a bolted portal with steel walls: lid + split tube switched", lid_box("stainless", 1.9, 24.0)),
 }
 
 

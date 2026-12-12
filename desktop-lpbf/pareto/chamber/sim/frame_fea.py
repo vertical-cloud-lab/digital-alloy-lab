@@ -188,8 +188,11 @@ def geo_panel_box(panels=True):
                 note=f"30 mm T-slot box {X:.0f} x {Y:.0f} mm, front door; panels {'6.35 mm 5052 bonded on back, sides, floor, top' if panels else 'none'}; head on two 30 x 60 bridge beams over four post stubs")
 
 
+MILD_STEEL = dict(E=200e3, nu=0.29, rho=7850.0, sy=250.0, su=400.0, label="mild steel (A36 / 1008-1018)")
+
+
 def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=False, feet_joints=False, xn=None, notch=None, label="", brackets=False,
-                     front=None, nbrk=3):
+                     front=None, nbrk=3, tw=None, wmat=None, edges=0, one_leg=False):
     """A bolted portal of laser-cut 12.7 mm 6061 plates standing on the bench around a stock box on its back (FT-1's
     layout): two side walls (inner faces at x = -xn and x = +xw) and a back wall (inner face at y = yb), all from the
     bench (z = zb) up to the head plate, which spans them with its top face at Z_HB. The front (-y) stays open for the
@@ -198,27 +201,39 @@ def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=Fals
     (foot angles), as the repo's gantry feet do; otherwise the walls' feet are held. notch: (x0, x1, y0, y1) cut from
     the head plate (FT-1's input-mirror block hangs 6 mm below the head's bottom face). front: (x0, x1, z0, z1), a front
     frame plate between the side walls with that opening cut from it, which closes the walls into a ring so that the
-    head plate's front edge can't swing sideways about the back wall (the open portal's first mode)."""
+    head plate's front edge can't swing sideways about the back wall (the open portal's first mode). tw and wmat: the
+    walls' (sides, back, front frame) thickness and material, when they differ from the head plate's 12.7 mm 6061.
+    edges: angles per plate edge, each its own member. The walls then stand 1 mm apart from each other and from the
+    head plate, so every edge carries load only through its angles (40 x 40 x 60 mm blocks in the inside corner, like
+    the foot brackets), and a wall's rocking against its neighbor is resisted by the angles' couple, not by one joint's
+    rotational spring at the edge's centroid. one_leg: each angle (foot and edge) gets one spring set, at the plate it
+    is not on; its leg on its home plate is held stiff (class "angle-home"). That is the convention of the repo's gantry
+    model, where a bracket's connection is one joint; without it, both legs are joints and act in series."""
     al = S.MAT["al6061"]
+    wm = wmat or al
     xn = xw if xn is None else xn
     zt0 = Z_HB - t
+    head_t = t
+    t = tw or t                                     # from here on, t is the walls' thickness
+    gap = 1.0 if edges else 0.0
+    ztw = zt0 - gap * (2.0 if brackets else 1.0)    # the walls' top before the brackets' 1 mm lift
     sides = []
     for sx in (-1, 1):
         x0 = xw if sx > 0 else -xn - t
-        w = box(x0, x0 + t, yf, yb, zb, zt0)
+        w = box(x0, x0 + t, yf, yb, zb, ztw)
         if slots:                                   # a 200 x 220 mm opening in each side wall, at the box's height, for its feedthroughs
             w = w.cut(box(x0 - 1, x0 + t + 1, -100.0, 100.0, -40.0, 180.0))
         sides.append((sx, w))
-    back = box(-xn, xw, yb - t, yb, zb, zt0)        # between the side walls: its end faces bear on their inner faces
-    hp = box(-xn - t, xw + t, yf, yb, zt0, Z_HB).cut(cq.Solid.makeCylinder(62.5, t + 2, cq.Vector(0, 0, zt0 - 1)))
+    back = box(-xn + gap, xw - gap, yb - t, yb, zb, ztw)   # between the side walls: its end faces bear on their inner faces
+    hp = box(-xn - t, xw + t, yf, yb, zt0, Z_HB).cut(cq.Solid.makeCylinder(62.5, head_t + 2, cq.Vector(0, 0, zt0 - 1)))
     if notch:
         hp = hp.cut(box(notch[0], notch[1], notch[2], notch[3], zt0 - 1, Z_HB + 1))
-    G = [dict(name=f"side wall {'+' if sx > 0 else '-'}x", kind="mount", bodies=[("side", w)], mats=[al], env=("box", tuple(_bb(w)))) for sx, w in sides]
-    G.append(dict(name="back wall", kind="mount", bodies=[("back", back)], mats=[al], env=("box", tuple(_bb(back)))))
+    G = [dict(name=f"side wall {'+' if sx > 0 else '-'}x", kind="mount", bodies=[("side", w)], mats=[wm], env=("box", tuple(_bb(w)))) for sx, w in sides]
+    G.append(dict(name="back wall", kind="mount", bodies=[("back", back)], mats=[wm], env=("box", tuple(_bb(back)))))
     G.append(dict(name="head plate", kind="mount", bodies=[("head plate", hp)], mats=[al], env=("box", tuple(_bb(hp)))))
     if front:                                       # after the head plate, so that head_group stays 3
-        fr = box(-xn, xw, yf, yf + t, zb, zt0).cut(box(front[0], front[1], yf - 1, yf + t + 1, front[2], front[3]))
-        G.append(dict(name="front frame", kind="mount", bodies=[("front", fr)], mats=[al], env=("box", tuple(_bb(fr)))))
+        fr = box(-xn + gap, xw - gap, yf, yf + t, zb, ztw).cut(box(front[0], front[1], yf - 1, yf + t + 1, front[2], front[3]))
+        G.append(dict(name="front frame", kind="mount", bodies=[("front", fr)], mats=[wm], env=("box", tuple(_bb(fr)))))
     feet_z = zb
     fb = (-xn - t - 40, xw + t + 40, yf - 40, yb + 40)
     if brackets:
@@ -254,11 +269,41 @@ def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=Fals
         bench = box(fb[0], fb[1], fb[2], fb[3], zb - 20.0, zb)
         G.append(dict(name="bench plate (held)", kind="post", bodies=[("bench", bench)], mats=[S.MAT["ss304"]], env=("box", tuple(_bb(bench)))))
         feet_z = zb - 20.0
-    return dict(G=G, held=[], posts=[], head=head_data(), feet_z=feet_z, feet_box=fb, head_group=3,
-                note=(label or "bolted portal of 12.7 mm 6061 plates") + f": side walls at x -{xn:.0f}/+{xw:.0f}, back wall at y {yb:.0f}, {zt0 - zb:.0f} mm tall, "
+    if edges:
+        # the angles at the four vertical corners (side wall to back wall or front frame) and under the head plate
+        # along each wall, each touching both plates it joins; positions clear the head plate's notch and bore
+        e = []
+        yi_b, yi_f = yb - t, yf + t                   # the back wall's and the front frame's inner faces
+        for zc in np.linspace(zb + 100.0, ztw - 100.0, edges):
+            for xs, (xa, xb) in (("-x", (-xn, -xn + 40.0)), ("+x", (xw - 40.0, xw))):
+                e.append((f"edge angle {xs}/back z{zc:.0f}", box(xa, xb, yi_b - 40.0, yi_b, zc - 30.0, zc + 30.0)))
+                if front:
+                    e.append((f"edge angle {xs}/front z{zc:.0f}", box(xa, xb, yi_f, yi_f + 40.0, zc - 30.0, zc + 30.0)))
+        for yc in np.linspace(yi_f + 35.0, yi_b - 35.0, edges):
+            e.append((f"head angle -x y{yc:.0f}", box(-xn, -xn + 40.0, yc - 30.0, yc + 30.0, zt0 - 40.0, zt0)))
+            e.append((f"head angle +x y{yc:.0f}", box(xw - 40.0, xw, yc - 30.0, yc + 30.0, zt0 - 40.0, zt0)))
+        for xc in np.linspace(-xn + 75.0, xw - 75.0, edges):
+            e.append((f"head angle back x{xc:.0f}", box(xc - 30.0, xc + 30.0, yi_b - 40.0, yi_b, zt0 - 40.0, zt0)))
+            if front:
+                e.append((f"head angle front x{xc:.0f}", box(xc - 30.0, xc + 30.0, yi_f, yi_f + 40.0, zt0 - 40.0, zt0)))
+        for n, b in e:
+            G.append(dict(name=n, kind="post", bodies=[(n, b)], mats=[al], env=("box", tuple(_bb(b)))))
+    home = {}
+    if one_leg:
+        HOME = (("foot bracket -x", "side wall -x"), ("foot bracket +x", "side wall +x"), ("foot bracket back", "back wall"),
+                ("foot bracket front", "front frame"), ("edge angle -x", "side wall -x"), ("edge angle +x", "side wall +x"),
+                ("head angle -x", "side wall -x"), ("head angle +x", "side wall +x"), ("head angle back", "back wall"),
+                ("head angle front", "front frame"))
+        home = {g["name"]: h for g in G for pre, h in HOME if g["name"].startswith(pre)}
+    return dict(G=G, held=[], posts=[], head=head_data(), feet_z=feet_z, feet_box=fb, head_group=3, home=home,
+                rigid_classes=("angle-home",) if one_leg else (),
+                note=(label or "bolted portal of 12.7 mm 6061 plates") + (f"; walls {t:.2f} mm {wm['label']}, head plate {head_t:.1f} mm 6061" if (tw or wmat) else "")
+                     + f": side walls at x -{xn:.0f}/+{xw:.0f}, back wall at y {yb:.0f}, {zt0 - zb:.0f} mm tall, "
                      "head plate on top; " + (f"front frame with a {front[1] - front[0]:.0f} x {front[3] - front[2]:.0f} opening" if front else "front open")
                      + ("; 200 x 220 openings in the side walls" if slots else "") + ("; head-plate notch" if notch else "")
-                     + (f"; feet: {nbrk} bolted brackets a wall on the bench (joints)" if brackets else "; feet bolted to the bench (one joint a wall)" if feet_joints else "; feet held"))
+                     + (f"; feet: {nbrk} bolted brackets a wall on the bench (joints)" if brackets else "; feet bolted to the bench (one joint a wall)" if feet_joints else "; feet held")
+                     + (f"; plates 1 mm apart, joined only by {edges} angles an edge (each a member)" if edges else "")
+                     + ("; one spring set an angle (its home leg held stiff)" if one_leg else "; both legs of every angle are joints" if edges else ""))
 
 
 # FT-1's frame (ft_model.build('FT-1')) has the lens axis at (0, -30) and the bench top at z -272.6; the box body spans
@@ -349,6 +394,29 @@ def run(geom, hmax=10.0, which=("soft", "middle", "stiff", "plate_edge", "rigid"
            "portal_ft1_held": lambda: geo_plate_portal(slots=True, feet_joints=False, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "portal_ft1_front": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "portal_ft1_front5": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           # cheaper walls under the same 12.7 mm 6061 head plate: 1/4 in. or 3/16 in. mild steel, or 3/8 in. 6061
+           "portal_ft1_front5_st6": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL,
+                                                             label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_st5": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=4.76, wmat=MILD_STEEL,
+                                                             label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_al10_e2": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=9.53, edges=2,
+                                                                 label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_al10_e3": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=9.53, edges=3,
+                                                                 label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_al10_e2j": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=9.53, edges=2, one_leg=True,
+                                                                  label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_st6_e2j": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL, edges=2,
+                                                                 one_leg=True, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_al10_e3j": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=9.53, edges=3, one_leg=True,
+                                                                  label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_st6_e2": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL, edges=2,
+                                                                label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_st6_e3j": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL, edges=3,
+                                                                 one_leg=True, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_st6_e3": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL, edges=3,
+                                                                label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_al10": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=9.53,
+                                                              label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "portal_ft1_front_held": lambda: geo_plate_portal(slots=True, feet_joints=False, front=FT1_FRONT_OPENING, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "nema_upright": geo_nema_upright, "nema_upright_bend": lambda: geo_nema_upright(e_scale=(1.9 / 3.8) ** 3),
            "nema_upright10": lambda: geo_nema_upright(D=254.0), "nema_upright10_bend": lambda: geo_nema_upright(D=254.0, e_scale=(1.9 / 3.8) ** 3)}[geom]()
@@ -359,6 +427,13 @@ def run(geom, hmax=10.0, which=("soft", "middle", "stiff", "plate_edge", "rigid"
     print(f"  head nodes {len(foot)}, feet nodes {len(feet[0])}")
     excl = np.union1d(foot, feet[0])
     joints = J.find_joints(m, geo, excl)
+    home = geo.get("home") or {}
+    for j in joints:                                   # an angle's leg on its home plate (geo_plate_portal one_leg)
+        na, nb = geo["G"][j["a"]]["name"], geo["G"][j["b"]]["name"]
+        if home.get(na) == nb or home.get(nb) == na:
+            j["cls"] = "angle-home"
+    if home:
+        print(f"  {sum(j['cls'] == 'angle-home' for j in joints)} angle legs held stiff, {sum(j['cls'] != 'angle-home' for j in joints)} joints sprung")
     R = json.loads(JSON.read_text()) if JSON.exists() else {}
     base_mass = S.HEAD["mass"]
     for fh in fullhead:

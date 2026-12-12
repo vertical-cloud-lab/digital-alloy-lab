@@ -53,5 +53,41 @@
  },
  "total_mass_kg": 36.5,
  "frame": "FT-1 (ft_model): lens axis at (0, -30), bench top at z -272.6",
- "source": "frame_fea.py FT1_PORTAL and FT1_FRONT_OPENING"
+ "source": "frame_fea.py FT1_PORTAL and FT1_FRONT_OPENING",
+ "thinner_walls": {
+  "9.53": {
+   "walls": "3/8 in. 6061-T6 walls",
+   "head_plate_size_mm": [
+    472.1,
+    452.7
+   ],
+   "head_plate_dxf": "portal_head_plate_walls_9.53mm.dxf",
+   "wall_mass_kg": {
+    "side_wall_left": 5.93,
+    "side_wall_right": 5.93,
+    "back_wall": 7.07,
+    "front_frame": 3.58
+   },
+   "head_plate_mass_kg": 6.45,
+   "total_mass_kg": 29.0,
+   "note": "the walls' DXFs are the 1/2 in. set's (same outlines)"
+  },
+  "6.35": {
+   "walls": "1/4 in. A36/1008 mild steel walls",
+   "head_plate_size_mm": [
+    465.7,
+    452.7
+   ],
+   "head_plate_dxf": "portal_head_plate_walls_6.35mm.dxf",
+   "wall_mass_kg": {
+    "side_wall_left": 11.5,
+    "side_wall_right": 11.5,
+    "back_wall": 13.7,
+    "front_frame": 6.93
+   },
+   "head_plate_mass_kg": 6.35,
+   "total_mass_kg": 50.0,
+   "note": "the walls' DXFs are the 1/2 in. set's (same outlines)"
+  }
+ }
 }

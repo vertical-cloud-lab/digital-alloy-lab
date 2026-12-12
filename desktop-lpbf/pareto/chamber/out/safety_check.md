@@ -21,5 +21,6 @@ Every option is first checked with a stalled beam landing on its own walls (LAS-
 | CH-13 | 80/20 panel box: front door switched, panels and fixed tube bolted | yes | its own walls |  |
 | CH-14 | bent 304 tub, flat 6061 lid on clamps + split tube switched | yes | SAF-BEAMCATCH (1/4 in. 6061) |  |
 | CH-15 | welded 304 box, front door switched, riser bolted | yes | SAF-BEAMCATCH (1/4 in. 6061) |  |
-| CH-16 | Wiegmann 16x12x8 under a bolted portal of five plates: lid + split tube switched | yes | SAF-BEAMCATCH (1/4 in. 6061) |  |
+| CH-16 | Wiegmann 16x12x8 under a bolted portal with 3/8 in. aluminum walls: lid + split tube switched | yes | SAF-BEAMCATCH (1/4 in. 6061) |  |
 | CH-17 | stock 20x16x10 box standing upright: front door switched, riser bolted | yes | SAF-BEAMCATCH (1/4 in. 6061) |  |
+| CH-18 | Wiegmann 16x12x8 under a bolted portal with steel walls: lid + split tube switched | yes | SAF-BEAMCATCH (1/4 in. 6061) |  |
