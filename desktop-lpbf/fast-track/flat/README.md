@@ -536,10 +536,13 @@ python desktop-lpbf/fast-track/flat/tables_flat.py
   used for Xometry, and for SendCutSend's checkout?**
 - **Nobody at a vendor has seen a drawing.** The design checks are OSH Cut's automated ones, run through its public API,
   plus SendCutSend's configurator warnings.
-- **Fix the hopper walls before ordering them.** `flat_b.py` found that, as folded, the end flanges of each wall b land
-  where wall a's end walls are, because `parts.py`'s flat patterns give both panels the hopper's inside length. Shorten
-  wall b's panel by 2t (1.6 mm) and move its rivet holes with it, or open wall a's end walls by as much. Making the
-  walls b OSH-ready as well would mean longer flanges and moved rivet holes, so both are left as one design decision.
+- **The hopper walls b still fail OSH Cut's flange check.** #349 shortened wall b's panel by 2t, so its end flanges
+  now nest inside wall a's end walls, and #413 (2026-12-12) re-made the four hopper walls' bent STEPs: `fold_wall()`
+  had folded each wall from the hopper's full width rather than its own panel, so the STEPs didn't match the DXFs. It
+  also re-cut MK-08 to a 1.5 mm slit with its lips 1.0 mm up, with lip flats that fold to it (`parts.py` `lip_fold()`;
+  [`../cad/README.md`](../cad/README.md#the-ø40-hoppers-slit-and-shutter-413-2026-12-12)). Making the walls b
+  OSH-ready would mean longer flanges and moved rivet holes; they go to SendCutSend in 0.030 in. 304 as they are
+  (item 6 above).
 - **The laminated parts need a trial piece:** the bonded cup frames (MK-16, MK-30), the nozzle and collector stacks
   (MK-11a/b), and the cord clamps. Their gaps come from sheet thicknesses, with the vendors' ±0.25 mm tolerance.
 - **No CFD covers the flat Ø40 gas parts** (MK-11a/b). The slot is 4.06 ±0.25 mm tall where the machined one was 4.00

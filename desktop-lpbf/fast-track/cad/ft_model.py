@@ -902,12 +902,14 @@ def _cube_kf_x(xc):
     return xc + P["cube_frame"] / 2 + (P["cube_plate_t"] - P["cube_boss"]) + EFP.KF_STUB   # #363: on #350's port stubs
 
 
-def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None, doser=False):
+def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None, doser=False,
+          shutter=False):
     """Parts for a state. pz: substrate top (0 = start of a build); hx: hopper centre x (None = parked at the right:
     T3['park'][1] for the T3 plate, P['hx_default'] for the Ø40). piston: 'zaber' (X-VSR20A) or 'thorlabs' (MTS50/M-Z8
     on end). monitoring: draw the MON parts. bed (FT-1 only): 't3' (default), 'd40' or 'd25' (bed_of). doser (FT-1
     with the T3 plate only): FT-1's planned upgrade, #354's doser line on its bridge in place of MK-28's hopper
-    (ft_doser.py; #363)."""
+    (ft_doser.py; #363). shutter (the Ø40 hopper, FT-1 and FT-1V): its backup outlet shutter, parts.csv M3s, closed
+    (True) or lifted as while the vibrator runs ('open') (ft_shutter.py; #413)."""
     assert state in STATES, state
     assert piston in ("zaber", "thorlabs"), piston
     bed = bed_of(state, bed)
@@ -1847,6 +1849,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     if doser and state == "FT-1" and bed == "t3":   # #363: FT-1's planned upgrade, the doser line (#354)
         import ft_doser as FD                          # noqa: PLC0415
         parts = FD.apply(parts, hx=hx, zbed=zbed, deck_top=L["deck_top"], yc3=T3["c"][1])
+    if shutter and has_stages:                      # #413: the Ø40 hopper's backup outlet shutter (parts.csv M3s)
+        import ft_shutter as FS                        # noqa: PLC0415
+        parts = FS.apply(parts, hx=hx, zbed=zbed, bed=bed, open_=shutter == "open")
     if lid_open and has_box:
         parts = open_door(parts, state)
     return parts
