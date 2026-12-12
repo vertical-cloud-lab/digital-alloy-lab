@@ -157,10 +157,27 @@ def label_of(k) -> str:
     fam, q, method, variant = k
     base = {"saas": "", "point": "median point estimate (d)", "map": "MAP GP",
             "per_sample": "(b) one draw per MC sample", "moment": "(c) moment-matched"}
-    v = variant.split("_tau")[0].split("_mc")[0]
-    extra = " (tau_max 1e-4)" if "_tau1e-4" in variant else " (512 MC samples)" if "_mc512" in variant else ""
+    v, extra = variant, ""
+    for tag, text in (("_tau1e-4", ", tau_max 1e-4"), ("_mc512", ", 512 MC samples")):
+        if tag in v:
+            v, extra = v.replace(tag, ""), extra + text
+    fixed = "_logmax" in v
+    v = v.replace("_logmax", "")
     name = base.get(v, v) or ("sequential" if q == 1 else "MC pending points" if method == "pending" else "fantasy models")
-    return name + extra
+    if fam == "eifn" and method == "pending" and q > 1 and v == "saas" and not fixed:
+        name += " (first runs: max over q in output units" + extra + ")"
+    elif extra:
+        name += " (" + extra[2:] + ")"
+    return name
+
+
+def pend(runs: dict, fam: str, q: int) -> tuple:
+    """The MC-pending key for a family and q. EIFN's q > 1 runs were rerun after PR 381's
+    d453c051 (qLogEI's max over q smoothed in log space; tag ``_logmax``); the first runs
+    smoothed it in output units. q = 1 and pKGFN are unaffected."""
+    if fam == "eifn" and q > 1 and runs.get((fam, q, "pending", "saas_logmax")):
+        return (fam, q, "pending", "saas_logmax")
+    return (fam, q, "pending", "saas")
 
 
 def comparison_table(runs, fam, keys, ref, seeds, lines, mid_cost=None, title="", labels=None):
@@ -242,7 +259,7 @@ def step3(runs: dict, lines: list[str]) -> None:
                  "rebuilt after the run every 280 of cost by `pkgfn_rec.py`: the run's own record took the best of the "
                  "1024 points, and the best of those has regret 0.0601. So pKGFN curves are steps at 560, 840, ..., "
                  "2240.\n")
-    main_keys = {fam: [(fam, 1, "pending", "saas")] + [(fam, q, m, "saas") for q in (2, 4, 8) for m in ("pending", "fantasy")]
+    main_keys = {fam: [(fam, 1, "pending", "saas")] + [k for q in (2, 4, 8) for k in (pend(runs, fam, q), (fam, q, "fantasy", "saas"))]
                  for fam in ("eifn", "pkgfn")}
     for fam in ("eifn", "pkgfn"):
         keys = main_keys[fam]
@@ -250,17 +267,31 @@ def step3(runs: dict, lines: list[str]) -> None:
         if not seeds:
             lines.append(f"**{NAMES[fam]}**: no seed has every run yet.\n")
             continue
-        for q in (2, 4, 8):
-            pass
         comparison_table(runs, fam, keys, None, seeds, lines,
                          title=f"**{NAMES[fam]}**, {len(seeds)} seeds (seeds {seeds[0]}-{seeds[-1]}, every run finished):")
-        lines.append(f"Paired, MC pending points minus fantasy models (log10 regret; negative: pending is better), {NAMES[fam]}:\n")
-        c1, c2 = MID_COSTS[fam]
-        lines.append(f"| q | at cost {c1:.0f} | at cost {c2:.0f} | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |")
-        lines.append("|---|---|---|---|---|---|")
-        idx = RNG.integers(0, len(seeds), size=(B, len(seeds)))
+        paired_pending_fantasy(runs, fam, seeds, lines, {q: pend(runs, fam, q) for q in (2, 4, 8)},
+                               f"Paired, MC pending points minus fantasy models (log10 regret; negative: pending is better), {NAMES[fam]}:\n")
+        old = {q: (fam, q, "pending", "saas") for q in (2, 4, 8)}
+        if fam == "eifn" and any(pend(runs, fam, q) != old[q] for q in (2, 4, 8)):
+            s_old = seeds_common(runs, keys + list(old.values()))
+            paired_pending_fantasy(runs, fam, s_old, lines, old,
+                                   f"The first runs (max over q smoothed in output units), {len(s_old)} seeds: MC pending points minus fantasy models:\n")
+
+    # Figure: regret vs cost and wall-clock, pending vs fantasy per q
+    _step3_figures(runs, main_keys)
+    _effect_of_q(runs, lines)
+    _controls(runs, lines)
+
+
+def paired_pending_fantasy(runs, fam, seeds, lines, pkeys, title):
+    c1, c2 = MID_COSTS[fam]
+    lines.append(title)
+    lines.append(f"| q | at cost {c1:.0f} | at cost {c2:.0f} | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |")
+    lines.append("|---|---|---|---|---|---|")
+    idx = RNG.integers(0, len(seeds), size=(B, len(seeds)))
+    if True:
         for q in (2, 4, 8):
-            a = [runs[(fam, q, "pending", "saas")][s] for s in seeds]
+            a = [runs[pkeys[q]][s] for s in seeds]
             f = [runs[(fam, q, "fantasy", "saas")][s] for s in seeds]
             cells = []
             for c in (c1, c2, 2240.0):
@@ -272,13 +303,18 @@ def step3(runs: dict, lines: list[str]) -> None:
             lines.append(f"| {q} | {cells[0]} | {cells[1]} | {cells[2]} | {int((d < -1e-12).sum())} of {len(seeds)} ({int((np.abs(d) <= 1e-12).sum())}) | {np.exp(np.log(wr).mean()):.2f} |")
         lines.append("")
 
-    # Figure: regret vs cost and wall-clock, pending vs fantasy per q
+
+def _step3_figures(runs, main_keys):
+    import matplotlib.pyplot as plt
+
     styles = {}
     for fam in ("eifn", "pkgfn"):
         styles[(fam, 1, "pending", "saas")] = (GRAY, "-", 1.2, False)
         for q in (2, 4, 8, 12, 24):
-            styles[(fam, q, "pending", "saas")] = (BLUE, "-", 2, True)
+            styles[pend(runs, fam, q)] = (BLUE, "-", 2, True)
             styles[(fam, q, "fantasy", "saas")] = (ORANGE, "--", 2, True)
+            if pend(runs, fam, q) != (fam, q, "pending", "saas"):
+                styles[(fam, q, "pending", "saas")] = (AQUA, ":", 1.6, False)
     for axis, fname, xlabel in (("cost", "orc_step3_regret_cost.png", "cumulative cost"),
                                 ("wall", "orc_step3_regret_wall.png", "compute time after the initial fit (s, one core per run)")):
         fams = [f for f in ("eifn", "pkgfn") if seeds_common(runs, main_keys[f])]
@@ -291,8 +327,11 @@ def step3(runs: dict, lines: list[str]) -> None:
             for j, q in enumerate((2, 4, 8)):
                 ax = axes[i, j]
                 style(ax)
-                draw_curves(ax, runs, fam, [(fam, 1, "pending", "saas"), (fam, q, "pending", "saas"), (fam, q, "fantasy", "saas")],
-                            styles, seeds, axis, grid)
+                ks = [(fam, 1, "pending", "saas"), pend(runs, fam, q), (fam, q, "fantasy", "saas")]
+                if pend(runs, fam, q) != (fam, q, "pending", "saas") and axis == "cost":
+                    ks.append((fam, q, "pending", "saas"))
+                s_k = [s for s in seeds if all(s in runs.get(k, {}) for k in ks)]
+                draw_curves(ax, runs, fam, ks, styles, s_k, axis, grid)
                 if axis == "wall":
                     ax.set_xscale("log")
                 ax.set_title(f"{NAMES[fam]}, q = {q} ({len(seeds)} seeds)", fontsize=9, color=TEXT, loc="left")
@@ -305,13 +344,18 @@ def step3(runs: dict, lines: list[str]) -> None:
         fig.savefig(FIG / fname, dpi=150)
         plt.close(fig)
 
-    # Effect of q, including the large batches (q = 12, 24: seeds 0-23)
+
+
+def _effect_of_q(runs, lines):
+    """Effect of q, including the large batches (q = 12, 24: seeds 0-23)."""
+    import matplotlib.pyplot as plt
+
     lines.append("### Effect of q (same total cost)\n")
     qs_all = (1, 2, 4, 8, 12, 24)
     ramp = {1: "#84b9f3", 2: "#519ced", 4: "#257de0", 8: "#1b64be", 12: "#0f4a96", 24: "#0e3d7e"}
     fig, axes = plt.subplots(2, 2, figsize=(10, 6.4), sharey="row")
     for i, fam in enumerate(("eifn", "pkgfn")):
-        keys = [(fam, 1, "pending", "saas")] + [(fam, q, m, "saas") for q in qs_all[1:] for m in ("pending", "fantasy")]
+        keys = [(fam, 1, "pending", "saas")] + [k for q in qs_all[1:] for k in (pend(runs, fam, q), (fam, q, "fantasy", "saas"))]
         keys = [k for k in keys if runs.get(k)]
         seeds = seeds_common(runs, keys)
         if not seeds:
@@ -319,13 +363,13 @@ def step3(runs: dict, lines: list[str]) -> None:
         comparison_table(runs, fam, keys, (fam, 1, "pending", "saas"), seeds, lines,
                          title=f"**{NAMES[fam]}**, every q, {len(seeds)} seeds; reference: q = 1")
         st = {k: (ramp[k[1]], "-" if k[2] == "pending" else "--", 1.8, False) for k in keys}
-        pend = [k for k in keys if k[2] == "pending"]
+        pkeys = [k for k in keys if k[2] == "pending"]
         for j, axis in enumerate(("cost", "wall")):
             ax = axes[i, j]
             style(ax)
-            grid = COST_GRID if axis == "cost" else wall_grid(runs, pend, seeds)
+            grid = COST_GRID if axis == "cost" else wall_grid(runs, pkeys, seeds)
             idx = RNG.integers(0, len(seeds), size=(B, len(seeds)))
-            for k in pend:
+            for k in pkeys:
                 M = np.array([curve(runs[k][s], fam, grid, axis) for s in seeds])
                 m, lo, hi = boot_mean(M, idx)
                 ax.plot(grid, m, color=ramp[k[1]], lw=2, label=f"q = {k[1]}")
@@ -340,23 +384,35 @@ def step3(runs: dict, lines: list[str]) -> None:
     fig.savefig(FIG / "orc_step3_by_q.png", dpi=150)
     plt.close(fig)
 
-    # Controls for MC pending points (EIFN)
-    ctrl = [(q, v) for q in (2, 4, 8) for v in ("saas", "saas_tau1e-4", "saas_mc512")]
+
+
+def _controls(runs, lines):
+    """The first runs' controls for MC pending points (EIFN), with the corrected runs."""
+    import matplotlib.pyplot as plt
+
+    ctrl = [(q, v) for q in (2, 4, 8) for v in ("saas", "saas_tau1e-4", "saas_mc512", "saas_logmax")]
     keys_all = [("eifn", q, "pending", v) for q, v in ctrl] + [("eifn", q, "fantasy", "saas") for q in (2, 4, 8)]
     keys_all = [k for k in keys_all if runs.get(k)]
     seeds = seeds_common(runs, keys_all)
     if seeds and any("_tau" in k[3] or "_mc" in k[3] for k in keys_all):
-        lines.append("### Why fantasy models edge ahead late: controls for MC pending points (EIFN)\n")
+        lines.append("### Why fantasy models pulled ahead in the first runs: controls for MC pending points (EIFN)\n")
+        lines.append("The first runs smoothed qLogEI's max over the q points in output units (temperature tau_max = 0.01), "
+                     "which adds up to tau_max log q to the improvement and rewards a candidate close to a pending point. "
+                     "Two controls were run on that version: a 100x lower temperature, and 8x more MC samples. The "
+                     "corrected version (max in log space, as BoTorch's qLogEI) is the row without a note.\n")
         for q in (2, 4, 8):
             keys = [k for k in keys_all if k[1] == q]
             comparison_table(runs, "eifn", keys, ("eifn", q, "fantasy", "saas"), seeds, lines, mid_cost=1260.0,
                              title=f"q = {q}, {len(seeds)} seeds; reference: fantasy models")
         cst = {}
         for q in (2, 4, 8):
-            cst[("eifn", q, "pending", "saas")] = (BLUE, "-", 2, True)
+            # same entities, same colors as the main figure: corrected pending blue, fantasy
+            # orange, the first runs' pending aqua; the two controls take the next slots
+            cst[("eifn", q, "pending", "saas_logmax")] = (BLUE, "-", 2, True)
             cst[("eifn", q, "fantasy", "saas")] = (ORANGE, "--", 2, True)
-            cst[("eifn", q, "pending", "saas_tau1e-4")] = (AQUA, "-", 2, True)
-            cst[("eifn", q, "pending", "saas_mc512")] = (YELLOW, "-.", 2, False)
+            cst[("eifn", q, "pending", "saas")] = (AQUA, ":", 1.8, False)
+            cst[("eifn", q, "pending", "saas_tau1e-4")] = (YELLOW, "-.", 1.6, False)
+            cst[("eifn", q, "pending", "saas_mc512")] = (MAGENTA, (0, (1, 1)), 1.6, False)
         fig, axes = plt.subplots(1, 3, figsize=(11, 3.4), sharey=True)
         for j, q in enumerate((2, 4, 8)):
             ax = axes[j]
@@ -522,7 +578,10 @@ def wilson(lines: list[str]) -> None:
     import matplotlib.pyplot as plt
 
     disc = [json.loads(p.read_text()) for p in sorted((RES / "wilson").glob("discrete_seed*.json"))]
-    cont = [json.loads(p.read_text()) for p in sorted((RES / "wilson").glob("continuous_seed*.json"))]
+    cont = [json.loads(p.read_text()) for p in sorted((RES / "wilson_logmax").glob("continuous_seed*.json"))]
+    cont_old = [json.loads(p.read_text()) for p in sorted((RES / "wilson").glob("continuous_seed*.json"))]
+    if not cont:  # the corrected acquisition's runs are not in yet
+        cont, cont_old = cont_old, []
     if not disc and not cont:
         return
     bound = 1 - 1 / math.e
@@ -542,6 +601,17 @@ def wilson(lines: list[str]) -> None:
             same = sum(x["same_set"] or abs(x["ratio"] - 1) < 1e-12 for x in D[q])
             lines.append(f"| {q} | {D[q][0]['n_cand']} | {len(r)} | {r.min():.4f}, {np.median(r):.4f} | {same} of {len(r)} | {(r < bound).sum()} |")
         lines.append("")
+    C, Rs = _wilson_cont_table(cont, lines, f"Continuous, with BoTorch's optimizer: {len(cont)} seeds. Ratio of the greedy "
+                               "batch's qEI to the best batch any run found for that seed and q (greedy or joint, any number "
+                               "of restarts), scored with 4096 fresh QMC samples.\n")
+    if cont_old:
+        _wilson_cont_table(cont_old, lines, f"The same with the first runs' qLogEI (max over q smoothed in output units), "
+                           f"{len(cont_old)} seeds:\n")
+    _wilson_figure(D, C, Rs, bound)
+
+
+def _wilson_cont_table(cont, lines, title):
+    bound = 1 - 1 / math.e
     C = defaultdict(lambda: defaultdict(list))
     Rs = []
     for c in cont:
@@ -550,8 +620,7 @@ def wilson(lines: list[str]) -> None:
             for R in Rs:
                 C[r["q"]][R].append(r[f"R{R}"])
     if C:
-        lines.append(f"Continuous, with BoTorch's optimizer: {len(cont)} seeds. Ratio of the greedy batch's qEI to the best batch "
-                     "any run found for that seed and q (greedy or joint, any number of restarts), scored with 4096 fresh QMC samples.\n")
+        lines.append(title)
         lines.append("| q | restarts | greedy / best: min, median | greedy below 1 - 1/e | joint (same restarts) / best: median | greedy beats joint | greedy s | joint s |")
         lines.append("|---|---|---|---|---|---|---|---|")
         for q in sorted(C):
@@ -564,6 +633,12 @@ def wilson(lines: list[str]) -> None:
                 lines.append(f"| {q} | {R} | {g.min():.3f}, {np.median(g):.3f} | {(g < bound).sum()} of {len(g)} | {np.median(j):.3f} | "
                              f"{beats} of {len(xs)} | {np.mean([x['greedy_seconds'] for x in xs]):.1f} | {np.mean([x['joint_seconds'] for x in xs]):.1f} |")
         lines.append("")
+    return C, Rs
+
+
+def _wilson_figure(D, C, Rs, bound):
+    import matplotlib.pyplot as plt
+
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), gridspec_kw={"width_ratios": [1, 2]})
     ax = axes[0]
     style(ax)
@@ -597,6 +672,12 @@ def wilson(lines: list[str]) -> None:
 
 
 def wilson_in_loop(runs: dict, lines: list[str]) -> None:
+    for variant, note in (("saas_logmax", ""), ("saas", " The first runs (max over q smoothed in output units):")):
+        if any(runs.get(("eifn", q, "pending", variant)) for q in (2, 4, 8)):
+            _wilson_in_loop(runs, lines, variant, note)
+
+
+def _wilson_in_loop(runs: dict, lines: list[str], variant: str, note: str) -> None:
     """The greedy-vs-joint check recorded inside the EIFN step 3 runs (MC pending points,
     every batch): BoTorch's sequential greedy batch against a joint optimization of all q
     points (4 restarts from random starts, and one started from the greedy batch), all
@@ -604,7 +685,7 @@ def wilson_in_loop(runs: dict, lines: list[str]) -> None:
     bound = 1 - 1 / math.e
     rows = []
     for q in (2, 4, 8):
-        k = ("eifn", q, "pending", "saas")
+        k = ("eifn", q, "pending", variant)
         recs = [(s, b, w) for s, r in runs.get(k, {}).items() for b, w in enumerate(r.get("wilson", []), start=1)]
         if not recs:
             continue
@@ -620,8 +701,8 @@ def wilson_in_loop(runs: dict, lines: list[str]) -> None:
                     f"{(ratio >= 1 - 1e-9).mean():.2f} | {len(below)} | {first} of {n_first} | "
                     f"{qei_below:.1e} vs {qei_all:.1e} | {missed} of {len(below)} | {from_greedy.mean():.2f} |")
     if rows:
-        lines.append("In the loop (EIFN step 3, MC pending points, every batch): greedy batch over the best of a joint "
-                     "optimization from 4 random starts and one started from the greedy batch, same 1024 QMC samples.\n")
+        lines.append("In the loop (EIFN step 3, MC pending points, every batch):" + note + " greedy batch over the best of a "
+                     "joint optimization from 4 random starts and one started from the greedy batch, same 1024 QMC samples.\n")
         lines.append("| q | batches | greedy / joint: min, median | greedy at least as good | greedy below 1 - 1/e "
                      "| of those in the first batch | median joint qEI: below the bound vs. all | "
                      "below the bound with joint qEI > q x greedy's first-point EI (greedy's first step missed a "
@@ -629,6 +710,43 @@ def wilson_in_loop(runs: dict, lines: list[str]) -> None:
         lines.append("|---|---|---|---|---|---|---|---|---|")
         lines += rows
         lines.append("")
+
+
+def batch_check(lines: list[str]) -> None:
+    """Same-state batches (``batch_check.py``): the first runs' MC-pending batch, the corrected
+    MC-pending batch, the fantasy batch and corrected MC pending with 16 restarts, each scored
+    by its qEI on the SAAS network with the same 4096 QMC samples."""
+    recs = [json.loads(p.read_text()) for p in sorted((RES / "batch_check").glob("q*_seed*.json"))]
+    if not recs:
+        return
+    lines.append("### Same state, four batches: which finds the higher qEI? (EIFN, `batch_check.py`)\n")
+    lines.append("At two states of each seed's first MC-pending run (before batch 1, and after 16 full evaluations), "
+                 "with that run's node models rebuilt exactly: the batch the run chose (max over q smoothed in output "
+                 "units), the corrected MC-pending batch, the fantasy batch (same settings and seed), and corrected MC "
+                 "pending with 16 restarts and 512 raw samples (4x). Every batch is scored by its qEI on the SAAS network "
+                 "with the same 4096 QMC samples. Ratios are geometric means over seeds with 95% bootstrap intervals.\n")
+    lines.append("| q | state | seeds | qEI of the fantasy batch, median | first runs' pending / fantasy | corrected pending / fantasy "
+                 "| corrected pending, 16 restarts / fantasy | corrected pending at least as good as fantasy | "
+                 "seconds per batch: corrected pending, fantasy, corrected pending with 16 restarts |")
+    lines.append("|---|---|---|---|---|---|---|---|---|")
+    for q in sorted({r["q"] for r in recs}):
+        for si, state in enumerate(("before batch 1", "after 16 evaluations")):
+            rows = [r["states"][si] for r in recs if r["q"] == q and len(r["states"]) > si]
+            if not rows:
+                continue
+            idx = RNG.integers(0, len(rows), size=(B, len(rows)))
+            f = np.array([x["fantasy"]["qei"] for x in rows])
+            cells = []
+            for name in ("old_pending", "pending", "pending_r16"):
+                v = np.array([x[name]["qei"] for x in rows])
+                d = np.log10(np.maximum(v, 1e-300)) - np.log10(np.maximum(f, 1e-300))
+                m, lo, hi = boot_ci(d, idx)
+                cells.append(f"{10 ** m:.3f} [{10 ** lo:.3f}, {10 ** hi:.3f}]")
+            pv = np.array([x["pending"]["qei"] for x in rows])
+            secs = [np.mean([x[n]["seconds"] for x in rows]) for n in ("pending", "fantasy", "pending_r16")]
+            lines.append(f"| {q} | {state} | {len(rows)} | {np.median(f):.2e} | {cells[0]} | {cells[1]} | {cells[2]} | "
+                         f"{int((pv >= f * (1 - 1e-9)).sum())} of {len(rows)} | {secs[0]:.0f}, {secs[1]:.0f}, {secs[2]:.0f} |")
+    lines.append("")
 
 
 def equivalence(runs: dict, lines: list[str]) -> None:
@@ -672,6 +790,7 @@ def main() -> None:
         pkgfn_nodes(load_step3(RES / "step3", refined_only=False), lines)
         options_and_saasbo(runs, runs_hd, lines)
         equivalence(runs, lines)
+        batch_check(lines)
     if args.part in ("all", "scaling"):
         scaling(lines)
     if args.part in ("all", "wilson"):

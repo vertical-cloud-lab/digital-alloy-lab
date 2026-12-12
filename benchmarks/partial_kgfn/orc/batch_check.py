@@ -101,7 +101,7 @@ def main() -> None:
             else:
                 aa = copy.copy(args)
                 aa.restarts, aa.raw = restarts, raw
-                Xb = mb.eifn_batch(models, prob, best_f, method, aa, seed=1000 * seed + b)
+                Xb = mb.eifn_batch(models, prob, best_f, method, aa, seed=1000 * seed + b, diag=None)
             dt = time.perf_counter() - t1
             with torch.no_grad():
                 v = float(network_qei_value(net, Xb.unsqueeze(0), best_f, z))
