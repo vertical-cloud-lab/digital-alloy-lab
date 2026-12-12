@@ -460,7 +460,10 @@ used ORC's P100s, because the L40S partition was full. Its README has the fixes 
   In DEME the blade is worse still: 26 % in holes against the cord's 12 %, and a CV of 0.61 per 0.1 mm against 0.32.
   DEME finds more gap dependence than LAMMPS (10.8 to 14.3 µm of solid from 30 to 50 µm, against 11.2 to 12.2), so
   the 30 µm gap is the patchiest in both codes. A wider gap still lays a thinner layer for its height: 0.72, 0.66
-  and 0.57 of a half-packed layer.
+  and 0.57 of a half-packed layer. The thickness maps of the 40 µm cord look alike
+  ([DEME](analysis/out/powder/deposit/spread_deme_cord_g40.png),
+  [LAMMPS](analysis/out/powder/deposit/spread_cord_g40.png)); DEME's has a few more clumps above the gap. The blade's
+  map: [DEME](analysis/out/powder/deposit/spread_deme_hss_g40.png).
 - **No streaks along 112 mm of cord.** DEME ran the still cord at 40 µm over 112 mm of width, as 8 strips of 14 mm
   (3.6 M particles, 3.9 GPU-h). It lays 12.95 µm of solid, covers 46 % and leaves 12 % in holes, as the 0.4 mm
   strip does. From strip to strip the solid varies by 1.2 %, and the coverage per mm of width stays within 41–50 %
