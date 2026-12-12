@@ -181,3 +181,94 @@ def test_pending_points_are_sampled_jointly():
     joint = acq(torch.cat([X, Xp.expand(5, 2, 2)], dim=-2))
     acq.set_X_pending(Xp)
     assert torch.allclose(acq(X), joint)
+
+
+# ---------------------------------------------------------------------------
+# Fantasy networks (step 3: batches)
+# ---------------------------------------------------------------------------
+
+
+def test_fantasize_network_conditions_every_node_on_its_fantasy():
+    from benchmarks.partial_kgfn.mcmc_network import config_batch_shape, fantasize_network
+    from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
+
+    dag, aii, models = _chain(K=3, M=4)
+    Xp = torch.rand(2, 3)
+    fm, s = fantasize_network(models, dag, aii, Xp, num_fantasies=6, seed=0)
+    assert s.shape == (6, 4, 2, 3)
+    assert all(config_batch_shape(m) == torch.Size([6, 4]) for m in fm)
+    # node 1 of fantasy f, configuration c, predicts its own fantasy at its own inputs
+    x1 = torch.cat([Xp[:, [1]].expand(6, 4, 2, 1), s[..., [0]]], dim=-1)
+    mean = BatchedMultiOutputGPyTorchModel.posterior(fm[1], x1).mean[..., 0]
+    assert (mean - s[..., 1]).abs().max() < 0.05
+
+
+def test_pending_points_and_fantasy_models_differ_by_a_constant():
+    """Tower property for EI: qEI([x, x_p]) - E_fantasies[EI(x)] = EI(x_p) for every x."""
+    from benchmarks.partial_kgfn.mcmc_network import (
+        fantasize_network,
+        network_qei_value,
+        propagate,
+    )
+
+    dag, aii, models = _chain(K=2, M=3)
+    net = FullyBayesianNetwork(models, dag, aii, mode="aligned")
+    Xp = torch.rand(1, 2)
+    best_f = 0.6
+    fm, s = fantasize_network(models, dag, aii, Xp, num_fantasies=256, seed=1)
+    inc = torch.maximum(torch.tensor(best_f), s[..., -1].max(-1).values)
+    X = torch.rand(32, 1, 2)
+    with torch.no_grad():
+        joint = network_qei_value(net, torch.cat([X, Xp.expand(32, 1, 2)], -2), best_f,
+                                  draw_base_samples(4096, 2, 2, seed=2))
+        z = draw_base_samples(256, 1, 2, seed=3).reshape(256, 1, 1, 1, 1, 2)
+        sf = propagate(fm, dag, aii, X, z, model_batch_ndim=2)[..., 0, -1]
+        fant = (sf - inc).clamp_min(0).mean(dim=(0, 2, 3))
+        ei_p = network_qei_value(net, Xp.unsqueeze(0), best_f, draw_base_samples(4096, 1, 2, seed=4))
+    diff = joint - fant
+    assert diff.std() < 0.2 * joint.std()
+    assert torch.allclose(diff.mean(), ei_p, rtol=0.05, atol=2e-3)
+
+
+def test_fantasy_network_logei_is_differentiable():
+    from benchmarks.partial_kgfn.mcmc_network import FantasyNetworkLogEI, fantasize_network
+
+    dag, aii, models = _chain(K=3, M=4)
+    fm, s = fantasize_network(models, dag, aii, torch.rand(2, 3), num_fantasies=4, seed=0)
+    inc = torch.maximum(torch.tensor(0.3), s[..., -1].max(-1).values)
+    acq = FantasyNetworkLogEI(fm, dag, aii, best_f=inc, n_mc=16, seed=1)
+    X = torch.rand(5, 1, 3, requires_grad=True)
+    v = acq(X)
+    (g,) = torch.autograd.grad(v.sum(), X)
+    assert v.shape == (5,) and torch.isfinite(g).all() and g.abs().sum() > 0
+    v2 = acq(X.detach())
+    assert torch.equal(v2, acq(X.detach()))  # fixed base samples: deterministic
+    assert torch.allclose(v.detach(), v2, rtol=1e-10, atol=1e-10)
+
+
+def test_mixture_fantasies_condition_every_configuration_on_one_value():
+    from benchmarks.partial_kgfn.mcmc_network import (
+        config_batch_shape,
+        grid_value,
+        mixture_fantasy_condition,
+    )
+    from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
+
+    dag, aii, models = _chain(K=3, M=4)
+    P = torch.rand(5, 1, 2)  # 5 candidates at node 1 (x_1, y_0)
+    z = torch.randn(8, 1)
+    cf = torch.arange(8) % 4
+    m1 = mixture_fantasy_condition(models[1], P, z, cf)
+    assert config_batch_shape(m1) == torch.Size([5, 8, 4])
+    mean = BatchedMultiOutputGPyTorchModel.posterior(m1, P.reshape(5, 1, 1, 1, 2)).mean[..., 0, 0]
+    assert mean.std(-1).max() < 0.02  # all configurations moved to the same fantasy value
+    # nested: fantasy models for a pending point, then candidates on each of them
+    m1p = mixture_fantasy_condition(models[1], torch.rand(1, 2), torch.randn(3, 1), torch.arange(3) % 4)
+    nested = mixture_fantasy_condition(m1p, P, z, cf)
+    assert config_batch_shape(nested) == torch.Size([5, 8, 3, 4])
+    m0 = mixture_fantasy_condition(models[0], torch.rand(5, 1, 1), z, cf, extra_dims=1)
+    assert config_batch_shape(m0) == torch.Size([5, 8, 1, 4])
+    grid = torch.rand(16, 3)
+    mods = [m0, nested, models[2]]
+    assert grid_value(mods, dag, aii, grid, batch_ndim=4).shape == (5, 8, 3)
+    assert grid_value(models, dag, aii, grid, batch_ndim=1).shape == ()

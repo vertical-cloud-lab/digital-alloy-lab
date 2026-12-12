@@ -149,6 +149,30 @@ def pooled_final(net: FullyBayesianNetwork, X: torch.Tensor, base: torch.Tensor,
     return torch.cat(outs, 0)
 
 
+def pooled_final_independent(net: FullyBayesianNetwork, X: torch.Tensor, n_mc: int,
+                             chunk: int, seed: int) -> torch.Tensor:
+    """Like ``pooled_final``, but every configuration gets its own i.i.d. base samples.
+
+    Used for the (e) reference: with base samples shared across the ``M ** K``
+    configurations, the pooled sample has only ``n_mc`` distinct normal vectors, which
+    makes a coarse reference distribution. Independent normals per configuration give
+    ``n_mc * C`` i.i.d. draws from the equal-weight mixture over all configurations.
+    """
+    from benchmarks.partial_kgfn.mcmc_network import propagate
+
+    g = torch.Generator().manual_seed(seed)
+    K = net.n_nodes
+    outs = []
+    with torch.no_grad():
+        for i in range(0, X.shape[0], chunk):
+            Xc = X[i:i + chunk].unsqueeze(-2)
+            z = torch.randn(n_mc, Xc.shape[0], net.num_configs, 1, K, generator=g)
+            s = propagate(net.node_models, net.dag, net.active_input_indices, Xc, z,
+                          model_batch_ndim=1)[..., 0, -1]  # n x b x C
+            outs.append(s.permute(1, 0, 2).reshape(s.shape[1], -1))
+    return torch.cat(outs, 0)
+
+
 def quantile_fn(s_sorted: torch.Tensor, u: torch.Tensor) -> torch.Tensor:
     """Linear-interpolation quantiles of sorted samples ``b x N`` at levels ``u``."""
     N = s_sorted.shape[-1]
@@ -246,12 +270,13 @@ def stage_compare(args: argparse.Namespace) -> None:
         # (e) reference: every combination of draws, many base samples per configuration
         t0 = time.perf_counter()
         outer = build_net("outer", models, prob, n_mc=args.ref_mc, seed=0, shuffle=False)
-        z_ref = draw_base_samples(args.ref_mc, 1, K, seed=12345)
-        ref = pooled_final(outer, X_test, z_ref, chunk=args.chunk)
+        ref = pooled_final_independent(outer, X_test, args.ref_mc, chunk=args.chunk, seed=12345)
         ref_sorted = ref.sort(-1).values
         ei_ref = torch.cat([
-            (pooled_final(outer, X_cand[i:i + 64], z_ref, chunk=args.chunk) - best_f)
+            (pooled_final_independent(outer, X_cand[i:i + 64], args.ref_mc, chunk=args.chunk,
+                                      seed=23456 + i) - best_f)
             .clamp_min(0).mean(-1) for i in range(0, args.n_cand, 64)])
+        z_ref = draw_base_samples(args.ref_mc, 1, K, seed=12345)
         result["reference"] = {
             "configs": outer.num_configs, "samples_per_point": ref.shape[-1],
             "seconds": time.perf_counter() - t0,
@@ -271,26 +296,30 @@ def stage_compare(args: argparse.Namespace) -> None:
 
         # options (a)-(d): bias at a large sample size, and agreement at a typical budget
         result["options"] = {}
-        for mode in ["aligned", "per_sample", "moment", "point"]:
+        for mode_name in ["aligned", "per_sample", "per_sample_eq", "moment", "point"]:
+            # per_sample_eq: per_sample with M times the base samples, the cost of aligned
+            mode = "per_sample" if mode_name == "per_sample_eq" else mode_name
             r: dict = {"big": [], "typical": []}
             M = args.M
             # large N (bias): N ~ big_n final samples for every option
             n_big = args.big_n // M if mode == "aligned" else args.big_n
+            typical_mc = args.typical_mc * M if mode_name == "per_sample_eq" else args.typical_mc
             for rr in range(args.repeats):
-                t0 = time.perf_counter()
-                net = build_net(mode, models, prob, n_mc=n_big, seed=rr, shuffle=rr > 0)
-                z = draw_base_samples(n_big, 1, K, seed=100 + rr)
-                s = pooled_final(net, X_test, z, chunk=args.chunk)
-                m = distribution_metrics(s, ref_sorted)
-                m["seconds"] = time.perf_counter() - t0
-                m["samples_per_point"] = s.shape[-1]
-                if rr == 0:
-                    result["quantiles_first8"][mode] = quantile_fn(s[:8].sort(-1).values, u101).tolist()
-                r["big"].append(m)
+                if mode_name != "per_sample_eq":  # same large-N run as per_sample
+                    t0 = time.perf_counter()
+                    net = build_net(mode, models, prob, n_mc=n_big, seed=rr, shuffle=rr > 0)
+                    z = draw_base_samples(n_big, 1, K, seed=100 + rr)
+                    s = pooled_final(net, X_test, z, chunk=args.chunk)
+                    m = distribution_metrics(s, ref_sorted)
+                    m["seconds"] = time.perf_counter() - t0
+                    m["samples_per_point"] = s.shape[-1]
+                    if rr == 0:
+                        result["quantiles_first8"][mode] = quantile_fn(s[:8].sort(-1).values, u101).tolist()
+                    r["big"].append(m)
                 # typical acquisition budget: EI at the candidates with n_mc base samples
                 t0 = time.perf_counter()
-                net_t = build_net(mode, models, prob, n_mc=args.typical_mc, seed=rr, shuffle=rr > 0)
-                z_t = draw_base_samples(args.typical_mc, 1, K, seed=200 + rr)
+                net_t = build_net(mode, models, prob, n_mc=typical_mc, seed=rr, shuffle=rr > 0)
+                z_t = draw_base_samples(typical_mc, 1, K, seed=200 + rr)
                 ei = torch.cat([
                     (pooled_final(net_t, X_cand[i:i + 64], z_t, chunk=args.chunk) - best_f)
                     .clamp_min(0).mean(-1) for i in range(0, args.n_cand, 64)])
@@ -298,14 +327,17 @@ def stage_compare(args: argparse.Namespace) -> None:
                 a["seconds"] = time.perf_counter() - t0
                 if rr == 0:
                     a["ei"] = ei.tolist()
+                a["base_samples"] = typical_mc
                 r["typical"].append(a)
+            if mode_name == "per_sample_eq":
+                r["big"] = result["options"]["per_sample"]["big"]
             w1 = torch.tensor([b["w1_over_sd"] for b in r["big"]]).mean()
             sp = torch.tensor([t["spearman"] for t in r["typical"]]).mean()
-            print(f"[{path.name}] {mode:10s} W1/sd {w1:.4f}  KS "
+            print(f"[{path.name}] {mode_name:13s} W1/sd {w1:.4f}  KS "
                   f"{torch.tensor([b['ks'] for b in r['big']]).mean():.4f}  EI spearman {sp:.4f}  "
                   f"argmax regret {torch.tensor([t['argmax_regret'] for t in r['typical']]).mean():.4f}",
                   flush=True)
-            result["options"][mode] = r
+            result["options"][mode_name] = r
 
         # autograd, determinism and an optimize_acqf run per option (incl. the outer product)
         result["autograd"] = {}

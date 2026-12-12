@@ -561,15 +561,210 @@ def network_qei_value(
     return imp.mean(dim=(0, 2))
 
 
+# ---------------------------------------------------------------------------
+# Fantasy networks (batches built with fantasy models, and pKGFN)
+# ---------------------------------------------------------------------------
+
+
+def config_batch_shape(model: Model) -> torch.Size:
+    """True batch shape of a (possibly conditioned) configuration model: ``S x C``.
+
+    ``AbstractFullyBayesianSingleTaskGP.batch_shape`` always reports the number of
+    draws (``fully_bayesian.py:907-911``), even after ``condition_on_observations`` has
+    added fantasy batch dimensions, so read the batch shape off the training inputs.
+    """
+    C = torch.Size([num_draws(model)])
+    return torch.broadcast_shapes(model.train_inputs[0].shape[:-2], C)
+
+
+def fantasize_network(
+    node_models: Sequence[Model],
+    dag: DAG,
+    active_input_indices: Sequence[Sequence[int]],
+    X_pending: Tensor,
+    num_fantasies: int,
+    seed: int = 0,
+) -> tuple[list[Model], Tensor]:
+    """Condition every node of a configuration network on joint fantasies at ``X_pending``.
+
+    The network is sampled jointly at the ``p`` pending points (``p x d``), with fixed
+    base samples, separately under each configuration ``c`` (so fantasy ``f`` of
+    configuration ``c`` is a draw from the GP network with hyperparameters ``c``).
+    Node ``k`` of configuration ``c`` is then conditioned on its own fantasized inputs
+    (the pending points' active inputs and the parents' fantasized outputs) and
+    outputs. Returns the conditioned models (batch ``F x C``) and the fantasized node
+    values ``F x C x p x K``. This is what a fantasy-model batch method conditions on;
+    ``NetworkQLogEI`` with ``X_pending`` samples the same points jointly instead.
+    """
+    K = dag.get_n_nodes()
+    p = X_pending.shape[-2]
+    z = draw_base_samples(num_fantasies, p, K, seed=seed, dtype=X_pending.dtype)
+    with torch.no_grad():
+        s = propagate(node_models, dag, active_input_indices, X_pending.unsqueeze(0),
+                      z.unsqueeze(-3), model_batch_ndim=1)[:, 0]  # F x C x p x K
+        F, C = s.shape[:2]
+        out = []
+        for k in range(K):
+            aii = list(active_input_indices[k])
+            x_in = X_pending[..., aii].expand(F, C, p, len(aii))
+            parents = dag.get_parent_nodes(k)
+            if parents:
+                x_in = torch.cat([x_in, s[..., parents]], dim=-1)
+            out.append(node_models[k].condition_on_observations(X=x_in, Y=s[..., [k]]))
+    return out, s
+
+
+class FantasyNetworkLogEI(AcquisitionFunction):
+    """q = 1 LogEI averaged over fantasy networks (the fantasy-model batch method).
+
+    ``node_models`` have batch ``F x C`` (from ``fantasize_network``) and ``best_f`` is
+    ``F x C``: the incumbent of each fantasy network, ``max(best_f, fantasized final
+    outputs)``. The log-improvement is averaged over MC samples, fantasies and
+    configurations with ``logmeanexp``, so it is the log of the mean improvement.
+    """
+
+    def __init__(
+        self,
+        node_models: Sequence[Model],
+        dag: DAG,
+        active_input_indices: Sequence[Sequence[int]],
+        best_f: Tensor,
+        n_mc: int = 64,
+        seed: int = 0,
+        tau_relu: float = 1e-6,
+    ) -> None:
+        super().__init__(model=node_models[0])  # type: ignore[arg-type]
+        self.node_models = list(node_models)
+        self.dag = dag
+        self.active_input_indices = [list(a) for a in active_input_indices]
+        self.register_buffer("best_f", best_f)
+        self.n_mc = n_mc
+        self.tau_relu = tau_relu
+        K = dag.get_n_nodes()
+        z = draw_base_samples(n_mc, 1, K, seed=seed, dtype=best_f.dtype)  # n x 1 x 1 x K
+        self.register_buffer("z", z.reshape(n_mc, 1, 1, 1, 1, K))
+
+    @t_batch_mode_transform(expected_q=1)
+    def forward(self, X: Tensor) -> Tensor:
+        s = propagate(self.node_models, self.dag, self.active_input_indices, X, self.z,
+                      model_batch_ndim=2)  # n x b x F x C x 1 x K
+        f = s[..., 0, -1]  # n x b x F x C
+        log_imp = log_fatplus(f - self.best_f, tau=self.tau_relu)
+        log_imp = log_imp.movedim(1, 0).reshape(X.shape[0], -1)
+        return logmeanexp(log_imp, dim=-1)
+
+
+def mixture_fantasy_condition(
+    model: Model,
+    P: Tensor,
+    z: Tensor,
+    config_of_fantasy: Tensor,
+    extra_dims: int = 0,
+) -> Model:
+    """Condition every configuration of ``model`` on the same mixture fantasies at ``P``.
+
+    Fantasy ``f`` is an observation drawn from configuration ``config_of_fantasy[f]``
+    (the predictive with observation noise, jointly over the ``n`` points of ``P``,
+    with the standard normals ``z[f]``). All ``C`` configurations are then conditioned
+    on that same observation, so the fantasy posterior mean of fantasy ``f`` is the
+    mixture over configurations of one coherent update. This is the knowledge-gradient
+    fantasy for a fully Bayesian model (hyperparameter weights are not updated by the
+    fantasy). It differs from ``fantasize_fully_bayesian``, which conditions draw ``m``
+    on a fantasy drawn from draw ``m``.
+
+    Args:
+        model: a configuration model with batch ``S x C`` (see ``config_batch_shape``).
+        P: ``B x n x d`` raw inputs (``B`` may be empty, e.g. candidates).
+        z: ``F x n`` standard normals.
+        config_of_fantasy: ``F`` configuration indices.
+        extra_dims: singleton dims to insert between ``F`` and ``S``, to align the
+            result with models that carry more fantasy dimensions.
+
+    Returns:
+        A model with batch ``B x F x (1,) * extra_dims x S x C``.
+    """
+    batch = config_batch_shape(model)
+    S, C = batch[:-1], batch[-1]
+    B = P.shape[:-2]
+    n, d = P.shape[-2:]
+    F = z.shape[0]
+    Pv = P.reshape(B + (1,) * len(batch) + (n, d))
+    post = BatchedMultiOutputGPyTorchModel.posterior(model, Pv, observation_noise=True)
+    mean = post.mean[..., 0]  # B x S x C x n
+    cov = post.distribution.lazy_covariance_matrix.to_dense()
+    L = psd_safe_cholesky(cov)  # B x S x C x n x n
+    mean_f = mean.index_select(-2, config_of_fantasy)  # B x S x F x n
+    L_f = L.index_select(-3, config_of_fantasy)  # B x S x F x n x n
+    y = mean_f + (L_f @ z.unsqueeze(-1)).squeeze(-1)  # B x S x F x n
+    y = y.movedim(-2, len(B))  # B x F x S x n
+    y = y.reshape(B + (F,) + (1,) * extra_dims + S + (1, n))
+    shape = B + (F,) + (1,) * extra_dims + S + (C, n)
+    Y_cond = y.expand(shape).unsqueeze(-1)
+    X_cond = P.reshape(B + (1,) * (1 + extra_dims + len(S) + 1) + (n, d)).expand(shape + (d,))
+    return model.condition_on_observations(X=X_cond, Y=Y_cond)
+
+
+def propagate_mean(
+    node_models: Sequence[Model],
+    dag: DAG,
+    active_input_indices: Sequence[Sequence[int]],
+    X: Tensor,
+    batch_ndim: int,
+) -> Tensor:
+    """Plug-in posterior means through the DAG for models with different batch shapes.
+
+    ``X`` is ``G x d``. Every model's batch (``... x C``) is right-aligned against
+    ``batch_ndim`` leading dimensions, and parents' outputs are broadcast before they
+    are stacked, so conditioned and unconditioned nodes mix freely. Returns
+    ``batch x G x K`` with the configuration dimension last in ``batch``.
+    """
+    K = dag.get_n_nodes()
+    outs: list[Tensor | None] = [None] * K
+    for k in topological_order(dag):
+        aii = list(active_input_indices[k])
+        x_act = X[..., aii].reshape((1,) * batch_ndim + (X.shape[-2], len(aii)))
+        parents = dag.get_parent_nodes(k)
+        if parents:
+            par = torch.stack(torch.broadcast_tensors(*[outs[j] for j in parents]), dim=-1)
+            x_in = torch.cat([x_act.expand(par.shape[:-1] + (len(aii),)), par], dim=-1)
+        else:
+            x_in = x_act
+        outs[k] = BatchedMultiOutputGPyTorchModel.posterior(node_models[k], x_in).mean[..., 0]
+    return torch.stack(torch.broadcast_tensors(*outs), dim=-1)
+
+
+def grid_value(
+    node_models: Sequence[Model],
+    dag: DAG,
+    active_input_indices: Sequence[Sequence[int]],
+    X_grid: Tensor,
+    batch_ndim: int,
+) -> Tensor:
+    """``max`` over ``X_grid`` of the mixture posterior mean of the final node.
+
+    The mixture mean is the average over the configuration dimension (the last batch
+    dimension) of the plug-in network means. Returns the leading batch shape (without
+    ``C``).
+    """
+    m = propagate_mean(node_models, dag, active_input_indices, X_grid, batch_ndim)[..., -1]
+    return m.mean(dim=-2).max(dim=-1).values
+
+
 __all__ = [
     "MODES",
+    "FantasyNetworkLogEI",
     "FullyBayesianNetwork",
     "NetworkQLogEI",
     "balanced_draw_indices",
     "batched_mean_chol",
+    "config_batch_shape",
     "configuration_indices",
     "draw_base_samples",
     "fantasize_fully_bayesian",
+    "fantasize_network",
+    "grid_value",
+    "mixture_fantasy_condition",
+    "propagate_mean",
     "fit_saas_node",
     "get_mcmc_samples",
     "mean_propagate",
