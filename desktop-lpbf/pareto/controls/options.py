@@ -29,6 +29,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import hours  # noqa: E402
 import power_budget  # noqa: E402
+import pl_estimate  # noqa: E402
 
 OUT = HERE / "out"
 SAFETY_BRANCH = "origin/claude/pareto-safety-20261212"
@@ -941,6 +942,53 @@ def build(G, gate_src, pb, reads):
         safety_notes=note, function_metrics=metrics(circuits_needed=0, peak_current="-",
                                                     integration_hours="1 h (estimate)"),
         status="estimate", source_url="", read_utc="", notes="")
+
+    # The output side of the guard function (pl_estimate.py): the YLR's loops have no published rating, so the gate's
+    # achieved_pl "d" (its baseline, the designer's estimate) needs IPG's rating or our own output stage.
+    ple = pl_estimate.write()
+    pl_note = ("the gate takes interlocks.achieved_pl as the designer's estimate and can't see the output stage; "
+               "pl_estimate.py: input (the lid switch) PL d, logic PL e, output = the YLR's loops, which no IPG "
+               "document found rates, so the function's PL is unknown until this row (out/pl-estimate.md)")
+    ok, note = gate_eval(G, "CTL-OUT-IPG", {"interlocks": {"achieved_pl": "d"}})
+    add(option_id="CTL-OUT-IPG", area="controls",
+        description="Ask IPG in writing, with the order, for the ISO 13849-1 category and PFHD (or PL) of the "
+                    "YLR-300-AC's two interlock loops, and whether cutting its mains at each lid opening is "
+                    "acceptable", vendor="IPG Photonics (through the order)", part_numbers="-", qty=1,
+        cost_low_usd=0, cost_exp_usd=0, cost_high_usd=0, lead_days_low=3, lead_days_exp=10, lead_days_high=30,
+        byu_hours=0.5, safety_pass=ok, safety_notes=note + "; " + pl_note,
+        function_metrics=metrics(circuits_needed=0, peak_current="0 A",
+                                 integration_hours="0.5 h (estimate: the question with the order, and filing the answer)",
+                                 function_pl="d if IPG rates the loops PL d or better; unknown otherwise "
+                                             "(pl_estimate.py, IFA Table 6.7)"),
+        status="estimate", source_url="", read_utc="",
+        notes="The lead is IPG's reply time (estimate). If IPG gives no rating, CTL-OUT-2K makes the output side "
+              "independent of the laser. Not in the bundles' totals.")
+    rk = reads["dk_lc1d09bd"]
+    hk = ple["contactor_stage"]["byu_hours"]
+    k = float(rk["price_usd"])
+    ok, note = gate_eval(G, "CTL-OUT-2K", {"interlocks": {"achieved_pl": "d"}})
+    add(option_id="CTL-OUT-2K", area="controls",
+        description="Two contactors in series in the laser's 120 V feed (a small box on its cord: inlet from the "
+                    "laser's circuit, outlet for the laser), coils on the safety relay's third safety output, "
+                    "their mirror contacts in series in its feedback loop, so a welded one blocks the next reset",
+        vendor="Digi-Key (contactors); box, inlet and outlet estimated", part_numbers="Schneider LC1D09BD (x2)",
+        qty=2, cost_low_usd=round(2 * k, 2), cost_exp_usd=round(2 * k + 60, 2), cost_high_usd=round(2 * k + 150, 2),
+        lead_days_low=3, lead_days_exp=5, lead_days_high=10, byu_hours=hk[1], safety_pass=ok,
+        safety_notes=note + "; output stage Category 3, MTTFD high, DC 99 % by readback: the function reaches PL d "
+                            "whatever the laser's loops are rated (pl_estimate.py)",
+        function_metrics=metrics(circuits_needed=0,
+                                 peak_current="8.8 A at 120 V through the contacts (the laser's own draw; LC1D09: "
+                                              "9 A AC-3); coil current not read, check it against the relay output",
+                                 integration_hours=hrs(hk), function_pl="d (pl_estimate.py)",
+                                 mttfd_per_contactor_years=ple["outputs"]["YLR loops + two contactors with mirror "
+                                                                          "contacts"]["mttfd_per_contactor_years"],
+                                 spare_output="LG5925's third NO or the SC10-2roe; the G9SE-201 has none spare"),
+        status="estimate", source_url=rk["url"], read_utc=rk["read_utc"],
+        notes=f"LC1D09BD ${k:.2f} each, {rk['stock_or_lead']} (Digi-Key, opened); TeSys D contactors have N/C "
+              "mirror contacts under IEC 60947-4-1 (Schneider FAQ FA136111, opened; check the terminal on the data "
+              "sheet). Box, inlet, outlet and cable $60-150 (estimate). The laser restarts after each lid opening, "
+              "so ask IPG first (CTL-OUT-IPG). With this stage a one-loop laser's PL no longer rests on its own "
+              "loop either. Not in the bundles' totals.")
 
     # ---------------- O2 and pressure ----------------
     o2 = [("CTL-O2-TRACE-AO3000-USED", "ao3000_used", "Alpha Omega Series 3000 trace O2 analyzer, used (eBay): "

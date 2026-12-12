@@ -2200,6 +2200,76 @@
    }
   },
   {
+   "option_id": "CTL-OUT-IPG",
+   "changes": {
+    "interlocks": {
+     "achieved_pl": "d"
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-OUT-2K",
+   "changes": {
+    "interlocks": {
+     "achieved_pl": "d"
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
    "option_id": "CTL-O2-TRACE-AO3000-USED",
    "changes": {
     "gas": {

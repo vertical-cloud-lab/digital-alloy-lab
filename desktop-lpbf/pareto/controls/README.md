@@ -2,10 +2,10 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 90 rows. The 59 that change something the safety run's gate (`gate.py` 1.9) models were checked with it
-(55 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
+There are 92 rows. The 61 that change something the safety run's gate (`gate.py` 1.9) models were checked with it
+(57 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
 and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 126 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 130 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -158,6 +158,23 @@ gives is labeled an estimate.
    closed, tube off: both channels must drop), or give it its own input. On its own SC10-2roe input, its stuck
    contacts are caught even when it comes off with the lid; in the series chain both are hidden
    ([`interlock-bought.txt`](out/interlock-bought.txt), "Own inputs").
+
+   **The gate's PL d for the lid function isn't shown yet: the laser's loops are unrated**
+   ([`pl-estimate.md`](out/pl-estimate.md), from [`pl_estimate.py`](pl_estimate.py), with the method of the
+   [IFA's guide to ISO 13849-1](https://publikationen.dguv.de/widgets/pdf/download/article/4150); the standard
+   itself wasn't read). The gate takes `achieved_pl = "d"` as the designer's estimate. The lid switch reaches PL d
+   (Category 3; MTTFD capped at 100 years from IDEM's B10D of at least 1.5 million operations; Medium coverage) and
+   the relay PL e. But what stops emission is the YLR's two interlock loops, and no IPG document found gives their
+   category, PL or reliability. Two loops into one device count as two channels only if its maker says so, and a
+   function's PL is limited by its weakest subsystem, so the function's PL is unknown. Two ways to PL d:
+   - ask IPG with the order for the loops' category and PFHD ([`CTL-OUT-IPG`](options.csv), $0);
+   - or put two contactors in series in the laser's 120 V feed, opened by the relay's third safety output, with
+     their mirror contacts in its feedback loop, so a welded one blocks the next reset
+     ([`CTL-OUT-2K`](options.csv): two Schneider LC1D09BD at $128.43 each, 264 at Digi-Key, plus a small box on
+     the laser's cord, about $317 and 4.5 h, estimates). This is the output stage of the IFA's Example 17, and it
+     makes the PL independent of the laser, for one-loop lasers too. It needs a relay with a third safety output
+     (the LG5925 or the SC10-2roe; the G9SE-201's two drive the loops), and the laser restarts after each lid
+     opening, so ask IPG first. Neither row is in the bundles' totals.
 7. **Software: the YLR-300-AC driver is written and tested against a simulated unit.**
    [`ftctl/hw/ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py) talks to the laser over RS-232
    (57,600 8N1) or Ethernet (TCP 10001), with power set by the scan card's analog output (as drawn) or by serial
@@ -249,6 +266,10 @@ Ask Facilities (one request, by Dec 14):
    1910.399; its TEST_DATA need), which takes about 3 h (estimate). If no one can lend one, a Fluke 1507 is $809.25
    at TEquipment, in stock ([`EL-TEST-RECORD`](options.csv)); it isn't in the bundles' totals.
 
+Ask IPG with the laser's order: what are the ISO 13849-1 category and PFHD (or PL) of the YLR-300-AC's two interlock
+loops, and may its mains be cut at each lid opening? Without a rating, the lid function's PL d needs the contactor
+stage ([`CTL-OUT-2K`](options.csv)) and a relay with a third safety output.
+
 Order from stock on day 0:
 - the cabinet's parts, with the enclosure from AutomationDirect;
 - the right-sized supplies (EL-PSU-RIGHT, or EL-PSU-RIGHT-DIN if the rail layout is to stay as drawn);
@@ -314,6 +335,12 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **The commercial run's comparison.** It costs each bought machine's electrical work "beyond the existing 120 V
   circuit FT-1 assumes". FT-1 needs two 20 A circuits (item 1), so its own electrical row belongs in the comparison
   too: $0 with borrowed circuits or plan C's receptacle change, or a new circuit ([`EL-CIRC-*`](options.csv)).
+- **The lid function's PL d** (the gate's `achieved_pl`, every design's) rests on the YLR's two interlock loops,
+  which no IPG document found rates (item 6, [`pl-estimate.md`](out/pl-estimate.md)). Ask IPG with the order
+  ([`CTL-OUT-IPG`](options.csv)). If IPG gives no rating, add the contactor stage ([`CTL-OUT-2K`](options.csv),
+  about $317 and 4.5 h, estimates) with a relay that has a third safety output: the safety run's cheaper LG5925
+  has one; the G9SE-201 as drawn doesn't. The same applies to every assembled design with a bought laser whose
+  maker doesn't rate its interlock.
 - **The laser runs near its limit.** The process run's fastest AlSi10Mg set needs 297 W, 99 % of the
   YLR-300-AC (item 7). The laser's own circuit (13.3 A with the PC and monitor) doesn't change with the set.
 - **The chamber run's glovebox** (CH-12) adds three tongue switches to the series chain: the viewing window's steel
@@ -401,6 +428,11 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   its own latch. They enumerate each input's channel states rather than every contact, which is exact because the
   controller sees only each input's two channel ANDs; a contact-level run on a small chain gives the same states
   and results.
+- **PL estimate** ([`pl_estimate.py`](pl_estimate.py)): the lid function as input, logic and output subsystems,
+  with the formulas of the IFA's report (MTTFD from B10D, the 100-year cap, symmetrizing two channels, and Table
+  6.7 for subsystems in series), and its worked Examples 17 and 18 for what Category 3 with high MTTFD and low or
+  medium coverage reaches. The operations per year (the lid opened up to 20 times a working day) and the
+  contactors' durability are estimates; both are far from changing the result.
 - **Driver** ([`ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py),
   [`test_ylr_ac.py`](../../fast-track/control/tests/test_ylr_ac.py)). The interfaces come from IPG's YLR data sheet
   (rev 2/26) and the YLR-series command set already in `ftctl/hw/ipg.py`. The TCP port is the one two MIT-licensed
@@ -437,20 +469,24 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **ISO/TR 24119 itself wasn't read.** Its guard-count table comes from [Kasprzyczak 2023](https://doi.org/10.5604/01.3001.0053.9063), quoted through [Edison](edison/series-fault-masking/answer.md); the paper's
   site needs JavaScript and the BIS copy of the report returns 404. For the Category 3 and 4 coverage limits Edison
   cites the BGIA/IFA report on ISO 13849, which it indexes only as "Safety-related block diagram and FMEA" (2009).
-  The coverage figures are maxima from the simplified method, not a PL calculation for this machine, which nobody
-  has done.
+  The coverage figures are maxima from the simplified method.
+- **The PL estimate uses the IFA's guide, not ISO 13849-1 itself**, and its bar chart only as the guide's worked
+  examples show it. Omron's D4NS sheet was blocked (HTTP 403), so the estimate uses the IDEM INCH-3's B10D; the
+  D4NS needs its own. The 65 CCF points and the fault exclusion for the switch's one actuator are requirements on
+  the build, not checked here.
 - **The 100 × 100 and 120 × 120 mm plates are scaled by area** from the T3 plate's heaters (estimates).
 
 ## Files
 
 | File | What |
 |---|---|
-| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 90 rows; `out/gate-results.json` has each gate call |
+| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 92 rows; `out/gate-results.json` has each gate call |
 | [`power_budget.py`](power_budget.py) → [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
 | [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |
 | [`schedule.py`](schedule.py) → [`out/controls-schedule.md`](out/controls-schedule.md), `.json` | controls and circuits against `flat/`'s dates |
 | [`interlock_run.py`](interlock_run.py) → [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (also `python -m ftctl interlock --bought`), the glovebox's, and the own-input fixes on the SC10-2roe |
+| [`pl_estimate.py`](pl_estimate.py) → [`out/pl-estimate.md`](out/pl-estimate.md), `.json` | the lid function's PL by subsystem (ISO 13849-1, IFA method); `options.py` runs it |
 | [`cabinet_fit.py`](cabinet_fit.py) → [`out/cabinet-fit.md`](out/cabinet-fit.md), `.json` | the DIN-rail supplies' ventilation clearance on the back panel (2-D, from the CAD's numbers) |
 | [`out/lasers.txt`](out/lasers.txt) | the laser presets and what each needs (`python -m ftctl lasers`) |
 | [`edison/`](edison/) | two Edison rubber-duck queries with their answers and every artifact: wiring hours and a panel's full-load current (`wiring-hours-and-fla/`), series fault masking (`series-fault-masking/`) |
