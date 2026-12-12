@@ -239,7 +239,9 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 
 Sensitivity (`sensitivity` in the JSON): with AlSi10Mg's absorptivity 20 % lower than fitted, the 300 W set becomes
 laser-limited at 11.2 cm³/h (12.8 with no optics loss). With it 20 % higher, the set drops to 215 W at the same
-rate. The 200 W laser loses a third of its rate at 0.8 × A.
+rate. The 200 W laser loses a third of its rate at 0.8 × A. 316L, whose absorptivity is the less certain one, swings
+more: 6.8 / 8.7 / 9.7 cm³/h at 0.8 / 1.0 / 1.2 × A on the 300 W with the optics as drawn, and 4.3 / 5.6 / 6.8 on
+the 200 W. So for 316L the 300 W's lead over the 200 W holds across the range.
 
 ## Scan heads, lenses and cards
 
