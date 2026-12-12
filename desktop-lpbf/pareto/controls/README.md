@@ -32,8 +32,9 @@ gives is labeled an estimate.
    cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). By load it is 14.0 A at warm-up and 11.0 A held.
    Power-factor-corrected supplies sized to the load bring the nameplate sum to **15.9 A**, or **12.9 A** without
    the PC, for $390.64 at today's prices ([`EL-PSU-RIGHT`](options.csv)): SDR-480-24 for the heaters, 2 × HRP-150-15,
-   SDR-120-24 and HRP-150-48. The gate uses the nameplate sum, which is my reading of UL 508A practice (the panel's
-   full-load current is the sum of its loads' input ratings); Facilities may accept the load figure instead. The
+   SDR-120-24 and HRP-150-48. The gate uses the nameplate sum: a panel's full-load current is the sum of its loads'
+   rated input currents (NEC 409.20, NFPA 79, UL 508A practice; Edison's check agrees). Facilities may still accept the
+   load figure. The
    cabinet's mains cord must be 12 AWG with a 5-20P, not the 14 AWG drawn in C6 ([`EL-CORD-12AWG`](options.csv)).
    Switching every supply on at once draws about 198 A of cold-start inrush. Switch Q1-Q4 on in turn, which also
    protects the panel's 20 A breaker. A D-curve Q1 ([`EL-Q1-DCURVE`](options.csv), $145.17) protects only the
@@ -105,10 +106,9 @@ gives is labeled an estimate.
    PNOZ s4, LG5924 and SC10-2roe, with the YLR's two interlock loops, all **1,048,576** transitions keep emission off
    whenever a contact is open, and all 16 single faults are safe and detected. The G9SE's mismatch latch is from its
    instruction sheet. The other three are assumed to latch the same way, so check that in the manual of whichever
-   one is bought. A laser with one interlock loop (JPT,
-   Raycus) needs a contactor K5 with feedback on the relay's second output. With K5, every single fault is still
-   safe, but a welded first output goes undetected, so it needs a proof test. Without K5 it fails. A relay without
-   cross-monitoring fails: stuck contacts go undetected.
+   one is bought. A laser with one interlock loop (JPT, Raycus) needs a contactor K5 with feedback on the relay's
+   second output. With K5, every single fault is still safe, but a welded first output goes undetected, so it needs a
+   proof test. Without K5 it fails. A relay without cross-monitoring fails: stuck contacts go undetected.
 7. **Software: the YLR-300-AC driver is written and tested against a simulated unit.**
    [`ftctl/hw/ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py) talks to the laser over RS-232
    (57,600 8N1) or Ethernet (TCP 10001), with power set by the scan card's analog output (as drawn) or by serial
@@ -190,7 +190,7 @@ Order from stock on day 0:
 
 Use a lab spare PC, or buy one at a store. Don't order the base Dell, which ships Jan 12.
 
-Add "control cabinet built and checked" to `flat/`'s schedule. Start it when the panel parts arrive (about day 5),
+Add "control cabinet built and checked" to `flat/`'s schedule. Start it when the panel parts arrive (about Dec 21),
 and do the FT-0 part first: the panel, the heaters and the I/O for O₂, pressure and the argon valves (about 38 h).
 The back panel can be wired on the bench before the box arrives.
 
@@ -234,8 +234,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **Power budget** ([`power_budget.py`](power_budget.py)): FT-1's `electrical.json` loads; Mean Well's data sheets
   for every supply's efficiency, power factor, input current and inrush; IPG's and other makers' data sheets for the
   lasers (via `sourcing/2026-12-11-120v-lasers.md`); CB 154's circuits from R4939 sheet E1.0
-  ([`cb154-facility.md`](../../fast-track/day0/cb154-facility.md)). Two figures are estimates: the PC (3.0 A) and the
-  monitor (1.0 A).
+  ([`cb154-facility.md`](../../fast-track/day0/cb154-facility.md)). The PC's 3.0 A is the Dell's rated input
+  (owner's manual). The monitor's 1.0 A is an estimate. The YLR-300-AC's 8.8 A is GoPhotonics' 1,000 W input at
+  power factor 0.95, because IPG publishes no input current.
 - **Safety gate.** Each row that changes something the gate models is merged onto `gate.baseline()` with
   `gate.with_changes()` and checked with `gate.check()`. The gate is the safety run's
   (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.5 at `16588240`), and
@@ -274,9 +275,10 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   guide and a thesis), not the standards themselves, which are paywalled. Facilities decides. If they accept a
   measured load, the as-drawn supplies fit and `EL-PSU-RIGHT` becomes optional; it is cheap, so the recommendation
   stands.
-- **Inrush.** US plug-in breakers (QO, BR) are UL 489 breakers with maker-specific trip curves, so about 200 A for
-  under 1 ms is a credible nuisance trip but not a certain one ([Collin and Djokic 2024](https://doi.org/10.24084/repqj08.503),
-  via Edison). Staged switch-on also protects the panel's breaker; a D-curve Q1 protects only the cabinet's own.
+- **Inrush.** The 198 A figure is a sum of data-sheet peaks, and no breaker trip curve was modeled. US plug-in
+  breakers (QO, BR) are UL 489 breakers with maker-specific trip curves, so about 200 A for under 1 ms is a credible
+  nuisance trip but not a certain one ([Collin and Djokic 2024](https://doi.org/10.24084/repqj08.503), via Edison).
+  Staged switch-on also protects the panel's breaker; a D-curve Q1 protects only the cabinet's own.
 - **Neither borrowed circuit is confirmed.** Sheet E1.0 assigns 1PA-10 and 1PA-14 to the tensile tester and the
   particle sizer. Borrowing one works only if its instrument isn't installed yet, and only until it is.
 - **The used parts' listings were not re-read today**, because eBay blocks this runner and the rig. That covers the
@@ -289,7 +291,6 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **The YLR-300-AC's manual is not public.** The driver follows the YLR-series command set, and the arrival checks
   above list what to confirm on the unit.
 - **The 100 × 100 and 120 × 120 mm plates are scaled by area** from the T3 plate's heaters (estimates).
-- **The inrush figure is a sum of data-sheet peaks.** No breaker trip curve was modeled.
 
 ## Files
 
