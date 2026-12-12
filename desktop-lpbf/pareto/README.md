@@ -87,8 +87,11 @@ Run of 2026-12-12 21:21 UTC: **380,211 designs where BYU only assembles, 207,361
   if they alone are over ([`card_rule`](front/evaluate.py)). On the fastest mix, Xometry's share is $3,239, $38 over,
   so it goes on a PO, and the 8 T3-first points of the fastest mix go from 6.4–6.6 weeks to 8.8–9.0 and leave the front.
   4 L1c Ø40-then-T3 points join it. The fastest T3-first design in the run is now 7.9 weeks. The pick's weeks don't
-  move, because its T3 pieces aren't needed until after the Ø40 coupons. Moving one piece of the fastest mix to
-  another vendor would keep Xometry's share on a card, and that wasn't run. The same review moved the cabinet's
+  move, because its T3 pieces aren't needed until after the Ø40 coupons. The fastest mix could be kept on a card at
+  the same arrival: its arrival is set by MK-06c's 21 days, and MK-24 at Xometry's 21-day tier is $432 less than
+  expedited. Even then it goes a week behind the made-part order, so its T3-first points would come to 7.4–7.6 weeks.
+  Two of them (the 110 L/min recipe on the welded frame) would rejoin the front, and no pick changes. That mix isn't
+  a level of the run. The same review moved the cabinet's
   right-sized supplies (EL-PSU-RIGHT, $420 with tax) out of the facility work and into the all-in, adding about $500
   to every point.
 
@@ -510,7 +513,7 @@ The items from each child's not-done list that could move a number on this front
 | Bed and recoater (#388, PR 400) | The brush isn't simulated, multi-layer spreading isn't run, and the hopper DEM is coarse-grained. MISUMI, McMaster and Zoro prices weren't read |
 | Gas CFD (#389, PR 397) | The T3's share at 2.5 m/s rises 3–7 points per mesh level and doesn't converge. The recommended nozzles have no quotes (priced from the nearest quoted parts), and the exit's evenness needs a bench check |
 | Laser and process (#390, PR 399) | No live price for a new YLR-300-AC. The hurrySCAN's focusing lens is unknown, so the spot sizes assume a collimated beam. Running the hurrySCAN 25 dry at 300 W is unconfirmed. Most eBay prices come from snippets or mirrors |
-| Outsourced parts (#391, PR 404) | JLCCNC's prices are references until a person reviews them. Protolabs and Fictiv need accounts. The `mix_cheap` level carries the early $1,631–1,773; the final per-piece picks sum to about $1,400. The fastest mix's Xometry pieces ($3,239) are $38 over a card, so they go on a PO; a mix kept under each vendor's card limit wasn't searched |
+| Outsourced parts (#391, PR 404) | JLCCNC's prices are references until a person reviews them. Protolabs and Fictiv need accounts. The `mix_cheap` level carries the early $1,631–1,773; the final per-piece picks sum to about $1,400. The fastest mix's Xometry pieces ($3,239) are $38 over a card, so they go on a PO. A mix with the same arrival fits a card (MK-24 at Xometry's 21-day tier); it isn't a level |
 | Controls (#392, PR 403) | No UL 508A panel-shop quote, and every hour is an estimate. Facilities hasn't confirmed a circuit. IPG hasn't rated the YLR's interlock loops |
 | Commercial machines (#393, PR 405) | No seller contacted. Class 1 isn't verified for any machine, and most lead times aren't published |
 | Optimizer (#394, PR 396) | Superseded by this run, except the two gas knobs it left out (the slot's height and the gap) |
