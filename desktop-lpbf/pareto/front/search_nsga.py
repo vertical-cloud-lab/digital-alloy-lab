@@ -1,7 +1,7 @@
 """Sobol + NSGA-II (pymoo) over the whole design space, as a check on run_front.py's enumeration.
 
 run_front.py enumerates every trade-off variable but holds six toggles (site, handling, cylinder, pump, controls,
-monitoring) at the lean FT-1's choice. Here every variable moves (about 78 million combinations before the
+monitoring) at the lean FT-1's choice. Here every variable moves (about 584 million combinations before the
 constraints). Each design is an integer vector (one level index per variable). The first population is a scrambled
 Sobol sample. Constraints: feasible() and the strict safety gate (g > 0 = violated). Objectives as the front: maximize
 function, minimize expected weeks, minimize expected price.

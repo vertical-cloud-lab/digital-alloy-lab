@@ -58,7 +58,7 @@ Run: `python run_front.py` (about 4 minutes on 4 cores; it also runs `knee.py` a
 
 ## The objectives (details in `design_space.md`)
 
-- **Safety, pass/fail.** This is the safety run's `gate.py` 1.10 (`desktop-lpbf/pareto/safety/`, merged into this
+- **Safety, pass/fail.** This is the safety run's `gate.py` 1.11 (`desktop-lpbf/pareto/safety/`, merged into this
   branch), with 48 rules across laser, gas, powder and electrical. It fails closed: a field left unstated, or one
   inherited across a change of type, fails. [`gatelink.py`](gatelink.py) describes each design
   in the gate's schema and merges it onto `gate.baseline()`. What a design leaves unknown stays unknown, so the gate
@@ -105,12 +105,12 @@ Every level in `space.py` and every price line in `bom/` carries a status (`quot
 
 ## The search
 
-- **Done:** a full enumeration of the trade-off variables, 215,462 designs (assembled, plus the commercial run's
-  bought machines) on 4 processes. The six toggles that only add or remove a known line (site safety items, powder
+- **Done:** a full enumeration of the trade-off variables, 316,849 designs (316,800 assembled, plus the commercial
+  run's 49 bought machines) on 4 processes. The six toggles that only add or remove a known line (site safety items, powder
   handling, cylinder restraint, sample pump, control PC, monitoring) are held at the lean FT-1's choice. With them
   free, the feasible space has about 8.9 million assembled designs.
 - **Done:** Sobol + NSGA-II (pymoo 0.6.2; population 256, 100 generations, 3 seeds) over all 20 variables. That is
-  about 78 million combinations before the constraints. It found the same front shape
+  about 584 million combinations before the constraints. It found the same front shape
   ([`nsga/README.md`](nsga/README.md)); its only new front points swap in CB 154's own glovebox and a lab PC, if
   both are free.
 - **Multi-objective BO on the expensive simulation:** SAASBO (BoTorch `SaasFullyBayesianSingleTaskGP`, NUTS) with
