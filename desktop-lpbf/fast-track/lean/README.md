@@ -139,7 +139,7 @@ The 600 W heater supply, the X-LSM150B and the Ø100 window stay as in B ([below
 - **C1, the RTC4's PC:** a refurbished OptiPlex 7060 tower, $415–600. No PC is assumed free.
 - **C5 split:** Zaber's own 48 V supply goes on the Zaber order ($112). The 24 V supply and its 12 V converter come
   from Mouser ($114–129).
-- **M1e split:** the X-USBDC (about $46 of M1e's $107.10; the split is an estimate) goes on the Zaber order. The
+- **M1e split:** the X-USBDC ($46 of M1e's $107.10, lead time 1–5 days on Zaber's page on Dec 12) goes on the Zaber order. The
   cordset ($19.82) comes from Tameson, and the field-wireable M8 male ($41.28) is in M1e's high end only, since the
   junction box may take its place.
 - **M3 is priced without the hopper's made pieces:** $30–80 for the vibration motor, rivets, blade cord, ties and
@@ -328,6 +328,9 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
   - The largest order is Zaber's: $3,162, or $3,398 with tax. It stays on a card only if Zaber's shipping is under
     $102, so ask Zaber for the freight before ordering.
   - If it has to go on a purchase order instead, first coupons don't move (the stage isn't on the critical path).
+  - Zaber is closed Dec 25, Dec 28 and Jan 1, with limited service Dec 24 to Jan 1, and says lead times may run
+    longer than listed until Jan 4. On Dec 12 its pages listed the X-LSM150B-E03 at $3,004 and the X-USBDC at $46,
+    both with a 1–5 day lead time, so an order on Dec 14 should ship before the break.
 - **McMaster is two orders a week apart.** The first goes on Dec 14 for S1, S2 and the early lines, the second on
   Dec 21 for FT-0, as `orders/mock_orders.py` staggers a vendor over the limit. If purchasing calls that a split, one
   purchase order on Dec 14 leaves variant 1's dates unchanged and moves variant 2's early end to Jan 19.

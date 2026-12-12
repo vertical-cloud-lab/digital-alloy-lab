@@ -311,7 +311,7 @@ def bought_lines():
         st = MO.stage_of(i, r)
         lo, hi = q * float(r["unit_low"]), q * float(r["unit_high"])
         if i == "M1e":     # the cordset ($19.82) and, at the high end, the field-wireable M8 male ($41.28, Digi-Key);
-            lo, hi = 19.82, 19.82 + 41.28       # the X-USBDC (about $46 of $107.10) goes on Zaber's order: ZU1
+            lo, hi = 19.82, 19.82 + 41.28       # the X-USBDC ($46 of $107.10) goes on Zaber's order: ZU1
         item = r["item"]
         if i == "M3":           # less the hopper's made pieces (MK-08a-e), which the made-parts lines price
             lo, hi = 30.0, 80.0
@@ -344,8 +344,8 @@ def bought_lines():
     out.append(line("C5a", 1, "FT-1", "Zaber PS14S-48V37 (48 V 3.75 A) for the X-LSM150B", "Zaber", 112.0, 112.0,
                     "C5's 48 V supply, on the Zaber order", "parts.csv C5 basis (Zaber $112)"))
     out.append(line("ZU1", 1, "FT-1", "Zaber X-USBDC (M8 female to USB-A, 2 m): the PC to the X-LSM150B", "Zaber",
-                    46.0, 46.0, "M1e's Zaber part, bought from Zaber", "parts.csv M1e ($107.10 with the cordset and "
-                    "the M8 male; the split is an estimate)", gate="stages arrive"))
+                    46.0, 46.0, "M1e's Zaber part, bought from Zaber", "zaber.com/products/accessories/X-USBDC: $46, "
+                    "lead time 1-5 days (read 2026-12-12 05:14 UTC)", gate="stages arrive"))
     lo, hi = price("c5_mouser")
     out.append(line("C5b", 1, "FT-1", "Mean Well SDR-240-24 (24 V 10 A DIN) and a DDR-30G-12 converter", "Mouser",
                     lo + 20.0, hi + 35.0, "C5's 24 V control supply at Mouser's price, and its 12 V converter",
