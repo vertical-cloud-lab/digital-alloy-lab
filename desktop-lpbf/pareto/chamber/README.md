@@ -306,6 +306,12 @@ kind of source its metrics rest on.
     entrance face 57 mm from the lens axis). So the modeled flange stands 46 mm nearer the −x wall than the real
     one, partly over the head plate's notch for the input stack, which leaves it less support than it would have.
     The lever arm from the flange to the head's center of mass is the same.
+  - A check puts the head and its flange where FT-1 has them and cuts the plug window (`_mk09w2r`). With both legs
+    sprung it gives 58.4 Hz, the same as the centered model. With one spring set an angle it returned an erratic
+    first mode: the flange's free top corner moving at 0, 39.6 and 133 Hz at soft, middle and stiff joints, which
+    doesn't follow the joint stiffness. At 11 and 13 mm the model would not mesh (ccx rejected elements). So that
+    case is taken as a solver artifact. Its true value at the real position is not known, though the both-legs
+    agreement suggests it is close to the centered 89.2 Hz.
   - The flange's fit is checked in FT-1's CAD model ([`out/fit_checks.md`](out/fit_checks.md)). Its holes, its
     screws into the head plate and SCANLAB's real hole pattern are not drawn. The input stack mounts on the
     flange's outer face, between the gussets, as on FT-1's MK-09a. In FT-1's model the flange covers the head's

@@ -23,6 +23,12 @@ flange, at z = 348.1 as in ft_struct):
                bonded to the frame (bolted at ~75 mm pitch; the lid is not counted), the four posts running on up to
                two 30 x 60 bridge beams under a 12.7 mm head plate. 460 x 380 mm outside, the box's top rails at z 237.
   panel_open   the same frame without its panels: what the panels buy.
+  portal_*     the bolted plate portal (geo_plate_portal): laser-cut walls and a head plate joined by angles, each its
+               own member (angle_layout). Suffix _mk09: the head hangs by its entrance face (M6 screws and pins, FT-1's
+               MK-09a) from a 12 mm flange standing on the head plate, tied to the flange only, as FT-1 hangs it; the
+               other runs tie the head's base to the head plate. _mk09 has FT-1's two bolted gussets, _mk09w four
+               welded ones, _mk09w2 six (two beside the head), _mk09w2r the same with the head where ft_model puts it
+               (46.3 mm toward +x of the centered head the other runs use) and the flange's window for its plugs.
 Joint stiffness cases: the repo's single-bracket range (soft 1e6 N mm/rad and 1e4 N/mm, middle 3e6 / 2e4, stiff
 1e7 / 5e4), a plate edge bolted with several screws (3e7 / 1e5, estimate) and rigid.
 
@@ -293,7 +299,7 @@ def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=Fals
                 e.append((f"head angle front x{xc:.0f}", box(xc - 30.0, xc + 30.0, yi_f, yi_f + 40.0, zt0 - 40.0, zt0)))
         for n, b in e:
             G.append(dict(name=n, kind="post", bodies=[(n, b)], mats=[ANGLE_BLOCK_MAT if layout else al], env=("box", tuple(_bb(b)))))
-    head_face, weld, mk_note = None, False, ""
+    head_face, weld, mk_note, real, hdx, hdy = None, False, "", False, 0.0, 0.0
     if mk09:
         # the head hangs by its entrance face (-x) from an MK-09a-style flange plate, as on FT-1's gantry (SCANLAB's
         # drawing: M6 screws and 6 h6 pins in that face): 12 mm 6061, 278 x 120, standing on the head plate, with
@@ -301,10 +307,17 @@ def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=Fals
         # the bottom edge; drawn square) and 12 mm gussets on its outer face, clear of the input stack's notch (y -80..20).
         # The head is tied to the flange only. mk09=True: FT-1's way, 2 gussets 80 mm deep, bolted (each its own joint);
         # mk09=(gusset y's, depth, welded): welded gussets are held stiff to the flange (their feet stay joints)
-        gys, gb, weld, gyi, gbi = (tuple(mk09) + ((), 0.0))[:5] if isinstance(mk09, tuple) else ((-139.0, 127.0), 80.0, False, (), 0.0)
-        xh = -S.HEAD["size"][0] / 2.0                 # the entrance face
+        gys, gb, weld, gyi, gbi, real = (tuple(mk09) + ((), 0.0, False))[:6] if isinstance(mk09, tuple) else ((-139.0, 127.0), 80.0, False, (), 0.0, False)
+        # real: the head where ft_model puts it (entrance face 57.15 from the lens axis, so 46.3 mm toward +x of the
+        # centered head every other run uses; its sides at y -79.88 and +60.12), and the flange's window for the head's
+        # DB-25 and DB-9 plugs and their cables (fit_checks.py flange: y -8.4..47.3, from 87.6 above the head's bottom
+        # up through the flange's top edge)
+        hdx, hdy = (S.HEAD["size"][0] / 2.0 - 57.15, -9.88) if real else (0.0, 0.0)
+        xh = -S.HEAD["size"][0] / 2.0 + hdx           # the entrance face
         fname = "head flange (MK-09a style)"
         fl = box(xh - 12.0, xh, -139.0, 139.0, Z_HB, Z_HB + 120.0).cut(box(xh - 13.0, xh + 1.0, -56.0, -4.0, Z_HB - 1.0, Z_HB + 56.0))
+        if real:
+            fl = fl.cut(box(xh - 13.0, xh + 1.0, -8.4, 47.3, Z_HB + 87.6, Z_HB + 121.0))
         G.append(dict(name=fname, kind="mount", bodies=[("head flange", fl)], mats=[al], env=("box", tuple(_bb(fl)))))
         for yg in gys:
             assert yg + 12.0 <= -80.0 or yg >= 20.0 or xh - 12.0 - gb >= -105.0, "a gusset in the input stack's notch"
@@ -316,8 +329,9 @@ def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=Fals
             gz = (cq.Workplane("XZ", origin=(0, yg + 12.0, 0)).polyline([(xh, Z_HB), (xh + gbi, Z_HB), (xh, Z_HB + 100.0)])
                   .close().extrude(12.0).val())
             G.append(dict(name=f"head flange gusset in y{yg + 6:.0f}", kind="mount", bodies=[("gusset", gz)], mats=[al], env=("box", tuple(_bb(gz)))))
-        head_face = dict(x=xh, y=(-70.0, 70.0), z=(Z_HB, Z_HB + 120.0), notch=(-30.0, 26.0, Z_HB + 56.0))
-        mk_note = (f"; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, "
+        head_face = dict(x=xh, y=(-70.0 + hdy, 70.0 + hdy), z=(Z_HB, Z_HB + 120.0), notch=(-30.0, 26.0, Z_HB + 56.0))
+        mk_note = ("; the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs" if real else "") + (
+                   f"; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, "
                    f"{len(gys)} gussets {gb:.0f} mm deep outside" + (f" and {len(gyi)} {gbi:.0f} mm deep beside the head" if gyi else "")
                    + f", {'welded to it' if weld else 'bolted'}, tied to the flange only")
     home = {}
@@ -329,7 +343,10 @@ def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=Fals
         home = {g["name"]: h for g in G for pre, h in HOME if g["name"].startswith(pre)}
     if weld:                                          # welded gussets: their weld to the flange held stiff
         home.update({g["name"]: fname for g in G if g["name"].startswith("head flange gusset")})
-    return dict(G=G, held=[], posts=[], head=head_data(), feet_z=feet_z, feet_box=fb, head_group=3, home=home, head_face=head_face,
+    hd = head_data()
+    if real:                                           # the head's own mass where ft_model puts it (the lens stays on the axis)
+        hd["c_head"] = hd["c_head"] + np.array([hdx, hdy, 0.0])
+    return dict(G=G, held=[], posts=[], head=hd, feet_z=feet_z, feet_box=fb, head_group=3, home=home, head_face=head_face,
                 rigid_classes=("angle-home",) if one_leg or weld else (),
                 note=(label or "bolted portal of 12.7 mm 6061 plates") + (f"; walls {t:.2f} mm {wm['label']}, head plate {head_t:.1f} mm 6061" if (tw or wmat) else "")
                      + f": side walls at x -{xn:.0f}/+{xw:.0f}, back wall at y {yb:.0f}, {zt0 - zb:.0f} mm tall, "
@@ -365,6 +382,7 @@ MK09W = ((-139.0, -100.0, 28.0, 127.0), 120.0, True)   # a stiffer head flange: 
 # the same and 2 more beside the head, 100 mm deep; the outer one at y 28 moved to y 48 (FT-1's own full gusset is at
 # script y 52): in FT-1's model the input stack's rail and the head's DB-9 plug reach y 37 (fit_checks.py flange)
 MK09W2 = ((-139.0, -100.0, 48.0, 127.0), 120.0, True, (-95.0, 80.0), 100.0)
+MK09W2R = MK09W2 + (True,)                              # the same at the head's real position, with the plugs' window
 FOOT_N, FOOT_L = 5, 80.0        # the design's feet: five 80 mm foot angles a wall (four 100 mm ones gave 58.8 Hz with both legs sprung)
 
 
@@ -582,6 +600,12 @@ def run(geom, hmax=10.0, which=("soft", "middle", "stiff", "plate_edge", "rigid"
                                                                      one_leg=True, layout=True, foot_l=80.0, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "portal_ft1_front5_st6_L3_f80": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL, edges=3,
                                                                     layout=True, foot_l=80.0, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_al10_L3j_f80_mk09w2r": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=9.53, edges=3,
+                                                                              one_leg=True, layout=True, foot_l=80.0, mk09=MK09W2R,
+                                                                              label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_al10_L3_f80_mk09w2r": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=9.53, edges=3,
+                                                                             layout=True, foot_l=80.0, mk09=MK09W2R,
+                                                                             label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "portal_ft1_front5_st6_L3j_f80_mk09w2": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL,
                                                                             edges=3, one_leg=True, layout=True, foot_l=80.0, mk09=MK09W2,
                                                                             label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
