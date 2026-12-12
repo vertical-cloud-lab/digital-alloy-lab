@@ -95,9 +95,11 @@ def main():
             r = min(c, key=lambda r: (num(r["cost_exp_usd"]), num(r[lead_col])))
             picks.append((pid, r))
             if "-oshcut-flat-" in r["option_id"]:
-                osh.add("MP-order-oshcut-" + r["option_id"].rsplit("-flat-", 1)[-1])
-        fee = sum(num(fees[("OSH Cut", k)]["cost_exp_usd"], 0) for k in osh if ("OSH Cut", k) in fees)
-        return picks, miss, fee, sorted(osh)
+                osh.add(("OSH Cut", "MP-order-oshcut-" + r["option_id"].rsplit("-flat-", 1)[-1]))
+            elif "-jlccnc" in r["option_id"]:
+                osh.add(("JLCCNC", "MP-order-jlccnc-ups"))       # the order's UPS shipping, once
+        fee = sum(num(fees[k]["cost_exp_usd"], 0) for k in osh if k in fees)
+        return picks, miss, fee, sorted(k[1] for k in osh)
 
     trade = []
     for lead_col in ("lead_days_exp", "lead_days_high"):
@@ -149,7 +151,7 @@ def main():
             safety_notes="every pick passes the made-parts safety screen (metal where the beam, argon or powder is)",
             function_metrics=jdump({"pieces": len(picks), "no_in_time_quote": miss, "need_shift_days": shift,
                                     "picked_on": lead_col.replace("lead_days_", ""), "simplified_variants": simp,
-                                    "order_charges_usd": round(fee, 2), "osh_cut_orders": osh,
+                                    "order_charges_usd": round(fee, 2), "order_rows": osh,
                                     "states": list(sts)}),
             status="quote", source_url="desktop-lpbf/pareto/outsourced-parts/out/best_bundles.csv; out/best.md",
             read_utc="2026-12-12",

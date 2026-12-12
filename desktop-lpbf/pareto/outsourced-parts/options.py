@@ -10,7 +10,8 @@ Sources, all on the fast-track branch unless said otherwise:
   - this study's own fresh quotes and fits, when present (out/fresh_options.csv from fresh.py,
     out/predicted_options.csv from variants.py), catalog parts (out/catalog_options.csv from catalog.py) and OSH Cut's
     API quotes for MK-09g and MK-15d (out/oshcut_options.csv from oshcut_more.py) and for the cube's MK-01c, MK-08f
-    and MK-12b drawn the flat study's way (out/oshcut_cube_options.csv from oshcut_cube.py).
+    and MK-12b drawn the flat study's way (out/oshcut_cube_options.csv from oshcut_cube.py), and JLCCNC's quotes for
+    four simplified pieces with their drawings attached (out/jlccnc_options.csv from jlccnc_drawings.py).
 The complexity metrics come from out/inventory.csv (inventory.py).
 
 Conventions (README.md "Methods"):
@@ -495,11 +496,16 @@ def order_rows():
                        read_utc="2026-12-11", notes="the lean run's Dec 12 cart: Standard $1,028.84, Expedited "
                                                     "$1,388.97, Priority Rush $1,491.84 (lean/oshcut/lean_carts.csv)"))
     out.append(row(option_id="MP-order-jlccnc-ups", description="JLCCNC order shipping, UPS Express Saver DDP",
-                   vendor="JLCCNC", part_numbers="order", qty=1, cost_low_usd=36.20, cost_exp_usd=36.20,
-                   cost_high_usd=36.20, lead_days_low=0, lead_days_exp=0, lead_days_high=0, byu_hours=0,
-                   safety_pass="na", function_metrics=jdump({"per": "order"}), status="quote",
-                   source_url=f"{REL}quotes/quotes.csv (JLCCNC batch 2)", read_utc="2026-12-11T04:35:56Z",
-                   notes="duties paid; per order"))
+                   vendor="JLCCNC", part_numbers="order", qty=1, cost_low_usd=24.82, cost_exp_usd=40.29,
+                   cost_high_usd=94.79, lead_days_low=0, lead_days_exp=0, lead_days_high=0, byu_hours=0,
+                   safety_pass="na", function_metrics=jdump({"per": "order", "weight_kg_exp": 1.7}), status="quote",
+                   source_url=(f"{REL}quotes/quotes.csv (JLCCNC batches 1 and 2); desktop-lpbf/pareto/outsourced-parts/"
+                               "out/jlccnc/jlccnc_dec12.json; desktop-lpbf/pareto/outsourced-parts/out/jlccnc/"
+                               "order_all_four.png"),
+                   read_utc="2026-12-12T10:07:21Z",
+                   notes="duties paid; per order; exp = the four simplified pieces quoted with drawings (MK-10a-S, "
+                         "MK-10c-S, MK-22b-S, MK-15c-S; 1.7 kg) on Dec 12; low = one of them alone; high = Dec 11's "
+                         "19 pieces of both batches, 1 each (batch 2 alone was $36.20)"))
     return out
 
 
@@ -541,7 +547,7 @@ def main():
     rows += lab_rows(inv)
     fresh_ids = set()
     for extra in ("fresh_options.csv", "predicted_options.csv", "catalog_options.csv", "oshcut_options.csv",
-                  "oshcut_cube_options.csv"):
+                  "oshcut_cube_options.csv", "jlccnc_options.csv"):
         p = OUT / extra
         if p.exists():
             got = read_csv(p)

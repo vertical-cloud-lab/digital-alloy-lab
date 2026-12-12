@@ -4,36 +4,36 @@ From `options.csv`: per piece, the cheapest vendor quote made with the drawing's
 
 | scope | pieces with an in-time quote | parts $ | order charges $ | total $ | BYU hours | latest in hand (days after Dec 14) | no in-time quote |
 |---|---|---|---|---|---|---|---|
-| S1 | 11 | 923.23 | 2.55 | 925.78 | 5.3 | 9 | - |
-| S1 + S2 | 18 | 2,364.40 | 2.55 | 2,366.95 | 10.3 | 14 | - |
-| through FT-0 | 33 | 4,030.98 | 2.55 | 4,033.53 | 23.2 | 21 | - |
-| through FT-1 (first print) | 43 | 4,499.49 | 2.55 | 4,502.04 | 27.9 | 21 | - |
+| S1 | 11 | 623.61 | 42.84 | 666.45 | 5.3 | 14 | - |
+| S1 + S2 | 18 | 1,008.35 | 42.84 | 1,051.19 | 10.3 | 14 | - |
+| through FT-0 | 33 | 2,674.93 | 42.84 | 2,717.77 | 23.2 | 21 | - |
+| through FT-1 (first print) | 43 | 2,982.32 | 42.84 | 3,025.16 | 27.9 | 22 | - |
 | FT-1T3 add-on | 22 | 2,383.14 | 2.55 | 2,385.69 | 15.1 | 23 | - |
 | FT-1V add-on | 14 | 3,279.82 | 0.00 | 3,279.82 | 5.1 | 23 | - |
-| all 79 pieces | 79 | 10,162.45 | 2.55 | 10,165.00 | 48.0 | 23 | - |
+| all 79 pieces | 79 | 8,645.28 | 42.84 | 8,688.12 | 48.0 | 23 | - |
 
 Floors: the same, but also taking the quotes made from the model alone (JLCCNC and SendCutSend CNC, with no tolerances, threads or finish given; JLCCNC has a person review the price within 2-4 hours) and the prints (Craftcloud, JLC3DP):
 
 | scope | pieces | parts $ | order charges $ | total $ | BYU hours | latest in hand | no in-time quote |
 |---|---|---|---|---|---|---|---|
-| through FT-1 (first print) | 43 | 2,783.00 | 38.75 | 2,821.75 | 26.2 | 21 | - |
-| all 79 pieces | 79 | 7,204.43 | 38.75 | 7,243.18 | 49.2 | 23 | - |
+| through FT-1 (first print) | 43 | 2,020.57 | 42.84 | 2,063.41 | 26.2 | 21 | - |
+| all 79 pieces | 79 | 6,442.00 | 42.84 | 6,484.84 | 49.2 | 23 | - |
 
 The price of the schedule, through FT-1 (`best_tradeoff.csv`): every piece's need date moved by the same number of days, the cheapest in-time quote with the drawing's fits picked again. 'exp' is the vendor's date; 'high' adds two business days of slip.
 
 | need dates moved (days) | total $ (exp) | latest in hand (exp) | no quote in time (exp) | total $ (high) | latest in hand (high) | no quote in time (high) |
 |---|---|---|---|---|---|---|
-| -7 | 7,160.14 | 14 | - | 9,375.95 | 15 | MK-07 |
-| -5 | 7,160.14 | 14 | - | 7,688.28 | 15 | - |
-| -3 | 7,160.14 | 14 | - | 7,688.28 | 15 | - |
-| +0 | 4,502.04 | 21 | - | 6,209.92 | 23 | - |
-| +3 | 4,497.35 | 23 | - | 4,502.04 | 23 | - |
-| +5 | 3,618.51 | 23 | - | 4,497.35 | 25 | - |
-| +7 | 3,618.51 | 23 | - | 3,618.51 | 25 | - |
-| +10 | 3,618.51 | 23 | - | 3,618.51 | 25 | - |
-| +14 | 3,618.51 | 23 | - | 3,618.51 | 25 | - |
+| -7 | 4,830.10 | 14 | - | 9,375.95 | 15 | MK-07 |
+| -5 | 4,830.10 | 14 | - | 7,688.28 | 15 | - |
+| -3 | 4,830.10 | 14 | - | 7,688.28 | 15 | - |
+| +0 | 3,025.16 | 22 | - | 4,823.42 | 23 | - |
+| +3 | 3,020.47 | 23 | - | 3,106.05 | 25 | - |
+| +5 | 3,005.90 | 23 | - | 3,020.47 | 25 | - |
+| +7 | 2,981.64 | 23 | - | 3,005.90 | 25 | - |
+| +10 | 2,981.64 | 23 | - | 2,981.64 | 25 | - |
+| +14 | 2,981.64 | 23 | - | 2,981.64 | 25 | - |
 
-Through FT-1 with no need date (the cheapest quote of each piece, any lead): $3,618.51 for 43 pieces, latest in hand day 23.
+Through FT-1 with no need date (the cheapest quote of each piece, any lead): $2,981.64 for 43 pieces, latest in hand day 23.
 
 | piece | state | qty | need (days) | best in-time route | $ | days | BYU h | Xometry standard as drawn $ | cheapest any lead | floor in time |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -47,14 +47,14 @@ Through FT-1 with no need date (the cheapest quote of each piece, any lead): $3,
 | MK-18a | S1 | 1 | 16 | SendCutSend, 18a-sendcutsend-flat | 13.92 | 3 | 0.42 | 254.08 | SendCutSend, 18a-sendcutsend-flat $13.92, 3 d | SendCutSend, 18a-sendcutsend-flat $13.92, 3 d |
 | MK-18b | S1 | 2 | 16 | SendCutSend, 18b-sendcutsend-flat | 17.70 | 3 | 0.35 | 272.38 | SendCutSend, 18b-sendcutsend-flat $17.7, 3 d | SendCutSend, 18b-sendcutsend-flat $17.7, 3 d |
 | MK-22a | S1 | 1 | 16 | SendCutSend, 22a-sendcutsend-flat | 10.89 | 3 | 0.25 | 161.39 | SendCutSend, 22a-sendcutsend-flat $10.89, 3 d | SendCutSend, 22a-sendcutsend-flat $10.89, 3 d |
-| MK-22b | S1 | 1 | 16 | Xometry CNC, standard (simplified) | 371.99 | 9 | 0.5 | 466.88 | Xometry CNC, economy $205.19, 21 d | JLCCNC, 22b-jlccnc-standard $47.22, 15 d |
+| MK-22b | S1 | 1 | 16 | JLCCNC, 22b-S-jlccnc-standard-q1 (simplified) | 72.37 | 14 | 0.5 | 466.88 | JLCCNC, 22b-S-jlccnc-economic-q1 $64.67, 22 d | JLCCNC, 22b-jlccnc-standard $47.22, 15 d |
 | MK-02a | S2 | 1 | 16 | SendCutSend, 02a-sendcutsend-flat | 47.84 | 3 | 1.9 | 295.98 | SendCutSend, 02a-sendcutsend-flat $47.84, 3 d | JLCCNC, 02a-jlccnc-standard $30.69, 15 d |
 | MK-02b | S2 | 1 | 16 | SendCutSend, 02b-sendcutsend-flat | 46.32 | 3 | 0.6 | 312.14 | SendCutSend, 02b-sendcutsend-flat $46.32, 3 d | SendCutSend, 02b-sendcutsend-flat $46.32, 3 d |
 | MK-02c | S2 | 1 | 16 | OSH Cut flat, standard | 32.88 | 4 | 0.25 | 202.08 | OSH Cut flat, standard $32.88, 4 d | OSH Cut flat, standard $32.88, 4 d |
 | MK-02d | S2 | 1 | 16 | SendCutSend, 02d-sendcutsend-flat | 33.45 | 3 | 0.3 | 233.02 | SendCutSend, 02d-sendcutsend-flat $33.45, 3 d | SendCutSend, 02d-sendcutsend-flat $33.45, 3 d |
 | MK-02e | S2 | 1 | 16 | OSH Cut flat, standard | 43.21 | 4 | 0.25 | 228.4 | OSH Cut flat, standard $43.21, 4 d | OSH Cut flat, standard $43.21, 4 d |
-| MK-10a | S2 | 1 | 16 | Xometry CNC, standard (simplified) | 850.03 | 14 | 1.0 | 1018.49 | Xometry CNC, economy $318.09, 21 d | Xometry CNC, standard $850.03, 14 d |
-| MK-10c | S2 | 1 | 16 | Xometry CNC, standard (simplified) | 387.44 | 9 | 0.67 | 707.62 | Xometry CNC, economy $221.91, 21 d | JLCCNC, 10c-jlccnc-standard $82.56, 15 d |
+| MK-10a | S2 | 1 | 16 | JLCCNC, 10a-S-jlccnc-standard-q1 (simplified) | 87.60 | 14 | 1.0 | 1018.49 | JLCCNC, 10a-S-jlccnc-economic-q1 $80.43, 22 d | JLCCNC, 10a-S-jlccnc-standard-q1 $87.6, 14 d |
+| MK-10c | S2 | 1 | 16 | JLCCNC, 10c-S-jlccnc-standard-q1 (simplified) | 93.44 | 14 | 0.67 | 707.62 | JLCCNC, 10c-S-jlccnc-economic-q1 $84.05, 22 d | JLCCNC, 10c-jlccnc-standard $82.56, 15 d |
 | MK-03 | FT-0 | 1 | 21 | Xometry CNC, economy (simplified) | 222.28 | 21 | 0.75 | 405.37 | Xometry CNC, economy $222.28, 21 d | JLCCNC, 03-jlccnc-standard $52.7, 15 d |
 | MK-03s | FT-0 | 4 | 21 | McMaster, 03s-mcmaster-macor-rod | 68.59 | 3 | 2.18 |  | McMaster, 03s-mcmaster-macor-rod $68.59, 3 d | McMaster, 03s-mcmaster-macor-rod $68.59, 3 d |
 | MK-04 | FT-0 | 1 | 21 | Xometry CNC, economy (simplified) | 205.64 | 21 | 0.5 | 383.2 | Xometry CNC, economy $205.64, 21 d | JLCCNC, 04-jlccnc-standard $28.85, 15 d |
@@ -78,7 +78,7 @@ Through FT-1 with no need date (the cheapest quote of each piece, any lead): $3,
 | MK-12 | FT-1 | 1 | 23 | OSH Cut flat, standard | 22.68 | 4 | 0.25 | 282.91 | OSH Cut flat, standard $22.68, 4 d | OSH Cut flat, standard $22.68, 4 d |
 | MK-15a | FT-1 | 1 | 23 | OSH Cut flat, standard | 93.80 | 4 | 0.25 | 246.41 | OSH Cut flat, standard $93.8, 4 d | OSH Cut flat, standard $93.8, 4 d |
 | MK-15b | FT-1 | 1 | 23 | SendCutSend, 15b-sendcutsend-flat | 68.87 | 4 | 0.35 | 170.49 | SendCutSend, 15b-sendcutsend-flat $68.87, 4 d | JLC3DP, 15b-print-jlc3dp-pa12-mjf-sls-cheapest $23.07, 21 d |
-| MK-15c | FT-1 | 1 | 23 | Xometry CNC, economy (simplified) | 226.54 | 21 | 0.58 | 498.35 | Xometry CNC, economy $226.54, 21 d | JLCCNC, 15c-jlccnc-standard $45.71, 15 d |
+| MK-15c | FT-1 | 1 | 23 | JLCCNC, 15c-S-jlccnc-economic-q1 (simplified) | 65.42 | 22 | 0.58 | 498.35 | JLCCNC, 15c-S-jlccnc-economic-q1 $65.42, 22 d | JLCCNC, 15c-jlccnc-standard $45.71, 15 d |
 | MK-15d | FT-1 | 1 | 23 | OSH Cut flat, MP MK 15d oshcut standby | 23.69 | 21 | 0.25 | 250.45 | OSH Cut flat, MP MK 15d oshcut standby $23.69, 21 d | OSH Cut flat, MP MK 15d oshcut standby $23.69, 21 d |
 | MK-06c | FT-1T3 | 1 | 23 | Xometry CNC, economy | 265.31 | 23 | 0.25 | 752.44 | Xometry CNC, economy $265.31, 23 d | Xometry CNC, economy $265.31, 23 d |
 | MK-06d | FT-1T3 | 1 | 23 | Xometry CNC, economy | 216.78 | 22 | 0.25 | 516.27 | Xometry CNC, economy $216.78, 22 d | Xometry CNC, economy $216.78, 22 d |
