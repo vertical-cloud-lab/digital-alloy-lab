@@ -1,6 +1,6 @@
 {
- "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at fc69da62",
- "gate_version": "1.8",
+ "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at e4a70a13",
+ "gate_version": "1.9",
  "results": [
   {
    "option_id": "EL-CIRC-A-PC",
@@ -2175,13 +2175,13 @@
      {
       "rule": "LAS-06",
       "text": "Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. Plain reed switches, microswitches and software do not count.",
-      "why": "lid is marked interlocked but no safety-rated device is on it",
+      "why": "lid is marked interlocked but no safety-rated device names it",
       "source": "ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md \u00a72"
      },
      {
       "rule": "LAS-06",
       "text": "Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. Plain reed switches, microswitches and software do not count.",
-      "why": "beam tube is marked interlocked but no safety-rated device is on it",
+      "why": "beam tube is marked interlocked but no safety-rated device names it",
       "source": "ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md \u00a72"
      },
      {
@@ -2469,7 +2469,7 @@
     "failed": [
      {
       "rule": "GAS-02",
-      "text": "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation. The design says where the supply is and how many cylinders are connected, and the gas it flows comes from them (1.8).",
+      "text": "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation. With an inert gas, the design says where the supply is and how many cylinders are connected, and the gas it flows comes from them: cylinders that hold something (1.8, 1.9).",
       "why": "no flow limit, and no fixed monitor whose relay closes a normally closed supply valve",
       "source": "OSHA 29 CFR 1910.134(b); IFC 2024 \u00a75307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md \u00a75 (LBNL effects table)"
      }
