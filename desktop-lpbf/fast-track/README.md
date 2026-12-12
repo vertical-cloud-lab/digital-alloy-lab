@@ -54,7 +54,7 @@ gate, with #412's kit in every bill), then function, then weeks, then price.
 - **Four holds tie at days 20–23:** Facilities' cooling tie-in, EKSMA's dump, the barrier's purchase order and the
   field evaluation. Pulled in together, with the used laser passing its bench test, they bring the pick to 5.7 weeks.
   OSH Cut pickup and re-cuts don't move any point.
-- **No frame reaches 60 Hz on the bench.** Fixturing's latest FEA (PR 421, not merged) puts the design as drawn at
+- **No frame reaches 60 Hz on the bench.** Fixturing's FEA (PR 421, merged 2026-12-12) puts the design as drawn at
   33.7 Hz on the anchored bench, against 46.5 Hz on a rigid base. Re-scored on the bench, every point's function falls
   by 0.05–0.09, and no pick changes.
 - **None of the decision video's configurations is on the front.** A–D and F are each dominated by at least eight

@@ -45,11 +45,11 @@ XOM = {r["piece"]: r for r in read_csv(FT / "fab" / "out" / "xometry-quotes.csv"
 # lean_cost.py predates them and refuses to run while parts.csv has FT-0/FT-1 lines it doesn't place. The synthesis
 # places them here, in every assembled design, so the order network times them like any other line:
 #   #412 safety kit (S7-S28, and S2 now six pairs), #408 the cabinet's braced table (C6b), and #409's bench and
-#   fixturing (B1-B10), read from its branch (it is still reconciling the cabinet stand with #408, so not merged).
+#   fixturing (B1-B10; PR 421, merged 2026-12-12 20:48 UTC, so read from parts.csv).
 # Each kit line holds the first task that needs it (the order network's own task names).
 import os  # noqa: E402
 OSH_PICKUP = os.environ.get("FRONT_OSH_PICKUP", "1") == "1"   # OSH Cut is in Spanish Fork: picked up on the ship day
-FIX_REF = "79ef30dc"        # origin/claude/ft-fixturing-20261212 ("stand merge re-runs, part 1": B9 is four plates), read 19:40 UTC
+FIX_REF = "79ef30dc"        # #409's branch before PR 421's merge, for a checkout without B1-B10 in parts.csv
 T_BENCH, T_ARM, T_DUMP = "S1 optics bench assembled", "S2 interlocks wired and proven", "S2 FULL POWER INTO THE DUMP"
 T_PURGE, T_POWDER, T_BOX = "FT-0 purge and heat (O2 log)", "FT-0 FIRST TRACKS", "FT-0 assembled in the box"
 KIT = {   # id: (task its arrival holds, vendor key, why)
@@ -111,9 +111,13 @@ NEW_SHIP = {"Laservision USA": (300.0, 800.0), "Uline": (20.0, 80.0), "Global In
 
 
 def _fixturing_rows():
-    """#409's B lines from its branch's parts.csv (pinned), or {} if the ref can't be read."""
+    """#409's B lines: from parts.csv (PR 421 merged them); else from its branch's parts.csv (pinned), or {} if the
+    ref can't be read."""
     import io
     import subprocess
+    here = {i: PARTS[i] for i in FIXTURING if i in PARTS}
+    if here:
+        return here
     try:
         txt = subprocess.run(["git", "show", f"{FIX_REF}:desktop-lpbf/fast-track/parts.csv"], cwd=ROOT,
                              capture_output=True, text=True, check=True).stdout
@@ -141,7 +145,7 @@ def _place_new_lines():
     for i, r in FIX_ROWS.items():
         task, vk = FIXTURING[i]
         LC.PARTS[i] = r
-        LC.KEEP[i] = (float(r["FT1"] or 1), "#409 bench and fixturing (read from its branch)")
+        LC.KEEP[i] = (float(r["FT1"] or 1), "#409 bench and fixturing (PR 421)")
         LC.VENDOR[i] = vk
         LC.GATE[i] = task
         MO.GATE[i] = task

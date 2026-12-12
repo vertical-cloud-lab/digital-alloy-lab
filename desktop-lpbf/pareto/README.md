@@ -195,7 +195,7 @@ moves, and in the expected all-in. A change to facility work is noted separately
 - **Facilities saying no to the chilled-water loop** puts the TEYU CW-6000DN on its own circuit. That costs about
   $2,000 less and takes the same weeks. The loop's gain is no third circuit and 0.3 kW into the room instead of
   1.9–2.5 kW (R-COOLING), not money or time. The chiller stays as the fallback level (`cooling=chiller`).
-- **The bench under the frame** (fixturing's FEA at `c7f89ad3`, not merged) changes no pick. The front scores each
+- **The bench under the frame** (fixturing's FEA, PR 421) changes no pick. The front scores each
   frame on a rigid base (g3 43 Hz, g4b 55 Hz, welded 75 Hz). Fixturing finds the bench takes about 13 Hz off the
   design as drawn (46.5 → 33.7 Hz). [`front/bench_frames.py`](front/bench_frames.py) puts the bench in series
   with each frame, fitted to that pair (checked against fixturing's doubled-joint case: 35.0 Hz against its 35.6).
@@ -360,7 +360,7 @@ reasons: [`front/requirements.md`](front/requirements.md) and [`front/requiremen
 - **R-FRAME-60HZ:** only the 9 points with the welded frame (75 Hz, an estimate) reach 60 Hz. The braced gantry
   (g4b) is 55.4 Hz and the plain one (g3) 43 Hz. The chamber run's aluminum plate portal (CH-16) would add about
   $2,500 for 89 Hz, or 58 Hz, which its bench tap test decides. These are on a rigid base. On the anchored bench,
-  fixturing's FEA (`c7f89ad3`, not merged) finds nothing reaches 60 Hz, so if it holds, R-FRAME-60HZ misses on all
+  fixturing's FEA (PR 421) finds nothing reaches 60 Hz, so if it holds, R-FRAME-60HZ misses on all
   46 points ([`front/bench_frames.md`](front/bench_frames.md)). It is a goal, so no pick changes.
 - **R-USED-OK passes only for L1** (the 30-day guarantee); L1c, L1v2 and L1v3 have neither a return window nor a
   guarantee. **R-LASER-DEFAULT** (the 120 V, 300 W YLR-300-AC) passes on the 9 L1v2 points and asks for a reason
@@ -442,11 +442,14 @@ cools the scan head and the dump. Which 120 V circuit the laser uses is still fo
   design missing any of it fails. The kit replaces five of the gate's own add-on rows, so nothing is counted twice.
 - **The cabinet table (#408, PR 420)** is in every point (C6b). Its H2c shelf for FT-0's LRS-350-24 is left out,
   because the lean build runs H2b's 600 W supply from FT-0 on (`ftlib.py`).
-- **Fixturing (#409, PR 421, not merged)** is read from its branch at `79ef30dc`, where B9 is four base plates
-  ($200–340). Its later commits, up to `c7f89ad3` (20:28 UTC), change no price: one adds a spacer to C6b's
-  description, and the others re-run the clash checks and the FEA on the merged stand. The FEA matters for the frame.
-  On the anchored bench, the design as drawn moves the head against the bed at 33.7 Hz (46.5 Hz on a rigid base), and
-  nothing tried on the bench reaches 60 Hz; the best is 56.5 Hz, a welded steel frame on a 2 in. steel plate set
+- **Fixturing (#409, PR 421)** was merged into `claude/desktop-lpbf-fast-track` at 20:48 UTC, after the run, which
+  read its branch at `79ef30dc` (B9 is four base plates, $200–340). This branch has the merge, and `ftlib.py` now
+  reads B1–B10 from `parts.csv`. The merged `parts.csv` differs from what the run read only in C6b's part number and
+  notes, and all 46 front points re-evaluate to the same function, weeks and price on it. Fixturing's later commits
+  re-ran the clash checks and the FEA on the merged stand, and the FEA matters for the frame. On the anchored bench,
+  the design as drawn moves the head against the bed at 33.7 Hz on the 12/25 mm mesh, or at 38.8 Hz on the finer
+  9/18 mm mesh, where the 33.7 Hz mode moves the spot by only 0.43 of the motion. On a rigid base it is 46.5 Hz.
+  Nothing tried on the bench reaches 60 Hz; the best is 56.5 Hz, a welded steel frame on a 2 in. steel plate set
   into the top. The cabinet's table comes out at 8.3–9.7 Hz with 80/20's joints, under its 10 Hz comfort criterion.
   The front scores each frame on a rigid base, so [`front/bench_frames.md`](front/bench_frames.md) re-scores it on
   the bench (in the picks section above).
@@ -487,15 +490,15 @@ The items from each child's not-done list that could move a number on this front
 | Controls (#392, PR 403) | No UL 508A panel-shop quote, and every hour is an estimate. Facilities hasn't confirmed a circuit. IPG hasn't rated the YLR's interlock loops |
 | Commercial machines (#393, PR 405) | No seller contacted. Class 1 isn't verified for any machine, and most lead times aren't published |
 | Optimizer (#394, PR 396) | Superseded by this run, except the two gas knobs it left out (the slot's height and the gap) |
-| Fixturing (#409, PR 421) | The wall, the slab and whether CB 154 is at grade need measuring. EHS hasn't confirmed the anchoring. On the anchored bench the gantry's head-against-bed mode is 33.7 Hz (33.2 Hz with MK-09's real 10.37 kg) against the 60 Hz minimum, and nothing tried on the bench passes; only a welded steel frame on a rigid base does (70.1 Hz). The cabinet's table is 8.3–9.7 Hz, a near-miss on its 10 Hz comfort criterion. The mast's 33.6 Hz is in the fans' band. At 20:28 UTC the run was still re-running its fine-mesh check |
+| Fixturing (#409, PR 421) | The wall, the slab and whether CB 154 is at grade need measuring. EHS hasn't confirmed the anchoring. Merged at 20:48 UTC. On the anchored bench the gantry's head-against-bed mode is 33.7 Hz (38.8 Hz on the finer mesh; 33.2 Hz with MK-09's real 10.37 kg) against the 60 Hz minimum, and nothing tried on the bench passes; only a welded steel frame on a rigid base does (70.1 Hz). The cabinet's table is 8.3–9.7 Hz, a near-miss on its 10 Hz comfort criterion. The mast's 33.6 Hz is in the fans' band |
 | Chilled water (#411, PR 417) | BYU's chilled-water figures aren't public. The tie-in and a new circuit are allowances ($500–2,000 each), and the route is assumed |
 | Safety kit (#412, PR 419) | Nothing bought or sent. The barrier maker hasn't given protection times at our beam sizes. The doorway isn't measured |
 | Hopper fix (#413, PR 418) | Four DEM cases were cut off, 316L with the shutter isn't simulated, and the shutter isn't yet marked required for 316L |
 
 ## How to re-run
 
-From `desktop-lpbf/pareto/front/`, on the branch that has the children merged (fixturing is read from its branch at
-the commit in `ftlib.FIX_REF`):
+From `desktop-lpbf/pareto/front/`, on the branch that has the children merged (fixturing's B1–B10 come from
+`parts.csv` since PR 421's merge; `ftlib.FIX_REF` is the fallback for an older checkout):
 
 ```bash
 python run_front.py               # the sweep where BYU only assembles: pareto.csv.gz, front.csv, bom/, summary.json (188 s of evaluation on 4 cores)
