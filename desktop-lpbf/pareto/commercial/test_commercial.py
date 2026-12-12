@@ -122,8 +122,9 @@ def test_optimizer_interface():
         assert w["exp"] <= m["time_to_first_print_weeks"]["exp"], r["option_id"]   # the gate only adds time
         assert ("Class 1 per the maker" in r["safety_notes"]) == (r["option_id"] in sourced), r["option_id"]
         # siblings.py knows "flat" and "tilted ..."; "upright" (ORLAS, Fusion S: near-net bars upright only) it reads
-        # as cubes, which understates those two machines (both are off every front)
-        assert m["e8_subsize"] in ("flat", "upright") or m["e8_subsize"].startswith("tilted"), r["option_id"]
+        # as cubes, which understates those two machines (both are off every front). "no" (AO Metal's A30, Ø30 mm: no
+        # E8 bar at all) it reads as cubes too, which is right.
+        assert m["e8_subsize"] in ("flat", "upright", "no") or m["e8_subsize"].startswith("tilted"), r["option_id"]
         assert (m["e8_subsize"] == "flat") == (m["bars_per_build"] >= 1), r["option_id"]
 
 

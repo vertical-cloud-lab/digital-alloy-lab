@@ -278,7 +278,8 @@ AMPS_DOC = {"N-XM200G": 12.5,          # 1.5 kW at 120 V (2.0 kW peak)
             "U-MLAB200R-US": 6.5,      # 1.5 kW at 230 V
             "U-TP1000-RO": 7.0, "N-XBUILD1000": 7.0, "N-MYSINT100": 7.4, "N-ZRAPID-ISLM160": 12.0,
             "U-DMPD100-US": 13.0,      # 2.7 kVA at 208 V
-            "U-ORLAS-DE": 10.0, "N-MPRINT": 9.5, "U-SLM125HL-DE": 25.6}
+            "U-ORLAS-DE": 10.0, "N-MPRINT": 9.5, "U-SLM125HL-DE": 25.6,
+            "N-AO-A30": 15.0}         # about 1.8 kW peak at 120 V (data sheet), taken as continuous
 AMPS_DEFAULT = {"120V-15A": 8.0, "120V-20A": 12.0, "120V-35A": 28.0, "240V-1ph": 10.0, "400V-3ph": 25.6}
 
 

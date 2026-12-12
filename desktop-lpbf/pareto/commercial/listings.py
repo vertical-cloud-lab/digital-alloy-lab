@@ -139,6 +139,31 @@ LISTINGS = [
          src=["https://starcona.com/products/riton-mlab-desktop-dental-metal-3d-printer", "https://3dprint.com/333880/push-button-metal-market-overview-2026/"],
          read="2026-12-12 (research pass; the dealer page was rate-limited on a re-check)", status="datasheet",
          notes="Dental machine; 'Ø100 x 80' read as the build. Laser 250 W (dealer) or 200 W (press)."),
+    dict(id="N-AO-A30", kind="new", make="AO Metal (Additive Plus, Gardena CA)", model="A30-200 (200 W, Ø30 x 60 mm)",
+         seller="AO Metal / Additive Plus (US maker and reseller)",
+         location="US", origin="US", year=2026, hours=None, tested="new",
+         price=59000, cur="USD", price_basis="list",
+         includes="AO Build Studio and Slicer with parameter sets for the alloys ordered, plate, dispenser, filters, "
+                  "seals, installation and operator training, 12-month warranty (data sheet)",
+         laser_w=200, laser_n=1, spot_um="75 (55 optional)", shape="round", bx=30, by=None, bz=60, o2_ppm=None,
+         gas="Ar (< 2 L/min)",
+         supply="120 V AC, 1 phase, 60 Hz, NEMA 5-20 on a 20 A circuit; about 1.8 kW peak (data sheet; the 300 W "
+                "A30, $64,000, needs a NEMA L5-30 30 A circuit)",
+         supply_class="120V-20A", weight_kg=100, dims_mm=(1000, 620, 1100),
+         ul2011="none found", class1="unknown (no laser class, interlock or FDA report published)",
+         lead_weeks=(0, 14),
+         src=["https://aometal.com/", "https://aometal.com/wp-content/uploads/2026/11/AO-Metal-A30-datasheet-2026-v4.pdf",
+              "https://3dprint.com/317638/push-button-metal-3d-printing-for-50000/"],
+         read="2026-12-12T11:15Z (maker's page through the Pi rig; data sheet fetched from the runner and read with "
+              "pypdf; found by this run's retry)",
+         status="datasheet",
+         notes="$59,000 list for the 200 W A30 (data sheet, Nov 2026). Ø30 x 60 mm: no E8 bar fits, so small "
+               "coupons only. Runs on an ordinary 120 V 20 A circuit (NEMA 5-20), about 100 kg on a bench. 'Some "
+               "configurations ship from stock; built to order in 8-14 weeks' (0-14 weeks used here). The maker "
+               "lists aluminum among nine alloys proven on the A30. It also requires an explosion-proof wet vacuum "
+               "for reactive metals and a sieve, not included. No O2 figure, laser class or interlock published. "
+               "3DPrint.com (2025-04-28) questioned where the AO line is developed; the maker says designed and "
+               "built in California."),
     dict(id="N-FUSIONX", kind="new", make="Lasefinity (Sheffield, UK)", model="FusionX FX-500 (500 W)",
          seller="Lasefinity, direct ('enquire to order'; no US office or distributor found)",
          location="GB", origin="GB", year=2026, hours=None, tested="new",
@@ -530,6 +555,9 @@ ALUMINUM = {
                     "< 100 ppm O2) is needed for Al", DOI["khorasani2020"]),
     "N-FASTFORM-X1": ("not listed", "the maker lists Ti, CoCr and TC4 only; a 2025 press article says FastForm's "
                       "machines can print aluminum", "https://www.fastform3d.com/product/deskfab-x1/"),
+    "N-AO-A30": ("maker lists", "the maker's 2026 data sheet lists aluminum among nine alloys proven on the A30 "
+                 "(AlSi10Mg and 6061 for the A100); no paper found",
+                 "https://aometal.com/wp-content/uploads/2026/11/AO-Metal-A30-datasheet-2026-v4.pdf"),
     "N-FUSIONX": ("not listed", "the maker lists SS, Ti, superalloys and HEA; Metal AM's launch article on its 100X "
                   "lists aluminum among the 100X's materials",
                   "https://www.metal-am.com/lasefinity-introduces-compact-100x-metal-am-machine-with-integrated-nitrogen-generation/"),
