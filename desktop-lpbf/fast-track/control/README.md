@@ -251,6 +251,18 @@ on GPIO 24 (`io-list.csv` G-09, P-03); an H-bridge in brake mode does the same.
   the 24 V heater bus, ahead of the two SOLO-driven SSRs.
 - **Gas:** the room monitor's alarm relay holds K4, and K4 feeds both argon valves, so a room O₂ alarm closes the
   argon with no software involved.
+- **Lit door sign (#412):** a Thorlabs LSS10 lightbox with a Class 4 DANGER sign lettered "LASER IN USE – DO NOT
+  ENTER", outside CB 154's strip doors (`../day0/safety-equipment.md` §3).
+  - K5, a 24 V slim relay in a small box by the door, switches the sign's 120 V. K5's coil hangs on the G9SE's X1 with
+    K3 and the Pi's SAFETY_OK, so the sign is lit whenever the safety outputs are closed, which emission needs: from
+    RESET with the key on until the chain opens.
+  - The same X1 edge drops K3, so the RTC's list stops and the gate closes as the sign goes dark (the laser's diode
+    supply follows within 500 ms). If X1 fails low, the sign is dark and the list is stopped together.
+  - The sign's own interlock relay (closed while it is powered and switched on) goes to a spare opto input,
+    SIGN_LIT (GPIO 5). The supervisor should refuse to arm while SAFETY_OK is high and SIGN_LIT is low; that check
+    isn't in `ftctl` yet.
+  - The sign is a warning, not a safeguard: nothing in the chain depends on it, so the contact-level check below is
+    unchanged.
 
 ### 2.2 The contact-level check (`python -m ftctl interlock`)
 
@@ -287,6 +299,7 @@ What that means:
 | A: 208 or 240 V 1-phase, 2-pole 15 A | IPG YLR-400-SM-EOS (label 200-240 V 10 A) | ~1.4 kW (estimate) | 10 A |
 | B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (sum of rated inputs; 16 A continuous allowed) |
 | C: 120 V 15-20 A (only if water-cooled) | chiller ~1.4 kW cooling (TEYU CW-5200 class) | ~0.6 kW | 6.7 A |
+| D: any 120 V receptacle by the strip doors (#412) | the lit door sign, through K5 | 12 W | 0.13 A |
 
 **What the room must provide:**
 - circuit A, dedicated, with a lockable disconnect within reach of the laser: IPG's guide asks for a breaker of no
@@ -302,8 +315,8 @@ available fault current.
 
 | Owner | Rows | What |
 |---|---:|---|
-| SAFETY | 21 | the chain, its outputs into the laser, K3/K4, buttons, lamps, the room-O₂ cut-off |
-| PI | 20 | 8 relays, 9 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128), camera, LEDs |
+| SAFETY | 22 | the chain, its outputs into the laser, K3/K4, buttons, lamps, the room-O₂ cut-off, the door sign's relay K5 |
+| PI | 21 | 8 relays, 10 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128), camera, LEDs, the lit door sign |
 | RTC | 8 | scan head link, LASERON, ANALOG OUT1, layer marker, /STOP, head status |
 | STANDALONE | 8 | two SOLO PIDs, two SSRs, the CN708, K2, heaters |
 | REC | 5 | photodiode, AE, laser power monitor, BUSY, the recorder |
@@ -316,7 +329,8 @@ available fault current.
   (a changeover relay: its NC contact brakes the motor, §1.5),
   HEAT_EN 25, LEDS 4, BEACON 18;
 - opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
-  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`).
+  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the lit door
+  sign's interlock relay; one 16-channel opto board now).
 
 The camera is the Pi HQ camera, which has no external trigger input (the Global Shutter camera has one). Layer images
 are taken in software after each spread and scan, when the bed is still.

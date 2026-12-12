@@ -8,6 +8,8 @@ circuit,load,supply,V,typical_W,max_W,max_A_at_supply,basis,source,notes
 "B: 120 V, 20 A",Raspberry Pi 5 + HATs + camera,27 W USB-C supply,120,10,27,0.3,Pi docs: ~25 W ceiling,PI,-
 "B: 120 V, 20 A","Photodiode (LDS12B), AE decoupler (28 V), PicoScope (USB)",own adapters,120,10,15,0.2,LDS12B ~6 W; DCPL2 70 mA at 28 V,"THOR, AE",-
 "C: 120 V, 15-20 A (only if the laser is water-cooled)",Recirculating chiller ~1.4 kW cooling (TEYU CW-5200 class),direct,110,570,790,6.7,"CW-5200: 0.57-0.79 kW, 0.5-6.7 A at 110 V (vendor page)",EST,ThermoFlex 900 asks for its own 15 A circuit
+D: 120 V receptacle by the strip doors (any room circuit),Lit door sign (Thorlabs LSS10) through K5 and F2 1 A,direct,120,12,15,0.13,LSS10 guide: 8 W at minimum brightness to 15 W at maximum,LSS10,on only while the G9SE's outputs are closed
 A: TOTAL,,,208,1400,2080,10.0,sum of the rows above,,
 B: TOTAL,,,120,558,1307,15.2,sum of the rows above,,
 C: TOTAL,,,110,570,790,6.7,sum of the rows above,,
+D: TOTAL,,,120,12,15,0.1,sum of the rows above,,
