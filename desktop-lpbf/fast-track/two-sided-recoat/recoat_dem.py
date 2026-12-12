@@ -11,11 +11,15 @@ diameters 17, packing 8), 40 mm/s, a 40 um gap. What changes: the strip is 10 mm
 
   A      layer 1: the cord spreads +X from XA to XB at a 40 um gap (PR 355's cord_g40 on a longer strip).
   over   the pile left ahead of the cord at XB is deleted: it falls into the overflow slot.
-  B      one-sided only: the return. The cord goes back -X to XA at the same height, at 104 mm/s with the vibrator
-         off, before the plate steps (control/ftctl/supervisor.py build(): RECOAT_RETURN, then PLATE_STEP).
+  B      one-sided, as FT-1 runs it: the return. The cord goes back -X to XA at the same height, at 104 mm/s with the
+         vibrator off, before the plate steps (control/ftctl/supervisor.py build(): RECOAT_RETURN, then PLATE_STEP).
+  Bs     one-sided, the plate stepped first (stage-b --step-first): the same return with the cord's gap at 80 um.
+  B0     the control: the run restarted from A's state and the cord held still as long as B takes, to show what the
+         restart alone (contact histories dropped) does to the layer.
   step   the plate steps one layer: the cord's gap rises from 40 to 80 um over the floor.
-  C      layer 2: a new pile of the same size and draw, ahead of the cord at XA spread +X (one-sided), or its mirror
-         image ahead of the cord at XB spread -X (two-sided). Layer 2's grains are type 3, so they can be told apart.
+  C      layer 2 from a new pile of the same size: arm "one" after B and arm "ones" after Bs, both ahead of the cord at
+         XA and spread +X; arm "two" after A, the pile's mirror image ahead of the cord at XB, spread -X (two-sided).
+         --rep2 b draws the pile with the other seeds. Layer 2's grains are type 3, so they can be told apart.
 
 Each stage is its own LAMMPS run; the state passes through a data file (positions only: the powder is at rest after
 each stroke, and contact histories restart, the same way in both arms). Metrics, PR 355's where they exist: packing
@@ -23,8 +27,13 @@ in the gap, solid laid, coverage, holes wider than D50, Sa of the top surface, t
 stroke and its CV, and, new, the thickness near the end of each stroke (the far edge) and how much the return moves.
 
     python recoat_dem.py drive --pile 1.0 --reps a b       # A, B, then the four layer-2 runs in parallel
-    python recoat_dem.py drive --pile 0.1 --reps a         # a pile that runs out within the stroke: the far edge
-    python recoat_dem.py table                             # out/dem/table.md, out/dem/*.json, figures
+    python recoat_dem.py stage-b0 --pile 1.0               # the restart control
+    python recoat_dem.py stage-b --pile 1.0 --step-first   # the return with the plate stepped first
+    python recoat_dem.py stage-c --pile 1.0 --arm ones     # its layer 2
+    python recoat_dem.py drive --pile 0.1 --reps a         # piles that run out within the stroke: the far edge
+    python recoat_dem.py drive --pile 0.05 --reps a        #   (then stage-b0, stage-b --step-first, stage-c --arm ones)
+    python recoat_dem.py post --pile 1.0 --rep a           # out/dem/dem_p1_a.json and its figure
+    python recoat_dem.py table                             # out/dem/table.md from every dem_*.json
 One core a run (OMP_NUM_THREADS=1). LAMMPS 10 Dec 2025 (Ubuntu's lammps package: GRANULAR).
 """
 import argparse
