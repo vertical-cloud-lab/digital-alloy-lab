@@ -7,7 +7,7 @@ CLAUDE.md's ORC section ("ORC provenance and data retention"). Everything below 
 
 | Group | Rows of `cases.csv` | Jobs | What | Why the runner couldn't |
 |---|---|---:|---|---|
-| A_mesh | 1-6 | 6 | REF 86 L/min and OPT 100 L/min, bed 200 °C, at the medium, fine and xfine meshes (0.49, 1.17, 2.8 M cells) | The runner reached medium (0.49 M). The three-bar bed's peak shear needs a converged GCI on the finest pair |
+| A_mesh | 1-6 | 6 | REF 86 L/min and OPT 100 L/min, bed 200 °C, at the medium, fine and xfine meshes (0.49, 1.17, 2.8 M cells) | The runner reached fine (1.18 M) for REF: the peak shear converged to ±0.3 %. ORC repeats the ladder on one machine, adds OPT and goes to 2.8 M |
 | B_sweep | 7-42 | 36 | Both nozzles × 60, 75, 86, 100, 110, 130 L/min × bed 200, 230, 260 °C, fine mesh | The runner's sweep is xcoarse (86.5 k cells, 6 flows at 200 °C). This replaces Q3's response surface |
 | B_provo | 43-44 | 2 | The two working points at Provo's 85.6 kPa | Same as B |
 | C_hold | 45-47 | 3 | 5, 15 and 30 L/min with the walls at Q4's two-way temperatures | The purge-off case on the runner is xcoarse only |

@@ -32,7 +32,7 @@ takes fixed values from the others. **Two-way:** they exchange temperatures and 
 | **Q2. Focus shift** (thermal lens, layer mean) | ≤ 0.066 mm | 0.033 mm as designed; 0.074 mm worst | 3.88 mm Rayleigh range | **2 % of it.** Only a beam parked on the axis reaches 2.1 mm |
 | **Q2. With and without the argon purge** | Slide purge: sooted slide 152 → 126 °C | Bound: slide purge 158.5 → 129.8 °C, ring 1–2 K. Cross-flow cut to 5 L/min while scanning: slide +2–5 K, ring +0.5 K | – | **A slide purge cools the sooted slide by about 30 K; the cross-flow barely reaches the window.** Neither is needed for a limit |
 | **Q3. Buoyancy and removal** | Ri ≈ 0.03. Fume caught 96–98 %, spatter back 7.6 %. Hot bed vs isothermal: sheet speed +8 %, spatter about 1 point | Box walls coupled: plate heat 16.93 W and peak shear 0.119 Pa, both unchanged | – | **Buoyancy changes nothing. One-way is enough.** OPT at 100 L/min: fume 98.8 %, spatter 6.4 % |
-| **Q3. Gas shear on the powder** | Mean 0.056 Pa; 99th percentile 0.116 Pa; peak 0.121 Pa (three meshes, GCI 0.4 %) | 0.0564 / 0.119 Pa (x-coarse, box walls coupled) | Pick-up band for 63 µm AlSi10Mg: 0.0525–0.1179 Pa (center 0.079 Pa); Shen 2020's 3.5 m/s | **Settled on the gas side: no general lifting at 86 L/min.** About 1 % of the plate passes the band's top, by 3 %. The powder's cohesion is what's open: a 10-minute blow test settles it |
+| **Q3. Gas shear on the powder** | Mean 0.056 Pa; 99th percentile 0.116 Pa; peak 0.121 Pa (four meshes to 1.18 M cells, ±0.3 %) | 0.0564 / 0.119 Pa (x-coarse, box walls coupled) | Pick-up band for 63 µm AlSi10Mg: 0.0525–0.1179 Pa (center 0.079 Pa); Shen 2020's 3.5 m/s | **Settled on the gas side: no general lifting at 86 L/min.** Under 1 % of the plate passes the band's top, by 2–3 %. The powder's cohesion is what's open: a 10-minute blow test settles it |
 | **Q4. Viton** (window gasket, gland O-rings) | Ring 38–41 °C | As designed: ring 38–47 °C, gland 41–50 °C. Bound: ring 55–58 °C | 200 °C | **Over 150 K of margin** |
 | **Q4. Camera port in the lid** (the viewport) | Lid 53–67 °C bare | As designed: 35–49 °C bare, 32–43 °C painted. Bound: 53–68 °C | Pi HQ camera 50 °C | **1.2 K of margin at A 0.3, bare.** Paint the lid's outside, or stand the camera off it |
 | **Q4. Chamber walls and door gasket** | 44–67 °C | As designed: 31–49 °C | Silicone sponge, about 200 °C | **Large margin** |
@@ -53,7 +53,7 @@ growth, the shear, the removal and the stress.
 
 | Piece | Tool | One-way | Two-way |
 |---|---|---|---|
-| Gas in the half chamber | OpenFOAM v2406 `buoyantSimpleFoam`: argon by Sutherland's law, k-ω SST, gravity on; the DAL Pareto study's T3 mesh, 86.5 k to 485 k cells ([`cht/gas_case.py`](cht/gas_case.py)) | The DAL isothermal study (`simpleFoam`, constant density) | The bed hot at its coupled temperature; the box walls at the temperatures the scattered light gives them |
+| Gas in the half chamber | OpenFOAM v2406 `buoyantSimpleFoam`: argon by Sutherland's law, k-ω SST, gravity on; the DAL Pareto study's T3 mesh, 86.5 k to 1.18 M cells ([`cht/gas_case.py`](cht/gas_case.py)) | The DAL isothermal study (`simpleFoam`, constant density) | The bed hot at its coupled temperature; the box walls at the temperatures the scattered light gives them |
 | Bed (plate stack, well block, bars, powder) | CalculiX 2.21 (`ccx_preCICE` 2.20 when coupled), 3D C3D8 heat transfer, about 29 k elements; plus a two-node transient column model of the same bed under ftctl's PI control ([`q1_bed/`](q1_bed/)) | The thermal FE's flat-plate correlation for the gas (17.9 W/m²K, 45 °C jet) | **preCICE 3.5.0**: the CalculiX bed and the OpenFOAM gas swap the sink temperature and the film coefficient every coupling window (Robin-Robin, serial-explicit; [`precice/`](precice/)). The column model uses the CFD's heat-transfer law, iterated with the box gas |
 | Window and cover slide | CalculiX CAX8 axisymmetric disks, the pocket between them, the beam's layer-mean absorption, the lens from dn/dT and bulge ([`q2_window/window.py`](q2_window/window.py)) | Box gas 35 °C, lid 40 °C, bed 200 °C | The gas under the slide from the heated CFD; the lid and walls from Q4's exchange; the bed at its coupled temperature |
 | Box walls and lid | Monte Carlo first bounce of the bed's reflected light, an integrating-cavity balance, outside natural convection and radiation ([`q4_structure/box.py`](q4_structure/box.py)) | Fixed gas side | Fixed-point exchange with the CFD: the walls' temperatures go into the gas case, and the gas's near-wall temperatures and film coefficients come back. Two passes ([`q4_structure/box_cfd.py`](q4_structure/box_cfd.py)) |
@@ -295,6 +295,7 @@ a size).
 | Bed 255 °C (A 0.6's plateau), xcoarse | 2.65 m/s | 76 % | 95.7 % | 7.1 % | 22.3 W / 17.9 / 0.057, 0.122 Pa | 37.7 / 47.9 / 75.1 °C |
 | Bed 200 °C, coarse (202 k cells) | 2.64 m/s | 74 % | 96.7 % | 6.4 % | 17.0 W / 18.2 / 0.056, 0.120 Pa | 35.6 / 46.9 / 57.5 °C |
 | Bed 200 °C, medium (485 k cells) | 2.64 m/s | 75 % | 97.6 % | 6.5 % | 17.0 W / 18.2 / 0.056, 0.121 Pa | 35.5 / 47.2 / 57.7 °C |
+| Bed 200 °C, fine (1.18 M cells) | 2.66 m/s | 79 % | 98.3 % | 5.8 % | 17.1 W / 18.3 / 0.056, 0.121 Pa | 35.5 / 46.8 / 58.8 °C |
 | The 5 L/min hold (ftctl's dwell flow, laser off), xcoarse | 0.11 m/s | 0 % | 64 % | 47 % | 3.9 W / 4.2 / 0.002, 0.003 Pa | 43.1 / 51.8 / 74.8 °C |
 | REF at 60 L/min, xcoarse | 1.83 m/s | 0 % | 96.6 % | 11.9 % | 13.7 W / 14.6 / 0.033, 0.070 Pa | 37.8 / 45.3 / 69.5 °C |
 | REF at 110 L/min, xcoarse | 3.39 m/s | 100 % | 96.1 % | 5.0 % | 19.7 W / 21.1 / 0.083, 0.172 Pa | 37.6 / 45.1 / 61.3 °C |
@@ -322,16 +323,17 @@ The DAL Pareto study (isothermal) left the plate's peak shear oscillating with t
 on its coarse, medium and fine meshes. That peak sits at the top of the 63 µm AlSi10Mg pick-up band, 0.0525–0.1179 Pa
 (Shao & Lu 2000).
 
-The heated runs converge, on three meshes with refinement ratios of 1.33 and 1.34 ([`validate/validate.py`](validate/validate.py)):
+The heated runs converge, on four meshes from 86.5 k to 1.18 M cells, each refined by 1.33–1.34
+([`validate/validate.py`](validate/validate.py)). "Convergence" is over the finest three:
 
-| Plate (heated bed, REF, 86 L/min) | xcoarse 86.5 k | coarse 202 k | medium 485 k | Convergence | Isothermal study (coarse / medium / fine) |
-|---|---:|---:|---:|---|---:|
-| Shear, area mean | 0.0566 Pa | 0.0564 Pa | 0.0562 Pa | ±0.3 % | 0.060 / 0.061 / 0.060 Pa |
-| Shear, 99th percentile by area | 0.1147 Pa | 0.1163 Pa | 0.1156 Pa | ±0.7 % (oscillatory) | 0.113 / 0.114 / 0.113 Pa |
-| Shear, peak | 0.1189 Pa | 0.1203 Pa | 0.1209 Pa | Order 3.0; extrapolated 0.1213 Pa; GCI 0.4 % | 0.140 / 0.128 / 0.132 Pa |
-| Share of the plate over 0.118 Pa | 0.27 % | 0.60 % | 0.79 % | Extrapolated 1.1 % (GCI 45 %) | 0.10 / 0.33 / 0.38 % |
-| Heat into the gas | 16.93 W | 16.98 W | 17.03 W | ±0.3 % | – |
-| Sheet 3 mm up | 2.638 m/s | 2.635 m/s | 2.645 m/s | ±0.2 % | 2.60 / 2.63 / 2.65 m/s |
+| Plate (heated bed, REF, 86 L/min) | xcoarse 86.5 k | coarse 202 k | medium 485 k | fine 1.18 M | Convergence | Isothermal study (coarse / medium / fine) |
+|---|---:|---:|---:|---:|---|---:|
+| Shear, area mean | 0.0566 Pa | 0.0564 Pa | 0.0562 Pa | 0.0564 Pa | ±0.2 % (oscillatory) | 0.060 / 0.061 / 0.060 Pa |
+| Shear, 99th percentile by area | 0.1147 Pa | 0.1163 Pa | 0.1156 Pa | 0.1160 Pa | ±0.3 % (oscillatory) | 0.113 / 0.114 / 0.113 Pa |
+| Shear, peak | 0.1189 Pa | 0.1203 Pa | 0.1209 Pa | 0.1207 Pa | ±0.3 % (oscillatory). The coarser three extrapolate to 0.1213 Pa (order 3.0, GCI 0.4 %) | 0.140 / 0.128 / 0.132 Pa |
+| Share of the plate over 0.118 Pa | 0.27 % | 0.60 % | 0.79 % | 0.65 % | ±15 % (oscillatory) | 0.10 / 0.33 / 0.38 % |
+| Heat into the gas | 16.93 W | 16.98 W | 17.03 W | 17.11 W | ±0.4 % | – |
+| Sheet 3 mm up | 2.638 m/s | 2.635 m/s | 2.645 m/s | 2.664 m/s | ±0.5 % | 2.60 / 2.63 / 2.65 m/s |
 
 **Where the shear is high.** Along the flow, the shear peaks 12–20 mm downstream of the slot: the plate's nozzle-side
 third, at 0.10–0.12 Pa. It falls to 0.03 Pa at the collector side.
@@ -341,7 +343,7 @@ third, at 0.10–0.12 Pa. It falls to 0.03 Pa at the collector side.
   peak by 5–14 % and its mean by 6–8 %.
 - **Against the pick-up threshold:**
   - The plate's mean (0.056 Pa) sits at the band's bottom, and its 99th percentile (0.116 Pa) just under the top.
-  - About 1 % of the plate (that nozzle-side strip) passes the band's top, by 3 %.
+  - 0.6–0.8 % of the plate (that nozzle-side strip) passes the band's top, by 2–3 %.
   - The band's center, Kok et al.'s recommended cohesion, puts the 63 µm threshold at 0.079 Pa. The nozzle-side third
     is over that; the rest of the plate is under it.
   - 20–40 µm AlSi10Mg needs 0.06–0.31 Pa, and 316L needs 0.09–0.33 Pa across the cohesion range.
@@ -613,14 +615,19 @@ The two-way bound (no box fan, planned duty: lid 61 °C, gas under the slide 43.
 
 ## Validation
 
-**1. Mesh convergence.** The heated gas case was run on three meshes: 86.5 k, 202 k and 485 k cells, refinement
-ratios 1.33 and 1.34 (Q3's table, `out/validation.json`).
-- The plate's heat, h, mean shear, 99th-percentile shear and sheet speed agree to within ±0.2–0.7 %.
-- The peak shear converges at order 3.0, with a GCI of 0.4 % (Celik et al. 2008, the Pareto study's `gci.py`).
-- Two things don't converge:
-  - The outlet temperature: 63.8 °C on xcoarse, then 57.5 and 57.7 °C. Use coarse or finer for it.
-  - The spatter return: ±9 %, which is the tracker's scatter.
-- ORC's group A carries the ladder to 1.17 M and 2.8 M cells (below).
+**1. Mesh convergence.** The heated gas case was run on four meshes: 86.5 k, 202 k, 485 k and 1.18 M cells, each
+refined by 1.33–1.34 (Q3's table, `out/validation.json`; GCI per Celik et al. 2008, the Pareto study's `gci.py`).
+- **The plate's shear is mesh-converged.** Over the finest three meshes:
+  - the mean, 99th-percentile and peak shear agree to within ±0.2–0.3 %;
+  - the peak reads 0.1203, 0.1209 and 0.1207 Pa;
+  - the coarser three meshes extrapolate to 0.1213 Pa (order 3.0, GCI 0.4 %), 0.5 % over the fine mesh's value.
+- The plate's heat and h move by ±0.4 %, and the sheet speed by ±0.5 %. Each creeps up 0.4–0.7 % a level.
+- **Not converged:**
+  - The fume capture rises a point a level (96.7, 97.6, 98.3 %). The fine mesh's 98.3 % is the best value.
+  - The share of the plate over the band's top is 0.6–0.8 % (±15 %, oscillatory).
+  - The spatter return scatters ±6 %, which is the tracker's scatter.
+  - The outlet temperature is 63.8 °C on xcoarse, then 57.5–58.8 °C. Use coarse or finer for it.
+- ORC's group A repeats the ladder there and extends it to 2.8 M cells (below).
 
 **2. The DAL models this builds on.**
 
@@ -731,7 +738,8 @@ The preCICE cases are built and run as [`precice/README.md`](precice/README.md) 
   IQN-ILS coupling on A 0.6 (the same state to 0.01 K). Scripted fixed-point exchanges couple the column, the box
   walls and the window.
 - All four questions answered, one-way against two-way, with a verdict on each (the answer table).
-- **The three-bar bed's shear settled on the gas side**, mesh-converged on three meshes.
+- **The three-bar bed's shear settled on the gas side**, mesh-converged on four meshes up to 1.18 M cells (the fine
+  mesh ran on the runner, 54 minutes on 2 cores).
 - **Sweeps and response surfaces:**
   - power × interlayer delay × argon flow for growth;
   - power × soot × lid for the window and focus shift;
@@ -746,8 +754,11 @@ The preCICE cases are built and run as [`precice/README.md`](precice/README.md) 
 - The large 3D sweep as ready-to-run Slurm jobs, with a brief sized in CPU-hours (`orc/`). **Not submitted.**
 
 **Not done**
-- **Nothing ran on ORC.** These wait for it: the fine and extra-fine meshes (1.17 M and 2.8 M cells), the sweep at
-  the fine mesh, and the preCICE bed against the fine gas.
+- **Nothing ran on ORC.** These wait for it:
+  - the extra-fine mesh (2.8 M cells);
+  - the sweep, the box exchange and the preCICE bed at the fine mesh.
+
+  Only the REF fine mesh ran here, on the runner.
 - **Everything is layer-averaged.** Two things are left uncoupled:
   - the transient within a layer: the hatch-scale lens, and the first layer's rise in 3D;
   - the plate stack's thermal stress.
