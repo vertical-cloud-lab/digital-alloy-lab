@@ -29,9 +29,10 @@ constants are given as published.
      M 100 start at 6.1) and
      for three used US units (5.5–5.8 weeks: the Mlab 200R, the DMP Dental 100 and the ProX DMP 200).
 2. **Assembling FT-1 with a used laser is sooner than every machine you can buy, at expected values and the lead
-   times assumed here, and costs about the same as the closest of them.** The optimizer's latest run (`d3ec915`,
-   09:49 UTC, gate 1.9 inside its schedule, reading this folder at `7f936ef`) also evaluates each FT-1 design with
-   the field evaluation after assembly, this folder's basis:
+   times assumed here, and costs about the same as the closest of them.** The optimizer's latest run (`a7e5372`,
+   11:03 UTC, gate 1.11 inside its schedule, reading this folder at `f4e750c`) also evaluates each FT-1 design with
+   the field evaluation after assembly, this folder's basis. Its expected figures are the same as in its 09:49 run
+   (`d3ec915`):
 
    | FT-1's laser | The knee (Ø40 bed, smaller bars) | FT-1T3 (first sub-size E8 bars) |
    |---|---|---|
@@ -191,7 +192,7 @@ constants are given as published.
    - Its laser, L1 (a used 400 W YLR-400-SM, $2,099.99 at its seller's own store on Dec 11), needs a two-pole
      208/240 V circuit and a chiller. The 120 V YLR-300-AC the issue asks this study to assume is the alternative:
      a used one (probably from Seoul, about $4,300–4,800 delivered, sold as-is) puts FT-1's first print at 8.5 weeks
-     (knee) or 8.9 (FT-1T3), and a new one at 18.5 or 19.0, with the field evaluation after assembly (`d3ec915`;
+     (knee) or 8.9 (FT-1T3), and a new one at 18.5 or 19.0, with the field evaluation after assembly (`a7e5372`;
      point 2).
    - A donor machine (the untested Mlab 200R) costs about $60,000 stripped. That is more than lean FT-1's whole
      bought-part list ($28,500 expected), and it arrives after FT-1's first made parts.
@@ -215,9 +216,11 @@ constants are given as published.
 **Could a bought machine beat FT-1T3 on time?** The MX120 and the MX100 PRO are the closest (the same price and
 weeks; the table uses the MX120). The table below changes one assumption at a time
 ([`out/whatif.md`](out/whatif.md)); every case assumes Mastrex sends the Class 1 documents. FT-1T3 is the
-optimizer's fastest design assembled at BYU that makes E8 bars (`d3ec915`, on its basis with the field evaluation
-booked ahead: first coupons on the Ø40 bed, then the T3 bed, as the fast track plans): about $73,000 and 8.7 weeks
-with FT-1's used 400 W laser (L1) and the field evaluation after assembly, or 6.2 weeks if it is booked ahead.
+optimizer's fastest design assembled at BYU that makes E8 bars (its pick at `d3ec915`, on its basis with the field
+evaluation booked ahead: first coupons on the Ø40 bed, then the T3 bed, as the fast track plans): about $73,000 and
+8.7 weeks with FT-1's used 400 W laser (L1) and the field evaluation after assembly, or 6.2 weeks if it is booked
+ahead. At `a7e5372` the optimizer picks the same design with the g4b frame instead (function 0.94 against 0.90),
+about $500 dearer in the same weeks.
 The Matrix SLM 120D costs about $9,000 less than FT-1T3 but takes 7.2 weeks longer.
 
 | MX120 case | All-in, expected | First print, weeks (low / exp / high) | Against FT-1T3 |
@@ -245,9 +248,10 @@ whether the machine makes E8 bars. In `options.csv` it is `on_front` / `on_front
 The optimizer's run at `c204d4e` read this folder's first `options.csv` (`f57fc92`). That file marked 21 used and
 refurbished rows (15 listings) Class 1 without a source, and four of them reached the optimizer's front: the ProX DMP 200,
 the Mlab 200R, the SLM 125 HL and the ProX DMP 320. As documented, each fails the gate (LAS-03, LAS-07, LAS-13)
-until its seller sends the Class 1 report. The optimizer's runs at `00bcc3e`, `2b03991`, `6069ad8` and `d3ec915`
-read this folder after the fix (at `16038c8`, `a6ae5ae`, `e8f6c1b` and `7f936ef`), and all four left its strict
-front. In the last three, no bought machine is on it: the XM200G passes the gate but is dominated.
+until its seller sends the Class 1 report. The optimizer's runs at `00bcc3e`, `2b03991`, `6069ad8`, `d3ec915`
+and `a7e5372` read this folder after the fix (at `16038c8`, `a6ae5ae`, `e8f6c1b`, `7f936ef` and `f4e750c`), and all
+five left its strict front. In the last four, no bought machine is on it: the XM200G passes the gate but is
+dominated.
 
 Two more things about how the optimizer reads this folder:
 - Its `siblings.py` reads `e8_subsize = "upright"` (the ORLAS and the Fusion S, which fit near-net bars only
@@ -268,8 +272,8 @@ Two more things about how the optimizer reads this folder:
 | `K-METAL1` Metal 1.0 (Kickstarter), 60 W 445 nm diode, 128 × 100 × 150 mm | $21,500 ($17,000–35,000) | 47.1 (29.5–76.0) | 6 / 7 / 99 | passes once documented, with an O₂ sensor | if documented |
 | `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 39.7 (30.2–60.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
 | `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 46.3 (28.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
-| *Reference: FT-1 assembled with the used 400 W laser (L1), the optimizer's knee (`d3ec915`)* | *$64,500 ($49,500–94,500)* | *8.2 (5.1–19.1)* | *Ø40 bed: smaller bars* | *passes* | *(other areas)* |
-| *Reference: FT-1T3 with L1, the optimizer's fastest E8 design (`d3ec915`)* | *$73,000 ($56,000–104,500)* | *8.7 (5.4–19.8)* | *3 blanks (T3 bed)* | *passes* | *(other areas)* |
+| *Reference: FT-1 assembled with the used 400 W laser (L1), the optimizer's knee (`a7e5372`)* | *$64,500 ($49,500–94,500)* | *8.2 (5.1–19.1)* | *Ø40 bed: smaller bars* | *passes* | *(other areas)* |
+| *Reference: FT-1T3 with L1, the optimizer's fastest E8 design (`d3ec915`; the same figures at `a7e5372`)* | *$73,000 ($56,000–104,500)* | *8.7 (5.4–19.8)* | *3 blanks (T3 bed)* | *passes* | *(other areas)* |
 
 The cheapest machines off the front, under $120,000 expected (all 50 options are in [`out/summary.md`](out/summary.md)):
 
@@ -447,12 +451,12 @@ on any site.
   - FT-1's parts list uses L1, an ex-EOS YLR-400-SM (400 W). Its eBay listing ended on Dec 6, but its seller's own
     store still showed it on Dec 11 at $2,099.99, "1 in stock · ready to ship". It needs a two-pole 208/240 V
     circuit and a chiller (L10). Every FT-1 reference point in this folder uses it, and so do 41 of the 42 designs
-    on the optimizer's front (`d3ec915`).
+    on the optimizer's front (`d3ec915` and `a7e5372`).
   - Issue #393 asks this study to assume IPG's 120 V YLR-300-AC on an existing CB 154 circuit. FT-1's 120 V
     sourcing note recommends that switch unless Facilities confirms soon that 1PA-3,5 is free and can feed the
     400 W ([`sourcing/2026-12-11-120v-lasers.md`](../../fast-track/sourcing/2026-12-11-120v-lasers.md) §8):
     - used (L1v2, probably from Seoul, about $4,300–4,800 delivered, sold as-is; the listing couldn't be opened):
-      first print at 8.5 weeks for the knee and 8.9 for FT-1T3 in the optimizer's `d3ec915` run (field evaluation
+      first print at 8.5 weeks for the knee and 8.9 for FT-1T3 in the optimizer's `a7e5372` run (field evaluation
       after assembly);
     - new (L1v1, by quote): 18.5 and 19.0 weeks. IPG publishes no price or lead time for it; the process run estimates
       $16,000 and 77–105 days (`LO-LAS-01` in the process run's
@@ -781,9 +785,13 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
   allowances are guesses. Every machine's O₂ figure and argon use are what was published; most publish neither.
 - **Assumptions to measure:** the door (36 × 80 in.), the floor rating, and 1PA-3,5's voltage and breaker.
 - **Mastrex's 120 V, 35 A figure** comes from the maker via `day0/cb154-facility.md`; its catalog says only "120 V".
-- **The FT-1 reference points** are the optimizer's own evaluations at `d3ec915` (branch
-  `claude/pareto-optimizer-20261212`, `front/pareto.csv.gz`, the rows with the field evaluation after assembly; gate
-  1.9 inside its schedule). They are not re-derived here. This folder first used the optimizer's first front
+- **The FT-1 reference points** are the optimizer's own evaluations at `a7e5372` (branch
+  `claude/pareto-optimizer-20261212`, `front/pareto.csv.gz`, the rows with the field evaluation after assembly; run
+  at 11:03 UTC with gate 1.11 inside its schedule). Its 09:49 run (`d3ec915`, gate 1.9) gave the same prices and
+  weeks; the 11:03 run lowers only the used YLR-300-AC's (L1v2's) low-case weeks, by 0.4, and moves FT-1T3's function
+  score from 0.9037 to 0.9041. Its own bar pick there is FT-1T3's twin with the g4b frame ($73,484 against $73,024,
+  the same weeks, function 0.94 against 0.90); the reference keeps the g3, its pick at `d3ec915`. They are not
+  re-derived here. This folder first used the optimizer's first front
   (`fe50820`: about $56,000 and 9.9 weeks for the knee and $67,000 and 10.5 for FT-1T3, with the gate's steps added
   here); the later runs are dearer and sooner. Its 09:19 run (`6069ad8`) gave the same weeks and FT-1T3 about $250
   cheaper. With the field evaluation after assembly, the optimizer's L1c laser
