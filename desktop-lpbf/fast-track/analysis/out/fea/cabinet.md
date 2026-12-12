@@ -26,6 +26,7 @@ Written by `analysis/fea/ft_cabinet.py md` from `cabinet.json`. Sterling asked, 
 - **The table's numbers come from a model with rigid joints.** 80/20 corner brackets are softer, so the built table's first mode will be below the model's 10.6 Hz. A tap test on the built table (a phone accelerometer app on the cabinet's top) would check it against the 10 Hz criterion.
 - **The cabinet bolts into the cross-bar should have 30 mm fender washers inside the cabinet.** The model joins each bolt to the cabinet's 1.9 mm bottom over a 12 mm radius on a 20 mm mesh, so its peak there (28 MPa at 1 g; 141 MPa a g pushed toward the door) is a coarse point-load figure. A wide washer spreads the load as the model can't.
 - **Global modes near the running speeds.** On the table, the cabinet's door has local modes at 24.8 and 30.4 Hz (the FT-1V pump's band, under 1.1 kg of effective mass), and the back wall and panel have one at 45.4 Hz (the fan's band, 4.8 kg). Neither machine is on the cabinet: the pump stands on the floor on a bellows hose, and the fan is on the machine's frame. Both reach the cabinet only through the floor and the bench, so these are not failures; if the door buzzes when the pump runs, set the pump on rubber feet.
+- **Rail screws.** The worst rail-screw force is 48 N (the SDR-240's, cushioned, before the fix). An M4 class 4.8 screw's proof load is 2.7 kN (ISO 898-1: 310 MPa on 8.78 mm2), and its thread in the 3 mm panel strips at about 5 kN (est.), so the screws are never the weak link (SF over 50).
 - **DIN clips.** None of these parts' makers publishes a clip load. The rail's stress under the clip is checked instead (section 4.2), with the clip modeled as bonded to both flanges over 40 mm (est.).
 - **Solver.** CalculiX 2.21's multithreaded SPOOLES gave corrupted static results for two local models (a single-node spike, and a +z answer 28 times its -z mirror). Every run here is single-threaded, and each local model checks that its +z and -z 1 g answers mirror.
 
@@ -218,12 +219,19 @@ FT-1 in a crate, its feet hard on the floor:
 
 ![ft1_crate_h8_20 shock](cabinet/ft1_crate_h8_20_shock.png)
 ![ft1_crate_h8_20 shock_back](cabinet/ft1_crate_h8_20_shock_back.png)
+![ft1_crate_h8_20 shock_disp](cabinet/ft1_crate_h8_20_shock_disp.png)
 
 FT-1 in a crate on a 5 Hz cushion:
 
 ![ft1_crate_h8_20_c5 shock](cabinet/ft1_crate_h8_20_c5_shock.png)
 ![ft1_crate_h8_20_c5 shock_back](cabinet/ft1_crate_h8_20_c5_shock_back.png)
+![ft1_crate_h8_20_c5 shock_disp](cabinet/ft1_crate_h8_20_c5_shock_disp.png)
 ![ft1_crate_h8_20_c5 mode1](cabinet/ft1_crate_h8_20_c5_mode1.png)
+
+FT-0 in a crate on a 5 Hz cushion:
+
+![ft0_crate_h8_20_c5 shock](cabinet/ft0_crate_h8_20_c5_shock.png)
+![ft0_crate_h8_20_c5 shock_disp](cabinet/ft0_crate_h8_20_c5_shock_disp.png)
 
 ### 4.2 Heavy DIN parts on their rails
 
@@ -271,6 +279,8 @@ fan.py's bracket as S8R shells (2.5 mm elements), the fan and guard (0.225 kg) r
 ### 4.5 The stack light on its plate
 
 ft_electrical.stack()'s 3 mm 6061 plate (85 x 50) as S8R shells on the back-right post's 30 x 30 top (bonded there, the M6 clamping it), the light (0.17 kg, 219 mm tall) rigid over its 40 mm base, 45 mm out. First modes **71, 172 Hz**. At 1 g, 0.9 MPa. Hard-mounted 2M4 (the machine shipped on its frame), along +x at its 71 Hz mode (40 g): 144 MPa, SF 1.9 on 6061-T6's 276 MPa; the light's top moves 0.61 mm.
+
+![stack light, hard-mounted](local/stack_h2_hard.png)
 
 ### 4.6 Mesh convergence (the worst case: the SDR-240 on TS35 x 7.5, screws every 100 mm)
 

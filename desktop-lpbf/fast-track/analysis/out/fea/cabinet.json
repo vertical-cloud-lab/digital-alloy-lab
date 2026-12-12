@@ -4232,7 +4232,7 @@
    ],
    "mass_kg": 0.17,
    "height_mm": 219.0,
-   "ccx_s": 9,
+   "ccx_s": 7,
    "vm_1g_MPa": 0.91,
    "worst": {
     "vm_MPa": 143.8,
@@ -4285,6 +4285,9 @@
       0.0
      ]
     ]
+   },
+   "plots": {
+    "hard": "stack_h2_hard.png"
    }
   },
   "cabinet": {
@@ -10823,10 +10826,8 @@
     "plots": {
      "1g": "ft1_drawn_h8_20_1g.png",
      "shock": "ft1_drawn_h8_20_shock.png",
-     "shock_back": "ft1_drawn_h8_20_shock_back.png",
      "shock_disp": "ft1_drawn_h8_20_shock_disp.png",
-     "mode1": "ft1_drawn_h8_20_mode1.png",
-     "mode2": "ft1_drawn_h8_20_mode2.png"
+     "mode1": "ft1_drawn_h8_20_mode1.png"
     },
     "run": {
      "utc": "2026-12-12 10:07",
@@ -17373,10 +17374,8 @@
     "plots": {
      "1g": "ft1_table2_h8_20_1g.png",
      "shock": "ft1_table2_h8_20_shock.png",
-     "shock_back": "ft1_table2_h8_20_shock_back.png",
      "shock_disp": "ft1_table2_h8_20_shock_disp.png",
-     "mode1": "ft1_table2_h8_20_mode1.png",
-     "mode2": "ft1_table2_h8_20_mode2.png"
+     "mode1": "ft1_table2_h8_20_mode1.png"
     },
     "run": {
      "utc": "2026-12-12 10:31",
@@ -23653,12 +23652,9 @@
      ]
     },
     "plots": {
-     "1g": "ft1_crate_h8_20_1g.png",
      "shock": "ft1_crate_h8_20_shock.png",
      "shock_back": "ft1_crate_h8_20_shock_back.png",
-     "shock_disp": "ft1_crate_h8_20_shock_disp.png",
-     "mode1": "ft1_crate_h8_20_mode1.png",
-     "mode2": "ft1_crate_h8_20_mode2.png"
+     "shock_disp": "ft1_crate_h8_20_shock_disp.png"
     },
     "run": {
      "utc": "2026-12-12 10:04",
@@ -29940,12 +29936,10 @@
      ]
     },
     "plots": {
-     "1g": "ft1_crate_h8_20_c5_1g.png",
      "shock": "ft1_crate_h8_20_c5_shock.png",
      "shock_back": "ft1_crate_h8_20_c5_shock_back.png",
      "shock_disp": "ft1_crate_h8_20_c5_shock_disp.png",
-     "mode1": "ft1_crate_h8_20_c5_mode1.png",
-     "mode2": "ft1_crate_h8_20_c5_mode2.png"
+     "mode1": "ft1_crate_h8_20_c5_mode1.png"
     },
     "run": {
      "utc": "2026-12-12 10:05",
@@ -35755,12 +35749,7 @@
      ]
     },
     "plots": {
-     "1g": "ft0_crate_h8_20_1g.png",
-     "shock": "ft0_crate_h8_20_shock.png",
-     "shock_back": "ft0_crate_h8_20_shock_back.png",
-     "shock_disp": "ft0_crate_h8_20_shock_disp.png",
-     "mode1": "ft0_crate_h8_20_mode1.png",
-     "mode2": "ft0_crate_h8_20_mode2.png"
+     "shock": "ft0_crate_h8_20_shock.png"
     },
     "run": {
      "utc": "2026-12-12 10:07",
@@ -41574,12 +41563,8 @@
      ]
     },
     "plots": {
-     "1g": "ft0_crate_h8_20_c5_1g.png",
      "shock": "ft0_crate_h8_20_c5_shock.png",
-     "shock_back": "ft0_crate_h8_20_c5_shock_back.png",
-     "shock_disp": "ft0_crate_h8_20_c5_shock_disp.png",
-     "mode1": "ft0_crate_h8_20_c5_mode1.png",
-     "mode2": "ft0_crate_h8_20_c5_mode2.png"
+     "shock_disp": "ft0_crate_h8_20_c5_shock_disp.png"
     },
     "run": {
      "utc": "2026-12-12 10:08",
@@ -45655,6 +45640,7 @@
    "**The table's numbers come from a model with rigid joints.** 80/20 corner brackets are softer, so the built table's first mode will be below the model's 10.6 Hz. A tap test on the built table (a phone accelerometer app on the cabinet's top) would check it against the 10 Hz criterion.",
    "**The cabinet bolts into the cross-bar should have 30 mm fender washers inside the cabinet.** The model joins each bolt to the cabinet's 1.9 mm bottom over a 12 mm radius on a 20 mm mesh, so its peak there (28 MPa at 1 g; 141 MPa a g pushed toward the door) is a coarse point-load figure. A wide washer spreads the load as the model can't.",
    "**Global modes near the running speeds.** On the table, the cabinet's door has local modes at 24.8 and 30.4 Hz (the FT-1V pump's band, under 1.1 kg of effective mass), and the back wall and panel have one at 45.4 Hz (the fan's band, 4.8 kg). Neither machine is on the cabinet: the pump stands on the floor on a bellows hose, and the fan is on the machine's frame. Both reach the cabinet only through the floor and the bench, so these are not failures; if the door buzzes when the pump runs, set the pump on rubber feet.",
+   "**Rail screws.** The worst rail-screw force is 48 N (the SDR-240's, cushioned, before the fix). An M4 class 4.8 screw's proof load is 2.7 kN (ISO 898-1: 310 MPa on 8.78 mm2), and its thread in the 3 mm panel strips at about 5 kN (est.), so the screws are never the weak link (SF over 50).",
    "**DIN clips.** None of these parts' makers publishes a clip load. The rail's stress under the clip is checked instead (section 4.2), with the clip modeled as bonded to both flanges over 40 mm (est.).",
    "**Solver.** CalculiX 2.21's multithreaded SPOOLES gave corrupted static results for two local models (a single-node spike, and a +z answer 28 times its -z mirror). Every run here is single-threaded, and each local model checks that its +z and -z 1 g answers mirror."
   ]

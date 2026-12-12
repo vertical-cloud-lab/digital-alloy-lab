@@ -1649,7 +1649,7 @@ def side_local(key, layout, glob=None, h=2.0, tag=None, extra=None, envs=None, p
 AL6061 = (68.9e3, 0.33, 2700.0)
 
 
-def stack_local(h=2.0, tag="stack_h2"):
+def stack_local(h=2.0, tag="stack_h2", plot=True):
     from vendor.electronics import catalog as CAT  # noqa: PLC0415
     sl = CAT.SPEC["stack_light"]
     H = sl["body_h"] + 3 * sl["tier_h"] + sl["cap_h"]
@@ -1694,6 +1694,15 @@ def stack_local(h=2.0, tag="stack_h2"):
                         a_g=round(worst["a"], 1), sf=round(YIELD["al6061"] / worst["vm"], 1), at=worst["at"],
                         light_disp_mm=round(worst["u"], 3))
     out["check"] = _chk
+    if plot:                                   # the closest margin of the hard-mounted cases: its plate, plotted
+        a_k = {d: 0.0 for d in "xyz"}
+        a_k[worst["case"][1]] = float(worst["a"])
+        pth = OUT / "local" / f"{tag}_hard.png"
+        _plot_local(res, U, S, a_k, worst["case"], pth,
+                    f"Stack light's plate (3 mm 6061) on the post's top: hard-mounted 2M4, {worst['case']} at "
+                    f"{worst['a']:.0f} g + 1 g\nvon Mises (MPa), scale to 6061-T6's yield (the light is a rigid body, "
+                    "not drawn)", YIELD["al6061"], view=(1.0, -0.8, 0.6), scale=20)
+        out["plots"] = {"hard": pth.name}
     data = load()
     data.setdefault("fea", {})["stack"] = out
     save(data)
@@ -2090,6 +2099,11 @@ def build_verdict():
         "Neither machine is on the cabinet: the pump stands on the floor on a bellows hose, and the fan is on the "
         "machine's frame. Both reach the cabinet only through the floor and the bench, so these are not failures; "
         "if the door buzzes when the pump runs, set the pump on rubber feet.",
+        "**Rail screws.** The worst rail-screw force is "
+        f"{max(sv['worst_N'] for sv in din['din_sdr_240_24_24_v_control__p100_h1']['envs']['cushioned']['screws']):.0f} N "
+        "(the SDR-240's, cushioned, before the fix). An M4 class 4.8 screw's proof load is 2.7 kN (ISO 898-1: 310 MPa "
+        "on 8.78 mm2), and its thread in the 3 mm panel strips at about 5 kN (est.), so the screws are never the weak "
+        "link (SF over 50).",
         "**DIN clips.** None of these parts' makers publishes a clip load. The rail's stress under the clip is checked "
         "instead (section 4.2), with the clip modeled as bonded to both flanges over 40 mm (est.).",
         "**Solver.** CalculiX 2.21's multithreaded SPOOLES gave corrupted static results for two local models (a "
@@ -2169,7 +2183,9 @@ def md_fea(data):
                 f"{m['eff_mass_kg']['x']:.1f}, y {m['eff_mass_kg']['y']:.1f}, z {m['eff_mass_kg']['z']:.1f} kg)"
                 for m in r["modes"][:6]), ""]
         show = [("ft1_drawn_h8_20", ("1g", "mode1", "shock_disp")), ("ft1_table2_h8_20", ("1g", "mode1", "shock_disp")),
-                ("ft1_crate_h8_20", ("shock", "shock_back")), ("ft1_crate_h8_20_c5", ("shock", "shock_back", "mode1"))]
+                ("ft1_crate_h8_20", ("shock", "shock_back", "shock_disp")),
+                ("ft1_crate_h8_20_c5", ("shock", "shock_back", "shock_disp", "mode1")),
+                ("ft0_crate_h8_20_c5", ("shock", "shock_disp"))]
         for tag, keys in show:
             r = cab.get(tag)
             if r and r.get("plots"):
@@ -2260,6 +2276,8 @@ def md_fea(data):
               f"{stk['worst']['case']} at its {stk['worst']['f_hz']:.0f} Hz mode ({stk['worst']['a_g']:.0f} g): "
               f"{stk['worst']['vm_MPa']:.0f} MPa, SF {stk['worst']['sf']:.1f} on 6061-T6's 276 MPa; the light's top "
               f"moves {stk['worst']['light_disp_mm']:.2f} mm.", ""]
+        if stk.get("plots"):
+            L += [f"![stack light, hard-mounted]({'local/' + stk['plots']['hard']})", ""]
     cv = [din.get(f"din_sdr_240_24_24_v_control__p100_h{h_:g}") for h_ in (2.0, 1.0, 0.5)]
     if all(cv):
         L += ["### 4.6 Mesh convergence (the worst case: the SDR-240 on TS35 x 7.5, screws every 100 mm)", "",
