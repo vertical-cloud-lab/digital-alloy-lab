@@ -162,6 +162,7 @@ for name, metric, unit, meaning in [
     ("dose_per_stroke_parked_g", "dose_per_stroke_parked", "g", "powder out of the Ø40 hopper's re-cut 1.5 mm slit a stroke, dosed parked (issue 413's DEM, base AlSi10Mg lot): the pulse, the brake and the choke, then the stroke and return with the vibrator off"),
     ("dose_factor_parked", "dose_factor_parked", "x layer", "that dose over the mass of one 40 um layer"),
     ("strokes_per_full_hopper_parked", "strokes_per_full_hopper_parked", "strokes", "strokes one full hopper (or the Ø25's 15 g load) lasts, dosed parked"),
+    ("layers_to_fill_overflow_parked", "layers_to_fill_overflow_parked", "layers", "30 um layers until the overflow slot (12.3 cm3) is full, dosed parked (base AlSi10Mg lot)"),
     ("dose_per_stroke_316L_parked_g", "dose_per_stroke_316l_parked", "g", "the same for 316L at the AlSi10Mg lot's pulse (issue 413's DEM; the bench calibration sets 316L's own pulse)"),
     ("layers_needed_30um", "layers_needed_30um", "layers", "layers the tallest build needs at 30 um"),
     ("recoat_time_per_layer_s", "recoat_time_per_layer", "s", "time to lay one layer"),

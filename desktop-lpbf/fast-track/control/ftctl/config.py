@@ -160,10 +160,12 @@ PARKS = {"t3": (-64.0, 76.5), "d40": (-31.1, 35.5), "d25": (-31.1, 35.5)}
 # - d40, d25 (the Ø25 sleeve uses the Ø40's hopper with its outlet inserts): parked dosing (choke_s, #413). Drawn
 #   until #413 with a 3.0 mm slot, which kept leaking at 78 mg/mm/s after the brake (6.0 g a stroke, ~120 layers' worth
 #   at 30 um), MK-08 is re-cut to the T3's 1.5 mm slit with its lips 1.0 mm up. Parked, the slit lets out 1.4 mg/mm in
-#   a 0.06 s pulse, 2.0 in 0.11 s and 3.0 in 0.3 s, then the heap under it chokes it (issue 388's DEM): 0.11 s doses
-#   ~0.09 g on the Ø40, ~1.8 layers' worth at 30 um. The DEM's whole sequence (0.11 s pulse, the stroke at 0.35 s) is
-#   in analysis/out/configurations/powder/dem/ for 316L and three AlSi10Mg lots. The Ø25's outlet is 30 mm (the MK-29d
-#   inserts) over a Ø24.8 plate (0.019 g a 30 um layer): 0.06 s lets out ~0.04 g, ~2.2 layers' worth.
+#   a 0.06 s pulse, 2.0 in 0.11 s and 3.0 in 0.3 s, then the heap under it chokes it (issue 388's DEM). The DEM of the
+#   whole sequence (#413: the 0.11 s pulse, the stroke at 0.35 s with the vibrator off; analysis/out/configurations/
+#   powder/dem/) gives the base AlSi10Mg lot «AL_BASE_G» g a stroke on the Ø40, «AL_BASE_LAYERS» layers' worth at 30 um
+#   (lots with every diameter x 0.8 and x 1.25: «AL_LAYERS» between the three). 316L runs free through the slit, so the
+#   pulse can't set its dose (the shutter, parts.csv M3s). The Ø25's outlet is 30 mm (the MK-29d inserts) over a Ø24.8
+#   plate (0.019 g a 30 um layer): 0.06 s gives the base lot «AL_D25_LAYERS» layers' worth (the same run, an estimate).
 # Set each bed's pulse per lot from the bench calibration (commission.dose_calibration: the doses weighed at several
 # pulse lengths with the lot to be used), then confirm it with bench check 3 (dose_spread_test).
 DOSE_S = {"t3": 0.15, "d40": 0.11, "d25": 0.06}

@@ -233,19 +233,23 @@ outlet, a 1.5 mm slit with its lips 1.0 mm up. With the hopper parked, the slit 
 the vibrator on would drag a sheet out of the slit instead. So `config.CHOKE_S` sets, per bed, how long the stage waits
 at the park after the brake: with it set, `Supervisor.spread` switches the vibrator on at the left park, brakes it
 `dose_s` later, waits `choke_s` more, and only then starts the stroke, with the vibrator off. The supervisor checks the
-vibrator is off before the hopper leaves the park and faults if it isn't. The Ø40's 0.11 s doses ~0.09 g, ~1.8
-layers' worth at 30 µm; the Ø25's outlet is 30 mm behind its inserts, so 0.06 s gives it ~2.2 layers' worth. The T3
-keeps the moving pulse (`choke_s` None). The DEM of the whole parked sequence, for 316L and three AlSi10Mg lots, is in
+vibrator is off before the hopper leaves the park and faults if it isn't. In the DEM of the whole parked sequence
+(#413), the Ø40's 0.11 s gives the base AlSi10Mg lot «AL_BASE_G» g a stroke, «AL_BASE_LAYERS» layers' worth at 30 µm,
+and three AlSi10Mg lots «AL_LAYERS» between them; the Ø25's outlet is 30 mm behind its inserts, so 0.06 s gives it
+«AL_D25_LAYERS» layers' worth (an estimate from the same run). 316L runs free through the slit (below). The T3 keeps
+the moving pulse (`choke_s` None). The runs are in
 [`../analysis/out/configurations/README.md`](../analysis/out/configurations/README.md) (§5, powder).
 
 **Set the pulse per lot on the bench** (§8): `commission.dose_calibration` weighs the dose at several pulse lengths
 (0, 0.03, 0.06, 0.11, 0.16 and 0.25 s, three strokes each) with the plate level with the well top, so the whole dose
 reaches the overflow cup. The pulse for the target, 2 layers' worth by default (`commission.layer_mass_g`: 0.050 g a
 30 µm layer on the Ø40 in AlSi10Mg, 0.147 g in 316L), is interpolated between the two pulses whose doses bracket it,
-because the dose flattens as the pulse grows. By the DEM, 316L needs about 0.045 s where AlSi10Mg needs 0.11. The
-strokes with no pulse measure what the lot lets out on its own: more than half a layer's worth means the lot runs free
-through the slit, and the pulse can't set its dose. Then fit the shutter (`parts.csv` M3s). Put the pulse in
-`DOSE_S`, then confirm it with bench check 3 (`commission.dose_spread_test`, 20 strokes, CV < 15 %).
+because the dose flattens as the pulse grows. By the DEM, the base AlSi10Mg lot needs about 0.11 s. The strokes
+with no pulse measure what the lot lets out on its own: more than half a layer's worth means the lot runs free through
+the slit, and the pulse can't set its dose. By the DEM 316L does: with the vibrator off it pours through the 1.5 mm
+slit until its own heap chokes it, and the stroke drags out more, about 4.5 layers' worth a stroke whatever the pulse.
+Then fit the shutter (`parts.csv` M3s). Put the pulse in `DOSE_S`, then confirm it with bench check 3
+(`commission.dose_spread_test`, 20 strokes, CV < 15 %).
 
 **The brake is wiring.** Put the motor between the VIBRATOR relay's common contact and 0 V, with +12 V on the
 normally-open contact and 0 V on the normally-closed one. Energized, the motor runs; released, the NC contact shorts it,

@@ -42,6 +42,8 @@ DEPOSIT = FT.parent / "analysis" / "powder" / "deposit"           # PR 355's scr
 RES = pathlib.Path(os.environ.get("CFG_POWDER_RES", FT / "analysis" / "out" / "configurations" / "powder" / "dem"))
 SCRATCH = pathlib.Path(os.environ.get("CFG_POWDER_SCRATCH", "/tmp/cfg-powder"))
 RHO_BASE = 2680.0
+BULK_BASE = 1.40         # g/cm3, apparent density of the base AlSi10Mg lot (PR 355's budget.py); other lots x rho
+OVERFLOW_CM3 = 7.0 * 44.0 * 40.0 / 1e3   # the Ø40's overflow slot (budget.py BEDS["d40"]), the Ø25's too
 SRC = ("desktop-lpbf/analysis/powder/deposit/{dem,hopper_dem,motor_mujoco}.py (PR 355), run through "
        "fast-track/analysis/configurations/powder_slit_dem.py (issue 413)")
 
@@ -57,14 +59,24 @@ def layer_g(rho, plate_d_mm, layer_um=30.0, packing=0.5):
     return packing * rho * 1e-6 * math.pi / 4 * plate_d_mm ** 2 * layer_um * 1e-3
 
 
+def _overflow(per_g, layer_g_, rho, overflow_cm3, bulk_g_cm3):
+    """what a stroke sends to the overflow (all but one layer's worth) and the layers that fill it"""
+    over = max(per_g - layer_g_, 0.0)
+    bulk = bulk_g_cm3 if bulk_g_cm3 else BULK_BASE * rho / RHO_BASE
+    return over, (overflow_cm3 * bulk / over if over > 0 and overflow_cm3 else None)
+
+
 def dose_budget(r, pulse_s, outlet_mm, plate_d_mm, full_g, stroke_s, layer_um=30.0, packing=0.5,
-                layers_per_build=(250, 333)):
+                layers_per_build=(250, 333), overflow_cm3=OVERFLOW_CM3, bulk_g_cm3=None):
     """One run's result (a JSON this script wrote) read as a stroke of the parked sequence at another pulse length.
     dose: what the curve let out from the vibrator's start to pulse_s (at most the run's own pulse), plus the run's
     spin-down and choke (brake to the stage's start); leak: the stroke's, the run's 0.3 s of it plus its last 0.1 s's
-    rate (clipped at 0) over the rest of stroke_s (the stroke and the return, vibrator off). Grams over the outlet's
+    rate (clipped at 0) over the rest of stroke_s (the stroke and the return, vibrator off); runon is that last part,
+    which is near 0 if the slit has choked again by the end of the DEM's stroke. Grams over the outlet's
     length, layers' worth over a round plate; what fell out while the fill settled (before the pulse) is left out and
-    given as fill_dribble_g. ft_checks.py's hopper check and powder_table.py both read the runs through this."""
+    given as fill_dribble_g. Overflow: all but one layer's worth goes over the plate into the overflow slot
+    (overflow_cm3, at the lot's apparent density: 1.40 g/cm3 for AlSi10Mg, x rho / 2680 for another alloy).
+    ft_checks.py's hopper check and powder_table.py both read the runs through this."""
     import numpy as np  # noqa: PLC0415
     ph = r["phases"]
     tf = np.array(r["series"]["tf"]) - ph.get("t_settle_s", 0.04)
@@ -80,26 +92,45 @@ def dose_budget(r, pulse_s, outlet_mm, plate_d_mm, full_g, stroke_s, layer_um=30
     dose = (pulse + choke) * outlet_mm * 1e-3
     leak = (sim + rest) * outlet_mm * 1e-3
     per = dose + leak
+    over, fill = _overflow(per, lg, r["rho_kg_m3"], overflow_cm3, bulk_g_cm3)
     return dict(pulse_s=pulse_s, in_dem=pulse_s <= t_off + 1e-9, out_pulse_mg_per_mm=pulse,
                 out_choke_mg_per_mm=choke, out_stroke_mg_per_mm=sim, stroke_rate_mg_mm_s=rate,
                 dose_g=dose, leak_g=leak, per_stroke_g=per, layer_g=lg, layers=per / lg, leak_layers=leak / lg,
+                runon_g=rest * outlet_mm * 1e-3, runon_layers=rest * outlet_mm * 1e-3 / lg,
                 fill_dribble_g=q0 * outlet_mm * 1e-3, full_g=full_g,
                 strokes_per_fill=int(full_g // per) if per > 0 else None,
-                refills=[max(math.ceil(n * per / full_g) - 1, 0) for n in layers_per_build])
+                refills=[max(math.ceil(n * per / full_g) - 1, 0) for n in layers_per_build],
+                overflow_g=over, layers_to_fill_overflow=fill)
 
 
-def stroke_alone(r, outlet_mm, plate_d_mm, stroke_s, layer_um=30.0, packing=0.5):
-    """A run with the vibrator off throughout (case d40_off, no t_off): what the stroke alone lets out, from the
-    stage's start to the run's end plus its last rate (clipped at 0) over the rest of stroke_s, as the bench
-    calibration's strokes with no pulse weigh it; and what ran out while the fill settled before the stroke."""
+def stroke_alone(r, outlet_mm, plate_d_mm, stroke_s, layer_um=30.0, packing=0.5, overflow_cm3=OVERFLOW_CM3,
+                 bulk_g_cm3=None):
+    """A run with the vibrator off throughout (case d40_off, no t_off) read as a stroke with no pulse, as the bench
+    calibration's zero-pulse strokes weigh it: what ran out with the hopper parked and still, once the fill had
+    settled (the run's t 0 to the stage's start; a lot that runs free keeps going until its heap chokes the slit, and
+    between strokes the hopper sits parked for minutes), which the stroke then drags off, plus the stroke's own (the
+    DEM's 0.3 s of it, then its last rate, clipped at 0, over the rest of stroke_s). parked_still_rate_mg_mm_s is the
+    rate over the last 0.05 s before the stage starts: near 0 means the slit had choked or arched by then."""
+    import numpy as np  # noqa: PLC0415
     ph = r["phases"]
+    tf = np.array(r["series"]["tf"]) - ph.get("t_settle_s", 0.04)
+    q = np.array(r["series"]["discharged_mg_per_mm"])
+    at = lambda tt: float(np.interp(tt, tf, q))   # noqa: E731
+    q0, ts = at(0.0), ph["t_stage_s"]
+    parked = ph["out_by_stage_start_mg_per_mm"] - q0
+    still_rate = (at(ts) - at(ts - 0.05)) / 0.05
     sim = ph.get("out_during_stroke_mg_per_mm", 0.0)
     rate = max(ph.get("stroke_rate_last_0.1s_mg_mm_s", 0.0), 0.0)
-    rest = rate * max(stroke_s - (ph["t_end_s"] - ph["t_stage_s"]), 0.0)
+    rest = rate * max(stroke_s - (ph["t_end_s"] - ts), 0.0)
     lg = layer_g(r["rho_kg_m3"], plate_d_mm, layer_um, packing)
-    out = (sim + rest) * outlet_mm * 1e-3
-    return dict(stroke_g=out, layers=out / lg, layer_g=lg, out_stroke_mg_per_mm=sim, stroke_rate_mg_mm_s=rate,
-                settle_g=ph["out_by_stage_start_mg_per_mm"] * outlet_mm * 1e-3)
+    parked_g = parked * outlet_mm * 1e-3
+    stroke_g = (sim + rest) * outlet_mm * 1e-3
+    per = parked_g + stroke_g
+    over, fill = _overflow(per, lg, r["rho_kg_m3"], overflow_cm3, bulk_g_cm3)
+    return dict(parked_g=parked_g, stroke_g=stroke_g, per_stroke_g=per, layers=per / lg, layer_g=lg,
+                stroke_layers=stroke_g / lg, out_parked_mg_per_mm=parked, parked_still_rate_mg_mm_s=still_rate,
+                out_stroke_mg_per_mm=sim, stroke_rate_mg_mm_s=rate, fill_dribble_g=q0 * outlet_mm * 1e-3,
+                overflow_g=over, layers_to_fill_overflow=fill)
 
 
 def main():
@@ -175,7 +206,6 @@ def main():
         sel = tf > tf[-1] - 0.1
         if sel.sum() > 2:
             ph["stroke_rate_last_0.1s_mg_mm_s"] = float(np.polyfit(tf[sel], q[sel], 1)[0])
-        tm = np.array(ser["t"]) - meta["t_settle"]
         x_tr = np.array(ser["x_trav_mm"])
         ph["travel_mm"] = float(x_tr[-1]) if len(x_tr) else 0.0
     res["phases"] = ph

@@ -1,6 +1,10 @@
 """#413: the Ø40 hopper's outlet shutter (parts.csv M3s), drawn as the backup for a powder lot that runs free through
 the re-cut 1.5 mm slit. Not in the first order: the bench calibration (control/ftctl/commission.py dose_calibration)
-decides. Fit it if the strokes with no pulse let out more than half a layer's worth.
+decides. Fit it if the strokes with no pulse let out more than half a layer's worth. By #413's DEM
+(analysis/configurations/powder_slit_dem.py) 316L does: with the vibrator off it pours until its own heap chokes the
+slit, and a stroke with no pulse lets out about «NP_LAYERS» layers' worth. The three AlSi10Mg lots run don't. How well
+the shutter doses 316L is not simulated: closed, the slit's throat below the gate still empties (~0.27 g of 316L,
+~1.8 layers' worth), and closing pushes out some of the powder under the lifted gate (below).
 
 What it is. A spring-closed gate that rests on the slit, inside the V, lifted GATE_LIFT by a 12 V pull solenoid while
 the vibrator runs:

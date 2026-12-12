@@ -104,12 +104,14 @@ above the powder plane, pulsed with the hopper parked. #413 puts it into the des
 - **The check** (`python ft_checks.py hopper`, section 10 of [`out/checks.md`](out/checks.md); part of the full run
   too) fails if a hopper's slit leaves 1.5 ± 0.2 mm or its lips leave 1.0 ± 0.15 mm, in the design or in the flat as
   folded. It also fails if the Ø40 or Ø25 bed stops dosing parked or pulses longer than the DEM ran, or if an AlSi10Mg
-  lot's DEM dose goes over 3 layers' worth a stroke or keeps running through the stroke.
+  lot's DEM dose (the pulse, the choke and what the stroke drags out) goes over 3 layers' worth a stroke, or its slit
+  is still running at the end of the DEM's stroke.
 
 **Dosing parked** ([`../control/README.md`](../control/README.md) §1.5): the vibrator pulses with the hopper at the
 left park and is braked. The stage waits 0.24 s while the heap under the slit chokes it, then strokes with the vibrator
-off. The pulse is set per powder lot on the bench (`commission.dose_calibration`). The DEM's doses for 316L and three
-AlSi10Mg lots are in [`../README.md`](../README.md) and
+off. The pulse is set per powder lot on the bench (`commission.dose_calibration`). In the DEM the three AlSi10Mg lots
+dose «AL_LAYERS» layers' worth a stroke at 30 µm and 316L runs free; the table is in
+[`../README.md`](../README.md#33-the-powder-bed) §3.3 and
 [`../analysis/out/configurations/README.md`](../analysis/out/configurations/README.md) (the powder section).
 
 **The shutter, drawn as a backup** ([`ft_shutter.py`](ft_shutter.py), `build("FT-1", bed="d40", shutter=True)`;
@@ -127,9 +129,12 @@ parked dose's heap ahead of the cord.
   adds to the parked dose, about the same each stroke, so the bench calibration weighs it with the dose.
 - Checked closed and lifted in FT-1 and FT-1V on the Ø40, at both parks and over the plate: no clashes. The
   tightest gap is 0.64 mm, from the lifted frame to the arm's screws.
-- The parts come to $23–51, well under $500.
-- Fit it if the bench calibration's strokes with no pulse let out more than half a layer's worth. It isn't drawn for
-  the Ø25 bed, whose outlet inserts block the V's ends where the frame's legs run.
+- The parts come to well under $500 (parts.csv M3s).
+- Fit it if the bench calibration's strokes with no pulse let out more than half a layer's worth. By the DEM, **316L
+  does**: with the vibrator off it pours until its own heap chokes the slit, and a stroke with no pulse lets out about
+  «NP_LAYERS» layers' worth. The three AlSi10Mg lots run don't. So fit it before a 316L build on the Ø40. How well it
+  doses 316L is not simulated: closed, the slit's throat below the gate still empties (~0.27 g of 316L, ~1.8 layers'
+  worth). It isn't drawn for the Ø25 bed, whose outlet inserts block the V's ends where the frame's legs run.
 
 ## The merged model (#363, 2026-12-10): the doser bridge, the dump's glands, and what is still open
 

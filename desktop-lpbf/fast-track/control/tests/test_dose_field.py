@@ -159,7 +159,8 @@ def test_dose_calibration_finds_the_pulse(rig):
 
 
 def test_dose_calibration_finds_a_short_pulse_on_a_curve_that_flattens(rig):
-    """a 316L-like lot (#413's DEM): most of the dose in the first few hundredths of a second, then it flattens"""
+    """a lot that pours fast while the vibrator runs and arches when it stops: most of the dose in the first few
+    hundredths of a second, then it flattens"""
     from ftctl import commission
     r = rig(Config().for_bed("d40"))
     r.sup.connect()
@@ -178,6 +179,18 @@ def test_dose_calibration_flags_a_lot_that_runs_free(rig):
     r.sup.startup()
     res = commission.dose_calibration(r.sup, lambda p, k: 0.4 + 0.5 * p, commission.layer_mass_g(), repeats=2)
     assert res["runs_free"] is True and res["pulse_for_target_s"] is None   # the shutter (parts.csv M3s), not the pulse
+
+
+def test_dose_calibration_flags_316l_at_the_re_cut_slit(rig):
+    """#413's DEM: 316L pours through the 1.5 mm slit with the vibrator off until its heap chokes it, and the stroke
+    drags out more: ~0.66 g a stroke at 0.11 s, and about as much with no pulse (4+ layers' worth of a 0.147 g layer)"""
+    from ftctl import commission
+    r = rig(Config().for_bed("d40"))
+    r.sup.connect()
+    r.sup.startup()
+    layer = commission.layer_mass_g(rho_kg_m3=7900)
+    res = commission.dose_calibration(r.sup, lambda p, k: 0.60 + 0.5 * p, layer, repeats=1)
+    assert res["runs_free"] is True and res["pulse_for_target_s"] is None
 
 
 def test_dose_test_uses_the_build_pulse(rig):

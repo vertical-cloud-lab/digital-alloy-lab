@@ -104,10 +104,12 @@ def dose_calibration(sup, weigh: Callable[[float, int], float], layer_g: float,
     Returns the doses, a least-squares line dose = a + b * pulse over the pulses > 0 (a summary: the DEM's doses
     flatten as the pulse grows), the pulse that gives target_layers x layer_g, interpolated between the two pulses
     tried whose mean doses bracket it (None if none do), and runs_free: the strokes with no pulse let out more than
-    free_flow_layers x layer_g on average. The pulses start at 0.03 s for a lot like 316L, which by #413's DEM lets
-    out 2 layers' worth in ~0.045 s (AlSi10Mg: ~0.11 s). A lot that runs free can't be dosed
-    by the pulse: fit the shutter (parts.csv M3s), which closes the slit when the vibrator stops. Sets nothing: put the
-    pulse in DOSE_S (config.py) for the bed and the lot, then run dose_spread_test with it."""
+    free_flow_layers x layer_g on average. The pulses start at 0.03 s for a lot that pours fast while the vibrator
+    runs (by #413's DEM the base AlSi10Mg lot needs ~0.11 s). A lot that runs free can't be dosed by the pulse, and by
+    #413's DEM 316L does at the 1.5 mm slit: with the vibrator off it pours until its own heap chokes the slit, and the
+    stroke drags out more, ~4.5 layers' worth a stroke whatever the pulse. Fit the shutter (parts.csv M3s), which
+    closes the slit when the vibrator stops. Sets nothing: put the pulse in DOSE_S (config.py) for the bed and the lot,
+    then run dose_spread_test with it."""
     m, mo0 = sup.m, sup.cfg.motion
     pulses = [float(p) for p in pulses]
     rows = []

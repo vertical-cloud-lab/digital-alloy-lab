@@ -1429,7 +1429,7 @@ def write_md(res):
 # DEM): a 1.5 mm slit with its lips 1.0 mm up, dosed with the hopper parked. This check fails if the slit or the lips
 # come back up, in the design or in the flat pattern as folded; if the Ø40 or the Ø25 bed stops dosing parked, or its
 # pulse goes past what the DEM ran; or if a DEM run of an AlSi10Mg lot doses more than 3 layers' worth a stroke or
-# keeps running through the stroke.
+# is still running at the end of the stroke.
 # --------------------------------------------------------------------------------------------------
 HOPPER = dict(slit_mm=1.5, slit_tol_mm=0.2, lip_z_mm=1.0, lip_tol_mm=0.15, max_layers=3.0, free_layers=0.5,
               layer_um=30.0, packing=0.5, plate_d_mm={"d40": 39.8, "d25": 24.8},
@@ -1468,10 +1468,13 @@ def _dem_dose(r, pulse_s, bed, stroke_s):
     d = PSD.dose_budget(r, pulse_s, HOPPER["outlet_mm"][bed], HOPPER["plate_d_mm"][bed], full_g, stroke_s,
                         HOPPER["layer_um"], HOPPER["packing"], HOPPER["layers_per_build"])
     rd = lambda v, n=4: round(v, n)   # noqa: E731
+    fill = d["layers_to_fill_overflow"]
     return dict(pulse_s=pulse_s, in_dem=d["in_dem"], dose_g=rd(d["dose_g"]), leak_g=rd(d["leak_g"]),
                 layer_g=rd(d["layer_g"]), layers=rd(d["layers"], 2), leak_layers=rd(d["leak_layers"], 2),
-                fill_dribble_g=rd(d["fill_dribble_g"]), full_g=rd(full_g, 1), strokes_per_fill=d["strokes_per_fill"],
-                refills=d["refills"], stroke_rate_mg_mm_s=rd(d["stroke_rate_mg_mm_s"], 2))
+                runon_layers=rd(d["runon_layers"], 2), fill_dribble_g=rd(d["fill_dribble_g"]), full_g=rd(full_g, 1),
+                strokes_per_fill=d["strokes_per_fill"], refills=d["refills"],
+                overflow_g=rd(d["overflow_g"]), layers_to_fill_overflow=None if fill is None else int(fill),
+                stroke_rate_mg_mm_s=rd(d["stroke_rate_mg_mm_s"], 2))
 
 
 def hopper_dose():
@@ -1524,19 +1527,19 @@ def hopper_dose():
             stroke_s = sum(span / v + v / m.recoater_accel for v in (m.spread_speed, m.return_speed))
             d = _dem_dose(r, m.dose_s, bed, stroke_s)
             over = d["layers"] > H["max_layers"]
-            free = d["leak_layers"] > H["free_layers"]
-            ok = not (over or free) if al else True
+            runs_on = d["runon_layers"] > H["free_layers"]
+            ok = not (over or runs_on) if al else True
             row = dict(lot=lot, bed=bed, rho_kg_m3=r["rho_kg_m3"], psd_scale=r.get("psd_scale"),
-                       bond_number=round(r.get("bond_number_d50", 0.0), 1), file=name, **d, over=over, runs_free=free,
-                       ok=ok)
+                       bond_number=round(r.get("bond_number_d50", 0.0), 2), file=name, **d, over=over,
+                       runs_on=runs_on, ok=ok)
             res["dem"].append(row)
             if not al and over:
                 res["notes"].append(f"{lot} on the {bed}: {d['layers']} layers' worth a stroke at the AlSi10Mg pulse "
-                                    f"{m.dose_s} s; the bench calibration (control commission.dose_calibration) sets "
-                                    "a shorter pulse for it")
-            if not al and free:
-                res["notes"].append(f"{lot} on the {bed}: lets out {d['leak_layers']} layers' worth through the "
-                                    "stroke with the vibrator off: fit the shutter (parts.csv M3s) for it")
+                                    f"{m.dose_s} s ({d['leak_layers']} of them let out as the stroke drags the parked "
+                                    "heap off the slit); see the run with no pulse below")
+            if not al and runs_on:
+                res["notes"].append(f"{lot} on the {bed}: the slit is still running at the end of the DEM's stroke "
+                                    f"({d['runon_layers']} layers' worth over the rest of the stroke and the return)")
     res["nopulse"] = []                         # the vibrator off throughout: the bench calibration's free-flow test
     sys.path.insert(0, str(HERE.parent / "analysis" / "configurations"))
     import powder_slit_dem as PSD  # noqa: PLC0415
@@ -1552,13 +1555,18 @@ def hopper_dose():
             stroke_s = sum(span / v + v / m.recoater_accel for v in (m.spread_speed, m.return_speed))
             a = PSD.stroke_alone(r, H["outlet_mm"][bed], H["plate_d_mm"][bed], stroke_s, H["layer_um"], H["packing"])
             free = a["layers"] > H["free_layers"]
-            res["nopulse"].append(dict(lot=lot, bed=bed, stroke_g=round(a["stroke_g"], 4), layers=round(a["layers"], 2),
-                                       settle_g=round(a["settle_g"], 4), runs_free=free, ok=not free if al else True,
-                                       file=f.name))
+            fill = a["layers_to_fill_overflow"]
+            res["nopulse"].append(dict(lot=lot, bed=bed, parked_g=round(a["parked_g"], 4),
+                                       stroke_g=round(a["stroke_g"], 4), per_stroke_g=round(a["per_stroke_g"], 4),
+                                       layers=round(a["layers"], 2),
+                                       parked_still_rate_mg_mm_s=round(a["parked_still_rate_mg_mm_s"], 2),
+                                       layers_to_fill_overflow=None if fill is None else int(fill),
+                                       runs_free=free, ok=not free if al else True, file=f.name))
             if free and not al:
-                res["notes"].append(f"{lot} on the {bed}: the stroke with no pulse lets out {a['layers']:.1f} layers' "
-                                    "worth, more than the calibration's half a layer: its dose can't be set by the "
-                                    "pulse; fit the shutter (parts.csv M3s) for it")
+                res["notes"].append(f"{lot} on the {bed}: with no pulse at all a stroke lets out {a['layers']:.1f} "
+                                    "layers' worth (parked with the vibrator off, then the stroke), more than the "
+                                    "calibration's half a layer: the pulse can't set its dose; fit the shutter "
+                                    "(parts.csv M3s) for it")
     res["ok"] = (all(g["ok"] for g in res["geometry"]) and all(c["ok"] for c in res["control"]) and bool(runs)
                  and all(d["ok"] for d in res["dem"]) and all(d["ok"] for d in res["nopulse"]))
     return res
@@ -1613,8 +1621,9 @@ def hopper_md(h):
           f"{L['slit_mm']} ± {L['slit_tol_mm']} mm or its lips leave {L['lip_z_mm']} ± {L['lip_tol_mm']} mm above the "
           "powder plane, if the Ø40 or Ø25 bed stops dosing parked or pulses longer than the DEM ran, or if an "
           f"AlSi10Mg lot's DEM dose is over {L['max_layers']:g} layers' worth a stroke ({L['layer_um']:g} µm, "
-          f"packing {L['packing']}) or lets out more than {L['free_layers']} of a layer through the stroke and the "
-          "return with the vibrator off.", "",
+          f"packing {L['packing']}; the pulse, the choke and what the stroke drags out) or its slit is still running "
+          f"at the end of the DEM's stroke, at a rate that would let out more than {L['free_layers']} of a layer over "
+          "the rest of the stroke and the return.", "",
           md_table([dict(hopper=g["hopper"], slit_mm=g["slit_mm"], lips_z_mm=g["lips_z_mm"],
                          ok="yes" if g["ok"] else "**no**", source=g["source"]) for g in h["geometry"]]),
           md_table([dict(bed=c["bed"], pulse_s=c["dose_s"], choke_s=c["choke_s"],
@@ -1624,16 +1633,24 @@ def hopper_md(h):
         md += ["DEM (`analysis/configurations/powder_slit_dem.py`): the dose is what leaves the V from the pulse to the "
                "stage's start; the leak is the stroke's (the DEM's 0.3 s of it, then its last rate over the rest of "
                "the stroke and the return); the Ø25 reads the same runs over its 30 mm outlet at its own pulse "
-               "(estimate). Strokes per fill: the full hopper over dose + leak.", "",
+               "(estimate). Strokes per fill: the full hopper over dose + leak. Overflow: all but a layer's worth "
+               "goes to the Ø40's 12.3 cm³ overflow slot (the Ø25's too), at 1.40 g/cm³ for AlSi10Mg and x ρ / 2680 "
+               "for 316L.", "",
                md_table([dict(lot=d["lot"], bed=d["bed"], pulse_s=d["pulse_s"], dose_g=d["dose_g"],
-                              leak_g=d["leak_g"], layers=d["layers"], strokes_per_fill=d["strokes_per_fill"],
-                              refills=f"{d['refills'][0]}-{d['refills'][1]}", ok="yes" if d["ok"] else "**no**")
+                              leak_g=d["leak_g"], layers=d["layers"], runon_layers=d["runon_layers"],
+                              strokes_per_fill=d["strokes_per_fill"],
+                              refills=f"{d['refills'][0]}-{d['refills'][1]}",
+                              layers_to_fill_overflow=d["layers_to_fill_overflow"], ok="yes" if d["ok"] else "**no**")
                          for d in h["dem"]])]
     if h.get("nopulse"):
-        md += ["The stroke with no pulse (the DEM's case `d40_off`: the vibrator off throughout, as the bench "
-               "calibration's free-flow strokes):", "",
-               md_table([dict(lot=d["lot"], bed=d["bed"], stroke_g=d["stroke_g"], layers=d["layers"],
-                              settled_out_g=d["settle_g"], runs_free="**yes**" if d["runs_free"] else "no",
+        md += ["A stroke with no pulse (the DEM's case `d40_off`: the vibrator off throughout, as the bench "
+               "calibration's zero-pulse strokes): what runs out with the hopper parked and still, which the stroke "
+               "drags off, plus what the stroke lets out. still_rate is the parked rate just before the stage starts "
+               "(near 0: the slit had choked).", "",
+               md_table([dict(lot=d["lot"], bed=d["bed"], parked_g=d["parked_g"], stroke_g=d["stroke_g"],
+                              layers=d["layers"], still_rate_mg_mm_s=d["parked_still_rate_mg_mm_s"],
+                              layers_to_fill_overflow=d["layers_to_fill_overflow"],
+                              runs_free="**yes**" if d["runs_free"] else "no",
                               ok="yes" if d["ok"] else "**no**") for d in h["nopulse"]])]
     md += [f"- {n}" for n in h["notes"]] + ([""] if h["notes"] else [])
     return md

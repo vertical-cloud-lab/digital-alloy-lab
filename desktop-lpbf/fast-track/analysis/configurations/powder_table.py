@@ -354,13 +354,19 @@ def parked(h, name):
     if ph.get("t_pulse_s") is None:             # case d40_off: the vibrator off throughout, the stroke alone
         for cfg, (bed, pulse, outlet, plate, load_al) in PARKED.items():
             a = PSD.stroke_alone(h, outlet, plate, STROKE_S, layer_um=30.0)
-            rec(cfg, f"nopulse_{lab}_stroke_out", a["stroke_g"], "g", "simulated", src,
-                f"the stroke with no pulse, vibrator off throughout (the bench calibration's free-flow strokes): the "
-                f"DEM's {ph['t_end_s'] - ph['t_stage_s']:.2f} s of the stroke, then its last rate "
-                f"({a['stroke_rate_mg_mm_s']:.2f} mg/mm/s) over the rest of the stroke and the return; over the "
-                f"{outlet:g} mm outlet")
-            rec(cfg, f"nopulse_{lab}_stroke_layers_30um", a["layers"], "x layer", "simulated", src,
-                f"over one 30 um layer ({a['layer_g']:.3f} g); over 0.5 means the lot runs free and needs the shutter")
+            rec(cfg, f"nopulse_{lab}_per_stroke", a["per_stroke_g"], "g", "simulated", src,
+                f"a stroke with no pulse, vibrator off throughout (the bench calibration's zero-pulse strokes): "
+                f"{a['parked_g']:.3f} g run out with the hopper parked and still ({ph['t_stage_s']:g} s; "
+                f"{a['parked_still_rate_mg_mm_s']:.2f} mg/mm/s just before the stage starts), which the stroke drags "
+                f"off, plus {a['stroke_g']:.3f} g from the stroke (the DEM's {ph['t_end_s'] - ph['t_stage_s']:.2f} s "
+                f"of it, then its last rate, {a['stroke_rate_mg_mm_s']:.2f} mg/mm/s, over the rest of the stroke and "
+                f"the return); over the {outlet:g} mm outlet")
+            rec(cfg, f"nopulse_{lab}_layers_30um", a["layers"], "x layer", "simulated", src,
+                f"over one 30 um layer ({a['layer_g']:.3f} g); over 0.5 means the lot runs free: the pulse can't set "
+                "its dose and the shutter is needed")
+            rec(cfg, f"nopulse_{lab}_layers_to_fill_overflow", a["layers_to_fill_overflow"], "layers", "simulated",
+                src, "the Ø40's 12.3 cm3 overflow slot (budget.py) over all but one layer's worth a stroke, at "
+                f"{1.40 * k:.2f} g/cm3")
         return
     lot = (f"rho {h['rho_kg_m3']:.0f} kg/m3, D50 {h['d50_um']:.0f} um (PSD x {h['psd_scale']:g}), Bond number "
            f"{bond(h['gamma_w'], h['rho_kg_m3'], h['d50_um'] * 1e-6):.0f}, l = {h['l']:g}, dt {h['dt_s']:.3g} s, "
@@ -388,6 +394,9 @@ def parked(h, name):
             "250-333 layers at 30 um, after the first fill")
         rec(cfg, f"parked_{lab}_fill_dribble", d["fill_dribble_g"], "g", "simulated", src,
             "what ran out while the fill settled, before the first pulse (once a fill, not a stroke)")
+        rec(cfg, f"parked_{lab}_layers_to_fill_overflow", d["layers_to_fill_overflow"], "layers", "simulated", src,
+            "the Ø40's 12.3 cm3 overflow slot (budget.py; the Ø25 sleeve's too) over all but one layer's worth a "
+            f"stroke, at {1.40 * k:.2f} g/cm3")
         if lab == "AlSi10Mg":
             rec(cfg, "dose_per_stroke_parked", d["per_stroke_g"], "g", "simulated", src,
                 "base lot, dose + leak: " + how)
@@ -395,6 +404,8 @@ def parked(h, name):
                 f"over one 40 um layer, as the other dose factors ({d['layers']:.1f} x a 30 um layer)")
             rec(cfg, "strokes_per_full_hopper_parked", d["strokes_per_fill"], "strokes", "simulated", src,
                 f"{full:.0f} g over dose + leak")
+            rec(cfg, "layers_to_fill_overflow_parked", d["layers_to_fill_overflow"], "layers", "simulated", src,
+                "base lot, 30 um layers: the 12.3 cm3 overflow slot over all but one layer's worth a stroke")
         if lab == "316L":
             rec(cfg, "dose_per_stroke_316l_parked", d["per_stroke_g"], "g", "simulated", src,
                 f"at the AlSi10Mg lot's pulse ({pulse:g} s): {d['layers']:.1f} x a 30 um 316L layer; "
@@ -542,6 +553,7 @@ def by_config():
             ("strokes_per_smallest_load_pulsed", "strokes_per_smallest_load_pulsed"),
             ("dose_parked_g_per_stroke", "dose_per_stroke_parked"), ("dose_factor_parked", "dose_factor_parked"),
             ("strokes_per_full_hopper_parked", "strokes_per_full_hopper_parked"),
+            ("layers_to_fill_overflow_parked", "layers_to_fill_overflow_parked"),
             ("dose_parked_316l_g_per_stroke", "dose_per_stroke_316l_parked"),
             ("layers_needed_30um", "layers_needed_30um"), ("layers_needed_40um", "layers_needed_40um"),
             ("overflow_as_drawn_cm3_per_layer", "overflow_per_layer_as_drawn"),
