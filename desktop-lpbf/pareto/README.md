@@ -65,10 +65,12 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
 - **The optimizer's own knee is the same machine on the BO gas case,** about $1,000 cheaper. But that case's sheet covers
   only 67 % of the bars on the medium mesh, and the request ranks a real part above weeks and price, so R-PART-GAS is
   judged on the worst mesh. The pick swaps in the gas run's mesh-checked recipe.
-- **The 120 V YLR-300-AC isn't the pick.** Used (L1v2, an as-is import on a purchase order), it takes 8.9 weeks
-  and is the cheapest point. A new one (L1v1) is about 19 weeks out. The other 120 V unit, a used 200 W YLR-200-AC
-  (L1v3, an unverified eBay listing), reaches 6.7 weeks but scores at most 0.70 there (0.61 on the drawn Ø40 gas
-  case, 0.70 on the gas run's recipe), and at up to $6,500 with tax it is
+- **The 120 V YLR-300-AC isn't the pick.** Used (L1v2, an as-is import on a purchase order), it is the cheapest
+  point, at 8.9 weeks with one person. With two it reaches 7.9 weeks, off the front: the purchase order and the
+  import put it 1.7 weeks after L1 on the same design. A new one (L1v1) is about 18.5 weeks out. The other 120 V
+  unit, a used 200 W YLR-200-AC (L1v3, an unverified eBay listing), reaches 6.7 weeks but its front points score at
+  most 0.70 there (0.61 on the drawn Ø40 gas case, 0.70 on the gas run's recipe; a welded-frame L1v3 design scores
+  0.73 at those weeks but an L1 point beats it), and at up to $6,500 with tax it is
   over a card's $3,500 (R-CARDS-POS) ([§ The 120 V laser](#the-120-v-ylr-300-ac)).
 - **BYU's shop would help only by freeing Xometry's card order.** With the shop allowed
   ([`front/with_shop/`](front/with_shop/front.csv), 887,091 designs), the front has 55 points: 38 of the 42 here and
@@ -103,13 +105,13 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
     point's expected weeks. The cube designs, none of them on the front, gain up to 1.8 weeks at the low end. That
     follows Xometry's quote, which prices the cube's top and bottom plates (MK-13, MK-14) in its own 6061; if they
     must be cut from Ideal Vacuum's blanks, as their drawing says, they wait on the cube frame as before.
-  - **What the rule costs** ([`front/whatif_card.md`](front/whatif_card.md): three what-ifs over all 25,920 T3-first
-    designs, none of them a level of the run):
+  - **What the rule costs** ([`front/whatif_card.md`](front/whatif_card.md): three what-ifs over the 25,920 safe T3-first
+    designs on the outside routes, the third over the 8,640 on the fastest mix; none of them a level of the run):
     - If purchasing let Xometry's two orders go as one card order on day 0 (about $5,400 of goods), the T3-first
       designs would come to 6.4 weeks (L1c) and 6.6 (L1). Eight would join the front and the four L1c Ø40-then-T3
       points would leave. The knee, and the knee with the requirements applied, stay. The fastest E8 bars with the
       requirements applied would be a T3-first L1 on the 110 L/min recipe (6.6 weeks, $91,500 all-in, function
-      0.97), 0.1 weeks before the pick for about $2,000 more. BYU's shop route frees the order the same way (below).
+      0.97), 0.1 weeks before the pick for about $2,000 more. BYU's shop route frees the order the same way (above).
     - Ordering the T3 pieces first and Xometry's made parts a week later is slower (7.4 weeks at best), since FT-0
       waits on the made parts. No point joins.
     - The fastest mix could be kept on a card at the same arrival: MK-06c's 21 days set its arrival, and MK-24 at
@@ -282,8 +284,8 @@ Each one, and what it would take:
 
 With all five, the fastest real part is at 5.3 weeks, and the pick, which also has the fastest E8 bars with the
 requirements applied, at 5.7. That is
-under the threshold at the expected end only. The high ends come down only to 12–13 weeks (11.9 for the fastest
-real part, 12.6 for the pick), because the late chain
+under the threshold at the expected end only. The high ends come down only to 11.9 weeks for the fastest
+real part and 12.6 for the pick, because the late chain
 waits on the field evaluation's late end.
 
 ## Price: why nothing is near $35,000
@@ -341,7 +343,7 @@ Its bought and made lines by group (before tax and shipping; every line's vendor
 | made part: hand: diamond saw, drill, lap (H4's Macor rod) | 1 | $0 | $0 |
 | made part: printed on the H2D (PC) | 2 | $0 | $0 |
 
-**Orders:** 51 in all. On purchase orders (10-14 working days before each goes out, in the weeks): Laservision USA ($14,500 at the high end with tax and shipping), Chilled-water loop parts ($4,000 at the high end with tax and shipping). The other 49 go on cards, $57,000 at the high end, so at least 6 cards' $10,000 monthly limits in December. The largest card orders: Zaber $3,500, McMaster (dust vacuum) $3,500, 80/20 Inc. $3,000, McMaster $3,000, OCO Industrial (laser, LTL) $3,000, Xometry $3,000.
+**Orders:** 49 in all. On purchase orders (10-14 working days before each goes out, in the weeks): Laservision USA ($14,500 at the high end with tax and shipping), Chilled-water loop parts ($4,000 at the high end with tax and shipping). The other 47 go on cards, $57,000 at the high end, so at least 6 cards' $10,000 monthly limits in December. The largest card orders: Zaber $3,500, McMaster (dust vacuum) $3,500, 80/20 Inc. $3,000, McMaster $3,000, OCO Industrial (laser, LTL) $3,000, Xometry $3,000.
 
 **BYU-side work:** 474 h expected of assembly, commissioning, orders, hand work and the cabinet build (the controls run's 50 / 82 / 139 h are in it), at the $30/h placeholder; no BYU shop time. The point's [BOM](front/bom/L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2.md#byu-side-work) splits the hours.
 <!-- END money -->
@@ -399,7 +401,7 @@ reasons: [`front/requirements.md`](front/requirements.md) and [`front/requiremen
   drawn nozzle and aren't scored; see the answer.)
 - **R-CARDS-POS fails on the 6 L1v3 points.** The eBay laser is up to $6,500 with tax (its two search prices
   disagree), over a card's $3,500 limit, so buying it is a question for purchasing. The other 36 are "edge": Zaber's
-  order is $3,438 with tax at the low shipping estimate and $3,518 at the high one. The pick has 49 card orders,
+  order is $3,438 with tax at the low shipping estimate and $3,518 at the high one. The pick has 47 card orders,
   $57,000 at the high end, so it needs at least six cards' $10,000 monthly limits in December (five to seven across
   the front).
 - **A-INERT-CYL is a task on every T3 point.** The second cylinder on a manifold (G2b) needs the industrial
@@ -456,8 +458,8 @@ one, and a used 200 W YLR-200-AC as the other 120 V unit:
 
 | Level | What it is | Best front point | Why not the pick |
 |---|---|---|---|
-| L1v1 | New, from IPG, by quote | not on the front | About 19 weeks to first print (IPG's lead); +$14,000 against L1 |
-| L1v2 | Used, imported as-is, on a purchase order | 8.9 weeks, $77,500 all-in, function 0.66 (the cheapest point on the front); its best-scoring point is 0.97 at 9.6 weeks and $88,500 | The PO and the import hold it to 8.9 weeks; no guarantee or return window (R-USED-OK) |
+| L1v1 | New, from IPG, by quote | not on the front | About 18.5 weeks to first print (IPG's lead); +$14,000 against L1 |
+| L1v2 | Used, imported as-is, on a purchase order | 8.9 weeks, $77,500 all-in, function 0.66 (the cheapest point on the front); its best-scoring point is 0.97 at 9.6 weeks and $88,500 | The PO and the import put it 1.7 weeks after L1 on the same design (7.9 weeks at best, with two people, off the front); no guarantee or return window (R-USED-OK) |
 | L1v3 | A used 200 W YLR-200-AC, not the 300 W; an eBay listing, unverified | 6.7 weeks, $79,500 all-in, function 0.61 (the drawn Ø40 gas case); its best-scoring point is 0.84 at 7.2 weeks and $88,000 | Up to $6,500 in one order, over a card's limit; 200 W; unverified, with no guarantee |
 
 On the knee, swapping L1 for L1v2 costs 0.005 of function (300 W against 400 W) and adds 1.7 weeks, at about the
@@ -474,7 +476,7 @@ cools the scan head and the dump. Which 120 V circuit the laser uses is still fo
   hand by day 3–4, and the first task that needs them starts at day 12 or later.
 - **A re-cut after fit-up** adds 2–3 days picked up (Priority Rush) or 3–5 shipped. Neither moves first print.
 - **Moving more parts to OSH Cut.** The only made parts left elsewhere that OSH Cut's processes could make are
-  SendCutSend's small flat pieces: the Ø40 hopper walls MK-08a/b/c, and the T3's MK-28a–d and MK-30 ($81 in all).
+  SendCutSend's small flat pieces: the Ø40 hopper's walls and cord clamp (MK-08a/b, MK-08c), and the T3's MK-28a–d and MK-30 ($81 in all).
   The hopper walls are the parts most likely to be re-cut after #413, and one pickup counter would make a re-cut a
   2–3 day job instead of 3–5. OSH Cut has quoted only two of them (MK-28d and MK-30), and both cost a little more
   there because of its per-part minimum (under $25 each). The machined parts (Xometry, JLCCNC, JLC3DP) can't move: OSH Cut
@@ -498,7 +500,7 @@ cools the scan head and the dump. Which 120 V circuit the laser uses is still fo
   because the lean build runs H2b's 600 W supply from FT-0 on (`ftlib.py`).
 - **Fixturing (#409, PR 421)** was merged into `claude/desktop-lpbf-fast-track` at 20:48 UTC. The 20:25 run read its
   branch at `79ef30dc` (B9 is four base plates, $200–340). This branch has the merge, `ftlib.py` reads B1–B10 from
-  `parts.csv`, and the 21:21 run is on it. The merged `parts.csv` differs from what the run read only in C6b's part number and
+  `parts.csv`, and every run since 21:21 is on it (the front here is from the 22:14 one). The merged `parts.csv` differs from what the run read only in C6b's part number and
   notes, and all 46 front points of the 20:25 run re-evaluated to the same function, weeks and price on it. Fixturing's later commits
   re-ran the clash checks and the FEA on the merged stand, and the FEA matters for the frame. On the anchored bench,
   the design as drawn moves the head against the bed at 33.7 Hz on the 12/25 mm mesh, or at 38.8 Hz on the finer
@@ -566,7 +568,7 @@ python knee.py                    # knee.md, knee_neighbors.csv
 python requirements_check.py      # requirements.md/.csv, requirements_summary.json (the picks)
 python sensitivities.py           # sensitivities.md/.json (one process a scenario)
 python bench_frames.py            # bench_frames.md/.json (fixturing's bench under every frame, from pareto.csv.gz)
-python whatif_card.py             # whatif_card.md/.json (Xometry's two orders: three what-ifs over every T3-first design, 83 s)
+python whatif_card.py             # whatif_card.md/.json (Xometry's two orders: three what-ifs over the T3-first designs, 83 s)
 python video_configs.py           # video_configs.md/.csv (A–F)
 python synthesis_plot.py          # synthesis_front.png
 python synthesis_readme.py        # this README's generated blocks

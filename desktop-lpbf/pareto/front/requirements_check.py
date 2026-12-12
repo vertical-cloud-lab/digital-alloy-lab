@@ -114,9 +114,21 @@ def orders(d):
                 b = RF._outsrc_best().get(p)
                 if b:
                     t3[RF._vendor_of_route(b[f"{k}_route"])] += float(b[f"{k}_usd"]) * (1 + E.TAX)
+            # evaluate.card_rule boxes them as the schedule does: a vendor's pieces join its made-part order while
+            # the two fit a card, else go as their own card order STAGGER_WD later, or on a PO if they alone are
+            # over (the BOM's vendor table follows the same rule; a fifth review of 2026-12-12 found this count
+            # had kept them apart, two orders more than the BOM)
+            how = E.card_rule_text(v, S.T3_VENDOR_USD.get(d["t3_route"], {}))
             for vk, hi in t3.items():
+                rule = how.get(vk, "card")
+                if rule.startswith("with the made-part order") and (vk, "made") in out:
+                    o = out[(vk, "made")]
+                    o.update(vendor=vk + " (made parts and T3 pieces)", total_hi=o["total_hi"] + hi,
+                             total_ship_lo=o["total_ship_lo"] + hi)
+                    continue
                 out[(vk, "made T3")] = dict(vendor=vk + " (T3 pieces)", total_hi=hi, total_ship_lo=hi,
-                                            channel="PO" if hi >= CARD_ORDER else "PCard", order_wd=0)
+                                            channel="PO" if rule.startswith("a PO") else "PCard",
+                                            order_wd=E.STAGGER_WD if rule.startswith("its own card order") else 0)
     return out, full
 
 

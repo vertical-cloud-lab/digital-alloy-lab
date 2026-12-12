@@ -23,6 +23,21 @@ def wk(x):
     return f"{float(x):.1f}"
 
 
+def laser_gap_text(p, safe):
+    """What each 120 V YLR-300-AC costs in weeks against L1 on the same design (its fastest design's L1 twin)."""
+    gaps = {}
+    for lv in ("L1v2", "L1v1"):
+        r = safe[safe.laser.eq(lv)].sort_values(["weeks_expected", "price_expected_usd"]).iloc[0]
+        tw = p[p.id.eq("L1" + r.id[len(lv):])]
+        if len(tw):
+            gaps[lv] = (r.weeks_expected, tw.iloc[0].weeks_expected)
+    if len(gaps) < 2:
+        return ""
+    (u, ut), (n, nt) = gaps["L1v2"], gaps["L1v1"]
+    return (f" On the same design, the used YLR-300-AC comes {wk(u - ut)} weeks after L1 ({wk(u)} weeks against "
+            f"{wk(ut)}), and a new one {wk(n - nt)} weeks after ({wk(n)} against {wk(nt)}).")
+
+
 def gas_text(row):
     """How the T3 design's gas flow was scored: the drawn nozzle at 86 L/min, or the BO's best case."""
     import space as S
@@ -139,7 +154,7 @@ def main():
              f"weeks at best, against {wk(k.weeks_expected)} for the knee with L1. It costs more than BYU's "
              "card allows, so it waits for a purchase order (10-14 working days before it goes out). It also ships "
              "from abroad (7-28 days) and is sold as is. L1, the used 400 W unit on CB 154's existing 208 V circuit, "
-             "goes on the card. So the work says the 120 V assumption costs at least two weeks.")
+             "goes on the card." + laser_gap_text(p, safe))
     if not len(bought):
         sb = safe[~safe.family.eq("diy")].sort_values("weeks_expected")
         L.append("8. **No bought machine is on the strict front.**" + ((" Those that pass the strict gate are dominated "
