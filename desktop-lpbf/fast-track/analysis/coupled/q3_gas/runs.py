@@ -7,6 +7,7 @@ OpenCFD v2406 image (cht/frun.sh, two ranks): argon by Sutherland's law, k-omega
     python runs.py run <case> [<case> ...]     # write, solve, post (out/q3/<case>.json)
     python runs.py post <case>                 # post only
     python runs.py table                       # the summary table (out/q3/summary.json)
+    python runs.py row <cases.csv> <case>      # one row of the ORC campaign (orc/cases.csv)
 
 The numbers per case: post_heat.summarize (heat to the gas, h, shear in Pa on the plate and the bars, the gas under
 the slide, the walls) and the Pareto study's gpost metrics (the sheet 3 mm up, the fume tracer, spatter). gpost's
@@ -73,6 +74,25 @@ CASES = {
     "hold5_walls_xc": dict(res="xcoarse", tbed=200.0, spec=lambda: ref_spec(5.0), src="hold5_xc", iters=1200,
                            walls=dict(lid=61.0, x_side=50.5, y_noz=49.4, y_col=49.1)),
 }
+
+
+# Q4's two-way box (A 0.45, bare 304): the wall temperatures the scattered light gives with the coupled gas
+BOX_WALLS = dict(lid=61.0, x_side=50.5, y_noz=49.4, y_col=49.1)
+
+
+def from_row(csv_path, name):
+    """Register one row of orc/cases.csv (size_jobs.py) as a case: groups A, B and C (the gas alone)."""
+    import csv
+    rows = {r["case"]: r for r in csv.DictReader(open(csv_path))}
+    r = rows[name]
+    if r["coupled"] not in ("none", "box_walls"):
+        raise SystemExit(f"{name}: coupled={r['coupled']} runs from precice_bed.sbatch or box_cfd.py, not here")
+    lpm = float(r["lpm"])
+    fac = (lambda: ref_spec(lpm)) if r["nozzle"] == "REF" else (lambda: opt_spec(lpm))
+    CASES[name] = dict(res=r["res"], tbed=float(r["tbed"]), spec=fac, iters=int(os.environ.get("ITERS_SMOKE", r["iters"])),
+                       gravity=bool(int(r["gravity"])), p0=float(r["p0"]) if float(r["p0"]) != 101325 else None,
+                       **(dict(walls=BOX_WALLS) if r["coupled"] == "box_walls" else {}))
+    return CASES[name]
 
 
 def run(name):
@@ -147,5 +167,9 @@ if __name__ == "__main__":
     elif what == "post":
         for n in names:
             print(json.dumps(post(n), indent=1, default=float)[:3000])
+    elif what == "row":                         # python runs.py row ../orc/cases.csv <case>   (ORC, cht_sweep.sbatch)
+        from_row(names[0], names[1])
+        r = run(names[1])
+        print(names[1], "done", json.dumps(r["heat"].get("plate", {}))[:400], flush=True)
     elif what == "table":
         print(json.dumps(table(), indent=1))

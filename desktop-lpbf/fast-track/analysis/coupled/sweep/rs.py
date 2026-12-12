@@ -228,8 +228,8 @@ def plots():
         d = json.loads(p.read_text())
         fig, axs = plt.subplots(1, 3, figsize=(12.5, 3.8), constrained_layout=True)
         X, Y = np.meshgrid(np.linspace(150, 300, 61), np.linspace(0, 2, 61))
-        for ax, (lid, m, lab) in zip(axs, ((45.0, "win_T_max_C", "window's center (°C), lid 45 °C"),
-                                           (65.0, "win_T_max_C", "window's center (°C), lid 65 °C"),
+        for ax, (lid, m, lab) in zip(axs, ((25.0, "win_T_max_C", "window's center (°C), ring on the 22 °C loop"),
+                                           (65.0, "win_T_max_C", "window's center (°C), bare lid at 65 °C"),
                                            (45.0, "focus_shift_mm", "focus shift, window + slide (mm)"))):
             f = d["fits"][f"lid{lid:g}_{m}"]
             Z = quad_eval(f, X, Y)
@@ -239,7 +239,7 @@ def plots():
                 ax.clabel(cl, fmt={55.0: "ftctl warn 55", 65.0: "fault 65"}, fontsize=7)
             pts = [r for r in d["rows"] if r["lid_C"] == lid]
             ax.scatter([r["P_W"] for r in pts], [r["soot"] * 100 for r in pts], s=10, c=INK, zorder=3)
-            ax.set_title(f"{lab}  (R² {f['r2']:.3f})", fontsize=8.5, color=INK)
+            ax.set_title(f"{lab}\n(quadratic fit R² {f['r2']:.3f}, worst miss {f['max_abs_resid']:.2g})", fontsize=8.5, color=INK)
             ax.set_xlabel("laser power (W)", fontsize=8, color=INK2)
             ax.set_ylabel("slide's absorbed share, lower face (%)", fontsize=8, color=INK2)
             _style(ax)

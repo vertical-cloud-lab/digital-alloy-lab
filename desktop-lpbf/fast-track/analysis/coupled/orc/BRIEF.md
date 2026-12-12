@@ -1,0 +1,96 @@
+# ORC brief: the coupled FT-1T3 chamber model's 3D sweep (issue 424)
+
+**Status: written, not submitted.** Nothing here has run on ORC. An approval-gated ORC session would run it, following
+CLAUDE.md's ORC section ("ORC provenance and data retention"). Everything below was sized from runs on the GitHub runner.
+
+## What it would run, and which question each group settles
+
+| Group | Rows of `cases.csv` | Jobs | What | Why the runner couldn't |
+|---|---|---:|---|---|
+| A_mesh | 1-6 | 6 | REF 86 L/min and OPT 100 L/min, bed 200 °C, at the medium, fine and xfine meshes (0.49, 1.17, 2.8 M cells) | The runner reached medium (0.49 M). The three-bar bed's peak shear needs a converged GCI on the finest pair |
+| B_sweep | 7-42 | 36 | Both nozzles × 60, 75, 86, 100, 110, 130 L/min × bed 200, 230, 260 °C, fine mesh | The runner's sweep is xcoarse (86.5 k cells, 6 flows at 200 °C). This replaces Q3's response surface |
+| B_provo | 43-44 | 2 | The two working points at Provo's 85.6 kPa | Same as B |
+| C_hold | 45-47 | 3 | 5, 15 and 30 L/min with the walls at Q4's two-way temperatures | The purge-off case on the runner is xcoarse only |
+| D_precice | 48-53 | 6 | The CalculiX bed coupled two ways through preCICE to the fine gas, A = 0.3, 0.45, 0.6, both nozzles | The runner coupled the xcoarse gas only |
+| E_box | 54-56 | 3 | The box walls exchanged with the gas (two passes) at the fine mesh, A = 0.3, 0.45, 0.6 | The runner did A = 0.45 at xcoarse |
+
+## Size (`size_jobs.py`, written to `sizing.md`)
+
+- **168 CPU-hours** for the 56 jobs, or **210** with 25 % for reruns.
+- **About 38 GB** of fields on ORC, with every written time kept.
+- Each job uses 8 cores and 4, 8 or 16 GB of memory (medium, fine, xfine). Set no QOS. Jobs with no constraint land on
+  m8. `--constraint=zen3` gets the AMD nodes on m12, which should run faster. No GPU is needed.
+- **The cost model**: buoyantSimpleFoam took 3.6e-6 to 7.2e-6 core-seconds per cell-iteration on the runner, measured
+  on three meshes (xcoarse 86,526 cells, coarse 201,814, medium 485,272). The sizing uses 8e-6 to cover slower m8
+  cores and 80 % parallel efficiency. A preCICE case costs its fluid run × 1.3, and a box case × 2 (two passes).
+- **Wall time**: with 12 jobs at a time, the campaign takes about 2 hours of fine-mesh work plus the 3 xfine jobs
+  (about 6 h each on 8 cores). Order matters only for D and E, which start from group B's results.
+
+## Setup (once, on a login node)
+
+Work in `~/dal_hpc/runs/ft-coupled-424`. Run every command as `ssh orc 'bash -lc "<cmd>"'`.
+
+1. **A worktree at the commit to run.** `git -C ~/digital-alloy-lab fetch -q origin claude/ft-coupled-cht-20261212`,
+   then `git -C ~/digital-alloy-lab worktree add -q --detach ~/dal_hpc/runs/ft-coupled-424/repo <commit>`. Then
+   `export REPO=~/dal_hpc/runs/ft-coupled-424/repo` in every job's environment.
+2. **Python for the drivers.** `module load miniforge3`, then `conda create -y -p ~/dal_hpc/runs/ft-coupled-424/env python=3.12 numpy scipy`.
+   Check `module avail` first in case the cluster's own Python stack already has numpy and scipy.
+3. **The OpenFOAM image.** `apptainer pull ~/dal_hpc/runs/ft-coupled-424/sif/openfoam2406.sif docker://opencfd/openfoam-dev:2406`.
+   This is the same image the runner used, as a SIF.
+4. **The preCICE image.** Download the three files `../precice/INSTALL.md` lists and check their sha256 against it.
+   Then run `apptainer build --fakeroot dal-precice2406.sif ../precice/apptainer.def` (same contents as
+   `../precice/Dockerfile`). If `--fakeroot` is not allowed, build it on the runner instead, with `docker build` and
+   then `apptainer build dal-precice2406.sif docker-daemon://dal-precice:2406`, and copy the SIF over with `scp`.
+5. **Smoke test.** Run row 1 alone with `sbatch --array=1 --time=01:00:00 cht_sweep.sbatch` after cutting its
+   iterations to 20 (`ITERS_SMOKE=20`). Check that `campaign/runs/REF86_200_medium/PROVENANCE.json` lists the inputs,
+   the outputs and the lock.
+
+## Submit (from `~/dal_hpc/runs/ft-coupled-424/campaign`)
+
+```
+sbatch --array=1-6 cht_sweep.sbatch           # A, the mesh ladder (the xfine rows: add --mem=16G --time=16:00:00)
+sbatch --array=7-44%12 cht_sweep.sbatch       # B and B_provo
+sbatch --array=45-47 cht_sweep.sbatch         # C, the hold flows with the hot walls
+# once B's REF86_200_fine and OPT100_200_fine are done:
+sbatch --array=48-53 precice_bed.sbatch       # D, the bed two ways through preCICE
+sbatch --array=54-56 cht_sweep.sbatch         # E, the box walls and the gas
+```
+
+## Data kept (CLAUDE.md, "ORC provenance and data retention")
+
+**Per job (`campaign/runs/<case>/`):**
+- `PROVENANCE.json` (`provenance.py`): job id, array task, partition, node type, UTC start and end, exit code, commit,
+  command, and the environment lock's sha256. It lists every input and output with size and sha256.
+- The lock itself (`env_lock-<hash>.txt`): pip freeze, module list, the Apptainer version, both SIFs' sha256, and
+  OpenFOAM's version inside the image.
+- A copy of the Slurm script, `driver.log`, every solver log, and the `out/q3/<case>.json` summary.
+
+**Checkpoints.** Every written time directory is kept. `lib.sh`'s `keep_checkpoints` copies each one aside under a dated
+name (`campaign/checkpoints/<case>_t<time>_<UTC>.tar.zst`). The cadence is set by `lib.sh`: the gas writes every 200
+iterations (`WRITE_EVERY`; the runner wrote only the last), and the coupled fluid every 250. CalculiX writes its `.frd`
+every 40 windows. A job that hits its time limit restarts from its latest write (`startFrom latestTime`).
+
+**Campaign.** Run `provenance.py manifest campaign` to write `MANIFEST.csv`, one line per file of every job.
+
+**Where each copy goes:**
+- **In the repo** (about 2 MB, well under the 50 MB cap): each job's summary JSON, `PROVENANCE.json` and lock, plus
+  `MANIFEST.csv`. These go into `coupled/out/orc/`.
+- **Box and OneDrive** (`BOX_ORC_UPLOAD_LINK`, `ONEDRIVE_ORC_UPLOAD_LINK`): per-job `tar --zstd` bundles of at most
+  5 GB, holding the fields and checkpoints.
+- **Zenodo**: the public copy, through `zenodo-dataset.yml` (`environment: orc-data`).
+
+**Before anything leaves ORC:** run `provenance.py scrub` on the text outputs, and require `provenance.py scan` to
+come back clean. This strips usernames, home paths, numeric UIDs, full hostnames and emails.
+
+The ORC session's report ends with the data table: file, size, sha256, where each copy lives, and what is still only
+on ORC.
+
+## What comes back, and where it goes
+
+| Group | Feeds |
+|---|---|
+| A | The GCI on the plate's peak and p99 shear and on its heat. This decides the three-bar shear verdict, or confirms the runner's |
+| B | `sweep/rs.py gas`, the fine-mesh response surface for spatter, fume capture and shear against flow, nozzle and bed temperature |
+| C | `q2_window/window.py`'s purge-off row, with the gas under the slide from the fine case |
+| D | Q1's two-way row at the fine mesh, compared with the runner's xcoarse preCICE cases |
+| E | Q4's wall temperatures at the fine mesh |

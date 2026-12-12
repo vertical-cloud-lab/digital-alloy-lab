@@ -55,7 +55,7 @@ def main(A, a_ss, eps, iters=2, src="heat_xcoarse", tbed=200.0):
         bw = box.walls(A, a_ss, eps, gas=gas, fb=fb)
         Tw = bw["T_C"]
         case = ROOT / f"box_{tag}_it{it}"
-        GC.write("xcoarse", str(case), str(ROOT / prev), tbed=tbed, walls_T=walls_fn(Tw))
+        GC.write(os.environ.get("CPL_RES", "xcoarse"), str(case), str(ROOT / prev), tbed=tbed, walls_T=walls_fn(Tw))
         for lg in ("log.checkMesh", "log.blockMesh"):
             if (ROOT / src / lg).exists():
                 (case / lg).write_text((ROOT / src / lg).read_text())
@@ -82,4 +82,4 @@ def main(A, a_ss, eps, iters=2, src="heat_xcoarse", tbed=200.0):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    main(float(a[0]), float(a[1]), float(a[2]), int(a[3]) if len(a) > 3 else 2)
+    main(float(a[0]), float(a[1]), float(a[2]), int(a[3]) if len(a) > 3 else 2, src=a[4] if len(a) > 4 else "heat_xcoarse")

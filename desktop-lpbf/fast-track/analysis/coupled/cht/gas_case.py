@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import pathlib
 import re
 import shutil
@@ -36,6 +37,8 @@ sys.path.insert(0, str(HERE))
 import families as F  # noqa: E402
 import gcfd  # noqa: E402
 import foam_io as fio  # noqa: E402
+
+gcfd.RES.setdefault("xfine", 1.0 / 1.96)   # one more step of the Pareto study's 1.4 ladder, for ORC's mesh study
 
 P0 = 101325.0
 T_ROOM = 298.15
@@ -152,7 +155,7 @@ stopAt endTime;
 endTime {it};
 deltaT 1;
 writeControl timeStep;
-writeInterval {it};
+writeInterval {int(os.environ.get('WRITE_EVERY', it))};
 purgeWrite 0;
 writeFormat ascii;
 writePrecision 7;
