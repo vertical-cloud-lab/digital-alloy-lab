@@ -286,8 +286,11 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 - **Circuit plans.** The front uses plan C. [`EL-CIRC-BORROW`](options.csv) also needs no new circuit, costs
   nothing and needs only CIRCUIT_CONFIRM (4 / 7 / 14 days, against C's 7 / 14 / 28 for the receptacle change). It
-  is temporary: a new circuit ([`EL-CIRC-A-PC`](options.csv)) has to follow.
-- **The cabinet build** should be a task in the weeks model.
+  is temporary: a new circuit ([`EL-CIRC-A-PC`](options.csv)) has to follow. Plan C puts the PC and monitor (4.5 A)
+  on the counter circuit 1PA-20 ([`EL-CIRC-C`](options.csv)), which `gatelink.py`'s plan C (at `6069ad85`) leaves
+  out; it passes, but Facilities confirms that circuit too.
+- **The cabinet build** should be a task in the weeks model. Neither `flat/` nor the lean network the optimizer's
+  weeks come from (`lean_cost.BUILD_TASKS`) has one; "S2 interlocks wired and proven" covers only the safety part.
   - Duration: 82 h of BYU work (50-139 h) divided by the crew's hours. About 38 h of it (25-64 h) comes before
     FT-0's purge and heat, and the rest before FT-1 re-commission.
   - Start: when the panel parts arrive, about 7 calendar days after ordering (working day 5).
