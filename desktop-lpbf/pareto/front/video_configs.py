@@ -115,10 +115,16 @@ def main():
                          date_exp=r["date"][1], date_low=r["date"][0], date_high=r["date"][2],
                          parts_low=r500(basis[0]), parts_high=r500(basis[2]),
                          price_low=r500(r["price"][0]), price_exp=r500(r["price"][1]),
-                         price_high=r500(r["price"][2]), video_cost=c["video"][0], video_first_coupons=c["video"][1],
+                         price_high=r500(r["price"][2]),
+                         allin_low=r500(r["price"][0] - r["price_facility"][0]),
+                         allin_exp=r500(r["price"][1] - r["price_facility"][1]),
+                         allin_high=r500(r["price"][2] - r["price_facility"][2]),
+                         video_cost=c["video"][0], video_first_coupons=c["video"][1],
                          on_front="yes" if not dom else "no", n_dominating=len(dom),
                          cheapest_dominating=best["id"] if best else "",
                          cheapest_dominating_price=r500(best["price"][1]) if best else "",
+                         cheapest_dominating_allin=r500(best["price"][1] - best.get("price_facility", (0, 0, 0))[1])
+                         if best else "",
                          cheapest_dominating_weeks=round(best["weeks"][1], 1) if best else "",
                          cheapest_dominating_function=round(best["function"], 3) if best else ""))
     with open(HERE / "video_configs.csv", "w", newline="") as fh:
@@ -131,19 +137,22 @@ def main():
           f"(../../fast-track/video/decision/README.md)); prices to the nearest $500, weeks are working weeks from a "
           "Monday Dec 14 order. The video's own numbers predate the safety kit, the cabinet build, cooling and the "
           "field evaluation, which this evaluator includes.", "",
-          "| Config | Machine | What | Safety | Function | Weeks (low / exp / high) | Price, all-in (low / exp / high) | "
-          "Parts, made parts and shop (the video's basis) | Video's cost and first coupons | First coupons here (low to "
-          "high) | On the front? |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| Config | Machine | What | Safety | Function | Weeks (low / exp / high) | All-in, facility work apart (low / "
+          "exp / high) | With facility work, exp. | Parts, made parts and shop (the video's basis) | Video's cost and "
+          "first coupons | First coupons here (low to high) | On the front? |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         if r["feasible"] != "yes":
-            md.append(f"| {r['config']} | {r['machine']} | {r['text']} | {r['feasible']} | | | | | | | |")
+            md.append(f"| {r['config']} | {r['machine']} | {r['text']} | {r['feasible']} | | | | | | | | |")
             continue
         dom = ("yes" if r["on_front"] == "yes" else
-               f"no: {r['n_dominating']} front points beat it; the cheapest is ${r['cheapest_dominating_price']:,} at "
+               f"no: {r['n_dominating']} front points beat it; the cheapest is ${r['cheapest_dominating_allin']:,} "
+               f"all-in at "
                f"{r['cheapest_dominating_weeks']} weeks, function {r['cheapest_dominating_function']}")
         md.append(f"| **{r['config']}** | {r['machine']} | {r['text']} | {r['safety']} | {r['function']} | "
-                  f"{r['weeks_low']} / {r['weeks_exp']} / {r['weeks_high']} | ${r['price_low']:,} / "
-                  f"${r['price_exp']:,} / ${r['price_high']:,} | ${r['parts_low']:,}-{r['parts_high']:,} | "
+                  f"{r['weeks_low']} / {r['weeks_exp']} / {r['weeks_high']} | ${r['allin_low']:,} / "
+                  f"${r['allin_exp']:,} / ${r['allin_high']:,} | ${r['price_exp']:,} | "
+                  f"${r['parts_low']:,}-{r['parts_high']:,} | "
                   f"{r['video_cost']}; {r['video_first_coupons']} | {_d(r['date_low'])} to {_d(r['date_high'])} | "
                   f"{dom} |")
     md += ["", "E (a new PRC 500 W, by quote) has no price, so it isn't evaluated."]

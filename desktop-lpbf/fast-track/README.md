@@ -11,6 +11,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 
 | File | What it is |
 |---|---|
+| [`../pareto/README.md`](../pareto/README.md) | 2026-12-12 (PR 294's Pareto study): the front for the machine BYU only assembles, with the picks, what would change them, each point's BOM, the requirements check and the decision video's A–F |
 | [`README.md`](README.md) | this note |
 | [`parts.csv`](parts.csv) | the parts for FT-0, FT-1 and FT-1V, with price, condition, availability as read, source and fetch time |
 | [`live-reads-2026-11-26.csv`](live-reads-2026-11-26.csv) | every listing and vendor page read today through the lab Pi (BYU network), including the ones eBay refused |
@@ -35,6 +36,23 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 | [`flat/`](flat/README.md), [`quotes/`](quotes/README.md) | 2026-12-11: FT-1's made parts redesigned as laser-cut, bent and stacked flat parts (DXF, STEP, checks, hours), instant quotes from OSH Cut and SendCutSend, and a 3-week schedule on the fastest options |
 | [`day0/safety-equipment.md`](day0/safety-equipment.md), [`cad/ft_safety.py`](cad/ft_safety.py) | 2026-12-12 (#412): the safety equipment (eyewear, the service barrier, the lit door sign, powder, argon, heat, lockout, first aid) with the LSO's and EHS's questions, drawn in the CAD and the video's room model |
 | [`lean/`](lean/README.md) | 2026-12-12: the lean FT-1 (Ø40 bed only, monitoring deferred, Thorlabs piston stage) costed all-in with tax, labor, gas, powder and contingency, two made-parts variants, the cuts a $35,000 total would need, and the parts list by vendor |
+
+## The Pareto front (2026-12-12)
+
+The Pareto study on PR 294 puts the nine child runs, the 12-12 merges and the requirements audit (#401) on one front
+for the machine BYU only assembles: [`../pareto/README.md`](../pareto/README.md). It ranks safety first (the strict
+gate, with #412's kit in every bill), then function, then weeks, then price.
+
+- **Nothing meets either threshold.** No design that passes the gate reaches first print in 6 weeks (expected) or
+  costs under $35,000. The cheapest point is $77,000 all-in with CB 154's facility work apart, and the best low end
+  is 4.2 weeks.
+- **The pick** once the requirements are applied is the used YLR-400 (L1), with Ø40 coupons and then the T3 bed for
+  three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $90,500 all-in ($99,000 with facility
+  work), first coupons at about 6.2 weeks, first E8 bars at 6.7 (4.5–15.1), and a function score of 0.97.
+- **Four holds tie at days 20–23:** Facilities' cooling tie-in, EKSMA's dump, the barrier's purchase order and the
+  field evaluation. Pulled in together, with the used laser passing its bench test, they bring the pick to 5.7 weeks.
+  OSH Cut pickup and re-cuts don't move any point.
+- **None of the decision video's A–F is on the front.** Each is dominated by at least ten front points.
 
 ## Short answer
 

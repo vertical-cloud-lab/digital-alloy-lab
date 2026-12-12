@@ -183,15 +183,16 @@ moves, and in the expected all-in. A change to facility work is noted separately
   Then come the Class 1 check at full power with the LSO (day 23.5), first tracks (24.5), FT-1's powder layers
   (27.1), first coupons (29.3) and, for the pick, first bars (31.6). L1 also carries a used-laser risk allowance of
   1.9 working days: p = 0.15 of losing 2.5 weeks.
-- **The used laser passing its bench test** is the one single change that moves the pick: 6.7 → 6.3 weeks.
+- **The used laser passing its bench test** is the one single change that moves the pick's expected weeks: 6.7 →
+  6.3. Three people on the control cabinet instead of two pull in only the high end (−0.6 weeks).
 - **Facilities saying no to the chilled-water loop** puts the TEYU CW-6000DN on its own circuit. That costs about
   $2,000 less and takes the same weeks. The loop's gain is no third circuit and 0.3 kW into the room instead of
   1.9–2.5 kW (R-COOLING), not money or time. The chiller stays as the fallback level (`cooling=chiller`).
 - **Weights.** In 1,000 random draws of the function weights, the optimizer's knee was the knee 32 % of the time.
   Its g3-frame twin was the knee 25 % of the time, and the Ø40-only points with the gas run's 47 L/min recipe 20 %
-  and 19 % ([`front/knee.md`](front/knee.md)). The pick itself was the knee in 1.3 % of draws, because on equal
-  weights the BO case's saving of about $1,000 outweighs a function gain of 0.016. It is the pick because of the requirements,
-  not the weights.
+  and 19 % ([`front/knee.md`](front/knee.md)). The pick itself was the knee in 1.3 % of draws: the knee rule sees
+  only function, weeks and price, and the BO case is about $1,000 cheaper for 0.016 less function. The pick comes
+  from the requirements (R-PART-GAS on the worst mesh), not from the weights.
 - **One variable at a time** (from the optimizer's knee; [`front/knee.md`](front/knee.md)):
   - If L1 is gone or not as described, the next laser is L1c: −0.1 weeks, +$10,000.
   - If Facilities can't free 1PA-3,5 and 1PA-12 (plan C): +0.4 weeks, and $1,500 more facility work.
@@ -207,8 +208,8 @@ moves, and in the expected all-in. A change to facility work is noted separately
 
 ## Getting under 6 weeks
 
-None of these is in the plan, because each needs someone outside the lab to say yes. Each one, and what it would
-take:
+None of these is in the plan, because each needs an answer from outside the lab, or from the laser on the bench.
+Each one, and what it would take:
 
 | Hold on the path | What would pull it in | Who decides |
 |---|---|---|
@@ -322,9 +323,10 @@ reasons: [`front/requirements.md`](front/requirements.md) and [`front/requiremen
 | R-USED-OK | process rule | 22 | 34 |  | laser_new_used == 'used' implies laser_returns == True (it can be tested inside a return window or guarantee), and weeks_high and price_high carry the |
 <!-- END reqs -->
 
-- **The two hard fails are the thresholds,** R-WEEKS-6 and R-PRICE-35K, on every point. The other hard
-  requirements pass everywhere: the gate, the safety kit, BYU only assembles, the Ø40 overdose fix, the sieve, no
-  in-house laser, power for a real part and spreading.
+- **The two hard fails are the thresholds,** R-WEEKS-6 and R-PRICE-35K, on every point. The gate, the safety kit,
+  BYU only assembles, the Ø40 overdose fix, the sieve and no in-house laser pass on every point. R-CLOSED-LOOP is
+  partly met everywhere: monitoring is deferred, with its glands and MK-15c's AE face in place and the ports to come.
+  A-INERT-CYL and R-CARDS-POS are below. Of the goals, power for a real part and spreading pass on every point.
 - **R-PART-GAS misses on 28 points.** These are the Ø40 points on the drawn nozzle at 32 L/min, and the T3 points on
   the BO case, whose sheet is 67 % on the medium mesh. The pick uses the gas run's recipes (47 L/min for the Ø40,
   110 L/min for the T3), which pass on the worst mesh.
@@ -348,19 +350,20 @@ reasons: [`front/requirements.md`](front/requirements.md) and [`front/requiremen
 
 ## Decision video v3.1's configurations A–F
 
-Each configuration from decision video v3.1 (PR 414), evaluated here with today's facts. Its "parts basis" is the
-same basis as the video's prices: bought parts, freight, made parts and shop time. The all-in adds labor, tax,
-contingency, the safety kit, cooling, facility work and the field evaluation.
+Each configuration from decision video v3.1 (PR 414), evaluated here with today's facts and labeled with its
+machine. Its "parts basis" is the same basis as the video's prices: bought parts, freight, made parts and shop time.
+The all-in adds labor, tax, contingency, the safety kit and cooling, and "with facility work" adds CB 154's circuits,
+the exhaust run and the field evaluation.
 
 <!-- BEGIN video -->
-| Config | Machine | What | Safety | Function | Weeks (low / exp / high) | Price, all-in (low / exp / high) | Parts, made parts and shop (the video's basis) | Video's cost and first coupons | First coupons here (low to high) | On the front? |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **A** | FT-1 | used 400 W, machined at BYU | pass | 0.699 | 4.5 / 6.7 / 15.1 | $73,500 / $101,500 / $144,000 | $49,000-77,500 | $42,500-67,500; Jan 12 to Feb 3 | Jan 21 to Apr 6 | no: 10 front points beat it; the cheapest is $90,000 at 6.2 weeks, function 0.751 |
-| **B** | FT-1 | used 400 W, flat parts cut at rush | pass | 0.699 | 4.5 / 6.7 / 15.1 | $74,500 / $102,000 / $144,500 | $49,500-78,000 | $44,000-62,500; Jan 6 to Feb 3 | Jan 21 to Apr 6 | no: 11 front points beat it; the cheapest is $90,000 at 6.2 weeks, function 0.751 |
-| **C** | FT-1 | used 200 W backup, flat parts cut at rush | pass | 0.647 | 4.5 / 6.7 / 15.1 | $74,500 / $102,000 / $144,500 | $49,500-78,000 | $44,000-62,500; Jan 6 to Feb 3 | Jan 21 to Apr 6 | no: 15 front points beat it; the cheapest is $89,000 at 6.2 weeks, function 0.66 |
-| **D (used)** | FT-1 | IPG YLR-300-AC on 120 V, the used unit (the plan) | pass | 0.695 | 4.8 / 8.4 / 15.1 | $73,000 / $102,000 / $148,000 | $48,000-75,000 | $44,500-62,000; Jan 25 to Feb 25 | Jan 22 to Apr 6 | no: 25 front points beat it; the cheapest is $86,500 at 7.9 weeks, function 0.695 |
-| **D (new)** | FT-1 | IPG YLR-300-AC on 120 V, a new one (the plan) | pass | 0.695 | 15.2 / 19.0 / 22.9 | $82,000 / $116,000 / $165,500 | $55,500-93,500 | $44,500-62,000 + the new laser's price; Mar 24 to Apr 28 | Apr 6 to May 31 | no: 44 front points beat it; the cheapest is $86,500 at 8.9 weeks, function 0.747 |
-| **F** | FT-1V | vacuum cube, used 400 W, machined at BYU | pass | 0.692 | 4.6 / 8.0 / 16.7 | $87,000 / $115,500 / $158,000 | $60,000-87,500 | $49,000-71,500; Jan 20 to Feb 24 | Jan 22 to Apr 16 | no: 28 front points beat it; the cheapest is $86,500 at 7.9 weeks, function 0.695 |
+| Config | Machine | What | Safety | Function | Weeks (low / exp / high) | All-in, facility work apart (low / exp / high) | With facility work, exp. | Parts, made parts and shop (the video's basis) | Video's cost and first coupons | First coupons here (low to high) | On the front? |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **A** | FT-1 | used 400 W, machined at BYU | pass | 0.699 | 4.5 / 6.7 / 15.1 | $70,000 / $92,500 / $117,500 | $101,500 | $49,000-77,500 | $42,500-67,500; Jan 12 to Feb 3 | Jan 21 to Apr 6 | no: 10 front points beat it; the cheapest is $81,500 all-in at 6.2 weeks, function 0.751 |
+| **B** | FT-1 | used 400 W, flat parts cut at rush | pass | 0.699 | 4.5 / 6.7 / 15.1 | $70,500 / $93,500 / $118,500 | $102,000 | $49,500-78,000 | $44,000-62,500; Jan 6 to Feb 3 | Jan 21 to Apr 6 | no: 11 front points beat it; the cheapest is $81,500 all-in at 6.2 weeks, function 0.751 |
+| **C** | FT-1 | used 200 W backup, flat parts cut at rush | pass | 0.647 | 4.5 / 6.7 / 15.1 | $70,500 / $93,500 / $118,000 | $102,000 | $49,500-78,000 | $44,000-62,500; Jan 6 to Feb 3 | Jan 21 to Apr 6 | no: 15 front points beat it; the cheapest is $80,500 all-in at 6.2 weeks, function 0.66 |
+| **D (used)** | FT-1 | IPG YLR-300-AC on 120 V, the used unit (the plan) | pass | 0.695 | 4.8 / 8.4 / 15.1 | $68,500 / $91,500 / $119,000 | $102,000 | $48,000-75,000 | $44,500-62,000; Jan 25 to Feb 25 | Jan 22 to Apr 6 | no: 25 front points beat it; the cheapest is $78,000 all-in at 7.9 weeks, function 0.695 |
+| **D (new)** | FT-1 | IPG YLR-300-AC on 120 V, a new one (the plan) | pass | 0.695 | 15.2 / 19.0 / 22.9 | $77,500 / $106,000 / $136,500 | $116,000 | $55,500-93,500 | $44,500-62,000 + the new laser's price; Mar 24 to Apr 28 | Apr 6 to May 31 | no: 44 front points beat it; the cheapest is $78,000 all-in at 8.9 weeks, function 0.747 |
+| **F** | FT-1V | vacuum cube, used 400 W, machined at BYU | pass | 0.692 | 4.6 / 8.0 / 16.7 | $83,500 / $106,000 / $130,500 | $115,500 | $60,000-87,500 | $49,000-71,500; Jan 20 to Feb 24 | Jan 22 to Apr 16 | no: 28 front points beat it; the cheapest is $78,000 all-in at 7.9 weeks, function 0.695 |
 <!-- END video -->
 
 None of A–F is on the front. The last column counts the front points that dominate each one (at least as good on
