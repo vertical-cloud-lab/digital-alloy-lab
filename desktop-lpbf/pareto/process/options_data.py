@@ -317,14 +317,20 @@ def k_for(f_mm):
     return max(1 - D_STOP_MM / f_mm, 0.05)
 
 
-def lens_metrics(f_mm, field_mm, T=None, beam=5.0, P=300.0):
-    k = k_for(f_mm)
+K288_NOTE = ("0.60 along galvo 2 (where the plates' nearest points lie) with the head's mirrors as the fast track "
+             "draws them, 0.583 at LINOS's spacing, from LINOS's telecentric error for the same design (4401-526, "
+             "9.8 deg) read at the field corner; 0.48 along galvo 1; 0.81 / 0.70 if read at the field edge. The "
+             "rows keep the fast track's 0.58 (telecentricity.py)")
+
+
+def lens_metrics(f_mm, field_mm, T=None, beam=5.0, P=300.0, k=None, k_note=None):
+    k = k_for(f_mm) if k is None else k
     return dict(f_mm=f_mm, field_mm=field_mm, spot_um_5mm_beam=spot_um(beam, f_mm=f_mm),
                 spot_um_2p5mm_beam=spot_um(2.5, f_mm=f_mm), head_speed_cap_m_s=round(0.8 * f_mm / 160.0, 2),
                 telecentricity_k_min=round(k, 2), br_r_1uW_mm=round(br_r_limit(P, beam, k), 1),
                 br_core_W_d40_nearest=float(f"{br_core_w(NEAREST_MM['d40'], P, beam, k):.2e}"),
                 br_core_W_t3_nearest=float(f"{br_core_w(NEAREST_MM['t3'], P, beam, k):.2e}"),
-                **({"transmission": T} if T else {}))
+                **({"transmission": T} if T else {}), **({"telecentricity_basis": k_note} if k_note else {}))
 
 
 HEADS = [
@@ -358,7 +364,7 @@ LENSES = [
          byu_hours=1.0, safety_pass="yes",
          safety_notes="Back reflection with the lens axis 30 mm off the plate's centre: under 1 uW on every plate; "
                       "the Ø40's nearest point (10 mm) clears the 9.5 mm line by only 0.5 mm (process rows).",
-         metrics=lens_metrics(254.4, "157 x 157", T=0.96),
+         metrics=lens_metrics(254.4, "157 x 157", T=0.96, k_note=K288_NOTE),
          status="quote", source_url="https://www.ebay.com/itm/298724791756", read_utc="2026-12-11T15:41Z",
          notes="Listing as read on 2026-12-11 ($539.99 or Best Offer, free delivery, 30-day returns): not re-read "
                "2026-12-12 (eBay blocked); Google still indexes it under its item number (through the rig, "
@@ -566,23 +572,29 @@ HEADS += [
 LENSES += [
     row("LO-LENS-02", "lens", "LINOS F-Theta-Ronar 4401-288-000-20, new (DigiKey): f = 254.4, 157 x 157 mm, Last Time Buy",
         "DigiKey (US)", "Excelitas 4401-288-000-20", listing(1821.92, 0.0, 0.0), (36, 40, 49), 1.0, "yes", "As LO-LENS-01.",
-        lens_metrics(254.4, "157 x 157", T=0.96), "quote",
+        lens_metrics(254.4, "157 x 157", T=0.96, k_note=K288_NOTE), "quote",
         "https://www.digikey.com/en/products/detail/excelitas-technologies/4401-288-000-20/11698282", "2026-12-12T06:59Z",
         "Read live: $1,821.92, '1 expected in stock on 13-Jan-2027', Last Time Buy with an LTB date of 12/23/2026 (the "
         "optical-glass version is ending). Lead counts to that date. Order by 23 Dec or buy used (LO-LENS-01, -09)."),
     row("LO-LENS-03", "lens", "LINOS F-Theta-Ronar 4401-360-000-21, new (DigiKey): f = 330, max beam 16 mm, Last Time Buy",
         "DigiKey (US)", "Excelitas 4401-360-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
-        "Longer lens: back-reflection line at 8.1 mm (k about 0.68, ESTIMATE).", lens_metrics(330.0, "about 220 x 220 (not read)"),
+        "Longer lens: back-reflection line at 8.1 mm (k about 0.68, ESTIMATE: its sheet gives no telecentric error).",
+        lens_metrics(330.0, "217 x 217 (sheet: EFL 331.4, +-18.7 deg)"),
         "quote", "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
         "Read live on DigiKey's category page: $1,378.95, 4 in stock, Last Time Buy. The f = 330 route (process rows "
-        "R300f330): 99 um spot, the head 1.3 x faster at the plate. Field not read (ESTIMATE); check the head's angles "
-        "and the box height (the focus moves 75 mm)."),
+        "R300f330): 99 um spot, the head 1.3 x faster at the plate. Its sheet (4401-360-000-21_2020.11-V3, read "
+        "08:13Z): EFL 331.4, BFL 390.5, WD 387.6, FFL 442.6, 16 mm beam, m1 18.0 / m2 24.0, +-18.7 deg, 217 x 217. "
+        "Seated on the same flange, the focus moves 97.8 mm farther down than the 4401-288's (FFL 344.8), so the box "
+        "and the beam tube change."),
     row("LO-LENS-04", "lens", "LINOS F-Theta-Ronar 4401-350-000-21, new (DigiKey): f = 420, Last Time Buy",
         "DigiKey (US)", "Excelitas 4401-350-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
-        "Back-reflection line at 7.4 mm (ESTIMATE).", lens_metrics(420.0, "about 300 x 300 (not read)"), "quote",
+        "Back-reflection line at 7.4 mm (ESTIMATE: its sheet gives no telecentric error).",
+        lens_metrics(420.0, "291 x 291 (sheet: EFL 420.5, +-19.8 deg)"), "quote",
         "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
-        "Read live: $1,378.95, 11 in stock, Last Time Buy. 126 um spot: 17.1 cm3/h AlSi10Mg at 300 W, but the focus "
-        "moves 166 mm down, so the box and the beam tube change."),
+        "Read live: $1,378.95, 11 in stock, Last Time Buy. 126 um spot: 17.1 cm3/h AlSi10Mg at 300 W. Its sheet "
+        "(4401-350-000-21_2020.11-V3, read 08:13Z): EFL 420.5, BFL 497.1, WD 494.2, FFL 548.8, 15 mm beam, m1 30.0 / "
+        "m2 16.0, +-19.8 deg, 291 x 291. The focus moves 204.0 mm farther down than the 4401-288's, so the box and "
+        "the beam tube change."),
     row("LO-LENS-05", "lens", "Eksma Optics 151-2541 f-theta, new: f = 254, 1064 nm, M85 x 1", "Eksma Optics (Lithuania)",
         "Eksma 151-2541", listing(624.0, 60.0, 150.0), LEAD_EU, 1.0, "yes",
         "Power rating and LIDT not stated: confirm for 300 W CW before use.", lens_metrics(254.0, "not stated"), "quote",
@@ -596,7 +608,11 @@ LENSES += [
         "Read live: $955, '6-12 weeks', which may run past the 6-week threshold."),
     row("LO-LENS-07", "lens", "LINOS fused-silica F-Theta-Ronar 4401-499-000-26, new (DigiKey): f = 255, 1030-1080 nm, Active",
         "DigiKey (US)", "Excelitas 4401-499-000-26", listing(4472.88, 0.0, 0.0), LEAD_DK, 1.0, "yes",
-        "Fused silica, rated for 1030-1080 nm (CW rating not read).", lens_metrics(255.0, "not read", T=None), "quote",
+        "Fused silica, rated for 1030-1080 nm (CW rating not read). Its own telecentric error (15.5 deg) gives k 0.56 "
+        "along galvo 2: the Ø40's near edge clears the 1 uW line by 0.2 mm.",
+        lens_metrics(255.0, "187 x 187 (sheet: +-21.2 deg)", T=None, k=0.560,
+                     k_note="0.560 along galvo 2 from its sheet's telecentric error, 15.5 deg, read at the field corner "
+                            "(0.78 at the edge); telecentricity.py"), "quote",
         "https://www.digikey.com/en/products/detail/excelitas-technologies/4401-499-000-26/11698280", "2026-12-12T07:00Z",
         "Read live: $4,472.88, 'In-Stock: 10' (12 weeks for more), Active (not Last Time Buy). The 10 mm max beam suits "
         "a 5 mm collimator. 2.5 times the optical-glass lens; the one to buy if the 1080 nm lasers or a long life matter."),
@@ -609,7 +625,7 @@ LENSES += [
     row("LO-LENS-09", "lens", "LINOS F-Theta-Ronar f = 254, used, 'tested' (eBay.de, ECM Equipment Sales)",
         "ECM Equipment Sales Inc (eBay.de)", "LINOS f = 254 1064 nm (part number not in snippet)",
         listing(899.0, 40.0, 150.0), LEAD_US, 1.0, "yes", "As LO-LENS-01 if it is the 4401-288.",
-        lens_metrics(254.4, "157 x 157 if 4401-288"), "estimate", "https://www.ebay.de/itm/127300510405", "2026-12-12T07:21Z",
+        lens_metrics(254.4, "157 x 157 if 4401-288", k_note=K288_NOTE), "estimate", "https://www.ebay.de/itm/127300510405", "2026-12-12T07:21Z",
         "US $899 from a search snippet; " + SEARCH_NOTE + ". The seller is US-based (ECM). Confirm the part number."),
     row("LO-LENS-10", "lens", "Jenoptik JENar f-theta 255 mm (non-Silverline), new (Edmund): 169 x 169 mm, 1030-1080 nm",
         "Edmund Optics (US)", "JENar 255 mm 1030-1080 nm", listing(1585.0, 30.0, 100.0), LEAD_US, 1.0, "yes",

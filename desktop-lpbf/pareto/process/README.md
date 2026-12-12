@@ -153,6 +153,22 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    by 0.5 mm.
    - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
+   - **k now rests on LINOS's own figure, not an assumed principal plane.** The fast track's lens sheet gives no
+     telecentricity, but its 980 nm twin does: the 4401-526 has the same housing and focused back-reflex positions
+     within 0.7 mm, and a 9.8° maximum telecentric error. Read at the field corner, with the head's mirrors where
+     the fast track's CAD draws them from SCANLAB's drawings, that gives **k = 0.60 along galvo 2**, the axis every
+     plate's nearest point lies on. The fast track's 0.58 holds, and the Ø40 clears the 1 µW line by 0.8 mm
+     ([`out/telecentricity.md`](out/telecentricity.md), [`telecentricity.py`](telecentricity.py)). Read at the
+     field edge, k is 0.81 and every plate passes by 2 mm or more.
+   - **Keep the plates' offset from the lens axis along galvo 2.** Galvo 1's mirror sits 29.9 mm farther from the
+     lens (SCANLAB's beam displacement), so along it k drops to 0.48 and the 1 µW line moves out to 11.4 mm, past
+     the Ø40's near edge (about 80 µW there). Turning the head or the plate layout by 90° would do that.
+   - **Keep the second mirror within 31.5 mm of the lens's first surface.** It is drawn 18.6 mm before it. Below
+     k = 0.55 the Ø40 fails, which on the corner reading is where a thicker adapter ring or spacer would take it.
+   - **Measure k on the real head before the first full-power layer.** Lock out the main laser, put a flat mirror
+     on the build plane, and point the guide laser 3, 5 and 8 mm from the lens axis along each galvo. On a card
+     with a hole for the outgoing beam, between the collimator and the head, the return lands 2kr from it
+     (3.6–9.6 mm at k = 0.60). Ask LINOS where its telecentric error is taken.
    - **Literature:** Edison found a direct precedent, a 300 W single-mode, 5 mm beam laser welding aluminum with an
      isolator fitted to its collimator (Tu and Paleocrassas, [doi:10.5772/9857](https://doi.org/10.5772/9857)).
    - **One catalog isolator is rated for 300 W and takes these lasers' random polarization, and it has no
@@ -331,21 +347,25 @@ fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes
 |---|---|---|---|---:|---|---|---|
 | [LO-LENS-01](options.csv) | LINOS 4401-288-000-20, used (eBay) | 254.4, 157 × 157 | 76 µm / 9.5 mm | ≈ $500 | 4–14 | listing, 12-11 | eBay 298724791756 |
 | [LO-LENS-02](options.csv) | LINOS 4401-288-000-20, new, **Last Time Buy** | 254.4, 157 × 157 | 76 µm / 9.5 mm | ≈ $2,000 | 36–49 | live | [DigiKey](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-288-000-20/11698282) |
-| [LO-LENS-03](options.csv) | LINOS 4401-360-000-21, new, Last Time Buy, 4 in stock | 330 | 99 µm / 8.1 mm | ≈ $1,500 | 2–11 | live | [DigiKey](https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041) |
-| [LO-LENS-04](options.csv) | LINOS 4401-350-000-21, new, Last Time Buy, 11 in stock | 420 | 126 µm / 7.4 mm | ≈ $1,500 | 2–11 | live | DigiKey, as above |
+| [LO-LENS-03](options.csv) | LINOS 4401-360-000-21, new, Last Time Buy, 4 in stock | 331.4, 217 × 217 | 99 µm / 8.1 mm | ≈ $1,500 | 2–11 | live | [DigiKey](https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041) |
+| [LO-LENS-04](options.csv) | LINOS 4401-350-000-21, new, Last Time Buy, 11 in stock | 420.5, 291 × 291 | 126 µm / 7.4 mm | ≈ $1,500 | 2–11 | live | DigiKey, as above |
 | [LO-LENS-05](options.csv) | Eksma 151-2541, new, 1 in stock | 254 | 76 µm / 9.5 mm | ≈ $500 | 9–28 | live | [Eksma](https://eksmaoptics.com/optical-systems/f-theta-lenses/f-theta-lens-for-1064-nm/) |
 | [LO-LENS-06](options.csv) | OptoSigma fθ-270-1064, new, 6–12 weeks | 273, Ø230 | 82 µm / 9.0 mm | ≈ $1,000 | 43–91 | live | [OptoSigma](https://www.optosigma.com/us_en/fi-lenses-f-theta) |
-| [LO-LENS-07](options.csv) | LINOS 4401-499-000-26 fused silica, new, current, 10 in stock | 255, 1030–1080 nm | 76 µm / 9.5 mm | ≈ $5,000 | 2–11 | live | [DigiKey](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-499-000-26/11698280) |
+| [LO-LENS-07](options.csv) | LINOS 4401-499-000-26 fused silica, new, current, 10 in stock | 255, 187 × 187, 1030–1080 nm | 76 µm / 9.8 mm (its sheet) | ≈ $5,000 | 2–11 | live | [DigiKey](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-499-000-26/11698280) |
 | [LO-LENS-08](options.csv) | Unbranded fused silica F254, "300W" (AliExpress) | 254 | 76 µm / 9.5 mm | ≈ $500 | 11–37 | search page | AliExpress |
 | [LO-LENS-09](options.csv) | LINOS f = 254, used, "tested" (eBay.de, US seller) | 254 | 76 µm / 9.5 mm | ≈ $1,000 | 4–14 | snippet | eBay.de 127300510405 |
 | [LO-LENS-10](options.csv) | Jenoptik JENar 255, new (Edmund) | 255, 169 × 169, 1030–1080 nm | 76 µm / 9.5 mm | ≈ $1,500 | 4–14 | snippet | Edmund (403) |
 
-- **Back reflection** passes on every plate with every lens listed: each lens's 1 µW line (7.4–9.5 mm from the
+- **Back reflection** passes on every plate with every lens listed: each lens's 1 µW line (7.4–9.8 mm from the
   axis) falls short of the plates' nearest scanned points (Ø40 10 mm, bars 16 mm, Ø25 17.5 mm). The Ø40 is the
-  tight one at f ≈ 254, with 0.5 mm to spare.
+  tight one at f ≈ 254, with 0.5 mm to spare, and 0.2 mm with the fused-silica LINOS, whose own telecentric error
+  gives k 0.56. The 4401-288's k comes from its twin's sheet (§7). The f = 330 and 420 sheets list no telecentric
+  error, and the other makers' lenses use the LINOS's mirror distance scaled to their f, so theirs are estimates.
 - **Longer lenses** buy rate and keep the back-reflection margin: f = 330 gives 15.7 cm³/h AlSi10Mg (`R300f330`
-  rows) and f = 420 gives 17.1, because the head's speed limit grows with f. Both move the focus down by
-  75–166 mm, which the box and the beam tube would have to follow. Their fields were not read.
+  rows) and f = 420 gives 17.1, because the head's speed limit grows with f. Seated on the same flange, they move
+  the focus 97.8 and 204.0 mm farther down (flange focal lengths 442.6 and 548.8 mm against the 4401-288's 344.8,
+  from their sheets), which the box and the beam tube would have to follow. Their fields are 217 × 217 and
+  291 × 291 mm.
 - **Power ratings:** none of the optical-glass lenses states a CW rating. The fused-silica LINOS and JENar state
   1030–1080 nm; the unbranded AliExpress lens is the only one that claims 300 W.
 - Seen and left out: Cloudray and DMK K9 lenses (BK7 glass, marking class), Rodenstock and EO Technics f = 254 used
@@ -481,6 +501,9 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 moving; the lens's part number and coating (1064 nm, which also passes 1070–1080); scratches or burn marks on the
 lens and mirrors, with photos.
 
+**LINOS (Excelitas):** where in the scan field the data sheets' "telecentric error (maximum deviation)" is taken (the
+corner or the edge of the square field), and the 4401-288's own value with the hurrySCAN 25's mirror distances.
+
 **Facilities (R4939):**
 1. Is the MX120 coming, and if not, can 1PA-12 serve the laser?
 2. Spare spaces in 1PA for one or two new 120 V 20 A circuits.
@@ -498,6 +521,7 @@ lens and mirrors, with photos.
 | [`thermal_300w.py`](thermal_300w.py) | window, slide, plate drift and dwell, box heat at 300 W; writes `out/thermal_300w.json`, `out/thermal_300w.md` |
 | [`first_build.py`](first_build.py) | the five-cube first-build ladder; writes `out/first_build.md`, `.json` |
 | [`optimizer_levels.py`](optimizer_levels.py) | the optimizer's 26 laser levels at the optics' real transmission; writes `out/optimizer_laser_levels.csv`, `.md` |
+| [`telecentricity.py`](telecentricity.py) | k from LINOS's published telecentric errors and the back-reflection line it gives each plate; writes `out/telecentricity.md`, `.json` |
 | [`plots.py`](plots.py) | the three plots in `plots/` |
 | [`edison/`](edison/) | the Edison query, answer, references, artifacts and trajectory |
 
@@ -510,6 +534,7 @@ python3 desktop-lpbf/pareto/process/process_pareto.py      # again, to pick up t
 python3 desktop-lpbf/pareto/process/thermal_300w.py
 python3 desktop-lpbf/pareto/process/first_build.py
 python3 desktop-lpbf/pareto/process/optimizer_levels.py      # ~40 s
+python3 desktop-lpbf/pareto/process/telecentricity.py
 python3 desktop-lpbf/pareto/process/plots.py
 python3 desktop-lpbf/pareto/process/build_options.py
 ```
