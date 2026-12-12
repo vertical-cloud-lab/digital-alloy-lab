@@ -455,11 +455,15 @@ cools the scan head and the dump. Which 120 V circuit the laser uses is still fo
   stock window mount. Mounting the gas panel's valves on the Justrite stand's own panel saves a few hundred dollars
   and 2–6 BYU hours (an estimate). The shared parts
   (the Macurco OX-6, IDEC operators) save nothing until someone reads a price break.
-- **Two-sided recoating (issue 422)** was still running at this run's last check. Its draft recommends keeping the
+- **Two-sided recoating (issue 422)** was still running at this run's last check (its branch
+  `claude/ft-bidirectional-recoat-20261212` at `9fe12e87`, 20:02 UTC; no PR yet). Its draft recommends keeping the
   one-sided recoat: layers wait on the plate's heat, so a one-pass recoat saves 0–9 minutes on a three-bar build and
   0–4 on the Ø40. It would cost under $500 and 16–28 shop hours for the Ø40, and $1,000–5,000 and 20–35 shop hours
-  for the T3. Added as a variable, it would be dominated at every point, since it costs money and weeks and moves no
-  sub-score.
+  for the T3, whose stage would also need re-centering or a longer one. Added as a variable, each point's one-sided twin
+  would dominate it: it costs money and parts with their own lead, and minutes saved in a build move no sub-score
+  and no first-print date. What would reopen it: FT-1 taking #354's doser
+  line, after which a second line could save 39–52 minutes a three-bar build whenever the scan, not the heat, sets
+  the pace.
 
 ## What the children left open
 
@@ -487,8 +491,8 @@ From `desktop-lpbf/pareto/front/`, on the branch that has the children merged (f
 the commit in `ftlib.FIX_REF`):
 
 ```bash
-python run_front.py               # the sweep where BYU only assembles: pareto.csv.gz, front.csv, bom/, summary.json (about 3 min on 4 cores)
-python run_front.py --with-shop   # every route, BYU's shop too (write it to with_shop/ by hand)
+python run_front.py               # the sweep where BYU only assembles: pareto.csv.gz, front.csv, bom/, summary.json (188 s of evaluation on 4 cores)
+python run_front.py --with-shop   # every route, BYU's shop too (392 s; write it to with_shop/ by hand)
 python run_front.py --bom-only    # bom/ again from front.csv, no sweep
 python knee.py                    # knee.md, knee_neighbors.csv
 python requirements_check.py      # requirements.md/.csv, requirements_summary.json (the picks)
