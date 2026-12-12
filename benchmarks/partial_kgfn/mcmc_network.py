@@ -42,11 +42,12 @@ from typing import Sequence
 
 import torch
 from botorch.acquisition import AcquisitionFunction
-from botorch.models.fully_bayesian import SaasFullyBayesianSingleTaskGP
+from botorch.models.fully_bayesian import MCMC_DIM, SaasFullyBayesianSingleTaskGP
 from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
 from botorch.models.model import Model
 from botorch.models.transforms.input import Normalize
 from botorch.models.transforms.outcome import Standardize
+from botorch.sampling import MCSampler
 from botorch.utils.safe_math import fatmax, log_fatplus, logmeanexp
 from botorch.utils.transforms import concatenate_pending_points, t_batch_mode_transform
 from linear_operator.utils.cholesky import psd_safe_cholesky
@@ -185,6 +186,36 @@ def synthetic_saas_model(
     model.load_mcmc_samples(samples)
     model.eval()
     return model
+
+
+def fantasize_fully_bayesian(
+    model: SaasFullyBayesianSingleTaskGP,
+    X: Tensor,
+    sampler: MCSampler,
+    observation_noise: bool = True,
+) -> SaasFullyBayesianSingleTaskGP:
+    """``fantasize`` for a fully Bayesian GP, which BoTorch 0.17.2 does not provide.
+
+    ``SaasFullyBayesianSingleTaskGP`` is not a ``FantasizeMixin``, and calling the
+    unbound ``FantasizeMixin.fantasize`` fails: the fantasies come back as
+    ``F x b x M x q x 1`` and ``condition_on_observations`` tiles ``X`` (``b x q x d``)
+    with ``X.repeat``, which multiplies ``b`` by ``M`` instead of adding a draw
+    dimension (see ``mcmc_shapes_probe.py``, section D). Here ``X`` gets the draw
+    dimension explicitly, so draw ``m`` is conditioned on the fantasies sampled from
+    draw ``m``. The result has training inputs ``F x b x M x (n + q) x d``; its
+    posterior at ``b x q' x d`` is ``F x b x M x q' x 1``.
+
+    Args:
+        model: a fitted fully Bayesian GP (batch shape ``M``), or a configuration model
+            from ``subset_draws`` (batch shape ``C``).
+        X: ``b x q x d`` (or ``q x d``) points in the model's raw input space.
+        sampler: draws the ``F`` fantasies; fixed base samples make it deterministic.
+        observation_noise: sample noisy fantasies (``True``, as ``FantasizeMixin``).
+    """
+    post = model.posterior(X, observation_noise=observation_noise)
+    Y = sampler(post)  # F x b x M x q x 1
+    X_rep = X.unsqueeze(MCMC_DIM).expand(Y.shape[:-1] + X.shape[-1:])
+    return model.condition_on_observations(X=X_rep, Y=Y)
 
 
 def num_draws(model: Model) -> int:
@@ -538,6 +569,7 @@ __all__ = [
     "batched_mean_chol",
     "configuration_indices",
     "draw_base_samples",
+    "fantasize_fully_bayesian",
     "fit_saas_node",
     "get_mcmc_samples",
     "mean_propagate",
