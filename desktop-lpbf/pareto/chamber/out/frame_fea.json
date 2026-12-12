@@ -122244,5 +122244,3299 @@
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
   "utc": "2026-12-12 11:59",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_st6_L3j_f80_mk09w2r_soft_head_h14": {
+  "freqs_hz": [
+   76.63,
+   81.19,
+   123.74,
+   147.59,
+   160.02,
+   173.38
+  ],
+  "modes": [
+   {
+    "f_hz": 76.62573,
+    "head_translation_dir": [
+     -0.97,
+     -0.06,
+     0.23
+    ],
+    "head_rotation_dir": [
+     0.05,
+     -0.98,
+     -0.21
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.8873924989132864,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 81.19082,
+    "head_translation_dir": [
+     -0.04,
+     1.0,
+     0.08
+    ],
+    "head_rotation_dir": [
+     -0.95,
+     -0.15,
+     0.26
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9519082746012091,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 123.7364,
+    "head_translation_dir": [
+     0.21,
+     0.03,
+     -0.98
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     1.0,
+     0.02
+    ],
+    "max_at": [
+     43.0,
+     92.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 1.0202093626617357,
+    "max_in": "head flange gusset in y86"
+   },
+   {
+    "f_hz": 147.5903,
+    "head_translation_dir": [
+     0.21,
+     0.97,
+     0.1
+    ],
+    "head_rotation_dir": [
+     -0.8,
+     -0.09,
+     0.6
+    ],
+    "max_at": [
+     -250.0,
+     100.0,
+     68.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.15284488008444017,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 160.0169,
+    "head_translation_dir": [
+     0.77,
+     0.2,
+     0.6
+    ],
+    "head_rotation_dir": [
+     -0.19,
+     -0.31,
+     0.93
+    ],
+    "max_at": [
+     205.0,
+     100.0,
+     57.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.2021183752058009,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 173.3769,
+    "head_translation_dir": [
+     0.1,
+     -0.99,
+     0.08
+    ],
+    "head_rotation_dir": [
+     0.21,
+     -0.12,
+     -0.97
+    ],
+    "max_at": [
+     -254.0,
+     100.0,
+     71.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.12838536589241759,
+    "max_in": "side wall -x"
+   }
+  ],
+  "ccx_s": 46,
+  "nodes": 213046,
+  "elements": 107671,
+  "geometry": "portal_ft1_front5_st6_L3j_f80_mk09w2r",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 7.14,
+  "hmax": 14.0,
+  "n_joints": 99,
+  "joints": [
+   {
+    "name": "side wall -x / foot bracket -x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y-34",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / edge angle -x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head angle back x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head plate / head angle -x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle -x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y-34",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange (MK-09a style)",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-94",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y60",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y-89",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y86",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / head angle front x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "foot bracket -x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-94",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y60",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y-89",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y86",
+    "cls": "angle-home"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions; walls 6.35 mm mild steel (A36 / 1008-1018), head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
+  "utc": "2026-12-12 12:01",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_st6_L3j_f80_mk09w2r_middle_head_h14": {
+  "freqs_hz": [
+   97.65,
+   107.95,
+   155.33,
+   166.46,
+   189.62,
+   204.53
+  ],
+  "modes": [
+   {
+    "f_hz": 97.64937,
+    "head_translation_dir": [
+     -0.97,
+     -0.08,
+     0.23
+    ],
+    "head_rotation_dir": [
+     0.06,
+     -0.95,
+     -0.32
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.8777050963807892,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 107.9482,
+    "head_translation_dir": [
+     -0.05,
+     1.0,
+     0.07
+    ],
+    "head_rotation_dir": [
+     -0.97,
+     -0.09,
+     0.22
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9425874117856403,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 155.327,
+    "head_translation_dir": [
+     0.2,
+     0.02,
+     -0.98
+    ],
+    "head_rotation_dir": [
+     -0.09,
+     1.0,
+     -0.0
+    ],
+    "max_at": [
+     43.0,
+     92.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 1.008794571241411,
+    "max_in": "head flange gusset in y86"
+   },
+   {
+    "f_hz": 166.4642,
+    "head_translation_dir": [
+     -0.13,
+     -0.98,
+     0.13
+    ],
+    "head_rotation_dir": [
+     0.9,
+     -0.12,
+     -0.41
+    ],
+    "max_at": [
+     -254.0,
+     100.0,
+     64.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.15207696767111112,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 189.6227,
+    "head_translation_dir": [
+     -0.75,
+     -0.11,
+     -0.65
+    ],
+    "head_rotation_dir": [
+     0.15,
+     0.6,
+     -0.78
+    ],
+    "max_at": [
+     205.0,
+     100.0,
+     50.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.1478645478031005,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 204.5294,
+    "head_translation_dir": [
+     0.11,
+     0.97,
+     -0.21
+    ],
+    "head_rotation_dir": [
+     0.17,
+     0.81,
+     0.56
+    ],
+    "max_at": [
+     205.0,
+     100.0,
+     64.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.09680442859842985,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 45,
+  "nodes": 213046,
+  "elements": 107671,
+  "geometry": "portal_ft1_front5_st6_L3j_f80_mk09w2r",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 7.14,
+  "hmax": 14.0,
+  "n_joints": 99,
+  "joints": [
+   {
+    "name": "side wall -x / foot bracket -x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y-34",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / edge angle -x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head angle back x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head plate / head angle -x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle -x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y-34",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange (MK-09a style)",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-94",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y60",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y-89",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y86",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / head angle front x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "foot bracket -x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-94",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y60",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y-89",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y86",
+    "cls": "angle-home"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions; walls 6.35 mm mild steel (A36 / 1008-1018), head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
+  "utc": "2026-12-12 12:02",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_st6_L3j_f80_mk09w2r_stiff_head_h14": {
+  "freqs_hz": [
+   127.16,
+   149.96,
+   191.08,
+   197.77,
+   225.05,
+   248.11
+  ],
+  "modes": [
+   {
+    "f_hz": 127.1647,
+    "head_translation_dir": [
+     -0.98,
+     -0.09,
+     0.2
+    ],
+    "head_rotation_dir": [
+     0.05,
+     -0.86,
+     -0.51
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.8656334147810875,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 149.9599,
+    "head_translation_dir": [
+     -0.04,
+     1.0,
+     0.02
+    ],
+    "head_rotation_dir": [
+     -0.98,
+     0.08,
+     0.15
+    ],
+    "max_at": [
+     -21.0,
+     300.0,
+     127.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.8038411543676052,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 191.0831,
+    "head_translation_dir": [
+     -0.0,
+     -0.99,
+     -0.12
+    ],
+    "head_rotation_dir": [
+     0.9,
+     0.31,
+     -0.29
+    ],
+    "max_at": [
+     -254.0,
+     100.0,
+     57.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.20072643571053317,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 197.7657,
+    "head_translation_dir": [
+     -0.19,
+     -0.03,
+     0.98
+    ],
+    "head_rotation_dir": [
+     0.22,
+     -0.98,
+     0.02
+    ],
+    "max_at": [
+     43.0,
+     92.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9837885088837757,
+    "max_in": "head flange gusset in y86"
+   },
+   {
+    "f_hz": 225.0469,
+    "head_translation_dir": [
+     -0.67,
+     -0.07,
+     -0.73
+    ],
+    "head_rotation_dir": [
+     0.0,
+     0.79,
+     -0.61
+    ],
+    "max_at": [
+     207.0,
+     100.0,
+     47.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.10848165966102395,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 248.1107,
+    "head_translation_dir": [
+     0.17,
+     0.78,
+     -0.6
+    ],
+    "head_rotation_dir": [
+     0.16,
+     0.99,
+     0.05
+    ],
+    "max_at": [
+     207.0,
+     100.0,
+     54.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.08034323401006664,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 45,
+  "nodes": 213046,
+  "elements": 107671,
+  "geometry": "portal_ft1_front5_st6_L3j_f80_mk09w2r",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 7.14,
+  "hmax": 14.0,
+  "n_joints": 99,
+  "joints": [
+   {
+    "name": "side wall -x / foot bracket -x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y-34",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / edge angle -x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head angle back x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head plate / head angle -x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle -x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y-34",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange (MK-09a style)",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-94",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y60",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y-89",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y86",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / head angle front x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "foot bracket -x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-94",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y60",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y-89",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y86",
+    "cls": "angle-home"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions; walls 6.35 mm mild steel (A36 / 1008-1018), head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
+  "utc": "2026-12-12 12:02",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_st6_L3j_f80_mk09w2r_soft_fullhead_h14": {
+  "freqs_hz": [
+   70.86,
+   75.9,
+   105.54,
+   145.89,
+   157.3,
+   171.61
+  ],
+  "modes": [
+   {
+    "f_hz": 70.85856,
+    "head_translation_dir": [
+     -0.94,
+     -0.06,
+     0.32
+    ],
+    "head_rotation_dir": [
+     0.05,
+     -0.98,
+     -0.17
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.9037313994353706,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 75.90044,
+    "head_translation_dir": [
+     -0.04,
+     0.99,
+     0.1
+    ],
+    "head_rotation_dir": [
+     -0.93,
+     -0.18,
+     0.32
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9615969462925263,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 105.5427,
+    "head_translation_dir": [
+     0.09,
+     0.04,
+     -0.99
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     1.0,
+     -0.01
+    ],
+    "max_at": [
+     43.0,
+     -83.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9830479355791739,
+    "max_in": "head flange gusset in y-89"
+   },
+   {
+    "f_hz": 145.8854,
+    "head_translation_dir": [
+     -0.26,
+     -0.96,
+     -0.14
+    ],
+    "head_rotation_dir": [
+     0.75,
+     0.04,
+     -0.66
+    ],
+    "max_at": [
+     -248.0,
+     100.0,
+     71.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.16119239770041285,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 157.3007,
+    "head_translation_dir": [
+     0.83,
+     0.21,
+     0.52
+    ],
+    "head_rotation_dir": [
+     -0.22,
+     -0.08,
+     0.97
+    ],
+    "max_at": [
+     205.0,
+     100.0,
+     57.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.16333542272067103,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 171.6134,
+    "head_translation_dir": [
+     0.18,
+     -0.98,
+     0.09
+    ],
+    "head_rotation_dir": [
+     0.36,
+     -0.09,
+     -0.93
+    ],
+    "max_at": [
+     -254.0,
+     100.0,
+     64.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.1175961650881384,
+    "max_in": "side wall -x"
+   }
+  ],
+  "ccx_s": 46,
+  "nodes": 213046,
+  "elements": 107671,
+  "geometry": "portal_ft1_front5_st6_L3j_f80_mk09w2r",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 10.37,
+  "hmax": 14.0,
+  "n_joints": 99,
+  "joints": [
+   {
+    "name": "side wall -x / foot bracket -x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y-34",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / edge angle -x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head angle back x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head plate / head angle -x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle -x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y-34",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange (MK-09a style)",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-94",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y60",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y-89",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y86",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / head angle front x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "foot bracket -x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-94",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y60",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y-89",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y86",
+    "cls": "angle-home"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions; walls 6.35 mm mild steel (A36 / 1008-1018), head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
+  "utc": "2026-12-12 12:03",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_st6_L3j_f80_mk09w2r_middle_fullhead_h14": {
+  "freqs_hz": [
+   90.46,
+   100.93,
+   132.65,
+   165.0,
+   187.45,
+   203.75
+  ],
+  "modes": [
+   {
+    "f_hz": 90.46069,
+    "head_translation_dir": [
+     -0.94,
+     -0.09,
+     0.32
+    ],
+    "head_rotation_dir": [
+     0.07,
+     -0.97,
+     -0.25
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.8974532007664617,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 100.9346,
+    "head_translation_dir": [
+     -0.06,
+     0.99,
+     0.09
+    ],
+    "head_rotation_dir": [
+     -0.95,
+     -0.15,
+     0.27
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9515458945213697,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 132.6495,
+    "head_translation_dir": [
+     -0.09,
+     -0.04,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.09,
+     -1.0,
+     0.03
+    ],
+    "max_at": [
+     43.0,
+     92.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9837115731977,
+    "max_in": "head flange gusset in y86"
+   },
+   {
+    "f_hz": 165.0021,
+    "head_translation_dir": [
+     0.11,
+     0.99,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.88,
+     -0.06,
+     0.47
+    ],
+    "max_at": [
+     -250.0,
+     100.0,
+     68.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.13840053378898237,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 187.451,
+    "head_translation_dir": [
+     -0.85,
+     -0.14,
+     -0.52
+    ],
+    "head_rotation_dir": [
+     0.25,
+     0.31,
+     -0.92
+    ],
+    "max_at": [
+     205.0,
+     100.0,
+     57.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.12197323241492265,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 203.7487,
+    "head_translation_dir": [
+     0.05,
+     1.0,
+     -0.07
+    ],
+    "head_rotation_dir": [
+     -0.05,
+     0.6,
+     0.79
+    ],
+    "max_at": [
+     -254.0,
+     100.0,
+     71.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.08780506577951211,
+    "max_in": "side wall -x"
+   }
+  ],
+  "ccx_s": 45,
+  "nodes": 213046,
+  "elements": 107671,
+  "geometry": "portal_ft1_front5_st6_L3j_f80_mk09w2r",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 10.37,
+  "hmax": 14.0,
+  "n_joints": 99,
+  "joints": [
+   {
+    "name": "side wall -x / foot bracket -x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y-34",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / edge angle -x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head angle back x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head plate / head angle -x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle -x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y-34",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange (MK-09a style)",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-94",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y60",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y-89",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y86",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / head angle front x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "foot bracket -x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-94",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y60",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y-89",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y86",
+    "cls": "angle-home"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions; walls 6.35 mm mild steel (A36 / 1008-1018), head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
+  "utc": "2026-12-12 12:04",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_st6_L3j_f80_mk09w2r_stiff_fullhead_h14": {
+  "freqs_hz": [
+   118.23,
+   140.8,
+   169.21,
+   188.82,
+   223.44,
+   247.36
+  ],
+  "modes": [
+   {
+    "f_hz": 118.227,
+    "head_translation_dir": [
+     -0.95,
+     -0.11,
+     0.3
+    ],
+    "head_rotation_dir": [
+     0.1,
+     -0.92,
+     -0.38
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.889206614881968,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 140.8009,
+    "head_translation_dir": [
+     -0.06,
+     1.0,
+     0.02
+    ],
+    "head_rotation_dir": [
+     -0.98,
+     0.02,
+     0.19
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9362264822926121,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 169.2144,
+    "head_translation_dir": [
+     -0.09,
+     -0.01,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.19,
+     -0.98,
+     0.06
+    ],
+    "max_at": [
+     43.0,
+     92.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9771251168243483,
+    "max_in": "head flange gusset in y86"
+   },
+   {
+    "f_hz": 188.8183,
+    "head_translation_dir": [
+     0.02,
+     1.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.94,
+     -0.12,
+     0.33
+    ],
+    "max_at": [
+     -27.0,
+     300.0,
+     41.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.15072737322024643,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 223.4432,
+    "head_translation_dir": [
+     0.85,
+     0.08,
+     0.52
+    ],
+    "head_rotation_dir": [
+     -0.15,
+     -0.55,
+     0.82
+    ],
+    "max_at": [
+     205.0,
+     100.0,
+     50.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.08195338998219383,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 247.3606,
+    "head_translation_dir": [
+     0.12,
+     0.94,
+     -0.32
+    ],
+    "head_rotation_dir": [
+     0.27,
+     0.95,
+     0.17
+    ],
+    "max_at": [
+     207.0,
+     100.0,
+     54.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.05730705508329558,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 45,
+  "nodes": 213046,
+  "elements": 107671,
+  "geometry": "portal_ft1_front5_st6_L3j_f80_mk09w2r",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 10.37,
+  "hmax": 14.0,
+  "n_joints": 99,
+  "joints": [
+   {
+    "name": "side wall -x / foot bracket -x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / edge angle -x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall -x / head angle -x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-105",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-14",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y167",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y258",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z-173",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z31",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/back z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-195",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z-90",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / edge angle +x/front z235",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y-34",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y80",
+    "cls": "angle-home"
+   },
+   {
+    "name": "side wall +x / head angle +x y183",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / foot bracket back x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / edge angle -x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle -x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z-173",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z31",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / edge angle +x/back z235",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head angle back x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "back wall / head angle back x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head plate / head angle -x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle -x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y-34",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y80",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle +x y183",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle back x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-142",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head angle front x99",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange (MK-09a style)",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y-94",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y60",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset y133",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y-89",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / head flange gusset in y86",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-203",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-112",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x69",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / foot bracket front x160",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle -x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-195",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z-90",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / edge angle +x/front z235",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / head angle front x-142",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x-22",
+    "cls": "angle-home"
+   },
+   {
+    "name": "front frame / head angle front x99",
+    "cls": "angle-home"
+   },
+   {
+    "name": "foot bracket -x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-105 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-14 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y167 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y258 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-203 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-112 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x69 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x160 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y-94",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y60",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset y133",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y-89",
+    "cls": "angle-home"
+   },
+   {
+    "name": "head flange (MK-09a style) / head flange gusset in y86",
+    "cls": "angle-home"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions; walls 6.35 mm mild steel (A36 / 1008-1018), head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
+  "utc": "2026-12-12 12:05",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  }
 }

@@ -103,6 +103,7 @@ The details:
   | The drawn flange (`cad/head_flange.py`) with the head where FT-1 has it and the window for its plugs; both legs | 72.4 / 89.9 / 113.3; 40.6 / 58.4 / 84.4 | this study (`_mk09w2r`) |
   | 1/4 in. steel walls, the same angles, the portal alone; both legs | 76.5 / 97.2 / 126.0; 38.9 / 57.9 / 87.6 | this study |
   | **1/4 in. steel walls with the six-gusset flange (CH-18)**; both legs | **70.5 / 89.7 / 116.8**; 37.5 / 55.4 / 83.4 | this study |
+  | The same with the drawn flange and the head where FT-1 has it | 70.9 / 90.5 / 118.2 | this study (`_mk09w2r`) |
   | Stock 20x16x10 box standing upright, head on a riser on its top (CH-17) | 46–55 / 53–67 / 58–80 | this study; the two numbers bracket its 1.9 mm walls |
   | Closed riser on the 12 in. aluminum cube (CH-07) | 77.2 / 108.8 / 167.2 | this study |
   | g4b gantry welded (CH-03) | 74.7 with rigid joints, the weld's upper bound | repo |
@@ -200,8 +201,9 @@ The details:
    - Cut the head's flange and its six gussets in the same order, from
      [`cad/out/ch16/head_flange.dxf`](cad/out/ch16/head_flange.dxf), `head_gusset_outer.dxf` (4) and
      `head_gusset_inner.dxf` (2). SendCutSend prices them at $240.90 in 1/2 in. 6061, arriving as soon as
-     December 15. Weld them, then skim the head face flat. Their holes are not drawn yet: the head's M6 screws and
-     pins (to SCANLAB's drawing) and the screws into the head plate.
+     December 15. Weld them, then skim the head face flat. Their holes are not drawn yet. SCANLAB's drawing gives
+     the head's M6 screws and 6 mm pins but not their positions (FT-1's MK-09a estimates them too), so drill them
+     at BYU to the head. The screws into the head plate are not drawn either.
 3. **Keep FT-1's Saginaw or swap it.** FT-1's Saginaw passes the 30 mbar line, at about 85 mbar. The Wiegmann
    SSN4161208 gives about four times the margin for about the same price, if the box hasn't been bought.
 
@@ -315,7 +317,9 @@ kind of source its metrics rest on.
     40.6 / 58.4 / 84.4 with both legs sprung, within 1 Hz of the centered model. The first version of this check
     had one outer gusset 0.7 mm from the window's edge, too close to weld, and its one-leg run returned an erratic
     mode (0, 39.6 and 133 Hz at soft, middle and stiff joints) that does not follow the joint stiffness. The drawn
-    flange moves that gusset 6 mm, to 6.7 mm from the window, and the erratic mode went with it.
+    flange moves that gusset 6 mm, to 6.7 mm from the window, and the erratic mode went with it. On CH-18's steel
+    walls the drawn flange gives 70.9 / 90.5 / 118.2 Hz with one spring set an angle, against 70.5 / 89.7 / 116.8
+    centered.
   - The flange's fit is checked in FT-1's CAD model ([`out/fit_checks.md`](out/fit_checks.md)). Placed where
     FT-1 has the head, with a window about 56 mm wide and 32 mm deep cut in its top edge for the head's DB-25 and
     DB-9 plugs and their cables, the six-gusset flange touches no FT-1 part, the head and the input stack

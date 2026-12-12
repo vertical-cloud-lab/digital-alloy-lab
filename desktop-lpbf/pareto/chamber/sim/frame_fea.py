@@ -386,6 +386,7 @@ MK09W2 = ((-139.0, -100.0, 48.0, 127.0), 120.0, True, (-95.0, 80.0), 100.0)
 # 0.7 mm from the window's edge, too close to weld, and the first _mk09w2r runs with it there returned an erratic
 # one-leg mode; here it stands at y 54 (54..66), 6.7 mm from the window, still clear of FT-1's parts (fit_checks.py
 # flange). This is the drawn flange (cad/head_flange.py): 72.4 / 89.9 / 113.3 Hz one leg, 40.6 / 58.4 / 84.4 both legs
+# (3/8 in. aluminum walls, 12 mm mesh); 70.9 / 90.5 / 118.2 one leg on the 1/4 in. steel walls (14 mm)
 MK09W2R = ((-139.0, -100.0, 54.0, 127.0), 120.0, True, (-95.0, 80.0), 100.0, True)
 FOOT_N, FOOT_L = 5, 80.0        # the design's feet: five 80 mm foot angles a wall (four 100 mm ones gave 58.8 Hz with both legs sprung)
 
@@ -613,6 +614,9 @@ def run(geom, hmax=10.0, which=("soft", "middle", "stiff", "plate_edge", "rigid"
            "portal_ft1_front5_st6_L3j_f80_mk09w2": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL,
                                                                             edges=3, one_leg=True, layout=True, foot_l=80.0, mk09=MK09W2,
                                                                             label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5_st6_L3j_f80_mk09w2r": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL,
+                                                                             edges=3, one_leg=True, layout=True, foot_l=80.0, mk09=MK09W2R,
+                                                                             label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "portal_ft1_front5_st6_L3_f80_mk09w2": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, tw=6.35, wmat=MILD_STEEL,
                                                                            edges=3, layout=True, foot_l=80.0, mk09=MK09W2,
                                                                            label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
