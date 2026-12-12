@@ -7,11 +7,14 @@ issue, PR and comment in this repo (206 issues, 192 PRs, 1,592 comments; the rep
 quoted prompt in the `Written by Claude Code from Sterling's prompt` footnote of posts made for him. PR bodies that
 Claude or Copilot wrote, including those of PRs moved from `digital-alloy-lab-private` and `byu-vcl` ("Moved from
 ..."), count only where they cite one of his decisions. Comments by vcl-bot and other agents count only where he
-approved them.
+approved them. The nine Pareto pings of Dec 12 (issues 386–394) count: vcl-bot posted them after he approved their
+dispatch in the super-Claude workflow.
 
 **Format.** One line per requirement, with a link to the comment it comes from. Each project is split into hard
 constraints, objectives, process rules (how runs should work) and open questions he left unanswered. A superseded
-requirement stays, struck through, with what replaced it and both links.
+requirement stays, struck through, with what replaced it and both links. Every link was checked against the item
+and date it names, and every quote against the comments it links to (quotes from CLAUDE.md, or from byu-vcl, which
+was checked by hand, are the exceptions).
 
 | File | Project |
 |---|---|

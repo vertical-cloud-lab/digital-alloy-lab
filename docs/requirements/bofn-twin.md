@@ -129,7 +129,7 @@ As of 2026-12-12, compiled for [issue 401](https://github.com/vertical-cloud-lab
 
 ### Figures
 
-- **Static average behavior:** animations "just seem to go so fast"; show each algorithm's average behavior in static figures. ([PR 122, 2026-10-17](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122#issuecomment-6228238442))
+- **Static average behavior:** the animation "just seems to go so fast"; show each algorithm's average behavior in static figures. ([PR 122, 2026-10-17](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122#issuecomment-6228238442))
 - **All seeds:** "run the real full seeds" so behavior figures pool every stored seed, not a subset. ([PR 122, 2026-10-17](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122#issuecomment-6230017611))
 - **Periodic tables:** show composition exploration on a periodic table; pymatviz is fine. ([PR 122, 2026-10-17](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122#issuecomment-6230017611))
 - **DAG timelapse:** GIF and MP4; each purchase lights its node and decays like a fluorescent light; spend trace with the final ylim; one policy after another. ([PR 122, 2026-10-16](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122#issuecomment-6220859322))
