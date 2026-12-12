@@ -238,6 +238,9 @@ def cmd_meshcheck(a):
     if pt["res"] == "medium":    # the drawn case's fine/medium step, not its fine/coarse one
         rec.update(shear_fine_est=rec["shear_coarse"] * 0.142 / 0.109,
                    shear_note="shear_coarse holds this mesh's own peak over the bars; shear_fine_est = it x 0.142/0.109")
+    elif pt["res"] == "fine":
+        rec.update(shear_fine_est=rec["shear_coarse"],
+                   shear_note="shear_coarse holds this mesh's own peak over the bars (fine: no scaling)")
     append(MESHCHECK, rec)
     print(json.dumps({k: rec[k] for k in ("case", "res", "cells", "coverage", "shear_coarse", "fume", "settled")},
                      default=float))
@@ -327,12 +330,14 @@ def cmd_report(a):
               f"{b.shear_fine_est_Pa:.3f} Pa scaled, {b.fume_caught_pct:.0f} % of the fume (coarse). The change from the "
               "drawn nozzle is two dimensions on the MK-27 drawings (and a 1 mm taller screen pack), made before the "
               "pieces are ordered."]
-        for m in load(MESHCHECK):
-            if m.get("coarse_case") == b.case:
-                L.append(f"- On the {m['res']} mesh ({m['cells']:,} cells) `{b.case}` reads {m['shear_coarse']:.3f} Pa "
-                         f"({m['shear_fine_est']:.3f} Pa scaled to fine) and {m['fume']:.0f} % of the fume, but only "
-                         f"{m['coverage']:.0f} % of the bars at 2.5 m/s (see the mesh check below). The front scores it "
-                         "on those values.")
+        mcs = [m for m in load(MESHCHECK) if m.get("coarse_case") == b.case]
+        for m in mcs:
+            L.append(f"- On the {m['res']} mesh ({m['cells']:,} cells) `{b.case}` reads {m['shear_coarse']:.3f} Pa"
+                     + (f" ({m['shear_fine_est']:.3f} Pa scaled to fine)" if m["res"] != "fine" else "")
+                     + f", {m['fume']:.0f} % of the fume and {m['coverage']:.0f} % of the bars at 2.5 m/s (see the "
+                     "mesh check below).")
+        if mcs:
+            L.append(f"- The front scores `{b.case}` on its finest re-run ({mcs[-1]['res']}).")
         try:
             import space as S
             fb = S.bo_best()
@@ -365,6 +370,25 @@ def cmd_report(a):
                          f"{c0['shear_p99']:.4f} | {c0['fume']:.1f} | {c0['settled']} |")
             L.append(f"| `{m['case']}` | {m['res']} | {m['cells']:,} | {m['coverage']:.1f} | {m['shear_coarse']:.4f} | "
                      f"{m['shear_p99']:.4f} | {m['fume']:.1f} | {m['settled']} |")
+            if c0 and m["res"] == "fine":
+                md = next((x for x in mc if x["coarse_case"] == m["coarse_case"] and x["res"] == "medium"), None)
+                L.append("")
+                L.append(f"On the fine mesh `{c0['case']}` peaks at {m['shear_coarse']:.3f} Pa over the bars"
+                         + (f" (medium {md['shear_coarse']:.3f} Pa, scaled to {md['shear_fine_est']:.3f}; fine/medium "
+                            f"{m['shear_coarse'] / md['shear_coarse']:.2f}, against the drawn case's 1.30)" if md else "")
+                         + f". It puts {m['coverage']:.1f} % of the bars at 2.5 m/s"
+                         + (f" (medium {md['coverage']:.1f} %, coarse {c0['coverage']:.1f} %)" if md else "")
+                         + f", and catches {m['fume']:.1f} % of the fume"
+                         + (f" (medium {md['fume']:.1f} %)" if md else "") + ". The front scores it on the fine "
+                         "values, with the shear as the range over the two finest meshes. So the share at 2.5 m/s went "
+                         "down and back up with refinement: it is the least settled output, as the gas-cfd run found "
+                         "for every 3D study.")
+                L.append("")
+                L.append(f"Outside the bars, the plate's own peak is {m['shear_plate_max']:.3f} Pa on the fine mesh, over "
+                         "0.118 Pa; the drawn nozzle's is 0.172 Pa on its fine mesh (configurations results.json). So "
+                         "with either nozzle a strip at the plate's edge, beside the bars, can lift powder. Like the drawn "
+                         "level's, this case's score is over the bars.")
+                continue
             if c0:
                 r_ = m["shear_coarse"] / c0["shear_coarse"]
                 L.append("")

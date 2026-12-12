@@ -268,3 +268,21 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
     the plate at 2.5 m/s, all the fume; about $310 and a week, laser-cut) and an even-exit check of the Ø40 (none of
     the plate at 2.5 m/s at 27 L/min, 90-92 % at 32.4 L/min). Not folded; see the README's Limits.
   - Started: a fine-mesh re-run of `bo06-1` (from the medium case's fields) to settle the coverage share.
+- **10:41-10:57 UTC: fine-mesh check of `bo06-1`; sibling check 7 (gate 1.11); the used YLR-300-AC's lead.**
+  - `bo06-1` re-run on the fine mesh (1,571,295 cells, started from the medium case's fields, 500 iterations,
+    monitors flat). Over the three meshes (coarse, medium, fine): peak shear over the bars 0.084, 0.070, 0.093 Pa;
+    fume caught 86.0, 88.6, 94.4 %; share of the bars at 2.5 m/s 85.7, 66.7, 90.7 %. The medium-based estimates
+    held (0.092 Pa and 94.9 % against 0.093 Pa and 94.4 %); the share went down and back up. The plate's own peak,
+    outside the bars, is 0.129 Pa on the fine mesh (0.098 and 0.116 Pa on the coarser two), over 0.118 Pa; the drawn
+    nozzle's is 0.172 Pa on its fine mesh.
+  - Change: the `bo` level takes the fine values (91 % of the bars, 94 % of the fume) with the shear as the range
+    over the two finest meshes (0.070-0.093 Pa). Why: the finest mesh this branch has for the case. Effect: the bar
+    designs' function rises by about 0.007 (the fastest bar design 0.904); same 42 front points, same knee.
+  - Gate 1.11 merged (safety `888000b4`, its 19 tests pass). Strict passes unchanged at 172,801.
+  - Process (`6c58f0b5`): its recommended laser is the used Seoul YLR-300-AC (`LO-LAS-02`, $4,266-4,883, 7-28 days
+    to arrive, 12 expected), which is this space's L1v2. L1v2's transit now matches that lead (3-15 working days in
+    place of 8-15). Effect: L1v2's first print moves from 8.4 to 7.9 weeks; L1 still dominates it.
+  - Outsourced-parts (`5a63f2f2`): its FT-1 bundle is now $3,025 for 43 pieces with 28 BYU hours, the last in hand
+    Jan 5. Not folded (the lean plan's 35-piece scope differs); see the README's Limits.
+  - Chamber (`3657c765`), controls (`9636a605`), commercial (`8d4476d3`), gas-cfd (`c2c44ae9`): read; the controls
+    and commercial tables are read live by the front run, and nothing else changed a level.

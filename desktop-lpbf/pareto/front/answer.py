@@ -29,6 +29,12 @@ def gas_text(row):
         g = lv.meta["gas"]
         head = (f"Its gas is the T3 BO's best case ({lv.meta['case']}: {lv.meta['lpm']:g} L/min, slot "
                 f"{lv.meta['slot_h']:g} mm, collector opening {lv.meta['col_h']:g} mm, {lv.meta['screens']} screens), ")
+        if g.get("mesh") == "fine":
+            return (head + f"scored on its fine-mesh re-run: peak shear over the bars {g['shear_Pa']:.3f}-"
+                    f"{g['shear_hi_Pa']:.3f} Pa over the medium and fine meshes, against the 0.118 Pa top of the lift "
+                    f"range; {g['sheet_share']:.0f} % of the bars at 2.5 m/s 3 mm up (medium "
+                    f"{g.get('sheet_share_medium', float('nan')):.0f} %, coarse {g['sheet_share_coarse']:.0f} %); "
+                    f"{g['fume_pct']:.0f} % of the fume caught (OpenFOAM; [`bo_t3gas/README.md`](bo_t3gas/README.md)).")
         if g.get("mesh") == "medium":
             return (head + f"scored on its medium-mesh re-run: peak shear over the bars {g['shear_Pa']:.3f} Pa, "
                     f"{g['shear_hi_Pa']:.3f} Pa scaled to the fine mesh, against the 0.118 Pa top of the lift range; "
@@ -108,8 +114,9 @@ def main():
                  f"{r5(t3.iloc[0].price_expected_usd)}. " + gas_text(t3.iloc[0]) if len(t3) else ""))
     L.append("5. **What the safety gate does to time and price.** Before any powder, an approved agency must "
              "field-evaluate the assembled machine (IFC 2024 §319.3.2). The permit, the dust hazard analysis, the "
-             "exhaust hookup and BYU's laser-safety review run alongside. Strict-gate failures by laser (the fact the "
-             "seller hasn't shown yet): " + ", ".join(f"{a} {n:,}" for a, n in strict_fail.items()) + ".")
+             "exhaust hookup and BYU's laser-safety review run alongside. Assembled designs that fail the strict gate, "
+             "by laser (each for a fact its seller hasn't shown yet, such as whether the fiber ends in an affixed collimator, LAS-04): "
+             + ", ".join(f"{a} {n:,}" for a, n in strict_fail.items()) + ".")
     L.append(f"6. **Circuits:** every assembled front point uses plan "
              f"{'/'.join(sorted(diy.circuits.unique()))}; plan C needs Facilities to confirm 1PA-3,5 (planned for "
              f"the atomizer's heat exchanger) and 1PA-12 (planned for the MX120) are free.")
@@ -126,7 +133,9 @@ def main():
             f"`{r.id}` (function {r.function_score:.2f}, {wk(r.weeks_expected)} weeks, {r5(r.price_expected_usd)})"
             for r in bought.itertuples()) + ".")
     if len(conf_b):
-        L.append("   Pass if the maker's Class 1 report is read (on the *if confirmed* front): " + "; ".join(
+        L.append("   Pass once the maker's documents are read, for the window's OD at 1070 nm, the interlocks' "
+                 "two channels and what a stalled beam can reach (LAS-03, LAS-07, LAS-13), on the *if confirmed* "
+                 "front: " + "; ".join(
             f"`{r.id}` ({wk(r.w)} weeks, {r5(r.p)})" for r in conf_b.itertuples()) + ".")
     txt = "\n".join(L)
     rd = (HERE / "README.md").read_text()

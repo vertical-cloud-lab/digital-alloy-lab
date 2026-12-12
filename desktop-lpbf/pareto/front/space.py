@@ -94,8 +94,9 @@ LASERS = {
     "L1v1": ("IPG Photonics (new, by quote)", (55, 75), (2, 5), "air", "120V20", "new, warranty", 0,
              "new YLR-300-AC on 120 V: price by quote (estimate $15,000-20,000 from IPG's ~$23k 500 W quote of "
              "2026-11-18), 10-12 weeks ARO as IPG quoted the 500 W"),
-    "L1v2": ("L1v2 seller, import (PO: over the card limit)", (2, 5), (8, 15), "air", "120V20", "as-is, no returns", 0,
-             "used YLR-300-AC, as-is, power-on tested only, $2,999.90 + $1,265.80 shipping from abroad"),
+    "L1v2": ("L1v2 seller, import (PO: over the card limit)", (2, 5), (3, 15), "air", "120V20", "as-is, no returns", 0,
+             "used YLR-300-AC, as-is, power-on tested only, $2,999.90 + $1,265.80 shipping from abroad; 7-28 days "
+             "(12 expected) to arrive, the process run's LO-LAS-02 (origin/claude/pareto-process-20261212 at 6c58f0b5)"),
     "L1v3": ("eBay: L1v3 (unverified)", (1, 3), (3, 10), "air", "120V20", "unknown", 0,
              "used YLR-200-AC, listing not opened ($2,500-6,000 in two search results)"),
     "L1v9": ("Laser Resale (MA), L1v9", (1, 3), (3, 6), "water", "120V20", "no warranty", 24,
@@ -314,14 +315,18 @@ BO_FINE_OVER_MED = 0.142 / 0.109         # the drawn case's fine/medium peak she
 BO_FUME_ADD_MED = 95.821 - 89.571        # the drawn case's fume caught, fine minus medium (86 L/min)
 
 
-def bo_medium(case):
-    """The medium-mesh re-run of a BO case (bo_t3gas.py meshcheck), or None."""
+def bo_meshchecks(case):
+    """The settled finer-mesh re-runs of a BO case (bo_t3gas.py meshcheck), by mesh level."""
     if not BO_MC.exists():
-        return None
+        return {}
     import json
     recs = [json.loads(x) for x in BO_MC.read_text().splitlines() if x.strip()]
-    recs = [r for r in recs if r.get("coarse_case") == case and r.get("res") == "medium" and r.get("settled")]
-    return recs[-1] if recs else None
+    return {r["res"]: r for r in recs if r.get("coarse_case") == case and r.get("settled")}
+
+
+def bo_medium(case):
+    """The medium-mesh re-run of a BO case, or None."""
+    return bo_meshchecks(case).get("medium")
 
 
 def t3_gas_levels():
@@ -335,18 +340,27 @@ def t3_gas_levels():
                  shear_Pa=b["shear_coarse_Pa"] * BO_MED_F, shear_hi_Pa=b["shear_coarse_Pa"] * BO_FINE_F,
                  fume_pct=min(100.0, b["fume_caught_pct"] + BO_FUME_ADD), fume_coarse_pct=b["fume_caught_pct"],
                  flow_L_min=b["lpm"], mesh="coarse", sheet_share_coarse=b["coverage_pct"])
-        mc = bo_medium(b["case"])
-        if mc is not None:      # score on the finer mesh where this run has it
+        mcs = bo_meshchecks(b["case"])
+        mc = mcs.get("medium")
+        if mc is not None:      # score on the finest mesh this run has for the case
             g.update(sheet_mean=mc["sheet_mean"], sheet_share=mc["coverage"], shear_Pa=mc["shear_coarse"],
                      shear_hi_Pa=mc["shear_coarse"] * BO_FINE_OVER_MED,
                      fume_pct=min(100.0, mc["fume"] + BO_FUME_ADD_MED), fume_medium_pct=mc["fume"],
-                     mesh="medium", medium_case=mc["case"])
+                     mesh="medium", medium_case=mc["case"], sheet_share_medium=mc["coverage"])
+        fm = mcs.get("fine")
+        if fm is not None:      # the fine mesh: its own values; shear as the range over the two finest meshes
+            two = [fm["shear_coarse"]] + ([mc["shear_coarse"]] if mc is not None else [])
+            g.update(sheet_mean=fm["sheet_mean"], sheet_share=fm["coverage"], shear_Pa=min(two), shear_hi_Pa=max(two),
+                     fume_pct=fm["fume"], fume_fine_pct=fm["fume"], mesh="fine", fine_case=fm["case"])
         out.append(Level("t3_gas", "bo", (f"best of the T3 gas BO's cases ({b['case']}): {b['lpm']:g} L/min, slot {b['slot_h']:g} mm, collector "
                                           f"opening {b['col_h']:g} mm, {int(b['screens'])} screens"), (), (),
                          dict(lpm=float(b["lpm"]), gas=g, case=b["case"], slot_h=b["slot_h"], col_h=b["col_h"],
                               screens=int(b["screens"]),
                               redraw_h=((1.0, 3.0) if (b["slot_h"], b["col_h"], int(b["screens"])) != (4.0, 6.0, 3) else (0.0, 0.0))),
                          "simulation", (f"desktop-lpbf/pareto/front/bo_t3gas/runs.csv case {b['case']} (OpenFOAM, coarse "
+                                        "mesh) and its medium- and fine-mesh re-runs in bo_t3gas/meshcheck.jsonl; shear as the "
+                                        "range over the two finest meshes" if fm is not None else
+                                        f"desktop-lpbf/pareto/front/bo_t3gas/runs.csv case {b['case']} (OpenFOAM, coarse "
                                         "mesh) and its medium-mesh re-run in bo_t3gas/meshcheck.jsonl; shear scaled to the fine "
                                         "mesh by the drawn case's fine/medium ratio" if mc is not None else
                                         f"desktop-lpbf/pareto/front/bo_t3gas/runs.csv case {b['case']} (OpenFOAM, "

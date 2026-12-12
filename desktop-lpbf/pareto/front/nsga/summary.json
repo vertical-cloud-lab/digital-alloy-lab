@@ -1,76 +1,31 @@
 {
- "evaluations": 29004,
- "feasible": 11123,
- "safe": 9569,
+ "evaluations": 29656,
+ "feasible": 11117,
+ "safe": 9487,
  "nsga_front": 42,
  "enumerated_front": 42,
- "enumerated_front_points_found": 38,
+ "enumerated_front_points_found": 35,
  "per_seed": [
   {
    "seed": 0,
-   "new_designs": 9873,
-   "final_front": 55
+   "new_designs": 13636,
+   "final_front": 42
   },
   {
    "seed": 1,
-   "new_designs": 10791,
+   "new_designs": 8890,
    "final_front": 42
   },
   {
    "seed": 2,
-   "new_designs": 8340,
-   "final_front": 42
+   "new_designs": 7130,
+   "final_front": 59
   }
  ],
  "not_in_enumerated_and_not_dominated": [
   {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-byu_shop-ophir-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9431,
-   "weeks_expected": 6.18,
-   "price_expected_usd": 72680,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-welded-byu_shop-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.7885,
-   "weeks_expected": 6.88,
-   "price_expected_usd": 60056,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9037,
-   "weeks_expected": 6.6,
-   "price_expected_usd": 68971,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-byu_shop-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9431,
-   "weeks_expected": 6.6,
-   "price_expected_usd": 69431,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-byu_shop-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9546,
-   "weeks_expected": 6.6,
-   "price_expected_usd": 70866,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
    "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9037,
+   "function": 0.9041,
    "weeks_expected": 7.58,
    "price_expected_usd": 66900,
    "in_enumerated_front": false,
@@ -78,80 +33,44 @@
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-byu_shop-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9546,
-   "weeks_expected": 7.58,
-   "price_expected_usd": 68795,
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9041,
+   "weeks_expected": 6.68,
+   "price_expected_usd": 68783,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9037,
-   "weeks_expected": 8.07,
-   "price_expected_usd": 66712,
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-byu_shop-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9551,
+   "weeks_expected": 6.6,
+   "price_expected_usd": 70866,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-byu_shop-ophir-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9546,
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9041,
+   "weeks_expected": 6.6,
+   "price_expected_usd": 68971,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-byu_shop-ophir-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9436,
    "weeks_expected": 6.18,
-   "price_expected_usd": 74115,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-ophir-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9037,
-   "weeks_expected": 6.18,
-   "price_expected_usd": 72220,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-byu_shop-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9431,
-   "weeks_expected": 7.58,
-   "price_expected_usd": 67360,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-welded-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.7885,
-   "weeks_expected": 6.14,
-   "price_expected_usd": 61964,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9431,
-   "weeks_expected": 8.07,
-   "price_expected_usd": 67172,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.779,
-   "weeks_expected": 6.88,
-   "price_expected_usd": 58622,
+   "price_expected_usd": 72680,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
    "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9431,
+   "function": 0.9436,
    "weeks_expected": 6.68,
    "price_expected_usd": 69243,
    "in_enumerated_front": false,
@@ -159,37 +78,10 @@
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.7465,
-   "weeks_expected": 6.14,
-   "price_expected_usd": 60069,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-welded-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.7885,
-   "weeks_expected": 7.38,
-   "price_expected_usd": 59868,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.5415,
-   "weeks_expected": 6.14,
-   "price_expected_usd": 59979,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9037,
-   "weeks_expected": 6.68,
-   "price_expected_usd": 68783,
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-ophir-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9041,
+   "weeks_expected": 6.18,
+   "price_expected_usd": 72220,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
@@ -204,10 +96,64 @@
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40-thor-slit15-welded-byu_shop-ophir-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.7885,
-   "weeks_expected": 5.72,
-   "price_expected_usd": 65213,
+   "id": "L1-box-t3-mix_cheap-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9633,
+   "weeks_expected": 7.86,
+   "price_expected_usd": 71026,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-t3-mix_fast-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9633,
+   "weeks_expected": 6.56,
+   "price_expected_usd": 73858,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-byu_shop-ophir-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9551,
+   "weeks_expected": 6.18,
+   "price_expected_usd": 74115,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-byu_shop-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9436,
+   "weeks_expected": 7.58,
+   "price_expected_usd": 67360,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.5415,
+   "weeks_expected": 6.14,
+   "price_expected_usd": 59979,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.779,
+   "weeks_expected": 6.88,
+   "price_expected_usd": 58622,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-byu_shop-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9551,
+   "weeks_expected": 7.58,
+   "price_expected_usd": 68795,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
@@ -222,55 +168,10 @@
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.779,
-   "weeks_expected": 6.14,
-   "price_expected_usd": 60530,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9546,
-   "weeks_expected": 6.68,
-   "price_expected_usd": 70678,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.7465,
-   "weeks_expected": 7.38,
-   "price_expected_usd": 57973,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.779,
+   "id": "L1-box-d40-thor-slit15-welded-byu_shop-ophir-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7885,
    "weeks_expected": 5.72,
-   "price_expected_usd": 63778,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.779,
-   "weeks_expected": 7.38,
-   "price_expected_usd": 58433,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-ophir-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.5415,
-   "weeks_expected": 5.72,
-   "price_expected_usd": 63228,
+   "price_expected_usd": 65213,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
@@ -285,19 +186,19 @@
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.5415,
-   "weeks_expected": 7.38,
-   "price_expected_usd": 57883,
+   "id": "L1-box-d40-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7885,
+   "weeks_expected": 6.22,
+   "price_expected_usd": 61776,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.7885,
-   "weeks_expected": 6.22,
-   "price_expected_usd": 61776,
+   "id": "L1-box-t3-mix_cheap-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9633,
+   "weeks_expected": 8.88,
+   "price_expected_usd": 70109,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
@@ -312,19 +213,100 @@
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
    "function": 0.779,
-   "weeks_expected": 6.22,
-   "price_expected_usd": 60341,
+   "weeks_expected": 5.72,
+   "price_expected_usd": 63778,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9546,
+   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.779,
+   "weeks_expected": 6.14,
+   "price_expected_usd": 60530,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7465,
+   "weeks_expected": 6.14,
+   "price_expected_usd": 60069,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-byu_shop-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9436,
+   "weeks_expected": 6.6,
+   "price_expected_usd": 69431,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7465,
+   "weeks_expected": 7.38,
+   "price_expected_usd": 57973,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-welded-byu_shop-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7885,
+   "weeks_expected": 6.88,
+   "price_expected_usd": 60056,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9041,
    "weeks_expected": 8.07,
-   "price_expected_usd": 68607,
+   "price_expected_usd": 66712,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-welded-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7885,
+   "weeks_expected": 7.38,
+   "price_expected_usd": 59868,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9436,
+   "weeks_expected": 8.07,
+   "price_expected_usd": 67172,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9551,
+   "weeks_expected": 6.68,
+   "price_expected_usd": 70678,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-ophir-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.5415,
+   "weeks_expected": 5.72,
+   "price_expected_usd": 63228,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
@@ -339,17 +321,53 @@
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-t3-mix_cheap-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9628,
-   "weeks_expected": 8.88,
-   "price_expected_usd": 70109,
+   "id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9551,
+   "weeks_expected": 8.07,
+   "price_expected_usd": 68607,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-welded-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7885,
+   "weeks_expected": 6.14,
+   "price_expected_usd": 61964,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.5415,
+   "weeks_expected": 7.38,
+   "price_expected_usd": 57883,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.779,
+   "weeks_expected": 7.38,
+   "price_expected_usd": 58433,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.779,
+   "weeks_expected": 6.22,
+   "price_expected_usd": 60341,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
    "id": "L1-box-t3-mix_fast-gasbo-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9115,
+   "function": 0.9119,
    "weeks_expected": 6.56,
    "price_expected_usd": 71964,
    "in_enumerated_front": false,
@@ -357,17 +375,8 @@
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-t3-xometry-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9628,
-   "weeks_expected": 7.06,
-   "price_expected_usd": 72304,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
    "id": "L1c-box-t3-mix_fast-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9628,
+   "function": 0.9633,
    "weeks_expected": 6.44,
    "price_expected_usd": 87004,
    "in_enumerated_front": false,
@@ -375,32 +384,23 @@
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   },
   {
-   "id": "L1-box-t3-mix_cheap-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9628,
-   "weeks_expected": 7.86,
-   "price_expected_usd": 71026,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
-   "id": "L1-box-t3-mix_fast-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9628,
-   "weeks_expected": 6.56,
-   "price_expected_usd": 73858,
-   "in_enumerated_front": false,
-   "dominated_by_enumerated_front": false,
-   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
-  },
-  {
    "id": "L1-box-t3-mix_fast-gasbo-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
-   "function": 0.9512,
+   "function": 0.9517,
    "weeks_expected": 6.56,
    "price_expected_usd": 72424,
    "in_enumerated_front": false,
    "dominated_by_enumerated_front": false,
    "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-t3-xometry-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.9633,
+   "weeks_expected": 7.06,
+   "price_expected_usd": 72304,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
   }
  ],
- "seconds": 24
+ "seconds": 23
 }

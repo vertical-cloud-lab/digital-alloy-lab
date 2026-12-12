@@ -15,7 +15,9 @@ Made by [`../bo_t3gas.py`](../bo_t3gas.py) from [`runs.jsonl`](runs.jsonl) and [
 - The drawn nozzle at its 86 L/min puts 0.143 Pa on the bars once scaled to the fine mesh (0.123 Pa coarse; the repo's own fine mesh read 0.142 Pa), over the lift range's top. Turning the flow down to 70 L/min brings it under (0.097 Pa) but leaves only 33 % of the bars in the 2.5 m/s sheet.
 - A taller slot is the lever. At 5 mm, the same 80-90 L/min leaves the slot slower and thicker, so the sheet 3 mm up keeps its speed while the shear at the powder falls by about a third. The SAAS fits put the flow and the slot height first for coverage and shear, and the collector's opening first for the fume (a 4 mm opening let a third of the fume escape).
 - Best that passes: `bo06-1` (90.4 L/min, 5 mm slot, 7.92 mm collector opening, 4 screens): 86 % of the bars at 2.5 m/s, 0.097 Pa scaled, 86 % of the fume (coarse). The change from the drawn nozzle is two dimensions on the MK-27 drawings (and a 1 mm taller screen pack), made before the pieces are ordered.
-- On the medium mesh (823,048 cells) `bo06-1` reads 0.070 Pa (0.092 Pa scaled to fine) and 89 % of the fume, but only 67 % of the bars at 2.5 m/s (see the mesh check below). The front scores it on those values.
+- On the medium mesh (823,048 cells) `bo06-1` reads 0.070 Pa (0.092 Pa scaled to fine), 89 % of the fume and 67 % of the bars at 2.5 m/s (see the mesh check below).
+- On the fine mesh (1,571,295 cells) `bo06-1` reads 0.093 Pa, 94 % of the fume and 91 % of the bars at 2.5 m/s (see the mesh check below).
+- The front scores `bo06-1` on its finest re-run (fine).
 - The front's `t3_gas = bo` level uses `bo06-1`: the best of the passing cases on the function score's own gas terms (shear 0.15, sheet 0.05, fume 0.05), with the drawn case's fine-mesh fume offset (+9.7 points) so that it is scored like the drawn level (`space.bo_best`).
 
 **What matters (SAAS median lengthscales of the last fit; short = the output depends on it):**
@@ -40,6 +42,12 @@ Medium/coarse peak shear: 0.842; the drawn case's was 0.893 (0.109/0.122), and i
 The other numbers moved more. The share of the bars at 2.5 m/s fell from 85.7 % to 66.7 % (mean speed 3 mm up 2.78 to 2.56 m/s), where the drawn case's rose with each refinement (90.5, 95.9, 100 %), so that share is the least settled output. Fume caught went from 86.0 % to 88.6 % (the drawn case: 86.1, 89.6, 95.8 %). The plate's own peak shear, outside the bars, went from 0.098 to 0.116 Pa, close to 0.118 Pa: a fine mesh may put a strip of the plate's edge over it.
 
 The front scores `bo06-1` with the medium values: peak shear 0.070 Pa, 0.092 Pa scaled to fine, 66.7 % of the bars at 2.5 m/s (not scaled), and 88.6 % fume caught plus the drawn case's fine-minus-medium step (6.25 points), 94.9 %. The pick among the cases stays on the coarse mesh, since only this one was re-run.
+| `bo06-1` | coarse | 231,563 | 85.7 | 0.0836 | 0.0803 | 86.0 | True |
+| `bo06-1-fine` | fine | 1,571,295 | 90.7 | 0.0926 | 0.0828 | 94.4 | True |
+
+On the fine mesh `bo06-1` peaks at 0.093 Pa over the bars (medium 0.070 Pa, scaled to 0.092; fine/medium 1.32, against the drawn case's 1.30). It puts 90.7 % of the bars at 2.5 m/s (medium 66.7 %, coarse 85.7 %), and catches 94.4 % of the fume (medium 88.6 %). The front scores it on the fine values, with the shear as the range over the two finest meshes. So the share at 2.5 m/s went down and back up with refinement: it is the least settled output, as the gas-cfd run found for every 3D study.
+
+Outside the bars, the plate's own peak is 0.129 Pa on the fine mesh, over 0.118 Pa; the drawn nozzle's is 0.172 Pa on its fine mesh (configurations results.json). So with either nozzle a strip at the plate's edge, beside the bars, can lift powder. Like the drawn level's, this case's score is over the bars.
 
 ## Every case
 

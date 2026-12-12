@@ -286,8 +286,8 @@ def plot(res, front, kn, path):
     ax.scatter([k["weeks"][1]], [k["function"]], s=900, facecolors="none", edgecolors=ink, linewidths=2.5, zorder=5)
     kd = k["design"]
     klab = (f"knee: {kd.get('laser', kd['family'])}, {kd.get('bed', '')}, crew {kd['crew']}\n"
-            f"${k['price'][1] / 1000:,.1f}k expected, {k['weeks'][1]:.1f} wk, F = {k['function']:.2f}")
-    ax.annotate(klab, (k["weeks"][1], k["function"]), xytext=(0.38, 0.12), textcoords="axes fraction", fontsize=19,
+            f"\\${k['price'][1] / 1000:,.1f}k expected, {k['weeks'][1]:.1f} wk, F = {k['function']:.2f}")
+    ax.annotate(klab, (k["weeks"][1], k["function"]), xytext=(0.30, 0.24), textcoords="axes fraction", fontsize=19,
                 color=ink, arrowprops=dict(arrowstyle="-", color=ink2, lw=1.5))
     t3f = [r for r in front if r["design"].get("bed") in ("t3", "d40_then_t3")]
     if t3f:                                          # the sub-size E8 bar designs: label the fastest one
@@ -296,8 +296,8 @@ def plot(res, front, kn, path):
         b, hi = fast[0], max(fast, key=lambda r: r["function"])
         gas = S.LEVELS["t3_gas"].get(b["design"].get("t3_gas", "drawn"))
         lpm = gas.meta.get("lpm", 86.0) if gas is not None else 86.0
-        rng = (f"F = {b['function']:.2f} at ${b['price'][1] / 1000:,.1f}k" + (
-            f" to {hi['function']:.2f} at ${hi['price'][1] / 1000:,.1f}k" if hi is not b else ""))
+        rng = (f"F = {b['function']:.2f} at \\${b['price'][1] / 1000:,.1f}k" + (    # \$: not mathtext
+            f" to {hi['function']:.2f} at \\${hi['price'][1] / 1000:,.1f}k" if hi is not b else ""))
         tlab = f"sub-size E8 bars (T3 bed), argon {lpm:g} L/min\nfastest, {w0:.1f} wk: {rng}"
         ax.annotate(tlab, (b["weeks"][1], b["function"]), xytext=(0.52, 0.965), textcoords="axes fraction",
                     fontsize=19, color=ink, va="top", arrowprops=dict(arrowstyle="-", color=ink2, lw=1.5))
