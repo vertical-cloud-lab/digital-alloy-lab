@@ -325,6 +325,8 @@ for plate, study, extra in (("D40", "OPT_D40", ""), ("D25", "OPT_D25", "The Ø25
                      note="TWP's 'from' price is the smallest size")],
         lpm=43, byu_hours=2.5, byu_note="cut the cloth, stack and bond the layers (1.5 h), fit and check (1 h); estimate",
         supply=("perf", 43 * 120 / 55 * 4 / 5, 0.30),
+        notes="Keep the dose and loose powder off the deck's first 10 mm past the exit (see GAS-T3-OPT-DMLS); the stack's "
+              "bottom layer is left out so the deck is the slot's floor.",
         family="SLOT"))
 # the even slot widened to 128 mm (4 mm more each side of the plate) at the same exit speed
 HW.append(dict(
@@ -342,6 +344,8 @@ HW.append(dict(
 
 
 # ------------------------------------------------------------------- the sweep's best geometry, built three ways
+DECK_NOTE = ("The deck between the exit and the plate sees 0.12-0.26 Pa over its first 5-10 mm in the model (from 2 mm past "
+             "the exit; gas_upstream_bed_shear_max_Pa): keep the dose and loose powder off it. ")
 OPT_DESC = ("a 128 x 5 mm slot with the deck as its floor (the exit's lower edge at the powder plane), no angle, its exit "
             "15 mm before the plate, 100 L/min (2.6 m/s at the exit); collector 133 x 10 at z 0.6-10.6, 11 mm behind the "
             "plate")
@@ -357,8 +361,8 @@ HW.append(dict(
     + P_peek(),
     lpm=100, byu_hours=3.5, byu_note="face the bases, ream, tap (about 1 h a part), fit and check (1.5 h); estimate",
     supply=("feed", 2000.0),
-    notes="The block top or the base plate must let the slot's floor sit flush with the powder plane (FT-1's slot floor "
-          "is 2 mm up, on the PEEK base): a redesign of MK-27a/b, not a drop-in.",
+    notes=DECK_NOTE + "The block top or the base plate must let the slot's floor sit flush with the powder plane (FT-1's "
+          "slot floor is 2 mm up, on the PEEK base): a redesign of MK-27a/b, not a drop-in.",
     family="SLOT"))
 HW.append(dict(
     key="OPT-PERF-LASER", plate="T3", study="OPT_T3",
@@ -371,6 +375,7 @@ HW.append(dict(
                  note="TWP's 'from' price is the smallest size; a 12 x 12 in. piece up to 3.5 times that")],
     lpm=100, byu_hours=2.5, byu_note="cut the cloth, stack and bond the layers (1.5 h), fit and check (1 h); estimate",
     supply=("perf", 100 * 120 / 128 * 4 / 5, 0.30),
+    notes=DECK_NOTE + "The stack's bottom layer is left out so the deck is the slot's floor.",
     family="SLOT"))
 HW.append(dict(
     key="OPT-DMLS", plate="BAR1", study="OPT_BAR1",
@@ -381,7 +386,7 @@ HW.append(dict(
            part("Craftcloud (estimate: MK-27c's DMLS offer)", "redrawn collector (133 x 10 window), DMLS AlSi10Mg", 1,
                 59.41, 81.75, 115.0, (9, 11, 25), "estimate", PRINTED + " (MK-27c, a similar envelope)", "2026-12-11")]
     + P_peek(),
-    lpm=100, byu_hours=3.5, byu_note="as GAS-T3-OPT-DMLS", supply=("feed", 2000.0), family="SLOT"))
+    lpm=100, byu_hours=3.5, byu_note="as GAS-T3-OPT-DMLS", supply=("feed", 2000.0), notes=DECK_NOTE, family="SLOT"))
 
 
 def build_rows(studies: dict, extra_rows=()):

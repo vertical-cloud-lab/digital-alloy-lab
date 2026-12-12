@@ -98,11 +98,11 @@ prices are expected costs with Provo tax, and the rows marked `estimate` in the 
 | `GAS-T3-HOLES-LASER` | T3 | 263 | 6 |  | running |  |  |  |  | yes |
 | `GAS-T3-PERF128-LASER` | T3 | 295 | 7 | 91.7 | running |  |  |  |  | yes |
 | `GAS-BAR1-OPT-DMLS` | BAR1 | 207 | 16 | 100 | running |  |  |  |  | yes |
-| `GAS-D40-MK11-OSHCUT` | D40 | 110 | 5 | 27 | running |  |  |  |  | yes |
+| `GAS-D40-MK11-OSHCUT` | D40 | 110 | 5 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
+| `GAS-D40-MK11-XOMETRY` | D40 | 540 | 10 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
 | `GAS-D40-MK11-OSHCUT-32` | D40 | 110 | 5 | 32.4 | running |  |  |  |  | yes |
 | `GAS-D40-OPT-OSHCUT` | D40 | 164 | 7 | 43 | running |  |  |  |  | yes |
-| `GAS-D40-MK11-XOMETRY` | D40 | 540 | 10 | 27 | running |  |  |  |  | yes |
-| `GAS-D25-MK11-OSHCUT` | D25 | 110 | 5 | 27 | running |  |  |  |  | yes |
+| `GAS-D25-MK11-OSHCUT` | D25 | 110 | 5 | 27.0 | 0.067 / 0.066 | 0 | 100.0 | 0.9 | 1.5 | yes |
 | `GAS-D25-MK11-OSHCUT-32` | D25 | 110 | 5 | 32.4 | running |  |  |  |  | yes |
 | `GAS-D25-OPT-OSHCUT` | D25 | 164 | 7 | 43 | running |  |  |  |  | yes |
 <!-- /options-table -->
@@ -229,6 +229,8 @@ residuals and y+):
 | [`OPT_T3`](out/studies/OPT_T3.json) | coarse / medium / fine | 249 / 600 / 1445 | 0.079 / 0.082 / 0.083 | GCI 0.9 %; 4 % Roy | 69 / 76 / 82 | not converging | 100.0 / 100.0 / 100.0 | flat |
 | [`REF_T3`](out/studies/REF_T3.json) | coarse / medium / fine | 202 / 485 / 1179 | 0.140 / 0.128 / 0.132 | oscillates | 67 / 71 / 75 | not converging | 98.1 / 98.4 / 99.0 | not converging |
 | [`U120_T3`](out/studies/U120_T3.json) | coarse / medium / fine | 198 / 453 / 1131 | 0.110 / 0.118 / 0.122 | GCI 2.9 %; 11 % Roy | 73 / 75 / 79 | not converging | 98.2 / 99.3 / 99.6 | GCI 0.2 %; 1 % Roy |
+| [`U45_D25`](out/studies/U45_D25.json) | coarse / medium / fine | 128 / 299 / 716 | 0.066 / 0.068 / 0.067 | oscillates | 0 / 0 / 0 | flat | 97.9 / 100.0 / 100.0 | monotone, no order |
+| [`U45_D40`](out/studies/U45_D40.json) | coarse / medium / fine | 128 / 299 / 716 | 0.079 / 0.082 / 0.088 | not converging | 0 / 0 / 0 | flat | 95.9 / 97.6 / 97.9 | monotone, no order |
 <!-- /mesh-table -->
 
 ![Peak plate shear against the number of cells for the 3D studies](out/fig_mesh.png)
@@ -266,6 +268,20 @@ margins.*
 
   The 2D model also cannot see the slot's end vortex, which sets the 3D peak on the plate's side margin. Use the
   sweep to rank designs, then run the pick in 3D.
+- **The share at 2.5 m/s doesn't converge.** In every 3D study it rises 3–7 points with each finer mesh (the
+  current slot 67 / 71 / 75 %, the even slot 73 / 75 / 79 %, the sweep's best 69 / 76 / 82 %), while the mean speed
+  moves by about 1 % a level. With the mean near 2.5 m/s, a small change in speed moves a large share of the plate
+  across the line. Read the share with the mean and slowest speeds, and compare designs on the same mesh.
+- **An even exit caps the sheet at the exit's speed.** FT-1's Ø40 slot (45 × 4.06 mm) at 27 L/min runs at 2.46 m/s,
+  so in this model none of its sheet reaches 2.5 m/s (2.18–2.25 m/s mean at 3 mm). The repo's full-CAD run of that
+  nozzle, whose exit is faster in the middle, gives 2.63 m/s over the Ø30 build area
+  ([`gas/README.md`](../../fast-track/analysis/out/configurations/gas/README.md)). The Ø40 variants run faster
+  exits instead.
+- **The deck in front of a flush exit.** With the exit's floor on the deck, the model starts the deck's boundary
+  layer at the exit line. The shear there grows with the mesh (0.65 / 0.78 / 0.95 Pa on the sweep's best's three
+  meshes), so the strip is read from 2 mm past the exit. A real nozzle's floor grows that boundary layer inside the
+  nozzle. Either way, the deck's first 5–10 mm past the exit sees 0.12–0.26 Pa in the model, and loose powder or the
+  dose shouldn't lie there.
 - **Steady RANS (k-ω SST)** with fields averaged over the last iterations: unsteady shedding at the slot's ends or
   behind the collector's lip is averaged out, so a peak shear may flicker above its mean.
 - **Prices:** live list prices and instant quotes, not checkout totals, with Provo's 7.45 % tax added. Parts that
