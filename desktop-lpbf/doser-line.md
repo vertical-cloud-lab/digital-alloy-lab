@@ -622,14 +622,20 @@ on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `st
 | `doser4` | the line tube at CG 4 over a deck at 20 mm/s: the line's CV with parcels 2.75× finer | ~0.2–0.4 M |
 
 **The first ORC runs (12 December 2026) give no result yet.** The three smoke cases ran on ORC's P100s (the L40S
-partition was full) at 1 MPa. Each heats up, with the fastest particles at 10–24 m/s, and DEME stops on a non-finite
-force within 1–19 min. That happens with DEME's built-in Hertz–Mindlin model in all seven variants tried: no rolling
-resistance, #346's contact-detection settings, a capped rolling couple, the floor as an external object,
-synchronized stepping, a third of the time step, and contact detection at every step. #346's own JKR model runs stably on the same GPUs at real size, in spreading strips of up to
-4.5e5 spheres and hopper slices of 2e5–4e5 over 0.3 s. So the next step is to run these cases on that model.
+partition was full) at 1 MPa. Each heats up, with the fastest particles at 7–24 m/s, and DEME stops on a non-finite
+force or the 50 m/s limit within 1–19 min. Ten variants (twelve runs) didn't cure it:
+- no rolling resistance, or a capped rolling couple;
+- #346's contact-detection settings, or contact detection at every step;
+- the floor as an external object;
+- synchronized stepping, or a third of the time step;
+- the powder in a family of its own, one template per clump, and no box boundaries, as #346 sets up;
+- #346's own JKR model, which runs stably on the same GPUs at real size, in spreading strips of up to 4.5e5 spheres and
+  hopper slices of 2e5–4e5 over 0.3 s.
+
+So the cause is in how these cases are set up, not in the contact model, and it isn't found yet. `push4` heats during
+its settle, within 2–3 min of GPU time, so bisecting its set-up against #346's working scripts is cheap.
 [`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) has the runs, the fixes the cases needed to start (as a
-patch to `orc/`) and how to resume. The coarse-grained results above are therefore still unchecked at real size and
-at CG 4.
+patch to `orc/`) and how to resume. The coarse-grained results above are still unchecked at real size and at CG 4.
 
 
 ## 3. What a line makes possible that a hopper can't
@@ -894,9 +900,10 @@ From `desktop-lpbf/analysis/doser-line/` unless noted.
   Then #346's bench check 3 for the pulsed hopper.
 - **A GPU run that finishes.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole
   stroke, the heap push at CG 4 and the line tube at CG 4. Their smoke runs on ORC (12 December 2026) heat up and abort
-  with DEME's built-in contact model (§2.7). Apply [`out/doser-line/orc/orc_fixes.patch`](analysis/out/doser-line/orc/orc_fixes.patch),
-  then move the cases to #346's JKR model (`analysis/powder/deposit/gpu/deme_common.py`, Γ = 0) and smoke-test them:
-  `SBATCH_PARTITION=m9g SBATCH_GPUS=1 EXTRA_ARGS="--E 1e6" bash orc/orc_doser.sh smoke` on an ORC login node.
+  with DEME's built-in contact model and with #346's (§2.7). Apply
+  [`out/doser-line/orc/orc_fixes.patch`](analysis/out/doser-line/orc/orc_fixes.patch), then find which part of the
+  set-up heats `push4`'s settle (its README lists what still differs from #346's working runs). Smoke-test with
+  `SBATCH_PARTITION=m9g SBATCH_GPUS=1 EXTRA_ARGS="--E 1e6 --jkr" bash orc/orc_doser.sh smoke` on an ORC login node.
 - **Cohesion in the tube and the heap.** The twin runs dry. A cohesive lot (Γ 1) would slow the start-up and change
   the heap's leveling. Add `"gamma_real": 1.0` to a copy of `dem/cases/L4_micro_primed_along.json`, then
   `cd dem && /tmp/venv/bin/python doser_dem.py run cases/<copy>.json --np 2`.

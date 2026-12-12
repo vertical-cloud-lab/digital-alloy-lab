@@ -3,8 +3,10 @@
 #354's three DEM-Engine cases (`strip`, `push4`, `doser4`, in
 [`../../../doser-line/orc/`](../../../doser-line/orc/README.md)) ran on 12 December 2026 in the same ORC session as
 #346's real-size hopper and spreading runs (PR 355's branch). **None of them gives a result yet.** In every case the
-particles heat up (speeds of 10–24 m/s), and DEME stops on a non-finite force. Seven variants did not cure it. The
-runner's coarse-grained results in `doser-line.md` are therefore still unchecked at real size and at CG 4.
+particles heat up (speeds of 7–24 m/s), and DEME stops on a non-finite force or on the 50 m/s limit. Ten variants
+(twelve runs) did not cure it, including #346's own contact model, which runs stably in #346's hopper and spreading runs. So the
+cause is in how the doser cases are set up, and it is not found yet. The runner's coarse-grained results in
+`doser-line.md` are still unchecked at real size and at CG 4.
 
 ## Set-up
 
@@ -42,6 +44,10 @@ All of this is in [`orc_fixes.patch`](orc_fixes.patch), against `deme_doser.py` 
    - `--sync`: advance in synchronized 0.1 ms steps;
    - `--dt-frac` and `--cd-freq`: the time step as a fraction of the smallest Rayleigh time, and the steps between
      contact detections;
+   - `--jkr`: #346's contact model (`powder/deposit/gpu/deme_common.JKR_MODEL`) at zero adhesion, with the same
+     friction, and #346's contact-detection settings. `DAL_DEPOSIT` points at #346's `powder/deposit` folder if
+     this checkout doesn't have it;
+   - `--like346`: the powder in a family of its own, one template per clump, and no box boundaries, as #346 sets up;
    - `EXTRA_ARGS` in `orc_doser.sh smoke`.
 
 ## What happened
@@ -60,6 +66,11 @@ All of this is in [`orc_fixes.patch`](orc_fixes.patch), against `deme_doser.py` 
 | 16312081 | `push4` | `--safe --sync` | 1 min | type 20 |
 | 16312337 | `push4` | `--dt-frac 0.05` (a third of the step) | 11 min | type 20 |
 | 16312338 | `push4` | `--cd-freq 1` (contact detection every step) | 10 min | type 20 |
+| 16312664 | `push4` | `--jkr`: #346's JKR, Mindlin and SDS model at zero adhesion | 2.5 min | over 50 m/s |
+| 16312665 | `strip` | `--jkr` | 3 min | over 50 m/s |
+| 16312752 | `push4` | `--jkr --like346`: also the powder in a family of its own, one template per clump, no box boundaries | 2 min | over 50 m/s |
+| 16312753 | `strip` | `--jkr --like346` | 3 min | over 50 m/s |
+| 16312754 | `push4` | `--like346` with DEME's Hertz model | 14 min | GPU launch failure, after heating to 11.5 m/s |
 
 The frames show the heating before the abort:
 
@@ -74,30 +85,41 @@ Ruled out as the cause:
 - the floor as an `AddBCPlane` (`--ext-floor` heats too);
 - the contact detection interval and margin (`--safe` fails sooner, and `--cd-freq 1` fails within 2 frames);
 - the time step (`--dt-frac 0.05` heats the same way);
-- the host stepping (`--sync` fails as fast).
+- the host stepping (`--sync` fails as fast);
+- the contact model: #346's JKR, Mindlin and SDS model at zero adhesion (`--jkr`) heats too. `push4` is at 7.2 m/s
+  after its settle. `strip` stays calm to frame 15 (0.84 m/s), then jumps to 7.8 m/s in frame 16, once the cord
+  reaches the heap;
+- three set-up details where the doser differs from #346 (`--like346`): the powder left in family 0, one template
+  per `AddClumps` call, and DEME's default box boundaries.
 
-The same DEME build, the same P100s and the same modulus (1 MPa) run #346's spreading strips stably, at real size
-with 1.3e4 to 4.5e5 spheres, and its hopper slices with 2e5 to 4e5 spheres over 0.3 s. The difference is the contact
-model: #346 uses its own JKR, Mindlin and SDS rolling model (`powder/deposit/gpu/deme_common.JKR_MODEL`), while the
-doser uses DEME's built-in Hertz–Mindlin with CoR damping and a constant rolling couple.
+The same DEME build, the same P100s, the same modulus (1 MPa) and, with `--jkr`, the same contact model run #346's
+spreading strips stably, at real size with 1.3e4 to 4.5e5 spheres, and its hopper slices with 2e5 to 4e5 spheres
+over 0.3 s. What the doser cases still do differently:
+
+- they start from an HCP lattice with gaps, which falls into a heap during the settle (#346: a random packing);
+- the floor uses the powder's own material, and is a BC plane in `push4` (#346: an external object of wall material);
+- the cord is a 48-facet mesh, not an analytical cylinder. `push4` heats during its settle, before the cord moves,
+  so this can't be the whole cause;
+- three size bins, and parcels four times the real size in `push4`;
+- `DoDynamics` in long calls (`--sync` changes that, and fails too).
 
 ## Next steps
 
-1. **Run the doser on #346's contact model.** `deme_common.make_solver` and its materials carry over, and Γ = 0 gives
-   #354's cohesionless powder. Its SDS rolling is the spring-dashpot rolling of LIGGGHTS's `epsd2`, which the
-   runner's DEM used, so it is the closer match to the runner anyway.
-2. **Two more `push4` smoke tests ruled out the time step and the contact detection** (`--smoke --E 1e6`):
+1. **Bisect the set-up.** The heating shows within 2–3 min of GPU in `push4`'s settle. Start from a case that
+   runs, #346's `spread_deme.py`, and swap in the doser's pieces one at a time (the lattice start, the floor and
+   its material, the sizes, the parcels), or the reverse, until the heating appears. Use `--jkr`, so the contact
+   model is one already known to work.
+2. **Two `push4` smoke tests ruled out the time step and the contact detection** (`--smoke --E 1e6`):
    - a time step a third as long (`--dt-frac 0.05`, job 16312337) heats the same way: 10.5 m/s and 5,982 parcels
      faster than 0.5 m/s by frame 7, some thrown 55 mm up, then type 20 after 8 frames;
    - contact detection at every step (`--cd-freq 1`, job 16312338) is at 11.2 m/s in frame 0 and stops with type 20
      after 2 frames.
 
-   So the heating doesn't come from the step or from contacts found late. It comes from the contact model or
-   the materials it is given. DEME's Hertz model copied into a custom model (`--rr capped`) heats too.
+   So the heating doesn't come from the step or from contacts found late.
 3. If the built-in model has to stay, report it to DEME's forum with a rendering of the frames before the abort, as
    DEME's error message asks.
 
-GPU time: the 13 batch jobs above took 1.5 GPU-hours on P100s. Some of the variants were first tried in an
+GPU time: the 18 batch jobs above took 1.9 GPU-hours on P100s. Some of the variants were first tried in an
 interactive P100 allocation shared with #346's tests; that allocation's 2.8 GPU-hours are counted with #346's runs.
 
 ## Resume
