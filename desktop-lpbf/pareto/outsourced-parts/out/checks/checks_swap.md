@@ -24,6 +24,23 @@ What changes in the assembled machine. Eleven of the 12 simplified pieces leave 
 | FT-1 | 551 | 0 | 137 | 0 | 25.71 mm3 of 1539.0 |
 | FT-1V | 573 | 0 | 165 | 0 | 25.71 mm3 of 1539.0 |
 
+## The cube's flat pieces (oshcut_cube.py) with the bent MK-08e, FT-1V
+
+| state | parts | clashes | designed contacts | beam hits | swapped: volume outside the model's |
+|---|---|---|---|---|---|
+| FT-1V | 573 | 0 | 166 | 0 | Carriage bracket and arm (MK-08): 1275.3 mm3 of 28107.3; Stage shield (MK-12): 85.5 mm3 of 10751.4 |
+
+The bracket and arm swept over the X-LSM100B's travel (x -45.8 to 55.8, 13 positions): 0 clashes with the flat pieces, 0 as drawn. Smallest gaps:
+
+| static part | flat pieces: gap (mm) | at x | as drawn: gap (mm) | at x |
+|---|---:|---:|---:|---:|
+| Stage shield (MK-12) | 1.65 | -45.8 | 1.35 | -45.8 |
+| Zaber X-LSM100B-E03 recoater stage | 4.01 | -45.8 | 4.01 | -45.8 |
+| FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 9.77 | 47.3 | 9.77 | 47.3 |
+| Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its ou | 11.5 | 13.5 | 11.5 | 13.5 |
+| Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss t | 13.74 | 21.9 | 13.74 | 21.9 |
+| Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the fi | 14.68 | -45.8 | 14.36 | -45.8 |
+
 Nearest parts to each trapezoid gusset that it doesn't bolt to (`g-near`, exact distances; the same in S1, S2, FT-0 and FT-1). "Cut, one side" keeps the drawn face next to the nearest part where it is and puts all 1.525 mm on the other face, with the M5 edge holes drilled 4.0 mm from the kept face instead of on the plate's mid-plane:
 
 | gusset at y | nearest part | drawn, 8.0 thick | cut, centered | cut, one side | grown toward |

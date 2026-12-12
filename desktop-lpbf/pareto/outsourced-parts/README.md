@@ -121,7 +121,11 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    the edge holes 4.0 mm from the face toward that part, instead of on the plate's mid-plane, puts all the extra
    1.5 mm on the open side and keeps every drawn gap. Both gussets are then the same part, one mounted flipped.
    MK-15d as quoted (bent sheet on the model's mold lines, below) gives 0 clashes and 0 beam hits in FT-1 and
-   FT-1V.
+   FT-1V. So do the cube's flat pieces in FT-1V (573 parts). That lane also swaps in the bent 1/4″ 304 carriage
+   bracket, MK-08e: it is FT-1's pick, and the cube shares it. Swept over the X-LSM100B's full travel (13
+   positions), the bracket and arm touch nothing. Their nearest part is the bent shield, 1.65 mm away, against
+   1.35 mm with the machined bracket and shield. That gap is with the bracket bent at R6.35 as drawn; the flat
+   study puts it at about 1.3 mm with OSH Cut's own R11.2 bend.
 
 ## Fresh quotes
 
@@ -256,8 +260,10 @@ Run them in that order. The quotes themselves were run with
   which are the ones quoted, are drawn from the mold lines and are right. OSH Cut's one warning on MK-15d is
   reduced flange support at one bend, most likely the tab's (7.1 mm straight, with the M3 hole in it); the part is
   still marked manufacturable.
-- **The 3/8″ gussets are 20 % thicker than drawn.** That adds in-plane stiffness and takes none away, but MK-09's
-  FEA was not re-run with them.
+- **The 3/8″ gussets are 20 % thicker than drawn.** That adds in-plane stiffness and takes none away. The two
+  weigh 9 g more together (29.0 g each against 24.4 g drawn) on a plate that carries the 7.1 kg head and lens, so the
+  gantry's modes can't drop by any amount that matters. MK-09's FEA was still not re-run with them: gmsh and
+  CalculiX aren't on this runner.
 - **Not quoted:** Protolabs and Fictiv need an account before they show a price (`quotes/README.md`). JLCCNC's
   instant price is reviewed by a person within 2–4 hours and had no tolerances, so it counts only as a floor. Wire
   EDM wasn't quoted separately: MK-24's EDM bore and slot are inside Xometry's CNC price. Nor was extrusion cut to
@@ -271,7 +277,8 @@ Run them in that order. The quotes themselves were run with
   more powder will sit in the gap.
 - **`ft_checks.py` was re-run for its states only** (interference, beam, gas lines, fiber), not its tail (the
   recoater sweeps, door, camera, gas tables). None of those touches the substrate's rim or the gussets over the
-  input stack, and the other simplified pieces finish as drawn.
+  input stack, and the other simplified pieces finish as drawn. The one piece that moves with the recoater, the
+  cube's bent bracket and flat arm, got a sweep of its own (`c-ft1v`, above).
 - **Xometry proposed tube cutting** for MK-10a-S and the MK-06a rods when they were uploaded. Neither can take it:
   MK-10a needs a Ø92 counterbore for the flange's spigot and ends square within 0.1, and MK-06a needs faced,
   polished ends for its rod seal. Both stay on a lathe (the quotes were set to CNC).

@@ -6,7 +6,8 @@ an eased tolerance moves no nominal surface. The one shape that changes is the �
 instead of Ø39.80 in the Ø40.00 bore. So the checks run with every MK-05 part in ft_model cut down to Ø39.60 about
 its own axis (holes kept), for the states that carry the Ø40 bed.
 
-    python desktop-lpbf/pareto/outsourced-parts/checks_swap.py <lane>     # lane: ft0 | ft1 | d40, one per process
+    python desktop-lpbf/pareto/outsourced-parts/checks_swap.py <lane>     # lane: ft0 | ft1 | d40 | g-* | h-* | c-ft1v,
+                                                                           # one per process
     python desktop-lpbf/pareto/outsourced-parts/checks_swap.py merge      # -> out/checks/checks_swap.json and .md
 
 The gusset lanes (g-s1, g-s2, g-ft0, g-ft1) check MK-09g cut from 3/8 in. plate at OSH Cut (oshcut_more.py): the two
@@ -14,6 +15,9 @@ trapezoid gussets over the input stack (y -100.6 and -15) drawn 8.0 thick become
 `g-near` measures each one's nearest parts, as drawn and cut, centered and grown to one side only
 (-> out/checks/gusset_clearance.json). The hold-down lanes (h-ft1, h-ft1v) put MK-15d in as quoted at OSH Cut: bent
 from 0.080 in. sheet at OSH Cut's inside radius on the model's mold lines, for mon_parts' square-cornered 2.0 boxes.
+The cube lane (c-ft1v) puts in oshcut_cube.py's pieces: flat_b's bent MK-08e (picked for FT-1; the cube shares it) with
+the flat MK-08f arm, and the bent MK-12b shield. It then sweeps the bracket and arm over the X-LSM100B's travel, with
+these pieces and as drawn (ft_checks.py's own recoater sweep is in its tail).
 
 Each lane is ft_checks.py's own state run (interference with OpenCascade's exact booleans, the scanned-beam cone, the
 gas and vacuum lines, the fiber route), the same calls as fast-track/cad/out/checks.json's run r3; the sweeps, door,
@@ -339,6 +343,36 @@ def merge():
                                            swapped=r.get("swap_log"), runtime_s=r.get("runtime_s"))
         md.append(f"| {key} | {s['n_parts']} | {len(s['clashes'])} | {len(s['contacts'])} | {len(s['beam_hits'])} | "
                   f"{sw.get('outside_model_mm3', '?')} mm3 of {sw.get('vol_quoted', '?')} |")
+    md += ["", "## The cube's flat pieces (oshcut_cube.py) with the bent MK-08e, FT-1V", "",
+           "| state | parts | clashes | designed contacts | beam hits | swapped: volume outside the model's |",
+           "|---|---|---|---|---|---|"]
+    out["cube_lanes"] = {}
+    for name, (st, key) in C_LANES.items():
+        p = OUTC / f"checks-{name}.json"
+        if not p.exists():
+            md.append(f"| {key} | not run | | | | |")
+            continue
+        r = json.loads(p.read_text())
+        s = r["states"][key]
+        sw = "; ".join(f"{e['name']}: {e.get('outside_model_mm3', '?')} mm3 of {e.get('vol_flat', '?')}"
+                       for e in r.get("swap_log") or [])
+        out["cube_lanes"][name] = dict(key=key, n_parts=s["n_parts"], clashes=s["clashes"],
+                                       n_contacts=len(s["contacts"]), beam_hits=s["beam_hits"],
+                                       swapped=r.get("swap_log"), sweep=r.get("cube_sweep"),
+                                       sweep_as_drawn=r.get("cube_sweep_as_drawn"), runtime_s=r.get("runtime_s"))
+        md.append(f"| {key} | {s['n_parts']} | {len(s['clashes'])} | {len(s['contacts'])} | {len(s['beam_hits'])} | "
+                  f"{sw} |")
+        cs, c0 = r.get("cube_sweep"), r.get("cube_sweep_as_drawn")
+        if cs:
+            md += ["", f"The bracket and arm swept over the X-LSM100B's travel (x {cs['travel'][0]} to {cs['travel'][1]}, "
+                       f"{cs['n']} positions): {len(cs['clashes'])} clashes with the flat pieces, "
+                       f"{len(c0['clashes']) if c0 else '?'} as drawn. Smallest gaps:", "",
+                   "| static part | flat pieces: gap (mm) | at x | as drawn: gap (mm) | at x |", "|---|---:|---:|---:|---:|"]
+            d0 = {g["part"]: g for g in (c0 or {}).get("gaps", [])}
+            for g in cs["gaps"][:6]:
+                g0 = d0.get(g["part"], {})
+                md.append(f"| {g['part'][:70]} | {g['min_gap_mm']} | {g['at_hx']} | {g0.get('min_gap_mm', '')} | "
+                          f"{g0.get('at_hx', '')} |")
     gn = OUTC / "gusset_clearance.json"
     if gn.exists():
         g = json.loads(gn.read_text())
