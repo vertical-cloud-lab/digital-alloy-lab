@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import pathlib
 
+import numpy as np
 import pandas as pd
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -98,20 +99,28 @@ def main():
              f"function {k.function_score:.2f}. It was the knee in {kshare:.0%} of 1,000 random weightings of the "
              f"function score" + (f" (the rest: {', '.join(others)})" if others else "") + ". See [`knee.md`](knee.md).")
     if len(t3):
-        b3 = t3.iloc[0]
+        # among the fastest bar designs, the knee's own rule: nearest the ideal, objectives scaled over the whole front
+        tied = t3[t3.weeks_expected <= t3.weeks_expected.min() + 0.05]
+        Z = np.c_[-front.function_score, front.weeks_expected, front.price_expected_usd]
+        lo, span = Z.min(0), np.where(np.ptp(Z, 0) > 1e-9, np.ptp(Z, 0), 1.0)
+        zt = (np.c_[-tied.function_score, tied.weeks_expected, tied.price_expected_usd] - lo) / span
+        b3 = tied.iloc[int(np.argmin(np.sqrt((zt ** 2).sum(1))))]
+        c3 = tied.sort_values("price_expected_usd").iloc[0]
+        alt = (f" The cheapest at those weeks, `{c3.id}`, is {r5(b3.price_expected_usd - c3.price_expected_usd)} less at "
+               f"function {c3.function_score:.2f}." if c3.id != b3.id else "")
         L.append(f"   **If the E8 bars outrank the 6-week threshold** (the request's order: safety, then a real part, then "
                  f"time, then price), the pick is `{b3.id}`: sub-size E8 bars at {wk(b3.weeks_expected)} weeks "
                  f"({wk(b3.weeks_low)}-{wk(b3.weeks_high)}), {r5(b3.price_expected_usd)} expected, function "
-                 f"{b3.function_score:.2f}. That is {wk(b3.weeks_expected - k.weeks_expected)} weeks and "
+                 f"{b3.function_score:.2f}, chosen among the fastest bar designs by the knee's own rule. That is "
+                 f"{wk(b3.weeks_expected - k.weeks_expected)} weeks and "
                  f"{r5(b3.price_expected_usd - k.price_expected_usd)} more than the knee, whose Ø40 plate takes "
-                 f"only bars of 36 mm or less. No bar design in the space reaches 6.0 weeks (the fastest is "
+                 f"only bars of 36 mm or less.{alt} No bar design in the space reaches 6.0 weeks (the fastest is "
                  f"{t3.weeks_expected.min():.2f}). The chain runs through the field evaluation, the Ø40 coupons and the "
                  f"T3 bed swap (its BOM's critical chain).")
     L.append(f"4. **Best function on the front: {best.function_score:.2f}**, `{best.id}`, {r5(best.price_expected_usd)} "
              f"and {wk(best.weeks_expected)} weeks." + (
-                 f" The fastest sub-size E8 bar design assembled at BYU is `{t3.iloc[0].id}`: function "
-                 f"{t3.iloc[0].function_score:.2f}, {wk(t3.iloc[0].weeks_expected)} weeks, "
-                 f"{r5(t3.iloc[0].price_expected_usd)}. " + gas_text(t3.iloc[0]) if len(t3) else ""))
+                 f" The bar pick above, `{b3.id}`, scores {b3.function_score:.2f} at "
+                 f"{wk(b3.weeks_expected)} weeks and {r5(b3.price_expected_usd)}. " + gas_text(b3) if len(t3) else ""))
     L.append("5. **What the safety gate does to time and price.** Before any powder, an approved agency must "
              "field-evaluate the assembled machine (IFC 2024 §319.3.2). The permit, the dust hazard analysis, the "
              "exhaust hookup and BYU's laser-safety review run alongside. Assembled designs that fail the strict gate, "
