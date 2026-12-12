@@ -286,7 +286,7 @@ def render(sk, rt, ctx):
     d = json.loads((HERE / "out" / "cooling-route.json").read_text())
     a = caption(a, f"Building chilled water to the fast track: {d['primary_one_way_m']:.1f} m each way from the atomizer's "
                f"valves (layout assumed)",
-            "Grey: the atomizer and its heat-exchanger cabinet (envelopes, estimates). Black: insulated 3/4 in. PEX. "
+            "Gray: the atomizer and its heat-exchanger cabinet (envelopes, estimates). Black: insulated 3/4 in. PEX. "
             "Blue: the loop's hoses. Green: the skid's drip tray under the bench")
     Image.fromarray(a).save(img / "cad-cooling.png")
     # 2: the skid close-up
