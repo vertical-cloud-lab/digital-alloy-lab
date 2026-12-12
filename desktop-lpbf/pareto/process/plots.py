@@ -121,9 +121,9 @@ def window_map(res):
 
 def build_times(th):
     rows = [p for p in th["plates"] if p["alloy"] == "AlSi10Mg"]
-    order = ["d25", "d40", "bar1", "t3"]
-    lab = {"d25": "Ø25: two 8 mm cubes", "d40": "Ø40: five density cubes", "bar1": "one sub-size E8 bar",
-           "t3": "three sub-size E8 bars"}
+    order = ["d25", "d40", "bar1", "bar1n", "t3"]
+    lab = {"d25": "Ø25: two 8 mm cubes", "d40": "Ø40: five density cubes", "bar1": "one E8 bar, 112 × 51 plate",
+           "bar1n": "one E8 bar, own 112 × 22 plate*", "t3": "three sub-size E8 bars"}
     rows = sorted(rows, key=lambda p: order.index(p["plate"]))
     f, ax = st.fig()
     y = np.arange(len(rows))[::-1]
@@ -144,7 +144,7 @@ def build_times(th):
     ax.legend(loc="upper right")
     ax.set_title("The plate's dwell, not the laser, sets the build time")
     save(f, "build-time-by-plate-300w.png", "thermal_300w.py: plate limits from the FE (Ø25 and one bar this run; Ø40 "
-                                            "and three bars the configurations run)")
+                                            "and three bars the configurations run); *the bed run's scaled estimate")
 
 
 def main():
