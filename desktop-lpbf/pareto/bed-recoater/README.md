@@ -182,7 +182,7 @@ Prices in this README are rounded; the CSVs keep them exact.
 
 | Group | Options (option_id prefix) | Source of price and lead |
 |---|---|---|
-| Bed | Ø25 sleeve in the Ø40 well, Ø40 (FT-1), 112 x 22 one-bar, 112 x 36 two-bar, 112 x 51 three-bar (FT-1T3), each on the cheapest, fastest and bought-clamp routes (`BR-P-`); substrates laser-cut by OSH Cut or cut from a ground blank | the repo's Xometry, SendCutSend and OSH Cut quotes; the one- and two-bar beds scaled from the T3's (estimate) |
+| Bed | Ø25 sleeve in the Ø40 well, Ø40 (FT-1), 112 x 22 one-bar, 112 x 36 two-bar, 112 x 51 three-bar (FT-1T3), each on the cheapest, by-Dec-28, fastest and bought-clamp routes (`BR-P-`, `-MID`, `-FAST`, `-CLAMP`); substrates laser-cut by OSH Cut or cut from a ground blank | the repo's Xometry, SendCutSend and OSH Cut quotes, and issue 391's quotes of the simplified pieces; the one- and two-bar beds scaled from the T3's (estimate) |
 | Piston | Zaber X-VSR20A-E01, X-VSR20A, X-VSR40A; Thorlabs KMTS50E/M; Thorlabs MLJ250/M lab jack; MISUMI LX; igus drylin SHT; fixed plate with a lifted recoater (`BR-Z-`) | read live today ([`reads.csv`](reads.csv)); LX, igus and the fixed plate are estimates |
 | Recoater stage | Zaber X-LSM150B, X-LSM100B; MISUMI LX (`BR-RS-`) | read live; LX an estimate |
 | Spreader | silicone cord, HSS blade, silicone strip, brush, counter-rotating roller (`BR-SP-`) | Pololu gearmotor read live; the rest estimates |
@@ -237,7 +237,7 @@ Combinations that fail, and why, are counted at the end of [`out/front.md`](out/
   traverse speed), a 2 mm silicone strip, the force on the tool, and a CV over 0.1 x 0.1 mm cells.
 - **Hopper DEM** ([`sim/dem/hopper_fix.py`](sim/dem/hopper_fix.py)): PR 355's `hopper_dem.py` (coarse-grained,
   l = 6, vibration from MuJoCo) on the Ø40 hopper with its outlet as drawn and re-cut, the stage parked.
-- **FEA** (CalculiX 2.21, gmsh 4.14):
+- **FEA** (CalculiX 2.21, gmsh 4.15's Python API for the meshes):
   - The blade carrier: quadratic tetrahedra, 48,000 elements on the Ø40 and 142,000 on the T3, with 1 N spread
     along the blade line, up and along the stroke in turn. The cross terms of the two load cases agree (the lift
     under 1 N of drag equals the drag-wise move under 1 N of lift, as reciprocity requires), a check on the solve.
@@ -255,6 +255,23 @@ Combinations that fail, and why, are counted at the end of [`out/front.md`](out/
     is taken as 40 °C).
   - Layer time is the longer of the no-dwell layer and A x E_layer / P10.
 
+## Rerunning
+
+Python 3 with numpy, matplotlib and gmsh; LAMMPS with the GRANULAR and PYTHON packages (the DEM, from PR 355's
+`analysis/powder/deposit/`); CalculiX's `ccx`.
+
+```
+python bed_recoater.py            # options.csv, out/front.md, out/front.csv, out/picks.md, out/made_pieces.md, out/combos.csv.gz
+python plot_front.py              # out/front.png
+python sim/dem/spread_more.py run --case cord_g40            # one spreading case; overrides as __key=value (gap, E, W)
+python sim/dem/spread_more.py table                         # sim/dem/out/spread_table.md
+python sim/dem/hopper_fix.py run --case "d40_12V__slit=0.0015__z_lip=0.001__l=6__t_end=0.4__t_off=0.1__t_stage=0.12__z_top=0.007"
+python sim/fea/blade_fe.py all && python sim/fea/oring_fe.py && python sim/fea/cord_fe.py && python sim/fea/piston_fe.py
+python sim/thermal/thermal_scaling.py
+```
+
+Each spreading case took about an hour on one core, and each hopper case 40-70 minutes.
+
 ## Limits
 
 - The spreading metrics are single strokes on a 0.4 mm strip: they rank the tools and do not predict the steady
@@ -270,6 +287,9 @@ Combinations that fail, and why, are counted at the end of [`out/front.md`](out/
 - The cord's hardness (60A) is assumed.
 - Thermal for the Ø25, one-bar and two-bar plates is scaled, not run; the Ø40 and T3 numbers are the repo's FE.
 - BYU hours are estimates.
+- The simplified pieces are issue 391's drawings and quotes, read this morning, not this study's. The T3's and the
+  Ø25's rods take MK-06a-S2's quote because the shop delivers the same plain tube; neither was quoted on its own.
+  Expedite cards change by the hour, so re-read them before ordering.
 - The one- and two-bar beds' prices are the T3's scaled by 0.85 and 0.92.
 - The MISUMI LX, the bought clamp, the fixed plate, the cord, strip, brush and shutter prices, and shipping are
   estimates.
