@@ -561,13 +561,15 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
         less = made(pcs, rt, _scale(pid), drop=tuple(drop))
         cost = add(cost, tuple(-(full[0][i] - less[0][i]) for i in range(3)))
         plead = less[1]
+        drop_h = full[2] - less[2]                               # and the BYU hours those pieces took
     else:
         plead = plate["lead"]
+        drop_h = 0.0
     if fixed:                                                    # the scan head rides a second lift
         cost = add(cost, C["BR-Z-VSR40"]["cost"])
     leads = [plead] + [x["lead"] for x in parts[1:]]
     lead = tuple(max(l[i] for l in leads) for i in range(3))
-    hours = round(sum(x["hours"] for x in parts) + (16.0 if fixed else 0.0), 2)
+    hours = round(sum(x["hours"] for x in parts) - drop_h + (16.0 if fixed else 0.0), 2)
     ready = round(lead[1] + hours / 6.0 * 1.4, 1)
 
     # function: 'fails' are gate failures, 'notes' are information

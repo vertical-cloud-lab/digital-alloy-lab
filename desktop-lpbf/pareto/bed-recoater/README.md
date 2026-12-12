@@ -4,7 +4,7 @@ The bed, the piston drive, the recoater and the powder delivery of a desktop LPB
 part either bought or made by an outside shop. Each option has its price, lead time, BYU hours and function metrics.
 The function metrics come from new spreading and hopper DEM, CalculiX FEA and FE-calibrated thermal scaling.
 
-**Status (2026-12-12, 11:35 UTC): complete.** The options, live reads, spreading and hopper DEM (with the strip-width
+**Status (2026-12-12, 11:55 UTC): complete.** The options, live reads, spreading and hopper DEM (with the strip-width
 and stiffness checks), CalculiX FEA and thermal scaling are done; what is left undone is under Limits.
 
 All rows are in [`options.csv`](options.csv) (`area = bed_recoater`, the shared format), with one row per component
@@ -27,12 +27,12 @@ Prices in this README are rounded; the CSVs keep them exact.
 
    | | fastest | fast, cheaper piston | cheapest |
    |---|---|---|---|
-   | Made pieces (well block, heater plate, substrates, rod, gland, rod-end block, cup) | Xometry expedite on issue 391's simplified pieces, OSH Cut for the flat ones: about $3,600, all in hand Dec 18 | the same | lowest-price routes: about $1,500, in hand Jan 5 |
+   | Made pieces (well block, heater plate, substrates, rod, gland, rod-end block, cup) | Xometry expedite on issue 391's simplified pieces, OSH Cut for the flat ones: about $3,600, all in hand Dec 18 | the same, less the heater plate MK-25 (stock bar replaces it): about $2,800 | lowest-price routes, less MK-25: about $1,200, in hand Jan 5 |
    | Piston | Zaber X-VSR20A, $2,692, 1-5 days: 100 N rated, load margin 3.0 | Thorlabs KMTS50E/M, $1,986, in stock: 44 N rated, margin 1.33 | the same Thorlabs |
    | Recoater stage | Zaber X-LSM150B, $3,004, 1-5 days | the same | the same |
    | Spreader and powder | the T3 hopper as drawn with its 3 mm silicone cord: 0.60 g a stroke, 2.6 layers' worth at 30 µm | the same | the same |
    | Plate heat | well block held 20 K below the plate, a set-point change: no new parts | block left unheated, plate heated by stock bar and bought cartridges; bore drawn 0.12 mm longer | the same |
-   | Bed, piston and recoater | **about $11,000, ready in about 12 days** | **about $9,000, in about 13 days** | **about $7,500, in about 30 days** |
+   | Bed, piston and recoater | **about $11,000, ready in about 12 days** | **about $9,000, in about 12.5 days** | **about $7,500, in about 30 days** |
    | First three E8 bars at 300 W (45 % absorbed) | 4.7 h | 4.1 h | 4.1 h |
 
    Rows `BR-C-T3-FAST-VSR20-LSM150-CORD-HOPT3-minus20K`, `BR-C-T3-FAST-MTS50-LSM150-CORD-HOPT3-cold` and
@@ -260,6 +260,8 @@ Combinations that fail, and why, are counted at the end of [`out/front.md`](out/
     cheapest route that arrives by then. `-MID`: the same for a Dec 28 deadline. `-FAST`: the same for the earliest
     date every piece can make. `-CLAMP`: `-FAST` with a bought flange-mount shaft clamp in place of MK-15c (an
     estimate).
+  - A combination that leaves pieces out (the heater plate under an unheated block, the rod pieces under a fixed
+    plate) is credited their price and their BYU hours on its own route.
   - No site was logged in to, no cart was used, and nothing was ordered or requested.
   - Zoro's ground-blank pages came back empty, so their prices are search snippets (estimates).
 - **Spreading DEM** ([`sim/dem/spread_more.py`](sim/dem/spread_more.py)): PR 355's `dem.py` and `spread_dem.py`
