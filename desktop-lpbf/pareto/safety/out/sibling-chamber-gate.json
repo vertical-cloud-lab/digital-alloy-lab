@@ -1,5 +1,5 @@
 {
- "gate_version": "1.7",
+ "gate_version": "1.8",
  "source": {
   "run": "chamber (issue #387)",
   "branch": "claude/pareto-chamber-20261212",

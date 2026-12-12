@@ -211,7 +211,8 @@ opt(id="SAF-BEAMCATCH", group="beam_catch", role="fix",
                                                       "scan_cone_thickness_mm": 6.35}},
     safety_notes="LAS-13: nhz.py §B puts the stalled-beam reach 96-105 mm in front of the lens axis at deck level, past the "
                  "deck's edge (y -77.5) onto the feed tube (0.9 mm wall) and the 1.9 mm floor, which melt at cold absorptance. "
-                 "Gate 1.7's screening (guard_screen) has 1/4 in. 6061 holding to ~2.3 kW, so it also covers a 400 or 500 W laser",
+                 "Gate 1.8's screening (guard_screen), which takes aluminum as its weakest common alloy, has 1/4 in. "
+                 "holding to ~1.3 kW (6061 itself ~2.2 kW), so it also covers a 400 or 500 W laser",
     metrics={"thickness_mm": 6.35},
     notes="the 67L075 at $8.11 (parts.csv S6, as SAF-BIMETAL); shipping and lead estimated (no stock text); minor "
           "machining: cut, 2 holes")

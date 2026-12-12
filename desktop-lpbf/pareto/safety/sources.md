@@ -73,7 +73,7 @@ references and the whole trajectory. The parts the gate uses:
 
 [`desktop-lpbf/edison/pareto-safety-guards/`](../../edison/pareto-safety-guards) holds the query, the answer, the
 references and the whole trajectory (contact e-mails and phone numbers quoted from the papers are redacted). It
-checks gate 1.7's beam-catch screening (`guard_screen`, LAS-13):
+checks gate 1.7's beam-catch screening (`guard_screen`, LAS-13; 1.8 changed the plate properties, below):
 
 - **Wolfrum et al. (2025)**, *Standardization of high-energy laser impact tests with respect to temperature,
   reflection and perforation time*, Meas. Sci. Technol., [doi:10.1088/1361-6501/adb171](https://doi.org/10.1088/1361-6501/adb171).
@@ -94,8 +94,21 @@ checks gate 1.7's beam-catch screening (`guard_screen`, LAS-13):
   - 304/316 stainless: 37 % cold-rolled, 56 % hot-rolled;
   - iron, solid or molten: 35–38 %.
 
-  The screening's hot values (0.40 aluminum, 0.60 steels) are upper values. Even at 0.37, 3 mm 304 holds only to
-  about 230 W by the screening, so it still fails at 300 W.
+  1.7's hot values (0.40 aluminum, 0.60 steels) were upper values for clean metal but not for mild steel with mill
+  scale, so gate 1.8 takes 0.86 for mild steel (3 mm then holds to about 330 W rather than 470 W) and keeps 0.60 for
+  304. Even at 0.37, 3 mm 304 holds only to about 230 W by the screening, so it still fails at 300 W.
+- **Aluminum alloy properties** (gate 1.8's envelope, after the second review noted that 1.7's "aluminum" was 6061,
+  and 5083 or 7075 plate holds less). Typical values, read through search results on 2026-12-12, not the full
+  sheets: 6061-T6 solidus 582 °C and 167 W/m·K (ASM sheet via MatWeb, Aluminum Association typical values; copy at
+  [Quickparts](https://quickparts.com/wp-content/uploads/2024/05/Aluminum-6061.pdf)); 7075-T6 solidus 477 °C and
+  130 W/m·K (same source,
+  [copy](https://quickparts.com/wp-content/uploads/2024/05/Aluminum-7075.pdf)); 5083 117 W/m·K at 25 °C
+  ([Atlas Steels data sheet](https://atlassteels.com.au/wp-content/uploads/2021/08/Aluminium-Alloy-5083-Data-Sheet-24-06-21.pdf)),
+  with a solidus of 570–591 °C depending on the source. The envelope pairs the lowest conductivity (5083) with the
+  lowest solidus (7075): 1/4 in. holds to ~1.3 kW by the screening, where 6061 holds to ~2.2 kW. The sheets say the
+  Association's typical values are not for design; a screening is what they're used for here.
+- **Copper's hot absorptance** of 0.80 (gate 1.8) assumes a black oxide surface. No measurement at 1070 nm was read;
+  1.7 assumed 0.40, aluminum's value.
 - **IEC 60825-4** asks for a test, not a calculation: T1 = 30,000 s, T2 = 100 s, T3 = 10 s, and a protection time of
   0.7 (μ − 3σ) from at least six samples. That is why the LSO request asks whether a burn test is wanted.
 

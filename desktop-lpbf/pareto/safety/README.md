@@ -6,8 +6,8 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (08:20 UTC):** `gate.py` 1.7, which fails closed and screens beam-catch plates at the laser's power, with
-its stable API, the rule list and tests; `options.csv`
+**Status (09:05 UTC):** `gate.py` 1.8, which fails closed after two independent reviews and screens beam-catch plates
+at the laser's power, with its stable API, the rule list and tests; `options.csv`
 v2 with 77 safety options, 63 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
 gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 15 architectures
 through the gate; what assembling changes, the approval path in weeks, and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
@@ -124,6 +124,43 @@ instead of crashing. All of the review's probes are tests now (`test_fail_closed
   specular; 28 m from a bare fiber; 13 km collimated. No rule used the NHZ, and the ODs and irradiances were
   right.
 
+**1.8 closes 15 more gaps that a second independent review found in 1.7, and changes one result in another run.**
+The review's probes are tests now (`test_fail_closed_18`), and its independent recomputation of the NHZ, ODs,
+irradiance, O₂ and plate numbers matched the gate's. What a caller may notice:
+- **A maker's Class 1 certification counts only on a `commercial_class1` enclosure** rated for the laser's power.
+  1.7 accepted `class1_claim: "maker_certified"` on any enclosure, so a box we build could claim it and skip LAS-13's
+  plate screening (0.5 mm 304 passed at 2 kW).
+- **Windows:** one that doesn't say what it `sees` is taken to see the direct beam (1.7 skipped it); one that no eye
+  can reach still needs its burn-through rating if the beam can reach it; `rated_for: "diffuse"` in the beam fails.
+- **No more silent defaults.** A missing `laser.wavelength_nm`, `m2`, `beam_diameter_mm` or `focal_length_mm` fails
+  LAS-00 instead of taking FT-1's value (the LSI panel check passes at f = 254 mm and fails at 420 mm).
+  `laser.interlock_channels` must be 1 or more (LAS-11), `laser.min_stable_power_w` is needed with a hardware
+  alignment cap (LAS-14), and `gas.supply.space` is needed (GAS-02).
+- **Circuits:** each gives `receptacle_a` or says `"hardwired": true` (ELE-01), and each says what sheet E1.0 assigns
+  it to (`assigned_to`, `null` if nothing; ELE-02).
+- **Contradictions fail:** `inert_gas: "none"` with cylinders connected (GAS-00); argon flowing with no cylinder
+  connected (GAS-02); a powder named for aluminum or titanium marked `reactive_metal: false` (taken as reactive, so
+  GAS-06 applies); `acceptance: "listed"` for a machine that isn't listed to UL 2011 (ELE-08); and a design with no
+  interlocked panel at all, since the chamber is opened every build (LAS-05).
+- **Type changes** must also restate the rated-panel distance and rating (`enclosure.type`) and the supply's
+  regulator, restraint and location (`gas.supply.kind`). `class1_claim` and `achieved_pl` are left off on purpose:
+  the first is checked against the enclosure type, and LAS-06 and LAS-07 bound the second.
+- **Plates are envelopes.** `"aluminum"` takes 5083's conductivity and 7075's solidus, so 1/4 in. holds to ~1.3 kW
+  (1.7's 6061 gave ~2.3 kW; FT-1's 6061-T6511 bar itself holds to ~2.2 kW). Mild steel takes the 0.86 absorptance
+  of mill scale (3 mm holds to ~330 W, was ~470 W), and copper 0.80 for black oxide. 300–500 W still pass on the
+  baseline's plate.
+- **No crashes.** A 400-digit integer, malformed `_inherited` or `_replaced`, numpy scalars and tuples are read or
+  failed, not raised. `first_print_weeks` raises `ValueError` for `build_weeks` that aren't one finite number or
+  three, `guard_screen`, `beam_irradiance_w_cm2` and `od_diffuse` raise `ValueError` on NaN or negative input, and
+  `bought_machine(power_w=None)` builds a design that fails instead of raising `TypeError`.
+- POW-07's 5 lb is 2.268 kg (was 2.27), POW-13 is marked advisory (it never fails), and LAS-07's text now says what
+  the gate checks.
+- **Effect on the other runs, re-run in `/tmp` with 1.8:** the optimizer's 132 gate cases at `00bcc3ec`, the
+  controls run's 82 options and this folder's 77 options and 15 chambers give the same results as under 1.7. The
+  commercial run's three Mastrex machines (MX100, MX100 PRO, MX120) go from "passes once documented" to "fails",
+  only on ELE-01, because their new 35 A circuit sets `receptacle_a: None` without saying it is hardwired. Adding
+  `"hardwired": True` to that circuit in `commercial.py`'s `gate_circuits()` gives results identical to 1.7's.
+
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
   design still needs (with week estimates), `approval_weeks` (`parallel`: the longest approval track, which runs
   alongside ordering and assembly and must end before first light; `after_assembly`: the steps that can only start
@@ -156,8 +193,12 @@ instead of crashing. All of the review's probes are tests now (`test_fail_closed
     independent review asked for.
   - 1.7: LAS-13 screens the beam-catch plate at the design's power (`guard_screen`, PR 266's steady-state model with
     the hot absorptance) instead of 1.6's flat 300 W limit, which no calculation supported. `thick_metal` needs
-    `scan_cone_material` and `scan_cone_thickness_mm`; the baseline states FT-1's 1/4 in. 6061 plate, which holds to
-    ~2.3 kW. 3 mm 304 stainless, which 1.0–1.6 counted as thick, holds only to ~140 W.
+    `scan_cone_material` and `scan_cone_thickness_mm`; the baseline states FT-1's 1/4 in. 6061 plate, which held to
+    ~2.3 kW in 1.7 (~1.3 kW in 1.8, see below). 3 mm 304 stainless, which 1.0–1.6 counted as thick, holds only to
+    ~140 W.
+  - 1.8: the second review's 15 findings (above): the maker's certification only on a bought enclosure, windows,
+    optics and other inputs that defaulted to the favorable case, contradictions, more type-dependent fields,
+    envelope plate properties, and inputs that crashed.
   
   [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
@@ -179,23 +220,23 @@ the "How it was read" column says.
 | LAS-00 | laser | The design states this area's inputs in the gate's schema: booleans are true or false, every choice is one of the listed values, numbers are finite and in range, no key is unknown (a misspelling is not ignored), and nothing is inherited across a change of type. Anything else fails, and so does an input the gate can't evaluate. The laser numbers hold for 1050-1150 nm only. | gate.py design schema (1.6: fail closed, after an independent review found inputs that passed by default) | repo |
 | LAS-01 | laser | The beam is inside an opaque enclosure in operation (program rule: Class 1 in operation, Class 4 only for service). A clear polymer box or polymer glovebox is not a laser enclosure. | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.3 engineering controls (enclosed beam path); ANSI Z136.9-2013 (manufacturing environments; paywalled, not read); IEC 60825-4 guards (paywalled); Edison review of Heriot-Watt's polymer box (fast-track README §3.7) | secondary |
 | LAS-02 | laser | The design claims Class 1 in operation, either certified by the enclosure's maker for this laser power or by our own construction (then measured at every seam and window before first powder). | [21 CFR 1040.10(f)(1) protective housing; IEC 60825-1:2014 Class 1 (AEL 1.95 mW at 1070 nm, t > 100 s)](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR); IEC paywalled |
-| LAS-03 | laser | Every window an eye can reach has OD at 1070 nm >= what it can see: the full beam's Class 1 OD if it can see the direct or specular beam (and a rating for the direct beam), else the diffuse OD at its distance. | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.6 / Appendix optical density; IEC 60825-4 (window rating); OD = log10(H0/MPE) | secondary |
+| LAS-03 | laser | Every window an eye can reach has OD at 1070 nm >= what it can see: the full beam's Class 1 OD if it can see the direct or specular beam (and a rating for the direct beam), else the diffuse OD at its distance. A window no eye can reach still needs the direct-beam rating if the beam can reach it, since a window that burns through opens the enclosure; one rated only for diffuse light can't see the direct beam. A window that doesn't say what it sees is taken to see the direct beam (1.8). | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.6 / Appendix optical density; IEC 60825-4 (window rating); OD = log10(H0/MPE) | secondary |
 | LAS-04 | laser | The beam path is enclosed from the fiber to the plate, and the fiber ends in an affixed collimator or an interlocked connector (a bare fiber end is a ~28 m hazard). | [21 CFR 1040.10(f)(1); ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) enclosed beam path; IPG YLR data sheet (affixed 5 mm collimator up to 400 W)](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR) |
-| LAS-05 | laser | Every enclosure panel that opens without tools is interlocked so that opening it stops emission. | [21 CFR 1040.10(f)(2) safety interlocks](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
+| LAS-05 | laser | Every enclosure panel that opens without tools is interlocked so that opening it stops emission, and so is at least one panel: the chamber is opened every build to load powder and take out the part, and (f)(2) covers a panel removed during operation or maintenance whether or not it needs tools (1.8). | [21 CFR 1040.10(f)(2) safety interlocks](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
 | LAS-06 | laser | Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. Plain reed switches, microswitches and software do not count. | [ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md §2](https://www.fa.omron.co.jp/data_pdf/cat/d4ns_d4ns-sk_ds_e_9_9_csm1235.pdf) | secondary |
-| LAS-07 | laser | A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission. | ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops) | secondary |
+| LAS-07 | laser | Each interlock device has two channels (Category 3), a safety relay or safety controller (PL >= d) takes them, and its outputs open the laser's hardware interlock loops (with a single-loop laser the second output must remove power or close a shutter, which the gate notes but can't see); the guard function reaches PLr d (ISO 13849-1), by the designer's estimate. Software may only request emission. | ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops) | secondary |
 | LAS-08 | laser | Emission resumes only after a manual reset following an interlock trip or a power loss. | [21 CFR 1040.10(f)(10) manual reset; Omron G9SE-201 manual-reset input](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
 | LAS-09 | laser | A removable key is needed to enable the laser. | [21 CFR 1040.10(f)(4) key control; ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) Class 4 controls](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
 | LAS-10 | laser | A visible emission indicator lights before and during emission. | [21 CFR 1040.10(f)(5) emission indicator; ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) warning systems](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
-| LAS-11 | laser | The laser has a remote interlock connector, and the chain is wired into it. | [21 CFR 1040.10(f)(3) remote interlock connector](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
+| LAS-11 | laser | The laser has a remote interlock connector (at least one interlock loop), and the chain is wired into it. | [21 CFR 1040.10(f)(3) remote interlock connector](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
 | LAS-12 | laser | An emergency stop removes laser enable, motion and heat. | NFPA 79 §10.7 / ISO 13850 (paywalled, not read); PR 266 safety.md §4.4 | not read (paywalled) |
-| LAS-13 | laser | A stalled or misdirected beam can't burn out: every surface reachable through the process window is a metal plate that holds at the laser's power, a rated laser panel far enough from the focus, or watched by a stray-beam sensor in the safety chain. For a plate the gate runs PR 266's steady-state screening at the design's power with the hot absorptance: the plate, heat sunk 0.25 m away, stays below its melting point, and the melt pool under the spot stays within half its thickness (guard_screen; 6.35 mm 6061 holds to ~2.3 kW, 3 mm 304 stainless only to ~140 W). | IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; MIT stray-beam thermistors (Griggs et al. 2022, via Edison) | secondary |
+| LAS-13 | laser | A stalled or misdirected beam can't burn out: every surface reachable through the process window is a metal plate that holds at the laser's power, a rated laser panel far enough from the focus, or watched by a stray-beam sensor in the safety chain. For a plate the gate runs PR 266's steady-state screening at the design's power with the hot absorptance: the plate, heat sunk 0.25 m away, stays below its melting point, and the melt pool under the spot stays within half its thickness (guard_screen; 1/4 in. aluminum, taken as the weakest common alloy, holds to ~1.3 kW, 3 mm 304 stainless only to ~140 W). A maker's Class 1 certification at the laser's power covers a bought machine's own enclosure (type commercial_class1) without the screening. | IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; MIT stray-beam thermistors (Griggs et al. 2022, via Edison) | secondary |
 | LAS-14 | laser | Service with the guard open is Class 4: eyewear OD at 1070 nm >= the full beam's OD (the alignment power's OD only if a hardware cap holds the laser there), a temporary controlled area and a written SOP (alignment with the guide laser or the lowest stable power). | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.4 (controlled area), §4.6 (PPE), alignment procedures; ANSI Z136.9-2013 (manufacturing environments; paywalled, not read) | secondary |
 | LAS-15 | laser | The laser is registered with BYU's laser safety program before first light. | [BYU Risk Management and Safety, Laser Safety program (page needs a BYU login; not read)](https://risk.byu.edu/ehs/shp/laser-safety) | not read (login) |
 | LAS-16 | laser | Warning signs and labels are on the machine and at the room or area entry. | [21 CFR 1040.10(g) labels; ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.7 signs](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR) |
 | GAS-00 | gas | The design states this area's inputs in the gate's schema: booleans are true or false, every choice is one of the listed values, numbers are finite and in range, no key is unknown (a misspelling is not ignored), and nothing is inherited across a change of type. Anything else fails, and so does an input the gate can't evaluate. | gate.py design schema (1.6: fail closed, after an independent review found inputs that passed by default) | repo |
 | GAS-01 | gas | Where a release can make the space O2-deficient, a fixed O2 monitor alarms at 19.5 % or higher, audibly and visibly inside and at the entry, and its relay closes the argon supply. | [IFC 2024 §319.3.9 -> §5307.2: ventilation per §5004.3 (not read), or a gas detection system or approved O2-depletion alarm, audible and visible in the room (§5307.2.1); OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-53-compressed-gases/section-5307-compressed-gases-not-otherwise-regulated) | read (§319.3.9; §5307 via the 2025 California Fire Code) |
-| GAS-02 | gas | A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation. | OSHA 29 CFR 1910.134(b); IFC 2024 §5307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md §5 (LBNL effects table) | secondary |
+| GAS-02 | gas | A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation. The design says where the supply is and how many cylinders are connected, and the gas it flows comes from them (1.8). | OSHA 29 CFR 1910.134(b); IFC 2024 §5307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md §5 (LBNL effects table) | secondary |
 | GAS-03 | gas | Process exhaust goes to the building exhaust or outdoors, unless the room's confirmed fresh air keeps it >= 19.5 % through a whole build. | [IFC 2024 §319.3.9 (ventilation); FT-1 day-0 plan (exhaust to the building exhaust)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.9) |
 | GAS-04 | gas | Cylinders are secured against falling, with a regulator rated for the cylinder and the gas (CGA 580 for argon); use the smallest cylinder that does the job. | IFC 2024 §5303.5.3 (not read); BYU chemical hygiene plan (smallest cylinder, strap or chain; read by PR 266) | secondary |
 | GAS-05 | gas | The chamber can't be pressurized past its rating: a rated relief, a vent that can't be closed, or a pressure switch in the supply chain. | Design rule (FT-1 README: blocked exhaust takes the box from +10 to +22 mbar in 0.23 s; structural FEA, door opens at +22 mbar) | repo |
@@ -208,22 +249,22 @@ the "How it was read" column says.
 | POW-04 | powder | Every conductive part in the powder path is bonded and grounded. | NFPA 77 and NFPA 660 Ch. 22 (paywalled; values as usually quoted, PR 266 safety.md §7.3) | not read (paywalled) |
 | POW-05 | powder | Cleanup uses a vacuum listed for combustible metal dust (Class II Div 1 Group E) or a wet separator; never a shop vacuum. | [IFC 2024 §319.3.7 (vacuuming equipment designed and approved); NFPA 660 Ch. 22 (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.7) |
 | POW-06 | powder | A Class D extinguisher is within 75 ft of travel; no water on a metal fire. | NFPA 10 Class D travel distance (paywalled; BYU Fire Marshal: 'an extinguisher within 75 feet', read by PR 266) | secondary |
-| POW-07 | powder | Inventory: at 5 lb (2.27 kg) or more, notify the local emergency response agency and keep a written emergency plan; stay within the IFC Chapter 50 maximum allowable quantities. Above 5 lb the gate needs the Fire Marshal's MAQ for this powder (powder.maq_kg): Chapter 50's limit depends on how the powder is classified. | [NFPA 660 22.10.1.1 (as quoted in FT-1 day0/README.md); IFC 2024 §319.3.8; IFC Chapter 50 tables (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | secondary |
+| POW-07 | powder | Inventory: at 5 lb (2.268 kg) or more, notify the local emergency response agency and keep a written emergency plan; stay within the IFC Chapter 50 maximum allowable quantities. Above 5 lb the gate needs the Fire Marshal's MAQ for this powder (powder.maq_kg): Chapter 50's limit depends on how the powder is classified. | [NFPA 660 22.10.1.1 (as quoted in FT-1 day0/README.md); IFC 2024 §319.3.8; IFC Chapter 50 tables (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | secondary |
 | POW-08 | powder | The filter and condensate are changed under argon and bagged out, or passivated by a written controlled procedure. | EOS condensate notice and Sintavia practice (via PR 266 safety.md §7.2); NFPA 660 (not read) | secondary |
 | POW-09 | powder | Anyone opening the chamber or handling powder outside the glovebox is in BYU's respiratory protection program. | [OSHA 29 CFR 1910.134](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134) | read |
 | POW-10 | powder | Powder is stored in closed, labeled, grounded containers, away from water. | NFPA 660 Ch. 22 (not read); PR 266 safety.md §7.3 | secondary |
 | POW-11 | powder | The printer is listed to UL 2011, or approved after a field evaluation by an approved agency. | [IFC 2024 §319.3.2 (an LPBF on argon is 'industrial': §319.2.1 item 4 excludes inert gas)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read |
 | POW-12 | powder | An operational permit from the fire code official before industrial AM begins. | [IFC 2024 §319.3.1](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read |
-| POW-13 | powder | Industrial AM only in an occupancy associated with manufacturing and within Chapter 50 quantities: the Fire Marshal's reading for a university lab (Group B) is needed for any LPBF, bought or assembled. | [IFC 2024 §319.3.12](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read |
+| POW-13 | powder | Industrial AM only in an occupancy associated with manufacturing and within Chapter 50 quantities: the Fire Marshal's reading for a university lab (Group B) is needed for any LPBF, bought or assembled. Advisory: the gate can't evaluate it, so it never fails; it is noted on every design and asked in the permit (POW-12). | [IFC 2024 §319.3.12](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read |
 | ELE-00 | electrical | The design states this area's inputs in the gate's schema: booleans are true or false, every choice is one of the listed values, numbers are finite and in range, no key is unknown (a misspelling is not ignored), and nothing is inherited across a change of type. Anything else fails, and so does an input the gate can't evaluate. | gate.py design schema (1.6: fail closed, after an independent review found inputs that passed by default) | repo |
-| ELE-01 | electrical | Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). | NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted) | secondary |
-| ELE-02 | electrical | Every circuit the design uses is free: not assigned to another instrument on R4939's sheet E1.0 unless Facilities confirms it, or new. | CB 154 sheet E1.0 (fast-track day0/cb154-facility.md) | repo |
+| ELE-01 | electrical | Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8). | NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted) | secondary |
+| ELE-02 | electrical | Every circuit the design uses is free: not assigned to another instrument on R4939's sheet E1.0 unless Facilities confirms it, or new. Each circuit says what E1.0 assigns it to (null if nothing; 1.8). | CB 154 sheet E1.0 (fast-track day0/cb154-facility.md) | repo |
 | ELE-03 | electrical | The control panel is UL 508A listed, or built to UL 508A practice (listed parts, branch protection, SCCR marked) and accepted by field evaluation or OSHA's custom-equipment route. | NEC 409 (industrial control panels; not read); UL 508A (paywalled) | not read (paywalled) |
 | ELE-04 | electrical | All exposed metal is bonded to the equipment grounding conductor. | NEC 250.4, 250.110 (not read); NFPA 79 Ch. 8 (not read) | not read (paywalled) |
 | ELE-05 | electrical | Energy isolation can be locked out: a lockable disconnect, or a cord and plug under the servicer's exclusive control. | [OSHA 29 CFR 1910.147(a)(2)(iii)(A)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147) | read |
 | ELE-06 | electrical | Heaters have an independent, latching over-temperature limit. | PR 266 safety.md §8 design rule (CN708 latching limit and 240 °C cutoff); NFPA 79 (not read) | repo |
 | ELE-07 | electrical | The safety circuit runs on a limited-energy 24 VDC supply with the relay maker's fusing. | Omron G9SE data sheet (24 VDC supply, fuse); NEC 725 Class 2 (not read) | secondary |
-| ELE-08 | electrical | The assembled machine is 'acceptable' to OSHA: listed, field-evaluated, or custom-made equipment with test data the employer keeps. | [OSHA 29 CFR 1910.303(a) and 1910.399 'Acceptable' (c)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399) | read |
+| ELE-08 | electrical | The assembled machine is 'acceptable' to OSHA: listed, field-evaluated, or custom-made equipment with test data the employer keeps. 'Listed' means the machine itself is listed (UL 2011, powder.listing; 1.8). | [OSHA 29 CFR 1910.303(a) and 1910.399 'Acceptable' (c)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399) | read |
 <!-- END rules -->
 
 ## FT-1 as drawn against the gate, and the fixes
@@ -624,18 +665,18 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
-### B2. Beam-catch screening at the laser's power (gate 1.7, guard_screen; Edison task d071c346 in sources.md)
+### B2. Beam-catch screening at the laser's power (gate 1.8, guard_screen; Edison task d071c346 in sources.md)
 
 | Quantity | Value | Basis |
 |---|---|---|
-| 1/4 in. 6061 beam catch, 300 W, 52.7 mm past focus (71 kW/cm², P/d 0.29 kW/mm) | holds (to 2,315 W): plate +75 K, melt pool 0.20 mm | hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
-| 1/4 in. 6061 beam catch, 400 W, 52.7 mm past focus (94 kW/cm², P/d 0.38 kW/mm) | holds (to 2,315 W): plate +100 K, melt pool 0.26 mm | hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
-| 1/4 in. 6061 beam catch, 500 W, 52.7 mm past focus (118 kW/cm², P/d 0.48 kW/mm) | holds (to 2,315 W): plate +125 K, melt pool 0.33 mm | hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
-| 3 mm 304 stainless, 300 W | fails (to 141 W) | hot absorptance 0.60; cold-rolled 304 measures 0.37 (Bergström et al. 2007), at which 3 mm holds to ~230 W |
-| 4.8 mm 304 stainless, 300 W | fails (to 249 W) | hot absorptance 0.60; cold-rolled 304 measures 0.37 (Bergström et al. 2007), at which 3 mm holds to ~230 W |
-| 6 mm 304 stainless, 300 W | holds (to 328 W) | hot absorptance 0.60; cold-rolled 304 measures 0.37 (Bergström et al. 2007), at which 3 mm holds to ~230 W |
-| 3 mm mild steel, 300 W | holds (to 472 W) | hot absorptance 0.60; cold-rolled mild steel measures 0.52, with mill scale 0.86 (Bergström et al. 2007) |
-| 3 mm mild steel, 500 W | fails (to 472 W) | hot absorptance 0.60; cold-rolled mild steel measures 0.52, with mill scale 0.86 (Bergström et al. 2007) |
+| 1/4 in. aluminum beam catch, 300 W, 52.7 mm past focus (71 kW/cm², P/d 0.29 kW/mm) | holds (to 1,278 W): plate +107 K, melt pool 0.36 mm | the gate's aluminum envelope (k 117 W/mK as 5083, solidus 477 °C as 7075; FT-1's 6061 bar holds to ~2.2 kW), hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
+| 1/4 in. aluminum beam catch, 400 W, 52.7 mm past focus (94 kW/cm², P/d 0.38 kW/mm) | holds (to 1,278 W): plate +143 K, melt pool 0.48 mm | the gate's aluminum envelope (k 117 W/mK as 5083, solidus 477 °C as 7075; FT-1's 6061 bar holds to ~2.2 kW), hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
+| 1/4 in. aluminum beam catch, 500 W, 52.7 mm past focus (118 kW/cm², P/d 0.48 kW/mm) | holds (to 1,278 W): plate +179 K, melt pool 0.60 mm | the gate's aluminum envelope (k 117 W/mK as 5083, solidus 477 °C as 7075; FT-1's 6061 bar holds to ~2.2 kW), hot absorptance 0.40; conduction mode (aluminum keyhole needs P/d of about 3-4 kW/mm, Guo et al. 2020) |
+| 3 mm 304 stainless, 300 W | fails (to 141 W) | hot absorptance 0.60 (PR 266); cold-rolled 304 measures 0.37 and hot-rolled 0.56 (Bergström et al. 2007) |
+| 4.8 mm 304 stainless, 300 W | fails (to 249 W) | hot absorptance 0.60 (PR 266); cold-rolled 304 measures 0.37 and hot-rolled 0.56 (Bergström et al. 2007) |
+| 6 mm 304 stainless, 300 W | holds (to 328 W) | hot absorptance 0.60 (PR 266); cold-rolled 304 measures 0.37 and hot-rolled 0.56 (Bergström et al. 2007) |
+| 3 mm mild steel, 300 W | holds (to 329 W) | hot absorptance 0.86: mild steel with mill scale or oxide (Bergström et al. 2007; cold-rolled 0.52) |
+| 3 mm mild steel, 500 W | fails (to 329 W) | hot absorptance 0.86: mild steel with mill scale or oxide (Bergström et al. 2007; cold-rolled 0.52) |
 | Steel keyhole threshold vs the stalled beam at 52.7 mm | 71 kW/cm² at 300 W, 118 kW/cm² at 500 W | about 100 kW/cm² for steels at 1 µm (Kleine 2010): a steel catch above ~425 W at this distance is outside the screening's conduction model |
 
 ### C. Window OD: the box and a bought enclosure
@@ -655,9 +696,9 @@ screening estimates; the LSO's evaluation and a burn test decide.
 
 | Quantity | Value | Basis |
 |---|---|---|
-| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.3 m (w 3.0 mm, 2190 W/cm²) | t_1D >= 0.71 s; melts once absorptance rises | PR 266 §2 screening |
+| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.3 m (w 3.0 mm, 2190 W/cm²) | t_1D >= 0.5 s; melts at cold absorptance | PR 266 §2 screening |
 | 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.3 m (w 3.0 mm, 2190 W/cm²) | t_1D >= 1.1 s; melts at cold absorptance | PR 266 §2 screening |
-| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 2.9 s; melts once absorptance rises | PR 266 §2 screening |
+| cold-rolled steel 1.2 mm (typical cabinet panel) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 2 s; melts at cold absorptance | PR 266 §2 screening |
 | 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 4.4 s; melts at cold absorptance | PR 266 §2 screening |
 | Reading | a cabinet's sheet-steel walls hold a stationary 300 W beam for seconds at most by this screen, so a bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the beam held inside an inner opaque chamber (as in the box) | estimate |
 
@@ -720,8 +761,18 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
 - The gate checks that a design is well formed and meets the rules; it can't tell that a well-formed value is wrong
   (a window's OD typed as 7 when it is 5). An independent review of 1.5 (2026-12-12) found inputs that passed by
   default; 1.6 fails them, and the review's probes are tests. It also found the √2 error in the NHZ, which 1.6
-  corrects. The review's other notes:
-  - FT-1's optics are inherited unless a design restates them (f = 420 mm would change the LSI panel check);
+  corrects. A second independent review, of 1.7, found 15 more (see "1.8 closes 15 more gaps"); 1.8 fails or
+  handles them, and their probes are tests too. What remains:
+  - a design merged onto the baseline inherits FT-1's optics unless it restates them (f = 420 mm would change the
+    LSI panel check); since 1.8 an optic left as `None` fails instead;
+  - `names_reactive_metal()` reads the powder's name, not a materials database, so an unusual name for a reactive
+    powder marked non-reactive would still be believed;
+  - with a single-loop laser, the second safety output must remove power or close a shutter; the gate notes this
+    but has no field to check it, and `achieved_pl` is the designer's estimate;
+  - the plate envelopes are conservative for a known alloy (FT-1's 6061 bar holds to ~2.2 kW, the envelope says
+    ~1.3 kW), and the screening assumes conduction; nhz.py §B2 checks that for FT-1's geometry (a steel catch above
+    ~425 W at deck level would be past the keyhole threshold), but the gate doesn't know a plate's distance from the
+    focus;
   - `thick_metal` was a declared category, not a calculation. Since 1.7 it is a calculation (`guard_screen`), and
     Edison's literature check ([`sources.md`](sources.md), task `d071c346`) supports it: 10 mm aluminum held
     1.5 kW with no perforation, and FT-1's stalled beam stays in conduction mode. It is still a screening, though.

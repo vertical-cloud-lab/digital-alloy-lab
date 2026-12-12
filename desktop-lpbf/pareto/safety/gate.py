@@ -57,13 +57,27 @@ False, a value outside a field's listed choices, a non-finite or out-of-range nu
 no longer ignored) and a type-dependent field inherited across a type change (TYPE_DEPENDENT: e.g. a new
 ``enclosure.type`` must restate its walls, scan-cone surfaces, panels, windows and beam path) each fail the area's
 -00 rule (LAS-00, GAS-00, POW-00, ELE-00). An area whose check raises fails its -00 rule instead of crashing the
-caller. Keys starting with "_" are the caller's own and are ignored.
+caller. Keys starting with "_" are the caller's own and are ignored, except with_changes()'s "_inherited" and
+"_replaced", which fail every area's -00 rule if they are malformed (1.8).
 
 LAS-13 SCREENS THE PLATE (1.7). 1.0-1.5 credited "thick_metal" (>= 6 mm Al or >= 3 mm steel or Cu) at any power, and
 1.6 only up to 300 W. 1.7 runs PR 266's steady-state screening at the design's power on the stated
-``scan_cone_material`` and ``scan_cone_thickness_mm`` (guard_screen): 1/4 in. 6061 holds to ~2.3 kW, so 400 and 500 W
-lasers pass on the baseline's beam-catch plate, while 3 mm 304 stainless (allowed by the old wording) holds only to
-~140 W. "thick_metal" without the material and thickness fails LAS-13, and both are type-dependent.
+``scan_cone_material`` and ``scan_cone_thickness_mm`` (guard_screen): 1/4 in. aluminum holds to ~1.3 kW (1.8: taken as
+the weakest common alloy; 1.7's 6061 gave ~2.3 kW), so 400 and 500 W lasers pass on the baseline's beam-catch plate,
+while 3 mm 304 stainless (allowed by the old wording) holds only to ~140 W. "thick_metal" without the material and
+thickness fails LAS-13, and both are type-dependent.
+
+FAIL CLOSED, SECOND PASS (1.8), after a second independent review found 15 more ways in. A maker's Class 1
+certification counts only on a commercial_class1 enclosure rated for the laser's power (1.7 let a lab-built box claim it
+and skip LAS-13). A window that doesn't say what it sees is taken to see the direct beam; one no eye can reach still
+needs its burn-through rating if the beam can reach it; ``rated_for: "diffuse"`` in the beam fails. Missing optics, an
+unstated supply location, receptacle, circuit assignment, laser interlock loops, or lowest stable power under a
+hardware cap now fail instead of taking FT-1's or the favorable value. "inert_gas: none" with cylinders connected,
+argon flowing from none, a non-reactive flag on a powder named for aluminum or titanium, "listed" acceptance for an
+unlisted machine and a design with no interlocked panel fail. GUARD_METALS are envelopes (aluminum: 5083's
+conductivity and 7075's solidus; mild steel with mill scale, absorptance 0.86; oxidized copper 0.80). Inputs that
+crashed (a 400-digit int, malformed "_inherited" or "_replaced", numpy scalars, tuples) are read or failed instead;
+``first_print_weeks`` and ``guard_screen`` raise ValueError on bad arguments rather than returning nan.
 
 DESIGN SCHEMA (all lengths in mm unless named otherwise; booleans mean "in the design", not "bought yet")
 ------------------------------------------------------------------------------------------------------
@@ -79,6 +93,7 @@ enclosure:  type: "metal_box" | "metal_cabinet" | "commercial_class1" | "laser_p
             wall_thickness_mm: float
             class1_claim: "maker_certified" | "design" | "none"
                           (maker_certified: the seller certifies the enclosure Class 1 with the laser power inside;
+                           only on type commercial_class1 (1.8);
                            design: we claim Class 1 by construction and must measure it)
             rated_power_w: float | None       (for maker_certified enclosures: the laser power they are rated for)
             beam_path_enclosed: bool          (fiber to plate, no open beam outside the enclosure)
@@ -93,7 +108,9 @@ enclosure:  type: "metal_box" | "metal_cabinet" | "commercial_class1" | "laser_p
             windows: [{"name", "od_1070": float | None, "eye_accessible": bool, "sees": "direct" | "specular" |
                        "diffuse" | "none", "distance_m": float, "rated_for": "direct" | "diffuse",
                        "rated_w_cm2": float, "rated_s": float}]   (a window rating at 1070 nm, e.g. NoIR YAGW125:
-                       300 W/cm² for 100 s; it passes a direct view only if that covers the irradiance at its distance)
+                       300 W/cm² for 100 s; it passes a direct view only if that covers the irradiance at its distance.
+                       1.8: "sees" unstated = "direct"; "eye_accessible" unstated = true; a window in the direct or
+                       specular beam needs the rating even if no eye reaches it)
 interlocks: devices: [{"part", "kind": "tongue_direct_opening" | "coded" | "guard_lock" | "hinge_safety" |
                        "plain_reed" | "microswitch" | "software_only", "channels": int, "on": panel name}]
             logic: {"part", "kind": "safety_relay" | "safety_controller" | "safety_plc" | "plc" | "software" | "none"
@@ -132,12 +149,17 @@ powder:     material, reactive_metal: bool, inventory_kg: float, maq_kg: float |
             powder_tested: "done" | "planned" | "none", respirator_program: bool, storage: "closed_grounded" | "open",
             listing: "UL2011_listed" | "field_evaluation" | "none", field_eval_prebooked: bool,
             permit: "done" | "planned" | "none"
-electrical: circuits: [{"id", "volts", "breaker_a", "receptacle_a", "loads_a": [continuous A, ...],
+electrical: circuits: [{"id", "volts", "breaker_a", "receptacle_a", "hardwired": bool, "loads_a": [continuous A, ...],
                         "assigned_to": str | None, "confirmed_free": True | False | "pending", "new": bool}]
-                       ("pending": we will ask Facilities; passes with a need)
+                       ("pending": we will ask Facilities; passes with a need. 1.8: receptacle_a is needed unless
+                        hardwired is true, and assigned_to must be given, None meaning E1.0 assigns it to nothing)
             control_panel: "UL508A_listed" | "UL508A_practice" | "ad_hoc", equipment_grounded: bool,
             isolation: "cord_and_plug" | "lockable_disconnect" | "none", heater_independent_limit: bool,
             safety_supply: "class2_24v" | "other", acceptance: "listed" | "field_evaluation" | "custom_test_data" | "none"
+
+Informational keys, recorded for the other runs and the reader but read by no rule: enclosure.wall_thickness_mm,
+interlocks.devices[].part, interlocks.logic.part and response_ms, gas.chamber_volume_l, room.o2_monitor.part and
+electrical.circuits[].volts. powder.material is read only to catch a reactive powder marked non-reactive (1.8).
 
 The numbers are screening estimates for the design study (method: PR 266's safety_calcs.py and FT-1's day-0
 lso_numbers.py). BYU's Laser Safety Officer, EHS and the Fire Marshal decide; nothing here is an approval.
@@ -147,10 +169,12 @@ from __future__ import annotations
 import copy
 import json
 import math
+import numbers
+import re
 import sys
 from dataclasses import dataclass
 
-GATE_VERSION = "1.7"
+GATE_VERSION = "1.8"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -220,9 +244,36 @@ def laser_numbers(power_w: float = 300.0, wavelength_nm: float = 1070.0, m2: flo
     return out
 
 
+def _positive(name: str, v, allow_zero: bool = False) -> float:
+    """v as a finite float > 0 (>= 0 with allow_zero), else ValueError (1.8: the public helpers refuse nan, inf and
+    negative inputs instead of returning nan or a pass)."""
+    if isinstance(v, bool) or not isinstance(v, numbers.Real):
+        raise ValueError(f"{name} must be a number, got {_r(v)}")
+    try:
+        f = float(v)
+    except (OverflowError, ValueError, TypeError):
+        raise ValueError(f"{name} must be a finite number, got {_r(v)}") from None
+    if not math.isfinite(f) or f < 0 or (f == 0 and not allow_zero):
+        raise ValueError(f"{name} must be a finite number {'>=' if allow_zero else '>'} 0, got {_r(v)}")
+    return f
+
+
+def _r(v, limit: int = 80) -> str:
+    """repr(v), shortened, and never raising (1.8: repr of a 5,000-digit int raises ValueError)."""
+    try:
+        s = repr(v)
+    except Exception:  # noqa: BLE001
+        s = f"<{type(v).__name__}>"
+    return s if len(s) <= limit else s[:limit - 3] + "..."
+
+
 def beam_irradiance_w_cm2(power_w: float, distance_m: float, m2: float = 1.1, wavelength_nm: float = 1070.0,
                           beam_diameter_mm: float = 5.0, focal_length_mm: float = 254.0) -> float:
     """Peak irradiance (W/cm²) of the focused beam at distance_m from its focus (Gaussian, the beam past the focus)."""
+    power_w, distance_m = _positive("power_w", power_w, allow_zero=True), _positive("distance_m", distance_m, True)
+    m2, wavelength_nm = _positive("m2", m2), _positive("wavelength_nm", wavelength_nm)
+    beam_diameter_mm, focal_length_mm = _positive("beam_diameter_mm", beam_diameter_mm), _positive("focal_length_mm",
+                                                                                                    focal_length_mm)
     lam, f, w_in = wavelength_nm * 1e-9, focal_length_mm * 1e-3, beam_diameter_mm * 1e-3 / 2
     w0 = m2 * lam * f / (PI * w_in)
     zr = PI * w0 ** 2 / (m2 * lam)
@@ -231,12 +282,20 @@ def beam_irradiance_w_cm2(power_w: float, distance_m: float, m2: float = 1.1, wa
 
 
 # Beam-catch screening (1.7): PR 266 safety_calcs.py §2's steady-state model, at the design's power.
-# rho kg/m3, c J/kgK, Tmelt C, L J/kg, k W/mK, absorptance cold, absorptance hot (molten, oxidized or sooted)
+# rho kg/m3, c J/kgK, Tmelt C (the solidus for an alloy), L J/kg, k W/mK, absorptance cold, absorptance hot (molten,
+# oxidized or sooted). 1.8: each entry is an envelope over the alloys a builder might call by that name, after the
+# second review found 1.7's "aluminum" was 6061 (k 167, 600 C), which overstates 5083's or 7075's limit by half.
 GUARD_METALS = {
-    "aluminum": (2700, 900, 600, 397e3, 167, 0.08, 0.40),   # 6061, nhz.py (PR 266's 5052 has the same absorptances)
-    "steel": (7850, 490, 1500, 270e3, 50, 0.35, 0.60),      # PR 266 "Steel mild"
-    "stainless": (8000, 500, 1400, 270e3, 16, 0.35, 0.60),  # PR 266 "Steel 304"
-    "copper": (8960, 385, 1085, 205e3, 390, 0.05, 0.40),    # C110 handbook values; absorptances assumed as aluminum's
+    # the lowest conductivity of the common plate alloys (5083-O, 117 W/mK) with the lowest solidus (7075, 477 C):
+    # 1/4 in. holds to ~1.3 kW, where 6061 alone holds to ~2.2 kW at its 582 C solidus. PR 266's absorptances.
+    "aluminum": (2660, 900, 477, 397e3, 117, 0.08, 0.40),
+    # PR 266 "Steel mild" with the absorptances Bergström et al. 2007 measured at 1.06 um (via Edison task d071c346):
+    # 0.52 cold-rolled, 0.86 with mill scale or oxide (1.7 used PR 266's 0.35 and 0.60)
+    "steel": (7850, 490, 1500, 270e3, 50, 0.52, 0.86),
+    # PR 266 "Steel 304"; Bergström: 0.37 cold-rolled, 0.56 hot-rolled (PR 266's hot 0.60 kept, the higher)
+    "stainless": (8000, 500, 1400, 270e3, 16, 0.37, 0.60),
+    # C110 handbook values; 0.05 polished; 0.80 hot assumes black CuO (no measurement read; 1.7 assumed 0.40)
+    "copper": (8960, 385, 1085, 205e3, 390, 0.05, 0.80),
 }
 GUARD_R_SINK_M = 0.25      # PR 266: heat sunk 0.25 m away (a panel edge), no convection or radiation credit
 GUARD_T0_C = 20.0
@@ -253,7 +312,11 @@ def guard_screen(power_w: float, material: str, thickness_mm: float) -> dict:
 
     The surface under the spot can still melt a little; the screening is about burning through. Black-anodized,
     painted or coated plates absorb more than these values: use "watched" or a rated panel for those. A test
-    (IEC 60825-4) decides. Returns the numbers, "pass" and "p_max_w", the highest power the plate passes at."""
+    (IEC 60825-4) decides. Returns the numbers, "pass" and "p_max_w", the highest power the plate passes at.
+    1.8: raises ValueError for an unknown material or a power or thickness that isn't a finite number > 0."""
+    if not isinstance(material, str) or material not in GUARD_METALS:
+        raise ValueError(f"material must be one of {', '.join(GUARD_METALS)}, got {_r(material)}")
+    power_w, thickness_mm = _positive("power_w", power_w), _positive("thickness_mm", thickness_mm)
     rho, c, tm, lat, k, a_c, a_h = GUARD_METALS[material]
     t = float(thickness_mm) / 1e3
     dtm = tm - GUARD_T0_C
@@ -275,6 +338,9 @@ def guard_screen(power_w: float, material: str, thickness_mm: float) -> dict:
 
 def od_diffuse(power_w: float, distance_m: float, rho: float = 1.0) -> float:
     """OD for a window that sees only diffuse light from the bed at distance_m (Lambertian, normal, point-source MPE)."""
+    power_w, distance_m = _positive("power_w", power_w, allow_zero=True), _positive("distance_m", distance_m)
+    if power_w == 0:
+        return 0.0
     e = rho * power_w / (PI * (distance_m * 100) ** 2)   # W/cm^2
     return max(0.0, math.log10(e / MPE_EYE_W_CM2))
 
@@ -351,19 +417,26 @@ RULES: tuple[Rule, ...] = (
          "by our own construction (then measured at every seam and window before first powder).",
          f"{_CFR}(f)(1) protective housing; IEC 60825-1:2014 Class 1 (AEL 1.95 mW at 1070 nm, t > 100 s)", _CFR_URL, "read (CFR); IEC paywalled"),
     Rule("LAS-03", "laser", "Every window an eye can reach has OD at 1070 nm >= what it can see: the full beam's Class 1 OD if it can see the "
-         "direct or specular beam (and a rating for the direct beam), else the diffuse OD at its distance.",
+         "direct or specular beam (and a rating for the direct beam), else the diffuse OD at its distance. A window no eye "
+         "can reach still needs the direct-beam rating if the beam can reach it, since a window that burns through "
+         "opens the enclosure; one rated only for diffuse light can't see the direct beam. A window that doesn't say "
+         "what it sees is taken to see the direct beam (1.8).",
          f"{_Z1361} §4.6 / Appendix optical density; IEC 60825-4 (window rating); OD = log10(H0/MPE)", "", "secondary"),
     Rule("LAS-04", "laser", "The beam path is enclosed from the fiber to the plate, and the fiber ends in an affixed collimator or an "
          "interlocked connector (a bare fiber end is a ~28 m hazard).",
          f"{_CFR}(f)(1); {_Z1361} enclosed beam path; IPG YLR data sheet (affixed 5 mm collimator up to 400 W)", _CFR_URL, "read (CFR)"),
-    Rule("LAS-05", "laser", "Every enclosure panel that opens without tools is interlocked so that opening it stops emission.",
+    Rule("LAS-05", "laser", "Every enclosure panel that opens without tools is interlocked so that opening it stops emission, and "
+         "so is at least one panel: the chamber is opened every build to load powder and take out the part, and "
+         "(f)(2) covers a panel removed during operation or maintenance whether or not it needs tools (1.8).",
          f"{_CFR}(f)(2) safety interlocks", _CFR_URL, "read"),
     Rule("LAS-06", "laser", "Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. "
          "Plain reed switches, microswitches and software do not count.",
          "ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md §2",
          "https://www.fa.omron.co.jp/data_pdf/cat/d4ns_d4ns-sk_ds_e_9_9_csm1235.pdf", "secondary"),
-    Rule("LAS-07", "laser", "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware "
-         "interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
+    Rule("LAS-07", "laser", "Each interlock device has two channels (Category 3), a safety relay or safety controller (PL >= d) takes "
+         "them, and its outputs open the laser's hardware interlock loops (with a single-loop laser the second output "
+         "must remove power or close a shutter, which the gate notes but can't see); the guard function reaches PLr d "
+         "(ISO 13849-1), by the designer's estimate. Software may only request emission.",
          "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); "
          "IPG YLR guide (two interlock loops)", "", "secondary"),
     Rule("LAS-08", "laser", "Emission resumes only after a manual reset following an interlock trip or a power loss.",
@@ -372,7 +445,7 @@ RULES: tuple[Rule, ...] = (
          _CFR_URL, "read"),
     Rule("LAS-10", "laser", "A visible emission indicator lights before and during emission.",
          f"{_CFR}(f)(5) emission indicator; {_Z1361} warning systems", _CFR_URL, "read"),
-    Rule("LAS-11", "laser", "The laser has a remote interlock connector, and the chain is wired into it.",
+    Rule("LAS-11", "laser", "The laser has a remote interlock connector (at least one interlock loop), and the chain is wired into it.",
          f"{_CFR}(f)(3) remote interlock connector", _CFR_URL, "read"),
     Rule("LAS-12", "laser", "An emergency stop removes laser enable, motion and heat.",
          "NFPA 79 §10.7 / ISO 13850 (paywalled, not read); PR 266 safety.md §4.4", "", "not read (paywalled)"),
@@ -380,8 +453,9 @@ RULES: tuple[Rule, ...] = (
          "a metal plate that holds at the laser's power, a rated laser panel far enough from the focus, or watched by a "
          "stray-beam sensor in the safety chain. For a plate the gate runs PR 266's steady-state screening at the "
          "design's power with the hot absorptance: the plate, heat sunk 0.25 m away, stays below its melting point, and "
-         "the melt pool under the spot stays within half its thickness (guard_screen; 6.35 mm 6061 holds to ~2.3 kW, "
-         "3 mm 304 stainless only to ~140 W).",
+         "the melt pool under the spot stays within half its thickness (guard_screen; 1/4 in. aluminum, taken as the "
+         "weakest common alloy, holds to ~1.3 kW, 3 mm 304 stainless only to ~140 W). A maker's Class 1 certification at "
+         "the laser's power covers a bought machine's own enclosure (type commercial_class1) without the screening.",
          "IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; "
          "MIT stray-beam thermistors (Griggs et al. 2022, via Edison)", "", "secondary"),
     Rule("LAS-14", "laser", "Service with the guard open is Class 4: eyewear OD at 1070 nm >= the full beam's OD (the alignment "
@@ -400,7 +474,9 @@ RULES: tuple[Rule, ...] = (
          "IFC 2024 §319.3.9 -> §5307.2: ventilation per §5004.3 (not read), or a gas detection system or approved O2-depletion alarm, audible and visible in the room (§5307.2.1); "
          "OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)", _IFC5307_URL, "read (§319.3.9; §5307 via the 2025 California Fire Code)"),
     Rule("GAS-02", "gas", "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's "
-         "detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation.",
+         "detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation. "
+         "The design says where the supply is and how many cylinders are connected, and the gas it flows comes from them "
+         "(1.8).",
          "OSHA 29 CFR 1910.134(b); IFC 2024 §5307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md §5 (LBNL effects table)",
          "", "secondary"),
     Rule("GAS-03", "gas", "Process exhaust goes to the building exhaust or outdoors, unless the room's confirmed fresh air keeps it "
@@ -435,7 +511,7 @@ RULES: tuple[Rule, ...] = (
          "IFC 2024 §319.3.7 (vacuuming equipment designed and approved); NFPA 660 Ch. 22 (not read)", _IFC319_URL, "read (§319.3.7)"),
     Rule("POW-06", "powder", "A Class D extinguisher is within 75 ft of travel; no water on a metal fire.",
          "NFPA 10 Class D travel distance (paywalled; BYU Fire Marshal: 'an extinguisher within 75 feet', read by PR 266)", "", "secondary"),
-    Rule("POW-07", "powder", "Inventory: at 5 lb (2.27 kg) or more, notify the local emergency response agency and keep a written "
+    Rule("POW-07", "powder", "Inventory: at 5 lb (2.268 kg) or more, notify the local emergency response agency and keep a written "
          "emergency plan; stay within the IFC Chapter 50 maximum allowable quantities. Above 5 lb the gate needs the Fire "
          "Marshal's MAQ for this powder (powder.maq_kg): Chapter 50's limit depends on how the powder is classified.",
          "NFPA 660 22.10.1.1 (as quoted in FT-1 day0/README.md); IFC 2024 §319.3.8; IFC Chapter 50 tables (not read)",
@@ -451,15 +527,16 @@ RULES: tuple[Rule, ...] = (
     Rule("POW-12", "powder", "An operational permit from the fire code official before industrial AM begins.",
          "IFC 2024 §319.3.1", _IFC319_URL, "read"),
     Rule("POW-13", "powder", "Industrial AM only in an occupancy associated with manufacturing and within Chapter 50 quantities: the "
-         "Fire Marshal's reading for a university lab (Group B) is needed for any LPBF, bought or assembled.",
+         "Fire Marshal's reading for a university lab (Group B) is needed for any LPBF, bought or assembled. Advisory: "
+         "the gate can't evaluate it, so it never fails; it is noted on every design and asked in the permit (POW-12).",
          "IFC 2024 §319.3.12", _IFC319_URL, "read"),
     # ---- electrical ----
     Rule("ELE-00", "electrical", _SCHEMA_RULE, _SCHEMA_SRC, "", "repo"),
     Rule("ELE-01", "electrical", "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its "
-         "receptacle (16 A on a 20 A circuit).",
+         "receptacle (16 A on a 20 A circuit). Each circuit gives its receptacle's rating or says it is hardwired (1.8).",
          "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)", "", "secondary"),
     Rule("ELE-02", "electrical", "Every circuit the design uses is free: not assigned to another instrument on R4939's sheet E1.0 "
-         "unless Facilities confirms it, or new.",
+         "unless Facilities confirms it, or new. Each circuit says what E1.0 assigns it to (null if nothing; 1.8).",
          "CB 154 sheet E1.0 (fast-track day0/cb154-facility.md)", "", "repo"),
     Rule("ELE-03", "electrical", "The control panel is UL 508A listed, or built to UL 508A practice (listed parts, branch protection, "
          "SCCR marked) and accepted by field evaluation or OSHA's custom-equipment route.",
@@ -474,7 +551,7 @@ RULES: tuple[Rule, ...] = (
     Rule("ELE-07", "electrical", "The safety circuit runs on a limited-energy 24 VDC supply with the relay maker's fusing.",
          "Omron G9SE data sheet (24 VDC supply, fuse); NEC 725 Class 2 (not read)", "", "secondary"),
     Rule("ELE-08", "electrical", "The assembled machine is 'acceptable' to OSHA: listed, field-evaluated, or custom-made equipment "
-         "with test data the employer keeps.", "OSHA 29 CFR 1910.303(a) and 1910.399 'Acceptable' (c)",
+         "with test data the employer keeps. 'Listed' means the machine itself is listed (UL 2011, powder.listing; 1.8).", "OSHA 29 CFR 1910.303(a) and 1910.399 'Acceptable' (c)",
          "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399", "read"),
 )
 RULE_BY_ID = {r.id: r for r in RULES}
@@ -665,7 +742,7 @@ SCHEMA = {
                "listing": _E("UL2011_listed", "field_evaluation", "none"), "field_eval_prebooked": B,
                "permit": _E("done", "planned", "none")},
     "electrical": {"circuits": _L({"id": S, "volts": _N(0, 1000, open_lo=True), "breaker_a": _N(0, 1000, open_lo=True),
-                                   "receptacle_a": _N(0, 1000, open_lo=True), "loads_a": _L(_N(0, 1000)),
+                                   "receptacle_a": _N(0, 1000, open_lo=True), "hardwired": B, "loads_a": _L(_N(0, 1000)),
                                    "assigned_to": S, "confirmed_free": _E(True, False, "pending"), "new": B}),
                    "control_panel": _E("UL508A_listed", "UL508A_practice", "ad_hoc"), "equipment_grounded": B,
                    "isolation": _E("cord_and_plug", "lockable_disconnect", "none"), "heater_independent_limit": B,
@@ -676,11 +753,18 @@ AREA_OF_KEY = {"laser": "laser", "enclosure": "laser", "interlocks": "laser", "s
                "room": "gas", "powder": "powder", "electrical": "electrical"}
 AREA_PREFIX = {"laser": "LAS", "gas": "GAS", "powder": "POW", "electrical": "ELE"}
 
-# Fields that depend on a type: when with_changes() changes the type, these must be restated, not inherited (1.6)
+# Fields that depend on a type: when with_changes() changes the type, these must be restated, not inherited (1.6).
+# 1.8 adds the rated-panel distance and rating, and the supply's regulator, restraint and location. Not listed, on
+# purpose: enclosure.class1_claim and rated_power_w (a maker's certification counts only on a commercial_class1
+# enclosure, so one inherited onto another type fails LAS-02, and "design" inherited is the conservative claim), and
+# interlocks.achieved_pl (LAS-06 and LAS-07 check every device's kind and channels and the logic's own PL, which bound
+# the chain's PL, and LAS-05 needs at least one interlocked panel).
 TYPE_DEPENDENT = {
     "enclosure.type": ("enclosure", ["wall_material", "wall_thickness_mm", "scan_cone_surfaces", "scan_cone_material",
-                                     "scan_cone_thickness_mm", "access_panels", "windows", "beam_path_enclosed"]),
-    "gas.supply.kind": ("gas.supply", ["gas_m3_each", "max_release_lpm", "connected"]),
+                                     "scan_cone_thickness_mm", "scan_cone_min_distance_m", "panel_rated_w_cm2",
+                                     "access_panels", "windows", "beam_path_enclosed"]),
+    "gas.supply.kind": ("gas.supply", ["gas_m3_each", "max_release_lpm", "connected", "regulator_rated", "secured",
+                                       "space"]),
     "interlocks.logic.part": ("interlocks.logic", ["kind", "pl", "manual_reset"]),
     "interlocks.logic.kind": ("interlocks.logic", ["pl"]),
 }
@@ -701,7 +785,7 @@ def _check_value(spec, v, path: str, out: list[str]):
             if isinstance(k, str) and k.startswith("_"):
                 continue                                     # caller bookkeeping
             if k not in spec:
-                out.append(f"{path}.{k}: unknown key (misspelled? it would be ignored)")
+                out.append(f"{path}.{_r(k)}: unknown key (misspelled? it would be ignored)")
             else:
                 _check_value(spec[k], sub, f"{path}.{k}", out)
     elif isinstance(spec, _L):
@@ -712,32 +796,82 @@ def _check_value(spec, v, path: str, out: list[str]):
             _check_value(spec.item, item, f"{path}[{i}]", out)
     elif isinstance(spec, _B):
         if not isinstance(v, bool):
-            out.append(f"{path}: {v!r} is not true or false")
+            out.append(f"{path}: {_r(v)} is not true or false")
     elif isinstance(spec, _S):
         if not isinstance(v, str):
-            out.append(f"{path}: {v!r} is not a string")
+            out.append(f"{path}: {_r(v)} is not a string")
     elif isinstance(spec, _E):
         if not any(_same(v, x) for x in spec.values):
-            out.append(f"{path}: {v!r} is not one of {', '.join(repr(x) for x in spec.values)}")
+            out.append(f"{path}: {_r(v)} is not one of {', '.join(repr(x) for x in spec.values)}")
     elif isinstance(spec, _N):
         if isinstance(v, bool) or not isinstance(v, (int, float)):
-            out.append(f"{path}: {v!r} is not a number")
-        elif not math.isfinite(v):
-            out.append(f"{path}: {v!r} is not a finite number")
-        elif v < spec.lo or v > spec.hi or (spec.open_lo and v <= spec.lo):
-            out.append(f"{path}: {v!r} is out of range ({'>' if spec.open_lo else '>='} {spec.lo:g}, <= {spec.hi:g})")
-        elif spec.integer and float(v) != int(v):
-            out.append(f"{path}: {v!r} is not a whole number")
+            out.append(f"{path}: {_r(v)} is not a number")
+            return
+        try:
+            fv = float(v)                                    # 1.8: an int too large for a float is out of range
+        except OverflowError:
+            out.append(f"{path}: {_r(v)} is out of range (<= {spec.hi:g})")
+            return
+        if not math.isfinite(fv):
+            out.append(f"{path}: {_r(v)} is not a finite number")
+        elif fv < spec.lo or fv > spec.hi or (spec.open_lo and fv <= spec.lo):
+            out.append(f"{path}: {_r(v)} is out of range ({'>' if spec.open_lo else '>='} {spec.lo:g}, <= {spec.hi:g})")
+        elif spec.integer and fv != int(fv):
+            out.append(f"{path}: {_r(v)} is not a whole number")
+
+
+def _plain(v):
+    """v with numpy scalars and arrays turned into Python values and tuples into lists, recursively (1.8: an
+    optimizer's np.int64, np.float32 or np.bool_ failed the schema). Other values are returned as they are."""
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [_plain(x) for x in v]
+    if type(v).__module__ == "numpy" and hasattr(v, "tolist"):
+        try:
+            return _plain(v.tolist())
+        except Exception:  # noqa: BLE001
+            return v
+    return v
+
+
+def _bookkeeping_problems(design: dict) -> list[str]:
+    """Problems with with_changes()'s own keys: "_inherited" is a list of dotted paths, "_replaced" maps a list's
+    path to the names it dropped (1.8: malformed values crashed check())."""
+    out = []
+    inh = design.get("_inherited", [])
+    if inh is not None and not (isinstance(inh, list) and all(isinstance(p, str) for p in inh)):
+        out.append(f"_inherited is {_r(inh)}, not a list of paths: rebuild the design with with_changes()")
+    rep = design.get("_replaced", {})
+    if rep is not None and not (isinstance(rep, dict) and all(isinstance(k, str) and isinstance(v, list)
+                                                                for k, v in rep.items())):
+        out.append(f"_replaced is {_r(rep)}, not a mapping of list paths to names: rebuild the design with "
+                   "with_changes()")
+    return out
 
 
 def validate(design) -> dict:
     """{area: [problems]} for a design: unknown keys, wrong types, values outside the allowed lists, non-finite or
-    out-of-range numbers, and fields inherited across a type change by with_changes(). Empty lists mean valid."""
+    out-of-range numbers, and fields inherited across a type change by with_changes(). Empty lists mean valid.
+    1.8: numpy scalars and tuples count as their Python values and lists; malformed "_inherited" or "_replaced"
+    fail every area; nothing raises."""
     probs = {a: [] for a in AREAS}
+    try:
+        _validate(_plain(design), probs)
+    except Exception as e:  # noqa: BLE001 (fail closed, never crash the caller)
+        for a in AREAS:
+            probs[a].append(f"the design could not be validated: {type(e).__name__}: {_r(str(e), 120)}")
+    return probs
+
+
+def _validate(design, probs: dict) -> None:
     if not isinstance(design, dict):
         for a in AREAS:
             probs[a].append(f"the design is a {type(design).__name__}, not a mapping")
-        return probs
+        return
+    bad = _bookkeeping_problems(design)
+    for a in AREAS:
+        probs[a] += bad
     for k, v in design.items():
         if isinstance(k, str) and k.startswith("_"):
             continue
@@ -750,14 +884,14 @@ def validate(design) -> dict:
         area = AREA_OF_KEY.get(k)
         if area is None:
             for a in AREAS:
-                probs[a].append(f"{k}: unknown top-level key (misspelled? it would be ignored)")
+                probs[a].append(f"{_r(k)}: unknown top-level key (misspelled? it would be ignored)")
             continue
         _check_value(SCHEMA[k], v, k, probs[area])
-    for path in design.get("_inherited", []) or []:
+    inh = design.get("_inherited", []) or []
+    for path in (inh if isinstance(inh, list) and all(isinstance(p, str) for p in inh) else []):
         top = path.split(".")[0]
         area = AREA_OF_KEY.get(top, "laser")
         probs[area].append(f"{path} was inherited from the base across a change of type: restate it in the changes")
-    return probs
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -770,11 +904,23 @@ SAFE_DEVICES = {"tongue_direct_opening", "coded", "guard_lock", "hinge_safety"}
 SAFE_LOGIC = {"safety_relay", "safety_controller", "safety_plc"}
 
 
+OPTICS_DEFAULTS = {"m2": 1.1, "wavelength_nm": 1070.0, "beam_diameter_mm": 5.0, "focal_length_mm": 254.0}   # FT-1
+
+
 def _optics(d: dict) -> dict:
+    """The laser's optics as stated. 1.8: _check_laser fails LAS-00 for any that is missing; FT-1's values only stand
+    in so the remaining messages can still be worked out (1.7 used them silently)."""
     lp = _get(d, "laser", {}) or {}
-    return {"m2": float(lp.get("m2") or 1.1), "wavelength_nm": float(lp.get("wavelength_nm") or 1070.0),
-            "beam_diameter_mm": float(lp.get("beam_diameter_mm") or 5.0),
-            "focal_length_mm": float(lp.get("focal_length_mm") or 254.0)}
+    return {k: float(lp.get(k) or v) for k, v in OPTICS_DEFAULTS.items()}
+
+
+def _maker_cert(d: dict, p: float) -> bool:
+    """A maker's Class 1 certification that covers this laser: a bought machine's (or bought enclosure's) own
+    certified enclosure, type commercial_class1, rated for at least the laser's power (1.8: 1.7 credited the claim on
+    any enclosure type, so a lab-built box could skip LAS-13's screening)."""
+    rated = _get(d, "enclosure.rated_power_w")
+    return (_get(d, "enclosure.type") == "commercial_class1" and _get(d, "enclosure.class1_claim") == "maker_certified"
+            and isinstance(rated, (int, float)) and not isinstance(rated, bool) and rated >= p)
 
 
 def _check_laser(d: dict, nums: dict) -> _Area:
@@ -784,17 +930,20 @@ def _check_laser(d: dict, nums: dict) -> _Area:
         a.fail("LAS-02", "not specified: laser.power_w")
         return a
     p = float(p)
-    wl = _get(d, "laser.wavelength_nm", 1070.0)
+    for k in OPTICS_DEFAULTS:                       # 1.8: no silent FT-1 optics
+        if _get(d, f"laser.{k}") is None:
+            a.fail("LAS-00", f"not specified: laser.{k} (the beam's irradiance, the NHZ and the window ratings depend on it)")
+    wl = _get(d, "laser.wavelength_nm")
     if wl is not None and not 1050 <= float(wl) <= 1150:
         a.fail("LAS-00", f"wavelength {wl} nm: the gate's MPE, ODs and window ratings hold for 1050-1150 nm only")
+    cert = _maker_cert(d, p)
     # LAS-01 enclosure
     etype = _req(a, d, "enclosure.type", "LAS-01")
     wall = _get(d, "enclosure.wall_material")
-    claim0 = _get(d, "enclosure.class1_claim")
     if etype is not _MISSING:
         if etype not in OPAQUE_ENCLOSURES:
             a.fail("LAS-01", f"enclosure type '{etype}' is not an opaque laser enclosure")
-        elif wall not in OPAQUE_WALLS and not (etype == "commercial_class1" and claim0 == "maker_certified"):
+        elif wall not in OPAQUE_WALLS and not cert:
             a.fail("LAS-01", f"walls of {wall!r}: not metal or rated laser panel; a polymer or glass wall is a window, not "
                              "an enclosure (rate it as a window instead; only a maker's Class 1 certification covers it)")
     # LAS-02 Class 1 claim
@@ -804,7 +953,11 @@ def _check_laser(d: dict, nums: dict) -> _Area:
             a.fail("LAS-02", "no Class 1 claim: an open Class 4 machine would need CB 154 run as a laser controlled area")
         elif claim == "maker_certified":
             rated = _get(d, "enclosure.rated_power_w")
-            if rated is None or rated < p:
+            if etype is not _MISSING and etype != "commercial_class1":
+                a.fail("LAS-02", f"a maker's Class 1 certification covers only the enclosure it was certified on (type "
+                                 f"commercial_class1), not a {etype} we build or assemble: claim Class 1 by design "
+                                 "('design') and measure it")
+            elif rated is None or rated < p:
                 a.fail("LAS-02", f"maker's Class 1 rating ({rated} W) does not cover {p:.0f} W")
             else:
                 a.need("LISTED_INSPECTION", "LAS-02")
@@ -818,29 +971,38 @@ def _check_laser(d: dict, nums: dict) -> _Area:
         a.fail("LAS-03", "not specified: enclosure.windows (give [] if the enclosure has none)")
         windows = []
     for w in windows:
-        if w.get("eye_accessible", True) is False:
-            continue
-        od = w.get("od_1070")
-        sees = w.get("sees", "direct")
         name = w.get("name", "window")
+        sees = w.get("sees")
+        if sees is None:                             # 1.8: unstated is the worst case, not "skip"
+            sees = "direct"
+            a.notes.append(f"{name}: what the window sees is not given; taken as the direct beam")
+        eye = w.get("eye_accessible") is not False   # unstated counts as reachable
+        beam = sees in ("direct", "specular")
+        if not eye and not beam:
+            continue                                 # no eye reaches it and no beam can burn it
+        od = w.get("od_1070")
         dist = w.get("distance_m")
-        if od is None:
+        if eye and od is None:
             a.fail("LAS-03", f"{name}: OD at 1070 nm not specified")
             continue
         if sees != "none" and dist is None:
             a.fail("LAS-03", f"{name}: distance from the focus not specified")
             continue
-        if sees in ("direct", "specular"):
+        if beam:
             need = nums["od_window_class1_full_beam"]
-            if od < need:
+            if eye and od < need:
                 a.fail("LAS-03", f"{name} can see the {sees} beam: OD {od} < {need:.1f}")
+            if w.get("rated_for") == "diffuse":      # 1.8: rated_for was never read
+                a.fail("LAS-03", f"{name} is rated for diffuse light only but can see the {sees} beam"
+                                 + ("" if eye else " (no eye reaches it, but if it burns through the enclosure is open)"))
             dist = float(dist)
             e = beam_irradiance_w_cm2((0.9 if sees == "specular" else 1.0) * p, dist,
                                       **{k: v for k, v in _optics(d).items()})
             r_w, r_s = w.get("rated_w_cm2"), w.get("rated_s")
             if r_w is None or r_s is None:
                 a.fail("LAS-03", f"{name} can see the {sees} beam ({e:.0f} W/cm² at {dist} m) and has no 1070 nm rating "
-                                 "(W/cm² for 100 s): a window without one can burn through")
+                                 "(W/cm² for 100 s): a window without one can burn through"
+                                 + ("" if eye else ", and then the enclosure is open, though no eye reaches the window"))
             elif r_w < e or r_s < 100:
                 a.fail("LAS-03", f"{name} can see the {sees} beam: {e:.0f} W/cm² at {dist} m against its rating of "
                                  f"{r_w} W/cm² for {r_s} s (needs >= the irradiance for 100 s)")
@@ -863,6 +1025,10 @@ def _check_laser(d: dict, nums: dict) -> _Area:
         if not panels:
             a.fail("LAS-05", "no access panels listed: every chamber opens somewhere (list each with tool_free and "
                              "interlocked)")
+        elif not any(isinstance(pn, dict) and pn.get("interlocked") is True for pn in panels):
+            a.fail("LAS-05", "no panel is interlocked: the chamber is opened every build to load powder and take out the "
+                             "part, and 21 CFR 1040.10(f)(2) covers a panel removed in operation or maintenance whether "
+                             "or not it needs tools")
         for pn in panels:
             if pn.get("tool_free", True) is not False and pn.get("interlocked") is not True:
                 a.fail("LAS-05", f"panel '{pn.get('name', '?')}' opens without tools and is not interlocked")
@@ -889,7 +1055,13 @@ def _check_laser(d: dict, nums: dict) -> _Area:
         elif lpl not in PL_ORDER or len(str(lpl)) != 1 or PL_ORDER.index(lpl) < PL_ORDER.index(PL_REQUIRED_GUARD):
             a.fail("LAS-07", f"logic PL {lpl!r} is not 'd' or 'e' (PLr {PL_REQUIRED_GUARD})")
     _req_true(a, d, "interlocks.outputs_to_laser_hardware_interlock", "LAS-07", "the safety outputs do not open the laser's hardware interlock")
-    if (_get(d, "laser.interlock_channels") or 0) < 2:
+    loops = _get(d, "laser.interlock_channels")
+    if loops is None:                                # 1.8: 0 or unstated was a note only
+        a.fail("LAS-11", "not specified: laser.interlock_channels (the laser's interlock loops)")
+    elif loops < 1:
+        a.fail("LAS-11", f"the laser has no interlock loop (laser.interlock_channels = {_r(loops)}): the chain has "
+                         "nothing to open")
+    elif loops < 2:
         a.notes.append("laser has a single interlock loop: the second channel must remove power or close a shutter")
     apl = _get(d, "interlocks.achieved_pl")
     if apl is None:
@@ -916,7 +1088,7 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     elif cone is not _MISSING and cone not in ("thick_metal", "watched"):
         a.fail("LAS-13", f"surfaces reachable through the window are '{cone}': add a thick beam-catch plate or a stray-beam "
                          "sensor in the chain")
-    elif cone == "thick_metal" and claim0 != "maker_certified":
+    elif cone == "thick_metal" and not cert:
         mat, thk = _get(d, "enclosure.scan_cone_material"), _get(d, "enclosure.scan_cone_thickness_mm")
         if mat is None or thk is None:
             a.fail("LAS-13", "'thick_metal' needs scan_cone_material and scan_cone_thickness_mm, so the gate can screen "
@@ -936,7 +1108,12 @@ def _check_laser(d: dict, nums: dict) -> _Area:
         # A service power cap set in software can fail, so the eyewear covers the full beam unless the cap is hardware;
         # with a hardware cap, the eyewear covers the cap or the laser's lowest stable power, whichever is higher (1.6).
         hw_cap = _get(d, "service.alignment_power_hw_limited", False) is True
-        p_min = float(_get(d, "laser.min_stable_power_w") or 0.0)
+        p_min = _get(d, "laser.min_stable_power_w")
+        if hw_cap and p_min is None:                 # 1.8: unstated was taken as 0 W
+            a.fail("LAS-14", "a hardware power cap needs laser.min_stable_power_w: the eyewear covers the cap or the "
+                             "laser's lowest stable power, whichever is higher")
+            p_min = p
+        p_min = float(p_min or 0.0)
         p_eye = max(float(align_w), p_min) if hw_cap else max(float(align_w), p)
         if p_eye <= 0:
             p_eye = p
@@ -962,14 +1139,52 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     return a
 
 
+# Powders named for a reactive metal (1.8): a design that marks one of these reactive_metal false is taken as reactive
+_REACTIVE_WORDS = ("alumin", "alsi", "scalmalloy", "magnes", "titan", "zircon", "lithium")
+_REACTIVE_TOKENS = ("al", "mg", "ti", "zr", "li")
+_REACTIVE_ALLOYS = ("2024", "5052", "5083", "6061", "6063", "6082", "7075", "a356", "a357", "f357", "a20x", "a205")
+
+
+def names_reactive_metal(material) -> bool:
+    """True if a powder's name names aluminum, magnesium, titanium, zirconium or lithium, or a common aluminum alloy
+    (AlSi10Mg, Ti-6Al-4V, 6061, A20X ...). A screen on the name, not a materials database: False means only that
+    the name doesn't say."""
+    if not isinstance(material, str):
+        return False
+    m = material.lower()
+    if any(w in m for w in _REACTIVE_WORDS):
+        return True
+    for t in re.split(r"[^a-z0-9]+", m):
+        if t in _REACTIVE_TOKENS or re.fullmatch(r"(al|mg|ti|zr)\d.*", t):
+            return True
+        if any(t.startswith(x) or t.endswith(x) for x in _REACTIVE_ALLOYS):
+            return True
+    return False
+
+
+def _reactive(d: dict) -> tuple[bool, str | None]:
+    """(reactive, note): unknown counts as reactive (1.6), and so does a powder whose name says it is (1.8)."""
+    flag, mat = _get(d, "powder.reactive_metal"), _get(d, "powder.material")
+    if flag is False and names_reactive_metal(mat):
+        return True, (f"powder.reactive_metal is false but powder.material {_r(mat)} names a reactive metal: "
+                      "taken as reactive")
+    return flag is not False, None
+
+
 def _check_gas(d: dict, nums: dict) -> _Area:
     a = _Area("gas")
     gas = _req(a, d, "gas.inert_gas", "GAS-06")
-    reactive = _get(d, "powder.reactive_metal") is not False          # unknown counts as reactive (1.6)
+    reactive, why = _reactive(d)
+    if why:
+        a.notes.append(why)
     if gas == "none":
         if reactive:
             a.fail("GAS-06", "no inert gas with a reactive metal powder: the chamber must be inert while lasing")
-        else:
+        n0 = _get(d, "gas.supply.connected")
+        if n0:                                       # 1.8: "none" skipped the release check on connected cylinders
+            a.fail("GAS-00", f"inert_gas is 'none' but gas.supply.connected is {_r(n0)}: say which gas the supply "
+                             "holds, or connect none (0)")
+        elif not reactive:
             a.notes.append("no inert gas")
         return a
     v_machine = _req(a, d, "room.machine_space_m3", "GAS-02")
@@ -981,7 +1196,13 @@ def _check_gas(d: dict, nums: dict) -> _Area:
         return a
     each = _req(a, d, "gas.supply.gas_m3_each", "GAS-02")
     n = _req(a, d, "gas.supply.connected", "GAS-02")
-    space = _get(d, "gas.supply.space", "machine")
+    space = _req(a, d, "gas.supply.space", "GAS-02")       # 1.8: unstated was taken as the machine's space
+    if space is _MISSING:
+        space = "machine"                                  # (already failed) so the rest can still be worked out
+    flow0 = _get(d, "gas.process_flow_lpm")
+    if n is not _MISSING and n == 0 and flow0 and _get(d, "gas.supply.kind") != "house_line":
+        a.fail("GAS-02", f"{gas} flows at {flow0} L/min but no {_get(d, 'gas.supply.kind') or 'supply'} is connected "
+                         "(gas.supply.connected = 0): give the number connected at once")
     v_rel_space = v_machine
     if space == "other":
         v_rel_space = _req(a, d, "room.supply_space_m3", "GAS-02")
@@ -1054,9 +1275,15 @@ def _check_gas(d: dict, nums: dict) -> _Area:
     return a
 
 
+POW07_KG = 5 * 0.45359237          # 5 lb (1.8: 1.7 used 2.27 kg)
+
+
 def _check_powder(d: dict, nums: dict) -> _Area:
     a = _Area("powder")
-    if _get(d, "powder.reactive_metal") is False:
+    reactive, why = _reactive(d)
+    if why:
+        a.notes.append(why)
+    elif not reactive:
         a.notes.append("no reactive metal powder")
     dha = _req(a, d, "powder.dha", "POW-01")
     if dha is not _MISSING and dha not in ("done", "planned"):
@@ -1084,7 +1311,7 @@ def _check_powder(d: dict, nums: dict) -> _Area:
     elif cd.get("travel_ft") > 75:
         a.fail("POW-06", f"Class D {cd.get('travel_ft')} ft away (> 75 ft)")
     inv = _req(a, d, "powder.inventory_kg", "POW-07")
-    if inv is not _MISSING and inv >= 2.27:
+    if inv is not _MISSING and inv >= POW07_KG:
         a.need("ERP", "POW-07")
         maq = _get(d, "powder.maq_kg")
         if maq is None:
@@ -1113,7 +1340,8 @@ def _check_powder(d: dict, nums: dict) -> _Area:
         a.fail("POW-12", f"no operational permit planned (permit = {pm!r})")
     elif pm == "planned":
         a.need("PERMIT", "POW-12")
-    a.notes.append("POW-13: the Fire Marshal's reading of §319.3.12 for a Group B lab applies to every LPBF, bought or assembled")
+    a.notes.append("POW-13 (advisory, never fails): the Fire Marshal's reading of §319.3.12 for a Group B lab applies to "
+                   "every LPBF, bought or assembled")
     return a
 
 
@@ -1133,11 +1361,17 @@ def _check_electrical(d: dict, nums: dict) -> _Area:
             if brk <= 0 or total > 0.8 * brk + 1e-9:
                 a.fail("ELE-01", f"{cid}: {total:.1f} A continuous on a {brk:.0f} A breaker (limit {0.8 * brk:.1f} A)")
             rec = c.get("receptacle_a")
-            if rec:
+            if rec is None and c.get("hardwired") is not True:   # 1.8: unstated skipped the cord-and-plug check
+                a.fail("ELE-01", f"{cid}: receptacle rating not given (receptacle_a), and the circuit isn't marked "
+                                 "hardwired")
+            elif rec is not None:
                 for x in loads:
                     if x > 0.8 * float(rec) + 1e-9:
                         a.fail("ELE-01", f"{cid}: a {x:.1f} A cord-and-plug load on a {rec} A receptacle (limit {0.8 * rec:.1f} A)")
-            if c.get("assigned_to"):
+            if "assigned_to" not in c:                           # 1.8: unstated counted as free
+                a.fail("ELE-02", f"{cid}: say what E1.0 assigns this circuit to (assigned_to: the instrument, or null "
+                                 "if nothing)")
+            elif c.get("assigned_to"):
                 cf = c.get("confirmed_free")
                 if _same(cf, "pending"):
                     a.need("CIRCUIT_CONFIRM", "ELE-02")
@@ -1159,6 +1393,10 @@ def _check_electrical(d: dict, nums: dict) -> _Area:
     acc = _req(a, d, "electrical.acceptance", "ELE-08")
     if acc is not _MISSING and acc not in ("listed", "field_evaluation", "custom_test_data"):
         a.fail("ELE-08", f"no route to OSHA acceptance (acceptance = {acc!r})")
+    elif acc == "listed" and _get(d, "powder.listing") != "UL2011_listed":   # 1.8
+        a.fail("ELE-08", f"acceptance 'listed' but the machine isn't listed (powder.listing = "
+                         f"{_r(_get(d, 'powder.listing'))}): an assembled machine is accepted by a field evaluation or "
+                         "with custom-equipment test data")
     elif acc == "custom_test_data":
         a.need("TEST_DATA", "ELE-08")
     elif acc == "field_evaluation":
@@ -1184,17 +1422,34 @@ def _approval_weeks(needs: list[dict]) -> dict:
     return out
 
 
+def _build_weeks3(build_weeks) -> list[float]:
+    """[low, exp, high] from one number or three (numpy scalars and tuples allowed); ValueError otherwise (1.8)."""
+    def one(x):
+        if isinstance(x, bool) or not isinstance(x, numbers.Real):
+            raise ValueError(f"build_weeks must be numbers, got {_r(x)}")
+        f = float(x)
+        if not math.isfinite(f) or f < 0:
+            raise ValueError(f"build_weeks must be finite and >= 0, got {_r(x)}")
+        return f
+    bw = _plain(build_weeks)
+    if isinstance(bw, numbers.Real) and not isinstance(bw, bool):
+        return [one(bw)] * 3
+    if isinstance(bw, list) and len(bw) == 3:
+        return [one(x) for x in bw]
+    raise ValueError(f"build_weeks must be one number or [low, exp, high], got {_r(build_weeks)}")
+
+
 def first_print_weeks(design: dict, build_weeks) -> list[float] | None:
     """Weeks from the order to first print: max(build_weeks, the parallel approvals) + the after-assembly steps.
 
     build_weeks is [low, exp, high] (or one number) for ordering, delivery and assembly. Approvals are estimates (no
     BYU office publishes a timeline). None for a design that fails the gate (1.6): a failing design drops the needs
-    of the rules it fails, so its weeks would look shorter than a passing one's."""
+    of the rules it fails, so its weeks would look shorter than a passing one's. 1.8: ValueError for build_weeks
+    that aren't one finite number >= 0 or three of them (1.7 raised IndexError or returned nan)."""
+    build_weeks = _build_weeks3(build_weeks)
     r = check(design)
     if not r["pass"]:
         return None
-    if isinstance(build_weeks, (int, float)):
-        build_weeks = [build_weeks] * 3
     aw = r["approval_weeks"]
     return [round(max(float(build_weeks[i]), aw["parallel"][i]) + aw["after_assembly"][i], 1) for i in range(3)]
 
@@ -1216,7 +1471,11 @@ def check(design: dict, areas=AREAS) -> dict:
     areas = tuple(AREAS if areas is None else areas)
     if not areas or any(a not in _CHECKS for a in areas):
         raise ValueError(f"areas must be one or more of {AREAS}, got {areas!r}")
-    problems = validate(design)
+    try:
+        design = _plain(design)                      # 1.8: numpy scalars and tuples as Python values and lists
+    except Exception:  # noqa: BLE001 (validate() reports what it can't read)
+        pass
+    problems = validate(design)                      # never raises (1.8)
     d = design if isinstance(design, dict) else {}
     lp = _get(d, "laser", {})
     lp = lp if isinstance(lp, dict) else {}
@@ -1240,9 +1499,10 @@ def check(design: dict, areas=AREAS) -> dict:
         for msg in problems[area]:
             pre.fail(f"{AREA_PREFIX[area]}-00", msg)
         ar.failed = pre.failed + ar.failed
-        if area == "laser":
-            ar.notes += [f"{p} replaced the base's list: {', '.join(repr(n) for n in names)} no longer checked"
-                         for p, names in (d.get("_replaced") or {}).items()]
+        rep = d.get("_replaced")
+        if area == "laser" and isinstance(rep, dict) and all(isinstance(v, list) for v in rep.values()):
+            ar.notes += [f"{p} replaced the base's list: {', '.join(_r(n) for n in names)} no longer checked"
+                         for p, names in rep.items()]
         r = ar.result()
         res_areas[area] = r
         failed += [f["rule"] for f in r["failed"]]
@@ -1252,9 +1512,10 @@ def check(design: dict, areas=AREAS) -> dict:
                 needs.append(n)
     order = {r.id: i for i, r in enumerate(RULES)}
     failed_ids = sorted(set(failed), key=lambda x: order.get(x, 999))
+    name = d.get("name", "(unnamed)")
     return {
         "gate_version": GATE_VERSION,
-        "design": str(d.get("name", "(unnamed)")),
+        "design": name if isinstance(name, str) else _r(name),
         "pass": all(r["pass"] for r in res_areas.values()),
         "areas": res_areas,
         "failed_rules": failed_ids,
@@ -1400,13 +1661,14 @@ def bought_machine(name: str, power_w: float = 300.0, listed_ul2011: bool = Fals
     an assembled machine (IFC 2024 §319.3.2)."""
     d = baseline()
     d["name"] = name
-    d["laser"].update({"power_w": float(power_w), "fiber_termination": "affixed_collimator"})
+    power_w, argon_lpm, build_hours = _num(power_w), _num(argon_lpm), _num(build_hours)   # 1.8: no float(None) crash
+    d["laser"].update({"power_w": power_w, "fiber_termination": "affixed_collimator"})
     cert = class1_certified is True              # 1.6: only True counts ("unknown", "yes" or 1 don't)
     listed_ul2011 = listed_ul2011 is True
     field_eval_prebooked = field_eval_prebooked is True
     d["enclosure"] = {
         "type": "commercial_class1", "wall_material": "steel", "wall_thickness_mm": None,
-        "class1_claim": "maker_certified" if cert else "design", "rated_power_w": float(power_w) if cert else None,
+        "class1_claim": "maker_certified" if cert else "design", "rated_power_w": power_w if cert else None,
         "beam_path_enclosed": True, "scan_cone_surfaces": "thick_metal" if cert else "unknown",
         "access_panels": [{"name": "door", "tool_free": True, "interlocked": True},
                           {"name": "service panels", "tool_free": False, "interlocked": False}],
@@ -1421,7 +1683,7 @@ def bought_machine(name: str, power_w: float = 300.0, listed_ul2011: bool = Fals
         "outputs_to_laser_hardware_interlock": True, "achieved_pl": interlock_pl or ("d" if cert else None),
         "key_switch": True, "emission_indicator": True, "estop": True, "daily_proof_test": True,
     }
-    d["gas"].update({"process_flow_lpm": float(argon_lpm), "build_hours": float(build_hours),
+    d["gas"].update({"process_flow_lpm": argon_lpm, "build_hours": build_hours,
                      "chamber_o2_trace": chamber_o2_trace, "laser_o2_permissive": "hardware" if chamber_o2_trace else "none"})
     d["powder"].update({"listing": "UL2011_listed" if listed_ul2011 else "field_evaluation",
                         "field_eval_prebooked": field_eval_prebooked})
@@ -1430,6 +1692,16 @@ def bought_machine(name: str, power_w: float = 300.0, listed_ul2011: bool = Fals
     if circuits is not None:
         d["electrical"]["circuits"] = circuits
     return d
+
+
+def _num(v):
+    """float(v) for a real number, else v unchanged so that check() fails it as not a number (1.8)."""
+    if isinstance(v, numbers.Real) and not isinstance(v, bool):
+        try:
+            return float(v)
+        except (OverflowError, ValueError, TypeError):
+            return v
+    return v
 
 
 def _deep_merge(base: dict, changes: dict) -> dict:
@@ -1453,9 +1725,14 @@ def with_changes(changes: dict, base: dict | None = None) -> dict:
     b = base if base is not None else baseline()
     if not isinstance(changes, dict):
         raise TypeError(f"changes must be a mapping, got {type(changes).__name__}")
+    if not isinstance(b, dict):
+        raise TypeError(f"base must be a mapping, got {type(b).__name__}")
+    base_inh = b.get("_inherited", []) or []
+    if not isinstance(base_inh, list) or not all(isinstance(p, str) for p in base_inh):   # 1.8: was AttributeError
+        raise TypeError(f"base['_inherited'] must be a list of paths, got {_r(base_inh)}")
     out = _deep_merge(b, changes)
     out.pop("_inherited", None)
-    inherited = [p for p in (b.get("_inherited", []) or []) if _get(changes, p, _MISSING) is _MISSING]
+    inherited = [p for p in base_inh if _get(changes, p, _MISSING) is _MISSING]
     for tpath, (parent, deps) in TYPE_DEPENDENT.items():
         new_v, old_v = _get(changes, tpath, _MISSING), _get(b, tpath, _MISSING)
         if new_v is _MISSING or _same(new_v, old_v):
