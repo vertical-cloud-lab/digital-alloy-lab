@@ -18,8 +18,8 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 | FT-1 | 533 | 6 | 129 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
 | FT-1V | 548 | 0 | 176 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.44, Silicone-cord blade, 3 mm, 46 long 3.94 |
 | FT-1 (Thorlabs piston) | 520 | 0 | 146 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.58 |
-| FT-1 (bed d40) | 526 | 6 | 123 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 528 | 6 | 124 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
+| FT-1 (bed d40) | 519 | 0 | 145 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.44, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 521 | 0 | 144 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.44 |
 
 **S1 clashes:**
 
@@ -58,30 +58,6 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 
 
 **FT-1 clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-1 (bed d40) clashes:**
-
-| a | b | volume_mm3 |
-|---|---|---|
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4) | 3494.9 |
-| Gantry braces: a diagonal per side, two knee braces at the back | Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4) | 3.3 |
-| hurrySCAN labels: type plate, SCAN check, socket names | Head-plate top flange on both cross-beams (MK-09) | 1.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos) | 876.7 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate (Ø48.7 port, facing up) | 929.2 |
-| Head-plate gussets, 3 (MK-09) | hurrySCAN input plate's rail (on the head's 2 x M6) | 5425.7 |
-
-
-**FT-1 (bed d25) clashes:**
 
 | a | b | volume_mm3 |
 |---|---|---|
@@ -638,8 +614,8 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | FT-0 | 18 | 0 | 30 | 46 | 44 | 2 | 0 | 0 | 0 of 11 | 4 of 18 | 0 of 0 |
 | FT-1 | 22 | 0 | 33 | 50 | 48 | 1 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
 | FT-1V | 17 | 0 | 26 | 41 | 37 | 4 | 0 | 0 | 0 of 9 | 3 of 19 | 0 of 11 |
-| FT-1 (bed d40) | 20 | 0 | 30 | 51 | 49 | 1 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
-| FT-1 (bed d25) | 20 | 0 | 30 | 51 | 49 | 1 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
+| FT-1 (bed d40) | 20 | 0 | 30 | 51 | 48 | 2 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
+| FT-1 (bed d25) | 20 | 0 | 30 | 51 | 48 | 2 | 1 | 0 | 0 of 11 | 7 of 20 | 0 of 0 |
 
 **FT-0: nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
@@ -699,6 +675,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---|---|---|---|---|---|---|---|
 | Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 150.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) | - |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 110.0 | Gantry uprights, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) | - |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | crowfoot | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights | 7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg |
 
 **FT-1 (bed d40): made up before the cables are routed past them** (status with the cables left out):
@@ -706,7 +683,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | part | hex | role | status | combination_free_deg |
 |---|---|---|---|---|
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 65.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 65.0 |
 
@@ -716,6 +693,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---|---|---|---|---|---|---|---|
 | Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in. | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 150.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01) | - |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on) | - |
+| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 110.0 | Gantry uprights, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) | - |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | crowfoot | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights | 7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg |
 
 **FT-1 (bed d25): made up before the cables are routed past them** (status with the cables left out):
@@ -723,7 +701,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | part | hex | role | status | combination_free_deg |
 |---|---|---|---|---|
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 65.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 65.0 |
 
