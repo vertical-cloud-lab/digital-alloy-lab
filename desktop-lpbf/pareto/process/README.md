@@ -169,9 +169,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      mirror air needs a clean, filtered supply either way. SCANLAB's page gives the intelliSCAN 20 2,000 W with air
      cooling ([LO-HEAD-04](options.csv), ≈ $2,500, but it needs a 30/48 V supply and an XY2-100 Enhanced build for
      an RTC4). Whether the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
-   - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head
-     (its 100 mm collimator triples the back reflection's reach), an unrated Rofin head and a costly RAYLASE
-     10 mm bundle; all three fail the safety column as listed.
+   - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head (its
+     100 mm collimator makes a 7.5–12 mm beam, which pushes the 1 µW back-reflection line from 9.5 mm out to
+     14–23.5 mm, inside the plates), an unrated Rofin head and a costly RAYLASE 10 mm bundle. All three fail the
+     safety column as listed.
    - **The new LINOS 4401-288 is in Last Time Buy** (DigiKey's last order date 23 Dec 2026, $1,822 before tax).
      Used ones are listed (LO-LENS-01, -09), and the f = 330 and f = 420 LINOS lenses are in stock, also in Last
      Time Buy. The fused-silica LINOS f = 255 is current but costs ≈ $5,000.
@@ -283,11 +284,12 @@ fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes
 | [LO-LENS-09](options.csv) | LINOS f = 254, used, "tested" (eBay.de, US seller) | 254 | 76 µm / 9.5 mm | ≈ $1,000 | 4–14 | snippet | eBay.de 127300510405 |
 | [LO-LENS-10](options.csv) | Jenoptik JENar 255, new (Edmund) | 255, 169 × 169, 1030–1080 nm | 76 µm / 9.5 mm | ≈ $1,500 | 4–14 | snippet | Edmund (403) |
 
-- **Back reflection** passes on every plate with every lens listed (each line is inside the plates' nearest
-  points: Ø40 10 mm, bars 16 mm, Ø25 17.5 mm). The Ø40 is the tight one at f ≈ 254: 0.5 mm to spare.
-- **Longer lenses** buy rate, not safety margin lost: f = 330 gives 15.7 cm³/h AlSi10Mg (R300f330 rows) and
-  f = 420 gives 17.1, because the head's speed limit grows with f. Both move the focus down by 75–166 mm,
-  which the box and the beam tube would have to follow; their fields were not read.
+- **Back reflection** passes on every plate with every lens listed: each lens's 1 µW line (7.4–9.5 mm from the
+  axis) falls short of the plates' nearest scanned points (Ø40 10 mm, bars 16 mm, Ø25 17.5 mm). The Ø40 is the
+  tight one at f ≈ 254, with 0.5 mm to spare.
+- **Longer lenses** buy rate and keep the back-reflection margin: f = 330 gives 15.7 cm³/h AlSi10Mg (`R300f330`
+  rows) and f = 420 gives 17.1, because the head's speed limit grows with f. Both move the focus down by
+  75–166 mm, which the box and the beam tube would have to follow. Their fields were not read.
 - **Power ratings:** none of the optical-glass lenses states a CW rating. The fused-silica LINOS and JENar state
   1030–1080 nm; the unbranded AliExpress lens is the only one that claims 300 W.
 - Seen and left out: Cloudray and DMK K9 lenses (BK7 glass, marking class), Rodenstock and EO Technics f = 254 used
@@ -430,7 +432,7 @@ lens and mirrors, with photos.
 | File | What |
 |---|---|
 | [`options.csv`](options.csv) | every option row, the shared format |
-| [`options_data.py`](options_data.py) | the laser, collimator, head, lens and card rows with their sources and read times |
+| [`options_data.py`](options_data.py) | the laser, collimator, head, lens, card, kit, controller, window and isolator rows with their sources and read times |
 | [`build_options.py`](build_options.py) | writes `options.csv` from those rows and the process results |
 | [`process_pareto.py`](process_pareto.py) | the process grid, spot sweep, sensitivity and build times; writes `out/process_results.json`, `out/process_rows.csv` |
 | [`thermal_pareto.py`](thermal_pareto.py) | the Ø25 and single-bar FE sweeps and mesh check; writes `out/thermal_fe.json`, `out/thermal_results.json` |
