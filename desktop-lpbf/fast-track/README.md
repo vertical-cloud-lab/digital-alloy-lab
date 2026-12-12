@@ -59,9 +59,10 @@ gate, with #412's kit in every bill), then function, then weeks, then price.
   when they alone reach a card's $3,201 of goods, as the fastest mix's $3,239 does. The T3-first designs are now
   7.9 weeks at best and off the front; the pick's weeks don't move.
 - **No frame reaches 60 Hz on the bench.** Fixturing's FEA (PR 421, merged 2026-12-12) puts the design as drawn at
-  33.7 Hz on the anchored bench (38.8 Hz on its finer mesh), against 46.5 Hz on a rigid base. Re-scored on the
-  bench, every point's function falls by 0.05–0.09 and no pick changes. On the finer mesh it falls by 0.03–0.06, and
-  the knee rule would take a Ø40-only point with the steel portal over the pick.
+  33.7 Hz on the anchored bench, against 46.5 Hz on a rigid base (38.8 against 47.8 Hz on its finer mesh).
+  Re-scored on the bench, every point's function falls by 0.05–0.09 and no pick changes. On the finer mesh it falls
+  by 0.03–0.06, and the knee rule with the requirements applied would take a Ø40-only point with the steel portal
+  over the pick.
 - **None of the decision video's configurations is on the front.** A–D and F are each dominated by at least seven
   front points, and all six have BYU's shop make the machined parts. E (a new PRC-made 500 W laser, by quote) has no
   price, so it isn't evaluated.

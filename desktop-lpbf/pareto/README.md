@@ -81,19 +81,20 @@ Run of 2026-12-12 21:21 UTC: **380,211 designs where BYU only assembles, 207,361
   more working days of slack, and the low end's path runs through machined parts, which OSH Cut doesn't make
   ([§ OSH Cut](#osh-cut-pickup-re-cuts-and-moving-parts)).
 - **BYU's card limit takes the T3-first points off the front.** Until the 21:21 run, the model placed two card orders
-  with Xometry on day 0: the made parts ($2,603) and its share of the T3 pieces. Under the fast track's own order rule
-  (one order a vendor, and a purchase order of 10–14 working days once the goods reach $3,201 at the high price, a
-  card's $3,500 less tax and $60 of shipping), the T3 pieces now go in their own card order a week later, or on a PO
-  if they alone are over ([`card_rule`](front/evaluate.py)). On the fastest mix, Xometry's share is $3,239, $38 over,
-  so it goes on a PO, and the 8 T3-first points of the fastest mix go from 6.4–6.6 weeks to 8.8–9.0 and leave the front.
-  4 L1c Ø40-then-T3 points join it. The fastest T3-first design in the run is now 7.9 weeks. The pick's weeks don't
-  move, because its T3 pieces aren't needed until after the Ø40 coupons. The fastest mix could be kept on a card at
-  the same arrival: its arrival is set by MK-06c's 21 days, and MK-24 at Xometry's 21-day tier is $432 less than
-  expedited. Even then it goes a week behind the made-part order, so its T3-first points would come to 7.4–7.6 weeks.
-  Two of them (the 110 L/min recipe on the welded frame) would rejoin the front, and no pick changes. That mix isn't
-  a level of the run. The same review moved the cabinet's
-  right-sized supplies (EL-PSU-RIGHT, $420 with tax) out of the facility work and into the all-in, adding about $500
-  to every point.
+  with Xometry on day 0: the made parts ($2,603) and its share of the T3 pieces. The fast track's own order rule is
+  one order a vendor, and a purchase order of 10–14 working days once the goods reach $3,201 at the high price (a
+  card's $3,500 less tax and $60 of shipping). Under it, the T3 pieces now go in their own card order a week later,
+  or on a PO if they alone are over ([`card_rule`](front/evaluate.py)). On the fastest mix, Xometry's share is
+  $3,239, $38 over, so it goes on a PO. Its 8 T3-first points go from 6.4–6.6 weeks to 8.8–9.0 and leave the front,
+  and four L1c Ø40-then-T3 points join it. The fastest T3-first design in the run is now 7.9 weeks. The pick's weeks
+  don't move, because its T3 pieces aren't needed until after the Ø40 coupons.
+  - The fastest mix could be kept on a card at the same arrival: MK-06c's 21 days set its arrival, and MK-24 at
+    Xometry's 21-day tier is $432 less than expedited. It would still go a week behind the made-part order, so its
+    T3-first points would come to 7.4–7.6 weeks. Two of them (the 110 L/min recipe on the welded frame) would rejoin
+    the front, and no pick changes. That mix isn't a level of the run.
+- **The cabinet's right-sized supplies are machine parts.** They (EL-PSU-RIGHT, $420 with tax) had been counted with
+  CB 154's facility work. Moving them into the all-in adds about $500 to every assembled design, so it changes no
+  ranking among them.
 
 ## The plot
 
