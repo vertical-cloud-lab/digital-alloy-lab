@@ -155,12 +155,15 @@ irradiance, O₂ and plate numbers matched the gate's. What a caller may notice:
   `bought_machine(power_w=None)` builds a design that fails instead of raising `TypeError`.
 - POW-07's 5 lb is 2.268 kg (was 2.27), POW-13 is marked advisory (it never fails), and LAS-07's text now says what
   the gate checks.
-- **Effect on the other runs, re-run in `/tmp` with 1.8:** the optimizer's 132 gate cases at `00bcc3ec`, the
-  controls run's 82 options and this folder's 77 options and 15 chambers give the same results as under 1.7 (and
-  so do the optimizer's and controls run's newer heads, `2b03991b` and `d04e0000`, 89 options). The
-  commercial run's three Mastrex machines (MX100, MX100 PRO, MX120) go from "passes once documented" to "fails",
-  only on ELE-01, because their new 35 A circuit sets `receptacle_a: None` without saying it is hardwired. Adding
-  `"hardwired": True` to that circuit in `commercial.py`'s `gate_circuits()` gives results identical to 1.7's.
+- **Effect on the other runs, re-run in `/tmp` with 1.8.** These give the same results as under 1.7:
+  - the optimizer's 132 gate cases, at `00bcc3ec` and at its newest head `2b03991b`;
+  - the controls run's options, 82 at `a3cd95f6` and 89 at `d04e0000`;
+  - this folder's 77 options and 17 chambers.
+
+  The commercial run's three Mastrex machines (MX100, MX100 PRO, MX120) go from "passes once documented" to "fails"
+  (at `9d7b7826` and at its newest head `fcc24a4a`), only on ELE-01, because their new 35 A circuit sets
+  `receptacle_a: None` without saying it is hardwired. Adding `"hardwired": True` to that circuit in
+  `commercial.py`'s `gate_circuits()` gives results identical to 1.7's.
 
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
   design still needs (with week estimates), `approval_weeks` (`parallel`: the longest approval track, which runs
