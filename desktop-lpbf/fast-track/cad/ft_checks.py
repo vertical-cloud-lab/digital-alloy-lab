@@ -663,7 +663,13 @@ def door_swing(state="FT-1", max_deg=90, step=1.0, camera=True):
     y_h, z_h = M.door_hinge(state)
     door = [p for p in parts if p.name.startswith(DOOR_GROUP) and (camera or not p.name.startswith("Layer camera"))]
     skip_names = ("Beam tube centre section", "Surface thermocouples", "Concealed hinges", "Poured-in-place", "Saginaw",
-                  "Lid interlock", "Bench top", "Layer camera")
+                  "Lid interlock", "Bench top", "Layer camera",
+                  # #364 second resume: the patches' IM-K-F sockets and their extension cables hang on the patches'
+                  # leads (skipped above), so they go with the lid and the tube, or flex; counted as fixed, they
+                  # stopped the lid at 1 deg
+                  "Thermocouple socket, Labfacility IM-K-F, on the window ring patch",
+                  "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch",
+                  "Type K extension cable, window ring patch", "Type K extension cable, beam tube patch")
     statics = [p for p in parts if p not in door and not p.name.startswith(skip_names)]
     pivot = np.array([0.0, y_h, z_h])
     poses = []
@@ -742,7 +748,10 @@ def bed_swap(beds=("t3", "d40", "d25"), step=2.0):
         lift = math.ceil((0.0 - rod.zmin + 2.0) / step) * step
         r_pl = _swap_leg(parts, plate, [("z", lift)], f"{bed} plate", skip_plate, step)
         rest = [p for p in parts if p not in plate]
-        blk = [p for p in rest if p.name.startswith(BLOCK_GROUP) and p.group != "piston"]
+        blk = [p for p in rest if p.name.startswith(BLOCK_GROUP) and p.group != "piston"
+               # #364 second resume: the T3 cartridges' leads (drawn at their sizes since #363) are flexible, unplugged at
+               # the terminal block and drawn out with the block; as rigid movers they caught the argon feed tube 12 mm up
+               and not p.name.startswith("Well-block heaters: leads")]
         rest = [p for p in rest if p.group != "recoater" or p.name.startswith(("Zaber", "X-LSM carriage"))]
         bb = blk[0].shape.BoundingBox()
         for p in blk[1:]:
@@ -755,7 +764,7 @@ def bed_swap(beds=("t3", "d40", "d25"), step=2.0):
         up1 = 60.0
         up2 = math.ceil((L["rim"] + 5.0 - (bb.zmin + up1)) / step) * step
         legs = [("z", up1)] + ([("y", -fwd)] if fwd > 0 else []) + [("z", up2)]
-        skip_b = ("Bench top", "Surface thermocouples", "Well-block heater and TC leads",
+        skip_b = ("Bench top", "Surface thermocouples", "Well-block heater and TC leads", "Well-block heaters: leads",
                   "Exhaust line, right: SS-810-6-6", "Exhaust line, left: SS-810-6-6")   # the unions come off the stubs
         r_bk = _swap_leg(rest, blk, legs, f"{bed} block", skip_b, step)
         r_bk2 = _swap_leg(rest, blk, legs, f"{bed} block, holder off", skip_b + ("Cover-slide holder", "Cover slide"),
