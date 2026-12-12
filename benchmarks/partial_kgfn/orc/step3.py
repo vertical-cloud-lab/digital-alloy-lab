@@ -16,8 +16,10 @@ What it adds to ``mcmc_batch.py``:
 - ``--nodes``, how the node GPs carry their hyperparameters, for the SAASBO extension:
   ``saas`` (option (a) of ``mcmc_network.py``: aligned NUTS draws, the default),
   ``point`` (option (d): the element-wise median of the same NUTS draws, one GP per
-  node) and ``map`` (no NUTS: a MAP fit of the same Matern-5/2 ARD kernel, packed as a
-  one-draw SAAS model so the rest of the code is unchanged).
+  node), ``map`` (no NUTS: a MAP fit of the same Matern-5/2 ARD kernel, packed as a
+  one-draw SAAS model so the rest of the code is unchanged), and, for EIFN only,
+  ``per_sample`` and ``moment`` (options (b) and (c) in the acquisition, on the same
+  NUTS fits as ``saas``).
 
 Run from the repo root::
 
@@ -84,8 +86,29 @@ def fit_map_node(train_X: torch.Tensor, train_Y: torch.Tensor, seed: int | None 
     return saas_from_draws(train_X, train_Y, draws)
 
 
-def install_node_variant(nodes: str) -> None:
+def install_network_mode(mode: str, n_mc: int) -> None:
+    """EIFN with option (b) or (c) instead of (a): every acquisition's network uses ``mode``.
+
+    ``per_sample`` (b) draws a fresh balanced configuration per MC sample at every batch
+    (``NetworkQLogEI`` then uses one base sample per configuration); ``moment`` (c) collapses
+    each node's mixture to one Gaussian. The NUTS fits and the recommendation are unchanged.
+    """
+    orig = mb.FullyBayesianNetwork
+    counter = {"n": 0}
+
+    def network(models, dag, aii, mode_ignored="aligned", **kw):
+        counter["n"] += 1
+        kw.pop("mode", None)
+        return orig(models, dag, aii, mode=mode, n_mc=n_mc, seed=counter["n"], **kw)
+
+    mb.FullyBayesianNetwork = network
+
+
+def install_node_variant(nodes: str, n_mc: int = 64) -> None:
     """Patch ``mcmc_batch`` so every fit (initial and refits) yields the chosen variant."""
+    if nodes in ("per_sample", "moment"):
+        install_network_mode(nodes, n_mc)
+        return
     if nodes == "saas":
         return
     orig_fit, orig_init, orig_batch = mb.fit_saas_node, mb.initial_fit, mb.pkgfn_batch
@@ -149,7 +172,9 @@ def stage_run(args: argparse.Namespace) -> None:
     if path.exists() and not args.force:
         print(f"skip {path} (exists)")
         return
-    install_node_variant(args.nodes)
+    if args.nodes in ("per_sample", "moment") and args.family != "eifn":
+        raise SystemExit("options (b) and (c) are run for EIFN only (pKGFN's fantasies need configurations)")
+    install_node_variant(args.nodes, args.n_mc)
     cap = install_time_cap(args.max_seconds)
     prob = mb.problem()
     opt = mb.optimum(prob)
@@ -201,7 +226,8 @@ def main() -> None:
     r.add_argument("--method", choices=["pending", "fantasy"], required=True)
     r.add_argument("--q", type=int, required=True)
     r.add_argument("--seed", type=int, required=True)
-    r.add_argument("--nodes", choices=["saas", "point", "map"], default="saas")
+    r.add_argument("--nodes", choices=["saas", "point", "map", "per_sample", "moment"], default="saas",
+                   help="saas: option (a); point: (d); map: MAP GP; per_sample: (b), moment: (c) (EIFN only)")
     r.add_argument("--evals", type=int, default=24, help="EIFN: full evaluations after the initial design")
     r.add_argument("--budget", type=float, default=8 * FULL_COST + 24 * FULL_COST,
                    help="pKGFN: stop once the cumulative cost reaches this (default: EIFN's total)")
