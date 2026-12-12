@@ -337,6 +337,20 @@ it was, most visibly at the root nodes. The cause is in GPyTorch 1.15.2, the lat
   computation; open fix in PR [2771](https://github.com/cornellius-gp/gpytorch/pull/2771)); the
   wrong mean under `noise` is a consequence not noted there.
 
+It shows on a plain `SingleTaskGP` (BoTorch 0.17.2, GPyTorch 1.15.2):
+
+```python
+torch.manual_seed(0)
+X = torch.rand(10, 2, dtype=torch.double)
+Y = torch.sin(6 * X.sum(-1, keepdim=True))
+x, y = torch.tensor([[0.5, 0.5]], dtype=torch.double), torch.tensor([[2.0]], dtype=torch.double)
+gp = SingleTaskGP(X, Y)                      # inferred noise, here set to 0.2
+gp.likelihood.noise = 0.2
+gp.eval(); gp.posterior(x)                   # build the prediction caches
+post = gp.condition_on_observations(x, y, noise=torch.full_like(y, 1e-8)).posterior(x)
+# mean 0.3812, sd 6.6e-05: confidently away from 2.0. With SingleTaskGP(X, Y, train_Yvar=...): 2.0000
+```
+
 **The fix** ([`mcmc_network.condition_noiseless`](mcmc_network.py)): condition with `noise` 1e-6,
 then give the conditioned model a `FixedNoiseGaussianLikelihood` with one noise per point (the
 fitted noise for the training data, 1e-6 for the fantasies) and rebuild its caches, so the mean
