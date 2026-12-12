@@ -1,6 +1,7 @@
 """Plots for the laser, optics and process Pareto (issue 390). The repo's 1920 x 1080 style (analysis/configurations/
 cfgstyle.py, Okabe-Ito, checked with the dataviz validator: blue/orange/green pass, orange needs labels, which every
-line has). Writes desktop-lpbf/pareto/process/plots/*.png from out/process_results.json and out/thermal_300w.json.
+line has). Writes desktop-lpbf/pareto/process/plots/*.png from out/process_results.json, out/thermal_300w.json and
+out/telecentricity.json.
 
     python3 desktop-lpbf/pareto/process/plots.py
 """
@@ -147,12 +148,68 @@ def build_times(th):
                                             "and three bars the configurations run); *the bed run's scaled estimate")
 
 
+def sci(v):
+    """2.4e-08 -> '2.4 × 10⁻⁸'."""
+    m, e = f"{v:.1e}".split("e")
+    sup = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+    return f"{m} × 10{str(int(e)).translate(sup)}"
+
+
+def back_reflection(tc):
+    """Power returned into the fiber core against the plate point's distance from the lens axis, for the three k
+    readings of telecentricity.py, with the 1 µW line and each plate's nearest scanned point."""
+    import options_data as D
+    pl = tc["plates"]
+    cases = [("288 as drawn, edge, galvo 2", st.C["green"], "edge reading, galvo 2"),
+             ("288 as drawn, corner, galvo 2", st.C["blue"], "corner reading, galvo 2 (the basis)"),
+             ("288 as drawn, corner, galvo 1", st.C["orange"], "corner reading, galvo 1")]
+    lo, hi = 1e-12, 3e3
+    r = np.linspace(0.0, 20.0, 801)
+    f, ax = st.fig()
+    ax.set_yscale("log")
+    ax.set_xlim(0, 20)
+    ax.set_ylim(lo, hi)
+    ax.axhline(D.P_CORE_LIMIT, color=st.C["gray"], lw=2.0, ls="--")
+    ax.text(0.25, D.P_CORE_LIMIT * 2.0, "1 µW: nothing reaches the core", fontsize=st.NOTE - 2, color="#444444")
+    for name, rr, side in (("Ø40", D.NEAREST_MM["d40"], 1), ("T3, bars", D.NEAREST_MM["t3"], -1),
+                           ("Ø25", D.NEAREST_MM["d25"], 1)):
+        ax.axvline(rr, color=st.C["gray"], lw=1.5, ls=":")
+        ax.text(rr + 0.15 * side, 1.5e3, f"{name}\nnearest point\n{rr:g} mm", fontsize=st.NOTE - 4, va="top",
+                ha="left" if side > 0 else "right", color="#444444")
+    for key, col, lab in cases:
+        k = pl[key]["k"]
+        p = np.array([D.br_core_w(x, 300.0, 5.0, k) for x in r])
+        ax.plot(r, p, color=col, lw=st.LW, label=f"k {k:.2f}: {lab}")
+        r1 = pl[key]["r_1uW_mm"]
+        ax.plot([r1], [D.P_CORE_LIMIT], "o", color=col, ms=13, mec="white", mew=2.5)
+        right = r1 > D.NEAREST_MM["d40"]           # keep the label off the Ø40's line
+        ax.annotate(f"{r1:.1f} mm", (r1, D.P_CORE_LIMIT), xytext=(12, 10) if right else (-12, -30),
+                    textcoords="offset points", fontsize=st.NOTE - 4, color="#222222", ha="left" if right else "right")
+        x_end = (2.5 / (2 * k)) * np.sqrt(np.log(D.R_AL * D.T_ROUND * 300.0 / lo))     # where the line leaves the plot
+        ax.annotate(f"k {k:.2f}", (x_end, lo), xytext=(-12, 14), textcoords="offset points", fontsize=st.NOTE,
+                    color="#222222", fontweight="bold", ha="right")
+        pd40 = D.br_core_w(D.NEAREST_MM["d40"], 300.0, 5.0, k)
+        if pd40 > lo:
+            ax.plot([D.NEAREST_MM["d40"]], [pd40], "s", color=col, ms=12, mec="white", mew=2.5)
+            ax.annotate(f"{sci(pd40)} W", (D.NEAREST_MM["d40"], pd40), xytext=(12, 0), textcoords="offset points",
+                        fontsize=st.NOTE - 2, va="center", color="#222222")
+    ax.set_xlabel("Plate point's distance from the lens axis, r (mm)")
+    ax.set_ylabel("Power back into the fiber core (W)")
+    ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.83))
+    ax.set_title("At 300 W the Ø40 clears 1 µW along galvo 2, not galvo 1", fontsize=st.TITLE - 4)
+    save(f, "back-reflection-300w.png",
+         "telecentricity.py: k from LINOS's 4401-526 telecentric error (9.8°), moved to the 4401-288 with the head as "
+         "drawn; Edmund's Silverline 255 would sit at k 0.46.\n300 W, 5 mm beam, plate reflectance 0.90, 0.95 round "
+         "trip (options_data.br_core_w). Circles: the 1 µW radius. Squares: the Ø40's nearest point.",
+         rect=(0.0, 0.06, 1.0, 1.0))
+
 def main():
     res = json.loads((OUT / "process_results.json").read_text())
     th = json.loads((OUT / "thermal_300w.json").read_text())
     rate_vs_spot(res)
     window_map(res)
     build_times(th)
+    back_reflection(json.loads((OUT / "telecentricity.json").read_text()))
     M.flush()
 
 

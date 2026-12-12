@@ -160,7 +160,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      within 0.7 mm, and a 9.8° maximum telecentric error. Read at the field corner, with the head's mirrors where
      the fast track's CAD draws them from SCANLAB's drawings, that gives **k = 0.60 along galvo 2**, the axis every
      plate's nearest point lies on. The fast track's 0.58 holds, and the Ø40 clears the 1 µW line by 0.8 mm
-     ([`out/telecentricity.md`](out/telecentricity.md), [`telecentricity.py`](telecentricity.py)). Read at the
+     ([`out/telecentricity.md`](out/telecentricity.md), [`telecentricity.py`](telecentricity.py),
+     [`back-reflection-300w.png`](plots/back-reflection-300w.png)). Read at the
      field edge, k would be 0.81, but the corner reading is the likelier one: Jenoptik's JENar 255, whose
      telecentricity Edmund gives at the field corner, has the same k at its pupil (0.55) as LINOS's lenses on that
      reading (0.51–0.54).
@@ -541,7 +542,7 @@ corner or the edge of the square field), and the 4401-288's own value with the h
 | [`first_build.py`](first_build.py) | the five-cube first-build ladder; writes `out/first_build.md`, `.json` |
 | [`optimizer_levels.py`](optimizer_levels.py) | the optimizer's 26 laser levels at the optics' real transmission; writes `out/optimizer_laser_levels.csv`, `.md` |
 | [`telecentricity.py`](telecentricity.py) | k from LINOS's published telecentric errors and the back-reflection line it gives each plate; writes `out/telecentricity.md`, `.json` |
-| [`plots.py`](plots.py) | the three plots in `plots/` |
+| [`plots.py`](plots.py) | the four plots in `plots/` |
 | [`edison/`](edison/) | the Edison query, answer, references, artifacts and trajectory |
 
 Re-run, from the repo root:
