@@ -99,7 +99,7 @@ constants are given as published.
      paper. Seller question 9 asks for them.
 4. **The safety gate passes only the Xact Metal XM200G on what its maker publishes.** It is
    [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py)
-   1.11 (commit `893b567`), run through its `bought_machine()` template.
+   1.12 (commit `f95ce76`), run through its `bought_machine()` template.
    - **XM200G:** its sheet says "Class 1 laser product". It costs about $134,500 ($114,500–170,000) and takes
      19.4 weeks, because it ships in 11–12 weeks.
    - **Every other machine fails three rules until its seller documents three things** (kits and crowdfunded
@@ -293,12 +293,13 @@ EOS M 100 ($147,500) cost more.
 ## How the safety gate is applied
 
 `commercial.py` loads the safety run's `gate.py`. It takes `../safety/gate.py` once the branches merge, and until
-then the safety branch's file at commit `893b567` (gate 1.11), read with `git show`. Gates 1.8 and 1.9 each
+then the safety branch's file at commit `f95ce76` (gate 1.12), read with `git show`. Gates 1.8 and 1.9 each
 tightened a rule that the Mastrex's hardwired 35 A circuit has to meet: 1.8's ELE-01 asks each circuit for its
 receptacle rating or `hardwired`, and 1.9's ELE-05 asks a hardwired machine for a lockable disconnect (a breaker
 that takes a lock counts, OSHA 1910.147(b)); 1.10's `bought_machine()` adds that disconnect itself. With both
-declared, every verdict, cost and week is the same as under 1.10 to 1.6. For
-each machine it runs `gate.bought_machine()` twice:
+declared, every verdict, cost and week is the same as under 1.10 to 1.6. Gates 1.11 and 1.12 change none of them
+either. 1.12 credits a non-reactive powder only by a closed list of names, and every machine here is gated on the
+template's AlSi10Mg, which is reactive. For each machine it runs `gate.bought_machine()` twice:
 
 - **As documented.** `class1_certified` is true only where the maker's own sheet says Class 1. That was read for the
   XM200G only. A first pass here had also marked the used EOS, Concept Laser, 3D Systems, TRUMPF, SLM, Renishaw and DMG
@@ -695,7 +696,8 @@ All figures are low / expected / high:
   stated, and 20 % if sold untested.
 - **Labor:** BYU hours at $30/h.
 - **Outside the total**, as in `lean/`, because FT-1 needs them too:
-  - the field evaluation: $2,500 / 6,000 / 20,000 (the safety run's SAF-FIELD-EVAL, unchanged at `893b567`);
+  - the field evaluation: $2,500 / 6,000 / 20,000 (the safety run's SAF-FIELD-EVAL, unchanged at `893b567` and
+    `f95ce76`);
   - the exhaust run: $300 / 800 / 2,000.
 
 **Time to first print** counts weeks from a Monday Dec 14 order, with BYU's holidays not counted. The holidays are
