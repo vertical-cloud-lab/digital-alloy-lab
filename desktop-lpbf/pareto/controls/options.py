@@ -413,8 +413,12 @@ def build(G, gate_src, pb, reads):
                "the successors. Input currents from Mean Well's data sheets (SDR-120: 1.4 A at 115 VAC). The "
                "SDR-120-48 gives 2.5 A at 48 V; the stages draw at most 0.95 + 0.35 A (ftctl/hw/zaber.py). "
                f"Margin is {16 - din_cab:.1f} A against EL-PSU-RIGHT's {16 - cab_right_sdr:.1f} A, so a PC or "
-               "monitor plugged into the cabinet's circuit takes it over. Rail space for the SDR-480-24 (85.5 mm) "
-               "and SDR-120-48 (40 mm) not checked in CAD."))
+               "monitor plugged into the cabinet's circuit takes it over. Rail space (fast-track/cad/out/electrical.json, "
+               "FT-1: rails A and B are 481 mm long, with 443 and 327 mm used): the SDR-480-24 (85.5 x 125.2 x 128.5 "
+               "mm, Jameco's listing; 5 mm clearance each side in Mean Well's SDR manual, per a search summary) fits "
+               "rail B's 154 mm, and the SDR-120-24 (40 mm) frees 23 mm of rail A for the SDR-120-48 (40 mm) with "
+               "the 38 mm already free. Its 128.5 mm depth against the door-mounted controllers, and the 40 mm "
+               "clearance above it, are not checked in CAD."))
 
     # ---------------- cords, plugs, lockout, disconnect, inrush ----------------
     r = reads["masterlock487"]
