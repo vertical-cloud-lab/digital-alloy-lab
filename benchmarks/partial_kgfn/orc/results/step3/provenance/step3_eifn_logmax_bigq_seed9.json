@@ -1,0 +1,77 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16316601",
+  "SLURM_ARRAY_JOB_ID": "16316542",
+  "SLURM_ARRAY_TASK_ID": "9",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "2",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-eifn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-12T09:48:22Z",
+ "utc_end": "2026-12-12T10:07:28Z",
+ "commit": "c94f98037f4080e3e1ceb70a6dde1cc1b1917bbb",
+ "code_snapshot": "code/c94f98037f40",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 12 --nodes saas --seed 9 --tag _logmax --no-wilson",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 24 --nodes saas --seed 9 --tag _logmax --no-wilson"
+ ],
+ "exit_codes": [
+  0,
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/step3/init/seed9.json",
+   "bytes": 3405,
+   "sha256": "31e7bfbe977452cc072424536d57c9d10176a36c46b9a8687361d3295e4a2d09"
+  },
+  {
+   "path": "out/step3/optimum.json",
+   "bytes": 131,
+   "sha256": "c1d590d3c7951953e60964d31db802c7ba0376e9c4d2c42365020040661a26e2"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/step3/eifn/q12/pending_logmax_seed9.json",
+   "bytes": 3531,
+   "sha256": "872566d6c88d79a0ad06d2bfffc17415229c8f504cf1095c2f7d933085ef9e75"
+  },
+  {
+   "path": "out/step3/eifn/q24/pending_logmax_seed9.json",
+   "bytes": 3319,
+   "sha256": "b77db250a0761aa70c59c2b981c0e987fb00a08d568f2843a9d1e925faefae15"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/step3/logs/eifn/pending_q12_saas_logmax_seed9.log",
+   "bytes": 1116,
+   "sha256": "b4da9ad703b90a49a1a2b4ef0632c0678b1dcbf045658d5b7770b2c8fb8dea4b"
+  },
+  {
+   "path": "out/step3/logs/eifn/pending_q24_saas_logmax_seed9.log",
+   "bytes": 1038,
+   "sha256": "81854d02ee3b6750aa7f7375db9a732596c2e84fe2a7c145717beb84ea17ee70"
+  }
+ ]
+}

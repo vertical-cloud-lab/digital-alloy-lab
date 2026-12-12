@@ -1,0 +1,61 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16317521_40",
+  "SLURM_JOB_NAME": "dal343-grad-check",
+  "SLURM_JOB_PARTITION": "m12",
+  "state": "OUT_OF_MEMORY",
+  "exit_code": "0:125",
+  "alloc_cpus": "3",
+  "req_mem": "16G"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor (zen3 constraint)"
+ },
+ "utc_start": "2026-12-12T10:30:51Z",
+ "utc_end": "2026-12-12T10:51:01Z",
+ "commit": "6434351d60cbb3359f1d034fcebb4da8cdfddac9",
+ "code_snapshot": "code/6434351d60cb",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.grad_check --root out/step3 --out out/grad_check2 --seed 40 --q {2,4,8} (task OUT_OF_ME+: out of memory at 16G for 3 processes)"
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "recorded_after_the_job": "from sacct; the job ran as an sbatch --wrap without its own record",
+ "outputs": [
+  {
+   "path": "out/grad_check2/logs/q2_seed40.log",
+   "bytes": 1140,
+   "sha256": "812eae9b6409d9d71bd89a3f3a966fc615a1ac9074f1deb08a7e41f062825cc0"
+  },
+  {
+   "path": "out/grad_check2/logs/q4_seed40.log",
+   "bytes": 956,
+   "sha256": "e964e70377faca482199149d915e20c8f6f59a174e58e47b2a41cbe215381901"
+  },
+  {
+   "path": "out/grad_check2/logs/q8_seed40.log",
+   "bytes": 3009,
+   "sha256": "09eec912b991dd41b0cf41909904b731cb02af1e7abaf69400a3aeb9c92d1e90"
+  },
+  {
+   "path": "out/grad_check2/q2_seed40.json",
+   "bytes": 12125,
+   "sha256": "14158592a706654bd3067421294b633b9ea3993d3efb13e5a54c8d09ab9d6d06"
+  },
+  {
+   "path": "out/grad_check2/q8_seed40.json",
+   "bytes": 12818,
+   "sha256": "049a16e791db9c98d01d7f7b503b1d9188397752e245a7daf875f2cd7dad36ad"
+  }
+ ]
+}

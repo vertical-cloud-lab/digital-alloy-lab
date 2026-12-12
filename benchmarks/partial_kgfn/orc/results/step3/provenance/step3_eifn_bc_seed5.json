@@ -1,0 +1,77 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16314385",
+  "SLURM_ARRAY_JOB_ID": "16314379",
+  "SLURM_ARRAY_TASK_ID": "5",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "2",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-eifn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-12T08:20:20Z",
+ "utc_end": "2026-12-12T08:35:40Z",
+ "commit": "592b678d110c068d9e71511bc04c3db84d75ca07",
+ "code_snapshot": "code/592b678d110c",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 1 --nodes per_sample --seed 5 ",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 1 --nodes moment --seed 5 "
+ ],
+ "exit_codes": [
+  0,
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/step3/init/seed5.json",
+   "bytes": 3377,
+   "sha256": "a1aa1fb161126eedb7e255f191d6a3ee3c9a8c3c481f3aef8268f77b3d63a149"
+  },
+  {
+   "path": "out/step3/optimum.json",
+   "bytes": 131,
+   "sha256": "c1d590d3c7951953e60964d31db802c7ba0376e9c4d2c42365020040661a26e2"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/step3/eifn/q1/pending_moment_seed5.json",
+   "bytes": 8128,
+   "sha256": "4358398eb5a1ddc20564b008dd31a7c66b4fac6254b420b2437028164c27fd13"
+  },
+  {
+   "path": "out/step3/eifn/q1/pending_per_sample_seed5.json",
+   "bytes": 8225,
+   "sha256": "5576953dfc9f7670e0ff1980107b89d223cb73b602da5e3ef56ff3a1c76f7199"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/step3/logs/eifn/pending_q1_moment_seed5.log",
+   "bytes": 2884,
+   "sha256": "e9050b0ce57d6051c6322ffe6f1f6d655d91f159e82269f914f7f7c59f106c6f"
+  },
+  {
+   "path": "out/step3/logs/eifn/pending_q1_per_sample_seed5.log",
+   "bytes": 2891,
+   "sha256": "af6cbce232bb2e74602564ee9ed55974a0a9cd3a5ba46a6fbfae91ad13a7c518"
+  }
+ ]
+}

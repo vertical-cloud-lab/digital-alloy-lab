@@ -1,0 +1,27 @@
+{
+ "n8": {
+  "separate_seeds_median": 0.6570978866908321,
+  "separate_seeds_p90": 0.9211712276925237,
+  "one_sequence_median": 0.16812220500717362,
+  "one_sequence_p90": 0.41300685653263697,
+  "iid_scale": 0.35355339059327373
+ },
+ "n64": {
+  "separate_seeds_median": 0.6364140601584422,
+  "separate_seeds_p90": 0.8738680289776262,
+  "one_sequence_median": 0.013355788378645327,
+  "one_sequence_p90": 0.042474303765879934,
+  "iid_scale": 0.125
+ },
+ "n256": {
+  "separate_seeds_median": 0.6453283049215972,
+  "separate_seeds_p90": 0.8803689549430076,
+  "one_sequence_median": 0.004189944025476806,
+  "one_sequence_p90": 0.011207319343055654,
+  "iid_scale": 0.0625
+ },
+ "two_default_samplers_n64": {
+  "median": 0.6265397370341373,
+  "p90": 0.8538618137820583
+ }
+}

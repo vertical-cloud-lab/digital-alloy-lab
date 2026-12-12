@@ -1,0 +1,104 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16316838",
+  "SLURM_ARRAY_JOB_ID": "16316826",
+  "SLURM_ARRAY_TASK_ID": "11",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "3",
+  "SLURM_MEM_PER_NODE": "24576",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-batch-check"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-12T09:51:20Z",
+ "utc_end": "2026-12-12T10:16:29Z",
+ "commit": "2af6e878fbde82bd958b7f05b248793a4f52fe4e",
+ "code_snapshot": "code/2af6e878fbde",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.batch_check --root out/step3 --out out/batch_check --seed 11 --q 2",
+  "python -m benchmarks.partial_kgfn.orc.batch_check --root out/step3 --out out/batch_check --seed 11 --q 4",
+  "python -m benchmarks.partial_kgfn.orc.batch_check --root out/step3 --out out/batch_check --seed 11 --q 8"
+ ],
+ "exit_codes": [
+  0,
+  0,
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/step3/eifn/q2/pending_seed11.json",
+   "bytes": 8811,
+   "sha256": "1f689f32dbc5c9d748bb9cb5c1c424f4db524060f12a836310e9c5d0454aa377"
+  },
+  {
+   "path": "out/step3/eifn/q4/pending_seed11.json",
+   "bytes": 5992,
+   "sha256": "e4197b3d7fdfa515af963745b4d4943d3e80200867831984582692cc4bdde0b5"
+  },
+  {
+   "path": "out/step3/eifn/q8/pending_seed11.json",
+   "bytes": 4522,
+   "sha256": "497f93c7089437f64b3ea931837a38f6041e3433c7c22e5c94b133fec003a42b"
+  },
+  {
+   "path": "out/step3/init/seed11.json",
+   "bytes": 3401,
+   "sha256": "333a514d657ea486cb9e9a688d12d57eac0a7d692b824c31f9cd195f5da8d5ae"
+  },
+  {
+   "path": "out/step3/optimum.json",
+   "bytes": 131,
+   "sha256": "c1d590d3c7951953e60964d31db802c7ba0376e9c4d2c42365020040661a26e2"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/batch_check/q2_seed11.json",
+   "bytes": 2976,
+   "sha256": "7e84c3129762aefbb3ddb997fb21070c6ae4bd3e25d320cebca6f9c81113e1fb"
+  },
+  {
+   "path": "out/batch_check/q4_seed11.json",
+   "bytes": 4071,
+   "sha256": "83ad02e283d3c53f47bc6c1b258ea2f165ec9dcb57397f14f52edcbec5b85280"
+  },
+  {
+   "path": "out/batch_check/q8_seed11.json",
+   "bytes": 6133,
+   "sha256": "10cdd94ddeb70fb5f033688a75b9ee47a3f2cb6db25f9d9dd2b3fd18f27a36f1"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/batch_check/logs/q2_seed11.log",
+   "bytes": 1090,
+   "sha256": "9c0888071da8ffbb74ae81e936e01448e4bb284d3d6fbb5bd61402105df9ebc3"
+  },
+  {
+   "path": "out/batch_check/logs/q4_seed11.log",
+   "bytes": 1093,
+   "sha256": "04dbd3305a016c2cb280402ef4e29287b834e0abb5ba4992e8c8d0d99736e3a6"
+  },
+  {
+   "path": "out/batch_check/logs/q8_seed11.log",
+   "bytes": 1096,
+   "sha256": "48a86170af1792b89706ed2e14e1ab21c8552a92bc2c2f37a1d383a5f86c8e64"
+  }
+ ]
+}

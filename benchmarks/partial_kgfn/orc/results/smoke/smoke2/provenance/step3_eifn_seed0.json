@@ -1,0 +1,77 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16314270",
+  "SLURM_ARRAY_JOB_ID": "16314270",
+  "SLURM_ARRAY_TASK_ID": "0",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "9",
+  "SLURM_MEM_PER_NODE": "65536",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-eifn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-12T08:18:28Z",
+ "utc_end": "2026-12-12T08:19:46Z",
+ "commit": "9748dc6d9ac8c4a0e811a50a208cf51fae2f3b40",
+ "code_snapshot": "code/9748dc6d9ac8",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/smoke2 --family eifn --method pending --q 1 --nodes per_sample --seed 0 --warmup 16 --evals 3 --restarts 1 --raw 16 --maxiter 5 --n-mc 16",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/smoke2 --family eifn --method pending --q 1 --nodes moment --seed 0 --warmup 16 --evals 3 --restarts 1 --raw 16 --maxiter 5 --n-mc 16"
+ ],
+ "exit_codes": [
+  0,
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/smoke2/init/seed0.json",
+   "bytes": 3389,
+   "sha256": "8dd35bf5cd160504b8396f0e82caecbd2aecb13c34a7b439bf895041d3eae435"
+  },
+  {
+   "path": "out/smoke2/optimum.json",
+   "bytes": 131,
+   "sha256": "c1d590d3c7951953e60964d31db802c7ba0376e9c4d2c42365020040661a26e2"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/smoke2/eifn/q1/pending_moment_seed0.json",
+   "bytes": 1750,
+   "sha256": "393aedb434961b64da843dfc661b7f10a92a0bdac4609f2d864df8042814764e"
+  },
+  {
+   "path": "out/smoke2/eifn/q1/pending_per_sample_seed0.json",
+   "bytes": 1775,
+   "sha256": "66481ef7dee0d2ee5a5701abd660ab8574471c2bb351af858fcc0b40aafd149a"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/smoke2/logs/eifn/pending_q1_moment_seed0.log",
+   "bytes": 1229,
+   "sha256": "69b5adeea3c575581f7cdef944c3e5c58a7152907dfc309f59c6c545dd806b59"
+  },
+  {
+   "path": "out/smoke2/logs/eifn/pending_q1_per_sample_seed0.log",
+   "bytes": 1236,
+   "sha256": "84133ea24ed269d1e93338a5b4877453278b3c0079cfc674eb5f00c2e775f54c"
+  }
+ ]
+}

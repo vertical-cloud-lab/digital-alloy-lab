@@ -227,7 +227,10 @@ class PartialKnowledgeGradientFN(MCAcquisitionFunction):
             for f in range(self.num_fantasies):
                 # Sample a fantasy observation at x_i for node k
                 post_k = self.model.node_GPs[k].posterior(x_i.squeeze(1))
-                y_fantasy = post_k.rsample()  # (1, 1)
+                # rsample() with no argument returns 1 x n x m: its default sample
+                # shape is [1] (botorch/posteriors/gpytorch.py:141-142), which became
+                # an extra batch dim of the conditioned model (issue 104). Drop it.
+                y_fantasy = post_k.rsample(torch.Size([1]))[0]  # (1, 1): n x m
 
                 # Condition node k on the fantasy observation
                 X_cond = [None] * self.model.n_nodes
