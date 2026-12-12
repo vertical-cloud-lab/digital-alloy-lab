@@ -1032,7 +1032,9 @@ def build(G, gate_src, pb, reads):
          "A new ftctl Axis over Thorlabs' APT protocol on the KDC101's USB port (home, absolute moves, position, "
          "status and limit bits), with a simulated unit and tests. The hours include 1 h with Kinesis to set the "
          "stage's parameters. The KDC101 drives 15 V/2.5 W brushed motors with encoder feedback, so a stall is seen. Its "
-         "wall supply needs an outlet in the cabinet."),
+         "wall supply needs an outlet in the cabinet. The low end assumes an existing implementation of the "
+         "protocol: thorlabs-apt-device 0.3.8 on PyPI (GPLv3+, which matters if ftctl is shared with it; read "
+         "2026-12-12 08:29Z, https://pypi.org/project/thorlabs-apt-device/) or Thorlabs' Kinesis on Windows."),
         ("CTL-SW-STAGE-LX", "MISUMI LX ball-screw actuator(s) with an Oriental Motor class stepper and driver "
          "(BR-Z-LX, BR-RS-LX)", (6.0, 12.0, 24.0), "estimate", bed_rows,
          "-2.5 A if both stages are LX (no Zaber PS14S) plus the stepper supply's rating (not chosen; estimate "
