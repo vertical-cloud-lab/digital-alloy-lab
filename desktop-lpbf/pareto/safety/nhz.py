@@ -212,6 +212,36 @@ def main():
         "bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the "
         "beam held inside an inner opaque chamber (as in the box)", "estimate")
 
+    s = (f"D2. Rated panels and windows with the EN 12254 beam-size factor (gate {gate.GATE_VERSION}, "
+         "rating_irradiance_w_cm2; PR 419's method)")
+    for dist in (0.17, 0.3, 0.5, 0.86, 1.16, 1.63, 2.14):
+        d_1e = (2 ** 0.5) * w_at(dist) * 1e3
+        add(s, f"Stalled 300 W beam at {dist:g} m past the focus (1/e diameter {d_1e:.1f} mm)",
+            f"{gate.rating_irradiance_w_cm2(P, dist):,.0f} W/cm² as a 1 mm equivalent (peak {peak(P, dist):,.0f} W/cm², "
+            f"factor {gate.beam_size_factor(d_1e):.1f})",
+            "power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, "
+            "via PR 419); an estimate for panels and windows")
+
+    def holds_from(rating, test_mm=1.0):
+        lo, hi = 0.01, 20.0
+        for _ in range(80):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if gate.rating_irradiance_w_cm2(P, mid, test_mm) > rating else (lo, mid)
+        return hi
+    for lab, rating, test_mm in (("LSI hardwall sheet, 4,000 W/cm² for 100 s (1 mm test beam)", 4000, 1.0),
+                                 ("Lasermet Laser Castle panel, 17,000 W/cm² (170 MW/m²) for 100 s (tested on 4 mm², "
+                                  "taken as 1 mm)", 17000, 1.0),
+                                 ("NoIR YAGW125 or Kentek ACR-A5151G window, 300 W/cm² for 100 s", 300, 1.0),
+                                 ("EN 12254 D AB6 curtain or panel, 2,500 W/cm² as PR 419 reads it", 2500, 1.0)):
+        add(s, f"{lab}: holds a stalled 300 W beam from", f"{holds_from(rating, test_mm):.2f} m past the focus",
+            "the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer")
+    lo, hi = 1.0, 15.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if gate.rating_irradiance_w_cm2(P, 0.3, mid) > 4000 else (lo, mid)
+    add(s, "LSI hardwall at 0.3 m: the test beam its rating would need", f">= {hi:.2f} mm (1/e)",
+        "solved with rating_irradiance_w_cm2(300, 0.3, d) = 4,000 W/cm²; day0/requests.md asks LSI")
+
     s = "E. Argon in CB 154 (well mixed, no fresh-air credit)"
     spaces = {"CB 154, 9 ft ceiling (assumed)": gate.CB154_FLOOR_M2 * 2.74,
               "CB 154, 12 ft ceiling": gate.CB154_FLOOR_M2 * 3.66,

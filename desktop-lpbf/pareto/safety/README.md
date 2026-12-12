@@ -6,12 +6,14 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (10:36 UTC):** `gate.py` 1.11, which fails closed after five independent reviews and screens beam-catch plates
-at the laser's power, with its stable API, the rule list and tests; `options.csv`
-v2 with 77 safety options, 63 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
-gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 18 architectures
-through the gate; what assembling changes, the approval path in weeks, and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
-Marshal; it is a design gate, not an approval.
+**Status (12:00 UTC):** `gate.py` 1.13, which fails closed after six independent reviews, screens beam-catch plates
+at the laser's power, credits a non-reactive powder only by a closed list of names (1.12) and rates panels and windows
+with the EN 12254 beam-size factor (1.13, from PR 419), with its stable API, the rule list and tests; `options.csv` v2 with 77 safety options, 63 of them priced from today's vendor reads
+([`reads/`](reads)), each one checked by the gate; the 300 W hazard numbers for the box and for bought enclosures
+(`nhz.py`); the chamber run's 18 architectures through the gate; what assembling changes, the approval path in weeks,
+and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
+Marshal; it is a design gate, not an approval. What each gate version changed for callers is in
+[Version notes](#version-notes-what-each-gate-version-changed-for-callers) at the end.
 
 ## Answer first
 
@@ -45,13 +47,22 @@ Marshal; it is a design gate, not an approval.
 - **CB 154 already has** the LC Technology glovebox, the explosion-proof vacuum on its 35 CFM air line, cylinder
   racks from the atomizer's work order (if a place is free) and the building exhaust close by. The containment
   enclosure's dehumidifier air doesn't count as argon dilution: one size-300 cylinder released into it leaves 16.1 % O₂.
-- **Seven ready-made swaps fail the gate:** a fiber-marker cover (no OD, no Class 1, thin walls), Thorlabs fabric
-  panels at 300 W, OD 5 glasses (they cover 30 W alignment, not the full beam), a key switch whose key comes out in ON,
-  a window film whose OD at 1070 nm isn't established, a flow orifice after the regulator (at cylinder pressure it
-  passes ~3,600 L/min), and a 3 psig line relief used as the box's relief.
-- **No seller publishes a price for a Class 1 enclosure rated for 300 W.** Building one from LSI's rated hardwall
-  sheets (4,000 W/cm² for 100 s) costs an expected $2,756 and arrives in about 9 days, if every wall is at least 0.3 m
-  from the focus.
+- **Eight ready-made swaps fail the gate:**
+  - a fiber-marker cover (no OD, no Class 1, thin walls);
+  - Thorlabs fabric panels at 300 W;
+  - an enclosure of LSI hardwall sheets 0.3 m from the focus (since 1.13; next bullet);
+  - OD 5 glasses (they cover 30 W alignment, not the full beam);
+  - a key switch whose key comes out in ON;
+  - a window film whose OD at 1070 nm isn't established;
+  - a flow orifice after the regulator (at cylinder pressure it passes ~3,600 L/min);
+  - a 3 psig line relief used as the box's relief.
+- **No seller publishes a price for a Class 1 enclosure rated for 300 W, and LSI's hardwall sheets don't make one at
+  desktop size.** The sheets are rated 4,000 W/cm² for 100 s with a 1 mm beam. A stalled 300 W beam 0.3 m past the
+  focus is 2,190 W/cm² at its peak but 4.2 mm wide, and with the EN 12254 beam-size factor that PR 419 uses for its
+  barriers it counts as 12,586 W/cm² (gate 1.13). The sheets hold from about 1.16 m past the focus, an enclosure about
+  2.3 m across, which wasn't priced. Gates 1.2–1.12 passed the $2,756 build at 0.3 m. At 0.3 m it would pass if LSI
+  confirms the rating for a beam of 2.6 mm or more, and `day0/requests.md` asks. A maker-certified enclosure
+  (Lasermet's panels: 17,000 W/cm² for 100 s) still passes, at an estimated $4,500–30,000.
 - **The direct beam's NHZ at 300 W is 199 m, not 140 m** ([`out/nhz-300w.md`](out/nhz-300w.md)). Z136.1's formula
   takes 1/e beam angles; FT-1's `day0/lso_numbers.py` (and this gate before 1.6) gave it 1/e² angles, which puts
   every NHZ √2 short. Either way the whole room is inside it, so the controlled area, eyewear and interlocks don't
@@ -80,201 +91,13 @@ r = gate.check(gate.with_changes({
 r["pass"], r["failed_rules"], r["approval_weeks"]
 ```
 
-**1.6 fails closed, and that can turn a caller's pass into a fail.** An independent review of 1.5 found about 40
-inputs that passed and a dozen that crashed: `key_switch: 0`, `secured: "no"`, `listing: "CE_marked"`, a misspelled
-key, `inert_gas: "none"`, NaN, a window "rated for direct" with no rating numbers, `thick_metal` at any power, and
-more. Now `check()` validates the design first (`gate.SCHEMA`, `gate.validate()`), and each
-problem fails the area's new -00 rule (LAS-00, GAS-00, POW-00, ELE-00); an area that raises fails its -00 rule
-instead of crashing. All of the review's probes are tests now (`test_fail_closed`). What a caller may notice:
-- **Changing `enclosure.type` alone now fails LAS-00.** Restate `wall_material`, `wall_thickness_mm`,
-  `scan_cone_surfaces`, `scan_cone_material`, `scan_cone_thickness_mm` (1.7), `access_panels`, `windows` and
-  `beam_path_enclosed` (`gate.TYPE_DEPENDENT`; `None` counts as stated). Ready-made `changes` for 17 chamber
-  architectures, including the 12 in. cube (CH-07), are in
-  [`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json). The same holds for `gas.supply.kind` and
-  `interlocks.logic.part`/`kind`.
-- **What this does to the optimizer's front** (branch `claude/pareto-optimizer-20261212`). Every row it evaluates
-  (215,462 in `pareto.csv.gz` at `00bcc3ec`) reduces to 132 distinct gate cases. These were re-run in `/tmp` with
-  this branch's gate, at `c204d4ef` (which carried gate 1.2) and at `00bcc3ec` (gate 1.5):
-  - Under 1.6, 108 of the 132 "pass if confirmed" results turned to fail: every design with a laser above 300 W on
-    LAS-13, and every cube on LAS-00.
-  - Under 1.7 the 66 box cases come out as before, and the 66 cubes fail only LAS-00, because `gate_design` sets just
-    `{"type": "vacuum_chamber"}`. That is the intended result: inheriting FT-1's lid and beam-tube switches for a
-    chamber with a front door would be a false pass.
-  - Restating the cube as CH-07 does (two lines in `gatelink.gate_design`) brings all 132 back to their earlier
-    results, rule for rule:
-
-  ```python
-  cube = next(r for r in json.load(open("desktop-lpbf/pareto/safety/out/sibling-chamber-gate.json"))["results"]
-              if r["option_id"] == "CH-07")["changes"]
-  ch["enclosure"], ch["interlocks"] = cube["enclosure"], cube["interlocks"]   # in place of {"type": "vacuum_chamber"}
-  ```
-
-  The controls run (82 options, gate read live from this branch) and the commercial run (44 machines, pinned to 1.3)
-  give the same results under 1.7 as before.
-- `first_print_weeks()` returns `None` for a design that fails (a failing design drops the needs of the rules it
-  fails, so its weeks looked shorter), and it accepts one number for `build_weeks`.
-- `check(d, areas=())` raises `ValueError`.
-- New optional fields: `room.supply_space_monitor` (cylinders in another space need their own monitor) and
-  `powder.maq_kg` (needed at 5 lb or more of powder).
-- Stricter rules: POW-03 fails `open_with_lev` as its text says; ELE-07 fails a non-Class 2 safety supply; LAS-07
-  fails a single-channel device; a deficiency alarm must be set at 19.5–20.9 % O₂; the hardware-capped eyewear check
-  uses `laser.min_stable_power_w` too.
-- **The NHZ was √2 short.** Z136.1's formula takes 1/e beam angles and 1.0–1.5 gave it 1/e² ones (as PR 266's
-  `safety_calcs.py` and FT-1's `day0/lso_numbers.py` do): at 300 W it is 199 m from the focus, not 140 m; 188 m
-  specular; 28 m from a bare fiber; 13 km collimated. No rule used the NHZ, and the ODs and irradiances were
-  right.
-
-**1.8 closes 15 more gaps that a second independent review found in 1.7, and changes one result in another run.**
-The review's probes are tests now (`test_fail_closed_18`), and its independent recomputation of the NHZ, ODs,
-irradiance, O₂ and plate numbers matched the gate's. What a caller may notice:
-- **A maker's Class 1 certification counts only on a `commercial_class1` enclosure** rated for the laser's power.
-  1.7 accepted `class1_claim: "maker_certified"` on any enclosure, so a box we build could claim it and skip LAS-13's
-  plate screening (0.5 mm 304 passed at 2 kW).
-- **Windows:** one that doesn't say what it `sees` is taken to see the direct beam (1.7 skipped it); one that no eye
-  can reach still needs its burn-through rating if the beam can reach it; `rated_for: "diffuse"` in the beam fails.
-- **No more silent defaults.** A missing `laser.wavelength_nm`, `m2`, `beam_diameter_mm` or `focal_length_mm` fails
-  LAS-00 instead of taking FT-1's value (the LSI panel check passes at f = 254 mm and fails at 420 mm).
-  `laser.interlock_channels` must be 1 or more (LAS-11), `laser.min_stable_power_w` is needed with a hardware
-  alignment cap (LAS-14), and `gas.supply.space` is needed (GAS-02).
-- **Circuits:** each gives `receptacle_a` or says `"hardwired": true` (ELE-01), and each says what sheet E1.0 assigns
-  it to (`assigned_to`, `null` if nothing; ELE-02).
-- **Contradictions fail:** `inert_gas: "none"` with cylinders connected (GAS-00); argon flowing with no cylinder
-  connected (GAS-02); a powder named for aluminum or titanium marked `reactive_metal: false` (taken as reactive, so
-  GAS-06 applies); `acceptance: "listed"` for a machine that isn't listed to UL 2011 (ELE-08); and a design with no
-  interlocked panel at all, since the chamber is opened every build (LAS-05).
-- **Type changes** must also restate the rated-panel distance and rating (`enclosure.type`) and the supply's
-  regulator, restraint and location (`gas.supply.kind`). `class1_claim` and `achieved_pl` are left off on purpose:
-  the first is checked against the enclosure type, and LAS-06 and LAS-07 bound the second.
-- **Plates are envelopes.** `"aluminum"` takes 5083's conductivity and 7075's solidus, so 1/4 in. holds to ~1.3 kW
-  (1.7's 6061 gave ~2.3 kW; FT-1's 6061-T6511 bar itself holds to ~2.2 kW). Mild steel takes the 0.86 absorptance
-  of mill scale (3 mm holds to ~330 W, was ~470 W), and copper 0.80 for black oxide. 300–500 W still pass on the
-  baseline's plate.
-- **No crashes.** A 400-digit integer, malformed `_inherited` or `_replaced`, numpy scalars and tuples are read or
-  failed, not raised. `first_print_weeks` raises `ValueError` for `build_weeks` that aren't one finite number or
-  three, `guard_screen`, `beam_irradiance_w_cm2` and `od_diffuse` raise `ValueError` on NaN or negative input, and
-  `bought_machine(power_w=None)` builds a design that fails instead of raising `TypeError`.
-- POW-07's 5 lb is 2.268 kg (was 2.27), POW-13 is marked advisory (it never fails), and LAS-07's text now says what
-  the gate checks.
-- **Effect on the other runs, re-run in `/tmp` with 1.8.** These give the same results as under 1.7:
-  - the optimizer's 132 gate cases, at `00bcc3ec` and at its newest head `2b03991b`;
-  - the controls run's options, 82 at `a3cd95f6` and 89 at `d04e0000`;
-  - this folder's 77 options and 17 chambers.
-
-  The commercial run's three Mastrex machines (MX100, MX100 PRO, MX120) go from "passes once documented" to "fails"
-  (at `9d7b7826` and at its newest head `fcc24a4a`), only on ELE-01, because their new 35 A circuit sets
-  `receptacle_a: None` without saying it is hardwired. Adding `"hardwired": True` to that circuit in
-  `commercial.py`'s `gate_circuits()` gives results identical to 1.7's. (Under 1.9 that circuit also needs a
-  lockable disconnect; see below.)
-
-**1.9 closes 10 more gaps that a third independent review found in 1.8, and asks one more line of the commercial
-run.** The review's probes are tests now (`test_fail_closed_19`). What a caller may notice:
-- **A hardwired circuit needs a lockable disconnect** (ELE-05). With no plug to pull, `electrical.isolation:
-  "cord_and_plug"` doesn't cover it; OSHA 1910.147(c)(2)(iii) asks that isolating devices on new equipment accept a
-  lockout device. OSHA's definitions (1910.147(b)) count a manually operated circuit breaker as an isolating device,
-  so the circuit's own breaker with a breaker lockout device can be the `"lockable_disconnect"`.
-- **`reactive_metal: false` counts only on a powder the gate knows.** The name must be a steel, stainless steel,
-  nickel, cobalt, copper, tungsten or molybdenum alloy (`gate.known_non_reactive()`: 316L, 17-4PH, IN718, CoCrMo,
-  MS1, CuCrZr, GRCop-42 and the like) and must name no reactive metal anywhere. 1.8's screen missed TiAl, NiTi,
-  AZ91D, WE43, Zircaloy-4, 2219 and others. It catches those now, and a name it doesn't know, or no name, is taken as
-  reactive, so GAS-06 applies. A lot number or a year after "lot" or "received" doesn't make a steel reactive. Words
-  in parentheses still count, so "IN718 (Ni-Cr-Fe-Nb-Mo-Ti-Al)" is taken as reactive: give the name alone.
-- **A UL 2011 listing counts only on a bought machine** (`enclosure.type: "commercial_class1"`; POW-11 and ELE-08).
-  1.8 let a box we build claim `UL2011_listed` and skip the field evaluation.
-- **More contradictions fail.** `inert_gas: "none"` with a house line or a process flow fails GAS-00. Argon flowing
-  from cylinders that hold nothing (`gas_m3_each: 0`) fails GAS-02; it had made the full-release check pass at 0 m³.
-- **Every access panel needs a name, and every interlock device the panel it is `on`** (LAS-05, LAS-06). In 1.8 an
-  unnamed device "guarded" an unnamed panel.
-- **A window an eye can reach that `sees: "none"`** is checked for diffuse light, so it needs its OD and distance
-  (LAS-03).
-- **`laser.min_stable_power_w` must be above 0** (LAS-00). A 0 made the hardware-capped eyewear check pass at OD 0.
-- **Circuits:** `assigned_to: ""` fails ELE-02. A new circuit, or one Facilities has confirmed free, no longer needs
-  `assigned_to`.
-- POW-07 triggers at exactly 5 lb (2.26796185 kg); 1.8's `5 * 0.45359237` rounded just above it.
-- **No crashes.**
-  - Overflow and underflow in `guard_screen`, `od_diffuse`, `beam_irradiance_w_cm2` and `first_print_weeks` raise
-    `ValueError`, and a plate the screening can't compute fails LAS-13.
-  - `with_changes` raises `TypeError` for nesting deep enough to recurse, and for a malformed base `_inherited` (0,
-    `False`, `""`, `{}`). It takes numpy values and unhashable names.
-  - A `_replaced` key that isn't a string fails every area's -00 rule instead of crashing the note.
-- **Effect on the other runs, re-run in `/tmp` with 1.9 at their newest heads:**
-  - the optimizer's 132 gate cases at `6069ad85`, which now runs 1.8 itself: identical (72 strict passes, all 132
-    if confirmed);
-  - the controls run's 90 options at `c46b26b8`: identical, apart from one note's wording;
-  - this folder's 77 options, 17 chambers, routes and bundles: identical.
-
-  The commercial run (`7f936efb`) now gives the Mastrex 35 A circuit `"hardwired": True`, as asked after 1.8. But its
-  designs keep the baseline's cord-and-plug isolation, so under 1.9 the MX100, MX100 PRO and MX120 fail ELE-05 even
-  once documented. One more line fixes it. Set `electrical.isolation` to `"lockable_disconnect"` on both of
-  `bought_machine()`'s designs for the 120V-35A class (in `/tmp`, all 45 machines then come out as under 1.8). Whether
-  the circuit's $1,500–5,000 estimate covers a breaker lockout or a disconnect is for that run to say. (Since 1.10,
-  `bought_machine()` sets the lockable disconnect itself for a hardwired circuit, so that run needs no change.)
-
-**1.10 closes 11 more gaps that a fourth independent review found in 1.9.** The review's probes are tests now
-(`test_fail_closed_110`; 18 tests pass). What a caller may notice:
-- **A powder name counts as non-reactive only if all of it is known.** Outside parentheses, every word must be a
-  known steel, nickel, cobalt, copper, tungsten or molybdenum designation, or a plain word: powder, atomized, a lot
-  or a date, a size in µm. 1.9 credited a name with one known word in it, so "W.Nr. 3.7165" (Ti-6Al-4V: the bare
-  "W" matched), "316L/TC4", "IN718/Grade 5" and "Grade 5 Co." passed. Its stainless grades also matched "319-T6", a
-  cast aluminum alloy. The deny screen now catches W.Nr. 3.xxxx light-metal numbers, titanium grades, TC4 and TA15,
-  ADC12 and A6061, EN AC-/AW- aluminum, beryllium copper ("Cu-Be", C17200) and "Alu-Bronze". Aluminum numbers in
-  parentheses count too ("316L (AA2024)"). "Et al" is no longer stripped, because "Fe et Al" hid the Al.
-- **Common names that 1.9 failed now pass:** "IN 718", "IN-718", "17/4 PH", "17–4PH", "316Ti", "316 L",
-  "UNS S31603", "Cu-Cr-Zr", "Co-Cr-Mo", "Inconel® 718", "X2CrNiMo17-12-2", "AISI 4140" and the like. Give the alloy's
-  name alone, with the supplier or lot in parentheses; a name over 200 characters is taken as reactive.
-- **Titanium, magnesium, zirconium and lithium powders need argon** (GAS-06). They react with nitrogen, and 1.9
-  passed Ti-6Al-4V and AZ91D under nitrogen. Nitrogen still counts for an aluminum alloy or a known non-reactive
-  powder (1.11: only for a known non-reactive powder). This is a conservative program rule: NFPA 484, where such a rule would sit, wasn't read.
-- **A circuit marked new that E1.0 assigns to an instrument** still needs Facilities' confirmation (ELE-02); 1.9 let
-  `new: true` override it. A circuit can't be both hardwired and on a receptacle (ELE-01).
-- **Two panels can't share a name** (LAS-05). With names stripped of spaces in 1.9, panels "lid" and "lid " shared
-  one device.
-- **`inert_gas: "none"` must state `gas.supply.connected` and `gas.process_flow_lpm`** (as 0; GAS-00).
-- **Helpers:** `laser_numbers`, `nohd_m`, `od_needed`, `od_diffuse` (including `rho`), `o2_after_release`,
-  `o2_steady` and `o2_after_hours` raise `ValueError` on a non-finite, negative or zero argument where it matters (1.9
-  returned 34.5 % O₂ for a negative release). `first_print_weeks` raises `ValueError` for a list that contains
-  itself, and `check(areas=...)` raises `ValueError` for any malformed `areas`.
-- `bought_machine(circuits=[...])` gives a hardwired circuit `isolation: "lockable_disconnect"`. The lab installs it;
-  a breaker lockout can serve.
-- **Effect on the other runs, re-run in `/tmp` with 1.10:**
-  - the optimizer's 132 gate cases at `6069ad85`: identical to 1.8 (72 strict passes, all 132 if confirmed);
-  - the controls run's 90 options at `c46b26b8`: identical, apart from one note's wording;
-  - the commercial run's 45 machines at `7f936efb`, as they are: identical to 1.8;
-  - this folder's 77 options, 17 chambers, routes and bundles: identical.
-
-**1.11 closes 9 more gaps that a fifth independent review found in 1.10, and one more found while checking them.**
-The probes are tests now (`test_fail_closed_111`; 19 tests pass). What a caller may notice:
-- **Every reactive powder needs argon** (GAS-06). Nitrogen counts only for a powder marked non-reactive that the
-  gate knows to be non-reactive. 1.10 let an aluminum alloy use nitrogen, and its aluminum test read titanium alloys
-  named by their aluminum ("6Al-4V ELI", "3Al-2.5V", "48Al-2Cr-2Nb") as aluminum. AlSi10Mg under nitrogen now fails
-  too. It is still a conservative program rule (NFPA 484 wasn't read), and no run in the study uses nitrogen.
-- **Words in parentheses must be plain or known too.** 1.10 dropped what was in parentheses and left it to the
-  reactive-name screen, which doesn't know every reactive alloy, so "IN 625 (Silumin)", "316L (BT6)" and
-  "316L (C103)" passed as non-reactive. Inside parentheses a word now has to be a plain one, a known designation
-  ("316L (1.4404)") or one of a few powder suppliers (Carpenter, Sandvik Osprey, EOS, Höganäs, Oerlikon and the
-  like); an unclosed parenthesis is unknown. Of the review's 127,699 names built from 91 reactive and 35
-  non-reactive ones, none that contains a reactive name is known now, and every plain non-reactive name still is.
-- **Look-alike letters.** A name with letters outside plain ASCII after normalization (a Cyrillic "Т" in "Тi-6Al-4V",
-  a dotless ı) is taken as reactive, and invisible characters (a zero-width space or soft hyphen inside "Ti") are
-  dropped before the screens read the name. ™ and ® are dropped before normalization, so "Stellite™ 6" is known
-  again and "17-4PH (Ti™)" names titanium.
-- **More aluminum names:** "Duralumin", "7075Al", and 4047, 4043, 4032, 2195, 2099, 2050, 2139, 6013 and 7020. The
-  allow-list no longer takes a reactive symbol or a run of digits stuck onto a known designation ("Haynes 282Ti",
-  "18Ni3002195", "CuZr702", "Hastelloy X2195").
-- **Sizes:** digits count as a powder size only as one or two numbers of up to three digits before um, micron or
-  mesh ("15-45 µm", "45um"), so "316L/4047 15-45 um" is no longer known. "Maraging 300", "Nickel 200", "17-4PH SS"
-  and "316L 15-45µm", which 1.10 failed, are known.
-- **LAS-05's duplicate-name check is linear** (16,000 panels took 2 s, now 0.04 s). `laser_numbers` raises
-  `ValueError` instead of returning infinity for a wavelength of 1e-150 nm, and `od_needed` doesn't go below 0 (as
-  `od_diffuse`).
-- **Effect on the other runs, re-run in `/tmp` at their newest heads with 1.10 and with 1.11:**
-  - the optimizer's 132 gate cases at `51bb9a7b`, which now runs 1.10 itself: identical (72 strict passes, all 132
-    if confirmed);
-  - the controls run's 92 options at `4d3939d2`: identical;
-  - the commercial run's 49 rows at `3a0c5653`: identical;
-  - the chamber run's own check of its 18 options at `667c7a5e` (CH-16 now has 3/8 in. 6061 walls, and CH-18 is a
-    steel-walled portal): identical, with 17 passing and CH-11 failing LAS-01;
-  - this folder's 77 options, 17 chambers, routes and bundles: identical. `siblings.py` now reads the chamber run at
-    `667c7a5e`, which adds CH-18; it passes, like CH-16, with the beam-catch plate.
+**The gate fails closed (since 1.6).** A design that leaves out, misspells or contradicts an input fails that area's
+-00 rule or the rule that needs it, instead of passing by default; a type change (`enclosure.type`,
+`gas.supply.kind`) must restate the fields that depend on it (`gate.TYPE_DEPENDENT`), and a non-reactive powder counts
+only by name (`gate.NON_REACTIVE_POWDERS`, 1.12). Six independent reviews probed it for false passes and crashes, and
+their probes are tests. Since 1.13 a panel's or window's rating is compared with the beam's power density times the
+EN 12254 beam-size factor (`gate.rating_irradiance_w_cm2`), as PR 419 rates its barriers. [Version notes](#version-notes-what-each-gate-version-changed-for-callers) at the end say what
+each version changed and what it did to the other runs' results; 1.12 and 1.13 changed none of them.
 
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
   design still needs (with week estimates), `approval_weeks` (`parallel`: the longest approval track, which runs
@@ -304,23 +127,27 @@ The probes are tests now (`test_fail_closed_111`; 19 tests pass). What a caller 
   - 1.4: wider approval estimates after Edison's query, and `LSO_CUSTOM` for a lab-built enclosure.
   - 1.5: `LSO_CUSTOM` is reported under the key `LSO`, with `"variant": "LSO_CUSTOM"`, so callers that group needs by
     key (the optimizer's `gatelink.needs_weeks`) still count it. Need keys are always from `gate.NEED_KEYS`.
-  - 1.6: fails closed (schema validation and the -00 rules, above), the NHZ corrected by √2, and the rule fixes the
+  - 1.6: fails closed (schema validation and the -00 rules), the NHZ corrected by √2, and the rule fixes the
     independent review asked for.
   - 1.7: LAS-13 screens the beam-catch plate at the design's power (`guard_screen`, PR 266's steady-state model with
     the hot absorptance) instead of 1.6's flat 300 W limit, which no calculation supported. `thick_metal` needs
     `scan_cone_material` and `scan_cone_thickness_mm`; the baseline states FT-1's 1/4 in. 6061 plate, which held to
     ~2.3 kW in 1.7 (~1.3 kW in 1.8, see below). 3 mm 304 stainless, which 1.0–1.6 counted as thick, holds only to
     ~140 W.
-  - 1.8: the second review's 15 findings (above): the maker's certification only on a bought enclosure, windows,
+  - 1.8: the second review's 15 findings: the maker's certification only on a bought enclosure, windows,
     optics and other inputs that defaulted to the favorable case, contradictions, more type-dependent fields,
     envelope plate properties, and inputs that crashed.
-  - 1.9: the third review's 10 findings (above): a lockable disconnect for a hardwired circuit, an allow-list for
+  - 1.9: the third review's 10 findings: a lockable disconnect for a hardwired circuit, an allow-list for
     non-reactive powders (`known_non_reactive()`), a listing only on a bought machine, named panels and devices,
     more contradictions, and the helpers' overflow and recursion crashes.
-  - 1.10: the fourth review's 11 findings (above): the whole powder name must be known, argon for titanium and
+  - 1.10: the fourth review's 11 findings: the whole powder name must be known, argon for titanium and
     magnesium, unique panel names, a new circuit's stated assignment, the "none" gas path, and validated helpers.
-  - 1.11: the fifth review's 9 findings and one more (above): argon for every reactive powder, words in parentheses
+  - 1.11: the fifth review's 9 findings and one more: argon for every reactive powder, words in parentheses
     checked, look-alike letters, more aluminum names, sizes, and a linear duplicate-name check.
+  - 1.12: the sixth review's 27 names: a non-reactive flag counts only on a name from the closed list
+    `gate.NON_REACTIVE_POWDERS`, matched whole; the name parser of 1.8–1.11 is gone.
+  - 1.13: panel and window ratings with the EN 12254 beam-size factor (`rating_irradiance_w_cm2`,
+    `beam_size_factor`; optional `enclosure.panel_rated_beam_mm` and `windows[].rated_beam_mm`), from PR 419.
   
   [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
@@ -576,7 +403,7 @@ lead text is in the CSV's notes.
 | SAF-WIN-LSI438 | camera_window | alt | Laser window, OD 7+ at 1060-1100 nm, 12 x 12 in. acrylic (no power rating: diffuse views only) | Laser Safety Industries: 100-438-001 | $236 ($231–$246) | 8 (5–10) | pass | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-window-acrylic-438-diode-ir-fiber) |
 | SAF-WIN-KG5 | camera_window | alt | KG-5 laser glass, OD 6+ at 1000-1086 nm, 6.5 x 6.5 in., 3.2 mm | Phillips Safety: POL-KG5-0-165X165 | $664 ($654–$679) | 14 (7–28) | pass | [quote, 2026-12-12](https://phillips-safety.com/shop/laser/laser-safety-windows/glass-laser-window/kg-5-laser-glass-window/) |
 | SAF-WIN-FILM | camera_window | alt | 1064 nm window film, 0.5 m x 1 m (water-adhered onto polycarbonate) | OptoSigma: YLC-1Plus(0.5M) | $865 ($855–$880) | 18 (14–21) | **fail** | [quote, 2026-12-12](https://www.optosigma.com/us_en/laser-shield-window-film-266-355nm-808nm-12um.html) |
-| SAF-ENC-LSI-HARDWALL | laser_enclosure | alt | Class 1 enclosure built from rated sheets: 5 LSI hardwall sheets (24 x 36 x 0.125 in., 4,000 W/cm² for 100 s at 1064 nm) on a T-slot frame, interlocked door, a NoIR window, every wall >= 0.3 m from the focus | Laser Safety Industries + NoIR + (T-slot supplier): 100-SW-001 24x36 x5 + YAGW125-1 + frame and hinges | $2,756 ($2,458–$3,182) | 9 (5–14) | pass | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-hardwall-barrier-material-sheets) |
+| SAF-ENC-LSI-HARDWALL | laser_enclosure | alt | Class 1 enclosure built from rated sheets: 5 LSI hardwall sheets (24 x 36 x 0.125 in., 4,000 W/cm² for 100 s at 1064 nm) on a T-slot frame, interlocked door, a NoIR window, every wall >= 0.3 m from the focus | Laser Safety Industries + NoIR + (T-slot supplier): 100-SW-001 24x36 x5 + YAGW125-1 + frame and hinges | $2,756 ($2,458–$3,182) | 9 (5–14) | **fail** | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-hardwall-barrier-material-sheets) |
 | SAF-ENC-CLASS1-BOUGHT | laser_enclosure | alt | A Class 1 enclosure certified by its maker for >= 300 W (e.g. Lasermet Laser Castle Lite or Active Lucas table-top) | Lasermet (quote only): (quote) | $13,694 ($5,135–$33,735) | 56 (28–84) | pass | [estimate, 2026-12-12](https://www.lasermet.com/us/?p=500) |
 | SAF-ENC-ENGRAVER-COVER | laser_enclosure | alt | Fiber-marker protective enclosure with LED light (sheet steel, no stated OD or Class 1 rating) | Cloudray: FM14LPCLFA1-USA | $381 ($381–$381) | 8 (5–10) | **fail** | [quote, 2026-12-12](https://www.cloudraylaser.com/products/cloudray-lasersafe-enclosure-with-led-light-avaliable-for-all-litemarker) |
 | SAF-FABRIC-THORLABS | laser_enclosure | alt | Laser-safety fabric panels for rail enclosures, EN 12254 D AB6 at 1050-1400 nm | Thorlabs: LPCE21B + LPCEF fastener kit | $178 ($168–$183) | 5 (3–7) | **fail** | [quote, 2026-12-12](https://www.thorlabs.com/laser-safety-fabric-panels-for-optical-enclosures) |
@@ -792,7 +619,7 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
-### B2. Beam-catch screening at the laser's power (gate 1.11, guard_screen; Edison task d071c346 in sources.md)
+### B2. Beam-catch screening at the laser's power (gate 1.13, guard_screen; Edison task d071c346 in sources.md)
 
 | Quantity | Value | Basis |
 |---|---|---|
@@ -828,6 +655,23 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | cold-rolled steel 1.2 mm (typical cabinet panel) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 2 s; melts at cold absorptance | PR 266 §2 screening |
 | 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 4.4 s; melts at cold absorptance | PR 266 §2 screening |
 | Reading | a cabinet's sheet-steel walls hold a stationary 300 W beam for seconds at most by this screen, so a bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the beam held inside an inner opaque chamber (as in the box) | estimate |
+
+### D2. Rated panels and windows with the EN 12254 beam-size factor (gate 1.13, rating_irradiance_w_cm2; PR 419's method)
+
+| Quantity | Value | Basis |
+|---|---|---|
+| Stalled 300 W beam at 0.17 m past the focus (1/e diameter 2.4 mm) | 19,562 W/cm² as a 1 mm equivalent (peak 6,818 W/cm², factor 2.9) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 0.3 m past the focus (1/e diameter 4.2 mm) | 12,586 W/cm² as a 1 mm equivalent (peak 2,190 W/cm², factor 5.7) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 0.5 m past the focus (1/e diameter 7.0 mm) | 8,464 W/cm² as a 1 mm equivalent (peak 789 W/cm², factor 10.7) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 0.86 m past the focus (1/e diameter 12.0 mm) | 5,555 W/cm² as a 1 mm equivalent (peak 267 W/cm², factor 20.8) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 1.16 m past the focus (1/e diameter 16.1 mm) | 4,023 W/cm² as a 1 mm equivalent (peak 147 W/cm², factor 27.5) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 1.63 m past the focus (1/e diameter 22.7 mm) | 2,038 W/cm² as a 1 mm equivalent (peak 74 W/cm², factor 27.5) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 2.14 m past the focus (1/e diameter 29.8 mm) | 1,182 W/cm² as a 1 mm equivalent (peak 43 W/cm², factor 27.5) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| LSI hardwall sheet, 4,000 W/cm² for 100 s (1 mm test beam): holds a stalled 300 W beam from | 1.16 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
+| Lasermet Laser Castle panel, 17,000 W/cm² (170 MW/m²) for 100 s (tested on 4 mm², taken as 1 mm): holds a stalled 300 W beam from | 0.20 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
+| NoIR YAGW125 or Kentek ACR-A5151G window, 300 W/cm² for 100 s: holds a stalled 300 W beam from | 4.25 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
+| EN 12254 D AB6 curtain or panel, 2,500 W/cm² as PR 419 reads it: holds a stalled 300 W beam from | 1.47 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
+| LSI hardwall at 0.3 m: the test beam its rating would need | >= 2.55 mm (1/e) | solved with rating_irradiance_w_cm2(300, 0.3, d) = 4,000 W/cm²; day0/requests.md asks LSI |
 
 ### E. Argon in CB 154 (well mixed, no fresh-air credit)
 
@@ -888,18 +732,20 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
 - The gate checks that a design is well formed and meets the rules; it can't tell that a well-formed value is wrong
   (a window's OD typed as 7 when it is 5). An independent review of 1.5 (2026-12-12) found inputs that passed by
   default; 1.6 fails them, and the review's probes are tests. It also found the √2 error in the NHZ, which 1.6
-  corrects. A second independent review, of 1.7, found 15 more (see "1.8 closes 15 more gaps"); 1.8 fails or
-  handles them, and their probes are tests too. A third, of 1.8, found 10 more (see "1.9 closes 10 more gaps"),
-  which 1.9 fails or handles, a fourth, of 1.9, found 11 more, which 1.10 fails or handles, and a fifth, of 1.10,
-  found 9 more, which 1.11 fails or handles. What remains:
+  corrects. A second independent review, of 1.7, found 15 more (see "Version notes" at the end); 1.8 fails or
+  handles them, and their probes are tests too. A third, of 1.8, found 10 more (see "Version notes"),
+  which 1.9 fails or handles, a fourth, of 1.9, found 11 more, which 1.10 fails or handles, a fifth, of 1.10,
+  found 9 more, which 1.11 fails or handles, and a sixth, of 1.11, found 27 more powder names, which 1.12's closed
+  list fails. What remains:
   - a design merged onto the baseline inherits FT-1's optics unless it restates them (f = 420 mm would change the
     LSI panel check); since 1.8 an optic left as `None` fails instead;
-  - the powder screens read the name, not a materials database. Since 1.9 a non-reactive flag counts only on a name
-    from a short list of steel, nickel, cobalt, copper, tungsten and molybdenum families (`known_non_reactive()`), so
-    an unusual name is taken as reactive. A name that is simply false ("316L" for an aluminum powder) is still
-    believed, and so is a family name with any number up to three digits ("Inconel 356", though 356 is a cast
-    aluminum alloy). A non-reactive powder still gets every powder rule (POW-01 to POW-12 apply to any metal powder);
-    the flag only lifts GAS-06's inert chamber and its O₂ interlock;
+  - the powder check reads the name, not a materials database. Since 1.12 a non-reactive flag counts only on one of
+    the 74 names in `gate.NON_REACTIVE_POWDERS`, matched whole, so any other name, or a listed one with a size or lot
+    added, is taken as reactive (a false fail that only asks for argon). A name that is simply false ("316L" for an
+    aluminum powder) is still believed. The list's line between non-reactive and reactive (at most about 1 %
+    aluminum or titanium) is this run's, not a standard's: NFPA 484 wasn't read. A non-reactive powder still gets
+    every powder rule (POW-01 to POW-12 apply to any metal powder); the flag only lifts GAS-06's inert chamber and its
+    O₂ interlock;
   - the gate takes `tool_free` and the panel names as given, and can't tell which panel is opened every build. A
     design that marks the lid as needing tools, leaves it without an interlock and interlocks only the beam tube
     passes LAS-05. The LSO's review of the drawings has to catch that;
@@ -909,6 +755,14 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
     an enclosure described as a bought `commercial_class1` machine with a UL 2011 listing is treated as one;
   - with a single-loop laser, the second safety output must remove power or close a shutter; the gate notes this
     but has no field to check it, and `achieved_pl` is the designer's estimate;
+  - the beam-size factor (1.13) was fitted on eyewear plastics (Gappenach et al. 2015); using it for panels and
+    windows is an estimate, PR 419's and this gate's. The makers' test reports at our beam sizes decide, and a rating
+    with no stated test beam is taken as a 1 mm one. The two runs also read EN 12254's AB6 differently (about
+    100 W/cm² here, 2,500 W/cm² in PR 419); the Thorlabs fabric fails at 300 W either way;
+  - eyewear is checked for its OD, not its damage rating. PR 419 found that FT-1's LG1 glasses (EN 207 D LB6) hold the
+    collimated 300 W beam only up to 98 W, and that no 1 µm eyewear it read is rated higher, so its rule is to keep
+    the laser at 30 W or less with the beam path open. The gate can't check a procedure; `day0/requests.md` asks the
+    LSO whether that cap must be in hardware;
   - the plate envelopes are conservative for a known alloy (FT-1's 6061 bar holds to ~2.2 kW, the envelope says
     ~1.3 kW), and the screening assumes conduction; nhz.py §B2 checks that for FT-1's geometry (a steel catch above
     ~425 W at deck level would be past the keyhole threshold), but the gate doesn't know a plate's distance from the
@@ -918,3 +772,266 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
     1.5 kW with no perforation, and FT-1's stalled beam stays in conduction mode. It is still a screening, though.
     IEC 60825-4 qualifies a guard by test (six samples or more), and published burn-through data at 300–500 W on
     mm-size spots weren't found.
+
+## Version notes: what each gate version changed for callers
+
+Oldest first. The API (names and return shapes) is the same since 1.0; the short list under "How the other runs call it" has one line per version.
+
+**1.6 fails closed, and that can turn a caller's pass into a fail.** An independent review of 1.5 found about 40
+inputs that passed and a dozen that crashed: `key_switch: 0`, `secured: "no"`, `listing: "CE_marked"`, a misspelled
+key, `inert_gas: "none"`, NaN, a window "rated for direct" with no rating numbers, `thick_metal` at any power, and
+more. Now `check()` validates the design first (`gate.SCHEMA`, `gate.validate()`), and each
+problem fails the area's new -00 rule (LAS-00, GAS-00, POW-00, ELE-00); an area that raises fails its -00 rule
+instead of crashing. All of the review's probes are tests now (`test_fail_closed`). What a caller may notice:
+- **Changing `enclosure.type` alone now fails LAS-00.** Restate `wall_material`, `wall_thickness_mm`,
+  `scan_cone_surfaces`, `scan_cone_material`, `scan_cone_thickness_mm` (1.7), `access_panels`, `windows` and
+  `beam_path_enclosed` (`gate.TYPE_DEPENDENT`; `None` counts as stated). Ready-made `changes` for 17 chamber
+  architectures, including the 12 in. cube (CH-07), are in
+  [`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json). The same holds for `gas.supply.kind` and
+  `interlocks.logic.part`/`kind`.
+- **What this does to the optimizer's front** (branch `claude/pareto-optimizer-20261212`). Every row it evaluates
+  (215,462 in `pareto.csv.gz` at `00bcc3ec`) reduces to 132 distinct gate cases. These were re-run in `/tmp` with
+  this branch's gate, at `c204d4ef` (which carried gate 1.2) and at `00bcc3ec` (gate 1.5):
+  - Under 1.6, 108 of the 132 "pass if confirmed" results turned to fail: every design with a laser above 300 W on
+    LAS-13, and every cube on LAS-00.
+  - Under 1.7 the 66 box cases come out as before, and the 66 cubes fail only LAS-00, because `gate_design` sets just
+    `{"type": "vacuum_chamber"}`. That is the intended result: inheriting FT-1's lid and beam-tube switches for a
+    chamber with a front door would be a false pass.
+  - Restating the cube as CH-07 does (two lines in `gatelink.gate_design`) brings all 132 back to their earlier
+    results, rule for rule:
+
+  ```python
+  cube = next(r for r in json.load(open("desktop-lpbf/pareto/safety/out/sibling-chamber-gate.json"))["results"]
+              if r["option_id"] == "CH-07")["changes"]
+  ch["enclosure"], ch["interlocks"] = cube["enclosure"], cube["interlocks"]   # in place of {"type": "vacuum_chamber"}
+  ```
+
+  The controls run (82 options, gate read live from this branch) and the commercial run (44 machines, pinned to 1.3)
+  give the same results under 1.7 as before.
+- `first_print_weeks()` returns `None` for a design that fails (a failing design drops the needs of the rules it
+  fails, so its weeks looked shorter), and it accepts one number for `build_weeks`.
+- `check(d, areas=())` raises `ValueError`.
+- New optional fields: `room.supply_space_monitor` (cylinders in another space need their own monitor) and
+  `powder.maq_kg` (needed at 5 lb or more of powder).
+- Stricter rules: POW-03 fails `open_with_lev` as its text says; ELE-07 fails a non-Class 2 safety supply; LAS-07
+  fails a single-channel device; a deficiency alarm must be set at 19.5–20.9 % O₂; the hardware-capped eyewear check
+  uses `laser.min_stable_power_w` too.
+- **The NHZ was √2 short.** Z136.1's formula takes 1/e beam angles and 1.0–1.5 gave it 1/e² ones (as PR 266's
+  `safety_calcs.py` and FT-1's `day0/lso_numbers.py` do): at 300 W it is 199 m from the focus, not 140 m; 188 m
+  specular; 28 m from a bare fiber; 13 km collimated. No rule used the NHZ, and the ODs and irradiances were
+  right.
+
+**1.8 closes 15 more gaps that a second independent review found in 1.7, and changes one result in another run.**
+The review's probes are tests now (`test_fail_closed_18`), and its independent recomputation of the NHZ, ODs,
+irradiance, O₂ and plate numbers matched the gate's. What a caller may notice:
+- **A maker's Class 1 certification counts only on a `commercial_class1` enclosure** rated for the laser's power.
+  1.7 accepted `class1_claim: "maker_certified"` on any enclosure, so a box we build could claim it and skip LAS-13's
+  plate screening (0.5 mm 304 passed at 2 kW).
+- **Windows:** one that doesn't say what it `sees` is taken to see the direct beam (1.7 skipped it); one that no eye
+  can reach still needs its burn-through rating if the beam can reach it; `rated_for: "diffuse"` in the beam fails.
+- **No more silent defaults.** A missing `laser.wavelength_nm`, `m2`, `beam_diameter_mm` or `focal_length_mm` fails
+  LAS-00 instead of taking FT-1's value (the LSI panel check passes at f = 254 mm and fails at 420 mm).
+  `laser.interlock_channels` must be 1 or more (LAS-11), `laser.min_stable_power_w` is needed with a hardware
+  alignment cap (LAS-14), and `gas.supply.space` is needed (GAS-02).
+- **Circuits:** each gives `receptacle_a` or says `"hardwired": true` (ELE-01), and each says what sheet E1.0 assigns
+  it to (`assigned_to`, `null` if nothing; ELE-02).
+- **Contradictions fail:** `inert_gas: "none"` with cylinders connected (GAS-00); argon flowing with no cylinder
+  connected (GAS-02); a powder named for aluminum or titanium marked `reactive_metal: false` (taken as reactive, so
+  GAS-06 applies); `acceptance: "listed"` for a machine that isn't listed to UL 2011 (ELE-08); and a design with no
+  interlocked panel at all, since the chamber is opened every build (LAS-05).
+- **Type changes** must also restate the rated-panel distance and rating (`enclosure.type`) and the supply's
+  regulator, restraint and location (`gas.supply.kind`). `class1_claim` and `achieved_pl` are left off on purpose:
+  the first is checked against the enclosure type, and LAS-06 and LAS-07 bound the second.
+- **Plates are envelopes.** `"aluminum"` takes 5083's conductivity and 7075's solidus, so 1/4 in. holds to ~1.3 kW
+  (1.7's 6061 gave ~2.3 kW; FT-1's 6061-T6511 bar itself holds to ~2.2 kW). Mild steel takes the 0.86 absorptance
+  of mill scale (3 mm holds to ~330 W, was ~470 W), and copper 0.80 for black oxide. 300–500 W still pass on the
+  baseline's plate.
+- **No crashes.** A 400-digit integer, malformed `_inherited` or `_replaced`, numpy scalars and tuples are read or
+  failed, not raised. `first_print_weeks` raises `ValueError` for `build_weeks` that aren't one finite number or
+  three, `guard_screen`, `beam_irradiance_w_cm2` and `od_diffuse` raise `ValueError` on NaN or negative input, and
+  `bought_machine(power_w=None)` builds a design that fails instead of raising `TypeError`.
+- POW-07's 5 lb is 2.268 kg (was 2.27), POW-13 is marked advisory (it never fails), and LAS-07's text now says what
+  the gate checks.
+- **Effect on the other runs, re-run in `/tmp` with 1.8.** These give the same results as under 1.7:
+  - the optimizer's 132 gate cases, at `00bcc3ec` and at its newest head `2b03991b`;
+  - the controls run's options, 82 at `a3cd95f6` and 89 at `d04e0000`;
+  - this folder's 77 options and 17 chambers.
+
+  The commercial run's three Mastrex machines (MX100, MX100 PRO, MX120) go from "passes once documented" to "fails"
+  (at `9d7b7826` and at its newest head `fcc24a4a`), only on ELE-01, because their new 35 A circuit sets
+  `receptacle_a: None` without saying it is hardwired. Adding `"hardwired": True` to that circuit in
+  `commercial.py`'s `gate_circuits()` gives results identical to 1.7's. (Under 1.9 that circuit also needs a
+  lockable disconnect; see below.)
+
+**1.9 closes 10 more gaps that a third independent review found in 1.8, and asks one more line of the commercial
+run.** The review's probes are tests now (`test_fail_closed_19`). What a caller may notice:
+- **A hardwired circuit needs a lockable disconnect** (ELE-05). With no plug to pull, `electrical.isolation:
+  "cord_and_plug"` doesn't cover it; OSHA 1910.147(c)(2)(iii) asks that isolating devices on new equipment accept a
+  lockout device. OSHA's definitions (1910.147(b)) count a manually operated circuit breaker as an isolating device,
+  so the circuit's own breaker with a breaker lockout device can be the `"lockable_disconnect"`.
+- **`reactive_metal: false` counts only on a powder the gate knows.** The name must be a steel, stainless steel,
+  nickel, cobalt, copper, tungsten or molybdenum alloy (`gate.known_non_reactive()`: 316L, 17-4PH, IN718, CoCrMo,
+  MS1, CuCrZr, GRCop-42 and the like) and must name no reactive metal anywhere. 1.8's screen missed TiAl, NiTi,
+  AZ91D, WE43, Zircaloy-4, 2219 and others. It catches those now, and a name it doesn't know, or no name, is taken as
+  reactive, so GAS-06 applies. A lot number or a year after "lot" or "received" doesn't make a steel reactive. Words
+  in parentheses still count, so "IN718 (Ni-Cr-Fe-Nb-Mo-Ti-Al)" is taken as reactive: give the name alone.
+- **A UL 2011 listing counts only on a bought machine** (`enclosure.type: "commercial_class1"`; POW-11 and ELE-08).
+  1.8 let a box we build claim `UL2011_listed` and skip the field evaluation.
+- **More contradictions fail.** `inert_gas: "none"` with a house line or a process flow fails GAS-00. Argon flowing
+  from cylinders that hold nothing (`gas_m3_each: 0`) fails GAS-02; it had made the full-release check pass at 0 m³.
+- **Every access panel needs a name, and every interlock device the panel it is `on`** (LAS-05, LAS-06). In 1.8 an
+  unnamed device "guarded" an unnamed panel.
+- **A window an eye can reach that `sees: "none"`** is checked for diffuse light, so it needs its OD and distance
+  (LAS-03).
+- **`laser.min_stable_power_w` must be above 0** (LAS-00). A 0 made the hardware-capped eyewear check pass at OD 0.
+- **Circuits:** `assigned_to: ""` fails ELE-02. A new circuit, or one Facilities has confirmed free, no longer needs
+  `assigned_to`.
+- POW-07 triggers at exactly 5 lb (2.26796185 kg); 1.8's `5 * 0.45359237` rounded just above it.
+- **No crashes.**
+  - Overflow and underflow in `guard_screen`, `od_diffuse`, `beam_irradiance_w_cm2` and `first_print_weeks` raise
+    `ValueError`, and a plate the screening can't compute fails LAS-13.
+  - `with_changes` raises `TypeError` for nesting deep enough to recurse, and for a malformed base `_inherited` (0,
+    `False`, `""`, `{}`). It takes numpy values and unhashable names.
+  - A `_replaced` key that isn't a string fails every area's -00 rule instead of crashing the note.
+- **Effect on the other runs, re-run in `/tmp` with 1.9 at their newest heads:**
+  - the optimizer's 132 gate cases at `6069ad85`, which now runs 1.8 itself: identical (72 strict passes, all 132
+    if confirmed);
+  - the controls run's 90 options at `c46b26b8`: identical, apart from one note's wording;
+  - this folder's 77 options, 17 chambers, routes and bundles: identical.
+
+  The commercial run (`7f936efb`) now gives the Mastrex 35 A circuit `"hardwired": True`, as asked after 1.8. But its
+  designs keep the baseline's cord-and-plug isolation, so under 1.9 the MX100, MX100 PRO and MX120 fail ELE-05 even
+  once documented. One more line fixes it. Set `electrical.isolation` to `"lockable_disconnect"` on both of
+  `bought_machine()`'s designs for the 120V-35A class (in `/tmp`, all 45 machines then come out as under 1.8). Whether
+  the circuit's $1,500–5,000 estimate covers a breaker lockout or a disconnect is for that run to say. (Since 1.10,
+  `bought_machine()` sets the lockable disconnect itself for a hardwired circuit, so that run needs no change.)
+
+**1.10 closes 11 more gaps that a fourth independent review found in 1.9.** The review's probes are tests now
+(`test_fail_closed_110`; 18 tests pass). What a caller may notice:
+- **A powder name counts as non-reactive only if all of it is known.** Outside parentheses, every word must be a
+  known steel, nickel, cobalt, copper, tungsten or molybdenum designation, or a plain word: powder, atomized, a lot
+  or a date, a size in µm. 1.9 credited a name with one known word in it, so "W.Nr. 3.7165" (Ti-6Al-4V: the bare
+  "W" matched), "316L/TC4", "IN718/Grade 5" and "Grade 5 Co." passed. Its stainless grades also matched "319-T6", a
+  cast aluminum alloy. The deny screen now catches W.Nr. 3.xxxx light-metal numbers, titanium grades, TC4 and TA15,
+  ADC12 and A6061, EN AC-/AW- aluminum, beryllium copper ("Cu-Be", C17200) and "Alu-Bronze". Aluminum numbers in
+  parentheses count too ("316L (AA2024)"). "Et al" is no longer stripped, because "Fe et Al" hid the Al.
+- **Common names that 1.9 failed now pass:** "IN 718", "IN-718", "17/4 PH", "17–4PH", "316Ti", "316 L",
+  "UNS S31603", "Cu-Cr-Zr", "Co-Cr-Mo", "Inconel® 718", "X2CrNiMo17-12-2", "AISI 4140" and the like. Give the alloy's
+  name alone, with the supplier or lot in parentheses; a name over 200 characters is taken as reactive.
+- **Titanium, magnesium, zirconium and lithium powders need argon** (GAS-06). They react with nitrogen, and 1.9
+  passed Ti-6Al-4V and AZ91D under nitrogen. Nitrogen still counts for an aluminum alloy or a known non-reactive
+  powder (1.11: only for a known non-reactive powder). This is a conservative program rule: NFPA 484, where such a rule would sit, wasn't read.
+- **A circuit marked new that E1.0 assigns to an instrument** still needs Facilities' confirmation (ELE-02); 1.9 let
+  `new: true` override it. A circuit can't be both hardwired and on a receptacle (ELE-01).
+- **Two panels can't share a name** (LAS-05). With names stripped of spaces in 1.9, panels "lid" and "lid " shared
+  one device.
+- **`inert_gas: "none"` must state `gas.supply.connected` and `gas.process_flow_lpm`** (as 0; GAS-00).
+- **Helpers:** `laser_numbers`, `nohd_m`, `od_needed`, `od_diffuse` (including `rho`), `o2_after_release`,
+  `o2_steady` and `o2_after_hours` raise `ValueError` on a non-finite, negative or zero argument where it matters (1.9
+  returned 34.5 % O₂ for a negative release). `first_print_weeks` raises `ValueError` for a list that contains
+  itself, and `check(areas=...)` raises `ValueError` for any malformed `areas`.
+- `bought_machine(circuits=[...])` gives a hardwired circuit `isolation: "lockable_disconnect"`. The lab installs it;
+  a breaker lockout can serve.
+- **Effect on the other runs, re-run in `/tmp` with 1.10:**
+  - the optimizer's 132 gate cases at `6069ad85`: identical to 1.8 (72 strict passes, all 132 if confirmed);
+  - the controls run's 90 options at `c46b26b8`: identical, apart from one note's wording;
+  - the commercial run's 45 machines at `7f936efb`, as they are: identical to 1.8;
+  - this folder's 77 options, 17 chambers, routes and bundles: identical.
+
+**1.11 closes 9 more gaps that a fifth independent review found in 1.10, and one more found while checking them.**
+The probes are tests now (`test_fail_closed_111`; 19 tests pass). What a caller may notice:
+- **Every reactive powder needs argon** (GAS-06). Nitrogen counts only for a powder marked non-reactive that the
+  gate knows to be non-reactive. 1.10 let an aluminum alloy use nitrogen, and its aluminum test read titanium alloys
+  named by their aluminum ("6Al-4V ELI", "3Al-2.5V", "48Al-2Cr-2Nb") as aluminum. AlSi10Mg under nitrogen now fails
+  too. It is still a conservative program rule (NFPA 484 wasn't read), and no run in the study uses nitrogen.
+- **Words in parentheses must be plain or known too.** 1.10 dropped what was in parentheses and left it to the
+  reactive-name screen, which doesn't know every reactive alloy, so "IN 625 (Silumin)", "316L (BT6)" and
+  "316L (C103)" passed as non-reactive. Inside parentheses a word now has to be a plain one, a known designation
+  ("316L (1.4404)") or one of a few powder suppliers (Carpenter, Sandvik Osprey, EOS, Höganäs, Oerlikon and the
+  like); an unclosed parenthesis is unknown. Of the review's 127,699 names built from 91 reactive and 35
+  non-reactive ones, none that contains a reactive name is known now, and every plain non-reactive name still is.
+- **Look-alike letters.** A name with letters outside plain ASCII after normalization (a Cyrillic "Т" in "Тi-6Al-4V",
+  a dotless ı) is taken as reactive, and invisible characters (a zero-width space or soft hyphen inside "Ti") are
+  dropped before the screens read the name. ™ and ® are dropped before normalization, so "Stellite™ 6" is known
+  again and "17-4PH (Ti™)" names titanium.
+- **More aluminum names:** "Duralumin", "7075Al", and 4047, 4043, 4032, 2195, 2099, 2050, 2139, 6013 and 7020. The
+  allow-list no longer takes a reactive symbol or a run of digits stuck onto a known designation ("Haynes 282Ti",
+  "18Ni3002195", "CuZr702", "Hastelloy X2195").
+- **Sizes:** digits count as a powder size only as one or two numbers of up to three digits before um, micron or
+  mesh ("15-45 µm", "45um"), so "316L/4047 15-45 um" is no longer known. "Maraging 300", "Nickel 200", "17-4PH SS"
+  and "316L 15-45µm", which 1.10 failed, are known.
+- **LAS-05's duplicate-name check is linear** (16,000 panels took 2 s, now 0.04 s). `laser_numbers` raises
+  `ValueError` instead of returning infinity for a wavelength of 1e-150 nm, and `od_needed` doesn't go below 0 (as
+  `od_diffuse`).
+- **Effect on the other runs, re-run in `/tmp` at their newest heads with 1.10 and with 1.11:**
+  - the optimizer's 132 gate cases at `51bb9a7b`, which now runs 1.10 itself: identical (72 strict passes, all 132
+    if confirmed);
+  - the controls run's 92 options at `4d3939d2`: identical;
+  - the commercial run's 49 rows at `3a0c5653`: identical;
+  - the chamber run's own check of its 18 options at `667c7a5e` (CH-16 now has 3/8 in. 6061 walls, and CH-18 is a
+    steel-walled portal): identical, with 17 passing and CH-11 failing LAS-01;
+  - this folder's 77 options, 17 chambers, routes and bundles: identical. `siblings.py` now reads the chamber run at
+    `667c7a5e`, which adds CH-18; it passes, like CH-16, with the beam-catch plate.
+
+**1.12 replaces the powder-name parser with a closed list, after a sixth independent review found 27 more names that
+1.11 read as non-reactive.** The first attempt at this issue started the review and its retry finished it; the probes
+are tests now (`test_fail_closed_112`; 20 tests pass). What a caller may notice:
+- **A non-reactive flag counts only on a name from `gate.NON_REACTIVE_POWDERS`:** 74 iron, steel, nickel, cobalt,
+  copper, tungsten and molybdenum alloys with at most about 1 % aluminum or titanium, matched whole. Case, spaces,
+  hyphens, periods, slashes, ™ and ®, a steel's AISI, SAE, SS, SUS, UNS, W.Nr. or "stainless (steel)" words and a
+  trailing "powder" don't matter; any character outside printable ASCII makes the name unknown. 1.8–1.11 parsed the
+  name instead (designations, sizes, lots, suppliers, parentheses), and each of five reviews found names the parser
+  got wrong. The sixth found:
+  - aluminum bronzes ("Alloy 954", "Alloy 958", "Alloy 642"), cast aluminum ("Alloy 712") and zirconium ("Alloy
+    702"), all read as nickel alloys;
+  - beryllium copper ("Copper Alloy 25 -325 mesh", "Nickel 360"), titanium grade 19 and AM60 magnesium read as the
+    first number of a size;
+  - 6061 or 7075 split by a combining or variation character (U+034F, U+FE0F, U+2065) that 1.11 didn't drop;
+  - symbol letters ("316L (🆃🅸)", regional-indicator letters), "316L + TiN", C15000 (zirconium copper) and C19900
+    (titanium copper).
+- **A listed name with anything added is unknown, so taken as reactive:** a size ("316L 15-45 µm"), a lot, a supplier
+  in parentheses ("316L (Carpenter)"), a purity ("Copper (99.9%)"). This replaces 1.10's advice to put the supplier or
+  lot in parentheses: put them in a key of your own that starts with "_" (`powder._lot`), which the gate ignores.
+- **Left off on purpose:** gamma-prime nickel alloys with a few percent of aluminum and titanium (Haynes 282, IN738LC,
+  IN939, Monel K-500), aluminum bronzes, beryllium, zirconium and titanium coppers, brasses, and names too vague to
+  rule those out ("bronze", "copper alloy", "nickel alloy", "maraging steel"). 1.9–1.11 knew Haynes 282, IN738LC and
+  Monel K-500. Taken as reactive, they only need GAS-06's argon and O₂ interlock.
+- **Of 252,476 names built by joining 71 reactive names and the 74 listed ones** (with separators, parentheses and
+  "and"), only "316Ti" is known: "316" and "Ti" written together is the stainless grade 316Ti (Ti ≤ 0.7 %), which the
+  list names.
+- No rule changed. **Effect on the other runs, re-run in `/tmp` at their newest heads with 1.11 and with 1.12:**
+  - the optimizer's 132 gate cases at `a7e53721`: identical (72 strict passes, all 132 if confirmed);
+  - the controls run's 93 options at `f5296e7a`: identical;
+  - the commercial run's 50 rows at `e193de33`: identical;
+  - the chamber run's own check of its 18 options at `3657c765`: identical;
+  - this folder's 77 options, 18 chambers, routes, bundles and NHZ tables: identical apart from the version string.
+
+  None of these runs marks its powder non-reactive, so the list can't change their results.
+
+**1.13 rates panels and windows with the EN 12254 beam-size factor, from PR 419's safety kit (issue 412).** EN 12254
+tests a laser screen for 100 s with a 1 mm (1/e) beam, and a wider beam is harder on a screen than its irradiance
+says. PR 419 (`day0/safety_kit.py` §D) multiplies the beam's power density by F(d) = d^1.2233 (d its 1/e diameter in
+mm, held to 1–15 mm; Gappenach et al. 2015, [doi:10.1515/aot-2015-0043](https://doi.org/10.1515/aot-2015-0043)) before
+comparing it with a barrier's rating. 1.2–1.12 compared the rating with the peak irradiance alone. The probes are tests
+(`test_beam_size_factor_113`; 21 tests pass). What a caller may notice:
+- **`gate.rating_irradiance_w_cm2(power_w, distance_m, rated_beam_mm=1.0, **optics)`** is what a rating must cover:
+  the power density over the 1/e area (for a Gaussian, the peak irradiance 1.2–1.12 used) times F(d)/F(rated_beam_mm),
+  never less than 1. It gives PR 419's numbers to the watt: 5,555, 2,038 and 1,182 W/cm² at 0.86, 1.63 and 2.14 m at
+  300 W, and 555 W/cm² at 0.86 m at 30 W.
+- **LAS-13 (rated panels) and LAS-03 (windows in the beam) use it.** A rating tested with a beam wider than 1 mm can
+  say so with `enclosure.panel_rated_beam_mm` or `windows[].rated_beam_mm` (optional; not type-dependent, so no
+  caller has to restate them).
+- **One option changes: `SAF-ENC-LSI-HARDWALL` fails LAS-13.** Its sheets' 4,000 W/cm² was tested with a 1 mm beam,
+  and the 4.2 mm beam at 0.3 m needs 12,586 W/cm². They hold from 1.16 m past the focus, or at 0.3 m with a rating
+  for a 2.6 mm beam. The maker-certified enclosure (17,000 W/cm²) still passes at 0.3 m.
+- **Effect on the other runs, re-run in `/tmp` at their newest heads with 1.12 and with 1.13:**
+  - the optimizer's 132 gate cases at `a7e53721`: identical (72 strict passes, all 132 if confirmed);
+  - the controls run's 93 options at `82049627`: identical;
+  - the commercial run's 51 rows at `fef88f78`: identical;
+  - the chamber run's own check of its 18 options at `0976fe31`: identical;
+  - this folder's 18 chambers, routes, bundles and NHZ tables: identical; of its 77 options only `SAF-ENC-LSI-HARDWALL`
+    changes.
+
+  No run calls the gate with rated panels or windows in the beam. The process run's `options_data.py` copies 1.11's
+  panel check (`GATE18_PANEL_M`, `GATE18_PANEL_W_CM2`: the LSI sheets at 0.3 m) as a constraint on its optics. Under
+  1.13 that constraint holds only with a rating for a wider beam, so that run (or the synthesis) should recheck it.

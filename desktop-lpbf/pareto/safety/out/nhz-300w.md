@@ -41,7 +41,7 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
-## B2. Beam-catch screening at the laser's power (gate 1.11, guard_screen; Edison task d071c346 in sources.md)
+## B2. Beam-catch screening at the laser's power (gate 1.13, guard_screen; Edison task d071c346 in sources.md)
 
 | Quantity | Value | Basis |
 |---|---|---|
@@ -77,6 +77,23 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 | cold-rolled steel 1.2 mm (typical cabinet panel) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 2 s; melts at cold absorptance | PR 266 §2 screening |
 | 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 4.4 s; melts at cold absorptance | PR 266 §2 screening |
 | Reading | a cabinet's sheet-steel walls hold a stationary 300 W beam for seconds at most by this screen, so a bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the beam held inside an inner opaque chamber (as in the box) | estimate |
+
+## D2. Rated panels and windows with the EN 12254 beam-size factor (gate 1.13, rating_irradiance_w_cm2; PR 419's method)
+
+| Quantity | Value | Basis |
+|---|---|---|
+| Stalled 300 W beam at 0.17 m past the focus (1/e diameter 2.4 mm) | 19,562 W/cm² as a 1 mm equivalent (peak 6,818 W/cm², factor 2.9) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 0.3 m past the focus (1/e diameter 4.2 mm) | 12,586 W/cm² as a 1 mm equivalent (peak 2,190 W/cm², factor 5.7) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 0.5 m past the focus (1/e diameter 7.0 mm) | 8,464 W/cm² as a 1 mm equivalent (peak 789 W/cm², factor 10.7) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 0.86 m past the focus (1/e diameter 12.0 mm) | 5,555 W/cm² as a 1 mm equivalent (peak 267 W/cm², factor 20.8) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 1.16 m past the focus (1/e diameter 16.1 mm) | 4,023 W/cm² as a 1 mm equivalent (peak 147 W/cm², factor 27.5) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 1.63 m past the focus (1/e diameter 22.7 mm) | 2,038 W/cm² as a 1 mm equivalent (peak 74 W/cm², factor 27.5) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| Stalled 300 W beam at 2.14 m past the focus (1/e diameter 29.8 mm) | 1,182 W/cm² as a 1 mm equivalent (peak 43 W/cm², factor 27.5) | power over the 1/e area (the Gaussian's peak) x F(d) = d^1.2233, d held to 1-15 mm (Gappenach et al. 2015, via PR 419); an estimate for panels and windows |
+| LSI hardwall sheet, 4,000 W/cm² for 100 s (1 mm test beam): holds a stalled 300 W beam from | 1.16 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
+| Lasermet Laser Castle panel, 17,000 W/cm² (170 MW/m²) for 100 s (tested on 4 mm², taken as 1 mm): holds a stalled 300 W beam from | 0.20 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
+| NoIR YAGW125 or Kentek ACR-A5151G window, 300 W/cm² for 100 s: holds a stalled 300 W beam from | 4.25 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
+| EN 12254 D AB6 curtain or panel, 2,500 W/cm² as PR 419 reads it: holds a stalled 300 W beam from | 1.47 m past the focus | the gate's LAS-13 and LAS-03 check (1.13); a rating tested with a wider beam would hold closer |
+| LSI hardwall at 0.3 m: the test beam its rating would need | >= 2.55 mm (1/e) | solved with rating_irradiance_w_cm2(300, 0.3, d) = 4,000 W/cm²; day0/requests.md asks LSI |
 
 ## E. Argon in CB 154 (well mixed, no fresh-air credit)
 
