@@ -222,7 +222,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      is small next to a 100 µm hatch. So the chiller can go. Tap water through L11 is the cheap insurance, and the
      mirror air needs a clean, filtered supply either way. SCANLAB's page gives the intelliSCAN 20 2,000 W with air
      cooling ([LO-HEAD-04](options.csv), ≈ $2,500, but it needs a 30/48 V supply and an XY2-100 Enhanced build for
-     an RTC4). Whether the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
+     an RTC4). That listing wasn't on PicClick's eBay mirror at 08:47Z, but many other used intelliSCAN 20s are,
+     from about $500, mostly the III generation, whose rating wasn't read. Whether the hurrySCAN 25 needs water at
+     300 W CW is a question for SCANLAB (below).
    - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head (its
      100 mm collimator makes a 7.5–12 mm beam, which pushes the 1 µW back-reflection line from 9.5 mm out to
      14–23.5 mm, inside the plates), an unrated Rofin head and a RAYLASE 10 mm bundle that Edmund no longer sells
@@ -343,8 +345,8 @@ from 2026-12-11 (LO-*-01) and 2026-12-12, 06:52–08:30 UTC (the rig's from 08:2
 |---|---|---|---|---:|---|---|---|
 | [LO-HEAD-01](options.csv) | SCANLAB hurrySCAN 25, used (Leander TX) | 1,500 W; water and air standard | XY2-100; ±15 V | ≈ $1,500 | 4–14 | yes | listing 12-11; still up 08:43Z (PicClick) |
 | [LO-HEAD-02](options.csv) | SCANLAB hurrySCAN 25, used (Next Day Automation, US), 1 in stock, 30-day returns | as above | as above | ≈ $1,000 | 4–14 | yes | [live (rig), 08:23Z](https://www.nextdayautomation.com/products/used-scanlab-hurryscan-25-yag-laser-scan-write-head-1500w-1064nm-25mm-aperture) |
-| [LO-HEAD-03](options.csv) | SCANLAB intelliSCAN 14, used, "tested OK" (eBay.de) | 440 W | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $1,000 | 9–28 | yes | snippet |
-| [LO-HEAD-04](options.csv) | SCANLAB intelliSCAN 20, used (IndustryMall, eBay) | 2,000 W, air-cooled | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $2,500 | 9–28 | yes | snippet; maker page read live |
+| [LO-HEAD-03](options.csv) | SCANLAB intelliSCAN 14, used, "tested OK" (eBay, seller in China) | 440 W | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $1,000 | 11–37 | yes | PicClick's eBay mirror, 08:46Z: 2 left, 5 sold |
+| [LO-HEAD-04](options.csv) | SCANLAB intelliSCAN 20, used (IndustryMall, eBay) | 2,000 W, air-cooled | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $2,500 | 9–28 | yes | snippet, not on PicClick at 08:47Z; maker page read live |
 | [LO-HEAD-05](options.csv) | Greenstone LC2830-GST, new, 30 mm | 3,000 W, 1064–1080 nm, water | XY2-100; ±24 V | ≈ $2,500 (estimate) | 21–56 | yes | [maker page](https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/), no price |
 | [LO-HEAD-06](options.csv) | 10 mm marking heads (Sino-Galvo SG7110 set, RC1001, Cloudray) | 100 W or unstated | XY2-100; ±15 V | ≈ $500 | 11–37 | **no** | AliExpress search page |
 | [LO-HEAD-07](options.csv) | ScannerMAX Saturn 9B dual-axis, new (Edmund #21-969): 10 mm, dielectric mirrors, "tuned for small-signal applications, such as laser marking" | unstated, no cooling | XY2-100; ±24 V | ≈ $4,500 | 7–56 | **no** | [live (rig), 08:29Z](https://www.edmundoptics.com/p/10mm-aperture-ndyag-5321064nm-dielectric-saturn-9b-dual-axis-galvanometer-scanner/47757/), clearance, no stock shown |
@@ -371,7 +373,7 @@ fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes
 | [LO-LENS-06](options.csv) | OptoSigma fθ-270-1064, new, 6–12 weeks | 273, Ø230 | 82 µm / 9.0 mm | ≈ $1,000 | 43–91 | live | [OptoSigma](https://www.optosigma.com/us_en/fi-lenses-f-theta) |
 | [LO-LENS-07](options.csv) | LINOS 4401-499-000-26 fused silica, new, current, 10 in stock | 255, 187 × 187, 1030–1080 nm | 76 µm / 9.8 mm (its sheet) | ≈ $5,000 | 2–11 | live | [DigiKey](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-499-000-26/11698280) |
 | [LO-LENS-08](options.csv) | Unbranded fused silica F254, "300W" (AliExpress) | 254 | 76 µm / 9.5 mm | ≈ $500 | 11–37 | search page | AliExpress |
-| [LO-LENS-09](options.csv) | LINOS f = 254, used, "tested" (eBay.de, US seller) | 254 | 76 µm / 9.5 mm | ≈ $1,000 | 4–14 | snippet | eBay.de 127300510405 |
+| [LO-LENS-09](options.csv) | LINOS f = 254, used, "tested" (eBay, Florida seller), now $749 | 254 | 76 µm / 9.5 mm | ≈ $1,000 | 4–14 | PicClick's eBay mirror, 08:46Z | eBay 127300510405 |
 | [LO-LENS-10](options.csv) | Jenoptik JENar 255, new (Edmund #16-772), 6 in stock | 255, 169 × 169, 1030–1080 nm | 76 µm / 9.1 mm (its telecentricity) | ≈ $1,500 | 4–14 | live (rig) | [Edmund](https://www.edmundoptics.com/p/255mm-1030-1080nm-jenar-f-theta-scanning-lens/45249/) |
 
 - **Back reflection** passes on every plate with every lens listed: each lens's 1 µW line (7.4–9.8 mm from the
@@ -398,8 +400,8 @@ and the Mesa card have both; BJJCZ's marking boards and OPAL do not.
 | Row | Card or controller | Laser outputs | Cost | Lead days | Safety | Source |
 |---|---|---|---:|---|---|---|
 | [LO-CARD-01](options.csv) | SCANLAB RTC4 PCIe, used (Sacramento) | gate + 0–10 V (solder bridges X6 2-3 and X3; check them) | ≈ $500 | 4–14 | yes | listing 12-11; $340 at 08:43Z (PicClick) |
-| [LO-CARD-02](options.csv) | SCANLAB RTC4, used (Shenzhen) | as above | ≈ $1,000 | 11–28 | yes | listing, 12-11 |
-| [LO-CARD-03](options.csv) | SCANLAB RTC5 PCIe, used, + SCANLAB's XY2-100 converter | gate + 2 × 0–10 V | ≈ $1,500 | 4–14 | yes | listing, 12-11 |
+| [LO-CARD-02](options.csv) | SCANLAB RTC4, used (Shenzhen) | as above | ≈ $1,000 | 11–28 | yes | listing 12-11; still up 08:46Z (PicClick) |
+| [LO-CARD-03](options.csv) | SCANLAB RTC5 PCIe, used, + SCANLAB's XY2-100 converter | gate + 2 × 0–10 V | ≈ $1,500 | 4–14 | yes | listing 12-11; still up 08:46Z (PicClick) |
 | [LO-CARD-04](options.csv) | SCANLAB RTC5 PCI, used, "tested" | as above; pairs with an intelliSCAN in SL2-100 | ≈ $500 | 4–14 | yes | snippet |
 | [LO-CARD-05](options.csv) | JCZ DLC-3DP, the one card built for powder-bed printing | XY2-100 and SL2-100, 4 analog out, 4 axes | ≈ $1,500 (estimate) | 21–56 | yes | [maker page](https://www.lasercontrolcard.com/3d-laser-printing-controller-product/), price on request |
 | [LO-CARD-06](options.csv) | BJJCZ LMCV4-FIBER-M (EZCAD2 board) | TTL only, no analog | under $500 | 11–37 | n/a | AliExpress search page |

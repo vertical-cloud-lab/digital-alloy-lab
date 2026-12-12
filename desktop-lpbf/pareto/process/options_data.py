@@ -88,7 +88,9 @@ LASERS = [
         metrics=dict(power_W=300, wavelength_nm=1070, M2="<1.1 (if the unit meets its sheet)", beam_mm=5.0,
                      spot_um_f254=spot_um(5.0), input_W=1000, current_A_120V=amps_120(1000), cooling="air",
                      collimator="not shown in the search result: ask"),
-        status="estimate", src="g_ylr300",
+        status="quote", src="g_ylr300",
+        source_url="https://picclick.com/IPG-used-YLR-300-AC-Ytterbium-Single-mode-CW-Lasers-300W-205227463478.html",
+        read_utc="2026-12-12T08:40Z",
         notes="Price from Google's result for the eBay listing (US $2,999.90 + $1,265.80 shipping, 'IndustrialPartsShop "
               "(10737), 100% positive'), read 2026-12-12T06:54Z through the lab Pi; eBay itself returns its error page to "
               "the runner, WebFetch and the Pi rig, so the listing was not opened (one screenshot). High adds $300 for "
@@ -97,7 +99,7 @@ LASERS = [
               "says the seller was away until late October 2025, so the listing may be old. PicClick's mirror of the "
               "eBay listing, read through the lab rig at 08:40Z, shows it still up: item 205227463478, 'Only 1 left', 7 "
               "watchers, 0 sold, '695 days for sale on eBay', $2,999.90 Buy It Now + $1,265.80 shipping, eBay Money "
-              "Back Guarantee, seller dy-global (10,792, 100 %), Seoul, ships worldwide, 'selling as it is', 33 kg. "
+              "Back Guarantee, seller with 10,792 ratings (100 %), Seoul, ships worldwide, 'selling as it is', 33 kg. "
               "Another used YLR-300-AC, 'tested', showed at $7,500 in a PicClick snippet at 07:55Z; PicClick's search "
               "at 08:39Z no longer shows it.",
     ),
@@ -114,7 +116,7 @@ LASERS = [
               "seller 99.4 % positive; listing not opened (eBay blocked). The high end is the $5,999.00 Buy It Now another "
               "result showed for the same model. 700 W input (GoPhotonics, PR 376). PicClick's eBay mirror, searched "
               "through the lab rig at 08:39-08:41Z, does NOT show this listing, so it may have ended: it shows a "
-              "YLR-200-AC-Y11 'New - Open box' at $5,999.00 or offer (item 226967377561, Perkasie PA, seller with 8 "
+              "YLR-200-AC-Y11 'New - Open box' at $5,999.00 or offer (item 226967377561, Pennsylvania, seller with 8 "
               "ratings, ships to US), a Rofin-Baasel YLR-200-AC 'without laser head' at $4,960.02, and the same PA "
               "seller's used 'YLR-200 Laser System' at $3,200 (item 226958221337, 2 units, variant not given: ask "
               "whether it is the AC model before counting it as 120 V).",
@@ -129,10 +131,12 @@ LASERS = [
         safety_notes="Same family; if water-cooled it adds a chiller on its own circuit (circuit C) and a flow interlock.",
         metrics=dict(power_W=200, wavelength_nm=1070, M2="<1.1", beam_mm=5.0, spot_um_f254=spot_um(5.0), input_W=800,
                      current_A_120V=amps_120(800), cooling="probably water (Artisan's page for the model)"),
-        status="estimate", src=None,
-        source_url="https://www.ebay.com/itm/257041174571", read_utc="2026-12-11T15:41Z",
+        status="quote", src=None,
+        source_url="https://www.ebay.com/itm/257041174571", read_utc="2026-12-12T08:46Z",
         notes="Read 2026-12-11 by PR 375/376 (parts.csv L1b: $2,450, 'Refurbished by the original Manufacturer', 30-day "
-              "returns). Not re-read: eBay blocked. Supply 110-230 VAC from IPG's older YLR-SM sheet; the label decides. "
+              "returns). eBay blocks the rig; PicClick's mirror (through the rig, 08:46:51Z) shows it still up: 'IPG "
+              "FIBER LASER IPG - YLR-200-SM-EOS, Germany.', $2,450.00, 30-day returns, 1 left, 12 watchers, 0 sold, "
+              "501 days listed, seller with 202 ratings (100 %), Houston TX, ships to US. Supply 110-230 VAC from IPG's older YLR-SM sheet; the label decides. "
               "High adds a 120 V chiller ($1,000-2,500, parts.csv L10).",
     ),
     dict(
@@ -366,7 +370,7 @@ HEADS = [
                "refuses this runner and the lab Pi's exit (one screenshot kept), and a Google search for the item number "
                "through the rig (07:32:45Z) found no match, but PicClick's mirror of the listing, read through the rig "
                "at 2026-12-12T08:43:12Z, shows it still up: $1,286.29 Buy It Now or Best Offer, 30-day returns, 'Only 1 "
-               "left', 0 sold, 282 days listed, seller athomemarket (93,189, 99.9 %), Leander TX. The same search shows "
+               "left', 0 sold, 282 days listed, seller with 93,189 ratings (99.9 %), Leander TX. The same search shows "
                "15 hurrySCAN 25 listings at $1,075-1,910, so the head isn't scarce. High cost adds $300 for a return or "
                "repair risk. The design head (FT-1)."),
 ]
@@ -384,7 +388,7 @@ LENSES = [
          notes="Listing as read on 2026-12-11 ($539.99 or Best Offer, free delivery, 30-day returns). eBay blocks the "
                "rig; PicClick's mirror, read through the rig at 2026-12-12T08:43:27Z, shows it still up: $539.99 (was "
                "$599.99) Buy It Now or Best Offer, 30-day returns and a 30-day warranty, 'Only 1 left', seller "
-               "maverickindustrialsales (36,802, 100 %), Baroda MI, ships within 24 h. Data sheet: Excelitas "
+               "with 36,802 ratings (100 %), Baroda MI, ships within 24 h. Data sheet: Excelitas "
                "O-LM_DS-4401-288-000-20. Only needed if the head's own objective is the wrong focal length."),
 ]
 
@@ -405,7 +409,7 @@ CARDS = [
          notes="Listing as read on 2026-12-11 ($400 + $8.80, 30-day returns, buyer pays return). eBay blocks the rig, "
                "and a Google search for the item number (07:32:54Z) found no match, but PicClick's mirror, read through "
                "the rig at 2026-12-12T08:43:19Z, shows it still up and cheaper: $340.00 Buy It Now, 30-day returns, "
-               "'Only 1 left', seller anddel-3237 (5,397, 97.9 %), Sacramento CA (shipping not shown; the 12-11 $8.80 "
+               "'Only 1 left', seller with 5,397 ratings (97.9 %), Sacramento CA (shipping not shown; the 12-11 $8.80 "
                "kept). The same search shows other RTC4 PCIe cards from $340 to $1,394. The design card. Install the "
                "RTC4 driver on the chosen PC before the card arrives: a new PC runs Windows 11, which SCANLAB's RTC4 "
                "package doesn't list (the controls run's README has the fallbacks)."),
@@ -416,9 +420,11 @@ CARDS = [
          byu_hours=4.0, safety_pass="yes", safety_notes="As LO-CARD-01.",
          metrics=dict(protocol="XY2-100", bus="PCI or PCIe (ask)", field_bits=16,
                       os="as LO-CARD-01: drivers listed for Windows 10/8/7, not 11"),
-         status="quote", source_url="https://www.ebay.com/itm/262895422259", read_utc="2026-12-11T16:00Z",
-         notes="Listing as read on 2026-12-11 (US $709.97 or Best Offer + $30; delivery Dec 21-29 to 84602): not "
-               "re-read 2026-12-12 (eBay blocked). Backup for LO-CARD-01."),
+         status="quote", source_url="https://www.ebay.com/itm/262895422259", read_utc="2026-12-12T08:46Z",
+         notes="Listing as read on 2026-12-11 (US $709.97 or Best Offer + $30; delivery Dec 21-29 to 84602). eBay "
+               "blocks the rig; PicClick's mirror (through the rig, 08:46:46Z) shows it still up: 'One used SCANLAB AG "
+               "2014 RTC4', $709.97 or Best Offer + $30.00, 30-day returns, 1 left, seller with 10,220 ratings "
+               "(100 %), Shenzhen. Backup for LO-CARD-01."),
     dict(option_id="LO-CARD-03", part="card",
          description="SCANLAB RTC5 PCIe, used (tested on an IPG YLR): needs SCANLAB's XY2-100 converter for a 2003 "
                      "hurrySCAN 25",
@@ -429,8 +435,10 @@ CARDS = [
                       analog_out_bits=12,
                       os="SCANLAB's current RTC5 package is dated 2024-09-27 (downloads page read 2026-12-12T08:01Z); "
                          "its Windows list was not read"),
-         status="quote", source_url="https://www.ebay.com/itm/358030746607", read_utc="2026-12-11T15:41Z",
-         notes="Listing as read on 2026-12-11 ($1,499.99 + $20.56, last item): not re-read 2026-12-12 (eBay blocked). "
+         status="quote", source_url="https://www.ebay.com/itm/358030746607", read_utc="2026-12-12T08:46Z",
+         notes="Listing as read on 2026-12-11 ($1,499.99 + $20.56, last item). eBay blocks the rig; PicClick's mirror "
+               "(through the rig, 08:46:41Z) shows it still up: $1,499.99 or Best Offer, 30-day returns, 1 left, 1 "
+               "sold, seller with 93,189 ratings (99.9 %), Leander TX (the head's seller). "
                "High cost adds $500 for the converter (ESTIMATE). Only with a newer SL2-100 head."),
 ]
 
@@ -549,16 +557,19 @@ HEADS += [
         "High adds $300 for cables or repair. The backup to LO-HEAD-01. The same store lists a hurrySCAN 25 with a Sill "
         "f = 163 lens for $1,500 (that lens is too short for back reflection here). Data sheet: scanlab.de "
         "print-product 609 and the 12/2014 hurrySCAN sheet."),
-    row("LO-HEAD-03", "head", "SCANLAB intelliSCAN 14, used, 'tested OK' (eBay.de): 14 mm, 1064 nm, 440 W",
-        "eBay.de seller (Germany)", "SCANLAB intelliSCAN 14 (eBay.de 405140000667) + a 30/48 V DC supply",
-        listing(699.0 + 150.0, 60.0, 400.0), LEAD_EU, 8.0, "yes",
+    row("LO-HEAD-03", "head", "SCANLAB intelliSCAN 14, used, 'tested OK' (eBay, seller in China): 14 mm, 1064 nm, 440 W",
+        "eBay seller in Guangdong, China", "SCANLAB intelliSCAN 14 (eBay 405140000667) + a 30/48 V DC supply",
+        listing(699.0 + 150.0, 100.0, 400.0), LEAD_CN, 8.0, "yes",
         "Rated 440 W at 1064 nm (SCANLAB): above 300 W. Only the 'XY2-100 Enhanced' build works with an RTC4.",
         dict(aperture_mm=14, rated_W_1064=440, tracking_error_ms=0.15, protocol="SL2-100 or XY2-100 Enhanced (check)",
              supply="30 or 48 V DC (not +-15 V)", field_mm_f254="157 x 157 with the LINOS if its angles allow (unverified)",
              spot_um_f254=spot_um(5.0), br_r_1uW_mm_f254=round(br_r_limit(300, 5.0), 1)),
-        "estimate", "https://www.ebay.de/itm/405140000667", "2026-12-12T07:21Z",
-        "US $699 from a search snippet; " + SEARCH_NOTE + ". Cost adds a 48 V supply ($150, ESTIMATE) and $60 shipping "
-        "(ESTIMATE); high adds $400 for an interface surprise. Cheapest head seen with a known rating over 300 W."),
+        "quote", "https://picclick.com/Used-SCANLAB-GALVANOSCOPE-INTELLISCAN-14-1064nm-or-1030nm-405140000667.html", "2026-12-12T08:46Z",
+        "First seen as US $699 in a search snippet (07:21Z). PicClick's mirror of the eBay listing, read through the lab "
+        "rig at 08:46:32Z: $699.00 or Best Offer + $100.00 shipping, 2 left, 5 sold, 863 days listed, seller "
+        "with 61 ratings (100 %) in Guangdong, China (not Germany, as the eBay.de snippet suggested), ships "
+        "worldwide, '1064nm or 1030nm, TESTED OK'. Cost adds a 48 V supply ($150, ESTIMATE); high adds $400 for an "
+        "interface surprise. Cheapest head seen with a known rating over 300 W."),
     row("LO-HEAD-04", "head", "SCANLAB intelliSCAN 20, used (eBay, IndustryMall GmbH): 20 mm, 1064 nm, 2,000 W air-cooled",
         "IndustryMall GmbH (Germany), eBay", "SCANLAB intelliSCAN 20 (eBay 235914895415) + a 30/48 V DC supply",
         listing(2145.17 + 150.0, 80.0, 400.0), LEAD_EU, 8.0, "yes",
@@ -568,7 +579,11 @@ HEADS += [
              spot_um_f254=spot_um(5.0), br_r_1uW_mm_f254=round(br_r_limit(300, 5.0), 1)),
         "estimate", "https://www.ebay.com/itm/235914895415", "2026-12-12T07:09Z",
         "US $2,145.17 or Best Offer, 'more than 10 available' from a search snippet; " + SEARCH_NOTE + ". Maker data "
-        "read live (scanlab.de print-product 618, 07:09Z). Air-cooled at 2 kW, so it avoids the hurrySCAN 25's water."),
+        "read live (scanlab.de print-product 618, 07:09Z). Air-cooled at 2 kW, so it avoids the hurrySCAN 25's water. "
+        "PicClick's eBay mirror (through the lab rig, 08:47Z) doesn't show this listing, so it may have ended; it shows "
+        "many other intelliSCAN 20s, e.g. nine 'intelliSCAN III 20 / 1080 nm' heads from one Michigan seller at "
+        "$499-1,900 ($1,500 with a 30-day warranty, item 336484951966). The III generation's rating at 300 W isn't "
+        "read (SCANLAB's site now shows only the IV series): check its sheet before counting it here."),
     row("LO-HEAD-05", "head", "Greenstone LC2830-GST, new: 30 mm, water-cooled, 1064-1080 nm, for 3,000 W fiber lasers",
         "Greenstone (China)", "LC2830-GST + a +-24 V DC 4 A supply", (1500.0, 2500.0, 4500.0), (21, 35, 56), 8.0, "yes",
         "Rated for 3 kW at 1064-1080 nm: the only new head seen with an explicit high-power, 1080 nm rating.",
@@ -664,10 +679,14 @@ LENSES += [
         "Price from AliExpress's search-results page ('Free shipping'); the item page redirects to login. Field, "
         "telecentricity and the rating's basis unknown."),
     row("LO-LENS-09", "lens", "LINOS F-Theta-Ronar f = 254, used, 'tested' (eBay.de, ECM Equipment Sales)",
-        "ECM Equipment Sales Inc (eBay.de)", "LINOS f = 254 1064 nm (part number not in snippet)",
-        listing(899.0, 40.0, 150.0), LEAD_US, 1.0, "yes", "As LO-LENS-01 if it is the 4401-288.",
-        lens_metrics(254.4, "157 x 157 if 4401-288", k_note=K288_NOTE), "estimate", "https://www.ebay.de/itm/127300510405", "2026-12-12T07:21Z",
-        "US $899 from a search snippet; " + SEARCH_NOTE + ". The seller is US-based (ECM). Confirm the part number."),
+        "ECM Equipment Sales Inc (Homosassa FL), eBay", "LINOS f = 254 1064 nm (part number not in the title)",
+        listing(749.0, 40.0, 150.0), LEAD_US, 1.0, "yes", "As LO-LENS-01 if it is the 4401-288.",
+        lens_metrics(254.4, "157 x 157 if 4401-288", k_note=K288_NOTE), "quote",
+        "https://picclick.com/Came-out-of-a-Control-Laser-w-Linos-127300510405.html", "2026-12-12T08:46Z",
+        "First seen as US $899 in a search snippet (07:21Z). PicClick's mirror of the eBay listing, read through the "
+        "lab rig at 08:46:57Z: 'Came out of a Control Laser w/ Linos F-Theta-Ronar f=254 mm 1064nm Tested', $749.00 or "
+        "Best Offer, 30-day returns, 1 left, 489 days listed, seller with 309 ratings (100 %), Homosassa "
+        "FL (shipping not shown; $40 is an ESTIMATE). Confirm the part number."),
     row("LO-LENS-10", "lens", "Jenoptik JENar f-theta 255 mm (non-Silverline), new (Edmund #16-772): 169 x 169 mm, 1030-1080 nm",
         "Edmund Optics (US)", "Edmund #16-772 (Jenoptik 017700-017-26)", listing(1585.0, 30.0, 100.0), LEAD_US, 1.0, "yes",
         "Rated for 1030-1080 nm (no CW rating stated). Back reflection: k about 0.61 along galvo 2 from its published "
@@ -711,11 +730,14 @@ CARDS += [
 
 KITS = [
     row("LO-KIT-01", "kit", "Rofin scan head with LINOS F-Theta-Ronar f = 352, 1064 nm, new-open box (eBay)",
-        "eBay seller", "Rofin head + LINOS f = 352", listing(2999.0 * EUR, 80.0, 400.0), LEAD_EU, 8.0, "no",
+        "eBay seller (Wannweil, Germany)", "Rofin head + LINOS f = 352", listing(3234.42, 75.50, 400.0), LEAD_EU, 8.0, "no",
         "Not shown safe at 300 W: the head's power rating, interface and supply are not in the listing. Passes if "
-        "the seller confirms a rating of 300 W CW or more near 1070 nm; the lens's back reflection passes (7.9 mm line).", lens_metrics(352.0, "not stated"), "estimate",
-        "https://www.ebay.com/itm/255881872912", "2026-12-12T07:21Z",
-        "EUR 2,999 (about US $3,493) from a search snippet, 'last updated Sep 21, 2023': probably stale. " + SEARCH_NOTE
+        "the seller confirms a rating of 300 W CW or more near 1070 nm; the lens's back reflection passes (7.9 mm line).",
+        lens_metrics(352.0, "not stated"), "quote",
+        "https://picclick.com/Rofin-Laser-Scanner-Scan-Head-Linos-F-Theta-Ronar-1064nm-255881872912.html", "2026-12-12T08:47Z",
+        "First seen as EUR 2,999 in a search snippet ('last updated Sep 21, 2023'). PicClick's mirror of the eBay "
+        "listing, read through the lab rig at 08:47:02Z, shows it still up: $3,234.42 + $75.50 shipping, 14-day "
+        "returns, 1 left, 1,457 days listed, seller with 6,359 ratings (100 %), Wannweil, Germany"
         + ". Spot 105 um (calc.), the head's interface unknown."),
     row("LO-KIT-02", "kit", "Raytools BG03S galvo welding head with a QBH collimator (100 mm) and a 254 mm field-lens "
         "option: 1070 +- 10 nm, 3,000 W", "alleriastore.com", "Raytools BG03S", listing(4365.0, 100.0, 500.0), LEAD_CN, 8.0,
