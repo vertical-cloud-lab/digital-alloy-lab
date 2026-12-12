@@ -82,6 +82,42 @@
     38.65
    ]
   },
+  "box_A0.3_a0.35_e0.2_fan9_duty0.70_it2": {
+   "what": "two-way as designed at A 0.3 (the hottest box), x-coarse",
+   "time": 600,
+   "cells": 86526,
+   "y90": 40.84,
+   "y127": 40.76,
+   "y-90": 40.66,
+   "probe_range_C": [
+    40.66,
+    40.84
+   ]
+  },
+  "box_A0.6_a0.35_e0.2_fan9_duty0.39_it2": {
+   "what": "two-way as designed at A 0.6, x-coarse",
+   "time": 600,
+   "cells": 86526,
+   "y90": 37.13,
+   "y127": 37.37,
+   "y-90": 36.91,
+   "probe_range_C": [
+    36.91,
+    37.37
+   ]
+  },
+  "box_A0.3_a0.35_e0.2_it2": {
+   "what": "two-way bound at A 0.3: no box fan, planned duty, x-coarse",
+   "time": 600,
+   "cells": 86526,
+   "y90": 48.59,
+   "y127": 48.68,
+   "y-90": 45.7,
+   "probe_range_C": [
+    45.7,
+    48.68
+   ]
+  },
   "hold5_xc": {
    "what": "ftctl's 5 L/min dwell hold, laser off, fan-cooled walls, x-coarse",
    "time": 1200,

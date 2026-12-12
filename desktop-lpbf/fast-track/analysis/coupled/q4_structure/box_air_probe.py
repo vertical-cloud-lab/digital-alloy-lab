@@ -24,6 +24,9 @@ CASES = {   # case directory -> what it stands for
     "h200_m": "one-way, medium mesh",
     "box_A0.45_a0.35_e0.2_it2": "two-way bound: no box fan, planned duty, bare 304, x-coarse",
     "box_A0.45_a0.35_e0.2_fan9_duty0.49_it2": "two-way as designed: box fan, ftctl's dwell, bare 304, x-coarse",
+    "box_A0.3_a0.35_e0.2_fan9_duty0.70_it2": "two-way as designed at A 0.3 (the hottest box), x-coarse",
+    "box_A0.6_a0.35_e0.2_fan9_duty0.39_it2": "two-way as designed at A 0.6, x-coarse",
+    "box_A0.3_a0.35_e0.2_it2": "two-way bound at A 0.3: no box fan, planned duty, x-coarse",
     "hold5_xc": "ftctl's 5 L/min dwell hold, laser off, fan-cooled walls, x-coarse",
     "hold5_walls_xc": "5 L/min hold with the bound's hot walls (no fan), x-coarse",
 }
@@ -41,7 +44,7 @@ def read_field(path):
 
 
 def sample(case):
-    t = max((d for d in os.listdir(case) if d.isdigit()), key=int)
+    t = max((d for d in os.listdir(case) if d.isdigit() and os.path.exists(f"{case}/{d}/Cx")), key=int)
     x, y, z = (read_field(f"{case}/{t}/C{c}") * 1e3 for c in "xyz")
     T = read_field(f"{case}/{t}/TMean" if os.path.exists(f"{case}/{t}/TMean") else f"{case}/{t}/T") - 273.15
     res = {"time": int(t), "cells": int(len(T))}
@@ -56,8 +59,10 @@ def main(runs, names):
     out = {"points_mm": POINTS, "ftctl": {"box_air_hold_C": 45.0, "box_air_resume_C": 42.0, "box_air_fault_C": 50.0},
            "cases": {}}
     for n in names or CASES:
-        if (Path(runs) / n).exists():
-            out["cases"][n] = dict(what=CASES.get(n, ""), **sample(str(Path(runs) / n)))
+        c = Path(runs) / n
+        done = [d for d in c.glob("[0-9]*") if d.name != "0" and (d / "Cx").exists()] if c.exists() else []
+        if done:                                      # skip cases still solving (no written time with cell centers)
+            out["cases"][n] = dict(what=CASES.get(n, ""), **sample(str(c)))
             print(n, out["cases"][n]["probe_range_C"])
     OUT.write_text(json.dumps(out, indent=1))
 

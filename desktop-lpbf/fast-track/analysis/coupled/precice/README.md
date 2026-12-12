@@ -83,16 +83,22 @@ thermocouple (60, 0, −20) mm. CalculiX applies one `FREQUENCY` to all `*NODE P
 
 Restarted from the converged explicit state (gas at iteration 1500, solid initial temperatures from
 its last frd) with serial-implicit, IQN-ILS on the fluid's data, max 8 iterations, relative 1e-3 on
-the sink temperatures and 1e-2 on the film coefficients, 30 windows. The OpenFOAM adapter accepts
-checkpointing with steady `buoyantSimpleFoam`, and every window converged: 6, 4, then 3 iterations
-(windows 3-19), then 1 (windows 20-30); 72 coupling iterations against 30 for explicit (initial
-relaxation 0.1 instead of 0.5: 7, 5, 4, 4, then 3, then 1, same end state).
+the sink temperatures and 1e-2 on the film coefficients, initial relaxation 0.5, for 150 windows.
+The OpenFOAM adapter accepts checkpointing with steady `buoyantSimpleFoam`, and every window
+converged: 6, 4, then 3 iterations (windows 3-19), then 1 (windows 20-149), 191 coupling
+iterations for 149 windows (initial relaxation 0.1 was slower in a 30-window test, 77 against 72).
 
 Any (re)start of the gas case, explicit too, gives a one-window spike in the gas's take from the bed
 (about 190-210 W for the half model, with continuity errors near 1 in the first iterations), which
-cools the low-heat-capacity solid (densities x 0.01) by up to 50 K; it then needs well over 30 windows
-to recover. After 30 windows the substrate / block probes read 247.92 / 212.73 C implicit and
-245.12 / 210.17 C for an explicit continuation from the same restart (converged explicit:
-253.15 / 217.49 C), and the heat into the gas 30.36 / 31.13 W (fluid / solid) implicit against
-30.52 / 31.28 W explicit (converged: 29.87 / 30.64 W). Implicit recovers faster per window, but the
-30-window runs compare recoveries, not steady states.
+cools the low-heat-capacity solid (densities x 0.01) by up to 50 K. The substrate probe then reads
+247.92 C at window 30 (explicit continuation: 245.12 C), 252.96 C at 90 and 253.14 C at 150.
+
+At the end the implicit run matches the converged explicit run: substrate / block 253.14 / 217.48 C
+against 253.15 / 217.49 C, and heat into the gas 29.87 / 30.64 W (fluid / solid) against
+29.87 / 30.64 W. Over the last 30 windows the probes rose 0.035 / 0.033 K and the heat changed by
+under 0.01 W. Results are in `out/A0.6_implicit/`.
+
+The run did not end cleanly. After window 150's solid solve, CalculiX's step end (750 s) fell
+1.9e-12 s short of preCICE's max-time, so preCICE asked for the remainder, `ccx_preCICE` got a
+zero-length increment, grew to 13.5 GB and was killed by the kernel. Runs with 150 s and 1000 s
+steps (1000 s is the default) ended cleanly.

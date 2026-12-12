@@ -36,7 +36,7 @@ takes fixed values from the others. **Two-way:** they exchange temperatures and 
 | **Q4. Viton** (window gasket, gland O-rings) | Ring 38–41 °C | As designed: ring 38–47 °C, gland 41–50 °C. Bound: ring 55–58 °C | 200 °C | **Over 150 K of margin** |
 | **Q4. Camera port in the lid** (the viewport) | Lid 53–67 °C bare | As designed: 35–49 °C bare, 32–43 °C painted. Bound: 53–68 °C | Pi HQ camera 50 °C | **1.2 K of margin at A 0.3, bare.** Paint the lid's outside, or stand the camera off it |
 | **Q4. Chamber walls and door gasket** | 44–67 °C | As designed: 31–49 °C | Silicone sponge, about 200 °C | **Large margin** |
-| **Q4. Box air at ftctl's probe** | 35–37 °C | As designed: 38–39 °C. Bound (no fan): 45–46 °C. 5 L/min dwell hold: 35–37 °C (fan), 52 °C (no fan) | ftctl's hold 45 °C, fault 50 °C; Zaber stages 50 °C | **Two-way changes this answer when the fan is off:** the walls then heat the gas, to the hold. **The box fan is required** |
+| **Q4. Box air at ftctl's probe** | 35–37 °C | As designed: 37–41 °C (A 0.6–0.3). Bound (no fan): 45–49 °C. 5 L/min dwell hold: 35–37 °C (fan), 52 °C (no fan) | ftctl's hold 45 °C, fault 50 °C; Zaber stages 50 °C | **Two-way changes this answer when the fan is off:** the walls then heat the gas, to the hold. **The box fan is required** |
 | **Q4. Frame drift at the spot** | Room +5 K: 37 µm on the bed, 77 µm of focus. Lid plume: 15–36 µm. Lopsided room: 66 µm | The frame takes the coupled lid temperatures; nothing feeds back | The 76 µm spot and 0.10 mm hatch | **Half a spot for 5 K of room drift.** Hold the room to ±2 K over a build, or re-reference mid-build |
 | **Q4. Chilled water (issue 411)** | Head: 9–22 µm on the loop; 18–45 µm on a radiator chiller; out of SCANLAB's range on air. Frame: 5 µm from the head's own heat | – | Spot and hatch, as above | **The loop halves the head's drift.** It barely moves the frame |
 
@@ -164,8 +164,15 @@ that much thinner than 30 µm.
   - With the solid reading temperature, the aluminum bed's conductance (10³–10⁴ W/m²K) dwarfs the gas's (about 20),
     and the exchange diverges.
   - With the solid reading heat flux, the adapter would overwrite the laser's face load on the same faces.
-  - The question is a steady, layer-averaged state, so implicit iterations would only repeat unconverged SIMPLE
-    iterations inside each window.
+  - The question is a steady, layer-averaged state, so explicit coupling suffices once the windows stop changing.
+- **Implicit coupling gives the same answer** (A 0.6; [`precice/out/A0.6_implicit/`](precice/out/A0.6_implicit/result.json)).
+  - The run used serial-implicit with IQN-ILS, the CNT model's scheme, restarted from the explicit state for 150
+    windows. The OpenFOAM adapter accepts its checkpointing with steady `buoyantSimpleFoam`.
+  - Every window converged within the 8-iteration cap: 6, 4, then 3, then 1 iteration a window. That is 1.28 times
+    explicit's coupling iterations.
+  - It ends at 253.14 / 217.48 °C (substrate / block), against explicit's 253.15 / 217.49 °C, with the same heat into
+    the gas to 0.01 W.
+  - Explicit is enough here.
 
 **Verdict.**
 - **For the nozzle as drawn, two-way coupling moves the plate's rise by at most 2 K and the worst layer by under
@@ -362,8 +369,8 @@ third, at 0.10–0.12 Pa. It falls to 0.03 Pa at the collector side.
 - **One-way is enough for the gas over the bed.** Buoyancy adds nothing, and the bed's heat moves the sheet speed by
   8 %, spatter return by about 1 point, and the shear by under 10 %.
 - **Two-way coupling matters for the gas only through the box walls (Q4), and only with the box fan off.** Then the
-  walls heat the gas, and ftctl's box-air probe reads 45–46 °C, at its hold (52 °C in the 5 L/min dwell hold, past
-  the fault). As designed, with the fan and the dwell, it reads 38–39 °C.
+  walls heat the gas, and ftctl's box-air probe reads 45–49 °C, at or over its hold (52 °C in the 5 L/min dwell hold,
+  past the fault). As designed, with the fan and the dwell, it reads 37–41 °C.
 
 ## Q4. Seals, walls and structure
 
@@ -416,6 +423,16 @@ placements bracket the tip in the idealized chamber.
 over 50 °C. The gas along the walls, and at the probe, runs 34–40 °C as designed. That is close to ftctl's 35 °C
 ambient ("box air with the fan on the box: 9–14 K rise").
 
+**The two-way exchange at each absorptivity** (bare 304; `out/q4/box_cfd_*.json`, `out/q4/box_air_probe.json`):
+
+| Two-way case | Lid | Sides | Gas at ftctl's probe | Box gas mean | Gas under the slide | Walls' heat into the gas |
+|---|---:|---:|---:|---:|---:|---:|
+| As designed, A 0.3 (the hottest box) | 48.2 °C | 38.5–39.3 °C | **40.7–40.8 °C** | 48.6 °C | 41.2 °C | +0.8 W |
+| As designed, A 0.45 | 38.9 °C | 33.2–33.6 °C | **38.2–38.7 °C** | 47.0 °C | 40.2 °C | −2.2 W |
+| As designed, A 0.6 | 33.9 °C | 30.5–30.6 °C | **36.9–37.4 °C** | 46.1 °C | 39.3 °C | −3.8 W |
+| Bound, A 0.3 | 68.8 °C | 54.0–55.8 °C | **45.7–48.7 °C** | 51.6 °C | 44.6 °C | +8.1 W |
+| Bound, A 0.45 | 61.0 °C | 49.1–50.5 °C | **44.5–46.2 °C** | 50.5 °C | 43.5 °C | +5.7 W |
+
 **Wall temperatures by absorptivity** ([`out/q4/box_fan_dwell.json`](out/q4/box_fan_dwell.json); two-way gas side):
 
 | A | Bound: lid, bare / painted | Bound: sides, bare | **As designed: lid, bare / painted** | **As designed: sides, bare / painted** |
@@ -433,7 +450,7 @@ A lower absorptivity runs the box hotter, because more light leaves the bed. A 0
 | FKM window gasket and the rod's gland O-rings (Viton) | 200 °C | Window ring 38–41 °C | Ring 55–58 °C; gland under 90 °C | **Ring 38–47 °C; gland 41–50 °C** (thermal FE, with the fan) | Over 150 K |
 | Door gasket (silicone sponge, poured in place) | Not published; silicone sponge is usually rated about 200 °C | 44–67 °C | 44–68 °C | **31–49 °C** | Large |
 | Camera port in the lid (Pi HQ camera: 0–50 °C) | 50 °C | Lid 53–67 °C bare | Lid 53–68 °C bare, 45–55 °C painted | **Lid 35–49 °C bare, 32–43 °C painted** | **1.2 K at A 0.3, bare.** Paint the lid, or stand the camera off it |
-| Box air (ftctl hold / fault; the Zaber stages are rated 0–50 °C) | 45 / 50 °C | 35–37 °C at the probe | 45–46 °C at the probe | **38–39 °C at the probe** | 6 K to the hold |
+| Box air (ftctl hold / fault; the Zaber stages are rated 0–50 °C) | 45 / 50 °C | 35–37 °C at the probe | 45–49 °C at the probe (A 0.45–0.3) | **37–41 °C at the probe (A 0.6–0.3)** | 4 K to the hold at A 0.3 |
 | Box air in ftctl's 5 L/min dwell hold (laser off) | 45 / 50 °C | – | 52 °C with the bound's hot walls | **35–37 °C** with fan-cooled walls | 8 K |
 | Window ring (ftctl `window_warn` / `fault`) | 55 / 65 °C | 38 °C clean | 55 °C clean, 58 °C sooted | **38–39 °C at A 0.45; 45–47 °C at A 0.3** | 8 K to the warning |
 | Beam tube (ftctl `beam_tube_fault`) | 60 °C | 11.7–22.4 W of reflected light leaves up through the window | – | – | Not modeled: a risk to check |
@@ -441,10 +458,11 @@ A lower absorptivity runs the box hotter, because more light leaves the bed. A 0
 **Verdict.**
 - **Two-way coupling changes Q4's answer only if the box fan is off.** The walls move by about 1 K between one-way and
   two-way, because the light sets them. But without the fan, the walls heat the gas instead of cooling it.
-  - The probe then reads 45–46 °C, at ftctl's hold. ftctl would pause between most layers.
+  - The probe then reads 45–46 °C at A 0.45 and 46–49 °C at A 0.3: at or over ftctl's hold. ftctl would pause
+    between most layers.
   - In the 5 L/min dwell hold, it reads 52 °C, past the fault.
 - **As designed, the box fan and the dwell keep everything inside its limit.** The walls run 31–49 °C, and the
-  probe reads 38–39 °C. Two-way coupling then adds only 1–3 K over one-way.
+  probe reads 37–41 °C, 4 K under the hold at worst (A 0.3). Two-way coupling then adds only 1–5 K over one-way.
 - **The box fan is required, not optional.** It is what keeps the box air under ftctl's hold.
 - **The tightest margin is the camera on the lid at A 0.3: 1.2 K.** Paint the outside of the lid (emissivity 0.9;
   42.7 °C), or mount the camera on a standoff in the fan's air.
@@ -624,7 +642,8 @@ ratios 1.33 and 1.34 (Q3's table, `out/validation.json`).
   - A CalculiX test with a Python Robin partner returned the exact wall values (350.000000 K and 10,000 W/m²).
   - preCICE's flow-over-heated-plate tutorial (two meshes) agreed to 0.06 % between Aitken and IQN-ILS acceleration,
     and two ranks matched one.
-- **The bed through preCICE** agrees with the one-way and column models to 0.5–1.2 K.
+- **The bed through preCICE** agrees with the one-way and column models to 0.5–1.2 K. Explicit and implicit
+  (IQN-ILS) coupling reach the same state to 0.01 K.
 - **The box exchange** converged in two passes, to 0.2 K.
 
 **What isn't validated.**
@@ -698,8 +717,9 @@ The preCICE cases are built and run as [`precice/README.md`](precice/README.md) 
   - the box walls under the bed's scattered light;
   - the scan head on chilled water.
 - The preCICE 3.5.0 toolchain (OpenFOAM adapter 1.4.0, `ccx_preCICE` 2.20), built on the runner and validated.
-- **The bed coupled two ways through preCICE** (idle, A 0.45, A 0.6), plus scripted fixed-point exchanges for the
-  column, the box walls and the window.
+- **The bed coupled two ways through preCICE** (idle, A 0.45, A 0.6, serial-explicit), and checked against implicit
+  IQN-ILS coupling on A 0.6 (the same state to 0.01 K). Scripted fixed-point exchanges couple the column, the box
+  walls and the window.
 - All four questions answered, one-way against two-way, with a verdict on each (the answer table).
 - **The three-bar bed's shear settled on the gas side**, mesh-converged on three meshes.
 - **Sweeps and response surfaces:**
@@ -728,5 +748,8 @@ The preCICE cases are built and run as [`precice/README.md`](precice/README.md) 
 - **Inlet geometry:** only the REF and OPT nozzles. The laser's duty is swept only through the interlayer delay and
   power, not the scan fill.
 - 316L appears only in Q1's one-way rows.
+- **A known preCICE glitch, not fixed.** A 750 s CalculiX step ended 2 × 10⁻¹² s short of preCICE's end time, so
+  `ccx_preCICE` got a zero-length increment and ran out of memory after the last window. The 1000 s default ends
+  cleanly. Making the solid's step one window longer than the coupling would avoid it; that fix is untested.
 - No FT-1 measurements exist to check any of this against. Each limit in the answer table names the thermocouple
   that checks it.
