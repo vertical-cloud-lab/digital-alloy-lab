@@ -103,17 +103,19 @@ fraction, the share in frame, the camera, the cut and what was ghosted) are in [
 | 4 | 1580 | 207 | 46 | 9 | 18 |
 | 5 | 1342 | 139 | 68 | 3 | 3 |
 | 6 | 599 | 68 | 41 | 2 | 5 |
+| 7 | 5716 | 522 | 8 | 60 | 20 |
+| 8 | 262 | 120 | 0 | 0 | 35 |
+| 9 | 1 | 0 | 0 | 0 | 0 |
 
-**Chapters 7-9 were still being audited when this was written; [`out/audit.json`](out/audit.json) and this section follow when they finish.**
-
-159 pairs over 8,456 drawn frames went deeper than the audit allows while moving. The audit replays every drawn frame and checks each moving part against everything solid that is drawn (python-fcl on the drawn triangles, the mover shrunk 0.3 mm). A pair deeper than 1.5 mm is a violation, unless the model draws it overlapping at rest (a joint, allowed to that depth). By cause:
+167 pairs over 14,435 drawn frames went deeper than the audit allows while moving. The audit replays every drawn frame and checks each moving part against everything solid that is drawn (python-fcl on the drawn triangles, the mover shrunk 0.3 mm). A pair deeper than 1.5 mm is a violation, unless the model draws it overlapping at rest (a joint, allowed to that depth). By cause:
 
 - **The box lid swings through the beam tube's center halves** (chapter 4: 41 pairs, 71.9 mm, chapter 5: 53 pairs, 71.9 mm, chapter 6: 41 pairs, 71.9 mm), for as long as the lid is open (up to 1,162 moving frames). The halves slide 53 mm sideways first, as `ft_checks.tube_removal` frees them, but they stay over the box, in the lid's swing. So the lid, its latches and its camera port ring pass through them and through the surface thermocouples that ride on them. This is a fault of the video, not of the model: the halves have to be lifted away before the lid opens.
-- **The rest last 2-27 frames each**, while a line is laid past or through what it runs along (a gland, a fitting, the bench), or while a part goes in through a window (chapter 5's camera lenses):
+- **The rest last 1-27 frames each**, while a line is laid past or through what it runs along (a gland, a fitting, the bench), or while a part goes in through a window (chapter 5's camera lenses):
   - chapter 2: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) / Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm)..., 7.9 mm in 20 frames
   - chapter 3: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) / Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm)..., 7.9 mm in 18 frames; Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT... / Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04, 7.9 mm in 2 frames; Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) / Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm)..., 7.9 mm in 16 frames
   - chapter 4: Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18... / Bench top, 34.4 mm in 5 frames; Argon supply: size 300 cylinder 1, UHP argon, CGA 580... / Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18..., 26.6 mm in 27 frames; Argon supply: cylinder stand, 2 cylinders, panel on top... / Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18..., 24.2 mm in 15 frames; Argon supply: size 300 cylinder 1, UHP argon, CGA 580... / Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18..., 14.4 mm in 10 frames; 1 more, 10.9 mm and less
   - chapter 5: Camera port window's filter: Thorlabs FESH1000 short-pass... / Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1), 13.6 mm in 16 frames; Camera port window, Ø25.4 x 3 fused silica, over a 1.0... / Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1), 13.6 mm in 15 frames; Exhaust line, left: 1/2 in. x 0.035 304, back to x -170... / Exhaust bulkhead union 2, 1/2 in., back wall (Brennan..., 13.6 mm in 13 frames; Camera port window's filter: Thorlabs FESH1000 short-pass... / Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1), 13.6 mm in 16 frames; 3 more, 12.8 mm and less
+  - chapter 7: Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18... / Bench top, 34.4 mm in 5 frames; Argon supply: size 300 cylinder 1, UHP argon, CGA 580... / Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18..., 26.6 mm in 27 frames; Argon supply: cylinder stand, 2 cylinders, panel on top... / Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18..., 24.2 mm in 15 frames; Argon supply: size 300 cylinder 1, UHP argon, CGA 580... / Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18..., 14.4 mm in 10 frames; 4 more, 13.6 mm and less
 
 ## Camera check ([PR 266's `video_qa.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-260-20261113-2332/desktop-lpbf/cad/robotbuild/video_qa.py), [`out/video_qa.json`](out/video_qa.json))
 
