@@ -286,3 +286,10 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
     Jan 5. Not folded (the lean plan's 35-piece scope differs); see the README's Limits.
   - Chamber (`3657c765`), controls (`9636a605`), commercial (`8d4476d3`), gas-cfd (`c2c44ae9`): read; the controls
     and commercial tables are read live by the front run, and nothing else changed a level.
+- **11:00-11:03 UTC: sibling check 8.** Commercial (`f4e750ca`: Mastrex's catalog re-read, prices unchanged),
+  controls (`1942c304`: a one-channel E-stop module corrected, the process run's air-cooled head on one 48 V supply),
+  outsourced-parts (`eabe9653`: JLCCNC quotes with drawings for nine more pieces) and process (`caa9f1d4`) moved.
+  The front re-run at 11:03 is unchanged: the same 42 points, the same knee. The process run's new caveats (the
+  Seoul laser has no plug and showed a "Fiber Interlock" error; the used head's input turret holds a focusing lens
+  of unknown power) go in the README's Limits, not into a level: L1v2 is dominated either way, and the head is in
+  every assembled design.
