@@ -440,7 +440,7 @@ on any site.
 | Aucto, Surplex, Troostwijk, Kitmondo, GSA Auctions | No usable search: a redirect, an empty page or a 404. |
 | amikon (Borken, Germany) | Its laser-sinter category (8 pages, all read) has 35 items in stock. The metal LPBF ones are an SLM 280, two SLM 500s, an X Line 2000R, a Concept Laser M2, a LASERTEC 30 SLM and an M 270. amikon's address is in Borken, so it appears to be the Borken dealer whose M 270 and LASERTEC 30 are costed here. Nothing compact is in stock. The other 121 items are marked sold, among them the Realizer SLM 50, two AM250s, three TruPrint 1000s, an SLM 125, an M 270 Dental, a Phenix PM100 and an ORLAS Creator RA. |
 | EquipNet | A ProX DMP 200 listing had ended. |
-| Others found by the retry's web searches | resale.info: a 2016 EOS M 100 in Finland (price on request, "missing a filter"), and a MYSINT 100 auction page that now says "not found". Multistation Second Life: a ProX 100 DMP Dental in Europe (price on request). AIM Equipment: a 2014 ProX DMP 200 in Arizona, no longer available. Machineseeker: a TruPrint 1000 listed without its laser and a TruPrint 1000 Basic Edition (green laser), both gone (404). |
+| Others found by the retry's web searches | resale.info: a 2016 EOS M 100 in Finland (price on request, "missing a filter"), and a MYSINT 100 auction page that now says "not found". Multistation Second Life: a ProX 100 DMP Dental in Europe (price on request). AIM Equipment: a 2014 ProX DMP 200 in Arizona, no longer available. Machineseeker: a TruPrint 1000 listed without its laser and a TruPrint 1000 Basic Edition (green laser), both gone (404). The Equipment Hub (a US dealer): a 2022 Kurtz Ersa Alpha 140 at $89,990, marked sold. |
 | eBay | An error page to the BYU network, so eBay wasn't used. |
 | BidSpotter | A "confirm you are human" check. The run stopped there. |
 
@@ -783,8 +783,10 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
     ([`reads.csv`](reads.csv)).
 - **Prices on request:** 13 listings (18 rows, counting the air and ocean variants) use this run's bands. The
   FusionX's "starting from" price is a maker's list price, but what the starting configuration leaves out isn't
-  published (Lasefinity question 4). The new machines' lead times are not published except the XM200G's (11–12 weeks, from its reseller), the ZRapid
-  iSLM160's (about a month, listing) and the Matrix SLM 120D's (31 days, listing). For the Matrix SLM 120D's
+  published (Lasefinity question 4). The new machines' lead times are not published except the XM200G's (11–12
+  weeks, from its reseller), AO Metal's A30's ("some configurations ship from stock; built to order in 8 to 14 weeks",
+  its maker's page; 0–14 weeks used here), the ZRapid iSLM160's (about a month, listing) and the Matrix SLM 120D's
+  (31 days, listing). For the Matrix SLM 120D's
   unverified Alibaba listing this run allows 5–7 weeks to ship (35 / 42 / 63 days with the 2 weeks added at the high
   end; estimate). The kit and crowdfunding lead times (26–34 weeks for the Scrap 1, 26–52 for the SnowPod and the
   Metal 1.0, before the 2 weeks added at the high end) are this run's estimates.
