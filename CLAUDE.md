@@ -494,9 +494,11 @@ Sterling's Kurt J. Lesker, MKS and TraceParts accounts, for downloading makers' 
 fidelity checks, with the same rules as autonomous-cnt-growth's CLAUDE.md ("Vendor CAD", "Lesker sign-in",
 "TraceParts sign-in" and "MKS sign-in"). Sign in through the CubXL Pi rig, type values from the environment
 (`xdotool type --file -`), and never print or screenshot them. Stop at any captcha (TraceParts and MKS show
-them). Files go only to the gitignored `vendor-cache/`, which is cloned from the private
-`vertical-cloud-lab/dal-vendor-cad` with a read-only key. Hand new files to Sterling's local session as an
-`age`-encrypted pre-release (CNT issue 45); never commit or publish them.
+them). Files go only to the gitignored `vendor-cache/`; check it before signing in anywhere. Never commit them to
+this repo or publish them. To add CAD you downloaded: put it in `vendor-cache/<vendor-slug>/<part-number>/`, add a
+line to its `MANIFEST.md` (part, source URL, date, sha256), then `git -C vendor-cache pull --rebase`, commit and
+`git -C vendor-cache push`. It's the lab-wide private `vertical-cloud-lab/vendor-cad`, shared with other lab repos;
+never force-push.
 
 ## BYU supercomputer (ORC)
 
