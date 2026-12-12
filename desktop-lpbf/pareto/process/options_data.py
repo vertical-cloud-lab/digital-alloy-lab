@@ -285,7 +285,7 @@ def br_r_limit(P=300.0, D=5.0, k=K_MIN):
 # its focus (beam_irradiance_w_cm2; panel_w_cm2 here). 1.13 (4aef4e99, from PR 419) multiplies it by EN 12254's
 # beam-size factor F(d) = d^1.2233 (d the beam's 1/e diameter in mm, held to 1-15 mm) over F of the rating's test beam
 # (1 mm unless the maker states one), never less than 1 (rating_irradiance_w_cm2; panel_rating_w_cm2 here, which gives
-# the same figures; 1.14 at 0bae5d8c keeps them for a 1 mm test beam and refuses a narrower one). The safety run's
+# the same figures; 1.14 at 0bae5d8c and 1.15 at c261bff3 keep them for a 1 mm test beam). The safety run's
 # two rated enclosures, both 0.3 m from the focus: the LSI hardwall's sheets
 # (SAF-ENC-LSI-HARDWALL: 4,000 W/cm2 for 100 s, tested with a 1 mm beam), which 1.13 fails with FT-1's optics, and
 # the bought Class 1 enclosure's panels (SAF-ENC-CLASS1-BOUGHT: 17,000 W/cm2). A thick-metal beam catch is screened
@@ -296,8 +296,8 @@ GATE18_PANEL_M, GATE18_PANEL_W_CM2 = 0.3, 4000.0
 CLASS1_PANEL_W_CM2 = 17000.0
 BEAM_SIZE_EXP, BEAM_SIZE_D_MM = 1.2233, (1.0, 15.0)
 # guard_screen's highest power for each beam catch the chamber options use (gate 1.9 at e4a70a13, unchanged in 1.10 at
-# 89f30fa4, 1.11 at 893b5678, 1.12 at 1fc2666f, 1.13 at 4aef4e99 and 1.14 at 0bae5d8c; the safety run's
-# out/sibling-chamber-gate.json, now at 1.14: CH-08, CH-10, CH-12 and CH-15 fail LAS-13 at 300 W; CH-01 to CH-03 keep the baseline's; CH-16 and
+# 89f30fa4, 1.11 at 893b5678, 1.12 at 1fc2666f, 1.13 at 4aef4e99, 1.14 at 0bae5d8c and 1.15 at c261bff3; the
+# safety run's out/sibling-chamber-gate.json, now at 1.15: CH-08, CH-10, CH-12 and CH-15 fail LAS-13 at 300 W; CH-01 to CH-03 keep the baseline's; CH-16 and
 # CH-18 keep the beam catch)
 GUARD_PMAX_W = (("6.35 mm aluminum (the baseline and most chamber options)", 1278.0),
                 ("12.7 mm aluminum (CH-07, the cube)", 3065.0), ("6 mm stainless (CH-09)", 328.0),
@@ -390,7 +390,7 @@ def gate_note(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0):
            + (f"it passes at 0.3 m with a rating for a {t:.1f} mm or wider beam, or from {hold:.2f} m past the focus)"
               if t else f"no test beam passes it at 0.3 m; it passes from {hold:.2f} m past the focus)"))
     c1 = "passes" if e <= CLASS1_PANEL_W_CM2 else "FAILS"
-    return (f"Gate 1.14 (LAS-13 as in 1.13, with EN 12254's beam-size factor): a stalled {P:.0f} W beam at "
+    return (f"Gate 1.15 (LAS-13 as in 1.13, with EN 12254's beam-size factor): a stalled {P:.0f} W beam at "
             f"f = {f_mm:g} mm with a {beam_mm:g} mm beam counts as {e:,.0f} W/cm2 at 0.3 m ({peak:,.0f} at its peak, "
             f"which 1.8 to 1.12 compared), so it {lsi} and {c1} with the bought Class 1 enclosure's panels "
             f"(17,000 W/cm2). "
