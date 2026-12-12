@@ -1,7 +1,10 @@
 # Sterling's requirements, by project
 
 Compiled for [issue 401](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/401) on 2026-12-12 from every
-issue, PR and comment in this repo (206 issues, 192 PRs, 1,592 comments; the repo has no PR reviews or review comments).
+issue, PR and comment in this repo (206 issues, 192 PRs, 1,592 comments; the repo has no PR reviews or review comments),
+plus his posts of the morning of Dec 12, read up to 08:58 UTC. Two passes read all 862 of his statements in the snapshot. The
+files cite 484 of them. Of the other 378, 77 are notes from the repo split, and the rest are pings, thanks, status
+notes, finished one-off tasks or repeats of a line already cited.
 
 **Sources.** What Sterling (`sgbaird`, plus his `sgbaird-alt` and `sgbaird-yolo` accounts) wrote himself, and the
 quoted prompt in the `Written by Claude Code from Sterling's prompt` footnote of posts made for him. PR bodies that
