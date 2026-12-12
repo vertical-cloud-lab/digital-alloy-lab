@@ -175,6 +175,7 @@ JKR_MODEL = r"""
             Mt = -Mtcrit * sg;
         }
         tq = tq + Mt * n;
+        //NANCHECK
         A_only_torque = A_only_torque + tq;
         B_only_torque = B_only_torque - tq;
 
@@ -252,11 +253,25 @@ def material_table(models, radii=None):
     return out
 
 
+NANCHECK = r"""
+        if (!(isfinite(force.x) && isfinite(force.y) && isfinite(force.z) && isfinite(tq.x) && isfinite(tq.y) && isfinite(tq.z))) {
+            printf("NANCHECK d=%g R=%g g=%g E=%g a=%g Fne=%g Fnc=%g vnn=%g kt=%g dampn=%g fs=%g %g %g fr=%g %g %g Mt=%g ktw=%g htw=%g mA=%g mB=%g rA=%g rB=%g wA=%d wB=%d n=%g %g %g wA=%g %g %g\n",
+                   delta, Reff, gco, Emx, a, Fne, Fncrit, vnn, kt, dampn, fs.x, fs.y, fs.z, fr.x, fr.y, fr.z, Mt, ktw, h_tw,
+                   AOwnerMass, BOwnerMass, ARadius, BRadius, (int)wallA, (int)wallB, n.x, n.y, n.z, wA.x, wA.y, wA.z);
+        }
+"""
+
+
 def make_solver(device_ids=(0,), verbosity="INFO"):
     import deme
     solver = deme.DEMSolver(list(device_ids))
     solver.SetVerbosity(verbosity)
-    model = solver.DefineContactForceModel(JKR_MODEL)
+    # DEME 3.2 with its mass properties and clump templates compiled into the kernels gives non-finite velocities for
+    # these 1e-11 kg spheres as soon as real contacts form (checked on ORC, 2026-12-12); read from memory, they run
+    solver.DisableJitifyMassProperties()
+    solver.DisableJitifyClumpTemplates()
+    src = JKR_MODEL.replace("        //NANCHECK\n", NANCHECK if os.environ.get("DEME_NANCHECK") else "")
+    model = solver.DefineContactForceModel(src)
     model.SetMustHaveMatProp(set(PAIR_PROPS + MAT_PROPS))
     model.SetMustPairwiseMatProp(set(PAIR_PROPS))
     model.SetPerContactWildcards(set(WILDCARDS))
@@ -284,6 +299,13 @@ def size_classes(l=1.0, nbins=48):
 
 def classify(d, edges):
     return np.clip(np.searchsorted(edges, d, side="right") - 1, 0, len(edges) - 2)
+
+
+def snap(d, l=1.0):
+    """Diameters -> their size class's diameter (the DEME template's). Pack with these, so that no two spheres overlap
+    once they take their template's size (DEME 3.2 aborts on spheres that overlap at the start)."""
+    centers, edges = size_classes(l)
+    return centers[classify(np.asarray(d, float), edges)]
 
 
 def sphere_templates(solver, material, centers):
@@ -354,7 +376,9 @@ def rsa_pack(inside, bounds, d, seed=3, tries=40, batch=20000, kmax=24, fixed=No
 
     def hits(q, r, idx, Pt, Rt):
         qf = (q - lo).astype(np.float32)
-        lim = (r.astype(np.float32)[:, None] + Rt[idx]) * np.float32(0.9999)
+        # a gap of 1e-3 of the radii: DEME 3.2 aborts on spheres that overlap when it starts ("Non-finite
+        # rollingResistanceLength"), so the packer must leave none, even after the float32 rounding here
+        lim = (r.astype(np.float32)[:, None] + Rt[idx]) * np.float32(1.001)
         dx = qf[:, 0:1] - Pt[idx, 0]
         s = dx * dx
         dx = qf[:, 1:2] - Pt[idx, 1]

@@ -71,12 +71,12 @@ def prep(name, width):
     else:
         x_front = sd.X_START + 0.2e-3
     x0p = max(x_front, sd.X_START + 0.15e-3) + 0.03e-3
-    d = dem.sample_diameters(int(a_pile * W * 0.62 / dem.mean_volume(1.0)) + 50, 1.0, seed=17)
+    d = dc.snap(dem.sample_diameters(int(a_pile * W * 0.62 / dem.mean_volume(1.0)) + 50, 1.0, seed=17))
 
     def inside(P, r):
-        ok = (P[:, 2] - r > 16e-6) & (P[:, 1] > r) & (P[:, 1] < W - r)
+        ok = (P[:, 2] - r > 16e-6) & (P[:, 1] > 1.001 * r) & (P[:, 1] < W - 1.001 * r)   # nothing overlaps at the start
         if c["tool"] == "cord":
-            ok &= np.hypot(P[:, 0] - sd.X_START, P[:, 2] - (gap + sd.R_CORD)) >= sd.R_CORD + r
+            ok &= np.hypot(P[:, 0] - sd.X_START, P[:, 2] - (gap + sd.R_CORD)) >= sd.R_CORD + 1.001 * r
         return ok
 
     t0 = time.time()
@@ -182,6 +182,10 @@ def run(name, width, device=0, sub=1.0e-4, frames=None):
     solver.SetFamilyFixed(F_BUMP)
     for f in (F_TOOL, F_TOOLMESH, F_STATIC, F_BUMP):                      # bumps meet only the powder
         solver.DisableContactBetweenFamilies(F_BUMP, f)
+    walls_f = (F_TOOL, F_TOOLMESH, F_STATIC)                              # no wall-wall pairs (NaN in the model)
+    for i, fa in enumerate(walls_f):
+        for fb in walls_f[i:]:
+            solver.DisableContactBetweenFamilies(fa, fb)
     dpull = max(1.2277228507842888 * (0.5 * dem.D_HI * t["p_g"] ** 2 / t["p_E"] ** 2) ** (1 / 3)
                 for t in table.values())                                 # JKR's pull-off distance, as hopper_deme
     solver.SetFamilyExtraMargin(F_POWDER, max(3 * dpull, 1e-9))

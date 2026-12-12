@@ -105,13 +105,13 @@ def prep(name, smoke=False):
     zs = np.linspace(hd.Z_LIP, z_top, 200)
     area = np.trapezoid(2 * halfwidth(hop, slit, zs), zs)
     n = int(area * W * 0.42 / dem.mean_volume(l))
-    d = dem.sample_diameters(n, l, seed=21)
+    d = dc.snap(dem.sample_diameters(n, l, seed=21), l)               # packed at the templates' sizes
     xr = float(halfwidth(hop, slit, z_top))
 
     def inside(P, r):
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
         return ((z - r > hd.Z_LIP + 0.05e-3) & (np.abs(x) + r * 1.15 < halfwidth(hop, slit, z - r)) & (z + r < z_top)
-                & (y > r) & (y < W - r))
+                & (y > 1.001 * r) & (y < W - 1.001 * r))                     # clear of the mirror planes at the start
 
     t0 = time.time()
     pos, dia = dc.rsa_pack(inside, (-xr, xr, 0.0, W, hd.Z_LIP, z_top), d, seed=4, tries=40)
@@ -199,6 +199,12 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
     for fam in (F_STATIC, F_PLUG, F_OFF):
         solver.SetFamilyFixed(fam)
     solver.DisableContactBetweenFamilies(F_OFF, F_POWDER)
+    # The force model is written for contacts with powder. Wall-wall pairs (the wall meshes cross the mirror planes and
+    # touch the plug) give R* = 0 in it and NaN, which DEME 3.2 aborts on ("Non-finite rollingResistanceLength").
+    walls_f = (F_HOPPER, F_CORD, F_CLAMP, F_BED, F_STATIC, F_PLUG, F_OFF)
+    for i, fa in enumerate(walls_f):
+        for fb in walls_f[i:]:
+            solver.DisableContactBetweenFamilies(fa, fb)
     for gone, vx in ((F_GONE_B, -V), (F_GONE_F, V_GONE_F)):
         solver.SetFamilyPrescribedLinVel(gone, f"{vx:.6e}", "0", "0")
         solver.SetFamilyPrescribedAngVel(gone, "0", "0", "0")
@@ -257,9 +263,10 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
                                                          np.full(int(near.sum()), dsep)))
         if len(P) == 0:
             return 0
-        dnew = dc.refill_diameters(len(P), l, rng)
-        P[:, 1] = np.clip(P[:, 1], 0.5 * dnew, W - 0.5 * dnew)
-        nb = solver.AddClumps([templates[i] for i in dc.classify(dnew, edges)], P.tolist())
+        cnew = dc.classify(dc.refill_diameters(len(P), l, rng), edges)
+        dnew = centers[cnew]
+        P[:, 1] = np.clip(P[:, 1], 0.5005 * dnew, W - 0.5005 * dnew)       # clear of the mirror planes
+        nb = solver.AddClumps([templates[i] for i in cnew], P.tolist())
         nb.SetFamily(F_POWDER)
         solver.Update()
         return len(P)
