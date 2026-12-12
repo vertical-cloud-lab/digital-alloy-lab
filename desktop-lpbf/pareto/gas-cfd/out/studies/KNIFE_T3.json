@@ -1,0 +1,358 @@
+{
+ "name": "KNIFE_T3",
+ "levels": {
+  "coarse": {
+   "cells": 7200,
+   "metrics": {
+    "sheet_mean_3mm_m_s": 2.5421533701952312,
+    "sheet_min_3mm_m_s": 0.012933630221084472,
+    "share_plate_ge_2p5_3mm": 0.6372549019607843,
+    "sheet_mean_1mm_m_s": 1.7526889013581708,
+    "sheet_mean_5mm_m_s": 2.6486898822738225,
+    "tau_max_plate_Pa": 0.13936726228736887,
+    "tau_p99_plate_Pa": 0.13936726228736887,
+    "tau_mean_plate_Pa": 0.055001488101511224,
+    "frac_plate_tau_gt_0p118": 0.11111111111111117,
+    "fume_caught": 0.64,
+    "p_exit_total_Pa": 181.58258796269502,
+    "tau_max_upstream_Pa": 3.2245537699704183,
+    "spatter_back_on_build_AlSi10Mg": 0.03422222222222222,
+    "spatter_back_on_build_316L": 0.03344444444444445
+   },
+   "p_residual_last": 0.0001560574,
+   "yplus_floor_max": 2.666251,
+   "checkMesh_ok": true,
+   "clock_s": 95.2
+  },
+  "medium": {
+   "cells": 12678,
+   "metrics": {
+    "sheet_mean_3mm_m_s": 2.5464194725897316,
+    "sheet_min_3mm_m_s": 0.003686805275423751,
+    "share_plate_ge_2p5_3mm": 0.6470588235294118,
+    "sheet_mean_1mm_m_s": 1.7528835481862746,
+    "sheet_mean_5mm_m_s": 2.676549513486665,
+    "tau_max_plate_Pa": 0.1414363359864721,
+    "tau_p99_plate_Pa": 0.1414363359864721,
+    "tau_mean_plate_Pa": 0.0549842834214495,
+    "frac_plate_tau_gt_0p118": 0.11764705882352941,
+    "fume_caught": 0.44,
+    "p_exit_total_Pa": 177.343280775195,
+    "tau_max_upstream_Pa": 2.863446196657394,
+    "spatter_back_on_build_AlSi10Mg": 0.0818888888888889,
+    "spatter_back_on_build_316L": 0.04611111111111112
+   },
+   "p_residual_last": 0.0002607579,
+   "yplus_floor_max": 2.074391,
+   "checkMesh_ok": true,
+   "clock_s": 152.9
+  },
+  "fine": {
+   "cells": 24110,
+   "metrics": {
+    "sheet_mean_3mm_m_s": 2.7080484778913996,
+    "sheet_min_3mm_m_s": 0.0049650184575042375,
+    "share_plate_ge_2p5_3mm": 0.6764705882352942,
+    "sheet_mean_1mm_m_s": 1.906893332685021,
+    "sheet_mean_5mm_m_s": 2.810374538836246,
+    "tau_max_plate_Pa": 0.1543671974695746,
+    "tau_p99_plate_Pa": 0.1543671974695746,
+    "tau_mean_plate_Pa": 0.060306856884581025,
+    "frac_plate_tau_gt_0p118": 0.16901408450704192,
+    "fume_caught": 0.46,
+    "p_exit_total_Pa": 180.269992750195,
+    "tau_max_upstream_Pa": 3.1325721547775625,
+    "spatter_back_on_build_AlSi10Mg": 0.08422222222222223,
+    "spatter_back_on_build_316L": 0.04766666666666667
+   },
+   "p_residual_last": 0.0007501386,
+   "yplus_floor_max": 1.691929,
+   "checkMesh_ok": true,
+   "clock_s": 194.5
+  }
+ },
+ "gci_levels": [
+  "fine",
+  "medium",
+  "coarse"
+ ],
+ "gci": {
+  "sheet_mean_3mm_m_s": {
+   "f_fine": 2.7080484778913996,
+   "f_medium": 2.5464194725897316,
+   "f_coarse": 2.5421533701952312,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone, no order found",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    2.5421533701952312,
+    2.7080484778913996
+   ],
+   "half_range_rel": 0.03063001069784047
+  },
+  "sheet_min_3mm_m_s": {
+   "f_fine": 0.0049650184575042375,
+   "f_medium": 0.003686805275423751,
+   "f_coarse": 0.012933630221084472,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "oscillatory",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    0.003686805275423751,
+    0.012933630221084472
+   ],
+   "half_range_rel": 0.9311974391238029
+  },
+  "share_plate_ge_2p5_3mm": {
+   "f_fine": 0.6764705882352942,
+   "f_medium": 0.6470588235294118,
+   "f_coarse": 0.6372549019607843,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone",
+   "p": 4.243,
+   "f_ext": 0.6963194961311399,
+   "gci_fine": 0.03667732980754096,
+   "converging_ratio": 3.0
+  },
+  "sheet_mean_1mm_m_s": {
+   "f_fine": 1.906893332685021,
+   "f_medium": 1.7528835481862746,
+   "f_coarse": 1.7526889013581708,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone, no order found",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    1.7526889013581708,
+    1.906893332685021
+   ],
+   "half_range_rel": 0.040433418242047416
+  },
+  "sheet_mean_5mm_m_s": {
+   "f_fine": 2.810374538836246,
+   "f_medium": 2.676549513486665,
+   "f_coarse": 2.6486898822738225,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone",
+   "p": 6.276,
+   "f_ext": 2.8575416722013687,
+   "gci_fine": 0.020979024643034607,
+   "converging_ratio": 4.804
+  },
+  "tau_max_plate_Pa": {
+   "f_fine": 0.1543671974695746,
+   "f_medium": 0.1414363359864721,
+   "f_coarse": 0.13936726228736887,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone",
+   "p": 7.408,
+   "f_ext": 0.15769155794422107,
+   "gci_fine": 0.026919259152366877,
+   "converging_ratio": 6.25
+  },
+  "tau_p99_plate_Pa": {
+   "f_fine": 0.1543671974695746,
+   "f_medium": 0.1414363359864721,
+   "f_coarse": 0.13936726228736887,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone",
+   "p": 7.408,
+   "f_ext": 0.15769155794422107,
+   "gci_fine": 0.026919259152366877,
+   "converging_ratio": 6.25
+  },
+  "tau_mean_plate_Pa": {
+   "f_fine": 0.060306856884581025,
+   "f_medium": 0.0549842834214495,
+   "f_coarse": 0.055001488101511224,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "oscillatory",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    0.0549842834214495,
+    0.060306856884581025
+   ],
+   "half_range_rel": 0.04412909027341776
+  },
+  "frac_plate_tau_gt_0p118": {
+   "f_fine": 0.16901408450704192,
+   "f_medium": 0.11764705882352941,
+   "f_coarse": 0.11111111111111117,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone",
+   "p": 8.39,
+   "f_ext": 0.17921650271070452,
+   "gci_fine": 0.07545538463125492,
+   "converging_ratio": 7.859
+  },
+  "fume_caught": {
+   "f_fine": 0.46,
+   "f_medium": 0.44,
+   "f_coarse": 0.64,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "oscillatory",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    0.44,
+    0.64
+   ],
+   "half_range_rel": 0.21739130434782608
+  },
+  "p_exit_total_Pa": {
+   "f_fine": 180.269992750195,
+   "f_medium": 177.343280775195,
+   "f_coarse": 181.58258796269502,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "oscillatory",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    177.343280775195,
+    181.58258796269502
+   ],
+   "half_range_rel": 0.011758216447521928
+  },
+  "tau_max_upstream_Pa": {
+   "f_fine": 3.1325721547775625,
+   "f_medium": 2.863446196657394,
+   "f_coarse": 3.2245537699704183,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "oscillatory",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    2.863446196657394,
+    3.2245537699704183
+   ],
+   "half_range_rel": 0.057637550784311584
+  },
+  "spatter_back_on_build_AlSi10Mg": {
+   "f_fine": 0.08422222222222223,
+   "f_medium": 0.0818888888888889,
+   "f_coarse": 0.03422222222222222,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone, no order found",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    0.03422222222222222,
+    0.08422222222222223
+   ],
+   "half_range_rel": 0.29683377308707126
+  },
+  "spatter_back_on_build_316L": {
+   "f_fine": 0.04766666666666667,
+   "f_medium": 0.04611111111111112,
+   "f_coarse": 0.03344444444444445,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone",
+   "p": 11.297,
+   "f_ext": 0.04781843419603119,
+   "gci_fine": 0.003979917728090416,
+   "converging_ratio": 0.123
+  }
+ },
+ "spec": {
+  "mode": "2d",
+  "plate": {
+   "shape": "rect",
+   "w": 112.0,
+   "l": 51.0
+  },
+  "build": {
+   "kind": "rects",
+   "rects": [
+    [
+     -52,
+     52,
+     -22.5,
+     -9.5
+    ],
+    [
+     -52,
+     52,
+     -6.5,
+     6.5
+    ],
+    [
+     -52,
+     52,
+     9.5,
+     22.5
+    ]
+   ]
+  },
+  "noz": {
+   "kind": "slot",
+   "w": 152.4,
+   "h": 0.6,
+   "z0": 0.5,
+   "theta": 0.0,
+   "gap": 85.0,
+   "lpm": 85.91792457793385,
+   "tu": 0.2,
+   "lm": 0.1,
+   "profile": null,
+   "body_h": 25.0,
+   "body_d": 30.0,
+   "body_margin": 7.5,
+   "n": 1,
+   "pitch": 4.0,
+   "fan_deg": 0.0,
+   "sz_exit": 0.1,
+   "knife": {
+    "gap_mm": 0.0508,
+    "lpm_real": 25.0,
+    "momentum_N_per_m": 0.2427883337102341,
+    "u_gap_m_s": 53.819552083548615
+   }
+  },
+  "col": {
+   "w": 157.4,
+   "z0": 2.0,
+   "z1": 8.0,
+   "gap": 7.0,
+   "body_h": 15.0,
+   "body_d": 20.0,
+   "body_margin": 5.0,
+   "lpm": 25.0,
+   "vent": true
+  },
+  "chamber": {
+   "xh": 200.0,
+   "y0": -150.0,
+   "y1": 150.0,
+   "zt": 148.0
+  },
+  "iters": 1500,
+  "avg": 500,
+  "family": "KNIFE",
+  "plate_id": "T3"
+ }
+}

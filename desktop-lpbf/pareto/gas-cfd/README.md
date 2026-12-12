@@ -84,3 +84,23 @@ otherwise:
   and marked `estimate` in their row. EUR prices use 1.10 USD/EUR.
 - **Pressure drops** of screens, perforated plates and porous media are correlations (Armour & Cannon, Idelchik,
   Mott's data-sheet law), not measurements.
+
+## Files
+
+| File | What it is |
+|---|---|
+| [`options.csv`](options.csv) | the gas rows in the shared format (`python options.py` rebuilds it from the studies) |
+| [`out/report.md`](out/report.md) | every table here, generated (`python report.py`) |
+| [`out/studies/`](out/studies/) | one JSON per three-mesh study: each mesh's metrics, residuals, y+, and the GCI |
+| [`out/cases/`](out/cases/) | one JSON per OpenFOAM case (sweep points `sw_*`, screens `kn2d_*`, `jc_*`, `fc_*`, study meshes `<study>_<mesh>`) with its full spec |
+| [`out/sweep_T3.csv`](out/sweep_T3.csv) | every sweep point with its design and metrics, best first |
+| [`out/surrogate/T3/`](out/surrogate/T3/) | the saved SAAS GPs (`<metric>.pt`), their training data (`train.csv`) and lengthscales (`summary.json`) |
+| [`out/fig_sweep_T3.png`](out/fig_sweep_T3.png), [`out/fig_mesh.png`](out/fig_mesh.png) | the two figures |
+| [`vendor/`](vendor/) | the live vendor reads and their notes |
+| [`gcfd.py`](gcfd.py), [`grun.sh`](grun.sh), [`gpost.py`](gpost.py) | case writer, runner (Docker `opencfd/openfoam-run:2406`), post-processing |
+| [`families.py`](families.py) | the nozzle families, the plates and the pressure-drop models |
+| [`cases.py`](cases.py), [`study.py`](study.py), [`gci.py`](gci.py) | the reported cases and their three-mesh studies |
+| [`sweep.py`](sweep.py), [`surrogate.py`](surrogate.py) | Sobol + SAASBO sweep and the surrogate loader |
+| [`batch.py`](batch.py), [`figures.py`](figures.py), [`report.py`](report.py), [`options.py`](options.py) | helpers |
+
+To re-run a study: `python cases.py run OPT_T3` (Docker, 2 cores, about 45 minutes on this runner).

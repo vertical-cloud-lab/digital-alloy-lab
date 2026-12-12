@@ -26,6 +26,32 @@
    "yplus_floor_max": 1.341032,
    "checkMesh_ok": true,
    "clock_s": 726.8
+  },
+  "medium": {
+   "cells": 599688,
+   "metrics": {
+    "sheet_mean_3mm_m_s": 2.574174444298003,
+    "sheet_min_3mm_m_s": 2.3634798520878295,
+    "share_plate_ge_2p5_3mm": 0.7561274509803921,
+    "sheet_mean_1mm_m_s": 1.986180668286898,
+    "sheet_mean_5mm_m_s": 1.9309775312810387,
+    "tau_max_plate_Pa": 0.08165793391998234,
+    "tau_p99_plate_Pa": 0.08051740511970677,
+    "tau_mean_plate_Pa": 0.0494175263200624,
+    "frac_plate_tau_gt_0p118": 0.0,
+    "fume_caught": 1.0,
+    "p_exit_total_Pa": 6.345572727252308,
+    "share_build_ge_2p5_3mm": 0.7596153846153846,
+    "tau_max_build_Pa": 0.07466421001217062,
+    "tau_mean_build_Pa": 0.04950078954147759,
+    "tau_max_upstream_Pa": 0.7838052081721165,
+    "spatter_back_on_build_AlSi10Mg": 0.041555555555555554,
+    "spatter_back_on_build_316L": 0.04622222222222222
+   },
+   "p_residual_last": 0.005788158,
+   "yplus_floor_max": 0.970416,
+   "checkMesh_ok": true,
+   "clock_s": 1304.8
   }
  },
  "spec": {
