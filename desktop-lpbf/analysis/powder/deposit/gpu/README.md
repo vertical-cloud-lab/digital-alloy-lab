@@ -35,6 +35,26 @@ streaks. The plan took the plate's long side as the width. On FT-1T3 the cord sp
 55.4 mm long) and the stroke runs along the 112 mm side, so this run covers twice the real width, over the strip's
 3.6 mm of travel. Figures: `out/powder/deposit/spread_deme_vs_lammps.png` and `spread_deme_plate.png`.
 
+### Hopper (`hopper_deme.py`, T3, 1.5 mm slit, E 5 MPa, no refill)
+
+Slices 0.25 mm wide (0.5 mm in one run) between mirror planes, 2.1e5 spheres, against LAMMPS at l = 6 (and 4).
+Times are from pulling the plug, after 0.04 s settled with it in.
+
+| Case | Job time (P100) | DEME, real size | LAMMPS, coarse-grained |
+|---|---|---|---|
+| 12 V, 0.3 s | 2.1 h | 14.1 mg/mm; 52 mg/mm/s once flowing; sheet top 0.95 mm | 11.1 (l = 6), 11.5 (l = 4); 40–41 mg/mm/s; 0.91–0.92 mm |
+| 12 V, 0.2 s, slice 0.5 mm wide (4.2e5 spheres) | 3.0 h | 8.90 mg/mm by 0.2 s (8.85 at 0.25 mm); sheet top 0.90 mm | — |
+| motor off, Γ 1, 0.2 s | 1.6 h | 0.68 mg/mm, then nothing: arches | 1.8 mg/mm, then nothing for 0.4 s |
+| motor off, Γ 0.5, 0.3 s | 2.1 h | 2.4 mg/mm by 0.05 s, then 38 mg/mm/s: doesn't hold | 2.4 by 0.05 s, holds ~0.2 s, then leaks at 40 |
+| 12 V braked at 0.15 s, 0.3 s | 2.0 h | 10.6 mg/mm by 0.3 s, still 25 mg/mm/s | 9.8 by 0.3 s, 10.8 in all |
+
+Figure: `out/powder/deposit/hopper_deme_vs_lammps.png`; the write-up is in section 7 of `powder-deposit.md`.
+
+**GPU time in all** (`sacct`, P100s): the five hopper runs 10.8 GPU-hours, the 112 mm run 3.9, its first try (lost in
+the tail, item 4) 4.4, the 0.4 mm strips 0.5, a hopper smoke run 0.3 and an interactive P100 used for tests 2.8:
+about 23 GPU-hours. #354's doser cases add 3.4 for their tests, plus their full runs
+(`out/doser-line/orc/README.md`).
+
 ### What had to change for DEME 3.2 at real size
 
 1. **No overlaps at the start.** DEME 3.2 aborts on spheres that overlap when it starts ("Non-finite

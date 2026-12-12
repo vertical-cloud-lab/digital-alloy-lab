@@ -155,7 +155,7 @@ heating had started as the cord reached the heap.
 3. **`push4` with DEME's Hertz model** fails during the push even with the cord fixed (jobs 16313244 and 16313508).
    The runs use #346's JKR model with the rolling cap.
 
-GPU time: the 31 smoke and test jobs above took 3.1 GPU-hours on P100s. Some of the variants were first tried in an
+GPU time: the 33 smoke and test jobs above took 3.4 GPU-hours on P100s. Some of the variants were first tried in an
 interactive P100 allocation shared with #346's tests; that allocation's 2.8 GPU-hours are counted with #346's runs.
 The two full runs come on top.
 

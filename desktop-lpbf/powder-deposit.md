@@ -20,8 +20,8 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   thick: ~6.5 g a stroke for a 0.07 g layer (~100×), and its 3 mm slot doesn't arch when the motor stops.
 - **With the motor off, the base lot arches across the slit and nothing comes out.** The motor is a valve, not a meter: raised so that
   nothing bridges to the bed, the shaken slit pours at a free-flowing powder's rate (146 mg/mm/s), and no voltage
-  sits in between. That holds for the base lot (Γ 1) in the DEM, at real particle size as well as coarse-grained, and bench check 1 tests it. A free-flowing lot (Γ 0.5) holds for ~0.2 s and then leaks
-  as fast as with the motor on, so a lot like that needs a shutter under the slit (~$20–40).
+  sits in between. That holds for the base lot (Γ 1) in the DEM, at real particle size as well as coarse-grained, and bench check 1 tests it. A free-flowing lot (Γ 0.5) holds for ~0.2 s coarse-grained, and not
+  at all at real size, then flows nearly as fast as with the motor on, so a lot like that needs a shutter under the slit (~$20–40).
 - **So dose by time: pulse the vibrator and brake it.** Braked 0.15 s after switching on, the slit lays 10.8 mg/mm
   over the first 12 mm of travel and then arches: **0.60 g a stroke, 2.0× a layer** (braked at 0.3 s, 0.95 g). ftctl's
   relay lets the motor coast for 0.46 s, through the arm's first mode. Wired so its NC contact shorts the motor, the
@@ -261,7 +261,8 @@ it all; section 5 does the layer at real size.*
   the slit holds for ~0.2 s, creeping at ~1.5 mg/mm/s once the stage gets going, and then gives way: the bed drags
   powder out from under the lips faster and faster, 36–40 mg/mm/s by 0.4 s, the rate the motor gives the base lot.
   Kept up for a stroke, that is ~7.5 g, as much as the motor running all stroke. So the motor is a valve only for a
-  lot cohesive enough to arch across the 1.5 mm slit; for a free-flowing one the slit as drawn doesn't shut.
+  lot cohesive enough to arch across the 1.5 mm slit; for a free-flowing one the slit as drawn doesn't shut. At real
+  particle size (section 7) it doesn't even hold the 0.2 s: it flows at 38 mg/mm/s from 0.1 s on.
 - **Raised 8 mm, so that nothing bridges from the slit to the bed, the shaken slit pours 146 mg/mm/s** (12 V). That
   is what Beverloo's correlation gives a free-flowing powder through a 1.5 mm slot (1.0 ρ_b √g (B − 1.5 d)^1.5:
   175 mg/mm/s at this grain size, ~240 at real size), 3.7× the drag-out at the 1 mm gap. Once shaken, the slit can
@@ -410,7 +411,7 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 |---|---|
 | Coarse grain in the hopper | as drawn at 12 V, l = 6 against l = 4: 39.4 against 40.3 mg/mm/s, the sheet 0.98 against 1.06 mg/mm² with its top at 0.91 against 0.92 mm. Within 8 %, so l = 6 is fine for the dose (0.4 s at l = 4 took 66 min on one core). At real size (DEME, below) the sheet's top is the same, 0.95 mm, but it packs denser (~0.5 against 0.40–0.43) and the rate is 52 mg/mm/s: coarse grains under-read the dose by about 30 %, more than the l = 6 to l = 4 step suggested |
 | Coarse grain in the heaps | at Γ 1, l = 8 heaps read 29–36° (μ_r 0.1–0.3) against 42° at l = 4 (μ_r 0.2): coarse grains under-read cohesion, so the hopper's l = 6 errs toward a freer-flowing powder |
-| Arching with the motor off | at l = 6 the 1.5 mm slit is ~7 coarse grains wide (~40 real ones), so some of the arching may be geometric, which coarse grains overstate, while Γ ∝ l keeps the cohesive part. The free-flowing lot (Γ 0.5) holds only ~0.2 s with the motor off and then leaks (section 4), so at real size, where geometric arching counts for less, the base lot might leak too. DEME at real size says it doesn't: the base lot arches after 0.68 mg/mm and holds for the rest of the 0.2 s run (below). Bench check 1 settles it |
+| Arching with the motor off | at l = 6 the 1.5 mm slit is ~7 coarse grains wide (~40 real ones), so some of the arching may be geometric, which coarse grains overstate, while Γ ∝ l keeps the cohesive part. The free-flowing lot (Γ 0.5) holds only ~0.2 s with the motor off and then leaks (section 4), so at real size, where geometric arching counts for less, the base lot might leak too. DEME at real size says it doesn't: the base lot arches after 0.68 mg/mm and holds for the rest of the 0.2 s run, while the free-flowing lot doesn't hold at all (below). Bench check 1 settles it |
 | Modulus in the spread | the still cord at a 40 µm gap, 5 MPa against 1 MPa: packing in the gap 0.22 both, 12.0 against 12.1 µm of solid, 44 % covered both, holes wider than D50 13 against 11 %, CV 0.28 against 0.26, and the same 13–14 % of the laid powder sitting above the gap. So 1 MPa is fine for the spread, and the clumps above the gap (section 5) aren't an effect of the soft contacts. DEME at real size finds more of a difference: 10.9 against 13.1 µm of solid, 42 against 45 % covered, 14 against 12 % in holes. So 1 MPa may overstate the solid laid by up to ~20 %, while coverage and holes move by 2–3 points |
 | Modulus in the hopper and calibration | 5 MPa throughout, the value the calibration was done at, so Γ is an effective value for that modulus. Not checked at a stiffer one |
 | The cord in the hopper slice | it can't come closer than half a coarse grain (0.11 mm at l = 6) to the bed, so it lays no 40 µm layer there; the layer comes from the strip (section 5) |
@@ -422,20 +423,29 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 runs the hopper slice and the spreading stroke at real particle size in Chrono DEM-Engine (DEME 3.2), with the same
 contact law as the LAMMPS runs (JKR, Mindlin, SDS rolling, Marshall twisting) as a DEME custom force model. The runs
 used ORC's P100s, because the L40S partition was full. Its README has the fixes DEME 3.2 needed, the measured speed
-(3.8–5.4e7 particle-steps/s on a P100) and how to resume.
+(3.8–5.4e7 particle-steps/s on a P100) and how to resume. In all, these runs and their tests took about 23 GPU-hours.
 
 - **The hopper at real size.** DEME ran slices 0.25 mm wide (about 7 D50) between frictionless mirror planes, with
   2.1e5 spheres and no refill (item 5 of the GPU README), so the head falls from ~7.6 mm by under 1 mm over the run.
-  Each 0.2–0.3 s slice took 1.6–2 h on a P100 ([figure](analysis/out/powder/deposit/hopper_deme_vs_lammps.png)):
+  Each 0.2–0.3 s slice took 1.6–2.1 h on a P100, 3 h at twice the width
+  ([figure](analysis/out/powder/deposit/hopper_deme_vs_lammps.png)):
   - **Motor off, base lot (Γ 1): the slit arches at real size too.** 0.68 mg/mm leaves in the first 0.02 s after
     the plug is pulled, then nothing for the remaining 0.18 s of the run. At l = 6, 1.8 mg/mm leaves and then nothing
     for 0.4 s. So the arch isn't an artifact of coarse grains; at real size it forms sooner, with less spilled.
+  - **Motor off, free-flowing lot (Γ 0.5): at real size the slit doesn't hold at all.** Both codes spill the same
+    2.4 mg/mm in the first 0.05 s. At l = 6 the slit then holds for ~0.2 s before it leaks. At real size it only
+    slows (0.8 mg/mm in the next 0.05 s), then flows steadily at 38 mg/mm/s, 10.8 mg/mm by 0.3 s. That is the rate
+    LAMMPS's leak reaches (40), and three quarters of the base lot's rate with the motor on. Section 4's conclusion
+    stands, more firmly: a lot like this needs remedy 6's shutter.
   - **Motor on, 12 V: the sheet packs denser, and the slit lays about 30 % more.** 14.1 mg/mm leaves in 0.3 s,
     against 11.1 at l = 6 and 11.5 at l = 4. Once flowing, the rate is 52 mg/mm/s against 40–41 in the same window
     (0.2–0.3 s). The sheet's top sits at the same height (0.95 mm against 0.91–0.92), so the difference is its
     packing: about 0.5 at real size against 0.40–0.43 coarse-grained, where the 1 mm gap holds only 4–6 coarse
     grains. If that rate holds over the stroke, the motor running throughout lays ~10 g a stroke, ~33 layers
     (section 6 has 7.7 g, 25×). The conclusion stands, with a bigger margin.
+  - **The slice is wide enough.** Twice as wide (0.5 mm, 4.2e5 spheres), the 12 V run lays 8.90 mg/mm by 0.2 s
+    against 8.85, within 1–4 % all along, with the sheet's top 5 % lower (0.90 mm against 0.95). So the mirror
+    planes 0.25 mm apart don't set the rate.
   - **Braked at 0.15 s: the slit still shuts.** By 0.3 s it has laid 10.6 mg/mm (LAMMPS: 9.8 by then, and 10.8 in
     all), and it is still flowing at 25 mg/mm/s, 0.15 s after the brake, as the vibration rings down. The run ends
     there, so the final dose isn't known. If the ring-down tails off as LAMMPS's does, the pulse lays roughly
@@ -503,7 +513,7 @@ is a fixed ~0.32 g, about one layer, set by how long the arm rings down. A short
 before the brake: the fit gives ~1.7× at 0.10 s. A plate well filled with parts needs up to ~0.6 g a layer (section 6), so for a full plate brake at ~0.25 s (~0.85 g by the fit). The slit arches within 12–18 mm of travel, so the cord crosses the plate with the hopper quiet: it spreads as
 the still cord does in section 5, and its chatter (section 3) stops mattering. The flow stopped only because this lot
 arches with the motor off. The DEM's free-flowing lot (Γ 0.5) doesn't: it holds ~0.2 s and then leaks at
-36–40 mg/mm/s (section 4). For a lot like that, the pulse needs remedy 6's shutter, closed when the pulse ends. So does the Ø40 with any lot: braked at 0.15 s, its 3.0 mm slot keeps leaking at 78 mg/mm/s (section 4).
+36–40 mg/mm/s (section 4), and at real size it doesn't hold at all (38 mg/mm/s, section 7). For a lot like that, the pulse needs remedy 6's shutter, closed when the pulse ends. So does the Ø40 with any lot: braked at 0.15 s, its 3.0 mm slot keeps leaking at 78 mg/mm/s (section 4).
 
 **Wiring the brake.** Put the motor between the relay's common contact and 0 V, with +12 V on the normally-open
 contact and 0 V on the normally-closed one. Energized, the motor runs. Released, the NC contact shorts it, and its
