@@ -1,6 +1,6 @@
 vendor,card_or_po,order_date,arrives,stage,lines,low_usd,high_usd,high_with_tax_usd
 Zaber,PCard,2026-12-14,2026-12-16 to 2026-12-28,FT-1,M1d C5a,3116.00,3116.00,3348.14
-eBay: laser (LTL),eBay,2026-12-14,2026-12-17 to 2026-12-28,S1,L1,2399.99,2699.99,2901.14
+"OCO Industrial (laser, LTL)",PCard,2026-12-14,2026-12-17 to 2026-12-28,S1,L1,2399.99,2699.99,2901.14
 Xometry (made parts),card,2026-12-14,2027-01-05 to 2027-01-05,made,MK-02a MK-03 MK-04 MK-05 MK-06a MK-07 MK-09c MK-10a MK-10c MK-15c MK-22b,2602.62,2602.62,2796.52
 Solutions Direct,PCard,2026-12-14,2026-12-17 to 2026-12-28,S1,C6 E1,1694.24,2500.00,2686.25
 Thorlabs,PCard,2026-12-14,2026-12-16 to 2026-12-21,S1,S2 TH1 TH2,2421.14,2496.14,2682.10

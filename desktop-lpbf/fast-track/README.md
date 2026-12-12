@@ -31,6 +31,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 | [`fab/review-r3.md`](fab/review-r3.md) | round 3: a separate review of the fabrication programs and the shop-hour allowances |
 | [§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build), [`analysis/out/cfd/ft1t3.md`](analysis/out/cfd/ft1t3.md), [`analysis/out/fea/thermal_t3.md`](analysis/out/fea/thermal_t3.md), [`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md) | FT-1T3 (2026-12-09): three tensile bars a build on FT-1, with its gas CFD, thermal FE and optics checks |
 | [`flat/`](flat/README.md), [`quotes/`](quotes/README.md) | 2026-12-11: FT-1's made parts redesigned as laser-cut, bent and stacked flat parts (DXF, STEP, checks, hours), instant quotes from OSH Cut and SendCutSend, and a 3-week schedule on the fastest options |
+| [`lean/`](lean/README.md) | 2026-12-12: the lean FT-1 (Ø40 bed only, monitoring deferred, Thorlabs piston stage) costed all-in with tax, labor, gas, powder and contingency, two made-parts variants, the cuts a $35,000 total would need, and the parts list by vendor |
 
 ## Short answer
 
