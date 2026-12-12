@@ -586,6 +586,37 @@ def stage_tower_check(args: argparse.Namespace) -> None:
             fh.write(json.dumps(rec) + "\n")
 
 
+def stage_fantasy_timing(args: argparse.Namespace) -> None:
+    """Seconds for one EIFN batch with local starts, same state and machine: MC pending
+    points, and fantasy models conditioned with the fitted noise (before the fix) and
+    without noise (after), at q = 2 and 4 on each seed's initial fit. The rerun of the
+    fixed fantasy method ran on a GitHub runner and the other methods on ORC, so their
+    recorded times are on different machines; this measures what the fix itself costs."""
+    import copy
+
+    prob = problem()
+    out = Path(os.environ.get("FANTASY_TIMING_OUT", OUT / "fantasy_timing.jsonl"))
+    for seed in args.seeds:
+        X, Y, models, _ = initial_fit(prob, seed, args)
+        best_f = float(Y[:, -1].max())
+        rec = {"seed": seed, "threads": torch.get_num_threads()}
+        for q in (2, 4):
+            a = copy.copy(args)
+            a.q, a.local_starts, a.local_first = q, True, False
+            for name, method, noise in (("warmup", "pending", None), ("pending", "pending", None),
+                                        ("fantasy_fitted_noise", "fantasy", "fitted"),
+                                        ("fantasy_noiseless", "fantasy", str(FANTASY_NOISE))):
+                if name == "warmup" and q > 2:
+                    continue
+                a.fantasy_noise = noise or str(FANTASY_NOISE)
+                t0 = time.perf_counter()
+                eifn_batch(models, prob, best_f, method, a, seed=1000 * seed + 1, diag=None, X_obs=X, Y_obs=Y)
+                rec[f"q{q}_{name}"] = time.perf_counter() - t0
+        print(json.dumps(rec), flush=True)
+        with out.open("a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+
+
 def refine_recommendation(models, prob, X_rec: torch.Tensor, n_starts: int = 5) -> torch.Tensor:
     """Maximize the configuration-averaged plug-in mean of the final node with L-BFGS-B,
     from the ``n_starts`` best points of ``X_rec``."""
@@ -764,9 +795,11 @@ def main() -> None:
     sub.add_parser("sobol-check", help="correlation of index-paired Sobol draws across seeds")
     sub.add_parser("pkgfn-final", parents=[common], help="pKGFN: refined final recommendations")
     sub.add_parser("tower-check", parents=[common], help="EIFN: the tower property next to a pending point")
+    sub.add_parser("fantasy-timing", parents=[common], help="EIFN: batch time, fantasy models before and after the fix")
     args = p.parse_args()
     {"run": stage_run, "kg-check": stage_kg_check, "sobol-check": stage_sobol_check,
-     "pkgfn-final": stage_pkgfn_final, "tower-check": stage_tower_check}[args.stage](args)
+     "pkgfn-final": stage_pkgfn_final, "tower-check": stage_tower_check,
+     "fantasy-timing": stage_fantasy_timing}[args.stage](args)
 
 
 if __name__ == "__main__":
