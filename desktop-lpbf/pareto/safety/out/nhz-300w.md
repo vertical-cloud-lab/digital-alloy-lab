@@ -12,10 +12,10 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 | Class 1 accessible emission limit (MPE x 7 mm pupil) | 1.92 mW | derived; IEC 60825-1:2014 gives 1.95 mW at 1070 nm |
 | Focused spot (1/e² diameter), Rayleigh range | 76 µm, 3.9 mm | Gaussian, M² 1.1 |
 | Peak irradiance at focus | 1.3e+07 W/cm² | same |
-| NHZ, collimated 5 mm beam (head off) | 9.2 km | divergence 0.30 mrad full |
-| NHZ, direct beam through the f-theta, from the focus | 140 m | 19.7 mrad full angle |
-| NHZ, specular off a bare Al plate (R 0.9) | 133 m | from the focus |
-| NHZ, fiber end if the collimator came off | 20 m | 140 mrad full angle; the YLR-300-AC's collimator is affixed, so this needs a broken fiber |
+| NHZ, collimated 5 mm beam (head off) | 13.0 km | divergence 0.30 mrad full at 1/e²; 1/e² angle ÷ √2 = the 1/e angle Z136.1's formula takes (gate 1.6; 1.0-1.5 and day0/lso_numbers.py used 1/e², √2 short) |
+| NHZ, direct beam through the f-theta, from the focus | 199 m | 19.7 mrad full angle at 1/e²; 1/e² angle ÷ √2 = the 1/e angle Z136.1's formula takes (gate 1.6; 1.0-1.5 and day0/lso_numbers.py used 1/e², √2 short) |
+| NHZ, specular off a bare Al plate (R 0.9) | 188 m | from the focus, as above |
+| NHZ, fiber end if the collimator came off | 28 m | 140 mrad full angle (taken as 1/e²); the YLR-300-AC's collimator is affixed, so this needs a broken fiber |
 | NHZ, diffuse off powder (rho 0.5 / rho 1) | 0.98 / 1.38 m | Lambertian, normal viewing |
 | Eyewear OD, direct 300 W / specular 270 W | >= 5.2 / >= 5.1 | OD = log10(H0/MPE), 7 mm pupil |
 | Eyewear OD, alignment at 30 W (10 %) | >= 4.2 | same; IPG states no minimum stable power on the sheet read |

@@ -110,7 +110,10 @@ def cam(**kw) -> dict:
 
 def outer(kind: str, **kw) -> dict:
     """A bought or panel-built laser enclosure around the machine; the argon chamber inside it is not the laser guard."""
+    # gate 1.6: a new enclosure type restates every field that depends on it; None means "not stated" and fails
     e = {"type": kind, "beam_path_enclosed": True, "class1_claim": "design", "rated_power_w": None,
+         "wall_material": None, "wall_thickness_mm": None, "scan_cone_surfaces": None,
+         "scan_cone_material": None, "scan_cone_thickness_mm": None,                # gate 1.7
          "access_panels": [{"name": "lid", "tool_free": True, "interlocked": True},
                            {"name": "beam tube", "tool_free": True, "interlocked": True}],
          "windows": [{"name": "viewing window", "od_1070": 7.0, "eye_accessible": True, "sees": "diffuse",
@@ -203,9 +206,11 @@ opt(id="SAF-BEAMCATCH", group="beam_catch", role="fix",
     desc="Beam-catch strip: 1/4 in. 6061 over the box floor and the argon feed tube in front of the deck (y -77.5 to the wall), "
          "plus one more 67L075 on it, if the CAD's full-field beam-hit check finds them reachable",
     vendor="McMaster / Speedy Metals", parts="6061 plate 1/4 x 3 x 12 in. + 67L075", price=(25, 45, 90), ship=(0, 10, 20),
-    lead=(2, 4, 7), byu_hours=2, gate={"enclosure": {"scan_cone_surfaces": "thick_metal"}},
+    lead=(2, 4, 7), byu_hours=2, gate={"enclosure": {"scan_cone_surfaces": "thick_metal", "scan_cone_material": "aluminum",
+                                                      "scan_cone_thickness_mm": 6.35}},
     safety_notes="LAS-13: nhz.py §B puts the stalled-beam reach 96-105 mm in front of the lens axis at deck level, past the "
-                 "deck's edge (y -77.5) onto the feed tube (0.9 mm wall) and the 1.9 mm floor, which melt at cold absorptance",
+                 "deck's edge (y -77.5) onto the feed tube (0.9 mm wall) and the 1.9 mm floor, which melt at cold absorptance. "
+                 "Gate 1.7's screening (guard_screen) has 1/4 in. 6061 holding to ~2.3 kW, so it also covers a 400 or 500 W laser",
     metrics={"thickness_mm": 6.35}, status="estimate", notes="estimate (McMaster hides prices); minor machining: cut, 2 holes")
 opt(id="SAF-WIN-CAM", group="camera_window", role="fix",
     desc="Camera-port window, OD 7+ at 850-1100 nm, rated 300 W/cm² for 100 s at 1070 nm, 12 x 12 in. acrylic cut to the "
@@ -254,7 +259,7 @@ opt(id="SAF-ENC-LSI-HARDWALL", group="laser_enclosure", role="alt",
     vendor="Laser Safety Industries + NoIR + (T-slot supplier)", parts="100-SW-001 24x36 x5 + YAGW125-1 + frame and hinges",
     read=[R(L, "100-SW-001"), R(L, "YAGW125-1")], price=(5 * 325 + 175 + 450, 5 * 325 + 175 + 700, 5 * 325 + 175 + 1050),
     ship=(40, 70, 120), lead=(5, 9, 14), byu_hours=12,
-    gate=outer("laser_panel_kit", wall_material="laser_panel", scan_cone_surfaces="rated_panel",
+    gate=outer("laser_panel_kit", wall_material="laser_panel", wall_thickness_mm=3.2, scan_cone_surfaces="rated_panel",
                scan_cone_min_distance_m=0.3, panel_rated_w_cm2=4000),
     safety_notes="LAS-01/02/13: 2,190 W/cm² at 0.3 m is under the sheets' 4,000 W/cm² (tested with a 1 mm beam; the 6 mm "
                  "spot at 0.3 m is harsher per W/cm², so ask LSI to confirm for 300 W); Class 1 by design, measured",

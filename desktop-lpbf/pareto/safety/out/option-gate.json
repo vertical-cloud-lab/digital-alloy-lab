@@ -1,5 +1,5 @@
 {
- "gate_version": "1.5",
+ "gate_version": "1.7",
  "options": {
   "SAF-SW-D4NS": {
    "changes": {},
@@ -185,13 +185,15 @@
    ],
    "pass": false,
    "failed": [
-    "LAS-09: interlocks.key_switch is false"
+    "LAS-09: interlocks.key_switch is not true (interlocks.key_switch = False)"
    ]
   },
   "SAF-BEAMCATCH": {
    "changes": {
     "enclosure": {
-     "scan_cone_surfaces": "thick_metal"
+     "scan_cone_surfaces": "thick_metal",
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
     }
    },
    "areas": [
@@ -339,6 +341,11 @@
      "beam_path_enclosed": true,
      "class1_claim": "design",
      "rated_power_w": null,
+     "wall_material": "laser_panel",
+     "wall_thickness_mm": 3.2,
+     "scan_cone_surfaces": "rated_panel",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
      "access_panels": [
       {
        "name": "lid",
@@ -361,8 +368,6 @@
        "rated_for": "diffuse"
       }
      ],
-     "wall_material": "laser_panel",
-     "scan_cone_surfaces": "rated_panel",
      "scan_cone_min_distance_m": 0.3,
      "panel_rated_w_cm2": 4000
     }
@@ -380,6 +385,11 @@
      "beam_path_enclosed": true,
      "class1_claim": "maker_certified",
      "rated_power_w": 300,
+     "wall_material": "laser_panel",
+     "wall_thickness_mm": null,
+     "scan_cone_surfaces": "rated_panel",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
      "access_panels": [
       {
        "name": "lid",
@@ -402,8 +412,6 @@
        "rated_for": "diffuse"
       }
      ],
-     "wall_material": "laser_panel",
-     "scan_cone_surfaces": "rated_panel",
      "scan_cone_min_distance_m": 0.3,
      "panel_rated_w_cm2": 17000
     }
@@ -421,6 +429,11 @@
      "beam_path_enclosed": true,
      "class1_claim": "none",
      "rated_power_w": null,
+     "wall_material": "steel",
+     "wall_thickness_mm": 1.0,
+     "scan_cone_surfaces": "thin_unwatched",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
      "access_panels": [
       {
        "name": "lid",
@@ -442,10 +455,7 @@
        "distance_m": 0.3,
        "rated_for": "diffuse"
       }
-     ],
-     "wall_material": "steel",
-     "wall_thickness_mm": 1.0,
-     "scan_cone_surfaces": "thin_unwatched"
+     ]
     }
    },
    "areas": [
@@ -465,6 +475,11 @@
      "beam_path_enclosed": true,
      "class1_claim": "design",
      "rated_power_w": null,
+     "wall_material": "laser_panel",
+     "wall_thickness_mm": null,
+     "scan_cone_surfaces": "rated_panel",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
      "access_panels": [
       {
        "name": "lid",
@@ -487,8 +502,6 @@
        "rated_for": "diffuse"
       }
      ],
-     "wall_material": "laser_panel",
-     "scan_cone_surfaces": "rated_panel",
      "scan_cone_min_distance_m": 0.3,
      "panel_rated_w_cm2": 100
     }

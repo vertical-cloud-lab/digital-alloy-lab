@@ -118,12 +118,14 @@ def main():
         "derived; IEC 60825-1:2014 gives 1.95 mW at 1070 nm")
     add(s, "Focused spot (1/e² diameter), Rayleigh range", f"{n['spot_diameter_um']:.0f} µm, {n['rayleigh_mm']:.1f} mm", "Gaussian, M² 1.1")
     add(s, "Peak irradiance at focus", f"{n['peak_irradiance_w_cm2']:.1e} W/cm²", "same")
-    add(s, "NHZ, collimated 5 mm beam (head off)", f"{n['nhz_collimated_m'] / 1e3:.1f} km", "divergence 0.30 mrad full")
+    e_note = "1/e² angle ÷ √2 = the 1/e angle Z136.1's formula takes (gate 1.6; 1.0-1.5 and day0/lso_numbers.py used 1/e², √2 short)"
+    add(s, "NHZ, collimated 5 mm beam (head off)", f"{n['nhz_collimated_m'] / 1e3:.1f} km",
+        f"divergence 0.30 mrad full at 1/e²; {e_note}")
     add(s, "NHZ, direct beam through the f-theta, from the focus", f"{n['nhz_direct_from_focus_m']:.0f} m",
-        f"{n['full_angle_after_lens_mrad']:.1f} mrad full angle")
-    add(s, "NHZ, specular off a bare Al plate (R 0.9)", f"{n['nhz_specular_m']:.0f} m", "from the focus")
+        f"{n['full_angle_after_lens_mrad']:.1f} mrad full angle at 1/e²; {e_note}")
+    add(s, "NHZ, specular off a bare Al plate (R 0.9)", f"{n['nhz_specular_m']:.0f} m", "from the focus, as above")
     add(s, "NHZ, fiber end if the collimator came off", f"{n['nhz_bare_fiber_m']:.0f} m",
-        "140 mrad full angle; the YLR-300-AC's collimator is affixed, so this needs a broken fiber")
+        "140 mrad full angle (taken as 1/e²); the YLR-300-AC's collimator is affixed, so this needs a broken fiber")
     add(s, "NHZ, diffuse off powder (rho 0.5 / rho 1)", f"{n['nhz_diffuse_rho_0p5_m']:.2f} / {n['nhz_diffuse_rho_1_m']:.2f} m",
         "Lambertian, normal viewing")
     add(s, "Eyewear OD, direct 300 W / specular 270 W", f">= {n['od_eyewear_direct']:.1f} / >= {gate.od_needed(270):.1f}",

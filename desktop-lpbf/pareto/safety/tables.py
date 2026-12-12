@@ -112,7 +112,7 @@ def routes() -> str:
     log = []
     out = ["| Route | Gate | Approvals alongside ordering and assembly, weeks | After assembly, in series, weeks | "
            "First print, weeks, if the build or delivery takes 3 / 4 / 6 weeks |", "|---|---|---|---|---|"]
-    fmt = lambda w: f"{w[1]:g} ({w[0]:g}–{w[2]:g})"
+    fmt = lambda w: "none: fails the gate" if w is None else f"{w[1]:g} ({w[0]:g}–{w[2]:g})"
     for name, d in cases:
         r = gate.check(d)
         aw = r["approval_weeks"]
@@ -124,13 +124,24 @@ def routes() -> str:
                     "first_print_weeks_if_build_3_4_6": fp, "needs": [n.get("variant", n["key"]) for n in r["needs"]]})
     import json
     with open(HERE / "out" / "routes.json", "w") as fh:
-        json.dump({"gate_version": gate.GATE_VERSION, "note": "all weeks are estimates; holidays not counted",
+        json.dump({"gate_version": gate.GATE_VERSION, "note": "all weeks are estimates; holidays not counted; "
+                   "first_print_weeks is null for a route that fails the gate (gate 1.6)",
                    "routes": log}, fh, indent=1)
     return "\n".join(out)
 
 
+def chambers() -> str:
+    """The chamber run's architectures through the gate (siblings.py; also writes out/sibling-chamber-gate.json)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("safety_siblings", HERE / "siblings.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.main()
+    return mod.table()
+
+
 BLOCKS = {"rules": gate.rules_markdown, "asdrawn": as_drawn, "numbers": numbers, "options": options_table,
-          "blocked": blocked_table, "routes": routes}
+          "blocked": blocked_table, "routes": routes, "chambers": chambers}
 
 
 def main():
