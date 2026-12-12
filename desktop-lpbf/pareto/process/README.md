@@ -237,9 +237,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **The stalled beam under the safety gate (LAS-13) depends on the optics too, and gate 1.13 tightened it.**
      A longer lens or a smaller beam makes a narrower cone, which spreads more slowly past its focus, so a beam
      stalled by a fault is more intense 0.3 m on. Gates 1.8 to 1.12 compared a panel's 100 s rating with the beam's
-     peak irradiance. 1.13 (the safety run's `4aef4e99`, 11:25Z) multiplies it by EN 12254's beam-size factor: ratings
-     are tested with a 1 mm beam, and a wider beam is harder on a panel. At 300 W and 0.3 m, f = 254.4 counts as
-     12,600 W/cm² (2,200 at its peak), f = 330 15,500, f = 420 18,600 and the 2.5 mm collimator 21,600
+     peak irradiance. 1.13 (the safety run's `4aef4e99`, 11:25Z; 1.14 keeps it) multiplies it by EN 12254's beam-size
+     factor: ratings are tested with a 1 mm beam, and a wider beam is harder on a panel. At 300 W and 0.3 m, f = 254.4
+     counts as 12,600 W/cm² (2,200 at its peak), f = 330 15,500, f = 420 18,600 and the 2.5 mm collimator 21,600
      (`options_data.panel_rating_w_cm2`, which gives the gate's `rating_irradiance_w_cm2` to the watt on every row).
      - **The safety run's LSI hardwall panels (4,000 W/cm² for 100 s, tested with a 1 mm beam) now fail every optic
        here at 0.3 m.** FT-1's f = 254.4 and 5 mm beam passes there only with a rating for a 2.6 mm or wider beam
@@ -254,7 +254,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      holds 300 W every optic here passes: the baseline's 6.35 mm aluminum (and the chamber options that keep it),
      the cube's 12.7 mm aluminum (CH-07) and CH-09's 6 mm stainless. **The 4.8 mm stainless of CH-08 and CH-10 and
      the 3 mm stainless of CH-12 and CH-15 fail LAS-13 at 300 W with any optics** (4.8 mm holds to 249 W and 3 mm to
-     141 W; the safety run's `out/sibling-chamber-gate.json`, now at 1.13). CH-09's 6 mm holds to 328 W, so it fails the
+     141 W; the safety run's `out/sibling-chamber-gate.json`, now at 1.14). CH-09's 6 mm holds to 328 W, so it fails the
      400 W laser. The chamber run's new portal options, CH-16 and CH-18, keep the re-sized beam catch and pass.
    - **The rows carry their optics for the gate.** A design merged onto `gate.baseline()`, as the optimizer's
      `gatelink` does, keeps FT-1's 254 mm and 5 mm unless it restates them (since 1.8 a design that states no optics
