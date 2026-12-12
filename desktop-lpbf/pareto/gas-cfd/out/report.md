@@ -17,6 +17,11 @@
 | GAS-D40-MK11-OSHCUT | 110 | 5 | yes | 27 |  |  |  |  |  |
 | GAS-D40-MK11-XOMETRY | 540 | 10 | yes | 27 |  |  |  |  |  |
 | GAS-D25-MK11-OSHCUT | 110 | 5 | yes | 27 |  |  |  |  |  |
+| GAS-D40-MK11-OSHCUT-32 | 110 | 5 | yes | 32.4 |  |  |  |  |  |
+| GAS-D25-MK11-OSHCUT-32 | 110 | 5 | yes | 32.4 |  |  |  |  |  |
+| GAS-D40-OPT-OSHCUT | 164 | 7 | yes | 43 |  |  |  |  |  |
+| GAS-D25-OPT-OSHCUT | 164 | 7 | yes | 43 |  |  |  |  |  |
+| GAS-T3-PERF128-LASER | 295 | 7 | yes | 91.7 |  |  |  |  |  |
 | GAS-T3-OPT-DMLS | 207 | 16 | yes | 100.0 | 2.591 | 82.1 | 0.0826 | 100.0 | 2.01 |
 | GAS-T3-OPT-PERF-LASER | 307 | 7 | yes | 100.0 | 2.591 | 82.1 | 0.0826 | 100.0 | 1.68 |
 | GAS-BAR1-OPT-DMLS | 207 | 16 | yes | 100 |  |  |  |  |  |

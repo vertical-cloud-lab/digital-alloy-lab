@@ -6,7 +6,106 @@ Pareto runs. **Work in progress: the answer section is filled in as the studies 
 
 ## Answer
 
-(to come)
+**Don't buy a jet nozzle: have an even slot laser-cut or printed.** No stock air knife, flat-fan row or drilled-hole
+row gave a good sheet over the T3 bed, and each was worse than the current nozzle. The family that works is a slot
+with an even exit, which a perforated-sheet or porous face in a laser-cut stack, or a DMLS nozzle with a printed
+straightener, can make. The best slot found here is a 128 × 5 mm slot with the deck as its floor, its exit 15 mm
+before the plate, at 100 L/min of argon. On three meshes it peaks at 0.079–0.083 Pa on the plate, against the 0.118 Pa
+at which 63 µm powder lifts. It puts 69–82 % of the plate at 2.5 m/s or more 3 mm up and catches all the fume.
+Built as a laser-cut stack with a perforated face ([`GAS-T3-OPT-PERF-LASER`](options.csv)), it costs about $310 and
+takes about a week; in DMLS ([`GAS-T3-OPT-DMLS`](options.csv)) it costs about $210 and takes 16 days. Both prices
+are estimates from the nearest quoted parts, since the parts need a new drawing.
+
+Every number below is from a three-mesh study in [`out/studies/`](out/studies/); the tables are in
+[`out/report.md`](out/report.md).
+
+1. **The bought jets fail.**
+   - **The air knife** (EXAIR 110006SS: 6 in., 303 stainless, $589 list; at the bed 85 mm before the plate,
+     25 L/min; 2D, [`KNIFE_T3`](out/studies/KNIFE_T3.json)) catches only 64 / 44 / 46 % of the fume on the three
+     meshes. Its 50 m/s jet drags 17–27 times its own flow across the plate, and a collector drawing the knife's
+     25 L/min can't take that. It also puts 0.139 / 0.141 / 0.154 Pa on the plate (11–17 % of the plate over
+     0.118 Pa, not converged) and 2.8–3.1 Pa on the deck in front of it.
+   - **A row of Ø1.5 mm holes at 3 mm pitch** (a drilled tube or a laser-cut face; 1.5 mm up, 15 mm before the
+     plate, 33 L/min; one pitch of an endless row, [`HOLES_T3`](out/studies/HOLES_T3.json)): (three meshes running)
+   - **Flat-fan nozzles** (6 × 1.5 mm orifices fanned 40°, as Loc-Line's 1/4 in. flat nozzle, at 15 mm pitch,
+     40 L/min; one pitch, [`FLAT_T3`](out/studies/FLAT_T3.json)): (three meshes running) Loc-Line's acetal is also rated to only
+     170 °F, so [`GAS-T3-FLAT-LOCLINE`](options.csv) fails the safety check beside the 200 °C plate.
+2. **An even slot at the current nozzle's place is about as good as the current nozzle, without the hand work.**
+   The even 120 × 4 slot, 2 mm over the deck, 7 mm before the plate, at 86 L/min
+   ([`U120_T3`](out/studies/U120_T3.json)):
+   - puts 0.104–0.106 Pa on the bars on all three meshes, and 0.111 / 0.119 / 0.122 Pa at the plate's side
+     margins, under the slot's end vortex (GCI 2.9 %, or 11 % on Roy's conservative basis; 0.125 Pa extrapolated);
+   - puts 73 / 76 / 79 % of the plate at 2.5 m/s and catches 98–99.6 % of the fume.
+
+   A laser-cut stack with a perforated face and one layer of 100-mesh cloth makes this exit
+   ([`GAS-T3-PERF-LASER`](options.csv): about $280, 7 days, 1.7 kPa supply). So does a 3 mm sintered 316L strip
+   ([`GAS-T3-SINTER-FACE`](options.csv): about $770, 17 days, about 9 kPa), or a DMLS nozzle with a printed
+   straightener ([`GAS-T3-EVEN-DMLS`](options.csv): about $210, 16 days). Whether a given face really makes an
+   even exit is a bench check.
+3. **The sweep's best changes three things about that slot:** it lowers the exit onto the deck, sets it 8 mm
+   further back (15 mm before the plate), and widens it to 128 mm so the slot's ends clear the plate. Then it runs
+   it at 100 L/min (2.6 m/s at the exit) ([`OPT_T3`](out/studies/OPT_T3.json)).
+   - The plate's peak falls to 0.079 / 0.082 / 0.083 Pa on the coarse / medium / fine meshes, about a third under
+     the even slot (GCI 0.9 %, or 4.1 % on Roy's basis; 0.083 Pa extrapolated). The bars see 0.073–0.076 Pa.
+   - The sheet is about the same: 2.55–2.59 m/s at 3 mm and 69 / 76 / 82 % of the plate at 2.5 m/s.
+   - All the fume is caught, and 4.2–4.7 % of the AlSi10Mg spatter falls back on the bars, against 5.0–5.9 % for
+     the even slot.
+   - The price is the deck in front of it. In the model, the deck's shear falls from 0.20–0.26 Pa 2 mm past the
+     exit to 0.09 Pa at the plate's edge, against 0.14–0.18 Pa for the even slot. Keep the dose and any loose
+     powder off the first 10 mm past the exit.
+   - In 2D the same slot 7 mm before the plate puts 96 % of the plate at 2.5 m/s but peaks at 0.115 Pa, and
+     25 mm before it gives 57 % and 0.057 Pa. 15 mm is the balance (see the sweep below).
+4. **The current nozzle with fix 2 settles at 0.115 Pa over the bars.** Its measured exit profile
+   ([`REF_T3`](out/studies/REF_T3.json)):
+   - puts 0.1146 / 0.1156 / 0.1146 Pa on the bars on 0.20 / 0.49 / 1.18 million cells, just under the 0.118 Pa
+     threshold; the plate's 99th percentile is 0.113 Pa on all three;
+   - peaks on the plate at 0.140 / 0.128 / 0.132 Pa, oscillating with the mesh. That peak is a few cells on the
+     plate's side margins (0.1–0.4 % of the plate over 0.118 Pa), outside the bars;
+   - gives a sheet of 2.60–2.65 m/s at 3 mm, 67 / 71 / 75 % of the plate at 2.5 m/s, and catches 98–99 % of the
+     fume.
+
+   So the three-bar bed's peak, which the repo left at 0.11–0.14 Pa, is 0.115 Pa over the bars and 0.13–0.14 Pa
+   on the plate's margins. That holds in this reduced model, whose fix-2 sheet is 8–9 % slower than the repo's
+   full-CAD run (see Limits).
+5. **Other plates.** (running)
+6. **Chambers.** (running)
+
+![Wall shear on the bed for the current slot, the even slot and the sweep's best, fine meshes](out/fig_shear_T3.png)
+
+*Wall shear on the bed on the fine meshes, with the flow running upward from the nozzle (bottom) to the collector
+(top). White areas are the nozzle and collector bodies; the dashed line is the plate, the boxes are the three bars,
+the black line is 0.118 Pa, and the orange ring marks the plate's peak. The sweep's best has no 0.118 Pa contour on
+the plate. The dark band in front of its exit is the deck, which falls from 0.2 Pa 2 mm past the exit to 0.09 Pa at
+the plate's edge; the exit line itself is the boundary condition's leading edge (see Methods).*
+
+**All the options** ([`options.csv`](options.csv); fine mesh, or the finest of the three for the cases added later;
+prices are expected costs with Provo tax, and the rows marked `estimate` in the CSV need a new drawing):
+
+<!-- options-table -->
+| option | plate | expected cost (USD) | expected lead (days) | argon (L/min) | peak shear, plate / bars (Pa) | plate at ≥ 2.5 m/s, 3 mm up (%) | fume caught (%) | AlSi10Mg spatter back on the bars (%) | supply (kPa) | safety |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `GAS-T3-OPT-DMLS` | T3 | 207 | 16 | 100.0 | 0.083 / 0.076 | 82 | 100.0 | 4.5 | 2.0 | yes |
+| `GAS-T3-OPT-PERF-LASER` | T3 | 307 | 7 | 100.0 | 0.083 / 0.076 | 82 | 100.0 | 4.5 | 1.7 | yes |
+| `GAS-T3-EVEN-DMLS` | T3 | 207 | 16 | 86.0 | 0.122 / 0.105 | 79 | 99.6 | 5.9 | 1.5 | yes |
+| `GAS-T3-PERF-LASER` | T3 | 284 | 7 | 86.0 | 0.122 / 0.105 | 79 | 99.6 | 5.9 | 1.7 | yes |
+| `GAS-T3-SINTER-FACE` | T3 | 766 | 17 | 86.0 | 0.122 / 0.105 | 79 | 99.6 | 5.9 | 9.1 | yes |
+| `GAS-T3-REF-JLCCNC` | T3 | 179 | 16 | 86.0 | 0.132 / 0.115 | 75 | 99.0 | 5.6 | 3.4 | yes |
+| `GAS-T3-REF-DMLS` | T3 | 265 | 16 | 86.0 | 0.132 / 0.115 | 75 | 99.0 | 5.6 | 3.4 | yes |
+| `GAS-T3-REF-XOMETRY` | T3 | 938 | 16 | 86.0 | 0.132 / 0.115 | 75 | 99.0 | 5.6 | 3.4 | yes |
+| `GAS-T3-KNIFE-EXAIR` | T3 | 788 | 16 | 25.0 | 0.154 | 68 | 46.0 | 8.4 | 4.2 | yes |
+| `GAS-T3-HOLES-TUBE` | T3 | 173 | 16 |  | running |  |  |  |  | yes |
+| `GAS-T3-FLAT-LOCLINE` | T3 | 224 | 16 | 40 | running |  |  |  |  | no |
+| `GAS-T3-HOLES-LASER` | T3 | 263 | 6 |  | running |  |  |  |  | yes |
+| `GAS-T3-PERF128-LASER` | T3 | 295 | 7 | 91.7 | running |  |  |  |  | yes |
+| `GAS-BAR1-OPT-DMLS` | BAR1 | 207 | 16 | 100 | running |  |  |  |  | yes |
+| `GAS-D40-MK11-OSHCUT` | D40 | 110 | 5 | 27 | running |  |  |  |  | yes |
+| `GAS-D40-MK11-OSHCUT-32` | D40 | 110 | 5 | 32.4 | running |  |  |  |  | yes |
+| `GAS-D40-OPT-OSHCUT` | D40 | 164 | 7 | 43 | running |  |  |  |  | yes |
+| `GAS-D40-MK11-XOMETRY` | D40 | 540 | 10 | 27 | running |  |  |  |  | yes |
+| `GAS-D25-MK11-OSHCUT` | D25 | 110 | 5 | 27 | running |  |  |  |  | yes |
+| `GAS-D25-MK11-OSHCUT-32` | D25 | 110 | 5 | 32.4 | running |  |  |  |  | yes |
+| `GAS-D25-OPT-OSHCUT` | D25 | 164 | 7 | 43 | running |  |  |  |  | yes |
+<!-- /options-table -->
 
 ## The bought and outsourced hardware
 

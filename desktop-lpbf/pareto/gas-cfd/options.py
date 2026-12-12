@@ -295,6 +295,52 @@ HW.append(dict(
     lpm=27, byu_hours=2.0, byu_note="as the Ø40 (the sleeve is a bed part)", supply=("feed", 1500.0), family="SLOT"))
 
 
+# the Ø40 flat parts at a higher flow, and the sweep's recipe on the Ø40 (the even 45 x 4 exit at 27 L/min runs at
+# 2.46 m/s, so in this model none of the sheet reaches 2.5 m/s)
+MK11_PARTS = [part("OSH Cut", "MK-11a slot nozzle 45 x 4, flat (4 layers)", 1, 53.22, 53.22, 55.88, (4, 4, 8), "quote",
+                   SIB + " (MP-MK-11a-oshcut-flat-standard)", "2026-12-11T04:23:47Z"),
+              part("OSH Cut", "MK-11b exhaust collector, flat (4 layers)", 1, 49.52, 49.52, 52.00, (4, 4, 8), "quote",
+                   SIB + " (MP-MK-11b-oshcut-flat-standard)", "2026-12-11T04:23:47Z")]
+for plate, study, extra in (("D40", "U45_D40_32", ""), ("D25", "U45_D25_32", "The Ø25 sleeve in the Ø40 well: ")):
+    HW.append(dict(
+        key="MK11-OSHCUT-32", plate=plate, study=study,
+        desc=extra + "FT-1's Ø40 flat nozzle and collector (MK-11a/b, OSH Cut standard) run at 32.4 L/min (the repo's "
+             "higher-flow case; 2.96 m/s at the exit): the 45 x 4.06 slot at z 2.03-6.10, 7 mm before the Ø40 plate"
+             + (" (14.6 mm before the Ø24.8 plate)" if plate == "D25" else "") + "; CFD of an even exit",
+        parts=MK11_PARTS, lpm=32.4, byu_hours=2.0, byu_note="as GAS-D40-MK11-OSHCUT", supply=("feed", 2000.0),
+        notes="the same parts as GAS-D40-MK11-OSHCUT; only the regulator setting changes", family="SLOT"))
+for plate, study, extra in (("D40", "OPT_D40", ""), ("D25", "OPT_D25", "The Ø25 sleeve in the Ø40 well: ")):
+    HW.append(dict(
+        key="OPT-OSHCUT", plate=plate, study=study,
+        desc=extra + "The sweep's recipe on the Ø40: a laser-cut 5052 stack (MK-11a redrawn) with a 55 x 5 mm slot whose "
+             "floor is the deck, its exit 15 mm before the Ø40 plate"
+             + (" (22.6 mm before the Ø24.8 plate)" if plate == "D25" else "") + ", 43 L/min (2.6 m/s at the exit), a "
+             "laser-cut 304 perforated layer with 100-mesh cloth behind it so the exit is even; collector 60 x 10 at "
+             "z 0.6-10.6, 11 mm behind the plate (MK-11b redrawn)",
+        parts=[P_stack("Ø40 nozzle stack, 55 x 5 slot on the deck with a perforated layer (new drawing)", 1.3,
+                       "MK-11a's cart price scaled by plan area; a new part needs its own quote"),
+               P_stack("Ø40 collector stack, 60 x 10 window (new drawing)", 1.2,
+                       "MK-11b's cart price scaled by plan area; a new part needs its own quote"),
+               vpart("3_wire_cloth", "100X100S0045", 1, (4, 6, 10), high_factor=3.5, ship=10.0,
+                     note="TWP's 'from' price is the smallest size")],
+        lpm=43, byu_hours=2.5, byu_note="cut the cloth, stack and bond the layers (1.5 h), fit and check (1 h); estimate",
+        supply=("perf", 43 * 120 / 55 * 4 / 5, 0.30),
+        family="SLOT"))
+# the even slot widened to 128 mm (4 mm more each side of the plate) at the same exit speed
+HW.append(dict(
+    key="PERF128-LASER", plate="T3", study="U128_T3",
+    desc="As GAS-T3-PERF-LASER, with the slot widened to 128 mm so its ends clear the plate by 8 mm: a laser-cut 5052 "
+         "stack with a 304 perforated layer and 100-mesh cloth, an even 128 x 4 slot at z 2-6 mm, 7 mm before the plate, "
+         "91.7 L/min",
+    parts=[P_stack("T3 nozzle stack, 128 x 4 slot with a perforated layer (new drawing)", 2.5, "a new part needs its own quote"),
+           P_stack("T3 collector stack, 133 mm (new drawing)", 2.3, "a new part needs its own quote"),
+           vpart("3_wire_cloth", "100X100S0045", 1, (4, 6, 10), high_factor=3.5, ship=10.0,
+                 note="TWP's 'from' price is the smallest size; a 12 x 12 in. piece up to 3.5 times that")],
+    lpm=91.7, byu_hours=2.5, byu_note="as GAS-T3-PERF-LASER",
+    supply=("perf", 86, 0.30),
+    family="SLOT"))
+
+
 # ------------------------------------------------------------------- the sweep's best geometry, built three ways
 OPT_DESC = ("a 128 x 5 mm slot with the deck as its floor (the exit's lower edge at the powder plane), no angle, its exit "
             "15 mm before the plate, 100 L/min (2.6 m/s at the exit); collector 133 x 10 at z 0.6-10.6, 11 mm behind the "
