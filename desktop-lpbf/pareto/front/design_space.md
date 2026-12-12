@@ -1,0 +1,156 @@
+# The design space and the evaluator
+
+For [issue #394](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/394): the Pareto front of a desktop LPBF
+that BYU only assembles. This file defines the variables, their levels, the constraints between them and the four
+objectives, and logs every change to the space with its reason. The code is [`space.py`](space.py) (variables, levels,
+constraints) and [`evaluate.py`](evaluate.py) (objectives); [`run_front.py`](run_front.py) enumerates and sorts.
+
+**Status of every number.** Each level, line and sub-score carries one of: `quote` (a price or date read from a
+vendor's page, cart or quote), `datasheet` (a maker's published figure), `simulation` (a model run in this repo:
+OpenFOAM, CalculiX, DEM, the process window), or `estimate` (anything else, said so). The source column names the
+file, the row and, where there is one, the URL. `pareto.csv` and `bom/*.csv` carry them per design and per line.
+
+## 1. How a design is built
+
+A DIY design is the **lean FT-1** ([`fast-track/lean/`](../../fast-track/lean/README.md), variant 1: Ø40 bed,
+Thorlabs piston, X-LSM150B recoater, used 400 W IPG, the stock NEMA 4X box, monitoring deferred, all made parts from
+outside vendors) with each variable's level applied as a change: lines it removes, lines it adds (vendor, lead time,
+price range, status, source), and the metrics the function score and the safety gate read. The baseline reproduces
+the lean README to the dollar and the day: $40,307 / $48,359 / $56,411 and first coupons Tue Jan 19 to Mon Feb 15
+(`python ftlib.py`).
+
+A commercial machine is a level of `family`; its own price, lead time, coupon and conditions replace the DIY lines,
+and the site's safety items (eyewear, Class D, room O₂ monitor, glove bag, argon) are added.
+
+## 2. Variables and levels
+
+| Variable | Levels | What a level changes | Status |
+|---|---|---|---|
+| `family` | `diy`, `mx100`, `mx120` | a DIY build, or a Mastrex MX100 / MX120 (120 V, 300 W; catalog prices $39,000 / $49,000) | catalog; lead time and safety features not published |
+| `laser` | `L1` (used YLR-400-SM-EOS, OCO, 30-day guarantee), `L1b` (YLR-200-SM-EOS refurbished), `L1d` (second YLR-400, Houston), `L1g` (YLR-500-WC, no returns), `L1h` (YLR-400, no returns), `L1c` (YLR-500 air, $14,000), `L1p3` (PRC 500 W), `L1v1` (**new YLR-300-AC, 120 V**, by quote), `L1v2` (used YLR-300-AC, as-is, import), `L1v3` (used YLR-200-AC, listing unverified), `L1v9` (Raycus 350 W, 48 V) | the laser line (price, freight, vendor lead), the chiller (water-cooled only), the circuit (120 V 20 A, 208/240 V two-pole, 120 V 30 A), the process sub-score, the risk allowance | parts.csv reads (quote) + configurations.csv (simulation); L1v1's price and the lead times are estimates |
+| `chamber` | `box` (stock 304 NEMA 4X, argon flow purge, 100–1000 ppm), `cube` (12 in. vacuum cube, pump-purge, < 100 ppm, after the box) | cube adds E2, E3, E5, L8, M1c and 13 cube pieces (Xometry or BYU shop), a pump circuit, and the FT-1V milestone | parts.csv (quote), Xometry (quote) |
+| `bed` | `d40` (the lean FT-1), `d25` (Ø25 sleeve), `t3` (the 112 × 51 mm three-bar bed **first**), `d40_then_t3` (FT-1T3 as planned: Ø40 coupons, then bars) | the coupon type, the gas case, T3's 14 pieces and its lines (G1b, G2b, G3b, G10c, H4b, F1e, 8 cartridges), argon and powder | configurations.csv (simulation), Xometry (quote) |
+| `t3_route` | `xometry` (lowest tier, $2,783, in hand by working day 13), `byu_shop` (29.5 / 63.7 / 97.3 h), `na` | T3 pieces' price and date, or BYU shop hours | Xometry quotes; shop hours from FreeCAD CAM + PR 266 allowances |
+| `piston` | `thorlabs` (KMTS50E/M, 44 N, one O-ring), `zaber_vsr20a` (X-VSR20A, 100 N) | the stage lines; Thorlabs adds 8–24 h of drawings and a ftctl backend; Zaber puts both stages on one purchase order | quote |
+| `powder` | `slot3_as_drawn` (the Ø40 hopper floods: 90 layers a stroke), `slit15` (Ø40 hopper redrawn with the T3 hopper's 1.5 mm slit), `shutter` (M3s outlet shutter), `t3_hopper` (1.96 layers a stroke) | the layer sub-score; redraw hours | DEM (PR 355) for `slot3` and `t3_hopper`; `slit15` and `shutter` are estimates |
+| `frame` | `g3` (as drawn, 43.1 Hz with the full head, bolted), `g4b` (braced, 55.4 Hz) | the frame sub-score; braces $150–400 and 3–6 h | CalculiX (simulation); brace price estimate |
+| `route` | `outside` (lean variant 1), `outside_rush` (OSH Cut Priority Rush), `byu_shop` (lean variant 2: 28.7–71.5 shop h), `byu_shop_rush` | made-parts price and in-hand days per state, BYU shop hours | OSH Cut, SendCutSend, Xometry, JLC quotes; shop hours estimate |
+| `dump` | `eksma` (EKSMA 1 kW, out of stock), `ophir` (Ophir/MKS 5 kW, in stock in a search snapshot, $3,162) | price and the S2 date | parts.csv L9 note |
+| `window` | `d100` (as drawn), `d508` (Ø50.8, stack redrawn; Ø40 bed only) | L8b → L8, 4–8 h redraw | quote; redraw estimate |
+| `crew` | `1`, `2` | assembly durations × 0.65 with two people (estimate), labor hours × 2 a day | estimate |
+| `site` | `buy` (S3, S4), `cb154` (the room's own Class D and O₂ monitor) | removes S3, S4; adds two safety conditions | quote / condition |
+| `handling` | `glove_bag`, `glovebox` (Cleatech, 10–20 working days), `cb154_glovebox` | the powder-handling line (holds FT-1's powder layers) | quote / condition |
+| `cylinder` | `stand` (Justrite), `wall` (bracket and chain) | G10b or a $40–90 bracket | quote / estimate |
+| `pump` | `yes` (G8), `no` | the sample pump; `no` adds a condition | quote / condition |
+| `controls` | `rtc4_refurb_pc`, `rtc4_lab_pc` | C1, or a lab PC assumed free | quote / assumption |
+| `monitoring` | `deferred`, `full` | the monitoring lines and pieces, 16–40 h | quote |
+
+**Held in the default run** (`run_front.HELD`): `site=buy`, `handling=glove_bag`, `cylinder=wall`, `pump=yes`,
+`controls=rtc4_refurb_pc`, `monitoring=deferred`. Each other level of these either fails the strict safety gate
+(it needs a confirmation that hasn't come), assumes something that isn't known (a free lab PC), or only adds cost
+(monitoring, the glovebox, the stand). `python run_front.py --all-toggles` enumerates them too.
+
+### Constraints (`space.feasible`)
+
+1. A T3 bed needs a route for its pieces; a Ø40 or Ø25 bed has none.
+2. `t3` uses the T3 hopper; the Ø40 beds use one of the Ø40 hopper levels.
+3. The T3 bed keeps the X-VSR20A: Thorlabs' 44 N stage was checked only for the Ø40 rod (`struct.md`).
+4. The T3 bed needs the Ø100 window.
+5. The cube takes the Ø40 bed only: the X-LSM150B is 290 mm long and the cube is 289.6 mm inside.
+6. Commercial machines carry no DIY levels.
+
+## 3. The four objectives
+
+### 3.1 Safety: pass / fail (never traded)
+
+Until the safety run's `gate.py` lands, the rules are those of [`control/README.md`](../../fast-track/control/README.md)
+§2–3 and [`day0/`](../../fast-track/day0/README.md), checked against the design's lines (`evaluate.RULES`):
+
+| Rule | Requirement | Lines |
+|---|---|---|
+| L1-enclosure | Class 1 enclosure of the Class 4 beam: fiber to plate inside the box, window, beam tube, lid switch | the box, MK-10, S5 |
+| L2-chain | two-channel safety relay with E-stop, lid, beam tube, key and two thermostats into the laser's two interlock loops; RTC /STOP through K3 | S1, S5, S6, C4 |
+| L3-eyewear | eyewear for alignment and service | S2 |
+| G1-chamber-o2 | trace O₂ (G5) and percent O₂ (G6); heaters start below 1 % O₂, lasing below 1000 ppm | G5, G6 |
+| G2-room-o2 | a room O₂-deficiency monitor whose alarm relay holds K4 and closes the argon | S4 |
+| G3-relief | box relief below +20 mbar, door hold-down | E6 |
+| G4-exhaust | HEPA exhaust | G4 |
+| G5-cylinder | the cylinder restrained | G10b or a wall bracket |
+| P1-handling | powder loaded under argon | glove bag or glovebox |
+| P2-classd | Class D extinguisher at the bench | S3 |
+| E1-laser-circuit | the laser on a circuit rated for it | the circuit task |
+| E2-branch | machine branch within 16 A continuous; the 600 W heater supply (the LRS-350 peaks at 15.3 A) | H2b |
+| E3-hot | thermostats in the chain; heater bus behind K1/K2 | S6 |
+
+A design **passes strictly** when nothing is missing and no condition is open. Conditions are safety functions that
+rely on something not yet confirmed: CB 154's own extinguisher or O₂ monitor (EHS must confirm they reach the bench
+and that the monitor's relay can hold K4), no sample pump (the analyzer's flow at +5 mbar must be shown), a laser
+whose interlock input isn't documented (the PRC and 48 V units), and every commercial machine until its maker states
+the enclosure class, interlocks and O₂ monitoring. `safety_pass_if_confirmed` in `pareto.csv` shows the designs that
+would pass once those come back. **`front.csv` uses the strict gate.**
+
+### 3.2 Function score: does it print a real part
+
+A weighted geometric mean, so that any sub-score near zero (a hopper that floods, gas that lifts powder) pulls the
+whole score down:
+
+F = Π sᵢ^wᵢ, with Σ wᵢ = 1
+
+| Sub-score | Weight | Mapping | Source and status |
+|---|---:|---|---|
+| coupon | 0.30 | sub-size E8 bars 1.0; smaller bars 0.5; density cubes 0.25; tracks only 0.05. Sterling: "Sub-size ASTM E8 tensile bars if possible; smaller only if absolutely necessary" | the bed's coupon (estimate of value) |
+| process | 0.15 | build rate / 13.65 cm³/h (the head's speed limit at the 76 µm spot) × a margin factor: 1.0 at ≥ 1.25 × 258 W, 0.9 at 258 W | configurations.csv `alsi10mg_build_rate_cm3_h` (Eagar–Tsai process window; simulation) |
+| shear | 0.15 | peak shear on the bed / 0.118 Pa (the lift threshold's top): 1 at ≤ 80 %, 0 at ≥ 120 %, averaged over the mesh range (T3: 0.106–0.142 Pa, not settled) | OpenFOAM (simulation) |
+| sheet | 0.05 | share of the bed at ≥ 2.5 m/s, 1 at ≥ 80 % | OpenFOAM (simulation) |
+| fume | 0.05 | fume caught at the outlet: 0 at 80 %, 1 at 100 % | OpenFOAM (simulation) |
+| layer | 0.15 | dose control: 0.10 for the Ø40 hopper as drawn (90 layers a stroke), 0.90 for the T3 hopper (1.96), 0.85 for the Ø40 hopper with the T3 slit (estimate), 0.75 with a shutter (estimate) | DEM, PR 355 (simulation) where simulated |
+| frame | 0.10 | first mode with the full head, bolted: 0.5 at 40 Hz, 1 at 60 Hz | CalculiX (simulation) |
+| o2 | 0.05 | 1.0 under 100 ppm, 0.9 at 100–1000 ppm | purge CFD / pump-purge |
+
+**Sensitivity to the weights:** `run_front.sensitivity()` draws 1,000 weight vectors from a Dirichlet around the
+defaults (concentration 20 × w) and the smaller bars' coupon value uniformly in 0.25–0.8, recomputes every design's
+score, and reports how often each front design stays non-dominated and how often each is the knee
+([`sensitivity.csv`](sensitivity.csv), `summary.json` `knee_shares`).
+
+### 3.3 Weeks to first print
+
+The fast track's own network: [`cad/ft_progression.py`](../../fast-track/cad/ft_progression.py)'s tasks (S1 optics
+bench → S2 full power into the dump → FT-0 first tracks → FT-1 first coupons, and FT-1T3 / FT-1V after), with each
+bought line held by its vendor's order through [`orders/mock_orders.py`](../../fast-track/orders/mock_orders.py)
+(lead and transit in working days, card or purchase order at the $3,500 limit with tax and shipping, 10–14 working
+days for a PO) and each state's made parts in hand on the day the route gives, as
+[`lean/lean_cost.py`](../../fast-track/lean/lean_cost.py) `network()` does. Changes per design (`evaluate.task_patch`):
+
+- the laser's circuit replaces the 208/240 V task: 0–10 working days for 120 V 20 A (CB 154's 1PA-12 if the MX120
+  isn't coming, else a new circuit), 3–15 for 208/240 V (fast_track.py), 5–20 for 120 V 30 A; a water-cooled laser
+  also needs a chiller circuit (0–10);
+- `t3`: the T3 pieces, the wire-EDM bore and the 86 L/min argon gate the FT-0 → FT-1 upgrade; re-commissioning takes
+  2–4 days and the first bars 3–6 (estimate: 4–6 h bar builds);
+- `cube`: the cube is ordered on day 0;
+- crew 2: every assembly task's duration × 0.65 (estimate);
+- the glove bag or box holds FT-1's powder layers.
+
+Weeks are **working weeks**: working days from Mon 2026-12-14 / 5, with Dec 24, 25, 31, Jan 1 and Jan 18 not counted
+(lean_cost.py's holidays). Low = every task at its low duration; high = every task at its high duration; **expected =
+every task at the middle of its range** (a forward pass of its own), which is the objective. Used lasers add a risk:
+the expected value adds p × 2.5 weeks (execution-plan.md §4.3: "fails, no backup bought: +2–3 weeks"), the high end
+the 2.5 weeks in full.
+
+### 3.4 All-in price
+
+lean_cost.py's lines, recomputed for each design (`evaluate.allin`): bought parts at listing prices with freight; made
+parts (outside quotes); filament; argon (Ø40: lean_cost's; T3: 5 builds × 14.9–15.3 m³ at 86 L/min plus
+commissioning); powder for 5 builds; hazmat freight; consumables; shipping allowances by vendor order; Utah sales tax
+at 7.45 %; **BYU shop at $65/h** and **assembly and commissioning at $30/h** (`SHOP_RATE`, `LABOR_RATE` at the top of
+evaluate.py); **CB 154 circuit work** (estimate, `INCLUDE_FACILITY`; lean_cost leaves it out); contingency 10 % on
+everything but labor; and a **used-laser risk allowance**: p × the loss (the unit's price without returns, $400 with
+them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 0.25 as-is, 0.35 unverified (estimate).
+
+## 4. Change log
+
+| UTC (Dec 12) | Change | Why |
+|---|---|---|
+| 07:00 | First space: 18 variables seeded from the lean FT-1, configurations.csv, parts.csv, Xometry quotes | the request's list of variables |
+| 07:12 | Added a used-laser risk allowance to expected weeks and price | without it the front picked the no-returns (L1g) and unverified (L1v3) lasers for $1,000 less |
+| 07:12 | Coupon ladder 1.0 / 0.5 / 0.25 (was 1.0 / 0.6 / 0.3) | "smaller only if absolutely necessary": smaller bars sit nearer cubes than E8 bars |
+| 07:12 | Held the toggles at their cheapest strict-safe level in the default run | they either fail the strict gate, assume an unknown, or only add cost; costed one at a time instead |
