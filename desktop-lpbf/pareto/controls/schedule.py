@@ -1,0 +1,243 @@
+"""When the controls and the circuits are ready, against the dates the fast-track schedule needs them (issue #392).
+
+The schedule is fast-track/flat's (`flat/out/schedule_flat.json`, written by flat/schedule_flat.py: expected case,
+2 people, orders out 2026-12-14, weekends and the listed BYU holidays skipped). Its tasks that need this run's work:
+- "S1 guide-laser and scanner checks": the laser on a circuit, the scan card and its PC (it starts at working day 5.0);
+- "S2 interlocks wired and proven": the safety chain (working days 4.5-5.5);
+- "FT-0 purge and heat (O2 log)": the cabinet's heaters, O2 and gas I/O (working days 5.5-6.5).
+The schedule has no task for building and wiring the cabinet itself, and it carries the laser's circuit as "208/240 V
+circuit for the laser" (3-15 working days, fast_track.py COMMON). This script puts the controls work next to it:
+  circuits ready = order day + the circuit plan's lead (the gate's CIRCUIT_CONFIRM / CIRCUIT_NEW weeks);
+  parts ready    = order day + the longest lead among the bundle's parts (options.csv, calendar days);
+  cabinet ready  = parts ready + the bundle's BYU hours (hours.py; less the hours the schedule already carries)
+                   / (people x productive hours a day), in working days.
+Productive hours a day (6) and the crew are estimates.
+
+Two knock-ons on first coupons are given. "Parts limit": the latest of the lateness figures, in working days, as if a
+second pair of hands built the cabinet. "Same crew": the schedule's own two people build it; plan_flat.py
+list-schedules them on the shop work until working day ~4.9 and the assembly tasks follow on the critical path, so the
+cabinet's working days add to the path; the figure is the larger of the two (a lower bound for a shared crew).
+
+    python3 desktop-lpbf/pareto/controls/schedule.py   -> out/controls-schedule.md, out/controls-schedule.json
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import json
+import math
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import hours  # noqa: E402
+
+FT = HERE.parents[1] / "fast-track"
+OUT = HERE / "out"
+SCHED = FT / "flat" / "out" / "schedule_flat.json"
+H_PER_DAY = 6.0                         # productive hours a person a day (estimate)
+# A staged build: FT-0's purge and heat needs the panel (AC, 24 V, supplies), both heater zones and the I/O for O2,
+# pressure and the argon valves (about 20 of io-list.csv's 78 points: IO_FT0 of the I/O node's hours, estimate); the
+# rest (stages, recoater, vibrator, the remaining I/O, scan and laser wiring) is needed by "FT-1 re-commission".
+IO_FT0 = 0.3
+# hours the schedule already carries as tasks of its own (they are not added again): "S2 interlocks wired and proven"
+# (1-2 days, two people) covers the safety subsystem; "FT-1 re-commission" (1-2 days) covers the supervisor bring-up.
+IN_SCHEDULE = ("safety", "pc")
+
+
+def load_schedule():
+    d = json.loads(SCHED.read_text())
+    tasks = {t["task"]: t for t in d["tasks"]}
+    hol = {dt.date.fromisoformat(x) for x in d["holidays"]}
+    return d, tasks, hol
+
+
+def workday_add(start: dt.date, n: float, hol) -> dt.date:
+    """The date n working days after start (n rounded up; weekends and holidays skipped)."""
+    d, k = start, math.ceil(n - 1e-9)
+    while k > 0:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5 and d not in hol:
+            k -= 1
+    return d
+
+
+def workday_index(order: dt.date, x: float, hol) -> dt.date:
+    """The date of working day x (0 = the order day), as schedule_flat.py counts."""
+    return workday_add(order, x, hol)
+
+
+# Each circuit plan's lead for the laser's circuit and for the cabinet's, in calendar days (low, exp, high), from the
+# gate's needs: CIRCUIT_CONFIRM 0.5-1-2 weeks, CIRCUIT_NEW 2-4-8 weeks; a receptacle change 1-2-4 weeks (estimate)
+CONFIRM, NEW, RECEPT = (4, 7, 14), (14, 28, 56), (7, 14, 28)
+CIRCUIT_LEADS = {"EL-CIRC-A-PC": (CONFIRM, NEW), "EL-CIRC-A": (CONFIRM, NEW), "EL-CIRC-B": (NEW, CONFIRM),
+                 "EL-CIRC-BORROW": (CONFIRM, CONFIRM), "EL-CIRC-C": (RECEPT, CONFIRM), "EL-CIRC-C2": (RECEPT, NEW),
+                 "EL-CIRC-D": (NEW, NEW)}
+
+
+def read_options():
+    with open(HERE / "options.csv", newline="") as f:
+        return {r["option_id"]: r for r in csv.DictReader(f)}
+
+
+# Bundles: the circuit plan, the parts (option ids whose lead counts) and the hours options
+BUNDLES = {
+    "as drawn, base Dell PC": dict(circuits="EL-CIRC-A-PC", pc="CTL-PC-QCT1250",
+                                   parts=["CTL-PANEL-DIY", "CTL-IO-PINODE", "CTL-SAFE-G9SE", "CTL-ILK-D4NS",
+                                          "EL-PSU-RIGHT", "CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B"],
+                                   h=dict()),
+    "as drawn, the Dell that ships this week": dict(circuits="EL-CIRC-A-PC", pc="CTL-PC-QCT1250-FAST",
+                                                    parts=["CTL-PANEL-DIY", "CTL-IO-PINODE", "CTL-SAFE-G9SE",
+                                                           "CTL-ILK-D4NS", "EL-PSU-RIGHT", "CTL-O2-TRACE-AO3000-USED",
+                                                           "CTL-SCAN-RTC4-L5B"], h=dict()),
+    "as drawn, lab spare PC, borrowed circuits": dict(circuits="EL-CIRC-BORROW", pc="CTL-PC-LAB",
+                                                      parts=["CTL-PANEL-DIY", "CTL-IO-PINODE", "CTL-SAFE-G9SE",
+                                                             "CTL-ILK-D4NS", "EL-PSU-RIGHT",
+                                                             "CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B"],
+                                                      h=dict()),
+    "premade cables, lab PC, borrowed circuits": dict(circuits="EL-CIRC-BORROW", pc="CTL-PC-LAB",
+                                                      parts=["CTL-PANEL-PREMADE", "CTL-IO-PINODE", "CTL-SAFE-G9SE",
+                                                             "CTL-ILK-D4NS", "EL-PSU-RIGHT",
+                                                             "CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B"],
+                                                      h=dict(panel="panel_diy_premade")),
+    "as drawn, staged build, lab PC, borrowed circuits": dict(circuits="EL-CIRC-BORROW", pc="CTL-PC-LAB",
+                                                              parts=["CTL-PANEL-DIY", "CTL-IO-PINODE", "CTL-SAFE-G9SE",
+                                                                     "CTL-ILK-D4NS", "EL-PSU-RIGHT",
+                                                                     "CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B"],
+                                                              h=dict(), staged=True),
+    "as drawn, staged build, fast Dell, new cabinet circuit": dict(circuits="EL-CIRC-A-PC", pc="CTL-PC-QCT1250-FAST",
+                                                                   parts=["CTL-PANEL-DIY", "CTL-IO-PINODE",
+                                                                          "CTL-SAFE-G9SE", "CTL-ILK-D4NS",
+                                                                          "EL-PSU-RIGHT", "CTL-O2-TRACE-AO3000-USED",
+                                                                          "CTL-SCAN-RTC4-L5B"], h=dict(), staged=True),
+    "CLICK I/O, lab PC, borrowed circuits": dict(circuits="EL-CIRC-BORROW", pc="CTL-PC-LAB",
+                                                 parts=["CTL-PANEL-DIY", "CTL-IO-CLICK", "CTL-SAFE-G9SE", "CTL-ILK-D4NS",
+                                                        "EL-PSU-RIGHT", "CTL-O2-TRACE-AO3000-USED",
+                                                        "CTL-SCAN-RTC4-L5B"], h=dict(io="io_click_ziplink")),
+    "UL 508A panel shop, lab PC, borrowed circuits": dict(circuits="EL-CIRC-BORROW", pc="CTL-PC-LAB",
+                                                          parts=["CTL-PANEL-SHOP", "CTL-SCAN-RTC4-L5B",
+                                                                 "CTL-O2-TRACE-AO3000-USED"],
+                                                          h=dict(panel="panel_shop")),
+    "as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit)": dict(circuits="EL-CIRC-C", pc="CTL-PC-LAB",
+                                                                parts=["CTL-PANEL-DIY", "CTL-IO-PINODE",
+                                                                       "CTL-SAFE-G9SE", "CTL-ILK-D4NS", "EL-PSU-RIGHT",
+                                                                       "CTL-O2-TRACE-AO3000-USED",
+                                                                       "CTL-SCAN-RTC4-L5B"], h=dict()),
+}
+
+
+def plan(bundle: dict, opts: dict, d: dict, tasks: dict, hol, people: int, case: int):
+    """case: 0 low, 1 expected, 2 high (leads and hours)."""
+    order = dt.date.fromisoformat(d["order_day"])
+    lead_key = ("lead_days_low", "lead_days_exp", "lead_days_high")[case]
+    lc, cc = CIRCUIT_LEADS[bundle["circuits"]]
+    laser_circ = order + dt.timedelta(days=lc[case])
+    cab_circ = order + dt.timedelta(days=cc[case])
+    circ_ready = max(laser_circ, cab_circ)
+    parts_lead = max(int(float(opts[p][lead_key])) for p in bundle["parts"] if opts[p][lead_key] != "")
+    parts_ready = order + dt.timedelta(days=parts_lead)
+    pc = opts[bundle["pc"]]
+    pc_ready = order + dt.timedelta(days=int(float(pc[lead_key])))
+    dh = hours.design_hours(**bundle["h"])
+    per = dh["per_subsystem"]
+    h = sum(v[case] for n, v in per.items() if n not in IN_SCHEDULE)
+    if bundle.get("staged"):
+        h_ft0 = per["panel"][case] + per["heaters"][case] + IO_FT0 * per["io"][case]
+    else:
+        h_ft0 = h
+    build_days = h / (people * H_PER_DAY)
+    cab_ready = workday_add(parts_ready, h_ft0 / (people * H_PER_DAY), hol)
+    rest_ready = workday_add(parts_ready, build_days, hol)
+    need = {
+        "laser on a circuit, scan card and PC (S1 checks start)": workday_index(
+            order, tasks["S1 guide-laser and scanner checks"]["start"], hol),
+        "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": workday_index(
+            order, tasks["FT-0 purge and heat (O2 log)"]["start"], hol),
+        "the rest of the cabinet (FT-1 re-commission starts)": workday_index(
+            order, tasks["FT-1 re-commission"]["start"], hol),
+    }
+    ready = {
+        "laser on a circuit, scan card and PC (S1 checks start)": max(laser_circ, pc_ready,
+                                                                      order + dt.timedelta(days=int(float(
+                                                                          opts["CTL-SCAN-RTC4-L5B"][lead_key])))),
+        "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": max(cab_ready, cab_circ),
+        "the rest of the cabinet (FT-1 re-commission starts)": max(rest_ready, cab_circ),
+    }
+    slack = {k: (need[k] - ready[k]).days for k in need}
+    # rough knock-on: the later of the two lateness figures, in working days, moves first coupons by as much
+    late_wd = 0
+    for k in need:
+        if ready[k] > need[k]:
+            n, x = 0, need[k]
+            while x < ready[k]:
+                x += dt.timedelta(days=1)
+                if x.weekday() < 5 and x not in hol:
+                    n += 1
+            late_wd = max(late_wd, n)
+    fc = dt.date.fromisoformat(d["first_coupons_dates"][0])
+    fc_shifted = workday_add(fc, late_wd, hol) if late_wd else fc
+    late_crew = max(late_wd, math.ceil(build_days - 1e-9))
+    fc_crew = workday_add(fc, late_crew, hol) if late_crew else fc
+    return dict(circuits=bundle["circuits"], circ_ready=f"laser {laser_circ:%b %d}, cabinet {cab_circ:%b %d}",
+                laser_circuit_ready=str(laser_circ), cabinet_circuit_ready=str(cab_circ), parts_ready=str(parts_ready),
+                pc_ready=str(pc_ready), build_hours=round(h, 1), build_workdays=round(build_days, 1),
+                cabinet_ready=str(cab_ready), cabinet_rest_ready=str(rest_ready), ft0_hours=round(h_ft0, 1),
+                need={k: str(v) for k, v in need.items()},
+                ready={k: str(v) for k, v in ready.items()}, slack_days=slack,
+                worst_slack_days=min(slack.values()), binding=min(slack, key=slack.get), late_workdays=late_wd,
+                first_coupons_schedule=str(fc), first_coupons_with_controls=str(fc_shifted),
+                late_workdays_same_crew=late_crew, first_coupons_same_crew=str(fc_crew))
+
+
+def main():
+    d, tasks, hol = load_schedule()
+    opts = read_options()
+    res = {}
+    for name, b in BUNDLES.items():
+        res[name] = {f"{case}/{people}p": plan(b, opts, d, tasks, hol, people, i)
+                     for i, case in enumerate(("low", "exp", "high")) for people in (1, 2)}
+    OUT.mkdir(exist_ok=True)
+    (OUT / "controls-schedule.json").write_text(json.dumps(dict(
+        schedule=str(SCHED.relative_to(HERE.parents[2])), order_day=d["order_day"], holidays=d["holidays"],
+        h_per_day=H_PER_DAY, in_schedule=IN_SCHEDULE, results=res), indent=1))
+    lines = ["# Controls and circuits against the fast-track schedule (written by schedule.py)", "",
+             f"Orders out {d['order_day']}; working days skip weekends and {', '.join(d['holidays'])} "
+             f"(flat/schedule_flat.py). Need-by dates are the starts of the schedule's tasks (expected case, its own "
+             f"2 people). BYU hours exclude the safety chain and the supervisor bring-up, which the schedule already "
+             f"carries; {H_PER_DAY:.0f} productive hours a person a day (estimate). Slack is calendar days: negative = "
+             f"late.", "",
+             "| Bundle | Circuits | Case | Crew | Circuits ready | PC ready | Parts in | Cabinet hours | Cabinet "
+             "ready for FT-0 / all | Slack: S1 (laser, card, PC) | Slack: FT-0 heat | Slack: FT-1 re-commission | "
+             "First coupons: schedule -> parts limit -> same crew |",
+             "|---|---|---|---:|---|---|---|---:|---|---:|---:|---:|---|"]
+    for name, runs in res.items():
+        for key, r in runs.items():
+            case, crew = key.split("/")
+            s1, ft0, ft1 = list(r["slack_days"].values())
+            lines.append(f"| {name} | {r['circuits']} | {case} | {crew} | {r['circ_ready']} | {r['pc_ready']} | "
+                         f"{r['parts_ready']} | {r['build_hours']} | {r['cabinet_ready']} / {r['cabinet_rest_ready']} | "
+                         f"{s1:+d} | {ft0:+d} | {ft1:+d} | "
+                         f"{r['first_coupons_schedule']} -> {r['first_coupons_with_controls']} -> "
+                         f"{r['first_coupons_same_crew']} |")
+    need = res[next(iter(res))]["exp/2p"]["need"]
+    lines += ["", "Need-by dates (expected case): " + "; ".join(f"{k}: {v}" for k, v in need.items()), "",
+              "First coupons, parts limit: the schedule's expected early-end date (its 2 people) moved by the "
+              "latest of the lateness figures, in working days, as if a second pair of hands built the cabinet. Same "
+              "crew: moved by the larger of that and the cabinet's own working days, since the schedule's two people "
+              "are busy cutting parts until about working day 4.9 (plan_flat.py) and then on the critical path. Both "
+              "are rough knock-ons: they assume the delay passes straight down the critical path and nothing else "
+              "moves.", ""]
+    (OUT / "controls-schedule.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines[:3]))
+    for name, runs in res.items():
+        r = runs["exp/2p"]
+        print(f"{name:52s} exp/2p: circuits {r['circ_ready']}, PC {r['pc_ready']}, cabinet {r['cabinet_ready']} "
+              f"({r['build_hours']} h); slack {list(r['slack_days'].values())}; first coupons "
+              f"{r['first_coupons_schedule']} -> {r['first_coupons_with_controls']} -> same crew "
+              f"{r['first_coupons_same_crew']}")
+    return res
+
+
+if __name__ == "__main__":
+    main()

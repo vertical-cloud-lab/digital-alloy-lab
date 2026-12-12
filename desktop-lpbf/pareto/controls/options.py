@@ -220,6 +220,16 @@ def build(G, gate_src, pb, reads):
          3, 1, "1PA-3,5 unused; 4 A free on the counter circuit",
          {"laser_circuit_A": f"{ylr['A_208']} A at 208 V", "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A",
           "pc_circuit_A": f"{PC_A + MONITOR_A:.1f} A on 1PA-20"}),
+        ("EL-CIRC-BORROW", "YLR-300-AC, PC and monitor on 1PA-12; the cabinet on an assigned 120 V 20 A circuit "
+         "whose instrument isn't in use yet (1PA-10, the tensile tester, or 1PA-14, the particle sizer), until a new "
+         "circuit is in: no Facilities work beyond confirming both",
+         [circ("1PA-12", [8.8, PC_A, MONITOR_A], assigned=MX120, pending=True),
+          circ("1PA-10 or 1PA-14 (borrowed)", [round(cab_right_sdr, 1)], assigned="tensile tester or particle sizer",
+               pending=True)],
+         2, 0, "Facilities confirms 1PA-12 is free and that the borrowed circuit's instrument isn't installed yet; "
+               "a tag on that receptacle; the cabinet moves to a new circuit before the instrument arrives",
+         {"laser_circuit_A": f"{laser_pc:.1f} A", "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A",
+          "temporary": "yes: a new 20 A circuit (EL-CIRC-A-PC) follows"}),
         ("EL-CIRC-D", "Two new 120 V 20 A circuits: YLR-300-AC + PC + monitor on one, cabinet on the other",
          [circ("new 120 V 20 A (laser)", [8.8, PC_A, MONITOR_A], new=True),
           circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1)], new=True)],
@@ -494,6 +504,18 @@ def build(G, gate_src, pb, reads):
                                      integration_hours=hrs(h)),
             status="quote", source_url=r["url"], read_utc=r["read_utc"],
             notes=f"{r['how']}; {r['stock_or_lead']}. {r['notes']}")
+    add(option_id="CTL-PC-RETAIL", area="controls",
+        description="A retail tower with a free PCIe slot and Windows 11 Pro, picked up locally (e.g. Best Buy's Dell "
+                    "Pro Desktop, Core i5, 8 GB, 256 GB)", vendor="Best Buy (or another local store)",
+        part_numbers="Dell Pro Desktop i5 (Best Buy SKU 6633214) or similar", qty=1, cost_low_usd=600,
+        cost_exp_usd=979.99, cost_high_usd=1320, lead_days_low=0, lead_days_exp=2, lead_days_high=7,
+        byu_hours=h[1] + 1, safety_pass="na", safety_notes="not in the gate (supervisor only; the chain is hardwired)",
+        function_metrics=metrics(circuits_needed=0, peak_current="~3 A (label to check)",
+                                 integration_hours=f"{h[1] + 1} h (estimate: +1 h to check the slot and set up)"),
+        status="estimate", source_url="https://www.bestbuy.com/product/dell-pro-desktop-intel-core-i5-8gb-memory-256gb-ssd-black/J3K4L633LL",
+        read_utc="2026-12-12T07:40Z",
+        notes="$979.99 from a search result (not opened; Best Buy wasn't tried through the rig); local stock and the "
+              "free PCIe slot not checked. Range: $600 (a Core i5 tower on sale) to $1,320 (search results).")
     add(option_id="CTL-PC-LAB", area="controls", description="A lab spare PC with a free PCIe slot and Windows 10/11",
         vendor="BYU (on hand)", part_numbers="-", qty=1, cost_low_usd=0, cost_exp_usd=0, cost_high_usd=200,
         lead_days_low=0, lead_days_exp=1, lead_days_high=3, byu_hours=h[1] + 2, safety_pass="na",
