@@ -23,7 +23,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from bars import bars  # noqa: E402
 from checked import CHECKED  # noqa: E402
-from listings import ALUMINUM, LISTINGS, SERVICE  # noqa: E402
+from listings import ALUMINUM, LISTINGS, SELLER_RECORD, SERVICE  # noqa: E402
 
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
@@ -575,8 +575,10 @@ def option_rows():
                 "aluminum": dict(zip(("level", "evidence", "source"), ALUMINUM[r["id"]])),
             }
             if r["id"] in SERVICE:
+                rec = SELLER_RECORD[r["id"]]
                 metrics["seller_service"] = dict(SERVICE[r["id"]], condition=r.get("tested"), year=r.get("year"),
-                                                 hours=r.get("hours"))
+                                                 hours=r.get("hours"), record=rec[0], record_source=rec[1],
+                                                 record_read_utc=rec[2])
             sp, sn, gm = safety_fields(r, e)
             metrics["safety_gate"] = gm
             metrics["front_level"] = front_level(r, e, gm)
@@ -787,8 +789,8 @@ def write(rows, details):
 
 
 def write_used(rows, by):
-    """out/used.md: each used or maker-refurbished listing's seller, condition, maker service, software and aluminum
-    evidence, beside its all-in and weeks (air freight where there are two rows)."""
+    """out/used.md: each used or maker-refurbished listing's seller and its marketplace record, condition, maker
+    service, software and aluminum evidence, beside its all-in and weeks (air freight where there are two rows)."""
     md = ["| Option | Machine, year, hours | Seller | Condition (listing) | Maker service | Software | Aluminum | "
           "All-in, expected | First print, weeks |", "|---|---|---|---|---|---|---|---|---|"]
     seen = set()
@@ -800,17 +802,22 @@ def write_used(rows, by):
         if r["id"] not in SERVICE or r["id"] in seen:
             continue
         seen.add(r["id"])
-        sv, al = SERVICE[r["id"]], ALUMINUM[r["id"]]
+        sv, al, rec = SERVICE[r["id"]], ALUMINUM[r["id"]], SELLER_RECORD[r["id"]]
+        urls = rec[1].split()
+        links = " ".join(f"[{i + 1}]({u})" for i, u in enumerate(urls)) if len(urls) > 1 else f"[listing]({urls[0]})"
+        seller = f"{sv['seller']}. {rec[0]} ({links}, read {rec[2][:16].replace('T', ' ')} UTC)"
         al_txt = f"{al[0]}: {al[1]}" + (f" ([source]({al[2]}))" if al[2] else "")
         yh = [] if r.get("year") and str(r["year"]) in r["model"] else [str(r.get("year") or "year not stated")]
         if not (r.get("hours") and f"{r['hours']:,} h" in r["model"]):
             yh.append(f"{r['hours']:,} h" if r.get("hours") else "hours not stated")
         yh = f"; {', '.join(yh)}" if yh else ""
-        md.append(f"| `{oid}` | {r['make']} {r['model']} ({r['location']}){yh} | {sv['seller']} | {r.get('tested')} | "
+        md.append(f"| `{oid}` | {r['make']} {r['model']} ({r['location']}){yh} | {seller} | {r.get('tested')} | "
                   f"{sv['service']} | {sv['software']} | {al_txt} | {r500(e['total'][1])} | {e['first_wk'][1]:.1f} |")
-    (OUT / "used.md").write_text("Used and maker-refurbished machines: who sells them, what the listing says, who "
-                                 "services them and whether they print aluminum. Sorted by expected all-in; one row "
-                                 "per listing (the cheaper freight mode).\n\n" + "\n".join(md) + "\n")
+    (OUT / "used.md").write_text("Used and maker-refurbished machines: who sells them and their record on the "
+                                 "marketplace, what the listing says, who services them and whether they print "
+                                 "aluminum. Sorted by expected all-in; one row per listing (the cheaper freight mode). "
+                                 "A seller's record is the marketplace's own count (years listed, listings, star rating "
+                                 "and its review count, badges), not an independent review.\n\n" + "\n".join(md) + "\n")
 
 
 # Optimizer's knee (claude/pareto-optimizer-20261212 at fe50820, front/README.md): the assemble-only FT-1 that the

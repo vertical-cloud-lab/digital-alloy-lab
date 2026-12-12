@@ -7,6 +7,7 @@ claude/pareto-safety-20261212` so commercial.py can read it at its pinned commit
 """
 import csv
 import json
+import re
 import os
 import sys
 
@@ -137,7 +138,11 @@ def test_aluminum_and_service_fields():
         if m["aluminum"]["level"] == "published":
             assert m["aluminum"]["source"].startswith("https://doi.org/"), r["option_id"]
         if r["option_id"].startswith("U-"):
-            assert {"seller", "service", "software"} <= set(m["seller_service"]), r["option_id"]
+            ss = m["seller_service"]
+            assert {"seller", "service", "software", "record", "record_source"} <= set(ss), r["option_id"]
+            assert all(u.startswith("https://") for u in ss["record_source"].split()), r["option_id"]
+            assert re.fullmatch(r"2026-12-12T\d\d:\d\d:\d\dZ", ss["record_read_utc"]), r["option_id"]
+            assert "not checked" not in ss["seller"], r["option_id"]
 
 
 if __name__ == "__main__":

@@ -73,7 +73,8 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
    The rest of the cost is import duty, air freight, rigging, a recommissioning visit, a software license transfer
    and contingency, all estimates. US units are in hand soonest (29–33 days), but most US listings give no price.
 
-   Seller, service, software and aluminum for each listing are in [`out/used.md`](out/used.md):
+   Seller and its marketplace record, service, software and aluminum for each listing are in
+   [`out/used.md`](out/used.md):
    - **Aluminum:** published AlSi10Mg work exists only for the Mlab cusing R and 200R and the EOSINT M 270
      ([Martucci et al. 2021](https://doi.org/10.3390/ma14185171),
      [Aktürk et al. 2021](https://doi.org/10.1016/j.jmrt.2021.11.062)). 3D Systems' compact DMP machines (the DMP
@@ -84,9 +85,19 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
    - **Software and inspection:** makers usually inspect a resold machine for a fee before they service it, and
      software licenses follow the serial number (Edison's summary of industry practice, without sources). Only the
      EOS-refurbished M 100 says its software is included and current.
-   - **Sellers:** only one rating was read: BPAI, the Mlab 200R's seller, has 4.5 stars on Machinio. The Mlab 100R's
-     seller says the maker authorizes it, and the third-party M 100 refurbisher includes transport and
-     installation. The other sellers' reputations weren't checked.
+   - **Sellers:** each seller's record was read off its marketplace listing. These are the marketplaces' own counts,
+     not independent reviews.
+     - Ratings were shown for only two sellers. BPAI (the Mlab 200R, Baltimore) has 4.5 stars from 2 reviews on
+       Machinio, and GINDUMAC (the 2016 TruPrint 1000 in Serbia) has 4.33 stars from 3 reviews and Machinio's
+       "Trusted Seller" badge.
+     - The US dealers selling the M 270, DMP Dental 100 and ProX DMP 200 have listed on MachineTools.com for almost
+       22 years. The ProX DMP 320's seller has listed there for just over 1 year.
+     - Two European sellers joined Machineseeker in 2026: the Mlab 100R's (which says the maker authorizes it) and
+       the Romanian TruPrint 1000's. The Borken dealer (M 270, LASERTEC 30) has been registered since 2012 and has
+       644 listings.
+     - Two listings may be stale: the Banja Luka M 100 dental was last updated in May 2026, and the Dutch M 100
+       refurbisher's in April 2026. The first question for used sellers asks whether the machine is still for sale.
+     - The Dutch M 100 refurbisher includes transport and installation.
 6. **Partial buys don't shorten FT-1.**
    - FT-1's laser chain is already pulled-machine parts that are in stock, for about $5,000: an ex-EOS YLR-400-SM, a
      hurrySCAN 25, a LINOS f-theta lens and an RTC4.
@@ -337,8 +348,8 @@ seller questions.
 
 **Used-machine sellers (each listing):**
 
-1. Please send the nameplate (voltage, phase, current), the laser's label, the serial number, the year, and the
-   machine and laser hours.
+1. Is it still for sale? Please send the nameplate (voltage, phase, current), the laser's label, the serial number,
+   the year, and the machine and laser hours.
 2. When did it last run? Can we see a power-on and a test build (video)? Is it sold tested, as is, or untested?
 3. Which powders has it run (aluminum, titanium, CoCr)? Has the filter been passivated or removed, and is the
    machine clean of powder?
@@ -494,7 +505,8 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
   So the used-frame search and a check of each maker's Class 1 statement weren't done. The Edison literature check
   covered part of that gap (see [What the literature check added](#what-the-literature-check-added)), but it reached
   no maker documents or directories.
-- **Seller reputations** weren't checked beyond the one Machinio rating read.
+- **Seller reputations** are the marketplaces' own records (years listed, listing counts, two star ratings, badges).
+  No reviews outside the marketplaces were read: no business registries, court records or forums.
 - **Blocked:**
   - eBay showed an error page to the BYU network ([screenshot](img/block-ebay-2026-12-12.png)).
   - BidSpotter showed a human check ([screenshot](img/block-bidspotter-2026-12-12.png)). It was not solved; the run
@@ -516,7 +528,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | File | What it is |
 |---|---|
 | [`commercial.py`](commercial.py) | The model: cost, time, the gate run, CB 154 fit, the front; writes everything below (about 10 s) |
-| [`listings.py`](listings.py) | Every machine and listing as read: price and basis, laser, build volume, O₂, gas, supply, weight, size, source URLs, read time; aluminum evidence and the used sellers' service |
+| [`listings.py`](listings.py) | Every machine and listing as read: price and basis, laser, build volume, O₂, gas, supply, weight, size, source URLs, read time; aluminum evidence, the used sellers' service and their marketplace records |
 | [`bars.py`](bars.py) | E8 bar packing (`python3 bars.py` prints the checked cases) |
 | [`test_commercial.py`](test_commercial.py) | Tests: bar packing, the gate verdicts, the cost and time arithmetic, `options.csv`'s shape (`python3 test_commercial.py`) |
 | [`options.csv`](options.csv) | 45 rows in the shared Pareto format (44 machine options, one partial buy) |
@@ -525,7 +537,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
 | [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 35 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
-| [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller, condition, maker service, software, aluminum |
+| [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller and its marketplace record, condition, maker service, software, aluminum |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |
 | [`reads/`](reads) | The ECB reference rates used |

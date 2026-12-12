@@ -477,8 +477,9 @@ ALUMINUM = {
 }
 
 # Seller, condition, maker service and software, per used or maker-refurbished listing. From the listing (or the
-# maker's own page) where it says so. "Not checked" means no rating or review was read: this run's search allowance
-# was gone. The service lines marked (Edison) are Edison's summary of industry practice, which it gave without sources.
+# maker's own page) where it says so. The seller's record on its marketplace is in SELLER_RECORD below; no reviews
+# outside the marketplaces were read (this run's search allowance was gone). The service lines marked (Edison) are
+# Edison's summary of industry practice, which it gave without sources.
 _EOS_SVC = "EOS: a paid inspection before it services a resold machine is usual (Edison)"
 _3DS_SVC = "3D Systems: a paid inspection and a software-entitlement review are usual (Edison)"
 _CL_SVC = "Colibrium Additive (ex-GE Concept Laser): license transfer not guaranteed; confirm in writing (Edison)"
@@ -487,39 +488,91 @@ _SLM_SVC = "Nikon SLM: inspection and license transfer may be required (Edison)"
 SERVICE = {
     "N-EOSM100R": dict(seller="EOS itself (EOS Store, maker-refurbished)", service="EOS, until it phases out M 100 support "
                        "in September 2027 (EOS Store)", software="latest software included (listing)"),
-    "U-MLAB100R-CZ": dict(seller="a Czech metal-AM reseller authorized by the maker (listing); reputation not checked",
+    "U-MLAB100R-CZ": dict(seller="a Czech metal-AM reseller authorized by the maker (listing)",
                           service=_CL_SVC, software="not stated: ask"),
-    "U-MLAB200R-US": dict(seller="BPAI LLC, a general surplus dealer: 4.5 stars on Machinio", service=_CL_SVC,
+    "U-MLAB200R-US": dict(seller="BPAI LLC, a general surplus dealer in Baltimore", service=_CL_SVC,
                           software="not stated: ask"),
-    "U-EOSM100D-BA": dict(seller="machinery dealer, Banja Luka (Machineseeker); not checked",
+    "U-EOSM100D-BA": dict(seller="machinery dealer, Banja Luka",
                           service="EOS phases out M 100 support in September 2027 (EOS Store). " + _EOS_SVC,
                           software="EOSPRINT is licensed to the serial number (Edison): ask"),
-    "U-EOSM100-NL": dict(seller="Inframotion 3D, a third-party refurbisher run by ex-EOS technicians (listing); not checked",
+    "U-EOSM100-NL": dict(seller="Inframotion 3D, a third-party refurbisher run by ex-EOS technicians (listing)",
                          service="the refurbisher; EOS support for the M 100 ends September 2027", software="not stated: ask"),
-    "U-TP1000-RO": dict(seller="machinery dealer, Botosani (Machineseeker); not checked", service=_TP_SVC,
+    "U-TP1000-RO": dict(seller="machinery dealer, Botosani", service=_TP_SVC,
                         software="not stated: ask"),
-    "U-TP1000-FR": dict(seller="used-AM dealer, St-Malo, offering inspection, training and refurbishing (listing)",
+    "U-TP1000-FR": dict(seller="MULTISTATION SA, a used-machine dealer in St-Malo offering inspection, training, refurbishing and repair",
                         service="the dealer's refurbishing; " + _TP_SVC, software="not stated: ask"),
-    "U-TP1000-RS": dict(seller="appraisal and valuation dealer, Serbia (Machinio); not checked", service=_TP_SVC,
+    "U-TP1000-RS": dict(seller="GINDUMAC GmbH (Kaiserslautern, Germany), a used-machine dealer; the machine is in Serbia", service=_TP_SVC,
                         software="not stated: ask"),
-    "U-ORLAS-DE": dict(seller="machinery dealer, Emmelshausen (Machineseeker); not checked",
+    "U-ORLAS-DE": dict(seller="machinery dealer, Emmelshausen",
                        service="discontinued: no maker service", software="ask for the software keys"),
-    "U-SLM125HL-DE": dict(seller="machinery dealer, Gueglingen; also on Exapro as-is, where-is; not checked",
+    "U-SLM125HL-DE": dict(seller="machinery dealer, Gueglingen",
                           service=_SLM_SVC, software="not stated: ask"),
-    "U-EOSM270-DE": dict(seller="machinery dealer, Borken (Machineseeker; also Exapro, Turkey); not checked",
+    "U-EOSM270-DE": dict(seller="machinery dealer, Borken",
                          service=_EOS_SVC, software="software included (listing); transfer: ask"),
-    "U-EOSM270-US": dict(seller="dealer on MachineTools.com; not checked",
+    "U-EOSM270-US": dict(seller="dealer on MachineTools.com",
                          service="replaced 'to maintain compatibility with EOS service program requirements' (listing), so "
                          "EOS may not service it", software="not stated: ask"),
-    "U-EOSM280-US": dict(seller="several dealers (MachineTools.com, Machinio); not checked", service=_EOS_SVC,
+    "U-EOSM280-US": dict(seller="several dealers (MachineTools.com, Machinio)", service=_EOS_SVC,
                          software="not stated: ask"),
-    "U-DMPD100-US": dict(seller="dealer on MachineTools.com; not checked", service=_3DS_SVC,
+    "U-DMPD100-US": dict(seller="dealer on MachineTools.com", service=_3DS_SVC,
                          software="the dental version may be locked to dental alloys: ask"),
-    "U-PROXDMP200-US": dict(seller="dealer on MachineTools.com; not checked", service=_3DS_SVC, software="not stated: ask"),
-    "U-PROXDMP320-US": dict(seller="dealer on MachineTools.com; not checked", service=_3DS_SVC, software="not stated: ask"),
-    "U-PROXDMP100-GB": dict(seller="UniGreenScheme, a UK reseller of university surplus (LabX); no warranty (listing)",
+    "U-PROXDMP200-US": dict(seller="dealer on MachineTools.com", service=_3DS_SVC, software="not stated: ask"),
+    "U-PROXDMP320-US": dict(seller="dealer on MachineTools.com", service=_3DS_SVC, software="not stated: ask"),
+    "U-PROXDMP100-GB": dict(seller="UniGreenScheme, a UK reseller of university surplus",
                             service=_3DS_SVC, software="not stated: ask"),
-    "U-LT30SLM-DE": dict(seller="machinery dealer, Borken (Machineseeker); not checked",
+    "U-LT30SLM-DE": dict(seller="machinery dealer, Borken",
                          service="DMG MORI (the Realizer line): not checked; ask", software="not stated: ask"),
-    "U-SLM280-US": dict(seller="dealer, Lafayette LA (Machinio); not checked", service=_SLM_SVC, software="not stated: ask"),
+    "U-SLM280-US": dict(seller="Bayou Machinery, a machinery dealer in Lafayette LA", service=_SLM_SVC, software="not stated: ask"),
+}
+
+
+# Each seller's record on the marketplace that lists the machine, read off the listing page through the rig on
+# 2026-12-12: years registered or listing, listings online, star rating with its review count, and badges, plus the
+# listing's own last-updated date. These are the marketplaces' own counts, not independent reviews; a long record or
+# many listings says the dealer trades steadily, not that this machine works. (listing id: (record, URL, read UTC))
+SELLER_RECORD = {
+    "N-EOSM100R": ("the maker's own store", "https://store.eos.info/products/refurbished-eos-m-100-2017",
+                   "2026-12-12T07:13:53Z"),
+    "U-MLAB100R-CZ": ("Machineseeker: registered in 2026, 3 listings online; listing updated 2026-10-20",
+                      "https://www.machineseeker.com/concept+laser-mlab+100r/i-23020031", "2026-12-12T06:51:59Z"),
+    "U-MLAB200R-US": ("Machinio: 4.5 stars from 2 reviews, 1,711 listings (one review is for a medical scope: a general "
+                      "surplus dealer)", "https://www.machinio.com/listings/104975803-concept-laser-machines-mlab-cusing-200r-steel-metal-3d-printer-in-baltimore-md",
+                      "2026-12-12T07:05:52Z"),
+    "U-EOSM100D-BA": ("Machineseeker: no seller record shown; listing last updated 2026-05-19, seven months before this "
+                      "read: ask whether it is still for sale", "https://www.machineseeker.com/eos-m+100+dental/i-21943868", "2026-12-12T08:46:23Z"),
+    "U-EOSM100-NL": ("Machineseeker: registered in 2021, 14 listings online; listing last updated 2026-04-10, eight months "
+                     "before this read", "https://www.machineseeker.com/eos-eosint+m100+m+100+dmls/i-19389646", "2026-12-12T06:52:44Z"),
+    "U-TP1000-RO": ("Machineseeker: registered in 2026, last online the day before; listing updated 2026-11-24",
+                    "https://www.machineseeker.com/trumpf-truprint+1000/i-23277184", "2026-12-12T07:13:11Z"),
+    "U-TP1000-FR": ("Machinio: 122 listings, no rating shown; offers financing, inspection, training, refurbishing and repair",
+                    "https://www.machinio.com/listings/102846443-2022-trumpf-truprint-1000-in-saint-malo-france", "2026-12-12T07:54:11Z"),
+    "U-TP1000-RS": ("Machinio: 'Trusted Seller' badge, 4.33 stars from 3 reviews, 2,042 listings",
+                    "https://www.machinio.com/listings/121900048-2016-trumpf-truprint-1000-in-serbia", "2026-12-12T07:54:21Z"),
+    "U-ORLAS-DE": ("Machineseeker: registered in 2007, 23 listings online; listing updated 2026-06-26",
+                   "https://www.machineseeker.com/or+laser-orlas+creator+3d-metall+drucker/i-18321901", "2026-12-12T07:13:20Z"),
+    "U-SLM125HL-DE": ("Machineseeker: registered in 2018, 3 listings online, listing updated 2026-12-11; Exapro: "
+                      "'Verified seller' badge, as-is, where-is", "https://www.machineseeker.ie/slm-slm+125+hl/i-22008903 "
+                      "https://www.exapro.com/slm-125-hl-p261118106/", "2026-12-12T07:10:02Z"),
+    "U-EOSM270-DE": ("Machineseeker: registered in 2012, 644 listings online, last online a week before; listing updated "
+                     "2026-11-13. The Exapro copy (Turkey) has no verified badge", "https://www.machineseeker.com/eos-eos+m270/i-22240632 "
+                     "https://www.exapro.com/eos-eosint-m-270-p260915073/", "2026-12-12T06:56:24Z"),
+    "U-LT30SLM-DE": ("Machineseeker: the Borken dealer above (registered in 2012, 644 listings online)",
+                     "https://www.machineseeker.com/eos-eos+m270/i-22240632", "2026-12-12T06:56:24Z"),
+    "U-EOSM270-US": ("MachineTools.com: the seller has listed there for almost 22 years",
+                     "https://www.machinetools.com/en/for-sale/689958-eos-m270-3d-printers", "2026-12-12T08:45:39Z"),
+    "U-EOSM280-US": ("MachineTools.com: five listings from sellers listing there for about 6, almost 16 (two) and over 14 "
+                     "(two) years", "https://www.machinetools.com/en/for-sale/756626-eos-m280-3d-printers https://www.machinetools.com/en/for-sale/738462-eos-m280-3d-printers "
+                     "https://www.machinetools.com/en/for-sale/741419-eos-m280-3d-printers https://www.machinetools.com/en/for-sale/791369-eos-m280-3d-printers https://www.machinetools.com/en/for-sale/791370-eos-m280-3d-printers",
+                     "2026-12-12T06:58:09Z"),
+    "U-DMPD100-US": ("MachineTools.com: the seller has listed there for almost 22 years",
+                     "https://www.machinetools.com/en/for-sale/724303-3d-systems-dmp-dental-100-3d-printers", "2026-12-12T06:57:27Z"),
+    "U-PROXDMP200-US": ("MachineTools.com: the seller has listed there for almost 22 years",
+                        "https://www.machinetools.com/en/for-sale/696992-3d-systems-prox-dmp-200-3d-printers", "2026-12-12T08:45:48Z"),
+    "U-PROXDMP320-US": ("MachineTools.com: the seller has listed there for over 1 year",
+                        "https://www.machinetools.com/en/for-sale/758310-3d-systems-prox-dmp-320-3d-printers", "2026-12-12T08:45:57Z"),
+    "U-PROXDMP100-GB": ("LabX: no rating shown; listed 2026-06-02, updated 2026-12-08; no warranty",
+                        "https://www.labx.com/item/3d-systems-prox-dmp-100-metal-laser-sintering-system/DIS-225824-ITEM-55628",
+                        "2026-12-12T07:04:41Z"),
+    "U-SLM280-US": ("Machinio: 107 listings, no rating shown",
+                    "https://www.machinio.com/listings/114865487-2014-slm-solutions-slm-280hl-in-lafayette-la", "2026-12-12T07:54:30Z"),
 }
