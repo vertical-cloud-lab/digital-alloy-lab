@@ -58,6 +58,12 @@ ROUTES = [   # (route id, laser, optic, layer um, transmission key or None = as 
      "LO-LAS-07|LO-HEAD-01|LO-LENS-01|LO-CARD-01"),
     ("RQ300", "QUBE-AC-300", "f254", 30.0, None, "SPI QUBE AC 300 (1080 nm) with a 5 mm QBH collimator, in focus",
      "LO-LAS-05|LO-COL-04|LO-HEAD-01|LO-LENS-01|LO-CARD-01"),
+    ("R300d110", "YLR-300-AC", "f254_d110", 30.0, None,
+     "YLR-300-AC, f = 254.4 defocused 4.0 mm to a 110 um spot, 30 um layers (the recommended first set)",
+     "LO-LAS-01|LO-COL-01|LO-HEAD-01|LO-LENS-01|LO-CARD-01"),
+    ("R300d110s", "YLR-300-AC", "f254_d110", 30.0, "NIR II slide (Edmund 29-621)",
+     "YLR-300-AC, 110 um spot by defocus, with the NIR II cover slide (optics 0.913)",
+     "LO-LAS-01|LO-COL-01|LO-HEAD-01|LO-LENS-01|LO-CARD-01|LO-WIN-01"),
 ]
 PLATE_IDS = {"d25": "D25", "d40": "D40", "t3": "T3", "bar1": "BAR1"}   # bar1n (a narrow plate) has no FE yet
 NEAREST = {"d25": D.NEAREST_MM["d25"], "d40": D.NEAREST_MM["d40"], "t3": D.NEAREST_MM["t3"],
@@ -84,7 +90,7 @@ def process_rows(res, therm):
     q10 = therm.get("q10", {}) if therm else {}
     for alloy in ("AlSi10Mg", "316L"):
         for (rid, laser, optic, layer, Tk, label, hw) in ROUTES:
-            c = find_case(res, alloy, laser, optic, layer)
+            c = find_case(res, alloy, laser, optic, layer, res["meta"]["optics_T"][Tk] if Tk else None)
             for plate, pid in PLATE_IDS.items():
                 pl = res["meta"]["plates"][plate]
                 oid = f"PR-{pid}-{rid}-{'AL' if alloy == 'AlSi10Mg' else 'SS'}"
@@ -133,7 +139,7 @@ def process_rows(res, therm):
                 Qsrc = (therm or {}).get("source", {}).get(plate if plate != "bar1n" else "", "")
                 notes = (f"{alloy} {'simulated (Eagar-Tsai calibrated on 15 tracks)' if alloy == 'AlSi10Mg' else 'ESTIMATE (316L properties rounded; A fitted to Kamath 2014)'}; "
                          f"margin rule King <= {res['meta']['rules'][alloy][0]}, Tang <= {res['meta']['rules'][alloy][1]}; "
-                         f"optics transmission {c['optics_T']:.3f} (uncoated cover slide as drawn). Build time with the dwell "
+                         f"optics transmission {c['optics_T']:.3f} ({Tk or 'uncoated cover slide as drawn'}). Build time with the dwell "
                          f"that holds the plate within 10 K at 30 % of the laser energy absorbed by the plate (60 % in "
                          f"metrics); plate heat limit {'from ' + Qsrc if Qsrc else 'ESTIMATE (no FE for this plate yet)'}. "
                          f"Coupon layout: {pl['note']}.")

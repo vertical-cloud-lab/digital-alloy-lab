@@ -290,6 +290,13 @@ def main():
             if c["window_open"]:
                 c["builds"] = {p: build(c, p, q10) for p in PLATES}
             res["cases"].append(c)
+        # the recommended first set: the f = 254.4 beam defocused to a 110 um spot (Edison's 100-120 um; first_build.py)
+        for T_opt in (None, T_STACK["NIR II slide (Edmund 29-621)"], T_STACK["V-coated slide"]):
+            c = case(alloy, "YLR-300-AC", "f254", 30.0, spot_override_um=110.0, T_opt=T_opt)
+            c["optic"] = "f254_d110"
+            if c["window_open"]:
+                c["builds"] = {p: build(c, p, q10) for p in PLATES}
+            res["cases"].append(c)
         M.flush()
         print(f"{alloy}: {len(grid)} cases, {time.time() - t0:.0f} s", flush=True)
     res["sensitivity"] = []
