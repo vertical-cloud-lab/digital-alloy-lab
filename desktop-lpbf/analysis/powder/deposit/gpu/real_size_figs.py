@@ -1,7 +1,7 @@
 """Figures for the real-size GPU runs (ORC, December 2026): DEME's results against LAMMPS's.
 
     python real_size_figs.py strips     # 0.4 mm strips, DEME (GPU) and LAMMPS (CPU), both at real size
-    python real_size_figs.py plate      # the 112 mm plate as 8 strips: coverage and laid solid across the plate
+    python real_size_figs.py plate      # 112 mm of cord as 8 strips: coverage and laid solid along the cord
     python real_size_figs.py hopper     # real-size hopper slices against the coarse-grained LAMMPS runs
 
 Reads the JSONs in out/powder/deposit/ (spread_<case>.json from LAMMPS, spread_deme_<case>.json and
@@ -78,16 +78,16 @@ def plate():
     ax = axs[0]
     style(ax)
     y = np.arange(len(cov)) + 0.5
-    ax.plot(y, cov * 100, color=DEME, lw=2, label="DEME, per mm of the plate")
-    ax.axhline(r["coverage"] * 100, color=INK2, lw=1, ls="--", label=f"DEME, plate mean {r['coverage'] * 100:.0f} %")
+    ax.plot(y, cov * 100, color=DEME, lw=2, label="DEME, per mm")
+    ax.axhline(r["coverage"] * 100, color=INK2, lw=1, ls="--", label=f"DEME, mean {r['coverage'] * 100:.0f} %")
     if lam:
         ax.axhline(lam["coverage"] * 100, color=LAMMPS, lw=1.5, ls=":",
-                   label=f"LAMMPS, 0.4 mm strip {lam['coverage'] * 100:.0f} %")
+                   label=f"LAMMPS, 0.4 mm strip, {lam['coverage'] * 100:.0f} %")
     ax.set_xlim(0, len(cov))
     ax.set_ylim(0, 100)
-    ax.legend(frameon=False, fontsize=8, labelcolor=INK, loc="upper right", ncol=3)
-    ax.set_xlabel("across the plate, y (mm)", fontsize=8, color=INK2)
-    ax.set_title("covered, per mm across the plate (%)", fontsize=9, color=INK, loc="left")
+    ax.legend(frameon=False, fontsize=8, labelcolor=INK, loc="upper left", ncol=3)
+    ax.set_xlabel("along the cord, y (mm)", fontsize=8, color=INK2)
+    ax.set_title("covered, per mm along the cord (%)", fontsize=9, color=INK, loc="left")
     ax = axs[1]
     style(ax)
     s = np.array(r["strip_solid_um"])
@@ -99,7 +99,7 @@ def plate():
     ax.set_ylim(0, 18)
     ax.set_xlabel("strip centre, y (mm)", fontsize=8, color=INK2)
     ax.set_title("solid laid per 14 mm strip (µm)", fontsize=9, color=INK, loc="left")
-    fig.suptitle("Still cord at 40 µm across the whole 112 mm plate (8 strips of 14 mm, real size, DEME)",
+    fig.suptitle("Still cord at 40 µm, 112 mm of it as 8 strips of 14 mm (real size, DEME); FT-1T3's cord spans 51 mm of plate",
                  fontsize=10, color=INK, x=0.01, ha="left")
     p = os.path.join(OUT, "spread_deme_plate.png")
     fig.savefig(p, dpi=150)

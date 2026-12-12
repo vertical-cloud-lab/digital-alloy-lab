@@ -409,20 +409,49 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 | Coarse grain in the hopper | as drawn at 12 V, l = 6 against l = 4: 39.4 against 40.3 mg/mm/s, the sheet 0.98 against 1.06 mg/mm² with its top at 0.91 against 0.92 mm. Within 8 %, so l = 6 is fine for the dose (0.4 s at l = 4 took 66 min on one core) |
 | Coarse grain in the heaps | at Γ 1, l = 8 heaps read 29–36° (μ_r 0.1–0.3) against 42° at l = 4 (μ_r 0.2): coarse grains under-read cohesion, so the hopper's l = 6 errs toward a freer-flowing powder |
 | Arching with the motor off | at l = 6 the 1.5 mm slit is ~7 coarse grains wide (~40 real ones), so some of the arching may be geometric, which coarse grains overstate, while Γ ∝ l keeps the cohesive part. The free-flowing lot (Γ 0.5) holds only ~0.2 s with the motor off and then leaks (section 4), so at real size, where geometric arching counts for less, the base lot might leak too. Bench check 1 settles it |
-| Modulus in the spread | the still cord at a 40 µm gap, 5 MPa against 1 MPa: packing in the gap 0.22 both, 12.0 against 12.1 µm of solid, 44 % covered both, holes wider than D50 13 against 11 %, CV 0.28 against 0.26, and the same 13–14 % of the laid powder sitting above the gap. So 1 MPa is fine for the spread, and the clumps above the gap (section 5) aren't an effect of the soft contacts |
+| Modulus in the spread | the still cord at a 40 µm gap, 5 MPa against 1 MPa: packing in the gap 0.22 both, 12.0 against 12.1 µm of solid, 44 % covered both, holes wider than D50 13 against 11 %, CV 0.28 against 0.26, and the same 13–14 % of the laid powder sitting above the gap. So 1 MPa is fine for the spread, and the clumps above the gap (section 5) aren't an effect of the soft contacts. DEME at real size finds more of a difference: 10.9 against 13.1 µm of solid, 42 against 45 % covered, 14 against 12 % in holes. So 1 MPa may overstate the solid laid by up to ~20 %, while coverage and holes move by 2–3 points |
 | Modulus in the hopper and calibration | 5 MPa throughout, the value the calibration was done at, so Γ is an effective value for that modulus. Not checked at a stiffer one |
 | The cord in the hopper slice | it can't come closer than half a coarse grain (0.11 mm at l = 6) to the bed, so it lays no 40 µm layer there; the layer comes from the strip (section 5) |
-| Slice and strip | the hopper is a 1 mm slice, periodic along the slit, at mid slit: no slit ends, no cord ends, and the vibration of the middle only (the ends differ, section 3). The strip is 0.4 mm wide and 6 mm long: it gives the layer's statistics, not streaks across the 51 mm plate or the pile's history over 112 mm |
+| Slice and strip | the hopper is a 1 mm slice, periodic along the slit, at mid slit: no slit ends, no cord ends, and the vibration of the middle only (the ends differ, section 3). The strip is 0.4 mm wide and 6 mm long: it gives the layer's statistics, not the pile's history over 112 mm. DEME's run of the still cord over 112 mm of width lays the strip's numbers all along it (below), so the powder makes no streaks of its own; streaks from the cord's sag, its shake along the slit or an uneven dose along the slit aren't modeled |
 | Run length | the hopper runs cover 9–29 mm of the 140 mm stroke (0.4–0.8 s) |
 | MuJoCo | the arm as three rigid segments on hinge springs, tip compliance within 3 % of beam theory; damping ζ 3 % assumed (ζ 1 % and 10 % change the cord's swing mid slit by +11 % and −16 %); the motor from its datasheet with a DC motor model |
 
-**GPU.** [`analysis/powder/deposit/gpu/`](analysis/powder/deposit/gpu/README.md) has the hopper slice and the
-spreading stroke at real particle size in Chrono DEM-Engine (DEME 3.2, pip-installable with CUDA 12), with the same
-contact law as the LAMMPS runs (JKR, Mindlin, SDS rolling, Marshall twisting) as a DEME custom force model, and
-Slurm jobs for one L40S on BYU's ORC in byu-vcl's `hpc/byu_rc` pattern. Its README estimates 1.6–4.8 GPU-hours for a
-0.4 s, 1 mm hopper slice at real size (~10⁶ particles) and 0.7–2.1 h for a stroke across the plate. They are checked on
-a CPU (install, import, the force model against LAMMPS's closed form) and have not run on a GPU. A whole 3.6 s
-stroke at l = 2 is among the jobs; it is the run that would settle what the pile against the cord does.
+**Real size on a GPU (12 December 2026).** [`analysis/powder/deposit/gpu/`](analysis/powder/deposit/gpu/README.md)
+runs the hopper slice and the spreading stroke at real particle size in Chrono DEM-Engine (DEME 3.2), with the same
+contact law as the LAMMPS runs (JKR, Mindlin, SDS rolling, Marshall twisting) as a DEME custom force model. The runs
+used ORC's P100s, because the L40S partition was full. Its README has the fixes DEME 3.2 needed, the measured speed
+(3.8–5.4e7 particle-steps/s on a P100) and how to resume.
+
+- **The spread holds in a second code.** LAMMPS ran the strips at real size already, so DEME on the same 0.4 mm
+  strips is a check of code, not of grain size. The two codes agree to within 6 points of coverage and 5 of holes
+  wider than D50 ([figure](analysis/out/powder/deposit/spread_deme_vs_lammps.png)):
+
+  | Case | DEME: packing in the gap, solid laid, coverage, holes > D50 | LAMMPS |
+  |---|---|---|
+  | cord, 30 µm | 0.21, 10.8 µm, 38 %, 19 % | 0.22, 11.2 µm, 42 %, 14 % |
+  | cord, 40 µm | 0.22, 13.1 µm, 45 %, 12 % | 0.22, 12.1 µm, 44 %, 11 % |
+  | cord, 50 µm | 0.23, 14.3 µm, 51 %, 8 % | 0.22, 12.2 µm, 46 %, 9 % |
+  | cord, 40 µm, 5 MPa ¹ | 0.21, 10.9 µm, 42 %, 14 % | 0.22, 12.0 µm, 44 %, 13 % |
+  | HSS blade, 40 µm | 0.12, 9.7 µm, 32 %, 26 % | 0.16, 11.3 µm, 38 %, 23 % |
+
+  ¹ DEME's from the end of the stroke, without the 4 ms tail (see the last bullet).
+
+  In both codes the still cord lays a thin, patchy layer, and PR 266's blade lays less than the cord, less evenly.
+  In DEME the blade is worse still: 26 % in holes against the cord's 12 %, and a CV of 0.61 per 0.1 mm against 0.32.
+  DEME finds more gap dependence than LAMMPS (10.8 to 14.3 µm of solid from 30 to 50 µm, against 11.2 to 12.2), so
+  the 30 µm gap is the patchiest in both codes. A wider gap still lays a thinner layer for its height: 0.72, 0.66
+  and 0.57 of a half-packed layer.
+- **No streaks along 112 mm of cord.** DEME ran the still cord at 40 µm over 112 mm of width, as 8 strips of 14 mm
+  (3.6 M particles, 3.9 GPU-h). It lays 12.95 µm of solid, covers 46 % and leaves 12 % in holes, as the 0.4 mm
+  strip does. From strip to strip the solid varies by 1.2 %, and the coverage per mm of width stays within 41–50 %
+  ([figure](analysis/out/powder/deposit/spread_deme_plate.png)). The width is twice the 51 mm the cord spans on
+  FT-1T3 (the run took the plate's long side), over the strip's 3.6 mm of travel.
+- **Not run at real size in DEME:**
+  - the cord shaken at 12 V. Coming down to 11 µm over the bed, the cord crushes the spheres under it. LAMMPS's run
+    ends about 100 spheres (0.8 %) short of the still cord's, lost from the box; DEME stops on a non-finite force.
+  - the 4 ms tail after the stroke. The pile jams against the end wall, so the 112 mm run and the 5 MPa strip are
+    measured at the end of the stroke. The 112 mm run, measured there, matches the 0.4 mm strip measured after the
+    tail to within 1.2 % in solid laid and 1 point in coverage, so the tail changes little.
 
 ## 8. Remedies and costs
 
