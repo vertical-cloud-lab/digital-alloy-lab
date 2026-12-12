@@ -397,12 +397,16 @@ def dose_for(kind, pid, PLATES, layer_g, SIM):
         g, src = 0.599 * p["slit_mm"] / 55.4, ("PR 355 DEM, T3 hopper pulsed and braked at 0.15 s on the moving stroke: "
                                                "10.8 mg per mm of slit (powder_by_config.csv FT-1T3), by slit length")
     elif kind == "d40_fix":
-        fix = None
-        for f in sorted((SIM / "dem" / "out").glob("hopper_d40*slit0.0015*t_stage5*.json")):
-            fix = json.loads(f.read_text())
+        fix, how = None, ""
+        for pat, label in (("hopper_d40*slit0.0015*t_stage5*.json", "stage parked, vibrator on 0.3 s"),
+                           ("hopper_d40*slit0.0015*t_off0.1_t_stage0.12*.json",
+                            "the whole sequence: a 0.1 s pulse parked, the brake, then the stroke with the vibrator off")):
+            for f in sorted((SIM / "dem" / "out").glob(pat)):
+                fix, how = json.loads(f.read_text()), label         # the sequence, when it has run, wins
         if fix and fix.get("discharged_mg_per_mm") is not None:
             g = fix["discharged_mg_per_mm"] * p["slit_mm"] / 1000
-            src = f"this study's hopper DEM, stage parked ({fix.get('name')}): {fix['discharged_mg_per_mm']:.2f} mg/mm"
+            src = (f"this study's hopper DEM, {how} ({fix.get('name')}): {fix['discharged_mg_per_mm']:.2f} mg per mm "
+                   f"of slit, {fix.get('discharge_rate_late_mg_mm_s', 0):.1f} mg/mm/s at the end")
         else:
             g, src = 0.18 * p["slit_mm"] / 55.4, ("PR 355 remedy 2 (pulse with the stage parked: 0.18 g on the T3's "
                                                  "55.4 mm slit, set by the heap), scaled by slit length: estimate")

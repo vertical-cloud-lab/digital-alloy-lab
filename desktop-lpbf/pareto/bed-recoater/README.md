@@ -63,7 +63,13 @@ Prices in this README are rounded; the CSVs keep them exact.
    Re-cut, the parked slit lets out 1.4 mg/mm in a 0.06 s pulse, 2.0 in 0.11 s and 3.0 in 0.3 s, and then the heap
    under it chokes it. So the pulse length sets the dose at 1.3-2.7 layers' worth at 30 µm on the Ø40 (0.06-0.14 g)
    ([`hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.3_z_top0.007_t_stage5.json`](sim/dem/out/hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.3_z_top0.007_t_stage5.json);
-   PR 355 estimated 3.2 mg/mm for the same slit on the T3 hopper). SEQ_RESULT The re-cut is the same flat pattern
+   PR 355 estimated 3.2 mg/mm for the same slit on the T3 hopper). The whole sequence was then run as it would be
+   used: a 0.1 s pulse with the stage parked, the brake, then the stroke at 40 mm/s with the vibrator off. The
+   re-cut slit lets out 1.9 mg/mm by the brake and 0.5 mg/mm more as the stage draws the heap away. Then it stops,
+   2.6 mm into the stroke, and stays shut for the last 7.8 mm (0.0 mg/mm/s at the end), as PR 355 found for the
+   T3's slit. That is 2.45 mg/mm: 0.11 g a stroke, 2.2 layers' worth at 30 µm on the Ø40, and 3.8 on the Ø25's
+   30 mm slit ([`hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.4_t_off0.1_t_stage0.12_z_top0.007.json`](sim/dem/out/hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.4_t_off0.1_t_stage0.12_z_top0.007.json)).
+   The heap rides with the bed to the cord, which sits 12 mm behind the slit and spreads it. The re-cut is the same flat pattern
    with a narrower slit, and SendCutSend quotes per part, so the price stays (estimate). A spring-closed shutter
    under the slit (`BR-D-SHUTTER`) is the backup for a free-flowing lot.
 
