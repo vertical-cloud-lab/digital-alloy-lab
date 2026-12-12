@@ -209,6 +209,14 @@ facility condition is two 120 V 20 A circuits, or the controls run's plan C (208
   from `sensitivity` in `out/process_results.json` (all simulation; its "no loss" rows reproduce
   `configurations.csv`'s 13.65 and 10.7). The 400 W YLR runs the 300 W set, which the keyhole margin and the head's
   speed hold, not the power.
+- **Every laser level the optimizer has**, recomputed the same way:
+  [`out/optimizer_laser_levels.csv`](out/optimizer_laser_levels.csv) (and [`.md`](out/optimizer_laser_levels.md),
+  from [`optimizer_levels.py`](optimizer_levels.py)), keyed by the optimizer's level IDs. With all power on the
+  powder it reproduces `configurations.csv`'s rate for all 26 levels. At 0.87 only the power-limited levels change:
+  the 200 W lasers (L1b, L1v3) drop from 10.7 to 9.05 cm³/h, the 350 W Raycus (L1v9) from 17.0 to 15.7, and the
+  300 W lasers keep 13.65 at 99 % load. The 400–500 W lasers are held by the keyhole margin and the head's speed,
+  so they don't change. Defocused to 110 µm, they gain the most: 17.5 cm³/h at 400 W (King 17.5) and 20.5 at
+  500 W (King 21.9), against 14.0 at 300 W.
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
   optics loop fed the head; the head can run dry (§8), but add tap water through L11 (≈ $100, estimate) for an
   even match.
@@ -443,6 +451,7 @@ lens and mirrors, with photos.
 | [`thermal_pareto.py`](thermal_pareto.py) | the Ø25 and single-bar FE sweeps and mesh check; writes `out/thermal_fe.json`, `out/thermal_results.json` |
 | [`thermal_300w.py`](thermal_300w.py) | window, slide, plate drift and dwell, box heat at 300 W; writes `out/thermal_300w.json`, `out/thermal_300w.md` |
 | [`first_build.py`](first_build.py) | the five-cube first-build ladder; writes `out/first_build.md`, `.json` |
+| [`optimizer_levels.py`](optimizer_levels.py) | the optimizer's 26 laser levels at the optics' real transmission; writes `out/optimizer_laser_levels.csv`, `.md` |
 | [`plots.py`](plots.py) | the three plots in `plots/` |
 | [`edison/`](edison/) | the Edison query, answer, references, artifacts and trajectory |
 
@@ -453,6 +462,8 @@ python3 desktop-lpbf/pareto/process/process_pareto.py
 /path/to/py312-with-cadquery-gmsh/python desktop-lpbf/pareto/process/thermal_pareto.py run d25 bar1   # ~6 min, CalculiX
 python3 desktop-lpbf/pareto/process/process_pareto.py      # again, to pick up the FE limits
 python3 desktop-lpbf/pareto/process/thermal_300w.py
+python3 desktop-lpbf/pareto/process/first_build.py
+python3 desktop-lpbf/pareto/process/optimizer_levels.py      # ~40 s
 python3 desktop-lpbf/pareto/process/plots.py
 python3 desktop-lpbf/pareto/process/build_options.py
 ```
