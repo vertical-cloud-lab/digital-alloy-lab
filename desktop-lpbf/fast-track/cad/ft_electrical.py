@@ -80,11 +80,13 @@ def hexcol(key):
 # --------------------------------------------------------------------------------------------------
 CABS = CAT.SPEC["cabinet"]
 CW, CH, CD = CABS["W"], CABS["H"], CABS["D"]
-CAB_X = 437.0            # the cabinet's back face (its mounting feet bolt to the stand's uprights there)
+CAB_X = 437.0            # the cabinet's back face (its mounting feet bolt to the stand's uprights 5.46 mm behind it)
 CAB_Y0 = -180.0          # its hinge-side edge; it spans y -180 to 429.6
 CAB_Z = 140.0            # its bottom: above the PC (top at z 51.7) with room for the glands and the cables' bends
 XD, ND = (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)          # cabinet frame in the world: x (W) -> +y, y (H) -> +z, z (D) -> +x
-STAND = dict(post=30.0, y=(-103.8, 353.4), x=(407.0, 437.0))   # uprights under the cabinet's feet (Saginaw: 76.2 in)
+FOOT_BACK = CABS["foot"][3] + CABS["foot"][4]     # #407: Saginaw's keyhole feet stand 5.46 mm behind the back (its STEP)
+STAND = dict(post=30.0, y=(-103.8, 353.4), x=(CAB_X - FOOT_BACK - 30.0, CAB_X - FOOT_BACK))   # uprights under the feet
+#                                                                                        (Saginaw: 76.2 in from each side)
 PC_X0, PC_Y0 = 470.0, -30.0      # the PC's left side (seen from its front) and its front face; it stands on the bench
 STATION = dict(x_right=560.0, y_front=-352.0)       # the interlock station's right end and front face on the bench
 
@@ -323,11 +325,13 @@ def cabinet(out, c, door_open_deg=0.0):
     # ---- the back panel: ducts, rails, devices (rail frame: x along the rail, y up, z out of the panel) ----
     px0, py0, pw, ph = cabi.meta["panel"]
     duct = DIN.wire_duct
-    out.item(on_cab(duct(pw - 40.0), px0, py0 + ph - 20.0, pt), "Wiring duct, top", "C6")
+    # #407: the panel's flange nuts (Ø18.9, at its corners) stand on its face, so the top duct starts 32 mm in and the
+    # vertical one stops 32 mm short of each end
+    out.item(on_cab(duct(pw - 72.0), px0 + 32.0, py0 + ph - 20.0, pt), "Wiring duct, top", "C6")
     out.item(on_cab(duct(pw - 40.0), px0, 385.0, pt), "Wiring duct, between rails A and B", "C6")
     out.item(on_cab(duct(pw - 40.0), px0, 226.0, pt), "Wiring duct, between rails B and C", "C6")
-    vd = duct(ph)                                   # the vertical duct on the right, where the field cables come up
-    vd = vd.placed((px0 + pw - 20.0, py0, 0.0), (0, 1, 0), (0, 0, 1))
+    vd = duct(ph - 64.0)                            # the vertical duct on the right, where the field cables come up
+    vd = vd.placed((px0 + pw - 20.0, py0 + 32.0, 0.0), (0, 1, 0), (0, 0, 1))
     out.item(on_cab(vd, 0, 0, pt), "Wiring duct, vertical (field cables)", "C6")
     rails = dict(A=466.0, B=305.0, C=158.0, D=72.0)
     rail_x = dict(A=(px0 + 6.0, px0 + pw - 46.0), B=(px0 + 6.0, px0 + pw - 46.0), C=(px0 + 6.0, px0 + pw - 46.0),
