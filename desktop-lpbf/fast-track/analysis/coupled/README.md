@@ -455,6 +455,10 @@ A lower absorptivity runs the box hotter, because more light leaves the bed. A 0
 | Window ring (ftctl `window_warn` / `fault`) | 55 / 65 °C | 38 °C clean | 55 °C clean, 58 °C sooted | **38–39 °C at A 0.45; 45–47 °C at A 0.3** | 8 K to the warning |
 | Beam tube (ftctl `beam_tube_fault`) | 60 °C | 11.7–22.4 W of reflected light leaves up through the window | – | – | Not modeled: a risk to check |
 
+**The viewport.** FT-1 has no viewing window at first (the fast-track README: "A camera looks through the lid
+instead"), so the camera's lid port is its viewport. A laser viewing panel (Thorlabs LW1P1/M) added later to a side
+wall would sit at the sides' 31–39 °C as designed (54–56 °C without the fan).
+
 **Verdict.**
 - **Two-way coupling changes Q4's answer only if the box fan is off.** The walls move by about 1 K between one-way and
   two-way, because the light sets them. But without the fan, the walls heat the gas instead of cooling it.
@@ -593,10 +597,15 @@ Each is labeled SIMULATED, with the tool and settings on the figure ([`figures/m
 
 ![Plate temperature field](figures/closeup_plate_temperature.png)
 
-**The window and slide: temperature and stress** (CalculiX CAX8; slide sooted 2 %; 300 W layer mean; the two-way
-bound, without the box fan: lid 61 °C, gas under the slide 43.5 °C. As designed, both run cooler; see Q2's table):
+**The window and slide: temperature and stress** (CalculiX CAX8; slide sooted 2 %; 300 W layer mean).
 
-![Window temperature and stress](figures/closeup_window_T_stress.png)
+As designed (box fan, ftctl's dwell, A 0.45: lid 40 °C, gas under the slide 39.4 °C):
+
+![Window temperature and stress as designed](figures/closeup_window_T_stress_design.png)
+
+The two-way bound (no box fan, planned duty: lid 61 °C, gas under the slide 43.5 °C):
+
+![Window temperature and stress, the bound](figures/closeup_window_T_stress.png)
 
 **Streamlines over the bed** (OpenFOAM buoyantSimpleFoam; REF nozzle, 86 L/min, bed 200 °C; symmetry plane, colored by gas temperature):
 
@@ -702,7 +711,8 @@ python q4_structure/box_air_probe.py $CPL_RUNS    # what ftctl's box-air probe r
 python q4_structure/frame_drift.py                # the gantry's thermal drift (needs cadquery, gmsh, shapely)
 python sweep/rs.py column && python sweep/rs.py window && python sweep/rs.py head && python sweep/rs.py gas && python sweep/rs.py plots
 python validate/validate.py                       # out/validation.json
-python figures/make_closeups.py plate && python figures/make_closeups.py window && python figures/make_closeups.py gas h200_m
+python figures/make_closeups.py plate && python figures/make_closeups.py window design && python figures/make_closeups.py window bound
+python figures/make_closeups.py gas $CPL_RUNS/h200_m
 ```
 
 The preCICE cases are built and run as [`precice/README.md`](precice/README.md) describes.

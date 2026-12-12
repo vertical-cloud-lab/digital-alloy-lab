@@ -1,7 +1,7 @@
 """Close-ups of the key results, each labeled SIMULATED with the tool and its settings on the figure.
 
     python make_closeups.py plate [precice_case_dir]   # the bed's temperature: top and a section (3D CalculiX bed)
-    python make_closeups.py window                     # window and slide: temperature and max principal stress (CAX8)
+    python make_closeups.py window [bound|design]      # window and slide: temperature and max principal stress (CAX8)
     python make_closeups.py gas <case_dir>              # streamlines over the bed in the symmetry plane (heated CFD)
 """
 from __future__ import annotations
@@ -78,12 +78,28 @@ def plate(pc_dir=None):
     return "closeup_plate_temperature.png"
 
 
-def window():
+DESIGN = "two-way, as designed: box fan, ftctl's 5 K dwell, A 0.45, bare lid"
+
+
+def window(which="bound"):
+    """which: "bound" (no box fan, planned duty: the worst case) or "design" (box fan, ftctl's dwell, A 0.45)."""
+    from dataclasses import replace
     import window as W
     from ccx_axi import read_frd
-    wd = pathlib.Path("/tmp/cpl/closeup_window")
-    gs = W.GasSide("two-way, bare lid", T_gas_C=43.5, h_low=4.0, T_lid_C=61.0, T_walls_C=50.0, T_bed_C=229.2)
+    wd = pathlib.Path(f"/tmp/cpl/closeup_window_{which}")
     lw, ls = W.Load("window"), W.Load("slide sooted 2 %", face_low=0.02)
+    if which == "design":
+        v = json.loads((HERE.parent / "out/q2/coupled_states.json").read_text())[DESIGN]
+        gs = W.GasSide("two-way, as designed", T_gas_C=v["T_gas_C"], h_low=v["h_low"], T_lid_C=v["T_lid_C"],
+                       T_walls_C=v["T_walls_C"], T_bed_C=v["T_bed_C"])
+        lw, ls = replace(lw, duty=lw.duty * v["duty_scale"]), replace(ls, duty=ls.duty * v["duty_scale"])
+        what = (f"as designed (box fan, ftctl's dwell, A 0.45): lid {v['T_lid_C']:.0f} °C, gas under the slide "
+                f"{v['T_gas_C']:.1f} °C")
+        out = "closeup_window_T_stress_design.png"
+    else:
+        gs = W.GasSide("two-way, bare lid", T_gas_C=43.5, h_low=4.0, T_lid_C=61.0, T_walls_C=50.0, T_bed_C=229.2)
+        what = "the two-way bound (no box fan, planned duty): lid 61 °C, gas under the slide 43.5 °C"
+        out = "closeup_window_T_stress.png"
     Tw_low = None
     for _ in range(3):
         rs_, Tsl_low, Tsl_up, _ = W.solve_glass(W.SLIDE, ls, gs, other_face_T=Tw_low, workdir=wd / "slide")
@@ -113,12 +129,12 @@ def window():
         ax.set_ylabel("height over the bed (mm)", fontsize=8, color=INK2)
         ax.set_ylim(128, 154)
     axs[1].set_xlabel("radius (mm)", fontsize=8, color=INK2)
-    tag(fig, "the slide (sooted 2 %) and the window at 300 W, two-way box (lid 61 °C, gas under the slide 43.5 °C)",
+    tag(fig, f"the slide (sooted 2 %) and the window at 300 W, {what}",
         "CalculiX 2.21 CAX8 axisymmetric, steady; fused silica (k 1.38, E 72.7 GPa, α 0.52e-6, dn/dT 9e-6); layer-mean scan over a 24 mm disk, "
-        "duty 0.86; pocket conduction + radiation; seats 250-300 W/m²K to the lid. q2_window/window.py. Vertical scale stretched.")
-    fig.savefig(HERE / "closeup_window_T_stress.png", dpi=150)
+        f"duty {ls.duty:.2f}; pocket conduction + radiation; seats 250-300 W/m²K to the lid. q2_window/window.py. Vertical scale stretched.")
+    fig.savefig(HERE / out, dpi=150)
     plt.close(fig)
-    return "closeup_window_T_stress.png"
+    return out
 
 
 def _vec(path, n):
@@ -179,5 +195,6 @@ def gas(case):
 
 if __name__ == "__main__":
     w = sys.argv[1]
-    print({"plate": lambda: plate(sys.argv[2] if len(sys.argv) > 2 else None), "window": window,
+    print({"plate": lambda: plate(sys.argv[2] if len(sys.argv) > 2 else None),
+           "window": lambda: window(sys.argv[2] if len(sys.argv) > 2 else "bound"),
            "gas": lambda: gas(sys.argv[2])}[w]())
