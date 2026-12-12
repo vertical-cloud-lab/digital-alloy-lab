@@ -1,0 +1,39 @@
+{
+ "bed": "d40",
+ "geometry": {
+  "hl": 20.0,
+  "hw": 46.0,
+  "hh": 35.0,
+  "vz": 6.0,
+  "slit": 3.0,
+  "arm": 69.0,
+  "z_car": -25.7,
+  "clamp_top": 12.0
+ },
+ "sheet_mm": 0.91,
+ "elements": 47576,
+ "load_x": {
+  "blade_nodes": 301,
+  "fixed_nodes": 973,
+  "elements": 47576,
+  "nodes": 90827,
+  "ux_um_per_N_mean": 6.40922911960133,
+  "uz_um_per_N_mean": -0.2886471295681063,
+  "ux_um_per_N_max": 8.470657,
+  "uz_um_per_N_max": 0.5845375,
+  "ccx_ok": true
+ },
+ "load_z": {
+  "blade_nodes": 301,
+  "fixed_nodes": 973,
+  "elements": 47576,
+  "nodes": 90827,
+  "ux_um_per_N_mean": -0.2886471300664452,
+  "uz_um_per_N_mean": 10.962072445182725,
+  "ux_um_per_N_max": 0.5462735,
+  "uz_um_per_N_max": 14.84014,
+  "ccx_ok": true
+ },
+ "lift_N_for_30um": 2.02154427114569,
+ "x_drag_lifts_blade_um_per_N": -0.2886471295681063
+}
