@@ -1,5 +1,23 @@
 # Controls and circuits against the fast-track schedule (written by schedule.py)
 
+## Each bundle in one line (expected case, 2 people)
+
+| Bundle | Gate | Cost: low / exp / high | Without the safety run's parts | BYU hours | Cabinet ready for FT-0 / all | First coupons: parts limit -> same crew |
+|---|---|---|---|---|---|---|
+| as drawn, base Dell PC | pass | $7,181 / $9,010 / $12,278 | $4,416 | 109.1 (66.3-184.2) | 2027-01-05 / 2027-01-05 | 2027-01-27 -> 2027-01-27 |
+| as drawn, the Dell that ships this week | pass | $8,653 / $10,482 / $13,750 | $5,888 | 109.1 (66.3-184.2) | 2027-01-05 / 2027-01-05 | 2027-01-21 -> 2027-01-21 |
+| as drawn, lab spare PC, borrowed circuits | pass | $5,371 / $6,000 / $7,318 | $3,406 | 109.1 (66.3-184.2) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
+| premade cables, lab PC, borrowed circuits | pass | $5,687 / $6,435 / $7,823 | $3,842 | 101.8 (61.9-172.7) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
+| as drawn, staged build, lab PC, borrowed circuits | pass | $5,371 / $6,000 / $7,318 | $3,406 | 109.1 (66.3-184.2) | 2026-12-29 / 2027-01-05 | 2027-01-12 -> 2027-01-15 |
+| as drawn, staged build, fast Dell, new cabinet circuit | pass | $8,653 / $10,482 / $13,750 | $5,888 | 109.1 (66.3-184.2) | 2026-12-29 / 2027-01-05 | 2027-01-21 -> 2027-01-21 |
+| CLICK I/O, lab PC, borrowed circuits | pass | $5,652 / $6,256 / $7,609 | $3,662 | 122.9 (75.8-205.9) | 2027-01-07 / 2027-01-07 | 2027-01-19 -> 2027-01-19 |
+| UL 508A panel shop, lab PC, borrowed circuits | pass | $5,855 / $8,595 / $12,915 | $7,266 | 81.9 (45.8-140.5) | 2027-01-26 / 2027-01-26 | 2027-02-04 -> 2027-02-04 |
+| as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | pass | $5,671 / $6,600 / $8,518 | $4,006 | 109.1 (66.3-184.2) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
+
+Cost: the bundle's rows in options.csv (circuits, PC, panel parts, I/O, safety relay and station, switches, O2 analyzers, box pressure, cord and lockouts), at each row's low, expected and high. The laser, the scan head and the safety run's own items are not in it. 'Without the safety run's parts' drops the rows whose parts the safety run's options.csv prices too (G9SE and station, D4NS, OX-6, the trace analyzer, a new circuit), for adding to that run's total. BYU hours: hours.py's total for all subsystems, plus the circuit and supply rows' own hours (estimates).
+
+## Details
+
 Orders out 2026-12-14; working days skip weekends and 2026-12-24, 2026-12-25, 2026-12-31, 2027-01-01, 2027-01-18 (flat/schedule_flat.py). Need-by dates are the starts of the schedule's tasks (expected case, its own 2 people). BYU hours exclude the safety chain and the supervisor bring-up, which the schedule already carries; 6 productive hours a person a day (estimate). Slack is calendar days: negative = late.
 
 | Bundle | Circuits | Case | Crew | Circuits ready | PC ready | Panel parts in / last plug-in part | Cabinet hours | Cabinet ready for FT-0 / all | Slack: S1 (laser, card, PC) | Slack: FT-0 heat | Slack: FT-1 re-commission | First coupons: schedule -> parts limit -> same crew |

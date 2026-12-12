@@ -221,23 +221,69 @@ def plan(bundle: dict, opts: dict, d: dict, tasks: dict, hol, people: int, case:
                 late_workdays_same_crew=late_crew, first_coupons_same_crew=str(fc_crew))
 
 
+# Rows every bundle buys besides its circuits, PC and panel parts (for the cost total only; the I/O row is in parts)
+COST_ALWAYS = ("CTL-O2-ROOM-OX6", "CTL-P-DWYER616KD", "EL-CORD-12AWG", "EL-LOCKOUT")
+
+
+def bundle_cost(bundle: dict, opts: dict) -> dict:
+    """(low, exp, high) USD of the bundle's rows: circuits, PC, panel parts and COST_ALWAYS. Also the same without the
+    rows whose parts the safety run's options.csv prices too (function_metrics same_parts_as_safety_run), so the
+    synthesis can add this to the safety run's total without counting them twice. BYU hours: hours.py's total for
+    the bundle (all subsystems, including the safety chain and the PC) plus the circuit row's and EL-PSU-RIGHT's own
+    hours, which hours.py doesn't carry."""
+    ids = [bundle["circuits"], bundle["pc"]] + list(bundle["parts"])
+    ids += [i for i in COST_ALWAYS if i not in ids]
+    tot, own, shared = [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], []
+    for i in ids:
+        r = opts[i]
+        c = [float(r[k] or 0.0) for k in ("cost_low_usd", "cost_exp_usd", "cost_high_usd")]
+        tot = [a + b for a, b in zip(tot, c)]
+        if json.loads(r["function_metrics"] or "{}").get("same_parts_as_safety_run"):
+            shared.append(i)
+        else:
+            own = [a + b for a, b in zip(own, c)]
+    extra_h = sum(float(opts[i]["byu_hours"] or 0.0) for i in (bundle["circuits"], "EL-PSU-RIGHT") if i in ids)
+    dh = hours.design_hours(**bundle["h"])["total"]
+    return dict(rows=ids, usd=[round(x, 2) for x in tot], usd_without_safety_overlap=[round(x, 2) for x in own],
+                overlap_rows=shared, byu_hours=[round(h + extra_h, 1) for h in dh])
+
+
 def main():
     d, tasks, hol = load_schedule()
     opts = read_options()
     import options as OPT                                   # the same gate options.py used
     G, gate_src = OPT.load_gate()
     gate_log = {r["option_id"]: r for r in json.loads((OUT / "gate-results.json").read_text())["results"]}
-    res, gates = {}, {}
+    res, gates, costs = {}, {}, {}
     for name, b in BUNDLES.items():
         res[name] = {f"{case}/{people}p": plan(b, opts, d, tasks, hol, people, i)
                      for i, case in enumerate(("low", "exp", "high")) for people in (1, 2)}
         gates[name] = gate_bundle(b, G, gate_log)
+        costs[name] = bundle_cost(b, opts)
     OUT.mkdir(exist_ok=True)
     (OUT / "controls-schedule.json").write_text(json.dumps(dict(
         schedule=str(SCHED.relative_to(HERE.parents[2])), order_day=d["order_day"], holidays=d["holidays"],
         h_per_day=H_PER_DAY, in_schedule=IN_SCHEDULE, gate=dict(source=gate_src, version=G.GATE_VERSION),
-        bundle_gate=gates, results=res), indent=1))
+        bundle_gate=gates, bundle_cost=costs, results=res), indent=1))
     lines = ["# Controls and circuits against the fast-track schedule (written by schedule.py)", "",
+             "## Each bundle in one line (expected case, 2 people)", "",
+             "| Bundle | Gate | Cost: low / exp / high | Without the safety run's parts | BYU hours | Cabinet ready for "
+             "FT-0 / all | First coupons: parts limit -> same crew |", "|---|---|---|---|---|---|---|"]
+    for name, b in BUNDLES.items():
+        r, cst, gr = res[name]["exp/2p"], costs[name], gates[name]
+        lines.append(f"| {name} | {'pass' if gr['passed'] else 'FAIL'} | "
+                     f"${cst['usd'][0]:,.0f} / ${cst['usd'][1]:,.0f} / ${cst['usd'][2]:,.0f} | "
+                     f"${cst['usd_without_safety_overlap'][1]:,.0f} | "
+                     f"{cst['byu_hours'][1]} ({cst['byu_hours'][0]}-{cst['byu_hours'][2]}) | "
+                     f"{r['cabinet_ready']} / {r['cabinet_rest_ready']} | "
+                     f"{r['first_coupons_with_controls']} -> {r['first_coupons_same_crew']} |")
+    lines += ["", "Cost: the bundle's rows in options.csv (circuits, PC, panel parts, I/O, safety relay and station, "
+                  "switches, O2 analyzers, box pressure, cord and lockouts), at each row's low, expected and high. "
+                  "The laser, the scan head and the safety run's own items are not in it. 'Without the safety run's "
+                  "parts' drops the rows whose parts the safety run's options.csv prices too (G9SE and station, D4NS, "
+                  "OX-6, the trace analyzer, a new circuit), for adding to that run's total. BYU hours: hours.py's "
+                  "total for all subsystems, plus the circuit and supply rows' own hours (estimates).", "",
+             "## Details", "",
              f"Orders out {d['order_day']}; working days skip weekends and {', '.join(d['holidays'])} "
              f"(flat/schedule_flat.py). Need-by dates are the starts of the schedule's tasks (expected case, its own "
              f"2 people). BYU hours exclude the safety chain and the supervisor bring-up, which the schedule already "

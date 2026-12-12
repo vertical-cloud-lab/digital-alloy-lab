@@ -100,6 +100,11 @@ gives is labeled an estimate.
    | Box pressure | Dwyer 616KD (4-20 mA) | $233.92 | 6 | Setra 264; Sensirion SDP810 on the Pi ($47) |
    | Cabinet | built at BYU to UL 508A practice: Saginaw 24 × 24 × 8 in. (AutomationDirect, available in about 1 business day) | $1,250 | 6 | with premade cables ($1,685, −5 h); a UL 508A panel shop ($6,500, estimate; no quote requested) |
 
+   **The picks above, with borrowed circuits, total $6,000** expected ($5,371-7,318), or $3,406 without the parts
+   the safety run also prices, and 109 h of BYU work (66-184 h, estimates). Every bundle's totals are in
+   [`controls-schedule.md`](out/controls-schedule.md); a new cabinet circuit and the Dell that ships this week bring
+   it to $10,482.
+
    **Check the RTC4 driver on the PC first.** SCANLAB's current RTC4 software package (release 2023-11-02, DLL
    460; [`reads.csv`](reads.csv) `scanlab_rtc4_sw`) lists drivers for 32- and 64-bit Windows 10, 8, 7, Vista, XP and
    2000, not Windows 11. Every new PC comes with Windows 11, whose Memory Integrity (on by default on new PCs) can block
@@ -250,6 +255,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   - The field evaluation can only start once the cabinet is done.
   - Machine-readable figures: [`out/controls-schedule.json`](out/controls-schedule.json).
 - **Laser integration hours** are in the `CTL-SW-*` rows (14.8 h for the YLR-AC series).
+- **Totals per bundle** (cost low / expected / high, the same without the safety run's overlapping parts, BYU hours)
+  are in [`controls-schedule.md`](out/controls-schedule.md) and `controls-schedule.json` (`bundle_cost`).
 - **Circuit B's current.** Use 12.9 A (right-sized supplies, PC on the laser's circuit) or 15.9 A (with the PC), from
   [`EL-PSU-RIGHT`](options.csv), or 15.2 A for the all-DIN-rail set ([`EL-PSU-RIGHT-DIN`](options.csv), PC on the
   laser's circuit). The optimizer adds EL-PSU-RIGHT's cost and now 2 h of BYU work to each design. The 15.2 A in
