@@ -66,9 +66,9 @@ class Model:
         return np.asarray(self.xyz)
 
     # ---- sheets ----
-    def rect(self, elset, plane, c, lines_a, lines_b, t, mat):
+    def rect(self, elset, plane, c, lines_a, lines_b, t, mat, keep=None):
         """An S8R mesh on the plane `plane` ('x', 'y' or 'z') at coordinate c, over the grid lines_a x lines_b of the
-        other two axes in order (x->(y, z), y->(x, z), z->(x, y))."""
+        other two axes in order (x->(y, z), y->(x, z), z->(x, y)). keep(a, b): False drops the element centred there."""
         ax = {"x": (1, 2), "y": (0, 2), "z": (0, 1)}[plane]
         pi = "xyz".index(plane)
 
@@ -83,6 +83,8 @@ class Model:
             for j in range(len(lines_b) - 1):
                 b0, b1 = lines_b[j], lines_b[j + 1]
                 bm = 0.5 * (b0 + b1)
+                if keep is not None and not keep(am, bm):
+                    continue
                 els.append((P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1), P(am, b0), P(a1, bm), P(am, b1), P(a0, bm)))
         self.shell_sec[elset] = (t, mat)
 
@@ -184,11 +186,20 @@ def write_inp(md, job, steps):
         for el in els:
             eid += 1
             L.append(f"{eid}," + ",".join(map(str, el)))
+    # point masses: summed by node, then one MASS elset for each distinct value
+    per_node = {}
+    for n, kg, grp in md.masses:
+        per_node[n] = per_node.get(n, 0.0) + kg
+    by_val = {}
+    for n, kg in per_node.items():
+        by_val.setdefault(float(f"{kg:.6e}"), []).append(n)
     mass_sets = []
-    for k, (n, kg, grp) in enumerate(md.masses):
-        eid += 1
+    for k, (kg, ns) in enumerate(sorted(by_val.items())):
         es = f"PM{k}"
-        L += [f"*ELEMENT, TYPE=MASS, ELSET={es}", f"{eid},{n}"]
+        L.append(f"*ELEMENT, TYPE=MASS, ELSET={es}")
+        for n in ns:
+            eid += 1
+            L.append(f"{eid},{n}")
         mass_sets.append((es, kg))
     L.append("*ELSET, ELSET=EMASS")
     L.append(",".join(es for es, _ in mass_sets[:1]) if mass_sets else "")
@@ -226,7 +237,7 @@ def write_inp(md, job, steps):
 
 def grav_step(direction, out_nodes="NALL", mag=9810.0):
     d = ",".join(f"{v:g}" for v in direction)
-    return (f"*STEP\n*STATIC\n*DLOAD\nEALL,GRAV,{mag},{d}\nEMASS,GRAV,{mag},{d}\n"
+    return (f"*STEP\n*STATIC\n*DLOAD, OP=NEW\nEALL,GRAV,{mag},{d}\nEMASS,GRAV,{mag},{d}\n"
             f"*NODE PRINT, NSET={out_nodes}, TOTALS=ONLY\nRF\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
 
 
@@ -235,8 +246,12 @@ def freq_step(n):
 
 
 def run_ccx(job, threads=None):
+    """One thread, always: CalculiX 2.21's multithreaded SPOOLES returned corrupt static solutions on this machine
+    (2026-12-12: a DIN local model's +z step 28x its own -z mirror, single nodes at 100x their neighbours); the same
+    decks run on one thread came out clean and mirror-exact. Run several jobs side by side for speed instead."""
     t0 = time.time()
-    env = dict(os.environ, OMP_NUM_THREADS=str(threads or os.environ.get("OMP_NUM_THREADS", "4")))
+    env = dict(os.environ, OMP_NUM_THREADS="1", CCX_NPROC_EQUATION_SOLVER="1", CCX_NPROC_STIFFNESS="1",
+               CCX_NPROC_RESULTS="1")
     r = subprocess.run(["ccx", "-i", job], cwd=RUN, env=env, capture_output=True, text=True)
     (RUN / f"{job}.log").write_text(r.stdout + r.stderr)
     if "*ERROR" in r.stdout or r.returncode != 0 or not (RUN / f"{job}.frd").exists():
@@ -443,3 +458,142 @@ def modal_time_history(freqs, gammas, a_b, dt, zeta):
         qdd[i] = (q[i] - q[i - 1]) / (beta * dt * dt) - qd[i - 1] / (beta * dt) - (0.5 / beta - 1) * qdd[i - 1]
         qd[i] = qd[i - 1] + dt * ((1 - gam) * qdd[i - 1] + gam * qdd[i])
     return q, qdd
+
+
+def srs_of(acc, dt, freqs, zeta=0.05):
+    """Maximax absolute-acceleration shock response spectrum of each column of acc [n_t, n_sig] (any units) at freqs
+    (Hz), by Newmark average acceleration. Returns [n_sig, n_f]."""
+    acc = np.asarray(acc, float)
+    w = 2 * np.pi * np.asarray(freqs, float)[None, :]
+    n_t, n_s = acc.shape
+    z = np.zeros((n_s, w.shape[1]))
+    zd = np.zeros_like(z)
+    zdd = -acc[0][:, None] + 0 * z
+    peak = np.zeros_like(z)
+    beta, gam = 0.25, 0.5
+    keff = w ** 2 + gam / (beta * dt) * 2 * zeta * w + 1.0 / (beta * dt * dt)
+    for i in range(1, n_t):
+        a = acc[i][:, None]
+        p = (-a + (z / (beta * dt * dt) + zd / (beta * dt) + (0.5 / beta - 1) * zdd)
+             + 2 * zeta * w * (gam / (beta * dt) * z + (gam / beta - 1) * zd + dt * (gam / (2 * beta) - 1) * zdd))
+        z1 = p / keff
+        zdd1 = (z1 - z) / (beta * dt * dt) - zd / (beta * dt) - (0.5 / beta - 1) * zdd
+        zd = zd + dt * ((1 - gam) * zdd + gam * zdd1)
+        z, zdd = z1, zdd1
+        np.maximum(peak, np.abs(zdd + a), out=peak)
+    return peak
+
+
+# --------------------------------------------------------------------------------------------------
+# Mass bookkeeping on the expanded mesh, and participation factors computed here.
+# CalculiX 2.21's own participation factors count a rigid body's rotation node as if its three degrees of freedom
+# were translations (checked 2026-12-12 on the stack-light model: its modal sum of the static response was 4.4x and
+# 209x the static solution in x and y, 1.00x in z). So the factors are recomputed here from the mode shapes: every
+# element's mass spread over its expanded nodes, every point mass moved with its rigid body (the body's motion fitted
+# to its tied nodes' expanded nodes), every lumped mass with its node.
+# --------------------------------------------------------------------------------------------------
+def element_masses(md):
+    """{element id: kg} for the shells and beams, in write_inp's numbering."""
+    X = md.arr()
+    out = {}
+    eid = 0
+    for es, els in md.shells.items():
+        t, mat = md.shell_sec[es]
+        rho = md.materials[mat][2]
+        for el in els:
+            eid += 1
+            p = X[np.array(el[:4]) - 1]
+            out[eid] = 0.5 * np.linalg.norm(np.cross(p[2] - p[0], p[3] - p[1])) * t * 1e-9 * rho
+    for es, els in md.beams.items():
+        rho = md.materials[md.beam_sec[es][2]][2]
+        sec = md.beam_sec[es][0]
+        area = 184.0 if sec[0] == "BOX" else float(sec[1][0]) * float(sec[1][1])
+        for el in els:
+            eid += 1
+            out[eid] = np.linalg.norm(X[el[2] - 1] - X[el[0] - 1]) * area * 1e-9 * rho
+    return out
+
+
+class MassMap:
+    """Rows of the expanded mesh with their share of the elements' mass, and, for each point mass, the rows its motion
+    is read from (a rigid body's fit, or its node's expanded rows)."""
+
+    def __init__(self, md, res):
+        from scipy.spatial import cKDTree
+        self.res = res
+        n = len(res.ids)
+        self.m_rows = np.zeros(n)
+        em = element_masses(md)
+        for eid, typ, mat, ns in res.elems:
+            if eid in em:
+                rows = res.idx[np.array(ns, dtype=np.int64)]
+                self.m_rows[rows] += em[eid] * 1e-3 / len(rows)          # kg -> t
+        tree = cKDTree(res.X)
+        X = md.arr()
+        th = {}
+        for es, els in md.shells.items():
+            t = md.shell_sec[es][0]
+            for el in els:
+                for nd in el:
+                    th[nd] = max(th.get(nd, 0.0), t)
+
+        def exp_rows(node):
+            r = th.get(int(node), 2.0) / 2 + 0.02
+            return tree.query_ball_point(X[int(node) - 1], r)
+        self.exp_rows = exp_rows
+        # rigid bodies: the rows of their tied nodes (for the fit) and their point masses
+        self.bodies = []
+        point = {}
+        for name, nodes, ref, rot in md.rigid:
+            pm = [(k, kg) for k, kg, grp in md.masses if grp == name and k in nodes]
+            tied = [nd for nd in nodes if nd not in {k for k, _ in pm}]
+            rows = sorted({r for nd in tied for r in exp_rows(nd)})
+            if not pm or not rows:
+                continue
+            self.bodies.append(dict(name=name, rows=np.array(rows, dtype=np.int64), ref=X[ref - 1],
+                                    pts=np.array([X[k - 1] for k, _ in pm]), kg=np.array([kg for _, kg in pm])))
+            for k, _ in pm:
+                point[k] = True
+        # lumped masses on panel nodes (not in a rigid body's point set)
+        self.lumped = []
+        for k, kg, grp in md.masses:
+            if k in point:
+                continue
+            rows = exp_rows(k)
+            if rows:
+                self.lumped.append((np.array(rows, dtype=np.int64), kg * 1e-3))
+        self.total_t = self.m_rows.sum() + sum(b["kg"].sum() * 1e-3 for b in self.bodies) + sum(kg for _, kg in self.lumped)
+
+    def body_motion(self, F, b):
+        """Fit u = a + theta x (x - ref) to the field F (rows x 3) over the body's rows; returns (a, theta)."""
+        P = self.res.X[b["rows"]] - b["ref"]
+        D = F[b["rows"]]
+        n = len(P)
+        A = np.zeros((3 * n, 6))
+        A[0::3, 0] = A[1::3, 1] = A[2::3, 2] = 1.0
+        # theta x r = (ty rz - tz ry, tz rx - tx rz, tx ry - ty rx)
+        A[0::3, 4], A[0::3, 5] = P[:, 2], -P[:, 1]
+        A[1::3, 3], A[1::3, 5] = -P[:, 2], P[:, 0]
+        A[2::3, 3], A[2::3, 4] = P[:, 1], -P[:, 0]
+        sol = np.linalg.lstsq(A, D.reshape(-1), rcond=None)[0]
+        return sol[:3], sol[3:]
+
+    def at(self, F, b, p):
+        a, th = self.body_motion(F, b)
+        return a + np.cross(th, np.asarray(p) - b["ref"])
+
+    def gamma(self, F):
+        """(phi^T M r for r = x, y, z; phi^T M phi) of a field F (rows x 3), masses in tonnes."""
+        g = (self.m_rows[:, None] * F).sum(0)
+        nn = float((self.m_rows * (F ** 2).sum(1)).sum())
+        for b in self.bodies:
+            a, th = self.body_motion(F, b)
+            u = a + np.cross(th, b["pts"] - b["ref"])
+            w = b["kg"] * 1e-3
+            g += (w[:, None] * u).sum(0)
+            nn += float((w * (u ** 2).sum(1)).sum())
+        for rows, kg in self.lumped:
+            u = F[rows].mean(0)
+            g += kg * u
+            nn += kg * float((u ** 2).sum())
+        return g, nn

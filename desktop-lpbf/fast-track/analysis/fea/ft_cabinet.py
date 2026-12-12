@@ -531,9 +531,9 @@ import cab_shell as CS  # noqa: E402
 STEEL = (200.0e3, 0.29, 7850.0)
 AL_POST = (68.9e3, 0.33, 0.870 / 184.0e-6)
 YIELD = dict(steel=180.0, al6105=241.0, al5052=193.0, al6061=276.0)
-MATS = ["BODY", "DOOR", "PANEL", "TAB", "POST", "TIE"]          # .frd material numbers 1..6, in this order
+MATS = ["BODY", "DOOR", "PANEL", "TAB", "POST", "TIE", "LINK"]  # .frd material numbers 1..7, in this order
 MAT_YIELD = dict(BODY=YIELD["steel"], DOOR=YIELD["steel"], PANEL=YIELD["steel"], TAB=YIELD["steel"],
-                 POST=YIELD["al6105"], TIE=YIELD["al6105"])
+                 POST=YIELD["al6105"], TIE=YIELD["al6105"], LINK=1.0e9)
 CAB = dict(x=437.0, y0=-180.0, z0=140.0, W=609.6, H=609.6, D=203.2, t=1.9, lip=19.0, lap=6.0, tp=2.7, pz=12.0,
            studs=((60.3, 60.3), (549.3, 60.3), (60.3, 549.3), (549.3, 549.3)), hinge_v=(110.0, 499.6),
            latch_v=(150.0, 459.6), foot_u=(76.2, 533.4), foot=(38.0, 22.0, 2.7), foot_hole=13.0)
@@ -546,15 +546,21 @@ def cabinet_model(layout="FT-1", h_panel=8.0, h_body=20.0, variant="drawn", inv=
     inv = inv or load()["inventory"]["layouts"][layout]
     md = CS.Model()
     for nm in MATS:
-        md.materials[nm] = AL_POST if nm in ("POST", "TIE") else STEEL
-    c = CAB
+        md.materials[nm] = AL_POST if nm in ("POST", "TIE") else ((200.0e6, 0.29, 1.0e-3) if nm == "LINK" else STEEL)
+    c = dict(CAB)
+    # the back panel as Saginaw makes it (11 ga, 0.88 in bent flanges), at the CAD's position; 'flat' keeps the CAD's
+    # flat 2.7 mm plate
+    if "flat" in variant:
+        c.update(tp=2.7, flange=0.0)
+    else:
+        c.update(tp=PANEL_T_REAL, flange=PANEL_FLANGE - PANEL_T_REAL / 2)
     x0, y0, z0 = c["x"], c["y0"], c["z0"]
     th = c["t"] / 2
     xb = x0 + th                                   # back wall mid-surface
     xf = x0 + c["D"] - th                          # the lip's plane (the body's front edge)
     yl, yr = y0 + th, y0 + c["W"] - th
     zb, zt = z0 + th, z0 + c["H"] - th
-    xp = x0 + c["pz"] + c["tp"] / 2                # back panel mid-surface
+    xp = x0 + c["pz"] + 2.7 - c["tp"] / 2          # back panel mid-surface (its front face where the CAD has it)
     xd = x0 + c["D"] + th                          # door mid-surface
     studs = [(y0 + u, z0 + v) for u, v in c["studs"]]
     feet = [(y0 + u, z) for u in c["foot_u"] for z in (z0 - c["foot_hole"], z0 + c["H"] + c["foot_hole"])]
@@ -571,7 +577,10 @@ def cabinet_model(layout="FT-1", h_panel=8.0, h_body=20.0, variant="drawn", inv=
     kz += [h + d for h in hinges for d in (-30, 30)]
     Y = CS.grid(yl, yr, ky, h_body, merge=3.0)
     Z = CS.grid(zb, zt, kz, h_body, merge=3.0)
-    Xs = CS.grid(xb, xf, [xf - 25.0], h_body, merge=3.0)
+    if "table" in variant:
+        ky += list(TABLE["bolts_y"])
+        Y = CS.grid(yl, yr, ky, h_body, merge=3.0)
+    Xs = CS.grid(xb, xf, [xf - 25.0] + ([TABLE["x_leg"]] if "table" in variant else []), h_body, merge=3.0)
     md.rect("BACK", "x", xb, Y, Z, c["t"], "BODY")
     md.rect("LEFT", "y", yl, Xs, Z, c["t"], "BODY")
     md.rect("RIGHT", "y", yr, Xs, Z, c["t"], "BODY")
@@ -608,6 +617,14 @@ def cabinet_model(layout="FT-1", h_panel=8.0, h_body=20.0, variant="drawn", inv=
     PY = CS.grid(py0, py0 + pw, kpy, h_panel, merge=h_panel / 3)
     PZ = CS.grid(pz0, pz0 + pw, kpz, h_panel, merge=h_panel / 3)
     md.rect("PANEL", "x", xp, PY, PZ, c["tp"], "PANEL")
+    if c["flange"] > 0:
+        # Saginaw's bent panel: a flange along each edge, bent back toward the wall; the corners notched (one element
+        # short of each corner, so the four flanges don't join there)
+        FX = CS.grid(xp - c["flange"], xp, [], h_panel)
+        md.rect("PFLANGE", "y", py0, FX, PZ[1:-1], c["tp"], "PANEL")
+        md.rect("PFLANGE", "y", py0 + pw, FX, PZ[1:-1], c["tp"], "PANEL")
+        md.rect("PFLANGE", "z", pz0, FX, PY[1:-1], c["tp"], "PANEL")
+        md.rect("PFLANGE", "z", pz0 + pw, FX, PY[1:-1], c["tp"], "PANEL")
     # ---- door ----
     dy = (y0 + c["lip"] - c["lap"], y0 + c["W"] - c["lip"] + c["lap"])
     dz = (z0 + c["lip"] - c["lap"], z0 + c["H"] - c["lip"] + c["lap"])
@@ -619,9 +636,16 @@ def cabinet_model(layout="FT-1", h_panel=8.0, h_body=20.0, variant="drawn", inv=
     DY = CS.grid(dy[0], dy[1], kdy, h_body, merge=3.0)
     DZ = CS.grid(dz[0], dz[1], kdz, h_body, merge=3.0)
     md.rect("DOOR", "x", xd, DY, DZ, c["t"], "DOOR")
-    # ---- stand ----
+    # ---- stand (or, in 'crate', the cabinet alone with its four feet bolted to something rigid) ----
     s_ = STAND
-    zst = CS.grid(s_["z0"], s_["ztop"], [z for _, z in feet] + list(s_["ties"]), 25.0, merge=4.0)
+    if "crate" in variant:
+        for fy, fz in feet:
+            tab = md.pick(md.shell_nodes(["FEET"]), lambda X: (X[:, 1] - fy) ** 2 + (X[:, 2] - fz) ** 2 <= 9.5 ** 2)
+            for n in tab:
+                md.fixed[int(n)] = (1, 6)
+        return _finish_model(md, c, inv, variant, feet, studs, hinges, latches, xb, xp, xd, xf, yl, ylat, dy, lip_y,
+                             None, None)
+    zst = CS.grid(s_["z0"], s_["ztop"], [z for _, z in feet] + list(s_["ties"]) + [TABLE["z_rail"]], 25.0, merge=4.0)
     post_nodes = {}
     for yp in s_["ys"]:
         st = md.beam("POST", zst, (s_["x"], yp, 0.0), (0, 0, 1), ("BOX", (30, 30, 1.63, 1.63, 1.63, 1.63)),
@@ -632,12 +656,72 @@ def cabinet_model(layout="FT-1", h_panel=8.0, h_body=20.0, variant="drawn", inv=
         yst = CS.grid(s_["ys"][0], s_["ys"][1], [], 25.0)
         md.beam("TIE", yst, (s_["x"], 0.0, zt_), (0, 1, 0), ("BOX", (30, 30, 1.63, 1.63, 1.63, 1.63)), (1, 0, 0),
                 "TIE")
+    table = None
+    if "table" in variant:
+        table = _table_frame(md, post_nodes, zst)
+    md.groups["table"] = table
+    return _finish_model(md, c, inv, variant, feet, studs, hinges, latches, xb, xp, xd, xf, yl, ylat, dy, lip_y,
+                         post_nodes, zst)
+
+
+# The fix for the stand (#408): a braced table under the cabinet. Two front legs at the bench's end, a cross-bar on them
+# under the cabinet's front edge (the cabinet bolted down to it through its bottom, 2 x M6), two side rails from the
+# uprights to the legs, and a diagonal in each side frame; every foot plate bolted to the bench. All 30-3030. The right
+# side frame stands outboard of the uprights (y 383.4) to clear the glands' cables (y 275-360).
+# the stand's fix (#408), as ft_electrical.TABLE draws it: front legs outside the monitoring stack (left) and the
+# cables' drop (right), a cross-bar on them under the cabinet's front edge that the cabinet bolts to, a side rail from
+# each upright (the right one from a stub beside it, out to the right leg's line), no diagonals (the bench under the
+# cabinet is full of cables). Legs and bar both at x 617.5 here (the drawing: legs 600-630, bar 605-635).
+TABLE = dict(x_leg=617.5, y=(-243.0, 415.0), z_bar=125.0, z_rail=95.0, bolts_y=(-60.0, 330.0), rail_y=(-103.8, 415.0))
+BOX30 = ("BOX", (30, 30, 1.63, 1.63, 1.63, 1.63))
+
+
+def _table_frame(md, post_nodes, zst):
+    s_, T = STAND, TABLE
+    N1 = (1.0, 1.0, 1.0)      # one elset, one section card: a 1-direction skew to every member (the box is square)
+    z0 = s_["z0"]
+    xl, (yl_, yr_) = T["x_leg"], T["y"]
+    out = {}
+    zs = CS.grid(z0, T["z_bar"], [T["z_rail"]], 25.0, merge=4.0)
+    for yy in (yl_, yr_):
+        st = md.beam("TABLE", zs, (xl, yy, 0.0), (0, 0, 1), BOX30, N1, "POST")
+        md.fixed[st[zs[0]]] = (1, 6)
+        out[f"leg {yy:.0f}"] = st
+    ys = CS.grid(yl_, yr_, list(T["bolts_y"]) + list(T["rail_y"]), 25.0, merge=4.0)
+    out["bar"] = md.beam("TABLE", ys, (xl, 0.0, T["z_bar"]), (0, 1, 0), BOX30, N1, "POST")
+    xs = CS.grid(s_["x"], xl, [], 25.0)
+    # left: the rail from the left upright to under the cross-bar, a 30 mm post up into the bar's slot
+    ry_l, ry_r = T["rail_y"]
+    md.beam("TABLE", xs, (0.0, ry_l, T["z_rail"]), (1, 0, 0), BOX30, N1, "POST")
+    md.beam("TABLE", [T["z_rail"], T["z_bar"]], (xl, ry_l, 0.0), (0, 0, 1), BOX30, N1, "POST")
+    # right: a stub from the right upright out to the right leg's line, then the rail to the leg
+    yr0 = s_["ys"][1]
+    md.beam("TABLE", CS.grid(yr0, ry_r, [], 25.0), (s_["x"], 0.0, T["z_rail"]), (0, 1, 0), BOX30, N1, "POST")
+    md.beam("TABLE", xs, (0.0, ry_r, T["z_rail"]), (1, 0, 0), BOX30, N1, "POST")
+    return out
+
+
+def _finish_model(md, c, inv, variant, feet, studs, hinges, latches, xb, xp, xd, xf, yl, ylat, dy, lip_y, post_nodes,
+                  zst):
+    s_ = STAND
     # ---- joints ----
     body = md.shell_nodes(["BACK", "FEET"])
-    for fy, fz in feet:
-        tab = md.pick(md.shell_nodes(["FEET"]), lambda X: (X[:, 1] - fy) ** 2 + (X[:, 2] - fz) ** 2 <= 9.5 ** 2)
-        pn = post_nodes[min(s_["ys"], key=lambda v: abs(v - fy))][min(zst, key=lambda v: abs(v - fz))]
-        md.rigid_body(f"foot bolt y {fy:.0f} z {fz:.0f}", list(tab) + [pn], (s_["x"], fy, fz))
+    if post_nodes is not None:
+        # each foot bolt: the tab's patch under the bolt head pinned to a point on the upright's front face (x 437),
+        # which a stiff 15 mm stub ties to the upright's axis (so the face point moves with the upright's section)
+        for fy, fz in feet:
+            tab = md.pick(md.shell_nodes(["FEET"]), lambda X: (X[:, 1] - fy) ** 2 + (X[:, 2] - fz) ** 2 <= 9.5 ** 2)
+            yp = min(s_["ys"], key=lambda v: abs(v - fy))
+            zp = min(zst, key=lambda v: abs(v - fz))
+            st = md.beam("LINK", [0.0, 15.0], (s_["x"], yp, zp), (1, 0, 0), ("RECT", (20, 20)), (0, 0, 1), "LINK")
+            md.rigid_body(f"foot bolt y {fy:.0f} z {fz:.0f}", list(tab) + [st[15.0]], (s_["x"] + 15.0, fy, fz))
+    tb = md.groups.get("table")
+    if tb:
+        bot = md.shell_nodes(["BOTTOM"])
+        for by in TABLE["bolts_y"]:
+            near = md.pick(bot, lambda X: (X[:, 0] - TABLE["x_leg"]) ** 2 + (X[:, 1] - by) ** 2 <= 12.0 ** 2)
+            bn = tb["bar"][min(tb["bar"], key=lambda v: abs(v - by))]
+            md.rigid_body(f"cabinet bolt to the cross-bar y {by:.0f}", list(near) + [bn], (TABLE["x_leg"], by, 140.0))
     pn_all = md.shell_nodes(["PANEL"])
     for sy, sz in studs:
         a = md.pick(body, lambda X: (np.abs(X[:, 0] - xb) < 0.01) & ((X[:, 1] - sy) ** 2 + (X[:, 2] - sz) ** 2 <= 8.5 ** 2))
@@ -695,7 +779,32 @@ def cabinet_model(layout="FT-1", h_panel=8.0, h_body=20.0, variant="drawn", inv=
     for nodes, _ in ducts:
         md.lump("wiring (est.)", nodes, wiring * len(nodes) / tot)
     md.groups = dict(parts=parts, feet=feet, studs=studs, x=dict(back=xb, panel=xp, door=xd, front=xf))
+    # the steel's mass to Saginaw's figures: body and door 22.7 kg (its hardware, studs and gasket spread over the
+    # shell), the panel 7.7 kg
+    _scale_density(md, ["BACK", "LEFT", "RIGHT", "BOTTOM", "TOP", "LIP", "FEET", "DOOR"], ["BODY", "DOOR", "TAB"],
+                   CABINET_MASS["body"][0])
+    _scale_density(md, [e for e in ("PANEL", "PFLANGE") if e in md.shells], ["PANEL"], CABINET_MASS["panel"][0])
     return md
+
+
+def _shell_mass(md, elsets):
+    X = md.arr()
+    m = 0.0
+    for es in elsets:
+        t, mat = md.shell_sec[es]
+        rho = md.materials[mat][2]
+        for el in md.shells[es]:
+            p = X[np.array(el[:4]) - 1]
+            m += 0.5 * np.linalg.norm(np.cross(p[2] - p[0], p[3] - p[1])) * t * 1e-9 * rho
+    return m
+
+
+def _scale_density(md, elsets, mats, target):
+    k = target / _shell_mass(md, elsets)
+    for m in mats:
+        E, nu, rho = md.materials[m]
+        md.materials[m] = (E, nu, rho * k)
+    md.groups.setdefault("density_scale", {}).update({m: round(k, 3) for m in mats})
 
 
 IN_MM = 25.4
@@ -721,6 +830,832 @@ def run_cabinet(layout="FT-1", h_panel=8.0, h_body=20.0, variant="drawn", tag=No
     data = load()
     data.setdefault("fea", {}).setdefault("cabinet", {})[tag] = out
     save(data)
+    return out
+
+
+F_ISRS = [round(float(f), 1) for f in np.geomspace(10, 1000, 31)]
+
+
+def _shock_grid(freqs, T, iso=None):
+    """Time grid for a pulse of T s: fine enough for the highest kept mode, long enough for the slowest to peak
+    (and, with a cushion, for the cushion's own swing)."""
+    f1, fN = max(min(freqs), 1.0), max(freqs)
+    dt = min(T / 60.0, 1.0 / (20.0 * fN))
+    t_end = T + max(2.0 / f1, 10 * T, 2.5 / iso[0] if iso else 0.0)
+    return np.arange(int(t_end / dt) + 1) * dt, dt
+
+
+# the crate's cushion, when the cabinet ships in one: the cabinet on foam or isolators of this natural frequency
+# (Hz) and damping, which the 2M4 pulse reaches only through
+CUSHION = dict(f_hz=5.0, zeta=0.10)
+
+
+def cushioned(ab, dt, f_hz, zeta):
+    """The base pulse through a cushion: the absolute acceleration of a rigid mass on a spring of f_hz and damping
+    zeta whose base takes ab. It is what the cabinet's mounting points see inside a cushioned crate (the cabinet's own
+    modes, 18 Hz and up, sit well above a 5 Hz cushion, so the two barely couple)."""
+    _, qdd = CS.modal_time_history([f_hz], np.array([1.0]), ab, dt, zeta)
+    return ab + qdd[:, 0]
+
+
+def post_cabinet(md, job, layout, variant, h_panel, h_body, render=True, keep=4000, iso=None, res=None):
+    """1 g, the design shock along +-x, +-y, +-z by modal superposition (5 % damping, with the missing mass as a static
+    residual), and the modes; peak von Mises a material and a part, the parts' accelerations and the deflections.
+    iso=(f_hz, zeta): the pulse reaches the cabinet through a crate's cushion (see cushioned())."""
+    res = res or CS.Result(job)
+    U = [F for _, F in res.fields("DISP")]
+    S = [F for _, F in res.fields("STRESS")]
+    freqs, gam, meff = CS.read_freqs(job)
+    nm = len(freqs)
+    assert len(U) == 3 + nm and len(S) == 3 + nm, (len(U), len(S), nm)
+    gmm = G0 * 1000.0                                                   # mm/s2
+    B = dict(x=U[1], y=U[2], z=-U[0])                                    # static response to +1 g of body force
+    SB = dict(x=S[1], y=S[2], z=-S[0])
+    Phi = np.stack(U[3:], axis=-1)                                       # [N, 3, nm], mass-normalized
+    Sig = np.stack(S[3:], axis=-1)                                       # [N, 6, nm]
+    w = 2 * np.pi * np.asarray(freqs)
+    # participation factors from the mode shapes and the masses (CalculiX's own count the rigid bodies' rotation
+    # nodes as translations; see cab_shell.MassMap)
+    mm = CS.MassMap(md, res)
+    GN = [mm.gamma(Phi[:, :, i]) for i in range(nm)]
+    Graw = np.array([g for g, _ in GN])                                   # [nm, 3]
+    Nn = np.array([n_ for _, n_ in GN])
+    Gm = Graw / Nn[:, None]                                               # the modal load factor for mode shapes as given
+    meff_own = Graw ** 2 / Nn[:, None] * 1000.0                          # kg
+    mat = res.mat_of_node
+    vm_g = CS.von_mises(S[0])
+    out = dict(layout=layout, variant=variant, h_panel=h_panel, h_body=h_body, freqs=[round(f, 2) for f in freqs],
+               eff_mass_kg={d: round(float(meff_own[:, k].sum()), 2) for k, d in enumerate("xyz")},
+               mass_kg=round(model_mass(md), 2), mass_map_kg=round(mm.total_t * 1000, 2),
+               norm_check=[round(float(v), 3) for v in Nn[:6]])
+    # static check: the modes' share of the static 1 g response at the largest-displacement node, a direction
+    chk = {}
+    for j, d in enumerate("xyz"):
+        us = B[d]
+        k = int(np.argmax(np.linalg.norm(us, axis=1)))
+        um = np.einsum("ck,k->c", Phi[k], Gm[:, j] / w ** 2) * gmm
+        chk[d] = round(float(np.dot(um, us[k]) / np.dot(us[k], us[k])), 3)
+    out["modal_share_of_static"] = chk
+    # ---- the parts: each rigid body's motion at its center of mass, a mode and a static case ----
+    pinfo = {}
+    for b in mm.bodies:
+        nm_ = b["name"]
+        if nm_ not in md.groups["parts"]:
+            continue
+        com = (b["pts"] * b["kg"][:, None]).sum(0) / b["kg"].sum()
+        ph = np.array([mm.at(Phi[:, :, i], b, com) for i in range(nm)])     # [nm, 3]
+        bs = {d: mm.at(B[d], b, com) for d in "xyz"}
+        pinfo[nm_] = dict(phi=ph, B=bs, g1=mm.at(U[0], b, com))
+    modes = []
+    for i in range(min(nm, 12)):
+        ph = np.linalg.norm(Phi[:, :, i], axis=1)
+        k = int(np.argmax(ph))
+        m_ = [MATS[mat[k] - 1] if 0 < mat[k] <= len(MATS) else "?"]
+        em = {d: round(float(meff_own[i, j]), 2) for j, d in enumerate("xyz")}
+        top = sorted(pinfo, key=lambda n_: -np.linalg.norm(pinfo[n_]["phi"][i]))[:2]
+        modes.append(dict(n=i + 1, f_hz=round(freqs[i], 2), max_at=m_[0], max_xyz=[round(float(v), 1) for v in res.X[k]],
+                          eff_mass_kg=em, parts=top))
+    out["modes"] = modes
+    # ---- 1 g ----
+    g1 = {}
+    for mi, mn in enumerate(MATS, start=1):
+        sel = np.where(mat == mi)[0]
+        if len(sel) == 0:
+            continue
+        k = sel[int(np.argmax(vm_g[sel]))]
+        g1[mn] = dict(vm_MPa=round(float(vm_g[k]), 2), at=[round(float(v), 1) for v in res.X[k]],
+                      sf=round(MAT_YIELD[mn] / max(float(vm_g[k]), 1e-9), 1))
+    umag = np.linalg.norm(U[0], axis=1)
+    k = int(np.argmax(umag))
+    out["gravity"] = dict(stress=g1, max_disp_mm=round(float(umag[k]), 3), at=[round(float(v), 1) for v in res.X[k]],
+                          parts_disp_mm={n: round(float(np.linalg.norm(v["g1"])), 3) for n, v in pinfo.items()})
+    # ---- shock ----
+    # hot rows: an absolute-sum bound of each row's shock stress, over all cases; then the exact history on those
+    qmax_all = np.zeros(nm)
+    cases = []
+    ab_peak = {}
+    for a_g, T_ms in SHOCK["pulses"]:
+        T = T_ms / 1000.0
+        t, dt = _shock_grid(freqs, T, iso)
+        ab = CS.half_sine(t, a_g * gmm, T)
+        if iso:
+            ab = cushioned(ab, dt, *iso)
+        ab_peak[f"{a_g:g} g {T_ms:g} ms"] = round(float(np.abs(ab).max() / gmm), 2)
+        for j, d in enumerate("xyz"):
+            q, qdd = CS.modal_time_history(freqs, Gm[:, j], ab, dt, SHOCK["zeta"])
+            qmax_all = np.maximum(qmax_all, np.abs(q).max(0))
+            cases.append((a_g, T_ms, d, j, t, ab, q, qdd))
+    SR = {d: -SB[d] / gmm + np.einsum("nck,k->nc", Sig, Gm[:, j] / w ** 2) for j, d in enumerate("xyz")}
+    R = {d: -B[d] / gmm + np.einsum("nck,k->nc", Phi, Gm[:, j] / w ** 2) for j, d in enumerate("xyz")}
+    amax = max(a for a, _ in SHOCK["pulses"]) * gmm
+    bound = np.abs(Sig) @ qmax_all + max(np.abs(SR[d]).max(1).max() for d in "xyz") * 0  # [N, 6]
+    bound += np.max([np.abs(SR[d]) for d in "xyz"], axis=0) * amax
+    rank = CS.von_mises(np.abs(S[0]) + bound)
+    hot = set(np.argsort(-rank)[:keep].tolist())
+    for mi in range(1, len(MATS) + 1):
+        sel = np.where(mat == mi)[0]
+        if len(sel):
+            hot.update(sel[np.argsort(-rank[sel])[:400]].tolist())
+    hot = np.array(sorted(hot))
+    shock = []
+    isrs = {}
+    worst = dict(vm=-1)
+    for a_g, T_ms, d, j, t, ab, q, qdd in cases:
+        # stress history on the hot rows: [n_hot, 6, n_t]
+        sh = np.einsum("nck,tk->nct", Sig[hot], q) + SR[d][hot][:, :, None] * ab[None, None, :]
+        row = dict(pulse=f"{a_g:g} g {T_ms:g} ms", axis=d, stress={}, parts={})
+        for sgn in (1, -1):
+            tot = S[0][hot][:, :, None] + sgn * sh
+            sxx, syy, szz, sxy, syz, szx = (tot[:, c, :] for c in range(6))
+            vm = np.sqrt(0.5 * ((sxx - syy) ** 2 + (syy - szz) ** 2 + (szz - sxx) ** 2) + 3 * (sxy ** 2 + syz ** 2 + szx ** 2))
+            pk = vm.max(1)
+            for mi, mn in enumerate(MATS, start=1):
+                sel = np.where(mat[hot] == mi)[0]
+                if len(sel) == 0:
+                    continue
+                kk = sel[int(np.argmax(pk[sel]))]
+                v = float(pk[kk])
+                cur = row["stress"].get(mn)
+                if cur is None or v > cur["vm_MPa"]:
+                    row["stress"][mn] = dict(vm_MPa=round(v, 1), sign="+" if sgn > 0 else "-", at=[round(float(x), 1) for x in res.X[hot[kk]]],
+                                             t_ms=round(1000 * float(t[int(np.argmax(vm[kk]))]), 2),
+                                             sf=round(MAT_YIELD[mn] / max(v, 1e-9), 2))
+                if v > worst["vm"]:
+                    worst = dict(vm=v, mat=mn, case=(a_g, T_ms, d, sgn), it=int(np.argmax(vm[kk])), row=int(hot[kk]))
+        # parts: absolute acceleration (g) and displacement relative to the base (mm) at each part's reference node,
+        # and the shock spectrum there (what a part's own mount, of frequency f, would see: the in-cabinet spectrum)
+        sig, names = [], []
+        for n, v in pinfo.items():
+            Rp = -v["B"][d] / gmm + (v["phi"] * (Gm[:, j] / w ** 2)[:, None]).sum(0)
+            acc = ab[:, None] * np.eye(3)[j][None, :] + qdd @ v["phi"]           # [n_t, 3] mm/s2
+            disp = q @ v["phi"] + ab[:, None] * Rp[None, :]
+            row["parts"][n] = dict(acc_g=round(float(np.linalg.norm(acc, axis=1).max() / gmm), 1),
+                                   acc_xyz_g=[round(float(v), 1) for v in np.abs(acc).max(0) / gmm],
+                                   disp_mm=round(float(np.linalg.norm(disp, axis=1).max()), 3))
+            sig.append(acc / gmm)
+            names.append(n)
+        dt_ = t[1] - t[0]
+        fi = [f for f in F_ISRS if f <= 0.1 / dt_]
+        sp = CS.srs_of(np.concatenate(sig, axis=1), dt_, fi, SHOCK["zeta"]).reshape(len(names), 3, len(fi))
+        for k, n in enumerate(names):
+            cur = isrs.setdefault(n, np.zeros((3, len(F_ISRS))))
+            cur[:, :len(fi)] = np.maximum(cur[:, :len(fi)], sp[k])
+        # the largest deflection anywhere (hot rows and the parts)
+        dsp = np.einsum("nck,tk->nct", Phi[hot], q) + R[d][hot][:, :, None] * ab[None, None, :]
+        dm = np.linalg.norm(dsp, axis=1).max(1)
+        kk = int(np.argmax(dm))
+        row["max_disp_mm"] = round(float(dm[kk]), 2)
+        row["max_disp_at"] = [round(float(x), 1) for x in res.X[hot[kk]]]
+        shock.append(row)
+    out["shock"] = shock
+    out["base_peak_g"] = ab_peak
+    if iso:
+        out["cushion"] = dict(f_hz=iso[0], zeta=iso[1])
+    # quasi-static: von Mises a material under a steady 1 g along each axis (the static steps), and the steady g at
+    # which each material reaches yield/1.5 (a cushioned crate's slow pulse loads the cabinet nearly this way)
+    qs = {}
+    for d in "xyz":
+        vm_d = CS.von_mises(SB[d])
+        for mi, mn in enumerate(MATS, start=1):
+            sel = np.where(mat == mi)[0]
+            if len(sel) == 0:
+                continue
+            k = sel[int(np.argmax(vm_d[sel]))]
+            qs.setdefault(mn, {})[d] = dict(vm_MPa_per_g=round(float(vm_d[k]), 2),
+                                            g_at_sf15=round(MAT_YIELD[mn] / 1.5 / max(float(vm_d[k]), 1e-9), 1))
+    out["static_1g"] = qs
+    out["isrs"] = dict(f_hz=list(F_ISRS), g={n: [[round(float(v), 2) for v in comp] for comp in a] for n, a in isrs.items()})
+    out["worst"] = dict(vm_MPa=round(worst["vm"], 1), mat=worst["mat"], pulse=f"{worst['case'][0]:g} g {worst['case'][1]:g} ms",
+                        axis=("+" if worst["case"][3] > 0 else "-") + worst["case"][2],
+                        at=[round(float(x), 1) for x in res.X[worst["row"]]])
+    # ---- plots: 1 g, the worst shock instant, the first modes ----
+    if render:
+        out["plots"] = _plots_cabinet(md, res, job, U, S, Phi, Sig, SR, R, cases, worst, freqs, layout, variant, iso)
+    return out
+
+
+def _plots_cabinet(md, res, job, U, S, Phi, Sig, SR, R, cases, worst, freqs, layout, variant, iso=None):
+    plots = {}
+    PL = OUT / "cabinet"
+    PL.mkdir(parents=True, exist_ok=True)
+    tag = job.replace("cab_", "") + (f"_c{iso[0]:g}" if iso else "")
+    if iso:
+        variant = f"{variant}, on a {iso[0]:g} Hz cushion"
+    view = (1.0, -0.8, 0.55)
+    vm_g = CS.von_mises(S[0])
+    p = PL / f"{tag}_1g.png"
+    CS.render(res, U[0], vm_g, p, f"{layout} cabinet, {variant}: 1 g, von Mises", view, clim=(0, max(5.0, float(np.percentile(vm_g, 99.9)))))
+    plots["1g"] = p.name
+    a_g, T_ms, d, sgn = worst["case"]
+    c = next(c for c in cases if c[0] == a_g and c[1] == T_ms and c[2] == d)
+    _, _, _, j, t, ab, q, qdd = c
+    it = worst["it"]
+    sh = Sig @ q[it] + SR[d] * ab[it]
+    tot = S[0] + sgn * sh
+    disp = U[0] + sgn * (Phi @ q[it] + R[d] * ab[it])
+    vm = CS.von_mises(tot)
+    p = PL / f"{tag}_shock.png"
+    CS.render(res, disp, vm, p, f"{layout} cabinet, {variant}: worst shock instant ({a_g:g} g {T_ms:g} ms, "
+              f"{'+' if sgn > 0 else '-'}{d}, t = {1000 * t[it]:.1f} ms) + 1 g, von Mises", view,
+              clim=(0, float(np.percentile(vm, 99.95))))
+    plots["shock"] = p.name
+    p = PL / f"{tag}_shock_back.png"
+    CS.render(res, disp, vm, p, f"{layout} cabinet, {variant}: the same instant from behind (the back wall, the feet "
+              f"and the panel's studs), von Mises", (-1.0, -0.8, 0.55), clim=(0, float(np.percentile(vm, 99.95))))
+    plots["shock_back"] = p.name
+    p = PL / f"{tag}_shock_disp.png"
+    CS.render(res, disp, np.linalg.norm(disp, axis=1), p, f"{layout} cabinet, {variant}: worst shock instant, "
+              f"displacement relative to the base (mm)", view, label="|u| (mm)")
+    plots["shock_disp"] = p.name
+    for i in range(2):
+        p = PL / f"{tag}_mode{i + 1}.png"
+        ph = Phi[:, :, i]
+        CS.render(res, ph, np.linalg.norm(ph, axis=1), p, f"{layout} cabinet, {variant}: mode {i + 1}, {freqs[i]:.1f} Hz",
+                  view, label="mode shape |u| (normalized)")
+        plots[f"mode{i + 1}"] = p.name
+    return plots
+
+
+# --------------------------------------------------------------------------------------------------
+# FEA 2: a heavy DIN part on its rail (the rail as S8R shells, the part rigid, its clip bonded to the flanges)
+# --------------------------------------------------------------------------------------------------
+RAIL = dict(t=1.0, h=7.5, w=35.0, base=27.0, E=200.0e3, nu=0.29, rho=7850.0, yield_=180.0,
+            note="TS35 x 7.5 to EN 60715, 1.0 mm plated steel (DN-R35S1). Yield taken as 180 MPa (est.: cold-rolled "
+                 "low-carbon strip; no figure published)")
+DIN_CLIP_W = 40.0        # mm, est.: the width over which a clip grips the flanges (capped at the part's width - 6)
+DIN_SCREW = dict(r_head=4.5, d=4.0, note="M4 pan-head screws with DIN 125 washers (9 mm across) through the rail's "
+                 "slots into the panel; the washer clamps the base's two strips beside the slot (est.; the CAD doesn't "
+                 "draw the rail's screws)")
+RAIL_SLOT = dict(len=18.0, w=6.3, pitch=25.0, src="DN-R35S1 drawing: slots 6.3 x 18 every 25 mm (din.din_rail)")
+
+
+def _plot_local(res, U, S, a_eq, case, path, title, ylim, view=(1.0, -0.9, 0.6), scale=None):
+    """The 1 g + shock state of a local model in one direction (case '+z', '-x', ...), von Mises on a fixed scale
+    (0 to the yield) so a fix's plot reads against the original's."""
+    sgn = 1.0 if case[0] == "+" else -1.0
+    j = "xyz".index(case[1])
+    tot = S[0] + sgn * a_eq[case[1]] * S[1 + j]
+    disp = U[0] + sgn * a_eq[case[1]] * U[1 + j]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return CS.render(res, disp, CS.von_mises(tot), path, title, view, clim=(0.0, ylim), scale=scale)
+
+
+def _envs(layout, glob=None, envs=None):
+    """The shock envelopes a local model is judged in: the 2M4 pulse at the cabinet's feet ('hard') and through the
+    crate's cushion ('cushioned'), from that layout's crate runs."""
+    if envs:
+        return envs
+    if glob:
+        return {"hard": tuple(glob)}
+    lay = layout.lower().replace("-", "")
+    return {"hard": (f"{lay}_crate_h8_20",), "cushioned": (f"{lay}_crate_h8_20_c{CUSHION['f_hz']:g}",)}
+
+
+def din_local(name, layout="FT-1", pitch=100.0, h=1.0, glob=None, offset=0.0, tag=None, envs=None, rail=None,
+              plot=False, scale=None):
+    """One DIN part on a length of rail screwed to a rigid panel every `pitch` mm, the part centred between two screws
+    (offset: its centre's distance from that midpoint). Local frame: x out of the panel, y along the rail, z up; the
+    rail's base on the panel at x = 0."""
+    data = load()
+    envs = _envs(layout, glob, envs)
+    RL = dict(RAIL, **(rail or {}))
+    L = data["inventory"]["layouts"][layout]
+    r = next(r for r in L["devices"] if r["name"] == name)
+    zr = min(RAILS_Z.values(), key=lambda v: abs(v - r["com"][2]))
+    x0_, x1_, y0_, y1_, z0_, z1_ = r["bbox"]
+    m = r["mass_kg"]
+    com = (RAIL_TOP_X - PANEL_X + r["arm_mm"] + 0.0, 0.0 + offset, r["com"][2] - zr)
+    com = (r["com"][0] - PANEL_X + (RL["h"] - RAIL["h"]), offset, r["com"][2] - zr)   # a deeper rail moves it out
+    size = (x1_ - x0_, y1_ - y0_, z1_ - z0_)
+    wclip = min(DIN_CLIP_W, size[1] - 6.0)
+    t = RL["t"]
+    xb, xf = t / 2, RL["h"] - t / 2                      # base and flange mid-surfaces
+    zw = RL["base"] / 2 - t / 2                          # walls' mid-surfaces
+    zt = RL["w"] / 2
+    md = CS.Model()
+    md.materials["RAIL"] = (RL["E"], RL["nu"], RL["rho"])
+    Lr = pitch + 50.0
+    sy = [-pitch / 2, pitch / 2]
+    rh, sw, sl = DIN_SCREW["r_head"], RAIL_SLOT["w"] / 2, RAIL_SLOT["len"] / 2
+    # the rail's slots, one every 25 mm, the screws in two of them (the slots' rounded ends drawn square)
+    slots = [-pitch / 2 + RAIL_SLOT["pitch"] * k for k in range(-12, 13)]
+    slots = [v for v in slots if abs(v) + sl <= Lr / 2 - 2.0]
+    keys = sy + [v + d for v in sy for d in (-rh, rh)] + [v + d for v in slots for d in (-sl, sl)]
+    keys += [offset - wclip / 2, offset + wclip / 2]
+    Y = CS.grid(-Lr / 2, Lr / 2, keys, 1.5 * h, merge=0.4)
+    Zb = CS.grid(-zw, zw, [-rh, -sw, 0.0, sw, rh], 1.5 * h, merge=0.4)
+
+    def solid(a, b):                                     # a: y, b: z of an element's centre on the base
+        return not (abs(b) < sw and any(abs(a - v) < sl for v in slots))
+    Xw = CS.grid(xb, xf, [], h)
+    Zf1 = CS.grid(zw, zt, [zt - 2.0], 0.75 * h, merge=0.2)
+    Zf2 = CS.grid(-zt, -zw, [-zt + 2.0], 0.75 * h, merge=0.2)
+    md.rect("BASE", "x", xb, Y, Zb, t, "RAIL", keep=solid)
+    md.rect("WALL", "z", zw, Xw, Y, t, "RAIL")
+    md.rect("WALL", "z", -zw, Xw, Y, t, "RAIL")
+    md.rect("FLANGE", "x", xf, Y, Zf1, t, "RAIL")
+    md.rect("FLANGE", "x", xf, Y, Zf2, t, "RAIL")
+    base = md.shell_nodes(["BASE"])
+    screws = []
+    for yv in sy:
+        # the washer's footprint on the base's two strips beside the slot
+        ns = md.pick(base, lambda X: ((X[:, 1] - yv) ** 2 + X[:, 2] ** 2 <= rh ** 2 + 1e-6) & (np.abs(X[:, 2]) >= sw - 1e-6))
+        for n in ns:
+            md.fixed[int(n)] = (1, 6)
+        screws.append(ns)
+    fl = md.shell_nodes(["FLANGE"])
+    clip = md.pick(fl, lambda X: (np.abs(X[:, 1] - offset) <= wclip / 2 + 1e-6) & (np.abs(X[:, 2]) >= zw + 0.49))
+    ref = md.rigid_body(name, clip, com, CS.box_points(com, size, m))
+    tag = tag or (f"din_{_slug(name)}_p{pitch:g}_h{h:g}" + (f"_o{offset:g}" if offset else "")
+                  + (f"_r{RL['h']:g}x{RL['t']:g}" if rail else ""))
+    job = f"din_{tag}" if not tag.startswith("din_") else tag
+    steps = [CS.grav_step((0, 0, -1)), CS.grav_step((1, 0, 0)), CS.grav_step((0, 1, 0)), CS.grav_step((0, 0, 1)),
+             CS.freq_step(8)]
+    # each screw's reaction
+    nsets = ""
+    for k, ns in enumerate(screws):
+        nsets += f"*NSET, NSET=SCREW{k}\n" + CS._lines(ns)
+    steps = [st.replace("*NODE PRINT, NSET=NALL, TOTALS=ONLY\nRF", f"*NODE PRINT, NSET=SCREW0, TOTALS=ONLY\nRF\n"
+                        f"*NODE PRINT, NSET=SCREW1, TOTALS=ONLY\nRF") for st in steps]
+    inp = CS.write_inp(md, job, [])
+    txt = inp.read_text().rstrip("\n") + "\n" + nsets + "\n".join(st.strip() for st in steps) + "\n"
+    inp.write_text(txt)
+    dt = CS.run_ccx(job)
+    res = CS.Result(job)
+    U = [F for _, F in res.fields("DISP")]
+    S = [F for _, F in res.fields("STRESS")]
+    freqs, gam, meff = CS.read_freqs(job)
+    tots = CS.read_totals(job)                     # [(Fx, Fy, Fz)] screw 0, screw 1 for each static step
+    # equivalent static accelerations from the in-cabinet spectrum at this part (the whole-cabinet model's, its max over
+    # the six shocks), at the frequency of the mode that moves the part most in each direction
+    _chk = {}
+    me = _own_meff(md, res, U[4:], U[1:4], freqs, _chk)
+    kdir = {d: max(range(len(freqs)), key=lambda i: me[i][j]) for j, d in enumerate("xyz")}
+    f_dir = {d: round(freqs[k], 1) for d, k in kdir.items()}
+    # tied rows: the clip's and the screws' nodes are rigid; their own stress is not the rail's
+    tied = np.zeros(len(res.ids), bool)
+    X = md.arr()
+    for ns in list(screws) + [clip]:
+        P = X[np.asarray(ns) - 1]
+        for pnt in P:
+            tied |= np.linalg.norm(res.X - pnt, axis=1) < 0.3 * h + t
+    out = dict(name=name, layout=layout, mass_kg=m, com_local=[round(v, 1) for v in com], clip_w=wclip, pitch=pitch,
+               offset=offset, h=h, rail=dict(h=RL["h"], t=RL["t"]), freqs=[round(f, 1) for f in freqs], f_dir=f_dir,
+               ccx_s=round(dt), nodes=len(md.xyz))
+    vm_g = CS.von_mises(S[0])
+    reg = _din_regions(res.X, xb, xf, zw)
+    rr = res.idx[ref]
+    arm = com[0] - RL["h"]
+
+    def ev(glob_):
+        isr, fI = _isrs_env(data, glob_, name)
+        a_eq = {}
+        for j, d in enumerate("xyz"):
+            valid = isr[j] > 0
+            a_eq[d] = float(np.interp(freqs[kdir[d]], fI[valid], isr[j][valid]))
+        cases = {}
+        for j, d in enumerate("xyz"):
+            Su = S[1 + j]
+            for sgn in (1, -1):
+                vm = CS.von_mises(S[0] + sgn * a_eq[d] * Su)
+                for rn, sel in reg.items():
+                    sel2 = sel & ~tied
+                    if not sel2.any():
+                        continue
+                    k = int(np.argmax(np.where(sel2, vm, -1)))
+                    cur = cases.get(rn)
+                    if cur is None or vm[k] > cur["vm_MPa"]:
+                        cases[rn] = dict(vm_MPa=round(float(vm[k]), 1), case=("+" if sgn > 0 else "-") + d,
+                                         at=[round(float(v), 2) for v in res.X[k]],
+                                         sf=round(RL["yield_"] / max(float(vm[k]), 1e-9), 2))
+        # screws: tension (x) and shear at 1 g and in the worst shock direction
+        sc = []
+        for k in range(2):
+            f1 = np.array(tots[k])                                        # gravity step, screw k
+            worst = 0.0
+            for j, d in enumerate("xyz"):
+                fu = np.array(tots[2 * (1 + j) + k])
+                for s_ in (1, -1):
+                    f = f1 + s_ * a_eq[d] * fu
+                    worst = max(worst, abs(f[0]), float(np.hypot(f[1], f[2])))
+            sc.append(dict(gravity_N=[round(float(v), 1) for v in f1], worst_N=round(worst, 1)))
+        # hook force by statics (the moment over the 30 mm between the clip's hooks) at the worst direction
+        hook_z = m * G0 * (1 + a_eq["z"]) * arm / DIN_HOOK_H
+        hook_x = m * G0 * arm / DIN_HOOK_H + m * G0 * a_eq["x"] / 2
+        e = dict(glob=list(glob_), a_eq_g={d: round(v, 1) for d, v in a_eq.items()}, stress=cases,
+                 ref_disp_shock_mm=round(max(float(np.linalg.norm(U[0][rr] + s_ * a_eq[d] * U[1 + j][rr]))
+                                             for j, d in enumerate("xyz") for s_ in (1, -1)), 3),
+                 screws=sc, hook_N=round(max(hook_z, hook_x), 1))
+        e["sf_min"] = min(v["sf"] for v in cases.values())
+        e["sf_min_away"] = min(v["sf"] for k_, v in cases.items() if k_ != "base")
+        return e, a_eq
+
+    out["envs"] = {}
+    a_eq = None
+    a_by = {}
+    for k_, g_ in envs.items():
+        e, a_ = ev(g_)
+        out["envs"][k_] = e
+        a_by[k_] = a_
+        a_eq = a_ if a_eq is None else a_eq
+    if plot:
+        out["plots"] = {}
+        for k_, e in out["envs"].items():
+            rn = min(e["stress"], key=lambda r_: e["stress"][r_]["sf"])
+            case = e["stress"][rn]["case"]
+            pth = OUT / "local" / f"{tag}_{k_}.png"
+            _plot_local(res, U, S, a_by[k_], case, pth,
+                        f"{name[:40]}: rail screws {pitch:g} mm apart, {RL['h']:g} mm rail\n{k_} 2M4, {case} at "
+                        f"{a_by[k_][case[1]]:.1f} g + 1 g: von Mises (MPa), scale to the rail's yield (180)",
+                        RL["yield_"], scale=scale)
+            out["plots"][k_] = pth.name
+    first = next(iter(envs))
+    out.update({k_: v for k_, v in out["envs"][first].items() if k_ != "glob"})
+    cases, sc = out["stress"], out["screws"]
+    out["vm_1g_MPa"] = round(float(np.where(~tied, vm_g, 0).max()), 2)
+    out["sf_1g"] = round(RL["yield_"] / max(out["vm_1g_MPa"], 1e-9), 2)
+    out["ref_disp_1g_mm"] = round(float(np.linalg.norm(U[0][rr])), 4)
+    out["glob"] = list(envs[first])
+    # the solver's own check: the -z (gravity) and +z steps are mirror loads, so their von Mises must agree everywhere
+    _chk["mirror_z"] = round(float(np.abs(vm_g - CS.von_mises(S[3])).max() / max(float(vm_g.max()), 1e-9)), 6)
+    out["check"] = _chk
+    data = load()
+    data.setdefault("fea", {}).setdefault("din", {})[tag] = out
+    save(data)
+    print(f"  {job}: f {out['freqs'][:3]}, 1 g {out['vm_1g_MPa']} MPa; "
+          + "; ".join(f"{k_}: a_eq {e['a_eq_g']}, SF {e['sf_min']} ({e['sf_min_away']} off the base), screws "
+                      f"{[c['worst_N'] for c in e['screws']]} N" for k_, e in out["envs"].items()))
+    return out, res, U, S, a_eq
+
+
+def _own_meff(md, res, modes, statics=None, freqs=None, store=None):
+    """Effective modal mass (kg) of each mode in x, y, z, from the mode shapes and the masses (cab_shell.MassMap).
+    statics: the static responses to +1 g in x, y, z; then store['modal_share_of_static'] gets, a direction, the modes'
+    share of the static response at its largest node (1.0 = the modes carry all of it)."""
+    mm = CS.MassMap(md, res)
+    out, gl = [], []
+    for F in modes:
+        g, nn = mm.gamma(F)
+        out.append(g ** 2 / nn * 1000.0)
+        gl.append(g / nn)
+    if statics is not None and store is not None:
+        w = 2 * np.pi * np.asarray(freqs)
+        Gm = np.array(gl)
+        Phi = np.stack(modes, axis=-1)
+        chk = {}
+        for j, d in enumerate("xyz"):
+            us = statics[j]
+            k = int(np.argmax(np.linalg.norm(us, axis=1)))
+            um = np.einsum("ck,k->c", Phi[k], Gm[:, j] / w ** 2) * G0 * 1000.0
+            chk[d] = round(float(np.dot(um, us[k]) / np.dot(us[k], us[k])), 3)
+        store["modal_share_of_static"] = chk
+        store["eff_mass_kg"] = [[round(float(v), 4) for v in r] for r in out]
+    return np.array(out)
+
+
+def _isrs_env(data, glob, name):
+    """The in-cabinet shock spectrum at a part, the envelope over the whole-cabinet runs named (transport, in place)."""
+    tags = [glob] if isinstance(glob, str) else list(glob)
+    env, fI = None, None
+    for t in tags:
+        G = data["fea"]["cabinet"][t]
+        a = np.array(G["isrs"]["g"][name])
+        fI = np.array(G["isrs"]["f_hz"])
+        env = a if env is None else np.maximum(env, a)
+    return env, fI
+
+
+def _din_regions(X, xb, xf, zw):
+    x, z = X[:, 0], X[:, 2]
+    return dict(flange=(x > xf - 1.0) & (np.abs(z) > zw + 0.2), wall=(np.abs(np.abs(z) - zw) < 0.6) & (x > xb + 0.6)
+                & (x < xf - 0.6), base=x < xb + 0.6)
+
+
+def _slug(s):
+    import re
+    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")[:24]
+
+
+# --------------------------------------------------------------------------------------------------
+# FEA 3: the fan on its bent bracket (fan.py's fan_bracket: a 130 x 130 x 2 mm 5052 plate with a 112 mm hole, two
+# 25 mm legs and two 18 mm feet); the fan and guard rigid on the plate's 4 corner screws; the feet screwed to a rigid
+# wall, two screws a foot (est.: the CAD draws no wall holes)
+# --------------------------------------------------------------------------------------------------
+AL5052 = (70.3e3, 0.33, 2680.0)
+FAN_WALL_SCREW_Y = 45.0
+
+
+def fan_local(h=2.5, tag=None, t=2.0, so=25.0, foot=18.0):
+    from vendor.electronics import catalog as CAT  # noqa: PLC0415
+    fs = CAT.SPEC["fan"]
+    a = fs["frame"] / 2 + 5.5
+    hp = fs["hole_pitch"] / 2
+    md = CS.Model()
+    md.materials["AL"] = AL5052
+    zp, zf = t / 2, t + so - t / 2
+    xl = a - t / 2
+    keys = [-hp, hp] + [v + d for v in (-hp, hp) for d in (-4.0, 4.0)] + [-FAN_WALL_SCREW_Y, FAN_WALL_SCREW_Y]
+    keys += [v + d for v in (-FAN_WALL_SCREW_Y, FAN_WALL_SCREW_Y) for d in (-4.0, 4.0)]
+    Y = CS.grid(-xl, xl, keys, h, merge=0.8)
+    Xp = CS.grid(-xl, xl, keys, h, merge=0.8)
+    md.rect("PLATE", "z", zp, Xp, Y, t, "AL", keep=lambda u, v: u * u + v * v > 56.0 ** 2)
+    Zl = CS.grid(zp, zf, [], h)
+    md.rect("LEG", "x", -xl, Y, Zl, t, "AL")
+    md.rect("LEG", "x", xl, Y, Zl, t, "AL")
+    xs = a + foot / 2 - t / 2
+    Xf1 = CS.grid(-(a + foot - t / 2), -xl, [-xs - 4.0, -xs, -xs + 4.0], h, merge=0.8)
+    Xf2 = CS.grid(xl, a + foot - t / 2, [xs - 4.0, xs, xs + 4.0], h, merge=0.8)
+    md.rect("FOOT", "z", zf, Xf1, Y, t, "AL")
+    md.rect("FOOT", "z", zf, Xf2, Y, t, "AL")
+    pl = md.shell_nodes(["PLATE"])
+    ft = md.shell_nodes(["FOOT"])
+    hold = []
+    for xx in (-hp, hp):
+        for yy in (-hp, hp):
+            hold += list(md.pick(pl, lambda X: (X[:, 0] - xx) ** 2 + (X[:, 1] - yy) ** 2 <= 4.0 ** 2 + 1e-6))
+    m = MASS["fan4414"][0] + MASS["lz30"][0]
+    com = (0.0, 0.0, -fs["depth"] / 2)
+    ref = md.rigid_body("fan", hold, com, CS.box_points(com, (fs["frame"], fs["frame"], fs["depth"]), m))
+    for xx in (-xs, xs):
+        for yy in (-FAN_WALL_SCREW_Y, FAN_WALL_SCREW_Y):
+            for n in md.pick(ft, lambda X: (X[:, 0] - xx) ** 2 + (X[:, 1] - yy) ** 2 <= 4.0 ** 2 + 1e-6):
+                md.fixed[int(n)] = (1, 6)
+    tag = tag or f"fan_h{h:g}"
+    job = f"fan_{tag}" if not tag.startswith("fan_") else tag
+    steps = [CS.grav_step((1, 0, 0)), CS.grav_step((0, 1, 0)), CS.grav_step((0, 0, 1)), CS.freq_step(6)]
+    CS.write_inp(md, job, steps)
+    dt = CS.run_ccx(job)
+    res = CS.Result(job)
+    U = [F for _, F in res.fields("DISP")]
+    S = [F for _, F in res.fields("STRESS")]
+    freqs, gam, meff = CS.read_freqs(job)
+    # the box wall it hangs on is taken as rigid: the base spectrum at the bracket's own frequency in each direction
+    out = dict(h=h, freqs=[round(f, 1) for f in freqs], nodes=len(md.xyz), ccx_s=round(dt), mass_kg=m,
+               speeds_hz={k: round(v[0], 2) for k, v in SPEEDS.items()})
+    worst = dict(vm=0)
+    _chk = {}
+    me = _own_meff(md, res, U[3:], U[0:3], freqs, _chk)
+    for j, d in enumerate("xyz"):
+        k = max(range(len(freqs)), key=lambda i: me[i][j])
+        a = srs(freqs[k])
+        vm1 = CS.von_mises(S[j])
+        out[f"vm_1g_{d}_MPa"] = round(float(vm1.max()), 2)
+        # 1 g of gravity in the wall's plane (x or y) plus the shock, or the shock alone along the fan's axis (z)
+        for g_dir in ([0, 1] if d != "z" else [None]):
+            tot = a * S[j] + (S[g_dir] if g_dir is not None and g_dir != j else (S[j] if g_dir == j else 0))
+            vm = CS.von_mises(tot)
+            kk = int(np.argmax(vm))
+            if vm[kk] > worst["vm"]:
+                worst = dict(vm=float(vm[kk]), d=d, f=freqs[k], a=a, at=res.X[kk].round(1).tolist(), U=None)
+    out["worst"] = dict(vm_MPa=round(worst["vm"], 1), axis=worst["d"], f_hz=round(worst["f"], 1),
+                        a_g=round(worst["a"], 1), sf=round(YIELD["al5052"] / worst["vm"], 1), at=worst["at"])
+    rr = res.idx[ref]
+    out["fan_disp_1g_mm"] = {d: round(float(np.linalg.norm(U[j][rr])), 4) for j, d in enumerate("xyz")}
+    out["check"] = _chk
+    data = load()
+    data.setdefault("fea", {})["fan"] = out
+    save(data)
+    print(f"  {job}: f {out['freqs']}, worst {out['worst']}")
+    return out, res, U, S, freqs
+
+
+# --------------------------------------------------------------------------------------------------
+# FEA 4: a side-mounted enclosed supply on its screws. Its side wall (the face on the panel) as an S8R plate whose four
+# edges join the rest of the case (rigid, carrying the supply's mass); each M4 clamps the wall to the panel (rigid) over
+# the screw's head-and-thread zone. No contact: the case's edge is not let bear on the panel, so the screws take all of
+# the moment (conservative).
+# --------------------------------------------------------------------------------------------------
+SIDE = dict(
+    hrp600=dict(L=218.0, H=63.5, W=105.0, holes=((32.8, 12.5), (32.8, 50.8), (185.2, 12.5), (185.2, 50.8))),
+    # Mean Well's LRS-350 drawing gives "4-M4 (Both Sides) L=5mm", two a side, 150 apart; their height on the 30 mm
+    # side is taken as 12.5 mm (est.)
+    lrs350=dict(L=215.0, H=30.0, W=115.0, holes=((32.5, 12.5), (182.5, 12.5))),
+)
+CASE_WALL = dict(t=1.0, mat=AL5052, yield_=YIELD["al5052"],
+                 note="the case's side wall taken as 1.0 mm 5052 aluminum (est.: Mean Well gives only the screws' depth)")
+M4_CLAMP_R = 4.0
+
+
+# the fix for a supply hung by one row of side screws (FT-0's LRS-350-24): a bent 2 mm 5052 angle over the supply,
+# its upright leg screwed to the panel above the supply by two M4, its other leg screwed into the supply's four
+# face holes (LRS-350 drawing: "4-M4 L=3mm", 150 x 50 apart, 32.5 in from the ends and the long edges)
+SUPPLY_ANGLE = dict(t=2.0, up=30.0, depth=95.0, y=(10.0, 205.0), face_holes=((32.5, 32.5), (32.5, 82.5), (182.5, 32.5),
+                                                                             (182.5, 82.5)),
+                    panel_screws=((40.0, 18.0), (175.0, 18.0)), yield_=YIELD["al5052"])
+
+
+def side_local(key, layout, glob=None, h=2.0, tag=None, extra=None, envs=None, plot=False, scale=None, angle=None):
+    """extra: additional screw positions [(u, v)] (a fix). angle: SUPPLY_ANGLE (or a variant): the angle over the
+    supply (a fix)."""
+    sp = SIDE[key]
+    data = load()
+    envs = _envs(layout, glob, envs)
+    L_ = data["inventory"]["layouts"][layout]
+    name = next(r["name"] for r in L_["devices"] if r["name"].startswith("HRP" if key == "hrp600" else "LRS"))
+    m = MASS[key][0]
+    md = CS.Model()
+    md.materials["CASE"] = CASE_WALL["mat"]
+    holes = list(sp["holes"]) + list(extra or [])
+    t = CASE_WALL["t"]
+    xw = t / 2
+    ky = [u for u, _ in holes] + [u + d for u, _ in holes for d in (-M4_CLAMP_R, M4_CLAMP_R)]
+    kz = [v for _, v in holes] + [v + d for _, v in holes for d in (-M4_CLAMP_R, M4_CLAMP_R)]
+    Y = CS.grid(0.0, sp["L"], ky, h, merge=0.5)
+    Z = CS.grid(0.0, sp["H"], kz, h, merge=0.5)
+    md.rect("WALL", "x", xw, Y, Z, t, "CASE")
+    wall = md.shell_nodes(["WALL"])
+    screws = []
+    for u, v in holes:
+        ns = md.pick(wall, lambda X: (X[:, 1] - u) ** 2 + (X[:, 2] - v) ** 2 <= M4_CLAMP_R ** 2 + 1e-6)
+        for n in ns:
+            md.fixed[int(n)] = (1, 6)
+        screws.append(ns)
+    edge = md.pick(wall, lambda X: (X[:, 1] < 1e-6) | (X[:, 1] > sp["L"] - 1e-6) | (X[:, 2] < 1e-6) | (X[:, 2] > sp["H"] - 1e-6))
+    if angle:
+        # the angle: its leg over the supply (z = H + t/2, x from the panel out), its upright leg on the panel (x = t/2)
+        ta, Ha = angle["t"], sp["H"]
+        md.materials["ANGLE"] = (AL5052[0], AL5052[1], AL5052[2])
+        za, xa = Ha + ta / 2, ta / 2
+        ya = CS.grid(angle["y"][0], angle["y"][1], [u for u, _ in angle["face_holes"]] + [u for u, _ in angle["panel_screws"]]
+                     + [u + d for u, _ in list(angle["face_holes"]) + list(angle["panel_screws"]) for d in (-M4_CLAMP_R, M4_CLAMP_R)],
+                     h, merge=0.5)
+        xg = CS.grid(xa, angle["depth"], [w for _, w in angle["face_holes"]]
+                     + [w + d for _, w in angle["face_holes"] for d in (-M4_CLAMP_R, M4_CLAMP_R)], h, merge=0.5)
+        zg = CS.grid(za, za + angle["up"], [za + v for _, v in angle["panel_screws"]]
+                     + [za + v + d for _, v in angle["panel_screws"] for d in (-M4_CLAMP_R, M4_CLAMP_R)], h, merge=0.5)
+        md.rect("ANGLE", "z", za, xg, ya, ta, "ANGLE")             # the leg over the supply (x, y grid)
+        md.rect("ANGLE", "x", xa, ya, zg, ta, "ANGLE")             # the upright leg on the panel (y, z grid)
+        an = md.shell_nodes(["ANGLE"])
+        for u, v in angle["panel_screws"]:
+            ns = md.pick(an, lambda X: (np.abs(X[:, 0] - xa) < 1e-6) & ((X[:, 1] - u) ** 2 + (X[:, 2] - za - v) ** 2
+                                                                         <= M4_CLAMP_R ** 2 + 1e-6))
+            for n in ns:
+                md.fixed[int(n)] = (1, 6)
+            screws.append(ns)
+        # the four M4 into the supply's face: the angle's patches there move with the (rigid) case
+        for u, w in angle["face_holes"]:
+            ns = md.pick(an, lambda X: (np.abs(X[:, 2] - za) < 1e-6) & ((X[:, 1] - u) ** 2 + (X[:, 0] - w) ** 2
+                                                                         <= M4_CLAMP_R ** 2 + 1e-6))
+            edge = np.concatenate([np.asarray(edge), np.asarray(ns)])
+    com = (sp["W"] / 2, sp["L"] / 2, sp["H"] / 2)
+    ref = md.rigid_body(name, edge, com, CS.box_points(com, (sp["W"], sp["L"], sp["H"]), m))
+    tag = tag or f"side_{key}_h{h:g}" + ("_fix" if extra else "") + ("_angle" if angle else "")
+    job = tag
+    nsets = "".join(f"*NSET, NSET=SCREW{k}\n" + CS._lines(ns) for k, ns in enumerate(screws))
+    pr = "\n".join(f"*NODE PRINT, NSET=SCREW{k}, TOTALS=ONLY\nRF" for k in range(len(screws)))
+    steps = [CS.grav_step((0, 0, -1)), CS.grav_step((1, 0, 0)), CS.grav_step((0, 1, 0)), CS.grav_step((0, 0, 1)),
+             CS.freq_step(6)]
+    steps = [st.replace("*NODE PRINT, NSET=NALL, TOTALS=ONLY\nRF", pr) for st in steps]
+    inp = CS.write_inp(md, job, [])
+    inp.write_text(inp.read_text().rstrip("\n") + "\n" + nsets + "\n".join(st.strip() for st in steps) + "\n")
+    dt = CS.run_ccx(job)
+    res = CS.Result(job)
+    U = [F for _, F in res.fields("DISP")]
+    S = [F for _, F in res.fields("STRESS")]
+    freqs, gam, meff = CS.read_freqs(job)
+    tots = CS.read_totals(job)
+    ns_ = len(screws)
+    # local frame -> world: x out of the panel = world x; y along the supply = world y; z up = world z
+    _chk = {}
+    me = _own_meff(md, res, U[4:], U[1:4], freqs, _chk)
+    kdir = {d: max(range(len(freqs)), key=lambda i: me[i][j]) for j, d in enumerate("xyz")}
+    f_dir = {d: round(freqs[k], 1) for d, k in kdir.items()}
+    tied = np.zeros(len(res.ids), bool)
+    X = md.arr()
+    for ns in screws:
+        for pnt in X[np.asarray(ns) - 1]:
+            tied |= np.linalg.norm(res.X - pnt, axis=1) < 0.3 * h + t
+    if angle:
+        for pnt in X[np.setdiff1d(np.asarray(edge), np.asarray(md.pick(wall, lambda X_: X_[:, 0] > -1)))- 1]:
+            tied |= np.linalg.norm(res.X - pnt, axis=1) < 0.3 * h + angle["t"]
+    in_wall = (res.X[:, 0] <= t + 1e-6) & (res.X[:, 2] <= sp["H"] - 0.01)
+    vm_g = CS.von_mises(S[0])
+
+    def ev(glob_):
+        isr, fI = _isrs_env(data, glob_, name)
+        a_eq = {}
+        for j, d in enumerate("xyz"):
+            valid = isr[j] > 0
+            a_eq[d] = float(np.interp(freqs[kdir[d]], fI[valid], isr[j][valid]))
+        worst = dict(vm=0.0)
+        worst_a = dict(vm=0.0)
+        screw_worst = [0.0] * ns_
+        for j, d in enumerate("xyz"):
+            for sgn in (1, -1):
+                vm = np.where(tied, 0.0, CS.von_mises(S[0] + sgn * a_eq[d] * S[1 + j]))
+                k = int(np.argmax(np.where(in_wall, vm, 0.0)))
+                if vm[k] > worst["vm"]:
+                    worst = dict(vm=float(vm[k]), case=("+" if sgn > 0 else "-") + d, at=res.X[k].round(1).tolist())
+                if angle:
+                    k = int(np.argmax(np.where(in_wall, 0.0, vm)))
+                    if vm[k] > worst_a["vm"]:
+                        worst_a = dict(vm=float(vm[k]), case=("+" if sgn > 0 else "-") + d, at=res.X[k].round(1).tolist())
+                for q in range(ns_):
+                    f = np.array(tots[q]) + sgn * a_eq[d] * np.array(tots[ns_ * (1 + j) + q])
+                    # the screw pulls the wall onto the panel when RF_x > 0 (the support pushes the wall toward +x)
+                    screw_worst[q] = max(screw_worst[q], abs(f[0]), float(np.hypot(f[1], f[2])))
+        e = dict(glob=list(glob_), a_eq_g={d: round(v, 1) for d, v in a_eq.items()},
+                 worst=dict(vm_MPa=round(worst["vm"], 1), case=worst["case"], at=worst["at"],
+                            sf=round(CASE_WALL["yield_"] / worst["vm"], 2)),
+                 screws_worst_N=[round(float(v), 1) for v in screw_worst],
+                 sf_strip=round(float(M4_STRIP / max(screw_worst)), 2))
+        if angle:
+            e["angle"] = dict(vm_MPa=round(worst_a["vm"], 1), case=worst_a["case"], at=worst_a["at"],
+                              sf=round(angle["yield_"] / max(worst_a["vm"], 1e-9), 2))
+        e["sf_min"] = min(e["worst"]["sf"], e.get("angle", {}).get("sf", 99.0), e["sf_strip"])
+        return e
+
+    g_screws = [round(float(tots[q][0]), 1) for q in range(ns_)]
+    out = dict(key=key, name=name, layout=layout, mass_kg=m, holes=holes, h=h, freqs=[round(f, 1) for f in freqs],
+               f_dir=f_dir, wall=CASE_WALL["note"], vm_1g_MPa=round(float(np.where(tied, 0, vm_g).max()), 2),
+               screws_1g_N=g_screws, strip_N=M4_STRIP,
+               ref_disp_1g_mm=round(float(np.linalg.norm(U[0][res.idx[ref]])), 4), ccx_s=round(dt))
+    out["sf_1g"] = round(CASE_WALL["yield_"] / max(out["vm_1g_MPa"], 1e-9), 2)
+    out["envs"] = {k_: ev(g_) for k_, g_ in envs.items()}
+    first = next(iter(envs))
+    if plot:
+        out["plots"] = {}
+        for k_, e in out["envs"].items():
+            case = e["worst"]["case"]
+            a_k = {d: float(v) for d, v in e["a_eq_g"].items()}
+            pth = OUT / "local" / f"{tag}_{k_}.png"
+            _plot_local(res, U, S, a_k, case, pth,
+                        f"{name[:40]}: {len(holes)} M4 in its side wall (1.0 mm 5052, est.)"
+                        + (", and the 2 mm angle over it" if angle else "") + f"\n{k_} 2M4, {case} at "
+                        f"{a_k[case[1]]:.1f} g + 1 g: von Mises (MPa), scale to the wall's yield",
+                        CASE_WALL["yield_"], view=(1.0, -0.6, 0.5), scale=scale)
+            out["plots"][k_] = pth.name
+    out.update({k_: v for k_, v in out["envs"][first].items() if k_ != "glob"})
+    out["glob"] = list(envs[first])
+    a_eq = out["a_eq_g"]
+    _chk["mirror_z"] = round(float(np.abs(vm_g - CS.von_mises(S[3])).max() / max(float(vm_g.max()), 1e-9)), 6)
+    out["check"] = _chk
+    data = load()
+    data.setdefault("fea", {}).setdefault("side", {})[tag] = out
+    save(data)
+    print(f"  {job}: f {out['freqs'][:3]}, 1 g {out['vm_1g_MPa']} MPa, screws 1 g {g_screws}; "
+          + "; ".join(f"{k_}: a_eq {e['a_eq_g']}, wall {e['worst']['vm_MPa']} (SF {e['worst']['sf']}), screws "
+                      f"{e['screws_worst_N']} (SF {e['sf_strip']})" for k_, e in out["envs"].items()))
+    return out, res, U, S, a_eq
+
+
+# --------------------------------------------------------------------------------------------------
+# FEA 5 (control): the stack light on its plate (ft_electrical.stack(): a 3 mm 6061 plate 85 x 50 on the back-right
+# post's 30 x 30 top, one M6 into the post's core; the light's axis 45 mm out). The plate bonded to the post's top
+# face (the M6 clamping it), the light rigid over its 40 mm base, its mass at mid-height; the post taken as rigid.
+# --------------------------------------------------------------------------------------------------
+AL6061 = (68.9e3, 0.33, 2700.0)
+
+
+def stack_local(h=2.0, tag="stack_h2"):
+    from vendor.electronics import catalog as CAT  # noqa: PLC0415
+    sl = CAT.SPEC["stack_light"]
+    H = sl["body_h"] + 3 * sl["tier_h"] + sl["cap_h"]
+    md = CS.Model()
+    md.materials["AL"] = AL6061
+    t = 3.0
+    xs = 45.0
+    X_ = CS.grid(-15.0, 70.0, [15.0, xs - 20.0, xs, xs + 20.0], h, merge=0.6)
+    Y_ = CS.grid(-25.0, 25.0, [-15.0, 15.0, 0.0], h, merge=0.6)
+    md.rect("PLATE", "z", t / 2, X_, Y_, t, "AL")
+    pl = md.shell_nodes(["PLATE"])
+    for n in md.pick(pl, lambda X: (np.abs(X[:, 0]) <= 15.0 + 1e-6) & (np.abs(X[:, 1]) <= 15.0 + 1e-6)):
+        md.fixed[int(n)] = (1, 6)
+    base = md.pick(pl, lambda X: (X[:, 0] - xs) ** 2 + X[:, 1] ** 2 <= (sl["d"] / 2) ** 2 + 1e-6)
+    m = MASS["lr4"][0]
+    com = (xs, 0.0, t + H / 2)
+    ref = md.rigid_body("stack light", base, com, CS.box_points(com, (sl["d"], sl["d"], H), m))
+    steps = [CS.grav_step((0, 0, -1)), CS.grav_step((1, 0, 0)), CS.grav_step((0, 1, 0)), CS.grav_step((0, 0, 1)),
+             CS.freq_step(6)]
+    CS.write_inp(md, tag, steps)
+    dt = CS.run_ccx(tag)
+    res = CS.Result(tag)
+    U = [F for _, F in res.fields("DISP")]
+    S = [F for _, F in res.fields("STRESS")]
+    freqs, gam, meff = CS.read_freqs(tag)
+    out = dict(freqs=[round(f, 1) for f in freqs], mass_kg=m, height_mm=H, ccx_s=round(dt))
+    worst = dict(vm=0.0)
+    _chk = {}
+    me = _own_meff(md, res, U[4:], U[1:4], freqs, _chk)
+    for j, d in enumerate("xyz"):
+        k = max(range(len(freqs)), key=lambda i: me[i][j])
+        a = srs(freqs[k])
+        for sgn in (1, -1):
+            vm = CS.von_mises(S[0] + sgn * a * S[1 + j])
+            kk = int(np.argmax(vm))
+            if vm[kk] > worst["vm"]:
+                worst = dict(vm=float(vm[kk]), case=("+" if sgn > 0 else "-") + d, f=freqs[k], a=a,
+                             at=res.X[kk].round(1).tolist(),
+                             u=float(np.linalg.norm(U[0][res.idx[ref]] + sgn * a * U[1 + j][res.idx[ref]])))
+    out["vm_1g_MPa"] = round(float(CS.von_mises(S[0]).max()), 2)
+    out["worst"] = dict(vm_MPa=round(worst["vm"], 1), case=worst["case"], f_hz=round(worst["f"], 1),
+                        a_g=round(worst["a"], 1), sf=round(YIELD["al6061"] / worst["vm"], 1), at=worst["at"],
+                        light_disp_mm=round(worst["u"], 3))
+    out["check"] = _chk
+    data = load()
+    data.setdefault("fea", {})["stack"] = out
+    save(data)
+    print(f"  {tag}: f {out['freqs']}, 1 g {out['vm_1g_MPa']} MPa, worst {out['worst']}")
     return out
 
 
@@ -860,11 +1795,105 @@ def write_md():
 
 
 def md_verdict(data):
-    return []
+    v = data["verdict"]
+    L = ["## Verdict", "", v.get("intro", ""), "",
+         "| Part | Mount | Worst load case | Peak stress (MPa) and SF | Deflection | First mode | Verdict | Fix |",
+         "|---|---|---|---|---|---|---|---|"]
+    for r in v["rows"]:
+        L.append(f"| {r['part']} | {r['mount']} | {r['case']} | {r['stress']} | {r['defl']} | {r['mode']} | "
+                 f"**{r['verdict']}** | {r['fix']} |")
+    L.append("")
+    for n in v.get("notes", []):
+        L.append(f"- {n}")
+    L.append("")
+    return L
 
 
 def md_fea(data):
-    return []
+    fea = data["fea"]
+    L = ["## 4. FEA (CalculiX 2.21)", ""]
+    cab = fea.get("cabinet", {})
+    if cab:
+        L += ["### 4.1 The whole cabinet on its stand", "",
+              "S8R shells for the cabinet's 1.9 mm body and door (density raised so body, door and hardware weigh "
+              "Saginaw's 22.7 kg), the back panel as Saginaw makes it (11 ga, 3.04 mm, with 0.88 in bent flanges; "
+              "7.7 kg) on its 4 studs, the door on 2 hinges and 2 latches; B32R beams (CalculiX's BOX section, "
+              "calibrated to 80/20's 30-3030 bending stiffness) for the stand's two uprights and two ties, their bases "
+              "fixed to the bench; each foot bolt a pin between the tab and the upright. Every part is a rigid body over "
+              "its footprint on the panel (a DIN part: the panel under its rail, over its width) or the door, carrying "
+              "its mass and inertia as 8 point masses; ducts, rails, terminals and 1.5 kg of wiring (est.) lumped on the "
+              "panel. The shock: modal superposition of the first 40 modes (5 % damping) with the missing mass added "
+              "as a static residual, each pulse along +-x, +-y and +-z, added to 1 g of gravity. In 'crate' the cabinet "
+              "is alone, its four feet bolted to something rigid (shipped on a pallet).", ""]
+        L += ["| Run | Mass (kg) | First modes (Hz) | 1 g: peak von Mises (MPa) | Shock: peak von Mises, worst case (MPa) | "
+              "Largest deflection in the shock (mm) |", "|---|---|---|---|---|---|"]
+        for tag, r in cab.items():
+            g1 = ", ".join(f"{k.lower()} {v['vm_MPa']:.0f}" for k, v in r["gravity"]["stress"].items())
+            pk = {}
+            for c in r["shock"]:
+                for k, v in c["stress"].items():
+                    if k not in pk or v["vm_MPa"] > pk[k][0]:
+                        pk[k] = (v["vm_MPa"], c["pulse"], v["sign"] + c["axis"], v["sf"])
+            sh = ", ".join(f"{k.lower()} {v[0]:.0f} ({v[1]}, {v[2]}; SF {v[3]:.1f})" for k, v in pk.items())
+            dmax = max(c["max_disp_mm"] for c in r["shock"])
+            L.append(f"| {tag} | {r['mass_kg']:.1f} | {', '.join(f'{f:.1f}' for f in r['freqs'][:5])} | {g1} | {sh} | "
+                     f"{dmax:.1f} |")
+        L.append("")
+        for tag, r in cab.items():
+            L += [f"Modes of {tag}: " + "; ".join(f"{m['n']}: {m['f_hz']:.1f} Hz (largest motion in the "
+                                                 f"{m['max_at'].lower()}; effective mass x {m['eff_mass_kg']['x']:.1f}, "
+                                                 f"y {m['eff_mass_kg']['y']:.1f}, z {m['eff_mass_kg']['z']:.1f} kg)"
+                                                 for m in r["modes"][:6]), ""]
+            if r.get("plots"):
+                L += [f"![{tag} {k}](cabinet/{v})" for k, v in r["plots"].items()] + [""]
+    din = fea.get("din", {})
+    if din:
+        L += ["### 4.2 Heavy DIN parts on their rails", "",
+              f"A length of rail ({RAIL['note']}) as S8R shells, 0.75-1.5 mm elements, screwed to a rigid panel at "
+              f"two screws ({DIN_SCREW['note']}) with the part centred between them; the part rigid, its clip bonded "
+              f"to both flanges' outer edges over {DIN_CLIP_W:.0f} mm (est.) of the rail. Each direction's load is the "
+              "in-cabinet shock spectrum at the part (from 4.1) at the frequency of the local mode that moves it most "
+              "in that direction, added to 1 g.", "",
+              "| Run | Mass (kg) | Screw pitch (mm) | Local modes (Hz) | Equivalent shock x, y, z (g) | Rail: peak von Mises, "
+              "worst case (MPa) | SF on 180 MPa | Part's deflection, 1 g / shock (mm) | Screw force, worst (N) |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        for tag, r in din.items():
+            st = max(r["stress"].values(), key=lambda v: v["vm_MPa"])
+            reg = max(r["stress"], key=lambda k: r["stress"][k]["vm_MPa"])
+            L.append(f"| {tag} | {r['mass_kg']:.2f} | {r['pitch']:.0f} | {', '.join(f'{f:.0f}' for f in r['freqs'][:3])} | "
+                     f"{r['a_eq_g']['x']:.0f}, {r['a_eq_g']['y']:.0f}, {r['a_eq_g']['z']:.0f} | {st['vm_MPa']:.0f} "
+                     f"({reg}, {st['case']}) | {st['sf']:.2f} | {r['ref_disp_1g_mm']:.3f} / {r['ref_disp_shock_mm']:.2f} | "
+                     f"{max(s_['worst_N'] for s_ in r['screws']):.0f} |")
+        L.append("")
+    side = fea.get("side", {})
+    if side:
+        L += ["### 4.3 The side-screwed supplies", "",
+              f"The supply's side wall ({CASE_WALL['note']}) as S8R shells joined at its edges to the rest of the case "
+              f"(rigid, with the supply's mass and inertia); each M4 clamps the wall to the panel over a {M4_CLAMP_R:.0f} "
+              "mm radius. No contact, so the case's edge does not bear on the panel and the screws carry the whole "
+              f"moment (conservative). Stripping strength of an M4 in the wall: {M4_STRIP:.0f} N (est., see 2).", "",
+              "| Run | Mass (kg) | Screws | Local modes (Hz) | Equivalent shock x, y, z (g) | Wall: peak von Mises (MPa) | "
+              "Screw force at 1 g (N) | Worst screw force (N) | SF on stripping |", "|---|---|---|---|---|---|---|---|---|"]
+        for tag, r in side.items():
+            L.append(f"| {tag} | {r['mass_kg']:.2f} | {len(r['holes'])} | {', '.join(f'{f:.0f}' for f in r['freqs'][:3])} | "
+                     f"{r['a_eq_g']['x']:.0f}, {r['a_eq_g']['y']:.0f}, {r['a_eq_g']['z']:.0f} | {r['worst']['vm_MPa']:.0f} "
+                     f"({r['worst']['case']}; SF {r['worst']['sf']:.1f}) | {max(abs(v) for v in r['screws_1g_N']):.0f} | "
+                     f"{max(r['screws_worst_N']):.0f} | {r['sf_strip']:.1f} |")
+        L.append("")
+    fan = fea.get("fan")
+    if fan:
+        L += ["### 4.4 The fan on its bracket", "",
+              f"fan.py's bracket as S8R shells (2.5 mm elements), the fan and guard ({fan['mass_kg']:.3f} kg) rigid on "
+              f"the plate's four corner screws, the feet screwed to a rigid wall at two screws a foot (est.). First "
+              f"modes **{', '.join(f'{f:.0f}' for f in fan['freqs'][:3])} Hz**, against the fan's "
+              f"{fan['speeds_hz']['fan']:.1f} Hz and the pump's {fan['speeds_hz']['pump']:.2f} Hz. Worst stress "
+              f"{fan['worst']['vm_MPa']:.0f} MPa (the shock along {fan['worst']['axis']} at the bracket's "
+              f"{fan['worst']['f_hz']:.0f} Hz mode, {fan['worst']['a_g']:.0f} g): SF {fan['worst']['sf']:.1f} on "
+              "5052-H32's 193 MPa.", ""]
+    conv = fea.get("convergence")
+    if conv:
+        L += ["### 4.5 Mesh convergence", "", conv.get("text", ""), ""]
+    return L
 
 
 def load():
