@@ -67,9 +67,25 @@ Prices in this README are rounded; the CSVs keep them exact.
    with a narrower slit, and SendCutSend quotes per part, so the price stays (estimate). A spring-closed shutter
    under the slit (`BR-D-SHUTTER`) is the backup for a free-flowing lot.
 
-4. **The silicone cord spreads the best layer of the four tools simulated**, at both gaps:
+4. **The silicone cord spreads the best layer of the four tools simulated.** At both gaps it lays the most powder,
+   covers the most of the strip and leaves the fewest holes, and its CV over 0.1 mm cells is the lowest. At 60 µm the
+   silicone strip lays a smoother line along the stroke (CV 0.23 against 0.32), but with half the powder and twice
+   the holes:
 
-   SPREAD_TABLE
+   | Tool | gap (µm) | solid laid (µm) | coverage | holes > D50 | CV along the stroke (0.1 mm) | CV over 0.1 x 0.1 mm cells | push up on the tool (N/m) | pile left ahead |
+   |---|---:|---:|---:|---:|---:|---:|---:|---:|
+   | 3 mm silicone cord | 40 | 11.6 | 43% | 14% | 0.35 | 0.60 | 2.78 | 95% |
+   | 3 mm silicone cord | 60 | 15.2 | 54% | 8% | 0.32 | 0.54 | 1.28 | 93% |
+   | 2 mm silicone strip | 40 | 7.5 | 30% | 25% | 0.46 | 0.70 | 2.37 | 97% |
+   | 2 mm silicone strip | 60 | 7.8 | 33% | 17% | 0.23 | 0.56 | 0.68 | 96% |
+   | HSS blade | 40 | 7.8 | 28% | 33% | 0.71 | 1.00 | 0.60 | 96% |
+   | HSS blade | 60 | 8.9 | 32% | 30% | 0.58 | 0.86 | 0.12 | 95% |
+   | counter-rotating Ø10 roller | 40 | 3.1 | 14% | 51% | 0.52 | 1.03 | 0.18 | 98% |
+   | counter-rotating Ø10 roller | 60 | 4.7 | 20% | 36% | 0.33 | 0.70 | 0.02 | 98% |
+
+   Each case's JSON and picture are in [`sim/dem/out/`](sim/dem/out/) (`spread_<tool>_g<gap>.json`). The front ranks
+   tools by the CV along the stroke at 40 µm; ranking them by the cell CV, coverage or holes, at either gap, gives the
+   same order at the top.
 
    One stroke at real particle size (PR 355's LAMMPS model, 20-75 µm AlSi10Mg) in a periodic 0.4 mm strip over a rough
    last layer, from a 1 mm² pile at 40 mm/s ([`sim/dem/spread_more.py`](sim/dem/spread_more.py)). This study puts
