@@ -62,7 +62,8 @@ SECTION_TITLE = {"frame": "Frame", "level": "Square and level", "bench": "Bench"
                  "lines": "Cables, hoses and tubes", "box": "Box", "dump": "Beam dump", "safety": "Safety",
                  "cassette": "Cassette", "drive": "Piston drive", "gas-inside": "Gas, inside", "gas-panel": "Gas panel",
                  "argon": "Argon supply", "exhaust": "Exhaust", "o2": "Oxygen monitors", "recoater": "Recoater",
-                 "vacuum": "Vacuum"}
+                 "vacuum": "Vacuum", "unpack": "Unpack and stage", "check": "Hold point",
+                 "remove": "Take off"}
 
 
 def section_of(u, stage):
@@ -132,9 +133,11 @@ MODULES = [
     ("dump", "S2", "Beam dump on its stand (L9, MK-31)",
      [r"^Water-cooled beam dump", r"^Dump banjos", r"^Dump stand"]),
     ("cassette", "FT-0", "Ø40 cassette: well block, heaters, plate",
-     [r"^Macor standoffs under the well block", r"^Well block, Ø40", r"^Plate heaters, 2", r"^Well-block heaters, 4",
-      r"^Well-block thermocouple", r"^Heater plate Ø39.8", r"^Plate thermocouple, 1/16", r"^Substrate disc",
+     [r"^Macor standoffs under the well block", r"^Well block, Ø40", r"^Well-block heaters, 4",
+      r"^Well-block thermocouple", r"^Heater plate Ø39.8", r"^Plate heaters, 2", r"^Plate thermocouple, 1/16", r"^Substrate disc",
       r"^Fibreglass rope wiper", r"^Overflow cup \(MK-16\)"]),
+    ("gland", "FT-0", "Rod gland plate with its seals (MK-07)", [r"^Rod gland plate", r"^Gland O-rings"]),
+    ("camera", "FT-0", "Layer camera with its lens (MON1)", [r"^Layer camera: ", r"^Layer camera lens"]),
     ("gas-panel", "FT-0", "Gas panel (G7)",
      [r"^Gas panel: 1/4 in. 6061 plate", r"^Gas panel: valve brackets", r"^Gas panel: argon main valve",
       r"^Gas panel: G-01 fittings", r"^Gas panel: low-flow needle valve", r"^Gas panel: needle valve fittings",
@@ -146,8 +149,7 @@ MODULES = [
       r"^Argon supply: cylinder stand.*: channel", r"^Argon supply: cylinder stand.*: bracket",
       r"^Argon supply: cylinder stand.*: panel", r"^Argon supply: cylinder stand.*: bumper"]),
     ("hepa", "FT-0", "Exhaust HEPA filter on its cradle",
-     [r"^Exhaust HEPA cradle", r"^Exhaust HEPA housing.*: housing", r"^Exhaust HEPA housing.*: hepa element",
-      r"^Exhaust HEPA housing.*: lid", r"^Exhaust HEPA housing.*: bail clips"]),
+     [r"^Exhaust HEPA cradle", r"^Exhaust HEPA housing"]),
     ("piston", "FT-1", "Piston module: X-VSR20A, bracket and rod-end block",
      [r"^Piston-stage bracket plate", r"^Zaber X-VSR20A-E01", r"^X-VSR20A platform", r"^Zaber X-VSR20A knob",
       r"^Rod-end block", r"^Rod clamp screw", r"^AE sensor on the rod-end", r"^AE sensor hold-down",
@@ -200,6 +202,8 @@ WHY = [
      "holds a front post to the bench (wood screws) and to the base rail (M6 into a T-nut)"),
     (r"^Frame corner brackets", "80/20 30-4302 inside corner bracket (E4)",
      "joins two members at 90°; two M6 button heads into drop-in T-nuts"),
+    (r"^Brace pivot screws", "M8 and M6 socket head screws (ISO 4762)",
+     "M8 into the brace's end tap through the pivot; M6 through the pivot into a T-nut in the member's face"),
     (r"T-nuts|T-nut", "80/20 drop-in T-nut", "drops into the slot anywhere along it and turns to lock; a screw threads into it"),
     (r"^Bracket screws, M6 button heads", "M6 button head screw (ISO 7380)", "clamps a bracket to a member through its T-nut"),
     (r"^SCANLAB hurrySCAN|^hurrySCAN", "SCANLAB hurrySCAN 25 galvo scan head (L3, used)",
@@ -381,7 +385,21 @@ HEX_SHCS = {"M2": "1.5 mm", "M2.5": "2 mm", "M3": "2.5 mm", "M4": "3 mm", "M5": 
 HEX_BH = {"M2": "1.3 mm", "M3": "2 mm", "M4": "2.5 mm", "M5": "3 mm", "M6": "4 mm", "M8": "5 mm", "M10": "6 mm", "M12": "8 mm"}
 
 
+def head_dia(u):
+    V, a = u["V"], np.asarray(u.get("axis", (0, 0, 1)), float)
+    c = V.mean(0)
+    r = np.linalg.norm((V - c) - np.outer((V - c) @ a, a), axis=1)
+    return 2 * float(np.percentile(r, 99))
+
+
 def fastener_spec(u):
+    if re.match(r"^Front-post foot screws", u["name"]):       # three kinds in one part: told apart by the head
+        hd = head_dia(u)
+        if hd > 18:
+            return dict(type="M12 flat head (ISO 10642)", tool="8 mm hex key", torque="", src="ISO 10642")
+        if hd > 9.5:
+            return dict(type="M6 button head (ISO 7380)", tool="4 mm hex key", torque="", src="ISO 7380")
+        return dict(type="#10 wood screw", tool="#2 Phillips driver", torque="", src="estimate")
     n = u["part"]
     fk = u.get("fkind", "screw")
     size = re.search(r"\b(M\d+(?:\.\d)?)\b", n)
@@ -516,6 +534,70 @@ def module_of(name, stage):
 REFIT = collections.defaultdict(dict)    # stage -> {first fastener unit name: blocker unit name}
 
 
+# Order fixes from Edison's review of this procedure (out/edison/artifacts/assembly_order_review.md, 2026-12-12):
+# (stages or None for all, regex of the device that must wait, regex of the devices that go first, Edison's fix number)
+EDISON_AFTER = [
+    (None, r"^Gantry braces|^Gantry knee braces|^Brace pivots", r"^Gantry cross-beam", 3),
+    (None, r"^(SCANLAB hurrySCAN|hurrySCAN|Scan-head flange plate|Flange-to-beam angle|Head-plate gussets)",
+     r"^(Head far-side support plate|Far-side support angle brackets|Head-plate top flange)", 5),
+    (None, r"^LINOS", r"^SCANLAB hurrySCAN 25", 5),
+    (None, r"^Photodiode branch plate", r"^Photodiode branch standoffs", 6),
+    (None, r"^Photodiode branch (fold|optics|cage|detector)", r"^Photodiode branch plate", 6),
+    (None, r"^Photodiode branch (optics|detector)", r"^Photodiode branch (fold|cage)", 6),
+    (None, r"^Mains cord into the cabinet", r"^Cabinet gland M20, mains", 4),
+    (None, r"^FT-0 rod collar", r"^Piston rod", 16),
+    (None, r"^Layer camera lens", r"^Layer camera: ", 17),
+    (None, r"^Layer camera: ", r"^(Layer camera wedge|Camera post)", 17),
+    (None, r"^Camera port window's filter", r"^Camera port window,", 17),
+    (None, r"^Gas panel", r"^Argon supply: cylinder stand", 18),
+    (None, r"^Argon supply: (flowmeter regulator|regulator)", r"^Argon supply: (size 300 cylinder|Harris two-cylinder header|header outlet)", 18),
+    (None, r"^Argon supply: (hose|hose ends|pigtail)", r"^Argon supply: (flowmeter regulator|regulator|Harris)", 18),
+    (None, r"^Argon supply: (size 300 cylinder|Harris)", r"^Argon supply: cylinder stand", 26),
+    (None, r"^Argon feed line", r"^Gas panel: 1/4 in. 6061 plate", 18),
+    (None, r"^Exhaust HEPA housing", r"^Exhaust HEPA cradle", 19),
+    (None, r"^Trace sample line", r"^Trace sample: tap fitting", 20),
+    (None, r"^Trace sample: 1/4 in. 316 tube", r"^Trace sample: G-04's fittings", 20),
+    (None, r"^Stage shield", r"^(Carriage bracket and arm|Hopper, |X-LSM carriage)", 25),
+]
+# a fastener that only touches a part (not one it joins): the carriage screws brush the stage shield (Edison 25)
+FJOIN_DROP = [(r"^Bracket screws to the carriage", r"^Stage shield")]
+EDISON_USED = collections.defaultdict(set)      # fix number -> stages it changed the order in
+
+
+def edison_after(stage, nonf, after):
+    for sts, later, earlier, fix in EDISON_AFTER:
+        if sts and stage not in sts:
+            continue
+        L = [d for d in nonf if re.search(later, d)]
+        E = [d for d in nonf if re.search(earlier, d)]
+        for d in L:
+            for e in E:
+                if e != d and not re.search(later, e):
+                    if e not in after[d]:
+                        after[d].add(e)
+                    EDISON_USED[fix].add(stage)
+
+
+# Hold points (Edison's fixes 1, 14, 15, 22, 24, 36, 40): checks that end each stage; nothing is energized before them
+HOLDS = {
+    "S1": ("Hold point: the frame square, level and plumb under load; every joint reached and tight; nothing energized",
+           "tape, level, hex keys", "fixes 1, 3 and 40: de-energized mechanical sign-off before S2 (estimate: diagonals "
+           "within 1 mm, level 0.5 mm/m)"),
+    "S2": ("Hold point: protective earth, then the interlock chain with the laser's emission inhibited; guide laser only",
+           "multimeter, guide laser", "fixes 14 and 15: earth continuity on frame, box, door and cabinet; interlocks, "
+           "E-stop, key and reset proven; the LSO signs off before any process emission"),
+    "FT-0": ("Hold point: gas leak check, O2 monitors calibrated, heater cutout proven, a powder-free hot test",
+             "leak detector, O2 calibration gas", "fixes 18, 21 and 22: within the weakest part's rating; EHS approves "
+             "the exhaust and the powder handling before the first tracks"),
+    "FT-1": ("Hold point: powder-free motion check of both stages, then a dry run of the dose and stroke",
+             "Zaber Launcher", "fixes 24 and 25: limits, home direction and cable travel with the shield on"),
+    "FT-1T3": ("Hold point: the FT-1 checks again for the swapped cassette, nozzle and hopper",
+               "leak detector, Zaber Launcher", "fixes 29 to 31 and 40: every swap repeats the checks it touched"),
+    "FT-1V": ("Hold point: pump-down and leak-rate check of the closed cube; vent path; interlock, gas and heater checks again",
+              "vacuum gauge", "fixes 33 to 36 and 40: each KF joint ring-and-clamp checked; no positive pressure in the cube"),
+}
+
+
 def build_stage(stage, prev_units, units, arrivals, after=None):
     """Steps for one stage: [dict]. prev_units: the stage before's units (or [])."""
     kept, moved, new, gone = U.diff(prev_units, units) if prev_units else ([], [], [u for u in units], [])
@@ -547,6 +629,10 @@ def build_stage(stage, prev_units, units, arrivals, after=None):
                 what=why(dev)[0], why="not in this stage: taken off and put back on the shelf")
     # 1. unpack and stage the stage's boxes
     for b in arrivals:
+        if b.get("pickup"):
+            add(kind="pickup", section="unpack", title=f"Pick up: {b['vendor']} ({b['ids']}), ready {b['arrival']}",
+                units=[], device=b["vendor"], tool="car", prereq=[], support=[], what=b["items"][:120],
+                why="collected on its ship day, 15 minutes from campus: no transit time (Sterling's follow-up)")
         add(kind="unpack", section="unpack", title=f"Unpack: {b['vendor']} ({b['ids']})", units=[], device=b["vendor"],
             tool="box cutter", prereq=[], support=[], what=b["items"][:120],
             why=f"arrived {b['arrival']}{' (picked up at OSH Cut, Spanish Fork)' if b.get('pickup') else ''}; "
@@ -569,7 +655,8 @@ def build_stage(stage, prev_units, units, arrivals, after=None):
     for u in fast:
         i = idx[u["name"]]
         js = [units[j] for j in C.get(i, ())]
-        fjoin[u["name"]] = [v["name"] for v in js if v["kind"] != "fastener"]
+        fjoin[u["name"]] = [v["name"] for v in js if v["kind"] != "fastener"
+                            and not any(re.search(a, u["name"]) and re.search(b, v["name"]) for a, b in FJOIN_DROP)]
         ftnut[u["name"]] = [v["name"] for v in js if v["kind"] == "fastener" and v.get("fkind") in ("tnut", "nut", "washer")]
     # supports: for each device, the touching units below it or the members/large parts it is fixed to
     def supports_of(us):
@@ -616,7 +703,9 @@ def build_stage(stage, prev_units, units, arrivals, after=None):
     done = set(placed_names) | {u["name"] for u in ctx}
     order = []
 
-    after = after or {}
+    after = after if after is not None else {}
+    after = collections.defaultdict(set, {k: set(v) for k, v in after.items()})
+    edison_after(stage, nonf, after)
 
     def ready(d):
         return (all((s in done) or (s not in dev_of) or dev_of.get(s) in order_set for s in sup[d])
@@ -658,8 +747,12 @@ def build_stage(stage, prev_units, units, arrivals, after=None):
             for k, it in enumerate(pend):
                 if item_ready(it):
                     break
-            else:
-                k = 0                                   # a cycle (touching side by side): the lowest goes first
+            else:                                       # a cycle (touching side by side): the lowest goes first,
+                def after_met(it):                      # of those whose explicit order (Edison's fixes) is met
+                    ds_ = mod_devs[it[1:]] if it.startswith("@") else [it]
+                    aft_ = {x for d in ds_ for x in after.get(d, ())} - set(ds_)
+                    return all(x in order_set or x not in nonf for x in aft_)
+                k = next((k_ for k_, it_ in enumerate(pend) if after_met(it_)), 0)
             it = pend.pop(k)
             if it.startswith("@"):
                 ds = mod_devs[it[1:]]
@@ -687,6 +780,9 @@ def build_stage(stage, prev_units, units, arrivals, after=None):
         for f in fast:
             if f["name"] in fdone or f.get("fkind") in ("tnut",):
                 continue
+            if (stage == "S1" and "wood screw" in fastener_spec(f)["type"]
+                    and not any(s_["kind"] == "level" for s_ in steps)):
+                continue                                # anchored to the bench only once square and level (Edison 1)
             if f.get("fkind") in ("washer", "nut") and f["name"] in rides:
                 continue
             j = fjoin[f["name"]]
@@ -780,7 +876,17 @@ def build_stage(stage, prev_units, units, arrivals, after=None):
             in_place.add(u["name"])
             step_of[u["name"]] = st["id"]
 
+    def _level():
+        add(kind="level", section="level", title="Level the frame: a level on both rails, shim the feet",
+            units=[], device="", tool="24 in. level, shims", prereq=[steps[-1]["id"]], support=[],
+            what="leveling", why="the box's floor must be level so the powder layer is even (estimate: 0.5 mm/m); "
+                                 "then the feet are screwed to the bench and the bracket screws tightened in passes")
+        emit_fasteners()                                # the wood screws, now that it is square and level
+
     for kind, m, ds in order:
+        if (stage == "S1" and sec[ds[0]] not in ("frame", "level") and any(s["section"] == "frame" for s in steps)
+                and not any(s["kind"] == "level" for s in steps)):
+            _level()                                    # level once the frame stands, before anything goes on it
         if kind == "module":
             # build on the table: each part, its fasteners among module parts; then the install
             nmod = len(ds)
@@ -819,10 +925,12 @@ def build_stage(stage, prev_units, units, arrivals, after=None):
             tool="hex keys", prereq=[], support=[], what="fasteners", why="(joined parts not found: position from the model)")
         for x in left:
             fdone.add(x)
-    if stage == "S1":
-        add(kind="level", section="level", title="Level the frame: a level on both rails, shim the feet, tighten the wood screws",
-            units=[], device="", tool="24 in. level, shims, #2 Phillips driver", prereq=[], support=[], what="leveling",
-            why="the box's floor must be level so the powder layer is even (estimate: 0.5 mm/m)")
+    if stage == "S1" and not any(s["kind"] == "level" for s in steps):
+        _level()
+    if stage in HOLDS:
+        t_, tool_, why_ = HOLDS[stage]
+        add(kind="check", section="check", title=t_, units=[], device="", tool=tool_, prereq=[steps[-1]["id"]],
+            support=[], what="hold point (Edison's review)", why=why_)
     return steps
 
 
@@ -856,6 +964,12 @@ def arrivals():
     for r in rows:
         by[r["first_stage"]].append(dict(vendor=r["vendor"], ids=r["ids"], items=r["items"], arrival=r["arrival_date"],
                                          cost=r["display"], pickup="OSH Cut" in r["vendor"]))
+    # Sterling's follow-up (2026-12-12): OSH Cut is in Spanish Fork, 15 minutes from campus; its parts are collected on
+    # their ship day (Priority Rush: 2 business days, so ordered Mon Dec 14, ready Wed Dec 16; Standard: Fri Dec 18)
+    by["S1"].append(dict(vendor="OSH Cut, Spanish Fork", ids="MK (flat set)", arrival="2026-12-16",
+                         items="the flat set: laser-cut, bent, tapped and countersunk plates (flat/README.md)",
+                         cost="$1,500-2,500", pickup=True))
+    by["S1"].sort(key=lambda b: b["arrival"])
     return by
 
 
@@ -887,7 +1001,7 @@ def check(all_steps, stage_units):
         for s in steps:
             if s["kind"] in ("module-part", "module-fasten") and s.get("module"):
                 mod_units[s["module"]].update(s["units"])
-            if s["kind"] in ("remove", "unpack", "square", "level", "module-start", "takeoff", "refit"):
+            if s["kind"] in ("remove", "unpack", "pickup", "check", "square", "level", "module-start", "takeoff", "refit"):
                 continue
             us = [um[n] for n in s["units"] if n in um]
             if s["kind"] == "install":

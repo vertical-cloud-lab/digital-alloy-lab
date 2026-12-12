@@ -1,45 +1,23 @@
 {
- "S1": {
-  "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]": [
-   "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) [24]",
-   "Gantry uprights [3]"
-  ],
-  "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]": [
-   "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) [26]",
-   "Gantry uprights [4]"
-  ]
- },
+ "S1": {},
  "S2": {
   "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)": [
    "Dump water lines"
   ],
   "Dump stand (MK-31)": [
    "Dump water lines"
+  ],
+  "Box door (the lid): window bore, camera port": [
+   "Concealed hinges SCE-3918SS (2)",
+   "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
   ]
  },
  "FT-0": {},
- "FT-1": {
-  "Stage shield (MK-12)": [
-   "Carriage bracket and arm (MK-08)",
-   "X-LSM carriage"
-  ]
- },
+ "FT-1": {},
  "FT-1T3": {},
  "FT-1V": {
-  "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]": [
-   "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) [24]",
-   "Gantry uprights [3]"
-  ],
-  "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]": [
-   "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends) [26]",
-   "Gantry uprights [4]"
-  ],
   "Ideal Vacuum 12 in. Cube frame P107540": [
    "Deck plate for the cube, 245 x 245 (MK-01)"
-  ],
-  "Stage shield (MK-12)": [
-   "Carriage bracket and arm (MK-08)",
-   "X-LSM carriage"
   ],
   "Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate": [
    "Cube right plate P108171 (argon in, exhaust, vent)",
