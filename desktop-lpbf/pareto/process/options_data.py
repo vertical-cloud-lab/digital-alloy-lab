@@ -94,9 +94,12 @@ LASERS = [
               "the runner, WebFetch and the Pi rig, so the listing was not opened (one screenshot). High adds $300 for "
               "customs brokerage. Unverified: collimator, hours, label, returns. A web-search snippet for what looks like the "
               "same listing on ebay.de (item 205227463478, US $2,999.90, 'power-on tested but not functionally tested') "
-              "says the seller was away until late October 2025, so the listing may be old: confirm it is live first. "
-              "Another used YLR-300-AC, 'tested', showed at $7,500 in a PicClick snippet (07:55Z; item number not "
-              "found).",
+              "says the seller was away until late October 2025, so the listing may be old. PicClick's mirror of the "
+              "eBay listing, read through the lab rig at 08:40Z, shows it still up: item 205227463478, 'Only 1 left', 7 "
+              "watchers, 0 sold, '695 days for sale on eBay', $2,999.90 Buy It Now + $1,265.80 shipping, eBay Money "
+              "Back Guarantee, seller dy-global (10,792, 100 %), Seoul, ships worldwide, 'selling as it is', 33 kg. "
+              "Another used YLR-300-AC, 'tested', showed at $7,500 in a PicClick snippet at 07:55Z; PicClick's search "
+              "at 08:39Z no longer shows it.",
     ),
     dict(
         option_id="LO-LAS-03", part="laser",
@@ -109,7 +112,12 @@ LASERS = [
         status="estimate", src="g_ylr200ac",
         notes="Google's summary of the eBay listing, read 2026-12-12T06:56Z: $2,499.99 or Best Offer + $99.99 shipping, "
               "seller 99.4 % positive; listing not opened (eBay blocked). The high end is the $5,999.00 Buy It Now another "
-              "result showed for the same model. 700 W input (GoPhotonics, PR 376).",
+              "result showed for the same model. 700 W input (GoPhotonics, PR 376). PicClick's eBay mirror, searched "
+              "through the lab rig at 08:39-08:41Z, does NOT show this listing, so it may have ended: it shows a "
+              "YLR-200-AC-Y11 'New - Open box' at $5,999.00 or offer (item 226967377561, Perkasie PA, seller with 8 "
+              "ratings, ships to US), a Rofin-Baasel YLR-200-AC 'without laser head' at $4,960.02, and the same PA "
+              "seller's used 'YLR-200 Laser System' at $3,200 (item 226958221337, 2 units, variant not given: ask "
+              "whether it is the AC model before counting it as 120 V).",
     ),
     dict(
         option_id="LO-LAS-04", part="laser",
@@ -353,11 +361,14 @@ HEADS = [
                       cooling="water 5 L/min and mirror air 20 L/min standard; drift specified without water at "
                               "constant load (SCANLAB 12/2014)", spot_um_f254=spot_um(5.0),
                       br_r_1uW_mm=round(br_r_limit(300, 5.0), 1)),
-         status="quote", source_url="https://www.ebay.com/itm/358291508540", read_utc="2026-12-11T15:36Z",
-         notes="Listing as read on 2026-12-11 (US $1,286.29 or Best Offer + $53.73 UPS Ground, 30-day returns): not "
-               "re-read on 2026-12-12 because eBay refuses this runner and the lab Pi's exit (one screenshot kept). "
-               "A Google search for the item number through the rig (2026-12-12T07:32:45Z) found no match, so whether "
-               "it is still listed is unknown. High cost adds $300 for a return or repair risk. The design head (FT-1)."),
+         status="quote", source_url="https://www.ebay.com/itm/358291508540", read_utc="2026-12-12T08:43Z",
+         notes="Listing as read on 2026-12-11 (US $1,286.29 or Best Offer + $53.73 UPS Ground, 30-day returns). eBay "
+               "refuses this runner and the lab Pi's exit (one screenshot kept), and a Google search for the item number "
+               "through the rig (07:32:45Z) found no match, but PicClick's mirror of the listing, read through the rig "
+               "at 2026-12-12T08:43:12Z, shows it still up: $1,286.29 Buy It Now or Best Offer, 30-day returns, 'Only 1 "
+               "left', 0 sold, 282 days listed, seller athomemarket (93,189, 99.9 %), Leander TX. The same search shows "
+               "15 hurrySCAN 25 listings at $1,075-1,910, so the head isn't scarce. High cost adds $300 for a return or "
+               "repair risk. The design head (FT-1)."),
 ]
 
 LENSES = [
@@ -369,18 +380,19 @@ LENSES = [
          safety_notes="Back reflection with the lens axis 30 mm off the plate's centre: under 1 uW on every plate; "
                       "the Ø40's nearest point (10 mm) clears the 9.5 mm line by only 0.5 mm (process rows).",
          metrics=lens_metrics(254.4, "157 x 157", T=0.96, k_note=K288_NOTE),
-         status="quote", source_url="https://www.ebay.com/itm/298724791756", read_utc="2026-12-11T15:41Z",
-         notes="Listing as read on 2026-12-11 ($539.99 or Best Offer, free delivery, 30-day returns): not re-read "
-               "2026-12-12 (eBay blocked); Google still indexes it under its item number (through the rig, "
-               "2026-12-12T07:32:50Z, no price shown). Data sheet: Excelitas O-LM_DS-4401-288-000-20. Only needed if "
-               "the head's own objective is the wrong focal length."),
+         status="quote", source_url="https://www.ebay.com/itm/298724791756", read_utc="2026-12-12T08:43Z",
+         notes="Listing as read on 2026-12-11 ($539.99 or Best Offer, free delivery, 30-day returns). eBay blocks the "
+               "rig; PicClick's mirror, read through the rig at 2026-12-12T08:43:27Z, shows it still up: $539.99 (was "
+               "$599.99) Buy It Now or Best Offer, 30-day returns and a 30-day warranty, 'Only 1 left', seller "
+               "maverickindustrialsales (36,802, 100 %), Baroda MI, ships within 24 h. Data sheet: Excelitas "
+               "O-LM_DS-4401-288-000-20. Only needed if the head's own objective is the wrong focal length."),
 ]
 
 CARDS = [
     dict(option_id="LO-CARD-01", part="card",
          description="SCANLAB RTC4 PCIe, used: drives XY2-100 heads natively; 16-bit field, 10-bit analog out",
          vendor="eBay (Sacramento CA)", part_numbers="SCANLAB RTC4 PCIe (eBay 366737163447); parts.csv L5b", qty=1,
-         cost=listing(400.0, 8.80, 150.0), lead=(3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2]),
+         cost=listing(340.0, 8.80, 150.0), lead=(3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2]),
          byu_hours=4.0, safety_pass="yes",
          safety_notes="Laser gate and analog power come from the card; the hardware interlock loop stays independent "
                       "of it (control/README.md section 5).",
@@ -389,12 +401,14 @@ CARDS = [
                       os="SCANLAB's current RTC4 package (2023-11-02, DLL 460) lists drivers for Windows 10/8/7, "
                          "not 11 (the controls run's read: claude/pareto-controls-20261212, reads.csv "
                          "scanlab_rtc4_sw)"),
-         status="quote", source_url="https://www.ebay.com/itm/366737163447", read_utc="2026-12-11T15:41Z",
-         notes="Listing as read on 2026-12-11 ($400 + $8.80, 30-day returns, buyer pays return): not re-read "
-               "2026-12-12 (eBay blocked); a Google search for the item number through the rig (07:32:54Z) found no "
-               "match, so whether it is still listed is unknown. The design card. Install the RTC4 driver on the "
-               "chosen PC before the card arrives: a new PC runs Windows 11, which SCANLAB's RTC4 package doesn't "
-               "list (the controls run's README has the fallbacks)."),
+         status="quote", source_url="https://www.ebay.com/itm/366737163447", read_utc="2026-12-12T08:43Z",
+         notes="Listing as read on 2026-12-11 ($400 + $8.80, 30-day returns, buyer pays return). eBay blocks the rig, "
+               "and a Google search for the item number (07:32:54Z) found no match, but PicClick's mirror, read through "
+               "the rig at 2026-12-12T08:43:19Z, shows it still up and cheaper: $340.00 Buy It Now, 30-day returns, "
+               "'Only 1 left', seller anddel-3237 (5,397, 97.9 %), Sacramento CA (shipping not shown; the 12-11 $8.80 "
+               "kept). The same search shows other RTC4 PCIe cards from $340 to $1,394. The design card. Install the "
+               "RTC4 driver on the chosen PC before the card arrives: a new PC runs Windows 11, which SCANLAB's RTC4 "
+               "package doesn't list (the controls run's README has the fallbacks)."),
     dict(option_id="LO-CARD-02", part="card",
          description="SCANLAB RTC4, used, from Shenzhen (title doesn't say PCIe: ask for a label photo)",
          vendor="eBay (Shenzhen, China)", part_numbers="SCANLAB RTC4 (eBay 262895422259); parts.csv L5c", qty=1,
