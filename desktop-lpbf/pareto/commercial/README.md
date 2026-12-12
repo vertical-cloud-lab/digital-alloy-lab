@@ -354,7 +354,7 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
 
 ## Machines checked but not costed
 
-The research passes and the marketplace reads found 49 machines and listings that this folder doesn't cost. They are in
+The research passes and the marketplace reads found 51 machines and listings that this folder doesn't cost. They are in
 [`out/checked.md`](out/checked.md) (and [`out/checked.csv`](out/checked.csv)), written from [`checked.py`](checked.py) with `bars.py`'s E8 fit for each one.
 
 - **No published price:**
@@ -397,6 +397,8 @@ The research passes and the marketplace reads found 49 machines and listings tha
   - an Avimetal MT100 whose $2,900 is a deposit;
   - a Chamlion NCL-M1100 at "$10,000–100,000".
 - **Sold:** a 2015 Mlab cusing R in Sweden (Exapro, price on request, with a glove-box trolley) is marked sold.
+- **Used, no price:** a 2016 EOS M 100 in Finland (resale.info; "missing a filter, which is required for operation")
+  and a ProX 100 DMP Dental somewhere in Europe (Multistation).
 - **Not LPBF:** Studio 3e8's Mesa 1 ($3,500 on Kickstarter to Jan 15, 2027; first shipments expected in Q4 2027)
   sinters metal powder in a built-in furnace, with no laser.
 - **Open designs, not sold:** DTU's OpenAM-PBF and TUM's reAM250.
@@ -428,6 +430,7 @@ on any site.
 | Aucto, Surplex, Troostwijk, Kitmondo, GSA Auctions | No usable search: a redirect, an empty page or a 404. |
 | amikon (Borken, Germany) | Its laser-sinter category (8 pages, all read) has 35 items in stock. The metal LPBF ones are an SLM 280, two SLM 500s, an X Line 2000R, a Concept Laser M2, a LASERTEC 30 SLM and an M 270. amikon's address is in Borken, so it appears to be the Borken dealer whose M 270 and LASERTEC 30 are costed here. Nothing compact is in stock. The other 121 items are marked sold, among them the Realizer SLM 50, two AM250s, three TruPrint 1000s, an SLM 125, an M 270 Dental, a Phenix PM100 and an ORLAS Creator RA. |
 | EquipNet | A ProX DMP 200 listing had ended. |
+| Others found by the retry's web searches | resale.info: a 2016 EOS M 100 in Finland (price on request, "missing a filter"), and a MYSINT 100 auction page that now says "not found". Multistation Second Life: a ProX 100 DMP Dental in Europe (price on request). AIM Equipment: a 2014 ProX DMP 200 in Arizona, no longer available. Machineseeker: a TruPrint 1000 listed without its laser and a TruPrint 1000 Basic Edition (green laser), both gone (404). |
 | eBay | An error page to the BYU network, so eBay wasn't used. |
 | BidSpotter | A "confirm you are human" check. The run stopped there. |
 
@@ -477,7 +480,8 @@ on any site.
   machines for sale, EOS M 270/M 280 scanners or lasers sold apart from the machine, and university surplus
   auctions of SLM machines. They found only whole machines already covered here, a 2015 Mlab cusing R in Sweden
   that is marked sold, an ended resale.info auction of a MYSINT 100 (its page now says "not found") and the open
-  designs already listed. That still isn't proof that none exists.
+  designs already listed. A later search turned up a TruPrint 1000 listed on Machineseeker without its laser, the
+  nearest thing to a frame, but the listing is gone (404). That still isn't proof that none exists.
 
 ## What the literature check added
 
@@ -797,7 +801,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
-| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 49 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
+| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 51 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
 | [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller and its marketplace record, condition, maker service, software, aluminum |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |

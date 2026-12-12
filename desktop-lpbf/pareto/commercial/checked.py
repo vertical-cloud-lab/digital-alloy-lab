@@ -280,6 +280,18 @@ CHECKED = [
          why="marked sold on the listing page; as-is, where-is, still installed, buyer collects",
          src=["https://www.exapro.com/concept-laser-gmbh-mlab-cusing-r-lpbf-p261106108/"],
          read="2026-12-12T10:57:08Z (rig; found by this run's retry)"),
+    dict(make="EOS (DE), resale.info", model="M 100 (2016)", status="used (listing; Finland; verified seller)",
+         laser="200 W Yb fiber", shape="round", bx=100, by=None, bz=95, gas="np",
+         supply="230 V 1~/N/PE or 200-240 V 2~/PE", size="570 kg", price="on request", lead="np",
+         why="no price; 'fully functioning, but currently missing a filter, which is required for operation'. The "
+             "same model as the three M 100s costed here (about $102,500-147,500 all-in)",
+         src=["https://www.resale.info/en/eos-m-100-3d-printers/No-168126973"], read="2026-12-12T11:21:59Z (rig; this run's retry)"),
+    dict(make="3D Systems (US), Multistation", model="ProX 100 DMP Dental (ref. M190302)", status="used (listing; 'Europe')",
+         laser="np", shape="rect", bx=100, by=100, bz=80, gas="np", supply="np", size="np", price="on request", lead="np",
+         why="no price, year or country; CoCr dental. The ProX DMP 100 in Wales and the 2014 ProX 100 V2 in Istanbul are "
+             "costed",
+         src=["https://www.multistation.com/second-life/product/3d-systems-prox100-dmp-dental/"],
+         read="2026-12-12T11:22:25Z (rig; this run's retry)"),
     # ------------------------------------------------------------------ open designs (not sold)
     dict(make="DTU (DK)", model="OpenAM-PBF (open design, CERN-OHL-P)", status="open design, updated Jan 2024; not sold",
          laser="300 W", shape="rect", bx=250, by=150, bz=None, gas="nf", supply="nf", size="nf",
