@@ -108,31 +108,44 @@ def plate():
 
 def hopper():
     """Discharge out of the slit against time: real size (DEME) beside the coarse-grained LAMMPS runs."""
-    panels = [("motor on, 12 V", [("hopper_t3_12V_l4_t_end0.4_z_top0.007.json", "LAMMPS l = 4", ":"),
-                                  ("hopper_t3_12V_l6_t_end0.8_z_top0.007.json", "LAMMPS l = 6", "--")],
-               "hopper_deme_t3_12V_W0.00025_t_end0.3.json"),
-              ("motor off", [("hopper_t3_off_l6_t_end0.4_z_top0.007.json", "LAMMPS l = 6", "--")],
-               "hopper_deme_t3_off_W0.00025_t_end0.2.json"),
-              ("12 V, braked at 0.15 s", [("hopper_t3_12V_l6_t_end0.5_z_top0.007_t_off0.15.json", "LAMMPS l = 6", "--")],
-               "hopper_deme_t3_12V_W0.00025_t_off0.15_t_end0.3.json")]
-    fig, axs = plt.subplots(1, 3, figsize=(11, 3.1), constrained_layout=True, sharey=True)
-    for ax, (title, lams, dname) in zip(axs, panels):
+    T0 = 0.04                       # both codes settle 0.04 s with the plug in; time is shown from pulling it
+    panels = [("motor on, 12 V",
+               [("hopper_t3_12V_l4_t_end0.4_z_top0.007.json", "LAMMPS l = 4", ":"),
+                ("hopper_t3_12V_l6_t_end0.8_z_top0.007.json", "LAMMPS l = 6", "--")],
+               [("hopper_deme_t3_12V_W0.00025_t_end0.3.json", "DEME, real size", "-"),
+                ("hopper_deme_t3_12V_W0.0005_t_end0.2.json", "DEME, slice twice as wide", "-.")], None),
+              ("motor off, base lot (Γ 1)",
+               [("hopper_t3_off_l6_t_end0.4_z_top0.007.json", "LAMMPS l = 6", "--")],
+               [("hopper_deme_t3_off_W0.00025_t_end0.2.json", "DEME, real size", "-")], None),
+              ("motor off, free-flowing lot (Γ 0.5)",
+               [("hopper_t3_off_l6_t_end0.4_z_top0.007_gamma_w0.5.json", "LAMMPS l = 6", "--")],
+               [("hopper_deme_t3_off_gamma_w0.5_W0.00025_t_end0.3.json", "DEME, real size", "-")], None),
+              ("12 V, braked at 0.15 s",
+               [("hopper_t3_12V_l6_t_end0.5_z_top0.007_t_off0.15.json", "LAMMPS l = 6", "--")],
+               [("hopper_deme_t3_12V_W0.00025_t_off0.15_t_end0.3.json", "DEME, real size", "-")], 0.15)]
+    fig, axs = plt.subplots(1, 4, figsize=(13, 3.2), constrained_layout=True, sharey=True)
+    for ax, (title, lams, demes, t_off) in zip(axs, panels):
         style(ax)
         for f, lab, ls in lams:
             r = load(f)
             if r:
-                ax.plot(r["series"]["tf"], r["series"]["discharged_mg_per_mm"], color=LAMMPS, lw=2, ls=ls, label=lab)
-        r = load(dname)
-        if r:
-            ax.plot(r["series"]["tf"], r["series"]["discharged_mg_per_mm"], color=DEME, lw=2,
-                    label="DEME, real size")
+                ax.plot(np.array(r["series"]["tf"]) - T0, r["series"]["discharged_mg_per_mm"], color=LAMMPS, lw=2,
+                        ls=ls, label=lab)
+        for f, lab, ls in demes:
+            r = load(f)
+            if r:
+                ax.plot(np.array(r["series"]["tf"]) - T0, r["series"]["discharged_mg_per_mm"], color=DEME, lw=2,
+                        ls=ls, label=lab)
+        if t_off is not None:
+            ax.axvline(t_off, color=INK2, lw=1, ls=":")
+            ax.text(t_off + 0.008, 0.97, "brake", fontsize=8, color=INK2, va="top", transform=ax.get_xaxis_transform())
         ax.set_xlim(0, 0.8)
-        ax.set_xlabel("time from switching the motor on (s)", fontsize=8, color=INK2)
+        ax.set_xlabel("time from pulling the plug (s)", fontsize=8, color=INK2)
         ax.set_title(title, fontsize=9, color=INK, loc="left")
-        ax.legend(frameon=False, fontsize=8, labelcolor=INK, loc="upper left")
+        ax.legend(frameon=False, fontsize=7.5, labelcolor=INK, loc="upper left" if t_off is None else "center right")
     axs[0].set_ylabel("out of the slit (mg per mm of slit)", fontsize=8, color=INK2)
-    fig.suptitle("T3 hopper, 1.5 mm slit: what leaves the slit, real-size slices (DEME) against coarse grains (LAMMPS)",
-                 fontsize=10, color=INK, x=0.01, ha="left")
+    fig.suptitle("T3 hopper, 1.5 mm slit: what leaves the slit, real-size slices (DEME, 0.25 mm wide) against "
+                 "coarse grains (LAMMPS)", fontsize=10, color=INK, x=0.01, ha="left")
     p = os.path.join(OUT, "hopper_deme_vs_lammps.png")
     fig.savefig(p, dpi=150)
     print("wrote", p)
