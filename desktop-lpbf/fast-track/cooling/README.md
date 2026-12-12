@@ -72,8 +72,8 @@ Each device, from its maker's documents where they could be read (the full quote
 | Beam dump (L9: EKSMA 990-0820 = Standa 10BDWC01-2), power checks only | 400–500 | 2 (L9's plan: 1.43 for a 4 K rise) | 5–35 (estimate) | under 4 (estimate) | not published | [EKSMA](https://eksmaoptics.com/optical-systems/beam-dumps/water-cooled-beam-dump-990-0820/), [Standa](https://standa.lt/products/catalog/lasers_laser_accessories?item=372): "best suited for beams of up to 1 kW"; flow and pressure not published |
 
 So the loop is sized for 2.5 kW at 11.5 L/min, held at 22 °C and run at 2 bar at the laser's inlet. That covers every
-water-cooled laser here, the scan head and the dump together. Only the Raycus would need more, and the loop's flow
-cap could be raised for it.
+water-cooled laser here, the scan head and the dump together. Only the Raycus would need more: 8 L/min for the laser alone and a 25 °C set point,
+so it would take the 240 gph Procon (115B240F31XX, 15 L/min).
 
 ## 2. The loop
 
@@ -90,7 +90,7 @@ flowchart LR
     TANK["Reservoir 5 gal<br/>low-level switch"] --> PUMP["Procon 190 gph pump<br/>bypass; relief 3.1 bar"] --> FIL["5 µm filter"] --> HXL["HX (loop side)"] --> RTD["Pt100 → SOLO PID<br/>22 °C; trips 20.5 / 25.5 °C"] --> MAN["Manifold, 2 bar"]
   end
   CHK -->|"insulated return"| BR
-  HXB -. "heat" .- HXL
+  HXL -. heat .-> HXB
   MAN --> FS1["Flow switch 1"] --> LASER["Laser<br/>(water-cooled lasers only)"] --> TANK
   MAN --> FS2["Flow switch 2"] --> HEAD["Scan head"] --> TANK
   MAN --> NV["Needle valve"] --> DUMP["Beam dump<br/>(power checks)"] --> TANK
@@ -151,7 +151,8 @@ SOLO that droops 1–2 K with load), and a mixed-bed DI side stream (W21, $43), 
   needs 0.57 bar, or the next larger body on the same actuator.
 - **The atomizer:** at full duty the fast track takes 2.8 L/min, 19 % of the atomizer's 15 L/min. It also adds 25 %
   of the atomizer's 10 kW to the plant. If both run off one branch, that branch's friction loss rises about 41 % while
-  both run. The globe valve, set once against the rotameter, caps the fast track's draw.
+  both run. The globe valve, set once against the rotameter, caps the fast track's draw. The return comes back at about
+  20–23 °C, 10–17 K above the supply, which suits a chilled-water plant.
 - **Loop side:** laser 4.5 L/min at 2.0 bar (IPG: 1.5–3.5), head 5 L/min, dump 2 L/min. The pump makes 2.3 bar and
   12.2 L/min. The bypass returns the rest to the tank, and the relief at 3.1 bar sits under IPG's 3.5 bar and
   SCANLAB's 4 bar. A 24 V D5 pump can't push the head and the dump together (0.32 bar against 0.63), so the Procon
@@ -183,8 +184,8 @@ under 70 %.
 The fast track's safety chain is the Omron G9SE-201 ([`../control/README.md`](../control/README.md) §1). The
 cooling string goes in series with the chain's other contacts through one force-guided relay, K5:
 
-1. **In series, holding K5's coil (24 V):** flow switch 1 (laser branch; it opens below 1.0 gpm, toward IPG's
-   3.5 L/min minimum), flow switch 2 (scan head), the tank's low-level switch, the SOLO's alarm 1 (low, 20.5 °C) and
+1. **In series, holding K5's coil (24 V):** flow switch 1 (laser branch; set at 1.0 gpm, 3.8 L/min, rising: check at
+   commissioning that it opens above IPG's 3.5 L/min on falling flow, or use the 1.5 gpm model), flow switch 2 (scan head), the tank's low-level switch, the SOLO's alarm 1 (low, 20.5 °C) and
    alarm 2 (high, 25.5 °C), both set fail-safe, and the leak detector's first contact.
 2. **K5's two NO contacts** are in the G9SE's two input channels. Any break in the string opens both of the laser's
    interlock loops in hardware.
@@ -218,8 +219,9 @@ For an air-cooled laser, flow switch 1 is left out and its position jumpered at 
    building flow on its rotameter; it should be under 8 L/min.
 5. **Run it with the atomizer heating**, and watch the atomizer's coolant temperature on its controller. If it's
    higher than without the fast track, tell Facilities.
-6. Trip test each contact in the string (pull each flow switch's lead, lift the float, wet the leak probe, set each
-   alarm across the reading), and check that the G9SE drops both loops each time.
+6. Trip test each contact in the string (close each branch's needle valve until its flow switch opens, and read the
+   flow it opens at; lift the float; wet the leak probe; set each alarm across the reading), and check that the G9SE
+   drops both loops each time.
 
 ## 3. Against buying a chiller
 
@@ -250,7 +252,7 @@ The chiller candidates and their fit to each configuration are in [`out/sizing.m
 | Outage or shutdown | the laser trips 1.6–2.9 min after the building water stops; a build in progress is lost. Depends on the plant's shutdown schedule and winter operation (question 5) | depends only on the room's power |
 | The atomizer | takes 2.8 L/min (19 %) from its branch; capped by the globe valve; commissioning checks the atomizer's coolant temperature | no effect |
 | Facilities | a plumbing tie-in to the chilled-water system: approval and work order (question 7) | an electrical work order, a revision to R4939 |
-| Headroom | the 40-plate exchanger holds 22 °C at 2.5 kW to a 14.7 °C supply with 8 L/min; a 1 kW laser later would need about 4 kW and the same skid | 3.14 kW |
+| Headroom | the 40-plate exchanger holds 22 °C at 2.5 kW up to a 14.7 °C supply with 8 L/min, and covers 3 kW (3.6 L/min at 7 °C; 11 L/min with half the heat transfer). A 1 kW laser (about 4 kW) would need a larger exchanger and pump | 3.14 kW |
 
 ### 3.2 Air-cooled 300 W laser (FT-1, FT-1T3, FT-1V; FT-0 if it takes the same laser)
 

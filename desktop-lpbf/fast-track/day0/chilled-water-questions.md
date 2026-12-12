@@ -20,7 +20,7 @@ it. Questions 8–12 shape the details.
   the machine is off or the leak sensor trips. Next come a globe valve set once to **cap the draw at 8 L/min**, a
   modulating control valve, the heat exchanger (316 stainless plates, copper braze), a rotameter and a check valve on
   the return.
-- **Typical draw: about 3 L/min at full load** (2.5 kW at a 7 °C supply), returning at about 15–20 °C. That is about
+- **Typical draw: about 3 L/min at full load** (2.5 kW at a 7 °C supply), returning at about 20–23 °C. That is about
   1.4 L/min over a normal build, and none when the machine is off.
 
 ## The questions (citing work order R4939)
@@ -30,8 +30,8 @@ it. Questions 8–12 shape the details.
 2. **Supply temperature.** What is the chilled-water supply temperature at CB 154, design and actual, in summer and
    winter? Is there a reset schedule, and what are the warmest and coldest it reaches? The loop holds 22 °C with a
    supply up to about 10 °C at 4 L/min, or 15 °C at 8 L/min.
-3. **Return.** Do you require a minimum return temperature or a minimum ΔT? Ours would be about 8–13 K above the
-   supply. Do you limit how warm the return may be?
+3. **Return.** Do you require a minimum return temperature or a minimum ΔT? Ours would come back at about 20–23 °C,
+   10–17 K above the supply. Do you limit how warm the return may be?
 4. **Pressure.** What are the static pressure and the **supply-to-return differential** at the atomizer's branch? The
    atomizer's sheet says 4–5 bar. Our control valve needs at least 0.1 bar of differential, and 0.6 bar to be safe.
 5. **Availability.** Does the chilled-water plant run 24/7 all year? How often is it shut down for maintenance, for
@@ -65,7 +65,7 @@ it. Questions 8–12 shape the details.
 > The branch would feed our own closed loop through a brazed-plate heat exchanger, so building water never enters
 > the laser. The skid has a normally closed solenoid valve that shuts on a leak or when the machine is off, a drip
 > tray with a leak sensor, a check valve, and a globe valve capping the draw at 8 L/min. The typical draw is about
-> 3 L/min, returning at 15–20 °C.
+> 3 L/min, returning at about 20 °C.
 >
 > Could you tell us:
 > 1. whether the atomizer's branch can supply another 3–8 L/min (up to 2.5 kW) continuously while the atomizer
