@@ -1,0 +1,168 @@
+{
+ "file": "desktop-lpbf/fast-track/video/v3/out/fast-track-progression-v3.mp4",
+ "frames": 20058,
+ "fps": 30,
+ "seconds": 668.6,
+ "bytes": 140516388,
+ "chapters": [
+  "0:00 Day 0: the orders go out",
+  "0:43 S1: optics bench",
+  "1:33 S2: box closed round the beam",
+  "2:27 FT-0: single tracks",
+  "4:01 FT-1: purge-box LPBF on the \u00d840",
+  "5:15 FT-1T3: the three-bar plate",
+  "6:16 FT-1's upgrade: the doser bridge",
+  "6:40 FT-1V: the same cassette in a 12 in. vacuum cube, pump-purge",
+  "10:00 The step to the full machine (PR 266)",
+  "10:44 Milestones and spend"
+ ],
+ "shots": [
+  {
+   "chapter": 0,
+   "shot": "room",
+   "start_s": 0.0,
+   "seconds": 12.0
+  },
+  {
+   "chapter": 0,
+   "shot": "staging",
+   "start_s": 12.0,
+   "seconds": 31.7
+  },
+  {
+   "chapter": 1,
+   "shot": "staging",
+   "start_s": 43.7,
+   "seconds": 7.03
+  },
+  {
+   "chapter": 1,
+   "shot": "optics",
+   "start_s": 50.73,
+   "seconds": 33.44
+  },
+  {
+   "chapter": 1,
+   "shot": "target",
+   "start_s": 84.17,
+   "seconds": 9.5
+  },
+  {
+   "chapter": 2,
+   "shot": "staging",
+   "start_s": 93.67,
+   "seconds": 5.0
+  },
+  {
+   "chapter": 2,
+   "shot": "box",
+   "start_s": 98.67,
+   "seconds": 48.4
+  },
+  {
+   "chapter": 3,
+   "shot": "staging",
+   "start_s": 147.07,
+   "seconds": 9.93
+  },
+  {
+   "chapter": 3,
+   "shot": "core",
+   "start_s": 157.0,
+   "seconds": 70.13
+  },
+  {
+   "chapter": 3,
+   "shot": "well",
+   "start_s": 227.13,
+   "seconds": 14.47
+  },
+  {
+   "chapter": 4,
+   "shot": "staging",
+   "start_s": 241.6,
+   "seconds": 6.63
+  },
+  {
+   "chapter": 4,
+   "shot": "core",
+   "start_s": 248.23,
+   "seconds": 39.97
+  },
+  {
+   "chapter": 4,
+   "shot": "well",
+   "start_s": 288.2,
+   "seconds": 27.67
+  },
+  {
+   "chapter": 5,
+   "shot": "staging",
+   "start_s": 315.87,
+   "seconds": 7.1
+  },
+  {
+   "chapter": 5,
+   "shot": "core",
+   "start_s": 322.97,
+   "seconds": 42.43
+  },
+  {
+   "chapter": 5,
+   "shot": "well (T3)",
+   "start_s": 365.4,
+   "seconds": 10.87
+  },
+  {
+   "chapter": 6,
+   "shot": "staging",
+   "start_s": 376.27,
+   "seconds": 5.4
+  },
+  {
+   "chapter": 6,
+   "shot": "well (T3)",
+   "start_s": 381.67,
+   "seconds": 18.66
+  },
+  {
+   "chapter": 7,
+   "shot": "staging",
+   "start_s": 400.33,
+   "seconds": 6.2
+  },
+  {
+   "chapter": 7,
+   "shot": "cube",
+   "start_s": 406.53,
+   "seconds": 193.87
+  },
+  {
+   "chapter": 8,
+   "shot": "full machine",
+   "start_s": 600.4,
+   "seconds": 7.5
+  },
+  {
+   "chapter": 8,
+   "shot": "drift",
+   "start_s": 607.9,
+   "seconds": 8.0
+  },
+  {
+   "chapter": 8,
+   "shot": "full machine, right",
+   "start_s": 615.9,
+   "seconds": 28.3
+  },
+  {
+   "chapter": 9,
+   "shot": "room",
+   "start_s": 644.2,
+   "seconds": 24.4
+  }
+ ],
+ "shot_median_s": 13.235,
+ "shot_min_s": 5.0,
+ "composed_s": 1134.6
+}

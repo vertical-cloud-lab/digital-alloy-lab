@@ -1,0 +1,10 @@
+0:00 Day 0: the orders go out
+0:43 S1: optics bench
+1:33 S2: box closed round the beam
+2:27 FT-0: single tracks
+4:01 FT-1: purge-box LPBF on the Ø40
+5:15 FT-1T3: the three-bar plate
+6:16 FT-1's upgrade: the doser bridge
+6:40 FT-1V: the same cassette in a 12 in. vacuum cube, pump-purge
+10:00 The step to the full machine (PR 266)
+10:44 Milestones and spend

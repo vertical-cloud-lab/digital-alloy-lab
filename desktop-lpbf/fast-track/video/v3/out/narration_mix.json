@@ -1,0 +1,56 @@
+{
+ "lufs_before": -17.9,
+ "target": -16.0,
+ "passages": {
+  "0": {
+   "start_s": 1.2,
+   "seconds": 41.7,
+   "chapter_end_s": 43.7
+  },
+  "1": {
+   "start_s": 44.9,
+   "seconds": 25.94,
+   "chapter_end_s": 93.67
+  },
+  "2": {
+   "start_s": 94.87,
+   "seconds": 32.48,
+   "chapter_end_s": 147.07
+  },
+  "3": {
+   "start_s": 148.27,
+   "seconds": 19.58,
+   "chapter_end_s": 241.6
+  },
+  "4": {
+   "start_s": 242.8,
+   "seconds": 32.57,
+   "chapter_end_s": 315.87
+  },
+  "5": {
+   "start_s": 317.07,
+   "seconds": 19.16,
+   "chapter_end_s": 376.27
+  },
+  "6": {
+   "start_s": 377.47,
+   "seconds": 22.08,
+   "chapter_end_s": 400.33
+  },
+  "7": {
+   "start_s": 401.53,
+   "seconds": 24.19,
+   "chapter_end_s": 600.4
+  },
+  "8": {
+   "start_s": 601.6,
+   "seconds": 41.79,
+   "chapter_end_s": 644.2
+  },
+  "9": {
+   "start_s": 645.4,
+   "seconds": 22.4,
+   "chapter_end_s": 668.6
+  }
+ }
+}
