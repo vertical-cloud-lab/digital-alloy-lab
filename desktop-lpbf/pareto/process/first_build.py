@@ -1,0 +1,63 @@
+"""A first-build ladder for the 300 W laser (issue 390): five density cubes on the Ø40 plate (the repo's first build:
+three 10 mm and two 5 mm cubes) that bracket the model's in-focus set and the defocused spot Edison's review
+recommends (100-120 um), so the first coupons answer the open question (keyhole margin at 76 um) directly.
+
+Each cube's set is the model's fastest point with margins (process_pareto.case: King <= 22.5, Tang <= 0.45, hatch
+>= 50 um) at the spot and power cap given, optics as drawn (0.87). Writes out/first_build.md and .json.
+
+    python3 desktop-lpbf/pareto/process/first_build.py
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import process_pareto as PP  # noqa: E402
+
+M = PP.M
+LADDER = [   # (cube, spot um or None = focus, power cap at the powder W or None = the laser x optics, why)
+    ("A (10 mm)", None, None, "the model's in-focus set: the baseline the keyhole question is about"),
+    ("B (10 mm)", 110.0, None, "Edison's single change: defocus to about 110 um, full power"),
+    ("C (10 mm)", 110.0, 235.0, "the same spot 10 % lower in power: the window's middle, not its top"),
+    ("D (5 mm)", 150.0, None, "IPG's 2.5 mm collimator spot (152 um) made by defocus: the largest useful spot"),
+    ("E (5 mm)", None, 215.0, "in focus at King ~19: further from keyhole, slower, a density reference"),
+]
+
+
+def main():
+    rows = []
+    for cube, spot, cap, why in LADDER:
+        c = PP.case("AlSi10Mg", "YLR-300-AC", "f254", 30.0, spot_override_um=spot, P_cap=cap)
+        b = c["best"]
+        rows.append(dict(cube=cube, spot_um=round(c["spot_um"], 1), defocus_mm=round(c["defocus_mm"], 2),
+                         P_powder_W=round(b["P_W"], 1), P_laser_W=round(b["P_W"] / c["optics_T"], 1),
+                         v_m_s=b["v_m_s"], hatch_um=round(b["hatch_um"]), pool_W_um=round(b["W_um"]),
+                         pool_D_um=round(b["D_um"]), D_over_W=round(b["D_um"] / b["W_um"], 2), king=round(b["king"], 1),
+                         Ev_J_mm3=round(b["Ev_J_mm3"], 1), rate_cm3_h=round(b["build_rate_cm3_h"], 2),
+                         window_W=round(c["density_window"]["width_W"]), why=why))
+    M.flush()
+    (HERE / "out" / "first_build.json").write_text(json.dumps(rows, indent=1))
+    L = ["# First-build ladder at 300 W: five AlSi10Mg density cubes on the Ø40 plate",
+         "",
+         "Made by [`first_build.py`](../first_build.py) with the process model as in [`process_pareto.py`](../process_pareto.py)"
+         " (calibrated Eagar-Tsai, King <= 22.5, Tang <= 0.45, hatch >= 50 um, 30 um layers, plate 200 C, optics as drawn "
+         "0.87). Defocus is from the f = 254.4 focus (Rayleigh range 3.9 mm); either side of focus gives the same spot.",
+         "",
+         "| Cube | Spot (um) | Defocus (mm) | Power at the powder / at the laser (W) | Speed (m/s) | Hatch (um) | "
+         "Pool W x D (um), D/W | King | E_v (J/mm3) | Rate (cm3/h) | Why |",
+         "|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---|"]
+    for r in rows:
+        L.append(f"| {r['cube']} | {r['spot_um']} | {r['defocus_mm']} | {r['P_powder_W']} / {r['P_laser_W']} | "
+                 f"{r['v_m_s']} | {r['hatch_um']} | {r['pool_W_um']} x {r['pool_D_um']}, {r['D_over_W']} | {r['king']} | "
+                 f"{r['Ev_J_mm3']} | {r['rate_cm3_h']} | {r['why']} |")
+    L += ["", "Read the cubes' density (Archimedes, then one section each) before the bars: if B and D are as dense as A "
+              "or denser, run the bars defocused.", ""]
+    (HERE / "out" / "first_build.md").write_text("\n".join(L))
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

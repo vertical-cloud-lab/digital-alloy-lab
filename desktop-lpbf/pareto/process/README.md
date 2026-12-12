@@ -10,7 +10,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 ## The answer
 
 1. **The YLR-300-AC runs on 120 V, but CB 154 has no free 120 V circuit for it.**
-   - **What it needs (confirmed):** IPG's YLR data sheet (rev. 2/26) gives the 200 and 300 W air-cooled units
+   - **What it needs (confirmed):** IPG's [YLR data sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf) (rev. 2/26) gives the 200 and 300 W air-cooled units
      single-phase 100–240 VAC. At about 1,000 W input
      ([GoPhotonics](https://www.gophotonics.com/products/lasers/ipg-photonics/29-152-ylr-300-ac)) it draws
      **8.8 A at 120 V** (PF 0.95). That fits one NEMA 5-20 circuit at 16 A continuous.
@@ -32,11 +32,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    |---|---|---|---:|---:|---|---|
    | [LO-LAS-02](options.csv) | IPG YLR-300-AC, used, from Seoul (eBay listing seen in Google results) | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $4,500 | 7–28 | 06:54Z, Google result; eBay blocks reads |
    | [LO-LAS-03](options.csv) | IPG YLR-200-AC-Y11, used, US seller (Google results) | 200 W, M² < 1.1, 5 mm | 6.1 A | ≈ $3,000 | 5–14 | 06:56Z, Google result |
-   | [LO-LAS-09](options.csv) | Raycus RFL-C330-LM, new old stock (Laser Resale 7955) | 350 W, 1080 nm, water-cooled, 48 V DC; mode not stated | 13.7 A | ≈ $4,000 with freight and a supply | 7–21 | 06:55Z, live |
-   | [LO-LAS-01](options.csv) | IPG YLR-300-AC, new | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $16,000 (estimate) | 77–105 | data sheet |
-   | [LO-LAS-05](options.csv) | SPI redPOWER QUBE AC 300 / TRUMPF TruFiber 300 P compact, new | 300 W, 1080 nm, M² 1.1 | 5–12 A (sheet) | ≈ $19,000 (estimate) | 63–133 | data sheet; no used unit found |
-   | [LO-LAS-06/07](options.csv) | IPG YLM-300 or YLM-400 module + 48 V supply | 300 / 400 W, M² < 1.05 | 8.6 / 11.4 A | ≈ $14,000 / $16,500 (estimate) | 77–141 | 2012 data sheet |
-   | [LO-LAS-08](options.csv) | JPT CW-300 single-mode + 48 V supply | 300 W, 1080 nm | 11.4 A | ≈ $8,000 (estimate) | 21–70 | maker's page |
+   | [LO-LAS-09](options.csv) | Raycus RFL-C330-LM, new old stock (Laser Resale 7955) | 350 W, 1080 nm, water-cooled, 48 V DC; mode not stated | 13.7 A | ≈ $4,000 with freight and a supply | 7–21 | [06:55Z, live](https://www.laserresale.com/?fa=app.view&it=7955) |
+   | [LO-LAS-01](options.csv) | IPG YLR-300-AC, new | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $16,000 (estimate) | 77–105 | [data sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf) |
+   | [LO-LAS-05](options.csv) | SPI redPOWER QUBE AC 300 / TRUMPF TruFiber 300 P compact, new | 300 W, 1080 nm, M² 1.1 | 5–12 A (sheet) | ≈ $19,000 (estimate) | 63–133 | [data sheet](https://lasphotonics.com/wp-content/uploads/2019/06/redPOWER_QUBE-AC-Datasheet.pdf); no used unit found |
+   | [LO-LAS-06/07](options.csv) | IPG YLM-300 or YLM-400 module + 48 V supply | 300 / 400 W, M² < 1.05 | 8.6 / 11.4 A | ≈ $14,000 / $16,500 (estimate) | 77–141 | [2012 data sheet](http://download.rockweld.cz/IPG-Laser/PROSPEKT/YLM_Series_SM_IPG.pdf); no listing or price found |
+   | [LO-LAS-08](options.csv) | JPT CW-300 single-mode + 48 V supply | 300 W, 1080 nm | 11.4 A | ≈ $8,000 (estimate) | 21–70 | [maker's page](https://jpt.astron-japan.co.jp/products/cw/2410-CW05_CW-200W_300W_500W.html) |
 
    The used Seoul unit is the only 300 W single-mode option seen today that meets the 6-week threshold. It was
    seen only in Google's results (eBay refuses this runner), and a search snippet for what looks like the same
@@ -77,8 +77,12 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **The larger spot still matters for density.** At the 76 µm set the model's pool is 178 µm wide and 84 µm
      deep (depth/width 0.47, King 22.5 of 30). That is the edge of transition mode. Edison's review independently
      says the margin against keyhole porosity is narrow there. Its one recommended change is to **defocus to
-     100–120 µm**, which here costs no rate (13.9–14.0 cm³/h). So the first build should run with the focus
-     3.5–4.5 mm off the plate. That needs no part, only a different focus setting.
+     100–120 µm**. In the model that costs no rate: at 110 µm (4.0 mm of defocus) the set is 261 W, 1.25 m/s,
+     104 µm hatch, 14.0 cm³/h, and **King's number falls from 22.5 to 13.1**, far from keyhole at 30. So the first
+     build should run with the focus 3.5–4.5 mm off the plate. That needs no part, only a different focus setting.
+     [`out/first_build.md`](out/first_build.md) lays out a five-cube ladder for the Ø40 plate: in focus,
+     110 µm at full and 90 % power, 150 µm, and a low-King in-focus reference. Measuring their density settles
+     the spot before any bars are built.
    - **A 400 W laser** (YLM-400 + 48 V, 11.4 A) helps only with a larger spot: 18–23 cm³/h with the 2.5 mm
      collimator or f = 330. At the 76 µm spot it is no faster than 300 W, because King's margin and the head's
      speed set the limit.
@@ -284,6 +288,7 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 | [`process_pareto.py`](process_pareto.py) | the process grid, spot sweep, sensitivity and build times; writes `out/process_results.json`, `out/process_rows.csv` |
 | [`thermal_pareto.py`](thermal_pareto.py) | the Ø25 and single-bar FE sweeps and mesh check; writes `out/thermal_fe.json`, `out/thermal_results.json` |
 | [`thermal_300w.py`](thermal_300w.py) | window, slide, plate drift and dwell, box heat at 300 W; writes `out/thermal_300w.json`, `out/thermal_300w.md` |
+| [`first_build.py`](first_build.py) | the five-cube first-build ladder; writes `out/first_build.md`, `.json` |
 | [`plots.py`](plots.py) | the three plots in `plots/` |
 | [`edison/`](edison/) | the Edison query, answer, references, artifacts and trajectory |
 
