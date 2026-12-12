@@ -628,3 +628,30 @@ turns on each step after reading the logs of the one before.
 as a "radiometer"; the office decides. With closed-loop software (d), FT-1 would meet 2B910 too. Send PR 266's
 question 8 ([`export-control-closed-loop.md`](../../drafts/export-control-closed-loop.md); closed-loop.md §6) before
 MON10 is ordered. Nobody has been contacted.
+
+## 13. Other lasers, the YLR-300-AC driver and the bought chain (Pareto controls run, 2026-12-12)
+
+Issue #392 (the Pareto study's controls run, `desktop-lpbf/pareto/controls/`) added three modules. Nothing
+existing changed apart from two new subcommands and a `--laser` option. There are now 114 tests, 16 of them new.
+
+| Module | What it does | Command |
+|---|---|---|
+| [`ftctl/hw/ylr_ac.py`](ftctl/hw/ylr_ac.py) | `IpgYlrAc`: the 120 V YLR-300-AC (and the YLR-200/500-AC) over RS-232 (57,600 8N1) or Ethernet (TCP 10001). Power comes from the scan card's analog output, as drawn, or from a serial setpoint (`SDC`, for cards without an analog output). It refuses setpoints below the unit's `RNC` floor, and checks that `EMON` really started emission. `YlrAcSim` and `SimServer` are a simulated unit with the key switch, the interlock, the 3 s start-up and the unit's error replies | `tests/test_ylr_ac.py` |
+| [`ftctl/lasers.py`](ftctl/lasers.py) | A `config.Laser` preset for each laser option (YLR-400-SM-EOS, YLR-300/200/500-AC, YLM-AC, SPI QUBE AC, JPT CW, Raycus C), with what ftctl needs to drive each, and a check of the scan program's highest power against the laser's | `python -m ftctl lasers`; `python -m ftctl simulate --laser ylr-300-ac` (exits 2 if the program needs more power than the laser has: `--laser ylr-200-ac` does) |
+| [`ftctl/interlock_bought.py`](ftctl/interlock_bought.py) | §2.2's exhaustive check for each bought safety relay (G9SE-201, PNOZ s4, LG5924, SC10-2roe) with each kind of laser interlock (2 loops; 1 loop with K5 and feedback; 1 loop), plus single faults | `python -m ftctl interlock --bought` |
+
+**Results** (`desktop-lpbf/pareto/controls/out/`):
+- With a two-loop laser, every relay passes all 1,048,576 transitions, and all 16 single faults are safe and
+  detected.
+- A one-loop laser needs K5 with feedback and a proof test (a welded first output goes undetected); without K5 it
+  fails.
+- The as-drawn program's highest power, 255 W, is 85 % of a YLR-300-AC.
+
+**Arrival checks for a YLR-300-AC**, in addition to §5's (IPG's data sheet, rev 2/26, gives no pinout or protocol):
+- the serial port or IP address;
+- which key-switch position allows `EMON` over RS-232 or Ethernet (the 24-pin guide and a public mock disagree);
+- the analog input's range (the preset assumes 1-10 V = 10-100 %);
+- the interlock pinout and loop count;
+- which `STA` bit shows an open interlock (the simulated unit uses bit 11, power supply off);
+- the `RNC` floor (the mock gives 12 %). The driver reads it on `open()` and refuses setpoints below it, so copy it
+  into the preset's `min_setpoint_pct` (`tests/test_ylr_ac.py` shows how).
