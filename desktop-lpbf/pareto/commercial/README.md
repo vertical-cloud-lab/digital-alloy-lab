@@ -17,10 +17,11 @@ constants are given as published.
 
 1. **Nothing you can buy meets both thresholds.**
    - **Under $35,000 all-in** there are only the Scrap 1 kit ($26,000 expected), the SnowPod ($17,500) and the
-     Metal 1.0 ($21,500). None has a firm ship date: the Scrap 1's roadmap says a June 2027 launch, the SnowPod
-     says 2027, and no ship date was found for the Metal 1.0. With this run's estimates (26–34 weeks to ship for
-     the Scrap 1 and 26–52 for the other two, with 2 weeks added at the high end as for every lead time), first
-     print is 40 to 47 weeks out at expected values.
+     Metal 1.0 ($21,500). None has a firm ship date: the Scrap 1's roadmap says a June 2027 launch, the SnowPod's
+     campaign estimates delivery from July 2027 ([All3DP](https://all3dp.com/4/snowx-snowpod-desktop-metal-3d-printer-hits-kickstarter-at-5299-316l-steel-prints-for-cents-on-the-dollar/)),
+     and no ship date was found for the Metal 1.0. With this run's estimates (26–34 weeks to ship for the Scrap 1,
+     28–52 for the SnowPod and 26–52 for the Metal 1.0, with 2 weeks added at the high end as for every lead time),
+     first print is 40 to 47 weeks out at expected values.
      None of the three documents a laser class or a chamber O₂ sensor.
    - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 12 weeks. Low ends
      get under 6 weeks only for AO Metal's A30, if one ships from stock (3.9 weeks; it makes no E8 bar), for the new
@@ -271,7 +272,7 @@ Two more things about how the optimizer reads this folder:
 | `N-FASTFORM-X1` FastForm DeskFab X1, 300 W, Ø100 × 80 mm (China, direct import; price claimed in press) | $58,500 ($31,000–105,000) | 13.9 (6.1–34.3) | tilted 22° only | passes once documented | if documented |
 | `K-METAL1` Metal 1.0 (Kickstarter), 60 W 445 nm diode, 128 × 100 × 150 mm | $21,500 ($17,000–35,000) | 47.1 (29.5–76.0) | 6 / 7 / 99 | passes once documented, with an O₂ sensor | if documented |
 | `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 39.7 (30.2–60.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
-| `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 46.3 (28.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
+| `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 47.3 (30.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
 | *Reference: FT-1 assembled with the used 400 W laser (L1), the optimizer's knee (`a7e5372`)* | *$64,500 ($49,500–94,500)* | *8.2 (5.1–19.1)* | *Ø40 bed: smaller bars* | *passes* | *(other areas)* |
 | *Reference: FT-1T3 with L1, the optimizer's fastest E8 design (`d3ec915`; the same figures at `a7e5372`)* | *$73,000 ($56,000–104,500)* | *8.7 (5.4–19.8)* | *3 blanks (T3 bed)* | *passes* | *(other areas)* |
 
@@ -789,8 +790,9 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
   its maker's page; 0–14 weeks used here), the ZRapid iSLM160's (about a month, listing) and the Matrix SLM 120D's
   (31 days, listing). For the Matrix SLM 120D's
   unverified Alibaba listing this run allows 5–7 weeks to ship (35 / 42 / 63 days with the 2 weeks added at the high
-  end; estimate). The kit and crowdfunding lead times (26–34 weeks for the Scrap 1, 26–52 for the SnowPod and the
-  Metal 1.0, before the 2 weeks added at the high end) are this run's estimates.
+  end; estimate). The kit and crowdfunding lead times (26–34 weeks for the Scrap 1, 28–52 for the SnowPod and 26–52
+  for the Metal 1.0, before the 2 weeks added at the high end) are this run's estimates. The SnowPod's low end is
+  its campaign's "estimated delivery is from July 2027" (All3DP, read by this run's retry); it was 26 weeks before.
 - **Not modeled:** what a used machine is really in, its parts and its interlocks. The untested and "not stated"
   allowances are guesses. Every machine's O₂ figure and argon use are what was published; most publish neither.
 - **Assumptions to measure:** the door (36 × 80 in.), the floor rating, and 1PA-3,5's voltage and breaker.

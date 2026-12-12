@@ -234,10 +234,12 @@ LISTINGS = [
          price=5299, cur="USD", price_basis="list", includes="launch pledge; MSRP $9,299",
          laser_w=200, laser_n=1, spot_um="40", shape="rect", bx=80, by=80, bz=100, o2_ppm=None, gas="N2 (NitroPod generator or bottle)",
          supply="not published (desktop)", supply_class="120V-15A", weight_kg=40, dims_mm=(360, 360, 660),
-         ul2011="none found", class1="unknown", lead_weeks=(26, 52),
-         src=["https://3dprinting.com/news/snowx-launches-a-desktop-metal-3d-printer-on-kickstarter/", "https://3dprint.com/333909/push-button-metal-snowx/"],
-         read="2026-12-12 (research pass)", status="datasheet",
-         notes="Crowdfunding pledge, not a purchase. CE/CB/FCC 'expected before shipping'; shipping estimated 2027. "
+         ul2011="none found", class1="unknown", lead_weeks=(28, 52),
+         src=["https://3dprinting.com/news/snowx-launches-a-desktop-metal-3d-printer-on-kickstarter/", "https://3dprint.com/333909/push-button-metal-snowx/",
+              "https://all3dp.com/4/snowx-snowpod-desktop-metal-3d-printer-hits-kickstarter-at-5299-316l-steel-prints-for-cents-on-the-dollar/"],
+         read="2026-12-12 (research pass); All3DP read through the rig at 11:43:43Z by this run's retry", status="datasheet",
+         notes="Crowdfunding pledge, not a purchase. CE/CB/FCC 'expected before shipping'. 'Estimated delivery is from "
+               "July 2027' (All3DP), so the low lead is 28 weeks from the Dec 14 order (26 before the retry read it). "
                "Duties on a China-made unit may be extra."),
     dict(id="K-METAL1", kind="crowd", make="Metal-Base (Netherlands)", model="Metal 1.0 (Kickstarter), 60 W 445 nm diode", seller="Kickstarter campaign",
          location="NL", origin="NL", year=2026, hours=None, tested="backer units",
