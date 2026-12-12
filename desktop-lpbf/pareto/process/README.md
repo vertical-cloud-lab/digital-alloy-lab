@@ -10,10 +10,12 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 
 ## In short
 
-- **Laser:** the YLR-300-AC runs on 120 V (8.8 A), but CB 154 has no free 120 V circuit: the machine needs two
-  120 V 20 A circuits (1PA-12 if the MX120 isn't coming, plus a new one, or two new ones), or the controls run's
-  plan C at 208 V. A new unit takes about 11–15 weeks (estimate). The used one from Seoul (≈ $4,500 delivered,
-  1–4 weeks, sold as is) is the only 300 W single-mode laser seen that meets the 6-week threshold.
+- **Laser:** the YLR-300-AC runs on 120 V (8.8 A at full output, 10.4 A on its nameplate), but CB 154 has no
+  free 120 V circuit: the machine needs two 120 V 20 A circuits (1PA-12 if the MX120 isn't coming, plus a new
+  one, or two new ones), or the controls run's plan C at 208 V. A new unit takes about 11–15 weeks (estimate). The
+  used one from Seoul (≈ $4,500 delivered, 1–4 weeks, sold as is) is the only 300 W single-mode laser seen that
+  meets the 6-week threshold, but one of its photos shows a "Fiber Interlock" error on its display: ask the seller
+  what caused it before buying.
 - **Head, lens and card:** the fast track's used hurrySCAN 25 + LINOS f = 254.4 + RTC4 (≈ $2,500, still listed)
   stays. The optics as drawn pass 0.87, so the in-focus set needs 99 % of the 300 W laser and the recommended
   defocused set all of it; Edmund's NIR II slide raises the transmission to 0.91.
@@ -41,7 +43,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **What it needs (confirmed):** IPG's [YLR data sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf) (rev. 2/26) gives the 200 and 300 W air-cooled units
      single-phase 100–240 VAC. At about 1,000 W input
      ([GoPhotonics](https://www.gophotonics.com/products/lasers/ipg-photonics/29-152-ylr-300-ac)) it draws
-     **8.8 A at 120 V** (PF 0.95). That fits one NEMA 5-20 circuit at 16 A continuous.
+     **8.8 A at 120 V** (PF 0.95). Its nameplate (a used unit's label, made in March 2020, in the Seoul listing's
+     photos) reads 100–120/200–240 VAC, 1-phase, 1,250 VA max: **10.4 A at 120 V**, which is what an electrician
+     sizes the circuit for. Either way it fits one NEMA 5-20 circuit at 16 A continuous.
    - **The unit (same data sheet):** 300 W CW at 1070 nm, single-mode M² < 1.1, a 5 mm affixed collimator (2.5 and
      7.5 mm options), air-cooled, 448 × 500 × 177 mm and under 30 kg. It takes analog, RS-232 or Ethernet control
      and modulates to 50 kHz. IPG publishes no lead time or price (answer 2; [LO-LAS-01](options.csv)).
@@ -59,7 +63,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      1PA-3,5 at 208 V with that receptacle changed to a NEMA 6-20R, and the cabinet on 1PA-12. It needs both circuits
      to be free (1PA-3,5 was planned for the atomizer's heat exchanger). The optimizer uses plan C on every front point.
    - **The MX120 option:** its maker asks for 35 A, but the sheet shows a NEMA 5-20. If 1PA-12 were built to
-     35 A, it could carry the laser and circuit B together (24 A). That would need a different receptacle and
+     35 A, it could carry the laser and circuit B together (24 A; 25.6 A by the laser's nameplate, under 28 A). That would need a different receptacle and
      branch protection for each cord, which is Facilities' call.
 2. **A new IPG misses the time goal; a used one meets it.** IPG doesn't publish a lead time. Its 500 W
    single-mode budgetary quote was 10–12 weeks ARO, so a new YLR-300-AC is about **11–15 weeks** from order to BYU.
@@ -84,10 +88,15 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    read 10:46Z) shows the mains coming in through a terminal cover marked L1, ⏚, L2 on a cord whose end is bare
    (brown, blue, green-yellow), as if it was wired into the machine it came from, and no IEC inlet. So an
    electrician fits a plug (a NEMA 5-20P for a 120 V 20 A receptacle, or a 6-20P for plan C's 208 V); a bought
-   C19 cord, like the one the controls run lists for its cabinet (`EL-CORD-12AWG`), wouldn't fit it. CAE lists a
-   2007 YLR-300-SM with the price on request and the voltage not stated. The Raycus module also arrives in time, but its mode isn't stated
-   and it needs a chiller. Laser Resale listed no YLR-300 or YLR-200 today (06:55Z), and no used QUBE AC 300 was
-   found.
+   C19 cord, like the one the controls run lists for its cabinet (`EL-CORD-12AWG`), wouldn't fit it. Its other
+   photos show the rating label (made in March 2020, 1,250 VA max), fuses F1 and F2 T 15 A 250 V by the AC line
+   input, the INTERFACE, REMOTE E-STOP and ETHERNET connectors, and, in one photo, **the front display reading
+   "Error: Fiber Interlock"**. Ask the seller what caused it before buying: an open fiber interlock can mean a
+   damaged or unplugged delivery fiber, and the unit is sold as is.
+
+   CAE lists a 2007 YLR-300-SM with the price on request and the voltage not stated. The Raycus module also
+   arrives in time, but its mode isn't stated and it needs a chiller. Laser Resale listed no YLR-300 or YLR-200
+   today (06:55Z), and no used QUBE AC 300 was found.
 
    A second search (07:47–07:58Z: Laser Resale's 26 fiber lasers, Surplus Record's 17 IPG listings, CAE, eBay
    snippets, GoPhotonics) found **no price for a YLM or a QUBE AC 300, new or used**. GoPhotonics sends both YLMs
@@ -298,9 +307,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      run ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411), PR #417,
      `fast-track/cooling/README.md` §4) recommends a CW-5000DI recirculator (about $500, 3–5 days) for the head and
      the dump with the air-cooled YLR-300-AC. It needs about 6 A at 120 V (inrush 10–15 A), and CB 154's 120 V
-     circuits are all assigned (§1), so it shares one: the laser's own 20 A circuit, at 14.8 A with the laser at
-     full power, under the 16 A continuous limit (not circuit B, FT-1's other loads, at 15.2 A). The mirror air
-     needs a clean, filtered supply either way. Whether the hurrySCAN 25 needs water at 300 W CW is a question for
+     circuits are all assigned (§1), so where it plugs in is Facilities' call: on the laser's own 20 A circuit it
+     makes 14.8 A with the laser at full output, but 16.4 A by the laser's nameplate (10.4 A), just over the 16 A
+     continuous limit, and circuit B (FT-1's other loads) is at 15.2 A. The mirror air needs a clean, filtered
+     supply either way. Whether the hurrySCAN 25 needs water at 300 W CW is a question for
      SCANLAB (below).
    - **An air-cooled head is listed for about the same money: the intelliSCAN III 20**
      ([LO-HEAD-08](options.csv), ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US
@@ -657,13 +667,15 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
 beam, the input current at 120 V, and what "patented back reflection protection" tolerates.
 
 **Sellers (used YLR-300-AC, Seoul; YLR-200-AC, US):**
-1. Hours on the unit and the date of manufacture.
+1. Hours on the unit and the date of manufacture (the Seoul unit's label says March 2020).
 2. Whether it was seen lasing, with a power reading.
 3. Whether the fiber and collimator are undamaged, with a photo of the collimator window.
 4. The label (model, voltage).
 5. Shipping to Provo, and returns.
 6. Whether the interlock and control connectors are intact, with a photo of the rear panel.
 7. For the Seoul unit: the mains cord's length (its end is bare in the photos).
+8. For the Seoul unit: what caused the "Error: Fiber Interlock" on its display in one photo, and whether it clears
+   with the collimator connected.
 
 **SCANLAB (hurrySCAN 25, a used 2003 unit):**
 1. Can it run at 300 W CW without its cooling water, and with or without the mirror air?

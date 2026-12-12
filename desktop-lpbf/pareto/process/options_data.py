@@ -64,10 +64,13 @@ LASERS = [
         cost=(12000.0, 16000.0, 23000.0), lead=(70 + PO_DAYS[0], 77 + PO_DAYS[1], 84 + PO_DAYS[2]), byu_hours=6.0,
         safety_pass="yes",
         safety_notes="Class 4 (IEC 60825-1). Two-loop hardware interlock, emission and error outputs per IPG's YLR user "
-                     "guide; a cord-and-plug 120 V unit (plug lockout as its disconnect: Facilities to confirm). "
+                     "guide; a corded 120 V unit (a used one's cord ends bare, LO-LAS-02, so a plug may have to be "
+                     "fitted; plug lockout as its disconnect: Facilities to confirm). "
                      "Back-reflection protection not stated on the sheet: ask IPG.",
         metrics=dict(power_W=300, wavelength_nm=1070, M2="<1.1", beam_mm=5.0, spot_um_f254=spot_um(5.0),
-                     input_W=1000, current_A_120V=amps_120(1000), circuit="its own 120 V 20 A (NEMA 5-20)",
+                     input_W=1000, current_A_120V=amps_120(1000),
+                     nameplate_A_120V="10.4 (1,250 VA max on a used unit's label, Mar 2020, LO-LAS-02)",
+                     circuit="its own 120 V 20 A (NEMA 5-20)",
                      cooling="air", interfaces="rear analog, RS-232 or Ethernet; modulation 0-50 kHz",
                      collimator_options_mm="5 (standard), 2.5 or 7.5 (affixed options)",
                      chassis="448 x 500 x 177 mm, <30 kg"),
@@ -86,10 +89,18 @@ LASERS = [
         qty=1, cost=listing(2999.90, 1265.80, extra_high=300.0), lead=(7, 12, 28), byu_hours=8.0,
         safety_pass="yes",
         safety_notes="As rank 1 if its interlock loops and emission indicators work; 'power on tested, not functional "
-                     "tested', no returns: check the interlock (control/README.md section 5) before first emission.",
+                     "tested', no returns: check the interlock (control/README.md section 5) before first emission. "
+                     "One listing photo shows its display reading 'Error: Fiber Interlock': ask what caused it before "
+                     "buying (an open fiber interlock can mean a damaged or unplugged delivery fiber).",
         metrics=dict(power_W=300, wavelength_nm=1070, M2="<1.1 (if the unit meets its sheet)", beam_mm=5.0,
                      spot_um_f254=spot_um(5.0), input_W=1000, current_A_120V=amps_120(1000), cooling="air",
-                     collimator="not shown in the search result: ask"),
+                     collimator="not shown in the search result: ask",
+                     nameplate="100-120/200-240 VAC, 1-ph, 1,250 VA max (10.4 A at 120 V); manufactured Mar 2020 "
+                               "(label in the listing's photos)",
+                     mains="cord through a terminal cover (L1, PE, L2), bare ends; fuses F1, F2 T 15 A 250 V",
+                     rear_panel="INTERFACE (heavy-duty rectangular, its Phoenix Contact 1460349 hood fitted), REMOTE "
+                                "E-STOP, ETHERNET (RJ45), OPTICAL OUTPUT",
+                     display_in_photos="one photo shows 'Error: Fiber Interlock'"),
         status="quote", src="g_ylr300",
         source_url="https://picclick.com/IPG-used-YLR-300-AC-Ytterbium-Single-mode-CW-Lasers-300W-205227463478.html",
         read_utc="2026-12-12T08:40Z",
@@ -1005,7 +1016,11 @@ RECHECK_1034 = {
                   "for sale on eBay'. Its first photo (PicClick's 640 px copy, read 10:46Z) shows the mains entering "
                   "through a terminal cover marked L1, PE, L2 on a cord with bare brown, blue and green-yellow ends, "
                   "and no IEC inlet: an electrician fits a plug (NEMA 5-20P at 120 V, 6-20P on plan C); a bought C19 "
-                  "cord, like the controls run's for its cabinet (EL-CORD-12AWG), wouldn't fit it."),
+                  "cord, like the controls run's for its cabinet (EL-CORD-12AWG), wouldn't fit it. Its photos (read "
+                  "10:46-10:50Z) also show the rating label (YLR-300-AC; supply 100-120/200-240 VAC, 1-phase, 50/60 Hz; "
+                  "max rated power 1,250 VA; manufactured Mar 2020), fuses F1 and F2 T 15 A 250 V by the AC line "
+                  "input, INTERFACE, REMOTE E-STOP and ETHERNET connectors, and, in one photo, the front display "
+                  "reading 'Error: Fiber Interlock'."),
     "LO-HEAD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:12Z: unchanged, "
                    "$1,286.29 Buy It Now or Best Offer, 30-day returns, 'Only 1 left', 3 watchers, 0 sold, 282 days."),
     "LO-CARD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:17Z: unchanged, "
