@@ -19,7 +19,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      7.5 mm options), air-cooled, 448 × 500 × 177 mm and under 30 kg. It takes analog, RS-232 or Ethernet control
      and modulates to 50 kHz. IPG publishes no lead time or price (answer 2; [LO-LAS-01](options.csv)).
    - **Where it would go (refuted):** the assumption that it can use an existing circuit is wrong. All six 120 V
-     circuits in R4939's sheet are assigned ([`cb154-facility.md`](../../fast-track/day0/cb154-facility.md)).
+     NEMA 5-20 circuits in R4939's sheet are assigned ([`cb154-facility.md`](../../fast-track/day0/cb154-facility.md)).
      1PA-12 is the MX120's, and the rest serve the particle sizer, tensile tester, glovebox, explosion-proof
      vacuum and dehumidifier. 1PA-20 is the counter's GFCI.
    - **What it takes:** sharing an instrument's circuit leaves that instrument about 7 A, and the counter GFCI risks
@@ -42,12 +42,12 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    | Row | Laser | Power, beam | 120 V draw | Cost, expected | Lead days | Read |
    |---|---|---|---:|---:|---|---|
    | [LO-LAS-02](options.csv) | IPG YLR-300-AC, used, from Seoul (eBay listing seen in Google results) | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $4,500 | 7–28 | 06:54Z, Google result; eBay blocks reads. [PicClick's eBay mirror](https://picclick.com/IPG-used-YLR-300-AC-Ytterbium-Single-mode-CW-Lasers-300W-205227463478.html) at 08:40Z (rig): still up, 1 left, 0 sold, listed 695 days, as-is |
-   | [LO-LAS-03](options.csv) | IPG YLR-200-AC-Y11, used, US seller (Google results) | 200 W, M² < 1.1, 5 mm | 6.1 A | ≈ $3,000 | 5–14 | 06:56Z, Google result. **Not on PicClick's eBay mirror at 08:40Z: may have ended.** The next AC unit seen is $5,999, "new – open box" (PA) |
+   | [LO-LAS-03](options.csv) | IPG YLR-200-AC-Y11, used, US seller (Google results) | 200 W, M² < 1.1, 5 mm | 6.1 A | ≈ $3,000 | 5–14 | 06:56Z, Google result. **Not on PicClick's eBay mirror at 08:40Z: may have ended.** The next complete YLR-200-AC seen is $5,999, "new – open box" (PA); a Rofin-branded one without its head is $4,960, and a "YLR-200 Laser System" of unstated variant $3,200 |
    | [LO-LAS-09](options.csv) | Raycus RFL-C330-LM, new old stock (Laser Resale 7955) | 350 W, 1080 nm, water-cooled, 48 V DC; mode not stated | 13.7 A | ≈ $4,000 with freight and a supply | 7–21 | [06:55Z, live](https://www.laserresale.com/?fa=app.view&it=7955) |
    | [LO-LAS-01](options.csv) | IPG YLR-300-AC, new | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $16,000 (estimate) | 77–105 | [data sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf) |
    | [LO-LAS-05](options.csv) | SPI redPOWER QUBE AC 300 / TRUMPF TruFiber 300 P compact, new | 300 W, 1080 nm, M² 1.1 | 5–12 A (sheet) | ≈ $19,000 (estimate) | 63–133 | [data sheet](https://lasphotonics.com/wp-content/uploads/2019/06/redPOWER_QUBE-AC-Datasheet.pdf); no used unit found |
    | [LO-LAS-06/07](options.csv) | IPG YLM-300 or YLM-400 module + 48 V supply | 300 / 400 W, M² < 1.05 | 8.6 / 11.4 A | ≈ $14,000 / $16,500 (estimate) | 77–141 | [2012 data sheet](http://download.rockweld.cz/IPG-Laser/PROSPEKT/YLM_Series_SM_IPG.pdf); no listing or price found |
-   | [LO-LAS-08](options.csv) | JPT CW-300 single-mode + 48 V supply | 300 W, 1080 nm | 11.4 A | ≈ $8,000 (estimate) | 21–70 | [maker's page](https://jpt.astron-japan.co.jp/products/cw/2410-CW05_CW-200W_300W_500W.html) |
+   | [LO-LAS-08](options.csv) | JPT CW-300 single-mode + 48 V supply | 300 W, 1080 nm | 11.4 A | ≈ $8,000 (estimate) | 21–70 | [distributor's page](https://jpt.astron-japan.co.jp/products/cw/2410-CW05_CW-200W_300W_500W.html), re-read through the rig 08:59Z; no price |
 
    The used Seoul unit is the only 300 W single-mode option seen today that meets the 6-week threshold. eBay
    refuses this runner, but PicClick's mirror of the listing (read through the lab rig at 08:40Z) shows it still
@@ -59,21 +59,23 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    A second search (07:47–07:58Z: Laser Resale's 26 fiber lasers, Surplus Record's 17 IPG listings, CAE, eBay
    snippets, GoPhotonics) found **no price for a YLM or a QUBE AC 300, new or used**. GoPhotonics sends both YLMs
    to IPG for a quote, TRUMPF lists the TruFiber 30x P compact with no price, and one optics marketplace shows the
-   300 P compact as "no longer available". PicClick's mirror of eBay (through the lab rig, 08:53Z) shows none
-   either: no YLM-300/400, QUBE AC 300, TruFiber 300 or JPT CW-300, only small YLM modules, QCW units, a used
-   YLM-200-AC at $4,200 and a 1 kW SPI. A second used YLR-300-AC, "tested", showed at $7,500 in a snippet at
+   300 P compact as "no longer available". PicClick's mirror of eBay (through the lab rig, 08:52–08:53Z) shows
+   none either: no YLM-300/400, QUBE AC 300, TruFiber 300 or JPT CW-300, only small YLM modules, QCW units, a used
+   YLM-200-AC at $4,200 and a 1 kW SPI (the searches are in LO-LAS-05 to -08's notes). A 2009 TruFiber 300 showed
+   at GBP 4,950 on eBay UK in a snippet, input voltage unknown. A second used YLR-300-AC, "tested", showed at $7,500 in a snippet at
    07:55Z, but PicClick no longer lists it. For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**,
    $800 under L1's $2,099.99 (OCO Industrial M6861, "Used – Good Condition", 2 in stock, 30-day guarantee; read
    live through the lab rig at 08:33Z, [LO-LAS-11](options.csv)). Aucto and Surplus Record show the same price,
    probably for the same units. L1 itself (M6860, [LO-LAS-10](options.csv)) is still listed, 1 in stock, at a new
-   address; parts.csv's link now returns 404. Both are water-cooled, so they bring back the chiller and its circuit.
+   address; parts.csv's link now returns 404. M6861's listing says water-cooled, and L1 is the same model, so both
+   bring back the chiller and its circuit.
 3. **At 300 W the laser has almost no headroom, because the optics as drawn lose 13 %.**
    - **The loss:** mirrors × LINOS lens × NIR II window × **uncoated** cover slide = **0.87**
      ([`process_pareto.py`](process_pareto.py) `T_STACK`; [ft1t3-optics.md §4.1](../../fast-track/process/out/ft1t3-optics.md)).
      So 300 W at the laser is **261 W at the powder**.
    - **AlSi10Mg:** the fastest set with margins is **258 W, 1.25 m/s, 101 µm hatch, 30 µm layers**: 68 J/mm³,
      **13.7 cm³/h**. It needs **297 W at the laser (99 % of rating)**.
-   - **316L (estimate):** the set is limited by laser power: 261 W, 1.20 m/s, 67 µm hatch, 8.7 cm³/h. It would be
+   - **316L (estimate):** the set is limited by laser power: 261 W, 1.20 m/s, 67 µm hatch, 8.6 cm³/h. It would be
      9.7 cm³/h with no loss. Its 109 J/mm³ is above the 60–100 J/mm³ the literature uses (Edison's review).
      A 152 µm spot (0.95 m/s, 91 µm hatch) brings it to 101 J/mm³ at 9.3 cm³/h.
    - **The fix: a coated cover slide.** No catalog part fits the drawn Ø101.6 × 1.0 mm holder with a 1064 nm
@@ -115,29 +117,30 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      the published dense AlSi10Mg sets at 175–250 W that Edison compiled (Zavala-Arredondo et al.,
      [doi:10.1016/j.matdes.2019.108018](https://doi.org/10.1016/j.matdes.2019.108018)) sit at **King 6–15**. The
      in-focus set's 22.5 is above them, and the 110 µm set's 13.1 is inside them.
-   - **A 400 W laser** (YLM-400 + 48 V, 11.4 A) helps only with a larger spot: 18–23 cm³/h with the 2.5 mm
-     collimator or f = 330. At the 76 µm spot it is no faster than 300 W, because King's margin and the head's
+   - **A 400 W laser** (YLM-400 + 48 V, 11.4 A) helps only with a larger spot: 18–20 cm³/h at 30 µm layers with the
+     2.5 mm collimator or f = 330 (23 with f = 330 at 40 µm layers). At the 76 µm spot it is no faster than 300 W, because King's margin and the head's
      speed set the limit.
 5. **The plate's dwell, not the laser, sets the build time to the first coupons**
    ([`build-time-by-plate-300w.png`](plots/build-time-by-plate-300w.png), [`out/thermal_300w.md`](out/thermal_300w.md)).
    The dwell is the pause each layer needs to hold the plate within 10 K, with 30–60 % of the laser energy
    absorbed by the plate. AlSi10Mg at the 300 W set:
 
-   | Plate (first coupons) | Plate limit, +10 K | No dwell | With dwell, 30 / 60 % | With the block 20 K cooler |
+   | Plate (first coupons) | Plate limit, +10 K | No dwell (drift at 30 / 60 %) | With dwell, 30 / 60 % | With the block 20 K cooler, 30 / 60 % |
    |---|---:|---:|---:|---:|
-   | Ø25: two 8 mm cubes, 10 mm tall | 8.1 W (FE, this run) | 0.4 h (drifts +35 K) | 0.9 / 1.9 h | 0.5 h |
-   | Ø40: five density cubes, 10 mm tall | 14.5 W (configurations FE) | 0.6 h (+41 K) | 1.4 / 2.9 h | 0.8 h |
-   | One sub-size E8 bar, 11 mm tall, on the 112 × 51 plate | 43.1 W (FE, this run) | 1.7 h (+13 K) | 2.0 / 3.9 h | 1.7 h |
-   | One sub-size E8 bar on its own 112 × 22 mm plate (the bed run's B1) | 30.4 W (bed run's scaling, estimate) | 1.7 h (+16 K, linear) | 2.8 / 5.6 h | 1.7 h |
-   | Three sub-size E8 bars, 112 × 51 plate | 45.5 W (configurations FE) | 4.0 h (+19 K) | 5.6 / 11.2 h | 4.0 h |
+   | Ø25: two 8 mm cubes, 10 mm tall | 8.1 W (FE, this run) | 0.4 h (+35 / +82 K) | 0.9 / 1.9 h | 0.5 / 0.9 h |
+   | Ø40: five density cubes, 10 mm tall | 14.5 W (configurations FE) | 0.6 h (+41 / +108 K) | 1.4 / 2.9 h | 0.8 / 1.6 h |
+   | One sub-size E8 bar, 11 mm tall, on the 112 × 51 plate | 43.1 W (FE, this run) | 1.7 h (+13 / +39 K) | 2.0 / 3.9 h | 1.7 / 2.2 h |
+   | One sub-size E8 bar on its own 112 × 22 mm plate (the bed run's B1) | 30.4 W (bed run's scaling, estimate) | 1.7 h (+16 / +32 K, linear) | 2.8 / 5.6 h | 1.7 / 3.0 h |
+   | Three sub-size E8 bars, 112 × 51 plate | 45.5 W (configurations FE) | 4.0 h (+19 / +63 K) | 5.6 / 11.2 h | 4.0 / 6.2 h |
 
    A bar on its own narrow plate takes 40 % longer than the same bar on the wide plate, because the smaller plate
    sheds less heat. The bed run scales that plate's limit by area and perimeter from the two FE beds; the same
    scaling gives the Ø25 8.1 W, which this run's FE matches. 316L: Ø40 2.3 / 4.6 h, three bars 8.9 / 17.9 h, one
    bar 3.1 / 6.3 h (4.5 / 8.9 h on its own plate). The 200 W laser builds the three bars in
    5.7 h with the dwell, about the same as 300 W (5.6 h), because the plate takes the same heat per layer either
-   way. **A used 200 W laser is as fast to the first coupons** as a 300 W one. The 300 W buys a wider window
-   (124 W against 75 W wide for AlSi10Mg) and 316L at 8.7 cm³/h against 5.6.
+   way. **A used 200 W laser is about as fast to the first coupons** as a 300 W one: within 2 % on every plate,
+   except one bar on the wide plate at 30 % absorbed, where the 200 W needs no dwell and takes 2.3 h against 2.0 h.
+   The 300 W buys a wider window (123 W against 75 W wide for AlSi10Mg) and 316L at 8.6 cm³/h against 5.6.
 6. **Thermal at 300 W: the optics are fine while the slide is clean**
    ([`out/thermal_300w.md`](out/thermal_300w.md), from the configurations run's
    [`window_lens.json`](../../fast-track/analysis/out/configurations/thermal/window_lens.json)).
@@ -158,8 +161,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
    - **k now rests on LINOS's own figure, not an assumed principal plane.** The fast track's lens sheet gives no
-     telecentricity, but its 980 nm twin does: the 4401-526 has the same housing and focused back-reflex positions
-     within 0.7 mm, and a 9.8° maximum telecentric error. Read at the field corner, with the head's mirrors where
+     telecentricity, but its 980 nm twin does: the 4401-526 has the same housing, the first six of its seven
+     focused back-reflex positions within 0.7 mm of the 288's (the seventh, far behind the lens, 6.8 mm off), and a
+     9.8° maximum telecentric error. Read at the field corner, with the head's mirrors where
      the fast track's CAD draws them from SCANLAB's drawings, that gives **k = 0.60 along galvo 2**, the axis every
      plate's nearest point lies on. The fast track's 0.58 holds, and the Ø40 clears the 1 µW line by 0.8 mm
      ([`out/telecentricity.md`](out/telecentricity.md), [`telecentricity.py`](telecentricity.py),
@@ -208,7 +212,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      fallbacks.
    - **Field:** about 132 × 157 mm with this lens, not the 157 × 157 the lens alone allows. Galvo 1's ±0.26 rad
      reaches ±66 mm at f = 254.4, and the lens stops galvo 2 at ±78.5 mm. The plates need at most 0.204 rad on
-     galvo 1 (the T3 blanks, 14 mm to spare) and 0.197 rad on galvo 2 (the Ø40), per
+     galvo 1 (14 mm to spare) and 0.240 rad on galvo 2, both for the T3 blanks, per
      [`ft1t3-optics.md`](../../fast-track/process/out/ft1t3-optics.md) and the
      [fast-track process README](../../fast-track/process/README.md). SCANLAB's own typical field for this head
      is an 80 × 130 mm ellipse at f = 163, limited by vignetting at that objective for a full 25 mm beam. Scaled
@@ -225,11 +229,13 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      mirror air needs a clean, filtered supply either way. SCANLAB's page gives the intelliSCAN 20 2,000 W with air
      cooling ([LO-HEAD-04](options.csv), ≈ $2,500, but it needs a 30/48 V supply and an XY2-100 Enhanced build for
      an RTC4). That listing wasn't on PicClick's eBay mirror at 08:47Z, but many other used intelliSCAN 20s are,
-     from about $500, mostly the III generation, whose rating wasn't read. Whether the hurrySCAN 25 needs water at
+     from about $500; 17 of the 32 titles on its search page are the III generation, whose rating wasn't read. Whether the hurrySCAN 25 needs water at
      300 W CW is a question for SCANLAB (below).
-   - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head (its
-     100 mm collimator makes a 7.5–12 mm beam, which pushes the 1 µW back-reflection line from 9.5 mm out to
-     14–23.5 mm, inside the plates), an unrated Rofin head and a RAYLASE 10 mm bundle that Edmund no longer sells
+   - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head
+     (Raytools BG03S, [LO-KIT-02](options.csv): $4,736 and in stock, read through the rig at 08:56Z; its 100 mm
+     collimator makes a 7.5–12 mm beam, which pushes the 1 µW back-reflection line from 9.5 mm out to
+     14–23.5 mm: past the Ø40's nearest point for every such fiber, and past every plate's for 11–14 µm fibers), an
+     unrated Rofin head and a RAYLASE 10 mm bundle that Edmund no longer sells
      (read through the rig at 08:28Z). All three fail the safety column as listed.
    - **The new LINOS 4401-288 is in Last Time Buy** (DigiKey's last order date 23 Dec 2026, $1,822 before tax).
      Used ones are listed (LO-LENS-01, -09), and the f = 330 and f = 420 LINOS lenses are in stock, also in Last
@@ -246,7 +252,7 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   - `R300d110s`, the same with the NIR II slide: AlSi10Mg 14.6 cm³/h, 316L 9.5.
   - `R300`, in focus: the baseline.
   - `R200`, the 200 W laser.
-- **The other routes** (`R300c`, `R300f330`, `R400m`, `RQ300`) carry the alternatives.
+- **The other routes** (`R300c`, `R300c40` with 40 µm layers, `R300f330`, `R400m`, `RQ300`) carry the alternatives.
 - **Corrections to the laser numbers the optimizer reads now.** The optimizer branch takes each laser's rate and
   load from the fast track's `configurations.csv`, which puts every watt on the powder. The optics as drawn pass
   0.87, so:
@@ -262,15 +268,15 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   a margin factor of 0.90 rather than 0.97. The factor stands for keyhole room, which the defocus gives better
   than spare power: at 110 µm the set sits at King 13, inside published dense sets (King 6–15). Rates are
   AlSi10Mg at 30 µm layers from the `PR-*-R300-AL`, `-R200-AL` and `-R300d110-AL` rows, and the slide column
-  from `sensitivity` in `out/process_results.json` (all simulation; its "no loss" rows reproduce
-  `configurations.csv`'s 13.65 and 10.7). The 400 W YLR runs the 300 W set, which the keyhole margin and the head's
+  from `sensitivity` in `out/process_results.json` (all simulation; its "no loss" rows give 13.66 and 10.7, against
+  `configurations.csv`'s 13.65 and 10.7: the spot here is 76.25 µm, there 76.2). The 400 W YLR runs the 300 W set, which the keyhole margin and the head's
   speed hold, not the power.
 - **Every laser level the optimizer has**, recomputed the same way:
   [`out/optimizer_laser_levels.csv`](out/optimizer_laser_levels.csv) (and [`.md`](out/optimizer_laser_levels.md),
   from [`optimizer_levels.py`](optimizer_levels.py)), keyed by the optimizer's level IDs. With all power on the
   powder it reproduces `configurations.csv`'s rate for all 26 levels. At 0.87 only the power-limited levels change:
   the 200 W lasers (L1b, L1v3) drop from 10.7 to 9.05 cm³/h, the 350 W Raycus (L1v9) from 17.0 to 15.7, and the
-  300 W lasers keep 13.65 at 99 % load. The 400–500 W lasers are held by the keyhole margin and the head's speed,
+  QUBE AC 300 (L1v4, 77 µm spot) from 13.84 to 13.78. The other 300 W lasers keep their 13.65–13.67 at 99 % load. The 400–500 W lasers are held by the keyhole margin and the head's speed,
   so they don't change. Defocused to 110 µm, they gain the most: 17.5 cm³/h at 400 W (King 17.5) and 20.5 at
   500 W (King 21.9), against 14.0 at 300 W.
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
@@ -291,7 +297,7 @@ The laser's setpoint is its output. With the optics as drawn the powder gets 0.8
 - **Compare against what reaches the powder:** `lasers.power_check` should compare a program's highest power with
   the maximum delivered at the powder, 261 W as drawn (274 W with the NIR II slide), not the 300 W rating.
 - **If the curve were taken at the laser instead,** the 255 W set would reach the powder as 222 W. That is still
-  inside the AlSi10Mg window (lack of fusion at 137 W for that speed and hatch), but it is a different set, at
+  inside the AlSi10Mg window (lack of fusion at 136 W for that speed and hatch), but it is a different set, at
   King about 19.
 
 ## Process window per plate at 300 W
@@ -301,22 +307,22 @@ The usable window at the design spot (76 µm), 30 µm layers, plate at 200 °C, 
 
 | Alloy | Set (power at the powder, speed, hatch) | Pool W × D | Density window at the set's speed and hatch | Window at the set's speed, with margins | Build rate |
 |---|---|---|---|---|---:|
-| AlSi10Mg (simulation) | 258 W, 1.25 m/s, 101 µm (68 J/mm³) | 178 × 84 µm | 137–261 W (lack of fusion to the laser's limit), 124 W wide; King 30 at 344 W | 145–258 W, hatch 50–101 µm | 13.7 cm³/h |
-| 316L (estimate) | 261 W, 1.20 m/s, 67 µm (109 J/mm³) | 111 × 48 µm | 195–261 W, 66 W wide; King 30 at 285 W | 209–261 W, hatch 50–67 µm | 8.7 cm³/h |
+| AlSi10Mg (simulation) | 258 W, 1.25 m/s, 101 µm (68 J/mm³) | 178 × 84 µm | 137–261 W (lack of fusion to the laser's limit), 123 W wide; King 30 at 344 W | 145–258 W, hatch 50–101 µm | 13.7 cm³/h |
+| 316L (estimate) | 261 W, 1.20 m/s, 67 µm (109 J/mm³) | 111 × 48 µm | 195–261 W, 66 W wide; King 30 at 286 W | 209–261 W, hatch 50–67 µm | 8.6 cm³/h |
 
 The window is the same on every plate, since the plate changes the dwell, not the melt pool. What changes per plate
 is the build time and drift (answer 5) and the back-reflection margin (answer 7). Per laser and optic:
 
 | Route (rows) | Spot | AlSi10Mg rate | AlSi10Mg window | 316L rate | Laser load (Al) |
 |---|---:|---:|---:|---:|---:|
-| YLR-300-AC, f = 254.4, in focus (`R300`) | 76 µm | 13.7 | 124 W | 8.7 | 99 % |
+| YLR-300-AC, f = 254.4, in focus (`R300`) | 76 µm | 13.7 | 123 W | 8.6 | 99 % |
 | same, 2.5 mm collimator (`R300c`) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
 | same, f = 330 lens (`R300f330`) | 99 µm | 15.7 | 123 W | 8.9 | 100 % |
 | same, f = 420 lens | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
 | same, 7.5 mm collimator or f = 160 | 51 / 48 µm | closed | — | 3.0 / 2.2 | — |
 | YLR-200-AC (`R200`) | 76 µm | 9.1 | 75 W | 5.6 | 100 % |
 | YLM-400-AC + 48 V (`R400m`) | 73 µm | 12.8 | 192 W | 9.0 | 69 % |
-| QUBE AC 300 (`RQ300`) | 77 µm | 13.8 | 122 W | 8.7 | 100 % |
+| QUBE AC 300 (`RQ300`) | 77 µm | 13.8 | 122 W | 8.6 | 100 % |
 | YLR-300-AC with the NIR II slide (29-621) | 76 µm | 13.7 | 136 W | 9.1 | 94 % |
 | YLR-300-AC with a V-coated slide (or 29-608 + 29-621) | 76 µm | 13.7 | 141 W | 9.2 | 93 % |
 | YLR-300-AC with CASTECH's 93 % isolator ([LO-ISO-02](options.csv)), optics as drawn | 76 µm | 12.9 | 113 W | 8.0 | 100 % |
@@ -325,7 +331,7 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 Sensitivity (`sensitivity` in the JSON): with AlSi10Mg's absorptivity 20 % lower than fitted, the 300 W set becomes
 laser-limited at 11.2 cm³/h (12.8 with no optics loss). With it 20 % higher, the set drops to 215 W at the same
 rate. The 200 W laser loses a third of its rate at 0.8 × A. 316L, whose absorptivity is the less certain one, swings
-more: 6.8 / 8.7 / 9.7 cm³/h at 0.8 / 1.0 / 1.2 × A on the 300 W with the optics as drawn, and 4.3 / 5.6 / 6.8 on
+more: 6.8 / 8.6 / 9.7 cm³/h at 0.8 / 1.0 / 1.2 × A on the 300 W with the optics as drawn, and 4.3 / 5.6 / 6.8 on
 the 200 W. So for 316L the 300 W's lead over the 200 W holds across the range.
 
 ## Scan heads, lenses and cards
@@ -336,9 +342,11 @@ beam at 300 W, with k = 1 − d/f at the LINOS's mirror distance (an estimate fo
 LO-LENS-07 and -10 take k from their own sheets, `telecentricity.py`).
 Prices here are expected costs rounded to $500; the exact figures, shipping and Utah tax are in the CSV.
 "Snippet" means the price came from a search result because the site refuses this runner (eBay, AliExpress item
-pages, a Shopify store); those rows are estimates until someone opens the listing. Edmund, Thorlabs and Next Day
-Automation refused the runner too, but opened through the lab rig (`CLAUDE.md`), so their rows are live. Reads are
-from 2026-12-11 (LO-*-01) and 2026-12-12, 06:52–08:30 UTC (the rig's from 08:21).
+pages); those rows are estimates until someone opens the listing. Edmund, Thorlabs, Next Day Automation and the
+Raytools store refused the runner too, but opened through the lab rig (`CLAUDE.md`), so their rows are live, except
+LO-KIT-03's price, a snippet (the rig showed only that Edmund no longer sells it). AliExpress puts a sign-in dialog
+over its item pages even through the rig (08:58Z), so its three rows stay snippets. Reads are from 2026-12-11
+(LO-*-01) and 2026-12-12, 06:52–08:59 UTC (through the lab rig from 07:32).
 
 **Heads.** The hurrySCAN 25 stays first: it is the only 25 mm head seen near $1,500, and its rating, XY2-100 and
 ±15 V supply match the fast track. The intelliSCAN 20 is the one to buy if the head's water has to go.
@@ -346,23 +354,25 @@ from 2026-12-11 (LO-*-01) and 2026-12-12, 06:52–08:30 UTC (the rig's from 08:2
 | Row | Head | Rating at 1064 nm | Interface, supply | Cost | Lead days | Safety | Source |
 |---|---|---|---|---:|---|---|---|
 | [LO-HEAD-01](options.csv) | SCANLAB hurrySCAN 25, used (Leander TX) | 1,500 W; water and air standard | XY2-100; ±15 V | ≈ $1,500 | 4–14 | yes | listing 12-11; still up 08:43Z (PicClick) |
-| [LO-HEAD-02](options.csv) | SCANLAB hurrySCAN 25, used (Next Day Automation, US), 1 in stock, 30-day returns | as above | as above | ≈ $1,000 | 4–14 | yes | [live (rig), 08:23Z](https://www.nextdayautomation.com/products/used-scanlab-hurryscan-25-yag-laser-scan-write-head-1500w-1064nm-25mm-aperture) |
+| [LO-HEAD-02](options.csv) | SCANLAB hurrySCAN 25, used (Next Day Automation, US), 1 in stock, 30-day returns | as above | as above | ≈ $1,500 | 4–14 | yes | [live (rig), 08:23Z](https://www.nextdayautomation.com/products/used-scanlab-hurryscan-25-yag-laser-scan-write-head-1500w-1064nm-25mm-aperture) |
 | [LO-HEAD-03](options.csv) | SCANLAB intelliSCAN 14, used, "tested OK" (eBay, seller in China) | 440 W | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $1,000 | 11–37 | yes | PicClick's eBay mirror, 08:46Z: 2 left, 5 sold |
 | [LO-HEAD-04](options.csv) | SCANLAB intelliSCAN 20, used (IndustryMall, eBay) | 2,000 W, air-cooled | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $2,500 | 9–28 | yes | snippet, not on PicClick at 08:47Z; maker page read live |
 | [LO-HEAD-05](options.csv) | Greenstone LC2830-GST, new, 30 mm | 3,000 W, 1064–1080 nm, water | XY2-100; ±24 V | ≈ $2,500 (estimate) | 21–56 | yes | [maker page](https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/), no price |
 | [LO-HEAD-06](options.csv) | 10 mm marking heads (Sino-Galvo SG7110 set, RC1001, Cloudray) | 100 W or unstated | XY2-100; ±15 V | ≈ $500 | 11–37 | **no** | AliExpress search page |
 | [LO-HEAD-07](options.csv) | ScannerMAX Saturn 9B dual-axis, new (Edmund #21-969): 10 mm, dielectric mirrors, "tuned for small-signal applications, such as laser marking" | unstated, no cooling | XY2-100; ±24 V | ≈ $4,500 | 7–56 | **no** | [live (rig), 08:29Z](https://www.edmundoptics.com/p/10mm-aperture-ndyag-5321064nm-dielectric-saturn-9b-dual-axis-galvanometer-scanner/47757/), clearance, no stock shown |
 
-Also seen and left out: an intelliSCAN III 20 on eBay.de (≈ $1,500, snippet), SCANcube 10 and basiCube 10 (150–200 W),
-an intelliSCAN SE 20 (SL2-100 only, ≈ $6,000), a Ray-Motion Quantum-20 (≈ $500, rating unknown), Cambridge
-Technology ProSeries II 10 mm (EUR 1,999), unlabeled Cambridge and RAYLASE surplus heads, and ScannerMAX's
-protected-silver Saturn 9B and Compact 506 at Edmund (≈ $3,000–4,500, in stock, read through the rig at 08:29Z;
-silver absorbs a few percent at 1064 nm, several watts on each uncooled mirror at 300 W), and two used RAYLASE heads
-at OCO Industrial (an IPG-branded marking head, $607.75, and a TS-14, $749.25; read through the rig at 08:35Z, no
-rating or aperture listed).
+Also seen and left out (not rows, so not in the CSV). From search results: an intelliSCAN III 20 on eBay.de (about
+$1,500), SCANcube 10 and basiCube 10 (150–200 W), an intelliSCAN SE 20 (SL2-100 only, about $6,000), a Ray-Motion
+Quantum-20 (about $500, rating unknown), Cambridge Technology ProSeries II 10 mm (EUR 1,999), and unlabeled Cambridge
+and RAYLASE surplus heads. Read through the rig: ScannerMAX's protected-silver Saturn 9B and Compact 506 at Edmund
+($2,940–4,095 list, in stock, 08:29Z; silver absorbs a few percent at 1064 nm, several watts on each uncooled mirror
+at 300 W), and two used RAYLASE heads at OCO Industrial
+([an IPG-branded marking head](https://ocoindustrial.com/raylase-ed00052-r5-v2-ipg-m0000001006-galvanometer-laser-scan-head-assembly),
+$607.75, and [a TS-14](https://ocoindustrial.com/raylase-ts-14-y-v2-d2-d10055-m0000002169-laser-scan-head-t135924),
+$749.25; 08:35Z, no rating or aperture listed).
 
-**Lenses.** The LINOS lenses (Excelitas gives M85 × 1 for the family except the 4401-261), Eksma's, OptoSigma's
-fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes (`lens_ring` in
+**Lenses.** The LINOS lenses, Eksma's, OptoSigma's fθ-270 and the AliExpress lens are M85 × 1 (each row's
+description), which the CAD's adapter ring takes (`lens_ring` in
 [`cad/lpbf_low.py`](../../cad/lpbf_low.py)). The JENar's thread was not read.
 
 | Row | Lens | f, field | Spot / 1 µW line | Cost | Lead days | Status | Source |
@@ -380,8 +390,9 @@ fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes
 
 - **Back reflection** passes on every plate with every lens listed: each lens's 1 µW line (7.4–9.8 mm from the
   axis) falls short of the plates' nearest scanned points (Ø40 10 mm, bars 16 mm, Ø25 17.5 mm). The Ø40 is the
-  tight one at f ≈ 254, with 0.5 mm to spare, and 0.2 mm with the fused-silica LINOS, whose own telecentric error
-  gives k 0.56. The 4401-288's k comes from its twin's sheet and the JENar's from Edmund's page (§7). The f = 330
+  tight one at f ≈ 254, with 0.5 mm to spare at the fast track's k = 0.58, which these rows keep (0.8 mm at the
+  0.60 its twin's sheet gives, §7), and 0.2 mm with the fused-silica LINOS, whose own telecentric error gives k 0.56.
+  The JENar's k comes from Edmund's page (§7). The f = 330
   and 420 sheets list no telecentric error, and the other makers' lenses use the LINOS's mirror distance scaled to
   their f, so theirs are estimates. Designs vary: Jenoptik's Silverline 255 is twice as telecentric as the plain
   JENar, so a lens without a published figure needs the guide-laser check before a Ø40 build.
@@ -392,36 +403,39 @@ fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes
   291 × 291 mm.
 - **Power ratings:** none of the optical-glass lenses states a CW rating. The fused-silica LINOS and JENar state
   1030–1080 nm; the unbranded AliExpress lens is the only one that claims 300 W.
-- Seen and left out: Cloudray and DMK K9 lenses (BK7 glass, marking class), Rodenstock and EO Technics f = 254 used
-  (snippets, unknown coatings), Edmund's TECHSPEC 254 mm, Silverline 255 (≈ $6,000; its 7.2° telecentricity puts
-  the 1 µW circle at 11.9 mm, past the Ø40's near edge) and a Coherent 120 × 120 mm lens with no price.
+- Seen and left out (not rows): from search results, Cloudray and DMK K9 lenses (BK7 glass, marking class),
+  Rodenstock and EO Technics f = 254 used (unknown coatings), Edmund's TECHSPEC 254 mm and a Coherent 120 × 120 mm
+  lens with no price; and Jenoptik's Silverline 255 at Edmund ($5,970 list, read through the rig, LO-LENS-10's notes;
+  its 7.2° telecentricity puts the 1 µW circle at 11.9 mm, past the Ø40's near edge).
 
-**Cards and controllers.** The 300 W laser needs a gate (TTL) and a 0–10 V power setpoint. RTC4/5/6, JCZ's DLC-3DP
-and the Mesa card have both; BJJCZ's marking boards and OPAL do not.
+**Cards and controllers.** The 300 W laser needs a gate (TTL) and a 0–10 V power setpoint. RTC4 and RTC5, JCZ's
+DLC-3DP and the Mesa card have both; BJJCZ's marking boards and OPAL do not.
 
 | Row | Card or controller | Laser outputs | Cost | Lead days | Safety | Source |
 |---|---|---|---:|---|---|---|
-| [LO-CARD-01](options.csv) | SCANLAB RTC4 PCIe, used (Sacramento) | gate + 0–10 V (solder bridges X6 2-3 and X3; check them) | ≈ $500 | 4–14 | yes | listing 12-11; $340 at 08:43Z (PicClick) |
+| [LO-CARD-01](options.csv) | SCANLAB RTC4 PCIe, used (Sacramento) | gate + 0–10 V (ANALOG OUT1 needs jumper X3 at 2–3; check it) | ≈ $500 | 4–14 | yes | listing 12-11; $340 at 08:43Z (PicClick) |
 | [LO-CARD-02](options.csv) | SCANLAB RTC4, used (Shenzhen) | as above | ≈ $1,000 | 11–28 | yes | listing 12-11; still up 08:46Z (PicClick) |
-| [LO-CARD-03](options.csv) | SCANLAB RTC5 PCIe, used, + SCANLAB's XY2-100 converter | gate + 2 × 0–10 V | ≈ $1,500 | 4–14 | yes | listing 12-11; still up 08:46Z (PicClick) |
-| [LO-CARD-04](options.csv) | SCANLAB RTC5 PCI, used, "tested" | as above; pairs with an intelliSCAN in SL2-100 | ≈ $500 | 4–14 | yes | snippet |
+| [LO-CARD-03](options.csv) | SCANLAB RTC5 PCIe, used (SCANLAB's XY2-100 converter, an estimated $500, is in the high cost) | gate + 2 × 0–10 V | ≈ $1,500 | 4–14 | yes | listing 12-11; still up 08:46Z (PicClick) |
+| [LO-CARD-04](options.csv) | SCANLAB RTC5 PCI, used, "tested" (seller in Singapore; needs a PCI slot; no driver included) | as above; pairs with an intelliSCAN in SL2-100 | ≈ $500 | 11–37 | yes | PicClick's eBay mirror, 08:55Z: 1 left, 30-day returns; the US isn't named among the countries it ships to |
 | [LO-CARD-05](options.csv) | JCZ DLC-3DP, the one card built for powder-bed printing | XY2-100 and SL2-100, 4 analog out, 4 axes | ≈ $1,500 (estimate) | 21–56 | yes | [maker page](https://www.lasercontrolcard.com/3d-laser-printing-controller-product/), price on request |
 | [LO-CARD-06](options.csv) | BJJCZ LMCV4-FIBER-M (EZCAD2 board) | TTL only, no analog | under $500 | 11–37 | n/a | AliExpress search page |
 | [LO-CTRL-01](options.csv) | Mesa 7I96S + LinuxCNC xy2mod firmware (open) | XY2-100, isolated 0–10 V; ≈ 40 h of software work (estimate) | under $500 | 4–14 | yes | [Mesa](https://store.mesanet.com/index.php?route=product/product&product_id=374), 12 in stock |
 | [LO-CTRL-02](options.csv) | galvoplotter / balor / MeerK40t on the LMCV4 (open) | inherits the LMCV4's TTL-only port | free | — | n/a | [GitHub](https://github.com/meerk40t/galvoplotter) |
 | [LO-CTRL-03](options.csv) | OPAL (opengalvo), Teensy to XY2-100 (open) | PWM or SSR; "pre alpha", "laser pointers" only | under $500 | 3–14 | **no** | [GitHub](https://github.com/opengalvo/OPAL) |
 
-- **RTC4 solder bridges:** the RTC4 manual puts LASERON and ANALOG OUT1 (0–10 V) behind solder bridges X6 2-3
-  and X3 ([manual](https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html), the PCI version; the PCIe pinout
-  may differ). Check them on the used card before wiring the laser. Used RTC4 PCIe cards sold for $499 on eBay.de
-  in July; one at EUR 1,000 and a few unclear "RTC4" listings at $250–800 may be clones.
+- **RTC4 jumper:** ANALOG OUT1 gives 0–10 V only with jumper X3 at 2–3 (0–2.56 V at 1–2; the RTC4 manual as the
+  fast track's `process/rtc4_list.py` cites it, the PCI version; the PCIe card may differ). Check it, and the gate
+  output's level, on the used card before wiring the laser. PicClick's eBay mirror shows RTC4 PCIe cards from $340
+  to $1,394 (08:43Z, LO-CARD-01's notes).
 - **Windows:** SCANLAB's current RTC4 package (2023-11-02) lists drivers for Windows 10, 8 and 7, not 11 (the
   controls run's read). Its RTC5 package is newer (2024-09-27; [downloads page](https://www.scanlab.de/en/downloads/rtc-software)),
   but the page gives no Windows list, so that wasn't read either.
-- **LightBurn** ($199, galvo key $150) drives only BJJCZ-class boards, so it inherits the TTL-only port.
-- Seen and left out: Next Day Automation's used RTC1000 (ISA) and RTC3 cards ($250–850, read live at 08:24Z), too
-  old for a current PC. It has no RTC4 or RTC5. OCO Industrial's used RAYLASE SP-ICE-1 PCI PRO ($918.75, "mint",
-  read through the rig at 08:35Z) costs about twice the RTC4, and its software wasn't checked.
+- **LightBurn** drives only BJJCZ-class galvo boards, so it inherits the TTL-only port.
+- Seen and left out (not rows): Next Day Automation's used RTC1000 (ISA) and RTC3 cards
+  ([$250–850](https://www.nextdayautomation.com/search?q=scanlab+rtc), read through the rig at 08:24Z), too old for a
+  current PC. It has no RTC4 or RTC5. OCO Industrial's used
+  [RAYLASE SP-ICE-1 PCI PRO](https://ocoindustrial.com/raylase-sp-ice-1-pci-pro-pci-control-card) ($918.75, "mint",
+  read through the rig at 08:35Z) costs nearly three times the RTC4's $340, and its software wasn't checked.
 
 ## Edison's review
 
@@ -461,8 +475,8 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
     machine's tracks.
   - **Defocus:** spots are set by defocusing the f = 254.4 beam (Rayleigh range 3.9 mm). The model takes the spot
     at the plate and ignores the beam's divergence through the layer.
-- **Head speed:** SCANLAB gives the hurrySCAN 25 0.8 m/s at f = 160, so 1.25 m/s at f = 254.4, scaling with focal
-  length. Longer lenses assume the same galvo dynamics.
+- **Head speed:** SCANLAB gives the hurrySCAN 25 0.8 m/s at f = 160, so 1.27 m/s at f = 254.4, scaling with focal
+  length; the speed grid's 0.05 m/s steps make that 1.25. Longer lenses assume the same galvo dynamics.
 - **Optics transmission:**
   - **Mirrors 0.99:** an estimate.
   - **LINOS 0.96:** its data sheet.
@@ -475,8 +489,10 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
 
   The dwell holds the plate's heat at the FE limit. **The absorbed share (30–60 %) is not measured**, and it
   doubles the dwell between its ends.
-- **Plate FE** ([`thermal_pareto.py`](thermal_pareto.py)): CalculiX through the configurations run's
-  [`thermal_fe.py`](../../fast-track/analysis/configurations/thermal_fe.py), not edited.
+- **Plate FE** ([`thermal_pareto.py`](thermal_pareto.py)): the fast track's own steady FE solver
+  ([`ft_thermal.py`](../../fast-track/analysis/fea/ft_thermal.py): linear tetrahedra, with its convection, radiation
+  and heater loops; its `verify` checks it against CalculiX on the well block), through the configurations run's
+  [`thermal_fe.py`](../../fast-track/analysis/configurations/thermal_fe.py). Neither is edited.
   - **Ø25:** the plate in its sleeve in the Ø40 well, the laser on the two cube footprints. Its +10 K limit is
     8.6 W on the coarse mesh and 8.1 W on the fine one; the fine value is used.
   - **One bar:** the 112 × 51 plate with only the middle bar heated, 43.2 W and 43.1 W on the two meshes.
@@ -491,12 +507,14 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
   and the melt pool's curvature are not in the number.
 - **Listings:** eBay refuses this runner and the lab Pi's exit (one screenshot kept, no retry), so eBay prices are
   as read on 2026-12-11 (parts.csv), as Google showed them today, or as PicClick's mirror of the listing showed
-  them through the rig (08:39–08:43Z), and they are labeled. A mirror is not the listing: check it on eBay when
+  them through the rig (08:39–08:55Z), and they are labeled. A mirror is not the listing: check it on eBay when
   ordering.
   - **Seen through the rig:** Laser Resale, Aucto, Maverick, ReScience, Edmund, Thorlabs, Next Day Automation,
-    OCO Industrial and PicClick (its search pages; one "Popular" page returned an HTTP error at 06:54Z).
+    OCO Industrial, the Raytools store, JPT's distributor and PicClick (its search pages; one "Popular" page
+    returned an HTTP error at 06:54Z).
   - **Blocked or failed, so stopped:** manualshive (a bot check), manuals.online, Equipt and Machinio (404 or
-    errors). LabX's search doesn't take a link, so it wasn't searched.
+    errors); AliExpress (a sign-in dialog over the item page, 08:58Z). LabX's search doesn't take a link, so it
+    wasn't searched.
   - **Prices not published:** the new IPG and SPI prices are estimates scaled from IPG's 500 W single-mode
     budgetary quote.
 
@@ -526,10 +544,20 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 **SCANLAB (hurrySCAN 25, a used 2003 unit):**
 1. Can it run at 300 W CW without its cooling water, and with or without the mirror air?
 2. Whether a used head needs re-tuning for an RTC4 PCIe, and which XY2-100 build it is.
+3. For the intelliSCAN III 20 (about half the used intelliSCAN 20s listed): its rated CW power at 1064–1080 nm, its
+   cooling, and whether it runs from an RTC4 over XY2-100 or needs an RTC5 (SL2-100).
 
-**Head and lens sellers:** the head's build (XY2-100 or SL2-100) and supply voltage; whether both axes were seen
-moving; the lens's part number and coating (1064 nm, which also passes 1070–1080); scratches or burn marks on the
-lens and mirrors, with photos.
+**OCO Industrial (YLR-400-SM-EOS, M6860 and M6861), for the 208 V route:**
+1. Hours on each unit and the date of manufacture, and whether it was seen lasing, with a power reading.
+2. What the fiber ends in (a collimator or a bare connector), its length, and the beam size if a collimator is
+   fitted.
+3. Whether M6861 is the same unit as the Aucto and Surplus Record listings at the same price.
+4. What the 30-day guarantee covers if a unit doesn't lase on arrival.
+
+**Head, lens and card sellers:** the head's build (XY2-100 or SL2-100) and supply voltage; whether both axes were
+seen moving; the lens's part number and coating (1064 nm; ask for its reflectance at 1070–1080 nm); scratches or burn
+marks on the lens and mirrors, with photos. For the RTC5 PCI from Singapore: whether it ships to the US, and which
+RTC5 options it carries.
 
 **LINOS (Excelitas):** where in the scan field the data sheets' "telecentric error (maximum deviation)" is taken (the
 corner or the edge of the square field), and the 4401-288's own value with the hurrySCAN 25's mirror distances.
@@ -559,11 +587,12 @@ Re-run, from the repo root:
 
 ```bash
 python3 desktop-lpbf/pareto/process/process_pareto.py
-/path/to/py312-with-cadquery-gmsh/python desktop-lpbf/pareto/process/thermal_pareto.py run d25 bar1   # ~6 min, CalculiX
+/path/to/py312-with-cadquery-gmsh/python desktop-lpbf/pareto/process/thermal_pareto.py run d25 bar1   # ~5 min, ft_thermal.py's FE
+/path/to/py312-with-cadquery-gmsh/python desktop-lpbf/pareto/process/thermal_pareto.py run conv_d25 conv_bar1   # mesh check, ~5 min
 python3 desktop-lpbf/pareto/process/process_pareto.py      # again, to pick up the FE limits
 python3 desktop-lpbf/pareto/process/thermal_300w.py
 python3 desktop-lpbf/pareto/process/first_build.py
-python3 desktop-lpbf/pareto/process/optimizer_levels.py      # ~40 s
+python3 desktop-lpbf/pareto/process/optimizer_levels.py      # ~50 s with an empty pool cache (/tmp/cfg-process/cache), ~2 s after
 python3 desktop-lpbf/pareto/process/telecentricity.py
 python3 desktop-lpbf/pareto/process/plots.py
 python3 desktop-lpbf/pareto/process/build_options.py

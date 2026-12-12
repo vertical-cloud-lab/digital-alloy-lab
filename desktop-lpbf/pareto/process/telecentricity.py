@@ -5,8 +5,9 @@ the chief ray's angle on the plate to the scan angle (tan u = k * theta for an f
 k = 0.58 to 0.86 for the LINOS 4401-288 from where its principal plane might sit, because that lens's data sheet
 gives no telecentricity figure. Newer LINOS data sheets do give one: "Telecentric error (maximum deviation) DT",
 calculated for a one-mirror system with the mirror at the entrance pupil (EP). The 4401-526 is the 4401-288's design
-re-made for 980 nm: same housing (20.5 mm from the entrance face to flange A, M85 x 1) and the same focused
-back-reflex positions to within 0.7 mm. So its DT calibrates the 288.
+re-made for 980 nm: same housing (20.5 mm from the entrance face to flange A, M85 x 1), and the first six of its
+seven focused back-reflex positions within 0.7 mm of the 288's (the seventh, about 450 mm behind the lens, differs by
+6.8 mm). So its DT calibrates the 288.
 
 Two readings of DT, since the sheets don't say where in the field it is taken:
   corner: at the scan field's corner (the largest field angle; the conservative reading, lower k)
@@ -156,8 +157,10 @@ def main():
           "1 uW gets in.", "",
           "## The fast track's lens, through its 980 nm twin", "",
           f"The 4401-288's sheet gives no telecentric error. The 4401-526 is the same design for 980 nm: the same "
-          f"housing, and its focused back-reflex positions ({', '.join(str(x) for x in L526['reflex'])} mm) match "
-          f"the 288's ({', '.join(str(x) for x in L288['reflex'])}) to within 0.7 mm. Its sheet gives DT "
+          f"housing, and its focused back-reflex positions ({', '.join(str(x) for x in L526['reflex'])} mm) against "
+          f"the 288's ({', '.join(str(x) for x in L288['reflex'])}): the first six agree within "
+          f"{max(abs(a - b) for a, b in zip(L526['reflex'][:-1], L288['reflex'][:-1])):.1f} mm, and the seventh, far "
+          f"behind the lens, is {abs(L526['reflex'][-1] - L288['reflex'][-1]):.1f} mm off. Its sheet gives DT "
           f"{L526['DT']} deg over a {L526['side']:.0f} x {L526['side']:.0f} mm field (+-{L526['theta']} deg), "
           "computed for one mirror at the entrance pupil. That fixes the front principal plane; each galvo then "
           "pivots on its own mirror. The head as drawn (`cad/ft_model.py` `pivot`, from SCANLAB's hurrySCAN 25 "

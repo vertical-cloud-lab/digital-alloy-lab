@@ -81,8 +81,8 @@ LASERS = [
     ),
     dict(
         option_id="LO-LAS-02", part="laser",
-        description="IPG YLR-300-AC, used, as-is, from Seoul (eBay IndustrialPartsShop, SEM-I-1675)",
-        vendor="eBay: IndustrialPartsShop (Seoul, South Korea)", part_numbers="IPG YLR-300-AC (title SEM-I-1675=P28)",
+        description="IPG YLR-300-AC, used, as-is, from Seoul (eBay seller in Seoul, listing title SEM-I-1675)",
+        vendor="eBay seller in Seoul, South Korea (10,792 ratings, 100 %)", part_numbers="IPG YLR-300-AC (title SEM-I-1675=P28)",
         qty=1, cost=listing(2999.90, 1265.80, extra_high=300.0), lead=(7, 12, 28), byu_hours=8.0,
         safety_pass="yes",
         safety_notes="As rank 1 if its interlock loops and emission indicators work; 'power on tested, not functional "
@@ -93,8 +93,8 @@ LASERS = [
         status="quote", src="g_ylr300",
         source_url="https://picclick.com/IPG-used-YLR-300-AC-Ytterbium-Single-mode-CW-Lasers-300W-205227463478.html",
         read_utc="2026-12-12T08:40Z",
-        notes="Price from Google's result for the eBay listing (US $2,999.90 + $1,265.80 shipping, 'IndustrialPartsShop "
-              "(10737), 100% positive'), read 2026-12-12T06:54Z through the lab Pi; eBay itself returns its error page to "
+        notes="Price from Google's result for the eBay listing (US $2,999.90 + $1,265.80 shipping, a seller with 10,737 "
+              "ratings, 100 % positive), read 2026-12-12T06:54Z through the lab Pi; eBay itself returns its error page to "
               "the runner, WebFetch and the Pi rig, so the listing was not opened (one screenshot). High adds $300 for "
               "customs brokerage. Unverified: collimator, hours, label, returns. A web-search snippet for what looks like the "
               "same listing on ebay.de (item 205227463478, US $2,999.90, 'power-on tested but not functionally tested') "
@@ -108,7 +108,7 @@ LASERS = [
     dict(
         option_id="LO-LAS-03", part="laser",
         description="IPG YLR-200-AC-Y11, used: 200 W CW single-mode, air-cooled, 100-240 V (eBay, US seller)",
-        vendor="eBay: YellowChoo (US)", part_numbers="IPG YLR-200-AC-Y11", qty=1,
+        vendor="eBay seller in the US (99.4 % positive)", part_numbers="IPG YLR-200-AC-Y11", qty=1,
         cost=listing(2499.99, 99.99, extra_high=3400.0), lead=(5, 8, 14), byu_hours=6.0, safety_pass="yes",
         safety_notes="As rank 1 (same YLR family, two-loop interlock).",
         metrics=dict(power_W=200, wavelength_nm=1070, M2="<1.1", beam_mm=5.0, spot_um_f254=spot_um(5.0), input_W=700,
@@ -162,7 +162,9 @@ LASERS = [
               "lists the TruFiber 30x P compact (FD 44), with no price (read 07:58Z); MeetOptics shows the 300 P "
               "compact (FD44-A) as 'no longer available' (07:52Z snippet). No used QUBE AC 300 or TruFiber 300 P "
               "compact with a price was found (eBay, Laser Resale, Surplus Record, Machineseeker, 07:47-07:58Z); an "
-              "older TruFiber 300 (2009) showed at GBP 4,950 on eBay UK (snippet), input voltage unknown.",
+              "older TruFiber 300 (2009) showed at GBP 4,950 on eBay UK (snippet), input voltage unknown. PicClick's "
+              "eBay mirror (US), searched through the lab rig at 08:52-08:53Z for 'redPOWER QUBE', 'SPI QUBE laser' and "
+              "'TruFiber 300', shows no QUBE AC 300 or TruFiber 300: one 1 kW SPI (SP-1000B) and unrelated items.",
     ),
     dict(
         option_id="LO-LAS-06", part="laser",
@@ -201,9 +203,12 @@ LASERS = [
                      current_A_120V=amps_120(1200, dc48=True), cooling="air"),
         status="estimate", src=None,
         source_url="https://jpt.astron-japan.co.jp/products/cw/2410-CW05_CW-200W_300W_500W.html",
-        read_utc="2026-12-11T16:42Z",
-        notes="Data from JPT's Japanese distributor (PR 376). Price not found: ESTIMATE. Needs a QBH collimator, a "
-              "1080 nm coating check and a new backend. PRC-made: check whether the funds allow it.",
+        read_utc="2026-12-12T08:59Z",
+        notes="Data from JPT's Japanese distributor (PR 376), re-read through the lab rig at 2026-12-12T08:59Z: the same "
+              "specs (BPP <= 0.4 mm mrad at 14 um, 1080 +- 10 nm, 5 m cable, air-cooled, 48 V DC, 1,200 W maximum "
+              "input for the 300 W, 20 kHz modulation, 10-40 C) and still no price: ESTIMATE. PicClick's eBay mirror "
+              "(through the rig, 08:53Z) finds no 'JPT CW 300W single mode', only a 500 W JPT cleaning machine. Needs a "
+              "QBH collimator, a 1080 nm coating check and a new backend. PRC-made: check whether the funds allow it.",
     ),
     dict(
         option_id="LO-LAS-09", part="laser",
@@ -604,7 +609,8 @@ HEADS += [
         dict(aperture_mm=10, rated_W="<= 100 or unstated", protocol="XY2-100", supply="+-15 V, 3 A"),
         "estimate", "https://www.aliexpress.com/item/3256812763332560.html", "2026-12-12T07:08Z",
         "Price from AliExpress's search-results page (item page redirects to login). Listed so the optimizer sees why "
-        "cheap marking heads are out."),
+        "cheap marking heads are out."
+        " Through the lab rig (2026-12-12T08:58Z) the item page loads under a sign-in dialog and the price never shows, so the read stopped there, as the run's rules ask for a site that wants an account."),
     row("LO-HEAD-07", "head", "ScannerMAX Saturn 9B dual-axis galvo set, new (Edmund #21-969): 10 mm, dielectric "
         "635/1064 nm mirrors, XY2-100, 'tuned for small-signal applications, such as laser marking'",
         "Edmund Optics (US)", "#21-969 + #16-045 (UP150D +-24 V supply)", listing(4150.0 + 142.0, 0.0, 500.0),
@@ -679,7 +685,8 @@ LENSES += [
         "The only lens seen that claims 300 W; maker unknown.", lens_metrics(254.0, "about 175 x 175 (typical; not read)"),
         "estimate", "https://www.aliexpress.com/item/3256812505765924.html", "2026-12-12T07:09Z",
         "Price from AliExpress's search-results page ('Free shipping'); the item page redirects to login. Field, "
-        "telecentricity and the rating's basis unknown."),
+        "telecentricity and the rating's basis unknown."
+        " Through the lab rig (2026-12-12T08:58Z) the item page loads under a sign-in dialog and the price never shows, so the read stopped there, as the run's rules ask for a site that wants an account."),
     row("LO-LENS-09", "lens", "LINOS F-Theta-Ronar f = 254, used, 'tested' (eBay.de, ECM Equipment Sales)",
         "ECM Equipment Sales Inc (Homosassa FL), eBay", "LINOS f = 254 1064 nm (part number not in the title)",
         listing(749.0, 40.0, 150.0), LEAD_US, 1.0, "yes", "As LO-LENS-01 if it is the 4401-288.",
@@ -694,7 +701,7 @@ LENSES += [
         "Rated for 1030-1080 nm (no CW rating stated). Back reflection: k about 0.61 along galvo 2 from its published "
         "telecentricity (estimate of where its pupil sits on the head), so the Ø40 passes as with the LINOS; confirm "
         "with the guide-laser check.",
-        lens_metrics(255.0, "169 x 169 (Ø239)", k=0.608,
+        lens_metrics(255.0, "169 x 169 (Ø239)", k=0.6076,   # telecentricity.json k_galvo2_head
                      k_note="0.549 at its own pupil from Edmund's 14.3 deg at the field corner (15 with a scanner); "
                             "0.61 along galvo 2 with the head's mirror spacing if its pupil sits where the LINOS's "
                             "does (telecentricity.py)"), "quote",
@@ -706,12 +713,19 @@ LENSES += [
 ]
 
 CARDS += [
-    row("LO-CARD-04", "card", "SCANLAB RTC5 PCI, used, 'tested' (eBay store labstdbasic): needs SCANLAB's XY2-100 converter "
-        "for the 2003 hurrySCAN 25", "eBay store labstdbasic (US)", "SCANLAB RTC5 PCI", listing(599.0, 20.0, 500.0), LEAD_US,
-        6.0, "yes", "As LO-CARD-01.", dict(protocol="SL2-100 (XY2-100 via converter)", analog_out="2 x 12-bit 0-10 V",
-                                            os="Windows 10/8/7"), "estimate", "https://www.ebay.com/", "2026-12-12T07:21Z",
-        "$599 (sale $479.20) from a search snippet; " + SEARCH_NOTE + ". High adds the converter ($500, ESTIMATE). Pairs "
-        "directly with an intelliSCAN (LO-HEAD-03/04) in SL2-100."),
+    row("LO-CARD-04", "card", "SCANLAB RTC5 PCI, used, 'tested' (eBay, seller in Singapore): needs SCANLAB's XY2-100 "
+        "converter for the 2003 hurrySCAN 25", "eBay seller in Singapore (598 ratings, 98.2 %)", "SCANLAB RTC5 PCI",
+        listing(599.0, 34.0, 500.0), LEAD_CN, 6.0, "yes", "As LO-CARD-01.",
+        dict(protocol="SL2-100 (XY2-100 via converter)", analog_out="2 x 12-bit 0-10 V", bus="PCI (not PCIe)",
+             os="as LO-CARD-03: the RTC5 package's Windows list was not read"), "quote",
+        "https://picclick.com/Scanlab-RTC5-PCI-control-board-tested-376285779099.html", "2026-12-12T08:55Z",
+        "PicClick's mirror of eBay item 376285779099, read through the lab rig at 2026-12-12T08:55:54Z: 'Scanlab RTC5 "
+        "PCI control board tested', $599.00 Buy It Now or Best Offer + $34.00 shipping, 30-day returns, 'Only 1 left', "
+        "4 watchers, 1 sold, 564 days listed, a seller with 598 ratings (98.2 %) in Singapore; ships to 'MX & many "
+        "other countries' (the US isn't named: ask); 'No driver/software'. A twin (item 267267463665, $484.02) ships "
+        "to Europe only. A 07:21Z search snippet showed the same $599 (sale $479.20). Lead as for China (shipping "
+        "from Asia). A PCI card needs a PC with a PCI slot. High adds the converter ($500, ESTIMATE). Pairs directly "
+        "with an intelliSCAN (LO-HEAD-03/04) in SL2-100."),
     row("LO-CARD-05", "card", "Beijing JCZ DLC-3DP controller for SLM/SLS: XY2-100 16/18-bit and SL2-100 20-bit, 4 analog "
         "out, 4 pulse/direction axes", "Beijing JCZ (China)", "DLC-3DP", (800.0, 1500.0, 3000.0), (21, 35, 56), 16.0, "yes",
         "Analog outputs for the laser's 0-10 V power; interlocks stay in hardware.",
@@ -727,7 +741,8 @@ CARDS += [
                          software="EZCAD2 (Windows); galvoplotter / balor / MeerK40t (open)"), "estimate",
         "https://www.aliexpress.com/item/3256804515696679.html", "2026-12-12T07:07Z",
         "Price from AliExpress's search-results page. Built for pulsed marking lasers. Open Python drivers exist "
-        "(meerk40t/galvoplotter, MIT), which LO-CTRL-02 covers."),
+        "(meerk40t/galvoplotter, MIT), which LO-CTRL-02 covers."
+        " Through the lab rig (2026-12-12T08:58Z) the item page loads under a sign-in dialog and the price never shows, so the read stopped there, as the run's rules ask for a site that wants an account."),
 ]
 
 KITS = [
@@ -742,7 +757,7 @@ KITS = [
         "returns, 1 left, 1,457 days listed, seller with 6,359 ratings (100 %), Wannweil, Germany"
         + ". Spot 105 um (calc.), the head's interface unknown."),
     row("LO-KIT-02", "kit", "Raytools BG03S galvo welding head with a QBH collimator (100 mm) and a 254 mm field-lens "
-        "option: 1070 +- 10 nm, 3,000 W", "alleriastore.com", "Raytools BG03S", listing(4365.0, 100.0, 500.0), LEAD_CN, 8.0,
+        "option: 1070 +- 10 nm, 3,000 W", "alleriastore.com", "Raytools BG03S", listing(4736.0, 100.0, 500.0), LEAD_CN, 8.0,
         "no", "Rated 3 kW at 1070 nm, but its 100 mm collimator makes a 7.5-12 mm beam from the 11-20 um single-mode "
         "fibers of the QBH lasers (LO-LAS-05, -08, -09), which moves the 1 uW back-reflection line out to 14-23.5 mm "
         "(calc.): inside the Ø40's nearest point (10 mm) for all of them, and inside every plate for 11-14 um fibers. "
@@ -750,11 +765,16 @@ KITS = [
         dict(input="QBH", collimation_mm=100, field_lens="254 mm option", rated_W=3000, protocol="XY2-100",
              beam_mm_from_SM_fiber="7.5-12.4 (11-20 um mode field, calc.)", spot_um_f254="31-51 (calc.)",
              br_r_1uW_mm="14.2-23.5 (calc.)"),
-        "estimate", "https://alleriastore.com/products/raytools-high-performance-laser-welding-head-bg03s-bg04k-bg06k",
-        "2026-12-12T07:21Z",
-        "US $4,365 from a search snippet; the store returned 429. Its spot at f = 254 would be 31-51 um, under the "
-        "76 um plan, so it would run defocused; the fiber's real mode field sets this (check). Still needs a card. "
-        "No complete head + lens + card kit rated 200-500 W was found."),
+        "quote", "https://alleriastore.com/products/raytools-high-performance-laser-welding-head-bg03s-bg04k-bg06k",
+        "2026-12-12T08:56Z",
+        "Read through the lab rig at 2026-12-12T08:56:17Z (the store returned 429 to the runner at 07:21Z, when a "
+        "search snippet showed $4,365): 'IN STOCK', regular price $4,736.00 for the BG03S (3000W). Its sheet: QBH, "
+        "1070 +- 10 nm, 20 mm aperture, 100 mm collimation, 254 mm field lens (or custom), XY2-100, +-15 V 5 A, a "
+        "120 x 120 mm welding area with the 254 mm lens (the T3 plate's far corner, 61 mm out on galvo 2, is at its "
+        "edge), water 1.6 L/min minimum, gas knife at 5 bar or more, 8.5 kg. The store offers US and overseas "
+        "warehouses; which one ships this model wasn't read, so the lead stays as for China. Its spot at f = 254 "
+        "would be 31-51 um, under the 76 um plan, so it would run defocused; the fiber's real mode field sets this "
+        "(check). Still needs a card. No complete head + lens + card kit rated 200-500 W was found."),
     row("LO-KIT-03", "kit", "RAYLASE SUPERSCAN IV 10 mm 1064 nm bundle (head, control board set, SP-ICE-3 adapter, cable), "
         "once sold by Edmund Optics: no longer available", "Edmund Optics (EU)", "#21-954, #21-962, #21-964, #21-965", listing(8675.0 * EUR, 0.0, 1000.0),
         (21, 42, 70), 8.0, "no", "Not shown safe at 300 W: rating not in the snippet; the adapter set is for a TRUMPF "

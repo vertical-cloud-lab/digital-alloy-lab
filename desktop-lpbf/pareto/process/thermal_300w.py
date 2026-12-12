@@ -89,6 +89,8 @@ def main():
                 build_h_no_dwell=round(b["no_dwell_h"], 2),
                 build_h_dwell_30_60=[round(b.get("build_30_h", float("nan")), 2), round(b.get("build_60_h", float("nan")), 2)],
                 build_h_cooler_block_30=round(b.get("build_cool_30_h", float("nan")), 2),
+                build_h_cooler_block_30_60=[round(b.get("build_cool_30_h", float("nan")), 2),
+                                            round(b.get("build_cool_60_h", float("nan")), 2)],
                 box_light_W_no_dwell=round(light_in_box),
                 optics_loss_W_no_dwell=round(lost_optics, 1),
                 heaters_box_W=HEATERS[bed]["box_W"], heaters_argon_W=HEATERS[bed]["argon_W"],
@@ -134,14 +136,15 @@ def main():
               f"{ghosts['uncoated_on_axis_core_mW']} mW into the fiber core, but the plates are 10 mm or more off the axis.",
           "", "## Plates at the 300 W sets", "",
           "| Alloy | Plate | Layers | Layer energy (J) | Plate limit +10 K (W) | Heat, no dwell (W, 30 / 60 % absorbed) | "
-          "Drift, no dwell (K) | Build no dwell (h) | Build with dwell (h, 30 / 60 %) | Cooler block (h) | "
+          "Drift, no dwell (K, 30 / 60 %) | Build no dwell (h) | Build with dwell (h, 30 / 60 %) | Cooler block (h, 30 / 60 %) | "
           "Light into the box, no dwell (W) |",
           "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for p in plates:
         L.append(f"| {p['alloy']} | {p['plate']} | {p['layers']} | {p['E_layer_J']} | {p['Q10_W']} | "
                  f"{p['heat_no_dwell_W_30_60'][0]} / {p['heat_no_dwell_W_30_60'][1]} | "
                  f"{p['drift_no_dwell_K_30_60'][0]} / {p['drift_no_dwell_K_30_60'][1]} | {p['build_h_no_dwell']} | "
-                 f"{p['build_h_dwell_30_60'][0]} / {p['build_h_dwell_30_60'][1]} | {p['build_h_cooler_block_30']} | "
+                 f"{p['build_h_dwell_30_60'][0]} / {p['build_h_dwell_30_60'][1]} | "
+                 f"{p['build_h_cooler_block_30_60'][0]} / {p['build_h_cooler_block_30_60'][1]} | "
                  f"{p['box_light_W_no_dwell']} |")
     L += ["", f"Room: {room['note']}.", ""]
     (OUT / "thermal_300w.md").write_text("\n".join(L))

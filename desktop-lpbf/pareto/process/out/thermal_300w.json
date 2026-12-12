@@ -235,6 +235,10 @@
     1.87
    ],
    "build_h_cooler_block_30": 0.47,
+   "build_h_cooler_block_30_60": [
+    0.47,
+    0.94
+   ],
    "box_light_W_no_dwell": 44,
    "optics_loss_W_no_dwell": 9.5,
    "heaters_box_W": 52.0,
@@ -277,6 +281,10 @@
     2.87
    ],
    "build_h_cooler_block_30": 0.78,
+   "build_h_cooler_block_30_60": [
+    0.78,
+    1.56
+   ],
    "box_light_W_no_dwell": 81,
    "optics_loss_W_no_dwell": 17.4,
    "heaters_box_W": 52.0,
@@ -319,6 +327,10 @@
     11.21
    ],
    "build_h_cooler_block_30": 4.03,
+   "build_h_cooler_block_30_60": [
+    4.03,
+    6.24
+   ],
    "box_light_W_no_dwell": 148,
    "optics_loss_W_no_dwell": 31.6,
    "heaters_box_W": 56.0,
@@ -361,6 +373,10 @@
     3.94
    ],
    "build_h_cooler_block_30": 1.72,
+   "build_h_cooler_block_30_60": [
+    1.72,
+    2.19
+   ],
    "box_light_W_no_dwell": 115,
    "optics_loss_W_no_dwell": 24.6,
    "heaters_box_W": 56.0,
@@ -403,6 +419,10 @@
     5.59
    ],
    "build_h_cooler_block_30": 1.72,
+   "build_h_cooler_block_30_60": [
+    1.72,
+    3.03
+   ],
    "box_light_W_no_dwell": 115,
    "optics_loss_W_no_dwell": 24.6,
    "heaters_box_W": 56.0,
@@ -445,6 +465,10 @@
     2.99
    ],
    "build_h_cooler_block_30": 0.75,
+   "build_h_cooler_block_30_60": [
+    0.75,
+    1.5
+   ],
    "box_light_W_no_dwell": 62,
    "optics_loss_W_no_dwell": 13.2,
    "heaters_box_W": 52.0,
@@ -487,6 +511,10 @@
     4.58
    ],
    "build_h_cooler_block_30": 1.25,
+   "build_h_cooler_block_30_60": [
+    1.25,
+    2.5
+   ],
    "box_light_W_no_dwell": 103,
    "optics_loss_W_no_dwell": 22.0,
    "heaters_box_W": 52.0,
@@ -529,6 +557,10 @@
     17.89
    ],
    "build_h_cooler_block_30": 5.94,
+   "build_h_cooler_block_30_60": [
+    5.94,
+    9.96
+   ],
    "box_light_W_no_dwell": 160,
    "optics_loss_W_no_dwell": 34.2,
    "heaters_box_W": 56.0,
@@ -571,6 +603,10 @@
     6.29
    ],
    "build_h_cooler_block_30": 2.36,
+   "build_h_cooler_block_30_60": [
+    2.36,
+    3.5
+   ],
    "box_light_W_no_dwell": 134,
    "optics_loss_W_no_dwell": 28.7,
    "heaters_box_W": 56.0,
@@ -613,6 +649,10 @@
     8.92
    ],
    "build_h_cooler_block_30": 2.42,
+   "build_h_cooler_block_30_60": [
+    2.42,
+    4.84
+   ],
    "box_light_W_no_dwell": 134,
    "optics_loss_W_no_dwell": 28.7,
    "heaters_box_W": 56.0,

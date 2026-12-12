@@ -97,8 +97,10 @@ def process_rows(res, therm):
                 pl = res["meta"]["plates"][plate]
                 oid = f"PR-{pid}-{rid}-{'AL' if alloy == 'AlSi10Mg' else 'SS'}"
                 beam = c["beam_mm"] if c else 5.0
-                br_core = D.br_core_w(NEAREST[plate], c["laser_W"] if c else 300.0, beam)
-                br_lim = D.br_r_limit(c["laser_W"] if c else 300.0, beam)
+                # k from the lens's focal length, as the lens rows use (lens_metrics): 0.58 at f = 254.4
+                k = D.k_for(c["f_mm"]) if c else D.K_MIN
+                br_core = D.br_core_w(NEAREST[plate], c["laser_W"] if c else 300.0, beam, k)
+                br_lim = D.br_r_limit(c["laser_W"] if c else 300.0, beam, k)
                 m = dict(plate=plate, plate_label=pl["label"], coupons=pl["coupons"], sub_size_E8_bars=pl["n_bars"],
                          laser=laser, optic=optic, layer_um=layer, alloy=alloy)
                 if c is None or not c["window_open"]:
@@ -131,11 +133,12 @@ def process_rows(res, therm):
                          build_time_first_coupons_h=r(bb.get("build_30_h"), 2),
                          build_time_first_coupons_60pct_h=r(bb.get("build_60_h"), 2),
                          build_time_cooler_block_h=r(bb.get("build_cool_30_h"), 2),
+                         build_time_cooler_block_60pct_h=r(bb.get("build_cool_60_h"), 2),
                          plate_heat_allowed_10K_W=r(bb.get("Q10_W"), 1),
                          plate_drift_no_dwell_30pct_K=r(bb.get("drift_no_dwell_30_K"), 1),
                          plate_drift_no_dwell_60pct_K=r(bb.get("drift_no_dwell_60_K"), 1),
                          box_light_no_dwell_W=r(bb.get("box_light_W_no_dwell"), 0),
-                         back_reflection_nearest_mm=NEAREST[plate],
+                         back_reflection_nearest_mm=NEAREST[plate], back_reflection_k=r(k, 2),
                          back_reflection_core_W=float(f"{br_core:.2e}"),
                          back_reflection_margin_mm=r(NEAREST[plate] - br_lim, 1))
                 Qsrc = Q10_SRC_EST.get(plate) or (therm or {}).get("source", {}).get(plate, "")
@@ -151,7 +154,8 @@ def process_rows(res, therm):
                                  safety_pass="yes" if br_core < D.P_CORE_LIMIT else "no",
                                  safety_notes=(f"Back reflection: a specular plate at the nearest scanned point "
                                                f"({NEAREST[plate]:.0f} mm from the lens axis, axis 30 mm in front of the "
-                                               f"plate's centre) puts {br_core:.1e} W into the fiber core"
+                                               f"plate's centre) puts {br_core:.1e} W into the fiber core at k "
+                                               f"{k:.2f}"
                                                + (" (under the 1 uW line)" if br_core < D.P_CORE_LIMIT else
                                                   " (over the 1 uW line: move the lens axis further off)")),
                                  function_metrics=json.dumps(m, ensure_ascii=False),
