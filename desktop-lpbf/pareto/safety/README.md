@@ -6,10 +6,10 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (10:33 UTC):** `gate.py` 1.11, which fails closed after five independent reviews and screens beam-catch plates
+**Status (10:36 UTC):** `gate.py` 1.11, which fails closed after five independent reviews and screens beam-catch plates
 at the laser's power, with its stable API, the rule list and tests; `options.csv`
 v2 with 77 safety options, 63 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
-gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 17 architectures
+gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 18 architectures
 through the gate; what assembling changes, the approval path in weeks, and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
 Marshal; it is a design gate, not an approval.
 
@@ -56,7 +56,7 @@ Marshal; it is a design gate, not an approval.
   takes 1/e beam angles; FT-1's `day0/lso_numbers.py` (and this gate before 1.6) gave it 1/e² angles, which puts
   every NHZ √2 short. Either way the whole room is inside it, so the controlled area, eyewear and interlocks don't
   change, but the numbers sent to the LSO should be the corrected ones.
-- **Of the chamber run's 17 architectures, 12 pass the gate as described and 4 more pass with FT-1's $39 beam-catch
+- **Of the chamber run's 18 architectures, 13 pass the gate as described and 4 more pass with FT-1's $39 beam-catch
   plate.** Those four (CH-08, CH-10, CH-12, CH-15) count on 3–4.8 mm 304 stainless walls to stop a stalled beam,
   which by PR 266's own screening hold only to 140–250 W. The acrylic glovebox (CH-11) fails the opaque-wall and
   interlocked-panel rules (LAS-01, LAS-05). See "The chamber run's architectures through the gate".
@@ -273,7 +273,8 @@ The probes are tests now (`test_fail_closed_111`; 19 tests pass). What a caller 
   - the commercial run's 49 rows at `3a0c5653`: identical;
   - the chamber run's own check of its 18 options at `667c7a5e` (CH-16 now has 3/8 in. 6061 walls, and CH-18 is a
     steel-walled portal): identical, with 17 passing and CH-11 failing LAS-01;
-  - this folder's 77 options, 17 chambers, routes and bundles: identical.
+  - this folder's 77 options, 17 chambers, routes and bundles: identical. `siblings.py` now reads the chamber run at
+    `667c7a5e`, which adds CH-18; it passes, like CH-16, with the beam-catch plate.
 
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
   design still needs (with week estimates), `approval_weeks` (`parallel`: the longest approval track, which runs
@@ -432,9 +433,9 @@ The longest approval track runs 4 weeks (range 2–8) alongside ordering and ass
 In FT-1 the argon chamber is also the laser enclosure, so every chamber the chamber run (issue #387) proposes
 changes LAS-01, LAS-03, LAS-05/06, LAS-13 and GAS-05. Its `options.csv` left 14 of 15 rows at `safety_pass = na` at
 `fdffba3d`; by `783f1777` it runs gate 1.7 on every row itself and adds CH-16 (CH-04's box under a bolted plate portal)
-and CH-17 (a 20x16x10 box standing upright). [`siblings.py`](siblings.py) reads each row's description, writes down
+and CH-17 (a 20x16x10 box standing upright), and by `667c7a5e` CH-18 (the same portal with steel walls). [`siblings.py`](siblings.py) reads each row's description, writes down
 what it assumes, and runs the gate on FT-1's baseline with that chamber in place, as a cross-check; its verdicts agree
-with the chamber run's on all 17 rows (the chamber run counts SAF-BEAMCATCH in its "yes" where the walls don't hold)
+with the chamber run's on all 18 rows (the chamber run counts SAF-BEAMCATCH in its "yes" where the walls don't hold)
 ([`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json), with each row's `changes` dict). **All but the
 acrylic glovebox pass, on conditions:**
 - FT-1's fixes carry over;
@@ -466,8 +467,9 @@ not the chamber run's verdict, and wall thicknesses marked "not read" are assump
 | CH-13 | 80/20 frame with 6.35 mm 6061 panels, front door | pass | safety switches on: front door, beam tube |
 | CH-14 | Outsourced 1.9 mm 304 sheet tub, 9.5 mm 6061 lid | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
 | CH-15 | Outsourced welded 304 box, 6 mm top, front door, closed riser | pass with SAF-BEAMCATCH | its own walls: LAS-13: 3 mm stainless under a stalled 300 W beam: the plate would reach 2958 °C at hot absorptance (melts at 1400 °C) (PR 266 steady-state screening; this plate holds to 141 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched). Passes with 1/4 in. 6061 in the stalled beam's reach |
-| CH-16 | CH-04's Wiegmann box under a bolted 1/2 in. 6061 plate portal | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
+| CH-16 | CH-04's Wiegmann box under a bolted portal, 3/8 in. 6061 walls | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
 | CH-17 | Wiegmann 20x16x10 box standing upright, front door, head on a closed riser | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: front door |
+| CH-18 | CH-04's Wiegmann box under a bolted portal, 1/4 in. mild steel walls | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
 <!-- END chambers -->
 
 ## What assembling, rather than buying, changes
@@ -869,7 +871,7 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
 | [`out/bundles.json`](out/bundles.json) | FT-1's safety items as drawn, with the fixes, and the parts alone |
 | [`out/option-gate.json`](out/option-gate.json) | each option's `with_changes()` dict and the gate's verdict |
 | [`reads/`](reads) | the vendor reads of 2026-12-12: three web passes (laser, interlocks, gas and powder), Uline and sand (`misc.csv`), the lab-Pi browser's Edmund and Kentek reads (`rig.csv`), and a second pass on the rows still estimated (`second_pass.csv`, 08:20 UTC); price text, stock or lead text, URL, read time, method, and every blocked or hidden read |
-| [`siblings.py`](siblings.py) → [`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json) | the chamber run's 17 architectures through the gate, with each one's assumptions and `changes` dict |
+| [`siblings.py`](siblings.py) → [`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json) | the chamber run's 18 architectures through the gate, with each one's assumptions and `changes` dict |
 | [`out/routes.json`](out/routes.json) | approval weeks and weeks to first print for the assembled and bought routes |
 | [`nhz.py`](nhz.py) → [`out/nhz-300w.md`](out/nhz-300w.md), [`.csv`](out/nhz-300w.csv) | the 300 W hazard numbers for the box and a bought enclosure |
 | [`tables.py`](tables.py) | refreshes this README's generated tables |

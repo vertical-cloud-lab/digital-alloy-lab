@@ -3,9 +3,9 @@
  "source": {
   "run": "chamber (issue #387)",
   "branch": "claude/pareto-chamber-20261212",
-  "commit": "783f1777",
+  "commit": "667c7a5e",
   "file": "desktop-lpbf/pareto/chamber/options.csv",
-  "note": "CH-01 to CH-15 as read at fdffba3d; CH-16 and CH-17 added at 783f1777"
+  "note": "CH-01 to CH-15 as read at fdffba3d; CH-16 and CH-17 added at 783f1777; CH-16's portal walls changed to 3/8 in. 6061 and CH-18 added at 667c7a5e"
  },
  "note": "the safety run's reading of each chamber row, with its assumptions; the chamber run's own safety_pass is unchanged. 'yes' means the gate passes with the listed conditions.",
  "results": [
@@ -1307,7 +1307,7 @@
   },
   {
    "option_id": "CH-16",
-   "chamber": "CH-04's Wiegmann box under a bolted 1/2 in. 6061 plate portal",
+   "chamber": "CH-04's Wiegmann box under a bolted portal, 3/8 in. 6061 walls",
    "safety_pass": "yes",
    "failed_rules": [],
    "why": [],
@@ -1456,6 +1456,80 @@
     },
     "gas": {
      "chamber_volume_l": 52.4
+    }
+   }
+  },
+  {
+   "option_id": "CH-18",
+   "chamber": "CH-04's Wiegmann box under a bolted portal, 1/4 in. mild steel walls",
+   "safety_pass": "yes",
+   "failed_rules": [],
+   "why": [],
+   "conditions": [
+    "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
+    "safety switches on: lid, beam tube"
+   ],
+   "assumptions": [
+    "as CH-16: the portal stands outside the box and carries the head; the box keeps FT-1's window, lid and split tube, and the lid and tube carry the switches",
+    "1.9 mm 304 walls (as the chamber run's own gate call), so it keeps SAF-BEAMCATCH"
+   ],
+   "approval_weeks": {
+    "parallel": [
+     2,
+     4,
+     8
+    ],
+    "after_assembly": [
+     2.4,
+     5.0,
+     14
+    ],
+    "before_order": [
+     2,
+     4,
+     8
+    ]
+   },
+   "changes": {
+    "enclosure": {
+     "type": "metal_box",
+     "wall_material": "stainless",
+     "wall_thickness_mm": 1.9,
+     "scan_cone_surfaces": "thick_metal",
+     "beam_path_enclosed": true,
+     "access_panels": [
+      {
+       "name": "lid",
+       "tool_free": true,
+       "interlocked": true
+      },
+      {
+       "name": "beam tube",
+       "tool_free": true,
+       "interlocked": true
+      },
+      {
+       "name": "box side panels",
+       "tool_free": false,
+       "interlocked": false
+      }
+     ],
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 6.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse"
+      }
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
+    },
+    "gas": {
+     "chamber_volume_l": 24.0
     }
    }
   }

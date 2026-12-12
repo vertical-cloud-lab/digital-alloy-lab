@@ -3,7 +3,8 @@
 In FT-1 the argon chamber is also the laser enclosure, so a chamber option changes LAS-01 (what the walls are), LAS-03
 (windows), LAS-05/06 (which panels open without tools and carry a safety switch), LAS-13 (what a stalled beam hits)
 and GAS-05 (the relief). The chamber run (issue #387, branch claude/pareto-chamber-20261212) left 14 of its 15 rows
-at safety_pass = na at fdffba3d; by 783f1777 it ran gate 1.7 on every row itself and added CH-16 and CH-17. This
+at safety_pass = na at fdffba3d; by 783f1777 it ran gate 1.7 on every row itself and added CH-16 and CH-17, and by
+667c7a5e it gave CH-16's portal 3/8 in. 6061 walls and added CH-18, the same portal with steel walls. This
 script reads each row's description as the safety run understands it, states what it assumes, and runs gate.check()
 on FT-1's baseline with that chamber swapped in, as a cross-check on the chamber run's own calls.
 
@@ -29,9 +30,10 @@ gate = importlib.util.module_from_spec(_spec)
 sys.modules["safety_gate_siblings"] = gate
 _spec.loader.exec_module(gate)
 
-SOURCE = {"run": "chamber (issue #387)", "branch": "claude/pareto-chamber-20261212", "commit": "783f1777",
+SOURCE = {"run": "chamber (issue #387)", "branch": "claude/pareto-chamber-20261212", "commit": "667c7a5e",
           "file": "desktop-lpbf/pareto/chamber/options.csv",
-          "note": "CH-01 to CH-15 as read at fdffba3d; CH-16 and CH-17 added at 783f1777"}
+          "note": "CH-01 to CH-15 as read at fdffba3d; CH-16 and CH-17 added at 783f1777; CH-16's portal walls "
+                  "changed to 3/8 in. 6061 and CH-18 added at 667c7a5e"}
 
 D4NS = "Omron D4NS-2CF"
 
@@ -131,7 +133,7 @@ CHAMBERS = [
          changes={"enclosure": _enc("metal_box", "stainless", 3.0, panels=FRONT_DOOR_RISER),
                   "interlocks": {"devices": _devices("front door")}, "gas": {"chamber_volume_l": 23.0}},
          assume=["as CH-07; side walls >= 3 mm 304 (only the 6 mm top is stated), else keep SAF-BEAMCATCH"]),
-    dict(id="CH-16", short="CH-04's Wiegmann box under a bolted 1/2 in. 6061 plate portal", catch=True,
+    dict(id="CH-16", short="CH-04's Wiegmann box under a bolted portal, 3/8 in. 6061 walls", catch=True,
          changes={"enclosure": _enc(t=1.9), "gas": {"chamber_volume_l": 24.0}},
          assume=["the portal stands outside the box and carries the head; the box keeps FT-1's window, lid and split "
                  "tube, and the lid and tube carry the switches, as FT-1",
@@ -144,6 +146,11 @@ CHAMBERS = [
                  "Ø100 top window: no tube to switch",
                  "1.9 mm 304 walls (as the chamber run's own gate call), so it keeps SAF-BEAMCATCH; 20 x 16 x 10 in. "
                  "is 52.4 L"]),
+    dict(id="CH-18", short="CH-04's Wiegmann box under a bolted portal, 1/4 in. mild steel walls", catch=True,
+         changes={"enclosure": _enc(t=1.9), "gas": {"chamber_volume_l": 24.0}},
+         assume=["as CH-16: the portal stands outside the box and carries the head; the box keeps FT-1's window, lid "
+                 "and split tube, and the lid and tube carry the switches",
+                 "1.9 mm 304 walls (as the chamber run's own gate call), so it keeps SAF-BEAMCATCH"]),
 ]
 
 
