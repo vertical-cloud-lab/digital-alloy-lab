@@ -226,6 +226,7 @@ def _vendor_table(rows, full, d):
     same vendor follows evaluate.card_rule."""
     lim = E.F.PO_LIMIT
     how = defaultdict(set)
+    card_days = defaultdict(set)                  # a vendor over the limit orders one stage at a time, a week apart
     for (vk, rel, grp), xs in full["sched"]["boxes"].items():
         hi = sum(x["hi"] for x in xs)
         for x in xs:
@@ -235,6 +236,17 @@ def _vendor_table(rows, full, d):
                             "a question for purchasing, R-CARDS-POS)")
             else:
                 how[vk].add({"PCard": "card", "eBay": "eBay (card)", "PO": "purchase order"}.get(ch, ch))
+            if ch == "PCard":
+                day = x.get("order_wd", 0)
+                if x["id"] in E.ftlib.ORDER_DATE and not rel:      # ordered on its own on a later day (ftlib.py)
+                    day = E.ftlib.wd_of_date(__import__("datetime").date.fromisoformat(E.ftlib.ORDER_DATE[x["id"]]))
+                card_days[vk].add(("after FT-0's O2 log, day " if rel else "day ") + f"{day:g}")
+    for vk, days in card_days.items():
+        srt = sorted(days, key=lambda t: (t.startswith("after"), float(t.split()[-1])))
+        if "card" in how[vk] and (len(days) > 1 or srt != ["day 0"]):
+            how[vk].discard("card")
+            how[vk].add(f"card, {len(days)} orders by stage ({', '.join(srt)})" if len(days) > 1 else
+                        f"card ({srt[0]})")
     rkey, _ = E.route_of(d)
     route = E.ROUTES[rkey]
     t3v = E.card_rule_text(route, S.T3_VENDOR_USD.get(d.get("t3_route"), {})) if d.get("bed") in ("t3", "d40_then_t3") \
@@ -269,7 +281,9 @@ def _vendor_table(rows, full, d):
             f"${lim:,.0f} at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 "
             "less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order "
             "with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. "
-            "A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 "
+            "A vendor whose bought lines across stages reach the limit orders one stage at a time, a week apart "
+            "(mock_orders.py's STAGGER: S1 and S2 on day 0, FT-0 on day 5, FT-1 on day 10), so each order stays on a "
+            "card; the table lists those days, and the day of a line ordered on its own later (S20). A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 "
             "pieces go a week later as their own card order (evaluate.STAGGER_WD), or on a PO if they alone "
             "are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the "
             "all-in carries the set as its level's lump sum."]

@@ -52,6 +52,7 @@ OSH_PICKUP = os.environ.get("FRONT_OSH_PICKUP", "1") == "1"   # OSH Cut is in Sp
 FIX_REF = "79ef30dc"        # #409's branch before PR 421's merge, for a checkout without B1-B10 in parts.csv
 T_BENCH, T_ARM, T_DUMP = "S1 optics bench assembled", "S2 interlocks wired and proven", "S2 FULL POWER INTO THE DUMP"
 T_PURGE, T_POWDER, T_BOX = "FT-0 purge and heat (O2 log)", "FT-0 FIRST TRACKS", "FT-0 assembled in the box"
+ORDER_DATE = {"S20": "2026-12-17"}     # a line ordered on its own on a later day (ships not before it)
 KIT = {   # id: (task its arrival holds, vendor key, why)
     "S7": (T_ARM, "Thorlabs", "lit door sign: the supervisor won't arm with it dark (ftctl DOOR_SIGN_DARK)"),
     "S8": (T_ARM, "Digi-Key", "the door sign's K5 relay, fuse and lead to the Pi"),
@@ -68,8 +69,9 @@ KIT = {   # id: (task its arrival holds, vendor key, why)
     "S18": (T_POWDER, "PartsSource", "non-sparking powder tools"),
     "S19": (T_POWDER, "Safety Emporium", "powder spill kit (Class D agent, dry sand)"),
     "S20": (T_POWDER, "McMaster (dust vacuum)", "vacuum for combustible metal dust: bought on its own, and only if "
-            "the room's air-powered vacuum's nameplate doesn't list Class II Div 1 Group E; ordered a week after "
-            "McMaster's day-0 box as its own order (with that box its $3,190 high end would make one PO)"),
+            "the room's air-powered vacuum's nameplate doesn't list Class II Div 1 Group E; its own order on Thu "
+            "Dec 17 (working day 3), between McMaster's stage orders on days 0 and 5, since with either of those its "
+            "$3,190 high end would make a PO"),
     "S21": (T_POWDER, "Uline", "sealed powder storage"),
     "S22": (T_PURGE, "Uline", "argon cylinder restraint before the first cylinder is connected"),
     "S23": (T_PURGE, "JMAC Supply", "O2 monitor bump-test kit before the first argon"),
@@ -141,9 +143,10 @@ def _place_new_lines():
         if task == "later":      # sensitivity: bought for service, after first full power; holds no task
             MO.LATER[i] = (T_DUMP, 0, "the barrier only for service (sensitivity)")
     LC.KEEP["S2"] = (float(PARTS["S2"]["FT1"]), "laser safety glasses: six pairs (#412)")
-    # S20 is its own McMaster order a week after McMaster's day-0 box, so the two aren't one order split across cards
-    # (reviewer finding, 2026-12-12); it holds only the first powder, weeks later
-    MO.SHIPS_NOT_BEFORE.setdefault("S20", __import__("numpy").datetime64("2026-12-21"))
+    # S20 is its own McMaster order on a day McMaster has no other order (its stage orders go on days 0, 5 and 10), so
+    # no order is split across cards (reviewer findings, 2026-12-12); it holds only the first powder, weeks later
+    for i, d in ORDER_DATE.items():
+        MO.SHIPS_NOT_BEFORE.setdefault(i, __import__("numpy").datetime64(d))
     LC.DROP["H2c"] = "#408's shelf for FT-0's LRS-350-24: the lean build runs H2b's 600 W supply from FT-0 on"
     for i, r in FIX_ROWS.items():
         task, vk = FIXTURING[i]

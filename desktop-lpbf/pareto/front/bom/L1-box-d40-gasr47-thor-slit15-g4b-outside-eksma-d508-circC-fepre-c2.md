@@ -64,10 +64,10 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | Vendor | Lines | Low | High | Bought by | Line ids |
 |---|---:|---:|---:|---|---|
 | Laservision USA | 1 | $7,099 | $12,598 | purchase order | S9 |
-| McMaster | 20 | $3,610 | $5,308 | card | F1, H3, H4, G1, G3, G4, G7, G9, G10, G10d, E6, E8 ... |
-| Thorlabs | 5 | $3,787 | $3,862 | card | S2, S7, S10, TH1, TH2 |
+| McMaster | 20 | $3,610 | $5,308 | card, 2 orders by stage (day 0, day 5) | F1, H3, H4, G1, G3, G4, G7, G9, G10, G10d, E6, E8 ... |
+| Thorlabs | 5 | $3,787 | $3,862 | card, 3 orders by stage (day 0, day 5, day 10) | S2, S7, S10, TH1, TH2 |
 | Chilled-water loop parts | 1 | $3,500 | $3,500 | purchase order | L10w |
-| McMaster (dust vacuum) | 1 | $0 | $3,190 | card | S20 |
+| McMaster (dust vacuum) | 1 | $0 | $3,190 | card (day 3) | S20 |
 | Zaber | 3 | $3,162 | $3,162 | card | M1d, C5a, ZU1 |
 | 80/20 Inc. | 5 | $1,518 | $2,868 | card | L12, E4, C6b, B10, FR4 |
 | OCO Industrial (laser, LTL) | 1 | $2,400 | $2,700 | card | L1 |
@@ -107,7 +107,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | lab | 1 | $0 | $0 | BYU (no purchase) | MK-03s |
 | lab H2D | 2 | $0 | $0 | BYU (no purchase) | MK-17b, MK-18a |
 
-Before tax and the shipping allowance. A vendor's order whose goods reach $3,201 at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 pieces go a week later as their own card order (evaluate.STAGGER_WD), or on a PO if they alone are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
+Before tax and the shipping allowance. A vendor's order whose goods reach $3,201 at the high price is a purchase order (10-14 working days in the weeks): a card's $3,500 less tax and $60 of shipping (lean_cost.py). R-CARDS-POS in requirements.md also tries each card order with its shipping allowance's ends, so an order just under the limit here can show there as on the edge. A vendor whose bought lines across stages reach the limit orders one stage at a time, a week apart (mock_orders.py's STAGGER: S1 and S2 on day 0, FT-0 on day 5, FT-1 on day 10), so each order stays on a card; the table lists those days, and the day of a line ordered on its own later (S20). A vendor with both made-part and T3 orders takes them as one card order while they fit; if not, the T3 pieces go a week later as their own card order (evaluate.STAGGER_WD), or on a PO if they alone are over. Prices of the T3 pieces on a mixed route are the outsourced-parts run's per-piece quotes; the all-in carries the set as its level's lump sum.
 
 ## BYU-side work
 
