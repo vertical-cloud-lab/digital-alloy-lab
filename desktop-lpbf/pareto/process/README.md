@@ -21,8 +21,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
   King 13, inside the published dense sets, and 316L 9.0 (estimate). A larger spot buys little, because the
   head's speed and then the laser's power cap the rate.
 - **Build time:** the plate's dwell sets it: three sub-size E8 bars 5.5 h at the recommended set (11.1 h if the
-  plate absorbs 60 % of the laser energy), the Ø40's density cubes 1.4 h. A used 200 W laser is about as fast to the first coupons, with
-  a narrower window.
+  plate absorbs 60 % of the laser energy), the Ø40's density cubes 1.4 h. A used 200 W laser is about as fast to
+  the first coupons, with a narrower window.
 - **Safety:** back reflection passes on every plate if the plates' offset from the lens axis stays along galvo 2
   (k = 0.60; measure it with the guide laser). The safety gate's stalled-beam check passes every optic here with the
   baseline's or the cube's aluminum beam catch. With the LSI hardwall's rated panels, f = 420 and the 2.5 mm
@@ -648,8 +648,10 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 **SCANLAB (hurrySCAN 25, a used 2003 unit):**
 1. Can it run at 300 W CW without its cooling water, and with or without the mirror air?
 2. Whether a used head needs re-tuning for an RTC4 PCIe, and which XY2-100 build it is.
-3. For the intelliSCAN III 20 (rated 1,000 W at 1064 nm, air-cooled): whether that rating holds at 1070 nm, and how
-   to tell from the label whether a used unit is the XY2-100 Enhanced build (for an RTC4) or SL2-100.
+3. For the intelliSCAN III 20 (rated 1,000 W at 1064 nm, air-cooled): whether that rating holds at 1070 nm, how
+   to tell from the label whether a used unit is the XY2-100 Enhanced build (for an RTC4) or SL2-100, and the
+   height of the beam-in axis (the Y mirror) above the exit face, which the data sheet's drawing doesn't give and
+   which sets k with the new mount.
 
 **OCO Industrial (YLR-400-SM-EOS, M6860 and M6861), for the 208 V route:**
 1. Hours on each unit and the date of manufacture, and whether it was seen lasing, with a power reading.
