@@ -36,7 +36,7 @@ the table? Is that stable?" This note answers both for FT-1 (FT-0 and FT-1V stan
 - **Stiff: not to the 60 Hz minimum, on this bench.** Round 3 set the 60 Hz minimum for modes that move the head
   against the bed. On the anchored bench, the design as drawn has its first mode in which the focused spot moves on
   the bed by half the motion or more at **33.7 Hz** (on a finer mesh that mode moves the spot by 0.43, and the next,
-  38.8 Hz, by 0.54). That is 36.4 Hz before the merge with #408: the cabinet, now 47.6 kg on its stand's B9 plates,
+  38.8 Hz, by 0.54). That is 36.4 Hz before the merge with #408: the cabinet, now 47.6 kg on its uprights' B9 plates,
   comes down nearer the gantry (§3). Modes at 18, 25 and 30 Hz move the spot by a
   fifth to a third of the motion. Four modes that move the spot (24.8, 29.9, 33.7 and 38.6 Hz) sit in the fans' and
   pump's band, 23–40 Hz.
