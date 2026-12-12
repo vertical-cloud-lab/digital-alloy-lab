@@ -49,15 +49,21 @@ def clip_steps(name: str):
     return json.loads(p.read_text()).get("steps", [])
 
 
+LEAD_IN = 0.5        # s: a clip whose first step starts later than this has a lead-in (compose.py plays it uncaptioned)
+
+
 def synced(name: str, passages):
     """Narration for a clip: (match, text) pairs, each tied to the first step whose label contains `match`
-    (None: not tied to a step). Before the clip exists the passages just run in order."""
+    (None: not tied to a step; "@start": the clip's lead-in, "@last": its last step). Before the clip exists the
+    passages just run in order."""
     steps = clip_steps(name)
     out = []
     for match, text in passages:
         sid = None
         if match == "@last" and steps:
             sid = steps[-1]["id"]
+        elif match == "@start":                         # spoken while the clip leads in, before its first step
+            sid = "@start" if steps and steps[0].get("t_start", 0.0) > LEAD_IN else None
         elif match:
             sid = next((s["id"] for s in steps if match.lower() in s.get("label", "").lower()), None)
         out.append({"step": sid, "text": text})
@@ -134,9 +140,11 @@ def slides():
     add("t3", "machine", "FT-1T3 swaps the bed: three tensile bars a build", "clip",
         dict(clip="t3", placeholder_s=20),
         synced("t3", [
-            ("lifts out", "The three-bar bed is a swap, not a new machine. The round bed comes out,"),
-            ("three-bar", "and a 112 by 51 millimeter plate goes in, on a longer recoater stage. One build then "
-                          "makes three sub-size tensile bars."),
+            ("@start", "The three-bar bed is a swap, not a new machine."),
+            ("lifts out", "The round bed comes out: first the plate, then its well block."),
+            ("three-bar well block", "A longer well block goes in, with its own nozzle and collector."),
+            ("heater plate", "Its plate is 112 by 51 millimeters."),
+            ("longer hopper", "With a longer hopper, one build makes three sub-size tensile bars."),
         ]))
 
     add("ft1v", "machine", "FT-1V carries the same bed into a vacuum cube: under 100 ppm oxygen", "clip",

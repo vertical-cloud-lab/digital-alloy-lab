@@ -64,6 +64,8 @@ def spoken(t: str) -> str:
         else:
             t = re.sub(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", SAY[k], t)
     t = re.sub(r"(\d+)-(\d+)", r"\1 to \2", t)           # 100-1000 -> 100 to 1000
+    # "configuration A": a lone capital A in a sentence is read as the article; "eh" is phonemized as the letter's name
+    t = re.sub(r"(?<=onfiguration )A(?![\w'-])|(?<=onfigurations )A(?![\w'-])", "eh", t)
     return re.sub(r"\s+", " ", t).strip()
 
 

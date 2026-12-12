@@ -65,6 +65,8 @@ def plan() -> dict:
             seg["clip"] = s["spec"]["clip"]
             seg["clip_ready"] = info is not None
             steps = (info or {}).get("steps", [])
+            if steps and steps[0].get("t_start", 0.0) > story.LEAD_IN:      # the lead-in: no caption, its own passage
+                steps = [{"id": "@start", "label": "", "t_start": 0.0}] + steps
             clip_len = (info or {}).get("frames", 0) / T.FPS if info else float(s["spec"].get("placeholder_s", 12.0))
             sched = []                                  # (wall_t0, clip_t0, clip_t1, hold_s, label)
             wall = LEAD
