@@ -139,7 +139,8 @@ gives is labeled an estimate.
 
    Nobody sells a catalog UL 508A panel for a machine like this; panel shops quote per job. A standard PLC can't be
    the interlock logic ([`CTL-SAFE-PLC`](options.csv) fails LAS-07). eBay blocked every read today, even through the
-   lab Pi, so the used RTC4's and O₂ analyzer's listings are from Dec 10-11 and unverified today. The safety run's
+   lab Pi. The process run re-read the used RTC4's listing through PicClick's mirror at 10:34Z (still up, now $340);
+   the used O₂ analyzer's is from Dec 10-11 and unverified today. The safety run's
    `options.csv` prices some of the same parts (the G9SE and the SC10, the station, the Dold relay, the D4NS and
    INCH switches, the OX-6, the trace analyzers and a new circuit); 16 rows here say which, so they are counted once.
 6. **The bought interlock chain passes** ([`interlock-bought.txt`](out/interlock-bought.txt), from
@@ -504,8 +505,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   HRP-150s aren't laid out, and the HDR supplies' own clearance rule wasn't read.
 - **Neither borrowed circuit is confirmed.** Sheet E1.0 assigns 1PA-10 and 1PA-14 to the tensile tester and the
   particle sizer. Borrowing one works only if its instrument isn't installed yet, and only until it is.
-- **The used parts' listings were not re-read today**, because eBay blocks this runner and the rig. That covers the
-  RTC4 and the AO 3000.
+- **The used AO 3000's listing was not re-read today**, because eBay blocks this runner and the rig. The RTC4's
+  was, by the process run through PicClick's mirror (10:34Z), not on eBay itself.
 - **The panel shop's cost and lead are estimates.** The rules forbid asking for a quote.
 - **Every hours figure is an estimate.** So are the 6 productive hours a day and the knock-on to first coupons.
   `schedule.py` doesn't level the crew; it gives a parts-limited date and a same-crew date.
