@@ -26,3 +26,64 @@ Autograd, determinism and `optimize_acqf` (LogEI, q = 1, 4 restarts, 64 raw samp
 | (c) moment-matched mixture | 1 | 3.6e-08 | True | 0.5 | 1.0000 |
 | (d) median point estimate | 1 | 7.3e-08 | True | 0.3 | 0.9902 |
 | (e) full outer product | 4096 | 2.8e-08 | True | 7.4 | 0.9575 |
+
+### Runtime and memory (synthetic draws, chain DAG, 32 candidates, 128 base samples)
+
+| M | K | (a) aligned draws | (b) one draw per MC sample | (c) moment-matched mixture | (d) median point estimate | (e) full outer product |
+|---|---|---|---|---|---|---|
+| 4 | 1 | 0.005 s, 7 MB | 0.009 s, 29 MB | 0.004 s, 5 MB | 0.004 s, 4 MB | 0.007 s, 8 MB |
+| 4 | 2 | 0.059 s, 110 MB | 0.024 s, 68 MB | 0.058 s, 103 MB | 0.014 s, 20 MB | 0.188 s, 419 MB |
+| 4 | 3 | 0.101 s, 215 MB | 0.036 s, 103 MB | 0.100 s, 215 MB | 0.023 s, 33 MB | 2.866 s, 2878 MB |
+| 4 | 4 | 0.146 s, 313 MB | 0.047 s, 143 MB | 0.136 s, 310 MB | 0.033 s, 44 MB | not run (256 configs) |
+| 4 | 6 | 0.232 s, 537 MB | 0.065 s, 210 MB | 0.224 s, 518 MB | 0.047 s, 70 MB | not run (4096 configs) |
+| 4 | 8 | 0.322 s, 772 MB | 0.082 s, 267 MB | 0.304 s, 693 MB | 0.069 s, 97 MB | not run (65536 configs) |
+| 8 | 1 | 0.009 s, 11 MB | 0.009 s, 30 MB | 0.005 s, 5 MB | 0.004 s, 4 MB | 0.009 s, 12 MB |
+| 8 | 2 | 0.103 s, 217 MB | 0.023 s, 70 MB | 0.142 s, 200 MB | 0.013 s, 18 MB | 1.434 s, 1498 MB |
+| 8 | 3 | 0.189 s, 423 MB | 0.036 s, 99 MB | 0.169 s, 403 MB | 0.022 s, 31 MB | not run (512 configs) |
+| 8 | 4 | 0.269 s, 644 MB | 0.041 s, 129 MB | 0.241 s, 583 MB | 0.034 s, 47 MB | not run (4096 configs) |
+| 8 | 6 | 0.446 s, 1070 MB | 0.068 s, 221 MB | 0.395 s, 998 MB | 0.048 s, 71 MB | not run (262144 configs) |
+| 8 | 8 | 0.658 s, 1471 MB | 0.088 s, 287 MB | 0.548 s, 1413 MB | 0.064 s, 98 MB | not run (16777216 configs) |
+| 16 | 1 | 0.012 s, 18 MB | 0.010 s, 31 MB | 0.005 s, 7 MB | 0.004 s, 4 MB | 0.013 s, 19 MB |
+| 16 | 2 | 0.199 s, 436 MB | 0.023 s, 68 MB | 0.189 s, 410 MB | 0.013 s, 19 MB | not run (256 configs) |
+| 16 | 3 | 0.359 s, 896 MB | 0.036 s, 98 MB | 0.321 s, 825 MB | 0.022 s, 31 MB | not run (4096 configs) |
+| 16 | 4 | 0.539 s, 1250 MB | 0.048 s, 143 MB | 0.459 s, 1185 MB | 0.031 s, 45 MB | not run (65536 configs) |
+| 16 | 6 | 0.886 s, 2051 MB | 0.064 s, 212 MB | 0.749 s, 1985 MB | 0.046 s, 70 MB | not run (16777216 configs) |
+| 16 | 8 | 1.231 s, 2976 MB | 0.083 s, 274 MB | 1.026 s, 2745 MB | 0.063 s, 98 MB | not run (4294967296 configs) |
+| 32 | 1 | 0.023 s, 33 MB | 0.009 s, 34 MB | 0.005 s, 10 MB | 0.004 s, 4 MB | 0.021 s, 37 MB |
+| 32 | 2 | 0.462 s, 824 MB | 0.020 s, 60 MB | 0.407 s, 786 MB | 0.013 s, 18 MB | not run (1024 configs) |
+| 32 | 3 | 0.899 s, 1650 MB | 0.036 s, 99 MB | 0.723 s, 1552 MB | 0.022 s, 32 MB | not run (32768 configs) |
+| 32 | 4 | 1.176 s, 2588 MB | 0.041 s, 143 MB | 0.966 s, 2352 MB | 0.032 s, 48 MB | not run (1048576 configs) |
+| 32 | 6 | 1.815 s, 4066 MB | 0.063 s, 205 MB | 1.535 s, 4012 MB | 0.049 s, 72 MB | not run (1073741824 configs) |
+| 32 | 8 | not run (None configs) | 0.084 s, 273 MB | 2.106 s, 5412 MB | 0.062 s, 96 MB | not run (1099511627776 configs) |
+| 64 | 1 | 0.034 s, 64 MB | 0.009 s, 30 MB | 0.006 s, 16 MB | 0.005 s, 4 MB | 0.035 s, 70 MB |
+| 64 | 2 | 1.420 s, 1490 MB | 0.020 s, 57 MB | 1.140 s, 1378 MB | 0.015 s, 19 MB | not run (4096 configs) |
+| 64 | 3 | 2.822 s, 2874 MB | 0.037 s, 99 MB | 2.246 s, 2648 MB | 0.024 s, 33 MB | not run (262144 configs) |
+| 64 | 4 | 4.279 s, 4264 MB | 0.045 s, 141 MB | 3.380 s, 3911 MB | 0.032 s, 45 MB | not run (16777216 configs) |
+| 64 | 6 | not run (None configs) | 0.068 s, 207 MB | not run (None configs) | 0.049 s, 73 MB | not run (68719476736 configs) |
+| 64 | 8 | not run (None configs) | 0.089 s, 284 MB | not run (None configs) | 0.063 s, 100 MB | not run (281474976710656 configs) |
+
+
+### Batches (q = 3), MC pending points vs. fantasy models
+
+| family | method | seeds | final cost | final regret (mean +- SE) | regret at the common final cost | acquisition s per batch | NUTS fit s per batch | wall-clock s after the initial fit |
+|---|---|---|---|---|---|---|---|---|
+| EIFN | MC pending points | 12 | 1400 | 0.0125 +- 0.0038 | 0.0125 | 7.3 | 33.5 | 163 |
+| EIFN | fantasy models | 12 | 1400 | 0.0086 +- 0.0026 | 0.0086 | 7.8 | 32.5 | 161 |
+
+Paired difference per seed (fantasy minus pending) at the common final cost:
+
+- EIFN: mean -0.0040, SE 0.0037, fantasy better in 10 of 12 seeds, tied in 0
+
+Wilson et al. check (EIFN, q = 3, 48 batches): greedy / best joint qEI median 0.988, min 0.166, max 1.423; below 1 - 1/e = 0.632 in 5 batches; greedy beat the joint optimizer from random starts in 39 of 48 batches.
+In 3 of the 5 batches below 1 - 1/e, qEI(best joint batch) > q * EI(first greedy point); since qEI(batch) <= sum of the points' EI, the joint batch has a point with higher EI than the first greedy pick, so the greedy step's optimizer missed the maximizer.
+
+Tower-property check (EIFN, first fantasy step, 12 seeds, 128 random x): corr(joint qEI, fantasy EI) median 0.990; mean(joint - fantasy) / EI(x_p) median 1.000; sd(joint - fantasy) / sd(joint) median 0.161.
+
+### pKGFN: joint fantasies (MC pending) vs. nested fantasy models
+
+Knowledge gradient of every node-0 and node-2 candidate on each seed's initial fit, with the best node-0 evaluation pending (12 seeds).
+
+| fantasies (candidate, pending) | corr (median) | mean \|diff\| / mean \|KG\| (median) | same argmax | seconds per seed, MC pending | seconds per seed, fantasy models |
+|---|---|---|---|---|---|
+| 8, 4 | 0.865 | 0.470 | 11 of 12 | 0.5 | 2.3 |
+| 64, 16 | 0.981 | 0.210 | 10 of 12 | 5.0 | 81.2 |

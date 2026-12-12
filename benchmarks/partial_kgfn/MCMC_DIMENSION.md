@@ -34,10 +34,15 @@ The BoTorch internals behind this note, with line citations at `v0.17.2`, are in
    11-13% and ranks candidates differently.
 4. **(e) The full outer product is exact for the given draws but costs `M^K`.** Use it only to check
    the others on small DAGs, as here.
-5. **Batches: use Monte Carlo pending points (`X_pending`, sequential greedy), not fantasy models.**
-   For EI they pick the same point in expectation (the tower property, checked numerically below), MC
-   pending points need no `fantasize()` (which SAAS models lack), and they are cheaper.
-   STEP3_SUMMARY
+5. **Batches: use Monte Carlo pending points (`X_pending` with sequential greedy), not fantasy
+   models.** For EI both maximize the same function (the tower property, checked numerically below)
+   and they gave the same regret over 12 seeds at the same cost, while MC pending points need no
+   `fantasize()`, which SAAS models lack. For pKGFN, fantasize the pending evaluations jointly with
+   each candidate, as `qKnowledgeGradient` does with `X_pending`: that gives the same knowledge
+   gradient as nested fantasy models and was 4 to 16 times faster. PKGFN_SUMMARY
+6. **Draw every node's QMC normals from one Sobol sequence.** Separate samplers per node, as
+   `GaussianProcessNetwork.fantasize(X, samplers)` takes them, correlate the nodes' draws (see the
+   caveats).
 
 ## Why the dimension multiplies, and how one configuration dimension avoids it
 
@@ -115,7 +120,24 @@ with (a) and (c) as the best any option found; (b) at 128 base samples and the p
 a few percent lower; (e) needed 6-12 s per optimization against 0.2-1.8 s for the others, and had to
 drop to 4 base samples per configuration to fit, which cost it accuracy.
 
-STEP2_SCALING
+![Runtime and memory of one network qLogEI evaluation against nodes and draws](figures/mcmc_scaling.png)
+
+Runtime and memory of one forward and backward pass of the network qLogEI (32 candidates, 128 base
+samples), on chain DAGs of synthetic SAAS draws, each cell in its own process with a 6 GB cap (full
+table in [`results/tables.md`](results/tables.md)):
+
+| draws `M`, nodes `K` | (a) aligned | (b) per MC sample | (c) moment-matched | (d) point estimate | (e) outer product |
+|---|---|---|---|---|---|
+| 8, 2 | 0.10 s, 0.2 GB | 0.02 s, 0.07 GB | 0.14 s, 0.2 GB | 0.01 s, 0.02 GB | 1.4 s, 1.5 GB (64 configurations) |
+| 8, 4 | 0.27 s, 0.6 GB | 0.04 s, 0.13 GB | 0.24 s, 0.6 GB | 0.03 s, 0.05 GB | out of memory (4096) |
+| 8, 8 | 0.66 s, 1.5 GB | 0.09 s, 0.29 GB | 0.55 s, 1.4 GB | 0.06 s, 0.10 GB | not run |
+| 16, 4 | 0.54 s, 1.3 GB | 0.05 s, 0.14 GB | 0.46 s, 1.2 GB | 0.03 s, 0.05 GB | not run |
+| 64, 4 | 4.3 s, 4.3 GB | 0.05 s, 0.14 GB | 3.4 s, 3.9 GB | 0.03 s, 0.05 GB | not run |
+
+(a) and (c) grow linearly in both `M` and `K`, since every node evaluates all `M` GPs. (b) and (d)
+do not grow with `M`. (e) grows as `M^K`: 64 configurations took 1.4 to 2.9 s and 1.5 to 2.9 GB,
+every cell with 256 or more ran out of memory, and cells past 4096 were not run. In practice (a) is cheap up to about 16 draws for a handful of nodes; with more draws, thin the chains
+(`subset_draws`) or switch to (b).
 
 ## Step 3: batches (q > 1), MC pending points vs. fantasy models
 
@@ -147,7 +169,47 @@ points and the observed inputs, of the network's plug-in posterior mean averaged
 configurations. Wall-clock time counts the NUTS refits
 and the acquisition, on 2 threads, after the shared initial fit.
 
-STEP3_RESULTS
+![Simple regret against cumulative cost and wall-clock time, EIFN and pKGFN, MC pending points vs. fantasy models](figures/mcmc_batch_regret.png)
+
+STEP3_TABLE
+
+**EIFN: no difference that holds up.** After four batches the regret is 0.0125 ± 0.0038 with MC
+pending points and 0.0086 ± 0.0026 with fantasy models (mean ± SE over 12 seeds). Fantasy models
+were ahead after the last batch in 10 of 12 seeds, but MC pending points were ahead after the first
+(0.154 vs. 0.181, in 8 of the 11 seeds that differ). The paired differences change sign and stay
+within 2 SE at every batch. Both cost the same: 7.3 and 7.8 s of acquisition per batch, while the
+NUTS refits take 33 s per batch.
+
+**The tower property holds numerically.** At the first fantasy step of every seed, the joint qEI of
+`[x, x_p]` minus the fantasy-model EI at `x` is the same for 128 random `x` and equals `EI(x_p)`:
+mean difference over `EI(x_p)` is 1.000 (median of 12 seeds), and the two correlate at 0.990. The
+difference varies by 0.16 of the joint value's spread, which is Monte Carlo error from the
+8 fantasies. So for EI both methods maximize the same function; the fantasy version is the noisier
+estimate of it.
+
+![qEI of the greedy batch over the best jointly optimized batch](figures/mcmc_wilson_ratio.png)
+
+**Greedy against joint optimization (Wilson et al. 2018).** For every MC-pending EIFN batch, the
+same qLogEI was also optimized jointly over all three points, from random starts and from the greedy
+batch, and all batches were scored with 1024 fresh base samples. The greedy batch reached a median of
+0.988 of the best joint batch and beat the joint optimizer from random starts in 39 of 48 batches. It
+fell below `1 - 1/e` in 5 of 48. In 3 of those 5, the best joint batch's qEI exceeds 3 times the
+greedy first point's EI, and since a batch's qEI is at most the sum of its points' EI, the joint
+batch holds a point with higher EI than the first greedy pick: the greedy step's optimizer (4
+restarts) missed the maximizer. The bound assumes each greedy step is solved exactly, so more
+restarts per step is the first thing to try, before joint optimization.
+
+**pKGFN: joint and nested fantasies give the same knowledge gradient, and joint is far cheaper.**
+On each seed's initial fit, with the best node-0 evaluation pending, the knowledge gradient of every
+node-0 and node-2 candidate was computed both ways
+([`mcmc_batch.py kg-check`](mcmc_batch.py)). At 64 fantasies per candidate (16 per pending
+evaluation) the two estimates correlate at 0.98 (median of 12 seeds) and pick the same candidate in
+10 of 12 seeds; at the run's 8 and 4 fantasies, 0.87 and 11 of 12. The joint estimate took 5 s per
+seed against 81 s at 64 fantasies, and 0.5 s against 2.3 s at 8.
+
+![Knowledge gradient from joint fantasies against nested fantasy models](figures/mcmc_kg_check.png)
+
+PKGFN_RESULTS
 
 ## Using it
 

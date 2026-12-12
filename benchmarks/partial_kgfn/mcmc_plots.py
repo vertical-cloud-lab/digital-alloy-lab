@@ -232,7 +232,18 @@ def fig_scaling(cells: list[dict]) -> str:
             ax.set_xlabel("number of nodes K (chain)" if key == "K" else "MCMC draws per node M")
             ax.set_ylabel("forward + backward seconds" if metric == "seconds" else "peak RSS increase (MB)")
             ax.set_title(f"{'M' if key == 'K' else 'K'} = {fixed}", fontsize=9)
-    axes[0, 1].legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=8)
+    handles = {}
+    for ax in axes.flat:
+        for h, lab in zip(*ax.get_legend_handles_labels()):
+            handles.setdefault(lab, h)
+    order = [LABELS[m] for m in modes if LABELS[m] in handles]
+    axes[0, 1].legend([handles[k] for k in order], order, loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=8)
+    # where (e) stopped: the first K at M_fix whose cell ran out of memory or was skipped
+    stop = sorted(c["K"] for c in cells if c["mode"] == "outer" and c["M"] == M_fix and "seconds" not in c)
+    if stop:
+        axes[1, 0].annotate(f"(e) out of memory from K = {stop[0]}\n({M_fix}^{stop[0]} configurations, 6 GB cap)",
+                            xy=(0.98, 0.04), xycoords="axes fraction", ha="right", va="bottom",
+                            fontsize=7.5, color=INK2)
     fig.suptitle("Cost of one network qLogEI evaluation (32 candidates, 128 base samples)", color=INK, fontsize=10)
     fig.tight_layout()
     fig.savefig(FIG / "mcmc_scaling.png")
@@ -364,6 +375,13 @@ def batch_tables_and_figs(runs: list[dict]) -> str:
                   f"below 1 - 1/e = 0.632 in {int((ratios < 1 - 1 / math.e).sum())} batches; greedy beat "
                   f"the joint optimizer from random starts in "
                   f"{sum(w['qei_greedy'] > w['qei_joint_random_starts'] for w in wil)} of {len(wil)} batches."]
+        low = [w for w in wil if w["ratio"] is not None and w["ratio"] < 1 - 1 / math.e]
+        if low:
+            q = len(next(r for r in runs if r["family"] == "eifn")["history"][1]["X"])
+            missed = sum(w["qei_joint"] > q * w["ei_first"] for w in low)
+            lines.append(f"In {missed} of the {len(low)} batches below 1 - 1/e, qEI(best joint batch) > q * EI(first "
+                         f"greedy point); since qEI(batch) <= sum of the points' EI, the joint batch has a point with "
+                         f"higher EI than the first greedy pick, so the greedy step's optimizer missed the maximizer.")
     eq = [e for r in runs if r["family"] == "eifn" and r["method"] == "fantasy" for e in r.get("equivalence", [])]
     if eq:
         lines += ["", f"Tower-property check (EIFN, first fantasy step, {len(eq)} seeds, 128 random x): "
@@ -397,6 +415,8 @@ def kg_check_table_and_fig(recs: list[dict]) -> str:
             ax.scatter(a, b, s=24, marker=marker, color=node_colors[node], edgecolor="white", linewidth=0.5,
                        label=f"node {node} candidates", zorder=3)
         ax.plot([lo, hi], [lo, hi], color=INK2, ls="--", lw=1, zorder=2)
+        ax.xaxis.set_major_locator(plt.MaxNLocator(5))
+        ax.yaxis.set_major_locator(plt.MaxNLocator(6))
         ax.set_xlabel("KG, MC pending (joint fantasies)")
         ax.set_ylabel("KG, fantasy models (nested)")
         ax.set_title(f"{F} fantasies per candidate, {Fp} per pending point", fontsize=9)
