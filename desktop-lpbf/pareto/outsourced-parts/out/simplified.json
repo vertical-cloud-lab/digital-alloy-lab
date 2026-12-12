@@ -897,7 +897,7 @@
  {
   "vid": "MK-06a-S",
   "base": "MK-06a",
-  "why": "Every dimension of the rod holds at the standard ±.005 (0.13) except the OD, which is the bought tube's (seamless 304, ASTM A269) and is not machined; the gland zone keeps its polish (32 uin entered, Xometry's finest below 16). Rods wear on the seals: quoted at 1 and 2.",
+  "why": "Every dimension of the rod holds at the standard ±.005 (0.13) except the OD, which is the bought tube's (seamless 304, ASTM A269) and is not machined; the gland zone keeps its 16 uin polish (Parker's 10-20 uin for a rod seal). Rods wear on the seals: quoted at 1 and 2.",
   "byu": [
    [
     "pot the lead plug: vacuum epoxy in the lower end (as drawn)",
@@ -915,13 +915,13 @@
   "xometry": {
    "tight": null,
    "tight_n": null,
-   "rough_uin": 32,
+   "rough_uin": 16,
    "rough_n": 1,
    "threads": 0,
    "finish": null,
    "set_material": "Stainless Steel 304/304L",
    "set_process": "CNC",
-   "notes": "Simplified MK-06a (MK-06a-S): Every dimension of the rod holds at the standard ±.005 (0.13) except the OD, which is the bought tube's (seamless 304, ASTM A269) and is not machined; the gland zone keeps its polish (32 uin entered, Xometry's finest below 16). Rods wear on the seals: quoted at 1 and 2. Tolerances: OD 12.62-12.73 (0.497-0.501 in.), measured: ASTM A269 allows +-0.13, which takes the rod seal outside Parker's 10-17 % squeeze; gland zone polished to 16 RMS (Ra ~0.4 um; Parker 10-20 uin); length 84.6 +-0.1; ends square within 0.05; no weld seam: seamless tube only (a welded seam leaks past the rod seal); notches lined up with the plate's lead grooves (180, 300, 60 deg from the set screw) Left to the buyer: pot the lead plug: vacuum epoxy in the lower end (as drawn)"
+   "notes": "Simplified MK-06a (MK-06a-S): Every dimension of the rod holds at the standard ±.005 (0.13) except the OD, which is the bought tube's (seamless 304, ASTM A269) and is not machined; the gland zone keeps its 16 uin polish (Parker's 10-20 uin for a rod seal). Rods wear on the seals: quoted at 1 and 2. Tolerances: OD 12.62-12.73 (0.497-0.501 in.), measured: ASTM A269 allows +-0.13, which takes the rod seal outside Parker's 10-17 % squeeze; gland zone polished to 16 RMS (Ra ~0.4 um; Parker 10-20 uin); length 84.6 +-0.1; ends square within 0.05; no weld seam: seamless tube only (a welded seam leaks past the rod seal); notches lined up with the plate's lead grooves (180, 300, 60 deg from the set screw) Left to the buyer: pot the lead plug: vacuum epoxy in the lower end (as drawn)"
   },
   "record": {
    "pid": "MK-06a-S",
@@ -1093,7 +1093,7 @@
   "xometry": {
    "tight": null,
    "tight_n": null,
-   "rough_uin": 32,
+   "rough_uin": 16,
    "rough_n": 1,
    "threads": 0,
    "finish": null,
@@ -2469,7 +2469,7 @@
    "tight_n": 5,
    "rough_uin": 63,
    "rough_n": 1,
-   "threads": 1,
+   "threads": 0,
    "finish": null,
    "set_material": null,
    "set_process": null,
@@ -3028,7 +3028,7 @@
    "tight_n": 2,
    "rough_uin": null,
    "rough_n": null,
-   "threads": 3,
+   "threads": 2,
    "finish": null,
    "set_material": null,
    "set_process": null,

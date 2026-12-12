@@ -73,14 +73,14 @@ VARIANTS = [
              "tolerance; the top face (thickness and flatness, the powder reference) keeps ±.001. Discs wear: "
              "quoted at 10 and 20."),
     dict(vid="MK-06a-S", base="MK-06a", build=lambda: PT.mk06("box"), drop_holes=set(), drop_setups=set(),
-         cfg=dict(tight=None, tight_n=None, rough_uin=32, rough_n=1, threads=0),
+         cfg=dict(tight=None, tight_n=None, rough_uin=16, rough_n=1, threads=0),
          byu=[("pot the lead plug: vacuum epoxy in the lower end (as drawn)", 30)],
          qty=[1, 2],
          why="Every dimension of the rod holds at the standard ±.005 (0.13) except the OD, which is the bought "
-             "tube's (seamless 304, ASTM A269) and is not machined; the gland zone keeps its polish (32 uin entered, "
-             "Xometry's finest below 16). Rods wear on the seals: quoted at 1 and 2."),
+             "tube's (seamless 304, ASTM A269) and is not machined; the gland zone keeps its 16 uin polish (Parker's "
+             "10-20 uin for a rod seal). Rods wear on the seals: quoted at 1 and 2."),
     dict(vid="MK-06a-S2", base="MK-06a", build="mk06_plain", drop_holes=set(), drop_setups=set(),
-         cfg=dict(tight=None, tight_n=None, rough_uin=32, rough_n=1, threads=0),
+         cfg=dict(tight=None, tight_n=None, rough_uin=16, rough_n=1, threads=0),
          tol=["OD as bought: seamless 304 tube 1/2 x 0.035 in. (ASTM A269), measured 12.62-12.73; gland zone polished "
               "to 16 RMS", "length 84.6 +-0.1; ends square within 0.05; 0.5 x 15 deg lead-in chamfer at the top end"],
          byu=[("cut the 3 lead notches 7 x 6.5 through one wall with a slitting disc and file, from marked lines, and "
@@ -212,6 +212,12 @@ def main():
         DR.sheet(rec, OUT / "drawings" / f"{pc.pid}.pdf")
         cfg = base_cfg(v["base"])
         cfg.update(v["cfg"])
+        # the thread count entered at Xometry is the tapped holes left on the model (the base pieces' manifest
+        # counts equal their modelled taps; a dropped tapped hole must come off the count too)
+        n_tap = sum(len(f.get("pts") or []) for f in rec.get("features", []) if f.get("hole_kind") == "tap")
+        if cfg.get("threads") != n_tap:
+            print(f"{pc.pid}: threads {cfg.get('threads')} -> {n_tap} (modelled tapped holes)")
+        cfg["threads"] = n_tap
         moved = [f"{s[0]} ({s[1]} min)" for s in v["byu"]]
         cfg["notes"] = (f"Simplified {v['base']} ({pc.pid}): " + v["why"] + " Tolerances: " + "; ".join(pc.tol)
                         + (" Left to the buyer: " + "; ".join(s[0] for s in v["byu"]) if v["byu"] else ""))[:1000]
