@@ -178,106 +178,106 @@ Designed contacts (FT-1):
 
 | state | element | height_above_bed_mm | opening_r_mm | need_r_mm | margin_mm | margin_over_pivot_range_mm |
 |---|---|---|---|---|---|---|
-| S2 | door bore (Ø94) | 163.8 | 47.0 | 20.99 | 26.01 | 24.65 |
-| S2 | inner clamp ring (Ø90) | 157.8 | 45.0 | 20.72 | 24.28 | 22.97 |
-| S2 | window ring ledge (Ø90) | 167.7 | 45.0 | 21.17 | 23.83 | 22.44 |
-| S2 | window clear aperture (Ø90) | 172.7 | 45.0 | 21.39 | 23.61 | 22.17 |
-| S2 | window flange, lower face (Ø88 about the tube) | 173.2 | 44.0 | 17.91 | 26.09 | 24.64 |
-| S2 | window flange, upper face (Ø88 about the tube) | 179.2 | 44.0 | 18.18 | 25.82 | 24.32 |
-| S2 | cover slide holder (Ø92) | 125.5 | 46.0 | 22.76 | 23.24 | 22.19 |
-| S2 | cover slide holder top (Ø92) | 157.8 | 46.0 | 24.22 | 21.78 | 20.47 |
-| S2 | beam tube lower spigot (Ø88) | 182.2 | 44.0 | 18.32 | 25.68 | 24.16 |
-| S2 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.96 | 17.04 | 14.67 |
-| S2 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.09 | 16.91 | 14.5 |
-| S2 | dump aperture (Ø66.3, EKSMA 990-0820) | 115.3 | 33.15 | 25.3 | 7.85 | 6.89 |
-| S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 18.02 | 33.98 | 29.99 |
-| S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 10.59 | 24.41 | 19.5 |
-| FT-1 | door bore (Ø94) | 163.8 | 47.0 | 36.81 | 10.19 | 7.86 |
-| FT-1 | inner clamp ring (Ø90) | 157.8 | 45.0 | 37.32 | 7.68 | 4.99 |
-| FT-1 | window ring ledge (Ø90) | 167.7 | 45.0 | 36.49 | 8.51 | 6.43 |
-| FT-1 | window clear aperture (Ø90) | 172.7 | 45.0 | 36.21 | 8.79 | 6.93 |
-| FT-1 | window flange, lower face (Ø88 about the tube) | 173.2 | 44.0 | 36.13 | 7.87 | 4.47 |
-| FT-1 | window flange, upper face (Ø88 about the tube) | 179.2 | 44.0 | 35.13 | 8.87 | 5.37 |
-| FT-1 | cover slide holder (Ø92) | 125.5 | 46.0 | 41.45 | 4.55 | 2.77 |
-| FT-1 | cover slide holder top (Ø92) | 157.8 | 46.0 | 38.89 | 7.11 | 5.49 |
-| FT-1 | beam tube lower spigot (Ø88) | 182.2 | 44.0 | 34.63 | 9.37 | 5.82 |
-| FT-1 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 26.93 | 13.07 | 10.98 |
-| FT-1 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 26.81 | 13.19 | 11.13 |
-| FT-1 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 25.64 | 26.36 | 20.01 |
-| FT-1 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 12.9 | 22.1 | 14.27 |
-| FT-1 (bed d40) | door bore (Ø94) | 163.8 | 47.0 | 20.99 | 26.01 | 24.65 |
-| FT-1 (bed d40) | inner clamp ring (Ø90) | 157.8 | 45.0 | 20.72 | 24.28 | 22.97 |
-| FT-1 (bed d40) | window ring ledge (Ø90) | 167.7 | 45.0 | 21.17 | 23.83 | 22.44 |
-| FT-1 (bed d40) | window clear aperture (Ø90) | 172.7 | 45.0 | 21.39 | 23.61 | 22.17 |
-| FT-1 (bed d40) | window flange, lower face (Ø88 about the tube) | 173.2 | 44.0 | 17.91 | 26.09 | 24.64 |
-| FT-1 (bed d40) | window flange, upper face (Ø88 about the tube) | 179.2 | 44.0 | 18.18 | 25.82 | 24.32 |
-| FT-1 (bed d40) | cover slide holder (Ø92) | 125.5 | 46.0 | 22.76 | 23.24 | 22.19 |
-| FT-1 (bed d40) | cover slide holder top (Ø92) | 157.8 | 46.0 | 24.22 | 21.78 | 20.47 |
-| FT-1 (bed d40) | beam tube lower spigot (Ø88) | 182.2 | 44.0 | 18.32 | 25.68 | 24.16 |
-| FT-1 (bed d40) | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.96 | 17.04 | 14.67 |
-| FT-1 (bed d40) | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.09 | 16.91 | 14.5 |
-| FT-1 (bed d40) | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 18.02 | 33.98 | 29.99 |
-| FT-1 (bed d40) | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 10.59 | 24.41 | 19.5 |
-| FT-1V | window ring ledge / flange (Ø44) | 244.1 | 22.0 | 14.83 | 7.17 | 3.9 |
-| FT-1V | window top | 253.6 | 22.0 | 13.81 | 8.19 | 4.8 |
-| FT-1V | cover slide holder (Ø44) | 130.0 | 22.0 | 17.11 | 4.89 | 3.15 |
-| FT-1V | beam tube lower spigot (Ø50) | 258.1 | 25.0 | 16.33 | 8.67 | 5.22 |
-| FT-1V | beam tube upper spigot (Ø50) | 286.5 | 25.0 | 13.27 | 11.73 | 7.9 |
-| FT-1V | LINOS exit: ring round the protective glass (Ø104) | 299.5 | 52.0 | 17.87 | 34.13 | 30.13 |
-| FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 35.0 | 10.44 | 24.56 | 19.64 |
+| S2 | door bore (Ø94) | 163.8 | 47.0 | 20.97 | 26.03 | 24.65 |
+| S2 | inner clamp ring (Ø90) | 157.8 | 45.0 | 20.7 | 24.3 | 22.97 |
+| S2 | window ring ledge (Ø90) | 167.7 | 45.0 | 21.15 | 23.85 | 22.44 |
+| S2 | window clear aperture (Ø90) | 172.7 | 45.0 | 21.38 | 23.62 | 22.17 |
+| S2 | window flange, lower face (Ø88 about the tube) | 173.2 | 44.0 | 17.9 | 26.1 | 24.64 |
+| S2 | window flange, upper face (Ø88 about the tube) | 179.2 | 44.0 | 18.17 | 25.83 | 24.32 |
+| S2 | cover slide holder (Ø92) | 125.5 | 46.0 | 22.75 | 23.25 | 22.19 |
+| S2 | cover slide holder top (Ø92) | 157.8 | 46.0 | 24.2 | 21.8 | 20.47 |
+| S2 | beam tube lower spigot (Ø88) | 182.2 | 44.0 | 18.3 | 25.7 | 24.16 |
+| S2 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.93 | 17.07 | 14.67 |
+| S2 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.07 | 16.93 | 14.5 |
+| S2 | dump aperture (Ø66.3, EKSMA 990-0820) | 115.3 | 33.15 | 25.29 | 7.86 | 6.89 |
+| S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 18.16 | 33.84 | 29.99 |
+| S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 10.75 | 24.25 | 19.5 |
+| FT-1 | door bore (Ø94) | 163.8 | 47.0 | 36.87 | 10.13 | 7.86 |
+| FT-1 | inner clamp ring (Ø90) | 157.8 | 45.0 | 37.37 | 7.63 | 4.99 |
+| FT-1 | window ring ledge (Ø90) | 167.7 | 45.0 | 36.55 | 8.45 | 6.43 |
+| FT-1 | window clear aperture (Ø90) | 172.7 | 45.0 | 36.27 | 8.73 | 6.93 |
+| FT-1 | window flange, lower face (Ø88 about the tube) | 173.2 | 44.0 | 36.25 | 7.75 | 4.47 |
+| FT-1 | window flange, upper face (Ø88 about the tube) | 179.2 | 44.0 | 35.25 | 8.75 | 5.37 |
+| FT-1 | cover slide holder (Ø92) | 125.5 | 46.0 | 41.5 | 4.5 | 2.77 |
+| FT-1 | cover slide holder top (Ø92) | 157.8 | 46.0 | 38.94 | 7.06 | 5.49 |
+| FT-1 | beam tube lower spigot (Ø88) | 182.2 | 44.0 | 34.75 | 9.25 | 5.82 |
+| FT-1 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 26.99 | 13.01 | 10.98 |
+| FT-1 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 26.87 | 13.13 | 11.13 |
+| FT-1 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 25.86 | 26.14 | 20.01 |
+| FT-1 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 13.17 | 21.83 | 14.27 |
+| FT-1 (bed d40) | door bore (Ø94) | 163.8 | 47.0 | 20.97 | 26.03 | 24.65 |
+| FT-1 (bed d40) | inner clamp ring (Ø90) | 157.8 | 45.0 | 20.7 | 24.3 | 22.97 |
+| FT-1 (bed d40) | window ring ledge (Ø90) | 167.7 | 45.0 | 21.15 | 23.85 | 22.44 |
+| FT-1 (bed d40) | window clear aperture (Ø90) | 172.7 | 45.0 | 21.38 | 23.62 | 22.17 |
+| FT-1 (bed d40) | window flange, lower face (Ø88 about the tube) | 173.2 | 44.0 | 17.9 | 26.1 | 24.64 |
+| FT-1 (bed d40) | window flange, upper face (Ø88 about the tube) | 179.2 | 44.0 | 18.17 | 25.83 | 24.32 |
+| FT-1 (bed d40) | cover slide holder (Ø92) | 125.5 | 46.0 | 22.75 | 23.25 | 22.19 |
+| FT-1 (bed d40) | cover slide holder top (Ø92) | 157.8 | 46.0 | 24.2 | 21.8 | 20.47 |
+| FT-1 (bed d40) | beam tube lower spigot (Ø88) | 182.2 | 44.0 | 18.3 | 25.7 | 24.16 |
+| FT-1 (bed d40) | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.93 | 17.07 | 14.67 |
+| FT-1 (bed d40) | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.07 | 16.93 | 14.5 |
+| FT-1 (bed d40) | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 18.16 | 33.84 | 29.99 |
+| FT-1 (bed d40) | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 10.75 | 24.25 | 19.5 |
+| FT-1V | window ring ledge / flange (Ø44) | 244.1 | 22.0 | 14.94 | 7.06 | 3.9 |
+| FT-1V | window top | 253.6 | 22.0 | 13.92 | 8.08 | 4.8 |
+| FT-1V | cover slide holder (Ø44) | 130.0 | 22.0 | 17.17 | 4.83 | 3.15 |
+| FT-1V | beam tube lower spigot (Ø50) | 258.1 | 25.0 | 16.44 | 8.56 | 5.22 |
+| FT-1V | beam tube upper spigot (Ø50) | 286.5 | 25.0 | 13.4 | 11.6 | 7.9 |
+| FT-1V | LINOS exit: ring round the protective glass (Ø104) | 299.5 | 52.0 | 18.01 | 33.99 | 30.13 |
+| FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 35.0 | 10.6 | 24.4 | 19.64 |
 
 
 **The scan field each aperture passes** (#348): the largest round field, centered on the bed's field, whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an opening skipped). The smallest in each state is the field to set as the scan card's limit: S2 Ø62.1; FT-1 Ø120.3; FT-1 (bed d40) Ø106; FT-1V Ø49. Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their center), it still passes as the rectangle it is (the aperture table above), so its limit there is that rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would put the beam on the window stack and the tube.
 
 | state | element | height_above_bed_mm | opening_d_mm | field_d_max_mm | field_d_max_over_pivot_range_mm | bed_field_d_mm |
 |---|---|---|---|---|---|---|
-| S2 | door bore (Ø94) | 163.8 | 94.0 | 129.2 | 124.3 | 40.0 |
-| S2 | inner clamp ring (Ø90) | 157.8 | 90.0 | 121.1 | 117.1 | 40.0 |
-| S2 | window ring ledge (Ø90) | 167.7 | 90.0 | 123.1 | 118.5 | 40.0 |
-| S2 | window clear aperture (Ø90) | 172.7 | 90.0 | 123.9 | 119.1 | 40.0 |
-| S2 | window flange, lower face (Ø88 about the tube) | 173.2 | 88.0 | 132.8 | 127.4 | 40.0 |
-| S2 | window flange, upper face (Ø88 about the tube) | 179.2 | 88.0 | 134.4 | 128.5 | 40.0 |
-| S2 | cover slide holder (Ø92) | 125.5 | 92.0 | 108.3 | 106.0 | 40.0 |
-| S2 | cover slide holder top (Ø92) | 157.8 | 92.0 | 112.8 | 109.3 | 40.0 |
-| S2 | beam tube lower spigot (Ø88) | 182.2 | 88.0 | 135.3 | 129.1 | 40.0 |
-| S2 | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 162.7 | 140.8 | 40.0 |
-| S2 | lens collar floor ring (Ø80) | 288.1 | 80.0 | 165.2 | 142.0 | 40.0 |
+| S2 | door bore (Ø94) | 163.8 | 94.0 | 129.0 | 124.3 | 40.0 |
+| S2 | inner clamp ring (Ø90) | 157.8 | 90.0 | 121.0 | 117.1 | 40.0 |
+| S2 | window ring ledge (Ø90) | 167.7 | 90.0 | 122.9 | 118.5 | 40.0 |
+| S2 | window clear aperture (Ø90) | 172.7 | 90.0 | 123.7 | 119.1 | 40.0 |
+| S2 | window flange, lower face (Ø88 about the tube) | 173.2 | 88.0 | 132.6 | 127.4 | 40.0 |
+| S2 | window flange, upper face (Ø88 about the tube) | 179.2 | 88.0 | 134.2 | 128.5 | 40.0 |
+| S2 | cover slide holder (Ø92) | 125.5 | 92.0 | 108.2 | 106.0 | 40.0 |
+| S2 | cover slide holder top (Ø92) | 157.8 | 92.0 | 112.6 | 109.3 | 40.0 |
+| S2 | beam tube lower spigot (Ø88) | 182.2 | 88.0 | 135.0 | 129.1 | 40.0 |
+| S2 | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 161.8 | 140.8 | 40.0 |
+| S2 | lens collar floor ring (Ø80) | 288.1 | 80.0 | 164.2 | 142.0 | 40.0 |
 | S2 | dump aperture (Ø66.3, EKSMA 990-0820) | 115.3 | 66.3 | 62.2 | 62.1 | 40.0 |
-| S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 314.6 | 223.4 | 40.0 |
-| S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 730.1 | 270.4 | 40.0 |
-| FT-1 | door bore (Ø94) | 163.8 | 94.0 | 146.2 | 137.1 | 113.3 |
-| FT-1 | inner clamp ring (Ø90) | 157.8 | 90.0 | 138.1 | 126.7 | 113.3 |
-| FT-1 | window ring ledge (Ø90) | 167.7 | 90.0 | 140.1 | 133.5 | 113.3 |
-| FT-1 | window clear aperture (Ø90) | 172.7 | 90.0 | 140.9 | 136.0 | 113.3 |
-| FT-1 | window flange, lower face (Ø88 about the tube) | 173.2 | 88.0 | 137.7 | 121.6 | 113.3 |
-| FT-1 | window flange, upper face (Ø88 about the tube) | 179.2 | 88.0 | 143.3 | 125.7 | 113.3 |
-| FT-1 | cover slide holder (Ø92) | 125.5 | 92.0 | 125.3 | 120.3 | 113.3 |
-| FT-1 | cover slide holder top (Ø92) | 157.8 | 92.0 | 129.8 | 126.3 | 113.3 |
-| FT-1 | beam tube lower spigot (Ø88) | 182.2 | 88.0 | 146.1 | 127.9 | 113.3 |
-| FT-1 | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 179.7 | 157.8 | 113.3 |
-| FT-1 | lens collar floor ring (Ø80) | 288.1 | 80.0 | 182.2 | 159.0 | 113.3 |
-| FT-1 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 297.6 | 206.4 | 113.3 |
-| FT-1 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 713.1 | 253.4 | 113.3 |
-| FT-1 (bed d40) | door bore (Ø94) | 163.8 | 94.0 | 129.2 | 124.3 | 40.0 |
-| FT-1 (bed d40) | inner clamp ring (Ø90) | 157.8 | 90.0 | 121.1 | 117.1 | 40.0 |
-| FT-1 (bed d40) | window ring ledge (Ø90) | 167.7 | 90.0 | 123.1 | 118.5 | 40.0 |
-| FT-1 (bed d40) | window clear aperture (Ø90) | 172.7 | 90.0 | 123.9 | 119.1 | 40.0 |
-| FT-1 (bed d40) | window flange, lower face (Ø88 about the tube) | 173.2 | 88.0 | 132.8 | 127.4 | 40.0 |
-| FT-1 (bed d40) | window flange, upper face (Ø88 about the tube) | 179.2 | 88.0 | 134.4 | 128.5 | 40.0 |
-| FT-1 (bed d40) | cover slide holder (Ø92) | 125.5 | 92.0 | 108.3 | 106.0 | 40.0 |
-| FT-1 (bed d40) | cover slide holder top (Ø92) | 157.8 | 92.0 | 112.8 | 109.3 | 40.0 |
-| FT-1 (bed d40) | beam tube lower spigot (Ø88) | 182.2 | 88.0 | 135.3 | 129.1 | 40.0 |
-| FT-1 (bed d40) | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 162.7 | 140.8 | 40.0 |
-| FT-1 (bed d40) | lens collar floor ring (Ø80) | 288.1 | 80.0 | 165.2 | 142.0 | 40.0 |
-| FT-1 (bed d40) | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 314.6 | 223.4 | 40.0 |
-| FT-1 (bed d40) | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 730.1 | 270.4 | 40.0 |
-| FT-1V | window ring ledge / flange (Ø44) | 244.1 | 44.0 | 77.6 | 57.4 | 40.0 |
-| FT-1V | window top | 253.6 | 44.0 | 83.2 | 60.9 | 40.0 |
-| FT-1V | cover slide holder (Ø44) | 130.0 | 44.0 | 54.6 | 49.0 | 40.0 |
-| FT-1V | beam tube lower spigot (Ø50) | 258.1 | 50.0 | 87.4 | 63.4 | 40.0 |
-| FT-1V | beam tube upper spigot (Ø50) | 286.5 | 50.0 | 121.5 | 82.8 | 40.0 |
-| FT-1V | LINOS exit: ring round the protective glass (Ø104) | 299.5 | 104.0 | 314.6 | 223.4 | 40.0 |
-| FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 70.0 | 730.2 | 270.4 | 40.0 |
+| S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 310.5 | 223.4 | 40.0 |
+| S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 694.6 | 270.4 | 40.0 |
+| FT-1 | door bore (Ø94) | 163.8 | 94.0 | 146.0 | 137.1 | 113.3 |
+| FT-1 | inner clamp ring (Ø90) | 157.8 | 90.0 | 138.0 | 126.7 | 113.3 |
+| FT-1 | window ring ledge (Ø90) | 167.7 | 90.0 | 139.9 | 133.5 | 113.3 |
+| FT-1 | window clear aperture (Ø90) | 172.7 | 90.0 | 140.7 | 136.0 | 113.3 |
+| FT-1 | window flange, lower face (Ø88 about the tube) | 173.2 | 88.0 | 137.1 | 121.6 | 113.3 |
+| FT-1 | window flange, upper face (Ø88 about the tube) | 179.2 | 88.0 | 142.6 | 125.7 | 113.3 |
+| FT-1 | cover slide holder (Ø92) | 125.5 | 92.0 | 125.2 | 120.3 | 113.3 |
+| FT-1 | cover slide holder top (Ø92) | 157.8 | 92.0 | 129.6 | 126.3 | 113.3 |
+| FT-1 | beam tube lower spigot (Ø88) | 182.2 | 88.0 | 145.5 | 127.9 | 113.3 |
+| FT-1 | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 178.8 | 157.8 | 113.3 |
+| FT-1 | lens collar floor ring (Ø80) | 288.1 | 80.0 | 181.2 | 159.0 | 113.3 |
+| FT-1 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 293.5 | 206.4 | 113.3 |
+| FT-1 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 677.6 | 253.4 | 113.3 |
+| FT-1 (bed d40) | door bore (Ø94) | 163.8 | 94.0 | 129.0 | 124.3 | 40.0 |
+| FT-1 (bed d40) | inner clamp ring (Ø90) | 157.8 | 90.0 | 121.0 | 117.1 | 40.0 |
+| FT-1 (bed d40) | window ring ledge (Ø90) | 167.7 | 90.0 | 122.9 | 118.5 | 40.0 |
+| FT-1 (bed d40) | window clear aperture (Ø90) | 172.7 | 90.0 | 123.7 | 119.1 | 40.0 |
+| FT-1 (bed d40) | window flange, lower face (Ø88 about the tube) | 173.2 | 88.0 | 132.6 | 127.4 | 40.0 |
+| FT-1 (bed d40) | window flange, upper face (Ø88 about the tube) | 179.2 | 88.0 | 134.2 | 128.5 | 40.0 |
+| FT-1 (bed d40) | cover slide holder (Ø92) | 125.5 | 92.0 | 108.2 | 106.0 | 40.0 |
+| FT-1 (bed d40) | cover slide holder top (Ø92) | 157.8 | 92.0 | 112.6 | 109.3 | 40.0 |
+| FT-1 (bed d40) | beam tube lower spigot (Ø88) | 182.2 | 88.0 | 135.0 | 129.1 | 40.0 |
+| FT-1 (bed d40) | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 161.8 | 140.8 | 40.0 |
+| FT-1 (bed d40) | lens collar floor ring (Ø80) | 288.1 | 80.0 | 164.2 | 142.0 | 40.0 |
+| FT-1 (bed d40) | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 310.5 | 223.4 | 40.0 |
+| FT-1 (bed d40) | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 694.6 | 270.4 | 40.0 |
+| FT-1V | window ring ledge / flange (Ø44) | 244.1 | 44.0 | 76.8 | 57.4 | 40.0 |
+| FT-1V | window top | 253.6 | 44.0 | 82.3 | 60.9 | 40.0 |
+| FT-1V | cover slide holder (Ø44) | 130.0 | 44.0 | 54.4 | 49.0 | 40.0 |
+| FT-1V | beam tube lower spigot (Ø50) | 258.1 | 50.0 | 86.4 | 63.4 | 40.0 |
+| FT-1V | beam tube upper spigot (Ø50) | 286.5 | 50.0 | 119.9 | 82.8 | 40.0 |
+| FT-1V | LINOS exit: ring round the protective glass (Ø104) | 299.5 | 104.0 | 310.5 | 223.4 | 40.0 |
+| FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 70.0 | 694.7 | 270.4 | 40.0 |
 
 
 **Process fiber** (#348): routed from the laser's rear strip to the collimator; IPG's minimum bend radius is 100 mm laid without tension and 200 mm under tension (user guide P21-010078 p. 92):
@@ -300,8 +300,8 @@ Hopper parks and the travel it needs (cassette frame, mm):
 | case | stage | bed | beam_r_at_hopper_top_mm | left_park | right_park | travel_needed_mm | stage_travel_mm | travel_range | spare_left_mm | spare_right_mm |
 |---|---|---|---|---|---|---|---|---|---|---|
 | FT-1 | X-LSM150B-E03 | t3 | None | -64.0 | 76.5 | 140.5 | 152.4 | [-70.0, 82.5] | 6.0 | 6.0 |
-| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 152.4 | [-70.0, 82.5] | 38.3 | 46.8 |
-| FT-1V | X-LSM100B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 101.6 | [-45.8, 55.8] | 14.2 | 20.2 |
+| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.61 | -31.6 | 35.6 | 67.2 | 152.4 | [-70.0, 82.5] | 38.3 | 46.8 |
+| FT-1V | X-LSM100B-E03 | d40 | 18.61 | -31.6 | 35.6 | 67.2 | 101.6 | [-45.8, 55.8] | 14.2 | 20.2 |
 
 **FT-1**: the X-LSM150B-E03's hopper swept over its 152.4 mm (exact booleans, 13 positions), 0 clashes. Smallest gaps:
 
@@ -340,12 +340,12 @@ Hopper parks and the travel it needs (cassette frame, mm):
 
 | mover | part | min_gap_mm | at_hx |
 |---|---|---|---|
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | FT-1V electrical feedthrough 1, 9-pin on KF25 (Accu-Glass 9C-K25): vacuum plug | 0.0 | -45.8 |
 | Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Stage shield (MK-12) | 0.19 | -45.8 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the cube's feedthrough 2 | 1.2 | -45.8 |
 | Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 1.35 | -45.8 |
 | Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 1.5 | -28.9 |
 | Cord clamp (MK-08) | Substrate disc Ø39.8 x 6 (MK-05) | 1.5 | -3.5 |
-| Bracket screws to the carriage, 4 x M3 x 6 (MK-08) | Zaber X-LSM100B-E03 recoater stage | 1.86 | -45.8 |
-| Bracket screws to the carriage, 4 x M3 x 6 (MK-08) | Stage shield (MK-12) | 2.4 | -45.8 |
 
 Piston (FT-1): rod 84.6 mm; stroke 20.0 of 20.0 mm; 1 atm on the rod = 12.8 N.
 
@@ -462,7 +462,7 @@ First contact at 26.0 deg:
 | t3 | plate and rod | z +104 | 0 | none | Heater plate 112 x 51 x 24 (MK-25) / Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24): 0.09 mm |
 | t3 | block, holder on | z +60, y -10, z +124 | 33 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) / Cover-slide holder, Ø92 opening (MK-02) at 172 mm | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) / Cover-slide holder, Ø92 opening (MK-02): 0.0 mm |
 | t3 | block, cover-slide holder off | z +60, y -10, z +124 | 0 | none | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) / Overflow cup, T3 (MK-30): 1.0 mm |
-| d40 | plate and rod | z +104 | 0 | none | Heater plate Ø39.8 x 24 (MK-04) / Well block, Ø40.00 bore (MK-03): 0.05 mm |
+| d40 | plate and rod | z +104 | 0 | none | Heater plate Ø39.8 x 24 (MK-04) / Well block, Ø40.00 bore (MK-03): 0.04 mm |
 | d40 | block, holder on | z +60, y -18, z +124 | 2 | Exhaust collector (MK-11) / Cover slide, Ø101.6 x 1 mm (Ø4 in.) at 200 mm | Exhaust collector (MK-11) / Cover slide, Ø101.6 x 1 mm (Ø4 in.): 0.0 mm |
 | d40 | block, cover-slide holder off | z +60, y -18, z +124 | 0 | none | Well block, Ø40.00 bore (MK-03) / Overflow cup (MK-16): 1.0 mm |
 | d25 | plate and rod | z +104 | 0 | none | Heater plate Ø24.8 x 24 (MK-29) / Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29): 0.07 mm |
@@ -536,8 +536,8 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 | cassette_height_above_floor_mm | 118.4 |
 | cube_inside_height_mm | 289.6 |
 | box_inside_height_mm | 226.5 |
-| head_top_above_bed_box_mm | 526.7 |
-| head_top_above_bed_cube_mm | 528.1 |
+| head_top_above_bed_box_mm | 531.3 |
+| head_top_above_bed_cube_mm | 532.7 |
 | substrate_M3_head_outer_r_mm | 21.0 |
 | substrate_M3_fits | False |
 | substrate_M2.5_head_outer_r_mm | 20.0 |
@@ -551,7 +551,7 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 | state | inside_L | vendor_L | parts_inside_L | gas_L |
 |---|---|---|---|---|
 | FT-0 | 26.87 | None | 1.31 | 25.56 |
-| FT-1 | 26.87 | None | 1.82 | 25.05 |
+| FT-1 | 26.87 | None | 1.81 | 25.06 |
 | FT-1V | 23.55 | 22.6 | 1.2 | 22.35 |
 
 | state | method | target_ppm | minutes | argon_L |

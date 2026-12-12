@@ -13,19 +13,17 @@ Mains: **6.2 A** at 115 VAC (HDR-150-15 3.2 A, PC (180 W supply, max input) 3.0 
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2048 | 2450 | 3000 | 64.0 | 64.0 | 51.0 |
-| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1728 | 2115 | 3000 | 60.0 | 60.0 | 48.0 |
+| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1774 | 2163 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1560 | 1937 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1520 | 1896 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 
-+-15 V at 6 A over 2.12 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
++-15 V at 6 A over 2.16 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
-Plugs with 30 mm free to pull them: 5 of 6.
-- +-15 V plug at the head (DB-9): Head-plate top flange on both cross-beams (MK-09) (1464 mm3)
-  #364: POWER IN (DE-9) now faces -x at hb + 100.9, under MK-09's top flange (hb + 105 to 117). The plug (48.4 long) ends 7.6 mm short of the flange's 9 mm bridge (x = entrance face - 63 to - 72), and its hood (31.8 tall, to hb + 116.8) stands above the bridge's underside, so it comes 7.6 mm straight off: past its D's 6 mm engagement, so it unplugs, then lifts out up through the flange's slot. Clearing the full 30 mm is ft_model.py's (MK-09): the bridge 23 mm further -x (head_flange 60 -> 83), or POWER IN on a 90-degree hood with its cable up through the slot instead of under the bridge.
+Plugs with 30 mm free to pull them: 6 of 6.
 
 ## S2
 
@@ -39,24 +37,22 @@ Mains: **6.3 A** at 115 VAC (SDR-240-24 0.06 A, HDR-150-15 3.2 A, PC (180 W supp
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2048 | 2450 | 3000 | 64.0 | 64.0 | 51.0 |
-| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1728 | 2115 | 3000 | 60.0 | 60.0 | 48.0 |
+| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1774 | 2163 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1560 | 1937 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1520 | 1896 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
 | Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser' | 1176 | 1535 | 3000 | 45.0 | 45.0 | 36.0 |
 | Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 760 | 5000 | 20.0 | 20.0 | 16.0 |
 | Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 760 | 5000 | 20.0 | 20.0 | 16.0 |
 
-+-15 V at 6 A over 2.12 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
++-15 V at 6 A over 2.16 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
-Plugs with 30 mm free to pull them: 8 of 9.
-- +-15 V plug at the head (DB-9): Head-plate top flange on both cross-beams (MK-09) (1464 mm3)
-  #364: POWER IN (DE-9) now faces -x at hb + 100.9, under MK-09's top flange (hb + 105 to 117). The plug (48.4 long) ends 7.6 mm short of the flange's 9 mm bridge (x = entrance face - 63 to - 72), and its hood (31.8 tall, to hb + 116.8) stands above the bridge's underside, so it comes 7.6 mm straight off: past its D's 6 mm engagement, so it unplugs, then lifts out up through the flange's slot. Clearing the full 30 mm is ft_model.py's (MK-09): the bridge 23 mm further -x (head_flange 60 -> 83), or POWER IN on a 90-degree hood with its cable up through the slot instead of under the bridge.
+Plugs with 30 mm free to pull them: 9 of 9.
 
 ## FT-0
 
@@ -72,30 +68,28 @@ Mains: **12.3 A** at 115 VAC (SDR-240-24 0.34 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2048 | 2450 | 3000 | 64.0 | 64.0 | 51.0 |
-| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1728 | 2115 | 3000 | 60.0 | 60.0 | 48.0 |
+| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1774 | 2163 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1560 | 1937 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1520 | 1896 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
 | Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser' | 1176 | 1535 | 3000 | 45.0 | 45.0 | 36.0 |
 | Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K p | 1195 | 1555 | 3000 | 66.0 | 66.0 | 66.0 |
 | Well-block heater and TC cable, back-wall gland to the cabinet (H2) | 677 | 1011 | 3000 | 66.0 | 66.0 | 66.0 |
-| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1276 | 5000 | 20.0 | 20.0 | 16.0 |
-| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1250 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1285 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1258 | 5000 | 20.0 | 20.0 | 16.0 |
 
-- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 491 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
-- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 466 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 499 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 474 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
 
-+-15 V at 6 A over 2.12 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
++-15 V at 6 A over 2.16 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
-Plugs with 30 mm free to pull them: 9 of 10.
-- +-15 V plug at the head (DB-9): Head-plate top flange on both cross-beams (MK-09) (1464 mm3)
-  #364: POWER IN (DE-9) now faces -x at hb + 100.9, under MK-09's top flange (hb + 105 to 117). The plug (48.4 long) ends 7.6 mm short of the flange's 9 mm bridge (x = entrance face - 63 to - 72), and its hood (31.8 tall, to hb + 116.8) stands above the bridge's underside, so it comes 7.6 mm straight off: past its D's 6 mm engagement, so it unplugs, then lifts out up through the flange's slot. Clearing the full 30 mm is ft_model.py's (MK-09): the bridge 23 mm further -x (head_flange 60 -> 83), or POWER IN on a 90-degree hood with its cable up through the slot instead of under the bridge.
+Plugs with 30 mm free to pull them: 10 of 10.
 
 ## FT-1
 
@@ -112,13 +106,13 @@ Mains: **14.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2048 | 2450 | 3000 | 64.0 | 64.0 | 51.0 |
-| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1728 | 2115 | 3000 | 60.0 | 60.0 | 48.0 |
+| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1774 | 2163 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1560 | 1937 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1520 | 1896 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
@@ -128,19 +122,17 @@ Mains: **14.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Fan cable, 2 x 0.5 mm2 | 599 | 928 | 2000 | 23.0 | 23.0 | 18.0 |
 | Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC  | 1191 | 1514 | 1800 | 25.0 | 25.0 | 20.0 |
 | Zaber AC cord, IEC C13 to NEMA 5-15P (C5) | 210 | 221 | 1800 | 38.0 | 38.0 | 30.4 |
-| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1276 | 5000 | 20.0 | 20.0 | 16.0 |
-| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1250 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1285 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1258 | 5000 | 20.0 | 20.0 | 16.0 |
 
 - Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC : 250 mm more counted (motion-powder's first 250 mm, from the terminal block), a made-up cord: 5 % slack, no ends to terminate.
 - Zaber AC cord, IEC C13 to NEMA 5-15P (C5): a made-up cord: 5 % slack, no ends to terminate.
-- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 491 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
-- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 466 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 499 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 474 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
 
-+-15 V at 6 A over 2.12 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
++-15 V at 6 A over 2.16 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
-Plugs with 30 mm free to pull them: 9 of 10.
-- +-15 V plug at the head (DB-9): Head-plate top flange on both cross-beams (MK-09) (1464 mm3)
-  #364: POWER IN (DE-9) now faces -x at hb + 100.9, under MK-09's top flange (hb + 105 to 117). The plug (48.4 long) ends 7.6 mm short of the flange's 9 mm bridge (x = entrance face - 63 to - 72), and its hood (31.8 tall, to hb + 116.8) stands above the bridge's underside, so it comes 7.6 mm straight off: past its D's 6 mm engagement, so it unplugs, then lifts out up through the flange's slot. Clearing the full 30 mm is ft_model.py's (MK-09): the bridge 23 mm further -x (head_flange 60 -> 83), or POWER IN on a 90-degree hood with its cable up through the slot instead of under the bridge.
+Plugs with 30 mm free to pull them: 10 of 10.
 
 ## FT-1V
 
@@ -157,13 +149,13 @@ Mains: **13.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2062 | 2466 | 3000 | 64.0 | 64.0 | 51.0 |
-| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1743 | 2130 | 3000 | 60.0 | 60.0 | 48.0 |
+| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1789 | 2179 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1574 | 1953 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1535 | 1911 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1579 | 1958 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
@@ -172,19 +164,17 @@ Mains: **13.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Fan cable, 2 x 0.5 mm2 | 618 | 949 | 2000 | 23.0 | 23.0 | 18.0 |
 | Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC  | 1191 | 1514 | 1800 | 25.0 | 25.0 | 20.0 |
 | Zaber AC cord, IEC C13 to NEMA 5-15P (C5) | 210 | 221 | 1800 | 38.0 | 38.0 | 30.4 |
-| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 539 | 1381 | 5000 | 20.0 | 20.0 | 16.0 |
-| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 539 | 1355 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 539 | 1390 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 539 | 1364 | 5000 | 20.0 | 20.0 | 16.0 |
 
 - Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC : 250 mm more counted (motion-powder's first 250 mm, from the terminal block), a made-up cord: 5 % slack, no ends to terminate.
 - Zaber AC cord, IEC C13 to NEMA 5-15P (C5): a made-up cord: 5 % slack, no ends to terminate.
-- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 491 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
-- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 466 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 499 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 474 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
 
-+-15 V at 6 A over 2.13 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
++-15 V at 6 A over 2.18 m of 1.5 mm2: **0.32 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
-Plugs with 30 mm free to pull them: 9 of 10.
-- +-15 V plug at the head (DB-9): Head-plate top flange on both cross-beams (MK-09) (1464 mm3)
-  #364: POWER IN (DE-9) now faces -x at hb + 100.9, under MK-09's top flange (hb + 105 to 117). The plug (48.4 long) ends 7.6 mm short of the flange's 9 mm bridge (x = entrance face - 63 to - 72), and its hood (31.8 tall, to hb + 116.8) stands above the bridge's underside, so it comes 7.6 mm straight off: past its D's 6 mm engagement, so it unplugs, then lifts out up through the flange's slot. Clearing the full 30 mm is ft_model.py's (MK-09): the bridge 23 mm further -x (head_flange 60 -> 83), or POWER IN on a 90-degree hood with its cable up through the slot instead of under the bridge.
+Plugs with 30 mm free to pull them: 10 of 10.
 
 ## FT-1 (bed d40)
 
@@ -201,13 +191,13 @@ Mains: **13.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Cable | Route | Needed (+5 %, +2 x 150) | Stock | Min bend drawn | Design radius | Maker's rule |
 |---|---|---|---|---|---|---|
 | XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25) | 2048 | 2450 | 3000 | 64.0 | 64.0 | 51.0 |
-| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1728 | 2115 | 3000 | 60.0 | 60.0 | 48.0 |
+| +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB | 1774 | 2163 | 3000 | 60.0 | 60.0 | 48.0 |
 | Head cooling water in hose, Ø6 PU (L7) | 1560 | 1937 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head cooling water out hose, Ø6 PU (L7) | 1520 | 1896 | 3000 | 30.0 | 30.0 | 24.0 |
 | Head purge air hose, Ø6 PU (L7) | 1564 | 1942 | 3000 | 30.0 | 30.0 | 24.0 |
 | Laser control cable, RTC4 LASER (DE-9) to the laser's control socket ( | 1120 | 1476 | 2000 | 56.0 | 56.0 | 45.0 |
 | Mains cord to the PC (IEC C13, 18 AWG) | 258 | 571 | 1800 | 38.0 | 38.0 | 30.4 |
-| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 537 | 864 | 3000 | 53.0 | 53.0 | 42.0 |
+| Mains cord into the cabinet (14 AWG SJOOW, 3 conductors) | 531 | 857 | 3000 | 53.0 | 53.0 | 42.0 |
 | Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable) | 234 | 545 | 2000 | 24.0 | 24.0 | 24.0 |
 | Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RES | 1140 | 1497 | 2000 | 45.0 | 45.0 | 36.0 |
 | Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V) | 1047 | 1399 | 2000 | 30.0 | 30.0 | 24.0 |
@@ -217,19 +207,17 @@ Mains: **13.0 A** at 115 VAC (SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42
 | Fan cable, 2 x 0.5 mm2 | 599 | 928 | 2000 | 23.0 | 23.0 | 18.0 |
 | Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC  | 1191 | 1514 | 1800 | 25.0 | 25.0 | 20.0 |
 | Zaber AC cord, IEC C13 to NEMA 5-15P (C5) | 210 | 221 | 1800 | 38.0 | 38.0 | 30.4 |
-| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1276 | 5000 | 20.0 | 20.0 | 16.0 |
-| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1250 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, window ring patch to the MCC 134 ch0 (C7) | 438 | 1285 | 5000 | 20.0 | 20.0 | 16.0 |
+| Type K extension cable, beam tube patch to the MCC 134 ch1 (C7) | 438 | 1258 | 5000 | 20.0 | 20.0 | 16.0 |
 
 - Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC : 250 mm more counted (motion-powder's first 250 mm, from the terminal block), a made-up cord: 5 % slack, no ends to terminate.
 - Zaber AC cord, IEC C13 to NEMA 5-15P (C5): a made-up cord: 5 % slack, no ends to terminate.
-- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 491 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
-- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 466 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, window ring patch to the MCC 134 ch0 (C7): 499 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
+- Type K extension cable, beam tube patch to the MCC 134 ch1 (C7): 474 mm more counted (inside the cabinet, gland to the MCC 134's terminals along the ducts).
 
-+-15 V at 6 A over 2.12 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
++-15 V at 6 A over 2.16 m of 1.5 mm2: **0.31 V** drop each way (set the HDR-150-15s up by that much; they adjust 13.5 to 18 V).
 
-Plugs with 30 mm free to pull them: 9 of 10.
-- +-15 V plug at the head (DB-9): Head-plate top flange on both cross-beams (MK-09) (1464 mm3)
-  #364: POWER IN (DE-9) now faces -x at hb + 100.9, under MK-09's top flange (hb + 105 to 117). The plug (48.4 long) ends 7.6 mm short of the flange's 9 mm bridge (x = entrance face - 63 to - 72), and its hood (31.8 tall, to hb + 116.8) stands above the bridge's underside, so it comes 7.6 mm straight off: past its D's 6 mm engagement, so it unplugs, then lifts out up through the flange's slot. Clearing the full 30 mm is ft_model.py's (MK-09): the bridge 23 mm further -x (head_flange 60 -> 83), or POWER IN on a 90-degree hood with its cable up through the slot instead of under the bridge.
+Plugs with 30 mm free to pull them: 10 of 10.
 
 ## Mains: the 15 A branch (#364: the HRP-600-24 for the Ø40 bed too)
 

@@ -1,0 +1,69 @@
+1. (nan2020numericalsimulationof pages 5-9): Wenguang Nan, Mehrdad Pasha, and Mojtaba Ghadiri. Numerical simulation of particle flow and segregation during roller spreading process in additive manufacturing. Powder Technology, 364:811-821, Mar 2020. URL: https://doi.org/10.1016/j.powtec.2019.12.023, doi:10.1016/j.powtec.2019.12.023. This article has 149 citations and is from a domain leading peer-reviewed journal.
+
+2. (nan2020numericalsimulationof pages 21-24): Wenguang Nan, Mehrdad Pasha, and Mojtaba Ghadiri. Numerical simulation of particle flow and segregation during roller spreading process in additive manufacturing. Powder Technology, 364:811-821, Mar 2020. URL: https://doi.org/10.1016/j.powtec.2019.12.023, doi:10.1016/j.powtec.2019.12.023. This article has 149 citations and is from a domain leading peer-reviewed journal.
+
+3. (nan2020numericalsimulationof pages 13-17): Wenguang Nan, Mehrdad Pasha, and Mojtaba Ghadiri. Numerical simulation of particle flow and segregation during roller spreading process in additive manufacturing. Powder Technology, 364:811-821, Mar 2020. URL: https://doi.org/10.1016/j.powtec.2019.12.023, doi:10.1016/j.powtec.2019.12.023. This article has 149 citations and is from a domain leading peer-reviewed journal.
+
+4. (nan2020numericalsimulationof pages 17-21): Wenguang Nan, Mehrdad Pasha, and Mojtaba Ghadiri. Numerical simulation of particle flow and segregation during roller spreading process in additive manufacturing. Powder Technology, 364:811-821, Mar 2020. URL: https://doi.org/10.1016/j.powtec.2019.12.023, doi:10.1016/j.powtec.2019.12.023. This article has 149 citations and is from a domain leading peer-reviewed journal.
+
+5. (zhang2020discreteelementsimulation pages 8-12): Jiangtao Zhang, Yuanqiang Tan, Tao Bao, Yangli Xu, Xiangwu Xiao, and Shengqiang Jiang. Discrete element simulation of the effect of roller-spreading parameters on powder-bed density in additive manufacturing. Materials, 13:2285, May 2020. URL: https://doi.org/10.3390/ma13102285, doi:10.3390/ma13102285. This article has 108 citations.
+
+6. (haeri2017discreteelementsimulation pages 5-7): S. Haeri, Y. Wang, O. Ghita, and Jin Sun. Discrete element simulation and experimental study of powder spreading process in additive manufacturing. Powder Technology, 306:45-54, Jan 2017. URL: https://doi.org/10.1016/j.powtec.2016.11.002, doi:10.1016/j.powtec.2016.11.002. This article has 461 citations and is from a domain leading peer-reviewed journal.
+
+7. (nan2018jammingduringparticle pages 11-15): Wenguang Nan, Mehrdad Pasha, Tina Bonakdar, Alejandro Lopez, Umair Zafar, Sadegh Nadimi, and Mojtaba Ghadiri. Jamming during particle spreading in additive manufacturing. Powder Technology, 338:253-262, Oct 2018. URL: https://doi.org/10.1016/j.powtec.2018.07.030, doi:10.1016/j.powtec.2018.07.030. This article has 300 citations and is from a domain leading peer-reviewed journal.
+
+8. (haeri2017discreteelementsimulation pages 3-4): S. Haeri, Y. Wang, O. Ghita, and Jin Sun. Discrete element simulation and experimental study of powder spreading process in additive manufacturing. Powder Technology, 306:45-54, Jan 2017. URL: https://doi.org/10.1016/j.powtec.2016.11.002, doi:10.1016/j.powtec.2016.11.002. This article has 461 citations and is from a domain leading peer-reviewed journal.
+
+9. (zhang2020discreteelementsimulation pages 3-5): Jiangtao Zhang, Yuanqiang Tan, Tao Bao, Yangli Xu, Xiangwu Xiao, and Shengqiang Jiang. Discrete element simulation of the effect of roller-spreading parameters on powder-bed density in additive manufacturing. Materials, 13:2285, May 2020. URL: https://doi.org/10.3390/ma13102285, doi:10.3390/ma13102285. This article has 108 citations.
+
+10. (fouda2019ademstudy pages 2-3): Yahia M. Fouda and Andrew E. Bayly. A dem study of powder spreading in additive layer manufacturing. Granular Matter, Nov 2019. URL: https://doi.org/10.1007/s10035-019-0971-x, doi:10.1007/s10035-019-0971-x. This article has 127 citations and is from a peer-reviewed journal.
+
+11. (fouda2019ademstudy pages 5-9): Yahia M. Fouda and Andrew E. Bayly. A dem study of powder spreading in additive layer manufacturing. Granular Matter, Nov 2019. URL: https://doi.org/10.1007/s10035-019-0971-x, doi:10.1007/s10035-019-0971-x. This article has 127 citations and is from a peer-reviewed journal.
+
+12. (fouda2019ademstudy pages 3-5): Yahia M. Fouda and Andrew E. Bayly. A dem study of powder spreading in additive layer manufacturing. Granular Matter, Nov 2019. URL: https://doi.org/10.1007/s10035-019-0971-x, doi:10.1007/s10035-019-0971-x. This article has 127 citations and is from a peer-reviewed journal.
+
+13. (lampitella2021discreteelementmethod pages 3-5): Valerio Lampitella, Marco Trofa, Antonello Astarita, and Gaetano D’Avino. Discrete element method analysis of the spreading mechanism and its influence on powder bed characteristics in additive manufacturing. Micromachines, 12:392, Apr 2021. URL: https://doi.org/10.3390/mi12040392, doi:10.3390/mi12040392. This article has 50 citations.
+
+14. (lampitella2021discreteelementmethod pages 5-7): Valerio Lampitella, Marco Trofa, Antonello Astarita, and Gaetano D’Avino. Discrete element method analysis of the spreading mechanism and its influence on powder bed characteristics in additive manufacturing. Micromachines, 12:392, Apr 2021. URL: https://doi.org/10.3390/mi12040392, doi:10.3390/mi12040392. This article has 50 citations.
+
+15. (lampitella2021discreteelementmethod pages 7-9): Valerio Lampitella, Marco Trofa, Antonello Astarita, and Gaetano D’Avino. Discrete element method analysis of the spreading mechanism and its influence on powder bed characteristics in additive manufacturing. Micromachines, 12:392, Apr 2021. URL: https://doi.org/10.3390/mi12040392, doi:10.3390/mi12040392. This article has 50 citations.
+
+16. (salim2024acceleratinglaserpowder pages 7-10): Mohamed Awad Salim, Stephen Tullis, and Mohamed Elbestawi. Accelerating laser powder bed fusion: the influence of roller-spreading speed on powder spreading performance. Metals, 14:1137, Oct 2024. URL: https://doi.org/10.3390/met14101137, doi:10.3390/met14101137. This article has 4 citations.
+
+17. (wang2021particlescalemodelling pages 77-83): LIN WANG. Particle scale modelling of powder spreading in powder bed fusion additive manufacturing. ArXiv, Feb 2021. URL: https://doi.org/10.26180/14111912.v1, doi:10.26180/14111912.v1. This article has 3 citations.
+
+18. (weissbach2025spreadingofhighly pages 2-4): Reimar Weissbach, Garrett Adams, Patrick M. Praegla, Christoph Meier, and A. J. Hart. Spreading of highly cohesive metal powders with transverse oscillation kinematics. ArXiv, Apr 2025. URL: https://doi.org/10.48550/arxiv.2504.18981, doi:10.48550/arxiv.2504.18981. This article has 0 citations.
+
+19. (weissbach2025spreadingofhighly pages 4-6): Reimar Weissbach, Garrett Adams, Patrick M. Praegla, Christoph Meier, and A. J. Hart. Spreading of highly cohesive metal powders with transverse oscillation kinematics. ArXiv, Apr 2025. URL: https://doi.org/10.48550/arxiv.2504.18981, doi:10.48550/arxiv.2504.18981. This article has 0 citations.
+
+20. (horn2024laserpowderbed pages 7-9): Max Horn, Matthias Schmitt, Lukas Langer, Georg Schlick, and Christian Seidel. Laser powder bed fusion recoater selection guide—comparison of resulting powder bed properties and part quality. Feb 2024. URL: https://doi.org/10.1016/j.powtec.2023.119356, doi:10.1016/j.powtec.2023.119356. This article has 35 citations and is from a domain leading peer-reviewed journal.
+
+21. (horn2024laserpowderbed pages 11-12): Max Horn, Matthias Schmitt, Lukas Langer, Georg Schlick, and Christian Seidel. Laser powder bed fusion recoater selection guide—comparison of resulting powder bed properties and part quality. Feb 2024. URL: https://doi.org/10.1016/j.powtec.2023.119356, doi:10.1016/j.powtec.2023.119356. This article has 35 citations and is from a domain leading peer-reviewed journal.
+
+22. (reijonen2024effectofhard pages 3-6): Joni Reijonen, Alejandro Revuelta, Sini Metsä-Kortelainen, and Antti Salminen. Effect of hard and soft re-coater blade on porosity and processability of thin walls and overhangs in laser powder bed fusion additive manufacturing. The International Journal of Advanced Manufacturing Technology, 130:2283-2296, Dec 2023. URL: https://doi.org/10.1007/s00170-023-12853-5, doi:10.1007/s00170-023-12853-5. This article has 31 citations.
+
+23. (reijonen2024effectofhard pages 6-8): Joni Reijonen, Alejandro Revuelta, Sini Metsä-Kortelainen, and Antti Salminen. Effect of hard and soft re-coater blade on porosity and processability of thin walls and overhangs in laser powder bed fusion additive manufacturing. The International Journal of Advanced Manufacturing Technology, 130:2283-2296, Dec 2023. URL: https://doi.org/10.1007/s00170-023-12853-5, doi:10.1007/s00170-023-12853-5. This article has 31 citations.
+
+24. (brenner2023recoatercrashesduring pages 4-6): Stefan Brenner, Martin Moser, Lea Strauß, Vesna Nedeljkovic-Groha, and Günther Löwisch. Recoater crashes during powder bed fusion of metal with laser beam: simulative prediction of interference and experimental evaluation of resulting part quality. Progress in Additive Manufacturing, 8:759-768, Jun 2023. URL: https://doi.org/10.1007/s40964-023-00471-2, doi:10.1007/s40964-023-00471-2. This article has 35 citations and is from a peer-reviewed journal.
+
+25. (horn2024laserpowderbed pages 3-4): Max Horn, Matthias Schmitt, Lukas Langer, Georg Schlick, and Christian Seidel. Laser powder bed fusion recoater selection guide—comparison of resulting powder bed properties and part quality. Feb 2024. URL: https://doi.org/10.1016/j.powtec.2023.119356, doi:10.1016/j.powtec.2023.119356. This article has 35 citations and is from a domain leading peer-reviewed journal.
+
+26. (horn2024laserpowderbed pages 12-13): Max Horn, Matthias Schmitt, Lukas Langer, Georg Schlick, and Christian Seidel. Laser powder bed fusion recoater selection guide—comparison of resulting powder bed properties and part quality. Feb 2024. URL: https://doi.org/10.1016/j.powtec.2023.119356, doi:10.1016/j.powtec.2023.119356. This article has 35 citations and is from a domain leading peer-reviewed journal.
+
+27. (horn2024laserpowderbed pages 13-15): Max Horn, Matthias Schmitt, Lukas Langer, Georg Schlick, and Christian Seidel. Laser powder bed fusion recoater selection guide—comparison of resulting powder bed properties and part quality. Feb 2024. URL: https://doi.org/10.1016/j.powtec.2023.119356, doi:10.1016/j.powtec.2023.119356. This article has 35 citations and is from a domain leading peer-reviewed journal.
+
+28. (horn2024laserpowderbed pages 1-2): Max Horn, Matthias Schmitt, Lukas Langer, Georg Schlick, and Christian Seidel. Laser powder bed fusion recoater selection guide—comparison of resulting powder bed properties and part quality. Feb 2024. URL: https://doi.org/10.1016/j.powtec.2023.119356, doi:10.1016/j.powtec.2023.119356. This article has 35 citations and is from a domain leading peer-reviewed journal.
+
+29. (stanley‐wood2009bulksolidshandling pages 87-90): Roy Johnson. Bulk solids handling. Chemical Engineering Progress, Apr 2009. URL: https://doi.org/10.1002/9781444305449, doi:10.1002/9781444305449. This article has 30 citations and is from a peer-reviewed journal.
+
+30. (yang2007meteringanddispensing pages 7-9): Shoufeng Yang and Jrg Evans. Metering and dispensing of powder; the quest for new solid freeforming techniques. Powder Technology, 178:56-72, Sep 2007. URL: https://doi.org/10.1016/j.powtec.2007.04.004, doi:10.1016/j.powtec.2007.04.004. This article has 208 citations and is from a domain leading peer-reviewed journal.
+
+31. (yang2007meteringanddispensing pages 9-10): Shoufeng Yang and Jrg Evans. Metering and dispensing of powder; the quest for new solid freeforming techniques. Powder Technology, 178:56-72, Sep 2007. URL: https://doi.org/10.1016/j.powtec.2007.04.004, doi:10.1016/j.powtec.2007.04.004. This article has 208 citations and is from a domain leading peer-reviewed journal.
+
+32. (oropeza2021amodulartestbed pages 6-8): D. Oropeza, R. Roberts, and A. J. Hart. A modular testbed for mechanized spreading of powder layers for additive manufacturing. The Review of scientific instruments, 92 1:015114, Jan 2021. URL: https://doi.org/10.1063/5.0031191, doi:10.1063/5.0031191. This article has 32 citations.
+
+33. (oropeza2021amodulartestbed pages 10-12): D. Oropeza, R. Roberts, and A. J. Hart. A modular testbed for mechanized spreading of powder layers for additive manufacturing. The Review of scientific instruments, 92 1:015114, Jan 2021. URL: https://doi.org/10.1063/5.0031191, doi:10.1063/5.0031191. This article has 32 citations.
+
+34. (oropeza2021amodulartestbed pages 8-10): D. Oropeza, R. Roberts, and A. J. Hart. A modular testbed for mechanized spreading of powder layers for additive manufacturing. The Review of scientific instruments, 92 1:015114, Jan 2021. URL: https://doi.org/10.1063/5.0031191, doi:10.1063/5.0031191. This article has 32 citations.
+
+35. (pasha2025effectsofultrasonic pages 2-5): Mostafa Meraj Pasha, Zhijian Pei, Yi-Tang Kao, and Ken Dubovick. Effects of ultrasonic vibration intensity and initial powder amount in the hopper on powder dispensing rate in binder jetting additive manufacturing. Journal of Manufacturing and Materials Processing, 9:268, Aug 2025. URL: https://doi.org/10.3390/jmmp9080268, doi:10.3390/jmmp9080268. This article has 6 citations.

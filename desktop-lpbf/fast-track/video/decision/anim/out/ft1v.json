@@ -1,0 +1,327 @@
+{
+ "clip": "ft1v",
+ "model_key": "FT-1V",
+ "model_hash": "f18b24e82131",
+ "fps": 30,
+ "frames": 547,
+ "seconds": 18.23,
+ "size": [
+  1920,
+  900
+ ],
+ "id_buffer": [
+  384,
+  180
+ ],
+ "need": {
+  "active": 0.7,
+  "feature": 0.9
+ },
+ "steps": [
+  {
+   "id": "ft1v-1",
+   "label": "The cassette (deck, bed, recoater and hopper) is carried in through the door and set down on the cube's floor",
+   "active": [
+    "Deck plate for the cube, 245 x 245 (MK-01)",
+    "Macor standoffs under the well block (4)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+    "Well-block thermocouple, 1/16 in. type K (MON6)",
+    "Overflow cup (MK-16)",
+    "Slot nozzle 45 x 4 mm (MK-11)",
+    "Exhaust collector (MK-11)",
+    "Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",
+    "Zaber X-LSM100B-E03 recoater stage",
+    "X-LSM carriage",
+    "Carriage bracket and arm (MK-08)",
+    "Stage shield (MK-12)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Cord clamp (MK-08)",
+    "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+    "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+    "Zaber X-LSM100B-E03 knob, M8 receptacles, terminal block, LED",
+    "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+    "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+    "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+    "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+    "Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+    "Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)"
+   ],
+   "mates": [
+    "Cube bottom plate P108171, bored for the rod gland (MK-14)"
+   ],
+   "section": true,
+   "cut": [
+    "Cube O-rings P108428 (6, Viton)",
+    "Cube back plate P108171 (KF-25 bulkhead ports)",
+    "Cube bottom plate P108171, bored for the rod gland (MK-14)",
+    "Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)",
+    "Cube right plate P108171 (argon in, exhaust, vent)",
+    "Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)",
+    "Ideal Vacuum 12 in. Cube frame P107540",
+    "KF-25 bulkhead U-clamps P108102 with their #10 screws",
+    "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)"
+   ],
+   "ghosted": [],
+   "camera": "into the cube from the front right, az-46 el26",
+   "path": "carried level through the door with its mid-height at the opening's, 86 mm above its place, then lowered onto the floor (ft_cassette.door_path)",
+   "path_check": "clear, checked every 2 mm",
+   "t_start": 4.0,
+   "note": "as cad/ft_cassette.py takes it: the heater plate and its rod out, the cables and gas lines unplugged, the deck screws not in yet",
+   "appears": "faded in at the start of its checked way, [0.0, -600.0, 86.0] from its place",
+   "t_joint_start": 8.53,
+   "visible_min": 0.896,
+   "visible_median": 0.929,
+   "features": {
+    "Cube bottom plate P108171, bored for the rod gland (MK-14)": {
+     "strict_min": 0.714,
+     "facing_min": 0.92,
+     "facing_share": 0.777
+    }
+   },
+   "feature_min_strict": 0.714,
+   "feature_min_facing": 0.92,
+   "joint_frames_measured": 11,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it, and points on a half that the section takes away count as hidden",
+   "pass": false,
+   "pass_facing_side": true,
+   "why": "a feature is 71% visible over all its points (92% of the side that faces the camera)",
+   "t_end": 10.83
+  },
+  {
+   "id": "ft1v-2",
+   "label": "The door swings shut and its four quick knobs clamp it",
+   "active": [
+    "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+    "Door quick knobs P107936 (4)",
+    "Light port ring and window (MK-21, MON3)",
+    "Light port ring and window (MK-21, MON3): the window, \u00d825.4 x 3 fused silica",
+    "Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR",
+    "Raking light from -y, 30 deg: SM1T2 coupler (MON3)",
+    "Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)",
+    "Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)"
+   ],
+   "mates": [
+    "Ideal Vacuum 12 in. Cube frame P107540"
+   ],
+   "section": false,
+   "cut": [],
+   "ghosted": [],
+   "camera": "into the cube from the front right, az-46 el26",
+   "path": "swung 110 deg about its hinge",
+   "path_check": "clear, checked every 2.0 deg of the swing against everything but Ideal Vacuum 12, Door hinges, Door hinge screws, Door quick-knob studs, Cube O-rings, Bench top, Surface thermocouples, Door interlock: (the pivot's own parts) (4 pairs the model draws overlapping at rest allowed that deep)",
+   "t_start": 12.13,
+   "about": [
+    [
+     -186.74999999999997,
+     -113.74999999999997,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "not_mates": "parts named Door hinges, Door hinge screws: the group turns on them and is joined to them before and after the step",
+   "note": "the knobs ride on the door; their studs stay in the frame's inserts",
+   "t_joint_start": 14.37,
+   "visible_min": 0.946,
+   "visible_median": 0.977,
+   "features": {
+    "Ideal Vacuum 12 in. Cube frame P107540": {
+     "strict_min": 0.569,
+     "facing_min": 0.858,
+     "facing_share": 0.662
+    }
+   },
+   "feature_min_strict": 0.569,
+   "feature_min_facing": 0.858,
+   "joint_frames_measured": 10,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group, up to 160 points with their outward normals; hidden by anything but the group closing onto it, and points on a half that the section takes away count as hidden",
+   "pass": false,
+   "pass_facing_side": false,
+   "why": "a feature is 57% visible over all its points",
+   "t_end": 16.53
+  }
+ ],
+ "notes": [
+  {
+   "t": 0.0,
+   "what": "in place from the first frame, not drawn: the cube on its rails with its five closed plates and its door, the box and FT-1's deck already out, the head raised 13.3 mm",
+   "names": []
+  },
+  {
+   "t": 3.0,
+   "what": "the cube's door, knobs undone, swings open 110 deg on its two hinges (ef-checks.md: free to 120 deg)",
+   "names": [
+    "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+    "Door quick knobs P107936 (4)",
+    "Light port ring and window (MK-21, MON3)",
+    "Light port ring and window (MK-21, MON3): the window, \u00d825.4 x 3 fused silica",
+    "Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR",
+    "Raking light from -y, 30 deg: SM1T2 coupler (MON3)",
+    "Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)",
+    "Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)"
+   ],
+   "deg": -110.0,
+   "about": [
+    [
+     -186.74999999999997,
+     -113.74999999999997,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "t": 3.0,
+   "what": "section: the cube's frame, its plates, O-rings, plate screws and KF-25 port hardware are cut by a vertical plane just right of the cassette; the right side is taken away",
+   "names": [
+    "Ideal Vacuum 12 in. Cube frame P107540",
+    "Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)",
+    "Cube bottom plate P108171, bored for the rod gland (MK-14)",
+    "Cube back plate P108171 (KF-25 bulkhead ports)",
+    "Cube right plate P108171 (argon in, exhaust, vent)",
+    "Cube O-rings P108428 (6, Viton)",
+    "Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)",
+    "KF-25 bulkhead U-clamps P108102 with their #10 screws",
+    "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)"
+   ],
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    100.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "t": 3.5,
+   "what": "ghosted for the shot (20 % opacity)",
+   "names": [
+    "Gantry uprights",
+    "Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",
+    "Head purge air hose, \u00d86 PU (L7)",
+    "Head cooling water out hose, \u00d86 PU (L7)",
+    "Head cooling water in hose, \u00d86 PU (L7)",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Window ring (MK-02)",
+    "Window retaining flange (MK-02)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Beam tube centre section, split, short (MK-10) (half 2)"
+   ]
+  },
+  {
+   "t": 11.33,
+   "what": "fade in",
+   "names": [
+    "Deck screws into the bottom plate, M6 (4)",
+    "Cover-slide drop tube from the top plate (MK-02)",
+    "Cover-slide holder, \u00d844 opening (MK-02)",
+    "Cover slide, \u00d850 x 1 mm",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "Heater plate \u00d839.8 x 24 (MK-04)",
+    "Fibreglass rope wiper",
+    "Plate heaters, 2 x \u00d86 x 20, 50 W",
+    "Plate thermocouple, 1/16 in. type K (MON6)",
+    "FT-1V argon feedthrough, KF25 blank with a 1/4 in. tube welded through (class)",
+    "FT-1V argon feed union inside the cube, 1/4 in. (Swagelok SS-400-6)",
+    "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket), FT-1V",
+    "FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded through (class)",
+    "FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6)",
+    "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss to the union, FT-1V",
+    "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the cube's feedthrough 2",
+    "Piston rod, long, for the cube (MK-06)",
+    "Potted lead plug, vacuum epoxy (MK-06)",
+    "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+    "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+    "Rod clamp screw M4",
+    "Lead terminal block, 6-way pluggable, on the rod-end block",
+    "Lead pigtail, 4 heater + 2 TC wires",
+    "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+    "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+    "X-VSR20A platform",
+    "FT-1V argon feedthrough: KF25 centering ring: ring",
+    "FT-1V argon feedthrough: KF25 centering ring: o ring",
+    "FT-1V argon feedthrough: KF25 wing-nut clamp",
+    "FT-1V exhaust feedthrough: KF25 centering ring: ring",
+    "FT-1V exhaust feedthrough: KF25 centering ring: o ring",
+    "FT-1V exhaust feedthrough: KF25 wing-nut clamp",
+    "FT-1V argon feed: reducing union on the feedthrough, 3/8 x 1/4 in. (Swagelok SS-600-6-4)",
+    "FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6)",
+    "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the cube's feedthrough 1",
+    "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck",
+    "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+    "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+    "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)"
+   ],
+   "reason": "what goes in after the cassette, not drawn going in: the deck screws, the plate on its long rod, the argon and exhaust feedthroughs with their tubes, the leads and cables, and the cover-slide drop tube from the top plate"
+  },
+  {
+   "t": 16.53,
+   "what": "back to full opacity",
+   "names": [
+    "Gantry uprights",
+    "Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",
+    "Head purge air hose, \u00d86 PU (L7)",
+    "Head cooling water out hose, \u00d86 PU (L7)",
+    "Head cooling water in hose, \u00d86 PU (L7)",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Window ring (MK-02)",
+    "Window retaining flange (MK-02)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Beam tube centre section, split, short (MK-10) (half 2)"
+   ]
+  }
+ ],
+ "frame_audit": {
+  "method": "every third drawn frame of each carried group, and every frame of its last 25 mm, re-checked at the drawn offset with story3.JWorld.hits (python-fcl, mover shrunk 0.3 mm; 1.5 mm allowed, or a pair's own depth at rest in the model) against everything in the scene",
+  "moving_frames_checked": 98,
+  "pairs_too_deep": 0,
+  "pairs": []
+ },
+ "rest_overlaps_allowed": [
+  {
+   "t": 12.13,
+   "a": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+   "b": "Cube O-rings P108428 (6, Viton)",
+   "depth_mm": 3.19
+  },
+  {
+   "t": 12.13,
+   "a": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+   "b": "Door hinge screws, 1/4-20 x 5/16 in. SHCS (8)",
+   "depth_mm": 6.75
+  },
+  {
+   "t": 12.13,
+   "a": "Door quick knobs P107936 (4)",
+   "b": "Door quick-knob studs in the frame's inserts (4)",
+   "depth_mm": 5.81
+  },
+  {
+   "t": 12.13,
+   "a": "Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+   "b": "Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",
+   "depth_mm": 6.38
+  }
+ ],
+ "contact_frames": [
+  0,
+  261,
+  306,
+  437,
+  477,
+  546
+ ]
+}

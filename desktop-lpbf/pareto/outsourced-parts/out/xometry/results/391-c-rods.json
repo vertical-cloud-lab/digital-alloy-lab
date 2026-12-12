@@ -1,0 +1,385 @@
+{
+ "batch": "391-c-rods",
+ "started_utc": "2026-12-12T07:23:28Z",
+ "parts": {
+  "MK-06a-S.step": {
+   "part": "MK-06a-S.step",
+   "dfm": "DFM Check | 5/5 | Large Part for",
+   "drawing_reads": {},
+   "start": "$316.87 | Arrives by Wed, Dec 23 | Standard | Get Volume Discounts | Trusted by 90,000 buyers worldwide | Quality parts,",
+   "set": [
+    "process: CNC (was Tube Cutting)",
+    "material: Stainless Steel 304/304L",
+    "roughness: 16uin/0.4um Ra",
+    "at 1 location(s)",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$589.34 | $1,025.89 | Save 43% | Arrives by Thu, Dec 24 | Least Expensive | Get Volume Discounts | Save Configuration to",
+   "drawing_reads_after": {},
+   "seconds": 59
+  },
+  "MK-06a-S2.step": {
+   "part": "MK-06a-S2.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "start": "$308.10 | $536.33 | Save 43% | Arrives by Thu, Dec 24 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "set": [
+    "process: CNC (already)",
+    "material: Stainless Steel 304/304L",
+    "roughness: 16uin/0.4um Ra",
+    "at 1 location(s)",
+    "threads: 0",
+    "notes"
+   ],
+   "end": "$374.58 | $652.04 | Save 43% | Arrives by Wed, Dec 23 | Standard | Get Volume Discounts | Save Configuration to compare ",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 48
+  }
+ },
+ "quote": "Q96-2492-4648",
+ "upload_s": 57,
+ "drawings": {
+  "MK-06a-S.step": "paired by name (13 s after upload)",
+  "MK-06a-S2.step": "paired by name (13 s after upload)"
+ },
+ "drawings_s": 69,
+ "configured_s": 176,
+ "qty1": {
+  "MK-06a-S2.step": {
+   "part": "MK-06a-S2.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Stainless Steel 304/304L",
+    "Measurement": "84.61 mm × 12.70 mm × 12.70 mm, 2793.74 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.170 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 4",
+     "each": 197.48,
+     "total": 197.48,
+     "list": 298.67
+    },
+    "Standard": {
+     "arrives": "Dec 24",
+     "each": 374.58,
+     "total": 374.58,
+     "list": 652.04
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 599.43,
+     "total": 599.43,
+     "list": 999.05
+    }
+   },
+   "qty": 1
+  },
+  "MK-06a-S.step": {
+   "part": "MK-06a-S.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Stainless Steel 304/304L",
+    "Measurement": "84.61 mm × 12.70 mm × 12.70 mm, 2659.24 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.162 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 4",
+     "each": 229.12,
+     "total": 229.12,
+     "list": 345.81
+    },
+    "Standard": {
+     "arrives": "Dec 24",
+     "each": 589.34,
+     "total": 589.34,
+     "list": 1025.89
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 1040.27,
+     "total": 1040.27,
+     "list": 1733.79
+    }
+   },
+   "qty": 1
+  }
+ },
+ "qty1_text": "Dashboard / Quotes / Q96-2492-4648\nQ96-2492-4648\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n2 Parts Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-06a-S2.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Stainless Steel 304/304L\nMatches your drawing\nMeasurement: 84.61 mm × 12.70 mm × 12.70 mm, 2793.74 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.170 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Simplified MK-06a (MK-06a-S2): The vendor only cuts, faces and polishes the tube; the notches and the dimple are hand work (flat study). Quoted at 1 and 2 (rods wear). Tolerances: OD as bought: seamless 304 tube 1/2 x 0.035 in. (ASTM A269), measured 12.62-12.73; gland zone polished to 16 RMS; length 84.6 +-0.1; ends square within 0.05; 0.5 x 15 deg lead-in chamfer at the top end Left to the buyer: cut the 3 lead notches 7 x 6.5 through one wall with a slitting disc and file, from marked lines, and drill the 2.5 set-screw dimple in a V-block (the flat study's simplest version); pot the lead plug: vacuum epoxy in the lower end (as drawn)\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 4\n$197.48 ea.\n$197.48\n$298.67 (Save $101.19)\nStandard\nArrives by Dec 24\n$374.58 ea.\n$374.58\n$652.04 (Save $277.46)\nFastest\nArrives by Dec 18\n$599.43 ea.\n$599.43\n$999.05 (Save $399.62)\n2\nMK-06a-S.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Stainless Steel 304/304L\nMatches your drawing\nMeasurement: 84.61 mm × 12.70 mm × 12.70 mm, 2659.24 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.162 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Simplified MK-06a (MK-06a-S): Every dimension of the rod holds at the standard ±.005 (0.13) except the OD, which is the bought tube's (seamless 304, ASTM A269) and is not machined; the gland zone keeps its 16 uin polish (Parker's 10-20 uin for a rod seal). Rods wear on the seals: quoted at 1 and 2. Tolerances: OD 12.62-12.73 (0.497-0.501 in.), measured: ASTM A269 allows +-0.13, which takes the rod seal outside Parker's 10-17 % squeeze; gland zone polished to 16 RMS (Ra ~0.4 um; Parker 10-20 uin); length 84.6 +-0.1; ends square within 0.05; no weld seam: seamless tube only (a welded seam leaks past the rod seal); notches lined up with the plate's lead grooves (180, 300, 60 deg from the set screw) Left to the buyer: pot the lead plug: vacuum epoxy in the lower end (as drawn)\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 4\n$229.12 ea.\n$229.12\n$345.81 (Save $116.69)\nStandard\nArrives by Dec 24\n$589.34 ea.\n$589.34\n$1,025.89 (Save $436.55)\nFastest\nArrives by Dec 18\n$1,040.27 ea.\n$1,040.27\n$1,733.79 (Save $693.52)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder Today to arrive by Dec 24.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "qty_ft1": {
+  "MK-06a-S2.step": {
+   "part": "MK-06a-S2.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Stainless Steel 304/304L",
+    "Measurement": "84.61 mm × 12.70 mm × 12.70 mm, 2793.74 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.170 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 112.31,
+     "total": 224.62,
+     "list": 372.6
+    },
+    "Standard": {
+     "arrives": "Dec 28",
+     "each": 290.55,
+     "total": 581.09,
+     "list": 1011.52
+    },
+    "Fastest": {
+     "arrives": "Dec 21",
+     "each": 526.16,
+     "total": 1052.32,
+     "list": 1753.87
+    }
+   },
+   "qty": 2
+  },
+  "MK-06a-S.step": {
+   "part": "MK-06a-S.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Stainless Steel 304/304L",
+    "Measurement": "84.61 mm × 12.70 mm × 12.70 mm, 2659.24 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.162 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "0",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Jan 5",
+     "each": 134.65,
+     "total": 269.29,
+     "list": 445.65
+    },
+    "Standard": {
+     "arrives": "Dec 28",
+     "each": 439.03,
+     "total": 878.06,
+     "list": 1528.47
+    },
+    "Fastest": {
+     "arrives": "Dec 21",
+     "each": 795.59,
+     "total": 1591.18,
+     "list": 2591.18
+    }
+   },
+   "qty": 2
+  }
+ },
+ "qty_ft1_text": "Dashboard / Quotes / Q96-2492-4648\nQ96-2492-4648\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n2 Parts Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-06a-S2.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Stainless Steel 304/304L\nMatches your drawing\nMeasurement: 84.61 mm × 12.70 mm × 12.70 mm, 2793.74 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.170 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Simplified MK-06a (MK-06a-S2): The vendor only cuts, faces and polishes the tube; the notches and the dimple are hand work (flat study). Quoted at 1 and 2 (rods wear). Tolerances: OD as bought: seamless 304 tube 1/2 x 0.035 in. (ASTM A269), measured 12.62-12.73; gland zone polished to 16 RMS; length 84.6 +-0.1; ends square within 0.05; 0.5 x 15 deg lead-in chamfer at the top end Left to the buyer: cut the 3 lead notches 7 x 6.5 through one wall with a slitting disc and file, from marked lines, and drill the 2.5 set-screw dimple in a V-block (the flat study's simplest version); pot the lead plug: vacuum epoxy in the lower end (as drawn)\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$112.31 ea.\n$224.62\n$372.60 (Save $147.98)\nStandard\nArrives by Dec 28\n$290.55 ea.\n$581.09\n$1,011.52 (Save $430.43)\nFastest\nArrives by Dec 21\n$526.16 ea.\n$1,052.32\n$1,753.87 (Save $701.55)\n2\nMK-06a-S.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Stainless Steel 304/304L\nMatches your drawing\nMeasurement: 84.61 mm × 12.70 mm × 12.70 mm, 2659.24 mm³ ｜ 3.331 in × 0.500 in × 0.500 in, 0.162 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 0\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Simplified MK-06a (MK-06a-S): Every dimension of the rod holds at the standard ±.005 (0.13) except the OD, which is the bought tube's (seamless 304, ASTM A269) and is not machined; the gland zone keeps its 16 uin polish (Parker's 10-20 uin for a rod seal). Rods wear on the seals: quoted at 1 and 2. Tolerances: OD 12.62-12.73 (0.497-0.501 in.), measured: ASTM A269 allows +-0.13, which takes the rod seal outside Parker's 10-17 % squeeze; gland zone polished to 16 RMS (Ra ~0.4 um; Parker 10-20 uin); length 84.6 +-0.1; ends square within 0.05; no weld seam: seamless tube only (a welded seam leaks past the rod seal); notches lined up with the plate's lead grooves (180, 300, 60 deg from the set screw) Left to the buyer: pot the lead plug: vacuum epoxy in the lower end (as drawn)\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Jan 5\n$134.65 ea.\n$269.29\n$445.65 (Save $176.36)\nStandard\nArrives by Dec 28\n$439.03 ea.\n$878.06\n$1,528.47 (Save $650.41)\nFastest\nArrives by Dec 21\n$795.59 ea.\n$1,591.18\n$2,591.18 (Save $1,000.00)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder Today to arrive by Dec 28.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "total_s": 213,
+ "finished_utc": "2026-12-12T07:27:00Z",
+ "own": {
+  "quote": "Q96-2492-4648",
+  "read_utc": "2026-12-12T07:27:09Z",
+  "lead_time_days": 7,
+  "transit_days": 2,
+  "delivery": [
+   "Monday, Dec. 28"
+  ],
+  "parts": {
+   "MK-06a-S2.step": {
+    "qty": 2,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 3,
+      "price": 1052.32,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 840
+     },
+     "standard": {
+      "lead_days": 5,
+      "price": 581.09,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 9,
+      "price": 224.62,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 8,
+      "price": 504.11,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 5,
+      "price": 645.66,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 224.62,
+      "each": 112.31,
+      "lead_days": 11,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 581.09,
+      "each": 290.55,
+      "lead_days": 7,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 1052.32,
+      "each": 526.16,
+      "lead_days": 4,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-06a-S.step": {
+    "qty": 2,
+    "selected": "standard",
+    "tiers": {
+     "expedite": {
+      "lead_days": 4,
+      "price": 1591.18,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 840
+     },
+     "standard": {
+      "lead_days": 7,
+      "price": 878.06,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 11,
+      "price": 269.29,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 11,
+      "price": 718.92,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 7,
+      "price": 975.62,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 269.29,
+      "each": 134.65,
+      "lead_days": 11,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 878.06,
+      "each": 439.03,
+      "lead_days": 7,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 1591.18,
+      "each": 795.59,
+      "lead_days": 4,
+      "made": "us-domestic"
+     }
+    }
+   }
+  }
+ }
+}

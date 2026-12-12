@@ -1,0 +1,297 @@
+{
+ "read": "2026-12-12T09:21Z",
+ "heads": {
+  "hurrySCAN 25 (LO-HEAD-01)": 0.8,
+  "intelliSCAN III 20 (LO-HEAD-08)": 1.0
+ },
+ "rows": [
+  {
+   "head": "hurrySCAN 25 (LO-HEAD-01)",
+   "mark_f160_m_s": 0.8,
+   "alloy": "AlSi10Mg",
+   "laser": "YLR-300-AC",
+   "spot_um": 76.2,
+   "v_cap_m_s": 1.25,
+   "window_open": true,
+   "P_powder_W": 258.3,
+   "v_m_s": 1.25,
+   "hatch_um": 101.2,
+   "Ev_J_mm3": 68.1,
+   "rate_cm3_h": 13.66,
+   "king": 22.5,
+   "limited_by": "keyhole margin and scan-head speed",
+   "build_d40_30_60_h": [
+    1.43,
+    2.87
+   ],
+   "build_t3_30_60_h": [
+    5.6,
+    11.21
+   ]
+  },
+  {
+   "head": "hurrySCAN 25 (LO-HEAD-01)",
+   "mark_f160_m_s": 0.8,
+   "alloy": "AlSi10Mg",
+   "laser": "YLR-300-AC",
+   "spot_um": 110.0,
+   "v_cap_m_s": 1.25,
+   "window_open": true,
+   "P_powder_W": 260.9,
+   "v_m_s": 1.25,
+   "hatch_um": 103.6,
+   "Ev_J_mm3": 67.1,
+   "rate_cm3_h": 13.99,
+   "king": 13.1,
+   "limited_by": "laser power and scan-head speed",
+   "build_d40_30_60_h": [
+    1.42,
+    2.83
+   ],
+   "build_t3_30_60_h": [
+    5.53,
+    11.05
+   ]
+  },
+  {
+   "head": "hurrySCAN 25 (LO-HEAD-01)",
+   "mark_f160_m_s": 0.8,
+   "alloy": "AlSi10Mg",
+   "laser": "YLR-200-AC",
+   "spot_um": 76.2,
+   "v_cap_m_s": 1.25,
+   "window_open": true,
+   "P_powder_W": 173.9,
+   "v_m_s": 1.25,
+   "hatch_um": 67.0,
+   "Ev_J_mm3": 69.2,
+   "rate_cm3_h": 9.05,
+   "king": 15.2,
+   "limited_by": "laser power and scan-head speed",
+   "build_d40_30_60_h": [
+    1.46,
+    2.92
+   ],
+   "build_t3_30_60_h": [
+    5.7,
+    11.39
+   ]
+  },
+  {
+   "head": "hurrySCAN 25 (LO-HEAD-01)",
+   "mark_f160_m_s": 0.8,
+   "alloy": "316L",
+   "laser": "YLR-300-AC",
+   "spot_um": 76.2,
+   "v_cap_m_s": 1.25,
+   "window_open": true,
+   "P_powder_W": 260.9,
+   "v_m_s": 1.2,
+   "hatch_um": 66.7,
+   "Ev_J_mm3": 108.6,
+   "rate_cm3_h": 8.65,
+   "king": 27.4,
+   "limited_by": "laser power",
+   "build_d40_30_60_h": [
+    2.29,
+    4.58
+   ],
+   "build_t3_30_60_h": [
+    8.94,
+    17.89
+   ]
+  },
+  {
+   "head": "hurrySCAN 25 (LO-HEAD-01)",
+   "mark_f160_m_s": 0.8,
+   "alloy": "316L",
+   "laser": "YLR-300-AC",
+   "spot_um": 110.0,
+   "v_cap_m_s": 1.25,
+   "window_open": true,
+   "P_powder_W": 260.9,
+   "v_m_s": 1.15,
+   "hatch_um": 72.8,
+   "Ev_J_mm3": 103.9,
+   "rate_cm3_h": 9.04,
+   "king": 16.2,
+   "limited_by": "laser power",
+   "build_d40_30_60_h": [
+    2.19,
+    4.38
+   ],
+   "build_t3_30_60_h": [
+    8.55,
+    17.11
+   ]
+  },
+  {
+   "head": "hurrySCAN 25 (LO-HEAD-01)",
+   "mark_f160_m_s": 0.8,
+   "alloy": "316L",
+   "laser": "YLR-200-AC",
+   "spot_um": 76.2,
+   "v_cap_m_s": 1.25,
+   "window_open": true,
+   "P_powder_W": 173.9,
+   "v_m_s": 0.8,
+   "hatch_um": 64.3,
+   "Ev_J_mm3": 112.7,
+   "rate_cm3_h": 5.56,
+   "king": 22.4,
+   "limited_by": "laser power",
+   "build_d40_30_60_h": [
+    2.38,
+    4.75
+   ],
+   "build_t3_30_60_h": [
+    9.28,
+    18.56
+   ]
+  },
+  {
+   "head": "intelliSCAN III 20 (LO-HEAD-08)",
+   "mark_f160_m_s": 1.0,
+   "alloy": "AlSi10Mg",
+   "laser": "YLR-300-AC",
+   "spot_um": 76.2,
+   "v_cap_m_s": 1.55,
+   "window_open": true,
+   "P_powder_W": 260.9,
+   "v_m_s": 1.55,
+   "hatch_um": 90.8,
+   "Ev_J_mm3": 61.8,
+   "rate_cm3_h": 15.21,
+   "king": 20.4,
+   "limited_by": "laser power and scan-head speed",
+   "build_d40_30_60_h": [
+    1.3,
+    2.6
+   ],
+   "build_t3_30_60_h": [
+    5.09,
+    10.17
+   ]
+  },
+  {
+   "head": "intelliSCAN III 20 (LO-HEAD-08)",
+   "mark_f160_m_s": 1.0,
+   "alloy": "AlSi10Mg",
+   "laser": "YLR-300-AC",
+   "spot_um": 110.0,
+   "v_cap_m_s": 1.55,
+   "window_open": true,
+   "P_powder_W": 260.9,
+   "v_m_s": 1.55,
+   "hatch_um": 92.2,
+   "Ev_J_mm3": 60.9,
+   "rate_cm3_h": 15.43,
+   "king": 11.8,
+   "limited_by": "laser power and scan-head speed",
+   "build_d40_30_60_h": [
+    1.28,
+    2.57
+   ],
+   "build_t3_30_60_h": [
+    5.01,
+    10.02
+   ]
+  },
+  {
+   "head": "intelliSCAN III 20 (LO-HEAD-08)",
+   "mark_f160_m_s": 1.0,
+   "alloy": "AlSi10Mg",
+   "laser": "YLR-200-AC",
+   "spot_um": 76.2,
+   "v_cap_m_s": 1.55,
+   "window_open": true,
+   "P_powder_W": 173.9,
+   "v_m_s": 1.55,
+   "hatch_um": 56.7,
+   "Ev_J_mm3": 65.9,
+   "rate_cm3_h": 9.5,
+   "king": 13.6,
+   "limited_by": "laser power and scan-head speed",
+   "build_d40_30_60_h": [
+    1.39,
+    2.78
+   ],
+   "build_t3_30_60_h": [
+    5.47,
+    10.86
+   ]
+  },
+  {
+   "head": "intelliSCAN III 20 (LO-HEAD-08)",
+   "mark_f160_m_s": 1.0,
+   "alloy": "316L",
+   "laser": "YLR-300-AC",
+   "spot_um": 76.2,
+   "v_cap_m_s": 1.55,
+   "window_open": true,
+   "P_powder_W": 260.9,
+   "v_m_s": 1.2,
+   "hatch_um": 66.7,
+   "Ev_J_mm3": 108.6,
+   "rate_cm3_h": 8.65,
+   "king": 27.4,
+   "limited_by": "laser power",
+   "build_d40_30_60_h": [
+    2.29,
+    4.58
+   ],
+   "build_t3_30_60_h": [
+    8.94,
+    17.89
+   ]
+  },
+  {
+   "head": "intelliSCAN III 20 (LO-HEAD-08)",
+   "mark_f160_m_s": 1.0,
+   "alloy": "316L",
+   "laser": "YLR-300-AC",
+   "spot_um": 110.0,
+   "v_cap_m_s": 1.55,
+   "window_open": true,
+   "P_powder_W": 260.9,
+   "v_m_s": 1.15,
+   "hatch_um": 72.8,
+   "Ev_J_mm3": 103.9,
+   "rate_cm3_h": 9.04,
+   "king": 16.2,
+   "limited_by": "laser power",
+   "build_d40_30_60_h": [
+    2.19,
+    4.38
+   ],
+   "build_t3_30_60_h": [
+    8.55,
+    17.11
+   ]
+  },
+  {
+   "head": "intelliSCAN III 20 (LO-HEAD-08)",
+   "mark_f160_m_s": 1.0,
+   "alloy": "316L",
+   "laser": "YLR-200-AC",
+   "spot_um": 76.2,
+   "v_cap_m_s": 1.55,
+   "window_open": true,
+   "P_powder_W": 173.9,
+   "v_m_s": 0.8,
+   "hatch_um": 64.3,
+   "Ev_J_mm3": 112.7,
+   "rate_cm3_h": 5.56,
+   "king": 22.4,
+   "limited_by": "laser power",
+   "build_d40_30_60_h": [
+    2.38,
+    4.75
+   ],
+   "build_t3_30_60_h": [
+    9.28,
+    18.56
+   ]
+  }
+ ]
+}

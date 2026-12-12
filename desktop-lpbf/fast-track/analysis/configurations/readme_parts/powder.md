@@ -1,35 +1,50 @@
 ## 5. Powder: hopper dose and layer quality
 
-Scripts: `powder_table.py`, `powder_plots.py`. Data: [`powder/`](powder/). Status: `from repo` and `hand calculation`;
-**no new DEM run was finished.**
+Scripts: `powder_table.py`, `powder_plots.py`, and `powder_slit_dem.py` (issue 413). Data: [`powder/`](powder/).
+Status: `from repo` and `hand calculation`, and `simulated` for the Ø40 hopper's re-cut slit (issue 413's DEM runs, in
+[`powder/dem/`](powder/dem/)).
 
-**What was computed.** Nothing new was simulated. The table collects PR 355's DEM results (hopper discharge and blade
-spreading, LAMMPS) for each bed, and scales them by hand to the cases PR 355 did not run: 316L, and the strokes and
-layers a build needs.
+**What was computed.** The table collects PR 355's DEM results (hopper discharge and blade spreading, LAMMPS) for each
+bed, and scales them by hand to the cases PR 355 did not run: 316L, and the strokes and layers a build needs. Issue 413
+ran PR 355's hopper slice again on the Ø40 hopper re-cut to a 1.5 mm slit with its lips 1.0 mm up. Each run follows the
+parked sequence the control now runs: a 0.11 s pulse at the park, the brake, 0.24 s for the heap to choke the slit,
+then the stroke with the vibrator off. There is one run each for 316L and three AlSi10Mg lots (the base lot, and lots
+with every diameter × 0.8 and × 1.25), and one more for 316L with no pulse at all.
 
 **What it shows.**
 
-- **The three-bar bed's hopper doses about right, and the Ø40 bed's hopper does not.** With the vibrator braked
-  0.15 s after it starts, the three-bar hopper (1.5 mm slit) drops 0.60 g a stroke, 2.0 times a 40 µm layer, and a
-  full hopper lasts 292 strokes. The Ø40 hopper (3.0 mm slot) keeps running after the brake: 6.0 g a stroke, 90 times
-  a layer, so a full hopper lasts 7 strokes and the overflow fills in 3 layers. A build on the Ø40 bed needs 250 to
-  333 layers. The Ø40 hopper needs a slot near 1.5 mm or a shutter before it can run a build
-  (`powder_what_changes`).
+- **Re-cut to the three-bar hopper's 1.5 mm slit and dosed parked, the Ø40 bed's hopper doses AlSi10Mg about
+  right** (issue 413). Its old 3.0 mm slot kept running after the brake: 6.0 g a stroke, 90 times a 40 µm layer, so a
+  full hopper lasted 7 strokes and the overflow filled in 3 layers (PR 355). At the re-cut slit the heap under it
+  chokes it after the brake for all three AlSi10Mg lots, and the stroke drags out a little more («AL_SURGE» of a
+  layer) before it chokes again. They dose «AL_LAYERS» layers' worth a stroke at 30 µm («AL_G» g), so a full hopper
+  lasts «AL_STROKES» strokes, a 250–333-layer build needs «AL_REFILLS», and the overflow slot fills in
+  «AL_OVERFLOW» layers. The three-bar hopper's slit, braked 0.15 s after the vibrator starts with the hopper moving,
+  drops 0.60 g a stroke, 2.0 times a 40 µm layer, and a full hopper lasts 292 strokes.
 - **The three-bar build nearly empties its hopper.** It needs 164 g of AlSi10Mg, 94 % of the hopper's 175 g, and 367
   layers at 30 µm against 292 strokes a full hopper. One refill, or a larger hopper, is part of that build.
 - **The spread layer is thin and patchy in the model:** packing 0.22 and 44 % coverage for a 40 µm gap with the cord
   held still, and worse (0.12, 26 %) if the vibrator shakes the cord all stroke. The first few layers build up to a
   full layer; this is the DEM's single-layer result, not a steady state.
-- **316L was not simulated.** By density the dose per stroke is 2.9 times heavier (22.6 g against 7.7 g as drawn on
-  the three-bar hopper) for the same sheet thickness, and the powder is less cohesive for its weight (Bond number 21
-  against 63), so it should flow more freely and may not arch at the 1.5 mm slit the way AlSi10Mg does.
+- **316L runs free through the re-cut slit** (issue 413). It is less cohesive for its weight (Bond number 21 against
+  AlSi10Mg's 63), and with the vibrator off it pours until its own heap chokes the slit; the stroke then drags out
+  more. With no pulse at all a stroke lets out «NP_LAYERS» layers' worth of 316L at 30 µm («NP_G» g), and at the
+  AlSi10Mg lot's 0.11 s pulse «SS_LAYERS». So the pulse can't set its dose, and at that dose the overflow slot fills in
+  «SS_OVERFLOW» layers of a 250–333-layer build. A 316L build on the Ø40 needs the backup shutter (parts.csv M3s) or a
+  narrower slit; neither is simulated. On the three-bar hopper as drawn (vibrator on all stroke), 316L's dose by
+  density is 2.9 times AlSi10Mg's (22.6 g against 7.7 g a stroke), a hand scaling.
 
 ![Powder load and dose by bed](plots/powder-load-and-dose-by-bed.png)
+
+![The Ø40 hopper's dose, parked, by lot](plots/powder-parked-dose.png)
 
 **Seeds and particles.** PR 355's fixed seeds, unchanged (hopper: diameters 21, packing 4, refill 1000 plus the chunk
 number, refill diameters 91; spread: diameters 17, packing 8, floor bumps 1). The hopper run is a 1 mm slice with
 about 1,900 coarse grains (grain scale 6), topped up as it drains; the spread strip has about 12,900 grains at real
-size. Solver: LAMMPS 20251210, JKR contact with rolling and twisting resistance, one core.
+size. Solver: LAMMPS 20251210, JKR contact with rolling and twisting resistance, one core. Issue 413's runs keep these
+seeds and the slice's coarse grains (l = 6 for the base lot and 316L, 6 / s for the lot with diameters × s, so the
+grains are the base run's size and what changes is the cohesion for their size), about 5,900 grains to start, «WALL»
+each on one core.
 
 **Limits.**
 
@@ -39,4 +54,9 @@ size. Solver: LAMMPS 20251210, JKR contact with rolling and twisting resistance,
 - The lot and the day's humidity move the dose by up to a factor of two (23 to 40 mg/mm/s across the lots tried).
 - `FT-0` has no hopper to simulate: a hand-pushed bar is not the DEM's steady 40 mm/s blade.
 - `PR266`'s roller dose is not modeled, because the roller's flutes are not drawn.
-- The 316L DEM re-run (`powder_rerun_dem.py`) was started by the first run and not saved.
+- The 316L DEM re-run (`powder_rerun_dem.py`) of PR 355's geometry was started by the first run and not saved.
+- Issue 413's doses are single runs of a 1 mm slice. The stroke's surge, the heap dragged off the slit, is the least
+  certain part. Past the DEM's 0.3 s of the stroke, the stroke and the return are extrapolated at the run's last
+  0.1 s's rate. The Ø25 sleeve is read off the Ø40's runs over its 30 mm outlet at its 0.06 s pulse (an estimate).
+- No run has the shutter, a narrower slit for 316L, AlSi10Mg with no pulse, a drier or more cohesive lot, or layers
+  of 50 µm and more.

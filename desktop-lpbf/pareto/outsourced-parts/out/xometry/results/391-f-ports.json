@@ -1,0 +1,556 @@
+{
+ "batch": "391-f-ports",
+ "started_utc": "2026-12-12T07:54:56Z",
+ "parts": {
+  "MK-19b-S.step": {
+   "part": "MK-19b-S.step",
+   "dfm": "DFM Check | 8/8 | , Needs review | Needs review | Wall Thickness Check | Warning | Thin areas can be challenging to machine because they may vibrate or flex under the pressure of the cutting tool, leading to chatter or bowing defects. | Recommendation | To ensure a high-quality finish and dimensional accuracy, consider thickening these areas to at least 0.024″. If a wall must stay thin, reducing wall height and size will increase stability. | Machine Anyway! Thin features are doable, but cost-driving. If you need them, proceed to checkout. | Void Check | Passed | Large Part Dimension | Passed ",
+   "drawing_reads": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "start": "$212.04 | $305.95 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "set": [
+    "tightest: ±.002″ (±0.05mm)",
+    "at 2",
+    "roughness: 16uin/0.4um Ra",
+    "at 1 location(s)",
+    "threads: 1",
+    "notes"
+   ],
+   "end": "$245.17 | $353.75 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "matches",
+    "Inserts": "matches"
+   },
+   "seconds": 64
+  },
+  "MK-21a-S.step": {
+   "part": "MK-21a-S.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$183.81 | $265.93 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "set": [
+    "tightest: ±.002″ (±0.05mm)",
+    "at 2",
+    "roughness: 16uin/0.4um Ra",
+    "at 1 location(s)",
+    "threads: 1",
+    "notes"
+   ],
+   "end": "$205.26 | $296.97 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "drawing_reads_after": {
+    "Material": "matches",
+    "Finish": "matches",
+    "Threads and Tapped Holes": "shows 6",
+    "Inserts": "matches"
+   },
+   "seconds": 60
+  },
+  "MK-20c-S.step": {
+   "part": "MK-20c-S.step",
+   "dfm": "DFM Check | 8/8 | Void Check | Passed | Large Part Dimension | Passed | Wall Thickness Check | Passed | Model Fidelity | Passed | Floating Parts Check | Passed | File Type | Passed | Model Shell Count | Passed | Part Exceeds Maximum Size for This Finish | Passed",
+   "drawing_reads": {},
+   "start": "$161.62 | $235.07 | Save 31% | Arrives by Thu, Dec 31 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "set": [
+    "threads: 2",
+    "notes"
+   ],
+   "end": "$153.03 | $266.38 | Save 43% | Arrives by Mon, Dec 28 | Least Expensive | Get Volume Discounts | Save Configuration to c",
+   "drawing_reads_after": {},
+   "seconds": 34
+  }
+ },
+ "quote": "Q48-3809-9448",
+ "upload_s": 66,
+ "drawings": {
+  "MK-19b-S.step": "paired by name (13 s after upload)",
+  "MK-21a-S.step": "paired by name (13 s after upload)",
+  "MK-20c-S.step": "paired by name (13 s after upload)"
+ },
+ "drawings_s": 78,
+ "configured_s": 237,
+ "qty1": {
+  "MK-20c-S.step": {
+   "part": "MK-20c-S.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "38.00 mm × 38.00 mm × 5.95 mm, 3768.96 mm³ ｜ 1.496 in × 1.496 in × 0.234 in, 0.230 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 31",
+     "each": 161.62,
+     "total": 161.62,
+     "list": 235.07
+    },
+    "Standard": {
+     "arrives": "Dec 23",
+     "each": 171.01,
+     "total": 171.01,
+     "list": 297.68
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 239.99,
+     "total": 239.99,
+     "list": 399.98
+    }
+   },
+   "qty": 1
+  },
+  "MK-19b-S.step": {
+   "part": "MK-19b-S.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "50.00 mm × 50.00 mm × 25.21 mm, 10788.22 mm³ ｜ 1.969 in × 1.969 in × 0.992 in, 0.658 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.002″ (±0.05mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 31",
+     "each": 245.17,
+     "total": 245.17,
+     "list": 353.75
+    },
+    "Standard": {
+     "arrives": "Dec 23",
+     "each": 544.21,
+     "total": 544.21,
+     "list": 936.59
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 984.49,
+     "total": 984.49,
+     "list": 1640.82
+    }
+   },
+   "qty": 1
+  },
+  "MK-21a-S.step": {
+   "part": "MK-21a-S.step",
+   "drawing": "MK-21a-S.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "47.05 mm × 46.00 mm × 29.52 mm, 19517.27 mm³ ｜ 1.852 in × 1.811 in × 1.162 in, 1.191 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.002″ (±0.05mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 31",
+     "each": 205.26,
+     "total": 205.26,
+     "list": 296.97
+    },
+    "Standard": {
+     "arrives": "Dec 23",
+     "each": 377.42,
+     "total": 377.42,
+     "list": 652.17
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 665.16,
+     "total": 665.16,
+     "list": 1108.61
+    }
+   },
+   "qty": 1
+  }
+ },
+ "qty1_text": "Dashboard / Quotes / Q48-3809-9448\nQ48-3809-9448\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n3 Parts Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-20c-S.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 38.00 mm × 38.00 mm × 5.95 mm, 3768.96 mm³ ｜ 1.496 in × 1.496 in × 0.234 in, 0.230 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Simplified MK-20c (MK-20c-S): Three wedges, 1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one, so the price is for three alike. They sit between the lens and the camera, outside the enclosure: black anodize only cut stray reflections, which paint does too. The threads and the angles stay. Tolerances: wedge face angle +-0.1 deg (1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one); C-mount 1-32 UN-2B inside, 1-32 UN-2A outside Left to the buyer: paint the 3 wedges matte black (they sit between the C-mount lens and the camera, outside the enclosure)\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Dec 31\n$161.62 ea.\n$161.62\n$235.07 (Save $73.45)\nStandard\nArrives by Dec 23\n$171.01 ea.\n$171.01\n$297.68 (Save $126.67)\nFastest\nArrives by Dec 18\n$239.99 ea.\n$239.99\n$399.98 (Save $159.99)\n2\nMK-19b-S.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 50.00 mm × 50.00 mm × 25.21 mm, 10788.22 mm³ ｜ 1.969 in × 1.969 in × 0.992 in, 0.658 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 1\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.002″ (±0.05mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Simplified MK-19b (MK-19b-S): Two blocks, the boss at 33.9 deg (box door) and 24.8 deg (cube); the STEP is the 33.9 deg one, so the price is for two alike. Black anodize with the groove and seat masked is an outside service on top of the machining, and the ±.0005″ came from 0.02 flatness on the seat and the face. An O-ring face seal squeezes its section by a fifth or more, so 0.05 flatness seals; the filter rests on the seat under its retaining ring. The SM1 thread, the tilt and the 16 RMS groove stay. Tolerances: boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard tolerance); seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 and its retaining ring rest on it); face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-028 groove (Parker Chart 4-3: 16 RMS for gas face seals) Left to the buyer: blacken the bore of the 2 blocks if the camera shows flare: black flocking (Thorlabs BKF12 class) or matte black paint on the cam\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Dec 31\n$245.17 ea.\n$245.17\n$353.75 (Save $108.58)\nStandard\nArrives by Dec 23\n$544.21 ea.\n$544.21\n$936.59 (Save $392.38)\nFastest\nArrives by Dec 18\n$984.49 ea.\n$984.49\n$1,640.82 (Save $656.33)\n3\nMK-21a-S.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-21a-S.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 47.05 mm × 46.00 mm × 29.52 mm, 19517.27 mm³ ｜ 1.852 in × 1.811 in × 1.162 in, 1.191 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 1\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.002″ (±0.05mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Simplified MK-21a (MK-21a-S): Two blocks, the boss at 15 deg (MON2) and 30 deg (MON3); the STEP is the 15 deg one, so the price is for two alike. The light shines out through the bore, so the black anodize only dressed it; the masked anodize is an outside service. The ±.0005″ came from 0.02 flatness on the seat and the face: 0.05 seals an O-ring face seal and seats the filter. The SM1 thread, the tilt and the 16 RMS groove stay. Tolerances: boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard tolerance); seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 rests on it); face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-026 groove (Parker Chart 4-3)\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Dec 31\n$205.26 ea.\n$205.26\n$296.97 (Save $91.71)\nStandard\nArrives by Dec 23\n$377.42 ea.\n$377.42\n$652.17 (Save $274.75)\nFastest\nArrives by Dec 18\n$665.16 ea.\n$665.16\n$1,108.61 (Save $443.45)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder Today to arrive by Dec 31.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nTariffs\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "qty_ft1": {
+  "MK-20c-S.step": {
+   "part": "MK-20c-S.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "38.00 mm × 38.00 mm × 5.95 mm, 3768.96 mm³ ｜ 1.496 in × 1.496 in × 0.234 in, 0.230 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "2",
+    "Inserts": "0",
+    "Precision Tolerance": "±.005″ (±0.13mm)",
+    "Precision Surface Roughness": "Smallest Roughness: 125uin/3.2um Ra",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 31",
+     "each": 61.08,
+     "total": 183.23,
+     "list": 294.22
+    },
+    "Standard": {
+     "arrives": "Dec 24",
+     "each": 97.0,
+     "total": 291.01,
+     "list": 506.56
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 143.53,
+     "total": 430.59,
+     "list": 717.64
+    }
+   },
+   "qty": 3
+  },
+  "MK-19b-S.step": {
+   "part": "MK-19b-S.step",
+   "drawing": null,
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Threads and Tapped Holes",
+    "Inserts"
+   ],
+   "mismatches": 0,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "50.00 mm × 50.00 mm × 25.21 mm, 10788.22 mm³ ｜ 1.969 in × 1.969 in × 0.992 in, 0.658 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.002″ (±0.05mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 31",
+     "each": 145.29,
+     "total": 290.59,
+     "list": 455.96
+    },
+    "Standard": {
+     "arrives": "Dec 24",
+     "each": 451.01,
+     "total": 902.03,
+     "list": 1570.2
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 837.18,
+     "total": 1674.36,
+     "list": 2674.36
+    }
+   },
+   "qty": 2
+  },
+  "MK-21a-S.step": {
+   "part": "MK-21a-S.step",
+   "drawing": "MK-21a-S.PDF",
+   "drawing_read": true,
+   "matches": [
+    "Material",
+    "Finish",
+    "Inserts"
+   ],
+   "mismatches": 1,
+   "settings": {
+    "Process": "CNC Machining",
+    "Material": "Aluminum 6061-T6x (Best Available)",
+    "Measurement": "47.05 mm × 46.00 mm × 29.52 mm, 19517.27 mm³ ｜ 1.852 in × 1.811 in × 1.162 in, 1.191 in³",
+    "Preferred Subprocess": "No Preference",
+    "Finish": "Standard",
+    "Threads and Tapped Holes": "1",
+    "Inserts": "0",
+    "Precision Tolerance": "±.002″ (±0.05mm), Locations with tightest tolerance: 2",
+    "Precision Surface Roughness": "Smallest Roughness: 16uin/0.4um Ra, Locations: 1",
+    "Inspection": "Standard Inspection"
+   },
+   "options": {
+    "Least Expensive": {
+     "arrives": "Dec 31",
+     "each": 119.19,
+     "total": 238.37,
+     "list": 375.31
+    },
+    "Standard": {
+     "arrives": "Dec 24",
+     "each": 326.27,
+     "total": 652.54,
+     "list": 1135.89
+    },
+    "Fastest": {
+     "arrives": "Dec 18",
+     "each": 575.85,
+     "total": 1151.7,
+     "list": 1919.49
+    }
+   },
+   "qty": 2
+  }
+ },
+ "qty_ft1_text": "Dashboard / Quotes / Q48-3809-9448\nQ48-3809-9448\nITAR/EAR/CUI Controlled Handling\nAdd Certifications\nDownload\nShare\n3 Parts Uploaded\nRecent Activity Log\nCollapse All\n1\nMK-20c-S.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 38.00 mm × 38.00 mm × 5.95 mm, 3768.96 mm³ ｜ 1.496 in × 1.496 in × 0.234 in, 0.230 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 2\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.005″ (±0.13mm)\nPrecision Surface Roughness: Smallest Roughness: 125uin/3.2um Ra\nInspection: Standard Inspection\nNotes: Simplified MK-20c (MK-20c-S): Three wedges, 1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one, so the price is for three alike. They sit between the lens and the camera, outside the enclosure: black anodize only cut stray reflections, which paint does too. The threads and the angles stay. Tolerances: wedge face angle +-0.1 deg (1.42, 2.87 and 2.48 deg; the STEP is the 2.87 deg one); C-mount 1-32 UN-2B inside, 1-32 UN-2A outside Left to the buyer: paint the 3 wedges matte black (they sit between the C-mount lens and the camera, outside the enclosure)\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Dec 31\n$61.08 ea.\n$183.23\n$294.22 (Save $110.99)\nStandard\nArrives by Dec 24\n$97.00 ea.\n$291.01\n$506.56 (Save $215.55)\nFastest\nArrives by Dec 18\n$143.53 ea.\n$430.59\n$717.64 (Save $287.05)\n2\nMK-19b-S.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 50.00 mm × 50.00 mm × 25.21 mm, 10788.22 mm³ ｜ 1.969 in × 1.969 in × 0.992 in, 0.658 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 1\nMatches your drawing\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.002″ (±0.05mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Simplified MK-19b (MK-19b-S): Two blocks, the boss at 33.9 deg (box door) and 24.8 deg (cube); the STEP is the 33.9 deg one, so the price is for two alike. Black anodize with the groove and seat masked is an outside service on top of the machining, and the ±.0005″ came from 0.02 flatness on the seat and the face. An O-ring face seal squeezes its section by a fifth or more, so 0.05 flatness seals; the filter rests on the seat under its retaining ring. The SM1 thread, the tilt and the 16 RMS groove stay. Tolerances: boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard tolerance); seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 and its retaining ring rest on it); face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-028 groove (Parker Chart 4-3: 16 RMS for gas face seals) Left to the buyer: blacken the bore of the 2 blocks if the camera shows flare: black flocking (Thorlabs BKF12 class) or matte black paint on the cam\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Dec 31\n$145.29 ea.\n$290.59\n$455.96 (Save $165.37)\nStandard\nArrives by Dec 24\n$451.01 ea.\n$902.03\n$1,570.20 (Save $668.17)\nFastest\nArrives by Dec 18\n$837.18 ea.\n$1,674.36\n$2,674.36 (Save $1,000.00)\n3\nMK-21a-S.step\nv0\nRevise CAD\nUpload Drawings\nAttach Files\n1 Mismatch\n- MK-21a-S.PDF\nRemove Part\nRepeat Part\nQuantity\nEdit Configuration\nProcess: CNC Machining\nMaterial: Aluminum 6061-T6x (Best Available)\nMatches your drawing\nMeasurement: 47.05 mm × 46.00 mm × 29.52 mm, 19517.27 mm³ ｜ 1.852 in × 1.811 in × 1.162 in, 1.191 in³\nPreferred Subprocess: No Preference\nFinish: Standard\nMatches your drawing\nThreads and Tapped Holes: 1\nInserts: 0\nMatches your drawing\nPrecision Tolerance: ±.002″ (±0.05mm), Locations with tightest tolerance: 2\nPrecision Surface Roughness: Smallest Roughness: 16uin/0.4um Ra, Locations: 1\nInspection: Standard Inspection\nNotes: Simplified MK-21a (MK-21a-S): Two blocks, the boss at 15 deg (MON2) and 30 deg (MON3); the STEP is the 15 deg one, so the price is for two alike. The light shines out through the bore, so the black anodize only dressed it; the masked anodize is an outside service. The ±.0005″ came from 0.02 flatness on the seat and the face: 0.05 seals an O-ring face seal and seats the filter. The SM1 thread, the tilt and the 16 RMS groove stay. Tolerances: boss axis to the flange's face: the tilt +-0.25 deg (+-0.13 over the boss: inside the standard tolerance); seat floor flatness 0.05, square to the boss axis 0.05 (the FESH1000 rests on it); face (z 0): flatness 0.05, Ra 0.4 um (16 RMS) inside the AS568-026 groove (Parker Chart 4-3)\nmore\nPrice and Lead Time\nLeast Expensive\nArrives by Dec 31\n$119.19 ea.\n$238.37\n$375.31 (Save $136.94)\nStandard\nArrives by Dec 24\n$326.27 ea.\n$652.54\n$1,135.89 (Save $483.35)\nFastest\nArrives by Dec 18\n$575.85 ea.\n$1,151.70\n$1,919.49 (Save $767.79)\nDrag and Drop orChoose File\nUpload at least 1 CAD file to get started.\nAccepted file types: STEP · STP · SLDPRT · STL · DXF · IPT · X_T · X_B · 3DXML · CATPART · PRT · SAT · 3MF · JT\nRecent CAD Files\nBrowse\nXometry's Instant Quoting Engine is covered by U.S. Pat. Nos. 11,086,292, 11,347,201, 11,693,388, 11,698,623, 12,099,341, and 12,189,361. Other patents pending.\nOrder Today to arrive by Dec 31.\nAll CNC, Sheet, Tube, and 3D printing orders are eligible for free shipping.\nContinue to CheckoutForward to Purchaser\nApply Credits or Codes\nTariffs\nCarbon Emissions Offset Included\nQuote Activity Log\nYour activity history is listed as individual items starting with the most recent.",
+ "total_s": 278,
+ "finished_utc": "2026-12-12T07:59:34Z",
+ "own": {
+  "quote": "Q48-3809-9448",
+  "read_utc": "2026-12-12T07:59:43Z",
+  "lead_time_days": 9,
+  "transit_days": 4,
+  "delivery": [
+   "By Thursday, Dec. 31"
+  ],
+  "parts": {
+   "MK-20c-S.step": {
+    "qty": 3,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 3,
+      "price": 430.59,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 840
+     },
+     "standard": {
+      "lead_days": 4,
+      "price": 291.01,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 7,
+      "price": 183.23,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 7,
+      "price": 259.39,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 4,
+      "price": 323.34,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 183.23,
+      "each": 61.08,
+      "lead_days": 9,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 291.01,
+      "each": 97.0,
+      "lead_days": 6,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 430.59,
+      "each": 143.53,
+      "lead_days": 3,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-19b-S.step": {
+    "qty": 2,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 3,
+      "price": 1674.36,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 840
+     },
+     "standard": {
+      "lead_days": 6,
+      "price": 902.03,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 9,
+      "price": 290.59,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 10,
+      "price": 729.0,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 6,
+      "price": 1002.26,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 290.59,
+      "each": 145.29,
+      "lead_days": 9,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 902.03,
+      "each": 451.01,
+      "lead_days": 6,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 1674.36,
+      "each": 837.18,
+      "lead_days": 3,
+      "made": "us-domestic"
+     }
+    }
+   },
+   "MK-21a-S.step": {
+    "qty": 2,
+    "selected": "economy",
+    "tiers": {
+     "expedite": {
+      "lead_days": 3,
+      "price": 1151.7,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 840
+     },
+     "standard": {
+      "lead_days": 5,
+      "price": 652.54,
+      "selectable": true,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "economy": {
+      "lead_days": 8,
+      "price": 238.37,
+      "selectable": true,
+      "made": "international",
+      "order_cutoff_min": 1439
+     },
+     "domestic_economy": {
+      "lead_days": 8,
+      "price": 506.59,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     },
+     "super_expedite": {
+      "lead_days": 5,
+      "price": 725.04,
+      "selectable": false,
+      "made": "us-domestic",
+      "order_cutoff_min": 1439
+     }
+    },
+    "display": {
+     "Economy": {
+      "key": "economy",
+      "total": 238.37,
+      "each": 119.19,
+      "lead_days": 9,
+      "made": "international"
+     },
+     "Standard": {
+      "key": "standard",
+      "total": 652.54,
+      "each": 326.27,
+      "lead_days": 6,
+      "made": "us-domestic"
+     },
+     "Expedite": {
+      "key": "expedite",
+      "total": 1151.7,
+      "each": 575.85,
+      "lead_days": 3,
+      "made": "us-domestic"
+     }
+    }
+   }
+  }
+ }
+}

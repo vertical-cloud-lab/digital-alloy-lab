@@ -1,0 +1,213 @@
+{
+ "FT-1 d40": {
+  "clashes": [],
+  "gaps": [
+   [
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Well block, \u00d840.00 bore (MK-03)",
+    0.0,
+    -20.0
+   ],
+   [
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    0.0,
+    0.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    1.0,
+    -20.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    1.0,
+    -20.0
+   ],
+   [
+    "Cord clamp (MK-08)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    1.5,
+    -20.0
+   ],
+   [
+    "Cord clamp (MK-08)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    1.5,
+    0.0
+   ],
+   [
+    "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+    "Exhaust collector (MK-11)",
+    2.89,
+    -20.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Slot nozzle 45 x 4 mm (MK-11)",
+    3.21,
+    0.0
+   ]
+  ],
+  "runtime_s": 1370,
+  "note": "first run (2026-12-12 09:15-09:38 UTC); its log kept the 8 closest pairs"
+ },
+ "FT-1V None": {
+  "clashes": [],
+  "gaps": [
+   [
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Well block, \u00d840.00 bore (MK-03)",
+    0.0,
+    -20.0
+   ],
+   [
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    0.0,
+    0.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    1.0,
+    -20.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    1.0,
+    -20.0
+   ],
+   [
+    "Cord clamp (MK-08)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    1.5,
+    -20.0
+   ],
+   [
+    "Cord clamp (MK-08)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    1.5,
+    0.0
+   ],
+   [
+    "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+    "Exhaust collector (MK-11)",
+    2.89,
+    -20.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Slot nozzle 45 x 4 mm (MK-11)",
+    3.21,
+    0.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Exhaust collector (MK-11)",
+    3.21,
+    -20.0
+   ],
+   [
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Slot nozzle 45 x 4 mm (MK-11)",
+    4.0,
+    0.0
+   ],
+   [
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Exhaust collector (MK-11)",
+    4.0,
+    0.0
+   ],
+   [
+    "Cord clamp (MK-08)",
+    "Slot nozzle 45 x 4 mm (MK-11)",
+    4.0,
+    0.0
+   ]
+  ],
+  "runtime_s": 1402
+ },
+ "FT-1 d25": {
+  "clashes": [],
+  "gaps": [
+   [
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Well block, \u00d840.00 bore (MK-03)",
+    0.0,
+    -20.0
+   ],
+   [
+    "Silicone-cord blade, 3 mm, 46 long",
+    "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+    0.0,
+    0.0
+   ],
+   [
+    "Silicone-cord blade, 3 mm, 46 long",
+    "Substrate disc \u00d824.8 x 6 (MK-29)",
+    0.0,
+    0.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    1.0,
+    -20.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+    1.0,
+    -20.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Substrate disc \u00d824.8 x 6 (MK-29)",
+    1.0,
+    0.0
+   ],
+   [
+    "Cord clamp (MK-08)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    1.5,
+    -20.0
+   ],
+   [
+    "Cord clamp (MK-08)",
+    "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+    1.5,
+    0.0
+   ],
+   [
+    "Cord clamp (MK-08)",
+    "Substrate disc \u00d824.8 x 6 (MK-29)",
+    1.5,
+    0.0
+   ],
+   [
+    "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+    "Exhaust collector (MK-11)",
+    2.89,
+    -20.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Slot nozzle 45 x 4 mm (MK-11)",
+    3.21,
+    0.0
+   ],
+   [
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "Exhaust collector (MK-11)",
+    3.21,
+    -20.0
+   ]
+  ],
+  "runtime_s": 1820
+ }
+}

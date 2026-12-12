@@ -1,0 +1,549 @@
+{
+ "clip": "ft0",
+ "model_key": "FT-0",
+ "model_hash": "f18b24e82131",
+ "fps": 30,
+ "frames": 729,
+ "seconds": 24.3,
+ "size": [
+  1920,
+  900
+ ],
+ "id_buffer": [
+  384,
+  180
+ ],
+ "need": {
+  "active": 0.7,
+  "feature": 0.9
+ },
+ "steps": [
+  {
+   "id": "ft0-1",
+   "label": "The well block goes onto the deck on its Macor standoffs",
+   "active": [
+    "Macor standoffs under the well block (4)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    "Well-block thermocouple, 1/16 in. type K (MON6)"
+   ],
+   "mates": [
+    "Overflow cup (MK-16)"
+   ],
+   "section": true,
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+    "Gland screws M5 x 25 with bonded seals (4)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "Layer camera wedge, 2.9 deg (MK-20c)",
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "Poured-in-place door gasket",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Rod gland plate, 2 O-rings (MK-07)",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Window retaining flange (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "ghosted": [],
+   "camera": "in section from the front, az-68 el22",
+   "path": "the bed swap's checked legs, backward: up 60 mm, forward 18 mm to behind the rim's lip, up 124 mm until its underside is 5 mm over the rim",
+   "path_check": "clear, checked every 2 mm",
+   "t_start": 4.0,
+   "appears": "faded in at the start of its checked way, [0.0, -18.0, 184.0] from its place",
+   "t_joint_start": 5.4,
+   "visible_min": 0.986,
+   "visible_median": 1.0,
+   "features": {
+    "Overflow cup (MK-16)": {
+     "strict_min": 0.712,
+     "facing_min": 1.0,
+     "facing_share": 0.712
+    }
+   },
+   "feature_min_strict": 0.712,
+   "feature_min_facing": 1.0,
+   "joint_frames_measured": 11,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it, and points on a half that the section takes away count as hidden",
+   "pass": false,
+   "pass_facing_side": true,
+   "why": "a feature is 71% visible over all its points (100% of the side that faces the camera)",
+   "t_end": 7.7
+  },
+  {
+   "id": "ft0-2",
+   "label": "The heated \u00d840 plate goes down into the well on its rod",
+   "active": [
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    "Heater plate \u00d839.8 x 24 (MK-04)",
+    "Fibreglass rope wiper",
+    "Plate heaters, 2 x \u00d86 x 20, 50 W",
+    "Plate thermocouple, 1/16 in. type K (MON6)",
+    "Piston rod (MK-06)",
+    "Potted lead plug, vacuum epoxy (MK-06)",
+    "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)"
+   ],
+   "mates": [
+    "Well block, \u00d840.00 bore (MK-03)",
+    "Rod gland plate, 2 O-rings (MK-07)"
+   ],
+   "section": true,
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+    "Gland screws M5 x 25 with bonded seals (4)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "Layer camera wedge, 2.9 deg (MK-20c)",
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "Macor standoffs under the well block (4)",
+    "Poured-in-place door gasket",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Rod gland plate, 2 O-rings (MK-07)",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    "Well-block thermocouple, 1/16 in. type K (MON6)",
+    "Window retaining flange (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "ghosted": [
+    "Deck plate, 306 x 245 (MK-01)"
+   ],
+   "camera": "in section from the front, az-68 el22",
+   "path": "straight down 110 mm into the bore, from where the rod's end is 2 mm over the block top",
+   "path_check": "clear, checked every 2 mm",
+   "t_start": 8.2,
+   "note": "it is carried in by hand to where the rod's end is 2 mm over the block top: not drawn",
+   "appears": "faded in at the start of its checked way, [0.0, 0.0, 110.0] from its place",
+   "t_joint_start": 9.6,
+   "visible_min": 0.993,
+   "visible_median": 0.997,
+   "features": {
+    "Well block, \u00d840.00 bore (MK-03)": {
+     "strict_min": 0.395,
+     "facing_min": 0.895,
+     "facing_share": 0.442
+    },
+    "Rod gland plate, 2 O-rings (MK-07)": {
+     "strict_min": 0.56,
+     "facing_min": 0.875,
+     "facing_share": 0.64
+    }
+   },
+   "feature_min_strict": 0.395,
+   "feature_min_facing": 0.875,
+   "joint_frames_measured": 11,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it, and points on a half that the section takes away count as hidden",
+   "pass": false,
+   "pass_facing_side": false,
+   "why": "a feature is 40% visible over all its points",
+   "t_end": 11.9
+  },
+  {
+   "id": "ft0-3",
+   "label": "The slot nozzle and the exhaust collector go onto the block, either side of the bed",
+   "active": [
+    "Slot nozzle 45 x 4 mm (MK-11)",
+    "Exhaust collector (MK-11)"
+   ],
+   "mates": [],
+   "section": true,
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+    "Gland screws M5 x 25 with bonded seals (4)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "Layer camera wedge, 2.9 deg (MK-20c)",
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "Poured-in-place door gasket",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Rod gland plate, 2 O-rings (MK-07)",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Window retaining flange (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "ghosted": [],
+   "camera": "in section from the front, az-68 el22",
+   "path": "in over the front wall 5 mm above the rim, down through the door opening, back at 70 mm above its place, then down",
+   "path_check": "clear, checked every 2 mm",
+   "t_start": 12.4,
+   "appears": "faded in at the start of its checked way, [0.0, -620.0, 165.0] from its place",
+   "t_joint_start": 13.8,
+   "visible_min": 0.996,
+   "visible_median": 1.0,
+   "features": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "joint_frames_measured": 11,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it, and points on a half that the section takes away count as hidden",
+   "pass": true,
+   "pass_facing_side": true,
+   "why": "",
+   "t_end": 16.1
+  },
+  {
+   "id": "ft0-4",
+   "label": "The spreader bar parks beside the bed: powder is spread by hand",
+   "active": [
+    "FT-0 spreader bar, 48 mm, ground edge, parked (M4)"
+   ],
+   "mates": [],
+   "section": true,
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+    "Gland screws M5 x 25 with bonded seals (4)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "Layer camera wedge, 2.9 deg (MK-20c)",
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "Poured-in-place door gasket",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Rod gland plate, 2 O-rings (MK-07)",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Window retaining flange (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "ghosted": [],
+   "camera": "in section from the front, az-68 el22",
+   "path": "in over the front wall 5 mm above the rim, down through the door opening, back at 70 mm above its place, then down",
+   "path_check": "clear, checked every 2 mm",
+   "t_start": 16.1,
+   "appears": "faded in at the start of its checked way, [0.0, -648.0, 164.0] from its place",
+   "t_joint_start": 17.5,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "features": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "joint_frames_measured": 11,
+   "feature_definition": "each mate's vertices within 2 mm of the group at its place whose surface faces the group (direct3's feature, plus the facing filter), up to 160 points with their outward normals; hidden by anything but the group going onto it, and points on a half that the section takes away count as hidden",
+   "pass": true,
+   "pass_facing_side": true,
+   "why": "",
+   "t_end": 19.8
+  }
+ ],
+ "notes": [
+  {
+   "t": 0.0,
+   "what": "in place from the first frame, not drawn going in: FT-0's box and lid with their ports, the rod's gland under the floor and the overflow cup in the deck. S2's water-cooled beam dump, its stand and water lines, which stood where the well goes, are already out",
+   "names": [
+    "Overflow cup (MK-16)",
+    "Rod gland plate, 2 O-rings (MK-07)",
+    "Gland screws M5 x 25 with bonded seals (4)",
+    "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)"
+   ]
+  },
+  {
+   "t": 3.0,
+   "what": "the beam tube's centre half comes off sideways",
+   "names": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "Surface thermocouples: beam tube, window ring (MON6)",
+    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)"
+   ],
+   "off": [
+    53.0,
+    0.0,
+    0.0
+   ],
+   "path": "clear, checked every 2 mm"
+  },
+  {
+   "t": 3.0,
+   "what": "the beam tube's centre half comes off sideways",
+   "names": [
+    "Beam tube centre section, split, long (MK-10) (half 1)"
+   ],
+   "off": [
+    -53.0,
+    0.0,
+    0.0
+   ],
+   "path": "clear, checked every 2 mm"
+  },
+  {
+   "t": 3.0,
+   "what": "the box lid swings open 21 deg on its hinge",
+   "names": [
+    "Poured-in-place door gasket",
+    "Box door (the lid): window bore, camera port",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Box door ground stud, 1/4 in.",
+    "Box door label, 2 x 3 in. (inside)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "Window retaining flange (MK-02)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "Layer camera wedge, 2.9 deg (MK-20c)",
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)"
+   ],
+   "deg": -21.0,
+   "about": [
+    [
+     0.0,
+     188.0,
+     154.59499999999997
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "t": 3.0,
+   "what": "section: the box, its lid with what is mounted on it and the rod's gland are cut by the vertical plane through the rod's axis; what is in front of the plane is taken away",
+   "names": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Poured-in-place door gasket",
+    "Box door (the lid): window bore, camera port",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "Window retaining flange (MK-02)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "Layer camera wedge, 2.9 deg (MK-20c)",
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "Rod gland plate, 2 O-rings (MK-07)",
+    "Gland screws M5 x 25 with bonded seals (4)",
+    "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)"
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "t": 3.5,
+   "what": "ghosted for the shot (20 % opacity)",
+   "names": [
+    "T-slot base and support rails",
+    "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "Light port ring and window (MK-21, MON3)",
+    "Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)"
+   ]
+  },
+  {
+   "t": 7.7,
+   "what": "section: the well block, now in its place, cut by the same plane for the plate's step",
+   "names": [
+    "Macor standoffs under the well block (4)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    "Well-block thermocouple, 1/16 in. type K (MON6)"
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "t": 20.3,
+   "what": "back to full opacity",
+   "names": [
+    "T-slot base and support rails",
+    "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "Light port ring and window (MK-21, MON3)",
+    "Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)"
+   ]
+  },
+  {
+   "t": 20.8,
+   "what": "fade in",
+   "names": [
+    "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",
+    "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
+    "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union",
+    "Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1",
+    "FT-0 rod collar (MK-17)",
+    "FT-0 lead terminal bracket (MK-17)",
+    "Lead terminal block, 6-way pluggable",
+    "Lead pigtail, 4 heater + 2 TC wires",
+    "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",
+    "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+    "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+    "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck"
+   ],
+   "reason": "the argon feed tube, the exhaust line, the leads, the rod's collar and its terminal bracket: not laid along their runs in this clip"
+  },
+  {
+   "t": 23.5,
+   "what": "the box lid swings shut",
+   "names": [
+    "Poured-in-place door gasket",
+    "Box door (the lid): window bore, camera port",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Box door ground stud, 1/4 in.",
+    "Box door label, 2 x 3 in. (inside)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "Window retaining flange (MK-02)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+    "Layer camera wedge, 2.9 deg (MK-20c)",
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)"
+   ],
+   "deg": 21.0,
+   "about": [
+    [
+     0.0,
+     188.0,
+     154.59499999999997
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "t": 23.5,
+   "what": "the beam tube's centre half goes back on",
+   "names": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "Surface thermocouples: beam tube, window ring (MON6)",
+    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)"
+   ],
+   "off": [
+    -53.0,
+    -0.0,
+    -0.0
+   ],
+   "path": "clear, checked every 2 mm"
+  },
+  {
+   "t": 23.5,
+   "what": "the beam tube's centre half goes back on",
+   "names": [
+    "Beam tube centre section, split, long (MK-10) (half 1)"
+   ],
+   "off": [
+    53.0,
+    -0.0,
+    -0.0
+   ],
+   "path": "clear, checked every 2 mm"
+  }
+ ],
+ "frame_audit": {
+  "method": "every third drawn frame of each carried group, and every frame of its last 25 mm, re-checked at the drawn offset with story3.JWorld.hits (python-fcl, mover shrunk 0.3 mm; 1.5 mm allowed, or a pair's own depth at rest in the model) against everything in the scene",
+  "moving_frames_checked": 148,
+  "pairs_too_deep": 0,
+  "pairs": []
+ },
+ "rest_overlaps_allowed": [
+  {
+   "t": 0.6,
+   "a": "Beam tube centre section, split, long (MK-10) (half 2)",
+   "b": "Beam tube centre section, split, long (MK-10) (half 1)",
+   "depth_mm": 3.56
+  },
+  {
+   "t": 0.6,
+   "a": "Beam tube centre section, split, long (MK-10) (half 1)",
+   "b": "Beam tube centre section, split, long (MK-10) (half 2)",
+   "depth_mm": 3.38
+  }
+ ],
+ "contact_frames": [
+  0,
+  168,
+  213,
+  293,
+  339,
+  420,
+  465,
+  531,
+  576,
+  728
+ ]
+}

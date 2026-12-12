@@ -167,8 +167,10 @@ def sign_in(page: Page, timeout_s: int = 60) -> None:
         return
     # Signed out, the quoting home has a "Log In" button (from the BYU network; PR 368's headless
     # runner saw none there and used the main site's "Log In / Register").
-    page.locator("a, button", has_text=re.compile(r"^\s*Log ?In", re.I)).first.click()
-    page.wait_for_url(re.compile(r"login\.xometry\.com/u/login"), timeout=30000)
+    # After a sign-out in the same browser, the quoting home redirects straight to the login page (issue 391).
+    if "login.xometry.com/u/login" not in page.url:
+        page.locator("a, button", has_text=re.compile(r"^\s*Log ?In", re.I)).first.click()
+        page.wait_for_url(re.compile(r"login\.xometry\.com/u/login"), timeout=30000)
     page.wait_for_selector("input#username", timeout=30000)
     captcha_gate(page, "e-mail step", CHECK_SHOT)
     page.locator("input#username").click()

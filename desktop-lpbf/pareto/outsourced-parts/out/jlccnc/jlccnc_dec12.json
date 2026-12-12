@@ -1,0 +1,832 @@
+{
+  "site": "https://jlccnc.com/cnc-machining-quote",
+  "how": "headed Chrome on the runner, all traffic through a lab Pi over an SSH SOCKS tunnel (exit AS6510, BYU); no account, no sign-in; two browser sessions (09:52-10:08 and 10:18-10:42 UTC), each with a fresh profile; the dialog's Save only stores the settings on the quote page; nothing was saved to a cart or submitted; the page's own 'I agree to the terms' box was left as the page set it and no order button was pressed",
+  "read_utc": "2026-12-12T09:55Z to 10:41Z",
+  "uploaded": "the simplified STEP (out/step/<vid>.step) and, in the specification dialog, its drawing (out/drawings/<vid>.pdf), both public in this repo; JLCCNC's guidelines (cnc-machining-ordering-guidelines, read 09:53Z): tolerances, threads and roughness are taken from the 2D drawing, the 'tightest tolerance' selected applies to the drawing's annotated features, ISO 2768-m otherwise, and the page's selections win where they conflict with the drawing",
+  "page_note": "Auto-quote is for reference only; final price is subject to manual review.",
+  "parts": {
+    "MK-22b-S": {
+      "bbox_mm": "84 x 84 x 36",
+      "volume_mm3": 77002.79,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.05mm",
+        "drawing": "MK-22b-S.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "No",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Flange - HS Code 760900"
+      },
+      "drawing_tightest": "plate face flat within 0.05; holes A on Ø70.0 ±0.1; bore 27.10 at ±.005 in",
+      "tiers": {
+        "expedited": {
+          "build_days": 3,
+          "usd": 98.06
+        },
+        "standard": {
+          "build_days": 5,
+          "usd": 72.37
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 64.67
+        }
+      },
+      "breakdown_usd": {
+        "material": 9.66,
+        "engineering_fee": 11.33,
+        "fixturing": 0.0,
+        "machining": 51.38,
+        "surface_finish": 0.0
+      },
+      "qty_breaks_usd_each": {
+        "1": 72.37,
+        "2": 61.63,
+        "5": 56.42,
+        "10": 47.56,
+        "20": 39.33
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.4,
+      "defaults_before_settings_usd": {
+        "standard": 61.8,
+        "expedited": 84.46,
+        "economic": 55.88,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing, 6-day standard build"
+      },
+      "screenshots": [
+        "MK-22b-S_settings.png",
+        "MK-22b-S_tiers.png",
+        "MK-22b-S_breakdown.png"
+      ],
+      "read_utc": "2026-12-12T10:02:59Z",
+      "base": "MK-22b",
+      "files": {
+        "step": "desktop-lpbf/pareto/outsourced-parts/out/step/MK-22b-S.step",
+        "drawing": "desktop-lpbf/pareto/outsourced-parts/out/drawings/MK-22b-S.pdf"
+      },
+      "repeat_read": {
+        "read_utc": "2026-12-12T10:36Z",
+        "note": "re-uploaded and re-set in the second session: the same price"
+      }
+    },
+    "MK-10c-S": {
+      "bbox_mm": "136 x 136 x 43",
+      "volume_mm3": 161404.07,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.05mm",
+        "drawing": "MK-10c-S.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "No",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Flange - HS Code 760900"
+      },
+      "drawing_tightest": "spigot OD 87 -0.10/0; lens bore 121.2 +0.3/0",
+      "tiers": {
+        "expedited": {
+          "build_days": 3,
+          "usd": 124.72
+        },
+        "standard": {
+          "build_days": 5,
+          "usd": 93.44
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 84.05
+        }
+      },
+      "breakdown_usd": {
+        "material": 19.55,
+        "engineering_fee": 11.33,
+        "fixturing": 0.0,
+        "machining": 62.56,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 29.57,
+      "weight_kg": 0.72,
+      "defaults_before_settings_usd": {
+        "standard": 81.75,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      },
+      "screenshots": [
+        "MK-10c-S_settings.png",
+        "MK-10c-S_tiers.png",
+        "MK-10c-S_breakdown.png"
+      ],
+      "read_utc": "2026-12-12T10:03:08Z",
+      "base": "MK-10c",
+      "files": {
+        "step": "desktop-lpbf/pareto/outsourced-parts/out/step/MK-10c-S.step",
+        "drawing": "desktop-lpbf/pareto/outsourced-parts/out/drawings/MK-10c-S.pdf"
+      },
+      "repeat_read": {
+        "read_utc": "2026-12-12T10:35:53Z",
+        "standard_usd": 93.44,
+        "note": "re-uploaded and re-set in the second session: the same tier prices; the dialog showed $79.00 for a moment while it re-priced"
+      }
+    },
+    "MK-10a-S": {
+      "bbox_mm": "108.87 x 95.25 x 95.25",
+      "volume_mm3": 98309.16,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.10mm",
+        "drawing": "MK-10a-S.pdf (attached at the threads; ±0.10 asks for no drawing of its own)",
+        "appearance": "Standard",
+        "threads": "Yes (8 x M3 through the wall, on the drawing)",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Enclosure - HS Code 761699"
+      },
+      "drawing_tightest": "length 108.9 ±0.13, ends square within 0.1; counterbore Ø92.0 x 3.5 at ±.005 in",
+      "tiers": {
+        "expedited": {
+          "build_days": 3,
+          "usd": 111.52
+        },
+        "standard": {
+          "build_days": 5,
+          "usd": 87.6
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 80.43
+        }
+      },
+      "breakdown_usd": {
+        "material": 22.78,
+        "engineering_fee": 16.99,
+        "fixturing": 0.0,
+        "machining": 47.83,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.48,
+      "defaults_before_settings_usd": {
+        "standard": 86.69,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      },
+      "note": "the Dec 11 quotes request's MK-10a (two half-shells) didn't appear in JLCCNC's list; the simplified one-solid tube did",
+      "screenshots": [
+        "MK-10a-S_settings.png",
+        "MK-10a-S_tiers.png",
+        "MK-10a-S_breakdown.png"
+      ],
+      "read_utc": "2026-12-12T10:03:17Z",
+      "base": "MK-10a",
+      "files": {
+        "step": "desktop-lpbf/pareto/outsourced-parts/out/step/MK-10a-S.step",
+        "drawing": "desktop-lpbf/pareto/outsourced-parts/out/drawings/MK-10a-S.pdf"
+      },
+      "repeat_read": {
+        "read_utc": "2026-12-12T10:36Z",
+        "note": "re-uploaded and re-set in the second session: the same price"
+      }
+    },
+    "MK-15c-S": {
+      "bbox_mm": "64 x 40 x 40",
+      "volume_mm3": 86377.11,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.02mm",
+        "drawing": "MK-15c-S.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "No",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Base- HS Code 761699"
+      },
+      "drawing_tightest": "rod bore 12.95 +0.05/0, perpendicular to the base within 0.02; +x face flat within 0.02, Ra 1.6",
+      "tiers": {
+        "standard": {
+          "build_days": 5,
+          "usd": 74.91
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 65.42
+        }
+      },
+      "tiers_note": "no Expedited build is offered at ±0.02mm",
+      "breakdown_usd": {
+        "material": 5.97,
+        "engineering_fee": 5.66,
+        "fixturing": 0.0,
+        "machining": 63.28,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.44,
+      "defaults_before_settings_usd": {
+        "standard": 37.98,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      },
+      "screenshots": [
+        "MK-15c-S_settings.png",
+        "MK-15c-S_tiers.png",
+        "MK-15c-S_breakdown.png"
+      ],
+      "read_utc": "2026-12-12T10:07:09Z",
+      "base": "MK-15c",
+      "files": {
+        "step": "desktop-lpbf/pareto/outsourced-parts/out/step/MK-15c-S.step",
+        "drawing": "desktop-lpbf/pareto/outsourced-parts/out/drawings/MK-15c-S.pdf"
+      },
+      "repeat_read": {
+        "read_utc": "2026-12-12T10:36Z",
+        "note": "re-uploaded and re-set in the second session: the same price"
+      }
+    },
+    "MK-10d": {
+      "base": "MK-10d",
+      "bbox_mm": "136 x 136 x 43",
+      "volume_mm3": 177565.92,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.05mm",
+        "drawing": "MK-10d.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "Yes (2 x M3 x 4 deep, 2 x M4 through the wall, on the drawing)",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Flange - HS Code 760900"
+      },
+      "drawing_tightest": "spigot OD 53 -0.10/0; lens bore 121.2 +0.3/0",
+      "tiers": {
+        "expedited": {
+          "build_days": 3,
+          "usd": 130.45
+        },
+        "standard": {
+          "build_days": 5,
+          "usd": 97.26
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 87.3
+        }
+      },
+      "breakdown_usd": {
+        "material": 19.55,
+        "engineering_fee": 11.33,
+        "fixturing": 0.0,
+        "machining": 66.38,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 29.57,
+      "weight_kg": 0.78,
+      "screenshots": [
+        "MK-10d_settings.png",
+        "MK-10d_tiers.png",
+        "MK-10d_breakdown.png"
+      ],
+      "files": {
+        "step": "desktop-lpbf/fast-track/fab/out/xometry/step/MK-10d.step",
+        "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-10d.pdf"
+      },
+      "read_utc": "2026-12-12T10:23:11Z",
+      "defaults_before_settings_usd": {
+        "standard": 84.97,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      }
+    },
+    "MK-10b": {
+      "base": "MK-10b",
+      "bbox_mm": "60.32 x 60.32 x 29.4",
+      "volume_mm3": 16549.44,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.10mm",
+        "drawing": "MK-10b.pdf (attached at the threads)",
+        "appearance": "Standard",
+        "threads": "Yes (8 x M3 through the wall)",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Enclosure - HS Code 761699"
+      },
+      "drawing_tightest": "length 29.4 ±0.2, ends square within 0.1; the halves match at the seams within 0.2",
+      "tiers": {
+        "expedited": {
+          "build_days": 3,
+          "usd": 57.52
+        },
+        "standard": {
+          "build_days": 5,
+          "usd": 34.86
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 31.32
+        }
+      },
+      "breakdown_usd": {
+        "material": 5.62,
+        "engineering_fee": 5.66,
+        "fixturing": 0.0,
+        "machining": 23.58,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.18,
+      "screenshots": [
+        "MK-10b_settings.png",
+        "MK-10b_tiers.png",
+        "MK-10b_breakdown.png"
+      ],
+      "files": {
+        "step": "desktop-lpbf/fast-track/fab/out/xometry/step/current/MK-10b.step",
+        "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-10b.pdf"
+      },
+      "read_utc": "2026-12-12T10:23:20Z",
+      "defaults_before_settings_usd": {
+        "standard": 33.39,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      },
+      "note": "the quoted solid is the tube before slitting, as at Xometry; BYU slits it"
+    },
+    "MK-02f": {
+      "base": "MK-02f",
+      "bbox_mm": "88 x 88 x 84.8",
+      "volume_mm3": 98945.65,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.10mm",
+        "drawing": "MK-02f.pdf (attached at the threads)",
+        "appearance": "Standard",
+        "threads": "Yes (3 x M4 through the flange)",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Sleeve - HS Code 761699"
+      },
+      "drawing_tightest": "general tolerance (±.005 in. at Xometry)",
+      "tiers": {
+        "expedited": {
+          "build_days": 3,
+          "usd": 97.32
+        },
+        "standard": {
+          "build_days": 5,
+          "usd": 75.8
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 69.35
+        }
+      },
+      "breakdown_usd": {
+        "material": 15.76,
+        "engineering_fee": 16.99,
+        "fixturing": 0.0,
+        "machining": 43.05,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.49,
+      "screenshots": [
+        "MK-02f_settings.png",
+        "MK-02f_tiers.png",
+        "MK-02f_breakdown.png"
+      ],
+      "files": {
+        "step": "desktop-lpbf/fast-track/fab/out/xometry/step/MK-02f.step",
+        "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-02f.pdf at c4007f02"
+      },
+      "read_utc": "2026-12-12T10:23:30Z",
+      "defaults_before_settings_usd": {
+        "standard": 74.14,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      },
+      "note": "the drawing as PR 379 quoted it, 87.8 long like the STEP; fab's current sheet is 0.04 mm shorter"
+    },
+    "MK-02h": {
+      "base": "MK-02h",
+      "bbox_mm": "100 x 100 x 9",
+      "volume_mm3": 37128.39,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.02mm",
+        "drawing": "MK-02h.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "No",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Flange - HS Code 760900"
+      },
+      "drawing_tightest": "recess depth 2.20 +0.05/0 (sets the cushion's squeeze); spigot OD 53.00 -0.10/0",
+      "tiers": {
+        "standard": {
+          "build_days": 5,
+          "usd": 63.57
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 55.71
+        }
+      },
+      "breakdown_usd": {
+        "material": 6.62,
+        "engineering_fee": 4.53,
+        "fixturing": 0.0,
+        "machining": 52.42,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.25,
+      "screenshots": [
+        "MK-02h_settings.png",
+        "MK-02h_tiers.png",
+        "MK-02h_breakdown.png"
+      ],
+      "files": {
+        "step": "desktop-lpbf/fast-track/fab/out/xometry/step/MK-02h.step",
+        "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-02h.pdf"
+      },
+      "read_utc": "2026-12-12T10:23:39Z",
+      "defaults_before_settings_usd": {
+        "standard": 33.03,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      },
+      "tiers_note": "no Expedited build is offered at ±0.02mm"
+    },
+    "MK-02i": {
+      "base": "MK-02i",
+      "bbox_mm": "70 x 70 x 5.6",
+      "volume_mm3": 11465.35,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.05mm",
+        "drawing": "MK-02i.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "No",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Flange - HS Code 760900"
+      },
+      "drawing_tightest": "slide pocket depth 1.20 +0.10/0 for a 1.0 mm cover slide",
+      "tiers": {
+        "expedited": {
+          "build_days": 3,
+          "usd": 43.1
+        },
+        "standard": {
+          "build_days": 5,
+          "usd": 23.11
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 20.76
+        }
+      },
+      "breakdown_usd": {
+        "material": 2.88,
+        "engineering_fee": 4.53,
+        "fixturing": 0.0,
+        "machining": 15.7,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.16,
+      "screenshots": [
+        "MK-02i_settings.png",
+        "MK-02i_tiers.png",
+        "MK-02i_breakdown.png"
+      ],
+      "files": {
+        "step": "desktop-lpbf/fast-track/fab/out/xometry/step/MK-02i.step",
+        "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-02i.pdf"
+      },
+      "read_utc": "2026-12-12T10:23:48Z",
+      "defaults_before_settings_usd": {
+        "standard": 20.16,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      }
+    },
+    "MK-02j": {
+      "base": "MK-02j",
+      "bbox_mm": "70 x 70 x 26.72",
+      "volume_mm3": 60927.14,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.05mm",
+        "drawing": "MK-02j.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "No",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Flange - HS Code 760900"
+      },
+      "drawing_tightest": "general tolerance only (±.005 in. at Xometry); ±0.05mm picked because only ±0.05 and ±0.02 take a drawing",
+      "tiers": {
+        "expedited": {
+          "build_days": 3,
+          "usd": 65.32
+        },
+        "standard": {
+          "build_days": 5,
+          "usd": 42.66
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 38.12
+        }
+      },
+      "breakdown_usd": {
+        "material": 6.78,
+        "engineering_fee": 5.66,
+        "fixturing": 0.0,
+        "machining": 30.22,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.34,
+      "screenshots": [
+        "MK-02j_settings.png",
+        "MK-02j_tiers.png",
+        "MK-02j_breakdown.png"
+      ],
+      "files": {
+        "step": "desktop-lpbf/fast-track/fab/out/xometry/step/current/MK-02j.step",
+        "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-02j.pdf"
+      },
+      "read_utc": "2026-12-12T10:23:57Z",
+      "defaults_before_settings_usd": {
+        "standard": 36.49,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      },
+      "note": "its height is still open in fab (issue 363)"
+    },
+    "MK-27a": {
+      "base": "MK-27a",
+      "bbox_mm": "135 x 36 x 12",
+      "volume_mm3": 27222.17,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.02mm",
+        "drawing": "MK-27a.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "Yes (2 x M2 x 4 deep)",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Non-Tube Fitting - HS Code 761699"
+      },
+      "drawing_tightest": "slot channel height 4.00 ±0.05 with the base plate on, straight along x within 0.05; underside flatness 0.03",
+      "tiers": {
+        "standard": {
+          "build_days": 5,
+          "usd": 83.71
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 73.02
+        }
+      },
+      "breakdown_usd": {
+        "material": 3.42,
+        "engineering_fee": 9.07,
+        "fixturing": 0.0,
+        "machining": 71.22,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.22,
+      "screenshots": [
+        "MK-27a_settings.png",
+        "MK-27a_tiers.png",
+        "MK-27a_breakdown.png"
+      ],
+      "files": {
+        "step": "desktop-lpbf/fast-track/flat/out/step-machined/MK-27a.step",
+        "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-27a.pdf"
+      },
+      "read_utc": "2026-12-12T10:29:47Z",
+      "defaults_before_settings_usd": {
+        "standard": 41.83,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      },
+      "tiers_note": "no Expedited build is offered at ±0.02mm"
+    },
+    "MK-27c": {
+      "base": "MK-27c",
+      "bbox_mm": "147 x 20 x 13",
+      "volume_mm3": 16316.2,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.02mm",
+        "drawing": "MK-27c.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "No",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Non-Tube Fitting - HS Code 761699"
+      },
+      "drawing_tightest": "opening height 6.00 ±0.05 with the base plate on; underside flatness 0.03",
+      "tiers": {
+        "standard": {
+          "build_days": 5,
+          "usd": 89.7
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 77.99
+        }
+      },
+      "breakdown_usd": {
+        "material": 2.58,
+        "engineering_fee": 9.07,
+        "fixturing": 0.0,
+        "machining": 78.05,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.18,
+      "screenshots": [
+        "MK-27c_settings.png",
+        "MK-27c_tiers.png",
+        "MK-27c_breakdown.png"
+      ],
+      "files": {
+        "step": "desktop-lpbf/fast-track/flat/out/step-machined/MK-27c.step",
+        "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-27c.pdf"
+      },
+      "read_utc": "2026-12-12T10:29:57Z",
+      "defaults_before_settings_usd": {
+        "standard": 43.61,
+        "note": "bead blast + natural anodize, ISO 2768-m, no drawing"
+      },
+      "tiers_note": "no Expedited build is offered at ±0.02mm"
+    },
+    "MK-07": {
+      "base": "MK-07",
+      "bbox_mm": "60 x 60 x 12",
+      "volume_mm3": 38140.77,
+      "settings": {
+        "material": "Aluminum 6061",
+        "surface_finish": "No (as machined)",
+        "tightest_tolerance": "±0.02mm",
+        "drawing": "MK-07.pdf (attached at the tolerance)",
+        "appearance": "Standard",
+        "threads": "Yes (2 x M3 x 5 deep)",
+        "sub_assembly": "No",
+        "qty": 1,
+        "product_desc": "Aluminum Alloy Flange - HS Code 760900"
+      },
+      "drawing_tightest": "throat 12.95 +0.05/0; rod grooves Ø17.17 +0.05/0 x 3.62 +0.13/0, concentric with the throat within 0.03; top face flatness 0.02",
+      "tiers": {
+        "standard": {
+          "build_days": 5,
+          "usd": 32.47
+        },
+        "economic": {
+          "build_days": 10,
+          "usd": 28.44
+        }
+      },
+      "breakdown_usd": {
+        "material": 2.53,
+        "engineering_fee": 3.03,
+        "fixturing": 0.0,
+        "machining": 26.91,
+        "surface_finish": 0.0
+      },
+      "ups_alone_usd": 24.82,
+      "weight_kg": 0.26,
+      "screenshots": [
+        "MK-07_settings.png",
+        "MK-07_tiers.png",
+        "MK-07_breakdown.png"
+      ],
+      "files": {
+        "step": "desktop-lpbf/fast-track/flat/out/step-machined/MK-07.step",
+        "drawing": "desktop-lpbf/fast-track/fab/drawings/MK-07.pdf"
+      },
+      "read_utc": "2026-12-12T10:40:08Z",
+      "tiers_note": "no Expedited build is offered at ±0.02mm",
+      "drawing_only": "roughness: Ra 0.4 um (16 RMS) on the top face (face seal) and Ra 0.8 in the rod grooves; JLCCNC takes roughness from the drawing, and an auto-quote this low most likely leaves the seal finish out",
+      "review_factor": 1.5
+    }
+  },
+  "orders": {
+    "S1_S2_three": {
+      "parts": [
+        "MK-22b-S",
+        "MK-10c-S",
+        "MK-10a-S"
+      ],
+      "expedited_usd": 334.3,
+      "standard_usd": 253.41,
+      "economic_usd": 229.15,
+      "ups_ddp_usd": 35.82,
+      "weight_kg": 1.38,
+      "screenshot": "order_S1_S2_three.png",
+      "read_utc": "2026-12-12T10:03:31Z"
+    },
+    "all_four": {
+      "parts": [
+        "MK-22b-S",
+        "MK-10c-S",
+        "MK-10a-S",
+        "MK-15c-S"
+      ],
+      "standard_usd": 328.32,
+      "economic_usd": 294.57,
+      "expedited": "not offered (MK-15c-S at ±0.02mm)",
+      "ups_ddp_usd": 40.29,
+      "weight_kg": 1.7,
+      "screenshot": "order_all_four.png",
+      "read_utc": "2026-12-12T10:07:21Z"
+    },
+    "through_FT1_five": {
+      "parts": [
+        "MK-22b-S",
+        "MK-10c-S",
+        "MK-10a-S",
+        "MK-15c-S",
+        "MK-07"
+      ],
+      "standard_usd": 360.79,
+      "economic_usd": 323.01,
+      "ups_ddp_usd": 40.29,
+      "weight_kg": 1.85,
+      "screenshot": "order_through_FT-1_five.png",
+      "read_utc": "2026-12-12T10:41:20Z"
+    },
+    "FT1V_six": {
+      "parts": [
+        "MK-10d",
+        "MK-10b",
+        "MK-02f",
+        "MK-02h",
+        "MK-02i",
+        "MK-02j"
+      ],
+      "standard_usd": 337.26,
+      "economic_usd": 302.56,
+      "ups_ddp_usd": 40.29,
+      "weight_kg": 1.63,
+      "screenshot": "order_FT-1V_six.png",
+      "read_utc": "2026-12-12T10:24:14Z"
+    },
+    "T3_pair": {
+      "parts": [
+        "MK-27a",
+        "MK-27c"
+      ],
+      "standard_usd": 173.41,
+      "economic_usd": 151.01,
+      "ups_ddp_usd": 24.82,
+      "weight_kg": 0.28,
+      "read_utc": "2026-12-12T10:30:03Z"
+    },
+    "all_thirteen": {
+      "parts": [
+        "MK-22b-S",
+        "MK-10c-S",
+        "MK-10a-S",
+        "MK-15c-S",
+        "MK-10d",
+        "MK-10b",
+        "MK-02f",
+        "MK-02h",
+        "MK-02i",
+        "MK-02j",
+        "MK-27a",
+        "MK-27c",
+        "MK-07"
+      ],
+      "standard_usd": 871.46,
+      "economic_usd": 776.58,
+      "ups_ddp_usd": 52.87,
+      "weight_kg": 3.52,
+      "screenshot": "order_all_thirteen.png",
+      "read_utc": "2026-12-12T10:40:55Z"
+    },
+    "ups_steps_seen": "UPS DDP by order weight, Dec 12: $24.82 up to 0.49 kg, $29.57 at 0.72-0.78 kg, $35.82 at 1.38 kg, $40.29 at 1.63-1.85 kg, $47.83 at 3.38 kg, $52.87 at 3.52 kg"
+  },
+  "not_quoted": {
+    "MK-19b-S, MK-21a-S": "an SM1 (1.035-40) thread single-pointed inside, and Ra 0.4 um in the O-ring groove; JLCCNC asks for a note or a word with its support for special threads, which this run doesn't do",
+    "MK-20c-S": "C-mount 1-32 UN threads, inside and out; the same",
+    "MK-03-S, MK-04-S, MK-24-S, MK-25-S, MK-29c-S": "H7 and 0/-0.021 to 0/-0.03 fits, tighter than JLCCNC's tightest selectable ±0.02mm",
+    "MK-06a-S2": "a bought seamless 304 tube polished to 16 RMS: not a CNC quote",
+    "MK-27b, MK-27d": "2.0 mm PEEK plates: JLCCNC's plastics are ABS, POM, Bakelite, PMMA, FR4, nylon 6 and polycarbonate, no PEEK",
+    "MK-02g, MK-13, MK-14": "vacuum O-ring faces flat to 0.01-0.02 at Ra 0.4 um, tighter than any selectable tolerance; MK-13 and MK-14 are also bores in Ideal Vacuum's bought plates",
+    "MK-21c": "bores in two of Ideal Vacuum's bought plates (the cube's left plate and door)",
+    "MK-06b, MK-06c, MK-06d": "bought seamless 304 tube polished to 16 RMS: not a CNC quote",
+    "MK-24, MK-25, MK-29a, MK-29c": "H7 and 0/-0.021 to 0/-0.03 fits (MK-24's bore also wire EDM)"
+  }
+}

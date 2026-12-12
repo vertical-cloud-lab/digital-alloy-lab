@@ -677,99 +677,99 @@
     "door bore (\u00d894)": {
      "height_above_bed_mm": 163.8,
      "opening_r_mm": 47.0,
-     "need_r_mm": 20.99,
-     "margin_mm": 26.01,
+     "need_r_mm": 20.97,
+     "margin_mm": 26.03,
      "margin_over_pivot_range_mm": 24.65
     },
     "inner clamp ring (\u00d890)": {
      "height_above_bed_mm": 157.8,
      "opening_r_mm": 45.0,
-     "need_r_mm": 20.72,
-     "margin_mm": 24.28,
+     "need_r_mm": 20.7,
+     "margin_mm": 24.3,
      "margin_over_pivot_range_mm": 22.97
     },
     "window ring ledge (\u00d890)": {
      "height_above_bed_mm": 167.7,
      "opening_r_mm": 45.0,
-     "need_r_mm": 21.17,
-     "margin_mm": 23.83,
+     "need_r_mm": 21.15,
+     "margin_mm": 23.85,
      "margin_over_pivot_range_mm": 22.44
     },
     "window clear aperture (\u00d890)": {
      "height_above_bed_mm": 172.7,
      "opening_r_mm": 45.0,
-     "need_r_mm": 21.39,
-     "margin_mm": 23.61,
+     "need_r_mm": 21.38,
+     "margin_mm": 23.62,
      "margin_over_pivot_range_mm": 22.17
     },
     "window flange, lower face (\u00d888 about the tube)": {
      "height_above_bed_mm": 173.2,
      "opening_r_mm": 44.0,
-     "need_r_mm": 17.91,
-     "margin_mm": 26.09,
+     "need_r_mm": 17.9,
+     "margin_mm": 26.1,
      "margin_over_pivot_range_mm": 24.64
     },
     "window flange, upper face (\u00d888 about the tube)": {
      "height_above_bed_mm": 179.2,
      "opening_r_mm": 44.0,
-     "need_r_mm": 18.18,
-     "margin_mm": 25.82,
+     "need_r_mm": 18.17,
+     "margin_mm": 25.83,
      "margin_over_pivot_range_mm": 24.32
     },
     "cover slide holder (\u00d892)": {
      "height_above_bed_mm": 125.5,
      "opening_r_mm": 46.0,
-     "need_r_mm": 22.76,
-     "margin_mm": 23.24,
+     "need_r_mm": 22.75,
+     "margin_mm": 23.25,
      "margin_over_pivot_range_mm": 22.19
     },
     "cover slide holder top (\u00d892)": {
      "height_above_bed_mm": 157.8,
      "opening_r_mm": 46.0,
-     "need_r_mm": 24.22,
-     "margin_mm": 21.78,
+     "need_r_mm": 24.2,
+     "margin_mm": 21.8,
      "margin_over_pivot_range_mm": 20.47
     },
     "beam tube lower spigot (\u00d888)": {
      "height_above_bed_mm": 182.2,
      "opening_r_mm": 44.0,
-     "need_r_mm": 18.32,
-     "margin_mm": 25.68,
+     "need_r_mm": 18.3,
+     "margin_mm": 25.7,
      "margin_over_pivot_range_mm": 24.16
     },
     "beam tube upper spigot (\u00d880)": {
      "height_above_bed_mm": 285.1,
      "opening_r_mm": 40.0,
-     "need_r_mm": 22.96,
-     "margin_mm": 17.04,
+     "need_r_mm": 22.93,
+     "margin_mm": 17.07,
      "margin_over_pivot_range_mm": 14.67
     },
     "lens collar floor ring (\u00d880)": {
      "height_above_bed_mm": 288.1,
      "opening_r_mm": 40.0,
-     "need_r_mm": 23.09,
-     "margin_mm": 16.91,
+     "need_r_mm": 23.07,
+     "margin_mm": 16.93,
      "margin_over_pivot_range_mm": 14.5
     },
     "dump aperture (\u00d866.3, EKSMA 990-0820)": {
      "height_above_bed_mm": 115.3,
      "opening_r_mm": 33.15,
-     "need_r_mm": 25.3,
-     "margin_mm": 7.85,
+     "need_r_mm": 25.29,
+     "margin_mm": 7.86,
      "margin_over_pivot_range_mm": 6.89
     },
     "LINOS exit: ring round the protective glass (\u00d8104)": {
      "height_above_bed_mm": 298.1,
      "opening_r_mm": 52.0,
-     "need_r_mm": 18.02,
-     "margin_mm": 33.98,
+     "need_r_mm": 18.16,
+     "margin_mm": 33.84,
      "margin_over_pivot_range_mm": 29.99
     },
     "LINOS entrance: clear aperture (\u00d870, datasheet)": {
      "height_above_bed_mm": 367.2,
      "opening_r_mm": 35.0,
-     "need_r_mm": 10.59,
-     "margin_mm": 24.41,
+     "need_r_mm": 10.75,
+     "margin_mm": 24.25,
      "margin_over_pivot_range_mm": 19.5
     }
    },
@@ -777,77 +777,77 @@
     "door bore (\u00d894)": {
      "height_above_bed_mm": 163.8,
      "opening_d_mm": 94.0,
-     "field_d_max_mm": 129.2,
+     "field_d_max_mm": 129.0,
      "field_d_max_over_pivot_range_mm": 124.3,
      "bed_field_d_mm": 40.0
     },
     "inner clamp ring (\u00d890)": {
      "height_above_bed_mm": 157.8,
      "opening_d_mm": 90.0,
-     "field_d_max_mm": 121.1,
+     "field_d_max_mm": 121.0,
      "field_d_max_over_pivot_range_mm": 117.1,
      "bed_field_d_mm": 40.0
     },
     "window ring ledge (\u00d890)": {
      "height_above_bed_mm": 167.7,
      "opening_d_mm": 90.0,
-     "field_d_max_mm": 123.1,
+     "field_d_max_mm": 122.9,
      "field_d_max_over_pivot_range_mm": 118.5,
      "bed_field_d_mm": 40.0
     },
     "window clear aperture (\u00d890)": {
      "height_above_bed_mm": 172.7,
      "opening_d_mm": 90.0,
-     "field_d_max_mm": 123.9,
+     "field_d_max_mm": 123.7,
      "field_d_max_over_pivot_range_mm": 119.1,
      "bed_field_d_mm": 40.0
     },
     "window flange, lower face (\u00d888 about the tube)": {
      "height_above_bed_mm": 173.2,
      "opening_d_mm": 88.0,
-     "field_d_max_mm": 132.8,
+     "field_d_max_mm": 132.6,
      "field_d_max_over_pivot_range_mm": 127.4,
      "bed_field_d_mm": 40.0
     },
     "window flange, upper face (\u00d888 about the tube)": {
      "height_above_bed_mm": 179.2,
      "opening_d_mm": 88.0,
-     "field_d_max_mm": 134.4,
+     "field_d_max_mm": 134.2,
      "field_d_max_over_pivot_range_mm": 128.5,
      "bed_field_d_mm": 40.0
     },
     "cover slide holder (\u00d892)": {
      "height_above_bed_mm": 125.5,
      "opening_d_mm": 92.0,
-     "field_d_max_mm": 108.3,
+     "field_d_max_mm": 108.2,
      "field_d_max_over_pivot_range_mm": 106.0,
      "bed_field_d_mm": 40.0
     },
     "cover slide holder top (\u00d892)": {
      "height_above_bed_mm": 157.8,
      "opening_d_mm": 92.0,
-     "field_d_max_mm": 112.8,
+     "field_d_max_mm": 112.6,
      "field_d_max_over_pivot_range_mm": 109.3,
      "bed_field_d_mm": 40.0
     },
     "beam tube lower spigot (\u00d888)": {
      "height_above_bed_mm": 182.2,
      "opening_d_mm": 88.0,
-     "field_d_max_mm": 135.3,
+     "field_d_max_mm": 135.0,
      "field_d_max_over_pivot_range_mm": 129.1,
      "bed_field_d_mm": 40.0
     },
     "beam tube upper spigot (\u00d880)": {
      "height_above_bed_mm": 285.1,
      "opening_d_mm": 80.0,
-     "field_d_max_mm": 162.7,
+     "field_d_max_mm": 161.8,
      "field_d_max_over_pivot_range_mm": 140.8,
      "bed_field_d_mm": 40.0
     },
     "lens collar floor ring (\u00d880)": {
      "height_above_bed_mm": 288.1,
      "opening_d_mm": 80.0,
-     "field_d_max_mm": 165.2,
+     "field_d_max_mm": 164.2,
      "field_d_max_over_pivot_range_mm": 142.0,
      "bed_field_d_mm": 40.0
     },
@@ -861,14 +861,14 @@
     "LINOS exit: ring round the protective glass (\u00d8104)": {
      "height_above_bed_mm": 298.1,
      "opening_d_mm": 104.0,
-     "field_d_max_mm": 314.6,
+     "field_d_max_mm": 310.5,
      "field_d_max_over_pivot_range_mm": 223.4,
      "bed_field_d_mm": 40.0
     },
     "LINOS entrance: clear aperture (\u00d870, datasheet)": {
      "height_above_bed_mm": 367.2,
      "opening_d_mm": 70.0,
-     "field_d_max_mm": 730.1,
+     "field_d_max_mm": 694.6,
      "field_d_max_over_pivot_range_mm": 270.4,
      "bed_field_d_mm": 40.0
     }
@@ -2585,92 +2585,92 @@
     "door bore (\u00d894)": {
      "height_above_bed_mm": 163.8,
      "opening_r_mm": 47.0,
-     "need_r_mm": 36.81,
-     "margin_mm": 10.19,
+     "need_r_mm": 36.87,
+     "margin_mm": 10.13,
      "margin_over_pivot_range_mm": 7.86
     },
     "inner clamp ring (\u00d890)": {
      "height_above_bed_mm": 157.8,
      "opening_r_mm": 45.0,
-     "need_r_mm": 37.32,
-     "margin_mm": 7.68,
+     "need_r_mm": 37.37,
+     "margin_mm": 7.63,
      "margin_over_pivot_range_mm": 4.99
     },
     "window ring ledge (\u00d890)": {
      "height_above_bed_mm": 167.7,
      "opening_r_mm": 45.0,
-     "need_r_mm": 36.49,
-     "margin_mm": 8.51,
+     "need_r_mm": 36.55,
+     "margin_mm": 8.45,
      "margin_over_pivot_range_mm": 6.43
     },
     "window clear aperture (\u00d890)": {
      "height_above_bed_mm": 172.7,
      "opening_r_mm": 45.0,
-     "need_r_mm": 36.21,
-     "margin_mm": 8.79,
+     "need_r_mm": 36.27,
+     "margin_mm": 8.73,
      "margin_over_pivot_range_mm": 6.93
     },
     "window flange, lower face (\u00d888 about the tube)": {
      "height_above_bed_mm": 173.2,
      "opening_r_mm": 44.0,
-     "need_r_mm": 36.13,
-     "margin_mm": 7.87,
+     "need_r_mm": 36.25,
+     "margin_mm": 7.75,
      "margin_over_pivot_range_mm": 4.47
     },
     "window flange, upper face (\u00d888 about the tube)": {
      "height_above_bed_mm": 179.2,
      "opening_r_mm": 44.0,
-     "need_r_mm": 35.13,
-     "margin_mm": 8.87,
+     "need_r_mm": 35.25,
+     "margin_mm": 8.75,
      "margin_over_pivot_range_mm": 5.37
     },
     "cover slide holder (\u00d892)": {
      "height_above_bed_mm": 125.5,
      "opening_r_mm": 46.0,
-     "need_r_mm": 41.45,
-     "margin_mm": 4.55,
+     "need_r_mm": 41.5,
+     "margin_mm": 4.5,
      "margin_over_pivot_range_mm": 2.77
     },
     "cover slide holder top (\u00d892)": {
      "height_above_bed_mm": 157.8,
      "opening_r_mm": 46.0,
-     "need_r_mm": 38.89,
-     "margin_mm": 7.11,
+     "need_r_mm": 38.94,
+     "margin_mm": 7.06,
      "margin_over_pivot_range_mm": 5.49
     },
     "beam tube lower spigot (\u00d888)": {
      "height_above_bed_mm": 182.2,
      "opening_r_mm": 44.0,
-     "need_r_mm": 34.63,
-     "margin_mm": 9.37,
+     "need_r_mm": 34.75,
+     "margin_mm": 9.25,
      "margin_over_pivot_range_mm": 5.82
     },
     "beam tube upper spigot (\u00d880)": {
      "height_above_bed_mm": 285.1,
      "opening_r_mm": 40.0,
-     "need_r_mm": 26.93,
-     "margin_mm": 13.07,
+     "need_r_mm": 26.99,
+     "margin_mm": 13.01,
      "margin_over_pivot_range_mm": 10.98
     },
     "lens collar floor ring (\u00d880)": {
      "height_above_bed_mm": 288.1,
      "opening_r_mm": 40.0,
-     "need_r_mm": 26.81,
-     "margin_mm": 13.19,
+     "need_r_mm": 26.87,
+     "margin_mm": 13.13,
      "margin_over_pivot_range_mm": 11.13
     },
     "LINOS exit: ring round the protective glass (\u00d8104)": {
      "height_above_bed_mm": 298.1,
      "opening_r_mm": 52.0,
-     "need_r_mm": 25.64,
-     "margin_mm": 26.36,
+     "need_r_mm": 25.86,
+     "margin_mm": 26.14,
      "margin_over_pivot_range_mm": 20.01
     },
     "LINOS entrance: clear aperture (\u00d870, datasheet)": {
      "height_above_bed_mm": 367.2,
      "opening_r_mm": 35.0,
-     "need_r_mm": 12.9,
-     "margin_mm": 22.1,
+     "need_r_mm": 13.17,
+     "margin_mm": 21.83,
      "margin_over_pivot_range_mm": 14.27
     }
    },
@@ -2678,91 +2678,91 @@
     "door bore (\u00d894)": {
      "height_above_bed_mm": 163.8,
      "opening_d_mm": 94.0,
-     "field_d_max_mm": 146.2,
+     "field_d_max_mm": 146.0,
      "field_d_max_over_pivot_range_mm": 137.1,
      "bed_field_d_mm": 113.3
     },
     "inner clamp ring (\u00d890)": {
      "height_above_bed_mm": 157.8,
      "opening_d_mm": 90.0,
-     "field_d_max_mm": 138.1,
+     "field_d_max_mm": 138.0,
      "field_d_max_over_pivot_range_mm": 126.7,
      "bed_field_d_mm": 113.3
     },
     "window ring ledge (\u00d890)": {
      "height_above_bed_mm": 167.7,
      "opening_d_mm": 90.0,
-     "field_d_max_mm": 140.1,
+     "field_d_max_mm": 139.9,
      "field_d_max_over_pivot_range_mm": 133.5,
      "bed_field_d_mm": 113.3
     },
     "window clear aperture (\u00d890)": {
      "height_above_bed_mm": 172.7,
      "opening_d_mm": 90.0,
-     "field_d_max_mm": 140.9,
+     "field_d_max_mm": 140.7,
      "field_d_max_over_pivot_range_mm": 136.0,
      "bed_field_d_mm": 113.3
     },
     "window flange, lower face (\u00d888 about the tube)": {
      "height_above_bed_mm": 173.2,
      "opening_d_mm": 88.0,
-     "field_d_max_mm": 137.7,
+     "field_d_max_mm": 137.1,
      "field_d_max_over_pivot_range_mm": 121.6,
      "bed_field_d_mm": 113.3
     },
     "window flange, upper face (\u00d888 about the tube)": {
      "height_above_bed_mm": 179.2,
      "opening_d_mm": 88.0,
-     "field_d_max_mm": 143.3,
+     "field_d_max_mm": 142.6,
      "field_d_max_over_pivot_range_mm": 125.7,
      "bed_field_d_mm": 113.3
     },
     "cover slide holder (\u00d892)": {
      "height_above_bed_mm": 125.5,
      "opening_d_mm": 92.0,
-     "field_d_max_mm": 125.3,
+     "field_d_max_mm": 125.2,
      "field_d_max_over_pivot_range_mm": 120.3,
      "bed_field_d_mm": 113.3
     },
     "cover slide holder top (\u00d892)": {
      "height_above_bed_mm": 157.8,
      "opening_d_mm": 92.0,
-     "field_d_max_mm": 129.8,
+     "field_d_max_mm": 129.6,
      "field_d_max_over_pivot_range_mm": 126.3,
      "bed_field_d_mm": 113.3
     },
     "beam tube lower spigot (\u00d888)": {
      "height_above_bed_mm": 182.2,
      "opening_d_mm": 88.0,
-     "field_d_max_mm": 146.1,
+     "field_d_max_mm": 145.5,
      "field_d_max_over_pivot_range_mm": 127.9,
      "bed_field_d_mm": 113.3
     },
     "beam tube upper spigot (\u00d880)": {
      "height_above_bed_mm": 285.1,
      "opening_d_mm": 80.0,
-     "field_d_max_mm": 179.7,
+     "field_d_max_mm": 178.8,
      "field_d_max_over_pivot_range_mm": 157.8,
      "bed_field_d_mm": 113.3
     },
     "lens collar floor ring (\u00d880)": {
      "height_above_bed_mm": 288.1,
      "opening_d_mm": 80.0,
-     "field_d_max_mm": 182.2,
+     "field_d_max_mm": 181.2,
      "field_d_max_over_pivot_range_mm": 159.0,
      "bed_field_d_mm": 113.3
     },
     "LINOS exit: ring round the protective glass (\u00d8104)": {
      "height_above_bed_mm": 298.1,
      "opening_d_mm": 104.0,
-     "field_d_max_mm": 297.6,
+     "field_d_max_mm": 293.5,
      "field_d_max_over_pivot_range_mm": 206.4,
      "bed_field_d_mm": 113.3
     },
     "LINOS entrance: clear aperture (\u00d870, datasheet)": {
      "height_above_bed_mm": 367.2,
      "opening_d_mm": 70.0,
-     "field_d_max_mm": 713.1,
+     "field_d_max_mm": 677.6,
      "field_d_max_over_pivot_range_mm": 253.4,
      "bed_field_d_mm": 113.3
     }
@@ -4112,50 +4112,50 @@
     "window ring ledge / flange (\u00d844)": {
      "height_above_bed_mm": 244.1,
      "opening_r_mm": 22.0,
-     "need_r_mm": 14.83,
-     "margin_mm": 7.17,
+     "need_r_mm": 14.94,
+     "margin_mm": 7.06,
      "margin_over_pivot_range_mm": 3.9
     },
     "window top": {
      "height_above_bed_mm": 253.6,
      "opening_r_mm": 22.0,
-     "need_r_mm": 13.81,
-     "margin_mm": 8.19,
+     "need_r_mm": 13.92,
+     "margin_mm": 8.08,
      "margin_over_pivot_range_mm": 4.8
     },
     "cover slide holder (\u00d844)": {
      "height_above_bed_mm": 130.0,
      "opening_r_mm": 22.0,
-     "need_r_mm": 17.11,
-     "margin_mm": 4.89,
+     "need_r_mm": 17.17,
+     "margin_mm": 4.83,
      "margin_over_pivot_range_mm": 3.15
     },
     "beam tube lower spigot (\u00d850)": {
      "height_above_bed_mm": 258.1,
      "opening_r_mm": 25.0,
-     "need_r_mm": 16.33,
-     "margin_mm": 8.67,
+     "need_r_mm": 16.44,
+     "margin_mm": 8.56,
      "margin_over_pivot_range_mm": 5.22
     },
     "beam tube upper spigot (\u00d850)": {
      "height_above_bed_mm": 286.5,
      "opening_r_mm": 25.0,
-     "need_r_mm": 13.27,
-     "margin_mm": 11.73,
+     "need_r_mm": 13.4,
+     "margin_mm": 11.6,
      "margin_over_pivot_range_mm": 7.9
     },
     "LINOS exit: ring round the protective glass (\u00d8104)": {
      "height_above_bed_mm": 299.5,
      "opening_r_mm": 52.0,
-     "need_r_mm": 17.87,
-     "margin_mm": 34.13,
+     "need_r_mm": 18.01,
+     "margin_mm": 33.99,
      "margin_over_pivot_range_mm": 30.13
     },
     "LINOS entrance: clear aperture (\u00d870, datasheet)": {
      "height_above_bed_mm": 368.6,
      "opening_r_mm": 35.0,
-     "need_r_mm": 10.44,
-     "margin_mm": 24.56,
+     "need_r_mm": 10.6,
+     "margin_mm": 24.4,
      "margin_over_pivot_range_mm": 19.64
     }
    },
@@ -4163,49 +4163,49 @@
     "window ring ledge / flange (\u00d844)": {
      "height_above_bed_mm": 244.1,
      "opening_d_mm": 44.0,
-     "field_d_max_mm": 77.6,
+     "field_d_max_mm": 76.8,
      "field_d_max_over_pivot_range_mm": 57.4,
      "bed_field_d_mm": 40.0
     },
     "window top": {
      "height_above_bed_mm": 253.6,
      "opening_d_mm": 44.0,
-     "field_d_max_mm": 83.2,
+     "field_d_max_mm": 82.3,
      "field_d_max_over_pivot_range_mm": 60.9,
      "bed_field_d_mm": 40.0
     },
     "cover slide holder (\u00d844)": {
      "height_above_bed_mm": 130.0,
      "opening_d_mm": 44.0,
-     "field_d_max_mm": 54.6,
+     "field_d_max_mm": 54.4,
      "field_d_max_over_pivot_range_mm": 49.0,
      "bed_field_d_mm": 40.0
     },
     "beam tube lower spigot (\u00d850)": {
      "height_above_bed_mm": 258.1,
      "opening_d_mm": 50.0,
-     "field_d_max_mm": 87.4,
+     "field_d_max_mm": 86.4,
      "field_d_max_over_pivot_range_mm": 63.4,
      "bed_field_d_mm": 40.0
     },
     "beam tube upper spigot (\u00d850)": {
      "height_above_bed_mm": 286.5,
      "opening_d_mm": 50.0,
-     "field_d_max_mm": 121.5,
+     "field_d_max_mm": 119.9,
      "field_d_max_over_pivot_range_mm": 82.8,
      "bed_field_d_mm": 40.0
     },
     "LINOS exit: ring round the protective glass (\u00d8104)": {
      "height_above_bed_mm": 299.5,
      "opening_d_mm": 104.0,
-     "field_d_max_mm": 314.6,
+     "field_d_max_mm": 310.5,
      "field_d_max_over_pivot_range_mm": 223.4,
      "bed_field_d_mm": 40.0
     },
     "LINOS entrance: clear aperture (\u00d870, datasheet)": {
      "height_above_bed_mm": 368.6,
      "opening_d_mm": 70.0,
-     "field_d_max_mm": 730.2,
+     "field_d_max_mm": 694.7,
      "field_d_max_over_pivot_range_mm": 270.4,
      "bed_field_d_mm": 40.0
     }
@@ -4214,8 +4214,20 @@
    "recoater_gaps": [
     {
      "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "FT-1V electrical feedthrough 1, 9-pin on KF25 (Accu-Glass 9C-K25): vacuum plug",
+     "min_gap_mm": 0.0,
+     "at_hx": -45.8
+    },
+    {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
      "part": "Stage shield (MK-12)",
      "min_gap_mm": 0.19,
+     "at_hx": -45.8
+    },
+    {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the cube's feedthrough 2",
+     "min_gap_mm": 1.2,
      "at_hx": -45.8
     },
     {
@@ -4250,26 +4262,14 @@
     },
     {
      "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
-     "part": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the cube's feedthrough",
-     "min_gap_mm": 2.52,
-     "at_hx": -45.8
-    },
-    {
-     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
      "part": "Cube right plate P108171 (argon in, exhaust, vent)",
      "min_gap_mm": 2.58,
      "at_hx": 55.8
     },
     {
-     "mover": "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
-     "part": "Exhaust collector (MK-11)",
-     "min_gap_mm": 2.89,
-     "at_hx": -28.9
-    },
-    {
      "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
      "part": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
-     "min_gap_mm": 2.96,
+     "min_gap_mm": 2.77,
      "at_hx": -45.8
     }
    ],
@@ -6309,92 +6309,92 @@
     "door bore (\u00d894)": {
      "height_above_bed_mm": 163.8,
      "opening_r_mm": 47.0,
-     "need_r_mm": 20.99,
-     "margin_mm": 26.01,
+     "need_r_mm": 20.97,
+     "margin_mm": 26.03,
      "margin_over_pivot_range_mm": 24.65
     },
     "inner clamp ring (\u00d890)": {
      "height_above_bed_mm": 157.8,
      "opening_r_mm": 45.0,
-     "need_r_mm": 20.72,
-     "margin_mm": 24.28,
+     "need_r_mm": 20.7,
+     "margin_mm": 24.3,
      "margin_over_pivot_range_mm": 22.97
     },
     "window ring ledge (\u00d890)": {
      "height_above_bed_mm": 167.7,
      "opening_r_mm": 45.0,
-     "need_r_mm": 21.17,
-     "margin_mm": 23.83,
+     "need_r_mm": 21.15,
+     "margin_mm": 23.85,
      "margin_over_pivot_range_mm": 22.44
     },
     "window clear aperture (\u00d890)": {
      "height_above_bed_mm": 172.7,
      "opening_r_mm": 45.0,
-     "need_r_mm": 21.39,
-     "margin_mm": 23.61,
+     "need_r_mm": 21.38,
+     "margin_mm": 23.62,
      "margin_over_pivot_range_mm": 22.17
     },
     "window flange, lower face (\u00d888 about the tube)": {
      "height_above_bed_mm": 173.2,
      "opening_r_mm": 44.0,
-     "need_r_mm": 17.91,
-     "margin_mm": 26.09,
+     "need_r_mm": 17.9,
+     "margin_mm": 26.1,
      "margin_over_pivot_range_mm": 24.64
     },
     "window flange, upper face (\u00d888 about the tube)": {
      "height_above_bed_mm": 179.2,
      "opening_r_mm": 44.0,
-     "need_r_mm": 18.18,
-     "margin_mm": 25.82,
+     "need_r_mm": 18.17,
+     "margin_mm": 25.83,
      "margin_over_pivot_range_mm": 24.32
     },
     "cover slide holder (\u00d892)": {
      "height_above_bed_mm": 125.5,
      "opening_r_mm": 46.0,
-     "need_r_mm": 22.76,
-     "margin_mm": 23.24,
+     "need_r_mm": 22.75,
+     "margin_mm": 23.25,
      "margin_over_pivot_range_mm": 22.19
     },
     "cover slide holder top (\u00d892)": {
      "height_above_bed_mm": 157.8,
      "opening_r_mm": 46.0,
-     "need_r_mm": 24.22,
-     "margin_mm": 21.78,
+     "need_r_mm": 24.2,
+     "margin_mm": 21.8,
      "margin_over_pivot_range_mm": 20.47
     },
     "beam tube lower spigot (\u00d888)": {
      "height_above_bed_mm": 182.2,
      "opening_r_mm": 44.0,
-     "need_r_mm": 18.32,
-     "margin_mm": 25.68,
+     "need_r_mm": 18.3,
+     "margin_mm": 25.7,
      "margin_over_pivot_range_mm": 24.16
     },
     "beam tube upper spigot (\u00d880)": {
      "height_above_bed_mm": 285.1,
      "opening_r_mm": 40.0,
-     "need_r_mm": 22.96,
-     "margin_mm": 17.04,
+     "need_r_mm": 22.93,
+     "margin_mm": 17.07,
      "margin_over_pivot_range_mm": 14.67
     },
     "lens collar floor ring (\u00d880)": {
      "height_above_bed_mm": 288.1,
      "opening_r_mm": 40.0,
-     "need_r_mm": 23.09,
-     "margin_mm": 16.91,
+     "need_r_mm": 23.07,
+     "margin_mm": 16.93,
      "margin_over_pivot_range_mm": 14.5
     },
     "LINOS exit: ring round the protective glass (\u00d8104)": {
      "height_above_bed_mm": 298.1,
      "opening_r_mm": 52.0,
-     "need_r_mm": 18.02,
-     "margin_mm": 33.98,
+     "need_r_mm": 18.16,
+     "margin_mm": 33.84,
      "margin_over_pivot_range_mm": 29.99
     },
     "LINOS entrance: clear aperture (\u00d870, datasheet)": {
      "height_above_bed_mm": 367.2,
      "opening_r_mm": 35.0,
-     "need_r_mm": 10.59,
-     "margin_mm": 24.41,
+     "need_r_mm": 10.75,
+     "margin_mm": 24.25,
      "margin_over_pivot_range_mm": 19.5
     }
    },
@@ -6402,91 +6402,91 @@
     "door bore (\u00d894)": {
      "height_above_bed_mm": 163.8,
      "opening_d_mm": 94.0,
-     "field_d_max_mm": 129.2,
+     "field_d_max_mm": 129.0,
      "field_d_max_over_pivot_range_mm": 124.3,
      "bed_field_d_mm": 40.0
     },
     "inner clamp ring (\u00d890)": {
      "height_above_bed_mm": 157.8,
      "opening_d_mm": 90.0,
-     "field_d_max_mm": 121.1,
+     "field_d_max_mm": 121.0,
      "field_d_max_over_pivot_range_mm": 117.1,
      "bed_field_d_mm": 40.0
     },
     "window ring ledge (\u00d890)": {
      "height_above_bed_mm": 167.7,
      "opening_d_mm": 90.0,
-     "field_d_max_mm": 123.1,
+     "field_d_max_mm": 122.9,
      "field_d_max_over_pivot_range_mm": 118.5,
      "bed_field_d_mm": 40.0
     },
     "window clear aperture (\u00d890)": {
      "height_above_bed_mm": 172.7,
      "opening_d_mm": 90.0,
-     "field_d_max_mm": 123.9,
+     "field_d_max_mm": 123.7,
      "field_d_max_over_pivot_range_mm": 119.1,
      "bed_field_d_mm": 40.0
     },
     "window flange, lower face (\u00d888 about the tube)": {
      "height_above_bed_mm": 173.2,
      "opening_d_mm": 88.0,
-     "field_d_max_mm": 132.8,
+     "field_d_max_mm": 132.6,
      "field_d_max_over_pivot_range_mm": 127.4,
      "bed_field_d_mm": 40.0
     },
     "window flange, upper face (\u00d888 about the tube)": {
      "height_above_bed_mm": 179.2,
      "opening_d_mm": 88.0,
-     "field_d_max_mm": 134.4,
+     "field_d_max_mm": 134.2,
      "field_d_max_over_pivot_range_mm": 128.5,
      "bed_field_d_mm": 40.0
     },
     "cover slide holder (\u00d892)": {
      "height_above_bed_mm": 125.5,
      "opening_d_mm": 92.0,
-     "field_d_max_mm": 108.3,
+     "field_d_max_mm": 108.2,
      "field_d_max_over_pivot_range_mm": 106.0,
      "bed_field_d_mm": 40.0
     },
     "cover slide holder top (\u00d892)": {
      "height_above_bed_mm": 157.8,
      "opening_d_mm": 92.0,
-     "field_d_max_mm": 112.8,
+     "field_d_max_mm": 112.6,
      "field_d_max_over_pivot_range_mm": 109.3,
      "bed_field_d_mm": 40.0
     },
     "beam tube lower spigot (\u00d888)": {
      "height_above_bed_mm": 182.2,
      "opening_d_mm": 88.0,
-     "field_d_max_mm": 135.3,
+     "field_d_max_mm": 135.0,
      "field_d_max_over_pivot_range_mm": 129.1,
      "bed_field_d_mm": 40.0
     },
     "beam tube upper spigot (\u00d880)": {
      "height_above_bed_mm": 285.1,
      "opening_d_mm": 80.0,
-     "field_d_max_mm": 162.7,
+     "field_d_max_mm": 161.8,
      "field_d_max_over_pivot_range_mm": 140.8,
      "bed_field_d_mm": 40.0
     },
     "lens collar floor ring (\u00d880)": {
      "height_above_bed_mm": 288.1,
      "opening_d_mm": 80.0,
-     "field_d_max_mm": 165.2,
+     "field_d_max_mm": 164.2,
      "field_d_max_over_pivot_range_mm": 142.0,
      "bed_field_d_mm": 40.0
     },
     "LINOS exit: ring round the protective glass (\u00d8104)": {
      "height_above_bed_mm": 298.1,
      "opening_d_mm": 104.0,
-     "field_d_max_mm": 314.6,
+     "field_d_max_mm": 310.5,
      "field_d_max_over_pivot_range_mm": 223.4,
      "bed_field_d_mm": 40.0
     },
     "LINOS entrance: clear aperture (\u00d870, datasheet)": {
      "height_above_bed_mm": 367.2,
      "opening_d_mm": 70.0,
-     "field_d_max_mm": 730.1,
+     "field_d_max_mm": 694.6,
      "field_d_max_over_pivot_range_mm": 270.4,
      "bed_field_d_mm": 40.0
     }
@@ -14510,9 +14510,9 @@
      },
      {
       "mover": "Tube section +x half-shell",
-      "part": "Window ring, \u00d8100 seat (MK-02)",
-      "min_dist_mm": 6.2,
-      "at": 0.0
+      "part": "Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",
+      "min_dist_mm": 5.4,
+      "at": 52.0
      }
     ]
    },
@@ -14665,8 +14665,8 @@
      {
       "mover": "Piston rod (MK-06)",
       "part": "Rod gland plate, 2 O-rings (MK-07)",
-      "min_dist_mm": 0.12,
-      "at": 0.0
+      "min_dist_mm": 0.11,
+      "at": 26.0
      },
      {
       "mover": "Potted lead plug, vacuum epoxy (MK-06)",
@@ -14691,7 +14691,8 @@
      "Plate thermocouple, 1/16 in. type K (MON6)",
      "Piston rod (MK-06)",
      "Potted lead plug, vacuum epoxy (MK-06)",
-     "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)"
     ],
     "rod_end_below_block_top_mm": 101.6
    },
@@ -14754,12 +14755,11 @@
      "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
      "PEEK base plate under the exhaust collector, 2 mm (MK-27)",
      "Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
-     "Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
-     "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c"
     ],
     "block_bbox_mm": [
-     -93.5,
-     93.5,
+     -92.3,
+     92.3,
      -60.0,
      61.0,
      -40.0,
@@ -14794,22 +14794,22 @@
       "at": 2.0
      },
      {
+      "mover": "Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+      "part": "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)",
+      "min_dist_mm": 3.85,
+      "at": 164.0
+     },
+     {
       "mover": "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
       "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
       "min_dist_mm": 5.65,
       "at": 134.0
      },
      {
-      "mover": "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
-      "part": "Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1",
-      "min_dist_mm": 7.43,
-      "at": 30.0
-     },
-     {
-      "mover": "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
-      "part": "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",
-      "min_dist_mm": 7.43,
-      "at": 30.0
+      "mover": "Deflector pin \u00d84 x 12, in the plenum on the feed's axis (MK-27f)",
+      "part": "Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket",
+      "min_dist_mm": 7.51,
+      "at": 0.0
      }
     ]
    }
@@ -14827,7 +14827,7 @@
      {
       "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
       "part": "Well block, \u00d840.00 bore (MK-03)",
-      "min_dist_mm": 0.05,
+      "min_dist_mm": 0.04,
       "at": 0.0
      },
      {
@@ -14863,7 +14863,8 @@
      "Plate thermocouple, 1/16 in. type K (MON6)",
      "Piston rod (MK-06)",
      "Potted lead plug, vacuum epoxy (MK-06)",
-     "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)"
     ],
     "rod_end_below_block_top_mm": 101.6
    },
@@ -14903,16 +14904,16 @@
       "at": 202.0
      },
      {
+      "mover": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "part": "Stage shield (MK-12)",
+      "min_dist_mm": 4.67,
+      "at": 0.0
+     },
+     {
       "mover": "Slot nozzle 45 x 4 mm (MK-11)",
       "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
       "min_dist_mm": 5.65,
       "at": 146.0
-     },
-     {
-      "mover": "Well block, \u00d840.00 bore (MK-03)",
-      "part": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
-      "min_dist_mm": 6.0,
-      "at": 2.0
      }
     ],
     "movers": [
@@ -14921,13 +14922,13 @@
      "Well-block thermocouple, 1/16 in. type K (MON6)",
      "Slot nozzle 45 x 4 mm (MK-11)",
      "Exhaust collector (MK-11)",
-     "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices"
     ],
     "block_bbox_mm": [
-     -65.5,
+     -107.4,
      40.0,
      -52.0,
-     40.0,
+     138.3,
      -40.1,
      10.0
     ],
@@ -14954,6 +14955,12 @@
       "at": 0.0
      },
      {
+      "mover": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "part": "Stage shield (MK-12)",
+      "min_dist_mm": 4.67,
+      "at": 0.0
+     },
+     {
       "mover": "Slot nozzle 45 x 4 mm (MK-11)",
       "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
       "min_dist_mm": 5.65,
@@ -14966,16 +14973,10 @@
       "at": 2.0
      },
      {
-      "mover": "Well block, \u00d840.00 bore (MK-03)",
-      "part": "Deck plate, 306 x 245 (MK-01)",
-      "min_dist_mm": 12.7,
-      "at": 0.0
-     },
-     {
-      "mover": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
-      "part": "Macor standoffs under the well block (4)",
-      "min_dist_mm": 17.0,
-      "at": 0.0
+      "mover": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "part": "Box door (the lid): window bore, camera port",
+      "min_dist_mm": 12.53,
+      "at": 202.0
      }
     ]
    }
@@ -15029,7 +15030,8 @@
      "Plate thermocouple, 1/16 in. type K (MON6)",
      "Piston rod (MK-06)",
      "Potted lead plug, vacuum epoxy (MK-06)",
-     "Plate heater: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Plate heater: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)"
     ],
     "rod_end_below_block_top_mm": 101.6
    },
@@ -15088,13 +15090,13 @@
      "Well-block thermocouple, 1/16 in. type K (MON6)",
      "Slot nozzle 45 x 4 mm (MK-11)",
      "Exhaust collector (MK-11)",
-     "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices"
     ],
     "block_bbox_mm": [
-     -65.5,
+     -107.4,
      40.0,
      -52.0,
-     40.0,
+     138.3,
      -44.1,
      10.0
     ],
@@ -15127,6 +15129,12 @@
       "at": 0.0
      },
      {
+      "mover": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "part": "Stage shield (MK-12)",
+      "min_dist_mm": 4.67,
+      "at": 0.0
+     },
+     {
       "mover": "Slot nozzle 45 x 4 mm (MK-11)",
       "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
       "min_dist_mm": 5.65,
@@ -15137,12 +15145,6 @@
       "part": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
       "min_dist_mm": 6.0,
       "at": 2.0
-     },
-     {
-      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
-      "part": "Deck plate, 306 x 245 (MK-01)",
-      "min_dist_mm": 8.7,
-      "at": 0.0
      }
     ]
    }
@@ -15229,7 +15231,7 @@
   "FT-1 (bed d40)": {
    "stage": "X-LSM150B-E03",
    "bed": "d40",
-   "beam_r_at_hopper_top_mm": 18.6,
+   "beam_r_at_hopper_top_mm": 18.61,
    "left_park": -31.6,
    "right_park": 35.6,
    "travel_needed_mm": 67.2,
@@ -15244,7 +15246,7 @@
   "FT-1V": {
    "stage": "X-LSM100B-E03",
    "bed": "d40",
-   "beam_r_at_hopper_top_mm": 18.6,
+   "beam_r_at_hopper_top_mm": 18.61,
    "left_park": -31.6,
    "right_park": 35.6,
    "travel_needed_mm": 67.2,
@@ -15322,8 +15324,8 @@
   "cassette_height_above_floor_mm": 118.4,
   "cube_inside_height_mm": 289.6,
   "box_inside_height_mm": 226.5,
-  "head_top_above_bed_box_mm": 526.7,
-  "head_top_above_bed_cube_mm": 528.1,
+  "head_top_above_bed_box_mm": 531.3,
+  "head_top_above_bed_cube_mm": 532.7,
   "substrate_M3_head_outer_r_mm": 21.0,
   "substrate_M3_fits": false,
   "substrate_M2.5_head_outer_r_mm": 20.0,
@@ -15342,8 +15344,8 @@
   "FT-1": {
    "inside_L": 26.87,
    "vendor_L": null,
-   "parts_inside_L": 1.82,
-   "gas_L": 25.05
+   "parts_inside_L": 1.81,
+   "gas_L": 25.06
   },
   "FT-1V": {
    "inside_L": 23.55,
@@ -15510,5 +15512,32 @@
    "at": "2026-12-12 03:30 UTC",
    "runtime_s": 260
   }
- ]
+ ],
+ "tail_parts": {
+  "merged": [
+   {
+    "part": "apertures",
+    "runtime_s": 0,
+    "finished": "2026-12-12 06:42 UTC"
+   },
+   {
+    "part": "ft1v-recoater",
+    "runtime_s": 2595,
+    "finished": "2026-12-12 07:20 UTC"
+   },
+   {
+    "part": "rest",
+    "runtime_s": 4643,
+    "finished": "2026-12-12 07:20 UTC"
+   }
+  ],
+  "missing": [
+   "d25",
+   "d40",
+   "ft1",
+   "ft1v"
+  ],
+  "note": "a missing part's numbers are the previous full run's"
+ },
+ "door_note": "door and door_no_camera re-run with the patches' sockets and cables skipped (#364)"
 }

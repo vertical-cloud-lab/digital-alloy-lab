@@ -68,8 +68,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1728,
-     "need_mm": 2115,
+     "route_mm": 1774,
+     "need_mm": 2163,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -152,8 +152,8 @@
     {
      "key": "mains_cab",
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
-     "route_mm": 537,
-     "need_mm": 864,
+     "route_mm": 531,
+     "need_mm": 857,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -178,12 +178,7 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": [
-      [
-       "Head-plate top flange on both cross-beams (MK-09)",
-       1464
-      ]
-     ]
+     "blocked_by": []
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -204,12 +199,12 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.12,
+     "m": 2.16,
      "dV": 0.31
     }
    ],
    "notes": [
-    "cabinet rails used: A 307 mm, C 84 mm, D 174 mm"
+    "cabinet rails used: A 307 mm, C 83 mm, D 174 mm"
    ],
    "devices": 42
   },
@@ -317,8 +312,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1728,
-     "need_mm": 2115,
+     "route_mm": 1774,
+     "need_mm": 2163,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -401,8 +396,8 @@
     {
      "key": "mains_cab",
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
-     "route_mm": 537,
-     "need_mm": 864,
+     "route_mm": 531,
+     "need_mm": 857,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -497,12 +492,7 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": [
-      [
-       "Head-plate top flange on both cross-beams (MK-09)",
-       1464
-      ]
-     ]
+     "blocked_by": []
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -538,7 +528,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.12,
+     "m": 2.16,
      "dV": 0.31
     }
    ],
@@ -733,8 +723,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1728,
-     "need_mm": 2115,
+     "route_mm": 1774,
+     "need_mm": 2163,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -817,8 +807,8 @@
     {
      "key": "mains_cab",
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
-     "route_mm": 537,
-     "need_mm": 864,
+     "route_mm": 531,
+     "need_mm": 857,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -916,8 +906,8 @@
      "key": "tc_ext",
      "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
      "route_mm": 438,
-     "need_mm": 1276,
-     "extra_mm": 491,
+     "need_mm": 1285,
+     "extra_mm": 499,
      "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
      "fixed": false,
      "stock_mm": 5000,
@@ -930,8 +920,8 @@
      "key": "tc_ext",
      "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
      "route_mm": 438,
-     "need_mm": 1250,
-     "extra_mm": 466,
+     "need_mm": 1258,
+     "extra_mm": 474,
      "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
      "fixed": false,
      "stock_mm": 5000,
@@ -955,12 +945,7 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": [
-      [
-       "Head-plate top flange on both cross-beams (MK-09)",
-       1464
-      ]
-     ]
+     "blocked_by": []
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -1001,7 +986,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.12,
+     "m": 2.16,
      "dV": 0.31
     }
    ],
@@ -1227,8 +1212,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1728,
-     "need_mm": 2115,
+     "route_mm": 1774,
+     "need_mm": 2163,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -1311,8 +1296,8 @@
     {
      "key": "mains_cab",
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
-     "route_mm": 537,
-     "need_mm": 864,
+     "route_mm": 531,
+     "need_mm": 857,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -1452,8 +1437,8 @@
      "key": "tc_ext",
      "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
      "route_mm": 438,
-     "need_mm": 1276,
-     "extra_mm": 491,
+     "need_mm": 1285,
+     "extra_mm": 499,
      "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
      "fixed": false,
      "stock_mm": 5000,
@@ -1466,8 +1451,8 @@
      "key": "tc_ext",
      "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
      "route_mm": 438,
-     "need_mm": 1250,
-     "extra_mm": 466,
+     "need_mm": 1258,
+     "extra_mm": 474,
      "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
      "fixed": false,
      "stock_mm": 5000,
@@ -1491,12 +1476,7 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": [
-      [
-       "Head-plate top flange on both cross-beams (MK-09)",
-       1464
-      ]
-     ]
+     "blocked_by": []
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -1537,7 +1517,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.12,
+     "m": 2.16,
      "dV": 0.31
     }
    ],
@@ -1763,8 +1743,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1743,
-     "need_mm": 2130,
+     "route_mm": 1789,
+     "need_mm": 2179,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -1847,8 +1827,8 @@
     {
      "key": "mains_cab",
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
-     "route_mm": 537,
-     "need_mm": 864,
+     "route_mm": 531,
+     "need_mm": 857,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -1974,8 +1954,8 @@
      "key": "tc_ext",
      "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
      "route_mm": 539,
-     "need_mm": 1381,
-     "extra_mm": 491,
+     "need_mm": 1390,
+     "extra_mm": 499,
      "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
      "fixed": false,
      "stock_mm": 5000,
@@ -1988,8 +1968,8 @@
      "key": "tc_ext",
      "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
      "route_mm": 539,
-     "need_mm": 1355,
-     "extra_mm": 466,
+     "need_mm": 1364,
+     "extra_mm": 474,
      "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
      "fixed": false,
      "stock_mm": 5000,
@@ -2013,12 +1993,7 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": [
-      [
-       "Head-plate top flange on both cross-beams (MK-09)",
-       1464
-      ]
-     ]
+     "blocked_by": []
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -2059,8 +2034,8 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.13,
-     "dV": 0.31
+     "m": 2.18,
+     "dV": 0.32
     }
    ],
    "notes": [
@@ -2285,8 +2260,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1728,
-     "need_mm": 2115,
+     "route_mm": 1774,
+     "need_mm": 2163,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -2369,8 +2344,8 @@
     {
      "key": "mains_cab",
      "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
-     "route_mm": 537,
-     "need_mm": 864,
+     "route_mm": 531,
+     "need_mm": 857,
      "extra_mm": 0,
      "extra_what": "",
      "fixed": false,
@@ -2510,8 +2485,8 @@
      "key": "tc_ext",
      "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
      "route_mm": 438,
-     "need_mm": 1276,
-     "extra_mm": 491,
+     "need_mm": 1285,
+     "extra_mm": 499,
      "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
      "fixed": false,
      "stock_mm": 5000,
@@ -2524,8 +2499,8 @@
      "key": "tc_ext",
      "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
      "route_mm": 438,
-     "need_mm": 1250,
-     "extra_mm": 466,
+     "need_mm": 1258,
+     "extra_mm": 474,
      "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
      "fixed": false,
      "stock_mm": 5000,
@@ -2549,12 +2524,7 @@
     {
      "plug": "+-15 V plug at the head (DB-9)",
      "clear_mm": 30.0,
-     "blocked_by": [
-      [
-       "Head-plate top flange on both cross-beams (MK-09)",
-       1464
-      ]
-     ]
+     "blocked_by": []
     },
     {
      "plug": "Laser control plug at the RTC4 (DE-9, slim hood)",
@@ -2595,7 +2565,7 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.12,
+     "m": 2.16,
      "dV": 0.31
     }
    ],

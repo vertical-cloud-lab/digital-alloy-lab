@@ -20,12 +20,14 @@ from .geom import COLORS, Item, V, box, comp, cyl, cut_all, rbox
 RAIL_H, RAIL_W, RAIL_T = 7.5, 35.0, 1.0
 
 
-def din_rail(L, slot=(18.0, 6.3), pitch=25.0, end=12.5):
+def din_rail(L, slot=(18.0, 6.3), pitch=25.0, end=12.5, h=RAIL_H, t=RAIL_T):
     """TS35 x 7.5 steel rail (AutomationDirect DN-R35S1: 1.0 thick, 27 across its base), L long along x from x = 0,
-    slotted 6.3 x 18 every 25 (its drawing)."""
-    h, w, t = RAIL_H, RAIL_W, RAIL_T
-    prof = [(-13.5, 0.0), (13.5, 0.0), (13.5, h - t), (17.5, h - t), (17.5, h), (12.5, h), (12.5, t), (-12.5, t),
-            (-12.5, h), (-17.5, h), (-17.5, h - t), (-13.5, h - t)]
+    slotted 6.3 x 18 every 25 (its drawing). h=15, t=1.5: the deep TS35 x 15 (EN 60715; AutomationDirect DN-R35HS1,
+    slotted, its slots taken as the 7.5 rail's); a device on it sits h - 7.5 further out (#408)."""
+    w = RAIL_W
+    wi = 13.5 - t                                         # the walls' inner faces
+    prof = [(-13.5, 0.0), (13.5, 0.0), (13.5, h - t), (17.5, h - t), (17.5, h), (wi, h), (wi, t), (-wi, t),
+            (-wi, h), (-17.5, h), (-17.5, h - t), (-13.5, h - t)]
     s = cq.Workplane("YZ").polyline(prof).close().extrude(L).val()
     cuts = []
     x = end
@@ -33,9 +35,9 @@ def din_rail(L, slot=(18.0, 6.3), pitch=25.0, end=12.5):
         cuts.append(rbox(x - slot[0] / 2, x + slot[0] / 2, -slot[1] / 2, slot[1] / 2, -1, t + 1, r=slot[1] / 2 - 0.01))
         x += pitch
     s = cut_all(s, cuts)
-    it = Item("din_rail", f"DIN rail TS35 x 7.5, {L:.0f} mm")
+    it = Item("din_rail", f"DIN rail TS35 x {h:g}, {L:.0f} mm")
     it.add("rail", s, "din")
-    it.meta.update(L=L)
+    it.meta.update(L=L, h=h, t=t, slots=[end + pitch * k for k in range(int((L - 2 - end - slot[0] / 2) // pitch) + 1)])
     return it
 
 
