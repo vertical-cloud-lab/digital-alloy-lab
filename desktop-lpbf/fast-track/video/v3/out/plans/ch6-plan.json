@@ -1,0 +1,463 @@
+{
+ "chapter": 6,
+ "title": "FT-1's upgrade: the doser bridge",
+ "seconds": 24.08,
+ "frames": 722,
+ "plan": [
+  {
+   "t": 2.5,
+   "what": "arriving",
+   "names": [
+    "Box 44: Doser line parts",
+    "Box 44: Doser line parts tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     1500.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 3.95,
+   "what": "unpacking",
+   "names": [
+    "Box 44: Doser line parts",
+    "Box 44: Doser line parts tape"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1500.0
+    ]
+   ],
+   "seconds": 1.24
+  },
+  {
+   "t": 6.59,
+   "what": "swing open",
+   "names": [
+    "A|Box door (the lid): window bore, camera port",
+    "A|Box door ground stud, 1/4 in.",
+    "A|Box door label, 2 x 3 in. (inside)",
+    "A|Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "A|Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "A|Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "A|Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "A|Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "A|Cover-slide holder, \u00d892 opening (MK-02)",
+    "A|Inner clamp ring, \u00d8120 (MK-02)",
+    "A|Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)",
+    "A|Layer camera wedge, 1.4 deg (MK-20c)",
+    "A|Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "A|Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "A|Poured-in-place door gasket",
+    "A|Quarter-turn latch cams (2, under the flange)",
+    "A|Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "A|Window retaining flange (MK-02)",
+    "A|Window ring, \u00d8100 seat (MK-02)",
+    "A|Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "A|Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "how": "about its hinge, 21 deg",
+   "seconds": 1.8
+  },
+  {
+   "t": 5.39,
+   "what": "slide off",
+   "names": [
+    "A|Beam tube centre section, split, long (MK-10) (half 1)",
+    "A|Beam tube centre section, split, long (MK-10) (half 2)",
+    "A|Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "A|Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "A|Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "how": "straight, sideways",
+   "seconds": 1.2
+  },
+  {
+   "t": 6.59,
+   "what": "swing open",
+   "names": [
+    "A|CN708 limit controller (K2, latching) (door) [bezel]",
+    "A|CN708 limit controller (K2, latching) (door) [case]",
+    "A|CN708 limit controller (K2, latching) (door) [display]",
+    "A|CN708 limit controller (K2, latching) (door) [terminals]",
+    "A|Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)",
+    "A|Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "A|SOLO SL4848-VR-D, zone 1 (plate) (door)",
+    "A|SOLO SL4848-VR-D, zone 2 (block) (door)"
+   ],
+   "how": "about its hinge, 95 deg",
+   "seconds": 1.8
+  },
+  {
+   "t": 8.59,
+   "what": "taking out",
+   "names": [
+    "A|K2 heater contactor (CN708 limit) [maker CAD]",
+    "A|K2 heater contactor (CN708 limit) [aux block]",
+    "A|K2 heater contactor (CN708 limit) [aux block screws]",
+    "A|K2 heater contactor (CN708 limit) [marker tag]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     1500.0,
+     0.0,
+     10.0
+    ]
+   ],
+   "seconds": 0.57
+  },
+  {
+   "t": 9.21,
+   "what": "taking out",
+   "names": [
+    "A|HRP-600-24 heater supply (24 V 27 A) [terminal blocks]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -60.0,
+     12.0
+    ],
+    [
+     48.0,
+     -60.0,
+     36.0
+    ],
+    [
+     1548.0,
+     -60.0,
+     36.0
+    ]
+   ],
+   "seconds": 0.85
+  },
+  {
+   "t": 9.51,
+   "what": "fade out",
+   "names": [
+    "A|Carriage bracket and arm (MK-28)",
+    "A|Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)",
+    "A|Cord clamp (MK-28)",
+    "A|Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+    "A|Hopper rivets, 4 x 3/32 in. blind (MK-28)",
+    "A|Cord-clamp screws, 2 x M2 x 3 button head (MK-28)",
+    "A|Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-28)",
+    "A|Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+    "A|Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+    "A|Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)"
+   ],
+   "how": "fade",
+   "why": "held in by Saginaw SCE-16EL1208SSLP 304 box, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 10.1,
+   "what": "fade out",
+   "names": [
+    "A|K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+    "A|K1 heater contactor (E-stop, HEAT_EN) [aux block screws]"
+   ],
+   "how": "fade",
+   "why": "held in by K1 heater contactor, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 11.0,
+   "what": "fade in",
+   "names": [
+    "B|Doser tube: funnel and \u00d82.5 exit, \u00d810 metering section (2-start flight), cone, \u00d832 reservoir",
+    "B|Doser cradle, bearing hangers and the hanger under the load cell"
+   ],
+   "how": "fade",
+   "why": "held in by Doser NEMA 11 and 20T pinion, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 11.1,
+   "what": "fade in",
+   "names": [
+    "B|K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
+    "B|K1 heater contactor (E-stop, HEAT_EN) [maker CAD]"
+   ],
+   "how": "fade",
+   "why": "held in by K1 heater contactor, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 11.75,
+   "what": "fade in",
+   "names": [
+    "B|Doser NEMA 11 and 20T pinion",
+    "B|Doser tube's 44T gear and fill cap"
+   ],
+   "how": "fade",
+   "why": "held in by Doser tube, itself held",
+   "seconds": 0.7
+  },
+  {
+   "t": 12.5,
+   "what": "fade in",
+   "names": [
+    "B|Carriage bracket and arm, cut down to a low arm for the cord (doser upgrade: MK-28d/e, #354)",
+    "B|Cord clamp, cut down to hang under the low arm (doser upgrade: MK-28c, #354)"
+   ],
+   "how": "fade",
+   "why": "held in by Deck plate, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 12.6,
+   "what": "adding",
+   "names": [
+    "B|K2 heater contactor (CN708 limit) [maker CAD]",
+    "B|K2 heater contactor (CN708 limit) [aux block]",
+    "B|K2 heater contactor (CN708 limit) [aux block screws]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     1500.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.57
+  },
+  {
+   "t": 13.22,
+   "what": "putting back",
+   "names": [
+    "A|K2 heater contactor (CN708 limit) [marker tag]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     1500.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.57
+  },
+  {
+   "t": 13.52,
+   "what": "adding",
+   "names": [
+    "B|Doser load cell, 1 kg single point"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1512.0,
+     180.0
+    ],
+    [
+     0.0,
+     12.0,
+     120.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.1
+  },
+  {
+   "t": 14.67,
+   "what": "adding",
+   "names": [
+    "B|Doser bridge's slide carriage"
+   ],
+   "how": "given",
+   "path": [
+    [
+     0.0,
+     -1512.0,
+     180.0
+    ],
+    [
+     0.0,
+     12.0,
+     108.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 1.09
+  },
+  {
+   "t": 14.97,
+   "what": "adding",
+   "names": [
+    "B|HRP-600-24 heater supply (24 V 27 A) [terminal blocks]"
+   ],
+   "how": "given",
+   "path": [
+    [
+     1548.0,
+     -60.0,
+     36.0
+    ],
+    [
+     48.0,
+     -60.0,
+     36.0
+    ],
+    [
+     0.0,
+     -60.0,
+     12.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.85
+  },
+  {
+   "t": 15.81,
+   "what": "lay",
+   "names": [
+    "B|Doser bridge (planned upgrade, #354): post on the deck, cross-arm, 120 mm lead-screw y slide with its NEMA 11"
+   ],
+   "how": "along its route",
+   "seconds": 0.8
+  },
+  {
+   "t": 16.81,
+   "what": "swing shut",
+   "names": [
+    "A|Box door (the lid): window bore, camera port",
+    "A|Box door ground stud, 1/4 in.",
+    "A|Box door label, 2 x 3 in. (inside)",
+    "A|Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "A|Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+    "A|Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+    "A|Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "A|Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "A|Cover-slide holder, \u00d892 opening (MK-02)",
+    "A|Inner clamp ring, \u00d8120 (MK-02)",
+    "A|Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)",
+    "A|Layer camera wedge, 1.4 deg (MK-20c)",
+    "A|Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "A|Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "A|Poured-in-place door gasket",
+    "A|Quarter-turn latch cams (2, under the flange)",
+    "A|Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "A|Window retaining flange (MK-02)",
+    "A|Window ring, \u00d8100 seat (MK-02)",
+    "A|Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+    "A|Window-stack screws, M3 x 12 flat head, flush (8)"
+   ],
+   "how": "about its hinge, 21 deg",
+   "seconds": 1.8
+  },
+  {
+   "t": 18.61,
+   "what": "slide back",
+   "names": [
+    "A|Beam tube centre section, split, long (MK-10) (half 1)",
+    "A|Beam tube centre section, split, long (MK-10) (half 2)",
+    "A|Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "A|Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+    "A|Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "how": "straight, sideways",
+   "seconds": 1.2
+  },
+  {
+   "t": 16.81,
+   "what": "swing shut",
+   "names": [
+    "A|CN708 limit controller (K2, latching) (door) [bezel]",
+    "A|CN708 limit controller (K2, latching) (door) [case]",
+    "A|CN708 limit controller (K2, latching) (door) [display]",
+    "A|CN708 limit controller (K2, latching) (door) [terminals]",
+    "A|Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)",
+    "A|Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "A|SOLO SL4848-VR-D, zone 1 (plate) (door)",
+    "A|SOLO SL4848-VR-D, zone 2 (block) (door)"
+   ],
+   "how": "about its hinge, 95 deg",
+   "seconds": 1.8
+  }
+ ],
+ "end_state_problems": [],
+ "never_placed": [],
+ "shots": [
+  [
+   0.0,
+   5.39,
+   "staging"
+  ],
+  [
+   5.39,
+   24.08,
+   "well (T3)"
+  ]
+ ],
+ "planning_s": 915.8
+}
