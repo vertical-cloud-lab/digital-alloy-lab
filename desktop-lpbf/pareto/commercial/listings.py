@@ -420,7 +420,7 @@ LISTINGS = [
          supply="not on the listing (the Mlab cusing R takes 1/N/PE AC 230 V, 16 A)", supply_class="240V-1ph", weight_kg=700,
          dims_mm=(705, 1220, 1848), ul2011="none found", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
          src=["https://www.exapro.com/concept-laser-m-lab-cusing-100w-p230911091/"],
-         read="2026-12-12T09:43:13Z (rig)", status="estimate",
+         read="2026-12-12T09:43:13Z (rig; re-read at 11:42:20Z by this run's retry: unchanged)", status="estimate",
          notes="€14,500, Turkey; costed as fixed, since the seller didn't mark it 'Price is negotiable' as other Exapro "
                "sellers do (its page shows Exapro's own 'Make an offer' button, which the M 270's price-on-request page "
                "and a TruPrint 1000's negotiable one also show). The build volume, supply, weight and size are the Mlab cusing R's (U-MLAB100R-CZ); the "
