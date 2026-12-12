@@ -191,9 +191,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    market survey (25 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money.
    - **Confirm the head and card are still listed.** They were read on 2026-12-11. Today eBay refuses this runner,
      and a Google search for their item numbers through the rig found no match at 07:32Z, while the lens's was
-     still indexed. They may have ended. The backups are a second used hurrySCAN 25 in the US (LO-HEAD-02, about
-     $1,500, from a snippet) and the RTC4 from Shenzhen or a used RTC5 (LO-CARD-02, -04); the controls run also
-     lists a used RTC4 on eBay.de (its `CTL-SCAN-RTC4-DE`, ≈ $500).
+     still indexed. They may have ended. The backup head is solid: a second used hurrySCAN 25 in the US
+     (LO-HEAD-02, $1,200, 1 in stock, free shipping and 30-day returns, read live at 08:23Z), so the head, lens and
+     card cost about the same either way. The backup cards are the RTC4 from Shenzhen or a used RTC5 (LO-CARD-02,
+     -04); the controls run also lists a used RTC4 on eBay.de (its `CTL-SCAN-RTC4-DE`, ≈ $500).
    - **Install the RTC4 driver on the PC before the card arrives.** The controls run read SCANLAB's current RTC4
      package (2023-11-02): drivers for Windows 10, 8 and 7, not 11, which every new PC runs. Its README has the
      fallbacks.
@@ -331,7 +332,7 @@ item pages, two Shopify stores); those rows are estimates until someone opens th
 | Row | Head | Rating at 1064 nm | Interface, supply | Cost | Lead days | Safety | Source |
 |---|---|---|---|---:|---|---|---|
 | [LO-HEAD-01](options.csv) | SCANLAB hurrySCAN 25, used (Leander TX) | 1,500 W; water and air standard | XY2-100; ±15 V | ≈ $1,500 | 4–14 | yes | listing, 12-11 |
-| [LO-HEAD-02](options.csv) | SCANLAB hurrySCAN 25, used (Next Day Automation, US) | as above | as above | ≈ $1,500 | 4–14 | yes | snippet (page returned 429) |
+| [LO-HEAD-02](options.csv) | SCANLAB hurrySCAN 25, used (Next Day Automation, US), 1 in stock, 30-day returns | as above | as above | ≈ $1,000 | 4–14 | yes | [live (rig), 08:23Z](https://www.nextdayautomation.com/products/used-scanlab-hurryscan-25-yag-laser-scan-write-head-1500w-1064nm-25mm-aperture) |
 | [LO-HEAD-03](options.csv) | SCANLAB intelliSCAN 14, used, "tested OK" (eBay.de) | 440 W | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $1,000 | 9–28 | yes | snippet |
 | [LO-HEAD-04](options.csv) | SCANLAB intelliSCAN 20, used (IndustryMall, eBay) | 2,000 W, air-cooled | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $2,500 | 9–28 | yes | snippet; maker page read live |
 | [LO-HEAD-05](options.csv) | Greenstone LC2830-GST, new, 30 mm | 3,000 W, 1064–1080 nm, water | XY2-100; ±24 V | ≈ $2,500 (estimate) | 21–56 | yes | [maker page](https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/), no price |

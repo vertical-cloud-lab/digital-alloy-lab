@@ -521,13 +521,16 @@ HURRY25 = dict(aperture_mm=25, protocol="XY2-100 (or SL2-100 / analog by build)"
 
 HEADS += [
     row("LO-HEAD-02", "head", "SCANLAB hurrySCAN 25, used (Next Day Automation, US): 25 mm, 1064 nm, 1,500 W",
-        "Next Day Automation (US)", "SCANLAB hurrySCAN 25", listing(1200.0, 60.0, 300.0), LEAD_US, 6.0, "yes",
-        "As LO-HEAD-01.", HURRY25, "estimate",
+        "Next Day Automation (US)", "SCANLAB hurrySCAN 25 (SKU SB-165341)", listing(1200.0, 0.0, 300.0), LEAD_US, 6.0,
+        "yes", "As LO-HEAD-01.", HURRY25, "quote",
         "https://www.nextdayautomation.com/products/used-scanlab-hurryscan-25-yag-laser-scan-write-head-1500w-1064nm-25mm-aperture",
-        "2026-12-12T07:11Z",
-        "Page returned HTTP 429 after its title loaded ('Scanlab hurryScan 25 YAG LASER Scan/Write Head, 1500W @ 1064nm, "
-        "25mm A'); US $1,200 and '1 in stock' are from a search snippet. Shipping $60 is an ESTIMATE. The backup to "
-        "LO-HEAD-01. Data sheet: scanlab.de print-product 609 and the 12/2014 hurrySCAN sheet."),
+        "2026-12-12T08:23Z",
+        "Read live through the lab rig at 08:23:36Z (the 07:11Z try hit HTTP 429): $1,200, 'We have 1 in stock!', used, "
+        "free standard domestic shipping (non-freight items ship the same day), 30-day no-questions return, 30-day "
+        "warranty (1-year $180). Listed as 1500 W at 1064 nm, 25 mm aperture; not an authorized SCANLAB distributor. "
+        "High adds $300 for cables or repair. The backup to LO-HEAD-01. The same store lists a hurrySCAN 25 with a Sill "
+        "f = 163 lens for $1,500 (that lens is too short for back reflection here). Data sheet: scanlab.de "
+        "print-product 609 and the 12/2014 hurrySCAN sheet."),
     row("LO-HEAD-03", "head", "SCANLAB intelliSCAN 14, used, 'tested OK' (eBay.de): 14 mm, 1064 nm, 440 W",
         "eBay.de seller (Germany)", "SCANLAB intelliSCAN 14 (eBay.de 405140000667) + a 30/48 V DC supply",
         listing(699.0 + 150.0, 60.0, 400.0), LEAD_EU, 8.0, "yes",
