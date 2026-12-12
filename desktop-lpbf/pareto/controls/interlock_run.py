@@ -25,7 +25,7 @@ CAPS = ("glove_cap_1", "glove_cap_2")
 def glovebox(relay: str) -> dict:
     """The chamber run's glovebox (CH-12): the same chain with three more tongue switches (window cover, two glove-port
     caps), 20 contacts, every transition (2^20 contact states x 16 inputs per reachable state); and every single fault,
-    with the lid's two switches and the two caps each opened together as their normal cycles."""
+    with the model's two lid switches (lid_a, lid_b) and the two caps each opened together as their normal cycles."""
     r = ib.reachability(relay, "2 loops", devices=ib.GLOVEBOX_DEVICES)
     sf = ib.single_faults(relay, "2 loops", devices=ib.GLOVEBOX_DEVICES,
                           cycles={"lid_cycle": LID_CYCLE, "cap_cycle": CAPS})

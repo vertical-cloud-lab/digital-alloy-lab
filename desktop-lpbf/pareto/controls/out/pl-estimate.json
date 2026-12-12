@@ -8,15 +8,16 @@
   "mttfd_per_contact_years": 3000,
   "t10d_years": 300,
   "mttfd_per_channel_years": 100.0,
+  "mttfd_symmetrized_years": 100.0,
   "mttfd_class": "high",
   "dc_avg": "medium (90-99 %), ISO/TR 24119's cap for two guards in one series chain; 99 % for the lid alone",
   "ccf": "65 points needed: separation 15, overvoltage protection 15, environment 25 + 10 (as IFA's examples)",
   "fault_exclusion": "breakage of the single actuator (tongue), reasoned as in IFA Example 17 (guard 2)",
   "pl": "d",
-  "why": "Category 3, MTTFD high, DCavg medium: at least the bar chart's PL d. IFA Example 18 reaches PL d (1.6e-7 per hour) at Category 3 with MTTFD high and DCavg only low, as does Example 17's output stage"
+  "why": "Category 3, MTTFD high, DCavg medium: at least the bar chart's PL d. The IFA's Examples 17 and 18 reach PL d (1.6-2.1e-7 per hour) at Category 3 with MTTFD high and DCavg only low, so medium does at least as well"
  },
  "logic": {
-  "what": "safety relay or controller: G9SE-201, LG5925 or SC10-2roe",
+  "what": "safety relay or controller: G9SE-201, LG5925, PNOZ s4 or SC10-2roe",
   "pl": "e",
   "why": "PL e / Category 4 by its maker, so its PFHD is below 1e-7 per hour"
  },
@@ -34,8 +35,9 @@
    "mttfd_per_contactor_years": 4000,
    "t10d_years": 400,
    "mttfd_per_channel_years": 100.0,
+   "mttfd_symmetrized_years": 100.0,
    "dc": "99 % (mirror contacts read back by the relay's feedback loop)",
-   "why": "two contactors in series in the laser's 120 V feed, opened by the relay, each with a mirror contact in its feedback loop, so a welded one blocks the next reset: Category 3 with MTTFD high and DC high, independent of the laser's internals (Category 4 also needs CCF and the 2,500-year cap; PL d is all the gate asks). The laser's loops still open too, as an extra measure"
+   "why": "two contactors in series in the laser's supply (120 V, or 208 V in plan C), opened by the relay, each with a mirror contact in its feedback loop, so a welded one blocks the next reset: Category 3 with MTTFD high and DC high, independent of the laser's internals. That is the contactor stage of the IFA's Examples 17 and 18 (and the mains contactor of its Example 10), and a published two-contactor case reaches PL d (Poisson et al. 2016, through Edison). Category 3 is claimed: Category 4 would also need high DC throughout and an accumulation of undetected faults covered, and the 65 CCF points apply to Category 3 too; PL d is all the gate asks. The laser's loops still open too, as an extra measure"
   }
  },
  "function_pl": {
@@ -50,11 +52,11 @@
    4.5,
    7.6
   ],
-  "spare_output": "needs a third safety output for the coils: the LG5925's third NO or the SC10-2roe's; the G9SE-201's two both drive the laser's loops"
+  "spare_output": "needs a third safety output for the coils: the third NO contact of the LG5925 or the PNOZ s4, or one of the SC10-2roe's six; the G9SE-201's two both drive the laser's loops"
  },
  "notes": [
   "The whole chain's DCavg is capped by series masking (ISO/TR 24119); the lid alone would be 99 %.",
-  "The B10D values give MTTFD far above the 100-year cap, so the operations-per-year estimate doesn't change the result until the lid opens more than about 600 times a working day, and the contactors' durability doesn't matter above about 25,000 operations.",
+  "The B10D values give MTTFD far above the 100-year cap, so the operations-per-year estimate doesn't change the PL until the lid opens more than about 600 times a working day. T10D binds first: the switch outlasts the 20-year mission time up to about 300 openings a working day, and the contactors do if their electrical durability (B10) is at least about 50,000 operations (MTTFD alone needs 25,000). Past either, replace the part at T10D.",
   "IPG may say whether cutting the laser's mains at each lid opening is acceptable; if not, ask for the loops' rating instead."
  ]
 }

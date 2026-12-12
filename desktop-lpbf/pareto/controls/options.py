@@ -974,28 +974,34 @@ def build(G, gate_src, pb, reads):
     assert len(kk_pass) == len(kk) >= 2
     ok, note = gate_eval(G, "CTL-OUT-2K", {"interlocks": {"achieved_pl": "d"}})
     add(option_id="CTL-OUT-2K", area="controls",
-        description="Two contactors in series in the laser's 120 V feed (a small box on its cord: inlet from the "
-                    "laser's circuit, outlet for the laser), coils on the safety relay's third safety output, "
+        description="Two contactors in series in the laser's supply, 120 V (or 208 V in plan C): a small box on its "
+                    "cord, with an inlet from the laser's circuit and an outlet for the laser; coils on the safety "
+                    "relay's third safety output, "
                     "their mirror contacts in series in its feedback loop, so a welded one blocks the next reset",
         vendor="Digi-Key (contactors); box, inlet and outlet estimated", part_numbers="Schneider LC1D09BD (x2)",
-        qty=2, cost_low_usd=round(2 * k, 2), cost_exp_usd=round(2 * k + 60, 2), cost_high_usd=round(2 * k + 150, 2),
+        qty=2, cost_low_usd=round(2 * k + 60, 2), cost_exp_usd=round(2 * k + 100, 2),
+        cost_high_usd=round(2 * k + 150, 2),
         lead_days_low=3, lead_days_exp=5, lead_days_high=10, byu_hours=hk[1], safety_pass=ok,
         safety_notes=note + "; output stage Category 3, MTTFD high, DC 99 % by readback: the function reaches PL d "
                             "whatever the laser's loops are rated (pl_estimate.py)",
         function_metrics=metrics(circuits_needed=0,
-                                 peak_current="8.8 A at 120 V through the contacts (the laser's own draw; LC1D09: "
-                                              "9 A AC-3); coil current not read, check it against the relay output",
+                                 peak_current="8.8 A at 120 V through the contacts, or 5.1 A at 208 V (the "
+                                              "laser's own draw; LC1D09: 9 A AC-3); the laser's inrush and the coil "
+                                              "current weren't read: check them against the contactor's making "
+                                              "capacity and the relay output",
                                  integration_hours=hrs(hk), function_pl="d (pl_estimate.py)",
                                  interlock_check=kk_text,
                                  mttfd_per_contactor_years=ple["outputs"]["YLR loops + two contactors with mirror "
                                                                           "contacts"]["mttfd_per_contactor_years"],
-                                 spare_output="LG5925's third NO or the SC10-2roe; the G9SE-201 has none spare"),
+                                 spare_output="the third NO of the LG5925 or the PNOZ s4, or one of the "
+                                              "SC10-2roe's six; the G9SE-201 has none spare"),
         status="estimate", source_url=rk["url"], read_utc=rk["read_utc"],
         notes=f"LC1D09BD ${k:.2f} each, {rk['stock_or_lead']} (Digi-Key, opened); TeSys D contactors have N/C "
               "mirror contacts under IEC 60947-4-1 (Schneider FAQ FA136111, opened; check the terminal on the data "
-              "sheet). Box, inlet, outlet and cable $60-150 (estimate). The laser restarts after each lid opening, "
-              "so ask IPG first (CTL-OUT-IPG). With this stage a one-loop laser's PL no longer rests on its own "
-              "loop either. Not in the bundles' totals.")
+              "sheet). Box, inlet, outlet and cable $60-150, $100 expected (estimate). The laser restarts after "
+              "each lid opening, so ask IPG first (CTL-OUT-IPG). With this stage a one-loop laser's PL no longer "
+              "rests on its own loop either, but a welded relay output 1 or 2 then goes undetected "
+              "(out/interlock-bought.txt), so it needs a proof test. Not in the bundles' totals.")
 
     # ---------------- O2 and pressure ----------------
     o2 = [("CTL-O2-TRACE-AO3000-USED", "ao3000_used", "Alpha Omega Series 3000 trace O2 analyzer, used (eBay): "
@@ -1302,7 +1308,7 @@ def build(G, gate_src, pb, reads):
                      "CTL-PANEL-SHOP": "UL 508A panel shop, lab PC, borrowed circuits",
                      "CTL-IO-CLICK": "CLICK I/O, lab PC, borrowed circuits",
                      "CTL-PC-QCT1250": "as drawn, base Dell PC",
-                     "CTL-PC-QCT1250-FAST": "as drawn, the Dell that arrives Dec 17",
+                     "CTL-PC-QCT1250-FAST": "as drawn, the 5-day Dell",
                      "CTL-PC-LAB": "as drawn, lab spare PC, borrowed circuits",
                      "EL-CIRC-BORROW": "as drawn, lab spare PC, borrowed circuits",
                      "EL-CIRC-C": "as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit)"}

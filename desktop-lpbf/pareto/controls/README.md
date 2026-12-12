@@ -3,8 +3,9 @@
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
 There are 92 rows. The 61 that change something the safety run's gate (`gate.py` 1.10) models were checked with it
-(57 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
-and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
+(57 calls). Two more, the plug lockouts and the 12 AWG cord, are marked as passing without a call, because they are
+what the gate's baseline already assumes; the other 29 change nothing it models. Eight fail the gate: four on
+purpose, kept so the reason is on record, and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
 ([`reads.csv`](reads.csv), 130 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
@@ -88,8 +89,8 @@ gives is labeled an estimate.
    | As drawn, lab spare PC, borrowed circuits (or plan C) | Jan 5 | Jan 14-15 |
    | Premade cables (−5 h of cabinet work) | Jan 5 | Jan 14-15 |
    | CLICK PLC as the I/O node (+14 h) | Jan 7 | Jan 19 |
-   | The Dell config that arrives by Dec 17 ($2,482), new cabinet circuit | Jan 5 | Jan 21 |
-   | The Dell base config ($1,010), which arrives by **Jan 12** | Jan 5 | Jan 27 |
+   | The 5-day Dell config ($2,482; Dec 17 if ordered today, Dec 19 from the Dec 14 order), new cabinet circuit | Jan 5 | Jan 21 |
+   | The Dell base config ($1,010): Jan 12 if ordered today, **Jan 14** from the Dec 14 order | Jan 5 | Jan 27 |
    | UL 508A panel shop (3-6 weeks, estimate) | Jan 26 | Feb 4 |
 
    The first date in each pair assumes another pair of hands builds the cabinet; the second assumes the schedule's own
@@ -109,7 +110,7 @@ gives is labeled an estimate.
    | Function | Pick | Expected cost | Lead | Alternatives that pass the gate |
    |---|---|---:|---:|---|
    | Scan card | used RTC4 PCIe (eBay, parts.csv L5b) | $433.80 | 7 | other used RTC4s ($615-765); RTC5 + converter ($2,521, estimate); open XY2-100 board ($152, +139 h); JCZ board ($200, +37 h) |
-   | PC | a lab spare with a free PCIe slot | $0 (estimate) | 1 | retail tower ($980, estimate); Dell QCT1250 ($2,482, arrives by Dec 17); the base config ($1,010) arrives by Jan 12 |
+   | PC | a lab spare with a free PCIe slot | $0 (estimate) | 1 | retail tower ($980, estimate); Dell QCT1250 ($2,482, 5 days: Dec 17 if ordered today); the base config ($1,010) takes a month (Jan 12 if ordered today) |
    | I/O | Pi 5 node with MCC HATs, as drawn | $1,000 | 7 | CLICK PLC ($1,256); LabJack T7 ($743); USB-2408 ($829); Opta ($551, estimate); Revolution Pi ($1,750, estimate); groov RIO ($2,490) |
    | Safety relay and station | Omron G9SE-201 (Digi-Key 218 in stock at $275.29) + the IDEC station | $1,000 | 5 | Dold LG5925 ($867.71 with the station; the safety run's cheaper pick), PNOZ s4, LG5924, SC10-2roe, XS26 |
    | Interlock switches | 2 × D4NS-2CF + keys, 4 × 67L075 | $264.12 | 5 | IDEM INCH-3-223001 + keys ($164.44; the safety run's cheaper pick, same wiring); plain reed switches fail LAS-06 |
@@ -122,8 +123,9 @@ gives is labeled an estimate.
    12 AWG cord and the plug lockouts. That is $3,406 without the parts the safety run also prices. BYU work comes to
    111 h (69-186 h, estimates): `hours.py`'s 106 h for the whole design, plus the circuit request's 1.5 h, the
    supplies' 2 h, the lab PC's 2 h of clearing and set-up, and the lockouts. Every bundle's totals are in
-   [`controls-schedule.md`](out/controls-schedule.md); a new cabinet circuit and the Dell that arrives Dec 17 bring
-   it to $10,482.
+   [`controls-schedule.md`](out/controls-schedule.md); a new cabinet circuit and the 5-day Dell bring it to
+   $10,482. The safety run's LG5925 and IDEM switches bring it to $5,768 ($5,162-7,078) with the same dates, and the
+   LG5925 has the third safety output that item 6's contactor stage needs, so those are what Day 0 orders.
 
    **Check the RTC4 driver on the PC first.** SCANLAB's current RTC4 software package (release 2023-11-02, DLL
    460; [`reads.csv`](reads.csv) `scanlab_rtc4_sw`) lists drivers for 32- and 64-bit Windows 10, 8, 7, Vista, XP and
@@ -168,15 +170,20 @@ gives is labeled an estimate.
    category, PL or reliability. Two loops into one device count as two channels only if its maker says so, and a
    function's PL is limited by its weakest subsystem, so the function's PL is unknown. Two ways to PL d:
    - ask IPG with the order for the loops' category and PFHD ([`CTL-OUT-IPG`](options.csv), $0);
-   - or put two contactors in series in the laser's 120 V feed, opened by the relay's third safety output, with
-     their mirror contacts in its feedback loop, so a welded one blocks the next reset
+   - or put two contactors in series in the laser's supply (120 V, or 208 V in plan C), opened by the relay's
+     third safety output, with their mirror contacts in its feedback loop, so a welded one blocks the next reset
      ([`CTL-OUT-2K`](options.csv): two Schneider LC1D09BD at $128.43 each, 264 at Digi-Key, plus a small box on
-     the laser's cord, about $317 and 4.5 h, estimates). This is the output stage of the IFA's Example 17, and it
-     makes the PL independent of the laser, for one-loop lasers too. The bought-chain check covers it: with the
+     the laser's cord, about $357 and 4.5 h, estimates). This is the contactor stage of the IFA's Examples 17 and
+     18 (and the mains contactor of its Example 10), and a published two-contactor case reaches PL d
+     ([Poisson et al. 2016](https://doi.org/10.1016/j.ress.2016.07.016), found through
+     [Edison](edison/laser-interlock-output/answer.md); the paper wasn't opened). It makes the PL independent of
+     the laser, for one-loop lasers too, though with one loop a welded relay output 1 or 2 goes undetected, so that
+     build needs a proof test. Edison also found no fiber-laser maker's PL declaration for an interlock, which
+     isn't evidence that none exists. The bought-chain check covers it: with the
      YLR's two loops and the LG5925, SC10-2roe or PNOZ s4, all 1,048,576 transitions pass and all 19 single faults
      are safe and detected, welded contactors included ([`interlock-bought.txt`](out/interlock-bought.txt)). It needs a relay with a third safety output
-     (the LG5925 or the SC10-2roe; the G9SE-201's two drive the loops), and the laser restarts after each lid
-     opening, so ask IPG first. Neither row is in the bundles' totals.
+     (the LG5925, the PNOZ s4 or the SC10-2roe; the G9SE-201's two drive the loops), and the laser restarts after
+     each lid opening, so ask IPG first. Neither row is in the bundles' totals.
 7. **Software: the YLR-300-AC driver is written and tested against a simulated unit.**
    [`ftctl/hw/ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py) talks to the laser over RS-232
    (57,600 8N1) or Ethernet (TCP 10001), with power set by the scan card's analog output (as drawn) or by serial
@@ -275,13 +282,16 @@ stage ([`CTL-OUT-2K`](options.csv)) and a relay with a third safety output.
 Order from stock on day 0:
 - the cabinet's parts, with the enclosure from AutomationDirect;
 - the right-sized supplies (EL-PSU-RIGHT, or EL-PSU-RIGHT-DIN if the rail layout is to stay as drawn);
-- the G9SE-201 and the station;
-- the D4NS switches;
+- the Dold LG5925 and the station, rather than the G9SE-201: it has the third safety output the contactor stage
+  needs if IPG gives no rating, and with the IDEM switches the staged bundle comes to $5,768 instead of $6,000, with
+  the same dates ([`controls-schedule.md`](out/controls-schedule.md));
+- the IDEM INCH-3-223001 switches and keys (or the D4NS, the same wiring);
 - the MCC HATs (Digi-Key had 49 MCC 128s);
 - a 12 AWG cord with a 5-20P;
 - two plug lockouts.
 
-Use a lab spare PC, or buy one at a store. Don't order the base Dell, which arrives by Jan 12.
+Use a lab spare PC, or buy one at a store. Don't order the base Dell: ordered today it arrives Jan 12 (Jan 14 from a
+Dec 14 order), which puts first coupons at Jan 27.
 
 Add "control cabinet built and checked" to `flat/`'s schedule. Start it when the panel parts arrive (about Dec 21),
 and do the FT-0 part first: the panel, the heaters and the I/O for O₂, pressure and the argon valves (about 38 h).
@@ -340,8 +350,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **The lid function's PL d** (the gate's `achieved_pl`, every design's) rests on the YLR's two interlock loops,
   which no IPG document found rates (item 6, [`pl-estimate.md`](out/pl-estimate.md)). Ask IPG with the order
   ([`CTL-OUT-IPG`](options.csv)). If IPG gives no rating, add the contactor stage ([`CTL-OUT-2K`](options.csv),
-  about $317 and 4.5 h, estimates) with a relay that has a third safety output: the safety run's cheaper LG5925
-  has one; the G9SE-201 as drawn doesn't. The same applies to every assembled design with a bought laser whose
+  about $357 and 4.5 h, estimates) with a relay that has a third safety output: the safety run's cheaper LG5925
+  has one, as do the PNOZ s4 and the SC10-2roe; the G9SE-201 as drawn doesn't. So order the LG5925 on day 0. The same applies to every assembled design with a bought laser whose
   maker doesn't rate its interlock.
 - **The laser runs near its limit.** The process run's fastest AlSi10Mg set needs 297 W, 99 % of the
   YLR-300-AC (item 7). The laser's own circuit (13.3 A with the PC and monitor) doesn't change with the set.
@@ -407,7 +417,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   disconnect for a hardwired circuit, and 1.10 Facilities' confirmation for a new circuit that E1.0 assigns to an instrument;
   every circuit here gives its receptacle rating and E1.0 assignment and is cord-and-plug, and no new circuit here is
   one E1.0 assigns, so each passes on the numbers, not on a default. `schedule.py` also merges each bundle's rows into one design and checks that, over every
-  area. All ten bundles pass ([`controls-schedule.md`](out/controls-schedule.md)).
+  area. All ten bundles pass ([`controls-schedule.md`](out/controls-schedule.md)), on the gate baseline's
+  `achieved_pl = "d"`, which item 6 shows isn't established until IPG rates the laser's loops or the contactor
+  stage goes in.
 - **Reads** ([`reads.csv`](reads.csv)): opened pages (WebFetch), the lab Pi rig (headed Chrome through a lab Pi) for
   sites that block the runner, and a price agent. The `how` column says which. Sites that blocked or needed an
   account were stopped at once, without retrying: eBay (403, even through the rig), Digi-Key (a bot check through
@@ -423,21 +435,26 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   - The cabinet is ready when the parts are in plus the hours divided by (people × 6 productive h a day), in working
     days (estimates).
 - **Interlock check** ([`interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py)): a contact-level
-  model of the bought chain. It covers 7 devices × 2 channels, the relay's monitoring and latch, the laser's
+  model of the bought chain. It covers 7 devices × 2 channels (from FT-1's interlock drawing, which has two lid
+  switches, lid A and lid B; the CAD has one lid switch and one on the beam tube. One switch fewer in series only
+  removes behaviors and masking, so the model is a conservative superset and its passes hold for one lid switch), the relay's monitoring and latch, the laser's
   loops, and the two-contactor stage on a third safety output (K5 and K6 with their mirror contacts in the relay's
   feedback loop, checked only with relays that have that output). From every reachable state (4), it tries every combination of the 14 contacts (2^14) with every combination
   of RESET, START, EMON and LASERON (16). It also injects every single fault: each contact stuck closed and each
   relay output welded. The glovebox run repeats this with 10 devices (2^20 contact states, 67,108,864 transitions)
-  and also records which faults stay hidden when devices that open together in use (the lid's two switches, the two
+  and also records which faults stay hidden when devices that open together in use (the lid's switches, the two
   caps) are opened together. The own-input runs model a controller with one two-channel input per group, each with
   its own latch. They enumerate each input's channel states rather than every contact, which is exact because the
   controller sees only each input's two channel ANDs; a contact-level run on a small chain gives the same states
   and results.
 - **PL estimate** ([`pl_estimate.py`](pl_estimate.py)): the lid function as input, logic and output subsystems,
-  with the formulas of the IFA's report (MTTFD from B10D, the 100-year cap, symmetrizing two channels, and Table
-  6.7 for subsystems in series), and its worked Examples 17 and 18 for what Category 3 with high MTTFD and low or
-  medium coverage reaches. The operations per year (the lid opened up to 20 times a working day) and the
-  contactors' durability are estimates; both are far from changing the result.
+  with the formulas of the IFA's report (MTTFD and T10D from B10D, the 100-year cap on each channel, symmetrizing
+  the two channels, and Table 6.7 for subsystems in series, the approximation for when their PFHD values aren't
+  known). Its worked Examples 17 and 18 reach PL d at Category 3 with high MTTFD and only low coverage, so medium
+  coverage does at least as well. The operations per year (the lid opened up to 20 times a working day) and the
+  contactors' durability are estimates; T10D, the tighter of the two limits, changes the answer only past about
+  300 lid openings a working day, or for contactors rated below about 50,000 operations. Edison checked the
+  approach ([`edison/laser-interlock-output/`](edison/laser-interlock-output/answer.md), task c4e35751).
 - **Driver** ([`ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py),
   [`test_ylr_ac.py`](../../fast-track/control/tests/test_ylr_ac.py)). The interfaces come from IPG's YLR data sheet
   (rev 2/26) and the YLR-series command set already in `ftctl/hw/ipg.py`. The TCP port is the one two MIT-licensed
@@ -494,7 +511,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | [`pl_estimate.py`](pl_estimate.py) → [`out/pl-estimate.md`](out/pl-estimate.md), `.json` | the lid function's PL by subsystem (ISO 13849-1, IFA method); `options.py` runs it |
 | [`cabinet_fit.py`](cabinet_fit.py) → [`out/cabinet-fit.md`](out/cabinet-fit.md), `.json` | the DIN-rail supplies' ventilation clearance on the back panel (2-D, from the CAD's numbers) |
 | [`out/lasers.txt`](out/lasers.txt) | the laser presets and what each needs (`python -m ftctl lasers`) |
-| [`edison/`](edison/) | two Edison rubber-duck queries with their answers and every artifact: wiring hours and a panel's full-load current (`wiring-hours-and-fla/`), series fault masking (`series-fault-masking/`) |
+| [`edison/`](edison/) | three Edison rubber-duck queries with their answers and every artifact: wiring hours and a panel's full-load current (`wiring-hours-and-fla/`), series fault masking (`series-fault-masking/`), and crediting the laser's interlock loops as the output stage (`laser-interlock-output/`) |
 | `../../fast-track/control/ftctl/hw/ylr_ac.py`, `ftctl/lasers.py`, `ftctl/interlock_bought.py`, `tests/test_ylr_ac.py`, `tests/test_interlock_bought.py` | the software, additive to `ftctl` |
 
 Rebuild: `python3 interlock_run.py && python3 cabinet_fit.py && python3 power_budget.py && python3 options.py && python3 schedule.py &&

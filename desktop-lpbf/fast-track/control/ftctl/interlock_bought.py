@@ -182,7 +182,7 @@ def _armed(R, L, contacts_list, welded, k5w, k6w=False):
 def single_faults(relay: str, laser: str, devices=None, cycles=None) -> List[dict]:
     """Each contact stuck closed, each relay output welded, K5 welded: does every demand stop the beam, and is the
     fault found when the device is operated alone (otherwise it can accumulate)? `cycles` names groups of devices
-    that open together in normal use (default: the lid's two switches); each gets a detected_by_<name> field."""
+    that open together in normal use (default: the model's two lid switches); each gets a detected_by_<name> field."""
     R, L = RELAYS[relay], LASERS[laser]
     devices = devices or DEVICES
     contacts_list = [(d, ch) for d in devices for ch in (1, 2)]
