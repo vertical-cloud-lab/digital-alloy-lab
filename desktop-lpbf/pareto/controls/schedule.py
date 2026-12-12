@@ -8,9 +8,11 @@ The schedule is fast-track/flat's (`flat/out/schedule_flat.json`, written by fla
 The schedule has no task for building and wiring the cabinet itself, and it carries the laser's circuit as "208/240 V
 circuit for the laser" (3-15 working days, fast_track.py COMMON). This script puts the controls work next to it:
   circuits ready = order day + the circuit plan's lead (the gate's CIRCUIT_CONFIRM / CIRCUIT_NEW weeks);
-  parts ready    = order day + the longest lead among the bundle's parts (options.csv, calendar days);
-  cabinet ready  = parts ready + the bundle's BYU hours (hours.py; less the hours the schedule already carries)
-                   / (people x productive hours a day), in working days.
+  parts ready    = order day + the longest lead among the parts the panel is built from (options.csv, calendar
+                   days); the O2 analyzer, the scan card and the interlock switches plug in at the end (LATE);
+  cabinet ready  = the later of: parts ready + the bundle's BYU hours (hours.py; less the hours the schedule already
+                   carries) / (people x productive hours a day), and the last LATE part + half a working day to hook
+                   it up; in working days.
 Productive hours a day (6) and the crew are estimates.
 
 Two knock-ons on first coupons are given. "Parts limit": the latest of the lateness figures, in working days, as if a
@@ -41,6 +43,9 @@ H_PER_DAY = 6.0                         # productive hours a person a day (estim
 # pressure and the argon valves (about 20 of io-list.csv's 78 points: IO_FT0 of the I/O node's hours, estimate); the
 # rest (stages, recoater, vibrator, the remaining I/O, scan and laser wiring) is needed by "FT-1 re-commission".
 IO_FT0 = 0.3
+# Parts that connect by cable once the panel is built, so they don't hold the start of the wiring
+LATE = ("CTL-O2-TRACE-AO3000-USED", "CTL-SCAN-RTC4-L5B", "CTL-ILK-D4NS")
+HOOKUP_WD = 0.5
 # hours the schedule already carries as tasks of its own (they are not added again): "S2 interlocks wired and proven"
 # (1-2 days, two people) covers the safety subsystem; "FT-1 re-commission" (1-2 days) covers the supervisor bring-up.
 IN_SCHEDULE = ("safety", "pc")
@@ -135,8 +140,12 @@ def plan(bundle: dict, opts: dict, d: dict, tasks: dict, hol, people: int, case:
     laser_circ = order + dt.timedelta(days=lc[case])
     cab_circ = order + dt.timedelta(days=cc[case])
     circ_ready = max(laser_circ, cab_circ)
-    parts_lead = max(int(float(opts[p][lead_key])) for p in bundle["parts"] if opts[p][lead_key] != "")
-    parts_ready = order + dt.timedelta(days=parts_lead)
+    def lead(ps):
+        return max((int(float(opts[p][lead_key])) for p in ps if opts[p][lead_key] != ""), default=0)
+    parts_ready = order + dt.timedelta(days=lead([p for p in bundle["parts"] if p not in LATE]))
+    late_parts = [p for p in bundle["parts"] if p in LATE]
+    late_ready = order + dt.timedelta(days=lead(late_parts)) if late_parts else parts_ready
+    last_part = max(late_parts, key=lambda p: int(float(opts[p][lead_key])), default="")
     pc = opts[bundle["pc"]]
     pc_ready = order + dt.timedelta(days=int(float(pc[lead_key])))
     dh = hours.design_hours(**bundle["h"])
@@ -147,8 +156,9 @@ def plan(bundle: dict, opts: dict, d: dict, tasks: dict, hol, people: int, case:
     else:
         h_ft0 = h
     build_days = h / (people * H_PER_DAY)
-    cab_ready = workday_add(parts_ready, h_ft0 / (people * H_PER_DAY), hol)
-    rest_ready = workday_add(parts_ready, build_days, hol)
+    hooked = workday_add(late_ready, HOOKUP_WD, hol)
+    cab_ready = max(workday_add(parts_ready, h_ft0 / (people * H_PER_DAY), hol), hooked)
+    rest_ready = max(workday_add(parts_ready, build_days, hol), hooked)
     need = {
         "laser on a circuit, scan card and PC (S1 checks start)": workday_index(
             order, tasks["S1 guide-laser and scanner checks"]["start"], hol),
@@ -181,6 +191,7 @@ def plan(bundle: dict, opts: dict, d: dict, tasks: dict, hol, people: int, case:
     fc_crew = workday_add(fc, late_crew, hol) if late_crew else fc
     return dict(circuits=bundle["circuits"], circ_ready=f"laser {laser_circ:%b %d}, cabinet {cab_circ:%b %d}",
                 laser_circuit_ready=str(laser_circ), cabinet_circuit_ready=str(cab_circ), parts_ready=str(parts_ready),
+                late_parts_ready=str(late_ready), last_late_part=last_part,
                 pc_ready=str(pc_ready), build_hours=round(h, 1), build_workdays=round(build_days, 1),
                 cabinet_ready=str(cab_ready), cabinet_rest_ready=str(rest_ready), ft0_hours=round(h_ft0, 1),
                 need={k: str(v) for k, v in need.items()},
@@ -207,7 +218,7 @@ def main():
              f"2 people). BYU hours exclude the safety chain and the supervisor bring-up, which the schedule already "
              f"carries; {H_PER_DAY:.0f} productive hours a person a day (estimate). Slack is calendar days: negative = "
              f"late.", "",
-             "| Bundle | Circuits | Case | Crew | Circuits ready | PC ready | Parts in | Cabinet hours | Cabinet "
+             "| Bundle | Circuits | Case | Crew | Circuits ready | PC ready | Panel parts in / last plug-in part | Cabinet hours | Cabinet "
              "ready for FT-0 / all | Slack: S1 (laser, card, PC) | Slack: FT-0 heat | Slack: FT-1 re-commission | "
              "First coupons: schedule -> parts limit -> same crew |",
              "|---|---|---|---:|---|---|---|---:|---|---:|---:|---:|---|"]
@@ -216,7 +227,8 @@ def main():
             case, crew = key.split("/")
             s1, ft0, ft1 = list(r["slack_days"].values())
             lines.append(f"| {name} | {r['circuits']} | {case} | {crew} | {r['circ_ready']} | {r['pc_ready']} | "
-                         f"{r['parts_ready']} | {r['build_hours']} | {r['cabinet_ready']} / {r['cabinet_rest_ready']} | "
+                         f"{r['parts_ready']} / {r['late_parts_ready']} | {r['build_hours']} | "
+                         f"{r['cabinet_ready']} / {r['cabinet_rest_ready']} | "
                          f"{s1:+d} | {ft0:+d} | {ft1:+d} | "
                          f"{r['first_coupons_schedule']} -> {r['first_coupons_with_controls']} -> "
                          f"{r['first_coupons_same_crew']} |")

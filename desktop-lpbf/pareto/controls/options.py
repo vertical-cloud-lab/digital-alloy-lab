@@ -640,6 +640,30 @@ def build(G, gate_src, pb, reads):
                "Sale'."))
 
     # ---------------- safety logic and devices ----------------
+    # the bought chain's check (fast-track/control/ftctl/interlock_bought.py -> out/interlock-bought.json)
+    ilk = json.loads((OUT / "interlock-bought.json").read_text())["results"]
+    ilk_model = {"CTL-SAFE-G9SE": "G9SE-201", "CTL-SAFE-PNOZS4": "PNOZ s4", "CTL-SAFE-LG5924": "LG5924",
+                 "CTL-SAFE-SC10": "SC10-2roe"}
+
+    def ilk_res(oid, laser):
+        return next(r for r in ilk if r["relay"] == ilk_model[oid] and r["laser"] == laser)
+
+    def ilk_metric(oid):
+        if oid not in ilk_model:
+            return "not modeled (a programmable safety controller: its logic is BYU's program; check it the same way)"
+        return "; ".join(f"{lz}: {ilk_res(oid, lz)['verdict'].split(',')[0]} ({ilk_res(oid, lz)['transitions']:,} "
+                         f"transitions)" for lz in ("2 loops", "1 loop + K5", "1 loop"))
+
+    def ilk_note(oid):
+        if oid not in ilk_model:
+            return ("not in the bought-chain check (interlock_bought.py models fixed-logic relays; a programmable "
+                    "controller's logic is BYU's program and needs the same check once written)")
+        r2 = ilk_res(oid, "2 loops")
+        return (f"bought-chain check (ftctl/interlock_bought.py, out/interlock-bought.txt): with the YLR's two "
+                f"interlock loops, all {r2['transitions']:,} transitions keep emission off with any contact open, "
+                f"and all {r2['single_faults']} single faults are safe and detected; a one-loop laser needs K5 with "
+                f"feedback and a proof test (a welded first output goes undetected), and fails without K5")
+
     station = 1000 - 275.29        # S1 less its G9SE-201 (parts.csv S1: G9SE-201 $275.29)
     for oid, key, kind, part, pl, desc, price, lead, hk, extra in (
             ("CTL-SAFE-G9SE", "omron_g9se_dk", "safety_relay", "Omron G9SE-201", "e",
@@ -670,10 +694,10 @@ def build(G, gate_src, pb, reads):
         add(option_id=oid, area="controls", description=desc, vendor=r["vendor"], part_numbers=part, qty=1,
             cost_low_usd=round(cost[0], 2), cost_exp_usd=round(cost[1], 2), cost_high_usd=round(cost[2], 2),
             lead_days_low=lead[0], lead_days_exp=lead[1], lead_days_high=lead[2], byu_hours=h["own"][1],
-            safety_pass=ok, safety_notes=note + "; the bought chain's 1,048,576-transition check: see "
-                                                "interlock_bought.py (stage 3)",
+            safety_pass=ok, safety_notes=note + "; " + ilk_note(oid),
             function_metrics=metrics(circuits_needed=0, peak_current="<0.2 A at 24 V (Class 2 supply)",
-                                     integration_hours=hrs(h["own"]), pl=f"PL {pl} (maker)", reset="manual"),
+                                     integration_hours=hrs(h["own"]), pl=f"PL {pl} (maker)", reset="manual",
+                                     interlock_check=ilk_metric(oid)),
             status="quote", source_url=r["url"], read_utc=r["read_utc"],
             notes=f"{extra} Cost adds S1's station and stack light (${station:.2f}, parts.csv S1).")
     ok, note = gate_eval(G, "CTL-SAFE-PLC", {"interlocks": {"logic": {"part": "AutomationDirect CLICK PLUS",
@@ -780,11 +804,15 @@ def build(G, gate_src, pb, reads):
     for oid, hk, desc, cost, lead, status, vend, src, note_extra in (
             ("CTL-PANEL-DIY", "panel_diy", "Control cabinet built at BYU as drawn (parts.csv C6: Saginaw 24 x 24 x 8 "
              "in., back panel, rails, duct, Q1-Q4, glands, stand), to UL 508A practice", (1000, 1250, 1500),
-             (5, 10, 21), "quote", "Solutions Direct (Saginaw) + AutomationDirect + Digi-Key + McMaster",
-             reads["cabinet_c6"]["url"], "parts.csv C6 price range"),
+             (3, 6, 12), "quote", "AutomationDirect (Saginaw) + Digi-Key + McMaster",
+             reads["sce24el2408lp_ad"]["url"], "parts.csv C6 price range. Lead: AutomationDirect's Saginaw "
+             f"SCE-24EL2408LP ${reads['sce24el2408lp_ad']['price_usd']} ({reads['sce24el2408lp_ad']['stock_or_lead']}) "
+             f"and SCE-24P24 subpanel ${reads['sce24p24_ad']['price_usd']} ({reads['sce24p24_ad']['stock_or_lead']}), "
+             "read today; transit to Provo 2-5 days and the rails, duct, terminals and breakers from stock are "
+             "estimates. The back panel can be wired on the bench before the box arrives"),
             ("CTL-PANEL-PREMADE", "panel_diy_premade", "As drawn, with bought made-up cables (2 molded DB25, 4 M12 "
              "cordsets, a molded mains cord) in place of 6 of the 14 field cables",
-             (1000 + harness[0], 1250 + harness[1], 1500 + harness[2]), (5, 10, 21), "quote",
+             (1000 + harness[0], 1250 + harness[1], 1500 + harness[2]), (3, 6, 12), "quote",
              "as C6 + Digi-Key (L-com) + Phoenix Contact / Murrelektronik", reads["db25_dk"]["url"],
              f"C6 $1,000-1,500 (parts.csv) + harnesses ${harness[0]:.0f}-{harness[2]:.0f}: DB25 10 ft "
              f"${reads['db25_dk']['price_usd']} (Digi-Key, {reads['db25_dk']['stock_or_lead']}) or "
@@ -809,8 +837,129 @@ def build(G, gate_src, pb, reads):
                                                                       "(expected; negative = saved in the I/O, safety, "
                                                                       "heater, laser and scan rows)",
                                      design_total_hours=hrs(h["design_total"])),
-            status=status, source_url=src, read_utc="2026-12-12T07:00Z",
+            status=status, source_url=src,
+            read_utc="2026-12-12T07:00Z" if hk == "panel_shop" else reads["sce24el2408lp_ad"]["read_utc"],
             notes=f"{note_extra}. Hours: {HOURS_URL}.")
+
+    # ---------------- software: ftctl for each laser and scan card ----------------
+    # Laser rows carry the laser's whole interface (hours.py's laser subsystem: wiring, checkout and software; no other
+    # row counts it: EL-LASER-* has only the plug-in). Scan-card software is already inside CTL-SCAN-*'s hours, so the
+    # CTL-SW scan rows show it with byu_hours 0, so it is not counted twice. Each laser's
+    # interface facts come from fast-track/control/ftctl/lasers.py; the YLR-AC driver and its simulated unit are
+    # fast-track/control/ftctl/hw/ylr_ac.py with tests/test_ylr_ac.py (114 ftctl tests pass, 16 of them new).
+    ctl = HERE.parents[1] / "fast-track" / "control"
+    sys.path.insert(0, str(ctl))
+    from ftctl import lasers as FL  # noqa: E402
+    blob = f"{REPO_URL}/fast-track/control/ftctl"
+    sw_lasers = (
+        ("CTL-SW-YLR-300-AC", "ylr-300-ac", "laser_ylr_ac", "simulation", f"{blob}/hw/ylr_ac.py",
+         "Driver written and tested against its simulated unit (RS-232 and TCP). `python -m ftctl simulate --laser "
+         "ylr-300-ac` runs the as-drawn program: its highest power, 255 W, is 85 % of 300 W."),
+        ("CTL-SW-YLR-200-AC", "ylr-200-ac", "laser_ylr_ac", "simulation", f"{blob}/hw/ylr_ac.py",
+         "Same driver. `simulate --laser ylr-200-ac` refuses the as-drawn program (it needs 255 W), so a 200 W unit "
+         "needs the process run's lower-power parameter set first."),
+        ("CTL-SW-YLR-500-AC", "ylr-500-ac", "laser_ylr_ac", "simulation", f"{blob}/hw/ylr_ac.py",
+         "Same driver; 208/240 V only (IPG data sheet 2/26)."),
+        ("CTL-SW-YLR-400-SM-EOS", "ylr-400-sm-eos", "laser_ylr_sm_eos", "simulation", f"{blob}/hw/ipg.py",
+         "ftctl's existing IpgYlr backend (the unit bought before Dec 11); the YLR-AC driver's checks apply."),
+        ("CTL-SW-YLM-AC", "ylm-ac", "laser_ylm", "estimate", f"{blob}/lasers.py",
+         "No backend yet; IPG's YLM interface manual was not read."),
+        ("CTL-SW-SPI-QUBE-AC", "spi-qube-ac", "laser_spi", "estimate", f"{blob}/lasers.py",
+         "No backend yet; SPI's interface manual was not read."),
+        ("CTL-SW-JPT-CW", "jpt-cw", "laser_analog_only", "estimate", f"{blob}/lasers.py",
+         "Analog-only lasers need no serial driver, but the supervisor loses the laser's status bits; the I/O node "
+         "reads its alarm pin instead."),
+        ("CTL-SW-RAYCUS-C", "raycus-c", "laser_analog_only", "estimate", f"{blob}/lasers.py", "As JPT."))
+    for oid, lid, hk, status, url, extra in sw_lasers:
+        o = FL.OPTIONS[lid]
+        oh = hours.option_hours(hk)
+        sh, own = oh["software"], oh["own"]
+        one_loop = o["interlock"].startswith("1 loop")
+        add(option_id=oid, area="controls",
+            description=f"Laser interface for the {o['name']}: ftctl backend ({o['backend']}) and its wiring",
+            vendor="BYU (ftctl, this repo)",
+            part_numbers=f"ftctl.lasers preset '{lid}'", qty=1, cost_low_usd=0, cost_exp_usd=0, cost_high_usd=0,
+            lead_days_low=0, lead_days_exp=0, lead_days_high=0, byu_hours=own[1], safety_pass="na",
+            safety_notes=("Software only requests emission: the hardware chain (CTL-SAFE-*) opens the laser's "
+                          "interlock. " + ("A one-loop laser needs K5 with feedback on the relay's second output "
+                                           "(interlock_bought.py: safe on any single fault, but a welded first output "
+                                           "goes undetected without a proof test)." if one_loop else
+                                           "Two interlock loops, as the bought chain check assumes (confirm on the "
+                                           "unit).")),
+            function_metrics=metrics(integration_hours=hrs(own), software_hours=hrs(sh), backend=o["backend"],
+                                     power_path=o["power_path"],
+                                     interlock=o["interlock"], supply=o["supply"],
+                                     p_max_W=FL.preset(lid).p_max_W),
+            status=status, source_url=url, read_utc="2026-12-12T07:34Z",
+            notes=f"{extra} Software work: {o['work']}. byu_hours is the laser's whole interface (wiring, checkout "
+                  f"and software; hours.py's laser subsystem), all estimates ({HOURS_URL}).")
+    sw_scan = (
+        ("CTL-SW-RTC4", "scan_rtc4", "simulation", f"{blob}/hw/rtc4.py",
+         "ftctl/hw/rtc4.py exists, checked against SCANLAB's RTC4expl.h; on arrival: the card's DLL and firmware "
+         "versions, the correction file, and a guide-laser square on the target"),
+        ("CTL-SW-RTC5", "scan_rtc5_conv", "simulation", f"{blob}/hw/rtc5.py",
+         "ftctl/hw/rtc5.py exists; the XY2-100 converter needs no software"),
+        ("CTL-SW-OPAL", "scan_opal", "estimate", "",
+         "Open XY2-100 controller: Teensy firmware (pre-alpha upstream), a host protocol and a new ftctl backend, and "
+         "timing checks against the 10 us XY2-100 frame; no laser-timing features like the RTC's (delays, sky "
+         "writing)"),
+        ("CTL-SW-JCZ", "scan_jcz", "estimate", "",
+         "BJJCZ-type marking card: a new backend from the open galvo-plotter work, and its laser outputs mapped to a "
+         "CW laser's analog power and gate"))
+    for oid, hk, status, url, need in sw_scan:
+        sh = hours.option_hours(hk)["software"]
+        add(option_id=oid, area="controls", description=f"ftctl software for the scan card ({oid[7:]})",
+            vendor="BYU (ftctl, this repo)", part_numbers="-", qty=1, cost_low_usd=0, cost_exp_usd=0,
+            cost_high_usd=0, lead_days_low=0, lead_days_exp=0, lead_days_high=0, byu_hours=0, safety_pass="na",
+            safety_notes="The scan card never closes the laser's interlock; the hardware chain does (CTL-SAFE-*).",
+            function_metrics=metrics(software_hours=hrs(sh), counted_in="the matching CTL-SCAN-* row's byu_hours",
+                                     backend=need.split(";")[0]),
+            status=status, source_url=url, read_utc="2026-12-12T07:34Z",
+            notes=f"{need}. byu_hours is 0 here because the matching CTL-SCAN-* row's hours already include this "
+                  f"software (estimates, {HOURS_URL}).")
+
+    # ---------------- parts the safety run's options.csv also prices: count them once ----------------
+    station = "SAF-INTERLOCK-STATION (the station and stack light in this row's cost)"
+    overlap = {"CTL-SAFE-G9SE": f"SAF-RELAY-G9SE + {station}", "CTL-SAFE-PNOZS4": station,
+               "CTL-SAFE-LG5924": f"SAF-RELAY-DOLD (LG5925, a sibling) + {station}",
+               "CTL-SAFE-SC10": f"SAF-CTRL-SC10 + {station}", "CTL-SAFE-XS26": station,
+               "CTL-ILK-D4NS": "SAF-SW-D4NS (the 67L075 bimetal switches are only here)",
+               "CTL-O2-ROOM-OX6": "SAF-O2-ROOM", "CTL-O2-TRACE-AO3000-USED": "SAF-O2-TRACE (the same eBay unit)",
+               "CTL-O2-TRACE-PUREAIRE": "SAF-O2-TRACE-PUREAIRE"}
+    for oid in ("EL-CIRC-A-PC", "EL-CIRC-A", "EL-CIRC-B", "EL-CIRC-C2", "EL-CIRC-D"):
+        overlap[oid] = "SAF-CIRCUIT-NEW (the cost of a new circuit)"
+    for r in rows:
+        if r["option_id"] in overlap:
+            fm = json.loads(r["function_metrics"] or "{}")
+            fm["same_parts_as_safety_run"] = overlap[r["option_id"]]
+            r["function_metrics"] = metrics(**fm)
+            r["notes"] = (r["notes"] + " " if r["notes"] else "") + (
+                f"The safety run's options.csv (claude/pareto-safety-20261212) also prices "
+                f"{overlap[r['option_id']]}: count these parts once.")
+
+    # ---------------- the schedule check (schedule.py -> out/controls-schedule.json, from the last run) ----------
+    sched_file = OUT / "controls-schedule.json"
+    if sched_file.exists():
+        res = json.loads(sched_file.read_text())["results"]
+        bundle_of = {"CTL-PANEL-DIY": "as drawn, lab spare PC, borrowed circuits",
+                     "CTL-PANEL-PREMADE": "premade cables, lab PC, borrowed circuits",
+                     "CTL-PANEL-SHOP": "UL 508A panel shop, lab PC, borrowed circuits",
+                     "CTL-IO-CLICK": "CLICK I/O, lab PC, borrowed circuits",
+                     "CTL-PC-QCT1250": "as drawn, base Dell PC",
+                     "CTL-PC-QCT1250-FAST": "as drawn, the Dell that ships this week",
+                     "CTL-PC-LAB": "as drawn, lab spare PC, borrowed circuits",
+                     "EL-CIRC-BORROW": "as drawn, lab spare PC, borrowed circuits",
+                     "EL-CIRC-C": "as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit)"}
+        for r in rows:
+            b = bundle_of.get(r["option_id"])
+            if b and b in res:
+                x = res[b]["exp/2p"]
+                fm = json.loads(r["function_metrics"] or "{}")
+                fm["schedule_check"] = (f"bundle '{b}' (expected, 2 people): cabinet ready {x['cabinet_rest_ready']}; "
+                                        f"first coupons {x['first_coupons_with_controls']} (parts limit) or "
+                                        f"{x['first_coupons_same_crew']} (same crew), against the flat schedule's "
+                                        f"{x['first_coupons_schedule']} (out/controls-schedule.md)")
+                r["function_metrics"] = metrics(**fm)
     return rows
 
 

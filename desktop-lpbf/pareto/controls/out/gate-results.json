@@ -1,6 +1,6 @@
 {
- "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at f1198753",
- "gate_version": "1.0",
+ "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at a1e4554e",
+ "gate_version": "1.4",
  "results": [
   {
    "option_id": "EL-CIRC-A-PC",
@@ -1413,7 +1413,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1454,7 +1454,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1495,7 +1495,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1536,7 +1536,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1577,7 +1577,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1618,7 +1618,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1662,7 +1662,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1680,12 +1680,6 @@
       "rule": "LAS-07",
       "text": "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
       "why": "interlock logic 'plc' is not a safety relay or safety controller",
-      "source": "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops)"
-     },
-     {
-      "rule": "LAS-07",
-      "text": "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
-      "why": "logic PL b < PLr d",
       "source": "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops)"
      },
      {
@@ -1729,7 +1723,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1779,7 +1773,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1839,7 +1833,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1874,7 +1868,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1909,7 +1903,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1944,7 +1938,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -1981,7 +1975,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -2030,7 +2024,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -2074,7 +2068,7 @@
     "needs": [
      "CLASS1_MEASURE",
      "SOP",
-     "LSO",
+     "LSO_CUSTOM",
      "EXHAUST",
      "DHA",
      "EHS",
@@ -2092,7 +2086,7 @@
       "rule": "GAS-02",
       "text": "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation.",
       "why": "no flow limit, and no fixed monitor whose relay closes a normally closed supply valve",
-      "source": "OSHA 29 CFR 1910.134(b); IFC 2024 \u00a75307 (not read); program rule from PR 266 safety.md \u00a75 (LBNL effects table)"
+      "source": "OSHA 29 CFR 1910.134(b); IFC 2024 \u00a75307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md \u00a75 (LBNL effects table)"
      }
     ]
    }
