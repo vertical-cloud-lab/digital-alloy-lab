@@ -73,7 +73,7 @@ The barrier therefore works under the same rule as the eyewear.
 |---|---|---|---|
 | **What** | Thorlabs LPCP57B split curtain on a 2 m ceiling track (EN 12254 D AB6, tested at 1070 nm); or Laservision USA or Laser Safety Industries curtains (2,150–2,250 W/cm², 100 s, 1 mm) | Laservision USA BFS.M5P06 folding panels: aluminum skins on a polyallomer core, 49.5 × 83 in., wheeled, light-tight hinges (2,500 W/cm², 100 s, 1 mm). Newport PLSP is the same spec | Laservision P5P26 (OD 4+ at 1070 nm, 42 % visible light); Phillips YLC-1PLUS (OD 3+ at 1070 nm) |
 | **Size here** | Two 1.45 × 2.13 m panels for a 4–6 × 7 ft door | Ten panels on a 3.8 × 2.5 m ring round a free-standing bench; six in a U if the bench stands against a hard wall | 6–8 running m of 1.5 m film per face of a 6 × 8 ft strip door |
-| **Price** | About $3,000 (7 ft; $3,243 for 8 ft); about $2,000 for the others plus a rod | About $7,000 (six panels) to $12,500 (ten), parts.csv S9 | About €2,500–3,500 per face |
+| **Price** | About $3,000 (7 or 8 ft); about $2,000 for the others plus a rod | About $7,000 (six panels) to $12,500 (ten), parts.csv S9 | About €2,500–3,500 per face |
 | **Distance from the focus** | 2.6–3.3 m | 0.9–2.1 m | 2.6–3.3 m |
 | **Holds, by our estimate** | Every 30 W case; the 300 W f-theta beam; not the 300 W collimated beam | Every 30 W case; the 300 W f-theta beam from 1.5 m; not the 300 W collimated beam | No damage rating at all: diffuse light only |
 | **What else it needs** | Enclosure walls opaque at 1070 nm. During service the whole enclosure is the controlled area, so the atomizer's and glovebox's users leave or wear eyewear. A curtain heavy enough to change the strip doors' airflow | Floor space for the ring (about 3.8 × 2.5 m); setting it up for each service | Nothing it can replace |
@@ -97,8 +97,8 @@ The NOTICE sign (S10) hangs on the ring's entry panel, and everyone inside the r
 - **Product:** Laservision USA's BFS.M5P06 is in stock on its maker's page. Its hinges are sold as light-tight, which matters because the joints are where a barrier fails.
 - **Cost:** about $7,000 for six panels, or $12,500 for ten (six plus four). The ten-panel ring is drawn.
 - **Requisition:** both sizes are over the $3,500 card limit, so the order goes on a Workday requisition ([`README.md`](README.md) §4).
-- **Same spec elsewhere:** Newport PLSP-05 is $6,900 and ships in 1 week.
-- **If the LSO wants the ring to hold full power with the box open:** Phillips LaserEdge Rigid LSB-48RIGID. It is rated 30 kW/cm² at a 3 mm spot for 100 s at 1070 nm (ANSI Z136.7 Appendix G) and costs $1,750 per 4 × 8 ft panel, about $17,500 for ten. Its page has no stock text, and its joints aren't described.
+- **Same spec elsewhere:** Newport PLSP-05 is about $7,000 and ships in 1 week.
+- **If the LSO wants the ring to hold full power with the box open:** Phillips LaserEdge Rigid LSB-48RIGID. It is rated 30 kW/cm² at a 3 mm spot for 100 s at 1070 nm (ANSI Z136.7 Appendix G) and costs about $2,000 per 4 × 8 ft panel, about $17,500 for ten. Its page has no stock text, and its joints aren't described.
 
 **Ask the maker first:**
 - the protection time at our beam sizes, at 300 W and 30 W;

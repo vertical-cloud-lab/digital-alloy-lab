@@ -162,7 +162,7 @@ approval covers FT-1's powder steps and the dust hazard analysis below, rather t
 **Card limits on BYU's public pages**, from `../live-reads-2026-11-28.csv` (read 2026-11-28):
 - **Per purchase:** "up to $3,500". Raises "will not be approved", and split transactions are prohibited. Over $3,500, "Create a Workday requisition instead".
 - **Per month:** $10,000 on an individual card, $20,000 on a department custodian card.
-- **What that means for FT-1:** its card purchases come to about $29k at high prices (`../fast_track.py`). Plan the day-0 orders across more than one card, or put some vendors on a Workday requisition.
+- **What that means for FT-1:** its card purchases come to about $44,500 at high prices (`../fast_track.py`, rerun 2026-12-12 with #412's safety kit). Plan the day-0 orders across more than one card, or put some vendors on a Workday requisition. McMaster, Thorlabs and Laservision USA (the barrier) are each over $3,500 and need one.
 
 ## 5. BYU's metal-AM lab
 

@@ -883,7 +883,8 @@ dark, and stops a build if it goes dark (fault DOOR_SIGN_DARK; [`control/`](cont
 interlock chain doesn't depend on it.
 
 **Ordering.**
-- The barrier is over the $3,500 card limit, so it needs a Workday requisition.
+- The barrier is over the $3,500 card limit, so it needs a Workday requisition. So do Thorlabs' lines, which the
+  eyewear and signs take just over the limit (§3.8).
 - Everything else read as in stock, shipping in days.
 - The schedule allows 3–10 working days for the safety parts. That is inside the LSO's 5–15, so no date moves.
 
@@ -916,11 +917,13 @@ keep the Ø40.
   Thorlabs instead (MTS50/M-Z8 + KDC101, $2,179.18, both "Available: Today") keeps the stage orders under $3,500. Its
   44 N vertical rating carries the rod only with one O-ring at about 10 % squeeze (structural FEA). FT-1V adds a PO to
   Ideal Vacuum (~$9.5k). #412's safety kit changes two vendors:
-  - **Laservision USA**, for the barrier ($7.1k–12.6k), needs a PO.
-  - **Thorlabs**' lines come to $3.7k (the eyewear, the signs and the rest). They can go as two orders days apart.
+  - **Laservision USA**, for the barrier ($7,000–12,500), needs a PO.
+  - **Thorlabs**' lines come to about $3,500, just over the card limit: about $2,000 of eyewear and signs (S2, S7, S10)
+    plus the machine's Thorlabs parts. So they need a PO too: charging them to a card in parts would be a split purchase,
+    which BYU's card rules (below) don't allow.
 
-  **At the high end McMaster's lines now come to about $5.7k–6.5k** (stock, the four-post frame,
-  fittings, HEPA, extinguisher, and $3.2k for a dust vacuum if the room's doesn't qualify), over the $3,500 PCard limit: they fall naturally into orders days apart (S1's frame and
+  **At the high end McMaster's lines now come to about $5,500–6,500** (stock, the four-post frame,
+  fittings, HEPA, extinguisher, and $3,000 for a dust vacuum if the room's doesn't qualify), over the $3,500 PCard limit: they fall naturally into orders days apart (S1's frame and
   stock on day 0, FT-0's gas and safety parts later), or go on BYU's McMaster account if it has one (not checked).
 - **BYU's purchasing-card rules** (public page, read in round 3): at most $3,500 a purchase, no split purchases, and
   $10k a month on a card ($20k on a department custodian's card). Two Zaber stages on two charges would be a split
