@@ -162,6 +162,14 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    by 0.5 mm.
    - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
+   - **The stalled beam under the safety gate (1.8, LAS-13) depends on the optics too.** A longer lens or a smaller
+     beam converges more slowly, so a beam stalled by a fault is more intense 0.3 m past its focus. Against the
+     safety run's LSI hardwall panels (rated 4,000 W/cm² for 100 s at 0.3 m), at 300 W: f = 254.4 gives
+     2,200 W/cm², f = 330 3,700 (passes by 7 %), and **f = 420 (6,000) and the 2.5 mm collimator (8,800) fail**. A
+     5 mm beam passes up to f ≈ 343 mm. With a thick-metal beam catch, the gate's baseline and every chamber option,
+     all of them pass, since that check depends only on the power. Since 1.8 a design that doesn't restate its
+     focal length and beam diameter inherits FT-1's 254 mm and 5 mm, so the PR rows now carry `focal_length_mm`,
+     `beam_diameter_mm`, `m2` and `wavelength_nm` with the gate's panel number (`gate18_panel_W_cm2_0p3m`).
    - **k now rests on LINOS's own figure, not an assumed principal plane.** The fast track's lens sheet gives no
      telecentricity, but its 980 nm twin does: the 4401-526 has the same housing, the first six of its seven
      focused back-reflex positions within 0.7 mm of the 288's (the seventh, far behind the lens, 6.8 mm off), and a
@@ -297,6 +305,11 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
   optics loop fed the head; the head can run dry (§8), but add tap water through L11 (well under $500, estimate)
   for an even match.
+- **Pass each route's optics to the gate.** `gatelink.gate_design` merges onto `gate.baseline()`, so every design
+  gets FT-1's 254 mm lens and 5 mm beam. For `R300c` and `R300c40` (2.5 mm beam) and `R300f330`, restate
+  `laser.focal_length_mm` and `laser.beam_diameter_mm` from the row's metrics. The front's box and cube both use a
+  thick-metal beam catch, so the verdicts don't change today, but `R300c` and `R300c40` would fail with the LSI
+  hardwall's rated panels.
 - **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500 used, air-cooled, rated 1 kW): with
   it the 300 W AlSi10Mg rates are 15.2 cm³/h in focus and 15.4 at 110 µm (13.7 and 14.0 with the hurrySCAN 25),
   316L is unchanged, and no part of the machine needs water with an air-cooled laser
@@ -336,9 +349,9 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 | Route (rows) | Spot | AlSi10Mg rate | AlSi10Mg window | 316L rate | Laser load (Al) |
 |---|---:|---:|---:|---:|---:|
 | YLR-300-AC, f = 254.4, in focus (`R300`) | 76 µm | 13.7 | 123 W | 8.6 | 99 % |
-| same, 2.5 mm collimator (`R300c`) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
+| same, 2.5 mm collimator (`R300c`; fails gate 1.8 with LSI panels, §7) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
 | same, f = 330 lens (`R300f330`) | 99 µm | 15.7 | 123 W | 8.9 | 100 % |
-| same, f = 420 lens | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
+| same, f = 420 lens (fails gate 1.8 with LSI panels, §7) | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
 | same, 7.5 mm collimator or f = 160 | 51 / 48 µm | closed | — | 3.0 / 2.2 | — |
 | YLR-200-AC (`R200`) | 76 µm | 9.1 | 75 W | 5.6 | 100 % |
 | YLM-400-AC + 48 V (`R400m`) | 73 µm | 12.8 | 192 W | 9.0 | 69 % |

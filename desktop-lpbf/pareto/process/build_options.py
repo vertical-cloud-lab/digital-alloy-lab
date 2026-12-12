@@ -19,6 +19,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import options_data as D  # noqa: E402
 
+# Beam quality and wavelength per laser, as process_pareto.LASERS has them (for the safety gate's optics fields)
+LASER_OPTICS = {"YLR-300-AC": (1.1, 1070.0), "YLR-200-AC": (1.1, 1070.0), "YLM-400-AC": (1.05, 1070.0),
+                "QUBE-AC-300": (1.1, 1080.0)}
+
 COLS = ["option_id", "area", "description", "vendor", "part_numbers", "qty", "cost_low_usd", "cost_exp_usd",
         "cost_high_usd", "lead_days_low", "lead_days_exp", "lead_days_high", "byu_hours", "safety_pass",
         "safety_notes", "function_metrics", "status", "source_url", "read_utc", "notes"]
@@ -143,6 +147,13 @@ def process_rows(res, therm):
                          plate_drift_no_dwell_60pct_K=r(bb.get("drift_no_dwell_60_K"), 1),
                          box_light_no_dwell_W=r(bb.get("box_light_W_no_dwell"), 0),
                          back_reflection_nearest_mm=NEAREST[plate], back_reflection_k=r(k, 2),
+                         focal_length_mm=c["f_mm"], beam_diameter_mm=c["beam_mm"],
+                         m2=LASER_OPTICS[laser][0], wavelength_nm=LASER_OPTICS[laser][1],
+                         gate18_panel_W_cm2_0p3m=round(D.panel_w_cm2(c["f_mm"], c["beam_mm"], c["laser_W"],
+                                                                     *LASER_OPTICS[laser])),
+                         gate18_lsi_panels=("pass" if D.panel_w_cm2(c["f_mm"], c["beam_mm"], c["laser_W"],
+                                                                   *LASER_OPTICS[laser]) <= D.GATE18_PANEL_W_CM2
+                                            else "fail (passes with a thick-metal beam catch)"),
                          back_reflection_core_W=float(f"{br_core:.2e}"),
                          back_reflection_margin_mm=r(NEAREST[plate] - br_lim, 1))
                 Qsrc = Q10_SRC_EST.get(plate) or (therm or {}).get("source", {}).get(plate, "")
@@ -161,7 +172,9 @@ def process_rows(res, therm):
                                                f"plate's centre) puts {br_core:.1e} W into the fiber core at k "
                                                f"{k:.2f}"
                                                + (" (under the 1 uW line)" if br_core < D.P_CORE_LIMIT else
-                                                  " (over the 1 uW line: move the lens axis further off)")),
+                                                  " (over the 1 uW line: move the lens axis further off)")
+                                               + ". " + D.gate18_note(c["f_mm"], c["beam_mm"], c["laser_W"],
+                                                                      *LASER_OPTICS[laser])),
                                  function_metrics=json.dumps(m, ensure_ascii=False),
                                  status=("simulation" if alloy == "AlSi10Mg" and plate not in Q10_SRC_EST
                                          else "estimate"),

@@ -269,6 +269,32 @@ def br_r_limit(P=300.0, D=5.0, k=K_MIN):
     return (D / 2) / (2 * k) * math.sqrt(math.log(R_AL * T_ROUND * P / P_CORE_LIMIT))
 
 
+# Safety gate 1.8's stalled-beam check on rated panels (LAS-13; gate.py beam_irradiance_w_cm2 on
+# claude/pareto-safety-20261212 at fc69da62): the peak irradiance of the focused beam 0.3 m past its focus, against the
+# 100 s rating of the LSI hardwall's panels (SAF-ENC-LSI-HARDWALL: 0.3 m, 4,000 W/cm2). A thick-metal beam catch (the
+# gate's baseline and every chamber option) is screened on power alone, so the optics don't matter there. Since 1.8 a
+# design must restate its focal length and beam diameter, or it inherits FT-1's (254 mm, 5 mm).
+GATE18_PANEL_M, GATE18_PANEL_W_CM2 = 0.3, 4000.0
+
+
+def panel_w_cm2(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0, dist_m=GATE18_PANEL_M):
+    import math
+    lam, f, w_in = lam_nm * 1e-9, f_mm * 1e-3, beam_mm * 1e-3 / 2
+    w0 = m2 * lam * f / (math.pi * w_in)
+    zr = math.pi * w0 ** 2 / (m2 * lam)
+    w = w0 * math.sqrt(1 + (dist_m / zr) ** 2) * 100
+    return 2 * P / (math.pi * w ** 2)
+
+
+def gate18_note(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0):
+    e = panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
+    verdict = "passes" if e <= GATE18_PANEL_W_CM2 else "FAILS"
+    return (f"Gate 1.8 (LAS-13): a stalled {P:.0f} W beam at f = {f_mm:g} mm with a {beam_mm:g} mm beam gives "
+            f"{e:,.0f} W/cm2 at 0.3 m, so it {verdict} with the LSI hardwall's rated panels (4,000 W/cm2 for 100 s); "
+            f"a thick-metal beam catch (the baseline and every chamber option) passes regardless. Restate "
+            f"focal_length_mm and beam_diameter_mm in the gate design.")
+
+
 # The nearest scanned point to the lens axis on each plate, with the lens axis 30 mm in front of the plate's
 # centre as drawn (process/README.md; ft1t3-optics.md: the T3 blanks start 16 mm from the axis).
 NEAREST_MM = {"d25": 30.0 - 12.5, "d40": 30.0 - 20.0, "t3": 16.0, "bar1": 16.0}
@@ -292,9 +318,12 @@ COLLIMATORS = [
          description="IPG 2.5 mm affixed collimator option: 152 um spot at f = 254.4 (the larger spot, ordered with "
                      "the laser)",
          vendor="IPG Photonics (factory option)", part_numbers="YLR-SM affixed collimator, 2.5 mm", qty=1,
-         cost=(0.0, 300.0, 1000.0), lead=(0, 0, 0), byu_hours=0.0, safety_pass="yes", safety_notes="",
+         cost=(0.0, 300.0, 1000.0), lead=(0, 0, 0), byu_hours=0.0, safety_pass="yes",
+         safety_notes=gate18_note(254.4, 2.5),
          metrics=dict(beam_mm=2.5, spot_um_f254=spot_um(2.5), br_r_1uW_mm=round(br_r_limit(300, 2.5), 1),
-                      br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 2.5)),
+                      br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 2.5),
+                      gate18_panel_W_cm2_0p3m_f254=round(panel_w_cm2(254.4, 2.5)),
+                      gate18_lsi_panels="fail (passes with a thick-metal beam catch)"),
          status="estimate", src="ipg_ylr_ds",
          notes="Listed as an option on IPG's sheet; price difference unknown (ESTIMATE). Fixed at order: a used laser "
                "keeps the collimator it has. A 5 mm beam defocused gives the same spot without this option (process rows).",
@@ -353,6 +382,8 @@ def lens_metrics(f_mm, field_mm, T=None, beam=5.0, P=300.0, k=None, k_note=None)
                 telecentricity_k_min=round(k, 2), br_r_1uW_mm=round(br_r_limit(P, beam, k), 1),
                 br_core_W_d40_nearest=float(f"{br_core_w(NEAREST_MM['d40'], P, beam, k):.2e}"),
                 br_core_W_t3_nearest=float(f"{br_core_w(NEAREST_MM['t3'], P, beam, k):.2e}"),
+                gate18_panel_W_cm2_0p3m=round(panel_w_cm2(f_mm, beam, P)),
+                gate18_lsi_panels="pass" if panel_w_cm2(f_mm, beam, P) <= GATE18_PANEL_W_CM2 else "fail",
                 **({"transmission": T} if T else {}), **({"telecentricity_basis": k_note} if k_note else {}))
 
 
@@ -675,7 +706,8 @@ LENSES += [
         "optical-glass version is ending). Lead counts to that date. Order by 23 Dec or buy used (LO-LENS-01, -09)."),
     row("LO-LENS-03", "lens", "LINOS F-Theta-Ronar 4401-360-000-21, new (DigiKey): f = 330, max beam 16 mm, Last Time Buy",
         "DigiKey (US)", "Excelitas 4401-360-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
-        "Longer lens: back-reflection line at 8.1 mm (k about 0.68, ESTIMATE: its sheet gives no telecentric error).",
+        "Longer lens: back-reflection line at 8.1 mm (k about 0.68, ESTIMATE: its sheet gives no telecentric error). "
+        + gate18_note(331.4) + " The margin there is 7 %.",
         lens_metrics(330.0, "217 x 217 (sheet: EFL 331.4, +-18.7 deg)"),
         "quote", "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
         "Read live on DigiKey's category page: $1,378.95, 4 in stock, Last Time Buy. The f = 330 route (process rows "
@@ -685,7 +717,7 @@ LENSES += [
         "and the beam tube change."),
     row("LO-LENS-04", "lens", "LINOS F-Theta-Ronar 4401-350-000-21, new (DigiKey): f = 420, Last Time Buy",
         "DigiKey (US)", "Excelitas 4401-350-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
-        "Back-reflection line at 7.4 mm (ESTIMATE: its sheet gives no telecentric error).",
+        "Back-reflection line at 7.4 mm (ESTIMATE: its sheet gives no telecentric error). " + gate18_note(420.5),
         lens_metrics(420.0, "291 x 291 (sheet: EFL 420.5, +-19.8 deg)"), "quote",
         "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
         "Read live: $1,378.95, 11 in stock, Last Time Buy. 126 um spot: 17.1 cm3/h AlSi10Mg at 300 W. Its sheet "
