@@ -41,7 +41,7 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
-## B2. Beam-catch screening at the laser's power (gate 1.14, guard_screen; Edison task d071c346 in sources.md)
+## B2. Beam-catch screening at the laser's power (gate 1.15, guard_screen; Edison task d071c346 in sources.md)
 
 | Quantity | Value | Basis |
 |---|---|---|
@@ -78,7 +78,7 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 | 304 stainless 1.9 mm (Saginaw box wall and floor) at 0.6 m (w 5.9 mm, 548 W/cm²) | t_1D >= 4.4 s; melts at cold absorptance | PR 266 §2 screening |
 | Reading | a cabinet's sheet-steel walls hold a stationary 300 W beam for seconds at most by this screen, so a bought enclosure counts as a passive guard only with the maker's IEC 60825-4 rating at >= 300 W, or with the beam held inside an inner opaque chamber (as in the box) | estimate |
 
-## D2. Rated panels and windows with the EN 12254 beam-size factor (gate 1.14, rating_irradiance_w_cm2; PR 419's method)
+## D2. Rated panels and windows with the EN 12254 beam-size factor (gate 1.15, rating_irradiance_w_cm2; PR 419's method)
 
 | Quantity | Value | Basis |
 |---|---|---|

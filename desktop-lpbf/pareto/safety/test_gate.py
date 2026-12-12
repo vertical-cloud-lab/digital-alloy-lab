@@ -807,6 +807,39 @@ def test_fail_closed_114():
     assert "panel_rated_beam_mm" not in gate.baseline()["enclosure"]
 
 
+def test_fail_closed_115():
+    """1.15: the gap an independent review of 1.14 found (its probes, /tmp/review8/): a base's panel test beam carried
+    over to a new panel rating stated without an enclosure.type change."""
+    base = gate.with_changes({"enclosure": {"scan_cone_surfaces": "rated_panel", "scan_cone_min_distance_m": 0.3,
+                                            "panel_rated_w_cm2": 9000, "panel_rated_beam_mm": 3.0}})
+    assert gate.check(base)["pass"]
+    # directly: a new 4,000 W/cm² rating (LSI's hardwall, a 1 mm test) must restate its test beam
+    d = gate.with_changes({"enclosure": {"panel_rated_w_cm2": 4000}}, base=base)
+    assert d.get("_inherited") == ["enclosure.panel_rated_beam_mm"], d.get("_inherited")
+    assert gate.check(d)["failed_rules"] == ["LAS-00"], gate.check(d)["failed_rules"]
+    # by way of another surface: thick metal (the panel's rating and test beam must be restated), then back
+    via = gate.with_changes({"enclosure": {"scan_cone_surfaces": "thick_metal"}}, base=base)
+    assert set(via.get("_inherited", [])) == {"enclosure.panel_rated_w_cm2", "enclosure.panel_rated_beam_mm"}
+    back = gate.with_changes({"enclosure": {"scan_cone_surfaces": "rated_panel", "panel_rated_w_cm2": 4000}}, base=via)
+    assert "enclosure.panel_rated_beam_mm" in back.get("_inherited", []) and not gate.check(back)["pass"]
+    # restated: None or 1.0 is a 1 mm test, which fails LAS-13 at 0.3 m; a stated 3 mm test passes; the same rating
+    # restated is the same panel
+    for tb, ok in ((None, False), (1.0, False), (3.0, True)):
+        e = gate.with_changes({"enclosure": {"panel_rated_w_cm2": 4000, "panel_rated_beam_mm": tb}}, base=base)
+        r = gate.check(e)
+        assert "_inherited" not in e and r["pass"] is ok and (ok or r["failed_rules"] == ["LAS-13"]), (tb, r["failed_rules"])
+    same = gate.with_changes({"enclosure": {"panel_rated_w_cm2": 9000}}, base=base)
+    assert "_inherited" not in same and gate.check(same)["pass"]
+    thick = gate.with_changes({"enclosure": {"scan_cone_surfaces": "thick_metal", "panel_rated_w_cm2": None,
+                                             "panel_rated_beam_mm": None}}, base=base)
+    assert "_inherited" not in thick and gate.check(thick)["pass"]
+    # baseline() states neither, so callers that change the surface or add a panel on it restate nothing new
+    assert "panel_rated_w_cm2" not in gate.baseline()["enclosure"]
+    lsi = gate.with_changes({"enclosure": {"scan_cone_surfaces": "rated_panel", "scan_cone_min_distance_m": 1.2,
+                                           "panel_rated_w_cm2": 4000}})
+    assert "_inherited" not in lsi and gate.check(lsi)["pass"]
+
+
 def test_missing_keys_fail_closed():
     r = gate.check({"name": "empty"})
     assert not r["pass"]

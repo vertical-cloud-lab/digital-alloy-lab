@@ -1,5 +1,5 @@
 {
- "gate_version": "1.14",
+ "gate_version": "1.15",
  "note": "all weeks are estimates; holidays not counted; first_print_weeks is null for a route that fails the gate (gate 1.6)",
  "routes": [
   {

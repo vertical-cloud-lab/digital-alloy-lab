@@ -138,6 +138,12 @@ there and clamping it to 1 mm overstated the rating; and enclosure.panel_rated_b
 stated test beam doesn't carry over to new panels after an enclosure.type change (baseline() doesn't state it, so no
 caller that builds on it has to restate it).
 
+EIGHTH PASS (1.15), after an independent review of 1.14 found one gap: a base's panel_rated_beam_mm still carried
+over to a new panel rating stated without an enclosure.type change (a 4,000 W/cm² panel then counted as tested
+with the old panel's 3 mm beam and passed LAS-13 at 0.3 m), directly or by way of another scan-cone surface.
+TYPE_DEPENDENT now has enclosure.panel_rated_w_cm2 (restate panel_rated_beam_mm) and enclosure.scan_cone_surfaces
+(restate panel_rated_w_cm2 and panel_rated_beam_mm). Only a base that states them is affected; baseline() doesn't.
+
 DESIGN SCHEMA (all lengths in mm unless named otherwise; booleans mean "in the design", not "bought yet")
 ------------------------------------------------------------------------------------------------------
 name: str
@@ -247,7 +253,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 
-GATE_VERSION = "1.14"
+GATE_VERSION = "1.15"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -961,6 +967,10 @@ TYPE_DEPENDENT = {
                                        "space"]),
     "interlocks.logic.part": ("interlocks.logic", ["kind", "pl", "manual_reset"]),
     "interlocks.logic.kind": ("interlocks.logic", ["pl"]),
+    # 1.15: a panel's test beam belongs to its rating, and the rating to the rated surface. A new rating, or a change
+    # of scan-cone surface, must restate them (None: a 1 mm test), as an enclosure.type change already must.
+    "enclosure.scan_cone_surfaces": ("enclosure", ["panel_rated_w_cm2", "panel_rated_beam_mm"]),
+    "enclosure.panel_rated_w_cm2": ("enclosure", ["panel_rated_beam_mm"]),
 }
 
 
@@ -1093,7 +1103,8 @@ def _validate(design, probs: dict) -> None:
     for path in (inh if isinstance(inh, list) and all(isinstance(p, str) for p in inh) else []):
         top = path.split(".")[0]
         area = AREA_OF_KEY.get(top, "laser")
-        probs[area].append(f"{path} was inherited from the base across a change of type: restate it in the changes")
+        probs[area].append(f"{path} was inherited from the base across a change of type (or of the rating it belongs "
+                           "to): restate it in the changes")
 
 
 # ---------------------------------------------------------------------------------------------------------------
