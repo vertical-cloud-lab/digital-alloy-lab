@@ -1,0 +1,1130 @@
+# Assembly procedure for a desktop laser powder bed fusion (LPBF) test bed, condensed for review
+
+Stages: S1 optics bench (80/20 T-slot frame, SCANLAB hurrySCAN 25 galvo head on a flange plate, f-theta lens f=254 mm, IPG 400 W fiber laser and its process fiber on a mast, control cabinet, PC with RTC4) -> S2 (stainless NEMA 4X box on the frame's support rails, window stack in the lid, split beam tube, water-cooled beam dump, interlocks, E-stop station, stack light) -> FT-0 (heated Ø40 well block cassette, argon slot nozzle and exhaust collector, gas panel with solenoid valves on a cylinder stand, HEPA exhaust, O2 monitors, layer camera and raking lights, PicoScope) -> FT-1 (Zaber X-VSR20A piston stage under the box, Zaber X-LSM recoater with a vibrated hopper and silicone blade, two-cylinder argon header) -> FT-1T3 (three-bar 112 x 51 mm bed swap) -> FT-1V (the cassette moved into a 12 in. Ideal Vacuum cube, rotary-vane pump-purge with KF25 parts).
+
+Each line: step id, kind, title, then (tool) [fasteners]. 'module-part' steps are built on a separate assembly table and then installed as one unit ('install'). Consecutive identical fastening steps are collapsed with a count.
+
+
+## S1
+
+- unpack: Unpack: Lab PC (C1) (tool: box cutter)
+- unpack: Unpack: McMaster (F1) (tool: box cutter)
+- unpack: Unpack: eBay: f-theta lens (L4) (tool: box cutter)
+- unpack: Unpack: Digi-Key (L7 L11 C4 E7 S1 S5 S6) (tool: box cutter)
+- unpack: Unpack: TRC Electronics (L6 H2b) (tool: box cutter)
+- unpack: Unpack: Thorlabs (S2 MON4) (tool: box cutter)
+- unpack: Unpack: Solutions Direct (C6 E1) (tool: box cutter)
+- unpack: Unpack: eBay: RTC4 card (L5b) (tool: box cutter)
+- unpack: Unpack: eBay: laser (LTL) (L1) (tool: box cutter)
+- unpack: Unpack: eBay: scan head (L3) (tool: box cutter)
+- unpack: Unpack: 80/20 Inc. (L12 E4) (tool: box cutter)
+- unpack: Unpack: Chiller vendor (L10) (tool: box cutter)
+- place: T-slot base and support rails  (x4 similar steps)
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- place: Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into…
+- fasten: 2 x #10 wood screw: Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into… (tool: #2 Phillips driver) [2 x #10 wood screw]
+- tnut: 2 T-nuts into the slot [2 x 80/20 drop-in T-nut 13117]
+- place: Gantry uprights
+- fasten: 3 x #10 wood screw: Bench top (tool: #2 Phillips driver) [3 x #10 wood screw]
+- square: Square the base: measure both diagonals, tap to equal, tighten (tool: tape measure, square, 4 mm hex key)
+- place: Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into…
+- fasten: 2 x #10 wood screw: Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into… (tool: #2 Phillips driver) [2 x #10 wood screw]
+- tnut: 2 T-nuts into the slot [2 x 80/20 drop-in T-nut 13117]
+- place: Gantry uprights
+- fasten: 3 x #10 wood screw: Bench top (tool: #2 Phillips driver) [3 x #10 wood screw]
+- place: T-slot base and support rails
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- place: T-slot base and support rails
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- place: T-slot base and support rails
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- place: T-slot base and support rails
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- place: T-slot base and support rails
+- tnut: 2 T-nuts into the slot: T-slot base and support rails [2 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- place: T-slot base and support rails
+- tnut: 3 T-nuts into the slot [3 x 80/20 drop-in T-nut 13117]
+- place: Gantry uprights
+- tnut: 3 T-nuts into the slot [3 x 80/20 drop-in T-nut 13117]
+- place: Gantry uprights
+- tnut: 1 T-nut into the slot: T-slot base and support rails [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 1 T-nut into the slot: T-slot base and support rails [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- module-start: Brace 1 with its 14014 pivots: laid out on the assembly table (exploded)
+- module-part: Brace 1 with its 14014 pivots 1/3: Gantry braces: a diagonal per side, two knee braces at the back
+- module-part: Brace 1 with its 14014 pivots 2/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- module-part: Brace 1 with its 14014 pivots 3/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- tnut: 2 T-nuts into the slot: Gantry uprights [2 x 80/20 drop-in T-nut 13129]
+- install: Brace 1 with its 14014 pivots: onto the machine
+- module-start: Brace 2 with its 14014 pivots: laid out on the assembly table (exploded)
+- module-part: Brace 2 with its 14014 pivots 1/3: Gantry braces: a diagonal per side, two knee braces at the back
+- module-part: Brace 2 with its 14014 pivots 2/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- module-part: Brace 2 with its 14014 pivots 3/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- tnut: 2 T-nuts into the slot: Gantry uprights [2 x 80/20 drop-in T-nut 13129]
+- install: Brace 2 with its 14014 pivots: onto the machine
+- tnut: 2 T-nuts into the slot: Gantry cross-beam, front (under the head plate's front end) [2 x 80/20 drop-in T-nut 13049]
+- place: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)
+- fasten: 1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]
+- tnut: 2 T-nuts into the slot: Gantry cross-beam, front (under the head plate's front end) [2 x 80/20 drop-in T-nut 13049]
+- place: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)
+- fasten: 1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]
+- module-start: Brace 3 with its 14014 pivots: laid out on the assembly table (exploded)
+- module-part: Brace 3 with its 14014 pivots 1/3: Gantry braces: a diagonal per side, two knee braces at the back
+- module-part: Brace 3 with its 14014 pivots 2/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- module-part: Brace 3 with its 14014 pivots 3/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]
+- tnut: 2 T-nuts into the slot: Gantry cross-beam (clamped at the head height) [2 x 80/20 drop-in T-nut 13129]
+- install: Brace 3 with its 14014 pivots: onto the machine
+- module-start: Brace 4 with its 14014 pivots: laid out on the assembly table (exploded)
+- module-part: Brace 4 with its 14014 pivots 1/3: Gantry braces: a diagonal per side, two knee braces at the back
+- module-part: Brace 4 with its 14014 pivots 2/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- module-part: Brace 4 with its 14014 pivots 3/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]
+- tnut: 2 T-nuts into the slot: Gantry cross-beam (clamped at the head height) [2 x 80/20 drop-in T-nut 13129]
+- install: Brace 4 with its 14014 pivots: onto the machine
+- tnut: 1 T-nut into the slot: Gantry cross-beam (clamped at the head height) [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 1 T-nut into the slot: Gantry cross-beam (clamped at the head height) [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 1 T-nut into the slot: Gantry cross-beam, front (under the head plate's front end) [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 1 T-nut into the slot: Gantry cross-beam, front (under the head plate's front end) [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- place: Gantry cross-beam (clamped at the head height)
+- fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- tnut: 1 T-nut into the slot: Gantry cross-beam (clamped at the head height) [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 1 T-nut into the slot: Gantry cross-beam (clamped at the head height) [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- place: Gantry cross-beam, front (under the head plate's front end)
+- fasten: 1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end) (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- tnut: 1 T-nut into the slot: Gantry cross-beam, front (under the head plate's front end) [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 1 T-nut into the slot: Gantry cross-beam, front (under the head plate's front end) [1 x 80/20 drop-in T-nut 13117]
+- place: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- place: IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis
+- place: PC with the RTC4: tower (Dell Pro Tower QCT1250)
+- place: IPG labels: warnings, model, type plate
+- place: PC with the RTC4: SCANLAB RTC4 PCIe board
+- place: Cabinet stand
+- place: Cabinet stand: two 30 mm T-slot uprights  (x2 similar steps)
+- place: Cabinet stand
+- place: Cabinet stand: two 30 mm T-slot uprights  (x8 similar steps)
+- place: PC mains plug (IEC C13)
+- place: Fiber bend restrictor
+- place: Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)
+- place: Cabinet gland M25, heater
+- place: Cabinet gland M20, pm15
+- place: Cabinet gland M20, block
+- place: Cabinet gland M20, station
+- place: Cabinet gland M20, eth
+- place: Cabinet gland M20, mains
+- place: Cabinet gland M16, fan
+- place: Cabinet gland M16, interlock
+- place: Cabinet gland M16, stack
+- place: Cabinet gland M16, tc_ch0  (x2 similar steps)
+- place: Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back pane…  (x6 similar steps)
+- place: Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel
+- module-start: Control cabinet's back panel: laid out on the assembly table (exploded)
+- module-part: Control cabinet's back panel 1/36: DIN rail D
+- module-part: Control cabinet's back panel 2/36: DIN rail C
+- module-part: Control cabinet's back panel 3/36: DIN rail B
+- module-part: Control cabinet's back panel 4/36: DIN rail A
+- module-part: Control cabinet's back panel 5/36: Wiring duct, vertical (field cables)
+- module-part: Control cabinet's back panel 6/36: Wiring duct, between rails B and C  (x2 similar steps)
+- module-part: Control cabinet's back panel 8/36: Wiring duct, between rails A and B  (x2 similar steps)
+- module-part: Control cabinet's back panel 10/36: Wiring duct, top
+- module-part: Control cabinet's back panel 11/36: Q1 main breaker, 2-pole 20 A
+- module-part: Control cabinet's back panel 12/36: Q2 breaker, +-15 V supplies (FAZ-C6-1-NA)
+- module-part: Control cabinet's back panel 13/36: Q3 breaker, 24 V control supply (FAZ-C6-1-NA)
+- module-part: Control cabinet's back panel 14/36: HDR-150-15, the head's +15 V rail
+- module-part: Control cabinet's back panel 15/36: HDR-150-15, the head's -15 V rail
+- module-part: Control cabinet's back panel 16/36: HDR-150-15, the head's +15 V rail  (x2 similar steps)
+- module-part: Control cabinet's back panel 18/36: HDR-150-15, the head's -15 V rail  (x2 similar steps)
+- module-part: Control cabinet's back panel 20/36: HDR-150-15, the head's +15 V rail  (x4 similar steps)
+- module-part: Control cabinet's back panel 24/36: HDR-150-15, the head's -15 V rail  (x4 similar steps)
+- module-part: Control cabinet's back panel 28/36: Mains terminals, UT 4
+- module-part: Control cabinet's back panel 29/36: Field terminals, DN-T12-A
+- module-part: Control cabinet's back panel 30/36: DC distribution
+- module-part: Control cabinet's back panel 31/36: End clamp, rail D left
+- module-part: Control cabinet's back panel 32/36: End clamp, rail D right
+- module-part: Control cabinet's back panel 33/36: End clamp, rail C left
+- module-part: Control cabinet's back panel 34/36: End clamp, rail C right
+- module-part: Control cabinet's back panel 35/36: End clamp, rail A left
+- module-part: Control cabinet's back panel 36/36: End clamp, rail A right
+- install: Control cabinet's back panel: onto the machine
+- place: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)
+- tnut: 1 T-nut into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12) [1 x 80/20 drop-in T-nut 13117]
+- place: Fiber supports: 80/20 30-4302 brackets (5) (L12)
+- fasten: 1 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]
+- tnut: 1 T-nut into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12) [1 x 80/20 drop-in T-nut 13117]
+- place: Fiber supports: 80/20 30-4302 brackets (5) (L12)
+- fasten: 1 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]
+- place: Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)
+- place: Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40
+- place: Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, th…
+- place: Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)
+- tnut: 2 T-nuts into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12) [2 x 80/20 drop-in T-nut 13117]
+- place: Fiber supports: 80/20 30-4302 brackets (5) (L12)
+- fasten: 2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12) [2 x 80/20 drop-in T-nut 13117]
+- place: Fiber supports: 80/20 30-4302 brackets (5) (L12)
+- fasten: 2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12) [2 x 80/20 drop-in T-nut 13117]
+- place: Fiber supports: 80/20 30-4302 brackets (5) (L12)
+- fasten: 2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- place: LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)
+- place: LINOS label
+- module-start: Scan-head flange plate (MK-09) with the hurrySCAN: laid out on the assembly table (exploded)
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 1/21: Scan-head flange plate (MK-09)
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 2/21: Flange-to-beam angle brackets (MK-09)  (x6 similar steps)
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 8/21: Head-plate gussets, 3 (MK-09; the two over the input stack stop   (x2 similar steps)
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 10/21: Head-plate gussets, 3 (MK-09; the two over the input stack stop
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 11/21: hurrySCAN 45 deg input-mirror block (fitted to listing photos)
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 12/21: hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 13/21: SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photo
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 14/21: hurrySCAN input turret (focusing lens) and its base plate
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 15/21: hurrySCAN input mirror (in the block)
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 16/21: hurrySCAN turret's lens cell
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 17/21: hurrySCAN labels: type plate, SCAN check, socket names
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 18/21: hurrySCAN input plate's rail (on the head's 2 x M6)
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 19/21: hurrySCAN input plate (Ø48.7 port, facing up)
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 20/21: hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POW
+- module-part: Scan-head flange plate (MK-09) with the hurrySCAN 21/21: hurrySCAN push-ins: water in and out, air
+- install: Scan-head flange plate (MK-09) with the hurrySCAN: onto the machine
+- place: Head far-side support plate, between both cross-beams (MK-09)
+- place: Far-side support angle brackets (MK-09)  (x4 similar steps)
+- place: Collimator adapter on the input plate's port (MK-22b)
+- place: Collimator
+- place: Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)
+- place: Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in…
+- place: Photodiode branch standoffs: 2 x Ø6 x 17, M4, MK-22a to the mirror bl…  (x2 similar steps)
+- place: Head-plate top flange on both cross-beams (MK-09)
+- place: Collimator strain relief (fiber boot)
+- place: Deck plate, 306 x 245 (MK-01)
+- module-start: Guide-laser target stand (MK-18): laid out on the assembly table (exploded)
+- module-part: Guide-laser target stand (MK-18) 1/2: Guide-laser target stand (MK-18)
+- module-part: Guide-laser target stand (MK-18) 2/2: Anodised target, 80 x 80 x 3 mm
+- install: Guide-laser target stand (MK-18): onto the machine
+- place: XY2-100 plug at the RTC4 (DB-25)
+- place: Laser control plug at the RTC4 (DE-9, slim hood)
+- place: Laser control plug at the laser (DB-25, socket position est.)
+- place: Laser control cable, RTC4 LASER (DE-9) to the laser's control socket…
+- place: +-15 V plug at the head (DB-9)
+- place: XY2-100 plug at the head (DB-25)
+- lay: Mains cord to the PC (IEC C13, 18 AWG)
+- lay: Head cooling water in hose, Ø6 PU (L7)
+- lay: Head cooling water out hose, Ø6 PU (L7)
+- lay: Head purge air hose, Ø6 PU (L7)
+- lay: XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25…
+- lay: Process fiber
+- fasten: 5 x M5 button head (ISO 7380): Fiber supports: 80/20 30-3030 mast, boom and drop (L12) (tool: 3 mm hex key) [5 x M5 button head (ISO 7380)]
+- lay: +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (D…
+- level: Level the frame: a level on both rails, shim the feet, tighten the wood screws (tool: 24 in. level, shims, #2 Phillips driver)
+
+## S2
+
+- remove: Remove: Anodised target, 80 x 80 x 3 mm
+- remove: Remove: Guide-laser target stand (MK-18)
+- unpack: Unpack: Adafruit (C2) (tool: box cutter)
+- unpack: Unpack: Digilent (C3) (tool: box cutter)
+- unpack: Unpack: Edmund Optics (L8b) (tool: box cutter)
+- unpack: Unpack: Labfacility (C7 MON6) (tool: box cutter)
+- unpack: Unpack: EKSMA Optics (L9) (tool: box cutter)
+- place: Cover-slide holder, Ø92 opening (MK-02)
+- fasten: 4 x M6 button head (ISO 7380): T-slot base and support rails (tool: 4 mm hex key) [4 x M6 button head (ISO 7380)]
+- takeoff: Take off Bracket screws, M6 button heads: x 12 (42), x 16… for the hex key's reach
+- fasten: 4 x M6 button head (ISO 7380): T-slot base and support rails (tool: 4 mm hex key) [4 x M6 button head (ISO 7380)]
+- refit: Refit Bracket screws, M6 button heads: x 12 (42), x 16 into the 4…
+- place: Cover slide, Ø101.6 x 1 mm (Ø4 in.)
+- place: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
+- place: Panel studs: 3/8-16 collar studs, the front 2
+- place: Saginaw ground stud on the hinge wall, 1/4 in.
+- place: Quarter-turn latch cams (2, under the flange)
+- place: Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: th…
+- place: Concealed hinges SCE-3918SS (2)
+- fasten: 4 x M? socket head (ISO 4762): Concealed hinges SCE-3918SS (2) (tool: 3 mm hex key) [4 x M? socket head (ISO 4762)]
+- place: Concealed hinges' L-pins (2)
+- place: Box door (the lid): window bore, camera port
+- fasten: 1 x nut: Box door (the lid): window bore, camera port (tool: wrench) [1 x nut]
+- place: Box door ground stud, 1/4 in.
+- place: Poured-in-place door gasket
+- fasten: 1 x nut: Box door (the lid): window bore, camera port (tool: wrench) [1 x nut]
+- place: Inner clamp ring, Ø120 (MK-02)
+- place: Box door label, 2 x 3 in. (inside)
+- module-start: Window stack (MK-02): laid out on the assembly table (exploded)
+- module-part: Window stack (MK-02) 1/3: Window ring, Ø100 seat (MK-02)
+- module-part: Window stack (MK-02) 2/3: Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)
+- module-part: Window stack (MK-02) 3/3: Window retaining flange (MK-02)
+- module-fasten: 7 x washer: Window retaining flange (MK-02) [7 x washer]
+- install: Window stack (MK-02): onto the machine
+- place: Beam tube centre section, split, long (MK-10)
+- fasten: 1 x washer: Beam tube centre section, split, long (MK-10) [1 x washer]
+- place: Beam-tube lens collar, clamped on the lens (MK-10)
+- place: Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega T…
+- place: Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 b…
+- module-start: Beam dump on its stand (L9, MK-31): laid out on the assembly table (exploded)
+- module-part: Beam dump on its stand (L9, MK-31) 1/2: Water-cooled beam dump, 1 kW
+- module-fasten: 4 x M8 x 1.25 banjo bolt: Water-cooled beam dump, 1 kW (tool: 13 mm wrench) [4 x M8 x 1.25 banjo bolt]
+- module-part: Beam dump on its stand (L9, MK-31) 2/2: Dump stand (MK-31)
+- install: Beam dump on its stand (L9, MK-31): onto the machine
+- place: Step-response detector's post: TR75/M on the deck, SWC/M swivel clamp…
+- place: Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)
+- place: Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on t…
+- place: Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)
+- place: Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar
+- module-start: Interlock station (IDEC FB3W): laid out on the assembly table (exploded)
+- module-part: Interlock station (IDEC FB3W) 1/6: Safety relay box: interlock station, IDEC FB3W-413Z
+- module-part: Interlock station (IDEC FB3W) 2/6: E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R
+- module-part: Interlock station (IDEC FB3W) 3/6: Key switch, 2 position, IDEC HW1K-2PB11
+- module-part: Interlock station (IDEC FB3W) 4/6: RESET push button (blue), IDEC HW1B-M1F10-S
+- module-part: Interlock station (IDEC FB3W) 5/6: EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V
+- module-part: Interlock station (IDEC FB3W) 6/6: Station gland M20 (right end's knockout)
+- install: Interlock station (IDEC FB3W): onto the machine
+- module-start: Emission lamp (PATLITE LR4): laid out on the assembly table (exploded)
+- module-part: Emission lamp (PATLITE LR4) 1/2: Emission lamp: stack-light plate, 3 mm 6061 (this model)
+- module-part: Emission lamp (PATLITE LR4) 2/2: Emission lamp: PATLITE LR4-302WJNW-RYG
+- install: Emission lamp (PATLITE LR4): onto the machine
+- place: SDR-240-24, 24 V control supply
+- place: Surface thermocouples: beam tube, window ring (MON6)
+- place: Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)
+- place: Safety relay box: Omron G9SE-201
+- place: Laser INTERLOCK plug
+- place: Thermocouple socket, Labfacility IM-K-F, on the window ring patch's p…
+- place: Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug
+- lay: Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RE…
+- lay: Dump water lines
+- fasten: 2 x M8 x 1.25 banjo bolt: Dump water lines (tool: 13 mm wrench) [2 x M8 x 1.25 banjo bolt]
+- lay: Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser…
+- lay: Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)
+- lay: Type K extension cable, window ring patch to the MCC 134 ch0 (C7)
+- lay: Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)
+- lay: Surface thermocouples' leads, PFA twin-twist Ø1.0 (MON6)
+- place: Deck clamp cups on the front panel studs (2, our turned 6061)
+- fasten: 1 x 3/8-16 nut: Deck clamp cups on the front panel studs (2, our turned 6061) (tool: 9/16 in. socket wrench) [1 x 3/8-16 nut]
+- place: Deck clamp cups on the front panel studs (2, our turned 6061)
+- fasten: 1 x 3/8-16 nut: Deck clamp cups on the front panel studs (2, our turned 6061) (tool: 9/16 in. socket wrench) [1 x 3/8-16 nut]
+- place: End clamp, rail B left
+- place: K3, K4: PLC-RSC-24DC/21 relays
+- place: End clamp, rail B right
+- move: Move: Deck plate, 306 x 245 (MK-01)
+- move: Move: HDR-150-15, the head's +15 V rail  (x7 similar steps)
+- move: Move: HDR-150-15, the head's -15 V rail  (x7 similar steps)
+- move: Move: End clamp, rail A right
+- move: Move: Field terminals, DN-T12-A
+- move: Move: End clamp, rail C right
+
+## FT-0
+
+- remove: Remove: Dump water lines
+- remove: Remove: Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banj… (tool: 13 mm wrench)
+- remove: Remove: Water-cooled beam dump, 1 kW
+- remove: Remove: Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)
+- remove: Remove: Step-response detector's post: TR75/M on the deck, SWC/M swivel clamp…
+- remove: Remove: Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: th…
+- remove: Remove: Dump stand (MK-31)
+- remove: Remove: Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega T…
+- remove: Remove: Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 b…
+- unpack: Unpack: AutomationDirect (H2 H5) (tool: box cutter)
+- unpack: Unpack: Local gas supplier (G2 G2b) (tool: box cutter)
+- unpack: Unpack: LulzBot (H1) (tool: box cutter)
+- unpack: Unpack: Pico Technology (MON8) (tool: box cutter)
+- unpack: Unpack: eBay: O2 analyzer (G5) (tool: box cutter)
+- unpack: Unpack: Kele (G6 S4) (tool: box cutter)
+- unpack: Unpack: Alpha Omega (G8) (tool: box cutter)
+- unpack: Unpack: Thorlabs (MON2) (tool: box cutter)
+- unpack: Unpack: Digi-Key (backorder) (MON1) (tool: box cutter)
+- unpack: Unpack: McMaster (M4 E8 H3 H4 G1 G3 G4 G7 G9 G10 G10b G10d E6 S3 MON8b) (tool: box cutter)
+- unpack: Unpack: Cleatech (P1) (tool: box cutter)
+- place: Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35…
+- place: Plate heaters: leads (KT-CP0013: 2 each, Ø3.08 sleeve over the first…
+- module-start: Ø40 cassette: well block, heaters, plate: laid out on the assembly table (exploded)
+- module-part: Ø40 cassette: well block, heaters, plate 1/12: Macor standoffs under the well block (4)  (x4 similar steps)
+- module-part: Ø40 cassette: well block, heaters, plate 5/12: Well block, Ø40.00 bore (MK-03)
+- module-part: Ø40 cassette: well block, heaters, plate 6/12: Plate heaters, 2 x Ø6 x 20, 50 W
+- module-part: Ø40 cassette: well block, heaters, plate 7/12: Well-block thermocouple, 1/16 in. type K (MON6)
+- module-part: Ø40 cassette: well block, heaters, plate 8/12: Heater plate Ø39.8 x 24 (MK-04)
+- module-part: Ø40 cassette: well block, heaters, plate 9/12: Plate thermocouple, 1/16 in. type K (MON6)
+- module-part: Ø40 cassette: well block, heaters, plate 10/12: Substrate disc Ø39.8 x 6 (MK-05)
+- module-part: Ø40 cassette: well block, heaters, plate 11/12: Fibreglass rope wiper
+- module-part: Ø40 cassette: well block, heaters, plate 12/12: Overflow cup (MK-16)
+- install: Ø40 cassette: well block, heaters, plate: onto the machine
+- place: FT-0 spreader bar, 48 mm, ground edge, parked (M4)
+- place: FT-0 rod collar (MK-17)
+- place: Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent),…
+- place: FT-0 lead terminal bracket (MK-17)
+- place: Lead terminal block, 6-way pluggable
+- place: Piston rod (MK-06)
+- place: Potted lead plug, vacuum epoxy (MK-06)
+- place: Rod gland plate, 2 O-rings (MK-07)
+- fasten: 4 x M5 socket head (ISO 4762): Rod gland plate, 2 O-rings (MK-07) (tool: 4 mm hex key) [4 x M5 socket head (ISO 4762)]
+- place: Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed)
+- move: Move: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
+- place: Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: cl…
+- place: IP68 cable glands M16, back wall (spare)
+- move: Move: Box door (the lid): window bore, camera port
+- place: IP68 cable glands M20, back wall (well-block leads)
+- place: Argon feed bulkhead union, 3/8 in., left wall
+- place: Slot nozzle 45 x 4 mm (MK-11)
+- place: Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)
+- place: Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the fe…
+- place: Exhaust collector (MK-11)
+- move: Move: SDR-240-24, 24 V control supply
+- place: Digitizer: PicoScope 4824A (MON8)
+- place: LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3
+- place: Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted…
+- place: Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through
+- place: Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)
+- place: Light port ring and window (MK-21, MON2)  (x2 similar steps)
+- place: Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)
+- place: Light port ring and window (MK-21, MON2): the window, Ø25.4 x 3 fused…
+- place: Raking light from -x, 15 deg: SM1T2 coupler (MON2)
+- place: Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pas…
+- place: Light port ring and window (MK-21, MON3): the window, Ø25.4 x 3 fused…
+- place: Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pas…
+- place: Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)
+- place: Raking light from -y, 30 deg: SM1T2 coupler (MON3)
+- place: Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm…
+- place: Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)
+- place: Camera port window, Ø25.4 x 3 fused silica, over a 1.0 cover slide
+- place: Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1…
+- place: Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)
+- place: PicoScope USB 3.0 cable's plugs: L-com CA3A-90UB-1M, up-angle B in th…
+- place: Layer camera wedge, 2.9 deg (MK-20c)
+- place: Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)
+- place: Well-block heater and TC cable, back-wall gland to the cabinet (H2)
+- place: LRS-350-24 heater supply (24 V 14.6 A)
+- place: SSR zone 1: Crydom D1D20 on heat sink
+- place: Pi output relays (8 x PLC-RSC-24DC/21)
+- place: USB-RS485 adapter
+- place: 16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72…
+- place: Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000)
+- place: Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000)…  (x8 similar steps)
+- place: Pi node: Raspberry Pi 5, MCC 134, MCC 128  (x47 similar steps)
+- place: Ethernet plug at the PC
+- place: Pi node: Raspberry Pi 5, MCC 134, MCC 128  (x30 similar steps)
+- place: SOLO SL4848-VR-D, zone 1 (plate) (door)
+- place: CN708 limit controller (K2, latching) (door)
+- place: Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall
+- module-start: Gas panel (G7): laid out on the assembly table (exploded)
+- module-part: Gas panel (G7) 1/38: Gas panel: 1/4 in. 6061 plate on two angles (made)  (x3 similar steps)
+- module-part: Gas panel (G7) 4/38: Gas panel: valve brackets, 3 mm 6061 angle (made)  (x9 similar steps)
+- module-part: Gas panel (G7) 13/38: Gas panel: argon main valve G-01, 24 VDC NC, DIN plug
+- module-part: Gas panel (G7) 14/38: Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-0…  (x2 similar steps)
+- module-part: Gas panel (G7) 16/38: Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76)
+- module-part: Gas panel (G7) 17/38: Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2…  (x2 similar steps)
+- module-part: Gas panel (G7) 19/38: Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022)
+- module-part: Gas panel (G7) 20/38: Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-0…  (x2 similar steps)
+- module-part: Gas panel (G7) 22/38: Gas panel: vent valve G-03, 24 VDC NC, air in through a breather
+- module-part: Gas panel (G7) 23/38: Gas panel: G-03's inlet breather, 1/4 NPT sintered bronze
+- module-part: Gas panel (G7) 24/38: Gas panel: G-03 fitting, 3/8 in. tube x 1/4 MNPT
+- module-part: Gas panel (G7) 25/38: Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3)  (x3 similar steps)
+- module-part: Gas panel (G7) 28/38: Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT
+- module-part: Gas panel (G7) 29/38: Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the v…
+- module-fasten: 1 x nut: Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the v… (tool: wrench) [1 x nut]
+- module-part: Gas panel (G7) 30/38: Gas panel: 3/8 in. 304 tube, needle valve to G-02
+- module-part: Gas panel (G7) 31/38: Gas panel: 3/8 in. 304 tube, G-02 to tee 2
+- module-part: Gas panel (G7) 32/38: Gas panel: 3/8 in. 304 tube, tee 3 to G-03
+- module-part: Gas panel (G7) 33/38: Gas panel: 3/8 in. 304 tube, tee 1 to the needle valve
+- module-part: Gas panel (G7) 34/38: Gas panel: 3/8 in. 304 tube, inlet to tee 1
+- module-part: Gas panel (G7) 35/38: Gas panel: 3/8 in. 304 tube, tee 1 to G-01
+- module-part: Gas panel (G7) 36/38: Gas panel: 3/8 in. 304 tube, G-01 to tee 2
+- module-part: Gas panel (G7) 37/38: Gas panel: 3/8 in. 304 tube, tee 2 to tee 3
+- module-part: Gas panel (G7) 38/38: Room O2 monitor G-07, on the gas panel's face (Macurco OX-6)
+- install: Gas panel (G7): onto the machine
+- place: Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 1…
+- fasten: 1 x nut: Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 1… (tool: wrench) [1 x nut]
+- place: Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580
+- place: Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel
+- place: Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve
+- place: Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel…  (x2 similar steps)
+- place: Exhaust HEPA housing and element, lying, outlet toward -x
+- module-start: Exhaust HEPA filter on its cradle: laid out on the assembly table (exploded)
+- module-part: Exhaust HEPA filter on its cradle 1/1: Exhaust HEPA cradle (made: 6061, a V on the bench)
+- install: Exhaust HEPA filter on its cradle: onto the machine
+- place: Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.
+- place: Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)
+- place: Exhaust check valve, 3/4 FNPT, vertical, flow down
+- place: Exhaust male connector, 3/4 in. tube x 3/4 MNPT
+- place: Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector
+- place: Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)
+- place: Exhaust bulkhead union 1, 1/2 in., right wall
+- place: Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee
+- fasten: 1 x nut: Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee (tool: wrench) [1 x nut]
+- place: Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1
+- place: Exhaust bulkhead union 2, 1/2 in., back wall
+- place: Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)
+- place: Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the bac…
+- fasten: 1 x nut: Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the bac… (tool: wrench) [1 x nut]
+- place: Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5)
+- place: OX-6 stand (made: 6061 angle on the bench)
+- place: Trace-cell valve stand (made: 3 mm 6061 angle)
+- place: Exhaust percent O2 transmitter G-06, facing the HEPA's discharge
+- place: Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022)
+- place: Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404…
+- place: Trace sample: 1/4 in. 316 tube, G-04 to the analyzer's inlet
+- place: Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404…
+- place: Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04
+- place: Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT
+- lay: Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K…
+- lay: PicoScope USB 3.0 cable, Ø5.5 at R 55 (L-com CA3A-90UB-1M; MON8b)
+- lay: Lead pigtail, 4 heater + 2 TC wires
+- lay: Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)
+- lay: Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back…
+- place: Q4 breaker, heater supply (FAZ-C10-1-NA)
+- place: HDR-60-5, 5 V for the Pi node
+- place: K1 heater contactor (E-stop, HEAT_EN)
+- place: K2 heater contactor (CN708 limit)
+- move: Move: Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back pane…
+- move: Move: HDR-150-15, the head's +15 V rail  (x7 similar steps)
+- move: Move: HDR-150-15, the head's -15 V rail  (x7 similar steps)
+- move: Move: End clamp, rail A right
+- move: Move: End clamp, rail B right
+- move: Move: Field terminals, DN-T12-A
+- move: Move: End clamp, rail C right
+
+## FT-1
+
+- remove: Remove: Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmet… (tool: wrench)  (x2 similar steps)
+- remove: Remove: Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580
+- remove: Remove: Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 1…
+- remove: Remove: LRS-350-24 heater supply (24 V 14.6 A)
+- remove: Remove: Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT
+- remove: Remove: Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the v…
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)
+- remove: Remove: Gas panel: 3/8 in. 304 tube, inlet to tee 1
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)  (x2 similar steps)
+- remove: Remove: FT-0 spreader bar, 48 mm, ground edge, parked (M4)
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)  (x4 similar steps)
+- remove: Remove: FT-0 rod collar (MK-17)
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)
+- remove: Remove: FT-0 lead terminal bracket (MK-17)
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)
+- remove: Remove: Lead terminal block, 6-way pluggable
+- unpack: Unpack: SendCutSend (M3) (tool: box cutter)
+- unpack: Unpack: Tameson (M1e) (tool: box cutter)
+- unpack: Unpack: Digi-Key Marketplace (C5) (tool: box cutter)
+- unpack: Unpack: eBay: AE sensor (MON5) (tool: box cutter)
+- unpack: Unpack: McMaster (H4b G3b G10c) (tool: box cutter)
+- unpack: Unpack: Zaber (M1d M2) (tool: box cutter)
+- place: X-VSR20A power plug and 48 V cable (PS14S-48V37)
+- module-start: Piston module: X-VSR20A, bracket and rod-end block: laid out on the assembly table (exploded)
+- module-part: Piston module: X-VSR20A, bracket and rod-end block 1/8: Piston-stage bracket plate and riser (MK-15)
+- module-fasten: 4 x M6 socket head (ISO 4762): Piston-stage bracket plate and riser (MK-15) (tool: 5 mm hex key) [4 x M6 socket head (ISO 4762)]
+- module-part: Piston module: X-VSR20A, bracket and rod-end block 2/8: Zaber X-VSR20A-E01 piston stage
+- module-part: Piston module: X-VSR20A, bracket and rod-end block 3/8: X-VSR20A platform
+- module-part: Piston module: X-VSR20A, bracket and rod-end block 4/8: Zaber X-VSR20A knob, M8 receptacles, terminal block, LED
+- module-part: Piston module: X-VSR20A, bracket and rod-end block 5/8: Rod-end block: clamp, lead pocket, AE face (MK-15)
+- module-fasten: 1 x M4 socket head (ISO 4762): Rod-end block: clamp, lead pocket, AE face (MK-15) (tool: 3 mm hex key) [1 x M4 socket head (ISO 4762)]
+- module-part: Piston module: X-VSR20A, bracket and rod-end block 6/8: AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)
+- module-part: Piston module: X-VSR20A, bracket and rod-end block 7/8: AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)
+- module-part: Piston module: X-VSR20A, bracket and rod-end block 8/8: Lead terminal block, 6-way pluggable, on the rod-end block
+- install: Piston module: X-VSR20A, bracket and rod-end block: onto the machine
+- place: X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-0861…
+- place: Recoater M8 cordset outside the box, to the X-VSR20A
+- place: Zaber X-LSM150B-E03 recoater stage
+- place: Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED
+- place: Stage shield (MK-12)
+- place: X-LSM carriage
+- module-start: Ø40 hopper and blade (MK-08, M3): laid out on the assembly table (exploded)
+- module-part: Ø40 hopper and blade (MK-08, M3) 1/7: Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)
+- module-fasten: 4 x nut: Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b) (tool: wrench) [4 x nut]
+- module-part: Ø40 hopper and blade (MK-08, M3) 2/7: Silicone-cord blade, 3 mm, 46 long
+- module-part: Ø40 hopper and blade (MK-08, M3) 3/7: Cord clamp (MK-08)
+- module-fasten: 2 x M2 button head (ISO 7380): Cord clamp (MK-08) (tool: 1.3 mm hex key) [2 x M2 button head (ISO 7380)]
+- module-part: Ø40 hopper and blade (MK-08, M3) 4/7: Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)
+- module-part: Ø40 hopper and blade (MK-08, M3) 5/7: Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)
+- module-part: Ø40 hopper and blade (MK-08, M3) 6/7: Vibration motor weight, swept disc Ø18 x 7.2 (clearance)
+- module-part: Ø40 hopper and blade (MK-08, M3) 7/7: Carriage bracket and arm (MK-08)
+- module-fasten: 2 x M3 button head (ISO 7380): Carriage bracket and arm (MK-08) (tool: 2 mm hex key) [2 x M3 button head (ISO 7380)]  (x2 similar steps)
+- install: Ø40 hopper and blade (MK-08, M3): onto the machine
+- fasten: 4 x M3 socket head (ISO 4762): Carriage bracket and arm (MK-08) (tool: 2.5 mm hex key) [4 x M3 socket head (ISO 4762)]
+- place: Recoater M8 cordset plug, right-angle female
+- place: Well-block heaters, 4 x Ø6 x 20, 50 W
+- place: Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS1…
+- module-start: Box fan (E7): laid out on the assembly table (exploded)
+- module-part: Box fan (E7) 1/2: 120 mm fan blowing on the enclosure
+- module-part: Box fan (E7) 2/2: 120 mm fan blowing on the enclosure (E7)
+- install: Box fan (E7): onto the machine
+- place: DDR-30G-12, 12 V for the hopper's vibration motor (M3)
+- place: Zaber PS14S-48V37 supply (C5)  (x5 similar steps)
+- place: Closed-loop box shelf: 1.6 mm 5052, bent, on the PicoScope's corner p…
+- module-start: Closed-loop box (MON10): laid out on the assembly table (exploded)
+- module-part: Closed-loop box (MON10) 1/13: Closed-loop box: Hammond 1590E (MON10)
+- module-part: Closed-loop box (MON10) 2/13: Standoffs, M3 x 8 (MON10)  (x8 similar steps)
+- module-part: Closed-loop box (MON10) 10/13: Red Pitaya STEMlab 125-14 Gen 2 (MON10)
+- module-part: Closed-loop box (MON10) 11/13: Front-end board: 0-10 V stage, buffers, ceiling clamp, watchdog, enab…
+- module-part: Closed-loop box (MON10) 12/13: Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (N…
+- module-part: Closed-loop box (MON10) 13/13: Closed-loop box lid (MON10)
+- install: Closed-loop box (MON10): onto the machine
+- place: HRP-600-24 heater supply (24 V 27 A)
+- place: SSR zone 2: Crydom D1D20 on heat sink
+- place: SOLO SL4848-VR-D, zone 2 (block) (door)
+- move: Move: Gas panel: 1/4 in. 6061 plate on two angles (made)
+- place: Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports
+- place: Gas panel: RMC-104 inlet bushing, 1/2 MNPT x 3/8 FNPT
+- place: Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA…
+- fasten: 1 x nut: Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA… (tool: wrench) [1 x nut]
+- place: Gas panel: valve brackets, 3 mm 6061 angle (made)  (x8 similar steps)
+- place: Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT
+- place: Gas panel: 3/8 in. 304 tube, flowmeter to tee 1
+- move: Move: Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve
+- place: Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)
+- fasten: 1 x nut: Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580) (tool: wrench) [1 x nut]
+- move: Move: Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel
+- place: Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve
+- move: Move: Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel…  (x2 similar steps)
+- place: Argon supply: Harris two-cylinder header, left, 1/2 in. brass (910331…
+- place: Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580
+- lay: Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends,…
+- lay: Zaber AC cord, IEC C13 to NEMA 5-15P (C5)
+- lay: Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC…
+- lay: X-VSR20A M8 cable: X-USBDC to the PC
+- move: Move: Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K…
+- lay: AE cable to the decoupler, RG58C/U (MON5)
+- move: Move: Lead pigtail, 4 heater + 2 TC wires
+- lay: Fan cable, 2 x 0.5 mm2
+- lay: Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the f…
+- lay: Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, r…
+- lay: Recoater M8 data and power cable, Ø4.5 PUR (Murrelektronik 7000-08101)
+- lay: Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder  (x2 similar steps)
+- lay: Argon supply: pigtail 1, 24 in. stainless-braided PTFE  (x2 similar steps)
+- move: Move: Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back pane…
+- move: Move: Field terminals, DN-T12-A
+- move: Move: End clamp, rail C right
+- move: Move: End clamp, rail D right
+
+## FT-1T3
+
+- remove: Remove: Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back…
+- remove: Remove: Silicone-cord blade, 3 mm, 46 long
+- remove: Remove: Lead pigtail, 4 heater + 2 TC wires
+- remove: Remove: Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08) (tool: 2 mm hex key)
+- remove: Remove: Hopper rivets, 4 x 3/32 in. blind (MK-08) (tool: wrench)
+- remove: Remove: Cord-clamp screws, 2 x M2 x 3 button head (MK-08) (tool: 1.3 mm hex key)
+- remove: Remove: Bracket screws to the carriage, 4 x M3 x 6 (MK-08) (tool: 2.5 mm hex key)
+- remove: Remove: Layer camera wedge, 2.9 deg (MK-20c)
+- remove: Remove: Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)
+- remove: Remove: Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm…
+- remove: Remove: Carriage bracket and arm (MK-08)
+- remove: Remove: Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)
+- remove: Remove: Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.
+- remove: Remove: Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)
+- remove: Remove: Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the fe…
+- remove: Remove: Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1
+- remove: Remove: Cord clamp (MK-08)
+- remove: Remove: Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)
+- remove: Remove: Exhaust collector (MK-11)
+- remove: Remove: Slot nozzle 45 x 4 mm (MK-11)
+- remove: Remove: Well block, Ø40.00 bore (MK-03)
+- remove: Remove: Substrate disc Ø39.8 x 6 (MK-05)
+- remove: Remove: Heater plate Ø39.8 x 24 (MK-04)
+- remove: Remove: Plate heaters, 2 x Ø6 x 20, 50 W
+- remove: Remove: Fibreglass rope wiper
+- remove: Remove: Well-block heaters, 4 x Ø6 x 20, 50 W
+- remove: Remove: Macor standoffs under the well block (4)  (x4 similar steps)
+- remove: Remove: Overflow cup (MK-16)
+- remove: Remove: Lead terminal block, 6-way pluggable, on the rod-end block
+- unpack: Unpack: Machine Vision Direct (MON1b) (tool: box cutter)
+- unpack: Unpack: Speedy Metals (F1t) (tool: box cutter)
+- unpack: Unpack: Global Test Supply (G1b) (tool: box cutter)
+- unpack: Unpack: Wire-EDM shop (F1e) (tool: box cutter)
+- unpack: Unpack: Doser line parts (M5) (tool: box cutter)
+- move: Move: Plate heaters: leads (KT-CP0013: 2 each, Ø3.08 sleeve over the first…
+- module-start: T3 cassette: well block, heaters, plate, substrate: laid out on the assembly table (exploded)
+- module-part: T3 cassette: well block, heaters, plate, substrate 1/12: Heater plate 112 x 51 x 24 (MK-25)
+- module-fasten: 4 x M3 socket head (ISO 4762): Heater plate 112 x 51 x 24 (MK-25) (tool: 2.5 mm hex key) [4 x M3 socket head (ISO 4762)]
+- module-part: T3 cassette: well block, heaters, plate, substrate 2/12: Plate heaters, 4 x Ø6 x 20, 50 W (T3)
+- module-part: T3 cassette: well block, heaters, plate, substrate 3/12: Dowel pins Ø4 x 8, heater plate to substrate (2)
+- module-part: T3 cassette: well block, heaters, plate, substrate 4/12: Substrate 112 x 51 x 6 (MK-26)
+- module-part: T3 cassette: well block, heaters, plate, substrate 5/12: Fiberglass rope wiper, round the T3 plate
+- module-part: T3 cassette: well block, heaters, plate, substrate 6/12: Macor standoffs under the T3 well block (4)  (x4 similar steps)
+- module-part: T3 cassette: well block, heaters, plate, substrate 10/12: Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)
+- module-part: T3 cassette: well block, heaters, plate, substrate 11/12: Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)
+- module-part: T3 cassette: well block, heaters, plate, substrate 12/12: Overflow cup, T3 (MK-30)
+- install: T3 cassette: well block, heaters, plate, substrate: onto the machine
+- move: Move: Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35…
+- move: Move: Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS1…
+- move: Move: Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent),…
+- module-start: T3 slot nozzle and exhaust collector (MK-27): laid out on the assembly table (exploded)
+- module-part: T3 slot nozzle and exhaust collector (MK-27) 1/6: PEEK base plate under the slot nozzle, 2 mm (MK-27)
+- module-part: T3 slot nozzle and exhaust collector (MK-27) 2/6: Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)
+- module-part: T3 slot nozzle and exhaust collector (MK-27) 3/6: Deflector pin Ø4 x 12, in the plenum on the feed's axis (MK-27f)
+- module-part: T3 slot nozzle and exhaust collector (MK-27) 4/6: Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 m…
+- module-part: T3 slot nozzle and exhaust collector (MK-27) 5/6: PEEK base plate under the exhaust collector, 2 mm (MK-27)
+- module-part: T3 slot nozzle and exhaust collector (MK-27) 6/6: Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports
+- install: T3 slot nozzle and exhaust collector (MK-27): onto the machine
+- place: Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a'…
+- place: Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in M…
+- place: Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK…
+- move: Move: X-LSM carriage
+- module-start: T3 hopper and blade (MK-28): laid out on the assembly table (exploded)
+- module-part: T3 hopper and blade (MK-28) 1/4: Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)
+- module-fasten: 4 x nut: Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b) (tool: wrench) [4 x nut]
+- module-part: T3 hopper and blade (MK-28) 2/4: Silicone-cord blade, 3 mm, 57 long
+- module-part: T3 hopper and blade (MK-28) 3/4: Cord clamp (MK-28)
+- module-fasten: 2 x M2 button head (ISO 7380): Cord clamp (MK-28) (tool: 1.3 mm hex key) [2 x M2 button head (ISO 7380)]
+- module-part: T3 hopper and blade (MK-28) 4/4: Carriage bracket and arm (MK-28)
+- module-fasten: 2 x M3 button head (ISO 7380): Carriage bracket and arm (MK-28) (tool: 2 mm hex key) [2 x M3 button head (ISO 7380)]  (x2 similar steps)
+- install: T3 hopper and blade (MK-28): onto the machine
+- takeoff: Take off Stage shield (MK-12) for the hex key's reach
+- fasten: 4 x M3 socket head (ISO 4762): Carriage bracket and arm (MK-28) (tool: 2.5 mm hex key) [4 x M3 socket head (ISO 4762)]
+- refit: Refit Stage shield (MK-12)
+- move: Move: Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)
+- move: Move: Vibration motor weight, swept disc Ø18 x 7.2 (clearance)
+- place: Lead terminal block, 10-way pluggable, on the rod-end block
+- move: Move: Piston rod (MK-06)
+- move: Move: Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted…
+- move: Move: Plate thermocouple, 1/16 in. type K (MON6)
+- move: Move: Well-block thermocouple, 1/16 in. type K (MON6)
+- place: Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm…
+- place: Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)
+- place: Layer camera wedge, 1.4 deg (MK-20c)
+- move: Move: Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)
+- place: Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in.
+- place: Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1
+- place: Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.
+- place: Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhe…
+- lay: Lead pigtail, 8 heater + 2 TC wires
+- move: Move: Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the f…
+- move: Move: Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, r…
+- move: Move: Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)
+
+## FT-1V
+
+- remove: Remove: Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends,…
+- remove: Remove: Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder  (x2 similar steps)
+- remove: Remove: Argon supply: pigtail 1, 24 in. stainless-braided PTFE  (x2 similar steps)
+- remove: Remove: Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 m…
+- remove: Remove: Silicone-cord blade, 3 mm, 57 long
+- remove: Remove: Lead pigtail, 8 heater + 2 TC wires
+- remove: Remove: Argon supply: Harris two-cylinder header, left, 1/2 in. brass (910331… (tool: 3 mm hex key)
+- remove: Remove: Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): a (tool: wrench)
+- remove: Remove: Window-stack screws, M3 x 12 flat head, flush (8)
+- remove: Remove: Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): beze… (tool: wrench)
+- remove: Remove: Concealed hinges' screws (4) (tool: 3 mm hex key)
+- remove: Remove: Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-28) (tool: 2 mm hex key)
+- remove: Remove: Hopper rivets, 4 x 3/32 in. blind (MK-28) (tool: wrench)
+- remove: Remove: Cord-clamp screws, 2 x M2 x 3 button head (MK-28) (tool: 1.3 mm hex key)
+- remove: Remove: Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (tool: wrench)
+- remove: Remove: Substrate screws, M3 x 25 socket head from below (4) (tool: 2.5 mm hex key)
+- remove: Remove: Bracket screws to the carriage, 4 x M3 x 6 (MK-28) (tool: 2.5 mm hex key)
+- remove: Remove: Stud nuts, 3/8-16 (2) (tool: 9/16 in. socket wrench)
+- remove: Remove: Box mounting screws: 4 x M6 x 12 button heads on sealing washers, thr… (tool: 4 mm hex key)
+- remove: Remove: Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): b (tool: wrench)
+- remove: Remove: Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)
+- remove: Remove: Argon supply: Harris two-cylinder header, left, 1/2 in. brass (910331…
+- remove: Remove: Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580
+- remove: Remove: Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve
+- remove: Remove: Beam tube centre section, split, long (MK-10)
+- remove: Remove: Layer camera wedge, 1.4 deg (MK-20c)
+- remove: Remove: Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)
+- remove: Remove: Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm…
+- remove: Remove: Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)
+- remove: Remove: Window ring, Ø100 seat (MK-02)
+- remove: Remove: Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)
+- remove: Remove: Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)
+- remove: Remove: Concealed hinges SCE-3918SS (2)
+- remove: Remove: Box door (the lid): window bore, camera port
+- remove: Remove: Box door ground stud, 1/4 in.
+- remove: Remove: Box door label, 2 x 3 in. (inside)
+- remove: Remove: Inner clamp ring, Ø120 (MK-02)
+- remove: Remove: Poured-in-place door gasket
+- remove: Remove: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
+- remove: Remove: Cover-slide holder, Ø92 opening (MK-02)
+- remove: Remove: Concealed hinges' L-pins (2)
+- remove: Remove: Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports
+- remove: Remove: Quarter-turn latch cams (2, under the flange)
+- remove: Remove: Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on t…
+- remove: Remove: Cover slide, Ø101.6 x 1 mm (Ø4 in.)
+- remove: Remove: Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT
+- remove: Remove: Well-block heater and TC cable, back-wall gland to the cabinet (H2)
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)
+- remove: Remove: Gas panel: 3/8 in. 304 tube, flowmeter to tee 1
+- remove: Remove: Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall
+- remove: Remove: Saginaw ground stud on the hinge wall, 1/4 in.
+- remove: Remove: Carriage bracket and arm (MK-28)
+- remove: Remove: Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)
+- remove: Remove: Recoater M8 cordset outside the box, to the X-VSR20A
+- remove: Remove: Cord clamp (MK-28)
+- remove: Remove: Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through
+- remove: Remove: Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)
+- remove: Remove: Exhaust bulkhead union 1, 1/2 in., right wall
+- remove: Remove: Exhaust bulkhead union 2, 1/2 in., back wall
+- remove: Remove: Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in.
+- remove: Remove: Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.
+- remove: Remove: Argon feed bulkhead union, 3/8 in., left wall
+- remove: Remove: Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports
+- remove: Remove: Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1
+- remove: Remove: Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhe…
+- remove: Remove: Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee
+- remove: Remove: Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the bac…
+- remove: Remove: Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)
+- remove: Remove: Deflector pin Ø4 x 12, in the plenum on the feed's axis (MK-27f)
+- remove: Remove: Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in M…
+- remove: Remove: Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK…
+- remove: Remove: Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a'…
+- remove: Remove: IP68 cable glands M20, back wall (well-block leads)
+- remove: Remove: PEEK base plate under the slot nozzle, 2 mm (MK-27)
+- remove: Remove: PEEK base plate under the exhaust collector, 2 mm (MK-27)
+- remove: Remove: Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)
+- remove: Remove: Substrate 112 x 51 x 6 (MK-26)
+- remove: Remove: Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS1…
+- remove: Remove: Dowel pins Ø4 x 8, heater plate to substrate (2)
+- remove: Remove: Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent),…
+- remove: Remove: Heater plate 112 x 51 x 24 (MK-25)
+- remove: Remove: Plate heaters, 4 x Ø6 x 20, 50 W (T3)
+- remove: Remove: Fiberglass rope wiper, round the T3 plate
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)  (x2 similar steps)
+- remove: Remove: Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: cl…
+- remove: Remove: Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)
+- remove: Remove: IP68 cable glands M16, back wall (spare)
+- remove: Remove: Piston rod (MK-06)
+- remove: Remove: Zaber X-LSM150B-E03 recoater stage
+- remove: Remove: Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED
+- remove: Remove: Panel studs: 3/8-16 collar studs, the front 2
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)
+- remove: Remove: Macor standoffs under the T3 well block (4)  (x4 similar steps)
+- remove: Remove: Overflow cup, T3 (MK-30)
+- remove: Remove: Deck clamp cups on the front panel studs (2, our turned 6061)  (x2 similar steps)
+- remove: Remove: Deck plate, 306 x 245 (MK-01)
+- remove: Remove: Gas panel: valve brackets, 3 mm 6061 angle (made)  (x2 similar steps)
+- remove: Remove: Lead terminal block, 10-way pluggable, on the rod-end block
+- remove: Remove: Gas panel: RMC-104 inlet bushing, 1/2 MNPT x 3/8 FNPT
+- remove: Remove: Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA…
+- unpack: Unpack: McMaster (E3) (tool: box cutter)
+- unpack: Unpack: Edmund Optics (L8) (tool: box cutter)
+- unpack: Unpack: Zaber (M1c) (tool: box cutter)
+- unpack: Unpack: Kurt J. Lesker (E5) (tool: box cutter)
+- unpack: Unpack: Ideal Vacuum (E2) (tool: box cutter)
+- tnut: 2 T-nuts into the slot: Gantry cross-beam, front (under the head plate's front end) [2 x 80/20 drop-in T-nut 13049]
+- move: Move: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)
+- fasten: 1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]
+- tnut: 2 T-nuts into the slot: Gantry cross-beam, front (under the head plate's front end) [2 x 80/20 drop-in T-nut 13049]
+- move: Move: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)
+- fasten: 1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]
+- module-start: Brace 1 with its 14014 pivots: laid out on the assembly table (exploded)
+- module-part: Brace 1 with its 14014 pivots 1/3: Gantry braces: a diagonal per side, two knee braces at the back
+- module-part: Brace 1 with its 14014 pivots 2/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- module-part: Brace 1 with its 14014 pivots 3/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]
+- tnut: 2 T-nuts into the slot: Gantry cross-beam (clamped at the head height) [2 x 80/20 drop-in T-nut 13129]
+- install: Brace 1 with its 14014 pivots: onto the machine
+- module-start: Brace 2 with its 14014 pivots: laid out on the assembly table (exploded)
+- module-part: Brace 2 with its 14014 pivots 1/3: Gantry braces: a diagonal per side, two knee braces at the back
+- module-part: Brace 2 with its 14014 pivots 2/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- module-part: Brace 2 with its 14014 pivots 3/3: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…
+- module-fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]
+- tnut: 2 T-nuts into the slot: Gantry cross-beam (clamped at the head height) [2 x 80/20 drop-in T-nut 13129]
+- install: Brace 2 with its 14014 pivots: onto the machine
+- tnut: 2 T-nuts into the slot: Gantry cross-beam (clamped at the head height) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 2 T-nuts into the slot: Gantry cross-beam (clamped at the head height) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 2 T-nuts into the slot: Gantry cross-beam, front (under the head plate's front end) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 2 T-nuts into the slot: Gantry cross-beam, front (under the head plate's front end) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- move: Move: Gantry cross-beam (clamped at the head height)
+- fasten: 1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th… (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- tnut: 2 T-nuts into the slot: Gantry cross-beam (clamped at the head height) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 2 T-nuts into the slot: Emission lamp: stack-light plate, 3 mm 6061 (this model) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- move: Move: Gantry cross-beam, front (under the head plate's front end)
+- fasten: 1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end) (tool: 6 mm hex key) [1 x M8 socket head (ISO 4762)]  (x2 similar steps)
+- tnut: 2 T-nuts into the slot: Gantry cross-beam, front (under the head plate's front end) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- tnut: 2 T-nuts into the slot: Gantry cross-beam, front (under the head plate's front end) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Frame corner brackets: 80/20 30-4302 x 26 
+- fasten: 1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26  (tool: 4 mm hex key) [1 x M6 button head (ISO 7380)]  (x2 similar steps)
+- module-start: 12 in. vacuum cube (Ideal Vacuum): laid out on the assembly table (exploded)
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 1/11: Ideal Vacuum 12 in. Cube frame P107540
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 2/11: Cube O-rings P108428 (6, Viton)
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 3/11: Cube bottom plate P108171, bored for the rod gland (MK-14)
+- module-fasten: 6 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14) (tool: 3/16 in. hex key) [6 x 1/4-20 socket head]
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 4/11: Cube back plate P108171 (KF-25 bulkhead ports)
+- module-fasten: 16 x 1/4-20 socket head: Cube back plate P108171 (KF-25 bulkhead ports) (tool: 3/16 in. hex key) [16 x 1/4-20 socket head]
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 5/11: Cube left plate P108171 (pump and gauge ports), light port
+- module-fasten: 16 x 1/4-20 socket head: Cube left plate P108171 (pump and gauge ports), light port (tool: 3/16 in. hex key) [16 x 1/4-20 socket head]
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 6/11: Cube right plate P108171 (argon in, exhaust, vent)
+- module-fasten: 15 x 1/4-20 socket head: Cube right plate P108171 (argon in, exhaust, vent) (tool: 3/16 in. hex key) [15 x 1/4-20 socket head]
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 7/11: Cube top plate, ours: P108171's outline without its grips, bored for…
+- module-fasten: 15 x 1/4-20 socket head: Cube top plate, ours: P108171's outline without its grips, bored for… (tool: 3/16 in. hex key) [15 x 1/4-20 socket head]
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 8/11: Door hinges P106868 (2), on the door's left edge
+- module-fasten: 4 x 1/4-20 socket head: Cube left plate P108171 (pump and gauge ports), light port (tool: 3/16 in. hex key) [4 x 1/4-20 socket head]
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 9/11: Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936)…
+- module-fasten: 4 x 1/4-20 socket head: Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936)… (tool: 3/16 in. hex key) [4 x 1/4-20 socket head]
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 10/11: Door quick knobs P107936 (4)
+- module-part: 12 in. vacuum cube (Ideal Vacuum) 11/11: Door quick-knob studs in the frame's inserts (4)
+- install: 12 in. vacuum cube (Ideal Vacuum): onto the machine
+- fasten: 5 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14) (tool: 3/16 in. hex key) [5 x 1/4-20 socket head]  (x2 similar steps)
+- place: Window ring (MK-02)
+- move: Move: 120 mm fan blowing on the enclosure
+- move: Move: 120 mm fan blowing on the enclosure (E7)
+- place: Cover-slide holder, Ø44 opening (MK-02)
+- place: Cover slide, Ø50 x 1 mm
+- place: Cover-slide drop tube from the top plate (MK-02)
+- place: Window, Ø50.8 x 9.53 fused silica, 1064 V-coat
+- move: Move: Window retaining flange (MK-02)
+- fasten: 6 x M4 flat head (ISO 10642): Window retaining flange (MK-02) (tool: 2.5 mm hex key) [6 x M4 flat head (ISO 10642)]
+- place: Beam tube centre section, split, short (MK-10)
+- move: Move: Beam-tube lens collar, clamped on the lens (MK-10)
+- place: Deck plate for the cube, 245 x 245 (MK-01)
+- fasten: 4 x M6 socket head (ISO 4762): Deck plate for the cube, 245 x 245 (MK-01) (tool: 5 mm hex key) [4 x M6 socket head (ISO 4762)]
+- move: Move: Plate heaters: leads (KT-CP0013: 2 each, Ø3.08 sleeve over the first…
+- module-start: Ø40 cassette for the cube: laid out on the assembly table (exploded)
+- module-part: Ø40 cassette for the cube 1/11: Macor standoffs under the well block (4)  (x4 similar steps)
+- module-part: Ø40 cassette for the cube 5/11: Well block, Ø40.00 bore (MK-03)
+- module-part: Ø40 cassette for the cube 6/11: Well-block heaters, 4 x Ø6 x 20, 50 W
+- module-part: Ø40 cassette for the cube 7/11: Heater plate Ø39.8 x 24 (MK-04)
+- module-part: Ø40 cassette for the cube 8/11: Plate heaters, 2 x Ø6 x 20, 50 W
+- module-part: Ø40 cassette for the cube 9/11: Substrate disc Ø39.8 x 6 (MK-05)
+- module-part: Ø40 cassette for the cube 10/11: Fibreglass rope wiper
+- module-part: Ø40 cassette for the cube 11/11: Overflow cup (MK-16)
+- install: Ø40 cassette for the cube: onto the machine
+- move: Move: Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35…
+- place: Lead terminal block, 6-way pluggable, on the rod-end block
+- place: Piston rod, long, for the cube (MK-06)
+- place: Slot nozzle 45 x 4 mm (MK-11)
+- place: Exhaust collector (MK-11)
+- place: FT-1V argon feed union inside the cube, 1/4 in. (Swagelok SS-400-6)
+- place: Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket),…
+- place: FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6)
+- place: Exhaust collector's +x outlet boss, FT-1V
+- place: Zaber X-LSM100B-E03 recoater stage
+- place: Zaber X-LSM100B-E03 knob, M8 receptacles, terminal block, LED
+- move: Move: Stage shield (MK-12)
+- move: Move: X-LSM carriage
+- module-start: Ø40 hopper and blade for the cube (MK-08): laid out on the assembly table (exploded)
+- module-part: Ø40 hopper and blade for the cube (MK-08) 1/4: Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)
+- module-fasten: 4 x nut: Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b) (tool: wrench) [4 x nut]
+- module-part: Ø40 hopper and blade for the cube (MK-08) 2/4: Silicone-cord blade, 3 mm, 46 long
+- module-part: Ø40 hopper and blade for the cube (MK-08) 3/4: Cord clamp (MK-08)
+- module-fasten: 2 x M2 button head (ISO 7380): Cord clamp (MK-08) (tool: 1.3 mm hex key) [2 x M2 button head (ISO 7380)]
+- module-part: Ø40 hopper and blade for the cube (MK-08) 4/4: Carriage bracket and arm (MK-08)
+- module-fasten: 2 x M3 button head (ISO 7380): Carriage bracket and arm (MK-08) (tool: 2 mm hex key) [2 x M3 button head (ISO 7380)]  (x2 similar steps)
+- install: Ø40 hopper and blade for the cube (MK-08): onto the machine
+- fasten: 4 x M3 socket head (ISO 4762): Carriage bracket and arm (MK-08) (tool: 2.5 mm hex key) [4 x M3 socket head (ISO 4762)]
+- move: Move: Recoater M8 cordset plug, right-angle female
+- move: Move: Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)
+- move: Move: Vibration motor weight, swept disc Ø18 x 7.2 (clearance)
+- move: Move: Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted…
+- move: Move: Plate thermocouple, 1/16 in. type K (MON6)
+- move: Move: Light port ring and window (MK-21, MON2)
+- move: Move: Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)
+- move: Move: Light port ring and window (MK-21, MON2): the window, Ø25.4 x 3 fused…
+- move: Move: Raking light from -x, 15 deg: SM1T2 coupler (MON2)
+- move: Move: Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pas…
+- move: Move: Light port ring and window (MK-21, MON3)
+- move: Move: Light port ring and window (MK-21, MON3): the window, Ø25.4 x 3 fused…
+- move: Move: Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pas…
+- move: Move: Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)
+- move: Move: Raking light from -y, 30 deg: SM1T2 coupler (MON3)
+- place: Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm…
+- place: Camera port ring: MK-19b block bored 24.8 deg off vertical (MK-19)
+- move: Move: Surface thermocouples: beam tube, window ring (MON6)
+- move: Move: Camera port window, Ø25.4 x 3 fused silica, over a 1.0 cover slide
+- move: Move: Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1…
+- place: Layer camera lens: Computar M2514-MP2, 25 mm f/1.4 (MON1)
+- move: Move: Well-block thermocouple, 1/16 in. type K (MON6)
+- move: Move: Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)
+- place: Layer camera wedge, 2.5 deg (MK-20c)
+- move: Move: Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)
+- move: Move: Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar
+- place: Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's righ…
+- fasten: 1 x 1/4-20 socket head: Cube right plate P108171 (argon in, exhaust, vent) (tool: 3/16 in. hex key) [1 x 1/4-20 socket head]
+- place: Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)
+- place: FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake
+- fasten: 1 x nut: FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (tool: wrench) [1 x nut]
+- place: FT-1V pump intake adapter, 3/8 in. flare to KF25 (class)
+- place: KF-25 ports: centering rings P101243 and mating flanges
+- fasten: 2 x #10-32 socket head: Cube left plate P108171 (pump and gauge ports), light port (tool: 5/32 in. hex key) [2 x #10-32 socket head]
+- fasten: 2 x #10-32 socket head: Cube right plate P108171 (argon in, exhaust, vent) (tool: 5/32 in. hex key) [2 x #10-32 socket head]
+- fasten: 2 x #10-32 socket head: Cube back plate P108171 (KF-25 bulkhead ports) (tool: 5/32 in. hex key) [2 x #10-32 socket head]
+- place: FT-1V pump line: KF25 full nipple, 3 in. (class)
+- place: FT-1V pump nipple on the left plate: KF25 centering ring
+- place: FT-1V argon feedthrough, KF25 blank with a 1/4 in. tube welded through
+- place: FT-1V argon feedthrough: KF25 centering ring
+- place: FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded thro…
+- place: FT-1V exhaust feedthrough: KF25 centering ring
+- place: FT-1V bellows on the pump: KF25 centering ring
+- place: FT-1V gauge KF16 joint, ring and clamp
+- place: FT-1V gauge reducer, KF25 to KF16 (Ideal Vacuum P101227)
+- place: FT-1V gauge reducer on the left plate: KF25 centering ring
+- place: FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500)
+- place: FT-1V pump line: KF25 90 deg elbow, turning up (class)
+- place: FT-1V pump elbow on the nipple: KF25 centering ring
+- place: FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in.
+- place: Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthr…
+- place: FT-1V argon feed: reducing union on the feedthrough, 3/8 x 1/4 in.
+- place: FT-1V electrical feedthrough 2, 9-pin on KF25 (Accu-Glass 9C-K25)
+- place: FT-1V electrical feedthrough 2: KF25 centering ring
+- place: FT-1V electrical feedthrough 1, 9-pin on KF25 (Accu-Glass 9C-K25)
+- place: FT-1V electrical feedthrough 1: KF25 centering ring
+- place: FT-1V pump valve on the elbow: KF25 centering ring
+- place: FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)
+- place: FT-1V pump valve to the bellows: KF25 centering ring
+- move: Move: Thermocouple socket, Labfacility IM-K-F, on the window ring patch's p…
+- move: Move: Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug
+- fasten: 1 x 1/4-20 socket head: Cube top plate, ours: P108171's outline without its grips, bored for… (tool: 3/16 in. hex key) [1 x 1/4-20 socket head]
+- move: Move: +-15 V plug at the head (DB-9)
+- move: Move: XY2-100 plug at the head (DB-25)
+- move: Move: Gas panel: 1/4 in. 6061 plate on two angles (made)
+- place: Gas panel: valve brackets, 3 mm 6061 angle (made)  (x2 similar steps)
+- place: Argon feed line, 3/8 in. x 0.035 304, gas panel to the cube, under th…
+- place: Gas panel: valve brackets, 3 mm 6061 angle (made)  (x7 similar steps)
+- place: Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT
+- place: Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the v…
+- fasten: 1 x nut: Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the v… (tool: wrench) [1 x nut]
+- place: Gas panel: 3/8 in. 304 tube, inlet to tee 1
+- place: Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 1…
+- fasten: 1 x nut: Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 1… (tool: wrench) [1 x nut]
+- place: Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580
+- move: Move: Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve
+- move: Move: Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel
+- move: Move: Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel…  (x2 similar steps)
+- move: Move: Exhaust HEPA cradle (made: 6061, a V on the bench)
+- move: Move: Exhaust HEPA housing and element, lying, outlet toward -x
+- move: Move: Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)
+- move: Move: Exhaust check valve, 3/4 FNPT, vertical, flow down
+- move: Move: Exhaust male connector, 3/4 in. tube x 3/4 MNPT
+- move: Move: Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector
+- move: Move: Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)
+- fasten: 1 x nut: Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthr… (tool: wrench) [1 x nut]
+- place: Exhaust tee's line 2 port plugged (Swagelok SS-1210-P), FT-1V
+- move: Move: OX-6 stand (made: 6061 angle on the bench)
+- move: Move: Exhaust percent O2 transmitter G-06, facing the HEPA's discharge
+- move: Move: Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04
+- move: Move: Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT
+- lay: FT-1V bellows hose ends, KF25 (Kurt J. Lesker MH-QF-B80)
+- lay: FT-1V bellows hose, KF25, 1 in. ID, 0.008 in. wall, 80 in.
+- move: Move: Head cooling water in hose, Ø6 PU (L7)
+- move: Move: Head cooling water out hose, Ø6 PU (L7)
+- move: Move: Head purge air hose, Ø6 PU (L7)
+- move: Move: XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25…
+- lay: Lead pigtail, 4 heater + 2 TC wires
+- move: Move: Process fiber
+- move: Move: Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the f…
+- move: Move: Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, r…
+- move: Move: Recoater M8 data and power cable, Ø4.5 PUR (Murrelektronik 7000-08101)
+- lay: Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent),…
+- lay: Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss…
+- lay: Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS1…
+- move: Move: Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)
+- move: Move: Fan cable, 2 x 0.5 mm2
+- move: Move: +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (D…
+- move: Move: Type K extension cable, window ring patch to the MCC 134 ch0 (C7)
+- move: Move: Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)
+- move: Move: Surface thermocouples' leads, PFA twin-twist Ø1.0 (MON6)
+- move: Move: SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)
+- move: Move: hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN
+- move: Move: hurrySCAN push-ins: water in and out, air
+- move: Move: hurrySCAN labels: type plate, SCAN check, socket names
+- move: Move: LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)
+- move: Move: LINOS label
+- move: Move: Scan-head flange plate (MK-09)
+- move: Move: Flange-to-beam angle brackets (MK-09)  (x6 similar steps)
+- move: Move: Head-plate top flange on both cross-beams (MK-09)
+- move: Move: Head-plate gussets, 3 (MK-09; the two over the input stack stop above…  (x3 similar steps)
+- move: Move: Head far-side support plate, between both cross-beams (MK-09)
+- move: Move: Far-side support angle brackets (MK-09)  (x4 similar steps)
+- move: Move: hurrySCAN input turret (focusing lens) and its base plate
+- move: Move: hurrySCAN turret's lens cell
+- move: Move: hurrySCAN 45 deg input-mirror block (fitted to listing photos)
+- move: Move: hurrySCAN input mirror (in the block)
+- move: Move: hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 sprin…
+- move: Move: hurrySCAN input plate (Ø48.7 port, facing up)
+- move: Move: hurrySCAN input plate's rail (on the head's 2 x M6)
+- move: Move: Collimator adapter on the input plate's port (MK-22b)
+- move: Move: Collimator
+- move: Move: Collimator strain relief (fiber boot)
+- move: Move: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)
+- fasten: 2 x M5 button head (ISO 7380): Fiber supports: 80/20 30-3030 mast, boom and drop (L12) (tool: 3 mm hex key) [2 x M5 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Fiber supports: 80/20 30-4302 brackets (5) (L12)
+- fasten: 2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Fiber supports: 80/20 30-4302 brackets (5) (L12)
+- fasten: 2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- tnut: 2 T-nuts into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12) [2 x 80/20 drop-in T-nut 13117]
+- move: Move: Fiber supports: 80/20 30-4302 brackets (5) (L12)
+- fasten: 2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) (tool: 4 mm hex key) [2 x M6 button head (ISO 7380)]
+- move: Move: Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)
+- move: Move: Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)
+- move: Move: Photodiode branch standoffs: 2 x Ø6 x 17, M4, MK-22a to the mirror bl…  (x2 similar steps)
+- move: Move: Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in…
+- move: Move: Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40
+- move: Move: Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)
+- move: Move: Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, th…
+- fasten: 39 more fasteners (tool: hex keys)
