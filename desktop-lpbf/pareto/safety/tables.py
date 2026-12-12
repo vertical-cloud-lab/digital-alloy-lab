@@ -43,7 +43,59 @@ def numbers() -> str:
     return "\n".join(out).strip()
 
 
-BLOCKS = {"rules": gate.rules_markdown, "asdrawn": as_drawn, "numbers": numbers}
+ROLE_ORDER = {"baseline": 0, "fix": 1, "have": 2, "alt": 3, "other_area": 4}
+ROLE_WORD = {"baseline": "FT-1", "fix": "fix", "have": "**have**", "alt": "alt", "other_area": "other area"}
+
+
+def _money(x: str) -> str:
+    v = float(x)
+    return "$0" if v == 0 else f"${v:,.0f}"
+
+
+def options_table() -> str:
+    """options.csv by group: FT-1's item, the gate's fix, what CB 154 already has, then the alternatives."""
+    import csv
+    import json
+    rows = list(csv.DictReader(open(HERE / "options.csv", newline="")))
+    for r in rows:
+        m = json.loads(r["function_metrics"])
+        r["_group"], r["_role"] = m["group"], m["role"]
+    first = {}
+    for i, r in enumerate(rows):
+        first.setdefault(r["_group"], i)
+    rows.sort(key=lambda r: (first[r["_group"]], ROLE_ORDER[r["_role"]]))
+    out = ["| Option | Group | Role | What | Vendor, part | Cost, expected (range) | Lead days, expected (range) | Gate | Price from |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        cost = f"{_money(r['cost_exp_usd'])} ({_money(r['cost_low_usd'])}–{_money(r['cost_high_usd'])})"
+        lead = f"{r['lead_days_exp']} ({r['lead_days_low']}–{r['lead_days_high']})"
+        src = f"[{r['status']}, {r['read_utc'][:10]}]({r['source_url']})" if r["source_url"] else \
+            f"{r['status']}{', ' + r['read_utc'][:10] if r['read_utc'] else ''}"
+        gate_word = {"yes": "pass", "no": "**fail**", "na": "n/a"}[r["safety_pass"]]
+        out.append(f"| {r['option_id']} | {r['_group']} | {ROLE_WORD[r['_role']]} | {r['description']} | {r['vendor']}: "
+                   f"{r['part_numbers']} | {cost} | {lead} | {gate_word} | {src} |")
+    return "\n".join(out)
+
+
+def blocked_table() -> str:
+    """Read rows with no usable price: the site blocked the read, hid the price, or sells by quote."""
+    import csv
+    out = ["| Category | Vendor | Part | Why no price |", "|---|---|---|---|"]
+    for name in ("laser", "interlock", "gas_powder"):
+        for r in csv.DictReader(open(HERE / "reads" / f"{name}.csv", newline="")):
+            if r["unit_price_usd"].strip():
+                continue
+            why = r["read_method"].replace("|", "/")
+            if "aggregator" in why:
+                why = "aggregator: price range only"
+            elif why.strip() in ("WebFetch", "WebFetch (rendered)"):
+                why = "page read; no price shown"
+            out.append(f"| {r['category']} | {r['vendor']} | {r['part_number'] or '(search)'} | {why[:90]} |")
+    return "\n".join(out)
+
+
+BLOCKS = {"rules": gate.rules_markdown, "asdrawn": as_drawn, "numbers": numbers, "options": options_table,
+          "blocked": blocked_table}
 
 
 def main():

@@ -1,24 +1,120 @@
 {
- "as_drawn": [
-  6810.86,
-  7651.26,
-  9394.44
- ],
- "as_drawn_lead_days_max": [
-  5,
-  12,
-  17
- ],
- "as_drawn_byu_hours": 29.0,
- "baseline_with_fixes": [
-  9848.3,
-  13570.88,
-  21271.48
- ],
- "baseline_with_fixes_lead_days_max": [
-  14,
-  28,
-  56
- ],
- "baseline_with_fixes_byu_hours": 44.5
+ "note": "sums of options.csv rows (tax and shipping included); lead_days_max is the longest single item; other_area rows (beam dumps) are excluded",
+ "as_drawn": {
+  "cost_usd": [
+   7170.62,
+   8289.99,
+   10292.2
+  ],
+  "lead_days_max": [
+   14,
+   28,
+   42
+  ],
+  "longest_lead_option": "SAF-EXHAUST-RUN",
+  "byu_hours": 33.0,
+  "all_pass": true,
+  "options": [
+   "SAF-SW-D4NS",
+   "SAF-RELAY-G9SE",
+   "SAF-INTERLOCK-STATION",
+   "SAF-BIMETAL",
+   "SAF-EYEWEAR",
+   "SAF-O2-ROOM",
+   "SAF-O2-TRACE",
+   "SAF-O2-PCT-EXH",
+   "SAF-AR-REG",
+   "SAF-AR-STAND",
+   "SAF-RELIEF",
+   "SAF-HEPA",
+   "SAF-EXHAUST-RUN",
+   "SAF-CLASSD",
+   "SAF-SAND",
+   "SAF-BOND",
+   "SAF-BAGOUT",
+   "SAF-RESP",
+   "SAF-FR"
+  ]
+ },
+ "baseline_with_fixes": {
+  "cost_usd": [
+   10502.23,
+   14364.09,
+   21947.65
+  ],
+  "lead_days_max": [
+   14,
+   28,
+   56
+  ],
+  "longest_lead_option": "SAF-EXHAUST-RUN",
+  "byu_hours": 47.5,
+  "all_pass": true,
+  "options": [
+   "SAF-SW-D4NS",
+   "SAF-RELAY-G9SE",
+   "SAF-INTERLOCK-STATION",
+   "SAF-BIMETAL",
+   "SAF-BEAMCATCH",
+   "SAF-WIN-CAM",
+   "SAF-EYEWEAR",
+   "SAF-SIGNS",
+   "SAF-O2-ROOM",
+   "SAF-O2-STROBE",
+   "SAF-O2-TRACE",
+   "SAF-O2-PCT-EXH",
+   "SAF-AR-REG",
+   "SAF-AR-STAND",
+   "SAF-RELIEF",
+   "SAF-HEPA",
+   "SAF-EXHAUST-RUN",
+   "SAF-CLASSD",
+   "SAF-SAND",
+   "SAF-BOND",
+   "SAF-BAGOUT",
+   "SAF-RESP",
+   "SAF-FR",
+   "SAF-FIELD-EVAL",
+   "SAF-CIRCUIT-NEW"
+  ]
+ },
+ "parts_only_with_fixes": {
+  "cost_usd": [
+   7402.23,
+   8064.09,
+   8947.65
+  ],
+  "lead_days_max": [
+   12,
+   14,
+   17
+  ],
+  "longest_lead_option": "SAF-WIN-CAM",
+  "byu_hours": 37.5,
+  "all_pass": true,
+  "options": [
+   "SAF-SW-D4NS",
+   "SAF-RELAY-G9SE",
+   "SAF-INTERLOCK-STATION",
+   "SAF-BIMETAL",
+   "SAF-BEAMCATCH",
+   "SAF-WIN-CAM",
+   "SAF-EYEWEAR",
+   "SAF-SIGNS",
+   "SAF-O2-ROOM",
+   "SAF-O2-STROBE",
+   "SAF-O2-TRACE",
+   "SAF-O2-PCT-EXH",
+   "SAF-AR-REG",
+   "SAF-AR-STAND",
+   "SAF-RELIEF",
+   "SAF-HEPA",
+   "SAF-CLASSD",
+   "SAF-SAND",
+   "SAF-BOND",
+   "SAF-BAGOUT",
+   "SAF-RESP",
+   "SAF-FR"
+  ]
+ }
 }

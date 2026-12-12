@@ -82,10 +82,13 @@ interlocks: devices: [{"part", "kind": "tongue_direct_opening" | "coded" | "guar
             key_switch, emission_indicator, estop: bool
             daily_proof_test: bool
 service:    eyewear_od_1070: float | None, alignment_power_w: float, controlled_area_plan: bool,
+            alignment_power_hw_limited: bool (1.3; default False: a power cap set only in software doesn't count,
+                          so eyewear must cover the full beam),
             sop: "written" | "planned" | "none", lso_registration: "done" | "planned" | "none", signs_labels: bool
 gas:        inert_gas: "argon" | "nitrogen" | "none", process_flow_lpm, build_hours, chamber_volume_l,
             supply: {"kind": "cylinder" | "liquid_dewar" | "house_line", "gas_m3_each": float, "connected": int,
-                     "secured": bool, "regulator_rated": bool, "max_release_lpm": float | None,
+                     "secured": bool, "regulator_rated": bool, "max_release_lpm": float | None (the most the supply
+                     can release with its regulator failed open: an orifice counts only at cylinder pressure),
                      "space": "machine" | "other"}
             supply_shutoff_on_alarm: bool     (the room monitor's relay closes a normally closed supply valve)
             exhaust_to: "building_exhaust" | "outdoors" | "room"
@@ -122,7 +125,7 @@ import math
 import sys
 from dataclasses import dataclass
 
-GATE_VERSION = "1.2"
+GATE_VERSION = "1.3"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -294,8 +297,9 @@ RULES: tuple[Rule, ...] = (
          "thick metal (>= 6 mm Al, >= 3 mm steel or Cu) or watched by a stray-beam sensor in the safety chain.",
          "IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; "
          "MIT stray-beam thermistors (Griggs et al. 2022, via Edison)", "", "secondary"),
-    Rule("LAS-14", "laser", "Service with the guard open is Class 4: eyewear OD at 1070 nm >= the alignment power's OD, a temporary "
-         "controlled area and a written SOP (alignment with the guide laser or the lowest stable power).",
+    Rule("LAS-14", "laser", "Service with the guard open is Class 4: eyewear OD at 1070 nm >= the full beam's OD (the alignment "
+         "power's OD only if a hardware cap holds the laser there), a temporary controlled area and a written SOP "
+         "(alignment with the guide laser or the lowest stable power).",
          f"{_Z1361} §4.4 (controlled area), §4.6 (PPE), alignment procedures; {_Z1369}", "", "secondary"),
     Rule("LAS-15", "laser", "The laser is registered with BYU's laser safety program before first light.",
          "BYU Risk Management and Safety, Laser Safety program (page needs a BYU login; not read)",
@@ -608,9 +612,14 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     if od is None or align_w is None:
         a.fail("LAS-14", "eyewear OD at 1070 nm or the alignment power not specified")
     else:
-        need = od_needed(align_w)
+        # A service power cap set in software can fail, so the eyewear covers the full beam unless the cap is hardware.
+        hw_cap = bool(_get(d, "service.alignment_power_hw_limited", False))
+        p_eye = align_w if hw_cap else max(align_w, float(_get(d, "laser.power_w", align_w) or align_w))
+        need = od_needed(p_eye)
+        nums["od_eyewear_needed"] = round(need, 2)
         if od < need:
-            a.fail("LAS-14", f"eyewear OD {od} < {need:.1f} needed at {align_w} W")
+            a.fail("LAS-14", f"eyewear OD {od} < {need:.1f} needed at {p_eye:g} W"
+                             + ("" if hw_cap else " (the alignment power cap is not hardware, so the full beam counts)"))
     if _req(a, d, "service.controlled_area_plan", "LAS-14") is False:
         a.fail("LAS-14", "no temporary controlled area for service")
     sop = _req(a, d, "service.sop", "LAS-14")
@@ -913,7 +922,8 @@ def ft1_as_drawn() -> dict:
             "outputs_to_laser_hardware_interlock": True, "achieved_pl": None,
             "key_switch": True, "emission_indicator": True, "estop": True, "daily_proof_test": True,
         },
-        "service": {"eyewear_od_1070": None, "alignment_power_w": 30.0, "controlled_area_plan": True, "sop": "planned",
+        # eyewear: parts.csv S2, Thorlabs LG1, OD 7+ at 950-1080 nm (Thorlabs page read 2026-12-12)
+        "service": {"eyewear_od_1070": 7.0, "alignment_power_w": 30.0, "controlled_area_plan": True, "sop": "planned",
                     "lso_registration": "planned", "signs_labels": False},
         "gas": {
             "inert_gas": "argon", "process_flow_lpm": 86.0, "build_hours": 4.1, "chamber_volume_l": 24.0,
@@ -947,13 +957,14 @@ def ft1_as_drawn() -> dict:
 BASELINE_FIXES = {
     "LAS-13": "run the CAD's beam-hit check over the card's full ±88.9 mm field through the Ø90 window; if the feed tube or "
               "the floor in front of the deck is reachable, add a 1/4 in. 6061 beam-catch strip over them [SAF-BEAMCATCH]",
-    "LAS-03": "camera port window with OD >= 6 at 1070 nm behind a baffle so it sees no specular beam, or a camera housing "
-              "that covers the port with tools [SAF-WIN-CAM]",
+    "LAS-03": "camera-port window with OD >= 6 at 1070 nm (NoIR YAGW125: OD 7+, rated 300 W/cm² for 100 s) behind a baffle "
+              "so it sees no direct or specular beam, or a camera housing that covers the port with tools [SAF-WIN-CAM]",
     "LAS-07": "estimate the achieved PL for the lid function (one D4NS with fault exclusion + G9SE-201 -> PL d) and record it",
-    "LAS-14": "eyewear with OD >= 5 at 1070 nm (the LG1's OD checked, or OD 7+ eyewear) [SAF-EYEWEAR]",
+    "LAS-14": "eyewear with OD >= 5.2 at 1070 nm for the full 300 W beam (FT-1's LG1 reads OD 7+) [SAF-EYEWEAR]",
     "LAS-16": "Class 4 signs and labels [SAF-SIGNS]",
     "GAS-01": "horn/strobe at the entry on the OX-6's relay [SAF-O2-STROBE]",
-    "GAS-02": "one size-300 cylinder connected at a time, or a flow-limiting orifice [SAF-AR-ORIFICE]",
+    "GAS-02": "one size-300 cylinder connected at a time (an orifice after the regulator doesn't cap a regulator failure: "
+              "at cylinder pressure it passes ~35x its rated flow) [SAF-AR-STAND, SAF-O2-ROOM]",
     "POW-02": "send published AlSi10Mg combustibility data to the Fire Marshal (test only if asked)",
     "POW-11": "plan a field evaluation of the assembled machine [SAF-FIELD-EVAL]",
     "POW-12": "apply for the IFC §319.3.1 operational permit",
