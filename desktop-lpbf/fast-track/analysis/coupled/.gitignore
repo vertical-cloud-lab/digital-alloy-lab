@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# scratch cases live under /tmp; never commit solver output trees here
+processor*/
