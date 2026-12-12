@@ -2,39 +2,8 @@
  "gantry": "four_post_braced_front_g3",
  "states": {
   "S1": {
-   "n_parts": 143,
-   "clashes": [
-    {
-     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3494.9
-    },
-    {
-     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "b": "Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)",
-     "volume_mm3": 3.3
-    },
-    {
-     "a": "hurrySCAN labels: type plate, SCAN check, socket names",
-     "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 1.2
-    },
-    {
-     "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "volume_mm3": 876.7
-    },
-    {
-     "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
-     "volume_mm3": 929.2
-    },
-    {
-     "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 5425.7
-    }
-   ],
+   "n_parts": 142,
+   "clashes": [],
    "contacts": [
     {
      "a": "Bench top",
@@ -79,10 +48,40 @@
      "why": "lens nose screwed into the head (M85 x 1)"
     },
     {
-     "a": "hurrySCAN push-ins: water in and out, air",
-     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
-     "volume_mm3": 32.2,
-     "why": "plugs and tubes on the head's sockets and push-ins"
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [plug]",
+     "volume_mm3": 34703.1,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1218.4,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [plug]",
+     "volume_mm3": 17875.3,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.6,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water in hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water out hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
     },
     {
      "a": "Scan-head flange plate (MK-09)",
@@ -92,7 +91,7 @@
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
-     "b": "Fibre bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
+     "b": "Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
      "volume_mm3": 1608.5,
      "why": "restrictor on the laser's rear connector strip"
     },
@@ -101,6 +100,108 @@
      "b": "Keep-out: the laser's mating plugs and water hose ends",
      "volume_mm3": 7087.0,
      "why": "plugs on the strip's sockets, hoses on the water fittings"
+    },
+    {
+     "a": "Fiber supports: M6 button heads (8) (L12)",
+     "b": "Fiber supports: 13117 T-nuts (8) (L12)",
+     "volume_mm3": 1271.2,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 12.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
     },
     {
      "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
@@ -138,38 +239,7 @@
   },
   "S2": {
    "n_parts": 229,
-   "clashes": [
-    {
-     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3494.9
-    },
-    {
-     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "b": "Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)",
-     "volume_mm3": 3.3
-    },
-    {
-     "a": "hurrySCAN labels: type plate, SCAN check, socket names",
-     "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 1.2
-    },
-    {
-     "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "volume_mm3": 876.7
-    },
-    {
-     "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
-     "volume_mm3": 929.2
-    },
-    {
-     "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 5425.7
-    }
-   ],
+   "clashes": [],
    "contacts": [
     {
      "a": "Bench top",
@@ -214,10 +284,40 @@
      "why": "lens nose screwed into the head (M85 x 1)"
     },
     {
-     "a": "hurrySCAN push-ins: water in and out, air",
-     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
-     "volume_mm3": 32.2,
-     "why": "plugs and tubes on the head's sockets and push-ins"
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [plug]",
+     "volume_mm3": 34703.1,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1218.4,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [plug]",
+     "volume_mm3": 17875.3,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.6,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water in hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water out hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
     },
     {
      "a": "LINOS label",
@@ -233,7 +333,7 @@
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
-     "b": "Fibre bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
+     "b": "Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
      "volume_mm3": 1608.5,
      "why": "restrictor on the laser's rear connector strip"
     },
@@ -242,6 +342,12 @@
      "b": "Keep-out: the laser's mating plugs and water hose ends",
      "volume_mm3": 7087.0,
      "why": "plugs on the strip's sockets, hoses on the water fittings"
+    },
+    {
+     "a": "Fiber supports: M6 button heads (8) (L12)",
+     "b": "Fiber supports: 13117 T-nuts (8) (L12)",
+     "volume_mm3": 1271.2,
+     "why": "screws threaded into the T-nuts"
     },
     {
      "a": "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
@@ -334,21 +440,117 @@
      "why": "the key in its switch's head"
     },
     {
-     "a": "SDR-240-24, 24 V control supply [case]",
-     "b": "SDR-240-24, 24 V control supply [screws]",
-     "volume_mm3": 30.2,
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 28.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [bracket]",
+     "b": "SDR-240-24, 24 V control supply [maker CAD]",
+     "volume_mm3": 0.6,
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "SDR-240-24, 24 V control supply [case]",
-     "b": "SDR-240-24, 24 V control supply [label]",
-     "volume_mm3": 636.9,
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "SDR-240-24, 24 V control supply [case]",
-     "b": "SDR-240-24, 24 V control supply [led]",
-     "volume_mm3": 33.7,
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -440,15 +642,15 @@
    "beam_nearest": [
     {
      "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
-     "clearance_mm": 16.62
+     "clearance_mm": 16.64
     },
     {
      "part": "Beam tube centre section, split, long (MK-10)",
-     "clearance_mm": 20.88
+     "clearance_mm": 20.91
     },
     {
      "part": "Cover-slide holder, \u00d892 opening (MK-02)",
-     "clearance_mm": 21.76
+     "clearance_mm": 21.77
     },
     {
      "part": "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
@@ -456,11 +658,11 @@
     },
     {
      "part": "Window ring, \u00d8100 seat (MK-02)",
-     "clearance_mm": 23.81
+     "clearance_mm": 23.83
     },
     {
      "part": "Inner clamp ring, \u00d8120 (MK-02)",
-     "clearance_mm": 23.99
+     "clearance_mm": 24.0
     },
     {
      "part": "Dump stand (MK-31)",
@@ -673,39 +875,8 @@
    }
   },
   "FT-0": {
-   "n_parts": 442,
-   "clashes": [
-    {
-     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "b": "Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, \u00d81 in. silver (Thorlabs CM1-P01 class, est.; MON4)",
-     "volume_mm3": 3494.9
-    },
-    {
-     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
-     "b": "Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)",
-     "volume_mm3": 3.3
-    },
-    {
-     "a": "hurrySCAN labels: type plate, SCAN check, socket names",
-     "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 1.2
-    },
-    {
-     "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
-     "volume_mm3": 876.7
-    },
-    {
-     "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate (\u00d848.7 port, facing up)",
-     "volume_mm3": 929.2
-    },
-    {
-     "a": "Head-plate gussets, 3 (MK-09)",
-     "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
-     "volume_mm3": 5425.7
-    }
-   ],
+   "n_parts": 438,
+   "clashes": [],
    "contacts": [
     {
      "a": "Bench top",
@@ -750,10 +921,40 @@
      "why": "lens nose screwed into the head (M85 x 1)"
     },
     {
-     "a": "hurrySCAN push-ins: water in and out, air",
-     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
-     "volume_mm3": 32.2,
-     "why": "plugs and tubes on the head's sockets and push-ins"
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [plug]",
+     "volume_mm3": 34703.1,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1218.4,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [plug]",
+     "volume_mm3": 17875.3,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.6,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water in hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water out hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
     },
     {
      "a": "LINOS label",
@@ -769,7 +970,7 @@
     },
     {
      "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
-     "b": "Fibre bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
+     "b": "Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
      "volume_mm3": 1608.5,
      "why": "restrictor on the laser's rear connector strip"
     },
@@ -778,6 +979,12 @@
      "b": "Keep-out: the laser's mating plugs and water hose ends",
      "volume_mm3": 7087.0,
      "why": "plugs on the strip's sockets, hoses on the water fittings"
+    },
+    {
+     "a": "Fiber supports: M6 button heads (8) (L12)",
+     "b": "Fiber supports: 13117 T-nuts (8) (L12)",
+     "volume_mm3": 1271.2,
+     "why": "screws threaded into the T-nuts"
     },
     {
      "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
@@ -852,10 +1059,22 @@
      "why": "screws"
     },
     {
+     "a": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "volume_mm3": 0.9,
+     "why": "heaters in their holes"
+    },
+    {
      "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
-     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
-     "volume_mm3": 30.0,
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "volume_mm3": 4.7,
      "why": "leads leave the cartridges"
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "volume_mm3": 0.6,
+     "why": "leads down the rod's bore"
     },
     {
      "a": "Lead terminal block, 6-way pluggable",
@@ -980,7 +1199,7 @@
     {
      "a": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
      "b": "Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): a",
-     "volume_mm3": 1439.7,
+     "volume_mm3": 170.7,
      "why": "5/8-18 male nut in the regulator's female outlet"
     },
     {
@@ -1080,16 +1299,16 @@
      "why": "leads through the gland"
     },
     {
-     "a": "SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",
-     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door) [display]",
-     "volume_mm3": 320.0,
-     "why": "one bought part's own bodies (#352)"
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
     },
     {
-     "a": "SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",
-     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals]",
-     "volume_mm3": 494.7,
-     "why": "one bought part's own bodies (#352)"
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+     "b": "LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]",
+     "volume_mm3": 7.6,
+     "why": "screwed to the back panel by its side M4 holes"
     },
     {
      "a": "CN708 limit controller (K2, latching) (door) [bezel]",
@@ -1104,6 +1323,78 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-60-5, 5 V for the Pi node [maker CAD]",
+     "volume_mm3": 74.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
      "a": "DIN rail C",
      "b": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
      "volume_mm3": 4.4,
@@ -1116,21 +1407,57 @@
      "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
     },
     {
-     "a": "SDR-240-24, 24 V control supply [case]",
-     "b": "SDR-240-24, 24 V control supply [screws]",
-     "volume_mm3": 30.2,
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 48.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [bracket]",
+     "b": "SDR-240-24, 24 V control supply [maker CAD]",
+     "volume_mm3": 0.6,
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "SDR-240-24, 24 V control supply [case]",
-     "b": "SDR-240-24, 24 V control supply [label]",
-     "volume_mm3": 636.9,
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "SDR-240-24, 24 V control supply [case]",
-     "b": "SDR-240-24, 24 V control supply [led]",
-     "volume_mm3": 33.7,
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -1140,43 +1467,37 @@
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",
-     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails]",
-     "volume_mm3": 259.5,
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 headers, SSQ-120-03-T-D under the MCC 134 body]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, SSQ-120-03-T-D under the MCC 134 tails]",
+     "volume_mm3": 209.9,
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 headers, SSQ-120-03-T-D under the MCC 134 body]",
      "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
      "volume_mm3": 2.2,
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails]",
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, SSQ-120-03-T-D under the MCC 134 tails]",
      "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
-     "volume_mm3": 9.0,
+     "volume_mm3": 5.1,
      "why": "one bought part's own bodies (#352)"
     },
     {
      "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
-     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors]",
-     "volume_mm3": 106.7,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
-     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 134 posts]",
-     "volume_mm3": 21.7,
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors]",
+     "volume_mm3": 94.8,
      "why": "one bought part's own bodies (#352)"
     },
     {
      "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks]",
-     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors]",
-     "volume_mm3": 55.8,
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors]",
+     "volume_mm3": 36.4,
      "why": "one bought part's own bodies (#352)"
     },
     {
-     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors]",
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors]",
      "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
      "volume_mm3": 25.5,
      "why": "one bought part's own bodies (#352)"
@@ -1197,12 +1518,6 @@
      "a": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
      "b": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
      "volume_mm3": 68.3,
-     "why": "one bought part's own bodies (#352)"
-    },
-    {
-     "a": "LRS-350-24 heater supply (24 V 14.6 A) [case]",
-     "b": "LRS-350-24 heater supply (24 V 14.6 A) [terminals, fan]",
-     "volume_mm3": 4024.8,
      "why": "one bought part's own bodies (#352)"
     },
     {
@@ -7229,8 +7544,8 @@
     "routes_failing": 0,
     "fitting_ends": 30,
     "nuts": 46,
-    "nuts_combination": 44,
-    "nuts_stubby_only": 2,
+    "nuts_combination": 43,
+    "nuts_stubby_only": 3,
     "nuts_crowfoot": 0,
     "nuts_blocked": 0,
     "backups": 11,
@@ -7239,7 +7554,7 @@
     "bench_blocked_in_place": 4,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 45
+    "seconds": 83
    },
    "bends": [
     {
@@ -7707,8 +8022,8 @@
      "role": "backup",
      "af_mm": 20.64,
      "status": "combination wrench",
-     "combination_free_deg": 65.0,
-     "stubby_free_deg": 125.0,
+     "combination_free_deg": 45.0,
+     "stubby_free_deg": 100.0,
      "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Deck plate, 306 x 245 (MK-01)",
      "note": "-"
     },
@@ -7718,8 +8033,8 @@
      "role": "nut",
      "af_mm": 22.23,
      "status": "combination wrench",
-     "combination_free_deg": 35.0,
-     "stubby_free_deg": 65.0,
+     "combination_free_deg": 5.0,
+     "stubby_free_deg": 10.0,
      "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails",
      "note": "-"
     },
@@ -8202,8 +8517,8 @@
      "role": "nut",
      "af_mm": 24.0,
      "status": "combination wrench",
-     "combination_free_deg": 155.0,
-     "stubby_free_deg": 205.0,
+     "combination_free_deg": 105.0,
+     "stubby_free_deg": 145.0,
      "blockers": "Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on), T-slot base and support rails",
      "note": "-"
     },
@@ -8212,9 +8527,9 @@
      "hex": "0.5 in. nut",
      "role": "nut",
      "af_mm": 22.23,
-     "status": "combination wrench",
-     "combination_free_deg": 25.0,
-     "stubby_free_deg": 175.0,
+     "status": "stubby only",
+     "combination_free_deg": 0.0,
+     "stubby_free_deg": 110.0,
      "blockers": "Gantry uprights, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
      "note": "-"
     },
@@ -15170,6 +15485,30 @@
    ],
    "at": "2026-12-12 03:12 UTC",
    "runtime_s": 894
+  },
+  {
+   "file": "checks-r3-ft0.json",
+   "states": [
+    "FT-0"
+   ],
+   "at": "2026-12-12 03:23 UTC",
+   "runtime_s": 608
+  },
+  {
+   "file": "checks-r3-s1.json",
+   "states": [
+    "S1"
+   ],
+   "at": "2026-12-12 03:26 UTC",
+   "runtime_s": 194
+  },
+  {
+   "file": "checks-r3-s2.json",
+   "states": [
+    "S2"
+   ],
+   "at": "2026-12-12 03:30 UTC",
+   "runtime_s": 260
   }
  ]
 }
