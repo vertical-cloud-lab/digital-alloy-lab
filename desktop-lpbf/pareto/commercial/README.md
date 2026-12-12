@@ -16,16 +16,19 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
 
 1. **Nothing you can buy meets both thresholds.**
    - **Under $35,000 all-in** there are only the Scrap 1 kit ($26,000 expected), the SnowPod ($17,500) and the
-     Metal 1.0 ($30,500). None ships before mid-2027, so first print is 39 to 46 weeks out at expected values.
+     Metal 1.0 ($30,500). None ships before mid-2027, so first print is 40 to 47 weeks out at expected values.
      None of the three documents a laser class or a chamber O₂ sensor.
-   - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 11 weeks. Only the
-     low ends of the new 120 V machines reach 4.1 weeks, and those depend on lead times their makers don't publish.
+   - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 12 weeks. Only the
+     low ends of the new 120 V machines reach 4.6 weeks, and those depend on lead times their makers don't publish.
 2. **Assembling FT-1 beats every machine that arrives working, on both cost and time.** These figures come from the
    optimizer's front, with the safety gate's steps after assembly added so they match this folder's time basis:
-   - The optimizer's knee (the Ø40 bed): about **$56,000 and 8.9 weeks**.
-   - The T3 bed, which makes three E8 bars a build: about **$67,000 and 9.5 weeks**.
+   - The optimizer's knee (the Ø40 bed): about **$56,000 and 9.9 weeks**.
+   - The T3 bed, which makes three E8 bars a build: about **$67,000 and 10.5 weeks**.
+   - The optimizer's own later run puts the gate inside its schedule and books the field evaluation ahead
+     (`c204d4e`, run at 07:58 UTC with gate 1.2). It gives the same order: its knee is $62,500 and 5.7 weeks,
+     its T3 points $65,500–84,000 and 6.4–8.9 weeks, and the MX120 $77,500 and 9.5 weeks.
 3. **The closest bought machine is the Mastrex MX120:** about **$73,000 all-in** ($63,000–93,000) and
-   **11 weeks** (4.1–26.6).
+   **12 weeks** (4.6–30.6).
    - It prints 3 of FT-1T3's 104 × 13 × 11 mm blanks flat, or 4 near-net bars a build.
    - The MX100 PRO (500 W, 100 × 100 mm) costs and performs about the same.
    - The MX100 is the cheapest machine that arrives working, at about **$61,500** ($51,500–80,500). Its Ø100 × 80 mm
@@ -35,9 +38,9 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
      - Class 1 documents: see the next point.
 4. **The safety gate passes only the Xact Metal XM200G on what its maker publishes.** It is
    [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py)
-   1.3, run through its `bought_machine()` template.
+   1.6 (commit `e595a77`), run through its `bought_machine()` template.
    - **XM200G:** its sheet says "Class 1 laser product". It costs about $134,500 ($114,500–170,000) and takes
-     18.4 weeks, because it ships in 11–12 weeks.
+     19.4 weeks, because it ships in 11–12 weeks.
    - **Every other machine fails three rules until its seller documents three things:**
 
      | Rule | What the seller must document |
@@ -49,10 +52,10 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
      With those documents each machine passes. Kits and crowdfunded machines also need a ppm-range chamber O₂
      sensor that stops the laser.
    - **Field evaluation:** no compact machine has a UL 2011 listing, so every one needs the IFC 2024 §319.3.2 field
-     evaluation after installation, just as FT-1 does. The gate adds 4 weeks (expected) after installation for the
+     evaluation after installation, just as FT-1 does. The gate adds 5 weeks (2.5–14) after installation for the
      field evaluation and the inspection.
 5. **Used machines cost about twice their asking price by the time they print.** The priced compact units come to
-   **$101,000–147,000 all-in** and first print at **12.4–16.6 weeks**:
+   **$101,000–147,000 all-in** and first print at **13.4–17.6 weeks**:
    - Mlab 100R, Czech Republic: €40,000 fixed.
    - EOS M 100 Dental, Bosnia: €45,000 or near offer.
    - TruPrint 1000, Romania: €75,000 or near offer.
@@ -78,17 +81,17 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
 
 **What would put a bought machine on the front:** the MX120 is the only candidate. The table below changes one
 assumption at a time ([`out/whatif.md`](out/whatif.md)); every case assumes Mastrex sends the Class 1 documents.
-FT-1T3 is about $67,000 and 9.5 weeks on the same basis (8.0 weeks if its field evaluation is also booked ahead).
+FT-1T3 is about $67,000 and 10.5 weeks on the same basis (8.0 weeks if its field evaluation is also booked ahead).
 
 | MX120 case | All-in, expected | First print, weeks (low / exp / high) | Against FT-1T3 |
 |---|---|---|---|
-| Base: lead time 1 / 4 / 10 weeks assumed, a new 35 A circuit, field evaluation booked after installation | $73,000 | 4.1 / 11.0 / 26.6 | $6,000 more, 1.5 weeks later |
-| In stock in the US, shipping within a week | $73,000 | 4.1 / 8.7 / 20.1 | $6,000 more, 0.8 weeks sooner |
-| Lead time 8–12 weeks, like the XM200G's | $73,000 | 10.7 / 16.9 / 30.6 | $6,000 more, 7.4 weeks later |
-| Runs on 1PA-12 (120 V 20 A), if Mastrex allows it | $71,500 | 4.1 / 11.0 / 26.6 | $4,500 more, 1.5 weeks later |
-| Field evaluation booked during procurement (against FT-1T3 also booked ahead) | $73,000 | 3.1 / 9.5 / 23.6 | $6,000 more, 1.5 weeks later |
-| In stock, on 1PA-12, field evaluation booked ahead (both) | $71,500 | 2.4 / 6.4 / 17.1 | $4,500 more, 1.6 weeks sooner |
-| A 10 % education discount | $67,500 | 4.1 / 11.0 / 26.6 | $500 more, 1.5 weeks later |
+| Base: lead time 1 / 4 / 10 weeks assumed, a new 35 A circuit, field evaluation booked after installation | $73,000 | 4.6 / 12.0 / 30.6 | $6,000 more, 1.5 weeks later |
+| In stock in the US, shipping within a week | $73,000 | 4.6 / 9.7 / 24.1 | $6,000 more, 0.8 weeks sooner |
+| Lead time 8–12 weeks, like the XM200G's | $73,000 | 11.2 / 17.9 / 34.6 | $6,000 more, 7.4 weeks later |
+| Runs on 1PA-12 (120 V 20 A), if Mastrex allows it | $71,500 | 4.6 / 12.0 / 30.6 | $4,500 more, 1.5 weeks later |
+| Field evaluation booked during procurement (against FT-1T3 also booked ahead) | $73,000 | 3.1 / 9.5 / 24.6 | $6,000 more, 1.5 weeks later |
+| In stock, on 1PA-12, field evaluation booked ahead (both) | $71,500 | 2.4 / 6.4 / 18.1 | $4,500 more, 1.6 weeks sooner |
+| A 10 % education discount | $67,500 | 4.6 / 12.0 / 30.6 | $500 more, 1.5 weeks later |
 
 So a bought MX120 can beat FT-1T3 on time only if Mastrex has one in the US and its documents are ready. Even then
 it doesn't reach 6 weeks at expected values, and it costs a few thousand dollars more. It does save the BYU assembly
@@ -100,33 +103,40 @@ The front is the set of options that are non-dominated on expected all-in cost, 
 whether the machine makes E8 bars. In `options.csv` it is `on_front` / `on_front_if_documented` in
 `function_metrics`. The optimizer combines it with the other areas.
 
+The optimizer's run at `c204d4e` read this folder's first `options.csv` (`f57fc92`). That file marked 21 used and
+refurbished machines Class 1 without a source, and four of them reached the optimizer's front: the ProX DMP 200,
+the Mlab 200R, the SLM 125 HL and the ProX DMP 320. As documented, each fails the gate (LAS-03, LAS-07, LAS-13)
+until its seller sends the Class 1 report, so all four leave the strict front when the optimizer next reads this
+folder. Its `siblings.py` also reads `e8_subsize = "upright"` (the ORLAS and the Fusion S, which fit near-net bars
+only upright) as cubes, and it reads the partial-buy row `P-DONOR-MLAB200R-US` as a machine.
+
 | Option | All-in, expected (low–high) | First print, weeks (low–high) | E8 bars a build (blanks / near-net / upright) | Safety gate | On the front |
 |---|---|---|---|---|---|
-| `N-XM200G` Xact Metal XM200G, 1 × 200 W, 150³ mm | $134,500 ($114,500–170,000) | 18.4 (13.7–30.6) | 9 / 11 / 176 | passes | yes (the only pass) |
-| `N-MX120` Mastrex MX120, 300 W, Ø120 × 100 mm | $73,000 ($63,000–93,000) | 11.0 (4.1–26.6) | 3 / 4 / 0 | passes once documented | if documented |
-| `N-MX100PRO` Mastrex MX100 PRO, 500 W, 100 × 100 × 80 mm | $73,000 ($63,000–93,000) | 11.0 (4.1–26.6) | 2 / 4 / 0 | passes once documented | if documented |
-| `N-MX100` Mastrex MX100, 300 W, Ø100 × 80 mm | $61,500 ($51,500–80,500) | 11.0 (4.1–26.6) | tilted 22° only | passes once documented | if documented |
-| `N-MATRIX-SLM120D` Matrix 'SLM 120D', 500 W, Ø120 × 80 mm (China, Alibaba) | $64,000 ($50,500–90,500) | 14.9 (9.4–29.3) | 3 / 4 / 0 | passes once documented | if documented |
-| `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 38.7 (29.7–56.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
-| `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 45.3 (28.4–70.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
-| *Reference: FT-1 assembled, the optimizer's knee* | *$56,000 ($44,500–68,000)* | *8.9 (5.5–18.3)* | *Ø40 bed: smaller bars* | *passes (baseline)* | *(other areas)* |
+| `N-XM200G` Xact Metal XM200G, 1 × 200 W, 150³ mm | $134,500 ($114,500–170,000) | 19.4 (14.2–34.6) | 9 / 11 / 176 | passes | yes (the only pass) |
+| `N-MX120` Mastrex MX120, 300 W, Ø120 × 100 mm | $73,000 ($63,000–93,000) | 12.0 (4.6–30.6) | 3 / 4 / 0 | passes once documented | if documented |
+| `N-MX100PRO` Mastrex MX100 PRO, 500 W, 100 × 100 × 80 mm | $73,000 ($63,000–93,000) | 12.0 (4.6–30.6) | 2 / 4 / 0 | passes once documented | if documented |
+| `N-MX100` Mastrex MX100, 300 W, Ø100 × 80 mm | $61,500 ($51,500–80,500) | 12.0 (4.6–30.6) | tilted 22° only | passes once documented | if documented |
+| `N-MATRIX-SLM120D` Matrix 'SLM 120D', 500 W, Ø120 × 80 mm (China, Alibaba) | $64,000 ($50,500–90,500) | 15.9 (9.9–33.3) | 3 / 4 / 0 | passes once documented | if documented |
+| `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 39.7 (30.2–60.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
+| `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 46.3 (28.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
+| *Reference: FT-1 assembled, the optimizer's knee* | *$56,000 ($44,500–68,000)* | *9.9 (6.0–22.3)* | *Ø40 bed: smaller bars* | *passes (baseline)* | *(other areas)* |
 
 Cheapest per kind, off the front:
 
 | Option | All-in, expected (low–high) | First print, weeks | E8 bars | Machine in hand |
 |---|---|---|---|---|
-| `U-MLAB100R-CZ` Mlab 100R 2021, 800 h, €40,000 fixed (ocean / air) | $101,000 / $105,000 | 16.6 / 12.4 | 1 / 2 / 0 | 70 / 40 days |
-| `U-EOSM100D-BA` EOS M 100 Dental 2016, €45,000 or near offer (ocean / air) | $102,500 / $106,500 | 16.6 / 12.4 | tilted 22° | 70 / 40 days |
-| `U-DMPD100-US` 3D Systems DMP Dental 100 2018, US, price on request | $102,000 ($49,500–184,500) | 12.4 | 2 / 4 / 0 | 33 days |
-| `U-MLAB200R-US` Mlab cusing 200R, Baltimore, $44,000, sold untested | $106,000 ($74,000–166,000) | 12.7 | 2 / 4 / 0 | 29 days |
-| `U-TP1000-RO` TruPrint 1000 2022, 5,000 h, €75,000 or near offer (ocean / air) | $143,500 / $147,000 | 16.6 / 12.4 | tilted 25° | 70 / 40 days |
-| `N-EOSM100R` EOS M 100 refurbished by EOS (2017 demo), price on request | $147,500 ($98,500–210,000) | 12.9 | tilted 22° | 58 days |
-| `N-MYSINT100` Sisma MYSINT100 with the RM pack (US) | $146,000 ($124,500–197,000) | 11.0 | tilted 22° | 44 days |
+| `U-MLAB100R-CZ` Mlab 100R 2021, 800 h, €40,000 fixed (ocean / air) | $101,000 / $105,000 | 17.6 / 13.4 | 1 / 2 / 0 | 70 / 40 days |
+| `U-EOSM100D-BA` EOS M 100 Dental 2016, €45,000 or near offer (ocean / air) | $102,500 / $106,500 | 17.6 / 13.4 | tilted 22° | 70 / 40 days |
+| `U-DMPD100-US` 3D Systems DMP Dental 100 2018, US, price on request | $102,000 ($49,500–184,500) | 13.4 | 2 / 4 / 0 | 33 days |
+| `U-MLAB200R-US` Mlab cusing 200R, Baltimore, $44,000, sold untested | $106,000 ($74,000–166,000) | 13.7 | 2 / 4 / 0 | 29 days |
+| `U-TP1000-RO` TruPrint 1000 2022, 5,000 h, €75,000 or near offer (ocean / air) | $143,500 / $147,000 | 17.6 / 13.4 | tilted 25° | 70 / 40 days |
+| `N-EOSM100R` EOS M 100 refurbished by EOS (2017 demo), price on request | $147,500 ($98,500–210,000) | 13.9 | tilted 22° | 58 days |
+| `N-MYSINT100` Sisma MYSINT100 with the RM pack (US) | $146,000 ($124,500–197,000) | 12.0 | tilted 22° | 44 days |
 
 ## How the safety gate is applied
 
 `commercial.py` loads the safety run's `gate.py`. It takes `../safety/gate.py` once the branches merge, and until
-then the safety branch's file at commit `f46957f`, read with `git show`. For each machine it runs
+then the safety branch's file at commit `e595a77` (gate 1.6), read with `git show`. For each machine it runs
 `gate.bought_machine()` twice:
 
 - **As documented.** `class1_certified` is true only where the maker's own sheet says Class 1. That was read for the
@@ -326,7 +336,7 @@ All figures are low / expected / high:
   stated, and 20 % if sold untested.
 - **Labor:** BYU hours at $30/h.
 - **Outside the total**, as in `lean/`, because FT-1 needs them too:
-  - the field evaluation: $2,000 / 4,000 / 8,000 (SAF-FIELD-EVAL);
+  - the field evaluation: $2,500 / 6,000 / 20,000 (the safety run's SAF-FIELD-EVAL at `e595a77`);
   - the exhaust run: $300 / 800 / 2,000.
 
 **Time to first print** counts weeks from a Monday Dec 14 order, with BYU's holidays not counted. The holidays are
@@ -342,11 +352,14 @@ Dec 24, 25 and 31, Jan 1 and Jan 18 (as in `fast-track/flat/schedule_flat.py`), 
   used).
 - **First print**, from the gate: max(installed, the gate's parallel approvals) + the gate's steps after installation
   + the first build (1–7 days).
+  - The gate's parallel approvals (the permit, EHS, the dust hazard analysis, the exhaust hookup and the circuit) are
+    1 / 3 / 8 weeks, or 2 / 4 / 8 where a new circuit is needed.
   - After installation, for a maker-certified machine: the inspection of a listed machine (LISTED_INSPECTION) plus
-    the field evaluation, 2 / 4 / 10 weeks.
-  - If the claim is still to be measured: CLASS1_MEASURE plus the field evaluation, 1.7 / 3.5 / 9 weeks.
-  - `time_to_first_print_weeks_lean_basis` keeps the older basis, matching the optimizer's first pass: approvals of
-    1 / 3 / 6 weeks in parallel and no field evaluation.
+    the field evaluation, 2.5 / 5 / 14 weeks.
+  - If the claim is still to be measured: CLASS1_MEASURE plus the field evaluation, 2.2 / 4.5 / 13 weeks.
+  - `time_to_first_print_weeks_no_holidays` keeps the first pass's basis under its first name: approvals of 1 / 3 / 6
+    weeks in parallel and no field evaluation. The optimizer's `siblings.py` reads it and adds the gate's tracks
+    itself.
 
 **E8 bars a build** come from [`bars.py`](bars.py). It packs the bars into each build area with 3 mm gaps and a 2 mm
 margin:
