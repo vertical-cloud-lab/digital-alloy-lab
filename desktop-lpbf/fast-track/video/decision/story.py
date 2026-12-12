@@ -125,8 +125,8 @@ def slides():
     add("ft1", "machine", "FT-1 adds a piston stage, a recoater and a hopper: it builds coupons", "clip",
         dict(clip="ft1", placeholder_s=26),
         synced("ft1", [
-            ("piston stage", "FT-1 adds two stock linear stages. The first goes under the box, and lowers the plate "
-                             "one layer at a time."),
+            ("rod-end", "FT-1 adds two stock linear stages."),
+            ("piston stage", "The first goes under the box, and lowers the plate one layer at a time."),
             ("recoater stage", "The second carries a small hopper and a blade across the bed."),
             ("hopper", "Now the machine builds coupons up to 15 millimeters tall."),
         ]))

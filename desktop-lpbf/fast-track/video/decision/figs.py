@@ -436,7 +436,7 @@ def decide_slides():
             dict(label=f"{c['id']}   {c['name']}",
                  cells=[{"A": "FT-1", "F": "FT-1V, vacuum cube"}.get(c["id"], "FT-1"), c["laser_s"],
                         {"a": "machined at BYU", "b": "flat, cut at rush"}[c["route"]]]) for c in cs]),
-        "Six configurations cover the real choices. A is the plan as written: FT-1, the used 400 watt laser, "
+        "Six configurations cover the real choices. Configuration A is the plan as written: FT-1, the used 400 watt laser, "
         "every piece machined at BYU. B is the same with flat parts cut at rush speed. C, D and E change B's "
         "laser: the 200 watt backup, a 300 watt laser on 120 volts, or a new 500 watt laser. F moves the bed "
         "into the vacuum cube.")
@@ -460,7 +460,8 @@ def decide_slides():
                                           note="Colored bar: the low estimate, by kind. Gray: up to the high "
                                                "estimate. E's laser is sold by quote.")),
         "Cost first. The colors split the low estimate into bought parts, made parts and shop time, and the "
-        f"gray runs to the high estimate. A to D all come to about {say_k(*b['total'])}: the laser swaps nearly "
+        f"gray runs to the high estimate. Configurations A to D all come to about {say_k(*b['total'])}: the laser "
+        "swaps nearly "
         "cancel. E adds its laser's unknown price, and the vacuum cube adds "
         f"{say_usd(by['F']['total'][0] - b['total'][0])} or more.")
 
@@ -478,7 +479,7 @@ def decide_slides():
                                         marks=[(21, "3 weeks")], left=0.27,
                                         note="Early end to late end. E is not drawn: its laser has no lead time "
                                              "until it is quoted.")),
-        f"For first coupons, B and C come first, on {say_date(b['fc'][0])} at the earliest. A waits for the "
+        f"For first coupons, B and C come first, on {say_date(b['fc'][0])} at the earliest. Configuration A waits for the "
         "shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is "
         "quoted. The vacuum cube comes about a month later.")
 
@@ -514,7 +515,7 @@ def decide_slides():
         "A different choice wins in five cases. The circuit is not free, or the 400 watt unit is gone: choose C. "
         "First coupons can wait ten to twelve weeks for a new laser, with no chiller and no electrical work: "
         "choose D. A new laser with a warranty: E. Oxygen under 100 parts per million from the first build: F. "
-        "And with two people free and no outside orders, A works, about a week slower.")
+        "And with two people free and no outside orders, configuration A works, about a week slower.")
 
     add("monday", "What to do on Monday, December 14", "table",
         dict(cols=["Why"], label_w=1000, row_h=112, px=35, rows=[

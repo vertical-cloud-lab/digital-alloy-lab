@@ -129,7 +129,7 @@ def config_slides(cs):
             cell_h = f"{min(hs):.1f}–{max(hs):.1f} h" if round(min(hs), 1) != round(max(hs), 1) else f"{hs[0]:.1f} h"
             cell_p = (power("L1p1", "chiller"), "warn")
         else:
-            cell_rate = f"{rate(lid, AL):.0f} / {rate(lid, SS):.0f}"
+            cell_rate = f"{rate(lid, AL):.1f} / {rate(lid, SS):.1f}"
             cell_h = f"{hours(lid):.1f} h"
             if c["cooling"] == "air":
                 cell_p = (power(lid, "no chiller"), "good")

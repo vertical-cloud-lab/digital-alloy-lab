@@ -14,7 +14,8 @@ low to high as fast_track.py gives them (shop time: the low hours to the expecte
 parts.csv's L1 line (and the chiller L10 when the new laser is air-cooled) and puts in the other laser's price with
 freight. Dates: first coupons for an order on Mon 2026-12-14, early and late end.
 
-`python configs.py` writes out/configurations.csv and out/configurations.md (the table the report shows).
+`python configs.py` writes out/configurations.csv and out/configurations.md (every column), and
+out/configurations-shown.md (the table as the video shows it, for the README and the report).
 """
 from __future__ import annotations
 
@@ -197,7 +198,32 @@ def write():
     return rows
 
 
+def shown_md():
+    """The configuration table as the video shows it: the decide chapter's four slides in one table (what each
+    configuration is, its cost, its first-coupon dates, and the performance table's columns)."""
+    import figs_process
+    cs = build()
+    perf = {r["label"].split()[0]: r["cells"] for r in figs_process.config_slides(cs)[0]["spec"]["rows"]}
+
+    def txt(c):
+        return c[0] if isinstance(c, tuple) else c
+
+    cols = ["Configuration", "Machine", "Laser", "Made parts", "Cost", "First coupons", "cm³/h, Al / 316L",
+            "Three bars, with the dwell", "Circuits, cooling", "Oxygen"]
+    md = ["| " + " | ".join(cols) + " |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for c in cs:
+        fc = fc_text(c) + (" (estimate)" if c.get("fc_est") and c["fc"] else "")
+        cost = cost_text(c).replace("+ laser", "+ the laser")
+        row = [f"**{c['id']}** {c['name']}", "FT-1V, vacuum cube" if c["id"] == "F" else "FT-1", c["laser_s"],
+               {"a": "machined at BYU", "b": "flat, cut at rush"}[c["route"]], cost, fc,
+               *[txt(x) for x in perf[c["id"]]]]
+        md.append("| " + " | ".join(row) + " |")
+    return "\n".join(md) + "\n"
+
+
 if __name__ == "__main__":
+    (HERE / "out").mkdir(exist_ok=True)
+    (HERE / "out" / "configurations-shown.md").write_text(shown_md())
     for r in write():
         print(r["Configuration"], "|", r["Total"], "|", r["First coupons (early to late)"], "|", r["Bought parts"],
               "|", r["Made parts and stock"], "|", r["Shop time at $65/h"])
