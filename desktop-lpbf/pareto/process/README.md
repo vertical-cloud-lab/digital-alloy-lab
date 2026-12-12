@@ -44,8 +44,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      single-phase 100–240 VAC. At about 1,000 W input
      ([GoPhotonics](https://www.gophotonics.com/products/lasers/ipg-photonics/29-152-ylr-300-ac)) it draws
      **8.8 A at 120 V** (PF 0.95). Its nameplate (a used unit's label, made in March 2020, in the Seoul listing's
-     photos) reads 100–120/200–240 VAC, 1-phase, 1,250 VA max: **10.4 A at 120 V**, which is what an electrician
-     sizes the circuit for. Either way it fits one NEMA 5-20 circuit at 16 A continuous.
+     photos) reads 100–120/200–240 VAC, 1-phase, 1,250 VA max (it gives no amps): **10.4 A at 120 V**, which is
+     what an electrician sizes the circuit for. Either way it fits one NEMA 5-20 circuit at 16 A continuous. That
+     answers the controls run's "read the laser's label first": 10.4 A is under the 11.5 A above which it moves the
+     PC and monitor off the laser's circuit, so they can share it (14.9 A with its 3.0 A PC and 1.5 A monitor).
    - **The unit (same data sheet):** 300 W CW at 1070 nm, single-mode M² < 1.1, a 5 mm affixed collimator (2.5 and
      7.5 mm options), air-cooled, 448 × 500 × 177 mm and under 30 kg. It takes analog, RS-232 or Ethernet control
      and modulates to 50 kHz. IPG publishes no lead time or price (answer 2; [LO-LAS-01](options.csv)).
@@ -54,7 +56,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      1PA-12 is the MX120's, and the rest serve the particle sizer, tensile tester, glovebox, explosion-proof
      vacuum and dehumidifier. 1PA-20 is the counter's GFCI.
    - **What it takes:** sharing an instrument's circuit leaves that instrument about 7 A, and the counter GFCI risks
-     nuisance trips. The rest of FT-1 (circuit B, 15.2 A rated) also needs its own 20 A circuit
+     nuisance trips. The rest of FT-1 (circuit B: 12.9 A by nameplate with the controls run's right-sized supplies,
+     15.2 A with its DIN-rail set) also needs its own 20 A circuit
      ([`2026-12-11-120v-lasers.md`](../../fast-track/sourcing/2026-12-11-120v-lasers.md)). So the machine needs
      **two 120 V 20 A circuits**: 1PA-12 if the MX120 isn't coming, plus one new circuit, or two new ones. That is
      a question for Facilities, citing R4939 (questions below).
@@ -63,8 +66,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      1PA-3,5 at 208 V with that receptacle changed to a NEMA 6-20R, and the cabinet on 1PA-12. It needs both circuits
      to be free (1PA-3,5 was planned for the atomizer's heat exchanger). The optimizer uses plan C on every front point.
    - **The MX120 option:** its maker asks for 35 A, but the sheet shows a NEMA 5-20. If 1PA-12 were built to
-     35 A, it could carry the laser and circuit B together (24 A; 25.6 A by the laser's nameplate, under 28 A). That would need a different receptacle and
-     branch protection for each cord, which is Facilities' call.
+     35 A, it could carry the laser and the rest of FT-1 together, but only just: counted by nameplate, as the
+     controls run counts them, the laser (10.4 A) and its right-sized cabinet with the PC and monitor (17.4 A) make
+     27.8 A of the 28 A continuous limit (26.2 A at the laser's full-output 8.8 A), and the cabinet as drawn
+     (24.6 A) puts it over. That would need a different receptacle and branch protection for each cord, which is
+     Facilities' call.
 2. **A new IPG misses the time goal; a used one meets it.** IPG doesn't publish a lead time. Its 500 W
    single-mode budgetary quote was 10–12 weeks ARO, so a new YLR-300-AC is about **11–15 weeks** from order to BYU.
    That is past the 6-week threshold. Its price, about **$16,000** (an estimate scaled from that quote), is nearly
@@ -306,12 +312,14 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      dump (`parts.csv` L9, 1 kW, water-cooled) takes 400–500 W at about 2 L/min during power checks. The cooling
      run ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411), PR #417,
      `fast-track/cooling/README.md` §4) recommends a CW-5000DI recirculator (about $500, 3–5 days) for the head and
-     the dump with the air-cooled YLR-300-AC. It needs about 6 A at 120 V (inrush 10–15 A), and CB 154's 120 V
-     circuits are all assigned (§1), so where it plugs in is Facilities' call: on the laser's own 20 A circuit it
-     makes 14.8 A with the laser at full output, but 16.4 A by the laser's nameplate (10.4 A), just over the 16 A
-     continuous limit, and circuit B (FT-1's other loads) is at 15.2 A. The mirror air needs a clean, filtered
-     supply either way. Whether the hurrySCAN 25 needs water at 300 W CW is a question for
-     SCANLAB (below).
+     the dump with the air-cooled YLR-300-AC. The cooling run counts no new circuit for it, only a receptacle with
+     about 6 A to spare (inrush 10–15 A). In the controls run's plan neither of FT-1's two circuits has that: the
+     laser's circuit carries the laser, PC and monitor (13.3 A, or 14.9 A by the laser's nameplate), and the
+     cabinet's carries 12.9 A (right-sized, by nameplate), so 6 A more puts either over the 16 A continuous limit. On
+     plan C the counter circuit 1PA-20 would hold it beside the PC and monitor (10.5 A), but not beside FT-1V's 7 A
+     pump as well (17.5 A), and it is a GFCI circuit, where a trip stops the water. CB 154's 120 V circuits are all
+     assigned (§1), so its receptacle is a question for Facilities. The mirror air needs a clean, filtered supply
+     either way. Whether the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
    - **An air-cooled head is listed for about the same money: the intelliSCAN III 20**
      ([LO-HEAD-08](options.csv), ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US
      seller, 1080 nm coating; PicClick's eBay mirror at 08:48 and 10:34Z). SCANLAB rates it **1,000 W at 1064 nm
@@ -394,7 +402,8 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   500 W (King 21.9), against 14.0 at 300 W.
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
   optics loop fed the head, and the calorimetric beam dump (L9) needs water during power checks too. The head can
-  run dry (§8), but the dump can't: add the cooling run's CW-5000DI (#411, about $500, 3–5 days) for both.
+  run dry (§8), but the dump can't: add the cooling run's CW-5000DI (#411, about $500, 3–5 days) for both, and a
+  receptacle with 6 A to spare, which neither of FT-1's two circuits has in the controls run's plan (§8).
 - **Pass each route's optics to the gate.** `gatelink.gate_design` merges onto `gate.baseline()`, so every design
   gets FT-1's 254 mm lens and 5 mm beam. For `R300c` and `R300c40` (2.5 mm beam) and `R300f330`, restate
   `laser.focal_length_mm` and `laser.beam_diameter_mm` from the row's metrics. The front's box and cube both use an
@@ -721,6 +730,8 @@ after IPG's 5 mm affixed collimator.
 1. Is the MX120 coming, and if not, can 1PA-12 serve the laser?
 2. Spare spaces in 1PA for one or two new 120 V 20 A circuits.
 3. Can the laser's cord-and-plug count as its disconnect under a lockout procedure?
+4. Where the cooling run's CW-5000DI recirculator (about 6 A, inrush 10–15 A) plugs in: neither of FT-1's two
+   circuits has 6 A to spare in the controls run's plan, and the counter circuit 1PA-20 is a GFCI.
 
 ## Files
 
