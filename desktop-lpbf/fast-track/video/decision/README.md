@@ -4,42 +4,58 @@ A narrated video that compares the desktop LPBF fast track's options (the machin
 made, power and cooling in CB 154) on cost, dates, performance and risk. It ends with six configurations side by
 side and a recommendation.
 
-**Video:** https://youtu.be/kzvd8kmrozY (14:54, public, on the BYU Vertical Cloud Lab channel; uploaded 2026-12-12)
+**Video:** https://youtu.be/JgtzrobaLdU (26:55, public, on the BYU Vertical Cloud Lab channel; uploaded 2026-12-12)
 
-This is version 2. It replaces the first upload (`KZq7omeYP78`, 14:35), in which six statements were wrong, two of
-them in ways that matter (configuration F's dates, and what a 120 V laser needs from the room): see
-[Corrections in version 2](#corrections-in-version-2).
+This is version 3. It supersedes [version 2](https://youtu.be/kzvd8kmrozY) (14:54), which showed its charts with no
+tool, settings or references, and which recommended B: FT-1 with the used 400 W laser on 208/240 V.
 
 **Chapters**
 
-- [0:00](https://youtu.be/kzvd8kmrozY?t=0) The decision
-- [0:50](https://youtu.be/kzvd8kmrozY?t=50) The machine, stage by stage
-- [3:03](https://youtu.be/kzvd8kmrozY?t=183) The laser
-- [5:35](https://youtu.be/kzvd8kmrozY?t=335) Power and cooling in CB 154
-- [6:32](https://youtu.be/kzvd8kmrozY?t=392) The made parts
-- [8:23](https://youtu.be/kzvd8kmrozY?t=503) The schedule from a Monday order
-- [9:23](https://youtu.be/kzvd8kmrozY?t=563) What the simulations show
-- [11:09](https://youtu.be/kzvd8kmrozY?t=669) What is still open, and the risks
-- [11:49](https://youtu.be/kzvd8kmrozY?t=709) Six configurations and the recommendation
+- [0:00](https://youtu.be/JgtzrobaLdU?t=0) The decision
+- [1:24](https://youtu.be/JgtzrobaLdU?t=84) The machine, stage by stage
+- [4:05](https://youtu.be/JgtzrobaLdU?t=245) The laser
+- [8:27](https://youtu.be/JgtzrobaLdU?t=507) Power and cooling in CB 154
+- [9:33](https://youtu.be/JgtzrobaLdU?t=573) The made parts
+- [11:47](https://youtu.be/JgtzrobaLdU?t=707) The schedule from a Monday order
+- [13:22](https://youtu.be/JgtzrobaLdU?t=802) What the simulations show
+- [19:58](https://youtu.be/JgtzrobaLdU?t=1198) What is still open, and the risks
+- [20:47](https://youtu.be/JgtzrobaLdU?t=1247) Six configurations and the recommendation
 
-## Version 3 (in progress, 2026-12-12)
+## Version 3
 
-Asked for on [PR 378](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/378#issuecomment-7648515558):
-version 2's simulation chapter showed its charts with no tool, settings or references. Version 3 gives every chart
-and simulation result in the video its tool and setup on screen (software and version, the model, mesh and its
-check, loads and boundary conditions, materials and their sources, key settings), a reading guide (axes, units,
-colors, the threshold it is judged against), a reference tag, and an "estimate" label on whatever the simulations
-don't cover or rests on an assumed value. It also brings the content up to date: the plan is now FT-1 on 120 V with
-IPG's 300 W YLR-300-AC ([`../../sourcing/2026-12-11-120v-lasers.md`](../../sourcing/2026-12-11-120v-lasers.md)), and
-each configuration is named with its machine as well as its letter. This section is replaced by the finished
-version's notes when it is uploaded.
+Asked for on [PR 378](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/378#issuecomment-7648515558), with
+[a follow-up](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/378#issuecomment-7648590723) on naming
+each configuration's machine.
+
+- **Every chart is explained and sourced.** Beside each chart, a panel gives the tool and its setup (software and
+  version, the model and what it simplifies, mesh and its check, loads and boundary conditions, materials and their
+  sources, key settings), then how to read it (axes, units, colors, the threshold it is judged against). Under it, a
+  source line names the file. A yellow tag marks every value that is an estimate. `methods.py` holds the panels, each
+  line commented with the file and section it comes from. Crowded panels are split into states that follow the
+  narration, so no text shrinks below 34 px (24.5 pt).
+- **The simulation chapter** grows from 1:46 to 6:36: an introduction naming the five models (the repo's own
+  thermal FE code, CalculiX 2.21, OpenFOAM v2406 with simpleFoam and k-ω SST, the run's droplet tracker, and PR 355's
+  LAMMPS DEM), then one slide a result, each with its setup, check and reading guide.
+- **The plan is D:** FT-1 on 120 V with IPG's air-cooled 300 W YLR-300-AC and flat parts at rush
+  ([`../../sourcing/2026-12-11-120v-lasers.md`](../../sourcing/2026-12-11-120v-lasers.md) section 8). Every
+  configuration is named with its machine as well as its letter, and every render or result with its stage.
+- **New slides:** how to read the charts; the all-in cost of a lean FT-1 from [`../../lean/`](../../lean/README.md),
+  merged after version 2; and, since the Pareto study (issues 386–394) had not merged at the render, a slide saying
+  it is coming.
+- **Checked against the sources** before the render: see [Corrections in version 3](#corrections-in-version-3).
+- **The description** has the chapters and a sources list: every file the video draws on, linked at a commit, and
+  the papers and data sheets its inputs come from. [`out/sources.md`](out/sources.md) lists each slide's sources.
+- **Contact sheet:** [`out/contact-charts.md`](out/contact-charts.md) shows a still of every chart slide's panel
+  states, pulled from the finished video, with a check that each has its tool and setup, a reading guide and a
+  source.
 
 ## The six configurations, as the video shows them
 
 Each configuration is named by its machine as well as its letter (Sterling's
 [follow-up](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/378#issuecomment-7648590723)). B changes A's
 parts route, C, D and E change B's laser, and F changes A's machine, so a difference has one cause. Costs are low to
-high, to the nearest $500 (bought parts with the monitoring set, made parts and stock, shop time at $65 an hour).
+high, to the nearest $500 (bought parts with the monitoring set, made parts and stock, shop time at $65 an hour from
+the low to the expected hours).
 First coupons are for an order on Monday, Dec 14, 2026, early to late end.
 
 | Configuration | Machine | Laser | Made parts | Cost | First coupons | cm³/h, Al / 316L | Three bars, with the dwell | Circuits, cooling | Oxygen, expected |
@@ -169,10 +185,11 @@ is a smaller re-encode of the one the video uses.
 visibility per joint (need: the group 0.70 visible, each mate's mating feature 0.90), PR 266's `video_qa.py` camera
 gate on the final file, its loudness, and the whole track heard back.
 
-- **Text:** 374 strings drawn; the smallest body text is 34 px (24.5 pt) and the smallest title 48 px (34.6 pt), at 1920 x 1080.
-- **Narration:** 63 passages, each heard back by faster-whisper (median word match 0.95; the low ones are spellings such as "FT 0"). The whole final track heard back end to end matches the script at 0.95, and every difference of four words or more is a spelling.
-- **Sound:** -16.3 LUFS integrated, true peak -0.9 dBFS.
-- **Camera gate:** passes in every chapter (0.1 jumps a minute over the whole video; the fastest chapter's 95th-percentile camera speed is 0.01 frame widths a second against a limit of 0.143).
+- **Text:** 684 strings drawn; the smallest body text is 34 px (24.5 pt) and the smallest title 46 px (33.1 pt), at 1920 x 1080.
+- **Narration:** 88 passages, 4,182 words, each heard back by faster-whisper (median word match 0.934, lowest 0.649; the low ones are spellings such as "FT 0" and "500" for "and a half thousand"). The whole final track heard back end to end matches the script at 0.926, and all 21 differences of four words or more are spellings.
+- **Sound:** -16.3 LUFS integrated, true peak -1.0 dBFS; no black stretches; the end card holds 3 s after the last word.
+- **Camera gate:** passes in every chapter (0.0 jumps a minute over the whole video; the fastest chapter's 95th-percentile camera speed is 0.008 frame widths a second against a limit of 0.143).
+- **Contact sheet:** 17 chart slides, 37 stills pulled from the finished video, one per panel state; each shows its tool and setup, a reading guide and its source line ([`out/contact-charts.md`](out/contact-charts.md)).
 - **Assembly clips.** The active part is at least 89.6 % visible at every one of the 16 joints (need 70 %). A mating feature was measured at 8 of them, and the 90 % need is **met at 0 of those 8** when all of a feature's points are counted, and at 2 (`ft0-1`, `ft1v-1`) when only the points facing the camera are counted. Most of the shortfall is the section cut: points on the half that is cut away count as hidden. At `t3-5` the measure finds three mates (any part within 2 mm of the hopper group): the recoater's two cables (12 % and 0 % on the facing measure) and the well block (50 %).
 
   | Clip | Steps, length | Active part visible at its joint (need 70 %) | Mating features visible (need 90 %) | Moving frames with parts passing through each other |
