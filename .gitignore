@@ -194,3 +194,6 @@ wheels/
 
 # Per-proposal private files (cloned from <slug>-private repos)
 private/
+
+# Private vendor CAD cache (cloned from vertical-cloud-lab/dal-vendor-cad); never commit
+vendor-cache/

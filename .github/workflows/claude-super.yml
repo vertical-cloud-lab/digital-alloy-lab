@@ -60,6 +60,14 @@ jobs:
       # in through the browser. See the Onshape section of CLAUDE.md.
       ONSHAPE_USERNAME: ${{ secrets.ONSHAPE_USERNAME }}
       ONSHAPE_PASSWORD: ${{ secrets.ONSHAPE_PASSWORD }}
+      # Sterling's vendor-CAD logins (copied from autonomous-cnt-growth 2026-12-12): CAD for fit and
+      # fidelity checks only. See CLAUDE.md, "Vendor CAD logins". Never print them.
+      LESKER_USERNAME: ${{ secrets.LESKER_USERNAME }}
+      LESKER_PASSWORD: ${{ secrets.LESKER_PASSWORD }}
+      MKS_USERNAME: ${{ secrets.MKS_USERNAME }}
+      MKS_PASSWORD: ${{ secrets.MKS_PASSWORD }}
+      TRACEPARTS_USERNAME: ${{ secrets.TRACEPARTS_USERNAME }}
+      TRACEPARTS_PASSWORD: ${{ secrets.TRACEPARTS_PASSWORD }}
       # SSH deploy key with write access to vertical-cloud-lab/CubOS only (the lab's
       # fork of Ursa-Laboratories/CubOS): git push over SSH, no API. Same key as
       # byu-vcl's. See "Contributing to CubOS" in CLAUDE.md.
