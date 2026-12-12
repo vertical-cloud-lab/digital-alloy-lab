@@ -563,6 +563,69 @@ def wilson(lines: list[str]) -> None:
     plt.close(fig)
 
 
+def wilson_in_loop(runs: dict, lines: list[str]) -> None:
+    """The greedy-vs-joint check recorded inside the EIFN step 3 runs (MC pending points,
+    every batch): BoTorch's sequential greedy batch against a joint optimization of all q
+    points (4 restarts from random starts, and one started from the greedy batch), all
+    scored with the same 1024 QMC samples."""
+    bound = 1 - 1 / math.e
+    rows = []
+    for q in (2, 4, 8):
+        k = ("eifn", q, "pending", "saas")
+        recs = [(s, b, w) for s, r in runs.get(k, {}).items() for b, w in enumerate(r.get("wilson", []), start=1)]
+        if not recs:
+            continue
+        ratio = np.array([w["ratio"] for _, _, w in recs if w.get("ratio") is not None])
+        below = [(s, b, w) for s, b, w in recs if w.get("ratio") is not None and w["ratio"] < bound]
+        missed = sum(w["qei_joint"] > q * w["ei_first"] for _, _, w in below)
+        from_greedy = np.array([w["qei_joint_from_greedy"] >= w["qei_joint_random_starts"] for _, _, w in recs])
+        first = sum(1 for _, b, w in below if b == 1)
+        n_first = sum(1 for _, b, _ in recs if b == 1)
+        qei_below = np.median([w["qei_joint"] for _, _, w in below]) if below else float("nan")
+        qei_all = np.median([w["qei_joint"] for _, _, w in recs])
+        rows.append(f"| {q} | {len(recs)} ({len(runs[k])} seeds) | {np.min(ratio):.3f}, {np.median(ratio):.3f} | "
+                    f"{(ratio >= 1 - 1e-9).mean():.2f} | {len(below)} | {first} of {n_first} | "
+                    f"{qei_below:.1e} vs {qei_all:.1e} | {missed} of {len(below)} | {from_greedy.mean():.2f} |")
+    if rows:
+        lines.append("In the loop (EIFN step 3, MC pending points, every batch): greedy batch over the best of a joint "
+                     "optimization from 4 random starts and one started from the greedy batch, same 1024 QMC samples.\n")
+        lines.append("| q | batches | greedy / joint: min, median | greedy at least as good | greedy below 1 - 1/e "
+                     "| of those in the first batch | median joint qEI: below the bound vs. all | "
+                     "below the bound with joint qEI > q x greedy's first-point EI (greedy's first step missed a "
+                     "better point) | joint run from the greedy batch was the better joint |")
+        lines.append("|---|---|---|---|---|---|---|---|---|")
+        lines += rows
+        lines.append("")
+
+
+def equivalence(runs: dict, lines: list[str]) -> None:
+    """Tower-property check recorded on the first batch of every EIFN fantasy run: over 128
+    Sobol points x, qEI([x, x_p]) on the SAAS network minus EI(x) on the fantasy networks
+    conditioned on x_p should be the constant EI(x_p). A high correlation and a small spread
+    of the difference (relative to the spread of qEI itself) mean the two batch methods are
+    optimizing the same function, up to Monte Carlo noise."""
+    rows = []
+    for q in (2, 4, 8, 12, 24):
+        es = [e for r in runs.get(("eifn", q, "fantasy", "saas"), {}).values() for e in r.get("equivalence", [])]
+        if not es:
+            continue
+        corr = np.array([e["equiv_corr"] for e in es])
+        rel_sd = np.array([e["equiv_diff_sd"] / max(e["equiv_joint_sd"], 1e-12) for e in es])
+        off = np.array([(e["equiv_diff_mean"] - e["equiv_ei_pending"]) / max(e["equiv_ei_pending"], 1e-12) for e in es])
+        rows.append(f"| {q} | {len(es)} | {np.median(corr):.3f} [{np.min(corr):.3f}, {np.max(corr):.3f}] | "
+                    f"{np.median(rel_sd):.2f} | {np.median(off):+.3f} |")
+    if rows:
+        lines.append("### Do MC pending points and fantasy models optimize the same function? (EIFN, first batch)\n")
+        lines.append("Over 128 Sobol points x: qEI([x, x_p]) on the SAAS network (512 joint samples) against EI(x) "
+                     "averaged over the fantasy networks conditioned on x_p (8 fantasies). The tower property says the "
+                     "difference is the constant EI(x_p).\n")
+        lines.append("| q | runs | correlation: median [min, max] | spread of the difference / spread of qEI | "
+                     "(mean difference - EI(x_p)) / EI(x_p), median |")
+        lines.append("|---|---|---|---|---|")
+        lines += rows
+        lines.append("")
+
+
 def main() -> None:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("part", choices=["all", "step3", "scaling", "wilson"], nargs="?", default="all")
@@ -575,10 +638,12 @@ def main() -> None:
         step3(runs, lines)
         pkgfn_nodes(runs, lines)
         options_and_saasbo(runs, runs_hd, lines)
+        equivalence(runs, lines)
     if args.part in ("all", "scaling"):
         scaling(lines)
     if args.part in ("all", "wilson"):
         wilson(lines)
+        wilson_in_loop(load_step3(RES / "step3"), lines)
     (RES / "tables.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
