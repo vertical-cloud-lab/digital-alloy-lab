@@ -443,27 +443,38 @@ def scaling(lines: list[str]) -> None:
                     cells.append("oom" if ("exit" in r.get("failed", "") or "memory" in r.get("failed", "").lower()) else r.get("failed", "")[:20])
             lines.append(f"| {M} | {K} | " + " | ".join(cells) + " |")
     lines.append("")
-    fig, axes = plt.subplots(2, 2, figsize=(10, 7))
-    for col, K in enumerate([4, 6] if 6 in Ks else Ks[-2:]):
+    # columns: against M for K = 2 (where (e) fits up to M = 64) and K = 6, and against K for M = 8
+    panels = [("M", 2), ("M", max(Ks)), ("K", 8)]
+    fig, axes = plt.subplots(2, 3, figsize=(13, 7))
+    for col, (xvar, fixed) in enumerate(panels):
         for row, (field, ylabel) in enumerate((("seconds", "seconds per forward + backward"),
                                                ("peak_rss_increase_mb", "peak memory increase (GB)"))):
             ax = axes[row, col]
             style(ax)
             for mode, label, color in modes:
-                pts = [(M, get[(mode, K, M)][field]) for M in Ms
-                       if (mode, K, M) in get and field in get[(mode, K, M)]]
+                xs = Ms if xvar == "M" else Ks
+                key = (lambda x: (mode, fixed, x)) if xvar == "M" else (lambda x: (mode, x, fixed))
+                pts = [(x, get[key(x)][field]) for x in xs if key(x) in get and field in get[key(x)]]
                 if not pts:
                     continue
                 x, y = zip(*pts)
                 y = np.array(y) / (1024 if field != "seconds" else 1)
                 ax.plot(x, y, color=color, lw=2, marker="o", ms=4, label=label)
-            ax.set_xscale("log", base=2)
+                failed = [xx for xx in xs if key(xx) in get and field not in get[key(xx)]]
+                if mode == "outer" and failed:
+                    ax.annotate(f"(e) fails or is skipped from {xvar} = {failed[0]}", xy=(0.02, 0.97),
+                                xycoords="axes fraction", fontsize=7, color=TEXT2, va="top")
+            if xvar == "M":
+                ax.set_xscale("log", base=2)
+                ax.set_title(f"chain of K = {fixed} nodes, against draws M", fontsize=9, color=TEXT, loc="left")
+            else:
+                ax.set_xticks(Ks)
+                ax.set_title(f"M = {fixed} draws per node, against chain length K", fontsize=9, color=TEXT, loc="left")
             ax.set_yscale("log")
-            ax.set_title(f"chain of K = {K} nodes", fontsize=9, color=TEXT, loc="left")
             ax.set_ylabel(ylabel, fontsize=8)
             if row == 1:
-                ax.set_xlabel("MCMC draws per node, M", fontsize=8)
-    axes[0, 0].legend(fontsize=7, frameon=False)
+                ax.set_xlabel("MCMC draws per node, M" if xvar == "M" else "nodes in the chain, K", fontsize=8)
+    axes[0, 0].legend(fontsize=7, frameon=False, loc="center left")
     fig.tight_layout()
     fig.savefig(FIG / "orc_scaling.png", dpi=150)
     plt.close(fig)
