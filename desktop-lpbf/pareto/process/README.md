@@ -38,7 +38,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    | [LO-LAS-06/07](options.csv) | IPG YLM-300 or YLM-400 module + 48 V supply | 300 / 400 W, M² < 1.05 | 8.6 / 11.4 A | ≈ $14,000 / $16,500 (estimate) | 77–141 | 2012 data sheet |
    | [LO-LAS-08](options.csv) | JPT CW-300 single-mode + 48 V supply | 300 W, 1080 nm | 11.4 A | ≈ $8,000 (estimate) | 21–70 | maker's page |
 
-   The used Seoul unit is the only 300 W single-mode option seen live that meets the 6-week threshold. The Raycus
+   The used Seoul unit is the only 300 W single-mode option seen today that meets the 6-week threshold. It was
+   seen only in Google's results (eBay refuses this runner), and a search snippet for what looks like the same
+   listing on ebay.de says the seller was away until late October 2025. It may be an old listing: confirm it is
+   live first. CAE lists a 2007 YLR-300-SM with the price on request and the voltage not stated. The Raycus
    module also arrives in time, but its mode isn't stated and it needs a chiller. Laser Resale listed no
    YLR-300 or YLR-200 today (06:55Z), and no used QUBE AC 300 was found.
 3. **At 300 W the laser has almost no headroom, because the optics as drawn lose 13 %.**
@@ -49,8 +52,16 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      **13.7 cm³/h**. It needs **297 W at the laser (99 % of rating)**.
    - **316L (estimate):** the set is limited by laser power: 261 W, 1.20 m/s, 67 µm hatch, 8.7 cm³/h. It would be
      9.7 cm³/h with no loss.
-   - **The fix:** a **V-coated cover slide** raises the transmission to 0.93. The AlSi10Mg set then uses 93 % of
-     the laser and 316L reaches 9.2 cm³/h. The slide is the one bought-part change that pays at 300 W.
+   - **The fix: a coated cover slide.** No catalog part fits the drawn Ø101.6 × 1.0 mm holder with a 1064 nm
+     V-coat, so there are two routes (Edmund read live through the lab rig at 07:25Z):
+     - **Edmund 29-621** ([LO-WIN-01](options.csv)): a Ø100 × 2 mm NIR II slide, ≤ 1 % a face, $755 each. It needs
+       the holder's pocket re-cut, and it brings the transmission to **0.913**. The AlSi10Mg set then uses 94 % of
+       the laser, and 316L reaches 9.1 cm³/h.
+     - **A custom V-coated Ø101.6 × 1 slide** ([LO-WIN-03](options.csv), estimate 3–8 weeks): **0.927**, 93 % load.
+       Pairing 29-621 with Edmund's YAG-BBAR Ø100 × 5 window **29-608** ($920, 5 in stock,
+       [LO-WIN-02](options.csv)) gives the same 0.927.
+
+     Slides are consumables, so a $755 slide's life under soot matters. The uncoated ones are $38–122.
 4. **Where 300 W stops working, and what a larger spot buys**
    ([`rate-vs-spot-300w.png`](plots/rate-vs-spot-300w.png), [`window-300w-76um.png`](plots/window-300w-76um.png)):
    - **What closes the AlSi10Mg window:**
@@ -108,14 +119,17 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
    - **Literature:** Edison found a direct precedent, a 300 W single-mode, 5 mm beam laser welding aluminum with an
      isolator fitted to its collimator (Tu and Paleocrassas, [doi:10.5772/9857](https://doi.org/10.5772/9857)).
-     Ask IPG whether the YLR-300-AC's collimator can take one.
+   - **No catalog isolator is rated for 300 W at 5 mm.** Newport's ISO-FRDY-05-1064-N is the nearest
+     ([LO-ISO-01](options.csv), read live: $1,580, in stock, 50 W forward, > 95 % transmission), so it doesn't
+     qualify. A rated isolator would also cost about 5 % of the power: with the optics as drawn, AlSi10Mg drops
+     from 13.7 to 13.2 cm³/h and becomes limited by laser power. Ask IPG for a collimator-mounted isolator.
 8. **Scan head, lens and card:** the used set the fast track chose, a hurrySCAN 25 + LINOS f = 254.4 + RTC4 PCIe
    ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. Its
    157 × 157 mm field covers every plate. The market survey's ready-made alternatives are in the section below.
 
 **For the optimizer:** the cheapest route that meets the time goal is a used 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks)
-or used 200 W (LO-LAS-03, ≈ $3,000, 1–2 weeks) laser, on the used head, lens and card (≈ $2,500). Add a V-coated
-slide, and set the focus 3.5–4.5 mm off for a ~110 µm spot. Two 120 V 20 A circuits are the facility condition. Process
+or used 200 W (LO-LAS-03, ≈ $3,000, 1–2 weeks) laser, on the used head, lens and card (≈ $2,500). Add a coated
+slide (LO-WIN-01, ≈ $1,500 for two), and set the focus 3.5–4.5 mm off for a ~110 µm spot. Two 120 V 20 A circuits are the facility condition. Process
 rows `PR-<plate>-R300-AL` (in focus) are the baseline, and the defocused or longer-lens routes (`R300c`,
 `R300f330`) carry the alternatives.
 
@@ -142,7 +156,9 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 | YLR-200-AC (`R200`) | 76 µm | 9.1 | 75 W | 5.6 | 100 % |
 | YLM-400-AC + 48 V (`R400m`) | 73 µm | 12.8 | 192 W | 9.0 | 69 % |
 | QUBE AC 300 (`RQ300`) | 77 µm | 13.8 | 122 W | 8.7 | 100 % |
-| YLR-300-AC with a V-coated slide | 76 µm | 13.7 | 141 W | 9.2 | 93 % |
+| YLR-300-AC with the NIR II slide (29-621) | 76 µm | 13.7 | 136 W | 9.1 | 94 % |
+| YLR-300-AC with a V-coated slide (or 29-608 + 29-621) | 76 µm | 13.7 | 141 W | 9.2 | 93 % |
+| YLR-300-AC with a 95 % isolator, optics as drawn | 76 µm | 13.2 | 115 W | 8.2 | 100 % |
 
 Sensitivity (`sensitivity` in the JSON): with AlSi10Mg's absorptivity 20 % lower than fitted, the 300 W set becomes
 laser-limited at 11.2 cm³/h (12.8 with no optics loss). With it 20 % higher, the set drops to 215 W at the same

@@ -90,7 +90,9 @@ LASERS = [
         notes="Price from Google's result for the eBay listing (US $2,999.90 + $1,265.80 shipping, 'IndustrialPartsShop "
               "(10737), 100% positive'), read 2026-12-12T06:54Z through the lab Pi; eBay itself returns its error page to "
               "the runner, WebFetch and the Pi rig, so the listing was not opened (one screenshot). High adds $300 for "
-              "customs brokerage. Unverified: collimator, hours, label, returns.",
+              "customs brokerage. Unverified: collimator, hours, label, returns. A web-search snippet for what looks like the "
+              "same listing on ebay.de (item 205227463478, US $2,999.90, 'power-on tested but not functionally tested') "
+              "says the seller was away until late October 2025, so the listing may be old: confirm it is live first.",
     ),
     dict(
         option_id="LO-LAS-03", part="laser",
