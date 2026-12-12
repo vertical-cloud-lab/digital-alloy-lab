@@ -2,7 +2,7 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 82 rows, and each one was checked with the safety run's gate (`gate.py` 1.5). Eight fail it: four on
+There are 85 rows, and each one was checked with the safety run's gate (`gate.py` 1.5). Eight fail it: four on
 purpose, kept so the reason is on record, and four as findings. Costs and lead times are today's reads
 ([`reads.csv`](reads.csv), 117 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
@@ -147,6 +147,14 @@ gives is labeled an estimate.
    | RTC5 + XY2-100 converter | `hw/rtc5.py` exists | 4 |
    | Open XY2-100 board (Teensy) | firmware, a host protocol and a backend | 140 |
    | JCZ marking board | a new backend from the open galvo-plotter work | 40 |
+
+   The bed run's stage options ([`CTL-SW-STAGE-*`](options.csv); hours are estimates, ftctl's side only):
+
+   | Stages (bed run's rows) | ftctl | Software hours | Circuit B |
+   |---|---|---:|---|
+   | Zaber X-VSR20A piston, X-LSM100B/150B recoater (BR-Z-VSR20*, BR-RS-LSM*) | `hw/zaber.py` exists | 0 | as drawn |
+   | Thorlabs MTS50/M-Z8 with KDC101 (BR-Z-MTS50) | a new `Axis` over Thorlabs' APT protocol | 8 (4-16) | about +1 A: the KPS201 wall supply needs an outlet in the cabinet |
+   | MISUMI LX with a stepper (BR-Z-LX, BR-RS-LX) | a new `Axis` for the stepper driver | 12 (6-24) | -2.5 A without the Zaber supply, plus a stepper supply |
 
    **Check these when the YLR-300-AC arrives**, before the driver drives it:
    - its serial port or IP address;
@@ -322,7 +330,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 | File | What |
 |---|---|
-| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 82 rows; `out/gate-results.json` has each gate call |
+| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 85 rows; `out/gate-results.json` has each gate call |
 | [`power_budget.py`](power_budget.py) → [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
 | [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |

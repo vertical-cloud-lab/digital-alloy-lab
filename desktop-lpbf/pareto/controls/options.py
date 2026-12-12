@@ -937,6 +937,43 @@ def build(G, gate_src, pb, reads):
             notes=f"{need}. byu_hours is 0 here because the matching CTL-SCAN-* row's hours already include this "
                   f"software (estimates, {HOURS_URL}).")
 
+    # ---------------- stage software for the bed run's stage options (its BR-Z-* and BR-RS-* rows) ----------------
+    bed_rows = ("https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-bed-recoater-20261212/"
+                "desktop-lpbf/pareto/bed-recoater/options.csv")
+    sw_stage = (
+        ("CTL-SW-STAGE-ZABER", "Zaber X-VSR20A/-E01 piston and X-LSM100B/150B recoater (BR-Z-VSR20*, BR-RS-LSM*)",
+         (0.0, 0.0, 0.5), "simulation", f"{blob}/hw/zaber.py", "0 A extra (the PS14S-48V37 is in circuit B already)",
+         "ftctl/hw/zaber.py drives both through zaber-motion (ASCII, 115,200 8N1, one daisy chain) and has a "
+         "simulated axis. The X-VSR40A (BR-Z-VSR40) needs its name and speed added to DEVICES and SPEC (0.5 h)."),
+        ("CTL-SW-STAGE-KDC101", "Thorlabs KMTS50E/M piston: MTS50/M-Z8 with its KDC101 K-Cube DC servo controller "
+         "(BR-Z-MTS50)", (4.0, 8.0, 16.0), "estimate", "https://www.thorlabs.com/thorproduct.cfm?partnumber=KDC101",
+         "about 1 A more in circuit B: the K-Cube's 15 V wall supply (KPS201, 15 V 2.66 A; input current not read)",
+         "A new ftctl Axis over Thorlabs' APT protocol on the KDC101's USB port (home, absolute moves, position, "
+         "status and limit bits), with a simulated unit and tests. The hours include 1 h with Kinesis to set the "
+         "stage's parameters. The KDC101 drives 15 V/2.5 W brushed motors with encoder feedback, so a stall is seen. Its "
+         "wall supply needs an outlet in the cabinet."),
+        ("CTL-SW-STAGE-LX", "MISUMI LX ball-screw actuator(s) with an Oriental Motor class stepper and driver "
+         "(BR-Z-LX, BR-RS-LX)", (6.0, 12.0, 24.0), "estimate", bed_rows,
+         "-2.5 A if both stages are LX (no Zaber PS14S) plus the stepper supply's rating (not chosen; estimate "
+         "about 1.7 A for a 150 W 48 V PFC supply)",
+         "A new ftctl Axis for the chosen driver: Modbus RTU on RS-485 for a driver with a built-in controller, or "
+         "step and direction from the I/O node. A simulated unit and tests; two LX axes share the class (+2 h). "
+         "The bed run's 14 h a stage covers its wiring, limit switches, homing and the driver's own setup, so this "
+         "row is ftctl's side only. No encoder unless one is added, so a stall under the seal's drag is not seen."),
+    )
+    for oid, desc, h3, status, url, amps, need in sw_stage:
+        add(option_id=oid, area="controls", description=f"ftctl software for {desc}",
+            vendor="BYU (ftctl, this repo)", part_numbers="-", qty=1, cost_low_usd=0, cost_exp_usd=0,
+            cost_high_usd=0, lead_days_low=0, lead_days_exp=0, lead_days_high=0, byu_hours=h3[1], safety_pass="na",
+            safety_notes="Stages are not in the laser's interlock chain; the hardware chain (CTL-SAFE-*) is.",
+            function_metrics=metrics(circuits_needed=0, peak_current=amps,
+                                     integration_hours=hrs(h3) if h3[1] else "0 h (exists)",
+                                     software_hours=hrs(h3) if h3[1] else "0 h (exists)",
+                                     stage_rows_in_bed_run=desc[desc.rfind("(") + 1:-1]),
+            status=status, source_url=url, read_utc="2026-12-12T08:12Z",
+            notes=f"{need} Hours are estimates; the stage's cost, lead and mounting hours are in the bed run's rows "
+                  f"({bed_rows}).")
+
     # estimates with nothing read behind them carry the time the estimate was made
     for r in rows:
         if not r["read_utc"]:
