@@ -15,6 +15,8 @@
 6. Sight lines: rays from points on the plate to the layer camera's pupil and to each raking light (trimesh), with
    the hopper parked at either end; the camera's resolution and depth of field.
 7. Gas: the enclosure's gas volume measured from the model, the purge it implies, and the air temperature rise.
+8. The hopper's dose (#413, hopper_dose()): each hopper's slit and lips as designed and as its flat pattern folds, the
+   dosing sequence per bed in control/ftctl/config.py, and the DEM's dose per stroke for each powder lot run.
 
 Run:  python desktop-lpbf/fast-track/cad/ft_checks.py     # writes out/checks.json and out/checks.md
       python desktop-lpbf/fast-track/cad/ft_checks.py FT-1V && python desktop-lpbf/fast-track/cad/ft_checks.py merge
@@ -22,6 +24,8 @@ Run:  python desktop-lpbf/fast-track/cad/ft_checks.py     # writes out/checks.js
       python desktop-lpbf/fast-track/cad/ft_checks.py tail   # the sweeps, swaps and tables after the states (#364)
       for p in ft1 ft1v d40 d25 rest; do python desktop-lpbf/fast-track/cad/ft_checks.py tail-part $p & done; wait
       python desktop-lpbf/fast-track/cad/ft_checks.py tail-merge     # the same tail as five parallel parts
+      python desktop-lpbf/fast-track/cad/ft_checks.py hopper   # #413: the hopper's dose (~1 min); exits 1 if it fails
+      python desktop-lpbf/fast-track/cad/ft_checks.py hopper-gaps FT-1:d40 FT-1V: FT-1:d25   # out/hopper-gaps.json
 """
 from __future__ import annotations
 
@@ -1033,6 +1037,21 @@ def main():
         write_md(res)
         print(f"updated the fit table in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
         return
+    if only == ["hopper"]:                      # #413: the hopper's dose into an existing full run's outputs (~1 min)
+        res = json.loads((OUT / "checks.json").read_text())
+        res["hopper"] = hopper_dose()
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print("\n".join(hopper_md(res["hopper"])))
+        print(f"{'OK' if res['hopper']['ok'] else 'FAILED'}: the hopper's dose in out/checks.json, out/checks.md "
+              f"in {time.time() - t0:.0f} s")
+        if not res["hopper"]["ok"]:
+            sys.exit(1)
+        return
+    if only[:1] == ["hopper-gaps"]:             # #413: the re-cut hopper's gaps in FT-1 (Ø40, Ø25) and FT-1V (~1 h)
+        sts = [(a, None if b in ("", "None") else b) for a, b in (x.split(":") for x in only[1:])] or None
+        hopper_gaps(*([sts] if sts else []), out=OUT / "hopper-gaps.json")
+        return
     if only == ["bedswap"]:                     # add the bed swap to an existing full run's outputs
         res = json.loads((OUT / "checks.json").read_text())
         res["bed_swap"] = bed_swap()
@@ -1181,6 +1200,7 @@ def _tail_part(part):
         top["travel"] = {"FT-1": travel_needed("FT-1"), "FT-1 (bed d40)": travel_needed("FT-1", "d40"),
                          "FT-1V": travel_needed("FT-1V")}
         top["fit"] = fit_checks()
+        top["hopper"] = hopper_dose()           # #413
         gas = {st: inside_volume(st, M.build(st)) for st in ("FT-0", "FT-1", "FT-1V")}
         top.update(gantry=P["gantry"], gas=gas, purge=purge_table(gas), heat=heat_table())
     return st_, top
@@ -1224,6 +1244,7 @@ def _tail(res, gas, t0):
     res["travel"] = {"FT-1": travel_needed("FT-1"), "FT-1 (bed d40)": travel_needed("FT-1", "d40"),
                      "FT-1V": travel_needed("FT-1V")}
     res["fit"] = fit_checks()
+    res["hopper"] = hopper_dose()               # #413: the hopper's slit, the dosing sequence and the DEM's doses
     res["gas"] = gas
     res["purge"] = purge_table(gas)
     res["heat"] = heat_table()
@@ -1396,8 +1417,226 @@ def write_md(res):
                          for k, v in lf.items() if isinstance(v, dict)]),
                f"Hose into the pump inlet: {lf.get('hose_into_pump_inlet_mm')} mm.", ""]
     md += GVC.md_section(res.get("gas_vacuum", {}))       # #351
+    if res.get("hopper"):                                 # #413
+        md += hopper_md(res["hopper"])
     md += [f"Run time {res['runtime_s']} s."]
     (OUT / "checks.md").write_text("\n".join(md) + "\n")
+
+
+# --------------------------------------------------------------------------------------------------
+# #413: the hopper's dose. Until #413 the Ø40's hopper (MK-08) had a 3.0 mm slot that kept running after the vibrator
+# stopped (PR 355's DEM: ~6 g a stroke, 90-120 layers' worth; a full hopper lasted 7 strokes). The fix (issue 388's
+# DEM): a 1.5 mm slit with its lips 1.0 mm up, dosed with the hopper parked. This check fails if the slit or the lips
+# come back up, in the design or in the flat pattern as folded; if the Ø40 or the Ø25 bed stops dosing parked, or its
+# pulse goes past what the DEM ran; or if a DEM run of an AlSi10Mg lot doses more than 3 layers' worth a stroke or
+# keeps running through the stroke.
+# --------------------------------------------------------------------------------------------------
+HOPPER = dict(slit_mm=1.5, slit_tol_mm=0.2, lip_z_mm=1.0, lip_tol_mm=0.15, max_layers=3.0, free_layers=0.5,
+              layer_um=30.0, packing=0.5, plate_d_mm={"d40": 39.8, "d25": 24.8},
+              outlet_mm={"d40": 44.42, "d25": 30.0},       # the slit's length inside MK-08's end walls (46 - 2t, as
+                                                           # PR 355's budget.py); the MK-29 inserts' 30
+              layers_per_build=(250, 333),                 # a Ø40 build (configurations table, powder section)
+              d25_load_g=15.0)                             # the Ø25 set's AlSi10Mg load (ft_model MADE MK-29), by volume
+DEM_DIR = HERE.parent / "analysis" / "out" / "configurations" / "powder" / "dem"
+CONTROL_CFG = HERE.parent / "control" / "ftctl" / "config.py"
+
+
+def _lips(A, B, y0=0.0, z_top=4.0):
+    """(slit, lips' lowest z) of a hopper from its walls A (at -x) and B (at +x), hopper frame (z up from the powder
+    plane): the gap between the lips' tips and their lowest point, in a 2 mm slab across the slit at y0, below z_top"""
+    slab = cq.Solid.makeBox(80.0, 2.0, z_top + 5.0, cq.Vector(-40.0, y0 - 1.0, -5.0))
+    a, b = A.intersect(slab).BoundingBox(), B.intersect(slab).BoundingBox()
+    return round(b.xmin - a.xmax, 3), round(min(a.zmin, b.zmin), 3)
+
+
+def _control_cfg():
+    """control/ftctl/config.py, loaded on its own (the package's hardware backends aren't needed)"""
+    import importlib.util  # noqa: PLC0415
+    spec = importlib.util.spec_from_file_location("ftctl_config_for_checks", CONTROL_CFG)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod                # dataclasses look the module up while building the classes
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _dem_dose(r, pulse_s, bed, stroke_s):
+    """one DEM run of the parked sequence read at a bed's pulse, outlet and plate (powder_slit_dem.dose_budget)"""
+    sys.path.insert(0, str(HERE.parent / "analysis" / "configurations"))
+    import powder_slit_dem as PSD  # noqa: PLC0415
+    rho = r["rho_kg_m3"]
+    full_g = r["powder_full_kg"] * 1e3 if bed == "d40" else HOPPER["d25_load_g"] * rho / 2680.0
+    d = PSD.dose_budget(r, pulse_s, HOPPER["outlet_mm"][bed], HOPPER["plate_d_mm"][bed], full_g, stroke_s,
+                        HOPPER["layer_um"], HOPPER["packing"], HOPPER["layers_per_build"])
+    rd = lambda v, n=4: round(v, n)   # noqa: E731
+    return dict(pulse_s=pulse_s, in_dem=d["in_dem"], dose_g=rd(d["dose_g"]), leak_g=rd(d["leak_g"]),
+                layer_g=rd(d["layer_g"]), layers=rd(d["layers"], 2), leak_layers=rd(d["leak_layers"], 2),
+                fill_dribble_g=rd(d["fill_dribble_g"]), full_g=rd(full_g, 1), strokes_per_fill=d["strokes_per_fill"],
+                refills=d["refills"], stroke_rate_mg_mm_s=rd(d["stroke_rate_mg_mm_s"], 2))
+
+
+def hopper_dose():
+    """#413 (see the block comment above). Returns dict(ok, geometry, control, dem, notes)."""
+    sys.path.insert(0, str(HERE / "vendor" / "motion-powder"))
+    import mp_sheet  # noqa: PLC0415
+    H = HOPPER
+    res = dict(limits=H, geometry=[], control=[], dem=[], notes=[])
+
+    def geo(name, slit, lip, ref):
+        ok = abs(slit - H["slit_mm"]) <= H["slit_tol_mm"] and abs(lip - H["lip_z_mm"]) <= H["lip_tol_mm"]
+        res["geometry"].append(dict(hopper=name, slit_mm=slit, lips_z_mm=lip, source=ref, ok=ok))
+
+    geo("Ø40 (MK-08), the model's parameters", P["hopper_slit"], P["hopper_lip_z"], "ft_model.P hopper_slit, hopper_lip_z")
+    for kind, mk in (("d40", "MK-08"), ("t3", "MK-28")):
+        f = mp_sheet.fold(kind)
+        geo(f"{'Ø40' if kind == 'd40' else 'T3'} ({mk}a/b), as designed", *_lips(f["A"], f["B"]),
+            "vendor/motion-powder/mp_sheet.fold() (fab lip_fold)")
+        step = HERE.parent / "flat" / "out" / "step"
+        A = cq.importers.importStep(str(step / f"{mk}a.step")).val()
+        B = cq.importers.importStep(str(step / f"{mk}b.step")).val()
+        geo(f"{'Ø40' if kind == 'd40' else 'T3'} ({mk}a/b), the flat pattern folded", *_lips(A, B),
+            f"flat/out/step/{mk}a.step, {mk}b.step (flat_b.py fold_wall)")
+
+    cfg = _control_cfg()
+    mo = cfg.Motion()
+    runs = []
+    for f in sorted(DEM_DIR.glob("hopper_*__d40_12V_slit0.0015_z_lip0.001_*t_off*.json")):
+        r = json.loads(f.read_text())
+        if "phases" in r and r["phases"].get("t_pulse_s"):
+            runs.append((f.name, r))
+    t_off_dem = min((r["phases"]["t_pulse_s"] for _, r in runs), default=None)
+    for bed in ("t3", "d40", "d25"):
+        m = mo.for_bed(bed)
+        parked = m.choke_s is not None
+        if bed == "t3":                         # #355/#363's moving pulse at the 1.5 mm slit; not part of #413's DEM
+            ok = m.dose_s is not None
+        else:
+            ok = parked and m.dose_s is not None and t_off_dem is not None and m.dose_s <= t_off_dem + 1e-9
+        res["control"].append(dict(bed=bed, dose_s=m.dose_s, choke_s=m.choke_s, parked=parked,
+                                   dem_pulse_s=None if bed == "t3" else t_off_dem, ok=ok))
+    if not runs:
+        res["notes"].append(f"no DEM runs of the parked sequence in {DEM_DIR.relative_to(HERE.parent)}")
+    for name, r in runs:
+        lot = r.get("material_label", name)
+        al = lot.startswith("AlSi10Mg")
+        for bed in ("d40", "d25"):
+            m = mo.for_bed(bed)
+            span = abs(m.park_right_x - m.park_left_x)   # the spread and the return, vibrator off (trapezoid moves)
+            stroke_s = sum(span / v + v / m.recoater_accel for v in (m.spread_speed, m.return_speed))
+            d = _dem_dose(r, m.dose_s, bed, stroke_s)
+            over = d["layers"] > H["max_layers"]
+            free = d["leak_layers"] > H["free_layers"]
+            ok = not (over or free) if al else True
+            row = dict(lot=lot, bed=bed, rho_kg_m3=r["rho_kg_m3"], psd_scale=r.get("psd_scale"),
+                       bond_number=round(r.get("bond_number_d50", 0.0), 1), file=name, **d, over=over, runs_free=free,
+                       ok=ok)
+            res["dem"].append(row)
+            if not al and over:
+                res["notes"].append(f"{lot} on the {bed}: {d['layers']} layers' worth a stroke at the AlSi10Mg pulse "
+                                    f"{m.dose_s} s; the bench calibration (control commission.dose_calibration) sets "
+                                    "a shorter pulse for it")
+            if not al and free:
+                res["notes"].append(f"{lot} on the {bed}: lets out {d['leak_layers']} layers' worth through the "
+                                    "stroke with the vibrator off: fit the shutter (parts.csv M3s) for it")
+    res["nopulse"] = []                         # the vibrator off throughout: the bench calibration's free-flow test
+    sys.path.insert(0, str(HERE.parent / "analysis" / "configurations"))
+    import powder_slit_dem as PSD  # noqa: PLC0415
+    for f in sorted(DEM_DIR.glob("hopper_*__d40_off_slit0.0015_z_lip0.001_*.json")):
+        r = json.loads(f.read_text())
+        if "phases" not in r:
+            continue
+        lot = r.get("material_label", f.name)
+        al = lot.startswith("AlSi10Mg")
+        for bed in ("d40", "d25"):
+            m = mo.for_bed(bed)
+            span = abs(m.park_right_x - m.park_left_x)
+            stroke_s = sum(span / v + v / m.recoater_accel for v in (m.spread_speed, m.return_speed))
+            a = PSD.stroke_alone(r, H["outlet_mm"][bed], H["plate_d_mm"][bed], stroke_s, H["layer_um"], H["packing"])
+            free = a["layers"] > H["free_layers"]
+            res["nopulse"].append(dict(lot=lot, bed=bed, stroke_g=round(a["stroke_g"], 4), layers=round(a["layers"], 2),
+                                       settle_g=round(a["settle_g"], 4), runs_free=free, ok=not free if al else True,
+                                       file=f.name))
+            if free and not al:
+                res["notes"].append(f"{lot} on the {bed}: the stroke with no pulse lets out {a['layers']:.1f} layers' "
+                                    "worth, more than the calibration's half a layer: its dose can't be set by the "
+                                    "pulse; fit the shutter (parts.csv M3s) for it")
+    res["ok"] = (all(g["ok"] for g in res["geometry"]) and all(c["ok"] for c in res["control"]) and bool(runs)
+                 and all(d["ok"] for d in res["dem"]) and all(d["ok"] for d in res["nopulse"]))
+    return res
+
+
+def hopper_gaps(states=(("FT-1", "d40"), ("FT-1V", None), ("FT-1", "d25")), out=None):
+    """#413: the re-cut hopper's gaps to every static part near it (the lips came down from z 2.04 to 1.0): the
+    hopper, its cord and clamp (and the Ø25's outlet inserts) at both parks, x -20, 0 and 20, against the parts within
+    15 mm of them, with exact booleans. One state at a time, written to out (JSON) as each finishes."""
+    res = json.loads(out.read_text()) if out and out.exists() else {}
+    t0 = time.time()
+    for state, bed in states:
+        key = f"{state} {bed}"
+        if key in res:
+            continue
+        rc = M.rc_of(state)
+        half = rc["travel"] / 2
+        statics = [p for p in M.build(state, hx=rc["x0"], bed=bed) if p.group != "recoater"]
+        sbbs = [s_.shape.BoundingBox() for s_ in statics]
+        rows, clashes = {}, []
+        for hx in (rc["x0"] - half, -20.0, 0.0, 20.0, rc["x0"] + half):
+            movers = [p for p in M.build(state, hx=hx, bed=bed) if p.group == "recoater"
+                      and p.name.startswith(("Hopper", "Silicone", "Cord clamp"))]
+            for m_ in movers:
+                mbb = m_.shape.BoundingBox()
+                for s_, sbb in zip(statics, sbbs):
+                    if not bb_overlap(mbb, sbb, pad=15.0) or joint(m_.name, s_.name):
+                        continue
+                    v = common_volume(m_.shape, s_.shape)
+                    if v > VOL_TOL:
+                        clashes.append(dict(hx=hx, mover=m_.name, part=s_.name, volume_mm3=round(v, 2)))
+                        continue
+                    d = m_.shape.distance(s_.shape)
+                    k = (m_.name, s_.name)
+                    if k not in rows or d < rows[k][0]:
+                        rows[k] = (d, hx)
+        gl = sorted(([a, b, round(d, 2), x] for (a, b), (d, x) in rows.items()), key=lambda r: r[2])
+        res[key] = dict(clashes=clashes, gaps=gl[:12], runtime_s=round(time.time() - t0))
+        print(key, "clashes", clashes, flush=True)
+        for g in gl[:8]:
+            print("   ", g, flush=True)
+        if out:
+            out.write_text(json.dumps(res, indent=1))
+    return res
+
+
+def hopper_md(h):
+    L = h["limits"]
+    md = ["## 10. The hopper's dose (#413)", "",
+          f"**{'OK' if h['ok'] else 'FAILED'}.** Until #413 the Ø40 hopper's 3.0 mm slot kept running after the "
+          "vibrator stopped (PR 355's DEM: ~6 g a stroke, 90-120 layers' worth). This fails if a hopper's slit leaves "
+          f"{L['slit_mm']} ± {L['slit_tol_mm']} mm or its lips leave {L['lip_z_mm']} ± {L['lip_tol_mm']} mm above the "
+          "powder plane, if the Ø40 or Ø25 bed stops dosing parked or pulses longer than the DEM ran, or if an "
+          f"AlSi10Mg lot's DEM dose is over {L['max_layers']:g} layers' worth a stroke ({L['layer_um']:g} µm, "
+          f"packing {L['packing']}) or lets out more than {L['free_layers']} of a layer through the stroke and the "
+          "return with the vibrator off.", "",
+          md_table([dict(hopper=g["hopper"], slit_mm=g["slit_mm"], lips_z_mm=g["lips_z_mm"],
+                         ok="yes" if g["ok"] else "**no**", source=g["source"]) for g in h["geometry"]]),
+          md_table([dict(bed=c["bed"], pulse_s=c["dose_s"], choke_s=c["choke_s"],
+                         parked="yes" if c["parked"] else "no (moving pulse, #355)", DEM_pulse_s=c["dem_pulse_s"],
+                         ok="yes" if c["ok"] else "**no**") for c in h["control"]])]
+    if h["dem"]:
+        md += ["DEM (`analysis/configurations/powder_slit_dem.py`): the dose is what leaves the V from the pulse to the "
+               "stage's start; the leak is the stroke's (the DEM's 0.3 s of it, then its last rate over the rest of "
+               "the stroke and the return); the Ø25 reads the same runs over its 30 mm outlet at its own pulse "
+               "(estimate). Strokes per fill: the full hopper over dose + leak.", "",
+               md_table([dict(lot=d["lot"], bed=d["bed"], pulse_s=d["pulse_s"], dose_g=d["dose_g"],
+                              leak_g=d["leak_g"], layers=d["layers"], strokes_per_fill=d["strokes_per_fill"],
+                              refills=f"{d['refills'][0]}-{d['refills'][1]}", ok="yes" if d["ok"] else "**no**")
+                         for d in h["dem"]])]
+    if h.get("nopulse"):
+        md += ["The stroke with no pulse (the DEM's case `d40_off`: the vibrator off throughout, as the bench "
+               "calibration's free-flow strokes):", "",
+               md_table([dict(lot=d["lot"], bed=d["bed"], stroke_g=d["stroke_g"], layers=d["layers"],
+                              settled_out_g=d["settle_g"], runs_free="**yes**" if d["runs_free"] else "no",
+                              ok="yes" if d["ok"] else "**no**") for d in h["nopulse"]])]
+    md += [f"- {n}" for n in h["notes"]] + ([""] if h["notes"] else [])
+    return md
 
 
 # --------------------------------------------------------------------------------------------------

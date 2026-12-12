@@ -1,5 +1,5 @@
-"""#413: the Ø40 hopper's outlet shutter (parts.csv M3s), drawn as the backup for a powder lot that runs free through the
-re-cut 1.5 mm slit. Not in the first order: the bench calibration (control/ftctl/commission.py dose_calibration)
+"""#413: the Ø40 hopper's outlet shutter (parts.csv M3s), drawn as the backup for a powder lot that runs free through
+the re-cut 1.5 mm slit. Not in the first order: the bench calibration (control/ftctl/commission.py dose_calibration)
 decides. Fit it if the strokes with no pulse let out more than half a layer's worth.
 
 What it is. A spring-closed gate that rests on the slit, inside the V, lifted GATE_LIFT by a 12 V pull solenoid while
@@ -22,8 +22,10 @@ the vibrator runs:
 Why a gate in the V and not a slide under the slit (powder-deposit.md remedy 6's first idea): under the slit there is
 1.0 mm between the lips and the powder plane. A slide there would run 0.1-0.5 mm over the powder and, during the
 stroke, push the parked dose's heap ahead of the cord, which is not the deposit issue 388's DEM modeled. Inside the V
-nothing changes below the lips. The cost: closing, the gate pushes the powder under it through the slit, a fixed amount
-a stroke (estimate: ~1.5 mm^2 x 44 mm, ~0.09 g of AlSi10Mg) that the calibration's line takes up in its intercept.
+nothing changes below the lips. The cost: closing (at the brake, still parked), the gate pushes powder through the
+slit: at least the slit's own throat (~1.5 mm^2 x 44 mm, ~0.09 g of AlSi10Mg), and up to the ~1 g under the lifted gate
+(3 mm x 7.2 mm x 44 mm) if little of it escapes past the wings. It adds to the parked dose, about the same each stroke,
+so the bench calibration weighs it with the dose.
 
 The Ø25 bed's outlet inserts (MK-29d) block the ends of the V where the legs run; with them the gate would be 30 mm long
 with its legs at +-14. Not drawn: apply() draws the shutter for the Ø40 only (FT-1 with bed 'd40', and FT-1V).
@@ -52,8 +54,8 @@ HL, HH = 20.0, 35.0             # the Ø40 hopper (ft_model P['hopper'])
 PARTS = [
     dict(id="M3s-a", what="gate: 0.030 in. 304, 44 x 7.2 flat, bent to the V; 1/32 in. silicone pad bonded under it "
                           "(RTV)", vendor="SendCutSend (with MK-08a/b) + silicone sheet", usd=(4.0, 12.0)),
-    dict(id="M3s-b", what="lift frame: 1/16 in. 304 spring wire, bent by hand to a rectangle 41 x 28 with an eye at the "
-                          "middle of its top bar; hooked through the gate's two 2 mm holes", vendor="McMaster (wire)",
+    dict(id="M3s-b", what="lift frame: 1/16 in. 304 spring wire, bent by hand to a rectangle 41 x 28 with an eye at "
+                          "the middle of its top bar; hooked through the gate's two 2 mm holes", vendor="McMaster (wire)",
          usd=(5.0, 12.0)),
     dict(id="M3s-c", what="bridge: 0.030 in. 304 strip 12 wide across the hopper's top, ends bent down as clips over "
                           "walls A and B, an 8 mm hole for the plunger and a tab bent up with 2 x M2 for the solenoid",

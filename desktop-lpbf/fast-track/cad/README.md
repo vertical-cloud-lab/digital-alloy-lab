@@ -122,8 +122,9 @@ parked dose's heap ahead of the cord.
   over the hopper's top, so MK-08a/b need no new holes, and lifts the gate 3 mm.
 - The solenoid's leads run to the vibration motor's terminals, in parallel with the motor. The VIBRATOR relay then
   opens the gate with the pulse, and its brake contact drops it. That needs no ninth Pi output and no new cable.
-- Closing, the gate pushes about 0.09 g of the powder under it through the slit (an estimate). It's the same amount
-  every stroke, so the calibration's line takes it up.
+- Closing at the brake, while the hopper is still parked, the gate pushes powder out through the slit: at least the
+  slit's own 0.09 g, and up to the ~1 g under the lifted gate if little of it escapes past the wings (estimates). It
+  adds to the parked dose, about the same each stroke, so the bench calibration weighs it with the dose.
 - Checked closed and lifted in FT-1 and FT-1V on the Ø40, at both parks and over the plate: no clashes. The
   tightest gap is 0.64 mm, from the lifted frame to the arm's screws.
 - The parts come to $23–51, well under $500.

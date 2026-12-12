@@ -125,8 +125,9 @@ def from_repo():
     # ---------------------------------------------------------------- recoater type
     rec("FT-0", "recoater_type", "hand-pushed 48 x 12 x 30 mm ground spreader bar on shims; no hopper, no stage", "text",
         "from repo", S_FT + " short answer; fast-track/parts.csv M4", "single tracks and single-layer pads only")
-    rec("FT-1-d40", "recoater_type", "vibrated V hopper MK-08 (3.0 mm slot, lips 2.0 mm above the powder plane, 46 mm "
-        "blade) with a 3 mm silicone cord 12 mm behind the slot", "text", "from repo",
+    rec("FT-1-d40", "recoater_type", "vibrated V hopper MK-08 (a 1.5 mm slit with its lips 1.0 mm above the powder plane "
+        "since issue 413, dosed parked; until then a 3.0 mm slot with its lips 2.0 mm up; 46 mm blade) with a 3 mm "
+        "silicone cord 12 mm behind the slit", "text", "from repo",
         S_FT + " §3.3; " + S_DEPOSIT + " §4", STAGE["FT-1-d40"])
     rec("FT-1T3", "recoater_type", "vibrated V hopper MK-28 (30 x 57 x 95 mm, 1.5 mm slit 55.4 mm long, lips 1.0 mm above "
         "the powder plane) with a 3 mm silicone cord 17 mm behind the slit, 57 mm", "text", "from repo",
@@ -333,6 +334,73 @@ def scaling_316l():
         "the volume rate does not change (146 mg/mm/s for AlSi10Mg with the slit raised 8 mm)")
 
 
+# ----------------------------------------------------------------------------------------------- issue 413
+S_413 = "fast-track/analysis/configurations/powder_slit_dem.py (issue 413) -> analysis/out/configurations/powder/dem/%s"
+PARKED = {   # cfg: (bed, pulse s (control config.py DOSE_S), outlet mm (budget.py's slit), plate mm, full load g)
+    "FT-1-d40": ("d40", 0.11, 44.42, 39.8, 42.0), "FT-1V": ("d40", 0.11, 44.42, 39.8, 42.0),
+    "FT-1-d25": ("d25", 0.06, 30.0, 24.8, 15.0)}
+STROKE_S = 1.70 + 0.74       # the Ø40's 66.6 mm spread at 40 mm/s and return at 104 mm/s, at 1,000 mm/s2 (process/)
+
+
+def parked(h, name):
+    """issue 413: the Ø40 hopper re-cut to a 1.5 mm slit with its lips 1.0 mm up (MK-08), dosed parked: a pulse at the
+    left park, the brake, 0.24 s for the slit to choke, then the stroke with the vibrator off. One DEM run per lot,
+    read through powder_slit_dem.dose_budget at each bed's pulse, outlet and plate."""
+    import powder_slit_dem as PSD  # noqa: PLC0415
+    lab = h["material_label"]
+    k = h["rho_kg_m3"] / RHO_AL
+    ph = h["phases"]
+    src = S_413 % name
+    if ph.get("t_pulse_s") is None:             # case d40_off: the vibrator off throughout, the stroke alone
+        for cfg, (bed, pulse, outlet, plate, load_al) in PARKED.items():
+            a = PSD.stroke_alone(h, outlet, plate, STROKE_S, layer_um=30.0)
+            rec(cfg, f"nopulse_{lab}_stroke_out", a["stroke_g"], "g", "simulated", src,
+                f"the stroke with no pulse, vibrator off throughout (the bench calibration's free-flow strokes): the "
+                f"DEM's {ph['t_end_s'] - ph['t_stage_s']:.2f} s of the stroke, then its last rate "
+                f"({a['stroke_rate_mg_mm_s']:.2f} mg/mm/s) over the rest of the stroke and the return; over the "
+                f"{outlet:g} mm outlet")
+            rec(cfg, f"nopulse_{lab}_stroke_layers_30um", a["layers"], "x layer", "simulated", src,
+                f"over one 30 um layer ({a['layer_g']:.3f} g); over 0.5 means the lot runs free and needs the shutter")
+        return
+    lot = (f"rho {h['rho_kg_m3']:.0f} kg/m3, D50 {h['d50_um']:.0f} um (PSD x {h['psd_scale']:g}), Bond number "
+           f"{bond(h['gamma_w'], h['rho_kg_m3'], h['d50_um'] * 1e-6):.0f}, l = {h['l']:g}, dt {h['dt_s']:.3g} s, "
+           f"{h['wall_min']:.0f} min on one core")
+    for cfg, (bed, pulse, outlet, plate, load_al) in PARKED.items():
+        full = load_al * k
+        d = PSD.dose_budget(h, pulse, outlet, plate, full, STROKE_S, layer_um=30.0)
+        d40 = PSD.layer_g(h["rho_kg_m3"], plate, 40.0)
+        how = (f"{pulse:g} s pulse parked, braked, the stroke {ph['t_stage_s'] - ph['t_pulse_s']:.2f} s after the brake "
+               f"with the vibrator off; over the {outlet:g} mm outlet" + ("" if pulse == ph["t_pulse_s"] else
+               f"; read off the {ph['t_pulse_s']:g} s run's curve at {pulse:g} s (estimate)") + f". {lot}")
+        rec(cfg, f"parked_{lab}_dose_per_stroke", d["dose_g"], "g", "simulated", src,
+            "out of the V from the pulse to the stage's start: " + how)
+        rec(cfg, f"parked_{lab}_leak_per_stroke", d["leak_g"], "g", "simulated", src,
+            f"through the stroke and the return with the vibrator off ({STROKE_S:.2f} s): the DEM's "
+            f"{ph['t_end_s'] - ph['t_stage_s']:.2f} s of the stroke, then its last 0.1 s's rate "
+            f"({d['stroke_rate_mg_mm_s']:.2f} mg/mm/s, clipped at 0) for the rest")
+        rec(cfg, f"parked_{lab}_dose_factor_30um", d["layers"], "x layer", "simulated", src,
+            f"dose and leak over one 30 um layer ({d['layer_g']:.3f} g at 0.5 packing)")
+        rec(cfg, f"parked_{lab}_dose_factor_40um", d["per_stroke_g"] / d40, "x layer", "simulated", src,
+            f"over one 40 um layer ({d40:.3f} g)")
+        rec(cfg, f"parked_{lab}_strokes_per_full_hopper", d["strokes_per_fill"], "strokes", "simulated", src,
+            f"{full:.0f} g ({load_al:g} g of AlSi10Mg by volume) over dose + leak")
+        rec(cfg, f"parked_{lab}_refills_per_build", "%d-%d" % tuple(d["refills"]), "refills", "simulated", src,
+            "250-333 layers at 30 um, after the first fill")
+        rec(cfg, f"parked_{lab}_fill_dribble", d["fill_dribble_g"], "g", "simulated", src,
+            "what ran out while the fill settled, before the first pulse (once a fill, not a stroke)")
+        if lab == "AlSi10Mg":
+            rec(cfg, "dose_per_stroke_parked", d["per_stroke_g"], "g", "simulated", src,
+                "base lot, dose + leak: " + how)
+            rec(cfg, "dose_factor_parked", d["per_stroke_g"] / d40, "x layer", "simulated", src,
+                f"over one 40 um layer, as the other dose factors ({d['layers']:.1f} x a 30 um layer)")
+            rec(cfg, "strokes_per_full_hopper_parked", d["strokes_per_fill"], "strokes", "simulated", src,
+                f"{full:.0f} g over dose + leak")
+        if lab == "316L":
+            rec(cfg, "dose_per_stroke_316l_parked", d["per_stroke_g"], "g", "simulated", src,
+                f"at the AlSi10Mg lot's pulse ({pulse:g} s): {d['layers']:.1f} x a 30 um 316L layer; "
+                "the bench calibration sets a shorter pulse for it")
+
+
 # ----------------------------------------------------------------------------------------------- the re-runs
 def rerun_budget(h):
     """PR 355's budget for a 316L run: budget.py with the density and the bulk density changed in memory."""
@@ -351,6 +419,11 @@ def reruns():
         h = jload(f)
         name = os.path.basename(f)
         src = S_RERUN % name
+        if name.startswith("hopper_") and h.get("hopper") == "d40" and h.get("phases"):    # issue 413: parked dosing
+            parked(h, name)
+            meta[name] = dict(n0=h.get("n0"), n_final=h.get("n_final"), dt_s=h.get("dt_s"), wall_min=h.get("wall_min"),
+                              seeds=h.get("seeds"), rc=h.get("lammps_returncode"), lot=h.get("material_label"))
+            continue
         if name.startswith("hopper_"):
             k = h["rho_kg_m3"] / RHO_AL
             lab = h["material_label"]
@@ -405,9 +478,12 @@ def coverage():
         ("FT-0", "no hopper and no stage: a bar pushed by hand", "not modeled",
          "No dose or deposit to simulate. The spread DEM's steady 40 mm/s blade and cord are the nearest runs; a hand "
          "is not steady. FT-0 lays single layers and pads, so the layer camera on the first pads is the check."),
-        ("FT-1-d40", "the Ø40's hopper: a 3.0 mm slot with its lips 2.0 mm up, 44.4 mm long, 66.6 mm stroke", "from repo",
-         "Covered by PR 355's d40 runs (as drawn and braked at 0.15 s). Not run: the slot narrowed to 1.5 mm, lips "
-         "lowered to 1 mm, or a shutter (powder-deposit.md §11)."),
+        ("FT-1-d40", "the Ø40's hopper: a 1.5 mm slit with its lips 1.0 mm up since issue 413 (it was a 3.0 mm slot "
+         "with its lips 2.0 mm up), 44.4 mm long, 66.6 mm stroke, dosed parked", "simulated",
+         "Issue 413's DEM runs the re-cut slit through the parked sequence (a 0.11 s pulse, the brake, the stroke with "
+         "the vibrator off) for the base AlSi10Mg lot, a finer and a coarser lot and 316L. PR 355's d40 runs (as "
+         "drawn and braked at 0.15 s) are of the old 3.0 mm slot. Not run: the backup shutter (parts.csv M3s), "
+         "drier powder, the return stroke at 104 mm/s (its leak is the stroke's last rate held)."),
         ("FT-1T3", "the longer hopper (55.4 mm slit against 44.4), the rectangular 112 x 51 mm plate, the 140.5 mm stroke "
          "on the X-LSM150B", "from repo",
          "The hopper DEM is of this hopper (MK-28) at this stage's 40 mm/s, as a 1 mm slice mid slit, so slit length "
@@ -417,13 +493,15 @@ def coverage():
         ("FT-1V", "the Ø40 bed and hopper on the X-LSM100B in a vacuum cube; powder dried by pump-purge cycles", "hand calculation",
          "Hopper and stroke: FT-1-d40's runs apply unchanged (same hopper, same 66.6 mm at 40 mm/s). Dry powder: not "
          "run as such. It moves the lot toward the DEM's free-flowing end (0.5 mJ/m2), where even the T3's 1.5 mm slit "
-         "leaks after ~0.2 s with the motor off; the Ø40's 3.0 mm slot leaks with the base lot already, so FT-1V needs "
-         "the shutter either way. A drier lot spreads better: PR 266's blade DEM gives packing 0.24 at 0.2 mJ/m2 "
+         "leaks after ~0.2 s with the motor off. Issue 413's 316L run (Bond number 21, the least cohesive lot run) is "
+         "the nearest case for the re-cut Ø40; the bench calibration on the dried lot decides the shutter (M3s). A "
+         "drier lot spreads better: PR 266's blade DEM gives packing 0.24 at 0.2 mJ/m2 "
          "against 0.11 at 1.0 (100 um gap, 50 mm/s). The spread's 'dry' case (cord_g40_dry, 0.4 mJ/m2) is defined in "
          "spread_dem.py and was not run; the 316L spread re-run has nearly its Bond number (see the README)."),
         ("FT-1-d25", "the Ø40's hopper with its outlet cut to 30 mm, a Ø24.8 plate, 15 g loads", "hand calculation",
-         "Per mm of slot the Ø40's runs apply (same slot section and lips); per stroke they scale with the 30 mm "
-         "outlet. The insert's ends and any bridging they add are not modeled."),
+         "Per mm of slit the Ø40's runs apply (same slit section and lips); per stroke they scale with the 30 mm "
+         "outlet, and issue 413's parked runs are read at the Ø25's shorter 0.06 s pulse off the 0.11 s run's curve. "
+         "The insert's ends and any bridging they add are not modeled."),
         ("PR266", "reservoirs over a fluted roller and a 37 mm drop; HSS blade on a ball screw, no vibrator", "not modeled",
          "Dose: not modeled, the roller's flutes are not drawn. Layer: covered twice, by PR 266's own blade DEM "
          "(60-150 um gaps, 50 and 150 mm/s, 0.2 and 1.0 mJ/m2) and by the HSS blade in PR 355's strip (40 um, 40 mm/s)."),
@@ -462,6 +540,9 @@ def by_config():
             ("strokes_per_full_hopper_as_drawn", "strokes_per_full_hopper_as_drawn"),
             ("strokes_per_full_hopper_pulsed", "strokes_per_full_hopper_pulsed"),
             ("strokes_per_smallest_load_pulsed", "strokes_per_smallest_load_pulsed"),
+            ("dose_parked_g_per_stroke", "dose_per_stroke_parked"), ("dose_factor_parked", "dose_factor_parked"),
+            ("strokes_per_full_hopper_parked", "strokes_per_full_hopper_parked"),
+            ("dose_parked_316l_g_per_stroke", "dose_per_stroke_316l_parked"),
             ("layers_needed_30um", "layers_needed_30um"), ("layers_needed_40um", "layers_needed_40um"),
             ("overflow_as_drawn_cm3_per_layer", "overflow_per_layer_as_drawn"),
             ("overflow_pulsed_cm3_per_layer", "overflow_per_layer_pulsed"),

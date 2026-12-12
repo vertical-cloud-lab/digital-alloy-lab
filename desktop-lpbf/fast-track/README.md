@@ -929,8 +929,8 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
     inside with the bed out; make up the exhaust tee before the electrical cables are routed past it; FT-1's union 2
     nut takes a 7/8 in. crowfoot on a 3/8 in. drive; make up the RMC-104's inlet bushing and adapter on the bench
     before the meter goes on the panel.
-- **Weeks 3–6:** dose and spread; single-layer pads; then cubes 5–10 mm tall in AlSi10Mg first, then the alloys to
-  screen.
+- **Weeks 3–6:** the dose calibration with each lot (#413), dose and spread; single-layer pads; then cubes 5–10 mm
+  tall in AlSi10Mg first, then the alloys to screen.
 - **After the first coupons (FT-1T3):** the T3 bed in by hand, the 86 L/min line commissioned (the HEPA element's
   drop measured, the passive relief set), then three E8 bars a build: 4.1–6.2 h for their 11 mm with the block
   20 K under the plate, 5.5–11.0 h with both at 200 °C (the thermal FE's dwell).
@@ -977,6 +977,10 @@ specimens or robot-ready operation. Each rung below can start as soon as the one
    save days, so the heater does not gate rungs 1–2. It stays in FT-1 because the screening needs it.
 4. **Multi-layer coupons:** 10 × 10 × 5 mm cubes in AlSi10Mg first (Bosio's validation size gave < 1.5 % porosity in an
    AlSi10Mg-4Cu alloy), then the crack-prone alloys.
+   - **Set the dose on the bench first** (#413, [`control/`](control/README.md) §8): with the lot to be used,
+     `commission.dose_calibration` weighs parked doses at pulses of 0 to 0.25 s in the overflow cup, sets the pulse
+     for 2 layers' worth, and checks that the strokes with no pulse let out under half a layer's worth. A lot that
+     runs free needs the backup shutter (parts.csv M3s). Then the 20-stroke dose-and-spread test.
    - **Make them at least 2–5 mm tall (50–125 layers).** Single tracks miss interlayer remelting, heat build-up,
      residual stress and hot cracking. Reviews warn this matters most for crack-prone aluminium (Martucci et al. 2023,
      via Edison). Edison found no agreed minimum height for hot cracking. Heriot-Watt's bed reached a steady melted
