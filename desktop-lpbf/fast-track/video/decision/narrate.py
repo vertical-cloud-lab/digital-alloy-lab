@@ -45,6 +45,9 @@ SAY = {
     "wk": "weeks", "vs": "versus", "Ø40": "forty millimeter", "Ø25": "twenty-five millimeter",
     "DAL": "D A L", "QA": "Q A", "UL": "U L", "IFC": "I F C", "DHA": "D H A", "NFPA": "N F P A",
     "SM": "single mode", "OEM": "O E M", "2-pole": "two-pole", "1PA-3,5": "one P A three and five",
+    # v3 (PR 414): the tools the simulation chapter names
+    "CalculiX": "Calculix", "OpenFOAM": "Open Foam", "OpenFOAM's": "Open Foam's", "LAMMPS": "lamps",
+    "SST": "S S T", "k-omega": "K omega", "Eagar–Tsai": "Eager Tsai", "3D": "three-D", "CAD": "cad",
 }
 UNIT_AFTER_NUMBER = {"W", "V", "A", "h", "mm", "µm", "Hz", "kW", "wk"}
 
@@ -66,6 +69,8 @@ def spoken(t: str) -> str:
     t = re.sub(r"(\d+)-(\d+)", r"\1 to \2", t)           # 100-1000 -> 100 to 1000
     # "configuration A": a lone capital A in a sentence is read as the article; "eh" is phonemized as the letter's name
     t = re.sub(r"(?<=onfiguration )A(?![\w'-])|(?<=onfigurations )A(?![\w'-])", "eh", t)
+    # v3: the letter A as a configuration's name elsewhere ("A is the plan as written", "A's range", "A, FT-1 ...")
+    t = re.sub(r"(?<![\w'-])A(?='s\b|,|\s(?:is|waits|works|has|with|in)\b)", "eh", t)
     return re.sub(r"\s+", " ", t).strip()
 
 
