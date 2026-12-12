@@ -41,6 +41,28 @@ The bracket and arm swept over the X-LSM100B's travel (x -45.8 to 55.8, 13 posit
 | Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss t | 13.74 | 21.9 | 13.74 | 21.9 |
 | Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the fi | 14.68 | -45.8 | 14.36 | -45.8 |
 
+## Sight lines: what share of the plate the layer camera sees and each light reaches (`s-g`, `s-c`)
+
+ft_checks.py's `sight_lines` (from its tail), run in one process as drawn and then swapped. `s-g`: FT-0 and FT-1 with the two MK-09g gussets 11.050 thick (1.525 on both faces: the cut plate drilled toward either face) and MK-15d as quoted. `s-c`: FT-1V with the cube's flat pieces and the bent MK-08e. The substrate is left out of the scene in ft_checks itself, so MK-05-S can't change these.
+
+| state | hopper | seen by | as drawn (%) | swapped (%) |
+|---|---|---|---:|---:|
+| FT-0 | hopper at the right park (hx 37.5) | camera sees | 100.0 | 100.0 |
+| FT-0 | hopper at the right park (hx 37.5) | MON2 lights | 100.0 | 100.0 |
+| FT-0 | hopper at the right park (hx 37.5) | MON3 lights | 90.8 | 90.8 |
+| FT-0 | hopper at the left park (hx -33.6) | camera sees | 100.0 | 100.0 |
+| FT-0 | hopper at the left park (hx -33.6) | MON2 lights | 100.0 | 100.0 |
+| FT-0 | hopper at the left park (hx -33.6) | MON3 lights | 90.8 | 90.8 |
+| FT-1 | hopper at the right park (hx 76.5) | camera sees | 99.5 | 99.5 |
+| FT-1 | hopper at the right park (hx 76.5) | MON2 lights | 100.0 | 100.0 |
+| FT-1 | hopper at the right park (hx 76.5) | MON3 lights | 66.7 | 66.7 |
+| FT-1V | hopper at the right park (hx 37.5) | camera sees | 100.0 | 100.0 |
+| FT-1V | hopper at the right park (hx 37.5) | MON2 lights | 100.0 | 100.0 |
+| FT-1V | hopper at the right park (hx 37.5) | MON3 lights | 90.8 | 90.8 |
+| FT-1V | hopper at the left park (hx -33.6) | camera sees | 82.6 | 82.6 |
+| FT-1V | hopper at the left park (hx -33.6) | MON2 lights | 0.0 | 0.0 |
+| FT-1V | hopper at the left park (hx -33.6) | MON3 lights | 90.8 | 90.8 |
+
 Nearest parts to each trapezoid gusset that it doesn't bolt to (`g-near`, exact distances; the same in S1, S2, FT-0 and FT-1). "Cut, one side" keeps the drawn face next to the nearest part where it is and puts all 1.525 mm on the other face, with the M5 edge holes drilled 4.0 mm from the kept face instead of on the plate's mid-plane:
 
 | gusset at y | nearest part | drawn, 8.0 thick | cut, centered | cut, one side | grown toward |

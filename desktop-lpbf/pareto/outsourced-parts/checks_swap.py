@@ -8,6 +8,7 @@ its own axis (holes kept), for the states that carry the Ø40 bed.
 
     python desktop-lpbf/pareto/outsourced-parts/checks_swap.py <lane>     # lane: ft0 | ft1 | d40 | g-* | h-* | c-ft1v,
                                                                            # one per process
+    python desktop-lpbf/pareto/outsourced-parts/checks_swap.py s-g|s-c    # sight lines, as drawn and swapped
     python desktop-lpbf/pareto/outsourced-parts/checks_swap.py merge      # -> out/checks/checks_swap.json and .md
 
 The gusset lanes (g-s1, g-s2, g-ft0, g-ft1) check MK-09g cut from 3/8 in. plate at OSH Cut (oshcut_more.py): the two
@@ -21,7 +22,9 @@ these pieces and as drawn (ft_checks.py's own recoater sweep is in its tail).
 
 Each lane is ft_checks.py's own state run (interference with OpenCascade's exact booleans, the scanned-beam cone, the
 gas and vacuum lines, the fiber route), the same calls as fast-track/cad/out/checks.json's run r3; the sweeps, door,
-camera and gas tables (ft_checks.py's tail) are not re-run: none of them involves the substrate's rim.
+camera and gas tables (ft_checks.py's tail) are not re-run: none of them involves the substrate's rim. The tail's
+sight lines are (`s-g`, `s-c`): the share of the plate the layer camera sees and each light reaches, as drawn and then
+with the gussets (grown 1.525 on both faces), MK-15d as quoted and the cube's pieces swapped in.
 """
 from __future__ import annotations
 
@@ -41,6 +44,8 @@ G_Y = (-100.6, -15.0)      # ft_model P["head_gussets_y_g2"]: the two trapezoids
 G_T_DRAWN, G_T_NEW = 8.0, 25.4 * 3 / 8
 H_LANES = {"h-ft1": ("FT-1", "FT-1"), "h-ft1v": ("FT-1V", "FT-1V")}   # MK-15d as quoted at OSH Cut (oshcut_more.py)
 C_LANES = {"c-ft1v": ("FT-1V", "FT-1V")}   # the cube's flat pieces (oshcut_cube.py) with the bent MK-08e
+S_LANES = {"s-g": ("FT-0", "FT-1"), "s-c": ("FT-1V",)}   # sight lines (ft_checks' tail), as drawn and swapped
+G_T_ENVELOPE = G_T_DRAWN + 2 * 1.525      # 1.525 more on both faces: covers the cut plate drilled toward either face
 CUBE_ARM = "Carriage bracket and arm (MK-08)"
 CUBE_SHIELD = "Stage shield (MK-12)"
 
@@ -373,6 +378,26 @@ def merge():
                 g0 = d0.get(g["part"], {})
                 md.append(f"| {g['part'][:70]} | {g['min_gap_mm']} | {g['at_hx']} | {g0.get('min_gap_mm', '')} | "
                           f"{g0.get('at_hx', '')} |")
+    out["sight_lanes"] = {}
+    rows = []
+    for name, states in S_LANES.items():
+        p = OUTC / f"sight-{name}.json"
+        if not p.exists():
+            continue
+        r = json.loads(p.read_text())
+        out["sight_lanes"][name] = r
+        for st in states:
+            for park, d in r["as_drawn"][st].items():
+                s = r["swapped"][st].get(park, {})
+                for k, v in d.items():
+                    rows.append(f"| {st} | {park} | {k.replace('_pct', '').replace('_', ' ')} | {v} | {s.get(k, '?')} |")
+    if rows:
+        md += ["", "## Sight lines: what share of the plate the layer camera sees and each light reaches (`s-g`, `s-c`)",
+               "", "ft_checks.py's `sight_lines` (from its tail), run in one process as drawn and then swapped. `s-g`: "
+               f"FT-0 and FT-1 with the two MK-09g gussets {G_T_ENVELOPE:.3f} thick (1.525 on both faces: the cut plate "
+               "drilled toward either face) and MK-15d as quoted. `s-c`: FT-1V with the cube's flat pieces and the bent "
+               "MK-08e. The substrate is left out of the scene in ft_checks itself, so MK-05-S can't change these.", "",
+               "| state | hopper | seen by | as drawn (%) | swapped (%) |", "|---|---|---|---:|---:|"] + rows
     gn = OUTC / "gusset_clearance.json"
     if gn.exists():
         g = json.loads(gn.read_text())
@@ -396,10 +421,43 @@ def merge():
     print("\n".join(md))
 
 
+def sight(name):
+    """ft_checks.py's sight lines (the share of the plate the layer camera sees and each light reaches, with the hopper
+    at both parks), as drawn and then swapped, in one process. `s-g`: FT-0 and FT-1 with the MK-09g gussets grown
+    1.525 on both faces (the envelope of the cut plate drilled toward either face) and MK-15d as quoted; `s-c`: FT-1V
+    with the cube's pieces (install_cube) -> out/checks/sight-<lane>.json"""
+    global G_T_NEW
+    sys.path.insert(0, str(CAD))
+    os.chdir(CAD)
+    import ft_model as M
+    import ft_checks as C
+    t0 = time.time()
+    states, log = S_LANES[name], []
+    res = dict(lane=name, as_drawn={st: C.sight_lines(st) for st in states})
+    print(f"{name}: as drawn done in {time.time() - t0:.0f} s", flush=True)
+    if name == "s-g":
+        G_T_NEW = G_T_ENVELOPE
+        install_gussets(M, log)
+        install_holddown(M, log)
+    else:
+        install_cube(M, log)
+    res["swapped"] = {st: C.sight_lines(st) for st in states}
+    seen = {}
+    for e in log:
+        seen.setdefault((e["state"], e["name"], e.get("y"), e.get("y_top")), e)
+    res["swap_log"] = list(seen.values())
+    res["wall_s"] = round(time.time() - t0)
+    OUTC.mkdir(parents=True, exist_ok=True)
+    (OUTC / f"sight-{name}.json").write_text(json.dumps(res, indent=1, default=str))
+    print(f"{name}: done in {res['wall_s']} s; pieces swapped: {len(seen)}")
+
+
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
     if arg in LANES or arg in G_LANES or arg in H_LANES or arg in C_LANES:
         lane(arg)
+    elif arg in S_LANES:
+        sight(arg)
     elif arg == "g-near":
         gusset_near()
     elif arg == "merge":

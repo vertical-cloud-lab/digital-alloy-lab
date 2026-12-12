@@ -175,7 +175,11 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    bracket, MK-08e: it is FT-1's pick, and the cube shares it. Swept over the X-LSM100B's full travel (13
    positions), the bracket and arm touch nothing. Their nearest part is the bent shield, 1.65 mm away, against
    1.35 mm with the machined bracket and shield. That gap is with the bracket bent at R6.35 as drawn; the flat
-   study puts it at about 1.3 mm with OSH Cut's own R11.2 bend.
+   study puts it at about 1.3 mm with OSH Cut's own R11.2 bend. ft_checks' sight lines (from its tail) don't move
+   either: the share of the plate the layer camera sees and each light reaches is the same to 0.1 % as drawn and
+   swapped, at both hopper parks, in FT-0, FT-1 and FT-1V. That was checked with the gussets grown 1.525 mm on both
+   faces, which covers the edge holes drilled toward either face (`s-g`, `s-c` in
+   [`out/checks/checks_swap.md`](out/checks/checks_swap.md)).
 
 ## Fresh quotes
 
@@ -274,7 +278,7 @@ a diamond saw and a drill, as the fab plan already had them.
 | JLCCNC with the drawings attached for 13 pieces (4 simplified, 9 as drawn): rows from the recorded reads | [`jlccnc_drawings.py`](jlccnc_drawings.py) | `out/jlccnc_options.csv`, [`out/jlccnc/`](out/jlccnc/) |
 | every route | [`options.py`](options.py) | [`options.csv`](options.csv) |
 | best route per piece, the schedule sweep, the bundle rows (run after `options.py`) | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv`, `out/best_bundles.csv`, the `MP-bundle-*` rows of `options.csv` |
-| interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`); MK-15d as quoted (`h-*`); the cube's flat pieces with the bent MK-08e, and a sweep of the bracket over the stage's travel (`c-ft1v`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
+| interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`); MK-15d as quoted (`h-*`); the cube's flat pieces with the bent MK-08e, and a sweep of the bracket over the stage's travel (`c-ft1v`); sight lines as drawn and swapped (`s-g`, `s-c`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
 
 Run them in that order. The quotes themselves were run with
 `desktop-lpbf/analysis/outsourcing/xometry/xometry_quote.py batch <manifest> <batch>` and `leads`.
@@ -336,8 +340,14 @@ Run them in that order. The quotes themselves were run with
   outside faces at OSH Cut's own inside radius, 1.12 mm (flat 69.27). It lies inside the model's envelope except
   24 mm³ on the inside of the bridge (2.03 mm sheet for the model's 2.0, and the bends' inside fillets), and it
   clears the sensor by 0.5 mm, as drawn. A first read, from fab's pattern, was 2 to 4¢ dearer and is kept in the
-  record as superseded. The same formula is in fab's MK-12 and MK-17b patterns. The flat study's bent STEPs for those two,
-  which are the ones quoted, are drawn from the mold lines and are right. OSH Cut's one warning on MK-15d is
+  record as superseded. The same formula is in fab's MK-12, MK-12b and MK-17b patterns
+  ([`fab/out/pieces.json`](../../fast-track/fab/out/pieces.json), their `sheet` records). Bent at r = t, as fab
+  intends, a leg between two bends comes out 2t too long. MK-12's and MK-12b's skirt comes out 31.73 mm tall
+  against the model's 29.91 (t = 0.91), so the shield's top and
+  its slot would stand 1.82 mm higher. That is more than the 1.65 mm the cube's bracket and arm clear the bent
+  MK-12b by in the sweep (`c-ft1v`, finding 7). MK-17b's upright comes out 64.06 tall against 60.0 and its tab 16.03
+  against 14.0, so its shelf would hang 4.06 mm lower (t = 2.03). The flat study's bent STEPs for MK-12 and MK-17b,
+  and `oshcut_cube.py`'s MK-12b, are the ones quoted. They are drawn from the mold lines and are right. OSH Cut's one warning on MK-15d is
   reduced flange support at one bend, most likely the tab's (7.1 mm straight, with the M3 hole in it); the part is
   still marked manufacturable.
 - **The 3/8″ gussets are 20 % thicker than drawn.** That adds in-plane stiffness and takes none away. The two
@@ -346,7 +356,11 @@ Run them in that order. The quotes themselves were run with
   CalculiX aren't on this runner.
 - **Not quoted:** Protolabs and Fictiv need an account before they show a price (`quotes/README.md`). JLCCNC's
   Dec 11 prices for the other machined pieces had no drawing or tolerances, so they count only as floors, and
-  JLCCNC has no PEEK for MK-27b and MK-27d. Wire
+  JLCCNC has no PEEK for MK-27b and MK-27d. SendCutSend wasn't read for the five pieces that only OSH Cut priced
+  here (MK-09g, MK-15d, and the cube's MK-01c, MK-08f and MK-12b). On Dec 11 its configurator came in under OSH
+  Cut's set-cart lines for some small flat parts and over them for the large plates (MK-01 $219.86 against
+  $160.11, MK-15a $148.07 against $93.80). So it might change MK-09g's or MK-15d's pick by a few dollars (an
+  estimate) and would not beat the cube's deck. Wire
   EDM wasn't quoted separately: MK-24's EDM bore and slot are inside Xometry's CNC price. Nor was extrusion cut to
   length: no piece is a plain extrusion, and the nearest, MK-10a's tube, would put lathe facing at BYU. Two catalog
   replacements weren't priced: an 80/20 bracket for MK-09c (the flat SendCutSend part is $27.28 for all four, so
@@ -356,10 +370,11 @@ Run them in that order. The quotes themselves were run with
   flatness instead of 0.02. The O₂ monitor and a leak-down test at FT-0 would show a leak. MK-05-S's Ø39.60 substrate leaves
   0.2 mm a side in the Ø40.00 bore instead of 0.1 mm. The heater plate guides it and the rope seals below it, but
   more powder will sit in the gap.
-- **`ft_checks.py` was re-run for its states only** (interference, beam, gas lines, fiber), not its tail (the
-  recoater sweeps, door, camera, gas tables). None of those touches the substrate's rim or the gussets over the
-  input stack, and the other simplified pieces finish as drawn. The one piece that moves with the recoater, the
-  cube's bent bracket and flat arm, got a sweep of its own (`c-ft1v`, above).
+- **`ft_checks.py` was re-run for its states and its sight lines** (interference, beam, gas lines, fiber; the
+  camera's and lights' view of the plate), not the rest of its tail (the recoater and piston sweeps, door, tube
+  removal, bed swaps, gas tables). None of those touches the substrate's rim or the gussets over the input stack,
+  and the other simplified pieces finish as drawn. The one piece that moves with the recoater, the cube's bent
+  bracket and flat arm, got a sweep of its own (`c-ft1v`, above).
 - **Xometry proposed tube cutting** for MK-10a-S and the MK-06a rods when they were uploaded. Neither can take it:
   MK-10a needs a Ø92 counterbore for the flange's spigot and ends square within 0.1, and MK-06a needs faced,
   polished ends for its rod seal. Both stay on a lathe (the quotes were set to CNC).

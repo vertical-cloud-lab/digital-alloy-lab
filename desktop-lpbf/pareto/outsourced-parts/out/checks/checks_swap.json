@@ -474,6 +474,153 @@
    "runtime_s": 612
   }
  },
+ "sight_lanes": {
+  "s-g": {
+   "lane": "s-g",
+   "as_drawn": {
+    "FT-0": {
+     "hopper at the right park (hx 37.5)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     },
+     "hopper at the left park (hx -33.6)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     }
+    },
+    "FT-1": {
+     "hopper at the right park (hx 76.5)": {
+      "camera_sees_pct": 99.5,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 66.7
+     }
+    }
+   },
+   "swapped": {
+    "FT-0": {
+     "hopper at the right park (hx 37.5)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     },
+     "hopper at the left park (hx -33.6)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     }
+    },
+    "FT-1": {
+     "hopper at the right park (hx 76.5)": {
+      "camera_sees_pct": 99.5,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 66.7
+     }
+    }
+   },
+   "swap_log": [
+    {
+     "state": "FT-0",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -100.6,
+     "t_old": 8.0,
+     "t_new": 11.05,
+     "vol_old": 9023.9,
+     "vol_new": 12464.2
+    },
+    {
+     "state": "FT-0",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -15.0,
+     "t_old": 8.0,
+     "t_new": 11.05,
+     "vol_old": 9023.9,
+     "vol_new": 12464.2
+    },
+    {
+     "state": "?",
+     "name": "MK-15d",
+     "y_top": 25.6,
+     "vol_model": 1580.7,
+     "vol_quoted": 1539.0,
+     "outside_model_mm3": 25.71
+    },
+    {
+     "state": "FT-1",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -100.6,
+     "t_old": 8.0,
+     "t_new": 11.05,
+     "vol_old": 9023.9,
+     "vol_new": 12464.2
+    },
+    {
+     "state": "FT-1",
+     "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+     "y": -15.0,
+     "t_old": 8.0,
+     "t_new": 11.05,
+     "vol_old": 9023.9,
+     "vol_new": 12464.2
+    }
+   ],
+   "wall_s": 478
+  },
+  "s-c": {
+   "lane": "s-c",
+   "as_drawn": {
+    "FT-1V": {
+     "hopper at the right park (hx 37.5)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     },
+     "hopper at the left park (hx -33.6)": {
+      "camera_sees_pct": 82.6,
+      "MON2_lights_pct": 0.0,
+      "MON3_lights_pct": 90.8
+     }
+    }
+   },
+   "swapped": {
+    "FT-1V": {
+     "hopper at the right park (hx 37.5)": {
+      "camera_sees_pct": 100.0,
+      "MON2_lights_pct": 100.0,
+      "MON3_lights_pct": 90.8
+     },
+     "hopper at the left park (hx -33.6)": {
+      "camera_sees_pct": 82.6,
+      "MON2_lights_pct": 0.0,
+      "MON3_lights_pct": 90.8
+     }
+    }
+   },
+   "swap_log": [
+    {
+     "state": "FT-1V",
+     "name": "Carriage bracket and arm (MK-08)",
+     "y": null,
+     "xc": 37.5,
+     "z_powder_plane": 13.34,
+     "vol_model": 33196.2,
+     "vol_flat": 28107.3,
+     "outside_model_mm3": 1275.3
+    },
+    {
+     "state": "FT-1V",
+     "name": "Stage shield (MK-12)",
+     "y": null,
+     "z_deck_top": -39.37,
+     "vol_model": 11702.1,
+     "vol_flat": 10751.4,
+     "outside_model_mm3": 85.5
+    }
+   ],
+   "wall_s": 517
+  }
+ },
  "gusset_clearance": {
   "note": "the nearest parts to each MK-09g trapezoid, as drawn (8.0) and as cut (9.525): exact distances (OpenCascade's BRepExtrema through cadquery's Shape.distance) to every other part whose box comes within `reach` mm",
   "t_drawn": 8.0,
