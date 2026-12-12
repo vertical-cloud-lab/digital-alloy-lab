@@ -55,7 +55,7 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    For the optimizer, `options.csv` carries each schedule as one row, `MP-bundle-*`: the whole set of picks with its
    summed price, the last piece's lead and the BYU hours. The picks themselves are in
    [`out/best_bundles.csv`](out/best_bundles.csv). The optimizer's own piece sets (`T3_PIECES`, `D25_PIECES` and
-   `CUBE_PIECES` in `pareto/front/space.py` on its branch, read at 11:25 UTC) come to the following, summed from
+   `CUBE_PIECES` in `pareto/front/space.py` on its branch, read at 11:23 UTC) come to the following, summed from
    [`out/best.csv`](out/best.csv) at each piece's need date with the order charges they use. Its `t3_route`
    `mix_cheap` level still carries this study's first estimate, $1,631–1,773 from `c80cb04a`:
 
