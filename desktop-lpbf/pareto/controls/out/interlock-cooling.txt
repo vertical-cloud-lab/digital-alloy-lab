@@ -1,3 +1,3 @@
 The cooling run's K5 in the series chain: estop, lid_a, lid_b, beam_tube, key, ts_tube, ts_window, cooling_k5 (2 loops)
-  LG5925: 4 states, 4,194,304 transitions; emission with a contact open 0, outputs closed without reset 0; single faults 18, unsafe 0, undetected when operated alone 0; K5 faults masked by a lid opening 2 -> PASS
-  G9SE-201: 4 states, 4,194,304 transitions; emission with a contact open 0, outputs closed without reset 0; single faults 18, unsafe 0, undetected when operated alone 0; K5 faults masked by a lid opening 2 -> PASS
+  LG5925: 4 states, 4,194,304 transitions; emission with a contact open 0, outputs closed without reset 0; single faults 18, unsafe 0, undetected when operated alone 0; K5 faults masked by a lid opening 2 (each masked by 254 of 255 demands: only K5 opening by itself finds it) -> PASS
+  G9SE-201: 4 states, 4,194,304 transitions; emission with a contact open 0, outputs closed without reset 0; single faults 18, unsafe 0, undetected when operated alone 0; K5 faults masked by a lid opening 2 (each masked by 254 of 255 demands: only K5 opening by itself finds it) -> PASS

@@ -28,6 +28,20 @@
     "stuck_closed:cooling_k5:ch1",
     "stuck_closed:cooling_k5:ch2"
    ],
+   "k5_faults": [
+    {
+     "fault": "stuck_closed:cooling_k5:ch1",
+     "demands": 255,
+     "masked_by_n": 254,
+     "detected_when_operated_alone": true
+    },
+    {
+     "fault": "stuck_closed:cooling_k5:ch2",
+     "demands": 255,
+     "masked_by_n": 254,
+     "detected_when_operated_alone": true
+    }
+   ],
    "passes": true
   },
   {
@@ -45,6 +59,20 @@
    "k5_faults_masked_by_a_lid_opening": [
     "stuck_closed:cooling_k5:ch1",
     "stuck_closed:cooling_k5:ch2"
+   ],
+   "k5_faults": [
+    {
+     "fault": "stuck_closed:cooling_k5:ch1",
+     "demands": 255,
+     "masked_by_n": 254,
+     "detected_when_operated_alone": true
+    },
+    {
+     "fault": "stuck_closed:cooling_k5:ch2",
+     "demands": 255,
+     "masked_by_n": 254,
+     "detected_when_operated_alone": true
+    }
    ],
    "passes": true
   }

@@ -41,22 +41,24 @@ gives is labeled an estimate.
    **The cooling run's recirculator moves the PC and monitor.** The cooling run (PR #417) recommends a CW-5000DI
    recirculator for the scan head and the beam dump with the air-cooled YLR-300-AC: up to 5.6 A at 110 V
    ([`reads.csv`](reads.csv) `cw5000di_signin`, opened), with a 10-15 A start-up inrush (the cooling run's figure).
-   Beside the PC and monitor it fits on neither circuit: 18.9 A on the laser's, 18.5 A on the cabinet's. So put it
-   beside the laser on 1PA-12 (14.4 A) and the PC and monitor on 1PA-20 (4.5 A, or 11.5 A with FT-1V's pump), which
-   passes the gate and needs no new circuit ([`EL-CIRC-BORROW-RECIRC`](options.csv)). That holds while the laser's
-   label shows 10.4 A or less; above that, the recirculator joins the PC and monitor on 1PA-20 (10.1 A). On plan C,
-   with the laser at 208 V, it goes on 1PA-20 too, and FT-1V's pump would then need a circuit of its own (17.1 A).
+   With the PC and monitor on the laser's circuit it fits on neither of FT-1's two: 18.9 A on the laser's, 18.5 A
+   on the cabinet's. So put it beside the laser on 1PA-12 (14.4 A) and the PC and monitor on 1PA-20 (4.5 A, or
+   11.5 A with FT-1V's pump), which passes the gate and needs no new circuit
+   ([`EL-CIRC-BORROW-RECIRC`](options.csv)). That holds while the laser's label shows 10.4 A or less. Above that,
+   and on plan C (the laser at 208 V), the recirculator joins the PC and monitor on 1PA-20 (10.1 A), and FT-1V's
+   pump would then need a circuit of its own (17.1 A). 1PA-20 is a GFCI circuit, so there a nuisance trip stops the
+   recirculator, and the cooling string then stops the laser mid-build: safe, but the build is lost.
 2. **Buy right-sized supplies.** By strict nameplate sum, the cabinet as drawn is 20.1 A, over the 16 A that one
    cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). The PC and monitor add 4.5 A wherever they plug
    in. By load the cabinet is 11.0 A at warm-up and 8.0 A held (15.5 and 12.5 A with the PC, and the monitor at its
    1.5 A rating; `electrical.json`'s load model has no monitor).
    Power-factor-corrected supplies sized to the load bring the cabinet's nameplate sum to **12.9 A** (17.4 A with
-   the PC and monitor beside it, which fails, so they stay on the laser's circuit), for $390.64 at today's prices
+   the PC and monitor beside it, which fails, so they stay on the laser's circuit or go on 1PA-20), for $390.64 at today's prices
    ([`EL-PSU-RIGHT`](options.csv)): SDR-480-24 for the heaters, 2 × HRP-150-15,
    SDR-120-24 and HRP-150-48. The HRP-150s are enclosed supplies, not DIN-rail units, so they are screwed to the back
    panel (about 2 h more, estimate). An all-DIN-rail set ([`EL-PSU-RIGHT-DIN`](options.csv), $281.70) swaps only the
    heater, 24 V and stage supplies (SDR-480-24, SDR-120-24, SDR-120-48). It comes to 15.2 A without the PC and monitor,
-   which passes with 0.8 A to spare as long as they stay on the laser's circuit. Both SDR-120 pages show end-of-life
+   which passes with 0.8 A to spare as long as they stay off the cabinet's circuit. Both SDR-120 pages show end-of-life
    labels. **Stop the wiring ducts short of each SDR supply.** Mean Well's SDR manual asks for 40 mm above and 20 mm
    below. As drawn, the SDR-240-24 has 5 mm and 2 mm, and the SDR-480-24 (125.2 mm tall) won't fit between rail B's
    duct covers, which are 125.0 mm apart. With the ducts ended 5 mm either side of each SDR, rail A's SDR gets 42 mm
@@ -284,8 +286,8 @@ gives is labeled an estimate.
 
 Ask Facilities (one request, by Dec 14):
 1. Is 1PA-12 free, or is the MX120 still coming? If it is coming, will 1PA-12 be rebuilt to the 35 A its maker
-   asks for? (And ask the laser's seller for a photo of its label: the input
-   current decides whether the PC can share its circuit.)
+   asks for? (And ask the laser's seller for a photo of its label: the input current decides whether the PC can
+   share its circuit, at 11.5 A or less, and whether the cooling run's recirculator can, at 10.4 A or less.)
 2. Is 1PA-3,5's Type F receptacle installed and unused? What is its breaker, and is panel 1PA 208Y/120 V?
 3. May the cabinet use 1PA-10 or 1PA-14 until its instrument arrives?
 4. Revise R4939 for a new 120 V 20 A circuit for the cabinet. It takes 2-8 weeks, so ask now even if a borrowed
@@ -293,9 +295,11 @@ Ask Facilities (one request, by Dec 14):
 5. Do they want the cabinet built and labeled to UL 508A, or a field evaluation (NFPA 791) of the machine? The safety
    run's gate has the field evaluation as a need before powder.
 6. Only if the FT-1V vacuum cube is chosen: may its 7 A pump use the counter circuit 1PA-20, with up to 11.5 A there in
-   all? And if the cooling run's CW-5000DI is bought: may it share 1PA-12 with the laser (14.4 A), with the PC and
-   monitor on 1PA-20?
-7. Can Facilities (or a department) lend a 500 V insulation tester with a 200 mA bond test for the machine's test
+   all?
+7. If the cooling run's CW-5000DI recirculator is bought: may it share 1PA-12 with the laser (14.4 A), with the PC and
+   monitor on 1PA-20? On plan C it would go on 1PA-20 itself (10.1 A with the PC and monitor), where a GFCI trip
+   stops the build.
+8. Can Facilities (or a department) lend a 500 V insulation tester with a 200 mA bond test for the machine's test
    record? The gate's baseline accepts the assembled machine as custom equipment with test data BYU keeps (OSHA
    1910.399; its TEST_DATA need), which takes about 3 h (estimate). If no one can lend one, a Fluke 1507 is $809.25
    at TEquipment, in stock ([`EL-TEST-RECORD`](options.csv)); it isn't in the bundles' totals.
@@ -339,7 +343,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | Disconnect | 110.22; OSHA 1910.147(a)(2)(iii) | The plug, under a plug lockout; the laser's receptacle marked as its disconnect |
 | Working space | 110.26(A) | 3 ft in front of the cabinet if it is serviced live |
 | Grounding | 250.114, 250.138 | Through each cord; cabinet, box, frame and stages bonded |
-| GFCI | 210.8(B) | Keep the cabinet and laser off GFCI circuits. In plan C the PC and monitor are on 1PA-20, where a nuisance trip stops the supervisor but not the hardware chain |
+| GFCI | 210.8(B) | Keep the cabinet and laser off GFCI circuits. In plan C the PC and monitor are on 1PA-20, where a nuisance trip stops the supervisor but not the hardware chain. The cooling run's recirculator, if it goes there too (plan C, or a laser label over 10.4 A), stops the build when 1PA-20 trips, through the cooling string |
 | Hazardous location | 500, 502 | Aluminum powder is Class II Group E dust; the laser, cabinet and PC stay outside any classified area |
 | Inrush | 240 (coordination) | About 170 A cold start as drawn, 210 A right-sized: switch Q1-Q4 on in turn (this also protects the panel's breaker) |
 
@@ -390,16 +394,19 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   fits beside the laser on 1PA-12 only with the PC and monitor on 1PA-20 ([`EL-CIRC-BORROW-RECIRC`](options.csv),
   item 1); the process run asks Facilities the same question. On plan C ([`EL-CIRC-C`](options.csv)) the PC and
   monitor are already on 1PA-20, and the recirculator joins them there (10.1 A), but then FT-1V's 7 A pump no
-  longer fits (17.1 A).
+  longer fits (17.1 A), and a GFCI trip on 1PA-20 stops the build through the cooling string.
 - **The cooling run's K5** (its §2.5) puts a force-guided relay, held by its flow, level, temperature and leak
   string, in series in the safety relay's two input channels. Checked as an eighth device
   ([`interlock_cooling.py`](interlock_cooling.py) → [`interlock-cooling.txt`](out/interlock-cooling.txt)): the
   LG5925 and the G9SE-201 each pass all 4,194,304 transitions with the YLR's two loops, and all 18 single faults are
-  safe and caught when the faulty device opens alone. A lid opening doesn't catch a stuck K5 contact, though; only a
-  cooling trip on its own does, so trip the cooling string by itself at each proof test. Like the E-stop, key and
-  bimetal switches, it isn't a guard in the ISO/TR 24119 count. The control README already uses the name K5 for the
-  one-loop laser's relay, so one of the two needs a new name. Wiring the cooling string (K5, the flow and level
-  switches, the alarms and the leak detector) isn't in this run's 82 h, and the cooling run gives no hours for it.
+  safe and caught when the faulty device opens alone. A stuck K5 contact is caught only that way, though: 254 of the
+  255 demands (every set of devices opened together) leave it undetected, so only a cooling trip with everything
+  else closed finds it. Trip the cooling string by itself at each proof test. Like the E-stop, key and bimetal
+  switches, it isn't a guard in the ISO/TR 24119 count. K5 and K6 already name the contactors in the laser's supply
+  (item 6's contactor stage, `CTL-OUT-2K`, and the control README's one-loop case), so the cooling relay needs a
+  new name. Wiring the cooling string (the relay, the flow and level switches, the alarms and the leak detector)
+  isn't in `hours.py`'s safety-chain count or in `flat/`'s "S2 interlocks wired and proven" task, and the cooling
+  run gives no hours for it.
 - **The chamber run's glovebox** (CH-12) adds three tongue switches to the series chain: the viewing window's steel
   cover and the two glove-port caps. Checked with ten devices (20 contacts;
   [`interlock_run.py`](interlock_run.py) → [`interlock-bought.txt`](out/interlock-bought.txt)): the G9SE-201 and the
@@ -540,8 +547,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **Neither borrowed circuit is confirmed.** Sheet E1.0 assigns 1PA-10 and 1PA-14 to the tensile tester and the
   particle sizer. Borrowing one works only if its instrument isn't installed yet, and only until it is.
 - **The used listings were read on PicClick's mirror, not on eBay itself**, because eBay blocks this runner and the
-  rig: the AO 3000's by this run (11:24Z), the RTC4's by the process run (10:34Z). PicClick doesn't show the AO
-  3000's shipping, so the Dec 11 figure is kept.
+  rig: the AO 3000's by this run (11:24Z), the RTC4's by the process run (10:34Z). PicClick doesn't show the picked
+  AO 3000's shipping, so the Dec 11 figure is kept.
 - **The panel shop's cost and lead are estimates.** The rules forbid asking for a quote.
 - **Every hours figure is an estimate.** So are the 6 productive hours a day and the knock-on to first coupons.
   `schedule.py` doesn't level the crew; it gives a parts-limited date and a same-crew date.

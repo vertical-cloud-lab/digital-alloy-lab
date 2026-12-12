@@ -247,8 +247,9 @@ def build(G, gate_src, pb, reads):
           "temporary": "yes: a new 20 A circuit (EL-CIRC-A-PC) follows"}),
         ("EL-CIRC-BORROW-RECIRC", "As BORROW, with the cooling run's CW-5000DI recirculator for the scan head and "
          "the beam dump (PR #417): the recirculator on 1PA-12 beside the YLR-300-AC, the PC and monitor on the "
-         "counter circuit 1PA-20, the cabinet on the borrowed circuit. Beside the PC and monitor it fits on neither "
-         f"circuit: {laser_pc + RECIRC_A:.1f} A on the laser's, {cab_right_sdr + RECIRC_A:.1f} A on the cabinet's",
+         "counter circuit 1PA-20, the cabinet on the borrowed circuit. With the PC and monitor on the laser's circuit "
+         f"it fits on neither: {laser_pc + RECIRC_A:.1f} A on the laser's, {cab_right_sdr + RECIRC_A:.1f} A on the "
+         "cabinet's",
          [circ("1PA-12", [8.8, RECIRC_A], assigned=MX120, pending=True),
           circ("1PA-10 or 1PA-14 (borrowed)", [round(cab_right_sdr, 1)], assigned="tensile tester or particle sizer",
                pending=True),
@@ -256,7 +257,9 @@ def build(G, gate_src, pb, reads):
                pending=True)],
          3, 0, f"as BORROW, plus {PCM:.1f} A free on the counter circuit 1PA-20; the laser's label at "
                f"{16 - RECIRC_A:.1f} A or less, else the recirculator goes on 1PA-20 beside the PC and monitor "
-               f"({PCM + RECIRC_A:.1f} A)",
+               f"({PCM + RECIRC_A:.1f} A; FT-1V's pump then needs a circuit of its own, "
+               f"{PCM + RECIRC_A + FT1V_PUMP_A:.1f} A); on the GFCI circuit 1PA-20 a trip stops the recirculator, and "
+               "the cooling string then stops the laser mid-build",
          {"laser_circuit_A": f"{8.8 + RECIRC_A:.1f} A (8.8 laser + {RECIRC_A} recirculator, its rated maximum at "
                              "110 V; reads.csv cw5000di_signin)",
           "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A",

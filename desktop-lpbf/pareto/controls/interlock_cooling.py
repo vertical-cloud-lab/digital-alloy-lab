@@ -6,7 +6,7 @@ the temperature alarms and the leak detector, and its two NO contacts sit in the
 (It is a different relay from the control README's K5, which a one-loop laser needs.) Here it is one more two-contact
 device in the series chain, "cooling_k5", checked as interlock_run.py checks the glovebox: every transition with the
 YLR's two loops, and every single fault, for the picks' LG5925 and the G9SE-201 as drawn. Its NC contact to the Pi's
-WATER_OK input isn't a safety input, so it isn't modelled.
+WATER_OK input isn't a safety input, so it isn't modeled.
 
     python3 interlock_cooling.py
 """
@@ -36,6 +36,11 @@ def check(relay: str) -> dict:
     r["single_fault_undetected_alone"] = [x["fault"] for x in sf if not x["detected_when_operated_alone"]]
     r["k5_faults_masked_by_a_lid_opening"] = [x["fault"] for x in sf if ":cooling_k5:" in x["fault"]
                                               and not x["detected_by_lid_cycle"]]
+    # how many of the demands (every non-empty set of devices opened together) leave each K5 fault undetected:
+    # all but one means only K5 opening by itself (a cooling trip with the lid closed) finds it
+    r["k5_faults"] = [dict(fault=x["fault"], demands=x["demands"], masked_by_n=x["masked_by_n"],
+                           detected_when_operated_alone=x["detected_when_operated_alone"])
+                      for x in sf if ":cooling_k5:" in x["fault"]]
     r["passes"] = (r["emission_with_a_contact_open"] == 0 and r["outputs_closed_without_reset"] == 0 and
                    r["single_fault_unsafe"] == 0 and not r["single_fault_undetected_alone"])
     r["relay"] = relay
@@ -55,7 +60,9 @@ def main() -> None:
                      f"{r['outputs_closed_without_reset']}; single faults {r['single_faults']}, unsafe "
                      f"{r['single_fault_unsafe']}, undetected when operated alone "
                      f"{len(r['single_fault_undetected_alone'])}; K5 faults masked by a lid opening "
-                     f"{len(r['k5_faults_masked_by_a_lid_opening'])} -> {'PASS' if r['passes'] else 'FAIL'}")
+                     f"{len(r['k5_faults_masked_by_a_lid_opening'])} (each masked by "
+                     f"{r['k5_faults'][0]['masked_by_n']} of {r['k5_faults'][0]['demands']} demands: only K5 opening "
+                     f"by itself finds it) -> {'PASS' if r['passes'] else 'FAIL'}")
     (out / "interlock-cooling.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
