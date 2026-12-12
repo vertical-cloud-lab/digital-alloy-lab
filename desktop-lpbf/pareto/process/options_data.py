@@ -1002,7 +1002,10 @@ LASERS += [
 RECHECK_1034 = {
     "LO-LAS-02": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T09:44:11Z and 10:34:06Z: "
                   "unchanged, $2,999.90 Buy It Now + $1,265.80 shipping, 'Only 1 left', 7 watchers, 0 sold, '695 days "
-                  "for sale on eBay'."),
+                  "for sale on eBay'. Its first photo (PicClick's 640 px copy, read 10:46Z) shows the mains entering "
+                  "through a terminal cover marked L1, PE, L2 on a cord with bare brown, blue and green-yellow ends, "
+                  "and no IEC inlet: an electrician fits a plug (NEMA 5-20P at 120 V, 6-20P on plan C); a bought C19 "
+                  "cord, like the controls run's for its cabinet (EL-CORD-12AWG), wouldn't fit it."),
     "LO-HEAD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:12Z: unchanged, "
                    "$1,286.29 Buy It Now or Best Offer, 30-day returns, 'Only 1 left', 3 watchers, 0 sold, 282 days."),
     "LO-CARD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:17Z: unchanged, "

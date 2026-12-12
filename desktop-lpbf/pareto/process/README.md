@@ -80,10 +80,14 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    refuses this runner, but PicClick's mirror of the listing (read through the lab rig at 08:40Z, and unchanged
    at 09:44 and 10:34Z) shows it still up: 1 left, 0 sold, 7 watchers, listed for 695 days, sold as is
    ("power-on tested but not functionally tested" in an ebay.de snippet). Ask the seller about hours, the
-   collimator and the interlock before buying. CAE lists a 2007 YLR-300-SM with the price on request and the
-   voltage not stated. The Raycus
-   module also arrives in time, but its mode isn't stated and it needs a chiller. Laser Resale listed no
-   YLR-300 or YLR-200 today (06:55Z), and no used QUBE AC 300 was found.
+   collimator and the interlock before buying. **It has no plug:** the listing's first photo (PicClick's copy,
+   read 10:46Z) shows the mains coming in through a terminal cover marked L1, ⏚, L2 on a cord whose end is bare
+   (brown, blue, green-yellow), as if it was wired into the machine it came from, and no IEC inlet. So an
+   electrician fits a plug (a NEMA 5-20P for a 120 V 20 A receptacle, or a 6-20P for plan C's 208 V); a bought
+   C19 cord, like the one the controls run lists for its cabinet (`EL-CORD-12AWG`), wouldn't fit it. CAE lists a
+   2007 YLR-300-SM with the price on request and the voltage not stated. The Raycus module also arrives in time, but its mode isn't stated
+   and it needs a chiller. Laser Resale listed no YLR-300 or YLR-200 today (06:55Z), and no used QUBE AC 300 was
+   found.
 
    A second search (07:47–07:58Z: Laser Resale's 26 fiber lasers, Surplus Record's 17 IPG listings, CAE, eBay
    snippets, GoPhotonics) found **no price for a YLM or a QUBE AC 300, new or used**. GoPhotonics sends both YLMs
@@ -638,8 +642,9 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
 1. Price and lead time ARO for a YLR-300-AC with the 5 mm collimator. And with the 2.5 mm collimator option: what
    price difference?
 2. Its input current at 120 V and full output, the inrush current, and the plug or cord it ships with (NEMA 5-15 or
-   5-20), or whether it has an IEC C20 inlet, which would take the controls run's 5-20P to C19 12 AWG cord (its
-   `EL-CORD-12AWG` note).
+   5-20), or whether it has an IEC C20 inlet, which would take a bought 5-20P to C19 12 AWG cord like the one the
+   controls run lists for its cabinet (`EL-CORD-12AWG`). The used Seoul unit's photo shows a cord through a terminal
+   cover marked L1, ⏚, L2, with bare ends and no inlet.
 3. Its back-reflection tolerance, and whether an isolator can be fitted to the affixed collimator (and its effect on
    beam size and M²).
 4. Interface details: interlock loops, emission-on and fault outputs, and the analog 0–10 V and gate inputs on the
@@ -658,6 +663,7 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 4. The label (model, voltage).
 5. Shipping to Provo, and returns.
 6. Whether the interlock and control connectors are intact, with a photo of the rear panel.
+7. For the Seoul unit: the mains cord's length (its end is bare in the photos).
 
 **SCANLAB (hurrySCAN 25, a used 2003 unit):**
 1. Can it run at 300 W CW without its cooling water, and with or without the mirror air?
