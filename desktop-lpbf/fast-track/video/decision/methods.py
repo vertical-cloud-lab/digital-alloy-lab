@@ -49,8 +49,9 @@ M["thermal"] = dict(
             item("Model", "the bed's bodies from the CAD, joined by contact conductances; the laser as an even "
                           "flux over the scanned area, so the melt pool is not resolved"),
             # TR:161-162, 254-256
-            item("Mesh", "linear tetrahedra, 3.25 mm on the three-bar plate (51,842 nodes); 2.5 and 2.0 mm change "
-                         "the rise by under 0.8 %"),
+            # TC convergence.csv laser_t3: 3.25 -> 2.5 mm, plate rise within 0.28 %
+            item("Mesh", "linear tetrahedra, 3.25 mm on the three-bar plate (51,842 nodes); 2.5 mm (78,897 nodes) "
+                         "changes the rise by under 0.3 %"),
         ]),
         dict(head="Loads and materials", items=[
             # TR "Boundary conditions"
@@ -98,10 +99,11 @@ M["frame"] = dict(
             # SR "Joint stiffness classes": mid 3 kN m/rad, 20 kN/mm, from Huth's formula; SM:182 estimates
             item("Joints", "each bolted joint 3 kN·m/rad and 20 kN/mm (Huth's formula); new brace ends 100",
                  est=True),
-            # SR:257, FJ:688 "both estimates"
-            item("Feet", "on thick plates: springs of 100 kN·m/rad and 100 kN/mm", est=True),
-            # SC:463 every translation fixed; SR:335 "the bench under them is rigid"; bench not modeled
-            item("Clamped", "feet fixed in place, the bench not modeled: an upper bound"),
+            # SC:463 every translation fixed; SR:335 "the bench under them is rigid"; SR:22-27 g3 cases "feet fixed"
+            item("Feet", "clamped in place, the bench not modeled, in every case but one: an upper bound"),
+            # SR:257, FJ:688 "both estimates"; SR:39 g3 middle on thick plates 41.5 Hz
+            item("Foot plates", "springs of 100 kN·m/rad and 100 kN/mm; on them the frame as drawn gives 41.5 Hz",
+                 est=True),
             # FS:66-69
             item("Material", "6061-T6: E 68.9 GPa, 2,700 kg/m³ (ASM, MatWeb); no damping"),
         ]),
@@ -110,7 +112,8 @@ M["frame"] = dict(
             # PR 266 analysis/fea/fea.py:903; SR:338 "the repo's criterion, not a computed spot vibration"
             item("Line", "the 60 Hz minimum, carried over from PR 266 so that building vibration can't excite the "
                          "scan head's mirrors; not a computed spot error"),
-            item("Blue", "the one case over the line; it rests on clamped feet"),
+            item("Feet", "clamped on every bar but the fourth, which stands on thick foot plates"),
+            item("Blue", "the one case over the line"),
             # RJ:10 mode 1
             item("Mode 1", "the head sways along the cross-beams"),
         ]),
@@ -139,7 +142,8 @@ M["window"] = dict(
             # PRM:565, PM:49
             item("Fit", "absorptivity 0.20, fitted to 15 published AlSi10Mg tracks"),
             # MP:191: King's threshold measured in 316L; PM:11-12 margin 0.75
-            item("Keyhole", "King's criterion at 0.75 of its threshold, which was measured in 316L", est=True),
+            item("Keyhole", "King's criterion, measured in 316L: AlSi10Mg kept at 0.75 of it, 316L at it",
+                 est=True),
             item("Fusion", "Tang's lack-of-fusion criterion, hatch at least 0.05 mm"),
             # PRM:554-555 Tang thesis Table 12; PM:44-45 316L assumed
             item("Materials", "AlSi10Mg from Tang's thesis; 316L handbook values and Kamath's tracks", est=True),
@@ -147,7 +151,8 @@ M["window"] = dict(
         dict(head="How to read it", items=[
             item("Rows", "laser power at the bed, W, at 1.25 m/s, for each alloy"),
             item("Blue", "usable: fuses with margin and stays out of the keyhole regime"),
-            item("Light blue", "the margin kept below keyholing; grays: lack of fusion, keyholing"),
+            item("Light blue", "the margin kept below keyholing (AlSi10Mg only); grays: lack of fusion, "
+                               "keyholing"),
             item("Lines", "each laser's rated power; the 316L row is an estimate throughout", est=True),
         ]),
     ],
@@ -195,7 +200,9 @@ M["gas"] = dict(
             item("Meshes", "snappyHexMesh, 3 or 4 per case, 70,000 to 1.5 million cells; 5 to 13 cells across the "
                            "slot"),
             # GR:113-124: runs stop at 600 or 800 iterations; probes drift under 1 %
-            item("Stop", "600 or 800 iterations, once the probes drift under 1 %"),
+            # GR:106-121: set counts; T3 fine cut to 650; drift under 1 %, or under twice the scatter on T3
+            item("Runs", "600 or 800 iterations (650 on the three-bar's finest); the probes then drift under 1 %, "
+                         "or under twice their scatter on the three-bar bed"),
             # GR convergence: box good to about +/-5 %; cube +11 %, T3 +23 %: not settled
             item("Ø40 box", "peak shear good to about ±5 %"),
             item("Not settled", "the cube (11 %) and the three-bar bed (23 %): the peak moves between meshes"),
@@ -209,7 +216,9 @@ M["gas"] = dict(
             item("Cohesion", "fitted to natural dust in air, uncertain by about 2×", est=True),
         ]),
         dict(head="How to read it", items=[
-            item("Bars", "the peak shear, Pa, from the lowest to the highest mesh"),
+            # figs_sims.shear_range(): Ø40 fine and x 0.63; T3 repo fine and today's three meshes
+            item("Bars", "the peak shear, Pa, over the meshes run: the two finest on the Ø40 bed; every mesh on the "
+                         "three-bar bed, with an earlier study's"),
             item("Wash", "the lift range; past its right edge powder lifts on every estimate"),
             item("Blue", "the three-bar bed: its range reaches past the top"),
         ]),
@@ -227,10 +236,11 @@ M["spatter"] = dict(
             item("Physics", "one-way: drag (Schiller–Naumann), gravity and buoyancy; no turbulent spread, no "
                             "bounce"),
             # GR:128-133; GR:223 equal weights
-            item("Droplets", "AlSi10Mg, 10 to 150 µm, 1 to 10 m/s, 30 to 90°: 18,000, equally weighted",
-                 est=True),
+            item("Droplets", "AlSi10Mg, 10 to 150 µm, 1 to 10 m/s, 30 to 90°: 9,000 (18,000 with 316L), equally "
+                             "weighted", est=True),
             # GR:207; convergence: box 3.29/3.26/3.03, T3 6.19/5.94/5.67
-            item("Check", "half the step changes a share by under 0.1 point; the meshes agree within 0.6 points"),
+            item("Check", "half the path step changes a share by under 0.1 point; the meshes agree within 0.6 "
+                          "points"),
         ]),
         dict(head="How to read it", items=[
             item("Bars", "the share of droplets that land back on the part's area, %"),
@@ -279,13 +289,15 @@ M["powder"] = dict(
 
 # ------------------------------------------------------------------------------------------------ costs, hours, dates
 M["machine-cost"] = dict(
-    ref="fast_track.py costs() on parts.csv · video/decision/data/machines.csv",
+    ref="fast_track.py costs() on parts.csv; orders/mock_orders.py for FT-1, Ø40 · data/machines.csv",
     beats=[
         dict(head="How it is computed", items=[
             item("Tool", "fast_track.py's costs() sums parts.csv, each line low to high"),
             item("Bought", "listings and quotes read Dec 9 to 11; the chiller and a few others are guesses",
                  est=True),
-            item("Made", "stock, plus shop hours at $65 an hour on PR 266's allowances", est=True),
+            item("Laser", "the used 400 W and its chiller, in every stage"),
+            item("Made", "stock, plus shop time at $65 an hour: PR 266's allowances, low to expected hours",
+                 est=True),
             item("Left out", "assembly labor, contingency, sales tax, shipping: see the configurations chapter"),
         ]),
         dict(head="How to read it", items=[
@@ -298,7 +310,7 @@ M["machine-cost"] = dict(
 )
 
 M["hours"] = dict(
-    ref="fab/out/hours.json (shop hours per piece) · flat/README.md",
+    ref="flat/out/hours_flat.json (shop hours, machined and flat) · flat/README.md",
     beats=[
         dict(head="How it is computed", items=[
             item("Hours", "each made piece's shop hours on PR 266's allowances, low, expected and high", est=True),
@@ -310,7 +322,7 @@ M["hours"] = dict(
             item("Blue", "with the flat parts"),
         ]),
     ],
-    sources=[("Shop hours by piece", "fab/out/hours.json"), ("Flat-part redesign", "flat/README.md")],
+    sources=[("Shop hours, machined and flat", "flat/out/hours_flat.json"), ("Flat-part redesign", "flat/README.md")],
 )
 
 M["gantt"] = dict(
@@ -361,7 +373,8 @@ M["config-cost"] = dict(
     ref="configs.py build() · video/decision/out/configurations.csv",
     beats=[
         dict(head="How it is computed", items=[
-            item("Tool", "configs.py: bought parts + made parts + shop time at $65/h, low to high"),
+            item("Tool", "configs.py: bought parts + made parts + shop time, low to high"),
+            item("Shop time", "$65 an hour, from the low to the expected hours", est=True),
             item("Laser swap", "takes out the 400 W and its chiller, puts in the other laser with freight"),
             item("Chiller", "$1,000 to $2,500", est=True),
             item("E", "its laser is sold by quote, so its price is left out"),
@@ -382,6 +395,7 @@ M["config-dates"] = dict(
             item("A to C", "the schedule above, for each route and laser"),
             item("D, used", "a purchase order (10 to 14 working days), shipping from abroad (5 to 15)", est=True),
             item("D, new", "the same order, then 10 to 12 weeks from IPG", est=True),
+            item("D, then", "10 to 19 working days from the laser's arrival: S1, S2, FT-0, FT-1"),
             item("F", "A's dates plus the 5 to 15 working days the cube adds", est=True),
         ]),
         dict(head="How to read it", items=[
@@ -390,7 +404,7 @@ M["config-dates"] = dict(
             item("Line", "three weeks from the order"),
         ]),
     ],
-    sources=[],
+    sources=[("Commissioning steps after the laser arrives", "cad/ft_progression.py")],
 )
 
 # ------------------------------------------------------------------------------------------------ the sources list

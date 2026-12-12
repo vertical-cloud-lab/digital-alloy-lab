@@ -85,9 +85,9 @@ def slides():
     import figs
     S = []
 
-    def add(id, chapter, title, kind, spec, narration, beats=None):
+    def add(id, chapter, title, kind, spec, narration, beats=None, min_s=None):
         S.append(dict(id=id, chapter=chapter, title=title, kind=kind, spec=spec, narration=narration,
-                      **({"beats": beats} if beats else {})))
+                      **({"beats": beats} if beats else {}), **({"min_s": min_s} if min_s else {})))
 
     # ------------------------------------------------------------------------------------------ 0 the decision
     add("title", "intro", "", "hero",
@@ -110,10 +110,10 @@ def slides():
              facts=[dict(label="PR 266's full machine (the reference)", value=usd_range(lo, hi),
                          note=f"parts list, all new; {usd_range(ulo, uhi)} with used parts"),
                     dict(value=f"{wlo:g}–{whi:g} weeks",
-                         note="from the design freeze to first prints: used laser to new laser"),
+                         note="from the design freeze to first prints, used laser to new: an estimate"),
                     dict(value=f"{F('pr266.shop_h')} shop hours", note="74 machined parts")]),
-        f"The reference is the full machine from pull request 266: {say_k(lo, hi)}, with first prints {wlo:g} to "
-        f"{whi:g} weeks after its design freeze. The fast track is a smaller machine, built from parts that ship "
+        f"The reference is the full machine from pull request 266: {say_k(lo, hi)}, with first prints an "
+        f"estimated {wlo:g} to {whi:g} weeks after its design freeze. The fast track is a smaller machine, built from parts that ship "
         "in days.")
 
     add("answer", "intro", "The short answer, before the evidence", "tiles", figs.answer_tiles(),
@@ -137,16 +137,16 @@ def slides():
         "the optics bench, then FT-0, FT-1, FT-1T3 with the three-bar bed, and FT-1V in the vacuum cube.")
 
     # ------------------------------------------------------------------------------------------ 1 the machine
-    add("ft0", "machine", "FT-0: the used laser chain over a heated plate lays single tracks", "clip",
+    add("ft0", "machine", "FT-0: the laser, scan head and lens over a heated plate lay single tracks", "clip",
         dict(clip="ft0", placeholder_s=22),
         synced("ft0", [
             (None, "The fast track grows in stages, and each stage works."),
-            ("@start", "In FT-0, the used laser, scan head and lens sit over a steel box, and the beam enters "
-                       "through a window in the lid."),
+            ("@start", "In FT-0, the laser, the used scan head and its lens sit over a steel box, and the beam "
+                       "enters through a window in the lid."),
             ("plate", "Inside, a heated 40 millimeter plate goes into its well on a rod."),
             ("nozzle", "A slot nozzle and a collector carry an argon sheet across the bed."),
-            ("spreader", "Powder is spread by hand. FT-0 lays single tracks and pads, which proves the used laser "
-                         "chain while the sellers' return windows are still open."),
+            ("spreader", "Powder is spread by hand. FT-0 lays single tracks and pads, which proves the laser, the "
+                         "used scan head and its lens early."),
         ]))
 
     add("ft1", "machine", "FT-1 adds a piston stage, a recoater and a hopper: it builds coupons", "clip",
@@ -168,7 +168,8 @@ def slides():
             ("longer hopper", "With a longer hopper, one build makes three sub-size tensile bars."),
         ]))
 
-    add("ft1v", "machine", "FT-1V moves the bed into a vacuum cube to get under 100 ppm oxygen", "clip",
+    add("ft1v", "machine", "FT-1V moves the bed into a vacuum cube for under 100 ppm oxygen (an estimate)",
+        "clip",
         dict(clip="ft1v", placeholder_s=20,                 # the step's own label needs two caption lines
              captions={"ft1v-1": "The cassette (deck, bed, recoater and hopper) is carried in through the door"}),
         synced("ft1v", [
@@ -200,11 +201,11 @@ def slides():
         "two-pole circuit", "image",
         dict(path=ev("laser-120v-ipg-ylr-supply-table.png"), border=True,
              chips=[f"about {a:.0f} A at 120 V",
-                    f"new: by quote, likely {F('L1v1.lead_weeks')[0]}–{F('L1v1.lead_weeks')[1]} weeks",
+                    f"new: by quote, likely {F('L1v1.lead_weeks')[0]}–{F('L1v1.lead_weeks')[1]} weeks (estimate)",
                     f"used, abroad: {usd(F('L1v2.price'))}, as is"],
              ref="IPG's YLR data sheet · sourcing/2026-12-11-120v-lasers.md sections 3 and 8"),
-        ["Since December 12, the plan is IPG's air-cooled 300 watt laser, the YLR-300-AC. It runs on an ordinary "
-         f"120 volt circuit, drawing about {a:.0f} amps: no chiller, and no two-pole circuit. It keeps the same "
+        ["Since December 12, the plan is IPG's air-cooled 300 watt laser, the YLR-300-AC. It runs on a 120 volt, "
+         f"20 amp circuit of its own, drawing about {a:.0f} amps: no chiller, and no two-pole circuit. It keeps the same "
          "five millimeter collimator and the same kind of interface as the 400 watt laser it replaces.",
          "The 120 volt sourcing run recommends it, unless Facilities confirms soon that the two-pole circuit "
          f"1PA-3,5 is free. New, it's sold by quote, probably {F('L1v1.lead_weeks')[0]} to "
@@ -223,7 +224,8 @@ def slides():
         "circuit turns out to be free.")
 
     add("laser-used", "laser",
-        f"If that unit is gone, used 400–500 W alternatives cost {usd(F('L1d.price'))} to {usd(F('L1c.price'))}",
+        f"If that unit is gone, the next two used lasers in the ranking cost {usd(F('L1c.price'))} and "
+        f"{usd(F('L1d.price'))}",
         "images",
         dict(items=[
             dict(path=ev("laser-L1c-ipg-ylr500ac-laserresale.png"), label=f"500 W, air-cooled: {usd(F('L1c.price'))}",
@@ -231,9 +233,9 @@ def slides():
             dict(path=ev("laser-L1d-ipg-ylr400-ebay-houston.png"), label=f"400 W, same model: {usd(F('L1d.price'))}",
                  note="14-day returns; no fiber in the photos", border=True),
         ], ref="listings read Dec 9 to 11 · video/decision/data/lasers.csv rows L1c and L1d"),
-        f"If it is gone, a used air-cooled 500 watt IPG is {say_usd(F('L1c.price'))}, with no warranty. "
-        f"A second unit of the 400 watt model is {say_usd(F('L1d.price'))}, but its photos show no delivery "
-        "fiber.")
+        f"If it is gone, the sourcing run's next choice is a used air-cooled 500 watt IPG at "
+        f"{say_usd(F('L1c.price'))}, with no warranty. Third is a second unit of the 400 watt model at "
+        f"{say_usd(F('L1d.price'))}, but its photos show no delivery fiber.")
 
     add("laser-200", "laser",
         f"The fastest 120 V start: a used 200 W of the same family, about {usd(F('L1b.price'))}, if its label "
@@ -248,12 +250,14 @@ def slides():
         f"{say_usd(F('L1b.price'))}, with 30-day returns. Its data sheet gives 110 to 230 volts, so its label will "
         "tell. It probably needs a chiller, and a stronger laser can replace it later.")
 
-    add("laser-prc", "laser", "Three PRC makers sell new 500 W single-mode lasers, by quote only", "image",
+    add("laser-prc", "laser", "PRC makers sell new 500 W single-mode lasers; these three are by quote only",
+        "image",
         dict(path=ev("laser-prc-max-elite-500.png"), border=True,
              chips=["Maxphotonics Elite MFSC 500", "M² ≤ 1.1, 10 µm core", "water-cooled, 220 V"],
              ref="makers' data sheets · video/decision/data/lasers.csv rows L1p1 to L1p8"),
-        ["PRC-made parts are now allowed. Three makers sell a new 500 watt single-mode laser for metal printing.",
-         "All are water-cooled and sold by quote: no price or lead time yet."],
+        ["PRC-made parts are now allowed, and several makers sell a new 500 watt single-mode laser for metal "
+         "printing. Here are three of them.",
+         "These three are water-cooled and sold by quote: no price or lead time yet."],
         beats=[dict(path=ev("laser-prc-raycus-rfl-c500am.png"),
                     chips=["Raycus RFL-C500AM", "M² < 1.1, 14 µm core", "also: Huaray YFCW500"])])
 
@@ -261,18 +265,18 @@ def slides():
         add(**s)
 
     # ------------------------------------------------------------------------------------------ 3 power
-    add("cb154", "power", "CB 154's six 120 V circuits are all assigned and no 208/240 V circuit is planned: the "
-        "plan's laser needs one 120 V circuit of its own", "tiles",
+    add("cb154", "power", "CB 154's six 120 V, 20 A instrument circuits are all assigned, and no 208/240 V "
+        "circuit is planned", "tiles",
         dict(tiles=[
-            dict(label="120 V, 20 A circuits", value="six, all assigned",
+            dict(label="120 V, 20 A instrument circuits", value="six, all assigned",
                  note="to the Mastrex MX120 and five instruments; the plan's laser needs one of its own"),
             dict(label="208/240 V for a laser", value="none planned",
                  note="a Facilities request; no published turnaround"),
             dict(label="Two-pole circuit 1PA-3,5", value="may be free",
                  note="put in for the atomizer's heat exchanger, which plugs into the atomizer"),
         ], ref="day0/cb154-facility.md · analysis/out/configurations/power/README.md"),
-        "The room matters as much as the laser. CB 154 has six 120 volt, 20 amp circuits, each assigned to an "
-        "instrument, and no 208 or 240 volt circuit planned for a laser. So the plan's laser needs a 120 volt "
+        "The room matters as much as the laser. CB 154 has six 120 volt, 20 amp circuits for instruments, each "
+        "already assigned, and no 208 or 240 volt circuit planned for a laser. So the plan's laser needs a 120 volt "
         "circuit of its own from Facilities, a smaller job than a two-pole one. One two-pole circuit was put in "
         "for the atomizer's heat exchanger, which plugs into the atomizer instead, so it may be free.")
 
@@ -289,8 +293,8 @@ def slides():
                                                     "dashed: bend lines", "flat/out/dxf"])
     add("flat", "parts", flat_title, flat_kind, flat_spec,
         synced("flat", [
-            (None, f"FT-1 and its three-bar bed need {F('pieces.total')} made pieces, each machined in the BYU shop "
-                   "as first designed."),
+            (None, f"FT-1 and its three-bar bed need {F('pieces.total')} made pieces, most of them machined in the "
+                   "BYU shop as first designed."),
             (None, f"The flat redesign makes {F('pieces.flat')} of them from laser-cut plate, bent or stacked. "
                    "A vendor cuts and taps them in days, and the shop still machines the bores and the turned "
                    "parts."),

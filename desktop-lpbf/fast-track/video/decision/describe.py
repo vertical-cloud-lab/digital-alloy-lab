@@ -1,7 +1,11 @@
 """The decision video's YouTube title and description (PR 294), and its sources list, built from the same files as
 the video.
 
-    /tmp/venv/bin/python describe.py [commit]     # out/description.txt, out/title.txt and out/sources.md
+    /tmp/venv/bin/python describe.py sources <commit>                  # out/sources.md, video files linked at <commit>
+    /tmp/venv/bin/python describe.py <commit> [<sources-commit>]       # out/description.txt and out/title.txt
+
+Run the first, commit out/sources.md, then the second with that commit as <sources-commit>, so that every link in the
+description, the one to out/sources.md included, resolves at a fixed commit.
 
 Chapters come from out/chapters.txt (compose.py plan), the six configurations from configs.py, the sources from
 methods.py and from every slide's on-screen reference line (story.py). Links to the analysis, sourcing and design
@@ -128,9 +132,15 @@ def write_sources_md(sha: str):
 
 
 def main():
-    sha = (sys.argv[1] if len(sys.argv) > 1 else head_commit())[:7]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if args and args[0] == "sources":
+        sha = (args[1] if len(args) > 1 else head_commit())[:7]
+        write_sources_md(sha)
+        print(f"out/sources.md: links at {MT.COMMIT} and {sha}")
+        return
+    sha = (args[0] if args else head_commit())[:7]
+    src_sha = (args[1] if len(args) > 1 else sha)[:7]
     chapters = (OUT / "chapters.txt").read_text().strip().splitlines()
-    write_sources_md(sha)
     src = [f"{name}: {link(path, sha)}" for name, path in MT.SOURCES if path not in DESC_SKIP]
     lines = [
         "Which machine, laser and parts route for the desktop laser powder bed fusion (LPBF) fast track (PR 294)? "
@@ -156,7 +166,7 @@ def main():
         "",
         "Sources (analysis and sourcing files at commit " + MT.COMMIT + ", the video's files at " + sha + "):",
         *src,
-        f"Every slide's on-screen reference, with links: {link('video/decision/out/sources.md', sha)}",
+        f"Every slide's on-screen reference, with links: {link('video/decision/out/sources.md', src_sha)}",
         "",
         "Papers and data sheets:",
         *[f"{name}: {where}" for name, where in MT.PAPERS],
@@ -171,8 +181,8 @@ def main():
         raise SystemExit(f"description is {len(text)} characters; YouTube allows 5,000")
     (OUT / "description.txt").write_text(text + "\n")
     (OUT / "title.txt").write_text(TITLE + "\n")
-    print(f"out/description.txt: {len(text)} characters; title {len(TITLE)} characters; links at {MT.COMMIT} and "
-          f"{sha}; out/sources.md")
+    print(f"out/description.txt: {len(text)} characters; title {len(TITLE)} characters; links at {MT.COMMIT}, "
+          f"{sha} and (out/sources.md) {src_sha}")
 
 
 if __name__ == "__main__":

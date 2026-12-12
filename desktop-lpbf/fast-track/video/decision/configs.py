@@ -55,6 +55,23 @@ def holidays():
     return HOLIDAYS
 
 
+LASER_CHAIN = ("S1 optics bench assembled", "S1 guide-laser and scanner checks", "S2 FULL POWER INTO THE DUMP",
+               "FT-0 FIRST TRACKS", "FT-1 powder layers: dose, spread, pads", "FT-1 FIRST COUPONS")
+
+
+def chain_after_laser():
+    """Working days from a late laser's arrival to FT-1's first coupons, low and high, when everything else is ready:
+    the S1 bench with the laser, its checks, full power into the dump, FT-0's first tracks, FT-1's powder layers and
+    the first coupons, each at its duration in cad/ft_progression.py's task network (the flat schedule's network)."""
+    import sys
+    cad = str(FA.HERE.parent.parent / "cad")
+    if cad not in sys.path:
+        sys.path.insert(0, cad)
+    import ft_progression as P
+    durs = [P.PATH[n][0] for n in LASER_CHAIN]
+    return sum(d[0] for d in durs), sum(d[1] for d in durs)
+
+
 def add_wd(d: dt.date, n: float) -> dt.date:
     """The date n BYU working days after d (weekends and the schedule's holidays skipped)."""
     hol = set(holidays())
@@ -109,7 +126,7 @@ def build():
     fc_flat = (D(R["b"]["first_coupons_two_people"]), D(R["b"]["first_coupons_two_people_late"]))
     fc_mach = (D(R["a"]["first_coupons_two_people"]), D(R["a"]["first_coupons_one_person_late"]))
     order = FA.ORDER_DAY
-    after_laser = 6                   # working days from full power into the dump to first coupons (flat schedule)
+    after_laser = chain_after_laser()  # (low, high) working days from the laser's arrival to first coupons
 
     def swap(lid):
         (a, b), (ca, cb) = laser_cost(lid)
@@ -148,14 +165,16 @@ def build():
         risk="label unread")
     po = (add_wd(order, PO_WAIT_WD[0]), add_wd(order, PO_WAIT_WD[1]))
     ship = (5, 15)                    # working days of international shipping: an estimate, the listing gives none
-    d_fc = (add_wd(po[0], ship[0] + after_laser), add_wd(po[1], ship[1] + after_laser))
+    d_fc = (add_wd(po[0], ship[0] + after_laser[0]), add_wd(po[1], ship[1] + after_laser[1]))
     arr_new = (po[0] + dt.timedelta(weeks=NEW_LEAD_WEEKS[0]), po[1] + dt.timedelta(weeks=NEW_LEAD_WEEKS[1]))
-    d_new = (add_wd(arr_new[0], after_laser), add_wd(arr_new[1], after_laser))
+    d_new = (add_wd(arr_new[0], after_laser[0]), add_wd(arr_new[1], after_laser[1]))
     cfg(id="D", name="The plan: 300 W on 120 V", change="an air-cooled 300 W laser on 120 V",
         machine="FT-1, Ø40 then three-bar bed", laser="L1v2", laser_s="300 W on 120 V", power=300, route="b",
         bought=swap("L1v2"), fc=d_fc, fc_est=True, fc_new=d_new, arr_new=arr_new,
         fc_note=("the used unit on a purchase order, shipped from abroad; a new one from IPG: "
-                 f"{NEW_LEAD_WEEKS[0]}–{NEW_LEAD_WEEKS[1]} weeks after the order (estimate)"),
+                 f"{NEW_LEAD_WEEKS[0]}–{NEW_LEAD_WEEKS[1]} weeks after the order (estimate); then "
+                 f"{after_laser[0]}–{after_laser[1]} working days from the laser's arrival for S1, S2, FT-0 "
+                 "and FT-1 (ft_progression.py)"),
         sets="the laser's delivery",
         circuit="120 V, 20 A", cooling="air", o2="100–1,000 ppm", pay="PO for the laser",
         risk="used: sold as is; new: no quote yet")

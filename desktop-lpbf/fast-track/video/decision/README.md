@@ -47,7 +47,7 @@ First coupons are for an order on Monday, Dec 14, 2026, early to late end.
 | **A** | FT-1 | used 400 W | machined at BYU | $42,500–67,500 | Jan 12 to Feb 5 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |
 | **B** | FT-1 | used 400 W | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |
 | **C** | FT-1 | used 200 W on 120 V | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 10.7 / 6.5 | 5.5 h | 3, chiller | 100–1,000 ppm |
-| **D, the plan** | FT-1 | IPG YLR-300-AC, 300 W on 120 V | flat, cut at rush | $44,500–62,000 | Jan 19 to Feb 8 with the used unit, Mar 18 to Apr 9 with a new one (estimates) | 13.7 / 9.7 | 5.6 h | 2, no chiller | 100–1,000 ppm |
+| **D, the plan** | FT-1 | IPG YLR-300-AC, 300 W on 120 V | flat, cut at rush | $44,500–62,000 | Jan 25 to Feb 25 with the used unit, Mar 24 to Apr 28 with a new one (estimates) | 13.7 / 9.7 | 5.6 h | 2, no chiller | 100–1,000 ppm |
 | **E** | FT-1 | new PRC 500 W | flat, cut at rush | $41,500–59,500 + the laser | by quote | 10–14 / 7–10 | 5.5–5.6 h | 3, chiller | 100–1,000 ppm |
 | **F** | FT-1V, vacuum cube | used 400 W | machined at BYU | $49,000–71,500 | Jan 20 to Feb 26 (estimate) | 13.7 / 9.7 | cubes only | 4, chiller | under 100 ppm |
 
@@ -60,7 +60,9 @@ level, not a simulation result.
   sold as is, power-on tested only). At $4,500 it is over the $3,500 card limit, so it waits 10 to 14 working days
   for a purchase order, then ships in an assumed 5 to 15 working days. A new one is by quote, probably 10 to 12
   weeks after the order, so its dates are an estimate too
-  ([the 120 V report](../../sourcing/2026-12-11-120v-lasers.md), sections 3 and 8; `configs.py`).
+  ([the 120 V report](../../sourcing/2026-12-11-120v-lasers.md), sections 3 and 8; `configs.py`). Either way,
+  S1, S2, FT-0 and FT-1 then take 10 to 19 working days from the laser's arrival (the task network in
+  [`../../cad/ft_progression.py`](../../cad/ft_progression.py); `configs.chain_after_laser()`).
 - **A 120 V laser (C, D) still needs a 20 A circuit of its own.** CB 154 has six 120 V 20 A circuits, each assigned
   to an instrument, so the laser's is one of those if Facilities frees it, or a new single-pole circuit
   ([`../../day0/cb154-facility.md`](../../day0/cb154-facility.md); section 4 of
@@ -78,7 +80,7 @@ with no chiller and no two-pole circuit, just a 20 A circuit of its own. Have th
 Priority Rush, and put two people in the shop. The laser's delivery sets the date, so ask IPG on Monday to quote a
 new one.
 
-Another configuration is faster if:
+Another configuration is the better choice if:
 
 | If | Then |
 |---|---|
@@ -134,7 +136,9 @@ xvfb-run -a /tmp/venv/bin/python anim/anim.py ft1 # one assembly clip -> /tmp/dv
 /tmp/venv/bin/python narrate.py tts               # Kokoro-82M, voice af_heart: one cached WAV per passage
 /tmp/venv/bin/python narrate.py check             # every passage heard back by faster-whisper
 /tmp/venv/bin/python compose.py video             # /tmp/dv/out/decision.mp4, out/timeline.json, out/chapters.txt
-/tmp/venv/bin/python describe.py                  # out/title.txt and out/description.txt for YouTube
+/tmp/venv/bin/python describe.py sources <sha>    # out/sources.md, linked at <sha>; commit it, then:
+/tmp/venv/bin/python describe.py <sha> <sha2>     # out/title.txt and out/description.txt (<sha2>: the sources.md commit)
+/tmp/venv/bin/python contact.py                   # out/contact-charts-*.jpg and .md: every chart's stills from the video
 /tmp/venv/bin/python final_checks.py              # out/final_checks.json: loudness, black frames, the whole track heard back
 /tmp/venv/bin/python qa_report.py                 # out/qa.md
 ```
@@ -154,7 +158,9 @@ is a smaller re-encode of the one the video uses.
 | `anim/anim.py`, `anim/clips.py` | assembly clips after `.github/skills/assembly-animation`: collision-checked paths, occluders at 20 % opacity, section cuts, one visibility-scored camera per run of steps |
 | `evidence/` | the listing, quote, model and analysis pictures the slides show, cropped with no seller contact details ([`evidence/README.md`](evidence/README.md)); `flat_dxf.py` draws the flat study's 55 laser-cut layers at one scale |
 | `narrate.py`, `compose.py` | narration and the final H.264 + AAC MP4 |
-| `describe.py`, `final_checks.py`, `qa_report.py` | the YouTube description, the checks on the finished file, and the QA table |
+| `methods.py` | version 3's method panels (tool and setup, then how to read it) and on-screen sources, each line commented with the file and section it comes from; the papers the inputs come from |
+| `describe.py`, `final_checks.py`, `qa_report.py` | the YouTube description and `out/sources.md` (every slide's source line, linked at a commit), the checks on the finished file, and the QA table |
+| `contact.py` | stills of every chart slide's panel states, pulled from the finished video, and a checklist (`out/contact-charts-*.jpg`, `out/contact-charts.md`) |
 
 ## QA
 

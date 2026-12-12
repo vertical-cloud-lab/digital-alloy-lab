@@ -77,8 +77,8 @@ def slides():
     S = []
     S.append(dict(
         id="window", chapter="laser",
-        title=f"At the {F('spot_um')} µm spot, keyholing caps the power near {hi:.0f} W: the plan's 300 W runs at "
-              "the same point as 400 and 500 W",
+        title=f"At the {F('spot_um')} µm spot, the keyhole margin caps the power near {hi:.0f} W: the plan's 300 W "
+              "runs at the same point as 400 and 500 W",
         kind="chart",
         spec=dict(fn="power_ladder", args=dict(
             rows=[dict(label="AlSi10Mg", lo=lo, hi=hi, keyhole=kh),
@@ -94,12 +94,13 @@ def slides():
             f"lens's {F('spot_um')} micron spot, 30 micron layers, a 200 degree plate, and the scan head's top "
             "speed, 1.25 meters a second.",
             "For the aluminum alloy, the model's absorptivity is fitted to 15 published single tracks. King's "
-            "keyhole criterion sets the top of the window, kept at three quarters of its threshold, and Tang's "
-            "lack-of-fusion criterion sets the bottom. The keyhole threshold was measured in 316 L, and that "
-            "alloy's inputs are handbook values, so its row is an estimate.",
+            "keyhole criterion sets the top of the window, kept at three quarters of its threshold for the "
+            "aluminum alloy, and Tang's lack-of-fusion criterion sets the bottom. The keyhole threshold was "
+            "measured in 316 L, and that alloy's inputs are handbook values, so its row is an estimate, with no "
+            "margin kept below the threshold.",
             f"Blue is the usable window, light blue the margin kept below keyholing, and gray the two ways to fail. "
             f"The aluminum alloy fuses with margin from about {lo:.0f} watts, and above {hi:.0f} the keyhole margin "
-            "is used up. So the plan's 300 watt laser runs at the same point as the 400 and the 500. The 200 watt "
+            f"is used up; keyholing itself starts near {kh:.0f}. So the plan's 300 watt laser runs at the same point as the 400 and the 500. The 200 watt "
             "laser fits the aluminum window, but at this speed it falls below the one for 316 L."]))
     rate_panel = [
         dict(head="How it is computed", items=[
@@ -177,7 +178,7 @@ def config_slides(cs):
     h_all = [hours(c["laser"]) for c in cs if c["id"] != "F"]
     return [dict(
         id="config-perf", chapter="decide",
-        title=f"Every configuration builds three bars in about {max(h_all):.1f} h; they differ in circuits, cooling "
+        title=f"Every FT-1 configuration builds three bars in about {max(h_all):.1f} h; they differ in circuits, cooling "
               "and oxygen",
         kind="table",
         spec=dict(cols=["cm³/h,\nAl / 316L", "Three bars", "Circuits,\ncooling", "Oxygen"], label_w=700,

@@ -142,7 +142,7 @@ def slides():
         spec=dict(cols=["Tool", "What it rests on"], label_w=330, row_h=112, px=36, head_h=100, rows=[
             dict(label="Build time", cells=["the repo's own heat-flow code", ("the share of the beam absorbed", "warn")]),
             dict(label="Frame", cells=["CalculiX 2.21", ("joint and foot stiffness", "warn")]),
-            dict(label="Gas flow", cells=["OpenFOAM v2406", ("one bed's mesh not settled", "warn")]),
+            dict(label="Gas flow", cells=["OpenFOAM v2406", ("peak shear unsettled on two beds", "warn")]),
             dict(label="Spatter", cells=["droplets tracked in that flow", ("droplet sizes and speeds", "warn")]),
             dict(label="Powder", cells=["LAMMPS particles (PR 355)", ("softened grains; no new run", "warn")])],
             foot="On each chart: the tool and setup on the right, then how to read it; the source file on the bottom "
@@ -212,7 +212,8 @@ def slides():
                                 "10 K"),
                 MT.item("Blue", "the base case: the plate absorbs 30 % of the beam"),
                 MT.item("Gray", "the high end: 60 % absorbed", est=True),
-                MT.item("Tool", "the same thermal model as the last slide: ft_thermal.py, a run for each share")]),
+                MT.item("Tool", "the same thermal model as the last slide: one steady sweep of laser heat, read "
+                                "at each share")]),
             ref=MT.ref("thermal")),
         beats=[dict(panel=dict(head="What it rests on", items=[
             MT.item("Absorbed", "the share of the beam's energy the plate takes in: 30 % in the base case, 60 % as "
@@ -222,7 +223,8 @@ def slides():
             MT.item("To settle it", "a thermocouple on the plate in the first builds")]))],
         narration=[
             "That result rests on the absorbed share. If the plate takes in 60 percent of the beam instead of 30, "
-            f"the pause doubles: about {t_hi:.0f} hours for the three bars, and about {c_hi:.0f} hours instead of "
+            f"each layer takes twice as long: about {t_hi:.0f} hours for the three bars, and about {c_hi:.0f} "
+            "hours instead of "
             f"{c_lo:.1f} for the 40 millimeter bed's first coupons.",
             f"With no pause at all, the plate would climb {d_lo:.0f} to {d_hi:.0f} kelvin over its set point once "
             "it settles, depending on the bed and the absorbed share. A thermocouple on the plate in the first "
@@ -230,9 +232,9 @@ def slides():
 
     # ---- 2 the frame
     rows = [
-        dict(label="Machined head mount", sub="as drawn", value=F("f1.machined")),
-        dict(label="Flat-stacked head mount", sub="as drawn", value=F("f1.flat")),
-        dict(label="With the full head, 10.4 kg", sub="as drawn", value=F("f1.full")),
+        dict(label="Machined head mount", sub="as drawn, feet clamped", value=F("f1.machined")),
+        dict(label="Flat-stacked head mount", sub="as drawn, feet clamped", value=F("f1.flat")),
+        dict(label="With the full head, 10.4 kg", sub="as drawn, feet clamped", value=F("f1.full")),
         dict(label="Two more diagonals, full head", sub="feet on thick plates", value=F("f1.stiffer_full")),
         dict(label="The same, feet clamped", sub="an upper bound", value=F("f1.stiffer_full_rigid_feet"),
              emph=True),
@@ -253,15 +255,15 @@ def slides():
             "from the CAD, meshed in 12 millimeter tetrahedra; meshes from 16 down to 7 millimeters agree within "
             "two tenths of a hertz. Each T-slot bar is a tube with the catalog's stiffness, and the scan head and "
             "lens are one rigid, 7 kilogram body.",
-            "The bolted joints are springs, with stiffness from Huth's formula, and the feet are springs too: "
-            "both are estimates. Clamping the feet in place, with the bench left out, gives an upper bound. The "
-            "aluminum is 6061, with no damping.",
+            "The bolted joints are springs, with stiffness from Huth's formula: an estimate. Most cases clamp the "
+            "feet in place, with the bench left out, which gives an upper bound. On thick foot plates, which are "
+            "springs too, the frame as drawn falls to 41.5 hertz. The aluminum is 6061, with no damping.",
             f"Read the bars against the {F1_MIN:.0f} hertz line, a minimum carried over from pull request 266 to "
             "keep building vibration away from the scan head's mirrors. The flat-stacked head mount is as stiff as "
             f"the machined one, {F('f1.flat'):.1f} against {F('f1.machined'):.1f} hertz, so the flat parts cost no "
             f"stiffness. With everything the head really carries, the frame drops to {F('f1.full'):.0f}. Two more "
-            f"diagonals bring it to {F('f1.stiffer_full'):.0f}, and only clamped feet take it over "
-            f"{F1_MIN:.0f}."]))
+            f"diagonals bring it to {F('f1.stiffer_full'):.0f} on thick foot plates, and only clamped feet take it "
+            f"over {F1_MIN:.0f}."]))
 
     # ---- 3 gas: the shear at the powder
     rows = []
@@ -277,7 +279,7 @@ def slides():
         kind="chart",
         spec=_chart("ranges_above", "gas", rows=rows, xlim=(0, 0.20), ticks=[0, 0.05, 0.10, 0.15],
                     tick_labels=["0", "0.05", "0.10", "0.15"], pitch=150, top=0.84,
-                    xlabel="Peak shear at the powder (Pa), lowest to highest mesh",
+                    xlabel="Peak shear at the powder (Pa), over the meshes run",
                     bands=[(LIFT[0], LIFT[1], f"powder can start to lift: {LIFT[0]} to {LIFT[1]} Pa", "#fdecc4")]),
         beats=_beats("gas"),
         narration=[
@@ -285,14 +287,15 @@ def slides():
             "temperature, with the k-omega SST turbulence model. The whole box is modeled in 3D from the CAD, and "
             "the bed is a smooth, cold wall with no powder on it. The argon flows at 27 liters a minute over the "
             "40 millimeter bed, and 86 over the three-bar bed.",
-            "Each case ran on three or four meshes, from 70,000 to one and a half million cells, until the "
-            "readings drifted by under one percent. On the 40 millimeter bed in the purge box, the peak shear holds "
-            "within about 5 percent from mesh to mesh. In the vacuum cube and on the three-bar bed, it doesn't "
-            "settle.",
+            "Each case ran on three or four meshes, from 70,000 to one and a half million cells, for a set 600 or "
+            "800 iterations, and its readings had stopped drifting by the end. On the 40 millimeter bed in the "
+            "purge box, the peak shear is good to about 5 percent either way. In the vacuum cube and on the "
+            "three-bar bed, it doesn't settle.",
             "The peak is the highest shear in any one cell over the build area. It's judged against the range "
             f"where loose 63 micron powder can start to lift, {LIFT[0]} to {LIFT[1]} pascals, from Shao and Lu's "
             "dust model, which is itself uncertain by about a factor of two.",
-            "Each bar runs from the lowest to the highest mesh. On the 40 millimeter bed, in either enclosure, the "
+            "Each bar spans the meshes run: the two finest on the 40 millimeter bed, and on the three-bar bed every "
+            "mesh, with an earlier study's. On the 40 millimeter bed, in either enclosure, the "
             "peak sits low in the lift range. On the three-bar bed it runs from near the top to past it, so that "
             "bed needs a finer run, or a test with powder, before it's built."]))
 
@@ -309,12 +312,13 @@ def slides():
                     ylabel="Spatter back on the part's area (%)", fmt="{:.0f} %", ylim=(0, 72), bottom=0.17),
         beats=_beats("spatter"),
         narration=[
-            "The same flow carries the spatter. The run's own tracker follows 18,000 aluminum droplets, 10 to 150 "
+            "The same flow carries the spatter. The run's own tracker follows 9,000 aluminum droplets, 10 to 150 "
             "microns across and thrown at 1 to 10 meters a second, through OpenFOAM's flow, with drag, gravity and "
             "buoyancy. The droplets' sizes and speeds are assumed, not measured.",
             "In still argon, over half of them fall back on the part. With the argon sheet, "
             f"{on[0]:.0f} percent do on the 40 millimeter bed, and {on[1]:.0f} percent on the three-bar bed. "
-            "A time step half as long, or a different mesh, moves these by half a point at most."]))
+            "A tracking step half as long changes them by under a tenth of a point, and the meshes agree within "
+            "about half a point."]))
 
     # ---- 5 powder dose
     S.append(dict(
@@ -356,7 +360,7 @@ def open_table():
     lo3, hi3 = shear_range("FT-1T3")
     return dict(cols=["What the simulations show", "Before it builds"], label_w=440, row_h=140, px=35, rows=[
         dict(label="Every FT-1: the frame",
-             cells=[(f"{F('f1.full'):.0f} to {F('f1.stiffer_full'):.0f} Hz with the full head", "warn"),
+             cells=[(f"under 60 Hz with the full head: {F('f1.full'):.0f} to {F('f1.stiffer_full'):.0f}", "warn"),
                     "two diagonals; feet on a rigid bench"]),
         dict(label="FT-1, Ø40 bed: the hopper",
              cells=[(f"{g('FT-1-d40', 'dose_factor_pulsed'):.0f} layers' worth a stroke", "bad"),

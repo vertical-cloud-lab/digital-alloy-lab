@@ -123,7 +123,8 @@ def main():
     sheets = []
     for i in range(0, len(stills), per):
         chunk = stills[i:i + per]
-        g = Image.new("RGB", (COLS * W + (COLS - 1) * 8, ROWS * (H + LAB) + (ROWS - 1) * 8), "white")
+        rows_used = (len(chunk) + COLS - 1) // COLS
+        g = Image.new("RGB", (COLS * W + (COLS - 1) * 8, rows_used * (H + LAB) + (rows_used - 1) * 8), "white")
         d = ImageDraw.Draw(g)
         for j, (p, lab) in enumerate(chunk):
             x, y = (j % COLS) * (W + 8), (j // COLS) * (H + LAB + 8)
