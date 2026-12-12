@@ -69,8 +69,8 @@ Prices in this README are rounded; the CSVs keep them exact.
    2.6 mm into the stroke, and stays shut for the last 7.8 mm (0.0 mg/mm/s at the end), as PR 355 found for the
    T3's slit. That is 2.45 mg/mm: 0.11 g a stroke, 2.2 layers' worth at 30 µm on the Ø40, and 3.8 on the Ø25's
    30 mm slit ([`hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.4_t_off0.1_t_stage0.12_z_top0.007.json`](sim/dem/out/hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.4_t_off0.1_t_stage0.12_z_top0.007.json)).
-   The heap rides with the bed to the cord, which sits 12 mm behind the slit and spreads it. The re-cut is the same flat pattern
-   with a narrower slit, and SendCutSend quotes per part, so the price stays (estimate). A spring-closed shutter
+   The heap rides with the bed to the cord, which sits 12 mm behind the slit and spreads it. The re-cut is the same
+   flat pattern with a narrower slit, and SendCutSend quotes per part, so the price stays (estimate). A spring-closed shutter
    under the slit (`BR-D-SHUTTER`) is the backup for a free-flowing lot.
 
 4. **The silicone cord spreads the best layer of the four tools simulated.** At both gaps it lays the most powder,
@@ -125,8 +125,8 @@ Prices in this README are rounded; the CSVs keep them exact.
    the blade a full 30 µm layer ([`blade_d40.json`](sim/fea/out/blade_d40.json),
    [`blade_t3.json`](sim/fea/out/blade_t3.json)). Drag along the stroke pushes the blade line back 6.4 µm/N on the
    Ø40 and 19 µm/N on the T3, and moves it up or down only 0.3 and 1.6 µm/N on average (at most 0.6 and 2.0), so
-   the drag itself barely changes the gap: the powder's upward push is what lifts the blade. The 3 mm silicone cord adds 45 µm/N over 46 mm and 36 µm/N over
-   57 mm (plane strain, CalculiX, [`cord.json`](sim/fea/out/cord.json)). The powder's own push on the cord, 2.8 N/m in
+   the drag itself barely changes the gap: the powder's upward push is what lifts the blade. The 3 mm silicone
+   cord adds 45 µm/N over 46 mm and 36 µm/N over 57 mm (plane strain, CalculiX, [`cord.json`](sim/fea/out/cord.json)). The powder's own push on the cord, 2.8 N/m in
    the DEM, lifts it about 7-8 µm a stroke, a quarter of a layer. About 0.5 N spread along the blade lifts the cord
    a full layer. On the 13 mm edge of one bar standing proud it takes about 0.2 N (the cord gives 159 µm/N over
    13 mm), so the cord rides over it rather than knocking the part. An HSS blade on this carrier is little stiffer:
@@ -143,13 +143,16 @@ Prices in this README are rounded; the CSVs keep them exact.
    positive pressure ([`edison/followup-sealing-o2`](../../edison/followup-sealing-o2/answer.md)). FT-1's box is
    flow-purged at +5-10 mbar, so 10 % on a moving rod is low but workable. At 15 % the Thorlabs stage's margin on
    the T3 drops to 1.05, below the 1.25 gate, while the X-VSR20A keeps 2.4 at 15 %, 1.8 at 20 % and 1.6 with FT-1's
-   two O-rings at 15 % (`margin_by_seal` on the `BR-Z-` rows). Only the Zaber stage leaves room for a firmer seal. The X-VSR20A without its encoder is $333 cheaper than the -E01, but it cannot tell when it stalls.
+   two O-rings at 15 % (`margin_by_seal` on the `BR-Z-` rows). Only the Zaber stage leaves room for a firmer seal.
+   The X-VSR20A without its encoder is $333 cheaper than the -E01, but it cannot tell when it stalls.
    A beam model of the column (rod-end block, the 12.7 x 0.89 mm tube rod, the O-ring as a 59 N/mm lateral spring
    from the O-ring FE, and the plate stack; [`sim/fea/piston_fe.py`](sim/fea/piston_fe.py),
    [`piston.json`](sim/fea/out/piston.json)) shows the stage carriage takes 97.5 % of a side push on the plate, at
    123 N·mm per N. The plate moves 3.5 µm/N, so the well's 0.1 mm clearance only takes over at 28 N. A recoater
    crash at the X-LSM's full 25 N continuous thrust would put 3.1 N·m on the carriage, just past the X-VSR's 3 N·m.
-   Limiting the recoater's run current in Zaber's settings to about 20 N keeps a crash inside it. The powder's own
+   Lowering the recoater stage's run current (the `driver.current.run` setting in Zaber's ASCII protocol,
+   [manual](https://www.zaber.com/protocol-manual?protocol=ASCII)) until its thrust is about 20 N keeps a crash
+   inside it; the thrust a given current gives is to be checked on the bench. The powder's own
    drag, under 0.1 N on the blade, puts a negligible moment on the carriage.
 
 7. **Plate heat, not the laser, sets the build time, and two levers halve it at no part cost.** Scaled from the repo's
