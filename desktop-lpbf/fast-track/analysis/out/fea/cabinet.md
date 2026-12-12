@@ -26,7 +26,7 @@ Written by `analysis/fea/ft_cabinet.py md` from `cabinet.json`. Sterling asked, 
 - **The table's numbers come from a model with rigid joints.** 80/20 corner brackets are softer, so the built table's first mode will be below the model's 10.6 Hz. A tap test on the built table (a phone accelerometer app on the cabinet's top) would check it against the 10 Hz criterion.
 - **The cabinet bolts into the cross-bar should have 30 mm fender washers inside the cabinet.** The model joins each bolt to the cabinet's 1.9 mm bottom over a 12 mm radius on a 20 mm mesh, so its peak there (28 MPa at 1 g; 141 MPa a g pushed toward the door) is a coarse point-load figure. A wide washer spreads the load as the model can't.
 - **Global modes near the running speeds.** On the table, the cabinet's door has local modes at 24.8 and 30.4 Hz (the FT-1V pump's band, under 1.1 kg of effective mass), and the back wall and panel have one at 45.4 Hz (the fan's band, 4.8 kg). Neither machine is on the cabinet: the pump stands on the floor on a bellows hose, and the fan is on the machine's frame. Both reach the cabinet only through the floor and the bench, so these are not failures; if the door buzzes when the pump runs, set the pump on rubber feet.
-- **Rail screws.** The worst rail-screw force is 48 N (the SDR-240's, cushioned, before the fix). An M4 class 4.8 screw's proof load is 2.7 kN (ISO 898-1: 310 MPa on 8.78 mm2), and its thread in the 3 mm panel strips at about 5 kN (est.), so the screws are never the weak link (SF over 50).
+- **Rail screws: M6, as the rail's maker suggests.** Every DIN row above is checked with M4 screws on 9 mm washers, the smaller screw. AutomationDirect's rail sheet suggests M6 for its slotted rails, and the parts list and the CAD now use M6 on 12 mm washers, which bear 2.85 mm each side of the 6.3 mm slot where the M4's bear 1.35 mm. That only adds margin: every part in its final place gains SF and its first mode rises away from the fan's band (section 4.2b). M6 alone doesn't fix the SDR-240 on the 7.5 mm rail (SF 1.21), so rail A stays deep. The worst rail-screw force is 48 N (the SDR-240's, cushioned, before the fix). A class 4.8 screw's proof load is 2.7 kN for M4 and 6.2 kN for M6 (ISO 898-1: 310 MPa on 8.78 and 20.1 mm2), so the screws are never the weak link (SF over 50).
 - **DIN clips.** None of these parts' makers publishes a clip load. The rail's stress under the clip is checked instead (section 4.2), with the clip modeled as bonded to both flanges over 40 mm (est.).
 - **Solver.** CalculiX 2.21's multithreaded SPOOLES gave corrupted static results for two local models (a single-node spike, and a +z answer 28 times its -z mirror). Every run here is single-threaded, and each local model checks that its +z and -z 1 g answers mirror.
 
@@ -273,6 +273,22 @@ K1 heater contactor (E-stop, HEAT_EN), before and after (cushioned; same color s
 The nearest miss among the passing DIN parts, the SSRs on rail C's original 100 mm screws (SF 1.90; 50 mm screws take it higher), stress and displacement (mm):
 
 ![SSR](local/din_ssr_zone_1_crydom_d1d20__p100_h1_cushioned.png) ![SSR displacement](local/din_ssr_zone_1_crydom_d1d20__p100_h1_cushioned_disp.png)
+
+#### 4.2b The rail screws: M4 (checked above) and M6 (the parts list's)
+
+The same models on M6 screws and DIN 125 washers (12 mm across), as AutomationDirect's rail sheet suggests for its slotted rails: each washer clamps the rail's base over a 12 mm circle less the slot. Cushioned envelope.
+
+| Part, rail, screws | M4: first mode (Hz) | M4: rail base (MPa, SF) | M6: first mode (Hz) | M6: rail base (MPa, SF) | M6: worst screw (N) |
+|---|---|---|---|---|---|
+| SDR-240-24 on rail A, TS35 x 15, 100 mm (the fix) | 70.0 | 81 (2.23) | 91.0 | 53 (3.42) | 28 |
+| K1, K2 on rail C, 50 mm (the fix) | 72.0 | 108 (1.67) | 102.3 | 64 (2.83) | 21 |
+| SSRs on rail C, 50 mm | 85.3 | 82 (2.19) | 120.9 | 49 (3.65) | 16 |
+| HDR-150-15, 100 mm | 131.3 | 33 (5.41) | 165.4 | 21 (8.72) | 16 |
+| G9SE safety relay, 100 mm | 88.1 | 34 (5.27) | 104.8 | 21 (8.58) | 10 |
+| Pi node, 100 mm | 118.0 | 31 (5.78) | 149.1 | 19 (9.29) | 9 |
+| SDR-240-24 on TS35 x 7.5, 100 mm (before) | 38.3 | 246 (0.73) | 48.4 (the fan's band) | 149 (1.21) | 51 |
+| K1, K2 on TS35 x 7.5, 100 mm (before) | 54.9 (the fan's band) | 121 (1.49) | 69.2 | 76 (2.37) | 27 |
+| SSRs on TS35 x 7.5, 100 mm (before) | 65.1 | 95 (1.90) | 82.1 | 58 (3.10) | 21 |
 
 ### 4.3 The side-screwed supplies
 

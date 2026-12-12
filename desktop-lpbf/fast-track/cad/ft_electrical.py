@@ -345,7 +345,9 @@ def cabinet(out, c, door_open_deg=0.0):
     # #408 (analysis/fea/ft_cabinet.py, out/fea/cabinet.md): rail A is the deep TS35 x 15 (1.5 mm) for the SDR-240's
     # 1 kg on its 58 mm arm (on the 7.5 mm rail its base yielded at the screws in the cushioned crate's shock, and its
     # first mode was 38 Hz, near the fan's 48 Hz); rail C, with the contactors and SSRs, is screwed at every other
-    # slot (50 mm; K1's mode was 55 Hz at 100 mm); the others every fourth (100 mm). M4 x 10 pan heads, DIN 125 washers.
+    # slot (50 mm; K1's mode was 55 Hz at 100 mm); the others every fourth (100 mm). M6 x 12 pan heads (ISO 7045,
+    # 3.6 mm high) on DIN 125 washers (12 mm, 1.6 mm), as AutomationDirect's rail sheet suggests for its slotted rails:
+    # the washer bears 2.85 mm each side of the 6.3 mm slot, where an M4's 9 mm washer bears 1.35 mm.
     rail_h = dict(A=15.0, B=DIN.RAIL_H, C=DIN.RAIL_H, D=DIN.RAIL_H)
     rail_dz = {r: h_ - DIN.RAIL_H for r, h_ in rail_h.items()}
     screw_every = dict(A=100.0, B=100.0, C=50.0, D=100.0)
@@ -356,8 +358,8 @@ def cabinet(out, c, door_open_deg=0.0):
         rail_names[r] = out.item(on_cab(rl, x0, y, pt), f"DIN rail {r}", "C6")
         tb = rl.meta["t"]
         n_ = int(round(screw_every[r] / 25.0))
-        heads = [G.cyl(4.5, cab(x0 + xs, y, pt + tb), (1, 0, 0), 3.4) for xs in rl.meta["slots"][::n_]]
-        sn = out.shape(G.comp(heads), f"DIN rail {r} screws (#408): M4 x 10 pan heads and washers, every "
+        heads = [G.cyl(6.0, cab(x0 + xs, y, pt + tb), (1, 0, 0), 5.2) for xs in rl.meta["slots"][::n_]]
+        sn = out.shape(G.comp(heads), f"DIN rail {r} screws (#408): M6 x 12 pan heads and DIN 125 washers, every "
                        f"{screw_every[r]:.0f} mm", "#3b3f44", "C6")
         out.contact(sn, rail_names[r], "the rail's screws, in its slots")
         out.contact(sn, cab_names, "the rail's screws into the back panel's tapped holes")

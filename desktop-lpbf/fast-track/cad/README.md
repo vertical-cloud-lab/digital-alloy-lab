@@ -599,7 +599,8 @@ safety box, the lamp, the fan, the head cables) and adds what the model didn't d
   - The stand's two uprights are braced into a table: front legs, a cross-bar the cabinet's bottom bolts to,
     and side rails. On the uprights alone, the cabinet rocked at 3.7 Hz.
   - Rail A is TS35 x 15, 1.5 mm, for the SDR-240.
-  - Rail C is screwed every 50 mm, for K1, K2 and the SSRs; the other rails every 100 mm.
+  - Rail C is screwed every 50 mm, for K1, K2 and the SSRs; the other rails every 100 mm. Every rail screw is an
+    M6 pan head on a 12 mm washer, as AutomationDirect suggests for its slotted rails.
   - FT-0's LRS-350-24 sits on a bent 2 mm 5052 shelf screwed into its bottom-face M4 holes.
   - The cabinet ships in a crate, on foam or isolators of 4 Hz or softer (it sinks 16 mm or more into them,
     with 45 mm of travel). Bolted straight to a crate's floor, its back wall yields at the panel studs.

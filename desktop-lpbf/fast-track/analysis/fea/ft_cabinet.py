@@ -1115,6 +1115,9 @@ DIN_CLIP_W = 40.0        # mm, est.: the width over which a clip grips the flang
 DIN_SCREW = dict(r_head=4.5, d=4.0, note="M4 pan-head screws with DIN 125 washers (9 mm across) through the rail's "
                  "slots into the panel; the washer clamps the base's two strips beside the slot (est.)")
 RAIL_SLOT = dict(len=18.0, w=6.3, pitch=25.0, src="DN-R35S1 drawing: slots 6.3 x 18 every 25 mm (din.din_rail)")
+# AutomationDirect's rail sheet suggests M6 for its slotted rails (DN-R35S1, DN-R35HS1): the check of that screw
+DIN_SCREW_M6 = dict(r_head=6.0, d=6.0, note="M6 screws and DIN 125 washers (12 mm across), as AutomationDirect's "
+                    "rail sheet suggests for its slotted rails")
 
 
 def _plot_local(res, U, S, a_eq, case, path, title, ylim, view=(1.0, -0.9, 0.6), scale=None, disp_path=None):
@@ -1146,7 +1149,7 @@ def _envs(layout, glob=None, envs=None):
 
 
 def din_local(name, layout="FT-1", pitch=100.0, h=1.0, glob=None, offset=0.0, tag=None, envs=None, rail=None,
-              plot=False, scale=None):
+              plot=False, scale=None, screw=None):
     """One DIN part on a length of rail screwed to a rigid panel every `pitch` mm, the part centred between two screws
     (offset: its centre's distance from that midpoint). Local frame: x out of the panel, y along the rail, z up; the
     rail's base on the panel at x = 0."""
@@ -1170,7 +1173,7 @@ def din_local(name, layout="FT-1", pitch=100.0, h=1.0, glob=None, offset=0.0, ta
     md.materials["RAIL"] = (RL["E"], RL["nu"], RL["rho"])
     Lr = pitch + 50.0
     sy = [-pitch / 2, pitch / 2]
-    rh, sw, sl = DIN_SCREW["r_head"], RAIL_SLOT["w"] / 2, RAIL_SLOT["len"] / 2
+    rh, sw, sl = (screw or DIN_SCREW)["r_head"], RAIL_SLOT["w"] / 2, RAIL_SLOT["len"] / 2
     # the rail's slots, one every 25 mm, the screws in two of them (the slots' rounded ends drawn square)
     slots = [-pitch / 2 + RAIL_SLOT["pitch"] * k for k in range(-12, 13)]
     slots = [v for v in slots if abs(v) + sl <= Lr / 2 - 2.0]
@@ -1201,7 +1204,7 @@ def din_local(name, layout="FT-1", pitch=100.0, h=1.0, glob=None, offset=0.0, ta
     clip = md.pick(fl, lambda X: (np.abs(X[:, 1] - offset) <= wclip / 2 + 1e-6) & (np.abs(X[:, 2]) >= zw + 0.49))
     ref = md.rigid_body(name, clip, com, CS.box_points(com, size, m))
     tag = tag or (f"din_{_slug(name)}_p{pitch:g}_h{h:g}" + (f"_o{offset:g}" if offset else "")
-                  + (f"_r{RL['h']:g}x{RL['t']:g}" if rail else ""))
+                  + (f"_r{RL['h']:g}x{RL['t']:g}" if rail else "") + (f"_m{screw['d']:g}" if screw else ""))
     job = f"din_{tag}" if not tag.startswith("din_") else tag
     steps = [CS.grav_step((0, 0, -1)), CS.grav_step((1, 0, 0)), CS.grav_step((0, 1, 0)), CS.grav_step((0, 0, 1)),
              CS.freq_step(8)]
@@ -1946,6 +1949,12 @@ def fea(steps=("cab", "din", "side", "fan", "stack", "conv")):
                           ("SSR zone 1", dict(pitch=50.0)),
                           ("SDR-240", dict(pitch=100.0, rail=dict(h=15.0, t=1.5), plot=True, scale=200))):
             din_local(nm("FT-1", start), layout="FT-1", **kw)
+        for start, kw in (("SDR-240", dict(pitch=100.0, rail=dict(h=15.0, t=1.5))), ("K1 heater", dict(pitch=50.0)),
+                          ("SSR zone 1", dict(pitch=50.0)), ("HDR-150-15, the head's +", dict(pitch=100.0)),
+                          ("Safety relay box", dict(pitch=100.0)), ("Pi node", dict(pitch=100.0)),
+                          ("SDR-240", dict(pitch=100.0)), ("K1 heater", dict(pitch=100.0)),
+                          ("SSR zone 1", dict(pitch=100.0))):     # the parts list's M6 (4.2b)
+            din_local(nm("FT-1", start), layout="FT-1", screw=DIN_SCREW_M6, **kw)
     if "side" in steps:
         side_local("hrp600", "FT-1", scale=50)
         side_local("lrs350", "FT-0", plot=True, scale=50)
@@ -2166,11 +2175,16 @@ def build_verdict():
         "Neither machine is on the cabinet: the pump stands on the floor on a bellows hose, and the fan is on the "
         "machine's frame. Both reach the cabinet only through the floor and the bench, so these are not failures; "
         "if the door buzzes when the pump runs, set the pump on rubber feet.",
-        "**Rail screws.** The worst rail-screw force is "
+        "**Rail screws: M6, as the rail's maker suggests.** Every DIN row above is checked with M4 screws on 9 mm "
+        "washers, the smaller screw. AutomationDirect's rail sheet suggests M6 for its slotted rails, and the parts "
+        "list and the CAD now use M6 on 12 mm washers, which bear 2.85 mm each side of the 6.3 mm slot where the M4's "
+        "bear 1.35 mm. That only adds margin: every part in its final place gains SF and its first mode rises away "
+        "from the fan's band (section 4.2b). M6 alone doesn't fix the SDR-240 on the 7.5 mm rail (SF "
+        f"{_din_sf(din, 'din_sdr_240_24_24_v_control__p100_h1_m6'):.2f}), so rail A stays deep. The worst rail-screw "
+        "force is "
         f"{max(sv['worst_N'] for sv in din['din_sdr_240_24_24_v_control__p100_h1']['envs']['cushioned']['screws']):.0f} N "
-        "(the SDR-240's, cushioned, before the fix). An M4 class 4.8 screw's proof load is 2.7 kN (ISO 898-1: 310 MPa "
-        "on 8.78 mm2), and its thread in the 3 mm panel strips at about 5 kN (est.), so the screws are never the weak "
-        "link (SF over 50).",
+        "(the SDR-240's, cushioned, before the fix). A class 4.8 screw's proof load is 2.7 kN for M4 and 6.2 kN for M6 "
+        "(ISO 898-1: 310 MPa on 8.78 and 20.1 mm2), so the screws are never the weak link (SF over 50).",
         "**DIN clips.** None of these parts' makers publishes a clip load. The rail's stress under the clip is checked "
         "instead (section 4.2), with the clip modeled as bonded to both flanges over 40 mm (est.).",
         "**Solver.** CalculiX 2.21's multithreaded SPOOLES gave corrupted static results for two local models (a "
@@ -2290,7 +2304,7 @@ def md_fea(data):
               "rail base (MPa, SF) | Deflection 1 g / cushioned shock (mm) |",
               "|---|---|---|---|---|---|---|---|---|---|"]
         for tag, r in din.items():
-            if tag.endswith(("_h2", "_h0.5")):
+            if tag.endswith(("_h2", "_h0.5", "_m6")):          # the convergence runs (4.6a) and M6 (4.2b)
                 continue
             c, h_ = r["envs"]["cushioned"], r["envs"]["hard"]
             away = max((v for k, v in c["stress"].items() if k != "base"), key=lambda v: v["vm_MPa"])
@@ -2319,6 +2333,8 @@ def md_fea(data):
                   f"![SSR](local/{ssr['plots']['cushioned']})"
                   + (f" ![SSR displacement](local/{ssr['plots']['cushioned_disp']})" if ssr['plots'].get('cushioned_disp')
                      else ""), ""]
+    if din:
+        L += md_din_m6(din)
     side = fea.get("side", {})
     if side:
         L += ["### 4.3 The side-screwed supplies", "",
@@ -2402,6 +2418,47 @@ def md_fea(data):
 STUD_MESHES = (("coarse: 20 mm body, lines 8 mm apart at the stud", "ft1_crate_h8_20"),
                ("refined: lines 3.5-8 mm apart out to 35 mm from each stud", "ft1_crate_studfine_h8_20"),
                ("refined twice: every gap halved, 1.75-4 mm", "ft1_crate_studfiner_h8_20"))
+
+
+def _din_sf(din, key, env="cushioned"):
+    """A DIN run's lowest SF in an envelope (nan if the run is missing)."""
+    r = din.get(key)
+    return min(v["sf"] for v in r["envs"][env]["stress"].values()) if r else float("nan")
+
+
+DIN_M6_PAIRS = (("SDR-240-24 on rail A, TS35 x 15, 100 mm (the fix)", "din_sdr_240_24_24_v_control__p100_h1_r15x1.5"),
+                ("K1, K2 on rail C, 50 mm (the fix)", "din_k1_heater_contactor_e_st_p50_h1"),
+                ("SSRs on rail C, 50 mm", "din_ssr_zone_1_crydom_d1d20__p50_h1"),
+                ("HDR-150-15, 100 mm", "din_hdr_150_15_the_head_s_15_p100_h1"),
+                ("G9SE safety relay, 100 mm", "din_safety_relay_box_omron_g_p100_h1"),
+                ("Pi node, 100 mm", "din_pi_node_raspberry_pi_5_m_p100_h1"),
+                ("SDR-240-24 on TS35 x 7.5, 100 mm (before)", "din_sdr_240_24_24_v_control__p100_h1"),
+                ("K1, K2 on TS35 x 7.5, 100 mm (before)", "din_k1_heater_contactor_e_st_p100_h1"),
+                ("SSRs on TS35 x 7.5, 100 mm (before)", "din_ssr_zone_1_crydom_d1d20__p100_h1"))
+
+
+def _band_txt(f):
+    return "".join(f" (the {k}'s band)" for k in _band(f))
+
+
+def md_din_m6(din):
+    """Section 4.2b: each DIN part's rail on M4 (checked) and M6 (specified) screws."""
+    rows = [(lbl, din[k], din[k + "_m6"]) for lbl, k in DIN_M6_PAIRS if k in din and k + "_m6" in din]
+    if not rows:
+        return []
+    L = ["#### 4.2b The rail screws: M4 (checked above) and M6 (the parts list's)", "",
+         f"The same models on {DIN_SCREW_M6['note']}: each washer clamps the rail's base over a 12 mm circle less "
+         "the slot. Cushioned envelope.", "",
+         "| Part, rail, screws | M4: first mode (Hz) | M4: rail base (MPa, SF) | M6: first mode (Hz) | "
+         "M6: rail base (MPa, SF) | M6: worst screw (N) |", "|---|---|---|---|---|---|"]
+    for lbl, a, b in rows:
+        ea, eb = a["envs"]["cushioned"], b["envs"]["cushioned"]
+        L.append(f"| {lbl} | {a['freqs'][0]:.1f}{_band_txt(a['freqs'][0])} | "
+                 f"{ea['stress']['base']['vm_MPa']:.0f} ({ea['stress']['base']['sf']:.2f}) | "
+                 f"{b['freqs'][0]:.1f}{_band_txt(b['freqs'][0])} | "
+                 f"{eb['stress']['base']['vm_MPa']:.0f} ({eb['stress']['base']['sf']:.2f}) | "
+                 f"{max(sv['worst_N'] for sv in eb['screws']):.0f} |")
+    return L + [""]
 
 
 def _disp_pair(a, b, env="cushioned"):
