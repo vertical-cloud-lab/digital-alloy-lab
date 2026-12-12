@@ -56,6 +56,54 @@ def put(d: ImageDraw.ImageDraw, xy, s: str, px: int, weight="regular", fill=T.IN
     return y
 
 
+TAG_PAD = 12                     # px of wash either side of a tag's word
+EST_BG = "#fdecc4"               # the wash behind an "estimate" tag (the light step of the warning hue)
+
+
+def put_rich(d: ImageDraw.ImageDraw, xy, runs, px: int, max_w: int, leading: float = 1.30, role="body") -> int:
+    """Wrapped text made of runs (text, weight, color[, wash]): a label in semibold, then its text, then perhaps a tag.
+    A run with a wash is one unbreakable token drawn on a rounded wash (a status tag such as "estimate").
+    Refuses sizes under the floor like `put`. Returns the y just under the last line."""
+    floor = T.MIN_TITLE_PX if role == "title" else T.MIN_BODY_PX
+    if px < floor:
+        raise ValueError(f"{_CUR['slide']}: {role} text at {px} px is under the {floor} px floor: {runs[0][0][:40]!r}")
+    toks = []
+    for run in runs:
+        text, weight, color, *wash = run
+        wash = wash[0] if wash else None
+        if wash:
+            toks.append((text, weight, color, wash))
+        else:
+            toks.extend((w, weight, color, None) for w in text.split(" ") if w)
+    lines, line, lw = [], [], 0.0
+    for tok in toks:
+        f = T.font(px, tok[1])
+        tw = f.getlength(tok[0]) + (2 * TAG_PAD if tok[3] else 0)
+        sp = f.getlength(" ") * (1.6 if tok[3] else 1.0) if line else 0.0
+        if line and lw + sp + tw > max_w:
+            lines.append(line)
+            line, lw, sp = [], 0.0, 0.0
+        line.append((tok, sp, tw))
+        lw += sp + tw
+    if line:
+        lines.append(line)
+    x0, y = xy
+    for ln in lines:
+        x = x0
+        for (word, weight, color, wash), sp, tw in ln:
+            x += sp
+            if wash:
+                d.rounded_rectangle([x, y - 5, x + tw, y + px + 9], radius=(px + 14) // 2, fill=wash)
+                d.text((x + TAG_PAD, y), word, font=T.font(px, weight), fill=color)
+            else:
+                d.text((x, y), word, font=T.font(px, weight), fill=color)
+            x += tw
+        y += int(px * leading)
+    TEXT_LOG.append({"slide": _CUR["slide"], "role": role, "px": px, "pt": round(T.pt(px), 1),
+                     "text": " ".join(r[0] for r in runs)[:60]})
+    return y
+
+
 def fit_px(s: str, weight: str, max_w: int, sizes) -> int:
     """The largest size in `sizes` at which s fits max_w on one line (else the smallest)."""
     for px in sizes:
@@ -131,6 +179,51 @@ def chip(d, xy, s, px=34, fill=T.WASH, ink=T.INK2, anchor="l", weight="medium", 
 
 # ------------------------------------------------------------------------------------------------ content kinds
 CONTENT = (T.MARGIN, T.BAND + 10, T.W - T.MARGIN, T.H - 50)      # the box under the title band
+PANEL_X = 1220                   # a side panel (tool and setup, how to read it) runs from here to the right margin
+PANEL = (PANEL_X, T.BAND + 14, T.W - 48, 992)
+CHART_BESIDE = (1200, 820)       # a chart's picture beside the panel: x 0-1200, y 180-1000
+REF_Y = 1010                     # the reference line under everything
+
+
+def box(spec) -> tuple:
+    """The box the slide's evidence goes in: narrower beside a side panel, shorter above a reference line."""
+    x0, y0, x1, y1 = box(spec)
+    if spec.get("panel"):
+        x1 = PANEL_X - 40
+    if spec.get("ref"):
+        y1 = min(y1, REF_Y - 22)
+    return (x0, y0, x1, y1)
+
+
+def draw_panel(img, p: dict):
+    """The side panel: a heading and labeled items, each item a label in semibold and its text; an item marked est
+    carries an "estimate" tag. Raises if the items overflow the panel (split the slide instead of shrinking)."""
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = PANEL
+    d.rounded_rectangle([x0, y0, x1, y1], radius=18, fill=T.WASH)
+    x, y, mw = x0 + 30, y0 + 24, (x1 - x0) - 60
+    if p.get("head"):
+        y = put(d, (x, y), p["head"], 40, "semibold", fill=T.INK, max_w=mw) + 8
+    px = p.get("px", 34)
+    for it in p["items"]:
+        runs = []
+        if it.get("k"):
+            runs.append((it["k"], "semibold", T.INK))
+        runs.append((it["v"], "regular", T.INK))
+        if it.get("est"):
+            runs.append(("estimate", "medium", T.INK, EST_BG))
+        y = put_rich(d, (x, y), runs, px, mw) + p.get("gap", 16)
+    if y - p.get("gap", 16) > y1 - 14:
+        raise ValueError(f"{_CUR['slide']}: the panel {p.get('head')!r} overflows by {y - p.get('gap', 16) - y1 + 14} px")
+
+
+def draw_ref(img, ref: str):
+    """The reference line: the tool and the file the numbers come from, in one line under the evidence."""
+    d = ImageDraw.Draw(img)
+    s = ref if ref.startswith(("Source", "Sources")) else "Source: " + ref
+    if width(s, 34, "regular") > T.W - 2 * T.MARGIN:
+        raise ValueError(f"{_CUR['slide']}: the reference line is too long for one line: {s!r}")
+    put(d, (T.MARGIN, REF_Y + 8), s, 34, "regular", fill=T.INK2)
 
 
 def k_hero(img, spec):
@@ -149,7 +242,7 @@ def k_hero(img, spec):
 def k_image(img, spec):
     """One image, as large as it fits; optional chips (status words) at the top right and a caption underneath."""
     d = ImageDraw.Draw(img)
-    x0, y0, x1, y1 = CONTENT
+    x0, y0, x1, y1 = box(spec)
     cap = spec.get("caption")
     chips = list(spec.get("chips", ()))
     if cap:
@@ -177,7 +270,7 @@ def k_image(img, spec):
 def k_images(img, spec):
     """Two or three images side by side, each with a short label under it."""
     d = ImageDraw.Draw(img)
-    x0, y0, x1, y1 = CONTENT
+    x0, y0, x1, y1 = box(spec)
     items = spec["items"]
     n = len(items)
     gap = 40
@@ -201,7 +294,7 @@ def k_images(img, spec):
 def k_tiles(img, spec):
     """A row of stat tiles: label, value, note. For a handful of headline numbers (the dataviz skill's KPI row)."""
     d = ImageDraw.Draw(img)
-    x0, y0, x1, y1 = CONTENT
+    x0, y0, x1, y1 = box(spec)
     tiles = spec["tiles"]
     n = len(tiles)
     gap = 36
@@ -226,7 +319,7 @@ def k_table(img, spec):
     """A short table with large cells: the side-by-side summary. One column may be emphasized (the recommendation);
     cells are short strings; an optional mark per cell ("good", "warn", "bad") draws a status dot beside the words."""
     d = ImageDraw.Draw(img)
-    x0, y0, x1, y1 = CONTENT
+    x0, y0, x1, y1 = box(spec)
     cols, rows = spec["cols"], spec["rows"]
     lab_w = spec.get("label_w", 330)
     cw = (x1 - x0 - lab_w) // len(cols)
@@ -274,9 +367,12 @@ def k_table(img, spec):
 
 
 def k_chart(img, spec):
-    """A chart drawn by charts.py at 1920 x 900 on the slide's surface."""
+    """A chart drawn by charts.py at 1920 x 900 on the slide's surface, or at 1200 x 820 beside a side panel (the
+    reference line goes under it)."""
     import charts
-    fig_img = getattr(charts, spec["fn"])(**spec.get("args", {}))
+    w, h = (CHART_BESIDE if spec.get("panel") else (T.PIC_W, (REF_Y - T.BAND) if spec.get("ref") else T.PIC_H))
+    with charts.size(w, h):
+        fig_img = getattr(charts, spec["fn"])(**spec.get("args", {}))
     img.paste(fig_img.convert("RGB"), (0, T.BAND))
 
 
@@ -288,7 +384,7 @@ def k_clip(img, spec):
 def k_split(img, spec):
     """An image on the left (about 58 % of the width) and two or three large facts on the right."""
     d = ImageDraw.Draw(img)
-    x0, y0, x1, y1 = CONTENT
+    x0, y0, x1, y1 = box(spec)
     split = x0 + int((x1 - x0) * spec.get("ratio", 0.58))
     src = Image.open(spec["path"])
     if spec.get("crop"):
@@ -326,6 +422,10 @@ def render(slide: dict, progress: float | None = None, ticks=(), beat: dict | No
         spec.update(beat)
     img = canvas()
     KINDS[slide["kind"]](img, spec)
+    if spec.get("panel"):
+        draw_panel(img, spec["panel"])
+    if spec.get("ref"):
+        draw_ref(img, spec["ref"])
     if slide["kind"] != "hero" or slide.get("title"):
         title_band(img, slide["title"], sub=spec.get("sub"), progress=progress, ticks=ticks)
     elif progress is not None:

@@ -18,11 +18,38 @@ plt = T.mpl_setup()
 
 FS = T.pt(34)            # labels and ticks: 34 px = 24.5 pt
 FS_BIG = T.pt(38)
-LEFT = T.MARGIN / T.PIC_W
+SIZE = [T.PIC_W, T.PIC_H]  # the picture's size in px: the whole area under the title band, or less beside a panel
+
+
+def _W():
+    return SIZE[0]
+
+
+def _H():
+    return SIZE[1]
+
+
+def _left():
+    """The figure x where the slide's left margin falls (notes and legends start there)."""
+    return T.MARGIN / _W()
+
+
+class size:
+    """with charts.size(w, h): draw the charts inside at w x h px (a chart beside a slide's side panel)."""
+
+    def __init__(self, w=T.PIC_W, h=T.PIC_H):
+        self.w, self.h = w, h
+
+    def __enter__(self):
+        self.old = list(SIZE)
+        SIZE[:] = [self.w, self.h]
+
+    def __exit__(self, *a):
+        SIZE[:] = self.old
 
 
 def _fig():
-    fig = plt.figure(figsize=(T.PIC_W / 100, T.PIC_H / 100), dpi=100)
+    fig = plt.figure(figsize=(_W() / 100, _H() / 100), dpi=100)
     return fig
 
 
@@ -32,14 +59,45 @@ def _png(fig) -> Image.Image:
     plt.close(fig)
     buf.seek(0)
     im = Image.open(buf).convert("RGB")
-    assert im.size == (T.PIC_W, T.PIC_H), im.size
+    assert im.size == (_W(), _H()), im.size
     return im
+
+
+def _two_line_labels(ax, rows, px_main=38, px_sub=34, gap_px=22):
+    """Row labels in two lines, drawn by hand: the row's name (ink, semibold if emphasized) and under it its sub
+    (gray), right-aligned just left of the axes. Rows without a sub keep one line."""
+    import matplotlib.transforms as mtrans
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([""] * len(rows))
+    tr = mtrans.blended_transform_factory(ax.transAxes, ax.transData)
+    dx = -gap_px / (ax.get_position().width * _W())
+    for i, r in enumerate(rows):
+        w = "semibold" if r.get("emph") else "regular"
+        if r.get("sub"):
+            ax.text(dx, i, _t(r["label"]), transform=tr, ha="right", va="bottom", fontsize=T.pt(px_main), color=T.INK,
+                    fontweight=w)
+            ax.text(dx, i + 0.04, _t(r["sub"]), transform=tr, ha="right", va="top", fontsize=T.pt(px_sub),
+                    color=T.INK2)
+        else:
+            ax.text(dx, i, _t(r["label"]), transform=tr, ha="right", va="center", fontsize=T.pt(px_main),
+                    color=T.INK, fontweight=w)
+
+
+def _auto_left(labels, px, weight="regular"):
+    """The axes' left edge (a figure fraction) that leaves room for the longest row label at px, from the margin."""
+    w = max(T.font(px, weight).getlength(line) for lab in labels for line in str(lab).split("\n"))
+    return (T.MARGIN + w + 30) / _W()
+
+
+def _label_texts(rows):
+    """The strings a row's label takes: its name and its sub (sized at 38 and 34 px)."""
+    return [r["label"] for r in rows] + [r["sub"] for r in rows if r.get("sub")]
 
 
 def _rows_axes(fig, n, left=0.30, right=0.94, top=0.93, bottom=0.16, pitch=150):
     """Axes for n rows: at most `pitch` px a row, so two rows don't spread over the whole picture."""
     h = top - bottom
-    want = n * pitch / T.PIC_H
+    want = n * pitch / _H()
     if want < h:
         top = top - (h - want) * 0.35
         bottom = top - want
@@ -56,7 +114,7 @@ def _rbar(ax, y, x0, x1, color, h=0.34, px=30):
     """A bar from x0 to x1 with rounded ends (a range, or a task on a calendar): a round-capped line `px` thick, inset
     by the cap's radius so the rounded ends stop at x0 and x1."""
     xr = ax.get_xlim()
-    r = (px / 2) * (xr[1] - xr[0]) / (ax.get_position().width * T.PIC_W)
+    r = (px / 2) * (xr[1] - xr[0]) / (ax.get_position().width * _W())
     a_, b_ = x0 + r, x1 - r
     if b_ <= a_:
         ax.plot([(x0 + x1) / 2], [y], marker="o", ms=px * 72 / 100, color=color, mew=0, zorder=2)
@@ -67,8 +125,8 @@ def _rbar(ax, y, x0, x1, color, h=0.34, px=30):
 def _bar0(ax, y, value, color, px=30):
     """A bar from the baseline: square at zero, rounded at the data end."""
     xr, yr = ax.get_xlim(), ax.get_ylim()
-    r = (px / 2) * (xr[1] - xr[0]) / (ax.get_position().width * T.PIC_W)
-    h = px * abs(yr[1] - yr[0]) / (ax.get_position().height * T.PIC_H)
+    r = (px / 2) * (xr[1] - xr[0]) / (ax.get_position().width * _W())
+    h = px * abs(yr[1] - yr[0]) / (ax.get_position().height * _H())
     if value > 2 * r:
         ax.barh(y, value - r, height=h, color=color, zorder=2, lw=0)
         ax.plot([value - r * 1.02, value - r], [y, y], color=color, lw=px * 72 / 100, solid_capstyle="round", zorder=2)
@@ -91,6 +149,8 @@ def range_bars(rows, xlabel="", xlim=None, fmt="${:,.0f}", ticks=None, tick_labe
     bands: (x0, x1, text) washed ranges behind the bars (a band the values are read against), named above the axes.
     """
     n = len(rows)
+    if left == "auto":
+        left = _auto_left(_label_texts(rows), 38, "semibold" if any(r.get("emph") for r in rows) else "regular")
     fig = _fig()
     ax = _rows_axes(fig, n, left=left, top=top, pitch=pitch,
                     bottom=bottom if bottom is not None else (0.22 if (note and xlabel) else 0.16))
@@ -109,11 +169,14 @@ def range_bars(rows, xlabel="", xlim=None, fmt="${:,.0f}", ticks=None, tick_labe
                                     else fmt.format(r["low"]))
             ax.text(r["high"] + gap, i, _t(txt), va="center", ha="left", fontsize=FS,
                     color=T.INK, fontweight="semibold" if r.get("emph") else "regular")
-    ax.set_yticks(range(n))
-    ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=FS_BIG, color=T.INK)
-    for i, r in enumerate(rows):
-        if r.get("emph"):
-            ax.get_yticklabels()[i].set_fontweight("semibold")
+    if any(r.get("sub") for r in rows):
+        _two_line_labels(ax, rows)
+    else:
+        ax.set_yticks(range(n))
+        ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=FS_BIG, color=T.INK)
+        for i, r in enumerate(rows):
+            if r.get("emph"):
+                ax.get_yticklabels()[i].set_fontweight("semibold")
     if ticks is not None:
         ax.set_xticks(ticks)
         if tick_labels is not None:
@@ -127,7 +190,7 @@ def range_bars(rows, xlabel="", xlim=None, fmt="${:,.0f}", ticks=None, tick_labe
                 fontweight="semibold")
     ax.set_xlabel(_t(xlabel), labelpad=14)
     if note:
-        fig.text(LEFT, 0.035, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom", linespacing=1.35)
+        fig.text(_left(), 0.035, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom", linespacing=1.35)
     return _png(fig)
 
 
@@ -136,6 +199,9 @@ def bars(rows, xlabel="", fmt="{:,.0f}", xlim=None, marks=(), left=0.30, note=No
     """Horizontal bars from zero, one hue; the emphasized row in the accent, the rest gray; the value at the tip
     (or right of `label_min_x`, so that no value is written across a reference line the bars are read against)."""
     n = len(rows)
+    if left == "auto":
+        left = _auto_left(_label_texts(rows), label_px or 38,
+                          "semibold" if any(r.get("emph") for r in rows) else "regular")
     fig = _fig()
     ax = _rows_axes(fig, n, left=left, top=top, pitch=pitch,
                     bottom=bottom if bottom is not None else (0.22 if (note and xlabel) else 0.16))
@@ -148,17 +214,21 @@ def bars(rows, xlabel="", fmt="{:,.0f}", xlim=None, marks=(), left=0.30, note=No
         ax.text(max(r["value"], label_min_x or 0) + gap, i, _t(r.get("text") or (fmt.format(r["value"]) + unit)),
                 va="center", ha="left",
                 fontsize=FS, color=T.INK, fontweight="semibold" if r.get("emph") else "regular")
-    ax.set_yticks(range(n))
-    ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=T.pt(label_px) if label_px else FS_BIG, color=T.INK)
-    for i, r in enumerate(rows):
-        if r.get("emph"):
-            ax.get_yticklabels()[i].set_fontweight("semibold")
+    if any(r.get("sub") for r in rows):
+        _two_line_labels(ax, rows, px_main=label_px or 38)
+    else:
+        ax.set_yticks(range(n))
+        ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=T.pt(label_px) if label_px else FS_BIG,
+                           color=T.INK)
+        for i, r in enumerate(rows):
+            if r.get("emph"):
+                ax.get_yticklabels()[i].set_fontweight("semibold")
     for x, text in marks:
         ax.axvline(x, color=T.INK, lw=2, zorder=3)
         ax.text(x, -0.62, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK, fontweight="semibold")
     ax.set_xlabel(_t(xlabel), labelpad=14)
     if note:
-        fig.text(LEFT, 0.035, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom", linespacing=1.35)
+        fig.text(_left(), 0.035, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom", linespacing=1.35)
     return _png(fig)
 
 
@@ -171,6 +241,8 @@ def gantt(tasks, ticks, tick_labels, xlim, marks=(), left=0.33, legend=("on the 
     shade: (x0, x1, text) a washed band (holidays).
     """
     n = len(tasks)
+    if left == "auto":
+        left = _auto_left([t["label"] for t in tasks], 34, "semibold")
     fig = _fig()
     ax = _rows_axes(fig, n, left=left, top=0.86, bottom=0.14)
     ax.set_xlim(*xlim)
@@ -210,10 +282,10 @@ def gantt(tasks, ticks, tick_labels, xlim, marks=(), left=0.33, legend=("on the 
             h.append(mlines.Line2D([], [], color=T.MUTED, lw=3, solid_capstyle="round", label=legend[2]))
         if shade:
             h.append(mpatches.Patch(facecolor=T.WASH, edgecolor=T.AXIS, label=shade[0][2]))
-        fig.legend(handles=h, loc="upper left", bbox_to_anchor=(LEFT - 0.005, 1.0), ncol=len(h), fontsize=FS,
+        fig.legend(handles=h, loc="upper left", bbox_to_anchor=(_left() - 0.005, 1.0), ncol=len(h), fontsize=FS,
                    handlelength=1.2, columnspacing=1.8)
     if note:
-        fig.text(LEFT, 0.025, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
+        fig.text(_left(), 0.025, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
     return _png(fig)
 
 
@@ -266,6 +338,8 @@ def stacked_bars(rows, series, xlim=None, ticks=None, tick_labels=None, left=0.2
     import matplotlib.patches as mpatches
     colors = colors or [T.BLUE, T.ORANGE, T.AQUA, T.YELLOW]
     n = len(rows)
+    if left == "auto":
+        left = _auto_left(_label_texts(rows), 38, "semibold")
     fig = _fig()
     ax = _rows_axes(fig, n, left=left, top=0.86, bottom=0.15, pitch=118)
     hi = max(r.get("high") or sum(r["parts"]) for r in rows)
@@ -273,8 +347,8 @@ def stacked_bars(rows, series, xlim=None, ticks=None, tick_labels=None, left=0.2
     ax.set_xlim(*xlim)
     px = 34
     yr = ax.get_ylim()
-    h = px * abs(yr[1] - yr[0]) / (ax.get_position().height * T.PIC_H)
-    gap = 2 * (xlim[1] - xlim[0]) / (ax.get_position().width * T.PIC_W)        # 2 px in data units
+    h = px * abs(yr[1] - yr[0]) / (ax.get_position().height * _H())
+    gap = 2 * (xlim[1] - xlim[0]) / (ax.get_position().width * _W())        # 2 px in data units
     for i, r in enumerate(rows):
         x = 0.0
         for j, v in enumerate(r["parts"]):
@@ -287,11 +361,14 @@ def stacked_bars(rows, series, xlim=None, ticks=None, tick_labels=None, left=0.2
         end = max(total, r.get("high") or 0)
         ax.text(end + (xlim[1] - xlim[0]) * 0.012, i, _t(r["text"]), va="center", ha="left", fontsize=FS, color=T.INK,
                 fontweight="semibold" if r.get("emph") else "regular")
-    ax.set_yticks(range(n))
-    ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=FS_BIG, color=T.INK)
-    for i, r in enumerate(rows):
-        if r.get("emph"):
-            ax.get_yticklabels()[i].set_fontweight("semibold")
+    if any(r.get("sub") for r in rows):
+        _two_line_labels(ax, rows)
+    else:
+        ax.set_yticks(range(n))
+        ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=FS_BIG, color=T.INK)
+        for i, r in enumerate(rows):
+            if r.get("emph"):
+                ax.get_yticklabels()[i].set_fontweight("semibold")
     if ticks is not None:
         ax.set_xticks(ticks)
         if tick_labels is not None:
@@ -299,10 +376,10 @@ def stacked_bars(rows, series, xlim=None, ticks=None, tick_labels=None, left=0.2
     ax.set_xlabel(_t(xlabel), labelpad=12)
     hnd = [mpatches.Patch(color=colors[j], label=s) for j, s in enumerate(series)]
     hnd.append(mpatches.Patch(color=T.MUTED, label="up to the high estimate"))
-    fig.legend(handles=hnd, loc="upper left", bbox_to_anchor=(LEFT - 0.005, 1.0), ncol=len(hnd), fontsize=FS,
+    fig.legend(handles=hnd, loc="upper left", bbox_to_anchor=(_left() - 0.005, 1.0), ncol=len(hnd), fontsize=FS,
                handlelength=1.0, handleheight=0.8, columnspacing=1.6)
     if note:
-        fig.text(LEFT, 0.025, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
+        fig.text(_left(), 0.025, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
     return _png(fig)
 
 
@@ -324,8 +401,8 @@ def power_ladder(rows, marks=(), xlim=(0, 560), xlabel="", note=None, left=0.17)
     ax.grid(axis="x")
     ax.set_axisbelow(True)
     px = 46
-    h = px * n * 1.07 / (ax.get_position().height * T.PIC_H)
-    gap = 2 * (xlim[1] - xlim[0]) / (ax.get_position().width * T.PIC_W)
+    h = px * n * 1.07 / (ax.get_position().height * _H())
+    gap = 2 * (xlim[1] - xlim[0]) / (ax.get_position().width * _W())
     for i, r in enumerate(rows):
         zones = [(xlim[0], r["lo"], T.GRID, "lack of fusion"),
                  (r["lo"], r["hi"], T.ACCENT, f"usable: {r['lo']:.0f}–{r['hi']:.0f} W"),
@@ -346,7 +423,7 @@ def power_ladder(rows, marks=(), xlim=(0, 560), xlabel="", note=None, left=0.17)
         ax.text(x, -0.66, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK, fontweight="semibold")
     ax.set_xlabel(_t(xlabel), labelpad=12)
     if note:
-        fig.text(LEFT, 0.025, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
+        fig.text(_left(), 0.025, _t(note), fontsize=FS, color=T.INK2, ha="left", va="bottom")
     return _png(fig)
 
 
@@ -403,3 +480,133 @@ if __name__ == "__main__":                       # a look at each form with made
           ticks=[0, 7, 14, 21, 28], tick_labels=["Dec 14", "Dec 21", "Dec 28", "Jan 4", "Jan 11"], xlim=(-0.5, 33),
           marks=[(21, "3 weeks")], shade=[(10, 12, "holiday"), (17, 19, "holiday")]).save("/tmp/dv/test/c_gantt.png")
     print("ok")
+
+
+# ------------------------------------------------------------------------------------------------ labels above bars
+# For rows with long names (a configuration's letter, machine, laser and parts route), each row's name goes on its
+# own line above its bar, and the bars use the whole width of the picture. v3 (PR 414).
+BAR_DY = 0.17                 # the bar's center, below the row's middle (data units of one row)
+
+
+def _above_axes(fig, n, pitch=112, top=0.90, bottom=None, right=0.96):
+    """Axes for n rows of (name line, bar), from the slide's left margin, `pitch` px a row."""
+    h = n * pitch / _H()
+    if bottom is None:
+        bottom = top - h
+    ax = fig.add_axes([_left(), bottom, right - _left(), top - bottom])
+    ax.set_ylim(n - 0.5, -0.5)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_yticks([])
+    ax.grid(axis="x")
+    ax.set_axisbelow(True)
+    return ax
+
+
+def _names_above(ax, rows, px=36, px_sub=34):
+    """Each row's name (ink; semibold where emphasized) and its sub (gray), on one line at the top of its row."""
+    import matplotlib.transforms as mtrans
+    tr = mtrans.blended_transform_factory(ax.transAxes, ax.transData)
+    aw = ax.get_position().width * _W()
+    for i, r in enumerate(rows):
+        w = "semibold" if r.get("emph") else "regular"
+        bb = dict(facecolor=T.SURFACE, edgecolor="none", pad=1.5)        # a reference line passes behind the name
+        ax.text(0, i - 0.47, _t(r["label"]), transform=tr, ha="left", va="top", fontsize=T.pt(px), color=T.INK,
+                fontweight=w, bbox=bb, zorder=6)
+        if r.get("sub"):
+            x = (T.font(px, w).getlength(r["label"]) + 18) / aw
+            ax.text(x, i - 0.47 + (px - px_sub) * 0.6 / 112, _t("· " + r["sub"]), transform=tr, ha="left", va="top",
+                    fontsize=T.pt(px_sub), color=T.INK2, bbox=bb, zorder=6)
+
+
+def ranges_above(rows, xlim, ticks=None, tick_labels=None, marks=(), xlabel="", pitch=112, top=0.90, bottom=None,
+                 fmt="{:,.0f}", bands=()):
+    """Low-high ranges with each row's name above its bar (rows: label, sub, low, high, text, emph, est).
+    bands: (x0, x1, text, color) washed ranges behind the bars, named above the axes."""
+    n = len(rows)
+    fig = _fig()
+    ax = _above_axes(fig, n, pitch=pitch, top=top, bottom=bottom)
+    ax.set_xlim(*xlim)
+    for x0, x1, text, *color in bands:
+        ax.axvspan(x0, x1, color=color[0] if color else T.GRID, zorder=0, lw=0)
+        ax.text((x0 + x1) / 2, -0.55, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK,
+                fontweight="semibold")
+    gap = (xlim[1] - xlim[0]) * 0.012
+    for i, r in enumerate(rows):
+        color = T.ACCENT if r.get("emph") else T.MUTED
+        _rbar(ax, i + BAR_DY, r["low"], r["high"], color, px=28)
+        txt = r.get("text") or f"{fmt.format(r['low'])} to {fmt.format(r['high'])}"
+        ax.text(r["high"] + gap, i + BAR_DY, _t(txt), va="center", ha="left", fontsize=FS, color=T.INK,
+                fontweight="semibold" if r.get("emph") else "regular")
+    _names_above(ax, rows)
+    if ticks is not None:
+        ax.set_xticks(ticks)
+        if tick_labels is not None:
+            ax.set_xticklabels([_t(x) for x in tick_labels])
+    for x, text in marks:
+        ax.axvline(x, color=T.INK, lw=2, zorder=3)
+        ax.text(x, -0.55, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK, fontweight="semibold")
+    if xlabel:
+        ax.set_xlabel(_t(xlabel), labelpad=12)
+    return _png(fig)
+
+
+def bars_above(rows, xlim, ticks=None, marks=(), xlabel="", pitch=112, top=0.90, bottom=None, label_min_x=None):
+    """Bars from zero with each row's name above its bar (rows: label, sub, value, text, emph)."""
+    n = len(rows)
+    fig = _fig()
+    ax = _above_axes(fig, n, pitch=pitch, top=top, bottom=bottom)
+    ax.set_xlim(*xlim)
+    gap = (xlim[1] - xlim[0]) * 0.012
+    for i, r in enumerate(rows):
+        color = T.ACCENT if r.get("emph") else T.MUTED
+        _bar0(ax, i + BAR_DY, r["value"], color, px=28)
+        ax.text(max(r["value"], label_min_x or 0) + gap, i + BAR_DY, _t(r["text"]), va="center", ha="left",
+                fontsize=FS, color=T.INK, fontweight="semibold" if r.get("emph") else "regular")
+    _names_above(ax, rows)
+    if ticks is not None:
+        ax.set_xticks(ticks)
+    for x, text in marks:
+        ax.axvline(x, color=T.INK, lw=2, zorder=3)
+        ax.text(x, -0.55, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK, fontweight="semibold")
+    if xlabel:
+        ax.set_xlabel(_t(xlabel), labelpad=12)
+    return _png(fig)
+
+
+def stacked_above(rows, series, xlim, ticks=None, tick_labels=None, colors=None, xlabel="", pitch=112, top=0.84,
+                  bottom=None, legend=True):
+    """Bars split into kinds (the low estimate) and a thin gray run to the high estimate, each row's name above its
+    bar; a legend across the top (rows: label, sub, parts, high, text, emph)."""
+    import matplotlib.patches as mpatches
+    colors = colors or [T.BLUE, T.ORANGE, T.AQUA, T.YELLOW]
+    n = len(rows)
+    fig = _fig()
+    ax = _above_axes(fig, n, pitch=pitch, top=top, bottom=bottom)
+    ax.set_xlim(*xlim)
+    yr = ax.get_ylim()
+    h = 28 * abs(yr[1] - yr[0]) / (ax.get_position().height * _H())
+    g2 = 2 * (xlim[1] - xlim[0]) / (ax.get_position().width * _W())
+    for i, r in enumerate(rows):
+        x = 0.0
+        for j, v in enumerate(r["parts"]):
+            ax.barh(i + BAR_DY, max(v - g2, 0), left=x, height=h, color=colors[j], lw=0, zorder=2)
+            x += v
+        if r.get("high") and r["high"] > x:
+            ax.plot([x + g2, r["high"]], [i + BAR_DY] * 2, color=T.MUTED, lw=6, solid_capstyle="round", zorder=1)
+        end = max(x, r.get("high") or 0)
+        ax.text(end + (xlim[1] - xlim[0]) * 0.012, i + BAR_DY, _t(r["text"]), va="center", ha="left", fontsize=FS,
+                color=T.INK, fontweight="semibold" if r.get("emph") else "regular")
+    _names_above(ax, rows)
+    if ticks is not None:
+        ax.set_xticks(ticks)
+        if tick_labels is not None:
+            ax.set_xticklabels([_t(x) for x in tick_labels])
+    if xlabel:
+        ax.set_xlabel(_t(xlabel), labelpad=12)
+    if legend:
+        hnd = [mpatches.Patch(color=colors[j], label=s) for j, s in enumerate(series)]
+        hnd.append(mpatches.Patch(color=T.MUTED, label="to the high end"))
+        fig.legend(handles=hnd, loc="upper left", bbox_to_anchor=(_left() - 0.008, 1.0), ncol=len(hnd), fontsize=FS,
+                   handlelength=0.9, handleheight=0.8, columnspacing=1.1, handletextpad=0.5)
+    return _png(fig)

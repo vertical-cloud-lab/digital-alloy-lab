@@ -1,13 +1,13 @@
 alternative,milestone,weeks_low,weeks_high,date_early,date_late,note,source,status
-FT-0 single-track bench,FIRST TRACKS,2.5,6.8,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
-FT-1 purge-box LPBF (stages on one PO),FIRST TRACKS,3.2,8.9,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
-FT-1 purge-box LPBF (stages on one PO),FIRST COUPONS,4.2,10.9,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
-FT-1 purge-box LPBF (stages on one PO),FIRST BARS,4.6,11.9,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
-FT-1 purge-box LPBF (stages on PCards),FIRST TRACKS,3.2,8.9,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
-FT-1 purge-box LPBF (stages on PCards),FIRST COUPONS,4.2,10.9,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
-FT-1 purge-box LPBF (stages on PCards),FIRST BARS,4.6,11.9,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
-"FT-1V same, in a stock vacuum chamber",FIRST TRACKS,4.2,11.8,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
-"FT-1V same, in a stock vacuum chamber",FIRST COUPONS,5.2,13.8,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
+FT-0 single-track bench,FIRST TRACKS,2.6,7.1,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
+FT-1 purge-box LPBF (stages on one PO),FIRST TRACKS,3.4,9.3,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
+FT-1 purge-box LPBF (stages on one PO),FIRST COUPONS,4.4,11.3,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
+FT-1 purge-box LPBF (stages on one PO),FIRST BARS,4.8,12.3,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
+FT-1 purge-box LPBF (stages on PCards),FIRST TRACKS,3.4,9.3,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
+FT-1 purge-box LPBF (stages on PCards),FIRST COUPONS,4.4,11.3,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
+FT-1 purge-box LPBF (stages on PCards),FIRST BARS,4.8,12.3,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
+"FT-1V same, in a stock vacuum chamber",FIRST TRACKS,4.4,12.2,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
+"FT-1V same, in a stock vacuum chamber",FIRST COUPONS,5.4,14.2,,,as committed 2026-12-10,desktop-lpbf/fast-track/out/summary.md: Schedule,computed
 FT-0 single-track bench,FIRST TRACKS,2.6,7.1,,,recomputed today on fab/out/hours.json as merged; used in machines.csv,desktop-lpbf/fast-track/fast_track.py: schedule(),computed
 FT-1 purge-box LPBF (stages on one PO),FIRST TRACKS,3.4,9.3,,,recomputed today on fab/out/hours.json as merged; used in machines.csv,desktop-lpbf/fast-track/fast_track.py: schedule(),computed
 FT-1 purge-box LPBF (stages on one PO),FIRST COUPONS,4.4,11.3,,,recomputed today on fab/out/hours.json as merged; used in machines.csv,desktop-lpbf/fast-track/fast_track.py: schedule(),computed

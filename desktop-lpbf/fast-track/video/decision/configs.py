@@ -1,14 +1,17 @@
 """The six configurations the video compares, each computed from data/*.csv (PR 294).
 
-A is the plan as written. B changes its parts route, C, D and E change B's laser, and F changes A's machine, so a
-difference in the table has one cause:
+A is the execution plan as written (2026-12-11). B changes its parts route, C, D and E change B's laser, and F
+changes A's machine, so a difference in the table has one cause. Since 2026-12-12 the plan is D's laser, IPG's
+300 W YLR-300-AC on 120 V (sourcing/2026-12-11-120v-lasers.md section 8; Sterling on PR 378), so D is the one the
+charts emphasize (PLAN):
 
-    A  as written      FT-1 (Ø40 bed, then the three-bar bed), the planned used 400 W laser, every piece machined at BYU
-    B  flat and rush   A with the flat redesign cut at OSH Cut's Priority Rush (the shop machines what stays machined)
-    C  200 W first     B with the refurbished 200 W backup on 120 V; a 500 W laser later
-    D  300 W on 120 V  B with an air-cooled IPG YLR-300-AC (used, from abroad; new is by quote)
-    E  new 500 W       B with a new PRC-made 500 W single-mode laser (by quote)
-    F  vacuum cube     FT-1V: the Ø40 bed in the vacuum cube, with the planned laser (built instead of FT-1)
+    A  400 W, machined     FT-1 (Ø40 bed, then the three-bar bed), the used 400 W laser, every piece machined at BYU
+    B  400 W, flat, rush   A with the flat redesign cut at OSH Cut's Priority Rush (the shop machines what stays machined)
+    C  200 W on 120 V      B with the refurbished 200 W backup on 120 V; a stronger laser later
+    D  the plan            B with an air-cooled IPG YLR-300-AC on 120 V: the one used unit (from abroad, as is) gives
+                           its cost and its early dates; a new one is by quote, so its dates are an estimate (fc_new)
+    E  new 500 W           B with a new PRC-made 500 W single-mode laser (by quote)
+    F  vacuum cube         FT-1V: the Ø40 bed in the vacuum cube, with the used 400 W laser (built instead of FT-1)
 
 Cost = bought parts (with the monitoring set) + made parts (stock and outside orders) + shop time at $65/h, each
 low to high as fast_track.py gives them (shop time: the low hours to the expected hours). A laser swap takes out
@@ -37,6 +40,9 @@ from facts import D, F, L, M, R, num, pair, r500, usd_range
 HERE = Path(__file__).resolve().parent
 RATE = 65.0
 PO_WAIT_WD = (10, 14)                 # a purchase order waits 10-14 working days (data/lasers.csv: payment)
+NEW_LEAD_WEEKS = (10, 12)             # a new IPG YLR: "10-12 weeks ARO" (IPG's 500 W quote; the 120 V report: probably
+                                      # the same for the YLR-300-AC, which IPG has not quoted yet): an estimate
+PLAN = "D"                            # the plan since 2026-12-12: the 300 W YLR-300-AC on 120 V
 HOLIDAYS = [dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 31), dt.date(2027, 1, 1),
             dt.date(2027, 1, 18)]
 
@@ -123,18 +129,18 @@ def build():
             k["rest"] = tuple((bought[i] - (l1, l1h)[i]) + k["made"][i] + k["shop"][i] for i in (0, 1))
         out.append(k)
 
-    cfg(id="A", name="As written", change="every piece machined at BYU",
+    cfg(id="A", name="400 W, machined", change="every piece machined at BYU",
         machine="FT-1, Ø40 then three-bar bed", laser="L1", laser_s="used 400 W", power=400, route="a",
         bought=bought, made=stock, shop=shop_mach, fc=fc_mach, fc_note="two people; one person: "
         + FA.date_s(D(R["a"]["first_coupons_one_person"])), sets="the shop",
         circuit="new 208/240 V", cooling="chiller", o2="100–1,000 ppm", pay="cards; PO for the stages",
         risk="shop hours")
-    cfg(id="B", name="Flat and rush", change="flat parts cut at rush speed",
+    cfg(id="B", name="400 W, flat at rush", change="flat parts cut at rush speed",
         machine="FT-1, Ø40 then three-bar bed", laser="L1", laser_s="used 400 W", power=400, route="b",
         bought=bought, fc=fc_flat, fc_note="two people", sets="approvals",
         circuit="new 208/240 V", cooling="chiller", o2="100–1,000 ppm", pay="cards; PO for the stages",
         risk="one used unit")
-    cfg(id="C", name="200 W first", change="the 200 W backup now, 500 W later",
+    cfg(id="C", name="200 W on 120 V", change="the 200 W backup now, a stronger laser later",
         machine="FT-1, Ø40 then three-bar bed", laser="L1b", laser_s="used 200 W", power=200, route="b",
         bought=swap("L1b"), fc=fc_flat, fc_note="two people; a 120 V 20 A circuit free for the laser",
         sets="approvals",
@@ -143,12 +149,16 @@ def build():
     po = (add_wd(order, PO_WAIT_WD[0]), add_wd(order, PO_WAIT_WD[1]))
     ship = (5, 15)                    # working days of international shipping: an estimate, the listing gives none
     d_fc = (add_wd(po[0], ship[0] + after_laser), add_wd(po[1], ship[1] + after_laser))
-    cfg(id="D", name="300 W on 120 V", change="an air-cooled 300 W laser",
-        machine="FT-1, Ø40 then three-bar bed", laser="L1v2", laser_s="used 300 W", power=300, route="b",
-        bought=swap("L1v2"), fc=d_fc, fc_est=True,
-        fc_note="used unit on a purchase order; a new one is 10–12 weeks", sets="the laser's delivery",
+    arr_new = (po[0] + dt.timedelta(weeks=NEW_LEAD_WEEKS[0]), po[1] + dt.timedelta(weeks=NEW_LEAD_WEEKS[1]))
+    d_new = (add_wd(arr_new[0], after_laser), add_wd(arr_new[1], after_laser))
+    cfg(id="D", name="The plan: 300 W on 120 V", change="an air-cooled 300 W laser on 120 V",
+        machine="FT-1, Ø40 then three-bar bed", laser="L1v2", laser_s="300 W on 120 V", power=300, route="b",
+        bought=swap("L1v2"), fc=d_fc, fc_est=True, fc_new=d_new, arr_new=arr_new,
+        fc_note=("the used unit on a purchase order, shipped from abroad; a new one from IPG: "
+                 f"{NEW_LEAD_WEEKS[0]}–{NEW_LEAD_WEEKS[1]} weeks after the order (estimate)"),
+        sets="the laser's delivery",
         circuit="120 V, 20 A", cooling="air", o2="100–1,000 ppm", pay="PO for the laser",
-        risk="sold as is")
+        risk="used: sold as is; new: no quote yet")
     cfg(id="E", name="New 500 W", change="a new PRC-made 500 W laser",
         machine="FT-1, Ø40 then three-bar bed", laser="L1p1", laser_s="new 500 W", power=500, route="b",
         bought=None, fc=None, fc_est=True, fc_note="by quote: no price or lead time yet",
@@ -169,6 +179,15 @@ def build():
     for c in out:
         c["bed"] = "5 cubes" if c["id"] == "F" else "5 cubes, then 3 bars"
         c["spot"] = num(L[c["laser"]].get("spot_um_f254"))
+        c["stage"] = "FT-1V (vacuum cube)" if c["id"] == "F" else "FT-1"
+        c["route_s"] = {"a": "machined at BYU", "b": "flat parts at rush"}[c["route"]]
+        laser = {"A": "used 400 W", "B": "used 400 W", "C": "used 200 W on 120 V", "D": "300 W on 120 V",
+                 "E": "new PRC 500 W", "F": "used 400 W"}[c["id"]]
+        c["laser_long"] = laser
+        # follow-up on PR 378 (2026-12-12): every configuration named with its machine as well as its letter
+        c["label"] = f"{c['id']}: {c['stage']}, {laser}"
+        c["sub"] = c["route_s"] + (" · the plan" if c["id"] == PLAN else "")
+        c["full"] = f"{c['id']}: {c['stage']}, {laser}, {c['route_s']}"
     return out
 
 

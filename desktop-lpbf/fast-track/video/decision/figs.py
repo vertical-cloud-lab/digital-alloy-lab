@@ -14,7 +14,8 @@ import facts as FA
 from facts import (D, F, L, M, R, SC, date_s, num, r500, say_date, say_k, say_range, say_usd, usd, usd_range, wk)
 
 PENDING: list[str] = []            # slides still waiting for an input (none may remain in the final render)
-RECO = "B"                         # the recommended configuration (highlighted in the charts and tables)
+RECO = CF.PLAN                     # v3: the plan since Dec 12, D (highlighted in the charts and tables)
+LEAN = FA.FT / "lean" / "out" / "summary.json"
 
 
 def pending(id, chapter, title, narration, what):
@@ -31,16 +32,17 @@ def days(d: dt.date) -> float:
 def answer_tiles():
     return dict(tiles=[
         dict(label="Machine", value="FT-0, then FT-1", note="the Ø40 bed first; the three-bar bed after its gas check"),
-        dict(label="Laser", value="used 400 W",
-             note="if its seller has it and circuit 1PA-3,5 is free; otherwise the 200 W on 120 V"),
+        dict(label="Laser: the plan since Dec 12", value="300 W on 120 V", highlight=True,
+             note="IPG's air-cooled YLR-300-AC: no chiller, no two-pole circuit"),
         dict(label="Made parts", value="flat, cut at rush", note="the BYU shop machines the rest"),
-    ], foot="The rest of the video shows why, and when a different choice would win.")
+    ], foot="The laser's delivery then sets the date. The video shows the evidence, what each chart rests on, and "
+            "when another choice would be faster.")
 
 
 def answer_narration():
-    return ("The short answer: build FT-0 and grow it into FT-1. Buy the planned used 400 watt laser if its seller "
-            "still has it and the room's two-pole circuit is free. Otherwise, start with the 200 watt laser on "
-            "120 volts. And have the flat parts cut at rush speed. Here is why.")
+    return ("The short answer, as of December 12: build FT-0 and grow it into FT-1, on 120 volts, with IPG's "
+            "air-cooled 300 watt laser. Have the flat parts cut at rush speed. The laser's delivery then sets the "
+            "date, so the video also shows when another choice would be faster. Here is the evidence.")
 
 
 # ------------------------------------------------------------------------------------------------ machines
@@ -166,33 +168,33 @@ def circuits(lid):
 
 
 def cooling_title():
-    return (f"The planned 400 W laser needs {circuits('L1')} circuits and most likely a chiller; the air-cooled "
-            f"300 W needs {circuits('L1v1')} ordinary circuits")
+    return (f"The plan's 300 W laser needs {circuits('L1v1')} ordinary circuits and no chiller; the used 400 W needs "
+            f"{circuits('L1')} and most likely a chiller")
 
 
 def cooling_table():
     def row(label, lid, supply, circuit, cooling):
         n = circuits(lid)
         return dict(label=label, cells=[supply, circuit, cooling, (str(n), "good" if n == 2 else "warn")])
-    return dict(cols=["Supply", "Laser's circuit", "Cooling", "Circuits in all"], label_w=440, row_h=118, rows=[
-        row("Planned 400 W, used", "L1", "200–240 V", ("new 208/240 V", "warn"), ("water, likely", "warn")),
-        row("200 W backup", "L1b", "110–230 V *", ("120 V, 20 A", "good"), ("water, probably", "warn")),
-        row("300 W, air-cooled", "L1v1", "100–240 V", ("120 V, 20 A", "good"), ("air", "good")),
+    return dict(cols=["Supply", "Laser's circuit", "Cooling", "Circuits in all"], label_w=440, row_h=104,
+                highlight_row=0, rows=[
+        row("The plan: 300 W, air-cooled", "L1v1", "100–240 V", ("120 V, 20 A", "good"), ("air", "good")),
+        row("Used 400 W (B)", "L1", "200–240 V", ("new 208/240 V", "warn"), ("water, likely", "warn")),
+        row("200 W backup (C)", "L1b", "110–230 V *", ("120 V, 20 A", "good"), ("water, probably", "warn")),
         row("Used 500 W, air-cooled", "L1c", "sources differ", ("new 208/240 V", "warn"), ("air", "good")),
-        row("New PRC 500 W", "L1p1", "220 V", ("new 208/240 V", "warn"), ("water", "warn")),
+        row("New PRC 500 W (E)", "L1p1", "220 V", ("new 208/240 V", "warn"), ("water", "warn")),
     ], foot="* by the model's data sheet: this unit's label has not been read. Circuits in all: the laser's own, "
-            f"the machine's 120 V outlet, and one for a chiller ({usd_range(*F('chiller.price'))}, an estimate). "
-            "On 120 V the laser's circuit is one of the room's six if Facilities frees it, or a new single-pole "
-            "circuit.")
+            f"the machine's 120 V outlet, and one for a chiller ({usd_range(*F('chiller.price'))}, an estimate).",
+        ref="hand calculation from rated inputs · analysis/out/configurations/power/README.md")
 
 
 def cooling_narration():
-    lo, hi = F("chiller.price")
-    return ("So the circuit and the cooling come with the laser. The planned 400 watt laser needs three circuits: "
-            "the two-pole one, the machine's outlet, and one for the chiller it most likely needs. The 200 watt "
-            "backup runs on 120 volts, but probably needs a chiller too. The air-cooled 300 watt laser needs two "
-            "ordinary circuits and no chiller. But on 120 volts the laser still needs a 20 amp circuit of its "
-            "own: one of the room's six, if Facilities frees it, or a new single-pole circuit.")
+    return ("So the circuit and the cooling come with the laser. These counts are sums of rated inputs, not a "
+            "simulation. The plan's air-cooled 300 watt laser draws 8.8 amps at 120 volts: it needs a 20 amp circuit "
+            "of its own, one of the room's six if Facilities frees it or a new single-pole circuit, plus the "
+            "machine's outlet, and no chiller. The used 400 watt laser needs three: the two-pole one, the machine's "
+            "outlet, and one for the chiller it most likely needs. The 200 watt backup runs on 120 volts, but "
+            "probably needs a chiller too.")
 
 
 # ------------------------------------------------------------------------------------------------ made parts
