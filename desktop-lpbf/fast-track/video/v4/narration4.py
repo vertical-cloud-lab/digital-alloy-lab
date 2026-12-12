@@ -215,7 +215,10 @@ def mix(lengths):
     import pyloudnorm as pyln
     import soundfile as sf
     info = json.load(open(os.path.join(OUTD, "narration.json")))
-    placed = {}
+    mp = os.path.join(OUTD, "narration_mix.json")      # a mix of some chapters keeps the others' rows
+    placed = json.load(open(mp)) if os.path.exists(mp) else {}
+    for n in lengths:
+        placed = {k: v for k, v in placed.items() if k.split("-")[0] != str(n)}
     for n, L in lengths.items():
         track = np.zeros(int((L + 0.5) * SR), np.float32)
         end = 0.0

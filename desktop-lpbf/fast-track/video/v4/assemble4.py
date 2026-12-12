@@ -6,6 +6,7 @@ its close-up (closeup4.py). Chapters 0 and 9 are cards (cards4.py). The narratio
 chapter to the chapter's own length, so a late part can't shift the others.
 
   python assemble4.py check            # which parts exist, their lengths against the plan
+  python assemble4.py chapter 2        # one finished chapter, narrated, plus its 720p copy in out/chapters/
   python assemble4.py build            # $FT_VIDEO/v4.mp4, out/chapters.txt, out/compose.json
 """
 import json
@@ -82,6 +83,48 @@ def check():
     return ok
 
 
+def chapter(n):
+    """One finished chapter: its parts joined, its narration mixed to its length and muxed in, and a 720p copy in
+    out/chapters/ for the repository (the full-size file is $FT_VIDEO/av/ch{n}_av.mp4)."""
+    ps = PARTS[n]
+    missing = [p for p in ps if not os.path.exists(os.path.join(CH, p)) or frames_of(os.path.join(CH, p)) is None]
+    if missing:
+        print(f"ch{n}: not ready: {missing}")
+        return 1
+    tl = json.load(open(os.path.join(OUTD, "timeline.json")))
+    plan = tl.get(str(n), {}).get("length_s")
+    anim = [p for p in ps if p.startswith(f"ch{n}-")]
+    if plan and anim:
+        got = sum(frames_of(os.path.join(CH, p)) for p in anim)
+        if abs(got - plan * FPS) > 3:
+            print(f"ch{n}: the parts have {got} frames, the plan {plan * FPS:.0f}: a part is short or overlaps")
+            return 1
+    os.makedirs(os.path.join(V, "av"), exist_ok=True)
+    lst = os.path.join(V, "av", f"ch{n}.txt")
+    with open(lst, "w") as f:
+        for p in ps:
+            f.write(f"file '{os.path.join(CH, p)}'\n")
+    vid = os.path.join(V, "av", f"ch{n}_v.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid],
+                   check=True)
+    L = frames_of(vid) / FPS
+    subprocess.run([sys.executable, os.path.join(HERE, "narration4.py"), "mix", f"{n}={L:.3f}"], check=True)
+    wav = os.path.join(V, "narr", f"ch{n}.wav")
+    av = os.path.join(V, "av", f"ch{n}_av.mp4")
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", vid]
+    cmd += ["-i", wav] if os.path.exists(wav) else ["-f", "lavfi", "-t", f"{L:.3f}", "-i", "anullsrc=r=48000:cl=mono"]
+    cmd += ["-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
+            "-t", f"{L:.3f}", av]
+    subprocess.run(cmd, check=True)
+    small = os.path.join(OUTD, "chapters", f"ch{n}-720p.mp4")
+    os.makedirs(os.path.dirname(small), exist_ok=True)
+    subprocess.run(["nice", "-n", "8", "ffmpeg", "-y", "-v", "error", "-i", av, "-vf", "scale=1280:720:flags=lanczos",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "25", "-pix_fmt", "yuv420p", "-threads", "1",
+                    "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", small], check=True)
+    print(f"ch{n}: {L:.1f} s, {os.path.getsize(small) / 1e6:.1f} MB at 720p -> {small}")
+    return 0
+
+
 def build():
     os.makedirs(os.path.join(V, "av"), exist_ok=True)
     lens, comp, chapters = {}, [], []
@@ -145,4 +188,6 @@ def build():
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "chapter":                    # python assemble4.py chapter 1 [2 ...]
+        sys.exit(max(chapter(int(a)) for a in sys.argv[2:]))
     {"check": check, "build": build}[sys.argv[1]]()
