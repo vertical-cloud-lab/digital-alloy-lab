@@ -294,7 +294,7 @@ def card(ov):
 def chapters():
     out = []
     for d in sorted(FR.glob("ch*")):
-        if (d / "meta.jsonl").exists():
+        if (d / "meta.jsonl").exists() and d.name[2:].isdigit():   # #364: not a second draw's folder (ch7-from4300)
             n = int(d.name[2:])
             out.append((n, d))
     return sorted(out)
