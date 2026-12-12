@@ -17,9 +17,9 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
 | S1 + S2 | 18 | $2,366.95 | 10.3 | Dec 28 (day 14) | same |
 | through FT-0 | 33 | $4,033.53 | 23.2 | Jan 4 (day 21) | same |
 | **through FT-1, the first print** | **43** | **$4,502.06** | **27.9** | **Jan 4 (day 21)** | same |
-| FT-1T3 add-on (T3 bed) | 21 of 22 | $2,328.39 | 14.2 | Jan 6 (day 23) | same (MK-27e's wire cloth is part estimate) |
+| FT-1T3 add-on (T3 bed) | 22 | $2,385.69 | 15.1 | Jan 6 (day 23) | same |
 | FT-1V add-on | 14 | $3,885.59 | 4.5 | Jan 6 (day 23) | same |
-| all 79 pieces | 78 of 79 | $10,713.49 | 46.6 | Jan 6 (day 23) | same |
+| all 79 pieces | 79 | $10,770.79 | 47.4 | Jan 6 (day 23) | same |
 
 1. **Through FT-1, every made piece bought outside comes to $4,502 with 28 BYU hours**, each piece in hand by its
    need date ([`lean/README.md`](../../fast-track/lean/README.md)'s early-end dates). Each pick is the cheapest
@@ -114,8 +114,13 @@ as on Dec 11 ($219.05 and $466.88). Expedite was $753.46 against $821.65, so day
 expedite. No bot check or code prompt appeared. The browser signed out after each session.
 
 The catalog parts (`catalog.py`): Ruland's CL-8-A collar for MK-17 ($6.26, read through the rig because Ruland
-returns 403 to the runner), plus the dowel pins, wire cloth and Macor rod that earlier runs read
-([`out/catalog_options.csv`](out/catalog_options.csv)).
+returns 403 to the runner), plus the dowel pins, 100 mesh wire cloth and Macor rod that earlier runs read
+([`out/catalog_options.csv`](out/catalog_options.csv)). MK-27e's 12 mesh spacer cloth, the last piece without a
+price, was read through the rig at 08:38 UTC. Alcobra Metals sells a 12 × 12 in. piece for $6.90 plus a $35.00
+cutting fee ([screenshot](out/catalog/alcobra_12mesh_023_12x12.jpg)); TWP's smallest buy is its 7 ft minimum,
+$100.10 ([screenshot](out/catalog/twp_012X012S0230_36in.jpg)). Nothing was added to a cart. McMaster answered
+"Access has been restricted" ([screenshot](out/catalog/mcmaster_85385T56_restricted.jpg)) and Online Metals a
+Cloudflare check ([screenshot](out/catalog/onlinemetals_cloudflare_check.jpg)), so both stopped there.
 
 OSH Cut (`oshcut_more.py`) was read 2026-12-12 at 08:19 UTC through its public REST API, which needs no account,
 with the lean run's client ([`lean/oshcut_lean_cart.py`](../../fast-track/lean/oshcut_lean_cart.py): its
@@ -176,7 +181,7 @@ Run them in that order. The quotes themselves were run with
   [`printed/README.md`](../../fast-track/printed/README.md). The simplified pieces keep every sealing surface's
   finish (16 µin on the rod seals and the O-ring faces) and the FESH1000 that blocks 1070 nm in the camera port.
 - **Status**: `quote` for a vendor's price read from its page. `estimate` for a tier the quote could not select, a
-  prediction from the fit, a lab route, or MK-27e's unread 12-mesh price.
+  prediction from the fit, or a lab route.
 
 ## Limits
 

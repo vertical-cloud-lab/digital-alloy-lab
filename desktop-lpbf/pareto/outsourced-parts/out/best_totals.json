@@ -44,14 +44,12 @@
   ]
  },
  "FT-1T3 add-on": {
-  "n": 21,
-  "usd": 2325.84,
+  "n": 22,
+  "usd": 2383.14,
   "order_fees": 2.55,
-  "byu_h": 14.23,
+  "byu_h": 15.06,
   "lead_days": 23,
-  "missing": [
-   "MK-27e"
-  ],
+  "missing": [],
   "orders": [
    "MP-order-oshcut-standard"
   ]
@@ -66,14 +64,12 @@
   "orders": []
  },
  "all 79 pieces": {
-  "n": 78,
-  "usd": 10710.94,
+  "n": 79,
+  "usd": 10768.24,
   "order_fees": 2.55,
-  "byu_h": 46.61,
+  "byu_h": 47.44,
   "lead_days": 23,
-  "missing": [
-   "MK-27e"
-  ],
+  "missing": [],
   "orders": [
    "MP-order-oshcut-standard"
   ]
@@ -91,14 +87,12 @@
   ]
  },
  "floor: all 79 pieces": {
-  "n": 78,
-  "usd": 7752.92,
+  "n": 79,
+  "usd": 7810.22,
   "order_fees": 38.75,
-  "byu_h": 47.81,
+  "byu_h": 48.64,
   "lead_days": 23,
-  "missing": [
-   "MK-27e"
-  ],
+  "missing": [],
   "orders": [
    "MP-order-jlccnc-ups",
    "MP-order-oshcut-standard"

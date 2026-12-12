@@ -8,16 +8,16 @@ From `options.csv`: per piece, the cheapest vendor quote made with the drawing's
 | S1 + S2 | 18 | 2,364.40 | 2.55 | 2,366.95 | 10.3 | 14 | - |
 | through FT-0 | 33 | 4,030.98 | 2.55 | 4,033.53 | 23.2 | 21 | - |
 | through FT-1 (first print) | 43 | 4,499.51 | 2.55 | 4,502.06 | 27.9 | 21 | - |
-| FT-1T3 add-on | 21 | 2,325.84 | 2.55 | 2,328.39 | 14.2 | 23 | MK-27e |
+| FT-1T3 add-on | 22 | 2,383.14 | 2.55 | 2,385.69 | 15.1 | 23 | - |
 | FT-1V add-on | 14 | 3,885.59 | 0.00 | 3,885.59 | 4.5 | 23 | - |
-| all 79 pieces | 78 | 10,710.94 | 2.55 | 10,713.49 | 46.6 | 23 | MK-27e |
+| all 79 pieces | 79 | 10,768.24 | 2.55 | 10,770.79 | 47.4 | 23 | - |
 
 Floors: the same, but also taking the quotes made from the model alone (JLCCNC and SendCutSend CNC, with no tolerances, threads or finish given; JLCCNC has a person review the price within 2-4 hours) and the prints (Craftcloud, JLC3DP):
 
 | scope | pieces | parts $ | order charges $ | total $ | BYU hours | latest in hand | no in-time quote |
 |---|---|---|---|---|---|---|---|
 | through FT-1 (first print) | 43 | 2,783.02 | 38.75 | 2,821.77 | 26.2 | 21 | - |
-| all 79 pieces | 78 | 7,752.92 | 38.75 | 7,791.67 | 47.8 | 23 | MK-27e |
+| all 79 pieces | 79 | 7,810.22 | 38.75 | 7,848.97 | 48.6 | 23 | - |
 
 The price of the schedule, through FT-1 (`best_tradeoff.csv`): every piece's need date moved by the same number of days, the cheapest in-time quote with the drawing's fits picked again. 'exp' is the vendor's date; 'high' adds two business days of slip.
 
@@ -90,7 +90,7 @@ Through FT-1 with no need date (the cheapest quote of each piece, any lead): $3,
 | MK-27b | FT-1T3 | 1 | 23 | Xometry CNC, economy | 179.81 | 21 | 0.25 | 349.75 | Xometry CNC, economy $179.81, 21 d | JLCCNC, 27b-jlccnc-standard $13.57, 15 d |
 | MK-27c | FT-1T3 | 1 | 23 | Xometry CNC, economy | 214.77 | 21 | 0.25 | 421.14 | Xometry CNC, economy $214.77, 21 d | JLC3DP, 27c-print-jlc3dp-al-6061-slm-jlc3dp-chea $20.52, 21 d |
 | MK-27d | FT-1T3 | 1 | 23 | Xometry CNC, economy | 161.66 | 21 | 0.25 | 257.75 | Xometry CNC, economy $161.66, 21 d | Xometry CNC, economy $161.66, 21 d |
-| MK-27e | FT-1T3 | 1 | 23 | none in time |  |  |  |  |  $,  d |  $,  d |
+| MK-27e | FT-1T3 | 1 | 23 | Motion + Alcobra Metals, 27e-wire-cloth | 57.30 | 6 | 0.83 |  | Motion + Alcobra Metals, 27e-wire-cloth $57.3, 6 d | Motion + Alcobra Metals, 27e-wire-cloth $57.3, 6 d |
 | MK-27f | FT-1T3 | 1 | 23 | Zoro, 27f-zoro-dowel-4x12 | 8.99 | 6 | 0.1 |  | Zoro, 27f-zoro-dowel-4x12 $8.99, 6 d | Zoro, 27f-zoro-dowel-4x12 $8.99, 6 d |
 | MK-28a | FT-1T3 | 1 | 23 | SendCutSend, 28a-sendcutsend-flat | 9.62 | 3 | 0.83 | 300.59 | SendCutSend, 28a-sendcutsend-flat $9.62, 3 d | SendCutSend, 28a-sendcutsend-flat $9.62, 3 d |
 | MK-28b | FT-1T3 | 1 | 23 | SendCutSend, 28b-sendcutsend-flat | 5.82 | 3 | 0.33 | 256.18 | SendCutSend, 28b-sendcutsend-flat $5.82, 3 d | SendCutSend, 28b-sendcutsend-flat $5.82, 3 d |
