@@ -4,7 +4,8 @@ Ronnie Guymon asked under the MRS talk recording (YouTube `eUNQRj4TdqA`, 2026-12
 each side of the bed, would cut the recoat time, because the blade could then spread on every pass instead of going
 back and forth. This folder answers that with numbers for FT-1's design as it stands on
 `claude/desktop-lpbf-fast-track`: FT-1 with the three-bar (T3) plate or the Ø40 bed, and FT-1V with the Ø40. It uses
-the Ø40 hopper and its dosing as fixed in #413, and the 300 W laser's settings.
+the Ø40 hopper and its dosing as fixed in #413, and the 300 W laser's settings. FT-0 has no recoater: a person spreads
+single layers with a 48 mm bar for single tracks and pads, so the question starts at FT-1.
 
 ## Short answer
 
@@ -36,7 +37,7 @@ the Ø40 hopper and its dosing as fixed in #413, and the 300 W laser's settings.
   - **T3:** $1,000–3,000 with the doser lines, or $3,500–5,000 with the longer stage, plus 20–35 shop hours. The
     block's outside EDM sets the lead time at 6–16 working days.
 - **Commercial machines do it, for build rate.** Nikon SLM Solutions sells a patented bi-directional recoater on the
-  SLM 280 and said in 2016 that spreading both ways cuts build time by up to 30%. Eplus3D's EP-M400S and EP-M450H
+  SLM 280, and said in 2016 that spreading both ways cuts build time by 30%. Eplus3D's EP-M400S and EP-M450H
   recoat both ways too. Renishaw hides the recoat a different way (TEMPUS fires the lasers while the recoater moves)
   and says a recoat typically takes under 10 s a layer. On those machines the recoat is a large share of every
   layer. On FT-1 it mostly is not, because the small plate's heat sets the pace.
@@ -65,10 +66,10 @@ ftctl's layer loop ([`control/ftctl/supervisor.py`](../control/ftctl/supervisor.
 5. Camera ('powder'), release, dwell if the plate is hot, scan, camera, dwell.
 
 So the return lays no powder: it runs before the plate steps, with no dose and the vibrator off. It only brings the
-hopper back to the dosing park. The fast-track README's design note ([§3.3](../README.md#33-the-powder-bed): "A compliant blade copes
-with raised edges on the return") already allows for the cord touching the scanned layer on the way back. The cord crosses that layer at the
-same height it spread it at, over any raised edges and the loose powder around the parts. The DEM below shows what
-that does to the loose powder.
+hopper back to the dosing park. The fast-track README's design note ([§3.3](../README.md#33-the-powder-bed): "A
+compliant blade copes with raised edges on the return") already allows for the cord touching the scanned layer on the
+way back. The cord crosses that layer at the same height it spread it at, over any raised edges and the loose powder
+around the parts. The DEM below shows what that does to the loose powder.
 
 The parks come from the CAD ([`cad/ft_model.py`](../cad/ft_model.py) `T3["park"]`; ftctl `PARKS`):
 
@@ -113,8 +114,10 @@ table is [`out/layer_time.md`](out/layer_time.md).
 | Three bars | AlSi10Mg | 20 K low, 0.30 | 39.6 → 38.2 | 4.03 → 3.88 | 9 min |
 | Three bars | AlSi10Mg | 20 K low, 0.45 / 0.60 | 45.9 / 61.1, unchanged | 4.66 / 6.22 | 0 |
 | Three bars | AlSi10Mg | unheated, 0.30 / 0.45 | 39.6 → 38.2 | 4.03 → 3.88 | 9 min |
+| Three bars | AlSi10Mg | unheated, 0.60 | 41.1, unchanged | 4.18 | 0 |
 | Three bars | 316L | set point, 0.30–0.60 | 87–175, unchanged | 8.89–17.77 | 0 |
 | Three bars | 316L | 20 K low 0.30; unheated 0.30 / 0.45 | 52.9 → 51.4 | 5.38 → 5.23 | 9 min |
+| Three bars | 316L | 20 K low 0.45 / 0.60; unheated 0.60 | 65–97, unchanged | 6.65–9.90 | 0 |
 | Ø40 coupons | AlSi10Mg | set point, 0.30–0.60 | 15.4–30.9, unchanged | 1.43–2.86 | 0 |
 | Ø40 coupons | AlSi10Mg | 20 K low, 0.30–0.60; unheated, 0.45 / 0.60 | 8.1–16.8, unchanged | 0.75–1.56 | 0 |
 | Ø40 coupons | AlSi10Mg | unheated, 0.30 | 6.8 → 6.0 | 0.63 → 0.56 | 4 min |
@@ -146,7 +149,60 @@ low or unheated, A 0.30–0.45), 0–4 min otherwise ([`out/layer_time.md`](out/
 
 ## 3. DEM: two layers in a row
 
-(written when the 1 mm² pile's runs finish)
+[`recoat_dem.py`](recoat_dem.py) runs PR 355's spreading model unchanged, imported from
+[`desktop-lpbf/analysis/powder/`](../../analysis/powder/) (`deposit/dem.py`, `deposit/spread_dem.py`, `dem_spread.py`):
+
+- LAMMPS GRANULAR with JKR cohesion (1 mJ/m²) and a modulus softened to 1 MPa for speed;
+- the measured AlSi10Mg sizes (20–75 µm, D50 37 µm) in a 0.40 mm wide periodic strip;
+- the rough floor: 30 µm bumps over 35% of it, 10 µm proud;
+- the 3 mm silicone cord at 40 mm/s over a 40 µm gap.
+
+It spreads two layers in a row over a 4.8 mm stroke (x 2.6 to 7.4 mm) and deletes what passes a stroke's end, as the
+overflow slot would. Four sequences:
+
+| Run | Layer 1 | Between the layers | Layer 2 |
+|---|---|---|---|
+| one-sided, as FT-1 runs it | spread +X | the return −X at 104 mm/s at layer 1's height, then the 40 µm step | spread +X from a new pile |
+| one-sided, stepped first | spread +X | the 40 µm step, then the return | spread +X from a new pile |
+| two-sided | spread +X | the 40 µm step | spread −X from a new pile at the far end |
+| control | spread +X | the run restarted, the cord held still as long as a return takes | none |
+
+The piles are 1 mm² a unit width, PR 355's standard, which reaches the far edge with plenty to spare. Its layer 2 runs
+twice, from two different draws of the pile. Two smaller piles, 0.1 and 0.05 mm², run short before the far edge. The
+measures are PR 355's, over the middle of a stroke (from 1.2 mm after its start to 0.6 mm before its end): packing, the
+solid laid (solid volume per area, µm), coverage, holes (the share of the floor more than D50/2 from any grain, so gaps
+wider than D50) and Sa of the top surface. The short feed at the far edge is the solid laid in a stroke's last 0.6 mm
+over the zone's mean. The two directions are compared on both layers over x 3.8–6.2 mm, which sits inside both
+strokes' zones.
+
+**Layer 1 reproduces PR 355.** With the 1 mm² pile, layer 1 has packing 0.20, 10.9 µm of solid, 41% coverage and an
+Sa of 20.3 µm. PR 355's cord at the same gap gave 0.22, 12.1 µm, 44% and 21.2 µm.
+
+**The return, as FT-1 runs it, drags the fresh layer.** "Moved" counts grains that moved more than D50/2 (18.5 µm):
+
+| Pile (mm² a unit width) | Layer 1 as spread: solid (µm), coverage | After the return at layer 1's height | After the return with the plate stepped first | Control: restarted, cord held still |
+|---|---|---|---|---|
+| 1 | 10.9, 41% | 8.6 (−21%), 35%; 99% of grains moved, median 0.53 mm | 10.6 (−3%), 41%; 52% moved, median 22 µm | 10.9, 41%; 0.6% moved |
+| 0.1 | 6.2, 23% | 4.0 (−35%), 17%; 95% moved, median 0.41 mm | 4.8 (−22%), 20%; 43% moved, median 10 µm | 6.2, 23%; 3% moved |
+| 0.05 | 3.7, 14% | 2.2 (−42%), 9%; 93% moved, median 0.26 mm | 3.4 (−9%), 13%; 19% moved, median 0 | 3.7, 14%; 2% moved |
+
+At the height it spread the layer, the returning cord shifts nearly every grain about half a millimeter back toward
+the dose end. It takes a fifth to two-fifths of the solid out of the measured zone and smooths the top (Sa 20.3 →
+15.6 µm with the 1 mm² pile). The control, restarted with the cord still, moves under 3% of the grains by D50/2, so
+this is the return's doing, not the restart's. Stepping the plate before the return leaves layer 1 within 3–22% of
+itself: the cord still clips the tallest grains, but the median grain moves 22 µm or less.
+
+The DEM's soft contact (1 MPa) lets a spread layer spring back above the gap, and that is what the return clips here.
+The cord feels nearly the same upward push on the return as on the spread (1.4 against 1.7 N/m with the 1 mm² pile),
+so it rides on the layer rather than over it. The real machine gets to the same place by another route. Issue 388's
+FEA and DEM put the cord and its carrier about 18–20 µm above the set gap while the pile pushes on them during a
+spread, so the cord lays the layer up to two-thirds of a 30 µm layer thicker than set
+([issue 388's study](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-bed-recoater-20261212/desktop-lpbf/pareto/bed-recoater/README.md)).
+The return, at the same set height with no pile, then runs into the top of that layer. How hard it drags real grains
+depends on the silicone's grip and the grains' stiffness, which this DEM softens. On a scanned layer, the parts' tops
+have shrunk below the powder, so the cord mostly meets loose powder, raised edges and spatter.
+
+(layer 2: written when the 1 mm² pile's layer-2 runs finish)
 
 ## 4. The two-sided option
 
@@ -226,8 +282,9 @@ line's job (C). That leaves C on the T3 and B on the Ø40.
     ([`cad/README.md`](../cad/README.md)).
   - T3 layout C moves the stage 6 mm along x, to center its travel on the plate: new deck holes, or a new MK-01
     (5.2–6.8 shop hours).
-  - The X-LSM200B is about 51 mm longer (Zaber's 50.8 mm step in travel; not read from a drawing). The deck would
-    grow to ~357 mm, leaving ~22 mm to each wall. The stage shield (MK-12), the glands and MON2's port at the box ends
+  - The X-LSM200B should be about 51 mm longer, as the X-LSM150B is 50.8 mm longer than the X-LSM100B (290 against
+    239.2 mm, both from Zaber's STEP files); not read from its own drawing. The deck would grow to ~357 mm, leaving
+    ~22 mm to each wall. The stage shield (MK-12), the glands and MON2's port at the box ends
     would all need checking.
   - FT-1V's cube: layout B fits the X-LSM100B's travel as mounted (−45.8 to +55.8), but its −x park, at −42.5, is
     11 mm further out than today's −31.1. Not clash-checked against the 245 mm cassette.
@@ -316,7 +373,7 @@ scan, not the heat, paces. On FT-1 the recoat is 3.4–5.7 s, and the plate's he
 > shed each layer's heat, and the recoat happens inside that wait. So spreading on both passes would save 0 to 9
 > minutes on a 4 to 11 hour build. It would also need a second dose point and overflow on the other side, and on the
 > larger plate more stage travel than our recoater has. Big commercial machines do it (SLM Solutions sells a
-> bi-directional recoater and quotes up to 30% shorter builds), because on them the recoat is a bigger share of each
+> bi-directional recoater and has claimed 30% shorter builds), because on them the recoat is a bigger share of each
 > layer. We'll keep one-way spreading for now and revisit it if our builds become limited by scan time rather than
 > heat.
 
@@ -328,3 +385,31 @@ scan, not the heat, paces. On FT-1 the recoat is 3.4–5.7 s, and the plate's he
 | [`out/layer_time.md`](out/layer_time.md), [`.csv`](out/layer_time.csv), [`out/layer_time_doser.csv`](out/layer_time_doser.csv), [`out/ftctl_sim.csv`](out/ftctl_sim.csv) | Its tables |
 | [`layout.py`](layout.py), [`out/layout.md`](out/layout.md) | Carriage travel and block length for each two-sided layout |
 | [`recoat_dem.py`](recoat_dem.py), [`out/dem/`](out/dem/) | The two-layer DEM (§3): `DEPOSIT_WORK=/tmp/recoat-dem python recoat_dem.py drive --pile 1.0 --reps a b`, then `post` and `table`. Needs LAMMPS with GRANULAR (Ubuntu's `lammps` package, 10 Dec 2025) and `desktop-lpbf/analysis/powder/` on the path. |
+
+## 8. Done and not done
+
+**Done:**
+
+- Read FT-1's layer sequence in ftctl and the design notes: the return only repositions.
+- Timed the recoat part by part and every layer and build one-sided against two-sided at the 300 W laser's set, for
+  the Ø40 coupons, the three-bar tensile build and the Ø25 sleeve, in 54 cases of alloy, plate heat and absorptivity,
+  by hand and with ftctl's simulator (36 simulated builds). Added the case with FT-1's planned doser line.
+- Ran a two-layer DEM on PR 355's setup: one-sided as FT-1 runs it, one-sided with the plate stepped before the return,
+  and two-sided, for three pile sizes, with a restart control.
+- Worked out five layouts for both beds (travel, block, fit on the stages), and what each changes: hopper, vibrator,
+  shutter, relay, blade wear, gas, chamber space, monitoring, the Ø40 block's heaters, ftctl, cost and lead time.
+  Found what commercial machines do, with sources.
+- Recommendation, the open-items line in the fast-track README, and a draft reply for Ronnie.
+
+**Not done:**
+
+- No CAD for any two-sided layout (not a clear, cheap win), so no clash check, CFD or blade FEA with the carriage at
+  the −x end.
+- The DEM's layer 1 is loose powder only. The return in the real machine also crosses melted tracks, their raised
+  edges and spatter, which the DEM has none of. It is two layers on a 0.4 mm strip with soft contacts and a rigid
+  cord, not the steady state of many layers, and the small piles ran once each.
+- The DEM uses PR 355's 40 µm gap, not FT-1's 30 µm layers.
+- The moving-pulse dose a two-sided Ø40 needs is neither simulated nor calibrated.
+- Stepping the plate before the return is not changed in ftctl; it is left as a commissioning test.
+- The X-LSM200B's length is inferred from the series, not read from its drawing. The second doser line's price is
+  #354's estimate, and the EDM's is parts.csv's range.
