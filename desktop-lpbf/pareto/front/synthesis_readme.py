@@ -130,6 +130,7 @@ def main():
     scen = [("osh_shipped", "OSH Cut shipped, not picked up"), ("recut_pickup", "a re-cut after fit-up, picked up"),
             ("recut_shipped", "the re-cut shipped"), ("barrier_later", "barrier only for service"),
             ("cab3", "3 on the cabinet"), ("chiller", "chiller, not the loop"),
+            ("stagger10", "Xometry's second card order two weeks after its first, not one"),
             ("cool_fast", "Facilities in 2 weeks"), ("dump_fast", "EKSMA dump in stock"),
             ("field_fast", "field evaluation as assembly ends"), ("laser_ok", "the used laser passes"),
             ("all_five", "all five at once")]
@@ -151,8 +152,11 @@ def main():
             dp = b["price_ex_facility"][1] - a["price_ex_facility"][1]
             dfac = (b["price"][1] - a["price"][1]) - dp
             dh = b["weeks"][2] - a["weeks"][2]
-            cells.append(("no change" if abs(dw) < 0.005 and abs(dh) < 0.005 and abs(dp) < 250 and abs(dfac) < 250
-                          else f"{dw:+.2f} wk" + (f" (high {dh:+.1f})" if abs(dh) >= 0.05 else "") +
+            dl = b["weeks"][0] - a["weeks"][0]
+            cells.append(("no change" if abs(dw) < 0.005 and abs(dh) < 0.005 and abs(dl) < 0.05 and abs(dp) < 250
+                          and abs(dfac) < 250
+                          else f"{dw:+.2f} wk" + (f" (low {dl:+.1f})" if abs(dl) >= 0.05 else "") +
+                          (f" (high {dh:+.1f})" if abs(dh) >= 0.05 else "") +
                           (f", {'+' if dp > 0 else '-'}${abs(r500(dp)):,}" if abs(dp) >= 250 else "") +
                           (f", facility work {'+' if dfac > 0 else '-'}${abs(r500(dfac)):,}" if abs(dfac) >= 250
                            else "")))

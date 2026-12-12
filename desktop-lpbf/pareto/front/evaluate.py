@@ -198,7 +198,10 @@ def task_patch(d, t3pieces_wd=None, cube_wd=None):
         if cube:
             n = "cube frame and plates arrive (PO)"
             t[n] = (t[n][0], [], "ordered on day 0 (this design)", t[n][3])
-            if cube_wd is not None:      # an outside vendor's arrival from day 0, in parallel with the frame's
+            # an outside vendor's arrival from day 0, alongside the frame's. Xometry's quote prices the top and bottom
+            # plates (MK-13, MK-14) in its own 6061; if they must be cut from Ideal Vacuum's P108171 blanks, as their
+            # drawing says, they wait on E2 instead (no cube design is on the front; review of 2026-12-12)
+            if cube_wd is not None:
                 t["cube plates machined"] = (tuple(cube_wd), [], "cube pieces outside (Xometry), in hand", "FT-1V")
                 tr = "FT-1 -> FT-1V transfer"
                 t[tr] = (t[tr][0], t[tr][1] + ["cube frame and plates arrive (PO)"], t[tr][2], t[tr][3])

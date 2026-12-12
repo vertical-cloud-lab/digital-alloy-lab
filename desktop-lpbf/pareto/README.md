@@ -60,7 +60,7 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
   Its first E8 bars come at 6.7 weeks. Its Ø40 coupons come first, at about 6.2 weeks, but on the drawn MK-11
   nozzle, whose 32 L/min case misses R-PART-GAS at the bed's rim; the run scores only the T3 stage of a Ø40-then-T3
   point. So those coupons are a shakedown, and the bars are the real part. The gas run's Ø40 recipe nozzle (GZD40,
-  about $150–250 more with tax, with 1–2 hours to redraw MK-11a) would make the coupons a real part too; it is a cheap add, though
+  about $140–270 more with tax, with 1–2 hours to redraw MK-11a) would make the coupons a real part too; it is a cheap add, though
   the run doesn't score it.
 - **The optimizer's own knee is the same machine on the BO gas case,** about $1,000 cheaper. But that case's sheet covers
   only 67 % of the bars on the medium mesh, and the request ranks a real part above weeks and price, so R-PART-GAS is
@@ -98,8 +98,11 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
   ([`front/sensitivities.md`](front/sensitivities.md)).
   - A third review found the T3 pieces' arrival added on top of the T3 heaters' delivery (2–4 days), because the
     heaters were gated on the pieces, and the cube's pieces on top of the cube frame's. Both now run alongside. That
-    takes 0.4 weeks off the Ø40-then-T3 points' low ends and 0.6 weeks off the T3-first designs, and moves no
-    front point's expected weeks.
+    takes 0.4 weeks off the low ends of the nine two-person Ø40-then-T3 points (the one-person ones wait on their
+    Ø40 coupons) and up to 0.6 weeks off the T3-first designs (0.6 for three in four of them), and moves no front
+    point's expected weeks. The cube designs, none of them on the front, gain up to 1.8 weeks at the low end. That
+    follows Xometry's quote, which prices the cube's top and bottom plates (MK-13, MK-14) in its own 6061; if they
+    must be cut from Ideal Vacuum's blanks, as their drawing says, they wait on the cube frame as before.
   - **What the rule costs** ([`front/whatif_card.md`](front/whatif_card.md): three what-ifs over all 25,920 T3-first
     designs, none of them a level of the run):
     - If purchasing let Xometry's two orders go as one card order on day 0 (about $5,400 of goods), the T3-first
@@ -205,6 +208,7 @@ moves, and in the expected all-in. A change to facility work is noted separately
 | barrier only for service | no change | no change | no change | no change | no change |
 | 3 on the cabinet | +0.00 wk (high -0.6) | +0.00 wk (high -0.6) | +0.00 wk (high -0.6) | +0.00 wk (high -0.6) | +0.00 wk (high -0.3) |
 | chiller, not the loop | +0.00 wk, -$2,000 | +0.00 wk, -$2,000 | +0.00 wk, -$2,000 | no change | no change |
+| Xometry's second card order two weeks after its first, not one | +0.00 wk (low +1.0) | no change | +0.00 wk (low +1.0) | no change | no change |
 | Facilities in 2 weeks | no change | no change | no change | no change | no change |
 | EKSMA dump in stock | no change | no change | no change | no change | no change |
 | field evaluation as assembly ends | no change | no change | no change | no change | no change |
@@ -242,7 +246,7 @@ moves, and in the expected all-in. A change to facility work is noted separately
   price) still favors it. Fixturing's advice stands: build the frame as drawn, tap-test it on arrival, and keep the
   fans and the pump off its measured modes.
 - **Weights.** In 1,000 random draws of the function weights, the optimizer's knee was the knee 27 % of the time, and
-  its g3-frame twin 27 %. The Ø40-only points with the gas run's 47 L/min recipe were the knee 23 % (welded frame) and
+  its g3-frame twin 27 %. The Ø40-only points with the gas run's 47 L/min recipe were the knee 22 % (welded frame) and
   21 % (g4b) of the time ([`front/knee.md`](front/knee.md)). The pick itself was the knee in 0.7 % of draws: the knee
   rule sees only function, weeks and price, and the BO case is about $1,000 cheaper for 0.016 less function. The pick
   comes from the requirements (R-PART-GAS on the worst mesh), not from the weights.
