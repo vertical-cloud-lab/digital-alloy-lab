@@ -260,11 +260,18 @@ def fig_scaling(cells: list[dict]) -> str:
                     row.append("")
                 elif "seconds" in c[0]:
                     row.append(f"{c[0]['seconds']:.3f} s, {c[0]['peak_rss_increase_mb']:.0f} MB")
+                elif "failed" in c[0]:
+                    why = "out of memory" if "memory" in c[0]["failed"] else c[0]["failed"]
+                    n = c[0].get("configs")
+                    row.append(f"{why} ({n} configs)" if n else why)
                 else:
                     row.append(f"not run ({c[0].get('configs')} configs)")
             lines.append(f"| {M} | {K} | " + " | ".join(row) + " |")
     if skipped:
-        lines.append("")
+        caps = sorted({c["failed"].split("memory cap ")[1].split(")")[0]
+                       for c in cells if "memory cap" in c.get("failed", "")})
+        lines += ["", f"Out of memory: the cell's own process was killed at its memory cap ({', '.join(caps)}). "
+                  "Not run: (e) cells with more than 4096 configurations."]
     return "\n".join(lines) + "\n"
 
 
@@ -432,6 +439,33 @@ def kg_check_table_and_fig(recs: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def pkgfn_final_table(recs: list[dict]) -> str:
+    """pKGFN final recommendations, rebuilt and refined (``mcmc_batch.py pkgfn-final``)."""
+    by = {}
+    for r in recs:
+        by.setdefault(r["method"], {})[r["seed"]] = r
+    lines = ["### pKGFN final recommendation, refined with L-BFGS-B", "",
+             "| method | seeds | final cost | regret, 1024-point grid (as recorded) | regret, refined | rebuilt models reproduce the recorded regret |",
+             "|---|---|---|---|---|---|"]
+    for m in ["pending", "fantasy"]:
+        rs = list(by.get(m, {}).values())
+        if not rs:
+            continue
+        g = np.array([r["recorded_regret"] for r in rs])
+        f = np.array([r["refined_regret"] for r in rs])
+        same = sum(abs(r["grid_regret"] - r["recorded_regret"]) < 1e-9 for r in rs)
+        lines.append(f"| {LABELS[m]} | {len(rs)} | {_mean([r['cost'] for r in rs]):.0f} | {g.mean():.4f} +- "
+                     f"{g.std() / math.sqrt(len(g)):.4f} | {f.mean():.4f} +- {f.std() / math.sqrt(len(f)):.4f} | "
+                     f"{same} of {len(rs)} |")
+    common = sorted(set(by.get("pending", {})) & set(by.get("fantasy", {})))
+    if common:
+        d = np.array([by["fantasy"][s]["refined_regret"] - by["pending"][s]["refined_regret"] for s in common])
+        lines += ["", f"Paired difference of the refined regret (fantasy minus pending), {len(common)} seeds: mean "
+                  f"{d.mean():+.4f}, SE {d.std() / math.sqrt(len(d)):.4f}, fantasy better in {int((d < 0).sum())}, "
+                  f"pending better in {int((d > 0).sum())}."]
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     FIG.mkdir(exist_ok=True)
     out = []
@@ -448,6 +482,9 @@ def main() -> None:
     runs = _load("mcmc_batch/*/*_seed*.json")
     if runs:
         out.append(batch_tables_and_figs(runs))
+    pf = RES / "mcmc_batch" / "pkgfn_final.jsonl"
+    if pf.exists():
+        out.append(pkgfn_final_table([json.loads(line) for line in pf.read_text().splitlines()]))
     kc = RES / "mcmc_batch" / "kg_check.jsonl"
     if kc.exists():
         out.append(kg_check_table_and_fig([json.loads(line) for line in kc.read_text().splitlines()]))

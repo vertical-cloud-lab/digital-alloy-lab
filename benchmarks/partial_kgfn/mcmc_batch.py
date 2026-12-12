@@ -495,6 +495,76 @@ def stage_kg_check(args: argparse.Namespace) -> None:
             fh.write(json.dumps(rec) + "\n")
 
 
+def refine_recommendation(models, prob, X_rec: torch.Tensor, n_starts: int = 5) -> torch.Tensor:
+    """Maximize the configuration-averaged plug-in mean of the final node with L-BFGS-B,
+    from the ``n_starts`` best points of ``X_rec``."""
+    from scipy.optimize import minimize
+
+    dag, aii = prob.dag, prob.active_input_indices
+    with torch.no_grad():
+        m = propagate_mean(models, dag, aii, X_rec, batch_ndim=1)[..., -1].mean(dim=-2)
+    best_x, best_v = X_rec[m.argmax()], float(m.max())
+
+    def f(x):
+        xt = torch.tensor(x).reshape(1, -1).requires_grad_(True)
+        v = propagate_mean(models, dag, aii, xt, batch_ndim=1)[..., -1].mean()
+        (g,) = torch.autograd.grad(v, xt)
+        return -float(v), -g[0].numpy()
+
+    lo, hi = prob.bounds[0].tolist(), prob.bounds[1].tolist()
+    for i in m.topk(n_starts).indices:
+        r = minimize(f, X_rec[i].numpy(), jac=True, bounds=list(zip(lo, hi)), method="L-BFGS-B")
+        if -r.fun > best_v:
+            best_x, best_v = torch.tensor(r.x), -float(r.fun)
+    return best_x
+
+
+def stage_pkgfn_final(args: argparse.Namespace) -> None:
+    """Score each pKGFN run's final recommendation without the 1024-point grid.
+
+    The run's recommendation is the best of 1024 Sobol points (and the initial design)
+    under the model, so its regret cannot go below the best such point's (0.060) and moves
+    in steps. This rebuilds each run's final node models from its recorded evaluations,
+    with the NUTS seeds the run used (so the same draws), checks that the grid
+    recommendation reproduces the recorded regret, and refines the recommendation with
+    L-BFGS-B on the configuration-averaged plug-in mean.
+    """
+    prob = problem()
+    f_star = optimum(prob)["f"]
+    X_rec_grid = draw_sobol_samples(bounds=prob.bounds, n=1024, q=1, seed=4242).squeeze(-2)
+    out = OUT / "pkgfn_final.jsonl"
+    for seed in args.seeds:
+        X, Y, models0, _ = initial_fit(prob, seed, args)
+        X_rec = torch.cat([X_rec_grid, X])
+        for method in args.methods:
+            r = json.loads((OUT / "pkgfn" / f"{method}_seed{seed}.json").read_text())
+            data, last = NodeData(prob, X, Y), {}
+            for h in r["history"][1:]:
+                for c in h["chosen"]:
+                    k, u = c["node"], torch.tensor(c["u"])
+                    data.add(k, u, prob.evaluate(u.reshape(1, -1), idx=[k]))
+                    last[k] = h["batch"]
+            t0 = time.perf_counter()
+            models = list(models0)
+            for k, b in last.items():
+                models[k] = fit_saas_node(data.tX[k], data.tY[k], warmup_steps=args.warmup,
+                                          num_samples=args.samples, thinning=args.thinning,
+                                          seed=100000 * seed + 100 * b + k)
+            fit_s = time.perf_counter() - t0
+            x_grid = recommend(models, prob, X_rec)
+            reg_grid = f_star - float(true_final(prob, x_grid.unsqueeze(0)))
+            x_ref = refine_recommendation(models, prob, X_rec)
+            reg_ref = f_star - float(true_final(prob, x_ref.unsqueeze(0)))
+            rec = {"seed": seed, "method": method, "batches": len(r["history"]) - 1,
+                   "cost": r["history"][-1]["cost"], "recorded_regret": r["history"][-1]["regret_recommended"],
+                   "grid_regret": reg_grid, "refined_regret": reg_ref, "x_refined": x_ref.tolist(),
+                   "fit_seconds": fit_s}
+            with out.open("a") as fh:
+                fh.write(json.dumps(rec) + "\n")
+            print(f"pkgfn/{method} seed {seed}: recorded {rec['recorded_regret']:.4f}, rebuilt grid "
+                  f"{reg_grid:.4f}, refined {reg_ref:.4f} ({fit_s:.0f} s of NUTS)", flush=True)
+
+
 def stage_sobol_check(args: argparse.Namespace) -> None:
     """Index-paired draws from separately seeded scrambled Sobol sequences are correlated.
 
@@ -591,8 +661,10 @@ def main() -> None:
     sub.add_parser("run", parents=[common], help="the batch benchmark")
     sub.add_parser("kg-check", parents=[common], help="pKGFN: joint vs. nested fantasies")
     sub.add_parser("sobol-check", help="correlation of index-paired Sobol draws across seeds")
+    sub.add_parser("pkgfn-final", parents=[common], help="pKGFN: refined final recommendations")
     args = p.parse_args()
-    {"run": stage_run, "kg-check": stage_kg_check, "sobol-check": stage_sobol_check}[args.stage](args)
+    {"run": stage_run, "kg-check": stage_kg_check, "sobol-check": stage_sobol_check,
+     "pkgfn-final": stage_pkgfn_final}[args.stage](args)
 
 
 if __name__ == "__main__":
