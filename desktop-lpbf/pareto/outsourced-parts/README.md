@@ -172,5 +172,8 @@ Run them in that order. The quotes themselves were run with
 - **`ft_checks.py` was re-run for its states only** (interference, beam, gas lines, fiber), not its tail (the
   recoater sweeps, door, camera, gas tables). None of those touches the substrate's rim, and the other simplified
   pieces finish as drawn.
+- **Xometry proposed tube cutting** for MK-10a-S and the MK-06a rods when they were uploaded. Neither can take it:
+  MK-10a needs a Ø92 counterbore for the flange's spigot and ends square within 0.1, and MK-06a needs faced,
+  polished ends for its rod seal. Both stay on a lathe (the quotes were set to CNC).
 - **Model-only floors are not like for like.** A quote made without tolerances, threads or finish is a floor for
   the drawing's part, not a price for it.
