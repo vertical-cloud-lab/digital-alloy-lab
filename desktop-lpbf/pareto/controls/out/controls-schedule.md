@@ -5,7 +5,7 @@
 | Bundle | Gate | Cost: low / exp / high | Without the safety run's parts | BYU hours | Cabinet ready for FT-0 / all | First coupons: parts limit -> same crew |
 |---|---|---|---|---|---|---|
 | as drawn, base Dell PC | pass | $7,181 / $9,010 / $12,278 | $4,416 | 109.3 (66.5-184.4) | 2027-01-05 / 2027-01-05 | 2027-01-27 -> 2027-01-27 |
-| as drawn, the Dell that ships this week | pass | $8,653 / $10,482 / $13,750 | $5,888 | 109.3 (66.5-184.4) | 2027-01-05 / 2027-01-05 | 2027-01-21 -> 2027-01-21 |
+| as drawn, the Dell that arrives Dec 17 | pass | $8,653 / $10,482 / $13,750 | $5,888 | 109.3 (66.5-184.4) | 2027-01-05 / 2027-01-05 | 2027-01-21 -> 2027-01-21 |
 | as drawn, lab spare PC, borrowed circuits | pass | $5,371 / $6,000 / $7,318 | $3,406 | 111.3 (68.5-186.4) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
 | premade cables, lab PC, borrowed circuits | pass | $5,687 / $6,435 / $7,823 | $3,842 | 104.0 (64.1-174.9) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
 | as drawn, staged build, lab PC, borrowed circuits | pass | $5,371 / $6,000 / $7,318 | $3,406 | 111.3 (68.5-186.4) | 2026-12-29 / 2027-01-05 | 2027-01-12 -> 2027-01-15 |
@@ -42,12 +42,12 @@ Orders out 2026-12-14; working days skip weekends and 2026-12-24, 2026-12-25, 20
 | as drawn, base Dell PC | EL-CIRC-A-PC | exp | 2p | laser Dec 21, cabinet Jan 11 | 2027-01-14 | 2026-12-21 / 2026-12-22 | 82.2 | 2027-01-05 / 2027-01-05 | -24 | -20 | -14 | 2027-01-06 -> 2027-01-27 -> 2027-01-27 |
 | as drawn, base Dell PC | EL-CIRC-A-PC | high | 1p | laser Dec 28, cabinet Feb 08 | 2027-01-21 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-02-03 / 2027-02-03 | -31 | -48 | -42 | 2027-01-06 -> 2027-02-17 -> 2027-02-17 |
 | as drawn, base Dell PC | EL-CIRC-A-PC | high | 2p | laser Dec 28, cabinet Feb 08 | 2027-01-21 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-15 / 2027-01-15 | -31 | -48 | -42 | 2027-01-06 -> 2027-02-17 -> 2027-02-17 |
-| as drawn, the Dell that ships this week | EL-CIRC-A-PC | low | 1p | laser Dec 18, cabinet Dec 28 | 2026-12-19 | 2026-12-18 / 2026-12-19 | 49.8 | 2027-01-06 / 2027-01-06 | +2 | -15 | -9 | 2027-01-06 -> 2027-01-15 -> 2027-01-20 |
-| as drawn, the Dell that ships this week | EL-CIRC-A-PC | low | 2p | laser Dec 18, cabinet Dec 28 | 2026-12-19 | 2026-12-18 / 2026-12-19 | 49.8 | 2026-12-29 / 2026-12-29 | +2 | -7 | -1 | 2027-01-06 -> 2027-01-11 -> 2027-01-13 |
-| as drawn, the Dell that ships this week | EL-CIRC-A-PC | exp | 1p | laser Dec 21, cabinet Jan 11 | 2026-12-19 | 2026-12-21 / 2026-12-22 | 82.2 | 2027-01-14 / 2027-01-14 | +0 | -23 | -17 | 2027-01-06 -> 2027-01-26 -> 2027-01-27 |
-| as drawn, the Dell that ships this week | EL-CIRC-A-PC | exp | 2p | laser Dec 21, cabinet Jan 11 | 2026-12-19 | 2026-12-21 / 2026-12-22 | 82.2 | 2027-01-05 / 2027-01-05 | +0 | -20 | -14 | 2027-01-06 -> 2027-01-21 -> 2027-01-21 |
-| as drawn, the Dell that ships this week | EL-CIRC-A-PC | high | 1p | laser Dec 28, cabinet Feb 08 | 2026-12-24 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-02-03 / 2027-02-03 | -7 | -48 | -42 | 2027-01-06 -> 2027-02-17 -> 2027-02-17 |
-| as drawn, the Dell that ships this week | EL-CIRC-A-PC | high | 2p | laser Dec 28, cabinet Feb 08 | 2026-12-24 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-15 / 2027-01-15 | -7 | -48 | -42 | 2027-01-06 -> 2027-02-17 -> 2027-02-17 |
+| as drawn, the Dell that arrives Dec 17 | EL-CIRC-A-PC | low | 1p | laser Dec 18, cabinet Dec 28 | 2026-12-19 | 2026-12-18 / 2026-12-19 | 49.8 | 2027-01-06 / 2027-01-06 | +2 | -15 | -9 | 2027-01-06 -> 2027-01-15 -> 2027-01-20 |
+| as drawn, the Dell that arrives Dec 17 | EL-CIRC-A-PC | low | 2p | laser Dec 18, cabinet Dec 28 | 2026-12-19 | 2026-12-18 / 2026-12-19 | 49.8 | 2026-12-29 / 2026-12-29 | +2 | -7 | -1 | 2027-01-06 -> 2027-01-11 -> 2027-01-13 |
+| as drawn, the Dell that arrives Dec 17 | EL-CIRC-A-PC | exp | 1p | laser Dec 21, cabinet Jan 11 | 2026-12-19 | 2026-12-21 / 2026-12-22 | 82.2 | 2027-01-14 / 2027-01-14 | +0 | -23 | -17 | 2027-01-06 -> 2027-01-26 -> 2027-01-27 |
+| as drawn, the Dell that arrives Dec 17 | EL-CIRC-A-PC | exp | 2p | laser Dec 21, cabinet Jan 11 | 2026-12-19 | 2026-12-21 / 2026-12-22 | 82.2 | 2027-01-05 / 2027-01-05 | +0 | -20 | -14 | 2027-01-06 -> 2027-01-21 -> 2027-01-21 |
+| as drawn, the Dell that arrives Dec 17 | EL-CIRC-A-PC | high | 1p | laser Dec 28, cabinet Feb 08 | 2026-12-24 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-02-03 / 2027-02-03 | -7 | -48 | -42 | 2027-01-06 -> 2027-02-17 -> 2027-02-17 |
+| as drawn, the Dell that arrives Dec 17 | EL-CIRC-A-PC | high | 2p | laser Dec 28, cabinet Feb 08 | 2026-12-24 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-15 / 2027-01-15 | -7 | -48 | -42 | 2027-01-06 -> 2027-02-17 -> 2027-02-17 |
 | as drawn, lab spare PC, borrowed circuits | EL-CIRC-BORROW | low | 1p | laser Dec 18, cabinet Dec 18 | 2026-12-14 | 2026-12-18 / 2026-12-19 | 49.8 | 2027-01-06 / 2027-01-06 | +3 | -15 | -9 | 2027-01-06 -> 2027-01-15 -> 2027-01-20 |
 | as drawn, lab spare PC, borrowed circuits | EL-CIRC-BORROW | low | 2p | laser Dec 18, cabinet Dec 18 | 2026-12-14 | 2026-12-18 / 2026-12-19 | 49.8 | 2026-12-29 / 2026-12-29 | +3 | -7 | -1 | 2027-01-06 -> 2027-01-11 -> 2027-01-13 |
 | as drawn, lab spare PC, borrowed circuits | EL-CIRC-BORROW | exp | 1p | laser Dec 21, cabinet Dec 21 | 2026-12-15 | 2026-12-21 / 2026-12-22 | 82.2 | 2027-01-14 / 2027-01-14 | +0 | -23 | -17 | 2027-01-06 -> 2027-01-26 -> 2027-01-27 |
@@ -102,7 +102,7 @@ Each bundle as one design through the safety gate (1.8, origin/claude/pareto-saf
 | Bundle | Gate | Failed rules | Rows merged |
 |---|---|---|---|
 | as drawn, base Dell PC | pass | - | EL-CIRC-A-PC, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
-| as drawn, the Dell that ships this week | pass | - | EL-CIRC-A-PC, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
+| as drawn, the Dell that arrives Dec 17 | pass | - | EL-CIRC-A-PC, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
 | as drawn, lab spare PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
 | premade cables, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-PREMADE, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |
 | as drawn, staged build, lab PC, borrowed circuits | pass | - | EL-CIRC-BORROW, CTL-PANEL-DIY, CTL-SAFE-G9SE, CTL-ILK-D4NS, CTL-O2-TRACE-AO3000-USED, CTL-IO-*, CTL-O2-ROOM-OX6 |

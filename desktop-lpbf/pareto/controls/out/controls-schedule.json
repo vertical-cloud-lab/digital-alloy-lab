@@ -46,7 +46,7 @@
     "CTL-O2-ROOM-OX6"
    ]
   },
-  "as drawn, the Dell that ships this week": {
+  "as drawn, the Dell that arrives Dec 17": {
    "passed": true,
    "failed_rules": [],
    "needs": [
@@ -330,7 +330,7 @@
     184.4
    ]
   },
-  "as drawn, the Dell that ships this week": {
+  "as drawn, the Dell that arrives Dec 17": {
    "rows": [
     "EL-CIRC-A-PC",
     "CTL-PC-QCT1250-FAST",
@@ -966,7 +966,7 @@
     "first_coupons_same_crew": "2027-02-17"
    }
   },
-  "as drawn, the Dell that ships this week": {
+  "as drawn, the Dell that arrives Dec 17": {
    "low/1p": {
     "circuits": "EL-CIRC-A-PC",
     "circ_ready": "laser Dec 18, cabinet Dec 28",
