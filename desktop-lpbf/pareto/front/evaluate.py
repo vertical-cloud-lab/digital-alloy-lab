@@ -227,7 +227,9 @@ def argon_powder(d, sched, lines):
         return dict(argon=tri(*ap["argon_usd"]), powder=tri(*ap["powder_usd"]), m3=ap["total_m3"], g=ap["powder_g"],
                     note=f"lean_cost.argon_powder(): {ap['total_m3'][0]:.0f}-{ap['total_m3'][1]:.0f} std m3")
     p = F.purge()[-1]
-    noz = 86.0 * 60 / 1000                               # m3/h at 86 L/min
+    gl = S.LEVELS.get("t3_gas", {}).get(d.get("t3_gas", "na"))
+    lpm = gl.meta.get("lpm", 86.0) if gl is not None else 86.0
+    noz = lpm * 60 / 1000                                # m3/h at the setting's flow (86 L/min as drawn)
     flow_h = (1.5, 3.0)
     gas_days = [sum(sched["tasks"][t][0][j] for t in LC.GAS_TASKS if t in sched["tasks"]) for j in (0, 1)]
     if d["bed"] == "t3":
@@ -236,7 +238,7 @@ def argon_powder(d, sched, lines):
         extra = [sched["tasks"].get("FT-1T3 bed in, 86 L/min commissioning", ((1, 3),))[0][j] for j in (0, 1)]
         com = [ap["com_m3"][j] + extra[j] * (p[("argon_L_low", "argon_L_high")[j]] / 1000 + flow_h[j] * noz)
                for j in (0, 1)]
-    builds = (BUILDS * bed["argon_m3_build"][0], BUILDS * bed["argon_m3_build"][1])
+    builds = (BUILDS * bed["argon_m3_build"][0] * lpm / 86.0, BUILDS * bed["argon_m3_build"][1] * lpm / 86.0)
     tot = (builds[0] + com[0], builds[1] + com[1])
     refill, rent = LC.price("argon_refill"), LC.price("cylinder_rent")
     fills_in_lines = 1 + (1 if any(x["id"] == "G2b" for x in lines) else 0)
@@ -247,7 +249,7 @@ def argon_powder(d, sched, lines):
     kg = [max(1, math.ceil(x / 1000)) for x in g]
     pkg = LC.price("powder_kg")
     return dict(argon=tri(*argon), powder=tri(kg[0] * pkg[0], kg[1] * pkg[1]), m3=tot, g=g,
-                note=f"T3 at 86 L/min: {BUILDS} builds at {bed['argon_m3_build'][0]}-{bed['argon_m3_build'][1]} m3 "
+                note=f"T3 at {lpm:g} L/min: {BUILDS} builds at {bed['argon_m3_build'][0]}-{bed['argon_m3_build'][1]} m3 "
                      f"(configurations.csv argon_per_build_m3) + commissioning; {tot[0]:.0f}-{tot[1]:.0f} std m3 (estimate)")
 
 
@@ -278,8 +280,14 @@ def subscores(d):
     s["process"] = _process_score(las["power_W"], las["build_rate"])
     basis["process"] = (f"{las['power_W']:.0f} W: {las['build_rate']:.2f} cm3/h AlSi10Mg at the 76 um spot against the "
                         f"13.65 cm3/h the head's speed allows (configurations.csv, simulated process window)")
+    gl = S.LEVELS.get("t3_gas", {}).get(d.get("t3_gas", "na"))
+    if gl is not None and gl.meta.get("gas"):            # this run's SAASBO pick (bo_t3gas.py): coarse, scaled
+        g = gl.meta["gas"]
     ratio = g["shear_Pa"] / LIFT_PA
-    hi_ratio = ratio * (0.142 / 0.106 if d["bed"] in ("t3", "d40_then_t3") else 1.10)   # T3: mesh not settled
+    if g.get("shear_hi_Pa"):
+        hi_ratio = g["shear_hi_Pa"] / LIFT_PA
+    else:
+        hi_ratio = ratio * (0.142 / 0.106 if d["bed"] in ("t3", "d40_then_t3") else 1.10)   # T3: mesh not settled
     s["shear"] = (clip01((1.2 - ratio) / 0.4) + clip01((1.2 - hi_ratio) / 0.4)) / 2
     basis["shear"] = (f"peak bed shear {g['shear_Pa']:.3f}-{g['shear_Pa'] * hi_ratio / ratio:.3f} Pa against "
                       f"{LIFT_PA} Pa (OpenFOAM, configurations.csv); 1 at <= 80 %, 0 at >= 120 %")
@@ -540,8 +548,9 @@ def evaluate(d, detail=False):
             shop = [shop[i] + h[i] for i in range(3)]
     las = lv(d, "laser").meta
     for var, key in (("piston", "changes_h"), ("powder", "redraw_h"), ("window", "redraw_h"), ("frame", "hours"),
-                     ("monitoring", "hours")):
-        h = lv(d, var).meta.get(key, (0.0, 0.0))
+                     ("monitoring", "hours"), ("t3_gas", "redraw_h")):
+        x = S.LEVELS[var].get(d.get(var, "na"))
+        h = x.meta.get(key, (0.0, 0.0)) if x is not None else (0.0, 0.0)
         changes = [changes[0] + h[0], changes[1] + h[1]]
     changes = [changes[0] + las["backend_h"] * 0.5, changes[1] + las["backend_h"]]
     mon = lv(d, "monitoring").meta.get("extra_usd")

@@ -21,6 +21,21 @@ def wk(x):
     return f"{float(x):.1f}"
 
 
+def gas_text(row):
+    """How the T3 design's gas flow was scored: the drawn nozzle at 86 L/min, or the BO's best case."""
+    import space as S
+    if row.get("t3_gas") == "bo":
+        lv = S.LEVELS["t3_gas"]["bo"]
+        g = lv.meta["gas"]
+        return (f"Its gas is the T3 BO's best case ({lv.meta['case']}: {lv.meta['lpm']:g} L/min, slot "
+                f"{lv.meta['slot_h']:g} mm, collector opening {lv.meta['col_h']:g} mm, {lv.meta['screens']} screens): "
+                f"peak shear {g['shear_Pa']:.3f}-{g['shear_hi_Pa']:.3f} Pa against the 0.118 Pa top of the lift "
+                f"range, {g['sheet_share']:.0f} % of the bars at 2.5 m/s 3 mm up, {g['fume_pct']:.0f} % of the fume "
+                f"caught (OpenFOAM, coarse mesh, scaled; [`bo_t3gas/README.md`](bo_t3gas/README.md)).")
+    return ("It rests on the unsettled T3 gas shear of the drawn nozzle at 86 L/min (0.106-0.142 Pa against the "
+            "0.118 Pa top of the lift range).")
+
+
 def main():
     s = json.loads((HERE / "summary.json").read_text())
     p = pd.read_csv(HERE / "pareto.csv.gz", dtype={"crew": str}, low_memory=False)
@@ -72,8 +87,7 @@ def main():
              f"and {wk(best.weeks_expected)} weeks." + (
                  f" The fastest sub-size E8 bar design assembled at BYU is `{t3.iloc[0].id}`: function "
                  f"{t3.iloc[0].function_score:.2f}, {wk(t3.iloc[0].weeks_expected)} weeks, "
-                 f"{r5(t3.iloc[0].price_expected_usd)}. It rests on the unsettled T3 gas shear (0.106-0.142 Pa "
-                 f"against the 0.118 Pa lift threshold)." if len(t3) else ""))
+                 f"{r5(t3.iloc[0].price_expected_usd)}. " + gas_text(t3.iloc[0]) if len(t3) else ""))
     L.append("5. **What the safety gate does to time and price.** Before any powder, an approved agency must "
              "field-evaluate the assembled machine (IFC 2024 §319.3.2). The permit, the dust hazard analysis, the "
              "exhaust hookup and BYU's laser-safety review run alongside. Strict-gate failures by laser (the fact the "
@@ -83,6 +97,12 @@ def main():
              f"the atomizer's heat exchanger) and 1PA-12 (planned for the MX120) are free.")
     L.append(f"7. **A new 120 V YLR-300-AC puts first print at about {wk(l1v1)} weeks**; the used one (L1v2) at "
              f"{wk(l1v2)} weeks.")
+    if not len(bought):
+        sb = safe[~safe.family.eq("diy")].sort_values("weeks_expected")
+        L.append("8. **No bought machine is on the strict front.**" + ((" Those that pass the strict gate are dominated "
+                 "by assembled designs: " + "; ".join(f"`{r.id}` (function {r.function_score:.2f}, "
+                 f"{wk(r.weeks_expected)} weeks, {r5(r.price_expected_usd)})" for r in sb.itertuples()) + ".")
+                 if len(sb) else ""))
     if len(bought):
         L.append("8. **Bought machines on the strict front:** " + "; ".join(
             f"`{r.id}` (function {r.function_score:.2f}, {wk(r.weeks_expected)} weeks, {r5(r.price_expected_usd)})"

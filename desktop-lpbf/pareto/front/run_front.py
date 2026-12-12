@@ -44,6 +44,7 @@ def design_id(d):
     if d["family"] != "diy":
         return f"{d['family']}-c{d['crew']}-{d['site']}" + (f"-{fe}" if fe else "")
     parts = [d["laser"], d["chamber"], d["bed"], d["t3_route"] if d["t3_route"] != "na" else "",
+             "gasbo" if d.get("t3_gas") == "bo" else "",
              "thor" if d["piston"] == "thorlabs" else "zab", d["powder"], d["frame"], d["route"], d["dump"],
              d["window"], f"circ{d.get('circuits', 'A')}", fe, f"c{d['crew']}"]
     extra = [f"{k}={d[k]}" for k in HELD if d.get(k) not in (None, "na", HELD[k])]

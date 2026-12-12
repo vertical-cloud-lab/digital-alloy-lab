@@ -170,7 +170,24 @@ def gate_design(d: dict, las_meta: dict, optimistic: bool = False) -> dict:
           "electrical": {"circuits": circuits_for(d["laser"], las_meta["circuit"], las_meta["cooling"],
                                                   d.get("circuits", "A"), optimistic)}}
     if d.get("chamber") == "cube":
-        ch["enclosure"] = {"type": "vacuum_chamber"}
+        # Gate 1.6+ makes a change of enclosure type restate every type-dependent field (gate.TYPE_DEPENDENT). The
+        # cube (parts.csv E2: Ideal Vacuum's 12 in. aluminium cube, its plates about 21 mm thicker than the box's
+        # 1.9 mm sheet, per the chamber notes) keeps the box's head, scan cone, beam tube and camera port; its door
+        # (two hinges, four quick knobs: tool-free) takes the lid's interlock switch. Design assumptions, as the box's.
+        base = G.baseline()["enclosure"]
+        ch["enclosure"] = {"type": "vacuum_chamber", "wall_material": "aluminum", "wall_thickness_mm": 22.0,
+                           "beam_path_enclosed": True, "scan_cone_surfaces": base["scan_cone_surfaces"],
+                           "scan_cone_material": base["scan_cone_material"],
+                           "scan_cone_thickness_mm": base["scan_cone_thickness_mm"],
+                           "access_panels": [{"name": "cube door", "tool_free": True, "interlocked": True},
+                                             {"name": "beam tube", "tool_free": True, "interlocked": True},
+                                             {"name": "cube plates", "tool_free": False, "interlocked": False}],
+                           "windows": [dict(w) for w in base["windows"]]}
+        devs = [dict(x) for x in G.baseline()["interlocks"]["devices"]]     # the lid's switch goes on the door
+        for x in devs:
+            if x.get("on") == "lid":
+                x["on"] = "cube door"
+        ch["interlocks"] = {"devices": devs}
     if d.get("site") == "cb154" and not known:       # the room's own extinguisher and O2 monitor, not yet confirmed
         ch["room"] = {"o2_monitor": None}
         ch["powder"]["class_d"] = None

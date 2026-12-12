@@ -9,7 +9,7 @@ import os
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VARS = ["laser", "chamber", "bed", "t3_route", "piston", "powder", "frame", "route", "dump", "window", "circuits",
+VARS = ["laser", "chamber", "bed", "t3_route", "t3_gas", "piston", "powder", "frame", "route", "dump", "window", "circuits",
         "field_eval", "site", "handling", "cylinder", "pump", "controls", "monitoring", "crew"]
 
 
@@ -51,7 +51,7 @@ def main():
          f"- Function score {k.function_score:.2f}; safety gate: {k.safety_pass}",
          f"- BOM with a vendor on every line and the BYU-side work: [`bom/{kid}.md`](bom/{kid}.md)", "",
          "How it is picked: among front points that pass the safety gate and reach first coupons within 6 working "
-         "weeks (expected), the one nearest the ideal corner after scaling each objective to 0-1 over those points "
+         "weeks (expected), the one nearest the ideal corner after scaling each objective to 0-1 over the whole front "
          "(function up, weeks down, price down, equal weight).", "",
          "## How stable it is", "",
          "Share of 1,000 random function-weight draws (Dirichlet around the default weights, mini-bar value "

@@ -190,3 +190,16 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
     (`SAF-EXHAUST-RUN`, $300-2,000) is in every price.
   - `pareto.csv` became `pareto.csv.gz` (77 MB as plain text), the evaluation runs on 4 processes (about 4 minutes),
     and the README's answer is written by `answer.py` from the run, so it can't lag the CSVs.
+- **08:22-08:35 UTC: sibling check 3 (gate 1.7; the BO's first batch).**
+  - Gate 1.7 merged (safety `dac2b25f`, its 15 tests pass). Gate 1.6 fails closed: a change of enclosure type must
+    restate every type-dependent field. The vacuum cube's encoding inherited the box's, so 3,456 cube designs per
+    laser failed `LAS-00`. That was this branch's encoding, not the machine. `gatelink.gate_design` now restates the
+    cube's walls (aluminium, about 22 mm, from the chamber notes) and keeps the box's scan cone, beam tube and camera
+    port. It moves the lid's Omron D4NS-2CF to the cube's door: a design assumption, as in the box.
+  - The commercial and controls runs' `options.csv` changed, and the front reads them live. Not folded:
+    - The outsourced-parts run's FT-1 bundle ($4,885 for 43 pieces, in hand Jan 6) covers more pieces than the
+      lean plan's variant 1 ($3,696, 35 pieces).
+    - The process run's free-space isolator rows (`LO-ISO-*`) matter only if back reflection calls for one.
+  - The T3 gas BO dropped `gap` (the nozzle's distance to the plate). Moving the nozzle's face loses the inlet,
+    because the feed socket stays put in `gas_cases.build_t3`. Its two Sobol picks failed at the geometry step,
+    after about 2 minutes each and before any mesh or solve.

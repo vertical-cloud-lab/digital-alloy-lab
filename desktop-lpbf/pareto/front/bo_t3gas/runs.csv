@@ -1,0 +1,5 @@
+case,how,lpm,slot_h,col_h,screens,coverage_pct,sheet_mean_m_s,shear_coarse_Pa,shear_fine_est_Pa,shear_p99_Pa,share_over_0p118_pct,fume_caught_pct,nozzle_Pa,settled,cells,status,pareto,meets_all
+t3-coarse-q70,seed,70.0,4.0,6.0,3.0,32.8,2.395,0.0831,0.0967,0.0778,0.0,85.7,1462,True,227542,"simulation (OpenFOAM, coarse)",True,False
+t3-coarse-q86,seed,86.0,4.0,6.0,3.0,90.5,2.907,0.1233,0.1435,0.111,0.52,86.2,2181,True,227542,"simulation (OpenFOAM, coarse)",False,False
+bo02-0,sobol,90.9,3.02,7.99,3.0,100.0,3.248,0.2087,0.2429,0.1989,47.8,96.2,2496,True,223151,"simulation (OpenFOAM, coarse)",False,False
+bo02-1,sobol,69.0,3.78,5.37,2.0,29.9,2.371,0.0886,0.1031,0.0828,0.0,83.1,1399,True,225646,"simulation (OpenFOAM, coarse)",True,False

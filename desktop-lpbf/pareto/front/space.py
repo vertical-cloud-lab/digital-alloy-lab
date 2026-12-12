@@ -14,10 +14,12 @@ import dataclasses
 import itertools
 import json
 import math
+import pathlib
 
 import ftlib
 from ftlib import CONFIG, LC, MO, PARTS, XOM, rel
 
+HERE = pathlib.Path(__file__).resolve().parent
 PARTS_SRC = "desktop-lpbf/fast-track/parts.csv"
 CFG_SRC = "desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv"
 LEAN_SRC = "desktop-lpbf/fast-track/lean/README.md"
@@ -271,6 +273,61 @@ def t3_route_levels():
     ]
 
 
+# --------------------------------------------------------------------------------------------------------------
+# The T3 bed's gas setting: the drawn nozzle at 86 L/min, or the best setting this run's SAASBO found (bo_t3gas.py)
+# --------------------------------------------------------------------------------------------------------------
+BO_RUNS = HERE / "bo_t3gas" / "runs.csv"
+BO_MED_F, BO_FINE_F = 0.109 / 0.122, 0.142 / 0.122   # the drawn case's medium/coarse and fine/coarse peak shear (86 L/min)
+
+
+def bo_best():
+    """The BO case that passes (scaled shear <= 0.118 Pa, fume >= 80 %) and scores best on the function score's own gas
+    terms (shear 0.15, sheet 0.05, fume 0.05, as a weighted geometric mean); ties go to less argon. None if none
+    passes or the BO hasn't run."""
+    if not BO_RUNS.exists():
+        return None
+    import pandas as pd
+    df = pd.read_csv(BO_RUNS)
+    df = df[(df.shear_fine_est_Pa <= 0.118) & (df.fume_caught_pct >= 80.0)]
+    if not len(df):
+        return None
+
+    def clip01(x):
+        return max(0.0, min(1.0, x))
+
+    def score(r):
+        lo, hi = r.shear_coarse_Pa * BO_MED_F / 0.118, r.shear_coarse_Pa * BO_FINE_F / 0.118
+        s_sh = (clip01((1.2 - lo) / 0.4) + clip01((1.2 - hi) / 0.4)) / 2
+        s_sh = max(s_sh, 1e-6)
+        s_sp = max(clip01(r.coverage_pct / 80.0), 1e-6)
+        s_fu = max(clip01((r.fume_caught_pct - 80.0) / 20.0), 1e-6)
+        return 0.15 * math.log(s_sh) + 0.05 * math.log(s_sp) + 0.05 * math.log(s_fu)
+
+    df = df.assign(_s=[score(r) for r in df.itertuples()]).sort_values(["_s", "lpm"], ascending=[False, True])
+    return df.iloc[0].to_dict()
+
+
+def t3_gas_levels():
+    out = [Level("t3_gas", "na", "no T3 bed", (), (), {}, "na", ""),
+           Level("t3_gas", "drawn", "the drawn MK-27 nozzle at 86 L/min", (), (),
+                 dict(lpm=86.0, gas=None), "simulation", f"{CFG_SRC} row FT-1T3",
+                 "peak shear 0.106-0.142 Pa by mesh (configurations README, Limits)")]
+    b = bo_best()
+    if b is not None:
+        g = dict(sheet_mean=b["sheet_mean_m_s"], sheet_share=b["coverage_pct"],
+                 shear_Pa=b["shear_coarse_Pa"] * BO_MED_F, shear_hi_Pa=b["shear_coarse_Pa"] * BO_FINE_F,
+                 fume_pct=b["fume_caught_pct"], flow_L_min=b["lpm"])
+        out.append(Level("t3_gas", "bo", (f"best of the T3 gas BO's cases ({b['case']}): {b['lpm']:g} L/min, slot {b['slot_h']:g} mm, collector "
+                                          f"opening {b['col_h']:g} mm, {int(b['screens'])} screens"), (), (),
+                         dict(lpm=float(b["lpm"]), gas=g, case=b["case"], slot_h=b["slot_h"], col_h=b["col_h"],
+                              screens=int(b["screens"]),
+                              redraw_h=((1.0, 3.0) if (b["slot_h"], b["col_h"], int(b["screens"])) != (4.0, 6.0, 3) else (0.0, 0.0))),
+                         "simulation", f"desktop-lpbf/pareto/front/bo_t3gas/runs.csv case {b['case']} (OpenFOAM, "
+                         "coarse mesh; shear scaled by the drawn case's medium and fine ratios)",
+                         ("the drawn nozzle at another flow: a setting, no new parts" if (b["slot_h"], b["col_h"], int(b["screens"])) == (4.0, 6.0, 3) else "the MK-27 nozzle and collector drawings change before they are ordered: 1-3 h"), origin="bo"))
+    return out
+
+
 def piston_levels():
     m2 = part_line("M2", stage="FT-1", gate="stages arrive", why="Zaber X-VSR20A piston stage, 100 N (on the Zaber order)")
     return [
@@ -487,13 +544,14 @@ def field_eval_levels():
 # --------------------------------------------------------------------------------------------------------------
 # The space
 # --------------------------------------------------------------------------------------------------------------
-ORDER = ["family", "laser", "chamber", "bed", "t3_route", "piston", "powder", "frame", "route", "dump", "window",
+ORDER = ["family", "laser", "chamber", "bed", "t3_route", "t3_gas", "piston", "powder", "frame", "route", "dump", "window",
          "circuits", "field_eval", "site", "handling", "cylinder", "pump", "controls", "monitoring", "crew"]
 
 
 def build_levels():
     B = ftlib.baseline()
-    lv = (family_levels() + laser_levels() + chamber_levels() + bed_levels() + t3_route_levels() + piston_levels()
+    lv = (family_levels() + laser_levels() + chamber_levels() + bed_levels() + t3_route_levels() + t3_gas_levels()
+          + piston_levels()
           + powder_levels() + frame_levels() + route_levels(B) + site_levels() + circuit_levels()
           + field_eval_levels())
     out = {}
@@ -522,6 +580,10 @@ def feasible(d) -> tuple[bool, str]:
         return False, "a T3 bed needs a route for its pieces"
     if not t3 and d["t3_route"] != "na":
         return False, "no T3 pieces without the T3 bed"
+    if t3 and d.get("t3_gas", "drawn") == "na":
+        return False, "a T3 bed needs a gas setting"
+    if not t3 and d.get("t3_gas", "na") != "na":
+        return False, "no T3 gas setting without the T3 bed"
     if t3 and d["powder"] not in ("t3_hopper",) and bed == "t3":
         return False, "the T3 bed uses the T3 hopper"
     if bed == "d40_then_t3" and d["powder"] == "t3_hopper":
