@@ -54,7 +54,16 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
 
    For the optimizer, `options.csv` carries each schedule as one row, `MP-bundle-*`: the whole set of picks with its
    summed price, the last piece's lead and the BYU hours. The picks themselves are in
-   [`out/best_bundles.csv`](out/best_bundles.csv).
+   [`out/best_bundles.csv`](out/best_bundles.csv). The optimizer's own piece sets (`T3_PIECES`, `D25_PIECES` and
+   `CUBE_PIECES` in `pareto/front/space.py` on its branch, read at 11:25 UTC) come to the following, summed from
+   [`out/best.csv`](out/best.csv) at each piece's need date with the order charges they use. Its `t3_route`
+   `mix_cheap` level still carries this study's first estimate, $1,631–1,773 from `c80cb04a`:
+
+   | set | pieces | outside price | BYU hours | last piece in hand |
+   |---|---:|---:|---:|---|
+   | `T3_PIECES` | 14 | $1,391.57 | 8.4 | Jan 6 (day 23) |
+   | `D25_PIECES` | 5 | $623.87 | 3.6 | Jan 5 (day 22) |
+   | `CUBE_PIECES` | 13 | $1,784.95 | 4.6 | Jan 6 (day 23) |
 3. **Simplifying a piece cuts the domestic-tier price, not the economy price**
    ([`out/simplified.md`](out/simplified.md), [`out/simplified_vs_as_drawn.csv`](out/simplified_vs_as_drawn.csv)).
    Fifteen pieces were redrawn without what only a drill press or a bought fit needs: a setup that only drilled a
