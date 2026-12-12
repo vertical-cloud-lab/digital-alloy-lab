@@ -153,6 +153,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 8. **Scan head, lens and card:** the used set the fast track chose, a hurrySCAN 25 + LINOS f = 254.4 + RTC4 PCIe
    ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. The
    market survey (25 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money.
+   - **Confirm the head and card are still listed.** They were read on 2026-12-11. Today eBay refuses this runner,
+     and a Google search for their item numbers through the rig found no match at 07:32Z, while the lens's was
+     still indexed. They may have ended. The backups are a second used hurrySCAN 25 in the US (LO-HEAD-02, about
+     $1,500, from a snippet) and the RTC4 from Shenzhen or a used RTC5 (LO-CARD-02, -04).
    - **Field:** about 132 × 157 mm with this lens, not the 157 × 157 the lens alone allows. Galvo 1's ±0.26 rad
      reaches ±66 mm at f = 254.4, and the lens stops galvo 2 at ±78.5 mm. The plates need at most 0.204 rad on
      galvo 1 (the T3 blanks, 14 mm to spare) and 0.197 rad on galvo 2 (the Ø40), per
