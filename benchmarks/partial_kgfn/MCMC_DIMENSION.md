@@ -136,8 +136,9 @@ table in [`results/tables.md`](results/tables.md)):
 
 (a) and (c) grow linearly in both `M` and `K`, since every node evaluates all `M` GPs. (b) and (d)
 do not grow with `M`. (e) grows as `M^K`: 64 configurations took 1.4 to 2.9 s and 1.5 to 2.9 GB,
-every cell with 256 or more ran out of memory, and cells past 4096 were not run. In practice (a) is cheap up to about 16 draws for a handful of nodes; with more draws, thin the chains
-(`subset_draws`) or switch to (b).
+every cell with 256 or more ran out of memory, and cells past 4096 were not run. In practice (a) is
+cheap up to about 16 draws for a handful of nodes; with more draws, thin the chains (`subset_draws`)
+or switch to (b).
 
 ## Step 3: batches (q > 1), MC pending points vs. fantasy models
 
@@ -149,8 +150,8 @@ samples, thinning 8: `M = 8` draws per node), and the nodes are refitted with NU
 Batches have `q = 3`, and the MCMC dimension is carried with (a), aligned draws.
 
 - **EIFN**: qLogEI of the final node, 64 QMC base samples (shared by the configurations), 4 restarts
-  from 128 raw samples. *MC pending points*: `optimize_acqf(sequential=True)` with `NetworkQLogEI`, BoTorch's
-  `X_pending`. *Fantasy models*: after each pick, the whole network is conditioned on 8 joint
+  from 128 raw samples. *MC pending points*: `optimize_acqf(sequential=True)` with `NetworkQLogEI`,
+  BoTorch's `X_pending`. *Fantasy models*: after each pick, the whole network is conditioned on 8 joint
   fantasies at the points picked so far (in every configuration, so 64 fantasy networks), and the
   next point maximizes the q = 1 LogEI averaged over them, each with its own incumbent. Four batches,
   12 full evaluations (cost 840 on top of the initial 560).
@@ -166,8 +167,8 @@ Batches have `q = 3`, and the MCMC dimension is carried with (a), aligned draws.
 EIFN is scored by the simple regret of the best observed final output. pKGFN is scored at its
 recommended point, since a partial evaluation yields no final output: the maximizer, over 1024 Sobol
 points and the observed inputs, of the network's plug-in posterior mean averaged over
-configurations. Wall-clock time counts the NUTS refits
-and the acquisition, on 2 threads, after the shared initial fit.
+configurations. Wall-clock time counts the NUTS refits and the acquisition, on 2 threads, after the
+shared initial fit.
 
 ![Simple regret against cumulative cost and wall-clock time, EIFN and pKGFN, MC pending points vs. fantasy models](figures/mcmc_batch_regret.png)
 
@@ -229,7 +230,9 @@ X_next, _ = optimize_acqf(acq, bounds, q=3, num_restarts=4, raw_samples=128, seq
 `NetworkQLogEI` samples jointly with the next candidate. For a fantasy network (e.g. a
 knowledge-gradient method), `fantasize_network` conditions every node of every configuration on
 joint fantasies, `mixture_fantasy_condition` conditions all configurations of a node on one
-fantasized value, and `grid_value` returns the maximum of the mixture posterior mean.
+fantasized value, and `grid_value` returns the maximum of the mixture posterior mean. Draw the
+fantasy normals of all nodes from one Sobol sequence (`draw_base_samples`, or `fantasy_normals` in
+`mcmc_batch.py`).
 
 ## What changes in the fully Bayesian BOFN scripts
 
@@ -274,7 +277,11 @@ function.
   noise floor (W1/sd 0.023 vs. 0.014): eight configurations are a small sample of 4096. More draws,
   or (b), reduce it.
 - **Draws are weighted equally** and fantasies do not reweight them (BoTorch does the same). An
-  observation that should shift the hyperparameter posterior only does so at the next NUTS fit.
+  observation that should shift the hyperparameter posterior only does so at the next NUTS fit. For
+  the knowledge gradient this matters: without reweighting, the mixture posterior mean is not a
+  martingale under the fantasy distribution, so a knowledge gradient can come out negative: some do
+  in the KG check, for both estimators and at 64 fantasies too. Weighting configuration `c` by the
+  likelihood of the fantasy under `c` would remove that bias; it is not done here.
 - **NUTS was kept small** (128 to 256 warmup steps) to keep the runner alive; the conclusions are
   about how the draws are combined, not about the quality of the chains.
 - **pKGFN here is a simplified port**: discrete candidates (16 per node), a 64-point grid for the

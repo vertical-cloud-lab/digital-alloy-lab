@@ -175,3 +175,26 @@ the draws' values, estimates the same expectation without bias:
 Both are unbiased, with more variance than the outer product, at a cost linear in `M` (a) or
 independent of `M` (b). The moment-matched mixture (c) and the point estimate (d) are biased by
 construction. `MCMC_DIMENSION.md` measures all of this.
+
+## 6. One sampler per node correlates the nodes' samples
+
+Each `MCSampler` gets its own seed, a random one if none is given
+([`sampling/base.py:64-66`](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/sampling/base.py#L64-L66)).
+`SobolQMCNormalSampler` draws its base samples as one scrambled Sobol sequence of dimension `q * o`
+([`sampling/normal.py:204-210`](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/sampling/normal.py#L204-L210)),
+through `NormalQMCEngine`, which wraps `SobolEngine(dimension, scramble=True, seed=seed)`
+([`sampling/qmc.py:57`](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/sampling/qmc.py#L57)).
+Scrambling randomizes the digits, but which half of the unit interval point `i` lands in follows the
+same pattern in `i` for every seed (`0110 0110 ...` or its flip, in the Gray-code order
+`SobolEngine` uses), and the finer strata are tied to `i` up to a relabeling. So draws from two
+sequences with different seeds, paired by index, are strongly correlated: |corr| about 0.65 between
+the first coordinates (median over 200 random seed pairs) at 8, 64 and 256 points alike, and 0.63
+for two default `SobolQMCNormalSampler`s, against 0.013 between two coordinates of one sequence at
+64 points (`mcmc_batch.py sobol-check`,
+[`results/mcmc_batch/sobol_pairing.json`](results/mcmc_batch/sobol_pairing.json)).
+
+`GaussianProcessNetwork.fantasize(X, samplers, evaluation_mask)` takes one sampler per fantasized
+node and pairs their fantasies by index ([`gp_network.py:147-173`](gp_network.py)), so fantasizing
+more than one node at once, as a pKGFN batch with pending evaluations at other nodes would, gives
+correlated fantasies. Draw the normals for all nodes from one sequence instead
+(`mcmc_network.draw_base_samples`, `mcmc_batch.fantasy_normals`).
