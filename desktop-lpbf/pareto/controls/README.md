@@ -398,7 +398,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   safe and caught when the faulty device opens alone. A lid opening doesn't catch a stuck K5 contact, though; only a
   cooling trip on its own does, so trip the cooling string by itself at each proof test. Like the E-stop, key and
   bimetal switches, it isn't a guard in the ISO/TR 24119 count. The control README already uses the name K5 for the
-  one-loop laser's relay, so one of the two needs a new name.
+  one-loop laser's relay, so one of the two needs a new name. Wiring the cooling string (K5, the flow and level
+  switches, the alarms and the leak detector) isn't in this run's 82 h, and the cooling run gives no hours for it.
 - **The chamber run's glovebox** (CH-12) adds three tongue switches to the series chain: the viewing window's steel
   cover and the two glove-port caps. Checked with ten devices (20 contacts;
   [`interlock_run.py`](interlock_run.py) → [`interlock-bought.txt`](out/interlock-bought.txt)): the G9SE-201 and the
