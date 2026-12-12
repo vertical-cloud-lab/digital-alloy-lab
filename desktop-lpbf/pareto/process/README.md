@@ -17,6 +17,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 - **Head, lens and card:** the fast track's used hurrySCAN 25 + LINOS f = 254.4 + RTC4 (≈ $2,500, still listed)
   stays. The optics as drawn pass 0.87, so the in-focus set needs 99 % of the 300 W laser and the recommended
   defocused set all of it; Edmund's NIR II slide raises the transmission to 0.91.
+- **What to buy:** the Seoul laser with the used head, lens and card come to ≈ $7,000 expected ($6,500–8,000 with
+  shipping and tax), the laser the longest at 1–4 weeks; the NIR II slides add ≈ $1,500
+  ([`out/purchase.md`](out/purchase.md)). The cooling run's recirculator (≈ $500) and the circuits are extra.
 - **Process:** defocus about 4 mm to a 110 µm spot, with the focus above the powder: AlSi10Mg 14.0 cm³/h at
   King 13, inside the published dense sets, and 316L 9.0 (estimate). A larger spot buys little, because the
   head's speed and then the laser's power cap the rate.
@@ -694,7 +697,7 @@ after IPG's 5 mm affixed collimator.
 |---|---|
 | [`options.csv`](options.csv) | every option row, the shared format |
 | [`options_data.py`](options_data.py) | the laser, collimator, head, lens, card, kit, controller, window and isolator rows with their sources and read times |
-| [`build_options.py`](build_options.py) | writes `options.csv` from those rows and the process results |
+| [`build_options.py`](build_options.py) | writes `options.csv` from those rows and the process results, and `out/purchase.md` (the recommended purchase's total) |
 | [`process_pareto.py`](process_pareto.py) | the process grid, spot sweep, sensitivity and build times; writes `out/process_results.json`, `out/process_rows.csv` |
 | [`thermal_pareto.py`](thermal_pareto.py) | the Ø25 and single-bar FE sweeps and mesh check; writes `out/thermal_fe.json`, `out/thermal_results.json` |
 | [`thermal_300w.py`](thermal_300w.py) | window, slide, plate drift and dwell, box heat at 300 W; writes `out/thermal_300w.json`, `out/thermal_300w.md` |

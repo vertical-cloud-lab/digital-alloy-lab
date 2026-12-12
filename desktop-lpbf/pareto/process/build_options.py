@@ -203,6 +203,45 @@ def main():
             w.writerow(row)
     print(f"options.csv: {len(rows)} rows "
           f"({sum(r_['area'] == 'laser_optics' for r_ in rows)} laser_optics, {sum(r_['area'] == 'process' for r_ in rows)} process)")
+    write_purchase({r_["option_id"]: r_ for r_ in rows})
+
+
+# The recommended laser-and-optics purchase (README "In short"): the used Seoul YLR-300-AC with its affixed 5 mm
+# collimator and the fast track's used head, lens and card; Edmund's NIR II slides are optional (0.87 -> 0.91).
+PURCHASE = (("LO-LAS-02", "LO-COL-01", "LO-HEAD-01", "LO-LENS-01", "LO-CARD-01"), ("LO-WIN-01",))
+LABEL = {"LO-LAS-02": "IPG YLR-300-AC, used, sold as is (eBay, Seoul)",
+         "LO-COL-01": "IPG 5 mm affixed collimator (comes with the laser)",
+         "LO-HEAD-01": "SCANLAB hurrySCAN 25, used (eBay, Leander TX)",
+         "LO-LENS-01": "LINOS 4401-288-000-20, f = 254.4, used (eBay)",
+         "LO-CARD-01": "SCANLAB RTC4 PCIe, used (eBay, Sacramento)",
+         "LO-WIN-01": "Edmund 29-621 NIR II cover slides, two (optional)"}
+
+
+def write_purchase(by_id):
+    def tot(ids):
+        c = [sum(float(by_id[i][k] or 0) for i in ids) for k in ("cost_low_usd", "cost_exp_usd", "cost_high_usd")]
+        d = [max(float(by_id[i][k] or 0) for i in ids) for k in ("lead_days_low", "lead_days_exp", "lead_days_high")]
+        return c, d
+    md = ["# The recommended laser-and-optics purchase", "",
+          "Made by [`build_options.py`](../build_options.py) from [`options.csv`](../options.csv): the used Seoul "
+          "YLR-300-AC with its affixed 5 mm collimator and the fast track's used head, lens and card, which the "
+          "README's \"In short\" recommends. Costs include shipping and Utah tax where the row does; lead is the "
+          "longest row's. Not included: the CW-5000DI recirculator for the head and the beam dump (the cooling run, "
+          "#411, about $500), the 120 V circuit, and the parts other runs price.", "",
+          "| Row | What | Cost low / expected / high, $ | Lead days low / expected / high | Safety |",
+          "|---|---|---|---|---|"]
+    for grp in PURCHASE:
+        for i in grp:
+            x = by_id[i]
+            md.append(f"| {i} | {LABEL[i]} | {float(x['cost_low_usd'] or 0):,.0f} / "
+                      f"{float(x['cost_exp_usd'] or 0):,.0f} / {float(x['cost_high_usd'] or 0):,.0f} | "
+                      f"{x['lead_days_low']} / {x['lead_days_exp']} / {x['lead_days_high']} | {x['safety_pass']} |")
+    (c, d), (c2, d2) = tot(PURCHASE[0]), tot(PURCHASE[0] + PURCHASE[1])
+    md += ["", f"- **Laser, collimator, head, lens and card:** ${c[0]:,.0f} / ${c[1]:,.0f} / ${c[2]:,.0f}, "
+               f"{d[0]:.0f} / {d[1]:.0f} / {d[2]:.0f} days.",
+           f"- **With the NIR II slides:** ${c2[0]:,.0f} / ${c2[1]:,.0f} / ${c2[2]:,.0f}, "
+           f"{d2[0]:.0f} / {d2[1]:.0f} / {d2[2]:.0f} days."]
+    (HERE / "out" / "purchase.md").write_text("\n".join(md) + "\n")
 
 
 if __name__ == "__main__":
