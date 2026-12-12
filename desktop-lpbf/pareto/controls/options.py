@@ -966,6 +966,19 @@ def build(G, gate_src, pb, reads):
             r["function_metrics"] = metrics(**fm)
             r["notes"] = (r["notes"] + " " if r["notes"] else "") + label_note
 
+    rs = reads["scanlab_rtc4_sw"]
+    win_note = (f"SCANLAB's current RTC4 package ({rs['read_utc'][:10]} read; release 2023-11-02, DLL 460) lists drivers "
+                "for 32- and 64-bit Windows 10 / 8 / 7 / Vista / XP and 2000, not Windows 11. A new PC comes with "
+                "Windows 11, whose Memory Integrity (on by default on new PCs) can block an older kernel driver. Install "
+                "the RTC4 driver on the PC before relying on it; if Windows 11 refuses it, turn Memory Integrity off "
+                "for this offline controller (BYU IT's call) or use a Windows 10 PC.")
+    for r in rows:
+        if r["option_id"].startswith(("CTL-PC-", "CTL-SCAN-RTC4")):
+            fm = json.loads(r["function_metrics"] or "{}")
+            fm["rtc4_windows"] = "drivers listed for Windows 10/8/7 (64-bit), not 11 (SCANLAB package 2023-11-02)"
+            r["function_metrics"] = metrics(**fm)
+            r["notes"] = (r["notes"] + " " if r["notes"] else "") + win_note
+
     cord_note = ("At 208 V the laser also needs a cord set from its inlet to a NEMA 6-20P (the US 120 V cord won't "
                  "fit a 6-20R; estimate $20-40), and the receptacle marked as the laser's disconnect.")
     for r in rows:

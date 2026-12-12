@@ -4,7 +4,7 @@ Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392)
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
 There are 82 rows, and each one was checked with the safety run's gate (`gate.py` 1.5). Eight fail it: four on
 purpose, kept so the reason is on record, and four as findings. Costs and lead times are today's reads
-([`reads.csv`](reads.csv), 115 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 116 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -87,6 +87,12 @@ gives is labeled an estimate.
    | Room O₂ | Macurco OX-6, its relay closing the argon supply | $521.90 | 7 | a transmitter with no relay (KGD-6) fails GAS-02 |
    | Box pressure | Dwyer 616KD (4-20 mA) | $233.92 | 6 | Setra 264; Sensirion SDP810 on the Pi ($47) |
    | Cabinet | built at BYU to UL 508A practice: Saginaw 24 × 24 × 8 in. (AutomationDirect, available in about 1 business day) | $1,250 | 6 | with premade cables ($1,685, −5 h); a UL 508A panel shop ($6,500, estimate; no quote requested) |
+
+   **Check the RTC4 driver on the PC first.** SCANLAB's current RTC4 software package (release 2023-11-02, DLL
+   460; [`reads.csv`](reads.csv) `scanlab_rtc4_sw`) lists drivers for 32- and 64-bit Windows 10, 8, 7, Vista, XP and
+   2000, not Windows 11. Every new PC comes with Windows 11, whose Memory Integrity (on by default on new PCs) can block
+   an older kernel driver. Install the driver on whichever PC is chosen before the card arrives. If Windows 11
+   refuses it, turn Memory Integrity off for this offline controller (BYU IT's call) or use a Windows 10 lab spare.
 
    Nobody sells a catalog UL 508A panel for a machine like this; panel shops quote per job. A standard PLC can't be
    the interlock logic ([`CTL-SAFE-PLC`](options.csv) fails LAS-07). eBay blocked every read today, even through the
@@ -263,6 +269,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **The panel shop's cost and lead are estimates.** The rules forbid asking for a quote.
 - **Every hours figure is an estimate.** So are the 6 productive hours a day and the knock-on to first coupons.
   `schedule.py` doesn't level the crew; it gives a parts-limited date and a same-crew date.
+- **RTC4 on Windows 11 is untested here.** SCANLAB's readme doesn't list Windows 11, and no RTC4 was run on any
+  PC; `ftctl`'s RTC4 backend has only been checked against SCANLAB's header (`RTC4expl.h`).
 - **The YLR-300-AC's manual is not public.** The driver follows the YLR-series command set, and the arrival checks
   above list what to confirm on the unit.
 - **The 100 × 100 and 120 × 120 mm plates are scaled by area** from the T3 plate's heaters (estimates).
