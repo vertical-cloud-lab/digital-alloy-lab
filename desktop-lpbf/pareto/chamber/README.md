@@ -325,8 +325,9 @@ kind of source its metrics rest on.
     check has it. The input stack mounts on the flange's outer face, between the gussets, as on FT-1's MK-09a.
     The flange's holes, its screws into the head plate and SCANLAB's real hole pattern are not drawn.
 - **Mesh.** Every portal value here uses 12 mm elements, except the steel walls' (14 mm). At 14 mm the portal alone
-  with both legs sprung gives 61.7 Hz against 62.0 at 12 mm. The one-leg model would not run at 14 mm, because
-  ccx rejected an element.
+  with both legs sprung gives 61.7 Hz against 62.0 at 12 mm. The one-leg model of the portal alone would not run at
+  14 mm, because ccx rejected an element. The drawn flange's one-leg model (`_mk09w2r`) does run at 14 mm: 88.9 Hz
+  against 89.9 at 12 mm (middle joints, full head). At 11 mm ccx rejected an element, so no finer mesh was checked.
 - **One portal run returned a 0 Hz mode** (open portal, soft joints, full head). It sat at a wall corner with 17 % of
   the head's motion, and the same model with the lighter head didn't show it, so it was taken as a solver artifact
   and dropped. The next mode, 22.5 Hz, matches the lighter head's 24.2 Hz.
