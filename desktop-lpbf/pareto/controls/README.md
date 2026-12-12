@@ -286,6 +286,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   input can hide each other's faults. [ISO/TR 24119](https://www.iso.org/standard/63160.html) limits
   the diagnostic coverage such a chain may claim, and its table wasn't read here. The SC10-2roe gives each door its
   own input ([`CTL-SAFE-SC10`](options.csv)), so the safety run should decide which to use if the glovebox is chosen.
+- **The safety run's fixes** that the optimizer adds to every design change little here. The OX-6's horn/strobe
+  (SAF-O2-STROBE) is a few watts at 24 V on the OX-6's relay. The beam-catch strip's extra switch (SAF-BEAMCATCH) is
+  one more contact in the series chain, which the interlock check already covers. Wiring both is about 1 h (estimate).
 - **Same parts as the safety run's rows:** count them once. The `same_parts_as_safety_run` field in
   `function_metrics` names the matching row.
 
