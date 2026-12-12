@@ -75,6 +75,70 @@
     }
    ],
    "passes": true
+  },
+  {
+   "relay": "PNOZ s4",
+   "laser": "2 loops",
+   "devices": 8,
+   "states": 4,
+   "transitions": 4194304,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 18,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected_alone": [],
+   "k5_faults_masked_by_a_lid_opening": [
+    "stuck_closed:cooling_k5:ch1",
+    "stuck_closed:cooling_k5:ch2"
+   ],
+   "k5_faults": [
+    {
+     "fault": "stuck_closed:cooling_k5:ch1",
+     "demands": 255,
+     "masked_by_n": 254,
+     "detected_when_operated_alone": true
+    },
+    {
+     "fault": "stuck_closed:cooling_k5:ch2",
+     "demands": 255,
+     "masked_by_n": 254,
+     "detected_when_operated_alone": true
+    }
+   ],
+   "passes": true
+  },
+  {
+   "relay": "SC10-2roe",
+   "laser": "2 loops",
+   "devices": 8,
+   "states": 4,
+   "transitions": 4194304,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 18,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected_alone": [],
+   "k5_faults_masked_by_a_lid_opening": [
+    "stuck_closed:cooling_k5:ch1",
+    "stuck_closed:cooling_k5:ch2"
+   ],
+   "k5_faults": [
+    {
+     "fault": "stuck_closed:cooling_k5:ch1",
+     "demands": 255,
+     "masked_by_n": 254,
+     "detected_when_operated_alone": true
+    },
+    {
+     "fault": "stuck_closed:cooling_k5:ch2",
+     "demands": 255,
+     "masked_by_n": 254,
+     "detected_when_operated_alone": true
+    }
+   ],
+   "passes": true
   }
  ]
 }

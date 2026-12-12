@@ -5,7 +5,8 @@ in series in the safety relay's two input channels: its coil is held by the flow
 the temperature alarms and the leak detector, and its two NO contacts sit in the two channels beside FT-1's switches.
 (It is a different relay from the control README's K5, which a one-loop laser needs.) Here it is one more two-contact
 device in the series chain, "cooling_k5", checked as interlock_run.py checks the glovebox: every transition with the
-YLR's two loops, and every single fault, for the picks' LG5925 and the G9SE-201 as drawn. Its NC contact to the Pi's
+YLR's two loops, and every single fault, for the four relays that pass the bought chain: the picks' LG5925, the
+G9SE-201 as drawn, the PNOZ s4 and the SC10-2roe. Its NC contact to the Pi's
 WATER_OK input isn't a safety input, so it isn't modeled.
 
     python3 interlock_cooling.py
@@ -49,7 +50,7 @@ def check(relay: str) -> dict:
 
 
 def main() -> None:
-    res = [check(relay) for relay in ("LG5925", "G9SE-201")]
+    res = [check(relay) for relay in ("LG5925", "G9SE-201", "PNOZ s4", "SC10-2roe")]
     out = HERE / "out"
     (out / "interlock-cooling.json").write_text(json.dumps(dict(
         model="ftctl/interlock_bought.py", devices=COOLING_DEVICES, laser="2 loops", results=res), indent=1) + "\n")

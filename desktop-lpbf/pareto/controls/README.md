@@ -398,8 +398,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **The cooling run's K5** (its §2.5) puts a force-guided relay, held by its flow, level, temperature and leak
   string, in series in the safety relay's two input channels. Checked as an eighth device
   ([`interlock_cooling.py`](interlock_cooling.py) → [`interlock-cooling.txt`](out/interlock-cooling.txt)): the
-  LG5925 and the G9SE-201 each pass all 4,194,304 transitions with the YLR's two loops, and all 18 single faults are
-  safe and caught when the faulty device opens alone. A stuck K5 contact is caught only that way, though: 254 of the
+  four relays that pass the bought chain (LG5925, G9SE-201, PNOZ s4, SC10-2roe) each pass all 4,194,304 transitions
+  with the YLR's two loops, and all 18 single faults are safe and caught when the faulty device opens alone. A stuck K5 contact is caught only that way, though: 254 of the
   255 demands (every set of devices opened together) leave it undetected, so only a cooling trip with everything
   else closed finds it. Trip the cooling string by itself at each proof test. Like the E-stop, key and bimetal
   switches, it isn't a guard in the ISO/TR 24119 count. K5 and K6 already name the contactors in the laser's supply
@@ -576,7 +576,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |
 | [`schedule.py`](schedule.py) → [`out/controls-schedule.md`](out/controls-schedule.md), `.json` | controls and circuits against `flat/`'s dates |
 | [`interlock_run.py`](interlock_run.py) → [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (also `python -m ftctl interlock --bought`), the glovebox's, and the own-input fixes on the SC10-2roe |
-| [`interlock_cooling.py`](interlock_cooling.py) → [`out/interlock-cooling.txt`](out/interlock-cooling.txt), `.json` | the cooling run's K5 as an eighth device in the bought chain (LG5925 and G9SE-201, 2 loops) |
+| [`interlock_cooling.py`](interlock_cooling.py) → [`out/interlock-cooling.txt`](out/interlock-cooling.txt), `.json` | the cooling run's K5 as an eighth device in the bought chain (the four passing relays, 2 loops) |
 | [`pl_estimate.py`](pl_estimate.py) → [`out/pl-estimate.md`](out/pl-estimate.md), `.json` | the lid function's PL by subsystem (ISO 13849-1, IFA method); `options.py` runs it |
 | [`cabinet_fit.py`](cabinet_fit.py) → [`out/cabinet-fit.md`](out/cabinet-fit.md), `.json` | the DIN-rail supplies' ventilation clearance on the back panel (2-D, from the CAD's numbers) |
 | [`out/lasers.txt`](out/lasers.txt) | the laser presets and what each needs (`python -m ftctl lasers`) |
