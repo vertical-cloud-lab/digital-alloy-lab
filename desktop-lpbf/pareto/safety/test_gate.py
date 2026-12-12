@@ -538,7 +538,7 @@ FAIL_CLOSED_CASES_110 = [
     ({"gas": {"inert_gas": "nitrogen"}, "powder": {"material": "Ti-6Al-4V"}}, "GAS-06"),
     ({"gas": {"inert_gas": "nitrogen"}, "powder": {"material": "AZ91D"}}, "GAS-06"),
     ({"gas": {"inert_gas": "nitrogen"}, "powder": {"material": None}}, "GAS-06"),
-    ({"gas": {"inert_gas": "nitrogen"}}, None),                         # AlSi10Mg may use nitrogen
+    ({"gas": {"inert_gas": "nitrogen"}}, "GAS-06"),                     # 1.11: AlSi10Mg needs argon too
     ({"powder": _P, "gas": {"inert_gas": "none", "process_flow_lpm": None, "supply": {"connected": None}}}, "GAS-00"),
     ({"powder": _P, "gas": {"inert_gas": "none", "process_flow_lpm": 0, "supply": None}}, "GAS-00"),
 ]
@@ -619,6 +619,49 @@ def test_fail_closed():
           "interlocks": {"devices": [{"part": "D4NS", "kind": "tongue_direct_opening", "channels": 2, "on": "front door"}]}}
     r = gate.check(gate.with_changes(ok))
     assert r["pass"], r["failed_rules"]
+
+
+# 1.11: the fifth independent review's probes
+_N2 = {"inert_gas": "nitrogen"}
+FAIL_CLOSED_CASES_111 = [
+    ({"gas": _N2, "powder": {"material": "6Al-4V ELI"}}, "GAS-06"),          # a titanium alloy named by its Al
+    ({"gas": _N2, "powder": {"material": "AlSi10Mg/6Al-4V"}}, "GAS-06"),
+    ({"gas": _N2, "powder": {"material": "Тi-6Al-4V"}}, "GAS-06"),       # a Cyrillic T
+    ({"gas": _N2, "powder": {"material": "T​i-6Al-4V"}}, "GAS-06"),     # a zero-width space
+    ({"gas": _N2, "powder": {"material": "316L", "reactive_metal": True}}, "GAS-06"),
+    ({"gas": _N2, "powder": {"material": "316L", "reactive_metal": False}}, None),
+    ({"gas": _NO_GAS, "powder": {"material": "Maraging 300", "reactive_metal": False}}, None),
+]
+for _m in ("17-4PH (Ti™)", "IN718 (Mg™)", "316L (Duralumin)", "IN718 (7075Al)", "316L/4047 15-45 um",
+           "IN 625 (Silumin)", "316L (BT6)", "Haynes 282Ti", "316L (T​i64)", "316L (Тi64)"):
+    FAIL_CLOSED_CASES_111.append(({"gas": _NO_GAS, "powder": {"material": _m, "reactive_metal": False}}, "GAS-06"))
+
+
+def test_fail_closed_111():
+    for changes, rule in FAIL_CLOSED_CASES_111:
+        r = gate.check(gate.with_changes(changes))
+        if rule is None:
+            assert r["pass"], (changes, r["failed_rules"])
+        else:
+            assert not r["pass"] and rule in r["failed_rules"], (changes, rule, r["failed_rules"])
+    for m in ("Maraging 300", "17-4PH SS", "SS 17-4PH", "Nickel 200", "316L 15-45µm", "Stellite™ 6",
+              "Inconel™ 718", "Hastelloy C-276", "Monel K500", "IN738LC", "316L (Sandvik Osprey) 15-45 um",
+              "316L (1.4404)", "IN718 (UNS N07718)", "CuCr1Zr"):
+        assert gate.known_non_reactive(m), m
+    for m in ("316L/4047 15-45 um", "Duralumin", "7075Al", "Тi", "IN 625 (Silumin)", "316L (VT6)", "316L (C103)",
+              "Hastelloy X2195", "18Ni3002195", "CuZr702", "316L (lot 5", "316L 1234 um", "316L 15-45-63 um"):
+        assert not gate.known_non_reactive(m), m
+    assert all(gate.names_reactive_metal(m) for m in ("Duralumin", "7075Al", "4047", "2195", "Al-Li"))
+    try:
+        gate.laser_numbers(wavelength_nm=1e-150)
+        raise AssertionError("must raise ValueError")
+    except ValueError:
+        pass
+    assert gate.od_needed(1e-9) == 0.0 and gate.od_needed(5e-324) == 0.0
+    panels = [{"name": f"p{i}", "tool_free": False} for i in range(16000)] + [{"name": "p1", "tool_free": False}]
+    t0 = __import__("time").perf_counter()
+    r = gate.check(gate.with_changes({"enclosure": {"access_panels": panels}}), areas=["laser"])
+    assert "LAS-05" in r["failed_rules"] and __import__("time").perf_counter() - t0 < 5
 
 
 def test_missing_keys_fail_closed():
