@@ -5,6 +5,7 @@ The models use synthetic hyperparameter draws (no NUTS), so the tests take secon
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -181,6 +182,23 @@ def test_pending_points_are_sampled_jointly():
     joint = acq(torch.cat([X, Xp.expand(5, 2, 2)], dim=-2))
     acq.set_X_pending(Xp)
     assert torch.allclose(acq(X), joint)
+
+
+def test_duplicating_a_pending_point_adds_nothing():
+    """qLogEI smooths the max over q in log space, as BoTorch does, so a duplicate of the
+    pending point gains at most a factor 2 ** tau_max, up to the Monte Carlo difference
+    between the q = 1 and q = 2 base samples. Smoothing in output units (the earlier
+    version) gave the duplicate a log gain of 0.37 here."""
+    dag, aii, models = _chain(K=2, M=3)
+    net = FullyBayesianNetwork(models, dag, aii, mode="aligned")
+    Xp = torch.rand(1, 2, generator=torch.Generator().manual_seed(5))
+    f = net.samples(Xp.unsqueeze(0), draw_base_samples(256, 1, 2, seed=1))[..., -1]
+    best_f = float(f.mean() + f.std())  # EI at Xp is small (log EI about -6)
+    acq = NetworkQLogEI(net, best_f=best_f, n_mc=64, seed=0)
+    alone = acq(Xp.unsqueeze(0))
+    acq.set_X_pending(Xp)
+    duplicate = acq(Xp.unsqueeze(0))
+    assert abs(float(duplicate - alone)) < 0.05 + acq.tau_max * math.log(2)
 
 
 # ---------------------------------------------------------------------------
