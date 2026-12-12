@@ -289,9 +289,10 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 - **FT-1T3's lines in FT-1 come to $10.4k–16.2k, some of them in place of the Ø40's:** the X-LSM150B, the Ø100 window,
   15 cartridges, the 600 W heater control, the 86 L/min regulator and flowmeter, a second cylinder and manifold, the
   ⅜–¾ in. gas line, the T3 stock, wire EDM, 44–90 shop hours and the 8 mm lens.
-- **Schedule:** FT-1's first coupons stay at 4.2–11.0 weeks, and **its first bars come at 4.6–12.0 weeks**
-  ([`out/summary.md`](out/summary.md)). On the progression's path (FT-0 first), they come at 3.7–9.8 and 4.1–11.6
-  weeks ([`cad/out/progression.md`](cad/out/progression.md)).
+- **Schedule:** FT-1's first coupons come at 4.4–11.3 weeks, and **its first bars at 4.8–12.3 weeks**
+  ([`out/summary.md`](out/summary.md), regenerated 2026-12-12 on the shop hours after #364's integration; they were
+  4.2–11.0 and 4.6–12.0). On the progression's path (FT-0 first), they come at 3.8–10.1 and 4.2–11.9 weeks
+  ([`cad/out/progression.md`](cad/out/progression.md); were 3.7–9.8 and 4.1–11.6).
 - **Orders:** the two Zaber stages on one order come to $6,029, over the $3,500 card limit. FT-1's card orders come
   to about $38,500 at the high prices, 3.8 times one card's monthly limit.
 
@@ -1121,8 +1122,10 @@ drawings, and took the other workers' findings:
   crowfoot.
 
 **The progression's schedule** (`cad/out/progression.md`, on `fast_track.py`'s tasks and, since round 3, v2's shop
-hours): FT-0's first tracks at 2.5–6.9 weeks, FT-1's first coupons at 3.7–9.8 weeks and its first bars (FT-1T3) at
-4.1–11.6, FT-1V's coupons at 4.3–11.0 weeks if the cube is ordered on day 0 (6.3–14.4 if it waits for FT-0's O₂ log). Round 2 had 1.9–5.2, 3.1–8.1 and 3.7–9.3 weeks on
+hours; regenerated 2026-12-12 on the shop hours after #364's integration): FT-0's first tracks at 2.6–7.1 weeks,
+FT-1's first coupons at 3.8–10.1 weeks and its first bars (FT-1T3) at 4.2–11.9, FT-1V's coupons at 4.4–11.3 weeks if
+the cube is ordered on day 0 (6.4–14.6 if it waits for FT-0's O₂ log); 0.1–0.4 weeks later than before, since the
+integration's made parts take more shop hours (S1's 20.9–49.3, was 18.9–44.5). Round 2 had 1.9–5.2, 3.1–8.1 and 3.7–9.3 weeks on
 the round-1 set's hours. How the stages are bought no longer moves FT-1, because the shop sets its date. Building FT-0
 first does not delay FT-1: its commissioning happens while the shop makes FT-1's parts.
 
