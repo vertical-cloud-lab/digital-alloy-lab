@@ -139,7 +139,7 @@ gives is labeled an estimate.
      It now checks against the lower of the rating and the top of the measured calibration. So once a used unit
      is measured at, say, 285 W at 100 %, a 297 W program is refused instead of quietly running at 285 W.
      **Measure the output at 100 % on arrival** and put it in `config.Laser.calibration`.
-   - **115 ftctl tests pass**, 17 of them new.
+   - **116 ftctl tests pass**, 18 of them new.
 
    What each other option needs ([`CTL-SW-*`](options.csv),
    [`ftctl/lasers.py`](../../fast-track/control/ftctl/lasers.py); all hours are estimates):

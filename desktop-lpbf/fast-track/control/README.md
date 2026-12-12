@@ -633,7 +633,7 @@ MON10 is ordered. Nobody has been contacted.
 ## 13. Other lasers, the YLR-300-AC driver and the bought chain (Pareto controls run, 2026-12-12)
 
 Issue #392 (the Pareto study's controls run, `desktop-lpbf/pareto/controls/`) added three modules. Nothing
-existing changed apart from two new subcommands and a `--laser` option. There are now 115 tests, 17 of them new.
+existing changed apart from two new subcommands and a `--laser` option. There are now 116 tests, 18 of them new.
 
 | Module | What it does | Command |
 |---|---|---|
