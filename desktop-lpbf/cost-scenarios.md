@@ -15,6 +15,13 @@ listed option on every line and the high end the premium one. [`cost/cost_scenar
 recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/used-options.csv) (39 listings) and
 [`cost/cheaper-equivalents.csv`](cost/cheaper-equivalents.csv) (128 rows).
 
+**Since 2026-12-11 PRC-made parts can be considered** ([`decisions.md`](decisions.md#d9-2026-12-11-prc-made-parts-can-be-considered)
+D9; Sterling: "PRC parts can be considered"). That lifts decision 3 (no PRC-made laser, new or used) and D8 item 3 (no
+PRC-made optics or control electronics). No scenario is re-run and no figure in this note changes. The options dropped for
+being PRC-made could come back, each on its own merits: L1's Raycus or MAX low end ($3,300), L5's Sino-Galvo and Sunny Galvo
+heads, C1's JCZ card, A2's trial protective windows and L3's Wavelength collimator. The engraver stays dropped under
+decision 22. Every part's country of manufacture is still recorded.
+
 ## Short answer
 
 - **At the design's spec, the machine is $134.9k all new and $91.4k–97.1k with used majors.** The difference, $38–44k,
@@ -41,7 +48,7 @@ recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/use
 - **Cheaper same-spec catalogue parts save $3.5k at the low end and $5.6k at the high end,** down from $5.3k and
   $7.7k. 27 of the swaps counted on 11-20 no longer apply, because the BOM has since replaced the part they stood in
   for (§2).
-- **Engraver testbed first: dropped on 2026-12-09** ([`decisions.md`](decisions.md) items 22 and 3: the engraver route is closed, and its Gztech source is a PRC-made laser). `--engraver` still prints it (§3).
+- **Engraver testbed first: dropped on 2026-12-09** ([`decisions.md`](decisions.md) items 22 and 3: the engraver route is closed, and its Gztech source is a PRC-made laser; item 3 was lifted on 2026-12-11, D9, and item 22 still holds). `--engraver` still prints it (§3).
 
 | Scenario | Low (USD) | High (USD) | vs baseline low | vs baseline high |
 |---|---:|---:|---:|---:|
@@ -132,7 +139,8 @@ counts a pick whose status is not `listed`. Seller names are left out. These are
     nearly the focal length the model draws;
   - a used intelliSCAN III 20 at $999 with free returns, from the seller of the $1,500 open-box one;
   - RTC5 cards in the older PCI format (not PCIe) at $570–633 delivered, from Singapore and China (D8: not to be bought:
-    RTC cards shipped from China or Hong Kong are where the clones are, and a PRC-made card is ruled out, decisions.md item 3);
+    RTC cards shipped from China or Hong Kong are where the clones are, and a PRC-made card was ruled out, decisions.md
+    item 3. D9 lifted that rule on 2026-12-11, but the clone risk stands: check a card's serial with SCANLAB before paying);
   - a 2020 IPG "YLM-100-AC 450W single-mode CW" at $3,999.99 with free returns. YLM-100 is a 100 W model name, so ask
     IPG with the serial before considering it;
   - trace-O₂ analyzers at $335–400, and replacement RV3 and IDP-3 pump listings.
@@ -190,9 +198,10 @@ head is at both ends), G9 and the G7 Pirani (real parts replaced the estimates),
   - the $1,299.99 YLR-400-SM-EOS, whose description says "Laser cable was cut": a single-mode output fibre has to be
     re-spliced or replaced by IPG, and that repair isn't quoted;
   - the Korean YLR-500-AC (no returns; "Power on tested, not functional tested");
-  - the Chinese YLR-500-WC units (no stated returns). Since 2026-12-09 no PRC-made laser may go on the funds
-    ([`decisions.md`](decisions.md) item 3): these are IPG lasers sold from China, with the country of manufacture
-    not stated, so read the rating label before considering one;
+  - the Chinese YLR-500-WC units (no stated returns). From 2026-12-09 no PRC-made laser could go on the funds
+    ([`decisions.md`](decisions.md) item 3); since 2026-12-11 PRC-made parts can be considered (D9). These are IPG lasers
+    sold from China, with the country of manufacture not stated, so read the rating label before considering one, to
+    record it;
   - the $1,850 YLR-500-WC, whose mode isn't stated (500 W multimode units are common and won't give the spot);
   - used blowers, which aren't shown to be gas-tight.
 - **Not worth buying used:**
@@ -287,8 +296,8 @@ report. U.S. Solid and StepperOnline are import brands.
 ## 3. Engraver testbed first
 
 **Dropped on 2026-12-09.** Sterling closed the engraver route ([`decisions.md`](decisions.md) item 22) and ruled out
-PRC-made lasers ([`decisions.md`](decisions.md) item 3); the GT 200 W's source is a Gztech unit, made in the PRC. The
-scenario no longer prints by default (`cost_scenarios.py --engraver` prints it for the record). The text below is the
+PRC-made lasers ([`decisions.md`](decisions.md) item 3); the GT 200 W's source is a Gztech unit, made in the PRC. Item 3
+was lifted on 2026-12-11 (D9); item 22 still closes the route. The scenario no longer prints by default (`cost_scenarios.py --engraver` prints it for the record). The text below is the
 2026-12-05 reasoning, kept as it was.
 
 Monport's answers in the thread: the GT 200 W split MOPA is about $7,500 with the academic discount. It is pulsed only

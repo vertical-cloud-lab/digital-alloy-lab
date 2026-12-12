@@ -8,7 +8,9 @@ How this was made:
 - **Public sources only.** Every lead time is a vendor's or shop's own published words, read on 2026-12-11 and cited,
   or "quote needed" where nothing is published.
 - **Nobody was contacted:** no vendor, shop or office. No quote was asked for, and no account was used.
-- **Lasers, optics and control electronics:** none made in the PRC ([`decisions.md`](decisions.md) item 3 and D8).
+- **Lasers, optics and control electronics:** none made in the PRC ([`decisions.md`](decisions.md) item 3 and D8). Since
+  D9, later on 2026-12-11, PRC-made parts can be considered ([`decisions.md`](decisions.md#d9-2026-12-11-prc-made-parts-can-be-considered));
+  this plan was not re-read for them.
 - **Names:** no one is named but Sterling. Companies appear only as vendors and shops; §5 also names the public agencies,
   standards bodies and universities whose published rules it cites.
 - **What this plan covers:** this machine (PR 266) only. FT-1 ([PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294)), the

@@ -11,6 +11,11 @@ engraver (its source is PRC-made). An IPG unit sold from China or another countr
 manufacture is not in the listing: read it off the rating label before buying. The rule names lasers; the PRC-made galvos
 and cards below are still listed, as [`../decisions.md`](../decisions.md) item 3 notes. The rest of this note is as written.
 
+**Changed on 2026-12-11** ([`../decisions.md`](../decisions.md#d9-2026-12-11-prc-made-parts-can-be-considered) D9; Sterling:
+"PRC parts can be considered"): the Raycus and MAX units and the PRC-made galvos and cards below can be considered again,
+each judged on its spec (for a laser, M² and the fiber's core diameter in writing). The engraver stays out under decision
+22, and every part's country of manufacture is still recorded.
+
 ## Re-read on 2026-12-05
 
 Sixteen days later, every listing in [`listings.csv`](listings.csv) and in
