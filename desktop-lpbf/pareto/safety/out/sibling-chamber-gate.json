@@ -3,8 +3,9 @@
  "source": {
   "run": "chamber (issue #387)",
   "branch": "claude/pareto-chamber-20261212",
-  "commit": "fdffba3d",
-  "file": "desktop-lpbf/pareto/chamber/options.csv"
+  "commit": "783f1777",
+  "file": "desktop-lpbf/pareto/chamber/options.csv",
+  "note": "CH-01 to CH-15 as read at fdffba3d; CH-16 and CH-17 added at 783f1777"
  },
  "note": "the safety run's reading of each chamber row, with its assumptions; the chamber run's own safety_pass is unchanged. 'yes' means the gate passes with the listed conditions.",
  "results": [
@@ -1301,6 +1302,160 @@
      "gas": {
       "chamber_volume_l": 23.0
      }
+    }
+   }
+  },
+  {
+   "option_id": "CH-16",
+   "chamber": "CH-04's Wiegmann box under a bolted 1/2 in. 6061 plate portal",
+   "safety_pass": "yes",
+   "failed_rules": [],
+   "why": [],
+   "conditions": [
+    "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
+    "safety switches on: lid, beam tube"
+   ],
+   "assumptions": [
+    "the portal stands outside the box and carries the head; the box keeps FT-1's window, lid and split tube, and the lid and tube carry the switches, as FT-1",
+    "1.9 mm 304 walls (as the chamber run's own gate call), so it keeps SAF-BEAMCATCH"
+   ],
+   "approval_weeks": {
+    "parallel": [
+     2,
+     4,
+     8
+    ],
+    "after_assembly": [
+     2.4,
+     5.0,
+     14
+    ],
+    "before_order": [
+     2,
+     4,
+     8
+    ]
+   },
+   "changes": {
+    "enclosure": {
+     "type": "metal_box",
+     "wall_material": "stainless",
+     "wall_thickness_mm": 1.9,
+     "scan_cone_surfaces": "thick_metal",
+     "beam_path_enclosed": true,
+     "access_panels": [
+      {
+       "name": "lid",
+       "tool_free": true,
+       "interlocked": true
+      },
+      {
+       "name": "beam tube",
+       "tool_free": true,
+       "interlocked": true
+      },
+      {
+       "name": "box side panels",
+       "tool_free": false,
+       "interlocked": false
+      }
+     ],
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 6.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse"
+      }
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
+    },
+    "gas": {
+     "chamber_volume_l": 24.0
+    }
+   }
+  },
+  {
+   "option_id": "CH-17",
+   "chamber": "Wiegmann 20x16x10 box standing upright, front door, head on a closed riser",
+   "safety_pass": "yes",
+   "failed_rules": [],
+   "why": [],
+   "conditions": [
+    "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
+    "safety switches on: front door"
+   ],
+   "assumptions": [
+    "the front door on clamps opens without tools, so it carries the safety switch",
+    "the riser is bolted to the 1/2 in. 6061 stiffener plate and encloses the beam from the head to the \u00d8100 top window: no tube to switch",
+    "1.9 mm 304 walls (as the chamber run's own gate call), so it keeps SAF-BEAMCATCH; 20 x 16 x 10 in. is 52.4 L"
+   ],
+   "approval_weeks": {
+    "parallel": [
+     2,
+     4,
+     8
+    ],
+    "after_assembly": [
+     2.4,
+     5.0,
+     14
+    ],
+    "before_order": [
+     2,
+     4,
+     8
+    ]
+   },
+   "changes": {
+    "enclosure": {
+     "type": "metal_box",
+     "wall_material": "stainless",
+     "wall_thickness_mm": 1.9,
+     "scan_cone_surfaces": "thick_metal",
+     "beam_path_enclosed": true,
+     "access_panels": [
+      {
+       "name": "front door",
+       "tool_free": true,
+       "interlocked": true
+      },
+      {
+       "name": "head riser (bolted)",
+       "tool_free": false,
+       "interlocked": false
+      }
+     ],
+     "windows": [
+      {
+       "name": "camera port",
+       "od_1070": 6.0,
+       "eye_accessible": true,
+       "sees": "diffuse",
+       "distance_m": 0.2,
+       "rated_for": "diffuse"
+      }
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
+    },
+    "interlocks": {
+     "devices": [
+      {
+       "part": "Omron D4NS-2CF",
+       "kind": "tongue_direct_opening",
+       "channels": 2,
+       "on": "front door"
+      }
+     ]
+    },
+    "gas": {
+     "chamber_volume_l": 52.4
     }
    }
   }
