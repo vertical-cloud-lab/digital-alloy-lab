@@ -136,11 +136,16 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. Its
    157 × 157 mm field covers every plate. The market survey's ready-made alternatives are in the section below.
 
-**For the optimizer:** the cheapest route that meets the time goal is a used 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks)
-or used 200 W (LO-LAS-03, ≈ $3,000, 1–2 weeks) laser, on the used head, lens and card (≈ $2,500). Add a coated
-slide (LO-WIN-01, ≈ $1,500 for two), and set the focus 3.5–4.5 mm off for a ~110 µm spot. Two 120 V 20 A circuits are the facility condition. Process
-rows `PR-<plate>-R300-AL` (in focus) are the baseline, and the defocused or longer-lens routes (`R300c`,
-`R300f330`) carry the alternatives.
+**For the optimizer:** the cheapest route that meets the time goal is a used laser on the used head, lens and card
+(≈ $2,500): the 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks, if the listing is live) or the 200 W (LO-LAS-03, ≈ $3,000,
+1–2 weeks). Add a coated slide (LO-WIN-01, ≈ $1,500 for two), and set the focus 4 mm off for a 110 µm spot. Two
+120 V 20 A circuits are the facility condition.
+- **Process rows to use:**
+  - `PR-<plate>-R300d110-AL` / `-SS`, defocused, optics as drawn: the recommended set.
+  - `R300d110s`, the same with the NIR II slide: AlSi10Mg 14.6 cm³/h, 316L 9.5.
+  - `R300`, in focus: the baseline.
+  - `R200`, the 200 W laser.
+- **The other routes** (`R300c`, `R300f330`, `R400m`, `RQ300`) carry the alternatives.
 
 ## Process window per plate at 300 W
 
