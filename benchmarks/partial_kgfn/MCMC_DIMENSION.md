@@ -119,7 +119,35 @@ STEP2_SCALING
 
 ## Step 3: batches (q > 1), MC pending points vs. fantasy models
 
-STEP3_BODY
+Setup. The same Manu network, now optimized: maximize the final node over `x` in `[-1, 1]^4`
+(`f* = 1.2417`, from a dense scan plus L-BFGS-B, in
+[`results/mcmc_batch/optimum.json`](results/mcmc_batch/optimum.json)). Each seed starts from 8 Sobol
+full evaluations. Every method of a seed shares that design and its initial NUTS fit (128 warmup, 64
+samples, thinning 8: `M = 8` draws per node), and the nodes are refitted with NUTS after every batch.
+Batches have `q = 3`, and the MCMC dimension is carried with (a), aligned draws.
+
+- **EIFN**: qLogEI of the final node, 64 QMC base samples (shared by the configurations), 4 restarts
+  from 128 raw samples. *MC pending points*: `optimize_acqf(sequential=True)` with `NetworkQLogEI`, BoTorch's
+  `X_pending`. *Fantasy models*: after each pick, the whole network is conditioned on 8 joint
+  fantasies at the points picked so far (in every configuration, so 64 fantasy networks), and the
+  next point maximizes the q = 1 LogEI averaged over them, each with its own incumbent. Four batches,
+  12 full evaluations (cost 840 on top of the initial 560).
+- **pKGFN**: each pick is the node and input with the largest knowledge gradient per unit cost (node
+  costs 5, 10, 10, 45) among 16 candidates per node: Sobol points for the root nodes, and for the
+  others, parent outputs already observed but not yet evaluated at that node. The inner value is the
+  maximum of the mixture posterior mean over a 64-point grid, with 8 mixture fantasies per candidate.
+  *MC pending points*: the pending evaluations are fantasized jointly with the candidate, which is
+  what `qKnowledgeGradient` does with `X_pending`. *Fantasy models*: the pending evaluations get 4
+  joint fantasies (4 fantasy networks), and the candidate's 8 fantasies are drawn on each of them
+  (nested). Ten batches, 30 node evaluations.
+
+EIFN is scored by the simple regret of the best observed final output. pKGFN is scored at its
+recommended point, since a partial evaluation yields no final output: the maximizer, over 1024 Sobol
+points and the observed inputs, of the network's plug-in posterior mean averaged over
+configurations. Wall-clock time counts the NUTS refits
+and the acquisition, on 2 threads, after the shared initial fit.
+
+STEP3_RESULTS
 
 ## Using it
 
