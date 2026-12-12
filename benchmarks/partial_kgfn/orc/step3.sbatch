@@ -6,7 +6,8 @@
 # code snapshot: benchmarks/ at one commit, with that commit in CODE/COMMIT), FAMILY,
 # EXTRA (extra arguments for every run, e.g. for a smoke test), RUNS (override the run list),
 # OUTNAME (output folder under RUN/out, default step3), TAG (suffix for the provenance file
-# when RUNS is a different group of runs for the same seed).
+# when RUNS is a different group of runs for the same seed), RUNTAG (suffix for the result
+# and log files of control runs, passed as --tag).
 #SBATCH --job-name=dal343-step3
 #SBATCH --constraint=zen3
 #SBATCH --nodes=1
@@ -40,10 +41,11 @@ logglobs=()
 for r in $RUNS; do
     IFS=: read -r method q nodes <<< "$r"
     tag=""; [ "$nodes" != saas ] && tag="_$nodes"
-    globs+=("q${q}/${method}${tag}_seed${SEED}.json")
-    logglobs+=("${method}_q${q}_${nodes}_seed${SEED}.log")
-    log="$LOGS/${method}_q${q}_${nodes}_seed${SEED}.log"
-    cmd="python -m benchmarks.partial_kgfn.orc.step3 run --out $OUT_REL --family $FAMILY --method $method --q $q --nodes $nodes --seed $SEED ${EXTRA:-}"
+    rt="${RUNTAG:-}"
+    globs+=("q${q}/${method}${tag}${rt}_seed${SEED}.json")
+    logglobs+=("${method}_q${q}_${nodes}${rt}_seed${SEED}.log")
+    log="$LOGS/${method}_q${q}_${nodes}${rt}_seed${SEED}.log"
+    cmd="python -m benchmarks.partial_kgfn.orc.step3 run --out $OUT_REL --family $FAMILY --method $method --q $q --nodes $nodes --seed $SEED ${rt:+--tag $rt} ${EXTRA:-}"
     cmds+=("$cmd")
     /usr/bin/time -v $cmd > "$log" 2>&1 &
     pids+=($!)

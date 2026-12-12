@@ -162,7 +162,21 @@ def install_time_cap(max_seconds: float) -> dict:
 
 def result_path(out: Path, args) -> Path:
     tag = "" if args.nodes == "saas" else f"_{args.nodes}"
-    return out / args.family / f"q{args.q}" / f"{args.method}{tag}_seed{args.seed}.json"
+    return out / args.family / f"q{args.q}" / f"{args.method}{tag}{args.tag}_seed{args.seed}.json"
+
+
+def install_tau_max(tau_max: float) -> None:
+    """Use ``tau_max`` for the smoothed max over the q points in ``NetworkQLogEI``.
+
+    The default, 1e-2 as in BoTorch's ``qLogExpectedImprovement``, is a temperature in the
+    units of the objective. Late in a run, candidates near the optimum differ by far less
+    than that, so ``fatmax`` over ``[x, X_pending]`` is close to ``max + 0.01 log 2`` when
+    ``f(x)`` is near ``f(x_pending)``, which rewards candidates that duplicate a pending
+    point. A q = 1 evaluation is not smoothed at all, so only MC pending points are affected.
+    """
+    import functools
+
+    mb.NetworkQLogEI = functools.partial(mb.NetworkQLogEI, tau_max=tau_max)
 
 
 def install_problem(args: argparse.Namespace) -> None:
@@ -183,6 +197,8 @@ def stage_run(args: argparse.Namespace) -> None:
     if args.nodes in ("per_sample", "moment") and args.family != "eifn":
         raise SystemExit("options (b) and (c) are run for EIFN only (pKGFN's fantasies need configurations)")
     install_node_variant(args.nodes, args.n_mc)
+    if args.tau_max is not None:
+        install_tau_max(args.tau_max)
     cap = install_time_cap(args.max_seconds)
     prob = mb.problem()
     opt = mb.optimum(prob)
@@ -255,6 +271,9 @@ def main() -> None:
     r.add_argument("--grid", type=int, default=64)
     r.add_argument("--chunk", type=int, default=8)
     r.add_argument("--wilson", action=argparse.BooleanOptionalAction, default=True)
+    r.add_argument("--tau-max", type=float, default=None,
+                   help="temperature of the smoothed max over q in NetworkQLogEI (default: its 1e-2)")
+    r.add_argument("--tag", default="", help="suffix for the result file name, for control runs")
     r.add_argument("--force", action="store_true")
     i = sub.add_parser("init", parents=[common])
     i.add_argument("--seeds", type=int, nargs="+", required=True)
