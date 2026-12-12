@@ -297,11 +297,13 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      SCANLAB (below).
    - **An air-cooled head is listed for about the same money: the intelliSCAN III 20**
      ([LO-HEAD-08](options.csv), ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US
-     seller, 1080 nm coating; PicClick's eBay mirror at 08:48Z). SCANLAB rates it **1,000 W at 1064 nm with air cooling** at 100 % duty, water optional
+     seller, 1080 nm coating; PicClick's eBay mirror at 08:48 and 10:34Z). SCANLAB rates it **1,000 W at 1064 nm
+     with air cooling** at 100 % duty, water optional
      ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:21Z), so with an air-cooled laser
      only the beam dump needs water, and only during power checks. Its 1.0 m/s marking speed at f = 160 (0.8 for the hurrySCAN 25) raises the
-     model's AlSi10Mg rate about 10 %, to 15.4 cm³/h at 110 µm (11 % in focus, to 15.2), and cuts the three bars from 5.5 to 5.0 h (30 %
-     absorbed), because each layer then puts less heat into the plate ([`out/head_speed.md`](out/head_speed.md)).
+     model's AlSi10Mg rate about 10 %, to 15.4 cm³/h at 110 µm (11 % in focus, to 15.2), and cuts the three bars
+     from 5.5 to 5.0 h (30 % absorbed), because each layer then puts less heat into the plate
+     ([`out/head_speed.md`](out/head_speed.md)).
      What it costs: a 30 or 48 V, 6 A supply instead of the fast track's ±15 V (SCANLAB's figure); the right build
      for the card (XY2-100 Enhanced for the RTC4, SL2-100 for an RTC5), which the listing doesn't settle (its
      description reads as generic model text: it names both builds, says the head "pairs directly with SCANLAB
