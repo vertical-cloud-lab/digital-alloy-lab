@@ -115735,6 +115735,825 @@
      "mirror_z": 0.0
     }
    }
+  },
+  "table_joints": {
+   "layout": "FT-1",
+   "joint_L_mm": 10.0,
+   "h_panel": 8.0,
+   "h_body": 20.0,
+   "rows": [
+    {
+     "variant": "table2_jkrigid",
+     "k_upper_kNm_per_rad": "rigid",
+     "k_base_kNm_per_rad": "rigid",
+     "freqs": [
+      10.64,
+      19.42,
+      21.91,
+      24.8,
+      30.48,
+      35.63
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 37.74,
+       "y": 8.2,
+       "z": 0.0
+      },
+      {
+       "x": 0.1,
+       "y": 2.26,
+       "z": 0.0
+      },
+      {
+       "x": 0.05,
+       "y": 46.44,
+       "z": 15.78
+      },
+      {
+       "x": 1.06,
+       "y": 1.38,
+       "z": 0.54
+      },
+      {
+       "x": 0.05,
+       "y": 2.44,
+       "z": 263.99
+      },
+      {
+       "x": 0.29,
+       "y": 7.33,
+       "z": 3.74
+      }
+     ],
+     "max_disp_1g_mm": 0.449,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36991,
+     "n_joint_pieces": 16,
+     "ccx_s": 351
+    },
+    {
+     "variant": "table2_jk100",
+     "k_upper_kNm_per_rad": 100.0,
+     "k_base_kNm_per_rad": 100.0,
+     "freqs": [
+      10.3,
+      19.4,
+      20.71,
+      24.75,
+      29.09,
+      35.58
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 38.12,
+       "y": 7.79,
+       "z": 0.0
+      },
+      {
+       "x": 0.08,
+       "y": 2.11,
+       "z": 0.01
+      },
+      {
+       "x": 0.04,
+       "y": 46.66,
+       "z": 17.6
+      },
+      {
+       "x": 1.05,
+       "y": 1.74,
+       "z": 1.07
+      },
+      {
+       "x": 0.03,
+       "y": 1.91,
+       "z": 263.27
+      },
+      {
+       "x": 0.34,
+       "y": 8.11,
+       "z": 2.72
+      }
+     ],
+     "max_disp_1g_mm": 0.472,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36991,
+     "n_joint_pieces": 16,
+     "ccx_s": 346
+    },
+    {
+     "variant": "table2_jk30",
+     "k_upper_kNm_per_rad": 30.0,
+     "k_base_kNm_per_rad": 30.0,
+     "freqs": [
+      9.68,
+      18.67,
+      19.37,
+      24.64,
+      26.75,
+      35.46
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 38.8,
+       "y": 7.05,
+       "z": 0.01
+      },
+      {
+       "x": 0.03,
+       "y": 46.81,
+       "z": 20.18
+      },
+      {
+       "x": 0.05,
+       "y": 1.95,
+       "z": 0.08
+      },
+      {
+       "x": 1.05,
+       "y": 2.65,
+       "z": 5.51
+      },
+      {
+       "x": 0.0,
+       "y": 1.01,
+       "z": 256.65
+      },
+      {
+       "x": 0.47,
+       "y": 10.65,
+       "z": 1.87
+      }
+     ],
+     "max_disp_1g_mm": 0.514,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36991,
+     "n_joint_pieces": 16,
+     "ccx_s": 341
+    },
+    {
+     "variant": "table2_jk10",
+     "k_upper_kNm_per_rad": 10.0,
+     "k_base_kNm_per_rad": 10.0,
+     "freqs": [
+      8.55,
+      15.33,
+      19.3,
+      22.7,
+      24.55,
+      35.01
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 39.99,
+       "y": 5.74,
+       "z": 0.0
+      },
+      {
+       "x": 0.01,
+       "y": 46.93,
+       "z": 22.09
+      },
+      {
+       "x": 0.02,
+       "y": 1.45,
+       "z": 2.04
+      },
+      {
+       "x": 0.1,
+       "y": 1.8,
+       "z": 247.97
+      },
+      {
+       "x": 0.92,
+       "y": 3.12,
+       "z": 7.87
+      },
+      {
+       "x": 1.11,
+       "y": 23.47,
+       "z": 1.22
+      }
+     ],
+     "max_disp_1g_mm": 0.606,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36991,
+     "n_joint_pieces": 16,
+     "ccx_s": 340
+    },
+    {
+     "variant": "table2_jk3",
+     "k_upper_kNm_per_rad": 3.0,
+     "k_base_kNm_per_rad": 3.0,
+     "freqs": [
+      6.81,
+      11.13,
+      17.1,
+      19.41,
+      24.08,
+      32.8
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 41.6,
+       "y": 4.11,
+       "z": 0.0
+      },
+      {
+       "x": 0.01,
+       "y": 46.54,
+       "z": 19.37
+      },
+      {
+       "x": 0.02,
+       "y": 0.31,
+       "z": 238.69
+      },
+      {
+       "x": 0.0,
+       "y": 1.87,
+       "z": 15.74
+      },
+      {
+       "x": 1.07,
+       "y": 8.76,
+       "z": 0.26
+      },
+      {
+       "x": 2.2,
+       "y": 54.43,
+       "z": 1.05
+      }
+     ],
+     "max_disp_1g_mm": 0.811,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36991,
+     "n_joint_pieces": 16,
+     "ccx_s": 346
+    },
+    {
+     "variant": "table2_jkb10",
+     "k_upper_kNm_per_rad": null,
+     "k_base_kNm_per_rad": 10.0,
+     "freqs": [
+      9.62,
+      16.98,
+      19.36,
+      24.45,
+      25.37,
+      35.45
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 39.66,
+       "y": 6.17,
+       "z": 0.06
+      },
+      {
+       "x": 0.02,
+       "y": 46.67,
+       "z": 17.44
+      },
+      {
+       "x": 0.06,
+       "y": 1.55,
+       "z": 0.62
+      },
+      {
+       "x": 0.76,
+       "y": 4.22,
+       "z": 48.72
+      },
+      {
+       "x": 0.19,
+       "y": 0.3,
+       "z": 214.12
+      },
+      {
+       "x": 0.47,
+       "y": 11.98,
+       "z": 1.86
+      }
+     ],
+     "max_disp_1g_mm": 0.479,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36975,
+     "n_joint_pieces": 4,
+     "ccx_s": 138
+    },
+    {
+     "variant": "table2_jku10",
+     "k_upper_kNm_per_rad": 10.0,
+     "k_base_kNm_per_rad": null,
+     "freqs": [
+      9.54,
+      19.36,
+      19.76,
+      24.7,
+      27.6,
+      35.44
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 38.14,
+       "y": 7.86,
+       "z": 0.09
+      },
+      {
+       "x": 0.03,
+       "y": 1.53,
+       "z": 0.04
+      },
+      {
+       "x": 0.05,
+       "y": 47.55,
+       "z": 23.57
+      },
+      {
+       "x": 1.1,
+       "y": 2.12,
+       "z": 1.96
+      },
+      {
+       "x": 0.08,
+       "y": 0.86,
+       "z": 257.14
+      },
+      {
+       "x": 0.52,
+       "y": 10.25,
+       "z": 1.83
+      }
+     ],
+     "max_disp_1g_mm": 0.562,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36987,
+     "n_joint_pieces": 12,
+     "ccx_s": 142
+    },
+    {
+     "variant": "table2_jk1_jf30",
+     "k_upper_kNm_per_rad": 1.0,
+     "k_base_kNm_per_rad": 30.0,
+     "freqs": [
+      7.88,
+      15.26,
+      19.25,
+      21.92,
+      24.52,
+      34.62
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 38.82,
+       "y": 7.6,
+       "z": 0.33
+      },
+      {
+       "x": 0.05,
+       "y": 46.03,
+       "z": 22.2
+      },
+      {
+       "x": 0.0,
+       "y": 1.56,
+       "z": 2.74
+      },
+      {
+       "x": 0.21,
+       "y": 0.99,
+       "z": 251.06
+      },
+      {
+       "x": 1.11,
+       "y": 3.81,
+       "z": 2.09
+      },
+      {
+       "x": 1.94,
+       "y": 30.76,
+       "z": 1.16
+      }
+     ],
+     "max_disp_1g_mm": 0.802,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36991,
+     "n_joint_pieces": 16,
+     "ccx_s": 317
+    },
+    {
+     "variant": "table2_jk3_jf30",
+     "k_upper_kNm_per_rad": 3.0,
+     "k_base_kNm_per_rad": 30.0,
+     "freqs": [
+      8.41,
+      16.27,
+      19.3,
+      23.51,
+      24.62,
+      35.0
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 38.96,
+       "y": 7.17,
+       "z": 0.17
+      },
+      {
+       "x": 0.04,
+       "y": 46.55,
+       "z": 23.14
+      },
+      {
+       "x": 0.01,
+       "y": 1.69,
+       "z": 0.64
+      },
+      {
+       "x": 0.33,
+       "y": 1.63,
+       "z": 241.0
+      },
+      {
+       "x": 0.87,
+       "y": 2.51,
+       "z": 15.27
+      },
+      {
+       "x": 1.24,
+       "y": 21.75,
+       "z": 1.23
+      }
+     ],
+     "max_disp_1g_mm": 0.692,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36991,
+     "n_joint_pieces": 16,
+     "ccx_s": 322
+    },
+    {
+     "variant": "table2_jk10_jf30",
+     "k_upper_kNm_per_rad": 10.0,
+     "k_base_kNm_per_rad": 30.0,
+     "freqs": [
+      9.13,
+      17.68,
+      19.34,
+      24.53,
+      25.5,
+      35.31
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 38.94,
+       "y": 6.96,
+       "z": 0.05
+      },
+      {
+       "x": 0.03,
+       "y": 46.89,
+       "z": 22.49
+      },
+      {
+       "x": 0.02,
+       "y": 1.85,
+       "z": 0.17
+      },
+      {
+       "x": 1.09,
+       "y": 3.46,
+       "z": 26.1
+      },
+      {
+       "x": 0.0,
+       "y": 0.21,
+       "z": 233.16
+      },
+      {
+       "x": 0.69,
+       "y": 13.93,
+       "z": 1.51
+      }
+     ],
+     "max_disp_1g_mm": 0.58,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36991,
+     "n_joint_pieces": 16,
+     "ccx_s": 330
+    },
+    {
+     "variant": "table2_jk10_jf100",
+     "k_upper_kNm_per_rad": 10.0,
+     "k_base_kNm_per_rad": 100.0,
+     "freqs": [
+      9.41,
+      19.08,
+      19.35,
+      24.66,
+      26.89,
+      35.41
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 38.39,
+       "y": 7.6,
+       "z": 0.08
+      },
+      {
+       "x": 0.05,
+       "y": 46.5,
+       "z": 22.58
+      },
+      {
+       "x": 0.03,
+       "y": 2.4,
+       "z": 0.0
+      },
+      {
+       "x": 1.1,
+       "y": 2.44,
+       "z": 3.67
+      },
+      {
+       "x": 0.04,
+       "y": 0.77,
+       "z": 256.27
+      },
+      {
+       "x": 0.56,
+       "y": 11.14,
+       "z": 1.73
+      }
+     ],
+     "max_disp_1g_mm": 0.568,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 36991,
+     "n_joint_pieces": 16,
+     "ccx_s": 328
+    },
+    {
+     "variant": "table3_jkrigid",
+     "k_upper_kNm_per_rad": "rigid",
+     "k_base_kNm_per_rad": "rigid",
+     "freqs": [
+      12.31,
+      19.51,
+      23.89,
+      25.07,
+      35.7,
+      41.19
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 34.37,
+       "y": 10.81,
+       "z": 0.07
+      },
+      {
+       "x": 0.25,
+       "y": 2.95,
+       "z": 0.18
+      },
+      {
+       "x": 0.09,
+       "y": 49.46,
+       "z": 28.04
+      },
+      {
+       "x": 1.23,
+       "y": 0.0,
+       "z": 0.12
+      },
+      {
+       "x": 0.16,
+       "y": 4.33,
+       "z": 0.41
+      },
+      {
+       "x": 0.87,
+       "y": 10.02,
+       "z": 122.79
+      }
+     ],
+     "max_disp_1g_mm": 0.391,
+     "at": [
+      639.2,
+      -21.0,
+      749.6
+     ],
+     "nodes": 37063,
+     "n_joint_pieces": 20,
+     "ccx_s": 578
+    },
+    {
+     "variant": "table3_jk1_jf30",
+     "k_upper_kNm_per_rad": 1.0,
+     "k_base_kNm_per_rad": 30.0,
+     "freqs": [
+      9.33,
+      16.65,
+      19.32,
+      24.79,
+      31.18,
+      35.39
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 35.97,
+       "y": 11.16,
+       "z": 0.14
+      },
+      {
+       "x": 0.07,
+       "y": 47.09,
+       "z": 29.01
+      },
+      {
+       "x": 0.0,
+       "y": 2.35,
+       "z": 0.09
+      },
+      {
+       "x": 1.27,
+       "y": 1.56,
+       "z": 1.48
+      },
+      {
+       "x": 0.94,
+       "y": 6.17,
+       "z": 233.34
+      },
+      {
+       "x": 0.46,
+       "y": 7.11,
+       "z": 0.11
+      }
+     ],
+     "max_disp_1g_mm": 0.689,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 37063,
+     "n_joint_pieces": 20,
+     "ccx_s": 589
+    },
+    {
+     "variant": "table3_jk3_jf30",
+     "k_upper_kNm_per_rad": 3.0,
+     "k_base_kNm_per_rad": 30.0,
+     "freqs": [
+      10.22,
+      17.67,
+      19.36,
+      24.88,
+      34.14,
+      35.57
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 35.43,
+       "y": 11.26,
+       "z": 0.08
+      },
+      {
+       "x": 0.06,
+       "y": 47.62,
+       "z": 28.98
+      },
+      {
+       "x": 0.02,
+       "y": 2.71,
+       "z": 0.19
+      },
+      {
+       "x": 1.24,
+       "y": 0.99,
+       "z": 0.62
+      },
+      {
+       "x": 1.67,
+       "y": 12.69,
+       "z": 211.77
+      },
+      {
+       "x": 0.1,
+       "y": 2.82,
+       "z": 6.87
+      }
+     ],
+     "max_disp_1g_mm": 0.583,
+     "at": [
+      639.2,
+      -179.1,
+      749.6
+     ],
+     "nodes": 37063,
+     "n_joint_pieces": 20,
+     "ccx_s": 582
+    },
+    {
+     "variant": "table3_jk10_jf30",
+     "k_upper_kNm_per_rad": 10.0,
+     "k_base_kNm_per_rad": 30.0,
+     "freqs": [
+      11.13,
+      19.09,
+      19.42,
+      24.96,
+      35.55,
+      36.94
+     ],
+     "eff_mass_kg": [
+      {
+       "x": 35.06,
+       "y": 10.93,
+       "z": 0.05
+      },
+      {
+       "x": 0.06,
+       "y": 45.63,
+       "z": 28.35
+      },
+      {
+       "x": 0.06,
+       "y": 5.68,
+       "z": 0.98
+      },
+      {
+       "x": 1.24,
+       "y": 0.58,
+       "z": 0.2
+      },
+      {
+       "x": 0.49,
+       "y": 7.61,
+       "z": 8.97
+      },
+      {
+       "x": 1.37,
+       "y": 8.97,
+       "z": 198.37
+      }
+     ],
+     "max_disp_1g_mm": 0.489,
+     "at": [
+      639.2,
+      -50.2,
+      749.6
+     ],
+     "nodes": 37063,
+     "n_joint_pieces": 20,
+     "ccx_s": 581
+    }
+   ],
+   "utc": "2026-12-12 12:58"
   }
  },
  "verdict": {
@@ -115748,7 +116567,7 @@
     "defl": "4.2 mm at the door's top",
     "mode": "3.7 Hz (rocks fore and aft)",
     "verdict": "FAIL",
-    "fix": "**Braced table (C6b)**: two front legs, a cross-bar the cabinet's bottom bolts to (2 x M6), side rails. After: body 28 MPa (SF 6.4), 0.45 mm, first mode 10.6 Hz: **PASS**"
+    "fix": "**Braced table (C6b)**: two front legs, a cross-bar the cabinet's bottom bolts to (2 x M6), side rails. After, with rigid joints: body 28 MPa (SF 6.4), 0.45 mm, first mode 10.6 Hz: **PASS**. With 80/20's bolted joints (4.1b) it sways at 7.9-9.4 Hz (8.4 Hz in the middle class) and sags 0.57-0.80 mm: **PASS** on sag, **under the 10 Hz criterion** on the first mode (a near-miss: a tap test on the built table decides)"
    },
    {
     "part": "The enclosure (Saginaw SCE-24P24: body, door, back panel) in transport",
@@ -115864,7 +116683,7 @@
   "notes": [
    "**Fixes in the CAD** (`cad/ft_electrical.py`, parts C6b and H2c in `parts.csv`): the braced table under the cabinet; rail A as TS35 x 15 (its devices sit 7.5 mm further out); rail C screwed every 50 mm, the other rails every 100 mm (the rails' screws are now drawn); the LRS-350-24's shelf. Not in the CAD: the crate.",
    "**The first LRS-350 fix was wrong and is replaced.** An angle over the supply, screwed into its \"4-M4 L=3mm\" face holes, passed the FEA (95.8 Hz, SF 3.2), but the CAD's clash check put it on the supply's fan: Mean Well's holes are in the bottom face. The shelf uses the same holes from below and leaves the fan and the label clear.",
-   "**The table's numbers come from a model with rigid joints.** 80/20 corner brackets are softer, so the built table's first mode will be below the model's 10.6 Hz. A tap test on the built table (a phone accelerometer app on the cabinet's top) would check it against the 10 Hz criterion.",
+   "**The table's first mode depends on its joints (4.1b).** With 80/20's bolted brackets and foot plates as springs of the repo's joint classes it sways fore and aft at 7.9-9.4 Hz (8.4 Hz in the middle class) and sags 0.57-0.80 mm: the sag passes, the first mode falls under the stand's 10 Hz. A strut in each front leg's plane was checked and not drawn: it gains little and crosses the right rail and two cables. A tap test on the built table (a phone accelerometer app on the cabinet's top) gives the real figure.",
    "**The cabinet bolts into the cross-bar should have 30 mm fender washers inside the cabinet.** The model joins each bolt to the cabinet's 1.9 mm bottom over a 12 mm radius on a 20 mm mesh, so its peak there (28 MPa at 1 g; 141 MPa a g pushed toward the door) is a coarse point-load figure. A wide washer spreads the load as the model can't.",
    "**Global modes near the running speeds.** On the table, the cabinet's door has local modes at 24.8 and 30.4 Hz (the FT-1V pump's band, under 1.1 kg of effective mass), and the back wall and panel have one at 45.4 Hz (the fan's band, 4.8 kg). Neither machine is on the cabinet: the pump stands on the floor on a bellows hose, and the fan is on the machine's frame. Both reach the cabinet only through the floor and the bench, so these are not failures; if the door buzzes when the pump runs, set the pump on rubber feet.",
    "**Rail screws: M6, as the rail's maker suggests.** Every DIN row above is checked with M4 screws on 9 mm washers, the smaller screw. AutomationDirect's rail sheet suggests M6 for its slotted rails, and the parts list and the CAD now use M6 on 12 mm washers, which bear 2.85 mm each side of the 6.3 mm slot where the M4's bear 1.35 mm. That only adds margin: every part in its final place gains SF and its first mode rises away from the fan's band (section 4.2b). M6 alone doesn't fix the SDR-240 on the 7.5 mm rail (SF 1.21), so rail A stays deep. The worst rail-screw force is 48 N (the SDR-240's, cushioned, before the fix). A class 4.8 screw's proof load is 2.7 kN for M4 and 6.2 kN for M6 (ISO 898-1: 310 MPa on 8.78 and 20.1 mm2), so the screws are never the weak link (SF over 50).",

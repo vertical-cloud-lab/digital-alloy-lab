@@ -597,7 +597,9 @@ safety box, the lamp, the fan, the head cables) and adds what the model didn't d
 
   *Mounts checked by FEA in #408* ([`analysis/out/fea/cabinet.md`](../analysis/out/fea/cabinet.md)):
   - The stand's two uprights are braced into a table: front legs, a cross-bar the cabinet's bottom bolts to,
-    and side rails. On the uprights alone, the cabinet rocked at 3.7 Hz.
+    and side rails. On the uprights alone, the cabinet rocked at 3.7 Hz. On the table it sags under 1 mm, but
+    with 80/20's bolted joints it still sways fore and aft at about 8.4 Hz (7.9-9.4 Hz), under the stand's 10 Hz
+    criterion. A tap test on the built table gives the real figure.
   - Rail A is TS35 x 15, 1.5 mm, for the SDR-240.
   - Rail C is screwed every 50 mm, for K1, K2 and the SSRs; the other rails every 100 mm. Every rail screw is an
     M6 pan head on a 12 mm washer, as AutomationDirect suggests for its slotted rails.
