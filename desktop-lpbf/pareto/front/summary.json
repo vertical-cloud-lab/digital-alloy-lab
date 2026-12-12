@@ -1,14 +1,14 @@
 {
- "run_utc": "2026-12-12 11:32 UTC",
+ "run_utc": "2026-12-12 12:00 UTC",
  "siblings_read": {
-  "safety": "9e82589b",
-  "controls": "563fbe18",
-  "chamber": "bf363976",
-  "process": "96709b3d",
-  "outsourced-parts": "231cd496",
-  "bed-recoater": "abe0fa6e",
-  "gas-cfd": "3eb0393d",
-  "commercial": "8765f8e0"
+  "safety": "f2639603",
+  "controls": "5d8611a4",
+  "chamber": "5937c94b",
+  "process": "10a25501",
+  "outsourced-parts": "3a489f88",
+  "bed-recoater": "a1ea434b",
+  "gas-cfd": "21206beb",
+  "commercial": "396b98ea"
  },
  "n": 316851,
  "n_safe": 172801,
@@ -505,6 +505,12 @@
    "p": 70054
   },
   {
+   "id": "K-METAL1-c1-buy-fepre",
+   "f": 0.712,
+   "w": 26.7,
+   "p": 32175
+  },
+  {
    "id": "K-SCRAP1-c1-buy-fepre",
    "f": 0.853,
    "w": 37.2,
@@ -513,14 +519,8 @@
   {
    "id": "K-SNOWPOD-c1-buy-fepre",
    "f": 0.693,
-   "w": 43.8,
+   "w": 44.8,
    "p": 26884
-  },
-  {
-   "id": "K-METAL1-c1-buy-fepre",
-   "f": 0.712,
-   "w": 44.6,
-   "p": 30975
   }
  ]
 }

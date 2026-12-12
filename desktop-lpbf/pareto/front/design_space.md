@@ -299,3 +299,5 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
   EN 12254 beam-size factor. Commercial (`8765f8e0`): two more machines (Fusion X and a used AO A30), 51 in all,
   neither passing the strict gate. The others changed wording, checks and figures. The final run at 11:32: 316,851
   designs, 172,801 strict passes (unchanged), the same 42 front points and the same knee.
+- **11:57-12:01 UTC: sibling check 10, the last.** Gate 1.14 merged (safety `f2639603`, its 22 tests pass, 48
+  rules). The run at 12:00 is unchanged: 316,851 designs, 172,801 strict passes, the same 42 front points and knee.
