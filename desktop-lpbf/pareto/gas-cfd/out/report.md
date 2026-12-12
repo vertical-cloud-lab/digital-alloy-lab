@@ -9,7 +9,7 @@
 | GAS-T3-REF-JLCCNC | 179 | 16 | yes | 86.0 | 2.65 | 75.1 | 0.132 | 99.0 | 3.42 |
 | GAS-T3-EVEN-DMLS | 207 | 16 | yes | 86.0 | 2.653 | 79.1 | 0.1224 | 99.6 | 1.51 |
 | GAS-T3-KNIFE-EXAIR | 788 | 16 | yes | 25.0 | 2.708 | 67.6 | 0.1544 | 46.0 | 4.18 |
-| GAS-T3-FLAT-LOCLINE | 224 | 16 | no | 40 |  |  |  |  |  |
+| GAS-T3-FLAT-LOCLINE | 224 | 16 | no | 40.0 | 2.301 | 37.7 | 0.5473 | 65.3 | 0.75 |
 | GAS-T3-HOLES-TUBE | 173 | 16 | yes | 33.0 | 2.113 | 0.0 | 0.2633 | 68.0 | 0.48 |
 | GAS-T3-HOLES-LASER | 263 | 6 | yes | 33.0 | 2.113 | 0.0 | 0.2633 | 68.0 | 0.48 |
 | GAS-T3-PERF-LASER | 284 | 7 | yes | 86.0 | 2.653 | 79.1 | 0.1224 | 99.6 | 1.73 |
@@ -19,12 +19,31 @@
 | GAS-D25-MK11-OSHCUT | 110 | 5 | yes | 27.0 | 2.297 | 0.0 | 0.0672 | 100.0 | 1.5 |
 | GAS-D40-MK11-OSHCUT-32 | 110 | 5 | yes | 32.4 | 2.706 | 91.9 | 0.1128 | 97.9 | 2.01 |
 | GAS-D25-MK11-OSHCUT-32 | 110 | 5 | yes | 32.4 | 2.746 | 100.0 | 0.0876 | 100.0 | 2.01 |
-| GAS-D40-OPT-OSHCUT | 164 | 7 | yes | 43 |  |  |  |  |  |
-| GAS-D25-OPT-OSHCUT | 164 | 7 | yes | 43 |  |  |  |  |  |
+| GAS-D40-OPT-OSHCUT | 164 | 7 | yes | 43.0 | 2.62 | 97.4 | 0.0809 | 100.0 | 1.68 |
+| GAS-D25-OPT-OSHCUT | 164 | 7 | yes | 43.0 | 2.63 | 100.0 | 0.066 | 100.0 | 1.68 |
 | GAS-T3-PERF128-LASER | 295 | 7 | yes | 91.7 |  |  |  |  |  |
 | GAS-T3-OPT-DMLS | 207 | 16 | yes | 100.0 | 2.591 | 82.1 | 0.0826 | 100.0 | 2.01 |
 | GAS-T3-OPT-PERF-LASER | 307 | 7 | yes | 100.0 | 2.591 | 82.1 | 0.0826 | 100.0 | 1.68 |
 | GAS-BAR1-OPT-DMLS | 207 | 16 | yes | 100.0 | 2.652 | 100.0 | 0.0806 | 100.0 | 2.01 |
+
+## Study FLAT_T3
+
+| metric | xcoarse (48,076 cells) | coarse (91,140 cells) | medium (213,180 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
+|---|---|---|---|---|---|---|
+| sheet 3 mm, mean (m/s) | 2.31 | 2.34 | 2.30 | oscillatory | – | – |
+| slowest (m/s) | 0.18 | 0.13 | 0.05 | monotone, not converging | – | – |
+| plate ≥ 2.5 m/s (%) | 34.1 | 36.7 | 37.7 | monotone (p 5.24) | 1.0 %; 10.2 % | 38.0 |
+| peak shear, plate (Pa) | 0.628 | 0.584 | 0.547 | monotone (p 1.84) | 12.3 %; 12.3 % | 0.493 |
+| 99th pct shear (Pa) | 0.563 | 0.519 | 0.473 | monotone (p 0.97) | 38.2 %; 91.7 % | 0.328 |
+| peak shear, build area (Pa) | 0.452 | 0.467 | 0.431 | oscillatory | – | – |
+| plate over 0.118 Pa (%) | 56.67 | 55.04 | 53.46 | monotone (p 1.27) | 8.5 %; 20.5 % | 49.81 |
+| peak shear before the plate, from 2 mm past the exit (Pa) | 0.736 | 0.658 | 0.604 | monotone (p 2.78) | 9.2 %; 34.6 % | 0.560 |
+| fume caught (%) | 66.4 | 58.3 | 65.3 | oscillatory | – | – |
+| AlSi10Mg spatter back on the part (%) | 7.02 | 7.27 | 5.78 | oscillatory | – | – |
+| 316L spatter back (%) | 5.96 | 5.48 | 5.24 | monotone (p 4.13) | 2.5 %; 17.5 % | 5.14 |
+| exit total pressure (Pa) | 71.3 | 70.6 | 69.9 | monotone (p 0.58) | 7.9 %; 19.0 % | 65.4 |
+
+xcoarse: p residual 0.002445102, y+ max 1.954819, checkMesh OK; coarse: p residual 0.004979712, y+ max 1.322733, checkMesh OK; medium: p residual 0.01574065, y+ max 1.051352, checkMesh OK
 
 ## Study HOLES_T3
 
@@ -81,6 +100,44 @@ coarse: p residual 0.0001560574, y+ max 2.666251, checkMesh OK; medium: p residu
 | exit total pressure (Pa) | 6.2 | 6.3 | 6.4 | monotone (p 1.63) | 2.5 %; 5.9 % | 6.5 |
 
 xcoarse: p residual 0.0008740652, y+ max 1.641378, checkMesh OK; coarse: p residual 0.001338496, y+ max 1.341017, checkMesh OK; medium: p residual 0.001624675, y+ max 0.9704319, checkMesh OK
+
+## Study OPT_D25
+
+| metric | xcoarse (83,542 cells) | coarse (168,960 cells) | medium (387,712 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
+|---|---|---|---|---|---|---|
+| sheet 3 mm, mean (m/s) | 2.60 | 2.61 | 2.63 | monotone, not converging | – | – |
+| slowest (m/s) | 2.50 | 2.52 | 2.55 | monotone, not converging | – | – |
+| plate ≥ 2.5 m/s (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| peak shear, plate (Pa) | 0.063 | 0.064 | 0.066 | monotone, not converging | – | – |
+| 99th pct shear (Pa) | 0.063 | 0.064 | 0.066 | monotone, not converging | – | – |
+| peak shear, build area (Pa) | 0.060 | 0.062 | 0.063 | monotone (p 3.37) | 1.4 %; 6.8 % | 0.064 |
+| plate over 0.118 Pa (%) | 0.00 | 0.00 | 0.00 | flat | 0.0 % | 0.00 |
+| peak shear before the plate, from 2 mm past the exit (Pa) | 0.206 | 0.257 | 0.203 | oscillatory | – | – |
+| fume caught (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| AlSi10Mg spatter back on the part (%) | 0.16 | 0.57 | 0.42 | oscillatory | – | – |
+| 316L spatter back (%) | 0.20 | 0.36 | 0.39 | monotone, no order found | – | – |
+| exit total pressure (Pa) | 6.2 | 6.3 | 6.4 | monotone (p 1.41) | 2.8 %; 6.6 % | 6.5 |
+
+xcoarse: p residual 0.001595478, y+ max 1.642215, checkMesh OK; coarse: p residual 0.0005647559, y+ max 1.341674, checkMesh OK; medium: p residual 0.0007129658, y+ max 0.9709263, checkMesh OK
+
+## Study OPT_D40
+
+| metric | xcoarse (83,542 cells) | coarse (168,960 cells) | medium (387,712 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
+|---|---|---|---|---|---|---|
+| sheet 3 mm, mean (m/s) | 2.59 | 2.60 | 2.62 | monotone, not converging | – | – |
+| slowest (m/s) | 2.42 | 2.44 | 2.47 | monotone, not converging | – | – |
+| plate ≥ 2.5 m/s (%) | 87.1 | 91.7 | 97.4 | monotone, not converging | – | – |
+| peak shear, plate (Pa) | 0.076 | 0.079 | 0.081 | monotone (p 1.62) | 5.8 %; 14.0 % | 0.085 |
+| 99th pct shear (Pa) | 0.076 | 0.079 | 0.078 | oscillatory | – | – |
+| peak shear, build area (Pa) | 0.065 | 0.068 | 0.071 | monotone (p 1.04) | 13.1 %; 31.4 % | 0.078 |
+| plate over 0.118 Pa (%) | 0.00 | 0.00 | 0.00 | flat | 0.0 % | 0.00 |
+| peak shear before the plate, from 2 mm past the exit (Pa) | 0.206 | 0.257 | 0.203 | oscillatory | – | – |
+| fume caught (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| AlSi10Mg spatter back on the part (%) | 0.81 | 1.79 | 1.72 | oscillatory | – | – |
+| 316L spatter back (%) | 1.20 | 2.01 | 2.09 | monotone, no order found | – | – |
+| exit total pressure (Pa) | 6.2 | 6.3 | 6.4 | monotone (p 1.41) | 2.8 %; 6.6 % | 6.5 |
+
+xcoarse: p residual 0.001595478, y+ max 1.642215, checkMesh OK; coarse: p residual 0.0005647559, y+ max 1.341674, checkMesh OK; medium: p residual 0.0007129658, y+ max 0.9709263, checkMesh OK
 
 ## Study OPT_T3
 
