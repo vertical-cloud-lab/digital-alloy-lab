@@ -71,18 +71,19 @@ Every record carries one of these:
    is that stiffer frame with its feet held as if fixed to a rigid bench (section 4).
 4. **Each bed has one open risk, and the cube adds one.** The Ø40 bed's hopper cannot run a build as drawn: in PR
    355's DEM its 3.0 mm slot keeps flowing after the vibrator stops and drops 90 layers' worth a stroke, where the
-   three-bar hopper's 1.5 mm slit drops 2.0 (section 5). The three-bar bed's gas flow has the least margin against
-   lifting powder: its peak shear is 0.106 to 0.109 Pa, 90 to 92 % of the top of the range where loose powder can
-   start to lift (section 3).
+   three-bar hopper's 1.5 mm slit drops 2.0 (section 5). The three-bar bed's gas flow is the one that may lift
+   powder: its peak shear is 0.106 to 0.142 Pa, depending on the mesh, against 0.118 Pa at the top of the range
+   where loose powder can start to lift, and it has not settled with the mesh (section 3).
    The vacuum cube's gas sheet is within 3 % of the box's, but its window sits about 100 mm higher, so window
    heating moves the focus 3.3 times as far (section 2), and its pump needs a fourth circuit (section 6).
 
 Every number above is a model result or a hand calculation. Nothing has been built or measured. In the gas flow the
-sheet speeds are good to about 2 % and the peak shears to about 10 % (section 3). 316L is an estimate throughout.
+sheet speeds are good to about 2 % on the Ø40 bed and 5 % on the three-bar bed; the peak shear is good to about
+10 % on the Ø40 bed and is not settled on the three-bar bed (section 3). 316L is an estimate throughout.
 
 ## The table at a glance
 
-33 rows and 182 columns in `configurations.csv`; 9,923 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
+33 rows and 182 columns in `configurations.csv`; 10,022 records in `configurations_long.csv`. The tables below carry the columns a decision is most likely to use. The CSV has the rest, and
 `metrics.csv` says what each column means and where it came from.
 
 ### Machines
@@ -350,7 +351,7 @@ three-bar bed on today's CAD and all spatter; `from repo` for the three-bar bed'
 mesh study.
 
 **What was computed.** The argon cross-flow over the bed in OpenFOAM, on today's CAD: the Ø40 bed in the purge box
-and in the vacuum cube (four meshes each), the three-bar bed (two meshes), and the cube once more at 120 % flow.
+and in the vacuum cube (four meshes each), the three-bar bed (three meshes), and the cube once more at 120 % flow.
 From each flow field: the speed of the gas sheet 3 mm over the build area, the shear at the powder against the
 range where loose powder starts to lift, the share of fume that reaches the collector, and where spatter droplets of
 10 to 150 µm land.
@@ -363,20 +364,23 @@ range where loose powder starts to lift, the share of fume that reaches the coll
   over 84 % of the build area in the box and over 65 % in the cube. Going by the 120 % case below, about 1 L/min
   more argon would close the gap (an estimate; that case was not run), so the gas flow is not a reason to pick one
   enclosure over the other.
-- **The three-bar bed runs faster,** 2.85 to 2.93 m/s over the blanks at its 86 L/min.
-- **The shear at the powder is inside the range where loose 63 µm powder can start to lift, on every bed.** That
-  range runs from 0.053 to 0.118 Pa. On the Ø40 bed the peak is 0.064 to 0.067 Pa in the box and 0.067 to 0.076 Pa
-  in the cube (the fine and the finest mesh of each), 55 to 64 % of the top. On the three-bar bed it is 0.106 Pa on
-  the repo's fine mesh and 0.109 Pa on today's CAD at the medium mesh, 90 to 92 % of the top. The three-bar bed's
-  flow has the least margin against lifting powder.
+- **The three-bar bed runs faster,** 2.85 to 3.02 m/s over the blanks at its 86 L/min.
+- **The shear at the powder is inside the range where loose 63 µm powder can start to lift on the Ø40 bed, and
+  reaches the top of it on the three-bar bed.** That range runs from 0.053 to 0.118 Pa. On the Ø40 bed the peak is
+  0.064 to 0.067 Pa in the box and 0.067 to 0.076 Pa in the cube (the fine and the finest mesh of each), 55 to 64 %
+  of the top. On the three-bar bed the peak is 0.106 Pa on the repo's fine mesh of the same nozzle fix, and 0.122,
+  0.109 and 0.142 Pa on the coarse, medium and fine meshes of today's CAD. It has not settled with the mesh, and
+  two of those three values are over the top. On the fine mesh 2.3 % of the blanks' area is over the top; the
+  average over the blanks is 0.060 to 0.068 Pa, a little over the bottom. The three-bar bed's flow is the one that
+  may lift powder.
 - **The gas cuts the spatter that falls back on the part by a factor of 6 to 20.** On the Ø40 bed about 3 % of the
   droplets of either alloy land back on the build area (2.6 to 3.3 % across the box, the cube and their two finest
-  meshes), against 52 % of AlSi10Mg and 37 % of 316L in still argon. On the three-bar bed 5.9 % and 6.5 % land
-  back, against 59 % and 42 %.
+  meshes), against 52 % of AlSi10Mg and 37 % of 316L in still argon. On the three-bar bed 5.7 to 5.9 % of
+  AlSi10Mg and 6.2 to 6.5 % of 316L land back (fine and medium mesh), against 59 % and 42 %.
 - **Large droplets are the ones that escape the sheet.** Droplets of 60 µm and less are almost all carried off. Of
   the 100 and 150 µm droplets about a third fly up out of the sheet to the walls and roof, and 9 % (AlSi10Mg) to
   19 % (316L) reach the cover slide.
-- **Fume reaches the collector on the first pass:** 99 to 100 % in the box, 98 to 99 % in the cube and 90 to 93 %
+- **Fume reaches the collector on the first pass:** 99 to 100 % in the box, 98 to 99 % in the cube and 90 to 96 %
   on the three-bar bed.
 - **More flow buys little spatter and costs margin.** At 120 % flow in the cube (32.4 L/min, medium mesh) the sheet
   speeds up by 19 %, to 2.96 m/s, and all of the build area is over the target. The peak shear rises by 31 %, to
@@ -402,11 +406,17 @@ launch speeds of 1, 3 and 10 m/s at 30, 60 and 90° from random points of the bu
   finest meshes the mean shear on the build area moves by 4 to 7 % and the speed 1 mm over the bed by 5 to 7 %: the
   layer nearest the powder is the least resolved part of these flows. The share of spatter that lands back on the
   build area moves by 0.2 points or less in the box and by 0.5 to 0.7 points in the cube.
-- **The three-bar bed on today's CAD was run on two meshes.** Its sheet speed is settled (+0.9 % from coarse to
-  medium). Its peak shear is not: it fell 12 %, from 0.122 Pa (coarse, over the lift range's top) to 0.109 Pa
-  (medium), so the 0.122 Pa was the coarse mesh and not the new CAD. No fine mesh was run. The table's headline flow
-  numbers are still the repo's fine mesh of the same nozzle fix, whose own three-mesh study settles within 2 % for
-  speed and 5 % for shear, and today's medium mesh is within 5 % of the repo's medium mesh in peak shear.
+- **The three-bar bed's peak shear is not settled.** Today's CAD was run on three meshes (227,542, 804,594 and
+  1,548,028 cells). The peak shear over the blanks goes 0.122, 0.109 and 0.142 Pa: down 12 %, then up 23 %. At the
+  last step the mean shear rises 12 % and the sheet speed 2.7 % (2.91, 2.93 and 3.02 m/s), more than at the step
+  before, so no error estimate can be made from these three. The fine case is also the least settled run: it was
+  cut to 650 iterations to fit the session, its fields are averaged over iterations 500 to 650 where the other two
+  use 500 to 800 (on the medium case that shorter window moves the probes' means by under 0.4 %), its speed probes
+  still drift by 1 to 3 % over the last 130 iterations, and its mesh has 241 wrongly oriented face pyramids where
+  the medium mesh has none. The table's headline
+  flow numbers stay the repo's fine mesh of the same nozzle fix on the earlier CAD (0.106 Pa), whose own three-mesh
+  study settles within 2 % for speed and 5 % for shear. Read the three-bar bed's peak shear as 0.106 to 0.142 Pa:
+  at the top of the lift range, and possibly over it.
 - The lift range is one published correlation for 63 µm powder. Finer powder, 316L and a real spread layer's
   cohesion are not covered.
 - Spatter has no bounce, break-up or cooling in flight, and the launch speeds and angles have equal weights instead
@@ -691,6 +701,11 @@ one's value against the coarser one's.
 |  |  | fume caught (%) | 11.7 → 7.28 | 227,542 → 804,594 | 86.12 → 89.57 | +3.9 % | re-run today |
 |  | FT-1T3: spatter through the coarse and the medium flow | spatter back on build area, AlSi10Mg, mean of 10-150 um (%) | 11.7 → 7.28 | 227,542 → 804,594 | 6.189 → 5.944 | -4.1 % | same 18000 launches on both fields (seed 20261211) |
 |  |  | spatter back on build area, 316L, mean of 10-150 um (%) | 11.7 → 7.28 | 227,542 → 804,594 | 5.989 → 6.478 | +7.5 % | same 18000 launches on both fields (seed 20261211) |
+|  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min, current CAD (medium to fine) | sheet speed 3mm mean (m/s) | 7.28 → 5.83 | 804,594 → 1,548,028 | 2.934 → 3.017 | +2.7 % | re-run today |
+|  |  | bed shear max (Pa) | 7.28 → 5.83 | 804,594 → 1,548,028 | 0.1089 → 0.1419 | +23.3 % | re-run today |
+|  |  | fume caught (%) | 7.28 → 5.83 | 804,594 → 1,548,028 | 89.57 → 95.82 | +6.5 % | re-run today |
+|  | FT-1T3: spatter through the medium and the fine flow | spatter back on build area, AlSi10Mg, mean of 10-150 um (%) | 7.28 → 5.83 | 804,594 → 1,548,028 | 5.944 → 5.667 | -4.9 % | same 18000 launches on both fields (seed 20261211) |
+|  |  | spatter back on build area, 316L, mean of 10-150 um (%) | 7.28 → 5.83 | 804,594 → 1,548,028 | 6.478 → 6.233 | -3.9 % | same 18000 launches on both fields (seed 20261211) |
 |  | FT-1T3: T3 bed, fix (3 screens + pin), 86 L/min (coarse to medium) | sheet speed 3mm mean (m/s) | 11.6 → 7.27 | 218,598 → 769,507 | 2.864 → 2.861 | -0.1 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 |  |  | bed shear max (Pa) | 11.6 → 7.27 | 218,598 → 769,507 | 0.1042 → 0.1035 | -0.8 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 |  |  | fume caught (%) | 11.6 → 7.27 | 218,598 → 769,507 | 83.95 → 89.73 | +6.5 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
@@ -698,7 +713,7 @@ one's value against the coarser one's.
 |  |  | bed shear max (Pa) | 7.27 → 5.81 | 769,507 → 1,484,313 | 0.1035 → 0.1059 | +2.3 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 |  |  | fume caught (%) | 7.27 → 5.81 | 769,507 → 1,484,313 | 89.73 → 93.12 | +3.6 % | copied from analysis/out/cfd/ft1t3.json (fix2_*), not re-run today |
 
-110 of the 315 checked quantities are shown. The rest, with the full notes, are in [`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) and [`gas/convergence.csv`](gas/convergence.csv).
+115 of the 328 checked quantities are shown. The rest, with the full notes, are in [`struct/convergence.csv`](struct/convergence.csv), [`thermal/convergence.csv`](thermal/convergence.csv) and [`gas/convergence.csv`](gas/convergence.csv).
 
 For the structure cases the table shows the first natural frequency. The lens's drop changes by up to 3 % between
 meshes and the spot shift under gravity by up to 5 %; those rows are in `struct/convergence.csv`.
@@ -732,12 +747,12 @@ runs used one thread each.
 
 ## Not done
 
-State at 00:15 UTC on 2026-12-12. One case is still running: the fine mesh of the three-bar bed's gas flow on today's CAD. If it finishes, it lands in a later commit on the same branch.
+State at the end of the run, 01:00 UTC on 2026-12-12. Nothing is still running.
 
 | Area | Not done | Why it matters |
 |---|---|---|
 | Gas | A mesh fine enough near the powder to settle the peak shear on the Ø40 bed. It still moves 4 % (box) and 11 % (cube) between the two finest meshes. | Sheet speeds are settled to 1.0 to 1.4 %. The peak shear is given as a range: 0.064 to 0.067 Pa in the box, 0.067 to 0.076 Pa in the cube. |
-| Gas | A fine mesh for the three-bar bed on today's CAD. Its peak shear fell 12 % from coarse to medium. | The table quotes the repo's fine mesh of the same nozzle fix (0.106 Pa); today's medium mesh gives 0.109 Pa. |
+| Gas | A mesh study that settles the three-bar bed's peak shear on today's CAD. Three meshes give 0.122, 0.109 and 0.142 Pa, and the fine case ran 650 iterations where the others ran 800. | The table quotes the repo's fine mesh of the same nozzle fix (0.106 Pa). The peak is at the top of the lift range (0.118 Pa) and possibly over it. |
 | Gas | `PR266`'s flow; 316L's lift range; flow rates other than the design's (one case at 120 % in the cube). | |
 | Thermal | Layer-by-layer runs for each class of laser (the per-laser drift comes from the steady sweeps), and a build taller than 10 mm on the Ø40 bed (the 15 mm case did not finish). `FT-1V`'s and `FT-0`'s set points rest on the Ø40 bed's mesh check. | |
 | Thermal | `FT-0` beyond its heater set point: it has no recoater, piston stage or build cycle in the model. | |

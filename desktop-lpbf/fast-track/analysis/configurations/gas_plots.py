@@ -107,7 +107,8 @@ def plot_shear():
             r = got[-1]
             sh = r["bed_shear_Pa"]["build_area_d30"]
             rows.append((lab + f"\n{r['cells'] / 1000:.0f}k cells", sh["mean"], sh["max"]))
-    t3 = load("t3-medium") or load("t3-coarse")
+    t3lv = next((lv for lv in ("fine", "medium", "coarse") if load(f"t3-{lv}")), None)
+    t3 = load(f"t3-{t3lv}") if t3lv else None
     t3r = json.loads((R.FT / "analysis" / "out" / "cfd" / "ft1t3.json").read_text())["cases"]["fix2_fine"]
     rows.append((f"three-bar bed,\nSaginaw box\n{t3r['cells'] / 1000:.0f}k cells", t3r["bed_shear_Pa"]["blanks_all"]["mean"], t3r["bed_shear_Pa"]["blanks_all"]["max"]))
     if t3:
@@ -131,15 +132,19 @@ def plot_shear():
     ax.legend(handles=h, loc="upper left")
     t3p = sorted(r[2] for r in rows if r[0].startswith("three-bar"))
     span = f"{t3p[0]:.3f} Pa" if len(t3p) == 1 else f"{t3p[0]:.3f} to {t3p[-1]:.3f} Pa"
-    near = "near its top" if t3p[-1] < R.PICKUP_HI else "at its top"
-    f.suptitle("Gas shear on every bed is in the range where powder can start to lift.\n"
-               f"The three-bar bed is {near}: {span} against {R.PICKUP_HI:.3f} Pa.",
+    if t3p[-1] < R.PICKUP_HI:
+        ttl = ("Gas shear on every bed is in the range where powder can start to lift.\n"
+               f"The three-bar bed is near its top: {span} against {R.PICKUP_HI:.3f} Pa.")
+    else:
+        ttl = ("Gas shear on the Ø40 beds is inside the powder lift range.\n"
+               f"The three-bar bed peaks at {span}; the top is {R.PICKUP_HI:.3f} Pa.")
+    f.suptitle(ttl,
                fontsize=st.TITLE, fontweight="bold", x=0.5, y=0.975)
     xf = [(nm, load(f"{w}-xfine")) for w, nm in (("box", "box"), ("cube", "cube"))]
     xf = "; ".join(f"{nm} {r['bed_shear_Pa']['build_area_d30']['max']:.3f} Pa" for nm, r in xf if r)
     xf = f"\nHighest on the x 0.63 mesh check: {xf}." if xf else ""
     return st.save(f, "gas-bed-shear-vs-pickup.png",
-                   sub="Ø40: 27 L/min, fine meshes; three-bar bed: 86 L/min, the fix's fine mesh (ft1t3.json) and today's drawing (medium mesh)."
+                   sub=f"Ø40: 27 L/min, fine meshes; three-bar bed: 86 L/min, the fix's fine mesh (ft1t3.json) and today's drawing ({t3lv} mesh)."
                        + xf + " Range: Shao & Lu (2000) for 63 µm AlSi10Mg, 0.053 to 0.118 Pa")
 
 

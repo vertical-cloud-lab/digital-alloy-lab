@@ -23,11 +23,12 @@
    is that stiffer frame with its feet held as if fixed to a rigid bench (section 4).
 4. **Each bed has one open risk, and the cube adds one.** The Ø40 bed's hopper cannot run a build as drawn: in PR
    355's DEM its 3.0 mm slot keeps flowing after the vibrator stops and drops 90 layers' worth a stroke, where the
-   three-bar hopper's 1.5 mm slit drops 2.0 (section 5). The three-bar bed's gas flow has the least margin against
-   lifting powder: its peak shear is 0.106 to 0.109 Pa, 90 to 92 % of the top of the range where loose powder can
-   start to lift (section 3).
+   three-bar hopper's 1.5 mm slit drops 2.0 (section 5). The three-bar bed's gas flow is the one that may lift
+   powder: its peak shear is 0.106 to 0.142 Pa, depending on the mesh, against 0.118 Pa at the top of the range
+   where loose powder can start to lift, and it has not settled with the mesh (section 3).
    The vacuum cube's gas sheet is within 3 % of the box's, but its window sits about 100 mm higher, so window
    heating moves the focus 3.3 times as far (section 2), and its pump needs a fourth circuit (section 6).
 
 Every number above is a model result or a hand calculation. Nothing has been built or measured. In the gas flow the
-sheet speeds are good to about 2 % and the peak shears to about 10 % (section 3). 316L is an estimate throughout.
+sheet speeds are good to about 2 % on the Ø40 bed and 5 % on the three-bar bed; the peak shear is good to about
+10 % on the Ø40 bed and is not settled on the three-bar bed (section 3). 316L is an estimate throughout.

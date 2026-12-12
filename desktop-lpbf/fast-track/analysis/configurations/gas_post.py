@@ -364,7 +364,8 @@ def study():
                                       monitors_last_20pct=r["monitors"], run_settled=run_converged(r)[0], run_note=settled_txt)
             mesh = lv.split("-")[0]
             kw = dict(variant=var, mesh=mesh, cells=r["cells"], flow_L_min=r["lpm"], headline=head)
-            avg = f", fields averaged from iteration {int(r['averaged_from_iteration'])}" if t3 and r.get("averaged_from_iteration") else ""
+            avg = (f", fields averaged over iterations {int(r['averaged_from_iteration'])} to {its}" +
+                   ("; the coarse and medium cases averaged over 500 to 800" if its < 800 else "")) if t3 and r.get("averaged_from_iteration") else ""
             tail = f"; k-omega SST, {mesh} mesh ({r['cells']:,} cells), {its} iterations{avg}; run: {settled_txt}"
             if lv == finest and not ok[lv][0]:
                 tail += "; NOT settled: no mesh of this case settled"
@@ -454,7 +455,8 @@ def write_csv():
                 va, vb = float(fn(ra)), float(fn(rb))
                 note = "re-run today; nodes = cells; h = geometric mean of the background cell"
                 if which == "t3":
-                    note += "; fields averaged over the last 300 of 800 iterations"
+                    note += "; fields averaged over iterations " + ", ".join(
+                        f"{int(x.get('averaged_from_iteration') or 0)} to {int(x['convergence']['iterations'])} ({q})" for q, x in ((a, ra), (b, rb)))
                 cr = conv.get((cfg, k), {})
                 if b == lv[-1] and cr.get("richardson"):
                     note += f"; three finest meshes ({', '.join(cr['gci_meshes'])}): {cr['richardson']}"

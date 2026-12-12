@@ -1,11 +1,11 @@
 ## Not done
 
-State at 00:15 UTC on 2026-12-12. One case is still running: the fine mesh of the three-bar bed's gas flow on today's CAD. If it finishes, it lands in a later commit on the same branch.
+State at the end of the run, 01:00 UTC on 2026-12-12. Nothing is still running.
 
 | Area | Not done | Why it matters |
 |---|---|---|
 | Gas | A mesh fine enough near the powder to settle the peak shear on the Ø40 bed. It still moves 4 % (box) and 11 % (cube) between the two finest meshes. | Sheet speeds are settled to 1.0 to 1.4 %. The peak shear is given as a range: 0.064 to 0.067 Pa in the box, 0.067 to 0.076 Pa in the cube. |
-| Gas | A fine mesh for the three-bar bed on today's CAD. Its peak shear fell 12 % from coarse to medium. | The table quotes the repo's fine mesh of the same nozzle fix (0.106 Pa); today's medium mesh gives 0.109 Pa. |
+| Gas | A mesh study that settles the three-bar bed's peak shear on today's CAD. Three meshes give 0.122, 0.109 and 0.142 Pa, and the fine case ran 650 iterations where the others ran 800. | The table quotes the repo's fine mesh of the same nozzle fix (0.106 Pa). The peak is at the top of the lift range (0.118 Pa) and possibly over it. |
 | Gas | `PR266`'s flow; 316L's lift range; flow rates other than the design's (one case at 120 % in the cube). | |
 | Thermal | Layer-by-layer runs for each class of laser (the per-laser drift comes from the steady sweeps), and a build taller than 10 mm on the Ø40 bed (the 15 mm case did not finish). `FT-1V`'s and `FT-0`'s set points rest on the Ø40 bed's mesh check. | |
 | Thermal | `FT-0` beyond its heater set point: it has no recoater, piston stage or build cycle in the model. | |

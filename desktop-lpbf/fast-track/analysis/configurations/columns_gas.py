@@ -36,7 +36,7 @@ def _conv_row(cfg, metric):
 
 
 def mesh_change(metric):
-    """Change in percent between the two finest meshes (FT-1T3: the repo's medium to fine of the fix)."""
+    """Change in percent between the two finest meshes (FT-1T3: today's CAD medium to fine once run, else the repo's study)."""
     def g(row):
         r = _conv_row(row["config_id"], metric)
         if r is None and row["config_id"] == "FT-1T3":           # no T3 case of today's in hand: the repo's study alone
@@ -47,7 +47,7 @@ def mesh_change(metric):
             return float(f"{100 * (f - m) / f:.3g}"), "from repo", "analysis/out/cfd/ft1t3.json"
         if r is None:
             return None
-        if "repo_fix2" in r:
+        if "repo_fix2" in r and "fine" not in r:              # today's CAD not yet run on the fine mesh: the repo's study
             v = r["repo_fix2"].get("change_pct_medium_to_fine")
             return None if v is None else (v, "from repo", "analysis/out/cfd/ft1t3.json")
         v = r.get("change_pct")
