@@ -461,7 +461,7 @@ def stand(out, M, zb):
             b_, s_, n_ = M.EFT.bracket(at, (0, 0, 1), nrm, kind)
             brk.append(b_)
             scr += list(s_)
-            nut += list(n_)
+            nut += list(n_[0::2])                         # the upright's leg's T-nuts (the plate's leg is tapped)
         scr.append(cq.Solid.makeCone(8.0, 4.0, 4.0, cq.Vector(xc, yc, zb + 0.2), cq.Vector(0, 0, 1)).fuse(
             cq.Solid.makeCylinder(4.0, 25.0, cq.Vector(xc, yc, zb + 0.2))))
     for z in (CAB_Z + 40.0, CAB_Z + CH - 40.0):          # behind the cabinet, clear of the cables under it
@@ -476,7 +476,7 @@ def stand(out, M, zb):
     out.shape(G.comp(brk), "Cabinet stand brackets on the base plates: 80/20 30-4302 (4), 30-4336 (2) (B9)", "#c3c9cf", "B9", "bench")
     out.shape(G.comp(scr), "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)", "#4a4f55",
               "B9", "bench")
-    out.shape(G.comp(nut), "Cabinet stand bracket T-nuts: 80/20 13117 (6) (B9)", "#4a4f55", "B9", "bench")
+    out.shape(G.comp(nut), "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)", "#4a4f55", "B9", "bench")
 
 
 # ------------------------------- the PC with the RTC4 -------------------------------

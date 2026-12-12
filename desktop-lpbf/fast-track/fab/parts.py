@@ -3286,8 +3286,8 @@ def bought_frame():
     rows = [
         ("T-slot 45 mm (80/20 45-4545), back posts", 2, round(f["z_up_top"] - f["z_rail_top"], 1), "on the support rails",
          "ft_model"),
-        ("T-slot 45 mm (80/20 45-4545), front posts", 2, round(f["z_up_top"] - f["zb"] - M.EFP.FOOT_T, 1),
-         "on our 3/8 in. L feet, %.0f in front of the front rail" % P["front_post_gap"], "ft_model"),
+        ("T-slot 45 mm (80/20 45-4545), front posts", 2, round(f["z_up_top"] - f["zb"] - M.FIX.FOOT["t"], 1),
+         "on the 5/8 in. foot plates (B2, #409), %.0f in front of the front rail" % P["front_post_gap"], "ft_model"),
         ("T-slot 30 mm (80/20 30-3030), base and support rails (along x)", 4, 580.0, "under the box's mounting holes",
          "ft_model"),
         ("T-slot 30 mm, base cross members (along y)", 2, round(ry[1] - ry[0] - 2 * h, 1), "bench ends", "ft_model"),
@@ -3319,8 +3319,13 @@ def bought_frame():
          "support posts, inner faces only: on the base rail, on the cross member's top, under the support rail (12); "
          "base cross members' ends (4); back posts, inside (2); cross-beams to the posts, top and bottom (8)",
          "ft_model (ef_parts.frame_brackets)"),
-        ("front-post L feet, ours: 3/8 in. 6061, an M12 x 30 flat head (DIN 7991), 2 x M6 x 12 BHCS, 2 x #10 wood "
-         "screws each", 2, "", "under the front posts, up the front base rail", "ft_model (ef_parts.front_feet)"),
+        ("front-post foot plates (B2, #409): 5/8 in. 6061-T651, 150 x 130, an M12 x 35 flat head (DIN 7991) into the "
+         "post, 4 x M8 x 80 through the bench top with fender washers and nylon-insert nuts, 2 x 30-4302 on the post's "
+         "side faces (13129 T-nuts, M6 x 16)", 2, "", "under the front posts, in place of round 3's L feet",
+         "ft_model (ef_fixture.front_foot_plates)"),
+        ("45 degree supports, 30 series (80/20 30-2565), base frame (B10, #409), each with 2 M8 x 16 SHCS, 2 washers and "
+         "2 x 13025 T-nuts", 8, M.EFT.SUP45["C"], "two at each support post: one to the base rail, one to the cross "
+         "member", "ft_model (ef_fixture.base_knee_supports)"),
         ("box mounting: M6 x 12 BHCS, Ø18 sealing washer, 13117 T-nut", 4, "",
          "through the box's back (Ø11.1 holes) into the support rails", "ft_model (ef_parts.box_mounting)"),
         ("drop-in T-nuts M6, 30 series (80/20 13117), frame", 50, "",

@@ -2,7 +2,7 @@
 
 `lo_parts.fiber_supports` (L12) draws an 80/20 30-3030 mast standing on the bench top, a boom on its top along the
 fiber's high run and a drop hanging from the boom beside the riser, with the spare fiber wound on a reel (a 12 in.
-PVC ring on a 3 mm 5052 disc) on the mast's side just under the boom. This model asks how stiff that is and what it
+PVC ring on a 5052 disc, 3 mm as first drawn, 1/4 in. since #409) on the mast's side just under the boom. This model asks how stiff that is and what it
 takes to keep its first modes clear of the fans, the pumps and 60 Hz.
 
 Model: the three members are equivalent square tubes with the 30 mm profile's second moment (ft_struct.I_TSLOT) and
@@ -22,9 +22,13 @@ a rigid patch on springs to ground, set by the base:
 `brace` adds a 30-3030 kicker from the bench top, 300 mm forward of the mast (the run's direction, over the clear
 strip between the laser and the base frame), up to the mast's face at z_k, on single brackets. `tie` holds the
 mast's top band (50-80 mm under the boom) to the room's wall in both horizontal directions (two struts, 2 kN/mm each,
-est.). The mast's frame: s is the run's direction (world -y), n across it (world +x).
+est.). `tie='boom_end'` is the CAD's tie (#409, B5): a steel angle from a Unistrut channel on the wall onto the
+boom's back end, s and n held at 2 kN/mm and its yaw by the angle's two M6 in the boom's slot (2 x 20 kN/mm x 18^2
+mm^2). `droptie` adds the 30-3030 the CAD draws from the drop's foot to the mast (single brackets). `screws` places
+the disc's M6s along the mast. The mast's frame: s is the run's direction (world -y), n across it (world +x).
 
-Run: python ft_mast.py run <case> [hmax] [hdisc] ; python ft_mast.py all [hmax] [hdisc]
+Run: python ft_mast.py run <case> [hmax] [hdisc] ; python ft_mast.py all [hmax] [hdisc] ;
+     python ft_mast.py plot [case hmax hdisc] (modes 1-4 from the run's saved fields)
 """
 from __future__ import annotations
 
@@ -329,6 +333,41 @@ def run(name, hmax=4.0, hdisc=5.0):
     return r
 
 
+def plot_modes(name="fixed409", hmax=8.0, hdisc=6.0, n=4):
+    """Modes 1-n of a run as small multiples: the mesh's nodes, deformed, shaded by |u| (one hue)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    job = f"mast_{name}_h{hmax:g}_{hdisc:g}"
+    X = np.load(RUN / f"{job}_xyz.npy").astype(float)
+    r = json.loads(JSON.read_text())["runs"][f"{name}_h{hmax:g}_{hdisc:g}"]
+    rng = np.random.default_rng(0)
+    pick = rng.choice(len(X), size=min(len(X), 30000), replace=False)
+    fig = plt.figure(figsize=(3.2 * n, 4.6), dpi=130)
+    for k in range(1, n + 1):
+        U = np.load(RUN / f"{job}_U{k}.npy").astype(float)
+        mag = np.linalg.norm(U, axis=1)
+        sc = 80.0 / mag.max()
+        P = X[pick] + sc * U[pick]
+        ax = fig.add_subplot(1, n, k, projection="3d")
+        ax.computed_zorder = False                     # draw the deformed shape over the one at rest
+        ax.scatter(X[pick, 0], X[pick, 1], X[pick, 2], s=0.2, c="#d9d9d9", alpha=0.35, depthshade=False, zorder=1)
+        ax.scatter(P[:, 0], P[:, 1], P[:, 2], s=0.6, c=mag[pick] / mag.max(), cmap="Blues", vmin=-0.25, vmax=1.0,
+                   depthshade=False, zorder=2)
+        ax.set_box_aspect(np.ptp(X, axis=0))
+        ax.view_init(elev=18, azim=-60)
+        ax.set_axis_off()
+        md = r["modes"][k - 1]
+        ax.set_title(f"mode {k}: {r['freqs_hz'][k - 1]:.1f} Hz\nmost in the {md['max_in']}", fontsize=9, color="#191919")
+    fig.suptitle(f"Fiber mast, boom, drop and reel as fixed (#409: base plate, wall tie, drop tie, 1/4 in. disc); "
+                 f"gray: at rest; blue: the mode, exaggerated, darker = more motion", fontsize=9.5, color="#191919",
+                 x=0.01, ha="left")
+    fig.tight_layout()
+    png = OUT / f"struct-mast-{name}-modes.png"
+    fig.savefig(png, facecolor="white")
+    print(f"  wrote {png.name}")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     RUN.mkdir(parents=True, exist_ok=True)
@@ -338,6 +377,8 @@ def main():
     elif cmd == "all":
         for nm in CASES:
             run(nm, *(float(a) for a in sys.argv[2:4]))
+    elif cmd == "plot":                       # plot [case hmax hdisc]: modes 1-4 from the run's saved fields
+        plot_modes(*(sys.argv[2:3] or ["fixed409"]), *(float(a) for a in sys.argv[3:5]))
     else:
         raise SystemExit(__doc__)
 

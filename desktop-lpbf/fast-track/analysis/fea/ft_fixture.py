@@ -19,10 +19,15 @@ What is modelled (CalculiX, C3D10, modal):
 - the box and what is in it (15 kg) as a rigid body on its four M6 bolts in the support rails;
 - the bench (ef_fixture.BENCH): a 1-3/4 in. maple top (orthotropic, the Wood Handbook's sugar maple), its legs and top
   and lower rails as steel members of equal bending stiffness, bonded to the top (welded frame, top screwed down:
-  bonded is the stiff end); the laser (50 kg), the cabinet on its stand (32 kg), the PC (10 kg), the gas panel (6 kg)
-  and the O2 analyzer (7 kg) as rigid masses on their footprints;
+  bonded is the stiff end); the laser (50 kg), the cabinet on its stand (43.6 kg, #408's inventory, at its centre of
+  mass), the PC (10 kg), the gas panel (6 kg) and the O2 analyzer (6 kg) as rigid masses on their footprints;
 - the floor: each leg on a leveling foot (pinned, 19 kN/mm sideways from the 1/2-13 stud's bending), or anchored
-  through its foot plate, or anchored and tied to the wall at the back.
+  (B7: a clip and a 3/8 in. Titen HD at each leg; 100 kN/mm, 3 kN m/rad, est.), or anchored and tied to the wall at
+  the back;
+- the options for decision 9: the base frame's eight 30-2565 knee braces (B10, basebrace), every base and back-post
+  joint doubled, every frame joint welded or doweled (joints='rigid': 1e9 N mm/rad and 1e6 N/mm, ten times the
+  doubled bracket; 1e10 left SPOOLES a spurious 0 Hz mode), the frame in steel (mat='steel'), and a 3/4 in. aluminum
+  or 1-2 in. steel plate set into the bench top under the machine (mplate, mplate_mat).
 
 Each mode is classified by how far the focused spot moves relative to the bed: the head (a rigid body) and the box
 (a rigid body) are each followed to the build plate's centre, and their difference is the spot's error. A mode in
@@ -32,7 +37,9 @@ for the modes that move them apart.
 Run:  cd <repo> && OMP_NUM_THREADS=4 /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/fea/ft_fixture.py <cmd>
   run <case> [hmax] [hbench]   one case from CASES (hmax: the frame's mesh, default 12; hbench: the bench's, 25)
   all [hmax] [hbench]          every case in CASES
-  plot                         the plots from struct-fixture.json
+  runs <hmax> <hbench> <case...>  several cases in one process
+  summary                      struct-fixture-summary.png from struct-fixture.json
+  plot <case> <mode> [hmax] [hbench]  a mode shape from the run's .frd (needs the run's scratch files; xvfb-run -a)
 Scratch: /tmp/r4-fixture (env FT_STRUCT_RUN); results: analysis/out/fea/struct-fixture.json.
 """
 from __future__ import annotations
@@ -740,6 +747,119 @@ def classify(m, blk, refs, groups):
                 head_dir=(dh / (np.linalg.norm(dh) + 1e-30)).round(2).tolist(), share=share)
 
 
+def mesh_cache(case, hmax, hbench):
+    """The pickled mesh for a case: every input that changes the mesh is in the key."""
+    gkey = hashlib.sha1(json.dumps([case["variant"], case["floor"] == "rigid_top", bool(case.get("basebrace")), case.get("mplate", 0.0), FIX.BENCH.get("leg"), FIX.BENCH.get("rail"),
+                                    FIX.BENCH.get("top_t"), FIX.BENCH.get("low"), FIX.FOOT, hmax, hbench],
+                                   default=str).encode()).hexdigest()[:10]
+    return RUN / f"mesh_{case['variant'] or 'g3'}_{gkey}.pkl"
+
+
+# The forcing near the machine, +-20 % (#409's brief): the E3 pump's motor at 1,725 rpm (28.75 Hz), the fans (Noctua at
+# 2,000 rpm, 33.3 Hz), and the chiller's and the pump's 3,450 rpm motors (57.5 Hz) with the mains (60 Hz).
+FORCING = [("pump 28.75 Hz and fans 33.3 Hz, +-20 %", 28.75 * 0.8, 33.3 * 1.2),
+           ("chiller and pump 57.5 Hz, mains 60 Hz, +-20 %", 57.5 * 0.8, 60.0 * 1.2)]
+SB_DIFF, PART_MIN = 0.3, 0.2   # a mode counts as head against bed when the spot moves on the bed by 30 % or more of the
+#                                larger of the two motions, and the machine (base or gantry) takes part (20 % of the max)
+
+
+def first_diff(r):
+    for i, md in enumerate(r["modes"]):
+        if (md.get("spot_rel_share") or 0) >= SB_DIFF and max(md["share"]["base"], md["share"]["gantry"]) >= PART_MIN:
+            return md.get("f_hz") or r["freqs_hz"][i], md
+    return None, None
+
+
+SUMMARY_ROWS = [   # (label, run), top to bottom
+    ("Rigid bench: the frame alone", None),
+    ("T-slot as drawn (g4b), base joints one bracket", "g4b_rigid_bench_h12_25"),
+    ("+ eight base knee braces (B10), as the CAD draws", "g4b_rigid_bench_braces_h12_25"),
+    ("+ every base and back-post joint doubled", "g4b_rigid_bench_fix_h12_25"),
+    ("welded or doweled aluminum (every joint rigid)", "g4b_rigid_bench_rigidjoints_h12_25"),
+    ("welded steel (every joint rigid)", "g4b_rigid_bench_steel_h12_25"),
+    ("On the Global 606987BL bench", None),
+    ("on its glides, unanchored", "g4b_level_h12_25"),
+    ("anchored (B7)", "g4b_anchor_h12_25"),
+    ("anchored, + B10: the design as drawn", "g4b_anchor_braces_h12_25"),
+    ("anchored, every base joint doubled", "g4b_anchor_fix_h12_25"),
+    ("anchored, the gantry's top tied to the wall", "g4b_wall_h12_25"),
+    ("welded aluminum, 3/4 in. aluminum plate set in the top", "g4b_anchor_rigidjoints_plate_h12_25"),
+    ("welded aluminum, 1 in. steel plate set in the top", "g4b_anchor_rigid_steelplate_h12_25"),
+    ("welded steel, 1 in. steel plate set in the top", "g4b_anchor_steel_steelplate_h12_25"),
+    ("welded steel, 2 in. steel plate set in the top", "g4b_anchor_steel_steelplate50_h12_25"),
+]
+INK, INK2, GRID, BAND = "#191919", "#666666", "#e6e6e6", "#ececec"
+C_FIRST, C_DIFF = "#257de0", "#f47230"   # validated pair (dataviz validate_palette.js, light): CVD dE 26.6
+
+
+def plot_summary(path=None):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    R = json.loads(JSON.read_text())["runs"]
+    rows = [(lab, R.get(k) if k else None, k) for lab, k in SUMMARY_ROWS]
+    rows = [r for r in rows if r[2] is None or r[1] is not None]
+    fig, ax = plt.subplots(figsize=(11.0, 0.42 * len(rows) + 2.4), dpi=130)
+    for lab, lo, hi in FORCING:
+        ax.axvspan(lo, hi, color=BAND, zorder=0, lw=0)
+        ax.text((lo + hi) / 2, -0.75, lab.replace(", +-20 %", "\n+-20 %"), ha="center", va="center", fontsize=8,
+                color=INK2)
+    ax.axvline(60.0, color=INK, lw=1.2, zorder=1)
+    ax.text(60.8, 0.0, "60 Hz minimum\n(round 3, PR 266)", fontsize=8, color=INK, va="center")
+    ylab = []
+    for i, (lab, r, k) in enumerate(rows):
+        if r is None:
+            ylab.append(lab.upper())
+            continue
+        ylab.append(lab)
+        f1 = r["freqs_hz"][0]
+        fd, md = first_diff(r)
+        ax.plot([f1], [i], "o", ms=8, mfc=C_FIRST, mec="white", mew=1.5, zorder=3)
+        if fd is not None:
+            ax.plot([fd], [i], "D", ms=8, mfc=C_DIFF, mec="white", mew=1.5, zorder=4)
+            ax.text(fd + 1.6, i, f"{fd:.1f}" + ("  (also the first mode)" if abs(fd - f1) < 0.05 else ""),
+                    va="center", fontsize=8.5, color=INK)
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels(ylab, fontsize=8.5, color=INK)
+    for t, (lab, r, k) in zip(ax.get_yticklabels(), rows):
+        if r is None:
+            t.set_fontweight("bold")
+            t.set_color(INK2)
+    ax.set_ylim(len(rows) - 0.5, -1.3)
+    ax.set_xlim(0, 80)
+    ax.set_xlabel("frequency (Hz)", color=INK)
+    ax.grid(axis="x", color=GRID, lw=0.8, zorder=0)
+    ax.tick_params(colors=INK2, length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    h1 = ax.plot([], [], "o", ms=8, mfc=C_FIRST, mec="white", label="first mode (may move head and bed together)")[0]
+    h2 = ax.plot([], [], "D", ms=8, mfc=C_DIFF, mec="white", label="first head-against-bed mode (the spot moves on "
+                 "the bed by 30 % or more of the motion)")[0]
+    fig.legend(handles=[h1, h2], loc="lower center", ncol=2, fontsize=8.5, frameon=False, labelcolor=INK,
+               bbox_to_anchor=(0.5, 0.0))
+    fig.suptitle("Gantry on its table (#409; CalculiX, C3D10, hmax 12 mm, bench 25 mm): no configuration on the bench "
+                 "reaches 60 Hz head against bed;\nonly a welded steel frame on a rigid base does", fontsize=10,
+                 color=INK, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    path = path or OUT / "struct-fixture-summary.png"
+    fig.savefig(path, facecolor="white")
+    print(f"  wrote {path.name}")
+
+
+def plot_mode(name, k, hmax=12.0, hbench=25.0, view=(-1.2, -1.6, 0.8), zoom=1.0, title=""):
+    case = CASES[name]
+    m, _ = pickle.loads(mesh_cache(case, hmax, hbench).read_bytes())
+    job = f"fx_{name}_h{hmax:g}_{hbench:g}"
+    f = S.read_freqs(job)
+    blk = [x for x in S.read_frd(job) if x["name"] == "DISP"][k - 1]
+    U = S.field(m, blk, 3)
+    mag = np.linalg.norm(U, axis=1)
+    png = OUT / f"struct-fixture-{name}-mode{k}.png"
+    S.render(m, U, mag / mag.max(), png, title or f"{name}: mode {k} = {f[k - 1]:.1f} Hz", view, label="|u| (normalized)",
+             scale=S.nice(40.0 / mag.max()), clim=(0.0, 1.0), zoom=zoom, cmap="Blues")
+    print(f"  wrote {png.name}")
+
+
 def run_case(name, hmax=12.0, hbench=25.0):
     case = CASES[name]
     zb = P["bench_z"]
@@ -747,10 +867,7 @@ def run_case(name, hmax=12.0, hbench=25.0):
     geo = geometry(case, zb)
     J.geo_cache["geo"] = geo
     tag = f"{name}_h{hmax:g}_{hbench:g}"
-    gkey = hashlib.sha1(json.dumps([case["variant"], case["floor"] == "rigid_top", bool(case.get("basebrace")), case.get("mplate", 0.0), FIX.BENCH.get("leg"), FIX.BENCH.get("rail"),
-                                    FIX.BENCH.get("top_t"), FIX.BENCH.get("low"), FIX.FOOT, hmax, hbench],
-                                   default=str).encode()).hexdigest()[:10]
-    cache = RUN / f"mesh_{case['variant'] or 'g3'}_{gkey}.pkl"
+    cache = mesh_cache(case, hmax, hbench)
     if cache.exists() and os.environ.get("FX_REMESH") != "1":
         m, _ = pickle.loads(cache.read_bytes())
         mats = [mt for g in geo["G"] for mt in g["mats"]]           # materials from this case's geometry, not the cache
@@ -806,6 +923,10 @@ def main():
     elif cmd == "all":
         for nm in CASES:
             run_case(nm, float(sys.argv[2]) if len(sys.argv) > 2 else 12.0, float(sys.argv[3]) if len(sys.argv) > 3 else 25.0)
+    elif cmd == "summary":                    # the frequency chart from struct-fixture.json
+        plot_summary()
+    elif cmd == "plot":                       # plot <case> <mode> [hmax hbench]: a mode shape from the run's .frd
+        plot_mode(sys.argv[2], int(sys.argv[3]), *(float(a) for a in sys.argv[4:6]))
     else:
         raise SystemExit(__doc__)
 
