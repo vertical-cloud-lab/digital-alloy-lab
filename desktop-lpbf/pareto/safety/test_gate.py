@@ -159,6 +159,21 @@ def test_field_eval_prebooked_and_bought():
     assert any(n["key"].startswith("FIELD_EVAL") for n in r["needs"])
 
 
+def test_need_keys_stable():
+    """Callers group needs by key: every need, in every case the gate builds, carries a key from NEED_KEYS."""
+    cases = [gate.baseline(), gate.ft1_as_drawn(), gate.with_changes({"powder": {"field_eval_prebooked": True}}),
+             gate.bought_machine("listed", listed_ul2011=True, class1_certified=True, interlock_pl="d",
+                                 window_od_1070=7.0),
+             gate.bought_machine("unlisted"), {"name": "empty"}]
+    for d in cases:
+        r = gate.check(d)
+        for n in r["needs"] + [n for a in r["areas"].values() for n in a["needs"]]:
+            assert n["key"] in gate.NEED_KEYS, n["key"]
+            assert n.get("variant", n["key"]) in gate.NEED_WEEKS
+    lso = [n for n in gate.check(gate.baseline())["needs"] if n["key"] == "LSO"]
+    assert len(lso) == 1 and lso[0].get("variant") == "LSO_CUSTOM" and lso[0]["weeks"] == [1, 3, 8]
+
+
 def test_missing_keys_fail_closed():
     r = gate.check({"name": "empty"})
     assert not r["pass"]

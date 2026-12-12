@@ -6,7 +6,7 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (07:50 UTC):** `gate.py` 1.4 with its stable API, the rule list and tests; `options.csv` v2 with 77 safety
+**Status (07:50 UTC):** `gate.py` 1.5 with its stable API, the rule list and tests; `options.csv` v2 with 77 safety
 options, 62 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the gate; and the 300 W
 hazard numbers for the box and for bought enclosures (`nhz.py`); what assembling changes, the approval path in weeks,
 and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
@@ -90,6 +90,8 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
   - 1.2: `bought_machine()`, window and panel ratings, and a pre-booked field evaluation.
   - 1.3: eyewear covers the full beam, and the meaning of `max_release_lpm` is fixed.
   - 1.4: wider approval estimates after Edison's query, and `LSO_CUSTOM` for a lab-built enclosure.
+  - 1.5: `LSO_CUSTOM` is reported under the key `LSO`, with `"variant": "LSO_CUSTOM"`, so callers that group needs by
+    key (the optimizer's `gatelink.needs_weeks`) still count it. Need keys are always from `gate.NEED_KEYS`.
   
   [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
@@ -196,7 +198,7 @@ The longest approval track runs 4 weeks (range 2–8) alongside ordering and ass
 ## What assembling, rather than buying, changes
 
 **Approval time decides time to first print more than parts do.** The safety parts arrive within 14 days, while the
-approvals run 4 weeks alongside ordering and then up to 5 weeks after assembly (gate 1.4, all estimates; no BYU office
+approvals run 4 weeks alongside ordering and then up to 5 weeks after assembly (gate 1.5, all estimates; no BYU office
 publishes a timeline, and Edison's literature query found no published timelines either):
 
 <!-- BEGIN routes -->

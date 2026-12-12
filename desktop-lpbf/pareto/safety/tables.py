@@ -121,7 +121,7 @@ def routes() -> str:
         out.append(f"| {name} | {verdict} | {fmt(aw['parallel'])} | {fmt(aw['after_assembly'])} | {fmt(fp)} |")
         log.append({"route": name, "pass": r["pass"], "failed_rules": r["failed_rules"],
                     "approval_weeks": {k: aw[k] for k in ("parallel", "after_assembly")},
-                    "first_print_weeks_if_build_3_4_6": fp, "needs": [n["key"] for n in r["needs"]]})
+                    "first_print_weeks_if_build_3_4_6": fp, "needs": [n.get("variant", n["key"]) for n in r["needs"]]})
     import json
     with open(HERE / "out" / "routes.json", "w") as fh:
         json.dump({"gate_version": gate.GATE_VERSION, "note": "all weeks are estimates; holidays not counted",

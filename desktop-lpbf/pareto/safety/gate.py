@@ -13,7 +13,9 @@ STABLE API (gate version 1.x; other runs may rely on these names and return shap
          "areas": {area: {"pass": bool,
                           "failed": [{"rule", "text", "why", "source"}],
                           "needs":  [{"key", "rule", "what", "who", "weeks": [low, exp, high],
-                                      "when": "parallel" | "after_assembly", "estimate": bool}],
+                                      "when": "parallel" | "after_assembly", "estimate": bool,
+                                      "variant": str (only on a variant, e.g. "LSO_CUSTOM" under key "LSO")}],
+                                                    # keys are always from gate.NEED_KEYS
                           "notes":  [str]}},
          "failed_rules": ["LAS-05", ...],          # every failed rule id, in RULES order
          "needs": [...],                            # all areas' needs, de-duplicated
@@ -125,7 +127,7 @@ import math
 import sys
 from dataclasses import dataclass
 
-GATE_VERSION = "1.4"
+GATE_VERSION = "1.5"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -431,9 +433,19 @@ NEED_WEEKS = {
 }
 
 
-def _need(key: str, rule: str) -> dict:
-    what, who, weeks, when = NEED_WEEKS[key]
-    return {"key": key, "rule": rule, "what": what, "who": who, "weeks": list(weeks), "when": when, "estimate": True}
+NEED_KEYS = ("LSO", "SOP", "EHS", "DHA", "POWDER_TEST", "PERMIT", "FIELD_EVAL", "FIELD_EVAL_PREBOOKED", "LISTED_INSPECTION",
+             "CLASS1_MEASURE", "TEST_DATA", "CIRCUIT_CONFIRM", "CIRCUIT_NEW", "EXHAUST", "ERP", "RESPIRATOR")
+"""The keys a need can carry. Callers group needs by key (the optimizer's gatelink.needs_weeks does), so a new approval
+track comes in as a variant of an existing key, named in the need's "variant" field, never as a new key. LSO_CUSTOM
+(the LSO's review of a lab-built enclosure, 1.4) is reported under "LSO" since 1.5."""
+
+
+def _need(key: str, rule: str, variant: str | None = None) -> dict:
+    what, who, weeks, when = NEED_WEEKS[variant or key]
+    n = {"key": key, "rule": rule, "what": what, "who": who, "weeks": list(weeks), "when": when, "estimate": True}
+    if variant:
+        n["variant"] = variant
+    return n
 
 
 def _get(d: dict, path: str, default=None):
@@ -459,8 +471,8 @@ class _Area:
         r = RULE_BY_ID[rule_id]
         self.failed.append({"rule": rule_id, "text": r.text, "why": why, "source": r.source})
 
-    def need(self, key: str, rule_id: str):
-        self.needs.append(_need(key, rule_id))
+    def need(self, key: str, rule_id: str, variant: str | None = None):
+        self.needs.append(_need(key, rule_id, variant))
 
     def result(self) -> dict:
         return {"pass": not self.failed, "failed": self.failed, "needs": self.needs, "notes": self.notes}
@@ -639,7 +651,7 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     if reg == "none":
         a.fail("LAS-15", "not registered and not planned")
     elif reg == "planned":
-        a.need("LSO_CUSTOM" if _get(d, "enclosure.class1_claim") == "design" else "LSO", "LAS-15")
+        a.need("LSO", "LAS-15", "LSO_CUSTOM" if _get(d, "enclosure.class1_claim") == "design" else None)
     if _req(a, d, "service.signs_labels", "LAS-16") is False:
         a.fail("LAS-16", "no signs or labels")
     if not _get(d, "interlocks.daily_proof_test", False):
