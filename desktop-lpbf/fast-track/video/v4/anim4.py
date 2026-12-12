@@ -86,6 +86,8 @@ SCREW_FULL = dict(fly=0.6, start=0.9, tool=0.5, drive=1.6, out=0.5)
 SCREW_FAST = dict(fly=0.22, start=0.18, tool=0.12, drive=0.4, out=0.12)
 TNUT_FULL = dict(drop=0.7, turn=0.6)
 TNUT_FAST = dict(drop=0.25, turn=0.2)
+SHELF_TOP = FLOOR_Z + 165.0     # the staging tables' lower shelf (table_mesh)
+SHELF_CLEAR = TABLE_H - 30.0 - 165.0 - 40.0   # what fits under the top, with a hand's room
 SHOT_MIN = 6.0
 SHOT_MAX = 26.0
 
@@ -125,6 +127,46 @@ def poly_at(P, e):
             return P[i] + (P[i + 1] - P[i]) * f
         acc += l
     return P[-1].copy()
+
+
+def _touch(a, b, tol=3.0):
+    return bool(np.all(a[0] <= b[1] + tol) and np.all(a[1] >= b[0] - tol))
+
+
+def settle_group(offs, boxes, z0, tol=40.0):
+    """Set down, in place, the clusters of touching pieces of a staged group that don't reach its base z0: each
+    cluster drops until one of its pieces rests on another piece of the group, or on z0. offs: {name: offset};
+    boxes: {name: (lo, hi)} before the offset."""
+    bx = {n: [np.asarray(b[0], float) + offs[n], np.asarray(b[1], float) + offs[n]] for n, b in boxes.items()}
+    names = list(bx)
+    comp, k = {}, 0
+    for n in names:                                   # clusters of touching pieces
+        if n in comp:
+            continue
+        stack = [n]
+        comp[n] = k
+        while stack:
+            m = stack.pop()
+            for o in names:
+                if o not in comp and _touch(bx[m], bx[o]):
+                    comp[o] = k
+                    stack.append(o)
+        k += 1
+    clusters = sorted(({n for n in names if comp[n] == c} for c in range(k)), key=lambda c: min(bx[n][0][2] for n in c))
+    for c in clusters:
+        if min(bx[n][0][2] for n in c) - z0 < tol:
+            continue
+        gap = 1e9
+        for n in c:
+            lo, hi = bx[n]
+            under = [bx[o][1][2] for o in names if o not in c and bx[o][1][2] <= lo[2] + 3.0
+                     and bx[o][0][0] < hi[0] and bx[o][1][0] > lo[0] and bx[o][0][1] < hi[1] and bx[o][1][1] > lo[1]]
+            gap = min(gap, lo[2] - max([z0] + under))
+        dz = np.array([0.0, 0.0, -gap])
+        for n in c:
+            offs[n] = offs[n] + dz
+            bx[n] = [bx[n][0] + dz, bx[n][1] + dz]
+    return offs
 
 
 class Track:
@@ -747,9 +789,15 @@ class Build:
             d, L = np.asarray(approach, float), (approach_len or 150.0)
         P_app = to + d * L
         lift = start + np.array([0, 0, 160.0])
+        pre = [start, lift]
+        tk = getattr(self, "under", {}).get(names[0])
+        if tk and np.allclose(start, self.stage_off.get(names[0], start + 1.0)):
+            dy, dz = self.shelf_exit(tk, lo + start, hi + start)
+            pre = [start, start + np.array([0, dy, 0]), start + np.array([0, dy, dz])]
+            lift = pre[-1]
         zc = max(lift[2], P_app[2])
         W = np.array([P_app[0], P_app[1], zc])
-        path1 = [start, lift, W, P_app]
+        path1 = pre + [W, P_app]
         L1 = sum(np.linalg.norm(np.diff(np.array(path1), axis=0), axis=1))
         T1 = min(max(L1 / V_CARRY, T_CARRY[0]), T_CARRY[1]) / speed
         T2 = min(max(L / 260.0, 0.45), 1.3) / speed
@@ -760,7 +808,8 @@ class Build:
             if it.axis is not None and it.unit is not None and it.unit["kind"] == "member" and abs(d0 - deg_to) > 1e-3:
                 deg = (d0, deg_to)
             it.track.move(t0, t0 + T1, [p + rel for p in path1], deg=deg)
-            it.track.move(t0 + T1, t0 + T1 + T2, [P_app + rel, to + rel])
+            # to its own place (pieces from different places come together there), or, set down elsewhere, as carried
+            it.track.move(t0 + T1, t0 + T1 + T2, [P_app + rel, to + (rel if to_off is not None else 0.0)])
         return t0 + T1 + T2
 
     def roi_of(self, names, off=None):
@@ -886,6 +935,10 @@ class Build:
         lo = np.min([it.world_box(deg=getattr(it, "lie", 0.0))[0] for it in its], 0)
         for it in its:
             offs[it.name] = np.array([corner[0] - lo[0], corner[1] - lo[1], z0 - lo[2]])
+        # pieces that nothing of their group holds up (a stand's bracket and panel kept at their assembled height
+        # while its uprights are staged on their own, a hose's far end) are set down together on what is under them,
+        # or on the table, shelf or floor
+        settle_group(offs, {it.name: it.world_box(deg=getattr(it, "lie", 0.0)) for it in its}, z0)
         return offs
 
     def layout_staging(self):
@@ -906,27 +959,46 @@ class Build:
         for tk in ("A", "B"):
             x0, x1, y0, y1 = TABLES[tk]
             spots.append((x0 + 30, x1 - 30, y0 + 30, y1 - 30, FLOOR_Z + TABLE_H))
-        layer = 0
+        self.under = {}                                  # name or bag key -> the table whose lower shelf it is on
         rest = list(table)
-        while rest and layer < 4:
-            nxt = []
-            for (x0, x1, y0, y1, z) in spots:
+        for layer in (0, 1):                             # the table tops, then the shelves under them
+            for k_spot, (x0, x1, y0, y1, z) in enumerate(spots):
                 if not rest:
                     break
+                tk = ("A", "B")[k_spot]
+                if layer == 1:
+                    tx0, tx1, ty0, ty1 = TABLES[tk]
+                    x0, x1, y0, y1, z = tx0 + 50, tx1 - 50, ty0 + 50, ty1 - 50, SHELF_TOP
+                nxt = []
                 pos, depth = shelf_pack([(g[2][0], g[2][1]) for g in rest], x1 - x0)
                 for g, (px, py) in zip(rest, pos):
-                    if py + g[2][1] > (y1 - y0) or g[2][0] > (x1 - x0):
+                    if py + g[2][1] > (y1 - y0) or g[2][0] > (x1 - x0) or (layer == 1 and g[2][2] > SHELF_CLEAR):
                         nxt.append(g)
                         continue
-                    self._place_group(g, (x0 + px, y0 + py), z + layer * 0.0 + (layer * 160.0))
+                    self._place_group(g, (x0 + px, y0 + py), z)
+                    if layer == 1:
+                        self.under[g[0]] = tk
+                        for nm in g[1]:
+                            self.under[nm] = tk
                 rest = nxt
-                nxt = []
-            layer += 1
         floor += [(k, ns, sz) for k, ns, sz in rest]
         x0, x1, y0, y1 = FLOOR_STAGE
         pos, depth = shelf_pack([(g[2][0], g[2][1]) for g in floor], x1 - x0, gap=60.0)
         for g, (px, py) in zip(floor, pos):
             self._place_group(g, (x0 + px, y0 + py), FLOOR_Z)
+
+    def shelf_exit(self, tk, lo_w, hi_w):
+        """(dy, dz) to take a part off table tk's lower shelf: slide it out sideways clear of the table (A: to the
+        front; B: into the gap between A and B when it fits, else to the back), then lift it over the table top."""
+        x0, x1, y0, y1 = TABLES[tk]
+        if tk == "A":
+            dy = (y0 - 60.0) - hi_w[1]
+        elif hi_w[1] - lo_w[1] <= 150.0:
+            dy = (y0 - 20.0) - hi_w[1]
+        else:
+            dy = (y1 + 60.0) - lo_w[1]
+        dz = (FLOOR_Z + TABLE_H + 160.0) - lo_w[2]
+        return dy, dz
 
     def _place_group(self, g, corner, z0):
         key, ns, sz = g
@@ -1054,11 +1126,26 @@ class Build:
                 a, b = offs[nm], self.stage_off[nm.replace("Coil: ", "", 1)]
                 mid = np.maximum(a, b) + np.array([0, 0, 260.0])
                 mid[:2] = (a[:2] + b[:2]) / 2
+                tk = self.under.get(nm.replace("Coil: ", "", 1))
+                if tk:
+                    dy, dz = self.shelf_exit(tk, it.lo + b, it.hi + b)
+                    zt = max(mid[2], b[2] + dz)
+                    it.track.move(t, t + dur * 1.3, [a, np.array([a[0], a[1], zt]), np.array([b[0], b[1] + dy, zt]),
+                                                     np.array([b[0], b[1] + dy, b[2]]), b])
+                    continue
                 it.track.move(t, t + dur, [a, np.array([a[0], a[1], mid[2]]), np.array([b[0], b[1], mid[2]]), b])
             if key in self.bags:
                 bag = self.bags[key]
                 d0 = bag.track.end_off()
-                bag.track.move(t, t + dur, [d0, d0 + np.array([0, 0, 260.0]), np.array([0, 0, 260.0]), np.zeros(3)])
+                tk = self.under.get(key)
+                if tk:
+                    dy, dz = self.shelf_exit(tk, bag.lo, bag.hi)
+                    H = max(260.0, dz)
+                    bag.track.move(t, t + dur * 1.3, [d0, d0 + np.array([0, 0, H]), np.array([0, dy, H]),
+                                                      np.array([0, dy, 0]), np.zeros(3)])
+                else:
+                    bag.track.move(t, t + dur, [d0, d0 + np.array([0, 0, 260.0]), np.array([0, 0, 260.0]),
+                                                np.zeros(3)])
             t += gap
         t += 0.6
         box.track.op.append((t, t + 0.5, box.opacity, 0.0))
@@ -1229,7 +1316,13 @@ class Build:
             above = base + ax * (flen + 45.0)
             entry = base + ax * (flen * 0.7)
             # carried from the bag (shown from the bag only for the first; the rest are already in hand)
-            if first:
+            tab = getattr(self, "under", {}).get(n)
+            if first and tab and np.allclose(src, self.stage_off.get(n, src + 1.0)):
+                dy, dz = self.shelf_exit(tab, it.lo + src, it.hi + src)       # off the lower shelf: out, then up
+                it.track.move(t, t + ph["fly"] * 1.5, [src, src + np.array([0, dy, 0]), src + np.array([0, dy, dz]),
+                                                       above])
+                t += ph["fly"] * 0.5
+            elif first:
                 it.track.move(t, t + ph["fly"], [src, src + np.array([0, 0, 200.0]), above])
             else:
                 it.track.move(t, t + ph["fly"], [above + np.array([0, 0, 40.0]), above])
@@ -1365,7 +1458,15 @@ class Build:
             a = it.track.end_off()
             b = O + E[n]
             up = max(a[2] + it.c[2], b[2] + it.c[2]) + 200 - it.c[2]
-            it.track.move(t, t + 1.1, [a, np.array([a[0], a[1], up]), np.array([b[0], b[1], up]), b],
+            tab = getattr(self, "under", {}).get(n)
+            pre = [a]
+            if tab and np.allclose(a, self.stage_off.get(n, a + 1.0)):     # off the lower shelf: out, then up
+                dy, dz = self.shelf_exit(tab, it.lo + a, it.hi + a)
+                pre = [a, a + np.array([0, dy, 0])]
+                a = pre[-1]
+                up = max(up, a[2] + dz)
+            it.track.move(t, t + (1.5 if len(pre) > 1 else 1.1),
+                          pre + [np.array([a[0], a[1], up]), np.array([b[0], b[1], up]), b],
                           deg=(it.track.state(t)[2], 0.0) if getattr(it, "lie", 0.0) else None)
             t += 0.35
         t += 1.1 + 1.0
