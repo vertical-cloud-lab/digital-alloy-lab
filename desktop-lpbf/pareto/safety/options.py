@@ -496,13 +496,29 @@ opt(id="SAF-FR", group="ppe", role="baseline", desc="Flame-resistant coveralls a
 
 # ================================================================== approvals and services ========================
 opt(id="SAF-FIELD-EVAL", group="approval", role="fix",
-    desc="Field evaluation of the assembled machine by an approved agency (IFC 2024 §319.3.2), on site, after assembly",
-    vendor="(an NRTL's field-evaluation service)", parts="(service)", price=(2000, 4000, 8000), taxable=False,
-    lead=(14, 28, 56), byu_hours=8, gate={"powder": {"listing": "field_evaluation"}}, safety_notes="POW-11, ELE-08",
+    desc="Field evaluation of the assembled machine by an approved agency (IFC 2024 §319.3.2), requested after assembly",
+    vendor="(an NRTL's field-evaluation service)", parts="(service)", price=(2500, 6000, 20000), taxable=False,
+    lead=(14, 28, 84), byu_hours=8, gate={"powder": {"listing": "field_evaluation"}}, safety_notes="POW-11, ELE-08",
     status="estimate",
-    notes="estimate; days counted from assembly. A university procurement page priced one at about $2,500 (search "
-          "snippet, unverified); UL publishes no price or duration. Booking it during procurement shortens the wait "
-          "(gate: powder.field_eval_prebooked)")
+    notes="estimate; days counted from assembly (gate FIELD_EVAL 2/4/12 weeks). A university procurement page priced one "
+          "at about $2,500 (search snippet, unverified); Edison's practice-based estimate is $5,000-25,000+ and 4-12 weeks "
+          "(no source found); UL publishes no price or duration")
+opt(id="SAF-FIELD-EVAL-PREBOOKED", group="approval", role="alt",
+    desc="The same field evaluation, with documents sent and the visit booked during procurement for the week after assembly",
+    vendor="(an NRTL's field-evaluation service)", parts="(service)", price=(2500, 6000, 20000), taxable=False,
+    lead=(4, 11, 42), byu_hours=10, gate={"powder": {"listing": "field_evaluation", "field_eval_prebooked": True}},
+    safety_notes="POW-11, ELE-08", status="estimate",
+    notes="estimate; days counted from assembly (gate FIELD_EVAL_PREBOOKED 0.5/1.5/6 weeks): label on site if it passes")
+opt(id="SAF-DHA-OUTSIDE", group="approval", role="alt",
+    desc="Dust hazard analysis by an outside engineering firm, if EHS can't do it in house (NFPA 660)",
+    vendor="(process-safety consultant)", parts="(service)", price=(5000, 10000, 30000), taxable=False, lead=(14, 42, 84),
+    byu_hours=6, gate={"powder": {"dha": "done"}}, safety_notes="POW-01", status="estimate",
+    notes="estimate from Edison's answer (practice-based, no source)")
+opt(id="SAF-POWDER-TEST", group="approval", role="alt",
+    desc="Combustibility tests of the AlSi10Mg powder (Kst/Pmax, MIE, LOC) if the Fire Marshal won't accept published data",
+    vendor="(dust-testing lab)", parts="(service)", price=(2000, 5000, 15000), taxable=False, lead=(21, 42, 70), byu_hours=2,
+    gate={"powder": {"powder_tested": "done"}}, safety_notes="POW-02 (IFC §319.3.4)", status="estimate",
+    notes="estimate; Edison: 'several thousand to tens of thousands of dollars', 3-10+ weeks (no source)")
 opt(id="SAF-CIRCUIT-NEW", group="approval", role="fix",
     desc="A new 120 V 20 A branch circuit in CB 154 by Facilities (revision to R4939), for the non-laser loads",
     vendor="BYU Physical Facilities", parts="(work order)", price=(800, 1500, 3000), taxable=False, lead=(14, 28, 56),

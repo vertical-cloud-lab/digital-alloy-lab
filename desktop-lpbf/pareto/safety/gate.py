@@ -125,7 +125,7 @@ import math
 import sys
 from dataclasses import dataclass
 
-GATE_VERSION = "1.3"
+GATE_VERSION = "1.4"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -388,9 +388,16 @@ RULES: tuple[Rule, ...] = (
 RULE_BY_ID = {r.id: r for r in RULES}
 
 # Approval and paperwork tracks, in weeks (low, expected, high). No BYU office publishes a timeline: all are estimates.
+# 1.4: widened after Edison's literature query (desktop-lpbf/edison/pareto-safety-approval), which found no published
+# timelines either; its practice-based estimates: field evaluation 4-12 weeks from request ($5,000-25,000+), LSO review
+# of a lab-built enclosure 2-8+ weeks against 1-4 for a commercial one, fire permit 4-12 weeks. UL's field-evaluation
+# page says the label goes on during the visit if the machine complies.
 NEED_WEEKS = {
     "LSO": ("BYU laser safety program: register the laser, approve the SOP and service rules, walk through before first light",
             "BYU RMS (laser safety)", (1, 2, 4), "parallel"),
+    "LSO_CUSTOM": ("BYU laser safety program for a lab-built Class 1 enclosure: design review of the enclosure, interlocks and "
+                   "windows, registration, SOP and service rules (the measurement is a separate step after assembly)",
+                   "BYU RMS (laser safety)", (1, 3, 8), "parallel"),
     "SOP": ("Write the Class 4 service/alignment SOP and the operating SOP (template from BYU's metal-AM lab)",
             "lab", (0.5, 1, 2), "parallel"),
     "EHS": ("EHS confirms its aluminum approval covers this machine's powder steps, PPE and storage",
@@ -402,10 +409,10 @@ NEED_WEEKS = {
                "BYU Fire Marshal Office", (1, 3, 8), "parallel"),
     "FIELD_EVAL": ("Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), requested after assembly: "
                    "scheduling, the visit, and rework if it fails", "an NRTL or NFPA 790 field evaluation body, booked by BYU",
-                   (1.5, 3, 8), "after_assembly"),
+                   (2, 4, 12), "after_assembly"),
     "FIELD_EVAL_PREBOOKED": ("Field evaluation booked during procurement for the week after assembly; label on site if it "
                              "passes, rework and a second visit if not", "an NRTL or NFPA 790 field evaluation body, booked by BYU",
-                             (0.5, 1.5, 5), "after_assembly"),
+                             (0.5, 1.5, 6), "after_assembly"),
     "LISTED_INSPECTION": ("Fire Marshal and LSO inspection of a listed machine as installed", "BYU RMS + Fire Marshal", (0.5, 1, 2),
                           "after_assembly"),
     "CLASS1_MEASURE": ("Measure accessible emission at every seam and window at full power (power meter), with the LSO",
@@ -631,7 +638,7 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     if reg == "none":
         a.fail("LAS-15", "not registered and not planned")
     elif reg == "planned":
-        a.need("LSO", "LAS-15")
+        a.need("LSO_CUSTOM" if _get(d, "enclosure.class1_claim") == "design" else "LSO", "LAS-15")
     if _req(a, d, "service.signs_labels", "LAS-16") is False:
         a.fail("LAS-16", "no signs or labels")
     if not _get(d, "interlocks.daily_proof_test", False):

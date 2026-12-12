@@ -38,14 +38,14 @@
  },
  "baseline_with_fixes": {
   "cost_usd": [
-   10502.23,
-   14364.09,
-   21947.65
+   11002.23,
+   16364.09,
+   33947.65
   ],
   "lead_days_max": [
    14,
    28,
-   56
+   84
   ],
   "longest_lead_option": "SAF-EXHAUST-RUN",
   "byu_hours": 47.5,

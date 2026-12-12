@@ -6,10 +6,10 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (07:40 UTC):** `gate.py` 1.3 with its stable API, the rule list and tests; `options.csv` v2 with 72 safety
+**Status (07:50 UTC):** `gate.py` 1.4 with its stable API, the rule list and tests; `options.csv` v2 with 75 safety
 options, 58 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the gate; and the 300 W
-hazard numbers for the box and for bought enclosures (`nhz.py`). The assemble-only consequences, the approval path and
-the day-0 requests come in the next pushes. Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
+hazard numbers for the box and for bought enclosures (`nhz.py`); what assembling changes, the approval path in weeks,
+and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
 Marshal; it is a design gate, not an approval.
 
 ## Answer first
@@ -32,10 +32,14 @@ Marshal; it is a design gate, not an approval.
 - **§319.3.12 limits industrial AM to occupancies "associated with manufacturing operation".** CB 154 is a
   university lab. This applies to every LPBF, bought or assembled, so it doesn't move a design off the front, but it
   is the first question for the Fire Marshal.
-- **FT-1's safety items with the fixes cost an expected $14,364 (range $10,502–21,948, tax and shipping in).** The
+- **FT-1's safety items with the fixes cost an expected $16,364 (range $11,002–33,948, tax and shipping in).** The
   parts are $8,064 ($7,402–8,948) and all arrive within 14 days of ordering (17 at worst). The longest is the NoIR camera
-  window, which is made to order. The rest is the field evaluation, a new circuit and the exhaust run, all
-  estimates ([`out/bundles.json`](out/bundles.json)). As drawn, without the fixes, it is $8,290.
+  window, which is made to order. The rest is the field evaluation (an estimated $2,500–20,000), a new circuit and the
+  exhaust run, all estimates ([`out/bundles.json`](out/bundles.json)). As drawn, without the fixes, it is $8,290.
+- **Approvals, not parts, set the time to first print.** With a 4-week build, the gate's estimate is 9 weeks to first
+  print for the assembled machine (6.5 if the field evaluation is booked during procurement), against 5 for a machine
+  listed to UL 2011 and certified Class 1 by its maker. Every one of these numbers is an estimate (see "What
+  assembling, rather than buying, changes").
 - **CB 154 already has** the LC Technology glovebox, the explosion-proof vacuum on its 35 CFM air line, cylinder
   racks from the atomizer's work order (if a place is free) and the building exhaust close by. The containment
   enclosure's dehumidifier air doesn't count as argon dilution: one size-300 cylinder released into it leaves 16.1 % O₂.
@@ -165,20 +169,92 @@ the "How it was read" column says.
 |---|---|---|---|
 | Measure accessible emission at every seam and window at full power (power meter), with the LSO | lab + LSO | 0.2 / 0.5 / 1 | after assembly (in series) |
 | Write the Class 4 service/alignment SOP and the operating SOP (template from BYU's metal-AM lab) | lab | 0.5 / 1 / 2 | in parallel with ordering and assembly |
-| BYU laser safety program: register the laser, approve the SOP and service rules, walk through before first light | BYU RMS (laser safety) | 1 / 2 / 4 | in parallel with ordering and assembly |
+| BYU laser safety program for a lab-built Class 1 enclosure: design review of the enclosure, interlocks and windows, registration, SOP and service rules (the measurement is a separate step after assembly) | BYU RMS (laser safety) | 1 / 3 / 8 | in parallel with ordering and assembly |
 | Connect the machine's exhaust to the building exhaust (duct and a flow check) | BYU Physical Facilities | 1 / 3 / 6 | in parallel with ordering and assembly |
 | Dust hazard analysis for the powder, the machine and its filter (NFPA 660 Ch. 7) | lab + EHS | 1 / 3 / 6 | in parallel with ordering and assembly |
 | EHS confirms its aluminum approval covers this machine's powder steps, PPE and storage | BYU RMS (EHS) | 1 / 2 / 4 | in parallel with ordering and assembly |
 | Powder combustibility data for the fire code official (IFC §319.3.4): published AlSi10Mg data if accepted, else a lab test (Kst, MIE) | lab / test lab | 0 / 2 / 8 | in parallel with ordering and assembly |
 | Respirator medical clearance and fit test in BYU's respiratory protection program | BYU RMS | 1 / 2 / 4 | in parallel with ordering and assembly |
-| Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), requested after assembly: scheduling, the visit, and rework if it fails | an NRTL or NFPA 790 field evaluation body, booked by BYU | 1.5 / 3 / 8 | after assembly (in series) |
+| Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), requested after assembly: scheduling, the visit, and rework if it fails | an NRTL or NFPA 790 field evaluation body, booked by BYU | 2 / 4 / 12 | after assembly (in series) |
 | IFC §319.3.1 operational permit and the §319.3.12 occupancy reading from the fire code official | BYU Fire Marshal Office | 1 / 3 / 8 | in parallel with ordering and assembly |
 | Facilities confirms an assigned CB 154 circuit is free | BYU Physical Facilities | 0.5 / 1 / 2 | in parallel with ordering and assembly |
 | New branch circuit in CB 154 (revision to work order R4939) | BYU Physical Facilities | 2 / 4 / 8 | in parallel with ordering and assembly |
 | OSHA 1910.399 custom-equipment test record: grounding continuity, insulation, interlock proof tests | lab | 0.2 / 0.5 / 1 | after assembly (in series) |
 
-The longest approval track runs 4 weeks (range 2–8) alongside ordering and assembly; after assembly the steps add 4.0 weeks (range 1.9–10).
+The longest approval track runs 4 weeks (range 2–8) alongside ordering and assembly; after assembly the steps add 5.0 weeks (range 2.4–14).
 <!-- END asdrawn -->
+
+## What assembling, rather than buying, changes
+
+**Approval time decides time to first print more than parts do.** The safety parts arrive within 14 days, while the
+approvals run 4 weeks alongside ordering and then up to 5 weeks after assembly (gate 1.4, all estimates; no BYU office
+publishes a timeline, and Edison's literature query found no published timelines either):
+
+<!-- BEGIN routes -->
+| Route | Gate | Approvals alongside ordering and assembly, weeks | After assembly, in series, weeks | First print, weeks, if the build or delivery takes 3 / 4 / 6 weeks |
+|---|---|---|---|---|
+| Assembled (FT-1 with the fixes); field evaluation requested after assembly | pass | 4 (2–8) | 5 (2.4–14) | 9 (5.4–22) |
+| Assembled; field evaluation booked during procurement | pass | 4 (2–8) | 2.5 (0.9–8) | 6.5 (3.9–16) |
+| Bought, listed to UL 2011, Class 1 certified by its maker (interlock PL d, window OD 7 documented) | pass | 4 (2–8) | 1 (0.5–2) | 5 (3.5–10) |
+| Bought, not listed, maker documents Class 1, PL d and window OD; field evaluation booked during procurement | pass | 4 (2–8) | 2.5 (1–8) | 6.5 (4–16) |
+| Bought, not listed, nothing documented | **fail** LAS-03, LAS-07, LAS-13 | 4 (2–8) | 4.5 (2.2–13) | 8.5 (5.2–21) |
+<!-- END routes -->
+
+The parallel track is set by the new CB 154 circuit (2–8 weeks), the LSO's review of a lab-built enclosure and the
+fire permit (1–8 weeks each). After assembly come the field evaluation, the Class 1 measurement and the OSHA test
+record, one after another. Holidays are not counted. To get near the 3-week goal, the assembled route needs every
+parallel request sent on day 0, before ordering ([`day0/requests.md`](day0/requests.md)), and the field evaluation booked
+during procurement. Even then the expected first print is 6.5 weeks, past the 6-week threshold, unless the Fire Marshal
+accepts something faster than a full field evaluation (for example a technical report under IFC 104.2.2) or answers
+sooner than these estimates.
+
+**A ready-made route makes these easier:**
+
+- **Listing (POW-11, ELE-08).** A machine listed to UL 2011 needs only its installation checked, an estimated 0.5–2
+  weeks, and OSHA accepts it by its listing (1910.399). An assembled machine needs a field evaluation by an approved
+  agency, an estimated $2,500–20,000 and 2–12 weeks after assembly (0.5–6 if booked ahead), and any later change may
+  need re-evaluation.
+- **Class 1 (LAS-02).** The maker certifies the machine under 21 CFR 1040.10, usually through Laser Notice 56's IEC
+  60825-1 route, and files the product report. An assembled machine is Class 1 only by design: the LSO reviews the
+  enclosure, then we measure every seam and window at full power after assembly.
+- **Interlocks (LAS-05 to LAS-08).** A maker's chain comes validated, but only if the maker states its PL and
+  category in writing; `bought_machine()` fails an undocumented chain. We validate our own D4NS + G9SE chain (PL d
+  estimate) and keep its proof tests.
+- **Windows and walls (LAS-03, LAS-13).** A maker documents the window OD and the enclosure rating. We buy rated
+  parts (NoIR window, 6061 beam catch) and show the beam can't reach anything else.
+
+**An assembled route makes these harder:**
+
+- the field evaluation comes after assembly, so it sits on the schedule's critical path;
+- the LSO reviews a lab-built enclosure in 1–8 weeks, against 1–4 weeks for a certified one (Edison: 2–8+ against
+  1–4, practice-based);
+- the OSHA 1910.399 test record and the ISO 13849-2 validation of the safety chain are our work.
+
+**These don't change with the route:**
+
+- **Occupancy (§319.3.12).** IFC 2024 allows industrial AM only in the occupancy groups associated with manufacturing.
+  CB 154 is a university lab, so the Fire Marshal's reading of §319.3.12 could block both routes.
+- **The rest of the fire code:** the §319.3.1 operational permit, the dust hazard analysis (NFPA 660), and combustibility
+  data for the powder (§319.3.4).
+- **Gas:** room O₂ monitoring with an entry alarm and supply shutoff. IFC §5307 itself was not read.
+- **Powder and people:** one argon cylinder connected at a time, Class D extinguishing agent, respirators, and LSO
+  registration.
+
+A bought machine without a US listing needs the same field evaluation as an assembled one, and it fails LAS-03, LAS-07
+and LAS-13 until its maker documents its window OD, interlock PL and Class 1 rating (last row of the table).
+
+**FDA (21 CFR 1040.10) for an in-house build: not settled.** §1040.10(a) covers laser products "manufactured or
+assembled after August 1, 1976" (read on law.cornell.edu). We found no exemption for a university's own builds. DOE's
+guidance (Woods et al. 2023, [doi:10.2351/7.0001452](https://doi.org/10.2351/7.0001452), via Edison) records an in-house
+provision for DOE facilities only. Edison also said that FDA Laser Notice 50 covers research builds. That is wrong:
+Laser Notice 50 was about conformance with IEC 60825-1 and 60601-2-22, and FDA withdrew it on 2024-12-31 in favor of
+[Laser Notice 56](https://www.fda.gov/radiation-emitting-products/laser-products-and-instruments/notices-laser-industry).
+The question goes to the LSO (day 0).
+
+The full Edison answer, its references and the whole trajectory are in
+[`desktop-lpbf/edison/pareto-safety-approval/`](../../edison/pareto-safety-approval). It is useful for the DOE laser
+guidance and the NFPA 484 committee record. Its field-evaluation price ($5,000–25,000+) and its timelines are its own
+practice-based estimates, with no source.
 
 ## Ready-made safety parts (`options.csv`)
 
@@ -263,8 +339,11 @@ lead text is in the CSV's notes.
 | SAF-BAGOUT | bonding | FT-1 | Filter-change bag-out kit: grounded transfer can, bags, sand | local: (kit) | $242 ($161–$322) | 4 (1–7) | pass | estimate |
 | SAF-RESP | ppe | FT-1 | Full-facepiece respirator (medium) with a pair of P100 filters | Global Industrial: 3M 6800 + 3M 2091 | $315 ($305–$320) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.globalindustrial.com/p/3m-reusable-respirator-full-facepiece-medium) |
 | SAF-FR | ppe | FT-1 | Flame-resistant coveralls and heat-resistant gloves | local: (Nomex class) | $215 ($161–$269) | 5 (2–7) | pass | estimate |
-| SAF-FIELD-EVAL | approval | fix | Field evaluation of the assembled machine by an approved agency (IFC 2024 §319.3.2), on site, after assembly | (an NRTL's field-evaluation service): (service) | $4,000 ($2,000–$8,000) | 28 (14–56) | pass | estimate |
+| SAF-FIELD-EVAL | approval | fix | Field evaluation of the assembled machine by an approved agency (IFC 2024 §319.3.2), requested after assembly | (an NRTL's field-evaluation service): (service) | $6,000 ($2,500–$20,000) | 28 (14–84) | pass | estimate |
 | SAF-CIRCUIT-NEW | approval | fix | A new 120 V 20 A branch circuit in CB 154 by Facilities (revision to R4939), for the non-laser loads | BYU Physical Facilities: (work order) | $1,500 ($800–$3,000) | 28 (14–56) | pass | estimate |
+| SAF-FIELD-EVAL-PREBOOKED | approval | alt | The same field evaluation, with documents sent and the visit booked during procurement for the week after assembly | (an NRTL's field-evaluation service): (service) | $6,000 ($2,500–$20,000) | 11 (4–42) | pass | estimate |
+| SAF-DHA-OUTSIDE | approval | alt | Dust hazard analysis by an outside engineering firm, if EHS can't do it in house (NFPA 660) | (process-safety consultant): (service) | $10,000 ($5,000–$30,000) | 42 (14–84) | pass | estimate |
+| SAF-POWDER-TEST | approval | alt | Combustibility tests of the AlSi10Mg powder (Kst/Pmax, MIE, LOC) if the Fire Marshal won't accept published data | (dust-testing lab): (service) | $5,000 ($2,000–$15,000) | 42 (21–70) | pass | estimate |
 <!-- END options -->
 
 **Sites that blocked the reads or showed no price.** These were not bypassed. Several would need an account

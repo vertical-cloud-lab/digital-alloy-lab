@@ -94,8 +94,33 @@ def blocked_table() -> str:
     return "\n".join(out)
 
 
+def routes() -> str:
+    """Approval weeks and weeks to first print for the assembled and bought routes (all estimates)."""
+    cases = [
+        ("Assembled (FT-1 with the fixes); field evaluation requested after assembly", gate.baseline()),
+        ("Assembled; field evaluation booked during procurement",
+         gate.with_changes({"powder": {"field_eval_prebooked": True}})),
+        ("Bought, listed to UL 2011, Class 1 certified by its maker (interlock PL d, window OD 7 documented)",
+         gate.bought_machine("listed", listed_ul2011=True, class1_certified=True, interlock_pl="d", window_od_1070=7.0)),
+        ("Bought, not listed, maker documents Class 1, PL d and window OD; field evaluation booked during procurement",
+         gate.bought_machine("unlisted, documented", class1_certified=True, interlock_pl="d", window_od_1070=7.0,
+                             field_eval_prebooked=True)),
+        ("Bought, not listed, nothing documented", gate.bought_machine("unlisted, undocumented")),
+    ]
+    out = ["| Route | Gate | Approvals alongside ordering and assembly, weeks | After assembly, in series, weeks | "
+           "First print, weeks, if the build or delivery takes 3 / 4 / 6 weeks |", "|---|---|---|---|---|"]
+    fmt = lambda w: f"{w[1]:g} ({w[0]:g}–{w[2]:g})"
+    for name, d in cases:
+        r = gate.check(d)
+        aw = r["approval_weeks"]
+        verdict = "pass" if r["pass"] else "**fail** " + ", ".join(r["failed_rules"])
+        fp = gate.first_print_weeks(d, [3, 4, 6])
+        out.append(f"| {name} | {verdict} | {fmt(aw['parallel'])} | {fmt(aw['after_assembly'])} | {fmt(fp)} |")
+    return "\n".join(out)
+
+
 BLOCKS = {"rules": gate.rules_markdown, "asdrawn": as_drawn, "numbers": numbers, "options": options_table,
-          "blocked": blocked_table}
+          "blocked": blocked_table, "routes": routes}
 
 
 def main():

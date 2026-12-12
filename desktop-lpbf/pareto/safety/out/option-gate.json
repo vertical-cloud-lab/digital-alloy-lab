@@ -1,5 +1,5 @@
 {
- "gate_version": "1.3",
+ "gate_version": "1.4",
  "options": {
   "SAF-SW-D4NS": {
    "changes": {},
@@ -940,6 +940,43 @@
    "changes": {
     "powder": {
      "listing": "field_evaluation"
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-FIELD-EVAL-PREBOOKED": {
+   "changes": {
+    "powder": {
+     "listing": "field_evaluation",
+     "field_eval_prebooked": true
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-DHA-OUTSIDE": {
+   "changes": {
+    "powder": {
+     "dha": "done"
+    }
+   },
+   "areas": [
+    "powder"
+   ],
+   "pass": true,
+   "failed": []
+  },
+  "SAF-POWDER-TEST": {
+   "changes": {
+    "powder": {
+     "powder_tested": "done"
     }
    },
    "areas": [
