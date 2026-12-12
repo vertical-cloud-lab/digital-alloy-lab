@@ -27428,5 +27428,5603 @@
   "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet held",
   "utc": "2026-12-12 08:31",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front_held_rigid_head_h12": {
+  "freqs_hz": [
+   306.72,
+   362.66,
+   373.65,
+   430.22,
+   444.27,
+   508.53
+  ],
+  "modes": [
+   {
+    "f_hz": 306.7186,
+    "head_translation_dir": [
+     0.26,
+     -0.58,
+     0.77
+    ],
+    "head_rotation_dir": [
+     0.94,
+     0.35,
+     0.02
+    ],
+    "max_at": [
+     -92.0,
+     85.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.6808601145221951,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 362.6598,
+    "head_translation_dir": [
+     0.95,
+     0.3,
+     -0.1
+    ],
+    "head_rotation_dir": [
+     -0.55,
+     0.79,
+     0.27
+    ],
+    "max_at": [
+     -261.0,
+     100.0,
+     64.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.40702936887394175,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 373.6489,
+    "head_translation_dir": [
+     0.52,
+     -0.1,
+     -0.85
+    ],
+    "head_rotation_dir": [
+     -0.99,
+     0.07,
+     0.14
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     43.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.10757369067126239,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 430.22,
+    "head_translation_dir": [
+     -0.59,
+     -0.54,
+     -0.6
+    ],
+    "head_rotation_dir": [
+     0.03,
+     -1.0,
+     -0.09
+    ],
+    "max_at": [
+     -261.0,
+     100.0,
+     41.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.0811406704494531,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 444.269,
+    "head_translation_dir": [
+     -0.95,
+     -0.31,
+     0.07
+    ],
+    "head_rotation_dir": [
+     0.53,
+     -0.83,
+     -0.19
+    ],
+    "max_at": [
+     205.0,
+     100.0,
+     29.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.1646811954661842,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 508.5278,
+    "head_translation_dir": [
+     -0.1,
+     0.77,
+     0.63
+    ],
+    "head_rotation_dir": [
+     -0.79,
+     0.6,
+     -0.1
+    ],
+    "max_at": [
+     -105.0,
+     -69.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.8118915760950512,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 34,
+  "nodes": 119393,
+  "elements": 57875,
+  "geometry": "portal_ft1_front_held",
+  "joints_case": "rigid",
+  "kr_N_mm_per_rad": 1000000000000.0,
+  "kt_N_per_mm": 10000000.0,
+  "head_kg": 7.14,
+  "hmax": 12.0,
+  "n_joints": 8,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:32",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front_held_soft_fullhead_h12": {
+  "freqs_hz": [
+   151.46,
+   159.49,
+   182.14,
+   259.3,
+   273.17,
+   304.8
+  ],
+  "modes": [
+   {
+    "f_hz": 151.4625,
+    "head_translation_dir": [
+     -0.99,
+     0.15,
+     -0.07
+    ],
+    "head_rotation_dir": [
+     -0.32,
+     -0.92,
+     -0.23
+    ],
+    "max_at": [
+     -261.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.9892323226059051,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 159.4916,
+    "head_translation_dir": [
+     -0.15,
+     -0.98,
+     0.14
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.04,
+     -0.09
+    ],
+    "max_at": [
+     218.0,
+     303.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0944930318327566,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 182.1405,
+    "head_translation_dir": [
+     -0.03,
+     0.12,
+     0.99
+    ],
+    "head_rotation_dir": [
+     0.84,
+     0.54,
+     0.02
+    ],
+    "max_at": [
+     -103.0,
+     68.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.947248010083117,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 259.3008,
+    "head_translation_dir": [
+     -0.54,
+     0.74,
+     0.4
+    ],
+    "head_rotation_dir": [
+     -0.75,
+     -0.66,
+     -0.01
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.15795209647999411,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 273.1667,
+    "head_translation_dir": [
+     -0.75,
+     -0.64,
+     -0.12
+    ],
+    "head_rotation_dir": [
+     0.45,
+     -0.89,
+     -0.09
+    ],
+    "max_at": [
+     -261.0,
+     -150.0,
+     339.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.21719690104531048,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 304.799,
+    "head_translation_dir": [
+     0.38,
+     0.84,
+     -0.39
+    ],
+    "head_rotation_dir": [
+     -0.99,
+     0.09,
+     0.09
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     87.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.0033599909632247116,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 33,
+  "nodes": 119393,
+  "elements": 57875,
+  "geometry": "portal_ft1_front_held",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 8,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:33",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front_held_middle_fullhead_h12": {
+  "freqs_hz": [
+   185.65,
+   197.24,
+   225.34,
+   302.39,
+   317.03,
+   344.35
+  ],
+  "modes": [
+   {
+    "f_hz": 185.6505,
+    "head_translation_dir": [
+     -0.87,
+     0.37,
+     -0.32
+    ],
+    "head_rotation_dir": [
+     -0.6,
+     -0.79,
+     -0.14
+    ],
+    "max_at": [
+     -103.0,
+     68.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.9586504269258393,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 197.2439,
+    "head_translation_dir": [
+     -0.44,
+     -0.77,
+     0.45
+    ],
+    "head_rotation_dir": [
+     0.98,
+     -0.13,
+     -0.12
+    ],
+    "max_at": [
+     72.0,
+     97.0,
+     342.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9915427826101001,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 225.3436,
+    "head_translation_dir": [
+     -0.06,
+     0.46,
+     0.89
+    ],
+    "head_rotation_dir": [
+     -0.78,
+     0.62,
+     0.09
+    ],
+    "max_at": [
+     -105.0,
+     -63.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9717242601024838,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 302.3949,
+    "head_translation_dir": [
+     -0.4,
+     0.62,
+     0.67
+    ],
+    "head_rotation_dir": [
+     -0.69,
+     -0.73,
+     0.01
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     85.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.1935298096766903,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 317.0277,
+    "head_translation_dir": [
+     0.7,
+     0.7,
+     0.1
+    ],
+    "head_rotation_dir": [
+     -0.34,
+     0.94,
+     0.04
+    ],
+    "max_at": [
+     -248.0,
+     100.0,
+     82.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.22377642072577575,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 344.3478,
+    "head_translation_dir": [
+     0.46,
+     0.88,
+     -0.11
+    ],
+    "head_rotation_dir": [
+     -0.98,
+     0.17,
+     0.08
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     70.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.005477836989441986,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 33,
+  "nodes": 119393,
+  "elements": 57875,
+  "geometry": "portal_ft1_front_held",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 8,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:33",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front_held_stiff_fullhead_h12": {
+  "freqs_hz": [
+   214.31,
+   238.54,
+   287.12,
+   339.94,
+   350.97,
+   370.12
+  ],
+  "modes": [
+   {
+    "f_hz": 214.3081,
+    "head_translation_dir": [
+     0.54,
+     -0.55,
+     0.63
+    ],
+    "head_rotation_dir": [
+     0.81,
+     0.58,
+     0.05
+    ],
+    "max_at": [
+     -103.0,
+     68.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.7393794590430767,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 238.5407,
+    "head_translation_dir": [
+     -0.81,
+     -0.44,
+     0.39
+    ],
+    "head_rotation_dir": [
+     0.74,
+     -0.65,
+     -0.19
+    ],
+    "max_at": [
+     103.0,
+     67.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.9362006193997988,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 287.1219,
+    "head_translation_dir": [
+     -0.05,
+     0.65,
+     0.75
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.04,
+     0.04
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     97.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.8587213804938783,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 339.9438,
+    "head_translation_dir": [
+     -0.21,
+     0.62,
+     0.75
+    ],
+    "head_rotation_dir": [
+     -0.66,
+     -0.75,
+     0.04
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     55.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.23275193224438215,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 350.9719,
+    "head_translation_dir": [
+     0.6,
+     0.78,
+     0.16
+    ],
+    "head_rotation_dir": [
+     -0.31,
+     0.95,
+     0.0
+    ],
+    "max_at": [
+     -261.0,
+     100.0,
+     64.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.15990105379165606,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 370.1186,
+    "head_translation_dir": [
+     0.39,
+     0.9,
+     0.19
+    ],
+    "head_rotation_dir": [
+     -0.96,
+     0.27,
+     0.06
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     58.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.012902719216266723,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 34,
+  "nodes": 119393,
+  "elements": 57875,
+  "geometry": "portal_ft1_front_held",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 8,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:34",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front_held_plate_edge_fullhead_h12": {
+  "freqs_hz": [
+   227.2,
+   264.0,
+   322.48,
+   363.59,
+   369.26,
+   383.53
+  ],
+  "modes": [
+   {
+    "f_hz": 227.2013,
+    "head_translation_dir": [
+     0.44,
+     -0.57,
+     0.69
+    ],
+    "head_rotation_dir": [
+     0.85,
+     0.52,
+     0.03
+    ],
+    "max_at": [
+     -103.0,
+     68.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.7006692454473632,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 263.9963,
+    "head_translation_dir": [
+     -0.88,
+     -0.36,
+     0.32
+    ],
+    "head_rotation_dir": [
+     0.6,
+     -0.78,
+     -0.18
+    ],
+    "max_at": [
+     103.0,
+     67.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.9473650790759703,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 322.4794,
+    "head_translation_dir": [
+     -0.06,
+     0.66,
+     0.75
+    ],
+    "head_rotation_dir": [
+     -0.98,
+     0.18,
+     -0.0
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     73.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.4238652499821074,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 363.5853,
+    "head_translation_dir": [
+     -0.2,
+     0.62,
+     0.76
+    ],
+    "head_rotation_dir": [
+     -0.62,
+     -0.78,
+     0.04
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     58.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.3588274127498063,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 369.2638,
+    "head_translation_dir": [
+     -0.46,
+     -0.81,
+     -0.37
+    ],
+    "head_rotation_dir": [
+     0.43,
+     -0.9,
+     -0.0
+    ],
+    "max_at": [
+     -261.0,
+     100.0,
+     58.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.15079626094075163,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 383.5284,
+    "head_translation_dir": [
+     0.26,
+     0.86,
+     0.44
+    ],
+    "head_rotation_dir": [
+     -0.96,
+     0.27,
+     0.05
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     53.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.04037229317455302,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 34,
+  "nodes": 119393,
+  "elements": 57875,
+  "geometry": "portal_ft1_front_held",
+  "joints_case": "plate_edge",
+  "kr_N_mm_per_rad": 30000000.0,
+  "kt_N_per_mm": 100000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 8,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:34",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front_held_rigid_fullhead_h12": {
+  "freqs_hz": [
+   260.25,
+   328.53,
+   371.43,
+   417.75,
+   432.69,
+   460.54
+  ],
+  "modes": [
+   {
+    "f_hz": 260.2524,
+    "head_translation_dir": [
+     0.27,
+     -0.61,
+     0.74
+    ],
+    "head_rotation_dir": [
+     0.94,
+     0.35,
+     0.02
+    ],
+    "max_at": [
+     -98.0,
+     76.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.6983006784714555,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 328.5337,
+    "head_translation_dir": [
+     0.94,
+     0.32,
+     -0.07
+    ],
+    "head_rotation_dir": [
+     -0.51,
+     0.84,
+     0.19
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     99.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.8063857146726466,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 371.4345,
+    "head_translation_dir": [
+     0.23,
+     -0.52,
+     -0.82
+    ],
+    "head_rotation_dir": [
+     -0.95,
+     -0.24,
+     0.17
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     43.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.10385422030312398,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 417.7523,
+    "head_translation_dir": [
+     -0.45,
+     -0.7,
+     -0.56
+    ],
+    "head_rotation_dir": [
+     0.51,
+     -0.86,
+     -0.03
+    ],
+    "max_at": [
+     -261.0,
+     100.0,
+     41.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.12170795616416089,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 432.6903,
+    "head_translation_dir": [
+     -0.79,
+     0.19,
+     0.59
+    ],
+    "head_rotation_dir": [
+     0.48,
+     -0.86,
+     -0.15
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     35.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.06836773236115942,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 460.5418,
+    "head_translation_dir": [
+     -0.23,
+     0.68,
+     0.69
+    ],
+    "head_rotation_dir": [
+     -0.98,
+     0.14,
+     -0.11
+    ],
+    "max_at": [
+     -248.0,
+     100.0,
+     35.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.40936254967169067,
+    "max_in": "side wall -x"
+   }
+  ],
+  "ccx_s": 34,
+  "nodes": 119393,
+  "elements": 57875,
+  "geometry": "portal_ft1_front_held",
+  "joints_case": "rigid",
+  "kr_N_mm_per_rad": 1000000000000.0,
+  "kt_N_per_mm": 10000000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 8,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:35",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_held_soft_head_h13": {
+  "freqs_hz": [
+   94.8,
+   105.5,
+   171.88,
+   189.11,
+   200.85,
+   248.44
+  ],
+  "modes": [
+   {
+    "f_hz": 94.79876,
+    "head_translation_dir": [
+     -0.98,
+     -0.12,
+     -0.19
+    ],
+    "head_rotation_dir": [
+     0.47,
+     -0.41,
+     -0.78
+    ],
+    "max_at": [
+     -261.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.6745880796076297,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 105.495,
+    "head_translation_dir": [
+     0.11,
+     -0.43,
+     -0.9
+    ],
+    "head_rotation_dir": [
+     0.99,
+     -0.13,
+     0.05
+    ],
+    "max_at": [
+     -28.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.6321299747562884,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 171.8809,
+    "head_translation_dir": [
+     -0.06,
+     0.9,
+     -0.44
+    ],
+    "head_rotation_dir": [
+     -0.89,
+     -0.45,
+     0.08
+    ],
+    "max_at": [
+     -102.0,
+     65.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9978751244455132,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 189.1108,
+    "head_translation_dir": [
+     0.16,
+     -0.96,
+     0.23
+    ],
+    "head_rotation_dir": [
+     0.95,
+     0.33,
+     -0.02
+    ],
+    "max_at": [
+     211.0,
+     -150.0,
+     90.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.014120818192751834,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 200.8523,
+    "head_translation_dir": [
+     -1.0,
+     -0.03,
+     0.05
+    ],
+    "head_rotation_dir": [
+     -0.21,
+     -0.92,
+     -0.34
+    ],
+    "max_at": [
+     -254.0,
+     -150.0,
+     77.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.17824345191368302,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 248.4372,
+    "head_translation_dir": [
+     0.26,
+     -0.63,
+     0.73
+    ],
+    "head_rotation_dir": [
+     0.89,
+     0.46,
+     -0.05
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.25851445207351614,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 23,
+  "nodes": 87932,
+  "elements": 42962,
+  "geometry": "portal_ft1_held",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 7.14,
+  "hmax": 13.0,
+  "n_joints": 5,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front open; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:35",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_held_middle_head_h13": {
+  "freqs_hz": [
+   119.13,
+   128.32,
+   204.81,
+   210.05,
+   220.34,
+   282.16
+  ],
+  "modes": [
+   {
+    "f_hz": 119.1339,
+    "head_translation_dir": [
+     -0.88,
+     -0.21,
+     -0.43
+    ],
+    "head_rotation_dir": [
+     0.75,
+     -0.46,
+     -0.48
+    ],
+    "max_at": [
+     -261.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.7224057581495729,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 128.32,
+    "head_translation_dir": [
+     0.27,
+     -0.39,
+     -0.88
+    ],
+    "head_rotation_dir": [
+     0.98,
+     -0.18,
+     0.12
+    ],
+    "max_at": [
+     -28.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.6291425828348844,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 204.8097,
+    "head_translation_dir": [
+     0.16,
+     -0.09,
+     0.98
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.03,
+     0.02
+    ],
+    "max_at": [
+     -258.0,
+     -150.0,
+     67.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.008156428011972049,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 210.0495,
+    "head_translation_dir": [
+     -0.18,
+     0.88,
+     -0.43
+    ],
+    "head_rotation_dir": [
+     -0.88,
+     -0.48,
+     0.01
+    ],
+    "max_at": [
+     -102.0,
+     65.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9050945758033094,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 220.3359,
+    "head_translation_dir": [
+     -0.89,
+     -0.36,
+     0.26
+    ],
+    "head_rotation_dir": [
+     0.18,
+     -0.89,
+     -0.41
+    ],
+    "max_at": [
+     208.0,
+     -150.0,
+     48.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.18674091422066103,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 282.1648,
+    "head_translation_dir": [
+     -0.6,
+     0.46,
+     -0.65
+    ],
+    "head_rotation_dir": [
+     -0.81,
+     -0.58,
+     0.05
+    ],
+    "max_at": [
+     134.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.15360319944648956,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 30,
+  "nodes": 87932,
+  "elements": 42962,
+  "geometry": "portal_ft1_held",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 7.14,
+  "hmax": 13.0,
+  "n_joints": 5,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front open; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:36",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_held_stiff_head_h13": {
+  "freqs_hz": [
+   146.14,
+   161.34,
+   216.88,
+   235.0,
+   246.63,
+   315.12
+  ],
+  "modes": [
+   {
+    "f_hz": 146.139,
+    "head_translation_dir": [
+     -0.41,
+     -0.36,
+     -0.84
+    ],
+    "head_rotation_dir": [
+     0.89,
+     -0.43,
+     -0.11
+    ],
+    "max_at": [
+     -41.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.658048632884435,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 161.3351,
+    "head_translation_dir": [
+     0.81,
+     -0.22,
+     -0.55
+    ],
+    "head_rotation_dir": [
+     0.89,
+     0.04,
+     0.45
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     135.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.5139387935316214,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 216.8761,
+    "head_translation_dir": [
+     0.13,
+     0.85,
+     0.52
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.04,
+     0.03
+    ],
+    "max_at": [
+     -254.0,
+     -150.0,
+     51.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.018855231339355245,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 234.9994,
+    "head_translation_dir": [
+     -0.86,
+     0.51,
+     -0.12
+    ],
+    "head_rotation_dir": [
+     -0.72,
+     -0.68,
+     -0.16
+    ],
+    "max_at": [
+     211.0,
+     -150.0,
+     31.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.23959610369925857,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 246.6314,
+    "head_translation_dir": [
+     0.13,
+     0.87,
+     -0.48
+    ],
+    "head_rotation_dir": [
+     -0.94,
+     -0.32,
+     0.09
+    ],
+    "max_at": [
+     205.0,
+     -150.0,
+     18.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.7149012205901362,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 315.1158,
+    "head_translation_dir": [
+     0.96,
+     0.19,
+     0.19
+    ],
+    "head_rotation_dir": [
+     0.72,
+     0.69,
+     -0.06
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     75.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.07791928907605149,
+    "max_in": "back wall"
+   }
+  ],
+  "ccx_s": 28,
+  "nodes": 87932,
+  "elements": 42962,
+  "geometry": "portal_ft1_held",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 7.14,
+  "hmax": 13.0,
+  "n_joints": 5,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front open; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:36",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_held_soft_fullhead_h13": {
+  "freqs_hz": [
+   85.9,
+   91.69,
+   152.41,
+   189.07,
+   193.32,
+   234.87
+  ],
+  "modes": [
+   {
+    "f_hz": 85.89732,
+    "head_translation_dir": [
+     -0.9,
+     -0.22,
+     -0.37
+    ],
+    "head_rotation_dir": [
+     0.73,
+     -0.43,
+     -0.53
+    ],
+    "max_at": [
+     -261.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.7808727315470582,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 91.68762,
+    "head_translation_dir": [
+     0.32,
+     -0.44,
+     -0.84
+    ],
+    "head_rotation_dir": [
+     0.99,
+     -0.07,
+     0.12
+    ],
+    "max_at": [
+     -15.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.6495545262873246,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 152.4136,
+    "head_translation_dir": [
+     -0.05,
+     0.87,
+     -0.49
+    ],
+    "head_rotation_dir": [
+     -0.9,
+     -0.42,
+     0.07
+    ],
+    "max_at": [
+     -102.0,
+     65.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9840644466157926,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 189.0693,
+    "head_translation_dir": [
+     -0.82,
+     0.57,
+     -0.07
+    ],
+    "head_rotation_dir": [
+     -0.83,
+     -0.55,
+     -0.03
+    ],
+    "max_at": [
+     211.0,
+     -150.0,
+     90.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.00729370402341991,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 193.3154,
+    "head_translation_dir": [
+     -0.99,
+     -0.08,
+     0.08
+    ],
+    "head_rotation_dir": [
+     -0.18,
+     -0.97,
+     -0.17
+    ],
+    "max_at": [
+     -251.0,
+     -150.0,
+     86.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.14870584289955674,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 234.8666,
+    "head_translation_dir": [
+     0.23,
+     -0.38,
+     0.9
+    ],
+    "head_rotation_dir": [
+     0.85,
+     0.52,
+     -0.07
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.13982505677452758,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 27,
+  "nodes": 87932,
+  "elements": 42962,
+  "geometry": "portal_ft1_held",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 10.37,
+  "hmax": 13.0,
+  "n_joints": 5,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front open; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:37",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_held_middle_fullhead_h13": {
+  "freqs_hz": [
+   106.01,
+   113.69,
+   182.62,
+   204.79,
+   212.28,
+   268.69
+  ],
+  "modes": [
+   {
+    "f_hz": 106.0149,
+    "head_translation_dir": [
+     -0.62,
+     -0.36,
+     -0.7
+    ],
+    "head_rotation_dir": [
+     0.89,
+     -0.4,
+     -0.22
+    ],
+    "max_at": [
+     -47.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.7171611104168114,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 113.6942,
+    "head_translation_dir": [
+     0.67,
+     -0.33,
+     -0.66
+    ],
+    "head_rotation_dir": [
+     0.95,
+     0.02,
+     0.3
+    ],
+    "max_at": [
+     11.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.6942190386483897,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 182.6244,
+    "head_translation_dir": [
+     -0.1,
+     0.87,
+     -0.48
+    ],
+    "head_rotation_dir": [
+     -0.9,
+     -0.43,
+     0.04
+    ],
+    "max_at": [
+     -102.0,
+     65.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.8930934436877046,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 204.7931,
+    "head_translation_dir": [
+     0.14,
+     -0.06,
+     0.99
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.06,
+     0.03
+    ],
+    "max_at": [
+     -258.0,
+     -150.0,
+     67.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.004756057735262729,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 212.2751,
+    "head_translation_dir": [
+     -0.94,
+     -0.25,
+     0.24
+    ],
+    "head_rotation_dir": [
+     -0.01,
+     -0.98,
+     -0.18
+    ],
+    "max_at": [
+     211.0,
+     -150.0,
+     57.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.15192261823873474,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 268.6867,
+    "head_translation_dir": [
+     0.85,
+     0.45,
+     0.27
+    ],
+    "head_rotation_dir": [
+     0.61,
+     0.78,
+     -0.09
+    ],
+    "max_at": [
+     153.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.07748458818427191,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 26,
+  "nodes": 87932,
+  "elements": 42962,
+  "geometry": "portal_ft1_held",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 10.37,
+  "hmax": 13.0,
+  "n_joints": 5,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front open; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:37",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_held_stiff_fullhead_h13": {
+  "freqs_hz": [
+   125.92,
+   148.27,
+   207.65,
+   216.96,
+   228.84,
+   301.02
+  ],
+  "modes": [
+   {
+    "f_hz": 125.9167,
+    "head_translation_dir": [
+     -0.34,
+     -0.4,
+     -0.85
+    ],
+    "head_rotation_dir": [
+     0.9,
+     -0.42,
+     -0.08
+    ],
+    "max_at": [
+     -41.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.6534631253535642,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 148.2693,
+    "head_translation_dir": [
+     -0.91,
+     0.2,
+     0.37
+    ],
+    "head_rotation_dir": [
+     -0.78,
+     -0.38,
+     -0.49
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     161.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.5947880331868063,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 207.6524,
+    "head_translation_dir": [
+     0.17,
+     -0.87,
+     0.47
+    ],
+    "head_rotation_dir": [
+     0.9,
+     0.43,
+     -0.03
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     64.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.7464026291704112,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 216.9611,
+    "head_translation_dir": [
+     0.43,
+     -0.65,
+     0.63
+    ],
+    "head_rotation_dir": [
+     0.55,
+     0.84,
+     0.01
+    ],
+    "max_at": [
+     -254.0,
+     -150.0,
+     51.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.030449366682338122,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 228.8421,
+    "head_translation_dir": [
+     0.8,
+     0.43,
+     -0.41
+    ],
+    "head_rotation_dir": [
+     -0.57,
+     0.78,
+     0.24
+    ],
+    "max_at": [
+     211.0,
+     -150.0,
+     38.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.16304728803735935,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 301.018,
+    "head_translation_dir": [
+     -0.61,
+     -0.63,
+     0.48
+    ],
+    "head_rotation_dir": [
+     -0.22,
+     -0.97,
+     0.11
+    ],
+    "max_at": [
+     160.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.14677591833383763,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 27,
+  "nodes": 87932,
+  "elements": 42962,
+  "geometry": "portal_ft1_held",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 10.37,
+  "hmax": 13.0,
+  "n_joints": 5,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front open; 200 x 220 openings in the side walls; head-plate notch; feet held",
+  "utc": "2026-12-12 08:38",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_soft_head_h12": {
+  "freqs_hz": [
+   54.0,
+   54.51,
+   121.25,
+   146.97,
+   187.95,
+   192.43
+  ],
+  "modes": [
+   {
+    "f_hz": 53.9959,
+    "head_translation_dir": [
+     -0.03,
+     -1.0,
+     -0.05
+    ],
+    "head_rotation_dir": [
+     1.0,
+     -0.0,
+     -0.05
+    ],
+    "max_at": [
+     205.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0030908009259931,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 54.50954,
+    "head_translation_dir": [
+     -1.0,
+     0.03,
+     0.02
+    ],
+    "head_rotation_dir": [
+     -0.06,
+     -0.99,
+     -0.09
+    ],
+    "max_at": [
+     -261.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.0074613581916703,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 121.2479,
+    "head_translation_dir": [
+     -0.99,
+     -0.13,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -0.01,
+     -0.09,
+     -1.0
+    ],
+    "max_at": [
+     -261.0,
+     303.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.24808935555790587,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 146.9697,
+    "head_translation_dir": [
+     0.01,
+     -0.05,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.99,
+     0.13,
+     0.01
+    ],
+    "max_at": [
+     -68.0,
+     82.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9423679737056427,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 187.949,
+    "head_translation_dir": [
+     0.82,
+     -0.36,
+     -0.44
+    ],
+    "head_rotation_dir": [
+     0.46,
+     0.88,
+     -0.06
+    ],
+    "max_at": [
+     -238.0,
+     303.0,
+     -233.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.20127463007010707,
+    "max_in": "foot bracket back x-208"
+   },
+   {
+    "f_hz": 192.4291,
+    "head_translation_dir": [
+     0.14,
+     0.61,
+     0.78
+    ],
+    "head_rotation_dir": [
+     -0.99,
+     0.1,
+     -0.01
+    ],
+    "max_at": [
+     218.0,
+     303.0,
+     -233.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.3554286655892678,
+    "max_in": "foot bracket +x y273"
+   }
+  ],
+  "ccx_s": 69,
+  "nodes": 198154,
+  "elements": 98935,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 7.14,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:39",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_middle_head_h12": {
+  "freqs_hz": [
+   79.65,
+   79.76,
+   173.01,
+   201.7,
+   268.41,
+   274.56
+  ],
+  "modes": [
+   {
+    "f_hz": 79.65325,
+    "head_translation_dir": [
+     -0.99,
+     -0.15,
+     0.0
+    ],
+    "head_rotation_dir": [
+     0.1,
+     -0.98,
+     -0.17
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.0218631273952283,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 79.75659,
+    "head_translation_dir": [
+     0.15,
+     -0.99,
+     -0.04
+    ],
+    "head_rotation_dir": [
+     0.98,
+     0.19,
+     -0.03
+    ],
+    "max_at": [
+     -248.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0239999051048045,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 173.0108,
+    "head_translation_dir": [
+     -0.99,
+     -0.12,
+     -0.05
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     -0.13,
+     -0.99
+    ],
+    "max_at": [
+     -261.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.2385848022504543,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 201.7022,
+    "head_translation_dir": [
+     0.04,
+     -0.12,
+     0.99
+    ],
+    "head_rotation_dir": [
+     0.94,
+     0.34,
+     -0.02
+    ],
+    "max_at": [
+     -92.0,
+     79.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.8292615753216253,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 268.4135,
+    "head_translation_dir": [
+     -0.46,
+     0.67,
+     0.59
+    ],
+    "head_rotation_dir": [
+     -0.78,
+     -0.63,
+     0.04
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.3574180704284788,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 274.5569,
+    "head_translation_dir": [
+     -0.78,
+     -0.4,
+     -0.48
+    ],
+    "head_rotation_dir": [
+     0.33,
+     -0.94,
+     0.06
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     36.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.352233980872105,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 75,
+  "nodes": 198154,
+  "elements": 98935,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 7.14,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:41",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_stiff_head_h12": {
+  "freqs_hz": [
+   122.57,
+   125.82,
+   252.87,
+   260.17,
+   325.87,
+   340.1
+  ],
+  "modes": [
+   {
+    "f_hz": 122.5712,
+    "head_translation_dir": [
+     -1.0,
+     0.01,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -0.12,
+     -0.96,
+     -0.26
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.0111854329659495,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 125.8229,
+    "head_translation_dir": [
+     -0.0,
+     -1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.99,
+     0.1,
+     -0.04
+    ],
+    "max_at": [
+     205.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0507515345260592,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 252.8691,
+    "head_translation_dir": [
+     -0.15,
+     0.21,
+     -0.97
+    ],
+    "head_rotation_dir": [
+     -0.89,
+     -0.44,
+     -0.14
+    ],
+    "max_at": [
+     -98.0,
+     76.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.6794623656437868,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 260.1693,
+    "head_translation_dir": [
+     -0.66,
+     -0.26,
+     0.7
+    ],
+    "head_rotation_dir": [
+     0.31,
+     -0.08,
+     -0.95
+    ],
+    "max_at": [
+     -248.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.29728766776706395,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 325.8675,
+    "head_translation_dir": [
+     -0.11,
+     0.71,
+     0.7
+    ],
+    "head_rotation_dir": [
+     -0.94,
+     -0.33,
+     -0.01
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     38.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.16638573836554257,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 340.1,
+    "head_translation_dir": [
+     0.96,
+     -0.1,
+     -0.27
+    ],
+    "head_rotation_dir": [
+     0.26,
+     0.96,
+     -0.1
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     42.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.13525328840326736,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 73,
+  "nodes": 198154,
+  "elements": 98935,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 7.14,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:42",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_soft_fullhead_h12": {
+  "freqs_hz": [
+   50.25,
+   50.73,
+   119.63,
+   135.91,
+   182.89,
+   186.95
+  ],
+  "modes": [
+   {
+    "f_hz": 50.25136,
+    "head_translation_dir": [
+     -0.03,
+     -1.0,
+     -0.05
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     -0.06
+    ],
+    "max_at": [
+     205.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0190301649878624,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 50.72707,
+    "head_translation_dir": [
+     -1.0,
+     0.03,
+     0.02
+    ],
+    "head_rotation_dir": [
+     -0.07,
+     -0.99,
+     -0.13
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.0300064557176953,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 119.6306,
+    "head_translation_dir": [
+     -0.99,
+     -0.13,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     -0.01,
+     -0.11,
+     -0.99
+    ],
+    "max_at": [
+     -261.0,
+     303.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.20891679093011284,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 135.9076,
+    "head_translation_dir": [
+     -0.01,
+     0.04,
+     -1.0
+    ],
+    "head_rotation_dir": [
+     -0.97,
+     -0.23,
+     0.02
+    ],
+    "max_at": [
+     -103.0,
+     68.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.956781936931412,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 182.8895,
+    "head_translation_dir": [
+     -0.6,
+     0.61,
+     0.52
+    ],
+    "head_rotation_dir": [
+     -0.72,
+     -0.7,
+     0.06
+    ],
+    "max_at": [
+     -261.0,
+     303.0,
+     -233.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.2610433016554502,
+    "max_in": "foot bracket -x y273"
+   },
+   {
+    "f_hz": 186.9458,
+    "head_translation_dir": [
+     -0.47,
+     -0.63,
+     -0.61
+    ],
+    "head_rotation_dir": [
+     0.84,
+     -0.54,
+     0.05
+    ],
+    "max_at": [
+     218.0,
+     303.0,
+     -233.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.23834358820531903,
+    "max_in": "foot bracket +x y273"
+   }
+  ],
+  "ccx_s": 69,
+  "nodes": 198154,
+  "elements": 98935,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:43",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_middle_fullhead_h12": {
+  "freqs_hz": [
+   73.98,
+   74.11,
+   170.62,
+   181.4,
+   252.71,
+   264.18
+  ],
+  "modes": [
+   {
+    "f_hz": 73.98319,
+    "head_translation_dir": [
+     -1.0,
+     0.04,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.11,
+     -0.98,
+     -0.18
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.0271158948753363,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 74.10674,
+    "head_translation_dir": [
+     -0.04,
+     -1.0,
+     -0.04
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.03,
+     -0.06
+    ],
+    "max_at": [
+     205.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0373436495009052,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 170.6157,
+    "head_translation_dir": [
+     -0.98,
+     -0.1,
+     -0.2
+    ],
+    "head_rotation_dir": [
+     -0.05,
+     -0.18,
+     -0.98
+    ],
+    "max_at": [
+     -261.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.2084842888250323,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 181.4026,
+    "head_translation_dir": [
+     0.03,
+     -0.11,
+     0.99
+    ],
+    "head_rotation_dir": [
+     0.92,
+     0.37,
+     -0.1
+    ],
+    "max_at": [
+     -103.0,
+     68.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.8285425526459288,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 252.7145,
+    "head_translation_dir": [
+     -0.58,
+     0.69,
+     0.43
+    ],
+    "head_rotation_dir": [
+     -0.72,
+     -0.7,
+     0.05
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     342.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.2770661787127098,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 264.1798,
+    "head_translation_dir": [
+     -0.68,
+     -0.59,
+     -0.44
+    ],
+    "head_rotation_dir": [
+     0.57,
+     -0.82,
+     0.07
+    ],
+    "max_at": [
+     -261.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.3201515229532038,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 54,
+  "nodes": 198154,
+  "elements": 98935,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:44",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_stiff_fullhead_h12": {
+  "freqs_hz": [
+   113.3,
+   116.38,
+   222.62,
+   256.03,
+   313.08,
+   323.51
+  ],
+  "modes": [
+   {
+    "f_hz": 113.2986,
+    "head_translation_dir": [
+     -1.0,
+     0.05,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     -0.18,
+     -0.95,
+     -0.24
+    ],
+    "max_at": [
+     -261.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.0233342268452235,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 116.3829,
+    "head_translation_dir": [
+     -0.05,
+     -1.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.08,
+     -0.05
+    ],
+    "max_at": [
+     205.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0840004563469485,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 222.6239,
+    "head_translation_dir": [
+     -0.09,
+     0.18,
+     -0.98
+    ],
+    "head_rotation_dir": [
+     -0.9,
+     -0.44,
+     -0.03
+    ],
+    "max_at": [
+     -98.0,
+     76.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.6812121857390441,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 256.0323,
+    "head_translation_dir": [
+     0.93,
+     0.16,
+     -0.32
+    ],
+    "head_rotation_dir": [
+     -0.06,
+     0.35,
+     0.94
+    ],
+    "max_at": [
+     -261.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.20774605189180373,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 313.0807,
+    "head_translation_dir": [
+     0.52,
+     -0.52,
+     -0.67
+    ],
+    "head_rotation_dir": [
+     0.55,
+     0.83,
+     -0.09
+    ],
+    "max_at": [
+     206.0,
+     -150.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.30572094847194836,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 323.5118,
+    "head_translation_dir": [
+     -0.81,
+     -0.57,
+     -0.15
+    ],
+    "head_rotation_dir": [
+     0.21,
+     -0.97,
+     0.13
+    ],
+    "max_at": [
+     -17.0,
+     296.0,
+     35.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.1613698242594312,
+    "max_in": "back wall"
+   }
+  ],
+  "ccx_s": 54,
+  "nodes": 198154,
+  "elements": 98935,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:45",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_plate_edge_head_h12": {
+  "freqs_hz": [
+   164.44,
+   174.41,
+   277.65,
+   344.82,
+   351.99,
+   372.01
+  ],
+  "modes": [
+   {
+    "f_hz": 164.443,
+    "head_translation_dir": [
+     1.0,
+     -0.03,
+     0.03
+    ],
+    "head_rotation_dir": [
+     0.19,
+     0.93,
+     0.31
+    ],
+    "max_at": [
+     -249.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.000416018339294,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 174.4085,
+    "head_translation_dir": [
+     0.01,
+     1.0,
+     -0.05
+    ],
+    "head_rotation_dir": [
+     -0.99,
+     -0.15,
+     0.04
+    ],
+    "max_at": [
+     205.0,
+     303.0,
+     336.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.1133449848399994,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 277.6468,
+    "head_translation_dir": [
+     0.11,
+     -0.22,
+     0.97
+    ],
+    "head_rotation_dir": [
+     0.9,
+     0.44,
+     0.01
+    ],
+    "max_at": [
+     -98.0,
+     76.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.622849534719829,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 344.8244,
+    "head_translation_dir": [
+     0.93,
+     0.35,
+     -0.11
+    ],
+    "head_rotation_dir": [
+     -0.15,
+     0.59,
+     0.79
+    ],
+    "max_at": [
+     -248.0,
+     100.0,
+     71.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.24041351262751956,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 351.9858,
+    "head_translation_dir": [
+     0.3,
+     -0.63,
+     -0.72
+    ],
+    "head_rotation_dir": [
+     0.6,
+     0.48,
+     0.64
+    ],
+    "max_at": [
+     -17.0,
+     296.0,
+     41.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.15201797824523372,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 372.0123,
+    "head_translation_dir": [
+     -0.04,
+     -0.74,
+     -0.67
+    ],
+    "head_rotation_dir": [
+     -0.25,
+     -0.85,
+     0.47
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     48.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.03152368152765867,
+    "max_in": "side wall +x"
+   }
+  ],
+  "ccx_s": 49,
+  "nodes": 198155,
+  "elements": 98933,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "plate_edge",
+  "kr_N_mm_per_rad": 30000000.0,
+  "kt_N_per_mm": 100000.0,
+  "head_kg": 7.14,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:47",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_rigid_head_h12": {
+  "freqs_hz": [
+   305.53,
+   363.67,
+   393.29,
+   446.57,
+   460.53,
+   501.23
+  ],
+  "modes": [
+   {
+    "f_hz": 305.5295,
+    "head_translation_dir": [
+     -0.26,
+     0.58,
+     -0.77
+    ],
+    "head_rotation_dir": [
+     -0.94,
+     -0.35,
+     -0.02
+    ],
+    "max_at": [
+     -92.0,
+     85.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.6838265767916047,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 363.6665,
+    "head_translation_dir": [
+     -0.95,
+     -0.29,
+     0.11
+    ],
+    "head_rotation_dir": [
+     0.57,
+     -0.78,
+     -0.26
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     94.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.5647951889146701,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 393.2913,
+    "head_translation_dir": [
+     -0.19,
+     0.45,
+     0.87
+    ],
+    "head_rotation_dir": [
+     0.95,
+     0.3,
+     -0.1
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     62.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.10997996894057611,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 446.5738,
+    "head_translation_dir": [
+     0.47,
+     0.62,
+     0.62
+    ],
+    "head_rotation_dir": [
+     -0.15,
+     0.99,
+     0.06
+    ],
+    "max_at": [
+     -261.0,
+     100.0,
+     54.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.08711800501901991,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 460.5344,
+    "head_translation_dir": [
+     0.93,
+     0.37,
+     -0.03
+    ],
+    "head_rotation_dir": [
+     -0.55,
+     0.82,
+     0.16
+    ],
+    "max_at": [
+     205.0,
+     100.0,
+     48.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.11951114158214059,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 501.2348,
+    "head_translation_dir": [
+     0.15,
+     -0.77,
+     -0.63
+    ],
+    "head_rotation_dir": [
+     0.85,
+     -0.51,
+     0.13
+    ],
+    "max_at": [
+     -248.0,
+     100.0,
+     48.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.6075618822451826,
+    "max_in": "side wall -x"
+   }
+  ],
+  "ccx_s": 52,
+  "nodes": 198155,
+  "elements": 98933,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "rigid",
+  "kr_N_mm_per_rad": 1000000000000.0,
+  "kt_N_per_mm": 10000000.0,
+  "head_kg": 7.14,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:47",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_plate_edge_fullhead_h12": {
+  "freqs_hz": [
+   151.04,
+   159.89,
+   244.38,
+   334.23,
+   345.45,
+   364.7
+  ],
+  "modes": [
+   {
+    "f_hz": 151.0357,
+    "head_translation_dir": [
+     0.99,
+     -0.09,
+     0.05
+    ],
+    "head_rotation_dir": [
+     0.28,
+     0.93,
+     0.26
+    ],
+    "max_at": [
+     -249.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.0255424129251023,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 159.8893,
+    "head_translation_dir": [
+     0.07,
+     0.99,
+     -0.09
+    ],
+    "head_rotation_dir": [
+     -0.99,
+     -0.12,
+     0.04
+    ],
+    "max_at": [
+     16.0,
+     106.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.163775555099222,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 244.3826,
+    "head_translation_dir": [
+     0.07,
+     -0.14,
+     0.99
+    ],
+    "head_rotation_dir": [
+     0.9,
+     0.44,
+     0.0
+    ],
+    "max_at": [
+     -98.0,
+     76.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.625553973755,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 334.2348,
+    "head_translation_dir": [
+     -0.9,
+     -0.1,
+     0.41
+    ],
+    "head_rotation_dir": [
+     0.01,
+     -0.91,
+     -0.42
+    ],
+    "max_at": [
+     -248.0,
+     100.0,
+     71.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.2706320501354181,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 345.4542,
+    "head_translation_dir": [
+     0.13,
+     -0.68,
+     -0.73
+    ],
+    "head_rotation_dir": [
+     0.85,
+     0.52,
+     -0.12
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     44.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.1563746441838171,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 364.7004,
+    "head_translation_dir": [
+     -0.73,
+     0.0,
+     0.68
+    ],
+    "head_rotation_dir": [
+     -0.11,
+     -0.92,
+     0.39
+    ],
+    "max_at": [
+     218.0,
+     -150.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.16652291076531733,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 48,
+  "nodes": 198155,
+  "elements": 98933,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "plate_edge",
+  "kr_N_mm_per_rad": 30000000.0,
+  "kt_N_per_mm": 100000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:48",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "portal_ft1_front5_rigid_fullhead_h12": {
+  "freqs_hz": [
+   259.18,
+   326.15,
+   388.57,
+   430.0,
+   450.61,
+   463.45
+  ],
+  "modes": [
+   {
+    "f_hz": 259.1757,
+    "head_translation_dir": [
+     -0.27,
+     0.62,
+     -0.74
+    ],
+    "head_rotation_dir": [
+     -0.94,
+     -0.35,
+     -0.02
+    ],
+    "max_at": [
+     -98.0,
+     76.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.7018872574368186,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 326.1491,
+    "head_translation_dir": [
+     -0.94,
+     -0.33,
+     0.06
+    ],
+    "head_rotation_dir": [
+     0.51,
+     -0.84,
+     -0.18
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     117.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.9155989838134314,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 388.5738,
+    "head_translation_dir": [
+     0.15,
+     -0.62,
+     -0.77
+    ],
+    "head_rotation_dir": [
+     -0.15,
+     -0.96,
+     0.25
+    ],
+    "max_at": [
+     -22.0,
+     296.0,
+     62.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.1750497301579573,
+    "max_in": "back wall"
+   },
+   {
+    "f_hz": 429.9966,
+    "head_translation_dir": [
+     0.18,
+     0.73,
+     0.66
+    ],
+    "head_rotation_dir": [
+     -0.63,
+     0.78,
+     -0.02
+    ],
+    "max_at": [
+     -261.0,
+     100.0,
+     54.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.16270292119041965,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 450.6143,
+    "head_translation_dir": [
+     -0.8,
+     0.2,
+     0.56
+    ],
+    "head_rotation_dir": [
+     0.39,
+     -0.92,
+     -0.11
+    ],
+    "max_at": [
+     218.0,
+     100.0,
+     48.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.06526698226046596,
+    "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 463.4452,
+    "head_translation_dir": [
+     0.3,
+     -0.67,
+     -0.68
+    ],
+    "head_rotation_dir": [
+     0.97,
+     0.2,
+     0.11
+    ],
+    "max_at": [
+     -248.0,
+     100.0,
+     54.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.19613717278493464,
+    "max_in": "side wall -x"
+   }
+  ],
+  "ccx_s": 51,
+  "nodes": 198155,
+  "elements": 98933,
+  "geometry": "portal_ft1_front5",
+  "joints_case": "rigid",
+  "kr_N_mm_per_rad": 1000000000000.0,
+  "kt_N_per_mm": 10000000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 48,
+  "joints": [
+   {
+    "name": "side wall -x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall -x / foot bracket -x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / back wall",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-120",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y-22",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y76",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y175",
+    "cls": "mount"
+   },
+   {
+    "name": "side wall +x / foot bracket +x y273",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x72",
+    "cls": "mount"
+   },
+   {
+    "name": "back wall / foot bracket back x165",
+    "cls": "mount"
+   },
+   {
+    "name": "head plate / front frame",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-208",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-115",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x-22",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x72",
+    "cls": "mount"
+   },
+   {
+    "name": "front frame / foot bracket front x165",
+    "cls": "mount"
+   },
+   {
+    "name": "foot bracket -x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-120 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y76 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y175 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket -x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket +x y273 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-208 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-115 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x-22 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x72 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket back x165 / bench plate (held)",
+    "cls": "other"
+   },
+   {
+    "name": "foot bracket front x165 / bench plate (held)",
+    "cls": "other"
+   }
+  ],
+  "note": "bolted plate portal at FT-1's real positions: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints)",
+  "utc": "2026-12-12 08:49",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  }
 }

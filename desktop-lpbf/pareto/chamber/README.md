@@ -14,20 +14,22 @@ layout but makes two swaps:
 - FT-1's Saginaw becomes a Hubbell-Wiegmann SSN4161208. That box is the same size with a continuous hinge and 4
   clamps, and it is in stock: $674, "11 Available" at
   [AutomationDirect](https://www.automationdirect.com/pn/SSN4161208), read 2026-12-12 07:06 UTC.
-- FT-1's 80/20 gantry becomes a bolted portal of five laser-cut 1/2 in. 6061 plates, closed at the front.
+- FT-1's 80/20 gantry becomes a bolted portal of five laser-cut 1/2 in. 6061 plates, closed at the front and bolted
+  to the bench through five foot angles a wall. The five plates price at $2,248 without their screw holes
+  (SendCutSend's instant price, read 2026-12-12 08:40–08:43 UTC, "Arrives as soon as: Tue, Dec 15").
 
-CH-16 costs about $5,800 all-in for this area ($4,100–8,900), reaches BYU in about 10 days and takes about 13 hours
-of BYU work ([`options.csv`](options.csv); the plates' price and lead and the hours are estimates). Its key numbers:
+CH-16 costs about $6,900 all-in for this area ($5,600–9,400), reaches BYU in about 9 days and takes about 14.5 hours
+of BYU work ([`options.csv`](options.csv); the screw holes, the angles and the hours are estimates). Its key numbers:
 
 | Metric | CH-16 | Source |
 |---|---|---|
 | Door seal limit | about 345 mbar (30 mbar needed) | simulation, [`out/lid_fea.md`](out/lid_fea.md), capped at an assumed clamp rating |
 | Purge to 1000 ppm at 20 L/min | 3.1 min | the repo's CFD for this box size, [`out/purge0d.md`](out/purge0d.md) |
-| Head mount, first mode, full 10.37 kg head | **64.5 Hz** at middle joints; 44–100 Hz soft to stiff | simulation, [`out/frame_fea.md`](out/frame_fea.md) (`portal_ft1_front`) |
+| Head mount, first mode, full 10.37 kg head | **74.0 Hz** at middle joints; 50–113 Hz soft to stiff | simulation, [`out/frame_fea.md`](out/frame_fea.md) (`portal_ft1_front5`) |
 | Fit in FT-1's CAD model | no clash with rigid parts; beam clear of every plate; lid opens to 24° | simulation, [`out/fit_checks.md`](out/fit_checks.md) |
 
 Its weak points:
-- The plate prices are estimates.
+- The plates were priced without their screw holes; the holes, taps and angles are estimates.
 - Every bolted mount rests on its joints and its bench, neither of which has been measured.
 
 The details:
@@ -71,7 +73,8 @@ The details:
   | Braced 80/20 gantry (g4b) | 55.4; 61.5 with the feet held rigid | repo |
   | 80/20 panel box with a bolted bridge | 17.1 / 29.3 / 52.5 | this study |
   | Bolted plate portal, open front | 22.5 / 31.9 / 48.7 | this study |
-  | **Bolted plate portal with a front frame (CH-16)** | **43.7 / 64.5 / 100.3** | this study |
+  | Bolted plate portal with a front frame, 3 foot angles a wall | 43.7 / 64.5 / 100.3 | this study |
+  | **The same with 5 foot angles a wall (CH-16)** | **50.2 / 74.0 / 113.3** | this study |
   | Stock 20x16x10 box standing upright, head on a riser on its top (CH-17) | 46–55 / 53–67 / 58–80 | this study; the two numbers bracket its 1.9 mm walls |
   | Closed riser on the 12 in. aluminum cube (CH-07) | 77.2 / 108.8 / 167.2 | this study |
   | g4b gantry welded (CH-03) | 74.7 with rigid joints, the weld's upper bound | repo |
@@ -79,8 +82,9 @@ The details:
 - **Why the front frame matters.** In the open portal's first mode, the head plate's front edge swings sideways and
   pivots about the back wall. The side walls bend out of plane and barely resist it. A front plate with a 313 × 434
   mm opening for the lid and the operator's hands closes the four walls into a ring, which doubles the frequency.
-  - **What sets it now: the feet.** With the walls' feet held rigid, the same portal reaches 170 Hz even with soft
-    joints.
+  - **What sets it now: the feet.** With the walls' feet held rigid, the same portal reaches 152 Hz with the full
+    head, even with soft joints. Five foot angles a wall instead of three raise the middle case from 64.5 to
+    74.0 Hz, for about $50 of angles.
   - **Fit in FT-1's model.** The portal clashes with no rigid part, once FT-1's base rails stay, shortened to fit
     between the walls. The bench items behind the box (the trace O2 analyzer and its valve, the OX-6 stand, the G-06
     transmitter) move beside it. One exhaust line needs a hole in the back wall. The beam cone clears every plate,
@@ -93,8 +97,9 @@ The details:
   - **Tap test first.** A tap test on the real bench, with the head's mass on the mount, should come before the
     60 Hz line is trusted for any option, FT-1 included.
 - **Other ways to clear 60 Hz, and what they cost:**
-  - **A welded gantry** over FT-1's box (CH-03): about $6,600, 18 days, not quoted. The weld shop's price and lead
-    are estimates.
+  - **A welded gantry** over FT-1's box (CH-03): about $6,600 and 18 days, both unquoted estimates. Its 74.7 Hz
+    is the rigid-joint bound, feet included; bolted to the bench it would come in lower, by an amount not
+    simulated here.
   - **The 12 in. aluminum cube with a closed riser** (CH-07): 109 Hz and an 1130 mbar door, for about $12,700. Only
     the Ø40 bed fits, so no E8 bars.
   - **Stock vacuum chambers that take the T3 bed:** the Ideal Vacuum 12×12×16 in. (CH-08) and the Lesker BX1616S
@@ -103,6 +108,18 @@ The details:
 - **Cheapest:** the upright 20x16x10 box (CH-17), at about $4,100. It has full-door access, no beam tube to split
   and no gantry, but its head mount is marginal, at 53–67 Hz at middle joints. Its thin walls' own panel modes,
   near 72 Hz, cap it unless the box is stiffened.
+
+### What to do first
+
+1. **Tap-test the head mount on its real bench,** with the head's mass in place, before trusting any first mode
+   here. Every model in this folder holds the bench rigid. With the feet held, the closed portal runs 151–215 Hz,
+   so in it the bench and the foot angles are the weak link. A phone accelerometer and a rubber mallet give the
+   first peak.
+2. **Draw the angles' screw holes into the portal's DXFs** in [`cad/out/`](cad/out/) and re-price them. Without
+   holes, the five plates priced at $2,248 at SendCutSend (6061-T6, 1/2 in.; no login, no cart), arriving as soon
+   as December 15. OSH Cut was not priced, because it prices only through a cart.
+3. **Keep FT-1's Saginaw or swap it.** FT-1's Saginaw passes the 30 mbar line, at about 85 mbar. The Wiegmann
+   SSN4161208 gives about four times the margin for about the same price, if the box hasn't been bought.
 
 ## The options at a glance
 
@@ -127,8 +144,25 @@ at 20 L/min. Low and high costs, leads, hours and every source are in [`options.
 | CH-13 | 80/20 panel box, bolted bridge | $4,443 | 10 | 271 | 29 | 4.6 | yes | yes |
 | CH-14 | outsourced sheet-metal tub, flat lid, g4b gantry | $5,539 | 10 | 372 | 55 | 3.0 | yes | yes |
 | CH-15 | outsourced welded box, head on a riser | $5,851 | 21 | 372 | est. > 77 | 3.0 | yes | yes |
-| CH-16 | Wiegmann 16x12x8, bolted portal of five 1/2 in. plates | $5,834 | 10 | 345 | 64 | 3.1 | yes | yes |
+| CH-16 | Wiegmann 16x12x8, bolted portal of five 1/2 in. plates | $6,895 | 9 | 345 | 74 | 3.1 | yes | yes |
 | CH-17 | Wiegmann 20x16x10 standing upright, head on a riser on its top | $4,087 | 10 | 176 | 60 | 6.2 | yes | yes |
+
+## For the optimizer: the changes as levels
+
+The front's design space treats the head mount as a `frame` level and the chamber as a `box` or a `cube`. Four rows
+of [`options.csv`](options.csv) map onto those levels as differences from FT-1's braced box (CH-02). Each difference
+is all-in, in the same low / expected / high form, and comes from the same CSV.
+
+| Change | Rows | Cost difference, USD | Lead, days (low / exp / high) | BYU hours | First mode, full head |
+|---|---|---|---|---|---|
+| Swap the Saginaw for the Wiegmann 16x12x8 with 4 clamps | CH-04 − CH-02 | −30 / −65 / +28 | 4 / 9 / 21, the same | −0.5 | unchanged; the seal goes from 85 to 345 mbar |
+| Replace the gantry with the plate portal (frame level `portal`) | CH-16 − CH-04 | +1,567 / +1,481 / +1,840 | 4 / 9 / 21, the same (the plates arrive in 3 days at the earliest) | +3.0 | 55.4 → 74.0 Hz at middle joints (head and lens: 79.7 Hz) |
+| Both together | CH-16 − CH-02 | +1,537 / +1,416 / +1,868 | 4 / 9 / 21 | +2.5 | 55.4 → 74.0 Hz |
+| Weld the g4b gantry (frame level `welded`, as the front already has it) | CH-03 − CH-02 | +451 / +1,150 / +2,385 | 10 / 18 / 30 (weld shop, an estimate) | −4.0 | 55.4 → 74.7 Hz, an upper bound |
+
+The portal also needs the bench items behind the box moved beside it, and one hole in its back wall for exhaust line
+2 ([`out/fit_checks.md`](out/fit_checks.md)). Its first mode is a simulation with the repo's joint model. The
+welded gantry's is the same model with rigid joints.
 
 ## How the numbers were made
 
@@ -137,7 +171,7 @@ kind of source its metrics rest on.
 
 | Metric | Script and output | Method | Status |
 |---|---|---|---|
-| Safety | [`sim/safety_check.py`](sim/safety_check.py) → [`out/safety_check.md`](out/safety_check.md) | The safety run's [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py) (branch `claude/pareto-safety-20261212`, version 1.2, read at run time). Each option is the gate's passing baseline with this area's changes: enclosure type, walls, panels and their switches, windows and gas volume. | gate 1.2 |
+| Safety | [`sim/safety_check.py`](sim/safety_check.py) → [`out/safety_check.md`](out/safety_check.md) | The safety run's [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py) (branch `claude/pareto-safety-20261212`, version 1.7, read at run time). Each option is the gate's passing baseline with this area's changes: enclosure type, walls, panels and their switches, windows and gas volume. | gate 1.7 |
 | Seal limit (mbar) | [`sim/lid_fea.py`](sim/lid_fea.py), [`sim/lid_cases.json`](sim/lid_cases.json) → [`out/lid_fea.md`](out/lid_fea.md) | CalculiX 2.21. The lid or door is modeled as S4 shells, including its return flanges and window ring. The gasket is a line of springs; clamps and hinges are held patches. A closing case (the clamps pull the door down by the gasket's squeeze) and a 10 mbar case are superposed. The limit is the pressure at which some point of the gasket line reaches zero compression. That limit is then capped where the most loaded clamp reaches its allowable load ([`sim/options.py`](sim/options.py), `CLAMP_ALLOW_N`). The criterion is 1.5 × the +20 mbar relief setting, so 30 mbar. | simulation; clamp ratings are estimates except the DESTACO 207-U's |
 | Purge time and argon | [`sim/purge0d.py`](sim/purge0d.py), [`sim/purge_inputs.json`](sim/purge_inputs.json) → [`out/purge0d.md`](out/purge0d.md) | t = k·V/Q·ln(209,500/x) at 20 L/min. k comes from the repo's buoyant purge CFD ([`cfd.json`](../../fast-track/analysis/out/cfd/cfd.json)): 0.483 for the Saginaw box and 0.356 for the cube. For the high end k is 1 (perfect mixing), or 2 for a cluttered glovebox. The leak floor is scaled by seal length from [`o2_budget.py`](../../fast-track/analysis/cfd/o2_budget.py). | simulation for the Saginaw box and the cube (the CFD's own geometry); estimate for the rest |
 | Head-mount first mode (Hz) | [`sim/frame_fea.py`](sim/frame_fea.py) → [`out/frame_fea.md`](out/frame_fea.md). FT-1's gantries come from the repo's [`configurations/README.md`](../../fast-track/analysis/out/configurations/README.md) §4. | The repo's own bolted-joint model, [`ft_joints.py`](../../fast-track/analysis/fea/ft_joints.py), imported unchanged. Each member is meshed on its own (gmsh, C3D10). Each contact zone becomes a pair of rigid patches joined by three translational and three rotational springs. The head (5.8 kg) and lens (1.34 kg) are one rigid body with inertia. "Full head" adds the other 3.23 kg the mount carries, for 10.37 kg. The joint cases are the repo's (soft, middle and stiff: 1, 3 and 10 kN·m/rad with 10, 20 and 50 kN/mm), plus "plate edge" (30 kN·m/rad and 100 kN/mm, an estimate) and rigid. The bench is held. | simulation |
@@ -166,9 +200,9 @@ kind of source its metrics rest on.
 - **The joint model joins each pair of touching members at one point.** A single spring set at the centroid of the
   contact zone stands for the whole contact. A long bolted edge therefore resists rocking in its own plane through
   that one rotational spring, which understates it.
-  - **At the portal's feet,** one joint per wall gave 5–24 Hz. Three foot brackets per wall, each a member of its
-    own, gave the values reported here. Holding the feet bounds them from above: 170 Hz at soft joints for the
-    closed portal.
+  - **At the portal's feet,** one joint per wall gave 5–24 Hz. Three or five foot angles per wall, each a member
+    of its own, gave the values reported here; CH-16 has five. Holding the feet bounds them from above: 152 Hz at
+    soft joints with the full head, for the closed portal.
   - **The portal's plate-to-plate edges** are still one joint each. Their middle and stiff values are probably low
     for a row of M8s along a 450 mm edge, and the rigid case is the bound from above.
 - **One portal run returned a 0 Hz mode** (open portal, soft joints, full head). It sat at a wall corner with 17 % of
@@ -176,7 +210,7 @@ kind of source its metrics rest on.
   and dropped. The next mode, 22.5 Hz, matches the lighter head's 24.2 Hz.
 - **The fit checks cover FT-1's layout only.**
   - The portal check removed FT-1's whole gantry, base rails included. CH-16 keeps the rails, shortened to 450 mm
-    between the walls. That is costed but not drawn.
+    between the walls. That is costed but not drawn, and neither are the portal's foot and edge angles.
   - The upright box (CH-17) and the vacuum chambers have no CAD check. Their bed fit comes from the makers' drawings
     and STEP sizes.
 - **The seal model is conservative.**
@@ -192,10 +226,12 @@ kind of source its metrics rest on.
   calibrated on those two CFD runs and carried over to other shapes. The ports matter more than the shape: the same
   box's CFD with the inlet nozzle aimed into the collector took 33 min, not 3. Gloveboxes, with gloves and clutter inside, get a
   wider high end (k = 2).
-- **No plate, tub or weldment price is a live quote.** OSH Cut prices only through a cart, and this run's rules
-  exclude adding to carts. Xometry's instant quote needs a CAD upload in a browser session, which this run did not
-  do, and SendCutSend was not tried. The laser-cut plate prices are scaled from the repo's OSH Cut quotes of
-  2026-12-11. The weldment prices and the weld shop's lead are estimates.
+- **Only the portal plates have a live sheet-metal price.** SendCutSend's instant pricing (no login, no cart) gave
+  $2,248 for the five plates without their screw holes on 2026-12-12; the holes, the taps and the angles are
+  estimates. OSH Cut prices only through a cart, and this run's rules exclude adding to carts. Xometry's instant
+  quote needs a CAD upload in a browser session, which this run did not do. The other laser-cut parts (the tub,
+  the riser, the flat lids) are scaled from the repo's OSH Cut quotes of 2026-12-11. The weldment prices and the
+  weld shop's lead are estimates.
 - **Vacuum chambers:**
   - Ideal Vacuum's port add-on prices load by script and could not be read.
   - Lesker's port drawings need a login, and this run did not sign in.
@@ -215,6 +251,7 @@ kind of source its metrics rest on.
 | [`sim/purge0d.py`](sim/purge0d.py), [`sim/purge_inputs.json`](sim/purge_inputs.json), [`out/purge0d.md`](out/purge0d.md) | purge time and argon (0-D, calibrated on the repo's purge CFD) |
 | [`sim/frame_fea.py`](sim/frame_fea.py), [`out/frame_fea.md`](out/frame_fea.md), [`out/frame_fea.json`](out/frame_fea.json) | the head mount's first modes (CalculiX, with `ft_joints.py`'s bolted-joint springs) |
 | [`sim/fit_checks.py`](sim/fit_checks.py), [`out/fit_checks.md`](out/fit_checks.md) | interference, beam cone and lid swing in FT-1's CAD model |
+| [`cad/portal_plates.py`](cad/portal_plates.py), [`cad/out/`](cad/out/) | CH-16's five plates as flat DXFs (the files SendCutSend priced) and a STEP of the portal in FT-1's frame; screw holes for the angles and the head's tapped holes are not drawn |
 | [`edison/`](edison/) | the Edison literature query on joint and bench stiffness, every artifact |
 
 To rerun (CadQuery, gmsh and CalculiX 2.21 in a venv, as the fast track's analysis uses):
@@ -222,9 +259,10 @@ To rerun (CadQuery, gmsh and CalculiX 2.21 in a venv, as the fast track's analys
 ```bash
 python desktop-lpbf/pareto/chamber/sim/lid_fea.py            # out/lid_fea.*
 python desktop-lpbf/pareto/chamber/sim/purge0d.py            # out/purge0d.*
-python desktop-lpbf/pareto/chamber/sim/frame_fea.py portal_ft1_front 12 soft,middle,stiff,plate_edge,rigid   # one geometry a run
+python desktop-lpbf/pareto/chamber/sim/frame_fea.py portal_ft1_front5 12 soft,middle,stiff,plate_edge,rigid   # one geometry a run
 python -I desktop-lpbf/pareto/chamber/sim/fit_checks.py portal
 python -I desktop-lpbf/pareto/chamber/sim/fit_checks.py wiegmann /tmp/.../SSN4161208.STEP
 python desktop-lpbf/pareto/chamber/sim/safety_check.py       # needs origin/claude/pareto-safety-20261212
 python desktop-lpbf/pareto/chamber/sim/options.py            # options.csv and out/options_table.md
+python desktop-lpbf/pareto/chamber/cad/portal_plates.py       # cad/out/portal_*.dxf and portal_ft1.step
 ```

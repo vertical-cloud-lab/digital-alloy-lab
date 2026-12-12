@@ -1,6 +1,6 @@
 # Chamber options through the safety gate
 
-Written by [`../sim/safety_check.py`](../sim/safety_check.py) with `gate.py` 1.7 from `claude/pareto-safety-20261212` at `dac2b25f749a`. Each option is the gate's passing baseline (FT-1 at 300 W with the gate's fixes) with this area's changes: enclosure type, walls, panels, switches, windows and gas volume. A pass here covers the enclosure; the gate's other areas stay as the baseline has them.
+Written by [`../sim/safety_check.py`](../sim/safety_check.py) with `gate.py` 1.7 from `claude/pareto-safety-20261212` at `bd385b1570ff`. Each option is the gate's passing baseline (FT-1 at 300 W with the gate's fixes) with this area's changes: enclosure type, walls, panels, switches, windows and gas volume. A pass here covers the enclosure; the gate's other areas stay as the baseline has them.
 
 Every option is first checked with a stalled beam landing on its own walls (LAS-13, screened at 300 W since gate 1.7). Where those walls don't hold it, the option is checked again with SAF-BEAMCATCH, the safety area's 1/4 in. 6061 plate, re-sized for that box. The safety run's own reading of these rows is its [`siblings.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/siblings.py).
 

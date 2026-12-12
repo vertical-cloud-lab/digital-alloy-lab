@@ -152,11 +152,16 @@ PANEL_BOX = it("80/20 panel box 460 x 380 x 330 mm: 30-series frame, 6.35 mm 606
 BRIDGE = it("bridge: 4 post stubs, 2 30-6060-class beams and a 12.7 mm head plate (laser-cut, tapped)", 300.0, 450.0, 700.0, "estimate (80/20 list prices + OSH Cut class plate)", "estimate")
 
 
-PORTAL = it("portal plates, all 1/2 in. 6061, laser-cut (OSH Cut class; about 37 kg): 2 side walls 453 x 608 with a 200 x 220 feedthrough opening each, "
-            "back wall 453 x 608, front frame 453 x 608 with a 313 x 434 opening, head plate 478 x 453 with the Ø125 lens bore, the mirror-block notch and the head's tapped holes",
-            900.0, 1500.0, 2500.0, "estimate scaled by weight from the repo's OSH Cut quotes (MK-01 306 x 245 x 3/8 in. with taps $209.55 Standard, quotes.csv 2026-12-11); "
-            "not quoted: OSH Cut prices only through a cart, which this run's rules exclude", "estimate")
-PORTAL_HW = it("16 aluminum angle brackets for the plate edges (2 x 2 x 1/4 in., 150 mm), 12 foot angles, M6 and M8 screws, bench anchors", 120.0, 200.0, 350.0,
+PORTAL = it("portal plates, all 1/2 in. (12.7 mm) 6061-T6, laser-cut at SendCutSend from cad/out/portal_*.dxf (36.5 kg): 2 side walls 606.6 x 452.7 with a 200 x 220 "
+            "feedthrough opening each ($382.29 each at qty 2), back wall 453 x 606.6 ($524.23), front frame 453 x 606.6 with a 313 x 434 opening ($487.27), "
+            "head plate 478.4 x 452.7 with the Ø125 lens bore and the mirror-block notch ($471.90); screw holes not drawn (next item)",
+            2247.98, 2247.98, 2472.78,
+            "SendCutSend instant pricing (app.sendcutsend.com, no login, no cart), 2026-12-12 08:40-08:43Z: 6061-T6 .500 in., 'Arrives as soon as: Tue, Dec 15'; "
+            "free US shipping over $39 (sendcutsend.com); high: +10 % for a re-quote", "quote")
+PORTAL_HOLES = it("the portal's screw holes: about 160 through-holes for the edge and foot angles drawn into the DXFs before ordering, and about 30 taps "
+                  "in the head plate (scan head, lens collar), tapped at BYU or by SendCutSend's tapping service", 100.0, 250.0, 500.0,
+                  "estimate: more cut length and pierces on the SendCutSend quote above (not re-quoted with holes)", "estimate")
+PORTAL_HW = it("16 aluminum angle brackets for the plate edges (2 x 2 x 1/4 in., 150 mm), 20 foot angles (5 a wall), M6 and M8 screws, bench anchors", 150.0, 250.0, 420.0,
                "estimate (McMaster-class hardware)", "estimate")
 
 
@@ -415,37 +420,53 @@ def options():
         "estimate", "https://www.xometry.com/", "",
         "Probably the stiffest head mount with a T3-size chamber, but the price and lead are unquoted estimates.")
     # ---- CH-16: Wiegmann 16x12x8 with 4 clamps under a bolted plate portal (no gantry)
-    fr = "portal_ft1_front" if frame("portal_ft1_front", "middle", True) else "portal_ft1_brk"
-    pf = {c: frame(fr, c, True) for c in ("soft", "middle", "stiff", "plate_edge", "rigid")}
-    ph = {c: frame(fr, c, False) for c in ("soft", "middle", "stiff", "plate_edge", "rigid")}
-    pfh = {c: frame(fr.replace("_brk", "") + "_held", c, True) for c in ("soft", "middle", "stiff")}
+    fr = next((g for g in ("portal_ft1_front5", "portal_ft1_front", "portal_ft1_brk") if frame(g, "middle", True)), "portal_ft1_brk")
+    nfeet = 5 if fr.endswith("5") else 3
+    CASES = ("soft", "middle", "stiff", "plate_edge", "rigid")
+    pf = {c: frame(fr, c, True) for c in CASES}
+    ph = {c: frame(fr, c, False) for c in CASES}
+    p3 = {c: frame("portal_ft1_front", c, True) for c in ("soft", "middle", "stiff")}
+    pfh = {c: frame("portal_ft1_front_held", c, True) for c in ("soft", "middle", "stiff")}
     po = {c: frame("portal_ft1_brk", c, True) for c in ("middle", "stiff", "plate_edge")}
+
+    def slash(d, keys):
+        ks = [k for k in keys if d.get(k)]
+        return " / ".join(f"{d[k]}" for k in ks) + " Hz with " + " / ".join(k.replace("_", "-") for k in ks) + " joints"
+
     RAILS16 = it("FT-1's 80/20 base rails under the box and the piston-stage bracket (part of parts.csv E4), shortened to 450 mm to stand between the portal's side walls",
                  100.0, 150.0, 250.0, "estimate from parts.csv E4's 80/20 list prices (30-3030 $0.0181/mm, 30-4302 $5.25)", "estimate")
-    items16 = [items4[0]] + COMMON_LID + [PORTAL, PORTAL_HW, RAILS16]
+    items16 = [items4[0]] + COMMON_LID + [PORTAL, PORTAL_HOLES, PORTAL_HW, RAILS16]
     add("CH-16", "Stock box + bolted plate portal: Hubbell-Wiegmann SSN4161208 16x12x8 in. 304 box (continuous hinge, 4 clamps) on its back with FT-1's window and split tube; "
         "the head on a portal of five laser-cut 1/2 in. 6061 plates (two side walls, a back wall, a front frame with an opening for the lid and hands, the head plate) "
-        "bolted to each other and, through foot angles, to the bench, in place of the 80/20 gantry",
-        "AutomationDirect (Hubbell-Wiegmann); OSH Cut (portal plates, laser-cut and tapped); Edmund Optics; McMaster (angles, screws); Digi-Key",
-        "SSN4161208; portal plates PP-1..5 (frame_fea.py FT1_PORTAL, FT1_FRONT_OPENING); Edmund 29-606; MK-02; MK-10; D4NS-2CF",
-        items16, (120, 220, 350), (5, 10, 21), "box '11 Available'; OSH Cut Standard 4 business days + 2-3 days freight for about 37 kg of plate (estimate until quoted)",
-        13.0, "box holes as CH-01 and 2 floor studs cut (6.5 h); portal: 16 edge angles, 12 foot angles, bench anchors, square and shim the head plate (4 h); "
-              "move the bench items behind the box and drill the back wall for exhaust line 2 (1.5 h); tube and switch (1 h) (estimate)",
+        f"bolted to each other and, through {nfeet} foot angles a wall, to the bench, in place of the 80/20 gantry",
+        "AutomationDirect (Hubbell-Wiegmann); SendCutSend (portal plates, laser-cut); Edmund Optics; McMaster (angles, screws); Digi-Key",
+        "SSN4161208; portal plates PP-1..5 (cad/portal_plates.py, cad/out/portal_*.dxf); Edmund 29-606; MK-02; MK-10; D4NS-2CF",
+        items16, (70, 160, 270), (4, 9, 21),
+        "box '11 Available' at AutomationDirect; plates 'Arrives as soon as: Tue, Dec 15' at SendCutSend (3 days, read 2026-12-12 08:4xZ); "
+        "the Edmund window's stock is the risk, as CH-01",
+        14.5, "box holes as CH-01 and 2 floor studs cut (6.5 h); draw the screw holes into the DXFs and order (1 h); portal: 16 edge angles, "
+              f"{4 * nfeet} foot angles, bench anchors, square and shim the head plate (4.5 h); move the bench items behind the box and drill the back wall "
+              "for exhaust line 2 (1.5 h); tube and switch (1 h) (estimate)",
         {**m1, "interior_mm": "about 400 x 300 x 200 (as CH-04)", **w16, "beds_fit": BED_W16,
          "fit": FIT_W16 + ". Portal (out/fit_checks.md): no clash with FT-1's rigid parts once FT-1's base rails are kept, shortened between the walls; 11 bench items behind "
                           "the box (the trace O2 analyzer and its valve, the OX-6 stand, the G-06 transmitter) move beside it; 6 cables pass through the walls' openings; "
-                          "exhaust line 2 needs a hole in the back wall; the beam cone clears every plate (the head plate by 49.6 mm); the lid opens to 24 degrees (25 with FT-1's gantry)",
+                          "exhaust line 2 needs a hole in the back wall; the beam cone clears every plate (the head plate by 49.6 mm); the lid opens to 24 degrees (25 with FT-1's gantry); "
+                          "the foot and edge angles are not in the fit check",
          "frame_first_mode_hz": pf.get("middle"), "frame_first_mode_head_only_hz": ph.get("middle"),
-         "frame_first_mode_range_hz": f"full head: {pf.get('soft')} / {pf.get('middle')} / {pf.get('stiff')} / {pf.get('plate_edge')} Hz with soft / middle / stiff / plate-edge joints "
-                                      f"at every plate edge and at three foot angles a wall; {pf.get('rigid')} rigid; with the feet held along their length "
-                                      f"{pfh.get('soft')}-{pfh.get('stiff')} (soft-stiff). Without the front frame: {po.get('middle')} / {po.get('stiff')} / {po.get('plate_edge')} (middle / stiff / plate edge)",
-         "frame_basis": f"out/frame_fea.json {fr} and {fr.replace('_brk', '')}_held (CalculiX, the repo's ft_joints springs; FT-1's real positions, 608 mm walls from the bench). "
-                        "Expected = the middle case, as for every bolted mount in this table. Each plate edge is a row of M6-M8 screws, which the model lumps into "
+         "frame_first_mode_range_hz": f"full head: {slash(pf, CASES[:4])} at every plate edge and at {nfeet} foot angles a wall"
+                                      + (f"; {pf['rigid']} rigid" if pf.get("rigid") else "")
+                                      + (f". With 3 foot angles a wall: {slash(p3, CASES[:3])}" if nfeet != 3 and p3.get("middle") else "")
+                                      + (f". Feet held along their length: {pfh.get('soft')}-{pfh.get('stiff')} (soft-stiff)" if pfh.get("soft") else "")
+                                      + f". Without the front frame (3 foot angles a wall): {slash(po, ('middle', 'stiff', 'plate_edge'))}",
+         "frame_basis": f"out/frame_fea.json {fr}, portal_ft1_front and portal_ft1_front_held (CalculiX, the repo's ft_joints springs; FT-1's real positions, 608 mm walls from the bench "
+                        "taken as rigid). Expected = the middle case, as for every bolted mount in this table. Each plate edge is a row of M6-M8 screws, which the model lumps into "
                         "one spring set, so the middle case is probably low for these edges; measured bolt-in-channel stiffness (20-32 kN/mm per M10, Macillo 2013 "
                         "via Edison) is between middle and stiff for a single bolt",
          "frame_ok": bool((pf.get("middle") or 0) >= 60), "lid_opening": "as FT-1 (the lid's swing is limited by the head and camera, about 24-26 degrees); see out/fit_checks.md"},
         "simulation", "https://www.automationdirect.com/pn/SSN4161208", "2026-12-12T07:06Z",
-        "The plates act as shear walls; the open front lets the head plate swing sideways about the back wall (the open portal's first mode), which the front frame closes.")
+        "The plates act as shear walls; the open front lets the head plate swing sideways about the back wall (the open portal's first mode), which the front frame closes. "
+        + (f"Five foot angles a wall instead of three raise the middle case from {p3.get('middle')} to {pf.get('middle')} Hz for about $50 of angles. " if nfeet == 5 and p3.get("middle") else "")
+        + "Plates priced live at SendCutSend without holes; holes and taps are an estimate.")
 
     # ---- CH-17: stock 20x16x10 box standing upright (door at the front), head on a closed riser on a stiffened top
     uf = {c: frame("nema_upright10", c, True) for c in ("soft", "middle", "stiff")}

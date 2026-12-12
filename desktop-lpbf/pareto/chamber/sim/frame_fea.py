@@ -189,7 +189,7 @@ def geo_panel_box(panels=True):
 
 
 def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=False, feet_joints=False, xn=None, notch=None, label="", brackets=False,
-                     front=None):
+                     front=None, nbrk=3):
     """A bolted portal of laser-cut 12.7 mm 6061 plates standing on the bench around a stock box on its back (FT-1's
     layout): two side walls (inner faces at x = -xn and x = +xw) and a back wall (inner face at y = yb), all from the
     bench (z = zb) up to the head plate, which spans them with its top face at Z_HB. The front (-y) stays open for the
@@ -238,10 +238,10 @@ def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=Fals
         for k in walls:
             G[k]["env"] = ("box", tuple(_bb(G[k]["bodies"][0][1])))
         brk = []
-        for y in (yf + 30.0, (yf + yb) / 2, yb - 30.0):
+        for y in np.linspace(yf + 30.0, yb - 30.0, nbrk):
             brk.append((f"foot bracket -x y{y:.0f}", box(-xn - t - 40.0, -xn - t, y - 30.0, y + 30.0, zb, zb + 40.0)))
             brk.append((f"foot bracket +x y{y:.0f}", box(xw + t, xw + t + 40.0, y - 30.0, y + 30.0, zb, zb + 40.0)))
-        for x in (-xn + 40.0, (xw - xn) / 2, xw - 40.0):
+        for x in np.linspace(-xn + 40.0, xw - 40.0, nbrk):
             brk.append((f"foot bracket back x{x:.0f}", box(x - 30.0, x + 30.0, yb, yb + 40.0, zb, zb + 40.0)))
             if front:
                 brk.append((f"foot bracket front x{x:.0f}", box(x - 30.0, x + 30.0, yf - 40.0, yf, zb, zb + 40.0)))
@@ -258,7 +258,7 @@ def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=Fals
                 note=(label or "bolted portal of 12.7 mm 6061 plates") + f": side walls at x -{xn:.0f}/+{xw:.0f}, back wall at y {yb:.0f}, {zt0 - zb:.0f} mm tall, "
                      "head plate on top; " + (f"front frame with a {front[1] - front[0]:.0f} x {front[3] - front[2]:.0f} opening" if front else "front open")
                      + ("; 200 x 220 openings in the side walls" if slots else "") + ("; head-plate notch" if notch else "")
-                     + ("; feet: 3 bolted brackets a wall on the bench (joints)" if brackets else "; feet bolted to the bench (one joint a wall)" if feet_joints else "; feet held"))
+                     + (f"; feet: {nbrk} bolted brackets a wall on the bench (joints)" if brackets else "; feet bolted to the bench (one joint a wall)" if feet_joints else "; feet held"))
 
 
 # FT-1's frame (ft_model.build('FT-1')) has the lens axis at (0, -30) and the bench top at z -272.6; the box body spans
@@ -348,6 +348,7 @@ def run(geom, hmax=10.0, which=("soft", "middle", "stiff", "plate_edge", "rigid"
            "portal_ft1v1_brk": lambda: geo_plate_portal(slots=True, brackets=True, label="bolted plate portal, v1 position", **FT1_PORTAL_V1),
            "portal_ft1_held": lambda: geo_plate_portal(slots=True, feet_joints=False, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "portal_ft1_front": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front5": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, nbrk=5, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "portal_ft1_front_held": lambda: geo_plate_portal(slots=True, feet_joints=False, front=FT1_FRONT_OPENING, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
            "nema_upright": geo_nema_upright, "nema_upright_bend": lambda: geo_nema_upright(e_scale=(1.9 / 3.8) ** 3),
            "nema_upright10": lambda: geo_nema_upright(D=254.0), "nema_upright10_bend": lambda: geo_nema_upright(D=254.0, e_scale=(1.9 / 3.8) ** 3)}[geom]()
