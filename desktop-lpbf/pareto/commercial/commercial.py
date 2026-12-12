@@ -40,7 +40,7 @@ HOLIDAYS = {dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 31),
 # Lab-side safety items that the safety gate's bought_machine() template assumes the lab supplies (its baseline():
 # a room O2 monitor with a horn/strobe at the entry and a relay that closes the supply, one cylinder on a strapped
 # stand, a Class D extinguisher, OD 7 eyewear for service, Class 4 signs). Priced as the safety run's options.csv
-# (claude/pareto-safety-20261212 at f46957f, unchanged at e595a77, d415fcb and a9b124f; tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
+# (claude/pareto-safety-20261212 at f46957f, unchanged at e595a77, d415fcb, a9b124f and 89f30fa; tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
 # SAF-AR-STAND, SAF-EYEWEAR, SAF-SIGNS. Already taxed, so outside the tax line below.
 LAB_SAFETY = (988.78 + 594.74 + 215.92 + 600.89 + 467.34 + 90.79,
               1018.78 + 594.74 + 219.92 + 640.89 + 467.34 + 92.79,
@@ -115,7 +115,8 @@ ELECTRICAL = {   # cost (low, exp, high), days from the order (low, exp, high), 
 # IFC 2024 §319.3.2 field evaluation (no compact machine has a UL 2011 listing) and the building-exhaust run:
 # safety/options.csv SAF-FIELD-EVAL and SAF-EXHAUST-RUN (estimates). Both apply to FT-1 too and stay outside the
 # total, as fast-track/lean/ leaves them out; their weeks come from the gate (approval_weeks).
-FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 56))   # SAF-FIELD-EVAL at e595a77, 97445c1, d415fcb and a9b124f (widened by the safety run's Edison query)
+FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 84))   # SAF-FIELD-EVAL at e595a77, 97445c1, d415fcb, a9b124f and 89f30fa (widened by the
+# safety run's Edison query). The days are used only if the gate can't be read; the gate's own schedule has the field evaluation.
 EXHAUST_RUN = (300, 800, 2000)
 APPROVALS_DAYS = (7, 21, 42)    # lean basis only: LSO, permit and SOPs in parallel, no field evaluation (estimate)
 PO_DAYS = {"US-new": (3, 7, 14), "US-used": (5, 10, 21), "foreign": (10, 15, 30)}   # BYU Purchasing (estimate)
@@ -245,7 +246,7 @@ def own_screen(r):
 
 
 SAFETY_BRANCH = "claude/pareto-safety-20261212"
-SAFETY_PIN = "a9b124f6b14bb1b80110a2057a04dbfd35ea1ece"   # gate 1.9 (its last gate.py change; the branch head at 09:30 has the same file)
+SAFETY_PIN = "89f30fa46ad6c779c74efb22b8c66b756fa96cde"   # gate 1.10 (its last gate.py change; the branch head at 09:56 has the same file)
 
 
 def load_gate():
@@ -664,18 +665,19 @@ def r500(x):
     return f"${int(round(x / 500.0) * 500):,}"
 
 
-# FT-1 reference points, from the optimizer's run at 6069ad8 (claude/pareto-optimizer-20261212, run 2026-12-12 09:19
-# UTC with gate 1.8 inside its schedule; front/pareto.csv.gz, read with git show). The optimizer evaluates every design
+# FT-1 reference points, from the optimizer's run at d3ec915 (claude/pareto-optimizer-20261212, run 2026-12-12 09:49
+# UTC with gate 1.9 inside its schedule and the T3 gas BO's best case; front/pareto.csv.gz, read with git show). Its
+# 09:19 run (6069ad8) gave the same weeks, and FT-1T3 at $55,742 / 72,782 / 104,349. The optimizer evaluates every design
 # with the field evaluation after assembly ("feafter", this folder's basis) and booked ahead ("fepre"), counting weeks
 # from the same Dec 14 order with BYU's holidays left out. Both designs use FT-1's used 400 W laser (parts.csv L1) and
 # circuit plan C (1PA-3,5 and 1PA-12).
-OPT_SRC = "claude/pareto-optimizer-20261212 at 6069ad8, front/pareto.csv.gz"
+OPT_SRC = "claude/pareto-optimizer-20261212 at d3ec915, front/pareto.csv.gz"
 FT1_KNEE = {"id": "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-feafter-c2", "what": "the optimizer's knee "
             "(Ø40 bed, first coupons; no E8 bars)", "usd": (49409, 64582, 94283), "weeks": (5.10, 8.22, 19.10),
             "weeks_prebooked": (3.60, 5.72, 13.84), "src": OPT_SRC}
 FT1_T3 = {"id": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-byu_shop-ophir-d100-circC-feafter-c2",
           "what": "the optimizer's fastest design assembled at BYU that makes sub-size E8 bars (first bars)",
-          "usd": (55742, 72782, 104349), "weeks": (5.36, 8.68, 19.75), "weeks_prebooked": (4.06, 6.18, 14.49),
+          "usd": (55872, 73024, 104704), "weeks": (5.36, 8.68, 19.75), "weeks_prebooked": (4.06, 6.18, 14.49),
           "src": OPT_SRC}
 
 
@@ -841,7 +843,7 @@ def write_used(rows, by):
 
 
 def ft1_reference():
-    """The optimizer's knee on this folder's basis (field evaluation after assembly), from 6069ad8's own evaluation."""
+    """The optimizer's knee on this folder's basis (field evaluation after assembly), from d3ec915's own evaluation."""
     return {"usd": FT1_KNEE["usd"], "weeks": FT1_KNEE["weeks"], "id": FT1_KNEE["id"], "src": FT1_KNEE["src"]}
 
 
