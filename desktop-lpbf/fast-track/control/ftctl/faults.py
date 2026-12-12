@@ -16,6 +16,7 @@ class Code(str, Enum):
     BACK_REFLECTION = "BACK_REFLECTION"
     SCANNER_FAULT = "SCANNER_FAULT"
     COOLING_FAULT = "COOLING_FAULT"
+    DOOR_SIGN_DARK = "DOOR_SIGN_DARK"
     RTC_ERROR = "RTC_ERROR"
     O2_HIGH = "O2_HIGH"
     O2_TIMEOUT = "O2_TIMEOUT"
@@ -59,6 +60,11 @@ TABLE = {
                          "the list on its own"),
     Code.COOLING_FAULT: ("scan head water flow switch open (Pi input WATER_OK) while the laser is armed",
                          "stop_execution, EMOFF, SAFE_STOP: the entrance aperture is water-cooled", "-"),
+    Code.DOOR_SIGN_DARK: ("the lit door sign's interlock relay (Pi input SIGN_LIT) open while the safety relay's "
+                          "status output (SAFETY_OK) is high: a dead lamp, fuse or K5 (#412)",
+                          "refuse to arm; while armed: stop_execution, EMOFF, stop stages, SAFE_STOP. Fix the sign "
+                          "before the next build",
+                          "- (the sign warns people outside the strip doors; the chain does not depend on it)"),
     Code.RTC_ERROR: ("get_last_error != 0, or a list that runs past its planned time by > 1 s", "stop_execution, EMOFF",
                      "-"),
     Code.O2_HIGH: ("box O2 > o2_trip_ppm while a layer is being scanned", "stop_execution (the layer is aborted and "

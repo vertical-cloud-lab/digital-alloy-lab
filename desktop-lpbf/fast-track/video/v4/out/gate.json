@@ -1,0 +1,16 @@
+{
+ "gate": "PASS",
+ "hard": {
+  "order": 0,
+  "twice": 0,
+  "never": 0,
+  "line_ends": 0,
+  "access": 0
+ },
+ "soft": {
+  "refit": 3,
+  "floats": 24,
+  "access": 19
+ },
+ "accepted_access": 19
+}

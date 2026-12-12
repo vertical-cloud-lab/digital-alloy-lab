@@ -18,11 +18,27 @@ SPEC = {
                       hole_d=4.3),
     # ---- the control cabinet (wall-mount steel enclosure) ----
     "cabinet": dict(pn="Saginaw SCE-24H2408LP, 24 x 24 x 8 in, NEMA 4/12 carbon steel, with an SCE-24P24 back panel",
-                    W=24 * IN, H=24 * IN, D=8 * IN, t=1.9, lip=19.0, door_t=1.9, door_lap=6.0, gasket_w=8.0,
-                    foot=(38.0, 22.0, 2.7), foot_x=76.2, foot_hole_off=9.0, foot_slot=(7.9, 12.7),
-                    panel=(21 * IN, 21 * IN), panel_t=2.7, panel_z=12.0, stud_d=6.35,
-                    studs=((60.3, 60.3), (549.3, 60.3), (60.3, 549.3), (549.3, 549.3)), hinge=(6.0, 60.0),
-                    hinge_y=(110.0, 499.6), latch_y=(150.0, 459.6)),
+                    # #407: every number below measured on Saginaw's own STEP for this part number (its CAD package,
+                    # read 2026-12-12; the file is not committed), in enclosures.py's cabinet frame
+                    W=24 * IN, H=24 * IN, D=8 * IN, t=1.905,          # 14 ga; D to the front flange's outer face
+                    collar=(34.925, 223.84),     # the opening's formed collar: its outer face in from each side; its top
+                    door=(7.48, 586.6, 24.6, 585.0, 209.37, 230.33),   # the pan (22.80 x 22.06 in.), 20.96 deep returns
+                    gasket=(26.73, 582.43, 27.17, 582.43, 15.5, 221.31, 228.42, 5.588),   # outline x, y; bead; z; radius
+                    pocket=(67.04, 84.19, 379.08, 396.23, 102.71, 356.71, 197.82, 2.03),   # the door's print pocket, a
+                    # hat section: its flanges' x, walls' x, y, floor z, sheet; the U its top edge dips to (x, y):
+                    pocket_dip=((118.0, 356.71), (130.0, 354.18), (145.0, 346.28), (160.0, 327.95), (175.0, 301.44),
+                                (190.0, 276.8), (205.0, 262.65), (220.0, 256.46), (231.6, 255.11), (245.0, 256.9),
+                                (260.0, 263.76), (275.0, 279.44), (290.0, 304.4), (305.0, 331.11), (320.0, 347.54),
+                                (335.0, 354.71), (342.0, 356.71)),
+                    panel=(38.89, 38.89, 531.82, 531.82), panel_t=3.175, panel_z=(8.26, 30.48),   # a pan: returns, face
+                    panel_ret=50.8, panel_holes=(12.7, 7.14, ((76.04, 76.04), (534.55, 76.97), (76.04, 533.56),
+                                                               (533.56, 533.56))),   # returns 2 in. short of the corners
+                    studs=((60.35, 60.35), (549.25, 60.35), (60.35, 549.25), (549.25, 549.25)),
+                    stud=(8.39, 24.51, 13.09, 27.31, 9.53, 43.18),    # 3/8-16 collar stud: d to z (neck, collar, thread)
+                    nut=(18.9, 8.5),                                   # the panel's flange nuts
+                    feet=(76.2, 533.4), foot=(50.8, 63.5, 31.75, 5.08, 0.38),  # x; w, l, past the edge, thick, off the back
+                    foot_hole=(11.13, 15.87), foot_bolt=(19.05, 9.5, 10.4, 17.0, 7.3),   # hole d, past the edge; bolt
+                    hinge_y=(120.65, 488.95), clamp_y=(122.55, 487.05), hasp_y=302.9),
     "station_box": dict(pn="IDEC FB3W-413Z control box, 4 holes at 36 mm centers, polycarbonate, beige cover",
                         L=200.0, W=76.0, H=59.5, cover_t=3.0, wall=2.5, floor=2.0, r=6.0, cover_h=22.0, pitch=36.0,
                         n_holes=4, hole_d=22.3, key=(3.2, 24.1), ko_d=21.3, ko_z=18.0, screws=(6.5, 6.5),

@@ -121,7 +121,8 @@ def plan() -> dict:
                 if k < len(s.get("beats", [])) + 1:
                     seg["beats"].append(w if k else 0.0)
                 w += d + GAP
-            seg["dur"] = max(float(s.get("min_s", 3.0)), w - GAP + TAIL) if ps else float(s.get("min_s", 3.0))
+            seg["dur"] = (max(float(s.get("min_s", 3.0)), w - GAP + float(s.get("tail", TAIL))) if ps
+                          else float(s.get("min_s", 3.0)))     # "tail": a slide's own hold after its last word
         seg["dur"] = round(seg["dur"] * T.FPS) / T.FPS
         t += seg["dur"]
         segs.append(seg)

@@ -1,0 +1,13 @@
+{
+ "ccx_ok": true,
+ "gland_k_lat_N_per_mm": 58.77,
+ "plate_top_um_per_N": 3.53,
+ "carriage_force_N_per_N": 0.975,
+ "gland_force_N_per_N": 0.025,
+ "carriage_moment_Nmm_per_N": 123.4,
+ "lever_mm": 124.6,
+ "push_for_well_contact_N": 28.3,
+ "moment_at_25N_Nm": 3.09,
+ "xvsr_moment_limit_Nm": 3.0,
+ "note": "the well (0.1 mm a side) takes over beyond push_for_well_contact_N"
+}

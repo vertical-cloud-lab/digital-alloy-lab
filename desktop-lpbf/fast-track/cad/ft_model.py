@@ -105,6 +105,11 @@ P = dict(
     # --- recoater: Zaber X-LSM100B-E03 (STEP of the X-LSM100A-E03: 239.2 x 45 x 21.0; 101.6 mm travel, datasheet) ---
     rc_stage="X-LSM100B-E03", rc_travel=101.6, rc_x0=5.0, rc_y=82.0, rc_w=45.0, rc_h=21.0,
     hopper=(20.0, 46.0, 35.0),   # 20 x 46 mm hopper, ~30 cm3 (this model; the study's was ~30 cm3 too)
+    hopper_v=6.0, hopper_slit=1.5, hopper_lip_z=1.0,   # #413: the Ø40's V re-cut to the T3's outlet: a 1.5 mm slit
+                                 # (between the lips' inner corners) with the lips' lowest corners 1.0 above the powder
+                                 # plane; the wall's flat still ends at the lip's bend, z 6 (fab/parts.py lip_fold()).
+                                 # As drawn until #413: a 3.0 mm slot at z 2, which kept flowing after the vibrator
+                                 # stopped (#355's DEM: ~6 g a stroke); issue 388's DEM re-cut it
     cord_d=3.0,                  # silicone cord blade (study, after Heriot-Watt)
     hx_default=37.5,             # hopper parked at the right while lasing (the right park is +35.5, ft_checks)
     # --- gas on the well block top (study: 45 x 4 mm slot at 2.5 m/s) ---
@@ -400,7 +405,10 @@ C = dict(
     pcb="#2f7d4f", red="#d22b2b", yellow="#f0c419", green="#2bb24c", blue="#2b6cd2", wood="#c8b28a",
     hose="#7f8890", white="#f2f2f2", cube="#b4bcc4", powder="#8b8d8f", copper="#c87533", target="#30343a",
     water="#3d8fd1", gas="#6cb6e0", thor="#1d1f22", epoxy="#2b2420", mon="#8a4fbf", cable="#202326", peek="#cdb88f",
-    steel_gray="#6f767d",
+    steel_gray="#6f767d",               # #409: the fixturing's zinc-plated and black-oxide steel
+    satin="#b4ada2", brass="#b8963c",   # #407: the hurrySCAN's satin stainless cover and brass push-in bodies (photos)
+    anodized="#232528",                 # #407: black anodized aluminum (the LINOS lens's barrel)
+    silver="#d3d8dc",                   # #407: a protected silver mirror (the CCM1-P01's MRA25-P01)
 )
 
 
@@ -431,8 +439,8 @@ MADE = {
     "MK-05": "Ø40 substrate discs, Ø39.8 x 6 mm 6061, three M2 countersunk screws at r = 17.1 mm",
     "MK-06": "piston rods, 1/2 in. thin-wall 304 tube with a potted lead plug: one for the box, one 21 mm longer for the cube",
     "MK-07": "rod gland plate, two O-rings (rated for rough vacuum so it moves to the cube unchanged), 4 x M5",
-    "MK-08": "Ø40 hopper (bent 304, 46 mm blade), cord clamp, arm and carriage bracket (FT-1V; swapped in with MK-03 on "
-             "FT-1)",
+    "MK-08": "Ø40 hopper (bent 304, 46 mm blade, 1.5 mm outlet slit with its lips 1.0 mm up: #413), cord clamp, arm and "
+             "carriage bracket (FT-1V; swapped in with MK-03 on FT-1)",
     "MK-09": "scan-head flange plate, 12 mm 6061: bolts to the head's entrance face, hangs between both cross-beams on "
              "angle brackets, with a top flange on the beams and three gussets; on g3 (the default) also a 10 mm support "
              "plate on the head's far face between both cross-beams, with its own angle brackets",
@@ -899,12 +907,14 @@ def _cube_kf_x(xc):
     return xc + P["cube_frame"] / 2 + (P["cube_plate_t"] - P["cube_boss"]) + EFP.KF_STUB   # #363: on #350's port stubs
 
 
-def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None, doser=False):
+def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None, doser=False,
+          shutter=False):
     """Parts for a state. pz: substrate top (0 = start of a build); hx: hopper centre x (None = parked at the right:
     T3['park'][1] for the T3 plate, P['hx_default'] for the Ø40). piston: 'zaber' (X-VSR20A) or 'thorlabs' (MTS50/M-Z8
     on end). monitoring: draw the MON parts. bed (FT-1 only): 't3' (default), 'd40' or 'd25' (bed_of). doser (FT-1
     with the T3 plate only): FT-1's planned upgrade, #354's doser line on its bridge in place of MK-28's hopper
-    (ft_doser.py; #363)."""
+    (ft_doser.py; #363). shutter (the Ø40 hopper, FT-1 and FT-1V): its backup outlet shutter, parts.csv M3s, closed
+    (True) or lifted as while the vibrator runs ('open') (ft_shutter.py; #413)."""
     assert state in STATES, state
     assert piston in ("zaber", "thorlabs"), piston
     bed = bed_of(state, bed)
@@ -1044,16 +1054,30 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     # #348: the head as delivered (SN 28805): housing to SCANLAB's drawing; sockets and push-ins where the drawing and
     # the seller's photos put them (vendor/laser-optics/lo_parts.py, FIDELITY.md)
     h25 = LO.hurryscan25()
-    add("SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)", h25["body"].translate(AX), C["head"], "L3",
+    # #407: as built, not one dark block: three bare aluminum plates (entrance, bottom with the objective, far end; every
+    # hole SCANLAB drew is in them) and a satin stainless cover over the top and both sides (calibrated listing photos)
+    add("SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)", h25["frame"].translate(AX), C["alu"], "L3",
         "optics")
+    add("SCANLAB hurrySCAN 25 cover: satin stainless over the top and both sides (listing photos)",
+        h25["cover"].translate(AX), C["satin"], "L3", "optics")
     add("hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)", h25["connectors"].translate(AX),
         C["ss"], "L3", "optics")
-    add("hurrySCAN push-ins: water in and out, air", h25["fittings"].translate(AX), C["water"], "L3", "optics")
-    add("hurrySCAN labels: type plate, SCAN check, socket names", h25["labels"].translate(AX), C["white"], "L3", "optics")
+    add("hurrySCAN push-ins: WATER in and out, brass bodies", h25["fittings_brass"].translate(AX), C["brass"], "L3",
+        "optics")
+    add("hurrySCAN push-ins: WATER in and out, push-in elbows", h25["fittings_elbows"].translate(AX), C["black"], "L3",
+        "optics")
+    add("hurrySCAN push-ins: AIR, nickel hex and straight push-in", h25["fittings_air"].translate(AX), C["ss"], "L3",
+        "optics")
+    add("hurrySCAN labels: type plate, socket names (black)", h25["labels_black"].translate(AX), C["black"], "L3",
+        "optics")
+    add("hurrySCAN labels: SCAN check sticker", h25["label_check"].translate(AX), C["ss"], "L3", "optics")
     add("Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's)", h25["keepout"].translate(AX),
         C["cable"], "", "keepout", opacity=0.35)
-    lens_, lens_lbl = LO.linos_4401_288()
-    add("LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)", lens_.translate(AX), C["lens"], "L4", "optics")
+    lens_, lens_lbl, lens_pg = LO.linos_4401_288(glass=True)
+    # #407: black anodized, as the datasheet's photo shows (was drawn mid-gray), with its protective glass in the ring
+    add("LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)", lens_.translate(AX), C["anodized"], "L4", "optics")
+    add("LINOS F-Theta-Ronar protective glass 4401-288-005-01, in the knurled ring", lens_pg.translate(AX), C["glass"],
+        "L4", "optics", opacity=0.55)
     add("LINOS label", lens_lbl.translate(AX), C["white"], "L4", "optics")
     xe = lax - P["head_obj_x"]                        # entrance face
     y_in, z_in = lay - P["head_disp"], hb + P["head_in_z"]   # input beam axis (SCANLAB's drawing)
@@ -1241,7 +1265,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         # brace, so (#363's merge) MK-22a stands 17 mm off the block's back face on two standoffs in its upper M4
         # holes, a 30 mm cage cube on its -x face turns the light up with a 45 deg mirror, and the branch (tube,
         # filters, lens, cage, ST1XY-S, PDA36A2) stands on the cube's top
-        g4, c4 = 17.0, 41.0
+        g4, c4 = 17.0, MOP.CCM1["a"]               # #407: the CCM1-P01 is a 38.1 cube (Thorlabs' STEP); was 41 est.
         xp4 = xb0 - g4
         r4 = MOP.photodiode_parts((xp4, y_in, z_in))[0]
         nm, sh, ck, pid, op = r4[0]
@@ -1250,13 +1274,21 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             comp([cyl(3.0, (xb0 - g4, y_in + s4 * 22.0, z_in + 22.0), "x", g4) for s4 in (-1.0, 1.0)]), C["ss"],
             "MK-22", "monitoring")
         xc4 = xp4 - 8.0 - c4 / 2
-        cb4 = box(xc4 - c4 / 2, xc4 + c4 / 2, y_in - c4 / 2, y_in + c4 / 2, z_in - c4 / 2, z_in + c4 / 2)
-        cb4 = cb4.cut(cyl(12.8, (xc4 + c4 / 2 + 1, y_in, z_in), (-1.0, 0.0, 0.0), c4 / 2 + 1)).cut(
-            cyl(12.8, (xc4, y_in, z_in), "z", c4 / 2 + 1))
-        add("Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, "
-            "est.; MON4)", cb4, C["thor"], "MON4", "monitoring")
-        for nm, sh, ck, pid, op in MOP.photodiode_parts((xc4, y_in, z_in + c4 / 2), axis=(0.0, 0.0, 1.0),
+        cb4, mr4 = MOP.ccm1_p01()                         # its ports face +x (in) and +z (out), as the branch runs
+        add("Photodiode branch fold: Thorlabs CCM1-P01 30 mm cage cube, its SM1 ports to MK-22a and up (MON4)",
+            cb4.translate(V(xc4, y_in, z_in)), C["thor"], "MON4", "monitoring")
+        add("Photodiode branch fold mirror: Thorlabs MRA25-P01, protected silver, in the CCM1-P01 (MON4)",
+            mr4.translate(V(xc4, y_in, z_in)), C["silver"], "MON4", "monitoring")
+        # #407: the branch is built to stand on MK-22a: the SM1L15's body on the plate's 8 mm face with its male end in
+        # the plate's bore, the ER2s 4 mm into the plate's holes. On the cube the tube's male end goes into the top port
+        # and its body sits on the cube's face, so the branch stands 8 lower than it was (it floated 8 above the cube),
+        # and the rods end on the cube's face (their 4-40 studs in its cage holes): 4 shorter than on MK-22a, 41
+        zc4 = z_in + c4 / 2                                       # the cube's top face
+        for nm, sh, ck, pid, op in MOP.photodiode_parts((xc4, y_in, zc4 - MOP.MK22["t"]), axis=(0.0, 0.0, 1.0),
                                                         up=(-1.0, 0.0, 0.0))[0][1:]:
+            if nm.startswith("Photodiode branch cage"):
+                sh = sh.cut(box(xc4 - c4, xc4 + c4, y_in - c4, y_in + c4, zc4 - 20.0, zc4))
+                nm = nm.replace("cut to 45 (4)", "cut to 41 (4), on the cube")
             add(nm, sh, C[ck], pid, "monitoring", opacity=op)
 
     # ---------------- S1: target on the deck plate, the deck on the support rails ----------------
@@ -1696,7 +1728,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         if bed == "t3":                       # FT-1T3's hopper: 57 mm blade (the plate's 51 + 3 a side), ~120 cm3
             (hl, hw_, hh_), hy, vz, mk = T3["hopper"], T3["c"][1], T3["hopper_v"], "MK-28"
         else:                                 # the Ø40's hopper, swapped in with its block (46 mm blade)
-            (hl, hw_, hh_), hy, vz, mk = P["hopper"], 0.0, 6.0, "MK-08"
+            (hl, hw_, hh_), hy, vz, mk = P["hopper"], 0.0, P["hopper_v"], "MK-08"
         arm_z0 = zbed + hh_ - 8
         foot = box(hx - 20, hx + 20, yr - 22, yr + 18, car_top, car_top + 6)
         upr = box(hx - 20, hx + 20, yr - 22, yr - 14, car_top + 6, arm_z0 + 8)
@@ -1711,14 +1743,14 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Stage shield (MK-12)", sh, C["ss"], "MK-12", "recoater", opacity=0.55)
         hop = (cq.Workplane("XZ").polyline([(-hl / 2, vz), (hl / 2, vz), (hl / 2, hh_), (-hl / 2, hh_)]).close()
                .extrude(hw_).val())
-        hop = hop.fuse(cq.Workplane("XZ").polyline([(-hl / 2, vz), (hl / 2, vz), (1.5, 2.0), (-1.5, 2.0)]).close()
+        xl, zl = (1.5, 2.0) if bed == "t3" else (P["hopper_slit"] / 2 + 0.8, P["hopper_lip_z"])   # #413: the Ø40's
+        hop = hop.fuse(cq.Workplane("XZ").polyline([(-hl / 2, vz), (hl / 2, vz), (xl, zl), (-xl, zl)]).close()
                        .extrude(hw_).val())
-        if bed == "t3":                                                     # a hollow V; its outlet a 1.5 mm slit
-            vin = [(-hl / 2 + 0.9, vz - 0.5), (hl / 2 - 0.9, vz - 0.5), (0.75, 1.0), (-0.75, 1.0)]
-            hop = hop.cut(cq.Workplane("XZ").polyline(vin).close().extrude(hw_ - 1.6).val().translate(V(0, -0.8, 0)))
-            hop = hop.cut(box(-hl / 2 + 0.8, hl / 2 - 0.8, -hw_ + 0.8, -0.8, vz - 1.0, hh_ + 1))
-        else:
-            hop = hop.cut(box(-hl / 2 + 0.8, hl / 2 - 0.8, -hw_ + 0.8, -0.8, 7, hh_ + 1))
+        # a hollow V; its outlet a 1.5 mm slit (T3, and the Ø40's since #413: it was a 3.0 mm slot at z 2)
+        xs_, zs_ = (0.75, 1.0) if bed == "t3" else (P["hopper_slit"] / 2, P["hopper_lip_z"])
+        vin = [(-hl / 2 + 0.9, vz - 0.5), (hl / 2 - 0.9, vz - 0.5), (xs_, zs_), (-xs_, zs_)]
+        hop = hop.cut(cq.Workplane("XZ").polyline(vin).close().extrude(hw_ - 1.6).val().translate(V(0, -0.8, 0)))
+        hop = hop.cut(box(-hl / 2 + 0.8, hl / 2 - 0.8, -hw_ + 0.8, -0.8, vz - 1.0, hh_ + 1))
         hop = hop.translate(V(hx, hy + hw_ / 2, zbed))
         add(f"Hopper, {hl:g} x {hw_:g}, ~{'125' if bed == 't3' else '30'} cm3 ({mk})", hop, C["ss"], mk, "recoater",
             "recoater")
@@ -1864,6 +1896,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     if doser and state == "FT-1" and bed == "t3":   # #363: FT-1's planned upgrade, the doser line (#354)
         import ft_doser as FD                          # noqa: PLC0415
         parts = FD.apply(parts, hx=hx, zbed=zbed, deck_top=L["deck_top"], yc3=T3["c"][1])
+    if shutter and has_stages:                      # #413: the Ø40 hopper's backup outlet shutter (parts.csv M3s)
+        import ft_shutter as FS                        # noqa: PLC0415
+        parts = FS.apply(parts, hx=hx, zbed=zbed, bed=bed, open_=shutter == "open")
     if lid_open and has_box:
         parts = open_door(parts, state)
     return parts

@@ -1,0 +1,257 @@
+{
+ "0-00": {
+  "said": "Version four of the fast-track build: the whole assembly, step by step, in the order a person at the bench would do it.",
+  "heard": "Version 4 of the fast track build. The whole assembly, step by step, in the order a person at the bench would do it.",
+  "word_match": 0.958
+ },
+ "0-01": {
+  "said": "Day zero is Monday, December fourteenth. Every order goes out that day, and each box arrives on its vendor's lead time. OSH Cut's flat parts are picked up in Spanish Fork, fifteen minutes from campus, on their ship day.",
+  "heard": "Day zero is Monday, December 14th. Every order goes out that day and each box arrives on its vendor's lead time. Osh cuts flat parts are picked up in Spanish fork, 15 minutes from campus on their ship day.",
+  "word_match": 0.914
+ },
+ "0-02": {
+  "said": "Forty-four boxes and one pickup. Everything bought comes to about fifty to sixty-eight thousand dollars, with the shop time extra.",
+  "heard": "44 boxes and one pickup. Everything bought comes to about $50,000 to $68,000 with the shop time extra.",
+  "word_match": 0.714
+ },
+ "0-03": {
+  "said": "Each chapter is one build stage, in the order it's built.",
+  "heard": "Each chapter is one build stage. In the order it's built.",
+  "word_match": 1.0
+ },
+ "1-00": {
+  "said": "Stage S1 starts with the boxes. They're drawn see-through, so you can see what's inside each one as it arrives on its mock delivery day.",
+  "heard": "Stage S1 starts with the boxes. They're drawn see-through, so you can see what's inside each one as it arrives on its mock delivery day.",
+  "word_match": 0.947
+ },
+ "1-01": {
+  "said": "OSH Cut's flat set isn't shipped: it's collected in Spanish Fork on its ship day.",
+  "heard": "Osh Cut's flat set isn't shipped. It's collected in Spanish Fork on a ship day.",
+  "word_match": 0.944
+ },
+ "1-02": {
+  "said": "Each box is opened, the packing comes out, and every part goes to its own place on the staging tables before anything is installed. Fasteners stay in their bags until their step.",
+  "heard": "Each box is opened, the packing comes out, and every part goes to its own place on the staging tables before anything is installed. Fasteners stay in their bags until their step.",
+  "word_match": 1.0
+ },
+ "2-00": {
+  "said": "The frame, from bare extrusion. The members go down first, then the brackets, each with its T-nuts and button-head screws, driven with a four millimeter hex key.",
+  "heard": "the frame from bare extrusion. The members go down first, then the brackets, each with its t-nuts and button head screws, driven with a four millimeter hex key.",
+  "word_match": 1.0
+ },
+ "2-01": {
+  "said": "The first screw of each kind is shown in full. The rest go faster, but every one goes in, and the count matches the parts list.",
+  "heard": "The first screw of each kind is shown in full. The rest go faster, but everyone goes in and the count matches the parts list.",
+  "word_match": 0.941
+ },
+ "2-02": {
+  "said": "Before the frame is fixed, both diagonals are measured: equal diagonals mean a square frame.",
+  "heard": "Before the frame is fixed, both diagonals are measured. Equal diagonals mean a square frame.",
+  "word_match": 1.0
+ },
+ "2-03": {
+  "said": "Each knee brace is built on the table first, with its two pivots, then fitted to the frame.",
+  "heard": "Each knee brace is built on the table first, with its two pivots, then fitted to the frame.",
+  "word_match": 1.0
+ },
+ "2-04": {
+  "said": "Then it's leveled on both rails and shimmed. Only then are the feet screwed to the bench.",
+  "heard": "Then it's leveled on both rails and shimmed. Only then are the feet screwed to the bench.",
+  "word_match": 1.0
+ },
+ "3-00": {
+  "said": "Next, the laser, the cabinet and the optics. Each module is built on the assembly table first: an exploded view, then one part at a time, each named on screen.",
+  "heard": "Next, the laser, the cabinet, and the optics. Each module is built on the assembly table first, an exploded view, then one part at a time, each named on screen.",
+  "word_match": 1.0
+ },
+ "3-01": {
+  "said": "The control cabinet's back panel is laid out and wired on the table before it goes in.",
+  "heard": "The control cabinet's back panel is laid out and wired on the table before it goes in.",
+  "word_match": 1.0
+ },
+ "3-02": {
+  "said": "The scan head, a SCANLAB hurrySCAN, goes onto its flange plate on the table, then up onto the frame.",
+  "heard": "The scan head, a scan lab hurry scan, goes onto its flange plate on the table, then up onto the frame.",
+  "word_match": 0.85
+ },
+ "3-03": {
+  "said": "S1 ends at a hold point: the frame square, level and plumb under load, every joint reached and tight, and nothing energized yet.",
+  "heard": "S1 ends at a hold point. The frame square, level and plumb under load, every joint reached in tight, and nothing energized yet.",
+  "word_match": 0.894
+ },
+ "4-00": {
+  "said": "Stage S2 closes the box around the beam: the window stack, the beam tube and the beam dump, so the laser can run at full power into the dump.",
+  "heard": "Stage S2 closes the box around the beam. The window stack, the beam tube and the beam dump, so the laser can run at full power into the dump.",
+  "word_match": 0.949
+ },
+ "4-01": {
+  "said": "The window stack is built on the table, one ring and window at a time.",
+  "heard": "The window stack is built on the table, one ring and window at a time.",
+  "word_match": 1.0
+ },
+ "4-02": {
+  "said": "Then the beam dump on its stand, and the interlock station.",
+  "heard": "Then the beam dump on its stand and the interlock station.",
+  "word_match": 1.0
+ },
+ "4-03": {
+  "said": "S2's hold point: protective earth, then the interlock chain with the laser's emission inhibited. Its milestone, full power into the dump, is January seventh in the mid case.",
+  "heard": "S-2's hold point, protective earth, then the interlock chain with the laser's emission inhibited. Its milestone, full power into the dump, is January 7th in the mid-case.",
+  "word_match": 0.935
+ },
+ "5-00": {
+  "said": "FT-0 starts with its boxes: the cassette's parts, the gas panel, the cylinders and the monitors.",
+  "heard": "FT-0 starts with its boxes. The cassettes parts, the gas panel, the cylinders and the monitors.",
+  "word_match": 0.778
+ },
+ "5-01": {
+  "said": "The cassette, on the assembly table: the well block on its Macor standoffs, its heaters and thermocouple, the heater plate, the substrate disc and the overflow cup.",
+  "heard": "The cassette on the assembly table, the well block on its Mac or standoffs, its heaters and thermocouple, the heater plate, the substrate disc and the overflow cup.",
+  "word_match": 0.945
+ },
+ "5-02": {
+  "said": "The gas panel is built on the table. Then the argon: the cylinder stand, the cylinders, the regulators, and the hoses only once both of their ends are in place.",
+  "heard": "The gas panel is built on the table, then the argon, the cylinder stand, the cylinders, the regulators, and the hoses only once both of their ends are in place.",
+  "word_match": 1.0
+ },
+ "5-03": {
+  "said": "FT-0's hold point: a gas leak check, the oxygen monitors calibrated, the heater cutout proven, and a hot test with no powder.",
+  "heard": "FT zeros hold point. A gas leak check, the oxygen monitor is calibrated, the heater cut out proven, and a hot test with no powder.",
+  "word_match": 0.76
+ },
+ "5-04": {
+  "said": "Rung two of first light, to scale: twenty-five single tracks, nine millimeters long, over a fifty micron layer of powder.",
+  "heard": "rung 2 of first light to scale, 25 single tracks, 9 mm long, over a 50 micron layer of powder.",
+  "word_match": 0.732
+ },
+ "5-05": {
+  "said": "Slowed a thousand times. The spot is seventy-six microns across. The melt pool, from the model, is about a hundred and twenty microns wide here. These are estimates until the tracks are cut and measured.",
+  "heard": "slowed a thousand times. The spot is 76 microns across. The melt pool from the model is about 120 microns wide here. These are estimates until the tracks are cut and measured.",
+  "word_match": 0.882
+ },
+ "5-06": {
+  "said": "Five powers, five speeds. Each line's width and depth calibrate the model for the cubes.",
+  "heard": "5 powers, 5 speeds. Each line's width and depth calibrate the model for the cubes.",
+  "word_match": 0.875
+ },
+ "6-00": {
+  "said": "FT-1 adds the piston, the hopper and the recoater on its Zaber stage.",
+  "heard": "FT1 adds the piston, the hopper and the recoder on its saber stage.",
+  "word_match": 0.714
+ },
+ "6-01": {
+  "said": "The piston module: the Zaber X-VSR20A, its bracket and the rod-end block.",
+  "heard": "The piston module, the Zabor XVSR20A, its bracket and the rod end block.",
+  "word_match": 0.815
+ },
+ "6-02": {
+  "said": "The forty millimeter hopper and its silicone cord blade. Its slit is being re-cut in PR 418: the close-up at the end of this chapter shows the dose as the fix runs it.",
+  "heard": "the 40 millimeter hopper and its silicone cord blade. Its slit is being recut in PR418. The close-up at the end of this chapter shows the dose as the fix runs it.",
+  "word_match": 0.857
+ },
+ "6-03": {
+  "said": "FT-1's hold point: both stages moved with no powder, then a dry run of the dose and the stroke.",
+  "heard": "FT1's hold point. Both stages moved with no powder, then a dry run of the dose and the stroke.",
+  "word_match": 0.905
+ },
+ "6-04": {
+  "said": "Before every layer, the dose.",
+  "heard": "before every layer of the dose.",
+  "word_match": 0.909
+ },
+ "6-05": {
+  "said": "The hopper goes back to its left park, and the plate steps down thirty microns.",
+  "heard": "The hopper goes back to its left park, and the plate steps down 30 microns.",
+  "word_match": 0.933
+ },
+ "6-06": {
+  "said": "With the new one and a half millimeter slit, it doses parked: a pulse of about a tenth of a second, then the brake, and a quarter second for the heap to choke the slit.",
+  "heard": "With the new one and a half millimeter slit, it doses parked. A pulse of about a tenth of a second, then the brake, and a quarter second for the heap to choke the slit.",
+  "word_match": 1.0
+ },
+ "6-07": {
+  "said": "Then the stroke, with the vibrator off. About nine hundredths of a gram, nearly two layers' worth, from the DEM. The rest goes to the overflow cup.",
+  "heard": "Then the stroke with the vibrator off, about 900 of a gram, nearly two layers worth, from the DEM. The rest goes to the overflow cup.",
+  "word_match": 0.873
+ },
+ "6-08": {
+  "said": "Then the laser: two fifty-five watts at one and a quarter meters a second. Each track is about a hundred and seventy-six microns wide, overlapping the last by seventy-six.",
+  "heard": "Then the laser, 255 watts at 1 and a quarter meters a second. Each track is about 176 microns wide, overlapping the last by 76.",
+  "word_match": 0.737
+ },
+ "6-09": {
+  "said": "Five hundred layers make the fifteen millimeter coupons. The hatch turns sixty-seven degrees each layer.",
+  "heard": "500 layers make the 15-millimeter coupons. The hatch turns 67 degrees each layer.",
+  "word_match": 0.733
+ },
+ "7-00": {
+  "said": "FT-1T3 swaps in the T3 plate for three tensile-bar blanks.",
+  "heard": "F-T1-T3 swaps in the T3 plate for three tensile bar blanks.",
+  "word_match": 0.69
+ },
+ "7-01": {
+  "said": "The T3 cassette is built on the table, the same way as the forty millimeter one.",
+  "heard": "The T3 cassette is built on the table, the same way as the 40mm one.",
+  "word_match": 0.812
+ },
+ "7-02": {
+  "said": "And the T3's hopper, with the one and a half millimeter slit the forty millimeter one is getting.",
+  "heard": "and the T3's hopper. With the one and a half millimeter slit, the 40 millimeter one is getting.",
+  "word_match": 0.872
+ },
+ "7-03": {
+  "said": "The FT-1 checks again, for the swapped cassette, nozzle and hopper.",
+  "heard": "The FT-1 checks again for the swapped cassette, nozzle and hopper.",
+  "word_match": 0.8
+ },
+ "7-04": {
+  "said": "The T3 keeps the moving pulse: the vibrator starts at the left park, the stage follows, and it's braked at fifteen hundredths of a second. About six tenths of a gram, two layers' worth.",
+  "heard": "The T3 keeps the moving pulse. The vibrator starts at the left park, the stage follows, and it's braced at 1,500ths of a second. About six-tenths of a gram, two layers worth.",
+  "word_match": 0.873
+ },
+ "7-05": {
+  "said": "Then three bars, a hundred and four millimeters long. Three hundred sixty-six layers make eleven millimeters.",
+  "heard": "Then three bars, 104 millimeters long. 366 layers make 11 millimeters.",
+  "word_match": 0.571
+ },
+ "8-00": {
+  "said": "FT-1V moves the same cassette into a twelve inch vacuum cube: its frame and plates, the KF fittings, the pump and gauges, and the argon.",
+  "heard": "FT-1V moves the same cassette into a 12-inch vacuum cube. It's frame and plates, the K-F fittings, the pump engages, and the argon.",
+  "word_match": 0.75
+ },
+ "8-01": {
+  "said": "Each brace is built on the table first, with its two pivots.",
+  "heard": "Each brace is built on the table first, with its two pivots.",
+  "word_match": 1.0
+ },
+ "8-02": {
+  "said": "The cube goes together on the table: the frame, its six plates and their O-rings.",
+  "heard": "The cube goes together on the table. The frame, it's six plates and their O-rings.",
+  "word_match": 0.909
+ },
+ "8-03": {
+  "said": "And the same cassette, rebuilt for the cube.",
+  "heard": "and the same cassette rebuilt for the cube.",
+  "word_match": 1.0
+ },
+ "8-04": {
+  "said": "FT-1V's hold point: pump down the closed cube and check its leak rate, then the interlock, gas and heater checks again.",
+  "heard": "FT1V's hold point. Pump down the closed cube and check its leak rate, then the interlock, gas and heater checks again.",
+  "word_match": 0.894
+ },
+ "8-05": {
+  "said": "In the cube, under argon, the same \u00d840 bed, the same parked dose and the same coupons.",
+  "heard": "In the cube, under argon, the same 40mm bed, the same parked dose, and the same coupons.",
+  "word_match": 0.914
+ },
+ "9-00": {
+  "said": "The milestones, mid case: S1's checks on December twenty-eighth, full power into the dump on January seventh, first tracks on the eighth, first coupons on the fifteenth, first bars on the twentieth, and first coupons in the cube on February fifth.",
+  "heard": "the milestone's mid-case. S1's checks on December 28 full power into the dump on January 7, first tracks on the 8, first coupons on the 15, first bars on the 20th, and first coupons in the cube on February 5.",
+  "word_match": 0.782
+ },
+ "9-01": {
+  "said": "Still open: nineteen screws whose hex key is blocked in the model, twenty-four parts the model doesn't yet show held up, and the hopper fix, which isn't merged yet.",
+  "heard": "Still open, 19 screws whose hex key is blocked in the model, 24 parts the model doesn't yet show held up, and the hopper fix, which isn't merged yet.",
+  "word_match": 0.921
+ }
+}

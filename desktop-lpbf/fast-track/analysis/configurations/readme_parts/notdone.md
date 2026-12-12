@@ -11,7 +11,7 @@ State at the end of the run, 01:00 UTC on 2026-12-12. Nothing is still running.
 | Thermal | `FT-0` beyond its heater set point: it has no recoater, piston stage or build cycle in the model. | |
 | Structure | Mesh checks of 36 probe and variant cases, which ran at 12 mm only ([`struct/README.md`](struct/README.md) lists them). The fully bonded frame did not mesh. | Every case in the table has a mesh check; the probes differ from checked cases only in a spring stiffness or a point mass. |
 | Structure | `FT-1V`'s cube and `PR266`'s frame. | |
-| Powder | Any new DEM run: 316L, the Ø40 hopper with a 1.5 mm slot or a shutter, layers of 30 µm or of 50 µm and more. | The powder columns are PR 355's AlSi10Mg results and hand scaling. |
+| Powder | A DEM run of the Ø40 hopper's shutter, of a narrower slit for 316L, of AlSi10Mg with no pulse, of a drier or more cohesive lot, of the return stroke, or of layers of 50 µm and more. Issue 413 ran the re-cut 1.5 mm slit for 316L and three AlSi10Mg lots. | The parked-dose columns are issue 413's DEM; the rest are PR 355's AlSi10Mg results and hand scaling. Whether the shutter doses 316L well is open. |
 | Process | 316L beyond an estimate; optics losses; a keyhole or spatter model. | |
 | `PR266` | Thermal, gas and structure numbers. Its row has only what its own branch reports: cost, schedule, shop hours, power. | The reference machine is compared on cost and time, not on physics. |
 

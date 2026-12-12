@@ -1,0 +1,720 @@
+{
+ "model": "ftctl/interlock_bought.py",
+ "devices": [
+  "estop",
+  "lid_a",
+  "lid_b",
+  "beam_tube",
+  "key",
+  "ts_tube",
+  "ts_window"
+ ],
+ "contacts": 14,
+ "results": [
+  {
+   "relay": "G9SE-201",
+   "laser": "2 loops",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [],
+   "passes": true,
+   "verdict": "PASS"
+  },
+  {
+   "relay": "G9SE-201",
+   "laser": "1 loop + K5",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 17,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "welded:relay output 1"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "G9SE-201",
+   "laser": "1 loop",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 1,
+   "single_fault_undetected": [
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "FAIL"
+  },
+  {
+   "relay": "PNOZ s4",
+   "laser": "2 loops",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [],
+   "passes": true,
+   "verdict": "PASS"
+  },
+  {
+   "relay": "PNOZ s4",
+   "laser": "1 loop + K5",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 17,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "welded:relay output 1"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "PNOZ s4",
+   "laser": "1 loop",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 1,
+   "single_fault_undetected": [
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "FAIL"
+  },
+  {
+   "relay": "PNOZ s4",
+   "laser": "2 loops + 2K",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 19,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [],
+   "passes": true,
+   "verdict": "PASS"
+  },
+  {
+   "relay": "PNOZ s4",
+   "laser": "1 loop + 2K",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 19,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "LG5924",
+   "laser": "2 loops",
+   "devices": 7,
+   "states": 3,
+   "transitions": 786432,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "stuck_closed:estop:ch1",
+    "stuck_closed:estop:ch2",
+    "stuck_closed:lid_a:ch1",
+    "stuck_closed:lid_a:ch2",
+    "stuck_closed:lid_b:ch1",
+    "stuck_closed:lid_b:ch2",
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2",
+    "stuck_closed:key:ch1",
+    "stuck_closed:key:ch2",
+    "stuck_closed:ts_tube:ch1",
+    "stuck_closed:ts_tube:ch2",
+    "stuck_closed:ts_window:ch1",
+    "stuck_closed:ts_window:ch2"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "LG5924",
+   "laser": "1 loop + K5",
+   "devices": 7,
+   "states": 3,
+   "transitions": 786432,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 17,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "stuck_closed:estop:ch1",
+    "stuck_closed:estop:ch2",
+    "stuck_closed:lid_a:ch1",
+    "stuck_closed:lid_a:ch2",
+    "stuck_closed:lid_b:ch1",
+    "stuck_closed:lid_b:ch2",
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2",
+    "stuck_closed:key:ch1",
+    "stuck_closed:key:ch2",
+    "stuck_closed:ts_tube:ch1",
+    "stuck_closed:ts_tube:ch2",
+    "stuck_closed:ts_window:ch1",
+    "stuck_closed:ts_window:ch2",
+    "welded:relay output 1"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "LG5924",
+   "laser": "1 loop",
+   "devices": 7,
+   "states": 3,
+   "transitions": 786432,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 1,
+   "single_fault_undetected": [
+    "stuck_closed:estop:ch1",
+    "stuck_closed:estop:ch2",
+    "stuck_closed:lid_a:ch1",
+    "stuck_closed:lid_a:ch2",
+    "stuck_closed:lid_b:ch1",
+    "stuck_closed:lid_b:ch2",
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2",
+    "stuck_closed:key:ch1",
+    "stuck_closed:key:ch2",
+    "stuck_closed:ts_tube:ch1",
+    "stuck_closed:ts_tube:ch2",
+    "stuck_closed:ts_window:ch1",
+    "stuck_closed:ts_window:ch2",
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "FAIL"
+  },
+  {
+   "relay": "LG5925",
+   "laser": "2 loops",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [],
+   "passes": true,
+   "verdict": "PASS"
+  },
+  {
+   "relay": "LG5925",
+   "laser": "1 loop + K5",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 17,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "welded:relay output 1"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "LG5925",
+   "laser": "1 loop",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 1,
+   "single_fault_undetected": [
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "FAIL"
+  },
+  {
+   "relay": "LG5925",
+   "laser": "2 loops + 2K",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 19,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [],
+   "passes": true,
+   "verdict": "PASS"
+  },
+  {
+   "relay": "LG5925",
+   "laser": "1 loop + 2K",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 19,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "SC10-2roe",
+   "laser": "2 loops",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [],
+   "passes": true,
+   "verdict": "PASS"
+  },
+  {
+   "relay": "SC10-2roe",
+   "laser": "1 loop + K5",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 17,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "welded:relay output 1"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "SC10-2roe",
+   "laser": "1 loop",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 1,
+   "single_fault_undetected": [
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "FAIL"
+  },
+  {
+   "relay": "SC10-2roe",
+   "laser": "2 loops + 2K",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 19,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [],
+   "passes": true,
+   "verdict": "PASS"
+  },
+  {
+   "relay": "SC10-2roe",
+   "laser": "1 loop + 2K",
+   "devices": 7,
+   "states": 4,
+   "transitions": 1048576,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 19,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "no cross-monitoring",
+   "laser": "2 loops",
+   "devices": 7,
+   "states": 3,
+   "transitions": 786432,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "stuck_closed:estop:ch1",
+    "stuck_closed:estop:ch2",
+    "stuck_closed:lid_a:ch1",
+    "stuck_closed:lid_a:ch2",
+    "stuck_closed:lid_b:ch1",
+    "stuck_closed:lid_b:ch2",
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2",
+    "stuck_closed:key:ch1",
+    "stuck_closed:key:ch2",
+    "stuck_closed:ts_tube:ch1",
+    "stuck_closed:ts_tube:ch2",
+    "stuck_closed:ts_window:ch1",
+    "stuck_closed:ts_window:ch2"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "no cross-monitoring",
+   "laser": "1 loop + K5",
+   "devices": 7,
+   "states": 3,
+   "transitions": 786432,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 17,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "stuck_closed:estop:ch1",
+    "stuck_closed:estop:ch2",
+    "stuck_closed:lid_a:ch1",
+    "stuck_closed:lid_a:ch2",
+    "stuck_closed:lid_b:ch1",
+    "stuck_closed:lid_b:ch2",
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2",
+    "stuck_closed:key:ch1",
+    "stuck_closed:key:ch2",
+    "stuck_closed:ts_tube:ch1",
+    "stuck_closed:ts_tube:ch2",
+    "stuck_closed:ts_window:ch1",
+    "stuck_closed:ts_window:ch2",
+    "welded:relay output 1"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "no cross-monitoring",
+   "laser": "1 loop",
+   "devices": 7,
+   "states": 3,
+   "transitions": 786432,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 16,
+   "single_fault_unsafe": 1,
+   "single_fault_undetected": [
+    "stuck_closed:estop:ch1",
+    "stuck_closed:estop:ch2",
+    "stuck_closed:lid_a:ch1",
+    "stuck_closed:lid_a:ch2",
+    "stuck_closed:lid_b:ch1",
+    "stuck_closed:lid_b:ch2",
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2",
+    "stuck_closed:key:ch1",
+    "stuck_closed:key:ch2",
+    "stuck_closed:ts_tube:ch1",
+    "stuck_closed:ts_tube:ch2",
+    "stuck_closed:ts_window:ch1",
+    "stuck_closed:ts_window:ch2",
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "FAIL"
+  },
+  {
+   "relay": "no cross-monitoring",
+   "laser": "2 loops + 2K",
+   "devices": 7,
+   "states": 3,
+   "transitions": 786432,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 19,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "stuck_closed:estop:ch1",
+    "stuck_closed:estop:ch2",
+    "stuck_closed:lid_a:ch1",
+    "stuck_closed:lid_a:ch2",
+    "stuck_closed:lid_b:ch1",
+    "stuck_closed:lid_b:ch2",
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2",
+    "stuck_closed:key:ch1",
+    "stuck_closed:key:ch2",
+    "stuck_closed:ts_tube:ch1",
+    "stuck_closed:ts_tube:ch2",
+    "stuck_closed:ts_window:ch1",
+    "stuck_closed:ts_window:ch2"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  },
+  {
+   "relay": "no cross-monitoring",
+   "laser": "1 loop + 2K",
+   "devices": 7,
+   "states": 3,
+   "transitions": 786432,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 19,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected": [
+    "stuck_closed:estop:ch1",
+    "stuck_closed:estop:ch2",
+    "stuck_closed:lid_a:ch1",
+    "stuck_closed:lid_a:ch2",
+    "stuck_closed:lid_b:ch1",
+    "stuck_closed:lid_b:ch2",
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2",
+    "stuck_closed:key:ch1",
+    "stuck_closed:key:ch2",
+    "stuck_closed:ts_tube:ch1",
+    "stuck_closed:ts_tube:ch2",
+    "stuck_closed:ts_window:ch1",
+    "stuck_closed:ts_window:ch2",
+    "welded:relay output 1",
+    "welded:relay output 2"
+   ],
+   "passes": false,
+   "verdict": "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)"
+  }
+ ],
+ "glovebox_devices": [
+  "estop",
+  "lid_a",
+  "lid_b",
+  "beam_tube",
+  "key",
+  "ts_tube",
+  "ts_window",
+  "window_cover",
+  "glove_cap_1",
+  "glove_cap_2"
+ ],
+ "glovebox": [
+  {
+   "relay": "G9SE-201",
+   "laser": "2 loops",
+   "devices": 10,
+   "states": 4,
+   "transitions": 67108864,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 22,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected_alone": [],
+   "masked_when_both_caps_open_together": [
+    "stuck_closed:glove_cap_1:ch1",
+    "stuck_closed:glove_cap_1:ch2",
+    "stuck_closed:glove_cap_2:ch1",
+    "stuck_closed:glove_cap_2:ch2"
+   ],
+   "passes": true
+  },
+  {
+   "relay": "LG5925",
+   "laser": "2 loops",
+   "devices": 10,
+   "states": 4,
+   "transitions": 67108864,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "single_faults": 22,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected_alone": [],
+   "masked_when_both_caps_open_together": [
+    "stuck_closed:glove_cap_1:ch1",
+    "stuck_closed:glove_cap_1:ch2",
+    "stuck_closed:glove_cap_2:ch1",
+    "stuck_closed:glove_cap_2:ch2"
+   ],
+   "passes": true
+  }
+ ],
+ "own_inputs": {
+  "glovebox": {
+   "relay": "SC10-2roe",
+   "laser": "2 loops",
+   "inputs": 4,
+   "devices": 10,
+   "states": 18,
+   "transitions": 73728,
+   "contact_level": false,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "groups": [
+    [
+     "estop",
+     "lid_a",
+     "lid_b",
+     "beam_tube",
+     "key",
+     "ts_tube",
+     "ts_window"
+    ],
+    [
+     "window_cover"
+    ],
+    [
+     "glove_cap_1"
+    ],
+    [
+     "glove_cap_2"
+    ]
+   ],
+   "single_faults": 22,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected_alone": [],
+   "masked_when_both_caps_open_together": [],
+   "masked_when_cover_and_caps_open_together": [],
+   "passes": true,
+   "cross_check_contact_level": {
+    "groups": [
+     [
+      "estop",
+      "lid_a"
+     ],
+     [
+      "glove_cap_1"
+     ],
+     [
+      "glove_cap_2"
+     ]
+    ],
+    "by_inputs": {
+     "relay": "SC10-2roe",
+     "laser": "2 loops",
+     "inputs": 3,
+     "devices": 4,
+     "states": 10,
+     "transitions": 10240,
+     "contact_level": false,
+     "emission_reachable": true,
+     "emission_with_a_contact_open": 0,
+     "outputs_closed_without_reset": 0
+    },
+    "by_contacts": {
+     "relay": "SC10-2roe",
+     "laser": "2 loops",
+     "inputs": 3,
+     "devices": 4,
+     "states": 10,
+     "transitions": 40960,
+     "contact_level": true,
+     "emission_reachable": true,
+     "emission_with_a_contact_open": 0,
+     "outputs_closed_without_reset": 0
+    },
+    "same": true
+   }
+  },
+  "beam_tube": {
+   "service_demand": [
+    "lid_a",
+    "beam_tube"
+   ],
+   "groups": [
+    [
+     "estop",
+     "lid_a",
+     "lid_b",
+     "key",
+     "ts_tube",
+     "ts_window"
+    ],
+    [
+     "beam_tube"
+    ]
+   ],
+   "own_input_unsafe": 0,
+   "own_input_masked": [],
+   "series_masked": [
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2"
+   ]
+  }
+ }
+}

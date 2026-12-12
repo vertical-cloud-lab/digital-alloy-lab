@@ -16,6 +16,7 @@
 | `L1v1.amps` | 8.8 | listed | video/decision/data/lasers.csv row L1v1 |
 | `L1v1.lead_weeks` | (10, 12) | estimate | video/decision/data/lasers.csv row L1v1: by quote; probably 10-12 weeks, as IPG's other quote |
 | `L1v2.price` | 4265.7 | listed | video/decision/data/lasers.csv row L1v2: listing price plus the listed shipping |
+| `L1v2.price_high` | 4765.7 | estimate | video/decision/data/lasers.csv row L1v2 (price_with_freight_high: import fees up to $500, an estimate) |
 | `L1v3.price` | 2499.99 | listed | video/decision/data/lasers.csv row L1v3 |
 | `L1v9.price` | 3100.0 | listed | video/decision/data/lasers.csv row L1v9 |
 | `MX120.price` | 49000.0 | listed | video/decision/data/lasers.csv row MX120 |
@@ -88,7 +89,7 @@
 | `xom.hours` | (319.4, 155.8) | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: in_time: all_in_house_h_expected, in_house_h_expected |
 | `xom.in_hand_least` | 2027-01-06 | quoted | video/decision/data/made_parts.csv route e: in_hand_note (Xometry's arrival at its least expensive option, as quoted on Dec 11) |
 | `xom.in_house` | 21690.88 | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: least.all_in_house_usd (the fab plan's hours at $65/h, plus SendCutSend for the sheet pieces) |
-| `xom.in_time` | {'usd': 17225.08, 'xometry': 31, 'sendcutsend': 9, 'made': 34} | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: in_time: the cheapest option that arrives by each piece's need date |
+| `xom.in_time` | {'usd': 17225.08, 'xometry': 31, 'sendcutsend': 9, 'made': 34, 'shop_usd': 9597} | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: in_time: the cheapest option that arrives by each piece's need date |
 | `xom.least` | 15935.58 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: least.all_xometry_usd (cheapest lead time) |
 | `xom.not_priced` | 2 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: not_priced.pieces (the two Macor standoffs) |
 | `xom.pieces` | 74 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: least.pieces (of 76; the two Macor pieces not offered) |

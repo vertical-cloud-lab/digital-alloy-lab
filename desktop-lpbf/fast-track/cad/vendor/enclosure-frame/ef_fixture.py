@@ -484,6 +484,10 @@ JOINTS = [
      "bolts"),
     ("Cabinet stand bracket T-nuts", "Cabinet stand screws", "bracket screws into the T-nuts"),
     ("Cabinet stand bracket T-nuts", "Cabinet stand: two 30 mm", "T-nuts in the uprights' slots"),
+    # #408 x #409: the table's two legs stand on B9 feet too
+    ("Cabinet stand screws", "Cabinet table (#408): two 30 mm", "M8 flat heads in the legs' end bores; bracket screws "
+     "in their slots"),
+    ("Cabinet stand bracket T-nuts", "Cabinet table (#408): two 30 mm", "T-nuts in the legs' slots"),
     # the supplied 1.8 m cord is drawn flat on the bench (ft_electrical.zaber_cords); on site it is laid over the
     # chock's 1/4 in. leg and the 5/8 in. foot plate it crosses (redrawing its route over them: not done, #409)
     ("Zaber 48 V cord", "Laser chocks", "the cord laid over the chock's 1/4 in. leg (drawn flat)"),
