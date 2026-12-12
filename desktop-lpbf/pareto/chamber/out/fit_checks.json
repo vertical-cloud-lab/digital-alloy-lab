@@ -685,5 +685,492 @@
    }
   ],
   "door_top_z": 165.2
+ },
+ "portal16": {
+  "state": "FT-1",
+  "walls_mm": 9.53,
+  "n_angles": {
+   "corner": 12,
+   "head": 11,
+   "foot": 16
+  },
+  "layout": {
+   "corner": [
+    {
+     "side": "-x",
+     "end": "back",
+     "zc": -172.60000000000002
+    },
+    {
+     "side": "-x",
+     "end": "back",
+     "zc": 30.69999999999999
+    },
+    {
+     "side": "-x",
+     "end": "back",
+     "zc": 234.0
+    },
+    {
+     "side": "-x",
+     "end": "front",
+     "zc": -195.0
+    },
+    {
+     "side": "-x",
+     "end": "front",
+     "zc": -90.0
+    },
+    {
+     "side": "-x",
+     "end": "front",
+     "zc": 234.0
+    },
+    {
+     "side": "+x",
+     "end": "back",
+     "zc": -172.60000000000002
+    },
+    {
+     "side": "+x",
+     "end": "back",
+     "zc": 30.69999999999999
+    },
+    {
+     "side": "+x",
+     "end": "back",
+     "zc": 234.0
+    },
+    {
+     "side": "+x",
+     "end": "front",
+     "zc": -195.0
+    },
+    {
+     "side": "+x",
+     "end": "front",
+     "zc": -90.0
+    },
+    {
+     "side": "+x",
+     "end": "front",
+     "zc": 234.0
+    }
+   ],
+   "head": [
+    {
+     "wall": "-x",
+     "c": 50.0
+    },
+    {
+     "wall": "-x",
+     "c": 153.0
+    },
+    {
+     "wall": "+x",
+     "c": -60.47
+    },
+    {
+     "wall": "+x",
+     "c": 50.0
+    },
+    {
+     "wall": "+x",
+     "c": 153.0
+    },
+    {
+     "wall": "back",
+     "c": -142.2
+    },
+    {
+     "wall": "back",
+     "c": -21.5
+    },
+    {
+     "wall": "back",
+     "c": 99.19999999999999
+    },
+    {
+     "wall": "front",
+     "c": -142.2
+    },
+    {
+     "wall": "front",
+     "c": -21.5
+    },
+    {
+     "wall": "front",
+     "c": 99.19999999999999
+    }
+   ],
+   "foot": [
+    {
+     "wall": "-x",
+     "c": -125.0
+    },
+    {
+     "wall": "-x",
+     "c": -10.766666666666666
+    },
+    {
+     "wall": "-x",
+     "c": 103.46666666666667
+    },
+    {
+     "wall": "-x",
+     "c": 217.7
+    },
+    {
+     "wall": "+x",
+     "c": -125.0
+    },
+    {
+     "wall": "+x",
+     "c": -10.766666666666666
+    },
+    {
+     "wall": "+x",
+     "c": 103.46666666666667
+    },
+    {
+     "wall": "+x",
+     "c": 217.7
+    },
+    {
+     "wall": "back",
+     "c": -193.0
+    },
+    {
+     "wall": "back",
+     "c": -78.66666666666667
+    },
+    {
+     "wall": "back",
+     "c": 35.66666666666666
+    },
+    {
+     "wall": "back",
+     "c": 150.0
+    },
+    {
+     "wall": "front",
+     "c": -193.0
+    },
+    {
+     "wall": "front",
+     "c": -78.66666666666667
+    },
+    {
+     "wall": "front",
+     "c": 35.66666666666666
+    },
+    {
+     "wall": "front",
+     "c": 150.0
+    }
+   ]
+  },
+  "angle_clashes": [
+   {
+    "a": "Portal foot angle +x 218",
+    "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+    "volume_mm3": 217.3
+   },
+   {
+    "a": "Portal foot angle +x 218",
+    "b": "Exhaust HEPA cradle (made: 6061, a V on the bench)",
+    "volume_mm3": 5400.7
+   }
+  ],
+  "angle_own_overlaps": [],
+  "angle_head_contacts": [],
+  "angle_flexible_routing": [
+   {
+    "a": "Portal foot angle -x 218",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 997.5
+   },
+   {
+    "a": "Portal foot angle +x -125",
+    "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "volume_mm3": 603.5
+   },
+   {
+    "a": "Portal foot angle front -193",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 1374.8
+   },
+   {
+    "a": "Portal foot angle front -79",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 988.7
+   }
+  ],
+  "angle_bench_items": [
+   {
+    "a": "Portal edge angle +x/back z-173",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
+    "volume_mm3": 14626.0
+   },
+   {
+    "a": "Portal edge angle +x/back z-173",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window",
+    "volume_mm3": 230.5
+   },
+   {
+    "a": "Portal edge angle +x/back z-173",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display",
+    "volume_mm3": 96.9
+   },
+   {
+    "a": "Portal foot angle back -79",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "volume_mm3": 60483.8
+   },
+   {
+    "a": "Portal foot angle back 36",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4",
+    "volume_mm3": 1852.1
+   },
+   {
+    "a": "Portal foot angle back 36",
+    "b": "OX-6 stand (made: 6061 angle on the bench)",
+    "volume_mm3": 6209.7
+   },
+   {
+    "a": "Portal foot angle back 36",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "volume_mm3": 20645.1
+   },
+   {
+    "a": "Portal foot angle back 150",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4",
+    "volume_mm3": 6825.2
+   },
+   {
+    "a": "Portal foot angle back 150",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
+    "volume_mm3": 13990.3
+   },
+   {
+    "a": "Portal foot angle back 150",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille",
+    "volume_mm3": 25.7
+   },
+   {
+    "a": "Portal foot angle back 150",
+    "b": "OX-6 stand (made: 6061 angle on the bench)",
+    "volume_mm3": 25969.0
+   }
+  ],
+  "angle_rigid_lines": [],
+  "beam": [
+   {
+    "part": "Portal edge angle -x/back z-173",
+    "hit_mm3": 0.0,
+    "clearance_mm": 289.5
+   },
+   {
+    "part": "Portal edge angle -x/back z31",
+    "hit_mm3": 0.0,
+    "clearance_mm": 262.3
+   },
+   {
+    "part": "Portal edge angle -x/back z234",
+    "hit_mm3": 0.0,
+    "clearance_mm": 289.9
+   },
+   {
+    "part": "Portal edge angle -x/front z-195",
+    "hit_mm3": 0.0,
+    "clearance_mm": 254.1
+   },
+   {
+    "part": "Portal edge angle -x/front z-90",
+    "hit_mm3": 0.0,
+    "clearance_mm": 212.5
+   },
+   {
+    "part": "Portal edge angle -x/front z234",
+    "hit_mm3": 0.0,
+    "clearance_mm": 216.0
+   },
+   {
+    "part": "Portal edge angle +x/back z-173",
+    "hit_mm3": 0.0,
+    "clearance_mm": 263.4
+   },
+   {
+    "part": "Portal edge angle +x/back z31",
+    "hit_mm3": 0.0,
+    "clearance_mm": 233.1
+   },
+   {
+    "part": "Portal edge angle +x/back z234",
+    "hit_mm3": 0.0,
+    "clearance_mm": 261.3
+   },
+   {
+    "part": "Portal edge angle +x/front z-195",
+    "hit_mm3": 0.0,
+    "clearance_mm": 231.6
+   },
+   {
+    "part": "Portal edge angle +x/front z-90",
+    "hit_mm3": 0.0,
+    "clearance_mm": 185.0
+   },
+   {
+    "part": "Portal edge angle +x/front z234",
+    "hit_mm3": 0.0,
+    "clearance_mm": 185.3
+   },
+   {
+    "part": "Portal head angle -x 50",
+    "hit_mm3": 0.0,
+    "clearance_mm": 181.0
+   },
+   {
+    "part": "Portal head angle -x 153",
+    "hit_mm3": 0.0,
+    "clearance_mm": 212.5
+   },
+   {
+    "part": "Portal head angle +x -60",
+    "hit_mm3": 0.0,
+    "clearance_mm": 138.5
+   },
+   {
+    "part": "Portal head angle +x 50",
+    "hit_mm3": 0.0,
+    "clearance_mm": 138.8
+   },
+   {
+    "part": "Portal head angle +x 153",
+    "hit_mm3": 0.0,
+    "clearance_mm": 178.1
+   },
+   {
+    "part": "Portal head angle back -142",
+    "hit_mm3": 0.0,
+    "clearance_mm": 234.8
+   },
+   {
+    "part": "Portal head angle back -22",
+    "hit_mm3": 0.0,
+    "clearance_mm": 223.2
+   },
+   {
+    "part": "Portal head angle back 99",
+    "hit_mm3": 0.0,
+    "clearance_mm": 225.3
+   },
+   {
+    "part": "Portal head angle front -142",
+    "hit_mm3": 0.0,
+    "clearance_mm": 118.1
+   },
+   {
+    "part": "Portal head angle front -22",
+    "hit_mm3": 0.0,
+    "clearance_mm": 92.6
+   },
+   {
+    "part": "Portal head angle front 99",
+    "hit_mm3": 0.0,
+    "clearance_mm": 97.4
+   },
+   {
+    "part": "Portal foot angle -x -125",
+    "hit_mm3": 0.0,
+    "clearance_mm": 308.4
+   },
+   {
+    "part": "Portal foot angle -x -11",
+    "hit_mm3": 0.0,
+    "clearance_mm": 302.3
+   },
+   {
+    "part": "Portal foot angle -x 103",
+    "hit_mm3": 0.0,
+    "clearance_mm": 303.1
+   },
+   {
+    "part": "Portal foot angle -x 218",
+    "hit_mm3": 0.0,
+    "clearance_mm": 331.7
+   },
+   {
+    "part": "Portal foot angle +x -125",
+    "hit_mm3": 0.0,
+    "clearance_mm": 281.6
+   },
+   {
+    "part": "Portal foot angle +x -11",
+    "hit_mm3": 0.0,
+    "clearance_mm": 274.9
+   },
+   {
+    "part": "Portal foot angle +x 103",
+    "hit_mm3": 0.0,
+    "clearance_mm": 275.8
+   },
+   {
+    "part": "Portal foot angle +x 218",
+    "hit_mm3": 0.0,
+    "clearance_mm": 307.0
+   },
+   {
+    "part": "Portal foot angle back -193",
+    "hit_mm3": 0.0,
+    "clearance_mm": 340.3
+   },
+   {
+    "part": "Portal foot angle back -79",
+    "hit_mm3": 0.0,
+    "clearance_mm": 328.0
+   },
+   {
+    "part": "Portal foot angle back 36",
+    "hit_mm3": 0.0,
+    "clearance_mm": 328.0
+   },
+   {
+    "part": "Portal foot angle back 150",
+    "hit_mm3": 0.0,
+    "clearance_mm": 331.5
+   },
+   {
+    "part": "Portal foot angle front -193",
+    "hit_mm3": 0.0,
+    "clearance_mm": 291.5
+   },
+   {
+    "part": "Portal foot angle front -79",
+    "hit_mm3": 0.0,
+    "clearance_mm": 277.0
+   },
+   {
+    "part": "Portal foot angle front 36",
+    "hit_mm3": 0.0,
+    "clearance_mm": 277.0
+   },
+   {
+    "part": "Portal foot angle front 150",
+    "hit_mm3": 0.0,
+    "clearance_mm": 281.1
+   }
+  ],
+  "lid_swing_with_angles": {
+   "first_contact": {
+    "angle_deg": 25.0,
+    "contacts": [
+     "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1) / Portal head plate (12.7 mm 6061)"
+    ]
+   },
+   "last_free_deg": 24.0
+  },
+  "seconds": 206,
+  "utc": "2026-12-12 10:08"
  }
 }

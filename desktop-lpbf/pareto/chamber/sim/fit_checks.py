@@ -5,6 +5,8 @@ Saginaw's STEP. This script swaps parts of it for the alternatives and runs the 
 OCC boolean interference (a clash is a common volume over ft_checks.VOL_TOL), the beam cone (ft_model.beam_cone) and
 the lid's swing as an FCL sweep (ft_checks.fcl_sweep, as ft_checks.door_swing does it).
 
+  portal16  CH-16 as costed: 3/8 in. walls and the 39 angles of frame_fea.angle_layout() as L-sections, against FT-1's
+            parts, the beam cone, the lid's swing and each other.
   portal    CH-16: the bolted plate portal of frame_fea.py (FT1_PORTAL, with its front frame) in place of FT-1's gantry (parts.csv E4) and
             head mount (MK-09): the portal's plates against every other part, the beam cone against the plates, and
             the lid's swing with the plates in the way.
@@ -79,12 +81,13 @@ def box(x0, x1, y0, y1, z0, z1):
     return cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, cq.Vector(x0, y0, z0))
 
 
-def portal_parts():
+def portal_parts(tw=12.7):
+    """The portal's five plates in FT-1's frame; tw: the walls' thickness (the head plate stays 12.7 mm)."""
     import frame_fea as F
     g = F.FT1_PORTAL
-    t = 12.7
+    t = tw
     xn, xw, yb, yf, zb = g["xn"], g["xw"], g["yb"] + AXIS_Y, g["yf"] + AXIS_Y, g["zb"]
-    zt0 = HEAD_BOTTOM - t
+    zt0 = HEAD_BOTTOM - 12.7
     out = []
     for sx in (-1, 1):
         x0 = xw if sx > 0 else -xn - t
@@ -95,10 +98,55 @@ def portal_parts():
     out.append(P_("Portal front frame (12.7 mm 6061)", box(-xn, xw, yf, yf + t, zb, zt0).cut(box(o[0], o[1], yf - 1, yf + t + 1, o[2], o[3]))))
     n = g["notch"]
     hp = (box(-xn - t, xw + t, yf, yb, zt0, HEAD_BOTTOM)
-          .cut(cq.Solid.makeCylinder(62.5, t + 2, cq.Vector(0, AXIS_Y, zt0 - 1)))
+          .cut(cq.Solid.makeCylinder(62.5, 12.7 + 2, cq.Vector(0, AXIS_Y, zt0 - 1)))
           .cut(box(n[0], n[1], n[2] + AXIS_Y, n[3] + AXIS_Y, zt0 - 1, HEAD_BOTTOM + 1)))
     out.append(P_("Portal head plate (12.7 mm 6061)", hp))
     return out
+
+
+def angle_parts(tw):
+    """The portal's angles (frame_fea.angle_layout, the layout the FEA and the plates' holes use) as 2 x 2 x 1/4 in.
+    L-sections ANG_L long, in FT-1's frame: inside at the four vertical corners and under the head plate, outside at the
+    feet."""
+    import frame_fea as F
+    g = F.FT1_PORTAL
+    t = tw
+    xn, xw, yb, yf, zb = g["xn"], g["xw"], g["yb"] + AXIS_Y, g["yf"] + AXIS_Y, g["zb"]
+    zt0 = HEAD_BOTTOM - 12.7
+    n = g["notch"]
+    lay = F.angle_layout(xn, xw, yb, yf, zb, zt0, t, (n[0], n[1], n[2] + AXIS_Y, n[3] + AXIS_Y), slot=(-100.0 + AXIS_Y, 100.0 + AXIS_Y, -40.0, 180.0))
+    A, T, L2 = F.ANG_LEG, F.ANG_T, F.ANG_L / 2.0
+    yib, yif = yb - t, yf + t
+
+    def lbox(x0, x1, y0, y1, z0, z1):
+        return box(min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), min(z0, z1), max(z0, z1))
+
+    out = []
+    for a in lay["corner"]:
+        x0, sx = (-xn, 1.0) if a["side"] == "-x" else (xw, -1.0)
+        y0, sy = (yib, -1.0) if a["end"] == "back" else (yif, 1.0)
+        z0, z1 = a["zc"] - L2, a["zc"] + L2
+        sh = lbox(x0, x0 + sx * T, y0, y0 + sy * A, z0, z1).fuse(lbox(x0, x0 + sx * A, y0, y0 + sy * T, z0, z1))
+        out.append(P_(f"Portal edge angle {a['side']}/{a['end']} z{a['zc']:.0f}", sh))
+    for a in lay["head"]:
+        c, w = a["c"], a["wall"]
+        if w in ("-x", "+x"):
+            x0, sx = (-xn, 1.0) if w == "-x" else (xw, -1.0)
+            sh = lbox(x0, x0 + sx * T, c - L2, c + L2, zt0 - A, zt0).fuse(lbox(x0, x0 + sx * A, c - L2, c + L2, zt0 - T, zt0))
+        else:
+            y0, sy = (yib, -1.0) if w == "back" else (yif, 1.0)
+            sh = lbox(c - L2, c + L2, y0, y0 + sy * T, zt0 - A, zt0).fuse(lbox(c - L2, c + L2, y0, y0 + sy * A, zt0 - T, zt0))
+        out.append(P_(f"Portal head angle {w} {c:.0f}", sh))
+    for a in lay["foot"]:
+        c, w = a["c"], a["wall"]
+        if w in ("-x", "+x"):
+            x0, sx = (-xn - t, -1.0) if w == "-x" else (xw + t, 1.0)
+            sh = lbox(x0, x0 + sx * T, c - L2, c + L2, zb, zb + A).fuse(lbox(x0, x0 + sx * A, c - L2, c + L2, zb, zb + T))
+        else:
+            y0, sy = (yb, 1.0) if w == "back" else (yf, -1.0)
+            sh = lbox(c - L2, c + L2, y0, y0 + sy * T, zb, zb + A).fuse(lbox(c - L2, c + L2, y0, y0 + sy * A, zb, zb + T))
+        out.append(P_(f"Portal foot angle {w} {c:.0f}", sh))
+    return out, lay
 
 
 _BB = {}
@@ -199,6 +247,29 @@ def run_portal(R):
                        seconds=round(time.time() - t0), utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime()))
 
 
+def run_portal16(R, tw=9.53):
+    """CH-16 as costed: the portal with 3/8 in. walls and its 39 angles, against FT-1's parts, the beam cone and the
+    lid's swing; and the portal's own parts against each other (the angles must touch the plates, not cut into them)."""
+    t0 = time.time()
+    parts = built()
+    kept = [p for p in parts if getattr(p, "pid", "") not in REPLACED_BY_PORTAL]
+    pp = portal_parts(tw)
+    ang, lay = angle_parts(tw)
+    own = clashes_of(ang, pp) + [c for c in clashes_of(ang, ang) if c["a"] < c["b"]]
+    cl = clashes_of(ang, kept)
+    contacts = [c for c in cl if c["b"].startswith(("SCANLAB hurrySCAN", "LINOS"))]
+    cl = [c for c in cl if c not in contacts]
+    flex = [c for c in cl if any(f in c["b"] for f in FLEX)]
+    moved = [c for c in cl if c["b"].startswith(MOVED) and c not in flex]
+    through = [c for c in cl if c["b"].startswith(THROUGH) and c not in flex]
+    cl = [c for c in cl if c not in flex and c not in moved and c not in through]
+    swing = lid_swing(kept, pp + ang)
+    R["portal16"] = dict(state=STATE, walls_mm=tw, n_angles={k: len(v) for k, v in lay.items()}, layout=lay,
+                         angle_clashes=cl, angle_own_overlaps=own, angle_head_contacts=contacts, angle_flexible_routing=flex,
+                         angle_bench_items=moved, angle_rigid_lines=through, beam=beam_hits(ang), lid_swing_with_angles=swing,
+                         seconds=round(time.time() - t0), utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime()))
+
+
 def wiegmann_parts(step_path, label):
     shp = cq.importers.importStep(step_path)
     sol = shp.solids().vals()
@@ -295,6 +366,22 @@ def write_md(R):
               f"- **Lid swing** (cables and hoses taken as flexible): free to {p['lid_swing_with_portal']['last_free_deg']:.0f}° with the portal "
               f"(FT-1 with its gantry: {p['lid_swing_ft1_gantry']['last_free_deg']:.0f}°)"
               + (f"; first contact {p['lid_swing_with_portal']['first_contact']['contacts'][:3]}" if p['lid_swing_with_portal']['first_contact'] else ""), ""]
+    q = R.get("portal16")
+    if q:
+        bmin = min(q["beam"], key=lambda b: b["clearance_mm"]) if q["beam"] else None
+        L += ["## CH-16 as costed: 3/8 in. walls and the portal's angles", "",
+              f"The {sum(q['n_angles'].values())} angles of `frame_fea.angle_layout()` (the layout the FEA and the plates' holes use) as 2 x 2 x 1/4 in. "
+              f"L-sections 100 mm long: {q['n_angles']['corner']} at the vertical corners, {q['n_angles']['head']} under the head plate (2 on the -x wall, "
+              f"behind the notch for the input-mirror block), {q['n_angles']['foot']} at the feet. Walls {q['walls_mm']} mm; the plates' checks are above.", "",
+              f"- **Angles against rigid FT-1 parts:** {len(q['angle_clashes'])}" + (": " + "; ".join(f"{c['a']} / {c['b']} ({c['volume_mm3']} mm³)" for c in q["angle_clashes"][:12]) if q["angle_clashes"] else "."),
+              f"- **Angles against bench items that move anyway, cables and hoses, rigid lines:** {len(q['angle_bench_items'])}, {len(q['angle_flexible_routing'])}, {len(q['angle_rigid_lines'])}"
+              + (" (" + "; ".join(sorted({c['a'] + ' / ' + c['b'][:40] for c in q['angle_flexible_routing'] + q['angle_rigid_lines']}))[:600] + ")" if q['angle_flexible_routing'] or q['angle_rigid_lines'] else "") + ".",
+              f"- **Angles cutting into the plates or each other** (they should only touch): {len(q['angle_own_overlaps'])}"
+              + (": " + "; ".join(f"{c['a']} / {c['b']} ({c['volume_mm3']} mm³)" for c in q["angle_own_overlaps"][:10]) if q["angle_own_overlaps"] else "."),
+              f"- **Beam cone against the angles:** " + (f"none inside; the nearest is {bmin['part']}, {bmin['clearance_mm']} mm clear" if bmin and all(b['hit_mm3'] == 0 for b in q['beam'])
+                                                       else "; ".join(f"{b['part']}: {b['hit_mm3']} mm³" for b in q['beam'] if b['hit_mm3'])),
+              f"- **Lid swing with the plates and the angles:** free to {q['lid_swing_with_angles']['last_free_deg']:.0f}°"
+              + (f"; first contact {q['lid_swing_with_angles']['first_contact']['contacts'][:3]}" if q['lid_swing_with_angles']['first_contact'] else ""), ""]
     for k, w in R.items():
         if not k.startswith("wiegmann_"):
             continue
@@ -323,6 +410,11 @@ def main():
         JSON.write_text(json.dumps(R, indent=1, default=str))
         write_md(R)
         print("portal done", flush=True)
+    if "portal16" in args:
+        run_portal16(R)
+        JSON.write_text(json.dumps(R, indent=1, default=str))
+        write_md(R)
+        print("portal16 done", flush=True)
     if "wiegmann" in args:
         for path in args[args.index("wiegmann") + 1:]:
             run_wiegmann(R, [path])
