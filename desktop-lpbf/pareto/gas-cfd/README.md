@@ -7,7 +7,7 @@ Pareto runs.
 ## Answer
 
 **Don't buy a jet nozzle. Have an even slot laser-cut or printed to the sweep's best shape: 128 mm wide for the T3,
-55 mm wide for the Ø40.**
+55 mm wide for the Ø40. Run it 10 % over its design flow.**
 
 - **The bought jets fail.** No stock air knife, flat-fan row or drilled-hole row gave a good sheet over the T3 bed.
   Each was worse than the current nozzle on fume, on shear, or on both.
@@ -30,8 +30,14 @@ Pareto runs.
   - they put 91–93 % of the plate, and all of the build area, at 2.5 m/s, with 0.086–0.088 Pa over the build area;
   - but the plate's rim beside the slot's ends reaches 0.101 / 0.113 / 0.119 Pa on the coarse, medium and fine
     meshes (0.124 Pa extrapolated): the 0.118 Pa lift threshold.
+- **Run either recipe 10 % over its design flow** (110 L/min on the T3, 47 L/min on the Ø40), and meter the argon.
+  - Both recipes sit just over 2.5 m/s. In 2D, 10 % less argon, or the slot's floor 0.5 mm proud of the deck, slows
+    the sheet 5–10 % and takes most of the plate under 2.5 m/s.
+  - In 3D at the higher flows, the whole plate is at 2.5 m/s on every mesh, and the peak rises about 15 %:
+    0.088–0.093 Pa on the Ø40 (0.099 Pa extrapolated) and 0.089–0.094 Pa on the T3. That is still under the lift
+    threshold.
 
-Every number below is from a three-mesh study in [`out/studies/`](out/studies/); the tables are in
+Every number below is from a study of three or four meshes in [`out/studies/`](out/studies/); the tables are in
 [`out/report.md`](out/report.md).
 
 1. **The bought jets fail.**
@@ -184,7 +190,19 @@ Every number below is from a three-mesh study in [`out/studies/`](out/studies/);
 
    So set the argon 10 % over the design point (110 L/min on the T3, 47 L/min on the Ø40), meter it with a
    mass-flow controller or a calibrated rotameter, and keep the slot's floor flush with the deck (a 0.5 mm step
-   costs 5 % of the sheet). The 3D cases at those flows are below.
+   costs 5 % of the sheet). In 3D at those flows, on the three lower meshes:
+   - **The Ø40 recipe at 47.3 L/min** ([`GAS-D40-OPT-OSHCUT-47`](options.csv);
+     [`OPT_D40_47`](out/studies/OPT_D40_47.json)) puts the whole plate at 2.5 m/s on all three meshes. The mean is
+     2.84–2.87 m/s, and the slowest point is 2.66–2.72 m/s. It peaks at 0.088 / 0.091 / 0.093 Pa (GCI 8 %;
+     0.099 Pa extrapolated), against 0.076 / 0.079 / 0.081 Pa at 43 L/min, and catches all the fume.
+   - **The T3 recipe at 110 L/min** ([`GAS-T3-OPT-PERF-LASER-110`](options.csv);
+     [`OPT_T3_110`](out/studies/OPT_T3_110.json)): puts the whole plate at 2.5 m/s on all three
+     meshes, against 69 / 76 % on the coarse and medium meshes at 100 L/min. The mean is 2.79–2.82 m/s, and the
+     slowest point is 2.53–2.59 m/s. It peaks at 0.089 / 0.091 / 0.094 Pa at the plate's front corner, 15 % over
+     100 L/min on the matching meshes, which puts the fine mesh at about 0.095 Pa. It catches all the fume, and
+     3.9–4.4 % of the AlSi10Mg spatter falls back on the bars.
+
+   Even a 10 % shortfall from these settings leaves the sheet at about the design point.
 
 ![Wall shear on the bed for the current slot, the even slot and the sweep's best, fine meshes](out/fig_shear_T3.png)
 
@@ -202,6 +220,8 @@ prices are expected costs with Provo tax, and the rows marked `estimate` in the 
 |---|---|---|---|---|---|---|---|---|---|---|
 | `GAS-T3-OPT-DMLS` | T3 | 207 | 16 | 100.0 | 0.083 / 0.076 | 82 | 100.0 | 4.5 | 2.0 | yes |
 | `GAS-T3-OPT-PERF-LASER` | T3 | 307 | 7 | 100.0 | 0.083 / 0.076 | 82 | 100.0 | 4.5 | 1.7 | yes |
+| `GAS-T3-OPT-DMLS-110` | T3 | 207 | 16 | 110.0 | 0.094 / 0.086 | 100 | 100.0 | 4.4 | 2.4 | yes |
+| `GAS-T3-OPT-PERF-LASER-110` | T3 | 307 | 7 | 110.0 | 0.094 / 0.086 | 100 | 100.0 | 4.4 | 1.7 | yes |
 | `GAS-T3-PERF128-LASER` | T3 | 295 | 7 | 91.7 | 0.105 / 0.105 | 79 | 99.8 | 5.9 | 1.7 | yes |
 | `GAS-T3-EVEN-DMLS` | T3 | 207 | 16 | 86.0 | 0.122 / 0.105 | 79 | 99.6 | 5.9 | 1.5 | yes |
 | `GAS-T3-PERF-LASER` | T3 | 284 | 7 | 86.0 | 0.122 / 0.105 | 79 | 99.6 | 5.9 | 1.7 | yes |
@@ -217,6 +237,7 @@ prices are expected costs with Provo tax, and the rows marked `estimate` in the 
 | `GAS-D40-OPT-OSHCUT` | D40 | 164 | 7 | 43.0 | 0.083 / 0.072 | 99 | 100.0 | 1.7 | 1.7 | yes |
 | `GAS-D40-MK11-OSHCUT` | D40 | 110 | 5 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
 | `GAS-D40-MK11-XOMETRY` | D40 | 540 | 10 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
+| `GAS-D40-OPT-OSHCUT-47` | D40 | 164 | 7 | 47.3 | 0.093 / 0.082 | 100 | 100.0 | 1.1 | 1.7 | yes |
 | `GAS-D40-MK11-OSHCUT-32` | D40 | 110 | 5 | 32.4 | 0.119 / 0.087 | 93 | 98.1 | 1.8 | 2.0 | yes |
 | `GAS-D25-OPT-OSHCUT` | D25 | 164 | 7 | 43.0 | 0.067 / 0.064 | 100 | 100.0 | 0.4 | 1.7 | yes |
 | `GAS-D25-MK11-OSHCUT` | D25 | 110 | 5 | 27.0 | 0.067 / 0.066 | 0 | 100.0 | 0.9 | 1.5 | yes |
@@ -304,8 +325,8 @@ one with [`surrogate.py`](surrogate.py):
   repo's measured exit profile; a row of round or flat-fan jets; an air knife as a 0.6 mm slot with the knife's
   momentum). The collector's opening draws the same flow evenly. The solver set-up is the repo's
   ([`make_case.py`](../../fast-track/analysis/cfd/make_case.py)): steady `simpleFoam`, k-ω SST, argon at 1.65 kg/m³ and 22.6 µPa s, the first cell
-  at y+ < 1 on the bed, except under the air knife's 50 m/s jet (y+ 1.7–2.7) and at the sweep's best's flush exit on its
-  coarse mesh (1.3). Chamber: FT-1's Saginaw box (398 × 296 mm inside, 148 mm over the powder plane).
+  at y+ < 1 on the bed, except under the air knife's 50 m/s jet (y+ 1.7–2.7), under the flat fans' jets on their two
+  coarser meshes (1.3–2.0; 1.05 on the medium), and at the recipes' flush exits on their two coarsest meshes (1.3–1.6). Chamber: FT-1's Saginaw box (398 × 296 mm inside, 148 mm over the powder plane).
 - **The same metrics as the repo's gas runs** ([`gpost.py`](gpost.py)): the horizontal speed 1, 3 and 5 mm over
   the plate on a 0.5 mm grid and its share at 2.5 m/s or more; the wall shear on the bed against the 0.053–0.118 Pa
   pick-up band of 63 µm AlSi10Mg (the thresholds in [`ft1t3.json`](../../fast-track/analysis/out/cfd/ft1t3.json)), on the plate, on the
@@ -331,6 +352,10 @@ one with [`surrogate.py`](surrogate.py):
   height over the bed, its angle, its gap to the plate, the argon flow, the exit's turbulence and the collector's
   opening. Each point is a 2D center-plane case on the medium mesh. The surrogates (one SAAS GP per metric) are
   saved in [`out/surrogate/`](out/surrogate/) with a loader, [`surrogate.py`](surrogate.py).
+- **A tolerance check of the two recipes** ([`tolerance.py`](tolerance.py)): each moved one factor at a time (the
+  flow ±10 %, the slot's floor 0.5 and 1 mm above the deck, the gap ±3 mm, the slot's height ±0.5 mm at the same
+  flow, a 3° downward tilt), as 2D center-plane cases on the medium mesh read against their own 2D base. For the Ø40
+  the 2D plate is the disc's center line, each face weighted by the disc's chord there.
 - **Prices and lead times** from live reads on 2026-12-12 ([`vendor/vendor_reads.csv`](vendor/vendor_reads.csv),
   83 rows, 66 read live, notes in [`vendor/NOTES.md`](vendor/NOTES.md)), the sibling run's quotes
   (`claude/pareto-outsourced-parts-20261212`) and the repo's printed-part quotes (`printed/quotes/summary.csv`).
@@ -353,7 +378,9 @@ residuals and y+):
 | [`OPT_BAR1`](out/studies/OPT_BAR1.json) | xcoarse / coarse / medium | 95 / 190 / 444 | 0.076 / 0.078 / 0.081 | GCI 11.9 %; 29 % Roy | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_D25`](out/studies/OPT_D25.json) | xcoarse / coarse / medium / fine | 84 / 169 / 388 / 950 | 0.063 / 0.064 / 0.066 / 0.067 | GCI 2.1 %; 5.8 % Roy | 100 / 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_D40`](out/studies/OPT_D40.json) | xcoarse / coarse / medium / fine | 84 / 169 / 388 / 950 | 0.076 / 0.079 / 0.081 / 0.083 | GCI 6.0 %; 14 % Roy | 87 / 92 / 97 / 99 | GCI 0.4 %; 5.0 % Roy | 100.0 / 100.0 / 100.0 / 100.0 | flat |
+| [`OPT_D40_47`](out/studies/OPT_D40_47.json) | xcoarse / coarse / medium | 84 / 169 / 388 | 0.088 / 0.091 / 0.093 | GCI 8.0 %; 19 % Roy | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_T3`](out/studies/OPT_T3.json) | coarse / medium / fine | 249 / 600 / 1445 | 0.079 / 0.082 / 0.083 | GCI 0.9 %; 4.1 % Roy | 69 / 76 / 82 | not converging | 100.0 / 100.0 / 100.0 | flat |
+| [`OPT_T3_110`](out/studies/OPT_T3_110.json) | xcoarse / coarse / medium | 123 / 249 / 600 | 0.089 / 0.091 / 0.094 | not converging | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_T3_CH05`](out/studies/OPT_T3_CH05.json) | xcoarse / coarse / medium | 140 / 286 / 699 | 0.076 / 0.079 / 0.081 | GCI 6.8 %; 16 % Roy | 64 / 68 / 76 | not converging | 100.0 / 100.0 / 100.0 | flat |
 | [`REF_T3`](out/studies/REF_T3.json) | coarse / medium / fine | 202 / 485 / 1179 | 0.140 / 0.128 / 0.132 | oscillates | 67 / 71 / 75 | not converging | 98.1 / 98.4 / 99.0 | not converging |
 | [`U120_T3`](out/studies/U120_T3.json) | coarse / medium / fine | 198 / 453 / 1131 | 0.110 / 0.118 / 0.122 | GCI 2.9 %; 11 % Roy | 73 / 75 / 79 | not converging | 98.2 / 99.3 / 99.6 | GCI 0.2 %; 1.3 % Roy |
@@ -433,7 +460,7 @@ residuals and y+):
 |---|---|
 | [`options.csv`](options.csv) | the gas rows in the shared format (`python options.py` rebuilds it from the studies) |
 | [`out/report.md`](out/report.md) | every table here, generated (`python report.py`) |
-| [`out/studies/`](out/studies/) | one JSON per three-mesh study: each mesh's metrics, residuals, y+, and the GCI |
+| [`out/studies/`](out/studies/) | one JSON per mesh study (three or four meshes): each mesh's metrics, residuals, y+, and the GCI on the finest three |
 | [`out/cases/`](out/cases/) | one JSON per OpenFOAM case (sweep points `sw_*`, screens `kn2d_*`, `jc_*`, `fc_*`, study meshes `<study>_<mesh>`) with its full spec |
 | [`out/sweep_T3.csv`](out/sweep_T3.csv) | every sweep point with its design and metrics, best first |
 | [`out/surrogate/T3/`](out/surrogate/T3/) | the saved SAAS GPs (`<metric>.pt`), their training data (`train.csv`) and lengthscales (`summary.json`) |
@@ -441,8 +468,9 @@ residuals and y+):
 | [`vendor/`](vendor/) | the live vendor reads and their notes |
 | [`gcfd.py`](gcfd.py), [`grun.sh`](grun.sh), [`gpost.py`](gpost.py) | case writer, runner (Docker `opencfd/openfoam-run:2406`), post-processing |
 | [`families.py`](families.py) | the nozzle families, the plates and the pressure-drop models |
-| [`cases.py`](cases.py), [`study.py`](study.py), [`gci.py`](gci.py) | the reported cases and their three-mesh studies |
+| [`cases.py`](cases.py), [`study.py`](study.py), [`gci.py`](gci.py) | the reported cases and their mesh studies |
 | [`sweep.py`](sweep.py), [`surrogate.py`](surrogate.py) | Sobol + SAASBO sweep and the surrogate loader |
+| [`tolerance.py`](tolerance.py), [`out/tolerance.csv`](out/tolerance.csv) | the recipes moved one factor at a time (2D) |
 | [`batch.py`](batch.py), [`figures.py`](figures.py), [`report.py`](report.py), [`options.py`](options.py) | helpers |
 
 To re-run a study: `python cases.py run OPT_T3` (Docker, 2 cores; its three meshes took 80 minutes on this 4-core runner while other cases ran beside it). `python cases.py list` gives every case and its meshes.

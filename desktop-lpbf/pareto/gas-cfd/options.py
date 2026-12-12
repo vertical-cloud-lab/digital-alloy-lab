@@ -393,9 +393,33 @@ HW.append(dict(
     lpm=100, byu_hours=3.5, byu_note="as GAS-T3-OPT-DMLS", supply=("feed", 2000.0), notes=DECK_NOTE, family="SLOT"))
 
 
+# the recipes 10 % over their design flow, the margin the 2D tolerance check asks for (tolerance.py): the same parts,
+# more argon; listed once their three-mesh studies exist
+def _over(base_key: str, plate: str, study: str, lpm: float, supply):
+    import copy
+    b = next(h for h in HW if h["key"] == base_key and h["plate"] == plate)
+    h = copy.deepcopy(b)
+    h.update(key=f"{base_key}-{lpm:.0f}", study=study, lpm=lpm, supply=supply, only_if_study=True,
+             desc=b["desc"].replace(f"{b['lpm']:g} L/min", f"{lpm:g} L/min").replace("(2.6 m/s at the exit)", "(2.9 m/s at "
+                                                                                         "the exit)")
+                  + f"; run at {lpm:g} L/min, 10 % over the "
+                  f"design flow of GAS-{plate}-{base_key}",
+             notes=f"The same parts as GAS-{plate}-{base_key}; only the flow changes, for margin on the 2.5 m/s sheet "
+                   "(tolerance.py: 10 % less argon, or the slot's floor 0.5 mm proud, slows the sheet 5-10 %). "
+                   + b.get("notes", ""))
+    return h
+
+
+HW += [_over("OPT-DMLS", "T3", "OPT_T3_110", 110.0, ("feed", 2000.0 * 1.21)),
+       _over("OPT-PERF-LASER", "T3", "OPT_T3_110", 110.0, ("perf", 110 * 120 / 128 * 4 / 5, 0.30)),
+       _over("OPT-OSHCUT", "D40", "OPT_D40_47", 47.3, ("perf", 47.3 * 120 / 55 * 4 / 5, 0.30))]
+
+
 def build_rows(studies: dict, extra_rows=()):
     rows = []
     for hw in HW:
+        if hw.get("only_if_study") and hw["study"] not in studies:
+            continue
         rows.append(row_from(hw, studies))
     rows += list(extra_rows)
     return rows

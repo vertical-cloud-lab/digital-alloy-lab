@@ -25,6 +25,9 @@
 | GAS-T3-OPT-DMLS | 207 | 16 | yes | 100.0 | 2.591 | 82.1 | 0.0826 | 100.0 | 2.01 |
 | GAS-T3-OPT-PERF-LASER | 307 | 7 | yes | 100.0 | 2.591 | 82.1 | 0.0826 | 100.0 | 1.68 |
 | GAS-BAR1-OPT-DMLS | 207 | 16 | yes | 100.0 | 2.652 | 100.0 | 0.0806 | 100.0 | 2.01 |
+| GAS-T3-OPT-DMLS-110 | 207 | 16 | yes | 110.0 | 2.821 | 100.0 | 0.0936 | 100.0 | 2.43 |
+| GAS-T3-OPT-PERF-LASER-110 | 307 | 7 | yes | 110.0 | 2.821 | 100.0 | 0.0936 | 100.0 | 1.71 |
+| GAS-D40-OPT-OSHCUT-47 | 164 | 7 | yes | 47.3 | 2.873 | 100.0 | 0.0933 | 100.0 | 1.71 |
 
 ## Study FLAT_T3
 
@@ -139,6 +142,25 @@ xcoarse: p residual 0.001595478, y+ max 1.642215, checkMesh OK; coarse: p residu
 
 xcoarse: p residual 0.001595478, y+ max 1.642215, checkMesh OK; coarse: p residual 0.0005647559, y+ max 1.341674, checkMesh OK; medium: p residual 0.0007129658, y+ max 0.9709263, checkMesh OK; fine: p residual 0.001724937, y+ max 0.8149868, checkMesh OK
 
+## Study OPT_D40_47
+
+| metric | xcoarse (83,542 cells) | coarse (168,960 cells) | medium (387,712 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
+|---|---|---|---|---|---|---|
+| sheet 3 mm, mean (m/s) | 2.84 | 2.85 | 2.87 | monotone, not converging | – | – |
+| slowest (m/s) | 2.66 | 2.69 | 2.72 | monotone, not converging | – | – |
+| plate ≥ 2.5 m/s (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| peak shear, plate (Pa) | 0.088 | 0.091 | 0.093 | monotone (p 1.30) | 8.0 %; 19.3 % | 0.099 |
+| 99th pct shear (Pa) | 0.088 | 0.091 | 0.090 | oscillatory | – | – |
+| peak shear, build area (Pa) | 0.076 | 0.079 | 0.081 | monotone (p 0.83) | 17.2 %; 41.4 % | 0.093 |
+| plate over 0.118 Pa (%) | 0.00 | 0.00 | 0.00 | flat | 0.0 % | 0.00 |
+| peak shear before the plate, from 2 mm past the exit (Pa) | 0.233 | 0.292 | 0.233 | oscillatory | – | – |
+| fume caught (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| AlSi10Mg spatter back on the part (%) | 0.31 | 1.18 | 1.10 | oscillatory | – | – |
+| 316L spatter back (%) | 0.82 | 1.49 | 1.53 | monotone, no order found | – | – |
+| exit total pressure (Pa) | 7.5 | 7.6 | 7.7 | monotone (p 1.07) | 3.9 %; 9.5 % | 7.9 |
+
+xcoarse: p residual 0.00168831, y+ max 1.754947, checkMesh OK; coarse: p residual 0.0006388625, y+ max 1.434778, checkMesh OK; medium: p residual 0.0007179373, y+ max 1.039441, checkMesh OK
+
 ## Study OPT_T3
 
 | metric | coarse (249,136 cells) | medium (599,688 cells) | fine (1,445,084 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
@@ -157,6 +179,25 @@ xcoarse: p residual 0.001595478, y+ max 1.642215, checkMesh OK; coarse: p residu
 | exit total pressure (Pa) | 6.3 | 6.3 | 6.4 | monotone, no order found | – | – |
 
 coarse: p residual 0.006734859, y+ max 1.341032, checkMesh OK; medium: p residual 0.005788158, y+ max 0.970416, checkMesh OK; fine: p residual 0.008361977, y+ max 0.8145651, checkMesh OK
+
+## Study OPT_T3_110
+
+| metric | xcoarse (122,902 cells) | coarse (249,136 cells) | medium (599,688 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
+|---|---|---|---|---|---|---|
+| sheet 3 mm, mean (m/s) | 2.79 | 2.80 | 2.82 | monotone, not converging | – | – |
+| slowest (m/s) | 2.53 | 2.57 | 2.59 | monotone (p 3.92) | 0.4 %; 2.5 % | 2.59 |
+| plate ≥ 2.5 m/s (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| peak shear, plate (Pa) | 0.089 | 0.091 | 0.094 | monotone, not converging | – | – |
+| 99th pct shear (Pa) | 0.088 | 0.090 | 0.093 | monotone (p 0.62) | 16.5 %; 39.7 % | 0.105 |
+| peak shear, build area (Pa) | 0.080 | 0.084 | 0.086 | monotone (p 4.15) | 1.0 %; 7.1 % | 0.086 |
+| plate over 0.118 Pa (%) | 0.00 | 0.00 | 0.00 | flat | 0.0 % | 0.00 |
+| peak shear before the plate, from 2 mm past the exit (Pa) | 0.233 | 0.291 | 0.232 | oscillatory | – | – |
+| fume caught (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| AlSi10Mg spatter back on the part (%) | 3.87 | 4.04 | 4.40 | monotone, not converging | – | – |
+| 316L spatter back (%) | 4.07 | 4.32 | 4.32 | monotone, no order found | – | – |
+| exit total pressure (Pa) | 7.5 | 7.6 | 7.7 | monotone (p 1.14) | 3.7 %; 8.8 % | 7.9 |
+
+xcoarse: p residual 0.004958199, y+ max 1.754101, checkMesh OK; coarse: p residual 0.005869618, y+ max 1.434076, checkMesh OK; medium: p residual 0.003368024, y+ max 1.038906, checkMesh OK
 
 ## Study OPT_T3_CH05
 
