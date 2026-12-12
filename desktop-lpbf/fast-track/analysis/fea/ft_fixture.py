@@ -37,6 +37,7 @@ Scratch: /tmp/r4-fixture (env FT_STRUCT_RUN); results: analysis/out/fea/struct-f
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import pickle
 import math
@@ -81,7 +82,9 @@ WALL_KT = 5.0e3                       # each wall tie (a steel angle and a 3/8 i
 # Rigid masses on the bench top: name -> (kg, footprint (x0, x1, y0, y1), centre of mass z above the top)
 EQUIP = {
     "laser (IPG YLR-400-SM, 6U)": (50.0, (-837.7, -389.7, -127.0, 367.0), 133.0),
-    "control cabinet on its stand": (32.0, (377.0, 467.0, -134.0, 383.0), 720.0),
+    # #408's inventory (cabinet.md, FT-1 layout): 40.1 kg + 1.5 kg of wiring, its center of mass at x 513, y 106,
+    # 710 mm over the top; the two-upright stand about 2 kg more (est.)
+    "control cabinet on its stand": (43.6, (377.0, 467.0, -134.0, 383.0), (513.0, 106.0, 690.0)),
     "PC with the RTC4": (10.0, (470.0, 624.0, -30.0, 262.0), 160.0),
     "gas panel": (6.0, (-740.0, -400.0, -300.0, -243.6), 230.0),
     "trace O2 analyzer (Alpha Omega 3000)": (6.0, (-139.8, 19.8, 265.0, 356.4), 120.0),
@@ -99,6 +102,42 @@ CASES = {
                                 backpost="stiff"),
     "g3_wall": dict(variant=None, tie="plate", floor="wall", braces="mid", base="mid", backpost="mid"),
     # the bench taken out: the foot plates and bolt patches fixed (as round 3's 'feet fixed', but on the real base frame)
+    "g4b_rigid_bench_base_stiff": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
+                                       base="stiff", backpost="stiff"),
+    # the #409 fix for the base frame: knee braces at the four support posts, every base joint and the back posts'
+    # joints stiffened (two brackets or doweled end plates)
+    "g4b_rigid_bench_fix": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff", base="stiff",
+                                backpost="stiff", basebrace="stiff"),
+    "g4b_anchor_fix": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff", base="stiff",
+                           backpost="stiff", basebrace="stiff"),
+    "g4b_wall_fix": dict(variant="front_lower_back_g4b", tie="plate", floor="wall", braces="stiff", base="stiff",
+                         backpost="stiff", basebrace="stiff"),
+    "g4b_rigid_bench_rigidjoints": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
+                                        base="stiff", backpost="stiff", basebrace="stiff", joints="rigid"),
+    "g4b_rigid_bench_steel": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
+                                  base="stiff", backpost="stiff", basebrace="stiff", joints="rigid", mat="steel"),
+    "g4b_anchor_fix_plate": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff", base="stiff",
+                                 backpost="stiff", basebrace="stiff", mplate=19.05),
+    "g4b_anchor_rigidjoints_plate": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff",
+                                         base="stiff", backpost="stiff", basebrace="stiff", joints="rigid", mplate=19.05),
+    # the T-slot fix as the CAD draws it: the eight 30-2565 knee braces (one M8 an end: single-bracket springs), the
+    # base frame's and the back posts' joints as they are (one bracket each)
+    "g4b_rigid_bench_braces": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
+                                   base="mid", backpost="mid", basebrace="mid"),
+    "g4b_anchor_braces": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff", base="mid",
+                              backpost="mid", basebrace="mid"),
+    # decision 9's other branch: every frame joint welded or doweled, on a machine stand with a 1 in. steel top
+    "g4b_anchor_rigid_steelplate": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff",
+                                        base="stiff", backpost="stiff", basebrace="stiff", joints="rigid", mplate=25.4,
+                                        mplate_mat="steel"),
+    # decision 9's welded branch in steel: every frame member steel, every joint welded, on the 1 in. (and a 2 in.)
+    # steel plate in the anchored bench
+    "g4b_anchor_steel_steelplate": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff",
+                                        base="stiff", backpost="stiff", basebrace="stiff", joints="rigid", mat="steel",
+                                        mplate=25.4, mplate_mat="steel"),
+    "g4b_anchor_steel_steelplate50": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff",
+                                          base="stiff", backpost="stiff", basebrace="stiff", joints="rigid", mat="steel",
+                                          mplate=50.8, mplate_mat="steel"),
     "g4b_rigid_bench": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff", base="mid",
                             backpost="mid"),
 }
@@ -149,7 +188,10 @@ def eq_bar(m, steel, z_top=None, legs_xy=None):
     return bb, mat, ax
 
 
-def bench_bodies(parts, zb, with_frame=True):
+MPLATE_XY = (-375.0, 320.0, -248.0, 205.0)   # under the front-post foot plates and the base frame, 12 mm over each
+
+
+def bench_bodies(parts, zb, with_frame=True, mplate=0.0, mplate_mat="al"):
     """The bench group's bodies (one conformal mesh): the top, the two foot plates, and the frame members."""
     B = FIX.BENCH
     w = B["wood"]
@@ -158,8 +200,16 @@ def bench_bodies(parts, zb, with_frame=True):
     steel = dict(B["steel"])
     al = S.MAT["al6061"]
     bb = FIX.bench_box(zb)
-    bodies = [("bench top", cq.Solid.makeBox(bb[1] - bb[0], bb[3] - bb[2], bb[5] - bb[4], cq.Vector(bb[0], bb[2], bb[4])))]
-    mats = [wood]
+    top = cq.Solid.makeBox(bb[1] - bb[0], bb[3] - bb[2], bb[5] - bb[4], cq.Vector(bb[0], bb[2], bb[4]))
+    extra_b, extra_m = [], []
+    if mplate:                                     # the machine's base plate (est. bonded: the upper bound of a bolted one)
+        x0, x1, y0, y1 = MPLATE_XY
+        pl = cq.Solid.makeBox(x1 - x0, y1 - y0, mplate, cq.Vector(x0, y0, zb - mplate))
+        top = top.cut(pl)
+        extra_b = [("machine base plate", pl)]
+        extra_m = [dict(E=200e3, nu=0.29, rho=7850.0) if mplate_mat == "steel" else S.MAT["al6061"]]
+    bodies = [("bench top", top)] + extra_b
+    mats = [wood] + extra_m
     for k, s_ in enumerate(S.part(parts, "Front-post foot plates").shape.Solids()):
         bodies.append((f"foot plate {k}", s_))
         mats.append(al)
@@ -248,6 +298,35 @@ def connect_braces(geo):
     return ext
 
 
+BASE_KNEE = 91.92                      # the base frame's knee braces (80/20 30-2565): centreline ends from the corner
+
+
+def base_knee_braces(Gb):
+    """Eight 30-3030 knee braces in the base frame (#409): at each support post, one in its front or back plane (x-z)
+    down to the base rail and one in its side plane (y-z) down to the cross member, each 45 deg with BASE_KNEE legs,
+    clear of the piston stage's bracket plate (x -90..90) and its cables. Each end runs 8 mm into its member so the
+    joint finder ties it. Returns [(name, p0, p1)]."""
+    box = {g["name"]: g["env"][1] for g in Gb}
+    xc = (box["base rail front"][0] + box["base rail front"][1]) / 2
+    yc = (box["base rail front"][2] + box["base rail back"][3]) / 2
+    z_top_base = box["base rail front"][5]                 # the base rails' and cross members' top face
+    out = []
+    for nm, b in box.items():
+        if not nm.startswith("support post"):
+            continue
+        cx, cy = (b[0] + b[1]) / 2, (b[2] + b[3]) / 2
+        sx, sy = (1 if xc > cx else -1), (1 if yc > cy else -1)
+        fx = b[1] if sx > 0 else b[0]                       # the post's inner faces
+        fy = b[3] if sy > 0 else b[2]
+        L = BASE_KNEE
+        for tag, p0, p1 in (("x", (fx, cy, z_top_base + L), (fx + sx * L, cy, z_top_base)),
+                            ("y", (cx, fy, z_top_base + L), (cx, fy + sy * L, z_top_base))):
+            p0, p1 = np.array(p0, float), np.array(p1, float)
+            d = (p1 - p0) / np.linalg.norm(p1 - p0)
+            out.append((f"base knee brace, {nm[13:]}, {tag}", p0 - 8.0 * d, p1 + 8.0 * d))
+    return out
+
+
 def geometry(case, zb):
     v = case["variant"]
     extra = ()
@@ -263,8 +342,24 @@ def geometry(case, zb):
     geo["brace_ext"] = connect_braces(geo)
     print("  brace ends run on to the members (mm):", [(e["name"], e["ext_mm"]) for e in geo["brace_ext"]], flush=True)
     parts = M.build("FT-1")
-    geo["G"] += base_frame_groups(parts)
-    bodies, mats, eqs = bench_bodies(parts, zb, with_frame=case["floor"] != "rigid_top")
+    Gb = base_frame_groups(parts)
+    if case.get("mat") == "steel":                 # the same sections in steel: a welded frame's bound (decision 9)
+        st = dict(E=200e3, nu=0.29)
+        for g_ in geo["G"] + Gb:
+            if g_["kind"] in ("post", "beam", "brace", "base"):
+                g_["mats"] = [dict(mt, E=st["E"], nu=st["nu"], rho=mt["rho"] * 7850.0 / 2700.0) for mt in g_["mats"]]
+    geo["G"] += Gb
+    geo["base_braces"] = []
+    if case.get("basebrace"):
+        r_in = (30.0 ** 4 - 64 * S.I_TSLOT / math.pi) ** 0.25 / 2
+        al = S.MAT["al6061"]
+        for nm, p0, p1 in base_knee_braces(Gb):
+            rho = al["rho"] * 314.4 / (math.pi * (15.0 ** 2 - r_in ** 2))        # 30-3030's real mass per length
+            geo["G"].append(dict(name=nm, kind="basebrace", bodies=[(nm, J.rtube(p0, p1, r_in))], mats=[dict(al, rho=rho)],
+                                 env=("cyl", (p0, p1, 15.0))))
+            geo["base_braces"].append([nm, p0.round(1).tolist(), p1.round(1).tolist()])
+    bodies, mats, eqs = bench_bodies(parts, zb, with_frame=case["floor"] != "rigid_top", mplate=case.get("mplate", 0.0),
+                                     mplate_mat=case.get("mplate_mat", "al"))
     geo["G"].append(dict(name="bench", kind="bench", bodies=bodies, mats=mats, env=("mesh", None)))
     geo["bench_eq"] = eqs
     geo["extra"] = [[list(map(float, a)), list(map(float, b))] for a, b in extra]
@@ -290,6 +385,10 @@ def joint_class(ka, kb):
     s = {ka, kb}
     if s == {"post", "bench"}:
         return "foot"
+    if s == {"basebrace", "base"}:
+        return "basebrace"
+    if "basebrace" in s:
+        return "skip"
     if s == {"post", "base"}:
         return "backpost"
     if s == {"base"}:
@@ -429,6 +528,8 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
 
     def rigid(name, ids, ref_p):
         ids = [int(i) for i in ids]
+        if len(ids) < 3:
+            raise RuntimeError(f"rigid body {name}: only {len(ids)} nodes")
         clash = [i for i in ids if i in used]
         if clash:
             raise RuntimeError(f"rigid body {name}: {len(clash)} nodes already in {used[clash[0]]}")
@@ -495,7 +596,7 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
             if len(ids) < 3:
                 print(f"  {nm}: only {len(ids)} top nodes under it, skipped")
                 continue
-            c = ((x0 + x1) / 2, (y0 + y1) / 2, zb + zc)
+            c = (zc[0], zc[1], zb + zc[2]) if isinstance(zc, tuple) else ((x0 + x1) / 2, (y0 + y1) / 2, zb + zc)
             r1, _ = rigid(f"EQ{k}", ids, c)
             mass_el(r1, kg)
             eq_used[nm] = dict(kg=kg, nodes=int(len(ids)))
@@ -513,10 +614,14 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
             kr, kt = (KR_STIFF, KT_STIFF) if case["base"] == "stiff" else (KR_MID, KT_MID)
         elif cls == "backpost":
             kr, kt = (KR_STIFF, KT_STIFF) if case["backpost"] == "stiff" else (KR_MID, KT_MID)
+        elif cls == "basebrace":
+            kr, kt = (KR_STIFF, KT_STIFF) if case.get("basebrace") == "stiff" else (KR_MID, KT_MID)
         elif cls == "holddown":
             kr, kt = 3.0e6, 2.0e4                 # one preloaded M6 through 44 mm of maple, fender washer (est.)
         else:
             kr, kt = KR_MID, KT_MID
+        if case.get("joints") == "rigid" and cls != "holddown":
+            kr, kt = 1.0e9, 1.0e6                  # welded or doweled: every frame joint 10 x the stiffened one
         jt["k"] = (kr, kt)
         for d in (1, 2, 3):
             add_spring("JT", d, kt, refs[0][0], refs[1][0])
@@ -642,9 +747,13 @@ def run_case(name, hmax=12.0, hbench=25.0):
     geo = geometry(case, zb)
     J.geo_cache["geo"] = geo
     tag = f"{name}_h{hmax:g}_{hbench:g}"
-    cache = RUN / f"mesh_{tag}.pkl"
+    gkey = hashlib.sha1(json.dumps([case["variant"], case["floor"] == "rigid_top", bool(case.get("basebrace")), case.get("mplate", 0.0), FIX.BENCH.get("leg"), FIX.BENCH.get("rail"),
+                                    FIX.BENCH.get("top_t"), FIX.BENCH.get("low"), FIX.FOOT, hmax, hbench],
+                                   default=str).encode()).hexdigest()[:10]
+    cache = RUN / f"mesh_{case['variant'] or 'g3'}_{gkey}.pkl"
     if cache.exists() and os.environ.get("FX_REMESH") != "1":
-        m, mats = pickle.loads(cache.read_bytes())
+        m, _ = pickle.loads(cache.read_bytes())
+        mats = [mt for g in geo["G"] for mt in g["mats"]]           # materials from this case's geometry, not the cache
         print(f"  mesh from {cache.name}: {len(m['ntags'])} nodes", flush=True)
     else:
         m, mats = mesh(geo, hmax, hbench, tag)
@@ -670,7 +779,7 @@ def run_case(name, hmax=12.0, hbench=25.0):
     r = dict(case=case, hmax=hmax, hbench=hbench, freqs_hz=[round(x, 2) for x in f], modes=modes, ccx_s=round(t),
              nodes=int(len(m["ntags"])), elements=int(len(m["tets"])), joints=[dict(name=j["name"], cls=j["cls"],
              nodes=[int(len(j["A"])), int(len(j["B"]))]) for j in joints], equipment=refs["equipment"],
-             bench_members=geo["bench_eq"], extra_braces=geo["extra"], brace_ext=geo["brace_ext"], wall_s=round(time.time() - t0),
+             bench_members=geo["bench_eq"], extra_braces=geo["extra"], brace_ext=geo["brace_ext"], base_braces=geo["base_braces"], wall_s=round(time.time() - t0),
              utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime()), commit=S.model_commit())
     R = json.loads(JSON.read_text()) if JSON.exists() else {"runs": {}}
     R["runs"][tag] = r
@@ -688,6 +797,12 @@ def main():
     cmd = sys.argv[1]
     if cmd == "run":
         run_case(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 12.0, float(sys.argv[4]) if len(sys.argv) > 4 else 25.0)
+    elif cmd == "runs":                       # runs <hmax> <hbench> <case> [<case> ...], one process (one CAD build)
+        for nm in sys.argv[4:]:
+            try:
+                run_case(nm, float(sys.argv[2]), float(sys.argv[3]))
+            except Exception as e:            # noqa: BLE001  keep going: one bad case shouldn't stop the batch
+                print(f"  {nm}: FAILED {type(e).__name__}: {e}", flush=True)
     elif cmd == "all":
         for nm in CASES:
             run_case(nm, float(sys.argv[2]) if len(sys.argv) > 2 else 12.0, float(sys.argv[3]) if len(sys.argv) > 3 else 25.0)

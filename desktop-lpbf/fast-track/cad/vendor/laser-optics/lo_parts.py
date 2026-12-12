@@ -1054,8 +1054,12 @@ def d4ns_2cf():
 # head, n = z x s (to the run's right-back), z up; z = 0 at the world's.
 FSUP = dict(n_face=5.0, e=12.0, clamp=dict(bore=6.35, ro=5.0, w=9.5, t=1.6, head=(9.5, 2.75)),
             s_mast=225.0, s_boom_end=440.0, z_drop=170.0, riser_clamps=(200.0, 450.0, 700.0),
-            run_clamps=(165.0, 425.0), reel=dict(od=323.85, wall=10.31, L=50.0, disc=(380.0, 3.0), gap=0.5,
-                                                  below_boom=5.0), bundle_r=10.0)
+            run_clamps=(165.0, 425.0), reel=dict(od=323.85, wall=10.31, L=50.0, disc=(380.0, 6.35), gap=0.5,
+                                                  below_boom=5.0, screws=(-120.0, -50.0, 50.0, 120.0)), bundle_r=10.0,
+            drop_tie=True)
+# #409 (ft_mast.py): the drop hung free from one bracket (12-15 Hz) and the 3 mm disc flapped on its mount (26 Hz with
+# the boom tied); a 30-3030 tie from the drop's foot to the mast closes the frame, and the disc is 1/4 in. on four M6
+# button heads into T-nuts in the mast's slot (z +-50 and +-120 from its centre, inside the ring)
 
 
 def loop_clamp():
@@ -1090,7 +1094,16 @@ def fiber_supports(origin, u, z_bench, z_run, cable_d):
     mast = T.profile(30, (sm, nm, z_bench), "z", zb_bot - z_bench)
     boom = T.profile(30, (sd - 15.0, nm, zb_bot + 15.0), "x", f["s_boom_end"] - (sd - 15.0))
     drop = T.profile(30, (sd, nm, f["z_drop"]), "z", zb_bot - f["z_drop"])
+    members = [mast, boom, drop]
     br, scr, nut = [], [], []
+    if f.get("drop_tie"):                                 # #409: the drop's foot tied to the mast (one bracket an end)
+        zt_ = f["z_drop"] + 15.0
+        members.append(T.profile(30, (sd + 15.0, nm, zt_), "x", sm - sd - 30.0))
+        for o, uu in (((sd + 15.0, nm, zt_ + 15.0), (1, 0, 0)), ((sm - 15.0, nm, zt_ + 15.0), (-1, 0, 0))):
+            b, s_, n_ = T.bracket(o, uu, (0, 0, 1), "30-4302")
+            br.append(b)
+            scr += list(s_)
+            nut += list(n_)
     for o, uu, vv, legs in (((sm + 15.0, nm, z_bench), (1, 0, 0), (0, 0, 1), (1,)),     # the mast's feet (wood
                             ((sm, nm + 15.0, z_bench), (0, 1, 0), (0, 0, 1), (1,)),     # screws in the bench)
                             ((sm + 15.0, nm, zb_bot), (1, 0, 0), (0, 0, -1), (0, 1)),   # the mast to the boom
@@ -1116,7 +1129,9 @@ def fiber_supports(origin, u, z_bench, z_run, cable_d):
     Rc = r["od"] / 2 + f["bundle_r"] + 0.5                # 0.5 off the ring
     nc = n0 + dt + f["bundle_r"] + 1.0
     coil = cq.Solid.makeTorus(Rc, f["bundle_r"], V(sm, nc, zc), V(0, 1, 0))
-    out = {"frame": pl(_fuse([mast, boom, drop])), "brackets": pl(cq.Compound.makeCompound(br)),
+    for dz in r.get("screws", ()):                       # #409: the disc's four M6 button heads (heads on the ring side)
+        scr.append(_cyl(5.0, (sm, n0 + dt, zc + dz), (0, 1, 0), 3.3).fuse(_cyl(3.0, (sm, n0 - 8.0, zc + dz), (0, 1, 0), 8.0 + dt)))
+    out = {"frame": pl(_fuse(members)), "brackets": pl(cq.Compound.makeCompound(br)),
            "screws": pl(cq.Compound.makeCompound(scr)), "nuts": pl(cq.Compound.makeCompound(nut)),
            "clamps": pl(cq.Compound.makeCompound(clamps)), "reel": pl(_fuse([disc, ring])), "coil": pl(coil)}
     w = lambda s, nn, z: tuple(round(v, 1) for v in (V(*O) + u * s + n * nn + V(0, 0, z)).toTuple())   # noqa: E731

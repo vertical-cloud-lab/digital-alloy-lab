@@ -1,0 +1,432 @@
+{
+ "rows": [
+  {
+   "item": "machine on its bench",
+   "check": "10 deg tilt, doors closed",
+   "value": "CoM 1005 mm high, 392 mm in from the nearest leg line",
+   "limit": "stays inside",
+   "margin": 2.21,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "machine on its bench",
+   "check": "10 deg tilt, doors and lid open",
+   "value": "382 mm in",
+   "limit": "stays inside",
+   "margin": 2.16,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "machine on its bench",
+   "check": "push 250 N at 2.0 m (7.4 b), doors open, unanchored",
+   "value": "500 N m against 1044 N m",
+   "limit": "does not overbalance",
+   "margin": 2.09,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "machine on its bench",
+   "check": "sliding under the 250 N push, unanchored",
+   "value": "250 N against mu W = 819 N",
+   "limit": "does not slide",
+   "margin": 3.28,
+   "verdict": "pass",
+   "note": "mu 0.3 (est.)"
+  },
+  {
+   "item": "machine on its bench",
+   "check": "ASCE 7 13.1.4 exemption",
+   "value": "614 lb, CoM 3.3 ft",
+   "limit": "<= 400 lb and <= 4 ft",
+   "margin": 0.65,
+   "verdict": "not exempt",
+   "note": "so it must be anchored"
+  },
+  {
+   "item": "machine on its bench",
+   "check": "earthquake, unanchored: overturning",
+   "value": "Fp 860 N (0.315 W) at 1005 mm",
+   "limit": "(1 - 0.2 SDS) W d = 845 N m",
+   "margin": 0.98,
+   "verdict": "fail",
+   "note": "and friction may not count (13.4)"
+  },
+  {
+   "item": "machine on its bench",
+   "check": "earthquake, 4 x 3/8 in. Titen HD (2-1/2 in.) through clips on the legs",
+   "value": "T 460 N, V 301 N an anchor",
+   "limit": "T 1868 N, V 1868 N (ESR-2713, seismic)",
+   "margin": 3.19,
+   "verdict": "pass",
+   "note": "B7"
+  },
+  {
+   "item": "machine on its bench",
+   "check": "the same anchors if CB 154 were at roof level (Hf 3.5, Rmu 1.3)",
+   "value": "T 1530 N, V 720 N",
+   "limit": "T 1868 N, V 1868 N",
+   "margin": 1.05,
+   "verdict": "pass",
+   "note": "Fp 0.754 W"
+  },
+  {
+   "item": "machine on its bench",
+   "check": "the clips (B7) at the upper bound: the floor leg's bending",
+   "value": "61 MPa",
+   "limit": "0.6 Fy = 149 MPa (A36, ASD)",
+   "margin": 2.46,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "machine on its bench",
+   "check": "the clip's bolt bearing on the leg's walls, upper bound",
+   "value": "1691 N",
+   "limit": "13465 N (2 x 2.4 d t Fu / 2.0)",
+   "margin": 7.96,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "IPG laser on the bench",
+   "check": "10 deg tilt",
+   "value": "CoM 133 mm, 224 mm in",
+   "limit": "stays inside",
+   "margin": 9.55,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "IPG laser on the bench",
+   "check": "push 98 N at its top (7.4 b does not require it: < 1 m tall)",
+   "value": "26.1 N m against 110 N m",
+   "limit": "does not overbalance",
+   "margin": 4.21,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "IPG laser on the bench",
+   "check": "sliding under 98 N, no chocks",
+   "value": "98 N against 147 N",
+   "limit": "does not slide",
+   "margin": 1.5,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "IPG laser on the bench",
+   "check": "earthquake, no chocks: sliding",
+   "value": "Fp 155 N",
+   "limit": "(1 - 0.2 SDS) mu W = 116 N",
+   "margin": 0.75,
+   "verdict": "fail",
+   "note": "and friction may not count (13.4)"
+  },
+  {
+   "item": "IPG laser on the bench",
+   "check": "earthquake, the six chocks (B4), at the upper bound",
+   "value": "129 N a screw (two chocks, four screws)",
+   "limit": "E-Z Lok 400-4 pull-out 700 lb in mahogany / 4 = 778 N",
+   "margin": 6.01,
+   "verdict": "pass",
+   "note": "lateral taken as a quarter of the published pull-out (est.)"
+  },
+  {
+   "item": "fiber mast, as drawn (2 brackets, one #10 wood screw each)",
+   "check": "250 N push at 2 m (61010's cap; the mast is part of the bench's assembly)",
+   "value": "screw 5430 N",
+   "limit": "withdrawal 1530 N (NDS, C_D 1.6)",
+   "margin": 0.28,
+   "verdict": "fail",
+   "note": ""
+  },
+  {
+   "item": "fiber mast on its base plate (B5)",
+   "check": "the same push",
+   "value": "bolt 1234 N",
+   "limit": "washer bearing 7563 N (Fc_perp 10.1 MPa)",
+   "margin": 6.13,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "fiber mast on its base plate (B5)",
+   "check": "the same push: the mast's bending at its foot",
+   "value": "148 MPa",
+   "limit": "241 MPa (6105-T5 yield)",
+   "margin": 1.63,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "fiber mast, as drawn",
+   "check": "earthquake at the upper bound",
+   "value": "screw 679 N",
+   "limit": "1530 N",
+   "margin": 2.25,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "argon cylinder stand, loose",
+   "check": "10 deg tilt",
+   "value": "CoM 678 mm, 89 mm in",
+   "limit": "stays inside",
+   "margin": 0.75,
+   "verdict": "fail",
+   "note": ""
+  },
+  {
+   "item": "argon cylinder stand, loose",
+   "check": "push 250 N at its top (floor-standing: 7.4 b applies)",
+   "value": "457 N m against 154 N m",
+   "limit": "does not overbalance",
+   "margin": 0.34,
+   "verdict": "fail",
+   "note": ""
+  },
+  {
+   "item": "argon cylinder stand, 4 x 3/8 in. Titen HD (B6)",
+   "check": "the same push",
+   "value": "627 N an anchor",
+   "limit": "2558 N (static, 2-1/2 in.)",
+   "margin": 4.08,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "argon cylinder stand, 4 x 3/8 in. Titen HD (B6)",
+   "check": "earthquake, at grade",
+   "value": "923 N an anchor",
+   "limit": "1868 N (seismic, 2-1/2 in.)",
+   "margin": 2.02,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "argon cylinder stand, 4 x 3/8 in. Titen HD (B6)",
+   "check": "earthquake, upper bound, 2-1/2 in. embedment",
+   "value": "2410 N an anchor",
+   "limit": "1868 N",
+   "margin": 0.78,
+   "verdict": "fail",
+   "note": ""
+  },
+  {
+   "item": "argon cylinder stand, 4 x 3/8 in. Titen HD (B6)",
+   "check": "earthquake, upper bound, 3-1/4 in. embedment (specified)",
+   "value": "2410 N an anchor",
+   "limit": "4092 N",
+   "margin": 1.7,
+   "verdict": "pass",
+   "note": "THD37400H; drill the stand's 0.406 in. base holes out to 1/2 in."
+  },
+  {
+   "item": "argon cylinders",
+   "check": "BYU: each secured independently, double fastened",
+   "value": "as drawn: one strap each, stand loose",
+   "limit": "two restraints each, stand bolted",
+   "margin": 0.5,
+   "verdict": "fail",
+   "note": "BYU program p. 62; BYU storage sheet"
+  },
+  {
+   "item": "argon cylinders",
+   "check": "BYU, fixed (B6)",
+   "value": "strap + a chain each, stand anchored",
+   "limit": "two restraints each",
+   "margin": 1.0,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "argon cylinders, fixed (B6)",
+   "check": "a cylinder's strap at the upper bound",
+   "value": "404 N",
+   "limit": "5062 N (Justrite's strap rating)",
+   "margin": 12.54,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "control cabinet stand, as drawn (6 mm plates, no fasteners)",
+   "check": "standing on its own",
+   "value": "CoM x 513, plates end at x 467",
+   "limit": "CoM over the plates",
+   "margin": 0.66,
+   "verdict": "fail",
+   "note": "it tips forward under its own weight"
+  },
+  {
+   "item": "control cabinet stand on its base plates (B9)",
+   "check": "standing on its own, before bolting",
+   "value": "CoM x 513, the plates' toe at x 439",
+   "limit": "CoM over the plates",
+   "margin": 0.64,
+   "verdict": "order: bolt first",
+   "note": "so the plates are bolted down before the cabinet is hung"
+  },
+  {
+   "item": "control cabinet stand on its base plates (B9)",
+   "check": "push 86 N at its top, door open, bolted",
+   "value": "365 N the far bolt",
+   "limit": "M8 8.8 through the top: 22 kN proof; washer 7.4 kN",
+   "margin": 20.3,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "control cabinet stand on its base plates (B9)",
+   "check": "earthquake, at grade (Hf 1), door open: the far bolt",
+   "value": "495 N",
+   "limit": "7.4 kN (washer on maple)",
+   "margin": 14.95,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "control cabinet stand on its base plates (B9)",
+   "check": "earthquake, at grade (Hf 1): each upright's foot joint",
+   "value": "96 N m",
+   "limit": "345 N m (slip of the brackets' T-nuts, est.)",
+   "margin": 3.6,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "control cabinet stand on its base plates (B9)",
+   "check": "earthquake, upper bound (Hf 3.5, Rmu 1.3), door open: the far bolt",
+   "value": "1003 N",
+   "limit": "7.4 kN (washer on maple)",
+   "margin": 7.38,
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "item": "control cabinet stand on its base plates (B9)",
+   "check": "earthquake, upper bound (Hf 3.5, Rmu 1.3): each upright's foot joint",
+   "value": "194 N m",
+   "limit": "345 N m (slip of the brackets' T-nuts, est.)",
+   "margin": 1.78,
+   "verdict": "pass",
+   "note": ""
+  }
+ ],
+ "extra": {
+  "assembly": {
+   "M": 278.3,
+   "com": [
+    -14.462989579590385,
+    95.37240388070427,
+    1004.7103126122889
+   ],
+   "com_open": [
+    -6.378189004671233,
+    85.67064319080129
+   ],
+   "legs": [
+    -802.6,
+    899.4,
+    -296.6,
+    491.0
+   ],
+   "Fp": 859.988745,
+   "Fp_upper": 2058.092723076923
+  },
+  "items": {
+   "bench (Global 606987BL, maple top, frame, B3781742 shelf; est.)": {
+    "kg": 110.6,
+    "com": [
+     48.4,
+     97.2,
+     -314.4
+    ]
+   },
+   "machine: gantry, base frame, box, head, stages (est. from the CAD's members)": {
+    "kg": 48.0,
+    "com": [
+     -28.0,
+     45.0,
+     322.0
+    ]
+   },
+   "IPG laser, 6U chassis (lo_parts)": {
+    "kg": 50.0,
+    "com": [
+     -613.7,
+     120.0,
+     133.0
+    ]
+   },
+   "control cabinet on its stand (#408's inventory, FT-1)": {
+    "kg": 43.6,
+    "com": [
+     513.0,
+     106.0,
+     700.0
+    ]
+   },
+   "PC (est.)": {
+    "kg": 10.0,
+    "com": [
+     547.0,
+     116.0,
+     190.0
+    ]
+   },
+   "gas panel (est.)": {
+    "kg": 6.0,
+    "com": [
+     -570.0,
+     -272.0,
+     230.0
+    ]
+   },
+   "trace O2 analyzer (est.)": {
+    "kg": 6.0,
+    "com": [
+     -60.0,
+     311.0,
+     120.0
+    ]
+   },
+   "fiber mast, boom, drop and reel (ft_mast)": {
+    "kg": 4.1,
+    "com": [
+     -342.9,
+     394.2,
+     800.0
+    ]
+   }
+  },
+  "stand": {
+   "cabinet_x": 513.0,
+   "cabinet_x_open": 564.605504587156
+  }
+ },
+ "inputs": {
+  "SDS": 1.05,
+  "Ip": 1.0,
+  "Omega0p": 2.0,
+  "mu": 0.3,
+  "upper": {
+   "hf": 3.5,
+   "rmu": 1.3
+  }
+ },
+ "sources": {
+  "usgs": "https://earthquake.usgs.gov/ws/building-codes/asce7-22/calculate?latitude=40.2470&longitude=-111.6480&riskCategory=III&siteClass=Default&title=x",
+  "iec61010": "IEC 61010-1:2010+A1:2016 clause 7.4, read in the IECEE test report form inside a public SGS CB report (https://storage.mtender.gov.md/get/cb9dcdd1-c59e-43c3-89dd-cbe55fab4ba9-1753440070412, checklist pp. 30-31)",
+  "asce7": "ASCE 7-22 13.3.1 and Table 13.6-1, as printed in FEMA P-2192-V1 p. 305 (https://nibs.org/wp-content/uploads/2025/04/fema_nehrp_design-examples-and-training-materials_volume01.pdf) and the 2020 NEHRP Provisions",
+  "titen": "Simpson Titen HD, ICC-ES ESR-2713 (https://icc-es.org/wp-content/uploads/report-directory/ESR-2713.pdf), 3/8 in. in cracked 2,500 psi concrete: allowable tension 575 lb static and 420 lb seismic at 2-1/2 in. embedment, 1,255 and 920 lb at 3-1/4 in.",
+  "byu": "https://web.archive.org/web/20240724021509/https://risk.byu.edu/00000177-ac92-d076-ab7f-aed6c1b00001/laboratory-and-chemical-safety-program (p. 62)",
+  "byu_storage": "https://web.archive.org/web/20211106235743/https://risk.byu.edu/0000017a-0b5f-d24c-affb-fbffae7c0001/chemical-storage-and-compatibility",
+  "ucb": "https://web.archive.org/web/20241031132124/http://ehs.berkeley.edu/sites/default/files/publications/non-structural_earthquake_seismic_bracing_safety_program.pdf",
+  "nds": "AWC NDS 2018 12.2.2: wood screw withdrawal W = 2850 G^2 D lb per inch of thread in the main member; hard maple G = 0.63 (NDS Table 12.3.3A)",
+  "justrite": "https://www.cplabsafety.com/gas-cylinder-process-stand-2-cylinder-capacity-steel-justrite/jp-35306"
+ }
+}
