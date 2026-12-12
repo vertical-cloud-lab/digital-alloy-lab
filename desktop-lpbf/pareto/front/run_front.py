@@ -40,34 +40,33 @@ HELD = dict(site="buy", handling="glove_bag", cylinder="wall", pump="yes", contr
 
 
 def design_id(d):
+    fe = {"prebooked": "fepre", "after": "feafter"}.get(d.get("field_eval"), "")
     if d["family"] != "diy":
-        return f"{d['family']}-c{d['crew']}-{d['site']}"
+        return f"{d['family']}-c{d['crew']}-{d['site']}" + (f"-{fe}" if fe else "")
     parts = [d["laser"], d["chamber"], d["bed"], d["t3_route"] if d["t3_route"] != "na" else "",
              "thor" if d["piston"] == "thorlabs" else "zab", d["powder"], d["frame"], d["route"], d["dump"],
-             d["window"], f"c{d['crew']}"]
+             d["window"], f"circ{d.get('circuits', 'A')}", fe, f"c{d['crew']}"]
     extra = [f"{k}={d[k]}" for k in HELD if d.get(k) not in (None, "na", HELD[k])]
     return "-".join(p for p in parts if p) + ("-" + "-".join(extra) if extra else "")
 
 
 def nondominated(F):
-    """F: n x m array to minimize. Returns a boolean mask of the non-dominated rows."""
+    """F: n x m array to minimize. Returns a boolean mask of the non-dominated rows (sorted sweep, vectorized against
+    the front found so far)."""
+    F = np.asarray(F, dtype=float)
     n = len(F)
-    mask = np.ones(n, dtype=bool)
-    order = np.argsort(F[:, 0])
-    Fs = F[order]
-    best = []
-    for i in range(n):
-        f = Fs[i]
-        dom = False
-        for j in best:
-            g = Fs[j]
-            if np.all(g <= f) and np.any(g < f):
-                dom = True
-                break
-        if dom:
-            mask[order[i]] = False
-        else:
-            best.append(i)
+    mask = np.zeros(n, dtype=bool)
+    order = np.lexsort(F.T[::-1])                 # by the first objective, ties broken by the next ones
+    best = np.empty((0, F.shape[1]))
+    for i in order:
+        f = F[i]
+        if len(best) and np.any(np.all(best <= f, axis=1) & np.any(best < f, axis=1)):
+            continue
+        if len(best) and np.any(np.all(best == f, axis=1)):
+            mask[i] = True                        # a duplicate of a front point is on the front too
+            continue
+        mask[i] = True
+        best = np.vstack([best, f])
     return mask
 
 
@@ -109,10 +108,11 @@ def mark_front(res, key="safety"):
 def knee(front):
     """The front point nearest the ideal after scaling each objective to [0, 1] over the front, among those that
     meet the 6-week threshold if any do."""
+    Fall = np.array([objectives(r) for r in front])
+    lo, hi = Fall.min(0), Fall.max(0)                  # scaled over the whole front, so a few dollars between two
+    span = np.where(hi - lo > 1e-9, hi - lo, 1.0)      # near-identical points don't count as the full price range
     cand = [r for r in front if r["weeks"][1] <= TARGET_WEEKS[1]] or front
     F = np.array([objectives(r) for r in cand])
-    lo, hi = F.min(0), F.max(0)
-    span = np.where(hi - lo > 1e-9, hi - lo, 1.0)
     Z = (F - lo) / span
     dist = np.sqrt((Z ** 2).sum(1))
     i = int(np.argmin(dist))
@@ -208,6 +208,8 @@ def bom(r, folder):
            f"{r['labor_h'][2]:.0f} h at ${E.LABOR_RATE:.0f}/h",
            f"- BYU shop: {r['shop_h'][0]:.1f} / {r['shop_h'][1]:.1f} / {r['shop_h'][2]:.1f} h at ${E.SHOP_RATE:.0f}/h"]
     if full.get("chain_early"):
+        md += ["", "## Critical chain (expected durations; the gate's approvals at their expected weeks)", ""]
+        md += [f"- {n}: day {x}" for n, x in full.get("chain_mid", [])]
         md += ["", "## Critical chain (early end, working days from Mon Dec 14)", ""]
         md += [f"- {n}: day {x}" for n, x in full["chain_early"]]
         md += ["", "## Critical chain (late end)", ""]

@@ -425,17 +425,46 @@ def family_levels():
     return out
 
 
+
+# --------------------------------------------------------------------------------------------------------------
+# From the sibling runs (gatelink.py): circuit plans (controls run) and the field evaluation (safety run's gate 1.2)
+# --------------------------------------------------------------------------------------------------------------
+CONTROLS_SRC = "desktop-lpbf/pareto/controls/options.csv (claude/pareto-controls-20261212)"
+SAFETY_SRC = "desktop-lpbf/pareto/safety/gate.py, options.csv (claude/pareto-safety-20261212)"
+
+
+def circuit_levels():
+    import gatelink as GLK
+    out = []
+    for k, p in GLK.CIRCUIT_PLANS.items():
+        out.append(Level("circuits", k, f"plan {k}: {p['label']}", (), (), dict(p), "estimate",
+                         f"{CONTROLS_SRC} {p['opt']['120']} / {p['opt']['208']}; {p['weeks_src']}",
+                         note=f"needs: {p['needs']}", origin="controls"))
+    return out
+
+
+def field_eval_levels():
+    return [
+        Level("field_eval", "prebooked", "field evaluation booked during procurement for the week after assembly",
+              (), (), dict(key="FIELD_EVAL_PREBOOKED"), "estimate", f"{SAFETY_SRC} NEED_WEEKS FIELD_EVAL_PREBOOKED "
+              "0.5/1.5/5 weeks; SAF-FIELD-EVAL $2,000/$4,000/$8,000", origin="safety"),
+        Level("field_eval", "after", "field evaluation requested after assembly", (), (), dict(key="FIELD_EVAL"),
+              "estimate", f"{SAFETY_SRC} NEED_WEEKS FIELD_EVAL 1.5/3/8 weeks; SAF-FIELD-EVAL $2,000/$4,000/$8,000",
+              origin="safety"),
+    ]
+
 # --------------------------------------------------------------------------------------------------------------
 # The space
 # --------------------------------------------------------------------------------------------------------------
 ORDER = ["family", "laser", "chamber", "bed", "t3_route", "piston", "powder", "frame", "route", "dump", "window",
-         "site", "handling", "cylinder", "pump", "controls", "monitoring", "crew"]
+         "circuits", "field_eval", "site", "handling", "cylinder", "pump", "controls", "monitoring", "crew"]
 
 
 def build_levels():
     B = ftlib.baseline()
     lv = (family_levels() + laser_levels() + chamber_levels() + bed_levels() + t3_route_levels() + piston_levels()
-          + powder_levels() + frame_levels() + route_levels(B) + site_levels())
+          + powder_levels() + frame_levels() + route_levels(B) + site_levels() + circuit_levels()
+          + field_eval_levels())
     out = {}
     for x in lv:
         out.setdefault(x.var, {})[x.id] = x
@@ -500,7 +529,7 @@ def designs(fix=None, vary=None):
         if k != "diy":
             d = {v: "na" for v in names}
             d["family"] = k
-            for v in ("site", "handling", "cylinder", "pump", "crew"):
+            for v in ("site", "handling", "cylinder", "pump", "crew", "field_eval"):
                 d[v] = fix.get(v, next(iter(LEVELS[v])))
             yield d
 

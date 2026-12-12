@@ -1,26 +1,26 @@
 {
- "run_utc": "2026-12-12 07:19 UTC",
- "n": 15490,
- "n_safe": 12672,
- "n_front": 75,
- "n_front_if_confirmed": 74,
- "knee": "L1-box-d40-thor-slit15-g4b-outside-ophir-d508-c2",
+ "run_utc": "2026-12-12 07:35 UTC",
+ "n": 92930,
+ "n_safe": 50688,
+ "n_front": 23,
+ "n_front_if_confirmed": 42,
+ "knee": "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2",
  "knee_price": [
-  44393.97781150001,
-  56111.10201375,
-  68108.22621600001
+  47691.26147600001,
+  61204.02417825,
+  79371.2228805
  ],
  "knee_weeks": [
-  3.5700000000000003,
-  4.94,
-  8.32
+  3.6000000000000005,
+  5.725,
+  12.1
  ],
  "knee_function": 0.7790172629965728,
  "knee_shares": {
-  "L1-box-d40-thor-slit15-g4b-outside-ophir-d508-c2": 0.845,
-  "L1-box-d40-thor-slit15-g3-outside-ophir-d508-c2": 0.155
+  "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2": 0.913,
+  "L1-box-d40-thor-slit15-g3-byu_shop-ophir-d508-circC-fepre-c2": 0.087
  },
- "sensitivity_candidates": 163,
+ "sensitivity_candidates": 46,
  "held": {
   "site": "buy",
   "handling": "glove_bag",
@@ -49,489 +49,262 @@
  "shop_rate": 65.0,
  "front_under_35k": [],
  "front_within_6": [
-  "L1-box-d40-thor-slot3_as_drawn-g3-outside-ophir-d508-c2",
-  "L1-box-d40-thor-slit15-g3-outside-ophir-d508-c2",
-  "L1-box-d40-thor-slit15-g4b-outside-ophir-d508-c2",
-  "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-c2",
-  "L1-box-d40-thor-slit15-g4b-byu_shop_rush-ophir-d508-c2",
-  "L1g-box-d40-thor-slot3_as_drawn-g3-outside-ophir-d508-c2",
-  "L1g-box-d40-thor-slit15-g3-outside-ophir-d508-c2",
-  "L1g-box-d40-thor-slit15-g4b-outside-ophir-d508-c2",
-  "L1g-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-c2",
-  "L1g-box-d40-thor-slit15-g4b-byu_shop_rush-ophir-d508-c2",
-  "L1g-box-d40-zab-slit15-g4b-byu_shop-ophir-d508-c2",
-  "L1g-box-d40-zab-slit15-g4b-byu_shop_rush-ophir-d508-c2",
-  "L1-box-t3-xometry-zab-t3_hopper-g3-outside-ophir-d100-c2",
-  "L1-box-t3-xometry-zab-t3_hopper-g4b-outside-ophir-d100-c2",
-  "L1-box-t3-byu_shop-zab-t3_hopper-g4b-byu_shop-ophir-d100-c2",
-  "L1-box-d40_then_t3-xometry-zab-slit15-g4b-outside-ophir-d100-c2",
-  "L1-box-d40_then_t3-xometry-zab-slit15-g4b-byu_shop-ophir-d100-c2",
-  "L1-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-c2",
-  "L1-box-d40-thor-slit15-g3-outside-eksma-d508-c2",
-  "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-c2",
-  "L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-c2",
-  "L1-box-d40-thor-slit15-g4b-byu_shop_rush-eksma-d508-c2",
-  "L1-box-d40-thor-slit15-g4b-byu_shop_rush-ophir-d508-c1",
-  "L1g-box-t3-xometry-zab-t3_hopper-g3-outside-ophir-d100-c2",
-  "L1g-box-t3-xometry-zab-t3_hopper-g4b-outside-ophir-d100-c2",
-  "L1g-box-t3-byu_shop-zab-t3_hopper-g4b-byu_shop-ophir-d100-c2",
-  "L1-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-c2",
-  "L1-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-c2",
-  "L1-box-t3-byu_shop-zab-t3_hopper-g4b-byu_shop-eksma-d100-c2",
-  "L1g-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-c2",
-  "L1g-box-d40-thor-slit15-g3-outside-eksma-d508-c2",
-  "L1g-box-d40-thor-slit15-g4b-outside-eksma-d508-c2",
-  "L1g-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-c2",
-  "L1g-box-d40-thor-slit15-g4b-byu_shop_rush-eksma-d508-c2",
-  "L1g-box-d40-zab-slit15-g4b-byu_shop-eksma-d508-c2",
-  "L1g-box-d40-zab-slit15-g4b-byu_shop_rush-eksma-d508-c2",
-  "L1d-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-c2",
-  "L1d-box-t3-byu_shop-zab-t3_hopper-g4b-byu_shop-eksma-d100-c2"
+  "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-ophir-d508-circC-fepre-c2",
+  "L1-box-d40-thor-slit15-g3-byu_shop-ophir-d508-circC-fepre-c2",
+  "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2"
  ],
  "front_if_confirmed": [
   {
-   "id": "L1-box-d40-thor-slot3_as_drawn-g3-outside-ophir-d508-c2",
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-ophir-d508-circC-fepre-c2",
    "f": 0.541,
-   "w": 4.94,
-   "p": 55561
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g3-outside-ophir-d508-c2",
-   "f": 0.746,
-   "w": 4.94,
-   "p": 55651
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g3-byu_shop-ophir-d508-c2",
-   "f": 0.746,
-   "w": 4.94,
-   "p": 55839
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g4b-outside-ophir-d508-c2",
-   "f": 0.779,
-   "w": 4.94,
-   "p": 56111
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g4b-outside-ophir-d100-c2",
-   "f": 0.779,
-   "w": 4.94,
-   "p": 56759
-  },
-  {
-   "id": "L1g-box-d40-thor-slot3_as_drawn-g3-outside-ophir-d508-c2",
-   "f": 0.541,
-   "w": 5.19,
-   "p": 54703
-  },
-  {
-   "id": "L1g-box-d40-thor-slit15-g3-outside-ophir-d508-c2",
-   "f": 0.746,
-   "w": 5.19,
-   "p": 54793
-  },
-  {
-   "id": "L1g-box-d40-thor-slit15-g4b-outside-ophir-d508-c2",
-   "f": 0.779,
-   "w": 5.19,
-   "p": 55253
-  },
-  {
-   "id": "L1g-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-c2",
-   "f": 0.779,
-   "w": 5.19,
-   "p": 55441
-  },
-  {
-   "id": "L1g-box-d40-thor-slit15-g4b-outside_rush-ophir-d508-c2",
-   "f": 0.779,
-   "w": 5.19,
-   "p": 55800
-  },
-  {
-   "id": "L1g-box-d40-thor-slit15-g4b-byu_shop_rush-ophir-d508-c2",
-   "f": 0.779,
-   "w": 5.19,
-   "p": 56045
-  },
-  {
-   "id": "L1g-box-d40-zab-slit15-g4b-outside-ophir-d508-c2",
-   "f": 0.779,
-   "w": 5.39,
-   "p": 55915
-  },
-  {
-   "id": "L1g-box-d40-zab-slit15-g4b-byu_shop-ophir-d508-c2",
-   "f": 0.779,
-   "w": 5.39,
-   "p": 56103
-  },
-  {
-   "id": "L1-box-t3-xometry-zab-t3_hopper-g3-outside-ophir-d100-c2",
-   "f": 0.784,
-   "w": 5.47,
-   "p": 66628
-  },
-  {
-   "id": "L1-box-t3-xometry-zab-t3_hopper-g3-byu_shop-ophir-d100-c2",
-   "f": 0.784,
-   "w": 5.47,
-   "p": 66816
-  },
-  {
-   "id": "L1-box-t3-xometry-zab-t3_hopper-g4b-outside-ophir-d100-c2",
-   "f": 0.819,
-   "w": 5.47,
-   "p": 67088
-  },
-  {
-   "id": "L1-box-d40_then_t3-xometry-zab-slit15-g4b-outside-ophir-d100-c2",
-   "f": 0.812,
-   "w": 5.6,
-   "p": 66739
-  },
-  {
-   "id": "L1-box-d40_then_t3-xometry-zab-slit15-g4b-byu_shop-ophir-d100-c2",
-   "f": 0.812,
-   "w": 5.6,
-   "p": 66928
-  },
-  {
-   "id": "L1-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-c2",
-   "f": 0.541,
-   "w": 5.64,
-   "p": 52312
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g3-outside-eksma-d508-c2",
-   "f": 0.746,
-   "w": 5.64,
-   "p": 52402
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-c2",
-   "f": 0.746,
-   "w": 5.64,
-   "p": 52590
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-c2",
-   "f": 0.779,
-   "w": 5.64,
-   "p": 52862
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d100-c2",
-   "f": 0.779,
-   "w": 5.64,
-   "p": 53510
-  },
-  {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g3-outside-ophir-d100-c2",
-   "f": 0.784,
    "w": 5.72,
-   "p": 65769
+   "p": 60654
   },
   {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g3-byu_shop-ophir-d100-c2",
-   "f": 0.784,
+   "id": "L1-box-d40-thor-slit15-g3-byu_shop-ophir-d508-circC-fepre-c2",
+   "f": 0.746,
    "w": 5.72,
-   "p": 65958
+   "p": 60744
   },
   {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g4b-outside-ophir-d100-c2",
-   "f": 0.819,
-   "w": 5.72,
-   "p": 66229
-  },
-  {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g4b-byu_shop-ophir-d100-c2",
-   "f": 0.819,
-   "w": 5.72,
-   "p": 66418
-  },
-  {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g4b-byu_shop_rush-ophir-d100-c2",
-   "f": 0.819,
-   "w": 5.72,
-   "p": 67022
-  },
-  {
-   "id": "L1c-box-t3-byu_shop-zab-t3_hopper-g4b-byu_shop-eksma-d100-c2",
-   "f": 0.819,
-   "w": 5.77,
-   "p": 78463
-  },
-  {
-   "id": "L1-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-c2",
-   "f": 0.784,
-   "w": 5.77,
-   "p": 63379
-  },
-  {
-   "id": "L1-box-t3-xometry-zab-t3_hopper-g3-byu_shop-eksma-d100-c2",
-   "f": 0.784,
-   "w": 5.77,
-   "p": 63567
-  },
-  {
-   "id": "L1-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-c2",
-   "f": 0.819,
-   "w": 5.77,
-   "p": 63839
-  },
-  {
-   "id": "L1d-box-d40-thor-slit15-g4b-outside-eksma-d508-c2",
+   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2",
    "f": 0.779,
-   "w": 5.86,
-   "p": 54862
+   "w": 5.72,
+   "p": 61204
   },
   {
-   "id": "L1d-box-d40-thor-slit15-g4b-outside-eksma-d100-c2",
-   "f": 0.779,
-   "w": 5.86,
-   "p": 55509
-  },
-  {
-   "id": "L1g-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-c2",
+   "id": "L1g-box-d40-thor-slot3_as_drawn-g3-byu_shop-ophir-d508-circC-fepre-c2",
    "f": 0.541,
-   "w": 5.89,
-   "p": 51454
+   "w": 5.97,
+   "p": 59795
   },
   {
-   "id": "L1g-box-d40-thor-slit15-g3-outside-eksma-d508-c2",
+   "id": "L1g-box-d40-thor-slit15-g3-byu_shop-ophir-d508-circC-fepre-c2",
    "f": 0.746,
-   "w": 5.89,
-   "p": 51544
+   "w": 5.97,
+   "p": 59885
   },
   {
-   "id": "L1g-box-d40-thor-slit15-g4b-outside-eksma-d508-c2",
+   "id": "L1g-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2",
    "f": 0.779,
-   "w": 5.89,
-   "p": 52004
+   "w": 5.97,
+   "p": 60345
   },
   {
-   "id": "L1g-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-c2",
-   "f": 0.779,
-   "w": 5.89,
-   "p": 52192
-  },
-  {
-   "id": "L1g-box-d40-zab-slit15-g4b-outside-eksma-d508-c2",
-   "f": 0.779,
-   "w": 5.89,
-   "p": 52666
-  },
-  {
-   "id": "L1g-box-d40-zab-slit15-g4b-byu_shop-eksma-d508-c2",
-   "f": 0.779,
-   "w": 5.89,
-   "p": 52854
-  },
-  {
-   "id": "L1d-box-t3-xometry-zab-t3_hopper-g4b-byu_shop-eksma-d100-c2",
-   "f": 0.819,
-   "w": 5.99,
-   "p": 66027
-  },
-  {
-   "id": "L1d-box-t3-xometry-zab-t3_hopper-g4b-outside_rush-ophir-d100-c2",
-   "f": 0.819,
-   "w": 5.99,
-   "p": 69634
-  },
-  {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-c2",
-   "f": 0.784,
-   "w": 6.02,
-   "p": 62520
-  },
-  {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g3-byu_shop-eksma-d100-c2",
-   "f": 0.784,
-   "w": 6.02,
-   "p": 62709
-  },
-  {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-c2",
-   "f": 0.819,
-   "w": 6.02,
-   "p": 62980
-  },
-  {
-   "id": "L1g-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-c2",
-   "f": 0.812,
-   "w": 6.35,
-   "p": 62632
-  },
-  {
-   "id": "L1g-box-d40_then_t3-xometry-zab-slit15-g4b-byu_shop-eksma-d100-c2",
-   "f": 0.812,
-   "w": 6.35,
-   "p": 62820
-  },
-  {
-   "id": "L1-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-c1",
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-eksma-d508-circC-fepre-c2",
    "f": 0.541,
-   "w": 6.38,
-   "p": 50404
+   "w": 6.14,
+   "p": 57405
   },
   {
-   "id": "L1-box-d40-thor-slit15-g3-outside-eksma-d508-c1",
+   "id": "L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c2",
    "f": 0.746,
-   "w": 6.38,
-   "p": 50494
+   "w": 6.14,
+   "p": 57495
   },
   {
-   "id": "L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-c1",
-   "f": 0.746,
-   "w": 6.38,
-   "p": 50682
-  },
-  {
-   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-c1",
+   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c2",
    "f": 0.779,
-   "w": 6.38,
-   "p": 50954
+   "w": 6.14,
+   "p": 57955
   },
   {
-   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d100-c1",
-   "f": 0.779,
-   "w": 6.38,
-   "p": 51602
-  },
-  {
-   "id": "L1-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-c1",
-   "f": 0.784,
-   "w": 6.58,
-   "p": 62372
-  },
-  {
-   "id": "L1-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-c1",
-   "f": 0.819,
-   "w": 6.58,
-   "p": 62832
-  },
-  {
-   "id": "L1g-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-c1",
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-circC-fepre-c2",
    "f": 0.541,
-   "w": 6.62,
-   "p": 49546
+   "w": 6.22,
+   "p": 57217
   },
   {
-   "id": "L1g-box-d40-thor-slit15-g3-outside-eksma-d508-c1",
+   "id": "L1-box-d40-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
    "f": 0.746,
-   "w": 6.62,
-   "p": 49636
+   "w": 6.22,
+   "p": 57307
   },
   {
-   "id": "L1g-box-d40-thor-slit15-g4b-outside-eksma-d508-c1",
+   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
    "f": 0.779,
-   "w": 6.62,
-   "p": 50096
+   "w": 6.22,
+   "p": 57767
   },
   {
-   "id": "L1g-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-c1",
+   "id": "L1g-box-d40-thor-slot3_as_drawn-g3-byu_shop-eksma-d508-circC-fepre-c2",
+   "f": 0.541,
+   "w": 6.39,
+   "p": 56547
+  },
+  {
+   "id": "L1g-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c2",
+   "f": 0.746,
+   "w": 6.39,
+   "p": 56637
+  },
+  {
+   "id": "L1g-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c2",
    "f": 0.779,
-   "w": 6.62,
-   "p": 50284
+   "w": 6.39,
+   "p": 57097
   },
   {
-   "id": "L1g-box-d40-zab-slit15-g4b-outside-eksma-d508-c1",
+   "id": "L1g-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.541,
+   "w": 6.47,
+   "p": 56358
+  },
+  {
+   "id": "L1g-box-d40-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "f": 0.746,
+   "w": 6.47,
+   "p": 56448
+  },
+  {
+   "id": "L1g-box-d40-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
    "f": 0.779,
-   "w": 6.62,
-   "p": 50758
+   "w": 6.47,
+   "p": 56908
   },
   {
-   "id": "L1g-box-d40-zab-slit15-g4b-byu_shop-eksma-d508-c1",
-   "f": 0.779,
-   "w": 6.62,
-   "p": 50946
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.541,
+   "w": 6.88,
+   "p": 55497
   },
   {
-   "id": "L1h-box-t3-byu_shop-zab-t3_hopper-g4b-outside_rush-eksma-d100-c2",
-   "f": 0.819,
-   "w": 6.69,
-   "p": 69950
+   "id": "L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.746,
+   "w": 6.88,
+   "p": 55587
   },
   {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-c1",
-   "f": 0.784,
-   "w": 6.83,
-   "p": 61514
-  },
-  {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g3-byu_shop-eksma-d100-c1",
-   "f": 0.784,
-   "w": 6.83,
-   "p": 61702
-  },
-  {
-   "id": "L1g-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-c1",
-   "f": 0.819,
-   "w": 6.83,
-   "p": 61974
-  },
-  {
-   "id": "L1d-box-d40-thor-slit15-g4b-outside-eksma-d508-c1",
+   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1",
    "f": 0.779,
    "w": 6.88,
-   "p": 52954
+   "p": 56047
   },
   {
-   "id": "L1d-box-d40-thor-slit15-g4b-outside-eksma-d100-c1",
+   "id": "L1c-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.784,
+   "w": 7.04,
+   "p": 81429
+  },
+  {
+   "id": "L1c-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.819,
+   "w": 7.04,
+   "p": 81889
+  },
+  {
+   "id": "L1g-box-d40-thor-slot3_as_drawn-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.541,
+   "w": 7.12,
+   "p": 54639
+  },
+  {
+   "id": "L1g-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1",
+   "f": 0.746,
+   "w": 7.12,
+   "p": 54729
+  },
+  {
+   "id": "L1g-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1",
    "f": 0.779,
-   "w": 6.88,
-   "p": 53601
+   "w": 7.12,
+   "p": 55189
   },
   {
-   "id": "L1-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-c1",
-   "f": 0.812,
-   "w": 7.08,
-   "p": 61573
+   "id": "L1-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.784,
+   "w": 7.16,
+   "p": 68284
   },
   {
-   "id": "L1-box-d40_then_t3-xometry-zab-slit15-g4b-byu_shop-eksma-d100-c1",
-   "f": 0.812,
-   "w": 7.08,
-   "p": 61761
-  },
-  {
-   "id": "L1d-box-t3-xometry-zab-t3_hopper-g4b-byu_shop-eksma-d100-c1",
+   "id": "L1-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
    "f": 0.819,
-   "w": 7.08,
-   "p": 65020
+   "w": 7.16,
+   "p": 68744
   },
   {
-   "id": "L1d-box-t3-xometry-zab-t3_hopper-g4b-outside_rush-ophir-d100-c1",
+   "id": "L1-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.812,
+   "w": 7.29,
+   "p": 68395
+  },
+  {
+   "id": "L1g-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
+   "f": 0.784,
+   "w": 7.41,
+   "p": 67425
+  },
+  {
+   "id": "L1g-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
    "f": 0.819,
-   "w": 7.08,
-   "p": 68628
+   "w": 7.41,
+   "p": 67885
   },
   {
-   "id": "L1g-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-c1",
+   "id": "L1g-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
    "f": 0.812,
-   "w": 7.33,
-   "p": 60714
+   "w": 7.54,
+   "p": 67537
   },
   {
-   "id": "L1g-box-d40_then_t3-xometry-zab-slit15-g4b-byu_shop-eksma-d100-c1",
+   "id": "L1g-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.541,
+   "w": 7.62,
+   "p": 54450
+  },
+  {
+   "id": "L1g-box-d40-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.746,
+   "w": 7.62,
+   "p": 54540
+  },
+  {
+   "id": "L1g-box-d40-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "f": 0.779,
+   "w": 7.62,
+   "p": 55000
+  },
+  {
+   "id": "L1-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.784,
+   "w": 8.18,
+   "p": 67277
+  },
+  {
+   "id": "L1-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.819,
+   "w": 8.18,
+   "p": 67737
+  },
+  {
+   "id": "L1-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
    "f": 0.812,
-   "w": 7.33,
-   "p": 60902
+   "w": 8.38,
+   "p": 66477
   },
   {
-   "id": "L1g-box-d40_then_t3-xometry-zab-slit15-g4b-byu_shop_rush-eksma-d100-c1",
+   "id": "L1g-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.784,
+   "w": 8.43,
+   "p": 66419
+  },
+  {
+   "id": "L1g-box-t3-xometry-zab-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c1",
+   "f": 0.819,
+   "w": 8.43,
+   "p": 66879
+  },
+  {
+   "id": "L1g-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
    "f": 0.812,
-   "w": 7.33,
-   "p": 61506
+   "w": 8.62,
+   "p": 65619
   },
   {
-   "id": "mx120-c1-buy",
+   "id": "mx120-c1-buy-fepre",
    "f": 0.895,
-   "w": 10.2,
-   "p": 72939
+   "w": 12.7,
+   "p": 79291
   }
  ]
 }

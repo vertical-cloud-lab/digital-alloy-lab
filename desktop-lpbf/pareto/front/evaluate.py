@@ -1,6 +1,6 @@
 """Map a design (variable -> level) to the four objectives of the Pareto study.
 
-    safety      pass / fail against the rules below (the safety run's gate.py replaces them when it lands)
+    safety      pass / fail from the safety run's gate.py (gatelink.py): strict (unknowns fail closed) and if confirmed
     function    a score in [0, 1]: a weighted geometric mean of seven sub-scores (coupon, process, gas shear, gas
                 sheet, fume capture, layer, frame) and the chamber's O2; weights in WEIGHTS
     weeks       working weeks (holidays not counted) from a Monday order (2026-12-14) to the first coupon of the
@@ -20,6 +20,7 @@ import math
 import ftlib
 from ftlib import F, FP, LC, MO
 import space as S
+import gatelink as GLK
 
 # ---- easy-to-change lines ----------------------------------------------------------------------------------------
 LABOR_RATE = 30.0          # $/h, BYU assembly and commissioning (the request's line)
@@ -105,15 +106,34 @@ def route_of(d):
 
 
 # ---- the schedule -------------------------------------------------------------------------------------------------
-def task_patch(d, t3pieces_wd=None, cube_wd=None):
-    """FP.tasks_for, changed for this design: the laser's circuit, the T3 bed first, the cube ordered on day 0, crew."""
+GATE_LIGHT = "LSO registration and SOP"            # the fast track's own approval tasks, re-timed by the gate
+GATE_POWDER = "EHS review (Al powder)"
+GATE_TEST = "GATE: OSHA 1910.399 test record (grounding, insulation, interlock proof)"
+GATE_CLASS1 = "GATE: Class 1 emission measured at full power with the LSO"
+GATE_FIELD = "GATE: field evaluation by an approved agency (IFC 319.3.2)"
+GATE_TASKS = (GATE_TEST, GATE_CLASS1, GATE_FIELD)
+
+
+def gate_tasks(d):
+    """The gate's approval tracks for this design, in working days: {task: ((low, high), expected, keys)}."""
     las = lv(d, "laser").meta
-    circ = S.CIRCUITS[las["circuit"]]
-    wd = list(circ["wd"])
-    basis = circ["text"]
-    if las["cooling"] == "water":
-        wd = [max(wd[0], S.CHILLER_CIRCUIT["wd"][0]), max(wd[1], S.CHILLER_CIRCUIT["wd"][1])]
-        basis += "; and " + S.CHILLER_CIRCUIT["text"]
+    nw = GLK.needs_weeks(GLK.check(d, las, optimistic=True))
+    plan = GLK.CIRCUIT_PLANS[d.get("circuits", "A")]
+    out = {MAINS: ((plan["weeks"][0] * 5, plan["weeks"][2] * 5), plan["weeks"][1] * 5,
+                   [f"circuit plan {d.get('circuits', 'A')}"])}
+    for grp, task in (("light", GATE_LIGHT), ("powder", GATE_POWDER), ("test_data", GATE_TEST),
+                      ("class1", GATE_CLASS1), ("field_eval", GATE_FIELD)):
+        if grp in nw:
+            w, keys = nw[grp]
+            out[task] = ((w[0] * 5, w[2] * 5), w[1] * 5, keys)
+    return out
+
+
+def task_patch(d, t3pieces_wd=None, cube_wd=None):
+    """FP.tasks_for, changed for this design: the circuit plan and the safety gate's approvals, the T3 bed first,
+    the cube ordered on day 0, crew. The returned function carries .exp: expected working days of the gate's tasks
+    (their low/expected/high are not symmetric)."""
+    gt = gate_tasks(d)
     bed = d["bed"]
     t3 = bed in ("t3", "d40_then_t3")
     t3_first = bed == "t3"
@@ -123,7 +143,25 @@ def task_patch(d, t3pieces_wd=None, cube_wd=None):
 
     def tasks_for(scn):
         t = REAL_TASKS_FOR(scn)
-        t[MAINS] = (tuple(wd), [], basis, "orders")
+        plan = GLK.CIRCUIT_PLANS[d.get("circuits", "A")]
+        t[MAINS] = (gt[MAINS][0], [], f"plan {d.get('circuits', 'A')}: {plan['label']} ({plan['weeks_src']})", "orders")
+        for task in (GATE_LIGHT, GATE_POWDER):
+            if task in gt:
+                t[task] = (gt[task][0], [], "safety gate: " + ", ".join(gt[task][2]), "approvals")
+        if GATE_TEST in gt:
+            t[GATE_TEST] = (gt[GATE_TEST][0], ["S2 interlocks wired and proven"], "safety gate TEST_DATA", "S2")
+            dur, deps, b, st = t["S2 FULL POWER INTO THE DUMP"]
+            t["S2 FULL POWER INTO THE DUMP"] = (dur, deps + [GATE_TEST], b, st)
+        first_powder = ["FT-0 FIRST TRACKS"]
+        if GATE_CLASS1 in gt:
+            t[GATE_CLASS1] = (gt[GATE_CLASS1][0], ["S2 FULL POWER INTO THE DUMP"], "safety gate CLASS1_MEASURE", "S2")
+        if GATE_FIELD in gt:
+            t[GATE_FIELD] = (gt[GATE_FIELD][0], ["FT-1 re-commission"],
+                             "safety gate " + ", ".join(gt[GATE_FIELD][2]) + ": the machine as it will print, "
+                             "before any powder", "approvals")
+        for n in first_powder:
+            dur, deps, b, st = t[n]
+            t[n] = (dur, deps + [x for x in (GATE_CLASS1, GATE_FIELD) if x in gt], b, st)
         if t3pieces_wd is not None:
             t["FT-1T3 pieces made"] = (tuple(t3pieces_wd), [], "T3 pieces in hand (outside vendor)", "FT-1")
         if t3_first:
@@ -145,6 +183,7 @@ def task_patch(d, t3pieces_wd=None, cube_wd=None):
                 (a, b), deps, bb, st = t[n]
                 t[n] = ((a * k, b * k), deps, bb, st)
         return t
+    tasks_for.exp = {k: v[1] for k, v in gt.items()}
     return tasks_for
 
 
@@ -157,13 +196,14 @@ def milestone(d):
 
 
 def schedule(d, L, done, t3pieces_wd=None, cube_wd=None):
-    FP.tasks_for = task_patch(d, t3pieces_wd, cube_wd)
+    tf = task_patch(d, t3pieces_wd, cube_wd)
+    FP.tasks_for = tf
     try:
         Lb, boxes, tasks, f = LC.network(L, done)
     finally:
         FP.tasks_for = REAL_TASKS_FOR
     ms = milestone(d)
-    mid = F.forward({k: (((v[0][0] + v[0][1]) / 2,) * 2, v[1], v[2]) for k, v in tasks.items()})
+    mid = F.forward({k: ((tf.exp.get(k, (v[0][0] + v[0][1]) / 2),) * 2, v[1], v[2]) for k, v in tasks.items()})
     chain = LC.critical_chain(tasks, f, 0) if False else None
     return dict(Lb=Lb, boxes=boxes, tasks=tasks, f=f, ms=ms, wd=(f[ms][2], mid[ms][2], f[ms][3]), mid=mid)
 
@@ -325,7 +365,8 @@ def safety(d, L):
 
 
 # ---- price ------------------------------------------------------------------------------------------------------
-def allin(d, L, sched, rkey, made_extra, shop_h, hand_h, changes_h, ap, fac):
+def allin(d, L, sched, rkey, made_extra, shop_h, hand_h, changes_h, ap, fac, extra_rows=(), extra_h=0.0,
+          fac_note="space.CIRCUITS"):
     v = ROUTES[rkey]
     var = 1 if rkey.startswith("v1") else 2
     rows = []
@@ -382,19 +423,21 @@ def allin(d, L, sched, rkey, made_extra, shop_h, hand_h, changes_h, ap, fac):
     rows.append((f"BYU shop time at ${SHOP_RATE:.0f}/h", *[h * SHOP_RATE for h in shop_h], False,
                  f"{shop_h[0]:.1f} / {shop_h[1]:.1f} / {shop_h[2]:.1f} h"))
     if INCLUDE_FACILITY:
-        rows.append(("CB 154 circuit work (Facilities), estimate", *fac, False, "space.CIRCUITS"))
+        rows.append(("CB 154 circuits and cabinet supplies, estimate", *fac, False, fac_note))
+    rows.extend(extra_rows)
     sub = [sum(r[i + 1] for r in rows) for i in range(3)]
     rows.append((f"Contingency, {CONTINGENCY * 100:.0f} %", *[CONTINGENCY * s_ for s_ in sub], False, "not on labor"))
     n_orders = n_ship + 2
     asm = [sum(sched["tasks"][t][0][j] for t in _labor_tasks(d) if t in sched["tasks"]) for j in (0, 1)]
     crew = int(d["crew"])
     per = (0.25, 0.5)
-    hrs = [asm[0] * HOURS_A_DAY * crew + changes_h[0] + n_orders * per[0] + hand_h,
-           (asm[0] + asm[1]) / 2 * HOURS_A_DAY * crew + sum(changes_h) / 2 + n_orders * sum(per) / 2 + hand_h,
-           asm[1] * HOURS_A_DAY * crew + changes_h[1] + n_orders * per[1] + hand_h]
+    hrs = [asm[0] * HOURS_A_DAY * crew + changes_h[0] + n_orders * per[0] + hand_h + extra_h,
+           (asm[0] + asm[1]) / 2 * HOURS_A_DAY * crew + sum(changes_h) / 2 + n_orders * sum(per) / 2 + hand_h + extra_h,
+           asm[1] * HOURS_A_DAY * crew + changes_h[1] + n_orders * per[1] + hand_h + extra_h]
     rows.append((f"Assembly and commissioning labor at ${LABOR_RATE:.0f}/h", *[h * LABOR_RATE for h in hrs], False,
                  f"{asm[0]:.1f}-{asm[1]:.1f} days x {HOURS_A_DAY:g} h x {crew}, {hand_h:.0f} h hand work, "
-                 f"{changes_h[0]:.0f}-{changes_h[1]:.0f} h changes, {n_orders} orders"))
+                 f"{changes_h[0]:.0f}-{changes_h[1]:.0f} h changes, {n_orders} orders, {extra_h:.0f} h for the "
+                 f"safety and circuit rows"))
     total = [sum(r[i + 1] for r in rows) for i in range(3)]
     return rows, total, hrs, n_orders
 
@@ -407,6 +450,51 @@ def _labor_tasks(d):
         t += CUBE_TASKS
     return t
 
+
+
+# ---- the siblings' lines (gatelink.py) ---------------------------------------------------------------------------
+def circuit_cost(d, las):
+    """(low, exp, high) USD, BYU hours and a note for the design's circuit plan plus right-sized cabinet supplies
+    (controls run's options.csv). Falls back to space.CIRCUITS if the controls rows aren't there."""
+    plan = GLK.CIRCUIT_PLANS[d.get("circuits", "A")]
+    oid = plan["opt"]["120" if las["circuit"].startswith("120") else "208"]
+    usd, h, found = GLK.opt_cost("controls", [oid, GLK.PSU_RIGHT])
+    if oid not in found:
+        c = S.CIRCUITS[las["circuit"]]["usd"]
+        return list(tri(*c)), 0.0, "space.CIRCUITS (controls rows not found)"
+    if las["cooling"] == "water":                       # the chiller on a counter circuit Facilities confirms
+        usd = [usd[0], usd[1] + 250.0, usd[2] + 750.0]
+    return usd, h, (f"plan {d.get('circuits', 'A')}: {', '.join(found)} ({GLK.options('controls')[1]})"
+                    + ("; chiller receptacle, estimate" if las["cooling"] == "water" else ""))
+
+
+def safety_rows(d, commercial=False):
+    """Rows for the gate's fixes, the gate baseline's items the lean FT-1 lacks, and the field evaluation."""
+    rows, hours = [], 0.0
+    src = GLK.options("safety")[1]
+    fix_ids = GLK.SAFETY_FIX_IDS if not commercial else ["SAF-SIGNS", "SAF-O2-STROBE"]
+    for label, ids in (("Safety gate's fixes", fix_ids),
+                       ("Safety gate's baseline items the lean FT-1 doesn't list", GLK.SAFETY_EXTRA_IDS)):
+        usd, h, found = GLK.opt_cost("safety", ids)
+        if found:
+            rows.append((f"{label} ({', '.join(found)}), with tax and shipping", *usd, False, src))
+            hours += h
+    usd, h, found = GLK.opt_cost("safety", [GLK.FIELD_EVAL_ID])
+    if found:
+        rows.append(("Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate", *usd, False,
+                     f"{src}; IFC 2024 319.3.2"))
+        hours += h
+    return rows, hours
+
+
+def gate_safety(d, las):
+    """(strict pass, pass if confirmed, [rules failed even if confirmed], [rules failed until confirmed])."""
+    rs = GLK.check(d, las, optimistic=False)
+    ro = GLK.check(d, las, optimistic=True)
+    hard = [f"{x['rule']}: {x['why']}" for a in ro["areas"].values() for x in a["failed"]]
+    hard_ids = {h.split(":")[0] for h in hard}
+    conds = [f"{x['rule']}: {x['why']}" for a in rs["areas"].values() for x in a["failed"] if x["rule"] not in hard_ids]
+    return rs["pass"], ro["pass"], hard, conds
 
 # ---- the evaluation ---------------------------------------------------------------------------------------------
 def evaluate(d, detail=False):
@@ -458,16 +546,14 @@ def evaluate(d, detail=False):
         made_extra = [made_extra[0] + mon[0], made_extra[1] + sum(mon) / 2, made_extra[2] + mon[1]]
     made_extra[1] = (made_extra[0] + made_extra[2]) / 2 if made_extra[1] == 0 else made_extra[1]
     sched = schedule(d, L, done, t3pieces_wd, cube_wd)
-    circ = S.CIRCUITS[las["circuit"]]["usd"]
-    fac = list(circ)
-    if las["cooling"] == "water":
-        fac = [fac[0] + S.CHILLER_CIRCUIT["usd"][0], fac[1] + S.CHILLER_CIRCUIT["usd"][1]]
+    fac, fac_h, fac_note = circuit_cost(d, las)
     if d["chamber"] == "cube":
-        fac = [fac[0] + 0.0, fac[1] + 1500.0]
-    fac = tri(*fac)
+        fac = [fac[0], fac[1] + 750.0, fac[2] + 1500.0]
+    srows, s_h = safety_rows(d)
     ap = argon_powder(d, sched, L)
     shop_t = (shop[0], shop[1], shop[2])
-    rows, total, hrs, n_orders = allin(d, L, sched, rkey, made_extra, shop_t, hand, changes, ap, fac)
+    rows, total, hrs, n_orders = allin(d, L, sched, rkey, made_extra, shop_t, hand, changes, ap, fac,
+                                       extra_rows=srows, extra_h=fac_h + s_h, fac_note=fac_note)
     risk_usd = (0.0, las["risk_p"] * (las["price_mid"] if las["risk_lose_price"] else 400.0),
                 las["price_mid"] if las["risk_lose_price"] else 400.0)
     rows.insert(len(rows) - 1, (f"Used-laser risk allowance: {las['risk_text']} (p = {las['risk_p']:.2f}), estimate",
@@ -475,7 +561,7 @@ def evaluate(d, detail=False):
     total = [total[i] + risk_usd[i] for i in range(3)]
     s, basis = subscores(d)
     fs = function_score(s)
-    strict, if_conf, fails, conds = safety(d, L)
+    strict, if_conf, fails, conds = gate_safety(d, las)
     rw = S.RISK_WEEKS * 5
     wd = (sched["wd"][0], sched["wd"][1] + las["risk_p"] * rw, sched["wd"][2] + (rw if las["risk_p"] >= 0.1 else 0.0))
     out = dict(design=d, safety=strict, safety_if_confirmed=if_conf, safety_fails=fails, safety_conditions=conds,
@@ -485,6 +571,7 @@ def evaluate(d, detail=False):
     if detail:
         out.update(lines=L, rows=rows, sched=sched, basis=basis, ap=ap, n_orders=n_orders,
                    chain_early=chain_of(sched["tasks"], sched["f"], sched["ms"], 0),
+                   chain_mid=chain_of(sched["tasks"], sched["mid"], sched["ms"], 0),
                    chain_late=chain_of(sched["tasks"], sched["f"], sched["ms"], 1))
     return out
 
@@ -494,12 +581,25 @@ def evaluate_commercial(d, detail=False):
     crew = int(d["crew"])
     k = CREW_FACTOR[crew]
     circ = S.CIRCUITS[m["circuit"]]
-    lso, ehs = F.COMMON["LSO registration and SOP"][0], F.COMMON["EHS review (Al powder)"][0]
+    # The safety gate's template for a bought machine: unknowns fail closed (strict); "if confirmed" = the maker
+    # certifies Class 1 at its power with a PL d interlock and an OD 7 window, still not UL 2011 listed (none found)
+    pre = d.get("field_eval") == "prebooked"
+    circuits = [dict(id="1PA-12 (sheet E1.0: planned for the MX120)", volts=120, breaker_a=20, receptacle_a=20,
+                     loads_a=[12.0], assigned_to=None, confirmed_free=True)]
+    kw = dict(power_w=m["process"]["power_W"], argon_lpm=20.0, circuits=circuits, field_eval_prebooked=pre)
+    rs = GLK.G.check(GLK.G.bought_machine(m["label"], listed_ul2011=False, class1_certified=None, **kw))
+    ro = GLK.G.check(GLK.G.bought_machine(m["label"], listed_ul2011=False, class1_certified=True, interlock_pl="d",
+                                          window_od_1070=7.0, **kw))
+    nw = GLK.needs_weeks(ro)
+    par = [5 * max([nw[g][0][i] for g in ("light", "powder") if g in nw] or [0]) for i in range(3)]
+    after = [5 * sum(nw[g][0][i] for g in ("test_data", "class1", "field_eval", "listed") if g in nw) for i in range(3)]
     first = (2 * k, 5 * k)
     inst = (m["install_wd"][0] * k, m["install_wd"][1] * k)
-    wd = [max(m["lead_wd"][j] + inst[j], circ["wd"][j] + inst[j], lso[j], ehs[j]) + first[j] for j in (0, 1)]
-    wdm = max(sum(m["lead_wd"]) / 2 + sum(inst) / 2, sum(circ["wd"]) / 2 + sum(inst) / 2, sum(lso) / 2,
-              sum(ehs) / 2) + sum(first) / 2
+    build = [m["lead_wd"][0] + inst[0], (sum(m["lead_wd"]) + sum(inst)) / 2, m["lead_wd"][1] + inst[1]]
+    fm = (first[0], sum(first) / 2, first[1])
+    w3 = [max(build[i], par[i]) + after[i] + fm[i] for i in range(3)]
+    wd = [w3[0], w3[2]]
+    wdm = w3[1]
     site = []
     for i in ("S2", "S3", "S4", "G1", "G2", "G10b"):
         r = S.PARTS[i]
@@ -527,14 +627,19 @@ def evaluate_commercial(d, detail=False):
     rows.append((f"Sales tax, {TAX * 100:.2f} %", *[TAX * t for t in taxable], False, "on goods"))
     if INCLUDE_FACILITY:
         rows.append(("CB 154 circuit work, estimate", *tri(*circ["usd"]), False, circ["text"]))
+    srows, s_h = safety_rows(d, commercial=True)
+    rows.extend(srows)
     sub = [sum(r[i + 1] for r in rows) for i in range(3)]
     rows.append(("Contingency, 10 %", *[CONTINGENCY * s_ for s_ in sub], False, ""))
-    hrs = [(inst[0] + first[0]) * HOURS_A_DAY * crew + 16, 0, (inst[1] + first[1]) * HOURS_A_DAY * crew + 40]
+    hrs = [(inst[0] + first[0]) * HOURS_A_DAY * crew + 16 + s_h, 0, (inst[1] + first[1]) * HOURS_A_DAY * crew + 40 + s_h]
     hrs[1] = (hrs[0] + hrs[2]) / 2
     rows.append(("Installation, training and first builds at $30/h", *[h * LABOR_RATE for h in hrs], False, "estimate"))
     total = [sum(r[i + 1] for r in rows) for i in range(3)]
     s, basis = subscores(d)
-    strict, if_conf, fails, conds = safety(d, [])
+    hard = [f"{x['rule']}: {x['why']}" for a in ro["areas"].values() for x in a["failed"]]
+    hard_ids = {h.split(":")[0] for h in hard}
+    conds = [f"{x['rule']}: {x['why']}" for a in rs["areas"].values() for x in a["failed"] if x["rule"] not in hard_ids]
+    strict, if_conf, fails = rs["pass"], ro["pass"], hard
     out = dict(design=d, safety=strict, safety_if_confirmed=if_conf, safety_fails=fails, safety_conditions=conds,
                function=function_score(s), sub=s, weeks=(wd[0] / 5, wdm / 5, wd[1] / 5), price=tuple(total),
                shop_h=(0.0, 0.0, 0.0), labor_h=tuple(hrs), milestone="first coupons on the machine",

@@ -3,42 +3,51 @@
 Issue [#394](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/394), for PR
 [#294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294)'s fast track. Every design is checked
 against a safety gate, then scored on function, weeks to first print and all-in price. The front is the
-non-dominated set among the designs that pass the gate. This is the **first front** (seeded from
-`claude/desktop-lpbf-fast-track` at `e5b7b905` only). The sibling `claude/pareto-*` branches had not landed when it
-was run, and the search sections below say what is still to come.
+non-dominated set among the designs that pass the gate. It is seeded from `claude/desktop-lpbf-fast-track` at `e5b7b905`. Since 07:35 it also uses the safety run's gate and
+the controls run's circuit plans; the sections below say which sibling results are in and what is still to come.
 
 ![The front](front.png)
 
-## The answer so far
+## The answer so far (07:35 UTC: the front through the safety run's gate)
 
-Prices are rounded to $500 here. Exact figures are in the CSVs.
+Prices are rounded to $500 here. Exact figures are in the CSVs. The safety run's `gate.py` 1.2 now decides pass/fail,
+and its approval tracks sit in the order network (see [The objectives](#the-objectives-details-in-design_spacemd)).
 
 1. **No design that passes the safety gate comes in under $35,000 all-in at expected prices.** The cheapest one on
-   the front costs about $49,500 expected ($38,000 low, $61,500 high). It uses the used YLR-500-WC sold with no
-   returns (L1g) on the Ø40 bed, with one person per assembly day, and takes 6.6 weeks. The lowest *low-end* price of
-   any safe design is $36,500 (L1v3, a listing that hasn't been opened). The lean FT-1's own cut path to about
-   $34,000 (`fast-track/lean/README.md`) relies on things this front doesn't assume: tax exemption, labor that isn't
-   charged, CB 154's own extinguisher and O₂ monitor, and a lab PC. `design_space.md` lists those as held toggles.
-2. **Nothing reaches the 3-week goal at expected durations.** The fastest designs take 4.9 weeks expected (3.6 low,
-   8.3 high), with first coupons about **Jan 25**. They use L1 (the lean FT-1's used YLR-400-SM-EOS, sold with a
-   30-day guarantee) on the Ø40 bed, with two people on each assembly day and the Ophir/MKS beam dump that is in
-   stock. 38 of the 75 front points come in within 6 weeks.
-3. **The knee** is L1 on the Ø40 bed, with the Thorlabs piston, the Ø40 hopper redrawn with the T3 hopper's 1.5 mm
-   slit, the gantry braced (g4b), made parts from outside vendors, the Ophir dump, the Ø50.8 window and a crew of
-   two. It costs **about $56,000 expected** ($44,500 low, $68,000 high), takes **4.9 weeks** (3.6 to 8.3) and has a
-   function score of 0.78. It was still the knee in 85 % of 1,000 random weightings of the function score. The other
-   15 % picked the same machine without the brace. See [`knee.md`](knee.md) for what moves it.
-4. **Sub-size E8 bars (the T3 three-bar bed) give the best function, 0.82**, at about $66,500 to $67,000 expected
-   and 5.5 weeks. They depend on one unsettled number: the T3 gas sheet's wall shear is 0.106 Pa (0.106 to 0.142 Pa,
-   mesh not settled), against a 0.118 Pa powder-lift threshold. That is the first target for new CFD (the search
-   section below).
-5. **The assumed new 120 V YLR-300-AC breaks the time objective.** IPG quoted 10 to 12 weeks ARO for the 500 W, so a
-   new 300 W puts first print at about **16 weeks**. The used 120 V YLR-300-AC (L1v2) costs about the same as L1, but
-   it ships from abroad as-is, which makes it 7.9 weeks. Every laser on the front needs a two-pole 208 V circuit in
-   CB 154. That circuit is an estimate ($500 to $5,500 and 3 to 15 working days); 1PA-3,5 may already be free
-   (`day0/cb154-facility.md`), which would take it to $0.
-6. **The commercial machines fail the strict safety gate** until the maker's interlock and gas data are seen. Even if
-   they pass, they take 10.2 weeks and cost $61,000 (MX100) to $73,000 (MX120) expected.
+   the front costs about $55,500 expected ($43,500 low). It is L1 on the Ø40 bed, with made parts from outside
+   vendors, the EKSMA dump and one person per assembly day, and it takes 7.4 weeks. The lean FT-1 itself, run through
+   the gate, costs about $56,000 expected and also takes 7.4 weeks.
+2. **Nothing reaches the 3-week goal, even at the low end** (the best low end is 3.6 weeks). **Only 3 front designs
+   reach the 6-week threshold at expected durations**, all at 5.7 weeks with first coupons about **Jan 29**. Each one
+   pairs L1 (the lean FT-1's used YLR-400-SM-EOS, sold with a 30-day guarantee) and the Ø40 bed with:
+   - made parts from BYU's shop;
+   - the Ophir/MKS dump that is in stock;
+   - two people on each assembly day;
+   - no new circuit (plan C);
+   - a field evaluation booked during procurement.
+3. **The knee** is L1 on the Ø40 bed, with the Thorlabs piston, a slit hopper, the gantry braced (g4b), made parts
+   from BYU's shop, the Ophir dump, the Ø50.8 window, circuit plan C, a prebooked field evaluation and a crew of two.
+   It costs **about $61,000 expected** ($47,500 low, $79,500 high), takes **5.7 weeks** (3.6 to 12.1) and has a
+   function score of 0.78. It was the knee in 91 % of 1,000 random weightings of the function score. The rest picked
+   the same machine without the brace. See [`knee.md`](knee.md).
+4. **What the gate changed since the 07:20 front:**
+   - Before any powder, an approved agency must field-evaluate the assembled machine (IFC 2024 §319.3.2). That takes
+     1.5/3/8 weeks, or 0.5/1.5/5 if it is booked during procurement.
+   - The permit, the dust hazard analysis and the exhaust hookup run about 3 weeks each (up to 8) before powder.
+   - Together these add about 1 to 2.5 weeks to the expected first print. The evaluation, the gate's fixes and PPE
+     add about $6,000 expected.
+   - Five lasers fail the strict gate until the seller shows a fact: L1d, L1g and L1h (fiber end not shown), and
+     L1v9 and L1p3 (no documented interlock input). They stay in `pareto.csv` as *pass if confirmed*.
+5. **Every front point uses circuit plan C:** the laser on 1PA-3,5 at 208 V with its receptacle changed, and the
+   cabinet on 1PA-12. That needs Facilities to confirm both circuits are free. One new circuit (plan A) adds about
+   0.8 weeks and $1,500 (controls run's `options.csv`).
+6. **Sub-size E8 bars (T3 bed) give the best function score, 0.82**, at about $68,500 and 7.2 weeks. They depend on
+   the unsettled T3 gas shear (0.106 to 0.142 Pa against the 0.118 Pa lift threshold).
+7. **A new 120 V YLR-300-AC puts first print at about 16.5 weeks** (10 to 12 weeks ARO). The used one (L1v2) takes
+   8.4 weeks.
+8. **The commercial MX100 and MX120 fail the strict gate** (LAS-03, LAS-07, LAS-13: no documented Class 1
+   certification, interlock PL or window OD). Even if the maker confirms all three, neither is UL 2011 listed, so
+   they still need the field evaluation: 12.7 weeks and $67,500 (MX100) or $79,500 (MX120) expected.
 
 ## Files
 
@@ -62,24 +71,31 @@ Run: `python run_front.py` (about 25 s; it also runs `knee.py`). It needs the fa
 
 ## The objectives (details in `design_space.md`)
 
-- **Safety, pass/fail.** These are the rules in `fast-track/control/README.md` §2–3 and `execution-plan.md`, applied
-  per design: Class 4 enclosure and interlock chain, a laser whose interlock input is documented, inert gas with
-  room and chamber O₂ monitoring, powder handling, and the electrical circuit. A design that needs an unconfirmed
-  fact (L1v9's and L1p3's interlocks, the MX machines' data) fails the strict gate. It is kept as *pass if
-  confirmed* in `pareto.csv`. The safety run's `gate.py` will replace these rules when it lands.
+- **Safety, pass/fail.** This is the safety run's `gate.py` 1.2 (`desktop-lpbf/pareto/safety/`, merged into this
+  branch), with 41 rules across laser, gas, powder and electrical. [`gatelink.py`](gatelink.py) describes each design
+  in the gate's schema and merges it onto `gate.baseline()`. What a design leaves unknown stays unknown, so the gate
+  fails it closed; that gives the strict pass. Unknowns include a used laser's fiber end, an undocumented interlock
+  input and a maker's Class 1 data. With those facts assumed as hoped, the result is the pass *if confirmed*. Only
+  strict passes are on the front.
 - **Function score, 0 to 1.** This is a weighted geometric mean of eight sub-scores. The coupon type has weight 0.30
   (sub-size E8 bars 1.0, smaller bars 0.5, density cubes 0.25). Process window, gas shear against the 0.118 Pa lift
   threshold, and layer quality (the hopper's dose by DEM) have 0.15 each. Frame first mode has 0.10. Gas sheet
   speed, fume clearance and O₂ have 0.05 each. A geometric mean means a near-zero sub-score sinks the design.
   `sensitivity.csv` resamples the weights.
 - **Weeks to first print.** These are working weeks (5 working days each) from a Monday Dec 14 order to first
-  coupons. Dec 24, 25 and 31, Jan 1 and Jan 18 are not counted. They come from the fast track's order network
+  coupons. The gate's approval tracks replace the fast track's own approval tasks. Laser safety and SOP must finish
+  before the guide-laser checks. The circuit plan must finish before them too. EHS, the dust hazard analysis, the
+  permit, the exhaust hookup, the powder data and the respirator program must finish before first powder. The OSHA
+  test record comes before full power, and the Class 1 measurement after it. The field evaluation runs on the machine
+  as it will print (after FT-1 is re-commissioned) and comes before any powder. Each of these is timed at the gate's
+  low / expected / high weeks. Dec 24, 25 and 31, Jan 1 and Jan 18 are not counted. They come from the fast track's order network
   (`lean_cost.network()`) with each design's changes to it. Lead times come from `orders/mock_orders.py`, the
   card-or-PO rule ($3,201 of goods), and the BYU assembly and commissioning tasks of `cad/ft_progression.py`.
 - **All-in price.** This is the lean FT-1's line list (`lean_cost.costs()`) with each design's parts added or
   removed. It covers parts with freight and 7.45 % Provo sales tax, made parts, argon and powder for commissioning and
-  5 builds, consumables, 10 % contingency, CB 154 circuit work, a used-laser risk allowance, BYU shop time at $65/h
-  and assembly labor at $30/h. The two rates are constants at the top of `evaluate.py`.
+  5 builds, consumables, 10 % contingency, a used-laser risk allowance, BYU shop time at $65/h and assembly labor at
+  $30/h. It also covers the circuit plan and right-sized cabinet supplies (controls run), plus the gate's fixes,
+  PPE, the bonding and bag-out kits, and the field evaluation (safety run's `options.csv`). The two rates are constants at the top of `evaluate.py`.
 
 ## Status of the numbers
 
@@ -107,7 +123,9 @@ Every level in `space.py` and every price line in `bom/` carries a status (`quot
 
 ## Limits
 
-- The safety gate is this branch's reading of the control README, not the safety run's `gate.py`.
+- The safety gate's approval durations are its own estimates: no BYU office publishes a timeline.
+- Plan C needs 1PA-3,5 (planned for the atomizer's heat exchanger) and 1PA-12 (planned for the MX120) to be free.
+  If either isn't, plan A adds about 0.8 weeks.
 - Approvals with no published timeline (UL 2011 field evaluation, the laser safety committee) keep the fast track's
   durations (`execution-plan.md` §4). If one runs long it moves every design by the same amount.
 - Holidays are the five days above. A longer BYU winter closure would push every design's date back.

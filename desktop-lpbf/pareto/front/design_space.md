@@ -154,3 +154,20 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
 | 07:12 | Added a used-laser risk allowance to expected weeks and price | without it the front picked the no-returns (L1g) and unverified (L1v3) lasers for $1,000 less |
 | 07:12 | Coupon ladder 1.0 / 0.5 / 0.25 (was 1.0 / 0.6 / 0.3) | "smaller only if absolutely necessary": smaller bars sit nearer cubes than E8 bars |
 | 07:12 | Held the toggles at their cheapest strict-safe level in the default run | they either fail the strict gate, assume an unknown, or only add cost; costed one at a time instead |
+- **07:25-07:35 UTC: the safety run's gate and the controls run's circuit plans (sibling check 1).**
+  - The safety run's `gate.py` 1.2 replaced this branch's own rules (`gatelink.py`). Strict = unknowns fail closed;
+    "if confirmed" = the unknowns as hoped.
+  - The gate's approval tracks replaced the fast track's two approval tasks (LSO 5-15 wd, EHS 5-15 wd). They are
+    timed at the gate's low / expected / high, and the expected run uses the gate's expected value, not the midpoint.
+  - Three gate tasks were added: the OSHA test record before full power, the Class 1 measurement after it, and the
+    field evaluation after FT-1's re-commission and before the first powder. Why: the gate says the field evaluation
+    is of the assembled machine and comes before powder.
+  - Two new variables. `circuits` (plans C / A / D, from the controls run's `EL-CIRC-*` and `EL-LASER-*` rows)
+    replaced the old circuit estimate. `field_eval` (prebooked / after) comes from gate 1.2. Why: both sibling runs
+    priced and timed them.
+  - The price gained the gate's fixes, the gate baseline's PPE and powder items the lean FT-1 lacks, the field
+    evaluation ($2,000 / $4,000 / $8,000, estimate) and the right-sized cabinet supplies (`EL-PSU-RIGHT`).
+  - The knee now scales each objective over the whole front, not over the within-6-week points only. Why: with three
+    near-identical points, a $460 difference counted as the full price range.
+  - The front sort is vectorized (92,930 designs).
+
