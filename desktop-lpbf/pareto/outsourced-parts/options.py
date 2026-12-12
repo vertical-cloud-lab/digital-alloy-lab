@@ -11,7 +11,9 @@ Sources, all on the fast-track branch unless said otherwise:
     out/predicted_options.csv from variants.py), catalog parts (out/catalog_options.csv from catalog.py) and OSH Cut's
     API quotes for MK-09g and MK-15d (out/oshcut_options.csv from oshcut_more.py) and for the cube's MK-01c, MK-08f
     and MK-12b drawn the flat study's way (out/oshcut_cube_options.csv from oshcut_cube.py), and JLCCNC's quotes for
-    four simplified pieces with their drawings attached (out/jlccnc_options.csv from jlccnc_drawings.py).
+    four simplified pieces with their drawings attached (out/jlccnc_options.csv from jlccnc_drawings.py),
+    and SendCutSend's configurator for the five flat pieces only OSH Cut had priced (out/sendcutsend_options.csv
+    from sendcutsend_more.py).
 The complexity metrics come from out/inventory.csv (inventory.py).
 
 Conventions (README.md "Methods"):
@@ -549,7 +551,7 @@ def main():
     rows += lab_rows(inv)
     fresh_ids = set()
     for extra in ("fresh_options.csv", "predicted_options.csv", "catalog_options.csv", "oshcut_options.csv",
-                  "oshcut_cube_options.csv", "jlccnc_options.csv"):
+                  "oshcut_cube_options.csv", "jlccnc_options.csv", "sendcutsend_options.csv"):
         p = OUT / extra
         if p.exists():
             got = read_csv(p)

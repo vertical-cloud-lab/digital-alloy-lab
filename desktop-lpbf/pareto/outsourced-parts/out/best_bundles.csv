@@ -20,7 +20,7 @@ MP-bundle-ft1-as-planned,MK-09a,MP-MK-09a-oshcut-flat-standard,OSH Cut,110.16,4,
 MP-bundle-ft1-as-planned,MK-09c,MP-MK-09c-sendcutsend-flat,SendCutSend,27.28,3,7,0.9,quote
 MP-bundle-ft1-as-planned,MK-09d,MP-MK-09d-oshcut-flat-standard,OSH Cut,97.08,4,8,0.25,quote
 MP-bundle-ft1-as-planned,MK-09e,MP-MK-09e-sendcutsend-flat,SendCutSend,13.87,3,7,0.4,quote
-MP-bundle-ft1-as-planned,MK-09g,MP-MK-09g-F-oshcut-flat-standard,OSH Cut,25.71,3,7,0.9,quote
+MP-bundle-ft1-as-planned,MK-09g,MP-MK-09g-F-sendcutsend-flat,SendCutSend,9.86,2,4,0.9,quote
 MP-bundle-ft1-as-planned,MK-09f,MP-MK-09f-oshcut-flat-standard,OSH Cut,74.52,4,8,0.25,quote
 MP-bundle-ft1-as-planned,MK-10a,MP-MK-10a-S-jlccnc-standard-q1,JLCCNC,87.60,14,21,1.0,quote
 MP-bundle-ft1-as-planned,MK-10c,MP-MK-10c-S-jlccnc-standard-q1,JLCCNC,93.44,14,21,0.67,quote
@@ -30,7 +30,7 @@ MP-bundle-ft1-as-planned,MK-12,MP-MK-12-oshcut-flat-standard,OSH Cut,22.68,4,8,0
 MP-bundle-ft1-as-planned,MK-15a,MP-MK-15a-oshcut-flat-standard,OSH Cut,93.80,4,8,0.25,quote
 MP-bundle-ft1-as-planned,MK-15b,MP-MK-15b-sendcutsend-flat,SendCutSend,68.87,4,8,0.35,quote
 MP-bundle-ft1-as-planned,MK-15c,MP-MK-15c-S-jlccnc-economic-q1,JLCCNC,65.42,22,25,0.58,quote
-MP-bundle-ft1-as-planned,MK-15d,MP-MK-15d-oshcut-standby,OSH Cut,23.69,21,23,0.25,quote
+MP-bundle-ft1-as-planned,MK-15d,MP-MK-15d-sendcutsend-flat,SendCutSend,15.98,3,7,0.25,quote
 MP-bundle-ft1-as-planned,MK-16,MP-MK-16-sendcutsend-flat,SendCutSend,1.23,4,8,0.87,quote
 MP-bundle-ft1-as-planned,MK-17,MP-MK-17-ruland-cl-8-a,Ruland,6.26,7,10,0.1,quote
 MP-bundle-ft1-as-planned,MK-17b,MP-MK-17b-sendcutsend-flat,SendCutSend,3.63,3,7,0.25,quote
@@ -63,7 +63,7 @@ MP-bundle-ft1-as-planned-slack2,MK-09a,MP-MK-09a-oshcut-flat-standard,OSH Cut,11
 MP-bundle-ft1-as-planned-slack2,MK-09c,MP-MK-09c-sendcutsend-flat,SendCutSend,27.28,3,7,0.9,quote
 MP-bundle-ft1-as-planned-slack2,MK-09d,MP-MK-09d-oshcut-flat-standard,OSH Cut,97.08,4,8,0.25,quote
 MP-bundle-ft1-as-planned-slack2,MK-09e,MP-MK-09e-sendcutsend-flat,SendCutSend,13.87,3,7,0.4,quote
-MP-bundle-ft1-as-planned-slack2,MK-09g,MP-MK-09g-F-oshcut-flat-standard,OSH Cut,25.71,3,7,0.9,quote
+MP-bundle-ft1-as-planned-slack2,MK-09g,MP-MK-09g-F-sendcutsend-flat,SendCutSend,9.86,2,4,0.9,quote
 MP-bundle-ft1-as-planned-slack2,MK-09f,MP-MK-09f-oshcut-flat-standard,OSH Cut,74.52,4,8,0.25,quote
 MP-bundle-ft1-as-planned-slack2,MK-10a,MP-MK-10a-S-jlccnc-expedited-q1,JLCCNC,111.52,8,15,1.0,quote
 MP-bundle-ft1-as-planned-slack2,MK-10c,MP-MK-10c-S-jlccnc-expedited-q1,JLCCNC,124.72,8,15,0.67,quote
@@ -73,7 +73,7 @@ MP-bundle-ft1-as-planned-slack2,MK-12,MP-MK-12-oshcut-flat-standard,OSH Cut,22.6
 MP-bundle-ft1-as-planned-slack2,MK-15a,MP-MK-15a-oshcut-flat-standard,OSH Cut,93.80,4,8,0.25,quote
 MP-bundle-ft1-as-planned-slack2,MK-15b,MP-MK-15b-sendcutsend-flat,SendCutSend,68.87,4,8,0.35,quote
 MP-bundle-ft1-as-planned-slack2,MK-15c,MP-MK-15c-S-jlccnc-standard-q1,JLCCNC,74.91,14,21,0.58,quote
-MP-bundle-ft1-as-planned-slack2,MK-15d,MP-MK-15d-oshcut-standby,OSH Cut,23.69,21,23,0.25,quote
+MP-bundle-ft1-as-planned-slack2,MK-15d,MP-MK-15d-sendcutsend-flat,SendCutSend,15.98,3,7,0.25,quote
 MP-bundle-ft1-as-planned-slack2,MK-16,MP-MK-16-sendcutsend-flat,SendCutSend,1.23,4,8,0.87,quote
 MP-bundle-ft1-as-planned-slack2,MK-17,MP-MK-17-ruland-cl-8-a,Ruland,6.26,7,10,0.1,quote
 MP-bundle-ft1-as-planned-slack2,MK-17b,MP-MK-17b-sendcutsend-flat,SendCutSend,3.63,3,7,0.25,quote
@@ -106,7 +106,7 @@ MP-bundle-ft1-need-plus3,MK-09a,MP-MK-09a-oshcut-flat-standard,OSH Cut,110.16,4,
 MP-bundle-ft1-need-plus3,MK-09c,MP-MK-09c-sendcutsend-flat,SendCutSend,27.28,3,7,0.9,quote
 MP-bundle-ft1-need-plus3,MK-09d,MP-MK-09d-oshcut-flat-standard,OSH Cut,97.08,4,8,0.25,quote
 MP-bundle-ft1-need-plus3,MK-09e,MP-MK-09e-sendcutsend-flat,SendCutSend,13.87,3,7,0.4,quote
-MP-bundle-ft1-need-plus3,MK-09g,MP-MK-09g-F-oshcut-flat-standard,OSH Cut,25.71,3,7,0.9,quote
+MP-bundle-ft1-need-plus3,MK-09g,MP-MK-09g-F-sendcutsend-flat,SendCutSend,9.86,2,4,0.9,quote
 MP-bundle-ft1-need-plus3,MK-09f,MP-MK-09f-oshcut-flat-standard,OSH Cut,74.52,4,8,0.25,quote
 MP-bundle-ft1-need-plus3,MK-10a,MP-MK-10a-S-jlccnc-standard-q1,JLCCNC,87.60,14,21,1.0,quote
 MP-bundle-ft1-need-plus3,MK-10c,MP-MK-10c-S-jlccnc-standard-q1,JLCCNC,93.44,14,21,0.67,quote
@@ -116,7 +116,7 @@ MP-bundle-ft1-need-plus3,MK-12,MP-MK-12-oshcut-flat-standard,OSH Cut,22.68,4,8,0
 MP-bundle-ft1-need-plus3,MK-15a,MP-MK-15a-oshcut-flat-standard,OSH Cut,93.80,4,8,0.25,quote
 MP-bundle-ft1-need-plus3,MK-15b,MP-MK-15b-sendcutsend-flat,SendCutSend,68.87,4,8,0.35,quote
 MP-bundle-ft1-need-plus3,MK-15c,MP-MK-15c-S-jlccnc-economic-q1,JLCCNC,65.42,22,25,0.58,quote
-MP-bundle-ft1-need-plus3,MK-15d,MP-MK-15d-oshcut-standby,OSH Cut,23.69,21,23,0.25,quote
+MP-bundle-ft1-need-plus3,MK-15d,MP-MK-15d-sendcutsend-flat,SendCutSend,15.98,3,7,0.25,quote
 MP-bundle-ft1-need-plus3,MK-16,MP-MK-16-sendcutsend-flat,SendCutSend,1.23,4,8,0.87,quote
 MP-bundle-ft1-need-plus3,MK-17,MP-MK-17-ruland-cl-8-a,Ruland,6.26,7,10,0.1,quote
 MP-bundle-ft1-need-plus3,MK-17b,MP-MK-17b-sendcutsend-flat,SendCutSend,3.63,3,7,0.25,quote
@@ -149,7 +149,7 @@ MP-bundle-ft1-need-plus5,MK-09a,MP-MK-09a-oshcut-flat-standard,OSH Cut,110.16,4,
 MP-bundle-ft1-need-plus5,MK-09c,MP-MK-09c-sendcutsend-flat,SendCutSend,27.28,3,7,0.9,quote
 MP-bundle-ft1-need-plus5,MK-09d,MP-MK-09d-oshcut-flat-standard,OSH Cut,97.08,4,8,0.25,quote
 MP-bundle-ft1-need-plus5,MK-09e,MP-MK-09e-sendcutsend-flat,SendCutSend,13.87,3,7,0.4,quote
-MP-bundle-ft1-need-plus5,MK-09g,MP-MK-09g-F-oshcut-standby,OSH Cut,11.14,21,22,0.9,quote
+MP-bundle-ft1-need-plus5,MK-09g,MP-MK-09g-F-sendcutsend-flat,SendCutSend,9.86,2,4,0.9,quote
 MP-bundle-ft1-need-plus5,MK-09f,MP-MK-09f-oshcut-flat-standard,OSH Cut,74.52,4,8,0.25,quote
 MP-bundle-ft1-need-plus5,MK-10a,MP-MK-10a-S-jlccnc-standard-q1,JLCCNC,87.60,14,21,1.0,quote
 MP-bundle-ft1-need-plus5,MK-10c,MP-MK-10c-S-jlccnc-standard-q1,JLCCNC,93.44,14,21,0.67,quote
@@ -159,7 +159,7 @@ MP-bundle-ft1-need-plus5,MK-12,MP-MK-12-oshcut-flat-standard,OSH Cut,22.68,4,8,0
 MP-bundle-ft1-need-plus5,MK-15a,MP-MK-15a-oshcut-flat-standard,OSH Cut,93.80,4,8,0.25,quote
 MP-bundle-ft1-need-plus5,MK-15b,MP-MK-15b-sendcutsend-flat,SendCutSend,68.87,4,8,0.35,quote
 MP-bundle-ft1-need-plus5,MK-15c,MP-MK-15c-S-jlccnc-economic-q1,JLCCNC,65.42,22,25,0.58,quote
-MP-bundle-ft1-need-plus5,MK-15d,MP-MK-15d-oshcut-standby,OSH Cut,23.69,21,23,0.25,quote
+MP-bundle-ft1-need-plus5,MK-15d,MP-MK-15d-sendcutsend-flat,SendCutSend,15.98,3,7,0.25,quote
 MP-bundle-ft1-need-plus5,MK-16,MP-MK-16-sendcutsend-flat,SendCutSend,1.23,4,8,0.87,quote
 MP-bundle-ft1-need-plus5,MK-17,MP-MK-17-ruland-cl-8-a,Ruland,6.26,7,10,0.1,quote
 MP-bundle-ft1-need-plus5,MK-17b,MP-MK-17b-sendcutsend-flat,SendCutSend,3.63,3,7,0.25,quote
@@ -192,7 +192,7 @@ MP-bundle-ft1-need-plus7-slack2,MK-09a,MP-MK-09a-oshcut-flat-standard,OSH Cut,11
 MP-bundle-ft1-need-plus7-slack2,MK-09c,MP-MK-09c-sendcutsend-flat,SendCutSend,27.28,3,7,0.9,quote
 MP-bundle-ft1-need-plus7-slack2,MK-09d,MP-MK-09d-oshcut-flat-standard,OSH Cut,97.08,4,8,0.25,quote
 MP-bundle-ft1-need-plus7-slack2,MK-09e,MP-MK-09e-sendcutsend-flat,SendCutSend,13.87,3,7,0.4,quote
-MP-bundle-ft1-need-plus7-slack2,MK-09g,MP-MK-09g-F-oshcut-standby,OSH Cut,11.14,21,22,0.9,quote
+MP-bundle-ft1-need-plus7-slack2,MK-09g,MP-MK-09g-F-sendcutsend-flat,SendCutSend,9.86,2,4,0.9,quote
 MP-bundle-ft1-need-plus7-slack2,MK-09f,MP-MK-09f-oshcut-flat-standard,OSH Cut,74.52,4,8,0.25,quote
 MP-bundle-ft1-need-plus7-slack2,MK-10a,MP-MK-10a-S-jlccnc-standard-q1,JLCCNC,87.60,14,21,1.0,quote
 MP-bundle-ft1-need-plus7-slack2,MK-10c,MP-MK-10c-S-jlccnc-standard-q1,JLCCNC,93.44,14,21,0.67,quote
@@ -202,7 +202,7 @@ MP-bundle-ft1-need-plus7-slack2,MK-12,MP-MK-12-oshcut-flat-standard,OSH Cut,22.6
 MP-bundle-ft1-need-plus7-slack2,MK-15a,MP-MK-15a-oshcut-flat-standard,OSH Cut,93.80,4,8,0.25,quote
 MP-bundle-ft1-need-plus7-slack2,MK-15b,MP-MK-15b-sendcutsend-flat,SendCutSend,68.87,4,8,0.35,quote
 MP-bundle-ft1-need-plus7-slack2,MK-15c,MP-MK-15c-S-jlccnc-economic-q1,JLCCNC,65.42,22,25,0.58,quote
-MP-bundle-ft1-need-plus7-slack2,MK-15d,MP-MK-15d-oshcut-standby,OSH Cut,23.69,21,23,0.25,quote
+MP-bundle-ft1-need-plus7-slack2,MK-15d,MP-MK-15d-sendcutsend-flat,SendCutSend,15.98,3,7,0.25,quote
 MP-bundle-ft1-need-plus7-slack2,MK-16,MP-MK-16-sendcutsend-flat,SendCutSend,1.23,4,8,0.87,quote
 MP-bundle-ft1-need-plus7-slack2,MK-17,MP-MK-17-ruland-cl-8-a,Ruland,6.26,7,10,0.1,quote
 MP-bundle-ft1-need-plus7-slack2,MK-17b,MP-MK-17b-sendcutsend-flat,SendCutSend,3.63,3,7,0.25,quote
@@ -235,7 +235,7 @@ MP-bundle-ft1-need-minus3,MK-09a,MP-MK-09a-oshcut-flat-standard,OSH Cut,110.16,4
 MP-bundle-ft1-need-minus3,MK-09c,MP-MK-09c-sendcutsend-flat,SendCutSend,27.28,3,7,0.9,quote
 MP-bundle-ft1-need-minus3,MK-09d,MP-MK-09d-oshcut-flat-standard,OSH Cut,97.08,4,8,0.25,quote
 MP-bundle-ft1-need-minus3,MK-09e,MP-MK-09e-sendcutsend-flat,SendCutSend,13.87,3,7,0.4,quote
-MP-bundle-ft1-need-minus3,MK-09g,MP-MK-09g-F-oshcut-flat-standard,OSH Cut,25.71,3,7,0.9,quote
+MP-bundle-ft1-need-minus3,MK-09g,MP-MK-09g-F-sendcutsend-flat,SendCutSend,9.86,2,4,0.9,quote
 MP-bundle-ft1-need-minus3,MK-09f,MP-MK-09f-oshcut-flat-standard,OSH Cut,74.52,4,8,0.25,quote
 MP-bundle-ft1-need-minus3,MK-10a,MP-MK-10a-S-jlccnc-expedited-q1,JLCCNC,111.52,8,15,1.0,quote
 MP-bundle-ft1-need-minus3,MK-10c,MP-MK-10c-S-jlccnc-expedited-q1,JLCCNC,124.72,8,15,0.67,quote
@@ -245,7 +245,7 @@ MP-bundle-ft1-need-minus3,MK-12,MP-MK-12-oshcut-flat-standard,OSH Cut,22.68,4,8,
 MP-bundle-ft1-need-minus3,MK-15a,MP-MK-15a-oshcut-flat-standard,OSH Cut,93.80,4,8,0.25,quote
 MP-bundle-ft1-need-minus3,MK-15b,MP-MK-15b-sendcutsend-flat,SendCutSend,68.87,4,8,0.35,quote
 MP-bundle-ft1-need-minus3,MK-15c,MP-MK-15c-S-jlccnc-standard-q1,JLCCNC,74.91,14,21,0.58,quote
-MP-bundle-ft1-need-minus3,MK-15d,MP-MK-15d-oshcut-flat-standard,OSH Cut,30.37,4,8,0.25,quote
+MP-bundle-ft1-need-minus3,MK-15d,MP-MK-15d-sendcutsend-flat,SendCutSend,15.98,3,7,0.25,quote
 MP-bundle-ft1-need-minus3,MK-16,MP-MK-16-sendcutsend-flat,SendCutSend,1.23,4,8,0.87,quote
 MP-bundle-ft1-need-minus3,MK-17,MP-MK-17-ruland-cl-8-a,Ruland,6.26,7,10,0.1,quote
 MP-bundle-ft1-need-minus3,MK-17b,MP-MK-17b-sendcutsend-flat,SendCutSend,3.63,3,7,0.25,quote
@@ -282,13 +282,13 @@ MP-bundle-all-as-planned,MK-08a,MP-MK-08a-sendcutsend-flat,SendCutSend,3.74,3,7,
 MP-bundle-all-as-planned,MK-08b,MP-MK-08b-sendcutsend-flat,SendCutSend,2.59,3,7,0.58,quote
 MP-bundle-all-as-planned,MK-08c,MP-MK-08c-sendcutsend-flat,SendCutSend,7.32,4,8,0.68,quote
 MP-bundle-all-as-planned,MK-08d,MP-MK-08d-sendcutsend-flat,SendCutSend,4.83,3,7,0.58,quote
-MP-bundle-all-as-planned,MK-08f,MP-MK-08f-F-oshcut-standby,OSH Cut,5.42,21,22,0.58,quote
+MP-bundle-all-as-planned,MK-08f,MP-MK-08f-F-sendcutsend-flat,SendCutSend,3.45,2,4,0.63,quote
 MP-bundle-all-as-planned,MK-08e,MP-MK-08e-oshcut-flat-standard,OSH Cut,14.45,4,8,0.58,quote
 MP-bundle-all-as-planned,MK-09a,MP-MK-09a-oshcut-flat-standard,OSH Cut,110.16,4,8,0.28,quote
 MP-bundle-all-as-planned,MK-09c,MP-MK-09c-sendcutsend-flat,SendCutSend,27.28,3,7,0.9,quote
 MP-bundle-all-as-planned,MK-09d,MP-MK-09d-oshcut-flat-standard,OSH Cut,97.08,4,8,0.25,quote
 MP-bundle-all-as-planned,MK-09e,MP-MK-09e-sendcutsend-flat,SendCutSend,13.87,3,7,0.4,quote
-MP-bundle-all-as-planned,MK-09g,MP-MK-09g-F-oshcut-flat-standard,OSH Cut,25.71,3,7,0.9,quote
+MP-bundle-all-as-planned,MK-09g,MP-MK-09g-F-sendcutsend-flat,SendCutSend,9.86,2,4,0.9,quote
 MP-bundle-all-as-planned,MK-09f,MP-MK-09f-oshcut-flat-standard,OSH Cut,74.52,4,8,0.25,quote
 MP-bundle-all-as-planned,MK-10a,MP-MK-10a-S-jlccnc-standard-q1,JLCCNC,87.60,14,21,1.0,quote
 MP-bundle-all-as-planned,MK-10b,MP-MK-10b-jlccnc-economic-q1,JLCCNC,31.32,22,25,0.25,quote
@@ -297,13 +297,13 @@ MP-bundle-all-as-planned,MK-10d,MP-MK-10d-jlccnc-economic-q1,JLCCNC,87.30,22,25,
 MP-bundle-all-as-planned,MK-11a,MP-MK-11a-sendcutsend-flat,SendCutSend,9.31,4,8,1.03,quote
 MP-bundle-all-as-planned,MK-11b,MP-MK-11b-sendcutsend-flat,SendCutSend,7.43,4,8,0.95,quote
 MP-bundle-all-as-planned,MK-12,MP-MK-12-oshcut-flat-standard,OSH Cut,22.68,4,8,0.25,quote
-MP-bundle-all-as-planned,MK-12b,MP-MK-12b-oshcut-standby,OSH Cut,28.74,21,23,0.25,quote
+MP-bundle-all-as-planned,MK-12b,MP-MK-12b-sendcutsend-flat,SendCutSend,25.38,3,7,0.25,quote
 MP-bundle-all-as-planned,MK-13,MP-MK-13-xometry-economy,Xometry,444.37,23,25,0.5,quote
 MP-bundle-all-as-planned,MK-14,MP-MK-14-xometry-economy,Xometry,429.43,23,25,0.5,quote
 MP-bundle-all-as-planned,MK-15a,MP-MK-15a-oshcut-flat-standard,OSH Cut,93.80,4,8,0.25,quote
 MP-bundle-all-as-planned,MK-15b,MP-MK-15b-sendcutsend-flat,SendCutSend,68.87,4,8,0.35,quote
 MP-bundle-all-as-planned,MK-15c,MP-MK-15c-S-jlccnc-economic-q1,JLCCNC,65.42,22,25,0.58,quote
-MP-bundle-all-as-planned,MK-15d,MP-MK-15d-oshcut-standby,OSH Cut,23.69,21,23,0.25,quote
+MP-bundle-all-as-planned,MK-15d,MP-MK-15d-sendcutsend-flat,SendCutSend,15.98,3,7,0.25,quote
 MP-bundle-all-as-planned,MK-16,MP-MK-16-sendcutsend-flat,SendCutSend,1.23,4,8,0.87,quote
 MP-bundle-all-as-planned,MK-17,MP-MK-17-ruland-cl-8-a,Ruland,6.26,7,10,0.1,quote
 MP-bundle-all-as-planned,MK-17b,MP-MK-17b-sendcutsend-flat,SendCutSend,3.63,3,7,0.25,quote

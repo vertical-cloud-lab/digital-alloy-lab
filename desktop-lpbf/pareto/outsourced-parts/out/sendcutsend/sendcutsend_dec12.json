@@ -1,0 +1,139 @@
+{
+ "read": "2026-12-12, 11:03-11:15 UTC",
+ "site": "https://app.sendcutsend.com (no login)",
+ "how": "headed Chrome on the runner, its traffic through a lab Pi (exit network BYU's), a fresh profile deleted afterwards; the same files OSH Cut quoted; 'Add to cart' never pressed, no field typed but the quantity",
+ "parts": {
+  "MK-09g": {
+   "file": "MK-09g-F.dxf",
+   "osh_row": "MP-MK-09g-F-oshcut-flat-standard",
+   "oid": "MP-MK-09g-F-sendcutsend-flat",
+   "material": "6061 T6 Aluminum",
+   "thickness_in": ".375",
+   "qty": 2,
+   "units": "mm (confirmed; read as 55 x 23.2 mm)",
+   "services": [],
+   "finishing": "none (default)",
+   "price_each": 4.93,
+   "subtotal": 9.86,
+   "price_q1": 6.41,
+   "breaks": {
+    "2": 4.93,
+    "10": 3.91,
+    "50": 2.88,
+    "100": 2.51,
+    "1000": 2.3
+   },
+   "arrives": "2026-12-15",
+   "read_utc": "2026-12-12T11:05:46Z",
+   "shot": "MK-09g-F_q2.png",
+   "note": "cut only, as at OSH Cut: BYU drills and taps the 3 M5 edge holes in each. SendCutSend also stocks 5/16 in. (.313) 6061-T6, the drawn thickness, which OSH Cut doesn't: its list showed $5.58 for one at .313 against $6.41 at .375 (not read at qty 2). Cut at .313, the gussets need no off-center edge holes"
+  },
+  "MK-15d": {
+   "file": "MK-15d.step",
+   "osh_row": "MP-MK-15d-oshcut-flat-standard",
+   "oid": "MP-MK-15d-sendcutsend-flat",
+   "material": "5052 H32 Aluminum",
+   "thickness_in": ".080",
+   "qty": 1,
+   "units": "from the STEP (1.347 x 1.224 x 0.394 in.)",
+   "services": [
+    "2 bends, found in the STEP"
+   ],
+   "finishing": "none (default)",
+   "price_each": 15.98,
+   "subtotal": 15.98,
+   "price_cut_only": 2.21,
+   "breaks": {
+    "2": 8.7,
+    "10": 6.16,
+    "50": 4.45,
+    "100": 3.95,
+    "1000": 2.8
+   },
+   "arrives": "2026-12-16",
+   "read_utc": "2026-12-12T11:08:16Z",
+   "shot": "MK-15d_q1.png",
+   "note": "the STEP is drawn at OSH Cut's inside radius (1.12 mm); SendCutSend bends with its own tooling, so the legs can differ by a few tenths"
+  },
+  "MK-01c": {
+   "file": "MK-01c-F.dxf",
+   "osh_row": "MP-MK-01c-F-oshcut-flat-standard",
+   "oid": "MP-MK-01c-F-sendcutsend-flat",
+   "material": "6061 T6 Aluminum",
+   "thickness_in": ".375",
+   "qty": 1,
+   "units": "mm (confirmed; 245 x 245 mm)",
+   "services": [
+    "tapping M5 x 0.8 on the 4 x \u00d84.2 holes",
+    "countersinking 90\u00b0 metric, 0.236 in. major / 0.13 in. minor, on the 4 x \u00d83.4 holes (direction left at its default)"
+   ],
+   "finishing": "deburring, SendCutSend's default for this part (already in the price at every step)",
+   "price_each": 194.14,
+   "subtotal": 194.14,
+   "price_cut_only": 176.39,
+   "breaks": {
+    "2": 143.29,
+    "10": 119.28,
+    "50": 89.91,
+    "100": 80.84,
+    "1000": 73.63
+   },
+   "arrives": "2026-12-16",
+   "read_utc": "2026-12-12T11:10:52Z",
+   "shot": "MK-01c-F_q1.png",
+   "note": "the same 8 features OSH Cut was given (its countersink is 7.0 mm, SendCutSend's M3 one 6.0); BYU taps the 11 M3 (\u00d82.5)"
+  },
+  "MK-08f": {
+   "file": "MK-08f-F.dxf",
+   "osh_row": "MP-MK-08f-F-oshcut-flat-standard",
+   "oid": "MP-MK-08f-F-sendcutsend-flat",
+   "material": "6061 T6 Aluminum",
+   "thickness_in": ".250",
+   "qty": 1,
+   "units": "mm (confirmed; 16 x 44.21 mm)",
+   "services": [],
+   "finishing": "not opened: the price is the one shown at the services step",
+   "price_each": 3.45,
+   "subtotal": 3.45,
+   "breaks": {
+    "2": 2.76,
+    "10": 2.37,
+    "50": 1.66,
+    "100": 1.46,
+    "1000": 1.36
+   },
+   "arrives": "2026-12-15",
+   "read_utc": "2026-12-12T11:12:38Z",
+   "shot": "MK-08f-F_q1.png",
+   "shot2": "MK-08f-F_services_min_size.png",
+   "note": "every service greyed out: SendCutSend's minimum for countersinking (and the others) is 1 in. wide and 4 in. long, and the arm is 16 x 44 mm. So BYU countersinks its one M3 hole (an estimated 3 min)"
+  },
+  "MK-12b": {
+   "file": "MK-12b.step",
+   "osh_row": "MP-MK-12b-oshcut-flat-standard",
+   "oid": "MP-MK-12b-sendcutsend-flat",
+   "material": "Stainless Steel (304 series)",
+   "thickness_in": ".030",
+   "qty": 1,
+   "units": "from the STEP (6.535 x 2.402 x 1.178 in.)",
+   "services": [
+    "2 bends, found in the STEP"
+   ],
+   "finishing": "none (default)",
+   "price_each": 25.38,
+   "subtotal": 25.38,
+   "price_cut_only": 11.61,
+   "breaks": {
+    "2": 15.4,
+    "10": 11.53,
+    "50": 8.37,
+    "100": 7.62,
+    "1000": 5.17
+   },
+   "arrives": "2026-12-16",
+   "read_utc": "2026-12-12T11:14:32Z",
+   "shot": "MK-12b_q1.png",
+   "note": "SendCutSend's 304 comes in .030 and .048, not the drawn .036: quoted at .030, as the flat study quoted the box's MK-12. The thinner shield still blocks stray light; its clearance to the swept bracket can only grow"
+  }
+ }
+}

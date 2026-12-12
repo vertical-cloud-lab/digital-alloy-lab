@@ -196,7 +196,7 @@ def main():
     md = ["# The best outside route for each piece (issue 391)", "",
           "From `options.csv`: per piece, the cheapest vendor quote made with the drawing's fits in front of the "
           "vendor (Xometry as drawn or simplified; JLCCNC with the drawing attached for 13 pieces (jlccnc_drawings.py); "
-          "OSH Cut and SendCutSend for the flat redesign; OSH Cut for MK-09g and "
+          "OSH Cut and SendCutSend for the flat redesign; OSH Cut and SendCutSend for MK-09g and "
           "MK-15d, and for the cube's MK-01c, MK-08f and MK-12b drawn the flat study's way; catalog parts) that passes "
           "safety, "
           "covers the quantity and arrives by the piece's need date (lean/README.md's early-end dates, from a Monday Dec 14 order). Simplified "
