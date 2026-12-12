@@ -1,10 +1,10 @@
 {
  "S1": {
   "n": 11,
-  "usd": 1161.94,
+  "usd": 923.23,
   "order_fees": 2.55,
-  "byu_h": 4.68,
-  "lead_days": 14,
+  "byu_h": 5.33,
+  "lead_days": 9,
   "missing": [],
   "orders": [
    "MP-order-oshcut-standard"
@@ -12,9 +12,9 @@
  },
  "S1 + S2": {
   "n": 18,
-  "usd": 2603.11,
+  "usd": 2364.4,
   "order_fees": 2.55,
-  "byu_h": 9.65,
+  "byu_h": 10.3,
   "lead_days": 14,
   "missing": [],
   "orders": [
@@ -23,9 +23,9 @@
  },
  "through FT-0": {
   "n": 33,
-  "usd": 4269.69,
+  "usd": 4030.98,
   "order_fees": 2.55,
-  "byu_h": 22.55,
+  "byu_h": 23.2,
   "lead_days": 21,
   "missing": [],
   "orders": [
@@ -34,10 +34,10 @@
  },
  "through FT-1 (first print)": {
   "n": 43,
-  "usd": 4882.68,
+  "usd": 4499.51,
   "order_fees": 2.55,
-  "byu_h": 27.23,
-  "lead_days": 23,
+  "byu_h": 27.88,
+  "lead_days": 21,
   "missing": [],
   "orders": [
    "MP-order-oshcut-standard"
@@ -67,9 +67,9 @@
  },
  "all 79 pieces": {
   "n": 78,
-  "usd": 11094.11,
+  "usd": 10710.94,
   "order_fees": 2.55,
-  "byu_h": 45.96,
+  "byu_h": 46.61,
   "lead_days": 23,
   "missing": [
    "MK-27e"
@@ -80,10 +80,10 @@
  },
  "floor: through FT-1 (first print)": {
   "n": 43,
-  "usd": 3166.19,
+  "usd": 2783.02,
   "order_fees": 38.75,
-  "byu_h": 25.52,
-  "lead_days": 23,
+  "byu_h": 26.17,
+  "lead_days": 21,
   "missing": [],
   "orders": [
    "MP-order-jlccnc-ups",
@@ -92,9 +92,9 @@
  },
  "floor: all 79 pieces": {
   "n": 78,
-  "usd": 8136.09,
+  "usd": 7752.92,
   "order_fees": 38.75,
-  "byu_h": 47.16,
+  "byu_h": 47.81,
   "lead_days": 23,
   "missing": [
    "MK-27e"

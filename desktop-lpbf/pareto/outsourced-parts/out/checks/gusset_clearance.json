@@ -1,0 +1,439 @@
+{
+ "note": "the nearest parts to each MK-09g trapezoid, as drawn (8.0) and as cut (9.525): exact distances (OpenCascade's BRepExtrema through cadquery's Shape.distance) to every other part whose box comes within `reach` mm",
+ "t_drawn": 8.0,
+ "t_cut": 9.525,
+ "states": {
+  "S1": [
+   {
+    "y": -100.6,
+    "nearest": [
+     {
+      "part": "Scan-head flange plate (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Flange-to-beam angle brackets (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 1.25,
+      "cut_mm": 0.487,
+      "cut_grow_plus_y_mm": 1.25,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+      "pid": "L3",
+      "drawn_mm": 2.0,
+      "cut_mm": 2.0,
+      "cut_grow_plus_y_mm": 2.0,
+      "cut_grow_minus_y_mm": 2.0
+     },
+     {
+      "part": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+      "pid": "L3",
+      "drawn_mm": 9.3,
+      "cut_mm": 9.3,
+      "cut_grow_plus_y_mm": 9.3,
+      "cut_grow_minus_y_mm": 9.3
+     },
+     {
+      "part": "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+      "pid": "L3",
+      "drawn_mm": 27.579,
+      "cut_mm": 27.579,
+      "cut_grow_plus_y_mm": 27.579,
+      "cut_grow_minus_y_mm": 27.579
+     }
+    ]
+   },
+   {
+    "y": -15.0,
+    "nearest": [
+     {
+      "part": "Scan-head flange plate (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+      "pid": "",
+      "drawn_mm": 1.62,
+      "cut_mm": 0.857,
+      "cut_grow_plus_y_mm": 0.095,
+      "cut_grow_minus_y_mm": 1.62
+     },
+     {
+      "part": "+-15 V plug at the head (DB-9) [plug]",
+      "pid": "L6",
+      "drawn_mm": 2.42,
+      "cut_mm": 1.657,
+      "cut_grow_plus_y_mm": 0.895,
+      "cut_grow_minus_y_mm": 2.42
+     },
+     {
+      "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+      "pid": "L3",
+      "drawn_mm": 2.0,
+      "cut_mm": 2.0,
+      "cut_grow_plus_y_mm": 2.0,
+      "cut_grow_minus_y_mm": 2.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "pid": "L6",
+      "drawn_mm": 6.12,
+      "cut_mm": 5.357,
+      "cut_grow_plus_y_mm": 4.595,
+      "cut_grow_minus_y_mm": 6.12
+     }
+    ]
+   }
+  ],
+  "S2": [
+   {
+    "y": -100.6,
+    "nearest": [
+     {
+      "part": "Scan-head flange plate (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Flange-to-beam angle brackets (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 1.25,
+      "cut_mm": 0.487,
+      "cut_grow_plus_y_mm": 1.25,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+      "pid": "L3",
+      "drawn_mm": 2.0,
+      "cut_mm": 2.0,
+      "cut_grow_plus_y_mm": 2.0,
+      "cut_grow_minus_y_mm": 2.0
+     },
+     {
+      "part": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+      "pid": "L3",
+      "drawn_mm": 9.3,
+      "cut_mm": 9.3,
+      "cut_grow_plus_y_mm": 9.3,
+      "cut_grow_minus_y_mm": 9.3
+     },
+     {
+      "part": "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+      "pid": "L3",
+      "drawn_mm": 27.579,
+      "cut_mm": 27.579,
+      "cut_grow_plus_y_mm": 27.579,
+      "cut_grow_minus_y_mm": 27.579
+     }
+    ]
+   },
+   {
+    "y": -15.0,
+    "nearest": [
+     {
+      "part": "Scan-head flange plate (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+      "pid": "",
+      "drawn_mm": 1.62,
+      "cut_mm": 0.857,
+      "cut_grow_plus_y_mm": 0.095,
+      "cut_grow_minus_y_mm": 1.62
+     },
+     {
+      "part": "+-15 V plug at the head (DB-9) [plug]",
+      "pid": "L6",
+      "drawn_mm": 2.42,
+      "cut_mm": 1.657,
+      "cut_grow_plus_y_mm": 0.895,
+      "cut_grow_minus_y_mm": 2.42
+     },
+     {
+      "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+      "pid": "L3",
+      "drawn_mm": 2.0,
+      "cut_mm": 2.0,
+      "cut_grow_plus_y_mm": 2.0,
+      "cut_grow_minus_y_mm": 2.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "pid": "L6",
+      "drawn_mm": 6.12,
+      "cut_mm": 5.357,
+      "cut_grow_plus_y_mm": 4.595,
+      "cut_grow_minus_y_mm": 6.12
+     }
+    ]
+   }
+  ],
+  "FT-0": [
+   {
+    "y": -100.6,
+    "nearest": [
+     {
+      "part": "Scan-head flange plate (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Flange-to-beam angle brackets (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 1.25,
+      "cut_mm": 0.487,
+      "cut_grow_plus_y_mm": 1.25,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+      "pid": "L3",
+      "drawn_mm": 2.0,
+      "cut_mm": 2.0,
+      "cut_grow_plus_y_mm": 2.0,
+      "cut_grow_minus_y_mm": 2.0
+     },
+     {
+      "part": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+      "pid": "L3",
+      "drawn_mm": 9.3,
+      "cut_mm": 9.3,
+      "cut_grow_plus_y_mm": 9.3,
+      "cut_grow_minus_y_mm": 9.3
+     },
+     {
+      "part": "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+      "pid": "L3",
+      "drawn_mm": 27.579,
+      "cut_mm": 27.579,
+      "cut_grow_plus_y_mm": 27.579,
+      "cut_grow_minus_y_mm": 27.579
+     }
+    ]
+   },
+   {
+    "y": -15.0,
+    "nearest": [
+     {
+      "part": "Scan-head flange plate (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+      "pid": "",
+      "drawn_mm": 1.62,
+      "cut_mm": 0.857,
+      "cut_grow_plus_y_mm": 0.095,
+      "cut_grow_minus_y_mm": 1.62
+     },
+     {
+      "part": "+-15 V plug at the head (DB-9) [plug]",
+      "pid": "L6",
+      "drawn_mm": 2.42,
+      "cut_mm": 1.657,
+      "cut_grow_plus_y_mm": 0.895,
+      "cut_grow_minus_y_mm": 2.42
+     },
+     {
+      "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+      "pid": "L3",
+      "drawn_mm": 2.0,
+      "cut_mm": 2.0,
+      "cut_grow_plus_y_mm": 2.0,
+      "cut_grow_minus_y_mm": 2.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "pid": "L6",
+      "drawn_mm": 6.12,
+      "cut_mm": 5.357,
+      "cut_grow_plus_y_mm": 4.595,
+      "cut_grow_minus_y_mm": 6.12
+     }
+    ]
+   }
+  ],
+  "FT-1": [
+   {
+    "y": -100.6,
+    "nearest": [
+     {
+      "part": "Scan-head flange plate (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Flange-to-beam angle brackets (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 1.25,
+      "cut_mm": 0.487,
+      "cut_grow_plus_y_mm": 1.25,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+      "pid": "L3",
+      "drawn_mm": 2.0,
+      "cut_mm": 2.0,
+      "cut_grow_plus_y_mm": 2.0,
+      "cut_grow_minus_y_mm": 2.0
+     },
+     {
+      "part": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+      "pid": "L3",
+      "drawn_mm": 9.3,
+      "cut_mm": 9.3,
+      "cut_grow_plus_y_mm": 9.3,
+      "cut_grow_minus_y_mm": 9.3
+     },
+     {
+      "part": "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+      "pid": "L3",
+      "drawn_mm": 27.579,
+      "cut_mm": 27.579,
+      "cut_grow_plus_y_mm": 27.579,
+      "cut_grow_minus_y_mm": 27.579
+     }
+    ]
+   },
+   {
+    "y": -15.0,
+    "nearest": [
+     {
+      "part": "Scan-head flange plate (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "pid": "MK-09",
+      "drawn_mm": 0.0,
+      "cut_mm": 0.0,
+      "cut_grow_plus_y_mm": 0.0,
+      "cut_grow_minus_y_mm": 0.0
+     },
+     {
+      "part": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+      "pid": "",
+      "drawn_mm": 1.62,
+      "cut_mm": 0.857,
+      "cut_grow_plus_y_mm": 0.095,
+      "cut_grow_minus_y_mm": 1.62
+     },
+     {
+      "part": "+-15 V plug at the head (DB-9) [plug]",
+      "pid": "L6",
+      "drawn_mm": 2.42,
+      "cut_mm": 1.657,
+      "cut_grow_plus_y_mm": 0.895,
+      "cut_grow_minus_y_mm": 2.42
+     },
+     {
+      "part": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+      "pid": "L3",
+      "drawn_mm": 2.0,
+      "cut_mm": 2.0,
+      "cut_grow_plus_y_mm": 2.0,
+      "cut_grow_minus_y_mm": 2.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "pid": "L6",
+      "drawn_mm": 6.12,
+      "cut_mm": 5.357,
+      "cut_grow_plus_y_mm": 4.595,
+      "cut_grow_minus_y_mm": 6.12
+     }
+    ]
+   }
+  ]
+ }
+}

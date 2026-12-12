@@ -7,7 +7,9 @@ Sources, all on the fast-track branch unless said otherwise:
     read in the browser, SendCutSend's configurator), SendCutSend CNC and JLCCNC for the machined pieces (no fits
     given to either), Craftcloud and JLC3DP for printing (printed/quotes/);
   - the lean run's lab routes (lean/out/made-parts.csv: the H2D prints and the Macor standoffs by hand);
-  - this study's own fresh quotes and fits, when present (out/fresh_quotes.csv, out/predicted.csv).
+  - this study's own fresh quotes and fits, when present (out/fresh_options.csv from fresh.py,
+    out/predicted_options.csv from variants.py), catalog parts (out/catalog_options.csv from catalog.py) and OSH Cut's
+    API quotes for MK-09g and MK-15d (out/oshcut_options.csv from oshcut_more.py).
 The complexity metrics come from out/inventory.csv (inventory.py).
 
 Conventions (README.md "Methods"):
@@ -537,7 +539,7 @@ def main():
     rows += printed_rows(inv, byu)
     rows += lab_rows(inv)
     fresh_ids = set()
-    for extra in ("fresh_options.csv", "predicted_options.csv", "catalog_options.csv"):
+    for extra in ("fresh_options.csv", "predicted_options.csv", "catalog_options.csv", "oshcut_options.csv"):
         p = OUT / extra
         if p.exists():
             got = read_csv(p)

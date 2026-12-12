@@ -1,0 +1,405 @@
+{
+ "gantry": "four_post_braced_front_g3",
+ "states": {
+  "S2": {
+   "n_parts": 241,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Bench top",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1120.1,
+     "why": "#10 wood screws into the bench"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+     "volume_mm3": 1185.4,
+     "why": "M12 into the post's end tap"
+    },
+    {
+     "a": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "b": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "volume_mm3": 1104.1,
+     "why": "M8 into the braces' end taps (80/20 30-7059)"
+    },
+    {
+     "a": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+     "b": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+     "volume_mm3": 1187.5,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+     "b": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+     "volume_mm3": 1321.1,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "volume_mm3": 8370.3,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+     "b": "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)",
+     "volume_mm3": 5913.7,
+     "why": "lens nose screwed into the head (M85 x 1)"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [plug]",
+     "volume_mm3": 34703.1,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1218.4,
+     "why": "the plug on DIGITAL_IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [plug]",
+     "volume_mm3": 17875.3,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.6,
+     "why": "the plug on POWER IN, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water in hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
+    },
+    {
+     "a": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "b": "Head cooling water out hose, \u00d86 PU (L7)",
+     "volume_mm3": 1131.0,
+     "why": "the hose on its push-in, in the head's keep-out for it"
+    },
+    {
+     "a": "LINOS label",
+     "b": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "volume_mm3": 21.7,
+     "why": "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 38908.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
+     "volume_mm3": 1608.5,
+     "why": "restrictor on the laser's rear connector strip"
+    },
+    {
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7087.0,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
+    },
+    {
+     "a": "Fiber supports: M6 button heads (8) (L12)",
+     "b": "Fiber supports: 13117 T-nuts (8) (L12)",
+     "volume_mm3": 1271.2,
+     "why": "screws threaded into the T-nuts"
+    },
+    {
+     "a": "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
+     "b": "Dump water lines",
+     "volume_mm3": 1145.7,
+     "why": "hoses on the banjos' barbs"
+    },
+    {
+     "a": "Dump water lines",
+     "b": "Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 barbs, in the dump's return line",
+     "volume_mm3": 4300.2,
+     "why": "flowmeter in the return line"
+    },
+    {
+     "a": "Dump water lines",
+     "b": "Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out",
+     "volume_mm3": 8600.4,
+     "why": "tees in the lines"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Poured-in-place door gasket",
+     "volume_mm3": 4704.6,
+     "why": "the bead pressed on the collar's rolled edge, as Saginaw's STEP has it"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+     "volume_mm3": 15.4,
+     "why": "latch cam behind the rim's lip"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 553.9,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 394.6,
+     "why": "hinge on the body"
+    },
+    {
+     "a": "Poured-in-place door gasket",
+     "b": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+     "volume_mm3": 939.7,
+     "why": "latch inside the gasket line"
+    },
+    {
+     "a": "Box door (the lid): window bore, camera port",
+     "b": "Concealed hinges SCE-3918SS (2)",
+     "volume_mm3": 2979.2,
+     "why": "hinge on the door"
+    },
+    {
+     "a": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+     "b": "Quarter-turn latch cams (2, under the flange)",
+     "volume_mm3": 2747.8,
+     "why": "the cam on the latch's shaft"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' L-pins (2)",
+     "volume_mm3": 989.5,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Concealed hinges SCE-3918SS (2)",
+     "b": "Concealed hinges' screws (4)",
+     "volume_mm3": 1537.8,
+     "why": "L-pins and screws in the hinges"
+    },
+    {
+     "a": "Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+     "b": "Stud nuts, 3/8-16 (2)",
+     "volume_mm3": 1.3,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+     "b": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+     "volume_mm3": 162.5,
+     "why": "the key in its switch's head"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [case]",
+     "b": "SDR-240-24, 24 V control supply [screws]",
+     "volume_mm3": 30.2,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [case]",
+     "b": "SDR-240-24, 24 V control supply [label]",
+     "volume_mm3": 636.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [case]",
+     "b": "SDR-240-24, 24 V control supply [led]",
+     "volume_mm3": 33.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+     "volume_mm3": 51.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [adapter]",
+     "volume_mm3": 6254.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [screws]",
+     "volume_mm3": 79.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws]",
+     "volume_mm3": 2555.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+     "volume_mm3": 3.2,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [blocks]",
+     "volume_mm3": 158.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [adapter]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [blocks]",
+     "volume_mm3": 12509.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [housing]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [screws]",
+     "volume_mm3": 95.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+     "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "clearance_mm": 16.64
+    },
+    {
+     "part": "Beam tube centre section, split, long (MK-10)",
+     "clearance_mm": 20.91
+    },
+    {
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 21.77
+    },
+    {
+     "part": "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
+     "clearance_mm": 23.2
+    },
+    {
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "clearance_mm": 23.83
+    },
+    {
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 24.0
+    },
+    {
+     "part": "Dump stand (MK-31)",
+     "clearance_mm": 24.7
+    },
+    {
+     "part": "Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)",
+     "clearance_mm": 24.73
+    }
+   ]
+  }
+ },
+ "fiber": {
+  "S2": {
+   "length_mm": 1869.3,
+   "n_bends": 3,
+   "min_R_mm": 145.0,
+   "bends": [
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ]
+   ],
+   "ok_unstressed": true,
+   "ok_stressed": false,
+   "start": [
+    -446.3,
+    445.0,
+    -36.8
+   ],
+   "end": [
+    -179.6,
+    -59.9,
+    572.1
+   ],
+   "spare_at_5m_mm": 3130.7,
+   "high_run_above_bench_mm": 1139.7
+  }
+ },
+ "runtime_s": 194,
+ "swap_log": [
+  {
+   "state": "S2",
+   "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+   "y": -100.6,
+   "t_old": 8.0,
+   "t_new": 9.525,
+   "vol_old": 9023.9,
+   "vol_new": 10744.0
+  },
+  {
+   "state": "S2",
+   "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+   "y": -15.0,
+   "t_old": 8.0,
+   "t_new": 9.525,
+   "vol_old": 9023.9,
+   "vol_new": 10744.0
+  }
+ ],
+ "lane": "g-s2",
+ "key": "S2",
+ "wall_s": 194
+}

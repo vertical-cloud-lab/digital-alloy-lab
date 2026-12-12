@@ -9,6 +9,11 @@ its own axis (holes kept), for the states that carry the Ø40 bed.
     python desktop-lpbf/pareto/outsourced-parts/checks_swap.py <lane>     # lane: ft0 | ft1 | d40, one per process
     python desktop-lpbf/pareto/outsourced-parts/checks_swap.py merge      # -> out/checks/checks_swap.json and .md
 
+The gusset lanes (g-s1, g-s2, g-ft0, g-ft1) check MK-09g cut from 3/8 in. plate at OSH Cut (oshcut_more.py): the two
+trapezoid gussets over the input stack (y -100.6 and -15) drawn 8.0 thick become 9.525, 0.7625 more on each face.
+`g-near` measures each one's nearest parts, as drawn and cut, centered and grown to one side only
+(-> out/checks/gusset_clearance.json).
+
 Each lane is ft_checks.py's own state run (interference with OpenCascade's exact booleans, the scanned-beam cone, the
 gas and vacuum lines, the fiber route), the same calls as fast-track/cad/out/checks.json's run r3; the sweeps, door,
 camera and gas tables (ft_checks.py's tail) are not re-run: none of them involves the substrate's rim.
@@ -26,6 +31,9 @@ CAD = HERE.parents[1] / "fast-track" / "cad"
 OUTC = HERE / "out" / "checks"
 D_NEW = 39.60
 LANES = {"ft0": ("FT-0", "FT-0"), "ft1": ("FT-1", "FT-1"), "d40": ("FT-1", "FT-1 (bed d40)")}
+G_LANES = {"g-s1": ("S1", "S1"), "g-s2": ("S2", "S2"), "g-ft0": ("FT-0", "FT-0"), "g-ft1": ("FT-1", "FT-1")}
+G_Y = (-100.6, -15.0)      # ft_model P["head_gussets_y_g2"]: the two trapezoids (MK-09g); the one at y 22 is MK-09e
+G_T_DRAWN, G_T_NEW = 8.0, 25.4 * 3 / 8
 
 
 def install(M, log):
@@ -49,14 +57,45 @@ def install(M, log):
     M.build = build
 
 
+def install_gussets(M, log):
+    """MK-09g at 9.525 instead of the model's 8.0: each trapezoid solid becomes the union of itself moved +-0.7625 in y
+    (its section is constant along y, so the union is the same trapezoid, 9.525 thick)"""
+    import cadquery as cq
+    orig = M.build
+    dy = (G_T_NEW - G_T_DRAWN) / 2
+
+    def build(*a, **k):
+        parts = orig(*a, **k)
+        for p in parts:
+            if getattr(p, "pid", None) == "MK-09" and p.name.startswith("Head-plate gussets"):
+                out, n = [], 0
+                for so in p.shape.Solids():
+                    bb = so.BoundingBox()
+                    yc = (bb.ymin + bb.ymax) / 2
+                    if any(abs(yc - y) < 0.5 for y in G_Y) and abs((bb.ymax - bb.ymin) - G_T_DRAWN) < 0.01:
+                        thick = so.translate(cq.Vector(0, dy, 0)).fuse(so.translate(cq.Vector(0, -dy, 0))).clean()
+                        log.append(dict(state=a[0] if a else k.get("state"), name=p.name, y=round(yc, 2),
+                                        t_old=round(bb.ymax - bb.ymin, 3),
+                                        t_new=round(thick.BoundingBox().ymax - thick.BoundingBox().ymin, 3),
+                                        vol_old=round(so.Volume(), 1), vol_new=round(thick.Volume(), 1)))
+                        out.append(thick)
+                        n += 1
+                    else:
+                        out.append(so)
+                if n:
+                    p.shape = cq.Compound.makeCompound(out)
+        return parts
+    M.build = build
+
+
 def lane(name):
-    st, key = LANES[name]
+    st, key = (LANES.get(name) or G_LANES[name])
     sys.path.insert(0, str(CAD))
     os.chdir(CAD)
     import ft_model as M
     import ft_checks as C
     log = []
-    install(M, log)
+    (install_gussets if name in G_LANES else install)(M, log)
     OUTC.mkdir(parents=True, exist_ok=True)
     C.OUT = OUTC
     C.PARTIAL = f"checks-{name}.json"
@@ -68,11 +107,59 @@ def lane(name):
     res = json.loads(p.read_text())
     seen = {}
     for e in log:
-        seen.setdefault((e["state"], e["bed"], e["name"]), e)
+        seen.setdefault((e["state"], e.get("bed"), e["name"], e.get("y")), e)
     res["swap_log"] = list(seen.values())
     res["lane"], res["key"], res["wall_s"] = name, key, round(time.time() - t0)
     p.write_text(json.dumps(res, indent=1, default=str))
-    print(f"{name}: {key} done in {time.time() - t0:.0f} s; MK-05 parts swapped: {len(seen)}")
+    print(f"{name}: {key} done in {time.time() - t0:.0f} s; pieces swapped: {len(seen)}")
+
+
+def gusset_near(states=("S1", "S2", "FT-0", "FT-1"), reach=10.0):
+    """the nearest parts to each MK-09g trapezoid, as drawn (8.0) and as cut (9.525): exact distances (OpenCascade's
+    BRepExtrema through cadquery's Shape.distance) to every other part whose box comes within `reach` mm"""
+    import cadquery as cq
+    sys.path.insert(0, str(CAD))
+    os.chdir(CAD)
+    import ft_model as M
+    dy = (G_T_NEW - G_T_DRAWN) / 2
+    out = {}
+    for st in states:
+        parts = M.build(st)
+        g = next(p for p in parts if getattr(p, "pid", None) == "MK-09" and p.name.startswith("Head-plate gussets"))
+        rows = []
+        for so in g.shape.Solids():
+            bb = so.BoundingBox()
+            yc = (bb.ymin + bb.ymax) / 2
+            if not any(abs(yc - y) < 0.5 for y in G_Y):
+                continue
+            thick = so.translate(cq.Vector(0, dy, 0)).fuse(so.translate(cq.Vector(0, -dy, 0))).clean()
+            # one-sided: the drawn face on one side stays put, all 1.525 goes to the other (the M5 edge holes drilled
+            # 0.76 off the plate's mid-plane, so the bolts in MK-09's plates don't move)
+            plus = so.fuse(so.translate(cq.Vector(0, 2 * dy, 0))).clean()      # grows toward +y
+            minus = so.fuse(so.translate(cq.Vector(0, -2 * dy, 0))).clean()    # grows toward -y
+            tb = thick.BoundingBox()
+            near = []
+            for p in parts:
+                if p is g:
+                    continue
+                ob = p.shape.BoundingBox()
+                gap_box = max(ob.xmin - tb.xmax, tb.xmin - ob.xmax, ob.ymin - tb.ymax, tb.ymin - ob.ymax,
+                              ob.zmin - tb.zmax, tb.zmin - ob.zmax)
+                if gap_box > reach:
+                    continue
+                d0, d1 = so.distance(p.shape), thick.distance(p.shape)
+                near.append(dict(part=p.name, pid=getattr(p, "pid", ""), drawn_mm=round(d0, 3), cut_mm=round(d1, 3),
+                                 cut_grow_plus_y_mm=round(plus.distance(p.shape), 3),
+                                 cut_grow_minus_y_mm=round(minus.distance(p.shape), 3)))
+            near.sort(key=lambda e: e["cut_mm"])
+            rows.append(dict(y=round(yc, 1), nearest=near[:6]))
+        out[st] = rows
+        for r in rows:
+            print(st, r["y"], [(e["part"][:44], e["drawn_mm"], e["cut_mm"], e["cut_grow_plus_y_mm"],
+                                e["cut_grow_minus_y_mm"]) for e in r["nearest"][:5]], flush=True)
+    OUTC.mkdir(parents=True, exist_ok=True)
+    (OUTC / "gusset_clearance.json").write_text(json.dumps(dict(
+        note=gusset_near.__doc__.replace("\n", " "), t_drawn=G_T_DRAWN, t_cut=round(G_T_NEW, 3), states=out), indent=1))
 
 
 def merge():
@@ -100,6 +187,41 @@ def merge():
         md.append(f"| {key} | {s['n_parts']} | {len(r.get('swap_log') or [])} | {len(s['clashes'])} | "
                   f"{len(s['contacts'])} | {len(s['beam_hits'])} | {near} | {len(b.get('clashes', []))}, "
                   f"{len(b.get('beam_hits', []))} |")
+    md += ["", "## MK-09g cut from 3/8 in. plate (OSH Cut): the two trapezoid gussets 9.525 thick instead of 8.0", "",
+           "| state | parts | gussets thickened | clashes | designed contacts | beam hits | contacts with a gusset |",
+           "|---|---|---|---|---|---|---|"]
+    out["gusset_lanes"] = {}
+    for name, (st, key) in G_LANES.items():
+        p = OUTC / f"checks-{name}.json"
+        if not p.exists():
+            md.append(f"| {key} | not run | | | | | |")
+            continue
+        r = json.loads(p.read_text())
+        s = r["states"][key]
+        gc = [c for c in s["contacts"] if "gusset" in json.dumps(c).lower()]
+        out["gusset_lanes"][name] = dict(key=key, n_parts=s["n_parts"], clashes=s["clashes"],
+                                         n_contacts=len(s["contacts"]), gusset_contacts=gc, beam_hits=s["beam_hits"],
+                                         swapped=r.get("swap_log"), runtime_s=r.get("runtime_s"))
+        md.append(f"| {key} | {s['n_parts']} | {len(r.get('swap_log') or [])} | {len(s['clashes'])} | "
+                  f"{len(s['contacts'])} | {len(s['beam_hits'])} | {len(gc)} |")
+    gn = OUTC / "gusset_clearance.json"
+    if gn.exists():
+        g = json.loads(gn.read_text())
+        out["gusset_clearance"] = g
+        md += ["", "Nearest parts to each trapezoid gusset that it doesn't bolt to (`g-near`, exact distances; the same in "
+               "S1, S2, FT-0 and FT-1). \"Cut, one side\" keeps the drawn face next to the nearest part where it is "
+               "and puts all 1.525 mm on the other face, with the M5 edge holes drilled 4.0 mm from the kept face "
+               "instead of on the plate's mid-plane:", "",
+               "| gusset at y | nearest part | drawn, 8.0 thick | cut, centered | cut, one side | grown toward |",
+               "|---|---|---:|---:|---:|---|"]
+        for r in g["states"]["FT-1"]:
+            for e in [e for e in r["nearest"] if e["drawn_mm"] > 0][:2]:
+                plus, minus = e["cut_grow_plus_y_mm"], e["cut_grow_minus_y_mm"]
+                ok_plus = min(x["cut_grow_plus_y_mm"] for x in r["nearest"] if x["drawn_mm"] > 0)
+                ok_minus = min(x["cut_grow_minus_y_mm"] for x in r["nearest"] if x["drawn_mm"] > 0)
+                side, val = ("+y", plus) if ok_plus >= ok_minus else ("-y", minus)
+                md.append(f"| {r['y']} | {e['part'][:60]} | {e['drawn_mm']:.2f} | {e['cut_mm']:.2f} | {val:.2f} | "
+                          f"{side} |")
     (OUTC / "checks_swap.json").write_text(json.dumps(out, indent=1, default=str))
     (OUTC / "checks_swap.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
@@ -107,8 +229,10 @@ def merge():
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
-    if arg in LANES:
+    if arg in LANES or arg in G_LANES:
         lane(arg)
+    elif arg == "g-near":
+        gusset_near()
     elif arg == "merge":
         merge()
     else:

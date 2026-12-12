@@ -4,7 +4,7 @@ BYU only assembles: every custom piece of the fast-track machine (MK-01 to MK-30
 [`fab/out/pieces.json`](../../fast-track/fab/out/pieces.json)) is bought from an outside shop or a catalog, and
 BYU does at most drill-press and hand work. This folder finds the cheapest route for each piece that arrives in
 time, prices what simplifying a piece saves, and fits price and lead time to the piece's machining so an unquoted
-variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 663 rows, the shared
+variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 671 rows, the shared
 Pareto format, plus 7 bundle rows).
 
 ## Answer
@@ -13,35 +13,38 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
 
 | scope | pieces | outside price | BYU hours | last piece in hand | source |
 |---|---:|---:|---:|---|---|
-| S1 | 11 | $1,164.49 | 4.7 | Dec 28 (day 14) | [`out/best.md`](out/best.md) |
-| S1 + S2 | 18 | $2,605.66 | 9.7 | Dec 28 (day 14) | same |
-| through FT-0 | 33 | $4,272.24 | 22.6 | Jan 4 (day 21) | same |
-| **through FT-1, the first print** | **43** | **$4,885.23** | **27.2** | **Jan 6 (day 23)** | same |
-| FT-1T3 add-on (T3 bed) | 21 of 22 | $2,328.39 | 14.2 | Jan 6 | same (MK-27e's wire cloth is part estimate) |
-| FT-1V add-on | 14 | $3,885.59 | 4.5 | Jan 6 | same |
-| all 79 pieces | 78 of 79 | $11,096.66 | 46.0 | Jan 6 | same |
+| S1 | 11 | $925.78 | 5.3 | Dec 23 (day 9) | [`out/best.md`](out/best.md) |
+| S1 + S2 | 18 | $2,366.95 | 10.3 | Dec 28 (day 14) | same |
+| through FT-0 | 33 | $4,033.53 | 23.2 | Jan 4 (day 21) | same |
+| **through FT-1, the first print** | **43** | **$4,502.06** | **27.9** | **Jan 4 (day 21)** | same |
+| FT-1T3 add-on (T3 bed) | 21 of 22 | $2,328.39 | 14.2 | Jan 6 (day 23) | same (MK-27e's wire cloth is part estimate) |
+| FT-1V add-on | 14 | $3,885.59 | 4.5 | Jan 6 (day 23) | same |
+| all 79 pieces | 78 of 79 | $10,713.49 | 46.6 | Jan 6 (day 23) | same |
 
-1. **Through FT-1, every made piece bought outside comes to $4,885 with 27 BYU hours**, each piece in hand by its
+1. **Through FT-1, every made piece bought outside comes to $4,502 with 28 BYU hours**, each piece in hand by its
    need date ([`lean/README.md`](../../fast-track/lean/README.md)'s early-end dates). Each pick is the cheapest
    quote that had the drawing's tolerances in front of the vendor (Xometry as drawn or simplified, OSH Cut and
-   SendCutSend for the flat redesign, catalog parts) and that passes the safety screen. Quotes made from the model
-   alone (JLCCNC, SendCutSend CNC) and the prints bring it to a floor of $3,205
-   ([`out/best.md`](out/best.md), "Floors").
+   SendCutSend for the flat redesign, OSH Cut for the gussets and the AE hold-down, catalog parts) and that passes
+   the safety screen. Quotes made from the model alone (JLCCNC, SendCutSend CNC) and the prints bring it to a floor
+   of $2,822 ([`out/best.md`](out/best.md), "Floors").
 2. **The schedule, not the part, sets most of the price** ([`out/best_tradeoff.csv`](out/best_tradeoff.csv)):
 
    | every need date moved by | through FT-1, at the vendor's date | with 2 business days of slack |
    |---|---:|---:|
-   | −3 days | $7,104.06 | $7,632.20 |
-   | as planned | **$4,885.23** | $6,675.39 |
-   | +3 days | $4,880.54 | $4,885.23 |
-   | +5 days | $3,924.76 | $4,880.54 |
-   | +7 days or more | $3,924.76 | $3,924.76 |
+   | −3 days | $7,160.18 | $7,688.32 |
+   | as planned | **$4,502.06** | $6,209.94 |
+   | +3 days | $4,497.37 | $4,502.06 |
+   | +5 days | $3,618.53 | $4,497.37 |
+   | +7 days or more | $3,618.53 | $3,618.53 |
 
    The step is Xometry's economy tier, made abroad, which lands most CNC pieces on Dec 31. BYU is closed that day
    and on Jan 1, so the parts are in hand Jan 4. S1 and S2 (need Dec 30) miss economy and pay standard. With five
-   more days, every piece takes its cheapest quote. Even then the last piece is in hand Jan 6, FT-1's own need date:
-   what the $960 buys is S1 and S2's parts on Dec 28 instead of Jan 4. Whether that moves the first print depends
-   on how much of S1 and S2's assembly has to come before FT-0, which is the optimizer's call.
+   more days, every piece takes its cheapest quote, and the last one (MK-20c as drawn, at economy) is in hand Jan 6,
+   FT-1's own need date. What the $884 buys is S1 and S2's parts by Dec 28 instead of Jan 4, and the whole set by
+   Jan 4 instead of Jan 6. Whether that moves the first print depends on how much of S1 and S2's assembly has to
+   come before FT-0, which is the optimizer's call. Every row covers all 43 pieces. Before OSH Cut priced MK-09g and
+   MK-15d, no quote delivered those two at −3 days, so the version of this table in `fdb29b6c` left them out of
+   that row.
 
    For the optimizer, `options.csv` carries each schedule as one row, `MP-bundle-*`: the whole set of picks with its
    summed price, the last piece's lead and the BYU hours. The picks themselves are in
@@ -71,10 +74,22 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    runs ×0.60 of what expedite costs once it can be selected. With a flag for it, the expedite fit's leave-one-out
    error drops from 23 % to 15 % ([`out/fit_with_fresh.json`](out/fit_with_fresh.json)). `options.csv` raises
    those rows to match and leaves out super expedite (never selectable on any of 112 part records).
-5. **Nothing collides.** With the simplified pieces swapped in, `ft_checks.py`'s state runs find 0 clashes and 0
+5. **Two pieces drawn for a mill are cheaper as laser-cut sheet** ([`oshcut_more.py`](oshcut_more.py),
+   [`out/oshcut/oshcut_more.json`](out/oshcut/oshcut_more.json)). MK-09g, the pair of trapezoid gussets over the
+   input stack, is a flat profile whose three tapped holes are all in its edges. OSH Cut cuts it from 3/8″ 6061-T6
+   (it stocks no 5/16″; the flat study made the same change for the third gusset, MK-09e) for $25.71 the pair at
+   Standard, in hand Dec 17. The cheapest Xometry tier that met S1's date was standard at $264.42. BYU drills and
+   taps the six edge holes (0.9 h with receiving). MK-15d, the AE sensor hold-down, is a 2 mm strip bent twice:
+   $23.71 at OSH Cut's Standby, in hand Jan 4, against $168.17 at Xometry economy, in hand Jan 6. Through FT-1 the
+   two take $383 off the total and bring the last piece in from Jan 6 to Jan 4.
+6. **Nothing collides.** With the simplified pieces swapped in, `ft_checks.py`'s state runs find 0 clashes and 0
    beam hits in FT-0, FT-1 and FT-1 on the Ø40 bed ([`out/checks/checks_swap.md`](out/checks/checks_swap.md)).
    The only simplified piece whose finished shape changes is the substrate disc, Ø39.60 instead of Ø39.80. The
-   others leave BYU as drawn once BYU has drilled the holes the vendor skipped.
+   others leave BYU as drawn once BYU has drilled the holes the vendor skipped. The 3/8″ gussets also give 0
+   clashes and 0 beam hits in S1, S2, FT-0 and FT-1, but centered on the drawn plane they come within 0.49 mm of
+   the flange-to-beam angle bracket and 0.86 mm of the head's plug keep-out (1.25 and 1.62 as drawn). Drilling
+   the edge holes 4.0 mm from the face toward that part, instead of on the plate's mid-plane, puts all the extra
+   1.5 mm on the open side and keeps every drawn gap. Both gussets are then the same part, one mounted flipped.
 
 ## Fresh quotes
 
@@ -102,14 +117,25 @@ The catalog parts (`catalog.py`): Ruland's CL-8-A collar for MK-17 ($6.26, read 
 returns 403 to the runner), plus the dowel pins, wire cloth and Macor rod that earlier runs read
 ([`out/catalog_options.csv`](out/catalog_options.csv)).
 
+OSH Cut (`oshcut_more.py`) was read 2026-12-12 at 08:19 UTC through its public REST API, which needs no account,
+with the lean run's client ([`lean/oshcut_lean_cart.py`](../../fast-track/lean/oshcut_lean_cart.py): its
+`X-Requested-By` header and 2.2 s between requests). Each part got a draft cart of its own: MK-09g's outline as a
+DXF ([`out/flat/MK-09g-F.dxf`](out/flat/MK-09g-F.dxf)) and MK-15d bent, as a STEP
+([`out/flat/MK-15d.step`](out/flat/MK-15d.step)). Then came `order/quote` for every lead option and
+`dfm_check` on each file. Both were found manufacturable, MK-15d with two warnings (under Limits). Nothing was
+ordered. The record leaves out the cart links and part ids, because either opens the cart for anyone. A row's
+price is the one-part cart less OSH Cut's order charge (the `MP-order-oshcut-*` rows, added once per order),
+except at Standby, which has no order row and keeps the charge in. The prices hold until Dec 14, 17:30 UTC.
+
 ## BYU's work
 
 Every option row carries `byu_hours`: receiving and checking a part (0.25 h, 0.5 h for a sealing part), the steps
 a simplified piece moves to BYU (each listed with its minutes in [`out/simplified.md`](out/simplified.md): drilling
 and tapping a radial set screw, side heater holes, the clamp-screw hole across a slit), the flat study's
 assembly hours for a laser-cut stack ([`flat/out/hours_flat.csv`](../../fast-track/flat/out/hours_flat.csv), less
-its CAM), and about an hour of finishing a printed metal part. Through FT-1 the picks add up to 27.2 hours.
-Most of it is drill press, taps, a cut-off disc and file for MK-06a-S2's notches, and potting. Two pieces go
+its CAM), and about an hour of finishing a printed metal part. Through FT-1 the picks add up to 27.9 hours.
+Most of it is drill press, taps, a cut-off disc and file for MK-06a-S2's notches, the six M5 holes in the laser-cut
+gussets' edges, and potting. Two pieces go
 further. MK-10a's two seams need a 0.8 mm slitting saw with the tube in a fixture, as drawn too: PR 379's quote of
 it was for the unslit tube. MK-03s and MK-24s, the Macor standoffs, need a diamond saw and a drill, as the fab plan
 already had them.
@@ -126,9 +152,10 @@ already had them.
 | quote batches | [`xometry_batches.py`](xometry_batches.py) | `out/xometry/manifest.json` |
 | fresh quotes into rows; prediction check; refit | [`fresh.py`](fresh.py) | `out/fresh_options.csv`, `out/fresh_vs_predicted.md`, `out/simplified.md` |
 | catalog parts | [`catalog.py`](catalog.py) | `out/catalog_options.csv` |
+| OSH Cut for MK-09g (3/8″ plate) and MK-15d (bent sheet), public API: quote and DFM check; `rows` rewrites the rows from the saved record | [`oshcut_more.py`](oshcut_more.py) | `out/oshcut_options.csv`, [`out/oshcut/oshcut_more.json`](out/oshcut/oshcut_more.json), `out/flat/` |
 | every route | [`options.py`](options.py) | [`options.csv`](options.csv) |
 | best route per piece, the schedule sweep, the bundle rows (run after `options.py`) | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv`, `out/best_bundles.csv`, the `MP-bundle-*` rows of `options.csv` |
-| interference and beam with the swap | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
+| interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
 
 Run them in that order. The quotes themselves were run with
 `desktop-lpbf/analysis/outsourcing/xometry/xometry_quote.py batch <manifest> <batch>` and `leads`.
@@ -158,7 +185,15 @@ Run them in that order. The quotes themselves were run with
 - **Economy at zero slack.** Through FT-1 at the planned dates, several picks arrive on the need date itself. With
   two business days of slack the total is $6,675.39 (the table above).
 - **The flat parts' prices are from Dec 11** (the flat study's OSH Cut set cart and SendCutSend's configurator) and
-  were not re-read here. OSH Cut's line prices leave out its order charge, which is added once.
+  were not re-read here. OSH Cut's line prices leave out its order charge, which is added once. MK-09g and MK-15d,
+  which the flat study didn't have, were read on Dec 12.
+- **MK-15d's STEP was rebuilt for OSH Cut** from fab's flat pattern (2.03 thick, 90° bends at inside R 2.03),
+  because the model's solid has sharp corners that OSH Cut can't unfold. Bent from that pattern, the bridge comes
+  out about 2 mm shorter across and 2 mm taller than the model's solid. OSH Cut also bends at its tooling's inside
+  R 1.12, and its DFM check warns of reduced flange support at one bend (the 8.2 mm tab). The price stands, but the
+  flat pattern should be checked against the bridge's 0.5 mm clearance under the block's top before ordering.
+- **The 3/8″ gussets are 20 % thicker than drawn.** That adds in-plane stiffness and takes none away, but MK-09's
+  FEA was not re-run with them.
 - **Not quoted:** Protolabs and Fictiv need an account before they show a price (`quotes/README.md`). JLCCNC's
   instant price is reviewed by a person within 2–4 hours and had no tolerances, so it counts only as a floor. Wire
   EDM wasn't quoted separately: MK-24's EDM bore and slot are inside Xometry's CNC price. Nor was extrusion cut to
@@ -170,8 +205,8 @@ Run them in that order. The quotes themselves were run with
   0.2 mm a side in the Ø40.00 bore instead of 0.1 mm. The heater plate guides it and the rope seals below it, but
   more powder will sit in the gap.
 - **`ft_checks.py` was re-run for its states only** (interference, beam, gas lines, fiber), not its tail (the
-  recoater sweeps, door, camera, gas tables). None of those touches the substrate's rim, and the other simplified
-  pieces finish as drawn.
+  recoater sweeps, door, camera, gas tables). None of those touches the substrate's rim or the gussets over the
+  input stack, and the other simplified pieces finish as drawn.
 - **Xometry proposed tube cutting** for MK-10a-S and the MK-06a rods when they were uploaded. Neither can take it:
   MK-10a needs a Ø92 counterbore for the flange's spigot and ends square within 0.1, and MK-06a needs faced,
   polished ends for its rod seal. Both stay on a lathe (the quotes were set to CNC).
