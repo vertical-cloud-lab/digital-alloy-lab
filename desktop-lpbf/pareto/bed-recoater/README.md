@@ -4,7 +4,7 @@ The bed, the piston drive, the recoater and the powder delivery of a desktop LPB
 part either bought or made by an outside shop. Each option has its price, lead time, BYU hours and function metrics.
 The function metrics come from new spreading and hopper DEM, CalculiX FEA and FE-calibrated thermal scaling.
 
-**Status (2026-12-12, 11:55 UTC): complete.** The options, live reads, spreading and hopper DEM (with the strip-width
+**Status (2026-12-12, 11:45 UTC): complete.** The options, live reads, spreading and hopper DEM (with the strip-width
 and stiffness checks), CalculiX FEA and thermal scaling are done; what is left undone is under Limits.
 
 All rows are in [`options.csv`](options.csv) (`area = bed_recoater`, the shared format), with one row per component
@@ -329,5 +329,7 @@ Each spreading case took about an hour on one core, and each hopper case 40-70 m
 - The MISUMI LX, the bought clamp, the fixed plate, the cord, strip, brush and shutter prices, and shipping are
   estimates. McMaster needs a login to show prices, so it was not read. Zoro's pages came back empty to the
   runner and were not retried through the lab Pi rig, so the ground blanks' prices are search snippets.
+  MISUMI's LX page showed no price unconfigured at 07:00 UTC; a second try at 11:42 UTC, to price a configured part
+  number, got Access Denied from MISUMI's CDN, so it was left there.
 - No vendor CAD was used. The lab's cache has no models of the MTS50, X-VSR or X-LSM, so the FE takes its geometry
   from the repo's drawings.
