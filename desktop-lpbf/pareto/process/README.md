@@ -194,7 +194,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 5. **The plate's dwell, not the laser, sets the build time to the first coupons**
    ([`build-time-by-plate-300w.png`](plots/build-time-by-plate-300w.png), [`out/thermal_300w.md`](out/thermal_300w.md)).
    The dwell is the pause each layer needs to hold the plate within 10 K, with 30–60 % of the laser energy
-   absorbed by the plate. AlSi10Mg at the in-focus 300 W set (the recommended defocused set is up to 1 % faster:
+   absorbed by the plate. AlSi10Mg at the in-focus 300 W set (the recommended defocused set is about 1.4 % faster:
    three bars 5.5 / 11.1 h):
 
    | Plate (first coupons) | Plate limit, +10 K | No dwell (drift at 30 / 60 %) | With dwell, 30 / 60 % | With the block 20 K cooler, 30 / 60 % |
