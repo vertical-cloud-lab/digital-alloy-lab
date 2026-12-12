@@ -1285,6 +1285,7 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
   simulated.
 - **The doser line** (#354, ~$1,000): drawn as FT-1's planned upgrade (`build("FT-1", bed="t3", doser=True)`); buy it
   once a bench day proves the line tube.
+- **The coupled chamber model** (#424, [`analysis/coupled/`](analysis/coupled/README.md), simulated): FT-1 needs its box fan (without it, box air reaches ftctl's 45 °C hold), an IR thermometer on the slide (the ring can't see soot), a room held to ±2 K, and a blow test for the bed's shear. The 57-job ORC sweep is written, not run.
 
 ## 7. Decisions for Sterling
 
