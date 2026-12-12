@@ -1,0 +1,16 @@
+  eifn/pending seed 0 batch 1: regret 0.1132 (rec 0.1144), acq 1.9 s, fit 27.7 s
+  eifn/pending seed 0 batch 2: regret 0.1132 (rec 0.1144), acq 2.0 s, fit 30.5 s
+  eifn/pending seed 0 batch 3: regret 0.1132 (rec 0.1132), acq 1.2 s, fit 31.9 s
+  eifn/pending seed 0 batch 4: regret 0.0074 (rec 0.0074), acq 1.6 s, fit 33.5 s
+  eifn/pending seed 0 batch 5: regret 0.0074 (rec 0.0074), acq 2.2 s, fit 34.5 s
+  eifn/pending seed 0 batch 6: regret 0.0043 (rec 0.0043), acq 3.0 s, fit 36.4 s
+  eifn/pending seed 0 batch 7: regret 0.0003 (rec 0.0003), acq 2.7 s, fit 37.9 s
+  eifn/pending seed 0 batch 8: regret 0.0001 (rec 0.0001), acq 2.5 s, fit 37.6 s
+  eifn/pending seed 0 batch 9: regret 0.0000 (rec 0.0000), acq 2.3 s, fit 35.9 s
+  eifn/pending seed 0 batch 10: regret 0.0000 (rec 0.0000), acq 2.9 s, fit 36.8 s
+  eifn/pending seed 0 batch 11: regret 0.0000 (rec 0.0000), acq 3.2 s, fit 39.9 s
+/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/partial_kgfn/mcmc_network.py:876: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  starts = raw[v.topk(min(num_restarts, raw.shape[0])).indices]
+  eifn/pending seed 0 batch 12: regret 0.0000 (rec 0.0000), acq 5.2 s, fit 38.5 s
+wrote eifn/q2/pending_local_seed0.json in 468 s (peak RSS 1447 MB)
+470.17 s wall, 1481428 KB peak RSS
