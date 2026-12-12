@@ -52,6 +52,7 @@ D_precice,REF86_A0.6_precice,REF,86,0,fine,1,101325,precice_A0.6,1165000,1000,8,
 D_precice,OPT100_A0.3_precice,OPT,100,0,fine,1,101325,precice_A0.3,1165000,1000,8,8,3.37,1.0,0.63
 D_precice,OPT100_A0.45_precice,OPT,100,0,fine,1,101325,precice_A0.45,1165000,1000,8,8,3.37,1.0,0.63
 D_precice,OPT100_A0.6_precice,OPT,100,0,fine,1,101325,precice_A0.6,1165000,1000,8,8,3.37,1.0,0.63
-E_box,REF86_box_A0.3_fine,REF,86,200,fine,1,101325,box_A0.3_2pass,1165000,1000,8,8,5.18,1.3,1.26
-E_box,REF86_box_A0.45_fine,REF,86,200,fine,1,101325,box_A0.45_2pass,1165000,1000,8,8,5.18,1.3,1.26
-E_box,REF86_box_A0.6_fine,REF,86,200,fine,1,101325,box_A0.6_2pass,1165000,1000,8,8,5.18,1.3,1.26
+E_box,REF86_box_A0.3_fan9_dwell_fine,REF,86,200,fine,1,101325,box_A0.3_fan9_dwell_2pass,1165000,1000,8,8,5.18,1.3,1.26
+E_box,REF86_box_A0.45_fan9_dwell_fine,REF,86,200,fine,1,101325,box_A0.45_fan9_dwell_2pass,1165000,1000,8,8,5.18,1.3,1.26
+E_box,REF86_box_A0.6_fan9_dwell_fine,REF,86,200,fine,1,101325,box_A0.6_fan9_dwell_2pass,1165000,1000,8,8,5.18,1.3,1.26
+E_box,REF86_box_A0.45_bound_fine,REF,86,200,fine,1,101325,box_A0.45_bound_2pass,1165000,1000,8,8,5.18,1.3,1.26

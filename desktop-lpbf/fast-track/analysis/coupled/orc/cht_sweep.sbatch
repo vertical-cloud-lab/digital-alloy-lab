@@ -11,7 +11,7 @@
 #   sbatch --array=1-6 cht_sweep.sbatch                  # group A, the mesh ladder (rows 1-6 of cases.csv)
 #   sbatch --array=7-44%12 cht_sweep.sbatch              # groups B and B_provo
 #   sbatch --array=45-47 --mem=8G cht_sweep.sbatch       # group C (the hold flows with the hot walls)
-#   sbatch --array=54-56 cht_sweep.sbatch                # group E (box walls <-> gas, two passes)
+#   sbatch --array=54-57 cht_sweep.sbatch                # group E (box walls <-> gas, two passes)
 # xfine rows want --mem=16G. Set no QOS; CONSTRAINT=zen3 (exported, and --constraint=zen3) for the AMD nodes.
 set -euo pipefail
 REPO=${REPO:?export REPO=<campaign>/repo (the worktree, BRIEF.md)}
@@ -31,10 +31,15 @@ env_lock "$LOCK"
 case "$GROUP" in
   A_mesh|B_sweep|B_provo|C_hold) CMD=(python3 "$CPL/q3_gas/runs.py" row "$CSV" "$NAME") ;;
   E_box)
-    A=${COUPLED#box_A}; A=${A%_2pass}
+    A=${COUPLED#box_A}; A=${A%%_*}
+    FAN=0; DUTY=1.0                                   # box_A<A>_bound_2pass: no box fan, the planned duty
+    if [[ $COUPLED == *_fan9_dwell_* ]]; then          # box_A<A>_fan9_dwell_2pass: the design point
+      FAN=9
+      DUTY=$(python3 -c "import sys; sys.path[:0] = ['$CPL/q4_structure', '$CPL']; import box; print(box.DWELL_DUTY[$A])")
+    fi
     # the box exchange starts from the matching fine gas case (group B's REF86_200_fine)
     ln -sfn "$C/runs/REF86_200_fine" "$C/runs/heat_fine"
-    CMD=(env CPL_RES="$RES" python3 "$CPL/q4_structure/box_cfd.py" "$A" 0.35 0.2 2 heat_fine) ;;
+    CMD=(env CPL_RES="$RES" python3 "$CPL/q4_structure/box_cfd.py" "$A" 0.35 0.2 2 heat_fine "$FAN" "$DUTY") ;;
   *) echo "group $GROUP runs from precice_bed.sbatch"; exit 2 ;;
 esac
 "${PROV[@]}" begin "$RUN" --job "$NAME" --lock "$LOCK" --script "$0" --input "$CSV" --command "${CMD[@]}"

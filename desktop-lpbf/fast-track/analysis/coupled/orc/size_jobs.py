@@ -50,10 +50,13 @@ def cases():
         for A in (0.3, 0.45, 0.6):
             rows.append(dict(group="D_precice", case=f"{noz}{lpm}_A{A}_precice", nozzle=noz, lpm=lpm, tbed=0, res="fine",
                              gravity=1, p0=101325, coupled=f"precice_A{A}"))
-    # E. the box's walls <-> gas exchange at the fine level (two passes each)
+    # E. the box's walls <-> gas exchange at the fine level (two passes each): the design point (box fan, ftctl's
+    # dwell) at each absorptivity, and the bound (no fan, planned duty) at A 0.45 for the comparison
     for A in (0.3, 0.45, 0.6):
-        rows.append(dict(group="E_box", case=f"REF86_box_A{A}_fine", nozzle="REF", lpm=86, tbed=200, res="fine",
-                         gravity=1, p0=101325, coupled=f"box_A{A}_2pass"))
+        rows.append(dict(group="E_box", case=f"REF86_box_A{A}_fan9_dwell_fine", nozzle="REF", lpm=86, tbed=200,
+                         res="fine", gravity=1, p0=101325, coupled=f"box_A{A}_fan9_dwell_2pass"))
+    rows.append(dict(group="E_box", case="REF86_box_A0.45_bound_fine", nozzle="REF", lpm=86, tbed=200, res="fine",
+                     gravity=1, p0=101325, coupled="box_A0.45_bound_2pass"))
     for r in rows:
         mult = 1.3 if r["coupled"].startswith("precice") else (2.0 if r["coupled"].endswith("2pass") else
                                                               (1.5 if r["group"] == "C_hold" else 1.0))

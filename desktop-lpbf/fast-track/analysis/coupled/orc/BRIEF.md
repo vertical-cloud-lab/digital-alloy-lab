@@ -12,12 +12,12 @@ CLAUDE.md's ORC section ("ORC provenance and data retention"). Everything below 
 | B_provo | 43-44 | 2 | The two working points at Provo's 85.6 kPa | Same as B |
 | C_hold | 45-47 | 3 | 5, 15 and 30 L/min with the walls at Q4's two-way temperatures | The purge-off case on the runner is xcoarse only |
 | D_precice | 48-53 | 6 | The CalculiX bed coupled two ways through preCICE to the fine gas, A = 0.3, 0.45, 0.6, both nozzles | The runner coupled the xcoarse gas only |
-| E_box | 54-56 | 3 | The box walls exchanged with the gas (two passes) at the fine mesh, A = 0.3, 0.45, 0.6 | The runner did A = 0.45 at xcoarse |
+| E_box | 54-57 | 4 | The box walls exchanged with the gas (two passes) at the fine mesh: the design point (box fan, ftctl's dwell) at A = 0.3, 0.45, 0.6, and the bound (no fan, planned duty) at A = 0.45 | The runner did A = 0.45 at xcoarse, both ways |
 
 ## Size (`size_jobs.py`, written to `sizing.md`)
 
-- **168 CPU-hours** for the 56 jobs, or **210** with 25 % for reruns.
-- **About 38 GB** of fields on ORC, with every written time kept.
+- **173 CPU-hours** for the 57 jobs, or **216** with 25 % for reruns.
+- **About 39 GB** of fields on ORC, with every written time kept.
 - Each job uses 8 cores and 4, 8 or 16 GB of memory (medium, fine, xfine). Set no QOS. Jobs with no constraint land on
   m8. `--constraint=zen3` gets the AMD nodes on m12, which should run faster. No GPU is needed.
 - **The cost model**: buoyantSimpleFoam took 3.6e-6 to 6.7e-6 core-seconds per cell-iteration on the runner, measured
@@ -53,7 +53,7 @@ sbatch --array=7-44%12 cht_sweep.sbatch       # B and B_provo
 sbatch --array=45-47 cht_sweep.sbatch         # C, the hold flows with the hot walls
 # once B's REF86_200_fine and OPT100_200_fine are done:
 sbatch --array=48-53 precice_bed.sbatch       # D, the bed two ways through preCICE
-sbatch --array=54-56 cht_sweep.sbatch         # E, the box walls and the gas
+sbatch --array=54-57 cht_sweep.sbatch         # E, the box walls and the gas
 ```
 
 ## Watch, bring back, report

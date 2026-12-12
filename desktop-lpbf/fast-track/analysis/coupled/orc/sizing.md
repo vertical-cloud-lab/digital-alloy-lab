@@ -9,7 +9,7 @@ Cost model: 8e-06 core-s per cell-iteration (runner-measured, scaled for ORC); 8
 | B_provo | 2 | 5.2 | 1.3 |
 | C_hold | 3 | 11.6 | 1.9 |
 | D_precice | 6 | 20.2 | 3.8 |
-| E_box | 3 | 15.5 | 3.8 |
-| **Total** | **56** | **168** (with 25 % for reruns: 210) | **38** |
+| E_box | 4 | 20.7 | 5.0 |
+| **Total** | **57** | **173** (with 25 % for reruns: 216) | **39** |
 
 Each job's wall-time limit is twice its estimate on 8 cores, at least 1 h. Memory: 4 / 8 / 16 GB for medium / fine / xfine.
