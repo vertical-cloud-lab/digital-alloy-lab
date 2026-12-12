@@ -1117,15 +1117,21 @@ DIN_SCREW = dict(r_head=4.5, d=4.0, note="M4 pan-head screws with DIN 125 washer
 RAIL_SLOT = dict(len=18.0, w=6.3, pitch=25.0, src="DN-R35S1 drawing: slots 6.3 x 18 every 25 mm (din.din_rail)")
 
 
-def _plot_local(res, U, S, a_eq, case, path, title, ylim, view=(1.0, -0.9, 0.6), scale=None):
+def _plot_local(res, U, S, a_eq, case, path, title, ylim, view=(1.0, -0.9, 0.6), scale=None, disp_path=None):
     """The 1 g + shock state of a local model in one direction (case '+z', '-x', ...), von Mises on a fixed scale
-    (0 to the yield) so a fix's plot reads against the original's."""
+    (0 to the yield) so a fix's plot reads against the original's; with disp_path, the same state's displacement
+    (its magnitude, mm) beside it."""
     sgn = 1.0 if case[0] == "+" else -1.0
     j = "xyz".index(case[1])
     tot = S[0] + sgn * a_eq[case[1]] * S[1 + j]
     disp = U[0] + sgn * a_eq[case[1]] * U[1 + j]
     path.parent.mkdir(parents=True, exist_ok=True)
-    return CS.render(res, disp, CS.von_mises(tot), path, title, view, clim=(0.0, ylim), scale=scale)
+    sc = CS.render(res, disp, CS.von_mises(tot), path, title, view, clim=(0.0, ylim), scale=scale)
+    if disp_path is not None:
+        head = title.split("von Mises")[0].rstrip(": \n")
+        CS.render(res, disp, np.linalg.norm(np.asarray(disp)[:, :3], axis=1), disp_path,
+                  head + ": displacement (mm)", view, label="displacement (mm)", scale=sc)
+    return sc
 
 
 def _envs(layout, glob=None, envs=None):
@@ -1232,7 +1238,8 @@ def din_local(name, layout="FT-1", pitch=100.0, h=1.0, glob=None, offset=0.0, ta
                ccx_s=round(dt), nodes=len(md.xyz))
     vm_g = CS.von_mises(S[0])
     reg = _din_regions(res.X, xb, xf, zw)
-    rr = res.idx[ref]
+    at_ref = _rigid_at(md, res, ref)
+    R = [at_ref(F) for F in U[:4]]             # the part's own motion at its center of mass: 1 g (-z), +1 g x, y, z
     arm = com[0] - RL["h"]
 
     def ev(glob_):
@@ -1271,7 +1278,7 @@ def din_local(name, layout="FT-1", pitch=100.0, h=1.0, glob=None, offset=0.0, ta
         hook_z = m * G0 * (1 + a_eq["z"]) * arm / DIN_HOOK_H
         hook_x = m * G0 * arm / DIN_HOOK_H + m * G0 * a_eq["x"] / 2
         e = dict(glob=list(glob_), a_eq_g={d: round(v, 1) for d, v in a_eq.items()}, stress=cases,
-                 ref_disp_shock_mm=round(max(float(np.linalg.norm(U[0][rr] + s_ * a_eq[d] * U[1 + j][rr]))
+                 ref_disp_shock_mm=round(max(float(np.linalg.norm(R[0] + s_ * a_eq[d] * R[1 + j]))
                                              for j, d in enumerate("xyz") for s_ in (1, -1)), 3),
                  screws=sc, hook_N=round(max(hook_z, hook_x), 1))
         e["sf_min"] = min(v["sf"] for v in cases.values())
@@ -1289,20 +1296,23 @@ def din_local(name, layout="FT-1", pitch=100.0, h=1.0, glob=None, offset=0.0, ta
     if plot:
         out["plots"] = {}
         for k_, e in out["envs"].items():
+            if k_ != "cushioned" and "cushioned" in out["envs"]:      # the verdict's envelope only
+                continue
             rn = min(e["stress"], key=lambda r_: e["stress"][r_]["sf"])
             case = e["stress"][rn]["case"]
-            pth = OUT / "local" / f"{tag}_{k_}.png"
+            pth, dpth = OUT / "local" / f"{tag}_{k_}.png", OUT / "local" / f"{tag}_{k_}_disp.png"
             _plot_local(res, U, S, a_by[k_], case, pth,
                         f"{name[:40]}: rail screws {pitch:g} mm apart, {RL['h']:g} mm rail\n{k_} 2M4, {case} at "
                         f"{a_by[k_][case[1]]:.1f} g + 1 g: von Mises (MPa), scale to the rail's yield (180)",
-                        RL["yield_"], scale=scale)
+                        RL["yield_"], scale=scale, disp_path=dpth)
             out["plots"][k_] = pth.name
+            out["plots"][k_ + "_disp"] = dpth.name
     first = next(iter(envs))
     out.update({k_: v for k_, v in out["envs"][first].items() if k_ != "glob"})
     cases, sc = out["stress"], out["screws"]
     out["vm_1g_MPa"] = round(float(np.where(~tied, vm_g, 0).max()), 2)
     out["sf_1g"] = round(RL["yield_"] / max(out["vm_1g_MPa"], 1e-9), 2)
-    out["ref_disp_1g_mm"] = round(float(np.linalg.norm(U[0][rr])), 4)
+    out["ref_disp_1g_mm"] = round(float(np.linalg.norm(R[0])), 4)
     out["glob"] = list(envs[first])
     # the solver's own check: the -z (gravity) and +z steps are mirror loads, so their von Mises must agree everywhere
     _chk["mirror_z"] = round(float(np.abs(vm_g - CS.von_mises(S[3])).max() / max(float(vm_g.max()), 1e-9)), 6)
@@ -1314,6 +1324,18 @@ def din_local(name, layout="FT-1", pitch=100.0, h=1.0, glob=None, offset=0.0, ta
           + "; ".join(f"{k_}: a_eq {e['a_eq_g']}, SF {e['sf_min']} ({e['sf_min_away']} off the base), screws "
                       f"{[c['worst_N'] for c in e['screws']]} N" for k_, e in out["envs"].items()))
     return out, res, U, S, a_eq
+
+
+def _rigid_at(md, res, ref, p=None):
+    """The displacement of the rigid body whose reference node is `ref`, at p (default: that node's point), as a
+    function of a result field. CalculiX's frd has no row for a rigid body's own reference node (res.idx gives -1 for
+    it, which numpy reads as the last row of the mesh), so the body's motion is fitted from its tied nodes' rows, as
+    cab_shell.MassMap does for the modal masses."""
+    mm = CS.MassMap(md, res)
+    name = next(nm for nm, _, r, _ in md.rigid if r == ref)
+    b = next(b for b in mm.bodies if b["name"] == name)
+    pt = md.arr()[ref - 1] if p is None else np.asarray(p, dtype=float)
+    return lambda F: mm.at(F, b, pt)
 
 
 def _own_meff(md, res, modes, statics=None, freqs=None, store=None):
@@ -1437,8 +1459,8 @@ def fan_local(h=2.5, tag=None, t=2.0, so=25.0, foot=18.0):
                 worst = dict(vm=float(vm[kk]), d=d, f=freqs[k], a=a, at=res.X[kk].round(1).tolist(), U=None)
     out["worst"] = dict(vm_MPa=round(worst["vm"], 1), axis=worst["d"], f_hz=round(worst["f"], 1),
                         a_g=round(worst["a"], 1), sf=round(YIELD["al5052"] / worst["vm"], 1), at=worst["at"])
-    rr = res.idx[ref]
-    out["fan_disp_1g_mm"] = {d: round(float(np.linalg.norm(U[j][rr])), 4) for j, d in enumerate("xyz")}
+    at_ref = _rigid_at(md, res, ref)
+    out["fan_disp_1g_mm"] = {d: round(float(np.linalg.norm(at_ref(U[j]))), 4) for j, d in enumerate("xyz")}
     out["check"] = _chk
     data = load()
     data.setdefault("fea", {})["fan"] = out
@@ -1629,23 +1651,26 @@ def side_local(key, layout, glob=None, h=2.0, tag=None, extra=None, envs=None, p
     out = dict(key=key, name=name, layout=layout, mass_kg=m, holes=holes, h=h, freqs=[round(f, 1) for f in freqs],
                f_dir=f_dir, wall=CASE_WALL["note"], vm_1g_MPa=round(float(np.where(tied, 0, vm_g).max()), 2),
                screws_1g_N=g_screws, strip_N=M4_STRIP,
-               ref_disp_1g_mm=round(float(np.linalg.norm(U[0][res.idx[ref]])), 4), ccx_s=round(dt))
+               ref_disp_1g_mm=round(float(np.linalg.norm(_rigid_at(md, res, ref)(U[0]))), 4), ccx_s=round(dt))
     out["sf_1g"] = round(CASE_WALL["yield_"] / max(out["vm_1g_MPa"], 1e-9), 2)
     out["envs"] = {k_: ev(g_) for k_, g_ in envs.items()}
     first = next(iter(envs))
     if plot:
         out["plots"] = {}
         for k_, e in out["envs"].items():
+            if k_ != "cushioned" and "cushioned" in out["envs"]:      # the verdict's envelope only
+                continue
             case = e["worst"]["case"]
             a_k = {d: float(v) for d, v in e["a_eq_g"].items()}
-            pth = OUT / "local" / f"{tag}_{k_}.png"
+            pth, dpth = OUT / "local" / f"{tag}_{k_}.png", OUT / "local" / f"{tag}_{k_}_disp.png"
             _plot_local(res, U, S, a_k, case, pth,
                         f"{name[:40]}: {len(holes)} M4 in its side wall (1.0 mm 5052, est.)"
                         + ((", and the 2 mm shelf under it" if shelf else ", and the 2 mm angle over it") if angle
                            else "") + f"\n{k_} 2M4, {case} at "
                         f"{a_k[case[1]]:.1f} g + 1 g: von Mises (MPa), scale to the wall's yield",
-                        CASE_WALL["yield_"], view=(1.0, -0.6, 0.5), scale=scale)
+                        CASE_WALL["yield_"], view=(1.0, -0.6, 0.5), scale=scale, disp_path=dpth)
             out["plots"][k_] = pth.name
+            out["plots"][k_ + "_disp"] = dpth.name
     out.update({k_: v for k_, v in out["envs"][first].items() if k_ != "glob"})
     out["glob"] = list(envs[first])
     a_eq = out["a_eq_g"]
@@ -1698,6 +1723,7 @@ def stack_local(h=2.0, tag="stack_h2", plot=True):
     worst = dict(vm=0.0)
     _chk = {}
     me = _own_meff(md, res, U[4:], U[1:4], freqs, _chk)
+    top = _rigid_at(md, res, ref, (com[0], com[1], t + H))        # the light's top
     for j, d in enumerate("xyz"):
         k = max(range(len(freqs)), key=lambda i: me[i][j])
         a = srs(freqs[k])
@@ -1707,7 +1733,7 @@ def stack_local(h=2.0, tag="stack_h2", plot=True):
             if vm[kk] > worst["vm"]:
                 worst = dict(vm=float(vm[kk]), case=("+" if sgn > 0 else "-") + d, f=freqs[k], a=a,
                              at=res.X[kk].round(1).tolist(),
-                             u=float(np.linalg.norm(U[0][res.idx[ref]] + sgn * a * U[1 + j][res.idx[ref]])))
+                             u=float(np.linalg.norm(top(U[0]) + sgn * a * top(U[1 + j]))))
     out["vm_1g_MPa"] = round(float(CS.von_mises(S[0]).max()), 2)
     out["worst"] = dict(vm_MPa=round(worst["vm"], 1), case=worst["case"], f_hz=round(worst["f"], 1),
                         a_g=round(worst["a"], 1), sf=round(YIELD["al6061"] / worst["vm"], 1), at=worst["at"],
@@ -1720,8 +1746,9 @@ def stack_local(h=2.0, tag="stack_h2", plot=True):
         _plot_local(res, U, S, a_k, worst["case"], pth,
                     f"Stack light's plate (3 mm 6061) on the post's top: hard-mounted 2M4, {worst['case']} at "
                     f"{worst['a']:.0f} g + 1 g\nvon Mises (MPa), scale to 6061-T6's yield (the light is a rigid body, "
-                    "not drawn)", YIELD["al6061"], view=(1.0, -0.8, 0.6), scale=20)
-        out["plots"] = {"hard": pth.name}
+                    "not drawn)", YIELD["al6061"], view=(1.0, -0.8, 0.6), scale=20,
+                    disp_path=OUT / "local" / f"{tag}_hard_disp.png")
+        out["plots"] = {"hard": pth.name, "hard_disp": f"{tag}_hard_disp.png"}
     data = load()
     data.setdefault("fea", {})["stack"] = out
     save(data)
@@ -1914,13 +1941,13 @@ def fea(steps=("cab", "din", "side", "fan", "stack", "conv")):
                           ("HDR-150-15, the head's +", dict(pitch=100.0)),
                           ("Safety relay box", dict(pitch=100.0)),
                           ("Pi node", dict(pitch=100.0)),
-                          ("SDR-240", dict(pitch=50.0, plot=True, scale=200)),
+                          ("SDR-240", dict(pitch=50.0)),
                           ("K1 heater", dict(pitch=50.0, plot=True, scale=200)),
-                          ("SSR zone 1", dict(pitch=50.0, plot=True, scale=200)),
+                          ("SSR zone 1", dict(pitch=50.0)),
                           ("SDR-240", dict(pitch=100.0, rail=dict(h=15.0, t=1.5), plot=True, scale=200))):
             din_local(nm("FT-1", start), layout="FT-1", **kw)
     if "side" in steps:
-        side_local("hrp600", "FT-1", plot=True, scale=50)
+        side_local("hrp600", "FT-1", scale=50)
         side_local("lrs350", "FT-0", plot=True, scale=50)
         side_local("lrs350", "FT-0", plot=True, scale=50, angle=SUPPLY_SHELF)
     if "fan" in steps:
@@ -2280,9 +2307,18 @@ def md_fea(data):
         for a_, b_ in (("din_sdr_240_24_24_v_control__p100_h1", "din_sdr_240_24_24_v_control__p100_h1_r15x1.5"),
                        ("din_k1_heater_contactor_e_st_p100_h1", "din_k1_heater_contactor_e_st_p50_h1")):
             if a_ in din and b_ in din and din[a_].get("plots") and din[b_].get("plots"):
-                L += [f"{din[a_]['name']}, before and after (cushioned; same color scale, 0 to the rail's yield):", "",
+                L += [f"{din[a_]['name']}, before and after (cushioned; same color scale, 0 to the rail's yield), "
+                      "then the same two states' displacement (mm, each on its own color scale):", "",
                       f"![before](local/{din[a_]['plots']['cushioned']}) ![after](local/{din[b_]['plots']['cushioned']})",
-                      ""]
+                      ""] + _disp_pair(din[a_], din[b_])
+        ssr = din.get("din_ssr_zone_1_crydom_d1d20__p100_h1")
+        if ssr and ssr.get("plots"):
+            L += ["The nearest miss among the passing DIN parts, the SSRs on rail C's original 100 mm screws "
+                  f"(SF {ssr['envs']['cushioned']['stress']['base']['sf']:.2f}; 50 mm screws take it higher), stress "
+                  "and displacement (mm):", "",
+                  f"![SSR](local/{ssr['plots']['cushioned']})"
+                  + (f" ![SSR displacement](local/{ssr['plots']['cushioned_disp']})" if ssr['plots'].get('cushioned_disp')
+                     else ""), ""]
     side = fea.get("side", {})
     if side:
         L += ["### 4.3 The side-screwed supplies", "",
@@ -2311,8 +2347,10 @@ def md_fea(data):
         if "side_lrs350_h2" in side and "side_lrs350_h2_shelf" in side:
             a_, b_ = side["side_lrs350_h2"], side["side_lrs350_h2_shelf"]
             if a_.get("plots") and b_.get("plots"):
-                L += ["LRS-350-24, before and after (cushioned; same color scale):", "",
-                      f"![before](local/{a_['plots']['cushioned']}) ![after](local/{b_['plots']['cushioned']})", ""]
+                L += ["LRS-350-24, before and after (cushioned; same color scale), then the same two states' "
+                      "displacement (mm, each on its own color scale):", "",
+                      f"![before](local/{a_['plots']['cushioned']}) ![after](local/{b_['plots']['cushioned']})", ""
+                      ] + _disp_pair(a_, b_)
     fan = fea.get("fan")
     if fan:
         L += ["### 4.4 The fan on its bracket", "",
@@ -2334,7 +2372,9 @@ def md_fea(data):
               f"{stk['worst']['vm_MPa']:.0f} MPa, SF {stk['worst']['sf']:.1f} on 6061-T6's 276 MPa; the light's top "
               f"moves {stk['worst']['light_disp_mm']:.2f} mm.", ""]
         if stk.get("plots"):
-            L += [f"![stack light, hard-mounted]({'local/' + stk['plots']['hard']})", ""]
+            L += [f"![stack light, hard-mounted]({'local/' + stk['plots']['hard']})"
+                  + (f" ![its displacement](local/{stk['plots']['hard_disp']})" if stk["plots"].get("hard_disp")
+                     else ""), ""]
     cv = [din.get(f"din_sdr_240_24_24_v_control__p100_h{h_:g}") for h_ in (2.0, 1.0, 0.5)]
     if all(cv):
         L += ["### 4.6 Mesh convergence", "",
@@ -2362,6 +2402,12 @@ def md_fea(data):
 STUD_MESHES = (("coarse: 20 mm body, lines 8 mm apart at the stud", "ft1_crate_h8_20"),
                ("refined: lines 3.5-8 mm apart out to 35 mm from each stud", "ft1_crate_studfine_h8_20"),
                ("refined twice: every gap halved, 1.75-4 mm", "ft1_crate_studfiner_h8_20"))
+
+
+def _disp_pair(a, b, env="cushioned"):
+    """Before and after displacement plots of a local model, if both were drawn."""
+    da, db = (a.get("plots") or {}).get(env + "_disp"), (b.get("plots") or {}).get(env + "_disp")
+    return [f"![before, displacement](local/{da}) ![after, displacement](local/{db})", ""] if da and db else []
 
 
 def md_stud_convergence(cab):

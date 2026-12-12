@@ -4194,7 +4194,7 @@
     2090.6
    ],
    "nodes": 11210,
-   "ccx_s": 27,
+   "ccx_s": 16,
    "mass_kg": 0.22499999999999998,
    "speeds_hz": {
     "fan": 48.33,
@@ -4204,11 +4204,11 @@
    "vm_1g_y_MPa": 0.25,
    "vm_1g_z_MPa": 0.29,
    "worst": {
-    "vm_MPa": 18.1,
+    "vm_MPa": 19.2,
     "axis": "x",
-    "f_hz": 1634.1,
-    "a_g": 30.4,
-    "sf": 10.6,
+    "f_hz": 461.5,
+    "a_g": 32.3,
+    "sf": 10.0,
     "at": [
      69.0,
      43.0,
@@ -4216,9 +4216,48 @@
     ]
    },
    "fan_disp_1g_mm": {
-    "x": 0.0002,
-    "y": 0.0,
-    "z": 0.0
+    "x": 0.0011,
+    "y": 0.0001,
+    "z": 0.0001
+   },
+   "check": {
+    "modal_share_of_static": {
+     "x": 1.001,
+     "y": 0.7,
+     "z": 0.992
+    },
+    "eff_mass_kg": [
+     [
+      0.2753,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.1345
+     ],
+     [
+      0.0,
+      0.0141,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.1437
+     ],
+     [
+      0.0,
+      0.0994,
+      0.0
+     ],
+     [
+      0.0062,
+      0.0,
+      0.0
+     ]
+    ]
    }
   },
   "stack": {
@@ -4232,7 +4271,7 @@
    ],
    "mass_kg": 0.17,
    "height_mm": 219.0,
-   "ccx_s": 7,
+   "ccx_s": 6,
    "vm_1g_MPa": 0.91,
    "worst": {
     "vm_MPa": 143.8,
@@ -4245,7 +4284,7 @@
      0.0,
      3.0
     ],
-    "light_disp_mm": 0.608
+    "light_disp_mm": 2.839
    },
    "check": {
     "modal_share_of_static": {
@@ -4287,7 +4326,8 @@
     ]
    },
    "plots": {
-    "hard": "stack_h2_hard.png"
+    "hard": "stack_h2_hard.png",
+    "hard_disp": "stack_h2_hard_disp.png"
    }
   },
   "cabinet": {
@@ -109325,7 +109365,7 @@
         "sf": 0.13
        }
       },
-      "ref_disp_shock_mm": 0.178,
+      "ref_disp_shock_mm": 2.816,
       "screws": [
        {
         "gravity_N": [
@@ -109389,7 +109429,7 @@
         "sf": 0.73
        }
       },
-      "ref_disp_shock_mm": 0.032,
+      "ref_disp_shock_mm": 0.506,
       "screws": [
        {
         "gravity_N": [
@@ -109414,8 +109454,8 @@
      }
     },
     "plots": {
-     "hard": "din_sdr_240_24_24_v_control__p100_h1_hard.png",
-     "cushioned": "din_sdr_240_24_24_v_control__p100_h1_cushioned.png"
+     "cushioned": "din_sdr_240_24_24_v_control__p100_h1_cushioned.png",
+     "cushioned_disp": "din_sdr_240_24_24_v_control__p100_h1_cushioned_disp.png"
     },
     "a_eq_g": {
      "x": 41.4,
@@ -109454,7 +109494,7 @@
       "sf": 0.13
      }
     },
-    "ref_disp_shock_mm": 0.178,
+    "ref_disp_shock_mm": 2.816,
     "screws": [
      {
       "gravity_N": [
@@ -109478,7 +109518,7 @@
     "sf_min_away": 0.36,
     "vm_1g_MPa": 52.29,
     "sf_1g": 3.44,
-    "ref_disp_1g_mm": 0.0068,
+    "ref_disp_1g_mm": 0.1076,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -109609,7 +109649,7 @@
         "sf": 0.17
        }
       },
-      "ref_disp_shock_mm": 0.131,
+      "ref_disp_shock_mm": 2.109,
       "screws": [
        {
         "gravity_N": [
@@ -109673,7 +109713,7 @@
         "sf": 1.49
        }
       },
-      "ref_disp_shock_mm": 0.015,
+      "ref_disp_shock_mm": 0.245,
       "screws": [
        {
         "gravity_N": [
@@ -109698,8 +109738,8 @@
      }
     },
     "plots": {
-     "hard": "din_k1_heater_contactor_e_st_p100_h1_hard.png",
-     "cushioned": "din_k1_heater_contactor_e_st_p100_h1_cushioned.png"
+     "cushioned": "din_k1_heater_contactor_e_st_p100_h1_cushioned.png",
+     "cushioned_disp": "din_k1_heater_contactor_e_st_p100_h1_cushioned_disp.png"
     },
     "a_eq_g": {
      "x": 25.8,
@@ -109738,7 +109778,7 @@
       "sf": 0.17
      }
     },
-    "ref_disp_shock_mm": 0.131,
+    "ref_disp_shock_mm": 2.109,
     "screws": [
      {
       "gravity_N": [
@@ -109762,7 +109802,7 @@
     "sf_min_away": 0.47,
     "vm_1g_MPa": 27.13,
     "sf_1g": 6.63,
-    "ref_disp_1g_mm": 0.0034,
+    "ref_disp_1g_mm": 0.055,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -109893,7 +109933,7 @@
         "sf": 0.19
        }
       },
-      "ref_disp_shock_mm": 0.117,
+      "ref_disp_shock_mm": 1.854,
       "screws": [
        {
         "gravity_N": [
@@ -109957,7 +109997,7 @@
         "sf": 1.9
        }
       },
-      "ref_disp_shock_mm": 0.012,
+      "ref_disp_shock_mm": 0.19,
       "screws": [
        {
         "gravity_N": [
@@ -109982,8 +110022,8 @@
      }
     },
     "plots": {
-     "hard": "din_ssr_zone_1_crydom_d1d20__p100_h1_hard.png",
-     "cushioned": "din_ssr_zone_1_crydom_d1d20__p100_h1_cushioned.png"
+     "cushioned": "din_ssr_zone_1_crydom_d1d20__p100_h1_cushioned.png",
+     "cushioned_disp": "din_ssr_zone_1_crydom_d1d20__p100_h1_cushioned_disp.png"
     },
     "a_eq_g": {
      "x": 30.3,
@@ -110022,7 +110062,7 @@
       "sf": 0.19
      }
     },
-    "ref_disp_shock_mm": 0.117,
+    "ref_disp_shock_mm": 1.854,
     "screws": [
      {
       "gravity_N": [
@@ -110046,7 +110086,7 @@
     "sf_min_away": 0.53,
     "vm_1g_MPa": 21.07,
     "sf_1g": 8.54,
-    "ref_disp_1g_mm": 0.0027,
+    "ref_disp_1g_mm": 0.0421,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -110177,7 +110217,7 @@
         "sf": 0.38
        }
       },
-      "ref_disp_shock_mm": 0.058,
+      "ref_disp_shock_mm": 0.477,
       "screws": [
        {
         "gravity_N": [
@@ -110241,7 +110281,7 @@
         "sf": 5.41
        }
       },
-      "ref_disp_shock_mm": 0.004,
+      "ref_disp_shock_mm": 0.034,
       "screws": [
        {
         "gravity_N": [
@@ -110302,7 +110342,7 @@
       "sf": 0.38
      }
     },
-    "ref_disp_shock_mm": 0.058,
+    "ref_disp_shock_mm": 0.477,
     "screws": [
      {
       "gravity_N": [
@@ -110326,7 +110366,7 @@
     "sf_min_away": 1.02,
     "vm_1g_MPa": 7.73,
     "sf_1g": 23.29,
-    "ref_disp_1g_mm": 0.001,
+    "ref_disp_1g_mm": 0.0078,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -110379,7 +110419,8 @@
       ]
      ],
      "mirror_z": 0.0
-    }
+    },
+    "plots": {}
    },
    "din_safety_relay_box_omron_g_p100_h1": {
     "name": "Safety relay box: Omron G9SE-201",
@@ -110413,7 +110454,7 @@
      "y": 366.0,
      "z": 88.1
     },
-    "ccx_s": 29,
+    "ccx_s": 28,
     "nodes": 14354,
     "envs": {
      "hard": {
@@ -110457,7 +110498,7 @@
         "sf": 0.53
        }
       },
-      "ref_disp_shock_mm": 0.017,
+      "ref_disp_shock_mm": 0.879,
       "screws": [
        {
         "gravity_N": [
@@ -110521,7 +110562,7 @@
         "sf": 5.27
        }
       },
-      "ref_disp_shock_mm": 0.002,
+      "ref_disp_shock_mm": 0.088,
       "screws": [
        {
         "gravity_N": [
@@ -110582,7 +110623,7 @@
       "sf": 0.53
      }
     },
-    "ref_disp_shock_mm": 0.017,
+    "ref_disp_shock_mm": 0.879,
     "screws": [
      {
       "gravity_N": [
@@ -110606,7 +110647,7 @@
     "sf_min_away": 1.24,
     "vm_1g_MPa": 7.91,
     "sf_1g": 22.76,
-    "ref_disp_1g_mm": 0.0004,
+    "ref_disp_1g_mm": 0.0203,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -110659,7 +110700,8 @@
       ]
      ],
      "mirror_z": 0.0
-    }
+    },
+    "plots": {}
    },
    "din_pi_node_raspberry_pi_5_m_p100_h1": {
     "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128",
@@ -110693,7 +110735,7 @@
      "y": 603.1,
      "z": 118.0
     },
-    "ccx_s": 31,
+    "ccx_s": 29,
     "nodes": 14354,
     "envs": {
      "hard": {
@@ -110737,7 +110779,7 @@
         "sf": 0.52
        }
       },
-      "ref_disp_shock_mm": 0.046,
+      "ref_disp_shock_mm": 0.63,
       "screws": [
        {
         "gravity_N": [
@@ -110801,7 +110843,7 @@
         "sf": 5.78
        }
       },
-      "ref_disp_shock_mm": 0.004,
+      "ref_disp_shock_mm": 0.056,
       "screws": [
        {
         "gravity_N": [
@@ -110862,7 +110904,7 @@
       "sf": 0.52
      }
     },
-    "ref_disp_shock_mm": 0.046,
+    "ref_disp_shock_mm": 0.63,
     "screws": [
      {
       "gravity_N": [
@@ -110886,7 +110928,7 @@
     "sf_min_away": 1.41,
     "vm_1g_MPa": 7.37,
     "sf_1g": 24.42,
-    "ref_disp_1g_mm": 0.001,
+    "ref_disp_1g_mm": 0.0133,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -110939,7 +110981,8 @@
       ]
      ],
      "mirror_z": 0.0
-    }
+    },
+    "plots": {}
    },
    "din_sdr_240_24_24_v_control__p50_h1": {
     "name": "SDR-240-24, 24 V control supply",
@@ -111017,7 +111060,7 @@
         "sf": 0.11
        }
       },
-      "ref_disp_shock_mm": 0.465,
+      "ref_disp_shock_mm": 2.206,
       "screws": [
        {
         "gravity_N": [
@@ -111081,7 +111124,7 @@
         "sf": 0.85
        }
       },
-      "ref_disp_shock_mm": 0.061,
+      "ref_disp_shock_mm": 0.288,
       "screws": [
        {
         "gravity_N": [
@@ -111104,10 +111147,6 @@
       "sf_min": 0.85,
       "sf_min_away": 2.89
      }
-    },
-    "plots": {
-     "hard": "din_sdr_240_24_24_v_control__p50_h1_hard.png",
-     "cushioned": "din_sdr_240_24_24_v_control__p50_h1_cushioned.png"
     },
     "a_eq_g": {
      "x": 40.5,
@@ -111146,7 +111185,7 @@
       "sf": 0.11
      }
     },
-    "ref_disp_shock_mm": 0.465,
+    "ref_disp_shock_mm": 2.206,
     "screws": [
      {
       "gravity_N": [
@@ -111170,7 +111209,7 @@
     "sf_min_away": 0.38,
     "vm_1g_MPa": 46.59,
     "sf_1g": 3.86,
-    "ref_disp_1g_mm": 0.0133,
+    "ref_disp_1g_mm": 0.0631,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -111223,7 +111262,8 @@
       ]
      ],
      "mirror_z": 0.0
-    }
+    },
+    "plots": {}
    },
    "din_k1_heater_contactor_e_st_p50_h1": {
     "name": "K1 heater contactor (E-stop, HEAT_EN)",
@@ -111257,7 +111297,7 @@
      "y": 228.6,
      "z": 72.0
     },
-    "ccx_s": 20,
+    "ccx_s": 19,
     "nodes": 9752,
     "envs": {
      "hard": {
@@ -111301,7 +111341,7 @@
         "sf": 0.16
        }
       },
-      "ref_disp_shock_mm": 0.322,
+      "ref_disp_shock_mm": 1.502,
       "screws": [
        {
         "gravity_N": [
@@ -111365,7 +111405,7 @@
         "sf": 1.67
        }
       },
-      "ref_disp_shock_mm": 0.031,
+      "ref_disp_shock_mm": 0.143,
       "screws": [
        {
         "gravity_N": [
@@ -111390,8 +111430,8 @@
      }
     },
     "plots": {
-     "hard": "din_k1_heater_contactor_e_st_p50_h1_hard.png",
-     "cushioned": "din_k1_heater_contactor_e_st_p50_h1_cushioned.png"
+     "cushioned": "din_k1_heater_contactor_e_st_p50_h1_cushioned.png",
+     "cushioned_disp": "din_k1_heater_contactor_e_st_p50_h1_cushioned_disp.png"
     },
     "a_eq_g": {
      "x": 25.6,
@@ -111430,7 +111470,7 @@
       "sf": 0.16
      }
     },
-    "ref_disp_shock_mm": 0.322,
+    "ref_disp_shock_mm": 1.502,
     "screws": [
      {
       "gravity_N": [
@@ -111454,7 +111494,7 @@
     "sf_min_away": 0.55,
     "vm_1g_MPa": 24.02,
     "sf_1g": 7.49,
-    "ref_disp_1g_mm": 0.0068,
+    "ref_disp_1g_mm": 0.0318,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -111541,7 +111581,7 @@
      "y": 275.7,
      "z": 85.3
     },
-    "ccx_s": 20,
+    "ccx_s": 19,
     "nodes": 9752,
     "envs": {
      "hard": {
@@ -111585,7 +111625,7 @@
         "sf": 0.19
        }
       },
-      "ref_disp_shock_mm": 0.276,
+      "ref_disp_shock_mm": 1.271,
       "screws": [
        {
         "gravity_N": [
@@ -111649,7 +111689,7 @@
         "sf": 2.19
        }
       },
-      "ref_disp_shock_mm": 0.023,
+      "ref_disp_shock_mm": 0.108,
       "screws": [
        {
         "gravity_N": [
@@ -111672,10 +111712,6 @@
       "sf_min": 2.19,
       "sf_min_away": 7.55
      }
-    },
-    "plots": {
-     "hard": "din_ssr_zone_1_crydom_d1d20__p50_h1_hard.png",
-     "cushioned": "din_ssr_zone_1_crydom_d1d20__p50_h1_cushioned.png"
     },
     "a_eq_g": {
      "x": 29.9,
@@ -111714,7 +111750,7 @@
       "sf": 0.19
      }
     },
-    "ref_disp_shock_mm": 0.276,
+    "ref_disp_shock_mm": 1.271,
     "screws": [
      {
       "gravity_N": [
@@ -111738,7 +111774,7 @@
     "sf_min_away": 0.64,
     "vm_1g_MPa": 18.66,
     "sf_1g": 9.65,
-    "ref_disp_1g_mm": 0.0053,
+    "ref_disp_1g_mm": 0.0244,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -111791,7 +111827,8 @@
       ]
      ],
      "mirror_z": 0.0
-    }
+    },
+    "plots": {}
    },
    "din_sdr_240_24_24_v_control__p100_h1_r15x1.5": {
     "name": "SDR-240-24, 24 V control supply",
@@ -111825,7 +111862,7 @@
      "y": 390.0,
      "z": 70.0
     },
-    "ccx_s": 42,
+    "ccx_s": 39,
     "nodes": 18750,
     "envs": {
      "hard": {
@@ -111869,7 +111906,7 @@
         "sf": 0.21
        }
       },
-      "ref_disp_shock_mm": 0.258,
+      "ref_disp_shock_mm": 1.67,
       "screws": [
        {
         "gravity_N": [
@@ -111933,7 +111970,7 @@
         "sf": 2.23
        }
       },
-      "ref_disp_shock_mm": 0.024,
+      "ref_disp_shock_mm": 0.158,
       "screws": [
        {
         "gravity_N": [
@@ -111958,8 +111995,8 @@
      }
     },
     "plots": {
-     "hard": "din_sdr_240_24_24_v_control__p100_h1_r15x1.5_hard.png",
-     "cushioned": "din_sdr_240_24_24_v_control__p100_h1_r15x1.5_cushioned.png"
+     "cushioned": "din_sdr_240_24_24_v_control__p100_h1_r15x1.5_cushioned.png",
+     "cushioned_disp": "din_sdr_240_24_24_v_control__p100_h1_r15x1.5_cushioned_disp.png"
     },
     "a_eq_g": {
      "x": 40.0,
@@ -111998,7 +112035,7 @@
       "sf": 0.21
      }
     },
-    "ref_disp_shock_mm": 0.258,
+    "ref_disp_shock_mm": 1.67,
     "screws": [
      {
       "gravity_N": [
@@ -112022,7 +112059,7 @@
     "sf_min_away": 0.67,
     "vm_1g_MPa": 19.86,
     "sf_1g": 9.06,
-    "ref_disp_1g_mm": 0.0055,
+    "ref_disp_1g_mm": 0.0353,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -112153,7 +112190,7 @@
         "sf": 0.16
        }
       },
-      "ref_disp_shock_mm": 0.175,
+      "ref_disp_shock_mm": 2.796,
       "screws": [
        {
         "gravity_N": [
@@ -112217,7 +112254,7 @@
         "sf": 0.93
        }
       },
-      "ref_disp_shock_mm": 0.031,
+      "ref_disp_shock_mm": 0.497,
       "screws": [
        {
         "gravity_N": [
@@ -112278,7 +112315,7 @@
       "sf": 0.16
      }
     },
-    "ref_disp_shock_mm": 0.175,
+    "ref_disp_shock_mm": 2.796,
     "screws": [
      {
       "gravity_N": [
@@ -112302,7 +112339,7 @@
     "sf_min_away": 0.47,
     "vm_1g_MPa": 41.32,
     "sf_1g": 4.36,
-    "ref_disp_1g_mm": 0.0066,
+    "ref_disp_1g_mm": 0.1057,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -112355,7 +112392,8 @@
       ]
      ],
      "mirror_z": 0.0
-    }
+    },
+    "plots": {}
    },
    "din_sdr_240_24_24_v_control__p100_h0.5": {
     "name": "SDR-240-24, 24 V control supply",
@@ -112433,7 +112471,7 @@
         "sf": 0.13
        }
       },
-      "ref_disp_shock_mm": 0.155,
+      "ref_disp_shock_mm": 2.756,
       "screws": [
        {
         "gravity_N": [
@@ -112497,7 +112535,7 @@
         "sf": 0.72
        }
       },
-      "ref_disp_shock_mm": 0.027,
+      "ref_disp_shock_mm": 0.48,
       "screws": [
        {
         "gravity_N": [
@@ -112558,7 +112596,7 @@
       "sf": 0.13
      }
     },
-    "ref_disp_shock_mm": 0.155,
+    "ref_disp_shock_mm": 2.756,
     "screws": [
      {
       "gravity_N": [
@@ -112582,7 +112620,7 @@
     "sf_min_away": 0.32,
     "vm_1g_MPa": 53.0,
     "sf_1g": 3.4,
-    "ref_disp_1g_mm": 0.0058,
+    "ref_disp_1g_mm": 0.1022,
     "glob": [
      "ft1_crate_h8_20"
     ],
@@ -112635,7 +112673,8 @@
       ]
      ],
      "mirror_z": 0.0
-    }
+    },
+    "plots": {}
    }
   },
   "side": {
@@ -112685,8 +112724,8 @@
      -6.7
     ],
     "strip_N": 1290.0,
-    "ref_disp_1g_mm": 0.0131,
-    "ccx_s": 34,
+    "ref_disp_1g_mm": 0.0211,
+    "ccx_s": 33,
     "sf_1g": 11.66,
     "envs": {
      "hard": {
@@ -112745,10 +112784,6 @@
       "sf_strip": 43.45,
       "sf_min": 2.64
      }
-    },
-    "plots": {
-     "hard": "side_hrp600_h2_hard.png",
-     "cushioned": "side_hrp600_h2_cushioned.png"
     },
     "a_eq_g": {
      "x": 43.7,
@@ -112815,7 +112850,8 @@
       ]
      ],
      "mirror_z": 0.0
-    }
+    },
+    "plots": {}
    },
    "side_lrs350_h2": {
     "key": "lrs350",
@@ -112853,7 +112889,7 @@
      -0.0
     ],
     "strip_N": 1290.0,
-    "ref_disp_1g_mm": 0.0468,
+    "ref_disp_1g_mm": 0.1288,
     "ccx_s": 12,
     "sf_1g": 6.37,
     "envs": {
@@ -112911,8 +112947,8 @@
      }
     },
     "plots": {
-     "hard": "side_lrs350_h2_hard.png",
-     "cushioned": "side_lrs350_h2_cushioned.png"
+     "cushioned": "side_lrs350_h2_cushioned.png",
+     "cushioned_disp": "side_lrs350_h2_cushioned_disp.png"
     },
     "a_eq_g": {
      "x": 43.6,
@@ -113017,8 +113053,8 @@
      -1.8
     ],
     "strip_N": 1290.0,
-    "ref_disp_1g_mm": 0.0005,
-    "ccx_s": 75,
+    "ref_disp_1g_mm": 0.0515,
+    "ccx_s": 73,
     "sf_1g": 12.94,
     "envs": {
      "hard": {
@@ -113099,8 +113135,8 @@
      }
     },
     "plots": {
-     "hard": "side_lrs350_h2_shelf_hard.png",
-     "cushioned": "side_lrs350_h2_shelf_cushioned.png"
+     "cushioned": "side_lrs350_h2_shelf_cushioned.png",
+     "cushioned_disp": "side_lrs350_h2_shelf_cushioned_disp.png"
     },
     "a_eq_g": {
      "x": 35.5,
@@ -113209,7 +113245,7 @@
     "mount": "one DIN clip on TS35 x 7.5 (1.0 mm), screws every 100 mm",
     "case": "cushioned 2M4 along -z (3.7 g at the part) + 1 g",
     "stress": "rail base 246 (SF 0.73); 1 g 52 (SF 3.4); screws 48 N",
-    "defl": "0.0068 mm at 1 g, 0.032 in the shock",
+    "defl": "0.1076 mm at 1 g, 0.506 in the shock",
     "mode": "38.3 Hz",
     "verdict": "FAIL",
     "fix": "**Rail A becomes TS35 x 15** (1.5 mm, AutomationDirect DN-R35HS1; C6b): rail base 81 MPa (SF 2.23), 70.0 Hz: **PASS**"
@@ -113219,7 +113255,7 @@
     "mount": "one DIN clip on TS35 x 7.5, screws every 100 mm",
     "case": "cushioned 2M4 along -z (3.5 g at the part) + 1 g",
     "stress": "rail base 121 (SF 1.49); 1 g 27 (SF 6.6); screws 25 N",
-    "defl": "0.0034 mm at 1 g, 0.015 in the shock",
+    "defl": "0.0550 mm at 1 g, 0.245 in the shock",
     "mode": "54.9 Hz (in the fan's band)",
     "verdict": "FAIL",
     "fix": "**Rail C screwed every 50 mm** (C6b): rail base 108 MPa (SF 1.67), 72.0 Hz: **PASS**"
@@ -113229,7 +113265,7 @@
     "mount": "one DIN clip on TS35 x 7.5, screws every 100 mm",
     "case": "cushioned 2M4 along -z (3.5 g at the part) + 1 g",
     "stress": "rail base 95 (SF 1.90); 1 g 21 (SF 8.5); screws 20 N",
-    "defl": "0.0027 mm at 1 g, 0.012 in the shock",
+    "defl": "0.0421 mm at 1 g, 0.190 in the shock",
     "mode": "65.1 Hz",
     "verdict": "PASS",
     "fix": "none needed; rail C's 50 mm screws (for K1, K2) take it to SF 2.19"
@@ -113239,7 +113275,7 @@
     "mount": "one DIN clip on TS35 x 7.5, screws every 100 mm",
     "case": "cushioned 2M4 along -z (3.3 g at the part) + 1 g",
     "stress": "rail base 33 (SF 5.41); 1 g 8 (SF 23.3); screws 15 N",
-    "defl": "0.0010 mm at 1 g, 0.004 in the shock",
+    "defl": "0.0078 mm at 1 g, 0.034 in the shock",
     "mode": "131.3 Hz",
     "verdict": "PASS",
     "fix": "-"
@@ -113249,7 +113285,7 @@
     "mount": "one DIN clip on TS35 x 7.5, screws every 100 mm",
     "case": "cushioned 2M4 along -z (3.3 g at the part) + 1 g",
     "stress": "rail base 34 (SF 5.27); 1 g 8 (SF 22.8); screws 10 N",
-    "defl": "0.0004 mm at 1 g, 0.002 in the shock",
+    "defl": "0.0203 mm at 1 g, 0.088 in the shock",
     "mode": "88.1 Hz",
     "verdict": "PASS",
     "fix": "-"
@@ -113259,7 +113295,7 @@
     "mount": "one DIN clip on TS35 x 7.5, screws every 100 mm",
     "case": "cushioned 2M4 along -z (3.2 g at the part) + 1 g",
     "stress": "rail base 31 (SF 5.78); 1 g 7 (SF 24.4); screws 8 N",
-    "defl": "0.0010 mm at 1 g, 0.004 in the shock",
+    "defl": "0.0133 mm at 1 g, 0.056 in the shock",
     "mode": "118.0 Hz",
     "verdict": "PASS",
     "fix": "-"
@@ -113269,7 +113305,7 @@
     "mount": "4 M4 in its side wall (two rows)",
     "case": "cushioned 2M4 along -z + 1 g",
     "stress": "case wall 73 at a screw (SF 2.64); 1 g 17 (SF 11.7); screws 30 N (SF 43 on stripping)",
-    "defl": "0.0131 mm at 1 g",
+    "defl": "0.0211 mm at 1 g",
     "mode": "89.8 Hz",
     "verdict": "PASS",
     "fix": "-"
@@ -113279,17 +113315,17 @@
     "mount": "2 M4 in its side wall (one row)",
     "case": "cushioned 2M4 along -z + 1 g",
     "stress": "case wall 143 at a screw (SF 1.35); 1 g 30 (SF 6.4); screws 18 N (SF 72 on stripping)",
-    "defl": "0.0468 mm at 1 g",
+    "defl": "0.1288 mm at 1 g",
     "mode": "37.6 Hz",
     "verdict": "FAIL",
-    "fix": "**A bent 2 mm 5052 shelf (H2c)** under the supply, screwed into its 4 bottom M4 holes, its upright leg behind the supply and screwed to the panel: wall 67 MPa (SF 2.88), shelf 37 (SF 5.2), 59.9 Hz, 0.0005 mm at 1 g: **PASS**"
+    "fix": "**A bent 2 mm 5052 shelf (H2c)** under the supply, screwed into its 4 bottom M4 holes, its upright leg behind the supply and screwed to the panel: wall 67 MPa (SF 2.88), shelf 37 (SF 5.2), 59.9 Hz, 0.0515 mm at 1 g: **PASS**"
    },
    {
     "part": "120 mm fan on its bent bracket (FT-1, FT-1V; 0.225 kg)",
     "mount": "2 mm 5052 bracket, 2 screws a foot",
-    "case": "2M4 hard-mounted along x (30 g at its mode) + 1 g",
-    "stress": "18 (SF 10.6)",
-    "defl": "0.0002 mm at 1 g",
+    "case": "2M4 hard-mounted along x (32 g at its mode) + 1 g",
+    "stress": "19 (SF 10.0)",
+    "defl": "0.0011 mm at 1 g",
     "mode": "461.5 Hz",
     "verdict": "PASS",
     "fix": "-"
@@ -113299,7 +113335,7 @@
     "mount": "3 mm 6061 plate, one M6 into a frame post",
     "case": "2M4 hard-mounted along +x (40 g at its mode) + 1 g",
     "stress": "144 (SF 1.9); 1 g 0.9",
-    "defl": "0.61 mm at the light's top in the shock",
+    "defl": "2.84 mm at the light's top in the shock",
     "mode": "71.4 Hz",
     "verdict": "PASS",
     "fix": "- (the closest margin of the hard-mounted cases)"

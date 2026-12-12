@@ -10,16 +10,16 @@ Written by `analysis/fea/ft_cabinet.py md` from `cabinet.json`. Sterling asked, 
 |---|---|---|---|---|---|---|---|
 | The cabinet on its stand (all states; FT-1's run, 44 kg) | its 4 foot tabs bolted to two 30-3030 uprights at its back; foot plates bolted to the bench | in service, 1 g (its center of mass 91 mm in front of the uprights) | tab 25 (SF 7.1) | 4.2 mm at the door's top | 3.7 Hz (rocks fore and aft) | **FAIL** | **Braced table (C6b)**: two front legs, a cross-bar the cabinet's bottom bolts to (2 x M6), side rails. After: body 28 MPa (SF 6.4), 0.45 mm, first mode 10.6 Hz: **PASS** |
 | The enclosure (Saginaw SCE-24P24: body, door, back panel) in transport | its 4 feet bolted to a crate's floor | 2M4 30 g 6 ms along +x, straight into its feet | body 904 at a panel stud (SF 0.20); FT-0 818 (SF 0.22) | 10.8 mm | 18.4 Hz (the door) | **FAIL** | **Ship it in a cushioned crate**: foam or isolators of 4 Hz or softer, about 10 % damped (the cabinet sinks 16 mm or more into it), with 45 mm of travel. The cabinet then sees at most 2.5 g: body 109 MPa (SF 1.65; FT-0 103, SF 1.74), 2.8 mm: **PASS** (the worst of three meshes, 4.6b). A 5 Hz cushion is not soft enough (127 MPa, SF 1.41). The parts inside are checked behind the stiffer 5 Hz one |
-| SDR-240-24 24 V supply, rail A (FT-0, FT-1; 1.03 kg) | one DIN clip on TS35 x 7.5 (1.0 mm), screws every 100 mm | cushioned 2M4 along -z (3.7 g at the part) + 1 g | rail base 246 (SF 0.73); 1 g 52 (SF 3.4); screws 48 N | 0.0068 mm at 1 g, 0.032 in the shock | 38.3 Hz | **FAIL** | **Rail A becomes TS35 x 15** (1.5 mm, AutomationDirect DN-R35HS1; C6b): rail base 81 MPa (SF 2.23), 70.0 Hz: **PASS** |
-| K1, K2 heater contactors (WEG), rail C (FT-0, FT-1; 0.55 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.5 g at the part) + 1 g | rail base 121 (SF 1.49); 1 g 27 (SF 6.6); screws 25 N | 0.0034 mm at 1 g, 0.015 in the shock | 54.9 Hz (in the fan's band) | **FAIL** | **Rail C screwed every 50 mm** (C6b): rail base 108 MPa (SF 1.67), 72.0 Hz: **PASS** |
-| SSRs on heat sinks (Crydom D1D20), rail C (FT-0, FT-1; 0.43 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.5 g at the part) + 1 g | rail base 95 (SF 1.90); 1 g 21 (SF 8.5); screws 20 N | 0.0027 mm at 1 g, 0.012 in the shock | 65.1 Hz | **PASS** | none needed; rail C's 50 mm screws (for K1, K2) take it to SF 2.19 |
-| HDR-150-15 supplies (control) (FT-0, FT-1; 0.31 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.3 g at the part) + 1 g | rail base 33 (SF 5.41); 1 g 8 (SF 23.3); screws 15 N | 0.0010 mm at 1 g, 0.004 in the shock | 131.3 Hz | **PASS** | - |
-| Omron G9SE safety relay (control) (FT-0, FT-1; 0.15 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.3 g at the part) + 1 g | rail base 34 (SF 5.27); 1 g 8 (SF 22.8); screws 10 N | 0.0004 mm at 1 g, 0.002 in the shock | 88.1 Hz | **PASS** | - |
-| Pi node: Pi 5 and its HATs on a DIN case (control) (FT-0, FT-1; 0.16 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.2 g at the part) + 1 g | rail base 31 (SF 5.78); 1 g 7 (SF 24.4); screws 8 N | 0.0010 mm at 1 g, 0.004 in the shock | 118.0 Hz | **PASS** | - |
-| HRP-600-24 heater supply, on its side (FT-1, FT-1V; 1.50 kg) | 4 M4 in its side wall (two rows) | cushioned 2M4 along -z + 1 g | case wall 73 at a screw (SF 2.64); 1 g 17 (SF 11.7); screws 30 N (SF 43 on stripping) | 0.0131 mm at 1 g | 89.8 Hz | **PASS** | - |
-| LRS-350-24 heater supply, on its side (FT-0; 0.76 kg) | 2 M4 in its side wall (one row) | cushioned 2M4 along -z + 1 g | case wall 143 at a screw (SF 1.35); 1 g 30 (SF 6.4); screws 18 N (SF 72 on stripping) | 0.0468 mm at 1 g | 37.6 Hz | **FAIL** | **A bent 2 mm 5052 shelf (H2c)** under the supply, screwed into its 4 bottom M4 holes, its upright leg behind the supply and screwed to the panel: wall 67 MPa (SF 2.88), shelf 37 (SF 5.2), 59.9 Hz, 0.0005 mm at 1 g: **PASS** |
-| 120 mm fan on its bent bracket (FT-1, FT-1V; 0.225 kg) | 2 mm 5052 bracket, 2 screws a foot | 2M4 hard-mounted along x (30 g at its mode) + 1 g | 18 (SF 10.6) | 0.0002 mm at 1 g | 461.5 Hz | **PASS** | - |
-| Stack light on its plate (all states; 0.17 kg, 219 mm tall) | 3 mm 6061 plate, one M6 into a frame post | 2M4 hard-mounted along +x (40 g at its mode) + 1 g | 144 (SF 1.9); 1 g 0.9 | 0.61 mm at the light's top in the shock | 71.4 Hz | **PASS** | - (the closest margin of the hard-mounted cases) |
+| SDR-240-24 24 V supply, rail A (FT-0, FT-1; 1.03 kg) | one DIN clip on TS35 x 7.5 (1.0 mm), screws every 100 mm | cushioned 2M4 along -z (3.7 g at the part) + 1 g | rail base 246 (SF 0.73); 1 g 52 (SF 3.4); screws 48 N | 0.1076 mm at 1 g, 0.506 in the shock | 38.3 Hz | **FAIL** | **Rail A becomes TS35 x 15** (1.5 mm, AutomationDirect DN-R35HS1; C6b): rail base 81 MPa (SF 2.23), 70.0 Hz: **PASS** |
+| K1, K2 heater contactors (WEG), rail C (FT-0, FT-1; 0.55 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.5 g at the part) + 1 g | rail base 121 (SF 1.49); 1 g 27 (SF 6.6); screws 25 N | 0.0550 mm at 1 g, 0.245 in the shock | 54.9 Hz (in the fan's band) | **FAIL** | **Rail C screwed every 50 mm** (C6b): rail base 108 MPa (SF 1.67), 72.0 Hz: **PASS** |
+| SSRs on heat sinks (Crydom D1D20), rail C (FT-0, FT-1; 0.43 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.5 g at the part) + 1 g | rail base 95 (SF 1.90); 1 g 21 (SF 8.5); screws 20 N | 0.0421 mm at 1 g, 0.190 in the shock | 65.1 Hz | **PASS** | none needed; rail C's 50 mm screws (for K1, K2) take it to SF 2.19 |
+| HDR-150-15 supplies (control) (FT-0, FT-1; 0.31 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.3 g at the part) + 1 g | rail base 33 (SF 5.41); 1 g 8 (SF 23.3); screws 15 N | 0.0078 mm at 1 g, 0.034 in the shock | 131.3 Hz | **PASS** | - |
+| Omron G9SE safety relay (control) (FT-0, FT-1; 0.15 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.3 g at the part) + 1 g | rail base 34 (SF 5.27); 1 g 8 (SF 22.8); screws 10 N | 0.0203 mm at 1 g, 0.088 in the shock | 88.1 Hz | **PASS** | - |
+| Pi node: Pi 5 and its HATs on a DIN case (control) (FT-0, FT-1; 0.16 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.2 g at the part) + 1 g | rail base 31 (SF 5.78); 1 g 7 (SF 24.4); screws 8 N | 0.0133 mm at 1 g, 0.056 in the shock | 118.0 Hz | **PASS** | - |
+| HRP-600-24 heater supply, on its side (FT-1, FT-1V; 1.50 kg) | 4 M4 in its side wall (two rows) | cushioned 2M4 along -z + 1 g | case wall 73 at a screw (SF 2.64); 1 g 17 (SF 11.7); screws 30 N (SF 43 on stripping) | 0.0211 mm at 1 g | 89.8 Hz | **PASS** | - |
+| LRS-350-24 heater supply, on its side (FT-0; 0.76 kg) | 2 M4 in its side wall (one row) | cushioned 2M4 along -z + 1 g | case wall 143 at a screw (SF 1.35); 1 g 30 (SF 6.4); screws 18 N (SF 72 on stripping) | 0.1288 mm at 1 g | 37.6 Hz | **FAIL** | **A bent 2 mm 5052 shelf (H2c)** under the supply, screwed into its 4 bottom M4 holes, its upright leg behind the supply and screwed to the panel: wall 67 MPa (SF 2.88), shelf 37 (SF 5.2), 59.9 Hz, 0.0515 mm at 1 g: **PASS** |
+| 120 mm fan on its bent bracket (FT-1, FT-1V; 0.225 kg) | 2 mm 5052 bracket, 2 screws a foot | 2M4 hard-mounted along x (32 g at its mode) + 1 g | 19 (SF 10.0) | 0.0011 mm at 1 g | 461.5 Hz | **PASS** | - |
+| Stack light on its plate (all states; 0.17 kg, 219 mm tall) | 3 mm 6061 plate, one M6 into a frame post | 2M4 hard-mounted along +x (40 g at its mode) + 1 g | 144 (SF 1.9); 1 g 0.9 | 2.84 mm at the light's top in the shock | 71.4 Hz | **PASS** | - (the closest margin of the hard-mounted cases) |
 
 - **Fixes in the CAD** (`cad/ft_electrical.py`, parts C6b and H2c in `parts.csv`): the braced table under the cabinet; rail A as TS35 x 15 (its devices sit 7.5 mm further out); rail C screwed every 50 mm, the other rails every 100 mm (the rails' screws are now drawn); the LRS-350-24's shelf. Not in the CAD: the crate.
 - **The first LRS-350 fix was wrong and is replaced.** An angle over the supply, screwed into its "4-M4 L=3mm" face holes, passed the FEA (95.8 Hz, SF 3.2), but the CAD's clash check put it on the supply's fan: Mean Well's holes are in the bottom face. The shelf uses the same holes from below and leaves the fan and the label clear.
@@ -247,24 +247,32 @@ A length of rail as S8R shells with 1 mm elements. The rail: TS35 x 7.5 to EN 60
 
 | Part, rail, screw pitch | Mass (kg) | Local modes (Hz) | 1 g (MPa, SF) | Cushioned: shock at the part x, y, z (g) | Cushioned: rail, base / away (MPa, SF) | Cushioned: screw (N) | Hard: shock (g) | Hard: rail base (MPa, SF) | Deflection 1 g / cushioned shock (mm) |
 |---|---|---|---|---|---|---|---|---|---|
-| SDR-240-24, 24 V control supply, TS35 x 7.5 (1 mm), every 100 mm | 1.03 | 38, 208, 350 | 52 (3.4) | 3.5, 3.2, 3.7 | 246 (0.73) / 90 (2.00) | 48 | 41, 45, 25 | 1369 (0.13) | 0.0068 / 0.032 |
-| K1 heater contactor (E-stop, HEAT_EN), TS35 x 7.5 (1 mm), every 100 mm | 0.55 | 55, 283, 470 | 27 (6.6) | 3.4, 3.2, 3.5 | 121 (1.49) / 44 (4.07) | 25 | 26, 38, 37 | 1040 (0.17) | 0.0034 / 0.015 |
-| SSR zone 1: Crydom D1D20 on heat sink, TS35 x 7.5 (1 mm), every 100 mm | 0.43 | 65, 343, 527 | 21 (8.5) | 3.4, 3.2, 3.5 | 95 (1.90) / 35 (5.18) | 20 | 30, 33, 43 | 928 (0.19) | 0.0027 / 0.012 |
-| HDR-150-15, the head's +15 V rail, TS35 x 7.5 (1 mm), every 100 mm | 0.31 | 131, 618, 629 | 8 (23.3) | 3.5, 3.2, 3.3 | 33 (5.41) / 12 (14.36) | 15 | 41, 32, 60 | 471 (0.38) | 0.0010 / 0.004 |
-| Safety relay box: Omron G9SE-201, TS35 x 7.5 (1 mm), every 100 mm | 0.15 | 88, 366, 678 | 8 (22.8) | 3.5, 3.2, 3.3 | 34 (5.27) / 14 (12.46) | 10 | 38, 34, 42 | 342 (0.53) | 0.0004 / 0.002 |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128, TS35 x 7.5 (1 mm), every 100 mm | 0.16 | 118, 603, 820 | 7 (24.4) | 3.7, 3.2, 3.2 | 31 (5.78) / 11 (15.81) | 8 | 60, 31, 46 | 348 (0.52) | 0.0010 / 0.004 |
-| SDR-240-24, 24 V control supply, TS35 x 7.5 (1 mm), every 50 mm | 1.03 | 50, 167, 498 | 47 (3.9) | 3.5, 3.3, 3.6 | 212 (0.85) / 62 (2.89) | 42 | 40, 50, 34 | 1628 (0.11) | 0.0133 / 0.061 |
-| K1 heater contactor (E-stop, HEAT_EN), TS35 x 7.5 (1 mm), every 50 mm | 0.55 | 72, 229, 674 | 24 (7.5) | 3.4, 3.2, 3.5 | 108 (1.67) / 31 (5.76) | 21 | 26, 43, 46 | 1133 (0.16) | 0.0068 / 0.031 |
-| SSR zone 1: Crydom D1D20 on heat sink, TS35 x 7.5 (1 mm), every 50 mm | 0.43 | 85, 276, 756 | 19 (9.7) | 3.4, 3.2, 3.4 | 82 (2.19) / 24 (7.55) | 16 | 30, 38, 51 | 972 (0.19) | 0.0053 / 0.023 |
-| SDR-240-24, 24 V control supply, TS35 x 15 (1.5 mm), every 100 mm | 1.03 | 70, 390, 682 | 20 (9.1) | 3.5, 3.2, 3.5 | 81 (2.23) / 26 (7.04) | 25 | 40, 35, 46 | 852 (0.21) | 0.0055 / 0.024 |
+| SDR-240-24, 24 V control supply, TS35 x 7.5 (1 mm), every 100 mm | 1.03 | 38, 208, 350 | 52 (3.4) | 3.5, 3.2, 3.7 | 246 (0.73) / 90 (2.00) | 48 | 41, 45, 25 | 1369 (0.13) | 0.1076 / 0.506 |
+| K1 heater contactor (E-stop, HEAT_EN), TS35 x 7.5 (1 mm), every 100 mm | 0.55 | 55, 283, 470 | 27 (6.6) | 3.4, 3.2, 3.5 | 121 (1.49) / 44 (4.07) | 25 | 26, 38, 37 | 1040 (0.17) | 0.0550 / 0.245 |
+| SSR zone 1: Crydom D1D20 on heat sink, TS35 x 7.5 (1 mm), every 100 mm | 0.43 | 65, 343, 527 | 21 (8.5) | 3.4, 3.2, 3.5 | 95 (1.90) / 35 (5.18) | 20 | 30, 33, 43 | 928 (0.19) | 0.0421 / 0.190 |
+| HDR-150-15, the head's +15 V rail, TS35 x 7.5 (1 mm), every 100 mm | 0.31 | 131, 618, 629 | 8 (23.3) | 3.5, 3.2, 3.3 | 33 (5.41) / 12 (14.36) | 15 | 41, 32, 60 | 471 (0.38) | 0.0078 / 0.034 |
+| Safety relay box: Omron G9SE-201, TS35 x 7.5 (1 mm), every 100 mm | 0.15 | 88, 366, 678 | 8 (22.8) | 3.5, 3.2, 3.3 | 34 (5.27) / 14 (12.46) | 10 | 38, 34, 42 | 342 (0.53) | 0.0203 / 0.088 |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128, TS35 x 7.5 (1 mm), every 100 mm | 0.16 | 118, 603, 820 | 7 (24.4) | 3.7, 3.2, 3.2 | 31 (5.78) / 11 (15.81) | 8 | 60, 31, 46 | 348 (0.52) | 0.0133 / 0.056 |
+| SDR-240-24, 24 V control supply, TS35 x 7.5 (1 mm), every 50 mm | 1.03 | 50, 167, 498 | 47 (3.9) | 3.5, 3.3, 3.6 | 212 (0.85) / 62 (2.89) | 42 | 40, 50, 34 | 1628 (0.11) | 0.0631 / 0.288 |
+| K1 heater contactor (E-stop, HEAT_EN), TS35 x 7.5 (1 mm), every 50 mm | 0.55 | 72, 229, 674 | 24 (7.5) | 3.4, 3.2, 3.5 | 108 (1.67) / 31 (5.76) | 21 | 26, 43, 46 | 1133 (0.16) | 0.0318 / 0.143 |
+| SSR zone 1: Crydom D1D20 on heat sink, TS35 x 7.5 (1 mm), every 50 mm | 0.43 | 85, 276, 756 | 19 (9.7) | 3.4, 3.2, 3.4 | 82 (2.19) / 24 (7.55) | 16 | 30, 38, 51 | 972 (0.19) | 0.0244 / 0.108 |
+| SDR-240-24, 24 V control supply, TS35 x 15 (1.5 mm), every 100 mm | 1.03 | 70, 390, 682 | 20 (9.1) | 3.5, 3.2, 3.5 | 81 (2.23) / 26 (7.04) | 25 | 40, 35, 46 | 852 (0.21) | 0.0353 / 0.158 |
 
-SDR-240-24, 24 V control supply, before and after (cushioned; same color scale, 0 to the rail's yield):
+SDR-240-24, 24 V control supply, before and after (cushioned; same color scale, 0 to the rail's yield), then the same two states' displacement (mm, each on its own color scale):
 
 ![before](local/din_sdr_240_24_24_v_control__p100_h1_cushioned.png) ![after](local/din_sdr_240_24_24_v_control__p100_h1_r15x1.5_cushioned.png)
 
-K1 heater contactor (E-stop, HEAT_EN), before and after (cushioned; same color scale, 0 to the rail's yield):
+![before, displacement](local/din_sdr_240_24_24_v_control__p100_h1_cushioned_disp.png) ![after, displacement](local/din_sdr_240_24_24_v_control__p100_h1_r15x1.5_cushioned_disp.png)
+
+K1 heater contactor (E-stop, HEAT_EN), before and after (cushioned; same color scale, 0 to the rail's yield), then the same two states' displacement (mm, each on its own color scale):
 
 ![before](local/din_k1_heater_contactor_e_st_p100_h1_cushioned.png) ![after](local/din_k1_heater_contactor_e_st_p50_h1_cushioned.png)
+
+![before, displacement](local/din_k1_heater_contactor_e_st_p100_h1_cushioned_disp.png) ![after, displacement](local/din_k1_heater_contactor_e_st_p50_h1_cushioned_disp.png)
+
+The nearest miss among the passing DIN parts, the SSRs on rail C's original 100 mm screws (SF 1.90; 50 mm screws take it higher), stress and displacement (mm):
+
+![SSR](local/din_ssr_zone_1_crydom_d1d20__p100_h1_cushioned.png) ![SSR displacement](local/din_ssr_zone_1_crydom_d1d20__p100_h1_cushioned_disp.png)
 
 ### 4.3 The side-screwed supplies
 
@@ -272,23 +280,25 @@ The supply's side wall (the case's side wall taken as 1.0 mm 5052 aluminum (est.
 
 | Run | Mass (kg) | Screws | Local modes (Hz) | 1 g: wall (MPa, SF) | Cushioned: shock x, y, z (g) | Cushioned: wall (MPa, SF) | Cushioned: shelf (MPa, SF) | Cushioned: worst screw (N, SF on stripping) | Hard: wall (MPa, SF) | Deflection at 1 g (mm) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| HRP-600-24 (FT-1) | 1.50 | 4 side | 90, 164, 184 | 17 (11.7) | 3.3, 3.2, 3.4 | 73 (2.64) | - | 30 (43) | 939 (0.21) | 0.0131 |
-| LRS-350-24 (FT-0), before | 0.76 | 2 side | 38, 189, 227 | 30 (6.4) | 3.3, 3.2, 3.7 | 143 (1.35) | - | 18 (72) | 799 (0.24) | 0.0468 |
-| LRS-350-24 (FT-0), on the shelf | 0.76 | 2 side + 4 bottom + 2 panel | 60, 468, 548 | 15 (12.9) | 3.3, 3.2, 3.5 | 67 (2.88) | 37 (5.2) | 16 (82) | 644 (0.30) | 0.0005 |
+| HRP-600-24 (FT-1) | 1.50 | 4 side | 90, 164, 184 | 17 (11.7) | 3.3, 3.2, 3.4 | 73 (2.64) | - | 30 (43) | 939 (0.21) | 0.0211 |
+| LRS-350-24 (FT-0), before | 0.76 | 2 side | 38, 189, 227 | 30 (6.4) | 3.3, 3.2, 3.7 | 143 (1.35) | - | 18 (72) | 799 (0.24) | 0.1288 |
+| LRS-350-24 (FT-0), on the shelf | 0.76 | 2 side + 4 bottom + 2 panel | 60, 468, 548 | 15 (12.9) | 3.3, 3.2, 3.5 | 67 (2.88) | 37 (5.2) | 16 (82) | 644 (0.30) | 0.0515 |
 
-LRS-350-24, before and after (cushioned; same color scale):
+LRS-350-24, before and after (cushioned; same color scale), then the same two states' displacement (mm, each on its own color scale):
 
 ![before](local/side_lrs350_h2_cushioned.png) ![after](local/side_lrs350_h2_shelf_cushioned.png)
 
+![before, displacement](local/side_lrs350_h2_cushioned_disp.png) ![after, displacement](local/side_lrs350_h2_shelf_cushioned_disp.png)
+
 ### 4.4 The fan on its bracket
 
-fan.py's bracket as S8R shells (2.5 mm elements), the fan and guard (0.225 kg) rigid on the plate's four corner screws, the feet screwed to a rigid wall at two screws a foot (est.). First modes **462, 1173, 1198 Hz**, against the fan's 48.3 Hz and the pump's 28.75 Hz. Worst stress 18 MPa (the shock along x at the bracket's 1634 Hz mode, 30 g, hard-mounted): SF 10.6 on 5052-H32's 193 MPa.
+fan.py's bracket as S8R shells (2.5 mm elements), the fan and guard (0.225 kg) rigid on the plate's four corner screws, the feet screwed to a rigid wall at two screws a foot (est.). First modes **462, 1173, 1198 Hz**, against the fan's 48.3 Hz and the pump's 28.75 Hz. Worst stress 19 MPa (the shock along x at the bracket's 462 Hz mode, 32 g, hard-mounted): SF 10.0 on 5052-H32's 193 MPa.
 
 ### 4.5 The stack light on its plate
 
-ft_electrical.stack()'s 3 mm 6061 plate (85 x 50) as S8R shells on the back-right post's 30 x 30 top (bonded there, the M6 clamping it), the light (0.17 kg, 219 mm tall) rigid over its 40 mm base, 45 mm out. First modes **71, 172 Hz**. At 1 g, 0.9 MPa. Hard-mounted 2M4 (the machine shipped on its frame), along +x at its 71 Hz mode (40 g): 144 MPa, SF 1.9 on 6061-T6's 276 MPa; the light's top moves 0.61 mm.
+ft_electrical.stack()'s 3 mm 6061 plate (85 x 50) as S8R shells on the back-right post's 30 x 30 top (bonded there, the M6 clamping it), the light (0.17 kg, 219 mm tall) rigid over its 40 mm base, 45 mm out. First modes **71, 172 Hz**. At 1 g, 0.9 MPa. Hard-mounted 2M4 (the machine shipped on its frame), along +x at its 71 Hz mode (40 g): 144 MPa, SF 1.9 on 6061-T6's 276 MPa; the light's top moves 2.84 mm.
 
-![stack light, hard-mounted](local/stack_h2_hard.png)
+![stack light, hard-mounted](local/stack_h2_hard.png) ![its displacement](local/stack_h2_hard_disp.png)
 
 ### 4.6 Mesh convergence
 
