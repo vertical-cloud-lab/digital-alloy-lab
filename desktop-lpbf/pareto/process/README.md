@@ -1,0 +1,283 @@
+# Laser, optics and process at 120 V and 300 W (issue 390)
+
+One area of the desktop LPBF Pareto study (PR 294's objectives: safe operation first, then a real part, then time to
+first print, then price). Every option is a row in [`options.csv`](options.csv), in the shared format. `area =
+laser_optics` holds the lasers, collimators, heads, lenses and cards. `area = process` holds each plate × laser
+route × alloy. Prices here are rounded to the nearest $500, and the exact figures are in the CSV. Numbers come from
+a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked beside them. Anything else is marked
+**estimate**.
+
+## The answer
+
+1. **The YLR-300-AC runs on 120 V, but CB 154 has no free 120 V circuit for it.**
+   - **What it needs (confirmed):** IPG's YLR data sheet (rev. 2/26) gives the 200 and 300 W air-cooled units
+     single-phase 100–240 VAC. At about 1,000 W input
+     ([GoPhotonics](https://www.gophotonics.com/products/lasers/ipg-photonics/29-152-ylr-300-ac)) it draws
+     **8.8 A at 120 V** (PF 0.95). That fits one NEMA 5-20 circuit at 16 A continuous.
+   - **Where it would go (refuted):** the assumption that it can use an existing circuit is wrong. All six 120 V
+     circuits in R4939's sheet are assigned ([`cb154-facility.md`](../../fast-track/day0/cb154-facility.md)).
+     1PA-12 is the MX120's, and the rest serve the particle sizer, tensile tester, glovebox, explosion-proof
+     vacuum and dehumidifier. 1PA-20 is the counter's GFCI.
+   - **What it takes:** sharing an instrument's circuit leaves that instrument about 7 A, and the counter GFCI risks
+     nuisance trips. The rest of FT-1 (circuit B, 15.2 A rated) also needs its own 20 A circuit
+     ([`2026-12-11-120v-lasers.md`](../../fast-track/sourcing/2026-12-11-120v-lasers.md)). So the machine needs
+     **two 120 V 20 A circuits**: 1PA-12 if the MX120 isn't coming, plus one new circuit, or two new ones. That is
+     a question for Facilities, citing R4939 (questions below).
+2. **A new IPG misses the time goal; a used one meets it.** IPG doesn't publish a lead time. Its 500 W
+   single-mode budgetary quote was 10–12 weeks ARO, so a new YLR-300-AC is about **11–15 weeks** from order to BYU.
+   That is past the 6-week threshold. Its price, about **$16,000** (an estimate scaled from that quote), is nearly
+   half the $35,000 budget. The used 120 V units seen live today arrive in 1–4 weeks:
+
+   | Row | Laser | Power, beam | 120 V draw | Cost, expected | Lead days | Read |
+   |---|---|---|---:|---:|---|---|
+   | [LO-LAS-02](options.csv) | IPG YLR-300-AC, used, from Seoul (eBay listing seen in Google results) | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $4,500 | 7–28 | 06:54Z, Google result; eBay blocks reads |
+   | [LO-LAS-03](options.csv) | IPG YLR-200-AC-Y11, used, US seller (Google results) | 200 W, M² < 1.1, 5 mm | 6.1 A | ≈ $3,000 | 5–14 | 06:56Z, Google result |
+   | [LO-LAS-09](options.csv) | Raycus RFL-C330-LM, new old stock (Laser Resale 7955) | 350 W, 1080 nm, water-cooled, 48 V DC; mode not stated | 13.7 A | ≈ $4,000 with freight and a supply | 7–21 | 06:55Z, live |
+   | [LO-LAS-01](options.csv) | IPG YLR-300-AC, new | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $16,000 (estimate) | 77–105 | data sheet |
+   | [LO-LAS-05](options.csv) | SPI redPOWER QUBE AC 300 / TRUMPF TruFiber 300 P compact, new | 300 W, 1080 nm, M² 1.1 | 5–12 A (sheet) | ≈ $19,000 (estimate) | 63–133 | data sheet; no used unit found |
+   | [LO-LAS-06/07](options.csv) | IPG YLM-300 or YLM-400 module + 48 V supply | 300 / 400 W, M² < 1.05 | 8.6 / 11.4 A | ≈ $14,000 / $16,500 (estimate) | 77–141 | 2012 data sheet |
+   | [LO-LAS-08](options.csv) | JPT CW-300 single-mode + 48 V supply | 300 W, 1080 nm | 11.4 A | ≈ $8,000 (estimate) | 21–70 | maker's page |
+
+   The used Seoul unit is the only 300 W single-mode option seen live that meets the 6-week threshold. The Raycus
+   module also arrives in time, but its mode isn't stated and it needs a chiller. Laser Resale listed no
+   YLR-300 or YLR-200 today (06:55Z), and no used QUBE AC 300 was found.
+3. **At 300 W the laser has almost no headroom, because the optics as drawn lose 13 %.**
+   - **The loss:** mirrors × LINOS lens × NIR II window × **uncoated** cover slide = **0.87**
+     ([`process_pareto.py`](process_pareto.py) `T_STACK`; [ft1t3-optics.md §4.1](../../fast-track/process/out/ft1t3-optics.md)).
+     So 300 W at the laser is **261 W at the powder**.
+   - **AlSi10Mg:** the fastest set with margins is **258 W, 1.25 m/s, 101 µm hatch, 30 µm layers**: 68 J/mm³,
+     **13.7 cm³/h**. It needs **297 W at the laser (99 % of rating)**.
+   - **316L (estimate):** the set is limited by laser power: 261 W, 1.20 m/s, 67 µm hatch, 8.7 cm³/h. It would be
+     9.7 cm³/h with no loss.
+   - **The fix:** a **V-coated cover slide** raises the transmission to 0.93. The AlSi10Mg set then uses 93 % of
+     the laser and 316L reaches 9.2 cm³/h. The slide is the one bought-part change that pays at 300 W.
+4. **Where 300 W stops working, and what a larger spot buys**
+   ([`rate-vs-spot-300w.png`](plots/rate-vs-spot-300w.png), [`window-300w-76um.png`](plots/window-300w-76um.png)):
+   - **What closes the AlSi10Mg window:**
+     - a smaller spot: IPG's 7.5 mm collimator (51 µm) or an f = 160 lens (48 µm);
+     - 60 µm layers at spots under 95 µm.
+
+     316L keeps a thin window with those, at 2–3 cm³/h.
+   - **Beyond a 240 µm spot** the laser runs out of power, the speed has to drop, and the rate falls below the
+     in-focus rate.
+   - **Defocusing to 100–190 µm** raises AlSi10Mg only from 13.7 to **13.9–14.5 cm³/h** (+2 to +6 %), and 316L
+     from 8.6 to 9.0–9.3. At 300 W the laser power runs out before the head's speed does. A longer lens helps
+     more, because the head is faster in a longer lens's field: **f = 330 gives 15.7 cm³/h** (99 µm, 1.65 m/s).
+   - **The larger spot still matters for density.** At the 76 µm set the model's pool is 178 µm wide and 84 µm
+     deep (depth/width 0.47, King 22.5 of 30). That is the edge of transition mode. Edison's review independently
+     says the margin against keyhole porosity is narrow there. Its one recommended change is to **defocus to
+     100–120 µm**, which here costs no rate (13.9–14.0 cm³/h). So the first build should run with the focus
+     3.5–4.5 mm off the plate. That needs no part, only a different focus setting.
+   - **A 400 W laser** (YLM-400 + 48 V, 11.4 A) helps only with a larger spot: 18–23 cm³/h with the 2.5 mm
+     collimator or f = 330. At the 76 µm spot it is no faster than 300 W, because King's margin and the head's
+     speed set the limit.
+5. **The plate's dwell, not the laser, sets the build time to the first coupons**
+   ([`build-time-by-plate-300w.png`](plots/build-time-by-plate-300w.png), [`out/thermal_300w.md`](out/thermal_300w.md)).
+   The dwell is the pause each layer needs to hold the plate within 10 K, with 30–60 % of the laser energy
+   absorbed by the plate. AlSi10Mg at the 300 W set:
+
+   | Plate (first coupons) | Plate limit, +10 K | No dwell | With dwell, 30 / 60 % | With the block 20 K cooler |
+   |---|---:|---:|---:|---:|
+   | Ø25: two 8 mm cubes, 10 mm tall | 8.1 W (FE, this run) | 0.4 h (drifts +35 K) | 0.9 / 1.9 h | 0.5 h |
+   | Ø40: five density cubes, 10 mm tall | 14.5 W (configurations FE) | 0.6 h (+41 K) | 1.4 / 2.9 h | 0.8 h |
+   | One sub-size E8 bar, 11 mm tall, on the 112 × 51 plate | 43.1 W (FE, this run) | 1.7 h (+13 K) | 2.0 / 3.9 h | 1.7 h |
+   | Three sub-size E8 bars, 112 × 51 plate | 45.5 W (configurations FE) | 4.0 h (+19 K) | 5.6 / 11.2 h | 4.0 h |
+
+   316L: Ø40 2.3 / 4.6 h, three bars 8.9 / 17.9 h, one bar 3.1 / 6.3 h. The 200 W laser builds the three bars in
+   5.7 h with the dwell, about the same as 300 W (5.6 h), because the plate takes the same heat per layer either
+   way. **A used 200 W laser is as fast to the first coupons** as a 300 W one. The 300 W buys a wider window
+   (124 W against 75 W wide for AlSi10Mg) and 316L at 8.7 cm³/h against 5.6.
+6. **Thermal at 300 W: the optics are fine while the slide is clean**
+   ([`out/thermal_300w.md`](out/thermal_300w.md), from the configurations run's
+   [`window_lens.json`](../../fast-track/analysis/out/configurations/thermal/window_lens.json)).
+   - **Focus shift:** a clean window and slide move the focus by **0.03–0.08 mm** while a layer scans, and by at
+     most **0.40 mm** at the 0.1 %-a-face bound. That is ≤ 0.1 of the 3.9 mm Rayleigh range.
+   - **A sooted slide is the risk.** At 2 % absorption it moves the focus 1.5 mm on the three-bar bed and 2.8 mm
+     in the Ø40 box (0.4–0.7 z_R): replace slides on a schedule.
+   - **Ghosts:** an uncoated slide sends back **10 W a face** at 300 W, focusing in the beam tube at about
+     440 kW/cm². A V-coated one sends 0.75 W.
+   - **Heat into the box:** the light the bed doesn't absorb, averaged over a no-dwell layer, is 44 W (Ø25), 81 W
+     (Ø40), 115 W (one bar) and 148 W (three bars). The heaters add 52–56 W. The laser's own waste heat, about
+     **700 W, goes into the room** through its fans, not into the box.
+7. **Back reflection: every plate passes with the lens axis 30 mm off the plate's center, but the Ø40 only
+   barely.** A specular return puts over 1 µW into the core only from within **9.5 mm of the lens axis** (5 mm
+   beam, 300 W, telecentricity k ≥ 0.58; [`process/optics.py`](../../fast-track/process/optics.py)
+   `cats_eye`). The nearest scanned points are 10 mm (Ø40), 16 mm (bars) and 17.5 mm (Ø25), so the Ø40 clears it
+   by 0.5 mm.
+   - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
+     point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
+   - **Literature:** Edison found a direct precedent, a 300 W single-mode, 5 mm beam laser welding aluminum with an
+     isolator fitted to its collimator (Tu and Paleocrassas, [doi:10.5772/9857](https://doi.org/10.5772/9857)).
+     Ask IPG whether the YLR-300-AC's collimator can take one.
+8. **Scan head, lens and card:** the used set the fast track chose, a hurrySCAN 25 + LINOS f = 254.4 + RTC4 PCIe
+   ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. Its
+   157 × 157 mm field covers every plate. The market survey's ready-made alternatives are in the section below.
+
+**For the optimizer:** the cheapest route that meets the time goal is a used 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks)
+or used 200 W (LO-LAS-03, ≈ $3,000, 1–2 weeks) laser, on the used head, lens and card (≈ $2,500). Add a V-coated
+slide, and set the focus 3.5–4.5 mm off for a ~110 µm spot. Two 120 V 20 A circuits are the facility condition. Process
+rows `PR-<plate>-R300-AL` (in focus) are the baseline, and the defocused or longer-lens routes (`R300c`,
+`R300f330`) carry the alternatives.
+
+## Process window per plate at 300 W
+
+The usable window at the design spot (76 µm), 30 µm layers, plate at 200 °C, optics as drawn
+([`out/process_results.json`](out/process_results.json), the `PR-*` rows):
+
+| Alloy | Set (power at the powder, speed, hatch) | Pool W × D | Density window at the set's speed and hatch | Window at the set's speed, with margins | Build rate |
+|---|---|---|---|---|---:|
+| AlSi10Mg (simulation) | 258 W, 1.25 m/s, 101 µm (68 J/mm³) | 178 × 84 µm | 137–261 W (lack of fusion to the laser's limit), 124 W wide; King 30 at 344 W | 145–258 W, hatch 50–101 µm | 13.7 cm³/h |
+| 316L (estimate) | 261 W, 1.20 m/s, 67 µm (109 J/mm³) | 111 × 48 µm | 195–261 W, 66 W wide; King 30 at 285 W | 209–261 W, hatch 50–67 µm | 8.7 cm³/h |
+
+The window is the same on every plate, since the plate changes the dwell, not the melt pool. What changes per plate
+is the build time and drift (answer 5) and the back-reflection margin (answer 7). Per laser and optic:
+
+| Route (rows) | Spot | AlSi10Mg rate | AlSi10Mg window | 316L rate | Laser load (Al) |
+|---|---:|---:|---:|---:|---:|
+| YLR-300-AC, f = 254.4, in focus (`R300`) | 76 µm | 13.7 | 124 W | 8.7 | 99 % |
+| same, 2.5 mm collimator (`R300c`) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
+| same, f = 330 lens (`R300f330`) | 99 µm | 15.7 | 123 W | 8.9 | 100 % |
+| same, f = 420 lens | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
+| same, 7.5 mm collimator or f = 160 | 51 / 48 µm | closed | — | 3.0 / 2.2 | — |
+| YLR-200-AC (`R200`) | 76 µm | 9.1 | 75 W | 5.6 | 100 % |
+| YLM-400-AC + 48 V (`R400m`) | 73 µm | 12.8 | 192 W | 9.0 | 69 % |
+| QUBE AC 300 (`RQ300`) | 77 µm | 13.8 | 122 W | 8.7 | 100 % |
+| YLR-300-AC with a V-coated slide | 76 µm | 13.7 | 141 W | 9.2 | 93 % |
+
+Sensitivity (`sensitivity` in the JSON): with AlSi10Mg's absorptivity 20 % lower than fitted, the 300 W set becomes
+laser-limited at 11.2 cm³/h (12.8 with no optics loss). With it 20 % higher, the set drops to 215 W at the same
+rate. The 200 W laser loses a third of its rate at 0.8 × A.
+
+## Scan heads, lenses and cards
+
+*(The market survey's rows are being added; this section is updated when it lands.)*
+
+| Row | Part | Field | Spot (5 mm beam) | 1 µW back-reflection radius | Cost, expected | Lead days |
+|---|---|---|---:|---:|---:|---|
+| [LO-HEAD-01](options.csv) | SCANLAB hurrySCAN 25, used (Leander TX) | 157 × 157 with LINOS | 76 µm | 9.5 mm | ≈ $1,500 | 4–14 |
+| [LO-LENS-01](options.csv) | LINOS F-Theta-Ronar 4401-288-000-20, f = 254.4, used | 157 × 157 | 76 µm | 9.5 mm (k 0.58) | ≈ $500 | 4–14 |
+| [LO-CARD-01](options.csv) | SCANLAB RTC4 PCIe, used (Sacramento) | — | — | — | ≈ $500 | 4–14 |
+| [LO-CARD-02](options.csv) | SCANLAB RTC4, used (Shenzhen) | — | — | — | ≈ $1,000 | 11–28 |
+| [LO-CARD-03](options.csv) | SCANLAB RTC5 PCIe, used, needs an XY2-100 converter for the 2003 head | — | — | — | ≈ $1,500 | 4–14 |
+
+## Edison's review
+
+One `LITERATURE_HIGH` query ([`edison/query.txt`](edison/query.txt)) was submitted at 06:50Z and finished
+successfully. Its answer, references, artifacts and the full trajectory are in [`edison/`](edison/). The plain verdicts:
+
+- **AlSi10Mg:** the 255 W, 1.25 m/s, 0.10 mm, 30 µm set (68 J/mm³) is inside the published range (55–72 J/mm³ at
+  comparable power) and "can likely produce dense sub-size tensile bars, but the margin against keyhole porosity is
+  narrow". The single change: **defocus to about 100–120 µm**. Its examples include Patel and Vlasea's
+  70 → 108 µm defocus on a Renishaw AM400 ([doi:10.2139/ssrn.3490412](https://doi.org/10.2139/ssrn.3490412)) and
+  Zavala-Arredondo's cross-machine compilation ([doi:10.1016/j.matdes.2019.108018](https://doi.org/10.1016/j.matdes.2019.108018)).
+- **316L:** dense bars are possible, but the 290 W, 1.25 m/s, 70 µm set (about 110 J/mm³) is above the usual
+  60–100 J/mm³. It suggests widening the hatch to 90–100 µm or defocusing. This run's 316L numbers are labeled
+  estimates for the same reason. Examples: an ORLAS Creator at 125–225 W with a 40 µm spot gave UTS 628–703 MPa;
+  90 W at 80 J/mm³ gave 99.8 % density ([doi:10.1088/2053-1591/aec545](https://doi.org/10.1088/2053-1591/aec545)).
+- **The 200 °C plate:** it removes the residual-stress cracking of small AlSi10Mg builds, but over-ages the lower
+  layers in long builds (Bosio et al., [doi:10.1007/s11837-020-04523-8](https://doi.org/10.1007/s11837-020-04523-8)).
+  Expect as-built AlSi10Mg at about YS 220 MPa, UTS 360 MPa and 8 % elongation.
+- **O₂ at 100–1,000 ppm:** tolerable for a first build. AlSi10Mg's tensile properties barely changed between 100 and
+  1,000 ppm (Baroutaji et al., [doi:10.3390/ma16010430](https://doi.org/10.3390/ma16010430)). Spatter oxidizes more,
+  which matters for powder reuse.
+- **Back reflection:** a serious concern for aluminum during melt-pool start-up. It recommends an isolator or a
+  back-reflection-tolerant laser, monitoring with shutdown, and no zero-velocity exposure (skywriting).
+
+Where it disagrees with this run's model: it reads the 76 µm spot's intensity (about 5.8 MW/cm²) as keyhole-prone.
+The model's King number (22.5 of 30) says transition mode with a margin. Both point to the same action: defocus.
+
+## Methods and limits
+
+- **Melt pool:** [`process_pareto.py`](process_pareto.py) runs the configurations run's
+  [`process_model.py`](../../fast-track/analysis/configurations/process_model.py). That is
+  [`process/meltpool.py`](../../fast-track/process/meltpool.py)'s Eagar–Tsai model (Gaussian surface source,
+  constant properties) with AlSi10Mg's absorptivity 0.20 fitted to 15 published tracks.
+  - **AlSi10Mg (simulation):** margins King ≤ 22.5 and Tang ≤ 0.45; hatch ≥ 50 µm; speed 0.30 m/s up to the
+    head's limit.
+  - **316L (estimate):** A = 0.32 fitted to Kamath 2014, King ≤ 30, Tang ≤ 0.75; not calibrated on this
+    machine's tracks.
+  - **Defocus:** spots are set by defocusing the f = 254.4 beam (Rayleigh range 3.9 mm). The model takes the spot
+    at the plate and ignores the beam's divergence through the layer.
+- **Head speed:** SCANLAB gives the hurrySCAN 25 0.8 m/s at f = 160, so 1.25 m/s at f = 254.4, scaling with focal
+  length. Longer lenses assume the same galvo dynamics.
+- **Optics transmission:**
+  - **Mirrors 0.99:** an estimate.
+  - **LINOS 0.96:** its data sheet.
+  - **NIR II window 0.98:** ≤ 1 % a face, per the brief.
+  - **Cover slide 0.934 uncoated, 0.995 V-coated:** [ft1t3-optics.md §4.1](../../fast-track/process/out/ft1t3-optics.md).
+- **Build time:** layer energy, laser-on time and overheads are scaled from the repo's reference scans of each plate.
+  - **Ø40 and three bars:** `process_model.BUILDS`.
+  - **Ø25 (estimate):** two 8 mm cubes, scaled from the Ø40's contour share.
+  - **One bar:** a third of the three-bar build, on the same plate.
+
+  The dwell holds the plate's heat at the FE limit. **The absorbed share (30–60 %) is not measured**, and it
+  doubles the dwell between its ends.
+- **Plate FE** ([`thermal_pareto.py`](thermal_pareto.py)): CalculiX through the configurations run's
+  [`thermal_fe.py`](../../fast-track/analysis/configurations/thermal_fe.py), not edited.
+  - **Ø25:** the plate in its sleeve in the Ø40 well, the laser on the two cube footprints. Its +10 K limit is
+    8.6 W on the coarse mesh and 8.1 W on the fine one; the fine value is used.
+  - **One bar:** the 112 × 51 plate with only the middle bar heated, 43.2 W and 43.1 W on the two meshes.
+  - **Not computed:** a bar on its own narrow plate.
+- **Back reflection:** `process/optics.py`'s cat's-eye model for a specular plate, with η = exp(−(2kr/(D/2))²),
+  R = 0.90 and T = 0.95 for the round trip. The 1 µW limit is the repo's line. k for lenses other than the LINOS is
+  scaled with the same mirror-to-lens distance, an estimate until their pupil data is read. Diffuse powder returns
+  and the melt pool's curvature are not in the number.
+- **Listings:** eBay refuses this runner and the lab Pi's exit (one screenshot kept, no retry), so eBay prices are
+  as read on 2026-12-11 (parts.csv) or as Google showed them today, and they are labeled.
+  - **Seen through the rig:** Laser Resale, Aucto, Maverick and ReScience.
+  - **Blocked, so stopped:** manualshive (a bot check), manuals.online, PicClick, Equipt and Machinio (404 or
+    errors).
+  - **Prices not published:** the new IPG and SPI prices are estimates scaled from IPG's 500 W single-mode
+    budgetary quote.
+
+## Questions to send (not sent)
+
+**IPG (YLR-300-AC):**
+1. Price and lead time ARO for a YLR-300-AC with the 5 mm collimator. And with the 2.5 mm collimator option: what
+   price difference?
+2. Its input current at 120 V and full output, the inrush current, and the plug or cord it ships with (NEMA 5-15 or
+   5-20).
+3. Its back-reflection tolerance, and whether an isolator can be fitted to the affixed collimator (and its effect on
+   beam size and M²).
+4. Interface details: interlock loops, emission-on and fault outputs, and the analog 0–10 V and gate inputs on the
+   rear (the YLR guide's §5 checks in [`control/README.md`](../../fast-track/control/README.md)).
+5. Whether the YLM-300/400-AC modules are still sold for 48 V, and at what price and lead time.
+
+**SPI / TRUMPF (QUBE AC 300, TruFiber 300 P compact):** price and lead time, the collimator options for a 5 mm
+beam, the input current at 120 V, and what "patented back reflection protection" tolerates.
+
+**Sellers (used YLR-300-AC, Seoul; YLR-200-AC, US):**
+1. Hours on the unit and the date of manufacture.
+2. Whether it was seen lasing, with a power reading.
+3. Whether the fiber and collimator are undamaged, with a photo of the collimator window.
+4. The label (model, voltage).
+5. Shipping to Provo, and returns.
+
+**Facilities (R4939):**
+1. Is the MX120 coming, and if not, can 1PA-12 serve the laser?
+2. Spare spaces in 1PA for one or two new 120 V 20 A circuits.
+3. Can the laser's cord-and-plug count as its disconnect under a lockout procedure?
+
+## Files
+
+| File | What |
+|---|---|
+| [`options.csv`](options.csv) | every option row, the shared format |
+| [`options_data.py`](options_data.py) | the laser, collimator, head, lens and card rows with their sources and read times |
+| [`build_options.py`](build_options.py) | writes `options.csv` from those rows and the process results |
+| [`process_pareto.py`](process_pareto.py) | the process grid, spot sweep, sensitivity and build times; writes `out/process_results.json`, `out/process_rows.csv` |
+| [`thermal_pareto.py`](thermal_pareto.py) | the Ø25 and single-bar FE sweeps and mesh check; writes `out/thermal_fe.json`, `out/thermal_results.json` |
+| [`thermal_300w.py`](thermal_300w.py) | window, slide, plate drift and dwell, box heat at 300 W; writes `out/thermal_300w.json`, `out/thermal_300w.md` |
+| [`plots.py`](plots.py) | the three plots in `plots/` |
+| [`edison/`](edison/) | the Edison query, answer, references, artifacts and trajectory |
+
+Re-run, from the repo root:
+
+```bash
+python3 desktop-lpbf/pareto/process/process_pareto.py
+/path/to/py312-with-cadquery-gmsh/python desktop-lpbf/pareto/process/thermal_pareto.py run d25 bar1   # ~6 min, CalculiX
+python3 desktop-lpbf/pareto/process/process_pareto.py      # again, to pick up the FE limits
+python3 desktop-lpbf/pareto/process/thermal_300w.py
+python3 desktop-lpbf/pareto/process/plots.py
+python3 desktop-lpbf/pareto/process/build_options.py
+```
