@@ -4,22 +4,22 @@ Order day Mon Dec 14; tax 7.45 %; labor $30/h, 1 person; contingency 10 %; 5 bui
 
 | Line | Variant 1: no BYU shop time | Variant 2: BYU shop at $65/h |
 |---|---|---|
-| Bought parts (listing prices) | $25,000 / $28,582 / $32,165 | $25,250 / $28,882 / $32,515 |
-| Made parts (outside vendors) | $3,767 / $3,822 / $3,877 | $1,282 / $1,343 / $1,404 |
+| Bought parts (listing prices) | $24,950 / $28,497 / $32,045 | $25,200 / $28,797 / $32,395 |
+| Made parts (outside vendors) | $3,767 / $3,822 / $3,877 | $1,315 / $1,376 / $1,437 |
 | Filament: 1 kg PC, 1 kg PETG (the H2D's pieces and fixtures) | $41 / $49 / $57 | $41 / $49 / $57 |
 | Argon refills and cylinder rental | $338 / $1,005 / $1,672 | $338 / $1,005 / $1,672 |
 | AlSi10Mg powder | $120 / $232 / $344 | $120 / $232 / $344 |
 | Consumables | $100 / $200 / $300 | $100 / $200 / $300 |
-| Shipping not in the listings (allowance) | $426 / $806 / $1,186 | $426 / $806 / $1,186 |
-| Sales tax, 7.45 % (Provo) | $2,188 / $2,525 / $2,862 | $2,021 / $2,363 / $2,704 |
-| Contingency, 10 % | $3,198 / $3,722 / $4,246 | $3,145 / $3,762 / $4,483 |
-| Assembly and commissioning labor at $30/h | $5,300 / $7,704 / $10,107 | $5,137 / $7,533 / $9,929 |
+| Shipping not in the listings (allowance) | $431 / $816 / $1,201 | $468 / $853 / $1,238 |
+| Sales tax, 7.45 % (Provo) | $2,184 / $2,519 / $2,853 | $2,020 / $2,359 / $2,697 |
+| Contingency, 10 % | $3,193 / $3,714 / $4,235 | $3,147 / $3,761 / $4,479 |
+| Assembly and commissioning labor at $30/h | $5,300 / $7,704 / $10,107 | $5,114 / $7,514 / $9,914 |
 | BYU shop time at $65/h | - | $1,867 / $2,738 / $4,648 |
-| **Total, low / expected / high** | **$40,478 / $48,647 / $56,817** | **$39,727 / $48,913 / $59,243** |
-| Total without labor | $35,178 / $40,944 / $46,710 | $34,590 / $41,380 / $49,313 |
-| First coupons, early to late | Tue Jan 19 to Mon Feb 15 | Tue Jan 19 to Mon Feb 15 |
+| **Total, low / expected / high** | **$40,424 / $48,558 / $56,692** | **$39,730 / $48,884 / $59,181** |
+| Total without labor | $35,124 / $40,854 / $46,584 | $34,615 / $41,369 / $49,267 |
+| First coupons, early to late | Tue Jan 19 to Mon Feb 15 | Fri Jan 15 to Mon Feb 15 |
 
-Variant 1's mix: 'on time' rule. The 'cheapest' rule: total $48,647 expected, first coupons Tue Jan 19 to Mon Feb 15.
+Variant 1's mix: 'on time' rule. The 'cheapest' rule: total $48,558 expected, first coupons Tue Jan 19 to Mon Feb 15.
 
 Need days (working days after the order by which each state's made parts must be in hand, early end): S1 10 (Wed Dec 30), S2 10 (Wed Dec 30), FT-0 10.94 (Mon Jan 4), FT-1 12.97 (Wed Jan 6)
 
@@ -27,7 +27,7 @@ Critical chain, variant 1, early: FT-0 parts made (Tue Jan 5) -> FT-0 assembled 
 
 Critical chain, variant 1, late: S2 FULL POWER INTO THE DUMP: parts in (Tue Jan 26) -> S2 FULL POWER INTO THE DUMP (Thu Jan 28) -> FT-0 FIRST TRACKS (Mon Feb 1) -> FT-1 powder layers: dose, spread, pads (Mon Feb 8) -> FT-1 FIRST COUPONS (Mon Feb 15)
 
-Critical chain, variant 2, early: FT-0 parts made (Tue Jan 5) -> FT-0 assembled in the box (Wed Jan 6) -> FT-0 purge and heat (O2 log) (Thu Jan 7) -> FT-0 -> FT-1 upgrade (Fri Jan 8) -> FT-1 re-commission (Mon Jan 11) -> FT-1 powder layers: dose, spread, pads (Thu Jan 14) -> FT-1 FIRST COUPONS (Tue Jan 19)
+Critical chain, variant 2, early: S2 FULL POWER INTO THE DUMP: parts in (Wed Jan 6) -> S2 FULL POWER INTO THE DUMP (Thu Jan 7) -> FT-0 FIRST TRACKS (Fri Jan 8) -> FT-1 powder layers: dose, spread, pads (Wed Jan 13) -> FT-1 FIRST COUPONS (Fri Jan 15)
 
 Critical chain, variant 2, late: S2 FULL POWER INTO THE DUMP: parts in (Tue Jan 26) -> S2 FULL POWER INTO THE DUMP (Thu Jan 28) -> FT-0 FIRST TRACKS (Mon Feb 1) -> FT-1 powder layers: dose, spread, pads (Mon Feb 8) -> FT-1 FIRST COUPONS (Mon Feb 15)
 
@@ -48,7 +48,54 @@ Critical chain, variant 2, late: S2 FULL POWER INTO THE DUMP: parts in (Tue Jan 
 | cut | A wall bracket and chain for the one cylinder in place of the Justrite stand (G10b), estimate $60-120 | -$511 |
 | cut | The lab's own AlSi10Mg powder, if it has 1 kg | -$274 |
 
-With the beam dump (L9) shipped from stock: first coupons 2027-01-19 to 2027-02-04 (variant 1), 2027-01-19 to 2027-02-04 (variant 2).
+With the beam dump (L9) shipped from stock: first coupons 2027-01-19 to 2027-02-04 (variant 1), 2027-01-13 to 2027-02-04 (variant 2).
 
-On the decision video's basis (bought parts, made parts and shop time; no tax, shipping, labor, consumables or contingency): variant 1 $28,767-$36,042, variant 2 $28,399-$38,567.
+On the decision video's basis (bought parts, made parts and shop time; no tax, shipping, labor, consumables or contingency): variant 1 $28,717-$35,922, variant 2 $28,382-$38,480.
+
+## What would have to give, variant 1 (each step keeps the ones above it)
+
+| Step | What it gives up | All-in, low / expected / high | Without contingency |
+|---|---|---|---|
+| The lean FT-1 as costed |  | $40,424 / $48,558 / $56,692 | $37,231 / $44,844 / $52,457 |
+| CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $38,553 / $46,325 / $54,097 | $35,530 / $42,814 / $50,098 |
+| A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $37,920 / $45,451 / $52,981 | $34,955 / $42,019 / $49,084 |
+| Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till) | nothing, if the exemption applies; the request assumes it doesn't | $35,692 / $42,896 / $50,100 | $32,929 / $39,697 / $46,465 |
+| Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~250 h; someone else does | $30,392 / $35,192 / $39,993 | $27,629 / $31,993 / $36,357 |
+| No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $29,884 / $34,282 / $38,681 | $27,167 / $31,166 / $35,164 |
+| The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $29,118 / $33,512 / $37,905 | $26,471 / $30,465 / $34,459 |
+| The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1 | returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown | $27,908 / $32,412 / $36,915 | $25,371 / $29,465 / $33,559 |
+
+## What would have to give, variant 2 (each step keeps the ones above it)
+
+| Step | What it gives up | All-in, low / expected / high | Without contingency |
+|---|---|---|---|
+| The lean FT-1 as costed |  | $39,730 / $48,884 / $59,181 | $36,583 / $45,123 / $54,702 |
+| CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $37,858 / $46,651 / $56,587 | $34,882 / $43,093 / $52,344 |
+| A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $37,226 / $45,777 / $55,471 | $34,307 / $42,298 / $51,329 |
+| Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till) | nothing, if the exemption applies; the request assumes it doesn't | $35,177 / $43,398 / $52,761 | $32,444 / $40,136 / $48,866 |
+| Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~250 h; someone else does | $30,063 / $35,883 / $42,847 | $27,330 / $32,621 / $38,952 |
+| No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $29,555 / $34,973 / $41,534 | $26,868 / $31,794 / $37,759 |
+| The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $28,789 / $34,203 / $40,759 | $26,172 / $31,093 / $37,054 |
+| The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1 | returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown | $27,579 / $33,103 / $39,769 | $25,072 / $30,093 / $36,154 |
+
+If McMaster's two orders count as a split and go on one purchase order: first coupons 2027-01-19 to 2027-02-15 (variant 1), 2027-01-19 to 2027-02-15 (variant 2).
+
+Variant 2's nozzle and collector: JLCCNC Standard + Al 6061, SLM (JLC3DP) (fastest of 5 offers) ($124.77 with hand hours at the labor rate), the cheapest pair that gives its earliest first coupons (Fri Jan 15).
+
+## Printed on the lab's H2D (printed/out/slice.csv) and the service-bureau price of the four pieces
+
+| Piece | Use | Grade | Printer h | Filament g | Cheapest service quote (PLA, JLC3DP) |
+|---|---|---|---:|---:|---|
+| MK-18a | lean: S1 guide-laser target stand | PC | 5.19 | 79 | $22.87, arrives 2026-12-30 |
+| MK-17b | lean: FT-0 lead terminal bracket | PC | 0.89 | 14 | not quoted |
+| MK-20a | deferred with monitoring: camera post foot | PC | 0.15 | 3 | $4.17, arrives 2026-12-30 |
+| MK-20c | deferred with monitoring: Scheimpflug wedges (3) | PC, 0.2 mm nozzle | 1.47 | 7 | $6.27, arrives 2026-12-30 |
+| MK-02a | fixture: window ring, fit-check copy | PETG | 0.65 | 21 |  |
+| MK-02d | fixture: slide holder base, fit-check copy | PETG | 0.51 | 18 |  |
+| MK-02e | fixture: slide holder cover, fit-check copy | PETG | 0.75 | 26 |  |
+| MK-10a | fixture: beam tube half-shells, fit-check copy | PETG | 2.88 | 97 |  |
+| MK-01 | fixture: deck, fit-check copy and drill template | PETG | 7.47 | 305 |  |
+| Lean pieces (PC) | | | 6.08 | 93 | |
+| Deferred pieces (PC) | | | 1.62 | 10 | |
+| Fixtures (PETG) | | | 12.26 | 467 | |
 
